@@ -71,7 +71,7 @@ class _Line:
     def test_a_group_onto_each_lane(self):
         for net in ("ore_", "plates"):
             line = next(l for l in self.r.lines if l.split()[1] == f"{net}:")
-            self.assertIn("(a group of drivers onto each lane)", line)
+            self.assertIn("(every driver onto both lanes)", line)
 
     def test_fifteen_a_second_on_one_yellow_belt(self):
         self.assertAlmostEqual(got(self.rr, "ore_", "iron-ore"), 15.0, places=3)

@@ -226,12 +226,12 @@ check shared-belt: 15 machines, 3 nets, 0 check lines
 
 ```
 shared-belt: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
-  routed    ore_|fuel: 2 -> 1, trunk 8,8 E (ore_ on the left lane, fuel on the right), ore_ side-loads stem belt 0 at 8,7; fuel side-loads stem belt 0 at 8,9; ore_: 4 belts, 0 underground ends, 0 splitters; fuel: 12 belts, 2 underground ends, 0 splitters; both: 6 belts, 0 underground ends, 0 splitters
+  routed    ore_|fuel: 2 -> 1, trunk 12 belts, 2 underground ends, 0 splitters (ore_ on the left lane, fuel on the right), ore_ first, meeting at 8,8 E; ore_: 4 belts, 0 underground ends, 0 splitters; fuel: 5 belts, 0 underground ends, 0 splitters; 7 belt tiles shared
   routed    plates: 1 -> 1, 9 belts, 0 underground ends, 0 splitters, 1 inserters
 ```
 
 ```
-shared-belt: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 110 entities, 110 edges, 1 underground pairs
+shared-belt: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 109 entities, 109 edges, 1 underground pairs
 ```
 
 After the build, `fk rates shared-belt.fk` adds the routed section, the belts and inserters as
@@ -464,8 +464,7 @@ middle furnace of three has two and the end ones one:
   fe/2/f             EFurn          1  1.000  iron-plate 87.06                       full speed
 ```
 
-A plain electric furnace makes 37.5 plates/min. Summary: `beacon-cells: 39 nets: 39 connected, 0
-open, 0 unrouted; 0 SPILL; 234 entities, 210 edges, 2 underground pairs`. Where the layout can't
+A plain electric furnace makes 37.5 plates/min. Summary: `beacon-cells: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 233 entities, 209 edges, 2 underground pairs`. Where the layout can't
 place the beacons (a row), `beacons=8` on the instance counts them anyway (LANGUAGE.md, "Other
 kinds").
 
@@ -509,7 +508,7 @@ check library-lines: 58 machines, 46 nets, 0 check lines
 ```
 
 ```
-library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 203 entities, 200 edges, 2 underground pairs
+library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 206 entities, 203 edges, 1 underground pairs
 ```
 
 **The idea.** The library's cells make iron unless you say. A Stack passes every parameter but
@@ -1006,7 +1005,7 @@ red-chain: 118 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pa
 ```
 
 ```
-red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1003 entities, 904 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
+red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1012 entities, 912 edges, 11 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
 ```
 
 `fk rates red-chain.fk`: the two output nets carry `red_a ... 2.832` and `red_b ... 1.844` red
@@ -1048,8 +1047,7 @@ the force can't build yet is not taken (`not researched here: routed again`).
 **Aside: blue6.fk.** `docs\examples\blue6.fk` (plot 60x40) is an older sealed cell written before
 cells had parameters: `BlueCell6`, 18x6, two units of an engine assembler and an advanced circuit
 assembler handing into a blue science assembler, with a pinned `Pole` where no other tile reaches
-the inserters, and `Stack<cell=BlueCell6, n=2>`. It still builds (`blue6: 33 nets: 33 connected,
-0 open, 0 unrouted; 0 SPILL; 235 entities, 231 edges, 4 underground pairs`; the route lays
+the inserters, and `Stack<cell=BlueCell6, n=2>`. It still builds (`blue6: 33 nets: 33 connected, 0 open, 0 unrouted; 0 SPILL; 232 entities, 228 edges, 3 underground pairs`; the route lays
 `blue/1` as `blue/0` laid it), and its `fk check` prints 26 lines, which is why new cells are
 written as the library's are: `two-nets blue6 blue/0/t_in: sulfur (out) is on 2 nets: blue/0/ts,
 blue/0/tp. Name each net's items (`net blue/0/ts items sulfur: ...`) so one carries it`,
@@ -1094,7 +1092,7 @@ busbase: 34 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
 ```
 
 ```
-busbase: 38 nets: 38 connected, 0 open, 0 unrouted; 0 SPILL; 1743 entities, 1746 edges, 22 underground pairs
+busbase: 38 nets: 38 connected, 0 open, 0 unrouted; 0 SPILL; 1744 entities, 1747 edges, 22 underground pairs
 ```
 
 ```

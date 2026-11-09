@@ -200,6 +200,7 @@ class NetJob:
     wide: bool = False                             # 2.0.54: one net on both lanes (its parts)
     pin: str | None = None                         # 2.0.54: the lane it ends on (L or R)
     drv: list = field(default_factory=list)        # [(start or source, instance path)]
+    rates: dict = field(default_factory=dict)      # 4.0: {source key | start tile: items/s} a wide net's drivers put on
     m2m: dict | None = None                        # 2.1 route --m2m: fkcore.m2m.spec_of
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
     direct: list = field(default_factory=list)     # 3.0: [(driver, consumer)] dropped straight in
@@ -1577,34 +1578,6 @@ def _driver_rate(flat, fn, entry, path):
                for i, r in flat.machines[k].makes.items() if i in items)
 
 
-def _halves(flat, fn, job, cap):
-    """The net's drivers in two groups, one a lane: split along the axis they spread on, where the
-    two groups' rates come closest. None when one driver alone fills a lane (a two-sided MinerRow:
-    a side-load would squeeze its two lanes onto one)."""
-    rows = []
-    for entry, path in job.drv:
-        if isinstance(entry[0], str):
-            r = entry[1]
-            at = ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
-        else:
-            at = entry[0]
-        rows.append((at, _driver_rate(flat, fn, entry, path), entry))
-    if len(rows) < 2 or any(rate > cap + 1e-9 for _a, rate, _e in rows):
-        return None
-    xs, ys = [a[0] for a, _r, _e in rows], [a[1] for a, _r, _e in rows]
-    axis = 0 if max(xs) - min(xs) >= max(ys) - min(ys) else 1
-    rows.sort(key=lambda row: (row[0][axis], row[0][1 - axis]))
-    total = sum(rate for _a, rate, _e in rows)
-    best, run = None, 0.0
-    for i in range(1, len(rows)):
-        run += rows[i - 1][1]
-        gap = abs(total - 2 * run)
-        if best is None or gap < best[0] - 1e-9:
-            best = (gap, i)
-    i = best[1]
-    return [e for _a, _r, e in rows[:i]], [e for _a, _r, e in rows[i:]]
-
-
 def _mark_m2m(flat, cat, js):
     """2.1 ``route --m2m``: a net with two or more drivers and two or more consumers whose flow
     is above one lane, or whose ``width`` above 2 asks for that many lanes, is laid by
@@ -1624,9 +1597,11 @@ def _mark_m2m(flat, cat, js):
 
 def _widen(flat, cat, js):
     """A net on both lanes of its belt (``width 2``, or a flow above one lane) with two or more
-    drivers: its job is a pair of itself (``fkcore.pairs``): the drivers in two groups, chosen from
-    where they stand, each side-loaded onto its own lane at a join, then one route of both lanes
-    to every consumer (Rory, 2026-10-28: the router picks the grouping; nothing prescribes it)."""
+    drivers: its job is a pair of itself (``fkcore.pairs``, one lane-state job since PLAN-4.0 N3):
+    every driver attached to one tree wherever the search finds it cheapest, the goal the net on
+    both lanes at every consumer (Rory, 2026-10-28: the router picks the grouping; nothing
+    prescribes it). 2.0.54 split the drivers in two groups by rate (``_halves``); the search
+    needs no groups."""
     cap = _lane_cap(cat)
     for net, job in list(js.items()):
         fn = flat.nets.get(net)
@@ -1638,15 +1613,12 @@ def _widen(flat, cat, js):
         if pin is None and (job.drivers() < 2 or
                             fn.width < 2 and _flow(flat, fn) <= cap + 1e-9):
             continue
-        if pin is not None:
-            # `lane L` (2.0.54): every driver onto that side of the join, an empty stub on the
-            # other, so the join is a side-load and its items run on that lane to the end
-            every = [entry for entry, _path in job.drv]
-            halves = (every, []) if pin == "L" else ([], every)
-        else:
-            halves = _halves(flat, fn, job, cap)
-        if halves is None:
-            continue
+        # every driver in one part: `lane L` (2.0.54) ends on that lane, a wide net on both;
+        # each driver's flow goes with it, so the search fills one lane, then the other
+        every = [entry for entry, _path in job.drv]
+        halves = ([], every) if pin == "R" else (every, [])
+        rates = {(entry[0] if isinstance(entry[0], str) else tuple(entry[0])):
+                 _driver_rate(flat, fn, entry, path) for entry, path in job.drv}
         parts = []
         for side, group in zip("lr", halves):
             part = NetJob(f"{net}.{side}")
@@ -1659,7 +1631,7 @@ def _widen(flat, cat, js):
         wide = NetJob(net, starts=list(job.starts), goals=list(job.goals), taps=list(job.taps),
                       sources=list(job.sources), drops=dict(job.drops), owners=list(job.owners),
                       anchors=dict(job.anchors), parts=(parts[0], parts[1], both),
-                      wide=pin is None, pin=pin, drv=list(job.drv))
+                      wide=pin is None, pin=pin, drv=list(job.drv), rates=rates)
         js[net] = wide
 
 
@@ -3297,17 +3269,33 @@ def negotiate_on():
 
 
 def _holds(cat, laid):
-    """(the tiles a net's carriers stand on, the tiles they forbid another net: those, the tiles
-    their belts point into, the tiles their hands reach; their tunnels' spans per axis) --
-    ``_ground``'s and ``_ug_spans``' rules for one net."""
+    """(the resources a net's carriers hold, the resources they forbid another net: those, the
+    tiles their belts point into, the tiles their hands reach; their tunnels' spans per axis) --
+    ``_ground``'s and ``_ug_spans``' rules for one net. PLAN-4.0 N4: a belt's resource is a lane
+    slot ``(x, y, lane)`` for each lane its ``net=`` holds (``A|B`` both, ``A|`` the left, a V1
+    net both); everything else (an underground, a splitter, an inserter, a front tile, a hand's
+    reach) is the tile ``(x, y)``, and a tile forbidden covers both its slots. Two nets holding
+    one belt tile on different lanes do not clash: a rider on a host's free lane lays no carrier
+    of its own there (its hold is the slot it rides; a belt laid there is an entity and forbids
+    the whole tile)."""
     on, forbid = set(), set()
     for e in laid:
         ts, fs, hs, _ins = _ent_ground(cat, e)
-        on.update(ts)
+        if e.name == "transport-belt":
+            lanes = fkpmod.net_lanes(e.attrs.get("net"))
+            held = [ln for ln in ("L", "R") if lanes is None or lanes.get(ln)]
+            on.update((t[0], t[1], ln) for t in ts for ln in held)
+        else:
+            on.update(ts)
         forbid.update(ts)
         forbid.update(fs)
         forbid.update(hs)
     return on, forbid, _ug_spans(cat, laid)
+
+
+def _tile_of(res):
+    """The tile of a negotiation resource: a lane slot's or the tile itself."""
+    return (res[0], res[1])
 
 
 def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of, joints, limit,
@@ -3315,8 +3303,10 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
     """Every net routed as if alone but for a price: on the hard ground (the layout, ribbons,
     terrain, claims), a belt may go where another net's route is, paying (1 + history) *
     (1 + pres * nets there) - 1 a tile (``soft``; its tree and hub only, never a splitter or a
-    tap). A clash: a net's carrier on a tile another net's route forbids, or two nets' tunnels
-    overlapping on one axis. Round by round the clashing nets are routed again, ``pres`` doubling
+    tap). A clash: a net's carrier on a resource another net's route forbids (``_holds``: a
+    belt's lane slots, every other carrier's tile), or two nets' tunnels overlapping on one
+    axis. The price and the history are per tile (the kernel's ``soft`` is), the most of the
+    tile's slots. Round by round the clashing nets are routed again, ``pres`` doubling
     and every contested tile's history growing, until none clashes (PathFinder); a net that
     cannot move (a straight belt, a pair) keeps its tiles and the others go round it. Nets still
     clashing after ``NEG_ROUNDS`` are laid again on hard ground, in order, each seeing the rest.
@@ -3353,7 +3343,7 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
         rlines[key] = summary
 
     routes, holds, hist = {}, {}, {}
-    total = {}                       # tile -> how many nets' routes forbid it
+    total = {}                       # resource (a lane slot or a tile) -> nets whose routes forbid it
 
     def hold(net, h):
         old = holds.pop(net, None)
@@ -3377,10 +3367,12 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
             avoid = avoid_of(net)
             mine = holds[net][1] if net in holds else ()
             soft = {}                    # _route_in keeps what its own ground blocks out of it
-            for t, n in total.items():
-                n -= t in mine
+            for res, n in total.items():
+                n -= res in mine
                 if n > 0:
-                    soft[t] = (1.0 + hist.get(t, 0.0)) * (1.0 + pres * n) - 1.0
+                    t = _tile_of(res)
+                    soft[t] = max(soft.get(t, 0.0),
+                                  (1.0 + hist.get(t, 0.0)) * (1.0 + pres * n) - 1.0)
             got, why = _route_one(cat, js[net], hard, fnet, js, bnet, limit, terrain, avoid,
                                   allow=joints, soft=soft)
             if got is not None and (js[net].wide or js[net].pin):
@@ -3397,22 +3389,23 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
         # _ground frees those for it)
         owners, tunnels = {}, ({}, {})
         for net, (_on, forbid, spans) in holds.items():
-            for t in forbid:
-                owners.setdefault(t, []).append(net)
+            for res in forbid:
+                owners.setdefault(res, []).append(net)
             for ax in (0, 1):
                 for t in spans[ax]:
                     tunnels[ax].setdefault(t, []).append(net)
         clash, bad = set(), set()
         for a, (on, _forbid, _spans) in holds.items():
             ends = set(js[a].ends())
-            for t in on:
-                if t in ends:
+            for res in on:
+                if _tile_of(res) in ends:
                     continue
-                others = [b for b in owners.get(t, ()) if b != a]
+                others = [b for b in list(owners.get(res, ())) + list(owners.get(_tile_of(res), ()))
+                          if b != a]
                 if others:
                     clash.add(a)
                     clash.update(others)
-                    bad.add(t)
+                    bad.add(_tile_of(res))
         for ax in (0, 1):
             for t, nets in tunnels[ax].items():
                 if len(set(nets)) > 1:

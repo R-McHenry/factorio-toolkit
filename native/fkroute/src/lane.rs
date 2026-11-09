@@ -51,13 +51,14 @@ struct Hop {
 enum Goal {
     Fixed { x: i64, y: i64, edir: i64, need: (i64, i64) },
     Tap { x0: i64, y0: i64, x1: i64, y1: i64 },
+    Way { x: i64, y: i64, edir: i64, need: (i64, i64) }, // lanesearch.Way: a waypoint (edir -1: any heading)
 }
 
 impl Goal {
     #[inline]
     fn h(&self, x: i64, y: i64) -> i64 {
         match *self {
-            Goal::Fixed { x: tx, y: ty, .. } => (x - tx).abs() + (y - ty).abs(),
+            Goal::Fixed { x: tx, y: ty, .. } | Goal::Way { x: tx, y: ty, .. } => (x - tx).abs() + (y - ty).abs(),
             Goal::Tap { x0, y0, x1, y1 } => {
                 let dx = (x0 - x).max(0).max(x - (x1 - 1));
                 let dy = (y0 - y).max(0).max(y - (y1 - 1));
@@ -131,6 +132,7 @@ struct Lane<'a> {
     goals: Vec<Goal>,
     attach: FxHashSet<T>,
     no_turn: FxHashSet<St>,
+    no_jump: FxHashSet<St>, // start states that stay plain belts (a stub's target)
     taken: FxHashSet<T>, // tiles the net rides already: a forward leg does not ride into them
     me: i64,
     phys: &'static Physics,
@@ -144,9 +146,16 @@ struct Lane<'a> {
 
 impl Lane<'_> {
     /// _Spec.merge: (L, R) after a feed holding `lanes` enters a carrier holding `content` by
-    /// move `via`; None where a lane would hold two ids or the net's own items land nowhere.
+    /// move `via`; None where a lane would hold two ids, the net's own items land nowhere, or
+    /// the move blocks a lane that carries something (an underground's closed side).
     fn merge(&self, via: i64, src: i64, dst: i64, ug: i64, lanes: (i64, i64), content: (i64, i64)) -> Option<(i64, i64)> {
         let mv = self.phys.moves(via as usize, src as u8, dst as u8, ug == 1)?;
+        if let Some(b) = mv.blocked {
+            let held = if b == 0 { lanes.0 } else { lanes.1 };
+            if held != EMPTY {
+                return None;
+            }
+        }
         let mut out = [content.0, content.1];
         let mut mine = false;
         for &(a, b, _rank) in &mv.edges {
@@ -166,9 +175,47 @@ impl Lane<'_> {
         if mine { Some((out[0], out[1])) } else { None }
     }
 
+    /// lanesearch._received: a bit per target lane the move lands the net's items on.
+    fn received(&self, via: i64, src: i64, dst: i64, ug: i64, lanes: (i64, i64)) -> i64 {
+        let mut bits = 0;
+        if let Some(mv) = self.phys.moves(via as usize, src as u8, dst as u8, ug == 1) {
+            for &(a, b, _rank) in &mv.edges {
+                let v = if a == 0 { lanes.0 } else { lanes.1 };
+                if v == self.me {
+                    bits |= 1 << b;
+                }
+            }
+        }
+        bits
+    }
+
     #[inline]
     fn blocked(&self, t: T) -> bool {
         self.grid.blocked(t) || self.extra.contains(&t)
+    }
+
+    /// lanesearch._meet_hit: a state turning into a Fixed end with the net on both lanes, where
+    /// `need` names another net of the job: a side-load from the free flank (the table's move)
+    /// would put this net on its lane alone, and no host stands behind the end to feed it.
+    fn meet_hit(&self, need: (i64, i64), st: St, edir: i64, came: i64) -> bool {
+        let (x, y, d, ex, l, r) = st;
+        let me = self.me;
+        if came != STEP || d == edir || ex != 0 || l != me || r != me {
+            return false;
+        }
+        let other = |n: i64| n > 0 && n != me && n != 255;
+        if !other(need.0) && !other(need.1) {
+            return false;
+        }
+        match self.merge(VIA_SIDE, d, edir, 1, (l, r), (EMPTY, EMPTY)) {
+            Some(got) if lanes_ok(need, got.0, got.1, me) => {}
+            _ => return false,
+        }
+        let du = d as usize;
+        let eu = edir as usize;
+        let flank = (x + DX[du], y + DY[du]);
+        let behind = (x - DX[eu], y - DY[eu]);
+        !self.blocked(flank) && !self.hops.contains_key(&behind)
     }
 }
 
@@ -213,14 +260,17 @@ fn push(
 ///
 /// `entries`: (tile, src heading, hn, ex, via, ug, L, R, down_ok bits, kind); `host_tiles`:
 /// every host's tile (a state there rides); `hops`: (tile, next, via, hn, ug, ex, L, R); `leaves`: (the free tile a host chain ends into, the chain's
-/// end); `goals`: (0, x, y, edir, needL, needR) fixed or (1, x0, y0, x1, y1, 0) tap;
+/// end); `goals`: (0, x, y, edir, needL, needR) fixed, (1, x0, y0, x1, y1, 0) tap or (2, x, y,
+/// edir or -1, needL, needR) a waypoint;
 /// `no_turn`: start states that may not turn on their first step (a drop root: its lane
-/// depends on its heading); `taken`: tiles no hop may ride into; `costs`: (belt, turn, ug,
-/// ride, max_ug, the heuristic's price of a tile); `tap_goal(i, path)`: the Python tap goal
-/// test. The moves are `physics::table()`'s: `fkroute.physics` must have run.
+/// depends on its heading); `no_jump`: start states that may not start a tunnel (a stub's
+/// target stays a plain belt); `taken`: tiles no hop may ride into; `costs`: (belt, turn, ug,
+/// ride, max_ug, the heuristic's price of a tile); `no_stub`: no stub move this leg (a net that
+/// must keep both lanes); `tap_goal(i, path)`: the Python tap goal test. The moves are
+/// `physics::table()`'s: `fkroute.physics` must have run.
 #[pyfunction]
 #[pyo3(signature = (grid, extra, tspan0, tspan1, starts, entries, host_tiles, hops, leaves, goals,
-                    targets, attach, no_turn, taken, me, costs, limit, tap_goal))]
+                    targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn lane_astar<'py>(
     grid: &Bound<'py, NativeGrid>,
@@ -236,10 +286,12 @@ pub fn lane_astar<'py>(
     targets: Vec<usize>,
     attach: Vec<T>,
     no_turn: Vec<St>,
+    no_jump: Vec<St>,
     taken: Vec<T>,
     me: i64,
     costs: (f64, f64, f64, f64, i64, f64),
     limit: usize,
+    no_stub: bool,
     tap_goal: &Bound<'py, PyAny>,
 ) -> PyResult<Option<(Vec<(St, i64)>, i64, f64)>> {
     let goals: Vec<Goal> = goals
@@ -247,6 +299,8 @@ pub fn lane_astar<'py>(
         .map(|(k, a, b, c, d, e)| {
             if k == 0 {
                 Goal::Fixed { x: a, y: b, edir: c, need: (d, e) }
+            } else if k == 2 {
+                Goal::Way { x: a, y: b, edir: c, need: (d, e) }
             } else {
                 Goal::Tap { x0: a, y0: b, x1: c, y1: d }
             }
@@ -278,6 +332,7 @@ pub fn lane_astar<'py>(
         goals,
         attach: attach.into_iter().collect(),
         no_turn: no_turn.into_iter().collect(),
+        no_jump: no_jump.into_iter().collect(),
         taken: taken.into_iter().collect(),
         me,
         phys,
@@ -348,7 +403,10 @@ pub fn lane_astar<'py>(
                         && d != (edir + 2).rem_euclid(4)
                         && (ex == 0 || d == edir)
                         && (came != STUB || d == edir)
-                        && lanes_ok(need, l, r, me)
+                        && (lanes_ok(need, l, r, me) || s.meet_hit(need, st, edir, came))
+                }
+                Goal::Way { x: tx, y: ty, edir, need } => {
+                    (x, y) == (tx, ty) && (edir < 0 || d == edir) && lanes_ok(need, l, r, me)
                 }
                 Goal::Tap { .. } => {
                     if s.goals[i].h(x, y) > 0 {
@@ -422,9 +480,10 @@ pub fn lane_astar<'py>(
             let n = (x + DX[ndu], y + DY[ndu]);
             if let Some(e) = s.entries.get(&(n, nd)) {
                 if let Some(lanes) = s.merge(e.via, nd, e.hn, e.ug, (l, r), e.content) {
-                    let arr = [lanes.0, lanes.1];
-                    let had = [e.content.0, e.content.1];
-                    let ok = (0..2).all(|ln| !(arr[ln] == me && had[ln] != me) || (e.ok >> ln) & 1 != 0);
+                    // the entry's lanes (its ok bits) must take every lane the move lands the
+                    // net's items on
+                    let recv = s.received(e.via, nd, e.hn, e.ug, (l, r));
+                    let ok = (0..2).all(|ln| (recv >> ln) & 1 == 0 || (e.ok >> ln) & 1 != 0);
                     if ok {
                         let cost = gs + if e.kind == 0 { 0.0 } else { s.ride };
                         let ns = (n.0, n.1, e.hn, e.ex, lanes.0, lanes.1);
@@ -438,7 +497,8 @@ pub fn lane_astar<'py>(
                 let ns = (n.0, n.1, nd, 0, l, r);
                 let h = hh(ns.0, ns.1);
                 push(&mut heap, &mut g, &mut parent, ns, st, STEP, cost, h);
-                for hn in [(nd + 1) % 4, (nd + 3) % 4] {
+                let stubs: &[i64] = if no_stub { &[] } else { &[(nd + 1) % 4, (nd + 3) % 4] };
+                for &hn in stubs {
                     let hu = hn as usize;
                     let b = (n.0 - DX[hu], n.1 - DY[hu]);
                     if s.blocked(b) || fixed_tiles.contains(&b) {
@@ -456,7 +516,8 @@ pub fn lane_astar<'py>(
                     }
                 }
             }
-            if ex != 0 || nd != d {
+            // a belt a stub side-loads stays a plain belt (an entrance side-loaded loses a lane)
+            if ex != 0 || nd != d || came == STUB || s.no_jump.contains(&st) {
                 continue;
             }
             let ax = (d % 2) as usize;

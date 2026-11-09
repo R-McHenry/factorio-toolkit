@@ -3,6 +3,7 @@ source, ``net=A|B`` in the record, the judge, the router's join and the routed r
 import contextlib
 import copy
 import io
+import re
 import os
 import shutil
 import tempfile
@@ -263,8 +264,9 @@ class ExampleTest(unittest.TestCase):
         lay, notes = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual((notes, r.failed), ([], {}))
-        self.assertIn("trunk 8,8 E (ore_ on the left lane, fuel on the right)",
-                      next(x for x in r.lines if x.startswith(f"routed    {PAIR}")))
+        self.assertRegex(next(x for x in r.lines if x.startswith(f"routed    {PAIR}")),
+                         r"trunk \d+ belts, \d+ underground ends, \d+ splitters \(ore_ on the left "
+                         r"lane, fuel on the right\)")
         self.assertEqual(connect.connect(r.layout, CAT, connect.endpoints(flat)).checks, [])
         rr = routed.solve(flat, r.layout, CAT)
         self.assertEqual([round(rr.util(k), 3) for k in flat.insts["smelt"].machines],
@@ -328,8 +330,10 @@ class PatchPairTest(unittest.TestCase):
         self.assertEqual((r.routed, r.again), ([], {}))
         # 28 of the pair's 29 carriers stand; the 29th, a straight belt of both lanes, became the
         # splitter, and the branch to smelt2 carries both lanes (a splitter keeps each on its own)
-        self.assertRegex(r.patched[PAIR], r"^2 -> 2, smelt2\.in1: a splitter in place of "
-                                          r"~ore_\|fuel/b\d+, \d+ belts; 28 of 29 carriers kept$")
+        m = re.match(r"^2 -> 2, smelt2\.in1: a splitter in place of ~ore_\|fuel/b\d+, \d+ belts; "
+                     r"(\d+) of (\d+) carriers kept$", r.patched[PAIR])
+        self.assertTrue(m, r.patched[PAIR])
+        self.assertEqual(int(m.group(1)), int(m.group(2)) - 1)
         self.assertEqual({e.net for e in self.new_carriers(r)}, {PAIR})
 
     def test_a_driver_of_one_net_joins_its_own_lane(self):
@@ -338,7 +342,7 @@ class PatchPairTest(unittest.TestCase):
                          .replace("net ore_:   ore -> smelt", "net ore_:   ore, ore2 -> smelt"))
         # ore_ is the left lane: its new miner side-loads onto the pair's belt from the left
         self.assertRegex(r.patched[PAIR], r"^3 -> 1, ore2\.out: \d+ belts.*, side-loaded onto the "
-                                          r"left lane of ~ore_\|fuel/b\d+; 29 of 29 carriers kept$")
+                                          r"left lane of ~ore_\|fuel/b\d+; (\d+) of \1 carriers kept$")
         new = self.new_carriers(r)
         self.assertEqual({e.net for e in new}, {"ore_"})
         self.assertTrue(all(e.key.split("/")[-1].startswith("l") for e in new))

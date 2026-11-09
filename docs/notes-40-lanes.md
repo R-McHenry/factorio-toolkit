@@ -1,4 +1,9 @@
-# notes-40-lanes: the lane router, wave 1 (N0, N1)
+# notes-40-lanes: the lane router (N0 to N4)
+
+Wave 1 (N0, N1, `claude/40-lanes`) is the first part of this file; wave 2 (N3, N4,
+`claude/40-lanes2`) is the second, "Wave 2" below.
+
+# Wave 1 (N0, N1)
 
 Branch `claude/40-lanes`, 2026-11-08/09, laptop. PLAN-4.0 part N; the spec is
 docs/DESIGN-LANE-ROUTER.md, the Python reference `fkcore/lanesearch.py`, the kernel's leg
@@ -156,3 +161,191 @@ labels and the kernel's next step.
   processes) and `mall-shared.fk` (9 nets; iron|gears on one belt, green on its own; the old
   router failed 3 of 9). No test on them yet: they need N3's wiring (a job per shared belt) and
   N4's negotiation.
+
+# Wave 2 (N3, N4)
+
+Branch `claude/40-lanes2`, 2026-11-09, laptop, fkroute 0.3.0 with this branch's `lane.rs`.
+PLAN-4.0 part N, wave 2: pairs and wide nets through the lane-state search (N3), negotiation's
+resource (N4), the two defects wave 1 left (three smelter-row pairs dearer than the enumeration,
+the two-sided furnace line's `ore_` refused), the grove case and the October bar.
+
+## What landed
+
+- **`pairs.route_lanes` is one lane-state job** (`pairs.lane_job`: ids 1 left, 2 right, belt
+  ends carrying themselves on both lanes, machine drivers as drops sized by `route._link_k` (a
+  source listed k times), the pair's consumers as `Fixed`/`Tap` goals in lanes), routed in both
+  net orders by `lanesearch.route`; the 48-part enumeration (`_laid_lanes`, `_laid_sides_first`,
+  `_side_part`, `_sides`, `_stem`, `_one_net`, `_TRIES`, `_BUDGET`) is gone. The record is
+  written from the lanes: a belt holding one net on both lanes is that net's own (`~A|B/l*`,
+  `/r*`, its drop inserters too), a belt holding a lane each, one lane only, or a stub's empty
+  root (`/z*`) is the trunk (`/b*`, `net=A|B`; a wide net's or a pin's by lane: `X|X`, `X|`,
+  `|X`); taps are the trunk's (`A+B`). `_lanes_hold` stays the judge after the fact, with the
+  same seeds.
+- **Meet points** (`lanesearch.Way`): the first net's stem may be asked to pass a tile with a
+  heading, holding its lane alone, and the tree goes on from there (non-terminal; routed before
+  the net's other goals; the kernel's goal kind 2). `route_lanes` tries no meet and `joins()`'
+  best four candidates (the old join's three-terminal ranking) for each order and keeps the
+  cheapest by the search's own prices. This closed the smelter-row gap: the search alone laid
+  A's tree with no regard for B (smelt2 29 -> 36 in wave 1; now 29 at the old root, with the
+  stub pruned below).
+- **Stub pruning** (`_prune_stubs`): where the second net entered the very belt the first net's
+  stub side-loads, `lanephys.fed` says two side feeds side-load without anything behind, so the
+  empty root goes and the belt roots the tree (`joint`; the other net's feed is kept in
+  `LaneTree.feeds_in` so the tree's own lanes stay right). SMELT: 30 -> 29 carriers, the old
+  two-sided root.
+- **The meet at the end** (`LaneTree.meet_end`, `_meet_hit`, the kernel's `meet_hit`): a Fixed
+  end reached by a turn, the net on both lanes, is provisionally met when the goal names the
+  other net on the other lane and that flank is free; `_host_entries` then lets the other net
+  enter a chain's end that turns (the table gives the content: the host's items on its lane
+  alone, `_down_ok(content=)`). This is the grove case: a pair's trunk is one tile between the
+  module port and the Stack's foot; no stub fits, both nets side-load the end.
+- **Physics the search did not know, found by the judge:** a stub's target is a plain belt (the
+  leg jumped right after a STUB and the entrance lost the closed side's lane: `came == STUB` and
+  `no_jump`, in the kernel too; wave 1's "ore3/c0 breaks the lanes" class); a move that blocks a
+  lane carrying items is no move (`_merge`/`merge` read the table's `blocked`; red-chain's
+  `cu1|fe1` side-loaded an underground end with both lanes full and the judge refused it); a
+  stub on the way to the consumers squeezes a net onto one lane for good (nothing attaching
+  upstream fills the other again), so a net whose drivers "do not fill the lanes" is routed once
+  more with no stub (`no_stub`, a leg flag and a kernel parameter).
+- **Hands and flow:** drops use `route._HANDS[-1]` (fast, then long: the plain inserter has no
+  filter slot, which lost `split`'s filtered loaders), the short hands first and a long one only
+  where no short one routes (`LaneJob.rungs`, as `route._passes`) or the driver's flow fits one
+  (`hands_of`, from `_NEED`); a `Tap` carries a `need` (a wide net's taps want both lanes, a pin's
+  the other lane empty, a pair's both nets: the judge asked that, the search never did); a wide
+  net's drivers fill one lane to its capacity and then the other (`LaneJob.rates`, `cap` from
+  `_widen`'s `_driver_rate`; `_full_lanes` masks the full lane's entries and drops for the next
+  driver, the unmasked search the fallback; the leg checks an entry's `ok` bits on the lanes the
+  move lands the items on, `_received`, in the kernel too), which replaces 2.0.54's `_halves`
+  (gone, with `_one_net`): `_widen` puts every driver in one part (N3b). Two flow facts the
+  search has no model for are rules on a rated net: its stem lays no stub (a stub squeezes
+  everything attached upstream onto one lane, which the loads counted at the attachments do not
+  see: the one-sided furnace line's plates all on L with the labels still saying both lanes),
+  and no leg starts with a splitter (it halves the flow to each branch: 14 furnaces downstream
+  of one output starved on 7.5/s). Both found by `routed.solve` on test_width2, not by the
+  judge, which reads labels, not amounts.
+- **N4:** `route._holds` keys a belt's resource as its lane slots `(x, y, lane)` (by its
+  `net=`), everything else as the tile; `_negotiate` counts and clashes by resource (a
+  forbidden tile covers both slots), prices and history stay per tile (the kernel's `soft` is
+  per tile: the most of the tile's slots). Nothing rides across nets yet (a job's hosts are its
+  own trees), so no two nets hold one tile today: the granularity is inert until N5/N2 record a
+  ride's holds, and is there so a rider on a host's free lane does not clash with the host.
+- `compiled.ROUTER` 3.1 -> 4.0 (every stored unit is laid again once). `tools/lane_measure.py`
+  now records what `route_lanes` lays (the comparison with the enumeration is this file's wave-1
+  table). Tests: `test_lane_state`'s stub test takes the pruned and the meet-at-the-end forms,
+  `test_lane_goal`'s wide net needs no stub, `test_width2`'s line reads "every driver onto both
+  lanes", `test_lanes_pairs`' example and patch regexes no longer pin carrier counts,
+  `test_compiled` reads router 4.0. EXAMPLES.md quotes the new summaries (six examples changed
+  entity counts) and shared-belt's route line.
+
+## The measurement (tools/lane_measure.py, native leg)
+
+The nine modules (test_lanes_pairs, test_lane_goal, test_port_pairs, test_width2, test_stacks,
+test_smelter_array, test_stack_auto, test_split_lanes, test_lanes_check), every distinct pair job,
+against this file's wave-1 `route_lanes` columns (the enumeration; same job order, the boxes
+tell the jobs apart):
+
+| job | kind | box | wave 1 route_lanes: carriers / cost | now: carriers / cost | s | first | meet | shared |
+|---|---|---|---|---|---|---|---|---|
+| ore_\|fuel | pair | 30x27 | 24 / 28.0 | 23 / 27.0 | 0.287 | ore_ | 8,8 E | 7 |
+| ore_\|fuel | pair | 31x29 | 29 / 33.0 | 29 / 33.0 | 0.213 | ore_ | 12,2 W | 18 |
+| ore_\|fuel | pair | 31x29 | 41 / 47.0 | 40 / 46.0 | 0.341 | ore_ | 12,4 S | 27 |
+| plates | wide | 88x51 | 147 / 133.0 | 160 / 140.0 | 0.32 |  |  |  |
+| ore_ | wide | 88x51 | 177 / 167.0 | 131 / 101.0 | 0.224 |  |  |  |
+| ore_\|fuel | pair | 25x35 | 31 / 38.0 | 35 / 38.0 | 0.206 | fuel |  | 29 |
+| ore_\|fuel | pair | 25x35 | 34 / 42.0 | 39 / 43.0 | 0.181 | fuel | 12,3 N | 31 |
+| plates | pin | 23x35 | 16 / 16.0 | 14 / 14.0 | 0.008 |  |  |  |
+| plates | pin | 23x35 | 16 / 16.0 | 16 / 16.0 | 0.005 |  |  |  |
+| plates | wide | 68x51 | 114 / 98.0 | 127 / 111.0 | 0.238 |  |  |  |
+| ore_ | wide | 71x50 | FAIL (171 / 177.0) | 156 / 142.0 | 0.153 |  |  |  |
+| ci\|pl | pair | 29x35 | 22 / 28.0 | 19 / 21.0 | 0.142 | ci | 38,22 N | 11 |
+| fe_a\|ge_a | pair | 30x36 | 26 / 24.0 | 26 / 24.0 | 0.097 | fe_a |  | 12 |
+| eng\|sul | pair | 21x8 | 18 / 15.0 | 15 / 12.0 | 0.059 | eng | 4,2 E | 7 |
+| blue_engine_unit\|blue_advanced_circuit | pair | 21x14 | 23 / 19.0 | 21 / 17.0 | 0.1 | blue_engine_unit | 4,2 E | 12 |
+| ore_\|fuel | pair | 22x25 | 15 / 13.0 | 15 / 13.0 | 0.1 | ore_ | 2,5 E | 9 |
+
+16 of 16 routed (wave 1's search: 15, the enumeration: 16); carriers 866, cost 798, against the
+enumeration's 733 / 717 on its 15 plus the job it failed (171 / 177). Per job: the pairs cheaper or
+equal but `two_ports` (34 -> 39 carriers, 42 -> 43), the wide `ore_` nets much cheaper (177 -> 131,
+171 -> 156 and routed), the wide `plates` nets dearer (147 -> 160, 114 -> 127): their 24 furnaces all
+stand on one side of the belt, so half of them must reach the other lane by a belt of their own
+(the lanes filled by capacity; the enumeration's two groups paid the same kind of price with a join).
+Every wide net carries its 15/s on both lanes (test_width2). Seconds 4.7 over 27 calls against the
+enumeration's 22 s on the same modules (wave 1's table).
+
+## The grove case (N3c)
+
+`lab-session\fk-run2\lab\grove` copied, `out/` and `grove.fkp` deleted, the `@` hints inside
+`module Grove` stripped, then `fk layout grove.fk Grove --write` (0.6 s, fkroute: the four
+Stacks at y 17, their feet one tile above the ports) and `python tools/buildbench.py <copy>
+--in-place --script lab.build.fkb --to write_layout`:
+
+- wave 1's router: 57 routed, 3 pairs failed ("no side-load point on the stem of 4 belts" with
+  the enumeration; "cannot reach g0" with the search before the meet at the end);
+- now: `grove: 60 routed, 0 failed, 1 pass`; `76 nets: 76 connected, 0 open, 0 unrouted; 0
+  SPILL`; 0 WRONG-LANE; the route step 0.5-1.1 s over five builds, the whole build to write_layout 0.9-1.9 s; each
+  pair's trunk is one belt (`g/cu0_|g/fe0_: trunk 1 belts ... g/cu0_: 3 belts; g/fe0_: 3 belts;
+  1 belt tiles shared`);
+- carriers: **204 belt carriers** (252 route carriers with 48 inserters) against the hand
+  layout's 256 belt carriers (304 with its 48 inserters).
+
+## The October bar (line11.fk, mall-shared.fk)
+
+Routed today's way (`route.route_layout` on the file, no negotiation, Python leg):
+
+| file | nets | routed | failed | belt carriers | inserters | s |
+|---|---|---|---|---|---|---|
+| mall-shared | 9 | 8 | 1 (`fe`: none of 8 hubs routes) | 146 | 24 | 6.8 |
+| line11 | 12 | 12 | 0 | 179 | 30 | 2.4 |
+
+Neither is a pair job: their nets are plain nets that the October router let *share* belts
+(iron|gears on one belt, two belts of four materials; 99-111 entities on line11, 9 of 9 on
+mall-shared against the old router's 6). What the lane search needs to route them as the branch
+did is not N3's pairing but **hosts from other nets' standing carriers** (N2: after each net
+lands in a unit, its carriers with a free lane are the next nets' hosts, priced `ride`) and a
+`shared` line per belt; with that, `fe` can ride `gear`'s belt instead of failing, and N4's
+`(tile, lane)` holds become live. That is N2/N5 work, recorded as open.
+
+## N4: negotiation measured
+
+`FK_NEGOTIATE=1` against the default on the real workload and the units test (this branch,
+native leg):
+
+| workload | plain | negotiated |
+|---|---|---|
+| grove copy, `buildbench --to write_layout`: the route step (three builds each) | 0.8, 0.9, 1.1 s (60 routed, 0 failed) | 1.1, 0.6, 0.5 s (60 routed, 0 failed) |
+| grove copy: belt carriers in grove.fkp | 204 | 204 |
+| `tests.test_route_units` (3 tests, wall) | 2.1 s | 2.6 s |
+
+Routes are the same (grove: the same 204 carriers, 76/76); the times are within the laptop's noise of each other (the units test 1.2x). Within the 1.5x rule,
+but the resource change is inert until nets ride other nets' belts (above), so negotiation stays
+**opt-in** (`FK_NEGOTIATE=1`): switching the default on a measurement that cannot show the
+feature's effect would be a change without a reason. To decide it: the same two numbers once N5
+lets a net ride another's lane, on the grove copy and a bay of the megabelt.
+
+## Checks
+
+`FK_NATIVE=check` (both legs, raising on a difference) on test_lane_state, test_lanes_pairs,
+test_lane_goal, test_port_pairs, test_width2, test_stacks: no difference (every kernel change,
+`Way`, `no_jump`, `meet_hit`, the blocked lane, the received lanes, `no_stub`, mirrored step for
+step). Modules green at the end: the nine above plus test_compiled, test_native,
+test_route_units, test_examples_docs (the summaries re-quoted). Not run: the merge set (the
+integrating session's).
+
+## Open after wave 2
+
+- **N5, m2m:** `LeftTap` as the drop rule's lane choice; ribbons keep their bundle search.
+- **Hosts from other nets (N2):** a job's hosts are its own trees; the unit's standing carriers
+  with a free lane are not offered yet. Line11 and mall-shared wait on this; so does N4's
+  granularity (a ride's `(tile, lane)` hold).
+- **A splitter branch off a host** (October A6e), **riding through a splitter** as a chosen move
+  (a free ride today), **FOREIGN passengers** carried off a host (a ride leaves only when the net
+  is alone aboard), **rip-up rounds** (steiner's improve rounds; the meet points took their place
+  for pairs: a rip-up of the first net cannot improve on a tree that was already optimal without
+  the second, as the smelt2 case showed), `k > 1` taps on the lane goal reuse TapSink's
+  geometry, arms not.
+- **One job still a belt dearer than the enumeration:** test_port_pairs' `two_ports` (43 against
+  42): the old root at 9,3 N is not among `joins()`' first four candidates and the search's
+  prices (turns, rides) pick 12,3 N; six or eight candidates do not reach it either (eight gives
+  36 carriers at search cost 44). Every other measured job is cheaper or equal.
+- **Flow in the search:** a wide net's lanes are balanced by capacity (fill one lane, then the
+  other), not by equal split; the rates report says where a lane is too thin.
