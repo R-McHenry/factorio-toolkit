@@ -1,0 +1,23 @@
+# compact.fk: a sealed module laid out loose in a frame far bigger than it needs, for fk compact.
+# The beacon touches the gear assembler, so the two move as one body; the pipe assembler is a
+# body of its own. The squeeze pulls the bodies toward the frame's centre under the layout
+# Lagrangian, then makes the box round them (plus a margin) the new frame, the ports following
+# their partners along their sides, and repeats while the frame shrinks.
+# Run:  fk compact compact.fk Spread          fk compact compact.fk Spread --write
+# Expect: `compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; ...`, one
+# `squeeze` line per round, the frame shrinking from 40x30.
+kind Beacon = Entity<name=beacon, modules=speed-module-2>
+
+module Spread size 40x30 {
+  port i : in iron-plate @n5
+  port gears : out iron-gear-wheel @s30
+  port pipes : out pipe @e25
+  g = Assembler<recipe=iron-gear-wheel> @(4, 6)
+  b = Beacon @(7, 6)
+  h = Assembler<recipe=pipe> @(30, 20)
+  net a: i -> g, h
+  net c: g -> gears
+  net d: h -> pipes
+}
+
+s = Spread @(0, 0)

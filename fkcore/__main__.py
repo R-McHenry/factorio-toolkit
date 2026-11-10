@@ -16,6 +16,9 @@ use the game link, and only with FK_LINK=on)
                                           drills a rate takes, per item of its recipe tree
     layout FILE.fk [--render]             expand placed instances into FILE.fkp (the writer
                                           refuses a layout that breaks an invariant)
+    compact FILE.fk [MODULE ...] [--write] [--world] [--build FKB --loop N]
+                                          squeeze sealed modules round what they hold, re-place
+                                          the world, build and keep the best routed round
     explain FILE.fk INST                  one instance as a template and as entities and nets
     explain FILE.fk NET                   one net: its items, its ends, its buffers, and what
                                           limits it (limited "...")
@@ -2038,6 +2041,27 @@ def main(argv=None):
                          "(real -> estimated), its negotiation history (FK_NEGOTIATE=1 builds) "
                          "seeds the price field, and the placed instances move (--all); then "
                          "fk build again")
+    cm = sub.add_parser("compact", description="52-compact: squeeze sealed modules round what "
+                        "they hold (the layout Lagrangian with a pull toward the frame's centre, "
+                        "the frame shrunk to its bodies plus a margin, fkcore.compact); --world "
+                        "re-places them round what is pinned; --build FKB --loop N builds on "
+                        "paper after each round and keeps the best round that routes")
+    cm.add_argument("file")
+    cm.add_argument("modules", nargs="*", help="the sealed modules to squeeze (default: every "
+                    "top-level sealed module with placed instances inside)")
+    cm.add_argument("--pull", type=int, default=200, help="milli-tiles per tile per 100 tiles "
+                    "of footprint (default 200)")
+    cm.add_argument("--gap", type=int, default=1, help="free tiles between two bodies (default 1)")
+    cm.add_argument("--margin", type=int, default=2, help="free tiles round the bodies inside "
+                    "the frame (default 2)")
+    cm.add_argument("--squeezes", type=int, default=12, help="squeezes per module at most")
+    cm.add_argument("--jobs", type=int, default=8, help="modules squeezed at once (default 8)")
+    cm.add_argument("--write", action="store_true", help="write sizes, ports and hints")
+    cm.add_argument("--world", action="store_true", help="then re-place the top level "
+                    "(fk layout FILE --all --write)")
+    cm.add_argument("--build", default=None, metavar="FKB", help="the loop: build FKB on paper "
+                    "(--to write_layout) after every round")
+    cm.add_argument("--loop", type=int, default=3, help="rounds of the loop (default 3)")
     ct = sub.add_parser("contract", description="every sealed module's contract: each port's "
                         "direction, item, rate at full speed, where it crosses and what it got "
                         "(fkcore.contract)")
@@ -2439,6 +2463,9 @@ def main(argv=None):
         return _migrate_surface(a)
     if a.cmd == "migrate-origins":
         return _migrate_origins(a, cat)
+    if a.cmd == "compact":
+        from . import compact as compactmod
+        return compactmod.main(a, cat)
     if a.cmd in ("merge", "insert", "chests-to-net", "net-to-chests"):
         return _rewire(a)
     if a.cmd == "measure":
