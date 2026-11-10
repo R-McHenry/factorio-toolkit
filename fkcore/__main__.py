@@ -2054,7 +2054,7 @@ def main(argv=None):
     cm.add_argument("--gap", type=int, default=1, help="free tiles between two bodies (default 1)")
     cm.add_argument("--margin", type=int, default=2, help="free tiles round the bodies inside "
                     "the frame (default 2)")
-    cm.add_argument("--squeezes", type=int, default=12, help="squeezes per module at most")
+    cm.add_argument("--squeezes", type=int, default=20, help="squeezes per module at most")
     cm.add_argument("--jobs", type=int, default=4, help="modules squeezed at once (default 4)")
     cm.add_argument("--write", action="store_true", help="write sizes, ports and hints")
     cm.add_argument("--world", action="store_true", help="then re-place the top level "

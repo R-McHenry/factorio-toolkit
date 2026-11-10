@@ -1144,17 +1144,19 @@ fk compact compact.fk Spread
 
 ```
 compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; pull 200, gap 1, margin 2
-  squeeze 1: frame 40x30 -> 12x16 (84.0% less), estimated belts 97, 11 sweeps
+  squeeze 1: frame 40x30 -> 12x16 (84.0% less), estimated belts 97, 10 sweeps
   squeeze 2: frame 12x16 -> 12x14 (12.5% less), estimated belts 20, 8 sweeps
   squeeze 3: frame 12x14 -> 12x14 (0.0% less), estimated belts 16, 5 sweeps
+  squeeze 4: frame 12x14 -> 8x10 (52.4% less, forced), estimated belts 11, 8 sweeps
+  squeeze 5: frame 8x10 -> 8x10 (0.0% less), estimated belts 10, 4 sweeps
 ```
 
-(each `squeeze` line ends with its seconds). With `--write` it prints `wrote 6 lines into
-compact.fk: size 12x14` and the file holds `module Spread size 12x14`, the ports at `@n5`, `@s6`
-and `@e11`, `g` at `@(4, 2)`, `b` at `@(7, 2)` and `h` at `@(5, 7)`. Built on a 60x60 plot the
+(each `squeeze` line ends with its seconds). With `--write` it prints `wrote 7 lines into
+compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@n4`, `@s6`
+and `@e9`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
 loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 114 entities, 105
 edges, 0 underground pairs` (97 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0
-open, 0 unrouted; 0 SPILL; 24 entities, 19 edges, 2 underground pairs` (11).
+open, 0 unrouted; 0 SPILL; 24 entities, 20 edges, 3 underground pairs` (12).
 
 **The idea.** The layout Lagrangian above, with one more term: a **pull** on every body toward the
 frame's centre, its footprint times its distance (`--pull`, milli-tiles per tile per 100 tiles of
@@ -1165,8 +1167,12 @@ body never turns, and keeps `--gap` free tiles (default 1) from every other one,
 pole or a belt needs. After the sweeps, the box round the bodies (footprints and belt ends) grown
 by `--margin` (default 2) becomes the new frame, and each port slides along its own side to face
 its partner's belt end inside (`gears` from `@s30` to `@s6`). It squeezes again in the smaller
-frame until a squeeze takes less than 1 %, a body fits nowhere, or a net cannot reach its
-consumers. Without a module it squeezes every sealed module of the top level that holds placed
+frame; when a squeeze takes less than 1 % (a body held at the edge by its port's belt, squeeze 3)
+the next one is **forced**: the frame loses a twenty-fifth of each side (two tiles at least) at
+each end, the bodies it no longer holds inside the margin are placed again where they fit nearest
+their partners, and the ports slide in with the edge. A squeeze where a body fits nowhere or a net
+cannot reach its consumers goes back to the frame before and stops (here the next frame, 4x6,
+would leave no room for the margin). Without a module it squeezes every sealed module of the top level that holds placed
 modules (a river's columns, the core's stacks; not a mine on ore or an oil field on its wells).
 `--world` then takes the squeezed modules' `@(x, y)` off the top level and lets the territory
 placer (`fk layout FILE --write`) place them again round what is pinned. `--build FKB --loop N`

@@ -64,8 +64,8 @@ class CParams:
     pull: int = 200            # layout.Params.pull of the first squeeze
     gap: int = 1               # free tiles between two bodies
     margin: int = 2            # free tiles between the bodies and the frame's edge
-    rounds: int = 12           # squeezes at most
-    sweeps: int = 15           # the Lagrangian's cap per squeeze (the next squeeze goes on)
+    rounds: int = 20           # squeezes at most
+    sweeps: int = 10           # the Lagrangian's cap per squeeze (the next squeeze goes on)
     steps: tuple = (8, 4, 2, 1)
     min_gain: int = 10         # per mille of the frame's area a squeeze must take, or it stops
     jobs: int = 4              # modules squeezed at once, each in a process of its own
@@ -197,6 +197,10 @@ def _place_ports(c, at, w, h):
     its partners inside (bodies at ``at``), two tiles at least from the next port on its side, in
     the order the ports stood."""
     spec = c.spec
+    occupied = set()
+    for i, a in at.items():
+        if a is not None:
+            occupied.update((a[0] + dx, a[1] + dy) for dx, dy in spec.insts[i].shapes[0][0])
     want = {}
     for pi, key, side in c.ports:
         cur = spec.insts[pi].shapes[0][1][0][0]
@@ -205,7 +209,7 @@ def _place_ports(c, at, w, h):
             if not any(i == pi for i, _g, _d in net.terms):
                 continue
             for i, g, _d in net.terms:
-                if i == pi or at[i] is None:
+                if i == pi or at.get(i) is None:     # another port: no body to face
                     continue
                 for dx, dy in spec.insts[i].shapes[0][1][g]:
                     t = (at[i][0] + dx, at[i][1] + dy)
@@ -233,8 +237,18 @@ def _place_ports(c, at, w, h):
             for e in reversed(ks):
                 e[1] = min(e[1], nxt - 2)
                 nxt = e[1]
+        taken = set()
         for pi, k in ks:
-            out[pi] = _port_tile(side, max(0, k), w, h)
+            k = max(0, k)
+            for d in range(along):               # off a body's tile, nearest first
+                hit = [kk for kk in (k + d, k - d) if 0 <= kk < along
+                       and _port_tile(side, kk, w, h) not in occupied
+                       and _port_tile(side, kk, w, h) not in taken]
+                if hit:
+                    k = hit[0]
+                    break
+            taken.add(_port_tile(side, k, w, h))
+            out[pi] = _port_tile(side, k, w, h)
     return out
 
 
@@ -242,15 +256,43 @@ def _reach_all(res, c):
     return not res.unreached and all(res.at[i] is not None for i in range(len(c.bodies)))
 
 
+def _state(c):
+    """A copy of what a squeeze changes: the bodies' and ports' spec instances, the box, the
+    frame and the shifts."""
+    return ([(si.at, si.shapes) for si in c.spec.insts], c.spec.box, c.size, list(c.shift))
+
+
+def _restore_state(c, st):
+    insts, box, size, shift = st
+    for si, (at, shapes) in zip(c.spec.insts, insts):
+        si.at, si.shapes = at, shapes
+    c.spec.box, c.size, c.shift = box, size, list(shift)
+
+
+def _set_ports(c, tiles):
+    for pi, _key, _side in c.ports:
+        c.spec.insts[pi].shapes = [([], [[tiles[pi]]])] * 4
+
+
 def squeeze(c, cp=None):
     """Shrink ``c``'s frame round its bodies, squeeze by squeeze (the module docstring); ``c`` is
     left at the last squeeze where every body fits and every net reaches its consumers. ->
-    the report lines."""
+    the report lines.
+
+    A squeeze places with the pull and makes the box round the bodies (plus the margin) the
+    frame. When that takes less than ``min_gain`` (a body held at the edge by its port's belt),
+    the next squeeze is **forced**: the frame shrinks by a twenty-fifth of each side (two tiles at
+    least) at each end, the bodies it no longer holds inside its margin are taken off and placed
+    again where they fit nearest their partners (the layout's start), and the ports slide in with the edge. A
+    forced squeeze where a body fits nowhere or a net is unreached goes back to the frame before
+    and stops."""
     cp = cp or CParams()
     spec = c.spec
     nb = len(c.bodies)
     out = []
     w, h = c.size
+    good = _state(c)
+    forced = None                 # (the frame before it) while a forced squeeze is pending
     for r in range(cp.rounds):
         spec.params = Params(sweeps=cp.sweeps, steps=tuple(cp.steps), pull=cp.pull, gap=cp.gap)
         t0 = time.perf_counter()
@@ -258,8 +300,11 @@ def squeeze(c, cp=None):
         took = time.perf_counter() - t0
         if not _reach_all(res, c):
             nofit = sum(1 for i in range(nb) if res.at[i] is None)
-            out.append(f"squeeze {r + 1}: {nofit} bodies fit nowhere, "
-                       f"{len({n for n, _t in res.unreached})} nets unreached in {w}x{h}: stop")
+            unreached = len({n for n, _t in res.unreached})
+            _restore_state(c, good)
+            out.append(f"squeeze {r + 1}: {nofit} bodies fit nowhere, {unreached} nets unreached "
+                       f"in {w}x{h}: back to {c.size[0]}x{c.size[1]}, stop")
+            forced = None
             break
         xs, ys = [], []
         for i in range(nb):
@@ -277,28 +322,44 @@ def squeeze(c, cp=None):
         bx1, by1 = min(w, max(xs) + 1 + m), min(h, max(ys) + 1 + m)
         nw, nh = bx1 - bx0, by1 - by0
         belts = sum(max(0, v) for v in res.after) // layout.MILLI
-        gain = 1000 - (nw * nh * 1000) // max(1, w * h)
-        # the bodies keep the squeeze's places, moved into the new frame's corner
-        moved = []
+        ref = forced or (w, h)
+        gain = 1000 - (nw * nh * 1000) // max(1, ref[0] * ref[1])
+        out.append(f"squeeze {r + 1}: frame {ref[0]}x{ref[1]} -> {nw}x{nh} ({gain / 10:.1f}% less"
+                   f"{', forced' if forced else ''}), estimated belts {belts}, {res.sweeps} sweeps, "
+                   f"{took:.1f} s")
+        forced = None
         for i in range(nb):
             x, y, _rot = res.at[i]
-            moved.append((x - bx0, y - by0, 0))
-        out.append(f"squeeze {r + 1}: frame {w}x{h} -> {nw}x{nh} ({gain / 10:.1f}% less), "
-                   f"estimated belts {belts}, {res.sweeps} sweeps, {took:.1f} s")
-        for i in range(nb):
+            spec.insts[i].at = (x - bx0, y - by0, 0)
             ox, oy = c.bodies[i].origin
-            c.shift[i] = (moved[i][0] - ox, moved[i][1] - oy)
-            spec.insts[i].at = moved[i]
-        tiles = _place_ports(c, {i: spec.insts[i].at for i in range(nb)}, nw, nh)
-        for pi, _key, _side in c.ports:
-            t = tiles[pi]
-            spec.insts[pi] = SpecInst(spec.insts[pi].name, [([], [[t]])] * 4, (0, 0, 0), False)
-        spec.box = (0, 0, nw, nh)
-        spec.blocked = []
+            c.shift[i] = (x - bx0 - ox, y - by0 - oy)
+        _set_ports(c, _place_ports(c, {i: spec.insts[i].at for i in range(nb)}, nw, nh))
+        spec.box, spec.blocked = (0, 0, nw, nh), []
         w, h = nw, nh
         c.size = (w, h)
-        if gain < cp.min_gain:
+        good = _state(c)
+        if gain >= cp.min_gain or r + 1 >= cp.rounds:
+            continue
+        # forced: a twenty-fifth of each side off each end
+        sx, sy = max(2, w // 25), max(2, h // 25)
+        fw, fh = w - 2 * sx, h - 2 * sy
+        if fw <= 2 * m or fh <= 2 * m:
             break
+        held = {}
+        for i in range(nb):
+            x, y, _rot = spec.insts[i].at
+            nx, ny = x - sx, y - sy
+            tiles, groups = spec.insts[i].shapes[0]
+            pts = list(tiles) + [t for g in groups for t in g]
+            inside = all(m <= nx + dx < fw - m and m <= ny + dy < fh - m for dx, dy in pts)
+            spec.insts[i].at = (nx, ny, 0) if inside else None
+            held[i] = spec.insts[i].at
+        _set_ports(c, _place_ports(c, held, fw, fh))
+        spec.box = (0, 0, fw, fh)
+        forced = (w, h)
+        w, h = fw, fh
+    if forced:                    # the rounds ran out on a forced frame no squeeze placed
+        _restore_state(c, good)
     c.log.extend(out)
     return out
 
@@ -428,7 +489,11 @@ def compact_file(path, cat, modules=None, cp=None, write_=False, log=print, jobs
         with ProcessPoolExecutor(max_workers=min(jobs, len(mods))) as ex:
             futs = {m: ex.submit(_squeeze_one, os.path.abspath(path), m, dict(cp.__dict__))
                     for m in mods}
-            done = {m: f.result() for m, f in futs.items()}
+            for m, f in futs.items():
+                try:
+                    done[m] = f.result()
+                except Exception as exc:          # one module's failure is its line, not the run's
+                    done[m] = exc
     got = {}
     for mod in mods:
         try:
@@ -439,6 +504,9 @@ def compact_file(path, cat, modules=None, cp=None, write_=False, log=print, jobs
             continue
         old = c.size
         log(_head(c, cp))
+        if isinstance(done.get(mod), Exception):
+            log(f"  failed: {type(done[mod]).__name__}: {done[mod]}")
+            continue
         if mod in done:
             lines, size, shift, tiles = done[mod]
             c.size, c.shift = tuple(size), [tuple(s) for s in shift]
