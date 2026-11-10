@@ -34,9 +34,11 @@ the world, builds on paper (``fk build FKB --to write_layout``), reads the resul
 (``report_checks``: nets unrouted; the layout: entities, belts, poles, beacons, roboports, used
 tiles, the box round the modules) and keeps the round when every net routed. The rounds run loose
 to tight (``schedule``: the first a tile looser in gap and margin, then the margin a tile tighter
-each round, the pull doubling); a round that leaves a net unrouted restores the last good round's
-files and stops. Every round's sources, layout and numbers stand in ``compact/rN`` beside the file, the
-best in ``compact/best``.
+each round, the pull doubling). Each squeezed module is built alone first (``alone_build``); one
+that leaves a net unrouted alone, or on its own level in the world, is squeezed again from the
+best round's file a tile looser (its slack, up to ``max_slack``, then frozen). A net unrouted only
+on the top level restores the last good round's files and stops. Every round's sources, layout
+and numbers stand in ``compact/rN`` beside the file, the best in ``compact/best``.
 
 Stdlib only; the Lagrangian runs in the kernel when it has ``pull`` (fkroute 0.5), else Python.
 """
@@ -69,6 +71,7 @@ class CParams:
     steps: tuple = (8, 4, 2, 1)
     min_gain: int = 10         # per mille of the frame's area a squeeze must take, or it stops
     jobs: int = 4              # modules squeezed at once, each in a process of its own
+    max_slack: int = 2         # the loop: tiles a module that fails alone may loosen by
 
 
 @dataclass
@@ -446,7 +449,7 @@ def squeeze(c, cp=None):
                 spec.insts[pi].shapes = sh
             spec.box = (0, 0, w, h)
         if got is None:
-            out.append(f"  no frame a twenty-fifth smaller holds the bodies pushed in: stop")
+            out.append("  no frame a twenty-fifth smaller holds the bodies pushed in: stop")
             break
         forced = (w, h)
         w, h = got
@@ -870,11 +873,13 @@ def _save(state_path, state):
 
 def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print, to="write_layout"):
     """The compaction loop with the build (the module docstring). A round squeezes every module
-    not frozen, re-places the world, builds and reads it. Every net routed: the round is the
-    best. Else each module whose own level left a net unrouted (the route step's ``level``
-    lines) goes back to the best round's file and is frozen there, the others go on tightening;
-    a failure only on the top level puts every file back and stops. -> the best round's number
-    (0: the start) and every round's numbers."""
+    not frozen and builds each alone: one that leaves a net unrouted alone goes back to the best
+    round's file and is squeezed again with gap and margin a tile looser (its slack), frozen
+    there past ``cp.max_slack``. Then the round re-places the world, builds and reads it. Every
+    net routed: the round is the best. Else each module whose own level left a net unrouted (the
+    route step's ``level`` lines) goes back to the best round's file, a tile looser next round,
+    the others go on tightening; a failure only on the top level puts every file back and
+    stops. -> the best round's number (0: the start) and every round's numbers."""
     from .elaborate import elaborate_file
     cp = cp or CParams()
     folder = os.path.dirname(os.path.abspath(path))
@@ -908,23 +913,41 @@ def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print, to="write_l
     for level in schedule(cp, rounds):
         k = len(state["rounds"])
         rcp = CParams(**{**cp.__dict__, **level})
+        slack = state.setdefault("slack", {})
+        best = os.path.join(root, "best")
         active = [m for m in every if m not in state["frozen"]]
         log(f"round {k}: pull {rcp.pull}, gap {rcp.gap}, margin {rcp.margin}; squeezing "
             f"{', '.join(active) or 'nothing'}" + (f"; frozen {', '.join(state['frozen'])}"
-                                                   if state["frozen"] else ""))
-        if active:
-            compact_file(path, cat, active, rcp, True, log=lambda s: log("  " + s), jobs=rcp.jobs)
-            gate = alone_gate(path, active, os.path.join(root, f"alone-r{k}"), log=log)
-            best = os.path.join(root, "best")
+                                                   if state["frozen"] else "")
+            + (f"; slack {json.dumps(slack)}" if slack else ""))
+        todo, tries = list(active), 0
+        while todo:
+            by = {}
+            for m in todo:
+                by.setdefault(slack.get(m, 0), []).append(m)
+            for s, ms in sorted(by.items()):
+                scp = CParams(**{**rcp.__dict__, "gap": rcp.gap + s, "margin": rcp.margin + s})
+                compact_file(path, cat, ms, scp, True, log=lambda t: log("  " + t), jobs=scp.jobs)
+            tag = f"{k}" + (f"-{tries}" if tries else "")
+            gate = alone_gate(path, todo, os.path.join(root, f"alone-r{tag}"), log=log)
+            state.setdefault("alone", {})[tag] = gate
+            again = []
             for m, got in gate.items():
-                if got.get("exit") or got.get("unrouted", 1) or got.get("open", 1):
-                    if files.get(m):
-                        shutil.copy2(os.path.join(best, files[m]), os.path.join(folder, files[m]))
+                if not (got.get("exit") or got.get("unrouted", 1) or got.get("open", 1)):
+                    continue
+                if files.get(m):          # the best round's file, squeezed again a tile looser
+                    shutil.copy2(os.path.join(best, files[m]), os.path.join(folder, files[m]))
+                slack[m] = slack.get(m, 0) + 1
+                if slack[m] > cp.max_slack:
                     if m not in state["frozen"]:
                         state["frozen"].append(m)
                     log(f"  {m} alone: not routed: back to round {state['best']}'s file, frozen")
-            state.setdefault("alone", {})[str(k)] = gate
+                else:
+                    again.append(m)
+                    log(f"  {m} alone: not routed: again from round {state['best']}'s file, "
+                        f"gap and margin {slack[m]} looser")
             _save(state_path, state)
+            todo, tries = again, tries + 1
         code = world(path, cat, every, log=lambda s: log("  " + s))
         if code:
             log(f"  the world placer failed ({code}): stop")
@@ -955,9 +978,11 @@ def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print, to="write_l
         for m in bad:
             if files.get(m):
                 shutil.copy2(os.path.join(best, files[m]), os.path.join(folder, files[m]))
-            if m not in state["frozen"]:
+            slack[m] = slack.get(m, 0) + 1
+            if slack[m] > cp.max_slack and m not in state["frozen"]:
                 state["frozen"].append(m)
-        log(f"  {', '.join(bad)}: back to round {state['best']}'s file, frozen")
+        log(f"  {', '.join(bad)}: back to round {state['best']}'s file, a tile looser next "
+            f"round (frozen past {cp.max_slack})")
         _save(state_path, state)
     return state.get("best", 0), state["rounds"]
 

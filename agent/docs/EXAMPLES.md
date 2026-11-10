@@ -1184,7 +1184,8 @@ is the whole loop on paper: squeeze, build each squeezed module alone (its own p
 `report_checks` and the layout, round after round, loose to tight (the first round a tile looser
 in gap and margin, then the margin a tile tighter each round, the pull doubling). A module that
 leaves a net unrouted alone, or on its own level in the world (the route's `level` lines), goes
-back to the best round's file and is frozen there; the others go on tightening. A net unrouted
+back to the best round's file and is squeezed again with gap and margin a tile looser (two at
+most, then it is frozen there); the others go on tightening. A net unrouted
 only on the top level puts the best round's sources back and stops. Every round's sources,
 `.fkp` and numbers stand in `compact\rN` beside the file and `compact\state.json`, the best round
 that routed every net in `compact\best`.
