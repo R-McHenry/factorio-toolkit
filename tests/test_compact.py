@@ -71,27 +71,11 @@ class BodyTest(unittest.TestCase):
         self.assertEqual(compact.bodies_of(spec, skip={3}), [[0, 1], [2]])
 
 
-SPREAD = """# spread.fk: a sealed module laid out loose, for fk compact
-module Spread size 40x30 {
-  port i : in iron-plate @n5
-  port o : out iron-gear-wheel @s30
-  g = Assembler<recipe=iron-gear-wheel> @(4, 6)
-  b = Beacon @(7, 6)
-  h = Assembler<recipe=iron-gear-wheel> @(30, 20)
-  net a: i -> g
-  net c: g -> h
-  net d: h -> o
-}
-s = Spread @(0, 0)
-"""
-
-
 class SqueezeTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
-        self.path = os.path.join(self.tmp, "spread.fk")
-        with open(self.path, "w", encoding="utf-8") as fh:
-            fh.write(SPREAD)
+        self.path = os.path.join(self.tmp, "compact.fk")
+        shutil.copy(os.path.join(EX, "compact.fk"), self.path)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)

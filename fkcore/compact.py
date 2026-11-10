@@ -32,9 +32,10 @@ port's ``@side pos``, each member's ``@(x, y)`` hint, nothing else.
 every module named (or every sealed module at the top level with a frame of its own), re-places
 the world, builds on paper (``fk build FKB --to write_layout``), reads the result
 (``report_checks``: nets unrouted; the layout: entities, belts, poles, beacons, roboports, used
-tiles, the box round the modules) and keeps the round when every net routed: the next round pulls
-harder (``pull`` doubles); a round that leaves a net unrouted restores the last good round's files
-and stops. Every round's sources, layout and numbers stand in ``compact/rN`` beside the file, the
+tiles, the box round the modules) and keeps the round when every net routed. The rounds run loose
+to tight (``schedule``: the first a tile looser in gap and margin, then the margin a tile tighter
+each round, the pull doubling); a round that leaves a net unrouted restores the last good round's
+files and stops. Every round's sources, layout and numbers stand in ``compact/rN`` beside the file, the
 best in ``compact/best``.
 
 Stdlib only; the Lagrangian runs in the kernel when it has ``pull`` (fkroute 0.5), else Python.
@@ -67,7 +68,7 @@ class CParams:
     sweeps: int = 15           # the Lagrangian's cap per squeeze (the next squeeze goes on)
     steps: tuple = (8, 4, 2, 1)
     min_gain: int = 10         # per mille of the frame's area a squeeze must take, or it stops
-    jobs: int = 8              # modules squeezed at once, each in a process of its own
+    jobs: int = 4              # modules squeezed at once, each in a process of its own
 
 
 @dataclass
@@ -383,33 +384,44 @@ def _head(c, cp):
             f"gap {cp.gap}, margin {cp.margin}")
 
 
-def _squeeze_one(path, module, cpd):
-    """A worker's squeeze of one module (its own elaboration of the file): -> (head, the squeeze
-    lines, size, shifts, {port spec index: tile}) or (the error, None, ...)."""
-    from .catalog import Catalog
+def module_flat(path, module, cat):
+    """``module`` elaborated alone: a one-line design beside the file that declares it
+    (``import M from "file.fk"`` and ``m = M @(0, 0)``), so a squeeze reads one module's inside
+    and not the whole world; the design file is removed again. -> the Flat."""
     from .elaborate import elaborate_file
+    src = layout._module_file(path, module)
+    if src is None:
+        raise ValueError(f"no module {module} in {path} or its imports")
+    folder = os.path.dirname(src)
+    tmp = os.path.join(folder, f"_compact_{module}.fk")
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f'import {module} from "{os.path.basename(src)}"\nm = {module} @(0, 0)\n')
+    try:
+        return elaborate_file(tmp, cat)
+    finally:
+        os.remove(tmp)
+
+
+def _squeeze_one(path, module, cpd):
+    """A worker's squeeze of one module, elaborated alone (``module_flat``): -> (the squeeze
+    lines, size, shifts, {port spec index: tile})."""
+    from .catalog import Catalog
     cp = CParams(**cpd)
     cat = Catalog.load()
-    flat = elaborate_file(path, cat)
-    try:
-        c = compaction(flat, cat, module, cp)
-    except ValueError as exc:
-        return f"compact {module}: {exc}", None, None, None, None
-    head = _head(c, cp)
+    c = compaction(module_flat(path, module, cat), cat, module, cp)
     lines = squeeze(c, cp)
     tiles = {pi: c.spec.insts[pi].shapes[0][1][0][0] for pi, _k, _s in c.ports}
-    return head, lines, c.size, list(c.shift), tiles
+    return lines, c.size, list(c.shift), tiles
 
 
 def compact_file(path, cat, modules=None, cp=None, write_=False, log=print, jobs=1):
-    """Squeeze each module of ``modules`` (default ``sealed_modules``) in the design at ``path``;
-    with ``write_`` the results go into the source; ``jobs`` > 1 squeezes the modules in that
-    many processes at once (each elaborates the file; the squeeze is the same). -> {module: (old
-    size, new size)}."""
+    """Squeeze each module of ``modules`` (default ``sealed_modules`` of the design at ``path``),
+    each elaborated alone (``module_flat``); with ``write_`` the results go into the source;
+    ``jobs`` > 1 squeezes that many modules at once, each in a process of its own (the squeeze
+    is the same). -> {module: (old size, new size)}."""
     from .elaborate import elaborate_file
     cp = cp or CParams()
-    flat = elaborate_file(path, cat)
-    mods = list(modules or sealed_modules(flat))
+    mods = list(modules or sealed_modules(elaborate_file(path, cat)))
     done = {}
     if jobs > 1 and len(mods) > 1:
         from concurrent.futures import ProcessPoolExecutor
@@ -420,6 +432,7 @@ def compact_file(path, cat, modules=None, cp=None, write_=False, log=print, jobs
     got = {}
     for mod in mods:
         try:
+            flat = module_flat(path, mod, cat)
             c = compaction(flat, cat, mod, cp)
         except ValueError as exc:
             log(f"compact {mod}: {exc}")
@@ -427,10 +440,7 @@ def compact_file(path, cat, modules=None, cp=None, write_=False, log=print, jobs
         old = c.size
         log(_head(c, cp))
         if mod in done:
-            head, lines, size, shift, tiles = done[mod]
-            if lines is None:
-                log(f"  {head}")
-                continue
+            lines, size, shift, tiles = done[mod]
             c.size, c.shift = tuple(size), [tuple(s) for s in shift]
             for pi, t in tiles.items():
                 c.spec.insts[pi] = SpecInst(c.spec.insts[pi].name, [([], [[tuple(t)]])] * 4,
