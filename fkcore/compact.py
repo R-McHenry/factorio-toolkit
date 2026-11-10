@@ -738,14 +738,95 @@ def world(path, cat, modules=None, log=print):
     return code
 
 
+#: the build of one module alone on paper (``alone_build``): the flower's own steps, no terrain
+ALONE_SCRIPT = """read_surface    nauvis
+read_terrain    none
+elaborate
+size
+report_rates
+place           --keep pinned
+route           --only stale --effort high --hand any
+hands           maximize --allow inserter,fast-inserter,bulk-inserter
+tier            maximize --all --allow yellow,red,blue
+cover power     --pole any
+floorplan
+report_checks
+write_layout
+"""
+
+
+def alone_build(path, module, dest, script=ALONE_SCRIPT):
+    """Build sealed module ``module`` alone on paper, the level below the world (Rory's rule: each
+    level clean alone before composing): a folder ``dest`` with the design's sources, a one-line
+    design (``m = M @(1, 1)`` on a plot a tile bigger round it), its surface file and ``script``;
+    the build runs there in a process of its own. -> {"unrouted", "open", "route_s", "build_s",
+    "exit", "levels"} read from its ``out``."""
+    from .elaborate import elaborate_file
+    from .catalog import Catalog
+    src = layout._module_file(path, module)
+    folder = os.path.dirname(src)
+    if os.path.isdir(dest):
+        shutil.rmtree(dest, ignore_errors=True)
+    os.makedirs(dest, exist_ok=True)
+    for f in _sources(folder):
+        if not f.startswith("_compact_"):
+            shutil.copy2(os.path.join(folder, f), os.path.join(dest, f))
+    for f in os.listdir(folder):              # what the sources read beside them (kits, drills)
+        if f.endswith(".json") and not f.endswith(".terrain.json"):
+            shutil.copy2(os.path.join(folder, f), os.path.join(dest, f))
+    name = "alone"
+    with open(os.path.join(dest, name + ".fk"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f'import {module} from "{os.path.basename(src)}"\nm = {module} @(1, 1)\n')
+    flat = elaborate_file(os.path.join(dest, name + ".fk"), Catalog.load())
+    w, h = flat.insts["m"].size
+    with open(os.path.join(dest, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} plot 0,0 "
+                 f"{int(w) + 2}x{int(h) + 2}\n")
+    with open(os.path.join(dest, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(script)
+    code, secs = build(dest, "nauvis.build.fkb", "write_layout", os.path.join(dest, "build.log"))
+    outd = os.path.join(dest, "out")
+    got = {"exit": code, "build_s": round(secs)}
+    rc = os.path.join(outd, "report_checks.txt")
+    if os.path.exists(rc):
+        with open(rc, encoding="utf-8") as fh:
+            m = re.search(r"(\d+) nets: (\d+) connected, (\d+) open, (\d+) unrouted", fh.read())
+        if m:
+            got["open"], got["unrouted"] = int(m.group(3)), int(m.group(4))
+    tm = os.path.join(outd, "timings.txt")
+    if os.path.exists(tm):
+        with open(tm, encoding="utf-8") as fh:
+            for line in fh:
+                mm = re.match(r"route\s+line\s+\d+\s+([\d.]+) s", line)
+                if mm:
+                    got["route_s"] = float(mm.group(1))
+    got["levels"] = route_levels(os.path.join(outd, "route.txt"))
+    return got
+
+
+def alone_gate(path, modules, root, log=print):
+    """Each of ``modules`` built alone (``alone_build``) in ``root/<module>``, one after another
+    (memory): the gate before the world, a module that does not route alone never goes in.
+    -> {module: alone_build's numbers}."""
+    out = {}
+    for m in modules:
+        got = alone_build(path, m, os.path.join(root, m))
+        out[m] = got
+        log(f"  {m} alone: exit {got.get('exit')}, {got.get('unrouted', '?')} unrouted, "
+            f"{got.get('open', '?')} open, route {got.get('route_s', '?')} s")
+    return out
+
+
 def build(folder, fkb, to="write_layout", log_path=None, env=None):
     """``fk build FKB --to TO`` in ``folder`` (a subprocess, this Python and PYTHONPATH). ->
     (exit code, seconds)."""
     t0 = time.time()
-    cmd = [sys.executable, "-m", "fkcore", "build", fkb, "--to", to]
+    cmd = [sys.executable, "-u", "-m", "fkcore", "build", fkb, "--to", to]   # -u: the log as it goes
+    env = dict(env or os.environ)
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # this fkcore, any cwd
+    env["PYTHONPATH"] = os.pathsep.join([here] + [p for p in [env.get("PYTHONPATH")] if p])
     with open(log_path or os.devnull, "w", encoding="utf-8") as fh:
-        code = subprocess.call(cmd, cwd=folder, stdout=fh, stderr=subprocess.STDOUT,
-                               env=env or os.environ.copy())
+        code = subprocess.call(cmd, cwd=folder, stdout=fh, stderr=subprocess.STDOUT, env=env)
     return code, time.time() - t0
 
 
@@ -833,6 +914,17 @@ def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print, to="write_l
                                                    if state["frozen"] else ""))
         if active:
             compact_file(path, cat, active, rcp, True, log=lambda s: log("  " + s), jobs=rcp.jobs)
+            gate = alone_gate(path, active, os.path.join(root, f"alone-r{k}"), log=log)
+            best = os.path.join(root, "best")
+            for m, got in gate.items():
+                if got.get("exit") or got.get("unrouted", 1) or got.get("open", 1):
+                    if files.get(m):
+                        shutil.copy2(os.path.join(best, files[m]), os.path.join(folder, files[m]))
+                    if m not in state["frozen"]:
+                        state["frozen"].append(m)
+                    log(f"  {m} alone: not routed: back to round {state['best']}'s file, frozen")
+            state.setdefault("alone", {})[str(k)] = gate
+            _save(state_path, state)
         code = world(path, cat, every, log=lambda s: log("  " + s))
         if code:
             log(f"  the world placer failed ({code}): stop")

@@ -1179,12 +1179,15 @@ leave no room for the margin. Without a module it squeezes every sealed module o
 modules (a river's columns, the core's stacks; not a mine on ore or an oil field on its wells).
 `--world` then takes the squeezed modules' `@(x, y)` off the top level and lets the territory
 placer (`fk layout FILE --write`) place them again round what is pinned. `--build FKB --loop N`
-is the whole loop on paper: squeeze, place, `fk build FKB --to write_layout`, read
+is the whole loop on paper: squeeze, build each squeezed module alone (its own plot, `fk build
+--to write_layout` in `compact\alone-rN\<module>`), place, `fk build FKB --to write_layout`, read
 `report_checks` and the layout, round after round, loose to tight (the first round a tile looser
-in gap and margin, then the margin a tile tighter each round, the pull doubling); every round's
-sources, `.fkp` and numbers stand in `compact\rN` beside the file and `compact\state.json`, the
-best round that routed every net in `compact\best`, and a round that leaves a net unrouted puts
-the best round's sources back and stops.
+in gap and margin, then the margin a tile tighter each round, the pull doubling). A module that
+leaves a net unrouted alone, or on its own level in the world (the route's `level` lines), goes
+back to the best round's file and is frozen there; the others go on tightening. A net unrouted
+only on the top level puts the best round's sources back and stops. Every round's sources,
+`.fkp` and numbers stand in `compact\rN` beside the file and `compact\state.json`, the best round
+that routed every net in `compact\best`.
 
 ## 10. power-shed.fk and steam.fk: power
 

@@ -131,6 +131,23 @@ class ExampleBuildTest(unittest.TestCase):
         self.assertEqual(got, [97, 12])
 
 
+class AloneTest(unittest.TestCase):
+    """alone_build: a squeezed module on a plot of its own routes every net (the loop's gate)."""
+
+    def test_the_squeezed_example_routes_alone(self):
+        d = tempfile.mkdtemp()
+        try:
+            shutil.copy(os.path.join(EX, "compact.fk"), d)
+            path = os.path.join(d, "compact.fk")
+            compact.compact_file(path, CAT, ["Spread"], compact.CParams(), True,
+                                 log=lambda s: None)
+            got = compact.alone_build(path, "Spread", os.path.join(d, "alone"))
+            self.assertEqual((got["exit"], got.get("open"), got.get("unrouted")), (0, 0, 0))
+            self.assertEqual(got["levels"].get("Spread"), 0)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 class ExampleTest(unittest.TestCase):
     """EXAMPLES.md's compact section quotes what `fk compact compact.fk Spread` prints (every line
     but the seconds), and the example's header names the command."""
