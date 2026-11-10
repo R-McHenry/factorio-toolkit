@@ -671,61 +671,110 @@ def schedule(cp, rounds):
     return out
 
 
+_LEVEL = re.compile(r"^\s*level\s+(?:(\S+) \((\w+)\)|the top level):\s+(\d+) nets searched, "
+                    r"(\d+) failed")
+
+
+def route_levels(route_txt):
+    """{module type: nets failed} from the route step's ``level`` lines (``out/route.txt``), the
+    top level under ''; {} when the file has none."""
+    out = {}
+    if not os.path.exists(route_txt):
+        return out
+    with open(route_txt, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            m = _LEVEL.match(line)
+            if m:
+                key = m.group(2) or ""
+                out[key] = out.get(key, 0) + int(m.group(4))
+    return out
+
+
+def _save(state_path, state):
+    with open(state_path, "w", encoding="utf-8") as fh:
+        json.dump(state, fh, indent=1)
+
+
 def loop(path, cat, fkb, rounds=3, modules=None, cp=None, log=print, to="write_layout"):
-    """The compaction loop with the build (the module docstring). -> the best round's number
+    """The compaction loop with the build (the module docstring). A round squeezes every module
+    not frozen, re-places the world, builds and reads it. Every net routed: the round is the
+    best. Else each module whose own level left a net unrouted (the route step's ``level``
+    lines) goes back to the best round's file and is frozen there, the others go on tightening;
+    a failure only on the top level puts every file back and stops. -> the best round's number
     (0: the start) and every round's numbers."""
+    from .elaborate import elaborate_file
     cp = cp or CParams()
     folder = os.path.dirname(os.path.abspath(path))
     name = os.path.splitext(os.path.basename(path))[0]
     root = os.path.join(folder, "compact")
     os.makedirs(root, exist_ok=True)
     state_path = os.path.join(root, "state.json")
-    state = {"rounds": []}
+    state = {"rounds": [], "frozen": []}
     if os.path.exists(state_path):
         with open(state_path, encoding="utf-8") as fh:
             state = json.load(fh)
     fkp_path = os.path.join(folder, name + ".fkp")
     outd = os.path.join(folder, "out")
+
+    def numbers():
+        if not os.path.exists(fkp_path):
+            return {}
+        return measure(fkp_path, os.path.join(outd, "report_checks.txt"),
+                       os.path.join(outd, "timings.txt"))
+
     if not state["rounds"]:
-        r0 = os.path.join(root, "r0")
-        _snapshot(folder, r0, [name + ".fkp"])
-        nums = measure(fkp_path, os.path.join(outd, "report_checks.txt"),
-                       os.path.join(outd, "timings.txt")) if os.path.exists(fkp_path) else {}
+        _snapshot(folder, os.path.join(root, "r0"), [name + ".fkp"])
+        nums = numbers()
         state["rounds"].append({"round": 0, "pull": 0, "numbers": nums, "ok": True})
         state["best"] = 0
         _snapshot(folder, os.path.join(root, "best"), [name + ".fkp"])
         log(f"round 0 (the start): {json.dumps(nums)}")
+        _save(state_path, state)
+    every = list(modules or sealed_modules(elaborate_file(path, cat)))
+    files = {m: os.path.basename(layout._module_file(path, m) or "") for m in every}
     for level in schedule(cp, rounds):
         k = len(state["rounds"])
         rcp = CParams(**{**cp.__dict__, **level})
-        pull = rcp.pull
-        log(f"round {k}: pull {pull}, gap {rcp.gap}, margin {rcp.margin}")
-        got = compact_file(path, cat, modules, rcp, True, log=lambda s: log("  " + s),
-                           jobs=rcp.jobs)
-        code = world(path, cat, list(got), log=lambda s: log("  " + s))
+        active = [m for m in every if m not in state["frozen"]]
+        log(f"round {k}: pull {rcp.pull}, gap {rcp.gap}, margin {rcp.margin}; squeezing "
+            f"{', '.join(active) or 'nothing'}" + (f"; frozen {', '.join(state['frozen'])}"
+                                                   if state["frozen"] else ""))
+        if active:
+            compact_file(path, cat, active, rcp, True, log=lambda s: log("  " + s), jobs=rcp.jobs)
+        code = world(path, cat, every, log=lambda s: log("  " + s))
         if code:
             log(f"  the world placer failed ({code}): stop")
             break
         bcode, secs = build(folder, fkb, to, os.path.join(root, f"build-r{k}.log"))
-        nums = measure(fkp_path, os.path.join(outd, "report_checks.txt"),
-                       os.path.join(outd, "timings.txt")) if bcode == 0 else {}
+        nums = numbers()
         nums["build_s"] = round(secs)
+        levels = route_levels(os.path.join(outd, "route.txt"))
         ok = bcode == 0 and nums.get("unrouted", 1) == 0 and nums.get("open", 1) == 0
         _snapshot(folder, os.path.join(root, f"r{k}"), [name + ".fkp"])
-        state["rounds"].append({"round": k, "pull": pull, "numbers": nums, "ok": ok,
-                                "build_exit": bcode})
-        log(f"round {k}: {'every net routed' if ok else 'NOT routed'}: {json.dumps(nums)}")
+        rec = {"round": k, **level, "numbers": nums, "ok": ok, "build_exit": bcode,
+               "failed": {m: n for m, n in levels.items() if n}}
+        state["rounds"].append(rec)
+        log(f"round {k}: {'every net routed' if ok else 'NOT routed'}: {json.dumps(nums)}"
+            + (f"; failed by level {json.dumps(rec['failed'])}" if rec["failed"] else ""))
         if ok:
             state["best"] = k
             _snapshot(folder, os.path.join(root, "best"), [name + ".fkp"])
-        else:
-            _restore(os.path.join(root, "best"), folder)
-            log(f"  restored round {state['best']}'s sources: stop")
-            with open(state_path, "w", encoding="utf-8") as fh:
-                json.dump(state, fh, indent=1)
+            _save(state_path, state)
+            continue
+        bad = [m for m in every if levels.get(m)]
+        best = os.path.join(root, "best")
+        if not bad:
+            _restore(best, folder)
+            log(f"  restored round {state['best']}'s sources (the top level failed): stop")
+            _save(state_path, state)
             break
-        with open(state_path, "w", encoding="utf-8") as fh:
-            json.dump(state, fh, indent=1)
+        for m in bad:
+            if files.get(m):
+                shutil.copy2(os.path.join(best, files[m]), os.path.join(folder, files[m]))
+            if m not in state["frozen"]:
+                state["frozen"].append(m)
+        log(f"  {', '.join(bad)}: back to round {state['best']}'s file, frozen")
+        _save(state_path, state)
     return state.get("best", 0), state["rounds"]
 
 
