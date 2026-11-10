@@ -1149,6 +1149,7 @@ compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; pull 20
   squeeze 3: frame 12x14 -> 12x14 (0.0% less), estimated belts 16, 5 sweeps
   squeeze 4: frame 12x14 -> 8x10 (52.4% less, forced), estimated belts 11, 8 sweeps
   squeeze 5: frame 8x10 -> 8x10 (0.0% less), estimated belts 10, 4 sweeps
+    no frame a twenty-fifth smaller holds the bodies pushed in: stop
 ```
 
 (each `squeeze` line ends with its seconds). With `--write` it prints `wrote 7 lines into
@@ -1169,10 +1170,12 @@ by `--margin` (default 2) becomes the new frame, and each port slides along its 
 its partner's belt end inside (`gears` from `@s30` to `@s6`). It squeezes again in the smaller
 frame; when a squeeze takes less than 1 % (a body held at the edge by its port's belt, squeeze 3)
 the next one is **forced**: the frame loses a twenty-fifth of each side (two tiles at least) at
-each end, the bodies it no longer holds inside the margin are placed again where they fit nearest
-their partners, and the ports slide in with the edge. A squeeze where a body fits nowhere or a net
-cannot reach its consumers goes back to the frame before and stops (here the next frame, 4x6,
-would leave no room for the margin). Without a module it squeezes every sealed module of the top level that holds placed
+each end, on both axes, else the height alone, else the width alone, and the bodies past the
+margin are pushed in, each pushing what it meets with the gap kept; when no push holds, the bodies
+the smaller frame no longer holds are placed again where they fit nearest their partners (here
+squeeze 4). The ports slide in with the edge. A squeeze where a body fits nowhere or a net cannot
+reach its consumers goes back to the frame before and stops; here the next frame, 4x6, would
+leave no room for the margin. Without a module it squeezes every sealed module of the top level that holds placed
 modules (a river's columns, the core's stacks; not a mine on ore or an oil field on its wells).
 `--world` then takes the squeezed modules' `@(x, y)` off the top level and lets the territory
 placer (`fk layout FILE --write`) place them again round what is pinned. `--build FKB --loop N`

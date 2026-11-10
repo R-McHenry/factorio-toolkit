@@ -71,6 +71,19 @@ class BodyTest(unittest.TestCase):
         self.assertEqual(compact.bodies_of(spec, skip={3}), [[0, 1], [2]])
 
 
+class PushTest(unittest.TestCase):
+    def test_push_keeps_order_and_gap(self):
+        # three boxes in a row across y 0..3: the first past the low end pushes the second
+        boxes = [(0, 0, 4, 3), (5, 0, 9, 3), (20, 0, 24, 3)]
+        shift = compact._push_axis(boxes, 2, 30, 1, 0)
+        self.assertEqual(shift, [2, 2, 0])
+        self.assertIsNone(compact._push_axis(boxes, 2, 12, 1, 0))
+
+    def test_push_leaves_what_it_does_not_meet(self):
+        boxes = [(0, 0, 4, 3), (1, 10, 5, 13)]
+        self.assertEqual(compact._push_axis(boxes, 3, 30, 1, 0), [3, 2])
+
+
 class SqueezeTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()

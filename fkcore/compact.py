@@ -274,6 +274,83 @@ def _set_ports(c, tiles):
         c.spec.insts[pi].shapes = [([], [[tiles[pi]]])] * 4
 
 
+def _boxes(spec, i, at):
+    """The footprint box (x0, y0, x1, y1) of body ``i`` at ``at``, x1 and y1 exclusive."""
+    tiles = spec.insts[i].shapes[0][0]
+    return (at[0] + min(t[0] for t in tiles), at[1] + min(t[1] for t in tiles),
+            at[0] + max(t[0] for t in tiles) + 1, at[1] + max(t[1] for t in tiles) + 1)
+
+
+def _push_axis(boxes, lo, hi, gap, axis):
+    """1-D compaction along ``axis`` (0: x, 1: y) of the boxes into [lo, hi): a box past an end
+    is pushed in, and pushes the boxes it meets on the way (those it overlaps across the axis and
+    stood clear of along it), keeping ``gap`` between. -> the shift per box, or None when the
+    pushes from the two ends collide."""
+    n = len(boxes)
+    a0, a1 = (0, 2) if axis == 0 else (1, 3)
+    c0, c1 = (1, 3) if axis == 0 else (0, 2)
+    cross = [[j for j in range(n) if j != i and boxes[i][c0] < boxes[j][c1] + gap
+              and boxes[j][c0] < boxes[i][c1] + gap] for i in range(n)]
+    pos = [b[a0] for b in boxes]
+    size = [b[a1] - b[a0] for b in boxes]
+    before = [[j for j in cross[i] if boxes[j][a1] + gap <= boxes[i][a0]] for i in range(n)]
+    after = [[j for j in cross[i] if boxes[i][a1] + gap <= boxes[j][a0]] for i in range(n)]
+    for i in sorted(range(n), key=lambda k: pos[k]):
+        need = max([lo] + [pos[j] + size[j] + gap for j in before[i]])
+        if pos[i] < need:
+            pos[i] = need
+    for i in sorted(range(n), key=lambda k: -(pos[k] + size[k])):
+        cap = min([hi] + [pos[j] - gap for j in after[i]])
+        if pos[i] + size[i] > cap:
+            pos[i] = cap - size[i]
+    for i in range(n):
+        if pos[i] < lo or pos[i] + size[i] > hi:
+            return None
+        if any(pos[j] + size[j] + gap > pos[i] for j in before[i]):
+            return None
+    return [pos[i] - boxes[i][a0] for i in range(n)]
+
+
+def _push(spec, nb, here, ax, ay, fw, fh, m, gap):
+    """The bodies at ``here`` moved by (-ax, -ay) into a fw x fh frame and pushed in along each
+    axis that shrank (``_push_axis``), ``m`` tiles off the edge. -> the new positions or None."""
+    at = [(x - ax, y - ay, 0) for x, y, _r in here]
+    for axis, (s, lim) in enumerate(((ax, fw), (ay, fh))):
+        if not s:
+            continue
+        boxes = [_boxes(spec, i, at[i]) for i in range(nb)]
+        shift = _push_axis(boxes, m, lim - m, gap, axis)
+        if shift is None:
+            return None
+        at = [(a[0] + shift[i], a[1], 0) if axis == 0 else (a[0], a[1] + shift[i], 0)
+              for i, a in enumerate(at)]
+    return at
+
+
+def _cut(spec, nb, here, ax, ay, fw, fh, m):
+    """The bodies at ``here`` moved by (-ax, -ay) into a fw x fh frame; one no longer inside the
+    margin is taken off (None): the next squeeze places it again where it fits nearest its
+    partners (the layout's start)."""
+    at = []
+    for i, (x, y, _r) in enumerate(here):
+        nx, ny = x - ax, y - ay
+        tiles, groups = spec.insts[i].shapes[0]
+        pts = list(tiles) + [t for g in groups for t in g]
+        inside = all(m <= nx + dx < fw - m and m <= ny + dy < fh - m for dx, dy in pts)
+        at.append((nx, ny, 0) if inside else None)
+    return at
+
+
+def _valid(spec, nb):
+    """Every body stands where the layout's rules let it (``layout._State.fits``: on free tiles
+    of the box, the gap kept, every belt end usable)."""
+    st = layout._State(spec)
+    for i, si in enumerate(spec.insts):
+        if si.at is not None:
+            st.put(i, si.at)
+    return all(spec.insts[i].at is not None and st.fits(i, spec.insts[i].at) for i in range(nb))
+
+
 def squeeze(c, cp=None):
     """Shrink ``c``'s frame round its bodies, squeeze by squeeze (the module docstring); ``c`` is
     left at the last squeeze where every body fits and every net reaches its consumers. ->
@@ -282,10 +359,13 @@ def squeeze(c, cp=None):
     A squeeze places with the pull and makes the box round the bodies (plus the margin) the
     frame. When that takes less than ``min_gain`` (a body held at the edge by its port's belt),
     the next squeeze is **forced**: the frame shrinks by a twenty-fifth of each side (two tiles at
-    least) at each end, the bodies it no longer holds inside its margin are taken off and placed
-    again where they fit nearest their partners (the layout's start), and the ports slide in with the edge. A
-    forced squeeze where a body fits nowhere or a net is unreached goes back to the frame before
-    and stops."""
+    least) at each end, both axes, else the height alone, else the width alone, and the bodies
+    are pushed in along it (``_push_axis``: a body past the margin pushes what it meets, the gap
+    kept), else (both axes) the bodies the frame no longer holds taken off and placed again
+    nearest their partners (``_cut``), the ports sliding in with the edge; the first of the four
+    where every body still stands by the layout's rules (``_valid``; a cut is judged by the
+    squeeze that places it) is the next frame. A squeeze where a body fits
+    nowhere or a net is unreached goes back to the frame before and stops."""
     cp = cp or CParams()
     spec = c.spec
     nb = len(c.bodies)
@@ -340,24 +420,36 @@ def squeeze(c, cp=None):
         good = _state(c)
         if gain >= cp.min_gain or r + 1 >= cp.rounds:
             continue
-        # forced: a twenty-fifth of each side off each end
+        # forced: a twenty-fifth of a side off each end, the bodies pushed in along that axis
         sx, sy = max(2, w // 25), max(2, h // 25)
-        fw, fh = w - 2 * sx, h - 2 * sy
-        if fw <= 2 * m or fh <= 2 * m:
+        here = [spec.insts[i].at for i in range(nb)]
+        ports_here = [spec.insts[pi].shapes for pi, _k, _s in c.ports]
+        got = None
+        for ax, ay, cut in ((sx, sy, False), (0, sy, False), (sx, 0, False), (sx, sy, True)):
+            fw, fh = w - 2 * ax, h - 2 * ay
+            if fw <= 2 * m or fh <= 2 * m:
+                continue
+            at = _cut(spec, nb, here, ax, ay, fw, fh, m) if cut else \
+                _push(spec, nb, here, ax, ay, fw, fh, m, cp.gap)
+            if at is None:
+                continue
+            for i in range(nb):
+                spec.insts[i].at = at[i]
+            _set_ports(c, _place_ports(c, {i: at[i] for i in range(nb)}, fw, fh))
+            spec.box = (0, 0, fw, fh)
+            if cut or _valid(spec, nb):     # a cut is judged by the squeeze that places it
+                got = (fw, fh)
+                break
+            for i in range(nb):
+                spec.insts[i].at = here[i]
+            for (pi, _k, _s), sh in zip(c.ports, ports_here):
+                spec.insts[pi].shapes = sh
+            spec.box = (0, 0, w, h)
+        if got is None:
+            out.append(f"  no frame a twenty-fifth smaller holds the bodies pushed in: stop")
             break
-        held = {}
-        for i in range(nb):
-            x, y, _rot = spec.insts[i].at
-            nx, ny = x - sx, y - sy
-            tiles, groups = spec.insts[i].shapes[0]
-            pts = list(tiles) + [t for g in groups for t in g]
-            inside = all(m <= nx + dx < fw - m and m <= ny + dy < fh - m for dx, dy in pts)
-            spec.insts[i].at = (nx, ny, 0) if inside else None
-            held[i] = spec.insts[i].at
-        _set_ports(c, _place_ports(c, held, fw, fh))
-        spec.box = (0, 0, fw, fh)
         forced = (w, h)
-        w, h = fw, fh
+        w, h = got
     if forced:                    # the rounds ran out on a forced frame no squeeze placed
         _restore_state(c, good)
     c.log.extend(out)
