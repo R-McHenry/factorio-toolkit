@@ -787,8 +787,13 @@ def alone_build(path, module, dest, script=ALONE_SCRIPT):
                  f"{int(w) + 2}x{int(h) + 2}\n")
     with open(os.path.join(dest, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(script)
-    code, secs = build(dest, "nauvis.build.fkb", "write_layout", os.path.join(dest, "build.log"))
     outd = os.path.join(dest, "out")
+    for _ in range(2):     # once more on an error before the report (a file lock on Windows)
+        code, secs = build(dest, "nauvis.build.fkb", "write_layout",
+                           os.path.join(dest, "build.log"))
+        if code == 0 or os.path.exists(os.path.join(outd, "report_checks.txt")):
+            break
+        shutil.rmtree(outd, ignore_errors=True)
     got = {"exit": code, "build_s": round(secs)}
     rc = os.path.join(outd, "report_checks.txt")
     if os.path.exists(rc):
