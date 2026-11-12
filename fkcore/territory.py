@@ -1296,18 +1296,27 @@ class Ground:
     terrain: str | None = None
     notes: list = field(default_factory=list)
     loaded: bool = False      # the terrain file was read (else terrain none, or no file)
+    #: 65-cliff: the cliff tiles among ``blocked`` (cliff and nothing else). A frame may stand over
+    #: them (Nauvis cliffs cross everything; the module's own layout goes round them), so they are
+    #: not hard for the world placer; water, other tiles and standing entities stay hard.
+    cliffs: frozenset = frozenset()
 
     @property
     def ore_tiles(self):
         return frozenset(t for tiles in self.ore.values() for t in tiles)
 
+    @property
+    def hard(self):
+        """The blocked tiles no frame may cover: ``blocked`` without the cliffs."""
+        return frozenset(self.blocked) - self.cliffs
 
-def surface_ground(path, flat):
-    """The ground of the top-level design at ``path``: the surface file beside it names the
-    plot (``place <factory> = <module> plot x,y WxH``) and the terrain (``terrain <name>``:
-    ``<name>.terrain.json`` beside the design, the file ``read_terrain`` reads; nothing is read
-    from the world). -> ``Ground`` (empty, with a note, when there is no surface file, no plot or
-    no terrain)."""
+
+def surface_terrain(path):
+    """The plot and the terrain of the top-level design at ``path``: the surface file beside it
+    names the plot (``place <factory> = <module> plot x,y WxH``) and the terrain (``terrain
+    <name>``: ``<name>.terrain.json`` beside the design, the file ``read_terrain`` reads; nothing
+    is read from the world). -> (place or None, terrain name or None, ``terrain.Terrain`` or None,
+    notes): the notes say what is missing."""
     from . import surface as surfacemod
     from . import terrain as terrainmod
     folder = os.path.dirname(os.path.abspath(path))
@@ -1315,22 +1324,36 @@ def surface_ground(path, flat):
     try:
         sf = surfacemod.load_game(folder)
     except (surfacemod.SurfaceError, OSError) as exc:
-        return Ground(notes=[f"no surface file beside {module}.fk ({exc}): no plot, no terrain"])
+        return None, None, None, [f"no surface file beside {module}.fk ({exc}): no plot, no terrain"]
     place = next((p for p in sf.places.values()
                   if p.module == module and getattr(p, "lifecycle", None) != "retired"), None)
     if place is None:
-        return Ground(notes=[f"{sf.name}.surface places no plot of {module}: no terrain"])
+        return None, None, None, [f"{sf.name}.surface places no plot of {module}: no terrain"]
     if sf.terrain in (None, "none"):
-        return Ground(place=place, terrain="none",
-                      notes=["terrain none: no water, cliffs or ore constrain the territories"])
+        return place, "none", None, ["terrain none: no water, cliffs or ore constrain the layout"]
     tpath = os.path.join(folder, f"{sf.terrain}.terrain.json")
     if not os.path.exists(tpath):
-        return Ground(place=place, terrain=sf.terrain,
-                      notes=[f"no-terrain: no {sf.terrain}.terrain.json beside the design; the "
-                             "territories are not checked against the ground"])
-    t = terrainmod.load(tpath)
-    fg = terrainmod.frame_ground(t, place, terrainmod.frame_size(place), margin=0)
-    return Ground(fg.blocked, fg.ore, place, sf.terrain, loaded=True)
+        return place, sf.terrain, None, [
+            f"no-terrain: no {sf.terrain}.terrain.json beside the design; the layout is not "
+            "checked against the ground"]
+    return place, sf.terrain, terrainmod.load(tpath), []
+
+
+def surface_ground(path, flat):
+    """The ground of the top-level design at ``path`` (:func:`surface_terrain`) in its plot's
+    frame. -> ``Ground`` (empty, with a note, when there is no surface file, no plot or no
+    terrain). 65-cliff: ``cliffs`` holds the plot's cliff tiles that are nothing else (no water,
+    no other tile, no standing entity): a frame may take them in, its inside is laid round them."""
+    from . import terrain as terrainmod
+    place, name, t, notes = surface_terrain(path)
+    if t is None:
+        return Ground(place=place, terrain=name, notes=notes)
+    size = terrainmod.frame_size(place)
+    fg = terrainmod.frame_ground(t, place, size, margin=0)
+    hard = (frozenset() if terrainmod._pack.landfill() else t.water) | t.other | t.entities
+    cliffs = frozenset(terrainmod.to_frame(c, place, size) for c in t.cliff_tiles - hard
+                       if place.x <= c[0] < place.x + place.w and place.y <= c[1] < place.y + place.h)
+    return Ground(fg.blocked, fg.ore, place, name, loaded=True, cliffs=cliffs)
 
 
 def pin_cell(tiles, frame_box, need, box, blocked):
@@ -1436,7 +1459,8 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
     """The world spec of ``scope``'s children: every module instance a seed (its declared frame
     the claim, its ports in its own frame), a placed non-module instance a blocked rectangle, the
     scope's own ports edge terminals; the scope's nets between them, weighted in belts.
-    ``ground`` (a :class:`Ground`, T4/T5): its water and cliffs are blocked rectangles, its ore
+    ``ground`` (a :class:`Ground`, T4/T5): its water is blocked rectangles (65-cliff: its cliffs
+    are not, a frame may take them in), its ore
     is blocked ground for every seed but a pinned one, and a module instance with ``@patch(RES)``
     is pinned: its seed the centroid of the named patch (``RES#k``), else the patch of RES nearest
     its placed partners (the box's centre when none), its cell the patch's tiles grown to its
@@ -1447,9 +1471,10 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
     notes, seeds, paths = [], [], []
     blocked = []
     pinned_tiles = set()
-    ground_blocked = frozenset() if ground is None else frozenset(ground.blocked)
+    # 65-cliff: a cliff is no wall for a frame (the module's layout goes round it); water is
+    ground_blocked = frozenset() if ground is None else ground.hard
     if ground is not None:
-        blocked.extend(rects_of_runs(runs_from_tiles(ground.blocked)))
+        blocked.extend(rects_of_runs(runs_from_tiles(ground_blocked)))
         blocked.extend(rects_of_runs(runs_from_tiles(ground.ore_tiles)))
         notes.extend(ground.notes)
     if scope:
@@ -1634,6 +1659,27 @@ def write_territories(path, built, res):
     return out
 
 
+def frame_cliffs(spec, res):
+    """{seed index: cliff tiles inside its placed frame} (65-cliff), the seeds with some only;
+    empty when the spec has no ground or the ground no cliffs."""
+    cliffs = getattr(spec.ground, "cliffs", None) if spec.ground is not None else None
+    if not cliffs:
+        return {}
+    out = {}
+    for i, sd in enumerate(spec.seeds):
+        if res.at[i] is None:
+            continue
+        x0, y0, x1, y1 = turned_box(res.at[i], sd.size)
+        n = sum(1 for x, y in cliffs if x0 <= x < x1 and y0 <= y < y1)
+        if n:
+            out[i] = n
+    return out
+
+
+def _cliff_words(n):
+    return f"{n} cliff tile{'s' if n != 1 else ''}"
+
+
 def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, plot=None):
     """``fk layout`` on a scope that holds sealed modules without ``@``: -> (report lines, code).
     One line per module placed, ``name = Kind @(x, y, rot r)``; the territories written to
@@ -1658,6 +1704,7 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
     with open(src, encoding="utf-8") as fh:
         lines = fh.read().splitlines(keepends=True)
     placed, kept, fixed, nofit, changes = [], 0, 0, [], {}
+    took_cliffs = frame_cliffs(spec, res)
     for k, sd in enumerate(spec.seeds):
         p = built.paths[k]
         inst = flat.insts[p]
@@ -1679,8 +1726,10 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
     out = [f"layout {flat.name}{' ' + module if module else ''}: {len(spec.seeds)} modules, "
            f"{len(placed)} placed now, {kept} kept, {fixed} fixed; {len(spec.nets)} nets; "
            f"plot {x1 - x0}x{y1 - y0} ({built.box_from}); territories ({which()})"]
-    for _p, text in placed:
-        out.append(f"  {text}")
+    index = {p: k for k, p in enumerate(built.paths)}
+    for p, text in placed:
+        n = took_cliffs.get(index[p], 0)
+        out.append(f"  {text}" + (f"    ({_cliff_words(n)} in its frame)" if n else ""))
     for p in nofit:
         out.append(f"  no-fit {p}: fits nowhere in the {x1 - x0}x{y1 - y0} plot with what stands")
     for note in built.notes:
@@ -1691,6 +1740,10 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
         out.append(f"  ground {ground.terrain}: {len(ground.blocked)} blocked tiles (water, cliffs), "
                    f"{len(ground.ore_tiles)} ore tiles in {pats} patches; ore is blocked ground for "
                    f"every module but a pinned one")
+        if ground.cliffs:
+            out.append(f"  cliffs: {len(ground.cliffs)} cliff tiles are not hard for a frame (water "
+                       f"is): {sum(took_cliffs.values())} of them in the frames placed; "
+                       f"`fk layout FILE MODULE --all` lays a module's inside round its own")
     for i, sd in enumerate(spec.seeds):
         if res.at[i] is None:
             continue
@@ -1700,6 +1753,8 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
             flag = "  (under its need)" if res.areas[i] < sd.need else "  (over its need)"
         if sd.patch:
             flag += f"  pinned on {sd.patch}"
+        if took_cliffs.get(i):
+            flag += f"  frame over {_cliff_words(took_cliffs[i])}"
         out.append(f"  cell {built.paths[i]}: {res.areas[i]} tiles of {sd.need} needed ({pct} %)"
                    f"{flag}")
     before = sum(c for c in res.before if c >= 0)
