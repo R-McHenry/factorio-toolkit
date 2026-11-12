@@ -172,3 +172,55 @@ calls on it the same day. Branch `claude/62-boot-friction`, with `claude/63-dire
     fails on 3.4.1 too.
 - **Not verified live:** the grid read's units (J/tick x 60), `get_max_energy_production`, and
   the type filter's `fusion-generator`.
+
+## 3.4.3: modules laid out round the cliffs (2026-11-12)
+
+Nauvis cliffs stay until cliff explosives (metallurgic and space science), and removing them by
+Lua isn't fair play, so the flower has to fit round them. Rory (11-12): "You should be able to read
+where the cliffs are and use them as some routing constraint". The design session searched the
+whole east area for a site where seven 200x200 frames stand off every cliff and found none: cliff
+lines are 2 to 4 tiles wide and cross everything. Branch `claude/65-cliff-layout`.
+
+- **`fk layout FILE MODULE` reads the ground under the module.** In a design on a surface with a
+  terrain, the blocked tiles under each placed instance of the module (cliff, water, other tiles,
+  standing entities) are mapped into the module's own frame, turned with the instance, and blocked
+  for its layout. Several instances share one source, so the layout keeps off the union of their
+  ground. The report line says what it read:
+  `ground map under 1 instance of Gears (m): 18 of the frame's 384 tiles blocked (cliff 18)`.
+  - A movable child (`--all`) whose hint stands on that ground is placed afresh
+    (`on-ground m/a: its @(9, 4) covers 10 blocked tiles of the ground; placed afresh`).
+  - A fixed child on it, or a port on it, is a line, never a crash: `on-ground ... fixed by its
+    hint (--all moves it)`, `port-on-ground m/fe: its tile 0,8 in the frame is blocked ground`.
+  - A module whose children are sealed modules (a river of columns) is tessellated by
+    `fk layout FILE MODULE --all` (the territories): there the same ground is hard for the
+    children's frames, cliffs included, since a Stack's cells are rigid and can't go round one.
+  - A paper module file (no plot on a surface) reads nothing, as before.
+  - The bar, RiverFen at candidate site 7 (`lab-session\fk-w3e`, the flower moved by -28, +338):
+    `ground w3east under 1 instance of RiverFen (fen): 305 of the frame's 40000 tiles blocked
+    (cliff 305)`; sc2, ab0 and bc0 stood on cliffs and were placed afresh; 22 columns placed, 0
+    cliff tiles under any frame, 8.2 s in fkroute.
+- **A frame may stand over cliffs.** The world placer (`fk layout` on a surface's top level, the
+  territories) keeps water, other tiles and standing entities hard and lets a frame take cliff
+  tiles in. Each placed module's line and its cell line say how many it took
+  (`m = Gears @(16, 0)    (64 cliff tiles in its frame)`), and a `cliffs:` line gives the total.
+  Default, not opt-in: no frame of the flower's size fits otherwise.
+- **The build already routed a module's inner nets round world cliffs.** The route step's
+  blocked ground is the terrain in the factory frame for every net, a sealed module's own
+  included, and the compiled store's key holds the terrain tiles in the frame, so a twin on other
+  ground is routed again. `tests/test_cliff_layout.py` now covers it: an inner net crosses a cliff
+  line (by an underground) with nothing laid on it.
+- **Cliff tiles, checked.** A cliff blocks every tile its oriented collision box reaches more than
+  `CLIFF_INSET` (0.1) into. Every belt, splitter, underground and machine in the catalog keeps at
+  least 0.1016 tiles from its tile's edges, so nothing a layout builds is under-blocked. Only
+  rails (0.0117), the railgun turret (0.094) and the offshore pump (its box reaches past its
+  tile) come nearer: rails are not laid by the toolkit, and an offshore pump stands on the shore.
+
+`tests/test_cliff_layout.py` (12 tests): the mapping unturned, turned and as a union; a paper
+file; the fixed child, `--all` and the build (4/4 nets, nothing on a cliff); a port on a cliff;
+a module of sealed modules tessellated round a cliff line; the world placer over two cliff lines
+beside a lake (no-fit before).
+
+Found on the way: a new worktree has no `fkroute.pyd` in its root, so `import fkroute` finds the
+Nov 8 build in site-packages, which has no `place`, `voronoi` or `place_seeds`, and every layout
+runs in Python (the first site-7 run was still going after 10 minutes; with the kernel, 16 s).
+Copy `v5\fkroute.pyd` into a new worktree before timing anything.

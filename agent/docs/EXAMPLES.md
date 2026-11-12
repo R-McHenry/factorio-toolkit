@@ -1116,11 +1116,13 @@ underground pairs` (30 entities and 25 edges in wave 1, when the two frames stoo
 
 **On a surface.** The same command on the top level of a surface's design, `fk layout
 nauvis.fk`, takes the surface file's plot as the box and its terrain (`terrain map`:
-`map.terrain.json` beside the design, what `read_terrain` reads) as the ground: water and
-cliffs are obstacles no cell crosses, and **ore is ground no module takes but one pinned on
-it**. A module instance with `@patch(iron-ore)` is pinned: its seed is the centroid of the
-nearest iron patch (`@patch("iron-ore#2")` names the second largest), its cell the patch's
-tiles grown to its need, and it does not move; the other modules' cells and frames stay off
+`map.terrain.json` beside the design, what `read_terrain` reads) as the ground: water is an
+obstacle no cell crosses, and **ore is ground no module takes but one pinned on it**. A cliff
+is not an obstacle here: Nauvis cliff lines cross everything, so a frame may stand over one
+(the module's line says `(37 cliff tiles in its frame)`), and `fk layout nauvis.fk MODULE
+--all` then lays the module's inside round the cliffs under it. A module instance with
+`@patch(iron-ore)` is pinned: its seed is the centroid of the nearest iron patch
+(`@patch("iron-ore#2")` names the second largest), its cell the patch's tiles grown to its need, and it does not move; the other modules' cells and frames stay off
 every patch. Two mines and a smelter on a 120x120 plot with two iron patches, a copper patch
 and a lake across the middle (`tests/test_territory.py`, `PINS`):
 
