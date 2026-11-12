@@ -83,6 +83,7 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 import re
 import zlib
 
@@ -547,26 +548,42 @@ def pole_domain(row):
     return dom, head if ":" in head else ""
 
 
-def pole_wires(rows, cat):
-    """[(i, j)] row indices to wire: a minimum spanning forest over the electric poles, an edge
-    only within both poles' wire reach, at most MAX_POLE_WIRES per pole. Deterministic. 2.1: only
-    poles of one power domain (:func:`pole_domain`) are wired together; a copper line between
-    domains is a ``w`` record of its own."""
+def pole_reach_edges(rows, cat):
+    """(the row indices of the electric poles, [(d2, i, j)] every pair of one power domain
+    within both poles' wire reach, shortest first): the graph :func:`pole_wires` spans."""
     poles = [i for i, r in enumerate(rows) if cat.has_entity(r["name"])
              and cat.kind(r["name"]) == "electric-pole"]
     dom = {i: pole_domain(rows[i]) for i in poles}
+    # P7: only poles in neighbouring cells of a grid as wide as the longest reach can wire (the
+    # wire-cap check runs this on every cover; the same pairs as the all-pairs loop, same order)
+    reach_of = {i: cat.pole_reach(rows[i]["name"]) for i in poles}
+    cell = max(list(reach_of.values()) + [1.0]) + 1e-9
+    at = {i: (float(rows[i]["x"]), float(rows[i]["y"])) for i in poles}
+    grid = {}
+    for i in poles:
+        grid.setdefault((math.floor(at[i][0] / cell), math.floor(at[i][1] / cell)), []).append(i)
     edges = []
-    for a in range(len(poles)):
-        for b in range(a + 1, len(poles)):
-            i, j = poles[a], poles[b]
-            if dom[i] != dom[j]:
-                continue
-            ri, rj = rows[i], rows[j]
-            d2 = (float(ri["x"]) - float(rj["x"])) ** 2 + (float(ri["y"]) - float(rj["y"])) ** 2
-            reach = min(cat.pole_reach(ri["name"]), cat.pole_reach(rj["name"]))
-            if d2 <= reach * reach + 1e-9:
-                edges.append((d2, i, j))
+    for (cx, cy), here in grid.items():
+        near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((cx + dx, cy + dy), ())]
+        for i in here:
+            for j in near:
+                if j <= i or dom[i] != dom[j]:
+                    continue
+                d2 = (at[i][0] - at[j][0]) ** 2 + (at[i][1] - at[j][1]) ** 2
+                reach = min(reach_of[i], reach_of[j])
+                if d2 <= reach * reach + 1e-9:
+                    edges.append((d2, i, j))
     edges.sort()
+    return poles, edges
+
+
+def pole_wires(rows, cat, reach_edges=None):
+    """[(i, j)] row indices to wire: a minimum spanning forest over the electric poles, an edge
+    only within both poles' wire reach, at most MAX_POLE_WIRES per pole. Deterministic. 2.1: only
+    poles of one power domain (:func:`pole_domain`) are wired together; a copper line between
+    domains is a ``w`` record of its own. ``reach_edges``: :func:`pole_reach_edges`'s, when
+    the caller has them."""
+    poles, edges = reach_edges if reach_edges is not None else pole_reach_edges(rows, cat)
     parent = {i: i for i in poles}
     degree = dict.fromkeys(poles, 0)
 

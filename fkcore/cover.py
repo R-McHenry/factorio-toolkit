@@ -91,6 +91,8 @@ class CoverReport:
     allowed: tuple = ()            # 3.5 (Rory 11-11): the kinds --pole allows, first preferred
     by_kind: dict = field(default_factory=dict)     # of ``poles``, how many of each kind
     grid: int = 0                  # 3.5: the world grid's poles in reach, the cover's roots
+    robust_lines: list = field(default_factory=list)  # P7 (Rory 11-12): --robust / --seed
+    robust_added: int = 0          # P7: of ``poles``, the ones laid only to hold --robust/--seed
 
     @property
     def ok(self):
@@ -130,6 +132,7 @@ class _Node:
     dom: object = None             # 2.1: its power domain (codec.pole_domain); wired only within
     name: str | None = None        # 3.5: a new pole's kind when not the cover's first (--pole a,b)
     grid: object = None            # 3.5: a world grid root's network id: one component per id
+    robust: bool = False           # P7: laid only to hold --robust / --seed
 
 
 # -- geometry -------------------------------------------------------------------------------------
@@ -489,7 +492,7 @@ def _check_args(lay, cat, pole, owner):
 
 
 def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(), pinned=(),
-                only=None, deny=(), attrs=None, frame=None, more=(), roots=()):
+                only=None, deny=(), attrs=None, frame=None, more=(), roots=(), robust=None):
     """``(poles, report)``: the poles to add to ``lay`` and a :class:`CoverReport`.
 
     ``frame`` (2.1.35): the box (x0, y0, x1, y1) new poles stand in, in place of the layout's
@@ -518,6 +521,12 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     grid's standing poles near the frame (``power.Root``, in this layout's frame). They are wire
     nodes and power what their supply reaches; every root of one grid id is one component, which
     is the main one the cover bridges to; they are never laid, moved, pruned or returned.
+
+    P7 (Rory 11-12, PLAN-POWER): ``robust``, a :class:`fkcore.robust.Spec` (its seed in this
+    layout's frame): after the prune, poles are added (DNP poles built first) until no pole's
+    loss strands more than the tier or budget allows and every box round the seed is one
+    network, where a chain of free spots can do it; what is left is a ``power-fragile`` check.
+    None (or an empty Spec) changes nothing.
     """
     _check_args(lay, cat, pole, owner)
     more = tuple(dict.fromkeys(k for k in more if k != pole))
@@ -529,7 +538,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     rows = [e for e in rows if not _is_own_pole(e, owner, cat)]
 
     # Tiles taken, existing poles as wire nodes, and the entities that need power.
-    taken, existing, electric, unbuilt = {}, [], [], set()
+    taken, existing, electric, unbuilt, enames = {}, [], [], set(), []
     for e in rows:
         try:
             tiles = fkp.tiles_of(cat, e)
@@ -552,6 +561,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
             if e.attrs.get("dnp"):
                 unbuilt.add(len(electric))
             electric.append((e.key, _rect(tiles)))
+            enames.append(e.name)
     # the world grid's poles: wire roots that stand in the world (their tiles are taken), first,
     # so that their component is the main one every other is bridged to
     grid_nodes = []
@@ -724,6 +734,18 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
         order += [m for m in rest if m.spot is not None and _wired(m, n)
                   and all(m is not o for o in order)]
 
+    idle = set()
+    if unbuilt:
+        built = [rect for i, (_k, rect) in enumerate(electric) if i not in unbuilt]
+        idle = _dnp_poles(nodes, fixed, built, powered)
+    rob_net = None
+    if robust:
+        # P7: what holds the asked tier, budget and seed, on the network that is built
+        def rob_net():
+            return _robust_net(cat, nodes, idle, electric, enames, unbuilt)
+        for n in _hold(robust, nodes, idle, rob_net, grounds, pole, more, cat):
+            ground_of(n).place(n.spot)
+
     # Keys north to south, then west to east, after the pinned ones'; the report.
     new = sorted((n for n in nodes if n.spot is not None and n.key not in keep_keys),
                  key=lambda n: (n.spot[1], n.spot[0]))
@@ -739,8 +761,6 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
               for n in still]
     dnp_poles = 0
     if unbuilt:
-        built = [rect for i, (_k, rect) in enumerate(electric) if i not in unbuilt]
-        idle = _dnp_poles(nodes, fixed, built, powered)
         for e, n in [(e, n) for n, e in zip(new, poles)] + [(e, n) for n, e in
                                                              zip(still, poles[len(new):])]:
             if id(n) in idle:
@@ -775,6 +795,11 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
                       len(electric) - len(uncovered), len(groups), uncovered, splits,
                       sum(1 for n in new if n.bridge), pruned, fixed - len(grid_nodes), checks,
                       len(still), dnp_poles, (pole,) + more, by_kind, len(grid_nodes))
+    if rob_net is not None:
+        rep.robust_added = sum(1 for n in new if n.robust)
+        rep.robust_lines, more_checks = _robust_report(robust, rob_net(), nodes, pole, owner,
+                                                       rep.robust_added)
+        rep.checks += more_checks
     return poles, rep
 
 
@@ -875,8 +900,255 @@ def _prune_safely(nodes, fixed, built):
     return idle
 
 
+# -- P7: robustness (Rory 2026-11-12) -------------------------------------------------------------
+def _robust_net(cat, nodes, idle, electric, enames, unbuilt):
+    """The built network as a :class:`fkcore.robust.Net`: every node but the DNP ones, the built
+    loads with their draw (``facts.energy_w``, 0 when unknown), the grid sources as roots."""
+    from . import facts, robust
+    loads, sources, keys = [], [], []
+    for i, (key, rect) in enumerate(electric):
+        if i in unbuilt:
+            continue
+        name = enames[i]
+        try:
+            kind = cat.kind(name)
+        except KeyError:
+            kind = None
+        if kind in GRID_SOURCE_TYPES:
+            sources.append(rect)
+            continue
+        loads.append((rect, float(facts.energy_w(name) or 0.0)))
+        keys.append(key)
+    net = robust.Net(nodes, loads, sources, [i for i, n in enumerate(nodes) if id(n) in idle])
+    net.keys = keys
+    return net
+
+
+class _InBox:
+    """A ground whose free spots are only those whose centre stands within box distance ``r``
+    of ``seed`` (P7's seed repair: a pole that joins a box's networks stands in that box)."""
+
+    def __init__(self, ground, seed, r):
+        self.g, self.seed, self.r = ground, seed, r
+        self.pw, self.ph = ground.pw, ground.ph
+
+    def centre(self, spot):
+        return self.g.centre(spot)
+
+    def free(self, spot):
+        if not self.g.free(spot):
+            return False
+        cx, cy = self.g.centre(spot)
+        return max(abs(cx - self.seed[0]), abs(cy - self.seed[1])) <= self.r + _EPS
+
+
+def _hold(spec, nodes, idle, net_of, grounds, pole, more, cat):
+    """P7's repair: while a box round the seed is two networks, or a pole's loss strands more
+    than ``spec`` allows, join the cut side to the fed side round it: first through DNP poles
+    already laid out (``idle``, built from now on), else with a chain of new poles on free spots
+    (the bridge search, the allowed kinds in order). Appends the new nodes to ``nodes`` and
+    returns them; a cut nothing can join is left for the report."""
+    added, stuck = [], set()
+    for _round in range(2 * len(nodes) + 16):
+        net = net_of()
+        job = None
+        if spec.seed is not None:
+            sp = net.seed_split(spec.seed)
+            if sp is not None and ("seed", sp.r, tuple(sp.apart)) not in stuck:
+                job = (("seed", sp.r, tuple(sp.apart)), sp.main, sp.apart, (spec.seed, sp.r))
+        if job is None:
+            for f in net.faults(spec):
+                if ("loss",) + f.key not in stuck:
+                    job = (("loss",) + f.key, f.fed, f.cut, None)
+                    break
+        if job is None:
+            break
+        key, fed, cut, box = job
+        src = [nodes[i] for i in fed]
+        dst = [nodes[i] for i in cut]
+        if not src or not dst:
+            stuck.add(key)
+            continue
+        path = _wake(nodes, idle, src, dst, box)
+        if path:
+            for n in path:
+                idle.discard(id(n))
+            continue
+        path = _chain(grounds, pole, more, cat, src, dst, box)
+        if not path:
+            stuck.add(key)
+            continue
+        for n in path:
+            n.robust, n.bridge = True, False
+            grounds[n.name or pole].place(n.spot)
+            nodes.append(n)
+            added.append(n)
+    return added
+
+
+def _wake(nodes, idle, src, dst, box):
+    """The fewest DNP poles (``idle``) that join ``src`` to ``dst``, pole to pole in reach, all
+    inside ``box`` ((seed, r)) when given; None when they cannot."""
+    pool = [n for n in nodes if id(n) in idle
+            and (box is None or max(abs(n.x - box[0][0]), abs(n.y - box[0][1])) <= box[1] + _EPS)]
+    if not pool:
+        return None
+    prev, queue = {}, deque()
+    for n in pool:
+        if any(_wired(n, a) for a in src):
+            prev[id(n)] = None
+            queue.append(n)
+    while queue:
+        a = queue.popleft()
+        if any(_wired(a, b) for b in dst):
+            path = [a]
+            while prev[id(path[-1])] is not None:
+                path.append(prev[id(path[-1])])
+            return path
+        for b in pool:
+            if id(b) not in prev and _wired(a, b):
+                prev[id(b)] = a
+                queue.append(b)
+    return None
+
+
+def _chain(grounds, pole, more, cat, src, dst, box):
+    """The fewest new poles joining ``src`` to ``dst`` (:func:`_search_links`), the allowed kinds
+    in order, inside ``box`` when given; their ``name`` set for a kind after the first."""
+    for k in (pole,) + tuple(more):
+        g = grounds[k]
+        if box is not None:
+            g = _InBox(g, box[0], box[1])
+        sup, reach = cat.pole_supply(k), cat.pole_reach(k)
+        d = min((a.x - b.x) ** 2 + (a.y - b.y) ** 2 for a in src for b in dst)
+        lim = (math.sqrt(d) + 2 * reach) ** 2
+        near = [a for a in src if min((a.x - b.x) ** 2 + (a.y - b.y) ** 2 for b in dst) <= lim]
+        path = _search_links(g, near, dst, sup, reach)
+        if not path and len(near) < len(src):
+            path = _search_links(g, src, dst, sup, reach)
+        if path:
+            for n in path:
+                n.name = None if k == pole else k
+            return path
+    return None
+
+
+def _at(n):
+    return f"{fkp.fmt(n.x)},{fkp.fmt(n.y)}"
+
+
+def _robust_report(spec, net, nodes, pole, owner, added):
+    """(lines, checks) for ``spec`` on the built network ``net``: one line per measure, a
+    ``power-fragile`` check per pole that breaks the tier or budget and one for the seed."""
+    lines, checks = [], []
+    from .robust import Spec
+    hint = "; `stop_on power-fragile` holds the build"
+
+    def pole_at(i):
+        return f"the {nodes[i].name or pole} at {_at(nodes[i])}"
+
+    if spec.loss:
+        faults = net.faults(spec)
+        worst = net.worst()
+        head = f"robust {Spec(spec.tier, spec.budget).text()}"
+        if worst is None:
+            lines.append(f"{head}: holds; no pole's loss darkens more than its own supply area")
+        else:
+            w = (f"worst {pole_at(worst.pole)}: {len(worst.loads)} "
+                 f"load{'s' if len(worst.loads) != 1 else ''}, {net.share(worst)}")
+            lines.append(f"{head}: " + (f"{len(faults)} pole{'s' if len(faults) != 1 else ''} "
+                                         f"break it; {w}" if faults else f"holds; {w}"))
+        for f in faults[:_SHOW + 2]:
+            also = f" with {pole_at(f.also)} gone too" if f.also is not None else ""
+            cut = ", ".join(_at(nodes[i]) for i in f.cut[:_SHOW]) + \
+                (f" ... {len(f.cut) - _SHOW} more" if len(f.cut) > _SHOW else "")
+            checks.append(Check(
+                "power-fragile", f"cover {owner} {pole_at(f.pole)}",
+                f"its loss{also} darkens {len(f.loads)} load{'s' if len(f.loads) != 1 else ''} "
+                f"({net.share(f)}) beyond its own supply area: {len(f.cut)} "
+                f"pole{'s' if len(f.cut) != 1 else ''} cut off ({cut}); no chain of free spots "
+                f"joins them round it ({spec.text()}){hint}"))
+        if len(faults) > _SHOW + 2:
+            checks.append(Check("power-fragile", f"cover {owner}",
+                                f"{len(faults) - _SHOW - 2} more poles break {spec.text()}{hint}"))
+    if spec.seed is not None:
+        s = f"seed {fkp.fmt(spec.seed[0])},{fkp.fmt(spec.seed[1])}"
+        sp = net.seed_split(spec.seed)
+        if sp is None:
+            lines.append(f"{s}: every box round it is one network")
+        else:
+            apart = ", ".join(_at(nodes[i]) for i in sp.apart[:_SHOW]) + \
+                (f" ... {len(sp.apart) - _SHOW} more" if len(sp.apart) > _SHOW else "")
+            msg = (f"in the box of radius {fkp.fmt(sp.r)} round it, the poles at {apart} stand "
+                   f"apart from the seed's network: a build growing out from it is dark there "
+                   f"until poles further out are built")
+            lines.append(f"{s}: {msg}")
+            checks.append(Check("power-fragile", f"cover {owner} {s}",
+                                f"{msg}; no chain of free spots in that box joins them{hint}"))
+    if added:
+        lines.append(f"robust: {added} pole{'s' if added != 1 else ''} laid for it")
+    return lines, checks
+
+
+def wire_cap(lay, cat):
+    """P7 (Rory 11-12: "a pole cant have more then 6 wires attached ... worth a check and
+    warning"): ``(lines, checks)``. The copper wires a paste lays (``codec.pole_wires``, a
+    spanning forest of at most ``codec.MAX_POLE_WIRES`` a pole) against the poles in reach of
+    each other: where the cap leaves two wire networks inside one reach network, a ``wire-cap``
+    check names the pole at the cap and the poles left off it. Nothing when the wires span
+    every reach network (the usual case). DNP poles are not built, so they are left out."""
+    from . import codec
+    rows = [r for r in codec.rows_of(lay) if not (r.get("attrs") or {}).get("dnp")]
+    poles, edges = codec.pole_reach_edges(rows, cat)
+    if len(poles) < 2:
+        return [], []
+    wires = codec.pole_wires(rows, cat, (poles, edges))
+
+    def comps(pairs):
+        parent = {i: i for i in poles}
+
+        def find(a):
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+        for i, j in pairs:
+            a, b = find(i), find(j)
+            if a != b:
+                parent[max(a, b)] = min(a, b)
+        return {i: find(i) for i in poles}
+
+    reach = comps((i, j) for _d, i, j in edges)
+    wired = comps(wires)
+    degree = dict.fromkeys(poles, 0)
+    for i, j in wires:
+        degree[i] += 1
+        degree[j] += 1
+    checks, seen = [], set()
+    for _d, i, j in edges:
+        if wired[i] == wired[j] or (wired[i], wired[j]) in seen:
+            continue
+        seen |= {(wired[i], wired[j]), (wired[j], wired[i])}
+        hub, off = (i, j) if degree[i] >= codec.MAX_POLE_WIRES else (j, i)
+        r, o = rows[hub], rows[off]
+        left = [k for k in poles if wired[k] == wired[off]]
+        checks.append(Check(
+            "wire-cap", f"pole {r['src']}",
+            f"{r['name']} at {fkp.fmt(r['x'])},{fkp.fmt(r['y'])} has {degree[hub]} copper wires, "
+            f"the cap ({codec.MAX_POLE_WIRES}): {o['src']} and {len(left) - 1} more pole"
+            f"{'s' if len(left) != 2 else ''} in reach of it get no wire to its network, so the "
+            f"paste builds them as a network of their own; a pole beside it takes some of its "
+            f"neighbours (`stop_on wire-cap` holds the build)"))
+    if not checks:
+        return [], []
+    n = len(set(reach.values()))
+    return [f"wire cap: {len(set(wired.values()))} wire networks where {n} reach network"
+            f"{'s' if n != 1 else ''} stand (at most {codec.MAX_POLE_WIRES} copper wires a "
+            "pole)"], checks
+
+
 def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power", keep_out=(),
-                      attrs=None, more=(), roots=()):
+                      attrs=None, more=(), roots=(), robust=None):
     """2.1.35 (Rory 2026-11-07: power in the hierarchy, as the routing is): ``(poles, report)``
     as :func:`cover_power`, laid unit by unit. ``units``: [(path, (x0, y0, x1, y1), twin)] of the
     sealed modules, innermost first; ``twin`` is what makes two units alike (their kind and turn),
@@ -891,7 +1163,9 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
 
     3.5 (Rory 11-11): ``more``, the later allowed kinds, for every unit's pass and the last one
     (the same ladder as :func:`cover_power`); ``roots``, the world grid's poles, for the last
-    pass only: it is the one that joins the units' grids, so it joins them to the world's."""
+    pass only: it is the one that joins the units' grids, so it joins them to the world's.
+    P7: ``robust``, for the last pass too: it judges the whole layout, the units' poles
+    standing."""
     _check_args(lay, cat, pole, owner)
     from types import SimpleNamespace
     S = 32
@@ -1000,7 +1274,7 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
     whole = SimpleNamespace(name=lay.name, size=lay.size, insts=lay.insts, covers=lay.covers,
                             entities={**{e.key: e for e in own}, **{p.key: p for p in placed}})
     last, rep = cover_power(whole, cat, pole=pole, owner=owner, keep_out=keep_out, attrs=attrs,
-                            more=more, roots=roots)
+                            more=more, roots=roots, robust=robust)
     for path, box, k, why in nospot:
         x0, y0, x1, y1 = box
         rep.checks.append(Check(
