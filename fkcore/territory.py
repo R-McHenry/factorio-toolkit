@@ -1356,6 +1356,12 @@ def surface_ground(path, flat):
     return Ground(fg.blocked, fg.ore, place, name, loaded=True, cliffs=cliffs)
 
 
+def _frame_over(at, size, tiles):
+    """How many of ``tiles`` the turned frame of ``size`` at ``at`` (x, y, rot) covers."""
+    x0, y0, x1, y1 = turned_box(at, size)
+    return sum(1 for x, y in tiles if x0 <= x < x1 and y0 <= y < y1)
+
+
 def pin_cell(tiles, frame_box, need, box, blocked):
     """A pinned seed's cell (T4): the patch's tiles and its frame's, grown to the need inside
     the box and off the blocked ground, as row runs."""
@@ -1455,7 +1461,8 @@ class BuiltWorld:
     box_from: str
 
 
-def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=None) -> BuiltWorld:
+def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=None,
+                inner=None) -> BuiltWorld:
     """The world spec of ``scope``'s children: every module instance a seed (its declared frame
     the claim, its ports in its own frame), a placed non-module instance a blocked rectangle, the
     scope's own ports edge terminals; the scope's nets between them, weighted in belts.
@@ -1464,7 +1471,12 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
     is blocked ground for every seed but a pinned one, and a module instance with ``@patch(RES)``
     is pinned: its seed the centroid of the named patch (``RES#k``), else the patch of RES nearest
     its placed partners (the box's centre when none), its cell the patch's tiles grown to its
-    need; it does not move."""
+    need; it does not move.
+
+    65-cliff: ``inner`` (a ``layout.InstanceGround``, a module scope) is the world ground under
+    the module's placed instances in its own frame: hard for its children, cliffs included (a
+    Stack's cells are rigid and cannot go round a cliff). A child whose hinted frame stands on
+    it starts afresh with ``--all`` and is a line without; a scope's port on it is a line."""
     from .expand import _own_frame, ports_of
     from . import placer
     params = params or TParams()
@@ -1488,6 +1500,10 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
         box, box_from = None, "room for the modules"
     if ground is not None and ground.ore and box is None:
         raise ValueError("a design on ground needs its plot (the surface file's place line or --plot)")
+    inner_hard = frozenset(inner.blocked) if scope and inner is not None else frozenset()
+    if scope and inner is not None:
+        notes.append(inner.line(flat.insts[scope].module, box[2:]))
+        blocked.extend(rects_of_runs(runs_from_tiles(inner_hard)))
     lane_of = getattr(flat, "lane_of", {}) or {}
     index = {}
     for name, inst in flat.scopes.get(scope, {}).items():
@@ -1514,6 +1530,15 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
         else:
             size = (int(inst.size[0]), int(inst.size[1]))
         need, min_w = need_of(flat, cat, path)
+        if at is not None and inner_hard:
+            over = _frame_over(at, size, inner_hard)
+            if over and all_:
+                notes.append(f"on-ground {path}: its frame at {at[0]},{at[1]} covers {over} blocked "
+                             "tiles of the ground; placed afresh")
+                at = None
+            elif over:
+                notes.append(f"on-ground {path}: its frame at {at[0]},{at[1]} covers {over} blocked "
+                             "tiles of the ground; fixed by its hint (--all moves it)")
         # 43-territory: the frame is the claim, the need has room round it (TParams.room), so
         # neighbouring cells meet and the ports between them stand on a shared boundary
         need = max(need, size[0] * size[1] * int(params.room) // 100)
@@ -1553,8 +1578,18 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
         paths.append(path)
     edges = []
     if scope:
+        from .expand import _port_tile, _port_choice, own_frame
+        sframe = own_frame(flat.insts[scope])
         for key in ports_of(flat, scope):
             port = flat.ports[key]
+            if inner_hard:
+                try:
+                    px, py, _o = _port_tile(port, sframe, _port_choice(flat, key))
+                except Exception:            # the port's own check says why
+                    px = py = None
+                if (px, py) in inner_hard:
+                    notes.append(f"port-on-ground {key}: its tile {px},{py} in the frame is blocked "
+                                 "ground; move the port (@side[pos]) or the frame")
             index[key] = (-1, len(edges))
             edges.append((key, port.side, None if port.pos is None else int(port.pos)))
     terms = {}
@@ -1689,10 +1724,17 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
     params = TParams() if sweeps is None else TParams(sweeps=int(sweeps))
     # T5: the top level on a surface: the surface file's plot is the box, its terrain the ground
     ground = surface_ground(path, flat) if not scope else None
+    # 65-cliff: a module scope in a design on a surface: the ground under its placed instances
+    inner = None
+    if scope:
+        from .layout import instance_ground
+        on_plot, tname, terr, _tn = surface_terrain(path)
+        if terr is not None:
+            inner = instance_ground(flat, cat, flat.insts[scope].module, terr, on_plot, tname)
     if ground is not None and ground.place is not None and plot is None:
         plot = (int(ground.place.w), int(ground.place.h))
     try:
-        built = build_tspec(flat, cat, scope, all_, plot, params, ground)
+        built = build_tspec(flat, cat, scope, all_, plot, params, ground, inner)
     except ValueError as exc:
         return [f"layout {flat.name}: {exc}"], 2
     spec = built.spec

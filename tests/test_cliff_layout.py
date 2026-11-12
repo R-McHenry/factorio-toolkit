@@ -69,13 +69,13 @@ def ground(cliffs, water=frozenset()):
 class Game:
     """A game folder: the surface, the build script, base.fk and the terrain."""
 
-    def __init__(self, test, t, at="@(8, 2)", base=None):
+    def __init__(self, test, t, at="@(8, 2)", base=None, surface=SURFACE):
         self.dir = tempfile.mkdtemp(prefix="fkcliff-")
         test.addCleanup(shutil.rmtree, self.dir, True)
         self.t = t
         terrain.save(t, os.path.join(self.dir, "map.terrain.json"))
         self.path = os.path.join(self.dir, "base.fk")
-        for name, text in (("t.surface", SURFACE), ("t.build.fkb", SCRIPT),
+        for name, text in (("t.surface", surface), ("t.build.fkb", SCRIPT),
                            ("base.fk", base if base is not None else BASE.replace("{at}", at))):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
@@ -241,6 +241,52 @@ class BuildRouteTest(unittest.TestCase):
         self.assertEqual(len(ug), 2, ug)
         self.assertTrue(ug[0] < 112 and ug[1] > 114, ug)
         self.assertEqual([e.key for e in lay.entities.values() if fkp.tiles_of(CAT, e) & ctx.terrain], [])
+
+
+class ModuleTerritoryTest(unittest.TestCase):
+    """A module whose children are sealed modules is tessellated by ``fk layout FILE MODULE
+    --all`` (the territory path): the ground under its instance is hard for its children's
+    frames, cliffs included (a Stack's cells are rigid)."""
+
+    BASE = GEARS + """\
+module Outer size 60x30 {
+  port fe : in iron-plate @w15
+  port g  : out iron-gear-wheel @e15
+  c = Gears @(12, 6)
+  net a: fe -> c.fe
+  net b: c.g -> g
+}
+inbox = Chest<requester, item=iron-plate, rate=1/s> @(1, 20)
+m = Outer @(4, 4)
+box = Chest<provider> @(70, 20)
+net plates: inbox -> m.fe
+net gear: m.g -> box
+"""
+    SURFACE = SURFACE.replace("48x26", "80x40")
+
+    def test_children_keep_off_the_cliff_line(self):
+        # through Outer at local x 24..25, every row (world 128..129)
+        t = ground(cliff_line(128, 40, 100))
+        g = Game(self, t, base=self.BASE, surface=self.SURFACE)
+        lines, code = g.layout(module="Outer", all_=True, write=True)
+        self.assertEqual(code, 0, lines)
+        text = "\n".join(lines)
+        self.assertIn("territories (", lines[0])
+        self.assertRegex(text, r"ground map under 1 instance of Outer \(m\): \d+ of the frame's 1800 "
+                               r"tiles blocked \(cliff \d+\)")
+        self.assertIn("on-ground m/c: its frame at 12,6 covers ", text)
+        self.assertIn("placed afresh", text)
+        x, y, rot = (int(v) for v in g.flat().insts["m/c"].hints["at"])
+        w, h = (24, 16) if rot % 2 == 0 else (16, 24)
+        self.assertTrue(x + w <= 24 or x >= 26, (x, y, rot))
+
+    def test_without_all_a_child_on_the_line_is_a_line(self):
+        t = ground(cliff_line(128, 40, 100))
+        g = Game(self, t, base=self.BASE.replace("c = Gears @(12, 6)", "c = Gears @(12, 6)\n  d = Gears"),
+                 surface=self.SURFACE)
+        lines, code = g.layout(module="Outer")
+        self.assertEqual(code, 0, lines)
+        self.assertIn("fixed by its hint (--all moves it)", "\n".join(lines))
 
 
 class WorldPlacerTest(unittest.TestCase):
