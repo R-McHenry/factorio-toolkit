@@ -39,7 +39,7 @@ from . import compose
 from . import fkp as fkpmod
 
 __all__ = ["Row", "at", "path", "load", "save", "rows_of", "seed", "dropped", "in_scope",
-           "update", "nets", "settings", "resettled", "UNKNOWN"]
+           "update", "nets", "settings", "resettled", "take", "UNKNOWN"]
 
 #: a row's settings signature in a record written before 2.0: not known
 UNKNOWN = "?"
@@ -221,3 +221,31 @@ def update(record, s, cat, area=None, keys=None, standing=()):
 def nets(record):
     """{at: surface net} of the record's carriers."""
     return {k: row.net for k, row in (record or {}).items() if row.net}
+
+
+def take(record, surface, things, area):
+    """68-paste P4, ``fk own AREA``: the built things standing in ``area`` (scene things of a
+    snapshot; enemies, nature and ghosts left out) become the toolkit's: each one not in the
+    record yet gets a row keyed ``<surface>:owned/<x0>_<y0>/<name><k>``, so a diff no longer
+    reads it as foreign (``sense.taken_row``: its last_user doesn't count) and the design decides
+    it as it does its own: an identical row mates, the same group is upgraded, another size is
+    replaced, and what the design doesn't have is taken up. -> (record, rows added, already own)."""
+    out = dict(record or {})
+    x0, y0 = int(area[0]), int(area[1])
+    added, had, count = [], 0, {}
+    for t in sorted(things, key=lambda t: (t["name"], t["y"], t["x"])):
+        if t.get("ghost") or t.get("force") in ("enemy", "neutral"):
+            continue
+        tiles = t.get("tiles") or [(int(t["x"] // 1), int(t["y"] // 1))]
+        if not any(area[0] <= a < area[2] and area[1] <= b < area[3] for a, b in tiles):
+            continue
+        k = at(t["name"], t["x"], t["y"])
+        if k in out:
+            had += 1
+            continue
+        n = count.get(t["name"], 0)
+        count[t["name"]] = n + 1
+        out[k] = Row(f"{surface}:owned/{x0}_{y0}/{t['name']}{n}", t["name"], float(t["x"]),
+                     float(t["y"]), t.get("direction"))
+        added.append(out[k])
+    return out, added, had

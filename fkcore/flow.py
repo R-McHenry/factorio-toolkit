@@ -2913,7 +2913,7 @@ def _save_held(ctx, held):
         return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump({"surface": ctx.surface.name, "force": ctx.surface.force_name,
+        json.dump({"surface": ctx.surface.name, "force": ctx.surface.force_name, "free": False,
                    "held": [[n, float(x), float(y)] for n, x, y in held]}, fh)
 
 

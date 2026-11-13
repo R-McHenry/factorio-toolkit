@@ -95,6 +95,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import time
 from dataclasses import dataclass, field
 
@@ -758,6 +759,32 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
     out = {k: row for k, row in own.items() if k not in mine}
     out.update(rep.own if rep.own is not None else mine)
     return rep, out
+
+
+def held_path(game, surface):
+    """68-paste P4: where ``apply --hold`` leaves the old carriers it kept up."""
+    return os.path.join(game, "out", "held", f"{surface}.json")
+
+
+def release_held(r, game, surface):
+    """68-paste P4 (make-before-break): once the new rows stand (``fk wait built`` found no
+    ghosts), the old carriers ``apply --hold`` kept up are ordered out (taken up where things are
+    free) and the file goes. -> report lines (none when nothing was held)."""
+    path = held_path(game, surface)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        got = json.load(fh)
+    things = [(n, float(x), float(y)) for n, x, y in got.get("held") or ()]
+    force = got.get("force") or DEFAULT_FORCE
+    if got.get("free"):
+        n = _destroy(r, surface, things)
+    else:
+        n = _decon(r, surface, force, things)
+    os.remove(path)
+    return [f"held: {n} of {len(things)} old carriers kept up by apply --hold "
+            + ("taken up" if got.get("free") else "ordered out")
+            + " now that the new rows stand"]
 
 
 def _fmt(v):

@@ -3,12 +3,15 @@ against a fake game link: settings written by Lua on a drill (P1), turned by a d
 the free surface's fast-replace and its report lines (P2), foreign things held (P4)."""
 import copy
 import json
+import os
+import shutil
+import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import apply as applymod, codec, compose, fkp, link, own, paste, scene, sense
+from fkcore import adopt, apply as applymod, codec, compose, fkp, link, own, paste, scene, sense
 from fkcore.catalog import Catalog
-from tests.test_own import record_of, snapshot_of
+from tests.test_own import record_of, snapshot_of as _snapshot_of
 from tests.test_sense import NETS, WATCH, find, live_as_designed, surface
 
 CAT = Catalog.load()
@@ -19,6 +22,21 @@ def diff(s, live, rec=None, area=AREA):
     rep = sense.sense(s, live, CAT, list(area), WATCH, net_items=NETS, own=rec)
     rep.live = live
     return rep
+
+
+def snapshot_of(live):
+    """test_own's snapshot, with what a capture carries besides: a recipe, an underground's end
+    and an upgrade mark."""
+    base = _snapshot_of(live)
+
+    def snap(r, surface_name, area, tag="snap", keep=True):
+        got = base(r, surface_name, area, tag, keep)
+        for row, t in zip(got["things"], live["things"]):
+            for k, f in (("rc", "recipe"), ("ug", "ug"), ("up", "upgrade")):
+                if t.get(f) is not None:
+                    row[k] = t[f]
+        return got
+    return snap
 
 
 def swap_thing(live, at_name, x, y, **kw):
@@ -445,3 +463,88 @@ class PasteCommandTest(unittest.TestCase):
         self.assertIn(own.at("wooden-chest", 3.5, 3.5), rec)        # the base's stays its own
         self.assertNotIn(own.at("iron-chest", 13.5, 10.5),
                          {k for k, v in rec.items() if not v.key.startswith("nauvis:paste/")})
+
+
+def gear_design(machine="assembling-machine-2"):
+    """One gear assembler instance (``gears = Assembler<...>``) on a 5x5 factory."""
+    lay = fkp.loads("fkp 1 factory g\nsize 5x5\n"
+                    f"inst gears Assembler machine={machine} recipe=iron-gear-wheel at 1,1 rot 0 "
+                    "sig 0123456789\n"
+                    f"e gears/m0 {machine} 2.5,2.5 recipe=iron-gear-wheel\n")
+    return compose.compose(fkp.loads("fkp 1 surface nauvis\nplot g at 0,0 rot 0 size 5x5\n"),
+                           {"g": lay}, CAT)
+
+
+class ForeignDoneTest(unittest.TestCase):
+    """P4's done line: a T2 over a hand-built T1 is held with one line; after fk own the next
+    build upgrades it; after fk adopt the design holds the T1 and the paste lays nothing."""
+
+    def setUp(self):
+        self.s = gear_design()
+        t1 = live_as_designed(gear_design("assembling-machine-1"))
+        for t in t1["things"]:
+            t["last_user"] = "Rory_618"
+        self.live = t1
+
+    def test_held_then_owned_then_adopted(self):
+        # held, one foreign line naming both ways out
+        r, rep = run(self.s, self.live, {}, area=(0, 0, 5, 5))
+        (m,) = rep.refused
+        self.assertEqual(m.key, "nauvis:g/gears/m0")
+        foreign = [ln for ln in rep.lines() if "foreign" in ln]
+        self.assertEqual(len([ln for ln in foreign if "stands there" in ln]), 1, foreign)
+        self.assertEqual(r.ordered, [])
+        # fk own: the next build upgrades it
+        rec, added, had = own.take({}, "nauvis", self.live["things"], (0, 0, 5, 5))
+        self.assertEqual(([a.name for a in added], had), (["assembling-machine-1"], 0))
+        self.assertTrue(added[0].key.startswith("nauvis:owned/0_0/"))
+        r, rep = run(self.s, self.live, rec, area=(0, 0, 5, 5))
+        self.assertEqual(rep.refused, [])
+        (up,) = rep.plan.of("upgrade")
+        self.assertEqual((up.old, up.name), ("assembling-machine-1", "assembling-machine-2"))
+        # fk adopt: the instance's building becomes the T1 that stands, and nothing is laid
+        plan = paste.classify(diff(self.s, self.live, {}, (0, 0, 5, 5)), self.s, CAT, own={})
+        (p,) = adopt.machine_proposals(plan.of("refuse"), self.s, CAT, {"g": "g"})
+        self.assertEqual((p.module, p.inst, p.line), ("g", "gears", "machine=assembling-machine-1"))
+        game = tempfile.mkdtemp(prefix="fkadopt-")
+        self.addCleanup(shutil.rmtree, game, True)
+        with open(os.path.join(game, "g.fk"), "w", newline="\n") as fh:
+            fh.write("gears = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2> "
+                     "@(1, 1)\n")
+        (done,) = adopt.write_retiers(game, [p])
+        self.assertEqual(done[2], "gears = Assembler<recipe=iron-gear-wheel, "
+                                  "machine=assembling-machine-1> @(1, 1)")
+        s1 = gear_design("assembling-machine-1")        # the source built again
+        r, rep = run(s1, self.live, {}, area=(0, 0, 5, 5))
+        self.assertEqual(rep.plan.line(), "paste: 1 same")
+        self.assertEqual((rep.refused, r.ordered, rep.written), ([], [], []))
+
+    def test_an_instance_of_two_machines_is_not_rewritten(self):
+        s = surface()
+        s.entities["nauvis:mini/gears/m0"].name = "assembling-machine-2"
+        live = live_as_designed(surface())
+        for t in live["things"]:
+            t["last_user"] = "Rory_618"
+        plan = paste.classify(diff(s, live, {}), s, CAT, own={})
+        props = adopt.machine_proposals(plan.of("refuse"), s, CAT, {"mini": "mini"})
+        (p,) = [p for p in props if p.key.endswith("gears/m0")]
+        self.assertIsNone(p.line)
+        self.assertIn("gears has 2 of them", p.note)
+
+
+class HeldReleaseTest(unittest.TestCase):
+    def test_wait_built_orders_the_held_carriers_out_and_the_file_goes(self):
+        game = tempfile.mkdtemp(prefix="fkheld-")
+        self.addCleanup(shutil.rmtree, game, True)
+        path = applymod.held_path(game, "nauvis")
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w") as fh:
+            json.dump({"surface": "nauvis", "force": "player", "free": False,
+                       "held": [["transport-belt", 1.5, 0.5], ["transport-belt", 2.5, 0.5]]}, fh)
+        r = FakeGame()
+        lines = applymod.release_held(r, game, "nauvis")
+        self.assertEqual(r.ordered, [("transport-belt", 1.5, 0.5), ("transport-belt", 2.5, 0.5)])
+        self.assertEqual(lines, ["held: 2 of 2 old carriers kept up by apply --hold ordered out "
+                                 "now that the new rows stand"])
+        self.assertFalse(os.path.exists(path))
+        self.assertEqual(applymod.release_held(r, game, "nauvis"), [])
