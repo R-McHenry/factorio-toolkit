@@ -1853,8 +1853,11 @@ def _adopt_edits(a, cat):
             if not done and not done_t:
                 lines.append("  nothing written: no set line or building to write")
         elif any(p.line for p in props) or any(p.line for p in tiers):
-            lines.append("  --write writes these into the module files (set lines after the "
-                         "instance's line, a building into it)")
+            lines.append("  --write " + ("appends these set lines to the module files (after "
+                                         "the instance's line)" if any(p.line for p in props)
+                                         else "writes these into the module files")
+                         + ("; a building goes into its instance's line"
+                            if any(p.line for p in tiers) else ""))
         return lines
     return _world(a, cat, "adopt", body)
 
