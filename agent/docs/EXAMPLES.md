@@ -963,8 +963,8 @@ belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 672 entities,
 
 A gated net whose route has no inserter or pump is switched at its trunk belt, the first belt
 every driver's items pass (`1 carrier`): a wire to a belt, enable or disable. The two output nets
-stop in the bay when the hub has enough, which is Rory's rule: stop a bay's output in the bay,
-never by the hub's filters. `cb.FIELD=` writes any setting of any building as the game's blueprint
+stop in the bay when the hub has enough: a bay's output stops in the bay, not at the hub's
+filters. `cb.FIELD=` writes any setting of any building as the game's blueprint
 names it (the radar's channel here); `Decider<if, out>` is a decider combinator, `x.in` and
 `x.out` its two sides.
 
