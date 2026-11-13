@@ -41,6 +41,7 @@ Looking at the world:
 | command | example | chapter |
 |---|---|---|
 | `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--image]`, `fk look ID` | `fk look 6,6,22,22`: that area against the design, one verdict per designed entity; `--design` the design alone, no game | 1, 8 |
+| `fk fp EXPR [--and EXPR] [--area A] [--zoom N] [--image] [--save NAME]` | `fk fp "net:coal + entity:beacon" --image`: a footprint (the tiles something stands on, or may stand on) drawn, and saved for `route --avoid` / `--within` ("Footprints", below) | |
 | `fk walk X,Y [--up 3] [--down 2]`, `fk walk X,Y --frame AREA` | `fk walk 112,40`: what the machine there waits on, up and down its belts; `--frame` a module frame drawn on the base, ready `port` lines | |
 | `fk measure X0,Y0,X1,Y1 [--seconds 30]` | what the machines there really make, against the model | 13 |
 | `fk robots [X0,Y0,X1,Y1] [--surface S]` | the roboports that stand against the design's chests: covered, redundant, how few would do | 14 |
@@ -177,6 +178,9 @@ of the build script, or in `--with 'route ...'`:
 - `--failed keep` (the template's): a net that fails keeps the route that stood where its tiles
   are still free, so the paste goes on (`drop` loses it).
 - `--area X0,Y0,X1,Y1`: only nets with a belt or an end in that rectangle are routed again.
+- `--avoid FP`, `--within FP`, `--for NET,...`: the nets laid keep off a footprint, or stand
+  only on it ("Footprints", below); `--for` names which nets (patterns too), else every net laid.
+  `fk route coal --within corridor` does the same for one route.
 - `--keep standing`: no net with a standing route is laid anew, base-wide, as `fk hold` holds
   one net: a moved or new end is patched in, and when the patch can't, the route stands as it is
   and the net fails (`held (route --keep standing)` in route.txt). `--again NET` (`fk build
@@ -458,6 +462,55 @@ that feed it and take from it and their state, as deep as `--up` and `--down` sa
 the flow stops; the first starved machine upstream whose own inputs are fine is the place to
 look. `fk walk X,Y --frame X0,Y0,X1,Y1` checks a module frame before you draw it: every belt that
 crosses the edge as a ready `port` line, and "sealable as drawn" when only belts cross.
+
+## Footprints
+
+A **footprint** is a set of map tiles: where something stands, or where something may go. It is
+in map coordinates, the ones `fk look` uses, and `fk fp` makes, draws and saves one. One
+expression names it everywhere a footprint is taken: atoms joined by `+` (both), `-` (minus) and
+`&` (where they meet), each with spaces round it; `atom^N` grows an atom by N tiles (`^-N`
+shrinks it), and brackets group: `"(net:coal + net:iron)^1 - water"`. `*` in a name matches
+anything (`net:mall/*`).
+
+| atom | tiles |
+|---|---|
+| `net:NET` | every belt, pipe, underground, splitter and inserter of the net |
+| `inst:PATH` | every entity of the instance, at any depth (`inst:core/lab3`) |
+| `entity:NAME[,NAME]` | every designed entity of those names (`entity:beacon`) |
+| `plot:FACTORY` | the plot's box |
+| `frame:PATH`, `hull:PATH`, `claim:PATH`, `territory:PATH` | a module's frame as the router keeps out of it, and its sources (chapter 6) |
+| `design` | every designed entity |
+| `water`, `cliffs`, `blocked`, `standing`, `ore[:NAME]`, `patch:NAME#k` | the terrain file's ground (`standing`: what `read-terrain --entities` read) |
+| `free` | `--area` (else every plot) minus `design` minus `blocked` |
+| `live[:NAME,...]` | what stands in the game in `--area` (read on the host) |
+| `box:X0,Y0,X1,Y1`, `tiles:X,Y;X,Y` | a rectangle; single tiles |
+| `NAME` | a saved footprint, `footprints\NAME.fp.json` |
+
+`fk fp EXPR` prints one line (tiles, box, pieces) and the tiles as text: `#` a full cell, `+` part
+of one, `.` none, `--zoom N` tiles a cell (default: what fits 160x100). `--and EXPR` draws up to six
+together, each its own digit, `*` where they meet. `--image` also writes a PNG
+(`out\fp-NAME.png`): the footprints in colour over the design in grey (`--over terrain` draws
+water, ore and cliffs under them, `both`, `none`). An atom that matches nothing says so.
+
+`--save NAME` writes `footprints\NAME.fp.json`: `runs` (`[y, x0, x1]`, x1 not included) and,
+when it is at most 120 tiles each way, `art` (rows of `#`, from the box's top-left) so the file
+shows its shape, and `made`, the expression (`fk fp --remake NAME` evaluates it again after the
+design moved). A file you write by hand can instead hold `boxes` (`[[x0, y0, x1, y1], ...]`),
+`tiles`, `shape` (a polygon, as a module's) or `art` with `at: [x, y]`.
+
+**Routing with one.** On the build script's `route` line, or `fk route NET --avoid FP`:
+`--avoid FP` keeps the nets laid off its tiles; `--within FP` lets them stand only on its tiles
+and within 2 tiles of their own ends (room for a hand and the belt beside it). A tunnel may still
+pass under tiles outside it, as it passes under anything. `--for NET,...` says which nets. A
+net's own ends are never kept off. Nets inside a sealed module are not given a footprint (their
+stored route is the module's; give the module a `shape` instead), and pipes are not yet. The
+route line says how many tiles each footprint holds and which nets it is for.
+
+```
+fk fp "box:400,-200,460,-180 - water" --save north-lane --image
+fk route coal,iron --within north-lane
+fk fp "net:coal + net:iron" --and north-lane         # check: 1 and 2 meet as *, nothing else
+```
 
 ## The checks
 

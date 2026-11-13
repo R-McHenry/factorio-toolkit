@@ -620,6 +620,101 @@ def _capital(a, cat):
         r, a.game, cat, force, sf.name, _area(a.area) if a.area else None, a.brief))
 
 
+def _fp(a, cat):
+    """fk fp EXPR (PLAN-FOOTPRINT, fkcore.footprint): the footprint an expression names, its
+    summary line, a text picture, and --image / --save. An expression with a live atom runs with
+    the game link."""
+    from . import footprint as fpmod
+    area = _area(a.area) if a.area else None
+    exprs = [a.expr] + list(a.more)
+    name = None
+    if a.remake:
+        try:
+            _f, d = fpmod.load(fpmod.path_for(a.game, a.remake))
+        except fpmod.FootprintError as exc:
+            print(f"error: fp: {exc}", file=sys.stderr)
+            return 2
+        if not d.get("made"):
+            print(f"error: fp --remake {a.remake}: the file says no expression (made)",
+                  file=sys.stderr)
+            return 2
+        exprs, name = [d["made"]], a.remake
+        a.save = a.save or a.remake
+    exprs = [e for e in exprs if e]
+    if not exprs:
+        print("error: fp: an expression, or --remake NAME", file=sys.stderr)
+        return 2
+    if len(exprs) > len(fpmod.PALETTE):
+        print(f"error: fp: at most {len(fpmod.PALETTE)} footprints at once", file=sys.stderr)
+        return 2
+
+    def body(rcon):
+        src = fpmod.Sources(a.game, cat, area=area, rcon=rcon)
+        layers = [(e, fpmod.evaluate(e, src)) for e in exprs]
+        out = [fpmod.summary(e, f) for e, f in layers]
+        boxes = [f.box for _e, f in layers if f.box]
+        if area is not None:
+            box = area
+        elif boxes:
+            box = (min(b[0] for b in boxes) - 2, min(b[1] for b in boxes) - 2,
+                   max(b[2] for b in boxes) + 2, max(b[3] for b in boxes) + 2)
+        else:
+            box = None
+        if box is not None and not a.quiet:
+            zoom = a.zoom or fpmod.auto_zoom(box)
+            out.append(f"zoom {zoom}: " + ("# full cell, + part, . none" if len(layers) == 1
+                                           else "1..%d the footprints, * where they meet, "
+                                                ". none" % len(layers)))
+            out += fpmod.render_text(layers, box, zoom)
+        if a.image is not None and box is not None:
+            design = terrain = None
+            if a.over in ("design", "both"):
+                try:
+                    design = fpmod.evaluate("design", fpmod.Sources(
+                        a.game, cat, area=box, surface_file=src._sf, composed=src._s,
+                        layouts=src._lays))
+                except fpmod.FootprintError:
+                    design = None
+            if a.over in ("terrain", "both"):
+                try:
+                    tsrc = fpmod.Sources(a.game, cat, area=box, surface_file=src._sf)
+                    terrain = {k: fpmod.evaluate(k, tsrc) for k in ("ore", "water", "cliffs")}
+                except fpmod.FootprintError as exc:
+                    out.append(f"--over terrain: {exc}")
+            stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", name or a.save or exprs[0])[:60].strip("_")
+            path = a.image or os.path.join(a.game, "out", f"fp-{stem or 'footprint'}.png")
+            got, px = fpmod.render_png(path, layers, box, design=design, terrain=terrain,
+                                       title=f"fk fp {box[0]},{box[1]},{box[2]},{box[3]}")
+            out.append(f"image: {got} ({px} px a tile)")
+        if a.save:
+            if len(layers) > 1:
+                out.append("--save: one footprint at a time (the first is saved)")
+            path = fpmod.path_for(a.game, a.save)
+            sname = os.path.basename(path).split(".fp.json")[0]
+            surf = src._sf.name if src._sf is not None else None
+            fpmod.save(layers[0][1], path, name=sname, surface=surf, made=layers[0][0])
+            out.append(f"saved {path} ({layers[0][1].area} tiles; route --avoid {sname} or "
+                       f"--within {sname})")
+        out += [f"note: {n}" for n in dict.fromkeys(src.notes)]
+        if src.used:
+            out.append("read: " + ", ".join(sorted(src.used)))
+        return out
+
+    try:
+        live = any(fpmod.has_live(e) for e in exprs)
+    except fpmod.FootprintError as exc:
+        print(f"error: fp: {exc}", file=sys.stderr)
+        return 2
+    try:
+        if live:
+            return _world(a, cat, "fp", body)
+        print("\n".join(body(None)))
+    except fpmod.FootprintError as exc:
+        print(f"error: fp: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _look(a, cat):
     if a.source == "world":
         return _look_world(a, cat)
@@ -2190,6 +2285,12 @@ def main(argv=None):
     sp.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'")
     sp.add_argument("--try", dest="try_", nargs=2, metavar="X,Y",
                     help="how a belt would go from tile A to tile B here; nothing laid")
+    sp.add_argument("--avoid", metavar="FP", help="route only: the nets laid keep off this "
+                    "footprint (a saved name or an fk fp expression)")
+    sp.add_argument("--within", metavar="FP", help="route only: the nets laid stand only on this "
+                    "footprint (and beside their own ends)")
+    sp.add_argument("--for", dest="for_", metavar="NET[,NET]", help="route only: the nets "
+                    "--avoid / --within is for (patterns: mall/*)")
     cp = sub.add_parser("compile", help="3.0: a sealed module's insides routed alone and stored "
                                          "(out/compiled, the compile store); the next build "
                                          "lays them from there")
@@ -2227,6 +2328,27 @@ def main(argv=None):
     lk.add_argument("--image", nargs="?", const="", default=None, metavar="PATH",
                     help="write a PNG instead of the text renders (default "
                          "<game>/out/look-X0_Y0_X1_Y1-zN.png) and print its path")
+    fp = sub.add_parser("fp", description="PLAN-FOOTPRINT: a footprint (a set of surface tiles) "
+                        "named by an expression, drawn as text or a PNG, and saved: fk fp "
+                        "\"net:coal^2 - water\" --image --save corridor")
+    fp.add_argument("game")
+    fp.add_argument("expr", nargs="?", default="", help="atoms (net:N inst:P entity:N plot:F "
+                    "frame:P hull:P claim:P territory:P box:X0,Y0,X1,Y1 tiles:X,Y;X,Y design "
+                    "water cliffs blocked standing ore[:N] patch:N#k free live[:N] or a saved "
+                    "NAME) joined by + - & with spaces round them; atom^N grows by N")
+    fp.add_argument("--and", dest="more", action="append", default=[], metavar="EXPR",
+                    help="another footprint drawn with it, in its own colour (up to 6)")
+    fp.add_argument("--area", help="clip to X0,Y0,X1,Y1 (and the box drawn; live reads it)")
+    fp.add_argument("--zoom", type=int, choices=(1, 2, 4, 8, 16, 32),
+                    help="tiles a cell of the text (default: the smallest that fits 160x100)")
+    fp.add_argument("--image", nargs="?", const="", default=None, metavar="PATH",
+                    help="also write a PNG (default <game>/out/fp-<name>.png)")
+    fp.add_argument("--over", default="design", choices=("design", "terrain", "both", "none"),
+                    help="what the picture draws under the footprint (default design)")
+    fp.add_argument("--save", metavar="NAME", help="write footprints/NAME.fp.json (or a path)")
+    fp.add_argument("--remake", metavar="NAME", help="evaluate a saved footprint's expression "
+                    "again and save it over itself")
+    fp.add_argument("--quiet", action="store_true", help="the summary line only, no text picture")
     wt = sub.add_parser("wait", description="a bounded wait for the ghosts in an area (fkcore.wait)")
     wt.add_argument("game")
     wt.add_argument("what", choices=("built",))
@@ -2647,6 +2769,12 @@ def main(argv=None):
         # the nets named are laid again, every other route kept from the net files
         try:
             extra = list(a.extra) + ([f"route --again {a.nets}"] if a.nets else [])
+            import shlex
+            for flag, val in (("avoid", a.avoid), ("within", a.within), ("for", a.for_)):
+                if val:
+                    if a.step != "route":
+                        raise flow.FlowError(f"--{flag} goes with the route step only")
+                    extra.append(f"route --{flag} {shlex.quote(val)}")
             if a.nets and a.step != "route":
                 raise flow.FlowError("nets go with the route step only")
             if a.try_:
@@ -2660,6 +2788,8 @@ def main(argv=None):
         return code
     if a.cmd == "look":
         return _look(a, cat)
+    if a.cmd == "fp":
+        return _fp(a, cat)
     if a.cmd == "wait":
         return _wait(a, cat)
     if a.cmd == "alerts":

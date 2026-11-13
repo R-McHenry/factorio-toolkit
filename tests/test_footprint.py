@@ -1,0 +1,227 @@
+"""PLAN-FOOTPRINT wave 1: the footprint (fkcore.footprint): Frame's set operations, the file in
+each of its forms, the expression language over a design and a terrain, the text picture, the
+PNG, and the route step's --avoid / --within."""
+import json
+import os
+import tempfile
+import unittest
+
+from fkcore import compose, expand, fkp, footprint as fpmod, lang, route, terrain as terrainmod
+from fkcore.catalog import Catalog
+from fkcore.elaborate import elaborate
+from fkcore.frame import Frame
+
+CAT = Catalog.load()
+
+
+class FrameOpsTest(unittest.TestCase):
+    def test_union_overlap_minus(self):
+        a, b = Frame.from_box(0, 0, 4, 2), Frame.from_box(2, 1, 6, 3)
+        self.assertEqual((a | b).area, 8 + 8 - 2)
+        self.assertEqual((a & b).tiles(), {(2, 1), (3, 1)})
+        self.assertEqual((a - b).area, 6)
+        self.assertEqual(Frame.from_box(0, 0, 2, 1) | Frame.from_box(2, 0, 4, 1),
+                         Frame.from_box(0, 0, 4, 1))           # touching runs merge
+
+    def test_shrink_undoes_grow_on_a_solid_shape(self):
+        f = Frame.from_box(0, 0, 5, 4)
+        self.assertEqual(f.grow(2).shrink(2), f)
+        self.assertEqual(f.shrink(1), Frame.from_box(1, 1, 4, 3))
+        self.assertFalse(Frame.from_box(0, 0, 2, 9).shrink(1))
+
+    def test_complement(self):
+        f = Frame.from_tiles([(1, 1)])
+        self.assertEqual(f.complement((0, 0, 3, 3)).area, 8)
+
+
+class FileTest(unittest.TestCase):
+    def test_round_trip_runs_and_art(self):
+        f = Frame.from_polygon([(0, 0), (6, 0), (6, 4), (3, 6), (0, 4)])
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "x.fp.json")
+            fpmod.save(f, p, name="x", surface="nauvis", made="box:0,0,1,1")
+            g, data = fpmod.load(p)
+            self.assertEqual(g, f)
+            self.assertEqual(data["art"], f.rows_text())
+            self.assertEqual(data["made"], "box:0,0,1,1")
+            del data["runs"]                          # the art alone reads back the same
+            self.assertEqual(fpmod.from_dict(data), f)
+
+    def test_every_hand_written_form(self):
+        self.assertEqual(fpmod.from_dict({"tiles": [[1, 2], [2, 2]]}).tiles(), {(1, 2), (2, 2)})
+        self.assertEqual(fpmod.from_dict({"boxes": [[0, 0, 2, 1], [5, 0, 6, 1]]}).area, 3)
+        self.assertEqual(fpmod.from_dict({"shape": [[0, 0], [4, 0], [4, 4], [0, 4]]}).area, 16)
+        art = fpmod.from_dict({"at": [10, -3], "art": ["#.#", ".#."]})
+        self.assertEqual(art.tiles(), {(10, -3), (12, -3), (11, -2)})
+        with self.assertRaises(fpmod.FootprintError):
+            fpmod.from_dict({"nothing": 1})
+        with self.assertRaises(fpmod.FootprintError):
+            fpmod.from_dict({"shape": [[0, 0], [4, 4], [4, 0], [0, 4]]})   # self-crossing
+
+
+def _placed(key, name, x, y, net=None, plot="f"):
+    tiles = tuple(sorted(CAT.tiles(name, x, y, 0)))
+    return compose.Placed(key, name, x, y, 0, {"net": net} if net else {}, plot, tiles)
+
+
+def _sources(game=None):
+    s = compose.Surface("nauvis")
+    for p in (_placed("nauvis:f/smelt/m0", "stone-furnace", 1, 1),
+              _placed("nauvis:f/smelt/m1", "stone-furnace", 3, 1),
+              _placed("nauvis:f/~ore/b0", "transport-belt", 0.5, 3.5, net="ore"),
+              _placed("nauvis:f/~ore/b1", "transport-belt", 1.5, 3.5, net="ore"),
+              _placed("nauvis:f/~coal/b0", "transport-belt", 5.5, 3.5, net="coal"),
+              _placed("nauvis:f/mall/a/m0", "beacon", 8.5, 8.5),
+              _placed("nauvis:f/~smelt/out/b0", "transport-belt", 5.5, 0.5, net="smelt/out")):
+        s.entities[p.key] = p
+    s.plots["f"] = type("P", (), {"box": lambda self: (0, 0, 12, 12)})()
+    t = terrainmod.from_dict({"fk_terrain": 1, "surface": "nauvis", "area": [0, 0, 12, 12],
+                              "water": [[10, 0], [11, 0]], "other": [],
+                              "resources": {"iron-ore": [[0, 10, 500], [1, 10, 500]]}})
+    return fpmod.Sources(game, CAT, composed=s, terrain=t)
+
+
+class ExpressionTest(unittest.TestCase):
+    def test_atoms(self):
+        src = _sources()
+        self.assertEqual(fpmod.evaluate("net:ore", src).tiles(), {(0, 3), (1, 3)})
+        self.assertEqual(fpmod.evaluate("net:f/ore", src).tiles(), {(0, 3), (1, 3)})
+        self.assertEqual(fpmod.evaluate("net:*", src).area, 4)
+        self.assertEqual(fpmod.evaluate("inst:smelt", src).area, 8 + 1)   # its own net's belt
+        self.assertEqual(fpmod.evaluate("inst:mall", src).area, 9)      # any depth
+        self.assertEqual(fpmod.evaluate("entity:beacon", src).area, 9)
+        self.assertEqual(fpmod.evaluate("water", src).tiles(), {(10, 0), (11, 0)})
+        self.assertEqual(fpmod.evaluate("ore:iron-ore", src).area, 2)
+        self.assertEqual(fpmod.evaluate("plot:f", src).area, 144)
+        self.assertEqual(fpmod.evaluate("tiles:1,1;2,2", src).area, 2)
+        self.assertEqual(fpmod.evaluate("design", src).area, 8 + 4 + 9)
+
+    def test_operators_left_to_right_and_grow(self):
+        src = _sources()
+        self.assertEqual(fpmod.evaluate("net:ore + net:coal", src).area, 3)
+        self.assertEqual(fpmod.evaluate("box:0,0,4,4 - inst:smelt", src).area, 8)
+        self.assertEqual(fpmod.evaluate("box:0,0,4,4 & net:*", src).tiles(), {(0, 3), (1, 3)})
+        self.assertEqual(fpmod.evaluate("net:coal^1", src).area, 9)
+        self.assertEqual(fpmod.evaluate("(net:coal + net:ore)^1 - net:*", src).area,
+                         fpmod.evaluate("(net:coal + net:ore)^1", src).area - 3)
+        self.assertEqual(fpmod.evaluate("net:smelt/*", src).tiles(), {(5, 0)})
+        self.assertEqual(fpmod.evaluate("box:0,0,5,5^-1", src), Frame.from_box(1, 1, 4, 4))
+        # a minus inside a name is a name, the operator stands alone
+        self.assertEqual(fpmod.parse("ore:iron-ore - water"),
+                         ("-", ("atom", "ore:iron-ore"), ("atom", "water")))
+
+    def test_free_is_the_area_minus_design_and_blocked(self):
+        src = _sources()
+        src.area = (0, 0, 12, 12)
+        self.assertEqual(fpmod.evaluate("free", src).area, 144 - 21 - 2)
+
+    def test_errors_say_what(self):
+        src = _sources()
+        for bad in ("net:ore -", "( net:ore", "net:ore net:coal", "nope:x", "box:1,2"):
+            with self.assertRaises(fpmod.FootprintError, msg=bad):
+                fpmod.evaluate(bad, src)
+
+    def test_a_saved_name_reads_its_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            fpmod.save(Frame.from_box(0, 0, 3, 4), fpmod.path_for(d, "room"), name="room")
+            src = _sources(d)
+            self.assertEqual(fpmod.evaluate("room - net:ore", src).area, 12 - 2)
+
+
+class PictureTest(unittest.TestCase):
+    def test_text(self):
+        f = Frame.from_box(0, 0, 3, 2)
+        rows = fpmod.render_text([("x", f)], (0, 0, 4, 2), 1)
+        self.assertEqual(rows[1:], ["0 ###.", "1 ###."])
+        rows = fpmod.render_text([("x", f)], (0, 0, 4, 2), 2)
+        self.assertEqual(rows[1:], ["0 #+"])
+        two = fpmod.render_text([("a", f), ("b", Frame.from_box(2, 0, 4, 1))], (0, 0, 4, 2), 1)
+        self.assertEqual(two[1:], ["0 11*2", "1 111."])
+
+    def test_png(self):
+        with tempfile.TemporaryDirectory() as d:
+            path, px = fpmod.render_png(os.path.join(d, "a.png"),
+                                        [("a", Frame.from_box(0, 0, 3, 3))], (0, 0, 10, 10),
+                                        design=Frame.from_box(5, 5, 6, 6), title="t")
+            with open(path, "rb") as fh:
+                self.assertEqual(fh.read(8), b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(px, 16)
+
+
+BASE = """
+ore   = MinerRow<n=2, resource=iron-ore>  @(17, 7, rot 2)
+coal  = MinerRow<n=1, resource=coal>      @(27, 4, rot 2)
+smelt = SmelterRow<n=2, recipe=iron-plate> @(6, 12)
+pipes = AsmRow<n=1, recipe=pipe>           @(6, 24)
+net ore_: ore -> smelt
+net fuel: coal -> smelt
+net plate: smelt -> pipes
+"""
+
+
+def _build():
+    f = lang.parse(BASE, "t.fk")
+    flat = elaborate(f, dict(f.modules), CAT, "t")
+    lay, _notes = expand.expand_factory(flat, CAT)
+    return flat, lay
+
+
+def _tiles(r, net):
+    out = set()
+    for k, e in r.layout.entities.items():
+        if k.startswith(f"~{net}/"):
+            out |= set(CAT.tiles(e.name, e.x, e.y, e.dir or 0))
+    return out
+
+
+class RouteRegionTest(unittest.TestCase):
+    def test_avoid_moves_a_route_off_the_tiles(self):
+        flat, lay = _build()
+        plain = route.route_layout(flat, lay, CAT)
+        self.assertEqual(plain.failed, {})
+        was = _tiles(plain, "plate")
+        ends = {tuple(t) for t in route.jobs(flat, lay, CAT)["plate"].ends()}
+        keep_off = Frame.from_tiles(was - ends)
+        flat, lay = _build()
+        r = route.route_layout(flat, lay, CAT,
+                               regions=[("avoid", keep_off, "test", ("plate",))])
+        self.assertEqual(r.failed, {}, r.lines)
+        self.assertFalse(_tiles(r, "plate") & set(keep_off), "a plate carrier on an avoided tile")
+        self.assertEqual(_tiles(r, "ore_"), _tiles(plain, "ore_"))     # --for: plate only
+
+    def test_within_keeps_a_route_inside(self):
+        flat, lay = _build()
+        plain = route.route_layout(flat, lay, CAT)
+        room = Frame.from_tiles(_tiles(plain, "plate")).grow(1)
+        flat, lay = _build()
+        r = route.route_layout(flat, lay, CAT, regions=[("within", room, "test", ("plate",))])
+        self.assertEqual(r.failed, {}, r.lines)
+        ends = Frame.from_tiles(tuple(t) for t in
+                                route.jobs(flat, lay, CAT)["plate"].ends()).grow(2)
+        self.assertLessEqual(_tiles(r, "plate"), set(room | ends))
+
+    def test_within_far_away_leaves_only_the_room_beside_the_ends(self):
+        # plate's ends are 6 tiles apart: grown by 2 they leave a 1-tile gap a tunnel jumps
+        flat, lay = _build()
+        far = Frame.from_box(60, 60, 62, 62)
+        r = route.route_layout(flat, lay, CAT, regions=[("within", far, "test", ("plate",))])
+        ends = Frame.from_tiles(tuple(t) for t in
+                                route.jobs(flat, lay, CAT)["plate"].ends()).grow(2)
+        self.assertLessEqual(_tiles(r, "plate"), set(ends))
+        self.assertNotIn("ore_", r.failed)
+        # a belt net with ends far apart and no room between them fails
+        r = route.route_layout(*_build(), CAT, regions=[("within", far, "test", ("ore_",))])
+        self.assertIn("ore_", r.failed)
+
+    def test_region_ground_never_blocks_a_nets_ends(self):
+        flat, lay = _build()
+        js = route.jobs(flat, lay, CAT)
+        ends = {tuple(t) for t in js["plate"].ends()}
+        everything = Frame.from_box(-20, -20, 80, 80)
+        of = route._region_ground(flat, js, [("avoid", everything, "t", ())])
+        self.assertFalse(of("plate") & ends)
+        self.assertTrue(of("fuel"))
+
+
+if __name__ == "__main__":
+    unittest.main()

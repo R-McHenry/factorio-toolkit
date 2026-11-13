@@ -3814,7 +3814,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  blocked=(), hand=None, patch=None, ug=None, m2m=False, group_budget=None,
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
-                 keep=(), stale=None) -> Routed:
+                 keep=(), stale=None, regions=()) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``ug``: the fastest belt tier a
     ribbon's tunnels may have (yellow, red, blue, turbo; default yellow): a ribbon reaches as far
@@ -3845,12 +3845,16 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     route is kept or patched, never laid again whole: one the patch can't mend stands as it is and
     its net fails (``_standing``), as ``fk hold`` holds a net. ``stale``: {net: why} of the routes
     in ``patch`` the caller knows no longer serve (a port moved): judged faulty whatever the
-    connect judge says of them."""
+    connect judge says of them. ``regions`` (PLAN-FOOTPRINT, ``route --avoid/--within``):
+    [(mode "avoid" | "within", Frame in the factory frame, label, net patterns or ())]: the
+    nets outside sealed modules a region names keep off its tiles (avoid) or stand only on
+    them (within; ``_region_ground``)."""
     global _HANDS, _M2M
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
-                  keep=frozenset(keep or ()), stale=dict(stale or {}))
+                  keep=frozenset(keep or ()), stale=dict(stale or {}),
+                  regions=tuple(regions or ()))
     from . import ribbons as ribmod
     from . import fluid_route as fluidmod
     saved_ug, saved_m2m, saved_pipe = ribmod._UG, _M2M, list(fluidmod._LAY)
@@ -4057,7 +4061,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                   blocked=(), patch=None, group_budget=None, group_max=None, first=(),
                   skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
                   seeds=None, retry="changed", store=None, keep=frozenset(),
-                  stale=None) -> Routed:
+                  stale=None, regions=()) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
 
     The nets route per compile unit (PLAN-3.0 §4): each sealed module's own nets on their own,
@@ -4087,6 +4091,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         job.straight = any(name.startswith(f"{p}/") and name.count("/") > p.count("/") + 1
                            for p in getattr(flat, "stacks", {}))
     terrain = frozenset(tuple(t) for t in blocked)
+    region_of = _region_ground(flat, js, regions)
     have = {e.owner[1:] for e in lay.entities.values() if e.owner.startswith("~")}
     patch = {n: ents for n, ents in (patch or {}).items() if n in js and n not in have}
     todo = [n for n in js if n not in have and n not in patch and js[n].skip is None
@@ -4293,8 +4298,12 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 if not any(o == net or rib_of.get(o) == net for o in claim_at[t])}
 
     def avoid(net):
-        """``avoid_of`` in the box of ``net`` (a net, or a ribbon's key)."""
-        return avoid_of(net, net_frames(ribs[net].nets[0] if net in ribs else net)[1])
+        """``avoid_of`` in the box of ``net`` (a net, or a ribbon's key), and the footprints
+        ``route --avoid/--within`` give it (``region_of``)."""
+        got = avoid_of(net, net_frames(ribs[net].nets[0] if net in ribs else net)[1])
+        for m in (ribs[net].nets if net in ribs else (net,)):
+            got |= region_of(m)
+        return got
 
     # -- the routing state every unit adds to ------------------------------------------------------
     ents = list(base.entities.values())          # the ground: the layout and every carrier laid
@@ -4918,7 +4927,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         for e in added.get(net, ()):
             new.add(e)
     _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain, swaps,
-            (ribs, rib_of, rib_lines, net_frames, claims, joints), riders)
+            (ribs, rib_of, rib_lines, net_frames, claims, joints), riders, region_of)
     for net in sorted(failed):
         if net in rib_of or net in remembered or js[net].fluid:
             continue          # a ribbon's net is never tried alone (it would be a loose belt)
@@ -5219,8 +5228,58 @@ def _abuts(job):
     return sh == gh and tuple(st) == (gt[0] + _DX[gh], gt[1] + _DY[gh])
 
 
+#: the wall round a ``within`` region: wider than the longest underground jumps
+_REGION_WALL = 11
+
+
+def _region_ground(flat, js, regions):
+    """PLAN-FOOTPRINT: -> region_of(net), the tiles the ``route --avoid/--within`` footprints
+    keep ``net`` off. ``regions`` [(mode, Frame in the factory frame, label, patterns)]: a
+    pattern list (``--for``) names the nets; none, every net. A net inside a sealed module is
+    never given one (its compile key does not hold it: wave 2). ``avoid``: the footprint's tiles.
+    ``within``: the footprint's box (with the net's ends grown by 2, room for a hand and the belt
+    beside it) minus the footprint and those ends, and a wall ``_REGION_WALL`` thick round the box
+    so no tunnel leaves it. The net's own ends are never kept off."""
+    import fnmatch
+    from .frame import Frame
+    if not regions:
+        return lambda net: frozenset()
+    sealed = tuple(getattr(flat, "sealed", ()) or ())
+    tiles_of = {}
+    memo = {}
+
+    def region_of(net):
+        got = memo.get(net)
+        if got is not None:
+            return got
+        out = set()
+        job = js.get(net)
+        if job is not None and not any(net.startswith(p + "/") for p in sealed):
+            ends = {tuple(t) for t in job.ends()}
+            for i, (mode, f, _label, pats) in enumerate(regions):
+                if pats and not any(fnmatch.fnmatchcase(net, p) for p in pats):
+                    continue
+                if mode == "avoid":
+                    if i not in tiles_of:
+                        tiles_of[i] = frozenset(f)
+                    out |= tiles_of[i] - ends
+                    continue
+                ok = f | Frame.from_tiles(ends).grow(2) if ends else f
+                if ok.box is None:
+                    continue
+                x0, y0, x1, y1 = ok.box
+                w = _REGION_WALL
+                inner = Frame.from_box(x0, y0, x1, y1)
+                out |= (inner - ok).tiles()
+                out |= (Frame.from_box(x0 - w, y0 - w, x1 + w, y1 + w) - inner).tiles()
+                out -= ends
+        memo[net] = got = frozenset(out)
+        return got
+    return region_of
+
+
 def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain,
-            swaps=None, ribbons=None, rode=()):
+            swaps=None, ribbons=None, rode=(), region_of=None):
     """Judge the belt routes laid this run; re-route a net that leaks or does not connect around
     the tiles at fault (promoting other nets' belts when nothing else routes, into ``swaps``),
     else refuse it (its carriers go, the judge's line is the reason). A ribbon's net (2.1,
@@ -5262,6 +5321,9 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
                     continue
                 fnet, bnet = net_frames(rib.nets[0])
                 near = set(avoid[key])
+                if region_of is not None:
+                    for m in rib.nets:
+                        near |= region_of(m)
                 for other, ts in claims.items():
                     if other not in rib.nets:
                         near |= ts
@@ -5286,6 +5348,8 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
                 failed[net] = reason
                 continue
             avoid.setdefault(net, set()).update(tiles)
+            if region_of is not None:
+                avoid[net] |= region_of(net)
             got, why = _route_one(cat, js[net], list(new.entities.values()), frames, js, box,
                                   limit, terrain, avoid[net], allow=_crossings(flat))
             if got is None and swaps is not None:

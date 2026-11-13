@@ -1234,6 +1234,60 @@ def _pipe(ctx, word, lines):
     return pipe
 
 
+def _route_footprints(ctx, o, lines):
+    """PLAN-FOOTPRINT: ``route --avoid EXPR``, ``--within EXPR`` and ``--for NET,...`` ->
+    [(mode, Frame in surface tiles, expression, patterns)] (``fkcore.footprint``), with a line
+    each."""
+    from . import footprint as fpmod
+    out = []
+    pats = tuple(p for p in str(o.get("for") or "").split(",") if p)
+    if pats and not (o["avoid"] or o["within"]):
+        raise FlowError("route --for names the nets an --avoid or --within footprint is for")
+    for mode in ("avoid", "within"):
+        expr = o[mode]
+        if not expr:
+            continue
+        if expr is True:
+            raise FlowError(f"route --{mode} needs a footprint: a saved name or an expression "
+                            "(fk fp)")
+        src = fpmod.Sources(ctx.root, ctx.cat)
+        try:
+            f = fpmod.evaluate(str(expr), src)
+        except fpmod.FootprintError as exc:
+            raise FlowError(f"route --{mode} {expr}: {exc}") from None
+        if not f and mode == "within":
+            raise FlowError(f"route --within {expr}: the footprint is empty")
+        out.append((mode, f, str(expr), pats))
+        lines += [f"route --{mode}: note: {n}" for n in dict.fromkeys(src.notes)]
+        lines.append(f"route --{mode} {expr}: {f.area} tiles"
+                     + (f" for {', '.join(pats)}" if pats else " for every net laid")
+                     + "; nets inside sealed modules are not given it")
+    return out
+
+
+def _factory_regions(ctx, factory, lay, flat, fps, lines):
+    """The route footprints in ``factory``'s frame (``terrain.to_frame`` by its plot), for
+    ``route.route_layout(regions=...)``; a line when ``--for`` names no net here."""
+    if not fps:
+        return ()
+    import fnmatch
+    from .frame import Frame
+    place = ctx.surface.places.get(factory) if ctx.surface is not None else None
+    out = []
+    for mode, f, expr, pats in fps:
+        if place is None:
+            g = f
+        elif place.rot % 4 == 0:
+            g = f.moved(-place.x, -place.y)
+        else:
+            size = lay.size or terrainmod.frame_size(place)
+            g = Frame.from_tiles(terrainmod.to_frame(t, place, size) for t in f)
+        if pats and not any(fnmatch.fnmatchcase(n, p) for n in flat.nets for p in pats):
+            lines.append(f"{factory}: route --for {','.join(pats)} names no net here")
+        out.append((mode, g, expr, pats))
+    return tuple(out)
+
+
 def s_route(ctx, args):
     # 3.0: the routing policy is the build script's: --group-budget S (a failed net's group try,
     # 0 = every net once and alone), --group-max N, --first NET,... (patterns too: mall/*), and
@@ -1243,7 +1297,8 @@ def s_route(ctx, args):
     o = _opts(args, only="all", effort="normal", hand="any", module="", again="", ug="any",
               m2m=False, group_budget=route.GROUP_BUDGET, group_max=route.GROUP_MAX, first="",
               skip="", retry_failed="changed", failed="keep", area="", compiled="yes",
-              reuse_lab=False, compile="", pipe="", store="", keep="", **{"try": ""})
+              reuse_lab=False, compile="", pipe="", store="", keep="", avoid="", within="",
+              **{"try": "", "for": ""})
     if o["try"]:
         return _route_try(ctx, str(o["try"]))
     if o["compile"]:
@@ -1275,6 +1330,7 @@ def s_route(ctx, args):
     lines, checks = [], []
     ug, ug_note = _ribbon_ug(str(o["ug"]))
     pipe = _pipe(ctx, o["pipe"], lines)
+    fps = _route_footprints(ctx, o, lines)
     for factory, lay in list(ctx.layouts.items()):
         flat = ctx.flats[factory]
         pinned, again, comp = {}, {}, {}
@@ -1347,6 +1403,7 @@ def s_route(ctx, args):
             if unknown:
                 lines.append(f"{factory}: --again names no net here: {', '.join(unknown)}")
         blocked = _frame_blocked(ctx, factory, lay.size)
+        regions = _factory_regions(ctx, factory, lay, flat, fps, lines)
         # 2.1.19: a long route says how far it is, every route.PROGRESS_EVERY seconds
         saved = route.PROGRESS
         if ctx.echo is not None:
@@ -1392,7 +1449,8 @@ def s_route(ctx, args):
                                    retry=str(o["retry_failed"]), store=store,
                                    keep={n for n in pinned if not _inside(n, changed)}
                                    if keep else (),
-                                   stale={n: w for n, w in stale_kept.items() if n in pinned})
+                                   stale={n: w for n, w in stale_kept.items() if n in pinned},
+                                   regions=regions)
         finally:
             route.PROGRESS = saved
             design.clear_now(ctx.out, factory)
