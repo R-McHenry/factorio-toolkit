@@ -3,8 +3,7 @@
 The paste track of `assessment-20261112\PLAN-PASTE.md` (P0-P4), from the bootstrap's friction:
 three paste paths with three rule sets, drills that went stale, a hand-built T1 under a T2 that
 never upgraded, and a MISMATCH refusal with four ways out. Branch `claude/68-paste-engine`; the
-measurements are in `docs
-otes-68-paste.md`, the tests in `tests/test_paste.py` (28, joins the
+measurements are in `docs\notes-68-paste.md`, the tests in `tests/test_paste.py` (28, joins the
 merge set) and the changed `tests/test_placements.py`, `test_own.py`, `test_circuits.py`. Merge
 set on the tree merged with 3.4.4: 681 tests OK (29 skipped). On a laptop server (`python
 tools/paste_probe.py engine`, 2.1.24) every case of the notes' "The engine on a laptop server"
