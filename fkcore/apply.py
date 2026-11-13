@@ -738,6 +738,28 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
     return rep
 
 
+def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
+             placements=None, over_foreign=False, label=None, tag="paste"):
+    """68-paste P3: ``fk paste`` on the engine. The pasted ``rows`` (``placements.paste_rows``)
+    are a design of their own (``placements.paste_surface``) applied inside ``area`` like a
+    build's: a diff before, one verdict a row, upgrades, turns and settings in place, foreign
+    things held (``over_foreign`` takes them), the wire pass, and on a free surface the revive,
+    fast-replace and fulfil. The own record's rows of this placement are the paste's own; the
+    rest of the record (the base's design, other pastes) is foreign to it, so it is never taken
+    up by a paste. -> (ApplyReport, the whole own record after it)."""
+    from . import placements as placemod
+    ps = placemod.paste_surface(surface, pid, rows, cat)
+    head = placemod.paste_head(surface, pid)
+    own = dict(own or {})
+    mine = {k: row for k, row in own.items() if row.key.startswith(head)}
+    rep = apply(r, ps, cat, area=area, free=free, force=force, label=label,
+                policy=FREE_POLICY, own=mine, placements=placements,
+                over_foreign=over_foreign, tag=tag)
+    out = {k: row for k, row in own.items() if k not in mine}
+    out.update(rep.own if rep.own is not None else mine)
+    return rep, out
+
+
 def _fmt(v):
     v = float(v)
     return str(int(v)) if v == int(v) else f"{v:g}"

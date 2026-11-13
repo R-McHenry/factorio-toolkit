@@ -326,7 +326,7 @@ def _paste(a, cat):
     """fk paste FILE --at X,Y [--rot R] [--as NAME] (3.1, fkcore.placements): a captured Literal
     file or a blueprint string pasted as ghosts with its origin (the file's 0,0) at X,Y, turned R
     quarter turns about it, and recorded as a placement."""
-    from . import apply as applymod, codec, link, literal, placements
+    from . import apply as applymod, literal, own as ownmod, placements
     file = a.file if os.path.isabs(a.file) else os.path.join(a.game, a.file)
     if not os.path.exists(file):
         print(f"error: paste: no file {a.file}", file=sys.stderr)
@@ -347,33 +347,34 @@ def _paste(a, cat):
         return 2
     rel = os.path.relpath(file, a.game).replace(os.sep, "/") if not os.path.isabs(a.file) else a.file
     free = _is_free(a.game, surface)
+    box = applymod.scope_area(rows, cat, margin=0)
+    # the record's area spans the origin too: a paste at the same origin is the rebuild
+    area = (min(x, box[0]), min(y, box[1]), max(x + 1, box[2]), max(y + 1, box[3]))
+    recs = placements.load(a.game, surface)
+    pid = a.as_name or placements.unique_id(recs, stem, stem, (x, y))
+    others = {k: rec for k, rec in recs.items() if k != pid}
 
     def body(r):
-        bp = codec.blueprint(rows, description=f"fk paste {rel} at {x},{y} rot {rot}",
-                             label=f"fk paste {stem}", wires=codec.pole_wires(rows, cat))
-        n = applymod._int(link.paste(r, surface, force, bp, applymod._anchor(rows, cat)))
-        box = applymod.scope_area(rows, cat, margin=0)
-        # the record's area spans the origin too: a paste at the same origin is the rebuild
-        area = (min(x, box[0]), min(y, box[1]), max(x + 1, box[2]), max(y + 1, box[3]))
-        revived = None
-        if free:
-            got = r.lua(link.lua_revive(surface, area)).split()
-            revived = int(got[0]) if got and got[0].isdigit() else 0
-        tick = r.lua("rcon.print(game.tick)").strip()
-        tick = int(tick) if tick.isdigit() else None
-        recs = placements.load(a.game, surface)
-        pid = a.as_name or placements.unique_id(recs, stem, stem, (x, y))
+        # 68-paste P3: the paste runs on the engine a build runs on (fkcore.paste classifies,
+        # apply carries it out), with this placement's rows as its own
+        own = ownmod.load(a.game, surface) or {}
+        rep, own = applymod.paste_at(r, surface, pid, rows, cat, area, free=free, force=force,
+                                     own=own, placements=list(others.values()),
+                                     over_foreign=getattr(a, "over_foreign", False),
+                                     label=f"fk paste {stem}")
+        ownmod.save(a.game, surface, own)
         rec = placements.Record(pid, surface, stem, None, placements.rows_key(rows, (x, y)),
-                                [x, y], rot, list(area), tick, f"fk paste {rel}", "paste", rel,
+                                [x, y], rot, list(area), rep.tick, f"fk paste {rel}", "paste", rel,
                                 len(rows))
         placements.put_all(a.game, surface, [rec])
-        out = [f"paste {rel}: {len(rows)} entities as ghosts on {surface} (force {force}), origin "
-               f"{x},{y}" + (f" rot {rot}" if rot else "") + f", {n} placed by the game"
-               + (f", {revived} revived (free surface)" if revived is not None else
-                  "; robots build them"),
-               f"  {placements.head(rec)}",
-               f"  fk look {pid} / fk diff {pid} judge its area; fk capture --from {pid} --into "
-               f"FILE writes it as source again, anchored where it stands"]
+        out = [f"paste {rel}: {len(rows)} entities on {surface} (force {force}), origin {x},{y}"
+               + (f" rot {rot}" if rot else "") + f", {rep.pasted} placed by the game"
+               + (f", {rep.revived} revived (free surface)" if free else
+                  ("; robots build them" if rep.pasted else "")),
+               f"  {placements.head(rec)}"]
+        out += rep.lines()[1:]
+        out.append(f"  fk look {pid} / fk diff {pid} judge its area; fk capture --from {pid} "
+                   "--into FILE writes it as source again, anchored where it stands")
         return out
     return _world(a, cat, "paste", body)
 
@@ -2337,8 +2338,10 @@ def main(argv=None):
     ad.add_argument("--into", help="FACTORY/NET: adopt the carriers on the tiles into it")
     ad.add_argument("--write", action="store_true", help="append the proposed set lines")
     pa = sub.add_parser("paste", description="3.1: a captured Literal file or blueprint string "
-                        "pasted as ghosts with its origin at X,Y, recorded as a placement "
-                        "(fkcore.placements)")
+                        "pasted with its origin at X,Y, recorded as a placement "
+                        "(fkcore.placements); 68-paste: on the build's engine (what stands is "
+                        "kept, upgraded, turned or written in place; foreign things hold their "
+                        "tiles)")
     pa.add_argument("game")
     pa.add_argument("file", help="a Literal file (.json with bp or entities) or a blueprint string "
                    "file (.bp, .txt), relative to GAME_DIR")
@@ -2347,6 +2350,9 @@ def main(argv=None):
     pa.add_argument("--as", dest="as_name", help="the placement's id (default the file's stem)")
     pa.add_argument("--surface", help="the surface (default the run's own)")
     pa.add_argument("--force", dest="force_name", help="the force (default the surface file's)")
+    pa.add_argument("--over-foreign", action="store_true",
+                    help="what stands foreign on the paste's tiles is taken as the toolkit's for "
+                    "this paste (fk own for one paste), and the paste goes over it")
     rg = sub.add_parser("register", description="3.1: what stands in AREA is that artifact (built "
                         "by hand, Lua or an older toolkit): recorded as a placement, differences "
                         "reported")

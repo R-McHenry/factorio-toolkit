@@ -6,7 +6,7 @@ import json
 import unittest
 from unittest import mock
 
-from fkcore import apply as applymod, compose, fkp, link, own, paste, scene, sense
+from fkcore import apply as applymod, codec, compose, fkp, link, own, paste, scene, sense
 from fkcore.catalog import Catalog
 from tests.test_own import record_of, snapshot_of
 from tests.test_sense import NETS, WATCH, find, live_as_designed, surface
@@ -337,3 +337,111 @@ class FreeExecutorTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PasteWorld:
+    """The world an ``fk paste`` meets: what stands (``things``, snapshot rows) and the game's
+    superforced paste, which lands a row nowhere something of its name already stands and
+    otherwise stands it up built (robots, or the revive, at once)."""
+
+    def __init__(self, things=()):
+        self.things = [dict(t) for t in things]
+        self.pastes = []
+
+    @staticmethod
+    def row(name, x, y, d=0, ghost=False, lu=None, rc=None):
+        tiles = CAT.tiles(name, float(x), float(y), d or 0)
+        return {"n": name, "t": CAT.kind(name), "x": float(x), "y": float(y), "d": d or 0,
+                "g": ghost, "force": "player", "lu": lu, "rc": rc,
+                "box": [min(a for a, _b in tiles) + 0.1, min(b for _a, b in tiles) + 0.1,
+                        max(a for a, _b in tiles) + 0.9, max(b for _a, b in tiles) + 0.9]}
+
+    def snapshot(self, r, surface_name, area, tag="snap", keep=True):
+        return {"tick": 99, "area": list(area), "things": [dict(t) for t in self.things]}
+
+    def paste(self, r, surface, force, bp, at):
+        rows, _desc, _wires = codec.parse_blueprint(bp)
+        self.pastes.append(rows)
+        n = 0
+        for row in rows:
+            tiles = set(CAT.tiles(row["name"], float(row["x"]), float(row["y"]),
+                                  row["direction"] or 0))
+            if any(set(map(tuple, scene.box_tiles(t["box"]))) & tiles for t in self.things):
+                continue
+            self.things.append(self.row(row["name"], row["x"], row["y"], row["direction"],
+                                        rc=(row.get("attrs") or {}).get("recipe")))
+            n += 1
+        return str(n)
+
+    def patches(self):
+        return [mock.patch.object(link, "snapshot", self.snapshot),
+                mock.patch.object(link, "paste", self.paste),
+                mock.patch.object(link, "ghosts", return_value={"n": 0, "missed": {}}),
+                mock.patch.object(applymod.wiresmod, "run", return_value=None)]
+
+
+BLOCK = [{"src": "std/assembling-machine-10", "name": "assembling-machine-1", "x": 11.5,
+          "y": 11.5, "direction": None, "attrs": {"recipe": "iron-gear-wheel"}},
+         {"src": "std/iron-chest0", "name": "iron-chest", "x": 13.5, "y": 10.5, "direction": None,
+          "attrs": {}}]
+
+
+class PasteCommandTest(unittest.TestCase):
+    """P3: fk paste on the engine (placements.paste_surface, apply.paste_at)."""
+
+    def paste(self, world, rows=BLOCK, own_rec=None, free=False, **kw):
+        r = FakeGame()
+        area = (0, 0, 20, 20)
+        stack = [p for p in world.patches()]
+        for p in stack:
+            p.start()
+        try:
+            return applymod.paste_at(r, "nauvis", "std", rows, CAT, area, free=free,
+                                     force="player", own=own_rec, **kw)
+        finally:
+            for p in stack:
+                p.stop()
+
+    def test_twice_at_one_origin_places_0_and_writes_0(self):
+        world = PasteWorld()
+        rep, rec = self.paste(world)
+        self.assertEqual(rep.pasted, 2)
+        self.assertEqual(sorted(r.key for r in rec.values()),
+                         ["nauvis:paste/std/assembling-machine-10", "nauvis:paste/std/iron-chest0"])
+        rep, rec2 = self.paste(world, own_rec=rec)
+        self.assertEqual((rep.pasted, rep.written, rep.decon, rep.upgraded), (0, [], 0, []))
+        self.assertEqual(rep.plan.line(), "paste: 2 same")
+        self.assertEqual(rec2, rec)
+
+    def test_the_base_s_own_on_its_tiles_is_foreign_to_it_and_never_taken_up(self):
+        # the base's design owns a chest where the paste puts its chest: held, not ordered out
+        world = PasteWorld([PasteWorld.row("wooden-chest", 13.5, 10.5)])
+        base = {own.at("wooden-chest", 13.5, 10.5): own.Row("nauvis:mini/x/c0", "wooden-chest",
+                                                            13.5, 10.5)}
+        rep, rec = self.paste(world, own_rec=base)
+        (m,) = rep.refused
+        self.assertEqual(m.key, "nauvis:paste/std/iron-chest0")
+        self.assertIn("fk own 13,10,14,11", paste.foreign_line(m))
+        self.assertEqual(rep.decon, 0)
+        self.assertEqual(rec[own.at("wooden-chest", 13.5, 10.5)].key, "nauvis:mini/x/c0")
+        self.assertEqual(rep.pasted, 1)
+
+    def test_a_t2_paste_over_its_own_t1_upgrades_it(self):
+        world = PasteWorld()
+        _rep, rec = self.paste(world)
+        t2 = [dict(BLOCK[0], name="assembling-machine-2"), BLOCK[1]]
+        rep, _rec = self.paste(world, rows=t2, own_rec=rec)
+        (m,) = rep.plan.of("upgrade")
+        self.assertEqual((m.key, m.old, m.name), ("nauvis:paste/std/assembling-machine-10",
+                                                  "assembling-machine-1", "assembling-machine-2"))
+
+    def test_a_dropped_row_of_this_paste_is_taken_up_and_nothing_else(self):
+        world = PasteWorld([PasteWorld.row("wooden-chest", 3.5, 3.5)])
+        base = {own.at("wooden-chest", 3.5, 3.5): own.Row("nauvis:mini/x/c0", "wooden-chest",
+                                                          3.5, 3.5)}
+        _rep, rec = self.paste(world, own_rec=base)
+        rep, rec = self.paste(world, rows=BLOCK[:1], own_rec=rec)
+        self.assertEqual(rep.dropped, 1)                           # the chest of this paste
+        self.assertIn(own.at("wooden-chest", 3.5, 3.5), rec)        # the base's stays its own
+        self.assertNotIn(own.at("iron-chest", 13.5, 10.5),
+                         {k for k, v in rec.items() if not v.key.startswith("nauvis:paste/")})
