@@ -943,54 +943,95 @@ class _InBox:
 
 
 def _hold(spec, nodes, idle, net_of, grounds, pole, more, cat):
-    """P7's repair: while a box round the seed is two networks, or a pole's loss strands more
-    than ``spec`` allows, join the cut side to the fed side round it: first through DNP poles
-    already laid out (``idle``, built from now on), else with a chain of new poles on free spots
-    (the bridge search, the allowed kinds in order). Appends the new nodes to ``nodes`` and
+    """P7's repair: while a box round the seed is two networks, or a loss (a pole and the poles
+    round it, :meth:`fkcore.robust.Net.area`) strands more than ``spec`` allows, join the cut
+    side to the fed side round the lost area: first through DNP poles already laid out
+    (``idle``, built from now on), else with a chain of new poles on free spots outside it (the
+    bridge search, the allowed kinds in order). A round repairs every loss that touches no pole an
+    earlier repair of the round touched, then the network is judged again (11-12: one repair a
+    round took 11 to 19 minutes on 600-pole factories). Appends the new nodes to ``nodes`` and
     returns them; a cut nothing can join is left for the report."""
     added, stuck = [], set()
     for _round in range(2 * len(nodes) + 16):
         net = net_of()
-        job = None
+        jobs = []
         if spec.seed is not None:
             sp = net.seed_split(spec.seed)
             if sp is not None and ("seed", sp.r, tuple(sp.apart)) not in stuck:
-                job = (("seed", sp.r, tuple(sp.apart)), sp.main, sp.apart, (spec.seed, sp.r))
-        if job is None:
-            for f in net.faults(spec):
-                if ("loss",) + f.key not in stuck:
-                    job = (("loss",) + f.key, f.fed, f.cut, None)
-                    break
-        if job is None:
+                jobs = [(("seed", sp.r, tuple(sp.apart)), sp.main, sp.apart, (spec.seed, sp.r),
+                         None, ())]
+        if not jobs:
+            jobs = [(("loss",) + f.key, f.fed, f.cut, None, f.pole, f.gone)
+                    for f in net.faults(spec) if ("loss",) + f.key not in stuck]
+        if not jobs:
             break
-        key, fed, cut, box = job
-        src = [nodes[i] for i in fed]
-        dst = [nodes[i] for i in cut]
-        if not src or not dst:
-            stuck.add(key)
-            continue
-        path = _wake(nodes, idle, src, dst, box)
-        if path:
+        touched = set()
+        for key, fed, cut, box, lost, gone in jobs:
+            if touched.intersection(cut) or touched.intersection(gone):
+                continue                         # the next round judges it on the new poles
+            touched.update(cut)
+            touched.update(gone)
+            src = [nodes[i] for i in fed]
+            dst = [nodes[i] for i in cut]
+            if not src or not dst:
+                stuck.add(key)
+                continue
+            away = None
+            if lost is not None:
+                away = (nodes[lost], spec.area)
+            path = _wake(nodes, idle, src, dst, box, away)
+            if path:
+                for n in path:
+                    idle.discard(id(n))
+                continue
+            path = _chain(grounds, pole, more, cat, src, dst, box, away)
+            if not path:
+                stuck.add(key)
+                continue
             for n in path:
-                idle.discard(id(n))
-            continue
-        path = _chain(grounds, pole, more, cat, src, dst, box)
-        if not path:
-            stuck.add(key)
-            continue
-        for n in path:
-            n.robust, n.bridge = True, False
-            grounds[n.name or pole].place(n.spot)
-            nodes.append(n)
-            added.append(n)
+                n.robust, n.bridge = True, False
+                grounds[n.name or pole].place(n.spot)
+                nodes.append(n)
+                added.append(n)
     return added
 
 
-def _wake(nodes, idle, src, dst, box):
+def _in_area(x, y, reach, away):
+    """True when a pole of ``reach`` at x, y would go with ``away``'s loss ((the lost node,
+    the area's width or None for the poles in wire reach of it))."""
+    lost, width = away
+    if width is None:
+        r = min(reach, lost.reach) + _EPS
+        return (x - lost.x) ** 2 + (y - lost.y) ** 2 <= r * r
+    h = width / 2.0 + _EPS
+    return abs(x - lost.x) <= h and abs(y - lost.y) <= h
+
+
+class _Away:
+    """A ground whose free spots are those whose pole would not go with a loss (``away``):
+    a bypass that stands in the lost area goes with it."""
+
+    def __init__(self, ground, away, reach):
+        self.g, self.away, self.reach = ground, away, reach
+        self.pw, self.ph = ground.pw, ground.ph
+
+    def centre(self, spot):
+        return self.g.centre(spot)
+
+    def free(self, spot):
+        if not self.g.free(spot):
+            return False
+        cx, cy = self.g.centre(spot)
+        return not _in_area(cx, cy, self.reach, self.away)
+
+
+def _wake(nodes, idle, src, dst, box, away=None):
     """The fewest DNP poles (``idle``) that join ``src`` to ``dst``, pole to pole in reach, all
-    inside ``box`` ((seed, r)) when given; None when they cannot."""
+    inside ``box`` ((seed, r)) when given and none in ``away``'s lost area; None when they
+    cannot."""
     pool = [n for n in nodes if id(n) in idle
-            and (box is None or max(abs(n.x - box[0][0]), abs(n.y - box[0][1])) <= box[1] + _EPS)]
+            and (box is None or max(abs(n.x - box[0][0]), abs(n.y - box[0][1])) <= box[1] + _EPS)
+            and (away is None or not _in_area(n.x, n.y, n.reach, away))]
     if not pool:
         return None
     prev, queue = {}, deque()
@@ -1012,14 +1053,17 @@ def _wake(nodes, idle, src, dst, box):
     return None
 
 
-def _chain(grounds, pole, more, cat, src, dst, box):
+def _chain(grounds, pole, more, cat, src, dst, box, away=None):
     """The fewest new poles joining ``src`` to ``dst`` (:func:`_search_links`), the allowed kinds
-    in order, inside ``box`` when given; their ``name`` set for a kind after the first."""
+    in order, inside ``box`` when given and outside ``away``'s lost area; their ``name`` set for
+    a kind after the first."""
     for k in (pole,) + tuple(more):
         g = grounds[k]
+        sup, reach = cat.pole_supply(k), cat.pole_reach(k)
         if box is not None:
             g = _InBox(g, box[0], box[1])
-        sup, reach = cat.pole_supply(k), cat.pole_reach(k)
+        if away is not None:
+            g = _Away(g, away, reach)
         d = min((a.x - b.x) ** 2 + (a.y - b.y) ** 2 for a in src for b in dst)
         lim = (math.sqrt(d) + 2 * reach) ** 2
         near = [a for a in src if min((a.x - b.x) ** 2 + (a.y - b.y) ** 2 for b in dst) <= lim]
@@ -1049,23 +1093,27 @@ def _robust_report(spec, net, nodes, pole, owner, added):
 
     if spec.loss:
         faults = net.faults(spec)
-        worst = net.worst()
-        head = f"robust {Spec(spec.tier, spec.budget).text()}"
+        worst = net.worst(spec.area)
+        head = f"robust {Spec(spec.tier, spec.budget, area=spec.area).text()}"
+        lost = ("the poles in its reach" if spec.area is None
+                else f"the poles in the {fkp.fmt(spec.area)}-tile box round it")
         if worst is None:
-            lines.append(f"{head}: holds; no pole's loss darkens more than its own supply area")
+            lines.append(f"{head}: holds; no pole's loss, with {lost}, darkens more than their "
+                         "own supply areas")
         else:
             w = (f"worst {pole_at(worst.pole)}: {len(worst.loads)} "
                  f"load{'s' if len(worst.loads) != 1 else ''}, {net.share(worst)}")
             lines.append(f"{head}: " + (f"{len(faults)} pole{'s' if len(faults) != 1 else ''} "
                                          f"break it; {w}" if faults else f"holds; {w}"))
         for f in faults[:_SHOW + 2]:
-            also = f" with {pole_at(f.also)} gone too" if f.also is not None else ""
             cut = ", ".join(_at(nodes[i]) for i in f.cut[:_SHOW]) + \
                 (f" ... {len(f.cut) - _SHOW} more" if len(f.cut) > _SHOW else "")
+            gone = len(f.gone) - 1
             checks.append(Check(
                 "power-fragile", f"cover {owner} {pole_at(f.pole)}",
-                f"its loss{also} darkens {len(f.loads)} load{'s' if len(f.loads) != 1 else ''} "
-                f"({net.share(f)}) beyond its own supply area: {len(f.cut)} "
+                f"its loss, with {lost} ({gone} pole{'s' if gone != 1 else ''}), darkens "
+                f"{len(f.loads)} load{'s' if len(f.loads) != 1 else ''} "
+                f"({net.share(f)}) beyond their own supply areas: {len(f.cut)} "
                 f"pole{'s' if len(f.cut) != 1 else ''} cut off ({cut}); no chain of free spots "
                 f"joins them round it ({spec.text()}){hint}"))
         if len(faults) > _SHOW + 2:

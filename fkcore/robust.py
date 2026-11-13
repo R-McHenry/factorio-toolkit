@@ -7,15 +7,21 @@ power domain apart from another. One root never goes: the world grid's poles (``
 one network by the game's id) and every pole whose supply area holds a grid source (a generator,
 solar panel, accumulator) hang off it.
 
-The measures (``cover power --robust`` / ``--seed``):
+The measures (``cover power --robust`` / ``--area`` / ``--seed``):
 
-- **stranded draw** of a pole: the draw that goes dark when it goes, less the loads only its own
-  supply area covers (those go whatever the other poles do). A load is dark when none of its
-  poles is joined to the root any more. A network with no root at all is taken as fed through
-  its heaviest part (by draw): Rory's "the smaller part".
-- **tier 1**: no pole strands anything. **tier 2**: tier 1 holds with any one pole gone too, so
-  any two poles can go and only what they alone cover goes dark.
-- **budget x%**: no pole strands more than x% of the draw the network powers.
+- **a loss**: a pole goes and takes the poles round it with it (Rory 11-12: "change our definition
+  of 'remove a pole' to include removing any other pole within reach of it too"): every pole in
+  wire reach of it, or with ``--area N`` every pole in the box N tiles wide centred on it (Rory:
+  "we might just end up with a truss if we do that so the area we block out might have to be
+  quite large, like 30 to 50 tiles"). A pole beside the lost one goes with it, so a bypass has
+  to go round the whole area: the first P7, one pole at a time, only doubled the poles up.
+- **stranded draw** of a loss: the draw that goes dark, less the loads only the lost poles cover
+  (those go whatever the other poles do). A load is dark when none of its poles is joined to the
+  root any more. A network with no root at all is taken as fed through its heaviest part (by
+  draw): Rory's "the smaller part".
+- **tier 1**: no loss strands anything. (Tier 2, two losses at once, is withdrawn: n^2 checks,
+  and with the poles round it gone one loss already takes several poles.)
+- **budget x%**: no loss strands more than x% of the draw the network powers.
 - **seed X,Y**: for every r, the poles within the box of radius r round the seed (box distance:
   the square of the supply areas and of the robots' build areas) are one network, so a design
   built, or grown, outward from the seed is powered at every step. It says nothing about loss: a
@@ -33,18 +39,20 @@ from dataclasses import dataclass, field
 __all__ = ["Spec", "parse", "Net", "Fault", "SeedSplit", "MAX_TIER"]
 
 _EPS = 1e-9
-#: tiers offered: tier 3 is n^2 passes and about one more layer of poles (PLAN-POWER P7)
-MAX_TIER = 2
+#: tiers offered: tier 2 (two losses at once) is n^2 checks (P7, 11-12)
+MAX_TIER = 1
 
 
 @dataclass(frozen=True)
 class Spec:
-    """What the build script asked for: ``tier`` (0 none, 1, 2), ``budget`` (a fraction of the
-    draw one pole may strand, None for none), ``seed`` ((x, y) in the factory frame, "grid" for
-    the ``power grid`` pole, None for none)."""
+    """What the build script asked for: ``tier`` (0 none, 1), ``budget`` (a fraction of the
+    draw one loss may strand, None for none), ``seed`` ((x, y) in the factory frame, "grid" for
+    the ``power grid`` pole, None for none), ``area`` (the width in tiles of the box a loss
+    blanks, None for the poles in wire reach of the lost one)."""
     tier: int = 0
     budget: float | None = None
     seed: object = None
+    area: float | None = None
 
     def __bool__(self):
         return bool(self.tier) or self.budget is not None or self.seed is not None
@@ -60,17 +68,31 @@ class Spec:
             parts.append(f"tier {self.tier}")
         if self.budget is not None:
             parts.append(f"budget {_pct(self.budget)}")
+        if self.area is not None and self.loss:
+            parts.append(f"area {_num(self.area)}")
         if self.seed is not None:
             parts.append("seed " + ("grid" if self.seed == "grid"
                                     else f"{_num(self.seed[0])},{_num(self.seed[1])}"))
         return ", ".join(parts)
 
 
-def parse(robust=None, seed=None):
-    """``--robust`` and ``--seed`` as a :class:`Spec`. ``robust``: None, True (the flag alone:
-    tier 1), "1", "2" or "x%"; ``seed``: None, True (the flag alone: the ``power grid`` pole) or
-    "X,Y". ValueError says what is wrong."""
+def parse(robust=None, seed=None, area=None):
+    """``--robust``, ``--seed`` and ``--area`` as a :class:`Spec`. ``robust``: None, True (the
+    flag alone: tier 1), "1" or "x%"; ``seed``: None, True (the flag alone: the ``power grid``
+    pole) or "X,Y"; ``area``: None or a width in tiles (alone, it asks for tier 1). ValueError
+    says what is wrong."""
     tier, budget = 0, None
+    width = None
+    if area is not None:
+        try:
+            width = float(area)
+        except (TypeError, ValueError):
+            raise ValueError(f"--area {area}: the width in tiles of the box a loss blanks, "
+                             "like 40") from None
+        if not width > 0:
+            raise ValueError(f"--area {area}: a width over 0 tiles")
+        if robust is None:
+            robust = True
     if robust is True:
         tier = 1
     elif robust is not None:
@@ -87,10 +109,11 @@ def parse(robust=None, seed=None):
             try:
                 tier = int(w)
             except ValueError:
-                raise ValueError(f"--robust {w}: a tier (1 or 2) or a budget like 5%") from None
+                raise ValueError(f"--robust {w}: tier 1 or a budget like 5%") from None
             if not 1 <= tier <= MAX_TIER:
-                raise ValueError(f"--robust {w}: tiers 1 and 2 are offered (tier 3 is n^2 "
-                                 "passes and about one more layer of poles); or a budget like 5%")
+                raise ValueError(f"--robust {w}: tier 1 is offered (a loss takes the poles round "
+                                 "the lost one, --area N widens it; two losses at once are n^2 "
+                                 "checks); or a budget like 5%")
     at = None
     if seed is True or (isinstance(seed, str) and seed.strip().lower() == "grid"):
         at = "grid"
@@ -102,7 +125,7 @@ def parse(robust=None, seed=None):
             at = (float(bits[0]), float(bits[1]))
         except ValueError:
             raise ValueError(f"--seed {seed}: X,Y in the factory's frame, or grid") from None
-    return Spec(tier, budget, at)
+    return Spec(tier, budget, at, width)
 
 
 def _pct(f):
@@ -139,12 +162,12 @@ def box_distance(p, seed):
 
 @dataclass
 class Fault:
-    """A pole whose loss strands draw beyond its own: ``pole`` (an index of the net's poles),
-    ``also`` (tier 2: the pole gone with it, else None), ``loads`` (indices of the net's loads
-    gone dark), ``watts``, ``cut`` (the poles cut off from the fed side), ``fed`` (the poles still
-    fed)."""
+    """A loss that strands draw beyond the lost poles' own: ``pole`` (an index of the net's poles,
+    the one lost), ``gone`` (every pole the loss takes, ``pole`` among them), ``loads`` (indices
+    of the net's loads gone dark), ``watts``, ``cut`` (the poles cut off from the fed side),
+    ``fed`` (the poles still fed)."""
     pole: int
-    also: int | None
+    gone: list
     loads: list
     watts: float
     cut: list
@@ -152,7 +175,7 @@ class Fault:
 
     @property
     def key(self):
-        return (self.pole, self.also)
+        return (self.pole,)
 
 
 @dataclass
@@ -194,6 +217,8 @@ class Net:
                             and _wired(self.poles[i], self.poles[j]):
                         self.adj[i].append(j)
                         self.adj[j].append(i)
+        self._cell, self._cells = cell, grid
+        self._reach = cell - _EPS
         rooted = set()
         for i, p in enumerate(self.poles):
             if not self.here[i]:
@@ -348,33 +373,76 @@ class Net:
         out.discard(self.R)
         return sorted(out)
 
+    def area(self, v, width=None):
+        """The poles a loss of ``v`` takes (Rory 11-12): ``v`` and every standing pole in wire
+        reach of it, or with ``width`` every standing pole in the box ``width`` tiles wide centred
+        on it. The world grid's poles never go."""
+        if width is None:
+            near = [u for u in self.adj[v] if u != self.R]
+        else:
+            h = width / 2.0
+            p = self.poles[v]
+            c = self._cell
+            near = [u for cx in range(math.floor((p.x - h) / c), math.floor((p.x + h) / c) + 1)
+                    for cy in range(math.floor((p.y - h) / c), math.floor((p.y + h) / c) + 1)
+                    for u in self._cells.get((cx, cy), ())
+                    if abs(self.poles[u].x - p.x) <= h + _EPS
+                    and abs(self.poles[u].y - p.y) <= h + _EPS]
+        return frozenset([v] + [u for u in near if self.here[u]
+                                and getattr(self.poles[u], "grid", None) is None])
+
+    def _splits(self, gone, v, width):
+        """False when the standing poles next to ``gone`` stay joined to each other without it
+        through poles near ``v`` (a join near is a join anywhere); True when they may not, and
+        the whole network has to be looked at."""
+        edge = set()
+        for g in gone:
+            for w in self.adj[g]:
+                if w not in gone:
+                    edge.add(w)
+        if len(edge) <= 1:
+            return False
+        p = self.poles[v]
+        win = (width / 2.0 if width is not None else self._reach) + 3 * self._reach
+        start = next(iter(edge))
+        seen, stack = {start}, [start]
+        left = len(edge) - 1
+        while stack and left:
+            a = stack.pop()
+            for b in self.adj[a]:
+                if b in seen or b in gone:
+                    continue
+                if b != self.R:
+                    q = self.poles[b]
+                    if abs(q.x - p.x) > win or abs(q.y - p.y) > win:
+                        continue
+                seen.add(b)
+                if b in edge:
+                    left -= 1
+                stack.append(b)
+        return left > 0
+
     def faults(self, spec):
-        """The poles whose loss breaks ``spec``'s tier or budget, worst first (the most draw,
-        the most loads, then index order). Tier 2's are looked for only when tier 1 holds."""
+        """The losses (each fed pole with the poles round it, :meth:`area`) that break ``spec``'s
+        tier or budget, worst first (the most draw, the most loads, then index order)."""
         if not spec.loss:
             return []
         one = []
-        for v in self.cut_poles():
+        for v in sorted(self._live0):
             if not self.can_go(v):
                 continue
-            ls, live = self.lost(frozenset({v}))
+            gone = self.area(v, spec.area)
+            if not self._splits(gone, v, spec.area):
+                continue
+            ls, live = self.lost(gone)
             if ls:
-                one.append(self._fault(v, None, ls, live, frozenset({v})))
+                one.append(self._fault(v, ls, live, gone))
         out = []
         if spec.tier:
             out = list(one)
         if spec.budget is not None:
             out += [f for f in one if self.over_budget(f, spec) and f not in out]
-        if spec.tier >= 2 and not one:
-            for u in sorted(i for i in self._live0 if self.can_go(i)):
-                g = frozenset({u})
-                for v in self.cut_poles(g):
-                    if not self.can_go(v):
-                        continue
-                    ls, live = self.lost(g | {v})
-                    if ls:
-                        out.append(self._fault(v, u, ls, live, g | {v}))
-        out.sort(key=lambda f: (-f.watts, -len(f.loads), f.pole, -1 if f.also is None else f.also))
+        out.sort(key=lambda f: (-f.watts, -len(f.loads), f.pole))
         return out
 
     def can_go(self, i):
@@ -382,9 +450,9 @@ class Net:
         (nothing the design lays can stand in for them)."""
         return i in self._live0 and getattr(self.poles[i], "grid", None) is None
 
-    def _fault(self, v, u, ls, live, gone):
+    def _fault(self, v, ls, live, gone):
         cut = sorted(i for i in self._live0 if i not in live and i not in gone)
-        return Fault(v, u, ls, sum(self.loads[li][1] for li in ls), cut, sorted(live))
+        return Fault(v, sorted(gone), ls, sum(self.loads[li][1] for li in ls), cut, sorted(live))
 
     def over_budget(self, f, spec):
         if spec.budget is None:
@@ -393,10 +461,10 @@ class Net:
             return f.watts > spec.budget * self.total + _EPS
         return len(f.loads) > spec.budget * max(1, len(self.powered)) + _EPS
 
-    def worst(self):
-        """The pole whose loss strands the most draw beyond its own (a :class:`Fault`), None when
-        none strands anything."""
-        got = self.faults(Spec(tier=1))
+    def worst(self, width=None):
+        """The loss that strands the most draw beyond the lost poles' own (a :class:`Fault`),
+        None when none strands anything."""
+        got = self.faults(Spec(tier=1, area=width))
         return got[0] if got else None
 
     # -- the seed ---------------------------------------------------------------------------------

@@ -1778,7 +1778,7 @@ def s_cover_power(ctx, args):
     o = _opts(args, pole="medium-electric-pole")
     try:
         kinds = powermod.parse_kinds(o["pole"], ctx.cat, need=_need(ctx, "electric-pole"))
-        spec = robustmod.parse(o.get("robust"), o.get("seed"))
+        spec = robustmod.parse(o.get("robust"), o.get("seed"), o.get("area"))
     except ValueError as exc:
         raise FlowError(str(exc)) from None
     pole, more = kinds[0], kinds[1:]
@@ -1807,7 +1807,7 @@ def s_cover_power(ctx, args):
                                 "of a grid read (read-terrain --entities); give --seed X,Y")
             p = ctx.surface.places[factory]
             fspec = robustmod.Spec(spec.tier, spec.budget, powermod.point_to_frame(
-                at[0], at[1], p, lay.size or terrainmod.frame_size(p)))
+                at[0], at[1], p, lay.size or terrainmod.frame_size(p)), spec.area)
         if grid is not None:
             lines.append(f"{factory}: {powermod.grid_text(grid)}: {len(roots)} of its poles "
                          "in reach of the plot, the cover's roots")
