@@ -524,9 +524,12 @@ class RelayTest(unittest.TestCase):
                                  own=self.rec)
         e = s.entities[self.key]
         self.assertEqual(r.ordered, [])
-        self.assertEqual((rep.resettled, rep.written),
-                         ([], [(self.key, "the design changed its settings")]))
-        self.assertIn("written in place 1 (the paste sets them on what stands): ",
+        # 68-paste: the fixture's machines stand with no recipe read, so the paste writes
+        # theirs too (settings-changed is a settings verdict)
+        self.assertEqual(rep.resettled, [])
+        self.assertEqual([w for w in rep.written if w[0] == self.key],
+                         [(self.key, "the design changed its settings")])
+        self.assertIn("written in place 3 (the paste sets them on what stands): mini/gears/i0 ",
                       "\n".join(rep.lines()))
         self.assertIsNotNone(rep.own[own.at(e.name, e.x, e.y)].sig)
 

@@ -312,8 +312,12 @@ class MismatchTest(unittest.TestCase):
         self.assertEqual(rep.design, 18)
         self.assertNotIn("nauvis:mini/~iron/b0", [row["src"] for row in rep.rows])
         text = "\n".join(rep.lines())
-        self.assertIn("mismatch: 1 design tiles", text)
-        self.assertIn("placement std; refused, not pasted. fk capture --from std", text)
+        # 68-paste P4: the MISMATCH line is a foreign line with the two area commands
+        self.assertIn("foreign: 1 design rows have something standing on them", text)
+        self.assertIn("iron-chest stands there, placement std; held, not pasted. fk adopt "
+                      "10,0,11,1 --write", text)
+        self.assertIn("fk own 10,0,11,1 makes it the toolkit's", text)
+        self.assertIn("the whole placement: fk capture --from std", text)
         bp = next(c for c in r.calls if "build_blueprint" in c)
         self.assertNotIn("~iron/b0", bp)          # tags.src of the refused row is not in the paste
 

@@ -131,6 +131,8 @@ class SenseReport:
     #: Drift rows, read by ``apply.diff``), and why they could not be read
     settings: list = field(default_factory=list)
     settings_error: str | None = None
+    #: 68-paste: the scene the report judged (``apply.diff`` sets it), for ``fkcore.paste``
+    live: dict | None = None
 
     def counts(self):
         out = {}
@@ -300,11 +302,12 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
             for i in others:
                 t = things[i]
                 mine = own.get((t["name"], round(t["x"], 3), round(t["y"], 3))) if own else None
-                v.under.append((t["name"], t["x"], t["y"], t.get("last_user"), bool(t["ghost"]),
+                user = None if taken_row(mine) else t.get("last_user")
+                v.under.append((t["name"], t["x"], t["y"], user, bool(t["ghost"]),
                                 mine is not None))
                 # 3.1: what the toolkit did not paste there is a MISMATCH; the apply refuses
                 # the tile (the toolkit's own goes up to the design, or is laid fresh, as before)
-                if mine is None or t.get("last_user"):
+                if mine is None or user:
                     on_design.setdefault(i, (e.key, e.name))
                     if v.owner is None:
                         v.owner = _owner(t, placements)
@@ -355,15 +358,16 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
             changes.append(f"{what}: on {_local(key)}'s tile, {owner} ({region}): MISMATCH, the "
                            f"apply refuses that tile; {resolution(owner, t)}")
             continue
+        user = None if taken_row(mine) else t.get("last_user")
         placed = _placement_at(placements, t["x"], t["y"])
-        if placed is not None and (mine is None or t.get("last_user")):
+        if placed is not None and (mine is None or user):
             key = f"{surface.name}:placement/{placed.id}"
             owners[i] = key
             verdicts.append(Verdict("placed", t["name"], t["x"], t["y"], key,
                                     f"inside placement {placed.id} ({placed.module}), not this "
                                     f"design's: fk look {placed.id}", t.get("last_user")))
             continue
-        if mine is not None and not t.get("last_user"):
+        if mine is not None and not user:
             owners[i] = "unowned"
             why = ("ordered out: robots take it up" if t.get("decon") else
                    "dropped from the design: the next apply removes it")
@@ -415,6 +419,17 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
     push = list(changes) if notify == "all" else []
     return SenseReport(list(area) if area else None, tick, verdicts, marks, changes, expired,
                        push, owners)
+
+
+#: 68-paste P4: own-record keys of entities a player made the toolkit's (``fk own``, ``fk
+#: register``, ``fk build --over-foreign``): their last_user is from before, so it makes them no
+#: hand edit
+TAKEN_MARKS = (":owned/", "/owned/", "/registered/")
+
+
+def taken_row(mine):
+    """True for an own-record row a player gave the toolkit (``TAKEN_MARKS`` in its key)."""
+    return mine is not None and any(m in (mine.key or "") for m in TAKEN_MARKS)
 
 
 def _placement_at(placements, x, y):
