@@ -224,3 +224,43 @@ Found on the way: a new worktree has no `fkroute.pyd` in its root, so `import fk
 Nov 8 build in site-packages, which has no `place`, `voronoi` or `place_seeds`, and every layout
 runs in Python (the first site-7 run was still going after 10 minutes; with the kernel, 16 s).
 Copy `v5\fkroute.pyd` into a new worktree before timing anything.
+
+## 3.4.4: the router keeps what stands (2026-11-12)
+
+The router track of `assessment-20261112\PLAN-PASTE.md` (B8, R1-R5), from the bootstrap's
+friction (`lab-session\fk-boot-w3\FRICTION.md`). Rory 11-12: "the router gaps definately need a
+fix." Branch `claude/67-router-keep`; the detail and the measurements are in
+`docs\notes-67-router-keep.md`, the tests in `tests/test_router_keep.py` (12: 8 fail on 3.4.3,
+4 guards pass on both).
+
+- **A renamed instance keeps its routes (R1).** The place step pairs an instance only the
+  committed layout has with one only the new layout has when they stand on the same spot under
+  the same parent with the same kind and the same instances inside; the committed layout and the
+  design database's net files are read under the new names. `place.txt`:
+  `renamed  gm -> gm2: the same instance under a new name (its routes and port tiles carry over)`.
+  A renamed sealed module lays 0 nets again (3.4.3: every inner net from the store). A rename and
+  a move in one build is still a new instance.
+- **A swapped module with the same frame and ports keeps its outside nets (R1).** S8's
+  MOil -> MOil2 case: an instance that changed kind but stands where it stood with identical port
+  records no longer sends every net touching it to the router again; its outside nets are judged
+  as any other committed route. Its own insides are laid again.
+- **A moved port makes its outside net stale (R2).** The committed and new port records are
+  compared; a fluid net with an end at a moved port is routed again
+  (`its end ann/crude moved since the committed .fkp (port 0,3 -> 0,9)`). 3.4.3 kept `crude_d`
+  with 0 of 1 connected, as in fk-s3: both job sets read the port tiles from the new source.
+- **A new route moves no standing pole (R3).** With sealed modules, `cover power`'s last pass
+  (the poles that join the units over the top level) was laid fresh every build; it now keeps
+  the committed poles that still fit, and a pinned bridge pole is pruned only when its loss
+  splits nothing without the new bridges. One new top-level net moved 3 of 10 standing poles on
+  3.4.3, 0 now. (fk-s3's rp9 move came from `chain.py` re-snapping on the new rows, not the
+  toolkit.) A route laid on a pole's own tile still moves that pole.
+- **`route --keep standing` (R4).** Every net with a committed route that the build would lay
+  again stands instead (as `fk hold`): patched where the patch joins it, otherwise kept and
+  failed with `FAILED net: held (route --keep standing): ...; to lay it again: fk build
+  --reroute net`. Held routes are never lifted by the group pass. Nets inside a new or changed
+  instance are laid with it. `fk build --reroute NET` and `--again NET` lay a net anew.
+- **The route step says what it reused (R5).** One line per factory in route.txt:
+  `t: reused   4 routes as earlier builds laid them; 1 patched onto what stood. A clean build
+  (fk build --fresh) lays every net anew and may route them otherwise`, with the counts for the
+  compiled store, failures not searched again, held, seeded, `--area` and `--failed keep` when
+  there are any. `--fresh`: `reused nothing`.

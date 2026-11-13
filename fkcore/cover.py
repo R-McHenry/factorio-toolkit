@@ -717,6 +717,16 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
         regrouped = _groups(rest)
         if len(regrouped) > len(groups):
             continue
+        if n.key in keep_keys:
+            # 67-router-keep R3: a new pole never replaces a pinned one, bridges included. A
+            # pinned bridge goes only when it joins nothing even without the new poles that
+            # power nothing (fk-s3: a new bridge to a new chest made a standing one redundant,
+            # and it moved a tile in the game)
+            bare = {id(m) for m in rest if m.key not in keep_keys and m.spot is not None
+                    and not any(_overlap(r, m.x, m.y, m.supply) for r in rects)}
+            base = [m for m in nodes if id(m) not in bare]
+            if len(_groups([m for m in base if m is not n])) > len(_groups(base)):
+                continue
         nodes, groups = rest, regrouped
         ground_of(n).lift(n.spot)
         pruned += 1
@@ -876,7 +886,7 @@ def _prune_safely(nodes, fixed, built):
 
 
 def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power", keep_out=(),
-                      attrs=None, more=(), roots=()):
+                      attrs=None, more=(), roots=(), pinned=()):
     """2.1.35 (Rory 2026-11-07: power in the hierarchy, as the routing is): ``(poles, report)``
     as :func:`cover_power`, laid unit by unit. ``units``: [(path, (x0, y0, x1, y1), twin)] of the
     sealed modules, innermost first; ``twin`` is what makes two units alike (their kind and turn),
@@ -891,7 +901,13 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
 
     3.5 (Rory 11-11): ``more``, the later allowed kinds, for every unit's pass and the last one
     (the same ladder as :func:`cover_power`); ``roots``, the world grid's poles, for the last
-    pass only: it is the one that joins the units' grids, so it joins them to the world's."""
+    pass only: it is the one that joins the units' grids, so it joins them to the world's.
+
+    67-router-keep R3 (fk-s3 seed v2, 11-12: a new coal belt up the corridor beside v1's chain,
+    and five of its poles moved a tile): ``pinned``, the committed poles; the last pass keeps the
+    ones outside every unit's frame where they still fit, as :func:`cover_power` keeps its own.
+    It was laid fresh each build, so any change to the top level's ground could move every pole
+    of it (a unit's own poles depend only on what stands in it, and stay laid fresh)."""
     _check_args(lay, cat, pole, owner)
     from types import SimpleNamespace
     S = 32
@@ -999,8 +1015,9 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
     # the last pass: the whole layout, the units' poles standing as wire nodes
     whole = SimpleNamespace(name=lay.name, size=lay.size, insts=lay.insts, covers=lay.covers,
                             entities={**{e.key: e for e in own}, **{p.key: p for p in placed}})
+    top = [p for p in pinned if not any(in_box(p, u[1]) for u in units)]
     last, rep = cover_power(whole, cat, pole=pole, owner=owner, keep_out=keep_out, attrs=attrs,
-                            more=more, roots=roots)
+                            more=more, roots=roots, pinned=top)
     for path, box, k, why in nospot:
         x0, y0, x1, y1 = box
         rep.checks.append(Check(

@@ -112,10 +112,16 @@ patched when a machine or port is added to it, taken off it or moved (`out\route
 `patched` with how many carriers it kept), and the poles and roboports a build laid stay wherever
 the new design leaves their spot free. When no branch fits, a net with belts is never laid anew by
 itself: its belts stand, the new end alone fails (`no-route`), and `fk build --reroute NET` lays
-the net anew when you want that (`--reroute mall1`: every net inside mall1). The route depends on
-what stood before it, so a module that routes over its own last routes can fail built anew:
-`fk build --fresh` designs from a clean slate (no committed .fkp, last routes, failure memo or
-compiled modules read), the way to test a module before you trust it. `--with 'STEP OPTS'`
+the net anew when you want that (`--reroute mall1`: every net inside mall1). A renamed instance is
+the same instance (same spot, kind and insides: `place.txt` says `renamed  a -> b`), and keeps its
+routes and port tiles. A sealed module swapped for one whose ports stand on the same tiles keeps
+the nets outside it; only its insides are laid again. A port that moved is a moved end: its
+outside net is patched (a belt) or laid again (a pipe). The route depends on what stood before it,
+so a module that routes over its own last routes can fail built anew: the route step's `reused`
+line says what this build took from earlier ones (routes as they stood, patches, the compiled
+store, failures not searched again), and `fk build --fresh` designs from a clean slate (no
+committed .fkp, last routes, failure memo or compiled modules read), the way to test a module
+before you trust it. `--with 'STEP OPTS'`
 adds options to a step for one build without editing the script (`--with 'cover power --fresh'`,
 `--with 'route --effort high'`, repeatable).
 
@@ -157,6 +163,10 @@ of the build script, or in `--with 'route ...'`:
 - `--failed keep` (the template's): a net that fails keeps the route that stood where its tiles
   are still free, so the paste goes on (`drop` loses it).
 - `--area X0,Y0,X1,Y1`: only nets with a belt or an end in that rectangle are routed again.
+- `--keep standing`: no net with a standing route is laid anew, base-wide, as `fk hold` holds
+  one net: a moved or new end is patched in, and when the patch can't, the route stands as it is
+  and the net fails (`held (route --keep standing)` in route.txt). `--again NET` (`fk build
+  --reroute NET`) lays that one anew; nets inside a module that changed are laid with it.
 - `--ug red|blue|turbo` (default `any`, the fastest tier the network can build) for tunnels;
   `--pipe copper`; `--m2m` (a many-to-many net as runs above one lane); `--hand any` (the lowest
   hand the network can build; `hands minimize` raises only the connectors whose flow needs more).
@@ -197,8 +207,9 @@ so a change inside routes it again by itself; nothing to clear. When a module mi
 the route step says which part of its key changed since the module's last entry (`compiled  a:
 not in the store; Gears's last entry (3f3459bd) differs in instances, net g/sources`), and
 `out\design\<factory>\units.json` records every sealed unit's key and its parts, build after
-build. A renamed instance is a new unit: every net under it is a new name, routed again (its
-sealed insides come from the store). A module built alone on the lab from your game folder
+build. A renamed instance keeps its routes ("The build" above); a
+renamed and moved one is a new unit, routed again (its sealed insides come from the store). A
+module built alone on the lab from your game folder
 writes the same store. Entries written by an older router are not read, and
 the route step and `fk status` say so once. Chapter 11 shows the lines.
 
