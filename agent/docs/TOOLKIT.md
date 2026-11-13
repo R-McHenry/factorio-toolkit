@@ -45,11 +45,12 @@ Looking at the world:
 | `fk measure X0,Y0,X1,Y1 [--seconds 30]` | what the machines there really make, against the model | 13 |
 | `fk robots [X0,Y0,X1,Y1] [--surface S]` | the roboports that stand against the design's chests: covered, redundant, how few would do | 14 |
 | `fk placements` | the registry of what was pasted where | 14 |
-| `fk paste FILE --at X,Y [--rot R] [--as NAME] [--surface S]` | `fk paste captured/std.json --at 2500,-300 --surface lab`: a captured file or blueprint string as ghosts, recorded | 14 |
+| `fk paste FILE --at X,Y [--rot R] [--as NAME] [--surface S] [--over-foreign]` | `fk paste captured/std.json --at 2500,-300 --surface lab`: a captured file or blueprint string pasted as a build pastes, recorded; twice at one origin places nothing | 14 |
+| `fk own X0,Y0,X1,Y1 [--surface S]` | what stands there becomes the toolkit's: the next build mates, upgrades, replaces or takes it up | 14 |
 | `fk register X0,Y0,X1,Y1 MODULE[/INSTANCE] \| --as NAME` | what stands there is that artifact | 14 |
 | `fk capture --from ID\|AREA --into FILE [--names]` | `fk capture --from 10,10,16,14 --into captured/std.json`: what stands, as a Literal file anchored where it stands | 14 |
 | `fk diff ID\|X0,Y0,X1,Y1` | the diff of a placement or an area | 14 |
-| `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world; a belt placed by hand into a net's route | 14 |
+| `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world, and a foreign machine under a design row written in as the instance's building; a belt placed by hand into a net's route | 14 |
 | `fk read-terrain --surface S --area A [--entities] [--replace]` | `fk read-terrain --surface nauvis --area 0,0,200,200 --entities`: bare ground, and what stands, as constraints | 14 |
 | `fk stats [--items A,B] [--history] [--page]`, `fk stock`, `fk capital`, `fk chart`, `fk alerts` | production and the run's history (free reads); what the base holds; working capital; the map explored; the alert panel | |
 | `fk research [TECH...] [--first]`, `fk tech NAME`, `fk recipes [--enabled]` | what can be researched and what runs; a technology, or what opens an item | |
@@ -129,7 +130,20 @@ adds options to a step for one build without editing the script (`--with 'cover 
 edit the paste would replace, remove or set back, and the template's `stop_on by-hand` holds the
 paste there: put the ones to keep into the design (`fk adopt`, a Literal, a `set` line) and build
 again, or `fk build --yes` pastes over them once. A world entity on a design tile that the toolkit
-did not paste is a `mismatch` and is refused, never pasted over (chapter 14).
+did not paste is `foreign`: it holds its tiles, and one line names the two ways out, `fk adopt
+AREA` and `fk own AREA` (chapter 14).
+
+**What a paste does to what stands** (the build's apply, `fk paste`, and the lab alike): each
+design row gets one verdict against what stands, and the paste line counts them (`paste: 40 same,
+2 settings, 1 rotate, 1 upgrade`). `same` places nothing. `settings` is written where the entity
+stands: a recipe, a filter, a limit, a circuit condition, on a drill, a pumpjack and an offshore
+pump too. `rotate` turns it with a direction write. `upgrade` (the same group and size: an
+assembling-machine-1 under a -2, a belt tier) is an upgrade order robots carry out, contents and
+settings kept; on the lab it is swapped at once, contents kept. `replace` (the same group, another
+size: a splitter over belts) and `clear` (another group in the way) order what stands out under
+the new ghost. Nothing the toolkit owns is laid again for a change it can make where it stands.
+`fk build --hold` keeps the old carriers no new row needs up until the new rows stand, so a
+rerouted line never drops to 0/s while robots work; `fk wait built` takes them up.
 
 **Room for routes.** A belt fed into a machine by an inserter takes 2 tiles beside it; two machines
 sharing a belt between them need 3 tiles apart; a 1-tile gap holds a direct inserter only. Keep a
@@ -360,14 +374,30 @@ look ID`, `fk diff ID`, `fk adopt ID` and `fk capture --from ID` read the surfac
 stands on; for an area on another surface give `--surface S`. A value that starts with a minus
 sign goes with `=`: `--from=-300,-300,-100,-100`, `--at=-300,-300`.
 
-**The mismatch rule.** A build pastes only onto tiles it can explain. A world entity on a design
-entity's tiles that the toolkit did not paste there is a conflict: the diff names it and its
-owner (`placement <id>`, `hand edit by <player>`, `unknown`), the apply refuses those tiles with
-the command that resolves each (`fk register`, `fk capture --from`, `fk adopt X,Y --into`, `fk
-decon`), and pastes the rest. No `--yes` overrides it. Mating is no mismatch (same name, position
-and direction: `ok`); inside another placement's area what the design does not match is `placed`.
-`fk adopt ID|AREA` proposes `set` lines for settings changed in the world and never writes without
-`--write`.
+**Foreign things hold their tiles.** A build pastes only onto tiles it can explain. A world
+entity on a design entity's tiles that the toolkit did not paste there (built by hand, by another
+paste, by an older toolkit) is `foreign`: the diff names it and its owner (`placement <id>`, `hand
+edit by <player>`, `unknown`), the apply holds that row and pastes the rest, and a `foreign` line
+gives the area and the two ways out:
+
+- `fk adopt AREA --write`: it becomes source. A foreign machine of the row's group and size (a
+  hand-built assembling-machine-1 under a designed -2) is written into the instance's line as its
+  building (`machine=assembling-machine-1`), so the next build mates it and lays nothing there;
+  settings changed in the world become `set` lines. Without `--write` it prints the change.
+- `fk own AREA`: it becomes the toolkit's. Nothing is written into the source; the next build
+  decides it as it does its own: an identical row mates, the same group is upgraded, another size
+  is replaced, and what the design doesn't have is taken up.
+
+`fk build --over-foreign` (and `fk paste --over-foreign`) does the `fk own` for one build.
+`stop_on foreign` in the build script holds the whole paste instead of just those tiles. Mating
+is not foreign (same name, position and direction: `ok`); inside another placement's area what
+the design does not match is `placed`.
+
+`fk paste` runs on the same engine as a build: what stands is diffed, kept, upgraded, turned or
+written in place, foreign things hold their tiles, and its rows are the toolkit's under
+`paste/<id>`. A paste again at the same origin is the rebuild of that placement: it places
+nothing and writes nothing when nothing changed, and takes up only the rows of its own that the
+file dropped.
 
 ## Saving, loading and starting over: `fk map`
 
@@ -466,7 +496,8 @@ on it), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every log
 keeps every drill's mining area off a second resource: the drills that reach it, filtered to the
 row's resource when the drill has a filter, left out when it has none; no drill of the game has
 one, measured on 2.1.24, so they are left out: chapter 3), `by-hand` (diff: who changed what, where, and what
-the paste does; `out\hand.txt` keeps every one), `mismatch` (chapter 14), `re-laid`,
+the paste does; `out\hand.txt` keeps every one), `foreign` (chapter 14; `mismatch` in older
+scripts means the same), `stuck` (the lab: a mark nothing carries out), `re-laid`,
 `short-stock` / `needs-research`, `malformed` (always stops), `no-terrain`.
 
 `fk check FILE` prints the check lines, then `advice` lines about how the source is written

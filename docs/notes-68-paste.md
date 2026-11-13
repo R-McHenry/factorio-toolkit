@@ -137,3 +137,49 @@ place, a ghost plus decon for another size. The toolkit's own rules sit on top: 
 - A recipe change deletes what the machine held (the paste and `set_recipe` both; `set_recipe`
   hands the items back to the script, which drops them). Rory, 11-12: whatever the game does on a
   remote recipe change happens; it is not a scripted move. Recorded, not changed.
+
+## P1-P4: what was built (3.5)
+
+- **P1, the classifier** (`fkcore/paste.py`): `classify(diff, design, cat, own, free,
+  over_foreign)` gives every design row one `Move` (`same new settings rotate upgrade replace
+  clear refuse stuck`) from the diff before the paste: the sense verdicts, the snapshot's
+  directions, underground ends and upgrade marks (`link.lua_snapshot` reads `up` now), the settings
+  drifts and the own record's re-settled rows. `swap(old, new)` reads the game's fast-replace
+  groups and boxes (`data/replace-groups.json`). The play `apply` runs on it: `refuse` rows leave
+  the paste with a `foreign` line, `settings` on a drill, pumpjack or offshore pump are set by
+  `lua_settings` after the paste, `rotate` by `lua_rotate`, `upgrade` by today's `lua_upgrade`.
+- **P2, the lab executor**: `lua_fast_replace` (spill=false for `upgrade`, true for `replace`;
+  a refusal falls back to destroy and lay new, said), `clear` destroyed, `stuck` and the
+  unrevived ghosts named.
+- **P3, `fk paste`** on the engine: `placements.paste_surface` + `apply.paste_at`; rows under
+  `paste/<id>` in the own record.
+- **P4**: `own.take` (`fk own AREA`), `adopt.machine_proposals` / `retier` / `write_retiers`
+  (`fk adopt AREA --write` for machines), `fk build --over-foreign --hold`, `apply.release_held`
+  in `fk wait built`. Carriers into nets stay `fk adopt X,Y --into` (P5).
+
+### The engine on a laptop server (`python tools/paste_probe.py engine`, 2.1.24)
+
+| Case | Result |
+|---|---|
+| A1 lab: a block (asm-1, iron chest) pasted | `paste: 2 new`, 2 placed, 2 revived |
+| A2 the same again | `paste: 2 same`, 0 placed, 0 written |
+| A3 the asm-1 holding 10 iron plates, the file now asm-2 | `paste: 1 same, 1 upgrade`, 0 placed; an assembling-machine-2 stands with the 10 plates and the recipe |
+| B1, B2 robot rules: pasted, then again | 2 placed, then `paste: 2 same`, 0 placed, 0 written |
+| C1 robot rules: a T2 over a foreign T1 (`create_entity`) | `paste: 1 new, 1 held (foreign)`: one `foreign` line naming `fk adopt 40,0,43,3 --write` and `fk own 40,0,43,3`; the T1 untouched |
+| C2 after `own.take` of the area | `paste: 1 same, 1 upgrade`: the T1 marked for upgrade to asm-2 |
+| C3 again, before robots come | `paste: 2 same`, nothing ordered out |
+
+The probe found two bugs the unit tests had not: after `fk own`, `fk paste` still held the T1
+(its sub-record held only its own `paste/<id>` rows: the owned rows on its tiles now join it),
+and a paste again during the upgrade ordered the T1 out and laid a ghost (an upgrade in flight to
+the row is now `same`, and what a kept row stands on is never dropped). Both have tests
+(`FoundOnTheLaptopServerTest`).
+
+### Not done
+
+- The `fk adopt AREA` area form for carriers (as their nets' held routes) and for foreign things
+  off the design's tiles: P5/P7 (B1, B4). Today's lines for those stay (`--into`, a Literal patch).
+- `fk build --hold` is tested offline (`hold_carriers`, `release_held`), not yet on a server with
+  robots.
+- A module change's `removal_plan` is read (P0 5) but the lab's `lua_fulfil` still fills only the
+  insert plan.

@@ -575,11 +575,83 @@ def run_cursor(r, srv, wait_s=120):
         log.close()
 
 
+def run_engine(r):
+    """P1-P4 end to end through fkcore (apply.paste_at, own.take), on the lab surface: a block
+    pasted twice under lab rules (free) then upgraded with plates in it; the same block pasted
+    twice under robot rules; a T2 design over a foreign T1, held, then owned and upgraded."""
+    from fkcore import apply as applymod, own as ownmod, scene
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+
+    def rows(machine, ox, src="blk"):
+        return [{"src": f"{src}/m0", "name": machine, "x": ox + 1.5, "y": 1.5, "direction": None,
+                 "attrs": {"recipe": "iron-gear-wheel"}},
+                {"src": f"{src}/c0", "name": "iron-chest", "x": ox + 3.5, "y": 0.5,
+                 "direction": None, "attrs": {}}]
+
+    def one(x, y):
+        return lua(r, f"OUT = at({x}, {y})")
+
+    def short(rep):
+        return {"pasted": rep.pasted, "line": rep.plan.line() if rep.plan else None,
+                "written": len(rep.written), "upgraded": rep.upgraded, "decon": rep.decon,
+                "refused": len(rep.refused), "revived": rep.revived,
+                "foreign": [ln for ln in rep.lines() if "foreign" in ln]}
+
+    r.lua(link.lua_generate_area(S, F, (-32, -32, 96, 64)))
+    res, own = {}, {}
+    # A: lab rules
+    area = (0, 0, 6, 4)
+    rep, own = applymod.paste_at(r, S, "lab-blk", rows("assembling-machine-1", 0), cat, area,
+                                 free=True, force=F, own=own)
+    res["A1 first paste"] = short(rep)
+    rep, own = applymod.paste_at(r, S, "lab-blk", rows("assembling-machine-1", 0), cat, area,
+                                 free=True, force=F, own=own)
+    res["A2 again"] = short(rep)
+    r.lua(f"local e = game.get_surface('{S}').find_entity('assembling-machine-1', {{1.5, 1.5}}) "
+          "rcon.print(e.insert({name = 'iron-plate', count = 10}))")
+    res["A before upgrade"] = one(1.5, 1.5)
+    rep, own = applymod.paste_at(r, S, "lab-blk", rows("assembling-machine-2", 0), cat, area,
+                                 free=True, force=F, own=own)
+    res["A3 asm-2"] = short(rep)
+    res["A after upgrade"] = one(1.5, 1.5)
+    # B: robot rules
+    area = (20, 0, 26, 4)
+    rep, own = applymod.paste_at(r, S, "bot-blk", rows("assembling-machine-1", 20), cat, area,
+                                 force=F, own=own)
+    res["B1 first paste"] = short(rep)
+    rep, own = applymod.paste_at(r, S, "bot-blk", rows("assembling-machine-1", 20), cat, area,
+                                 force=F, own=own)
+    res["B2 again"] = short(rep)
+    # C: a T2 over a foreign T1 (robot rules)
+    area = (40, 0, 46, 4)
+    r.lua(f"game.get_surface('{S}').create_entity{{name = 'assembling-machine-1', "
+          f"position = {{41.5, 1.5}}, force = '{F}', recipe = 'iron-gear-wheel'}} rcon.print('ok')")
+    rep, own = applymod.paste_at(r, S, "t2", rows("assembling-machine-2", 40), cat, area,
+                                 force=F, own=own)
+    res["C1 over foreign"] = short(rep)
+    live = scene.from_capture(link.snapshot(r, S, area, "probe-own"))
+    own, added, had = ownmod.take(own, S, live["things"], area)
+    res["C own"] = [a.key for a in added]
+    rep, own = applymod.paste_at(r, S, "t2", rows("assembling-machine-2", 40), cat, area,
+                                 force=F, own=own)
+    res["C2 after fk own"] = short(rep)
+    res["C after"] = one(41.5, 1.5)
+    rep, own = applymod.paste_at(r, S, "t2", rows("assembling-machine-2", 40), cat, area,
+                                 force=F, own=own)
+    res["C3 again, robots not there yet"] = short(rep)
+    for k, v in res.items():
+        print(f"{k}: {json.dumps(v)}")
+    return res
+
+
 def main(argv):
     which = argv[1] if len(argv) > 1 else "base"
     with LaptopServer(f"paste68-{which}", scenario="fk-play") as srv:
         with srv.rcon() as r:
-            if which == "cursor":
+            if which == "engine":
+                res = run_engine(r)
+            elif which == "cursor":
                 res = run_cursor(r, srv)
             elif which == "more":
                 res = run_more(r)

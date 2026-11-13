@@ -153,7 +153,8 @@ class Plan:
     def line(self):
         """``paste: 12 same, 3 settings, 1 rotate, ...`` in VERDICTS order."""
         c = self.counts()
-        parts = [f"{c[v]} {v}" for v in VERDICTS if c.get(v)]
+        parts = [f"{c[v]} {'held (foreign)' if v == 'refuse' else v}" for v in VERDICTS
+                 if c.get(v)]
         return "paste: " + (", ".join(parts) if parts else "nothing in scope")
 
 
@@ -269,6 +270,13 @@ def _other(v, e, cat, live, free, over_foreign, owned):
     """The move for a design row that something else stands on (sense's ``other-entity``)."""
     ug = e.attrs.get("ug")
     under = [(u[0], float(u[1]), float(u[2])) for u in v.under]
+    # an upgrade in flight: what stands is ordered up to this very row (by the last paste, or
+    # by hand); it stands for the row until robots swap it, whoever's it is
+    if not free and len(v.under) == 1 and not v.under[0][4]             and (float(v.under[0][1]), float(v.under[0][2])) == (float(v.x), float(v.y)):
+        t = (live.get(_at(v.under[0][0], v.x, v.y)) or [None])[0]
+        if t is not None and t.get("upgrade") == v.name:
+            return Move("same", v.key, v.name, v.x, v.y, v.under[0][0],
+                        f"{v.under[0][0]} ordered up to it; robots swap it", under, ug=ug)
     # a foreign ghost holds nothing: the paste replaces a ghost, as the player's does
     foreign = [u for u in v.under if (not u[5] or u[3]) and not u[4] and not over_foreign
                and _at(u[0], u[1], u[2]) not in owned]

@@ -548,3 +548,43 @@ class HeldReleaseTest(unittest.TestCase):
                                  "now that the new rows stand"])
         self.assertFalse(os.path.exists(path))
         self.assertEqual(applymod.release_held(r, game, "nauvis"), [])
+
+
+class FoundOnTheLaptopServerTest(unittest.TestCase):
+    """What the engine probe (tools/paste_probe.py engine) found on a laptop server."""
+
+    def test_fk_own_on_a_paste_s_tiles_lets_the_paste_upgrade_it(self):
+        world = PasteWorld([PasteWorld.row("assembling-machine-1", 11.5, 11.5,
+                                           rc="iron-gear-wheel")])
+        t2 = [dict(BLOCK[0], name="assembling-machine-2"), BLOCK[1]]
+        rep, rec = PasteCommandTest.paste(None, world, rows=t2, own_rec={})
+        self.assertEqual(len(rep.refused), 1)
+        live = scene.from_capture(world.snapshot(None, "nauvis", (0, 0, 20, 20)))
+        rec, added, _had = own.take(rec, "nauvis", live["things"], (10, 10, 13, 13))
+        self.assertEqual(len(added), 1)
+        rep, rec = PasteCommandTest.paste(None, world, rows=t2, own_rec=rec)
+        self.assertEqual(rep.refused, [])
+        (m,) = rep.plan.of("upgrade")
+        self.assertEqual(m.old, "assembling-machine-1")
+
+    def test_an_upgrade_in_flight_stands_for_its_row(self):
+        s = ClassifyTest.asm2(mock.Mock(s=surface()))
+        rec = record_of(surface())
+        del rec[own.at("assembling-machine-1", 11.5, 3.5)]          # the apply let it go
+        live = swap_thing(live_as_designed(surface()), "assembling-machine-1", 11.5, 3.5,
+                          upgrade="assembling-machine-2")
+        m = move(paste.classify(diff(s, live, rec), s, CAT, own=rec), "gears/m0")
+        self.assertEqual(m.verdict, "same")
+        self.assertIn("ordered up to it", m.why)
+
+    def test_a_paste_again_while_the_upgrade_is_in_flight_orders_nothing_out(self):
+        world = PasteWorld([PasteWorld.row("assembling-machine-1", 11.5, 11.5,
+                                           rc="iron-gear-wheel")])
+        t2 = [dict(BLOCK[0], name="assembling-machine-2"), BLOCK[1]]
+        rec = {own.at("assembling-machine-1", 11.5, 11.5): own.Row(
+            "nauvis:owned/10_10/assembling-machine-10", "assembling-machine-1", 11.5, 11.5)}
+        rep, rec = PasteCommandTest.paste(None, world, rows=t2, own_rec=rec)
+        self.assertEqual(len(rep.plan.of("upgrade")), 1)
+        world.things[0]["up"] = "assembling-machine-2"         # ordered up; no robot yet
+        rep, rec = PasteCommandTest.paste(None, world, rows=t2, own_rec=rec)
+        self.assertEqual((rep.plan.line(), rep.decon), ("paste: 2 same", 0))

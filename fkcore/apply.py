@@ -526,8 +526,13 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                       and not m.why.startswith(("held ", "stood turned"))]
         # 68-paste: turned the way the design has it by a direction write, never re-laid
         rep.rotated = _rotate(r, s.name, plan.of("rotate"))
+        # what a design row keeps where it stands (an upgrade in flight, a row upgraded or
+        # rotated) is that row's, never ordered out as dropped
+        under_rows = {_ownat(n, x, y) for m in plan.of("same", "upgrade", "rotate", "settings")
+                      for n, x, y in m.under}
         gone = [v for v in before.verdicts if v.verdict == "unowned"
-                and (v.name, v.x, v.y) not in held and (v.name, v.x, v.y) not in upped]
+                and (v.name, v.x, v.y) not in held and (v.name, v.x, v.y) not in upped
+                and _ownat(v.name, v.x, v.y) not in under_rows]
         if hold:
             rep.held_carriers = hold_carriers(before, s, cat, gone, own)
             keep = {(n, x, y) for n, x, y in rep.held_carriers}
@@ -752,13 +757,26 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
     ps = placemod.paste_surface(surface, pid, rows, cat)
     head = placemod.paste_head(surface, pid)
     own = dict(own or {})
-    mine = {k: row for k, row in own.items() if row.key.startswith(head)}
+    # its own rows, and what a player gave the toolkit (fk own, fk register) on its tiles
+    mine = {k: row for k, row in own.items() if row.key.startswith(head)
+            or (sense.taken_row(row) and any(tile in ps.tiles for tile in _row_tiles(row, cat)))}
     rep = apply(r, ps, cat, area=area, free=free, force=force, label=label,
                 policy=FREE_POLICY, own=mine, placements=placements,
                 over_foreign=over_foreign, tag=tag)
     out = {k: row for k, row in own.items() if k not in mine}
     out.update(rep.own if rep.own is not None else mine)
     return rep, out
+
+
+def _ownat(name, x, y):
+    return ownmod.at(name, x, y)
+
+
+def _row_tiles(row, cat):
+    try:
+        return cat.tiles(row.name, float(row.x), float(row.y), row.dir or 0)
+    except (KeyError, ValueError):
+        return [(math.floor(float(row.x)), math.floor(float(row.y)))]
 
 
 def held_path(game, surface):
