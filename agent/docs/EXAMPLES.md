@@ -1600,12 +1600,11 @@ mate: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 17 entities, 12 edges, 0
 `out\placements\<surface>.json`, one record per paste (id, module, artifact, origin, rotation,
 area, tick, source), written by every `fk build` apply, every build alone and every `fk paste`; a
 rebuild of the same id replaces its record. `fk placements` lists it (`placement ID: MODULE at
-X,Y, area X0,Y0,X1,Y1, N entities, store:KEY (build, tick T)`). The **mismatch rule**: a build
-pastes only onto tiles it can explain. A world entity on a design entity's tiles that the toolkit
-did not paste there is a conflict, named with its owner, and the apply refuses those tiles and
-pastes the rest; there is no `--yes` for it. Mating is no mismatch: an entity standing with the
-same name, position and direction as the design's is `ok`. So new source over standing objects is
-this workflow:
+X,Y, area X0,Y0,X1,Y1, N entities, store:KEY (build, tick T)`). A build pastes only onto tiles
+it can explain. A world entity on a design entity's tiles that the toolkit did not paste there is
+**foreign**: named with its owner, it holds that row, and the apply pastes the rest. Mating is not
+foreign: an entity standing with the same name, position and direction as the design's is `ok`.
+So new source over standing objects is this workflow:
 
 1. Something stands in the world: a hand build, a `fk paste FILE --at X,Y`, a block registered
    with `fk register X0,Y0,X1,Y1 --as NAME`.
@@ -1615,9 +1614,38 @@ this workflow:
 4. Place it where its frame is the world's: in the world design, or a plot at 0,0; on a plot at
    X,Y write `@(10 - X, 10 - Y)`.
 5. `fk build`. In the game the diff says `ok` for every standing entity of the block and `ghost`
-   for the new chest and its carriers, and no `mismatch` line; the build's placement covers the
+   for the new chest and its carriers, and no `foreign` line; the build's placement covers the
    block. `fk diff mate` afterwards is headed `placement mate: mate at 0,0, area ..., N entities
    (build, tick T)`.
+
+**Foreign things: adopt or own.** Say the design has `gears = Assembler<recipe=iron-gear-wheel,
+machine=assembling-machine-2> @(1, 1)` and an assembling-machine-1 stands there, built by hand.
+The build holds that row and says, in its diff and its apply:
+
+```
+  paste: 39 same, 1 held (foreign)
+  foreign: 1 design rows have something standing on them the toolkit did not paste; held (not pasted), the rest went. All at once: fk adopt 1,1,4,4 | fk own 1,1,4,4, or fk build --over-foreign
+    foreign g/gears/m0 (assembling-machine-2 at 2.5,2.5): assembling-machine-1 stands there, hand edit by Rory_618; held, not pasted. fk adopt 1,1,4,4 --write writes it into the source as it stands; fk own 1,1,4,4 makes it the toolkit's, so the next build pastes over it (upgrade, replace or take up)
+```
+
+Two ways out, each for the whole area at once:
+
+- `fk adopt 1,1,4,4 --write`: what stands becomes source. The instance's line gets the building
+  that stands (`wrote g.fk: gears = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-1>
+  @(1, 1) (was: ...); the next build mates what stands`), the next build mates it (`paste: 40 same`) and lays nothing there. Without `--write`
+  it prints the change as a diff. An instance with more than one machine is not rewritten (the
+  change would reach copies that don't stand there): its line says to use `fk own`.
+- `fk own 1,1,4,4`: what stands becomes the toolkit's (`own 1,1,4,4 on nauvis: 1 standing entities
+  are the toolkit's now (1 assembling-machine-1)`), nothing is written into the source, and the
+  next build decides it as it does its own: here an upgrade order (`paste: 39 same, 1 upgrade`),
+  robots swap it with its contents and recipe kept. Something the design doesn't have at all is
+  taken up.
+
+`fk build --over-foreign` does the `fk own` for that build alone; `stop_on foreign` in the build
+script holds the whole paste instead of just those rows (`stop_on mismatch` in an older script
+means the same). The same holds for `fk paste FILE --at X,Y`: it runs on the build's engine, its
+rows are the toolkit's under `paste/<id>`, and pasting again at the same origin places nothing
+and writes nothing when nothing changed.
 
 The other 3.1 reads: `fk adopt ID|AREA` proposes `set` lines for settings changed in the world (a
 limit, a request, a filter, a circuit condition) as a diff of the module source, and `--write`
@@ -1628,14 +1656,13 @@ puts every built entity there that the design does not own into the terrain file
 tiles, so the next build routes round them. A value that starts with a minus sign goes with `=`:
 `--from=-300,-300,-100,-100`.
 
-**What goes wrong here.** `MISMATCH mate/box/c0 (logistic-chest-passive-provider at 22.5,11.5):
-wooden-chest stands there, hand edit by rory_618; refused, not pasted. fk adopt 22.5,11.5 --into
-FACTORY/NET takes a carrier into its net; fk register 22,11,23,12 MODULE says what stands is that
-artifact; or take it out by hand` is the shape of a conflict line in `out\diff.txt` and `fk
-diff`, headed by `mismatch: N design tiles have something standing on them the toolkit did not
-paste; the apply refuses them and pastes the rest:`. The owner is `placement ID`, `hand edit by
-PLAYER` or `unknown`, and each names the commands that resolve it (`fk capture --from`, `fk
-register`, `fk adopt`, `fk decon`). `short-feed mate net fe: iron-plate:
+**What goes wrong here.** `foreign mate/box/c0 (logistic-chest-passive-provider at 22.5,11.5):
+wooden-chest stands there, hand edit by rory_618; held, not pasted. fk adopt 22,11,23,12 --write
+writes it into the source as it stands; fk own 22,11,23,12 makes it the toolkit's, so the next
+build pastes over it (upgrade, replace or take up)` is the shape of a foreign line in
+`out\diff.txt` and `fk diff`. The owner is `placement ID`, `hand edit by PLAYER` or `unknown`.
+A wooden chest under a provider chest is another group, so `fk adopt` has no building to write:
+`fk own` and the next build orders the wooden chest out under the new ghost. `short-feed mate net fe: iron-plate:
 its drivers make 60.0/min at most, its consumers would take 120.0/min`: the requester brings half
 of what the gear assembler eats. `no placement 'nope' (placements: std)`: the id is not in the
 registry; `fk placements` lists them.

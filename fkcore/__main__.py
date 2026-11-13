@@ -326,7 +326,7 @@ def _paste(a, cat):
     """fk paste FILE --at X,Y [--rot R] [--as NAME] (3.1, fkcore.placements): a captured Literal
     file or a blueprint string pasted as ghosts with its origin (the file's 0,0) at X,Y, turned R
     quarter turns about it, and recorded as a placement."""
-    from . import apply as applymod, codec, link, literal, placements
+    from . import apply as applymod, literal, own as ownmod, placements
     file = a.file if os.path.isabs(a.file) else os.path.join(a.game, a.file)
     if not os.path.exists(file):
         print(f"error: paste: no file {a.file}", file=sys.stderr)
@@ -347,35 +347,61 @@ def _paste(a, cat):
         return 2
     rel = os.path.relpath(file, a.game).replace(os.sep, "/") if not os.path.isabs(a.file) else a.file
     free = _is_free(a.game, surface)
+    box = applymod.scope_area(rows, cat, margin=0)
+    # the record's area spans the origin too: a paste at the same origin is the rebuild
+    area = (min(x, box[0]), min(y, box[1]), max(x + 1, box[2]), max(y + 1, box[3]))
+    recs = placements.load(a.game, surface)
+    pid = a.as_name or placements.unique_id(recs, stem, stem, (x, y))
+    others = {k: rec for k, rec in recs.items() if k != pid}
 
     def body(r):
-        bp = codec.blueprint(rows, description=f"fk paste {rel} at {x},{y} rot {rot}",
-                             label=f"fk paste {stem}", wires=codec.pole_wires(rows, cat))
-        n = applymod._int(link.paste(r, surface, force, bp, applymod._anchor(rows, cat)))
-        box = applymod.scope_area(rows, cat, margin=0)
-        # the record's area spans the origin too: a paste at the same origin is the rebuild
-        area = (min(x, box[0]), min(y, box[1]), max(x + 1, box[2]), max(y + 1, box[3]))
-        revived = None
-        if free:
-            got = r.lua(link.lua_revive(surface, area)).split()
-            revived = int(got[0]) if got and got[0].isdigit() else 0
-        tick = r.lua("rcon.print(game.tick)").strip()
-        tick = int(tick) if tick.isdigit() else None
-        recs = placements.load(a.game, surface)
-        pid = a.as_name or placements.unique_id(recs, stem, stem, (x, y))
+        # 68-paste P3: the paste runs on the engine a build runs on (fkcore.paste classifies,
+        # apply carries it out), with this placement's rows as its own
+        own = ownmod.load(a.game, surface) or {}
+        rep, own = applymod.paste_at(r, surface, pid, rows, cat, area, free=free, force=force,
+                                     own=own, placements=list(others.values()),
+                                     over_foreign=getattr(a, "over_foreign", False),
+                                     label=f"fk paste {stem}")
+        ownmod.save(a.game, surface, own)
         rec = placements.Record(pid, surface, stem, None, placements.rows_key(rows, (x, y)),
-                                [x, y], rot, list(area), tick, f"fk paste {rel}", "paste", rel,
+                                [x, y], rot, list(area), rep.tick, f"fk paste {rel}", "paste", rel,
                                 len(rows))
         placements.put_all(a.game, surface, [rec])
-        out = [f"paste {rel}: {len(rows)} entities as ghosts on {surface} (force {force}), origin "
-               f"{x},{y}" + (f" rot {rot}" if rot else "") + f", {n} placed by the game"
-               + (f", {revived} revived (free surface)" if revived is not None else
-                  "; robots build them"),
-               f"  {placements.head(rec)}",
-               f"  fk look {pid} / fk diff {pid} judge its area; fk capture --from {pid} --into "
-               f"FILE writes it as source again, anchored where it stands"]
+        out = [f"paste {rel}: {len(rows)} entities on {surface} (force {force}), origin {x},{y}"
+               + (f" rot {rot}" if rot else "") + f", {rep.pasted} placed by the game"
+               + (f", {rep.revived} revived (free surface)" if free else
+                  ("; robots build them" if rep.pasted else "")),
+               f"  {placements.head(rec)}"]
+        out += rep.lines()[1:]
+        out.append(f"  fk look {pid} / fk diff {pid} judge its area; fk capture --from {pid} "
+                   "--into FILE writes it as source again, anchored where it stands")
         return out
     return _world(a, cat, "paste", body)
+
+
+def _own(a, cat):
+    """fk own AREA [--surface S] (68-paste P4): what stands built in AREA becomes the toolkit's
+    (``fkcore.own.take``): nothing is written into the source; the next build decides it as its
+    own: an identical design row mates, the same group is upgraded, another size is replaced,
+    and what the design doesn't have is taken up. The plain form of ``fk register``."""
+    from . import link, own as ownmod, scene
+    area = _area(a.area)
+    force, surface = _surface_force(a.game, a.surface)
+
+    def body(r):
+        live = scene.from_capture(link.snapshot(r, surface, area, "own"))
+        record = ownmod.load(a.game, surface) or {}
+        record, added, had = ownmod.take(record, surface, live["things"], area)
+        ownmod.save(a.game, surface, record)
+        names = {}
+        for row in added:
+            names[row.name] = names.get(row.name, 0) + 1
+        what = ", ".join(f"{n} {k}" for k, n in sorted(names.items(), key=lambda kv: -kv[1]))
+        return [f"own {a.area} on {surface}: {len(added)} standing entities are the toolkit's "
+                f"now" + (f" ({what})" if what else "") + (f", {had} already were" if had else ""),
+                "  the next build mates the ones the design has as they stand, upgrades or "
+                "replaces the ones of a row's group, and takes up the rest (fk diff shows which)"]
+    return _world(a, cat, "own", body)
 
 
 def _register(a, cat):
@@ -634,7 +660,7 @@ def _wait(a, cat):
     The area is the design's, as a look without one, unless given; one line at the end. Then
     (2.1) the wire pass (``fkcore.wires``): a pole robots built joined itself to its neighbours,
     so the wires are set as the design has them, with a count line when any changed."""
-    from . import link, look, wait as waitmod, wires as wiresmod
+    from . import apply as applymod, link, look, wait as waitmod, wires as wiresmod
     try:
         max_s = waitmod.parse_duration(a.max)
         poll_s = waitmod.parse_duration(a.poll)
@@ -665,6 +691,8 @@ def _wait(a, cat):
     try:
         with r:
             code, lines = waitmod.run(r, sf.name, area, names, max_s, poll_s)
+            if code == 0 and not names:
+                lines += applymod.release_held(r, a.game, sf.name)
             got = wiresmod.run(r, s, cat, area, tag="wait-wires")
             if got.line():
                 lines.append(got.line())
@@ -1731,7 +1759,7 @@ def _adopt_edits(a, cat):
     proposed set line (a diff of the module source; --write appends it), a carrier next to a net
     is V1's carrier adoption (--into), the rest needs a Literal patch."""
     import math
-    from . import adopt, apply as applymod, look, own as ownmod, placements
+    from . import adopt, apply as applymod, look, own as ownmod, paste as pastemod, placements
     sf, _surface_lay, _lay_path, s = _composed(a.game, cat)
     text = a.what
     if placements.is_area(text) or not re.fullmatch(r"[-\d.,; ]+", text):
@@ -1759,10 +1787,15 @@ def _adopt_edits(a, cat):
     def body(r):
         items, _notes = look.net_items(a.game, sf, cat)
         recs = placements.explaining(placements.load(a.game, sf.name), s)
-        rep = applymod.diff(r, s, cat, area, sf, items, own=ownmod.load(a.game, sf.name),
+        own = ownmod.load(a.game, sf.name)
+        rep = applymod.diff(r, s, cat, area, sf, items, own=own,
                             force=sf.force_name, placements=recs, tag="adopt")
         modules = {p.factory: p.module for p in sf.places.values()}
         props = adopt.propose(rep.settings or [], cat, modules)
+        # 68-paste P4: a design row a foreign machine of its group and size holds (a hand-built
+        # T1 under a T2) becomes the instance's building, so the design holds what stands
+        held = pastemod.classify(rep, s, cat, own=own).of("refuse")
+        tiers = adopt.machine_proposals(held, s, cat, modules)
         lines = ([head] if head else []) + [
             f"adopt {text}: {len(props)} setting changes on standing design entities"]
         texts = {}
@@ -1776,6 +1809,22 @@ def _adopt_edits(a, cat):
             lines += [f"  {ln}" for ln in p.diff_lines(texts.get(p.module))]
         if rep.settings_error:
             lines.append(f"  settings not read ({rep.settings_error})")
+        if tiers:
+            lines.append(f"  {len(tiers)} design machines held by a foreign one of their group "
+                         "and size:")
+        for p in tiers:
+            ln = None
+            path = os.path.join(a.game, f"{p.module}.fk") if p.module else None
+            if p.line and path and os.path.exists(path):
+                with open(path, encoding="utf-8") as fh:
+                    src = fh.read()
+                at = adopt._inst_line(src, p.inst)
+                ln = src.splitlines()[at] if at is not None else None
+            if ln is not None:
+                lines += [f"  @@ {p.module}.fk ({p.note})", f"  -{ln}",
+                          f"  +{adopt.retier(ln, p.line.split('=', 1)[1])}"]
+            else:
+                lines.append(f"    {p.note}")
         foreign = [v for v in rep.verdicts if v.verdict in ("conflict", "marked", "placed")
                    or (v.verdict == "unowned" and v.action != "own")]
         if foreign:
@@ -1798,11 +1847,17 @@ def _adopt_edits(a, cat):
         if a.write:
             done = adopt.write_proposals(a.game, props)
             lines += [f"wrote {m}.fk: {ln}" for m, ln in done]
-            if not done:
-                lines.append("  nothing written: no set line to write")
-        elif any(p.line for p in props):
-            lines.append("  --write appends these set lines to the module files (after the "
-                         "instance's line)")
+            done_t = adopt.write_retiers(a.game, tiers)
+            lines += [f"wrote {m}.fk: {new} (was: {old}); the next build mates what stands"
+                      for m, old, new in done_t]
+            if not done and not done_t:
+                lines.append("  nothing written: no set line or building to write")
+        elif any(p.line for p in props) or any(p.line for p in tiers):
+            lines.append("  --write " + ("appends these set lines to the module files (after "
+                                         "the instance's line)" if any(p.line for p in props)
+                                         else "writes these into the module files")
+                         + ("; a building goes into its instance's line"
+                            if any(p.line for p in tiers) else ""))
         return lines
     return _world(a, cat, "adopt", body)
 
@@ -2117,6 +2172,12 @@ def main(argv=None):
                         "--with 'route --again NET'")
     b.add_argument("--confirm", action="store_true",
                    help="take up what stands built on DNP pieces (diff and apply --confirm)")
+    b.add_argument("--over-foreign", action="store_true",
+                   help="68-paste: what stands foreign on design rows is taken as the toolkit's "
+                        "for this build (fk own for one build), and the paste goes over it")
+    b.add_argument("--hold", action="store_true",
+                   help="68-paste: make-before-break: the old carriers no new row needs stay up "
+                        "until the new rows stand; fk wait built takes them up")
     b.add_argument("--fresh", action="store_true",
                    help="read nothing of the builds before (committed .fkp, last routes, failure "
                         "memo, compiled store): a module's test from a clean slate")
@@ -2337,8 +2398,10 @@ def main(argv=None):
     ad.add_argument("--into", help="FACTORY/NET: adopt the carriers on the tiles into it")
     ad.add_argument("--write", action="store_true", help="append the proposed set lines")
     pa = sub.add_parser("paste", description="3.1: a captured Literal file or blueprint string "
-                        "pasted as ghosts with its origin at X,Y, recorded as a placement "
-                        "(fkcore.placements)")
+                        "pasted with its origin at X,Y, recorded as a placement "
+                        "(fkcore.placements); 68-paste: on the build's engine (what stands is "
+                        "kept, upgraded, turned or written in place; foreign things hold their "
+                        "tiles)")
     pa.add_argument("game")
     pa.add_argument("file", help="a Literal file (.json with bp or entities) or a blueprint string "
                    "file (.bp, .txt), relative to GAME_DIR")
@@ -2347,6 +2410,15 @@ def main(argv=None):
     pa.add_argument("--as", dest="as_name", help="the placement's id (default the file's stem)")
     pa.add_argument("--surface", help="the surface (default the run's own)")
     pa.add_argument("--force", dest="force_name", help="the force (default the surface file's)")
+    pa.add_argument("--over-foreign", action="store_true",
+                    help="what stands foreign on the paste's tiles is taken as the toolkit's for "
+                    "this paste (fk own for one paste), and the paste goes over it")
+    ow = sub.add_parser("own", description="68-paste: what stands built in AREA becomes the "
+                        "toolkit's (the own record): the next build mates, upgrades, replaces or "
+                        "takes it up as it does its own; nothing is written into the source")
+    ow.add_argument("game")
+    ow.add_argument("area", help="X0,Y0,X1,Y1")
+    ow.add_argument("--surface", help="the surface (default the run's own)")
     rg = sub.add_parser("register", description="3.1: what stands in AREA is that artifact (built "
                         "by hand, Lua or an older toolkit): recorded as a placement, differences "
                         "reported")
@@ -2526,6 +2598,8 @@ def main(argv=None):
         return _adopt(a, cat)
     if a.cmd == "paste":
         return _paste(a, cat)
+    if a.cmd == "own":
+        return _own(a, cat)
     if a.cmd == "register":
         return _register(a, cat)
     if a.cmd == "diff":
@@ -2541,10 +2615,16 @@ def main(argv=None):
     if a.cmd == "build":
         try:
             extra = list(a.extra) + ([f"route --again {a.reroute}"] if a.reroute else [])
-            if a.confirm:
+            if a.confirm or a.over_foreign or a.hold:
                 with open(a.script, encoding="utf-8") as fh:
                     have = {ln.cmd for ln in flow.parse(fh.read(), a.script)}
-                extra += [f"{s} --confirm" for s in ("diff", "apply") if s in have]
+                if a.confirm:
+                    extra += [f"{s} --confirm" for s in ("diff", "apply") if s in have]
+                # 68-paste P4: fk own for this build's foreign things; make-before-break
+                if a.over_foreign:
+                    extra += [f"{s} --over-foreign" for s in ("diff", "apply") if s in have]
+                if a.hold and "apply" in have:
+                    extra.append("apply --hold")
             code, _ctx = flow.run(a.script, a.frm, a.to, cat, extra=extra, fresh=a.fresh)
         except (flow.FlowError, surfacemod.SurfaceError, OSError) as exc:
             print(f"error: {exc}", file=sys.stderr)

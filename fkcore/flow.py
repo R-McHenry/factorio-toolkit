@@ -110,6 +110,7 @@ class Ctx:
     link_error: str | None = None
     link_lent: bool = False                          # the caller's link: not closed here
     last_diff: object = None                         # the last diff's SenseReport this run
+    last_plan: object = None                         # 68-paste: the last diff's paste plan
     roboports: list | None = None                    # what the last diff read stands (REACH)
     hands: tuple | None = None                       # the force's (hand, bulk hand, note), read once
     hand_requested: str | None = None                # route's --hand, as written (2.0.15)
@@ -2876,7 +2877,7 @@ def _net_items(ctx):
 
 
 def s_diff(ctx, args):
-    o = _opts(args, scope="all", confirm=False, yes=False)
+    o = _opts(args, scope="all", confirm=False, yes=False, over_foreign=False)
     if ctx.composed is None:
         return ["diff: no composed surface yet (floorplan first)"], []
     r = _link(ctx)
@@ -2906,14 +2907,25 @@ def s_diff(ctx, args):
     checks = [Check("diff", ctx.surface.name, f"{k} {n}") for k, n in sorted(rep.counts().items())
               if k != "ok"]
     lines = rep.lines()
-    from . import sense
-    # 3.1 (Rory 11-08): a design tile something else stands on is a MISMATCH the apply refuses
-    bad = sense.conflicts(rep)
+    from . import paste as pastemod, sense
+    # 68-paste: what the paste will do, a verdict a row (fkcore.paste); a design row something
+    # foreign stands on is held (3.1's MISMATCH, Rory 11-12: friction with two ways out), a
+    # `foreign` check, and `stop_on foreign` holds the whole build on it
+    plan = pastemod.classify(rep, ctx.composed, ctx.cat, own=own, free=ctx.surface.free,
+                             over_foreign=bool(o["over_foreign"]))
+    ctx.last_plan = plan
+    lines.append(plan.line())
+    bad = plan.of("refuse")
     if bad:
-        lines.append(f"mismatch: {len(bad)} design tiles have something standing on them the "
-                     "toolkit did not paste; the apply refuses them and pastes the rest:")
-        lines += [f"  {c.line()}" for c in bad]
-        checks += [Check("mismatch", ctx.surface.name, c.line()) for c in bad]
+        lines.append(pastemod.foreign_summary(bad))
+        lines += [f"  {pastemod.foreign_line(m)}" for m in bad]
+        checks += [Check("foreign", ctx.surface.name, pastemod.foreign_line(m)) for m in bad]
+    elif o["over_foreign"]:
+        took = pastemod.classify(rep, ctx.composed, ctx.cat, own=own,
+                                 free=ctx.surface.free).of("refuse")
+        if took:
+            lines.append(f"over-foreign: {len(took)} design rows paste over foreign things "
+                         "(taken as the toolkit's for this build)")
     # 2.0 (Rory, 2026-10-21): a hand change the build would replace is said before the paste
     hand = sense.hand_edits(rep)
     if hand:
@@ -3037,7 +3049,7 @@ def _placements(ctx):
 
 
 def s_apply(ctx, args):
-    o = _opts(args, scope="all", confirm=False)
+    o = _opts(args, scope="all", confirm=False, over_foreign=False, hold=False)
     if ctx.composed is None:
         return ["apply: no composed surface yet (floorplan first)"], []
     if ctx.composed.problems:
@@ -3053,16 +3065,21 @@ def s_apply(ctx, args):
                          keys=keys, net_items=_net_items(ctx),
                          label=f"fk build {os.path.basename(ctx.script)}",
                          seed=ctx.ground is None, own=ownmod.load(ctx.root, ctx.surface.name),
-                         confirm=bool(o["confirm"]), placements=_placements(ctx))
+                         confirm=bool(o["confirm"]), placements=_placements(ctx),
+                         over_foreign=bool(o["over_foreign"]), hold=bool(o["hold"]))
     if rep.own is not None:
         ownmod.save(ctx.root, ctx.surface.name, rep.own)
+    _save_held(ctx, rep.held_carriers)
     if rep.rows:
         # 3.1: one placement per factory in the paste (fkcore.placements), replaced on a rebuild
         modules = {p.factory: p.module for p in ctx.surface.places.values()}
         placementsmod.put_all(ctx.root, ctx.surface.name, placementsmod.from_apply(
             ctx.composed, rep.rows, ctx.cat, modules, ctx.out, rep.tick,
             f"fk build {os.path.basename(ctx.script)}"))
-    checks = [Check("mismatch", ctx.surface.name, c.line()) for c in rep.refused]
+    from . import paste as pastemod
+    checks = [Check("foreign", ctx.surface.name, pastemod.foreign_line(m)) for m in rep.refused]
+    checks += [Check("stuck", ctx.surface.name, f"{m.name} at {fkp.fmt(m.x)},{fkp.fmt(m.y)}: "
+                                                f"{m.why}") for m in rep.stuck]
     if rep.hand:
         # 2.0: what this build replaced or removed that was placed by hand, for the player (the
         # Claude loop hands out/hand.txt's new lines to the lead the way it hands it chat)
@@ -3076,6 +3093,20 @@ def s_apply(ctx, args):
                                                           f"{rep.design} designed entities are not "
                                                           "there as ghost or entity"))
     return rep.lines(), checks
+
+
+def _save_held(ctx, held):
+    """68-paste P4 (``apply --hold``): the old carriers left up until the new rows stand, in
+    ``out/held/<surface>.json``, for ``fk wait built`` to take up; none: the file goes."""
+    path = os.path.join(ctx.root, "out", "held", f"{ctx.surface.name}.json")
+    if not held:
+        if os.path.exists(path):
+            os.remove(path)
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"surface": ctx.surface.name, "force": ctx.surface.force_name, "free": False,
+                   "held": [[n, float(x), float(y)] for n, x, y in held]}, fh)
 
 
 def _hand_file(ctx, lines):
@@ -3094,7 +3125,7 @@ _OLD_STOPS = {"invariant": "malformed", "unrouted": "no-route", "no_sink": "no-d
               "unfed": "no-feed", "underfed": "short-feed", "unconsumed": "no-taker",
               "unlimited": "no-limit", "low_stock": "short-stock", "locked": "needs-research",
               "no_robots": "no-robots", "off_ore": "no-ore", "off_water": "no-water",
-              "on_terrain": "on-water-or-cliff"}
+              "on_terrain": "on-water-or-cliff", "mismatch": "foreign"}
 
 
 def _stop_code(word):

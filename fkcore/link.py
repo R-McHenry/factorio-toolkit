@@ -388,6 +388,10 @@ for _, e in pairs(s.find_entities_filtered{{area = {_area(area)}, type = {_SKIP}
   local bb = e.bounding_box
   row.box = {{bb.left_top.x, bb.left_top.y, bb.right_bottom.x, bb.right_bottom.y}}
   if e.last_user then row.lu = e.last_user.name end
+  if not g and e.to_be_upgraded() then
+    local okt, tg = pcall(e.get_upgrade_target)
+    row.up = okt and tg and tg.name or true
+  end
   if e.health and e.max_health and e.max_health > 0 then row.hp = e.health / e.max_health end
   if t == 'assembling-machine' or t == 'furnace' then
     local ok, r = pcall(e.get_recipe)

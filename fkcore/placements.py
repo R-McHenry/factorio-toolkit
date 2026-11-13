@@ -311,3 +311,32 @@ def paste_rows(file, inst, cat, at, rot=0):
         rows.append({"src": e.key, "name": e.name, "x": _clean(at[0] + tx),
                      "y": _clean(at[1] + ty), "direction": d, "attrs": dict(e.attrs)})
     return rows
+
+
+#: 68-paste P3: the owner of an ``fk paste``'s rows in the own record and its design:
+#: ``<surface>:paste/<placement id>/<name><k>``
+PASTE_OWNER = "paste"
+
+
+def paste_head(surface, pid):
+    """The key prefix of placement ``pid``'s rows (``fk paste``) on ``surface``."""
+    return f"{surface}:{PASTE_OWNER}/{pid}/"
+
+
+def paste_surface(surface, pid, rows, cat):
+    """68-paste P3: the design an ``fk paste`` applies, a composed surface holding the pasted
+    rows (:func:`paste_rows`) alone, keyed under :func:`paste_head`, so the paste runs on the
+    engine a build runs on (``apply.apply``): what stands is diffed and classified, upgraded,
+    turned and written in place, foreign things hold their tiles, and the own record keeps it."""
+    from . import compose
+    ps = compose.Surface(name=surface)
+    head = paste_head(surface, pid)
+    for row in rows:
+        key = head + str(row["src"]).split("/", 1)[-1]
+        d = row.get("direction")
+        tiles = tuple(cat.tiles(row["name"], float(row["x"]), float(row["y"]), d or 0))
+        ps.entities[key] = compose.Placed(key, row["name"], row["x"], row["y"], d,
+                                          dict(row.get("attrs") or {}), None, tiles)
+        for tile in tiles:
+            ps.tiles[tile] = key
+    return ps

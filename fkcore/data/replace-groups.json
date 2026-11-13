@@ -1,0 +1,1201 @@
+{
+"entities": {
+"accumulator": [
+"accumulator",
+"-0.898,-0.898,0.898,0.898"
+],
+"active-provider-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"agricultural-tower": [
+"agricultural-tower",
+"-1.199,-1.199,1.199,1.199"
+],
+"arithmetic-combinator": [
+"arithmetic-combinator",
+"-0.348,-0.648,0.348,0.648"
+],
+"artillery-turret": [
+"artillery-turret",
+"-1.199,-1.199,1.199,1.199"
+],
+"artillery-wagon": [
+"artillery-wagon",
+"-0.598,-2.398,0.598,2.398"
+],
+"assembling-machine-1": [
+"assembling-machine",
+"-1.199,-1.199,1.199,1.199"
+],
+"assembling-machine-2": [
+"assembling-machine",
+"-1.199,-1.199,1.199,1.199"
+],
+"assembling-machine-3": [
+"assembling-machine",
+"-1.199,-1.199,1.199,1.199"
+],
+"asteroid-collector": [
+"asteroid-collector",
+"-1.199,-1.199,1.199,1.199"
+],
+"beacon": [
+"beacon",
+"-1.199,-1.199,1.199,1.199"
+],
+"behemoth-biter": [
+"behemoth-biter",
+"-0.398,-0.398,0.398,0.398"
+],
+"behemoth-spitter": [
+"behemoth-spitter",
+"-0.398,-0.398,0.398,0.398"
+],
+"behemoth-worm-turret": [
+"behemoth-worm-turret",
+"-1.398,-1.199,1.398,1.199"
+],
+"big-biter": [
+"big-biter",
+"-0.398,-0.398,0.398,0.398"
+],
+"big-carbonic-asteroid": [
+"big-carbonic-asteroid",
+"-2.000,-2.000,2.000,2.000"
+],
+"big-demolisher": [
+"big-demolisher",
+"-3.000,-3.000,3.000,3.000"
+],
+"big-demolisher-segment-x0_65": [
+"big-demolisher-segment-x0_65",
+"-1.949,-0.648,1.949,0.648"
+],
+"big-demolisher-segment-x0_77": [
+"big-demolisher-segment-x0_77",
+"-2.309,-0.770,2.309,0.770"
+],
+"big-demolisher-segment-x0_87": [
+"big-demolisher-segment-x0_87",
+"-2.609,-0.867,2.609,0.867"
+],
+"big-demolisher-segment-x0_97": [
+"big-demolisher-segment-x0_97",
+"-2.906,-0.969,2.906,0.969"
+],
+"big-demolisher-segment-x0_99": [
+"big-demolisher-segment-x0_99",
+"-2.969,-0.988,2.969,0.988"
+],
+"big-demolisher-segment-x1_08": [
+"big-demolisher-segment-x1_08",
+"-3.238,-1.078,3.238,1.078"
+],
+"big-demolisher-segment-x1_09": [
+"big-demolisher-segment-x1_09",
+"-3.270,-1.090,3.270,1.090"
+],
+"big-demolisher-segment-x1_1": [
+"big-demolisher-segment-x1_1",
+"-3.297,-1.098,3.297,1.098"
+],
+"big-demolisher-segment-x1_17": [
+"big-demolisher-segment-x1_17",
+"-3.508,-1.168,3.508,1.168"
+],
+"big-demolisher-segment-x1_2": [
+"big-demolisher-segment-x1_2",
+"-3.598,-1.199,3.598,1.199"
+],
+"big-demolisher-segment-x1_27": [
+"big-demolisher-segment-x1_27",
+"-3.809,-1.270,3.809,1.270"
+],
+"big-demolisher-segment-x1_28": [
+"big-demolisher-segment-x1_28",
+"-3.840,-1.277,3.840,1.277"
+],
+"big-demolisher-segment-x1_3": [
+"big-demolisher-segment-x1_3",
+"-3.898,-1.297,3.898,1.297"
+],
+"big-demolisher-segment-x1_33": [
+"big-demolisher-segment-x1_33",
+"-3.988,-1.328,3.988,1.328"
+],
+"big-demolisher-segment-x1_36": [
+"big-demolisher-segment-x1_36",
+"-4.078,-1.359,4.078,1.359"
+],
+"big-demolisher-segment-x1_37": [
+"big-demolisher-segment-x1_37",
+"-4.109,-1.367,4.109,1.367"
+],
+"big-demolisher-segment-x1_4": [
+"big-demolisher-segment-x1_4",
+"-4.199,-1.398,4.199,1.398"
+],
+"big-demolisher-segment-x1_41": [
+"big-demolisher-segment-x1_41",
+"-4.227,-1.406,4.227,1.406"
+],
+"big-demolisher-segment-x1_52": [
+"big-demolisher-segment-x1_52",
+"-4.559,-1.520,4.559,1.520"
+],
+"big-demolisher-tail-x0_64": [
+"big-demolisher-tail-x0_64",
+"-1.918,-1.918,1.918,1.918"
+],
+"big-electric-pole": [
+"big-electric-pole",
+"-0.648,-0.648,0.648,0.648"
+],
+"big-metallic-asteroid": [
+"big-metallic-asteroid",
+"-2.000,-2.000,2.000,2.000"
+],
+"big-mining-drill": [
+"big-mining-drill",
+"-2.348,-2.348,2.348,2.348"
+],
+"big-oxide-asteroid": [
+"big-oxide-asteroid",
+"-2.000,-2.000,2.000,2.000"
+],
+"big-promethium-asteroid": [
+"big-promethium-asteroid",
+"-2.000,-2.000,2.000,2.000"
+],
+"big-spitter": [
+"big-spitter",
+"-0.398,-0.398,0.398,0.398"
+],
+"big-stomper-pentapod": [
+"big-stomper-pentapod",
+"-2.398,-2.398,2.398,2.398"
+],
+"big-stomper-pentapod-leg": [
+"big-stomper-pentapod-leg",
+"-0.047,-0.047,0.047,0.047"
+],
+"big-strafer-pentapod": [
+"big-strafer-pentapod",
+"-1.598,-1.598,1.598,1.598"
+],
+"big-strafer-pentapod-leg": [
+"big-strafer-pentapod-leg",
+"-0.047,-0.047,0.047,0.047"
+],
+"big-worm-turret": [
+"big-worm-turret",
+"-1.398,-1.199,1.398,1.199"
+],
+"big-wriggler-pentapod": [
+"big-wriggler-pentapod",
+"-0.199,-0.199,0.199,0.199"
+],
+"big-wriggler-pentapod-premature": [
+"big-wriggler-pentapod-premature",
+"-0.199,-0.199,0.199,0.199"
+],
+"biochamber": [
+"biochamber",
+"-1.199,-1.199,1.199,1.199"
+],
+"biolab": [
+"biolab",
+"-2.199,-2.199,2.199,2.199"
+],
+"biter-spawner": [
+"biter-spawner",
+"-2.199,-2.199,2.199,2.199"
+],
+"blue-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"boiler": [
+"boiler",
+"-1.289,-0.789,1.289,0.789"
+],
+"bottomless-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"buffer-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"bulk-inserter": [
+"inserter",
+"-0.148,-0.148,0.148,0.148"
+],
+"burner-generator": [
+"burner-generator",
+"-1.348,-2.348,1.348,2.348"
+],
+"burner-inserter": [
+"inserter",
+"-0.148,-0.148,0.148,0.148"
+],
+"burner-mining-drill": [
+"mining-drill",
+"-0.699,-0.699,0.699,0.699"
+],
+"captive-biter-spawner": [
+"captive-biter-spawner",
+"-2.199,-2.199,2.199,2.199"
+],
+"capture-robot": [
+"capture-robot",
+"0.000,0.000,0.000,0.000"
+],
+"car": [
+"car",
+"-0.699,-1.000,0.699,1.000"
+],
+"cargo-bay": [
+"cargo-bay",
+"-1.898,-1.898,1.898,1.898"
+],
+"cargo-landing-pad": [
+"cargo-landing-pad",
+"-3.898,-3.898,3.898,3.898"
+],
+"cargo-pod": [
+"cargo-pod",
+"0.000,0.000,0.000,0.000"
+],
+"cargo-pod-container": [
+"container",
+"-0.500,0.000,0.500,1.297"
+],
+"cargo-wagon": [
+"cargo-wagon",
+"-0.598,-2.398,0.598,2.398"
+],
+"centrifuge": [
+"centrifuge",
+"-1.199,-1.199,1.199,1.199"
+],
+"character": [
+"character",
+"-0.199,-0.199,0.199,0.199"
+],
+"chemical-plant": [
+"chemical-plant",
+"-1.199,-1.199,1.199,1.199"
+],
+"constant-combinator": [
+"constant-combinator",
+"-0.348,-0.348,0.348,0.348"
+],
+"construction-robot": [
+"construction-robot",
+"0.000,0.000,0.000,0.000"
+],
+"crash-site-chest-1": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"crash-site-chest-2": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"crash-site-spaceship": [
+"crash-site-spaceship",
+"-8.699,-3.297,6.898,4.500"
+],
+"crash-site-spaceship-wreck-big-1": [
+"crash-site-spaceship-wreck-big-1",
+"-0.898,-0.098,1.398,1.199"
+],
+"crash-site-spaceship-wreck-big-2": [
+"crash-site-spaceship-wreck-big-2",
+"-1.598,-1.598,1.297,1.297"
+],
+"crash-site-spaceship-wreck-medium-1": [
+"crash-site-spaceship-wreck-medium-1",
+"-1.199,-1.000,1.199,0.699"
+],
+"crash-site-spaceship-wreck-medium-2": [
+"crash-site-spaceship-wreck-medium-2",
+"-1.098,-0.598,1.000,1.000"
+],
+"crash-site-spaceship-wreck-medium-3": [
+"crash-site-spaceship-wreck-medium-3",
+"-0.797,-1.398,0.699,1.398"
+],
+"crash-site-spaceship-wreck-small-1": [
+"crash-site-spaceship-wreck-small-1",
+"-1.000,-1.000,0.797,0.797"
+],
+"crash-site-spaceship-wreck-small-2": [
+"crash-site-spaceship-wreck-small-2",
+"-0.699,0.000,0.699,0.797"
+],
+"crash-site-spaceship-wreck-small-3": [
+"crash-site-spaceship-wreck-small-3",
+"-0.699,-0.797,1.199,0.598"
+],
+"crash-site-spaceship-wreck-small-4": [
+"crash-site-spaceship-wreck-small-4",
+"-0.898,-0.797,1.098,0.598"
+],
+"crash-site-spaceship-wreck-small-5": [
+"crash-site-spaceship-wreck-small-5",
+"-0.797,-0.598,0.898,0.199"
+],
+"crash-site-spaceship-wreck-small-6": [
+"crash-site-spaceship-wreck-small-6",
+"-0.398,-0.199,1.500,0.797"
+],
+"crusher": [
+"crusher",
+"-0.699,-1.199,0.699,1.199"
+],
+"cryogenic-plant": [
+"cryogenic-plant",
+"-2.398,-2.398,2.398,2.398"
+],
+"curved-rail-a": [
+"curved-rail-a",
+"-0.699,-2.516,0.699,2.516"
+],
+"curved-rail-b": [
+"curved-rail-b",
+"-0.699,-2.438,0.699,2.438"
+],
+"decider-combinator": [
+"decider-combinator",
+"-0.348,-0.648,0.348,0.648"
+],
+"defender": [
+"defender",
+"0.000,0.000,0.000,0.000"
+],
+"destroyer": [
+"destroyer",
+"0.000,0.000,0.000,0.000"
+],
+"display-panel": [
+"display-panel",
+"-0.289,-0.289,0.289,0.289"
+],
+"distractor": [
+"distractor",
+"0.000,0.000,0.000,0.000"
+],
+"dummy-elevated-curved-rail-a": [
+"dummy-elevated-curved-rail-a",
+"-0.699,-2.516,0.699,2.516"
+],
+"dummy-elevated-curved-rail-b": [
+"dummy-elevated-curved-rail-b",
+"-0.699,-2.438,0.699,2.438"
+],
+"dummy-elevated-half-diagonal-rail": [
+"dummy-elevated-half-diagonal-rail",
+"-0.750,-1.898,0.750,1.898"
+],
+"dummy-elevated-straight-rail": [
+"dummy-elevated-straight-rail",
+"-0.699,-0.988,0.699,0.988"
+],
+"dummy-rail-ramp": [
+"dummy-rail-ramp",
+"-1.598,-7.598,1.598,7.598"
+],
+"dummy-rail-support": [
+"dummy-rail-support",
+"-1.797,-0.797,1.797,0.797"
+],
+"dummy-spider-unit": [
+"dummy-spider-unit",
+"-1.000,-1.000,1.000,1.000"
+],
+"electric-energy-interface": [
+"electric-energy-interface",
+"-0.898,-0.898,0.898,0.898"
+],
+"electric-furnace": [
+"furnace",
+"-1.199,-1.199,1.199,1.199"
+],
+"electric-mining-drill": [
+"mining-drill",
+"-1.348,-1.348,1.348,1.348"
+],
+"electromagnetic-plant": [
+"electromagnetic-plant",
+"-1.699,-1.699,1.699,1.699"
+],
+"elevated-curved-rail-a": [
+"elevated-curved-rail-a",
+"-0.699,-2.516,0.699,2.516"
+],
+"elevated-curved-rail-b": [
+"elevated-curved-rail-b",
+"-0.699,-2.438,0.699,2.438"
+],
+"elevated-half-diagonal-rail": [
+"elevated-half-diagonal-rail",
+"-0.750,-1.898,0.750,1.898"
+],
+"elevated-straight-rail": [
+"elevated-straight-rail",
+"-0.699,-0.988,0.699,0.988"
+],
+"express-loader": [
+"loader",
+"-0.398,-0.898,0.398,0.898"
+],
+"express-splitter": [
+"transport-belt",
+"-0.898,-0.398,0.898,0.398"
+],
+"express-transport-belt": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"express-underground-belt": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"factorio-logo-11tiles": [
+"factorio-logo-11tiles",
+"-5.348,-0.848,5.348,0.848"
+],
+"factorio-logo-16tiles": [
+"factorio-logo-16tiles",
+"-7.848,-0.848,7.848,0.848"
+],
+"factorio-logo-22tiles": [
+"factorio-logo-22tiles",
+"-10.848,-1.348,10.848,1.348"
+],
+"fast-inserter": [
+"inserter",
+"-0.148,-0.148,0.148,0.148"
+],
+"fast-loader": [
+"loader",
+"-0.398,-0.898,0.398,0.898"
+],
+"fast-splitter": [
+"transport-belt",
+"-0.898,-0.398,0.898,0.398"
+],
+"fast-transport-belt": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"fast-underground-belt": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"flamethrower-turret": [
+"flamethrower-turret",
+"-0.719,-1.199,0.719,1.199"
+],
+"fluid-wagon": [
+"fluid-wagon",
+"-0.598,-2.398,0.598,2.398"
+],
+"foundry": [
+"foundry",
+"-2.199,-2.199,2.199,2.199"
+],
+"fulgoran-ruin-attractor": [
+"fulgoran-ruin-attractor",
+"-1.207,-1.207,1.207,1.207"
+],
+"fusion-generator": [
+"fusion-generator",
+"-1.398,-2.398,1.398,2.398"
+],
+"fusion-reactor": [
+"fusion-reactor",
+"-2.898,-2.898,2.898,2.898"
+],
+"gate": [
+"wall",
+"-0.289,-0.289,0.289,0.289"
+],
+"gleba-spawner": [
+"gleba-spawner",
+"-2.348,-2.348,2.348,2.348"
+],
+"gleba-spawner-small": [
+"gleba-spawner-small",
+"-1.348,-1.348,1.348,1.348"
+],
+"gun-turret": [
+"ammo-turret",
+"-0.699,-0.699,0.699,0.699"
+],
+"half-diagonal-rail": [
+"half-diagonal-rail",
+"-0.750,-1.898,0.750,1.898"
+],
+"heat-exchanger": [
+"heat-exchanger",
+"-1.289,-0.789,1.289,0.789"
+],
+"heat-interface": [
+"heat-interface",
+"-0.398,-0.398,0.398,0.398"
+],
+"heat-pipe": [
+"heat-pipe",
+"-0.297,-0.297,0.297,0.297"
+],
+"heating-tower": [
+"heating-tower",
+"-1.250,-1.250,1.250,1.250"
+],
+"hidden-electric-energy-interface": [
+"hidden-electric-energy-interface",
+"0.000,0.000,0.000,0.000"
+],
+"huge-carbonic-asteroid": [
+"huge-carbonic-asteroid",
+"-4.500,-4.500,4.500,4.500"
+],
+"huge-metallic-asteroid": [
+"huge-metallic-asteroid",
+"-4.500,-4.500,4.500,4.500"
+],
+"huge-oxide-asteroid": [
+"huge-oxide-asteroid",
+"-4.500,-4.500,4.500,4.500"
+],
+"huge-promethium-asteroid": [
+"huge-promethium-asteroid",
+"-4.500,-4.500,4.500,4.500"
+],
+"infinity-cargo-wagon": [
+"infinity-cargo-wagon",
+"-0.598,-2.398,0.598,2.398"
+],
+"infinity-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"infinity-pipe": [
+"pipe",
+"-0.289,-0.289,0.289,0.289"
+],
+"inserter": [
+"inserter",
+"-0.148,-0.148,0.148,0.148"
+],
+"iron-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"lab": [
+"lab",
+"-1.199,-1.199,1.199,1.199"
+],
+"land-mine": [
+"land-mine",
+"-0.398,-0.398,0.398,0.398"
+],
+"landing-pad-unloading-bay": [
+"landing-pad-unloading-bay",
+"-1.898,-2.898,1.898,1.898"
+],
+"lane-splitter": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"laser-turret": [
+"laser-turret",
+"-0.699,-0.699,0.699,0.699"
+],
+"lightning-collector": [
+"lightning-collector",
+"-0.699,-0.699,0.699,0.699"
+],
+"lightning-rod": [
+"lightning-rod",
+"-0.148,-0.148,0.148,0.148"
+],
+"linked-belt": [
+"linked-belts",
+"-0.398,-0.398,0.398,0.398"
+],
+"linked-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"loader": [
+"loader",
+"-0.398,-0.898,0.398,0.898"
+],
+"loader-1x1": [
+"loader-1x1",
+"-0.398,-0.398,0.398,0.398"
+],
+"locomotive": [
+"locomotive",
+"-0.598,-2.598,0.598,2.598"
+],
+"logistic-robot": [
+"logistic-robot",
+"0.000,0.000,0.000,0.000"
+],
+"long-handed-inserter": [
+"long-handed-inserter",
+"-0.148,-0.148,0.148,0.148"
+],
+"market": [
+"market",
+"-1.398,-1.398,1.398,1.398"
+],
+"medium-biter": [
+"medium-biter",
+"-0.297,-0.297,0.297,0.297"
+],
+"medium-carbonic-asteroid": [
+"medium-carbonic-asteroid",
+"-1.000,-1.000,1.000,1.000"
+],
+"medium-demolisher": [
+"medium-demolisher",
+"-2.250,-2.250,2.250,2.250"
+],
+"medium-demolisher-segment-x0_4875": [
+"medium-demolisher-segment-x0_4875",
+"-1.461,-0.484,1.461,0.484"
+],
+"medium-demolisher-segment-x0_5775": [
+"medium-demolisher-segment-x0_5775",
+"-1.730,-0.574,1.730,0.574"
+],
+"medium-demolisher-segment-x0_6525": [
+"medium-demolisher-segment-x0_6525",
+"-1.957,-0.652,1.957,0.652"
+],
+"medium-demolisher-segment-x0_7275": [
+"medium-demolisher-segment-x0_7275",
+"-2.180,-0.727,2.180,0.727"
+],
+"medium-demolisher-segment-x0_7425": [
+"medium-demolisher-segment-x0_7425",
+"-2.227,-0.742,2.227,0.742"
+],
+"medium-demolisher-segment-x0_81": [
+"medium-demolisher-segment-x0_81",
+"-2.430,-0.809,2.430,0.809"
+],
+"medium-demolisher-segment-x0_8175": [
+"medium-demolisher-segment-x0_8175",
+"-2.449,-0.816,2.449,0.816"
+],
+"medium-demolisher-segment-x0_825": [
+"medium-demolisher-segment-x0_825",
+"-2.473,-0.824,2.473,0.824"
+],
+"medium-demolisher-segment-x0_8775": [
+"medium-demolisher-segment-x0_8775",
+"-2.629,-0.875,2.629,0.875"
+],
+"medium-demolisher-segment-x0_9": [
+"medium-demolisher-segment-x0_9",
+"-2.699,-0.898,2.699,0.898"
+],
+"medium-demolisher-segment-x0_9525": [
+"medium-demolisher-segment-x0_9525",
+"-2.855,-0.949,2.855,0.949"
+],
+"medium-demolisher-segment-x0_96": [
+"medium-demolisher-segment-x0_96",
+"-2.879,-0.957,2.879,0.957"
+],
+"medium-demolisher-segment-x0_975": [
+"medium-demolisher-segment-x0_975",
+"-2.922,-0.973,2.922,0.973"
+],
+"medium-demolisher-segment-x0_9975": [
+"medium-demolisher-segment-x0_9975",
+"-2.992,-0.996,2.992,0.996"
+],
+"medium-demolisher-segment-x1_02": [
+"medium-demolisher-segment-x1_02",
+"-3.059,-1.020,3.059,1.020"
+],
+"medium-demolisher-segment-x1_0275": [
+"medium-demolisher-segment-x1_0275",
+"-3.082,-1.027,3.082,1.027"
+],
+"medium-demolisher-segment-x1_05": [
+"medium-demolisher-segment-x1_05",
+"-3.148,-1.047,3.148,1.047"
+],
+"medium-demolisher-segment-x1_0575": [
+"medium-demolisher-segment-x1_0575",
+"-3.172,-1.055,3.172,1.055"
+],
+"medium-demolisher-segment-x1_14": [
+"medium-demolisher-segment-x1_14",
+"-3.418,-1.137,3.418,1.137"
+],
+"medium-demolisher-tail-x0_48": [
+"medium-demolisher-tail-x0_48",
+"-1.438,-1.438,1.438,1.438"
+],
+"medium-electric-pole": [
+"electric-pole",
+"-0.148,-0.148,0.148,0.148"
+],
+"medium-metallic-asteroid": [
+"medium-metallic-asteroid",
+"-1.000,-1.000,1.000,1.000"
+],
+"medium-oxide-asteroid": [
+"medium-oxide-asteroid",
+"-1.000,-1.000,1.000,1.000"
+],
+"medium-promethium-asteroid": [
+"medium-promethium-asteroid",
+"-1.000,-1.000,1.000,1.000"
+],
+"medium-spitter": [
+"medium-spitter",
+"-0.398,-0.398,0.398,0.398"
+],
+"medium-stomper-pentapod": [
+"medium-stomper-pentapod",
+"-1.797,-1.797,1.797,1.797"
+],
+"medium-stomper-pentapod-leg": [
+"medium-stomper-pentapod-leg",
+"-0.047,-0.047,0.047,0.047"
+],
+"medium-strafer-pentapod": [
+"medium-strafer-pentapod",
+"-1.199,-1.199,1.199,1.199"
+],
+"medium-strafer-pentapod-leg": [
+"medium-strafer-pentapod-leg",
+"-0.047,-0.047,0.047,0.047"
+],
+"medium-worm-turret": [
+"medium-worm-turret",
+"-1.098,-1.000,1.098,1.000"
+],
+"medium-wriggler-pentapod": [
+"medium-wriggler-pentapod",
+"-0.156,-0.156,0.156,0.156"
+],
+"medium-wriggler-pentapod-premature": [
+"medium-wriggler-pentapod-premature",
+"-0.156,-0.156,0.156,0.156"
+],
+"nuclear-reactor": [
+"reactor",
+"-2.199,-2.199,2.199,2.199"
+],
+"offshore-pump": [
+"offshore-pump",
+"-0.598,-1.047,0.598,0.297"
+],
+"oil-refinery": [
+"oil-refinery",
+"-2.199,-2.199,2.199,2.199"
+],
+"one-way-valve": [
+"pipe",
+"-0.398,-0.398,0.398,0.398"
+],
+"overflow-valve": [
+"pipe",
+"-0.398,-0.398,0.398,0.398"
+],
+"passive-provider-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"pipe": [
+"pipe",
+"-0.289,-0.289,0.289,0.289"
+],
+"pipe-to-ground": [
+"pipe",
+"-0.289,-0.289,0.289,0.199"
+],
+"power-switch": [
+"power-switch",
+"-0.699,-0.699,0.699,0.699"
+],
+"programmable-speaker": [
+"programmable-speaker",
+"-0.297,-0.297,0.297,0.297"
+],
+"proxy-container": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"pump": [
+"pipe",
+"-0.289,-0.898,0.289,0.898"
+],
+"pumpjack": [
+"pumpjack",
+"-1.199,-1.199,1.199,1.199"
+],
+"radar": [
+"radar",
+"-1.199,-1.199,1.199,1.199"
+],
+"rail-chain-signal": [
+"rail-signal",
+"-0.199,-0.199,0.199,0.199"
+],
+"rail-ramp": [
+"rail-ramp",
+"-1.598,-7.598,1.598,7.598"
+],
+"rail-signal": [
+"rail-signal",
+"-0.199,-0.199,0.199,0.199"
+],
+"rail-support": [
+"rail-support",
+"-1.387,-1.387,1.387,1.387"
+],
+"railgun-turret": [
+"railgun-turret",
+"-1.406,-1.898,1.406,2.098"
+],
+"recycler": [
+"recycler",
+"-0.699,-1.699,0.699,1.699"
+],
+"red-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"requester-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"roboport": [
+"roboport",
+"-1.699,-1.699,1.699,1.699"
+],
+"rocket-silo": [
+"rocket-silo",
+"-4.199,-4.199,4.199,4.199"
+],
+"rocket-turret": [
+"rocket-turret",
+"-1.199,-1.199,1.199,1.199"
+],
+"selector-combinator": [
+"selector-combinator",
+"-0.348,-0.648,0.348,0.648"
+],
+"simple-entity-with-force": [
+"simple-entity-with-force",
+"-0.348,-0.348,0.348,0.348"
+],
+"simple-entity-with-owner": [
+"simple-entity-with-owner",
+"-0.348,-0.348,0.348,0.348"
+],
+"small-biter": [
+"small-biter",
+"-0.199,-0.199,0.199,0.199"
+],
+"small-carbonic-asteroid": [
+"small-carbonic-asteroid",
+"-0.500,-0.500,0.500,0.500"
+],
+"small-demolisher": [
+"small-demolisher",
+"-1.500,-1.500,1.500,1.500"
+],
+"small-demolisher-segment-x0_325": [
+"small-demolisher-segment-x0_325",
+"-0.973,-0.324,0.973,0.324"
+],
+"small-demolisher-segment-x0_385": [
+"small-demolisher-segment-x0_385",
+"-1.152,-0.383,1.152,0.383"
+],
+"small-demolisher-segment-x0_435": [
+"small-demolisher-segment-x0_435",
+"-1.305,-0.434,1.305,0.434"
+],
+"small-demolisher-segment-x0_485": [
+"small-demolisher-segment-x0_485",
+"-1.453,-0.484,1.453,0.484"
+],
+"small-demolisher-segment-x0_495": [
+"small-demolisher-segment-x0_495",
+"-1.484,-0.492,1.484,0.492"
+],
+"small-demolisher-segment-x0_54": [
+"small-demolisher-segment-x0_54",
+"-1.617,-0.539,1.617,0.539"
+],
+"small-demolisher-segment-x0_545": [
+"small-demolisher-segment-x0_545",
+"-1.633,-0.543,1.633,0.543"
+],
+"small-demolisher-segment-x0_55": [
+"small-demolisher-segment-x0_55",
+"-1.648,-0.547,1.648,0.547"
+],
+"small-demolisher-segment-x0_585": [
+"small-demolisher-segment-x0_585",
+"-1.754,-0.582,1.754,0.582"
+],
+"small-demolisher-segment-x0_6": [
+"small-demolisher-segment-x0_6",
+"-1.797,-0.598,1.797,0.598"
+],
+"small-demolisher-segment-x0_635": [
+"small-demolisher-segment-x0_635",
+"-1.902,-0.633,1.902,0.633"
+],
+"small-demolisher-segment-x0_64": [
+"small-demolisher-segment-x0_64",
+"-1.918,-0.637,1.918,0.637"
+],
+"small-demolisher-segment-x0_65": [
+"small-demolisher-segment-x0_65",
+"-1.949,-0.648,1.949,0.648"
+],
+"small-demolisher-segment-x0_665": [
+"small-demolisher-segment-x0_665",
+"-1.992,-0.664,1.992,0.664"
+],
+"small-demolisher-segment-x0_68": [
+"small-demolisher-segment-x0_68",
+"-2.039,-0.680,2.039,0.680"
+],
+"small-demolisher-segment-x0_685": [
+"small-demolisher-segment-x0_685",
+"-2.055,-0.684,2.055,0.684"
+],
+"small-demolisher-segment-x0_7": [
+"small-demolisher-segment-x0_7",
+"-2.098,-0.699,2.098,0.699"
+],
+"small-demolisher-segment-x0_705": [
+"small-demolisher-segment-x0_705",
+"-2.113,-0.703,2.113,0.703"
+],
+"small-demolisher-segment-x0_76": [
+"small-demolisher-segment-x0_76",
+"-2.277,-0.758,2.277,0.758"
+],
+"small-demolisher-tail-x0_32": [
+"small-demolisher-tail-x0_32",
+"-0.957,-0.957,0.957,0.957"
+],
+"small-electric-pole": [
+"electric-pole",
+"-0.148,-0.148,0.148,0.148"
+],
+"small-lamp": [
+"lamp",
+"-0.148,-0.148,0.148,0.148"
+],
+"small-metallic-asteroid": [
+"small-metallic-asteroid",
+"-0.500,-0.500,0.500,0.500"
+],
+"small-oxide-asteroid": [
+"small-oxide-asteroid",
+"-0.500,-0.500,0.500,0.500"
+],
+"small-promethium-asteroid": [
+"small-promethium-asteroid",
+"-0.500,-0.500,0.500,0.500"
+],
+"small-spitter": [
+"small-spitter",
+"-0.297,-0.297,0.297,0.297"
+],
+"small-stomper-pentapod": [
+"small-stomper-pentapod",
+"-1.348,-1.348,1.348,1.348"
+],
+"small-stomper-pentapod-leg": [
+"small-stomper-pentapod-leg",
+"-0.047,-0.047,0.047,0.047"
+],
+"small-strafer-pentapod": [
+"small-strafer-pentapod",
+"-0.898,-0.898,0.898,0.898"
+],
+"small-strafer-pentapod-leg": [
+"small-strafer-pentapod-leg",
+"-0.047,-0.047,0.047,0.047"
+],
+"small-worm-turret": [
+"small-worm-turret",
+"-0.898,-0.797,0.898,0.797"
+],
+"small-wriggler-pentapod": [
+"small-wriggler-pentapod",
+"-0.117,-0.117,0.117,0.117"
+],
+"small-wriggler-pentapod-premature": [
+"small-wriggler-pentapod-premature",
+"-0.117,-0.117,0.117,0.117"
+],
+"solar-panel": [
+"solar-panel",
+"-1.348,-1.348,1.348,1.348"
+],
+"space-platform-hub": [
+"space-platform-hub",
+"-3.898,-3.898,3.898,3.898"
+],
+"spidertron": [
+"spidertron",
+"-1.000,-1.000,1.000,1.000"
+],
+"spidertron-leg-1": [
+"spidertron-leg-1",
+"-0.047,-0.047,0.047,0.047"
+],
+"spidertron-leg-2": [
+"spidertron-leg-2",
+"-0.047,-0.047,0.047,0.047"
+],
+"spidertron-leg-3": [
+"spidertron-leg-3",
+"-0.047,-0.047,0.047,0.047"
+],
+"spidertron-leg-4": [
+"spidertron-leg-4",
+"-0.047,-0.047,0.047,0.047"
+],
+"spidertron-leg-5": [
+"spidertron-leg-5",
+"-0.047,-0.047,0.047,0.047"
+],
+"spidertron-leg-6": [
+"spidertron-leg-6",
+"-0.047,-0.047,0.047,0.047"
+],
+"spidertron-leg-7": [
+"spidertron-leg-7",
+"-0.047,-0.047,0.047,0.047"
+],
+"spidertron-leg-8": [
+"spidertron-leg-8",
+"-0.047,-0.047,0.047,0.047"
+],
+"spitter-spawner": [
+"spitter-spawner",
+"-2.199,-2.199,2.199,2.199"
+],
+"splitter": [
+"transport-belt",
+"-0.898,-0.398,0.898,0.398"
+],
+"stack-inserter": [
+"inserter",
+"-0.148,-0.148,0.148,0.148"
+],
+"steam-engine": [
+"steam-engine",
+"-1.250,-2.348,1.250,2.348"
+],
+"steam-turbine": [
+"steam-engine",
+"-1.250,-2.348,1.250,2.348"
+],
+"steel-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"steel-furnace": [
+"furnace",
+"-0.699,-0.699,0.699,0.699"
+],
+"stone-furnace": [
+"furnace",
+"-0.699,-0.699,0.699,0.699"
+],
+"stone-wall": [
+"wall",
+"-0.289,-0.289,0.289,0.289"
+],
+"storage-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+],
+"storage-tank": [
+"storage-tank",
+"-1.297,-1.297,1.297,1.297"
+],
+"straight-rail": [
+"straight-rail",
+"-0.699,-0.988,0.699,0.988"
+],
+"substation": [
+"substation",
+"-0.699,-0.699,0.699,0.699"
+],
+"tank": [
+"tank",
+"-0.898,-1.297,0.898,1.297"
+],
+"tesla-turret": [
+"tesla-turret",
+"-1.699,-1.699,1.699,1.699"
+],
+"thruster": [
+"thruster",
+"-1.699,-2.199,1.699,2.199"
+],
+"top-up-valve": [
+"pipe",
+"-0.398,-0.398,0.398,0.398"
+],
+"train-stop": [
+"train-stop",
+"-0.500,-0.500,0.500,0.500"
+],
+"transport-belt": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"turbo-loader": [
+"loader",
+"-0.398,-0.898,0.398,0.898"
+],
+"turbo-splitter": [
+"transport-belt",
+"-0.898,-0.398,0.898,0.398"
+],
+"turbo-transport-belt": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"turbo-underground-belt": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"underground-belt": [
+"transport-belt",
+"-0.398,-0.398,0.398,0.398"
+],
+"wooden-chest": [
+"container",
+"-0.348,-0.348,0.348,0.348"
+]
+},
+"source": "prototypes.entity fast_replaceable_group and collision_box, Factorio 2.1.24 (laptop server, space-age 2.1.24), tools/paste_probe.py groups"
+}

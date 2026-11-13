@@ -95,6 +95,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import time
 from dataclasses import dataclass, field
 
@@ -149,7 +150,14 @@ class ApplyReport:
     fresh: list = field(default_factory=list)      # (key, why): laid fresh, and why (2.1)
     wires: object = None               # the wire pass (``fkcore.wires.Pass``)
     own: dict | None = None            # the record of what the applies pasted, after this one
-    refused: list = field(default_factory=list)   # 3.1: MISMATCH tiles left out (sense.Conflict)
+    refused: list = field(default_factory=list)   # 68-paste: rows held by something foreign (paste.Move refuse)
+    plan: object = None                           # 68-paste: the classifier's plan (paste.Plan)
+    rotated: list = field(default_factory=list)   # (key, name, direction): turned by a direction write
+    replaced: list = field(default_factory=list)  # (key, old, new): free, fast-replaced (another box)
+    stuck: list = field(default_factory=list)     # free: marks nothing carries out (paste.Move stuck)
+    unrevived: list = field(default_factory=list)  # free: (name, x, y) ghosts the revive left
+    taken: list = field(default_factory=list)     # --over-foreign: (verdict, under thing) taken
+    held_carriers: list = field(default_factory=list)  # --hold: (name, x, y) old carriers kept up
     rows: list = field(default_factory=list)      # 3.1: the codec rows pasted (for placements)
     tick: int | None = None                       # the game tick after the paste
     dnp_kept: int = 0                  # built on DNP entities, kept standing (2.0.63)
@@ -200,11 +208,27 @@ class ApplyReport:
             out.append(f"  {len(self.resettled)} with new settings a paste can't write (a ghost, "
                        "a drill, an offshore pump): ordered out, and the paste lays them fresh "
                        "with the new ones")
+        if self.plan is not None:
+            out.append(f"  {self.plan.line()}")
         if self.refused:
-            out.append(f"  mismatch: {len(self.refused)} design tiles have something standing on "
-                       "them the toolkit did not paste; refused (not pasted), the rest went:")
-            out += [f"    {c.line()}" for c in self.refused]
+            from . import paste as pastemod
+            out.append(f"  {pastemod.foreign_summary(self.refused)}")
+            out += [f"    {pastemod.foreign_line(m)}" for m in self.refused[:12]]
+            if len(self.refused) > 12:
+                out.append(f"    ... and {len(self.refused) - 12} more")
+        if self.held_carriers:
+            out.append(f"  hold: {len(self.held_carriers)} old carriers stay up until the new rows "
+                       "of their nets stand; fk wait built takes them up then")
         out += self.change_lines()
+        if self.stuck:
+            shown = "; ".join(f"{m.name} at {_fmt(m.x)},{_fmt(m.y)} ({m.why.split(';')[0]})"
+                              for m in self.stuck[:6])
+            out.append(f"  stuck {len(self.stuck)} (marks nothing carries out here): {shown}"
+                       + (" ..." if len(self.stuck) > 6 else ""))
+        if self.unrevived:
+            shown = ", ".join(f"{n} {_fmt(x)},{_fmt(y)}" for n, x, y in self.unrevived[:6])
+            out.append(f"  not revived {self.revive_failed}: something stands in their way "
+                       f"({shown}{' ...' if self.revive_failed > 6 else ''}); the diff names it")
         if self.turned:
             shown = ", ".join(k.split(":", 1)[-1] for k in self.turned[:6])
             out.append(f"  re-laid {len(self.turned)} stood on their design tiles facing another way "
@@ -235,14 +259,20 @@ class ApplyReport:
         out = []
         for word, rows, say in (
                 ("written in place", self.written, lambda c: f"{_local(c[0])} ({c[1]})"),
+                ("rotated", self.rotated, lambda c: f"{_local(c[0])} to {c[2]}"),
                 ("upgraded", self.upgraded, lambda c: f"{_local(c[0])} {c[1]} -> {c[2]}"),
+                ("replaced", self.replaced, lambda c: f"{_local(c[0])} {c[1]} -> {c[2]}"),
                 ("laid fresh", self.fresh, lambda c: f"{_local(c[0])} ({c[1]})")):
             if not rows:
                 continue
             shown = "; ".join(say(c) for c in rows[:most])
             more = f" and {len(rows) - most} more" if len(rows) > most else ""
             tail = {"written in place": "the paste sets them on what stands",
-                    "upgraded": "robots swap them; settings, wires and contents stay",
+                    "rotated": "a direction write turns them where they stand",
+                    "replaced": "fast-replaced where they stand, the old one's items kept",
+                    "upgraded": ("swapped in place; settings, wires and contents stay"
+                                 if self.free else
+                                 "robots swap them; settings, wires and contents stay"),
                     "laid fresh": "ordered out, and robots lay them new"}[word]
             out.append(f"  {word} {len(rows)} ({tail}): {shown}{more}")
         return out
@@ -406,6 +436,7 @@ def diff(r, s, cat, area, policy, net_items=None, tag="diff", own=None, force=No
     live = scene.from_capture(link.snapshot(r, s.name, area, tag))
     rep = sense.sense(s, live, cat, list(area), policy, net_items=net_items, own=own,
                       confirm=confirm, placements=placements)
+    rep.live = live                    # 68-paste: the classifier reads directions and marks
     if force is not None:
         try:
             have = settingsmod.read(r, s.name, force, area, f"{tag}-settings")
@@ -418,14 +449,27 @@ def diff(r, s, cat, area, policy, net_items=None, tag="diff", own=None, force=No
     return rep
 
 
+#: 68-paste: the watch policy of a free surface's diff before the paste (nothing is marked there:
+#: the diff only feeds the classifier)
+FREE_POLICY = {"plots": "keep", "sanctioned": "keep", "notify": "off"}
+
+
 def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None, keys=None,
           net_items=None, tag="apply", seed=True, own=None, confirm=False,
-          placements=None) -> ApplyReport:
+          placements=None, over_foreign=False, hold=False) -> ApplyReport:
     """Paste the design inside ``area`` (default: all of ``s``, and the toolkit's own entities it
     dropped) as one named blueprint. ``free``: the surface's property (ghosts revived by Lua,
     nothing built by robots). ``own``: the record of what the applies pasted. ``placements``
-    (3.1): the registry's records that are not this design's (``placements.explaining``); a
-    design tile something else stands on is a MISMATCH, refused (``refused``)."""
+    (3.1): the registry's records that are not this design's (``placements.explaining``).
+
+    68-paste: a diff before the paste is sorted by ``fkcore.paste.classify`` into one verdict a
+    row, and the executor here carries them out by the surface's property. A foreign thing on a
+    design row's tiles holds the row (``refused``: ``foreign`` lines); ``over_foreign`` (``fk
+    build --over-foreign``) takes such things as the toolkit's for this build instead. ``hold``
+    (make-before-break, from fk-sim's ``replay.hold_gone``): the toolkit's dropped carriers that no
+    new row needs the tiles of stay up while the design's rows in their nets are not built yet;
+    ``fk wait built`` takes them up (``rep.held_carriers``, written to ``out/held``)."""
+    from . import paste as pastemod
     t0 = time.time()
     given = area
     rows = scope_rows(s, area, keys)
@@ -439,25 +483,34 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
     standing = []
     poles = design_poles(s, cat)
     upped = {}
+    after_lua = []                     # settings moves the Lua writer does after the paste
     if not free and policy is not None:
         before = diff(r, s, cat, area, policy, net_items, tag=f"{tag}-before", own=own,
                       force=force, confirm=confirm, placements=placements)
-        # 3.1: a design tile something stands on that the toolkit did not paste is refused: its
-        # row leaves the paste, and one line says what stands there and whose it is
-        rep.refused = sense.conflicts(before)
-        bad = {c.key for c in rep.refused}
+        plan = pastemod.classify(before, s, cat, own=own, free=False, over_foreign=over_foreign)
+        rep.plan = plan
+        # 3.1, 68-paste P4: a design row something foreign stands on is held: its row leaves the
+        # paste, and one ``foreign`` line says what stands there, whose it is and the two
+        # commands that resolve it (fk adopt, fk own)
+        rep.refused = plan.of("refuse")
+        bad = {m.key for m in rep.refused}
         if bad:
             rows = [row for row in rows if row["src"] not in bad]
             rep.design = len(rows)
+        if over_foreign:
+            rep.taken = _taken_foreign(before)
+            rep.hand += [f"{u[3] or 'someone'}'s {u[0]} at {_fmt(u[1])},{_fmt(u[2])} on "
+                         f"{_local(v.key)}'s tiles: taken by --over-foreign, the paste goes over "
+                         "it" for v, u in rep.taken]
         rep.dnp_kept = sum(1 for v in before.verdicts if v.verdict == "dnp-standing")
         rep.dnp_taken = sum(1 for v in before.verdicts if v.verdict == "unowned"
                             and v.key and v.detail.startswith(("DNP", "a ghost of a DNP")))
         stock = _scaffold_stock(r, s.name, force, before, cat)
         held = scaffold(before, s, cat, area, stock)
         rep.released = _released(before, s, cat, area, held)
-        rep.hand = sense.hand_edits(before, held)
+        rep.hand += sense.hand_edits(before, held)
         # 2.1: another entity on a design entity's position goes up to it where the game allows
-        cands = upgrade_candidates(before, s)
+        cands = [_cand(m, s) for m in plan.of("upgrade")]
         why = _upgrade(r, s.name, force, cands)
         for c in cands:
             got = why.get((c["old"], c["x"], c["y"]))
@@ -466,13 +519,24 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                 rep.upgraded.append((c["key"], c["old"], c["new"]))
             elif got in UPGRADE_WHY:
                 rep.fresh.append((c["key"], f"{c['old']} stood there, {UPGRADE_WHY[got]}"))
-        asked = {c["key"] for c in cands}
-        rep.fresh += [(v.key, f"{v.detail.replace(' stands there', '')} stood on its tiles")
-                      for v in before.verdicts if v.verdict == "other-entity"
-                      and v.key not in asked and v.key not in bad
-                      and any(not u[4] for u in v.under)]
+        # replace and clear on a design row: the paste lays its ghost and orders what stands out
+        # (a turned one the paste won't lay over is ordered out after it, below)
+        rep.fresh += [(m.key, m.why) for m in plan.of("replace", "clear")
+                      if not m.dropped and not m.ghost
+                      and not m.why.startswith(("held ", "stood turned"))]
+        # 68-paste: turned the way the design has it by a direction write, never re-laid
+        rep.rotated = _rotate(r, s.name, plan.of("rotate"))
+        # what a design row keeps where it stands (an upgrade in flight, a row upgraded or
+        # rotated) is that row's, never ordered out as dropped
+        under_rows = {_ownat(n, x, y) for m in plan.of("same", "upgrade", "rotate", "settings")
+                      for n, x, y in m.under}
         gone = [v for v in before.verdicts if v.verdict == "unowned"
-                and (v.name, v.x, v.y) not in held and (v.name, v.x, v.y) not in upped]
+                and (v.name, v.x, v.y) not in held and (v.name, v.x, v.y) not in upped
+                and _ownat(v.name, v.x, v.y) not in under_rows]
+        if hold:
+            rep.held_carriers = hold_carriers(before, s, cat, gone, own)
+            keep = {(n, x, y) for n, x, y in rep.held_carriers}
+            gone = [v for v in gone if (v.name, v.x, v.y) not in keep]
         # the toolkit's own that still stand stay in the record: ordered out, held up or upgrading
         standing = [ownmod.at(v.name, v.x, v.y) for v in before.verdicts
                     if v.verdict == "unowned" and v.action == "own"]
@@ -486,45 +550,83 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         _decon(r, s.name, force, [(v.name, v.x, v.y) for v in rep.relaid])
         rep.fresh += [(v.key, f"held {', '.join(v.wrong_items)} under net {v.renet} before")
                       for v in rep.relaid]
-        # 2.0: settings the design changed (the record shows what was pasted); 2.1: the paste
-        # writes them in place, but on a ghost (replaced at once) and where the game takes none
-        changed = [v for v in ownmod.resettled(own, s, before.verdicts) if v not in rep.relaid]
-        rep.resettled = [v for v in changed if v.verdict == "ghost" or _skips(v.name)]
-        _decon(r, s.name, force, [(v.name, v.x, v.y) for v in rep.resettled])
-        rep.fresh += [(v.key, "a ghost with old settings" if v.verdict == "ghost" else
-                       "new settings, and a paste writes none on a " + str(codec.entity_type(v.name)))
-                      for v in rep.resettled]
-        rep.written = [(v.key, "the design changed its settings") for v in changed
-                       if v not in rep.resettled]
-        done = {k for k, _w in rep.written}
-        for d in getattr(before, "settings", None) or ():
-            if d.key in done or d.wires:
-                continue
-            done.add(d.key)
-            if _skips(d.name):
-                rep.fresh.append((d.key, "set otherwise by hand, and a paste writes none on a "
-                                  + str(codec.entity_type(d.name))))
-                rep.resettled.append(d)
-                _decon(r, s.name, force, [(d.name, d.x, d.y)])
+        # 2.1: the paste writes settings in place, on a ghost too (68-paste: measured, so a ghost
+        # with old settings is no longer taken out); 68-paste P1: on a drill, a pumpjack or an
+        # offshore pump, which take none from a paste, the Lua writer sets them after it
+        for m in plan.of("settings"):
+            if m.lua:
+                after_lua.append(m)
             else:
-                rep.written.append((d.key, "set back from a hand edit"))
+                rep.written.append((m.key, m.why))
         rep.own = ownmod.update(own, s, cat, None if given is None else area, keys, standing)
+        for k, (v, u) in enumerate(getattr(rep, "taken", ()) or ()):
+            # taken by --over-foreign: the toolkit's from now on, until robots replace it
+            at = ownmod.at(u[0], u[1], u[2])
+            if at not in rep.own:
+                rep.own[at] = ownmod.Row(f"{s.name}:owned/over-foreign/{u[0]}{k}", u[0],
+                                         float(u[1]), float(u[2]), None, None, None)
     elif free:
         # 47-cleanpaste: where things are free the toolkit's own entities that the design dropped
         # are destroyed where they stand (no robots to order), and the record is kept up to
         # date. Before this the free path never set ``rep.own``: a lab surface's record stayed
         # the seed, and a re-routed column's old belts stood on, "kept in the plot until its
         # owner decides" (the T6 flower, 2026-11-09)
+        # 68-paste P2: the free executor. A diff before the paste, sorted like a base's; what
+        # the game's fast-replace does by hand is done here by Lua, and nothing is silent
+        try:
+            before = diff(r, s, cat, area, policy or FREE_POLICY, net_items, tag=f"{tag}-before",
+                          own=own, placements=placements)
+        except (link.LinkError, OSError, ValueError, KeyError, TypeError) as exc:
+            before = None
+            rep.notes.append(f"free: no diff before the paste ({type(exc).__name__}: {exc}); "
+                             "pasted as before 68-paste")
+        plan = pastemod.classify(before, s, cat, own=own, free=True,
+                                 over_foreign=over_foreign) if before is not None else None
+        # what a design row upgrades or replaces where it stands is not dropped: it is swapped
+        swapped = {ownmod.at(n, x, y) for m in (plan.of("upgrade", "replace") if plan else ())
+                   for n, x, y in m.under}
         gone = [row for row in ownmod.dropped(own, s)
-                if ownmod.in_scope(row, cat, None if given is None else area, keys)]
+                if ownmod.in_scope(row, cat, None if given is None else area, keys)
+                and ownmod.at(row.name, row.x, row.y) not in swapped]
         if gone:
             rep.dropped = _destroy(r, s.name, [(row.name, row.x, row.y) for row in gone])
             rep.notes.append(f"free: {rep.dropped} of the toolkit's own that the design dropped "
                              f"destroyed where they stood ({len(gone)} in the record)")
         rep.own = ownmod.update(own, s, cat, None if given is None else area, keys)
+        if plan is not None:
+            rep.plan = plan
+            rep.refused = plan.of("refuse")
+            bad = {m.key for m in rep.refused}
+            if bad:
+                rows = [row for row in rows if row["src"] not in bad]
+                rep.design = len(rows)
+            rep.stuck = plan.of("stuck")
+            rep.rotated = _rotate(r, s.name, plan.of("rotate"))
+            # upgrade: the same box, contents kept (spill=false); replace: another box, the old
+            # carrier's items onto the new one (spill=true); clear: what stands goes
+            ups = plan.of("upgrade")
+            reps = [m for m in plan.of("replace") if not m.ghost]
+            got = _batched(r, lambda part: lua_fast_replace(s.name, force, part),
+                           [_fast(m, s, False) for m in ups] + [_fast(m, s, True) for m in reps])
+            for m, said in zip(ups + reps, got):
+                if said == "ok":
+                    (rep.upgraded if m.verdict == "upgrade" else rep.replaced).append(
+                        (m.key, m.old, m.name))
+                else:
+                    rep.fresh.append((m.key, f"{m.why}; the game took no fast-replace: "
+                                             "destroyed and laid new"))
+                    _destroy(r, s.name, m.under)
+            clear = [u for m in plan.of("clear") if not m.dropped for u in m.under]
+            if clear:
+                n = _destroy(r, s.name, clear)
+                rep.notes.append(f"free: {n} in the way of design rows (another group) "
+                                 "destroyed where they stood")
+            rep.written = [(m.key, m.why) for m in plan.of("settings") if not m.lua]
+            after_lua = [m for m in plan.of("settings") if m.lua]
     if not rows:
         rep.notes.append("nothing designed in this scope" if not rep.refused else
-                         "nothing pasted: every designed tile in this scope is a mismatch")
+                         "nothing pasted: every designed tile in this scope is held by "
+                         "something foreign")
         rep.seconds = time.time() - t0
         return rep
     if free:
@@ -604,6 +706,10 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             got = []
         rep.revived = int(got[0]) if got else 0
         rep.revive_failed = int(got[1]) if len(got) > 1 else 0
+        # 68-paste P2: a ghost that would not revive is named before the unmark below takes it
+        # (measured: cancelling its obstacle's mark removes a superforced ghost)
+        if rep.revive_failed:
+            rep.unrevived = _unrevived(r, s.name, area)
         # 47-cleanpaste: what stood in a ghost's way was marked for deconstruction by the
         # superforced paste; no robots come here, so the mark is cancelled (the diff names what
         # stands there), and nothing looks stuck
@@ -620,10 +726,170 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             rep.notes.append(f"free: {rep.unmarked} deconstruction marks the paste left on what "
                              "stands cancelled (nothing takes them up here; the diff says what "
                              "stands in a ghost's way)")
+    if after_lua:
+        # 68-paste P1: drills, pumpjacks and offshore pumps take no settings from a paste: set
+        # by Lua on what stands (or its ghost), nothing ordered out
+        things = settings_rows(after_lua, rep.rows)
+        got = _batched(r, lambda part: lua_settings(s.name, part), things)
+        for m, said in zip([m for m in after_lua if m.key in {row["src"] for row in rep.rows}],
+                           got):
+            if said == "ok":
+                rep.written.append((m.key, f"{m.why}; by Lua, a paste writes none on a "
+                                           f"{codec.entity_type(m.name)}"))
+            else:
+                rep.notes.append(f"settings: {_local(m.key)} not written ({said})")
     # 2.1: the wires as the design has them, quietly (the hand edits above named any made by hand)
     rep.wires = wiresmod.run(r, s, cat, area, poles, tag=f"{tag}-wires")
     rep.seconds = time.time() - t0
     return rep
+
+
+def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
+             placements=None, over_foreign=False, label=None, tag="paste"):
+    """68-paste P3: ``fk paste`` on the engine. The pasted ``rows`` (``placements.paste_rows``)
+    are a design of their own (``placements.paste_surface``) applied inside ``area`` like a
+    build's: a diff before, one verdict a row, upgrades, turns and settings in place, foreign
+    things held (``over_foreign`` takes them), the wire pass, and on a free surface the revive,
+    fast-replace and fulfil. The own record's rows of this placement are the paste's own; the
+    rest of the record (the base's design, other pastes) is foreign to it, so it is never taken
+    up by a paste. -> (ApplyReport, the whole own record after it)."""
+    from . import placements as placemod
+    ps = placemod.paste_surface(surface, pid, rows, cat)
+    head = placemod.paste_head(surface, pid)
+    own = dict(own or {})
+    # its own rows, and what a player gave the toolkit (fk own, fk register) on its tiles
+    mine = {k: row for k, row in own.items() if row.key.startswith(head)
+            or (sense.taken_row(row) and any(tile in ps.tiles for tile in _row_tiles(row, cat)))}
+    rep = apply(r, ps, cat, area=area, free=free, force=force, label=label,
+                policy=FREE_POLICY, own=mine, placements=placements,
+                over_foreign=over_foreign, tag=tag)
+    out = {k: row for k, row in own.items() if k not in mine}
+    out.update(rep.own if rep.own is not None else mine)
+    return rep, out
+
+
+def _ownat(name, x, y):
+    return ownmod.at(name, x, y)
+
+
+def _row_tiles(row, cat):
+    try:
+        return cat.tiles(row.name, float(row.x), float(row.y), row.dir or 0)
+    except (KeyError, ValueError):
+        return [(math.floor(float(row.x)), math.floor(float(row.y)))]
+
+
+def held_path(game, surface):
+    """68-paste P4: where ``apply --hold`` leaves the old carriers it kept up."""
+    return os.path.join(game, "out", "held", f"{surface}.json")
+
+
+def release_held(r, game, surface):
+    """68-paste P4 (make-before-break): once the new rows stand (``fk wait built`` found no
+    ghosts), the old carriers ``apply --hold`` kept up are ordered out (taken up where things are
+    free) and the file goes. -> report lines (none when nothing was held)."""
+    path = held_path(game, surface)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        got = json.load(fh)
+    things = [(n, float(x), float(y)) for n, x, y in got.get("held") or ()]
+    force = got.get("force") or DEFAULT_FORCE
+    if got.get("free"):
+        n = _destroy(r, surface, things)
+    else:
+        n = _decon(r, surface, force, things)
+    os.remove(path)
+    return [f"held: {n} of {len(things)} old carriers kept up by apply --hold "
+            + ("taken up" if got.get("free") else "ordered out")
+            + " now that the new rows stand"]
+
+
+def _fmt(v):
+    v = float(v)
+    return str(int(v)) if v == int(v) else f"{v:g}"
+
+
+def _cand(m, s):
+    """An upgrade move as ``lua_upgrade`` takes a candidate."""
+    e = s.entities.get(m.key)
+    return {"old": m.old, "x": float(m.x), "y": float(m.y), "new": m.name, "key": m.key,
+            "dir": e.dir if e is not None else None,
+            "ug": (e.attrs.get("ug") if e is not None else None)}
+
+
+def _fast(m, s, spill):
+    """A move as ``lua_fast_replace`` takes it."""
+    e = s.entities.get(m.key)
+    d = e.dir if e is not None else None
+    ug = {"in": "input", "out": "output"}.get(e.attrs.get("ug")) if e is not None else None
+    return [m.name, float(m.x), float(m.y), d, ug, bool(spill)]
+
+
+def _rotate(r, surface, moves):
+    """The ``rotate`` moves by ``lua_rotate``: -> [(key, name, direction)] turned; what the game
+    refused stays turned, and the paste's turned pass after it re-lays it."""
+    if not moves:
+        return []
+    got = _batched(r, lambda part: lua_rotate(surface, part),
+                   [(m.name, m.x, m.y, m.dir) for m in moves])
+    return [(m.key, m.name, m.dir) for m, said in zip(moves, got) if said == "ok"]
+
+
+def _taken_foreign(before):
+    """[(verdict, under thing)] of the built foreign things on design rows' tiles in a diff (the
+    ``refuse`` of a build without --over-foreign)."""
+    out = []
+    for v in before.verdicts:
+        if v.verdict != "other-entity" or not v.owner:
+            continue
+        out += [(v, u) for u in v.under if (not u[5] or u[3]) and not u[4]]
+    return out
+
+
+def hold_carriers(before, s, cat, gone, own):
+    """68-paste P4, make-before-break (fk-sim ``replay.hold_gone``): of the things an apply would
+    order out (``gone``, unowned verdicts), the toolkit's own carriers whose tiles no design row
+    needs, while a design row of the same net in this diff is not built yet (a ghost, not placed,
+    or something else on its tiles). -> [(name, x, y)] left standing. A rerouted main line then
+    keeps running while robots lay the new one."""
+    waiting = set()
+    for v in before.verdicts:
+        if v.verdict in ("ghost", "not-placed", "other-entity") and v.key in s.entities:
+            net = s.entities[v.key].attrs.get("net")
+            plot = getattr(s.entities[v.key], "plot", None)
+            if net:
+                waiting.add(f"{plot}/{net}" if plot else net)
+    if not waiting:
+        return []
+    out = []
+    for v in gone:
+        if v.action != "own" or v.ghost or not cat.has_entity(v.name) \
+                or cat.kind(v.name) not in sense._CARRIERS:
+            continue
+        row = (own or {}).get(ownmod.at(v.name, v.x, v.y))
+        if row is None or not row.net or row.net not in waiting:
+            continue
+        tiles = cat.tiles(v.name, float(v.x), float(v.y), row.dir or 0)
+        if any(tuple(t) in s.tiles for t in tiles):
+            continue
+        out.append((v.name, v.x, v.y))
+    return out
+
+
+def _unrevived(r, surface, area, most=40):
+    """(free) The ghosts in ``area`` still standing after the revive: [(name, x, y)], at most
+    ``most``."""
+    lua = (f"local s = game.get_surface({link._q(surface)}) local o = {{}} "
+           f"for _, g in pairs(s.find_entities_filtered{{area = {link._area(area)}, "
+           "type = 'entity-ghost'}) do if #o < " + str(most) + " then "
+           "o[#o + 1] = {g.ghost_name, g.position.x, g.position.y} end end "
+           "rcon.print(helpers.table_to_json(o))")
+    try:
+        got = json.loads(r.lua(lua).strip() or "[]")
+    except (ValueError, link.LinkError, OSError):
+        return []
+    return [tuple(g) for g in got] if isinstance(got, list) else []
 
 
 #: why the game won't swap an entity in place (``_upgrade``)
@@ -687,6 +953,138 @@ for i, t in ipairs(helpers.json_to_table({link._q(data)})) do
 end
 rcon.print(helpers.table_to_json(out))
 """
+
+
+#: 68-paste: a blueprint control behaviour's fields -> LuaControlBehavior's, for the settings
+#: writer (``lua_settings``): drills, pumpjacks and offshore pumps take none from a paste
+#: (measured, notes-68-paste 1 and 3); any other field is tried under its own name
+CB_FIELDS = {"circuit_enabled": "circuit_enable_disable",
+             "circuit_condition": "circuit_condition",
+             "connect_to_logistic_network": "connect_to_logistic_network",
+             "logistic_condition": "logistic_condition",
+             "circuit_read_resources": "circuit_read_resources",
+             "circuit_resource_read_mode": "resource_read_mode"}
+
+
+def settings_rows(moves, rows):
+    """[[name, x, y, control behaviour]] for the ``settings`` moves written by Lua (``lua``):
+    the control behaviour the design's row makes (``codec.entity_json``), {} for none."""
+    by = {row["src"]: row for row in rows}
+    out = []
+    for m in moves:
+        row = by.get(m.key)
+        if row is None or not m.lua:
+            continue
+        cb = codec.entity_json(row, 1).get("control_behavior") or {}
+        out.append([m.name, float(m.x), float(m.y), cb])
+    return out
+
+
+def lua_settings(surface, things):
+    """68-paste P1: Lua that writes each thing's control behaviour (``[[name, x, y, cb]]``, the
+    blueprint's fields) on the entity, or its ghost, of that name on that position: the setting a
+    paste writes none of on a drill, a pumpjack or an offshore pump (``codec.PASTE_SKIPS``), so
+    nothing is ordered out for it. A field the design leaves out is set off where the game has an
+    off (enable/disable, the logistic condition), as a paste sets ``codec.RESET_CB``. Replies
+    JSON, per thing: ok, gone or the error."""
+    data = json.dumps(things, separators=(",", ":"), ensure_ascii=True)
+    names = json.dumps(CB_FIELDS, separators=(",", ":"))
+    return f"""
+local s = game.get_surface({link._q(surface)})
+local MAP = helpers.json_to_table({link._q(names)})
+local function sig(t) if type(t) ~= 'table' or not t.name then return nil end
+  return {{type = t.type or 'item', name = t.name, quality = t.quality}} end
+local function cond(c) if type(c) ~= 'table' then return nil end
+  return {{comparator = c.comparator or '<', first_signal = sig(c.first_signal),
+           second_signal = sig(c.second_signal), constant = c.constant}} end
+local out = {{}}
+for i, t in ipairs(helpers.json_to_table({link._q(data)})) do
+  local e
+  for _, c in pairs(s.find_entities_filtered{{position = {{t[2], t[3]}}, radius = 0.3}}) do
+    if c.name == t[1] or (c.type == 'entity-ghost' and c.ghost_name == t[1]) then e = c break end
+  end
+  if not e then out[i] = 'gone' else
+    local ok, err = pcall(function()
+      local cb = e.get_or_create_control_behavior()
+      local f = t[4] or {{}}
+      if f.circuit_enabled == nil then cb.circuit_enable_disable = false end
+      if f.connect_to_logistic_network == nil then pcall(function() cb.connect_to_logistic_network = false end) end
+      for k, v in pairs(f) do
+        local name = MAP[k] or k
+        if k == 'circuit_condition' or k == 'logistic_condition' then v = cond(v) end
+        if v ~= nil then cb[name] = v end
+      end
+    end)
+    out[i] = ok and 'ok' or tostring(err)
+  end
+end
+rcon.print(helpers.table_to_json(out))
+"""
+
+
+def lua_rotate(surface, things):
+    """68-paste P1: Lua that turns each thing (``[[name, x, y, direction]]``) by a direction write
+    where it stands (Rory 11-12: rotating and configuring a standing entity remotely is fair
+    play): a belt or an inserter any way, a splitter a half turn, an underground to the reversed
+    flow (measured, notes-68-paste 4). Replies JSON, per thing: ok, gone or refused (it faces
+    otherwise after the write)."""
+    data = json.dumps([[n, float(x), float(y), int(d)] for n, x, y, d in things],
+                      separators=(",", ":"))
+    return f"""
+local s = game.get_surface({link._q(surface)})
+local out = {{}}
+for i, t in ipairs(helpers.json_to_table({link._q(data)})) do
+  local e = s.find_entity(t[1], {{t[2], t[3]}})
+  if not e or e.to_be_deconstructed() then out[i] = 'gone' else
+    pcall(function() e.direction = t[4] end)
+    out[i] = (e.valid and e.direction == t[4]) and 'ok' or 'refused'
+  end
+end
+rcon.print(helpers.table_to_json(out))
+"""
+
+
+def lua_fast_replace(surface, force, things):
+    """68-paste P2: where things are free, Lua that builds each design entity over what stands as
+    the player's fast-replace does (``[[name, x, y, direction|nil, ug|nil, spill]]``):
+    ``create_entity{fast_replace=true}``. Measured (notes-68-paste 2): an assembler keeps its
+    recipe, contents, wires and condition (``spill=false``); a splitter over belts takes both and
+    the belts' items stay on it (``spill=true``). A ghost the paste laid there first is removed.
+    Replies JSON, per thing: ok, or refused (the game built nothing)."""
+    data = json.dumps(things, separators=(",", ":"))
+    return f"""
+local s = game.get_surface({link._q(surface)})
+local F = {link._q(force)}
+local out = {{}}
+for i, t in ipairs(helpers.json_to_table({link._q(data)})) do
+  for _, g in pairs(s.find_entities_filtered{{position = {{t[2], t[3]}}, radius = 0.3, type = 'entity-ghost'}}) do
+    if g.ghost_name == t[1] then g.destroy() end
+  end
+  local spec = {{name = t[1], position = {{t[2], t[3]}}, force = F, fast_replace = true,
+                spill = t[6] == true, raise_built = false}}
+  if t[4] then spec.direction = t[4] end
+  if t[5] then spec.type = t[5] end
+  local ok, e = pcall(function() return s.create_entity(spec) end)
+  out[i] = (ok and e and e.valid and e.name == t[1]) and 'ok' or 'refused'
+end
+rcon.print(helpers.table_to_json(out))
+"""
+
+
+def _batched(r, builder, items, batch=40):
+    """``builder(items)`` Lua run in batches: -> the replies, one per item ('error' where a batch
+    failed)."""
+    out = []
+    for i in range(0, len(items), batch):
+        part = items[i:i + batch]
+        try:
+            got = json.loads(r.lua(builder(part)).strip() or "[]")
+        except (ValueError, link.LinkError, OSError):
+            got = None
+        if not isinstance(got, list) or len(got) != len(part):
+            got = ["error"] * len(part)
+        out += got
+    return out
 
 
 #: why an old roboport is not held up (2.1.3)
