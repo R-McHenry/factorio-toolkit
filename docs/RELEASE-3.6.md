@@ -13,7 +13,8 @@ The plan and the inventory of every tile mask in the toolkit are in
 - three run or tile encodings on disk.
 
 This is wave 1, on branch `claude/69-footprint`, tested by `tests/test_footprint.py` (16 tests,
-which join the merge set).
+which join the merge set). On the tree rebased onto 3.5.0, the merge set plus `test_paste` and
+`test_footprint` ran 700 tests, all OK.
 
 ## The footprint
 
