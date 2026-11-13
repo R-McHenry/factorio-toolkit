@@ -3189,7 +3189,7 @@ def _patch_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain
 
 
 def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net_frames=None,
-              hold=True):
+              hold=True, keep_all=frozenset(), stale=None):
     """The committed routes of ``patch`` ({net: carriers}: nets none of whose ends moved) on
     ``new``, judged against the netlist as it is now (``fkcore.connect``). A route that joins
     every driver of its net to every consumer, leaks nowhere and has no carrier that serves no
@@ -3202,7 +3202,12 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
 
     2.0: the netlist decides, not the net's name. The first lead run changed a net's sink and
     kept its name (``net packs: X -> lab`` to ``X -> px``): the route stood as it was, the build
-    said ok, and the old inserter still fed the lab."""
+    said ok, and the old inserter still fed the lab.
+
+    ``keep_all`` (67-router-keep R4, ``route --keep standing``): the nets whose committed route is
+    never laid again whole. A fluid route that no longer serves, and a belt route the patch can't mend, stand as
+    they are (what is left of them on free ground) and their nets fail, held; ``--again`` (``fk
+    build --reroute``) is the way to lay one anew."""
     keep_held = hold
     table = connectmod.endpoints(flat)
     # FRICTION 11-11 (the bootstrap stages): a committed carrier on a tile the terrain now blocks
@@ -3264,6 +3269,8 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
                            f"({idle[0]} ...)")
         elif js[net].skip:
             faulty[net] = js[net].skip
+        elif net in (stale or {}):
+            faulty[net] = stale[net]
     for net in faulty:
         for e in patch[net]:
             del new.entities[e.key]
@@ -3304,9 +3311,24 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
                 if pe is not None:
                     pts += [tuple(pe.src), tuple(pe.dst)]
         return pts
+    def keep_standing(net, ents, why):
+        """R4: ``ents`` (what stands of ``net``) go back on the layout as they are; the net is held."""
+        taken = {t for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)}
+        mine = [e for e in ents if e.key not in new.entities
+                and not fkpmod.tiles_of(cat, e) & taken]
+        for e in mine:
+            new.add(e)
+        idx.add(mine)
+        index(mine)
+        held[net] = (f"held (route --keep standing): its standing route stays as it is "
+                     f"({len(mine)} of {len(patch[net])} carriers): {why}; to lay it again: fk "
+                     f"build --reroute {net}")
     for net in sorted(faulty):
         old = pending.pop(net)
         waiting -= {id(e) for e in old}
+        if net in keep_all and js[net].fluid and not js[net].skip:
+            keep_standing(net, old, faulty[net])
+            continue
         if js[net].fluid or js[net].skip:
             again[net] = faulty[net]
             continue
@@ -3332,6 +3354,10 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
             held[net] = (f"its standing route is kept as it is ({len(hold)} of {len(old)} "
                          f"carriers), the new end is not joined: {how}; to lay the net again "
                          f"whole: fk build --reroute {net}")
+            continue
+        if got is None and net in keep_all:
+            keep_standing(net, hold if hold is not None else old,
+                          f"{faulty[net]}; patching it failed: {how}")
             continue
         if got is None:
             again[net] = f"{faulty[net]}; patching it failed: {how}"
@@ -3787,7 +3813,8 @@ def _module_of(flat, lay, u):
 def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=60000,
                  blocked=(), hand=None, patch=None, ug=None, m2m=False, group_budget=None,
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
-                 on_reach=None, seeds=None, retry="changed", pipe=None, store=None) -> Routed:
+                 on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
+                 keep=(), stale=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``ug``: the fastest belt tier a
     ribbon's tunnels may have (yellow, red, blue, turbo; default yellow): a ribbon reaches as far
@@ -3813,11 +3840,17 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     searched again when its ground ``changed`` (the default), ``always``, or ``never`` (until
     ``again`` names it or the player unroutes it). ``pipe``: (pipe, pipe-to-ground) the fluid
     nets are laid with (``fluid_route.material``; default the iron ones). ``store`` (a folder,
-    or None): the compiled sealed modules (PLAN-3.0 §4), read and written (``_route_layout``)."""
+    or None): the compiled sealed modules (PLAN-3.0 §4), read and written (``_route_layout``).
+    ``keep`` (67-router-keep R4, ``route --keep standing``): the nets of ``patch`` whose committed
+    route is kept or patched, never laid again whole: one the patch can't mend stands as it is and
+    its net fails (``_standing``), as ``fk hold`` holds a net. ``stale``: {net: why} of the routes
+    in ``patch`` the caller knows no longer serve (a port moved): judged faulty whatever the
+    connect judge says of them."""
     global _HANDS, _M2M
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
-                  on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry)
+                  on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
+                  keep=frozenset(keep or ()), stale=dict(stale or {}))
     from . import ribbons as ribmod
     from . import fluid_route as fluidmod
     saved_ug, saved_m2m, saved_pipe = ribmod._UG, _M2M, list(fluidmod._LAY)
@@ -4023,7 +4056,8 @@ _NEG_LAST = {}
 def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=60000,
                   blocked=(), patch=None, group_budget=None, group_max=None, first=(),
                   skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
-                  seeds=None, retry="changed", store=None) -> Routed:
+                  seeds=None, retry="changed", store=None, keep=frozenset(),
+                  stale=None) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
 
     The nets route per compile unit (PLAN-3.0 §4): each sealed module's own nets on their own,
@@ -4164,7 +4198,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         claims = _direct_claims(cat, js, todo, list(base.entities.values()), frames, box, terrain)
         standing, patched, again, held = _standing(flat, base, cat, js, patch, frames, box, limit,
                                                    terrain, set().union(*claims.values()),
-                                                   net_frames, hold=retry != "always")
+                                                   net_frames, hold=retry != "always",
+                                                   keep_all=keep, stale=stale)
         todo += [n for n in again if js[n].skip is None and not js[n].fluid]
     kept = sorted(n for n in js if n in have or n in standing)
     # 3.0: the nets the build script leaves to the player (route --skip)
