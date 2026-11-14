@@ -205,8 +205,13 @@ def signal_type(name):
     return _types().get(name, "item")
 
 
+def inserter_reach() -> dict:
+    """{inserter: reach in tiles} (4.0.10): its pickup position's distance, as the game said."""
+    return {name: row["reach"] for name, row in load()["entities"].items() if row.get("reach")}
+
+
 def enable_types() -> frozenset:
-    """The entity types a circuit condition can enable (4.0.9): those whose entities' control
+    """The entity types a circuit condition can enable (4.0.10): those whose entities' control
     behavior takes ``circuit_enable_disable`` and have a wire connector, as the game said."""
     return frozenset(row["type"] for row in load()["entities"].values()
                      if row.get("enable_condition"))

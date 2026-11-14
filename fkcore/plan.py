@@ -54,7 +54,8 @@ RAW_FIRST = ("iron-ore", "copper-ore", "coal", "stone", "uranium-ore")
 
 #: Recipe category -> the Nauvis machine that makes it ("asm" and "furnace": the plan's own).
 #: Space Age's x-or-y categories hold recipes its own machines make too; a category only those
-#: machines make (metallurgy, electromagnetics, organic, ...) is not planned.
+#: machines make (metallurgy, electromagnetics, organic, ...) is not planned: the plan has no
+#: foundry, electromagnetic plant, biochamber or cryogenic plant (they build on Nauvis too).
 CATEGORY_MACHINE = {
     "crafting": "asm", "advanced-crafting": "asm", "crafting-with-fluid": "asm",
     "electronics": "asm", "electronics-with-fluid": "asm", "pressing": "asm",
@@ -280,8 +281,9 @@ def _check_recipe(cat, item, recipe):
                         + _unknown("recipe", recipe, {r["name"] for r in cat.recipes()}))
     category = cat.recipe(recipe).get("category")
     if category not in CATEGORY_MACHINE:
-        raise PlanError(f"--recipe {item}={recipe}: a {category} recipe, which no Nauvis machine "
-                        "makes")
+        raise PlanError(f"--recipe {item}={recipe}: a {category} recipe; the plan has no machine "
+                        "for it (it plans assemblers, furnaces, chemical plants, refineries and "
+                        "centrifuges, not the Space Age machines)")
     if item not in _net(*cat.recipe_rates(recipe, 1.0))[1]:
         raise PlanError(f"--recipe {item}={recipe}: {recipe} does not make {item}")
 

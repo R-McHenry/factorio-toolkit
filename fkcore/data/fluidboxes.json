@@ -35,6 +35,58 @@
    "size": [3, 3],
    "type": "assembling-machine"
   },
+  "big-mining-drill": {
+   "boxes": [
+    {
+     "connections": [
+      {"at": [[-2, -1], [1, -2], [2, 1], [-1, 2]], "dir": 12, "flow": "input-output", "type": "normal"},
+      {"at": [[2, -1], [1, 2], [-2, 1], [-1, -2]], "dir": 4, "flow": "input-output", "type": "normal"},
+      {"at": [[1, 2], [-2, 1], [-1, -2], [2, -1]], "dir": 8, "flow": "input-output", "type": "normal"},
+      {"at": [[-1, 2], [-2, -1], [1, -2], [2, 1]], "dir": 8, "flow": "input-output", "type": "normal"}
+     ],
+     "index": 1,
+     "production": "none"
+    }
+   ],
+   "boxes_need_fluid_resource": true,
+   "size": [5, 5],
+   "type": "mining-drill"
+  },
+  "biochamber": {
+   "boxes": [
+    {
+     "connections": [
+      {"at": [[-1, -1], [1, -1], [1, 1], [-1, 1]], "dir": 0, "flow": "input", "type": "normal"}
+     ],
+     "index": 1,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {"at": [[1, -1], [1, 1], [-1, 1], [-1, -1]], "dir": 0, "flow": "input", "type": "normal"}
+     ],
+     "index": 2,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {"at": [[1, 1], [-1, 1], [-1, -1], [1, -1]], "dir": 8, "flow": "output", "type": "normal"}
+     ],
+     "index": 3,
+     "production": "output"
+    },
+    {
+     "connections": [
+      {"at": [[-1, 1], [-1, -1], [1, -1], [1, 1]], "dir": 8, "flow": "output", "type": "normal"}
+     ],
+     "index": 4,
+     "production": "output"
+    }
+   ],
+   "boxes_need_fluid_recipe": true,
+   "size": [3, 3],
+   "type": "assembling-machine"
+  },
   "boiler": {
    "boxes": [
     {
@@ -99,6 +151,53 @@
    "size": [3, 3],
    "type": "assembling-machine"
   },
+  "cryogenic-plant": {
+   "boxes": [
+    {
+     "connections": [
+      {"at": [[-2, 2], [-2, -2], [2, -2], [2, 2]], "dir": 8, "flow": "input", "type": "normal"}
+     ],
+     "index": 1,
+     "production": "input"
+    },
+    {
+     "connections": [{"at": [[0, 2], [-2, 0], [0, -2], [2, 0]], "dir": 8, "flow": "input", "type": "normal"}],
+     "index": 2,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {"at": [[2, 2], [-2, 2], [-2, -2], [2, -2]], "dir": 8, "flow": "input", "type": "normal"}
+     ],
+     "index": 3,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {"at": [[-2, -2], [2, -2], [2, 2], [-2, 2]], "dir": 0, "flow": "output", "type": "normal"}
+     ],
+     "index": 4,
+     "production": "output"
+    },
+    {
+     "connections": [
+      {"at": [[0, -2], [2, 0], [0, 2], [-2, 0]], "dir": 0, "flow": "output", "type": "normal"}
+     ],
+     "index": 5,
+     "production": "output"
+    },
+    {
+     "connections": [
+      {"at": [[2, -2], [2, 2], [-2, 2], [-2, -2]], "dir": 0, "flow": "output", "type": "normal"}
+     ],
+     "index": 6,
+     "production": "output"
+    }
+   ],
+   "boxes_need_fluid_recipe": true,
+   "size": [5, 5],
+   "type": "assembling-machine"
+  },
   "electric-mining-drill": {
    "boxes": [
     {
@@ -130,6 +229,258 @@
    "read": "2.1 (fluid ports), on a laptop server: prototypes.entity's fluidbox_prototypes[1].pipe_connections, and a drill created facing N, E, S and W on uranium ore (its live box and get_pipe_connections agree); on ore that needs no fluid the drill has no live box",
    "size": [3, 3],
    "type": "mining-drill"
+  },
+  "electromagnetic-plant": {
+   "boxes": [
+    {
+     "connections": [
+      {
+       "at": [[-1.5, 0.5], [-0.5, -1.5], [1.5, -0.5], [0.5, 1.5]],
+       "dir": 12,
+       "flow": "input-output",
+       "type": "normal"
+      }
+     ],
+     "index": 1,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {
+       "at": [[1.5, -0.5], [0.5, 1.5], [-1.5, 0.5], [-0.5, -1.5]],
+       "dir": 4,
+       "flow": "input-output",
+       "type": "normal"
+      }
+     ],
+     "index": 2,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {
+       "at": [[0.5, 1.5], [-1.5, 0.5], [-0.5, -1.5], [1.5, -0.5]],
+       "dir": 8,
+       "flow": "input-output",
+       "type": "normal"
+      }
+     ],
+     "index": 3,
+     "production": "output"
+    },
+    {
+     "connections": [
+      {
+       "at": [[-0.5, -1.5], [1.5, -0.5], [0.5, 1.5], [-1.5, 0.5]],
+       "dir": 0,
+       "flow": "input-output",
+       "type": "normal"
+      }
+     ],
+     "index": 4,
+     "production": "output"
+    }
+   ],
+   "boxes_need_fluid_recipe": true,
+   "size": [4, 4],
+   "type": "assembling-machine"
+  },
+  "flamethrower-turret": {
+   "boxes": [
+    {
+     "connections": [
+      {
+       "at": [[-0.5, 1], [-1, -0.5], [0.5, -1], [1, 0.5]],
+       "dir": 12,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {"at": [[0.5, 1], [-1, 0.5], [-0.5, -1], [1, -0.5]], "dir": 4, "flow": "input-output", "type": "normal"}
+     ],
+     "index": 1,
+     "production": "none"
+    }
+   ],
+   "size": [2, 3],
+   "type": "fluid-turret"
+  },
+  "foundry": {
+   "boxes": [
+    {
+     "connections": [
+      {"at": [[-1, 2], [-2, -1], [1, -2], [2, 1]], "dir": 8, "flow": "input", "type": "normal"}
+     ],
+     "index": 1,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {"at": [[1, 2], [-2, 1], [-1, -2], [2, -1]], "dir": 8, "flow": "input", "type": "normal"}
+     ],
+     "index": 2,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {"at": [[-1, -2], [2, -1], [1, 2], [-2, 1]], "dir": 0, "flow": "output", "type": "normal"}
+     ],
+     "index": 3,
+     "production": "output"
+    },
+    {
+     "connections": [
+      {"at": [[1, -2], [2, 1], [-1, 2], [-2, -1]], "dir": 0, "flow": "output", "type": "normal"}
+     ],
+     "index": 4,
+     "production": "output"
+    }
+   ],
+   "boxes_need_fluid_recipe": true,
+   "size": [5, 5],
+   "type": "assembling-machine"
+  },
+  "fusion-generator": {
+   "boxes": [
+    {
+     "connections": [
+      {
+       "at": [[-1, 2], [-2, -1], [1, -2], [2, 1]],
+       "categories": ["fusion-generator", "fusion-reactor"],
+       "dir": 8,
+       "flow": "input",
+       "type": "normal"
+      },
+      {
+       "at": [[1, 2], [-2, 1], [-1, -2], [2, -1]],
+       "categories": ["fusion-generator", "fusion-reactor"],
+       "dir": 8,
+       "flow": "input",
+       "type": "normal"
+      },
+      {
+       "at": [[0, -2], [2, 0], [0, 2], [-2, 0]],
+       "categories": ["fusion-generator"],
+       "dir": 0,
+       "flow": "output",
+       "type": "normal"
+      },
+      {
+       "at": [[-1, 0], [0, -1], [1, 0], [0, 1]],
+       "categories": ["fusion-generator"],
+       "dir": 12,
+       "flow": "output",
+       "type": "normal"
+      },
+      {
+       "at": [[1, 0], [0, 1], [-1, 0], [0, -1]],
+       "categories": ["fusion-generator"],
+       "dir": 4,
+       "flow": "output",
+       "type": "normal"
+      },
+      {
+       "at": [[-1, -1], [1, -1], [1, 1], [-1, 1]],
+       "categories": ["fusion-generator"],
+       "dir": 12,
+       "flow": "output",
+       "type": "normal"
+      },
+      {
+       "at": [[1, -1], [1, 1], [-1, 1], [-1, -1]],
+       "categories": ["fusion-generator"],
+       "dir": 4,
+       "flow": "output",
+       "type": "normal"
+      }
+     ],
+     "filter": "fusion-plasma",
+     "index": 1,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {"at": [[-1, -2], [2, -1], [1, 2], [-2, 1]], "dir": 0, "flow": "output", "type": "normal"},
+      {"at": [[1, -2], [2, 1], [-1, 2], [-2, -1]], "dir": 0, "flow": "output", "type": "normal"}
+     ],
+     "filter": "fluoroketone-hot",
+     "index": 2,
+     "production": "output"
+    }
+   ],
+   "size": [3, 5],
+   "type": "fusion-generator"
+  },
+  "fusion-reactor": {
+   "boxes": [
+    {
+     "connections": [
+      {
+       "at": [[-2.5, -1.5], [1.5, -2.5], [2.5, 1.5], [-1.5, 2.5]],
+       "dir": 12,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {
+       "at": [[-2.5, 1.5], [-1.5, -2.5], [2.5, -1.5], [1.5, 2.5]],
+       "dir": 12,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {
+       "at": [[2.5, -1.5], [1.5, 2.5], [-2.5, 1.5], [-1.5, -2.5]],
+       "dir": 4,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {
+       "at": [[2.5, 1.5], [-1.5, 2.5], [-2.5, -1.5], [1.5, -2.5]],
+       "dir": 4,
+       "flow": "input-output",
+       "type": "normal"
+      }
+     ],
+     "filter": "fluoroketone-cold",
+     "index": 1,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {
+       "at": [[-1.5, 2.5], [-2.5, -1.5], [1.5, -2.5], [2.5, 1.5]],
+       "categories": ["fusion-reactor"],
+       "dir": 8,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {
+       "at": [[1.5, 2.5], [-2.5, 1.5], [-1.5, -2.5], [2.5, -1.5]],
+       "categories": ["fusion-reactor"],
+       "dir": 8,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {
+       "at": [[-1.5, -2.5], [2.5, -1.5], [1.5, 2.5], [-2.5, 1.5]],
+       "categories": ["fusion-reactor"],
+       "dir": 0,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {
+       "at": [[1.5, -2.5], [2.5, 1.5], [-1.5, 2.5], [-2.5, -1.5]],
+       "categories": ["fusion-reactor"],
+       "dir": 0,
+       "flow": "input-output",
+       "type": "normal"
+      }
+     ],
+     "filter": "fusion-plasma",
+     "index": 2,
+     "production": "output"
+    }
+   ],
+   "size": [6, 6],
+   "type": "fusion-reactor"
   },
   "heat-exchanger": {
    "boxes": [
@@ -252,6 +603,34 @@
    ],
    "size": [5, 5],
    "type": "assembling-machine"
+  },
+  "one-way-valve": {
+   "boxes": [
+    {
+     "connections": [
+      {"at": [[0, 0], [0, 0], [0, 0], [0, 0]], "dir": 0, "flow": "output", "type": "normal"},
+      {"at": [[0, 0], [0, 0], [0, 0], [0, 0]], "dir": 8, "flow": "input-output", "type": "normal"}
+     ],
+     "index": 1,
+     "production": "none"
+    }
+   ],
+   "size": [1, 1],
+   "type": "valve"
+  },
+  "overflow-valve": {
+   "boxes": [
+    {
+     "connections": [
+      {"at": [[0, 0], [0, 0], [0, 0], [0, 0]], "dir": 0, "flow": "output", "type": "normal"},
+      {"at": [[0, 0], [0, 0], [0, 0], [0, 0]], "dir": 8, "flow": "input-output", "type": "normal"}
+     ],
+     "index": 1,
+     "production": "none"
+    }
+   ],
+   "size": [1, 1],
+   "type": "valve"
   },
   "pipe": {
    "boxes": [
@@ -414,13 +793,62 @@
    ],
    "size": [3, 3],
    "type": "storage-tank"
+  },
+  "thruster": {
+   "boxes": [
+    {
+     "connections": [
+      {
+       "at": [[-1.5, -2], [2, -1.5], [1.5, 2], [-2, 1.5]],
+       "dir": 12,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {"at": [[1.5, 0], [0, 1.5], [-1.5, 0], [0, -1.5]], "dir": 4, "flow": "input-output", "type": "normal"}
+     ],
+     "filter": "thruster-fuel",
+     "index": 1,
+     "production": "input"
+    },
+    {
+     "connections": [
+      {
+       "at": [[1.5, -2], [2, 1.5], [-1.5, 2], [-2, -1.5]],
+       "dir": 4,
+       "flow": "input-output",
+       "type": "normal"
+      },
+      {"at": [[-1.5, 0], [0, -1.5], [1.5, 0], [0, 1.5]], "dir": 12, "flow": "input-output", "type": "normal"}
+     ],
+     "filter": "thruster-oxidizer",
+     "index": 2,
+     "production": "input"
+    }
+   ],
+   "size": [4, 5],
+   "type": "thruster"
+  },
+  "top-up-valve": {
+   "boxes": [
+    {
+     "connections": [
+      {"at": [[0, 0], [0, 0], [0, 0], [0, 0]], "dir": 0, "flow": "output", "type": "normal"},
+      {"at": [[0, 0], [0, 0], [0, 0], [0, 0]], "dir": 8, "flow": "input-output", "type": "normal"}
+     ],
+     "index": 1,
+     "production": "none"
+    }
+   ],
+   "size": [1, 1],
+   "type": "valve"
   }
  },
  "notes": [
   "at: the connection's point inside the entity (relative to its centre) for the entity facing N, E, S, W; dir: the side it faces for an entity facing north (it turns with the entity); the pipe that connects stands one tile from at along that side",
   "recipes: the boxes a recipe makes live, in the game's order. One fluid on a side with several boxes merges them into one box holding every connection of that side (plastic-bar: both chemical-plant inputs); basic-oil-processing uses only box 2 and box 5 (its fluidbox_index); boxes a recipe does not use have no connection",
   "pipe-to-ground (measured): pairs up to 10 tiles end to end (11 does not pair); along the underground side the first pipe-to-ground on the same axis decides (facing back: its partner; facing the same way: no partner); one at right angles is passed; a pipe between the ends is passed; a pipe beside an end does not connect to it",
-  "water_area: an offshore pump's tile_buildability_rules area that must be water, relative to its centre for the pump facing north (x0, y0, x1, y1); its own tile must be ground"
+  "water_area: an offshore pump's tile_buildability_rules area that must be water, relative to its centre for the pump facing north (x0, y0, x1, y1); its own tile must be ground",
+  "4.0.10: big-mining-drill, biochamber, cryogenic-plant, electromagnetic-plant, flamethrower-turret, foundry, fusion-generator, fusion-reactor, one-way-valve, overflow-valve, thruster, top-up-valve added from tools/dump_catalog.lua's fluid boxes on a 2.1.24 laptop server (prototypes, not measured live; boxes_need_fluid_recipe from fluid_boxes_off_when_no_fluid_recipe, which agrees with the measured rows: asm2/3 off, chemical-plant and oil-refinery on). Before, these read as having no fluid box: a foundry Machine raised no-fluidbox and a big drill was refused uranium."
  ],
  "recipes": {
   "assembling-machine-2": {

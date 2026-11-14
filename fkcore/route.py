@@ -114,6 +114,7 @@ from . import arms as armsmod
 from . import catalog as catalogmod
 from . import compiled as compiledmod
 from . import connect as connectmod
+from . import facts as factsmod
 from . import fkp as fkpmod
 from . import hull as hullmod
 from . import steiner as steinermod
@@ -132,7 +133,10 @@ _BELT_KINDS = frozenset({"transport-belt", "underground-belt", "splitter"})
 #: route step's ``--hand`` picks another short hand (1.1, from the 0534 player's own patch: plain
 #: inserters while fast ones were short and locked)
 _HANDS = (("fast-inserter",), ("fast-inserter", "long-handed-inserter"))
-_REACH = {"fast-inserter": 1, "inserter": 1, "burner-inserter": 1, "long-handed-inserter": 2}
+#: each inserter's reach (4.0.10: the game's, ``facts.json`` ``reach``; the hand-written table
+#: before it had no bulk or stack inserter, so ``--hand bulk-inserter`` was refused)
+_REACH = {"fast-inserter": 1, "inserter": 1, "burner-inserter": 1, "long-handed-inserter": 2,
+          **factsmod.inserter_reach()}
 _HUBS = 8          # hub candidates tried at most
 _HUB_WINS = 3      # stop after this many hubs that route
 _NEAR = 12         # tiles around a net's own ends it is searched in first (2.0.45)
@@ -4083,8 +4087,8 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
             return _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
                                  store=store, **policy)
         if _REACH.get(hand) != 1:
-            raise ValueError(f"hand is a short inserter (inserter, fast-inserter, "
-                             f"burner-inserter), got {hand!r}")
+            short = ", ".join(sorted(n for n, r in _REACH.items() if r == 1))
+            raise ValueError(f"hand is a short inserter ({short}), got {hand!r}")
         saved, _HANDS = _HANDS, ((hand,), (hand, "long-handed-inserter"))
         try:
             return _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,

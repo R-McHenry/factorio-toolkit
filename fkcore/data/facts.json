@@ -14,7 +14,8 @@
   "signals": "what a constant combinator takes and puts on its wire, by signal type",
   "never_transmit": "taken by a constant combinator, never on its wire",
   "refused": "how many prototypes of each type a combinator would not take",
-  "enable_condition": "a circuit condition can enable it: its control behavior takes circuit_enable_disable and it has a wire connector (4.0.9, read on a 2.1.24 laptop server; tools/read_facts.py reads it)"
+  "enable_condition": "a circuit condition can enable it: its control behavior takes circuit_enable_disable and it has a wire connector (4.0.10, read on a 2.1.24 laptop server; tools/read_facts.py reads it)",
+  "reach": "an inserter's reach in tiles: its pickup position's distance from its centre (4.0.10, read on a 2.1.24 laptop server: 1 for every inserter but the long-handed one, 2)"
  },
  "entities": {
   "accumulator": {
@@ -249,7 +250,8 @@
    "energy_w": 168000,
    "drain_w": 1000,
    "priority": "secondary-input",
-   "enable_condition": true
+   "enable_condition": true,
+   "reach": 1
   },
   "burner-generator": {
    "type": "burner-generator",
@@ -271,7 +273,8 @@
     "chemical"
    ],
    "effectivity": 1,
-   "enable_condition": true
+   "enable_condition": true,
+   "reach": 1
   },
   "burner-mining-drill": {
    "type": "mining-drill",
@@ -549,7 +552,8 @@
    "energy_w": 58800,
    "drain_w": 500,
    "priority": "secondary-input",
-   "enable_condition": true
+   "enable_condition": true,
+   "reach": 1
   },
   "fast-loader": {
    "type": "loader",
@@ -662,7 +666,8 @@
    "energy_w": 14700,
    "drain_w": 400,
    "priority": "secondary-input",
-   "enable_condition": true
+   "enable_condition": true,
+   "reach": 1
   },
   "iron-chest": {
    "type": "container"
@@ -750,7 +755,8 @@
    "energy_w": 21000,
    "drain_w": 400,
    "priority": "secondary-input",
-   "enable_condition": true
+   "enable_condition": true,
+   "reach": 2
   },
   "medium-electric-pole": {
    "type": "electric-pole"
@@ -986,7 +992,8 @@
    "energy_w": 336000,
    "drain_w": 1000,
    "priority": "secondary-input",
-   "enable_condition": true
+   "enable_condition": true,
+   "reach": 1
   },
   "steam-engine": {
    "type": "generator",

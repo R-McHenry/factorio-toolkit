@@ -91,7 +91,7 @@ POLE_OWNER = "circuit-poles"
 #: tiles a long wire's chain may stray outside the box of its two ends
 HOP_PAD = 6
 #: entity types a condition can enable: the game's list (``facts.json`` ``enable_condition``,
-#: 4.0.9; the hand-written list before it left out train stops, turrets, loaders, agricultural
+#: 4.0.10; the hand-written list before it left out train stops, turrets, loaders, agricultural
 #: towers and asteroid collectors)
 _ENABLE = facts.enable_types()
 #: what a gated net's route enables: its inserters and pumps

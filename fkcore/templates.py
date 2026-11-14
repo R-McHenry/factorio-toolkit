@@ -182,7 +182,8 @@ def asm_row(params, cat):
     return [_crafter(cat, f"m{k}", machine, recipe) for k in range(n)]
 
 
-#: 2.1, the entity types ``Machine`` takes: everything that crafts a recipe
+#: 2.1, the entity types ``Machine`` takes: those whose recipe a build sets (a rocket silo crafts
+#: too, but its recipe is fixed: it goes in as an ``Entity``)
 CRAFTERS = ("assembling-machine", "furnace")
 
 
@@ -204,9 +205,9 @@ def machine(params, cat):
     if not cat.has_entity(entity):
         raise TemplateError(f"unknown entity {entity}: the catalog has no such building")
     if cat.kind(entity) not in CRAFTERS:
-        raise TemplateError(f"{entity} is a {cat.kind(entity)}, not a crafting machine: a Machine "
-                            f"is an assembling-machine or a furnace (Entity<name={entity}> places "
-                            "any other building)")
+        raise TemplateError(f"{entity} is a {cat.kind(entity)}, not a crafting machine a build "
+                            f"sets a recipe on: a Machine is an assembling-machine or a furnace "
+                            f"(Entity<name={entity}> places any other building)")
     if "recipe" in params:
         recipe = _word(params, "recipe")
     elif "ore" in params:

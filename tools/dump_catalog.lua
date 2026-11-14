@@ -78,9 +78,11 @@ local function live(p)
     table.sort(c)
     return c
   end)
-  if #p.fluidbox_prototypes > 0 and e.fluidbox then
+  -- 2.1: an entity with no live fluid box (a heat exchanger's...) raises on .fluidbox
+  local fbx = #p.fluidbox_prototypes > 0 and try(function() return e.fluidbox end)
+  if fbx then
     local n = 0
-    for i = 1, #e.fluidbox do n = n + #e.fluidbox.get_pipe_connections(i) end
+    for i = 1, #fbx do n = n + #fbx.get_pipe_connections(i) end
     out.boxes_off = (n == 0)
   end
   e.destroy()
@@ -154,7 +156,9 @@ for name, p in pairs(prototypes.entity) do
       end
       table.sort(boxes, function(a, b) return a.index < b.index end)
       local frow = { type = p.type, size = { p.tile_width, p.tile_height }, boxes = boxes }
-      if l.boxes_off and p.crafting_categories then frow.boxes_need_fluid_recipe = true end
+      -- 2.1 has no LuaEntity.fluidbox: the prototype says it (and agrees with 2.0's live read)
+      local off = l.boxes_off or try(function() return p.fluid_boxes_off_when_no_fluid_recipe end)
+      if off and p.crafting_categories then frow.boxes_need_fluid_recipe = true end
       -- an offshore pump's area that must be water (its tile_buildability_rules), for it facing N
       for _, rule in pairs(try(function() return p.tile_buildability_rules end) or {}) do
         local req = rule.required_tiles and rule.required_tiles.layers
@@ -187,7 +191,7 @@ local force = game.forces.player
 for name, r in pairs(prototypes.recipe) do
   if not r.parameter then
     recipes[#recipes + 1] = {
-      name = name, category = r.category, energy = r.energy,
+      name = name, category = try(function() return r.category end) or (try(function() return r.categories end) or {})[1], energy = r.energy,
       enabled = force.recipes[name] and force.recipes[name].enabled or false,
       hidden = r.hidden or nil,
       ingredients = stack(r.ingredients), products = stack(r.products),

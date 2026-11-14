@@ -204,7 +204,7 @@ class AdoptedDictsTest(unittest.TestCase):
         self.assertEqual(CAT.circuit_reach("pipe"), 9.0)          # no connector: the usual
 
     def test_enable_types(self):
-        # 4.0.9: the game's list, read on a laptop server: train stops, turrets and loaders take
+        # 4.0.10: the game's list, read on a laptop server: train stops, turrets and loaders take
         # an enable condition too; a chest, a combinator or a boiler (no connector) does not
         from fkcore import circuits, facts
         got = facts.enable_types()
@@ -214,6 +214,25 @@ class AdoptedDictsTest(unittest.TestCase):
         for t in ("container", "accumulator", "boiler", "decider-combinator", "splitter"):
             self.assertNotIn(t, got)
         self.assertEqual(circuits._ENABLE, got)
+
+    def test_inserter_reach(self):
+        # 4.0.10: the game's pickup positions; bulk and stack inserters reach 1 like the others
+        from fkcore import facts, route
+        got = facts.inserter_reach()
+        self.assertEqual(got["long-handed-inserter"], 2)
+        for n in ("inserter", "fast-inserter", "bulk-inserter", "stack-inserter", "burner-inserter"):
+            self.assertEqual(got[n], 1)
+            self.assertEqual(route._REACH[n], 1)
+
+    def test_space_age_fluid_boxes(self):
+        # 4.0.10: the Space Age machines have the game's fluid boxes (they read as none before)
+        from fkcore import templates
+        for n, io in (("foundry", (2, 2)), ("electromagnetic-plant", (2, 2)),
+                      ("cryogenic-plant", (3, 3)), ("biochamber", (2, 2))):
+            self.assertEqual(templates.fluid_box_counts(CAT, n), io)
+        self.assertTrue(CAT.has_fluid_boxes("big-mining-drill"))
+        self.assertIsNone(templates.fluid_misfit(CAT, "foundry", "molten-iron"))
+        self.assertIn("no-fluidbox", templates.fluid_misfit(CAT, "assembling-machine-1", "lubricant"))
 
 
 if __name__ == "__main__":

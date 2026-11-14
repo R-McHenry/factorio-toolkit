@@ -99,7 +99,8 @@ for name, p in pairs(prototypes.entity) do
       r.max_wire_distance = m(p, 'get_max_wire_distance') end
     if p.type == 'inserter' then r.rotation_speed = m(p, 'get_inserter_rotation_speed')
       r.extension_speed = m(p, 'get_inserter_extension_speed') r.bulk = g(p, 'bulk')
-      r.stack_size_bonus = g(p, 'inserter_stack_size_bonus') r.filter_count = g(p, 'filter_count') end
+      r.stack_size_bonus = g(p, 'inserter_stack_size_bonus') r.filter_count = g(p, 'filter_count')
+      local pk = g(p, 'inserter_pickup_position') if pk then r.pickup = {pk.x or pk[1], pk.y or pk[2]} end end
     if p.type == 'beacon' then r.distribution_effectivity = g(p, 'distribution_effectivity')
       r.supply_area_distance = m(p, 'get_supply_area_distance') end
     if p.type == 'roboport' then r.logistic_radius = g(p, 'logistic_radius')
@@ -440,9 +441,12 @@ def build_facts(ents, things, conns, sset, sread):
             row["fluid_per_s"] = clean(e["fluid_usage_per_tick"] * 60)
         if e.get("drop_vector"):
             row["drop_vector"] = [clean(v) for v in e["drop_vector"]]
+        if e.get("pickup"):
+            # 4.0.10: an inserter's reach, its pickup position's distance from its centre
+            row["reach"] = int(round(max(abs(v) for v in e["pickup"])))
         c = cmap.get(name) or {}
         if c.get("enable") and _list(c.get("connectors")):
-            # 4.0.9: its control behavior takes ``circuit_enable_disable`` and it has a wire
+            # 4.0.10: its control behavior takes ``circuit_enable_disable`` and it has a wire
             # connector, so a condition can enable it (train stops, turrets, loaders too)
             row["enable_condition"] = True
         entities[name] = row
