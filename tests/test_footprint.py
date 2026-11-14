@@ -352,5 +352,83 @@ class LayoutRegionTest(unittest.TestCase):
         self.assertIn("6 tiles", lines[-1])
 
 
+class SourceRegionTest(unittest.TestCase):
+    """PLAN-FOOTPRINT wave 2: footprints written in the source, on a copy of redgreen (whose gear
+    route runs along y=31 from x=15 to 40, pinned from the committed main.fkp): a surface file's
+    ``keep-out`` line and ``claim`` box, the factory file's top-level ``keep-out "EXPR"``, and a
+    net line's ``avoid "EXPR"`` each move the pinned gear route off the box."""
+    BOX = (24, 29, 32, 34)
+
+    def _game(self, surface_more="", fk_edit=None):
+        import shutil
+        d = tempfile.mkdtemp(prefix="fkfp-src-")
+        self.addCleanup(shutil.rmtree, d, True)
+        shutil.copytree(os.path.join(os.path.dirname(__file__), "..", "games", "redgreen"), d,
+                        dirs_exist_ok=True)
+        if surface_more:
+            with open(os.path.join(d, "nauvis.surface"), "a", encoding="utf-8") as fh:
+                fh.write("\n" + surface_more + "\n")
+        if fk_edit:
+            p = os.path.join(d, "main.fk")
+            with open(p, encoding="utf-8") as fh:
+                text = fh.read()
+            with open(p, "w", encoding="utf-8", newline="") as fh:
+                fh.write(fk_edit(text))
+        return d
+
+    def _gear(self, d):
+        from fkcore import flow
+        code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), to="route", cat=CAT,
+                             echo=lambda _l: None)
+        self.assertEqual(code, 0)
+        lay = ctx.layouts["main"]
+        tiles = {t for e in lay.entities.values() if e.owner == "~gear"
+                 for t in fkp.tiles_of(CAT, e)}
+        with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
+            text = fh.read()
+        return tiles, text
+
+    def _off(self, tiles):
+        x0, y0, x1, y1 = self.BOX
+        return {t for t in tiles if x0 <= t[0] < x1 and y0 <= t[1] < y1}
+
+    def test_plain_gear_crosses_the_box(self):
+        tiles, _text = self._gear(self._game())
+        self.assertTrue(self._off(tiles))
+
+    def test_surface_keep_out_line(self):
+        tiles, text = self._gear(self._game("keep-out box:24,29,32,34"))
+        self.assertTrue(tiles)
+        self.assertFalse(self._off(tiles), text)
+        self.assertIn("keep-out box:24,29,32,34 (surface file:", text)
+        self.assertIn("stale     gear: routed again: its route stands on", text)
+
+    def test_surface_claim_box(self):
+        tiles, text = self._gear(self._game('claim road box 24,29 32,34 "a road"'))
+        self.assertFalse(self._off(tiles), text)
+        self.assertIn("claim road (24,29 32,34): kept clear (a road)", text)
+
+    def test_fk_top_level_keep_out(self):
+        tiles, text = self._gear(self._game(fk_edit=lambda s: s + '\nkeep-out "box:24,29,32,34"\n'))
+        self.assertFalse(self._off(tiles), text)
+        self.assertIn("(main.fk:", text)
+
+    def test_net_line_avoid(self):
+        import re
+        tiles, text = self._gear(self._game(fk_edit=lambda s: re.sub(
+            r"(net gear:[^\n]*)", r'\1 avoid "box:24,29,32,34"', s)))
+        self.assertFalse(self._off(tiles), text)
+        self.assertIn("net gear avoid box:24,29,32,34", text)
+
+    def test_keep_out_in_a_module_and_live_are_refused(self):
+        with self.assertRaises(lang.FkSyntaxError):
+            lang.parse('module M size 4x4 {\n  keep-out "water"\n}\n', "t.fk")
+        from fkcore import flow
+        d = self._game("keep-out live")
+        with self.assertRaises(flow.FlowError):
+            flow.run(os.path.join(d, "nauvis.build.fkb"), to="route", cat=CAT,
+                     echo=lambda _l: None, link=False)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1321,6 +1321,30 @@ def _route_footprints(ctx, o, lines):
     return out
 
 
+def _off_footprint(ctx, factory, flat, lay, pinned, regions):
+    """PLAN-FOOTPRINT wave 2: the committed routes (``pinned``) that stand on a tile a footprint
+    keeps their net off (a source keep-out, a claim, a route region): {net: why}, routed again.
+    A footprint added to the design changes no end, so the route would otherwise stay pinned
+    across it."""
+    kept = _source_keep_out(ctx, factory, lay.size)
+    if not pinned or not (kept or regions):
+        return {}
+    region_of = route._region_ground(flat, route.jobs(flat, lay, ctx.cat), regions) \
+        if regions else (lambda net: frozenset())
+    out = {}
+    for net, ents in pinned.items():
+        tiles = set()
+        for e in ents:
+            if ctx.cat.has_entity(e.name):
+                tiles |= fkp.tiles_of(ctx.cat, e)
+        if tiles & kept:
+            out[net] = f"its route stands on {len(tiles & kept)} kept-out tiles (keep-out, claim)"
+        elif tiles & region_of(net):
+            out[net] = (f"its route stands on {len(tiles & region_of(net))} tiles its footprint "
+                        "keeps it off (--avoid / --within / the net's own)")
+    return out
+
+
 def _net_footprints(ctx, factory, flat, lines):
     """PLAN-FOOTPRINT wave 2: the design's own ``net NAME: ... within "EXPR"`` / ``avoid
     "EXPR"`` -> route footprints (``_route_footprints``' form) for the nets that net became (its
@@ -1491,6 +1515,9 @@ def s_route(ctx, args):
         lines += [f"{factory}: {ln}" for ln in
                   dict.fromkeys(getattr(ctx, "keep_out_lines", {}).get(factory, ()))]
         regions = _factory_regions(ctx, factory, lay, flat, fps + net_fps, lines)
+        for net, why in _off_footprint(ctx, factory, flat, lay, pinned, regions).items():
+            pinned.pop(net, None)
+            again[net] = why
         # 2.1.19: a long route says how far it is, every route.PROGRESS_EVERY seconds
         saved = route.PROGRESS
         if ctx.echo is not None:
