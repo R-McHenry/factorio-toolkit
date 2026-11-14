@@ -426,8 +426,19 @@ plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk pas
 stands is kept, another tier upgraded, settings written in place, and a file pasted again under
 the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can
 paste each stage of one design as `paste base-s4.fkp @0,0 as base`. The planner adds nothing to a
-file (poles, fixes) and checks nothing: what it reports is what the game did. The planner's files are
-in `sim\` of your run folder. **Explore mode** (`fk sim
+file (poles, fixes) and checks nothing: what it reports is what the game did. **A plan is a play
+script** (`fk sim play plan.sim [--fresh]`): `from SAVE`, then `at 8:42` (game time), `at +3m`
+(game minutes on; ticks work too: `at 3600`, `at +600`, `run 600`, `run 3m`), `paste`, `decon`,
+`game research ...`, `save NAME`. While time runs it prints one line a game minute, `8:37
+made[fe=452 cu=138 ...] ghosts=1(passive-provider-chest=1) cbots=0/50 lbots=0/50
+research=low-density-structure 51% techs=51` (made that minute, ghosts by kind, robots busy/all,
+research), also into `plan.log`, with each minute's raw numbers in `plan.jsonl`. Every `at` and
+`run` line leaves a checkpoint (save state `play-` and 12 hex of the script up to that line and
+the files its pastes read), so a rerun loads the newest one that still matches, prints the lines
+it printed before, and plays only what changed: edit a stage file and it replays from that
+file's paste on. `--fresh` plays from the top. A save keeps the paste records beside it, so a paste
+after a load diffs against that game. The planner's files are in `sim\` of your run folder.
+**Explore mode** (`fk sim
 explore on [--budget 36000] [--minutes M]`) hands the planning to the planner in short rounds, each
 with a manifest of items to make; `status`, `next`, `off`, `archive`, `best --to plan.sim`,
 `reset`.

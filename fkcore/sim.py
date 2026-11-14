@@ -28,7 +28,10 @@ the machine allows, not in real time.
     paste FILE @X,Y     the same as ghosts, for the game's robots to build
     remove X0,Y0,X1,Y1  everything there gone at once (not characters, not resources)
     decon X0,Y0,X1,Y1   everything there ordered out (the robots take it up)
-    play SCRIPT         a playback: those actions in order, each at its tick (``play_lines``)
+    play SCRIPT [--fresh]
+                        a playback: those actions in order, each at its tick (``play_lines``), a
+                        line a game minute while time runs, a checkpoint at every at/run line
+                        (3.8: a rerun plays on from the newest one that still matches)
     explore on | next | status | off | archive | best
                         Go-Explore (2.0.64, ``fkcore.explore``): the planner picks a cell to start
                         from and a goal cell, records what you do, and keeps every new cell and
@@ -39,6 +42,7 @@ Pure but for the server: stdlib, the toolkit's link, codec and catalog.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
@@ -50,7 +54,7 @@ import time
 
 from . import codec, link
 
-__all__ = ["SimError", "Sim", "play_lines", "EXE"]
+__all__ = ["SimError", "Sim", "play_lines", "play", "play_keys", "minute_line", "EXE"]
 
 EXE = os.environ.get("FK_LAPTOP_FACTORIO",
                      r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\bin\x64\factorio.exe")
@@ -269,6 +273,7 @@ class Sim:
                 if got and got[0].isdigit():
                     tick = got[0]
                     line = (f"sim: running from save state {name}, paused at tick {tick}"
+                            + self.restore_records(name)
                             + (f" ({'; '.join(notes)})" if notes else "")
                             + (f"; join to watch at {self.address()}" if spectate else ""))
                     if got[1:] == ["false"]:
@@ -335,7 +340,11 @@ class Sim:
                 "FK_SCRIPT_OUTPUT": os.path.join(self.write, "script-output")}
 
     # -- save states ------------------------------------------------------------------------------
-    def save(self, name):
+    def save(self, name, records=False):
+        """Save state ``name``. ``records`` (3.8): the paste engine's own and placements records
+        (``sim\\out\\own``, ``sim\\out\\placements``) kept beside it, as ``NAME.records.json``,
+        and put back when it loads, so a paste after the load diffs against the records of that
+        game, not of whatever ran last."""
         if not name or any(c in name for c in "\\/:*?\"<>| "):
             raise SimError(f"a save state's name is one word, got {name!r}")
         path = self.save_path(name)
@@ -344,9 +353,63 @@ class Sim:
         for _ in range(60):
             if os.path.exists(path) and os.path.getmtime(path) > before:
                 time.sleep(0.5)
+                if records:
+                    self.keep_records(name)
                 return f"sim: saved state {name} at tick {tick}" + self._lineage(name)
             time.sleep(0.5)
         raise SimError(f"the game did not write {path}")
+
+    # -- the paste records beside a save (3.8) ----------------------------------------------------
+    RECORDS = ("own", "placements")
+
+    def records_path(self, name):
+        return os.path.join(self.saves, f"{name}.records.json")
+
+    def records(self):
+        """{"own/nauvis.json": text, "placements/nauvis.json": text}: the paste engine's records
+        as they stand, byte for byte."""
+        out = {}
+        for kind in self.RECORDS:
+            d = os.path.join(self.root, "out", kind)
+            if not os.path.isdir(d):
+                continue
+            for f in sorted(os.listdir(d)):
+                if f.endswith(".json"):
+                    with open(os.path.join(d, f), encoding="utf-8", newline="") as fh:
+                        out[f"{kind}/{f}"] = fh.read()
+        return out
+
+    def keep_records(self, name):
+        os.makedirs(self.saves, exist_ok=True)
+        tmp = self.records_path(name) + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump({"save": name, "about": "the paste records of this save state (fkcore.sim)",
+                       "records": self.records()}, fh)
+        os.replace(tmp, self.records_path(name))
+
+    def restore_records(self, name):
+        """The records kept beside save state ``name`` put back (those it has none of removed);
+        a save with none beside it leaves the records as they are. -> a note for the line."""
+        try:
+            with open(self.records_path(name), encoding="utf-8") as fh:
+                recs = json.load(fh).get("records") or {}
+        except (OSError, ValueError):
+            return ""
+        for kind in self.RECORDS:
+            d = os.path.join(self.root, "out", kind)
+            if os.path.isdir(d):
+                for f in os.listdir(d):
+                    if f.endswith(".json") and f"{kind}/{f}" not in recs:
+                        os.remove(os.path.join(d, f))
+        for rel, body in recs.items():
+            kind, _, f = rel.partition("/")
+            if kind not in self.RECORDS or not f or os.path.basename(f) != f:
+                continue
+            d = os.path.join(self.root, "out", kind)
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, f), "w", encoding="utf-8", newline="") as fh:
+                fh.write(body)
+        return f", its paste records put back ({len(recs)} file{'s' if len(recs) != 1 else ''})"
 
     def _lineage(self, name):
         """3.0 (``fkcore.simview``): NAME's parent (the state the running game came from), its
@@ -864,7 +927,8 @@ def play_lines(text):
         from start          the save state it plays from (first, once; else the game as it stands)
         speed 100           ticks 100 times as fast
         at 3600             move on to tick 3600 (``at +600``: 600 ticks on)
-        run 600             600 ticks on
+        at 8:42   at +3m    3.8: game time H:MM (tick 1879200), or 3 game minutes on
+        run 600   run 3m    600 ticks on, or 3 game minutes
         place mine.fkp @0,0   paste mine.fkp @0,0   remove X0,Y0,X1,Y1   decon X0,Y0,X1,Y1
         paste base-s3.fkp @0,0 as base   the paste engine's placement name (3.7.1): the next
                             stage of one design pasted under the same name keeps what stands,
@@ -901,11 +965,29 @@ def play_lines(text):
             args = [_area(args[0])]
         elif verb == "at":
             a = args[0]
-            args = [("+", int(a[1:])) if a.startswith("+") else ("=", int(a))]
+            args = [("+", _ticks(a[1:], i)) if a.startswith("+") else ("=", _ticks(a, i))]
         elif verb in ("run",):
-            args = [int(args[0])]
+            args = [_ticks(args[0], i)]
         out.append((i, verb, args))
     return out
+
+
+def _ticks(word, i=None):
+    """3.8: a time in a playback line -> ticks. ``3600`` is ticks, ``8:42`` game time H:MM (a
+    tick, for ``at``), ``3m`` or ``1.5m`` game minutes (for ``at +3m`` and ``run 3m``)."""
+    where = f"line {i}: " if i is not None else ""
+    try:
+        if ":" in word:
+            h, m = word.split(":")
+            if not (h.isdigit() and m.isdigit() and len(m) == 2 and int(m) < 60):
+                raise ValueError(word)
+            return (int(h) * 60 + int(m)) * 3600
+        if word.lower().endswith("m"):
+            return int(round(float(word[:-1]) * 3600))
+        return int(word)
+    except ValueError:
+        raise SimError(f"{where}a time is ticks (3600), game time H:MM (8:42) or minutes (3m), "
+                       f"got {word!r}") from None
 
 
 def game_command(sim, args):
@@ -922,23 +1004,277 @@ def game_command(sim, args):
     return f"game {args[0]}: {out[:200]}"
 
 
-def play(sim, text, cat, base_dir="."):
-    """Play a script on the planner (``play_lines``). -> the report lines, one per action, each
-    with the tick it acted on."""
+# -- the minute line (3.8, from timeline\tools\tl.py) ---------------------------------------------
+#: the items a minute line counts, in its order (made that minute, from the force's production
+#: statistics); an item the game has no prototype of is left out
+WATCH = ["iron-plate", "copper-plate", "copper-cable", "coal", "stone", "stone-furnace", "lab",
+         "steel-plate", "stone-brick", "electronic-circuit", "advanced-circuit", "processing-unit",
+         "plastic-bar", "sulfur", "battery", "iron-gear-wheel", "engine-unit",
+         "electric-engine-unit", "flying-robot-frame", "low-density-structure",
+         "automation-science-pack", "logistic-science-pack", "military-science-pack",
+         "chemical-science-pack", "production-science-pack", "utility-science-pack",
+         "space-science-pack", "transport-belt", "fast-transport-belt", "underground-belt",
+         "splitter", "inserter", "fast-inserter", "assembling-machine-2", "assembling-machine-3",
+         "electric-furnace", "medium-electric-pole", "big-electric-pole", "roboport",
+         "construction-robot", "logistic-robot", "beacon", "speed-module", "productivity-module",
+         "electric-mining-drill", "pipe", "rail", "rocket-part"]
+#: the entities the probe counts standing (the .jsonl's ``built``)
+BUILT = ["assembling-machine-1", "assembling-machine-2", "assembling-machine-3", "lab",
+         "electric-mining-drill", "transport-belt", "roboport", "electric-furnace",
+         "steel-furnace", "beacon", "oil-refinery", "chemical-plant", "rocket-silo"]
+SHORT = {"automation-science-pack": "red", "logistic-science-pack": "green",
+         "chemical-science-pack": "blue", "military-science-pack": "mil",
+         "production-science-pack": "purple", "utility-science-pack": "yellow",
+         "space-science-pack": "space", "electronic-circuit": "circ", "advanced-circuit": "rc",
+         "processing-unit": "pu", "iron-plate": "fe", "copper-plate": "cu", "steel-plate": "steel",
+         "iron-gear-wheel": "gear", "transport-belt": "belt", "assembling-machine-2": "asm2",
+         "assembling-machine-3": "asm3", "electric-mining-drill": "drill",
+         "medium-electric-pole": "mpole", "big-electric-pole": "bpole", "copper-cable": "cable",
+         "stone-furnace": "sfurn"}
+
+
+def _lua_list(xs):
+    return "{" + ", ".join(f'"{x}"' for x in xs) + "}"
+
+
+#: the probe: what the game did, read once a game minute
+LUA_PROBE = """
+local f, s = game.forces['%s'], game.get_surface('%s')
+local st = f.get_item_production_statistics(s)
+local made = {}
+for _, n in pairs(%s) do if prototypes.item[n] then made[n] = st.get_input_count(n) end end
+local stock, cb, cbt, lb, lbt = {}, 0, 0, 0, 0
+for _, ln in pairs(f.logistic_networks[s.name] or {}) do
+  cb = cb + ln.available_construction_robots; cbt = cbt + ln.all_construction_robots
+  lb = lb + ln.available_logistic_robots; lbt = lbt + ln.all_logistic_robots
+  for _, it in pairs(ln.get_contents()) do stock[it.name] = (stock[it.name] or 0) + it.count end
+end
+local ghosts = s.count_entities_filtered{type = 'entity-ghost'}
+local gh = {}
+for _, g in pairs(s.find_entities_filtered{type = 'entity-ghost'}) do gh[g.ghost_name] = (gh[g.ghost_name] or 0) + 1 end
+local built = {}
+for _, n in pairs(%s) do if prototypes.entity[n] then built[n] = s.count_entities_filtered{name = n} end end
+local cur = f.current_research
+local done = 0
+for _, t in pairs(f.technologies) do if t.researched then done = done + 1 end end
+rcon.print(helpers.table_to_json{tick = game.tick, made = made, stock = stock, ghosts = ghosts,
+  gh = gh, cbots = {cbt - cb, cbt}, lbots = {lbt - lb, lbt}, built = built, techs = done,
+  research = cur and cur.name or '', progress = f.research_progress or 0})
+""" % (FORCE, SURFACE, _lua_list(WATCH), _lua_list(BUILT))
+
+
+def probe(sim):
+    """The game as it stands this minute: {tick, made, stock, ghosts, gh, cbots, lbots, built,
+    techs, research, progress} (an empty Lua table reads as {})."""
+    p = json.loads(sim.lua(LUA_PROBE, timeout=60).strip())
+    for k in ("made", "stock", "gh", "built"):
+        if not isinstance(p.get(k), dict):
+            p[k] = {}
+    return p
+
+
+def hm(tick):
+    """Game time H:MM of a tick."""
+    m = int(tick) // 3600
+    return f"{m // 60}:{m % 60:02d}"
+
+
+def minute_line(p, last):
+    """One game minute: ``8:37 made[fe=452 cu=138] ghosts=1(passive-provider-chest=1) cbots=0/50
+    lbots=0/50 research=low-density-structure 51% techs=51``. ``made`` is what the minute made
+    since ``last`` (the probe a minute before)."""
+    lm = (last or {}).get("made") or {}
+    d = {k: int(p["made"].get(k, 0) - lm.get(k, 0)) for k in WATCH}
+    made = " ".join(f"{SHORT.get(k, k)}={v}" for k, v in d.items() if v)
+    gh = sorted(p["gh"].items(), key=lambda kv: -kv[1])[:5]
+    cb, lb = p.get("cbots") or [0, 0], p.get("lbots") or [0, 0]
+    return (f"{hm(p['tick'])} made[{made}] ghosts={p['ghosts']}"
+            f"({' '.join(f'{SHORT.get(k, k)}={v}' for k, v in gh)}) "
+            f"cbots={cb[0]}/{cb[1]} lbots={lb[0]}/{lb[1]} "
+            f"research={p.get('research') or ''} {float(p.get('progress') or 0):.0%} "
+            f"techs={p.get('techs', 0)}")
+
+
+# -- checkpoints (3.8, from timeline\tools\tl.py) ------------------------------------------------
+CHECKPOINT = "play-"
+
+
+def _norm(raw):
+    """A playback line as its key reads it: no comment, one space between words."""
+    return " ".join(raw.split("#", 1)[0].split())
+
+
+def _reads(verb, args, base_dir, game_dir=None):
+    """The files a playback line reads: a paste's or place's file, a game command's --file."""
+    if verb in ("place", "paste"):
+        p = args[0]
+        return [p if os.path.isabs(p) else os.path.join(base_dir, p)]
+    if verb == "game" and "--file" in args:
+        k = args.index("--file")
+        if k + 1 < len(args):
+            p = args[k + 1]
+            return [p if os.path.isabs(p) else os.path.join(game_dir or base_dir, p)]
+    return []
+
+
+def _file_sha(path):
+    try:
+        with open(path, "rb") as fh:
+            return hashlib.sha1(fh.read()).hexdigest()
+    except OSError:
+        return "?"
+
+
+def play_keys(text, base_dir=".", game_dir=None):
+    """{line number: checkpoint name} for every ``at`` and ``run`` line: ``play-`` and 12 hex of
+    the sha1 of the script up to and including that line (comments and spacing aside) and of the
+    content of every file a line up to it reads, so an edited line or an edited stage file makes
+    the checkpoints from it on stale and keeps those before it."""
+    raw = text.splitlines()
+    h = hashlib.sha1()
+    keys = {}
+    for i, verb, args in play_lines(text):
+        h.update(_norm(raw[i - 1]).encode())
+        for p in _reads(verb, args, base_dir, game_dir):
+            h.update(b"\0" + _file_sha(p).encode())
+        h.update(b"\n")
+        if verb in ("at", "run"):
+            keys[i] = CHECKPOINT + h.copy().hexdigest()[:12]
+    return keys
+
+
+def _lines_path(sim, name):
+    return os.path.join(sim.saves, f"{name}.play.json")
+
+
+def checkpoint(sim, name):
+    """A checkpoint that can be resumed from: its save, its paste records and the lines the play
+    printed up to it all there. -> {line, tick, lines, last} or None."""
+    if not (os.path.exists(sim.save_path(name)) and os.path.exists(sim.records_path(name))):
+        return None
+    try:
+        with open(_lines_path(sim, name), encoding="utf-8") as fh:
+            got = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    return got if isinstance(got.get("lines"), list) else None
+
+
+def resume_point(sim, steps, keys):
+    """The newest ``at``/``run`` line whose checkpoint still matches. -> (step index, its
+    checkpoint name, its checkpoint) or None."""
+    for k in range(len(steps) - 1, 0, -1):
+        name = keys.get(steps[k][0])
+        if name:
+            cp = checkpoint(sim, name)
+            if cp is not None:
+                return k, name, cp
+    return None
+
+
+def _game_dir(sim):
+    g = os.path.join(os.path.dirname(sim.root), "game")
+    return g if os.path.isdir(g) else None
+
+
+def _time(sim, now, target, last, say, probes):
+    """Run the game from ``now`` to ``target`` a game minute at a time, a minute line at each
+    minute's end. -> (the report, the tick it stands at, the last probe)."""
+    t0, extra, start = time.time(), [], now
+    while now < target:
+        n = min(3600 - now % 3600, target - now)
+        at, rep = sim.run(ticks=n)
+        if not rep.startswith("sim: ran"):
+            extra.append(rep)                      # explore mode's round lines
+        if at != now + n:                          # explore mode ended the round or moved on
+            now = at
+            break
+        now = at
+        if now % 3600 == 0:
+            try:
+                p = probe(sim)
+            except (OSError, ValueError, link.LinkError, SimError) as exc:
+                say(f"{hm(now)} probe: {exc}")
+                continue
+            say(minute_line(p, last))
+            if probes:
+                probes(p)
+            last = p
+    rep = (f"sim: ran {now - start} ticks to tick {now} in {time.time() - t0:.1f} s"
+           if now != start else f"sim: at tick {now}")
+    return "\n".join([rep] + extra), now, last
+
+
+def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None):
+    """Play a script on the planner (``play_lines``). -> the lines it printed: one per action,
+    each with the game time and tick it acted on, and one per game minute while time runs
+    (``minute_line``). ``say(line)`` gets each line as it comes, ``probes(dict)`` each minute's
+    probe.
+
+    3.8: a script that starts ``from SAVE`` leaves a checkpoint at every ``at`` and ``run`` line
+    (``play_keys``: save state ``play-<12 hex>`` with the paste records beside it, and the lines so
+    far), and a rerun loads the newest checkpoint whose key still matches, prints the lines that
+    run printed up to it, and plays on from there. ``fresh``: from the top all the same. The play
+    adds nothing to a file and judges nothing: its lines are what the game did."""
     steps = play_lines(text)
-    lines = []
-    for i, verb, args in steps:
+    lines, history = [], []
+
+    def out(line, keep=True):
+        lines.append(line)
+        if keep:
+            history.append(line)
+        if say:
+            say(line)
+    keys = play_keys(text, base_dir, _game_dir(sim)) if steps and steps[0][1] == "from" else {}
+    if not keys and any(v in ("at", "run") for _i, v, _a in steps) and \
+            not (steps and steps[0][1] == "from"):
+        out("play: no `from` line, so no checkpoints (it plays on the game as it stands)", False)
+    first, last = 0, None
+    got = resume_point(sim, steps, keys) if keys and not fresh else None
+    if got:
+        k, name, cp = got
+        i = steps[k][0]
+        loaded = sim.load(name) if sim.state() else sim.start(name)
+        out(f"play: resumed from line {i}'s checkpoint {name} (tick {cp.get('tick')}): {loaded}",
+            False)
+        out(f"play: lines 1-{i} as they played before:", False)
+        for line in cp["lines"]:
+            out(line)
+        last = cp.get("last")
+        speeds = [a[0] for _i, v, a in steps[:k + 1] if v == "speed"]
+        if speeds:
+            out(f"play: {sim.speed(speeds[-1])}, as line "
+                f"{[ii for ii, v, _a in steps[:k + 1] if v == 'speed'][-1]} set it", False)
+        first = k + 1
+    for i, verb, args in steps[first:]:
         if verb == "from":
-            lines.append(sim.load(args[0]) if sim.state() else sim.start(args[0]))
+            out(sim.load(args[0]) if sim.state() else sim.start(args[0]))
             continue
         tick = sim.tick()
         if verb == "speed":
             got = sim.speed(args[0])
-        elif verb == "at":
-            kind, t = args[0]
-            got = sim.run(ticks=t)[1] if kind == "+" else sim.run(until=t)[1]
-        elif verb == "run":
-            got = sim.run(ticks=args[0])[1]
+        elif verb in ("at", "run"):
+            if verb == "at":
+                kind, t = args[0]
+                target = tick + t if kind == "+" else t
+            else:
+                target = tick + args[0]
+            if target < tick:
+                raise SimError(f"line {i}: tick {target} ({hm(target)}) is past: the game is at "
+                               f"{tick} ({hm(tick)})")
+            if last is None:
+                try:
+                    last = probe(sim)
+                except (OSError, ValueError, link.LinkError, SimError):
+                    last = None
+            got, now, last = _time(sim, tick, target, last, out, probes)
+            if i in keys:
+                try:
+                    sim.save(keys[i], records=True)
+                    got += f"; checkpoint {keys[i]}"
+                except SimError as exc:
+                    got += f"; no checkpoint ({exc})"
+                    keys.pop(i)
         elif verb in ("place", "paste"):
             path = args[0] if os.path.isabs(args[0]) else os.path.join(base_dir, args[0])
             got = (sim.place if verb == "place" else sim.paste)(
@@ -951,6 +1287,11 @@ def play(sim, text, cat, base_dir="."):
             got = game_command(sim, args)
             sim.explore_game(args)
         else:
-            got = sim.save(args[0])
-        lines.append(f"[{i:>3}] tick {tick:>8}  {got}")
+            got = sim.save(args[0], records=True)
+        out(f"[{i:>3}] {hm(tick):>6} tick {tick:>8}  {got}")
+        if verb in ("at", "run") and i in keys:
+            tmp = _lines_path(sim, keys[i]) + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump({"line": i, "tick": now, "lines": history, "last": last}, fh)
+            os.replace(tmp, _lines_path(sim, keys[i]))
     return lines

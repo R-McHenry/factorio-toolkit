@@ -1664,7 +1664,7 @@ def _sim(a, cat):
         elif v == "saves":
             print("save states: " + (", ".join(s.names()) or "none"))
         elif v == "save":
-            print(s.save(one("NAME")))
+            print(s.save(one("NAME"), records=True))
         elif v == "load":
             print(s.load(one("NAME")))
         elif v == "speed":
@@ -1684,10 +1684,28 @@ def _sim(a, cat):
             area = simmod._area(one("X0,Y0,X1,Y1"))
             print(s.remove(area) if v == "remove" else s.decon(area))
         elif v == "play":
-            path = one("SCRIPT")
+            # 3.8: checkpoints at every at/run line (--fresh: from the top all the same), and a
+            # line a game minute, into SCRIPT's .log and its probes into SCRIPT's .jsonl
+            fresh = "--fresh" in rest
+            rest = [w for w in rest if w != "--fresh"]
+            path = one("SCRIPT [--fresh]")
             with open(path, encoding="utf-8") as fh:
                 text = fh.read()
-            print("\n".join(simmod.play(s, text, cat, os.path.dirname(os.path.abspath(path)))))
+            stem = os.path.splitext(os.path.abspath(path))[0]
+            with open(stem + ".log", "a", encoding="utf-8") as logf, \
+                    open(stem + ".jsonl", "a", encoding="utf-8") as jf:
+                def say(line):
+                    print(line, flush=True)
+                    logf.write(line + "\n")
+                    logf.flush()
+
+                def probes(p):
+                    jf.write(json.dumps(p) + "\n")
+                    jf.flush()
+                say(f"== {os.path.basename(path)} {time.strftime('%Y-%m-%d %H:%M')}"
+                    + (" --fresh" if fresh else ""))
+                simmod.play(s, text, cat, os.path.dirname(os.path.abspath(path)), fresh=fresh,
+                            say=say, probes=probes)
         elif v == "explore":
             print("\n".join(_explore(s, rest)))
         elif v == "explore-game":
