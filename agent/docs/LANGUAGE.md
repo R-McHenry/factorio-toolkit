@@ -218,11 +218,14 @@ On a short line the cells nearest the feed run full and the last ones get what i
 - A machine is on at most one net per item and direction, except that a single machine may
   take one item from several nets, each carrying only that item (`CircuitCell`'s circuit
   assemblers take cable from two cable assemblers). `two-nets` says where this is broken.
-- Several drivers merge onto a net; several consumers split off it; the router lays the
-  splitters. A net that carries more than one lane (7.5/s on yellow) is laid on both lanes of
-  its belt: the router splits its drivers into two groups and side-loads each onto its lane, then
-  runs both lanes to every consumer; `width 2` asks for it outright. One driver brings one lane,
-  except a two-sided MinerRow.
+- Several drivers join a net on one belt: the first driver's belt runs to every consumer and
+  each other driver joins it where that is cheapest, side-loaded onto it, into the back of a
+  belt nothing feeds, or by an inserter straight onto it (the route line says `lane search (N
+  drivers on one tree: ...)`). Several consumers split off it; the router lays the splitters. A
+  net that carries more than one lane (7.5/s on yellow) is laid on both lanes of its belt: its
+  drivers fill one lane and then the other, and both lanes run to every consumer; `width 2` asks
+  for it outright. One driver brings one lane, except a two-sided MinerRow. A net added to later
+  (a new driver in the next build) joins what stands the same way.
 - Two or more items on one net is a **sushi** net: it runs while each item comes no faster than it
   is used (`CLOG` otherwise); into a machine it must take every item (`SUSHI_SINK`); into a chest
   the chest goes best without `limit=` (`SUSHI_LIMIT`) with the limit at each maker. One inserter

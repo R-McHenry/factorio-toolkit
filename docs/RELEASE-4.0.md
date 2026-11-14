@@ -1,0 +1,42 @@
+# 4.0.0: the lane router routes (2026-11-14)
+
+PLAN-4.0 part N (`docs\DESIGN-LANE-ROUTER.md`): pairs, wide nets and plain nets of several
+drivers are lane-state jobs (`fkcore\lanesearch.py`, the kernel's `lane.rs`), and every side-load,
+drop and tap they lay is a row of the one physics table (`lanephys`). Rory, 11-14: "A move that
+does sideloading is just a patch fix", and growth from `a -> b` to `a, x -> b` should come out of
+the router itself, grown build by build or routed once with `dnp` on the later parts.
+`claude/40-lanes2` (held 11-09 at WIP `7bf34ae`) with main 3.9.5 merged in. Kernel fkroute 0.5.0.
+`compiled.ROUTER` 4.0: every stored unit is laid again once.
+
+- **Pairs and wide nets are one lane job each** (N3): `pairs.route_lanes` runs `lanesearch.route`
+  in both net orders with up to four meet points; the 48-part enumeration is gone. A wide net's
+  drivers fill one lane and then the other, counted where their items reach the goals
+  (`LaneTree.tokens`, `end_loads`), and a driver's entries are masked by the goal lanes they lead
+  to (`lane_map`). test_width2's furnace lines: 15.0/s on both lanes, one-sided and two-sided.
+- **Several drivers, one tree** (`route._lane_hub`): a plain net with two or more drivers was the
+  hub search, every driver merged by splitters into one trunk. Now the first driver's tree runs to
+  every consumer and each other driver attaches where the search finds it cheapest: a side-load
+  onto the tree, straight into an unfed root's back, or a drop onto a tree belt. The route line says
+  `lane search (N drivers on one tree: K side-loads)`. The hub search is the fallback, and stays
+  for drills and ports with lane needs. On five cases (test_route's three, the staging design,
+  lab-kxm's `mix`): 193 carriers either way, 4 splitters against 10, every pair connected.
+- **The staging forms** (`tests\test_lane_growth.py`, `tools\lane_growth_demo.py`): `a -> b`,
+  `a -> b, c`, `a, x -> b, c`. Grown with what stands pinned: `c` forks by a splitter, `x`
+  side-loads onto `a`'s belt, each build only adds (the fork's splitter takes one belt's tile).
+  Routed once with `dnp c, x`, then `dnp x`, then none: one side-load, no merge, each stage only
+  adds.
+- **Fixed on the way:** a leg never lays two pieces on one tile at an attachment either (a drop
+  root's leg looped over its own first tile; both legs); a lane pin no longer balances rates (it
+  needs its stub); a machine the tree taps is tapped once; a belt holding one net of a pair on one
+  lane is that net's own in the record, and a stub is written as the belt it feeds (blue6's
+  LANE-MIX, busbase's and red-chain's SPILL); a wide net is written `X|X` / `X` as 2.0.54 wrote it.
+- **Docs:** LANGUAGE's net rules say how several drivers join; EXAMPLES re-quotes blue6,
+  compact-mall and red-chain (summaries, store hashes); lab-kxm's golden is regenerated.
+- **Not yet:** a driver added to a standing route is still patched by `_patch_net` (2.0's
+  side-load onto the standing belt), not routed with the standing belt as a host (N2); the
+  reversed tree (one belt-end consumer, several drivers) still merges by splitters.
+- Checked: test_lane_state, test_lanes_pairs, test_lane_goal, test_port_pairs, test_width2,
+  test_split_lanes, test_lane_growth, test_route, test_compiled and test_native with
+  `FK_NATIVE=check`; test_route_units, test_design, test_stacks, test_smelter_array, test_circuits,
+  test_hand_sizing, test_route_taps,
+  test_examples_docs. test_dnp's scaling-row case fails as it does on 3.9.4.

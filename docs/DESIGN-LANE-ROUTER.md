@@ -101,6 +101,45 @@ Today's join is one layout of this: A side-loads an empty stub, B side-loads the
 the other side (or rides A's belt); both come out of the search, with no join tile, `reserved`
 behind, stub belt or `no_bend` named anywhere.
 
+**As built in N3 (wave 2).** Routing A's whole tree first and B against it is myopic where
+B's drivers are far from A's natural path (the old join placed its root by the summed walking
+distances of both nets and the consumers, a three-terminal shortcut). So a job may carry a
+**waypoint** (`Way`: a tile, a heading, a need in lanes, non-terminal): the first net's stem
+must pass it holding its lane alone, and the tree goes on from there; `pairs.route_lanes` tries
+no waypoint and `joins()`' best four candidates, both net orders, and keeps the cheapest by the
+search's own prices. Two more moves fell out of the physics: the **meet at the end** (a Fixed
+end reached by a turn holding the net on both lanes is provisionally met when the goal names the
+other net on the other lane and that flank is free; the other net's entry there, allowed at a
+chain's end, makes the turn a two-sided side-load and the table puts each net on its lane), and
+**stub pruning** (where both nets side-load one belt, `lanephys.fed` says the empty root behind
+it changes nothing, so it is taken out and the belt roots the tree as a `joint`). A stub's target
+stays a plain belt (an entrance side-loaded loses a lane, so it never starts a tunnel), a move
+that blocks a lane carrying items is no move, drops use the short hands first (a long hand
+only where no short one routes, or where the driver's flow fits one), a source gets as many
+drops as `route._link_k` sizes, a tap of a wide net or a pair wants the lanes its belt ends want
+(`Tap.need`), and a wide net's drivers fill one lane up to its capacity and then the other
+(`LaneJob.rates`, `cap`), which replaces 2.0.54's two groups by rate.
+
+**As built in 4.0 (wave 3).** A wide net's lane loads are counted where the items reach the
+goals, not where a driver attaches: `LaneTree.tokens` traces each driver's items by the same rows
+as `propagate` (each driver a label of its own), `end_loads` sums their rates per lane at the goals
+met, and `lane_map` gives, for each lane of each tree belt, the goal lanes its items end on (edge
+by edge, `lanephys.fed` with every feed of the child as it stands). A driver's entries and drops
+are masked by the goal lanes they lead to (a branch that side-loads downstream moves its lanes),
+first the full lane's, then the other's, then none; where its items still reach the full lane the
+next mask is tried. A leg never lays two pieces on one tile, an attachment included (`_tiles_apart`
+on the attach path, the kernel too: a drop root's leg looped back over its own first tile, two
+belts on one tile, which the judge then saw as a broken route). **A plain net of several drivers**
+(the old hub: every driver merged by splitters into one trunk) is one lane-state job
+(`route._lane_hub`): its first driver's tree to every consumer, every other driver attached by the
+table's moves, its belt ends' goals `Fixed(need=(ANY, ANY), nets={1})`; a machine the tree taps is
+tapped once (an attaching driver's leg goes into the tree or a goal not met yet); the hub search is
+the fallback where the lane search finds no route (and stays for drills and ports with lane
+needs). A later build that adds a driver to a route that stands is still the patch's
+(`_patch_net`, 2.0: the new driver side-loaded onto the standing belt, judged by `connect`), not
+yet the lane search over the standing route as a host (N2); `tests/test_lane_growth.py` shows the
+grown and the routed-once forms end alike.
+
 ## 6. Where it lives in 3.x
 
 - A unit routes its nets once with a store; a job is one `NetJob` (a pair's `parts`, a wide
@@ -124,7 +163,10 @@ behind, stub belt or `no_bend` named anywhere.
 - *The state cap:* one job per search (a pair or a wide net); m2m and ribbons keep their lane
   handling until N5.
 - *Templates' lane goals at their ports:* not in this release.
-- *Not yet in the search (wave 2):* a splitter branch off a host's belt and the splitter merge
-  (October A6e), riding through a splitter, a drop onto a host whose chain the kernel then
-  follows, FOREIGN passengers carried off a host (a ride leaves only when the net is alone
-  aboard), pres/hist on lane slots, rip-up and re-route (steiner's improve rounds).
+- *Not yet in the search (after wave 2):* a splitter branch off a host's belt and the splitter
+  merge (October A6e), riding through a splitter as a chosen move, a drop onto a host whose
+  chain the kernel then follows, FOREIGN passengers carried off a host (a ride leaves only when
+  the net is alone aboard), rip-up and re-route (steiner's improve rounds), hosts from other
+  nets' standing carriers (N2's labels per unit; today a job's hosts are its own trees), and
+  with them the `(tile, lane)` holds of a ride in negotiation (N4 keyed the resources; nothing
+  rides across nets yet, so no two nets hold one tile).
