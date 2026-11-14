@@ -265,6 +265,44 @@ class UnitsTest(unittest.TestCase):
         self.assertEqual(len({p.key for p in poles}), len(poles))
         self.assertTrue(all(p.key.startswith("power/p") for p in poles))
 
+    def _rows(self, dnp_units):
+        text = ""
+        for k, dx in enumerate((0, 20, 40)):
+            for line in ROW.strip().splitlines():
+                _e, key, name, pos, *rest = line.split()
+                x, y = pos.split(",")
+                more = " dnp=1" if k in dnp_units else ""
+                text += f"e u{k}/{key} {name} {float(x) + dx},{y} {' '.join(rest)}{more}\n"
+        units = [(f"u{k}", (dx, 0, dx + 12, 7), ("Row", 0)) for k, dx in enumerate((0, 20, 40))]
+        return L(text, "52x7"), units
+
+    def _built_grid(self, lay, poles, dnp_units):
+        # what stands in the game: the built entities and the built poles only
+        built = fkp.loads(fkp.dumps(lay))
+        built.entities = {k: e for k, e in lay.entities.items()
+                          if int(k[1]) not in dnp_units}
+        return audit(built, [p for p in poles if not p.attrs.get("dnp")])
+
+    def test_a_twin_with_other_cells_built_is_not_alike(self):
+        # 4.0.1 (onebase 11-13, the Science island): the twin key left out each entity's dnp,
+        # so a built unit alike to an all-DNP one laid first took its DNP poles (its machines
+        # dark in the game), and a DNP unit alike to a built one took built poles for nothing
+        from fkcore.cover import cover_power_units
+        for dnp in ({0}, {1}):
+            lay, units = self._rows(dnp)
+            poles, rep = cover_power_units(lay, CAT, units)
+            self.assertEqual(rep.units, (2, 1), dnp)
+            for k, dx in enumerate((0, 20, 40)):
+                inside = [p for p in poles if dx <= p.x < dx + 12 and 0 <= p.y < 7]
+                marks = {bool(p.attrs.get("dnp")) for p in inside}
+                if k in dnp:
+                    self.assertIn(True, marks, (dnp, k))
+                else:
+                    self.assertEqual(marks, {False}, (dnp, k))
+            # in the game the built units are powered and one grid, through built poles only
+            # (the second onebase gap: a DNP pole is no wire)
+            self.assertEqual(self._built_grid(lay, poles, dnp), ([], 1), dnp)
+
     def test_an_entity_no_spot_inside_its_unit_powers_is_a_check_line(self):
         # 43-hierarchy (PLAN-ORGANIC D3; FRICTION 11-08): a beacon filling its sealed cell's
         # frame leaves no pole spot inside it. That crashed `_why_not` (size None for a cell);
