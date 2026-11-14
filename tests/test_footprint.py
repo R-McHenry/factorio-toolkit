@@ -430,5 +430,35 @@ class SourceRegionTest(unittest.TestCase):
                      echo=lambda _l: None, link=False)
 
 
+class LookFootprintTest(unittest.TestCase):
+    """PLAN-FOOTPRINT wave 2: ``fk look --fp EXPR`` draws a footprint as a layer of its own (~ on
+    free ground, @ over what stands), and ``--layers frames`` / ``terrain`` are footprints."""
+
+    def _look(self, *args):
+        import subprocess
+        import sys
+        game = os.path.join(os.path.dirname(__file__), "..", "games", "redgreen")
+        root = os.path.join(os.path.dirname(__file__), "..")
+        p = subprocess.run([sys.executable, "-m", "fkcore", "look", game, *args], cwd=root,
+                           capture_output=True, text=True, timeout=120)
+        return p.returncode, p.stdout, p.stderr
+
+    def test_fp_layer_text(self):
+        code, out, err = self._look("--area", "10,26,46,36", "--fp", "box:20,29,40,33")
+        self.assertEqual(code, 0, err)
+        rows = out.split("fp box:20,29,40,33: design, x 10..45, y 26..35\n", 1)[1].splitlines()
+        self.assertEqual(rows[3], "   29 ...v.v....@~~~~~~@@@@@@~~~~~~~..v<<<")   # y 29: x 20..39
+        self.assertIn("fp box:20,29,40,33: 80 tiles, 80 of this look's cells; ~ on free ground, "
+                      "@ over what stands", out)
+
+    def test_frames_layer_and_refusals(self):
+        code, out, err = self._look("--area", "0,0,80,60", "--zoom", "4", "--layers", "frames")
+        self.assertEqual(code, 0, err)
+        self.assertIn("fp frame:*:", out)
+        code, _out, err = self._look("--fp", "live")
+        self.assertNotEqual(code, 0)
+        self.assertIn("draws no live footprint", err)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -248,14 +248,37 @@ def _world(a, cat, what, body):
     return 0
 
 
-def _view(a):
-    """The look's vision.View from --zoom, --layers and --image; exits with the reason."""
+#: PLAN-FOOTPRINT wave 2: look layers that are footprints: --layers terrain / frames
+_FP_LAYERS = {"terrain": ("water", "cliffs", "ore"), "frames": ("frame:*", "hull:*")}
+
+
+def _view(a, cat=None):
+    """The look's vision.View from --zoom, --layers, --image and (PLAN-FOOTPRINT wave 2) --fp;
+    exits with the reason. ``--layers terrain`` and ``frames`` are footprints (``_FP_LAYERS``)."""
     from . import vision
+    names = [n.strip() for n in (a.layers or "").split(",") if n.strip()]
+    exprs = list(getattr(a, "fp", None) or [])
+    for n in [n for n in names if n in _FP_LAYERS]:
+        exprs += list(_FP_LAYERS[n])
+    names = [n for n in names if n not in _FP_LAYERS]
     try:
-        layers = vision.parse_layers(a.layers)
+        layers = vision.parse_layers(",".join(names))
     except ValueError as exc:
-        raise SystemExit(f"error: look --layers: {exc}")
-    return vision.View(a.zoom, layers, a.image)
+        raise SystemExit(f"error: look --layers: {exc} (or terrain, frames: footprints)")
+    fps = []
+    if exprs:
+        from . import footprint as fpmod
+        src = fpmod.Sources(a.game, cat)
+        for expr in exprs:
+            if fpmod.has_live(expr):
+                raise SystemExit(f"error: look --fp {expr}: a look draws no live footprint; "
+                                 "fk fp ... --save NAME on the host, then look --fp NAME")
+            try:
+                f = fpmod.evaluate(expr, src)
+            except fpmod.FootprintError as exc:
+                raise SystemExit(f"error: look --fp {expr}: {exc}") from None
+            fps.append((expr, frozenset(f.tiles())))
+    return vision.View(a.zoom, layers, a.image, tuple(fps))
 
 
 def _area_or_placement(game, text, surface=None):
@@ -314,7 +337,7 @@ def _is_free(game, surface):
 def _look_world(a, cat):
     from . import look
     area, head, rec = _area_or_placement(a.game, a.area)
-    view = _view(a)
+    view = _view(a, cat)
     surface = rec.surface if rec is not None else getattr(a, "surface", None)
     force = _surface_force(a.game, surface)[0] if surface else None
     return _world(a, cat, "look --source world", lambda r: ([head] if head else []) + look.run(
@@ -727,7 +750,7 @@ def _look(a, cat):
     box, head, _rec = _area_or_placement(a.game, a.area, sf.name)
     if head:
         print(head)
-    view = _view(a)
+    view = _view(a, cat)
     if not view.plain:
         from . import scene, vision
         box = box or look.default_area(s, cat)
@@ -2329,10 +2352,15 @@ def main(argv=None):
     lk.add_argument("--zoom", type=int, default=1, choices=(1, 2, 4, 8, 16, 32),
                     help="tiles a cell (2.1): 1 draws every tile; from 8 up, a map with plots")
     lk.add_argument("--layers", default="", metavar="NAME[,NAME]|all",
-                    help="robots, power, defense, pollution, pipes, recipes, tags, or all")
+                    help="robots, power, defense, pollution, pipes, recipes, tags, or all; "
+                         "terrain (water, cliffs, ore) and frames (every frame and hull) are "
+                         "footprints (PLAN-FOOTPRINT)")
     lk.add_argument("--image", nargs="?", const="", default=None, metavar="PATH",
                     help="write a PNG instead of the text renders (default "
                          "<game>/out/look-X0_Y0_X1_Y1-zN.png) and print its path")
+    lk.add_argument("--fp", action="append", default=[], metavar="EXPR",
+                    help="PLAN-FOOTPRINT: draw a footprint (a saved name or an expression, fk fp) "
+                         "as a layer of its own; give it again for more")
     fp = sub.add_parser("fp", description="PLAN-FOOTPRINT: a footprint (a set of surface tiles) "
                         "named by an expression, drawn as text or a PNG, and saved: fk fp "
                         "\"net:coal^2 - water\" --image --save corridor")
