@@ -60,6 +60,7 @@ def merge(flat, js):
             job.owners += part.owners
             job.anchors.update(part.anchors)
         job.parts = (left, right, pair)
+        job.alone = _alone_ends(flat, pair, a, b)
         # 2.0.48: a pair that comes in paired (a stack cell's paired port drives the pair itself)
         # needs no driver of each lane's own
         missing = [] if pair.starts else [p.net for p in (left, right) if not p.drivers()]
@@ -67,6 +68,27 @@ def merge(flat, js):
             job.skip = (f"net {' and '.join(missing)} of the pair {key} has no driver role "
                         "placed")
         js[key] = job
+
+
+def _alone_ends(flat, pair, a, b):
+    """{(goal tile, heading): "l" | "r"} the pair's belt ends that take one net's item alone (a
+    column's one-item pass-through ``b_out`` beside the cells' paired port: 3.2.4's pair-leak).
+    The pair's consumers come to its job under the pair's name, so the port says which."""
+    out = {}
+    items = {"l": set(flat.nets[a].items) if a in flat.nets else set(),
+             "r": set(flat.nets[b].items) if b in flat.nets else set()}
+    for name, rows in pair.anchors.items():
+        path, _dot, role = name.rpartition(".")
+        port = flat.ports.get(f"{path}/{role.rstrip('!')}")
+        if port is None or port.right is not None or len(port.items) != 1:
+            continue
+        side = [s for s, its in items.items() if port.items[0] in its]
+        if len(side) != 1:
+            continue
+        for row in rows:
+            if row[0] == "in" and len(row) == 2:          # a belt end: (side, (tile, heading))
+                out[(tuple(row[1][0]), row[1][1])] = side[0]
+    return out
 
 
 def _step(t, h, k=1):
@@ -182,10 +204,13 @@ _MEETS = 4           # meet points tried per order, from ``joins``
 A_, B_ = 1, 2        # the ids of a pair's nets in its LaneJob (left, right)
 
 
-def lane_job(job, cat=None):
+def lane_job(job, cat=None, flip=False):
     """A pairs NetJob (parts (left, right, pair)) as a ``lanesearch.LaneJob``: ids 1 (left) and 2
     (right), their belt ends carrying themselves on both lanes, their machine drivers, the pair's
-    consumers as goals in lanes; a wide net or a lane pin is one id. -> (job, "") or (None, why)."""
+    consumers as goals in lanes; a wide net or a lane pin is one id. An end that takes one net's
+    item alone (``NetJob.alone``) wants that net and nothing else: on both lanes where the net
+    comes in on a belt, else on the lane a drop gives it (``flip``: the other one).
+    -> (job, "") or (None, why)."""
     from . import lanesearch as ls
     left, right, pair = job.parts
     if left.drops or right.drops:
@@ -225,7 +250,17 @@ def lane_job(job, cat=None):
         k_of = {key: routemod._link_k(job.net, need=sum(
             routemod._NEED.get((n, key, "in"), 0.0) for n in nets) or None)
             for key, _r in pair.taps}
-    goals = [ls.Fixed(f"g{i}", t, h, need) for i, (t, h) in enumerate(pair.goals)]
+    alone = {} if (job.wide or job.pin) else (getattr(job, "alone", None) or {})
+
+    def need_of(t, h):
+        side = alone.get((tuple(t), h))
+        if side is None:
+            return need
+        me, part = (A_, left) if side == "l" else (B_, right)
+        if part.starts:
+            return (me, me)
+        return (ls.EMPTY, me) if flip else (me, ls.EMPTY)
+    goals = [ls.Fixed(f"g{i}", t, h, need_of(t, h)) for i, (t, h) in enumerate(pair.goals)]
     goals += [ls.Tap(key, rect, ids, k_of[key], routemod._HANDS[-1], need=need)
               for key, rect in pair.taps]
     if not goals:
@@ -267,26 +302,33 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
     for p in (left, right):                     # a wide net's or a pin's groups: the net's items
         if not p.items:
             p.items = job.items
-    lj, why = lane_job(job, cat)
-    if lj is None:
-        return None, why
     one = job.wide or job.pin
     meets = [None]
     if not one and left.drivers() and right.drivers():
         meets += joins(grid, left, right, pair, job.ends())[:_MEETS]
     best, why = None, None
-    for order in ([(A_,)] if one else [(A_, B_), (B_, A_)]):
-        for hub in meets:
-            goals = list(lj.goals)
-            if hub is not None:
-                goals.append(ls.Way("meet", hub[0], (A_, B_), nets={order[0]}, edir=hub[1]))
-            res = ls.route(grid, lj.with_goals(goals),
-                           limit=limit, orders=[order])
-            if res.problems:
-                why = why or "; ".join(res.problems)
-                continue
-            if best is None or res.cost < best[0].cost:
-                best = (res, hub)
+    # an end of one net alone whose net comes from machines wants it on the lane their drops
+    # give it: the one lane first, the other where that routes nothing
+    dropped = not one and any(not (left if s == "l" else right).starts
+                              for s in (job.alone or {}).values())
+    for flip in ((False, True) if dropped else (False,)):
+        lj, why0 = lane_job(job, cat, flip)
+        if lj is None:
+            return None, why0
+        for order in ([(A_,)] if one else [(A_, B_), (B_, A_)]):
+            for hub in meets:
+                goals = list(lj.goals)
+                if hub is not None:
+                    goals.append(ls.Way("meet", hub[0], (A_, B_), nets={order[0]}, edir=hub[1]))
+                res = ls.route(grid, lj.with_goals(goals),
+                               limit=limit, orders=[order])
+                if res.problems:
+                    why = why or "; ".join(res.problems)
+                    continue
+                if best is None or res.cost < best[0].cost:
+                    best = (res, hub)
+        if best is not None:
+            break
     if best is None:
         return None, why or "no order of the pair routes"
     res, hub = best

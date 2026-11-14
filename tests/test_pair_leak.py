@@ -1,71 +1,73 @@
 """49-pairleak (Rory, 2026-11-09, the T6 lab field: "the different materials are getting mixed
 onto one lane"): two nets that meet at a cell's paired port are one belt wherever they go (the
-implied ``lanes A | B``); a net of them that also ends at a one-item belt end is served from that
-belt by a splitter with both lanes. The elaborator says so (``pair-leak``); a paired pass-through
-draws nothing."""
+implied ``lanes A | B``), and a net of them that also ends at a one-item belt end (a column's
+pass-through ``r_out``) was served from that belt by a splitter with both lanes. 3.2.4 had the
+elaborator name it (``pair-leak``); 4.0.5: the lane router serves such an end with its own net
+alone (``NetJob.alone``, ``pairs.lane_job``), so the lanes come out right and no line is said."""
+import os
+import shutil
+import tempfile
 import unittest
 
-from fkcore import lang
+from fkcore import flow, fkp, lanes
 from fkcore.catalog import Catalog
-from fkcore.elaborate import elaborate
 
 CAT = Catalog.load()
-
-CELL = """
-module Cell size 3x3 {
-  port i : in iron-plate | copper-plate @s1
-  port o : out iron-plate | copper-plate @n1
-  stack i -> o
-  box = Chest<provider> @(1, 1)
-  net a items iron-plate: i -> box, o
-  net c items copper-plate: i -> box, o
-  lanes a | c
-}
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = """import LabColumn from "cells.fk"
+red   = Chest<requester, item=automation-science-pack, rate=1/s> @(0, 21)
+green = Chest<requester, item=logistic-science-pack, rate=1/s> @(0, 24)
+col = Stack<cell=LabColumn, n=2> @(4, 0)
+net r: red -> col.r_in
+net g: green -> col.g_in
 """
-
-SPLIT = CELL + """
-module Col size 5x8 {
-  port a_in  : in  iron-plate @w5
-  port a_out : out iron-plate @e5
-  port c_in  : in  copper-plate @w6
-  port c_out : out copper-plate @e6
-  stack a_in -> a_out, c_in -> c_out
-  cells = Stack<cell=Cell, n=2> @(1, 0)
-  net a: a_in -> cells.i, a_out
-  net c: c_in -> cells.i, c_out
-}
-col = Col @(0, 0)
-"""
-
-PAIRED = CELL + """
-module Col size 5x8 {
-  port ac_in  : in  iron-plate | copper-plate @w5
-  port ac_out : out iron-plate | copper-plate @e5
-  stack ac_in -> ac_out
-  cells = Stack<cell=Cell, n=2> @(1, 0)
-  net a items iron-plate:   ac_in -> cells.i, ac_out
-  net c items copper-plate: ac_in -> cells.i, ac_out
-  lanes a | c
-}
-col = Col @(0, 0)
-"""
+SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
+          "route --only stale\nreport_checks\nwrite_layout\n")
 
 
-def leaks(src):
-    f = lang.parse(src)
-    flat = elaborate(f, dict(f.modules), CAT, "t")
-    return [c for c in flat.checks if c.code == "pair-leak"]
+class LabFieldTest(unittest.TestCase):
+    """The kickoff template's LabColumn, two stacked: red and green on one-item pass-throughs,
+    both feeding the lab cells' paired port."""
 
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix="fkpairleak-")
+        self.addCleanup(shutil.rmtree, self.dir, True)
+        shutil.copy(os.path.join(ROOT, "kickoff", "template", "game", "cells.fk"), self.dir)
+        for name, text in (("t.fk", SRC), ("nauvis.build.fkb", SCRIPT),
+                           ("nauvis.surface", "surface nauvis\nterrain none\n"
+                                              "place t = t plot 0,0 40x30\n")):
+            with open(os.path.join(self.dir, name), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+        code, self.ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
+                                  echo=lambda _l: None)
+        self.assertEqual(code, 0)
 
-class PairLeakTest(unittest.TestCase):
-    def test_one_item_pass_throughs_beside_an_implied_pair_leak(self):
-        got = leaks(SPLIT)
-        self.assertEqual(sorted(c.where for c in got), ["net col/a", "net col/c"])
-        self.assertIn("col.a_out, which takes iron-plate alone", got[0].msg + got[1].msg)
-        self.assertIn("copper-plate goes there too", got[0].msg + got[1].msg)
+    def test_no_pack_reaches_the_other_packs_pass_through(self):
+        codes = sorted({c.code for _s, c in self.ctx.checks})
+        self.assertNotIn("LANE-MIX", codes)
+        self.assertNotIn("pair-leak", codes)
+        # the trace over the laid field: each one-item pass-through carries its own pack only
+        lay = fkp.load(os.path.join(self.dir, "t.fkp"))
+        ents = list(lay.entities.values())
+        flat = self.ctx.flats["t"]
+        makes = {k: set(m.makes) for k, m in flat.machines.items() if k.startswith(("red", "green"))}
+        got = lanes.contents(lanes.build(ents, CAT), CAT, makes=makes)
+        seen = {"r": set(), "g": set()}
+        for e in ents:
+            net = e.attrs.get("net") or ""
+            if e.name == "transport-belt" and net in ("col/0/r", "col/0/g"):
+                for ln in "LR":
+                    seen[net[-1]] |= set(got.get((e.key, ln), ()))
+        self.assertEqual(seen["r"], {"automation-science-pack"})
+        self.assertEqual(seen["g"], {"logistic-science-pack"})
 
-    def test_a_paired_pass_through_draws_nothing(self):
-        self.assertEqual(leaks(PAIRED), [])
+    def test_each_pack_forks_to_its_pass_through_before_the_two_meet(self):
+        with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
+            line = next(l for l in fh.read().splitlines() if "col/0/r|col/0/g:" in l)
+        self.assertIn("(col/0/r on the left lane, col/0/g on the right)", line)
+        self.assertIn("col/0/r: ", line)
+        self.assertIn("col/0/g: ", line)
+        self.assertIn("0 splitters (col/0/r on the left lane", line)   # no split off the trunk
 
 
 if __name__ == "__main__":

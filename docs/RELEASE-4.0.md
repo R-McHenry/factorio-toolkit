@@ -116,3 +116,32 @@ compact flower (`lab-session\fk-t6c\game\compact`, `fk-t6\compact_place.py`) and
 - **Checked, with kernel 0.5.1, 108 tests, all OK:**
   - test_compact, test_layout, test_territory and test_native (75 tests);
   - test_placer, test_placer_mixed and test_cliff_layout (33 tests).
+
+## 4.0.5: a pair's one-item end gets its own net alone (2026-11-14)
+
+The audit after 4.0.3 traced test_power_domains' 22 lines (12 `pair-leak`, 10 `LANE-MIX`) in the
+power-shed lab field to the 4.0.0 lane router. They are older than that: `git bisect` puts the
+first failing commit at 3.2.4 (`6dc382c`, 11-09), where the elaborator started naming the leak
+the router made. The test went red then and stayed red, and 4.0.0 changed nothing about it. The
+cause is the router's. Two nets that meet at a cell's paired port are one implied pair (`lanes r
+| g`); the binding hands the pair's job every consumer end of both nets, the column's one-item
+pass-throughs (`r_out`, `g_out`) included, and the lane job asked `(r, g)` of each. So the search
+brought both lanes to a belt end that takes one item, and the next column side-loaded the mix
+onto one lane: the T6 field's "different materials ... mixed onto one lane" (Rory, 11-09).
+
+- **`NetJob.alone`** (`pairs._alone_ends`, from the ports): the pair's ends that take one net's
+  item alone. `pairs.lane_job` asks that net only there: `(r, r)` where it comes in on a belt,
+  else the lane its drops give it (the other one tried where that routes nothing). The search then
+  serves the end from the net's own tree before the two meet, and the other net's entries are kept
+  off it by `_down_ok`, which already refuses a move that breaks another net's met goal. In the
+  template's LabColumn each pack now forks to its own pass-through by a splitter of its own, and
+  the shared trunk has none (`trunk 3 belts, 0 splitters`).
+- **`pair-leak` is gone** (`elaborate._pair_leaks`): it said the router would mix, which it no
+  longer does; `LANE-MIX` stays the judge after routing. `tests\test_pair_leak.py` now routes two
+  of the template's LabColumns and traces each pass-through: its own pack only, no `LANE-MIX`.
+- `compiled.ROUTER` 4.0 -> 4.0.5: stored units with such an end are laid again once.
+- **test_dnp's scaling-row case** (failing on 3.9.4 and since) read `kept (` in the route
+  summary, which the pass-through count splits up (`12 kept, 6 pass-through (12 pinned`). The build
+  was right, nothing routed again: the test reads `0 routed, N kept`.
+- Measured: power-shed's example builds with 0 check lines (was 22), `124 nets: 124 connected`;
+  the two-column field 42/42 connected, 0 LANE-MIX (main 4.0.3: LANE-MIX on both pass-throughs).
