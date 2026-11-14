@@ -111,6 +111,7 @@ from fnmatch import fnmatchcase
 from dataclasses import dataclass, field, replace as _replace
 
 from . import arms as armsmod
+from . import catalog as catalogmod
 from . import compiled as compiledmod
 from . import connect as connectmod
 from . import fkp as fkpmod
@@ -979,11 +980,6 @@ def _clean(v):
     return int(v) if float(v).is_integer() else v
 
 
-#: 2.0.76: driver machines that hold items besides their nets' (a requester of several items): the
-#: inserter that loads from one needs a filter, which a long-handed one can't take, so they get
-#: fast inserters first (``_route_layout`` sets it)
-_FILTERED = frozenset()
-
 #: 3.0 (Rory, 11-01: "a net needs two or 3 inserters on the same machine, a common case in seablock
 #: earlygame"): {(net, machine): k} for a machine one hand can't keep up with, the best hand the
 #: force can build at what the design asks of it (``_tap_counts``); ``_grow`` asks the tree for k
@@ -1082,14 +1078,12 @@ def _grow_attempts(fixed, machines, sources=False, tap=TapSink, drops=None, net=
     """The sink lists ``_grow`` tries, in order: ``fixed`` plus the ``machines`` [(key, rect)] by
     direct insertion, fast inserters first, then long-handed ones where only those reach; then
     (3.0) one tap fewer per machine, down to one each; then without the drills' hand-emptied drop
-    tiles. ``sources``: the machines are drivers, and one in ``_FILTERED`` is tried with fast
-    inserters alone before a long-handed one may load it (2.0.76). ``tap``: the machines' sink
+    tiles. ``sources``: the machines are drivers (every inserter filters, so a driver that holds
+    items besides its net's takes any hand: Rory 11-14). ``tap``: the machines' sink
     kind (2.1 m2m: ``m2m.LeftTap``). ``drops``: {key: tile} of the driver machines that drop on a
     tile (drills: ``DropSink``). The native hub (PLAN-4.0 K3) tries the same lists."""
     drops = drops or {}
     passes = list(_HANDS)
-    if sources and any(key in _FILTERED for key, _r in machines):
-        passes = [_HANDS[0], None] + passes[1:]
     # two drills facing one belt tile (a pair) drop on the same tile: one sink for both
     first = {}
     for key, _r in machines:
@@ -1100,8 +1094,7 @@ def _grow_attempts(fixed, machines, sources=False, tap=TapSink, drops=None, net=
     for hands in passes:
         out.append(fixed + [DropSink(key, drops[key]) if key in drops else
                             tap(key, rect, min(_TAPS.get((net, key), 1), cap),
-                                _HANDS[0] if hands is None and key in _FILTERED
-                                else hands or _HANDS[-1], arms=_ARMS) for key, rect in machines])
+                                hands or _HANDS[-1], arms=_ARMS) for key, rect in machines])
         if not machines:
             break
     if cap > 1 and any(_TAPS.get((net, k), 1) > 1 for k, _r in machines):
@@ -3370,8 +3363,11 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
     return standing, patched, again, held
 
 
-#: inserters that take a filter (2.0: the fast inserter took the filter inserter's place)
-_FILTERS = {"fast-inserter": 5, "bulk-inserter": 5, "stack-inserter": 5}
+def _filter_slots(cat, name):
+    """How many item filters inserter ``name`` takes (``Catalog.filter_slots``: every inserter
+    filters, Rory 11-14; the game's 5 where the catalog does not say)."""
+    slots = getattr(cat, "filter_slots", None)
+    return slots(name) if slots is not None else catalogmod.INSERTER_FILTERS
 
 
 def _filter_loads(flat, lay, cat):
@@ -3380,8 +3376,9 @@ def _filter_loads(flat, lay, cat):
     belt) is filtered to its net's items, ``filter=a|b``. Unfiltered, it put whatever the chest
     held on the belt: the 10-29 run's blue belt filled with plastic no sink on it took, and the two
     lanes of a ``lanes`` pair from one chest each got both items. One that already has a filter (a
-    gated net's ``filter=circuit``) is left as it is. -> report lines for the ones that can't take
-    a filter (a long-handed inserter)."""
+    gated net's ``filter=circuit``) is left as it is. Every inserter filters (2.x, Rory 11-14:
+    burner, plain and long-handed too); -> report lines for the ones whose net has more items
+    than the hand has filter slots."""
     g = connectmod.graph(lay, cat)
     out = []
     for key, e in lay.entities.items():
@@ -3408,12 +3405,12 @@ def _filter_loads(flat, lay, cat):
             mine = [i for i in items if i in m.makes]
             if not mine or set(m.makes) <= set(mine):
                 continue
-            if len(mine) > _FILTERS.get(e.name, 0):
+            slots = _filter_slots(cat, e.name)
+            if len(mine) > slots:
                 out.append(f"  unfiltered {e.attrs.get('net')}: {key} is a {e.name}, which "
-                           + (f"takes {_FILTERS[e.name]} filters, and the net has {len(mine)}"
-                              if e.name in _FILTERS else "can't filter")
-                           + f", so it loads everything {m.inst} holds onto the belt and can "
-                           "clog it: give the chest a free side a fast inserter can load from")
+                           f"takes {slots} filters, and the net has {len(mine)}, so it loads "
+                           f"everything {m.inst} holds onto the belt and can clog it: split the "
+                           "net's items over two hands")
                 continue
             e.attrs["filter"] = "|".join(mine)
     return out
@@ -4083,11 +4080,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     3.0: each net is laid once, in order, and keeps what it laid; a net that fails gets its group
     try (GROUP_BUDGET), then one promoting search of its own. ``retries`` is not used any more
     (kept for callers)."""
-    global _FILTERED, _TAPS, _ARMS, _NEED, _HAND
+    global _TAPS, _ARMS, _NEED, _HAND
     _ARMS = armsmod.of()
-    _FILTERED = frozenset(k for net in flat.nets.values() for k, _i in net.drivers
-                          if k in flat.machines
-                          and not set(flat.machines[k].makes) <= set(net.items))
     _TAPS, _NEED, _HAND = _sizing(flat, cat)
     js = jobs(flat, lay, cat)
     flat._port_edges = port_edges(flat, lay, cat)   # 2.0.48: a port is an edge of its frame

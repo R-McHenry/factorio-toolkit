@@ -214,14 +214,27 @@ class GuardTest(unittest.TestCase):
                             for line in lines))
         self.assertEqual(cks, [])
 
-    def test_a_hand_that_cannot_filter_says_so(self):
-        src = mall(gear=", guard").replace("@(6, 2)", "@(6, 2)", 1)
-        flat = flat_of(src)
+    def test_a_plain_inserter_takes_the_guards_filter(self):
+        # every inserter filters (2.x, Rory 11-14): a guard on plain hands is wired like any other
+        flat = flat_of(mall(gear=", guard"))
         lay, _n = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT, hand="inserter")
-        _out, _lines, cks = circuits.lay(flat, r.layout, CAT)
+        out, _lines, cks = circuits.lay(flat, r.layout, CAT)
+        self.assertEqual(cks, [])
+        hands = {k: e.name for k, e in out.entities.items() if e.attrs.get("filter") == "circuit"}
+        self.assertTrue(hands)
+        self.assertEqual(set(hands.values()), {"inserter"})
+
+    def test_a_hand_with_no_filter_slots_says_so(self):
+        # only a catalog row with no filter slots (a pack's) can't take it
+        from unittest import mock
+        flat = flat_of(mall(gear=", guard"))
+        lay, _n = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT, hand="inserter")
+        with mock.patch.object(type(CAT), "filter_slots", lambda self, name: 0):
+            _out, _lines, cks = circuits.lay(flat, r.layout, CAT)
         self.assertEqual([c.code for c in cks], ["cannot-filter"])
-        self.assertIn("can't filter", cks[0].msg)
+        self.assertIn("no filter slots", cks[0].msg)
 
 
 class WireTest(unittest.TestCase):
