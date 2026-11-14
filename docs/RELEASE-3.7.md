@@ -1,0 +1,66 @@
+# 3.7.0: footprints in every consumer, and in the source (2026-11-13)
+
+Wave 2 of `..\assessment-20261112\PLAN-FOOTPRINT.md`, on branch `claude/70-footprint2`. 3.6.0
+gave the footprint (`fk fp`, the `.fp.json` file, the expression language) and `route
+--avoid/--within/--for`. 3.7.0 takes it to every step that places something, to the pictures,
+and into the design itself. Tested by `tests/test_footprint.py`, which now holds 29 tests and is
+in the merge set.
+
+## The router: every net takes a region
+
+- **Nets inside sealed modules.** `route._region_part` adds the region's tiles in the unit's
+  frame (relative to it) to the unit's compile key, as a part named `regions`. A stored compile
+  is never taken under a different region, and twins stay twins only under the same one. A unit
+  with no region keys exactly as before.
+- **Pipes.** `fluid_route.Pass` and `fluid_route.route` take `region_of`. A fluid net's own ends
+  are its reserved connection tiles and its port edges, and those are never kept off. The
+  fluid nets' failure memo keys hold the region.
+- **`FK_NEGOTIATE`.** `_negotiate`'s `avoid_of` unions the region.
+
+## A committed route on a kept-out tile is routed again
+
+Adding a footprint changes no end, so the route would otherwise stay pinned across it.
+`flow._off_footprint` drops such routes from the pinned set before the router runs. The report
+says why: `stale gear: routed again: its route stands on 3 kept-out tiles`. A net's own ends
+never count, so the next build keeps the new route rather than laying it again on every build.
+
+## Layout
+
+- `fk layout FILE [MODULE] --avoid FP / --within FP` goes through `layout.footprint_ground`. In
+  module mode the footprint is mapped under every placed instance, as `instance_ground` maps the
+  ground. At the top level it is mapped through the plot. The territory placer receives it as
+  `TSpec.blocked` rectangles. A port's own tile is never blocked.
+- **Fixed (wave 1's open question, which was true):** the top-level instance placer never saw
+  the terrain. Its plot's blocked ground (water, cliffs, entities the design doesn't own) is now
+  kept clear, as module mode's already was.
+
+## The source
+
+- **`.fk`:**
+  - `keep-out "EXPR"` at a factory file's top level (refused inside a module, which keeps to its
+    `shape` instead);
+  - `net NAME: a -> b within "EXPR"` or `avoid "EXPR"` on a net line. The region also applies to
+    the nets that net becomes: its split nets, a `net each`'s cells and a chain's segments.
+- **The surface file:** `keep-out EXPR`.
+- **Surface `claim` boxes** (inconsistency 4 of the plan) now reach the factories.
+- **One set for every consumer.** The surface's and the factory's keep-outs and the claims join
+  `flow._frame_blocked`, the one set that route, cover power, cover robots and circuits all read.
+- **What the route step reports:** a line for each keep-out, and a line naming any placed
+  instance that stands on one. Instances stay where they are; `fk layout --avoid` moves them.
+- **No `live` in the source.** A footprint in the source never says `live`; save it with `fk fp
+  ... --save NAME` and name it.
+
+## Seeing
+
+- `fk look AREA --fp EXPR` (repeatable) draws each footprint as a layer of its own, design or
+  live. In text, `~` marks free ground it covers and `@` marks where something stands; in the
+  image it is a tint (`vision.footprint_layer`, `View.footprints`).
+- `--layers terrain` draws `water`, `cliffs` and `ore`, and `--layers frames` draws every frame
+  and hull, through the same path.
+
+## Docs
+
+- TOOLKIT.md: the Footprints section (in the design, laying out, seeing), the surface file's
+  `keep-out`, and the `fk layout` and `fk look` rows.
+- LANGUAGE.md: `keep-out` and `net ... within "FP"`.
+- EXAMPLES.md: chapter 15, red.fk with a keep-out, using output from a real paper build.

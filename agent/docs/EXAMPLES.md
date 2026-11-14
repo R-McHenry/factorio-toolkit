@@ -1,6 +1,6 @@
 # Examples: the toolkit, one idea at a time
 
-Fourteen chapters, each a file in `docs\examples\` that builds, the command, the lines it prints,
+Fifteen chapters, each a file in `docs\examples\` that builds, the command, the lines it prints,
 and the one new thing. The files are the truth; this page quotes them. `START.md` walks the first
 one from copy to look. `LANGUAGE.md` and `TOOLKIT.md` are the reference: each row there names the
 chapter that uses it.
@@ -1666,3 +1666,93 @@ A wooden chest under a provider chest is another group, so `fk adopt` has no bui
 its drivers make 60.0/min at most, its consumers would take 120.0/min`: the requester brings half
 of what the gear assembler eats. `no placement 'nope' (placements: std)`: the id is not in the
 registry; `fk placements` lists them.
+
+## 15. red.fk again: footprints, seen and kept to
+
+`docs\examples\red.fk` (chapter 5), plot 30x30, after its first build. A **footprint** is a set
+of map tiles (TOOLKIT.md, Footprints). `fk fp` names one with an expression and draws it:
+
+```
+fk fp net:gear
+```
+
+```
+fp net:gear: 20 tiles, box 7,7,16,15 (9x8), 4 piece(s)
+zoom 1: # full cell, + part, . none
+   5         15
+ 7 ....#........
+ 8 ..####.......
+ 9 ..#..........
+10 ..#..........
+11 ..#..........
+12 ..#########..
+14 ....#..#..#..
+```
+
+The gear belt runs down x 7 from the gear row to the red row (the empty rows are left out
+here). Say that strip is wanted for something else. One line at the top of
+`red.fk` keeps the build off it:
+
+```
+keep-out "box:5,8,10,12"
+```
+
+```
+fk build --to report_checks
+```
+
+```
+red: keep-out box:5,8,10,12 (red.fk:20): 20 tiles, 20 in red's frame
+red: keep-out: instances you placed stand on it (gears); they stay (fk layout --avoid moves them), the routes, poles and roboports keep off
+red: 1 routed, 3 kept (3 pinned from the committed .fkp), 0 failed, 1 pass
+  stale     gear: routed again: its route stands on 3 kept-out tiles (keep-out, claim)
+  routed    gear: 1 -> 1, 7 belts, 4 underground ends, 0 splitters
+```
+
+```
+red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 98 entities, 94 edges, 2 underground pairs
+```
+
+`fk look --fp` shows it over the design (`~` the footprint on free ground, `@` over something):
+
+```
+fk look 0,0,18,16 --design --fp box:5,8,10,12
+```
+
+```
+fp box:5,8,10,12: design, x 0..17, y 0..15
+    7 RRRR.....i........
+    8 v<U..~~@@@<.......
+    9 v....~~~~~........
+   10 v....~~~~~........
+   11 v....~~~~~........
+   12 >uCiv.U>>>>>>>>>..
+```
+
+The gear belt now leaves the row's end at 7,8 by an underground, goes round by x 0 and back in
+at 6,12. The `@` tiles are the gear row's own output belt (the row is yours, so it stays) and
+the net's first tile (a net's own ends are never kept off). The next build keeps the new route:
+`0 routed, 4 kept`.
+
+**The idea.** A footprint written in the source is part of the plan, so every build keeps to it.
+A route already laid across one is routed again; it is never patched by hand on the map. The
+same expression works everywhere a footprint is taken:
+
+- `net gear: gears -> red within "lane"` (or `avoid "box:5,8,10,12"`): that net only;
+- `keep-out "FP"` at a factory file's top: nothing the build lays stands there in that factory;
+- `keep-out FP` in the surface file: every factory, and a surface `claim` box is kept clear too;
+- `route --avoid FP` / `--within FP` on the build script's route line, or `fk route gear
+  --avoid lane` for one build: belts, pipes and the nets inside sealed modules;
+- `fk layout red.fk --avoid FP` / `--within FP`: where instances and frames may go.
+
+`fk fp box:5,8,10,12 --save lane` writes `footprints\lane.fp.json` (its `runs`, `art` and the
+expression it was `made` from); from then on `lane` names it. `fk look AREA --layers terrain` and
+`--layers frames` draw water, cliffs, ore and every module's frame and hull the same way.
+
+**What goes wrong here.** `keep-out live: a keep-out reads no live atom (the build reads no
+world); fk fp ... --save NAME, then keep-out NAME`: a design never reads the game; save what
+stands as a file on the host first. `keep-out in module Cell: a footprint is in surface tiles`:
+a module is placed in many places, so its inside keeps to its `shape` instead. `FAILED cable:
+UNREACHED consumer0`: the footprint leaves the net no way round; its old route stands (`route
+--failed keep`) and the line names it until the footprint or the machines move. `--within at the
+top level needs the plot`: `fk layout` without the surface file's plot line takes `--plot WxH`.
