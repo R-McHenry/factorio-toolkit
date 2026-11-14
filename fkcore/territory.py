@@ -1462,7 +1462,7 @@ class BuiltWorld:
 
 
 def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=None,
-                inner=None) -> BuiltWorld:
+                inner=None, keep_out=frozenset()) -> BuiltWorld:
     """The world spec of ``scope``'s children: every module instance a seed (its declared frame
     the claim, its ports in its own frame), a placed non-module instance a blocked rectangle, the
     scope's own ports edge terminals; the scope's nets between them, weighted in belts.
@@ -1504,6 +1504,9 @@ def build_tspec(flat, cat, scope="", all_=False, plot=None, params=None, ground=
     if scope and inner is not None:
         notes.append(inner.line(flat.insts[scope].module, box[2:]))
         blocked.extend(rects_of_runs(runs_from_tiles(inner_hard)))
+    if keep_out:
+        # PLAN-FOOTPRINT wave 2: fk layout --avoid / --within, tiles of the frame laid out
+        blocked.extend(rects_of_runs(runs_from_tiles(frozenset(keep_out))))
     lane_of = getattr(flat, "lane_of", {}) or {}
     index = {}
     for name, inst in flat.scopes.get(scope, {}).items():
@@ -1715,7 +1718,8 @@ def _cliff_words(n):
     return f"{n} cliff tile{'s' if n != 1 else ''}"
 
 
-def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, plot=None):
+def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, plot=None,
+                 keep_out=frozenset()):
     """``fk layout`` on a scope that holds sealed modules without ``@``: -> (report lines, code).
     One line per module placed, ``name = Kind @(x, y, rot r)``; the territories written to
     ``out/territories.json``; the report: estimated belts before and after, hot tiles, ports no
@@ -1734,7 +1738,7 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
     if ground is not None and ground.place is not None and plot is None:
         plot = (int(ground.place.w), int(ground.place.h))
     try:
-        built = build_tspec(flat, cat, scope, all_, plot, params, ground, inner)
+        built = build_tspec(flat, cat, scope, all_, plot, params, ground, inner, keep_out)
     except ValueError as exc:
         return [f"layout {flat.name}: {exc}"], 2
     spec = built.spec

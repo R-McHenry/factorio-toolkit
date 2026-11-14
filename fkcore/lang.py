@@ -297,6 +297,9 @@ class Net:
     # each a list of stages starting with [piece.port]. None for a plain net.
     stages: list | None = None
     branches: list = field(default_factory=list)
+    #: PLAN-FOOTPRINT wave 2: `net NAME: A -> B within "EXPR"` / `avoid "EXPR"`, footprints (in
+    #: surface tiles, fkcore.footprint) its route keeps inside or off: [(mode, expression)]
+    regions: list = field(default_factory=list)
 
 
 @dataclass
@@ -397,6 +400,9 @@ class Module:
     stacks: list = field(default_factory=list)     # [(near, far, line)]: stack pairs (2.0.48)
     dnps: list = field(default_factory=list)       # [Ref]: `dnp A, B.c` (2.0.63), do not populate
     buffer: bool = False                           # 2.1: `module NAME buffer { ... }`
+    #: PLAN-FOOTPRINT wave 2: `keep-out "EXPR"` at a file's top level: [(expression, line)], a
+    #: footprint (surface tiles) nothing the build lays may stand on
+    keep_outs: list = field(default_factory=list)
     params: list = field(default_factory=list)     # [MParam]: `module NAME<p, q=v>` (2.1)
     args: dict | None = None                       # the values a substituted copy was made with
 
@@ -836,6 +842,17 @@ class _P:
             mod.dnps += self.refs()
         elif tok.text == "expect" and self.peek(1).text != "=":
             mod.expects.append(self.expect_line())
+        elif tok.text == "keep-out" and self.peek(1).kind == "string":
+            # PLAN-FOOTPRINT wave 2: a footprint nothing the build lays stands on
+            self.next()
+            s = self.next()
+            if mod.name != "<factory>":
+                self.err(f"keep-out in module {mod.name}: a footprint is in surface tiles; write "
+                         "it at the file's top level (or in the surface file), or keep the "
+                         "module's inside off it with its shape", s)
+            if not s.text[1:-1].strip():
+                self.err('keep-out "": name a footprint (fk fp), like keep-out "water ^2"', s)
+            mod.keep_outs.append((s.text[1:-1].strip(), s.line))
         elif self.at_kind():
             self.err("a kind is declared at a file's top level, not inside a module")
         elif self.at_tiers():
@@ -1099,8 +1116,18 @@ class _P:
         while self.accept("->"):
             stages.append(self.refs())
         when = self.cond() if self.accept("when") else None
+        regions = []
+        while self.peek().text in ("within", "avoid") and self.peek().kind == "word" \
+                and self.peek(1).kind == "string":
+            # PLAN-FOOTPRINT wave 2: the footprint its route keeps inside (within) or off (avoid)
+            mode = self.next().text
+            s = self.next()
+            if not s.text[1:-1].strip():
+                self.err(f'net {name} {mode} "": name a footprint (fk fp)', s)
+            regions.append((mode, s.text[1:-1].strip()))
         net = Net(name, items, stages[0], stages[-1], line, limited, when, width, lane, split, why,
                   each=each, any=any_)
+        net.regions = regions
         if len(stages) > 2:
             # 3.0 chained nets: the middle stages are pieces, one instance each
             if each:

@@ -1179,11 +1179,67 @@ def _empty_slots(ctx, factory, lay):
 
 
 def _frame_blocked(ctx, factory, size):
-    """The terrain's blocked tiles in ``factory``'s frame (empty on a paper surface)."""
-    if ctx.ground is None or ctx.surface is None or factory not in ctx.surface.places:
-        return frozenset()
-    p = ctx.surface.places[factory]
-    return terrainmod.frame_blocked(ctx.ground, p, size or terrainmod.frame_size(p))
+    """The terrain's blocked tiles in ``factory``'s frame (empty on a paper surface), and
+    (PLAN-FOOTPRINT wave 2) the source's keep-outs there: the surface file's ``keep-out`` lines,
+    its ``claim`` boxes, and the factory file's top-level ``keep-out "EXPR"`` lines. Every step
+    that lays something reads this one set: route, cover power, cover robots, circuits."""
+    out = frozenset()
+    if ctx.ground is not None and ctx.surface is not None and factory in ctx.surface.places:
+        p = ctx.surface.places[factory]
+        out = terrainmod.frame_blocked(ctx.ground, p, size or terrainmod.frame_size(p))
+    kept = _source_keep_out(ctx, factory, size)
+    return out | kept if kept else out
+
+
+def _to_factory(ctx, factory, size, tiles):
+    """Surface tiles in ``factory``'s frame (its plot's ``to_frame``; a paper design with no plot
+    reads them as its own)."""
+    place = ctx.surface.places.get(factory) if ctx.surface is not None else None
+    if place is None:
+        return frozenset(tiles)
+    if place.rot % 4 == 0:
+        return frozenset((x - place.x, y - place.y) for x, y in tiles)
+    fs = size or terrainmod.frame_size(place)
+    return frozenset(terrainmod.to_frame(t, place, fs) for t in tiles)
+
+
+def _source_keep_out(ctx, factory, size):
+    """PLAN-FOOTPRINT wave 2: the keep-outs the source writes, in ``factory``'s frame, evaluated
+    once a build (``ctx.keep_out_lines`` says what each was). A keep-out never reads ``live``
+    (the build reads no world): save one with ``fk fp ... --save NAME`` and name it."""
+    cache = ctx.__dict__.setdefault("_keep_out", {})
+    key = (factory, tuple(size) if size else None)
+    if key in cache:
+        return cache[key]
+    from . import footprint as fpmod
+    from .frame import Frame
+    sf, flat = ctx.surface, ctx.flats.get(factory)
+    wants = [("surface file", e, n) for e, n in (getattr(sf, "keep_outs", ()) or ())]
+    wants += [(f"{factory}.fk", e, n) for e, n in (getattr(flat, "keep_outs", ()) or ())]
+    claims = list((getattr(sf, "claims", {}) or {}).values())
+    lines = ctx.__dict__.setdefault("keep_out_lines", {}).setdefault(factory, [])
+    got = set()
+    src = None
+    for where, expr, n in wants:
+        if fpmod.has_live(expr):
+            raise FlowError(f"{where}:{n}: keep-out {expr}: a keep-out reads no live atom (the "
+                            "build reads no world); fk fp ... --save NAME, then keep-out NAME")
+        src = src or fpmod.Sources(ctx.root, ctx.cat)
+        try:
+            f = fpmod.evaluate(expr, src)
+        except fpmod.FootprintError as exc:
+            raise FlowError(f"{where}:{n}: keep-out {expr}: {exc}") from None
+        mine = _to_factory(ctx, factory, size, f)
+        lines.append(f"keep-out {expr} ({where}:{n}): {f.area} tiles, {len(mine)} in "
+                     f"{factory}'s frame")
+        got |= mine
+    for c in claims:
+        mine = _to_factory(ctx, factory, size, Frame.from_box(c.x0, c.y0, c.x1, c.y1))
+        got |= mine
+        lines.append(f"claim {c.name} ({c.x0},{c.y0} {c.x1},{c.y1}): kept clear"
+                     + (f" ({c.reason})" if c.reason else ""))
+    cache[key] = frozenset(got)
+    return cache[key]
 
 
 def _need(ctx, kind):
@@ -1261,7 +1317,35 @@ def _route_footprints(ctx, o, lines):
         lines += [f"route --{mode}: note: {n}" for n in dict.fromkeys(src.notes)]
         lines.append(f"route --{mode} {expr}: {f.area} tiles"
                      + (f" for {', '.join(pats)}" if pats else " for every net laid")
-                     + "; nets inside sealed modules are not given it")
+                     + "")
+    return out
+
+
+def _net_footprints(ctx, factory, flat, lines):
+    """PLAN-FOOTPRINT wave 2: the design's own ``net NAME: ... within "EXPR"`` / ``avoid
+    "EXPR"`` -> route footprints (``_route_footprints``' form) for the nets that net became (its
+    split nets, a net each's cells, a chain's segments), a line each."""
+    from . import footprint as fpmod
+    regs = getattr(flat, "regions", {}) or {}
+    if not regs:
+        return []
+    out, src = [], fpmod.Sources(ctx.root, ctx.cat)
+    for full, modes in sorted(regs.items()):
+        names = [full] + list(flat.split.get(full, ())) + list(flat.each.get(full, ()))
+        names += [n for n, fn in flat.nets.items() if getattr(fn, "chain", None) == full]
+        names = tuple(dict.fromkeys(n for n in names if n in flat.nets))
+        for mode, expr in modes:
+            if fpmod.has_live(expr):
+                raise FlowError(f"net {full} {mode} {expr}: the design reads no live atom; "
+                                "fk fp ... --save NAME, then name it")
+            try:
+                f = fpmod.evaluate(expr, src)
+            except fpmod.FootprintError as exc:
+                raise FlowError(f"net {full} {mode} {expr}: {exc}") from None
+            if not f and mode == "within":
+                raise FlowError(f"net {full} within {expr}: the footprint is empty")
+            out.append((mode, f, expr, names))
+            lines.append(f"{factory}: net {full} {mode} {expr}: {f.area} tiles (the design's)")
     return out
 
 
@@ -1333,6 +1417,7 @@ def s_route(ctx, args):
     fps = _route_footprints(ctx, o, lines)
     for factory, lay in list(ctx.layouts.items()):
         flat = ctx.flats[factory]
+        net_fps = _net_footprints(ctx, factory, flat, lines)
         pinned, again, comp = {}, {}, {}
         from_last = set()                # R5: the nets whose route the last route step laid
         if o["module"]:
@@ -1403,7 +1488,9 @@ def s_route(ctx, args):
             if unknown:
                 lines.append(f"{factory}: --again names no net here: {', '.join(unknown)}")
         blocked = _frame_blocked(ctx, factory, lay.size)
-        regions = _factory_regions(ctx, factory, lay, flat, fps, lines)
+        lines += [f"{factory}: {ln}" for ln in
+                  dict.fromkeys(getattr(ctx, "keep_out_lines", {}).get(factory, ()))]
+        regions = _factory_regions(ctx, factory, lay, flat, fps + net_fps, lines)
         # 2.1.19: a long route says how far it is, every route.PROGRESS_EVERY seconds
         saved = route.PROGRESS
         if ctx.echo is not None:

@@ -3910,7 +3910,7 @@ def _holds(cat, laid):
 
 
 def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of, joints, limit,
-               terrain):
+               terrain, region_of=None):
     """Every net routed as if alone but for a price: on the hard ground (the layout, ribbons,
     terrain, claims), a belt may go where another net's route is, paying (1 + history) *
     (1 + pres * nets there) - 1 a tile (``soft``; its tree and hub only, never a splitter or a
@@ -3930,7 +3930,11 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
         for other, tiles in claims.items():
             if other != net and rib_of.get(other) != net:
                 out |= tiles
-        return out - claims.get(net, set())      # Rory 11-11: a hand two nets share
+        out -= claims.get(net, set())            # Rory 11-11: a hand two nets share
+        if region_of is not None:                # PLAN-FOOTPRINT wave 2: FK_NEGOTIATE too
+            for m in (ribs[net].nets if net in ribs else (net,)):
+                out |= region_of(m)
+        return out
 
     for key in order:
         if key not in ribs:
@@ -4694,13 +4698,14 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     def fluid_pass():
         nonlocal fpass
         if fpass is None:
-            fpass = fluidmod.Pass(flat, base, cat, terrain, box, limit, jobs=js)
+            fpass = fluidmod.Pass(flat, base, cat, terrain, box, limit, jobs=js,
+                                  region_of=region_of)
         return fpass
 
     def fluid_key(net, ents):
         """The ground a unit's fluid net is searched on (its frame), as one hash."""
-        return _ground_key(cat, js[net], ents, net_frames(net)[1], terrain, (), (limit, budget),
-                           whole=True)
+        return _ground_key(cat, js[net], ents, net_frames(net)[1], terrain, region_of(net),
+                           (limit, budget), whole=True)
 
     def fluid_unit(u, order):
         """3.1.4: lay unit ``u``'s fluid nets in its frame, on the ground as it stands (its belts
@@ -4803,6 +4808,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                           if c.startswith(u + "/")]
             kparts = unit_parts(flat, lay, cat, js, u, sealed, allmine, gidx, terrain,
                                 child_keys, seeds, settings)
+            rpart = _region_part(region_of, allmine, sealed[u], lay.insts[u].rot) \
+                if kparts is not None else []
+            if rpart:
+                kparts = kparts + [("regions", rpart)]   # PLAN-FOOTPRINT wave 2
             ckey = None if kparts is None else key_of_parts(kparts)
             keys_of[u] = ckey
             cinfo[u] = {"module": _module_of(flat, lay, u), "key": ckey, "nets": list(allmine),
@@ -4883,7 +4892,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                      and not (memo.get(n) and not _named(n, fresh))]
             if plain:
                 neg = _negotiate(flat, cat, js, plain, {}, list(ents), net_frames, claims,
-                                 rib_of, joints, limit, terrain)
+                                 rib_of, joints, limit, terrain, region_of)
                 _score, n_added, _f, n_how = neg[:4]
                 proposed.update({n: (laid, n_how.get(n, "")) for n, laid in n_added.items()})
                 hist, pres, rounds = neg[8]
@@ -4956,7 +4965,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         world = _ground_key(cat, NetJob(""), list(new.entities.values()), box, terrain, (), (),
                             whole=True)
     f_keys = {net: hashlib.sha1(repr((world, js[net].signature(), sorted(js[net].ends()),
-                                      "fluid", limit, budget)).encode()).hexdigest()
+                                      "fluid", limit, budget)
+                                     # PLAN-FOOTPRINT wave 2: a region is part of its ground
+                                     + ((sorted(region_of(net)),) if region_of(net) else ())
+                                     ).encode()).hexdigest()
               for net in fluid_todo}
     for net in list(fluid_todo):
         if memo.get(net) and not _named(net, fresh) and same(net, f_keys[net]):
@@ -4966,7 +4978,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     plugin = _fluid_plugin() if fluid_todo else None
     if plugin is not None:
         f_added, f_how, f_failed = plugin.route(flat, new, cat, fluid_todo, terrain, box, limit,
-                                                budget=budget, jobs=js)
+                                                budget=budget, jobs=js, region_of=region_of)
         for net in fluid_todo:
             for e in f_added.get(net, ()):
                 new.add(e)
@@ -5233,29 +5245,31 @@ _REGION_WALL = 11
 
 
 def _region_ground(flat, js, regions):
-    """PLAN-FOOTPRINT: -> region_of(net), the tiles the ``route --avoid/--within`` footprints
-    keep ``net`` off. ``regions`` [(mode, Frame in the factory frame, label, patterns)]: a
-    pattern list (``--for``) names the nets; none, every net. A net inside a sealed module is
-    never given one (its compile key does not hold it: wave 2). ``avoid``: the footprint's tiles.
-    ``within``: the footprint's box (with the net's ends grown by 2, room for a hand and the belt
-    beside it) minus the footprint and those ends, and a wall ``_REGION_WALL`` thick round the box
-    so no tunnel leaves it. The net's own ends are never kept off."""
+    """PLAN-FOOTPRINT: -> region_of(net, ends=None), the tiles the ``route --avoid/--within``
+    footprints (and the design's ``keep-out`` / ``within`` lines) keep ``net`` off. ``regions``
+    [(mode, Frame in the factory frame, label, patterns)]: a pattern list (``--for``) names the
+    nets; none, every net. Wave 2: a net inside a sealed module is given one too (its unit's
+    compile key holds it, ``_region_part``), and a fluid net (``ends``: its connection tiles, a
+    pipe job having no belt ends). ``avoid``: the footprint's tiles. ``within``: the footprint's
+    box (with the net's ends grown by 2, room for a hand and the belt beside it) minus the
+    footprint and those ends, and a wall ``_REGION_WALL`` thick round the box so no tunnel
+    leaves it. The net's own ends are never kept off."""
     import fnmatch
     from .frame import Frame
     if not regions:
-        return lambda net: frozenset()
-    sealed = tuple(getattr(flat, "sealed", ()) or ())
+        return lambda net, ends=None: frozenset()
     tiles_of = {}
     memo = {}
 
-    def region_of(net):
-        got = memo.get(net)
+    def region_of(net, ends=None):
+        mkey = (net, None if ends is None else frozenset(map(tuple, ends)))
+        got = memo.get(mkey)
         if got is not None:
             return got
         out = set()
         job = js.get(net)
-        if job is not None and not any(net.startswith(p + "/") for p in sealed):
-            ends = {tuple(t) for t in job.ends()}
+        if ends is not None or job is not None:
+            ends = {tuple(t) for t in (ends if ends is not None else job.ends())}
             for i, (mode, f, _label, pats) in enumerate(regions):
                 if pats and not any(fnmatch.fnmatchcase(net, p) for p in pats):
                     continue
@@ -5273,9 +5287,28 @@ def _region_ground(flat, js, regions):
                 out |= (inner - ok).tiles()
                 out |= (Frame.from_box(x0 - w, y0 - w, x1 + w, y1 + w) - inner).tiles()
                 out -= ends
-        memo[net] = got = frozenset(out)
+        memo[mkey] = got = frozenset(out)
         return got
+    region_of.on = True
     return region_of
+
+
+def _region_part(region_of, nets, frame, rot):
+    """PLAN-FOOTPRINT wave 2: the part of a sealed unit's compile key the regions of its nets
+    make: [(net's own name, sorted tiles relative to the unit's frame, in the frame)], or [] when
+    none has one (so a unit without regions keys as before). Its routes never leave its frame,
+    so the tiles outside it change nothing."""
+    if not getattr(region_of, "on", False):
+        return []
+    x0, y0, x1, y1 = frame[:4]
+    tile = _UnitTurn(frame, rot).tile
+    out = []
+    for net in sorted(nets):
+        r = region_of(net)
+        if r:
+            out.append((net.rsplit("/", 1)[-1], sorted(tile(t) for t in r
+                                                     if x0 <= t[0] < x1 and y0 <= t[1] < y1)))
+    return out
 
 
 def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain,

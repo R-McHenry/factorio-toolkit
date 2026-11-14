@@ -223,5 +223,134 @@ class RouteRegionTest(unittest.TestCase):
         self.assertTrue(of("fuel"))
 
 
+CELLS = """
+module Gears size 20x10 {
+  c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(8, 1)
+  b = Chest<provider> @(18, 5)
+  net fe: c -> a
+  net g: a -> b
+}
+ga = Gears @(0, 0)
+gb = Gears @(0, 12)
+"""
+
+PIPES = """
+gas  = InfinityPipe<fluid=petroleum-gas, rate=30/s> @(1, 1)
+plas = ChemPlant<recipe=plastic-bar> @(9, 3)
+cq   = Chest<requester, item=coal, request=20> @(6, 4)
+pbx  = Chest<storage> @(13, 4)
+net gas_: gas -> plas
+net c: cq -> plas
+net p: plas -> pbx
+"""
+
+
+def _laid(text):
+    f = lang.parse(text, "t.fk")
+    flat = elaborate(f, dict(f.modules), CAT, "t")
+    return flat, expand.expand_factory(flat, CAT)[0]
+
+
+class Wave2RegionTest(unittest.TestCase):
+    """PLAN-FOOTPRINT wave 2: nets inside sealed modules (their unit keys on the region), fluid
+    nets, and FK_NEGOTIATE are given the regions too."""
+
+    def test_a_sealed_units_net_keeps_off_and_its_key_holds_the_region(self):
+        plain = route.route_layout(*_laid(CELLS), CAT)
+        self.assertEqual(plain.failed, {})
+        self.assertEqual(plain.compiled["ga"]["key"], plain.compiled["gb"]["key"])   # twins
+        flat, lay = _laid(CELLS)
+        ends = {tuple(t) for t in route.jobs(flat, lay, CAT)["ga/g"].ends()}
+        off = Frame.from_tiles(_tiles(plain, "ga/g") - ends)
+        r = route.route_layout(flat, lay, CAT, regions=[("avoid", off, "t", ("ga/g",))])
+        self.assertEqual(r.failed, {}, r.lines)
+        self.assertFalse(_tiles(r, "ga/g") & set(off))
+        # ga keys on its region now: no longer gb's twin, and a store entry made without the
+        # region is never taken for it
+        self.assertNotEqual(r.compiled["ga"]["key"], r.compiled["gb"]["key"])
+        self.assertEqual(r.compiled["gb"]["key"], plain.compiled["gb"]["key"])
+        self.assertEqual(route._region_part(lambda n, ends=None: frozenset(), ["ga/g"],
+                                            (0, 0, 20, 10, ()), 0), [])
+
+    def test_a_fluid_net_keeps_off(self):
+        plain = route.route_layout(*_laid(PIPES), CAT)
+        self.assertEqual(plain.failed, {}, plain.lines)
+        was = _tiles(plain, "gas_")
+        self.assertTrue(was)
+        mid = sorted(was)[len(was) // 2]
+        off = Frame.from_tiles([mid]).grow(1)
+        r = route.route_layout(*_laid(PIPES), CAT, regions=[("avoid", off, "t", ("gas_",))])
+        self.assertEqual(r.failed, {}, r.lines)
+        self.assertFalse(_tiles(r, "gas_") & set(off))
+        self.assertNotEqual(_tiles(r, "gas_"), was)
+
+    def test_negotiate_keeps_off_too(self):
+        import os as _os
+        flat, lay = _build()
+        plain = route.route_layout(flat, lay, CAT)
+        ends = {tuple(t) for t in route.jobs(flat, lay, CAT)["plate"].ends()}
+        off = Frame.from_tiles(_tiles(plain, "plate") - ends)
+        saved = _os.environ.get("FK_NEGOTIATE")
+        _os.environ["FK_NEGOTIATE"] = "1"
+        try:
+            r = route.route_layout(*_build(), CAT, regions=[("avoid", off, "t", ("plate",))])
+        finally:
+            if saved is None:
+                _os.environ.pop("FK_NEGOTIATE", None)
+            else:
+                _os.environ["FK_NEGOTIATE"] = saved
+        self.assertNotIn("plate", r.failed, r.lines)
+        self.assertFalse(_tiles(r, "plate") & set(off))
+
+
+class LayoutRegionTest(unittest.TestCase):
+    """PLAN-FOOTPRINT wave 2: ``fk layout --avoid / --within`` on mall.fk with its hints
+    stripped (test_layout's): no instance placed on the kept-out tiles."""
+
+    def _covered(self, path):
+        from fkcore import layout as layoutmod
+        from fkcore.elaborate import elaborate_file
+        built = layoutmod.build_spec(elaborate_file(path, CAT), CAT, plot=(34, 44))
+        out = set()
+        for si in built.spec.insts:
+            if si.at is not None:
+                x, y, rot = si.at
+                out |= {(x + dx, y + dy) for dx, dy in si.shapes[int(rot) % 4][0]}
+        return out
+
+    def _mall(self):
+        import shutil
+        from tests.test_layout import stripped_mall
+        d = tempfile.mkdtemp(prefix="fkfp-layout-")
+        self.addCleanup(shutil.rmtree, d, True)
+        return stripped_mall(d)
+
+    def test_avoid_and_within_keep_the_instances_off(self):
+        from fkcore import layout as layoutmod
+        from fkcore.elaborate import elaborate_file
+        for kw in ({"avoid": "box:0,0,34,14"}, {"within": "box:0,14,34,44"}):
+            path = self._mall()
+            lines, code = layoutmod.layout_file(path, elaborate_file(path, CAT), CAT, write=True,
+                                                plot=(34, 44), sweeps=6, **kw)
+            self.assertEqual(code, 0, lines)
+            mode = next(iter(kw))
+            self.assertTrue(any(f"--{mode} box:" in ln and "34 x" not in ln for ln in lines), lines)
+            got = self._covered(path)
+            self.assertTrue(got)
+            self.assertFalse({t for t in got if t[1] < 14}, (kw, lines))
+
+    def test_within_at_the_top_level_needs_a_plot(self):
+        from fkcore import layout as layoutmod
+        from fkcore.elaborate import elaborate_file
+        path = self._mall()
+        with self.assertRaises(ValueError):
+            layoutmod.footprint_ground(path, elaborate_file(path, CAT), CAT, within="box:0,0,9,9")
+        tiles, lines = layoutmod.footprint_ground(path, elaborate_file(path, CAT), CAT,
+                                                  avoid="box:0,0,3,2")
+        self.assertEqual(tiles, Frame.from_box(0, 0, 3, 2).tiles())
+        self.assertIn("6 tiles", lines[-1])
+
+
 if __name__ == "__main__":
     unittest.main()

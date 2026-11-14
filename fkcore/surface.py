@@ -118,6 +118,9 @@ class SurfaceFile:
     design_notes: list = field(default_factory=list)  # what the derivation could not make a plot
     lines_places: dict = field(default_factory=dict)  # the place lines, when a design won
     power_grid: tuple | None = None                   # 3.5: (x, y) of the pole naming the grid
+    #: PLAN-FOOTPRINT wave 2: `keep-out EXPR` lines, footprints (fk fp) no factory's build lays
+    #: anything on: [(expression, line)]
+    keep_outs: list = field(default_factory=list)
 
     @property
     def notify_mode(self):
@@ -250,6 +253,14 @@ def loads(text, path="<surface>") -> SurfaceFile:
                 if sf.power_grid is not None:
                     raise SurfaceError(f"{where}: one power grid line (the world has one grid)")
                 sf.power_grid = _point(t[2], where)
+            elif head == "keep-out":
+                expr = line.split(None, 1)[1].strip() if len(t) > 1 else ""
+                if expr.startswith('"') and expr.endswith('"'):
+                    expr = expr[1:-1].strip()
+                if not expr:
+                    raise SurfaceError(f"{where}: keep-out <footprint> (a saved name or an "
+                                       "expression, fk fp)")
+                sf.keep_outs.append((expr, n))
             elif head == "target":
                 for part in " ".join(t[1:]).split(","):
                     item, rate = part.split()
