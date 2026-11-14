@@ -39,4 +39,5 @@ the router itself, grown build by build or routed once with `dnp` on the later p
   test_split_lanes, test_lane_growth, test_route, test_compiled and test_native with
   `FK_NATIVE=check`; test_route_units, test_design, test_stacks, test_smelter_array, test_circuits,
   test_hand_sizing, test_route_taps,
-  test_examples_docs. test_dnp's scaling-row case fails as it does on 3.9.4.
+  test_examples_docs. test_dnp's scaling-row case fails as it does on 3.9.5 (`kept (` against `12 kept, 6
+  pass-through (`).

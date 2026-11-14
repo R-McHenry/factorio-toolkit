@@ -411,7 +411,7 @@ stay). Each under 0.1 s.
 test_width2, test_split_lanes, test_lane_growth, test_route, test_compiled, test_native: green.
 Also green: test_route_units, test_design, test_stacks, test_smelter_array, test_examples_docs (6
 summaries and the store hashes re-quoted: router 4.0 keys). test_dnp's
-`test_a_scaling_row_grows_where_it_stands` fails on main 3.9.4 as well (`kept (` against `12
+`test_a_scaling_row_grows_where_it_stands` fails on main 3.9.4 and 3.9.5 as well (`kept (` against `12
 kept, 6 pass-through (`); not touched here. lab-kxm's golden regenerated (`mix` 6/6, no leak).
 
 ## Open
