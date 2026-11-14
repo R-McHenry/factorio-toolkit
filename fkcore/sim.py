@@ -42,6 +42,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import shutil
 import socket
 import subprocess
@@ -456,46 +457,89 @@ class Sim:
         rows, _wires = codec.read_blueprint(text)
         return rows
 
-    def _built(self, path, at, cat, free):
-        from . import apply as applymod
+    def _built(self, path, at, cat, free, name=None):
+        """3.7.1: a sim paste runs on the toolkit's paste engine (``apply.paste_at``, as ``fk
+        paste`` does): what stands is diffed, identical rows are kept, other tiers upgraded,
+        settings written in place, turned things re-laid, and the rows an earlier paste of the
+        same placement had that this file drops are ordered out. A placement is named by
+        ``name`` (``as NAME`` in a playback line), else by the file's stem, so pasting the next
+        stage of one design under one name moves what stands to it. The sim reports what the
+        paste did in the game, not checks of the build."""
+        from . import apply as applymod, own as ownmod, placements as placemod
         rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1])
                 for r in self._rows(path, cat)]
         if not rows:
             raise SimError(f"{path}: no entities in it")
-        bp = codec.blueprint(rows, wires=codec.pole_wires(rows, cat))
         x0, y0, x1, y1 = applymod.scope_area(rows, cat, margin=0)
         area = (x0 - 1, y0 - 1, x1 + 1, y1 + 1)
+        stem = name or re.sub(r"\.(fkp|json|bp|txt)$", "", os.path.basename(path), flags=re.I)
+        pid = re.sub(r"[^A-Za-z0-9_.-]+", "-", stem).strip("-") or "paste"
+        # paste_surface keys a row by its src without the first part: keep the whole src (a
+        # layout's keys, `lk1/m0`), so rows stay apart and one design's rows keep their keys from
+        # one stage's file to the next
+        for k, row in enumerate(rows):
+            row["src"] = f"{pid}/{row.get('src') or row['name'] + str(k)}"
+        recs = placemod.load(self.root, SURFACE)
+        others = [rec for k, rec in recs.items() if k != pid]
+        # an earlier paste of the same placement spans its own area: the new one covers both, so
+        # the rows it drops are inside the scope and are ordered out
+        if pid in recs and getattr(recs[pid], "area", None):
+            a = recs[pid].area
+            area = (min(area[0], a[0]), min(area[1], a[1]), max(area[2], a[2]), max(area[3], a[3]))
+        # the engine reads the game's answers from script-output: the planner's own, not the
+        # live server's
+        out_dir, link.OUT_DIR = link.OUT_DIR, os.path.join(self.write, "script-output")
+        try:
+            return self._engine(path, at, cat, free, rows, area, stem, pid, recs, others)
+        finally:
+            link.OUT_DIR = out_dir
+
+    def _engine(self, path, at, cat, free, rows, area, stem, pid, recs, others):
+        from . import apply as applymod, own as ownmod, placements as placemod
         with self.rcon() as r:
             r.lua(link.lua_generate_area(SURFACE, FORCE, area))
             r.lua(f"game.forces['{FORCE}'].chart(game.get_surface('{SURFACE}'), "
                   f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}) rcon.print('ok')")
-            placed = link.paste(r, SURFACE, FORCE, bp, ((x0 + x1) / 2, (y0 + y1) / 2)).strip()
-            if not free:
-                return f"sim: pasted {len(rows)} entities as ghosts at {at[0]},{at[1]} ({placed} new)"
-            # free: what the paste ordered out of its way (trees, rocks, what stood there) goes at
-            # once, then every ghost is built, then the modules it asks for are put in
-            cleared = r.lua(_lua_clear_marked(area)).strip()
-            r.lua(_lua_tiles(area))                  # landfill the paste asks for on water
-            revived = r.lua(link.lua_revive(SURFACE, area)).strip().split()
-            modules = r.lua(_lua_fill(area)).strip()
-            left = r.lua(f"rcon.print(game.get_surface('{SURFACE}').count_entities_filtered"
-                         f"{{area = {{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}, "
-                         "type = 'entity-ghost'})").strip()
-        built = int(revived[0]) if revived else 0
-        short = len(rows) - built
-        why = (f"; {short} not: the game refuses them there (a cliff, an enemy base, a drill off "
-               f"its ore), as it would in the run; fk sim remove clears an area first"
-               if short > 0 else "")
-        return (f"sim: placed {built} of {len(rows)} entities at {at[0]},{at[1]}, free "
-                f"({cleared} trees or rocks in the way removed, {modules} modules put in, "
-                f"{left} ghosts left){why}")
+            own = ownmod.load(self.root, SURFACE) or {}
+            rep, own = applymod.paste_at(r, SURFACE, pid, rows, cat, area, free=free, force=FORCE,
+                                         own=own, placements=others,
+                                         label=f"fk sim {'place' if free else 'paste'} {pid}",
+                                         tag="sim-paste")
+            ghosts = None
+            if free:
+                ghosts = r.lua(f"rcon.print(game.get_surface('{SURFACE}').count_entities_filtered"
+                               f"{{area = {{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}, "
+                               "type = 'entity-ghost'})").strip()
+        ownmod.save(self.root, SURFACE, own)
+        placemod.put_all(self.root, SURFACE, [placemod.Record(
+            pid, SURFACE, stem, None, placemod.rows_key(rows, at), [at[0], at[1]], 0, list(area),
+            rep.tick, f"fk sim {'place' if free else 'paste'} {path}", "paste", path, len(rows))])
+        return self._said(pid, len(rows), rep, free, ghosts)
 
-    def place(self, path, at, cat):
+    @staticmethod
+    def _said(pid, n, rep, free, ghosts):
+        """One line: what the paste did in the game."""
+        bits = [f"{rep.pasted} new" + (" built" if free else " ghosts")]
+        for label, got in (("upgraded", rep.upgraded), ("settings written", rep.written),
+                           ("turned", rep.rotated), ("laid fresh", rep.fresh),
+                           ("replaced", rep.replaced)):
+            if got:
+                bits.append(f"{len(got)} {label}")
+        if rep.decon:
+            bits.append(f"{rep.decon} ordered out")
+        if rep.refused:
+            bits.append(f"{len(rep.refused)} held by what stands there")
+        if free and ghosts not in (None, "", "0"):
+            bits.append(f"{ghosts} ghosts left")
+        return (f"sim: {'place' if free else 'paste'} {pid}: {n} rows, " + ", ".join(bits)
+                + (f" (tick {rep.tick})" if rep.tick is not None else ""))
+
+    def place(self, path, at, cat, name=None):
         self._fair("place")
-        return self._built(path, at, cat, True)
+        return self._built(path, at, cat, True, name)
 
-    def paste(self, path, at, cat):
-        got = self._built(path, at, cat, False)
+    def paste(self, path, at, cat, name=None):
+        got = self._built(path, at, cat, False, name)
         arch = self.archive()
         if arch.on and arch.episode is not None:
             arch.record(self.tick(), "paste", [arch.keep_file(os.path.abspath(path)), at[0], at[1]])
@@ -822,6 +866,9 @@ def play_lines(text):
         at 3600             move on to tick 3600 (``at +600``: 600 ticks on)
         run 600             600 ticks on
         place mine.fkp @0,0   paste mine.fkp @0,0   remove X0,Y0,X1,Y1   decon X0,Y0,X1,Y1
+        paste base-s3.fkp @0,0 as base   the paste engine's placement name (3.7.1): the next
+                            stage of one design pasted under the same name keeps what stands,
+                            upgrades and rewrites in place, and orders out what it drops
         save after-mine     a save state, as the game stands
         game research automation    any fkcore game command, on the planner (2.0.64)
     """
@@ -839,13 +886,17 @@ def play_lines(text):
         if verbs[verb] is None:
             if not args:
                 raise SimError(f"line {i}: game COMMAND ARGS ... (research NAME, lua --file F)")
+        elif verb in ("place", "paste") and len(args) == 4 and args[2] == "as":
+            args = args[:2] + [args[3]]
         elif len(args) != verbs[verb]:
             raise SimError(f"line {i}: {verb} takes {verbs[verb]} argument"
-                           f"{'s' if verbs[verb] > 1 else ''}, got {len(args)}")
+                           f"{'s' if verbs[verb] > 1 else ''}"
+                           + (" (FILE @X,Y [as NAME])" if verb in ("place", "paste") else "")
+                           + f", got {len(args)}")
         if verb == "from" and out:
             raise SimError(f"line {i}: from goes first")
         if verb in ("place", "paste"):
-            args = [args[0], _xy(args[1])]
+            args = [args[0], _xy(args[1])] + args[2:]
         elif verb in ("remove", "decon"):
             args = [_area(args[0])]
         elif verb == "at":
@@ -890,7 +941,8 @@ def play(sim, text, cat, base_dir="."):
             got = sim.run(ticks=args[0])[1]
         elif verb in ("place", "paste"):
             path = args[0] if os.path.isabs(args[0]) else os.path.join(base_dir, args[0])
-            got = (sim.place if verb == "place" else sim.paste)(path, args[1], cat)
+            got = (sim.place if verb == "place" else sim.paste)(
+                path, args[1], cat, args[2] if len(args) > 2 else None)
         elif verb == "remove":
             got = sim.remove(args[0])
         elif verb == "decon":

@@ -419,10 +419,15 @@ A second game of your own map on this machine: same seed, same first tick, yours
 about 20 times real time, never the live game. `fk sim fetch [--live now]` (your map as it stood
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 until T`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
-blueprint string or `{"bp": ...}`), `paste FILE @X,Y` (ghosts for the robots), `remove AREA | decon
-AREA`, `play plan.sim` (a file of actions), `game stats | look | lua | research ...` (any game
+blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME]` (ghosts for the robots), `remove
+AREA | decon AREA`, `play plan.sim` (a file of actions), `game stats | look | lua | research ...` (any game
 command on the planner). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
-plot's corner. The planner's files are in `sim\` of your run folder. **Explore mode** (`fk sim
+plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk paste` does: what
+stands is kept, another tier upgraded, settings written in place, and a file pasted again under
+the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can
+paste each stage of one design as `paste base-s4.fkp @0,0 as base`. The planner adds nothing to a
+file (poles, fixes) and checks nothing: what it reports is what the game did. The planner's files are
+in `sim\` of your run folder. **Explore mode** (`fk sim
 explore on [--budget 36000] [--minutes M]`) hands the planning to the planner in short rounds, each
 with a manifest of items to make; `status`, `next`, `off`, `archive`, `best --to plan.sim`,
 `reset`.

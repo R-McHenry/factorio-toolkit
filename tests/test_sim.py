@@ -34,6 +34,28 @@ save after-smelt   # a comment
         self.assertEqual(steps[8][2], [3600])
         self.assertEqual(sim.play_lines(r"place game\mine.fkp @0,0")[0][2][0], r"game\mine.fkp")
 
+    def test_a_paste_names_its_placement(self):
+        # 3.7.1: `as NAME` names the paste engine's placement, so the next stage of one design
+        # pasted under the same name moves what stands to it
+        steps = sim.play_lines("paste out/base-s3.fkp @0,0 as base\nplace mine.fkp @2,3")
+        self.assertEqual(steps[0][2], ["out/base-s3.fkp", (0.0, 0.0), "base"])
+        self.assertEqual(steps[1][2], ["mine.fkp", (2.0, 3.0)])
+        with self.assertRaises(sim.SimError) as cm:
+            sim.play_lines("paste a.fkp @0,0 base")
+        self.assertIn("as NAME", str(cm.exception))
+
+    def test_a_paste_says_what_it_did_in_the_game(self):
+        from fkcore.apply import ApplyReport
+        rep = ApplyReport("nauvis", "player", False, (0, 0, 9, 9), pasted=12, decon=3,
+                          upgraded=[("k", "assembling-machine-1", "assembling-machine-2")],
+                          tick=3600)
+        line = sim.Sim._said("base", 40, rep, False, None)
+        self.assertEqual(line, "sim: paste base: 40 rows, 12 new ghosts, 1 upgraded, "
+                               "3 ordered out (tick 3600)")
+        again = ApplyReport("nauvis", "player", True, (0, 0, 9, 9), pasted=0)
+        self.assertEqual(sim.Sim._said("mine", 8, again, True, "0"),
+                         "sim: place mine: 8 rows, 0 new built")
+
     def test_refused(self):
         for text, why in (("jump 3", "one of"), ("speed", "takes 1"), ("place a.fkp 0,0", "@X,Y"),
                           ("remove 5,5,0,0", "X0,Y0,X1,Y1"), ("speed 2\nfrom start", "first")):

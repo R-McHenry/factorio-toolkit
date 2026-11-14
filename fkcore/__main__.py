@@ -1674,9 +1674,12 @@ def _sim(a, cat):
         elif v == "until":
             print(s.run(until=int(one("T")))[1])
         elif v in ("place", "paste"):
-            if len(rest) != 2:
-                raise simmod.SimError(f"fk sim {v} FILE @X,Y")
-            print((s.place if v == "place" else s.paste)(rest[0], simmod._xy(rest[1]), cat))
+            if len(rest) == 4 and rest[2] in ("as", "--as"):
+                rest = rest[:2] + [rest[3]]
+            if len(rest) not in (2, 3):
+                raise simmod.SimError(f"fk sim {v} FILE @X,Y [as NAME]")
+            print((s.place if v == "place" else s.paste)(
+                rest[0], simmod._xy(rest[1]), cat, rest[2] if len(rest) == 3 else None))
         elif v in ("remove", "decon"):
             area = simmod._area(one("X0,Y0,X1,Y1"))
             print(s.remove(area) if v == "remove" else s.decon(area))

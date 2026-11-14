@@ -1,3 +1,29 @@
+# 3.7.1: the planner pastes on the paste engine (2026-11-14)
+
+Rory: "the toolkit paste engine should apply to the sim play paste ... the input is built, the
+output of the sim is what happens in the game, not build checks."
+
+- **`fk sim paste` / `place` and `fk sim play`'s `paste` / `place` lines** run on
+  `apply.paste_at`, the engine `fk paste` runs on (68-paste): what stands is diffed, an identical
+  row is kept, another tier upgraded, settings written in place, a turned thing re-laid, and the
+  rows an earlier paste of the same placement had that the new file drops are ordered out. Before,
+  a sim paste was one raw superforced `build_blueprint` and dropped rows stayed standing.
+- **A placement has a name:** `paste FILE @X,Y as NAME` (a play line) or `fk sim paste FILE @X,Y as
+  NAME`; else the file's stem. Pasting each stage of one design under one name moves what stands
+  to it. Rows keep their whole layout key (`lk1/m0`), so one design's rows key the same from one
+  stage's file to the next. The own record and the placements live in the planner's folder
+  (`sim\out\own`, `sim\out\placements`).
+- **The answer is the game's:** one line of what the paste did (new ghosts or built, upgraded,
+  settings written, turned, laid fresh, replaced, ordered out, held by what stands). The planner
+  adds nothing to a file and checks nothing.
+- **The engine reads the planner's script-output**, not the live server's (`link.OUT_DIR` is
+  swapped for the call).
+
+Checked on the timeline's sim from its 8:42 save: a 3-row file (a roboport, two big poles)
+pasted as `probe` placed 3 ghosts; pasted again, 0; a 1-row file under the same name, 0 new and 2
+ordered out; a game minute later the roboport stood and the pole ghosts were gone. Tests:
+`tests/test_sim.py` (the `as NAME` line, the report line).
+
 # 3.7.0: footprints in every consumer, and in the source (2026-11-13)
 
 Wave 2 of `..\assessment-20261112\PLAN-FOOTPRINT.md`, on branch `claude/70-footprint2`. 3.6.0
