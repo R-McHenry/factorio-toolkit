@@ -985,7 +985,15 @@ def _clean(v):
 #: force can build at what the design asks of it (``_tap_counts``); ``_grow`` asks the tree for k
 #: inserters there, and one where k don't fit
 _TAPS = {}
-TAPS_MAX = 3
+#: 3.9.6 (Rory 11-14, bulk and more than 3 a link): a 9.6/s link is four fast hands; where the
+#: ground has fewer free tiles, ``_grow_attempts`` and ``_direct_link`` lay as many as fit
+TAPS_MAX = 6
+#: 3.9.6: the force's hand sizes, (hand, bulk hand): 1 + its inserter capacity bonuses
+#: (``flow._hands``: the game link, or the last ``diff``'s out/force.json, else 1)
+_HAND_SIZE = (1, 1)
+#: the rungs a link may be counted in: the family's, then the bulk inserter (only where it
+#: carries more than a fast one: a bulk hand above 1, which capacity research gives)
+SIZING_RUNGS = ("inserter", "fast-inserter", "bulk-inserter")
 #: 3.0 (Rory, 11-02: "ideally our throughput fix is more general"): what flows through each
 #: machine's side of a net, {(net, machine, "in"|"out"): items/s}, and what one hand of the best
 #: the force can build carries: every inserter link the router lays (a tap off a belt, a drop onto
@@ -1030,13 +1038,20 @@ def _sizing_hand(cat):
     robots can build now when the stock was read; else the best rung the catalog has (the fast
     inserter the router lays by default)."""
     from . import avail as availmod
+    from . import lanes as lanesmod
     if _PINNED:
         return _PINNED
     if availmod.snapshot().sup is None:
-        rungs = [h for h in availmod.HANDS if cat.has_entity(h)]
+        rungs = [h for h in SIZING_RUNGS if cat.has_entity(h)]
     else:
-        rungs = [h for h in availmod.HANDS if availmod.buildable(h)]
-    return rungs[-1] if rungs else availmod.HANDS[0]
+        rungs = [h for h in SIZING_RUNGS if availmod.buildable(h)]
+    if not rungs:
+        return availmod.HANDS[0]
+    # 3.9.6: the fastest, at the force's hand sizes; on a tie the lower rung (a bulk inserter at
+    # a bulk hand of 1 moves what a fast one does, and needs research the force may not have)
+    hand, bulk = _HAND_SIZE
+    rate = {h: lanesmod.inserter_rate(h, hand, bulk, cat=cat) or 0.0 for h in rungs}
+    return max(rungs, key=lambda h: (rate[h], -rungs.index(h)))
 
 
 def _tap_counts(flat, cat, need=None, hand=None):
@@ -1047,14 +1062,15 @@ def _tap_counts(flat, cat, need=None, hand=None):
     from . import lanes as lanesmod
     from . import routed as routedmod
     best = _sizing_hand(cat)
-    take = lanesmod.inserter_rate(best, cat=cat)
-    put = lanesmod.inserter_rate(best, onto_belt=True, cat=cat)
+    hsize, bsize = _HAND_SIZE
+    take = lanesmod.inserter_rate(best, hsize, bsize, cat=cat)
+    put = lanesmod.inserter_rate(best, hsize, bsize, onto_belt=True, cat=cat)
     if not take or not put:
         return {}
     if hand is not None:
         hand[0] = take
     model = routedmod.sizing_model(flat)
-    mall = _mall_makers(flat)
+    mall = _mall_makers(flat, cat)
     out = {}
     for name, net in flat.nets.items():
         want = {}
@@ -1093,13 +1109,15 @@ def _tap_counts(flat, cat, need=None, hand=None):
     return out
 
 
-def _mall_makers(flat):
-    """A mall's chests and machines (3.9.5): a mall chest (no rate=, several products stored),
-    and the machines whose every product goes only to one or to other such machines. A mall runs as fast as
-    its chest empties, one hand's worth (``_flow``), not at its makers' nominal rates, and Rory's
-    compact mall has one inserter on every link between makers (2026-10-21): their links keep one
-    hand. Sized at full speed, the compact mall's assembler-maker asked for 9 iron/s and the
-    layout grew a third. A line into a chest of one item is no mall, and is sized."""
+def _mall_makers(flat, cat=None):
+    """A mall's chests and machines (3.9.5): a mall chest (no rate=, holding several products, or
+    3.9.6 only things you build with: items the catalog places as an entity, a belt, an inserter,
+    a machine, a pipe), and the machines whose every product goes only to one or to other such
+    machines. A mall runs as fast as its chests empty, one hand's worth (``_flow``), not at its
+    makers' nominal rates, and Rory's malls have one inserter on every link between makers
+    (compact 2026-10-21, early 2026-10-20): their links keep one hand. Sized at full speed, the
+    compact mall's assembler-maker asked for 9 iron/s and the layout grew a third. A line into a
+    chest of one intermediate (cable, plates) is no mall, and is sized."""
     takes = {}
     for net in flat.nets.values():
         for c, item in net.consumers:
@@ -1115,7 +1133,10 @@ def _mall_makers(flat):
             return False                  # a port or a bus: a whole belt end
         if c in mall:
             return True
-        return bool(cm.sink) and cm.drain is None and not cm.needs and len(takes.get(c, ())) > 1
+        got = takes.get(c, ())
+        if not cm.sink or cm.drain is not None or cm.needs or not got:
+            return False
+        return len(got) > 1 or (cat is not None and all(cat.has_entity(i) for i in got))
 
     # the mall chests themselves: one hand's worth goes in (``_flow``)
     mall = {c for c in takes if stored(c, set())}
@@ -3884,13 +3905,14 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  blocked=(), hand=None, patch=None, ug=None, m2m=False, group_budget=None,
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
-                 keep=(), stale=None, regions=(), pinned_hand=None) -> Routed:
+                 keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
     each link's inserters are counted in it; False when ``hand`` is only the lowest rung of
     ``--hand any`` (``hands`` raises it), so they are counted in the best rung; None (a caller
-    that doesn't say): pinned when ``hand`` is given and is not the fast inserter. ``ug``: the fastest belt tier a
+    that doesn't say): pinned when ``hand`` is given and is not the fast inserter. ``hand_size``
+    (3.9.6): the force's (hand, bulk hand) the links are counted at; default (1, 1). ``ug``: the fastest belt tier a
     ribbon's tunnels may have (yellow, red, blue, turbo; default yellow): a ribbon reaches as far
     as it, and lays each tunnel with the slowest tier that reaches it (2.1 ribbon tunnels).
     ``m2m`` (2.1, ``route --m2m``): a net with two or more drivers and two or more consumers
@@ -3923,7 +3945,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     [(mode "avoid" | "within", Frame in the factory frame, label, net patterns or ())]: the
     nets outside sealed modules a region names keep off its tiles (avoid) or stand only on
     them (within; ``_region_ground``)."""
-    global _HANDS, _M2M, _PINNED
+    global _HANDS, _M2M, _PINNED, _HAND_SIZE
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
@@ -3935,7 +3957,8 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     fluidmod._LAY[:] = list(pipe or (fluidmod.PIPE, fluidmod.PTG))
     ribmod._UG = ribmod.ug_tiers(cat, ug or "yellow")
     _M2M = "left" if m2m == "left" else bool(m2m)
-    saved_pinned = _PINNED
+    saved_pinned, saved_size = _PINNED, _HAND_SIZE
+    _HAND_SIZE = tuple(int(v) for v in hand_size) if hand_size else (1, 1)
     if pinned_hand is None:
         pinned_hand = bool(hand) and hand != "fast-inserter"
     _PINNED = hand if pinned_hand and hand else None
@@ -3955,7 +3978,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     finally:
         ribmod._UG = saved_ug
         _M2M = saved_m2m
-        _PINNED = saved_pinned
+        _PINNED, _HAND_SIZE = saved_pinned, saved_size
         fluidmod._LAY[:] = saved_pipe
 
 

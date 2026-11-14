@@ -18,8 +18,8 @@ fast inserters it has and only new ones come in plain; ``maximize`` uses the top
 
 What the model does not see, and why the pass is raise-only by default: an inserter picking off a
 moving belt is slower and more erratic than one picking from a chest, and a connector that binds on
-paper may be buffered in the game; a bulk or stack inserter is modelled (``lanes._BULK``,
-``bulk_hand``) but the router does not lay one yet, so the ladder stops at fast. A connector that
+paper may be buffered in the game; a bulk inserter is a rung (3.9.6), taken only where it carries
+more than a fast one, which needs a bulk hand above 1 (``--bulk-hand``, or the force's). A connector that
 binds at the top rung is named here and reported again as ``too-thin``. Pure, stdlib only.
 """
 from __future__ import annotations
@@ -32,7 +32,9 @@ from . import routed as routedmod
 __all__ = ["hands", "assign", "choose"]
 
 #: the rungs of a short hand, lowest first: what a row or the router lays, and what this raises
-HANDS = ("inserter", "fast-inserter")
+#: 3.9.6: the bulk inserter too. It is taken only where it carries more than the fast one (a bulk
+#: hand above 1: capacity research), and robots must be able to build it when the stock was read
+HANDS = ("inserter", "fast-inserter", "bulk-inserter")
 _EPS = 1e-6
 _SHOW = 4
 
@@ -66,7 +68,9 @@ def choose(need, onto, hands=HANDS, hand=1, bulk_hand=1, cat=None, turn=0.5):
         fits.append((name, rate))
     if not fits:
         return hands[0], None
-    return fits[-1]
+    # none carries it: the fastest, and on a tie the lower rung (3.9.6: a bulk inserter at a bulk
+    # hand of 1 moves what a fast one does)
+    return max(fits, key=lambda f: (f[1], -fits.index(f)))
 
 
 def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk_hand=1,
@@ -132,8 +136,10 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         rates[key] = {n: _rate(n, hand, bulk_hand, onto[key], cat, turn)
                       for n in set(hands) | {e.name}}
         if mode == "maximize":
-            want[key] = hands[-1]
-            rate = rates[key].get(hands[-1])
+            # the fastest rung at the force's hand sizes, the lower on a tie (3.9.6: the bulk
+            # inserter is last, and at a bulk hand of 1 it is no faster than the fast one)
+            want[key] = max(hands, key=lambda n: (rates[key].get(n) or 0.0, -hands.index(n)))
+            rate = rates[key].get(want[key])
         else:
             got, rate = choose(need[key], onto[key], hands, hand, bulk_hand, cat, turn)
             want[key] = got

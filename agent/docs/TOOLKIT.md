@@ -262,9 +262,12 @@ tweak it; leave `apply` out while you design.
   template's line (above).
 - `hands minimize` raises only the hands whose flow needs more (`out\hands.txt`); `hands
   maximize` takes the top rung everywhere; `--downgrade` may take a standing fast hand back.
-  Where even the best hand is too slow the router lays 2 or 3 inserters between a machine and its
-  belt (or the next machine), counted in the best hand the network can build (with no stock read,
-  the fast inserter; with `route --hand inserter`, the plain one). A hand that still carries less
+  Where even the best hand is too slow the router lays up to 6 inserters between a machine and its
+  belt (or the next machine), as many as fit, counted in the best hand the network can build at
+  the force's hand sizes (with no stock read, the fast inserter; the bulk inserter where its bulk
+  hand makes it faster; with `route --hand inserter`, the plain one). A mall (chests of things
+  you build with, or of several products, and the machines that only feed them) keeps one
+  inserter a link. `hands` takes the bulk inserter only where it carries more than a fast one. A hand that still carries less
   than its link needs is a `too-thin` check from this step, long-handed ones too, each hand judged
   at its share of the link.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`

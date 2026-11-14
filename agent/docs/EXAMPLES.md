@@ -484,7 +484,7 @@ plastic-cell: 24 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 
 ```
 
 ```
-plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 180 entities, 111 edges, 0 underground pairs; 76 fluid boxes, 71 fluid joins, 3 pipe-to-ground pairs
+plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 185 entities, 117 edges, 0 underground pairs; 76 fluid boxes, 71 fluid joins, 3 pipe-to-ground pairs
 ```
 
 **The idea.** When the library has no cell for a machine, write one. `Machine<entity, recipe>` is
@@ -913,7 +913,7 @@ says your design limits what goes on it, and quiets `CLOG` for that net. In the 
 
 **mall.fk** (plot 34x44) is a mall of single assemblers with no loop: `Assembler<recipe>` stands
 anywhere, rows and single machines mix, and the router lays the belts between them. `fk check
-mall.fk`: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 180 entities, 171 edges, 3 underground pairs`. A chest one tile from its
+mall.fk`: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 178 entities, 168 edges, 3 underground pairs`. A chest one tile from its
 machine (`bbox`, `ibox`) gets a single inserter and no belt. The limit on a maker is a `set` line
 on the hand that has the job (`set ins.out -> ibox: logistic=inserter<50`: wait while the network
 holds 50), LANGUAGE.md "Properties on objects".
@@ -954,7 +954,7 @@ circuits belt-switch: gated net bay/tap_: 1 carrier if=iron-plate>0 on bay/sw
 ```
 
 ```
-belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 682 entities, 629 edges, 0 underground pairs
+belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 687 entities, 635 edges, 0 underground pairs
 ```
 
 A gated net whose route has no inserter or pump is switched at its trunk belt, the first belt
@@ -978,7 +978,7 @@ mall's own route needs items only the mall makes; stock them first, or build tho
 
 **Aside: early-mall.fk and compact-mall.fk.** Two malls laid for few belts. `early-mall.fk`
 (plot 49x24): every machine within 3 tiles of what it feeds, so 24 of its 30 nets are inserters
-only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 258 entities, 263 edges, 10 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
+only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 234 entities, 234 edges, 9 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
 chains and a 1-tile gap inside a chain, two rows facing one corridor, one products net into one
 unlimited chest with the limit at each maker (`set yu.out: logistic=underground-belt<50`);
 `compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 271 entities, 275 edges, 9
@@ -1315,7 +1315,7 @@ net is connected and lays nothing, and a build that says `0 routed, 85 kept, 33 
 searched nothing.
 
 ```
-red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1040 entities, 951 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
+red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1045 entities, 957 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
 ```
 
 `fk rates red-chain.fk`: the two output nets carry `red_a ... 2.832` and `red_b ... 1.844` red
@@ -1358,7 +1358,7 @@ three of its nets with them. It routes those three (`gas`, `coal_`, `plastic_a_`
 frame; `p1` did not change inside, so its three nets are laid from the store where it stands now;
 `PlasPair`'s fourth net and every other route stand (`79 kept`). `RedMod` and `PlasPair` get new
 store entries (a key holds its children's keys), and none of `RedMod`'s own eleven nets is
-touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1041 entities, 952 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
+touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1046 entities, 958 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
 That is the warning's claim, measured: the change reached exactly the module it was made in. Had
 the cell moved to where its plastic belt has no column left (`p2 = Plas2 @(13, 0)` does it), the
 failure would have been `PlasPair`'s too, a `no-route` line naming its net, and the fix inside
