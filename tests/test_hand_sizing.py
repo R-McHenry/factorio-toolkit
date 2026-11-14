@@ -120,6 +120,61 @@ class BulkTest(_Fresh):
         self.assertEqual(hands.choose(2.0, False, hands.HANDS, 1, 4, CAT)[0], "fast-inserter")
 
 
+class ResearchedHandsTest(_Fresh):
+    """4.0.8: a build that reads the force's hand sizes (out/force.json, which `fk sim play`
+    writes where the plan pastes the build's layout) counts its links at them: capacity research
+    means fewer hands, a bulk inserter where its bulk hand carries what a fast one can't, and
+    fewer too-thin checks (Rory 11-14)."""
+
+    SRC = """
+q = Chest<requester, item=iron-plate, rate=9> @(1, 4)
+c = Chest<provider, rate=9> @(16, 4)
+net fe: q -> c
+"""
+
+    def build(self, force=None):
+        import json
+        import os
+        import shutil
+        import tempfile
+        from fkcore import flow
+        d = tempfile.mkdtemp(prefix="fkhands-")
+        self.addCleanup(shutil.rmtree, d, True)
+        os.makedirs(os.path.join(d, "out"))
+        for name, text in (("t.fk", self.SRC),
+                           ("nauvis.surface", "surface nauvis\nterrain none\n"
+                                              "place t = t plot 0,0 30x12\n"),
+                           ("nauvis.build.fkb", "read_surface nauvis\nread_terrain none\n"
+                                                "elaborate\nplace --keep pinned\n"
+                                                "route --only stale --hand any\nhands minimize\n"
+                                                "write_layout\n")):
+            with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+        if force:
+            with open(os.path.join(d, "out", "force.json"), "w", encoding="utf-8") as fh:
+                json.dump(dict(force, force="player", tick=216000, **{"from": "fk sim play"}), fh)
+        code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _l: None)
+        self.assertEqual(code, 0, ctx.log)
+        lay = ctx.layouts["t"]
+        names = sorted(e.name for e in lay.entities.values()
+                       if "inserter" in e.name and e.owner.startswith("~"))
+        thin = [c for _s, c in ctx.checks if c.code == "too-thin"]
+        return names, thin
+
+    def test_research_means_fewer_hands_and_bulk_where_it_pays(self):
+        plain, thin1 = self.build()
+        researched, thin2 = self.build({"hand": 3, "bulk_hand": 4})
+        # at hand 1: 9/s asks four fast hands a side (2.5/s each); the 1x1 chests fit six in all,
+        # and what that leaves short is a too-thin check
+        self.assertEqual(plain, ["fast-inserter"] * 6, plain)
+        self.assertEqual([c.where for c in thin1], ["t net fe"])
+        # hand 3, bulk hand 4: into the provider one bulk hand (10/s); out of the requester two
+        # (a bulk hand of 4 drops onto a belt at 6/s), each at its share, 4.5/s, a fast one
+        self.assertEqual(researched, ["bulk-inserter", "fast-inserter", "fast-inserter"],
+                         researched)
+        self.assertEqual(thin2, [])
+
+
 class MallTest(_Fresh):
     def test_a_malls_links_keep_one_hand(self):
         # Rory's compact mall (2026-10-21): one inserter on every link between makers. Its makers

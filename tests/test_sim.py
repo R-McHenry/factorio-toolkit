@@ -229,6 +229,61 @@ class FakeSim(sim.Sim):
         return f"sim: paste {name}: {body}"
 
 
+class HandsTest(unittest.TestCase):
+    """4.0.8: a play that pastes a build's layout writes the force's hand sizes at that tick into
+    the build's out\\force.json, where its next build reads them (Rory 11-14: hand size in the
+    inserter throughput review; a plan build has no game link, so it counted every hand at 1)."""
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-hands-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+        self.game = os.path.join(self.run, "plan", "s3", "game")
+        os.makedirs(os.path.join(self.game, "out"))
+        with open(os.path.join(self.game, "base.fkp"), "w") as fh:
+            fh.write("fkp 1 factory base")
+
+    def sim(self, hands=(3, 4)):
+        s = FakeSim(self.run)
+        s.hands = lambda: hands
+        return s
+
+    def force(self):
+        import json
+        with open(os.path.join(self.game, "out", "force.json")) as fh:
+            return json.load(fh)
+
+    def test_a_paste_of_a_builds_layout_writes_its_hands(self):
+        got = sim.play(self.sim(), "from tl-x\nat +1m\npaste s3/game/base.fkp @0,0\n", None,
+                       os.path.join(self.run, "plan"))
+        self.assertEqual(self.force(), {"force": "player", "hand": 3, "bulk_hand": 4,
+                                        "tick": 1879200 + 3600, "from": "fk sim play"})
+        self.assertIn("hands 3, bulk 4 at 8:43 written to its build's out\\force.json", got[-1])
+
+    def test_the_same_hands_again_write_nothing(self):
+        text = "from tl-x\npaste s3/game/base.fkp @0,0\nat +1m\npaste s3/game/base.fkp @0,0\n"
+        got = sim.play(self.sim(), text, None, os.path.join(self.run, "plan"))
+        self.assertEqual(sum("written to its build's" in ln for ln in got), 1)
+
+    def test_a_file_with_no_build_beside_it_is_left_alone(self):
+        piece = os.path.join(self.run, "plan", "piece.fkp")
+        with open(piece, "w") as fh:
+            fh.write("fkp 1 factory piece")
+        got = sim.play(self.sim(), "from tl-x\npaste piece.fkp @0,0\n", None,
+                       os.path.join(self.run, "plan"))
+        self.assertNotIn("written", got[-1])
+        self.assertFalse(os.path.exists(os.path.join(self.game, "out", "force.json")))
+
+    def test_the_build_reads_them(self):
+        from fkcore import flow
+        sim.play(self.sim(), "from tl-x\npaste s3/game/base.fkp @0,0\n", None,
+                 os.path.join(self.run, "plan"))
+        ctx = flow.Ctx(root=self.game, script="", cat=None, out=os.path.join(self.game, "out"))
+        hand, bulk, note = flow._force_hands(ctx)
+        self.assertEqual((hand, bulk), (3, 4))
+        self.assertIn("in the plan's sim at tick 1879200", note)
+
+
 class CheckpointTest(unittest.TestCase):
     SCRIPT = "from tl-x\nspeed 1000\nat +3m\npaste s1.bp @0,0 as base\nat +2m\n"
 

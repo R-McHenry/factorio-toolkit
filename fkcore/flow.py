@@ -296,8 +296,11 @@ def _force_hands(ctx):
         why = ctx.link_error or "no surface read"
         return 1, 1, (f"inserter hands 1 (no game link: {why}; no diff has saved the force's "
                       f"yet; --hand N sets them)")
+    # 4.0.8: `fk sim play` writes it too, where the plan pastes this build's layout
+    when = (f"in the plan's sim at tick {saved['tick']}" if saved.get("from") == "fk sim play"
+            and "tick" in saved else "at the last diff")
     return hand, bulk, (f"inserter hands {hand}, bulk {bulk} (force {saved.get('force', '?')}'s "
-                        f"research at the last diff, out/{_FORCE_FILE})")
+                        f"research {when}, out/{_FORCE_FILE})")
 
 
 def _save_hands(ctx, r):

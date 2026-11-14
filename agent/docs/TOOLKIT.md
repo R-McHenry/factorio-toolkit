@@ -457,7 +457,11 @@ research), also into `plan.log`, with each minute's raw numbers in `plan.jsonl`.
 the files its pastes read), so a rerun loads the newest one that still matches, prints the lines
 it printed before, and plays only what changed: edit a stage file and it replays from that
 file's paste on. `--fresh` plays from the top. A save keeps the paste records beside it, so a paste
-after a load diffs against that game. The planner's files are in `sim\` of your run folder.
+after a load diffs against that game. A `paste` or `place` of a build's layout (a `.fkp` with
+that build's `out\` beside it) writes the force's hand sizes at that tick into the build's
+`out\force.json`, so the stage's next build counts its inserters at the research it is pasted
+into (capacity research: fewer hands, bulk ones where they carry more). The planner's files are
+in `sim\` of your run folder.
 **Explore mode** (`fk sim
 explore on [--budget 36000] [--minutes M]`) hands the planning to the planner in short rounds, each
 with a manifest of items to make; `status`, `next`, `off`, `archive`, `best --to plan.sim`,
