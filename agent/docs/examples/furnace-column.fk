@@ -1,4 +1,4 @@
-# furnace-column.fk: electric furnaces as a stack of your own cells. Plot 31x41. A 7x3 cell of one
+# furnace-column.fk: electric furnaces as a stack of your own cells. Plot 33x41. A 7x3 cell of one
 # electric furnace between an ore belt and a plate belt, with two productivity modules (modules=);
 # Stack<cell=FurnaceCell, n=8> lines up eight; six drills feed it.
 # Run:  fk rates furnace-column.fk    fk build --to report_checks

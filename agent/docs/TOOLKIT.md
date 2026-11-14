@@ -263,7 +263,10 @@ tweak it; leave `apply` out while you design.
 - `hands minimize` raises only the hands whose flow needs more (`out\hands.txt`); `hands
   maximize` takes the top rung everywhere; `--downgrade` may take a standing fast hand back.
   Where even the best hand is too slow the router lays 2 or 3 inserters between a machine and its
-  belt.
+  belt (or the next machine), counted in the best hand the network can build (with no stock read,
+  the fast inserter; with `route --hand inserter`, the plain one). A hand that still carries less
+  than its link needs is a `too-thin` check from this step, long-handed ones too, each hand judged
+  at its share of the link.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
   `--downgrade`).
@@ -586,7 +589,9 @@ straight stem inside the frame has something standing in it) (chapter 11), `CIRC
 "Circuits"), `taken-up` (the build takes up a lot and the robots need minutes; `fk merge` when a
 factory moved), `rate-not-met` / `target-not-met`, `size` / `does-not-fit` (chapter 5),
 `pipe-too-long` (a pipe segment past 320x320 tiles; a `Pump`), `too-thin` (a lane or inserter
-runs full: `tier minimize --allow yellow,red`, a second belt), `no-route` / `partly-connected`
+runs full: `tier minimize --allow yellow,red`, a second belt; for hands, from the `hands` step:
+`hands --allow inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size
+research), `no-route` / `partly-connected`
 / `unused`, `no-destination` (a maker whose product reaches none of its sinks; the template stops
 on it), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every logistic area, chapter
 2), `on-water-or-cliff` / `no-water` / `no-ore`, `mixed-patch` (an `@patch` row with no spot that

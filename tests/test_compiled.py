@@ -256,8 +256,11 @@ class CompiledTest(unittest.TestCase):
 
     def test_an_inside_the_force_cannot_build_is_routed_again(self):
         # 2026-11-01, Sea Block: a module compiled on the lab (every research) kept long-handed
-        # inserters the run's force had not researched, and robots waited on 5 ghosts
-        self.build()
+        # inserters the run's force had not researched, and robots waited on 5 ghosts. 3.9.5: the
+        # hand is pinned, so the links are counted in fast hands both times and the key holds
+        # (with `--hand any` the count follows what the stock can build, and the key moves)
+        pinned = ["route --only stale --hand fast-inserter"]
+        self.build(pinned)
         with open(os.path.join(self.dir, "out", "avail.json"), "w", encoding="utf-8") as fh:
             json.dump({"tick": 1, "force": "player", "surface": "nauvis", "networks": 1,
                        "entities": [{"entity": "fast-inserter", "item": "fast-inserter", "stock": 0,
@@ -265,7 +268,7 @@ class CompiledTest(unittest.TestCase):
                        "recipes": [], "research": {}}, fh)
         # b moves, so its inside is asked of the store; the entry holds fast inserters
         self.write("t.fk", WORLD.replace("b = Gears @(6, 20)", "b = Gears @(6, 30)"))
-        route_txt, _ = self.build()
+        route_txt, _ = self.build(pinned)
         self.assertIn("b: its stored entry (Gears) holds fast-inserter, not researched here: routed "
                       "again", route_txt)
         self.assertNotIn("laid from the store", route_txt)

@@ -5,7 +5,7 @@ drivers are lane-state jobs (`fkcore\lanesearch.py`, the kernel's `lane.rs`), an
 drop and tap they lay is a row of the one physics table (`lanephys`). Rory, 11-14: "A move that
 does sideloading is just a patch fix", and growth from `a -> b` to `a, x -> b` should come out of
 the router itself, grown build by build or routed once with `dnp` on the later parts.
-`claude/40-lanes2` (held 11-09 at WIP `7bf34ae`) with main 3.9.4 merged in. Kernel fkroute 0.5.0.
+`claude/40-lanes2` (held 11-09 at WIP `7bf34ae`) with main 3.9.5 merged in. Kernel fkroute 0.5.0.
 `compiled.ROUTER` 4.0: every stored unit is laid again once.
 
 - **Pairs and wide nets are one lane job each** (N3): `pairs.route_lanes` runs `lanesearch.route`
@@ -37,5 +37,6 @@ the router itself, grown build by build or routed once with `dnp` on the later p
   reversed tree (one belt-end consumer, several drivers) still merges by splitters.
 - Checked: test_lane_state, test_lanes_pairs, test_lane_goal, test_port_pairs, test_width2,
   test_split_lanes, test_lane_growth, test_route, test_compiled and test_native with
-  `FK_NATIVE=check`; test_route_units, test_design, test_stacks, test_smelter_array,
+  `FK_NATIVE=check`; test_route_units, test_design, test_stacks, test_smelter_array, test_circuits,
+  test_hand_sizing, test_route_taps,
   test_examples_docs. test_dnp's scaling-row case fails as it does on 3.9.4.

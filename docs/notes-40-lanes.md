@@ -352,7 +352,7 @@ integrating session's).
 
 # Wave 3 (4.0): N3 finished, several-driver nets, growth
 
-2026-11-14, laptop, `claude/40-lanes2` with main 3.9.4 merged in (174 commits; conflicts in
+2026-11-14, laptop, `claude/40-lanes2` with main 3.9.4, then 3.9.5, merged in (174 + 5 commits; conflicts in
 `route.py`, `pairs.py`, `compiled.py`, EXAMPLES and test_compiled), fkroute 0.5.0.
 
 ## What wave 2 left broken, found after the merge
@@ -400,9 +400,10 @@ stay). Each under 0.1 s.
 - grown, what stands pinned: 2 inserters + 29 belts; then `c.in1: a splitter in place of
   ~fe/b17, 4 belts, 1 inserter` (+6, -1: the splitter's tile); then `x.out: 8 belts, 1 inserter,
   side-loaded onto ~fe/b12; 36 of 36 carriers kept` (+9, -0). 45 carriers, 1 side-load.
-- routed once, the later ends `dnp`: `fe: 2 -> 2, 42 belts, 0 underground ends, 1 splitters, 4
-  inserters, lane search (2 drivers on one tree: 1 side-loads)`; the stages show 33, 36, 47 live
-  carriers (+3, -0; +11, -0). 47 carriers, 1 side-load, 0 merges.
+- routed once, the later ends `dnp`: `fe: 2 -> 2, 43 belts, 0 underground ends, 1 splitters, 4
+  inserters, lane search (2 drivers on one tree: 1 side-loads)`; the stages show 31, 39, 48 live
+  carriers (+8, -0; +9, -0). 48 carriers, 1 side-load, 0 merges (with 3.9.5's hand sizing
+  merged; before it 33, 36, 47).
 
 ## Checks
 

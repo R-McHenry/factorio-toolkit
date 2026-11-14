@@ -38,7 +38,7 @@ write_layout
 SIZES = {"gears": "16x16", "smelting": "26x26", "shared-belt": "26x23", "smelter-array": "33x50",
          "beltless": "13x7", "red": "30x30", "sized": "42x32", "mall": "34x44",
          "early-mall": "49x24", "compact-mall": "50x16", "bus4": "54x25", "busbase": "172x82",
-         "furnace-column": "31x41", "robot-feed": "12x8", "steam": "16x26", "bus4ribs": "100x40",
+         "furnace-column": "33x41", "robot-feed": "12x8", "steam": "16x26", "bus4ribs": "100x40",
          "blue6": "60x40", "beacon-cells": "44x40", "red-chain": "92x76", "belt-switch": "64x70",
          "mate": "40x40", "layout": "34x44", "territory": "40x40", "shape": "36x30"}
 #: 40-layout: the examples with no `@(x, y)` hints, laid out with `fk layout --write` (as the
