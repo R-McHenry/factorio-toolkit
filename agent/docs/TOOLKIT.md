@@ -439,7 +439,7 @@ Your designs in `game\` stay as they are.
 A second game of your own map on this machine: same seed, same first tick, yours to try a plan in,
 about 20 times real time, never the live game. `fk sim fetch [--live now]` (your map as it stood
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
-until T`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
+run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
 blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME]` (ghosts for the robots), `remove
 AREA | decon AREA`, `play plan.sim` (a file of actions), `game stats | look | lua | research ...` (any game
 command on the planner). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
@@ -448,12 +448,28 @@ stands is kept, another tier upgraded, settings written in place, and a file pas
 the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can
 paste each stage of one design as `paste base-s4.fkp @0,0 as base`. The planner adds nothing to a
 file (poles, fixes) and checks nothing: what it reports is what the game did. **A plan is a play
-script** (`fk sim play plan.sim [--fresh]`): `from SAVE`, then `at 8:42` (game time), `at +3m`
-(game minutes on; ticks work too: `at 3600`, `at +600`, `run 600`, `run 3m`), `paste`, `decon`,
-`game research ...`, `save NAME`. While time runs it prints one line a game minute, `8:37
-made[fe=452 cu=138 ...] ghosts=1(passive-provider-chest=1) cbots=0/50 lbots=0/50
+script** (`fk sim play plan.sim [--fresh]`): `from SAVE`, then `at 12000` (a tick), `at 3m20s`
+(game time with its units, the same tick), `at +3m` (3 game minutes on), `run 600` or `run 90s`,
+`paste`, `decon`, `game research ...`, `save NAME`. Game time is ticks (60 a second) or carries
+its units: `h`, `m`, `s`, as in `1h5m`, `3m20s`, `90s`, `1.5m`. A colon time such as `at 3:20`
+reads two ways (3 h 20 min, or 3 min 20 s), so the play refuses it before it runs anything and
+names both ticks. Before its first action a play says where the script ends: the last tick, that
+time, and the wall time its ticks take at the ticks per second measured at its speed before (or
+that none is measured yet). While time runs it prints one line a game minute, `8h37m tick
+1864800 made[fe=452 cu=138 ...] ghosts=1(passive-provider-chest=1) cbots=0/50 lbots=0/50
 research=low-density-structure 51% techs=51` (made that minute, ghosts by kind, robots busy/all,
-research), also into `plan.log`, with each minute's raw numbers in `plan.jsonl`. Every `at` and
+research), and one line an action, `[  5]  0h01m30s tick     5400  sim: paste ...`, also into
+`plan.log`, with each minute's raw numbers (in ticks) in `plan.jsonl`. **A play runs on its own:**
+`fk sim play` starts it in a process of its own beside the planner and returns within 30 s of
+wall time (`--wait S` for another bound, `--to-end` to stay to its end) with the lines so far
+and one status line: finished, or still playing at tick X of Y. `fk sim read` prints the lines
+since the last read (it too waits up to 30 s, `--wait 0` returns at once; `--all` prints the
+whole play), `fk sim status` says whether a play runs, on which script and at which tick, and
+`fk sim stop` ends it at once and leaves the planner up and paused where it stopped (a second
+`fk sim stop` stops the planner). A runner that is gone, or a game whose tick has not moved for
+a minute, is said on the next read or status. While a play runs, the commands that change or move
+the game (`play`, `run`, `paste`, `save`, `load`, ...) wait: they say so and do nothing. `run` and
+`until` are one-line plays too (`sim\run.log`), with the same 30 s bound. Every `at` and
 `run` line leaves a checkpoint (save state `play-` and 12 hex of the script up to that line and
 the files its pastes read), so a rerun loads the newest one that still matches, prints the lines
 it printed before, and plays only what changed: edit a stage file and it replays from that

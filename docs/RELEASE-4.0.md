@@ -1,3 +1,98 @@
+# 4.0.13: sim game time with its units, and a play that runs on its own (2026-11-14)
+
+Rory decided on 11-14 that game time given to the sim is ticks or carries its units, and that
+sim commands do not hold the caller for long. The Opus 5.5 test sessions of 11-14 (`C:\fk-exp`)
+lost the most time to two things:
+- Two sessions wrote `at 3:20` and `at 1:30` meaning minutes:seconds. The script read a colon time
+  as H:MM, so the plays ran 3 h 20 min and 1 h 30 min of game time. They held their sessions for
+  15 and 20 minutes with nothing to see (`d\plan\plan.log`: `ran 144000 ticks ... in 140.8 s`,
+  and 200 minute lines).
+- A play held its command for as long as it ran. Earlier transcripts show 157 minutes of runs
+  stalled in the game while the process looked healthy, and 355 minutes of agents sleeping on
+  long wakeups for runs that were fine.
+
+**Time in** (`fkcore\sim.py`: `_ticks`, `ticks_of`, `play_lines`; `fk sim run|until`):
+- A time is ticks (`at 12000`, `at +600`, `run 600`), or it carries its units: `at 3m20s`,
+  `at +3m`, `at 1h5m`, `run 90s`, `1.5m`.
+- A colon time is refused before anything runs, and the message gives both readings in ticks:
+  `line 4: 3:20 has two readings: 3 h 20 min of game time (tick 720000, write 3h20m) or 3 min 20 s
+  (tick 12000, write 3m20s)`.
+- **Old `.sim` files with colon times need editing.** `at 8:42` up to 4.0.12 is `at 8h42m` now.
+  - `timeline\tools\mkplan.py` writes `at H:MM`. The timeline pins its own toolkit, so this
+    matters only when it is pinned to 4.0.13 or later.
+  - `fk sim explore best --to` writes ticks, so it is unaffected.
+
+**Time out:**
+- Every minute line and action line has the tick and a time with units:
+  - `0h05m tick 18000 made[...]`;
+  - `[  5]  0h01m30s tick     5400  sim: paste ...`.
+- `hm()` gives `8h42m`, with seconds when there are any. Up to 4.0.12 it gave `8:42`.
+- `.jsonl` stays in ticks.
+- A checkpoint written before 4.0.13 kept its lines with a bare H:MM. `checkpoint()` relabels them
+  from their ticks (`_relabel`), so a rerun prints the older lines in the new form, and the keys
+  are unchanged.
+- Before its first action, a play prints where the script ends: the last tick, that time, and the
+  wall time its ticks take at the ticks per second measured before at its speeds.
+  - Each stretch of at least a game minute is measured into `sim\rates.json`, keyed by
+    `game.speed`.
+  - With no rate measured yet, the line says so.
+  - An `at` before the tick the earlier lines reach is refused there, before anything runs.
+
+**A play runs on its own** (`sim.Playback`, `sim.run_detached`):
+- `fk sim play` starts a runner process beside the planner (`fk sim GAME _runner`). On Windows it
+  is detached and windowless.
+- The runner plays the script with the same `play()`: the same lines, checkpoints and
+  `SCRIPT.log` / `SCRIPT.jsonl`.
+- It keeps `sim\play.json` up to date: script, pid, tick, heartbeat, end tick and how it ended.
+- The command returns after `--wait S` wall seconds (default 30), or at the end with `--to-end`.
+  It prints the lines so far and one status line: finished, or still playing at tick X of Y, with
+  the commands that read on and stop it.
+- `fk sim read [--all] [--wait S | --to-end]` prints the lines since the last read
+  (`sim\play.read`), waiting up to 30 s by default.
+- `fk sim status` adds the play's line.
+- `fk sim stop` ends a running play:
+  - The runner sees `sim\play.stop` at its next poll of the game, sets `ticks_to_run` to 0 and
+    says where it stopped.
+  - The planner stays up, paused there, and a second `stop` stops the server.
+  - A runner that has not ended within 20 s is killed, and the game is paused.
+- One play at a time. Starting another, or any verb that moves or changes the game (start,
+  kickoff, save, load, speed, run, until, place, paste, remove, decon, explore), is refused with
+  the running play's script and tick.
+- A runner that is gone reads as `play: NOT RUNNING ... the runner of X is gone`, with the end of
+  `sim\play-runner.log`. A runner that never started reads the same way after 30 s.
+- A game whose tick has not moved for 60 s is reported as stalled, and so is a server that has
+  gone away.
+- `run` and `until` are one-line plays through the same runner (`sim\run.sim`, `sim\run.log`),
+  with the same bound. Before this, they held the caller for up to 3 times the game time plus
+  30 s.
+- `Sim._run` polls the game at an interval sized to the ticks left, 0.1 to 1 s. It was 1 s for
+  600 ticks or more, so a game minute at speed 100 took at least a second.
+
+**Beyond `sim.py`:**
+- `fkcore\__main__.py`: the sim verbs.
+- `agent\docs\TOOLKIT.md` (the `fk sim` section) and `agent\fk.py` (the help line).
+- `tests\test_sim.py`.
+
+Outside this repo, `timeline-watch\play.py` calls `fk sim play` and expects it to hold until the
+end. It needs `--to-end` once its toolkit pin passes 4.0.13.
+
+**Checked:**
+- `tests.test_sim`, `test_explore` and `test_simview`: 60 tests, OK. The new tests cover:
+  - the time forms, the refusal and its message, and a refused play running nothing;
+  - the end line and the rates;
+  - relabelled checkpoints;
+  - the runner on a FakeSim (done, stopped, failed);
+  - reads that go on from the last one, a dead runner, a stall, and a kill on stop;
+  - a spawn that is windowless and detached.
+- On a real sim (`C:\fk-exp\t-async`, a copy of `base`, Factorio 2.0 headless on the laptop):
+  - `at 3:20` was refused with both readings, and nothing started.
+  - A 2-hour script returned at 34 s wall with its lines and `still playing long.sim at tick
+    9214 (0h02m33s) of 432000 (2h00m)`. Reads went on from there, and `stop` ended it at tick
+    41780 with the game paused there.
+  - A killed runner read as NOT RUNNING.
+  - A 5-minute script played fresh twice gave the same 5 minute lines.
+  - After its last line was edited, it resumed from line 6's checkpoint.
+
 # 4.0.11: a pole takes every copper wire that reaches it: the game has no cap (2026-11-14)
 
 Rory, 11-14: "the wire cap should be whatever the real cap in the game is". `codec.MAX_POLE_WIRES`

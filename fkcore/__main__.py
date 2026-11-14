@@ -1648,22 +1648,64 @@ def _sim(a, cat):
         if len(rest) != 1:
             raise simmod.SimError(f"fk sim {v} {what}")
         return rest[0]
+
+    def bound():
+        """4.0.13: --wait S (wall seconds the command holds, default 30) and --to-end."""
+        nonlocal rest
+        wait, to_end, keep = simmod.WAIT_S, False, []
+        k = 0
+        while k < len(rest):
+            if rest[k] == "--to-end":
+                to_end = True
+            elif rest[k] == "--wait" and k + 1 < len(rest):
+                wait = float(rest[k + 1])
+                k += 1
+            else:
+                keep.append(rest[k])
+            k += 1
+        rest = keep
+        return wait, to_end
+
+    def say(line):
+        print(line, flush=True)
+    pb = simmod.Playback(s)
     try:
+        # 4.0.13: what moves or changes the game waits while a play runs (its game is the play's)
+        if v in ("start", "kickoff", "save", "load", "speed", "run", "until", "place", "paste",
+                 "remove", "decon", "explore", "explore-game", "play"):
+            pb.refuse_if_running(f"fk sim {v}")
         if v == "start":
             spectate = "--spectate" in rest
             names = [w for w in rest if w != "--spectate"]
             print(s.start(names[0] if names else "start", spectate=spectate))
         elif v == "stop":
-            print(s.stop())
+            # 4.0.13: a running play is ended first, and the planner stays up where it stopped
+            if not pb.stop(say):
+                print(s.stop())
         elif v == "kickoff":
             print("\n".join(s.kickoff(rest[0] if rest else "start")))
         elif v == "status":
             st = s.state()
-            print("sim: not running" if st is None else
-                  f"sim: running from {st['save']} since {st['started']}, at tick {s.tick()}, "
-                  f"speed {s.lua('rcon.print(game.speed)').strip()}"
-                  + (f"; join to watch at {s.address()}" if st.get("spectate") else ""))
+            if st is None:
+                print("sim: not running")
+            else:
+                tick = s.tick()
+                print(f"sim: running from {st['save']} since {st['started']}, at tick {tick} "
+                      f"({simmod.hm(tick)}), speed {s.lua('rcon.print(game.speed)').strip()}"
+                      + (f"; join to watch at {s.address()}" if st.get("spectate") else ""))
+            print(pb.status_line())
             print("save states: " + (", ".join(s.names()) or "none"))
+        elif v == "read":
+            # 4.0.13: the play's lines since the last read, then its status line
+            wait, to_end = bound()
+            every = "--all" in rest
+            pb.follow(say, wait=wait, to_end=to_end, every=every)
+        elif v == "_runner":
+            # 4.0.13: the runner Playback.start spawns (fk sim play/run/until)
+            fresh = "--fresh" in rest
+            rest = [w for w in rest if w != "--fresh"]
+            return simmod.run_detached(s, rest[0], cat, kind=rest[1] if len(rest) > 1 else "play",
+                                       fresh=fresh)
         elif v == "saves":
             print("save states: " + (", ".join(s.names()) or "none"))
         elif v == "save":
@@ -1672,10 +1714,21 @@ def _sim(a, cat):
             print(s.load(one("NAME")))
         elif v == "speed":
             print(s.speed(one("X")))
-        elif v == "run":
-            print(s.run(ticks=int(one("N")))[1])
-        elif v == "until":
-            print(s.run(until=int(one("T")))[1])
+        elif v in ("run", "until"):
+            # 4.0.13: ticks or a time with units, played by the runner as a one-line script
+            # (sim\run.sim, its lines in sim\run.log), so it holds the caller --wait S at most
+            wait, to_end = bound()
+            word = one("N | 90s | 3m20s" if v == "run" else "T | 1h5m")
+            kind, n = simmod.ticks_of(word)
+            if s.state() is None:
+                raise simmod.SimError("the planner is not running (fk sim start)")
+            line = f"run {n}" if v == "run" else (f"at +{n}" if kind == "+" else f"at {n}")
+            script = os.path.join(s.root, "run.sim")
+            with open(script, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(f"# fk sim {v} {word}\n{line}\n")
+            proc = pb.start(script, a.game, kind="run")
+            word = pb.follow(say, wait=wait, to_end=to_end, proc=proc)
+            return 2 if word in ("failed", "dead") else 0
         elif v in ("place", "paste"):
             if len(rest) == 4 and rest[2] in ("as", "--as"):
                 rest = rest[:2] + [rest[3]]
@@ -1689,26 +1742,20 @@ def _sim(a, cat):
         elif v == "play":
             # 3.8: checkpoints at every at/run line (--fresh: from the top all the same), and a
             # line a game minute, into SCRIPT's .log and its probes into SCRIPT's .jsonl
+            # 4.0.13: the runner plays it (Playback); this command holds --wait S at most
+            # (default 30) or to its end with --to-end, then says where the play stands
             fresh = "--fresh" in rest
             rest = [w for w in rest if w != "--fresh"]
-            path = one("SCRIPT [--fresh]")
+            wait, to_end = bound()
+            path = os.path.abspath(one("SCRIPT [--fresh] [--wait S | --to-end]"))
             with open(path, encoding="utf-8") as fh:
-                text = fh.read()
-            stem = os.path.splitext(os.path.abspath(path))[0]
-            with open(stem + ".log", "a", encoding="utf-8") as logf, \
-                    open(stem + ".jsonl", "a", encoding="utf-8") as jf:
-                def say(line):
-                    print(line, flush=True)
-                    logf.write(line + "\n")
-                    logf.flush()
-
-                def probes(p):
-                    jf.write(json.dumps(p) + "\n")
-                    jf.flush()
-                say(f"== {os.path.basename(path)} {time.strftime('%Y-%m-%d %H:%M')}"
-                    + (" --fresh" if fresh else ""))
-                simmod.play(s, text, cat, os.path.dirname(os.path.abspath(path)), fresh=fresh,
-                            say=say, probes=probes)
+                steps = simmod.play_lines(fh.read())    # a refused line stops it here
+            if not (steps and steps[0][1] == "from") and s.state() is None:
+                raise simmod.SimError("the planner is not running (fk sim start), and the script "
+                                      "has no from line")
+            proc = pb.start(path, a.game, fresh=fresh)
+            word = pb.follow(say, wait=wait, to_end=to_end, proc=proc)
+            return 2 if word in ("failed", "dead") else 0
         elif v == "explore":
             print("\n".join(_explore(s, rest)))
         elif v == "explore-game":
@@ -1722,7 +1769,7 @@ def _sim(a, cat):
             print(s.add_save(rest[0], rest[1]))
         else:
             raise simmod.SimError(f"fk sim {v}: start, stop, status, kickoff, save, load, saves, speed, "
-                                  "run, until, place, paste, remove, decon, play, explore")
+                                  "run, until, place, paste, remove, decon, play, read, explore")
     except (simmod.SimError, OSError, link.LinkError, ValueError) as exc:
         print(f"sim: {exc}", file=sys.stderr)
         return 2

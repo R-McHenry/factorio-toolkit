@@ -18,11 +18,14 @@ time (Factorio is deterministic). ``speed`` sets ``game.speed``: the planner run
 the machine allows, not in real time.
 
     start [NAME]        the server from save state NAME (default start), paused
-    stop | status
+    stop                a running play ended (the server stays up, paused); with none, the server
+    status              the server, the play (running, on which script, at which tick of which)
     kickoff [NAME]      the run's kickoff setup on a bare map, saved as NAME (default start)
     save NAME | load NAME | saves
     speed X             ticks run X times as fast (game.speed)
-    run N | until T     move the game on N ticks, or to tick T
+    run N | until T     move the game on N ticks, or to tick T: ticks (600) or a time with its
+                        units (90s, 3m20s, 1h5m; until +3m is 3 minutes on), played as a
+                        one-line play (sim\\run.sim, its lines in sim\\run.log)
     place FILE @X,Y     a blueprint (.txt, .json {"bp": ...}) or a laid-out design (.fkp) built at
                         once and free: no robots, no items; the modules it asks for put in
     paste FILE @X,Y     the same as ghosts, for the game's robots to build
@@ -32,6 +35,10 @@ the machine allows, not in real time.
                         a playback: those actions in order, each at its tick (``play_lines``), a
                         line a game minute while time runs, a checkpoint at every at/run line
                         (3.8: a rerun plays on from the newest one that still matches)
+    read [--all]        a play's lines since the last read, then its status line
+                        4.0.13: play, run, until and read hold the caller --wait S (default 30)
+                        wall seconds at most, or to the end with --to-end: the play runs in a
+                        runner process of its own (``Playback``) and goes on after they return
     explore on | next | status | off | archive | best
                         Go-Explore (2.0.64, ``fkcore.explore``): the planner picks a cell to start
                         from and a goal cell, records what you do, and keeps every new cell and
@@ -130,6 +137,10 @@ class Sim:
         # 3.3: FK_LAPTOP_FACTORIO, else the headless server fk replica installed for this run
         # (sim\factorio.json), else the laptop's Steam Factorio
         self.exe = exe or os.environ.get("FK_LAPTOP_FACTORIO") or self._installed() or EXE
+        # 4.0.13: a callable a play's runner sets: true ends the play (``fk sim stop``)
+        self.halt = None
+        # 4.0.13: called with the tick while time runs (the runner's heartbeat)
+        self.beat = None
 
     def _installed(self):
         try:
@@ -513,17 +524,29 @@ class Sim:
             return self._explore_run(arch, now, n, wait_s)
         return self._run(now, n, wait_s)
 
+    def game_speed(self):
+        return float(self.lua("rcon.print(game.speed)").strip())
+
     def _run(self, now, n, wait_s=None):
         speed = float(self.lua("rcon.print(game.speed)").strip() or 1)
         budget = wait_s if wait_s is not None else max(30.0, n / 60.0 / max(speed, 0.01) * 3 + 30)
         self.lua(f"game.tick_paused = true game.ticks_to_run = {n} rcon.print('ok')")
         t0 = time.time()
         while time.time() - t0 < budget:
-            left = int(self.lua("rcon.print(game.ticks_to_run)").strip() or 0)
+            got = self.lua("rcon.print(game.ticks_to_run .. ' ' .. game.tick)").split()
+            left = int(got[0]) if got else 0
+            if self.beat and len(got) > 1:
+                self.beat(int(got[1]))
             if left == 0:
                 at = self.tick()
                 return at, f"sim: ran {n} ticks to tick {at} in {time.time() - t0:.1f} s"
-            time.sleep(0.2 if left < 600 else 1.0)
+            if self.halt and self.halt():
+                # 4.0.13: fk sim stop: the ticks still to run are dropped, the game stands still
+                at = int(self.lua("game.ticks_to_run = 0 rcon.print(game.tick)").strip())
+                raise PlayStopped(at)
+            # 4.0.13: a poll sized to the ticks left at this speed (it was 1 s for 600 or more,
+            # so a game minute at speed 100, 0.6 s of game, took a whole second or more)
+            time.sleep(min(1.0, max(0.1, left / (60.0 * max(speed, 0.01)) / 2)))
         raise SimError(f"the game did not run {n} ticks within {budget:.0f} s")
 
     # -- building -----------------------------------------------------------------------------------
@@ -952,8 +975,10 @@ def play_lines(text):
 
         from start          the save state it plays from (first, once; else the game as it stands)
         speed 100           ticks 100 times as fast
-        at 3600             move on to tick 3600 (``at +600``: 600 ticks on)
-        at 8:42   at +3m    3.8: game time H:MM (tick 1879200), or 3 game minutes on
+        at 12000            move on to tick 12000 (``at +600``: 600 ticks on)
+        at 3m20s  at +3m    4.0.13: game time with its units (tick 12000), or 3 game minutes on;
+                            ``1h5m``, ``90s``, ``1.5m`` too. A colon time (``3:20``) is refused:
+                            it reads as 3 h 20 min or as 3 min 20 s
         run 600   run 3m    600 ticks on, or 3 game minutes
         place mine.fkp @0,0   paste mine.fkp @0,0   remove X0,Y0,X1,Y1   decon X0,Y0,X1,Y1
         paste base-s3.fkp @0,0 as base   the paste engine's placement name (3.7.1): the next
@@ -991,29 +1016,50 @@ def play_lines(text):
             args = [_area(args[0])]
         elif verb == "at":
             a = args[0]
-            args = [("+", _ticks(a[1:], i)) if a.startswith("+") else ("=", _ticks(a, i))]
+            args = [("+", _ticks(a[1:], i, "+")) if a.startswith("+") else ("=", _ticks(a, i))]
         elif verb in ("run",):
-            args = [_ticks(args[0], i)]
+            args = [_ticks(args[0][1:] if args[0].startswith("+") else args[0], i)]
         out.append((i, verb, args))
     return out
 
 
-def _ticks(word, i=None):
-    """3.8: a time in a playback line -> ticks. ``3600`` is ticks, ``8:42`` game time H:MM (a
-    tick, for ``at``), ``3m`` or ``1.5m`` game minutes (for ``at +3m`` and ``run 3m``)."""
+#: 4.0.13: a time with its units, ``1h5m``, ``3m20s``, ``90s``, ``1.5m`` (60 ticks a second)
+_UNITS = re.compile(r"(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?")
+TIME_FORMS = "ticks (12000, +600) or a time with units (3m20s, +3m, 1h5m, 90s)"
+
+
+def _ticks(word, i=None, sign=""):
+    """A time in a playback line, or given to ``run`` / ``until`` -> ticks. 4.0.13: ``12000`` is
+    ticks, and a time carries its units: ``3m20s``, ``1h5m``, ``90s``, ``1.5m`` (game time, 60
+    ticks a second). A colon time (``3:20``) has two readings, 3 h 20 min and 3 min 20 s, so it is
+    refused with both of them in ticks; up to 4.0.12 it read as H:MM. ``sign`` is the ``+`` the
+    word had, for the message."""
     where = f"line {i}: " if i is not None else ""
-    try:
-        if ":" in word:
-            h, m = word.split(":")
-            if not (h.isdigit() and m.isdigit() and len(m) == 2 and int(m) < 60):
-                raise ValueError(word)
-            return (int(h) * 60 + int(m)) * 3600
-        if word.lower().endswith("m"):
-            return int(round(float(word[:-1]) * 3600))
-        return int(word)
-    except ValueError:
-        raise SimError(f"{where}a time is ticks (3600), game time H:MM (8:42) or minutes (3m), "
-                       f"got {word!r}") from None
+    w = word.strip().lower()
+    if ":" in w:
+        parts = w.split(":")
+        if len(parts) == 2 and all(p.isdigit() for p in parts):
+            a, b = int(parts[0]), int(parts[1])
+            hm_t, ms_t = (a * 60 + b) * 3600, (a * 60 + b) * 60
+            raise SimError(
+                f"{where}{sign}{word} has two readings: {a} h {b} min of game time (tick "
+                f"{hm_t}, write {sign}{a}h{b}m) or {a} min {b} s (tick {ms_t}, write "
+                f"{sign}{a}m{b}s); a colon time is not read, write {TIME_FORMS}")
+        raise SimError(f"{where}{sign}{word}: a colon time is not read; write {TIME_FORMS}")
+    if w.isdigit():
+        return int(w)
+    m = _UNITS.fullmatch(w)
+    if w and m and any(m.groups()):
+        h, mi, s = (float(g) if g else 0.0 for g in m.groups())
+        return int(round((h * 3600 + mi * 60 + s) * 60))
+    raise SimError(f"{where}a time is {TIME_FORMS}, got {sign}{word!r}")
+
+
+def ticks_of(word):
+    """``run`` / ``until`` / a script's ``at`` word -> ("+" or "=", ticks)."""
+    if word.startswith("+"):
+        return "+", _ticks(word[1:], sign="+")
+    return "=", _ticks(word)
 
 
 def game_command(sim, args):
@@ -1100,21 +1146,22 @@ def probe(sim):
 
 
 def hm(tick):
-    """Game time H:MM of a tick."""
-    m = int(tick) // 3600
-    return f"{m // 60}:{m % 60:02d}"
+    """Game time of a tick with its units (4.0.13; up to 4.0.12 a bare H:MM): ``8h42m``, and the
+    seconds when there are any, ``0h03m20s`` (a part of a second is left to the tick beside it)."""
+    s = int(tick) // 60
+    return f"{s // 3600}h{s // 60 % 60:02d}m" + (f"{s % 60:02d}s" if s % 60 else "")
 
 
 def minute_line(p, last):
-    """One game minute: ``8:37 made[fe=452 cu=138] ghosts=1(passive-provider-chest=1) cbots=0/50
-    lbots=0/50 research=low-density-structure 51% techs=51``. ``made`` is what the minute made
-    since ``last`` (the probe a minute before)."""
+    """One game minute: ``8h37m tick 1879200 made[fe=452 cu=138] ghosts=1(passive-provider-chest=1)
+    cbots=0/50 lbots=0/50 research=low-density-structure 51% techs=51``. ``made`` is what the
+    minute made since ``last`` (the probe a minute before)."""
     lm = (last or {}).get("made") or {}
     d = {k: int(p["made"].get(k, 0) - lm.get(k, 0)) for k in WATCH}
     made = " ".join(f"{SHORT.get(k, k)}={v}" for k, v in d.items() if v)
     gh = sorted(p["gh"].items(), key=lambda kv: -kv[1])[:5]
     cb, lb = p.get("cbots") or [0, 0], p.get("lbots") or [0, 0]
-    return (f"{hm(p['tick'])} made[{made}] ghosts={p['ghosts']}"
+    return (f"{hm(p['tick'])} tick {int(p['tick'])} made[{made}] ghosts={p['ghosts']}"
             f"({' '.join(f'{SHORT.get(k, k)}={v}' for k, v in gh)}) "
             f"cbots={cb[0]}/{cb[1]} lbots={lb[0]}/{lb[1]} "
             f"research={p.get('research') or ''} {float(p.get('progress') or 0):.0%} "
@@ -1183,7 +1230,28 @@ def checkpoint(sim, name):
             got = json.load(fh)
     except (OSError, ValueError):
         return None
-    return got if isinstance(got.get("lines"), list) else None
+    if not isinstance(got.get("lines"), list):
+        return None
+    got["lines"] = [_relabel(ln) for ln in got["lines"]]
+    return got
+
+
+_OLD_MINUTE = re.compile(r"^(\d+):(\d\d) (made\[|probe: )")
+_OLD_ACTION = re.compile(r"^\[(\s*\d+)\]\s+\d+:\d\d tick\s+(\d+)  ")
+
+
+def _relabel(line):
+    """A line a checkpoint kept from before 4.0.13 (a bare H:MM) in today's form, from its tick:
+    a rerun prints the lines before its checkpoint as they read now."""
+    m = _OLD_ACTION.match(line)
+    if m:
+        tick = int(m.group(2))
+        return f"[{m.group(1)}] {hm(tick):>9} tick {tick:>8}  " + line[m.end():]
+    m = _OLD_MINUTE.match(line)
+    if m:
+        tick = (int(m.group(1)) * 60 + int(m.group(2))) * 3600
+        return f"{hm(tick)} tick {tick} " + line[m.start(3):]
+    return line
 
 
 def resume_point(sim, steps, keys):
@@ -1246,11 +1314,146 @@ def _game_dir(sim):
     return None
 
 
+class PlayStopped(SimError):
+    """``fk sim stop`` asked a running play to end (``Sim.halt``); ``tick`` is where it stands."""
+
+    def __init__(self, tick):
+        super().__init__(f"stopped at tick {tick} ({hm(tick)})")
+        self.tick = tick
+
+
+def _halt(sim):
+    if getattr(sim, "halt", None) and sim.halt():
+        raise PlayStopped(sim.tick())
+
+
+# -- measured ticks per second (4.0.13), for a play's wall-time estimate ----------------------------
+def _rates_path(sim):
+    return os.path.join(sim.root, "rates.json")
+
+
+def rates(sim):
+    """{speed as text: {"tps": ticks a wall second, "ticks", "secs", "when"}}: the last stretch
+    of at least a game minute each ``game.speed`` ran in a play, minute lines and probes
+    included."""
+    try:
+        with open(_rates_path(sim), encoding="utf-8") as fh:
+            got = json.load(fh)
+        return got if isinstance(got, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _speed_key(speed):
+    return f"{float(speed):g}"
+
+
+def record_rate(sim, speed, ticks, secs):
+    if speed is None or ticks < 3600 or secs <= 0:
+        return
+    got = rates(sim)
+    got[_speed_key(speed)] = {"tps": round(ticks / secs, 1), "ticks": int(ticks),
+                              "secs": round(secs, 1), "when": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    try:
+        _write_json(_rates_path(sim), got)
+    except OSError:
+        pass
+
+
+def _write_json(path, data):
+    """Write a small JSON file whole (a reader in another process sees the old one or the new
+    one, never half)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh)
+    for k in range(20):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:               # Windows: a reader has it open this instant
+            if k == 19:
+                raise
+            time.sleep(0.05)
+
+
+def _read_json(path):
+    for k in range(5):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                return json.load(fh)
+        except FileNotFoundError:
+            return None
+        except (PermissionError, ValueError):
+            time.sleep(0.05)
+        except OSError:
+            return None
+    return None
+
+
+def plan_end(steps, tick, speed=None):
+    """Where the steps end when they start at ``tick`` with ``game.speed`` ``speed``: ->
+    (the last tick, [(ticks, speed) a stretch of time runs at]). An ``at`` before the tick the
+    lines before it reach is refused here, before anything runs."""
+    now, runs = tick, []
+    for i, verb, args in steps:
+        if verb == "speed":
+            speed = float(args[0])
+        elif verb in ("at", "run"):
+            if verb == "at":
+                kind, t = args[0]
+                target = now + t if kind == "+" else t
+            else:
+                target = now + args[0]
+            if target < now:
+                raise SimError(f"line {i}: tick {target} ({hm(target)}) is past: the lines before "
+                               f"it reach tick {now} ({hm(now)})")
+            if target > now:
+                runs.append((target - now, speed))
+            now = target
+    return now, runs
+
+
+def end_line(sim, steps, tick, speed):
+    """The line a play prints before it acts: where the script ends, and the wall time it takes
+    at the ticks per second measured at its speeds (``rates``), or that none is measured yet."""
+    end, runs = plan_end(steps, tick, speed)
+    head = (f"play: the script ends at tick {end} ({hm(end)}), {end - tick} ticks "
+            f"({hm(end - tick)} of game time) from tick {tick}")
+    if not runs:
+        return head + "; no line moves time"
+    got, secs, missing = rates(sim), 0.0, []
+    for n, sp in runs:
+        r = got.get(_speed_key(sp)) if sp is not None else None
+        if not r or not r.get("tps"):
+            missing.append("?" if sp is None else _speed_key(sp))
+            continue
+        secs += n / float(r["tps"])
+    if missing:
+        return head + (f"; no wall-time estimate: no ticks per second measured yet at speed "
+                       f"{', '.join(sorted(set(missing)))} (a play measures one as it runs)")
+    return head + (f"; its ticks take about {_wall(secs)} of wall time at the ticks per second "
+                   "measured before (loads and pastes besides)")
+
+
+def _wall(secs):
+    secs = int(round(secs))
+    if secs < 120:
+        return f"{secs} s"
+    return f"{secs // 60} min {secs % 60:02d} s" if secs < 3600 else \
+        f"{secs // 3600} h {secs // 60 % 60:02d} min"
+
+
 def _time(sim, now, target, last, say, probes):
     """Run the game from ``now`` to ``target`` a game minute at a time, a minute line at each
     minute's end. -> (the report, the tick it stands at, the last probe)."""
     t0, extra, start = time.time(), [], now
+    try:
+        speed = sim.game_speed()
+    except (OSError, ValueError, TypeError, link.LinkError, SimError):
+        speed = None
     while now < target:
+        _halt(sim)
         n = min(3600 - now % 3600, target - now)
         at, rep = sim.run(ticks=n)
         if not rep.startswith("sim: ran"):
@@ -1263,22 +1466,26 @@ def _time(sim, now, target, last, say, probes):
             try:
                 p = probe(sim)
             except (OSError, ValueError, link.LinkError, SimError) as exc:
-                say(f"{hm(now)} probe: {exc}")
+                say(f"{hm(now)} tick {now} probe: {exc}")
                 continue
             say(minute_line(p, last))
             if probes:
                 probes(p)
             last = p
+    record_rate(sim, speed, now - start, time.time() - t0)
     rep = (f"sim: ran {now - start} ticks to tick {now} in {time.time() - t0:.1f} s"
            if now != start else f"sim: at tick {now}")
     return "\n".join([rep] + extra), now, last
 
 
-def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None):
+def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_no_from=True,
+         planned=None):
     """Play a script on the planner (``play_lines``). -> the lines it printed: one per action,
-    each with the game time and tick it acted on, and one per game minute while time runs
-    (``minute_line``). ``say(line)`` gets each line as it comes, ``probes(dict)`` each minute's
-    probe.
+    each with the game time (with its units) and the tick it acted on, and one per game minute
+    while time runs (``minute_line``). ``say(line)`` gets each line as it comes, ``probes(dict)``
+    each minute's probe. Before the first action (after the ``from`` load or the resume) a line
+    says where the script ends (``end_line``). ``sim.halt`` (a callable), when set, is asked
+    between actions and while time runs; true ends the play with ``PlayStopped``.
 
     3.8: a script that starts ``from SAVE`` leaves a checkpoint at every ``at`` and ``run`` line
     (``play_keys``: save state ``play-<12 hex>`` with the paste records beside it, and the lines so
@@ -1296,9 +1503,9 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None):
             say(line)
     keys = play_keys(text, base_dir, _game_dir(sim)) if steps and steps[0][1] == "from" else {}
     if not keys and any(v in ("at", "run") for _i, v, _a in steps) and \
-            not (steps and steps[0][1] == "from"):
+            not (steps and steps[0][1] == "from") and note_no_from:
         out("play: no `from` line, so no checkpoints (it plays on the game as it stands)", False)
-    first, last = 0, None
+    first, last, speed = 0, None, None
     got = resume_point(sim, steps, keys) if keys and not fresh else None
     if got:
         k, name, cp = got
@@ -1314,8 +1521,24 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None):
         if speeds:
             out(f"play: {sim.speed(speeds[-1])}, as line "
                 f"{[ii for ii, v, _a in steps[:k + 1] if v == 'speed'][-1]} set it", False)
+            speed = float(speeds[-1])
         first = k + 1
+    elif steps and steps[0][1] == "from":
+        _halt(sim)
+        out(sim.load(steps[0][2][0]) if sim.state() else sim.start(steps[0][2][0]))
+        first = 1
+    # 4.0.13: where the script ends, before it acts (an `at` in the past is refused here)
+    if speed is None:
+        try:
+            speed = sim.game_speed()
+        except (OSError, ValueError, TypeError, link.LinkError, SimError):
+            speed = None
+    start_tick = sim.tick()
+    out(end_line(sim, steps[first:], start_tick, speed), False)
+    if planned:
+        planned(start_tick, plan_end(steps[first:], start_tick, speed)[0])
     for i, verb, args in steps[first:]:
+        _halt(sim)
         if verb == "from":
             out(sim.load(args[0]) if sim.state() else sim.start(args[0]))
             continue
@@ -1358,10 +1581,343 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None):
             sim.explore_game(args)
         else:
             got = sim.save(args[0], records=True)
-        out(f"[{i:>3}] {hm(tick):>6} tick {tick:>8}  {got}")
+        out(f"[{i:>3}] {hm(tick):>9} tick {tick:>8}  {got}")
         if verb in ("at", "run") and i in keys:
             tmp = _lines_path(sim, keys[i]) + ".tmp"
             with open(tmp, "w", encoding="utf-8") as fh:
                 json.dump({"line": i, "tick": now, "lines": history, "last": last}, fh)
             os.replace(tmp, _lines_path(sim, keys[i]))
     return lines
+
+
+# -- a play that runs on its own (4.0.13) -----------------------------------------------------------
+#: how long `fk sim play`, `run`, `until` and `read` hold the caller by default (wall seconds)
+WAIT_S = 30.0
+#: a play whose tick has not moved for this long is said to be stalled (it is still running)
+STALL_S = 60.0
+#: a runner that has not written its pid this long after it was spawned never started
+SPAWN_S = 30.0
+LIVE = ("starting", "playing")
+
+
+class Playback:
+    """4.0.13: a play (``fk sim play``, ``run``, ``until``) runs in a runner process of its own
+    beside the planner's server, so the command that starts it returns within ``WAIT_S`` with the
+    lines so far. The runner plays the script as ``play`` does (the same lines, checkpoints and
+    probes, into ``SCRIPT.log`` and ``SCRIPT.jsonl``) and keeps ``sim\\play.json`` up to date: the
+    script, its pid, its tick and heartbeat, the tick the script ends at, and how it ended
+    (done, stopped, failed). ``sim\\play.read`` is how far ``read`` has printed the log;
+    ``sim\\play.stop`` asks the runner to end; ``sim\\play-runner.log`` is the runner's own
+    output (a traceback when it dies). One play runs at a time: another is refused while it does.
+    """
+
+    def __init__(self, sim):
+        self.sim = sim
+        self.path = os.path.join(sim.root, "play.json")
+        self.read_path = os.path.join(sim.root, "play.read")
+        self.stop_path = os.path.join(sim.root, "play.stop")
+        self.runner_log = os.path.join(sim.root, "play-runner.log")
+
+    # -- the state file -------------------------------------------------------------------------
+    def info(self):
+        got = _read_json(self.path)
+        return got if isinstance(got, dict) else None
+
+    def write(self, info):
+        _write_json(self.path, info)
+
+    def health(self):
+        """-> (word, info): none, starting, playing, done, stopped, failed, or dead (the record
+        says it plays and its runner is gone, or it never started)."""
+        info = self.info()
+        if not info:
+            return "none", None
+        st = info.get("status")
+        if st not in LIVE:
+            return st or "failed", info
+        pid = info.get("pid")
+        if pid is None:
+            if time.time() - float(info.get("spawned") or 0) > SPAWN_S:
+                return "dead", info
+            return "starting", info
+        return (st if _alive(pid) else "dead"), info
+
+    def running(self):
+        word, info = self.health()
+        return info if word in LIVE else None
+
+    def refuse_if_running(self, what):
+        info = self.running()
+        if info:
+            raise SimError(f"{what} waits: a play is running ({self.where(info)}); fk sim read "
+                           "follows it, fk sim stop ends it")
+
+    @staticmethod
+    def where(info):
+        name = os.path.basename(info.get("script") or "?")
+        tick, end = info.get("tick"), info.get("end")
+        at = f"at tick {tick} ({hm(tick)})" if tick is not None else "starting"
+        return f"{name} {at}" + (f" of {end} ({hm(end)})" if end is not None else "")
+
+    # -- the log ----------------------------------------------------------------------------------
+    def _cursor(self, info):
+        got = _read_json(self.read_path)
+        if isinstance(got, dict) and got.get("log") == info.get("log") and \
+                got.get("started") == info.get("spawned"):
+            return int(got.get("offset") or 0)
+        return int(info.get("log_start") or 0)
+
+    def _set_cursor(self, info, offset):
+        _write_json(self.read_path, {"log": info.get("log"), "started": info.get("spawned"),
+                                     "offset": offset})
+
+    @staticmethod
+    def lines_from(log, offset):
+        """The whole lines of ``log`` from byte ``offset`` on. -> (lines, the offset after)."""
+        try:
+            with open(log, "rb") as fh:
+                fh.seek(offset)
+                data = fh.read()
+        except OSError:
+            return [], offset
+        end = data.rfind(b"\n")
+        if end < 0:
+            return [], offset
+        text = data[:end + 1].decode("utf-8", errors="replace")
+        return text.splitlines(), offset + end + 1
+
+    def _runner_tail(self, n=6):
+        try:
+            with open(self.runner_log, encoding="utf-8", errors="replace") as fh:
+                got = [ln.rstrip() for ln in fh.read().splitlines() if ln.strip()]
+        except OSError:
+            return []
+        return got[-n:]
+
+    # -- the status line --------------------------------------------------------------------------
+    def status_line(self, word=None, info=None):
+        if word is None:
+            word, info = self.health()
+        if word == "none":
+            return "play: none has run in this planner"
+        name = os.path.basename(info.get("script") or "?")
+        tick = info.get("tick")
+        at = f"tick {tick} ({hm(tick)})" if tick is not None else "its start"
+        took = None
+        if info.get("ended") and info.get("began"):
+            took = float(info["ended"]) - float(info["began"])
+        if word == "done":
+            return f"play: finished {name} at {at}" + (f" in {_wall(took)}" if took else "")
+        if word == "stopped":
+            return f"play: stopped {name} at {at} (fk sim stop)" + (
+                "; the planner stays up, paused there (fk sim stop again stops it)"
+                if self.sim.state() is not None else "")
+        if word == "failed":
+            return f"play: {name} FAILED at {at}: {info.get('error') or 'see ' + self.runner_log}"
+        if word == "dead":
+            beat = info.get("beat")
+            ago = f", {time.time() - float(beat):.0f} s ago" if beat else ""
+            tail = self._runner_tail()
+            return (f"play: NOT RUNNING: the runner of {name} is gone (pid {info.get('pid')}), "
+                    f"last at {at}{ago}; the last lines it wrote are in "
+                    f"{os.path.basename(info.get('log') or '?')}"
+                    + (f"; {self.runner_log} ends: " + " | ".join(tail) if tail else ""))
+        end = info.get("end")
+        of = f" of {end} ({hm(end)})" if end is not None else ""
+        began = info.get("began") or info.get("spawned")
+        so_far = f", {_wall(time.time() - float(began))} in" if began else ""
+        stall = ""
+        beat = info.get("beat")
+        if word == "playing" and beat and time.time() - float(beat) > STALL_S:
+            stall = f"; no tick has moved for {time.time() - float(beat):.0f} s"
+        if self.sim.state() is None:
+            stall += "; the planner's server is not running"
+        if word == "starting":
+            return (f"play: starting {name}{so_far}{stall}; fk sim read prints its lines, fk sim "
+                    "stop ends it")
+        return (f"play: still playing {name} at {at}{of}{so_far}{stall}; fk sim read prints the "
+                "lines since, fk sim stop ends it")
+
+    # -- following it -----------------------------------------------------------------------------
+    def follow(self, out, wait=WAIT_S, to_end=False, every=False, proc=None):
+        """Print (``out``) the lines of the play since the last read, while it runs, for ``wait``
+        wall seconds at most (``to_end``: to its end), then its status line. ``every``: from its
+        first line. -> the health word."""
+        info = self.info()
+        if not info:
+            out(self.status_line("none", None))
+            return "none"
+        cursor = int(info.get("log_start") or 0) if every else self._cursor(info)
+        deadline = time.time() + max(0.0, float(wait))
+        while True:
+            word, info = self.health()
+            if proc is not None and word == "starting" and proc.poll() is not None:
+                info = dict(info, status="failed",
+                            error=f"the runner exited ({proc.returncode}) before it began")
+                self.write(info)
+                word = "failed"
+            lines, cursor = self.lines_from(info.get("log"), cursor)
+            for ln in lines:
+                out(ln)
+            self._set_cursor(info, cursor)
+            if word not in LIVE:
+                break
+            if not to_end and time.time() >= deadline:
+                break
+            time.sleep(0.5)
+        out(self.status_line(word, info))
+        return word
+
+    # -- starting and stopping --------------------------------------------------------------------
+    def start(self, script, game, fresh=False, kind="play"):
+        """Spawn the runner of ``script`` (an absolute path) for ``fk sim GAME``. -> its Popen."""
+        import sys
+        self.refuse_if_running("a play")
+        stem = os.path.splitext(script)[0]
+        log = stem + ".log"
+        try:
+            log_start = os.path.getsize(log)
+        except OSError:
+            log_start = 0
+        try:
+            os.remove(self.stop_path)
+        except OSError:
+            pass
+        info = {"status": "starting", "kind": kind, "script": script, "log": log,
+                "jsonl": stem + ".jsonl", "log_start": log_start, "fresh": bool(fresh),
+                "spawned": time.time(), "pid": None, "tick": None, "end": None}
+        self.write(info)
+        self._set_cursor(info, log_start)
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        env = dict(os.environ)
+        env["PYTHONPATH"] = here + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+        args = [sys.executable, "-m", "fkcore", "sim", os.path.abspath(game), "_runner", script,
+                kind] + (["--fresh"] if fresh else [])
+        kw = {}
+        if os.name == "nt":
+            # no console window, apart from the caller's console and its Ctrl+C, as the server
+            kw["creationflags"] = (subprocess.DETACHED_PROCESS
+                                   | subprocess.CREATE_NEW_PROCESS_GROUP | _NO_WINDOW)
+        else:
+            kw["start_new_session"] = True
+        with open(self.runner_log, "w", encoding="utf-8") as rl:
+            return subprocess.Popen(args, stdout=rl, stderr=subprocess.STDOUT,
+                                    stdin=subprocess.DEVNULL, cwd=os.getcwd(), env=env, **kw)
+
+    def stop(self, out, wait=20.0):
+        """End the running play: asked first (it ends between two polls of the game, the ticks
+        still to run dropped), killed if it has not ended within ``wait`` s. -> False when no play
+        was running."""
+        info = self.running()
+        if not info:
+            return False
+        with open(self.stop_path, "w", encoding="utf-8") as fh:
+            fh.write(time.strftime("%Y-%m-%dT%H:%M:%S"))
+        t0 = time.time()
+        while self.health()[0] in LIVE and time.time() - t0 < wait:
+            time.sleep(0.25)
+        if self.health()[0] in LIVE:
+            pid = (self.info() or {}).get("pid")
+            if pid:
+                _kill(pid)
+            tick = None
+            try:
+                tick = int(self.sim.lua("game.ticks_to_run = 0 rcon.print(game.tick)").strip())
+            except (OSError, ValueError, link.LinkError, SimError):
+                pass
+            info = dict(self.info() or {}, status="stopped", ended=time.time(),
+                        error=f"killed after {wait:.0f} s")
+            if tick is not None:
+                info["tick"] = tick
+            self.write(info)
+        self.follow(out, wait=0)
+        return True
+
+
+def _kill(pid):
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(int(pid))], capture_output=True,
+                       creationflags=_NO_WINDOW)
+    else:
+        try:
+            os.kill(int(pid), 9)
+        except OSError:
+            pass
+
+
+def run_detached(sim, script, cat, kind="play", fresh=False):
+    """The runner's side (``fk sim GAME _runner SCRIPT KIND``, which ``Playback.start`` spawns):
+    the script played as ``play`` plays it, its lines into SCRIPT.log, its probes into
+    SCRIPT.jsonl, its progress into ``sim\\play.json``. -> the exit code."""
+    pb = Playback(sim)
+    info = pb.info() or {}
+    info.update(pid=os.getpid(), status="playing", began=time.time(), beat=time.time())
+    pb.write(info)
+    last_write = [0.0]
+
+    def keep(force=False):
+        if force or time.time() - last_write[0] > 1.0:
+            pb.write(info)
+            last_write[0] = time.time()
+
+    def beat(tick):
+        info["tick"], info["beat"] = int(tick), time.time()
+        keep()
+
+    def planned(start, end):
+        info["start_tick"], info["end"], info["tick"] = start, end, start
+        keep(True)
+
+    sim.halt = lambda: os.path.exists(pb.stop_path)
+    sim.beat = beat
+    stem = os.path.splitext(script)[0]
+    code = 0
+    with open(stem + ".log", "a", encoding="utf-8") as logf, \
+            open(stem + ".jsonl", "a", encoding="utf-8") as jf:
+        def say(line):
+            logf.write(line + "\n")
+            logf.flush()
+            m = re.match(r"^\[\s*\d+\]\s+\S+ tick\s+(\d+)|^\S+ tick (\d+) ", line)
+            if m:                              # never back: an `at` line names its start tick
+                info["tick"] = max(int(m.group(1) or m.group(2)), info.get("tick") or 0)
+            info["beat"] = time.time()
+            keep()
+
+        def probes(p):
+            jf.write(json.dumps(p) + "\n")
+            jf.flush()
+        say(f"== {os.path.basename(script)} {time.strftime('%Y-%m-%d %H:%M')}"
+            + (" --fresh" if fresh else ""))
+        try:
+            with open(script, encoding="utf-8") as fh:
+                text = fh.read()
+            play(sim, text, cat, os.path.dirname(script), fresh=fresh, say=say, probes=probes,
+                 note_no_from=kind == "play", planned=planned)
+            try:
+                info["tick"] = sim.tick()
+            except (OSError, ValueError, link.LinkError, SimError):
+                pass
+            info["status"] = "done"
+        except PlayStopped as exc:
+            info["status"], info["tick"] = "stopped", exc.tick
+            say(f"play: stopped at tick {exc.tick} ({hm(exc.tick)}) by fk sim stop")
+        except (SimError, OSError, ValueError, link.LinkError) as exc:
+            info["status"], info["error"] = "failed", str(exc)
+            say(f"play: FAILED: {exc}")
+            code = 2
+        except BaseException as exc:          # noqa: BLE001: the record never says it plays on
+            import traceback
+            traceback.print_exc()
+            info["status"], info["error"] = "failed", f"{type(exc).__name__}: {exc}"
+            say(f"play: FAILED: {type(exc).__name__}: {exc}")
+            code = 2
+        finally:
+            info["ended"] = time.time()
+            if info.get("status") in LIVE:
+                info["status"] = "failed"
+            pb.write(info)
+            try:
+                os.remove(pb.stop_path)
+            except OSError:
+                pass
+    return code

@@ -388,8 +388,9 @@ def sim(cfg, rest):
     game. Nothing here touches the live game but ``fetch --live``'s save."""
     if not rest or rest[0] in ("-h", "--help"):
         print("fk sim fetch [--live NAME] | start [NAME] | stop | status | kickoff [NAME] | save NAME | load NAME | "
-              "saves | speed X | run N | until T | place FILE @X,Y | paste FILE @X,Y | remove "
-              "X0,Y0,X1,Y1 | decon X0,Y0,X1,Y1 | play SCRIPT | game CMD ... | explore on|next|"
+              "saves | speed X | run N|90s | until T|1h5m | place FILE @X,Y | paste FILE @X,Y | "
+              "remove X0,Y0,X1,Y1 | decon X0,Y0,X1,Y1 | play SCRIPT [--wait S|--to-end] | read "
+              "| game CMD ... | explore on|next|"
               "status|archive|best|off  (docs\\TOOLKIT.md, \"The speedrun planner\")")
         return 0
     if rest[0] == "fetch":
