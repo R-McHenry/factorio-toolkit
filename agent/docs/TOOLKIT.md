@@ -288,6 +288,19 @@ tweak it; leave `apply` out while you design.
   world grid, with its id and stats, and `NO_POWER` names it for a plot that reaches neither it nor
   a generator; one `power-short` line per plot weighs its full-load draw against the grid's spare
   capacity. `stop_on no-power` is how a build script makes `NO_POWER` hold the build.
+- `cover power --robust 1` lays extra poles so the power stands a loss: any one pole goes
+  (destroyed, mined, its tile taken by a re-route) together with every pole in its wire reach,
+  and only what those poles alone cover goes dark. `--area N` makes a loss blank every pole in
+  the box N tiles wide round the lost one (30 to 50 tiles for a second route that keeps well
+  apart from the first; `--area` alone means tier 1). `--robust 5%` lets no loss darken more than
+  5% of the draw. The extra poles stand outside the lost area, so they make a second route, not
+  a second pole beside the first. `--seed X,Y` (in the factory's frame; `--seed` alone: the
+  `power grid` pole) makes every box round that point one network, so a build that grows outward
+  from it is powered at every step. Poles count as connected when they are within wire reach of
+  each other. Each option adds a line to the report (the worst loss and what it strands); what
+  no free spot can fix is a `power-fragile` check (`stop_on power-fragile`), such as a corridor
+  too narrow for a second route. A pole has at most 5 copper wires: where that cap would leave
+  poles in reach of each other on two networks, `wire-cap` names the pole (add a pole beside it).
 - `diff --scope stale` and `apply --scope stale` paste only what changed; `apply --area A` for
   one region. `write_layout` writes the `.fkp` files the next build keeps to (the one before is
   kept in `out\fkp-history\`, the last 8 of each).
@@ -574,7 +587,8 @@ off), `NO_POWER` (chapter 1), `no-source` / `power-short` / `switch-never` / `do
 / `copper` (chapter 10), `TILE_SHARED` (two pieces of one net on one tile), `UNREACHED` (diff:
 ghosts no powered roboport's construction area reaches), `REACH` (report_bom: the same per item;
 `stop_on reach`), `out-of-reach` (floorplan: the same offline, from the roboports
-`read-terrain --entities` recorded).
+`read-terrain --entities` recorded), `power-fragile` (`cover power --robust`/`--seed` could not
+be held), `wire-cap` (a pole past the copper wire cap).
 
 **What is where:** `no-feed` / `no-taker` (an input with no net; an output going nowhere),
 `short-feed` (chapter 1), `cannot-carry` (a net names a machine with no endpoint for its items;

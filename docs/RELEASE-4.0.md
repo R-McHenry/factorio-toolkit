@@ -62,3 +62,30 @@ From the unlanded audit (`..\assessment-20261114\UNLANDED.md`, item 1). This fix
   first and DNP second, three alike rows. Unpatched, it fails (`(1, 2) != (2, 1)`: the twin was
   reused).
 - **Checked:** test_cover and test_dnp. test_dnp's scaling-row case fails as it does on 4.0.0.
+
+## 4.0.2: power robustness (PLAN-POWER P7) (2026-11-14)
+
+`claude/66-power-robust` (11-12, two commits, never merged), now merged onto main 4.0.1. From the
+unlanded audit (`..\assessment-20261114\UNLANDED.md`, item 6). Details are in
+`docs\notes-66-power-robust.md`.
+
+- **What it adds:**
+  - `cover power --robust 1|x%` and `--seed X,Y`, on the reach graph in `fkcore\robust.py`. A
+    loss takes a pole and every pole within its reach, or a box of `--area N`. The cover lays
+    repair poles until no single loss strands more than the budget.
+  - The `power-fragile` check line.
+  - The `wire-cap` check for the copper wire cap.
+- **The merge:**
+  - `cover_power_units` takes 3.4.4's `pinned` and P7's `robust` together.
+  - Its last pass gets both.
+  - `s_cover_power` passes both through.
+- **Still open, from the branch notes:**
+  - the wire cap is 5 in the code, Rory thinks 6, and one lab check settles it;
+  - power domains are not judged;
+  - repair placement lays the fewest poles per cut, not the fewest overall.
+  - Tier 2 is withdrawn (Rory 11-12).
+- **Checked:** test_power_robust, test_cover, test_dnp, test_power_grid and test_power_domains,
+  129 tests. Two fail, as they do on main 4.0.1:
+  - test_dnp's scaling-row case;
+  - test_power_domains' `test_the_example_builds_clean`, which gets 22 `pair-leak` lines from the
+    4.0.0 router.

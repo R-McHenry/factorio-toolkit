@@ -2156,11 +2156,20 @@ def s_cover_power(ctx, args):
     preferred (``any``: the avail pick, then the other buildable kinds), mixed where the first
     has no spot or cannot join (``power.PowerProblem``); and with a grid read (the surface's
     ``power grid X,Y``, ``read-terrain --entities``) the grid's poles near each plot are the
-    cover's roots, so a plot's poles wire back to the world's grid."""
+    cover's roots, so a plot's poles wire back to the world's grid.
+
+    P7 (PLAN-POWER, Rory 11-12: "some level of robustness option"): ``--robust 1|2`` (tiers:
+    any one, or any two, poles can go and only what they alone power goes dark) or ``--robust
+    x%`` (no pole's loss darkens more than x% of the draw); ``--seed X,Y`` (factory frame) or
+    ``--seed`` alone (the ``power grid`` pole): every box round the seed is one network. Poles
+    are connected by distance (wire reach), never by the wires laid. What cannot be held is a
+    ``power-fragile`` check (``stop_on power-fragile`` gates)."""
     from . import power as powermod
+    from . import robust as robustmod
     o = _opts(args, pole="medium-electric-pole")
     try:
         kinds = powermod.parse_kinds(o["pole"], ctx.cat, need=_need(ctx, "electric-pole"))
+        spec = robustmod.parse(o.get("robust"), o.get("seed"), o.get("area"))
     except ValueError as exc:
         raise FlowError(str(exc)) from None
     pole, more = kinds[0], kinds[1:]
@@ -2180,6 +2189,16 @@ def s_cover_power(ctx, args):
             roots = powermod.grid_roots(grid, p, lay.size or terrainmod.frame_size(p), ctx.cat,
                                         kinds)
         prob = powermod.PowerProblem(kinds, roots, frozenset(keep_out), grid)
+        fspec = spec
+        if spec.seed == "grid":
+            # the ``power grid X,Y`` pole, in this factory's frame
+            at = (grid or {}).get("at")
+            if not at or ctx.surface is None or factory not in ctx.surface.places:
+                raise FlowError("cover power --seed without X,Y takes the `power grid X,Y` pole "
+                                "of a grid read (read-terrain --entities); give --seed X,Y")
+            p = ctx.surface.places[factory]
+            fspec = robustmod.Spec(spec.tier, spec.budget, powermod.point_to_frame(
+                at[0], at[1], p, lay.size or terrainmod.frame_size(p)), spec.area)
         if grid is not None:
             lines.append(f"{factory}: {powermod.grid_text(grid)}: {len(roots)} of its poles "
                          "in reach of the plot, the cover's roots")
@@ -2193,6 +2212,8 @@ def s_cover_power(ctx, args):
                 more=prob.more, roots=prob.roots)
             ctx.layouts[factory] = new
             lines += [f"{factory}: {ln}" for ln in dlines]
+            if fspec:
+                lines.append(f"{factory}: --robust/--seed: power domains are not judged yet")
             checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in dchecks]
             checks += _invariant_checks(factory, fkp.invariants(new, ctx.cat))
             continue
@@ -2205,10 +2226,11 @@ def s_cover_power(ctx, args):
             top, pinned = pinned, []
             poles, rep = cover.cover_power_units(lay, ctx.cat, units, pole=pole,
                                                  keep_out=keep_out, more=prob.more,
-                                                 roots=prob.roots, pinned=top)
+                                                 roots=prob.roots, pinned=top, robust=fspec or None)
         else:
             poles, rep = cover.cover_power(lay, ctx.cat, pole=pole, keep_out=keep_out,
-                                           pinned=pinned, more=prob.more, roots=prob.roots)
+                                           pinned=pinned, more=prob.more, roots=prob.roots,
+                                           robust=fspec or None)
         # 2.1.26: the poles just laid, not a second cover_power (the live world's took ~30 s each)
         new = cover.apply_cover(lay, ctx.cat, pole=pole, keep_out=keep_out, pinned=pinned,
                                 poles=poles, more=prob.more)
@@ -2219,6 +2241,11 @@ def s_cover_power(ctx, args):
         lines.append(f"{factory}: {rep.summary()}"
                      + (f"; {len(keep_out)} terrain tiles kept out" if ctx.ground is not None
                         else ""))
+        lines += [f"{factory}: {ln}" for ln in rep.robust_lines]
+        # P7 (Rory 11-12): the one place wires touch the layout, a pole's copper wire cap
+        wlines, wchecks = cover.wire_cap(new, ctx.cat)
+        lines += [f"{factory}: {ln}" for ln in wlines]
+        checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in wchecks]
         checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in rep.checks]
         checks += _invariant_checks(factory, fkp.invariants(new, ctx.cat))
     return lines, checks
