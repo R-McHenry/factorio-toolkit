@@ -1,3 +1,23 @@
+# 4.0.6: a chest tapped off a belt takes only its own items (2026-11-14)
+
+Rory, 11-14: "lets have the other inserter fix go in". The core's `TapArm` cells take a pair belt
+(`electronic-circuit | advanced-circuit`, `processing-unit | copper-plate`, ...) into two provider
+chests, one item each. Their 20 inserters stood unfiltered: `_filter_loads` filtered only hands that
+pick from a machine, and a pair's trunk hands carry both nets (`na+nb`), so no check saw it. In the
+game each chest pulled both lanes' items (`..\assessment-20261114\INSERTERS.md`).
+
+- **`route._filter_chest_taps`** (run by `_filter_loads` after every route step, kept routes
+  included): a route inserter that picks off a belt into a chest gets `filter=` the items the
+  netlist sends that chest, where the belt carries others too. A hand into an assembler is left
+  alone (it takes only its recipe's ingredients), and so is one off a belt of only the chest's items.
+  More items than the hand's filter slots: an `unfiltered` line, as for loads.
+- Measured on the timeline's lay16 layout, no routing: the pass filters exactly the 20 TapArm hands
+  (10 cells, 2 each, each to its chest's item) and nothing else.
+
+Tests: `tests\test_tap_filters.py` (new: a TapArm-shaped pair, each chest's hands take only its
+lane; the filter reaches the blueprint; a belt of only the chest's item is left alone; it fails on
+4.0.5). No ROUTER bump: the filter is set after routing, on stored and kept routes alike.
+
 # 4.0.5: a pair's one-item end gets its own net alone (2026-11-14)
 
 The audit after 4.0.3 traced test_power_domains' 22 lines (12 `pair-leak`, 10 `LANE-MIX`) in the
