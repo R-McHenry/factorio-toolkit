@@ -18,7 +18,7 @@ well and report back what you learned. Rory watches the world and enjoys seeing 
   builds), `docs\TOOLKIT.md` the commands and `docs\LANGUAGE.md` the language, each pointing
   at the chapter that shows it; `docs\STRATEGY.md` Rory's advice.
 - `NOTES.md`: what the players before wrote down and what the lead keeps. `helpers\`: reusable
-  features (its README says how). `AGENTS.md` is the lead's brief, not yours.
+  features (its README says how). `AGENTS.md` is the lead's brief.
 
 Read what your task needs.
 
@@ -61,15 +61,15 @@ Robots take a while to build what a build pasted: report what is pasted and what
 than waiting for it all to stand, and the lead can send you or another worker to look later.
 Only `fk wait` waits, from a fixed budget.
 
-When the task is done, or you're stuck on something only the lead can settle, end with a short
-report:
+When the task is done, or you're stuck on something that needs the whole base's plan, end with a
+short report:
 
 - what you did and what stands now (built, ghosts that wait and what for);
 - what you learned: the numbers you saw (rates, counts, stock, how long things took), what worked,
   what didn't, and anything you noticed on the way that the lead would want to know about its base;
 - what is short or blocked and why;
-- anything the lead should decide. When the task opens a bigger choice (a different design,
-  another piece of the base), bring it back: the lead decides those.
+- the choices it opened. A bigger one (a different design, another piece of the base) goes in the
+  report: the lead has the whole base's plan, and you have one task.
 
 A few lines; longer findings go in a file under `reports\`, named in the report. Your report is how
 the lead keeps the experience of its base without spending its own context on the work. GOAL.md

@@ -1,5 +1,4 @@
-"""new_run: make a V1 player run folder. This is the kickoff's laptop side, drafted in v5; wiring it
-into C:\\fk-player and the host's kickoff waits for Rory's go.
+"""new_run: make a V1 player run folder. This is the kickoff's laptop side, drafted in v5.
 
     python kickoff/new_run.py RUN_DIR [--prompt core-v1] [--sha HEAD]
         [--host computah-ct --host-root /home/computah/factorio/v1-runs]
@@ -147,7 +146,7 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
     if os.path.exists(run) and os.listdir(run):
         raise SystemExit(f"new_run: {run} exists and is not empty")
     if workers not in (None, "claude"):
-        raise SystemExit(f"new_run: --workers {workers}: only claude workers are built (DeepSeek waits)")
+        raise SystemExit(f"new_run: --workers {workers}: only claude workers are built (there is no DeepSeek worker)")
     if workers and player != "claude":
         raise SystemExit("new_run: workers are Claude Code subagents: they need --player claude")
     sha = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", sha], stdout=subprocess.PIPE,

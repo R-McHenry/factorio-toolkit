@@ -144,7 +144,7 @@ for name, p in pairs(prototypes.fluid) do
 end
 for name, p in pairs(prototypes.recipe) do
   recipes[name] = {effects = keys(g(p, 'allowed_effects')), max_productivity = g(p, 'maximum_productivity'),
-    category = p.category, hidden = p.hidden}
+    category = g(p, 'category') or (g(p, 'categories') or {})[1], hidden = p.hidden}
 end
 local wire_ids = {}
 for k, v in pairs(defines.wire_connector_id) do wire_ids[k] = v end
@@ -191,6 +191,8 @@ for i, name in ipairs(%s) do
     for id, _ in pairs(cs) do got[#got + 1] = id end
     table.sort(got)
     r.connectors = got
+    local cb = m(e, 'get_or_create_control_behavior')
+    r.enable = cb ~= nil and pcall(function() cb.circuit_enable_disable = true end)
     e.destroy()
   else r.error = tostring(e) end
   out[#out + 1] = r
@@ -391,6 +393,7 @@ def read_game():
 def build_facts(ents, things, conns, sset, sread):
     """-> facts.json's dict."""
     by = {e["name"]: e for e in ents}
+    cmap = {c["name"]: c for c in conns}
     fluids = things["fluids"]
     entities = {}
     for name in sorted(by):
@@ -437,6 +440,11 @@ def build_facts(ents, things, conns, sset, sread):
             row["fluid_per_s"] = clean(e["fluid_usage_per_tick"] * 60)
         if e.get("drop_vector"):
             row["drop_vector"] = [clean(v) for v in e["drop_vector"]]
+        c = cmap.get(name) or {}
+        if c.get("enable") and _list(c.get("connectors")):
+            # 4.0.9: its control behavior takes ``circuit_enable_disable`` and it has a wire
+            # connector, so a condition can enable it (train stops, turrets, loaders too)
+            row["enable_condition"] = True
         entities[name] = row
     # steam: a boiler (or an exchanger) heats water to its target with its energy, at the steam's
     # heat capacity; an engine or a turbine takes its fluid usage

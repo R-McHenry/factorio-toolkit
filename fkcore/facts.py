@@ -205,6 +205,13 @@ def signal_type(name):
     return _types().get(name, "item")
 
 
+def enable_types() -> frozenset:
+    """The entity types a circuit condition can enable (4.0.9): those whose entities' control
+    behavior takes ``circuit_enable_disable`` and have a wire connector, as the game said."""
+    return frozenset(row["type"] for row in load()["entities"].values()
+                     if row.get("enable_condition"))
+
+
 def never_sent() -> frozenset:
     """Every signal the game takes but never puts on a wire, of any type."""
     return frozenset(n for names in never_transmit().values() for n in names)

@@ -203,6 +203,18 @@ class AdoptedDictsTest(unittest.TestCase):
         self.assertEqual(CAT.circuit_reach("inserter"), 9.0)
         self.assertEqual(CAT.circuit_reach("pipe"), 9.0)          # no connector: the usual
 
+    def test_enable_types(self):
+        # 4.0.9: the game's list, read on a laptop server: train stops, turrets and loaders take
+        # an enable condition too; a chest, a combinator or a boiler (no connector) does not
+        from fkcore import circuits, facts
+        got = facts.enable_types()
+        for t in ("inserter", "train-stop", "ammo-turret", "electric-turret", "loader",
+                  "agricultural-tower", "transport-belt", "mining-drill", "power-switch"):
+            self.assertIn(t, got)
+        for t in ("container", "accumulator", "boiler", "decider-combinator", "splitter"):
+            self.assertNotIn(t, got)
+        self.assertEqual(circuits._ENABLE, got)
+
 
 if __name__ == "__main__":
     unittest.main()
