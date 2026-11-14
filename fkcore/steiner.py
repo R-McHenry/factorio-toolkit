@@ -626,16 +626,11 @@ def _starts(tree):
 
 
 def _step(tree, sinks, targets, limit):
-    """One A* from the tree's starts to the nearest of ``targets`` (``_astar``). A side-load
-    takes only a branch that brings one lane: a machine's or a drill's ("One driver brings one
-    lane", LANGUAGE.md). A belt port's branch may carry both, which a side-load would squeeze onto
-    one lane (``Merge<a, b>`` keeps lanes by its splitter), so when the nearest join is a
-    side-load of a fixed end, the search runs again without side starts."""
-    starts = _starts(tree)
-    got = _astar(tree, starts, sinks, targets, limit)
-    if got is not None and got[1][0] == "side" and isinstance(sinks[got[2]], FixedSink):
-        got = _astar(tree, [s for s in starts if s[2][0] != "side"], sinks, targets, limit)
-    return got
+    """One A* from the tree's starts to the nearest of ``targets`` (``_astar``). Any branch may
+    join by a side-load (3.9.2): a net that carries more than one lane is routed one lane at a
+    time (``width 2``, route's join routes), so a net that reaches a tree carries at most one
+    lane, which a side-load never overfills."""
+    return _astar(tree, _starts(tree), sinks, targets, limit)
 
 
 def _side_starts(tree, s, c):
@@ -697,9 +692,9 @@ except ImportError:          # stdlib only: the native kernel is a speed-up, nev
     _native = None
 
 #: the kernel this module drives: an older fkroute (another grow/astar signature, no physics
-#: table; before 0.4.1, no side-load joins, so its trees would differ from Python's) is left
+#: table; before 0.4.2, other side-load joins, so its trees would differ from Python's) is left
 #: alone and the Python search runs, as without one
-_NATIVE_NEEDS = (0, 4, 1)
+_NATIVE_NEEDS = (0, 4, 2)
 
 
 def _kernel_fits(mod):

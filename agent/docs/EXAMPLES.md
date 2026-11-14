@@ -700,7 +700,7 @@ check library-lines: 58 machines, 46 nets, 0 check lines
 ```
 
 ```
-library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 203 entities, 200 edges, 2 underground pairs
+library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 204 entities, 201 edges, 2 underground pairs
 ```
 
 **The idea.** The library's cells make iron unless you say. A Stack passes every parameter but
@@ -1320,7 +1320,7 @@ net is connected and lays nothing, and a build that says `0 routed, 85 kept, 33 
 searched nothing.
 
 ```
-red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1003 entities, 903 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
+red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1010 entities, 910 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
 ```
 
 `fk rates red-chain.fk`: the two output nets carry `red_a ... 2.832` and `red_b ... 1.844` red
@@ -1363,8 +1363,8 @@ three of its nets with them. It routes those three (`gas`, `coal_`, `plastic_a_`
 frame; `p1` did not change inside, so its three nets are laid from the store where it stands now;
 `PlasPair`'s fourth net and every other route stand (`79 kept`). `RedMod` and `PlasPair` get new
 store entries (a key holds its children's keys), and none of `RedMod`'s own eleven nets is
-touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1004
-entities, 904 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
+touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1011
+entities, 911 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
 That is the warning's claim, measured: the change reached exactly the module it was made in. Had
 the cell moved to where its plastic belt has no column left (`p2 = Plas2 @(13, 0)` does it), the
 failure would have been `PlasPair`'s too, a `no-route` line naming its net, and the fix inside

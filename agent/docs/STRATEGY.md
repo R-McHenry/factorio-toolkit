@@ -197,8 +197,7 @@ producers, the bus, consumers), modules all the way down, Stacks of cells, and t
   (`net fe: smelt -> mall, gears`), not as a new net. The router has it take from the standing
   belt with an inserter where the belt passes it, and forks the belt with a splitter where it
   doesn't. More supply is one more driver on the same net (`net fe: smelt, smelt2 -> mall,
-  gears`): a machine's output is side-loaded onto the standing belt, and a whole belt coming
-  in from another module's port joins it by a splitter, which keeps both lanes. A new net for the same item lays a
+  gears`), which the router side-loads onto the standing belt. A new net for the same item lays a
   second belt all the way from its source, and a requester chest leans on the robots instead.
 
 ## Chests and buffers

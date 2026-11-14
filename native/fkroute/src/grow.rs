@@ -588,17 +588,9 @@ fn side_starts(cx: &Ctx, tree: &Tree, tl: &Tiles, s: St, c: St, out: &mut Vec<(S
 fn step(cx: &Ctx, tree: &Tree, targets: &[usize]) -> PyResult<Option<(Vec<St>, How, usize, f64)>> {
     let tl = tree.tiles(cx);
     let st = starts_of(cx, tree, &tl);
-    let got = step_from(cx, tree, &tl, &st, targets)?;
-    // _step: a side-load takes only a branch that brings one lane (a machine's, a drill's); the
-    // nearest join a side-load of a fixed end, the search runs again without side starts
-    if let Some((_, How::Side(..), i, _)) = &got {
-        if matches!(cx.sinks[*i], Sink::Fixed { .. }) {
-            let plain: Vec<(St, f64, How, Vec<T>)> =
-                st.iter().filter(|(_, _, h, _)| !matches!(h, How::Side(..))).cloned().collect();
-            return step_from(cx, tree, &tl, &plain, targets);
-        }
-    }
-    Ok(got)
+    // _step: any branch may join by a side-load (3.9.2); a net of more than one lane is routed
+    // a lane at a time before it reaches a tree
+    step_from(cx, tree, &tl, &st, targets)
 }
 
 fn step_from(cx: &Ctx, tree: &Tree, tl: &Tiles, st: &[(St, f64, How, Vec<T>)], targets: &[usize])
