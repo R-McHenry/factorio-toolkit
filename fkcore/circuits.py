@@ -77,7 +77,7 @@ from . import fkp as fkpmod
 from . import lang
 
 __all__ = ["Circuit", "WireDef", "CondDef", "resolve", "lay", "NON_TRANSMITTING",
-           "auto_pool", "FILTER_HANDS"]
+           "auto_pool"]
 
 _WILDCARDS = frozenset({"signal-each", "signal-everything", "signal-anything",
                         "signal-any-quality"})
@@ -90,8 +90,6 @@ NON_TRANSMITTING = frozenset(NEVER_SENT - _WILDCARDS)
 POLE_OWNER = "circuit-poles"
 #: tiles a long wire's chain may stray outside the box of its two ends
 HOP_PAD = 6
-#: inserters that can filter (2.0: the fast and bulk inserters took over the filter ones)
-FILTER_HANDS = frozenset({"fast-inserter", "bulk-inserter", "stack-inserter"})
 #: entity types a condition can enable
 _ENABLE = frozenset({"inserter", "pump", "offshore-pump", "assembling-machine", "furnace",
                      "mining-drill", "lamp", "transport-belt", "power-switch"})
@@ -1155,7 +1153,11 @@ class _Layer:
                 if key not in self.lay.entities:
                     continue
                 for ins in self.hops_in(key):
-                    if self.lay.entities[ins].name not in FILTER_HANDS:
+                    # every inserter filters (2.x, Rory 11-14): only one whose catalog row
+                    # gives it no filter slots (a pack's) can't take the guard's filter
+                    name = self.lay.entities[ins].name
+                    slots = getattr(self.cat, "filter_slots", None)
+                    if slots is not None and slots(name) < 1:
                         plain.append(ins)
                         continue
                     if self.set(ins, "filter", "circuit", f"{path} guard"):
@@ -1167,8 +1169,8 @@ class _Layer:
                               + " only what its recipe takes (filters from its ingredients)")
             if plain:
                 self.check("cannot-filter", path, f"{', '.join(plain)}: a "
-                           f"{self.lay.entities[plain[0]].name} can't filter; a fast inserter "
-                           "can (the router's default hand)")
+                           f"{self.lay.entities[plain[0]].name} has no filter slots in the "
+                           "catalog, so it can't carry the guard's filter")
 
     def connectors(self, key):
         """The entity's circuit connectors (the catalog's, from the game), None when the catalog

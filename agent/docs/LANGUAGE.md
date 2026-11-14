@@ -64,7 +64,7 @@ the fix.
 | a machine or row | `modules=speed-module`, `modules=productivity-module\|speed-module` | every slot, or slot by slot; the paste asks for them and `fk rates` counts their speed and productivity. Slots: assembling-machine-2 2, -3 4, electric-furnace 2, chemical-plant 3, oil-refinery 3, electric-mining-drill 3, pumpjack 2, lab 2, beacon 2 (chapter 6) |
 | a machine or row | `beacons=8`, `beacon=speed-module-3` | the beacons that reach it when the layout can't say (a row, beacons placed in another module); a placed `Entity<name=beacon, modules=...>` within 3 tiles of a machine's box counts by itself (chapter 6) |
 | a machine | `when COND` | the machine runs only while COND holds (chapter 9) |
-| a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; a plain `inserter` can't filter (`cannot-filter`) |
+| a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; every inserter filters, plain ones too (`cannot-filter` only for a hand the catalog gives no filter slots) |
 | a machine | `keep=200` | = `set NAME.out: logistic=ITEM<200` (the logistic network's count) |
 | a machine | `fill=50` | = `set NAME.out -> CHEST: if=ITEM<50` and `set NAME.in: if=ITEM<50` on the chest's red wire: the machine stops at most one craft past N, no robots |
 | a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default); `inserter=fast-inserter` means fast and nothing else. A single machine's `inserter=` does nothing: its hands are the router's (`route --hand`) |

@@ -33,11 +33,15 @@ __all__ = ["hands", "assign", "choose"]
 
 #: the rungs of a short hand, lowest first: what a row or the router lays, and what this raises
 HANDS = ("inserter", "fast-inserter")
-#: the short hands that take a filter, lowest first (2.0: the fast inserter took the filter
-#: inserter's place; route._FILTERS has their slot counts)
-FILTERING = ("fast-inserter", "bulk-inserter", "stack-inserter")
 _EPS = 1e-6
 _SHOW = 4
+
+
+def _slots(cat, name):
+    """The filter slots of inserter ``name`` (``Catalog.filter_slots``; the game's 5 where the
+    catalog can't say)."""
+    slots = getattr(cat, "filter_slots", None)
+    return slots(name) if slots is not None else 5
 
 
 def _rate(name, hand, bulk_hand, onto, cat, turn=0.5):
@@ -152,17 +156,21 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
                 want[key] = cur
                 kept += 1
     # a filtered hand (route._filter_loads off a chest of several items, a gated net's
-    # filter=circuit) never goes below a rung that takes a filter: a plain inserter can't (2.0),
-    # and lowered it loaded everything the chest held onto the belt (FRICTION 11-11, the
-    # bootstrap seed pulled wood and stone onto its copper belt)
+    # filter=circuit) keeps its filter on any rung: every inserter filters (2.x, Rory 11-14).
+    # It only never goes to a rung with fewer filter slots than its filter names (the catalog's
+    # filter_count; 5 on every vanilla inserter, so this is for a pack that says otherwise)
     filtered = 0
     for key in list(want):
-        e = lay.entities[key]
-        if not e.attrs.get("filter") or want[key] in FILTERING:
+        flt = lay.entities[key].attrs.get("filter")
+        if not flt:
             continue
-        up = [h for h in hands if h in FILTERING and rates[key].get(h) is not None]
-        want[key] = up[0] if up else (e.name if e.name in FILTERING else FILTERING[0])
-        filtered += 1
+        need_slots = 1 if flt == "circuit" else len([i for i in str(flt).split("|") if i])
+        if _slots(cat, want[key]) >= need_slots:
+            continue
+        up = [h for h in hands if _slots(cat, h) >= need_slots and rates[key].get(h) is not None]
+        if up:
+            want[key] = up[0]
+            filtered += 1
     new = lay.copy()
     changed, count = {}, {}
     for key, name in sorted(want.items()):
@@ -177,7 +185,7 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
                         if n in count)
             + f"; {len(changed)} changed"
             + (f", {kept} kept from the committed .fkp" if kept else "")
-            + (f", {filtered} kept at a rung that filters" if filtered else ""))
+            + (f", {filtered} raised for their filter's slots" if filtered else ""))
     lines = [head]
     if pinned:
         lines.append(f"  {_many(pinned, 'hand')} left as the design or `route --hand` named them"
