@@ -125,6 +125,33 @@ struct State<'a> {
     /// layout._State.stem_of: (instance, group) -> the straight run of free tiles its belt end
     /// demands beyond itself (rule 5: the longest stem of the nets it consumes)
     stem_of: FxHashMap<(usize, usize), i64>,
+    /// 52-compact: layout.Params.pull (milli-tiles per tile of distance per 100 footprint tiles)
+    pull: i64,
+    /// 52-compact: layout._State.halo per instance per rotation (Params.gap's ring offsets)
+    halo: Vec<Vec<Vec<T>>>,
+}
+
+/// layout._State.halo: the offsets within `gap` (Chebyshev) of a footprint that are not in it,
+/// sorted by (y, x); empty without a gap.
+fn halo_of(tiles: &[T], gap: i64) -> Vec<T> {
+    if gap <= 0 {
+        return Vec::new();
+    }
+    let own: FxHashSet<T> = tiles.iter().copied().collect();
+    let mut ring: FxHashSet<T> = FxHashSet::default();
+    for &(x, y) in tiles {
+        for dy in -gap..=gap {
+            for dx in -gap..=gap {
+                let t = (x + dx, y + dy);
+                if !own.contains(&t) {
+                    ring.insert(t);
+                }
+            }
+        }
+    }
+    let mut v: Vec<T> = ring.into_iter().collect();
+    v.sort_by_key(|&(x, y)| (y, x));
+    v
 }
 
 impl<'a> State<'a> {
@@ -136,6 +163,8 @@ impl<'a> State<'a> {
         reach: i64,
         stems: &[i64],
         price: &[(T, i64)],
+        pull: i64,
+        gap: i64,
     ) -> Self {
         let (x0, y0, x1, y1) = bbox;
         let (w, h) = ((x1 - x0).max(0), (y1 - y0).max(0));
@@ -153,6 +182,8 @@ impl<'a> State<'a> {
             at: vec![None; insts.len()],
             pinned: FxHashMap::default(),
             stem_of: FxHashMap::default(),
+            pull,
+            halo: insts.iter().map(|inst| inst.1.iter().map(|(t, _g)| halo_of(t, gap)).collect()).collect(),
         };
         for &t in blocked {
             if let Some(k) = st.idx(t) {
@@ -190,6 +221,27 @@ impl<'a> State<'a> {
         } else {
             None
         }
+    }
+
+    /// layout._State.pull_of: the pull term of instance `i` at `at`.
+    fn pull_of(&self, i: usize, at: Option<At>) -> i64 {
+        let at = match at {
+            Some(a) if self.pull > 0 && self.insts[i].3 => a,
+            _ => return 0,
+        };
+        let tiles = &self.insts[i].1[at.2 as usize].0;
+        if tiles.is_empty() {
+            return 0;
+        }
+        let fx = tiles.iter().map(|p| p.0).min().unwrap() + tiles.iter().map(|p| p.0).max().unwrap() + 1;
+        let fy = tiles.iter().map(|p| p.1).min().unwrap() + tiles.iter().map(|p| p.1).max().unwrap() + 1;
+        let (cx, cy) = (self.x0 * 2 + self.w, self.y0 * 2 + self.h);
+        let d = (2 * at.0 + fx - cx).abs() + (2 * at.1 + fy - cy).abs();
+        self.pull * tiles.len() as i64 * d / 200
+    }
+
+    fn pull_sum(&self) -> i64 {
+        (0..self.insts.len()).map(|i| self.pull_of(i, self.at[i])).sum()
     }
 
     fn tiles(&self, i: usize, at: At) -> Vec<T> {
@@ -278,6 +330,14 @@ impl<'a> State<'a> {
                     if (self.owner[k] == -1 || self.owner[k] == i as i64)
                         && self.pinned.get(&t).map_or(true, |&o| o == i) => {}
                 _ => return false,
+            }
+        }
+        for &(dx, dy) in &self.halo[i][at.2 as usize] {
+            if let Some(k) = self.idx((at.0 + dx, at.1 + dy)) {
+                let o = self.owner[k];
+                if o >= 0 && o != i as i64 {
+                    return false;
+                }
             }
         }
         let own: FxHashSet<T> = tiles.iter().copied().collect();
@@ -455,7 +515,7 @@ impl<'a> State<'a> {
         }
         let (cx, cy) = (self.x0 * 2 + self.w, self.y0 * 2 + self.h);
         let mut best: Option<((i64, i64, i64, i64), At)> = None;
-        for rot in 0..4i64 {
+        for rot in 0..self.insts[i].1.len() as i64 {
             let (tiles, groups) = &self.insts[i].1[rot as usize];
             if tiles.is_empty() {
                 continue;
@@ -535,6 +595,7 @@ fn full(st: &State, priced: bool) -> Full {
             lagr += st.price[k] * (u[k] - 1);
         }
     }
+    lagr += st.pull_sum();
     Full { costs, routes, u, lagr, unreached }
 }
 
@@ -544,8 +605,8 @@ fn full(st: &State, priced: bool) -> Full {
 /// `price` (optional, [(tile, milli-tiles)]) is where the price field starts above zero
 /// (layout.Spec.price: the last build's fought-over tiles, `fk layout --from`).
 #[pyfunction]
-#[pyo3(signature = (bbox, blocked, insts, nets, params, stems=None, price=None))]
-#[allow(clippy::type_complexity)]
+#[pyo3(signature = (bbox, blocked, insts, nets, params, stems=None, price=None, pull=None, gap=None))]
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
 pub fn place(
     bbox: (i64, i64, i64, i64),
     blocked: Vec<T>,
@@ -554,12 +615,14 @@ pub fn place(
     params: (i64, i64, i64, i64, Vec<i64>),
     stems: Option<Vec<i64>>,
     price: Option<Vec<(T, i64)>>,
+    pull: Option<i64>,
+    gap: Option<i64>,
 ) -> PyResult<(Vec<Option<At>>, Vec<i64>, Vec<i64>, Vec<(T, i64)>, i64, Vec<(usize, usize)>)> {
     let (sweeps_cap, alpha, decay, reach, steps) = params;
     let steps = if steps.is_empty() { vec![1] } else { steps };
     let stems = stems.unwrap_or_default();
     let price = price.unwrap_or_default();
-    let mut st = State::new(bbox, &blocked, &insts, &nets, reach, &stems, &price);
+    let mut st = State::new(bbox, &blocked, &insts, &nets, reach, &stems, &price, pull.unwrap_or(0), gap.unwrap_or(0));
     for (i, inst) in insts.iter().enumerate() {
         if let Some(at) = inst.2 {
             st.put(i, Some(at));
@@ -620,15 +683,16 @@ pub fn place(
                     base += st.price[k] * (u_base[k] - 1);
                 }
             }
+            base += st.pull_sum() - st.pull_of(i, Some(cur));
             let mut best: Option<((i64, i64, i64, i64, i64), At)> = None;
-            for rot in 0..4i64 {
+            for rot in 0..insts[i].1.len() as i64 {
                 for &(dx, dy) in &deltas {
                     let at = (cur.0 + dx, cur.1 + dy, rot);
                     if at == cur || !st.fits(i, at) {
                         continue;
                     }
                     st.put(i, Some(at));
-                    let mut lagr_c = base;
+                    let mut lagr_c = base + st.pull_of(i, Some(at));
                     let mut touched: Vec<(usize, i64)> = Vec::new();
                     for &n in mine {
                         let wgt = nets[n].1;
