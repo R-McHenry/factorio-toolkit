@@ -1154,8 +1154,11 @@ def wire_cap(lay, cat):
     spanning forest of at most ``codec.MAX_POLE_WIRES`` a pole) against the poles in reach of
     each other: where the cap leaves two wire networks inside one reach network, a ``wire-cap``
     check names the pole at the cap and the poles left off it. Nothing when the wires span
-    every reach network (the usual case). DNP poles are not built, so they are left out."""
+    every reach network (the usual case). DNP poles are not built, so they are left out.
+    4.0.11: the base game has no cap (``codec.MAX_POLE_WIRES`` None, measured), so nothing to say."""
     from . import codec
+    if codec.MAX_POLE_WIRES is None:
+        return [], []
     rows = [r for r in codec.rows_of(lay) if not (r.get("attrs") or {}).get("dnp")]
     poles, edges = codec.pole_reach_edges(rows, cat)
     if len(poles) < 2:

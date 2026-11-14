@@ -306,7 +306,17 @@ class WireCapTest(unittest.TestCase):
         _poles, edges = codec.pole_reach_edges(rows, CAT)
         self.assertEqual(len(edges), 6)
 
+    def test_the_game_has_no_cap(self):
+        # 4.0.11, measured on 2.1.24: a pole holds every wire that reaches it (40 tried)
+        self.assertIsNone(codec.MAX_POLE_WIRES)
+        rows = codec.rows_of(self.hub())
+        self.assertEqual(len(codec.pole_wires(rows, CAT)), 6)
+        self.assertEqual(wire_cap(self.hub(), CAT), ([], []))
+
     def test_a_hub_past_the_cap_is_said(self):
+        # a pack whose game has a cap
+        saved, codec.MAX_POLE_WIRES = codec.MAX_POLE_WIRES, 5
+        self.addCleanup(setattr, codec, "MAX_POLE_WIRES", saved)
         lines, checks = wire_cap(self.hub(), CAT)
         self.assertEqual(len(checks), 1, lines)
         c = checks[0]
@@ -317,6 +327,8 @@ class WireCapTest(unittest.TestCase):
         self.assertIn("2 wire networks where 1 reach network stand", lines[0])
 
     def test_under_the_cap_nothing_is_said(self):
+        saved, codec.MAX_POLE_WIRES = codec.MAX_POLE_WIRES, 5
+        self.addCleanup(setattr, codec, "MAX_POLE_WIRES", saved)
         self.assertEqual(wire_cap(self.hub(5), CAT), ([], []))
 
     def test_reach_edges_are_the_all_pairs_ones(self):

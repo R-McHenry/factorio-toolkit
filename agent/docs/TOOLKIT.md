@@ -303,8 +303,9 @@ tweak it; leave `apply` out while you design.
   from it is powered at every step. Poles count as connected when they are within wire reach of
   each other. Each option adds a line to the report (the worst loss and what it strands); what
   no free spot can fix is a `power-fragile` check (`stop_on power-fragile`), such as a corridor
-  too narrow for a second route. A pole has at most 5 copper wires: where that cap would leave
-  poles in reach of each other on two networks, `wire-cap` names the pole (add a pole beside it).
+  too narrow for a second route. A pole holds as many copper wires as reach it (measured on
+  2.1.24: 40 on one pole; the 5 a hand-placed pole joins by itself is not a cap), so every pole
+  in reach of another is wired into its network.
 - `diff --scope stale` and `apply --scope stale` paste only what changed; `apply --area A` for
   one region. `write_layout` writes the `.fkp` files the next build keeps to (the one before is
   kept in `out\fkp-history\`, the last 8 of each).
@@ -596,7 +597,7 @@ off), `NO_POWER` (chapter 1), `no-source` / `power-short` / `switch-never` / `do
 ghosts no powered roboport's construction area reaches), `REACH` (report_bom: the same per item;
 `stop_on reach`), `out-of-reach` (floorplan: the same offline, from the roboports
 `read-terrain --entities` recorded), `power-fragile` (`cover power --robust`/`--seed` could not
-be held), `wire-cap` (a pole past the copper wire cap).
+be held), `wire-cap` (a pole past a copper wire cap; only in a pack whose game has one).
 
 **What is where:** `no-feed` / `no-taker` (an input with no net; an output going nowhere),
 `short-feed` (chapter 1), `cannot-carry` (a net names a machine with no endpoint for its items;

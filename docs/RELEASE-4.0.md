@@ -1,3 +1,23 @@
+# 4.0.11: a pole takes every copper wire that reaches it: the game has no cap (2026-11-14)
+
+Rory, 11-14: "the wire cap should be whatever the real cap in the game is". `codec.MAX_POLE_WIRES`
+was 5, so `pole_wires` left a sixth neighbour off a pole and `wire-cap` asked for a pole beside it.
+Measured on a 2.1.24 laptop server: one pole held 36 (small pole) and 40 (medium, big, substation)
+copper wires, by a blueprint import (ghost and built) and by `connect_to`, with no wire refused.
+The 5 is the prototype's `auto_connect_up_to_n_wires`: the neighbours a pole placed by hand joins by
+itself, not what it holds.
+
+- `codec.MAX_POLE_WIRES = None`: the copper wires are the minimum spanning forest over the poles in
+  reach, uncapped. A pack whose game has a cap can set it, and `wire-cap` then says so as before.
+- `cover.wire_cap` says nothing without a cap. TOOLKIT.md says a pole holds as many wires as reach
+  it.
+
+A layout whose poles had a sixth neighbour in reach gets that wire on its next paste.
+
+Tests: `test_power_robust` (`test_the_game_has_no_cap`; the cap's checks under a cap of 5),
+`test_power_domains`, `test_in_place`, `test_fkp`, `test_nauvis`. `test_cut_wires`'
+`test_lined_up_the_wire_comes_back` fails as it does on 4.0.10 (a circuit wire, not copper).
+
 # 4.0.10: refusals built on wrong game facts read the game instead (2026-11-14)
 
 The second rules scan (Rory, via the analysis session): code that refuses, skips or raises because

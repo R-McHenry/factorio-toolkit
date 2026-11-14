@@ -101,8 +101,11 @@ POLE_COPPER = 5
 #: the connectors that carry power, not signals: pole_copper = power_switch_left_copper (5),
 #: power_switch_right_copper (6)
 COPPER = frozenset({5, 6})
-#: copper wires one pole takes
-MAX_POLE_WIRES = 5
+#: copper wires one pole takes: None, no cap (4.0.11, measured on 2.1.24: one pole held 36-40
+#: copper wires, small, medium, big and substation alike, by a blueprint import, built, and by
+#: connect_to). The game's 5 is ``auto_connect_up_to_n_wires``, the neighbours a pole placed by
+#: hand joins by itself, not what it holds. A pack whose game has a cap sets it here.
+MAX_POLE_WIRES = None
 
 #: The Factorio blueprint version the harness emits (an opaque 2.0.77 format marker).
 BLUEPRINT_VERSION = 562949954076673
@@ -579,7 +582,8 @@ def pole_reach_edges(rows, cat):
 
 def pole_wires(rows, cat, reach_edges=None):
     """[(i, j)] row indices to wire: a minimum spanning forest over the electric poles, an edge
-    only within both poles' wire reach, at most MAX_POLE_WIRES per pole. Deterministic. 2.1: only
+    only within both poles' wire reach (at most MAX_POLE_WIRES per pole, when the game has a
+    cap: the base game has none). Deterministic. 2.1: only
     poles of one power domain (:func:`pole_domain`) are wired together; a copper line between
     domains is a ``w`` record of its own. ``reach_edges``: :func:`pole_reach_edges`'s, when
     the caller has them."""
@@ -595,7 +599,8 @@ def pole_wires(rows, cat, reach_edges=None):
     out = []
     for _d2, i, j in edges:
         ri, rj = find(i), find(j)
-        if ri == rj or degree[i] >= MAX_POLE_WIRES or degree[j] >= MAX_POLE_WIRES:
+        if ri == rj or (MAX_POLE_WIRES is not None and (degree[i] >= MAX_POLE_WIRES
+                                                       or degree[j] >= MAX_POLE_WIRES)):
             continue
         parent[max(ri, rj)] = min(ri, rj)
         degree[i] += 1
