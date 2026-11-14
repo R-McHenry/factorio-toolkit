@@ -70,9 +70,15 @@ def choose(need, onto, hands=HANDS, hand=1, bulk_hand=1, cat=None, turn=0.5):
 
 
 def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk_hand=1,
-           downgrade=False, fixed=(), buildable=None, model=None):
+           downgrade=False, fixed=(), buildable=None, model=None, checks=None, where=""):
     """Every short hand of ``lay`` by what its connector carries: -> (new layout, report lines,
     {key: (old name, new name)}).
+
+    ``checks`` (a list): gets a ``too-thin`` check per net whose inserters carry less than their
+    links need at the rung they end on (3.9.5, Rory 11-14: the build said "163 connectors need
+    more than fast-inserter carries" in out\\hands.txt and nothing else): the short hands this
+    step tops out, the ones the design pinned, and the long-handed ones it never renames.
+    ``where``: the factory, for the check's place.
 
     ``prev``: the committed .fkp, whose hand an inserter never goes below unless ``downgrade``.
     ``fixed``: keys the design itself names (a row's ``inserter=fast-inserter``, or every tap when
@@ -97,7 +103,8 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         onto[key] = any(g.nodes[b].kind in lanesmod._BELTS
                         for b, via in g.succ.get(key, ()) if via == "drop")
         need[key] = sum(res.required.get((key, ""), {}).values())
-    mine, pinned, thin = {}, 0, []
+    need = _shared(g, lay, need)
+    mine, pinned, thin, longs = {}, 0, [], []
     for key, e in lay.entities.items():
         if key in need and key in fixed and e.name in short and cat.has_entity(e.name):
             # FRICTION 11-11: `route --hand inserter` fixes every tap, and this step then said "0
@@ -112,8 +119,11 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         if cat.kind(e.name) != "inserter":
             continue
         # a long-handed inserter reaches 2 tiles: it is the router's geometry, not a hand's speed,
-        # and renaming it would leave a row nobody can feed
+        # and renaming it would leave a row nobody can feed. It is still judged (3.9.5)
         if key not in fixed and e.name not in short:
+            rate = _rate(e.name, hand, bulk_hand, onto[key], cat, lanesmod._turn_of(g.nodes[key]))
+            if rate is not None and rate < need[key] - _EPS:
+                longs.append((key, need[key], rate, e.name))
             continue
         mine[key] = e
     want, over, rates = {}, [], {}
@@ -123,9 +133,10 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
                       for n in set(hands) | {e.name}}
         if mode == "maximize":
             want[key] = hands[-1]
-            continue
-        got, rate = choose(need[key], onto[key], hands, hand, bulk_hand, cat, turn)
-        want[key] = got
+            rate = rates[key].get(hands[-1])
+        else:
+            got, rate = choose(need[key], onto[key], hands, hand, bulk_hand, cat, turn)
+            want[key] = got
         if rate is None or rate < need[key] - _EPS:
             over.append((key, need[key], rate))
     # a rung the design asks for but robots cannot build now: those hands stay one rung down (the
@@ -212,4 +223,70 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         lines.append(f"  raised for the flow: "
                      + ", ".join(f"{k} ({lay.entities[k].owner or k})" for k in raised[:_SHOW])
                      + (f" and {len(raised) - _SHOW} more" if len(raised) > _SHOW else ""))
+    if longs:
+        top = max(n for _k, n, _r, _nm in longs)
+        lines.append(f"  {_many(len(longs), 'long-handed hand')} carry less than their connector "
+                     f"needs (up to {top:.2f}/s a hand): "
+                     + ", ".join(k for k, _n, _r, _nm in sorted(longs, key=lambda o: -o[1])[:_SHOW])
+                     + (f" and {len(longs) - _SHOW} more" if len(longs) > _SHOW else ""))
+    if checks is not None:
+        # every hand short at the rung it ends on: the ones this step chose (after the buildable
+        # cut), the pinned ones, the long-handed ones
+        short_at = [(k, need[k], rates[k].get(want[k]), want[k]) for k in want
+                    if rates[k].get(want[k]) is not None and rates[k][want[k]] < need[k] - _EPS]
+        short_at += thin + longs
+        checks += _thin_checks(lay, short_at, where)
     return new, lines, changed
+
+
+def _shared(g, lay, need):
+    """Each hand's share of its link (3.9.5): the hands of one net into (or out of) one machine
+    work side by side, so each carries the link's flow over their number. The required flows
+    have no capacities, so the first hand along a belt takes it all, and judged alone it looked
+    short while the second stood idle (two fast hands into a chest of 4/s: 4/s on the first)."""
+    def machine(node_id):
+        node = g.nodes.get(node_id)
+        return node is not None and node.kind not in lanesmod._BELTS \
+            and node.kind not in ("inserter", "lane", "splitter")
+
+    group = {}
+    for key in need:
+        net = lay.entities[key].attrs.get("net") if key in lay.entities else None
+        end = None
+        for b, via in g.succ.get(key, ()):
+            if via == "drop" and machine(b):
+                end = ("in", b)
+        if end is None:
+            for a, via in g.pred.get(key, ()):
+                if via == "pickup" and machine(a):
+                    end = ("out", a)
+        group.setdefault((end, net) if end is not None else (key,), []).append(key)
+    out = dict(need)
+    for keys in group.values():
+        if len(keys) > 1:
+            share = sum(need[k] for k in keys) / len(keys)
+            for k in keys:
+                out[k] = share
+    return out
+
+
+def _thin_checks(lay, short_at, where=""):
+    """``too-thin`` checks of [(key, need, rate, name)]: one per net (an inserter's ``net=``),
+    its worst hand first."""
+    from .elaborate import Check
+    by_net = {}
+    for key, n, r, name in short_at:
+        net = lay.entities[key].attrs.get("net") or lay.entities[key].owner or key
+        by_net.setdefault(net, []).append((key, n, r, name))
+    out = []
+    place = f"{where} " if where else ""
+    for net in sorted(by_net):
+        hs = sorted(by_net[net], key=lambda o: (-(o[1] / o[2]) if o[2] else 0, o[0]))
+        key, n, r, name = hs[0]
+        out.append(Check("too-thin", f"{place}net {net}",
+                         f"{n:.2f}/s required where its {name} carries {r:.2f}/s (ratio "
+                         f"{n / r:.2f}): {key}"
+                         + (f" and {_many(len(hs) - 1, 'more hand')}" if len(hs) > 1 else "")
+                         + "; a second inserter on the link, a faster rung (`hands --allow "
+                         "inserter,fast-inserter,bulk-inserter`), or hand-size research"))
+    return out

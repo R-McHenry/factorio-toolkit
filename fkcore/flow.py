@@ -1572,6 +1572,7 @@ def s_route(ctx, args):
         try:
             r = route.route_layout(flat, lay, ctx.cat, limit=limit, retries=retries,
                                    blocked=blocked, hand=hand, patch=pinned, ug=ug, pipe=pipe,
+                                   pinned_hand=not availmod.is_any(ctx.hand_requested),
                                    m2m="left" if o["m2m"] == "left"
                                    else o["m2m"] not in (False, "no"),
                                    group_budget=float(o["group_budget"]),
@@ -1668,6 +1669,7 @@ def _route_compile(ctx, module, hand_word):
         inside = {n for n in flat.nets if any(n.startswith(p + "/") for p in mine)}
         began = time.time()
         r = route.route_layout(flat, lay, ctx.cat, hand=hand, pipe=_pipe(ctx, "", []),
+                               pinned_hand=not availmod.is_any(hand_word),
                                blocked=_frame_blocked(ctx, factory, lay.size),
                                skip=[n for n in flat.nets if n not in inside], store=store)
         took = time.time() - began
@@ -2095,7 +2097,8 @@ def s_hands(ctx, args):
         new, hlines, _changed = handsmod.assign(lay, ctx.flats[factory], ctx.cat,
                                                 ctx.previous.get(factory), mode, allow, hand, bulk,
                                                 o.get("downgrade") is True, fixed, gate,
-                                                model=ctx.model(factory))
+                                                model=ctx.model(factory), checks=checks,
+                                                where=factory)
         ctx.layouts[factory] = new
         lines += [f"{factory}: {hlines[0]}"] + hlines[1:]
         checks += _invariant_checks(factory, fkp.invariants(new, ctx.cat))

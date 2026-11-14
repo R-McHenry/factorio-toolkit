@@ -1013,24 +1013,40 @@ def _link_k(net, src=None, dst=None, need=None):
 
 def _sizing(flat, cat):
     """``_tap_counts`` and the flows behind it: (taps, need, hand) for ``_TAPS``, ``_NEED`` and
-    ``_HAND``. Nothing read: ({}, {}, 0.0)."""
+    ``_HAND``."""
     need, hand = {}, [0.0]
     taps = _tap_counts(flat, cat, need, hand)
     return taps, need, hand[0]
 
 
+#: 3.9.5: the hand the design pinned for this route (``route_layout(pinned_hand=)``), or None
+_PINNED = None
+
+
+def _sizing_hand(cat):
+    """The short hand a link's inserters are counted in (3.9.5, Rory 11-14: the count was off in
+    every build with no stock read, so every link got one hand whatever it carried): the hand the
+    design pinned (``route --hand inserter``: nothing raises those later); else the best rung
+    robots can build now when the stock was read; else the best rung the catalog has (the fast
+    inserter the router lays by default)."""
+    from . import avail as availmod
+    if _PINNED:
+        return _PINNED
+    if availmod.snapshot().sup is None:
+        rungs = [h for h in availmod.HANDS if cat.has_entity(h)]
+    else:
+        rungs = [h for h in availmod.HANDS if availmod.buildable(h)]
+    return rungs[-1] if rungs else availmod.HANDS[0]
+
+
 def _tap_counts(flat, cat, need=None, hand=None):
     """{(net, machine): k} for every machine on a belt net whose take (a consumer) or put (a
-    driver) is more than one inserter of the best hand the force can build carries: k of them, at
-    most TAPS_MAX. Nothing read (a lab, a paper game): {} (one hand each; ``hands`` raises it).
-    ``need`` (a dict) gets every machine's flow, ``hand`` (a one-item list) the one hand's rate."""
-    from . import avail as availmod
+    driver) is more than one inserter of the sizing hand carries (``_sizing_hand``): k of them,
+    at most TAPS_MAX; ``hands`` and ``too-thin`` say what that still leaves short. ``need`` (a
+    dict) gets every machine's flow, ``hand`` (a one-item list) the one hand's rate."""
     from . import lanes as lanesmod
     from . import routed as routedmod
-    if availmod.snapshot().sup is None:
-        return {}
-    rungs = [h for h in availmod.HANDS if availmod.buildable(h)]
-    best = rungs[-1] if rungs else availmod.HANDS[0]
+    best = _sizing_hand(cat)
     take = lanesmod.inserter_rate(best, cat=cat)
     put = lanesmod.inserter_rate(best, onto_belt=True, cat=cat)
     if not take or not put:
@@ -1038,23 +1054,26 @@ def _tap_counts(flat, cat, need=None, hand=None):
     if hand is not None:
         hand[0] = take
     model = routedmod.sizing_model(flat)
+    mall = _mall_makers(flat)
     out = {}
     for name, net in flat.nets.items():
         want = {}
         for key, item in net.consumers:
             m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item):
+            if m is None or cat.is_fluid(item) or key in mall:
                 continue
             r = m.needs.get(item, 0.0) * model.util.get(key, 1.0)
             if not r and m.sink:         # a chest at a net's end: its share of what reaches sinks
                 st = model.nets.get((name, item))
                 n = sum(1 for k, i in net.consumers if i == item and flat.machines[k].sink)
                 r = st.to_sinks / max(1, n) if st is not None and st.to_sinks < INF_RATE else 0.0
+                if m.drain is not None:
+                    r = min(r, m.drain)      # 3.9.5: never more than a rate= chest asks for
             if 0 < r < INF_RATE:
                 want[(key, "in")] = want.get((key, "in"), 0.0) + r
         for key, item in net.drivers:
             m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item):
+            if m is None or cat.is_fluid(item) or key in mall:
                 continue
             r = m.makes.get(item, 0.0)
             if r >= INF_RATE:
@@ -1072,6 +1091,46 @@ def _tap_counts(flat, cat, need=None, hand=None):
             if k > 1:
                 out[(name, key)] = k
     return out
+
+
+def _mall_makers(flat):
+    """A mall's chests and machines (3.9.5): a mall chest (no rate=, several products stored),
+    and the machines whose every product goes only to one or to other such machines. A mall runs as fast as
+    its chest empties, one hand's worth (``_flow``), not at its makers' nominal rates, and Rory's
+    compact mall has one inserter on every link between makers (2026-10-21): their links keep one
+    hand. Sized at full speed, the compact mall's assembler-maker asked for 9 iron/s and the
+    layout grew a third. A line into a chest of one item is no mall, and is sized."""
+    takes = {}
+    for net in flat.nets.values():
+        for c, item in net.consumers:
+            takes.setdefault(c, set()).add(item)
+    drives = {}
+    for name, net in flat.nets.items():
+        for k, _i in net.drivers:
+            drives.setdefault(k, set()).add(name)
+
+    def stored(c, mall):
+        cm = flat.machines.get(c)
+        if cm is None or cm.extra.get("port"):
+            return False                  # a port or a bus: a whole belt end
+        if c in mall:
+            return True
+        return bool(cm.sink) and cm.drain is None and not cm.needs and len(takes.get(c, ())) > 1
+
+    # the mall chests themselves: one hand's worth goes in (``_flow``)
+    mall = {c for c in takes if stored(c, set())}
+    changed = True
+    while changed:
+        changed = False
+        for k, names in drives.items():
+            if k in mall or k not in flat.machines:
+                continue
+            if all(flat.nets[n].consumers and all(stored(c, mall)
+                                                  for c, _i in flat.nets[n].consumers)
+                   for n in names):
+                mall.add(k)
+                changed = True
+    return mall
 
 
 def _grow_attempts(fixed, machines, sources=False, tap=TapSink, drops=None, net=None, cap=TAPS_MAX):
@@ -3618,6 +3677,20 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
                                                                               if e.dir is not None
                                                                               else -1,)
                              for e in (seeds or {}).get(n, ())))))
+    # 3.9.5: how many inserters each link is laid with is an input of the routes. Only a link
+    # of more than one is named, so a unit with none keys as before and its stored routes stand;
+    # one whose links grow (or shrink) is laid again
+    sizing = []
+    for n in sorted(mine, key=lambda m: rel[m]):
+        j = js[n]
+        got = sorted({(key_of(k), _TAPS[(n, k)]) for k, _r in list(j.taps) + list(j.sources)
+                      if _TAPS.get((n, k), 1) > 1})
+        links = sorted((key_of(s), key_of(t), _link_k(n, s, t)) for s, _r in j.sources
+                       for t, _r2 in j.taps if _link_k(n, s, t) > 1)
+        if got or links:
+            sizing.append((rel[n], got, links))
+    if sizing:
+        parts.append(("sizing", sizing))
     return parts
 
 
@@ -3811,9 +3884,13 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  blocked=(), hand=None, patch=None, ug=None, m2m=False, group_budget=None,
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
-                 keep=(), stale=None, regions=()) -> Routed:
+                 keep=(), stale=None, regions=(), pinned_hand=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
-    fast one; long-handed ones still go where only they reach. ``ug``: the fastest belt tier a
+    fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
+    design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
+    each link's inserters are counted in it; False when ``hand`` is only the lowest rung of
+    ``--hand any`` (``hands`` raises it), so they are counted in the best rung; None (a caller
+    that doesn't say): pinned when ``hand`` is given and is not the fast inserter. ``ug``: the fastest belt tier a
     ribbon's tunnels may have (yellow, red, blue, turbo; default yellow): a ribbon reaches as far
     as it, and lays each tunnel with the slowest tier that reaches it (2.1 ribbon tunnels).
     ``m2m`` (2.1, ``route --m2m``): a net with two or more drivers and two or more consumers
@@ -3846,7 +3923,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     [(mode "avoid" | "within", Frame in the factory frame, label, net patterns or ())]: the
     nets outside sealed modules a region names keep off its tiles (avoid) or stand only on
     them (within; ``_region_ground``)."""
-    global _HANDS, _M2M
+    global _HANDS, _M2M, _PINNED
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
@@ -3858,6 +3935,10 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     fluidmod._LAY[:] = list(pipe or (fluidmod.PIPE, fluidmod.PTG))
     ribmod._UG = ribmod.ug_tiers(cat, ug or "yellow")
     _M2M = "left" if m2m == "left" else bool(m2m)
+    saved_pinned = _PINNED
+    if pinned_hand is None:
+        pinned_hand = bool(hand) and hand != "fast-inserter"
+    _PINNED = hand if pinned_hand and hand else None
     try:
         if not hand or hand == "fast-inserter":
             return _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
@@ -3874,6 +3955,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     finally:
         ribmod._UG = saved_ug
         _M2M = saved_m2m
+        _PINNED = saved_pinned
         fluidmod._LAY[:] = saved_pipe
 
 

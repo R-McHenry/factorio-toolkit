@@ -381,7 +381,9 @@ class Spm10Test(unittest.TestCase):
         cls.rep = connect.connect(cls.r.layout, CAT, connect.endpoints(flat))
 
     def test_the_iron_net_and_the_mall_output_connect(self):
-        lines = {l.split(":")[0].split()[-1]: l for l in self.r.lines}
+        # the `routed` line of each net (3.9.5: with its links sized, mall_out's ground may take
+        # a `group` retry too, which says so on a line of its own)
+        lines = {l.split(":")[0].split()[-1]: l for l in self.r.lines if l.startswith("routed ")}
         self.assertTrue(lines["iron_plate"].startswith("routed    iron_plate: 1 -> 26,"),
                         lines["iron_plate"])
         self.assertTrue(lines["mall_out"].startswith("routed    mall_out: 20 -> 1,"),
