@@ -15,7 +15,7 @@ Two habits, which the last runs reached late and which this run starts with:
 
 With `STRATEGY.md`'s ramp (paste the next step, not the one after), these are not rules: the
 game's rules are all in `FAIR-PLAY.md`. But they are what this run is for. Follow them in spirit,
-and when one doesn't fit, say why in `NOTES.md` and to Rory rather than quietly dropping it.
+and when one doesn't fit, say why in `NOTES.md` rather than quietly dropping it.
 
 ## The shape of a base
 
@@ -29,7 +29,8 @@ its edges.
 2. **The logistic hub.** One zone beside the kit's roboport with every requester and provider chest
    of the base, a storage chest, and the robot loader (`docs\examples\robot-feed.fk`). Robots fly
    short hops inside it; belts bring the base's products into it and take what it holds out.
-   Requesters and providers are scarce until late research, so they live here and nowhere else.
+   Requesters and providers are scarce until late research, and keeping them together here keeps
+   the robots' trips short.
 3. **Material producers.** Mining and smelting on the big patches: a drill line beside a smelting
    Stack, the plates leaving by one port per belt. Each patch is its own module, sized to the ramp
    step and framed for the next doubling.
@@ -50,11 +51,10 @@ with the starter base still running beside it until the new one carries the load
 
 - **Belts between modules.** A belt carries continuously, costs no robots, and doesn't slow down when
   the fleet is busy. Every trunk from one module's port to the next is a belt (or a pipe).
-- **Chests and robots inside the hub, and in the very first cells.** A first cell fed by a
-  requester and emptied into a provider is minutes to build and to change while the base's shape
-  is still moving. Once a factory is one you keep, it goes onto belts. A kept factory fed by
-  requester chests is a robot fleet doing a belt's job.
-- **Never both for one factory.** Belts in and logistic chests out, or the reverse, pays for both.
+- **Logistic chests are temporary.** A cell fed by a requester and emptied into a provider is
+  minutes to build and to change while the base's shape is still moving, but leaning on chests is
+  likely to cause trouble later: a factory fed by requester chests is a robot fleet doing a belt's
+  job. Once a factory is one you keep, it goes onto belts.
 - **Robots build and fetch.** Construction robots are the paste; logistic robots serve the hub and
   the odd item. Once the base is large, robots are the wall the runs hit (445 of 510 flying, new
   roboports at 0.4/min): build the makers of roboports, poles and robots next to their inputs, and

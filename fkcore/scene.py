@@ -120,6 +120,8 @@ _FIELDS = {
     "lgnet": None, "docked": None, "offnet": None,
     # V1: the game's last_user (attribution of foreign changes)
     "last_user": None,
+    # 68-paste: the target an entity is marked to be upgraded to (a free surface keeps the mark)
+    "upgrade": None,
 }
 
 #: Keys an annotation pass adds later (owner, flow, robots); the adapters never set them, so they
@@ -208,7 +210,7 @@ def from_capture(dump):
             decon=bool(row.get("dc")), hp=row.get("hp"), status=row.get("st"),
             recipe=row.get("rc"), filter=row.get("fl"), items=row.get("it"), ug=row.get("ug"),
             pair=row.get("pair"), net=row.get("net"), unit=row.get("u"),
-            last_user=row.get("lu")))
+            last_user=row.get("lu"), upgrade=row.get("up")))
     nests = [{"name": n["n"], "x": n["x"], "y": n["y"]} for n in dump.get("nests") or ()]
     return scene("live", things, tick=dump.get("tick"), area=dump.get("area"), nests=nests)
 

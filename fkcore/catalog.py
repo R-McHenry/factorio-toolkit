@@ -46,6 +46,8 @@ __all__ = ["Catalog", "DEFAULT_PATH", "FLUID_PATH", "FUEL_USE_W", "FUEL_VALUE_J"
 #: The run's mod pack (env FK_PACK, :mod:`fkcore.pack`): its catalog is fkcore/data/packs/<pack>/,
 #: dumped from that game by tools/dump_catalog.lua + .py. Unset: the base game's measured fixture.
 DEFAULT_PATH = _pack.path("catalog.json")
+#: the item filters an inserter takes where its catalog row does not say (the game's 5)
+INSERTER_FILTERS = 5
 #: The fluid boxes beside the fixture (read from the game; see the file's ``source``).
 FLUID_PATH = os.path.join(os.path.dirname(DEFAULT_PATH), "fluidboxes.json")
 
@@ -169,6 +171,16 @@ class Catalog:
     def kind(self, name) -> str:
         """The prototype's entity type (``transport-belt``, ``inserter``, ``assembling-machine``...)."""
         return self.entity(name).get("type", "")
+
+    def filter_slots(self, name) -> int:
+        """How many item filters an inserter takes: its ``filter_count`` as read from the game.
+        Every inserter filters (2.x: burner, plain, long-handed, fast, bulk and stack all read 5);
+        a row without the field is taken at the game's 5. Not an inserter: 0."""
+        row = self._entities.get(name)
+        if row is None or row.get("type") != "inserter":
+            return 0
+        got = row.get("filter_count")
+        return INSERTER_FILTERS if got is None else int(got)
 
     # -- fluid boxes ----------------------------------------------------------------------
     def has_fluid_boxes(self, name) -> bool:

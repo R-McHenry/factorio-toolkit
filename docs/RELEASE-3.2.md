@@ -243,3 +243,68 @@ the belt under it. The revive then failed on the belt (the T6 flower after the b
 3.2.5 still left the T6 flower's 20 turned belts: the superforced paste also marks a belt in
 the design's way for deconstruction, and `turned_rows` skips a marked entity (robots take it up).
 Where things are free no robot comes, so `built_first` judges a marked one as well.
+
+## 3.2.9: a reactor's spent cells are the game's own item (2026-11-10; 55-reactor)
+
+Found on the lab's nuclear corner (16 reactors in the T6 flower): no reactor's spent cells were ever
+taken out, so each would stop after its first cell.
+
+- **`Reactor` reads its burnt result from the game data** (`facts.json`'s `burnt_result`:
+  `depleted-uranium-fuel-cell` in 2.0). It said `used-up-uranium-fuel-cell`, the 1.1 name, so a
+  design whose ports carried the 2.0 item had spent-cell nets with no consumer the router could place
+  ("no consumer role is placed"), and they were never routed. `games/plant/plant.fk` says the 2.0
+  name.
+
+## 3.2.8: the route step's fixed cost no longer grows with the layout (2026-11-10; 54-presearch)
+
+Found rebuilding the compact T6 flower (6478 nets, 43,755 entities) after its modules moved: the
+route step spent 3651 s (3.2.6: 4603 s) before its first search, and a no-op rebuild 197 s.
+
+- **A faulty committed net's patch is judged on the ground around it.** After a move, 2819
+  committed routes "would SPILL" and each one's patch built `connect.graph` over the whole layout.
+  `_Near`/`_Cells` give the judge only the 8-tile cells around the net (its old carriers, ends,
+  port edges, member nets, the patch, and a margin past the longest underground or pipe-to-ground
+  reach). It asks only local questions, so its answers are the same. The patch's search ground is
+  built on first use.
+- **`seal_checks` by place:** entities are indexed by place, key prefix and net instead of walking
+  every entity for each of the 1284 sealed frames (125 s of the no-op's 197 s). Same lines, same
+  order.
+- Smaller cuts: the first-leak lookup is indexed, and `_ends_of` no longer copies the ports per call.
+
+The flower's route step: moved placement **3651 -> 223 s** (first search 3404 -> 72 s in), no-op
+**197 -> 52 s**. `route.txt` and all 3374 net files are identical before and after. What is left
+is mostly the design database's file I/O (~40 s no-op, ~80 s moved). New `tests/test_presearch.py`.
+Notes: `docs/notes-54-presearch.md`.
+
+## 3.2.7: what rides on a lane is traced (2026-11-10; 53-lanetrace)
+
+Rory: a pair of belts side-loading onto another belt "blatantly" mixes nets onto one lane. The
+pair router (`pairs.route_lanes`, PLAN-LANES 3-5) judged its trunk by part labels: each part's
+belt end was stamped with its part, so a feed that also carried another item looked clean. On
+the T6 flower a column's paired pass-through handed its leftovers out of a one-item port
+(`ridge/ea/mo` got advanced circuits), and the pair after it side-loaded them onto one lane.
+Rory: "the lane model should only have one way to know what nets are on lanes and it's by
+tracing all of it".
+
+- **`lanes.contents(lg, cat, makes, seeds, filters)`**: every item that can physically reach each
+  lane, traced from where it is made (a machine's products, a drill's ore, an infinity chest's
+  item, a chest passing on what it is given) along the lane physics, wanted or not. A belt passes
+  on whatever nothing picks up. No net label and no declared item goes in, except at an in-port
+  nothing laid feeds. `lanes.filters_of` gives the inserters' filters.
+- **`LANE-MIX`** (report_checks, loud): one line per net where a foreign item first gets onto its
+  lane, naming the belt it comes off and the nets it rides on into. On the T6 flower: 5 lines in
+  the 43 s step (`ridge/ea/mo`, `ridge/bka`, `fen/ab0/fe`, `meadow/gi1/0/f`,
+  `meadow/gi2/0/f`). `ridge/bka`'s trunk starts where the left part's belt turns into it, which
+  puts steel on both lanes; the label judge passed it.
+- **The pair judge traces items** (`pairs._lanes_hold`): a consumer's lane may hold only its
+  part's items. A part that starts at a sealed unit's out-port takes what the unit's own trace
+  puts there (`NetJob.feeds`, traced once per unit in its frame, 2.6 s for the flower's 453
+  units). The pair's own loading inserters count as filtered to their part, as the router filters
+  them after routing. Parts of one item (a wide net's two groups, a pinned net) are traced by
+  their drivers as well, since the items can't tell them apart.
+- **Pairs are laid after the nets that feed them** (`route._feed_order`): within a unit, a pair
+  waits for the nets into the machine or unit it draws from, so the judge sees what is on its
+  feed.
+- Still taken at its net's items: a part that starts at a port nothing traced (a unit's own
+  in-port, judged at its parent's level by LANE-MIX).
+

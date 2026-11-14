@@ -1,7 +1,7 @@
 # Factorio strategy guide
 
-How to play Factorio 2.0 with Space Age well, from Rory. It's advice with reasons, not rules: use what
-fits the map in front of you.
+How to play Factorio 2.0 with Space Age well. It's advice with reasons, not rules: use what fits the
+map in front of you.
 
 ## The shape of a game
 
@@ -180,33 +180,25 @@ producers, the bus, consumers), modules all the way down, Stacks of cells, and t
   ones stand, part of the base goes dark with its roboports. Get the new grid standing first (see
   "Building with the future in mind").
 
-## Chests first, belts later
+## Belts and logistic chests
 
-The two ways to feed a factory belong to two phases of the base, and running both at once pays for
-both.
-
-- **First factories: logistic chests, with no belt in or out.** The little belts inside a row are
-  part of the row; what a first cell must not have is a belt carrying items to it or away from it,
-  or a chest feeding a belt. A requester beside the row feeds it by robot or one inserter: a 3x5
-  cell and five items, minutes to build and minutes to change, which is what a base whose shape is
-  still changing needs. A chest-to-belt feed is a temporary measure for a small volume, never a
-  design.
-- **Factories you mean to keep: belts, and no logistic chests.** A belt-fed factory runs
-  continuously: it uses no logistic robots, it doesn't slow down when the robot fleet is busy, and
-  it does not wait for a robot to finish a trip per item. A kept factory fed by requester chests is
-  a robot fleet doing a belt's job, and it will go slow however many robots you add.
-- **The worst base is both at once**: belts for the first machines, paying for belts and their
-  routing before the shape is known, and logistic chests for the ones that grow, paying for robots
-  forever. Rory: "over reliance on combined belt and logistic chest bases gives the worst of both
-  worlds."
+- **Logistic chests are a temporary solution.** A requester beside a new cell is quick to build and
+  quick to change while the base's shape is still moving, and robots can bring the odd item.
+  Leaning on them is likely to cause trouble later: a factory fed by requester chests is a robot
+  fleet doing a belt's job, it slows down whenever the fleet is busy, and it stays slow however many
+  robots you add.
+- **Use belts where you can.** A belt-fed factory runs continuously: it uses no logistic robots, it
+  doesn't slow down when the fleet is busy, and it doesn't wait for a robot to finish a trip per
+  item.
 - **When a factory you are keeping goes onto belts, pair the two feeds of a row**: one belt carries
   both items, one lane each (`lanes A | B`). Two single-item belts there leave half of each empty.
   The build's `could-pair` check names the pair when you miss it.
 
 ## Chests and buffers
 
-- **Chests full of items are a problem because robots can't move that much easily.** Limit chests
-  that take one item.
+- **Items stocked in chests aren't doing much.** A full chest is materials the base paid for and
+  isn't using, and robots can't move that much easily. An unattended chest whose limit is too high
+  (or that has none) can soak up a vast amount of resources.
 - **Overproduction is a mall problem.** Raw materials can't really be overproduced, so build plenty
   and don't worry about it. Spending raw materials on machines and buildings you don't need is what
   costs you, so limit the mall's outputs.

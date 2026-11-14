@@ -84,15 +84,20 @@ class LaneGoal(unittest.TestCase):
         for node in picks:
             self.assertLessEqual(got.get(node, set()), {"l"} if node[1] == "L" else {"r"})
 
-    def test_an_empty_root_is_kept_as_the_stub(self):
-        """A wide net whose groups side-load past the root: the root stays, named ``z0``."""
+    def test_a_wide_net_is_one_tree(self):
+        """A wide net from machine drivers (PLAN-4.0 N3): every drop fills the lane the table
+        names and every other driver attaches to the one tree where the search finds it cheapest
+        (a stub where a driver must reach the other lane); 2.0.54's two groups side-loading a
+        join are gone, and the record holds the net on both lanes."""
         from tests.test_width2 import furnace_line
         r = _route(furnace_line(False))
         self.assertEqual(r.failed, {})
         line = next(x for x in r.lines if x.split()[1] == "plates:")
-        stubs = [k for k in r.layout.entities if k.startswith("~plates/z")]
-        self.assertNotIn("stem belt 0", line)       # this layout side-loads past its root
-        self.assertEqual(len(stubs), 1)
+        self.assertIn("(every driver onto both lanes)", line)
+        nets = {e.net for k, e in r.layout.entities.items()
+                if k.startswith("~plates/") and e.name == "transport-belt"}
+        self.assertIn("plates|plates", nets)
+        self.assertLessEqual(nets, {"plates|plates", "plates|", "|plates", "plates"})
 
 
 if __name__ == "__main__":

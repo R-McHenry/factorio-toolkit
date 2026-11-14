@@ -143,7 +143,9 @@ use the game link, and only with FK_LINK=on)
                                           trees and rocks counted) into GAME_DIR/<name>.terrain.json;
                                           --entities (3.1): what stands there and the design
                                           does not own becomes blocked tiles too, so the design
-                                          routes round it (only when asked; the file says when)
+                                          routes round it (only when asked; the file says when);
+                                          it also records every roboport on the surface, and
+                                          floorplan judges robot reach against them offline
     robots GAME_DIR [--area X0,Y0,X1,Y1] [--force F]
                                           3.1: the roboports that stand against the design's
                                           logistic chests: covered chests, redundant roboports,
@@ -249,14 +251,37 @@ def _world(a, cat, what, body):
     return 0
 
 
-def _view(a):
-    """The look's vision.View from --zoom, --layers and --image; exits with the reason."""
+#: PLAN-FOOTPRINT wave 2: look layers that are footprints: --layers terrain / frames
+_FP_LAYERS = {"terrain": ("water", "cliffs", "ore"), "frames": ("frame:*", "hull:*")}
+
+
+def _view(a, cat=None):
+    """The look's vision.View from --zoom, --layers, --image and (PLAN-FOOTPRINT wave 2) --fp;
+    exits with the reason. ``--layers terrain`` and ``frames`` are footprints (``_FP_LAYERS``)."""
     from . import vision
+    names = [n.strip() for n in (a.layers or "").split(",") if n.strip()]
+    exprs = list(getattr(a, "fp", None) or [])
+    for n in [n for n in names if n in _FP_LAYERS]:
+        exprs += list(_FP_LAYERS[n])
+    names = [n for n in names if n not in _FP_LAYERS]
     try:
-        layers = vision.parse_layers(a.layers)
+        layers = vision.parse_layers(",".join(names))
     except ValueError as exc:
-        raise SystemExit(f"error: look --layers: {exc}")
-    return vision.View(a.zoom, layers, a.image)
+        raise SystemExit(f"error: look --layers: {exc} (or terrain, frames: footprints)")
+    fps = []
+    if exprs:
+        from . import footprint as fpmod
+        src = fpmod.Sources(a.game, cat)
+        for expr in exprs:
+            if fpmod.has_live(expr):
+                raise SystemExit(f"error: look --fp {expr}: a look draws no live footprint; "
+                                 "fk fp ... --save NAME on the host, then look --fp NAME")
+            try:
+                f = fpmod.evaluate(expr, src)
+            except fpmod.FootprintError as exc:
+                raise SystemExit(f"error: look --fp {expr}: {exc}") from None
+            fps.append((expr, frozenset(f.tiles())))
+    return vision.View(a.zoom, layers, a.image, tuple(fps))
 
 
 def _area_or_placement(game, text, surface=None):
@@ -315,7 +340,7 @@ def _is_free(game, surface):
 def _look_world(a, cat):
     from . import look
     area, head, rec = _area_or_placement(a.game, a.area)
-    view = _view(a)
+    view = _view(a, cat)
     surface = rec.surface if rec is not None else getattr(a, "surface", None)
     force = _surface_force(a.game, surface)[0] if surface else None
     return _world(a, cat, "look --source world", lambda r: ([head] if head else []) + look.run(
@@ -327,7 +352,7 @@ def _paste(a, cat):
     """fk paste FILE --at X,Y [--rot R] [--as NAME] (3.1, fkcore.placements): a captured Literal
     file or a blueprint string pasted as ghosts with its origin (the file's 0,0) at X,Y, turned R
     quarter turns about it, and recorded as a placement."""
-    from . import apply as applymod, codec, link, literal, placements
+    from . import apply as applymod, literal, own as ownmod, placements
     file = a.file if os.path.isabs(a.file) else os.path.join(a.game, a.file)
     if not os.path.exists(file):
         print(f"error: paste: no file {a.file}", file=sys.stderr)
@@ -348,35 +373,61 @@ def _paste(a, cat):
         return 2
     rel = os.path.relpath(file, a.game).replace(os.sep, "/") if not os.path.isabs(a.file) else a.file
     free = _is_free(a.game, surface)
+    box = applymod.scope_area(rows, cat, margin=0)
+    # the record's area spans the origin too: a paste at the same origin is the rebuild
+    area = (min(x, box[0]), min(y, box[1]), max(x + 1, box[2]), max(y + 1, box[3]))
+    recs = placements.load(a.game, surface)
+    pid = a.as_name or placements.unique_id(recs, stem, stem, (x, y))
+    others = {k: rec for k, rec in recs.items() if k != pid}
 
     def body(r):
-        bp = codec.blueprint(rows, description=f"fk paste {rel} at {x},{y} rot {rot}",
-                             label=f"fk paste {stem}", wires=codec.pole_wires(rows, cat))
-        n = applymod._int(link.paste(r, surface, force, bp, applymod._anchor(rows, cat)))
-        box = applymod.scope_area(rows, cat, margin=0)
-        # the record's area spans the origin too: a paste at the same origin is the rebuild
-        area = (min(x, box[0]), min(y, box[1]), max(x + 1, box[2]), max(y + 1, box[3]))
-        revived = None
-        if free:
-            got = r.lua(link.lua_revive(surface, area)).split()
-            revived = int(got[0]) if got and got[0].isdigit() else 0
-        tick = r.lua("rcon.print(game.tick)").strip()
-        tick = int(tick) if tick.isdigit() else None
-        recs = placements.load(a.game, surface)
-        pid = a.as_name or placements.unique_id(recs, stem, stem, (x, y))
+        # 68-paste P3: the paste runs on the engine a build runs on (fkcore.paste classifies,
+        # apply carries it out), with this placement's rows as its own
+        own = ownmod.load(a.game, surface) or {}
+        rep, own = applymod.paste_at(r, surface, pid, rows, cat, area, free=free, force=force,
+                                     own=own, placements=list(others.values()),
+                                     over_foreign=getattr(a, "over_foreign", False),
+                                     label=f"fk paste {stem}")
+        ownmod.save(a.game, surface, own)
         rec = placements.Record(pid, surface, stem, None, placements.rows_key(rows, (x, y)),
-                                [x, y], rot, list(area), tick, f"fk paste {rel}", "paste", rel,
+                                [x, y], rot, list(area), rep.tick, f"fk paste {rel}", "paste", rel,
                                 len(rows))
         placements.put_all(a.game, surface, [rec])
-        out = [f"paste {rel}: {len(rows)} entities as ghosts on {surface} (force {force}), origin "
-               f"{x},{y}" + (f" rot {rot}" if rot else "") + f", {n} placed by the game"
-               + (f", {revived} revived (free surface)" if revived is not None else
-                  "; robots build them"),
-               f"  {placements.head(rec)}",
-               f"  fk look {pid} / fk diff {pid} judge its area; fk capture --from {pid} --into "
-               f"FILE writes it as source again, anchored where it stands"]
+        out = [f"paste {rel}: {len(rows)} entities on {surface} (force {force}), origin {x},{y}"
+               + (f" rot {rot}" if rot else "") + f", {rep.pasted} placed by the game"
+               + (f", {rep.revived} revived (free surface)" if free else
+                  ("; robots build them" if rep.pasted else "")),
+               f"  {placements.head(rec)}"]
+        out += rep.lines()[1:]
+        out.append(f"  fk look {pid} / fk diff {pid} judge its area; fk capture --from {pid} "
+                   "--into FILE writes it as source again, anchored where it stands")
         return out
     return _world(a, cat, "paste", body)
+
+
+def _own(a, cat):
+    """fk own AREA [--surface S] (68-paste P4): what stands built in AREA becomes the toolkit's
+    (``fkcore.own.take``): nothing is written into the source; the next build decides it as its
+    own: an identical design row mates, the same group is upgraded, another size is replaced,
+    and what the design doesn't have is taken up. The plain form of ``fk register``."""
+    from . import link, own as ownmod, scene
+    area = _area(a.area)
+    force, surface = _surface_force(a.game, a.surface)
+
+    def body(r):
+        live = scene.from_capture(link.snapshot(r, surface, area, "own"))
+        record = ownmod.load(a.game, surface) or {}
+        record, added, had = ownmod.take(record, surface, live["things"], area)
+        ownmod.save(a.game, surface, record)
+        names = {}
+        for row in added:
+            names[row.name] = names.get(row.name, 0) + 1
+        what = ", ".join(f"{n} {k}" for k, n in sorted(names.items(), key=lambda kv: -kv[1]))
+        return [f"own {a.area} on {surface}: {len(added)} standing entities are the toolkit's "
+                f"now" + (f" ({what})" if what else "") + (f", {had} already were" if had else ""),
+                "  the next build mates the ones the design has as they stand, upgrades or "
+                "replaces the ones of a row's group, and takes up the rest (fk diff shows which)"]
+    return _world(a, cat, "own", body)
 
 
 def _register(a, cat):
@@ -595,6 +646,101 @@ def _capital(a, cat):
         r, a.game, cat, force, sf.name, _area(a.area) if a.area else None, a.brief))
 
 
+def _fp(a, cat):
+    """fk fp EXPR (PLAN-FOOTPRINT, fkcore.footprint): the footprint an expression names, its
+    summary line, a text picture, and --image / --save. An expression with a live atom runs with
+    the game link."""
+    from . import footprint as fpmod
+    area = _area(a.area) if a.area else None
+    exprs = [a.expr] + list(a.more)
+    name = None
+    if a.remake:
+        try:
+            _f, d = fpmod.load(fpmod.path_for(a.game, a.remake))
+        except fpmod.FootprintError as exc:
+            print(f"error: fp: {exc}", file=sys.stderr)
+            return 2
+        if not d.get("made"):
+            print(f"error: fp --remake {a.remake}: the file says no expression (made)",
+                  file=sys.stderr)
+            return 2
+        exprs, name = [d["made"]], a.remake
+        a.save = a.save or a.remake
+    exprs = [e for e in exprs if e]
+    if not exprs:
+        print("error: fp: an expression, or --remake NAME", file=sys.stderr)
+        return 2
+    if len(exprs) > len(fpmod.PALETTE):
+        print(f"error: fp: at most {len(fpmod.PALETTE)} footprints at once", file=sys.stderr)
+        return 2
+
+    def body(rcon):
+        src = fpmod.Sources(a.game, cat, area=area, rcon=rcon)
+        layers = [(e, fpmod.evaluate(e, src)) for e in exprs]
+        out = [fpmod.summary(e, f) for e, f in layers]
+        boxes = [f.box for _e, f in layers if f.box]
+        if area is not None:
+            box = area
+        elif boxes:
+            box = (min(b[0] for b in boxes) - 2, min(b[1] for b in boxes) - 2,
+                   max(b[2] for b in boxes) + 2, max(b[3] for b in boxes) + 2)
+        else:
+            box = None
+        if box is not None and not a.quiet:
+            zoom = a.zoom or fpmod.auto_zoom(box)
+            out.append(f"zoom {zoom}: " + ("# full cell, + part, . none" if len(layers) == 1
+                                           else "1..%d the footprints, * where they meet, "
+                                                ". none" % len(layers)))
+            out += fpmod.render_text(layers, box, zoom)
+        if a.image is not None and box is not None:
+            design = terrain = None
+            if a.over in ("design", "both"):
+                try:
+                    design = fpmod.evaluate("design", fpmod.Sources(
+                        a.game, cat, area=box, surface_file=src._sf, composed=src._s,
+                        layouts=src._lays))
+                except fpmod.FootprintError:
+                    design = None
+            if a.over in ("terrain", "both"):
+                try:
+                    tsrc = fpmod.Sources(a.game, cat, area=box, surface_file=src._sf)
+                    terrain = {k: fpmod.evaluate(k, tsrc) for k in ("ore", "water", "cliffs")}
+                except fpmod.FootprintError as exc:
+                    out.append(f"--over terrain: {exc}")
+            stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", name or a.save or exprs[0])[:60].strip("_")
+            path = a.image or os.path.join(a.game, "out", f"fp-{stem or 'footprint'}.png")
+            got, px = fpmod.render_png(path, layers, box, design=design, terrain=terrain,
+                                       title=f"fk fp {box[0]},{box[1]},{box[2]},{box[3]}")
+            out.append(f"image: {got} ({px} px a tile)")
+        if a.save:
+            if len(layers) > 1:
+                out.append("--save: one footprint at a time (the first is saved)")
+            path = fpmod.path_for(a.game, a.save)
+            sname = os.path.basename(path).split(".fp.json")[0]
+            surf = src._sf.name if src._sf is not None else None
+            fpmod.save(layers[0][1], path, name=sname, surface=surf, made=layers[0][0])
+            out.append(f"saved {path} ({layers[0][1].area} tiles; route --avoid {sname} or "
+                       f"--within {sname})")
+        out += [f"note: {n}" for n in dict.fromkeys(src.notes)]
+        if src.used:
+            out.append("read: " + ", ".join(sorted(src.used)))
+        return out
+
+    try:
+        live = any(fpmod.has_live(e) for e in exprs)
+    except fpmod.FootprintError as exc:
+        print(f"error: fp: {exc}", file=sys.stderr)
+        return 2
+    try:
+        if live:
+            return _world(a, cat, "fp", body)
+        print("\n".join(body(None)))
+    except fpmod.FootprintError as exc:
+        print(f"error: fp: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _look(a, cat):
     if a.source == "world":
         return _look_world(a, cat)
@@ -607,7 +753,7 @@ def _look(a, cat):
     box, head, _rec = _area_or_placement(a.game, a.area, sf.name)
     if head:
         print(head)
-    view = _view(a)
+    view = _view(a, cat)
     if not view.plain:
         from . import scene, vision
         box = box or look.default_area(s, cat)
@@ -635,7 +781,7 @@ def _wait(a, cat):
     The area is the design's, as a look without one, unless given; one line at the end. Then
     (2.1) the wire pass (``fkcore.wires``): a pole robots built joined itself to its neighbours,
     so the wires are set as the design has them, with a count line when any changed."""
-    from . import link, look, wait as waitmod, wires as wiresmod
+    from . import apply as applymod, link, look, wait as waitmod, wires as wiresmod
     try:
         max_s = waitmod.parse_duration(a.max)
         poll_s = waitmod.parse_duration(a.poll)
@@ -666,6 +812,8 @@ def _wait(a, cat):
     try:
         with r:
             code, lines = waitmod.run(r, sf.name, area, names, max_s, poll_s)
+            if code == 0 and not names:
+                lines += applymod.release_held(r, a.game, sf.name)
             got = wiresmod.run(r, s, cat, area, tag="wait-wires")
             if got.line():
                 lines.append(got.line())
@@ -707,12 +855,17 @@ def _sense(a, cat):
 
 
 def _talk(a):
-    from . import chat
+    from . import chat, link
     r = _game_link(a.cmd)
     if r is None:
         return 2
     with r:
         if a.cmd == "say":
+            if isinstance(r, link.Relay):
+                # 3.4: on a shared save a line goes on the board under the agent's name (the
+                # gateway prints it in the game's chat too)
+                from . import commons
+                return commons.main(a.game if hasattr(a, "game") else ".", "say", list(a.text))
             chat.say(r, " ".join(a.text))
             return 0
         if a.cmd == "ack":
@@ -728,6 +881,9 @@ def _talk(a):
             from . import alerts
             # 2.0.25: the unanswered chat goes LAST, so `| Select-Object -Last N` keeps it
             lines = alerts.poll(r, a.game) + [_research_footer(r, a.game)] + lines
+            if isinstance(r, link.Relay):
+                from . import commons
+                lines += commons.footer(a.game, r.hello.get("you"))
         print("\n".join(lines) if lines else ("chat: nothing unanswered" if a.cmd == "chat" else ""),
               end="\n" if lines or a.cmd == "chat" else "")
     return 0
@@ -1511,7 +1667,7 @@ def _sim(a, cat):
         elif v == "saves":
             print("save states: " + (", ".join(s.names()) or "none"))
         elif v == "save":
-            print(s.save(one("NAME")))
+            print(s.save(one("NAME"), records=True))
         elif v == "load":
             print(s.load(one("NAME")))
         elif v == "speed":
@@ -1521,17 +1677,38 @@ def _sim(a, cat):
         elif v == "until":
             print(s.run(until=int(one("T")))[1])
         elif v in ("place", "paste"):
-            if len(rest) != 2:
-                raise simmod.SimError(f"fk sim {v} FILE @X,Y")
-            print((s.place if v == "place" else s.paste)(rest[0], simmod._xy(rest[1]), cat))
+            if len(rest) == 4 and rest[2] in ("as", "--as"):
+                rest = rest[:2] + [rest[3]]
+            if len(rest) not in (2, 3):
+                raise simmod.SimError(f"fk sim {v} FILE @X,Y [as NAME]")
+            print((s.place if v == "place" else s.paste)(
+                rest[0], simmod._xy(rest[1]), cat, rest[2] if len(rest) == 3 else None))
         elif v in ("remove", "decon"):
             area = simmod._area(one("X0,Y0,X1,Y1"))
             print(s.remove(area) if v == "remove" else s.decon(area))
         elif v == "play":
-            path = one("SCRIPT")
+            # 3.8: checkpoints at every at/run line (--fresh: from the top all the same), and a
+            # line a game minute, into SCRIPT's .log and its probes into SCRIPT's .jsonl
+            fresh = "--fresh" in rest
+            rest = [w for w in rest if w != "--fresh"]
+            path = one("SCRIPT [--fresh]")
             with open(path, encoding="utf-8") as fh:
                 text = fh.read()
-            print("\n".join(simmod.play(s, text, cat, os.path.dirname(os.path.abspath(path)))))
+            stem = os.path.splitext(os.path.abspath(path))[0]
+            with open(stem + ".log", "a", encoding="utf-8") as logf, \
+                    open(stem + ".jsonl", "a", encoding="utf-8") as jf:
+                def say(line):
+                    print(line, flush=True)
+                    logf.write(line + "\n")
+                    logf.flush()
+
+                def probes(p):
+                    jf.write(json.dumps(p) + "\n")
+                    jf.flush()
+                say(f"== {os.path.basename(path)} {time.strftime('%Y-%m-%d %H:%M')}"
+                    + (" --fresh" if fresh else ""))
+                simmod.play(s, text, cat, os.path.dirname(os.path.abspath(path)), fresh=fresh,
+                            say=say, probes=probes)
         elif v == "explore":
             print("\n".join(_explore(s, rest)))
         elif v == "explore-game":
@@ -1548,6 +1725,28 @@ def _sim(a, cat):
                                   "run, until, place, paste, remove, decon, play, explore")
     except (simmod.SimError, OSError, link.LinkError, ValueError) as exc:
         print(f"sim: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _replica(a):
+    """fk replica GAME [start|setup|pull] (3.3, fkcore.replica)."""
+    from . import link, replica
+    from . import sim as simmod
+    s = simmod.Sim(os.path.dirname(os.path.abspath(a.game)))
+    try:
+        if a.verb in ("start", "setup") and (a.verb == "setup" or not os.path.exists(s.exe)):
+            print(f"replica: Factorio at {replica.setup(s, a.version)}")
+        if a.verb in ("start", "pull"):
+            if a.verb == "start" and s.state() is not None:
+                raise simmod.SimError("the planner is running (fk sim stop first, or fk replica "
+                                      "GAME pull then fk sim load live)")
+            print(replica.pull(s, a.name))
+        if a.verb == "start":
+            print(s.start(a.name))
+            print("\n".join(replica.env_lines(s)))
+    except (replica.ReplicaError, simmod.SimError, OSError, link.LinkError) as exc:
+        print(f"replica: {exc}", file=sys.stderr)
         return 2
     return 0
 
@@ -1702,7 +1901,7 @@ def _adopt_edits(a, cat):
     proposed set line (a diff of the module source; --write appends it), a carrier next to a net
     is V1's carrier adoption (--into), the rest needs a Literal patch."""
     import math
-    from . import adopt, apply as applymod, look, own as ownmod, placements
+    from . import adopt, apply as applymod, look, own as ownmod, paste as pastemod, placements
     sf, _surface_lay, _lay_path, s = _composed(a.game, cat)
     text = a.what
     if placements.is_area(text) or not re.fullmatch(r"[-\d.,; ]+", text):
@@ -1730,10 +1929,15 @@ def _adopt_edits(a, cat):
     def body(r):
         items, _notes = look.net_items(a.game, sf, cat)
         recs = placements.explaining(placements.load(a.game, sf.name), s)
-        rep = applymod.diff(r, s, cat, area, sf, items, own=ownmod.load(a.game, sf.name),
+        own = ownmod.load(a.game, sf.name)
+        rep = applymod.diff(r, s, cat, area, sf, items, own=own,
                             force=sf.force_name, placements=recs, tag="adopt")
         modules = {p.factory: p.module for p in sf.places.values()}
         props = adopt.propose(rep.settings or [], cat, modules)
+        # 68-paste P4: a design row a foreign machine of its group and size holds (a hand-built
+        # T1 under a T2) becomes the instance's building, so the design holds what stands
+        held = pastemod.classify(rep, s, cat, own=own).of("refuse")
+        tiers = adopt.machine_proposals(held, s, cat, modules)
         lines = ([head] if head else []) + [
             f"adopt {text}: {len(props)} setting changes on standing design entities"]
         texts = {}
@@ -1747,6 +1951,22 @@ def _adopt_edits(a, cat):
             lines += [f"  {ln}" for ln in p.diff_lines(texts.get(p.module))]
         if rep.settings_error:
             lines.append(f"  settings not read ({rep.settings_error})")
+        if tiers:
+            lines.append(f"  {len(tiers)} design machines held by a foreign one of their group "
+                         "and size:")
+        for p in tiers:
+            ln = None
+            path = os.path.join(a.game, f"{p.module}.fk") if p.module else None
+            if p.line and path and os.path.exists(path):
+                with open(path, encoding="utf-8") as fh:
+                    src = fh.read()
+                at = adopt._inst_line(src, p.inst)
+                ln = src.splitlines()[at] if at is not None else None
+            if ln is not None:
+                lines += [f"  @@ {p.module}.fk ({p.note})", f"  -{ln}",
+                          f"  +{adopt.retier(ln, p.line.split('=', 1)[1])}"]
+            else:
+                lines.append(f"    {p.note}")
         foreign = [v for v in rep.verdicts if v.verdict in ("conflict", "marked", "placed")
                    or (v.verdict == "unowned" and v.action != "own")]
         if foreign:
@@ -1769,11 +1989,17 @@ def _adopt_edits(a, cat):
         if a.write:
             done = adopt.write_proposals(a.game, props)
             lines += [f"wrote {m}.fk: {ln}" for m, ln in done]
-            if not done:
-                lines.append("  nothing written: no set line to write")
-        elif any(p.line for p in props):
-            lines.append("  --write appends these set lines to the module files (after the "
-                         "instance's line)")
+            done_t = adopt.write_retiers(a.game, tiers)
+            lines += [f"wrote {m}.fk: {new} (was: {old}); the next build mates what stands"
+                      for m, old, new in done_t]
+            if not done and not done_t:
+                lines.append("  nothing written: no set line or building to write")
+        elif any(p.line for p in props) or any(p.line for p in tiers):
+            lines.append("  --write " + ("appends these set lines to the module files (after "
+                                         "the instance's line)" if any(p.line for p in props)
+                                         else "writes these into the module files")
+                         + ("; a building goes into its instance's line"
+                            if any(p.line for p in tiers) else ""))
         return lines
     return _world(a, cat, "adopt", body)
 
@@ -1827,7 +2053,7 @@ def _adopt(a, cat):
 def _read_terrain(a):
     """Read the bare world through the game link (FK_LINK=on) into <name>.terrain.json."""
     from . import link, terrain
-    if os.environ.get("FK_LINK", "off").lower() != "on":
+    if not link.enabled():
         print("read-terrain: skipped, FK_LINK is not on (FK_LINK=on uses the game link)",
               file=sys.stderr)
         return 2
@@ -1835,7 +2061,7 @@ def _read_terrain(a):
     if len(area) != 4 or area[2] <= area[0] or area[3] <= area[1]:
         print(f"error: --area X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, got {a.area}", file=sys.stderr)
         return 2
-    owned = None
+    owned, force, grid_at = None, "player", None
     if a.entities:
         # 3.1: the design's tiles (the diff's business) and the toolkit's own record are not
         # obstacles; everything else built in the area is
@@ -1843,6 +2069,9 @@ def _read_terrain(a):
         cat = Catalog.load()
         try:
             sf, _lay, _path, composed = look.composed(a.game, cat)
+            force = sf.force_name or force
+            # 3.5 (PLAN-POWER P1, Rory 11-11): the surface's ``power grid X,Y`` names the grid
+            grid_at = sf.power_grid if sf.name == a.surface else None
             record = own.load(a.game, sf.name) if sf.name == a.surface else None
             owned = terrain.owned_tiles(composed if sf.name == a.surface else None,
                                         (record or {}).values(), cat)
@@ -1851,9 +2080,11 @@ def _read_terrain(a):
                   "there is an obstacle", file=sys.stderr)
             owned = set()
     try:
-        with link.Rcon() as r:
+        with link.connect() as r:
             data = terrain.read(r, a.surface, area)
-            ents = terrain.read_entities(r, a.surface, area, owned) if a.entities else None
+            ents = (terrain.read_entities(r, a.surface, area, owned, force=force,
+                                          grid_at=grid_at)
+                    if a.entities else None)
     except (OSError, link.LinkError) as exc:
         print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
@@ -2035,6 +2266,11 @@ def main(argv=None):
     ly.add_argument("--sweeps", type=int, default=None, help="the cap on sweeps (default 150)")
     ly.add_argument("--plot", default=None, metavar="WxH",
                     help="the top level's frame (default: the surface file's plot, else room)")
+    ly.add_argument("--avoid", default="", metavar="FP",
+                    help="PLAN-FOOTPRINT: no instance or frame may cover this footprint (a saved "
+                         "name or an expression, fk fp)")
+    ly.add_argument("--within", default="", metavar="FP",
+                    help="PLAN-FOOTPRINT: instances and frames stand inside this footprint only")
     ly.add_argument("--from", dest="from_out", nargs="?", const="out", default=None, metavar="OUT",
                     help="a round of the loop from the last build's OUT (default: out beside the "
                          "file): its real carriers per net stand for the estimate in the report "
@@ -2104,6 +2340,15 @@ def main(argv=None):
                         "--with 'route --again NET'")
     b.add_argument("--confirm", action="store_true",
                    help="take up what stands built on DNP pieces (diff and apply --confirm)")
+    b.add_argument("--over-foreign", action="store_true",
+                   help="68-paste: what stands foreign on design rows is taken as the toolkit's "
+                        "for this build (fk own for one build), and the paste goes over it")
+    b.add_argument("--hold", action="store_true",
+                   help="68-paste: make-before-break: the old carriers no new row needs stay up "
+                        "until the new rows stand; fk wait built takes them up")
+    b.add_argument("--fresh", action="store_true",
+                   help="read nothing of the builds before (committed .fkp, last routes, failure "
+                        "memo, compiled store): a module's test from a clean slate")
     sp = sub.add_parser("step", help="3.0: one step of the build script alone, on what the steps "
                                        "before it left (fk route NET, fk place)")
     sp.add_argument("script")
@@ -2113,6 +2358,12 @@ def main(argv=None):
     sp.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'")
     sp.add_argument("--try", dest="try_", nargs=2, metavar="X,Y",
                     help="how a belt would go from tile A to tile B here; nothing laid")
+    sp.add_argument("--avoid", metavar="FP", help="route only: the nets laid keep off this "
+                    "footprint (a saved name or an fk fp expression)")
+    sp.add_argument("--within", metavar="FP", help="route only: the nets laid stand only on this "
+                    "footprint (and beside their own ends)")
+    sp.add_argument("--for", dest="for_", metavar="NET[,NET]", help="route only: the nets "
+                    "--avoid / --within is for (patterns: mall/*)")
     cp = sub.add_parser("compile", help="3.0: a sealed module's insides routed alone and stored "
                                          "(out/compiled, the compile store); the next build "
                                          "lays them from there")
@@ -2146,10 +2397,36 @@ def main(argv=None):
     lk.add_argument("--zoom", type=int, default=1, choices=(1, 2, 4, 8, 16, 32),
                     help="tiles a cell (2.1): 1 draws every tile; from 8 up, a map with plots")
     lk.add_argument("--layers", default="", metavar="NAME[,NAME]|all",
-                    help="robots, power, defense, pollution, pipes, recipes, tags, or all")
+                    help="robots, power, defense, pollution, pipes, recipes, tags, or all; "
+                         "terrain (water, cliffs, ore) and frames (every frame and hull) are "
+                         "footprints (PLAN-FOOTPRINT)")
     lk.add_argument("--image", nargs="?", const="", default=None, metavar="PATH",
                     help="write a PNG instead of the text renders (default "
                          "<game>/out/look-X0_Y0_X1_Y1-zN.png) and print its path")
+    lk.add_argument("--fp", action="append", default=[], metavar="EXPR",
+                    help="PLAN-FOOTPRINT: draw a footprint (a saved name or an expression, fk fp) "
+                         "as a layer of its own; give it again for more")
+    fp = sub.add_parser("fp", description="PLAN-FOOTPRINT: a footprint (a set of surface tiles) "
+                        "named by an expression, drawn as text or a PNG, and saved: fk fp "
+                        "\"net:coal^2 - water\" --image --save corridor")
+    fp.add_argument("game")
+    fp.add_argument("expr", nargs="?", default="", help="atoms (net:N inst:P entity:N plot:F "
+                    "frame:P hull:P claim:P territory:P box:X0,Y0,X1,Y1 tiles:X,Y;X,Y design "
+                    "water cliffs blocked standing ore[:N] patch:N#k free live[:N] or a saved "
+                    "NAME) joined by + - & with spaces round them; atom^N grows by N")
+    fp.add_argument("--and", dest="more", action="append", default=[], metavar="EXPR",
+                    help="another footprint drawn with it, in its own colour (up to 6)")
+    fp.add_argument("--area", help="clip to X0,Y0,X1,Y1 (and the box drawn; live reads it)")
+    fp.add_argument("--zoom", type=int, choices=(1, 2, 4, 8, 16, 32),
+                    help="tiles a cell of the text (default: the smallest that fits 160x100)")
+    fp.add_argument("--image", nargs="?", const="", default=None, metavar="PATH",
+                    help="also write a PNG (default <game>/out/fp-<name>.png)")
+    fp.add_argument("--over", default="design", choices=("design", "terrain", "both", "none"),
+                    help="what the picture draws under the footprint (default design)")
+    fp.add_argument("--save", metavar="NAME", help="write footprints/NAME.fp.json (or a path)")
+    fp.add_argument("--remake", metavar="NAME", help="evaluate a saved footprint's expression "
+                    "again and save it over itself")
+    fp.add_argument("--quiet", action="store_true", help="the summary line only, no text picture")
     wt = sub.add_parser("wait", description="a bounded wait for the ghosts in an area (fkcore.wait)")
     wt.add_argument("game")
     wt.add_argument("what", choices=("built",))
@@ -2242,6 +2519,18 @@ def main(argv=None):
     sm.add_argument("game")
     sm.add_argument("verb")
     sm.add_argument("rest", nargs=argparse.REMAINDER)
+    cm = sub.add_parser("commons", description="3.4: a shared save's board, claims and journal "
+                        "(fkcore.commons), through its gateway")
+    cm.add_argument("game")
+    cm.add_argument("verb")
+    cm.add_argument("rest", nargs=argparse.REMAINDER)
+    rp = sub.add_parser("replica", description="3.3: a private copy of the shared save on this "
+                        "machine (fkcore.replica): Factorio's headless server, the save from "
+                        "FK_GATEWAY, run as the planner (fk sim) with full RCON")
+    rp.add_argument("game")
+    rp.add_argument("verb", nargs="?", default="start", choices=("start", "setup", "pull"))
+    rp.add_argument("--name", default="live", help="the save state it becomes (default live)")
+    rp.add_argument("--version", help="the Factorio version (default: the gateway's)")
     mp = sub.add_parser("map")
     mp.add_argument("game")
     mp.add_argument("verb")
@@ -2309,8 +2598,10 @@ def main(argv=None):
     ad.add_argument("--into", help="FACTORY/NET: adopt the carriers on the tiles into it")
     ad.add_argument("--write", action="store_true", help="append the proposed set lines")
     pa = sub.add_parser("paste", description="3.1: a captured Literal file or blueprint string "
-                        "pasted as ghosts with its origin at X,Y, recorded as a placement "
-                        "(fkcore.placements)")
+                        "pasted with its origin at X,Y, recorded as a placement "
+                        "(fkcore.placements); 68-paste: on the build's engine (what stands is "
+                        "kept, upgraded, turned or written in place; foreign things hold their "
+                        "tiles)")
     pa.add_argument("game")
     pa.add_argument("file", help="a Literal file (.json with bp or entities) or a blueprint string "
                    "file (.bp, .txt), relative to GAME_DIR")
@@ -2319,6 +2610,15 @@ def main(argv=None):
     pa.add_argument("--as", dest="as_name", help="the placement's id (default the file's stem)")
     pa.add_argument("--surface", help="the surface (default the run's own)")
     pa.add_argument("--force", dest="force_name", help="the force (default the surface file's)")
+    pa.add_argument("--over-foreign", action="store_true",
+                    help="what stands foreign on the paste's tiles is taken as the toolkit's for "
+                    "this paste (fk own for one paste), and the paste goes over it")
+    ow = sub.add_parser("own", description="68-paste: what stands built in AREA becomes the "
+                        "toolkit's (the own record): the next build mates, upgrades, replaces or "
+                        "takes it up as it does its own; nothing is written into the source")
+    ow.add_argument("game")
+    ow.add_argument("area", help="X0,Y0,X1,Y1")
+    ow.add_argument("--surface", help="the surface (default the run's own)")
     rg = sub.add_parser("register", description="3.1: what stands in AREA is that artifact (built "
                         "by hand, Lua or an older toolkit): recorded as a placement, differences "
                         "reported")
@@ -2472,6 +2772,11 @@ def main(argv=None):
         return _measure(a, cat)
     if a.cmd == "sim":
         return _sim(a, cat)
+    if a.cmd == "replica":
+        return _replica(a)
+    if a.cmd == "commons":
+        from . import commons
+        return commons.main(a.game, a.verb, list(a.rest))
     if a.cmd == "map":
         return _map(a)
     if a.cmd == "lab":
@@ -2496,6 +2801,8 @@ def main(argv=None):
         return _adopt(a, cat)
     if a.cmd == "paste":
         return _paste(a, cat)
+    if a.cmd == "own":
+        return _own(a, cat)
     if a.cmd == "register":
         return _register(a, cat)
     if a.cmd == "diff":
@@ -2511,11 +2818,17 @@ def main(argv=None):
     if a.cmd == "build":
         try:
             extra = list(a.extra) + ([f"route --again {a.reroute}"] if a.reroute else [])
-            if a.confirm:
+            if a.confirm or a.over_foreign or a.hold:
                 with open(a.script, encoding="utf-8") as fh:
                     have = {ln.cmd for ln in flow.parse(fh.read(), a.script)}
-                extra += [f"{s} --confirm" for s in ("diff", "apply") if s in have]
-            code, _ctx = flow.run(a.script, a.frm, a.to, cat, extra=extra)
+                if a.confirm:
+                    extra += [f"{s} --confirm" for s in ("diff", "apply") if s in have]
+                # 68-paste P4: fk own for this build's foreign things; make-before-break
+                if a.over_foreign:
+                    extra += [f"{s} --over-foreign" for s in ("diff", "apply") if s in have]
+                if a.hold and "apply" in have:
+                    extra.append("apply --hold")
+            code, _ctx = flow.run(a.script, a.frm, a.to, cat, extra=extra, fresh=a.fresh)
         except (flow.FlowError, surfacemod.SurfaceError, OSError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
@@ -2537,6 +2850,12 @@ def main(argv=None):
         # the nets named are laid again, every other route kept from the net files
         try:
             extra = list(a.extra) + ([f"route --again {a.nets}"] if a.nets else [])
+            import shlex
+            for flag, val in (("avoid", a.avoid), ("within", a.within), ("for", a.for_)):
+                if val:
+                    if a.step != "route":
+                        raise flow.FlowError(f"--{flag} goes with the route step only")
+                    extra.append(f"route --{flag} {shlex.quote(val)}")
             if a.nets and a.step != "route":
                 raise flow.FlowError("nets go with the route step only")
             if a.try_:
@@ -2550,6 +2869,8 @@ def main(argv=None):
         return code
     if a.cmd == "look":
         return _look(a, cat)
+    if a.cmd == "fp":
+        return _fp(a, cat)
     if a.cmd == "wait":
         return _wait(a, cat)
     if a.cmd == "alerts":

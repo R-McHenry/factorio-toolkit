@@ -249,7 +249,7 @@ the lines it prints, and the check lines you meet at that stage:
 11. `red-chain.fk`: a sealed module with ports; compiled once; `fk status`, `fk route NET`.
 12. `busbase.fk`: a world design of plots.
 13. The lab surface: `fk lab`, `fk standin`, `fk measure`, `fk capture slot`.
-14. `mate.fk`: placements, `fk paste`, `fk capture --from`, the mismatch rule, `fk adopt`.
+14. `mate.fk`: placements, `fk paste`, `fk capture --from`, foreign things and the two ways out (`fk adopt`, `fk own`).
 
 `FAIR-PLAY.md` is the game's rules, one page. `BUILDING.md` is how a base here is laid out, and
 `STRATEGY.md` how fast to grow and why.

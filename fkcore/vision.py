@@ -139,11 +139,14 @@ class View:
     zoom: int = 1
     layers: tuple = ()
     image: str | None = None
+    #: PLAN-FOOTPRINT wave 2: ``look --fp EXPR``: ((label, frozenset of surface tiles), ...),
+    #: each drawn as a layer of its own (``footprint_layer``)
+    footprints: tuple = ()
 
     @property
     def plain(self):
         """The look of 2.0.78, byte for byte."""
-        return self.zoom == 1 and not self.layers and not self.image
+        return self.zoom == 1 and not self.layers and not self.image and not self.footprints
 
 
 def parse_layers(text):
@@ -471,6 +474,7 @@ class Layer:
     shapes: list = field(default_factory=list)       # ("square"|"circle", cx, cy, r, rgb) | ("box", x0, y0, x1, y1, rgb, label, width)
     chunk_tint: dict = field(default_factory=dict)    # (cx, cy) -> (rgb, alpha) (pollution)
     image_points: bool = True                         # the image draws the points (recipes: labels)
+    tint: tuple = (0.2, 0.08)                         # the image's area tint: free, over a thing
 
 
 class _Index:
@@ -984,6 +988,27 @@ def layers_for(f, frame, names, cat=None, tags=None, rkeys=None):
     return out
 
 
+def footprint_layer(label, tiles, rgb, frame, grid):
+    """PLAN-FOOTPRINT wave 2: a footprint as a layer over one render's ``grid``: ``~`` on a free
+    cell it covers, ``@`` over a cell where something stands (text); a tint on every cell it
+    covers (image). A cell counts when any of its tiles is in the footprint."""
+    cells = {}
+    for t in tiles:
+        if frame.inside(*t):
+            cells.setdefault(frame.cell(*t), t)
+    lay = Layer(f"fp {label}", image_points=False, tint=(0.55, 0.45))
+
+    def area(x, y):
+        return ("~", rgb) if frame.cell_at(x, y) in cells else None
+
+    lay.area = area
+    over = [c for c in cells if (grid or {}).get(c, ".") not in (".", " ")]
+    lay.points = [(cells[c][0], cells[c][1], "@", 0, rgb) for c in over]
+    lay.legend = [f"fp {label}: {len(tiles)} tiles, {len(cells)} of this look's cells; ~ on free "
+                  f"ground, @ over what stands"]
+    return lay
+
+
 # -- text -----------------------------------------------------------------------------------------
 def with_plots(frame, grid, plots, counts):
     """The grid with each plot drawn as its outline, name and machine count (zoom 8 and up):
@@ -1128,7 +1153,8 @@ def _panel(cv, frame, grid, layers, ox, oy, cp, plots=(), counts=None, dark=()):
                 m = lay.area(*frame.centre(*c))
                 if m and m[1] is not None:
                     free = grid.get(c, ".") == "."
-                    cv.rect(ox + c[0] * cp, oy + c[1] * cp, cp, cp, m[1], 0.2 if free else 0.08)
+                    cv.rect(ox + c[0] * cp, oy + c[1] * cp, cp, cp, m[1],
+                            lay.tint[0] if free else lay.tint[1])
     if cp >= FONT_H:
         for (ci, cj), gl in grid.items():
             if gl not in ". ":
@@ -1328,6 +1354,20 @@ def compose_view(view, frame, cat, design_sc=None, live_sc=None, live=None, plot
         drows = grid_rows(frame, overlay(frame, tdg, dl)) if dl is not None else None
         lrows = grid_rows(frame, overlay(frame, tlg, ll, dark)) if ll is not None else None
         text += panel_lines(frame, f"layer {name}", drows, lrows)[0] + lines
+        legend += lines
+        if dl is not None:
+            panels_d.append(dl)
+        if ll is not None:
+            panels_l.append(ll)
+    for k, (label, tiles) in enumerate(getattr(view, "footprints", ()) or ()):
+        from .footprint import PALETTE
+        rgb = PALETTE[k % len(PALETTE)]
+        dl = footprint_layer(label, tiles, rgb, frame, tdg) if dgrid is not None else None
+        ll = footprint_layer(label, tiles, rgb, frame, tlg) if lgrid is not None else None
+        drows = grid_rows(frame, overlay(frame, tdg, dl)) if dl is not None else None
+        lrows = grid_rows(frame, overlay(frame, tlg, ll, dark)) if ll is not None else None
+        lines = (dl or ll).legend
+        text += panel_lines(frame, f"fp {label}", drows, lrows)[0] + lines
         legend += lines
         if dl is not None:
             panels_d.append(dl)

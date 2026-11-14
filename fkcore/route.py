@@ -108,9 +108,10 @@ import os
 import re
 import time
 from fnmatch import fnmatchcase
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace as _replace
 
 from . import arms as armsmod
+from . import catalog as catalogmod
 from . import compiled as compiledmod
 from . import connect as connectmod
 from . import fkp as fkpmod
@@ -201,6 +202,7 @@ class NetJob:
     wide: bool = False                             # 2.0.54: one net on both lanes (its parts)
     pin: str | None = None                         # 2.0.54: the lane it ends on (L or R)
     drv: list = field(default_factory=list)        # [(start or source, instance path)]
+    rates: dict = field(default_factory=dict)      # 4.0: {source key | start tile: items/s} a wide net's drivers put on
     m2m: dict | None = None                        # 2.1 route --m2m: fkcore.m2m.spec_of
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
     direct: list = field(default_factory=list)     # 3.0: [(driver, consumer)] dropped straight in
@@ -208,6 +210,15 @@ class NetJob:
     # need {lane: labels} what its carrier must hold, feeds [(heading 0-3, {lane: labels})] what
     # comes in; lanephys says which carriers the search may put there (was 2.1.31's no_bend)
     lanes: dict = field(default_factory=dict)
+    # 53-lanetrace: the items the netlist gives the net (its lane's goal: a lane of it holds
+    # these and nothing else); not part of the signature
+    items: tuple = ()
+    feeds: dict = field(default_factory=dict)   # 53-lanetrace: {tile: {"L", "R": items}} a
+    #                                          sealed unit's out-port puts on the belt there
+    # Rory 11-11: {(driver, consumer): net} the pairs another net's hand (laid this run, or
+    # standing) already joins (``_ridden``): the net rides on it instead of laying its own; not
+    # part of the signature
+    shared: dict = field(default_factory=dict)
 
     def ends(self):
         return [t for t, _h in self.starts] + [t for t, _h in self.goals] + list(self.reserved) \
@@ -340,8 +351,9 @@ def jobs(flat, lay, cat) -> dict:
             out[name] = NetJob(name, fluid=True, skip=plugin.why_not(flat, lay, cat, name),
                                reserved=plugin.reserved(flat, lay, cat, name))
     for path, rec in sorted(lay.insts.items()):
-        if rec.kind == "Literal" or path not in flat.insts:
-            continue
+        if rec.kind == "Literal" or path not in flat.insts \
+                or getattr(flat.insts[path], "kind", None) == "Literal":
+            continue                    # a Literal's ends are _literal_ends' (by either's kind)
         for role, side, net, (x, y, d) in attach_points(flat, lay, path, cat):
             if net is None or net in fluids:
                 continue
@@ -372,6 +384,9 @@ def jobs(flat, lay, cat) -> dict:
             job.owners.append(f"{path}.{role}")
     _literal_ends(flat, lay, cat, out, fluids)
     _drill_drops(lay, cat, out)
+    for net, job in out.items():
+        if net in flat.nets:
+            job.items = tuple(flat.nets[net].items)
     if getattr(flat, "pairs", None):
         from . import pairs
         pairs.merge(flat, out)
@@ -684,6 +699,68 @@ def _ends_index(js):
 _CLIP = 16
 
 
+def _inst_of(owner):
+    """The instance an owner ("<inst>.<role>", "!" for a port seen from outside) or a machine key
+    ("<inst>/c0") names."""
+    owner = owner.rstrip("!")
+    return owner.rsplit(".", 1)[0] if "." in owner else owner.rsplit("/", 1)[0]
+
+
+def _feed_order(js, keys):
+    """53-lanetrace: ``keys`` with every pair laid after the nets that feed what it draws from
+    (a machine, or a sealed unit whose out-port it starts at), so the pair router's lane trace
+    sees what really rides on its feeds; every other net keeps its place. A feed loop keeps the
+    order it has."""
+    def ins(job):
+        return {_inst_of(o) for o, a in job.anchors.items() if any(x[0] == "in" for x in a)} \
+            | {_inst_of(k) for k, _r in job.taps}
+
+    def outs(job):
+        return {_inst_of(o) for o, a in job.anchors.items() if any(x[0] == "out" for x in a)} \
+            | {_inst_of(k) for k, _r in job.sources}
+    jobs = {k: js[k] for k in keys if k in js}
+    if not any(j.parts for j in jobs.values()):
+        return list(keys)
+    into = {}
+    for k, j in jobs.items():
+        for inst in ins(j):
+            into.setdefault(inst, set()).add(k)
+
+    def feeders(k):
+        seen, todo = set(), [k]
+        while todo:
+            j = jobs.get(todo.pop())
+            if j is None:
+                continue
+            for inst in outs(j):
+                for f in into.get(inst, ()):
+                    if f not in seen and f != k:
+                        seen.add(f)
+                        todo.append(f)
+        return seen
+    here = set(keys)
+    need = {k: feeders(k) & here for k, j in jobs.items() if j.parts}
+
+    def ready(w, wait):
+        """``w`` may be laid now: every feeder of it is laid, or is a waiting pair that waits on
+        ``w`` too (a loop)."""
+        left = need.get(w, set()) - done
+        return not left or left <= {x for x in wait if w in need.get(x, ())}
+    out, done, wait = [], set(), []
+    for k in keys:
+        wait.append(k)
+        moved = True
+        while moved:
+            moved = False
+            for w in list(wait):
+                if ready(w, wait):
+                    wait.remove(w)
+                    out.append(w)
+                    done.add(w)
+                    moved = True
+    return out + wait
+
+
 def _clipped(ents, frames, box):
     """``ents`` and ``frames`` near ``box`` only: a search is blocked outside its box anyway.
     Every net built its ground from every entity and frame tile of the whole layout, so a
@@ -904,11 +981,6 @@ def _clean(v):
     return int(v) if float(v).is_integer() else v
 
 
-#: 2.0.76: driver machines that hold items besides their nets' (a requester of several items): the
-#: inserter that loads from one needs a filter, which a long-handed one can't take, so they get
-#: fast inserters first (``_route_layout`` sets it)
-_FILTERED = frozenset()
-
 #: 3.0 (Rory, 11-01: "a net needs two or 3 inserters on the same machine, a common case in seablock
 #: earlygame"): {(net, machine): k} for a machine one hand can't keep up with, the best hand the
 #: force can build at what the design asks of it (``_tap_counts``); ``_grow`` asks the tree for k
@@ -942,24 +1014,40 @@ def _link_k(net, src=None, dst=None, need=None):
 
 def _sizing(flat, cat):
     """``_tap_counts`` and the flows behind it: (taps, need, hand) for ``_TAPS``, ``_NEED`` and
-    ``_HAND``. Nothing read: ({}, {}, 0.0)."""
+    ``_HAND``."""
     need, hand = {}, [0.0]
     taps = _tap_counts(flat, cat, need, hand)
     return taps, need, hand[0]
 
 
+#: 3.9.5: the hand the design pinned for this route (``route_layout(pinned_hand=)``), or None
+_PINNED = None
+
+
+def _sizing_hand(cat):
+    """The short hand a link's inserters are counted in (3.9.5, Rory 11-14: the count was off in
+    every build with no stock read, so every link got one hand whatever it carried): the hand the
+    design pinned (``route --hand inserter``: nothing raises those later); else the best rung
+    robots can build now when the stock was read; else the best rung the catalog has (the fast
+    inserter the router lays by default)."""
+    from . import avail as availmod
+    if _PINNED:
+        return _PINNED
+    if availmod.snapshot().sup is None:
+        rungs = [h for h in availmod.HANDS if cat.has_entity(h)]
+    else:
+        rungs = [h for h in availmod.HANDS if availmod.buildable(h)]
+    return rungs[-1] if rungs else availmod.HANDS[0]
+
+
 def _tap_counts(flat, cat, need=None, hand=None):
     """{(net, machine): k} for every machine on a belt net whose take (a consumer) or put (a
-    driver) is more than one inserter of the best hand the force can build carries: k of them, at
-    most TAPS_MAX. Nothing read (a lab, a paper game): {} (one hand each; ``hands`` raises it).
-    ``need`` (a dict) gets every machine's flow, ``hand`` (a one-item list) the one hand's rate."""
-    from . import avail as availmod
+    driver) is more than one inserter of the sizing hand carries (``_sizing_hand``): k of them,
+    at most TAPS_MAX; ``hands`` and ``too-thin`` say what that still leaves short. ``need`` (a
+    dict) gets every machine's flow, ``hand`` (a one-item list) the one hand's rate."""
     from . import lanes as lanesmod
     from . import routed as routedmod
-    if availmod.snapshot().sup is None:
-        return {}
-    rungs = [h for h in availmod.HANDS if availmod.buildable(h)]
-    best = rungs[-1] if rungs else availmod.HANDS[0]
+    best = _sizing_hand(cat)
     take = lanesmod.inserter_rate(best, cat=cat)
     put = lanesmod.inserter_rate(best, onto_belt=True, cat=cat)
     if not take or not put:
@@ -967,23 +1055,26 @@ def _tap_counts(flat, cat, need=None, hand=None):
     if hand is not None:
         hand[0] = take
     model = routedmod.sizing_model(flat)
+    mall = _mall_makers(flat)
     out = {}
     for name, net in flat.nets.items():
         want = {}
         for key, item in net.consumers:
             m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item):
+            if m is None or cat.is_fluid(item) or key in mall:
                 continue
             r = m.needs.get(item, 0.0) * model.util.get(key, 1.0)
             if not r and m.sink:         # a chest at a net's end: its share of what reaches sinks
                 st = model.nets.get((name, item))
                 n = sum(1 for k, i in net.consumers if i == item and flat.machines[k].sink)
                 r = st.to_sinks / max(1, n) if st is not None and st.to_sinks < INF_RATE else 0.0
+                if m.drain is not None:
+                    r = min(r, m.drain)      # 3.9.5: never more than a rate= chest asks for
             if 0 < r < INF_RATE:
                 want[(key, "in")] = want.get((key, "in"), 0.0) + r
         for key, item in net.drivers:
             m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item):
+            if m is None or cat.is_fluid(item) or key in mall:
                 continue
             r = m.makes.get(item, 0.0)
             if r >= INF_RATE:
@@ -1003,18 +1094,56 @@ def _tap_counts(flat, cat, need=None, hand=None):
     return out
 
 
+def _mall_makers(flat):
+    """A mall's chests and machines (3.9.5): a mall chest (no rate=, several products stored),
+    and the machines whose every product goes only to one or to other such machines. A mall runs as fast as
+    its chest empties, one hand's worth (``_flow``), not at its makers' nominal rates, and Rory's
+    compact mall has one inserter on every link between makers (2026-10-21): their links keep one
+    hand. Sized at full speed, the compact mall's assembler-maker asked for 9 iron/s and the
+    layout grew a third. A line into a chest of one item is no mall, and is sized."""
+    takes = {}
+    for net in flat.nets.values():
+        for c, item in net.consumers:
+            takes.setdefault(c, set()).add(item)
+    drives = {}
+    for name, net in flat.nets.items():
+        for k, _i in net.drivers:
+            drives.setdefault(k, set()).add(name)
+
+    def stored(c, mall):
+        cm = flat.machines.get(c)
+        if cm is None or cm.extra.get("port"):
+            return False                  # a port or a bus: a whole belt end
+        if c in mall:
+            return True
+        return bool(cm.sink) and cm.drain is None and not cm.needs and len(takes.get(c, ())) > 1
+
+    # the mall chests themselves: one hand's worth goes in (``_flow``)
+    mall = {c for c in takes if stored(c, set())}
+    changed = True
+    while changed:
+        changed = False
+        for k, names in drives.items():
+            if k in mall or k not in flat.machines:
+                continue
+            if all(flat.nets[n].consumers and all(stored(c, mall)
+                                                  for c, _i in flat.nets[n].consumers)
+                   for n in names):
+                mall.add(k)
+                changed = True
+    return mall
+
+
 def _grow_attempts(fixed, machines, sources=False, tap=TapSink, drops=None, net=None, cap=TAPS_MAX):
     """The sink lists ``_grow`` tries, in order: ``fixed`` plus the ``machines`` [(key, rect)] by
     direct insertion, fast inserters first, then long-handed ones where only those reach; then
     (3.0) one tap fewer per machine, down to one each; then without the drills' hand-emptied drop
-    tiles. ``sources``: the machines are drivers, and one in ``_FILTERED`` is tried with fast
-    inserters alone before a long-handed one may load it (2.0.76). ``tap``: the machines' sink
+    tiles. ``sources``: the machines are drivers (every inserter filters, so a driver that holds
+    items besides its net's takes any hand: Rory 11-14). ``tap``: the machines' sink
     kind (2.1 m2m: ``m2m.LeftTap``). ``drops``: {key: tile} of the driver machines that drop on a
     tile (drills: ``DropSink``). The native hub (PLAN-4.0 K3) tries the same lists."""
     drops = drops or {}
     passes = list(_HANDS)
-    if sources and any(key in _FILTERED for key, _r in machines):
-        passes = [_HANDS[0], None] + passes[1:]
     # two drills facing one belt tile (a pair) drop on the same tile: one sink for both
     first = {}
     for key, _r in machines:
@@ -1025,8 +1154,7 @@ def _grow_attempts(fixed, machines, sources=False, tap=TapSink, drops=None, net=
     for hands in passes:
         out.append(fixed + [DropSink(key, drops[key]) if key in drops else
                             tap(key, rect, min(_TAPS.get((net, key), 1), cap),
-                                _HANDS[0] if hands is None and key in _FILTERED
-                                else hands or _HANDS[-1], arms=_ARMS) for key, rect in machines])
+                                hands or _HANDS[-1], arms=_ARMS) for key, rect in machines])
         if not machines:
             break
     if cap > 1 and any(_TAPS.get((net, k), 1) > 1 for k, _r in machines):
@@ -1331,9 +1459,18 @@ def _direct_claims(cat, js, todo, ents, frames, box, terrain=()):
     """{net: tiles} for the direct inserters of every net with one machine driver, picked before
     any route is laid, so no other net's tree is laid over them: trees are routed first (by their
     belt ends), and a mall's machine-to-machine nets have none. Greedy, net by net, one inserter
-    per tile."""
+    per tile.
+
+    Rory 11-11 ("the router being smart enough to use one inserter when a source and dest are a
+    tile apart"): a (driver machine, consumer machine) pair an earlier net claimed a hand for is
+    claimed by the later net too, on the same tiles, not on a tile of its own. A requester hub's
+    nets (one per item, iron-plate into two of its four assemblers) each wanted a hand from the
+    chest into the same assembler, and the chest has one free side per assembler: the later net
+    found no tile and failed. Whichever of them is laid first lays the hand, the others ride on
+    it (``_ridden``)."""
     taken, out = set(), {}
     shared = None
+    held = {}                        # (driver, consumer) -> the tiles of the hand claimed for it
     for net in sorted(todo):
         pairs = _direct_pairs_of(js[net])
         if not pairs:
@@ -1341,10 +1478,29 @@ def _direct_claims(cat, js, todo, ents, frames, box, terrain=()):
         if shared is None:
             shared = _GroundParts(cat, ents, frames, js, terrain)
         grid = shared.grid(net, box)
-        mine, ends = set(), set(js[net].ends())
+        mine, ends, per, own = set(), set(js[net].ends()), {}, set()
         for (sk, src), (tk, dst) in pairs:
-            mine |= _tiles_of(_direct_link(src, dst, grid, taken | mine | ends,
-                                           _link_k(net, sk, tk)))
+            if held.get((sk, tk)):
+                per[(sk, tk)] = held[(sk, tk)]
+                mine |= held[(sk, tk)]
+                continue
+            got = _tiles_of(_direct_link(src, dst, grid, taken | mine | ends,
+                                         _link_k(net, sk, tk)))
+            held[(sk, tk)] = per[(sk, tk)] = got
+            own.add((sk, tk))
+            mine |= got
+        srcs, tps = {p[0][0] for p in pairs}, {p[1][0] for p in pairs}
+        if len(srcs) > 1 and len(tps) > 1:
+            # several of each: a pair between two ends the belt joins lays no hand
+            # (``_direct_plan``), so it claims no tile
+            apart = {p for p, t in per.items() if not t}
+            rest_s = {s for s, _t in apart}
+            rest_t = {t for _s, t in apart}
+            for p in [p for p in per if p[0] in rest_s and p[1] in rest_t and per[p]]:
+                if p in own:
+                    held.pop(p)
+                per[p] = set()
+            mine = set().union(*per.values())
         if mine:
             out[net] = mine
             taken |= mine
@@ -1354,14 +1510,128 @@ def _direct_claims(cat, js, todo, ents, frames, box, terrain=()):
 def _direct_pairs_of(job):
     """[((driver, rect), (consumer, rect))] a direct inserter may join: one machine driver and each
     consumer machine, or (1.4) each of several machine drivers and one consumer machine (two
-    cable assemblers beside one circuit assembler). [] for any other net."""
+    cable assemblers beside one circuit assembler), or (Rory 11-11) every driver machine and every
+    consumer machine of a net with several of each. [] for any other net. A machine that drives
+    both nets of a lane pair (a requester's ``split:`` net) is one driver: one hand carries both."""
     if job.starts or job.goals:
         return []
-    if len(job.sources) == 1 and job.taps:
-        return [(job.sources[0], tap) for tap in job.taps]
-    if len(job.taps) == 1 and len(job.sources) > 1:
-        return [(src, job.taps[0]) for src in job.sources]
+    sources = list({k: (k, r) for k, r in job.sources}.values())
+    if len(sources) == 1 and job.taps:
+        return [(sources[0], tap) for tap in job.taps]
+    if len(job.taps) == 1 and len(sources) > 1:
+        return [(src, job.taps[0]) for src in sources]
+    if len(job.taps) > 1 and len(sources) > 1 and not job.drops:
+        return [(src, tap) for tap in job.taps for src in sources]
     return []
+
+
+def _direct_plan(job, grid, ends):
+    """The direct hands of ``job`` (a hub net of machines): -> (plan, ridden, rest) or None for a
+    net of no such shape. ``plan``: the inserters laid, ``ridden``: the (driver, consumer) pairs a
+    hand another net laid already carries (``job.shared``), ``rest``: the NetJob of what is left
+    for a belt, or None when nothing is.
+
+    Every pair of one driver machine and a consumer machine (1.3), of several drivers and one
+    consumer (1.4), or (Rory 11-11) of several of each gets a hand when one fits. The netlist
+    asks that every driver reach every consumer (``connect``), so a belt is laid for the drivers
+    and consumers any pair of which no hand joins, and a hand between two of those is not laid
+    (the belt carries it). One driver and one consumer each side: as 1.3 and 1.4 laid them."""
+    shared = job.shared
+    if len(job.sources) == 1 and not job.starts and job.taps:
+        pairs = [(job.sources[0], t) for t in job.taps]
+    elif len(job.taps) == 1 and len(job.sources) > 1 and not job.starts and not job.goals:
+        pairs = [(s, job.taps[0]) for s in job.sources]
+    elif len(job.taps) > 1 and len(job.sources) > 1 and not job.starts and not job.goals \
+            and not job.drops:
+        pairs = [(s, t) for t in job.taps for s in job.sources]
+    else:
+        return None
+    taken, hands, ridden = set(), {}, []
+    for (sk, src), (tk, dst) in pairs:
+        if (sk, tk) in shared:
+            ridden.append((sk, tk))
+            continue
+        got = _direct_link(src, dst, grid, taken | ends, _link_k(job.net, sk, tk))
+        if got:
+            hands[(sk, tk)] = got
+            taken |= _tiles_of(got)
+    if not hands and not ridden:
+        return None
+    joined = set(hands) | set(ridden)
+    rest_t = [t for t in job.taps if any((s[0], t[0]) not in joined for s in job.sources)]
+    rest_s = [s for s in job.sources if any((s[0], t[0]) not in joined for t in job.taps)]
+    # a pair both of whose ends the belt joins needs no hand of its own
+    keep = lambda p: not (p[0] in {s[0] for s in rest_s} and p[1] in {t[0] for t in rest_t})
+    plan = [h for p, got in hands.items() if keep(p) for h in got]
+    ridden = [p for p in ridden if keep(p)]
+    rest = None
+    if len(job.sources) == 1:
+        if rest_t or job.goals:
+            rest = NetJob(job.net, starts=list(job.starts), goals=list(job.goals), taps=rest_t,
+                          sources=list(job.sources), drops=dict(job.drops),
+                          owners=list(job.owners))
+    elif rest_s:
+        rest = NetJob(job.net, taps=rest_t, sources=rest_s, drops=dict(job.drops),
+                      owners=list(job.owners))
+    if not plan and not ridden:
+        return None
+    return plan, ridden, rest
+
+
+def _direct_how(plan, ridden, shared):
+    """The report words for a net's direct hands: its own and the ones it shares."""
+    words = []
+    if plan:
+        words.append(f"{len(plan)} inserter{'s' if len(plan) > 1 else ''} (direct insertion)")
+    if ridden:
+        whose = " and ".join(f"{o}'s" for o in dict.fromkeys(shared[p] for p in ridden))
+        if plan:
+            words.append(f"{len(ridden)} hand{'s' if len(ridden) > 1 else ''} shared with {whose}")
+        else:
+            words.append(f"its hand{'s are' if len(ridden) > 1 else ' is'} shared with {whose} "
+                         "(direct insertion)")
+    return ", ".join(words)
+
+
+def _ridden(cat, job, laid_by, items=None):
+    """{(driver, consumer): (net, key)} for the hands other nets laid (``laid_by``: {net: its
+    carriers}) that pick from one of ``job``'s driver machines and drop into one of its consumer
+    machines (Rory 11-11: one inserter when a source and a dest are a tile apart, whatever nets
+    want it). A hand into a machine takes what that machine takes, so it carries this net's items
+    too. One with a filter (a committed route's, ``_filter_loads``; a gated net's) is ridden only
+    when the filter holds every one of ``items`` (the net's): a filter is never widened."""
+    out = {}
+    srcs, dsts = dict(job.sources), dict(job.taps)
+    if not srcs or not dsts:
+        return out
+
+    def inside(t, r):
+        return r[0] <= t[0] < r[2] and r[1] <= t[1] < r[3]
+    for other in sorted(laid_by):
+        for e in laid_by[other]:
+            if not cat.has_entity(e.name) or cat.kind(e.name) != "inserter":
+                continue
+            if "filter" in e.attrs and (not items or not set(items) <= set(
+                    str(e.attrs["filter"]).split("|"))):
+                continue
+            pd = armsmod.tiles(e.name, e.dir, e.attrs, (math.floor(e.x), math.floor(e.y)))
+            if pd is None:
+                continue
+            for sk, sr in srcs.items():
+                if not inside(pd[0], sr):
+                    continue
+                for tk, tr in dsts.items():
+                    if inside(pd[1], tr):
+                        out.setdefault((sk, tk), (other, e.key))
+    return out
+
+
+def _with_rider(e, net):
+    """Hand ``e`` carrying ``net`` too: a copy, its ``net=`` the nets joined as a pair's hands
+    are (``fkpmod.hand_net``)."""
+    names = fkpmod.net_names(e.attrs.get("net")) + [net]
+    return fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir,
+                         dict(e.attrs, net=fkpmod.hand_net("+".join(names))))
 
 
 def _hub_job(cat, job, blocked, spans, clear, box, limit):
@@ -1376,51 +1646,127 @@ def _hub_job(cat, job, blocked, spans, clear, box, limit):
     # when the belt tree for the consumers left can't get out (the direct inserters and other
     # nets' claims took every side of the driver), the whole net is laid as a tree, as before 1.4
     ends = set(job.ends())
-    if len(job.sources) == 1 and not job.starts and job.taps:
-        (sk, src), = job.sources
-        taken, direct, rest = set(), [], []
-        for key, rect in job.taps:
-            got = _direct_link(src, rect, grid, taken | ends, _link_k(job.net, sk, key))
-            if got:
-                direct += got
-                taken |= _tiles_of(got)
-            else:
-                rest.append((key, rect))
-        if direct:
-            n = f"{len(direct)} inserter{'s' if len(direct) > 1 else ''} (direct insertion)"
-            if not rest and not job.goals:
-                return direct, n
-            sub = NetJob(job.net, starts=list(job.starts), goals=list(job.goals), taps=rest,
-                         sources=list(job.sources), drops=dict(job.drops), owners=list(job.owners))
-            if sub.mode == "hub":
-                plan, how = _hub_search(cat, sub, set(blocked) | taken, spans, clear, box, limit)
-            else:
-                plan, how = _tree_job(cat, sub, set(blocked) | taken, spans, clear, box, limit)
-            if plan is not None:
-                return direct + plan, f"{n}, then {how}"
-            return _hub_search(cat, job, blocked, spans, clear, box, limit)
-    if len(job.taps) == 1 and len(job.sources) > 1 and not job.starts and not job.goals:
-        # several machine drivers beside one consumer machine: each hands to it by an inserter
-        # of its own (1.4); only the drivers left are laid as a belt tree into it
-        (tk, dst), = job.taps
-        taken, direct, rest = set(), [], []
-        for key, rect in job.sources:
-            got = _direct_link(rect, dst, grid, taken | ends, _link_k(job.net, key, tk))
-            if got:
-                direct += got
-                taken |= _tiles_of(got)
-            else:
-                rest.append((key, rect))
-        if direct:
-            n = f"{len(direct)} inserter{'s' if len(direct) > 1 else ''} (direct insertion)"
-            if not rest:
-                return direct, n
-            sub = NetJob(job.net, taps=list(job.taps), sources=rest, drops=dict(job.drops), owners=list(job.owners))
-            plan, how = _hub_search(cat, sub, set(blocked) | taken, spans, clear, box, limit)
-            if plan is not None:
-                return direct + plan, f"{n}, then {how}"
-            return _hub_search(cat, job, blocked, spans, clear, box, limit)
+    # several machine drivers beside one consumer machine: each hands to it by an inserter of its
+    # own (1.4), and only the drivers left are laid as a belt tree into it; Rory 11-11: several of
+    # each, every pair a hand fits, and a pair another net's hand already joins (``job.shared``)
+    # is joined (``_direct_plan``)
+    job.rode = []
+    got = _direct_plan(job, grid, ends)
+    if got is not None:
+        direct, ridden, sub = got
+        n = _direct_how(direct, ridden, job.shared)
+        if sub is None:
+            job.rode = ridden
+            return direct, n
+        taken = _tiles_of(direct)
+        if sub.mode == "hub":
+            plan, how = _hub_lanes(cat, sub, set(blocked) | taken, spans, clear, box, limit)
+        else:
+            plan, how = _tree_job(cat, sub, set(blocked) | taken, spans, clear, box, limit)
+        if plan is not None:
+            job.rode = ridden
+            return direct + plan, f"{n}, then {how}"
+    return _hub_lanes(cat, job, blocked, spans, clear, box, limit)
+
+
+#: 4.0 (PLAN-4.0 N, Rory 11-14: growth from the router itself): a plain net of several drivers
+#: is one lane-state job; FK_LANE_HUB=0 routes it by the hub search alone (a measurement switch)
+LANE_HUB = os.environ.get("FK_LANE_HUB", "1") != "0"
+
+
+def _hub_lanes(cat, job, blocked, spans, clear, box, limit):
+    """A net of several drivers: the lane search first (``_lane_hub``), the hub search where it
+    finds no route. -> (plan, how)."""
+    if LANE_HUB:
+        plan, why = _lane_hub(cat, job, blocked, spans, box, limit)
+        if plan is not None:
+            return plan, why
+        plan, how = _hub_search(cat, job, blocked, spans, clear, box, limit)
+        if plan is not None and why:
+            how = f"{how} (the lane search: {why})"
+        return plan, how
     return _hub_search(cat, job, blocked, spans, clear, box, limit)
+
+
+def _no_tails(tree, net):
+    """A lane tree less the belts past the last tile anything uses: a leaf no inserter picks
+    from or drops on and no belt end goal ends at (a tap met at a leg's end whose hand picks a
+    tile before it). The rule ``_serving_only`` keeps a committed route by, so a rebuild keeps
+    this one as it stands."""
+    used = set()
+    for e in tree.entities(net):
+        if "inserter" in e["name"]:
+            pd = armsmod.tiles(e["name"], int(e["direction"]), e,
+                               (math.floor(e["x"]), math.floor(e["y"])))
+            if pd is not None:
+                used |= {tuple(pd[0]), tuple(pd[1])}
+    t = tree.copy()
+    while True:
+        preds = t.preds()
+        cut = [s for s in t.own() if s not in t.succ and s not in t.roots
+               and not t.terminal.get(s, False) and (s[0], s[1]) not in used
+               and preds.get(s) and all(t.succ.get(p, ("",))[0] in ("step", "side", "jump")
+                                        for _h, p in preds[s])]
+        if not cut:
+            return t
+        for s in cut:
+            for _h, p in preds[s]:
+                t.succ.pop(p, None)
+            t.sink_at.pop(s, None)
+            t.lanes.pop(s, None)
+        t.touch()
+
+
+def _lane_hub(cat, job, blocked, spans, box, limit):
+    """A plain net of several drivers as one lane-state job (``fkcore.lanesearch``): the first
+    driver's tree to every consumer, then every other driver attached to it where the search
+    finds it cheapest, by the moves of the lane table (a side-load onto the tree, straight into
+    an unfed root's back, a drop onto a tree belt), no splitter merging the drivers. A driver
+    reaches a consumer the way its items really flow, so a later stage that adds a driver grows
+    the same tree. -> (plan entities, report text) or (None, why); "" when the net is not such a
+    job (drills, a port's lane needs: the hub search's)."""
+    from . import lanesearch as ls
+    if job.drops or job.lanes or job.drivers() < 2 or job.parts:
+        return None, ""
+    net, me = job.net, 1
+    # the short hands first, a long one only where no short one routes (``_passes``' rungs);
+    # as many hands on a machine as the hub's own sink lists ask (``_TAPS``)
+    sources = []
+    for key, rect in job.sources:
+        sources += [(key, rect)] * min(_TAPS.get((net, key), 1), TAPS_MAX)
+    grid = _Bounded(blocked, box, spans)
+    why = ""
+    for hands in _HANDS:                 # the taps' short hands first, as ``_passes``
+        goals = [ls.Fixed(f"g{i}", t, h, (ls.ANY, ls.ANY), nets={me})
+                 for i, (t, h) in enumerate(job.goals)]
+        goals += [ls.Tap(key, rect, {me}, min(_TAPS.get((net, key), 1), TAPS_MAX), hands)
+                  for key, rect in job.taps]
+        lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]}, {me: sources},
+                        goals, hands=_HANDS[-1])
+        res = ls.route(grid, lj, limit=limit)
+        met = set(res.trees[me].sink_at.values())
+        if not res.problems and len(met) == len(goals):
+            break
+        why = "; ".join(res.problems[:3]) or f"{len(goals) - len(met)} consumers not reached"
+    else:
+        return None, why
+    tree = _no_tails(res.trees[me], net)
+    c = tree.counts()
+    joins = {}
+    for s, mv in tree.succ.items():
+        if mv[0] == "side" and tree.roots.get(s, ((), ("",)))[1][0] != "stub":
+            joins["side-loads"] = joins.get("side-loads", 0) + 1
+    attached = sum(1 for _q, *_r in tree.drops) - len(
+        [r for r in tree.roots.values() if r[1][0] == "drop"])
+    if attached:
+        joins["drops onto the tree"] = attached
+    said = ", ".join(f"{n} {w}" for w, n in joins.items())
+    ins = len(tree.taps) + len(tree.drops)
+    return tree.entities(net), (
+        f"{c['belts']} belts, {c['undergrounds']} underground ends, {c['splitters']} splitters"
+        + (f", {ins} inserters" if ins else "")
+        + f", lane search ({job.drivers()} drivers on one tree" + (f": {said}" if said else "")
+        + ")")
 
 
 def _hub_search(cat, job, blocked, spans, clear, box, limit, tap=TapSink):
@@ -1594,34 +1940,6 @@ def _driver_rate(flat, fn, entry, path):
                for i, r in flat.machines[k].makes.items() if i in items)
 
 
-def _halves(flat, fn, job, cap):
-    """The net's drivers in two groups, one a lane: split along the axis they spread on, where the
-    two groups' rates come closest. None when one driver alone fills a lane (a two-sided MinerRow:
-    a side-load would squeeze its two lanes onto one)."""
-    rows = []
-    for entry, path in job.drv:
-        if isinstance(entry[0], str):
-            r = entry[1]
-            at = ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
-        else:
-            at = entry[0]
-        rows.append((at, _driver_rate(flat, fn, entry, path), entry))
-    if len(rows) < 2 or any(rate > cap + 1e-9 for _a, rate, _e in rows):
-        return None
-    xs, ys = [a[0] for a, _r, _e in rows], [a[1] for a, _r, _e in rows]
-    axis = 0 if max(xs) - min(xs) >= max(ys) - min(ys) else 1
-    rows.sort(key=lambda row: (row[0][axis], row[0][1 - axis]))
-    total = sum(rate for _a, rate, _e in rows)
-    best, run = None, 0.0
-    for i in range(1, len(rows)):
-        run += rows[i - 1][1]
-        gap = abs(total - 2 * run)
-        if best is None or gap < best[0] - 1e-9:
-            best = (gap, i)
-    i = best[1]
-    return [e for _a, _r, e in rows[:i]], [e for _a, _r, e in rows[i:]]
-
-
 def _mark_m2m(flat, cat, js):
     """2.1 ``route --m2m``: a net with two or more drivers and two or more consumers whose flow
     is above one lane, or whose ``width`` above 2 asks for that many lanes, is laid by
@@ -1641,9 +1959,11 @@ def _mark_m2m(flat, cat, js):
 
 def _widen(flat, cat, js):
     """A net on both lanes of its belt (``width 2``, or a flow above one lane) with two or more
-    drivers: its job is a pair of itself (``fkcore.pairs``): the drivers in two groups, chosen from
-    where they stand, each side-loaded onto its own lane at a join, then one route of both lanes
-    to every consumer (Rory, 2026-10-28: the router picks the grouping; nothing prescribes it)."""
+    drivers: its job is a pair of itself (``fkcore.pairs``, one lane-state job since PLAN-4.0 N3):
+    every driver attached to one tree wherever the search finds it cheapest, the goal the net on
+    both lanes at every consumer (Rory, 2026-10-28: the router picks the grouping; nothing
+    prescribes it). 2.0.54 split the drivers in two groups by rate (``_halves``); the search
+    needs no groups."""
     cap = _lane_cap(cat)
     for net, job in list(js.items()):
         fn = flat.nets.get(net)
@@ -1655,28 +1975,30 @@ def _widen(flat, cat, js):
         if pin is None and (job.drivers() < 2 or
                             fn.width < 2 and _flow(flat, fn) <= cap + 1e-9):
             continue
-        if pin is not None:
-            # `lane L` (2.0.54): every driver onto that side of the join, an empty stub on the
-            # other, so the join is a side-load and its items run on that lane to the end
-            every = [entry for entry, _path in job.drv]
-            halves = (every, []) if pin == "L" else ([], every)
-        else:
-            halves = _halves(flat, fn, job, cap)
-        if halves is None:
-            continue
+        # every driver in one part: `lane L` (2.0.54) ends on that lane, a wide net on both;
+        # each driver's flow goes with it, so the search fills one lane, then the other
+        every = [entry for entry, _path in job.drv]
+        halves = ([], every) if pin == "R" else (every, [])
+        # a wide net balances its drivers' flow over both lanes; a pin puts it all on one, by a
+        # stub (the search lays no stub on a net that balances its flow)
+        rates = {(entry[0] if isinstance(entry[0], str) else tuple(entry[0])):
+                 _driver_rate(flat, fn, entry, path) for entry, path in job.drv} \
+            if pin is None else {}
         parts = []
+        its = job.items or (tuple(flat.nets[net].items) if net in flat.nets else ())
         for side, group in zip("lr", halves):
-            part = NetJob(f"{net}.{side}")
+            part = NetJob(f"{net}.{side}", items=its)    # 53-lanetrace: the pair judge's items
             for entry in group:
                 (part.sources if isinstance(entry[0], str) else part.starts).append(entry)
                 if isinstance(entry[0], str) and entry[0] in job.drops:
                     part.drops[entry[0]] = job.drops[entry[0]]
             parts.append(part)
-        both = NetJob(net, goals=list(job.goals), taps=list(job.taps), owners=list(job.owners))
+        both = NetJob(net, goals=list(job.goals), taps=list(job.taps), owners=list(job.owners),
+                      items=its)
         wide = NetJob(net, starts=list(job.starts), goals=list(job.goals), taps=list(job.taps),
                       sources=list(job.sources), drops=dict(job.drops), owners=list(job.owners),
                       anchors=dict(job.anchors), parts=(parts[0], parts[1], both),
-                      wide=pin is None, pin=pin, drv=list(job.drv))
+                      wide=pin is None, pin=pin, drv=list(job.drv), items=its, rates=rates)
         js[net] = wide
 
 
@@ -2210,10 +2532,19 @@ def _ends_of(flat, table, job, g, routed=True, net=None):
     """(drivers, consumers): the net's endpoint keys that stand in graph ``g``; ``routed``: only
     those of the instances the router lays the net to (a Literal's are laid by hand); ``net``: one
     member of a lane pair's job (its ends are the member's, the pair's name has none)."""
-    placed = _placed(flat, job) if routed else None
     drivers, consumers = table.get(net or job.net, ((), ()))
+    if routed:
+        # 54-presearch: ``_placed``'s test, with no copy of every port of the layout for each call
+        # (thousands on the T6 flower, twice a net per judgement)
+        ports = getattr(flat, "ports", None) or ()
+        mine = set()
+        for owner in job.owners:
+            mine |= set(flat.insts[owner.rsplit(".", 1)[0]].machines)
+        placed = lambda k: k in ports or k in mine
+    else:
+        placed = None
     pick = lambda ends: sorted({k for k, _i in ends if k in g.nodes
-                                and (placed is None or k in placed)}, key=fkpmod.natural_key)
+                                and (placed is None or placed(k))}, key=fkpmod.natural_key)
     return pick(drivers), pick(consumers)
 
 
@@ -2381,31 +2712,150 @@ def _branch_words(laid):
     return ", ".join(words)
 
 
+class _Cells:
+    """54-presearch: entities (and port keys) by ``S``-tile cell, for ``_Near``."""
+    S = 8
+
+    def __init__(self):
+        self.ents, self.ports = {}, {}
+
+    @classmethod
+    def of(cls, x, y):
+        return (math.floor(x) // cls.S, math.floor(y) // cls.S)
+
+    def add(self, ents):
+        for e in ents:
+            self.ents.setdefault(self.of(e.x, e.y), []).append(e)
+
+    def add_port(self, key, pe):
+        for t in {tuple(pe.src), tuple(pe.dst)}:
+            self.ports.setdefault(self.of(*t), []).append(key)
+
+    def __iter__(self):
+        for ents in self.ents.values():
+            yield from ents
+
+
+class _Near:
+    """54-presearch: the ground around one net, for the graphs its patch judges on. ``cells``: a
+    ``_Cells`` of every entity that is or was on the ground, and of the port edges; ``live(e)``:
+    e is on it now; ``fixed``: the points the net's graph must hold whatever its route is (its
+    ends, the ground's carriers of its member nets, its ends' port edges); ``margin``: past the
+    farthest any edge reaches (an underground's or a pipe-to-ground's max_distance, a big
+    machine, a hand). The graph holds every entity within ``margin`` of one of those points or of
+    the route's carriers (and some more: whole cells), so every edge at the net's own carriers and
+    ends, and the via of each, is as the whole layout's graph has it. That graph is all
+    ``_patch_net`` reads: each patched net built the graph of the whole layout (43,755 entities on
+    the T6 flower) and judged every edge of it, 1.5 s a net, and a rebuild after a placement
+    change patched 2,819 nets (4,200 s of a 4,603 s route step)."""
+
+    def __init__(self, cat, flat, cells, live, fixed, margin):
+        self.cat, self.flat, self.cells, self.live = cat, flat, cells, live
+        self.k = margin // _Cells.S + 1       # cells within reach of a point's cell
+        self.fixed = self._around({_Cells.of(x, y) for x, y in fixed})
+
+    def _around(self, at):
+        k = self.k
+        return {(cx + i, cy + j) for cx, cy in at for i in range(-k, k + 1)
+                for j in range(-k, k + 1)}
+
+    def window(self, route):
+        """The cells around ``route`` (carriers) and the fixed points, or None when there is
+        nothing to centre them on."""
+        got = self.fixed | self._around({_Cells.of(e.x, e.y) for e in route})
+        return got or None
+
+    def ports(self, cells):
+        """The port edges with a tile in ``cells`` (all of them with no cells)."""
+        every = _ports(self.flat)
+        if cells is None:
+            return every
+        by = self.cells.ports
+        return {k: every[k] for c in cells for k in by.get(c, ())}
+
+    def graph(self, route, ground=None):
+        """The carrier graph of the ground around ``route`` and ``route`` itself, with the ports
+        whose edge is there (``ground``: the whole ground, a callable, for when no window can be
+        had)."""
+        cells = self.window(route)
+        if cells is None:
+            near = list(ground() if callable(ground) else ground or ())
+            return connectmod.graph(near + list(route), self.cat, _ports(self.flat))
+        live, by = self.live, self.cells.ents
+        near = [e for c in cells for e in by.get(c, ()) if live(e)]
+        return connectmod.graph(near + list(route), self.cat, self.ports(cells))
+
+
+def _reach_margin(cat, names):
+    """How far past a net's carriers its graph must reach (``_Near``): the longest underground or
+    pipe-to-ground among ``names`` (and the plain ones a patch lays), plus a machine's half and a
+    hand, at least ``_CLIP``."""
+    reach = 0
+    for name in set(names) | {"underground-belt", "pipe-to-ground"}:
+        try:
+            if cat.has_entity(name) and cat.kind(name) in ("underground-belt", "pipe-to-ground"):
+                reach = max(reach, int(cat.entity(name).get("max_distance") or 10))
+        except (KeyError, ValueError, TypeError):
+            continue
+    return max(_CLIP, reach + 8)
+
+
 class _Patch:
     """One net's patch in the making: its standing carriers, what it adds, and the ground. A lane
     pair (``A|B``, 2.0) is patched by its two member nets: each has its own drivers, consumers and
     reach, and a new carrier's ``net=`` says which lanes it carries."""
 
     def __init__(self, cat, flat, table, job, ents, kept, frames, js, box, limit, terrain, avoid,
-                 g=None):
+                 g=None, near=None):
         self.cat, self.flat, self.table, self.job, self.net = cat, flat, table, job, job.net
         self.members = fkpmod.net_names(job.net) or [job.net]
-        self.ents, self.kept, self.added, self.replaced = list(ents), list(kept), [], []
+        # 54-presearch: ``ents`` may be a callable that builds the ground (a list) when a search
+        # first needs it, and ``near`` a ``_Near``: the graph is then of what stands around the
+        # net only (``_Near.graph``), and the ground's tile sets are worked out on first use, so a
+        # patch that ends before any search never walks the whole layout
+        self._ents = ents if callable(ents) else list(ents)
+        self.kept, self.added, self.replaced = list(kept), [], []
         self.frames, self.js, self.box, self.limit = frames, js, box, limit
         self.terrain, self.avoid = terrain, set(avoid)
+        self.near = near
         self.used = {e.key for e in kept}
         self.refresh(g)
+
+    @property
+    def ents(self):
+        if callable(self._ents):
+            self._ents = list(self._ents())
+        return self._ents
 
     def refresh(self, g=None):
         """The graph, each member's ends and flows, and the ground with what stands now. ``g``:
         the graph of exactly what stands now, when the caller has it (2.1.30)."""
-        cat, net = self.cat, self.net
-        allents = self.ents + self.kept + self.added
-        self.g = g if g is not None else connectmod.graph(allents, cat, _ports(self.flat))
+        cat = self.cat
+        if g is None:
+            if self.near is not None:
+                g = self.near.graph(self.kept + self.added, lambda: self.ents)
+            else:
+                g = connectmod.graph(self.ents + self.kept + self.added, cat, _ports(self.flat))
+        self.g = g
         self.ends, self.fwd, self.bwd = {}, {}, {}
         for m in self.members:
             self.ends[m] = _ends_of(self.flat, self.table, self.job, self.g, net=m)
             self.fwd[m], self.bwd[m] = _flows(self.g, m, *self.ends[m])
+        for name in self._GROUND:
+            self.__dict__.pop(name, None)            # worked out again on first use
+
+    _GROUND = ("base", "fronts", "blocked", "spans", "clear")
+
+    def __getattr__(self, name):
+        # the search ground, worked out on first use (only for an attribute not set yet)
+        if name in _Patch._GROUND:
+            self._make_ground()
+            return self.__dict__[name]
+        raise AttributeError(name)
+
+    def _make_ground(self):
+        cat, net = self.cat, self.net
+        allents = self.ents + self.kept + self.added
         ends = set(self.job.ends())
         self.base = (_ground(cat, allents, self.frames, self.js, net, self.terrain)
                      | (self.avoid - ends))
@@ -2541,6 +2991,18 @@ class _Patch:
                                  _crossings(self.flat))
         if settled is None:
             return None
+        # FRICTION 11-11 (the bootstrap's s2c): a split start's side tile is no tile of the
+        # branch's search, and a branch that turned back through it put the splitter on a belt of
+        # its own (`~w_fe/s7: tile 175,116 is already ~w_fe/b244`): a malformed stage stopped the
+        # build. A branch that lays two pieces on one tile, or one on a standing entity it does
+        # not replace, is no branch: the patch fails and the net is held or laid again
+        mine_keys, seen = {e.key for e in settled}, set()
+        for e in settled:
+            for t in fkpmod.tiles_of(self.cat, e):
+                k = g.at.get(t)
+                if t in seen or (k is not None and k not in replaced and k not in mine_keys):
+                    return None
+                seen.add(t)
         laid = self.lay(settled, nets, replaced)
         return f"{role}: {words}, {_branch_words([e for e in laid if e.name != 'splitter'])}"
 
@@ -2737,7 +3199,8 @@ def _role_ends(flat, job, machines, side):
     return out
 
 
-def _patch_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=(), avoid=()):
+def _patch_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=(), avoid=(),
+               near=None):
     """Patch one net's committed route ``old`` (carriers) on the layout ``ents``, whose ends all
     still stand where they stood: keep what still serves, take up what serves no end any more (a
     dropped end's branch), and route only each new end into it. -> (carriers, report text, None),
@@ -2765,7 +3228,13 @@ def _patch_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain
     members = fkpmod.net_names(job.net) or [job.net]
     sub = {m: table.get(m, ((), ())) for m in members}
     mine = {e.key for e in old}
-    g = connectmod.graph(list(ents) + list(old), cat, _ports(flat))
+    # 54-presearch: ``ents`` may be a callable giving the ground, and ``near`` a ``_Near``: every
+    # graph here is then of the ground around the net, which each judgement below reads alike
+    if near is not None:
+        g = near.graph(old, ents)
+    else:
+        ents = list(ents() if callable(ents) else ents)
+        g = connectmod.graph(ents + list(old), cat, _ports(flat))
     serve, trunked = set(), False
     for m in members:
         ends = _ends_of(flat, table, job, g, routed=False, net=m)
@@ -2783,7 +3252,7 @@ def _patch_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain
     # 2.1.30: a patch that keeps every carrier stands on the graph just built (the same entities)
     same = {e.key for e in kept} == mine
     p = _Patch(cat, flat, table, job, ents, kept, frames, js, box, limit, terrain, avoid,
-               g if same else None)
+               g if same else None, near)
     p.used |= mine
     new_c, new_d = set(), set()
     for m in members:
@@ -2846,7 +3315,8 @@ def _patch_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain
     return p.kept + p.added, text, None
 
 
-def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net_frames=None):
+def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net_frames=None,
+              hold=True, keep_all=frozenset(), stale=None):
     """The committed routes of ``patch`` ({net: carriers}: nets none of whose ends moved) on
     ``new``, judged against the netlist as it is now (``fkcore.connect``). A route that joins
     every driver of its net to every consumer, leaks nowhere and has no carrier that serves no
@@ -2859,18 +3329,41 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
 
     2.0: the netlist decides, not the net's name. The first lead run changed a net's sink and
     kept its name (``net packs: X -> lab`` to ``X -> px``): the route stood as it was, the build
-    said ok, and the old inserter still fed the lab."""
+    said ok, and the old inserter still fed the lab.
+
+    ``keep_all`` (67-router-keep R4, ``route --keep standing``): the nets whose committed route is
+    never laid again whole. A fluid route that no longer serves, and a belt route the patch can't mend, stand as
+    they are (what is left of them on free ground) and their nets fail, held; ``--again`` (``fk
+    build --reroute``) is the way to lay one anew."""
+    keep_held = hold
     table = connectmod.endpoints(flat)
+    # FRICTION 11-11 (the bootstrap stages): a committed carrier on a tile the terrain now blocks
+    # (r2's roboport, entered in w3g1.terrain.json after the route was laid) stood on, and the
+    # next paste put an underground on the roboport. It is taken up, and its net patched
+    on_ground = {}
+    if terrain:
+        blocked = terrain if isinstance(terrain, (set, frozenset)) else set(terrain)
+        for net in sorted(patch):
+            off = [e for e in patch[net] if fkpmod.tiles_of(cat, e) & blocked]
+            if off:
+                on_ground[net] = sorted((e.key for e in off), key=fkpmod.natural_key)
+                gone = {id(e) for e in off}
+                patch[net] = [e for e in patch[net] if id(e) not in gone]
     for net in sorted(patch):
         for e in patch[net]:
             new.add(fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
     g = connectmod.graph(new, cat, _ports(flat))
     rep = connectmod.connect(g, cat, table)
+    first_leak = {}                  # 54-presearch: carrier key -> its first leak (report order)
+    for i, lk in enumerate(rep.leaks):
+        first_leak.setdefault(lk.src, i)
+        first_leak.setdefault(lk.dst, i)
     faulty = {}
     for net in sorted(patch):
         by_key = {e.key: e for e in patch[net]}
         keys = set(by_key)
-        leak = next((lk for lk in rep.leaks if lk.src in keys or lk.dst in keys), None)
+        at = [first_leak[k] for k in keys if k in first_leak]
+        leak = rep.leaks[min(at)] if at else None
         # a lane pair (``A|B``, merged with route patching 2026-10-22) is judged by its two nets:
         # the ends and the connect report are theirs, its own name has none
         apart, served = [], set()
@@ -2888,7 +3381,11 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
         idle = [] if js[net].fluid else sorted((k for k in keys - served
                                                 if not _is_stub(by_key[k])),
                                                key=fkpmod.natural_key)
-        if leak is not None:
+        if net in on_ground:
+            off = on_ground[net]
+            faulty[net] = (f"{len(off)} of its committed carriers stood on ground the terrain "
+                           f"blocks ({off[0]}{' ...' if len(off) > 1 else ''}): taken up")
+        elif leak is not None:
             faulty[net] = f"its committed route would SPILL: {leak.text}"
         elif apart:
             more = len(apart) - 1
@@ -2899,44 +3396,112 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
                            f"({idle[0]} ...)")
         elif js[net].skip:
             faulty[net] = js[net].skip
+        elif net in (stale or {}):
+            faulty[net] = stale[net]
     for net in faulty:
         for e in patch[net]:
             del new.entities[e.key]
     standing = sorted(n for n in patch if n not in faulty)
     patched, again, held = {}, {}, {}
     pending = {n: patch[n] for n in faulty}
+    # 54-presearch: each patch judges on the graph of the ground around its net (``_Near``), not
+    # of the whole layout. The ground is the layout with what stands, plus the routes still
+    # waiting for their patch: every entity that is or was on it goes into one index by place,
+    # and ``live`` says which are on it now.
+    idx = _Cells()
+    idx.add(list(new.entities.values()) + [e for n in sorted(faulty) for e in patch[n]])
+    waiting = {id(e) for n in faulty for e in patch[n]}
+    carriers_of = {}                 # member net -> every carrier of it the ground had
+
+    def index(ents):
+        for e in ents:
+            for m in fkpmod.net_names(e.attrs.get("net")) or ():
+                carriers_of.setdefault(m, []).append((e.x, e.y))
+    index(idx)
+
+    def live(e):
+        return id(e) in waiting or new.entities.get(e.key) is e
+    margin = _reach_margin(cat, {e.name for e in idx})
+    edges = _ports(flat)
+    for k, pe in edges.items():
+        idx.add_port(k, pe)
+
+    def fixed_of(job):
+        pts = []
+        for m in fkpmod.net_names(job.net) or [job.net]:
+            pts += carriers_of.get(m, ())
+            for k, _i in [*table.get(m, ((), ()))[0], *table.get(m, ((), ()))[1]]:
+                e = new.entities.get(k)
+                if e is not None:
+                    pts.append((e.x, e.y))
+                pe = edges.get(k)
+                if pe is not None:
+                    pts += [tuple(pe.src), tuple(pe.dst)]
+        return pts
+    def keep_standing(net, ents, why):
+        """R4: ``ents`` (what stands of ``net``) go back on the layout as they are; the net is held."""
+        taken = {t for e in new.entities.values() for t in fkpmod.tiles_of(cat, e)}
+        mine = [e for e in ents if e.key not in new.entities
+                and not fkpmod.tiles_of(cat, e) & taken]
+        for e in mine:
+            new.add(e)
+        idx.add(mine)
+        index(mine)
+        held[net] = (f"held (route --keep standing): its standing route stays as it is "
+                     f"({len(mine)} of {len(patch[net])} carriers): {why}; to lay it again: fk "
+                     f"build --reroute {net}")
     for net in sorted(faulty):
         old = pending.pop(net)
+        waiting -= {id(e) for e in old}
+        if net in keep_all and js[net].fluid and not js[net].skip:
+            keep_standing(net, old, faulty[net])
+            continue
         if js[net].fluid or js[net].skip:
             again[net] = faulty[net]
             continue
         # the routes still waiting for their patch stand in the way, as their carriers may stay
-        ground = list(new.entities.values()) + [e for ents in pending.values() for e in ents]
+        ground = (lambda: list(new.entities.values())
+                  + [e for ents in pending.values() for e in ents])
+        near = _Near(cat, flat, idx, live, fixed_of(js[net]), margin)
         fnet, bnet = net_frames(net) if net_frames else (frames, box)
         try:
             got, how, hold = _patch_net(flat, cat, table, js[net], old, ground, fnet, js, bnet,
-                                        limit, terrain, avoid)
+                                        limit, terrain, avoid, near)
         except Exception as exc:         # noqa: BLE001 - the net is routed again, as before 2.0
             got, how, hold = None, f"{type(exc).__name__}: {exc}", None
         # a route of inserters alone (direct insertion) is laid again whole: nothing to tear up
-        if got is None and hold is not None and any(e.name in _HELD for e in hold):
+        # FRICTION 11-11: under `route --retry-failed always` (``hold`` False) a route whose new
+        # end can't be patched in is laid again whole, not held: a port moved and w_cu stood
+        # half routed, 1 of 4 pairs, through every retry
+        if got is None and hold is not None and keep_held and any(e.name in _HELD for e in hold):
             for e in hold:
                 new.add(e)
+            idx.add(hold)
+            index(hold)
             held[net] = (f"its standing route is kept as it is ({len(hold)} of {len(old)} "
                          f"carriers), the new end is not joined: {how}; to lay the net again "
                          f"whole: fk build --reroute {net}")
+            continue
+        if got is None and net in keep_all:
+            keep_standing(net, hold if hold is not None else old,
+                          f"{faulty[net]}; patching it failed: {how}")
             continue
         if got is None:
             again[net] = f"{faulty[net]}; patching it failed: {how}"
             continue
         for e in got:
             new.add(e)
+        idx.add(got)
+        index(got)
         patched[net] = how
     return standing, patched, again, held
 
 
-#: inserters that take a filter (2.0: the fast inserter took the filter inserter's place)
-_FILTERS = {"fast-inserter": 5, "bulk-inserter": 5, "stack-inserter": 5}
+def _filter_slots(cat, name):
+    """How many item filters inserter ``name`` takes (``Catalog.filter_slots``: every inserter
+    filters, Rory 11-14; the game's 5 where the catalog does not say)."""
+    slots = getattr(cat, "filter_slots", None)
+    return slots(name) if slots is not None else catalogmod.INSERTER_FILTERS
 
 
 def _filter_loads(flat, lay, cat):
@@ -2945,29 +3510,41 @@ def _filter_loads(flat, lay, cat):
     belt) is filtered to its net's items, ``filter=a|b``. Unfiltered, it put whatever the chest
     held on the belt: the 10-29 run's blue belt filled with plastic no sink on it took, and the two
     lanes of a ``lanes`` pair from one chest each got both items. One that already has a filter (a
-    gated net's ``filter=circuit``) is left as it is. -> report lines for the ones that can't take
-    a filter (a long-handed inserter)."""
+    gated net's ``filter=circuit``) is left as it is. Every inserter filters (2.x, Rory 11-14:
+    burner, plain and long-handed too); -> report lines for the ones whose net has more items
+    than the hand has filter slots."""
     g = connectmod.graph(lay, cat)
     out = []
     for key, e in lay.entities.items():
         if "inserter" not in e.name or not e.owner.startswith("~") or "filter" in e.attrs:
             continue
         net = flat.nets.get(e.attrs.get("net"))
+        items = net.items if net is not None else ()
+        names = fkpmod.net_names(e.attrs.get("net"))
+        if net is None and len(names) > 1 and all(n in flat.nets for n in names) \
+                and any(via == "drop" and d in flat.machines for d, via in g.succ.get(key, ())):
+            # Rory 11-11: a hand several nets share, from a machine into a machine (a requester
+            # hub's hand into an assembler that takes two of its items): filtered to every
+            # item of its nets, so it moves what each would have moved by a hand of its own.
+            # One net's items alone would starve the others. (A lane pair's hand onto its belt
+            # is left as it was.)
+            items = list(dict.fromkeys(i for n in names for i in flat.nets[n].items))
+            net = flat.nets[names[0]]
         if net is None:
             continue
         for src, via in g.pred.get(key, ()):
             m = flat.machines.get(src)
             if via != "pickup" or m is None:
                 continue
-            mine = [i for i in net.items if i in m.makes]
+            mine = [i for i in items if i in m.makes]
             if not mine or set(m.makes) <= set(mine):
                 continue
-            if len(mine) > _FILTERS.get(e.name, 0):
-                out.append(f"  unfiltered {net.name}: {key} is a {e.name}, which "
-                           + (f"takes {_FILTERS[e.name]} filters, and the net has {len(mine)}"
-                              if e.name in _FILTERS else "can't filter")
-                           + f", so it loads everything {m.inst} holds onto the belt and can "
-                           "clog it: give the chest a free side a fast inserter can load from")
+            slots = _filter_slots(cat, e.name)
+            if len(mine) > slots:
+                out.append(f"  unfiltered {e.attrs.get('net')}: {key} is a {e.name}, which "
+                           f"takes {slots} filters, and the net has {len(mine)}, so it loads "
+                           f"everything {m.inst} holds onto the belt and can clog it: split the "
+                           "net's items over two hands")
                 continue
             e.attrs["filter"] = "|".join(mine)
     return out
@@ -3175,6 +3752,20 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
                                                                               if e.dir is not None
                                                                               else -1,)
                              for e in (seeds or {}).get(n, ())))))
+    # 3.9.5: how many inserters each link is laid with is an input of the routes. Only a link
+    # of more than one is named, so a unit with none keys as before and its stored routes stand;
+    # one whose links grow (or shrink) is laid again
+    sizing = []
+    for n in sorted(mine, key=lambda m: rel[m]):
+        j = js[n]
+        got = sorted({(key_of(k), _TAPS[(n, k)]) for k, _r in list(j.taps) + list(j.sources)
+                      if _TAPS.get((n, k), 1) > 1})
+        links = sorted((key_of(s), key_of(t), _link_k(n, s, t)) for s, _r in j.sources
+                       for t, _r2 in j.taps if _link_k(n, s, t) > 1)
+        if got or links:
+            sizing.append((rel[n], got, links))
+    if sizing:
+        parts.append(("sizing", sizing))
     return parts
 
 
@@ -3367,9 +3958,14 @@ def _module_of(flat, lay, u):
 def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=60000,
                  blocked=(), hand=None, patch=None, ug=None, m2m=False, group_budget=None,
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
-                 on_reach=None, seeds=None, retry="changed", pipe=None, store=None) -> Routed:
+                 on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
+                 keep=(), stale=None, regions=(), pinned_hand=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
-    fast one; long-handed ones still go where only they reach. ``ug``: the fastest belt tier a
+    fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
+    design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
+    each link's inserters are counted in it; False when ``hand`` is only the lowest rung of
+    ``--hand any`` (``hands`` raises it), so they are counted in the best rung; None (a caller
+    that doesn't say): pinned when ``hand`` is given and is not the fast inserter. ``ug``: the fastest belt tier a
     ribbon's tunnels may have (yellow, red, blue, turbo; default yellow): a ribbon reaches as far
     as it, and lays each tunnel with the slowest tier that reaches it (2.1 ribbon tunnels).
     ``m2m`` (2.1, ``route --m2m``): a net with two or more drivers and two or more consumers
@@ -3393,17 +3989,31 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     searched again when its ground ``changed`` (the default), ``always``, or ``never`` (until
     ``again`` names it or the player unroutes it). ``pipe``: (pipe, pipe-to-ground) the fluid
     nets are laid with (``fluid_route.material``; default the iron ones). ``store`` (a folder,
-    or None): the compiled sealed modules (PLAN-3.0 §4), read and written (``_route_layout``)."""
-    global _HANDS, _M2M
+    or None): the compiled sealed modules (PLAN-3.0 §4), read and written (``_route_layout``).
+    ``keep`` (67-router-keep R4, ``route --keep standing``): the nets of ``patch`` whose committed
+    route is kept or patched, never laid again whole: one the patch can't mend stands as it is and
+    its net fails (``_standing``), as ``fk hold`` holds a net. ``stale``: {net: why} of the routes
+    in ``patch`` the caller knows no longer serve (a port moved): judged faulty whatever the
+    connect judge says of them. ``regions`` (PLAN-FOOTPRINT, ``route --avoid/--within``):
+    [(mode "avoid" | "within", Frame in the factory frame, label, net patterns or ())]: the
+    nets outside sealed modules a region names keep off its tiles (avoid) or stand only on
+    them (within; ``_region_ground``)."""
+    global _HANDS, _M2M, _PINNED
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
-                  on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry)
+                  on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
+                  keep=frozenset(keep or ()), stale=dict(stale or {}),
+                  regions=tuple(regions or ()))
     from . import ribbons as ribmod
     from . import fluid_route as fluidmod
     saved_ug, saved_m2m, saved_pipe = ribmod._UG, _M2M, list(fluidmod._LAY)
     fluidmod._LAY[:] = list(pipe or (fluidmod.PIPE, fluidmod.PTG))
     ribmod._UG = ribmod.ug_tiers(cat, ug or "yellow")
     _M2M = "left" if m2m == "left" else bool(m2m)
+    saved_pinned = _PINNED
+    if pinned_hand is None:
+        pinned_hand = bool(hand) and hand != "fast-inserter"
+    _PINNED = hand if pinned_hand and hand else None
     try:
         if not hand or hand == "fast-inserter":
             return _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
@@ -3420,6 +4030,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     finally:
         ribmod._UG = saved_ug
         _M2M = saved_m2m
+        _PINNED = saved_pinned
         fluidmod._LAY[:] = saved_pipe
 
 
@@ -3439,26 +4050,44 @@ def negotiate_on():
 
 
 def _holds(cat, laid):
-    """(the tiles a net's carriers stand on, the tiles they forbid another net: those, the tiles
-    their belts point into, the tiles their hands reach; their tunnels' spans per axis) --
-    ``_ground``'s and ``_ug_spans``' rules for one net."""
+    """(the resources a net's carriers hold, the resources they forbid another net: those, the
+    tiles their belts point into, the tiles their hands reach; their tunnels' spans per axis) --
+    ``_ground``'s and ``_ug_spans``' rules for one net. PLAN-4.0 N4: a belt's resource is a lane
+    slot ``(x, y, lane)`` for each lane its ``net=`` holds (``A|B`` both, ``A|`` the left, a V1
+    net both); everything else (an underground, a splitter, an inserter, a front tile, a hand's
+    reach) is the tile ``(x, y)``, and a tile forbidden covers both its slots. Two nets holding
+    one belt tile on different lanes do not clash: a rider on a host's free lane lays no carrier
+    of its own there (its hold is the slot it rides; a belt laid there is an entity and forbids
+    the whole tile)."""
     on, forbid = set(), set()
     for e in laid:
         ts, fs, hs, _ins = _ent_ground(cat, e)
-        on.update(ts)
+        if e.name == "transport-belt":
+            lanes = fkpmod.net_lanes(e.attrs.get("net"))
+            held = [ln for ln in ("L", "R") if lanes is None or lanes.get(ln)]
+            on.update((t[0], t[1], ln) for t in ts for ln in held)
+        else:
+            on.update(ts)
         forbid.update(ts)
         forbid.update(fs)
         forbid.update(hs)
     return on, forbid, _ug_spans(cat, laid)
 
 
+def _tile_of(res):
+    """The tile of a negotiation resource: a lane slot's or the tile itself."""
+    return (res[0], res[1])
+
+
 def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of, joints, limit,
-               terrain):
+               terrain, region_of=None):
     """Every net routed as if alone but for a price: on the hard ground (the layout, ribbons,
     terrain, claims), a belt may go where another net's route is, paying (1 + history) *
     (1 + pres * nets there) - 1 a tile (``soft``; its tree and hub only, never a splitter or a
-    tap). A clash: a net's carrier on a tile another net's route forbids, or two nets' tunnels
-    overlapping on one axis. Round by round the clashing nets are routed again, ``pres`` doubling
+    tap). A clash: a net's carrier on a resource another net's route forbids (``_holds``: a
+    belt's lane slots, every other carrier's tile), or two nets' tunnels overlapping on one
+    axis. The price and the history are per tile (the kernel's ``soft`` is), the most of the
+    tile's slots. Round by round the clashing nets are routed again, ``pres`` doubling
     and every contested tile's history growing, until none clashes (PathFinder); a net that
     cannot move (a straight belt, a pair) keeps its tiles and the others go round it. Nets still
     clashing after ``NEG_ROUNDS`` are laid again on hard ground, in order, each seeing the rest.
@@ -3473,6 +4102,10 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
         for other, tiles in claims.items():
             if other != net and rib_of.get(other) != net:
                 out |= tiles
+        out -= claims.get(net, set())            # Rory 11-11: a hand two nets share
+        if region_of is not None:                # PLAN-FOOTPRINT wave 2: FK_NEGOTIATE too
+            for m in (ribs[net].nets if net in ribs else (net,)):
+                out |= region_of(m)
         return out
 
     for key in order:
@@ -3495,7 +4128,7 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
         rlines[key] = summary
 
     routes, holds, hist = {}, {}, {}
-    total = {}                       # tile -> how many nets' routes forbid it
+    total = {}                       # resource (a lane slot or a tile) -> nets whose routes forbid it
 
     def hold(net, h):
         old = holds.pop(net, None)
@@ -3519,10 +4152,12 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
             avoid = avoid_of(net)
             mine = holds[net][1] if net in holds else ()
             soft = {}                    # _route_in keeps what its own ground blocks out of it
-            for t, n in total.items():
-                n -= t in mine
+            for res, n in total.items():
+                n -= res in mine
                 if n > 0:
-                    soft[t] = (1.0 + hist.get(t, 0.0)) * (1.0 + pres * n) - 1.0
+                    t = _tile_of(res)
+                    soft[t] = max(soft.get(t, 0.0),
+                                  (1.0 + hist.get(t, 0.0)) * (1.0 + pres * n) - 1.0)
             got, why = _route_one(cat, js[net], hard, fnet, js, bnet, limit, terrain, avoid,
                                   allow=joints, soft=soft)
             if got is not None and (js[net].wide or js[net].pin or _pair(net)):
@@ -3539,22 +4174,23 @@ def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of
         # _ground frees those for it)
         owners, tunnels = {}, ({}, {})
         for net, (_on, forbid, spans) in holds.items():
-            for t in forbid:
-                owners.setdefault(t, []).append(net)
+            for res in forbid:
+                owners.setdefault(res, []).append(net)
             for ax in (0, 1):
                 for t in spans[ax]:
                     tunnels[ax].setdefault(t, []).append(net)
         clash, bad = set(), set()
         for a, (on, _forbid, _spans) in holds.items():
             ends = set(js[a].ends())
-            for t in on:
-                if t in ends:
+            for res in on:
+                if _tile_of(res) in ends:
                     continue
-                others = [b for b in owners.get(t, ()) if b != a]
+                others = [b for b in list(owners.get(res, ())) + list(owners.get(_tile_of(res), ()))
+                          if b != a]
                 if others:
                     clash.add(a)
                     clash.update(others)
-                    bad.add(t)
+                    bad.add(_tile_of(res))
         for ax in (0, 1):
             for t, nets in tunnels[ax].items():
                 if len(set(nets)) > 1:
@@ -3603,7 +4239,8 @@ _NEG_LAST = {}
 def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=60000,
                   blocked=(), patch=None, group_budget=None, group_max=None, first=(),
                   skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
-                  seeds=None, retry="changed", store=None) -> Routed:
+                  seeds=None, retry="changed", store=None, keep=frozenset(),
+                  stale=None, regions=()) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
 
     The nets route per compile unit (PLAN-3.0 §4): each sealed module's own nets on their own,
@@ -3621,11 +4258,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     3.0: each net is laid once, in order, and keeps what it laid; a net that fails gets its group
     try (GROUP_BUDGET), then one promoting search of its own. ``retries`` is not used any more
     (kept for callers)."""
-    global _FILTERED, _TAPS, _ARMS, _NEED, _HAND
+    global _TAPS, _ARMS, _NEED, _HAND
     _ARMS = armsmod.of()
-    _FILTERED = frozenset(k for net in flat.nets.values() for k, _i in net.drivers
-                          if k in flat.machines
-                          and not set(flat.machines[k].makes) <= set(net.items))
     _TAPS, _NEED, _HAND = _sizing(flat, cat)
     js = jobs(flat, lay, cat)
     flat._port_edges = port_edges(flat, lay, cat)   # 2.0.48: a port is an edge of its frame
@@ -3633,6 +4267,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         job.straight = any(name.startswith(f"{p}/") and name.count("/") > p.count("/") + 1
                            for p in getattr(flat, "stacks", {}))
     terrain = frozenset(tuple(t) for t in blocked)
+    region_of = _region_ground(flat, js, regions)
     have = {e.owner[1:] for e in lay.entities.values() if e.owner.startswith("~")}
     patch = {n: ents for n, ents in (patch or {}).items() if n in js and n not in have}
     todo = [n for n in js if n not in have and n not in patch and js[n].skip is None
@@ -3744,7 +4379,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         claims = _direct_claims(cat, js, todo, list(base.entities.values()), frames, box, terrain)
         standing, patched, again, held = _standing(flat, base, cat, js, patch, frames, box, limit,
                                                    terrain, set().union(*claims.values()),
-                                                   net_frames)
+                                                   net_frames, hold=retry != "always",
+                                                   keep_all=keep, stale=stale)
         todo += [n for n in again if js[n].skip is None and not js[n].fluid]
     kept = sorted(n for n in js if n in have or n in standing)
     # 3.0: the nets the build script leaves to the player (route --skip)
@@ -3832,16 +4468,28 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             tiles = ((x, y) for x in range(x0, x1) for y in range(y0, y1) if (x, y) in claim_at)
         else:
             tiles = (t for t in claim_at if x0 <= t[0] < x1 and y0 <= t[1] < y1)
+        # Rory 11-11: a hand two nets share is claimed by both (``_direct_claims``): neither
+        # keeps out of it (one claimer: as before, the tile is kept out of unless it is the net's)
         return {t for t in tiles
-                if any(o != net and rib_of.get(o) != net for o in claim_at[t])}
+                if not any(o == net or rib_of.get(o) == net for o in claim_at[t])}
 
     def avoid(net):
-        """``avoid_of`` in the box of ``net`` (a net, or a ribbon's key)."""
-        return avoid_of(net, net_frames(ribs[net].nets[0] if net in ribs else net)[1])
+        """``avoid_of`` in the box of ``net`` (a net, or a ribbon's key), and the footprints
+        ``route --avoid/--within`` give it (``region_of``)."""
+        got = avoid_of(net, net_frames(ribs[net].nets[0] if net in ribs else net)[1])
+        for m in (ribs[net].nets if net in ribs else (net,)):
+            got |= region_of(m)
+        return got
 
     # -- the routing state every unit adds to ------------------------------------------------------
     ents = list(base.entities.values())          # the ground: the layout and every carrier laid
     added, failed, how, swaps, rlines = {}, {}, {}, [], {}
+    # Rory 11-11: driver machine -> the nets it drives (whose hands a net may ride on), and
+    # net -> the nets whose hands it rode on (``lay_net``)
+    by_source, riders = {}, {}
+    for n, j in js.items():
+        for sk, _r in j.sources:
+            by_source.setdefault(sk, []).append(n)
 
     # -- FK_NEGOTIATE=1 (3.0.1): negotiation proposes a unit's routes; ``lay_net`` lays a
     # proposed route when it still fits the ground, so seeds, holds, the memo and the group try
@@ -3924,14 +4572,17 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             taken = {t for e in ents for t in fkpmod.tiles_of(cat, e)}
             if any(fkpmod.tiles_of(cat, e) & taken for e in offer[0]):
                 offer = None                  # the ground changed under it: searched as any net
+        job, hands = js[net], ridable(net)
+        if hands:
+            job = _replace(job, shared={p: o for p, (o, _k) in hands.items()})
         if offer is not None:
             got, why = offer
         else:
             got, why = (None, failed.get(net)) if promo else \
-                _route_one(cat, js[net], ents, fnet, js, bnet, limit, terrain, av, allow=joints)
+                _route_one(cat, job, ents, fnet, js, bnet, limit, terrain, av, allow=joints)
         if got is None and promo:
             # once more, crossing other nets' straight belts by promoting them
-            prom = _route_promoted(cat, js[net], ents, fnet, js, bnet, limit, terrain, av,
+            prom = _route_promoted(cat, job, ents, fnet, js, bnet, limit, terrain, av,
                                    joints)
             if prom is not None:
                 got, why, mine = prom
@@ -3947,7 +4598,46 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             got = _serving_only(flat, cat, js[net], ents, got)
         added[net] = got
         how[net] = why
+        # Rory 11-11: the hands this net rides on carry it too (``net=`` of both, as a pair's
+        # hands are), so connect and the judge see it served there. A copy in place of the hand
+        # (in the owner's carriers and on the ground): a group try that is undone gets the
+        # untagged hand back with the rest
+        rode = [hands[p] for p in getattr(job, "rode", ()) if p in hands] if offer is None else []
+        if rode:
+            new_of = {}
+            for owner, key in rode:
+                if owner in added:
+                    i = next(i for i, e in enumerate(added[owner]) if e.key == key)
+                    new_of[key] = _with_rider(added[owner][i], net)
+                    added[owner] = added[owner][:i] + [new_of[key]] + added[owner][i + 1:]
+                elif owner in standing_of:
+                    # a route that stands (route --only stale): the rider of the build that laid
+                    # it has no carrier of its own to keep, so it rides again
+                    mine = standing_of[owner]
+                    i = next(i for i, e in enumerate(mine) if e.key == key)
+                    new_of[key] = mine[i] = _with_rider(mine[i], net)
+                    base.entities[key] = new_of[key]
+            ents = [new_of.get(e.key, e) for e in ents]
+            riders.setdefault(net, set()).update(o for o, _k in rode)
         return ents + got
+
+    def ridable(net):
+        """``_ridden`` over the nets of ``net``'s unit, laid this run or standing, that share a
+        driver machine with it (Rory 11-11): a hand of theirs into a consumer of ``net`` carries
+        ``net`` too. A
+        wide net, a pin or an m2m net lays hands of its own; a lane pair rides by its machine
+        drivers and consumers (``pairs._direct``)."""
+        job = js[net]
+        if not job.sources or not job.taps or job.wide or job.pin \
+                or job.m2m is not None or job.straight:
+            return {}
+        u = _unit(net, sealed)
+        others = {o for sk, _r in job.sources for o in by_source.get(sk, ())
+                  if o != net and (o in added or o in standing_of) and o not in rib_of
+                  and _unit(o, sealed) == u}
+        items = [i for m in fkpmod.net_names(net) if m in flat.nets for i in flat.nets[m].items]
+        return _ridden(cat, job, {o: added[o] if o in added else standing_of[o]
+                                  for o in others}, items) if others else {}
 
     def inside(other, unit):
         """True when net ``other`` belongs to compile unit ``unit`` or to a unit nested in it (the
@@ -4180,13 +4870,14 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     def fluid_pass():
         nonlocal fpass
         if fpass is None:
-            fpass = fluidmod.Pass(flat, base, cat, terrain, box, limit, jobs=js)
+            fpass = fluidmod.Pass(flat, base, cat, terrain, box, limit, jobs=js,
+                                  region_of=region_of)
         return fpass
 
     def fluid_key(net, ents):
         """The ground a unit's fluid net is searched on (its frame), as one hash."""
-        return _ground_key(cat, js[net], ents, net_frames(net)[1], terrain, (), (limit, budget),
-                           whole=True)
+        return _ground_key(cat, js[net], ents, net_frames(net)[1], terrain, region_of(net),
+                           (limit, budget), whole=True)
 
     def fluid_unit(u, order):
         """3.1.4: lay unit ``u``'s fluid nets in its frame, on the ground as it stands (its belts
@@ -4218,6 +4909,65 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 last_key[net] = fluid_key(net, ents)
             landed(net, took)
 
+    # 53-lanetrace: the items a sealed unit's out-ports put on their belts, traced once the unit
+    # is laid (its in-ports at their declared lanes: what feeds them is laid later), so a pair
+    # that starts at one is judged by what rides on it even while that belt is lifted
+    feed_at, unit_feed = {}, {}
+    if any(j.parts for j in js.values()):
+        try:
+            pe_all = port_edges(flat, lay, cat)
+        except Exception:                       # a frame that can't place its ports: no feeds
+            pe_all = {}
+        for pkey, pe in pe_all.items():
+            port = flat.ports.get(pkey)
+            if port is not None and not pe.fluid and port.dir == "out":
+                feed_at[tuple(pe.inside)] = pkey.rsplit("/", 1)[0]
+
+    def feeds_of(v):
+        """{inside tile: {"L": items, "R": items}} of unit ``v``'s out-ports, traced on its frame."""
+        if v in unit_feed:
+            return unit_feed[v]
+        from . import lanes as lanesmod
+        x0, y0, x1, y1, _t = sealed[v]
+        near = [e for e in gidx.near(x0, y0, x1, y1) if x0 <= e.x < x1 and y0 <= e.y < y1]
+        lg = lanesmod.build(near, cat)
+        g = lg.graph
+        makes = {k: [i for i in m.makes if not cat.is_fluid(i)] for k, m in flat.machines.items()
+                 if m.makes and not m.extra.get("port") and k in g.nodes}
+        seeds, outs = [], []
+        for pkey, pe in pe_all.items():
+            port = flat.ports.get(pkey)
+            if port is None or pe.fluid or pkey.rsplit("/", 1)[0] != v:
+                continue
+            node = g.at.get(tuple(pe.inside))
+            if node is None:
+                continue
+            if port.dir == "in":
+                left = list(port.items)
+                right = list(port.right) if port.right else left
+                seeds += [((node, "L"), left), ((node, "R"), right)]
+            else:
+                outs.append((tuple(pe.inside), node))
+        items_of = {n: tuple(net.items) for n, net in flat.nets.items()}
+        got = lanesmod.contents(lg, cat, makes=makes, seeds=seeds,
+                                filters=lanesmod.filters_of(near, items_of))
+        unit_feed[v] = {t: {ln: frozenset(got.get((node, ln), ())) for ln in ("L", "R")}
+                        for t, node in outs}
+        return unit_feed[v]
+
+    def mark_feeds(u, keys):
+        """Give the pairs among ``keys`` the feeds of the sealed units they start at."""
+        for k in keys:
+            j = js.get(k)
+            if j is None or not j.parts:
+                continue
+            for part in j.parts:
+                for t, h in part.starts:
+                    back = (int(t[0]) - _DX[h], int(t[1]) - _DY[h])
+                    v = feed_at.get(back)
+                    if v is not None and v != u and v in sealed:
+                        part.feeds[back] = feeds_of(v).get(back, {})
+
     levels = {}                                      # PLAN-ORGANIC D5: unit -> what it searched
     for u in units:
         mine = list(nets_of.get(u, ()))              # the belt nets laid this run
@@ -4230,6 +4980,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                           if c.startswith(u + "/")]
             kparts = unit_parts(flat, lay, cat, js, u, sealed, allmine, gidx, terrain,
                                 child_keys, seeds, settings)
+            rpart = _region_part(region_of, allmine, sealed[u], lay.insts[u].rot) \
+                if kparts is not None else []
+            if rpart:
+                kparts = kparts + [("regions", rpart)]   # PLAN-FOOTPRINT wave 2
             ckey = None if kparts is None else key_of_parts(kparts)
             keys_of[u] = ckey
             cinfo[u] = {"module": _module_of(flat, lay, u), "key": ckey, "nets": list(allmine),
@@ -4301,14 +5055,16 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             cinfo[u]["from"] = "standing"
             continue
         t_level = time.monotonic()
-        keys = ranked(unit_keys.get(u, []))
+        keys = _feed_order(js, ranked(unit_keys.get(u, [])))   # 53-lanetrace
+        if feed_at:
+            mark_feeds(u, keys)
         swaps_before = len(swaps)
         if negotiate_on():
             plain = [n for n in keys if n not in ribs and n not in seeds
                      and not (memo.get(n) and not _named(n, fresh))]
             if plain:
                 neg = _negotiate(flat, cat, js, plain, {}, list(ents), net_frames, claims,
-                                 rib_of, joints, limit, terrain)
+                                 rib_of, joints, limit, terrain, region_of)
                 _score, n_added, _f, n_how = neg[:4]
                 proposed.update({n: (laid, n_how.get(n, "")) for n, laid in n_added.items()})
                 hist, pres, rounds = neg[8]
@@ -4352,7 +5108,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         for e in added.get(net, ()):
             new.add(e)
     _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain, swaps,
-            (ribs, rib_of, rib_lines, net_frames, claims, joints))
+            (ribs, rib_of, rib_lines, net_frames, claims, joints), riders, region_of)
     for net in sorted(failed):
         if net in rib_of or net in remembered or js[net].fluid:
             continue          # a ribbon's net is never tried alone (it would be a loose belt)
@@ -4381,7 +5137,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         world = _ground_key(cat, NetJob(""), list(new.entities.values()), box, terrain, (), (),
                             whole=True)
     f_keys = {net: hashlib.sha1(repr((world, js[net].signature(), sorted(js[net].ends()),
-                                      "fluid", limit, budget)).encode()).hexdigest()
+                                      "fluid", limit, budget)
+                                     # PLAN-FOOTPRINT wave 2: a region is part of its ground
+                                     + ((sorted(region_of(net)),) if region_of(net) else ())
+                                     ).encode()).hexdigest()
               for net in fluid_todo}
     for net in list(fluid_todo):
         if memo.get(net) and not _named(net, fresh) and same(net, f_keys[net]):
@@ -4391,7 +5150,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     plugin = _fluid_plugin() if fluid_todo else None
     if plugin is not None:
         f_added, f_how, f_failed = plugin.route(flat, new, cat, fluid_todo, terrain, box, limit,
-                                                budget=budget, jobs=js)
+                                                budget=budget, jobs=js, region_of=region_of)
         for net in fluid_todo:
             for e in f_added.get(net, ()):
                 new.add(e)
@@ -4531,6 +5290,29 @@ def seal_checks(flat, lay, cat):
         return not q.startswith(path + "/") and not path.startswith(q + "/") \
             and all(t in shapes[q] for t in tiles)
 
+    # 54-presearch: each module judges only the entities that can be at fault in it: those with a
+    # tile in its box (only they can stand inside), its own (their key under it) and its nets'
+    # carriers. Every module walked every entity and worked out its tiles again: on the T6
+    # flower (43,755 entities, 1284 sealed modules) 115 s of a no-op's 156 s route step (278 s
+    # of 406 on the open flower, 3.2.1). Same lines, in the same order (the layout's).
+    rows = list(lay.entities.items())
+    tiles_at, by_bucket, by_prefix, by_net = [], {}, {}, {}
+    S = 32
+    for i, (key, e) in enumerate(rows):
+        tiles = fkpmod.tiles_of(cat, e)
+        tiles_at.append(tiles)
+        for b in {(t[0] // S, t[1] // S) for t in tiles} or {None}:
+            by_bucket.setdefault(b, []).append(i)        # None: no tiles, inside every frame
+        for j, ch in enumerate(key):
+            if ch == "/":
+                by_prefix.setdefault(key[:j], []).append(i)
+        net = e.attrs.get("net")
+        if net:
+            by_net.setdefault(net, []).append(i)
+            for j, ch in enumerate(net):
+                if ch == "/":
+                    by_net.setdefault(net[:j], []).append(i)
+
     for path, rec in sorted(lay.insts.items()):
         if path not in boxes:
             continue
@@ -4538,9 +5320,15 @@ def seal_checks(flat, lay, cat):
         frame = shapes[path]
         where = f"{x0},{y0}..{x1 - 1},{y1 - 1}" if frame.is_box else \
             f"{x0},{y0}..{x1 - 1},{y1 - 1} ({frame.area} tiles of the box: its shape)"
-        for key, e in lay.entities.items():
+        near = (set(by_prefix.get(path, ())) | set(by_net.get(path, ()))
+                | set(by_bucket.get(None, ())))
+        for bx in range(math.floor(x0) // S, math.floor(x1 - 1) // S + 1):
+            for by in range(math.floor(y0) // S, math.floor(y1 - 1) // S + 1):
+                near.update(by_bucket.get((bx, by), ()))
+        for i in sorted(near):
+            key, e = rows[i]
             net = e.attrs.get("net")
-            tiles = fkpmod.tiles_of(cat, e)
+            tiles = tiles_at[i]
             inside = all(t in frame for t in tiles)
             if key.startswith(path + "/") and not inside:
                 # FRAME (2.0.40): the module's own contents past its declared size (2.0.37's rib:
@@ -4624,13 +5412,89 @@ def _abuts(job):
     return sh == gh and tuple(st) == (gt[0] + _DX[gh], gt[1] + _DY[gh])
 
 
+#: the wall round a ``within`` region: wider than the longest underground jumps
+_REGION_WALL = 11
+
+
+def _region_ground(flat, js, regions):
+    """PLAN-FOOTPRINT: -> region_of(net, ends=None), the tiles the ``route --avoid/--within``
+    footprints (and the design's ``keep-out`` / ``within`` lines) keep ``net`` off. ``regions``
+    [(mode, Frame in the factory frame, label, patterns)]: a pattern list (``--for``) names the
+    nets; none, every net. Wave 2: a net inside a sealed module is given one too (its unit's
+    compile key holds it, ``_region_part``), and a fluid net (``ends``: its connection tiles, a
+    pipe job having no belt ends). ``avoid``: the footprint's tiles. ``within``: the footprint's
+    box (with the net's ends grown by 2, room for a hand and the belt beside it) minus the
+    footprint and those ends, and a wall ``_REGION_WALL`` thick round the box so no tunnel
+    leaves it. The net's own ends are never kept off."""
+    import fnmatch
+    from .frame import Frame
+    if not regions:
+        return lambda net, ends=None: frozenset()
+    tiles_of = {}
+    memo = {}
+
+    def region_of(net, ends=None):
+        mkey = (net, None if ends is None else frozenset(map(tuple, ends)))
+        got = memo.get(mkey)
+        if got is not None:
+            return got
+        out = set()
+        job = js.get(net)
+        if ends is not None or job is not None:
+            ends = {tuple(t) for t in (ends if ends is not None else job.ends())}
+            for i, (mode, f, _label, pats) in enumerate(regions):
+                if pats and not any(fnmatch.fnmatchcase(net, p) for p in pats):
+                    continue
+                if mode == "avoid":
+                    if i not in tiles_of:
+                        tiles_of[i] = frozenset(f)
+                    out |= tiles_of[i] - ends
+                    continue
+                ok = f | Frame.from_tiles(ends).grow(2) if ends else f
+                if ok.box is None:
+                    continue
+                x0, y0, x1, y1 = ok.box
+                w = _REGION_WALL
+                inner = Frame.from_box(x0, y0, x1, y1)
+                out |= (inner - ok).tiles()
+                out |= (Frame.from_box(x0 - w, y0 - w, x1 + w, y1 + w) - inner).tiles()
+                out -= ends
+        memo[mkey] = got = frozenset(out)
+        return got
+    region_of.on = True
+    return region_of
+
+
+def _region_part(region_of, nets, frame, rot):
+    """PLAN-FOOTPRINT wave 2: the part of a sealed unit's compile key the regions of its nets
+    make: [(net's own name, sorted tiles relative to the unit's frame, in the frame)], or [] when
+    none has one (so a unit without regions keys as before). Its routes never leave its frame,
+    so the tiles outside it change nothing."""
+    if not getattr(region_of, "on", False):
+        return []
+    x0, y0, x1, y1 = frame[:4]
+    tile = _UnitTurn(frame, rot).tile
+    out = []
+    for net in sorted(nets):
+        r = region_of(net)
+        if r:
+            out.append((net.rsplit("/", 1)[-1], sorted(tile(t) for t in r
+                                                     if x0 <= t[0] < x1 and y0 <= t[1] < y1)))
+    return out
+
+
 def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, terrain,
-            swaps=None, ribbons=None):
+            swaps=None, ribbons=None, rode=(), region_of=None):
     """Judge the belt routes laid this run; re-route a net that leaks or does not connect around
     the tiles at fault (promoting other nets' belts when nothing else routes, into ``swaps``),
     else refuse it (its carriers go, the judge's line is the reason). A ribbon's net (2.1,
     ``ribbons``: the ribbons, net -> ribbon, their report lines, net_frames, claims, joints) is
-    re-routed with its whole ribbon, or the whole ribbon is refused."""
+    re-routed with its whole ribbon, or the whole ribbon is refused.
+
+    ``rode``: the nets that rode on another net's hand (Rory 11-11). One the judge finds apart
+    (that hand went: its net was refused, or laid again with a hand of its own) is routed again
+    as a net of its own, which lays its own hand; any other net found apart with no tile at
+    fault is refused, as before."""
     avoid = {}
     ribs, rib_of, rib_lines, net_frames, claims, joints = ribbons or ({}, {}, {}, None, {}, ())
     for round_ in range(_REPAIRS + 1):
@@ -4662,6 +5526,9 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
                     continue
                 fnet, bnet = net_frames(rib.nets[0])
                 near = set(avoid[key])
+                if region_of is not None:
+                    for m in rib.nets:
+                        near |= region_of(m)
                 for other, ts in claims.items():
                     if other not in rib.nets:
                         near |= ts
@@ -4682,10 +5549,12 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
             for e in added.pop(net):
                 del new.entities[e.key]
             how.pop(net, None)
-            if round_ == _REPAIRS or not tiles:
+            if round_ == _REPAIRS or (not tiles and net not in rode):
                 failed[net] = reason
                 continue
             avoid.setdefault(net, set()).update(tiles)
+            if region_of is not None:
+                avoid[net] |= region_of(net)
             got, why = _route_one(cat, js[net], list(new.entities.values()), frames, js, box,
                                   limit, terrain, avoid[net], allow=_crossings(flat))
             if got is None and swaps is not None:

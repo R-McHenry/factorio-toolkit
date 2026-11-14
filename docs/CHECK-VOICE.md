@@ -77,7 +77,7 @@ Two labels per line below: what it means today, and the word I propose.
 | `LOW_STOCK` | the network holds fewer of an item than the build still needs | `short-stock` |
 | `LOCKED` | an item or recipe is not researched | `needs-research` |
 | `SELECT` | a `set` matches nothing, or names an unknown property | `no-match` |
-| `GUARD` | a `guard`'s inserters cannot filter | `cannot-filter` |
+| `GUARD` | a `guard`'s inserter has no filter slots in the catalog (every vanilla inserter has 5) | `cannot-filter` |
 | `SIGNAL` | a condition reads a signal nothing makes | `no-signal` |
 | `WIRE` | a wire nothing drives or reads | `no-wire` |
 | `WIRE_REACH` | two ends of a wire are further apart than a wire reaches | `wire-too-far` |

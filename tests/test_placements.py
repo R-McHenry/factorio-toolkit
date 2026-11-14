@@ -214,33 +214,49 @@ class PasteTest(unittest.TestCase):
         # (11.5, 11.5) a quarter turn clockwise about the origin is (-11.5, 11.5)
         self.assertEqual([(r["x"], r["y"]) for r in turned], [(-11.5, 11.5), (-10.5, 13.5)])
 
+    def cli(self, argv, world, lk=None):
+        from tests.test_paste import PasteWorld  # noqa: F401  (the world's fake)
+        stack = world.patches()
+        for p in stack:
+            p.start()
+        try:
+            return run_cli(argv, lk)
+        finally:
+            for p in stack:
+                p.stop()
+
     def test_the_command_pastes_and_records_and_a_rebuild_replaces(self):
-        lk = LinkCM()
-        code, out = run_cli(["paste", self.game, "captured/std.json", "--at", "100,50"], lk)
+        from tests.test_paste import PasteWorld
+        world = PasteWorld()
+        code, out = self.cli(["paste", self.game, "captured/std.json", "--at", "100,50"], world)
         self.assertEqual(code, 0, out)
-        self.assertIn("paste captured/std.json: 2 entities as ghosts on nauvis (force player), "
+        self.assertIn("paste captured/std.json: 2 entities on nauvis (force player), "
                       "origin 100,50, 2 placed by the game; robots build them", out)
         self.assertIn("placement std: std at 100,50, area 100,50,114,63, 2 entities, rows:", out)
-        paste = next(c for c in lk.calls if "build_blueprint" in c)
-        self.assertIn("superforced", paste)
-        self.assertFalse(any("register" in c or "on_event" in c for c in lk.calls))
         got = placements.load(self.game, "nauvis")["std"]
         self.assertEqual((got.source, got.file, got.tick, got.count, got.origin),
-                         ("paste", "captured/std.json", 777, 2, [100, 50]))
-        # pasted again at the same spot: the same record; elsewhere: another
-        run_cli(["paste", self.game, "captured/std.json", "--at", "100,50"])
+                         ("paste", "captured/std.json", 99, 2, [100, 50]))
+        self.assertEqual(sorted(r.key for r in own.load(self.game, "nauvis").values()),
+                         ["nauvis:paste/std/assembling-machine-10", "nauvis:paste/std/iron-chest0"])
+        # 68-paste P3: pasted again at the same spot: the same record, and nothing placed or
+        # written; elsewhere: another
+        code, out = self.cli(["paste", self.game, "captured/std.json", "--at", "100,50"], world)
+        self.assertIn("origin 100,50, 0 placed by the game\n", out)
+        self.assertIn("paste: 2 same", out)
+        self.assertNotIn("written", out)
         self.assertEqual(sorted(placements.load(self.game, "nauvis")), ["std"])
-        run_cli(["paste", self.game, "captured/std.json", "--at", "300,50", "--as", "far"])
+        self.cli(["paste", self.game, "captured/std.json", "--at", "300,50", "--as", "far"], world)
         self.assertEqual(sorted(placements.load(self.game, "nauvis")), ["far", "std"])
-        run_cli(["paste", self.game, "captured/std.json", "--at", "500,50"])
+        self.cli(["paste", self.game, "captured/std.json", "--at", "500,50"], world)
         self.assertEqual(sorted(placements.load(self.game, "nauvis")), ["far", "std", "std-2"])
         code, out = run_cli(["placements", self.game])
         self.assertIn("placements on nauvis: 3", out)
 
     def test_a_free_surface_revives(self):
+        from tests.test_paste import PasteWorld
         lk = LinkCM(lambda body: "2 0" if "revive" in body else None)
-        code, out = run_cli(["paste", self.game, "captured/std.json", "--at", "0,0",
-                             "--surface", "lab"], lk)
+        code, out = self.cli(["paste", self.game, "captured/std.json", "--at", "0,0",
+                              "--surface", "lab"], PasteWorld(), lk)
         self.assertEqual(code, 0, out)
         self.assertIn("(force lab)", out)
         self.assertIn("2 revived (free surface)", out)
@@ -312,8 +328,12 @@ class MismatchTest(unittest.TestCase):
         self.assertEqual(rep.design, 18)
         self.assertNotIn("nauvis:mini/~iron/b0", [row["src"] for row in rep.rows])
         text = "\n".join(rep.lines())
-        self.assertIn("mismatch: 1 design tiles", text)
-        self.assertIn("placement std; refused, not pasted. fk capture --from std", text)
+        # 68-paste P4: the MISMATCH line is a foreign line with the two area commands
+        self.assertIn("foreign: 1 design rows have something standing on them", text)
+        self.assertIn("iron-chest stands there, placement std; held, not pasted. fk adopt "
+                      "10,0,11,1 --write", text)
+        self.assertIn("fk own 10,0,11,1 makes it the toolkit's", text)
+        self.assertIn("the whole placement: fk capture --from std", text)
         bp = next(c for c in r.calls if "build_blueprint" in c)
         self.assertNotIn("~iron/b0", bp)          # tags.src of the refused row is not in the paste
 

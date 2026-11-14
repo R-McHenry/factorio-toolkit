@@ -1,6 +1,6 @@
 # Examples: the toolkit, one idea at a time
 
-Fourteen chapters, each a file in `docs\examples\` that builds, the command, the lines it prints,
+Fifteen chapters, each a file in `docs\examples\` that builds, the command, the lines it prints,
 and the one new thing. The files are the truth; this page quotes them. `START.md` walks the first
 one from copy to look. `LANGUAGE.md` and `TOOLKIT.md` are the reference: each row there names the
 chapter that uses it.
@@ -301,12 +301,12 @@ check shared-belt: 15 machines, 3 nets, 0 check lines
 
 ```
 shared-belt: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
-  routed    ore_|fuel: 2 -> 1, trunk 8,8 E (ore_ on the left lane, fuel on the right), ore_ side-loads stem belt 0 at 8,7; fuel side-loads stem belt 0 at 8,9; ore_: 4 belts, 0 underground ends, 0 splitters; fuel: 12 belts, 2 underground ends, 0 splitters; both: 6 belts, 0 underground ends, 0 splitters
+  routed    ore_|fuel: 2 -> 1, trunk 12 belts, 2 underground ends, 0 splitters (ore_ on the left lane, fuel on the right), ore_ first, meeting at 8,8 E; ore_: 4 belts, 0 underground ends, 0 splitters; fuel: 5 belts, 0 underground ends, 0 splitters; 7 belt tiles shared
   routed    plates: 1 -> 1, 9 belts, 0 underground ends, 0 splitters, 1 inserters
 ```
 
 ```
-shared-belt: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 110 entities, 110 edges, 1 underground pairs
+shared-belt: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 109 entities, 109 edges, 1 underground pairs
 ```
 
 After the build, `fk rates shared-belt.fk` adds the routed section, the belts and inserters as
@@ -484,7 +484,7 @@ plastic-cell: 24 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 
 ```
 
 ```
-plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 164 entities, 93 edges, 0 underground pairs; 76 fluid boxes, 71 fluid joins, 3 pipe-to-ground pairs
+plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 180 entities, 111 edges, 0 underground pairs; 76 fluid boxes, 71 fluid joins, 3 pipe-to-ground pairs
 ```
 
 **The idea.** When the library has no cell for a machine, write one. `Machine<entity, recipe>` is
@@ -521,8 +521,7 @@ lubricant).
 furnaces: a 7x3 `FurnaceCell` with `modules=productivity-module`, `Stack<cell=FurnaceCell, n=8>`,
 six drills. `fk rates furnace-column.fk`: the first five furnaces full (`iron-plate 36.45`), the
 sixth at a third, the last two `iron-ore short on col/0/o`: 3 ore/s is ore for 5.3 furnaces, and
-the belt serves them in order; `furnace-column: 32 nets: 32 connected, 0 open, 0 unrouted; 0
-SPILL; 189 entities, 178 edges, 0 underground pairs`. `no-limit furnace-column box: no limit=:
+the belt serves them in order; `furnace-column: 32 nets: 32 connected, 0 open, 0 unrouted; 0 SPILL; 194 entities, 184 edges, 0 underground pairs`. `no-limit furnace-column box: no limit=:
 what reaches it goes into the logistic network without end`: the provider has no `limit=`.
 
 **Aside: beacon-cells.fk.** `docs\examples\beacon-cells.fk` (plot 44x40) is the lab's beaconed
@@ -539,8 +538,7 @@ middle furnace of three has two and the end ones one:
   fe/2/f             EFurn          1  1.000  iron-plate 87.06                       full speed
 ```
 
-A plain electric furnace makes 37.5 plates/min. Summary: `beacon-cells: 39 nets: 39 connected, 0
-open, 0 unrouted; 0 SPILL; 234 entities, 210 edges, 2 underground pairs`. Where the layout can't
+A plain electric furnace makes 37.5 plates/min. Summary: `beacon-cells: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 266 entities, 255 edges, 2 underground pairs`. Where the layout can't
 place the beacons (a row), `beacons=8` on the instance counts them anyway (LANGUAGE.md, "Other
 kinds").
 
@@ -624,9 +622,13 @@ s = Side @(10, 16)
 net gears: m.g_out -> s.i
 ```
 
-and `fk build --to report_checks` again. `s` stands inside `m`'s polygon, and `gears` runs from
-`m`'s east port down and across the polygon's free rows to `s`'s north port; there is no `overlap`
-line and no `crosses-frame`, because the frame the build reads for `m` is now its hull:
+and `--overlap m+s` to the build script's `place` line, and `fk build --to report_checks` again.
+`s` stands inside `m`'s polygon, and `gears` runs from `m`'s east port down and across the
+polygon's free rows to `s`'s north port; there is no `crosses-frame`, because the frame the build
+reads for `m` is now its hull. Two declared frames that share tiles are an `overlap` warning
+even when the hulls don't meet (a module placed by mistake on another's ground warns too);
+`place --overlap m+s` says this one is meant, and place reports it as a line, with an
+`overlap-clash` for any tile both modules lay an entity on:
 
 ```
   routed    gears: 1 -> 1, 24 belts, 0 underground ends, 0 splitters
@@ -696,7 +698,7 @@ check library-lines: 58 machines, 46 nets, 0 check lines
 ```
 
 ```
-library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 203 entities, 200 edges, 2 underground pairs
+library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 220 entities, 220 edges, 2 underground pairs
 ```
 
 **The idea.** The library's cells make iron unless you say. A Stack passes every parameter but
@@ -779,7 +781,7 @@ fk look --design --zoom 4
 ```
 
 ```
-ribbon-bus: 60 nets: 60 connected, 0 open, 0 unrouted; 0 SPILL; 499 entities, 479 edges, 4 underground pairs
+ribbon-bus: 60 nets: 60 connected, 0 open, 0 unrouted; 0 SPILL; 509 entities, 491 edges, 4 underground pairs
 ```
 
 ```
@@ -852,8 +854,7 @@ contract bus4ribs: 4 sealed instances
   rib3: out iron-gear-wheel 1.0/s via box3/c0 (got 1.0) | in iron-plate 2.0/s via bus tap n52 (got 2.0)
 ```
 
-`bus4ribs: 18 nets: 18 connected, 0 open, 0 unrouted; 0 SPILL; 460 entities, 451 edges, 0
-underground pairs`.
+`bus4ribs: 18 nets: 18 connected, 0 open, 0 unrouted; 0 SPILL; 469 entities, 462 edges, 1 underground pairs`.
 
 ## 9. mall-loop.fk, mall.fk, belt-switch.fk: malls and circuits
 
@@ -912,8 +913,7 @@ says your design limits what goes on it, and quiets `CLOG` for that net. In the 
 
 **mall.fk** (plot 34x44) is a mall of single assemblers with no loop: `Assembler<recipe>` stands
 anywhere, rows and single machines mix, and the router lays the belts between them. `fk check
-mall.fk`: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open,
-0 unrouted; 0 SPILL; 178 entities, 168 edges, 3 underground pairs`. A chest one tile from its
+mall.fk`: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 180 entities, 171 edges, 3 underground pairs`. A chest one tile from its
 machine (`bbox`, `ibox`) gets a single inserter and no belt. The limit on a maker is a `set` line
 on the hand that has the job (`set ins.out -> ibox: logistic=inserter<50`: wait while the network
 holds 50), LANGUAGE.md "Properties on objects".
@@ -954,13 +954,13 @@ circuits belt-switch: gated net bay/tap_: 1 carrier if=iron-plate>0 on bay/sw
 ```
 
 ```
-belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 672 entities, 618 edges, 0 underground pairs
+belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 682 entities, 629 edges, 0 underground pairs
 ```
 
 A gated net whose route has no inserter or pump is switched at its trunk belt, the first belt
 every driver's items pass (`1 carrier`): a wire to a belt, enable or disable. The two output nets
-stop in the bay when the hub has enough, which is Rory's rule: stop a bay's output in the bay,
-never by the hub's filters. `cb.FIELD=` writes any setting of any building as the game's blueprint
+stop in the bay when the hub has enough: a bay's output stops in the bay, not at the hub's
+filters. `cb.FIELD=` writes any setting of any building as the game's blueprint
 names it (the radar's channel here); `Decider<if, out>` is a decider combinator, `x.in` and
 `x.out` its two sides.
 
@@ -978,11 +978,10 @@ mall's own route needs items only the mall makes; stock them first, or build tho
 
 **Aside: early-mall.fk and compact-mall.fk.** Two malls laid for few belts. `early-mall.fk`
 (plot 49x24): every machine within 3 tiles of what it feeds, so 24 of its 30 nets are inserters
-only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 234 entities, 234 edges, 9
-underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
+only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 258 entities, 263 edges, 10 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
 chains and a 1-tile gap inside a chain, two rows facing one corridor, one products net into one
 unlimited chest with the limit at each maker (`set yu.out: logistic=underground-belt<50`);
-`compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 271 entities, 275 edges, 9
+`compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 247 entities, 254 edges, 8
 underground pairs`. Its `fk check` asks `advice limited-why net products: limited says something
 limits what goes on it: say what, so a reader sees it where CLOG would be`.
 
@@ -1112,11 +1111,13 @@ underground pairs` (30 entities and 25 edges in wave 1, when the two frames stoo
 
 **On a surface.** The same command on the top level of a surface's design, `fk layout
 nauvis.fk`, takes the surface file's plot as the box and its terrain (`terrain map`:
-`map.terrain.json` beside the design, what `read_terrain` reads) as the ground: water and
-cliffs are obstacles no cell crosses, and **ore is ground no module takes but one pinned on
-it**. A module instance with `@patch(iron-ore)` is pinned: its seed is the centroid of the
-nearest iron patch (`@patch("iron-ore#2")` names the second largest), its cell the patch's
-tiles grown to its need, and it does not move; the other modules' cells and frames stay off
+`map.terrain.json` beside the design, what `read_terrain` reads) as the ground: water is an
+obstacle no cell crosses, and **ore is ground no module takes but one pinned on it**. A cliff
+is not an obstacle here: Nauvis cliff lines cross everything, so a frame may stand over one
+(the module's line says `(37 cliff tiles in its frame)`), and `fk layout nauvis.fk MODULE
+--all` then lays the module's inside round the cliffs under it. A module instance with
+`@patch(iron-ore)` is pinned: its seed is the centroid of the nearest iron patch
+(`@patch("iron-ore#2")` names the second largest), its cell the patch's tiles grown to its need, and it does not move; the other modules' cells and frames stay off
 every patch. Two mines and a smelter on a 120x120 plot with two iron patches, a copper patch
 and a lake across the middle (`tests/test_territory.py`, `PINS`):
 
@@ -1369,7 +1370,7 @@ net is connected and lays nothing, and a build that says `0 routed, 85 kept, 33 
 searched nothing.
 
 ```
-red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1003 entities, 904 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
+red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1033 entities, 943 edges, 10 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
 ```
 
 `fk rates red-chain.fk`: the two output nets carry `red_a ... 2.832` and `red_b ... 1.844` red
@@ -1401,8 +1402,8 @@ inside that routed whole.
 tile, `p1 = Plas2 @(0, 1)` in `PlasPair`, and build again:
 
 ```
-red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (faca6bf7) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
-red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 2e368b5a3e23fea7f27b)
+red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (e13489bc) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
+red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 ac4270c503dffdcb3110)
 red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there wherever each stands next
 red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, 3 laid from the compiled store), 0 failed, 1 pass
 ```
@@ -1412,8 +1413,7 @@ three of its nets with them. It routes those three (`gas`, `coal_`, `plastic_a_`
 frame; `p1` did not change inside, so its three nets are laid from the store where it stands now;
 `PlasPair`'s fourth net and every other route stand (`79 kept`). `RedMod` and `PlasPair` get new
 store entries (a key holds its children's keys), and none of `RedMod`'s own eleven nets is
-touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1004
-entities, 905 edges, 9 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
+touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1033 entities, 944 edges, 10 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
 That is the warning's claim, measured: the change reached exactly the module it was made in. Had
 the cell moved to where its plastic belt has no column left (`p2 = Plas2 @(13, 0)` does it), the
 failure would have been `PlasPair`'s too, a `no-route` line naming its net, and the fix inside
@@ -1453,7 +1453,7 @@ join, so leave a tile between them (two ports of one fluid may touch).
 cells had parameters: `BlueCell6`, 18x6, two units of an engine assembler and an advanced circuit
 assembler handing into a blue science assembler, with a pinned `Pole` where no other tile reaches
 the inserters, and `Stack<cell=BlueCell6, n=2>`. It still builds (`blue6: 33 nets: 33 connected,
-0 open, 0 unrouted; 0 SPILL; 235 entities, 231 edges, 4 underground pairs`; the route lays
+0 open, 0 unrouted; 0 SPILL; 228 entities, 224 edges, 3 underground pairs`; the route lays
 `blue/1` as `blue/0` laid it), and its `fk check` prints 30 lines, which is why new cells are
 written as the library's are: `port-not-in-line` on each cell's `t_in` and `t_out` (the pinned
 pole at 11,2 stands in the line of the paired belt), `two-nets blue6 blue/0/t_in: sulfur (out) is on 2 nets: blue/0/ts,
@@ -1499,7 +1499,7 @@ busbase: 34 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
 ```
 
 ```
-busbase: 38 nets: 38 connected, 0 open, 0 unrouted; 0 SPILL; 1743 entities, 1746 edges, 22 underground pairs
+busbase: 38 nets: 38 connected, 0 open, 0 unrouted; 0 SPILL; 1737 entities, 1741 edges, 21 underground pairs
 ```
 
 ```
@@ -1649,12 +1649,11 @@ mate: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 17 entities, 12 edges, 0
 `out\placements\<surface>.json`, one record per paste (id, module, artifact, origin, rotation,
 area, tick, source), written by every `fk build` apply, every build alone and every `fk paste`; a
 rebuild of the same id replaces its record. `fk placements` lists it (`placement ID: MODULE at
-X,Y, area X0,Y0,X1,Y1, N entities, store:KEY (build, tick T)`). The **mismatch rule**: a build
-pastes only onto tiles it can explain. A world entity on a design entity's tiles that the toolkit
-did not paste there is a conflict, named with its owner, and the apply refuses those tiles and
-pastes the rest; there is no `--yes` for it. Mating is no mismatch: an entity standing with the
-same name, position and direction as the design's is `ok`. So new source over standing objects is
-this workflow:
+X,Y, area X0,Y0,X1,Y1, N entities, store:KEY (build, tick T)`). A build pastes only onto tiles
+it can explain. A world entity on a design entity's tiles that the toolkit did not paste there is
+**foreign**: named with its owner, it holds that row, and the apply pastes the rest. Mating is not
+foreign: an entity standing with the same name, position and direction as the design's is `ok`.
+So new source over standing objects is this workflow:
 
 1. Something stands in the world: a hand build, a `fk paste FILE --at X,Y`, a block registered
    with `fk register X0,Y0,X1,Y1 --as NAME`.
@@ -1664,9 +1663,38 @@ this workflow:
 4. Place it where its frame is the world's: in the world design, or a plot at 0,0; on a plot at
    X,Y write `@(10 - X, 10 - Y)`.
 5. `fk build`. In the game the diff says `ok` for every standing entity of the block and `ghost`
-   for the new chest and its carriers, and no `mismatch` line; the build's placement covers the
+   for the new chest and its carriers, and no `foreign` line; the build's placement covers the
    block. `fk diff mate` afterwards is headed `placement mate: mate at 0,0, area ..., N entities
    (build, tick T)`.
+
+**Foreign things: adopt or own.** Say the design has `gears = Assembler<recipe=iron-gear-wheel,
+machine=assembling-machine-2> @(1, 1)` and an assembling-machine-1 stands there, built by hand.
+The build holds that row and says, in its diff and its apply:
+
+```
+  paste: 39 same, 1 held (foreign)
+  foreign: 1 design rows have something standing on them the toolkit did not paste; held (not pasted), the rest went. All at once: fk adopt 1,1,4,4 | fk own 1,1,4,4, or fk build --over-foreign
+    foreign g/gears/m0 (assembling-machine-2 at 2.5,2.5): assembling-machine-1 stands there, hand edit by Rory_618; held, not pasted. fk adopt 1,1,4,4 --write writes it into the source as it stands; fk own 1,1,4,4 makes it the toolkit's, so the next build pastes over it (upgrade, replace or take up)
+```
+
+Two ways out, each for the whole area at once:
+
+- `fk adopt 1,1,4,4 --write`: what stands becomes source. The instance's line gets the building
+  that stands (`wrote g.fk: gears = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-1>
+  @(1, 1) (was: ...); the next build mates what stands`), the next build mates it (`paste: 40 same`) and lays nothing there. Without `--write`
+  it prints the change as a diff. An instance with more than one machine is not rewritten (the
+  change would reach copies that don't stand there): its line says to use `fk own`.
+- `fk own 1,1,4,4`: what stands becomes the toolkit's (`own 1,1,4,4 on nauvis: 1 standing entities
+  are the toolkit's now (1 assembling-machine-1)`), nothing is written into the source, and the
+  next build decides it as it does its own: here an upgrade order (`paste: 39 same, 1 upgrade`),
+  robots swap it with its contents and recipe kept. Something the design doesn't have at all is
+  taken up.
+
+`fk build --over-foreign` does the `fk own` for that build alone; `stop_on foreign` in the build
+script holds the whole paste instead of just those rows (`stop_on mismatch` in an older script
+means the same). The same holds for `fk paste FILE --at X,Y`: it runs on the build's engine, its
+rows are the toolkit's under `paste/<id>`, and pasting again at the same origin places nothing
+and writes nothing when nothing changed.
 
 The other 3.1 reads: `fk adopt ID|AREA` proposes `set` lines for settings changed in the world (a
 limit, a request, a filter, a circuit condition) as a diff of the module source, and `--write`
@@ -1677,14 +1705,103 @@ puts every built entity there that the design does not own into the terrain file
 tiles, so the next build routes round them. A value that starts with a minus sign goes with `=`:
 `--from=-300,-300,-100,-100`.
 
-**What goes wrong here.** `MISMATCH mate/box/c0 (logistic-chest-passive-provider at 22.5,11.5):
-wooden-chest stands there, hand edit by rory_618; refused, not pasted. fk adopt 22.5,11.5 --into
-FACTORY/NET takes a carrier into its net; fk register 22,11,23,12 MODULE says what stands is that
-artifact; or take it out by hand` is the shape of a conflict line in `out\diff.txt` and `fk
-diff`, headed by `mismatch: N design tiles have something standing on them the toolkit did not
-paste; the apply refuses them and pastes the rest:`. The owner is `placement ID`, `hand edit by
-PLAYER` or `unknown`, and each names the commands that resolve it (`fk capture --from`, `fk
-register`, `fk adopt`, `fk decon`). `short-feed mate net fe: iron-plate:
+**What goes wrong here.** `foreign mate/box/c0 (logistic-chest-passive-provider at 22.5,11.5):
+wooden-chest stands there, hand edit by rory_618; held, not pasted. fk adopt 22,11,23,12 --write
+writes it into the source as it stands; fk own 22,11,23,12 makes it the toolkit's, so the next
+build pastes over it (upgrade, replace or take up)` is the shape of a foreign line in
+`out\diff.txt` and `fk diff`. The owner is `placement ID`, `hand edit by PLAYER` or `unknown`.
+A wooden chest under a provider chest is another group, so `fk adopt` has no building to write:
+`fk own` and the next build orders the wooden chest out under the new ghost. `short-feed mate net fe: iron-plate:
 its drivers make 60.0/min at most, its consumers would take 120.0/min`: the requester brings half
 of what the gear assembler eats. `no placement 'nope' (placements: std)`: the id is not in the
 registry; `fk placements` lists them.
+
+## 15. red.fk again: footprints, seen and kept to
+
+`docs\examples\red.fk` (chapter 5), plot 30x30, after its first build. A **footprint** is a set
+of map tiles (TOOLKIT.md, Footprints). `fk fp` names one with an expression and draws it:
+
+```
+fk fp net:gear
+```
+
+```
+fp net:gear: 20 tiles, box 7,7,16,15 (9x8), 4 piece(s)
+zoom 1: # full cell, + part, . none
+   5         15
+ 7 ....#........
+ 8 ..####.......
+ 9 ..#..........
+10 ..#..........
+11 ..#..........
+12 ..#########..
+14 ....#..#..#..
+```
+
+The gear belt runs down x 7 from the gear row to the red row (the empty rows are left out
+here). Say that strip is wanted for something else. One line at the top of
+`red.fk` keeps the build off it:
+
+```
+keep-out "box:5,8,10,12"
+```
+
+```
+fk build --to report_checks
+```
+
+```
+red: keep-out box:5,8,10,12 (red.fk:20): 20 tiles, 20 in red's frame
+red: keep-out: instances you placed stand on it (gears); they stay (fk layout --avoid moves them), the routes, poles and roboports keep off
+red: 1 routed, 3 kept (3 pinned from the committed .fkp), 0 failed, 1 pass
+  stale     gear: routed again: its route stands on 3 kept-out tiles (keep-out, claim)
+  routed    gear: 1 -> 1, 7 belts, 4 underground ends, 0 splitters
+```
+
+```
+red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 98 entities, 94 edges, 2 underground pairs
+```
+
+`fk look --fp` shows it over the design (`~` the footprint on free ground, `@` over something):
+
+```
+fk look 0,0,18,16 --design --fp box:5,8,10,12
+```
+
+```
+fp box:5,8,10,12: design, x 0..17, y 0..15
+    7 RRRR.....i........
+    8 v<U..~~@@@<.......
+    9 v....~~~~~........
+   10 v....~~~~~........
+   11 v....~~~~~........
+   12 >uCiv.U>>>>>>>>>..
+```
+
+The gear belt now leaves the row's end at 7,8 by an underground, goes round by x 0 and back in
+at 6,12. The `@` tiles are the gear row's own output belt (the row is yours, so it stays) and
+the net's first tile (a net's own ends are never kept off). The next build keeps the new route:
+`0 routed, 4 kept`.
+
+**The idea.** A footprint written in the source is part of the plan, so every build keeps to it.
+A route already laid across one is routed again; it is never patched by hand on the map. The
+same expression works everywhere a footprint is taken:
+
+- `net gear: gears -> red within "lane"` (or `avoid "box:5,8,10,12"`): that net only;
+- `keep-out "FP"` at a factory file's top: nothing the build lays stands there in that factory;
+- `keep-out FP` in the surface file: every factory, and a surface `claim` box is kept clear too;
+- `route --avoid FP` / `--within FP` on the build script's route line, or `fk route gear
+  --avoid lane` for one build: belts, pipes and the nets inside sealed modules;
+- `fk layout red.fk --avoid FP` / `--within FP`: where instances and frames may go.
+
+`fk fp box:5,8,10,12 --save lane` writes `footprints\lane.fp.json` (its `runs`, `art` and the
+expression it was `made` from); from then on `lane` names it. `fk look AREA --layers terrain` and
+`--layers frames` draw water, cliffs, ore and every module's frame and hull the same way.
+
+**What goes wrong here.** `keep-out live: a keep-out reads no live atom (the build reads no
+world); fk fp ... --save NAME, then keep-out NAME`: a design never reads the game; save what
+stands as a file on the host first. `keep-out in module Cell: a footprint is in surface tiles`:
+a module is placed in many places, so its inside keeps to its `shape` instead. `FAILED cable:
+UNREACHED consumer0`: the footprint leaves the net no way round; its old route stands (`route
+--failed keep`) and the line names it until the footprint or the machines move. `--within at the
+top level needs the plot`: `fk layout` without the surface file's plot line takes `--plot WxH`.

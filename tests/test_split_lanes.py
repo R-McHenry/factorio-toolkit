@@ -72,6 +72,18 @@ net fe: fe -> gear
         self.assertTrue(fields["use_filters"])
         self.assertEqual([f["name"] for f in fields["filters"]], ["sulfur"])
 
+    def test_hands_minimize_lowers_a_filtered_hand_and_keeps_its_filter(self):
+        # every inserter filters (2.x, Rory 11-14): `hands minimize --allow inserter` may lower a
+        # filtered loader to a plain inserter, and the filter goes with it
+        from fkcore import hands
+        flat, r = routed(PAIR)
+        new, lines, _changed = hands.assign(r.layout, flat, CAT, allow=("inserter",))
+        got = {e.attrs["net"]: (e.name, e.attrs.get("filter")) for e in new.entities.values()
+               if "inserter" in e.name and e.attrs.get("filter")}
+        self.assertEqual(got, {"eng": ("inserter", "engine-unit"),
+                               "sul": ("inserter", "sulfur")})
+        self.assertNotIn("raised for their filter", lines[0])
+
 
 class SplitTest(unittest.TestCase):
     def test_parses(self):
@@ -127,15 +139,34 @@ class LongHandTest(unittest.TestCase):
                  and "inserter" in e.name and abs(e.x - 3.5) + abs(e.y - 3.5) <= 2}
         self.assertEqual(names, {"fast-inserter"})
 
-    def test_a_long_handed_loader_says_it_is_unfiltered(self):
+    def test_a_plain_or_long_handed_loader_is_filtered(self):
+        # every inserter filters (2.x, Rory 11-14), long-handed and plain ones too
         flat = flat_of(BLUE.format(split=""))
         lay, _notes = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT)
         ins = next(e for e in r.layout.entities.values() if e.attrs.get("filter"))
-        ins.name = "inserter"             # a plain inserter, like a long-handed one, takes none
+        want = ins.attrs["filter"]
+        for name in ("inserter", "burner-inserter"):     # reach 1: same tile, same chest
+            ins.name = name
+            del ins.attrs["filter"]
+            lines = route._filter_loads(flat, r.layout, CAT)
+            self.assertEqual(ins.attrs.get("filter"), want, name)
+            self.assertFalse(any(ln.startswith("  unfiltered") for ln in lines), lines)
+        # the catalog (read from the game) gives every inserter 5 slots
+        for name in ("burner-inserter", "inserter", "long-handed-inserter", "fast-inserter",
+                     "bulk-inserter", "stack-inserter"):
+            self.assertEqual(route._filter_slots(CAT, name), 5, name)
+
+    def test_more_items_than_filter_slots_says_so(self):
+        from unittest import mock
+        flat = flat_of(BLUE.format(split=""))
+        lay, _notes = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT)
+        ins = next(e for e in r.layout.entities.values() if e.attrs.get("filter"))
         del ins.attrs["filter"]
-        lines = route._filter_loads(flat, r.layout, CAT)
-        self.assertTrue(any(ln.startswith("  unfiltered blue:") and "can't filter" in ln
+        with mock.patch.object(type(CAT), "filter_slots", lambda self, name: 1):
+            lines = route._filter_loads(flat, r.layout, CAT)
+        self.assertTrue(any(ln.startswith("  unfiltered blue:") and "takes 1 filters" in ln
                             for ln in lines), lines)
 
 

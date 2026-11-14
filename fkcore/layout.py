@@ -747,6 +747,174 @@ def _weights(flat, cat):
     return {n: max(1, int(math.ceil(r / per - 1e-9))) for n, r in out.items()}
 
 
+def _placed_map(flat, cat, path, frames):
+    """The affine map of module instance ``path``'s own (unturned) frame into the factory frame,
+    as the build places it (``expand._origin``: each module's turn about its frame, then its
+    hint, innermost first): -> ((ox, oy), (ex, ey), (fx, fy)) with a local tile (x, y) landing on
+    origin + x * e + y * f; None when the instance or a module round it has no ``@`` hint."""
+    from .expand import _module_frame, _turn_box
+    parts = path.split("/")
+    for i in range(len(parts), 0, -1):
+        if flat.insts["/".join(parts[:i])].hints.get("at") is None:
+            return None
+
+    def land(tx, ty):
+        box = (tx, ty, tx + 1, ty + 1)
+        for i in range(len(parts), 0, -1):
+            mod = "/".join(parts[:i])
+            mx, my, mr = flat.insts[mod].hints["at"]
+            mr = int(mr) % 4
+            if mr:
+                box = _turn_box(box, mr, _module_frame(flat, mod, cat, frames))
+            box = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
+        return int(round(box[0])), int(round(box[1]))
+
+    o, a, b = land(0, 0), land(1, 0), land(0, 1)
+    return o, (a[0] - o[0], a[1] - o[1]), (b[0] - o[0], b[1] - o[1])
+
+
+@dataclass
+class InstanceGround:
+    """65-cliff: the world ground under a module's placed instances, in its own frame.
+    ``blocked`` the union of every placed instance's blocked tiles; ``kinds`` {kind: tiles} of
+    them (cliff, water, other, entities); ``placed`` the instance paths read, ``unplaced`` those
+    with no ``@`` (the ground under them unknown), ``unknown`` tiles of the frame outside the
+    terrain's area, ``terrain`` its name."""
+    blocked: frozenset
+    kinds: dict
+    placed: list
+    unplaced: list
+    unknown: int
+    terrain: str
+
+    def line(self, module, size):
+        """The report line: where the ground was read and what it blocks."""
+        w, h = size
+        if not self.placed:
+            return (f"ground {self.terrain}: no instance of {module} is placed (no @ hint on it or "
+                    f"a module round it): the layout does not see the ground")
+        kinds = ", ".join(f"{k} {n}" for k, n in sorted(self.kinds.items()) if n)
+        who = ", ".join(self.placed[:4]) + (" ..." if len(self.placed) > 4 else "")
+        s = "" if len(self.placed) == 1 else "s"
+        out = (f"ground {self.terrain} under {len(self.placed)} instance{s} of {module} ({who}): "
+               f"{len(self.blocked)} of the frame's {w * h} tiles blocked"
+               + (f" ({kinds})" if kinds else ""))
+        if len(self.placed) > 1:
+            out += ", the union of the instances' ground"
+        if self.unplaced:
+            out += f"; {len(self.unplaced)} unplaced instance{'s' if len(self.unplaced) != 1 else ''} not read"
+        if self.unknown:
+            out += f"; {self.unknown} tiles outside the terrain's area: unknown ground"
+        return out
+
+
+def instance_ground(flat, cat, module, terrain, place, name):
+    """The ground under every placed instance of module type ``module`` (``terrain`` a
+    ``terrain.Terrain``, ``place`` the surface plot the design ``flat`` stands on, ``name`` the
+    terrain's name), mapped into the module's own frame (its declared size): -> InstanceGround.
+    Several instances share one source, so the layout keeps off the union of their ground."""
+    from . import terrain as terrainmod
+    paths = sorted(p for p, i in flat.insts.items() if i.module == module)
+    if not paths or flat.insts[paths[0]].size is None:
+        return None
+    w, h = (int(v) for v in flat.insts[paths[0]].size)
+    fsize = terrainmod.frame_size(place)
+    landfill = terrainmod._pack.landfill()
+    kinds_of = (("cliff", terrain.cliff_tiles), ("water", frozenset() if landfill else terrain.water),
+                ("other", terrain.other), ("entities", terrain.entities))
+    ax0, ay0, ax1, ay1 = terrain.area
+    blocked, kinds, placed, unplaced, unknown = set(), {}, [], [], set()
+    frames = {}
+    for path in paths:
+        m = _placed_map(flat, cat, path, frames)
+        if m is None:
+            unplaced.append(path)
+            continue
+        placed.append(path)
+        (ox, oy), (ex, ey), (fx, fy) = m
+        for ly in range(h):
+            for lx in range(w):
+                tile = (ox + lx * ex + ly * fx, oy + lx * ey + ly * fy)
+                wx, wy = terrainmod.from_frame(tile, place, fsize)
+                if not (ax0 <= wx < ax1 and ay0 <= wy < ay1):
+                    unknown.add((lx, ly))
+                    continue
+                if (wx, wy) not in terrain.blocked:
+                    continue
+                blocked.add((lx, ly))
+                for kind, tiles in kinds_of:
+                    if (wx, wy) in tiles:
+                        kinds.setdefault(kind, set()).add((lx, ly))
+                        break
+    return InstanceGround(frozenset(blocked), {k: len(v) for k, v in kinds.items()}, placed,
+                          unplaced, len(unknown), name)
+
+
+def footprint_ground(path, flat, cat, module=None, plot=None, avoid="", within=""):
+    """PLAN-FOOTPRINT wave 2: ``fk layout --avoid EXPR`` / ``--within EXPR`` as tiles of the
+    layout's frame (the top level's plot frame, or module mode's own frame under every placed
+    instance of ``module``, as ``instance_ground`` maps it). ``avoid``: the tiles over the
+    footprint; ``within``: the frame's tiles off it (the top level needs its plot). -> (frozenset
+    of tiles nothing may cover, lines). The footprint is in surface tiles (``fk fp``); a design
+    with no plot reads them as its own frame's."""
+    from . import footprint as fpmod, terrain as terrainmod, territory
+    if not (avoid or within):
+        return frozenset(), []
+    src = fpmod.Sources(os.path.dirname(os.path.abspath(path)), cat)
+    place = territory.surface_terrain(path)[0]
+    fsize = terrainmod.frame_size(place) if place is not None else None
+
+    def world(t):
+        return terrainmod.from_frame(t, place, fsize) if place is not None else t
+
+    out, lines = set(), []
+    for mode, expr in (("avoid", avoid), ("within", within)):
+        if not expr:
+            continue
+        try:
+            f = fpmod.evaluate(str(expr), src)
+        except fpmod.FootprintError as exc:
+            raise ValueError(f"--{mode} {expr}: {exc}") from None
+        if not f and mode == "within":
+            raise ValueError(f"--within {expr}: the footprint is empty")
+        lines += [f"--{mode}: note: {n}" for n in dict.fromkeys(src.notes)]
+        got = set()
+        if module:
+            paths = sorted(p for p, i in flat.insts.items() if i.module == module)
+            if not paths or flat.insts[paths[0]].size is None:
+                raise ValueError(f"--{mode}: {module} declares no size")
+            w, h = (int(v) for v in flat.insts[paths[0]].size)
+            frames, n = {}, 0
+            for p in paths:
+                m = _placed_map(flat, cat, p, frames)
+                if m is None:
+                    continue
+                n += 1
+                (ox, oy), (ex, ey), (fx, fy) = m
+                for ly in range(h):
+                    for lx in range(w):
+                        wt = world((ox + lx * ex + ly * fx, oy + lx * ey + ly * fy))
+                        if (wt in f) == (mode == "avoid"):
+                            got.add((lx, ly))
+            if not n:
+                lines.append(f"--{mode} {expr}: no instance of {module} is placed: the "
+                             "footprint read as the module's own frame")
+                got = set(f) if mode == "avoid" else \
+                    {(x, y) for y in range(h) for x in range(w) if (x, y) not in f}
+        elif mode == "avoid":
+            got = {terrainmod.to_frame(t, place, fsize) for t in f} if place is not None \
+                else set(f)
+        else:
+            if plot is None:
+                raise ValueError("--within at the top level needs the plot (the surface file's "
+                                 "place line, or --plot WxH)")
+            got = {(x, y) for y in range(int(plot[1])) for x in range(int(plot[0]))
+                   if world((x, y)) not in f}
+        lines.append(f"--{mode} {expr}: {f.area} tiles; {len(got)} tiles of the frame kept clear")
+        out |= got
+    return frozenset(out), lines
+
+
 @dataclass
 class Built:
     """A spec with what the command needs to print it back: ``paths`` the instance path per spec
@@ -759,10 +927,27 @@ class Built:
     box_from: str
 
 
-def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Built:
+def _over(shapes, at, tiles):
+    """How many of ``tiles`` the footprint of ``shapes`` at ``at`` (x, y, rot) covers."""
+    if at is None or not tiles:
+        return 0
+    x, y, rot = at
+    return sum(1 for dx, dy in shapes[int(rot) % 4][0] if (x + dx, y + dy) in tiles)
+
+
+def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, ground=None,
+               keep_out=frozenset()) -> Built:
     """The spec of ``flat``'s top-level instances (or of the first instance of module type
     ``module``, inside its declared frame, its ports as fixed terminals). ``plot`` (w, h) is the
-    top level's box when given; else a square with room for three times the instances' area."""
+    top level's box when given; else a square with room for three times the instances' area.
+
+    65-cliff: ``ground`` (an :class:`InstanceGround`, module mode) is the world ground under the
+    module's placed instances in its own frame: its tiles are blocked like the ground outside a
+    polygon frame. A port on it, or a fixed child over it, is a note (a check line, the layout
+    still runs); a movable child whose hint stands on it starts afresh (``manhattan_start``).
+
+    PLAN-FOOTPRINT wave 2: ``keep_out`` (tiles of the frame, ``footprint_ground``) is blocked
+    as the ground is, but a port's own tile."""
     from .expand import fragment_of, _port_tile, _port_choice, ports_of, own_frame
     from .fragments import FragmentError
     notes, insts, paths = [], [], []
@@ -783,6 +968,14 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
             blocked = sorted(set(own.clip(box).tiles()) ^ {(x, y) for y in range(int(h))
                                                                  for x in range(int(w))})
             box_from = f"the shape of {module} ({own.area} tiles in its {int(w)}x{int(h)} box)"
+        if ground is not None:
+            notes.append(ground.line(module, (int(w), int(h))))
+            if ground.blocked:
+                blocked = sorted(set(blocked) | set(ground.blocked))
+    on_ground = frozenset(ground.blocked) if module and ground is not None else frozenset()
+    if keep_out:
+        on_ground |= frozenset(keep_out)
+    port_tiles = set()
     children = flat.scopes.get(scope, {})
     terms = {}                                   # net -> [(inst index, group, driver)]
     lane_of = getattr(flat, "lane_of", {}) or {}
@@ -799,7 +992,12 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
             size = tuple(inst.literal[1])
             shapes = [([(x, y) for y in range(size[1] if r % 2 == 0 else size[0])
                         for x in range(size[0] if r % 2 == 0 else size[1])], []) for r in range(4)]
-            insts.append(SpecInst(path, shapes, tuple(int(v) for v in inst.hints["at"]), False))
+            at = tuple(int(v) for v in inst.hints["at"])
+            over = _over(shapes, at, on_ground)
+            if over:
+                notes.append(f"on-ground {path}: a Literal stays where its file puts it, over "
+                             f"{over} blocked tiles of the ground")
+            insts.append(SpecInst(path, shapes, at, False))
             paths.append(path)
             continue
         if inst.module is not None and inst.size is None:
@@ -826,6 +1024,16 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
         movable = at is None or all_
         if not any(binding.get(role) for role, _ai, _side in meta) and at is not None:
             movable = False                      # nothing pulls it: it stays where it is
+        over = _over(shapes, at, on_ground)
+        if over and movable:
+            # 65-cliff: its hint stands on the ground under the instance (a cliff line the paper
+            # layout never saw): it starts afresh, nearest its partners on free ground
+            notes.append(f"on-ground {path}: its {hint_text(at)} covers {over} blocked tiles of the "
+                         f"ground; placed afresh")
+            at = None
+        elif over:
+            notes.append(f"on-ground {path}: its {hint_text(at)} covers {over} blocked tiles of the "
+                         f"ground; fixed by its hint (--all moves it)")
         idx = len(insts)
         insts.append(SpecInst(path, shapes, at, movable))
         paths.append(path)
@@ -850,6 +1058,12 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
             except FragmentError as exc:
                 notes.append(f"skip port {key}: {exc}")
                 continue
+            if (x, y) in on_ground:
+                # 65-cliff: the port's tile is on the ground's blocked tiles: no belt can meet it
+                # there; the net's end is unreached until the port moves (or the frame does)
+                notes.append(f"port-on-ground {key}: its tile {x},{y} in the frame is blocked "
+                             f"ground; move the port (@side[pos]) or the frame")
+            port_tiles.add((x, y))
             idx = len(insts)
             insts.append(SpecInst(key, [([], [[(x, y)]])] * 4, (0, 0, 0), False))
             paths.append(None)
@@ -881,6 +1095,8 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
     nets = [SpecNet(n, weights.get(n, 1), ts, lanephys.STEM if n in pairs else 0)
             for n, ts in sorted(terms.items())
             if any(d for _i, _g, d in ts) and any(not d for _i, _g, d in ts)]
+    if keep_out:
+        blocked = sorted(set(blocked) | (set(keep_out) - port_tiles))
     spec = Spec(box, blocked, insts, nets, params or Params())
     return Built(spec, paths, notes, scope, box_from)
 
@@ -1041,7 +1257,7 @@ def _plot_of(path, flat):
 
 
 def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=None, plot=None,
-                from_out=None):
+                from_out=None, avoid="", within=""):
     """-> (the report lines, exit code). The report: a head line, one source line per instance
     placed, the check lines, the routability report, the timing line. ``from_out`` (the last
     build's ``out`` folder): the round runs from that build: its real carriers per net stand for
@@ -1050,13 +1266,20 @@ def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=No
     (``all_``)."""
     if plot is None and not module:
         plot = _plot_of(path, flat)
+    # PLAN-FOOTPRINT wave 2: --avoid / --within footprints, as tiles of the frame laid out
+    try:
+        keep_out, fp_lines = footprint_ground(path, flat, cat, module, plot, avoid, within)
+    except ValueError as exc:
+        return [f"layout {flat.name}: {exc}"], 2
     # PLAN-ORGANIC part T: a scope that holds sealed modules without a hint is the world placer's
     # (fkcore.territory: seeds with an area need, their territories a power diagram); the
     # instance placer below keeps everything else
     from . import territory
     scope = territory.world_scope(flat, module, all_)
     if scope is not None:
-        return territory.layout_world(path, flat, cat, scope, all_, write, sweeps, plot)
+        got, code = territory.layout_world(path, flat, cat, scope, all_, write, sweeps, plot,
+                                           keep_out)
+        return got[:1] + [f"  {ln}" for ln in fp_lines] + got[1:], code
     params = Params() if sweeps is None else Params(sweeps=int(sweeps))
     if from_out is not None:
         all_ = True              # a round of the loop moves what the last round placed
@@ -1064,10 +1287,27 @@ def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=No
     # the hull it achieved last (fkcore.hull: the scope being laid out skips its hull)
     from .hull import laying_out
     laying_out(flat, module)
+    # 65-cliff: a module laid out in a design that stands on a surface with a terrain sees the
+    # world ground under its placed instances (a paper module file has no plot: nothing read)
+    ground = None
+    if module:
+        on_plot, tname, terrain, _tnotes = territory.surface_terrain(path)
+        if terrain is not None:
+            ground = instance_ground(flat, cat, module, terrain, on_plot, tname)
+    else:
+        # PLAN-FOOTPRINT wave 2 (the open question of wave 1, true): the top level's instance
+        # placer never saw the terrain; its plot's blocked ground (water, cliffs, what stands)
+        # is kept clear now, as module mode's is
+        tg = territory.surface_ground(path, flat)
+        if tg.loaded and tg.blocked:
+            keep_out = frozenset(keep_out) | frozenset(tg.blocked)
+            fp_lines = [f"ground: {len(tg.blocked)} blocked tiles of {tg.terrain} in the plot "
+                        "kept clear"] + fp_lines
     try:
-        built = build_spec(flat, cat, module, all_, plot, params)
+        built = build_spec(flat, cat, module, all_, plot, params, ground, keep_out)
     except ValueError as exc:
         return [f"layout {flat.name}: {exc}"], 2
+    built.notes[:0] = fp_lines
     spec = built.spec
     pnote = ""
     if from_out is not None:
@@ -1164,6 +1404,7 @@ def main(a, flat, cat):
     if from_out is not None and not os.path.isabs(from_out):
         from_out = os.path.join(os.path.dirname(os.path.abspath(a.file)), from_out)
     lines, code = layout_file(a.file, flat, cat, a.module, a.all, a.write, a.sweeps, plot,
-                              from_out)
+                              from_out, getattr(a, "avoid", "") or "",
+                              getattr(a, "within", "") or "")
     print("\n".join(lines))
     return code

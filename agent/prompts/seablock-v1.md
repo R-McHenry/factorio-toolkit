@@ -67,7 +67,7 @@ From the vanilla runs, in their players' words and numbers:
 - **A maker that waits on its own item is a deadlock.** Lay the maker of every short item first.
   Robots never fuel what they build. Every roboport move strands its robots. Never change a full
   chest's `limit=` casually. Never move items with Lua.
-- **Belts between modules, requesters only in the hub.** The run that never built a belt between
+- **Belts between modules, logistic chests kept few and temporary.** The run that never built a belt between
   plots made 12 techs in 6 hours.
 - **Sealed regions, labbed alone.** Three of the last run's routed on the first try.
 - **Make sure useful researches are active** Three long runs lost hours to idle labs. The research line

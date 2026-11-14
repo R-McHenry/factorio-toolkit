@@ -41,8 +41,9 @@ Everything here is yours to read:
   design, `assessment-20261021\ASSESSMENT.md` holds Rory's decisions, and
   `assessment-20261028\PLAN-CELLS.md` is the newest plan: lines of machines as cells you own.
 - **The toolkit's source**: `C:\Users\Admin\zybo\factorio-design\v5` (`fkcore\`, with the release
-  notes in `docs\RELEASE-*.md`). Read it when a command surprises you. It isn't yours to change:
-  what you find goes in `FRICTION.md` or to Rory.
+  notes in `docs\RELEASE-*.md`). Read it when a command surprises you. Your run uses its own pinned
+  copy, so a change here doesn't reach it; what you find goes in `FRICTION.md`, which toolkit
+  releases are made from.
 
 Two folders stay closed: DeepSeek's own reasoning, any `session.jsonl` in a run folder and anything
 under `C:\fk-player\dsh-home`. A DeepSeek player's notes, board and designs are fine to read.
