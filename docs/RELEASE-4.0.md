@@ -1,3 +1,24 @@
+# 4.0.9: a sim's game commands run in the game folder they were given (2026-11-14)
+
+Found checking 4.0.8 on the timeline's sim: `game research inserter-capacity-bonus-1` in a play
+failed with `no .surface file in .`. `sim.game_command` ran `python -m fkcore research .` in a
+`game\` folder beside `sim\`, and the timeline has none: it drives its sim as `fk sim design play
+FILE`, with `design\` holding `nauvis.surface`. The command then ran in no folder at all.
+
+- **`Sim(run, game=)`**: `fk sim GAME ...` keeps the game folder it was given, and
+  `sim._game_dir` (a game command's folder, and where a play's `--file` is read from) takes it
+  first, then the sibling `game\` as before.
+- A play's `game ... --file F` line now reads F from that folder, so its checkpoint key can change
+  once for a timeline plan that has one.
+
+Also confirmed on the timeline's sim with 4.0.8 (the timeline session): with
+`inserter-capacity-bonus-1` researched, the force reads `inserter_stack_size_bonus 0`,
+`bulk_inserter_capacity_bonus 1` (2.1.24: level 1 raises only the bulk hand), and the next paste of
+a build's layout wrote `hand 1, bulk_hand 2` into its `out\force.json`.
+
+Tests: `test_sim.GameDirTest` (the given folder, the sibling without one, a game command runs
+there), `test_simview`, `test_explore`.
+
 # 4.0.8: a plan's builds count inserters at the stage's research (2026-11-14)
 
 Rory, 11-14: "lets get hand size into this inserter thruput review". A build counts a link's
