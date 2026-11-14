@@ -474,6 +474,15 @@ class Sim:
     def tick(self):
         return int(self.lua("rcon.print(game.tick)").strip())
 
+    def hands(self):
+        """The force's inserter hand sizes as the game stands: (hand, bulk hand), 1 + its
+        ``inserter_stack_size_bonus`` and ``bulk_inserter_capacity_bonus`` (what a build's diff
+        reads off the live game, ``flow._save_hands``)."""
+        a, b = (int(float(x)) for x in self.lua(
+            f"local f = game.forces['{FORCE}'] rcon.print(f.inserter_stack_size_bonus .. ' ' .. "
+            "f.bulk_inserter_capacity_bonus)").split())
+        return 1 + a, 1 + b
+
     def speed(self, x):
         x = float(x)
         if not 0.01 <= x <= 1000:
@@ -1180,6 +1189,43 @@ def resume_point(sim, steps, keys):
     return None
 
 
+FORCE_FILE = "force.json"
+
+
+def _hands_to(sim, path, tick):
+    """4.0.8 (Rory 11-14: "lets get hand size into this inserter thruput review"): a paste or a
+    place of a build's layout (``<game>\\NAME.fkp`` with the build's ``out\\`` beside it) writes the
+    force's hand sizes as the plan stands at that tick into ``<game>\\out\\force.json``, the file a
+    build reads them from when it has no game link (``flow._force_hands``). So the stage's next
+    build counts its inserters at the stage's research, not at 1. -> a note for the play line
+    ("" when the file is no build's layout, the read fails, or the sizes are as written)."""
+    if not path.lower().endswith(".fkp"):
+        return ""
+    out = os.path.join(os.path.dirname(os.path.abspath(path)), "out")
+    if not os.path.isdir(out):
+        return ""
+    try:
+        hand, bulk = sim.hands()
+    except (OSError, ValueError, TypeError, link.LinkError, SimError):
+        return ""
+    target = os.path.join(out, FORCE_FILE)
+    try:
+        with open(target, encoding="utf-8") as fh:
+            was = json.load(fh)
+    except (OSError, ValueError):
+        was = {}
+    if (was.get("hand"), was.get("bulk_hand")) == (hand, bulk):
+        return ""
+    tmp = target + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"force": FORCE, "hand": hand, "bulk_hand": bulk, "tick": tick,
+                   "from": "fk sim play"}, fh)
+        fh.write("\n")
+    os.replace(tmp, target)
+    return (f"; hands {hand}, bulk {bulk} at {hm(tick)} written to its build's out\\{FORCE_FILE} "
+            "(its next build counts inserters at them)")
+
+
 def _game_dir(sim):
     g = os.path.join(os.path.dirname(sim.root), "game")
     return g if os.path.isdir(g) else None
@@ -1287,6 +1333,7 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None):
             path = args[0] if os.path.isabs(args[0]) else os.path.join(base_dir, args[0])
             got = (sim.place if verb == "place" else sim.paste)(
                 path, args[1], cat, args[2] if len(args) > 2 else None)
+            got += _hands_to(sim, path, tick)
         elif verb == "remove":
             got = sim.remove(args[0])
         elif verb == "decon":
