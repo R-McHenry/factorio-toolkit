@@ -1,3 +1,31 @@
+# 4.0.4: bulk inserters and up to six a link (2026-11-14)
+
+Rory, after 3.9.5: let the router use bulk inserters and more than 3 per link.
+
+- **Up to six inserters a link** (`route.TAPS_MAX` 3 -> 6), as many as the ground fits: the taps
+  and direct links lay fewer where they don't (as before). Measured on the timeline's lay16:
+  the `GreenS` cell's cable->circuit link (9.61/s) gets 3 fast inserters, all its 3-tile gap
+  holds (it had 1; 7.5/s now, so it stays a `too-thin` check at ratio 1.28), its circuit output
+  2. Compiling `GreenS` takes about what 3.9.5 took (140 s on 3.9.5 for one key; the branch laid
+  grvA's and grvB's as two keys in 208 s).
+- **Links are counted at the force's hand sizes** (`route_layout(hand_size=)`, from the route
+  step's `_hands`: the game link, else the last `diff`'s `out\force.json`, else 1). Research
+  that grows the hand lowers the count.
+- **The bulk inserter is a rung** (`route.SIZING_RUNGS`, `hands.HANDS`): the router counts a link
+  in it, and `hands` raises a hand to it, only where it carries more than the fast one, which
+  takes a bulk hand above 1 (capacity research). At a bulk hand of 1 the two move the same and the
+  fast one is kept, so a paper or timeline build with no hand sizes read lays no bulk inserter.
+  Where the stock was read, a bulk inserter robots can't build is skipped as before. `hands
+  maximize` takes the fastest rung at the hand sizes, not the last one.
+- **A mall is also a chest of things you build with** (`route._mall_makers`): the early mall
+  (a chest per product, each a belt, an inserter, a machine, a pipe) keeps one inserter a link,
+  as Rory laid it out; a line into a chest of an intermediate (cable, plates) is still sized.
+
+Tests: `test_hand_sizing` (BulkTest: past three a link, the tie at a bulk hand of 1, bulk counted
+at a bulk hand of 4, `hands.choose`; the mall at its catalog), EXAMPLES.md's summary lines
+re-quoted (belt-switch, early-mall, mall, plastic-cell, red-chain's two builds). Docs: TOOLKIT.md
+(hands). Fail on main as before, not touched here: test_join's three, test_m2m's waist, test_examples_21's mall-loop, test_dnp's scaling row, test_lane_trace's PairJudge. No ROUTER bump: a unit whose links change count keys apart by the 3.9.5 `sizing` part.
+
 # 4.0.0: the lane router routes (2026-11-14)
 
 PLAN-4.0 part N (`docs\DESIGN-LANE-ROUTER.md`): pairs, wide nets and plain nets of several
