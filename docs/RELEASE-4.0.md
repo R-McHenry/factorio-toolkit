@@ -89,3 +89,30 @@ unlanded audit (`..\assessment-20261114\UNLANDED.md`, item 6). Details are in
   - test_dnp's scaling-row case;
   - test_power_domains' `test_the_example_builds_clean`, which gets 22 `pair-leak` lines from the
     4.0.0 router.
+
+## 4.0.3: fk compact (2026-11-14)
+
+`claude/52-compact` (11-09, 8 commits, never merged), now merged onto main 4.0.2. From the
+unlanded audit (`..\assessment-20261114\UNLANDED.md`, item 5). Its only users so far are the T6
+compact flower (`lab-session\fk-t6c\game\compact`, `fk-t6\compact_place.py`) and
+`notes-54-presearch.md`'s measurements. All of them ran on the branch.
+
+- **`fk compact FILE.fk [MODULE ...]`** (`fkcore\compact.py`, TOOLKIT.md, EXAMPLES,
+  `agent\docs\examples\compact.fk`) squeezes a sealed module round what it holds:
+  - what touches is one rigid body;
+  - the layout Lagrangian runs with a pull toward the frame's centre and a gap between bodies;
+  - the frame becomes the bodies' box plus the margin, and the ports slide to their partners.
+  - Options:
+    - `--write` writes the size, the ports and the hints;
+    - `--world` places the squeezed modules again round what is pinned;
+    - `--build FKB --loop N` builds on paper after every round, loose to tight. It keeps the best
+      round that routes every net, builds each squeezed module alone first, and sends a module that
+      fails alone back a tile looser (`max_slack` 2) or freezes it.
+- **Kernel fkroute 0.5.1.** The branch's `place.rs` pull and gap terms sit on main's 0.5.0 (the
+  lane router). The branch had numbered its own kernel 0.5.0 too, so the merged kernel is 0.5.1,
+  rebuilt into `v5\fkroute.pyd`.
+- **Merge:** TOOLKIT.md keeps main's `fk layout` row (`--avoid`, `--within`, the ground rules), and
+  the `fk compact` row follows it.
+- **Checked, with kernel 0.5.1, 108 tests, all OK:**
+  - test_compact, test_layout, test_territory and test_native (75 tests);
+  - test_placer, test_placer_mixed and test_cliff_layout (33 tests).

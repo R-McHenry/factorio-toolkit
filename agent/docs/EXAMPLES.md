@@ -1136,6 +1136,61 @@ layout world: 3 modules, 3 placed now, 0 kept, 0 fixed; 2 nets; plot 120x120 (--
 the design's word), and `out\territories.json` marks the cell `"pinned": "iron-ore#1"`. Without
 a terrain file the pin is a note (`no-terrain`) and the module is placed as a movable one.
 
+**compact.fk** is a sealed module laid out loose: a 40x30 frame round two assemblers and a
+beacon. `fk compact` squeezes a sealed module round what it holds:
+
+```
+fk compact compact.fk Spread
+```
+
+```
+compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; pull 200, gap 1, margin 2
+  squeeze 1: frame 40x30 -> 12x16 (84.0% less), estimated belts 97, 10 sweeps
+  squeeze 2: frame 12x16 -> 12x14 (12.5% less), estimated belts 20, 8 sweeps
+  squeeze 3: frame 12x14 -> 12x14 (0.0% less), estimated belts 16, 5 sweeps
+  squeeze 4: frame 12x14 -> 8x10 (52.4% less, forced), estimated belts 11, 8 sweeps
+  squeeze 5: frame 8x10 -> 8x10 (0.0% less), estimated belts 10, 4 sweeps
+    no frame a twenty-fifth smaller holds the bodies pushed in: stop
+```
+
+(each `squeeze` line ends with its seconds). With `--write` it prints `wrote 7 lines into
+compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@n4`, `@s6`
+and `@e9`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
+loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 114 entities, 105
+edges, 0 underground pairs` (97 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0
+open, 0 unrouted; 0 SPILL; 24 entities, 20 edges, 3 underground pairs` (12).
+
+**The idea.** The layout Lagrangian above, with one more term: a **pull** on every body toward the
+frame's centre, its footprint times its distance (`--pull`, milli-tiles per tile per 100 tiles of
+footprint), so a body moves inward while its belts grow by less than the pull it gains. What
+touches moves as one rigid **body**: the beacon stands against `g`, so the two move together and
+`g` keeps its beacon (a column with its loose beacons, two stacks built against each other); a
+body never turns, and keeps `--gap` free tiles (default 1) from every other one, the channel a
+pole or a belt needs. After the sweeps, the box round the bodies (footprints and belt ends) grown
+by `--margin` (default 2) becomes the new frame, and each port slides along its own side to face
+its partner's belt end inside (`gears` from `@s30` to `@s6`). It squeezes again in the smaller
+frame; when a squeeze takes less than 1 % (a body held at the edge by its port's belt, squeeze 3)
+the next one is **forced**: the frame loses a twenty-fifth of each side (two tiles at least) at
+each end, on both axes, else the height alone, else the width alone, and the bodies past the
+margin are pushed in, each pushing what it meets with the gap kept; when no push holds, the bodies
+the smaller frame no longer holds are placed again where they fit nearest their partners (here
+squeeze 4). The ports slide in with the edge. A squeeze where a body fits nowhere or a net cannot
+reach its consumers goes back to the frame before and stops; here the next frame, 4x6, would
+leave no room for the margin. Without a module it squeezes every sealed module of the top level that holds placed
+modules (a river's columns, the core's stacks; not a mine on ore or an oil field on its wells).
+`--world` then takes the squeezed modules' `@(x, y)` off the top level and lets the territory
+placer (`fk layout FILE --write`) place them again round what is pinned. `--build FKB --loop N`
+is the whole loop on paper: squeeze, build each squeezed module alone (its own plot, `fk build
+--to write_layout` in `compact\alone-rN\<module>`), place, `fk build FKB --to write_layout`, read
+`report_checks` and the layout, round after round, loose to tight (the first round a tile looser
+in gap and margin, then the margin a tile tighter each round, the pull doubling). A module that
+leaves a net unrouted alone, or on its own level in the world (the route's `level` lines), goes
+back to the best round's file and is squeezed again with gap and margin a tile looser (two at
+most, then it is frozen there); the others go on tightening. A net unrouted
+only on the top level puts the best round's sources back and stops. Every round's sources,
+`.fkp` and numbers stand in `compact\rN` beside the file and `compact\state.json`, the best round
+that routed every net in `compact\best`.
+
 ## 10. power-shed.fk and steam.fk: power
 
 `docs\examples\power-shed.fk`, plot 200x200:

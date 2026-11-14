@@ -101,6 +101,13 @@ class Params:
     decay: int = 800        # per mille of a tile's price kept where no route crowds it
     reach: int = 5          # an underground's reach, as the router's walk takes it
     steps: tuple = (2, 1)   # the step sizes, coarse first
+    #: 52-compact: the compaction pull, milli-tiles per tile of distance per 100 tiles of
+    #: footprint, from a movable instance's centre to the box's centre (0: none, the routability
+    #: Lagrangian alone); ``fkcore.compact`` raises it while every net still routes
+    pull: int = 0
+    #: 52-compact: free tiles every footprint keeps from another's (Chebyshev; 0: footprints may
+    #: touch): the channel a pole or a belt needs between two rigid bodies
+    gap: int = 0
 
 
 @dataclass
@@ -158,6 +165,37 @@ class _State:
             for i, g, drv in net.terms:
                 if not drv:
                     self.stem_of[(i, g)] = max(self.stem_of.get((i, g), 0), stem)
+
+    def halo(self, i, rot):
+        """52-compact: the offsets within ``Params.gap`` (Chebyshev) of instance ``i``'s
+        footprint in rotation ``rot`` that are not its footprint, sorted; [] without a gap."""
+        g = int(self.spec.params.gap or 0)
+        if g <= 0:
+            return []
+        cache = self.__dict__.setdefault("_halo", {})
+        key = (i, rot)
+        if key not in cache:
+            own = set(self.spec.insts[i].shapes[rot][0])
+            ring = {(x + dx, y + dy) for x, y in own for dy in range(-g, g + 1)
+                    for dx in range(-g, g + 1)} - own
+            cache[key] = sorted(ring, key=lambda t: (t[1], t[0]))
+        return cache[key]
+
+    def pull_of(self, i, at):
+        """52-compact: the pull term of instance ``i`` at ``at``: ``Params.pull`` x its footprint
+        tiles / 100 x the Manhattan distance (half-tiles / 2) from its footprint box's centre to
+        the box's centre; 0 for a fixed instance, an empty footprint or no pull."""
+        p = int(self.spec.params.pull or 0)
+        if p <= 0 or at is None or not self.spec.insts[i].movable:
+            return 0
+        tiles = self.spec.insts[i].shapes[at[2]][0]
+        if not tiles:
+            return 0
+        fx = min(dx for dx, _dy in tiles) + max(dx for dx, _dy in tiles) + 1
+        fy = min(dy for _dx, dy in tiles) + max(dy for _dx, dy in tiles) + 1
+        cx, cy = self.x0 * 2 + self.w, self.y0 * 2 + self.h
+        d = abs(2 * at[0] + fx - cx) + abs(2 * at[1] + fy - cy)
+        return p * len(tiles) * d // 200
 
     def idx(self, t):
         x, y = t[0] - self.x0, t[1] - self.y0
@@ -233,6 +271,10 @@ class _State:
         for t in self.tiles(i, at):
             k = self.idx(t)
             if k is None or self.owner[k] not in (-1, i) or self.pinned.get(t, i) != i:
+                return False
+        for dx, dy in self.halo(i, at[2]):
+            k = self.idx((at[0] + dx, at[1] + dy))
+            if k is not None and self.owner[k] >= 0 and self.owner[k] != i:
                 return False
         own = set(self.tiles(i, at))
         for gi, g in enumerate(self.groups(i, at)):
@@ -384,7 +426,7 @@ class _State:
                 partners.append((net.weight, mine, tiles))
         cx, cy = self.x0 * 2 + self.w, self.y0 * 2 + self.h      # the centre, doubled
         best = None
-        for rot in range(4):
+        for rot in range(len(spec.insts[i].shapes)):
             tiles, groups = spec.insts[i].shapes[rot]
             if not tiles:
                 continue
@@ -438,6 +480,7 @@ def _place_py(spec):
                     u[k] += spec.nets[n].weight
         lagr = sum(spec.nets[n].weight * costs[n] for n in range(nn))
         lagr += sum(st.price[k] * (u[k] - 1) for k in range(n_tiles) if u[k] > 1)
+        lagr += sum(st.pull_of(i, st.at[i]) for i in range(len(spec.insts)))
         return costs, routes, u, lagr, unreached
 
     costs0, _r, _u, _l, un0 = full(False)
@@ -463,14 +506,15 @@ def _place_py(spec):
                         u_base[k] -= spec.nets[n].weight
             base = sum(spec.nets[n].weight * costs[n] for n in range(nn) if n not in mine)
             base += sum(st.price[k] * (u_base[k] - 1) for k in range(n_tiles) if u_base[k] > 1)
+            base += sum(st.pull_of(j, st.at[j]) for j in range(len(spec.insts)) if j != i)
             best = None
-            for rot in range(4):
+            for rot in range(len(spec.insts[i].shapes)):
                 for dx, dy in deltas:
                     at = (cur[0] + dx, cur[1] + dy, rot)
                     if at == cur or not st.fits(i, at):
                         continue
                     st.put(i, at)
-                    lagr_c, touched = base, []
+                    lagr_c, touched = base + st.pull_of(i, at), []
                     for n in mine:
                         wgt = spec.nets[n].weight
                         c, rs, _un = st.eval_net(n)
@@ -546,16 +590,33 @@ def _place_native(spec):
              if int(p) > 0]
     if price:
         kw["price"] = price
+    if int(spec.params.pull or 0) > 0:      # 52-compact: only when they say something, so an
+        kw["pull"] = int(spec.params.pull)   # older kernel's call shape still works without them
+    if int(spec.params.gap or 0) > 0:
+        kw["gap"] = int(spec.params.gap)
     at, before, after, hot, sweeps, unreached = _native.place(*args, **kw)
     return Result([None if a is None else tuple(a) for a in at], list(before), list(after),
                   [(tuple(t), u) for t, u in hot], sweeps, [tuple(e) for e in unreached])
+
+
+def _kernel_takes(spec):
+    """52-compact: False when ``spec`` asks for what an older kernel (before 0.5) cannot do (a
+    pull, a gap, an instance that does not turn: fewer than four shapes); it then runs in Python."""
+    if not (int(spec.params.pull or 0) > 0 or int(spec.params.gap or 0) > 0
+            or any(len(i.shapes) != 4 for i in spec.insts)):
+        return True
+    try:
+        v = tuple(int(x) for x in str(getattr(_native, "__version__", "0")).split(".")[:2])
+    except ValueError:
+        return False
+    return v >= (0, 5)
 
 
 def place(spec) -> Result:
     """The Lagrangian loop over ``spec``: in fkroute when it can (``native_on``), else in Python.
     FK_NATIVE=check runs both and raises if they differ."""
     mode = os.environ.get("FK_NATIVE", "1")
-    if native_on():
+    if native_on() and _kernel_takes(spec):
         got = _place_native(spec)
         if mode == "check":
             py = _place_py(spec)
