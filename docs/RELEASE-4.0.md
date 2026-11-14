@@ -1,3 +1,28 @@
+# 4.0.8: a plan's builds count inserters at the stage's research (2026-11-14)
+
+Rory, 11-14: "lets get hand size into this inserter thruput review". A build counts a link's
+inserters at the force's hand sizes (4.0.4): the game link, else the last diff's
+`out\force.json`, else 1. A plan's builds have no game link and no diff, so every hand counted at
+size 1 and no bulk inserter was ever chosen, whatever the stage had researched.
+
+- **`fk sim play` writes them** (`sim._hands_to`, `Sim.hands`): a `paste` or `place` of a build's
+  layout (a `.fkp` with the build's `out\` beside it) reads the force's
+  `inserter_stack_size_bonus` and `bulk_inserter_capacity_bonus` in the plan's sim at that tick,
+  and writes `out\force.json` in the shape a diff writes it (plus the tick and `"from": "fk sim
+  play"`), where the build's `_force_hands` already reads it. The stage's next build counts at
+  the research the stage is pasted into. No new step: the plan loop's own build, play, build.
+  The play line says so when the sizes change; a file with no build beside it is left alone.
+- **The build says where they came from:** `inserter hands 3, bulk 4 (force player's research in
+  the plan's sim at tick 216000, out/force.json)`.
+- A stage whose sizes change lays again only the sealed units whose link counts change (the 3.9.5
+  `sizing` part of the compile key).
+
+Checked (`test_hand_sizing.ResearchedHandsTest`, through `fk build`): a 9/s chest-to-chest link at
+hand 1 takes 6 fast inserters and stays a `too-thin` check; with hand 3 and bulk hand 4 it takes 3
+(one bulk inserter into the chest, two fast ones out of the requester, each at its 4.5/s share) and
+no check. `test_sim.HandsTest`: the paste writes the file, the same sizes again write nothing, a
+piece with no build beside it is left alone, the build reads it. Docs: TOOLKIT.md (`fk sim play`).
+
 # 4.0.7: a wide net of several consumer belts gets both lanes again (2026-11-14)
 
 tests.test_join failed on main since 4.0.0 (3 failures; green on 3.9.5, and not among the
