@@ -1,3 +1,49 @@
+# 3.9.5: inserters sized for their flow, and flagged where they can't be (2026-11-14)
+
+Rory: "many of the core inserter features never landed. Mainly throughput ... Why isnt the router
+placing inserters to fullfill the throughput need or flagging insufficient throughput." The study:
+`..\assessment-20261114\INSERTERS.md`. A cable assembler fed a green-circuit assembler through one
+fast inserter at 9.61/s needed; the build said so in `out\hands.txt` and nowhere else.
+
+- **Every build counts a link's inserters** (`route._tap_counts`, `_link_k`). The count was off
+  whenever no stock was read (every lab, paper and timeline build): one hand per link whatever it
+  carried. It is now counted in the best rung the catalog has (the fast inserter) when nothing is
+  read, in the best buildable rung when the stock was read (as before), and in the pinned hand when
+  the design pins one (`route --hand inserter`, which the `hands` step never raises;
+  `route_layout(pinned_hand=)`, set from `--hand`). A sink chest with a `rate=` is sized at no more
+  than its rate.
+- **A mall keeps one hand a link** (`route._mall_makers`): a mall chest (no `rate=`, several
+  products stored) takes one hand's worth (`_flow`), and the machines whose products only reach
+  mall chests run as fast as it empties, so their links are not sized. Rory's compact mall (one
+  inserter on every link between makers) builds as before; a line into a chest of one item is
+  sized.
+- **The count is in the compile key** (`unit_parts`'s `sizing` part, only for a unit with a link of
+  more than one hand, so every other unit keys as before): a sealed unit stored at one hand a link
+  is laid again once, and stored at its new count. Routes outside sealed units that a build keeps
+  (`--only stale`) keep their count until `--again` or `--fresh`.
+- **`hands` flags what it can't fix:** a `too-thin` check per net whose hands carry less than their
+  link needs at the rung they end on (the ones it tops out, the pinned ones, and long-handed ones,
+  which it judged nowhere before), with the ratio and the way out (a second hand, `hands --allow
+  ...,bulk-inserter`, hand-size research). `stop_on too-thin` can now stop a build on it.
+- **`hands` judges a link, not a hand** (`hands._shared`): the hands of one net into or out of one
+  machine share its flow. The required flows have no capacities, so the first hand along a belt
+  took it all and looked short while the second stood idle.
+- `hands maximize` reports what the top rung still leaves short (it said nothing).
+
+Measured on the timeline's lay16 layout (the committed one, every link one hand): `hands` now gives
+158 `too-thin` checks (0 before) and names 18 long-handed hands that carry less than they need (up
+to 3.48/s asked of 1.20); the worst are the grove cells' cable->circuit links at ratio 3.85. A
+rebuild asks for 3 fast hands on each of those (4 would carry it; `TAPS_MAX` is 3) and re-lays the
+cells whose key changes; how many fit was not measured, and what is left short stays a check.
+
+Tests: `test_hand_sizing` (new: counted with nothing read, a stored unit re-laid, one-hand units
+keep their key, the mall, too-thin checks, long-handed), `test_route_taps` (nothing read sizes in
+the fast inserter; a pinned hand in itself; the test keeps its stock to itself), `test_circuits`
+(a guard's hands named by net), `test_compiled` (the locked-entry test pins its hand), `test_route` (spm10 reads each net's `routed` line: mall_out now also takes a `group` retry, and still connects 20 of 20). Docs:
+TOOLKIT.md (hands, too-thin), EXAMPLES.md's summary lines for the examples whose links grew,
+`furnace-column` on a 33x41 plot (its box takes 3.24 plates/s: two hands). No ROUTER bump: the
+key's new part re-lays only the units it names.
+
 # 3.9.3: the sim holds what it can't paste, and says so (2026-11-14)
 
 Rory, on 3.9.1: "Doing nothing when pasting on top of something already there does qualify as just
