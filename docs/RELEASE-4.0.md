@@ -1,3 +1,30 @@
+# 4.0.7: a wide net of several consumer belts gets both lanes again (2026-11-14)
+
+tests.test_join failed on main since 4.0.0 (3 failures; green on 3.9.5, and not among the
+modules 4.0.0 was checked on). `games/v2-bench/join-big.fk` is three
+iron works of 16 furnaces into three consumers' belts, 15 plates/s, more than a yellow lane, so
+the net is wide. Its lane job routed the first works to the first consumer and then had nowhere
+to start a leg: a net that balances its flow over the lanes may not branch with a splitter (one
+halves the flow to each side, which starved a line of taps in test_width2), and a terminal belt
+end is no leaf. The job failed, and the fallback laid the net on one lane, through the
+several-driver lane tree: `one lane: no join for both lanes routes (iron: nowhere to start
+from)`, 7.5 plates/s on a trunk that should bring 12.5.
+
+- `lanesearch._route_net`: a wide net whose consumers are still to reach and that has no leaf to
+  go on from branches by a splitter (it keeps both lanes and shares the flow between the
+  branches). Only there: the tap lines stay unsplit. join-big: `trunk 215 belts, 2 underground
+  ends, 2 splitters (every driver onto both lanes)`, 12.5 plates/s as with 2.0.54's join (was 7.5;
+  219 carriers, as the hub search's).
+- `compiled.ROUTER` 4.0.7: stored units with such a net are laid again once.
+- test_join's small bench reads the lane tree: `lane search (3 drivers on one tree`, 98
+  carriers and 2 splitters against the hub's 101 and 4, 3.75 plates/s and no too-thin either way.
+  The big bench's expectations stand as they were (`trunk`, 12.5).
+- EXAMPLES re-quotes red-chain's store hashes (router 4.0.7 is in the key); no summary moved.
+- Checked, `FK_NATIVE=check`: test_join, test_width2, test_lane_goal, test_lanes_pairs,
+  test_port_pairs, test_split_lanes, test_lane_growth, test_route, test_compiled, test_stacks,
+  test_smelter_array, test_pair_leak, test_power_domains, test_lane_state, test_native; and
+  test_examples_docs. Kernel unchanged (0.5.1).
+
 # 4.0.6: a chest tapped off a belt takes only its own items (2026-11-14)
 
 Rory, 11-14: "lets have the other inserter fix go in". The core's `TapArm` cells take a pair belt
