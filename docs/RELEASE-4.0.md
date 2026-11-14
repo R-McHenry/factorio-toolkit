@@ -41,3 +41,24 @@ the router itself, grown build by build or routed once with `dnp` on the later p
   test_hand_sizing, test_route_taps,
   test_examples_docs. test_dnp's scaling-row case fails as it does on 3.9.5 (`kept (` against `12 kept, 6
   pass-through (`).
+
+## 4.0.1: a twin with other cells built is not alike (2026-11-14)
+
+From the unlanded audit (`..\assessment-20261114\UNLANDED.md`, item 1). This fix sat only in onebase's
+`.toolkit` (11-13, `onebase\drafts\v5-cover-twin-dnp.patch`), never in v5.
+
+- **The bug:** `cover_power_units` gives a sealed unit that is alike to one laid already that
+  unit's poles, with their attrs. Its twin key (the kind, the frame, the entities' names and
+  positions) left out each entity's `dnp`. So:
+  - a built column alike to an all-DNP one laid first took DNP poles, and its machines stood dark
+    in the game. This was onebase's Science island, S2d to S4a in the sim;
+  - a DNP column alike to a built one took built poles for nothing (38 pole ghosts up Science's
+    north side at S4b).
+- **The fix:** the key now holds each entity's dnp flag, so such a unit is laid on its own.
+- **The second onebase gap** ("the last pass counts a unit's DNP poles as wire") does not show
+  on main once the key is fixed: a DNP pole is no wire node in `cover_power`. The new test checks
+  that the built units are powered and form one grid through built poles alone.
+- **Test:** `test_cover.UnitsTest.test_a_twin_with_other_cells_built_is_not_alike` covers DNP
+  first and DNP second, three alike rows. Unpatched, it fails (`(1, 2) != (2, 1)`: the twin was
+  reused).
+- **Checked:** test_cover and test_dnp. test_dnp's scaling-row case fails as it does on 4.0.0.

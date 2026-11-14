@@ -982,7 +982,11 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
         if twin is not None:
             key = (twin, box[2] - x0, box[3] - y0,
                    tuple(sorted((e.name, e.x - x0, e.y - y0, -1 if e.dir is None else e.dir,
-                                 e.key in own_keys or e.key in kid_keys) for e in rows)),
+                                 e.key in own_keys or e.key in kid_keys,
+                                 # 4.0.1 (onebase 11-13, the Science island): a twin with other
+                                 # cells built is not alike; its poles' dnp marks follow what it
+                                 # builds
+                                 bool((e.attrs or {}).get("dnp"))) for e in rows)),
                    tuple(sorted((t[0] - x0, t[1] - y0) for t in ko)))
         if key is not None and key in twins:
             src_x, src_y, src_poles, src_dark = twins[key]
