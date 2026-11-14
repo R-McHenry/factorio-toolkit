@@ -1,3 +1,34 @@
+# 3.8.1: every inserter filters (2026-11-14)
+
+Rory: "2.x inserters filter ... that rule is really wrong and needs to come out ... inserters can
+filter period."
+
+The toolkit carried a rule that only fast, bulk and stack inserters take a filter. The catalog,
+read from the game, gives every inserter 5 filter slots (burner, plain, long-handed, fast, bulk,
+stack). The rule left plain and long-handed loaders off a chest of several items unfiltered (they
+loaded everything the chest held), forced every filtered hand up to fast, and failed a `guard`
+on plain hands with `cannot-filter`.
+
+- **`Catalog.filter_slots(name)`** is the one rule: an inserter's `filter_count` from the
+  catalog, the game's 5 where a row doesn't say, 0 for anything that is no inserter.
+- **`route._filter_loads`** filters any hand off a chest of several items to its net's items; it
+  says `unfiltered` only where the net has more items than the hand has slots (`route._FILTERS`
+  gone).
+- **`route._grow_attempts`** no longer holds long-handed inserters back from a driver of several
+  items (`route._FILTERED` gone): the passes are fast first, then long-handed, for every driver.
+- **`hands`** lowers a filtered hand like any other and keeps its filter (`hands.FILTERING`
+  gone); it raises one only to a rung with as many slots as its filter names.
+- **`guard`** sets `filter=circuit` on any input inserter (`circuits.FILTER_HANDS` gone);
+  `cannot-filter` is left for a catalog row with no slots.
+
+Tests: `test_split_lanes` (a plain and a burner loader take the filter, the catalog's 5 slots on
+all six, more items than slots says `unfiltered`, `hands minimize --allow inserter` keeps the
+filter on plain hands), `test_circuits` (a guard on plain hands, a hand with no slots). Docs:
+LANGUAGE.md's `guard` row, CHECK-VOICE.md, SEABLOCK.md. The study behind it:
+`..\assessment-20261114\INSERTERS.md`. No ROUTER bump: `_filter_loads` runs over every route
+inserter after each route step, kept routes included, so a stored route's plain loader takes its
+filter on the next build.
+
 # 3.8.0: one driver for a plan: `fk sim play` (2026-11-14)
 
 The timeline project played its plans with a private driver (`timeline\tools\tl.py`). 3.8 moves
