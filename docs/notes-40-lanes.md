@@ -349,3 +349,73 @@ integrating session's).
   36 carriers at search cost 44). Every other measured job is cheaper or equal.
 - **Flow in the search:** a wide net's lanes are balanced by capacity (fill one lane, then the
   other), not by equal split; the rates report says where a lane is too thin.
+
+# Wave 3 (4.0): N3 finished, several-driver nets, growth
+
+2026-11-14, laptop, `claude/40-lanes2` with main 3.9.4 merged in (174 commits; conflicts in
+`route.py`, `pairs.py`, `compiled.py`, EXAMPLES and test_compiled), fkroute 0.5.0.
+
+## What wave 2 left broken, found after the merge
+
+- **Two belts on one tile.** A drop root's leg could loop back over its own first tile (drop onto
+  a belt heading S, round three turns, west across the same tile) and attach: the A* checked
+  `_tiles_apart` at a goal but not at an attachment. The lanes it got that way were the point
+  of the loop (the drop lane hangs on the root's heading). `test_width2`'s one-sided line had
+  routed like that: 7 furnaces' drops on a belt the judge saw broken (`its route does not connect
+  42 driver->consumer pairs`). Fixed in both legs; the line now routes without it.
+- **The lane loads were counted at the attachment.** `_filled` took the lanes a driver's move
+  landed on, but the first furnace's root was a belt the whole trunk side-loaded into, so every
+  lane upstream ended on L: the search said 7.5 / 7.5, the trace said 13.75 / 1.25 (22 of 24
+  furnaces on L), 8.75/s delivered. Now `end_loads` (the trace, `LaneTree.tokens`) and
+  `lane_map` (masks by goal lanes); both furnace lines deliver 15.0/s on both lanes.
+- **A pin balanced its flow.** `_widen` gave a `lane L|R` pin its drivers' rates, which turns
+  stubs off, and a pin needs one: `LanePinTest` fell back to one lane. Rates are a wide net's
+  only.
+- **The record.** A belt holding one net of a pair on one lane only was written as the trunk
+  (`fe_a|ge_a`): blue6's LANE-MIX (gears on fe_a's lane). Now a net's own; a stub is written as
+  the belt it feeds (else busbase's `sci/insn|sci/beltn` and red-chain's `green1|plastic` SPILL).
+  A wide net is written `X|X` / `X` as 2.0.54 wrote it (`|X` belts tripped `crosses-frame` and
+  red-chain's second round).
+
+## Several drivers (the hub) through the lane search
+
+`route._lane_hub`, in front of `_hub_search` (FK_LANE_HUB=0 skips it). The same cases both ways
+(scratch `hub_vs_lane.py`: route_layout, the net's carriers, connect):
+
+| case | hub search | lane search |
+|---|---|---|
+| two smelter rows -> pipes, sticks | 27 belts, 2 ug, 2 splitters (1 merge); 8/8 | 29 belts, 1 splitter, 2 side-loads; 8/8 |
+| three smelter rows -> 2 | 40 belts, 2 ug, 3 splitters (2 merges); 12/12 | 42 belts, 1 splitter, 4 side-loads; 12/12 |
+| sushi, 3 assemblers -> 1 chest | 21 belts, 1 splitter (merge), 4 inserters; 3/3 | 24 belts, 2 ug, 4 inserters; 3/3 |
+| a, x -> b, c (the staging design) | 44 belts, 2 splitters, 4 inserters; 4/4 | 43 belts, 1 splitter, 4 inserters, 1 side-load; 4/4 |
+| lab-kxm `mix` (3 -> 2) | 34 belts, 2 ug, 2 splitters, 3 inserters; 6/6 | 38 belts, 1 splitter, 3 inserters, 2 side-loads; 6/6 |
+
+193 carriers each way over the five; 10 splitters against 4 (every merge splitter gone, the forks
+stay). Each under 0.1 s.
+
+## The staging forms (tests/test_lane_growth.py, tools/lane_growth_demo.py)
+
+`a -> b`, `a -> b, c`, `a, x -> b, c` (two requester chests, two gear assemblers, plot 44x26):
+
+- grown, what stands pinned: 2 inserters + 29 belts; then `c.in1: a splitter in place of
+  ~fe/b17, 4 belts, 1 inserter` (+6, -1: the splitter's tile); then `x.out: 8 belts, 1 inserter,
+  side-loaded onto ~fe/b12; 36 of 36 carriers kept` (+9, -0). 45 carriers, 1 side-load.
+- routed once, the later ends `dnp`: `fe: 2 -> 2, 42 belts, 0 underground ends, 1 splitters, 4
+  inserters, lane search (2 drivers on one tree: 1 side-loads)`; the stages show 33, 36, 47 live
+  carriers (+3, -0; +11, -0). 47 carriers, 1 side-load, 0 merges.
+
+## Checks
+
+`FK_NATIVE=check`: test_lane_state, test_lanes_pairs, test_lane_goal, test_port_pairs,
+test_width2, test_split_lanes, test_lane_growth, test_route, test_compiled, test_native: green.
+Also green: test_route_units, test_design, test_stacks, test_smelter_array, test_examples_docs (6
+summaries and the store hashes re-quoted: router 4.0 keys). test_dnp's
+`test_a_scaling_row_grows_where_it_stands` fails on main 3.9.4 as well (`kept (` against `12
+kept, 6 pass-through (`); not touched here. lab-kxm's golden regenerated (`mix` 6/6, no leak).
+
+## Open
+
+- **N2, hosts from other nets:** unchanged; a new driver into a standing route is the patch's.
+- **The reversed tree** (one belt end consumer, several drivers: `mode == "reverse"`) still merges
+  by splitters; only the hub mode goes through the lane search.
+- Drills (`DropSink`) and ports with lane needs (`job.lanes`) stay on the hub search.

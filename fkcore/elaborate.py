@@ -123,6 +123,15 @@ class Check:
         return f"{self.code} {self.where}: {self.msg}"
 
 
+#: PLAN-ORGANIC D5 (2026-11-09): the nets one level may route before `fk check` calls it `flat`.
+#: A level is the top of a file or one sealed module: the router is handed its nets together, in
+#: its frame, so its time grows with the count and the frame, never with the base. The megabelt's
+#: flower routed 67 to 118 nets at each of eight levels and took 35 minutes a build; the docs'
+#: widest clean level (belt-switch's SteelMod, 55 nets) routes in 2 s. The route step measures
+#: the seconds (fkcore.flow's `level` lines, route.LEVEL_SECONDS).
+LEVEL_NETS = 60
+
+
 @dataclass
 class Inst:
     path: str
@@ -137,6 +146,9 @@ class Inst:
     auto: tuple | None = None      # n=auto: (lo, hi), the bounds of the count in params["n"]
     when: tuple | None = None      # its machines' own enable condition (2.0): (lang.Cond, scope)
     size: tuple | None = None      # a module's declared frame (2.0.28): (W, H)
+    #: 41-hull: the frame as a polygon (`shape`), vertices in the module's own frame; None for a
+    #: box. ``size`` is then its bounding box from the origin (``expand.own_frame`` reads both)
+    shape: list | None = None
     conns: list | None = None      # a Bus's connection list (2.0.32): [(name, lang.Ref)]
     #: 2.1, a kind's instance (``a = Assembler<...>``): the core kind it resolves to (``Machine``)
     #: and its parameters with the kinds' defaults under the written ones. ``kind`` and
@@ -178,6 +190,7 @@ class PortInst:
     lane: str | None = None    # "L" | "R" of a one-lane port as pinned, or None: chosen at layout
     right: list | None = None  # the right lane's items: the port is the pair `A | B`
     inout: bool = False  # 3.0: declared inout, ``dir`` the way its nets run (_settle_inout)
+    shape: list | None = None  # 41-hull: the module's frame as a polygon, None for a box
 
     @property
     def all_items(self):
@@ -242,6 +255,10 @@ class Flat:
     #: 2.1: the port keys of every Stack cell's (and head's) `stack` pairs, where a belt runs on
     #: from one cell to the next (the rate model serves a short line's cells in that order)
     chain: set = field(default_factory=set)
+    #: PLAN-FOOTPRINT wave 2: {net as written, path-qualified: [(mode, expression)]} from
+    #: `net ... within "EXPR"` / `avoid "EXPR"`, and the top level's `keep-out "EXPR"` lines
+    regions: dict = field(default_factory=dict)
+    keep_outs: list = field(default_factory=list)
 
     def is_dnp(self, key):
         """A machine key or instance path inside a DNP instance (2.0.63)."""
@@ -354,6 +371,27 @@ def _uses(g, name):
                     out.append(n)
                     todo.append(n)
     return out
+
+
+def _module_shape(flat, mod, src):
+    """A module's ``shape`` vertices when it declares a polygon frame that is a frame (41-hull,
+    PLAN-ORGANIC H2), else None. A polygon that is no frame (self-crossing, no area, a corner
+    behind the origin) is a ``bad-shape`` check line, once per module, and the module is read as
+    its bounding box (``size``): a check warns, never gates."""
+    verts = getattr(mod, "shape", None)
+    if not verts:
+        return None
+    from .frame import shape_problem
+    seen = flat.__dict__.setdefault("_shape_ok", {})
+    if mod.name not in seen:
+        why = shape_problem(verts)
+        seen[mod.name] = why is None
+        if why is not None:
+            w, h = mod.size or (0, 0)
+            flat.checks.append(Check("bad-shape", f"module {mod.name}",
+                                     f"its shape is no frame: {why}; it is built as its {w}x{h} box",
+                                     mod.line))
+    return verts if seen[mod.name] else None
 
 
 def _placement_hints(inst):
@@ -614,7 +652,9 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     _both_port_checks(flat)
     _literal_cut_checks(flat, [f.body] + list(modules.values()))
     _recorded_ports(flat, layout)
-    _port_checks(flat)
+    _port_checks(flat, cat)
+    _level_checks(flat)
+    _fluid_port_checks(flat, cat)
     _endpoint_checks(flat, cat)
     _auto_gates(flat, cat)
     # 3.0.1: the turned pieces whose frames needed the nets
@@ -762,7 +802,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
         flat.ports[key] = PortInst(key=key, name=p.name, dir=p.dir, items=list(p.items),
                                    side=p.side, pos=p.pos, scope=prefix, module=mod.name,
                                    size=mod.size, line=p.line, src=src, lane=p.lane,
-                                   right=None if p.right is None else list(p.right))
+                                   right=None if p.right is None else list(p.right),
+                                   shape=_module_shape(flat, mod, src))
         # a conduit: makes and takes every item on either lane at no rate of its own (rates._pools
         # joins the two nets that name it into one pool), so a crossing net meets itself here
         flat.machines[key] = Machine(key, prefix, "Port", "pipe" if fluid else "transport-belt",
@@ -842,13 +883,16 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
             # 2.0.43 (PLAN-GLOBAL phase B): an instance line's own `size WxH` is the frame a plot
             # gets from its placement, and it seals the instance as the module's own `size` does
             size = getattr(inst, "size", None) or modules[inst.kind].size
+            # 41-hull: the module's `shape` is the instance's frame unless its own line gives a
+            # `size` (a box of its own, as a plot's placement does)
+            shape = None if getattr(inst, "size", None) else _module_shape(flat, modules[inst.kind], src)
             if size is not None:
                 flat.sealed.add(path)
                 for key, port in flat.ports.items():
                     if port.scope == path:
-                        port.size = size
+                        port.size, port.shape = size, shape
             node = Inst(path, inst.kind, inst.params, _placement_hints(inst), keys, inst.kind,
-                        flat.scopes[path], inst.line, size=size, conns=inst.conns)
+                        flat.scopes[path], inst.line, size=size, conns=inst.conns, shape=shape)
             if stacked is not None:
                 node.kind, node.params = "Stack", dict(stacked.params)
                 if stack_auto is not None:
@@ -905,10 +949,14 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
             node.when = (inst.when, prefix)
         scope[inst.name] = node
         flat.insts[path] = node
+    if not prefix:
+        flat.keep_outs += list(getattr(mod, "keep_outs", ()) or ())
     for net in mod.nets:
         full = _join(prefix, net.name)
         if full in flat.nets or full in flat.each:
             raise ElabError(src, net.line, f"net {net.name} is defined twice")
+        if getattr(net, "regions", None):
+            flat.regions[full] = list(net.regions)
         if full in flat.insts and flat.insts[full].kind == "Bus":
             raise ElabError(src, net.line, f"net {net.name}: {net.name} is a Bus, which is a net "
                                            "of its own (its belts carry it); name this net "
@@ -2668,6 +2716,31 @@ def _port_pairs(flat, cat):
         pk = f"{a}|{b}"
         flat.pairs[pk] = (a, b)
         flat.lane_of[a] = flat.lane_of[b] = pk
+        _pair_leaks(flat, key, a, b)
+
+
+def _pair_leaks(flat, key, a, b):
+    """49-pairleak (Rory, 11-09, the T6 lab field: "the different materials are getting mixed
+    onto one lane"): an implied pair is one belt wherever its nets go, and a net of it that also
+    ends at a belt end of one item (a column's pass-through ``b_out``) is served from that belt by
+    a splitter, which hands it both lanes: the other net's item reaches a belt that takes one, and
+    the next cell side-loads both onto one lane. The router serves a consumer when its item
+    arrives and asks nothing of the other lane, so this is the elaborator's to say."""
+    for mine, other in ((a, b), (b, a)):
+        theirs = flat.nets[other].items[0]
+        for k, item in flat.nets[mine].consumers:
+            p = flat.ports.get(k)
+            if k == key or p is None or p.right is not None or theirs in p.items:
+                continue
+            flat.checks.append(Check(
+                "pair-leak", f"net {mine}",
+                f"nets {a} and {b} share a belt to the paired port {key.replace('/', '.')} "
+                f"(an implied `lanes {a} | {b}`), and {mine} also ends at "
+                f"{k.replace('/', '.')}, which takes {item} alone: the shared belt reaches it "
+                f"through a splitter with both lanes, so {theirs} goes there too and mixes on "
+                f"the next side-load. Give that end a paired port (`{p.name} : "
+                f"{p.dir} {flat.nets[a].items[0]} | {flat.nets[b].items[0]}`) and one pair "
+                "of nets through it, as the cell's", flat.nets[mine].line))
 
 
 def _both_port_checks(flat):
@@ -3051,10 +3124,68 @@ def _lane_checks(flat, cat):
             "Two half-empty belts otherwise", flat.nets[first[0]].line))
 
 
-def _port_checks(flat):
+def _level_checks(flat):
+    """``flat`` (PLAN-ORGANIC D5): a level that routes more than LEVEL_NETS nets at once. A level
+    is the top of the file or one sealed module (the innermost sealed module a net is written in,
+    as ``route._unit`` reads it): the router is handed a level's nets together, in its frame. A
+    module instanced many times is one level (the first routes, the rest lay its routes); the
+    line names the module once, with its widest instance's count."""
+    per = {}
+    for name in flat.nets:
+        parts = name.split("/")[:-1]
+        unit = ""
+        for i in range(1, len(parts) + 1):
+            pre = "/".join(parts[:i])
+            if pre in flat.sealed:
+                unit = pre
+        per[unit] = per.get(unit, 0) + 1
+    seen = set()
+    for unit, n in sorted(per.items(), key=lambda kv: (-kv[1], kv[0])):
+        if n <= LEVEL_NETS:
+            break
+        inst = flat.insts.get(unit) if unit else None
+        name = (inst.module or inst.kind) if inst is not None else flat.name
+        if name in seen:
+            continue
+        seen.add(name)
+        flat.checks.append(Check(
+            "flat", f"module {name}" if unit else f"the top level of {flat.name}",
+            f"{n} nets route at one level (the limit is {LEVEL_NETS}): the router is handed all of "
+            "them together in this frame, and its time grows with both. Seal a sub-unit (`module NAME "
+            "size WxH { port ... }`) so each level routes a handful, build it alone, then compose "
+            "(BUILDING.md \"Hierarchy\")", inst.line if inst is not None else 0))
+
+
+def _fluid_port_checks(flat, cat):
+    """``ports-touch`` (PLAN-ORGANIC D5, from the megabelt designers): two fluid ports of
+    different fluids on adjacent tiles of one side of a module. Pipes join by touching, so the two
+    pipes crossing the edge there join and the fluids mix. A tile between them is the fix; two
+    ports of one fluid may touch (two stacked cells' ports meeting on one edge are a pass-through
+    on purpose, 3.1.4)."""
+    by_side = {}
+    for key, port in flat.ports.items():
+        if port.pos is None or not port.all_items \
+                or not all(cat.is_fluid(i) for i in port.all_items):
+            continue
+        by_side.setdefault((port.scope, port.side), []).append((port.pos, key, port))
+    for (_scope, side), ports in sorted(by_side.items()):
+        ports.sort(key=lambda t: (t[0], t[1]))
+        for (p1, k1, a), (p2, k2, b) in zip(ports, ports[1:]):
+            if p2 - p1 == 1 and set(a.all_items) != set(b.all_items):
+                flat.checks.append(Check(
+                    "ports-touch", f"port {k1}",
+                    f"@{side}{p1} ({_port_items(a)}) and {k2} @{side}{p2} ({_port_items(b)}) stand on "
+                    f"adjacent tiles of {a.module}'s {side} side: their pipes touch and the fluids "
+                    "mix. Leave a tile between fluid ports of different fluids", a.line))
+
+
+def _port_checks(flat, cat=None):
     """``port`` (2.0.28, lane-level in 2.0.29; PLAN-MODULES), warn and never gate: a port no net
     uses on a side, a use against its direction, a declared item nothing carries, an item on one
-    side only, a tile off its module's frame, and two ports on one lane of one tile.
+    side only, a tile off its module's frame, and two ports on one lane of one tile. 43-hierarchy
+    (PLAN-ORGANIC D3): ``port-not-in-line``, a pinned pair port whose straight run inside the
+    frame (``lanephys.STEM`` tiles) something of the module stands in (``cat`` reads the
+    children's footprints; without it the check is skipped).
 
     A port's nets are the one written inside its module (scope = the instance path) and the one
     written outside that names it; an ``in`` port is fed from outside and feeds inside, an ``out``
@@ -3136,7 +3267,20 @@ def _port_checks(flat):
                     flat.checks.append(Check("port", f"port {key}",
                                              f"nothing inside {port.module} takes {item} from it",
                                              port.line))
-        if port.pos is not None and port.size is not None:
+        if port.pos is not None and port.size is not None and getattr(port, "shape", None):
+            # 41-hull (H3): on a polygon frame a pin names a column (n/s) or row (e/w) of the
+            # side's boundary; one the frame does not reach moves to the nearest boundary tile
+            from .frame import Frame
+            frame = Frame.from_polygon(port.shape)
+            if frame.boundary_at(port.side, port.pos) is None:
+                near = frame.boundary_near(port.side, port.pos)
+                what = "column" if port.side in "ns" else "row"
+                flat.checks.append(Check(
+                    "port-off-frame", f"port {key}",
+                    f"@{port.side}{port.pos}: the shape of {port.module} does not reach {what} "
+                    f"{port.pos} on its {port.side} side; the port stands at its nearest boundary "
+                    f"tile, {near[0]},{near[1]}", port.line))
+        elif port.pos is not None and port.size is not None:
             w, h = port.size
             along = w if port.side in "ns" else h
             if not 0 <= port.pos < along:
@@ -3151,6 +3295,125 @@ def _port_checks(flat):
                 "port", f"port {key}",
                 "the committed .fkp records its tile, but this design declares no such port: "
                 "drop the port line"))
+    if cat is not None:
+        from . import lanephys
+        cache = {}
+        for key in sorted(flat.ports):
+            port = flat.ports[key]
+            if port.right is None or port.both or port.pos is None:
+                continue
+            stand = _stem_blockers(flat, cat, port, cache)
+            if stand:
+                shown = ", ".join(f"{x},{y} ({what})" for x, y, what in stand)
+                flat.checks.append(Check(
+                    "port-not-in-line", f"port {key}",
+                    f"@{port.side}{port.pos} ({' | '.join(_port_items(port).split(', ', 1))}): "
+                    f"a pair's belt runs straight for {lanephys.STEM} tiles inside the frame "
+                    f"from its port, and {shown} stand{'s' if len(stand) == 1 else ''} in that "
+                    "line; put the port in line with the column it feeds", port.line))
+
+
+def _stem_blockers(flat, cat, port, cache):
+    """43-hierarchy (PLAN-ORGANIC D3, the lab's rule "ports in line"): what stands in the
+    straight run of ``lanephys.STEM`` tiles inward from a pinned pair port (``a | b``), in the
+    module's own frame: [(x, y, child name)]. The run ends at the frame's edge or at a child's
+    pinned port tile (the column the pair feeds stands in line); a child's other tile in it is
+    what blocks the stem. The number is lane physics (``lanephys.STEM``), read here and nowhere
+    else in the elaborator."""
+    from . import expand, lanephys
+    frame = expand.own_frame(port)
+    if frame is None or port.scope not in flat.scopes:
+        return []
+    try:
+        px, py, _out = expand._port_tile(port, frame)
+    except expand.FragmentError:
+        return []
+    dx, dy = {"n": (0, 1), "s": (0, -1), "e": (-1, 0), "w": (1, 0)}[port.side]
+    tiles, ports = _child_tiles(flat, cat, port.scope, cache)
+    out = []
+    for step in range(lanephys.STEM + 1):
+        t = (px + step * dx, py + step * dy)
+        if t not in frame or t in ports:
+            break
+        if t in tiles:
+            out.append((t[0], t[1], tiles[t]))
+    return out
+
+
+def _child_tiles(flat, cat, path, cache):
+    """({tile: child name}, {tile: port key}) of module instance ``path``'s placed children in
+    its own frame: each child's own frame turned by its hint's rot and moved to its hint
+    (``expand._module_frame``'s arithmetic), and every pinned port tile of the children and
+    their children (a Stack's cells) the same way. ``cache``: per path, across ports."""
+    from . import expand
+    if path in cache:
+        return cache[path]
+    tiles, ports = {}, {}
+    frames = {}
+    for child in flat.scopes.get(path, {}).values():
+        hint = child.hints.get("at") if child.hints else None
+        if hint is None:
+            continue
+        own = expand._own_frame(flat, child.path, cat, frames)
+        if own is None:
+            continue
+        hx, hy = int(hint[0]), int(hint[1])
+        rot = int(hint[2]) % 4 if len(hint) > 2 else 0
+        name = child.path.rsplit("/", 1)[-1]
+        box = expand._turn_box(own, rot, own)
+        for x in range(box[0], box[2]):
+            for y in range(box[1], box[3]):
+                tiles[(x + hx, y + hy)] = name
+        sub = {}
+        for key, p in flat.ports.items():
+            if p.scope == child.path and p.pos is not None:
+                f = expand.own_frame(p)
+                if f is None:
+                    continue
+                try:
+                    qx, qy, _o = expand._port_tile(p, f)
+                except expand.FragmentError:
+                    continue
+                sub[(qx, qy)] = key
+        if child.module is not None:
+            sub.update(_child_tiles(flat, cat, child.path, cache)[1])
+        for (qx, qy), key in sub.items():
+            tb = expand._turn_box((qx, qy, qx + 1, qy + 1), rot, own)
+            ports[(tb[0] + hx, tb[1] + hy)] = key
+    cache[path] = (tiles, ports)
+    return cache[path]
+
+
+def _sushi_hint(flat, cat, key, m, in_hold):
+    """Rory 11-11: for crowded ends, "check that there is an easy way to merge them into a sushi
+    net so that can go into the chest". It is easy when the entity is a chest and the nets into
+    it end nowhere else: one mixed belt takes every item in, so the line to write is given, in
+    the chest's module's own names. Else the general advice."""
+    into = sorted({n for (k, _i), ns in in_hold.items() if k == key for n in ns})
+    chest = cat.kind(m.prototype) in ("container", "logistic-container")
+    nets = [flat.nets[n] for n in into if n in flat.nets]
+    alone = nets and len(nets) == len(into) and all(
+        {k for k, _i in fn.consumers} == {key} for fn in nets)
+    if not (chest and len(into) > 1 and alone):
+        return (f"Merge nets that go the same way (`net {into[0] if into else 'x'}: a, b -> "
+                f"{m.inst}`), or give it a bigger chest")
+    scope = m.inst.rsplit("/", 1)[0] + "/" if "/" in m.inst else ""
+
+    def local(path):
+        return path[len(scope):] if path.startswith(scope) else path
+
+    items, drivers = [], []
+    for fn in nets:
+        for k, item in fn.drivers:
+            src = flat.machines[k].inst if k in flat.machines else k.rsplit("/", 1)[0]
+            if local(src) not in drivers:
+                drivers.append(local(src))
+            if item not in items:
+                items.append(item)
+    name = local(into[0])
+    return (f"The {len(into)} nets into it end nowhere else, so one sushi belt can carry them "
+            f"all: `net {name} items {', '.join(items)}: {', '.join(drivers)} -> "
+            f"{local(m.inst)}` in place of {', '.join(local(n) for n in into)}")
 
 
 def _endpoint_checks(flat, cat):
@@ -3171,6 +3434,31 @@ def _endpoint_checks(flat, cat):
                 flat.checks.append(Check("two-nets", key, f"{item} ({side}) is on {len(nets)} "
                                          "nets: " + ", ".join(nets) + f". Name each net's items "
                                          f"(`net {nets[0]} items {item}: ...`) so one carries it"))
+    # FRICTION 11-11 (the bootstrap's MOil): six nets ended at one 1x1 provider chest and two came
+    # back `no-route ... 0 segments`, with no reason. A hand stands on a side tile each: an entity
+    # w x h has 2(w + h) of them
+    ends = {}
+    for hold in (out_hold, in_hold):
+        for (key, _item), nets in hold.items():
+            ends.setdefault(key, set()).update(nets)
+    for key, nets in sorted(ends.items()):
+        m = flat.machines.get(key)
+        if m is None or m.extra.get("port") or m.extra.get("lit_port") \
+                or not cat.has_entity(m.prototype):
+            continue
+        inst = flat.insts.get(m.inst)
+        if inst is not None and getattr(inst, "kind", None) == "Literal":
+            continue
+        w, h = cat.size(m.prototype)
+        sides = 2 * (w + h)
+        if len(nets) > sides:
+            names = sorted(nets)
+            flat.checks.append(Check(
+                "crowded-ends", key,
+                f"{len(nets)} nets end at this {w}x{h} {m.prototype} ({', '.join(names[:6])}"
+                + (" ..." if len(names) > 6 else "") + f"), and it has {sides} side tiles for "
+                "their hands: the router can't reach it for some of them. "
+                + _sushi_hint(flat, cat, key, m, in_hold)))
     fed = {key for key, _item in in_hold}
     # 3.0: a Literal's machine behind a port its net names is on that net
     by_port = {"out": set(), "in": set()}

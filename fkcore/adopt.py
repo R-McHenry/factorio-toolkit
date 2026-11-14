@@ -25,7 +25,8 @@ from dataclasses import dataclass
 
 from . import fkp as fkpmod
 
-__all__ = ["AdoptError", "adopt", "Proposal", "propose", "write_proposals"]
+__all__ = ["AdoptError", "adopt", "Proposal", "propose", "write_proposals", "retier",
+           "machine_proposals", "write_retiers"]
 
 _UG = {"input": "in", "output": "out"}
 
@@ -174,6 +175,88 @@ def write_proposals(game, proposals):
             else:
                 lines.insert(at + 1, new)
             done.append((module, p.line))
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(lines))
+    return done
+
+
+_MACHINE_PARAM = re.compile(r"\b(machine|entity)\s*=\s*([A-Za-z0-9_-]+)")
+
+
+def retier(line, machine):
+    """68-paste P4: an instance line with its building set to ``machine``: its ``machine=`` (or
+    ``entity=``) changed, else ``machine=`` added to its parameters (``Kind<...>``, or ``Kind``
+    alone). None when the line has no kind to give it to."""
+    if _MACHINE_PARAM.search(line):
+        return _MACHINE_PARAM.sub(lambda m: f"{m.group(1)}={machine}", line, count=1)
+    m = re.match(r"^(\s*[A-Za-z_][\w.]*\s*=\s*[A-Za-z_]\w*)(<([^>]*)>)?", line)
+    if not m:
+        return None
+    if m.group(2) is not None:
+        inner = m.group(3).strip()
+        params = f"{inner}, machine={machine}" if inner else f"machine={machine}"
+        return line[:m.start(2)] + f"<{params}>" + line[m.end(2):]
+    return line[:m.end(1)] + f"<machine={machine}>" + line[m.end(1):]
+
+
+def machine_proposals(moves, s, cat, modules):
+    """68-paste P4, ``fk adopt AREA``: the held rows (``paste`` refuse moves) where a foreign
+    machine of the design row's group and size stands (a hand-built T1 under a T2) become a
+    change of the instance's building, so the design holds what stands and the next paste lays
+    nothing there. Only an instance of the factory's own module whose design has that one machine
+    (else the change would reach copies that don't stand there): the rest get a note.
+    -> [Proposal] with ``line`` the new instance line and ``note`` what it replaces."""
+    from . import paste as pastemod
+    out = []
+    for m in moves:
+        old = m.old
+        if not old or pastemod.swap(old, m.name, cat) != "upgrade" \
+                or cat.kind(m.name) not in ("assembling-machine", "furnace"):
+            continue
+        local = _local(m.key)
+        parts = local.split("/")
+        factory = parts[0]
+        module = modules.get(factory)
+        owner = [p for p in parts[1:-1] if not p.startswith("~")]
+        if len(owner) != 1 or module is None:
+            out.append(Proposal(m.key, module, ".".join(owner) or factory, None,
+                                f"{old} stands where {local} has {m.name}: not an instance of "
+                                f"{module or 'a module'}'s own; fk own AREA lets the design "
+                                "upgrade it, or a Literal patch holds it"))
+            continue
+        inst = owner[0]
+        head = f"{local.split('/', 1)[0]}/{inst}/"
+        same = [e for e in s.entities.values() if _local(e.key).startswith(head)
+                and cat.has_entity(e.name) and cat.kind(e.name) == cat.kind(m.name)]
+        if len(same) != 1:
+            out.append(Proposal(m.key, module, inst, None,
+                                f"{old} stands where {local} has {m.name}, but {inst} has "
+                                f"{len(same)} of them: fk own AREA lets the design upgrade it"))
+            continue
+        out.append(Proposal(m.key, module, inst, f"machine={old}",
+                            f"{inst}: {m.name} -> {old}, as it stands"))
+    return out
+
+
+def write_retiers(game, proposals):
+    """Each machine proposal (:func:`machine_proposals`, a ``machine=`` line) written into its
+    instance's line in the module file. -> [(module, old line, new line)] written."""
+    import os
+    done = []
+    for p in proposals:
+        if not (p.line and p.line.startswith("machine=") and p.module):
+            continue
+        path = os.path.join(game, f"{p.module}.fk")
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().split("\n")
+        at = _inst_line("\n".join(lines), p.inst)
+        if at is None:
+            continue
+        new = retier(lines[at], p.line.split("=", 1)[1])
+        if new is None or new == lines[at]:
+            continue
+        done.append((p.module, lines[at].strip(), new.strip()))
+        lines[at] = new
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write("\n".join(lines))
     return done

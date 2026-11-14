@@ -111,21 +111,15 @@ out by hand:
   you take it down, and it comes down much faster. `fk merge` joins two factories without moving
   either.
 
-## Chests first, belts later
+## Belts and logistic chests
 
-Two ways to feed a factory, for two phases of the base. Running both pays for both.
-
-- **First factories: logistic chests, and no belt in or out.** The little belts inside a row are
-  part of the row; what a first cell must not have is a belt carrying items to it or from it, or a
-  chest feeding a belt. A requester beside the row feeds it by robot or one inserter: a 3x5 cell,
-  five items, minutes to build, minutes to change. A chest-to-belt feed is a temporary measure for a
-  small volume, never a design.
-- **Factories you mean to keep: belts, and no logistic chests.** A belt runs continuously, uses no
-  logistic robots, and does not slow down when the fleet is busy. A kept factory fed by requester
-  chests is a robot fleet doing a belt's job. When a cell turns into a factory, rebuild its feed as
-  a belt in the same move.
-- **Both at once is the worst of both worlds**: belts where the shape is still changing, logistic
-  chests where the flows grow.
+- **Logistic chests are a temporary solution.** A requester beside a new cell is minutes to build
+  and minutes to change while the base's shape is still moving. Leaning on them is likely to cause
+  trouble later: a factory fed by requester chests is a robot fleet doing a belt's job, and it slows
+  down whenever the fleet is busy.
+- **Use belts where you can.** A belt runs continuously, uses no logistic robots, and does not slow
+  down when the fleet is busy. When a cell turns into a factory you keep, rebuild its feed as a belt
+  in the same move.
 - **Two items into one row go on one belt, one lane each** (`lanes A | B`); the build's `could-pair`
   check names the pair when you leave them on two belts.
 

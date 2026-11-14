@@ -237,6 +237,21 @@ fn trace(parent: &FxHashMap<St, Option<(St, i64)>>, mut st: St) -> Vec<(St, i64)
     out
 }
 
+/// No two pieces of a leg on one tile: its states' tiles and the stubs' behind them
+/// (``lanesearch._tiles_apart``).
+fn tiles_apart(p: &[(St, i64)]) -> bool {
+    let mut tiles: Vec<T> = p.iter().map(|(q, _)| (q.0, q.1)).collect();
+    for (q, how) in p.iter() {
+        if *how == STUB {
+            let hu = q.2 as usize;
+            tiles.push((q.0 - DX[hu], q.1 - DY[hu]));
+        }
+    }
+    let n = tiles.len();
+    let set: FxHashSet<T> = tiles.into_iter().collect();
+    set.len() == n
+}
+
 #[inline]
 fn push(
     heap: &mut BinaryHeap<HeapEntry>,
@@ -389,7 +404,13 @@ pub fn lane_astar<'py>(
         }
         let (x, y, d, ex, l, r) = st;
         if s.attach.contains(&(x, y)) {
-            return Ok(Some((trace(&parent, st), -1, gs)));
+            // an attachment, as a goal: no two pieces of the leg on one tile (a drop root's leg
+            // that loops back over its own first tile would lay two belts there)
+            let p = trace(&parent, st);
+            if tiles_apart(&p) {
+                return Ok(Some((p, -1, gs)));
+            }
+            continue;
         }
         let came = match parent.get(&st) {
             Some(Some((_, how))) => *how,
@@ -420,17 +441,7 @@ pub fn lane_astar<'py>(
             };
             if hit {
                 let p = path.get_or_insert_with(|| trace(&parent, st));
-                // no two pieces on one tile: the states' tiles and the stubs' behind them
-                let mut tiles: Vec<T> = p.iter().map(|(q, _)| (q.0, q.1)).collect();
-                for (q, how) in p.iter() {
-                    if *how == STUB {
-                        let hu = q.2 as usize;
-                        tiles.push((q.0 - DX[hu], q.1 - DY[hu]));
-                    }
-                }
-                let n = tiles.len();
-                let set: FxHashSet<T> = tiles.into_iter().collect();
-                if set.len() == n {
+                if tiles_apart(p) {
                     return Ok(Some((p.clone(), i as i64, gs)));
                 }
             }

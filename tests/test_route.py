@@ -91,8 +91,8 @@ class SmallTest(unittest.TestCase):
         self.assertEqual(rep.leaks, [])
 
     def test_several_drivers_and_consumers_merge_then_split(self):
-        # was "reported, not routed": now every driver merges into one trunk, which splits to
-        # every consumer (a hub)
+        # was "reported, not routed", then (1.x to 3.9) every driver merged into one trunk by
+        # splitters (a hub); 4.0: one lane-state tree, the second driver side-loads onto it
         flat, lay = build(TWO_SMELTERS + """
             sticks = AsmRow<n=1, recipe=iron-stick> @(16, 24)
             net plate: smelt, smelt2 -> pipes, sticks
@@ -100,7 +100,8 @@ class SmallTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         line = next(l for l in r.lines if " plate:" in l)
         self.assertTrue(line.startswith("routed    plate: 2 -> 2,"), line)
-        self.assertIn("1 merges, 1 splitters", line)
+        self.assertIn("1 splitters", line)
+        self.assertIn("lane search (2 drivers on one tree", line)
         rep = connected(self, flat, r)
         self.assertEqual((rep.nets["plate"].pairs, rep.nets["plate"].reached), (8, 8))
 
@@ -180,10 +181,11 @@ class SeveralDriversTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         line = next(l for l in r.lines if " plate:" in l)
         self.assertTrue(line.startswith("routed    plate: 3 -> 2,"), line)
-        self.assertIn("2 merges, 1 splitters", line)
+        self.assertIn("lane search (3 drivers on one tree", line)
         rep = connected(self, flat, r)
         self.assertEqual((rep.nets["plate"].pairs, rep.nets["plate"].reached), (12, 12))
-        self.assertEqual(sum(e.name == "splitter" for e in carriers(r, "plate")), 3)
+        # 4.0: the drivers side-load onto one tree; the one splitter is the fork to the consumers
+        self.assertEqual(sum(e.name == "splitter" for e in carriers(r, "plate")), 1)
 
     def test_a_sushi_output_into_one_chest(self):
         # the mall's shape (CORE-V1 §11, mall.* -> mall_chest): every product into one chest
@@ -523,6 +525,13 @@ class PatchTest(unittest.TestCase):
         now = {(e.name, e.x, e.y, e.dir) for e in r.layout.entities.values()
                if e.owner == "~plates"}
         self.assertEqual(now, {(e.name, e.x, e.y, e.dir) for e in old["plates"]})
+        # FRICTION 11-11 (the bootstrap stages): `--retry-failed always` lays it again whole
+        # rather than hold it (a port moved, and w_cu stood 1 of 4 pairs through every retry)
+        with mock.patch.object(route._Patch, "add_consumer", return_value=None):
+            r = route.route_layout(flat, lay, CAT, patch=old, retry="always")
+        self.assertNotIn("plates", r.failed)
+        self.assertIn("plates", r.routed)
+        self.assertIn("patching it failed", r.again["plates"])
 
 
 class RedgreenTest(unittest.TestCase):

@@ -33,6 +33,12 @@ script-output (``read_output``): an RCON reply is one packet. The link is used o
 ``FK_LINK=on`` (``enabled``, ``open_from_env``), so a paper run on the game host never touches the
 game by accident. The RCON protocol is copied from C:\\fk-lead\\repo\\fk\\rcon.py (d6018d3), with a
 timeout. Stdlib only.
+
+3.3 (PLAN-COMMONS): ``FK_LINK=gateway`` sends the same calls to a shared save through its
+fk-gateway (``Relay``): ``FK_GATEWAY`` is the save's URL (``https://HOST/v1/saves/commons``), and
+``FK_GATEWAY_KEY`` or ``FK_GATEWAY_KEY_FILE`` the agent's key. The gateway holds the save's RCON,
+passes the Lua on, journals it and serves the game's answer files (``read_answer``), so every
+tool works unchanged. ``connect()`` opens whichever link the env names.
 """
 from __future__ import annotations
 
@@ -43,10 +49,14 @@ import os
 import re
 import socket
 import struct
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 
 from . import pack as _pack
 
-__all__ = ["LinkError", "Rcon", "lua_snapshot", "lua_paste", "lua_revive", "lua_decon",
+__all__ = ["LinkError", "Rcon", "Relay", "connect", "read_answer", "gateway_get", "gateway_post", "lua_snapshot", "lua_paste", "lua_revive", "lua_decon",
            "lua_decon_list", "lua_rip_load", "lua_stuck_hands", "lua_destroy", "lua_produced", "lua_generate", "lua_generate_area",
            "lua_seed", "lua_ghosts", "ghosts", "lua_say", "lua_alerts", "lua_stats", "lua_chart", "assert_safe",
            "snapshot", "paste", "alerts", "stats", "chart", "read_output", "enabled",
@@ -74,6 +84,9 @@ OUT_DIR = os.environ.get("FK_SCRIPT_OUTPUT") or _GAME.get("script_output") \
 #: seconds a reply may take; FK_RCON_TIMEOUT raises it for a big lab build (11-07: megahub's
 #: 45k-entity snapshot took longer than 5 s)
 TIMEOUT = float(os.environ.get("FK_RCON_TIMEOUT", "5.0"))
+#: how long read_output waits for the game's answer file (written after the reply, on the game's
+#: own thread; the T6 flower's 10 MB paste answer took 30 s to land on the WSL share)
+FILE_WAIT = float(os.environ.get("FK_FILE_WAIT", "180.0"))
 
 _FORBIDDEN = re.compile(r"\b(script\s*\.\s*on_\w+|commands\s*\.\s*add_command|remote\s*\.\s*add_interface"
                         r"|script\s*\.\s*register_\w+)")
@@ -83,17 +96,28 @@ class LinkError(RuntimeError):
     pass
 
 
+def mode():
+    """``FK_LINK``: ``on`` (RCON to the game), ``gateway`` (a shared save's fk-gateway), or off."""
+    return os.environ.get("FK_LINK", "off").strip().lower()
+
+
 def enabled():
-    """True when ``FK_LINK=on``: the only way any tool here talks to the game."""
-    return os.environ.get("FK_LINK", "off").lower() == "on"
+    """True when ``FK_LINK=on`` or ``gateway``: the only way any tool here talks to the game."""
+    return mode() in ("on", "gateway")
+
+
+def connect():
+    """The link the env names: a ``Relay`` for ``FK_LINK=gateway``, else an ``Rcon``."""
+    return Relay() if mode() == "gateway" else Rcon()
 
 
 def open_from_env():
-    """-> (Rcon, None), or (None, why) when the link is off or the game can't be reached."""
+    """-> (Rcon or Relay, None), or (None, why) when the link is off or the game can't be
+    reached."""
     if not enabled():
-        return None, "FK_LINK is not on (FK_LINK=on uses the game link)"
+        return None, "FK_LINK is not on (FK_LINK=on uses the game link, gateway a shared save)"
     try:
-        return Rcon(), None
+        return connect(), None
     except (OSError, LinkError) as exc:
         return None, f"{type(exc).__name__}: {exc}"
 
@@ -189,6 +213,148 @@ class Rcon:
         self.close()
 
 
+def _gateway_key():
+    key = os.environ.get("FK_GATEWAY_KEY", "").strip()
+    path = os.environ.get("FK_GATEWAY_KEY_FILE")
+    if not key and path:
+        with open(path, encoding="utf-8") as fh:
+            key = fh.read().strip()
+    return key
+
+
+def gateway_get(path, url=None, key=None, timeout=TIMEOUT, query=None):
+    """GET ``<FK_GATEWAY>/<path>`` -> (status, bytes); 404 is (404, b""), other HTTP errors raise
+    ``LinkError`` with the gateway's own words."""
+    url = (url or os.environ.get("FK_GATEWAY") or "").rstrip("/")
+    if not url:
+        raise LinkError("no gateway: FK_GATEWAY names a shared save's URL "
+                        "(https://HOST/v1/saves/NAME)")
+    full = (f"{url}/{path}" if path else url) \
+        + (f"?{urllib.parse.urlencode(query)}" if query else "")
+    return _http(urllib.request.Request(full, headers=_headers(key)), timeout)
+
+
+def gateway_post(path, body, url=None, key=None, timeout=TIMEOUT):
+    """POST the JSON ``body`` to ``<FK_GATEWAY>/<path>`` -> (status, bytes), as ``gateway_get``.
+    ``url`` may be any gateway URL (``.../v1/register`` has no save in it)."""
+    url = (url or os.environ.get("FK_GATEWAY") or "").rstrip("/")
+    if not url:
+        raise LinkError("no gateway: FK_GATEWAY names a shared save's URL "
+                        "(https://HOST/v1/saves/NAME)")
+    headers = dict(_headers(key), **{"Content-Type": "application/json"})
+    req = urllib.request.Request(f"{url}/{path}" if path else url, data=json.dumps(body).encode(),
+                                 headers=headers, method="POST")
+    return _http(req, timeout)
+
+
+def _headers(key=None):
+    from . import __version__
+    key = key if key is not None else _gateway_key()
+    h = {"X-FK-Toolkit": __version__, "User-Agent": f"fkcore/{__version__}"}
+    if key:
+        h["Authorization"] = f"Bearer {key}"
+    return h
+
+
+def _http(req, timeout):
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return 404, b""
+        body = exc.read().decode("utf-8", "replace").strip()
+        raise LinkError(f"gateway {exc.code}: {body[:300] or exc.reason}") from None
+
+
+class Relay:
+    """3.3: a shared save through its fk-gateway (``FK_LINK=gateway``), with ``Rcon``'s calls.
+
+    The protocol (one save per base URL; the key as ``Authorization: Bearer``; the toolkit's
+    version as ``X-FK-Toolkit``, so a gateway can name the release it wants):
+
+    - ``GET hello`` -> ``{"save", "factorio", "toolkit"}``;
+    - ``POST rcon`` ``{"cmd": ...}`` -> ``{"reply": ...}``: the command, journaled;
+    - ``GET out/<path>[?remove=1]`` -> an answer file under script-output (404: not there yet);
+    - ``GET save`` -> the save as it stands (a zip), for ``fk replica``.
+    """
+
+    def __init__(self, url=None, key=None, timeout=TIMEOUT):
+        self.url = (url or os.environ.get("FK_GATEWAY") or "").rstrip("/")
+        if not self.url:
+            raise LinkError("FK_LINK=gateway needs FK_GATEWAY, the shared save's URL "
+                            "(https://HOST/v1/saves/NAME)")
+        self.key = key if key is not None else _gateway_key()
+        self.timeout = timeout
+        status, body = gateway_get("hello", self.url, self.key, timeout)
+        if status != 200:
+            raise LinkError(f"gateway {self.url}: no hello ({status})")
+        self.hello = json.loads(body.decode("utf-8") or "{}")
+
+    def call(self, cmd):
+        if cmd.startswith("/sc ") or cmd.startswith("/silent-command "):
+            assert_safe(cmd)
+        status, body = gateway_post("rcon", {"cmd": cmd}, self.url, self.key, self.timeout)
+        if status != 200:
+            raise LinkError(f"gateway {self.url}: rcon answered {status}")
+        return json.loads(body.decode("utf-8")).get("reply", "")
+
+    def lua(self, body):
+        """Run Lua silently; its rcon.print output is the reply."""
+        return self.call("/sc " + lua_one_line(body))
+
+    def answer(self, rel, remove=False):
+        """An answer file (``fk5/<tag>.json``) as bytes, or None when it isn't there."""
+        status, body = gateway_get("out/" + urllib.parse.quote(rel.replace(os.sep, "/")),
+                                   self.url, self.key, max(self.timeout, 60.0),
+                                   {"remove": 1} if remove else None)
+        return body if status == 200 else None
+
+    def close(self):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+
+def read_answer(r, rel, what, keep=True, wait=None):
+    """The game's answer file ``rel`` (under script-output, e.g. ``fk5/snap.json``) as JSON: from
+    the gateway for a ``Relay``, else from ``OUT_DIR``. The game writes it on its own thread
+    after the reply, so wait for it, and for its JSON to be whole, up to ``wait`` seconds
+    (``FILE_WAIT``). ``keep=False`` removes it once read (best effort)."""
+    deadline = time.monotonic() + (FILE_WAIT if wait is None else wait)
+    relay = isinstance(r, Relay)
+    path = None if relay else os.path.join(OUT_DIR, *rel.split("/"))
+    while True:
+        try:
+            if relay:
+                raw = r.answer(rel)
+                if raw is None:
+                    raise OSError(f"{rel} not on the gateway yet")
+                data = json.loads(raw.decode("utf-8"))
+            else:
+                with open(path, encoding="utf-8") as fh:
+                    data = json.load(fh)
+            break
+        except (OSError, ValueError) as e:
+            if time.monotonic() >= deadline:
+                raise LinkError(f"{what}: the game's answer {path or rel} is not there or not "
+                                f"whole after {FILE_WAIT if wait is None else wait:.0f} s ({e})")
+            time.sleep(0.2)
+    if not keep:
+        try:
+            if relay:
+                r.answer(rel, remove=True)
+            else:
+                os.remove(path)
+        except (OSError, LinkError):
+            pass
+    return data
+
+
 def _q(s):
     return json.dumps(str(s))
 
@@ -222,6 +388,10 @@ for _, e in pairs(s.find_entities_filtered{{area = {_area(area)}, type = {_SKIP}
   local bb = e.bounding_box
   row.box = {{bb.left_top.x, bb.left_top.y, bb.right_bottom.x, bb.right_bottom.y}}
   if e.last_user then row.lu = e.last_user.name end
+  if not g and e.to_be_upgraded() then
+    local okt, tg = pcall(e.get_upgrade_target)
+    row.up = okt and tg and tg.name or true
+  end
   if e.health and e.max_health and e.max_health > 0 then row.hp = e.health / e.max_health end
   if t == 'assembling-machine' or t == 'furnace' then
     local ok, r = pcall(e.get_recipe)
@@ -551,6 +721,69 @@ for _, g in pairs(s.find_entities_filtered{{area = {_area(area)}, type = 'entity
   end
 end
 rcon.print(n .. ' ' .. failed)
+"""
+
+
+def lua_destroy_list(surface, things):
+    """Where things are free (47-cleanpaste): destroy ``things`` [(name, x, y)] where they stand,
+    a ghost of the name on that position too; -> how many. The free path's answer to
+    ``lua_decon_list``: nothing orders robots there."""
+    rows = ",".join(f"{{{_q(n)},{float(x)},{float(y)}}}" for n, x, y in things)
+    return f"""
+local s = game.get_surface({_q(surface)})
+local n = 0
+for _, t in pairs({{{rows}}}) do
+  for _, e in pairs(s.find_entities_filtered{{position = {{t[2], t[3]}}}}) do
+    if e.valid and (e.name == t[1] or (e.name == 'entity-ghost' and e.ghost_name == t[1])) then
+      e.destroy() n = n + 1
+    end
+  end
+end
+rcon.print(n)
+"""
+
+
+def lua_unmark(surface, area):
+    """Where things are free (47-cleanpaste): the deconstruction marks a superforced paste left
+    on what stood in a ghost's way are noise (no robots come), and a marked pump or pipe looks
+    stuck to a player: cancel them in ``area``; -> how many."""
+    return f"""
+local s = game.get_surface({_q(surface)})
+local n = 0
+for _, e in pairs(s.find_entities_filtered{{area = {_area(area)}, to_be_deconstructed = true}}) do
+  if e.valid and e.cancel_deconstruction(e.force) then n = n + 1 end
+end
+rcon.print(n)
+"""
+
+
+def lua_fulfil(surface, area):
+    """Where things are free (47-cleanpaste): a revived ghost's item requests (a machine's
+    modules, a blueprint's insert plan) stand as an item-request proxy that robots would answer;
+    none come here, so each proxy's plan is put into its target's inventories as the plan names
+    them and the proxy destroyed; -> "proxies items missed" (missed: a stack the target's
+    inventory refused)."""
+    return f"""
+local s = game.get_surface({_q(surface)})
+local n, k, missed = 0, 0, 0
+for _, p in pairs(s.find_entities_filtered{{area = {_area(area)}, type = 'item-request-proxy'}}) do
+  local e = p.valid and p.proxy_target
+  if e and e.valid then
+    for _, plan in pairs(p.insert_plan or {{}}) do
+      local id = plan.id
+      local name = type(id) == 'table' and id.name or id
+      local q = type(id) == 'table' and id.quality or nil
+      for _, at in pairs((plan.items or {{}}).in_inventory or {{}}) do
+        local inv = e.get_inventory(at.inventory)
+        local st = inv and inv[(at.stack or 0) + 1]
+        if st and st.set_stack{{name = name, quality = q, count = at.count or 1}} then k = k + (at.count or 1)
+        else missed = missed + 1 end
+      end
+    end
+    p.destroy() n = n + 1
+  end
+end
+rcon.print(n .. ' ' .. k .. ' ' .. missed)
 """
 
 
@@ -1313,15 +1546,10 @@ def read_output(rcon, lua, tag, what, keep=True):
     n = rcon.lua(lua)
     if not n.strip().isdigit():
         raise LinkError(f"{what} failed: {n.strip()[:300]}")
-    path = os.path.join(OUT_DIR, "fk5", f"{tag}.json")
-    with open(path, encoding="utf-8") as fh:
-        data = json.load(fh)
-    if not keep:
-        try:
-            os.remove(path)
-        except OSError:
-            pass
-    return data
+    # 46-pairbox: the game writes the file on its own thread after the reply, and a big one over
+    # a network share (the T6 flower's paste answer, 8.8 MB, 48000 ghosts) lands a second or two
+    # later: read_answer waits for it (3.3: through the gateway for a Relay)
+    return read_answer(rcon, f"fk5/{tag}.json", what, keep=keep)
 
 
 def snapshot(rcon, surface, area, tag="snap", keep=True):

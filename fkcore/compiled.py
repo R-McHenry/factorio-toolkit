@@ -53,7 +53,9 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
            "old_lines", "status_lines"]
 
 #: the router generation a stored unit was laid by: a change to what the router lays for the
-#: same inside raises it, and every stored unit is laid again once (3.1: one store, one version)
+#: same inside raises it, and every stored unit is laid again once (3.1: one store, one version;
+#: 3.1.4: an entry holds the unit whole, its fluid nets included; 4.0: pairs, wide nets and
+#: plain nets of several drivers through the lane search)
 ROUTER = "4.0"
 
 
@@ -113,13 +115,8 @@ class Store:
                 return entry_path(store, module, key)
         return None
 
-    def load(self, module, key):
-        """The stored ``nets`` of ``module`` under ``key`` (the unit's unturned frame terms), or
-        None: not stored, laid by another ROUTER, or holding an entity the force can't build
-        (``refused``)."""
-        path = self.find(module, key)
-        if path is None:
-            return None
+    def _read(self, path):
+        """An entry's JSON, read once; None when it can't be read."""
         data = self._data.get(path)
         if data is None:
             try:
@@ -127,6 +124,25 @@ class Store:
                     data = self._data[path] = json.load(fh)
             except (OSError, ValueError):
                 return None
+        return data
+
+    def inputs(self, module, key):
+        """The stored ``inputs`` of ``module`` under ``key`` ({} when none), whatever ROUTER laid
+        it: what the key covered, for the reader (``route._store_differs``)."""
+        path = self.find(module, key)
+        if path is None:
+            return {}
+        data = self._read(path)
+        return (data or {}).get("inputs") or {}
+
+    def load(self, module, key):
+        """The stored ``nets`` of ``module`` under ``key`` (the unit's unturned frame terms), or
+        None: not stored, laid by another ROUTER, or holding an entity the force can't build
+        (``refused``)."""
+        path = self.find(module, key)
+        if path is None:
+            return None
+        data = self._read(path)
         if not isinstance(data, dict) or data.get("router") != ROUTER:
             return None
         nets = data.get("nets") or {}

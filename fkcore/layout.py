@@ -13,6 +13,14 @@ consumers, the nearest driver per consumer, plus the MST over the drivers when i
 ``w_n`` is the net's weight in belts from the rate model; ``u_t`` how many relaxed routes (in
 belts) pass tile t, traced back along the walk fields. No entity is placed.
 
+The attach rules, the same in Python and in the kernel: (1) a machine's attach group is the ring
+two tiles out, a tile usable when it and its inward neighbour (the inserter's tile) are free; (2) a
+one-tile attach (a belt end, a port) takes no other instance's one-tile attach tile, and the tile
+beyond it, away from the footprint, is free and inside the box; (3) a ``lanes A | B`` pair is one
+net; (4) the sweeps cap is 150; (5) a pair's consumer belt end has a straight run of ``SpecNet.stem``
+free tiles beyond it, none a belt end: the room the pair's trunk root needs. The number comes
+from ``fkcore.lanephys.STEM`` through the spec (``build_spec``); the loop reads only the spec.
+
 A **sweep** offers every movable instance its neighbours' positions (+-s and +-2s tiles along each
 axis, the four rotations; overlaps, the plot's edge and a covered attach tile are hard) and takes
 the move that lowers L most. After a sweep lambda steps up where routes crowd (``alpha`` per belt
@@ -25,6 +33,13 @@ FK_NATIVE=0 forces Python, FK_NATIVE=check runs both and raises on a difference.
 The command prints one source line per instance it placed, in the file's own syntax, and a
 routability report; ``--write`` puts the hints into the file. Nothing else in the build changes:
 ``place`` still reads the hints. Stdlib only; the kernel is a speed-up.
+
+``--from OUT`` (PLAN-ORGANIC R2, the loop's reading side) reads the last build's output and runs
+the round from it: each net's real carriers (the design database's net files) stand for its
+relaxed estimate in the report (real -> estimated), the negotiation's history (``pressure.json``,
+written when the route step negotiated) seeds the price field so an instance on a fought-over
+corridor is pushed first, and the placed instances move (as ``--all``). The tool never runs the
+build: ``fk layout --from out --write``, then ``fk build``, is the loop (R3), by hand.
 """
 from __future__ import annotations
 
@@ -70,10 +85,13 @@ class SpecInst:
 
 @dataclass
 class SpecNet:
-    """One net: ``weight`` in belts, ``terms`` [(instance index, group index, driver)]."""
+    """One net: ``weight`` in belts, ``terms`` [(instance index, group index, driver)]; ``stem``
+    the free tiles each consumer belt end (a one-tile group) demands straight beyond it (0: none;
+    a ``lanes A | B`` pair: ``lanephys.STEM``, filled by ``build_spec``)."""
     name: str
     weight: int
     terms: list
+    stem: int = 0
 
 
 @dataclass
@@ -92,6 +110,9 @@ class Spec:
     insts: list             # [SpecInst]
     nets: list              # [SpecNet]
     params: Params = field(default_factory=Params)
+    #: [((x, y), milli-tiles)]: where the price field lambda starts above zero (the last build's
+    #: fought-over tiles, ``--from``); the loop raises and decays it from there as from zero
+    price: list = field(default_factory=list)
 
 
 @dataclass
@@ -121,8 +142,22 @@ class _State:
             i = self.idx(t)
             if i is not None:
                 self.owner[i] = -2
+        for t, p in getattr(spec, "price", None) or ():
+            i = self.idx(t)
+            if i is not None and int(p) > self.price[i]:
+                self.price[i] = int(p)
         self.pinned = {}           # tile -> instance whose one-tile attach (a belt end, a port) it is:
                                    # no footprint there, and no other one-tile attach on it
+        # (instance, group) -> the straight run of free tiles its belt end demands beyond itself:
+        # the longest stem of the nets it consumes (rule 5)
+        self.stem_of = {}
+        for net in spec.nets:
+            stem = int(getattr(net, "stem", 0) or 0)
+            if stem <= 0:
+                continue
+            for i, g, drv in net.terms:
+                if not drv:
+                    self.stem_of[(i, g)] = max(self.stem_of.get((i, g), 0), stem)
 
     def idx(self, t):
         x, y = t[0] - self.x0, t[1] - self.y0
@@ -159,8 +194,8 @@ class _State:
             return (tx, ty - step)
         return None
 
-    def usable(self, i, at, g, t, moving=False):
-        """Ring tile ``t`` of group ``g`` (its tiles) of instance ``i`` at ``at`` can take an
+    def usable(self, i, at, gi, t, moving=False):
+        """Ring tile ``t`` of group ``gi`` (its index) of instance ``i`` at ``at`` can take an
         attach: free, and (a ring, not a one-tile belt end) its inward neighbour free too, so an
         inserter can stand between the belt and the machine. ``moving``: the instance's own tiles
         count as free (it is leaving them)."""
@@ -168,13 +203,22 @@ class _State:
         k = self.idx(t)
         if k is None or self.owner[k] not in ok:
             return False
-        if len(g) == 1:
+        if len(self.spec.insts[i].shapes[at[2]][1][gi]) == 1:
             # a belt end on another instance's belt end or a port's tile is a zero-length belt the
             # router cannot lay (a pair needs a trunk): leave a tile between; and the tile beyond
             # it, where its belt arrives or goes on, is free and inside the box
             if self.pinned.get(t, i) != i:
                 return False
             o = self.inward(i, at, t, -1)
+            # rule 5: a pair's consumer belt end has ``stem`` free tiles straight beyond it, none
+            # another's belt end: the trunk's root, its back and the belt ahead of it
+            for step in range(1, self.stem_of.get((i, gi), 0) + 1):
+                s = self.inward(i, at, t, -step)
+                if s is None:
+                    break
+                ks = self.idx(s)
+                if ks is None or self.owner[ks] not in ok or self.pinned.get(s, i) != i:
+                    return False
         else:
             o = self.inward(i, at, t)
         if o is not None:
@@ -191,8 +235,8 @@ class _State:
             if k is None or self.owner[k] not in (-1, i) or self.pinned.get(t, i) != i:
                 return False
         own = set(self.tiles(i, at))
-        for g in self.groups(i, at):
-            if not any(t not in own and self.usable(i, at, g, t, True) for t in g):
+        for gi, g in enumerate(self.groups(i, at)):
+            if not any(t not in own and self.usable(i, at, gi, t, True) for t in g):
                 return False
         return True
 
@@ -223,7 +267,7 @@ class _State:
             return []
         at = self.at[i]
         group = self.groups(i, at)[g]
-        out = [t for t in group if self.usable(i, at, group, t)]
+        out = [t for t in group if self.usable(i, at, g, t)]
         out.sort()
         return out
 
@@ -485,8 +529,24 @@ def _flatten(spec):
             (int(p.sweeps), int(p.alpha), int(p.decay), int(p.reach), [int(s) for s in p.steps]))
 
 
+def _stems(spec):
+    """The per-net stem demands for the kernel, or None when no net has one (the kernel's
+    argument shape before rule 5)."""
+    stems = [int(getattr(n, "stem", 0) or 0) for n in spec.nets]
+    return stems if any(stems) else None
+
+
 def _place_native(spec):
-    at, before, after, hot, sweeps, unreached = _native.place(*_flatten(spec))
+    args = _flatten(spec)
+    kw = {}                      # the optional arguments only when they say something: the old
+    stems = _stems(spec)         # kernel's shape still works without them
+    if stems:
+        kw["stems"] = stems
+    price = [((int(t[0]), int(t[1])), int(p)) for t, p in (getattr(spec, "price", None) or ())
+             if int(p) > 0]
+    if price:
+        kw["price"] = price
+    at, before, after, hot, sweeps, unreached = _native.place(*args, **kw)
     return Result([None if a is None else tuple(a) for a in at], list(before), list(after),
                   [(tuple(t), u) for t, u in hot], sweeps, [tuple(e) for e in unreached])
 
@@ -520,13 +580,18 @@ def _ring(w, h):
         + [(-2, y) for y in range(h)] + [(w + 1, y) for y in range(h)]
 
 
-def _shapes(frag):
+def _shapes(frag, frame=None):
     """``shapes`` of a fragment: per rotation the turned frame's tiles and its attach groups, with
-    the (role name, attach index, side) of each group (the same for every rotation)."""
+    the (role name, attach index, side) of each group (the same for every rotation). 41-hull:
+    ``frame`` (a sealed instance's ``expand.own_frame``, a polygon) gives the footprint per
+    rotation as the frame turned; None, or a box, is the fragment's box as before."""
     shapes, meta = [], []
     for rot in range(4):
         w, h = frag.size if rot % 2 == 0 else frag.size[::-1]
-        tiles = [(x, y) for y in range(h) for x in range(w)]
+        if frame is not None and not frame.is_box:
+            tiles = sorted(frame.turn(rot), key=lambda t: (t[1], t[0]))
+        else:
+            tiles = [(x, y) for y in range(h) for x in range(w)]
         groups, m = [], []
         for name in sorted(frag.roles):
             role = frag.roles[name]
@@ -621,6 +686,174 @@ def _weights(flat, cat):
     return {n: max(1, int(math.ceil(r / per - 1e-9))) for n, r in out.items()}
 
 
+def _placed_map(flat, cat, path, frames):
+    """The affine map of module instance ``path``'s own (unturned) frame into the factory frame,
+    as the build places it (``expand._origin``: each module's turn about its frame, then its
+    hint, innermost first): -> ((ox, oy), (ex, ey), (fx, fy)) with a local tile (x, y) landing on
+    origin + x * e + y * f; None when the instance or a module round it has no ``@`` hint."""
+    from .expand import _module_frame, _turn_box
+    parts = path.split("/")
+    for i in range(len(parts), 0, -1):
+        if flat.insts["/".join(parts[:i])].hints.get("at") is None:
+            return None
+
+    def land(tx, ty):
+        box = (tx, ty, tx + 1, ty + 1)
+        for i in range(len(parts), 0, -1):
+            mod = "/".join(parts[:i])
+            mx, my, mr = flat.insts[mod].hints["at"]
+            mr = int(mr) % 4
+            if mr:
+                box = _turn_box(box, mr, _module_frame(flat, mod, cat, frames))
+            box = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
+        return int(round(box[0])), int(round(box[1]))
+
+    o, a, b = land(0, 0), land(1, 0), land(0, 1)
+    return o, (a[0] - o[0], a[1] - o[1]), (b[0] - o[0], b[1] - o[1])
+
+
+@dataclass
+class InstanceGround:
+    """65-cliff: the world ground under a module's placed instances, in its own frame.
+    ``blocked`` the union of every placed instance's blocked tiles; ``kinds`` {kind: tiles} of
+    them (cliff, water, other, entities); ``placed`` the instance paths read, ``unplaced`` those
+    with no ``@`` (the ground under them unknown), ``unknown`` tiles of the frame outside the
+    terrain's area, ``terrain`` its name."""
+    blocked: frozenset
+    kinds: dict
+    placed: list
+    unplaced: list
+    unknown: int
+    terrain: str
+
+    def line(self, module, size):
+        """The report line: where the ground was read and what it blocks."""
+        w, h = size
+        if not self.placed:
+            return (f"ground {self.terrain}: no instance of {module} is placed (no @ hint on it or "
+                    f"a module round it): the layout does not see the ground")
+        kinds = ", ".join(f"{k} {n}" for k, n in sorted(self.kinds.items()) if n)
+        who = ", ".join(self.placed[:4]) + (" ..." if len(self.placed) > 4 else "")
+        s = "" if len(self.placed) == 1 else "s"
+        out = (f"ground {self.terrain} under {len(self.placed)} instance{s} of {module} ({who}): "
+               f"{len(self.blocked)} of the frame's {w * h} tiles blocked"
+               + (f" ({kinds})" if kinds else ""))
+        if len(self.placed) > 1:
+            out += ", the union of the instances' ground"
+        if self.unplaced:
+            out += f"; {len(self.unplaced)} unplaced instance{'s' if len(self.unplaced) != 1 else ''} not read"
+        if self.unknown:
+            out += f"; {self.unknown} tiles outside the terrain's area: unknown ground"
+        return out
+
+
+def instance_ground(flat, cat, module, terrain, place, name):
+    """The ground under every placed instance of module type ``module`` (``terrain`` a
+    ``terrain.Terrain``, ``place`` the surface plot the design ``flat`` stands on, ``name`` the
+    terrain's name), mapped into the module's own frame (its declared size): -> InstanceGround.
+    Several instances share one source, so the layout keeps off the union of their ground."""
+    from . import terrain as terrainmod
+    paths = sorted(p for p, i in flat.insts.items() if i.module == module)
+    if not paths or flat.insts[paths[0]].size is None:
+        return None
+    w, h = (int(v) for v in flat.insts[paths[0]].size)
+    fsize = terrainmod.frame_size(place)
+    landfill = terrainmod._pack.landfill()
+    kinds_of = (("cliff", terrain.cliff_tiles), ("water", frozenset() if landfill else terrain.water),
+                ("other", terrain.other), ("entities", terrain.entities))
+    ax0, ay0, ax1, ay1 = terrain.area
+    blocked, kinds, placed, unplaced, unknown = set(), {}, [], [], set()
+    frames = {}
+    for path in paths:
+        m = _placed_map(flat, cat, path, frames)
+        if m is None:
+            unplaced.append(path)
+            continue
+        placed.append(path)
+        (ox, oy), (ex, ey), (fx, fy) = m
+        for ly in range(h):
+            for lx in range(w):
+                tile = (ox + lx * ex + ly * fx, oy + lx * ey + ly * fy)
+                wx, wy = terrainmod.from_frame(tile, place, fsize)
+                if not (ax0 <= wx < ax1 and ay0 <= wy < ay1):
+                    unknown.add((lx, ly))
+                    continue
+                if (wx, wy) not in terrain.blocked:
+                    continue
+                blocked.add((lx, ly))
+                for kind, tiles in kinds_of:
+                    if (wx, wy) in tiles:
+                        kinds.setdefault(kind, set()).add((lx, ly))
+                        break
+    return InstanceGround(frozenset(blocked), {k: len(v) for k, v in kinds.items()}, placed,
+                          unplaced, len(unknown), name)
+
+
+def footprint_ground(path, flat, cat, module=None, plot=None, avoid="", within=""):
+    """PLAN-FOOTPRINT wave 2: ``fk layout --avoid EXPR`` / ``--within EXPR`` as tiles of the
+    layout's frame (the top level's plot frame, or module mode's own frame under every placed
+    instance of ``module``, as ``instance_ground`` maps it). ``avoid``: the tiles over the
+    footprint; ``within``: the frame's tiles off it (the top level needs its plot). -> (frozenset
+    of tiles nothing may cover, lines). The footprint is in surface tiles (``fk fp``); a design
+    with no plot reads them as its own frame's."""
+    from . import footprint as fpmod, terrain as terrainmod, territory
+    if not (avoid or within):
+        return frozenset(), []
+    src = fpmod.Sources(os.path.dirname(os.path.abspath(path)), cat)
+    place = territory.surface_terrain(path)[0]
+    fsize = terrainmod.frame_size(place) if place is not None else None
+
+    def world(t):
+        return terrainmod.from_frame(t, place, fsize) if place is not None else t
+
+    out, lines = set(), []
+    for mode, expr in (("avoid", avoid), ("within", within)):
+        if not expr:
+            continue
+        try:
+            f = fpmod.evaluate(str(expr), src)
+        except fpmod.FootprintError as exc:
+            raise ValueError(f"--{mode} {expr}: {exc}") from None
+        if not f and mode == "within":
+            raise ValueError(f"--within {expr}: the footprint is empty")
+        lines += [f"--{mode}: note: {n}" for n in dict.fromkeys(src.notes)]
+        got = set()
+        if module:
+            paths = sorted(p for p, i in flat.insts.items() if i.module == module)
+            if not paths or flat.insts[paths[0]].size is None:
+                raise ValueError(f"--{mode}: {module} declares no size")
+            w, h = (int(v) for v in flat.insts[paths[0]].size)
+            frames, n = {}, 0
+            for p in paths:
+                m = _placed_map(flat, cat, p, frames)
+                if m is None:
+                    continue
+                n += 1
+                (ox, oy), (ex, ey), (fx, fy) = m
+                for ly in range(h):
+                    for lx in range(w):
+                        wt = world((ox + lx * ex + ly * fx, oy + lx * ey + ly * fy))
+                        if (wt in f) == (mode == "avoid"):
+                            got.add((lx, ly))
+            if not n:
+                lines.append(f"--{mode} {expr}: no instance of {module} is placed: the "
+                             "footprint read as the module's own frame")
+                got = set(f) if mode == "avoid" else \
+                    {(x, y) for y in range(h) for x in range(w) if (x, y) not in f}
+        elif mode == "avoid":
+            got = {terrainmod.to_frame(t, place, fsize) for t in f} if place is not None \
+                else set(f)
+        else:
+            if plot is None:
+                raise ValueError("--within at the top level needs the plot (the surface file's "
+                                 "place line, or --plot WxH)")
+            got = {(x, y) for y in range(int(plot[1])) for x in range(int(plot[0]))
+                   if world((x, y)) not in f}
+        lines.append(f"--{mode} {expr}: {f.area} tiles; {len(got)} tiles of the frame kept clear")
+        out |= got
+    return frozenset(out), lines
+
+
 @dataclass
 class Built:
     """A spec with what the command needs to print it back: ``paths`` the instance path per spec
@@ -633,14 +866,32 @@ class Built:
     box_from: str
 
 
-def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Built:
+def _over(shapes, at, tiles):
+    """How many of ``tiles`` the footprint of ``shapes`` at ``at`` (x, y, rot) covers."""
+    if at is None or not tiles:
+        return 0
+    x, y, rot = at
+    return sum(1 for dx, dy in shapes[int(rot) % 4][0] if (x + dx, y + dy) in tiles)
+
+
+def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, ground=None,
+               keep_out=frozenset()) -> Built:
     """The spec of ``flat``'s top-level instances (or of the first instance of module type
     ``module``, inside its declared frame, its ports as fixed terminals). ``plot`` (w, h) is the
-    top level's box when given; else a square with room for three times the instances' area."""
-    from .expand import fragment_of, _port_tile, _port_choice, ports_of
+    top level's box when given; else a square with room for three times the instances' area.
+
+    65-cliff: ``ground`` (an :class:`InstanceGround`, module mode) is the world ground under the
+    module's placed instances in its own frame: its tiles are blocked like the ground outside a
+    polygon frame. A port on it, or a fixed child over it, is a note (a check line, the layout
+    still runs); a movable child whose hint stands on it starts afresh (``manhattan_start``).
+
+    PLAN-FOOTPRINT wave 2: ``keep_out`` (tiles of the frame, ``footprint_ground``) is blocked
+    as the ground is, but a port's own tile."""
+    from .expand import fragment_of, _port_tile, _port_choice, ports_of, own_frame
     from .fragments import FragmentError
     notes, insts, paths = [], [], []
     scope = ""
+    blocked = []
     if module:
         scope = next((p for p, i in flat.insts.items() if i.module == module), None)
         if scope is None:
@@ -649,6 +900,21 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
             raise ValueError(f"{module} declares no size: a module is laid out inside its frame")
         w, h = flat.insts[scope].size
         box, box_from = (0, 0, int(w), int(h)), f"the frame of {module}"
+        own = own_frame(flat.insts[scope])
+        if own is not None and not own.is_box:
+            # 41-hull: inside a polygon frame, what the box holds outside the shape is the
+            # parent's ground: blocked for the layout
+            blocked = sorted(set(own.clip(box).tiles()) ^ {(x, y) for y in range(int(h))
+                                                                 for x in range(int(w))})
+            box_from = f"the shape of {module} ({own.area} tiles in its {int(w)}x{int(h)} box)"
+        if ground is not None:
+            notes.append(ground.line(module, (int(w), int(h))))
+            if ground.blocked:
+                blocked = sorted(set(blocked) | set(ground.blocked))
+    on_ground = frozenset(ground.blocked) if module and ground is not None else frozenset()
+    if keep_out:
+        on_ground |= frozenset(keep_out)
+    port_tiles = set()
     children = flat.scopes.get(scope, {})
     terms = {}                                   # net -> [(inst index, group, driver)]
     lane_of = getattr(flat, "lane_of", {}) or {}
@@ -665,7 +931,12 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
             size = tuple(inst.literal[1])
             shapes = [([(x, y) for y in range(size[1] if r % 2 == 0 else size[0])
                         for x in range(size[0] if r % 2 == 0 else size[1])], []) for r in range(4)]
-            insts.append(SpecInst(path, shapes, tuple(int(v) for v in inst.hints["at"]), False))
+            at = tuple(int(v) for v in inst.hints["at"])
+            over = _over(shapes, at, on_ground)
+            if over:
+                notes.append(f"on-ground {path}: a Literal stays where its file puts it, over "
+                             f"{over} blocked tiles of the ground")
+            insts.append(SpecInst(path, shapes, at, False))
             paths.append(path)
             continue
         if inst.module is not None and inst.size is None:
@@ -683,13 +954,25 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
             except FragmentError as exc:
                 notes.append(f"skip {path}: {exc}")
                 continue
-            shapes, meta = _shapes(frag)
+            # 41-hull: a sealed instance's footprint is its frame per rotation (a polygon's
+            # tiles), not its box
+            shapes, meta = _shapes(frag, own_frame(inst) if inst.module is not None else None)
             size = frag.size
         at = inst.hints.get("at")
         at = None if at is None else tuple(int(v) for v in at)
         movable = at is None or all_
         if not any(binding.get(role) for role, _ai, _side in meta) and at is not None:
             movable = False                      # nothing pulls it: it stays where it is
+        over = _over(shapes, at, on_ground)
+        if over and movable:
+            # 65-cliff: its hint stands on the ground under the instance (a cliff line the paper
+            # layout never saw): it starts afresh, nearest its partners on free ground
+            notes.append(f"on-ground {path}: its {hint_text(at)} covers {over} blocked tiles of the "
+                         f"ground; placed afresh")
+            at = None
+        elif over:
+            notes.append(f"on-ground {path}: its {hint_text(at)} covers {over} blocked tiles of the "
+                         f"ground; fixed by its hint (--all moves it)")
         idx = len(insts)
         insts.append(SpecInst(path, shapes, at, movable))
         paths.append(path)
@@ -706,14 +989,20 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
                 # together, so their shared tiles are no crowding)
                 terms.setdefault(lane_of.get(part, part), []).append((idx, g, side == "out"))
     if module:
-        w, h = flat.insts[scope].size
+        frame = own_frame(flat.insts[scope])
         for key in ports_of(flat, scope):
             port = flat.ports[key]
             try:
-                x, y, _out = _port_tile(port, int(w), int(h), _port_choice(flat, key))
+                x, y, _out = _port_tile(port, frame, _port_choice(flat, key))
             except FragmentError as exc:
                 notes.append(f"skip port {key}: {exc}")
                 continue
+            if (x, y) in on_ground:
+                # 65-cliff: the port's tile is on the ground's blocked tiles: no belt can meet it
+                # there; the net's end is unreached until the port moves (or the frame does)
+                notes.append(f"port-on-ground {key}: its tile {x},{y} in the frame is blocked "
+                             f"ground; move the port (@side[pos]) or the frame")
+            port_tiles.add((x, y))
             idx = len(insts)
             insts.append(SpecInst(key, [([], [[(x, y)]])] * 4, (0, 0, 0), False))
             paths.append(None)
@@ -736,11 +1025,18 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None) -> Bu
             side = int(math.ceil(math.sqrt(3 * area))) + 2
             box, box_from = (0, 0, max(x1, side), max(y1, side)), "room for the instances"
     weights = _weights(flat, cat)
-    for pair in set(lane_of.values()):
+    pairs = set(lane_of.values())
+    for pair in pairs:
         weights[pair] = max(weights.get(p, 1) for p in pair.split("|"))
-    nets = [SpecNet(n, weights.get(n, 1), ts) for n, ts in sorted(terms.items())
+    # rule 5: a pair's consumer belt ends keep the trunk root's room straight beyond them; the
+    # number is lane physics (``lanephys.STEM``), read here and nowhere in the loop
+    from . import lanephys
+    nets = [SpecNet(n, weights.get(n, 1), ts, lanephys.STEM if n in pairs else 0)
+            for n, ts in sorted(terms.items())
             if any(d for _i, _g, d in ts) and any(not d for _i, _g, d in ts)]
-    spec = Spec(box, [], insts, nets, params or Params())
+    if keep_out:
+        blocked = sorted(set(blocked) | (set(keep_out) - port_tiles))
+    spec = Spec(box, blocked, insts, nets, params or Params())
     return Built(spec, paths, notes, scope, box_from)
 
 
@@ -829,6 +1125,60 @@ def _module_file(path, module):
     return None
 
 
+# -- the last build's facts (PLAN-ORGANIC R2, the reading side) --------------------------------
+_CARRIERS = ("transport-belt", "underground-belt", "splitter")
+_ROUTED = ("routed", "kept", "patched")
+
+
+def real_costs(built, out, factory):
+    """{spec net index: carriers} the last build laid for the spec's nets, read from the design
+    database's net files (``out/design/<factory>/nets``, ``fkcore.design``: the status and the
+    carriers the route step wrote per net, under the names the spec uses, at the top level and in
+    module mode alike). A net it routed counts its belts, underground ends and splitters (0 when
+    its ends met and nothing was laid); one it did not route (unrouted, held, skipped) or never
+    saw is left out and keeps its estimate. Nothing is run: the build's output is read as it
+    stands. -> (real, {spec net index: why} of the nets left out, the folder read)."""
+    from . import design
+    recs = design.read_all(out, factory)
+    real, left = {}, {}
+    for k, net in enumerate(built.spec.nets):
+        rec = recs.get(net.name)
+        if rec is None:
+            left[k] = "not in the last build"
+        elif rec["status"] in _ROUTED:
+            real[k] = sum(1 for e in rec["ents"] if e.name.endswith(_CARRIERS))
+        else:
+            left[k] = rec["status"]
+    return real, left, f"{os.path.basename(os.path.normpath(out))}/design/{factory}/nets"
+
+
+def pressure_seed(built, out, factory, alpha):
+    """[((x, y), milli-tiles)]: where the price field starts for ``--from``: the negotiation's
+    history of the unit the spec lays out (``design.read_pressure``; the record's tiles are in
+    the unit's own frame, the spec's box), ``alpha`` (what a sweep adds per belt of overuse) per
+    round a tile was fought over. -> (seeds, one line saying what was read)."""
+    from . import compiled, design
+    rec = design.read_pressure(out, factory).get(built.scope)
+    if rec is None:
+        return [], ("no negotiation record" + (f" of {built.scope}" if built.scope else "")
+                    + " (a build with FK_NEGOTIATE=1 writes design/" + factory
+                    + "/pressure.json): the price field starts at zero")
+    x0, y0 = built.spec.box[0], built.spec.box[1]
+    seeds = [((int(x) + x0, int(y) + y0), int(round(float(v) * alpha)))
+             for x, y, v in rec.get("tiles", ())]
+    seeds = [(t, p) for t, p in seeds if p > 0]
+    rounds = f"{rec.get('rounds')} negotiation round{'s' if rec.get('rounds') != 1 else ''}"
+    if seeds:
+        note = f"{len(seeds)} tiles fought over in {rounds} seed the price field"
+    else:
+        note = f"no tile fought over in its {rounds}: the price field starts at zero"
+    if built.scope and rec.get("key") and rec.get("module"):
+        cur = compiled.current(out, rec["module"])
+        if cur is not None and cur != rec["key"]:
+            note += " (the unit's inside changed since: the store's current key differs)"
+    return seeds, note
+
+
 # -- the command ----------------------------------------------------------------------------------
 def _plot_of(path, flat):
     """(w, h) of this module's plot from the surface file beside the design, or None."""
@@ -845,17 +1195,62 @@ def _plot_of(path, flat):
     return None
 
 
-def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=None, plot=None):
+def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=None, plot=None,
+                from_out=None, avoid="", within=""):
     """-> (the report lines, exit code). The report: a head line, one source line per instance
-    placed, the check lines, the routability report, the timing line."""
+    placed, the check lines, the routability report, the timing line. ``from_out`` (the last
+    build's ``out`` folder): the round runs from that build: its real carriers per net stand for
+    the relaxed ``before`` in the report (real -> estimated; a net it did not route keeps its
+    estimate), its negotiation history seeds the price field, and the placed instances move
+    (``all_``)."""
     if plot is None and not module:
         plot = _plot_of(path, flat)
-    params = Params() if sweeps is None else Params(sweeps=int(sweeps))
+    # PLAN-FOOTPRINT wave 2: --avoid / --within footprints, as tiles of the frame laid out
     try:
-        built = build_spec(flat, cat, module, all_, plot, params)
+        keep_out, fp_lines = footprint_ground(path, flat, cat, module, plot, avoid, within)
     except ValueError as exc:
         return [f"layout {flat.name}: {exc}"], 2
+    # PLAN-ORGANIC part T: a scope that holds sealed modules without a hint is the world placer's
+    # (fkcore.territory: seeds with an area need, their territories a power diagram); the
+    # instance placer below keeps everything else
+    from . import territory
+    scope = territory.world_scope(flat, module, all_)
+    if scope is not None:
+        got, code = territory.layout_world(path, flat, cat, scope, all_, write, sweeps, plot,
+                                           keep_out)
+        return got[:1] + [f"  {ln}" for ln in fp_lines] + got[1:], code
+    params = Params() if sweeps is None else Params(sweeps=int(sweeps))
+    if from_out is not None:
+        all_ = True              # a round of the loop moves what the last round placed
+    # 43-hull (H5): module mode lays the inside out in the declared or assigned frame, never in
+    # the hull it achieved last (fkcore.hull: the scope being laid out skips its hull)
+    from .hull import laying_out
+    laying_out(flat, module)
+    # 65-cliff: a module laid out in a design that stands on a surface with a terrain sees the
+    # world ground under its placed instances (a paper module file has no plot: nothing read)
+    ground = None
+    if module:
+        on_plot, tname, terrain, _tnotes = territory.surface_terrain(path)
+        if terrain is not None:
+            ground = instance_ground(flat, cat, module, terrain, on_plot, tname)
+    else:
+        # PLAN-FOOTPRINT wave 2 (the open question of wave 1, true): the top level's instance
+        # placer never saw the terrain; its plot's blocked ground (water, cliffs, what stands)
+        # is kept clear now, as module mode's is
+        tg = territory.surface_ground(path, flat)
+        if tg.loaded and tg.blocked:
+            keep_out = frozenset(keep_out) | frozenset(tg.blocked)
+            fp_lines = [f"ground: {len(tg.blocked)} blocked tiles of {tg.terrain} in the plot "
+                        "kept clear"] + fp_lines
+    try:
+        built = build_spec(flat, cat, module, all_, plot, params, ground, keep_out)
+    except ValueError as exc:
+        return [f"layout {flat.name}: {exc}"], 2
+    built.notes[:0] = fp_lines
     spec = built.spec
+    pnote = ""
+    if from_out is not None:
+        spec.price, pnote = pressure_seed(built, from_out, flat.name, params.alpha)
     t0 = time.perf_counter()
     res = place(spec)
     took = time.perf_counter() - t0
@@ -902,7 +1297,25 @@ def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=No
     if res.hot:
         hot = ": " + ", ".join(f"{x},{y} x{u}" for (x, y), u in res.hot[:8]) \
             + (" ..." if len(res.hot) > 8 else "")
-    out.append(f"  estimated belts {before // MILLI} -> {after // MILLI} over {len(spec.nets)} "
+    head = f"estimated belts {before // MILLI} -> {after // MILLI}"
+    if from_out is not None:
+        real, left, source = real_costs(built, from_out, flat.name)
+        if real:
+            start = sum(real.get(n, max(0, res.before[n]) // MILLI) for n in range(len(spec.nets)))
+            head = f"real belts {start} -> estimated {after // MILLI}"
+            why = ""
+            if left:
+                why = "; " + ", ".join(f"{spec.nets[n].name} ({w})" for n, w in sorted(left.items())) \
+                    + (" keep their estimate" if len(left) > 1 else " keeps its estimate")
+            out.append(f"  from {source}: {len(real)} of {len(spec.nets)} nets routed by the last "
+                       f"build{why}; {pnote}")
+            out.append("  per net, real -> estimated: "
+                       + ", ".join(f"{spec.nets[n].name} {real[n]} -> {max(0, res.after[n]) // MILLI}"
+                                   for n in sorted(real)))
+        else:
+            out.append(f"  from {from_out}: no net of {flat.name} was built there ({source}); "
+                       f"{pnote}")
+    out.append(f"  {head} over {len(spec.nets)} "
                f"nets; {reach}; {len(res.hot)} hot tiles{hot}; {res.sweeps} sweeps")
     out.append(f"  took {took:.1f} s ({which()})")
     if write and changes:
@@ -917,7 +1330,8 @@ def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=No
 
 
 def main(a, flat, cat):
-    """``fk layout FILE [MODULE] [--all] [--write] [--sweeps N] [--plot WxH]``."""
+    """``fk layout FILE [MODULE] [--all] [--write] [--sweeps N] [--plot WxH] [--from [OUT]]``;
+    ``--from`` moves the placed instances too (a round of the loop)."""
     plot = None
     if getattr(a, "plot", None):
         try:
@@ -925,6 +1339,11 @@ def main(a, flat, cat):
             plot = (int(w), int(h))
         except ValueError:
             raise SystemExit("error: --plot WxH")
-    lines, code = layout_file(a.file, flat, cat, a.module, a.all, a.write, a.sweeps, plot)
+    from_out = getattr(a, "from_out", None)
+    if from_out is not None and not os.path.isabs(from_out):
+        from_out = os.path.join(os.path.dirname(os.path.abspath(a.file)), from_out)
+    lines, code = layout_file(a.file, flat, cat, a.module, a.all, a.write, a.sweeps, plot,
+                              from_out, getattr(a, "avoid", "") or "",
+                              getattr(a, "within", "") or "")
     print("\n".join(lines))
     return code

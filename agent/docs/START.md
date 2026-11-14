@@ -9,6 +9,17 @@ Your folder: `bin\` is on your PATH, so `fk` is the one command. `game\` holds y
 (`.fk`), your base's plot (`world.fk`), the world design (`nauvis.fk`), the surface file and the
 build script. `docs\examples\` holds the files this guide quotes.
 
+> **WARNING: every router issue is a hierarchy issue, and the hierarchy is yours.** The router is
+> handed one sealed module at a time, and then the trunks between modules. It is never handed a
+> base. So a net that fails, a route step that runs for minutes, or a module that reroutes when you
+> changed something else is a design fault, not a router fault: the hierarchy is missing or wrong
+> where it happened. The fix is always the same and always the designer's: seal the sub-unit
+> (`module NAME size WxH { port ... }`), build it alone on the lab, then compose, so that a change
+> inside one module can never touch another. Router options and effort levels do not fix a design.
+> Each level routes a handful of nets: `fk check` says `flat` for a level past 60, and the build's
+> `level` lines give every level's nets, seconds and frame (a minute at one level is too long).
+> The checks name the module and the cause; `BUILDING.md` "Hierarchy" says how to build it right.
+
 ## 1. Copy the file
 
 ```
@@ -123,12 +134,16 @@ Each step writes `game\out\<step>.txt` with its whole report. The ones to read:
 
 ```
 gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
+  level     the top level: 2 nets searched, 0 failed, 0.0 s, frame 12x13
   routed    gear: 1 -> 1, 6 belts, 0 underground ends, 0 splitters, 1 inserters
   routed    plates_in: 1 -> 1, 2 belts, 0 underground ends, 0 merges, 1 inserters
 ```
 
 `1 -> 1` is one driver to one consumer. A net that found no way says `not routed` with the
-reason, and the summary counts it under `failed`.
+reason, and the summary counts it under `failed`. `level` is one line per level that searched this
+build (the top of the file, or one sealed module, chapter 11): its nets, how many failed, the
+seconds and the frame. A level past 60 nets or 60 s is the check `flat`: the hierarchy is missing
+there.
 
 `out\report_checks.txt`, the verdict:
 
@@ -234,7 +249,7 @@ the lines it prints, and the check lines you meet at that stage:
 11. `red-chain.fk`: a sealed module with ports; compiled once; `fk status`, `fk route NET`.
 12. `busbase.fk`: a world design of plots.
 13. The lab surface: `fk lab`, `fk standin`, `fk measure`, `fk capture slot`.
-14. `mate.fk`: placements, `fk paste`, `fk capture --from`, the mismatch rule, `fk adopt`.
+14. `mate.fk`: placements, `fk paste`, `fk capture --from`, foreign things and the two ways out (`fk adopt`, `fk own`).
 
 `FAIR-PLAY.md` is the game's rules, one page. `BUILDING.md` is how a base here is laid out, and
 `STRATEGY.md` how fast to grow and why.

@@ -4,8 +4,9 @@
     import  := 'import' Name (',' Name)* 'from' STRING     # a module or a kind of that file
     kind    := 'kind' Name '=' Kind ('<' param (',' param)* '>')?   # a name with defaults (2.1)
     tiers   := 'tiers' Name ':' word (',' word)*        # what machine=auto may pick (2.1)
-    module  := 'module' Name ('<' mparam (',' mparam)* '>')? 'buffer'? ('size' WxH)? 'buffer'?
-               '{' stmt* '}'                            # buffer: before or after size, once
+    module  := 'module' Name ('<' mparam (',' mparam)* '>')? 'buffer'? (frame)? 'buffer'?
+               '{' stmt* '}'                            # buffer: before or after the frame, once
+    frame   := 'size' WxH | 'shape' ('(' num ',' num ')')+   # a box, or a closed polygon (41-hull)
     mparam  := name ('=' value)?                          # no default: required (2.1)
     stmt    := inst | net | lanes | bundle | assert | cover | signal | wire | behave | expect | set
              | port | copper
@@ -296,6 +297,9 @@ class Net:
     # each a list of stages starting with [piece.port]. None for a plain net.
     stages: list | None = None
     branches: list = field(default_factory=list)
+    #: PLAN-FOOTPRINT wave 2: `net NAME: A -> B within "EXPR"` / `avoid "EXPR"`, footprints (in
+    #: surface tiles, fkcore.footprint) its route keeps inside or off: [(mode, expression)]
+    regions: list = field(default_factory=list)
 
 
 @dataclass
@@ -390,9 +394,15 @@ class Module:
     sets: list = field(default_factory=list)       # [Props]: properties on named objects (2.0.27)
     ports: list = field(default_factory=list)      # [Port]: the module's interface (2.0.28)
     size: tuple | None = None                      # (W, H) of its frame as written, or None
+    #: 41-hull (PLAN-ORGANIC H2): `shape (x,y) (x,y) ...`, the frame as a closed polygon in tiles
+    #: about the module's origin; ``size`` is then its bounding box from the origin
+    shape: list | None = None
     stacks: list = field(default_factory=list)     # [(near, far, line)]: stack pairs (2.0.48)
     dnps: list = field(default_factory=list)       # [Ref]: `dnp A, B.c` (2.0.63), do not populate
     buffer: bool = False                           # 2.1: `module NAME buffer { ... }`
+    #: PLAN-FOOTPRINT wave 2: `keep-out "EXPR"` at a file's top level: [(expression, line)], a
+    #: footprint (surface tiles) nothing the build lays may stand on
+    keep_outs: list = field(default_factory=list)
     params: list = field(default_factory=list)     # [MParam]: `module NAME<p, q=v>` (2.1)
     args: dict | None = None                       # the values a substituted copy was made with
 
@@ -678,6 +688,8 @@ class _P:
             if w < 1 or h < 1:
                 self.err(f"size {tok.text}: a frame is at least 1x1", tok)
             mod.size = (w, h)
+        elif self.accept("shape"):
+            mod.shape, mod.size = self.shape(mod.name)
         if self.accept("buffer"):
             if mod.buffer:
                 self.err(f"module {mod.name}: buffer is written twice")
@@ -692,6 +704,32 @@ class _P:
         finally:
             self.mparams = self.modname = None
         return mod
+
+    def shape(self, modname):
+        """``shape (x,y) (x,y) (x,y) ...`` where ``size WxH`` stands on a module line (41-hull,
+        PLAN-ORGANIC H2): the frame as a closed polygon, vertices in tiles about the module's
+        origin. -> (vertices, the bounding box (W, H) from the origin). Three vertices at least
+        and whole numbers are the grammar; whether the polygon is simple is the elaborator's
+        ``bad-shape`` check, not a syntax error."""
+        verts = []
+        while self.peek().text == "(" and self.peek().kind == "op":
+            self.next()
+            x = self.number()
+            self.expect(",")
+            y = self.number()
+            tok = self.expect(")")
+            if not isinstance(x, int) or not isinstance(y, int):
+                self.err(f"module {modname}: shape vertex ({x}, {y}) is not on a tile corner: "
+                         "whole numbers only", tok)
+            verts.append((x, y))
+        if len(verts) < 3:
+            self.err(f"module {modname}: a shape is three or more corners, like "
+                     "shape (0,0) (20,0) (20,10) (10,16) (0,10)")
+        if self.peek().text == "size" and self.peek().kind == "word":
+            self.err(f"module {modname}: a frame is a size or a shape, not both")
+        w = max(1, max(v[0] for v in verts) - min(0, min(v[0] for v in verts)))
+        h = max(1, max(v[1] for v in verts) - min(0, min(v[1] for v in verts)))
+        return verts, (w, h)
 
     def module_params(self, modname):
         """``<p, q=default, ...>`` after a module's name (2.1): a parameter without a default is
@@ -804,6 +842,17 @@ class _P:
             mod.dnps += self.refs()
         elif tok.text == "expect" and self.peek(1).text != "=":
             mod.expects.append(self.expect_line())
+        elif tok.text == "keep-out" and self.peek(1).kind == "string":
+            # PLAN-FOOTPRINT wave 2: a footprint nothing the build lays stands on
+            self.next()
+            s = self.next()
+            if mod.name != "<factory>":
+                self.err(f"keep-out in module {mod.name}: a footprint is in surface tiles; write "
+                         "it at the file's top level (or in the surface file), or keep the "
+                         "module's inside off it with its shape", s)
+            if not s.text[1:-1].strip():
+                self.err('keep-out "": name a footprint (fk fp), like keep-out "water ^2"', s)
+            mod.keep_outs.append((s.text[1:-1].strip(), s.line))
         elif self.at_kind():
             self.err("a kind is declared at a file's top level, not inside a module")
         elif self.at_tiers():
@@ -1067,8 +1116,18 @@ class _P:
         while self.accept("->"):
             stages.append(self.refs())
         when = self.cond() if self.accept("when") else None
+        regions = []
+        while self.peek().text in ("within", "avoid") and self.peek().kind == "word" \
+                and self.peek(1).kind == "string":
+            # PLAN-FOOTPRINT wave 2: the footprint its route keeps inside (within) or off (avoid)
+            mode = self.next().text
+            s = self.next()
+            if not s.text[1:-1].strip():
+                self.err(f'net {name} {mode} "": name a footprint (fk fp)', s)
+            regions.append((mode, s.text[1:-1].strip()))
         net = Net(name, items, stages[0], stages[-1], line, limited, when, width, lane, split, why,
                   each=each, any=any_)
+        net.regions = regions
         if len(stages) > 2:
             # 3.0 chained nets: the middle stages are pieces, one instance each
             if each:

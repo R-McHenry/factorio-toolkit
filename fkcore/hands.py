@@ -37,6 +37,13 @@ _EPS = 1e-6
 _SHOW = 4
 
 
+def _slots(cat, name):
+    """The filter slots of inserter ``name`` (``Catalog.filter_slots``; the game's 5 where the
+    catalog can't say)."""
+    slots = getattr(cat, "filter_slots", None)
+    return slots(name) if slots is not None else 5
+
+
 def _rate(name, hand, bulk_hand, onto, cat, turn=0.5):
     return lanesmod.inserter_rate(name, hand, bulk_hand, onto_belt=onto, cat=cat, turn=turn)
 
@@ -90,8 +97,16 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         onto[key] = any(g.nodes[b].kind in lanesmod._BELTS
                         for b, via in g.succ.get(key, ()) if via == "drop")
         need[key] = sum(res.required.get((key, ""), {}).values())
-    mine = {}
+    mine, pinned, thin = {}, 0, []
     for key, e in lay.entities.items():
+        if key in need and key in fixed and e.name in short and cat.has_entity(e.name):
+            # FRICTION 11-11: `route --hand inserter` fixes every tap, and this step then said "0
+            # short hands" while one plain hand held a whole blue line at 12/min. It still
+            # leaves them alone, and says which carry less than their connector needs
+            pinned += 1
+            rate = _rate(e.name, hand, bulk_hand, onto[key], cat, lanesmod._turn_of(g.nodes[key]))
+            if rate is not None and rate < need[key] - _EPS:
+                thin.append((key, need[key], rate, e.name))
         if key not in need or key in fixed or not cat.has_entity(e.name):
             continue
         if cat.kind(e.name) != "inserter":
@@ -140,6 +155,22 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
                     and rates[key][cur] > rates[key][want[key]] + _EPS:
                 want[key] = cur
                 kept += 1
+    # a filtered hand (route._filter_loads off a chest of several items, a gated net's
+    # filter=circuit) keeps its filter on any rung: every inserter filters (2.x, Rory 11-14).
+    # It only never goes to a rung with fewer filter slots than its filter names (the catalog's
+    # filter_count; 5 on every vanilla inserter, so this is for a pack that says otherwise)
+    filtered = 0
+    for key in list(want):
+        flt = lay.entities[key].attrs.get("filter")
+        if not flt:
+            continue
+        need_slots = 1 if flt == "circuit" else len([i for i in str(flt).split("|") if i])
+        if _slots(cat, want[key]) >= need_slots:
+            continue
+        up = [h for h in hands if _slots(cat, h) >= need_slots and rates[key].get(h) is not None]
+        if up:
+            want[key] = up[0]
+            filtered += 1
     new = lay.copy()
     changed, count = {}, {}
     for key, name in sorted(want.items()):
@@ -150,10 +181,19 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
             e = lay.entities[key]
             new.entities[key] = fkpmod.Entity(e.key, name, e.x, e.y, e.dir, dict(e.attrs))
     head = (f"hand {mode} (allowed: {', '.join(hands)}): {len(want)} short hands on nets; "
-            + ", ".join(f"{count[n]} {n}" for n in hands if n in count)
+            + ", ".join(f"{count[n]} {n}" for n in list(hands) + sorted(set(count) - set(hands))
+                        if n in count)
             + f"; {len(changed)} changed"
-            + (f", {kept} kept from the committed .fkp" if kept else ""))
+            + (f", {kept} kept from the committed .fkp" if kept else "")
+            + (f", {filtered} raised for their filter's slots" if filtered else ""))
     lines = [head]
+    if pinned:
+        lines.append(f"  {_many(pinned, 'hand')} left as the design or `route --hand` named them"
+                     + (f"; {len(thin)} carry less than their connector needs: "
+                        + ", ".join(f"{k} ({name} {r:.2f}/s, needs {n:.2f}/s)" for k, n, r, name
+                                    in sorted(thin, key=lambda o: o[2] - o[1])[:_SHOW])
+                        + (f" and {len(thin) - _SHOW} more" if len(thin) > _SHOW else "")
+                        + " (`route --hand any` lets this step raise them)" if thin else ""))
     for (name, lower), keys in sorted(skipped.items()):
         speed = rates[next(iter(keys))].get(name)
         lines.append(f"  {name} is not buildable now ({len(keys)} hands would take it): they stay "

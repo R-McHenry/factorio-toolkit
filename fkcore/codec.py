@@ -115,7 +115,7 @@ _UG_BACK = {v: k for k, v in _UG.items()}
 _OWN = ("entity_number", "name", "position", "direction", "tags")
 
 #: an entity's typed circuit settings (2.0), in the order the .fkp writes them
-CIRCUIT_ATTRS = ("if", "logistic", "read", "signal", "filter", "signals")
+CIRCUIT_ATTRS = ("if", "logistic", "read", "signal", "filter", "signals", "resource_filter")
 #: an entity's raw settings (2.1): JSON objects of control behaviour (``cb``) and blueprint
 #: (``bp``) fields
 RAW_ATTRS = ("cb", "bp")
@@ -262,6 +262,18 @@ def control_behavior(attrs, where="entity"):
         fields["use_filters"] = True
         fields["filters"] = [{"index": k + 1, "name": it, "quality": "normal", "comparator": "="}
                              for k, it in enumerate(str(flt).split("|"))]
+    rf = attrs.get("resource_filter")
+    if rf:
+        # 3.1 (PLAN-ORGANIC M1): a mining drill's resource filter. The placer writes this attr
+        # only on a drill whose facts.json row has ``filter_count`` (``placer.filter_slots``).
+        # 43-mines, measured on a 2.1.24 laptop server: every drill of the game (electric,
+        # burner, big, pumpjack) has filter_count 0 and set_filter refuses ("Callable only on
+        # entities that have filters"), so no drill gets this attr and no game export can show
+        # the field: the shape below stays a guess, UNCONFIRMED, for a modded drill with slots
+        # (the game dropped it, and every other candidate, on import: docs/notes-43-mines.md).
+        fields["filter"] = {"filters": [{"index": k + 1, "name": r}
+                                        for k, r in enumerate(str(rf).split("|"))],
+                            "mode": "whitelist"}
     if attrs.get("signals"):
         rows = []
         for k, part in enumerate(str(attrs["signals"]).split("|")):

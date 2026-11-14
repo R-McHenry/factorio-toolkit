@@ -15,7 +15,7 @@ Two habits, which the last runs reached late and which this run starts with:
 
 With `STRATEGY.md`'s ramp (paste the next step, not the one after), these are not rules: the
 game's rules are all in `FAIR-PLAY.md`. But they are what this run is for. Follow them in spirit,
-and when one doesn't fit, say why in `NOTES.md` and to Rory rather than quietly dropping it.
+and when one doesn't fit, say why in `NOTES.md` rather than quietly dropping it.
 
 ## The shape of a base
 
@@ -29,7 +29,8 @@ its edges.
 2. **The logistic hub.** One zone beside the kit's roboport with every requester and provider chest
    of the base, a storage chest, and the robot loader (`docs\examples\robot-feed.fk`). Robots fly
    short hops inside it; belts bring the base's products into it and take what it holds out.
-   Requesters and providers are scarce until late research, so they live here and nowhere else.
+   Requesters and providers are scarce until late research, and keeping them together here keeps
+   the robots' trips short.
 3. **Material producers.** Mining and smelting on the big patches: a drill line beside a smelting
    Stack, the plates leaving by one port per belt. Each patch is its own module, sized to the ramp
    step and framed for the next doubling.
@@ -50,11 +51,10 @@ with the starter base still running beside it until the new one carries the load
 
 - **Belts between modules.** A belt carries continuously, costs no robots, and doesn't slow down when
   the fleet is busy. Every trunk from one module's port to the next is a belt (or a pipe).
-- **Chests and robots inside the hub, and in the very first cells.** A first cell fed by a
-  requester and emptied into a provider is minutes to build and to change while the base's shape
-  is still moving. Once a factory is one you keep, it goes onto belts. A kept factory fed by
-  requester chests is a robot fleet doing a belt's job.
-- **Never both for one factory.** Belts in and logistic chests out, or the reverse, pays for both.
+- **Logistic chests are temporary.** A cell fed by a requester and emptied into a provider is
+  minutes to build and to change while the base's shape is still moving, but leaning on chests is
+  likely to cause trouble later: a factory fed by requester chests is a robot fleet doing a belt's
+  job. Once a factory is one you keep, it goes onto belts.
 - **Robots build and fetch.** Construction robots are the paste; logistic robots serve the hub and
   the odd item. Once the base is large, robots are the wall the runs hit (445 of 510 flying, new
   roboports at 0.4/min): build the makers of roboports, poles and robots next to their inputs, and
@@ -63,8 +63,27 @@ with the starter base still running beside it until the new one carries the load
 
 ## Hierarchy
 
+> **WARNING: every router issue is a hierarchy issue, and the hierarchy is yours.** The router is
+> handed one sealed module at a time, and then the trunks between modules. It is never handed a
+> base. So a net that fails, a route step that runs for minutes, or a module that reroutes when you
+> changed something else is a design fault, not a router fault: the hierarchy is missing or wrong
+> where it happened. The fix is always the same and always the designer's: seal the sub-unit
+> (`module NAME size WxH { port ... }`), build it alone on the lab, then compose, so that a change
+> inside one module can never touch another. Router options and effort levels do not fix a design.
+> Each level routes a handful of nets: `fk check` says `flat` for a level past 60, and the build's
+> `level` lines give every level's nets, seconds and frame (a minute at one level is too long).
+> The checks name the module and the cause; the rules below are how to build it right.
+
 - **A module is a frame with ports.** Its belts stay inside; a change inside it never moves its
   neighbours. Ports go where the trunks come from, on the edge facing them.
+- **Each level routes a handful of nets.** The router is handed one level at a time (the top of a
+  file, or one sealed module) in its frame, and its time grows with the nets and the frame
+  together, never with the base. `fk check` says `flat` for a level past 60 nets; the build's
+  `level` lines in `out\route.txt` give every level that searched, its nets, seconds and frame,
+  slowest first, and one past 60 s is `flat` in the report (`stop_on flat` holds the paste on it).
+  The megabelt's flower had ten levels of 62 to 118 nets and took 35 minutes a build while every
+  report read "all connected"; a module whose own level routes that many is not yet a module of
+  modules. Read the `level` lines before you look at anything else in a slow build.
 - **Regions nest.** A region (the iron smelting, the red-green block) is a sealed module of sealed
   modules: a Stack inside, a module or two beside it, its own trunks. The last run's LabArea, 72
   nets, routed in 12 s on its own; its flat world of 1,000 nets took minutes a build and pasted
@@ -81,6 +100,20 @@ with the starter base still running beside it until the new one carries the load
   seals (only belts cross it).
 - **A new consumer gets its own branch.** Adding a far consumer to a main net re-lays the main
   (the coal belt by the boilers, once): give it a tap, a hub requester, or a net of its own.
+- **One belt per column, one net per belt.** A beaconed column puts its product on one lane; every
+  column hands on its own belt and takes its own. One net feeding several columns' lanes from a
+  shared belt puts everything on one lane (the megabelt's grove made 23 of its 87 circuits/s that
+  way): use `net each`, or one net per column.
+- **A paired-lanes port runs straight into its column.** A port `a | b` needs a straight stem of
+  belt before the side-load (`lanephys`'s stem, three tiles): nothing may stand in that line, and
+  the port goes in line with the belt it feeds (`port-not-in-line` names what stands there).
+- **A sealed cell powers only its own frame.** A beacon or machine on a cell's edge that no free
+  tile inside the cell can reach is unpowered there; move it into the parent, or leave the pole's
+  tile free. Fluids too: a chemical plant and a refinery take their fluids on their short sides,
+  so a stacked fluid cell runs its pipe straight through, past the plant.
+- **A column of fluid cells is a sealed unit like any other** (3.1.4): the megabelt's oil river
+  compiled nothing until its refinery, cracking and lubricant columns were restacked as sealed
+  modules; then each column routed once and every twin took the first one's pipes.
 - A sealed module's inside routes once: the build (or `fk compile MODULE`) stores it in the one
   compile store, and every later build, copy or move lays the stored inside, a lab build's
   included (TOOLKIT.md, "Sealed modules compile once").

@@ -1,10 +1,10 @@
 """fkcore.placements: the registry of what was pasted, one record per artifact (3.1, PLAN-3.1
 31-placements; Rory 11-08).
 
-Rory: agents either track objects in the world with the toolkit, or they don't, and then a
-conflicting design must produce a MISMATCH, never a silently adjusted plan or a build over or
-around. "Several small adjustments at those points beat a big world-object tracking system." So
-the registry is a json file per surface, ``out/placements/<surface>.json``, next to the per-entity
+Agents either track objects in the world with the toolkit, or they don't; a design that meets
+something it didn't paste reports a MISMATCH line (``--over-foreign``, ``fk adopt`` and ``fk own``
+take it). "Several small adjustments at those points beat a big world-object tracking system"
+(Rory 11-08). So the registry is a json file per surface, ``out/placements/<surface>.json``, next to the per-entity
 record ``out/own/<surface>.json`` (``fkcore.own``, which stays underneath: what the applies pasted,
 entity by entity). It lives in ``out`` because it is a record of the world, not a design input
 (nothing in ``game/`` reads it to lay anything out), and per surface because areas are.
@@ -67,10 +67,16 @@ class Record:
     source: str = "build"              # build | alone | paste | register
     file: str | None = None            # fk paste: the file pasted (relative to the game folder)
     count: int = 0                     # entities in the paste
+    #: 41-hull (PLAN-ORGANIC H4): the placement's frame as row runs ``[[y, x0, x1], ...]`` in
+    #: map coordinates when it is not its ``area`` box (a shaped module); None for a box
+    frame: list | None = None
 
     def contains(self, x, y):
-        """True when tile (x, y) (a position works too) is inside the record's area."""
+        """True when tile (x, y) (a position works too) is inside the record's area: its frame's
+        tiles when it has one, else its box."""
         tx, ty = math.floor(float(x)), math.floor(float(y))
+        if self.frame:
+            return any(ry == ty and a <= tx < b for ry, a, b in self.frame)
         x0, y0, x1, y1 = self.area
         return x0 <= tx < x1 and y0 <= ty < y1
 
@@ -305,3 +311,32 @@ def paste_rows(file, inst, cat, at, rot=0):
         rows.append({"src": e.key, "name": e.name, "x": _clean(at[0] + tx),
                      "y": _clean(at[1] + ty), "direction": d, "attrs": dict(e.attrs)})
     return rows
+
+
+#: 68-paste P3: the owner of an ``fk paste``'s rows in the own record and its design:
+#: ``<surface>:paste/<placement id>/<name><k>``
+PASTE_OWNER = "paste"
+
+
+def paste_head(surface, pid):
+    """The key prefix of placement ``pid``'s rows (``fk paste``) on ``surface``."""
+    return f"{surface}:{PASTE_OWNER}/{pid}/"
+
+
+def paste_surface(surface, pid, rows, cat):
+    """68-paste P3: the design an ``fk paste`` applies, a composed surface holding the pasted
+    rows (:func:`paste_rows`) alone, keyed under :func:`paste_head`, so the paste runs on the
+    engine a build runs on (``apply.apply``): what stands is diffed and classified, upgraded,
+    turned and written in place, foreign things hold their tiles, and the own record keeps it."""
+    from . import compose
+    ps = compose.Surface(name=surface)
+    head = paste_head(surface, pid)
+    for row in rows:
+        key = head + str(row["src"]).split("/", 1)[-1]
+        d = row.get("direction")
+        tiles = tuple(cat.tiles(row["name"], float(row["x"]), float(row["y"]), d or 0))
+        ps.entities[key] = compose.Placed(key, row["name"], row["x"], row["y"], d,
+                                          dict(row.get("attrs") or {}), None, tiles)
+        for tile in tiles:
+            ps.tiles[tile] = key
+    return ps

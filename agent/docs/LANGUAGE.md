@@ -18,8 +18,8 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 
 | statement | snippet | chapter |
 |---|---|---|
-| instance | `name = Kind<param=value, ...> @(x, y)` or `@(x, y, rot r)`: the instance's origin (its (0, 0)) goes at (x, y), inside the factory's plot; `rot` turns it r quarter turns clockwise about that point, so a row or module that grows never moves what stood. A single machine (a chest, a pump) has no origin to turn about: (x, y) is its top-left tile at every rot. A Literal's origin is its file's (0, 0). An instance without `@` is unplaced (nothing lays it, its nets stay unrouted) until `fk layout` places it and `--write` puts the hint on its line (chapter 9) | 1, 9 |
-| `@patch(iron-ore)` | `ore = MinerRow<n=4, resource=iron-ore> @patch(iron-ore)`: a miner row on that ore instead of a position (`@patch("iron-ore#2")` for a numbered patch) | 3 |
+| instance | `name = Kind<param=value, ...> @(x, y)` or `@(x, y, rot r)`: the instance's origin (its (0, 0)) goes at (x, y), inside the factory's plot; `rot` turns it r quarter turns clockwise about that point, so a row or module that grows never moves what stood. A single machine (a chest, a pump) has no origin to turn about: (x, y) is its top-left tile at every rot. A Literal's origin is its file's (0, 0). An instance without `@` is unplaced (nothing lays it, its nets stay unrouted) until `fk layout` places it and `--write` puts the hint on its line (chapter 9); sealed modules without `@` are placed as territories, each a cell sized to its need | 1, 9 |
+| `@patch(iron-ore)` | `ore = MinerRow<n=4, resource=iron-ore> @patch(iron-ore)`: a miner row on that ore instead of a position (`@patch("iron-ore#2")` for a numbered patch). Every drill's body stands on the ore and no drill's mining area (5x5) reaches another resource; on a mixed patch with no such spot the row goes where the fewest drills do, and those are left out (a drill the game's facts give resource filter slots would be filtered to the row's resource instead; none of the game's drills has any, 2.1.24): the `mixed-patch` check line names them. With `n=auto` the count is what the patch holds. The ore comes from the terrain file the surface names (`terrain patch`, `patch.terrain.json`), never from the world | 3 |
 | `net` | `net NAME: drivers -> consumers`: one belt (or pipe; one lane of a shared belt, `lanes`). A ref names an instance (`gears`), a port (`line.c_in`), a cell's port (`cols[2].pl`, `cols[*].pl`) or a Literal's named machine (`std.asm1`). Options below | 1 |
 | `net ... items a, b:` | `net s items iron-plate, coal: ...`: the items declared; else what the drivers make | 7 |
 | `net ... width 2:` | `net plates width 2: smelt -> users`: both lanes of its belt (15/s on yellow); `width 8` is four belts side by side, a ribbon. 1, 2 or an even number | 8 |
@@ -28,10 +28,11 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 | `net ... split:` | `net blue split: req -> engine, adv`: each item of a mixed net gets a lane and a filtered inserter of its own, one net per item (`blue_engine_unit`), paired two to a belt; a full lane never stops the other | 9 |
 | `net ... limited "why":` | `net l1 limited "the gates hold the loop": g1.s_out -> g2.s_in`: your design limits what goes on the net, and the string says how. It quiets `CLOG` and `no-limit` for that net and limits nothing itself; a bare `limited` works and `fk check` asks for the string (`limited-why`) | 9 |
 | `net ... when COND` | `net s: s_in, src -> s_out when lw.iron-plate < 160`: a gated net; every inserter and pump of its route moves items only while COND holds, and a route with neither is switched at its trunk belt. COND is below | 9 |
+| `net ... within "FP"` | `net coal: mine -> boilers within "north-lane"` (or `avoid "water^2"`): the net's route stands only on that footprint and beside its own ends (or never on it); a footprint is `fk fp`'s, in map tiles (TOOLKIT.md, Footprints). After the drivers and consumers, and after `when` | 15 |
 | `net each` | `net each plates: cols[*].pl -> box`: one net per cell, cell k of the Stack with port k of the other side (a Stack's cells or a sealed module's ports), named `plates_0`, `plates_1` ..., laid as one ribbon. Both sides need the same count, neither `n=auto` | 8 |
 | chained net | `net gear: gears -> wp -> red, belts`: the net runs through the piece `wp` (a module with `inout` ports, `game\routing.fk`); one net laid in segments `gear` and `gear@wp`; `sp.b -> wp2 -> red` on the next line branches one way out | 11 |
 | `X.*` | `net out: mall.* -> chest`: X's free endpoints, the ones no other net holds yet | 9 |
-| `lanes A \| B` | `lanes ore_ \| fuel`: two nets on one belt, A on the left lane, B on the right (looking downstream); every machine on either gets the shared belt and one inserter takes both. A net shares with one other at most; fluids have no lanes. The `.fkp` writes the belt `net=ore_\|fuel` | 4 |
+| `lanes A \| B` | `lanes ore_ \| fuel`: two nets on one belt, A on the left lane, B on the right (looking downstream); every machine on either gets the shared belt and one inserter takes both. A net shares with one other at most; fluids have no lanes. The `.fkp` writes the belt `net=ore_\|fuel`. A pair that leaves one module's paired port for another's (a tap, no machine on the way) runs as one belt wherever the router takes it; inside a stack cell it runs straight on past the machines | 4 |
 | `bundle` | `bundle ab: a, b`: a ribbon of nets you declared, belt 0 carrying `a`; they must run the same way | 8 |
 | `assert` | `assert red.rate >= 9/min` (`/s`, `/h`): checked by the rate model, `PASS` or a `rate-not-met` line; `n=auto` lines are sized to meet it. `cols[2].rate` is one cell's, `cols[2].pl.rate` one port's | 5 |
 | `set` | `set ins.out -> ibox: logistic=inserter<50`: a property on an object (Properties, below) | 9 |
@@ -42,9 +43,10 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 | `copper` | `copper load: sw.right -> labs`: a copper wire between domains or to a switch's side | 10 |
 | `behave` | `behave fuel_saver on fuel_ctl { ... }`: what a control loop is meant to do (Circuits, below) | 9 |
 | `import` | `import SmelterPair, AsmCell1 from "cells.fk"`: modules and kinds from another file, with the modules and kinds they are built of. `import Gears from "gears.fk"` in the world design makes a file with no module a plot | 7, 12 |
-| `module` | `module NAME<p, q=default> [buffer] [size WxH] { ... }`: a reusable part written like a factory (Modules, below) | 6 |
+| `module` | `module NAME<p, q=default> [buffer] [size WxH \| shape (x,y) (x,y) ...] { ... }`: a reusable part written like a factory; its frame a box or a polygon (Modules, below) | 6 |
 | `port` | `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[pos][L\|R]` inside a module (Modules, below) | 6 |
 | `stack` | `stack c_in -> c_out, p_out -> p_in` inside a cell: pairs each NEAR port with its FAR port (Stacks, below) | 6 |
+| `keep-out` | `keep-out "water^2 + box:400,-200,460,-180"` at the top of a factory's file: nothing the build lays stands on that footprint (map tiles). Not inside a module: a module's inside keeps to its `shape` | 15 |
 | `kind` | `kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>`: a name with defaults; `kind CopperCell = FurnaceCell<plate=copper-plate, ore=copper-ore>` a kind of a module. The instance's own parameters win. At the top of a file; not of `Literal` or `Bus`, not inside a module, no loops | 6, 7 |
 | `tiers` | `tiers Assembler: assembling-machine-1, assembling-machine-2, assembling-machine-3`: what `machine=auto` may pick for that kind, the first the default; every entity on a line has the same size, energy and fluid boxes | 5 |
 
@@ -62,7 +64,7 @@ the fix.
 | a machine or row | `modules=speed-module`, `modules=productivity-module\|speed-module` | every slot, or slot by slot; the paste asks for them and `fk rates` counts their speed and productivity. Slots: assembling-machine-2 2, -3 4, electric-furnace 2, chemical-plant 3, oil-refinery 3, electric-mining-drill 3, pumpjack 2, lab 2, beacon 2 (chapter 6) |
 | a machine or row | `beacons=8`, `beacon=speed-module-3` | the beacons that reach it when the layout can't say (a row, beacons placed in another module); a placed `Entity<name=beacon, modules=...>` within 3 tiles of a machine's box counts by itself (chapter 6) |
 | a machine | `when COND` | the machine runs only while COND holds (chapter 9) |
-| a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; a plain `inserter` can't filter (`cannot-filter`) |
+| a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; every inserter filters, plain ones too (`cannot-filter` only for a hand the catalog gives no filter slots) |
 | a machine | `keep=200` | = `set NAME.out: logistic=ITEM<200` (the logistic network's count) |
 | a machine | `fill=50` | = `set NAME.out -> CHEST: if=ITEM<50` and `set NAME.in: if=ITEM<50` on the chest's red wire: the machine stops at most one craft past N, no robots |
 | a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default); `inserter=fast-inserter` means fast and nothing else. A single machine's `inserter=` does nothing: its hands are the router's (`route --hand`) |
@@ -82,7 +84,7 @@ that list equal to the file); **`game\routing.fk`** holds pieces for steering th
 |---|---|---|
 | `Machine<entity, recipe>` | one machine of any crafting building: `Machine<entity=centrifuge, recipe=uranium-processing>`; `machine=` is the same as `entity=`; a furnace may take `ore=` for `recipe=`; a burner takes `fuel=` (coal). Size, power, fluid boxes and rates come from the game's data; a recipe with a fluid the building has no box for is refused (`no-fluidbox`) | the router lays its inserters and pipes (chapter 6) |
 | `Entity<name=...>` | any building that moves no items: a lamp, a speaker, a display panel, a beacon, a solar panel, a radar, a roboport on a wire. Placed, powered and wireable; a crafter is refused (write `Machine`) | none (chapter 9, 10) |
-| `Chest<provider, limit=4>`, `Chest<requester, item=iron-plate, rate=2/s, request=400, max=>`, `Chest<storage>`, `Chest<plain>` | a logistic chest, the robots' end of a net (`plain`: an iron chest off the network). `limit=` the slots it fills; `rate=` what the robots bring a second (the model's bound); `request=` how many it asks for; a requester takes several items (`item="iron-plate,copper-plate"`) and `trash` sends back what it no longer asks for. A requester can drive a net; a provider or storage chest is only a net's end | an inserter (chapter 1, 2) |
+| `Chest<provider, limit=4>`, `Chest<requester, item=iron-plate, rate=2/s, request=400, max=>`, `Chest<storage>`, `Chest<plain>` | a logistic chest, the robots' end of a net (`plain`: an iron chest off the network). `limit=` the slots it fills; `rate=` what the robots bring a second (the model's bound); `request=` how many it asks for; a requester takes several items (`item="iron-plate,copper-plate"`) and `trash` sends back what it no longer asks for. A requester can drive a net; a provider or storage chest is only a net's end. `Chest<infinity, item=iron-ore, rate=45/s>` is a god-mode source where things are free (the lab, chapter 13): the stand-in for a mine or a feed that the design itself declares, so the paste lays it and the diff knows it; `rate=` bounds the model | an inserter (chapter 1, 2) |
 | `Lab`, `Lab<rate=2/min>` | one lab, its inserters laid like an Assembler's | inserters (chapter 2) |
 | `Pole`, `Pole<pole=small-electric-pole>` | one pole, pinned, for a cell packed so tight that its pole's tile is part of the design; the power step keeps it and adds the rest | none (chapter 11) |
 | `Roboport` | one roboport, 4x4; it takes robots from a net by an inserter (`net load: chest -> port`); `cover robots` counts it | an inserter (chapter 2) |
@@ -135,7 +137,7 @@ joins two nets.
 
 | | |
 |---|---|
-| `Stack<cell=FurnaceCell, n=auto>`, `MinerRow<n=auto>`, a row `n=auto` | the `size` step gives it the fewest cells or machines that meet the surface's `target` lines, the factory's `assert` lines and what its consumers take (a net it drives, a chest or labs with a `rate=`); `n=auto 4..30` bounds it; `out\size.txt` says what each count serves (chapter 5) |
+| `Stack<cell=FurnaceCell, n=auto>`, `MinerRow<n=auto>`, a row `n=auto` | the `size` step gives it the fewest cells or machines that meet the surface's `target` lines, the factory's `assert` lines and what its consumers take (a net it drives, a chest or labs with a `rate=`); `n=auto 4..30` bounds it; `out\size.txt` says what each count serves (chapter 5). A `MinerRow<n=auto> @patch(RES)` takes its count from the patch instead: the most drills, within the bounds, standing on the ore with their mining areas off every other resource, laid along the patch's long axis; `size.txt` says what the patch gave. Several rows for a wide patch are yours to write |
 | `built=8`, `built=auto` on a Stack | 12 cells laid out, 8 built (DNP, below), or as many as the targets take |
 | `machine=auto` | picks from the kind's `tiers` line; one choice for every copy of a cell |
 | `modules=auto` | no modules, speed or productivity where the recipe allows; the cheapest pick in raw resources that meets every target (`size --payback 2h` also counts what it draws over two hours) |
@@ -166,14 +168,16 @@ module GearRib size 16x10 {
 
 | | |
 |---|---|
-| sealed | a module with `port` lines or a `size` is sealed: its nets are its own, and the only way in or out is a port; a crossing elsewhere is `crosses-frame`; a machine or belt past the frame is a `FRAME` line. Its inside routes once and is stored (chapter 11) |
+| sealed | a module with `port` lines or a `size` is sealed: its nets are its own, and the only way in or out is a port; a crossing elsewhere is `crosses-frame`; a machine or belt past the frame is a `FRAME` line. Its inside routes once and is stored (chapter 11). A level (the top of a file, or one sealed module) that routes more than 60 nets is `flat`: seal a sub-unit |
 | `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[pos][L\|R]` | a lane of one belt end on the frame's edge (it takes no tile): `item \| item2` the two lanes, the same item twice one item on both lanes; `@s5` tile 5 along the south side (from 0), else the side facing what it connects to; the belt crosses from the tile outside to the tile inside. `inout` is a pass-through for a chain piece. A net names a port only in the module that declares it; from outside it is `inst.port` |
 | fluid port | `port gas_in : in petroleum-gas @s5`: one pipe across the edge, one fluid, `in` or `out`, no lanes (chapter 6) |
 | width | a port is as wide as the belt inside carries its item: both lanes there make it a both-lane port (15/s on yellow) |
 | parameters | `module FurnaceCell<plate, ore=iron-ore> size 7x3`: a parameter without a default is required. `$p` stands for its value wherever a word may stand (a port's item, a net's `items`, a parameter value, a signal, a `set` value, inside a quoted string: `if="green.$in < $lo"`), never for an instance, net or port name, a position or the size. Values are words, numbers or lists; `ins=a\|b` is a list, `$ins[0]` one item of it; there is no arithmetic (chapter 6, 7) |
 | `duty=`, `dnp` | every module takes them; any other parameter it doesn't declare is refused |
 | `buffer` | `module LoopEnd buffer size 1x3 { ... }`: its ports are a buffer's ends (Buffers, below) |
-| overlap | two sealed frames may overlap: an `overlap` line, and the shared tiles are both modules' to route on |
+| overlap | two sealed frames may overlap: an `overlap` warning (declared frames that share tiles warn too, while the hulls don't meet), and the shared tiles are both modules' to route on; `place --overlap a+b` in the build script says a pair is meant (compaction): a line in place of the warning, and `overlap-clash` per tile both lay an entity on |
+| `shape` | `module Mod shape (0,0) (24,0) (24,12) (16,20) (8,20) (0,12) { ... }`: the frame as a closed polygon where `size WxH` stands, whole-number corners in tiles about the module's origin, its edges on tile boundaries; the tiles whose centres it holds are the frame, the rest of its box is the parent's ground. `@n12` is the shape's outermost tile in column 12; a column the shape does not reach is `port-off-frame` and the port moves to the nearest boundary tile of that side; a self-crossing or flat polygon is `bad-shape` and the module is read as its box. `@(x, y, rot r)` turns the polygon about its origin as it turns a box (chapter 6) |
+| the frame read | a sealed module's frame is read in three steps, each refining the last: the **hull** it achieved when it was last built (`out\frames.json`, written by the build: its machines and belts, one tile around, clipped to the frame it was built in; dropped when the module's inside changes), else the **territory** `fk layout` assigned the instance (`out\territories.json`), else the declaration. The parent's layout and build read the hull, so what a module leaves free is its parent's ground; `fk layout FILE MODULE` lays the inside out in the declared or assigned frame; `fk explain FILE INST` prints frame, territory and hull as rows of `#` and `.` (chapter 6) |
 | `fk explain FILE INST` | an instance as its entities and nets, with its size; a module's internals are its own and a parent change never re-routes them |
 
 ### Stacks: a line of cells
@@ -214,11 +218,14 @@ On a short line the cells nearest the feed run full and the last ones get what i
 - A machine is on at most one net per item and direction, except that a single machine may
   take one item from several nets, each carrying only that item (`CircuitCell`'s circuit
   assemblers take cable from two cable assemblers). `two-nets` says where this is broken.
-- Several drivers merge onto a net; several consumers split off it; the router lays the
-  splitters. A net that carries more than one lane (7.5/s on yellow) is laid on both lanes of
-  its belt: the router splits its drivers into two groups and side-loads each onto its lane, then
-  runs both lanes to every consumer; `width 2` asks for it outright. One driver brings one lane,
-  except a two-sided MinerRow.
+- Several drivers join a net on one belt: the first driver's belt runs to every consumer and
+  each other driver joins it where that is cheapest, side-loaded onto it, into the back of a
+  belt nothing feeds, or by an inserter straight onto it (the route line says `lane search (N
+  drivers on one tree: ...)`). Several consumers split off it; the router lays the splitters. A
+  net that carries more than one lane (7.5/s on yellow) is laid on both lanes of its belt: its
+  drivers fill one lane and then the other, and both lanes run to every consumer; `width 2` asks
+  for it outright. One driver brings one lane, except a two-sided MinerRow. A net added to later
+  (a new driver in the next build) joins what stands the same way.
 - Two or more items on one net is a **sushi** net: it runs while each item comes no faster than it
   is used (`CLOG` otherwise); into a machine it must take every item (`SUSHI_SINK`); into a chest
   the chest goes best without `limit=` (`SUSHI_LIMIT`) with the limit at each maker. One inserter
@@ -398,7 +405,9 @@ condition reads `each`.
 
 The build's `cover power` step lays the poles every factory needs and `floorplan --bridge-power`
 joins factories to the plant's grid: put no poles in the source (`Pole` pins one where a cell
-needs it).
+needs it). `cover power --pole a,b` allows several kinds, mixed where the first has no spot, and
+the surface file's `power grid X,Y` names the world's grid, whose poles the cover wires to
+(TOOLKIT.md).
 
 ```
 power main: cover all                 # everything no other domain names

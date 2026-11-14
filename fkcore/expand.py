@@ -43,12 +43,15 @@ from . import fkp as fkpmod
 from . import placer
 from .codec import config_text
 from .compose import turn
+from .frame import Frame
+from . import hull as hullmod
 from .fragments import E, N, S, W, FEnt, Fragment, FragmentError, Role, _finish, fragment
 from .templates import CONTACT, SINGLE
 from .terrain import fmt_amount
 
 __all__ = ["belts", "fragment_of", "expand_factory", "explain", "explain_net", "unfold",
-           "attach_points", "frame_of", "planned_frame", "frame_overlaps"]
+           "attach_points", "frame_of", "frame_shape_of", "planned_frame", "planned_shape",
+           "frame_overlaps", "own_frame"]
 
 #: 2.1: the core kinds that are one machine each (``templates.SINGLE``); an instance is single when
 #: its kind resolves to one of them (``Assembler`` is a ``Machine``)
@@ -62,6 +65,51 @@ _DY = (-1, 0, 1, 0)
 def _core(inst):
     """The core kind an instance is built as (2.1, ``elaborate.core_of``)."""
     return getattr(inst, "core", None) or inst.kind
+
+
+_POLYGONS = {}          # shape vertices -> Frame (a polygon rasterises once per process)
+
+
+def own_frame(obj):
+    """The frame of a sealed module instance or of a port's module (41-hull, PLAN-ORGANIC H1-H5),
+    in the module's own coordinates. 43-hull: resolved **hull, then territory, then declaration**
+    (``fkcore.hull``): the achieved hull in ``out/frames.json`` when the module's inside is as it
+    was built, else the territory ``fk layout`` assigned the instance (``out/territories.json``),
+    else its ``shape`` polygon as a Frame or its ``size`` box; None when it declares neither. The
+    scope ``fk layout FILE MODULE`` lays out, and a port, read territory then declaration (a used
+    port lies on the hull by construction). ``obj`` is an ``elaborate.Inst``, a ``PortInst`` or a
+    (w, h) pair; the overlay needs the Inst bound to its Flat (``hull.bind``, which every reader
+    that has the Flat does). The box is the fast path: every rectangle reads as before."""
+    if obj is None:
+        return None
+    if isinstance(obj, tuple):
+        return Frame.from_box(int(obj[0]), int(obj[1]))
+    res = obj.__dict__.get("_hull") if hasattr(obj, "__dict__") else None
+    if res is not None:
+        f = res.frame_of(obj)
+        if f is not None:
+            return f
+    return _declared_frame(obj)
+
+
+def _declared_frame(obj):
+    """The declared frame alone: the ``shape`` polygon as a Frame (rasterised once per polygon),
+    else the ``size`` box, else None."""
+    if obj is None:
+        return None
+    if isinstance(obj, tuple):
+        return Frame.from_box(int(obj[0]), int(obj[1]))
+    shape = getattr(obj, "shape", None)
+    if shape:
+        key = tuple((int(x), int(y)) for x, y in shape)
+        f = _POLYGONS.get(key)
+        if f is None:
+            f = _POLYGONS[key] = Frame.from_polygon(key)
+        return f
+    size = getattr(obj, "size", None)
+    if size is None:
+        return None
+    return Frame.from_box(int(size[0]), int(size[1]))
 
 
 def _params(inst):
@@ -120,21 +168,36 @@ def _unturn(x, y, size, rot):
     return x, y
 
 
-def _port_tile(port, w, h, choice=None):
+def _port_tile(port, frame, choice=None):
     """(x, y, the outward direction) of a port's tile, in the module's own frame: the recorded or
     chosen tile (``choice``), else ``pos`` along the side (0-based, as the ``port`` check and
     2.0.29's ``@n0L`` count) when the declaration pinned it, else the middle of that side.
     2.0.41: the build chooses an unpinned port's tile facing its partner
-    (``_choose_port_tiles``) and records it; this reads the record back."""
+    (``_choose_port_tiles``) and records it; this reads the record back.
+
+    41-hull (H3): ``frame`` is the module's Frame (``own_frame``; a (w, h) pair is its box).
+    On a box, ``@n12`` is tile 12 of the north edge as always; on a polygon it is the frame's
+    outermost tile in column 12 (``Frame.boundary``), and a column the frame does not reach
+    moves the port to the nearest boundary tile of that side (the elaborator's
+    ``port-off-frame`` line says so). The unpinned default is the boundary tile nearest the
+    middle of the side."""
     if choice is not None:
         return choice[0], choice[1], choice[2]
+    if isinstance(frame, tuple):
+        frame = Frame.from_box(int(frame[0]), int(frame[1]))
     side = port.side
+    w, h = frame.box[2], frame.box[3]
     along = h if side in ("e", "w") else w
     k = port.pos if port.pos is not None else along // 2
-    if not 0 <= k < along:
-        raise FragmentError(f"port {port.name}: @{side}{port.pos} is off the frame (its {side} edge "
-                            f"runs 0..{along - 1})")
-    return _edge_tile(side, k, w, h) + (_PORT_OUT[side],)
+    if frame.is_box and frame.box[0] == 0 and frame.box[1] == 0:
+        if not 0 <= k < along:
+            raise FragmentError(f"port {port.name}: @{side}{port.pos} is off the frame (its {side} "
+                                f"edge runs 0..{along - 1})")
+        return _edge_tile(side, k, w, h) + (_PORT_OUT[side],)
+    tile = frame.boundary_near(side, k)
+    if tile is None:
+        raise FragmentError(f"port {port.name}: the module's frame is empty")
+    return tile[0], tile[1], _PORT_OUT[side]
 
 
 def _edge_tile(side, k, w, h):
@@ -144,22 +207,34 @@ def _edge_tile(side, k, w, h):
     return (k, 0 if side == "n" else h - 1)
 
 
-def record_misfit(port, rec):
+def record_misfit(port, rec, frame=None):
     """Why a committed port record no longer fits its port's declaration, or None (2.0.42). A pin
     wins over a record, and a record must stand on the declared side's edge of the module's frame
-    as it is now: a port moved to another side, or a frame that shrank under it, is chosen again."""
-    if port.size is None:
+    as it is now: a port moved to another side, or a frame that shrank under it, is chosen again.
+    41-hull: ``frame`` is the module's Frame (default: the port's own ``shape`` or ``size``); on a
+    polygon the edge is the side's boundary (``Frame.boundary``)."""
+    if frame is None:
+        frame = own_frame(port)
+    if frame is None:
         return None
-    w, h = port.size
+    w, h = frame.box[2], frame.box[3]
     if port.pos is not None:
-        pin = _edge_tile(port.side, port.pos, w, h)
-        if (rec.x, rec.y) != pin:
-            return f"the pin @{port.side}{port.pos} moves it to {pin[0]},{pin[1]}"
+        try:
+            px, py, _out = _port_tile(port, frame)
+        except FragmentError:
+            return None
+        if (rec.x, rec.y) != (px, py):
+            return f"the pin @{port.side}{port.pos} moves it to {px},{py}"
         return None
-    along = h if port.side in ("e", "w") else w
-    k = rec.y if port.side in ("e", "w") else rec.x
-    if not 0 <= k < along or (rec.x, rec.y) != _edge_tile(port.side, k, w, h):
-        return f"it is not on the {port.side} edge of the {w}x{h} frame: the port is chosen again"
+    if frame.is_box and frame.box[0] == 0 and frame.box[1] == 0:
+        along = h if port.side in ("e", "w") else w
+        k = rec.y if port.side in ("e", "w") else rec.x
+        if not 0 <= k < along or (rec.x, rec.y) != _edge_tile(port.side, k, w, h):
+            return f"it is not on the {port.side} edge of the {w}x{h} frame: the port is chosen again"
+        return None
+    if (int(rec.x), int(rec.y)) not in frame.boundary(port.side):
+        return (f"it is not on the {port.side} boundary of the shape ({frame.area} tiles in "
+                f"{w}x{h}): the port is chosen again")
     return None
 
 
@@ -243,13 +318,13 @@ def _partner_points(flat, lay, key, cat=None):
     return outside or inside
 
 
-def _side_tiles(port, w, h, taken):
-    """The free tiles along a port's side, in a fixed order: what the build may choose from."""
-    if port.side in ("e", "w"):
-        x = w - 1 if port.side == "e" else 0
-        return [(x, y) for y in range(h) if (x, y) not in taken]
-    y = 0 if port.side == "n" else h - 1
-    return [(x, y) for x in range(w) if (x, y) not in taken]
+def _side_tiles(port, frame, taken):
+    """The free tiles along a port's side, in a fixed order: what the build may choose from.
+    41-hull: the side's boundary of the module's Frame (a box's edge, a polygon's outermost
+    tiles per column or row)."""
+    if isinstance(frame, tuple):
+        frame = Frame.from_box(int(frame[0]), int(frame[1]))
+    return [t for t in frame.boundary(port.side) if t not in taken]
 
 
 def _lane_facing(belt, center, targets):
@@ -286,6 +361,7 @@ def _choose_port_tiles(flat, lay, cat=None):
         if inst is None or inst.module is None or inst.size is None or path not in lay.insts:
             continue
         w, h = inst.size
+        frame = own_frame(inst)
         rec = lay.insts[path]
         at = (rec.x, rec.y, rec.rot)
         mine = ports_of(flat, path)
@@ -299,11 +375,11 @@ def _choose_port_tiles(flat, lay, cat=None):
             if key in tiles:                    # recorded, or chosen above
                 continue
             port = flat.ports[key]
-            x, y, out = _port_tile(port, w, h)
+            x, y, out = _port_tile(port, frame)
             own = [_unturn(tx - at[0], ty - at[1], (w, h), at[2])
                    for tx, ty in _partner_points(flat, lay, key, cat)]
             if port.pos is None:
-                cands = _side_tiles(port, w, h, used) or _side_tiles(port, w, h, set())
+                cands = _side_tiles(port, frame, used) or _side_tiles(port, frame, set())
                 if own:
                     x, y = min(cands, key=lambda t: (round(_dist(t, own), 6), t[1], t[0]))
                 elif (x, y) in used:            # the middle is another port's: step aside
@@ -335,11 +411,11 @@ def _port_records(flat, lay):
         inst = flat.insts.get(path)
         if inst is None or inst.module is None or inst.size is None:
             continue
-        w, h = inst.size
+        frame = own_frame(inst)
         for key in ports_of(flat, path):
             port = flat.ports[key]
             try:
-                x, y, out = _port_tile(port, w, h, _port_choice(flat, key))
+                x, y, out = _port_tile(port, frame, _port_choice(flat, key))
             except FragmentError:
                 continue
             belt = _port_belt(port, out)
@@ -418,18 +494,19 @@ def _module_fragment(flat, path, cat):
     a carrier belt on the edge tile itself: a port took a tile of the module and one each side."""
     inst = flat.insts[path]
     w, h = inst.size
+    frame = own_frame(inst)
     ents, roles, binding, seen = [], {}, {}, {}
     for key in ports_of(flat, path):
         port = flat.ports[key]
         item = port.items[0] if port.items else None
         choice = _port_choice(flat, key)
-        x, y, out = _port_tile(port, w, h, choice)
+        x, y, out = _port_tile(port, frame, choice)
         if (x, y) in seen and choice is None and port.pos is None:
             # 2.1.19 (the live run's LabArea, ~4480k): three `@e` ports all took the middle of
             # the side here and the module was left unplaced. An unpinned port's tile is chosen
             # after placing (_choose_port_tiles); until then it takes the free tile nearest the
             # middle
-            free = _side_tiles(port, w, h, set(seen))
+            free = _side_tiles(port, frame, set(seen))
             if free:
                 mid = (w if port.side in ("n", "s") else h) // 2
                 x, y = min(free, key=lambda t: (abs((t[0] if port.side in ("n", "s") else t[1])
@@ -710,6 +787,15 @@ def _machine_attrs(m):
                                       m.extra.get("max")))
         if m.extra.get("trash"):
             fields["request_filters"]["trash_not_requested"] = True
+    elif m.extra.get("role") == "infinity" and m.makes:
+        # 47-cleanpaste: an infinity chest holds its items at a count (the game's
+        # infinity_settings), where things are free
+        items = list(m.makes)
+        attrs["item"] = items[0]
+        fields["infinity_settings"] = {
+            "remove_unfiltered_items": True,
+            "filters": [{"index": k + 1, "name": it, "count": INFINITY_COUNT, "mode": "exactly"}
+                        for k, it in enumerate(items)]}
     if m.extra.get("limit") is not None:
         fields["bar"] = int(m.extra["limit"])    # the chest's inventory bar: its usable slots
     if fields:
@@ -720,6 +806,9 @@ def _machine_attrs(m):
 #: logistic chests that ask the network for their item: the request has to be in the paste, or
 #: the chest asks for nothing (the V1 rehearsal's gear factory got no plates, 2026-10-20)
 _REQUESTS = ("requester", "buffer")
+#: what an infinity chest keeps of each of its items (``Chest<infinity>``, 47-cleanpaste): a
+#: few stacks, refilled by the game every tick
+INFINITY_COUNT = 1000
 
 
 def _request_fields(item, request, rate, most=None):
@@ -934,7 +1023,12 @@ def _module_frame(flat, path, cat, frames=None):
 
 
 def _own_frame(flat, path, cat, frames):
-    """An instance's unturned frame (x0, y0, x1, y1) in its own coordinates, or None."""
+    """An instance's unturned frame (x0, y0, x1, y1) in its own coordinates, or None: the
+    reference box every turn is about (a declared module's ``(0, 0, W, H)``; the hull and the
+    territory live inside the same coordinates and turn about the same origin). 43-hull: binds
+    the Flat's frame overlay on the way, so ``own_frame(inst)`` resolves it afterwards."""
+    if flat.__dict__.get("_hull") is None:
+        hullmod.bind(flat)
     inst = flat.insts[path]
     if inst.module is not None:
         return _module_frame(flat, path, cat, frames)
@@ -947,10 +1041,11 @@ def _own_frame(flat, path, cat, frames):
     return (0, 0) + tuple(frag.size)
 
 
-def expand_factory(flat, cat, previous=None, ground=None, log=None):
+def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None):
     """-> (factory Layout, notes). ``previous`` supplies a Literal's pinned entities. ``ground``
     (a ``terrain.FrameGround``: blocked tiles, ore and the plot, in the factory frame) places the
-    ``@patch`` rows; ``log`` (a list) gets one line per row placed that way."""
+    ``@patch`` rows; ``log`` (a list) gets one line per row placed that way, and ``checks`` (a
+    list) a ``(code, path, msg)`` per check line they raise (``mixed-patch``, M1)."""
     lay = fkpmod.Layout("factory", flat.name)
     notes = []
     xmax = ymax = 0
@@ -1017,13 +1112,16 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None):
         for e in _put(lay, path, inst, frag, binding, at, notes, cat):
             xmax, ymax = _grow(cat, e, xmax, ymax)
     for path in on_patch:
-        at, line, frag, binding = _on_patch(flat, lay, path, cat, ground)
+        at, line, frag, binding, more = _on_patch(flat, lay, path, cat, ground)
         if at is None:
             notes.append(line)
             continue
         if log is not None:
             log.append(line)
-        for e in _put(lay, path, flat.insts[path], frag, binding, at, notes, cat):
+        if checks is not None and more.get("check"):
+            checks.append(more["check"])
+        for e in _put(lay, path, flat.insts[path], frag, binding, at, notes, cat,
+                      skip=more.get("skip", ()), extra=more.get("attrs")):
             xmax, ymax = _grow(cat, e, xmax, ymax)
     # 2.0.41 (PLAN-GLOBAL phase A): every port's tile, chosen facing its partner where neither a
     # pin nor a committed record holds it, and recorded in the .fkp under the port's own key
@@ -1042,16 +1140,21 @@ def role_net(binding, role):
     return None if None in nets else fkpmod.pair_net(*nets)
 
 
-def _put(lay, path, inst, frag, binding, at, notes, cat=None):
+def _put(lay, path, inst, frag, binding, at, notes, cat=None, skip=(), extra=None):
     """Write one placed fragment into ``lay`` under its keys; -> the entities added. A carrier
-    without lanes (an inserter) on a belt of two nets carries both (``ore+fuel``)."""
+    without lanes (an inserter) on a belt of two nets carries both (``ore+fuel``). ``skip``:
+    locals left out (a drill on a mixed patch, M1); ``extra``: {local: attrs} set on top."""
     x0, y0, rot = at
     params = {k: _param_text(v) for k, v in inst.params.items()}
     lay.insts[path] = fkpmod.Inst(path, inst.kind, params, x0, y0, rot, frag.sig)
     added = []
     for fe in frag.entities:
+        if fe.local in skip:
+            continue
         x, y, d = turn(float(fe.x), float(fe.y), fe.dir, rot, frag.size)
         attrs = dict(armsmod.turned(fe.attrs, rot))
+        if extra and fe.local in extra:
+            attrs.update(extra[fe.local])
         if fe.role is not None:
             net = role_net(binding, fe.role)
             if net is None:
@@ -1076,8 +1179,7 @@ def _taken(flat, lay, cat):
     for path, rec in lay.insts.items():
         if rec.kind == "Literal" or path not in flat.insts:
             continue
-        x0, y0, x1, y1 = frame_of(flat, lay, path, cat)
-        taken |= {(x, y) for x in range(x0, x1) for y in range(y0, y1)}
+        taken |= frame_shape_of(flat, lay, path, cat).tiles()
         for _role, side, _net, (x, y, d) in attach_points(flat, lay, path, cat):
             if d is None:
                 continue
@@ -1086,51 +1188,132 @@ def _taken(flat, lay, cat):
     return taken
 
 
+def _patch_span(res, ore, where):
+    xs, ys = [t[0] for t in ore], [t[1] for t in ore]
+    w, h = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+    return f"the {res} in {where} spans {w}x{h}, long axis {'E-W' if w >= h else 'N-S'}"
+
+
+def _drill_of(frag, cat):
+    return next((fe.name for fe in frag.entities if cat.kind(fe.name) == "mining-drill"), None)
+
+
+def _row_maker(flat, inst, frag):
+    outs = [b[1] for b in belts(flat, inst.machines[0], "out")]
+
+    def make(k):
+        return fragment("MinerRow", dict(frag.params, n=k), [], outs)
+    return make
+
+
 def _on_patch(flat, lay, path, cat, ground):
-    """(at, report line, fragment, binding) for a ``@patch`` row; at is None when it can't be
-    placed, and the line says why (and how many drills would fit: n is never changed)."""
+    """(at, report line, fragment, binding, more) for a ``@patch`` row; at is None when it can't
+    be placed, and the line says why (and how many drills would fit: n is never changed).
+    ``more`` (PLAN-ORGANIC M1, a mixed patch with no clean spot): ``skip``, the drills left out
+    (their mining area reaches another resource and the drill has no resource filter);
+    ``attrs``, {local: {resource_filter}} for a drill that has one; ``check``, the
+    ``("mixed-patch", path, msg)`` line."""
     inst = flat.insts[path]
     res = inst.hints["patch"]
     if _core(inst) != "MinerRow":
         return None, f"{path}: @patch places MinerRow rows only in V1; give it an @(x, y) hint", \
-            None, None
+            None, None, {}
     mines = _params(inst).get("resource")
     if mines != res:
-        return None, f"{path}: @patch({res}), but the row mines {mines}", None, None
+        return None, f"{path}: @patch({res}), but the row mines {mines}", None, None, {}
     if ground is None:
         return None, (f"{path}: @patch({res}) needs the terrain (read_terrain <name>) and the "
-                      "factory's plot"), None, None
+                      "factory's plot"), None, None, {}
     try:
         frag, binding = fragment_of(flat, path, cat)
     except FragmentError as exc:
-        return None, f"{path}: {exc}", None, None
+        return None, f"{path}: {exc}", None, None, {}
     n = int(_params(inst)["n"])
     ore = ground.ore.get(res, {})
     where = "the plot" + (f" (patch {ground.patch})" if ground.patch else "")
     if not ore:
-        return None, f"{path}: @patch({res}): no {res} inside {where}", None, None
+        return None, f"{path}: @patch({res}): no {res} inside {where}", None, None, {}
     taken = _taken(flat, lay, cat)
-    spot = placer.place_on_patch(frag, cat, ore, ground.blocked, taken, ground.box)
-    xs, ys = [t[0] for t in ore], [t[1] for t in ore]
-    w, h = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
-    span = f"the {res} in {where} spans {w}x{h}, long axis {'E-W' if w >= h else 'N-S'}"
+    drill = _drill_of(frag, cat)
+    other = placer.others(drill, res, ground.ore)
+    spot = placer.place_on_patch(frag, cat, ore, ground.blocked, taken, ground.box, other)
+    span = _patch_span(res, ore, where)
     if spot is None:
-        outs = [b[1] for b in belts(flat, inst.machines[0], "out")]
-
-        def make(k):
-            return fragment("MinerRow", dict(frag.params, n=k), [], outs)
-
-        k, alt = placer.largest_fit(make, n, cat, ore, ground.blocked, taken, ground.box)
+        k, alt = placer.largest_fit(_row_maker(flat, inst, frag), n, cat, ore, ground.blocked,
+                                    taken, ground.box, other)
         line = (f"{path}: @patch({res}): no spot in {where} puts all {n} drills on {res} with "
                 f"no row entity on blocked or taken ground ({span}); "
                 + (f"n={k} would fit, at {alt.x},{alt.y} rot {alt.rot}; n stays {n}" if k
                    else "not even one drill fits"))
-        return None, line, None, None
+        return None, line, None, None, {}
     line = (f"{path}: @patch({res}) at {spot.x},{spot.y} rot {spot.rot}, the row runs "
             f"{'E-W' if spot.rot % 2 == 0 else 'N-S'} ({span}): {spot.drills}/{n} drills on "
             f"{res}, {spot.under} ore tiles under them ({fmt_amount(spot.under_amount)}), "
             f"{spot.reach} in their mining areas ({fmt_amount(spot.reach_amount)})")
-    return (spot.x, spot.y, spot.rot), line, frag, binding
+    more = {}
+    if spot.mixed:
+        locals_ = [fe.local for fe in frag.entities if cat.kind(fe.name) == "mining-drill"]
+        touched = [locals_[i] for i, _r in spot.mixed]
+        hit = sorted({r for _i, r in spot.mixed})
+        slots = placer.filter_slots(drill)
+        head = (f"{len(touched)} of {n} drills' mining areas reach {', '.join(hit)} "
+                f"({', '.join(touched)}) at {spot.x},{spot.y} rot {spot.rot}, the spot where the "
+                "fewest do; ")
+        if slots:
+            more["attrs"] = {loc: {"resource_filter": res} for loc in touched}
+            tail = (f"{drill} has {slots} resource filter slot{'s' if slots != 1 else ''}: theirs "
+                    f"is set to {res}, so they mine nothing else")
+            line += f"; {len(touched)} filtered to {res} (mixed-patch)"
+        else:
+            more["skip"] = frozenset(touched)
+            tail = (f"{drill} has no resource filter slots in facts.json, so they are left "
+                    f"out: {n - len(touched)} of {n} drills placed")
+            line += f"; {len(touched)} left out (mixed-patch)"
+        more["check"] = ("mixed-patch", path, head + tail)
+    return (spot.x, spot.y, spot.rot), line, frag, binding, more
+
+
+def patch_cover(flat, path, cat, ground, lo, hi):
+    """(k, Spot, text) for an ``n=auto`` ``@patch`` MinerRow (PLAN-ORGANIC M2): the most drills
+    ``lo..hi`` whose row has a clean spot on its patch (``placer.cover``: bodies on the resource,
+    mining areas off every other one, clear of blocked ground and of the other instances' planned
+    frames); the text is the size step's line. (0, None, why) when the patch gives no count (no
+    terrain, no ore, not even ``lo`` fits clean) and the row is sized by rates as before; (0,
+    None, None) for a row ``place`` will refuse anyway (not a MinerRow, another resource)."""
+    inst = flat.insts[path]
+    res = inst.hints.get("patch")
+    if _core(inst) != "MinerRow" or _params(inst).get("resource") != res:
+        return 0, None, None
+    if ground is None:
+        return 0, None, f"@patch({res}) and no terrain: the patch gives no count; n sized by rates"
+    ore = ground.ore.get(res, {})
+    where = "the plot" + (f" (patch {ground.patch})" if ground.patch else "")
+    if not ore:
+        return 0, None, f"@patch({res}): no {res} inside {where}; n sized by rates"
+    try:
+        frag, _binding = fragment_of(flat, path, cat)
+    except FragmentError as exc:
+        return 0, None, f"{exc}; n sized by rates"
+    taken, cache = set(), {}
+    for other_path in flat.insts:
+        if other_path == path:
+            continue
+        box = planned_frame(flat, other_path, cat, cache)
+        if box is not None:
+            taken |= {(x, y) for x in range(int(box[0]), int(math.ceil(box[2])))
+                      for y in range(int(box[1]), int(math.ceil(box[3])))}
+    other = placer.others(_drill_of(frag, cat), res, ground.ore)
+    k, spot = placer.cover(_row_maker(flat, inst, frag), lo, hi, cat, ore, ground.blocked, taken,
+                           ground.box, other)
+    span = _patch_span(res, ore, where)
+    if not k:
+        return 0, None, (f"@patch({res}): not even n={lo} has a spot in {where} with every drill "
+                         f"on {res} and no mining area on another resource ({span}); n sized by "
+                         "rates")
+    text = (f"@patch({res}): {span}; {k} drills stand on it with their mining areas off other "
+            f"resources, the row {'E-W' if spot.rot % 2 == 0 else 'N-S'} at {spot.x},{spot.y} "
+            f"rot {spot.rot}, {spot.reach} ore tiles in reach ({fmt_amount(spot.reach_amount)})")
+    return k, spot, text
 
 
 def _grow(cat, e, xmax, ymax):
@@ -1156,51 +1339,143 @@ def attach_points(flat, lay, path, cat):
     return out
 
 
-def planned_frame(flat, path, cat, frames=None):
-    """(x0, y0, x1, y1): where instance ``path``'s turned frame lands in the factory frame by its
-    ``@(x, y)`` hint, before anything is placed (the size step's does-not-fit); None without a hint (an
-    ``@patch`` row, an unplaced one), for a module or a pinned Literal, and when its fragment
+def planned_shape(flat, path, cat, frames=None):
+    """The Frame instance ``path``'s turned frame lands on in the factory frame by its ``@(x, y)``
+    hint, before anything is placed (41-hull; ``planned_frame`` is its box). None without a hint
+    (an ``@patch`` row, an unplaced one), for a module or a pinned Literal, and when its fragment
     fails. ``frames`` caches the module frames, as for ``_origin``."""
     inst = flat.insts[path]
-    if inst.module is not None or "at" not in inst.hints:
+    if "at" not in inst.hints:
         return None
     own = _own_frame(flat, path, cat, frames)
     if own is None:
         return None
     size = (own[2] - own[0], own[3] - own[1])
     x0, y0, rot = _origin(flat, path, cat, size, frames)
-    w, h = size if rot % 2 == 0 else size[::-1]
-    return x0, y0, x0 + w, y0 + h
+    if inst.module is not None:
+        # 43-hull (H5): a module's frame as the parent sees it, hull then territory then the
+        # declaration, turned about its declared reference box (the frame a hull or territory
+        # may not fill, or may exceed)
+        return _placed_frame(flat, inst, rot, int(x0), int(y0))
+    return Frame.from_box(int(size[0]), int(size[1])).turn(rot).moved(int(x0), int(y0))
+
+
+def _placed_frame(flat, inst, rot, x, y, hull=True):
+    """A module instance's resolved frame (``own_frame``: hull, territory, declaration; with
+    ``hull`` False the claim alone: territory, declaration) turned ``rot`` about its declared
+    reference box (0, 0, W, H) and moved to corner (x, y). 43-hull: a hull keeps its claim's box
+    (``Frame.boxed``: the territory's or the declaration's, placed), so ``frame_of`` and the box
+    every rectangle reader takes are the claim's and only the tiles are the hull's. None when the
+    module declares no frame."""
+    res = inst.__dict__.get("_hull")
+    own = own_frame(inst) if hull else \
+        (res.frame_for(inst.path, hull=False) if res is not None else _declared_frame(inst))
+    if own is None:
+        return None
+    ref = (int(inst.size[0]), int(inst.size[1])) if inst.size is not None else None
+    claim = res.frame_for(inst.path, hull=False) if res is not None else None
+
+    def place(f):
+        # a declared frame fills its box from the origin: the fast path turns it as before
+        size = None if (f.is_box and f.box[0] == 0 and f.box[1] == 0 and
+                        (ref is None or (f.box[2], f.box[3]) == ref)) else ref
+        return f.turn(rot, size).moved(x, y)
+    shape = place(own)
+    if claim is not None and claim is not own and claim != own:
+        box = place(claim).box
+        if box is not None and shape.box is not None and \
+                box[0] <= shape.box[0] and box[1] <= shape.box[1] and \
+                shape.box[2] <= box[2] and shape.box[3] <= box[3]:
+            shape = shape.boxed(box)
+    return shape
+
+
+def planned_frame(flat, path, cat, frames=None):
+    """(x0, y0, x1, y1): where instance ``path``'s turned frame lands in the factory frame by its
+    ``@(x, y)`` hint, before anything is placed (the size step's does-not-fit); None without a hint (an
+    ``@patch`` row, an unplaced one), for a module or a pinned Literal, and when its fragment
+    fails. ``frames`` caches the module frames, as for ``_origin``. 43-hull: a module instance
+    answers through ``planned_shape`` (its tiles: the hull, the territory or the polygon) and
+    stays None here, because this box is what ``size.py``'s does-not-fit judges by and a polygon
+    or a hull judged by its box would flag the rows standing in what it left free."""
+    if flat.insts[path].module is not None:
+        return None
+    f = planned_shape(flat, path, cat, frames)
+    return None if f is None else f.box
+
+
+def frame_shape_of(flat, lay, path, cat):
+    """The Frame of a placed instance in the factory frame (41-hull, PLAN-ORGANIC H4): its own
+    frame (a sealed module's ``shape`` or ``size``, a row's fragment box, a Literal's box) turned
+    about its origin as ``compose.turn`` turns it, then moved to where the layout put it. A box
+    costs no tiles; every reader (the router's keep-out, ``crosses-frame`` and ``FRAME``, the
+    overlap line, the placer's taken tiles, ``fk explain``) reads this."""
+    rec = lay.insts[path]
+    inst = flat.insts[path]
+    if flat.__dict__.get("_hull") is None:
+        hullmod.bind(flat)
+    # 43-hull: a hull or a territory turns about the declared reference box (0, 0, W, H), as the
+    # record's corner was placed by it, and a hull keeps its claim's box; a declared frame fills
+    # its box and reads as before
+    shape = _placed_frame(flat, inst, rec.rot, int(rec.x), int(rec.y)) \
+        if inst.module is not None else None
+    if shape is None:
+        frag, _binding = fragment_of(flat, path, cat)
+        shape = Frame.from_box(int(frag.size[0]), int(frag.size[1])).turn(rec.rot) \
+            .moved(int(rec.x), int(rec.y))
+    return shape
+
+
+def claim_shape_of(flat, lay, path, cat):
+    """The Frame a placed sealed module instance claims (43-hull): its territory or its
+    declaration, placed as ``frame_shape_of`` places it, never its hull. The unit's own frame in
+    the router (``route._route_layout``'s ``sealed``: the compile key's ``width``, ``height`` and
+    ``frame`` parts, the store's coordinates, the search box of its own nets) is this, so a key
+    is the same wherever the same inside is built (a lab build, ``fk compile``, the world build
+    before any hull exists); ``frame_shape_of`` (the hull) is what every other net keeps out of."""
+    rec = lay.insts[path]
+    inst = flat.insts[path]
+    if flat.__dict__.get("_hull") is None:
+        hullmod.bind(flat)
+    shape = _placed_frame(flat, inst, rec.rot, int(rec.x), int(rec.y), hull=False) \
+        if inst.module is not None else None
+    return shape if shape is not None else frame_shape_of(flat, lay, path, cat)
 
 
 def frame_of(flat, lay, path, cat):
-    """(x0, y0, x1, y1): the tiles of a placed instance's turned frame."""
-    rec = lay.insts[path]
-    frag, _binding = fragment_of(flat, path, cat)
-    w, h = frag.size if rec.rot % 2 == 0 else frag.size[::-1]
-    return (int(rec.x), int(rec.y), int(rec.x) + w, int(rec.y) + h)
+    """(x0, y0, x1, y1): the box of a placed instance's turned frame (``frame_shape_of``'s
+    bounding box; the frame itself when it is a box)."""
+    return frame_shape_of(flat, lay, path, cat).box
 
 
-def frame_overlaps(flat, lay, cat):
-    """[(a, b, (x0, y0, x1, y1))]: every two placed sealed modules whose frames overlap, neither
-    inside the other, with the box they share (2.0.75: a warning, never a stop; the router lets
-    either module's nets use the shared tiles, each in the way of the other's)."""
-    boxes = {}
+def frame_overlaps(flat, lay, cat, claims=False):
+    """[(a, b, (x0, y0, x1, y1), n)]: every two placed sealed modules whose frames share tiles,
+    neither inside the other, with the box of the shared tiles and their count ``n`` (2.0.75: a
+    warning, never a stop; the router lets either module's nets use the shared tiles, each in the
+    way of the other's). 41-hull: two polygons whose boxes meet but whose tiles do not are no
+    overlap; ``n`` is the box's area when both are boxes. ``claims``: judge what each declares
+    (``claim_shape_of``, its territory or declaration) in place of its achieved hull (3.4: the
+    bootstrap's Blue1 sat on Sci's declared top rows while their hulls shared nothing yet, and
+    the build said nothing; FRICTION 11-11)."""
+    shapes = {}
+    shape_of = claim_shape_of if claims else frame_shape_of
     for path in sorted(lay.insts, key=fkpmod.natural_key):
         if path in flat.insts and path in flat.sealed:
             try:
-                boxes[path] = frame_of(flat, lay, path, cat)
+                shapes[path] = shape_of(flat, lay, path, cat)
             except FragmentError:
                 continue
-    names, out = list(boxes), []
+    names, out = list(shapes), []
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             if b.startswith(a + "/") or a.startswith(b + "/"):
                 continue
-            p, q = boxes[a], boxes[b]
-            x0, y0, x1, y1 = max(p[0], q[0]), max(p[1], q[1]), min(p[2], q[2]), min(p[3], q[3])
-            if x0 < x1 and y0 < y1:
-                out.append((a, b, (x0, y0, x1, y1)))
+            p, q = shapes[a], shapes[b]
+            if p.box is None or q.box is None or not p.overlaps_box(q.box):
+                continue
+            shared = p.overlap(q)
+            if shared:
+                out.append((a, b, shared.box, shared.area))
     return out
 
 
@@ -1246,7 +1521,7 @@ def explain(flat, lay, path, cat) -> str:
     if inst.kind == "Bus":
         return "\n".join(lines[:1] + _explain_bus(flat, lay, path, frag, binding))
     for name, role in frag.roles.items():
-        net = binding.get(name, "?")
+        net = binding.get(name) or "?"
         carriers = [k for k in mine if lay.entities[k].net == net
                     and k.rsplit("/", 1)[1] in {e.local for e in frag.entities if e.role == name}]
         (ax, ay, ad), = role.attach[:1] or [(0, 0, None)]
@@ -1257,6 +1532,31 @@ def explain(flat, lay, path, cat) -> str:
         lines.append(f"  {role.side:<4} {name:<4} net {net:<14} items {', '.join(role.items):<30} "
                      f"attach {where:<11} carriers {_span(carriers)}")
     lines.append(f"  size      {frag.size[0]}x{frag.size[1]} (its own frame)")
+    own = _declared_frame(inst) if inst.module is not None else None
+    if own is not None and not own.is_box:
+        # 41-hull (H4): a polygon frame printed as rows of `#` (the frame) and `.` (the parent's
+        # ground inside the box), in the module's own frame; a box prints no rows
+        lines.append(f"  frame     {own.area} tiles of the {frag.size[0]}x{frag.size[1]} box "
+                     f"(shape, its own frame):")
+        lines += ["            " + row for row in own.rows_text()]
+    if own is not None:
+        # 43-hull (H5): the territory the instance was assigned and the hull it achieved when it
+        # was built alone, each as rows of `#` over the declared box (and beyond it, for a
+        # territory larger than the claim); `.` is what the module left free
+        hullmod.bind(flat)
+        cell = hullmod.assigned(flat, path)
+        if cell is not None and cell != own:
+            box = (min(cell.box[0], own.box[0]), min(cell.box[1], own.box[1]),
+                   max(cell.box[2], own.box[2]), max(cell.box[3], own.box[3]))
+            lines.append(f"  territory {cell.area} tiles (out/territories.json; the declared frame "
+                         f"is {own.area}):")
+            lines += ["            " + row for row in cell.rows_text(box)]
+        ach = hullmod.achieved(flat, path)
+        if ach is not None:
+            base = cell if cell is not None else own
+            lines.append(f"  hull      {ach.area} tiles of the {base.area} (built alone, "
+                         f"out/frames.json; {base.minus(ach).area} left free):")
+            lines += ["            " + row for row in ach.rows_text(base.box)]
     return "\n".join(lines + _limited_lines(flat, inst))
 
 
