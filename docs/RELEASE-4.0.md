@@ -340,3 +340,10 @@ compact flower (`lab-session\fk-t6c\game\compact`, `fk-t6\compact_place.py`) and
 - **Checked, with kernel 0.5.1, 108 tests, all OK:**
   - test_compact, test_layout, test_territory and test_native (75 tests);
   - test_placer, test_placer_mixed and test_cliff_layout (33 tests).
+
+# 4.0.12: sim helpers open no console window (2026-11-14)
+
+`fkcore\sim.py` runs `tasklist` (is the server alive), `taskkill` (stop it) and the game-command
+child with `CREATE_NO_WINDOW`. Run from a windowless process (the timeline-watch watcher runs
+under pythonw), each call used to pop a console window on Rory's screen. Checked:
+`python -m unittest tests.test_sim`.

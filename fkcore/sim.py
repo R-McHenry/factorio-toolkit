@@ -96,12 +96,17 @@ def _free_port(kind=socket.SOCK_STREAM):
         return s.getsockname()[1]
 
 
+#: Windows: the helper commands (tasklist, taskkill, a game command) open no console window. Run
+#: from a windowless process (pythonw, a watcher), each one used to flash a window on the screen.
+_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 def _alive(pid):
     if not pid:
         return False
     if os.name == "nt":
         out = subprocess.run(["tasklist", "/FI", f"PID eq {int(pid)}", "/NH"],
-                             capture_output=True, text=True).stdout
+                             capture_output=True, text=True, creationflags=_NO_WINDOW).stdout
         return str(int(pid)) in out
     try:
         os.kill(int(pid), 0)
@@ -300,7 +305,8 @@ class Sim:
         if st is None:
             return "sim: not running"
         if os.name == "nt":
-            subprocess.run(["taskkill", "/T", "/F", "/PID", str(st["pid"])], capture_output=True)
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(st["pid"])], capture_output=True,
+                           creationflags=_NO_WINDOW)
         else:
             os.kill(int(st["pid"]), 9)
         for _ in range(20):
@@ -1018,7 +1024,7 @@ def game_command(sim, args):
     env = dict(os.environ, FK_LINK="on", **sim.env())
     env["PYTHONPATH"] = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     r = subprocess.run([sys.executable, "-m", "fkcore", args[0], "."] + list(args[1:]),
-                       cwd=game, env=env, capture_output=True,
+                       cwd=game, env=env, capture_output=True, creationflags=_NO_WINDOW,
                        text=True, encoding="utf-8", errors="replace")
     out = " ".join((r.stdout + r.stderr).split())
     return f"game {args[0]}: {out[:200]}"
