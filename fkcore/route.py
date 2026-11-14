@@ -3569,6 +3569,46 @@ def _filter_loads(flat, lay, cat):
                            "net's items over two hands")
                 continue
             e.attrs["filter"] = "|".join(mine)
+    out += _filter_chest_taps(flat, lay, cat, g)
+    return out
+
+
+def _filter_chest_taps(flat, lay, cat, g):
+    """4.0.6 (Rory 11-14, the core's TapArm: a pair belt of circuits | advanced circuits into two
+    provider chests, one item each): a route inserter that picks off a belt into a chest is
+    filtered to the items the netlist sends that chest, where the belt carries others too. An
+    assembler takes only its recipe's ingredients, so a hand into one needs none; a chest takes
+    whatever reaches it, and unfiltered each TapArm chest pulled both lanes' items. -> report lines
+    for the hands with fewer filter slots than the chest's items."""
+    takes = {}
+    for net in flat.nets.values():
+        for c, item in net.consumers:
+            takes.setdefault(c, []).append(item)
+    out = []
+    for key, e in lay.entities.items():
+        if "inserter" not in e.name or not e.owner.startswith("~") or "filter" in e.attrs:
+            continue
+        chest = next((d for d, via in g.succ.get(key, ()) if via == "drop" and d in flat.machines
+                      and flat.machines[d].sink and not flat.machines[d].needs), None)
+        if chest is None or not takes.get(chest):
+            continue
+        carried = []
+        for a, via in g.pred.get(key, ()):
+            belt = lay.entities.get(a)
+            if via != "pickup" or a in flat.machines or belt is None:
+                continue
+            carried += [i for n in fkpmod.net_names(belt.attrs.get("net"))
+                        for i in (flat.nets[n].items if n in flat.nets else ())]
+        wanted = [i for i in dict.fromkeys(carried) if i in takes[chest]]
+        if not wanted or set(carried) <= set(wanted):
+            continue                         # the belt brings only what the chest takes
+        slots = _filter_slots(cat, e.name)
+        if len(wanted) > slots:
+            out.append(f"  unfiltered {e.attrs.get('net')}: {key} is a {e.name}, which takes "
+                       f"{slots} filters, and {flat.machines[chest].inst} takes {len(wanted)} of "
+                       "the belt's items, so it pulls the others off the belt too")
+            continue
+        e.attrs["filter"] = "|".join(wanted)
     return out
 
 
