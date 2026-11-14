@@ -1019,12 +1019,12 @@ def _sizing(flat, cat):
     return taps, need, hand[0]
 
 
-#: 3.9.1: the hand the design pinned for this route (``route_layout(pinned_hand=)``), or None
+#: 3.9.5: the hand the design pinned for this route (``route_layout(pinned_hand=)``), or None
 _PINNED = None
 
 
 def _sizing_hand(cat):
-    """The short hand a link's inserters are counted in (3.9.1, Rory 11-14: the count was off in
+    """The short hand a link's inserters are counted in (3.9.5, Rory 11-14: the count was off in
     every build with no stock read, so every link got one hand whatever it carried): the hand the
     design pinned (``route --hand inserter``: nothing raises those later); else the best rung
     robots can build now when the stock was read; else the best rung the catalog has (the fast
@@ -1068,7 +1068,7 @@ def _tap_counts(flat, cat, need=None, hand=None):
                 n = sum(1 for k, i in net.consumers if i == item and flat.machines[k].sink)
                 r = st.to_sinks / max(1, n) if st is not None and st.to_sinks < INF_RATE else 0.0
                 if m.drain is not None:
-                    r = min(r, m.drain)      # 3.9.1: never more than a rate= chest asks for
+                    r = min(r, m.drain)      # 3.9.5: never more than a rate= chest asks for
             if 0 < r < INF_RATE:
                 want[(key, "in")] = want.get((key, "in"), 0.0) + r
         for key, item in net.drivers:
@@ -1094,7 +1094,7 @@ def _tap_counts(flat, cat, need=None, hand=None):
 
 
 def _mall_makers(flat):
-    """A mall's chests and machines (3.9.2): a mall chest (no rate=, several products stored),
+    """A mall's chests and machines (3.9.5): a mall chest (no rate=, several products stored),
     and the machines whose every product goes only to one or to other such machines. A mall runs as fast as
     its chest empties, one hand's worth (``_flow``), not at its makers' nominal rates, and Rory's
     compact mall has one inserter on every link between makers (2026-10-21): their links keep one
@@ -3677,7 +3677,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
                                                                               if e.dir is not None
                                                                               else -1,)
                              for e in (seeds or {}).get(n, ())))))
-    # 3.9.1: how many inserters each link is laid with is an input of the routes. Only a link
+    # 3.9.5: how many inserters each link is laid with is an input of the routes. Only a link
     # of more than one is named, so a unit with none keys as before and its stored routes stand;
     # one whose links grow (or shrink) is laid again
     sizing = []
@@ -3886,7 +3886,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
-    fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.1): the
+    fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
     each link's inserters are counted in it; False when ``hand`` is only the lowest rung of
     ``--hand any`` (``hands`` raises it), so they are counted in the best rung; None (a caller

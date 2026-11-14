@@ -172,7 +172,7 @@ class SetPropsTest(unittest.TestCase):
         self.assertIn("set belt.out: logistic=transport-belt<50 on 1 hand (~belts/i0)", lines)
         self.assertEqual(cks, [])
         _flat, lay, lines, cks = laid(mall(ins=", fill=50"))
-        # the chest hand and every hand that feeds the machine, all on the chest's wire (3.9.1:
+        # the chest hand and every hand that feeds the machine, all on the chest's wire (3.9.5:
         # a link may take more than one hand, so they are named by their nets)
         self.assertIn("~inss/i0", with_attr(lay, "if"))
         self.assertEqual({k.split("/")[0] for k in with_attr(lay, "if")},

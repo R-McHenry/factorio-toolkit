@@ -1,4 +1,4 @@
-"""3.9.1, inserter throughput (Rory 11-14, ..\\assessment-20261114\\INSERTERS.md): a link's
+"""3.9.5, inserter throughput (Rory 11-14, ..\\assessment-20261114\\INSERTERS.md): a link's
 inserters are counted with no stock read too, the count is part of a sealed unit's compile key
 (a unit stored at one hand a link is laid again), and the ``hands`` step names every hand that
 still carries less than its link needs as a ``too-thin`` check, long-handed ones included."""

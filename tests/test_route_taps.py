@@ -1,7 +1,7 @@
 """3.0, several inserters on one machine (Rory, 2026-11-01: "a net needs two or 3 inserters on the
 same machine, a common case in seablock earlygame"): where the best hand the force can build
 carries less than a machine takes or puts on a belt net, the router lays k of them (at most
-route.TAPS_MAX). Nothing read (a lab, a paper game): 3.9.1 counts them in the best rung the
+route.TAPS_MAX). Nothing read (a lab, a paper game): 3.9.5 counts them in the best rung the
 catalog has; a pinned hand (`route --hand inserter`) in itself."""
 import json
 import os
@@ -34,7 +34,7 @@ class TapsTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fktaps-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        # 3.9.2: the stock this test reads stays here (every build sizes its links in it now)
+        # 3.9.5: the stock this test reads stays here (every build sizes its links in it now)
         saved = avail._snapshot
         avail._snapshot = avail.Snapshot()
         self.addCleanup(setattr, avail, "_snapshot", saved)
@@ -84,7 +84,7 @@ class TapsTest(unittest.TestCase):
         self.assertNotIn(("h/k", "h/a1/m0"), route._TAPS)
 
     def test_nothing_read_sizes_in_the_fast_inserter(self):
-        # 3.9.1 (Rory 11-14): with no stock read every link got one hand, whatever it carried;
+        # 3.9.5 (Rory 11-14): with no stock read every link got one hand, whatever it carried;
         # now they are counted in the best rung the catalog has (the fast inserter, 2.5/s), as a
         # build with a stock read always did: the provider chest takes 4 cable/s, so two hands
         n = self.route(fast=None)

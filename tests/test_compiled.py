@@ -256,7 +256,7 @@ class CompiledTest(unittest.TestCase):
 
     def test_an_inside_the_force_cannot_build_is_routed_again(self):
         # 2026-11-01, Sea Block: a module compiled on the lab (every research) kept long-handed
-        # inserters the run's force had not researched, and robots waited on 5 ghosts. 3.9.1: the
+        # inserters the run's force had not researched, and robots waited on 5 ghosts. 3.9.5: the
         # hand is pinned, so the links are counted in fast hands both times and the key holds
         # (with `--hand any` the count follows what the stock can build, and the key moves)
         pinned = ["route --only stale --hand fast-inserter"]

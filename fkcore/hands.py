@@ -75,7 +75,7 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
     {key: (old name, new name)}).
 
     ``checks`` (a list): gets a ``too-thin`` check per net whose inserters carry less than their
-    links need at the rung they end on (3.9.1, Rory 11-14: the build said "163 connectors need
+    links need at the rung they end on (3.9.5, Rory 11-14: the build said "163 connectors need
     more than fast-inserter carries" in out\\hands.txt and nothing else): the short hands this
     step tops out, the ones the design pinned, and the long-handed ones it never renames.
     ``where``: the factory, for the check's place.
@@ -119,7 +119,7 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
         if cat.kind(e.name) != "inserter":
             continue
         # a long-handed inserter reaches 2 tiles: it is the router's geometry, not a hand's speed,
-        # and renaming it would leave a row nobody can feed. It is still judged (3.9.1)
+        # and renaming it would leave a row nobody can feed. It is still judged (3.9.5)
         if key not in fixed and e.name not in short:
             rate = _rate(e.name, hand, bulk_hand, onto[key], cat, lanesmod._turn_of(g.nodes[key]))
             if rate is not None and rate < need[key] - _EPS:
@@ -240,7 +240,7 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
 
 
 def _shared(g, lay, need):
-    """Each hand's share of its link (3.9.1): the hands of one net into (or out of) one machine
+    """Each hand's share of its link (3.9.5): the hands of one net into (or out of) one machine
     work side by side, so each carries the link's flow over their number. The required flows
     have no capacities, so the first hand along a belt takes it all, and judged alone it looked
     short while the second stood idle (two fast hands into a chest of 4/s: 4/s on the first)."""
