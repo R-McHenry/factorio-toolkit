@@ -1,3 +1,18 @@
+# 3.9.1: the sim pastes the plan as written; rules out of the comments (2026-11-14)
+
+From a rules scan (`..\assessment-20261114\RULES-SCAN.md`).
+
+- **`fk sim play`'s `paste` and `place` lines take what stands** (`Sim._engine` passes
+  `over_foreign=True` to `apply.paste_at`). Before, a pasted row on the kit's tiles, or on another
+  placement's, was held and left out, and the only trace was "N held by what stands there". The
+  sim plays the build as written and reports what the game did.
+- **Comments:** the MISMATCH notes in `apply.py`, `sense.py` and `placements.py` describe what the
+  paste does instead of quoting it as a rule; `upgrade_run.py` no longer says it needs anyone's
+  approval.
+- **Docs:** `examples\belt-switch.fk` and `prompts\lead-v1.md` lose two lines attributed to Rory
+  that no message of his backs.
+- Checked: `python -m unittest tests.test_sim` (20 tests).
+
 # 3.9.0: side-load joins in the router (2026-11-14)
 
 Rory: "The side load merge especially is not something the player is supposed to have to do at

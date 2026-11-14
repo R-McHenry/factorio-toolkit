@@ -1,10 +1,10 @@
 """fkcore.placements: the registry of what was pasted, one record per artifact (3.1, PLAN-3.1
 31-placements; Rory 11-08).
 
-Rory: agents either track objects in the world with the toolkit, or they don't, and then a
-conflicting design must produce a MISMATCH, never a silently adjusted plan or a build over or
-around. "Several small adjustments at those points beat a big world-object tracking system." So
-the registry is a json file per surface, ``out/placements/<surface>.json``, next to the per-entity
+Agents either track objects in the world with the toolkit, or they don't; a design that meets
+something it didn't paste reports a MISMATCH line (``--over-foreign``, ``fk adopt`` and ``fk own``
+take it). "Several small adjustments at those points beat a big world-object tracking system"
+(Rory 11-08). So the registry is a json file per surface, ``out/placements/<surface>.json``, next to the per-entity
 record ``out/own/<surface>.json`` (``fkcore.own``, which stays underneath: what the applies pasted,
 entity by entity). It lives in ``out`` because it is a record of the world, not a design input
 (nothing in ``game/`` reads it to lay anything out), and per surface because areas are.

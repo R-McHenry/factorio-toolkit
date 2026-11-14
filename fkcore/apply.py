@@ -69,8 +69,7 @@ The report names each change and why (``changes``). Then the wire pass (``fkcore
 design's missing wires and cuts the ones between design entities that the design doesn't have:
 one count line. It runs after every paste (and ``fk wait built`` runs it once robots are done).
 
-MISMATCH (3.1, placements; Rory 11-08: "a conflicting design must produce a MISMATCH, never a
-silently adjusted plan or a build over or around"): a design tile that something stands on which
+MISMATCH (3.1, placements): a design tile that something stands on which
 the toolkit did not paste there (not in ``own``: another placement's, a hand edit, or unknown) is
 refused. Its row is left out of the paste, one line names what stands there, whose it is and the
 command that would resolve it (``fk register``, ``fk capture --from``, ``fk adopt``, or taking it

@@ -526,8 +526,10 @@ class Sim:
         settings written in place, turned things re-laid, and the rows an earlier paste of the
         same placement had that this file drops are ordered out. A placement is named by
         ``name`` (``as NAME`` in a playback line), else by the file's stem, so pasting the next
-        stage of one design under one name moves what stands to it. The sim reports what the
-        paste did in the game, not checks of the build."""
+        stage of one design under one name moves what stands to it. The sim plays the plan as
+        written: what stands on a pasted row's tiles (the kit, another placement) is pasted
+        over, never held (3.9.1). The sim reports what the paste did in the game, not checks of
+        the build."""
         from . import apply as applymod, own as ownmod, placements as placemod
         rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1])
                 for r in self._rows(path, cat)]
@@ -565,7 +567,7 @@ class Sim:
                   f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}) rcon.print('ok')")
             own = ownmod.load(self.root, SURFACE) or {}
             rep, own = applymod.paste_at(r, SURFACE, pid, rows, cat, area, free=free, force=FORCE,
-                                         own=own, placements=others,
+                                         own=own, placements=others, over_foreign=True,
                                          label=f"fk sim {'place' if free else 'paste'} {pid}",
                                          tag="sim-paste")
             ghosts = None
