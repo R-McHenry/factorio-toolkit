@@ -105,7 +105,9 @@ class DnpBuildTest(unittest.TestCase):
         self.write("t.fk", SRC.replace("built=2", "built=3").replace("dnp gears\n", ""))
         _ctx, lay = self.build()
         self.assertEqual({(e.name, e.x, e.y, e.dir) for e in lay.entities.values()}, before)
-        self.assertIn("kept (", self.read("out/route.txt"))
+        # every net stands as it was laid: nothing routed again (the summary also counts the
+        # pass-through nets, which lay nothing, between "kept" and the pinned count)
+        self.assertRegex(self.read("out/route.txt"), r"t: 0 routed, \d+ kept[,(]")
         dnp = {e.key for e in lay.entities.values() if e.attrs.get("dnp")}
         self.assertTrue(dnp and all(k.startswith(("fur/3/", "~fur/3/")) for k in dnp))
         self.write("t.fk", SRC.replace("built=2", "built=4").replace("dnp gears\n", ""))

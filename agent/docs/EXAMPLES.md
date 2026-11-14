@@ -1240,7 +1240,7 @@ power-shed: copper load: power-labs/p4 to sw/m0.right, 1 bridge pole added (powe
 ```
 
 ```
-power-shed: 42 nets: 42 connected, 0 open, 0 unrouted; 0 SPILL; 170 entities, 150 edges, 0 underground pairs
+power-shed: 42 nets: 42 connected, 0 open, 0 unrouted; 0 SPILL; 170 entities, 150 edges, 2 underground pairs
 ```
 
 **The idea.** Power is its own step: `cover power` lays the poles, so put none in the source. A
@@ -1402,8 +1402,8 @@ inside that routed whole.
 tile, `p1 = Plas2 @(0, 1)` in `PlasPair`, and build again:
 
 ```
-red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (e13489bc) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
-red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 ac4270c503dffdcb3110)
+red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (dfb63354) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
+red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 68f24c6f17fe3b87f1e4)
 red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there wherever each stands next
 red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, 3 laid from the compiled store), 0 failed, 1 pass
 ```
