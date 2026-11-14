@@ -582,7 +582,7 @@ clipped to the frame. `out\route.txt`'s compile lines end with:
 ```
 
 ```
-shape: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 42 entities, 38 edges, 0 underground pairs
+shape: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 43 entities, 39 edges, 0 underground pairs
 ```
 
 `fk explain shape.fk m` prints the polygon as rows of `#` (the frame) and `.` (the box outside
@@ -639,7 +639,7 @@ even when the hulls don't meet (a module placed by mistake on another's ground w
 ```
 
 ```
-shape: 5 nets: 5 connected, 0 open, 0 unrouted; 0 SPILL; 71 entities, 66 edges, 0 underground pairs
+shape: 5 nets: 5 connected, 0 open, 0 unrouted; 0 SPILL; 72 entities, 67 edges, 0 underground pairs
 ```
 
 **The idea.** A sealed module's frame has three sources, and each refines the last. The
@@ -986,7 +986,7 @@ only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 234 entit
 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
 chains and a 1-tile gap inside a chain, two rows facing one corridor, one products net into one
 unlimited chest with the limit at each maker (`set yu.out: logistic=underground-belt<50`);
-`compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 271 entities, 275 edges, 9
+`compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 247 entities, 252 edges, 8
 underground pairs`. Its `fk check` asks `advice limited-why net products: limited says something
 limits what goes on it: say what, so a reader sees it where CLOG would be`.
 

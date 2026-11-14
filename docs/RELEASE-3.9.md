@@ -1,0 +1,59 @@
+# 3.9.0: side-load joins in the router (2026-11-14)
+
+Rory: "The side load merge especially is not something the player is supposed to have to do at
+all. The router should be smart enough to use one when multiple sources go to one sink ... I
+really dont want to hack them into the router as special cases if possible. It should be able to
+just happen from going from an a->b stage to an a->b, c", and "Both options seem to me like they
+should be valid ways to build the staged base (dnp, vs multiple builds that have the previous
+overlapping parts pinned)".
+
+## What the router did before
+
+One net grown over three builds: `a -> b`, then `a -> b, c`, then `a, d -> b, c`
+(`tests/test_side_join.py`).
+
+- **Grown, build by build:** this already worked. `c` forked off the standing belt with one
+  splitter (30 of 31 carriers kept), and `d` side-loaded onto it (36 of 36 kept). The patch
+  (`route._patch_net`, `_Patch.in_roots`) has joined a new driver by a side-load since 2.0.
+- **Routed once, with the later ends `dnp`:** stages only added (`route.tag_dnp` leaves exactly
+  `a -> b` live), but the fresh route merged `a` and `d` in a splitter (`1 merges, 1 splitters`).
+  The merging (reversed) tree's only way for a branch to join was a splitter cut into a straight
+  belt.
+
+## What changed
+
+- **A new start in the tree search, `side`** (`steiner._side_starts`, and `side_starts` in the
+  kernel's `grow.rs`). In a tree laid reversed (several drivers merging toward one end), a branch
+  may also leave a straight belt from either side. Laid reversed, its last belt points into that
+  belt's side and side-loads onto it, with no splitter. It is never offered onto a curve (a
+  second input would straighten it), an underground piece, or a sink's belt, and never in a
+  forward tree (a belt can't branch sideways). It costs the branch's belts and nothing more, so
+  the search takes it wherever it is the cheaper join. The splitter merge is still there for the
+  search to choose.
+- **A side-load takes only a branch that brings one lane** (`steiner._step`, and `step` in the
+  kernel): a machine's or a drill's, as the lane model counts them ("One driver brings one
+  lane", LANGUAGE.md). A belt port's branch may carry two lanes, and a side-load would squeeze
+  them onto one; `Merge<a, b>` promises each item stays on its lane. So when the nearest join
+  the search finds is a side-load of a fixed (belt port) end, it searches again without side
+  starts, and that branch joins by a splitter or a leaf as before. Merges between module ports
+  are unchanged (`test_route`'s smelter rows, `test_design`'s `mg`).
+- **The tree has a fourth move, `("side", side, straight child, side child)`**, kept by
+  `states`, `_attach` and `_detach`, the kernel's `Mv::Side` / `How::Side`, and the native tree
+  encoding (kind 3). It lays no splitter, so it counts and costs nothing beyond its belts.
+- **The same three builds routed once now come out `0 merges, 1 splitters`:** the fork to `c`,
+  plus `d` side-loaded onto `a`'s belt. That is the grown result, so the two ways of staging one
+  net end the same.
+- **Kernel 0.4.1** (`native/fkroute`, `fkroute.pyd` rebuilt). `FK_NATIVE=check` runs both
+  searches on the new tests, and they agree.
+- **Docs:**
+  - `LANGUAGE.md` says how drivers and consumers join a net.
+  - `STRATEGY.md` says a new factory joins the net that carries its item (an inserter off the
+    belt, or a fork), more supply is one more driver (a side-load), and the two ways to stage a
+    net end the same.
+
+## Known limit
+
+A side-load puts the whole joining branch on one lane of the belt it joins. Branches from belt
+ports never side-load, but the search doesn't weigh flows: a branch collecting several machines
+that together make more than a lane (7.5/s on yellow) can still side-load where that is cheaper.
+The build's rate checks (`short-feed`) report what that costs.

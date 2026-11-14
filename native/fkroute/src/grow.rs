@@ -16,6 +16,7 @@ pub(crate) enum Mv {
     Step(St),
     Jump(St),
     Split(i64, St, St), // side, straight child, side child
+    Side(i64, St, St),  // laid reversed: side, straight child, the child side-loading onto it
 }
 
 /// A dict with Python's order: a new key goes last, an existing key keeps its place, a removed key
@@ -180,7 +181,7 @@ impl Tree {
             match self.succ.get(&s) {
                 None => {}
                 Some(Mv::Step(c)) | Some(Mv::Jump(c)) => stack.push(c),
-                Some(Mv::Split(_, c1, c2)) => {
+                Some(Mv::Split(_, c1, c2)) | Some(Mv::Side(_, c1, c2)) => {
                     stack.push(c1);
                     stack.push(c2);
                 }
@@ -265,6 +266,7 @@ impl Tree {
                     }
                     match m {
                         Mv::Split(..) => splitters += 1,
+                        Mv::Side(..) => {}
                         Mv::Step(c) => {
                             if c.2 != s.2 && s != self.root {
                                 turns += 1;
@@ -492,6 +494,7 @@ pub(crate) fn entities(py: Python<'_>, tree: &Tree, cx: &Ctx, net: &str, reverse
                 out.push(splitter_ent(py, n, m, d, net)?.into_any().unbind());
                 d
             }
+            Some(Mv::Side(_, c1, _)) => c1.2, // forward, only the straight child is fed
             Some(Mv::Step(c)) => c.2,
         };
         if ex != 0 {
@@ -517,6 +520,7 @@ pub(crate) fn entities(py: Python<'_>, tree: &Tree, cx: &Ctx, net: &str, reverse
 enum How {
     Leaf,
     Split(St, i64, St), // s, side, c
+    Side(St, i64, St),  // s, side, c
 }
 
 /// _starts: (state, g0, how, taken) the next branch may leave the tree from.
@@ -536,11 +540,11 @@ fn starts_of(cx: &Ctx, tree: &Tree, tl: &Tiles) -> Vec<(St, f64, How, Vec<T>)> {
         let d = c.2;
         let cm = tree.succ.get(&c);
         let straight_on = matches!(cm, Some(Mv::Step(cc)) if cc.2 == d);
-        if c.3 != 0 || !straight_on || tree.sink_at.contains(&c) {
+        if c.3 != 0 || !straight_on || tree.sink_at.contains(&c) || s.2 != d {
+            // no splitter here (s turns into c: c is a curve, a splitter needs a straight feed);
+            // a side-load may still join
+            side_starts(cx, tree, tl, s, c, &mut out);
             continue;
-        }
-        if s.2 != d {
-            continue; // s turns into c: c is a curve, a splitter needs a straight feed
         }
         let du = d as usize;
         for side in [1i64, 3] {
@@ -559,14 +563,47 @@ fn starts_of(cx: &Ctx, tree: &Tree, tl: &Tiles) -> Vec<(St, f64, How, Vec<T>)> {
                 out.push((o2, cx.split - cx.belt, How::Split(s, side, c), vec![n, m]));
             }
         }
+        side_starts(cx, tree, tl, s, c, &mut out);
     }
     out
+}
+
+/// _side_starts: laid reversed, the side-load joins onto the straight belt of ``s`` (fed from
+/// behind by its child ``c``), from the tile beside it heading away. None onto a curve, an
+/// underground piece or a sink's belt, and none forward.
+fn side_starts(cx: &Ctx, tree: &Tree, tl: &Tiles, s: St, c: St, out: &mut Vec<(St, f64, How, Vec<T>)>) {
+    if !cx.drop_taps || s.3 != 0 || c.3 != 0 || c.2 != s.2 || tree.sink_at.contains(&s) {
+        return;
+    }
+    for side in [1i64, 3] {
+        let sh = (s.2 + side) % 4;
+        let u = (s.0 + DX[sh as usize], s.1 + DY[sh as usize]);
+        if tree.free(cx, tl, u) {
+            out.push(((u.0, u.1, sh, 0), 0.0, How::Side(s, side, c), vec![]));
+        }
+    }
 }
 
 /// grow()'s step: one A* from the tree's starts to the nearest of ``targets``.
 fn step(cx: &Ctx, tree: &Tree, targets: &[usize]) -> PyResult<Option<(Vec<St>, How, usize, f64)>> {
     let tl = tree.tiles(cx);
     let st = starts_of(cx, tree, &tl);
+    let got = step_from(cx, tree, &tl, &st, targets)?;
+    // _step: a side-load takes only a branch that brings one lane (a machine's, a drill's); the
+    // nearest join a side-load of a fixed end, the search runs again without side starts
+    if let Some((_, How::Side(..), i, _)) = &got {
+        if matches!(cx.sinks[*i], Sink::Fixed { .. }) {
+            let plain: Vec<(St, f64, How, Vec<T>)> =
+                st.iter().filter(|(_, _, h, _)| !matches!(h, How::Side(..))).cloned().collect();
+            return step_from(cx, tree, &tl, &plain, targets);
+        }
+    }
+    Ok(got)
+}
+
+fn step_from(cx: &Ctx, tree: &Tree, tl: &Tiles, st: &[(St, f64, How, Vec<T>)], targets: &[usize])
+             -> PyResult<Option<(Vec<St>, How, usize, f64)>> {
+    let tl = tl;
     let extra = tree.extra(&tl);
     let tspans = tree.spans();
     let tapped = tree.tapped(cx);
@@ -592,13 +629,19 @@ fn step(cx: &Ctx, tree: &Tree, targets: &[usize]) -> PyResult<Option<(Vec<St>, H
 
 fn attach(cx: &Ctx, tree: &Tree, path: &[St], how: How, i: usize) -> Tree {
     let mut t = tree.clone();
-    if let How::Split(s, side, c) = how {
-        let nxt = t.succ.remove(&c).unwrap();
-        let straight = match nxt {
-            Mv::Step(x) | Mv::Jump(x) => x,
-            Mv::Split(..) => unreachable!(),
-        };
-        t.succ.insert(s, Mv::Split(side, straight, path[0]));
+    match how {
+        How::Split(s, side, c) => {
+            let nxt = t.succ.remove(&c).unwrap();
+            let straight = match nxt {
+                Mv::Step(x) | Mv::Jump(x) => x,
+                Mv::Split(..) | Mv::Side(..) => unreachable!(),
+            };
+            t.succ.insert(s, Mv::Split(side, straight, path[0]));
+        }
+        How::Side(s, side, c) => {
+            t.succ.insert(s, Mv::Side(side, c, path[0]));
+        }
+        How::Leaf => {}
     }
     for w in path.windows(2) {
         let (a, b) = (w[0], w[1]);
@@ -632,7 +675,7 @@ fn detach(cx: &Ctx, tree: &Tree, i: usize) -> Option<Tree> {
             Mv::Step(c) | Mv::Jump(c) => {
                 parent.insert(c, s);
             }
-            Mv::Split(_, c1, c2) => {
+            Mv::Split(_, c1, c2) | Mv::Side(_, c1, c2) => {
                 parent.insert(c1, s);
                 parent.insert(c2, s);
             }
@@ -642,7 +685,7 @@ fn detach(cx: &Ctx, tree: &Tree, i: usize) -> Option<Tree> {
     let mut s = end;
     while let Some(&p) = parent.get(&s) {
         let mv = t.succ.get(&p).unwrap();
-        if matches!(mv, Mv::Split(..)) || t.sink_at.contains(&p) || p == t.root {
+        if matches!(mv, Mv::Split(..) | Mv::Side(..)) || t.sink_at.contains(&p) || p == t.root {
             break;
         }
         chain.push(p);
@@ -655,6 +698,13 @@ fn detach(cx: &Ctx, tree: &Tree, i: usize) -> Option<Tree> {
     }
     if let Some(p) = p {
         match t.succ.get(&p) {
+            Some(Mv::Side(_, c1, c2)) => {
+                let keep = if s == c1 { c2 } else { c1 };
+                t.succ.insert(p, Mv::Step(keep)); // the other input alone (a curve, if the side)
+                if !lanes_hold(cx, &t, &[p]) {
+                    return None;
+                }
+            }
             Some(Mv::Split(side, c1, c2)) => {
                 let keep = if s == c1 { c2 } else { c1 };
                 let (n, m) = split_tiles(p, side);
@@ -718,7 +768,12 @@ pub(crate) fn run_grow(cx: &Ctx, root: St, improve: usize, order: Option<Vec<usi
                 tree = attach(cx, &tree, &path, how, i);
                 let at = left.iter().position(|&x| x == i).unwrap();
                 left.remove(at);
-                log.push((1, vec![], i, matches!(how, How::Split(..)) as u8, gcost, 0.0));
+                let via = match how {
+                    How::Leaf => 0u8,
+                    How::Split(..) => 1,
+                    How::Side(..) => 2,
+                };
+                log.push((1, vec![], i, via, gcost, 0.0));
             }
         }
     }
@@ -752,7 +807,7 @@ pub(crate) fn run_grow(cx: &Ctx, root: St, improve: usize, order: Option<Vec<usi
     Ok((tree, log))
 }
 
-/// The tree for Python: succ (state, (0 step | 1 jump | 2 split, side, child, side child)), sink_at,
+/// The tree for Python: succ (state, (0 step | 1 jump | 2 split | 3 side, side, child, side child)), sink_at,
 /// taps (tile, inserter, direction, sink index of its name, (pick, drop) or None), reserved,
 /// last_end, and the log (0 cannot | 1 added | 2 rerouted, targets, sink, 0 leaf | 1 split, cost a,
 /// cost b).
@@ -762,6 +817,7 @@ pub(crate) fn tree_out(tree: &Tree, ins: &[Ins], log: Vec<LogOut>) -> TreeOut {
             Mv::Step(c) => (0, 0, c, c),
             Mv::Jump(c) => (1, 0, c, c),
             Mv::Split(side, c1, c2) => (2, side, c1, c2),
+            Mv::Side(side, c1, c2) => (3, side, c1, c2),
         }
     };
     (

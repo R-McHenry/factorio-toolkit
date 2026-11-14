@@ -218,8 +218,11 @@ On a short line the cells nearest the feed run full and the last ones get what i
 - A machine is on at most one net per item and direction, except that a single machine may
   take one item from several nets, each carrying only that item (`CircuitCell`'s circuit
   assemblers take cable from two cable assemblers). `two-nets` says where this is broken.
-- Several drivers merge onto a net; several consumers split off it; the router lays the
-  splitters. A net that carries more than one lane (7.5/s on yellow) is laid on both lanes of
+- Several drivers merge onto a net; several consumers split off it. A machine or drill driver
+  brings one lane, and the router joins its belt by side-loading it onto the net's belt where
+  that is the cheaper join. A belt that comes in through a port may bring two, and joins by a
+  splitter merge, which keeps both lanes. A consumer takes from the belt by an inserter where the
+  belt passes it, else from a splitter's branch. A net that carries more than one lane (7.5/s on yellow) is laid on both lanes of
   its belt: the router splits its drivers into two groups and side-loads each onto its lane, then
   runs both lanes to every consumer; `width 2` asks for it outright. One driver brings one lane,
   except a two-sided MinerRow.

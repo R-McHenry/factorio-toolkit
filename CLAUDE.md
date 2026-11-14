@@ -26,27 +26,15 @@ A change to the game's rules goes in FAIR-PLAY.md and nowhere else.
 
 ## Building it
 
-- **Tests:** stdlib only, run from this folder. Run the modules that cover the change
+- **Tests:** stdlib only, run from this folder. Run only the modules that cover the change
   (`python -m unittest tests.test_x`), in the background when they take more than a few seconds.
-  The whole suite has about 1,650 tests and takes several minutes; the modules that cover a change
-  are usually enough. Small fixes can share one release.
+  Don't run the whole suite or any fixed set of modules. Small fixes can share one release.
 - **Main is where work comes together.** This folder stays checked out on `main`. A branch left
   unmerged drifts: 3.0 sat on its branch for a week and never reached main. Release numbers are
   assigned on main at merge time, and `..\STATE.md` says where main stands. A deploy from a commit
   (with its sha recorded) can be traced; one from a dirty tree can't.
 - **Start of a session:** `python tools/branches.py` prints main's version, every branch with
   commits not on main, dirty worktrees, and whether STATE.md is older than the last tag.
-- **The merge set** is a quick check (about 2 minutes) that covers the router, the paste and the
-  layout:
-  test_route, test_route_cycle, test_route_policy, test_route_taps, test_route_promote,
-  test_route_ground, test_route_units, test_steiner_split_tap, test_native, test_compile_once,
-  test_compiled, test_design, test_flow, test_lab, test_lab_megabase, test_walk, test_golden,
-  test_literal_ports, test_friction_30, test_circuits, test_cover, test_rail_signals,
-  test_terrain, test_robots, test_robots_reach, test_terrain_flow, test_apply, test_sense,
-  test_own, test_surface, test_placements, test_frame, test_hull, test_territory, test_layout,
-  test_placer_mixed, test_connect, test_pair_ports, test_cleanpaste, test_pair_leak, test_gateway_link, test_gateway, test_commons_join, test_boot_friction, test_rekind,
-  test_reach_offline, test_module_overlap, test_direct_share, test_power_grid, test_cliff_layout, test_router_keep, test_paste, test_footprint, test_examples_docs,
-  plus the branch's own new tests.
 - **Core ideas:**
   - a net is a declared object (name, items, drivers -> consumers), and machines join nets;
   - one source owns every tile;

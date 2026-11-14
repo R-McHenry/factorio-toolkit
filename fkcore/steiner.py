@@ -24,6 +24,13 @@ carriers. Changes since the copy:
   hourglass 16to16 hub merged two drivers' belts in a splitter and ran a later driver's branch
   through the tile its spare output points at, as a turn; the spare output fed that belt from
   behind, so the game made it straight and the branch side-loaded onto it.
+- A side-load join (3.9, Rory 11-14: "the router should be smart enough to use one when multiple
+  sources go to one sink"): in a tree laid reversed (a merge of several drivers), a branch may
+  also leave a straight belt from its side (``side``): laid reversed, the branch's last belt
+  points into that belt's side and side-loads onto it, with no splitter. It costs the branch's
+  belts and nothing more, so the search takes it wherever it is the cheaper join; the splitter
+  merge stays the other choice. Forward, a belt can't branch from its side, so a forward tree has
+  no such start.
 - ``ribbon`` (2.1, PLAN-2.1 "Bus routing: ribbons"): several belts routed as one path, side by
   side and in order. One A* over the ribbon's cross-sections, its footprint as wide as the
   ribbon: straight steps, bus turns (an n x n square, the inner belt turning first) and every
@@ -280,8 +287,9 @@ class DropSink:
 # -- the tree -----------------------------------------------------------------------------------
 class Tree:
     """Arrival states with their outgoing move: ("step", child), ("jump", child),
-    ("split", side, child_straight, child_side); a state with no move is a leaf (a sink or a
-    dead end). ``taps`` are inserters picking off the tree into machines."""
+    ("split", side, child_straight, child_side), ("side", side, child_straight, child_side) (laid
+    reversed only: the side child side-loads onto this belt); a state with no move is a leaf (a
+    sink or a dead end). ``taps`` are inserters picking off the tree into machines."""
 
     def __init__(self, grid, root, costs=None):
         self.grid, self.root, self.costs = grid, root, dict(COSTS, **(costs or {}))
@@ -302,7 +310,7 @@ class Tree:
             mv = self.succ.get(s)
             if mv is None:
                 continue
-            stack.extend(mv[2:] if mv[0] == "split" else [mv[1]])
+            stack.extend(mv[2:] if mv[0] in _FORKS else [mv[1]])
         return out
 
     def tiles(self):
@@ -383,6 +391,8 @@ class Tree:
                 n, m = self.split_tiles(s, mv[1])
                 ents.append({"name": "splitter", "x": (n[0] + m[0]) / 2 + 0.5, "y": (n[1] + m[1]) / 2 + 0.5,
                              "direction": _fdir(d), "role": "spine", "net": net})
+            elif mv[0] == "side":
+                out = mv[2][2]               # forward, only the straight child is fed
             else:
                 out = mv[1][2]
             if ex:
@@ -432,6 +442,8 @@ class Tree:
                 c["belts"] += 1
             if mv[0] == "split":
                 c["splitters"] += 1
+            elif mv[0] == "side":
+                pass                         # a side-load: the branch's belts are its cost
             elif mv[1][2] != s[2] and s != self.root:
                 c["turns"] += 1
         return c
@@ -592,10 +604,12 @@ def _starts(tree):
         c = mv[1]
         d = c[2]
         cm = tree.succ.get(c)
-        if c[3] or cm is None or cm[0] != "step" or cm[1][2] != d or c in tree.sink_at:
+        if c[3] or cm is None or cm[0] != "step" or cm[1][2] != d or c in tree.sink_at \
+                or s[2] != d:
+            # no splitter here (s turns into c: c is a curve, a splitter needs a straight feed);
+            # a side-load may still join
+            out += _side_starts(tree, s, c)
             continue
-        if s[2] != d:
-            continue  # s turns into c: c is a curve, a splitter needs a straight feed
         for side in (1, 3):
             n, m = Tree.split_tiles(s, side)
             o2 = (m[0] + DX[d], m[1] + DY[d], d, 0)
@@ -607,6 +621,36 @@ def _starts(tree):
             if tree.free(m) and tree.free((o2[0], o2[1])) and _lanes_allow(tree.grid, n, 12 + d) \
                     and _lanes_allow(tree.grid, m, 12 + d):
                 out.append((o2, k["split"] - k["belt"], ("split", s, side, c), (n, m)))
+        out += _side_starts(tree, s, c)
+    return out
+
+
+def _step(tree, sinks, targets, limit):
+    """One A* from the tree's starts to the nearest of ``targets`` (``_astar``). A side-load
+    takes only a branch that brings one lane: a machine's or a drill's ("One driver brings one
+    lane", LANGUAGE.md). A belt port's branch may carry both, which a side-load would squeeze onto
+    one lane (``Merge<a, b>`` keeps lanes by its splitter), so when the nearest join is a
+    side-load of a fixed end, the search runs again without side starts."""
+    starts = _starts(tree)
+    got = _astar(tree, starts, sinks, targets, limit)
+    if got is not None and got[1][0] == "side" and isinstance(sinks[got[2]], FixedSink):
+        got = _astar(tree, [s for s in starts if s[2][0] != "side"], sinks, targets, limit)
+    return got
+
+
+def _side_starts(tree, s, c):
+    """Laid reversed, the side-load joins onto the straight belt of state ``s`` (fed from behind
+    by its child ``c``): a branch from the tile beside it, heading away, whose last belt (read
+    reversed) points into ``s``'s side. Never onto a curve (a second input would straighten it),
+    an underground piece or a sink's belt; forward, none (a belt can't branch from its side)."""
+    if not tree.grid.drop_taps or s[3] or c[3] or c[2] != s[2] or s in tree.sink_at:
+        return []
+    out = []
+    for side in (1, 3):
+        sh = (s[2] + side) % 4
+        u = (s[0] + DX[sh], s[1] + DY[sh])
+        if tree.free(u):
+            out.append(((u[0], u[1], sh, 0), 0.0, ("side", s, side, c), ()))
     return out
 
 
@@ -653,13 +697,14 @@ except ImportError:          # stdlib only: the native kernel is a speed-up, nev
     _native = None
 
 #: the kernel this module drives: an older fkroute (another grow/astar signature, no physics
-#: table) is left alone and the Python search runs, as without one
-_NATIVE_NEEDS = (0, 4)
+#: table; before 0.4.1, no side-load joins, so its trees would differ from Python's) is left
+#: alone and the Python search runs, as without one
+_NATIVE_NEEDS = (0, 4, 1)
 
 
 def _kernel_fits(mod):
     try:
-        v = tuple(int(x) for x in str(getattr(mod, "__version__", "0")).split(".")[:2])
+        v = tuple(int(x) for x in str(getattr(mod, "__version__", "0")).split(".")[:3])
     except ValueError:
         return False
     return v >= _NATIVE_NEEDS and hasattr(mod, "physics")
@@ -981,6 +1026,9 @@ def _attach(tree, path, how, sink_i, sinks):
         _k, s, side, c = how
         nxt = tree.succ.pop(c)
         tree.succ[s] = ("split", side, nxt[1], path[0])
+    elif how[0] == "side":
+        _k, s, side, c = how
+        tree.succ[s] = ("side", side, c, path[0])
     for a, b in zip(path, path[1:]):
         tree.succ[a] = ("jump", b) if b[3] else ("step", b)
     end = path[-1]
@@ -1006,13 +1054,13 @@ def _detach(tree, sink_i, sinks):
         return None   # a tap sink the tree runs on through: keep it
     parent = {}
     for s, mv in tree.succ.items():
-        for c in (mv[2:] if mv[0] == "split" else [mv[1]]):
+        for c in (mv[2:] if mv[0] in _FORKS else [mv[1]]):
             parent[c] = s
     chain, s = [end], end
     while s in parent:
         p = parent[s]
         mv = tree.succ[p]
-        if mv[0] == "split" or p in tree.sink_at or p == tree.root:
+        if mv[0] in _FORKS or p in tree.sink_at or p == tree.root:
             break
         chain.append(p)
         s = p
@@ -1020,7 +1068,12 @@ def _detach(tree, sink_i, sinks):
     for c in chain:
         tree.succ.pop(c, None)
         tree.sink_at.pop(c, None)
-    if p is not None and tree.succ[p][0] == "split":
+    if p is not None and tree.succ[p][0] == "side":
+        _k, _side, c1, c2 = tree.succ[p]
+        tree.succ[p] = ("step", c2 if s == c1 else c1)   # the other input alone (a curve, if the side)
+        if not _lanes_hold(tree, [p]):
+            return None
+    elif p is not None and tree.succ[p][0] == "split":
         _k, side, c1, c2 = tree.succ[p]
         keep = c2 if s == c1 else c1
         n, m = Tree.split_tiles(p, side)
@@ -1101,7 +1154,8 @@ def _tree_key(t):
             dict(getattr(t, "sink_terminal", {})))
 
 
-_MOVES = ("step", "jump", "split")
+_MOVES = ("step", "jump", "split", "side")
+_FORKS = ("split", "side")
 
 
 def _grow_specs(sinks, ins):
@@ -1128,7 +1182,7 @@ def _log_text(sinks, log):
         if kind == 0:
             text.append(f"cannot reach {[sinks[t].name for t in targets]}")
         elif kind == 1:
-            text.append(f"+{sinks[i].name} via {('leaf', 'split')[how]} ({a:.1f})")
+            text.append(f"+{sinks[i].name} via {('leaf', 'split', 'side')[how]} ({a:.1f})")
         else:
             text.append(f"reroute {sinks[i].name}: {a:.1f} -> {b:.1f}")
     return text
@@ -1141,7 +1195,7 @@ def _tree_from_native(grid, root, sinks, costs, out):
     names = [s.name for s in sinks]
     tree = Tree(grid, root, costs)
     for s, (kind, side, c1, c2) in succ:
-        tree.succ[tuple(s)] = ("split", side, tuple(c1), tuple(c2)) if kind == 2 else \
+        tree.succ[tuple(s)] = (_MOVES[kind], side, tuple(c1), tuple(c2)) if kind >= 2 else \
             (_MOVES[kind], tuple(c1))
     tree.sink_at = {tuple(s): i for s, i in sink_at}
     tree.taps = [(tuple(q), name, direction, names[si],
@@ -1186,7 +1240,7 @@ def _grow_py(grid, root, sinks, costs=None, improve=IMPROVE, order=None, limit=6
     log = []
     while left:
         targets = left if order is None else left[:1]
-        got = _astar(tree, _starts(tree), sinks, targets, limit)
+        got = _step(tree, sinks, targets, limit)
         if got is None:
             log.append(f"cannot reach {[sinks[i].name for i in targets]}")
             break
@@ -1200,7 +1254,7 @@ def _grow_py(grid, root, sinks, costs=None, improve=IMPROVE, order=None, limit=6
             cut = _detach(tree, i, sinks) if i in tree.sink_at.values() else None
             if cut is None:
                 continue
-            got = _astar(cut, _starts(cut), sinks, [i], limit)
+            got = _step(cut, sinks, [i], limit)
             if got is None:
                 continue
             new = _attach(cut, got[0], got[1], i, sinks)
