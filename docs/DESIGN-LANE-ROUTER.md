@@ -71,7 +71,9 @@ feed would turn it into a side-load and move the host's own items); an unfed emp
 
 A goal is a condition on the lanes at a tile, never a construct:
 
-- a **pair's consumer** (`lanes A | B`, a Fixed belt end): `need = (A, B)`;
+- a **pair's consumer** (`lanes A | B`, a Fixed belt end): `need = (A, B)`; a belt end of the
+  pair that takes one net's item alone (a column's pass-through, `NetJob.alone`, 4.0.5): that
+  net only, `(A, A)` where it comes in on a belt, else the lane its drops give it;
 - a **wide net** (`width 2`, two driver groups): `(X, X)`; a **lane pin**: `(X, EMPTY)` or
   `(EMPTY, X)`;
 - a **port**: what its declaration says (`ANY` where it does not care);

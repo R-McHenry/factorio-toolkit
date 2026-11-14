@@ -1,3 +1,67 @@
+# 4.0.5: a pair's one-item end gets its own net alone (2026-11-14)
+
+The audit after 4.0.3 traced test_power_domains' 22 lines (12 `pair-leak`, 10 `LANE-MIX`) in the
+power-shed lab field to the 4.0.0 lane router. They are older than that: `git bisect` puts the
+first failing commit at 3.2.4 (`6dc382c`, 11-09), where the elaborator started naming the leak
+the router made. The test went red then and stayed red, and 4.0.0 changed nothing about it. The
+cause is the router's. Two nets that meet at a cell's paired port are one implied pair (`lanes r
+| g`); the binding hands the pair's job every consumer end of both nets, the column's one-item
+pass-throughs (`r_out`, `g_out`) included, and the lane job asked `(r, g)` of each. So the search
+brought both lanes to a belt end that takes one item, and the next column side-loaded the mix
+onto one lane: the T6 field's "different materials ... mixed onto one lane" (Rory, 11-09).
+
+- **`NetJob.alone`** (`pairs._alone_ends`, from the ports): the pair's ends that take one net's
+  item alone. `pairs.lane_job` asks that net only there: `(r, r)` where it comes in on a belt,
+  else the lane its drops give it (the other one tried where that routes nothing). The search then
+  serves the end from the net's own tree before the two meet, and the other net's entries are kept
+  off it by `_down_ok`, which already refuses a move that breaks another net's met goal. In the
+  template's LabColumn each pack now forks to its own pass-through by a splitter of its own, and
+  the shared trunk has none (`trunk 3 belts, 0 splitters`).
+- **`pair-leak` is gone** (`elaborate._pair_leaks`): it said the router would mix, which it no
+  longer does; `LANE-MIX` stays the judge after routing. `tests\test_pair_leak.py` now routes two
+  of the template's LabColumns and traces each pass-through: its own pack only, no `LANE-MIX`.
+- `compiled.ROUTER` 4.0 -> 4.0.5: stored units with such an end are laid again once.
+- **test_dnp's scaling-row case** (failing on 3.9.4 and since) read `kept (` in the route
+  summary, which the pass-through count splits up (`12 kept, 6 pass-through (12 pinned`). The build
+  was right, nothing routed again: the test reads `0 routed, N kept`.
+- Measured: power-shed's example builds with 0 check lines (was 22), `124 nets: 124 connected`;
+  the two-column field 42/42 connected, 0 LANE-MIX (main 4.0.3: LANE-MIX on both pass-throughs).
+- EXAMPLES re-quotes power-shed's summary (2 underground pairs, was 0) and red-chain's store
+  hashes (router 4.0.5 is in the key).
+- Checked: test_pair_leak, test_power_domains, test_dnp, test_hand_sizing, test_route_taps,
+  test_route, test_compiled, test_lanes_pairs, test_lane_goal, test_port_pairs, test_width2,
+  test_lane_growth, test_stacks, test_examples_docs; before the merge of 4.0.4 also
+  test_split_lanes, test_smelter_array, test_lane_state and test_native (`FK_NATIVE=check`).
+  Kernel unchanged (0.5.1).
+
+# 4.0.4: bulk inserters and up to six a link (2026-11-14)
+
+Rory, after 3.9.5: let the router use bulk inserters and more than 3 per link.
+
+- **Up to six inserters a link** (`route.TAPS_MAX` 3 -> 6), as many as the ground fits: the taps
+  and direct links lay fewer where they don't (as before). Measured on the timeline's lay16:
+  the `GreenS` cell's cable->circuit link (9.61/s) gets 3 fast inserters, all its 3-tile gap
+  holds (it had 1; 7.5/s now, so it stays a `too-thin` check at ratio 1.28), its circuit output
+  2. Compiling `GreenS` takes about what 3.9.5 took (140 s on 3.9.5 for one key; the branch laid
+  grvA's and grvB's as two keys in 208 s).
+- **Links are counted at the force's hand sizes** (`route_layout(hand_size=)`, from the route
+  step's `_hands`: the game link, else the last `diff`'s `out\force.json`, else 1). Research
+  that grows the hand lowers the count.
+- **The bulk inserter is a rung** (`route.SIZING_RUNGS`, `hands.HANDS`): the router counts a link
+  in it, and `hands` raises a hand to it, only where it carries more than the fast one, which
+  takes a bulk hand above 1 (capacity research). At a bulk hand of 1 the two move the same and the
+  fast one is kept, so a paper or timeline build with no hand sizes read lays no bulk inserter.
+  Where the stock was read, a bulk inserter robots can't build is skipped as before. `hands
+  maximize` takes the fastest rung at the hand sizes, not the last one.
+- **A mall is also a chest of things you build with** (`route._mall_makers`): the early mall
+  (a chest per product, each a belt, an inserter, a machine, a pipe) keeps one inserter a link,
+  as Rory laid it out; a line into a chest of an intermediate (cable, plates) is still sized.
+
+Tests: `test_hand_sizing` (BulkTest: past three a link, the tie at a bulk hand of 1, bulk counted
+at a bulk hand of 4, `hands.choose`; the mall at its catalog), EXAMPLES.md's summary lines
+re-quoted (belt-switch, early-mall, mall, plastic-cell, red-chain's two builds). Docs: TOOLKIT.md
+(hands). Fail on main as before, not touched here: test_join's three, test_m2m's waist, test_examples_21's mall-loop, test_dnp's scaling row, test_lane_trace's PairJudge. No ROUTER bump: a unit whose links change count keys apart by the 3.9.5 `sizing` part.
+
 # 4.0.0: the lane router routes (2026-11-14)
 
 PLAN-4.0 part N (`docs\DESIGN-LANE-ROUTER.md`): pairs, wide nets and plain nets of several
@@ -116,32 +180,3 @@ compact flower (`lab-session\fk-t6c\game\compact`, `fk-t6\compact_place.py`) and
 - **Checked, with kernel 0.5.1, 108 tests, all OK:**
   - test_compact, test_layout, test_territory and test_native (75 tests);
   - test_placer, test_placer_mixed and test_cliff_layout (33 tests).
-
-## 4.0.5: a pair's one-item end gets its own net alone (2026-11-14)
-
-The audit after 4.0.3 traced test_power_domains' 22 lines (12 `pair-leak`, 10 `LANE-MIX`) in the
-power-shed lab field to the 4.0.0 lane router. They are older than that: `git bisect` puts the
-first failing commit at 3.2.4 (`6dc382c`, 11-09), where the elaborator started naming the leak
-the router made. The test went red then and stayed red, and 4.0.0 changed nothing about it. The
-cause is the router's. Two nets that meet at a cell's paired port are one implied pair (`lanes r
-| g`); the binding hands the pair's job every consumer end of both nets, the column's one-item
-pass-throughs (`r_out`, `g_out`) included, and the lane job asked `(r, g)` of each. So the search
-brought both lanes to a belt end that takes one item, and the next column side-loaded the mix
-onto one lane: the T6 field's "different materials ... mixed onto one lane" (Rory, 11-09).
-
-- **`NetJob.alone`** (`pairs._alone_ends`, from the ports): the pair's ends that take one net's
-  item alone. `pairs.lane_job` asks that net only there: `(r, r)` where it comes in on a belt,
-  else the lane its drops give it (the other one tried where that routes nothing). The search then
-  serves the end from the net's own tree before the two meet, and the other net's entries are kept
-  off it by `_down_ok`, which already refuses a move that breaks another net's met goal. In the
-  template's LabColumn each pack now forks to its own pass-through by a splitter of its own, and
-  the shared trunk has none (`trunk 3 belts, 0 splitters`).
-- **`pair-leak` is gone** (`elaborate._pair_leaks`): it said the router would mix, which it no
-  longer does; `LANE-MIX` stays the judge after routing. `tests\test_pair_leak.py` now routes two
-  of the template's LabColumns and traces each pass-through: its own pack only, no `LANE-MIX`.
-- `compiled.ROUTER` 4.0 -> 4.0.5: stored units with such an end are laid again once.
-- **test_dnp's scaling-row case** (failing on 3.9.4 and since) read `kept (` in the route
-  summary, which the pass-through count splits up (`12 kept, 6 pass-through (12 pinned`). The build
-  was right, nothing routed again: the test reads `0 routed, N kept`.
-- Measured: power-shed's example builds with 0 check lines (was 22), `124 nets: 124 connected`;
-  the two-column field 42/42 connected, 0 LANE-MIX (main 4.0.3: LANE-MIX on both pass-throughs).
