@@ -686,6 +686,17 @@ def main(argv):
         code = remote(cfg, ["capture", "."] + rest)
         pull(cfg)
         return code
+    if cmd == "fp":
+        # PLAN-FOOTPRINT: a footprint from the design and the terrain is drawn here; one with a
+        # live atom reads the game, on the host
+        if any("live" in a.replace("live-", "") for a in rest if not a.startswith("--")):
+            push(cfg)
+            code = remote(cfg, ["fp", "."] + rest)
+            pull(cfg)
+            return code
+        code = local(cfg, ["fp", "."] + rest)
+        footer(cfg)
+        return code
     if cmd in LOCAL:
         code = local(cfg, [cmd] + rest)
         push(cfg)

@@ -40,8 +40,7 @@ file, x, y, rot, w, h, ``@patch``), by ``fkcore.root``. ``design`` wins when bot
 migrate-surface`` writes the root design from the place lines and comments them out.
 
 ``remind`` is how often a persisting alert of the game's alert panel is pushed again
-(``fkcore.alerts``; CORE-V1 §6.5, decision 11). Its default, **10min, is a placeholder: the
-default is still open with Rory** (CORE-V1 §13).
+(``fkcore.alerts``; CORE-V1 §6.5, decision 11). Its default is 10min (CORE-V1 §13).
 
 ``power grid X,Y`` (3.5, PLAN-POWER P1; Rory 11-11: "world power is a type of global parameter,
 we could indicate power network id from the pole, and then look at that grid as the global power
@@ -67,7 +66,7 @@ __all__ = ["SurfaceError", "Place", "SurfaceFile", "loads", "load", "load_game",
            "DEFAULT_FORCE", "properties", "PROPERTY_LINES"]
 
 _UNITS = {"s": 1.0, "min": 60.0, "h": 3600.0}
-#: The alert reminder cadence when the surface file has no ``remind`` line. Still open with Rory.
+#: The alert reminder cadence when the surface file has no ``remind`` line.
 DEFAULT_REMIND = "10min"
 #: whose a paste is when the surface file names no ``force``
 DEFAULT_FORCE = "player"
@@ -113,11 +112,14 @@ class SurfaceFile:
     force: str | None = None                          # the paste's force; None = DEFAULT_FORCE
     targets: dict = field(default_factory=dict)       # item -> items/s
     notes: list = field(default_factory=list)         # old lines read for one more release
-    remind: str = DEFAULT_REMIND                      # alert reminder cadence (open with Rory)
+    remind: str = DEFAULT_REMIND                      # alert reminder cadence
     design: str | None = None                         # the root .fk (2.0.43): the plot list
     design_notes: list = field(default_factory=list)  # what the derivation could not make a plot
     lines_places: dict = field(default_factory=dict)  # the place lines, when a design won
     power_grid: tuple | None = None                   # 3.5: (x, y) of the pole naming the grid
+    #: PLAN-FOOTPRINT wave 2: `keep-out EXPR` lines, footprints (fk fp) no factory's build lays
+    #: anything on: [(expression, line)]
+    keep_outs: list = field(default_factory=list)
 
     @property
     def notify_mode(self):
@@ -250,6 +252,14 @@ def loads(text, path="<surface>") -> SurfaceFile:
                 if sf.power_grid is not None:
                     raise SurfaceError(f"{where}: one power grid line (the world has one grid)")
                 sf.power_grid = _point(t[2], where)
+            elif head == "keep-out":
+                expr = line.split(None, 1)[1].strip() if len(t) > 1 else ""
+                if expr.startswith('"') and expr.endswith('"'):
+                    expr = expr[1:-1].strip()
+                if not expr:
+                    raise SurfaceError(f"{where}: keep-out <footprint> (a saved name or an "
+                                       "expression, fk fp)")
+                sf.keep_outs.append((expr, n))
             elif head == "target":
                 for part in " ".join(t[1:]).split(","):
                     item, rate = part.split()

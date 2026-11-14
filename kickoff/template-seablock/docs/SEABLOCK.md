@@ -187,9 +187,9 @@ This routes on paper: 5 nets, every machine reached. Notes on it:
 - **Put machines right against the chest** for direct insertion: one inserter from chest to
   machine, no belt, and it takes only what the recipe uses. Machines further out get a belt
   from the chest, and the inserter loading that belt must filter, or it loads everything the
-  chest holds. Basic and long-handed inserters can't filter; fast and bulk inserters can. Until
-  you have them, hold one item per chest where a belt leaves it. The build says `unfiltered`
-  when it lays a hand that can't filter.
+  chest holds. Every inserter filters (5 slots, burner, basic and long-handed too), and the
+  router sets the filter. The build says `unfiltered` when a belt's items are more than the
+  hand's slots.
 - **As a buffer belt:** a silo between a slow, steady maker (a crystallizer line, crushers) and
   users that come and go holds 256 stacks (25,600 plates at 100 a stack) without a bar, enough
   to keep them running through a gap.

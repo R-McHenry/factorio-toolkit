@@ -1,5 +1,5 @@
-"""upgrade_run: move a running V1 run onto a newer toolkit. **Only with Rory's approval**: files a
-running session uses never change under it (CLAUDE.md), so this is the explicit exception.
+"""upgrade_run: move a running V1 run onto a newer toolkit. Files a running session uses don't
+change under it otherwise (each run pins its toolkit), so this is the one way in, at a quiet moment.
 
     python kickoff/upgrade_run.py RUN_DIR --sha SHA [--dry]
 

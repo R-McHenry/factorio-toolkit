@@ -125,18 +125,35 @@ class PairTest(unittest.TestCase, JudgeMixin):
     def test_two_side_loads_onto_an_empty_stub(self):
         """A's belt end (both lanes) and B's: the consumer wants A on L and B on R. Today's join
         comes out of the search: A side-loads an empty stub's belt, B side-loads the same tile
-        from the other side (or rides A's belt), and the judge agrees."""
+        from the other side (or rides A's belt), and the judge agrees. Where B did enter the
+        same tile, the table says two side feeds need no empty root behind them, so the stub
+        is taken out again (``_prune_stubs``) and the join belt roots A's tree (``joint``)."""
         job = ls.LaneJob(["a", "b"], starts={A: [((0, 5), E, (A, A))], B: [((0, 9), E, (B, B))]},
                          goals=[ls.Fixed("c", (12, 7), E, (A, B))])
         res = ls.route(grid(), job)
         self.assertEqual(res.problems, [])
         ta, tb = res.trees[A], res.trees[B]
-        stubs = [s for s, (init, how) in ta.roots.items() if how[0] == "stub"]
-        self.assertEqual(len(stubs), 1)
-        self.assertEqual(ta.lanes[stubs[0]], (0, 0))
-        join = ta.succ[stubs[0]][1]
-        self.assertEqual(ta.lanes[join], (A, 0))
-        self.assertIn(("side", join), ta.succ.values())
+        roots = {s: how[0] for s, (init, how) in ta.roots.items() if how[0] in ("stub", "joint")}
+        self.assertLessEqual(len(roots), 1)
+        if roots:
+            (root, kind), = roots.items()
+            if kind == "stub":
+                self.assertEqual(ta.lanes[root], (0, 0))
+                join = ta.succ[root][1]
+            else:
+                join = root
+                self.assertTrue(any(mv[0] == "enter" and mv[1][:2] == join[:2]
+                                    for mv in tb.succ.values()))
+            self.assertEqual(ta.lanes[join], (A, 0))
+            self.assertIn(("side", join), ta.succ.values())
+        else:
+            # the meet at the end itself (``LaneTree.meet_end``): A turns into the consumer's
+            # belt end holding both lanes, B's belt into the other flank makes it a two-sided
+            # side-load, and the judge below sees A left, B right
+            a_end = next(s for s, i in ta.sink_at.items())
+            self.assertEqual(ta.lanes[a_end], (A, A))
+            self.assertTrue(any(mv[0] == "enter" and mv[1][:2] == a_end[:2]
+                                for mv in tb.succ.values()))
         end = next(s for s, i in tb.sink_at.items())
         self.assertEqual(tb.lanes[end], (A, B))
         self.assertTrue(tb.rides)

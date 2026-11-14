@@ -19,7 +19,7 @@ Design, on paper (no game):
 | `fk explain FILE.fk INST \| NET` | `fk explain gears.fk gears`: one instance as its entities and where its belts attach; one net and what limits it | 7 |
 | `fk contract FILE.fk` | `fk contract busbase.fk`: every sealed module's ports with the rates they need and get | 8, 12 |
 | `fk unfold FILE.fk INST` | `fk unfold mall.fk pipe`: an instance as a Literal, its entities pinned as they are | 13 |
-| `fk layout FILE.fk [MODULE] [--all] [--write] [--sweeps N] [--plot WxH]` | `fk layout layout.fk --plot 34x44`: the instances without an `@(x, y)` placed by routability (short, uncrowded belts), printed as source lines with the estimated belts before and after and the hot tiles; `--write` puts the hints into the file; `MODULE` lays out a sealed module inside its frame, its ports fixed; in a design on a surface with a terrain it keeps off the ground under the module's placed instances (cliffs, water: the union over every instance), a child whose hint stands on it is placed afresh with `--all`, and a port or a fixed child on it is a line (`port-on-ground`, `on-ground`); a module whose children are sealed modules is tessellated, and those children's frames keep off that ground, cliffs included (a Stack's cells can't go round a cliff). A scope whose sealed modules have no `@` is tessellated instead: each module gets a territory (its cell in a weighted Voronoi diagram, sized to its need: its declared frame with 50 % room round it, so neighbouring cells meet and the ports between two modules stand on a shared boundary), the nets weigh what the modules declare behind their ports (a furnace column's ore appetite pulls harder than a circuit trickle), the sweep refines its step when the estimate stops falling, and `out/territories.json` holds the cells. On the top level of a surface's design (`fk layout nauvis.fk`) the surface file's plot is the box and its terrain the ground: water is an obstacle, a cliff is not (a frame may stand over a cliff line, and the module's line says how many cliff tiles its frame took), ore is ground no module takes but one pinned on it (`mine = Mine @patch(iron-ore)`, or `@patch("iron-ore#2")`: its seed the patch's centroid, its cell the patch grown to its need), and `--write` puts `@(x, y)` beside the `@patch` | 9 |
+| `fk layout FILE.fk [MODULE] [--all] [--write] [--sweeps N] [--plot WxH] [--avoid FP] [--within FP]` | `fk layout layout.fk --plot 34x44`: the instances without an `@(x, y)` placed by routability (short, uncrowded belts), printed as source lines with the estimated belts before and after and the hot tiles; `--write` puts the hints into the file; `MODULE` lays out a sealed module inside its frame, its ports fixed; in a design on a surface with a terrain it keeps off the ground under the module's placed instances (cliffs, water: the union over every instance), a child whose hint stands on it is placed afresh with `--all`, and a port or a fixed child on it is a line (`port-on-ground`, `on-ground`); a module whose children are sealed modules is tessellated, and those children's frames keep off that ground, cliffs included (a Stack's cells can't go round a cliff). A scope whose sealed modules have no `@` is tessellated instead: each module gets a territory (its cell in a weighted Voronoi diagram, sized to its need: its declared frame with 50 % room round it, so neighbouring cells meet and the ports between two modules stand on a shared boundary), the nets weigh what the modules declare behind their ports (a furnace column's ore appetite pulls harder than a circuit trickle), the sweep refines its step when the estimate stops falling, and `out/territories.json` holds the cells. On the top level of a surface's design (`fk layout nauvis.fk`) the surface file's plot is the box and its terrain the ground: water is an obstacle, a cliff is not (a frame may stand over a cliff line, and the module's line says how many cliff tiles its frame took), ore is ground no module takes but one pinned on it (`mine = Mine @patch(iron-ore)`, or `@patch("iron-ore#2")`: its seed the patch's centroid, its cell the patch grown to its need), and `--write` puts `@(x, y)` beside the `@patch` | 9 |
 | `fk dnp FILE.fk NAME[,NAME] [--off]` | `fk dnp world.fk sci3`: do not populate, laid out and routed, not built | 12 |
 | `fk migrate-origins FILE [--write]`, `fk migrate-surface [--mode-only]` | a design written before 3.0.1 laid as it was laid; a surface file written before 3.1 as properties | |
 
@@ -40,16 +40,18 @@ Looking at the world:
 
 | command | example | chapter |
 |---|---|---|
-| `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--image]`, `fk look ID` | `fk look 6,6,22,22`: that area against the design, one verdict per designed entity; `--design` the design alone, no game | 1, 8 |
+| `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--fp FP] [--image]`, `fk look ID` | `fk look 6,6,22,22`: that area against the design, one verdict per designed entity; `--design` the design alone, no game; `--fp FP` a footprint over it (Footprints) | 1, 8 |
+| `fk fp EXPR [--and EXPR] [--area A] [--zoom N] [--image] [--save NAME]` | `fk fp "net:coal + entity:beacon" --image`: a footprint (the tiles something stands on, or may stand on) drawn, and saved for `route --avoid` / `--within` ("Footprints", below) | |
 | `fk walk X,Y [--up 3] [--down 2]`, `fk walk X,Y --frame AREA` | `fk walk 112,40`: what the machine there waits on, up and down its belts; `--frame` a module frame drawn on the base, ready `port` lines | |
 | `fk measure X0,Y0,X1,Y1 [--seconds 30]` | what the machines there really make, against the model | 13 |
 | `fk robots [X0,Y0,X1,Y1] [--surface S]` | the roboports that stand against the design's chests: covered, redundant, how few would do | 14 |
 | `fk placements` | the registry of what was pasted where | 14 |
-| `fk paste FILE --at X,Y [--rot R] [--as NAME] [--surface S]` | `fk paste captured/std.json --at 2500,-300 --surface lab`: a captured file or blueprint string as ghosts, recorded | 14 |
+| `fk paste FILE --at X,Y [--rot R] [--as NAME] [--surface S] [--over-foreign]` | `fk paste captured/std.json --at 2500,-300 --surface lab`: a captured file or blueprint string pasted as a build pastes, recorded; twice at one origin places nothing | 14 |
+| `fk own X0,Y0,X1,Y1 [--surface S]` | what stands there becomes the toolkit's: the next build mates, upgrades, replaces or takes it up | 14 |
 | `fk register X0,Y0,X1,Y1 MODULE[/INSTANCE] \| --as NAME` | what stands there is that artifact | 14 |
 | `fk capture --from ID\|AREA --into FILE [--names]` | `fk capture --from 10,10,16,14 --into captured/std.json`: what stands, as a Literal file anchored where it stands | 14 |
 | `fk diff ID\|X0,Y0,X1,Y1` | the diff of a placement or an area | 14 |
-| `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world; a belt placed by hand into a net's route | 14 |
+| `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world, and a foreign machine under a design row written in as the instance's building; a belt placed by hand into a net's route | 14 |
 | `fk read-terrain --surface S --area A [--entities] [--replace]` | `fk read-terrain --surface nauvis --area 0,0,200,200 --entities`: bare ground, and what stands, as constraints | 14 |
 | `fk stats [--items A,B] [--history] [--page]`, `fk stock`, `fk capital`, `fk chart`, `fk alerts` | production and the run's history (free reads); what the base holds; working capital; the map explored; the alert panel | |
 | `fk research [TECH...] [--first]`, `fk tech NAME`, `fk recipes [--enabled]` | what can be researched and what runs; a technology, or what opens an item | |
@@ -112,10 +114,16 @@ patched when a machine or port is added to it, taken off it or moved (`out\route
 `patched` with how many carriers it kept), and the poles and roboports a build laid stay wherever
 the new design leaves their spot free. When no branch fits, a net with belts is never laid anew by
 itself: its belts stand, the new end alone fails (`no-route`), and `fk build --reroute NET` lays
-the net anew when you want that (`--reroute mall1`: every net inside mall1). The route depends on
-what stood before it, so a module that routes over its own last routes can fail built anew:
-`fk build --fresh` designs from a clean slate (no committed .fkp, last routes, failure memo or
-compiled modules read), the way to test a module before you trust it. `--with 'STEP OPTS'`
+the net anew when you want that (`--reroute mall1`: every net inside mall1). A renamed instance is
+the same instance (same spot, kind and insides: `place.txt` says `renamed  a -> b`), and keeps its
+routes and port tiles. A sealed module swapped for one whose ports stand on the same tiles keeps
+the nets outside it; only its insides are laid again. A port that moved is a moved end: its
+outside net is patched (a belt) or laid again (a pipe). The route depends on what stood before it,
+so a module that routes over its own last routes can fail built anew: the route step's `reused`
+line says what this build took from earlier ones (routes as they stood, patches, the compiled
+store, failures not searched again), and `fk build --fresh` designs from a clean slate (no
+committed .fkp, last routes, failure memo or compiled modules read), the way to test a module
+before you trust it. `--with 'STEP OPTS'`
 adds options to a step for one build without editing the script (`--with 'cover power --fresh'`,
 `--with 'route --effort high'`, repeatable).
 
@@ -123,7 +131,20 @@ adds options to a step for one build without editing the script (`--with 'cover 
 edit the paste would replace, remove or set back, and the template's `stop_on by-hand` holds the
 paste there: put the ones to keep into the design (`fk adopt`, a Literal, a `set` line) and build
 again, or `fk build --yes` pastes over them once. A world entity on a design tile that the toolkit
-did not paste is a `mismatch` and is refused, never pasted over (chapter 14).
+did not paste is `foreign`: it holds its tiles, and one line names the two ways out, `fk adopt
+AREA` and `fk own AREA` (chapter 14).
+
+**What a paste does to what stands** (the build's apply, `fk paste`, and the lab alike): each
+design row gets one verdict against what stands, and the paste line counts them (`paste: 40 same,
+2 settings, 1 rotate, 1 upgrade`). `same` places nothing. `settings` is written where the entity
+stands: a recipe, a filter, a limit, a circuit condition, on a drill, a pumpjack and an offshore
+pump too. `rotate` turns it with a direction write. `upgrade` (the same group and size: an
+assembling-machine-1 under a -2, a belt tier) is an upgrade order robots carry out, contents and
+settings kept; on the lab it is swapped at once, contents kept. `replace` (the same group, another
+size: a splitter over belts) and `clear` (another group in the way) order what stands out under
+the new ghost. Nothing the toolkit owns is laid again for a change it can make where it stands.
+`fk build --hold` keeps the old carriers no new row needs up until the new rows stand, so a
+rerouted line never drops to 0/s while robots work; `fk wait built` takes them up.
 
 **Room for routes.** A belt fed into a machine by an inserter takes 2 tiles beside it; two machines
 sharing a belt between them need 3 tiles apart; a 1-tile gap holds a direct inserter only. Keep a
@@ -157,6 +178,13 @@ of the build script, or in `--with 'route ...'`:
 - `--failed keep` (the template's): a net that fails keeps the route that stood where its tiles
   are still free, so the paste goes on (`drop` loses it).
 - `--area X0,Y0,X1,Y1`: only nets with a belt or an end in that rectangle are routed again.
+- `--avoid FP`, `--within FP`, `--for NET,...`: the nets laid keep off a footprint, or stand
+  only on it ("Footprints", below); `--for` names which nets (patterns too), else every net laid.
+  `fk route coal --within corridor` does the same for one route.
+- `--keep standing`: no net with a standing route is laid anew, base-wide, as `fk hold` holds
+  one net: a moved or new end is patched in, and when the patch can't, the route stands as it is
+  and the net fails (`held (route --keep standing)` in route.txt). `--again NET` (`fk build
+  --reroute NET`) lays that one anew; nets inside a module that changed are laid with it.
 - `--ug red|blue|turbo` (default `any`, the fastest tier the network can build) for tunnels;
   `--pipe copper`; `--m2m` (a many-to-many net as runs above one lane); `--hand any` (the lowest
   hand the network can build; `hands minimize` raises only the connectors whose flow needs more).
@@ -197,8 +225,9 @@ so a change inside routes it again by itself; nothing to clear. When a module mi
 the route step says which part of its key changed since the module's last entry (`compiled  a:
 not in the store; Gears's last entry (3f3459bd) differs in instances, net g/sources`), and
 `out\design\<factory>\units.json` records every sealed unit's key and its parts, build after
-build. A renamed instance is a new unit: every net under it is a new name, routed again (its
-sealed insides come from the store). A module built alone on the lab from your game folder
+build. A renamed instance keeps its routes ("The build" above); a
+renamed and moved one is a new unit, routed again (its sealed insides come from the store). A
+module built alone on the lab from your game folder
 writes the same store. Entries written by an older router are not read, and
 the route step and `fk status` say so once. Chapter 11 shows the lines.
 
@@ -234,7 +263,10 @@ tweak it; leave `apply` out while you design.
 - `hands minimize` raises only the hands whose flow needs more (`out\hands.txt`); `hands
   maximize` takes the top rung everywhere; `--downgrade` may take a standing fast hand back.
   Where even the best hand is too slow the router lays 2 or 3 inserters between a machine and its
-  belt.
+  belt (or the next machine), counted in the best hand the network can build (with no stock read,
+  the fast inserter; with `route --hand inserter`, the plain one). A hand that still carries less
+  than its link needs is a `too-thin` check from this step, long-handed ones too, each hand judged
+  at its share of the link.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
   `--downgrade`).
@@ -288,6 +320,7 @@ watch sanctioned: mark 2h                     # ... outside every plot: marked f
 notify   nearby                               # alerts for what is built: nearby, all or off
 target automation-science-pack 10/min         # a rate the whole surface should make
 power grid 10.5,-3.5                          # a standing pole: its network is the world's grid
+keep-out water^2 + north-road                 # a footprint no factory lays anything on (fk fp)
 ```
 
 Properties: `free` (things are free there: a paste's ghosts are revived at once, nothing is built
@@ -295,7 +328,8 @@ by robots, a slot is emptied by a direct destroy, a look may take the whole desi
 defaults to `all`, `cover robots` places nothing; a file without `free` is a base), `force NAME`
 (whose the paste is, default `player`; the lab's is `force lab`), `terrain NAME|none`, `catalog`,
 `design`, `notify`, `remind`, `watch`, `target`, `power grid X,Y` (one standing pole, in map
-coordinates, whose electric network is the world's grid), `robots`, `claim`, and the older `place`
+coordinates, whose electric network is the world's grid), `robots`, `claim` (a box every factory's
+build keeps clear), `keep-out FP` (a footprint, Footprints below), and the older `place`
 lines (`place iron = iron plot 40,-20 30x30`; `fk migrate-surface` writes a world design from
 them). A
 file written before 3.1 had `mode play|lab`: still read with a note, `fk migrate-surface
@@ -362,14 +396,30 @@ look ID`, `fk diff ID`, `fk adopt ID` and `fk capture --from ID` read the surfac
 stands on; for an area on another surface give `--surface S`. A value that starts with a minus
 sign goes with `=`: `--from=-300,-300,-100,-100`, `--at=-300,-300`.
 
-**The mismatch rule.** A build pastes only onto tiles it can explain. A world entity on a design
-entity's tiles that the toolkit did not paste there is a conflict: the diff names it and its
-owner (`placement <id>`, `hand edit by <player>`, `unknown`), the apply refuses those tiles with
-the command that resolves each (`fk register`, `fk capture --from`, `fk adopt X,Y --into`, `fk
-decon`), and pastes the rest. No `--yes` overrides it. Mating is no mismatch (same name, position
-and direction: `ok`); inside another placement's area what the design does not match is `placed`.
-`fk adopt ID|AREA` proposes `set` lines for settings changed in the world and never writes without
-`--write`.
+**Foreign things hold their tiles.** A build pastes only onto tiles it can explain. A world
+entity on a design entity's tiles that the toolkit did not paste there (built by hand, by another
+paste, by an older toolkit) is `foreign`: the diff names it and its owner (`placement <id>`, `hand
+edit by <player>`, `unknown`), the apply holds that row and pastes the rest, and a `foreign` line
+gives the area and the two ways out:
+
+- `fk adopt AREA --write`: it becomes source. A foreign machine of the row's group and size (a
+  hand-built assembling-machine-1 under a designed -2) is written into the instance's line as its
+  building (`machine=assembling-machine-1`), so the next build mates it and lays nothing there;
+  settings changed in the world become `set` lines. Without `--write` it prints the change.
+- `fk own AREA`: it becomes the toolkit's. Nothing is written into the source; the next build
+  decides it as it does its own: an identical row mates, the same group is upgraded, another size
+  is replaced, and what the design doesn't have is taken up.
+
+`fk build --over-foreign` (and `fk paste --over-foreign`) does the `fk own` for one build.
+`stop_on foreign` in the build script holds the whole paste instead of just those tiles. Mating
+is not foreign (same name, position and direction: `ok`); inside another placement's area what
+the design does not match is `placed`.
+
+`fk paste` runs on the same engine as a build: what stands is diffed, kept, upgraded, turned or
+written in place, foreign things hold their tiles, and its rows are the toolkit's under
+`paste/<id>`. A paste again at the same origin is the rebuild of that placement: it places
+nothing and writes nothing when nothing changed, and takes up only the rows of its own that the
+file dropped.
 
 ## Saving, loading and starting over: `fk map`
 
@@ -385,10 +435,26 @@ A second game of your own map on this machine: same seed, same first tick, yours
 about 20 times real time, never the live game. `fk sim fetch [--live now]` (your map as it stood
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 until T`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
-blueprint string or `{"bp": ...}`), `paste FILE @X,Y` (ghosts for the robots), `remove AREA | decon
-AREA`, `play plan.sim` (a file of actions), `game stats | look | lua | research ...` (any game
+blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME]` (ghosts for the robots), `remove
+AREA | decon AREA`, `play plan.sim` (a file of actions), `game stats | look | lua | research ...` (any game
 command on the planner). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
-plot's corner. The planner's files are in `sim\` of your run folder. **Explore mode** (`fk sim
+plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk paste` does: what
+stands is kept, another tier upgraded, settings written in place, and a file pasted again under
+the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can
+paste each stage of one design as `paste base-s4.fkp @0,0 as base`. The planner adds nothing to a
+file (poles, fixes) and checks nothing: what it reports is what the game did. **A plan is a play
+script** (`fk sim play plan.sim [--fresh]`): `from SAVE`, then `at 8:42` (game time), `at +3m`
+(game minutes on; ticks work too: `at 3600`, `at +600`, `run 600`, `run 3m`), `paste`, `decon`,
+`game research ...`, `save NAME`. While time runs it prints one line a game minute, `8:37
+made[fe=452 cu=138 ...] ghosts=1(passive-provider-chest=1) cbots=0/50 lbots=0/50
+research=low-density-structure 51% techs=51` (made that minute, ghosts by kind, robots busy/all,
+research), also into `plan.log`, with each minute's raw numbers in `plan.jsonl`. Every `at` and
+`run` line leaves a checkpoint (save state `play-` and 12 hex of the script up to that line and
+the files its pastes read), so a rerun loads the newest one that still matches, prints the lines
+it printed before, and plays only what changed: edit a stage file and it replays from that
+file's paste on. `--fresh` plays from the top. A save keeps the paste records beside it, so a paste
+after a load diffs against that game. The planner's files are in `sim\` of your run folder.
+**Explore mode** (`fk sim
 explore on [--budget 36000] [--minutes M]`) hands the planning to the planner in short rounds, each
 with a manifest of items to make; `status`, `next`, `off`, `archive`, `best --to plan.sim`,
 `reset`.
@@ -431,6 +497,81 @@ the flow stops; the first starved machine upstream whose own inputs are fine is 
 look. `fk walk X,Y --frame X0,Y0,X1,Y1` checks a module frame before you draw it: every belt that
 crosses the edge as a ready `port` line, and "sealable as drawn" when only belts cross.
 
+## Footprints
+
+A **footprint** is a set of map tiles: where something stands, or where something may go. It is
+in map coordinates, the ones `fk look` uses, and `fk fp` makes, draws and saves one. One
+expression names it everywhere a footprint is taken: atoms joined by `+` (both), `-` (minus) and
+`&` (where they meet), each with spaces round it; `atom^N` grows an atom by N tiles (`^-N`
+shrinks it), and brackets group: `"(net:coal + net:iron)^1 - water"`. `*` in a name matches
+anything (`net:mall/*`).
+
+| atom | tiles |
+|---|---|
+| `net:NET` | every belt, pipe, underground, splitter and inserter of the net |
+| `inst:PATH` | every entity of the instance, at any depth (`inst:core/lab3`) |
+| `entity:NAME[,NAME]` | every designed entity of those names (`entity:beacon`) |
+| `plot:FACTORY` | the plot's box |
+| `frame:PATH`, `hull:PATH`, `claim:PATH`, `territory:PATH` | a module's frame as the router keeps out of it, and its sources (chapter 6) |
+| `design` | every designed entity |
+| `water`, `cliffs`, `blocked`, `standing`, `ore[:NAME]`, `patch:NAME#k` | the terrain file's ground (`standing`: what `read-terrain --entities` read) |
+| `free` | `--area` (else every plot) minus `design` minus `blocked` |
+| `live[:NAME,...]` | what stands in the game in `--area` (read on the host) |
+| `box:X0,Y0,X1,Y1`, `tiles:X,Y;X,Y` | a rectangle; single tiles |
+| `NAME` | a saved footprint, `footprints\NAME.fp.json` |
+
+`fk fp EXPR` prints one line (tiles, box, pieces) and the tiles as text: `#` a full cell, `+` part
+of one, `.` none, `--zoom N` tiles a cell (default: what fits 160x100). `--and EXPR` draws up to six
+together, each its own digit, `*` where they meet. `--image` also writes a PNG
+(`out\fp-NAME.png`): the footprints in colour over the design in grey (`--over terrain` draws
+water, ore and cliffs under them, `both`, `none`). An atom that matches nothing says so.
+
+`--save NAME` writes `footprints\NAME.fp.json`: `runs` (`[y, x0, x1]`, x1 not included) and,
+when it is at most 120 tiles each way, `art` (rows of `#`, from the box's top-left) so the file
+shows its shape, and `made`, the expression (`fk fp --remake NAME` evaluates it again after the
+design moved). A file you write by hand can instead hold `boxes` (`[[x0, y0, x1, y1], ...]`),
+`tiles`, `shape` (a polygon, as a module's) or `art` with `at: [x, y]`.
+
+**Routing with one.** On the build script's `route` line, or `fk route NET --avoid FP`:
+`--avoid FP` keeps the nets laid off its tiles; `--within FP` lets them stand only on its tiles
+and within 2 tiles of their own ends (room for a hand and the belt beside it). A tunnel may still
+pass under tiles outside it, as it passes under anything. `--for NET,...` says which nets. A
+net's own ends are never kept off. Belts, pipes and the nets inside a sealed module all take it;
+a sealed module's stored route is keyed on the footprint too, so it is laid again under a new one
+and never taken from the store under the wrong one. The route line says how many tiles each
+footprint holds and which nets it is for.
+
+**In the design.** Written in the source, a footprint is part of the plan and every build keeps
+to it (a route already laid across one is routed again, `stale ... its route stands on N kept-out
+tiles`):
+
+- `net NAME: a -> b within "FP"` (or `avoid "FP"`) on a net line: that net's route, and the nets
+  it becomes (a split's, a `net each`'s cells, a chain's segments);
+- `keep-out "FP"` at the top of a factory's file: nothing the build lays (belts, pipes, poles,
+  roboports, combinators) stands on it in that factory;
+- `keep-out FP` in the surface file: the same for every factory, and a surface `claim NAME box
+  X0,Y0 X1,Y1` is kept clear the same way.
+
+A footprint in the source never says `live` (a build reads no world): `fk fp ... --save NAME` on
+the host, then name it. The route step's report lists each keep-out (`keep-out water^2 (surface
+file:12): 940 tiles, 312 in main's frame`, `claim road (24,29 32,34): kept clear (a road)`).
+
+**Laying out with one.** `fk layout FILE [MODULE] --avoid FP` places no instance (and no frame,
+for territories) on it; `--within FP` places them inside it only (the top level needs its plot).
+A module's footprint is read under every placed instance of the module, as its ground is. The top
+level's layout keeps off its plot's terrain too (water, cliffs, what the design doesn't own).
+
+**Seeing one over the base.** `fk look AREA --fp FP` (again for more) draws each footprint as a
+layer of its own: `~` where it covers free ground, `@` where something stands; with `--image` it
+is a tint over the picture. `--layers terrain` draws `water`, `cliffs` and `ore`, and `--layers
+frames` every module's frame and hull, the same way.
+
+```
+fk fp "box:400,-200,460,-180 - water" --save north-lane --image
+fk route coal,iron --within north-lane
+fk fp "net:coal + net:iron" --and north-lane         # check: 1 and 2 meet as *, nothing else
+```
+
 ## The checks
 
 Checks are report lines, never errors: the build goes on and tells you, and `stop_on` in the build
@@ -462,14 +603,17 @@ straight stem inside the frame has something standing in it) (chapter 11), `CIRC
 "Circuits"), `taken-up` (the build takes up a lot and the robots need minutes; `fk merge` when a
 factory moved), `rate-not-met` / `target-not-met`, `size` / `does-not-fit` (chapter 5),
 `pipe-too-long` (a pipe segment past 320x320 tiles; a `Pump`), `too-thin` (a lane or inserter
-runs full: `tier minimize --allow yellow,red`, a second belt), `no-route` / `partly-connected`
+runs full: `tier minimize --allow yellow,red`, a second belt; for hands, from the `hands` step:
+`hands --allow inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size
+research), `no-route` / `partly-connected`
 / `unused`, `no-destination` (a maker whose product reaches none of its sinks; the template stops
 on it), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every logistic area, chapter
 2), `on-water-or-cliff` / `no-water` / `no-ore`, `mixed-patch` (an `@patch` row with no spot that
 keeps every drill's mining area off a second resource: the drills that reach it, filtered to the
 row's resource when the drill has a filter, left out when it has none; no drill of the game has
 one, measured on 2.1.24, so they are left out: chapter 3), `by-hand` (diff: who changed what, where, and what
-the paste does; `out\hand.txt` keeps every one), `mismatch` (chapter 14), `re-laid`,
+the paste does; `out\hand.txt` keeps every one), `foreign` (chapter 14; `mismatch` in older
+scripts means the same), `stuck` (the lab: a mark nothing carries out), `re-laid`,
 `short-stock` / `needs-research`, `malformed` (always stops), `no-terrain`.
 
 `fk check FILE` prints the check lines, then `advice` lines about how the source is written

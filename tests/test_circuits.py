@@ -172,9 +172,11 @@ class SetPropsTest(unittest.TestCase):
         self.assertIn("set belt.out: logistic=transport-belt<50 on 1 hand (~belts/i0)", lines)
         self.assertEqual(cks, [])
         _flat, lay, lines, cks = laid(mall(ins=", fill=50"))
-        # the chest hand and every hand that feeds the machine, all on the chest's wire
-        self.assertEqual(set(with_attr(lay, "if")),
-                         {"~inss/i0", "~fe/i3", "~circs/i1", "~gears/i2"})
+        # the chest hand and every hand that feeds the machine, all on the chest's wire (3.9.5:
+        # a link may take more than one hand, so they are named by their nets)
+        self.assertIn("~inss/i0", with_attr(lay, "if"))
+        self.assertEqual({k.split("/")[0] for k in with_attr(lay, "if")},
+                         {"~inss", "~fe", "~circs", "~gears"})
         self.assertEqual(set(with_attr(lay, "if").values()), {"inserter<50"})
         self.assertEqual(set(lay.wirenets), {"ibox.signals"})
         self.assertTrue(any(ln.startswith("set ins.out -> ibox: if=inserter<50")
@@ -210,18 +212,32 @@ class GuardTest(unittest.TestCase):
         self.assertEqual({w.net for w in lay.wires}, {"gear.signals"})
         self.assertEqual({w.b for w in lay.wires} | {w.a for w in lay.wires},
                          {"gear/m0"} | set(hands))
-        self.assertTrue(any(line.startswith("gear guard: 1 input inserter carries")
-                            for line in lines))
+        self.assertTrue(any(line.startswith("gear guard: ") and "input inserter" in line
+                            and line.endswith("(filters from its ingredients)")
+                            for line in lines), lines)
         self.assertEqual(cks, [])
 
-    def test_a_hand_that_cannot_filter_says_so(self):
-        src = mall(gear=", guard").replace("@(6, 2)", "@(6, 2)", 1)
-        flat = flat_of(src)
+    def test_a_plain_inserter_takes_the_guards_filter(self):
+        # every inserter filters (2.x, Rory 11-14): a guard on plain hands is wired like any other
+        flat = flat_of(mall(gear=", guard"))
         lay, _n = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT, hand="inserter")
-        _out, _lines, cks = circuits.lay(flat, r.layout, CAT)
+        out, _lines, cks = circuits.lay(flat, r.layout, CAT)
+        self.assertEqual(cks, [])
+        hands = {k: e.name for k, e in out.entities.items() if e.attrs.get("filter") == "circuit"}
+        self.assertTrue(hands)
+        self.assertEqual(set(hands.values()), {"inserter"})
+
+    def test_a_hand_with_no_filter_slots_says_so(self):
+        # only a catalog row with no filter slots (a pack's) can't take it
+        from unittest import mock
+        flat = flat_of(mall(gear=", guard"))
+        lay, _n = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT, hand="inserter")
+        with mock.patch.object(type(CAT), "filter_slots", lambda self, name: 0):
+            _out, _lines, cks = circuits.lay(flat, r.layout, CAT)
         self.assertEqual([c.code for c in cks], ["cannot-filter"])
-        self.assertIn("can't filter", cks[0].msg)
+        self.assertIn("no filter slots", cks[0].msg)
 
 
 class WireTest(unittest.TestCase):
@@ -524,9 +540,12 @@ class RelayTest(unittest.TestCase):
                                  own=self.rec)
         e = s.entities[self.key]
         self.assertEqual(r.ordered, [])
-        self.assertEqual((rep.resettled, rep.written),
-                         ([], [(self.key, "the design changed its settings")]))
-        self.assertIn("written in place 1 (the paste sets them on what stands): ",
+        # 68-paste: the fixture's machines stand with no recipe read, so the paste writes
+        # theirs too (settings-changed is a settings verdict)
+        self.assertEqual(rep.resettled, [])
+        self.assertEqual([w for w in rep.written if w[0] == self.key],
+                         [(self.key, "the design changed its settings")])
+        self.assertIn("written in place 3 (the paste sets them on what stands): mini/gears/i0 ",
                       "\n".join(rep.lines()))
         self.assertIsNotNone(rep.own[own.at(e.name, e.x, e.y)].sig)
 

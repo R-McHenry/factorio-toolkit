@@ -91,8 +91,8 @@ class SmallTest(unittest.TestCase):
         self.assertEqual(rep.leaks, [])
 
     def test_several_drivers_and_consumers_merge_then_split(self):
-        # was "reported, not routed": now every driver merges into one trunk, which splits to
-        # every consumer (a hub)
+        # was "reported, not routed", then (1.x to 3.9) every driver merged into one trunk by
+        # splitters (a hub); 4.0: one lane-state tree, the second driver side-loads onto it
         flat, lay = build(TWO_SMELTERS + """
             sticks = AsmRow<n=1, recipe=iron-stick> @(16, 24)
             net plate: smelt, smelt2 -> pipes, sticks
@@ -100,7 +100,8 @@ class SmallTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         line = next(l for l in r.lines if " plate:" in l)
         self.assertTrue(line.startswith("routed    plate: 2 -> 2,"), line)
-        self.assertIn("1 merges, 1 splitters", line)
+        self.assertIn("1 splitters", line)
+        self.assertIn("lane search (2 drivers on one tree", line)
         rep = connected(self, flat, r)
         self.assertEqual((rep.nets["plate"].pairs, rep.nets["plate"].reached), (8, 8))
 
@@ -180,10 +181,11 @@ class SeveralDriversTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         line = next(l for l in r.lines if " plate:" in l)
         self.assertTrue(line.startswith("routed    plate: 3 -> 2,"), line)
-        self.assertIn("2 merges, 1 splitters", line)
+        self.assertIn("lane search (3 drivers on one tree", line)
         rep = connected(self, flat, r)
         self.assertEqual((rep.nets["plate"].pairs, rep.nets["plate"].reached), (12, 12))
-        self.assertEqual(sum(e.name == "splitter" for e in carriers(r, "plate")), 3)
+        # 4.0: the drivers side-load onto one tree; the one splitter is the fork to the consumers
+        self.assertEqual(sum(e.name == "splitter" for e in carriers(r, "plate")), 1)
 
     def test_a_sushi_output_into_one_chest(self):
         # the mall's shape (CORE-V1 §11, mall.* -> mall_chest): every product into one chest
@@ -381,7 +383,9 @@ class Spm10Test(unittest.TestCase):
         cls.rep = connect.connect(cls.r.layout, CAT, connect.endpoints(flat))
 
     def test_the_iron_net_and_the_mall_output_connect(self):
-        lines = {l.split(":")[0].split()[-1]: l for l in self.r.lines}
+        # the `routed` line of each net (3.9.5: with its links sized, mall_out's ground may take
+        # a `group` retry too, which says so on a line of its own)
+        lines = {l.split(":")[0].split()[-1]: l for l in self.r.lines if l.startswith("routed ")}
         self.assertTrue(lines["iron_plate"].startswith("routed    iron_plate: 1 -> 26,"),
                         lines["iron_plate"])
         self.assertTrue(lines["mall_out"].startswith("routed    mall_out: 20 -> 1,"),

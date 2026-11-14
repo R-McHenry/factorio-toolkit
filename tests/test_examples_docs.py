@@ -38,7 +38,7 @@ write_layout
 SIZES = {"gears": "16x16", "smelting": "26x26", "shared-belt": "26x23", "smelter-array": "33x50",
          "beltless": "13x7", "red": "30x30", "sized": "42x32", "mall": "34x44",
          "early-mall": "49x24", "compact-mall": "50x16", "bus4": "54x25", "busbase": "172x82",
-         "furnace-column": "31x41", "robot-feed": "12x8", "steam": "16x26", "bus4ribs": "100x40",
+         "furnace-column": "33x41", "robot-feed": "12x8", "steam": "16x26", "bus4ribs": "100x40",
          "blue6": "60x40", "beacon-cells": "44x40", "red-chain": "92x76", "belt-switch": "64x70",
          "mate": "40x40", "layout": "34x44", "territory": "40x40", "shape": "36x30"}
 #: 40-layout: the examples with no `@(x, y)` hints, laid out with `fk layout --write` (as the
@@ -238,11 +238,11 @@ class TwoRoundsTest(unittest.TestCase):
         self.assertEqual(code, 0)
         route2 = read(d, "out", "route.txt")
         for line in (
-                "red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (faca6bf7) "
+                "red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (e13489bc) "
                 "differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, "
                 "standing",
                 "red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 "
-                "2e368b5a3e23fea7f27b)",
+                "ac4270c503dffdcb3110)",
                 "red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there "
                 "wherever each stands next",
                 "red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, "

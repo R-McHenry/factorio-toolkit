@@ -2,7 +2,7 @@
 # Shows: a gated net whose route has no inserter (`when` on a net of belts) is switched at its
 # trunk belt, the first belt every driver's items pass (3.0.3). The bay reads the hub's flags on a
 # radar channel (green: what the hub holds, red: what it wants) and stops its own output belt when
-# the hub has enough. Rory's rule: stop a bay's output in the bay, never by the hub's filters.
+# the hub has enough: the bay stops its own output rather than the hub filtering it.
 # Run:  fk check belt-switch.fk    fk build --to report_checks   (then read out\floorplan.txt)
 # Expect: 2 gate-open lines (the rate model takes a gated net as always open); in floorplan.txt
 # `gated net bay/out_: 1 carrier if=steel-plate>0 on bay/sw` and the same for bay/tap_.

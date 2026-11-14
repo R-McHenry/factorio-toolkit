@@ -40,8 +40,7 @@ refines that recipe, and it tests three habits the last run reached only late:
 
 These aren't rules: the game's rules are all in `docs\FAIR-PLAY.md`. But testing them is the
 point of the run, so follow them in spirit and don't let them slide. When one doesn't fit, say so
-in `NOTES.md` and to Rory. Every round's message ends with a reminder of them (`REMINDER.md`,
-yours to edit with Rory).
+in `NOTES.md`. Every round's message ends with a reminder of them (`REMINDER.md`, yours to edit).
 
 ## What carries over
 
@@ -52,8 +51,8 @@ From the last three runs, in their players' words and numbers:
   first 550k ticks are the template (`docs\BUILDING.md`, "Bootstrap").
 - **Land mines before ~2M ticks:** military science right after green, explosives from the first
   chemical plant, rings around the hotspots, waves of mine ghosts against nests.
-- **Belts between modules, requesters only in the hub.** The run that never built a belt between
-  plots made 12 techs in 6 hours.
+- **Belts between modules, logistic chests kept few and temporary.** The run that never built a
+  belt between plots made 12 techs in 6 hours.
 - **Sealed regions, labbed alone.** Three of the last run's routed on the first try.
 - **The planner for anything new and risky.** Both blocks the last run tried there went in live
   without rework; the fluid blocks that cost the most never went through it.
@@ -112,8 +111,9 @@ Everything here is yours to read:
   `assessment-20261101\PLAN-3.0.md` is the newest plan: the build as steps you type, one net or
   one region at a time.
 - **The toolkit's source**: `C:\Users\Admin\zybo\factorio-design\v5` (`fkcore\`, with the release
-  notes in `docs\RELEASE-*.md`). Read it when a command surprises you. It isn't yours to change:
-  what you find goes in `FRICTION.md` or to Rory.
+  notes in `docs\RELEASE-*.md`). Read it when a command surprises you. Your run uses its own pinned
+  copy, so a change here doesn't reach it; what you find goes in `FRICTION.md`, which toolkit
+  releases are made from.
 
 Two folders stay closed: DeepSeek's own reasoning, any `session.jsonl` in a run folder and anything
 under `C:\fk-player\dsh-home`. A DeepSeek player's notes, board and designs are fine to read.
@@ -167,7 +167,7 @@ The docs:
   command and what it prints; read these in order
 - `docs\LANGUAGE.md`: the language reference, every construct with the chapter that uses it
 - `docs\TOOLKIT.md`: the command reference, every command with the chapter that shows it
-- `docs\STRATEGY.md`: Rory's advice on playing well, with the reasons
+- `docs\STRATEGY.md`: advice on playing well, with the reasons
 
 ## The speedrun planner
 

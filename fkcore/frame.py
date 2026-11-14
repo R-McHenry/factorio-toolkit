@@ -430,6 +430,36 @@ class Frame:
                 rows[y] = got
         return Frame(rows)
 
+    def union(self, other):
+        """The tiles either frame holds (PLAN-FOOTPRINT: a footprint's ``+``)."""
+        rows = {y: list(r) for y, r in self.rows.items()}
+        for y, runs in other.rows.items():
+            rows.setdefault(y, []).extend(runs)
+        return Frame(rows)
+
+    def complement(self, box):
+        """The tiles of ``box`` (x0, y0, x1, y1) this frame does not hold."""
+        return Frame.from_box(*box).minus(self)
+
+    def shrink(self, n):
+        """The tiles whose whole ``n``-tile square neighbourhood is in the frame (``grow``'s
+        inverse on a solid shape); ``n`` 0 is the frame itself."""
+        n = int(n)
+        if n <= 0 or self.box is None:
+            return self
+        x0, y0, x1, y1 = self.box
+        outside = self.complement((x0 - n - 1, y0 - n - 1, x1 + n + 1, y1 + n + 1))
+        return self.minus(outside.grow(n))
+
+    def __or__(self, other):
+        return self.union(other) if isinstance(other, Frame) else NotImplemented
+
+    def __and__(self, other):
+        return self.overlap(other) if isinstance(other, Frame) else NotImplemented
+
+    def __sub__(self, other):
+        return self.minus(other) if isinstance(other, Frame) else NotImplemented
+
     def grow(self, n):
         """The frame grown by ``n`` tiles on every side (a square neighbourhood); ``n`` 0 is the
         frame itself."""

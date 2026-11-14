@@ -765,10 +765,13 @@ class Pass:
     tiles owned, their pairs' spans), so the next call keeps off them; ``adopt`` puts carriers
     laid elsewhere (a twin's, the store's) in the world the same way."""
 
-    def __init__(self, flat, lay, cat, blocked=(), box=None, limit=60000, jobs=None):
+    def __init__(self, flat, lay, cat, blocked=(), box=None, limit=60000, jobs=None,
+                 region_of=None):
         from . import route as routemod                 # the belt jobs: their attach tiles stay free
         from .expand import frame_shape_of
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
+        # PLAN-FOOTPRINT wave 2: route.region_of(net, ends), the tiles a footprint keeps a net off
+        self.region_of = region_of if getattr(region_of, "on", False) else None
         w0, h0 = lay.size or (0, 0)
         self.box = box or (0, 0, w0, h0)
         keep = set()
@@ -814,6 +817,23 @@ class Pass:
                 tiles = tiles - self.tiles_of[inner]
             blocked |= tiles
         got = self._frames_of[net] = (blocked, self.frames[inner] if inside else self.box)
+        return got
+
+    def region(self, net):
+        """The tiles ``route --avoid/--within`` keep ``net`` off (``route._region_ground``), its
+        own ends (the connection tiles reserved for it, a port's edge, its carriers) left free."""
+        if self.region_of is None:
+            return set()
+        got = getattr(self, "_region", {}).get(net)
+        if got is not None:
+            return got
+        w = self.w
+        mine = {t for t, n in w.reserve.items() if n == net}
+        mine |= {t for pair, nets in w.cross.items() if net in nets for t in pair}
+        free = {t for t, n in w.reserve.items() if n == _CONTESTED}
+        free |= {t for t, n in w.owner.items() if n == net}
+        got = set(self.region_of(net, sorted(mine))) - mine - free
+        self.__dict__.setdefault("_region", {})[net] = got
         return got
 
     def ends_of(self, net):
@@ -897,7 +917,7 @@ class Pass:
             for k, net in enumerate(order):
                 routemod._progress(attempt, k, order, net, which=f"{which} {attempt + 1}")
                 blocked, box = self.net_frames(net)
-                w.occ = self.occ0 | blocked | more
+                w.occ = self.occ0 | blocked | more | self.region(net)
                 w.box = box
                 got, why = _route_net(w, self.owners, self.g, self.flat, cat, net, ends[net],
                                       ground, extra, self.reach, self.limit, self.edges)
@@ -932,12 +952,14 @@ def _copy(snap):
             {k: set(v) for k, v in snap[2].items()})
 
 
-def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, jobs=None):
+def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, jobs=None,
+          region_of=None):
     """Route the fluid nets ``nets`` of ``flat`` on ``lay`` (belts already laid). ``blocked``:
     terrain tiles in the factory frame; ``box`` (x0, y0, x1, y1): the search bounds (default:
     the factory frame). ``budget``: seconds per net that failed the first pass for passes in
     another order (3.0, the build script's ``--group-budget``; a pass that would not fit in what
     is left is not started); None: as many as help. -> (added {net: [Entity]}, how {net: text},
     failed {net: reason}). One ``Pass`` over the layout; ``jobs``: the belt jobs when the caller
-    has them."""
-    return Pass(flat, lay, cat, blocked, box, limit, jobs).lay(list(nets), None, budget)
+    has them; ``region_of``: the footprints' keep-outs (``route._region_ground``)."""
+    return Pass(flat, lay, cat, blocked, box, limit, jobs, region_of).lay(list(nets), None,
+                                                                         budget)

@@ -28,6 +28,7 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 | `net ... split:` | `net blue split: req -> engine, adv`: each item of a mixed net gets a lane and a filtered inserter of its own, one net per item (`blue_engine_unit`), paired two to a belt; a full lane never stops the other | 9 |
 | `net ... limited "why":` | `net l1 limited "the gates hold the loop": g1.s_out -> g2.s_in`: your design limits what goes on the net, and the string says how. It quiets `CLOG` and `no-limit` for that net and limits nothing itself; a bare `limited` works and `fk check` asks for the string (`limited-why`) | 9 |
 | `net ... when COND` | `net s: s_in, src -> s_out when lw.iron-plate < 160`: a gated net; every inserter and pump of its route moves items only while COND holds, and a route with neither is switched at its trunk belt. COND is below | 9 |
+| `net ... within "FP"` | `net coal: mine -> boilers within "north-lane"` (or `avoid "water^2"`): the net's route stands only on that footprint and beside its own ends (or never on it); a footprint is `fk fp`'s, in map tiles (TOOLKIT.md, Footprints). After the drivers and consumers, and after `when` | 15 |
 | `net each` | `net each plates: cols[*].pl -> box`: one net per cell, cell k of the Stack with port k of the other side (a Stack's cells or a sealed module's ports), named `plates_0`, `plates_1` ..., laid as one ribbon. Both sides need the same count, neither `n=auto` | 8 |
 | chained net | `net gear: gears -> wp -> red, belts`: the net runs through the piece `wp` (a module with `inout` ports, `game\routing.fk`); one net laid in segments `gear` and `gear@wp`; `sp.b -> wp2 -> red` on the next line branches one way out | 11 |
 | `X.*` | `net out: mall.* -> chest`: X's free endpoints, the ones no other net holds yet | 9 |
@@ -45,6 +46,7 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 | `module` | `module NAME<p, q=default> [buffer] [size WxH \| shape (x,y) (x,y) ...] { ... }`: a reusable part written like a factory; its frame a box or a polygon (Modules, below) | 6 |
 | `port` | `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[pos][L\|R]` inside a module (Modules, below) | 6 |
 | `stack` | `stack c_in -> c_out, p_out -> p_in` inside a cell: pairs each NEAR port with its FAR port (Stacks, below) | 6 |
+| `keep-out` | `keep-out "water^2 + box:400,-200,460,-180"` at the top of a factory's file: nothing the build lays stands on that footprint (map tiles). Not inside a module: a module's inside keeps to its `shape` | 15 |
 | `kind` | `kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>`: a name with defaults; `kind CopperCell = FurnaceCell<plate=copper-plate, ore=copper-ore>` a kind of a module. The instance's own parameters win. At the top of a file; not of `Literal` or `Bus`, not inside a module, no loops | 6, 7 |
 | `tiers` | `tiers Assembler: assembling-machine-1, assembling-machine-2, assembling-machine-3`: what `machine=auto` may pick for that kind, the first the default; every entity on a line has the same size, energy and fluid boxes | 5 |
 
@@ -62,7 +64,7 @@ the fix.
 | a machine or row | `modules=speed-module`, `modules=productivity-module\|speed-module` | every slot, or slot by slot; the paste asks for them and `fk rates` counts their speed and productivity. Slots: assembling-machine-2 2, -3 4, electric-furnace 2, chemical-plant 3, oil-refinery 3, electric-mining-drill 3, pumpjack 2, lab 2, beacon 2 (chapter 6) |
 | a machine or row | `beacons=8`, `beacon=speed-module-3` | the beacons that reach it when the layout can't say (a row, beacons placed in another module); a placed `Entity<name=beacon, modules=...>` within 3 tiles of a machine's box counts by itself (chapter 6) |
 | a machine | `when COND` | the machine runs only while COND holds (chapter 9) |
-| a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; a plain `inserter` can't filter (`cannot-filter`) |
+| a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; every inserter filters, plain ones too (`cannot-filter` only for a hand the catalog gives no filter slots) |
 | a machine | `keep=200` | = `set NAME.out: logistic=ITEM<200` (the logistic network's count) |
 | a machine | `fill=50` | = `set NAME.out -> CHEST: if=ITEM<50` and `set NAME.in: if=ITEM<50` on the chest's red wire: the machine stops at most one craft past N, no robots |
 | a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default); `inserter=fast-inserter` means fast and nothing else. A single machine's `inserter=` does nothing: its hands are the router's (`route --hand`) |
@@ -216,11 +218,14 @@ On a short line the cells nearest the feed run full and the last ones get what i
 - A machine is on at most one net per item and direction, except that a single machine may
   take one item from several nets, each carrying only that item (`CircuitCell`'s circuit
   assemblers take cable from two cable assemblers). `two-nets` says where this is broken.
-- Several drivers merge onto a net; several consumers split off it; the router lays the
-  splitters. A net that carries more than one lane (7.5/s on yellow) is laid on both lanes of
-  its belt: the router splits its drivers into two groups and side-loads each onto its lane, then
-  runs both lanes to every consumer; `width 2` asks for it outright. One driver brings one lane,
-  except a two-sided MinerRow.
+- Several drivers join a net on one belt: the first driver's belt runs to every consumer and
+  each other driver joins it where that is cheapest, side-loaded onto it, into the back of a
+  belt nothing feeds, or by an inserter straight onto it (the route line says `lane search (N
+  drivers on one tree: ...)`). Several consumers split off it; the router lays the splitters. A
+  net that carries more than one lane (7.5/s on yellow) is laid on both lanes of its belt: its
+  drivers fill one lane and then the other, and both lanes run to every consumer; `width 2` asks
+  for it outright. One driver brings one lane, except a two-sided MinerRow. A net added to later
+  (a new driver in the next build) joins what stands the same way.
 - Two or more items on one net is a **sushi** net: it runs while each item comes no faster than it
   is used (`CLOG` otherwise); into a machine it must take every item (`SUSHI_SINK`); into a chest
   the chest goes best without `limit=` (`SUSHI_LIMIT`) with the limit at each maker. One inserter
