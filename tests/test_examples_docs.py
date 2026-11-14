@@ -238,11 +238,11 @@ class TwoRoundsTest(unittest.TestCase):
         self.assertEqual(code, 0)
         route2 = read(d, "out", "route.txt")
         for line in (
-                "red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (dfb63354) "
+                "red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (6d304701) "
                 "differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, "
                 "standing",
                 "red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 "
-                "68f24c6f17fe3b87f1e4)",
+                "d7e79ef838625c16b6a2)",
                 "red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there "
                 "wherever each stands next",
                 "red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, "

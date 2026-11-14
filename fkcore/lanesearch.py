@@ -1774,6 +1774,10 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                       if first else [()]):
             rows = _driver_starts(tree, sp, drivers[0], hands) if first else \
                 _tree_starts(tree, splits=not job.rates)
+            if not first and not rows and job.rates:
+                # more belt ends to reach and no leaf to go on from: a splitter, which keeps both
+                # lanes and shares the flow between the branches (a net of several consumer belts)
+                rows = _tree_starts(tree, splits=True)
             starts = [(st, g0) for st, g0, _how in rows]
             hows = {st: how for st, g0, how in rows}
             stubbed = tree.stub_targets()

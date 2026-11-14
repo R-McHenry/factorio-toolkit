@@ -58,8 +58,12 @@ class _Joined:
 
 
 class JoinSmallTest(_Joined, unittest.TestCase):
-    """Three works of 4 furnaces: 3.75 plates/s, all of it reaches the consumers."""
+    """Three works of 4 furnaces: 3.75 plates/s, all of it reaches the consumers.
+
+    4.0: one lane tree, the other two works side-loaded onto the first's belt (98 carriers, 2
+    splitters; the hub merged them by splitters: 101, 4), every plate still arriving."""
     NAME = "join-small"
+    JOINED = "lane search (3 drivers on one tree"
 
     def test_every_plate_arrives(self):
         self.assertAlmostEqual(self.plates(), 3.75, places=3)
