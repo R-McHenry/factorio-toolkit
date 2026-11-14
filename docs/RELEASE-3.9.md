@@ -1,3 +1,18 @@
+# 3.9.3: the sim holds what it can't paste, and says so (2026-11-14)
+
+Rory, on 3.9.1: "Doing nothing when pasting on top of something already there does qualify as just
+plays the build. It is a requirement for sure when pasting that it not silently mismatch. It should
+not block either though."
+
+- **`fk sim play` holds a row with something else on its tiles again** (3.9.1's `over_foreign`
+  is gone), **and prints one `MISMATCH` line per held row** under the paste's line: the row,
+  what stands there, whose it is (`MISMATCH base/m0 (assembling-machine-2 at 2.5,2.5):
+  wooden-chest stands there, placement kit; held, not pasted`), up to 12 and a count. The rest of
+  the paste goes; nothing blocks.
+- **FAIR-PLAY:** removing cliffs by script is not fair play.
+- `surface.py` no longer calls the alert reminder's default "open with Rory".
+- Checked: `python -m unittest tests.test_sim`.
+
 # 3.9.2: every branch may side-load (2026-11-14)
 
 Rory: "most belts arent carrying 7.5 though so why is that a limitation", and "the system that
