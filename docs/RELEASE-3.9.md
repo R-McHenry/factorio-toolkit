@@ -1,3 +1,68 @@
+# 3.9.3: the sim holds what it can't paste, and says so (2026-11-14)
+
+Rory, on 3.9.1: "Doing nothing when pasting on top of something already there does qualify as just
+plays the build. It is a requirement for sure when pasting that it not silently mismatch. It should
+not block either though."
+
+- **`fk sim play` holds a row with something else on its tiles again** (3.9.1's `over_foreign`
+  is gone), **and prints one `MISMATCH` line per held row** under the paste's line: the row,
+  what stands there, whose it is (`MISMATCH base/m0 (assembling-machine-2 at 2.5,2.5):
+  wooden-chest stands there, placement kit; held, not pasted`), up to 12 and a count. The rest of
+  the paste goes; nothing blocks.
+- **FAIR-PLAY:** removing cliffs by script is not fair play.
+- `surface.py` no longer calls the alert reminder's default "open with Rory".
+- Checked: `python -m unittest tests.test_sim`.
+
+# 3.9.4: the side-load move is out again (2026-11-14)
+
+Rory: "A move that does sideloading is just a patch fix", and "we need to fix that franken build
+and get the router corrected". The lane router of PLAN-4.0 part N (`docs\DESIGN-LANE-ROUTER.md`;
+`fkcore\lanesearch.py` and `native\fkroute\src\lane.rs`, merged unwired at `225afb0`) is where a
+side-load comes from: a row of the one lane physics table (`lanephys`), not a move written into
+the old tree search. 3.9.0 and 3.9.2 added a `side` move to `steiner` and the kernel instead,
+which is a second side-load rule beside the table.
+
+- `fkcore\steiner.py`, `native\fkroute\src\grow.rs` and their tests are as they were at 3.8.1
+  (`eade87c`), and so are `lab-kxm`, `routing.fk`'s `Merge`, and EXAMPLES, LANGUAGE and STRATEGY.
+  Kernel 0.4.3 is 0.4.0's search rebuilt. `tests\test_side_join.py` is gone.
+- What still side-loads is what did before 3.9: a new driver patched into a standing route
+  (`route._patch_net`, since 2.0).
+- Next: `claude/40-lanes2` (held 2026-11-09, WIP `7bf34ae`) wires the lane search into routing.
+
+# 3.9.2: every branch may side-load (2026-11-14)
+
+Rory: "most belts arent carrying 7.5 though so why is that a limitation", and "the system that
+I worked hard to build supports this and the reason it didnt land just now is that you
+intentionally added blocking code that prevents it". He was right. 3.9.0 let only a machine's or
+a drill's branch side-load, and sent every branch from a module port back to a splitter. That
+sorted branches by where they came from, not by what they carry.
+
+- **The port limit is gone** (`steiner._step` is the plain A* again, and so is the kernel's
+  `step`; kernel 0.4.2). A net that carries more than one lane is already routed a lane at a time
+  (`width 2`, route's join routes). So a net that reaches a tree carries at most one lane, and a
+  side-load can't overfill it.
+- **Merges between ports now side-load:**
+  - `test_route`'s two and three smelter rows: `0 merges, 1 splitters`, every pair connected,
+    no SPILL;
+  - `Merge<a, b>` (`routing.fk`): `b` side-loads onto `a`, and its comment says so.
+- `lab-kxm` was regenerated (mix: 6 of 6 pairs connected, no SPILL). The `library-lines` and
+  `red-chain` quotes in EXAMPLES moved by 1 and 7 entities.
+
+# 3.9.1: the sim pastes the plan as written; rules out of the comments (2026-11-14)
+
+From a rules scan (`..\assessment-20261114\RULES-SCAN.md`).
+
+- **`fk sim play`'s `paste` and `place` lines take what stands** (`Sim._engine` passes
+  `over_foreign=True` to `apply.paste_at`). Before, a pasted row on the kit's tiles, or on another
+  placement's, was held and left out, and the only trace was "N held by what stands there". The
+  sim plays the build as written and reports what the game did.
+- **Comments:** the MISMATCH notes in `apply.py`, `sense.py` and `placements.py` describe what the
+  paste does instead of quoting it as a rule; `upgrade_run.py` no longer says it needs anyone's
+  approval.
+- **Docs:** `examples\belt-switch.fk` and `prompts\lead-v1.md` lose two lines attributed to Rory
+  that no message of his backs.
+- Checked: `python -m unittest tests.test_sim` (20 tests).
+
 # 3.9.0: side-load joins in the router (2026-11-14)
 
 Rory: "The side load merge especially is not something the player is supposed to have to do at
@@ -30,13 +95,8 @@ One net grown over three builds: `a -> b`, then `a -> b, c`, then `a, d -> b, c`
   forward tree (a belt can't branch sideways). It costs the branch's belts and nothing more, so
   the search takes it wherever it is the cheaper join. The splitter merge is still there for the
   search to choose.
-- **A side-load takes only a branch that brings one lane** (`steiner._step`, and `step` in the
-  kernel): a machine's or a drill's, as the lane model counts them ("One driver brings one
-  lane", LANGUAGE.md). A belt port's branch may carry two lanes, and a side-load would squeeze
-  them onto one; `Merge<a, b>` promises each item stays on its lane. So when the nearest join
-  the search finds is a side-load of a fixed (belt port) end, it searches again without side
-  starts, and that branch joins by a splitter or a leaf as before. Merges between module ports
-  are unchanged (`test_route`'s smelter rows, `test_design`'s `mg`).
+- (Taken out in 3.9.2: a side-load took only a machine's or a drill's branch, and a belt port's
+  branch went back to a splitter.)
 - **The tree has a fourth move, `("side", side, straight child, side child)`**, kept by
   `states`, `_attach` and `_detach`, the kernel's `Mv::Side` / `How::Side`, and the native tree
   encoding (kind 3). It lays no splitter, so it counts and costs nothing beyond its belts.

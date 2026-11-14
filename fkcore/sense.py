@@ -37,8 +37,7 @@ The toolkit's own entities (``own``, the record of what the applies pasted, ``fk
 no foreign change: one the design has dropped is ``unowned`` (the next apply removes it) whatever
 the policy says, unless a claim or a mark covers it or a player touched it (a ``last_user``).
 
-3.1 (placements, Rory 11-08: "a conflicting design must produce a MISMATCH, never a silently
-adjusted plan or a build over or around"): the registry of what was pasted (``fkcore.placements``)
+3.1 (placements): the registry of what was pasted (``fkcore.placements``)
 explains what the design does not. A world entity inside another placement's area that the
 design does not match is ``placed`` (not a foreign change, no mark). A world entity standing (or
 pending) on a design entity's tiles that the toolkit did not paste there (not in ``own``) is a

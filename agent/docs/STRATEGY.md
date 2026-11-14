@@ -193,13 +193,6 @@ producers, the bus, consumers), modules all the way down, Stacks of cells, and t
 - **When a factory you are keeping goes onto belts, pair the two feeds of a row**: one belt carries
   both items, one lane each (`lanes A | B`). Two single-item belts there leave half of each empty.
   The build's `could-pair` check names the pair when you miss it.
-- **A new factory joins the net that already carries its item.** Name it as one more consumer
-  (`net fe: smelt -> mall, gears`), not as a new net. The router has it take from the standing
-  belt with an inserter where the belt passes it, and forks the belt with a splitter where it
-  doesn't. More supply is one more driver on the same net (`net fe: smelt, smelt2 -> mall,
-  gears`): a machine's output is side-loaded onto the standing belt, and a whole belt coming
-  in from another module's port joins it by a splitter, which keeps both lanes. A new net for the same item lays a
-  second belt all the way from its source, and a requester chest leans on the robots instead.
 
 ## Chests and buffers
 
@@ -256,10 +249,6 @@ producers, the bus, consumers), modules all the way down, Stacks of cells, and t
   take a while.
 - **Moving a factory:** robots take its machines to other ghosts first. Free what the move needs
   before you start.
-- **Two ways to stage one net, and both end the same.** Build `a -> b`, then later add `c` to
-  the net: the router patches `c` into the belt that stands. Or write the whole net once and
-  `dnp` the later ends: only what serves a live driver and consumer is built, and taking the
-  `dnp` off builds the rest where it was laid. Either way a later stage only adds.
 - **Grow in steps.** A new consumer is patched into its net's standing route, but changing many
   nets at once still re-lays more than it needs to.
 

@@ -526,8 +526,10 @@ class Sim:
         settings written in place, turned things re-laid, and the rows an earlier paste of the
         same placement had that this file drops are ordered out. A placement is named by
         ``name`` (``as NAME`` in a playback line), else by the file's stem, so pasting the next
-        stage of one design under one name moves what stands to it. The sim reports what the
-        paste did in the game, not checks of the build."""
+        stage of one design under one name moves what stands to it. A row with something else on
+        its tiles (the kit, another placement) is held, as in the game, and never silently: each
+        one is a MISMATCH line under the paste's line (3.9.3). The sim reports what the paste did
+        in the game, not checks of the build."""
         from . import apply as applymod, own as ownmod, placements as placemod
         rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1])
                 for r in self._rows(path, cat)]
@@ -594,8 +596,14 @@ class Sim:
             bits.append(f"{len(rep.refused)} held by what stands there")
         if free and ghosts not in (None, "", "0"):
             bits.append(f"{ghosts} ghosts left")
-        return (f"sim: {'place' if free else 'paste'} {pid}: {n} rows, " + ", ".join(bits)
+        line = (f"sim: {'place' if free else 'paste'} {pid}: {n} rows, " + ", ".join(bits)
                 + (f" (tick {rep.tick})" if rep.tick is not None else ""))
+        # 3.9.3: a held row is never silent: one MISMATCH line each, what stands there and whose
+        held = [f"  MISMATCH {m.local()} ({m.name} at {m.x:g},{m.y:g}): {m.old} stands there, "
+                f"{m.owner}; held, not pasted" for m in rep.refused[:12]]
+        if len(rep.refused) > 12:
+            held.append(f"  ... and {len(rep.refused) - 12} more MISMATCH rows")
+        return "\n".join([line] + held)
 
     def place(self, path, at, cat, name=None):
         self._fair("place")

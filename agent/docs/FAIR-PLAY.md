@@ -18,6 +18,8 @@ The game's rules for this world, all in one place. The other docs are advice (`S
   it stands instead of ordering it out and building it again.
 - **Clearing the fluid out of a pipe by script is fine** as a one-off or occasional manual
   cleanup.
+- **Removing cliffs by script is not fair play.** Cliffs go with cliff explosives, which in 2.1
+  need metallurgic and space science, so on Nauvis they stand until then.
 - **Moving items by script is never a player's button.** No `fk lua` that inserts, removes or
   transfers items: not to unjam a belt, not to fill a machine, not to empty a chest. Robots move
   them: ask with `fk request ENTITY ITEM N` (an item request, the game's own: robots bring the

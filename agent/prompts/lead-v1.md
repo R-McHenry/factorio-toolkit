@@ -35,7 +35,7 @@ doesn't see this conversation, though it can read everything in this folder. For
 - "Find out how much copper ore the patch at 46,80 holds and where 8 more drills fit."
 - "Measure what the shop makes per minute, and what each of its machines waits for."
 
-Rory's experience from the runs so far: small worker tasks win.
+From the runs so far: small worker tasks win.
 
 - A short task comes back in minutes, while you still know why you asked. One long task you wait
   on is time the game stands still for you.

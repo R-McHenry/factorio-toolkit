@@ -26,9 +26,6 @@ A change to the game's rules goes in FAIR-PLAY.md and nowhere else.
 
 ## Building it
 
-- **Tests:** stdlib only, run from this folder. Run only the modules that cover the change
-  (`python -m unittest tests.test_x`), in the background when they take more than a few seconds.
-  Don't run the whole suite or any fixed set of modules. Small fixes can share one release.
 - **Main is where work comes together.** This folder stays checked out on `main`. A branch left
   unmerged drifts: 3.0 sat on its branch for a week and never reached main. Release numbers are
   assigned on main at merge time, and `..\STATE.md` says where main stands. A deploy from a commit
