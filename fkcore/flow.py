@@ -1183,12 +1183,17 @@ def _frame_blocked(ctx, factory, size):
     (PLAN-FOOTPRINT wave 2) the source's keep-outs there: the surface file's ``keep-out`` lines,
     its ``claim`` boxes, and the factory file's top-level ``keep-out "EXPR"`` lines. Every step
     that lays something reads this one set: route, cover power, cover robots, circuits."""
-    out = frozenset()
-    if ctx.ground is not None and ctx.surface is not None and factory in ctx.surface.places:
-        p = ctx.surface.places[factory]
-        out = terrainmod.frame_blocked(ctx.ground, p, size or terrainmod.frame_size(p))
+    out = _terrain_blocked(ctx, factory, size)
     kept = _source_keep_out(ctx, factory, size)
     return out | kept if kept else out
+
+
+def _terrain_blocked(ctx, factory, size):
+    """The terrain's blocked tiles alone in ``factory``'s frame (empty on a paper surface)."""
+    if ctx.ground is None or ctx.surface is None or factory not in ctx.surface.places:
+        return frozenset()
+    p = ctx.surface.places[factory]
+    return terrainmod.frame_blocked(ctx.ground, p, size or terrainmod.frame_size(p))
 
 
 def _to_factory(ctx, factory, size, tiles):
@@ -1329,14 +1334,16 @@ def _off_footprint(ctx, factory, flat, lay, pinned, regions):
     kept = _source_keep_out(ctx, factory, lay.size)
     if not pinned or not (kept or regions):
         return {}
-    region_of = route._region_ground(flat, route.jobs(flat, lay, ctx.cat), regions) \
-        if regions else (lambda net: frozenset())
+    js = route.jobs(flat, lay, ctx.cat)
+    region_of = route._region_ground(flat, js, regions) if regions else (lambda net: frozenset())
     out = {}
     for net, ents in pinned.items():
         tiles = set()
         for e in ents:
             if ctx.cat.has_entity(e.name):
                 tiles |= fkp.tiles_of(ctx.cat, e)
+        if net in js:
+            tiles -= {tuple(t) for t in js[net].ends()}     # its own ends are never kept off
         if tiles & kept:
             out[net] = f"its route stands on {len(tiles & kept)} kept-out tiles (keep-out, claim)"
         elif tiles & region_of(net):
@@ -1514,6 +1521,22 @@ def s_route(ctx, args):
         blocked = _frame_blocked(ctx, factory, lay.size)
         lines += [f"{factory}: {ln}" for ln in
                   dict.fromkeys(getattr(ctx, "keep_out_lines", {}).get(factory, ()))]
+        kept_src = _source_keep_out(ctx, factory, lay.size)
+        if kept_src:
+            # a net's own ends are never kept off (a row's out belt ends on one): the source's
+            # keep-out leaves them to the router, as a route footprint does; the terrain stays
+            ends_all = {tuple(t) for j in route.jobs(flat, lay, ctx.cat).values()
+                        for t in j.ends()}
+            blocked = blocked - ((kept_src - _terrain_blocked(ctx, factory, lay.size))
+                                 & ends_all)
+            under = sorted({e.key.split("/")[0] for e in lay.entities.values()
+                            if not e.key.startswith("~") and ctx.cat.has_entity(e.name)
+                            and fkp.tiles_of(ctx.cat, e) & kept_src}, key=fkp.natural_key)
+            if under:
+                lines.append(f"{factory}: keep-out: instances you placed stand on it ("
+                             f"{', '.join(under[:8])}{' ...' if len(under) > 8 else ''}); they "
+                             "stay (fk layout --avoid moves them), the routes, poles and "
+                             "roboports keep off")
         regions = _factory_regions(ctx, factory, lay, flat, fps + net_fps, lines)
         for net, why in _off_footprint(ctx, factory, flat, lay, pinned, regions).items():
             pinned.pop(net, None)

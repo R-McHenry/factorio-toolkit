@@ -409,9 +409,15 @@ class SourceRegionTest(unittest.TestCase):
         self.assertIn("claim road (24,29 32,34): kept clear (a road)", text)
 
     def test_fk_top_level_keep_out(self):
-        tiles, text = self._gear(self._game(fk_edit=lambda s: s + '\nkeep-out "box:24,29,32,34"\n'))
+        d = self._game(fk_edit=lambda s: s + '\nkeep-out "box:24,29,32,34"\n')
+        tiles, text = self._gear(d)
         self.assertFalse(self._off(tiles), text)
         self.assertIn("(main.fk:", text)
+        # the next build keeps the new route: its ends are never counted as kept-out tiles
+        again, text2 = self._gear(d)
+        self.assertEqual(again, tiles)
+        self.assertIn("kept      gear: its carriers are already laid (pinned)", text2)
+        self.assertNotIn("stale     gear", text2)
 
     def test_net_line_avoid(self):
         import re

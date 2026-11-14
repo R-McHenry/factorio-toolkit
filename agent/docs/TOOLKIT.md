@@ -19,7 +19,7 @@ Design, on paper (no game):
 | `fk explain FILE.fk INST \| NET` | `fk explain gears.fk gears`: one instance as its entities and where its belts attach; one net and what limits it | 7 |
 | `fk contract FILE.fk` | `fk contract busbase.fk`: every sealed module's ports with the rates they need and get | 8, 12 |
 | `fk unfold FILE.fk INST` | `fk unfold mall.fk pipe`: an instance as a Literal, its entities pinned as they are | 13 |
-| `fk layout FILE.fk [MODULE] [--all] [--write] [--sweeps N] [--plot WxH]` | `fk layout layout.fk --plot 34x44`: the instances without an `@(x, y)` placed by routability (short, uncrowded belts), printed as source lines with the estimated belts before and after and the hot tiles; `--write` puts the hints into the file; `MODULE` lays out a sealed module inside its frame, its ports fixed; in a design on a surface with a terrain it keeps off the ground under the module's placed instances (cliffs, water: the union over every instance), a child whose hint stands on it is placed afresh with `--all`, and a port or a fixed child on it is a line (`port-on-ground`, `on-ground`); a module whose children are sealed modules is tessellated, and those children's frames keep off that ground, cliffs included (a Stack's cells can't go round a cliff). A scope whose sealed modules have no `@` is tessellated instead: each module gets a territory (its cell in a weighted Voronoi diagram, sized to its need: its declared frame with 50 % room round it, so neighbouring cells meet and the ports between two modules stand on a shared boundary), the nets weigh what the modules declare behind their ports (a furnace column's ore appetite pulls harder than a circuit trickle), the sweep refines its step when the estimate stops falling, and `out/territories.json` holds the cells. On the top level of a surface's design (`fk layout nauvis.fk`) the surface file's plot is the box and its terrain the ground: water is an obstacle, a cliff is not (a frame may stand over a cliff line, and the module's line says how many cliff tiles its frame took), ore is ground no module takes but one pinned on it (`mine = Mine @patch(iron-ore)`, or `@patch("iron-ore#2")`: its seed the patch's centroid, its cell the patch grown to its need), and `--write` puts `@(x, y)` beside the `@patch` | 9 |
+| `fk layout FILE.fk [MODULE] [--all] [--write] [--sweeps N] [--plot WxH] [--avoid FP] [--within FP]` | `fk layout layout.fk --plot 34x44`: the instances without an `@(x, y)` placed by routability (short, uncrowded belts), printed as source lines with the estimated belts before and after and the hot tiles; `--write` puts the hints into the file; `MODULE` lays out a sealed module inside its frame, its ports fixed; in a design on a surface with a terrain it keeps off the ground under the module's placed instances (cliffs, water: the union over every instance), a child whose hint stands on it is placed afresh with `--all`, and a port or a fixed child on it is a line (`port-on-ground`, `on-ground`); a module whose children are sealed modules is tessellated, and those children's frames keep off that ground, cliffs included (a Stack's cells can't go round a cliff). A scope whose sealed modules have no `@` is tessellated instead: each module gets a territory (its cell in a weighted Voronoi diagram, sized to its need: its declared frame with 50 % room round it, so neighbouring cells meet and the ports between two modules stand on a shared boundary), the nets weigh what the modules declare behind their ports (a furnace column's ore appetite pulls harder than a circuit trickle), the sweep refines its step when the estimate stops falling, and `out/territories.json` holds the cells. On the top level of a surface's design (`fk layout nauvis.fk`) the surface file's plot is the box and its terrain the ground: water is an obstacle, a cliff is not (a frame may stand over a cliff line, and the module's line says how many cliff tiles its frame took), ore is ground no module takes but one pinned on it (`mine = Mine @patch(iron-ore)`, or `@patch("iron-ore#2")`: its seed the patch's centroid, its cell the patch grown to its need), and `--write` puts `@(x, y)` beside the `@patch` | 9 |
 | `fk dnp FILE.fk NAME[,NAME] [--off]` | `fk dnp world.fk sci3`: do not populate, laid out and routed, not built | 12 |
 | `fk migrate-origins FILE [--write]`, `fk migrate-surface [--mode-only]` | a design written before 3.0.1 laid as it was laid; a surface file written before 3.1 as properties | |
 
@@ -40,7 +40,7 @@ Looking at the world:
 
 | command | example | chapter |
 |---|---|---|
-| `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--image]`, `fk look ID` | `fk look 6,6,22,22`: that area against the design, one verdict per designed entity; `--design` the design alone, no game | 1, 8 |
+| `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--fp FP] [--image]`, `fk look ID` | `fk look 6,6,22,22`: that area against the design, one verdict per designed entity; `--design` the design alone, no game; `--fp FP` a footprint over it (Footprints) | 1, 8 |
 | `fk fp EXPR [--and EXPR] [--area A] [--zoom N] [--image] [--save NAME]` | `fk fp "net:coal + entity:beacon" --image`: a footprint (the tiles something stands on, or may stand on) drawn, and saved for `route --avoid` / `--within` ("Footprints", below) | |
 | `fk walk X,Y [--up 3] [--down 2]`, `fk walk X,Y --frame AREA` | `fk walk 112,40`: what the machine there waits on, up and down its belts; `--frame` a module frame drawn on the base, ready `port` lines | |
 | `fk measure X0,Y0,X1,Y1 [--seconds 30]` | what the machines there really make, against the model | 13 |
@@ -304,6 +304,7 @@ watch sanctioned: mark 2h                     # ... outside every plot: marked f
 notify   nearby                               # alerts for what is built: nearby, all or off
 target automation-science-pack 10/min         # a rate the whole surface should make
 power grid 10.5,-3.5                          # a standing pole: its network is the world's grid
+keep-out water^2 + north-road                 # a footprint no factory lays anything on (fk fp)
 ```
 
 Properties: `free` (things are free there: a paste's ghosts are revived at once, nothing is built
@@ -311,7 +312,8 @@ by robots, a slot is emptied by a direct destroy, a look may take the whole desi
 defaults to `all`, `cover robots` places nothing; a file without `free` is a base), `force NAME`
 (whose the paste is, default `player`; the lab's is `force lab`), `terrain NAME|none`, `catalog`,
 `design`, `notify`, `remind`, `watch`, `target`, `power grid X,Y` (one standing pole, in map
-coordinates, whose electric network is the world's grid), `robots`, `claim`, and the older `place`
+coordinates, whose electric network is the world's grid), `robots`, `claim` (a box every factory's
+build keeps clear), `keep-out FP` (a footprint, Footprints below), and the older `place`
 lines (`place iron = iron plot 40,-20 30x30`; `fk migrate-surface` writes a world design from
 them). A
 file written before 3.1 had `mode play|lab`: still read with a note, `fk migrate-surface
@@ -502,9 +504,35 @@ design moved). A file you write by hand can instead hold `boxes` (`[[x0, y0, x1,
 `--avoid FP` keeps the nets laid off its tiles; `--within FP` lets them stand only on its tiles
 and within 2 tiles of their own ends (room for a hand and the belt beside it). A tunnel may still
 pass under tiles outside it, as it passes under anything. `--for NET,...` says which nets. A
-net's own ends are never kept off. Nets inside a sealed module are not given a footprint (their
-stored route is the module's; give the module a `shape` instead), and pipes are not yet. The
-route line says how many tiles each footprint holds and which nets it is for.
+net's own ends are never kept off. Belts, pipes and the nets inside a sealed module all take it;
+a sealed module's stored route is keyed on the footprint too, so it is laid again under a new one
+and never taken from the store under the wrong one. The route line says how many tiles each
+footprint holds and which nets it is for.
+
+**In the design.** Written in the source, a footprint is part of the plan and every build keeps
+to it (a route already laid across one is routed again, `stale ... its route stands on N kept-out
+tiles`):
+
+- `net NAME: a -> b within "FP"` (or `avoid "FP"`) on a net line: that net's route, and the nets
+  it becomes (a split's, a `net each`'s cells, a chain's segments);
+- `keep-out "FP"` at the top of a factory's file: nothing the build lays (belts, pipes, poles,
+  roboports, combinators) stands on it in that factory;
+- `keep-out FP` in the surface file: the same for every factory, and a surface `claim NAME box
+  X0,Y0 X1,Y1` is kept clear the same way.
+
+A footprint in the source never says `live` (a build reads no world): `fk fp ... --save NAME` on
+the host, then name it. The route step's report lists each keep-out (`keep-out water^2 (surface
+file:12): 940 tiles, 312 in main's frame`, `claim road (24,29 32,34): kept clear (a road)`).
+
+**Laying out with one.** `fk layout FILE [MODULE] --avoid FP` places no instance (and no frame,
+for territories) on it; `--within FP` places them inside it only (the top level needs its plot).
+A module's footprint is read under every placed instance of the module, as its ground is. The top
+level's layout keeps off its plot's terrain too (water, cliffs, what the design doesn't own).
+
+**Seeing one over the base.** `fk look AREA --fp FP` (again for more) draws each footprint as a
+layer of its own: `~` where it covers free ground, `@` where something stands; with `--image` it
+is a tint over the picture. `--layers terrain` draws `water`, `cliffs` and `ore`, and `--layers
+frames` every module's frame and hull, the same way.
 
 ```
 fk fp "box:400,-200,460,-180 - water" --save north-lane --image

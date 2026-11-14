@@ -28,6 +28,7 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 | `net ... split:` | `net blue split: req -> engine, adv`: each item of a mixed net gets a lane and a filtered inserter of its own, one net per item (`blue_engine_unit`), paired two to a belt; a full lane never stops the other | 9 |
 | `net ... limited "why":` | `net l1 limited "the gates hold the loop": g1.s_out -> g2.s_in`: your design limits what goes on the net, and the string says how. It quiets `CLOG` and `no-limit` for that net and limits nothing itself; a bare `limited` works and `fk check` asks for the string (`limited-why`) | 9 |
 | `net ... when COND` | `net s: s_in, src -> s_out when lw.iron-plate < 160`: a gated net; every inserter and pump of its route moves items only while COND holds, and a route with neither is switched at its trunk belt. COND is below | 9 |
+| `net ... within "FP"` | `net coal: mine -> boilers within "north-lane"` (or `avoid "water^2"`): the net's route stands only on that footprint and beside its own ends (or never on it); a footprint is `fk fp`'s, in map tiles (TOOLKIT.md, Footprints). After the drivers and consumers, and after `when` | 15 |
 | `net each` | `net each plates: cols[*].pl -> box`: one net per cell, cell k of the Stack with port k of the other side (a Stack's cells or a sealed module's ports), named `plates_0`, `plates_1` ..., laid as one ribbon. Both sides need the same count, neither `n=auto` | 8 |
 | chained net | `net gear: gears -> wp -> red, belts`: the net runs through the piece `wp` (a module with `inout` ports, `game\routing.fk`); one net laid in segments `gear` and `gear@wp`; `sp.b -> wp2 -> red` on the next line branches one way out | 11 |
 | `X.*` | `net out: mall.* -> chest`: X's free endpoints, the ones no other net holds yet | 9 |
@@ -45,6 +46,7 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 | `module` | `module NAME<p, q=default> [buffer] [size WxH \| shape (x,y) (x,y) ...] { ... }`: a reusable part written like a factory; its frame a box or a polygon (Modules, below) | 6 |
 | `port` | `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[pos][L\|R]` inside a module (Modules, below) | 6 |
 | `stack` | `stack c_in -> c_out, p_out -> p_in` inside a cell: pairs each NEAR port with its FAR port (Stacks, below) | 6 |
+| `keep-out` | `keep-out "water^2 + box:400,-200,460,-180"` at the top of a factory's file: nothing the build lays stands on that footprint (map tiles). Not inside a module: a module's inside keeps to its `shape` | 15 |
 | `kind` | `kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>`: a name with defaults; `kind CopperCell = FurnaceCell<plate=copper-plate, ore=copper-ore>` a kind of a module. The instance's own parameters win. At the top of a file; not of `Literal` or `Bus`, not inside a module, no loops | 6, 7 |
 | `tiers` | `tiers Assembler: assembling-machine-1, assembling-machine-2, assembling-machine-3`: what `machine=auto` may pick for that kind, the first the default; every entity on a line has the same size, energy and fluid boxes | 5 |
 
