@@ -113,8 +113,11 @@ def _alive(pid):
 class Sim:
     """The planner of the run folder ``run`` (its server under ``run\\sim``)."""
 
-    def __init__(self, run, exe=None):
+    def __init__(self, run, exe=None, game=None):
         self.root = os.path.join(os.path.abspath(run), "sim")
+        # 4.0.9: the game folder the command was given (`fk sim GAME ...`: the timeline's is
+        # design\, not a game\ beside sim\); None: the sibling game\ as before
+        self.game = os.path.abspath(game) if game else None
         self.write = os.path.join(self.root, "write")
         self.saves = os.path.join(self.write, "saves")
         self.state_file = os.path.join(self.root, "state.json")
@@ -1011,11 +1014,11 @@ def game_command(sim, args):
     """An fkcore game command (``research NAME``, ``lua --file F``) run on the planner, as
     ``fk sim game`` runs it. -> what it printed, on one line."""
     import sys
-    game = os.path.join(os.path.dirname(sim.root), "game")
+    game = _game_dir(sim)
     env = dict(os.environ, FK_LINK="on", **sim.env())
     env["PYTHONPATH"] = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     r = subprocess.run([sys.executable, "-m", "fkcore", args[0], "."] + list(args[1:]),
-                       cwd=game if os.path.isdir(game) else None, env=env, capture_output=True,
+                       cwd=game, env=env, capture_output=True,
                        text=True, encoding="utf-8", errors="replace")
     out = " ".join((r.stdout + r.stderr).split())
     return f"game {args[0]}: {out[:200]}"
@@ -1227,8 +1230,14 @@ def _hands_to(sim, path, tick):
 
 
 def _game_dir(sim):
-    g = os.path.join(os.path.dirname(sim.root), "game")
-    return g if os.path.isdir(g) else None
+    """The game folder a game command runs in and a play's `--file` reads from: the one the
+    command was given (4.0.9: the timeline drives its sim as `fk sim design play`, and with no
+    game\\ beside sim\\ `game research` ran nowhere and said `no .surface file in .`), else the
+    sibling game\\; None when neither is a folder."""
+    for g in (getattr(sim, "game", None), os.path.join(os.path.dirname(sim.root), "game")):
+        if g and os.path.isdir(g):
+            return g
+    return None
 
 
 def _time(sim, now, target, last, say, probes):

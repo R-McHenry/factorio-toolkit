@@ -284,6 +284,44 @@ class HandsTest(unittest.TestCase):
         self.assertIn("in the plan's sim at tick 1879200", note)
 
 
+class GameDirTest(unittest.TestCase):
+    """4.0.9: a game command runs in the game folder `fk sim GAME` was given. The timeline drives
+    its sim as `fk sim design play` with no game\\ beside sim\\, and `game research ...` ran with
+    no folder at all: `no .surface file in .`."""
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-game-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+        self.design = os.path.join(self.run, "design")
+        os.makedirs(self.design)
+
+    def test_the_given_folder(self):
+        s = sim.Sim(self.run, exe="none", game=self.design)
+        self.assertEqual(sim._game_dir(s), self.design)
+
+    def test_the_sibling_game_folder_without_one(self):
+        os.makedirs(os.path.join(self.run, "game"))
+        self.assertEqual(sim._game_dir(sim.Sim(self.run, exe="none")),
+                         os.path.join(self.run, "game"))
+        self.assertIsNone(sim._game_dir(sim.Sim(os.path.join(self.run, "design"), exe="none")))
+
+    def test_a_game_command_runs_there(self):
+        from unittest import mock
+        s = sim.Sim(self.run, exe="none", game=self.design)
+        s.env = lambda: {}
+        seen = {}
+
+        def fake(cmd, cwd=None, **_kw):
+            seen["cmd"], seen["cwd"] = cmd, cwd
+            return mock.Mock(stdout="research: queued inserter-capacity-bonus-1", stderr="")
+        with mock.patch.object(sim.subprocess, "run", fake):
+            got = sim.game_command(s, ["research", "inserter-capacity-bonus-1"])
+        self.assertEqual(seen["cwd"], self.design)
+        self.assertEqual(seen["cmd"][-3:], ["research", ".", "inserter-capacity-bonus-1"])
+        self.assertEqual(got, "game research: research: queued inserter-capacity-bonus-1")
+
+
 class CheckpointTest(unittest.TestCase):
     SCRIPT = "from tl-x\nspeed 1000\nat +3m\npaste s1.bp @0,0 as base\nat +2m\n"
 

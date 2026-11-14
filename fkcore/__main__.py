@@ -1641,7 +1641,7 @@ def _sim(a, cat):
     """fk sim (2.0.61): the speedrun planner (fkcore.sim), on this machine."""
     from . import link
     from . import sim as simmod
-    s = simmod.Sim(os.path.dirname(os.path.abspath(a.game)))
+    s = simmod.Sim(os.path.dirname(os.path.abspath(a.game)), game=a.game)
     v, rest = a.verb, list(a.rest)
 
     def one(what):
