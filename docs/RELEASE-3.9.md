@@ -13,6 +13,22 @@ not block either though."
 - `surface.py` no longer calls the alert reminder's default "open with Rory".
 - Checked: `python -m unittest tests.test_sim`.
 
+# 3.9.4: the side-load move is out again (2026-11-14)
+
+Rory: "A move that does sideloading is just a patch fix", and "we need to fix that franken build
+and get the router corrected". The lane router of PLAN-4.0 part N (`docs\DESIGN-LANE-ROUTER.md`;
+`fkcore\lanesearch.py` and `native\fkroute\src\lane.rs`, merged unwired at `225afb0`) is where a
+side-load comes from: a row of the one lane physics table (`lanephys`), not a move written into
+the old tree search. 3.9.0 and 3.9.2 added a `side` move to `steiner` and the kernel instead,
+which is a second side-load rule beside the table.
+
+- `fkcore\steiner.py`, `native\fkroute\src\grow.rs` and their tests are as they were at 3.8.1
+  (`eade87c`), and so are `lab-kxm`, `routing.fk`'s `Merge`, and EXAMPLES, LANGUAGE and STRATEGY.
+  Kernel 0.4.3 is 0.4.0's search rebuilt. `tests\test_side_join.py` is gone.
+- What still side-loads is what did before 3.9: a new driver patched into a standing route
+  (`route._patch_net`, since 2.0).
+- Next: `claude/40-lanes2` (held 2026-11-09, WIP `7bf34ae`) wires the lane search into routing.
+
 # 3.9.2: every branch may side-load (2026-11-14)
 
 Rory: "most belts arent carrying 7.5 though so why is that a limitation", and "the system that

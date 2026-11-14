@@ -79,14 +79,13 @@ class SmallTest(unittest.TestCase):
 
     def test_a_split_and_a_merge(self):
         # ore and fuel feed two smelter rows (1 -> 2: a splitter); the two rows feed one pipe row
-        # (2 -> 1: grown from the consumer and laid reversed; 3.9: the second row's belt joins by a
-        # side-load, the cheaper join, where it was a splitter merge)
+        # (2 -> 1: grown from the consumer and laid reversed, so its splitter is a merge)
         flat, lay = build(TWO_SMELTERS + "net plate: smelt, smelt2 -> pipes\n")
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {}, r.lines)
-        for net, splitters in (("ore_", 1), ("fuel", 1), ("plate", 0)):
+        for net in ("ore_", "fuel", "plate"):
             names = [e.name for k, e in r.layout.entities.items() if k.startswith(f"~{net}/")]
-            self.assertEqual(names.count("splitter"), splitters, net)
+            self.assertEqual(names.count("splitter"), 1, net)
         status, rep = judged(flat, r)
         self.assertEqual(set(status.values()), {"connected"}, rep.lines())
         self.assertEqual(rep.leaks, [])
@@ -101,7 +100,7 @@ class SmallTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         line = next(l for l in r.lines if " plate:" in l)
         self.assertTrue(line.startswith("routed    plate: 2 -> 2,"), line)
-        self.assertIn("0 merges, 1 splitters", line)     # 3.9: the drivers join by a side-load
+        self.assertIn("1 merges, 1 splitters", line)
         rep = connected(self, flat, r)
         self.assertEqual((rep.nets["plate"].pairs, rep.nets["plate"].reached), (8, 8))
 
@@ -181,11 +180,10 @@ class SeveralDriversTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         line = next(l for l in r.lines if " plate:" in l)
         self.assertTrue(line.startswith("routed    plate: 3 -> 2,"), line)
-        self.assertIn("0 merges, 1 splitters", line)     # 3.9: the drivers join by side-loads
+        self.assertIn("2 merges, 1 splitters", line)
         rep = connected(self, flat, r)
         self.assertEqual((rep.nets["plate"].pairs, rep.nets["plate"].reached), (12, 12))
-        self.assertEqual(sum(e.name == "splitter" for e in carriers(r, "plate")), 1)
-        self.assertEqual(rep.leaks, [])
+        self.assertEqual(sum(e.name == "splitter" for e in carriers(r, "plate")), 3)
 
     def test_a_sushi_output_into_one_chest(self):
         # the mall's shape (CORE-V1 §11, mall.* -> mall_chest): every product into one chest

@@ -332,9 +332,7 @@ class NativeParity(unittest.TestCase):
         from fkcore.catalog import Catalog
         cat = Catalog.load()
         routed = failed = 0
-        # 3.9: side-load joins route most of these; 120 seeds keep two that fail (98, 109), so
-        # the first failure's report is compared too
-        for seed in range(120):
+        for seed in range(60):
             job, occ, spans, clear, box = self._hub_case(seed)
             if job.mode != "hub":
                 continue

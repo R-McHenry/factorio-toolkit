@@ -122,7 +122,7 @@ class DesignFlowTest(unittest.TestCase):
         self.build(to="report_checks")
         route_txt = self.read("out/route.txt")
         self.assertRegex(route_txt, r"routed    wp/p: 1 -> 1, 3 belts")
-        self.assertRegex(route_txt, r"routed    mg/p: 2 -> 1, .*0 merges")   # 3.9.2: b side-loads onto a
+        self.assertRegex(route_txt, r"routed    mg/p: 2 -> 1, .*1 merges")
         self.assertRegex(route_txt, r"routed    sp/p: 1 -> 2, .*1 splitters")
         self.assertIn("main: 20 nets: 20 connected", self.read("out/report_checks.txt"))
 

@@ -124,7 +124,7 @@ The last four are `Entity` with raw settings. The prelude's `tiers` lines: `Asse
 | piece | what | ports |
 |---|---|---|
 | `Waypoint<item>` | one belt, 1x3: the net passes here | `i`, `o` (inout) |
-| `Merge<a, b>` | two belts into one: `b` side-loads onto `a`'s belt where that is the cheaper join, else a splitter | `a`, `b` in, `o` out |
+| `Merge<a, b>` | two belts into one by a splitter; each item stays on its lane | `a`, `b` in, `o` out |
 | `Split<item>` | one belt into two by a splitter | `i`, `a`, `b` (inout) |
 | `InlinePump<fluid>` | one pump in a pipe, 1x2: `net lub: oil -> pp -> engines` | `i`, `o` (inout) |
 
@@ -218,10 +218,8 @@ On a short line the cells nearest the feed run full and the last ones get what i
 - A machine is on at most one net per item and direction, except that a single machine may
   take one item from several nets, each carrying only that item (`CircuitCell`'s circuit
   assemblers take cable from two cable assemblers). `two-nets` says where this is broken.
-- Several drivers merge onto a net; several consumers split off it. The router joins a driver's
-  belt by side-loading it onto the net's belt where that is the cheaper join, else by a splitter
-  merge. A consumer takes from the belt by an inserter where the belt passes it, else from a
-  splitter's branch. A net that carries more than one lane (7.5/s on yellow) is laid on both lanes of
+- Several drivers merge onto a net; several consumers split off it; the router lays the
+  splitters. A net that carries more than one lane (7.5/s on yellow) is laid on both lanes of
   its belt: the router splits its drivers into two groups and side-loads each onto its lane, then
   runs both lanes to every consumer; `width 2` asks for it outright. One driver brings one lane,
   except a two-sided MinerRow.

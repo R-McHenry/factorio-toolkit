@@ -48,9 +48,8 @@ module Waypoint<item> size 1x3 {
   net p: i -> o
 }
 
-# Two belts into one: b side-loads onto a's belt where that is the cheaper join (b's items then
-# ride the near lane), else a splitter, which keeps each item on the lane it came in on. To give
-# a and b a lane each on purpose, use `lanes` (LANGUAGE.md).
+# Two belts into one, by a splitter. A splitter keeps lanes: each item leaves on the lane it came
+# in on, so this does not put a and b on lanes of their own (`lanes`, in LANGUAGE.md, does).
 module Merge<a, b> size 2x3 {
   port a : in  $a @n0
   port b : in  $b @n1
