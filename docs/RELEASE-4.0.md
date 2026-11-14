@@ -1,3 +1,50 @@
+# 4.0.10: refusals built on wrong game facts read the game instead (2026-11-14)
+
+The second rules scan (Rory, via the analysis session): code that refuses, skips or raises because
+"the game can't X", checked against the game. Each fact below was read on a 2.1.24 laptop server
+(`tools/laptop_server.py`, the live game's version), not taken from memory.
+
+- **What a condition can enable** (`circuits._ENABLE`): a hand-written list of 9 types. The game
+  says 17: its control behavior takes `circuit_enable_disable` and it has a wire connector. Train
+  stops, gun/laser/flamethrower/rocket/railgun/tesla/artillery turrets, loaders, agricultural towers
+  and asteroid collectors were skipped with `CIRCUIT ... has no enable condition`. They now take
+  the condition: `facts.json` rows carry `enable_condition`, `facts.enable_types()` reads them. The
+  codec's `circuit_enabled` + `circuit_condition` fields round-trip on all of them (exported from a
+  set entity, imported as a ghost).
+- **`route --hand`** refused anything but inserter, fast-inserter and burner-inserter as a short
+  hand. Bulk and stack inserters reach 1 like them (the game's pickup positions: 1 for every
+  inserter but the long-handed one, 2). `facts.json` inserter rows carry `reach`;
+  `route._REACH` reads `facts.inserter_reach()`.
+- **Fluid boxes of the Space Age machines**: `fluidboxes.json` had 16 entities, so foundry,
+  electromagnetic plant, cryogenic plant and biochamber read as having none (`no-fluidbox: ... it
+  would never run`), and a big mining drill was refused uranium ("has no fluid box"). Twelve rows
+  are added from the prototypes (`dump_catalog.lua`'s fluid-box part; it matches the measured
+  rows on 13 of 16, and `fluid_boxes_off_when_no_fluid_recipe` matches the measured
+  `boxes_need_fluid_recipe` on all four it covers).
+- **Wording, where the claim was about the game and the limit is the toolkit's**: `fk plan
+  --recipe` said a metallurgy recipe is one "no Nauvis machine makes" (a foundry builds on Nauvis:
+  the plan has no Space Age machines); `Machine<rocket-silo>` said a silo is "not a crafting
+  machine" (it crafts; its recipe is fixed, so it goes in as an `Entity`).
+- **Tools on 2.1**: `read_facts.py` and `dump_catalog.lua` read a recipe's category and a machine's
+  live fluid box the 2.0 way and stopped on 2.1.24; both run again (`read_facts --dry` read 146
+  entities, 662 recipes). `read_facts` also reads `enable_condition` and `reach`.
+- Ownership lines out of `kickoff/new_run.py` ("waits for Rory's go", "DeepSeek waits") and the
+  worker brief ("not yours", "the lead decides those"): facts in their place.
+
+Checked and right (kept): no drill has filter slots (2.1.24: `filter_slot_count` is none on every
+drill; inserters, loaders 5, the storage chest 1); module inventory indices (crafter 4, drill 2,
+lab 3, beacon 1); underground reaches (catalog `max_distance` 5/7/9/11); splitters take nothing
+from their sides; the 20 % speed floor; 1200/s an offshore pump. Measured and left as it is: a
+blueprint with 8 copper wires on one pole builds with all 8 on 2.1.24, while
+`codec.MAX_POLE_WIRES` is 5 (its docstring quotes Rory on a cap).
+
+Tests: `test_facts` (`test_enable_types`, `test_inserter_reach`, `test_space_age_fluid_boxes`),
+`test_circuits`, `test_circuit_stack`, `test_open_circuits`, `test_machine_kind`, `test_hands`,
+the fluid modules (`test_fluidbox`, `test_fluid_templates`, `test_fluid_route`, `test_fluid_ports`,
+`test_fluid_2129`, `test_connect_fluids`, `test_compile_fluids`, `test_lab_fluids_tool`).
+`test_plan.CommandTest.test_the_player_hears_of_it` fails as it does on 4.0.9 (a TOOLKIT.md
+heading).
+
 # 4.0.9: a sim's game commands run in the game folder they were given (2026-11-14)
 
 Found checking 4.0.8 on the timeline's sim: `game research inserter-capacity-bonus-1` in a play
