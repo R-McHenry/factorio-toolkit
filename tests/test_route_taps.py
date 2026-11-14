@@ -1,14 +1,15 @@
 """3.0, several inserters on one machine (Rory, 2026-11-01: "a net needs two or 3 inserters on the
 same machine, a common case in seablock earlygame"): where the best hand the force can build
 carries less than a machine takes or puts on a belt net, the router lays k of them (at most
-route.TAPS_MAX). Nothing read (a lab, a paper game): one each, as before."""
+route.TAPS_MAX). Nothing read (a lab, a paper game): 3.9.1 counts them in the best rung the
+catalog has; a pinned hand (`route --hand inserter`) in itself."""
 import json
 import os
 import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, route
+from fkcore import avail, flow, route
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -33,6 +34,10 @@ class TapsTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fktaps-")
         self.addCleanup(shutil.rmtree, self.dir, True)
+        # 3.9.2: the stock this test reads stays here (every build sizes its links in it now)
+        saved = avail._snapshot
+        avail._snapshot = avail.Snapshot()
+        self.addCleanup(setattr, avail, "_snapshot", saved)
         os.makedirs(os.path.join(self.dir, "out"))
         for name, text in (("t.fk", CABLE),
                            ("nauvis.surface", "surface nauvis\nterrain none\n"
@@ -78,10 +83,24 @@ class TapsTest(unittest.TestCase):
         self.route(fast=True)
         self.assertNotIn(("h/k", "h/a1/m0"), route._TAPS)
 
-    def test_nothing_read_lays_one_each(self):
+    def test_nothing_read_sizes_in_the_fast_inserter(self):
+        # 3.9.1 (Rory 11-14): with no stock read every link got one hand, whatever it carried;
+        # now they are counted in the best rung the catalog has (the fast inserter, 2.5/s), as a
+        # build with a stock read always did: the provider chest takes 4 cable/s, so two hands
         n = self.route(fast=None)
-        self.assertEqual(route._TAPS, {})
-        self.assertEqual(n["h/k"], 3)
+        self.assertEqual(route._HAND, 2.5)
+        self.assertEqual(route._TAPS, {("h/k", "h/b/c0"): 2})
+        self.assertGreaterEqual(n["h/k"], 4)
+
+    def test_a_pinned_hand_is_sized_in_itself(self):
+        # `route --hand inserter`: nothing raises those later, so the count is in plain hands
+        path = os.path.join(self.dir, "nauvis.build.fkb")
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text.replace("--hand any", "--hand inserter"))
+        self.route(fast=None)
+        self.assertEqual(route._TAPS.get(("h/k", "h/a1/m0")), 3)     # 2/s over 0.86/s
 
     def test_two_machines_side_by_side_take_two_hands(self):
         # Rory, 11-02: "two machines next to eachother that need more than 1 inserter? Like a ore

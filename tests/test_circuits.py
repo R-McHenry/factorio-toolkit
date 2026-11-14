@@ -172,9 +172,11 @@ class SetPropsTest(unittest.TestCase):
         self.assertIn("set belt.out: logistic=transport-belt<50 on 1 hand (~belts/i0)", lines)
         self.assertEqual(cks, [])
         _flat, lay, lines, cks = laid(mall(ins=", fill=50"))
-        # the chest hand and every hand that feeds the machine, all on the chest's wire
-        self.assertEqual(set(with_attr(lay, "if")),
-                         {"~inss/i0", "~fe/i3", "~circs/i1", "~gears/i2"})
+        # the chest hand and every hand that feeds the machine, all on the chest's wire (3.9.1:
+        # a link may take more than one hand, so they are named by their nets)
+        self.assertIn("~inss/i0", with_attr(lay, "if"))
+        self.assertEqual({k.split("/")[0] for k in with_attr(lay, "if")},
+                         {"~inss", "~fe", "~circs", "~gears"})
         self.assertEqual(set(with_attr(lay, "if").values()), {"inserter<50"})
         self.assertEqual(set(lay.wirenets), {"ibox.signals"})
         self.assertTrue(any(ln.startswith("set ins.out -> ibox: if=inserter<50")
@@ -210,8 +212,9 @@ class GuardTest(unittest.TestCase):
         self.assertEqual({w.net for w in lay.wires}, {"gear.signals"})
         self.assertEqual({w.b for w in lay.wires} | {w.a for w in lay.wires},
                          {"gear/m0"} | set(hands))
-        self.assertTrue(any(line.startswith("gear guard: 1 input inserter carries")
-                            for line in lines))
+        self.assertTrue(any(line.startswith("gear guard: ") and "input inserter" in line
+                            and line.endswith("(filters from its ingredients)")
+                            for line in lines), lines)
         self.assertEqual(cks, [])
 
     def test_a_plain_inserter_takes_the_guards_filter(self):
