@@ -49,8 +49,12 @@ python -m fkcore rates games/spm10/main.fk           # the rate model on paper
 python -m fkcore build games/nauvis/nauvis.build.fkb # the whole flow; reports in out/
 python -m fkcore status games/nauvis                 # the nets as routed, the compile store
 python -m fkcore look games/nauvis --source design
-python -m unittest tests.test_flow                   # one module at a time, never the whole suite
+python -m unittest tests.test_flow                   # one module, while working on it
+python -m unittest discover -s tests > out/tests.log 2>&1 &   # the whole suite: always in the background
 ```
+
+The whole suite runs in the background, and no later step waits for it: carry on, and read
+`out/tests.log` when it is there (Rory, 2026-11-14).
 
 With the game link (`FK_LINK=on`, on the game host): `alone`, `standin`, `lab`, `robots`,
 `read-terrain --entities`, `look --source world`, `measure`, `capture`, `sim`, `map`.
