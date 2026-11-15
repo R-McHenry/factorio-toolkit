@@ -723,6 +723,33 @@ class PlaybackStateTest(unittest.TestCase):
         self.record(pid=None, spawned=__import__("time").time())
         self.assertEqual(self.pb.health()[0], "starting")
 
+    def test_a_runner_that_ends_as_it_is_looked_at_finished(self):
+        # 4.0.14: health read "playing", the runner wrote "done" and exited, then the pid check
+        # found it gone: that read "NOT RUNNING ... is gone"; the record read again says finished
+        import time
+        from unittest import mock
+        info = self.record(pid=424242, status="playing", tick=17000, end=18000,
+                           began=time.time() - 30, beat=time.time())
+        with open(info["log"], "w") as fh:
+            fh.write("0h05m tick 18000 made[]\n")
+
+        def ends_now(pid):
+            self.pb.write(dict(info, status="done", tick=18000, ended=time.time()))
+            return False
+        with mock.patch.object(sim, "_alive", ends_now):
+            word, out = self.lines(to_end=True)
+        self.assertEqual(word, "done")
+        self.assertEqual(out[0], "0h05m tick 18000 made[]")
+        self.assertTrue(out[-1].startswith("play: finished p.sim at tick 18000 (0h05m) in "),
+                        out[-1])
+        # status and read afterwards say the same, the runner long gone
+        with mock.patch.object(sim, "_alive", lambda pid: False):
+            self.assertTrue(self.pb.status_line().startswith("play: finished p.sim at tick 18000"))
+            self.assertEqual(self.lines(), ("done", [out[-1]]))
+            # a runner gone with its record still playing is the dead one
+            self.pb.write(dict(info, status="playing"))
+            self.assertIn("NOT RUNNING", self.pb.status_line())
+
     def test_a_stall_is_named(self):
         import time
         self.record(pid=os.getpid(), status="playing", tick=7200, end=36000,

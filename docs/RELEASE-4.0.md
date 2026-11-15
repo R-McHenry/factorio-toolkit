@@ -1,3 +1,20 @@
+# 4.0.14: a play that reaches its end says it finished (2026-11-14)
+
+The kickoff-debugging session ran a 4-line play to its end (`from start`, `speed 100`, a world
+paste, `at 5m`; `fk sim game play plan/smoke.sim --fresh --to-end` on main d6b2eba). It played
+to tick 18000 and left its checkpoint, and its last line read `play: NOT RUNNING: the runner of
+smoke.sim is gone (pid 55560), last at tick 18000 (0h05m), 1 s ago`.
+
+- **The cause:** `Playback.health` read `sim\play.json` (still "playing"), then asked `tasklist`
+  whether the runner lives, which takes about a fifth of a second. A runner that wrote "done" and
+  exited inside that window looked like a runner that died.
+- **The fix:** when the runner is gone, `health` reads the record again. A record that says done,
+  stopped or failed is reported as such (`play: finished smoke.sim at tick 18000 (0h05m) in ..`),
+  in `play`, `read` and `status` alike. Only a record that still says it plays, with its runner
+  gone, reads `NOT RUNNING`.
+- **Tests:** `PlaybackStateTest.test_a_runner_that_ends_as_it_is_looked_at_finished` writes
+  "done" from inside the pid check, as the runner would, and fails on 4.0.13.
+
 # 4.0.13: sim game time with its units, and a play that runs on its own (2026-11-14)
 
 Rory decided on 11-14 that game time given to the sim is ticks or carries its units, and that

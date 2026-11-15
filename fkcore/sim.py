@@ -1640,7 +1640,15 @@ class Playback:
             if time.time() - float(info.get("spawned") or 0) > SPAWN_S:
                 return "dead", info
             return "starting", info
-        return (st if _alive(pid) else "dead"), info
+        if _alive(pid):
+            return st, info
+        # 4.0.14: the runner writes its end (done, stopped, failed) and exits, and may do both
+        # between the read above and the pid check (tasklist takes a fifth of a second): the
+        # record read again says how it ended; only a record that still says it plays is dead
+        again = self.info() or info
+        if again.get("status") not in LIVE:
+            return again.get("status") or "failed", again
+        return "dead", again
 
     def running(self):
         word, info = self.health()
