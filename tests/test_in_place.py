@@ -133,6 +133,8 @@ class WiresTest(unittest.TestCase):
         self.assertIsNone(wires.Pass().line())
         self.assertEqual(wires.Pass(added=3, cut=1).line(), "wires: 3 added, 1 cut")
         self.assertIn("1 the game refused", wires.Pass(refused=1).line())
+        self.assertEqual(wires.Pass(held=2).line(), "wires: 0 added, 0 cut, 2 copper kept until "
+                         "the design's poles between their ends are built")
         self.assertTrue(wires.Pass(error="LinkError: x").line().startswith("wires: not matched"))
 
     def test_run_edits_and_names_a_cut_circuit_wire(self):
@@ -156,6 +158,59 @@ class WiresTest(unittest.TestCase):
         self.assertEqual(got.hand, ["a red wire between inserter at 3.5,2.5 and wooden-chest at "
                                     "2.5,2.5, which the design doesn't have: cut"])
         self.assertTrue(all("register" not in c and "on_event" not in c for c in calls))
+
+    def test_a_copper_wire_stays_until_the_pole_that_replaces_it_is_built(self):
+        # 4.0.15: the old wire A-B, the design A-N-B. While N is a ghost the cut would split A
+        # from B (p1, 2026-11-15: 230 poles on one network were five 3 s after a paste)
+        lay = fkp.loads("fkp 1 factory f\nsize 12x2\ne p/p0 small-electric-pole 0.5,0.5\n"
+                        "e p/p1 small-electric-pole 3.5,0.5\ne p/p2 small-electric-pole 6.5,0.5\n")
+        s = compose.compose(fkp.loads("fkp 1 surface lab\nplot f at 0,0 rot 0 size 12x2\n"),
+                            {"f": lay}, CAT)
+        A, N, B = (["small-electric-pole", x, 0.5, 5] for x in (0.5, 3.5, 6.5))
+        old = [A + B]
+        sent = []
+
+        class R:
+            built = False
+
+            def lua(self, body):
+                ops = json.loads(json.loads(body.split("json_to_table(", 1)[1].split(")) do", 1)[0]))
+                sent.extend(ops)
+                # an end that is a ghost is not found: -1
+                return json.dumps([1 if self.built or N not in (o[1:5], o[5:9]) else -1
+                                   for o in ops])
+        r = R()
+        with mock.patch.object(link, "read_output", return_value={"w": old}):
+            got = wires.run(r, s, CAT, (0, 0, 12, 2))
+        self.assertEqual((got.added, got.cut, got.waiting, got.held), (0, 0, 2, 1))
+        self.assertFalse([o for o in sent if o[0] == "cut"])
+        self.assertIn("1 copper kept until", got.line())
+        # N built: the pass wires it as the design has it, and then the old wire goes
+        del sent[:]
+        r.built = True
+        with mock.patch.object(link, "read_output", return_value={"w": old}):
+            got = wires.run(r, s, CAT, (0, 0, 12, 2))
+        self.assertEqual((got.added, got.cut, got.held), (2, 1, 0))
+        self.assertEqual([o[0] for o in sent], ["add", "add", "cut"])
+        self.assertEqual(sent[-1], ["cut"] + A + B)
+        # and the same when the robots' pole wired itself before the pass looked
+        del sent[:]
+        with mock.patch.object(link, "read_output", return_value={"w": old + [A + N, N + B]}):
+            got = wires.run(r, s, CAT, (0, 0, 12, 2))
+        self.assertEqual((got.added, got.cut, got.held), (0, 1, 0))
+
+    def test_hold_keeps_only_copper_the_design_joins_another_way(self):
+        P = [end("small-electric-pole", x, 0.5, 5) for x in (0.5, 3.5, 6.5, 20.5, 23.5)]
+        want = {wires._wire(P[0], P[1]), wires._wire(P[1], P[2]), wires._wire(P[3], P[4])}
+        red = wires._wire(end("wooden-chest", 1.5, 2.5, 1), end("inserter", 2.5, 2.5, 1))
+        inside, across = wires._wire(P[0], P[2]), wires._wire(P[2], P[3])
+        # nothing of the design's stands: the wire inside one design network is held; the wire
+        # between two networks the design keeps apart is cut, and so is the circuit wire
+        now, held = wires.hold([inside, across, red], want, set())
+        self.assertEqual((now, held), ([across, red], [inside]))
+        # half the path is not the path
+        self.assertEqual(wires.hold([inside], want, {wires._wire(P[0], P[1])})[1], [inside])
+        self.assertEqual(wires.hold([inside], want, want), ([inside], []))
 
     def test_a_partial_apply_lays_the_whole_designs_pole_wires(self):
         lay = fkp.loads("fkp 1 factory f\nsize 12x2\ne p/p0 small-electric-pole 0.5,0.5\n"

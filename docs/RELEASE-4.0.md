@@ -1,3 +1,30 @@
+# 4.0.15: a paste of new poles no longer cuts the power (2026-11-15)
+
+Measured in the sim of the plan in `C:\fk-exp\p1` on 11-15: three seconds after a paste that
+added 83 small-pole ghosts, with no pole removed and none built yet, one power network of 230
+poles had become five. Rory had described the symptom himself ("the ghost of a power pole can
+interrupt an otherwise valid connection and remove power"). Several earlier power cuts in that
+plan were probably this.
+
+- **The cause:** the wire pass (`fkcore.wires`) cut every copper wire between two built design
+  poles that the design's wiring lacks, right after the paste. A paste that adds poles moves the
+  design's wiring through them, so the old direct wire between two standing poles was cut while
+  the new pole was still a ghost. The base was off its power source until robots built the
+  ghosts, and the robots in the dark roboports could not.
+- **The fix:** the pass makes its adds first. It then cuts a copper wire in two cases: the design
+  keeps the wire's two ends on separate networks, or design wires that stand in the game already
+  join them. A copper wire whose ends the design joins through a pole not built yet is held
+  (`Pass.held`), and the count line says so (`wires: 0 added, 0 cut, 2 copper kept until the
+  design's poles between their ends are built`). The next pass (`fk wait built`, or the next
+  paste) cuts it once the pole stands. No cut inside one design network can now split what
+  stands. Circuit wire cuts are unchanged. The rule reads no ghosts and makes no extra game call.
+- **Not measured in a game:** the rule is tested offline. The p1 sim run that left one network
+  used a coarser local patch (no copper cut while any pole ghost stands).
+- **Tests:** `WiresTest.test_a_copper_wire_stays_until_the_pole_that_replaces_it_is_built` (old
+  wire A-B, design A-N-B: no cut while N is a ghost, A-B cut once N is built) and
+  `test_hold_keeps_only_copper_the_design_joins_another_way`.
+- **Docs:** TOOLKIT.md, "Wires follow the design".
+
 # 4.0.14: a play that reaches its end says it finished (2026-11-14)
 
 The kickoff-debugging session ran a 4-line play to its end (`from start`, `speed 100`, a world

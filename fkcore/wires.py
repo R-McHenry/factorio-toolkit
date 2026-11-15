@@ -15,6 +15,16 @@ networks the design keeps apart become one. The wire pass puts the design's wire
   the design (a ``Literal``'s neighbour, the world's own furniture, a pole left up as scaffolding)
   is left alone, and so is a ghost: the paste wires its ghosts itself.
 
+A copper wire is cut only once the design's own wires carry its job (4.0.15). A paste that adds
+poles moves the design's wiring through them, and the old direct wire between two standing poles
+is then one the design lacks; cut while the new pole was still a ghost, it split the base from its
+power, and the robots in the dark roboports never built the pole (measured 2026-11-15: one network
+of 230 poles was five 3 s after a paste of 83 pole ghosts, no pole removed). So the pass makes its
+adds first, and then cuts a copper wire when the design keeps its two ends on separate networks, or
+when wires the design has, standing in the game, already join them. One whose ends the design joins
+through a pole not built yet is held (``Pass.held``) for a later pass. No cut the pass makes inside
+a design network can split what stands. Circuit wires are cut at once, as before.
+
 The apply runs it after each paste, and ``fk wait built`` once the robots are done. It reports a
 count line (``wires: 3 added, 1 cut``), not a check. A circuit wire it cuts was made by hand (only
 a player or a script makes one), so ``Pass.hand`` names each; a copper wire is a pole's own more
@@ -30,7 +40,7 @@ from dataclasses import dataclass, field
 from . import codec
 from . import link
 
-__all__ = ["Pass", "design_wires", "world_wires", "plan", "lua_read", "lua_edit", "read",
+__all__ = ["Pass", "design_wires", "world_wires", "plan", "hold", "lua_read", "lua_edit", "read",
            "run", "COLOUR"]
 
 #: connector ids -> the wire's colour, as a line says it
@@ -45,6 +55,7 @@ class Pass:
     cut: int = 0
     refused: int = 0                  # the game would not make or cut it (out of reach)
     waiting: int = 0                  # an end is not built yet (a ghost): the next pass
+    held: int = 0                     # copper kept until the design's path between its ends stands
     hand: list = field(default_factory=list)   # the circuit wires cut, a line each
     error: str | None = None
 
@@ -52,11 +63,14 @@ class Pass:
         """The report's count line, or None when nothing changed."""
         if self.error:
             return f"wires: not matched ({self.error})"
-        if not (self.added or self.cut or self.refused):
+        if not (self.added or self.cut or self.refused or self.held):
             return None
         text = f"wires: {self.added} added, {self.cut} cut"
         if self.refused:
             text += f", {self.refused} the game refused (out of reach)"
+        if self.held:
+            text += (f", {self.held} copper kept until the design's poles between their ends "
+                     f"are built")
         return text
 
 
@@ -101,6 +115,46 @@ def plan(want, have, ends, area):
     add = sorted(w for w in want - have if _inside(w[0], area) or _inside(w[1], area))
     cut = sorted(w for w in have - want if w[0][:3] in ends and w[1][:3] in ends)
     return add, cut
+
+
+def _copper(w):
+    return w[0][3] in codec.COPPER and w[1][3] in codec.COPPER
+
+
+def _groups(wires_):
+    """A find function over the copper wires ``wires_``: two ends on one network share a root."""
+    parent = {}
+
+    def find(a):
+        root = a
+        while parent.get(root, root) != root:
+            root = parent[root]
+        while parent.get(a, a) != root:
+            parent[a], a = root, parent[a]
+        return root
+    for w in wires_:
+        if _copper(w):
+            a, b = find(w[0]), find(w[1])
+            if a != b:
+                parent[a] = b
+    return find
+
+
+def hold(cut, want, built):
+    """-> (cut now, held): the copper wires of ``cut`` whose ends the design (``want``) joins on
+    one network while the design's wires standing in the game (``built``) do not join them yet are
+    held: the path that replaces them runs through a pole still to be built. Every other wire is
+    cut now: a circuit wire, a copper wire between two networks the design keeps apart, and one
+    whose ends the built design wires already join."""
+    design, stands = _groups(want), _groups(built)
+    now, held = [], []
+    for w in cut:
+        a, b = w
+        if _copper(w) and design(a) == design(b) and stands(a) != stands(b):
+            held.append(w)
+        else:
+            now.append(w)
+    return now, held
 
 
 def lua_read(surface, area, tag):
@@ -199,14 +253,25 @@ def run(r, s, cat, area, poles=None, tag="wires"):
         want = design_wires(rows, s, cat, edges)
         ends = {(row["name"], round(float(row["x"]), 3), round(float(row["y"]), 3)) for row in rows}
         add, cut = plan(want, have, ends, area)
-        ops = [["add", *a, *b] for a, b in add] + [["cut", *a, *b] for a, b in cut]
-        got = []
-        for i in range(0, len(ops), BATCH):
-            reply = r.lua(lua_edit(s.name, ops[i:i + BATCH])).strip()
-            part = json.loads(reply) if reply.startswith("[") else None
-            if not isinstance(part, list) or len(part) != len(ops[i:i + BATCH]):
-                raise link.LinkError(f"wire edits failed: {reply[:200]}")
-            got += part
+
+        def send(ops):
+            got = []
+            for i in range(0, len(ops), BATCH):
+                reply = r.lua(lua_edit(s.name, ops[i:i + BATCH])).strip()
+                part = json.loads(reply) if reply.startswith("[") else None
+                if not isinstance(part, list) or len(part) != len(ops[i:i + BATCH]):
+                    raise link.LinkError(f"wire edits failed: {reply[:200]}")
+                got += part
+            return got
+        # the adds first: a cut waits on the design wires that stand, these among them
+        ops = [["add", *a, *b] for a, b in add]
+        got = send(ops)
+        built = (have & want) | {w for w, res in zip(add, got) if res == 1}
+        cut, held = hold(cut, want, built)
+        rep.held = len(held)
+        cuts = [["cut", *a, *b] for a, b in cut]
+        got += send(cuts)
+        ops += cuts
     except (link.LinkError, OSError, ValueError, KeyError, TypeError) as exc:
         rep.error = f"{type(exc).__name__}: {exc}"
         return rep

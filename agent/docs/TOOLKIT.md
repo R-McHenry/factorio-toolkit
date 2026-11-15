@@ -242,7 +242,12 @@ each: **written in place** (settings), **upgraded** (another entity of the same 
 on the spot: inserter tiers, assembler 1 to 3, belt tiers, chests, furnaces, poles) or **laid
 fresh**. Wires follow the design: after the paste, and again when `fk wait built` finds the robots
 done, the build adds the missing red, green and copper wires and cuts the ones between your
-entities the design lacks (`wires: 3 added, 1 cut`). A build also takes back what it built before
+entities the design lacks (`wires: 3 added, 1 cut`). A copper wire the design lacks stays while
+it is the only thing joining its two poles: when the design joins them through a pole that is
+still a ghost, the old wire carries the power until that pole is built, and the line says `2 copper
+kept until the design's poles between their ends are built`. The next pass (`fk wait built`, or
+the next build) cuts it. A copper wire between two networks the design keeps apart is cut at
+once. A build also takes back what it built before
 and the design no longer has (`out\own\nauvis.json` remembers what it pasted). After the paste the
 robots build the ghosts from stock: `out\report_bom.txt` says what the network can't cover
 (`short-stock`, `needs-research`), and a ghost that stays is a blocked build (`fk look`: `ghost
