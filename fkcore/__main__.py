@@ -66,6 +66,15 @@ use the game link, and only with FK_LINK=on)
                                           research in use) against idle (stock, machines that
                                           stood, unused research); infrastructure left out
                                           (a free read, never an alert; fkcore.capital)
+    material GAME_DIR [FILE.fkp ...] [--against OLD.fkp] [--bill ITEM=N,...] [--stock [--live]]
+          [--made [--window W]] [--force F]
+                                          what a layout, a stage's difference (FILE against
+                                          OLD), a bill or the network's stock is in materials
+                                          (iron, copper and steel plates, plastic, stone, coal,
+                                          wood) and where each goes, in sentences, beside the
+                                          last stock read (--live: read now); --made: the share
+                                          of the plates made that went into belts, inserters...
+                                          (4.0.16, fkcore.material; a free read)
     capital GAME_DIR --park X0,Y0,X1,Y1 --why TEXT | --unpark N | --weight TECH=W
                                           leave an area out on purpose (always reported), or
                                           weigh a technology (1 counts it fully, 0 not at all)
@@ -389,6 +398,9 @@ def _paste(a, cat):
                                      over_foreign=getattr(a, "over_foreign", False),
                                      label=f"fk paste {stem}")
         ownmod.save(a.game, surface, own)
+        if rep.stock is not None:
+            from . import material
+            material.save_stock(a.game, rep.stock, f"fk paste {stem}")
         rec = placements.Record(pid, surface, stem, None, placements.rows_key(rows, (x, y)),
                                 [x, y], rot, list(area), rep.tick, f"fk paste {rel}", "paste", rel,
                                 len(rows))
@@ -604,6 +616,114 @@ def _run_stats(a, cat, force, surface):
     if a.page:
         print(f"stats page: {os.path.abspath(runstats.write_page(a.game))}")
     return code
+
+
+def _bill_arg(text):
+    out = {}
+    for part in (text or "").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        item, _eq, n = part.partition("=")
+        out[item.strip()] = out.get(item.strip(), 0) + int(float(n or 1))
+    return out
+
+
+def _material(a, cat):
+    """``material`` (4.0.16, fkcore.material): a bill in materials and where they go, beside
+    the stock; the network's stock in materials; the share of the plates made."""
+    from . import material
+    out, bills = [], []
+    try:
+        for path in a.files:
+            full = path if os.path.isabs(path) else os.path.join(a.game, path)
+            built, dnp = material.layout_bill(cat, full)
+            if a.against:
+                old = a.against if os.path.isabs(a.against) else os.path.join(a.game, a.against)
+                new_l, old_l = fkp.load(full), fkp.load(old)
+                added, dnp_a, kept = material.added_bill(cat, list(new_l.entities.values()),
+                                                         list(old_l.entities.values()))
+                gone, _gd, _k = material.added_bill(cat, list(old_l.entities.values()),
+                                                    list(new_l.entities.values()))
+                head = (f"material {os.path.basename(full)} against {os.path.basename(old)}: "
+                        f"{material.num(sum(added.values()))} entities new, {material.num(kept)} "
+                        f"stand in both, {material.num(sum(gone.values()))} only in the old one")
+                bills.append((head, added, "what the new stage adds", True))
+                if gone:
+                    bills.append((f"  taken up (only in {os.path.basename(old)}): "
+                                  f"{material.num(sum(gone.values()))} entities, their items back "
+                                  "to the network", gone,
+                                  "what the old stage had that the new one drops", False))
+            else:
+                head = (f"material {os.path.basename(full)}: {material.num(sum(built.values()))} "
+                        f"entities to build in {len(built)} kinds"
+                        + (f", {sum(dnp.values())} dnp (never built) apart" if dnp else ""))
+                bills.append((head, built, "this layout", True))
+    except (OSError, fkp.FkpError, ValueError) as exc:
+        print(f"error: material: {exc}", file=sys.stderr)
+        return 2
+    if a.bill:
+        try:
+            got = _bill_arg(a.bill)
+        except ValueError:
+            print("error: material --bill ITEM=N,ITEM=N", file=sys.stderr)
+            return 2
+        bills.append((f"material of the bill: {material.num(sum(got.values()))} items in "
+                      f"{len(got)} kinds", got, "this bill", True))
+    live = bool(a.live or a.made)
+    st = None if live else material.last_stock(a.game)
+
+    def say(st, made=None, when=""):
+        lines = []
+        for head, bill, what, against in bills:
+            bd = material.breakdown(cat, bill)
+            lines.append(head)
+            if not bill:
+                continue
+            lines.append(f"  {material.share_text(bd, what, top=6, detail=3)}")
+            lines.append("  by material: " + ", ".join(
+                f"{m} {material.num(bd.totals[m])}" for m in bd.main() if bd.totals[m] >= 0.5))
+            lines.append("  by group: " + ", ".join(
+                f"{g} {material.num(n)}" for g, n in sorted(bd.count.items(),
+                                                         key=lambda kv: (-kv[1], kv[0]))))
+            lines.append(f"  {material.bill_text(bill, st if against else None, most=40)}")
+            if against:
+                lines.append(f"  against {st.where() if st is not None else 'no stock read'}: "
+                             f"{material.short_text(bill, st)}")
+        if a.stock or (not bills and not a.made):
+            if st is None:
+                lines.append("stock: unread (no out/stock.json yet: a paste, a build with the game "
+                             "link, or fk material --stock --live writes it)")
+            else:
+                bd = material.breakdown(cat, st.items)
+                lines.append(f"stock: {material.num(sum(st.items.values()))} items in "
+                             f"{len(st.items)} kinds, {st.where()}"
+                             + (" (only the items a build read)" if st.partial else ""))
+                lines.append("  " + material.stock_share_text(bd, "the network holds", top=5,
+                                                              detail=3))
+        if made is not None:
+            got = material.made_text(cat, made, when, top=6)
+            lines += got or ["made: no iron or copper plates made yet"]
+        return lines
+
+    if not live:
+        print("\n".join(say(st)))
+        return 0
+    force, surface = _surface_force(a.game, None, a.force)
+
+    def body(r):
+        from . import freereads
+        got = material.read_network(r, force, surface)
+        material.save_stock(a.game, got, "fk material --live")
+        made, when = None, ""
+        if a.made:
+            rd = freereads.stats(r, force, surface, None, a.window or "1min")
+            made = {row["name"]: float(row.get("made_total") or 0) for row in rd.items
+                    if not row.get("unknown")}
+            from .sim import hm
+            when = hm(rd.tick)
+        return say(got, made, when)
+    return _world(a, cat, "material", body)
 
 
 def _capital(a, cat):
@@ -2511,6 +2631,20 @@ def main(argv=None):
                                              "in roboports (a free read, never an alert)")
     sk.add_argument("game")
     sk.add_argument("--force")
+    mt = sub.add_parser("material", description="4.0.16: a layout, a stage's difference, a bill "
+                                                 "or the stock in materials, and where they go")
+    mt.add_argument("game")
+    mt.add_argument("files", nargs="*", metavar="FILE.fkp")
+    mt.add_argument("--against", metavar="OLD.fkp",
+                    help="what FILE adds against OLD (a stage difference)")
+    mt.add_argument("--bill", metavar="ITEM=N,...")
+    mt.add_argument("--stock", action="store_true",
+                    help="the network's stock in materials (the last read; --live reads it now)")
+    mt.add_argument("--live", action="store_true", help="read the stock now (the game link)")
+    mt.add_argument("--made", action="store_true",
+                    help="the share of the plates made that went into each group (the game link)")
+    mt.add_argument("--window", default="1min")
+    mt.add_argument("--force")
     ca = sub.add_parser("capital", description="working capital: what the base owns in raw "
                                                "units, working against idle (a free read, "
                                                "never an alert)")
@@ -2929,6 +3063,8 @@ def main(argv=None):
         return _free_read(a, cat)
     if a.cmd == "capital":
         return _capital(a, cat)
+    if a.cmd == "material":
+        return _material(a, cat)
     if a.cmd == "sense":
         return _sense(a, cat)
     if a.cmd == "split-to-chest":

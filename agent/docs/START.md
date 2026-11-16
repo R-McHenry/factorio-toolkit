@@ -178,12 +178,16 @@ waits for the end. In the game the apply line has this shape:
 
 ```
 apply nauvis area X0,Y0,X1,Y1 (robots, force player): 34 entities designed, N ghosts placed, K where designed
+  bill[transport-belt=NEED/HAVE inserter=NEED/HAVE(-S) ...] G ghosts in K kinds against the network now (tick T); short[inserter=S] S stay ghosts until made or brought
+  material: what robots build here is P iron plates: X% in belts, Y% in inserters, ...
   robots: 0 unowned entities ordered for deconstruction; robots build the ghosts
 ```
 
-Ghosts are what the robots build from the network's stock. `out\report_bom.txt` says what the
-network lacks for it (`short-stock` per item): a ghost that stays is a blocked build, not a slow
-one.
+Ghosts are what the robots build from the network's stock: the `bill` line says, item by item,
+what the paste needs and what the network holds, and `short` what stays a ghost until it is
+made. The build said the same before it routed, from the last stock read (TOOLKIT.md, "Stock
+and material"). `out\report_bom.txt` says what the network lacks for it (`short-stock` per
+item): a ghost that stays is a blocked build, not a slow one.
 
 ## 7. Look at it
 

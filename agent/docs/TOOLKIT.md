@@ -55,6 +55,7 @@ Looking at the world:
 | `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world, and a foreign machine under a design row written in as the instance's building; a belt placed by hand into a net's route | 14 |
 | `fk read-terrain --surface S --area A [--entities] [--replace]` | `fk read-terrain --surface nauvis --area 0,0,200,200 --entities`: bare ground, and what stands, as constraints | 14 |
 | `fk stats [--items A,B] [--history] [--page]`, `fk stock`, `fk capital`, `fk chart`, `fk alerts` | production and the run's history (free reads); what the base holds; working capital; the map explored; the alert panel | |
+| `fk material [FILE.fkp ...] [--against OLD.fkp] [--bill ITEM=N,...] [--stock [--live]] [--made]` | `fk material s2.fkp --against s1.fkp`: a layout, a stage's difference, a bill or the network's stock in plates and where they go, beside the stock; `--made`: where the plates made went ("Stock and material") | |
 | `fk research [TECH...] [--first]`, `fk tech NAME`, `fk recipes [--enabled]` | what can be researched and what runs; a technology, or what opens an item | |
 | `fk chat`, `fk say "text"`, `fk ack` | the game chat; ack dismisses what you have read | |
 | `fk lua "CODE" \| --file F` | a Lua chunk in the game; its `rcon.print` comes back | |
@@ -249,9 +250,106 @@ kept until the design's poles between their ends are built`. The next pass (`fk 
 the next build) cuts it. A copper wire between two networks the design keeps apart is cut at
 once. A build also takes back what it built before
 and the design no longer has (`out\own\nauvis.json` remembers what it pasted). After the paste the
-robots build the ghosts from stock: `out\report_bom.txt` says what the network can't cover
-(`short-stock`, `needs-research`), and a ghost that stays is a blocked build (`fk look`: `ghost
-SHORT`, `ghost needs-research`).
+robots build the ghosts from stock: the paste says its bill against the network's stock ("Stock
+and material" below), `out\report_bom.txt` says what the network can't cover (`short-stock`,
+`needs-research`), and a ghost that stays is a blocked build (`fk look`: `ghost SHORT`, `ghost
+needs-research`).
+
+### Stock and material
+
+Every build and every paste says what it costs and what the network holds, without being asked.
+These are report lines, never checks: nothing stops on them.
+
+**Before the route** (routing can take minutes), `fk build` prints what `place` laid, new against
+the committed `.fkp` (the same entity at the same spot counts as kept; do-not-populate apart),
+each item beside the stock. Belts, undergrounds, splitters, inserters, poles and what sealed
+modules hold inside are not known yet, so it gives an estimate from the netlist, and what the
+committed layout carries. From a rebuild of a 4,404-entity world:
+
+```
+stock before routing (world): place laid 421 entities, 0 of them new against the committed layout (421 stand as committed)
+  not known before routing: belts, undergrounds, splitters, inserters and poles, and what 92 sealed modules hold inside. Estimate from the netlist: 614 nets whose ends lie about 5,042 belt tiles and 321 pipe tiles apart (a spanning tree of the tile distances between ends: a rough size), about 739 inserters (one per machine end)
+  the committed layout carries 3,096 belts (2,863 transport-belt, 192 underground-belt, 41 splitter), 516 inserters (452 inserter, 64 long-handed-inserter), 312 poles (257 small-electric-pole, 55 medium-electric-pole), 186 pipes (128 pipe, 56 pipe-to-ground, 2 offshore-pump); routes that still fit are kept, so a build adds less than the estimate when few nets change
+  material (estimate): what place laid new and every net routed anew would be about 10,840 iron plates: 70% in belts, 27% in inserters, 3% in pipes; 1,108 copper plates: 100% in inserters
+```
+
+The estimate joins each net's ends by a spanning tree of tile distances (a detour lengthens a
+belt; a shared trunk, an underground's skipped tiles and a sealed module's own insides shorten
+what the router lays) and gives one inserter a machine end. On that world it said 5,042 belt
+tiles and 739 inserters; the router laid 3,096 belts and 516 inserters, so read it as the right
+size, not the count. **After the last layout step** (route, hands, tier, cover) the build prints
+the exact lines: the new entities by item against the stock, what was routed and covered beside the
+estimate, and the material of what the build adds and of the whole layout:
+
+```
+stock after routing and covering (world): 4,404 entities, 0 new against the committed layout (4,404 stand as committed)
+  routed and covered: 3,096 belts (2,863 transport-belt, 192 underground-belt, 41 splitter), 516 inserters (452 inserter, 64 long-handed-inserter), 312 poles (257 small-electric-pole, 55 medium-electric-pole), 186 pipes (128 pipe, 56 pipe-to-ground, 2 offshore-pump) (the estimate before routing: about 5,042 belt tiles, 739 inserters)
+  material: the whole layout is 17,268 iron plates: 38% in belts, 18% in assemblers, 13% in inserters, 8% in roboports, 23% the rest; 7,835 copper plates: 43% in power, 23% in roboports, 10% in inserters, 9% in assemblers, 15% the rest; and 1,756 plastic bars, 1,313 steel plates, 910 stone, 128 wood, 50 iron-ore
+```
+
+The same world built with no committed layout, against a stock read 4 minutes old, names each
+item's need and the network's count, and what is short:
+
+```
+stock after routing and covering (world): 4,370 entities, 4,370 new against the committed layout (0 stand as committed)
+  new[transport-belt=2852/144(-2708) inserter=452/26(-426) small-electric-pole=260/0(-260) underground-belt=194/20(-174) stone-furnace=74/0(-74) ... +12 kinds] against the last read, 4 min old (out/stock.json, tick 17100); short[transport-belt=2708 inserter=426 small-electric-pole=260 underground-belt=174 ... +11 kinds (37)] 3,965 stay ghosts until made or brought
+  material: what this build adds is 17,166 iron plates: 39% in belts, 18% in assemblers, 13% in inserters, 8% in roboports, 22% the rest; 7,844 copper plates: 43% in power, 23% in roboports, 10% in inserters, 9% in assemblers, 15% the rest; and 1,756 plastic bars, 1,313 steel plates, 910 stone, 130 wood, 50 iron-ore
+```
+
+The lines also go to `out\stock.txt`. **The stock** is the logistic networks' contents, what
+robots build from. With the game link the build reads it live and keeps it as `out\stock.json`;
+a build without one (the design half of `fk build`, on this machine) reads that file and says how
+old it is, or `out\avail.json`'s counts for the items a build read (`?` for the rest), or says
+`stock unread`. Every paste and `fk material --stock --live` keep the file fresh.
+
+**A paste** (`fk paste`, a build's apply, a sim play's `paste` line) says, as it pastes, what
+robots must now bring to its area (its ghosts and upgrades, by item, those of an earlier paste
+there included) against the network's stock, what is short and stays a ghost, and the material.
+Two lines, so a play's log reads as a stock history. From a sim play of the p1 plan:
+
+```
+[  6]     0h04m tick    14400  sim: paste base: 135 rows, 60 new ghosts, 4 settings written (tick 14400)
+  bill[inserter=22/48 medium-electric-pole=12/74 passive-provider-chest=10/10 stone-furnace=10/0(-10) requester-chest=4/6 lab=2/0(-2)] 60 ghosts in 6 kinds against the network now (tick 14400); short[stone-furnace=10 lab=2] 12 stay ghosts until made or brought
+  material: what robots build here is 254 iron plates: 35% in inserters, 28% in labs, 28% in chests, 9% in poles; 208 copper plates: 64% in chests, 16% in inserters, 14% in labs, 6% in poles; and 136 steel plates, 50 stone, 28 plastic bars
+```
+
+`ITEM=need/have`, and `(-N)` where the network holds N too few. With nothing short the line names
+the thinnest margin instead (`the thinnest is assembling-machine-1 (3 for 3, +0)`). A build's
+apply prints the same two lines as `apply: bill[...]`, and `out\apply.txt` keeps them under its
+head line.
+
+**`fk material`** says any bill in materials: each item down its recipes to iron, copper and steel
+plates, plastic bars, stone, coal, wood and sulfur (a fluid is free; an ore an item takes as it is
+counts as itself), and the share of each material by what holds it: belts, inserters, poles,
+pipes, assemblers, furnaces, drills, chests, roboports, labs, power (an item that places nothing
+is its own group, `iron-gear-wheel`). `fk material FILE.fkp` is a layout, `FILE.fkp --against
+OLD.fkp` what a stage adds and what it takes up, `--bill transport-belt=618,fast-inserter=26` a
+bill, `--stock` the network's stock (the last read; `--live` reads it now), `--made` the share of
+the plates made that sits in each group's products (production statistics, `--live`):
+
+```
+material s2.fkp against s1.fkp: 60 entities new, 75 stand in both, 2 only in the old one
+  what the new stage adds is 254 iron plates: 35% in inserters, 28% in labs, 28% in chests, 9% in poles; 208 copper plates: 64% in chests, 16% in inserters, 14% in labs, 6% in poles; 136 steel plates: 82% in chests, 18% in poles; and 50 stone, 28 plastic bars
+  bill[inserter=22/22 medium-electric-pole=12/55 passive-provider-chest=10/0(-10) stone-furnace=10/0(-10) requester-chest=4/2(-2) lab=2/0(-2)]
+  against the last read, 2 s old (out/stock.json, tick 20000): short[stone-furnace=10 passive-provider-chest=10 requester-chest=2 lab=2] 24 stay ghosts until made or brought
+```
+
+On the p1 planner at 0h22m, `fk material --stock --live --made` said:
+
+```
+stock: 1,443 items in 24 kinds, the network now (tick 79200)
+  the network holds 2,818 iron plates' worth: 37% of it as power, 21% as belts, 13% as roboports, 12% as inserters, 7% as pipes, 10% the rest; 2,560 copper plates' worth: 66% of it as power, 18% as roboports, 5% as inserters, 3% as chests, 3% as belts, 5% the rest; 642 steel plates' worth: 58% of it as power, 17% as poles, 14% as roboports, 11% as chests; and 552 coal, 198 plastic bars, 195 stone, 11,987 uranium-ore, 18 copper-ore
+of the 400 iron plates made by 0h22m, 18% went into labs, 82% elsewhere (intermediates, science, stock, burnt)
+```
+
+A product made counts once, with the plates its parts hold (a gear in a belt is the belt's); what
+sits in intermediates, science or a chest, or was burnt, is "elsewhere". When the products made
+hold more plates than the base made (their parts came from a kit), the line says so and counts
+against what they hold.
+
+The numbers are exact for what they count (a bill, a layout, a read of the game); only the
+before-route carriers are an estimate, and they say so. A share of a plate is a share of the
+plates the bill takes, not of the base.
 
 ## The build script
 
@@ -463,7 +561,8 @@ time, and the wall time its ticks take at the ticks per second measured at its s
 that none is measured yet). While time runs it prints one line a game minute, `8h37m tick
 1864800 made[fe=452 cu=138 ...] ghosts=1(passive-provider-chest=1) cbots=0/50 lbots=0/50
 research=low-density-structure 51% techs=51` (made that minute, ghosts by kind, robots busy/all,
-research), and one line an action, `[  5]  0h01m30s tick     5400  sim: paste ...`, also into
+research), and one line an action, `[  5]  0h01m30s tick     5400  sim: paste ...` (a paste's
+line with its `bill[...]`, `short[...]` and `material:` lines under it, "Stock and material"), also into
 `plan.log`, with each minute's raw numbers (in ticks) in `plan.jsonl`. **A play runs on its own:**
 `fk sim play` starts it in a process of its own beside the planner and returns within 30 s of
 wall time (`--wait S` for another bound, `--to-end` to stay to its end) with the lines so far
@@ -658,6 +757,8 @@ the end of a list, `unknown template`).
   air (a robot in a chest is an item and does nothing).
 - `fk capital [--area A]`: working capital, what the base owns in raw units, working against idle;
   `--park AREA --why TEXT` leaves an area out on purpose.
+- `fk material --stock [--live] [--made]`: the network's stock in plates and what holds them, and
+  the share of the plates made that went into belts, inserters, ... ("Stock and material").
 - `fk stats`: the whole base in one report: research and its rate, capital, made and used a
   minute, power by domain, machines by state, the trend. `--items iron-plate,copper-plate
   [--window 10min] [--series 30] [--fluids]`: the production panel's numbers. `--history`: every 5

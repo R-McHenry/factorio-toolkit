@@ -617,6 +617,9 @@ class Sim:
                                f"{{area = {{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}, "
                                "type = 'entity-ghost'})").strip()
         ownmod.save(self.root, SURFACE, own)
+        if rep.stock is not None:
+            from . import material
+            material.save_stock(self.root, rep.stock, f"fk sim paste {pid}")
         placemod.put_all(self.root, SURFACE, [placemod.Record(
             pid, SURFACE, stem, None, placemod.rows_key(rows, at), [at[0], at[1]], 0, list(area),
             rep.tick, f"fk sim {'place' if free else 'paste'} {path}", "paste", path, len(rows))])
@@ -640,8 +643,10 @@ class Sim:
         line = (f"sim: {'place' if free else 'paste'} {pid}: {n} rows, " + ", ".join(bits)
                 + (f" (tick {rep.tick})" if rep.tick is not None else ""))
         # 3.9.3: a held row is never silent: one MISMATCH line each, what stands there and whose
-        held = [f"  MISMATCH {m.local()} ({m.name} at {m.x:g},{m.y:g}): {m.old} stands there, "
-                f"{m.owner}; held, not pasted" for m in rep.refused[:12]]
+        # 4.0.16: the bill against the stock, and its material: a play log reads as a stock history
+        held = list(getattr(rep, "stock_lines", None) or ())
+        held += [f"  MISMATCH {m.local()} ({m.name} at {m.x:g},{m.y:g}): {m.old} stands there, "
+                 f"{m.owner}; held, not pasted" for m in rep.refused[:12]]
         if len(rep.refused) > 12:
             held.append(f"  ... and {len(rep.refused) - 12} more MISMATCH rows")
         return "\n".join([line] + held)

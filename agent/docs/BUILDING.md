@@ -177,7 +177,8 @@ What bites in the first hour:
 
 - **A maker that waits on its own item is a deadlock.** A route that needs belts while the belt
   maker's own feed is that route, a feed re-laid through an item only its consumers make. Before a
-  paste, check every SHORT item in `out\report_bom.txt` has a running maker that doesn't need it.
+  paste, check every SHORT item (the build's `short[...]` lines, `out\report_bom.txt`) has a
+  running maker that doesn't need it.
 - **Put the shared input in the middle.** In the boot, the gear maker between the makers that take
   gears, so every link is one inserter (direct insertion) and no belt is needed yet.
 - **Lay the maker of every short item first** (belts, inserters, undergrounds), then the module

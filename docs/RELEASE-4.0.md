@@ -1,3 +1,72 @@
+# 4.0.16: builds and pastes say their stock and material cost (2026-11-16)
+
+On 11-15/16 the p1 play script turned out brittle on item counts: one stage pasted 618 belts
+against about 700 in stock, the design wanted 11 provider chests with 10 in the kit and 26 fast
+inserters with 20. Each was found only when a replay died, because neither the build nor the
+paste said anything about stock unless asked (`report_bom --stock live` is a late step of the
+build script and is skipped without a game link). Rory: "both builds pre routing and pastes
+should talk about stock", and "we need to have talk about the material cost of that stock ... So
+stuff like 40% of the iron goes towards belts should be good talk". Everything below is a report
+line: nothing stops on it, and no check code is new.
+
+- **`fkcore\material.py`, new.** It turns a bill into materials and sentences:
+  - an item goes down its recipes to iron, copper and steel plates, plastic bars, stone, coal,
+    wood and sulfur (`raw`). A fluid is free. An ore counts as itself, so the asteroid-crushing
+    recipe no longer turns concrete into asteroid chunks;
+  - the shares are grouped by what an item places (belts, inserters, poles, pipes, assemblers,
+    chests, power ...). "this layout is 17,268 iron plates: 38% in belts, 18% in assemblers,
+    13% in inserters ...";
+  - `bill[ITEM=need/have(-short)]` and `short[ITEM=N] K stay ghosts until made or brought`, or
+    the thinnest margin when nothing is short;
+  - the stock is the logistic networks' contents. A live read keeps `out\stock.json`; a read
+    without the link takes that file with its age, or `out\avail.json`'s counts (`?` for an
+    item it did not read), or says `stock unread`.
+- **The build** (`fkcore\buildstock.py`, called from `flow._steps`) prints its stock and
+  material lines in two places:
+  - **before its route step:** what `place` laid, new against the committed `.fkp` (the same
+    name at the same spot is kept, dnp apart), against the stock. Then an estimate of the
+    carriers (each net's ends joined by a spanning tree of tile distances, one inserter per
+    machine end), what the committed layout carries, and the estimate's material;
+  - **after the last layout step:** the exact bill new against the committed layout, the
+    routed carriers beside the estimate, and the material of what the build adds and of the
+    whole layout.
+  Both go to `out\stock.txt` as well. With the link on, the build reads the stock live once.
+- **The paste engine** (`apply.apply`, so `fk paste`, a build's apply and a sim play's `paste`
+  line) reads, after the paste, the ghosts and upgrade targets in the paste's area by item, and
+  the networks' stock, in one small RCON call (`apply.area_bill`). It says two lines
+  (`rep.stock_lines`) under its head line, keeps `out\stock.json`, and the build echoes them as
+  `apply: ...`. In a play they sit under the paste's line, so a play's log reads as a stock
+  history.
+- **`fk material`**, a new command: a layout (`FILE.fkp`), a stage's difference (`FILE --against
+  OLD`: what it adds, and what it takes up), a bill (`--bill ITEM=N,...`), or the network's stock
+  (`--stock`, `--live` to read it now), each in materials and shares beside the stock. `--made`
+  reads production statistics and gives the share of the plates made that sits in each group's
+  products. `agent\fk.py` runs it on this machine, and on the host for `--live` and `--made`.
+  `out/stock.json` is host-made in the sync.
+
+Measured on `v12-graph\out-mall\base`, the 4,404-entity routed mall world, copied to a scratch
+folder and built `--to write_layout` with no link:
+
+- **A rebuild** (23 s) says before routing "614 nets whose ends lie about 5,042 belt tiles and
+  321 pipe tiles apart, about 739 inserters". Afterwards: "3,096 belts (2,863 transport-belt, 192
+  underground-belt, 41 splitter), 516 inserters ...", and "the whole layout is 17,268 iron
+  plates: 38% in belts". The estimate is the right size, not the count.
+- **The same world with no committed layout** (58 s, the route 38 s of it), against the stock
+  the p1 planner had kept at 0h04m45s. Before routing it named 421 entities new and 277 short
+  (`stone-furnace=74 assembling-machine-1=69 ...`) and estimated about 18,422 iron plates, 42% in
+  belts. After covering: 4,370 new, 3,965 short (`transport-belt=2708 inserter=426 ...`), and
+  17,166 iron plates: 39% in belts.
+- **A play of the p1 plan's first stages** (`plan\v10` s1, s2, s3, c0; 70 s) in a scratch copy
+  of the p1 planner. At 0h04m s2's paste said `bill[inserter=22/48 ... stone-furnace=10/0(-10)
+  ... lab=2/0(-2)] ... short[stone-furnace=10 lab=2] 12 stay ghosts`.
+- **`fk material --stock --live --made`** on that planner at 0h22m: "the network holds 2,818 iron
+  plates' worth: 37% of it as power, 21% as belts ...", and "of the 400 iron plates made by
+  0h22m, 18% went into labs".
+
+Not done: the per-minute `made[...]` line of a play carries no stock (the paste lines carry it).
+The estimate does not price poles. `report_bom` is unchanged.
+Checked: `python -m unittest tests.test_material` (16 tests) and the whole suite.
+
 # 4.0.15: a paste of new poles no longer cuts the power (2026-11-15)
 
 Measured in the sim of the plan in `C:\fk-exp\p1` on 11-15: three seconds after a paste that

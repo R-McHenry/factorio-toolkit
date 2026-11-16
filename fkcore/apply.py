@@ -167,13 +167,16 @@ class ApplyReport:
     revive_failed: int = 0
     seconds: float = 0.0
     notes: list = field(default_factory=list)
+    bill: dict | None = None           # 4.0.16: {item: ghosts + upgrades waiting in the area}
+    stock: object = None               # 4.0.16: the networks' stock then (material.Stock)
+    stock_lines: list = field(default_factory=list)  # 4.0.16: the bill against it, and its material
 
     def lines(self):
         a = ",".join(str(int(v)) for v in self.area)
         head = (f"apply {self.surface} area {a} ({'free' if self.free else 'robots'}, force "
                 f"{self.force}): {self.design} entities designed, {self.pasted} ghosts placed, "
                 f"{self.present} where designed")
-        out = [head]
+        out = [head] + list(self.stock_lines)
         if self.free:
             out.append(f"  free: {self.chunks} chunks generated, {self.seeded} ore tiles seeded, "
                        f"{self.revived} revived, {self.revive_failed} not revivable"
@@ -739,8 +742,22 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                 rep.notes.append(f"settings: {_local(m.key)} not written ({said})")
     # 2.1: the wires as the design has them, quietly (the hand edits above named any made by hand)
     rep.wires = wiresmod.run(r, s, cat, area, poles, tag=f"{tag}-wires")
+    if not free:
+        area_bill(r, rep, cat, s.name, force, area)
     rep.seconds = time.time() - t0
     return rep
+
+
+def area_bill(r, rep, cat, surface, force, area):
+    """4.0.16 (Rory 11-16: "pastes should talk about stock"): what robots must now bring to the
+    paste's area (its ghosts and upgrades, by item) against the networks' stock, and its material,
+    as ``rep.bill``, ``rep.stock`` and two ``rep.stock_lines``. A report: a failed read is a note."""
+    from . import material
+    try:
+        rep.bill, rep.stock = material.read_area_bill(r, force, surface, area)
+        rep.stock_lines = material.paste_lines(cat, rep.bill, rep.stock, "what robots build here")
+    except (link.LinkError, OSError, ValueError, TypeError) as exc:
+        rep.notes.append(f"stock: not read ({type(exc).__name__}: {exc})")
 
 
 def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,

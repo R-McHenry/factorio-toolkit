@@ -3300,6 +3300,13 @@ def s_apply(ctx, args):
     if rep.own is not None:
         ownmod.save(ctx.root, ctx.surface.name, rep.own)
     _save_held(ctx, rep.held_carriers)
+    # 4.0.16: the paste says its stock where the build is watched, not only in out/apply.txt
+    if rep.stock is not None:
+        from . import material
+        material.save_stock(ctx.root, rep.stock, "apply")
+    for line in rep.stock_lines:
+        if ctx.echo is not None:
+            ctx.echo(f"apply: {line.strip()}")
     if rep.rows:
         # 3.1: one placement per factory in the paste (fkcore.placements), replaced on a rebuild
         modules = {p.factory: p.module for p in ctx.surface.places.values()}
@@ -3561,11 +3568,37 @@ def _run(script, frm, to, cat, echo, link, extra, compiled=None, fresh=False):
 SLOW_STEP = 10.0
 
 
+def _stock_say(ctx, fn):
+    """4.0.16 (fkcore.buildstock): the build's stock and material lines, echoed; a report only,
+    so a failure is one line and the build goes on."""
+    from . import buildstock
+    try:
+        got = getattr(buildstock, fn)(ctx)
+    except Exception as exc:                 # noqa: BLE001 - a report, never a stop
+        got = [f"stock: not said ({type(exc).__name__}: {exc})"]
+    for line in got:
+        ctx.echo(line)
+
+
+def _stock_points(lines, first, last):
+    """(the route step before which the build says its stock, the last layout step after which it
+    says it exactly): indices, or None."""
+    pre = next((k for k in range(first, last + 1) if lines[k].cmd == "route"
+                and not lines[k].later and not any(str(a).startswith("--try")
+                                                   or str(a).startswith("--compile")
+                                                   for a in lines[k].args)), None)
+    lay = [k for k in range(first, last + 1) if lines[k].cmd in _LAYOUT and not lines[k].later]
+    return pre, (lay[-1] if pre is not None and lay else None)
+
+
 def _steps(ctx, script, lines, first, last, width, written, notes, timings):
     echo = ctx.echo
     began = time.monotonic()
+    pre, post = _stock_points(lines, first, last)
     for i in range(first, last + 1):
         ln = lines[i]
+        if i == pre and ctx.layouts:
+            _stock_say(ctx, "before_route")
         t0 = time.monotonic()
         if ln.later:
             try:
@@ -3601,6 +3634,8 @@ def _steps(ctx, script, lines, first, last, width, written, notes, timings):
                    + (f"  [{took:.0f} s]" if took >= SLOW_STEP else ""))
         ctx.log.append(summary)
         echo(summary)
+        if i == post and ctx.layouts and not stops:
+            _stock_say(ctx, "after_cover")
         if stops:
             why = (f"stopped at line {ln.n} ({ln.cmd}): {len(stops)} {stops[0].code} "
                    f"line(s), first: {stops[0]}")

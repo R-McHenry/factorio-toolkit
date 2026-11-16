@@ -74,7 +74,7 @@ HOST = {"chat", "say", "poll", "ack", "alerts", "stats", "chart", "stock", "capi
 AREA_FIRST = ("fresh", "measure", "decon", "robots")
 #: files only the host writes: pulled, never pushed
 HOST_MADE = ("out/.synced", "out/chat-cursor.json", "out/chat-ack.json", "out/alerts.json",
-             "out/inbox.txt", "out/capital", "out/stats")
+             "out/inbox.txt", "out/capital", "out/stats", "out/stock.json")
 #: the build steps that read or write the game
 LINK_STEPS = ("diff", "apply")
 
@@ -759,6 +759,17 @@ def main(argv):
         # 2.1: pure reads of out/stats, which the host keeps: here, after a pull
         pull(cfg, stats=True)
         code = local(cfg, ["stats", "."] + rest)
+        footer(cfg)
+        return code
+    if cmd == "material":
+        # 4.0.16: a layout, a bill or the last stock read in materials, here; --live and --made
+        # read the game, on the host
+        if "--live" in rest or "--made" in rest:
+            push(cfg)
+            code = remote(cfg, ["material", "."] + rest)
+            pull(cfg)
+            return code
+        code = local(cfg, ["material", "."] + rest)
         footer(cfg)
         return code
     if cmd in AREA_FIRST:
