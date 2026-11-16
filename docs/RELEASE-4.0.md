@@ -1,3 +1,23 @@
+# 4.0.18: a sim paste line can go over another placement: `paste FILE @X,Y [as NAME] over` (2026-11-16)
+
+In the v13 play (C:\fk-exp\v13) the second iron row stands where the opening's burner site stood.
+The row's paste at 0:40 held 27 rows (11 drills among them) because the old site's drills and
+furnaces, pasted under other placement names and already ordered out, still stood on their tiles;
+nothing lays a held row when the ground clears, so the row waited for the next paste of the
+design, up to nine minutes. Rory (11-16): "One possible option is force pasting which is meant to
+replace what is there already by default".
+
+- The game's paste was superforced already (`link.lua_paste`); the hold is the paste engine's
+  `refuse` verdict for a thing another placement or the kit has on a row's tiles.
+- **`paste FILE @X,Y [as NAME] over`** in a playback line and in `fk sim game paste`: the engine's
+  `over_foreign` (what `fk build --over-foreign` and `fk paste --over-foreign` pass). Nothing is
+  held; each such row is laid as a ghost with the old thing ordered out, and the paste's line says
+  `N pasted over what stood there`. Without the word a paste holds as before, one MISMATCH line a
+  row.
+- `place ... over` takes the word too.
+
+Tests: `tests/test_sim.py` `PasteOverTest` (3).
+
 # 4.0.17: route --cost: the router's prices, and tunnels over open ground (2026-11-16)
 
 The ledger of 11-16 found the middle of a run limited by robot placements, not material, and

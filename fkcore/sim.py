@@ -28,7 +28,9 @@ the machine allows, not in real time.
                         one-line play (sim\\run.sim, its lines in sim\\run.log)
     place FILE @X,Y     a blueprint (.txt, .json {"bp": ...}) or a laid-out design (.fkp) built at
                         once and free: no robots, no items; the modules it asks for put in
-    paste FILE @X,Y     the same as ghosts, for the game's robots to build
+    paste FILE @X,Y     the same as ghosts, for the game's robots to build; [as NAME] names the
+                        placement, and a last word ``over`` pastes over what another placement
+                        has on its tiles (the old thing ordered out) where a row is held without
     remove X0,Y0,X1,Y1  everything there gone at once (not characters, not resources)
     decon X0,Y0,X1,Y1   everything there ordered out (the robots take it up)
     play SCRIPT [--fresh]
@@ -561,7 +563,7 @@ class Sim:
         rows, _wires = codec.read_blueprint(text)
         return rows
 
-    def _built(self, path, at, cat, free, name=None):
+    def _built(self, path, at, cat, free, name=None, over=False):
         """3.7.1: a sim paste runs on the toolkit's paste engine (``apply.paste_at``, as ``fk
         paste`` does): what stands is diffed, identical rows are kept, other tiers upgraded,
         settings written in place, turned things re-laid, and the rows an earlier paste of the
@@ -569,8 +571,11 @@ class Sim:
         ``name`` (``as NAME`` in a playback line), else by the file's stem, so pasting the next
         stage of one design under one name moves what stands to it. A row with something else on
         its tiles (the kit, another placement) is held, as in the game, and never silently: each
-        one is a MISMATCH line under the paste's line (3.9.3). The sim reports what the paste did
-        in the game, not checks of the build."""
+        one is a MISMATCH line under the paste's line (3.9.3). With ``over`` (``paste FILE @X,Y
+        [as NAME] over``, 4.0.18) nothing is held: the paste goes over what another placement or
+        the kit has on its tiles, as the player's force paste does (a ghost, the old thing ordered
+        out), and the line says how many it took. The sim reports what the paste did in the game,
+        not checks of the build."""
         from . import apply as applymod, own as ownmod, placements as placemod
         rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1])
                 for r in self._rows(path, cat)]
@@ -596,11 +601,11 @@ class Sim:
         # live server's
         out_dir, link.OUT_DIR = link.OUT_DIR, os.path.join(self.write, "script-output")
         try:
-            return self._engine(path, at, cat, free, rows, area, stem, pid, recs, others)
+            return self._engine(path, at, cat, free, rows, area, stem, pid, recs, others, over)
         finally:
             link.OUT_DIR = out_dir
 
-    def _engine(self, path, at, cat, free, rows, area, stem, pid, recs, others):
+    def _engine(self, path, at, cat, free, rows, area, stem, pid, recs, others, over=False):
         from . import apply as applymod, own as ownmod, placements as placemod
         with self.rcon() as r:
             r.lua(link.lua_generate_area(SURFACE, FORCE, area))
@@ -608,7 +613,7 @@ class Sim:
                   f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}) rcon.print('ok')")
             own = ownmod.load(self.root, SURFACE) or {}
             rep, own = applymod.paste_at(r, SURFACE, pid, rows, cat, area, free=free, force=FORCE,
-                                         own=own, placements=others,
+                                         own=own, placements=others, over_foreign=over,
                                          label=f"fk sim {'place' if free else 'paste'} {pid}",
                                          tag="sim-paste")
             ghosts = None
@@ -638,6 +643,8 @@ class Sim:
             bits.append(f"{rep.decon} ordered out")
         if rep.refused:
             bits.append(f"{len(rep.refused)} held by what stands there")
+        if getattr(rep, "taken", None):
+            bits.append(f"{len(rep.taken)} pasted over what stood there")
         if free and ghosts not in (None, "", "0"):
             bits.append(f"{ghosts} ghosts left")
         line = (f"sim: {'place' if free else 'paste'} {pid}: {n} rows, " + ", ".join(bits)
@@ -651,12 +658,12 @@ class Sim:
             held.append(f"  ... and {len(rep.refused) - 12} more MISMATCH rows")
         return "\n".join([line] + held)
 
-    def place(self, path, at, cat, name=None):
+    def place(self, path, at, cat, name=None, over=False):
         self._fair("place")
-        return self._built(path, at, cat, True, name)
+        return self._built(path, at, cat, True, name, over)
 
-    def paste(self, path, at, cat, name=None):
-        got = self._built(path, at, cat, False, name)
+    def paste(self, path, at, cat, name=None, over=False):
+        got = self._built(path, at, cat, False, name, over)
         arch = self.archive()
         if arch.on and arch.episode is not None:
             arch.record(self.tick(), "paste", [arch.keep_file(os.path.abspath(path)), at[0], at[1]])
@@ -905,6 +912,20 @@ def _mod_version(f):
         return ()
 
 
+def _paste_words(words):
+    """The words after ``FILE @X,Y`` of a place or paste line: ``[as NAME] [over]`` ->
+    (NAME or None, over), or None when they are something else."""
+    words = list(words)
+    over = bool(words) and words[-1] == "over"
+    if over:
+        words = words[:-1]
+    if not words:
+        return (None, over) if over else None
+    if len(words) == 2 and words[0] in ("as", "--as"):
+        return (words[1], over)
+    return None
+
+
 def _lua_clear_marked(area):
     """Remove at once what a paste ordered out of its way (a free build has no robots)."""
     x0, y0, x1, y1 = area
@@ -1006,12 +1027,13 @@ def play_lines(text):
         if verbs[verb] is None:
             if not args:
                 raise SimError(f"line {i}: game COMMAND ARGS ... (research NAME, lua --file F)")
-        elif verb in ("place", "paste") and len(args) == 4 and args[2] == "as":
-            args = args[:2] + [args[3]]
+        elif verb in ("place", "paste") and len(args) >= 2 and _paste_words(args[2:]):
+            name, over = _paste_words(args[2:])
+            args = args[:2] + ([name, True] if over else [name])
         elif len(args) != verbs[verb]:
             raise SimError(f"line {i}: {verb} takes {verbs[verb]} argument"
                            f"{'s' if verbs[verb] > 1 else ''}"
-                           + (" (FILE @X,Y [as NAME])" if verb in ("place", "paste") else "")
+                           + (" (FILE @X,Y [as NAME] [over])" if verb in ("place", "paste") else "")
                            + f", got {len(args)}")
         if verb == "from" and out:
             raise SimError(f"line {i}: from goes first")
@@ -1575,7 +1597,8 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
         elif verb in ("place", "paste"):
             path = args[0] if os.path.isabs(args[0]) else os.path.join(base_dir, args[0])
             got = (sim.place if verb == "place" else sim.paste)(
-                path, args[1], cat, args[2] if len(args) > 2 else None)
+                path, args[1], cat, args[2] if len(args) > 2 else None,
+                **({"over": True} if len(args) > 3 and args[3] else {}))
             got += _hands_to(sim, path, tick)
         elif verb == "remove":
             got = sim.remove(args[0])

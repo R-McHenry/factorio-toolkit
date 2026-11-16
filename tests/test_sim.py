@@ -64,6 +64,29 @@ save after-smelt   # a comment
             self.assertIn(why, str(cm.exception))
 
 
+class PasteOverTest(unittest.TestCase):
+    """4.0.18: ``paste FILE @X,Y [as NAME] over`` pastes over what another placement has there."""
+
+    def test_over_is_a_last_word(self):
+        steps = sim.play_lines("paste a.fkp @1,2 as core over\npaste a.fkp @1,2 over\n"
+                               "paste a.fkp @1,2 as core\npaste a.fkp @1,2")
+        self.assertEqual([a[2:] for _i, _v, a in steps],
+                         [["core", True], [None, True], ["core"], []])
+
+    def test_another_word_is_refused(self):
+        for line in ("paste a.fkp @1,2 as core under", "paste a.fkp @1,2 over as core"):
+            with self.assertRaises(sim.SimError):
+                sim.play_lines(line)
+
+    def test_the_line_says_what_it_went_over(self):
+        class Rep:
+            pasted, upgraded, written, rotated, fresh, replaced = 5, [], [], [], [], []
+            decon, refused, taken, tick, stock_lines = 3, [], [(1, 2), (3, 4)], 60, []
+        line = sim.Sim._said("core", 9, Rep(), False, None)
+        self.assertIn("2 pasted over what stood there", line)
+        self.assertNotIn("held", line)
+
+
 class TimeFormsTest(unittest.TestCase):
     def test_at_takes_ticks_and_times_with_units(self):
         # 4.0.13: ticks, or a time that carries its units

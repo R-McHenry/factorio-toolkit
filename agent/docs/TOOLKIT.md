@@ -554,7 +554,7 @@ A second game of your own map on this machine: same seed, same first tick, yours
 about 20 times real time, never the live game. `fk sim fetch [--live now]` (your map as it stood
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
-blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME]` (ghosts for the robots), `remove
+blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [over]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it), `remove
 AREA | decon AREA`, `play plan.sim` (a file of actions), `game stats | look | lua | research ...` (any game
 command on the planner). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
 plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk paste` does: what

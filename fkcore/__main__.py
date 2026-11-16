@@ -1850,12 +1850,13 @@ def _sim(a, cat):
             word = pb.follow(say, wait=wait, to_end=to_end, proc=proc)
             return 2 if word in ("failed", "dead") else 0
         elif v in ("place", "paste"):
-            if len(rest) == 4 and rest[2] in ("as", "--as"):
-                rest = rest[:2] + [rest[3]]
-            if len(rest) not in (2, 3):
-                raise simmod.SimError(f"fk sim {v} FILE @X,Y [as NAME]")
+            if len(rest) == 3 and rest[2] != "over":       # FILE @X,Y NAME, as before
+                rest = rest[:2] + ["as", rest[2]]
+            words = simmod._paste_words(rest[2:]) if len(rest) > 2 else (None, False)
+            if len(rest) < 2 or words is None:
+                raise simmod.SimError(f"fk sim {v} FILE @X,Y [as NAME] [over]")
             print((s.place if v == "place" else s.paste)(
-                rest[0], simmod._xy(rest[1]), cat, rest[2] if len(rest) == 3 else None))
+                rest[0], simmod._xy(rest[1]), cat, words[0], over=words[1]))
         elif v in ("remove", "decon"):
             area = simmod._area(one("X0,Y0,X1,Y1"))
             print(s.remove(area) if v == "remove" else s.decon(area))
