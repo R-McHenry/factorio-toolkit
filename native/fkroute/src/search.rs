@@ -579,7 +579,7 @@ where
                 if crosses {
                     break;
                 }
-                if seen_block && !g_.blocked((tx, ty)) {
+                if (seen_block || grid.ug_open) && !g_.blocked((tx, ty)) {
                     let ns = key(s, &multi, &parent, Some(st), (tx, ty, d, 1));
                     let mut cost = gs + s.ug;
                     if !grid.soft.is_empty() {

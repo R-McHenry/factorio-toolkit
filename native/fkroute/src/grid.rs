@@ -17,20 +17,24 @@ pub struct NativeGrid {
     pub(crate) bbox: Option<(i64, i64, i64, i64)>,
     dense: OnceLock<Vec<bool>>, // a bounded grid's blocked tiles as a bitmap over its box
     pub(crate) soft: FxHashMap<T, f64>,    // negotiated: the extra cost of a step onto a tile another net holds
+    // 4.0.17 route --cost: an underground may jump over open ground too, not only over a blocked
+    // tile (steiner.COSTS["ug_open"], on when the prices make a pair cheaper than its belts)
+    pub(crate) ug_open: bool,
 }
 
 #[pymethods]
 impl NativeGrid {
     #[new]
-    #[pyo3(signature = (blocked, span0, span1, bbox=None, soft=None))]
+    #[pyo3(signature = (blocked, span0, span1, bbox=None, soft=None, ug_open=false))]
     fn new(blocked: Vec<T>, span0: Vec<T>, span1: Vec<T>, bbox: Option<(i64, i64, i64, i64)>,
-           soft: Option<Vec<(T, f64)>>) -> Self {
+           soft: Option<Vec<(T, f64)>>, ug_open: bool) -> Self {
         NativeGrid {
             occ: blocked.into_iter().collect(),
             spans: [span0.into_iter().collect(), span1.into_iter().collect()],
             bbox,
             dense: OnceLock::new(),
             soft: soft.unwrap_or_default().into_iter().collect(),
+            ug_open,
         }
     }
 }
@@ -39,7 +43,8 @@ impl NativeGrid {
     /// The same box and soft tiles over other blocked tiles and spans (the hub's per-candidate
     /// grounds).
     pub(crate) fn derived(&self, occ: FxHashSet<T>, spans: [FxHashSet<T>; 2]) -> NativeGrid {
-        NativeGrid { occ, spans, bbox: self.bbox, dense: OnceLock::new(), soft: self.soft.clone() }
+        NativeGrid { occ, spans, bbox: self.bbox, dense: OnceLock::new(), soft: self.soft.clone(),
+                     ug_open: self.ug_open }
     }
 
     #[inline]

@@ -657,6 +657,18 @@ except ImportError:          # stdlib only: the native kernel is a speed-up, nev
 _NATIVE_NEEDS = (0, 4)
 
 
+#: 4.0.17: the kernel whose NativeGrid takes ``ug_open`` (route --cost's open-ground tunnels)
+_UG_OPEN_NEEDS = (0, 5, 2)
+
+
+def _kernel_version(mod=None):
+    """The kernel's version as a tuple of ints, (0,) when unreadable."""
+    try:
+        return tuple(int(x) for x in str(getattr(mod or _native, "__version__", "0")).split("."))
+    except ValueError:
+        return (0,)
+
+
 def _kernel_fits(mod):
     try:
         v = tuple(int(x) for x in str(getattr(mod, "__version__", "0")).split(".")[:2])
@@ -693,14 +705,18 @@ def _native_grid(grid):
         return None
     sp = grid.spans
     soft = getattr(grid, "soft", None) or {}
+    ug_open = bool(COSTS.get("ug_open"))     # 4.0.17: route --cost's open-ground tunnels
+    if ug_open and _kernel_version() < _UG_OPEN_NEEDS:
+        return None                          # an older kernel: the Python search runs
     key = (box, id(grid.occ), len(grid.occ), id(grid.fronts), len(grid.fronts), len(sp[0]), len(sp[1]),
-           id(soft), len(soft))
+           id(soft), len(soft), ug_open)
     got = grid.__dict__.get("_native")
     if got is not None and got[0] == key:
         return got[1]
     tiles = grid.occ if box is not None else grid.occ | grid.fronts
     ng = _native.NativeGrid(list(tiles), list(sp[0]), list(sp[1]), box,
-                            [(t, float(c)) for t, c in soft.items()])
+                            [(t, float(c)) for t, c in soft.items()],
+                            **({"ug_open": True} if ug_open else {}))    # 0.5.1 takes no ug_open
     grid.__dict__["_native"] = (key, ng)
     return ng
 
@@ -894,6 +910,7 @@ def _astar_py(tree, starts, sinks, targets, limit=60000):
             heapq.heappush(heap, (g0 + hh(st[0], st[1]), -g0, st))
     done = set()
     jumps = range(2, int(k["max_ug"]) + 1)
+    ug_open = bool(k.get("ug_open"))         # 4.0.17 route --cost: tunnels over open ground too
     while heap:
         _f, ng, st = heapq.heappop(heap)
         gs = -ng
@@ -952,7 +969,7 @@ def _astar_py(tree, starts, sinks, targets, limit=60000):
                 span = {(x + DX[d] * q, y + DY[d] * q) for q in range(j + 1)}
                 if span & grid.spans[_axis(d)] or span & spans[_axis(d)]:
                     break
-                if seen_block and not blocked((tx, ty)):
+                if (seen_block or ug_open) and not blocked((tx, ty)):
                     cost = gs + k["ug"]
                     if soft:
                         cost += soft.get((tx, ty), 0.0)
@@ -1260,7 +1277,8 @@ def dw(grid, root, sinks, costs=None, margin=6, iters=12, history_inc=3.0):
             seen_block = False
             for j in range(1, int(k["max_ug"]) + 1):
                 mx, my = x - DX[d] * j, y - DY[d] * j
-                if j >= 2 and seen_block and ok(mx, my) and (mx, my) not in sink_tile:
+                if j >= 2 and (seen_block or k.get("ug_open")) and ok(mx, my) \
+                        and (mx, my) not in sink_tile:
                     span = {(x - DX[d] * q, y - DY[d] * q) for q in range(j + 1)}
                     if not span & grid.spans[_axis(d)]:
                         preds[s].append((sid(mx, my, d, 0), k["ug"]))

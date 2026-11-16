@@ -1416,11 +1416,18 @@ def s_route(ctx, args):
               m2m=False, group_budget=route.GROUP_BUDGET, group_max=route.GROUP_MAX, first="",
               skip="", retry_failed="changed", failed="keep", area="", compiled="yes",
               reuse_lab=False, compile="", pipe="", store="", keep="", avoid="", within="",
-              **{"try": "", "for": ""})
+              cost="", **{"try": "", "for": ""})
+    # 4.0.17: --cost belt=2,ug=8,split=5 (route.PRICE_KEYS): the prices the search weighs by
+    if o["cost"] is True:
+        raise FlowError("route --cost KEY=PRICE,... (belt, turn, ug, split)")
+    try:
+        costs = route.parse_costs(str(o["cost"] or ""))
+    except ValueError as e:
+        raise FlowError(str(e)) from None
     if o["try"]:
         return _route_try(ctx, str(o["try"]))
     if o["compile"]:
-        return _route_compile(ctx, str(o["compile"]), str(o["hand"]))
+        return _route_compile(ctx, str(o["compile"]), str(o["hand"]), costs)
     if o["retry_failed"] not in ("changed", "always", "never"):
         raise FlowError(f"route --retry-failed changed|always|never, got {o['retry_failed']!r}")
     if o["failed"] not in ("keep", "drop"):
@@ -1445,7 +1452,7 @@ def s_route(ctx, args):
     ctx.hand_requested = str(o["hand"])
     hand, _note = availmod.choose("hand", o["hand"], need=_need(ctx, "inserter"))
     limit, retries = (400000, None) if o["effort"] == "high" else (60000, None)
-    lines, checks = [], []
+    lines, checks = route.price_lines(costs), []
     ug, ug_note = _ribbon_ug(str(o["ug"]))
     pipe = _pipe(ctx, o["pipe"], lines)
     fps = _route_footprints(ctx, o, lines)
@@ -1592,7 +1599,7 @@ def s_route(ctx, args):
                                    keep={n for n in pinned if not _inside(n, changed)}
                                    if keep else (),
                                    stale={n: w for n, w in stale_kept.items() if n in pinned},
-                                   regions=regions)
+                                   regions=regions, costs=costs)
         finally:
             route.PROGRESS = saved
             design.clear_now(ctx.out, factory)
@@ -1654,7 +1661,7 @@ def s_route(ctx, args):
     return lines, checks
 
 
-def _route_compile(ctx, module, hand_word):
+def _route_compile(ctx, module, hand_word, costs=None):
     """``route --compile MODULE`` (``fk compile MODULE``): every placed sealed instance of MODULE
     routed alone (its own nets and its children's, the router's compile units) and stored in
     the one compile store (fkcore.compiled); a twin routes once. Nothing else is laid, written
@@ -1662,7 +1669,7 @@ def _route_compile(ctx, module, hand_word):
     hand, _note = availmod.choose("hand", hand_word, need=_need(ctx, "inserter"))
     store = compiledmod.Store(ctx.compiled or os.path.join(ctx.out, "compiled"),
                               locked=availmod.locked)
-    lines = []
+    lines = route.price_lines(costs)
     for factory, lay in ctx.layouts.items():
         flat = ctx.flats[factory]
         mine = sorted(p for p in lay.insts if p in flat.sealed and p in flat.insts
@@ -1676,7 +1683,8 @@ def _route_compile(ctx, module, hand_word):
                                pinned_hand=not availmod.is_any(hand_word),
                                hand_size=_hands(ctx, {})[:2],
                                blocked=_frame_blocked(ctx, factory, lay.size),
-                               skip=[n for n in flat.nets if n not in inside], store=store)
+                               skip=[n for n in flat.nets if n not in inside], store=store,
+                               costs=costs)
         took = time.time() - began
         for path in mine:
             c = r.compiled.get(path)

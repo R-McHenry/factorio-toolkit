@@ -1,3 +1,54 @@
+# 4.0.17: route --cost: the router's prices, and tunnels over open ground (2026-11-16)
+
+The ledger of 11-16 found the middle of a run limited by robot placements, not material, and
+Rory named undergrounds as a lever: they spend iron to cut placements (a pair stands in for up
+to six belt tiles). Rory asked for a per-tile cost the router takes, and a way to price
+undergrounds and splitters up.
+
+- **`route --cost belt=B,turn=T,ug=U,split=S`** (any subset; `fk build --with 'route --cost
+  belt=2'`, `fk step`, `route --compile` too). The prices go over `steiner.COSTS` and the lane
+  search's copy for one `route_layout(costs=)`, and are put back after. Defaults: belt 1 a tile,
+  turn 0.6, underground pair 6, splitter 3. The route step's first line says the prices. A
+  `COST_BELOW_GUESS` line warns when a belt is below 1 a tile or a pair below 5, because the
+  search's distance guess (1 a tile) then runs above the price and a route may cost more than
+  the cheapest. Checks warn, nothing stops.
+- **Tunnels over open ground.** The search offered a jump only over a blocked tile, so a dear
+  belt alone never laid an underground on open ground. When a pair is cheaper than the belts of
+  its longest jump (`ug < 5 * belt`; at the defaults 6 against 5, never), `COSTS["ug_open"]` lets
+  every jump site take it. The Python searches (`steiner._astar`, `steiner.dw`, the lane leg) read
+  it from their costs. The kernel reads it from `NativeGrid(ug_open=)`, so no kernel signature
+  changed. At the default prices it is off, and every search runs as in 4.0.16.
+- **A trunk of tunnels has no belt to split from.** On redgreen at `belt=2`, iron (one start,
+  four ports in a row) went all underground to its nearest port, and the two ports further along
+  were `UNREACHED`. A net that fails with open-ground tunnels is now searched again at the same
+  prices with tunnels only under what stands (`route._prices`), and its line says so.
+- **Keys.** A net's failure memo key and a sealed unit's compile key hold the prices when they
+  differ from the defaults (`route.price_part`). A net or module searched at other prices is
+  searched again, and the keys at the defaults are as before.
+- **Kernel fkroute 0.5.2:** `NativeGrid(..., ug_open=False)`, read by the forward search's and
+  the lane search's jumps (`search.rs`, `lane.rs`), so the hub has it too. fkcore passes
+  `ug_open` only when on. With an older kernel an open-ground search runs in Python
+  (`steiner._UG_OPEN_NEEDS`).
+- **Measured on games\redgreen** (12 nets, the carriers the route lays):
+
+  | prices | belts | undergrounds | splitters | placements | nets connected | route |
+  |---|---|---|---|---|---|---|
+  | defaults | 410 | 28 | 7 | 445 | 12/12 | 1.2-1.8 s |
+  | belt=1.5 | 156 | 82 | 7 | 245 | 12/12 | 0.4 s |
+  | belt=2 | 240 | 58 | 7 | 305 | 12/12 | 0.6 s |
+  | belt=3 | 177 | 104 | 7 | 288 | 12/12 | 0.9 s |
+  | belt=2,ug=8 | 161 | 80 | 7 | 248 | 12/12 | 0.4 s |
+  | split=6 | 334 | 24 | 7 | 365 | 11/12 | 3.1 s |
+
+  belt=2 lays iron with tunnels under what stands only, so it has more belts than belt=1.5.
+  Prices change the order nets claim ground. `ins_` (one driver to six consumers) routes alone
+  at `split=6` but is walled off among the other 11 (also at `ug=7` and `belt=1.2`, both
+  without open-ground tunnels). Laying it again at the default prices did not help, so that
+  retry is not in.
+- **Tests:** `tests\test_route_cost.py` (15): parsing, the open-ground switch, native against
+  Python on test_native's random fields at belt=2, `FK_NATIVE=check` over a route, the keys,
+  redgreen at belt=2.
+
 # 4.0.16: builds and pastes say their stock and material cost (2026-11-16)
 
 On 11-15/16 the p1 play script turned out brittle on item counts: one stage pasted 618 belts

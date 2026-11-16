@@ -1103,6 +1103,7 @@ def _leg_py(sp, starts, targets, limit):
             heapq.heappush(heap, (g0 + hh(st[0], st[1]), -g0, st))
     done = set()
     jumps = range(2, int(k["max_ug"]) + 1)
+    ug_open = bool(k.get("ug_open"))         # 4.0.17 route --cost: tunnels over open ground too
     while heap:
         _f, ng, st = heapq.heappop(heap)
         gs = -ng
@@ -1217,7 +1218,7 @@ def _leg_py(sp, starts, targets, limit):
                 span = {(x + DX[d] * q, y + DY[d] * q) for q in range(j + 1)}
                 if span & grid.spans[d % 2] or span & tspans[d % 2]:
                     break
-                if seen_block and not blocked((tx, ty)):
+                if (seen_block or ug_open) and not blocked((tx, ty)):
                     cost = gs + k["ug"]
                     if soft:
                         cost += soft.get((tx, ty), 0.0)

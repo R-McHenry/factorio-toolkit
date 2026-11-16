@@ -156,6 +156,16 @@ MEMO_VERSION = 1
 #: 2.1 ``route --m2m``: many-to-many nets above one lane go to ``fkcore.m2m`` (``route_layout``);
 #: True on both lanes (2.1.21), "left" on the left lane only (version 1)
 _M2M = False
+#: 4.0.17 ``route --cost belt=2,ug=8,split=5``: the prices the search weighs a route by, laid over
+#: ``steiner.COSTS`` (and the lane search's copy) for one ``route_layout``. belt is a belt tile's
+#: price, turn a turn's on top, ug an underground pair's (whatever its span), split a splitter's.
+#: A jump of j tiles costs ug where belts cost j * belt, j at most max_ug (5, yellow). The search
+#: offers a jump only over a blocked tile, unless a pair can beat its belts (ug < max_ug * belt;
+#: at the defaults 6 against 5, never): then ``ug_open`` lets it tunnel over open ground too,
+#: a yellow pair two placements over up to six tiles (Rory 11-16: undergrounds cut the robots'
+#: work).
+PRICE_KEYS = ("belt", "turn", "ug", "split")
+_DEFAULT_COSTS = dict(COSTS)
 #: 2.1.19 (the live run, ~4525k: a real paste routed 15+ min with nothing said): a callable the
 #: route loop tells how far it is, at most every PROGRESS_EVERY seconds; None says nothing
 PROGRESS = None
@@ -2111,10 +2121,11 @@ def _ground_key(cat, job, ents, box, terrain, avoid, extra, whole=False):
         if x0 - 6 <= e.x < x1 + 6 and y0 - 6 <= e.y < y1 + 6 \
                 and any(inside(t) for t in fkpmod.tiles_of(cat, e)):
             items.append((e.name, e.x, e.y, e.dir, str(e.attrs.get("net", "")), e.owner))
+    prices = price_part()                # route --cost: () at the default prices
     text = repr((MEMO_VERSION, (x0, y0, x1, y1), job.signature(), sorted(job.ends()),
                  sorted(map(repr, job.taps)), sorted(map(repr, job.sources)), extra,
                  sorted(t for t in terrain if inside(t)), sorted(t for t in avoid if inside(t)),
-                 sorted(items)))
+                 sorted(items)) + ((prices,) if prices else ()))
     return hashlib.sha1(text.encode()).hexdigest()
 
 
@@ -2374,15 +2385,24 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
     if soft:
         soft = {t: c for t, c in soft.items() if t not in blocked}
     soft_blocked = blocked
-    if job.m2m is not None:
-        from . import m2m as m2mmod
-        plan, how = m2mmod.route(cat, job, blocked, spans, clear, box, limit, ents)
-    elif job.mode == "hub":
+
+    def search():
+        if job.m2m is not None:
+            from . import m2m as m2mmod
+            return m2mmod.route(cat, job, blocked, spans, clear, box, limit, ents)
         with steinermod.soft_ground(soft):
-            plan, how = _hub_job(cat, job, soft_blocked, spans, clear, box, limit)
-    else:
-        with steinermod.soft_ground(soft):
-            plan, how = _tree_job(cat, job, soft_blocked, spans, clear, box, limit)
+            if job.mode == "hub":
+                return _hub_job(cat, job, soft_blocked, spans, clear, box, limit)
+            return _tree_job(cat, job, soft_blocked, spans, clear, box, limit)
+    plan, how = search()
+    if plan is None and COSTS.get("ug_open"):
+        # route --cost: a trunk of tunnels over open ground has no belt tile to split from, so a
+        # consumer further along its line is not reached (redgreen's iron at belt=2); searched
+        # again at the same prices with tunnels only under what stands
+        with _prices(ug_open=False):
+            plan, how2 = search()
+        how = f"{how2}; tunnels under what stands only (with open-ground ones: {how})" \
+            if plan is not None else how
     if plan is None:
         # 2.0.48: a belt that runs straight through, every machine handing on or off it by one
         # inserter (a stack cell's through belt: no room for a tree's turns or hub)
@@ -4025,7 +4045,8 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  blocked=(), hand=None, patch=None, ug=None, m2m=False, group_budget=None,
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
-                 keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None) -> Routed:
+                 keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
+                 costs=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -4064,8 +4085,12 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     connect judge says of them. ``regions`` (PLAN-FOOTPRINT, ``route --avoid/--within``):
     [(mode "avoid" | "within", Frame in the factory frame, label, net patterns or ())]: the
     nets outside sealed modules a region names keep off its tiles (avoid) or stand only on
-    them (within; ``_region_ground``)."""
+    them (within; ``_region_ground``). ``costs`` (4.0.17, ``route --cost``): {belt, turn, ug,
+    split: price} the search weighs routes by for this call (``parse_costs``; ``PRICE_KEYS``),
+    over ``steiner.COSTS``; a net or module searched at other prices than its memo or store
+    entry is searched again (``price_part``)."""
     global _HANDS, _M2M, _PINNED, _HAND_SIZE
+    over = parse_costs(costs)
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
@@ -4082,6 +4107,12 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     if pinned_hand is None:
         pinned_hand = bool(hand) and hand != "fast-inserter"
     _PINNED = hand if pinned_hand and hand else None
+    from . import lanesearch as lsmod
+    saved_costs, saved_lane = dict(COSTS), dict(lsmod.COSTS)
+    if over:
+        over = dict(over, ug_open=ug_open(dict(COSTS, **over)))
+    COSTS.update(over)
+    lsmod.COSTS.update(over)
     try:
         if not hand or hand == "fast-inserter":
             return _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
@@ -4100,6 +4131,90 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
         _M2M = saved_m2m
         _PINNED, _HAND_SIZE = saved_pinned, saved_size
         fluidmod._LAY[:] = saved_pipe
+        COSTS.clear()
+        COSTS.update(saved_costs)
+        lsmod.COSTS.clear()
+        lsmod.COSTS.update(saved_lane)
+
+
+def parse_costs(spec):
+    """``route --cost`` (``belt=2,ug=8,split=5``) -> {key: price}; ValueError on a key not in
+    ``PRICE_KEYS`` or a price that is not a number above 0. A dict passes through checked."""
+    if not spec:
+        return {}
+    pairs = spec.items() if isinstance(spec, dict) else \
+        [p.split("=", 1) if "=" in p else (p, "") for p in str(spec).split(",") if p.strip()]
+    out = {}
+    for k, v in pairs:
+        k = str(k).strip()
+        if k not in PRICE_KEYS:
+            raise ValueError(f"route --cost KEY=PRICE,... with KEY one of {', '.join(PRICE_KEYS)}, "
+                             f"got {k!r}")
+        try:
+            price = float(v)
+        except (TypeError, ValueError):
+            raise ValueError(f"route --cost {k}=PRICE needs a number, got {v!r}") from None
+        if not (price > 0 and math.isfinite(price)):
+            raise ValueError(f"route --cost {k}={v}: a price above 0")
+        out[k] = price
+    return out
+
+
+def price_part():
+    """The search's prices that differ from the defaults, as ((key, price), ...): () at the
+    defaults, so the memo and compile keys of the builds before ``route --cost`` stand. A net or
+    a module searched at other prices is searched again."""
+    return tuple((k, float(COSTS[k])) for k in PRICE_KEYS if COSTS[k] != _DEFAULT_COSTS[k])
+
+
+def price_lines(over):
+    """The route step's lines for ``route --cost`` (``over``: parse_costs' dict): the prices it
+    searched at, and a warning when one runs below the search's distance guess (1 a tile)."""
+    if not over:
+        return []
+    k = dict(_DEFAULT_COSTS, **over)
+    reach = int(k["max_ug"])
+    out = ["route --cost: belt %g a tile, turn %g, underground pair %g, splitter %g (defaults %g, "
+           "%g, %g, %g); a pair costs %g belt tiles, %s"
+           % (k["belt"], k["turn"], k["ug"], k["split"], _DEFAULT_COSTS["belt"],
+              _DEFAULT_COSTS["turn"], _DEFAULT_COSTS["ug"], _DEFAULT_COSTS["split"],
+              k["ug"] / k["belt"],
+              f"so tunnels go over open ground too (a jump spans up to {reach})" if ug_open(k)
+              else f"so tunnels go only under what stands (over open ground a pair pays when it "
+                   f"costs under {reach} belt tiles)")]
+    if k["belt"] < 1 or k["ug"] < reach:
+        out.append("COST_BELOW_GUESS route --cost: a belt below 1 a tile, or an underground pair "
+                   f"below {reach} (1 a tile over its longest jump), is cheaper than the search's "
+                   "distance guess: a route it finds may cost more than the cheapest")
+    return out
+
+
+class _prices:
+    """``with _prices(ug_open=False, belt=1.0, ...):`` the search's prices (steiner.COSTS and the
+    lane search's copy) set for the block, then put back as they were."""
+
+    def __init__(self, **set_):
+        self.set = set_
+
+    def __enter__(self):
+        from . import lanesearch as lsmod
+        self.was = [(d, dict(d)) for d in (COSTS, lsmod.COSTS)]
+        for d, _v in self.was:
+            d.update(self.set)
+        return self
+
+    def __exit__(self, *exc):
+        for d, v in self.was:
+            d.clear()
+            d.update(v)
+        return False
+
+
+def ug_open(k):
+    """True when prices ``k`` make an underground pair over open ground cheaper than the belts of
+    its longest jump (ug < max_ug * belt): the search then offers it there too. Never at the
+    default prices, so a route without ``--cost`` searches as before."""
+    return float(k["ug"]) < int(k["max_ug"]) * float(k["belt"])
 
 
 def _named(net, patterns):
@@ -4910,7 +5025,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         store = compiledmod.Store(store)
     from . import fluid_route as fluidmod
     settings = (tuple(_HANDS), tuple(getattr(ribmod, "_UG", ()) or ()), tuple(fluidmod._LAY),
-                _M2M)
+                _M2M) + ((price_part(),) if price_part() else ())
     twins, compiled, reused, keys_of, cinfo = {}, {}, {}, {}, {}
     pressure = {}                # R2: unit -> the negotiation's history (negotiate_on only)
     fpass = None                 # 3.1.4: the fluid world, built at the first unit with pipes

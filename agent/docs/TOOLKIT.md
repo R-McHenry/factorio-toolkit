@@ -187,6 +187,17 @@ of the build script, or in `--with 'route ...'`:
   one net: a moved or new end is patched in, and when the patch can't, the route stands as it is
   and the net fails (`held (route --keep standing)` in route.txt). `--again NET` (`fk build
   --reroute NET`) lays that one anew; nets inside a module that changed are laid with it.
+- `--cost belt=2,ug=8,split=5` (keys `belt`, `turn`, `ug`, `split`): the prices the router weighs
+  a route by. The defaults are belt 1 a tile, turn 0.6, underground pair 6 and splitter 3. A
+  dearer belt makes tunnels pay. Once a pair costs less than five belt tiles (`belt` above
+  1.2 at `ug=6`), the router also tunnels over open ground: a yellow pair is two placements
+  over up to six tiles. A net that open-ground tunnels can't finish (a straight trunk of tunnels has no
+  belt to split from) is laid again with tunnels only under what stands, and its route.txt
+  line says so. On games\redgreen (12 nets): defaults 410 belts, 28 undergrounds, 7 splitters
+  (445 placements); `belt=1.5` 156/82/7 (245); `belt=2,ug=8` 161/80/7 (248), every net
+  connected. Other prices change the order nets claim ground: at `split=6` one of the 12
+  (`ins_`) is walled off. Only the nets a build lays anew get the prices; `fk build --reroute
+  all` lays them all.
 - `--ug red|blue|turbo` (default `any`, the fastest tier the network can build) for tunnels;
   `--pipe copper`; `--m2m` (a many-to-many net as runs above one lane); `--hand any` (the lowest
   hand the network can build; `hands minimize` raises only the connectors whose flow needs more).

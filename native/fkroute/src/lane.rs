@@ -549,7 +549,7 @@ pub fn lane_astar<'py>(
                 if crosses {
                     break;
                 }
-                if seen_block && !s.blocked(t) {
+                if (seen_block || s.grid.ug_open) && !s.blocked(t) {
                     let cost = gs + s.ug + soft_at(t);
                     let ns = (t.0, t.1, d, 1, l, r);
                     let h = hh(ns.0, ns.1);
