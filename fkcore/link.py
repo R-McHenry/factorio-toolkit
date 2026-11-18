@@ -787,6 +787,101 @@ rcon.print(n .. ' ' .. k .. ' ' .. missed)
 """
 
 
+def lua_when(surface, force, items=(), techs=(), made=(), total=(), bots=False, machines=(),
+             places=None):
+    """What a playback ``when`` line tests (4.0.19): the force's ghosts on the surface, the count
+    of each of ``items`` over its logistic networks there (false: no such item; a network can read a
+    negative count while more is promised than stored, which is given as 0), whether each of
+    ``techs`` is researched (left out of the reply: no such technology), and how many of each of
+    ``made`` the force made on the surface in the last game minute (its production statistics'
+    one-minute flow; false: no such item). Reads only. Replies JSON: {tick, ghosts, stock = {item:
+    n}, tech = {name: bool}, made = {item: n}}.
+
+    4.0.22 (a trigger's tests): ``total``, each item's count made on the surface in all (the
+    production statistics' input count); ``bots``, the force's construction and logistic robots
+    on the surface, all / idle (in roboports) / active (the rest); ``machines``, [(x, y)]: the
+    products_finished of the crafting machine standing at each (0: none stands there); ``places``,
+    {placement: [[name, x, y] ...]} (its rows in the paste record): how many stand built, and the
+    items its unbuilt rows need against the network's stock, item by item up to the need."""
+    return f"""
+local s, f = game.get_surface({_q(surface)}), game.forces[{_q(force)}]
+local out = {{tick = game.tick, ghosts = s.count_entities_filtered{{type = 'entity-ghost', force = f}},
+             stock = {{}}, tech = {{}}}}
+local nets = f.logistic_networks[s.name] or {{}}
+for _, it in pairs(helpers.json_to_table({_q(json.dumps(sorted(items)))})) do
+  local n = false
+  if prototypes.item[it] then
+    n = 0
+    for _, net in pairs(nets) do n = n + net.get_item_count(it) end
+    if n < 0 then n = 0 end
+  end
+  out.stock[it] = n
+end
+for _, t in pairs(helpers.json_to_table({_q(json.dumps(sorted(techs)))})) do
+  local tech = f.technologies[t]
+  if tech then out.tech[t] = tech.researched end
+end
+out.made = {{}}
+local stats = f.get_item_production_statistics(s)
+for _, it in pairs(helpers.json_to_table({_q(json.dumps(sorted(made)))})) do
+  out.made[it] = prototypes.item[it] and math.max(0, math.floor(stats.get_flow_count{{name = it, category = 'input',
+    precision_index = defines.flow_precision_index.one_minute, count = true}})) or false
+end
+out.total = {{}}
+for _, it in pairs(helpers.json_to_table({_q(json.dumps(sorted(total)))})) do
+  out.total[it] = prototypes.item[it] and math.max(0, math.floor(stats.get_input_count(it))) or false
+end
+out.bots = {{}}
+if {'true' if bots else 'false'} then
+  local cb, ci, lb, li = 0, 0, 0, 0
+  for _, net in pairs(nets) do
+    cb = cb + net.all_construction_robots ci = ci + net.available_construction_robots
+    lb = lb + net.all_logistic_robots li = li + net.available_logistic_robots
+  end
+  out.bots = {{cbots = cb, cbots_idle = ci, cbots_active = cb - ci,
+              lbots = lb, lbots_idle = li, lbots_active = lb - li}}
+end
+out.finished = {{}}
+for _, m in pairs(helpers.json_to_table({_q(json.dumps([[f"{x:g},{y:g}", x, y] for x, y in machines]))})) do
+  local n = 0
+  for _, e in pairs(s.find_entities_filtered{{position = {{m[2], m[3]}}, force = f,
+      type = {{'assembling-machine', 'furnace', 'rocket-silo'}}}}) do
+    n = n + (e.products_finished or 0)
+  end
+  out.finished[m[1]] = n
+end
+out.places = {{}}
+local function have(it)
+  local n = 0
+  for _, net in pairs(nets) do n = n + net.get_item_count(it) end
+  return math.max(0, n)
+end
+for pid, rows in pairs(helpers.json_to_table({_q(json.dumps(places or {}))})) do
+  local built, need = 0, {{}}
+  for _, r in pairs(rows) do
+    local e = s.find_entity(r[1], {{r[2], r[3]}})
+    if e and e.force == f and not e.to_be_deconstructed() then
+      built = built + 1
+    else
+      local p = prototypes.entity[r[1]]
+      local put = p and p.items_to_place_this and p.items_to_place_this[1]
+      if put then
+        local nm = put.name or put[1]
+        need[nm] = (need[nm] or 0) + (put.count or 1)
+      end
+    end
+  end
+  local needed, held = 0, 0
+  for it, n in pairs(need) do
+    needed = needed + n
+    held = held + math.min(n, have(it))
+  end
+  out.places[pid] = {{rows = #rows, built = built, need = needed, have = held}}
+end
+rcon.print(helpers.table_to_json(out))
+"""
+
+
 def lua_decon(surface, force, area):
     return f"""
 local s = game.get_surface({_q(surface)})

@@ -620,6 +620,81 @@ class SimFilesTest(unittest.TestCase):
             self.assertNotIn("script.on_", text)            # nothing registered, ever
 
 
+
+class SmoothTest(unittest.TestCase):
+    """4.0.20: a fresh play on a spectate server is for someone watching: time runs through the
+    minutes and a when line's looks, and no checkpoint is saved."""
+
+    BASE = 1879200
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-smooth-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+
+    def sim(self, spectate=True):
+        base = self.BASE
+
+        class Watched(FakeSim):
+            """A spectate server: 100 ghosts, one fewer every game second; the game moves 100
+            ticks between two looks of ``run_through``."""
+            def state(self):
+                return {"save": "x", "spectate": spectate} if self.up else None
+
+            def when_state(self, tests):
+                return {"ghosts": max(0, 100 - (self.t - base) // 60), "stock": {}, "tech": {},
+                        "made": {}}
+
+            def run_through(self, n, each=None, wait_s=None):
+                self.calls.append(("through", n))
+                end = self.t + n
+                while self.t < end:
+                    self.t = min(end, self.t + 100)
+                    if self.t < end and each and each(self.t):
+                        break
+                return self.t, f"sim: ran {n} ticks to tick {self.t} in 0.1 s"
+        s = Watched(self.run)
+        s.up = True
+        return s
+
+    def test_an_at_line_is_one_run_with_its_minute_lines(self):
+        s = self.sim()
+        got = sim.play(s, "from tl-x\nat +3m\n", None, self.run, fresh=True)
+        self.assertEqual([c for c in s.calls if c[0] in ("run", "through")], [("through", 10800)])
+        self.assertEqual(s.t, self.BASE + 10800)
+        text = "\n".join(got)
+        self.assertIn("someone is watching", text)
+        self.assertEqual(len([ln for ln in got if " made[" in ln]), 3)       # 8h43m, 8h44m, 8h45m
+        self.assertNotIn("checkpoint", got[-1])
+        self.assertEqual([c for c in s.calls if c[0] == "save"], [])
+
+    def test_a_when_line_stops_the_one_run_where_it_holds(self):
+        s = self.sim()
+        got = sim.play(s, "from tl-x\nwhen ghosts<=40 by +10m\n", None, self.run, fresh=True)
+        # ghosts are 40 at 3600 ticks in; looked at every 600 ticks while the run goes on
+        self.assertEqual([c for c in s.calls if c[0] in ("run", "through")], [("through", 36000)])
+        self.assertEqual(s.t, self.BASE + 3600)
+        self.assertIn("sim: when ghosts<=40: holds at tick 1882800 (8h43m), 0h01m on; ghosts 40",
+                      got[-1])
+
+    def test_by_ends_the_run(self):
+        s = self.sim()
+        got = sim.play(s, "from tl-x\nwhen ghosts<=0 by +45s\n", None, self.run, fresh=True)
+        self.assertEqual(s.t, self.BASE + 2700)
+        self.assertIn("not by 8h42m45s, going on at tick 1881900", got[-1])
+
+    def test_only_a_fresh_play_on_a_spectate_server(self):
+        for spectate, fresh in ((False, True), (True, False)):
+            import shutil
+            self.run = tempfile.mkdtemp(prefix="fksim-smooth-")
+            self.addCleanup(shutil.rmtree, self.run, True)
+            s = self.sim(spectate=spectate)
+            got = sim.play(s, "from tl-x\nat +2m\n", None, self.run, fresh=fresh)
+            self.assertEqual([c for c in s.calls if c[0] in ("run", "through")],
+                             [("run", 3600), ("run", 3600)])
+            self.assertIn("checkpoint play-", got[-1])
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -859,3 +934,270 @@ class PlaybackStateTest(unittest.TestCase):
         self.assertEqual(out[0], "0h02m tick 7200 made[]")           # the lines are kept
         self.assertTrue(out[-1].startswith("play: stopped p.sim at tick 7300"), out[-1])
         self.assertFalse(self.pb.stop(out.append))                    # nothing runs now
+
+
+class WhenTest(unittest.TestCase):
+    """4.0.19: ``when TEST ... [by TIME]`` moves the game on until it is in a state, not until a
+    time, and an ``at`` after it means "not before"."""
+
+    BASE = 1879200                                   # the fake save's tick, 8h42m
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-when-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+
+    def sim(self):
+        base = self.BASE
+
+        class Falling(FakeSim):
+            """100 ghosts, one fewer every game second; an inserter every ten; a technology
+            researched half a minute in."""
+            def when_state(self, tests):
+                dt = self.t - base
+                return {"ghosts": max(0, 100 - dt // 60), "stock": {"inserter": dt // 600},
+                        "tech": {"automation-2": dt >= 1800}, "made": {"iron-plate": dt // 6}}
+        return Falling(self.run)
+
+    def test_the_words(self):
+        steps = sim.play_lines("when ghosts<=30 by 46m\n"
+                               "when assembling-machine-2>=10 researched:automation-2\n"
+                               "when inserter<=5 ghosts>=1 by +3m")
+        self.assertEqual([a for _i, _v, a in steps],
+                         [[[("ghosts", "<=", 30)], ("=", 165600)],
+                          [[("stock", "assembling-machine-2", ">=", 10), ("tech", "automation-2")],
+                           ("+", 36000)],
+                          [[("stock", "inserter", "<=", 5), ("ghosts", ">=", 1)], ("+", 10800)]])
+        for line, why in (("when", "when takes a test"), ("when ghosts=3", "a test is"),
+                          ("when by 3m ghosts<=3", "go last"), ("when ghosts<=3 by", "go last"),
+                          ("when researched:", "a test is"), ("when ghosts<=3 by 3:20", "two readings")):
+            with self.assertRaises(sim.SimError) as cm:
+                sim.play_lines(line)
+            self.assertIn(why, str(cm.exception), line)
+
+    def test_it_runs_until_the_tests_hold(self):
+        s = self.sim()
+        got = sim.play(s, "from tl-x\nwhen ghosts<=40 inserter>=7 by +10m\n", None, self.run)
+        # ghosts are 40 a minute in; the seventh inserter comes at 70 s: looked at every 10 s
+        self.assertEqual(s.t, self.BASE + 4200)
+        self.assertEqual([c for c in s.calls if c[0] == "run"], [("run", 600)] * 7)
+        self.assertIn("sim: when ghosts<=40 inserter>=7: holds at tick 1883400 (8h43m10s), "
+                      "0h01m10s on; ghosts 30, inserter 7", got[-1])
+        self.assertIn("8h43m tick 1882800 made", "\n".join(got))            # the minute line still comes
+
+    def test_made_in_the_last_minute(self):
+        self.assertEqual(sim.play_lines("when made:iron-plate>=700 by +9m")[0][2][0],
+                         [("made", "iron-plate", ">=", 700)])
+        s = self.sim()
+        got = sim.play(s, "from tl-x\nwhen made:iron-plate>=700 by +9m\n", None, self.run)
+        self.assertEqual(s.t, self.BASE + 4200)
+        self.assertIn("when made:iron-plate>=700: holds at tick 1883400 (8h43m10s), 0h01m10s on; "
+                      "iron-plate 700 made a minute", got[-1])
+        self.assertIn("get_flow_count", link.lua_when("nauvis", "player", made=["iron-plate"]))
+
+    def test_by_ends_it(self):
+        s = self.sim()
+        got = sim.play(s, "from tl-x\nwhen ghosts<=0 by +45s\n", None, self.run)
+        self.assertEqual(s.t, self.BASE + 2700)
+        self.assertIn("when ghosts<=0: not by 8h42m45s, going on at tick 1881900 (8h42m45s), "
+                      "0h00m45s on; ghosts 55", got[-1])
+        # the script's end is planned at the `by` time
+        self.assertEqual(sim.plan_end(sim.play_lines("when ghosts<=0 by +45s\nat +1m"), 100),
+                         (100 + 2700 + 3600, [(2700, None), (3600, None)]))
+
+    def test_a_negative_stock_is_none_in_stock(self):
+        # 4.0.21: a network reads -1 while more is promised than stored; only false is "no such item"
+        self.assertEqual(sim._when_reads([("stock", "roboport", ">=", 2)], {"stock": {"roboport": -1}}),
+                         (False, "roboport 0"))
+        self.assertEqual(sim._when_reads([("stock", "roboport", "<=", 0)], {"stock": {"roboport": -1}})[0], True)
+        with self.assertRaises(sim.SimError) as cm:
+            sim._when_reads([("stock", "robotport", ">=", 2)], {"stock": {"robotport": False}})
+        self.assertIn("no item robotport", str(cm.exception))
+        self.assertIn("n = false", link.lua_when("nauvis", "player", items=["roboport"]))
+
+    def test_a_state_that_holds_runs_nothing(self):
+        s = self.sim()
+        got = sim.play(s, "from tl-x\nwhen ghosts<=100\n", None, self.run)
+        self.assertEqual([c for c in s.calls if c[0] == "run"], [])
+        self.assertIn("holds at tick 1879200 (8h42m), 0h00m on; ghosts 100", got[-1])
+
+    def test_an_at_after_it_means_not_before(self):
+        s = self.sim()
+        script = "from tl-x\nwhen researched:automation-2 by +5m\nat 8h42m10s\nat 8h44m\n"
+        got = sim.play(s, script, None, self.run)
+        acts = [ln for ln in got if ln.startswith("[")]
+        self.assertIn("automation-2 researched", acts[-3])
+        self.assertIn("sim: at tick 1881000: 8h42m10s is 0h00m20s past (a when line moved the "
+                      "game on), nothing run", acts[-2])
+        self.assertEqual(s.t, self.BASE + 7200)
+        # without a when line a past time is still a slip
+        with self.assertRaises(sim.SimError):
+            sim.play(self.sim(), "from tl-x\nat +2m\nat 8h43m\n", None, self.run, fresh=True)
+
+    def test_a_rerun_resumes_from_its_checkpoint(self):
+        script = "from tl-x\nwhen ghosts<=70 by +5m\npaste s1.bp @0,0 as base\n"
+        with open(os.path.join(self.run, "s1.bp"), "w") as fh:
+            fh.write("one")
+        s = self.sim()
+        first = sim.play(s, script, None, self.run)
+        keys = sim.play_keys(script, self.run)
+        self.assertEqual(sorted(keys), [2])
+        self.assertIn(f"checkpoint {keys[2]}", "\n".join(first))
+        s2 = self.sim()
+        s2.up = True
+        again = sim.play(s2, script, None, self.run)
+        self.assertEqual(s2.calls, [("load", keys[2]), ("paste", "one")])
+        self.assertTrue(again[0].startswith(f"play: resumed from line 2's checkpoint {keys[2]} "
+                                            "(tick 1881000)"), again[0])
+
+    def test_a_name_the_game_does_not_have(self):
+        class Bare(FakeSim):
+            def when_state(self, tests):
+                return {"ghosts": 0, "stock": {"insreter": False}, "tech": {}}
+        with self.assertRaises(sim.SimError) as cm:
+            sim.play(Bare(self.run), "from tl-x\nwhen insreter>=3\n", None, self.run)
+        self.assertIn("the game has no item insreter", str(cm.exception))
+        with self.assertRaises(sim.SimError) as cm:
+            sim.play(Bare(self.run), "from tl-x\nwhen researched:robots\n", None, self.run, fresh=True)
+        self.assertIn("the game has no technology robots", str(cm.exception))
+
+    def test_the_lua_reads_only(self):
+        lua = link.lua_when("nauvis", "player", ["inserter"], ["automation-2"])
+        self.assertIn("count_entities_filtered{type = 'entity-ghost', force = f}", lua)
+        self.assertIn("net.get_item_count(it)", lua)
+        self.assertIn("tech.researched", lua)
+        for word in ("create_entity", "insert(", "destroy", "research_all", ".enabled =",
+                     "researched ="):
+            self.assertNotIn(word, lua)
+
+
+class TriggerTest(unittest.TestCase):
+    """4.0.22: ``on NAME [repeat TIME] when COND do ACTION [; ACTION]``: triggers that fire on
+    their own conditions while time runs, none waiting on another or on the script's lines."""
+
+    BASE = 1879200
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-on-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+        for n in ("a", "b", "c"):
+            with open(os.path.join(self.run, f"{n}.bp"), "w") as fh:
+                fh.write(n)
+
+    def sim(self):
+        base = self.BASE
+
+        class Game(FakeSim):
+            """Idle construction robots fall by one every game second from 50; iron made in all
+            grows 10 a second; the maker at 5.5,6.5 finishes its first item a minute in;
+            a placement gets 10 of its 100 rows built a minute after it is pasted."""
+            pasted = {}
+
+            def paste(self, path, at, cat, name=None):
+                self.pasted[name] = self.t
+                return super().paste(path, at, cat, name)
+
+            def when_state(self, tests):
+                dt = self.t - base
+                places = {}
+                for n, t0 in self.pasted.items():
+                    built = min(100, (self.t - t0) // 360)
+                    places[n] = {"rows": 100, "built": built, "need": 100 - built,
+                                 "have": (100 - built) // 2}
+                return {"tick": self.t, "ghosts": 0, "stock": {}, "tech": {}, "made": {},
+                        "total": {"iron-plate": dt // 6},
+                        "bots": {"cbots": 50, "cbots_idle": max(0, 50 - dt // 60),
+                                 "cbots_active": min(50, dt // 60)},
+                        "finished": {"5.5,6.5": dt // 3600}, "places": places}
+        return Game(self.run)
+
+    def test_the_words(self):
+        (i, v, a), = sim.play_lines(
+            "on t1 repeat 5m when cbots_idle>=40 and (total:iron-plate>=600 or not fired:t0) "
+            "do paste a.bp @0,0 as r1 ; game research automation")
+        self.assertEqual((v, a[0], a[1]), ("on", "t1", 18000))
+        self.assertEqual(a[2], ("and", [("leaf", ("bots", "cbots_idle", ">=", 40)),
+                                        ("or", [("leaf", ("total", "iron-plate", ">=", 600)),
+                                                ("not", ("leaf", ("fired", "t0")))])]))
+        self.assertEqual([x[0] for x in a[3]], ["paste", "game"])
+        self.assertEqual(sim._cond_text(a[2]),
+                         "cbots_idle>=40 and (total:iron-plate>=600 or not fired:t0)")
+        got = sim.play_lines("on u when finished@5.5,6.5>=1 time>2h built:r1>=90% "
+                             "stocked:r1<100% do decon 0,0,1,1")[0][2][2]
+        self.assertEqual(got, ("and", [("leaf", ("finished", (5.5, 6.5), ">=", 1)),
+                                       ("leaf", ("time", ">", 432000)),
+                                       ("leaf", ("built", "r1", ">=", 90)),
+                                       ("leaf", ("stocked", "r1", "<", 100))]))
+        for line, why in (("on t1 when ghosts<=3", "on NAME"),
+                          ("on t1 when ghosts<=3 do at 2h", "not at"),
+                          ("on t1 when ghosts<=3 do", "do takes an action"),
+                          ("on t1 when (ghosts<=3 do save x", "no `)`"),
+                          ("on t1 when ghosts<=3 or do save x", "ends too soon"),
+                          ("on t1 when built:r1>=x do save x", "a number"),
+                          ("on t1 when ghosts<=3 do save x\non t1 when ghosts<=3 do save y",
+                           "already")):
+            with self.assertRaises(sim.SimError) as cm:
+                sim.play_lines(line)
+            self.assertIn(why, str(cm.exception), line)
+
+    def test_triggers_fire_on_their_own(self):
+        s = self.sim()
+        script = ("from tl-x\n"
+                  "on late when time>=8h44m do paste c.bp @0,0 as late\n"
+                  "on low when cbots_idle<=45 and finished@5.5,6.5>=1 do paste a.bp @0,0 as r1\n"
+                  "on iron when total:iron-plate>=300 do paste b.bp @0,0 as r2\n"
+                  "on next when fired:low and built:r1>=50% do save mid\n"
+                  "at 8h52m\n")
+        got = sim.play(s, script, None, self.run)
+        fires = [ln for ln in got if " fires" in ln]
+        # iron at 30 s, the maker's first item at 60 s (robots already low), late at 2 min,
+        # r1 half built 5 min after its paste
+        self.assertEqual([ln.split("sim: on ")[1].split(" ")[0] for ln in fires],
+                         ["iron", "low", "late", "next"])
+        self.assertIn("8h42m30s", fires[0])
+        self.assertIn("8h43m", fires[1])
+        self.assertIn("8h44m", fires[2])
+        self.assertIn("8h48m", fires[3])
+        self.assertIn("r1 50% built (50 of 100)", fires[3])
+        self.assertEqual([c for c in s.calls if c[0] == "paste"],
+                         [("paste", "b"), ("paste", "a"), ("paste", "c")])
+        self.assertIn(("save", "mid"), s.calls)
+        self.assertEqual(s.t, self.BASE + 10 * 3600)
+        self.assertIn("play: triggers at the end: 4 of 4 fired", got[-1])
+
+    def test_repeat_and_never(self):
+        s = self.sim()
+        got = sim.play(s, "from tl-x\non r repeat 2m when cbots_active>=1 do save x\n"
+                          "on no when stocked:zz>=10% do save y\nrun 5m\n", None, self.run)
+        fires = [ln for ln in got if " fires" in ln]
+        self.assertEqual(len(fires), 3)                 # 1 min, 3 min, 5 min
+        self.assertIn("(time 3)", fires[-1])
+        self.assertIn("never fired: no", got[-1])
+
+    def test_a_when_line_waits_on_a_trigger(self):
+        s = self.sim()
+        got = sim.play(s, "from tl-x\non go when finished@5.5,6.5>=2 do save done\n"
+                          "when fired:go by 8h50m\n", None, self.run)
+        self.assertEqual(s.t, self.BASE + 7200)
+        self.assertIn("when fired:go: holds", [ln for ln in got if ln.startswith("[")][-1])
+
+    def test_a_rerun_keeps_what_fired(self):
+        script = "from tl-x\non once when cbots_active>=1 do paste a.bp @0,0 as r1\nrun 2m\nrun 2m\n"
+        s = self.sim()
+        sim.play(s, script, None, self.run)
+        self.assertEqual([c for c in s.calls if c[0] == "paste"], [("paste", "a")])
+        s2 = self.sim()
+        s2.up = True
+        sim.play(s2, script, None, self.run)
+        self.assertEqual([c for c in s2.calls if c[0] == "paste"], [])   # fired before the checkpoint
+
+    def test_the_lua_reads_only(self):
+        lua = link.lua_when("nauvis", "player", total=["iron-plate"], bots=True,
+                            machines=[(5.5, 6.5)], places={"r1": [["inserter", 1.5, 2.5]]})
+        for word in ("get_input_count", "available_construction_robots", "products_finished",
+                     "items_to_place_this", "find_entity("):
+            self.assertIn(word, lua)
+        for word in ("create_entity", "insert(", "destroy", ".enabled =", "researched =",
+                     "set_stack"):
+            self.assertNotIn(word, lua)

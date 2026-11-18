@@ -564,7 +564,31 @@ paste each stage of one design as `paste base-s4.fkp @0,0 as base`. The planner 
 file (poles, fixes) and checks nothing: what it reports is what the game did. **A plan is a play
 script** (`fk sim play plan.sim [--fresh]`): `from SAVE`, then `at 12000` (a tick), `at 3m20s`
 (game time with its units, the same tick), `at +3m` (3 game minutes on), `run 600` or `run 90s`,
-`paste`, `decon`, `game research ...`, `save NAME`. Game time is ticks (60 a second) or carries
+`paste`, `decon`, `game research ...`, `save NAME`. **A step can wait on the game instead of a
+minute:** `when ghosts<=30 by 46m` moves the game on until every test on the line holds or its `by`
+time comes (`+10m` on when none is given), looking every 10 game seconds. The tests are
+`ghosts<=N` (your ghosts on the surface), `ITEM>=N` or `ITEM<=N` (the item in the logistic
+networks' stock), `made:ITEM>=N` (made in the last game minute: `made:iron-plate>=750` is "the
+new iron row is on") and `researched:TECH`; its line says which way it ended and what the game read
+(`when ghosts<=30: holds at tick 158400 (0h44m), 0h03m on; ghosts 28`, or `not by 0h46m, going on`). On a server started `--spectate`, a `--fresh` play runs through for the person watching: the game is not stopped at the minutes or at a `when` line's looks, and no checkpoints are saved.
+After a `when` line an `at TIME` that the game is already past runs nothing: it means "not before".
+**Triggers (4.0.22):** `on NAME [repeat TIME] when COND do ACTION [; ACTION]` arms a trigger: from
+its line on, while time runs, its condition is read every 10 game seconds and the first time it
+holds its actions run (`place`, `paste`, `remove`, `decon`, `game`, `save`, `speed`); `repeat 5m`
+arms it again 5 game minutes after each firing. Triggers never wait on each other or on the
+script's lines; a script of triggers ends on a line that moves time, such as `when fired:launch
+by 6h`. Conditions (in `on` and `when` lines) join tests with `and`, `or`, `not` and parentheses.
+Besides the tests above: `total:ITEM>=N` (made in all), `cbots_active<=N` (and `cbots_idle`,
+`cbots`, `lbots_active`, `lbots_idle`, `lbots`: robots in the logistic networks, out or docked),
+`finished@X,Y>=N` (the crafting machine there: its products finished), `time>=2h`,
+`built:NAME>=90%` (the share of placement NAME's rows built), `stocked:NAME>=100%` (the share of
+what its unbuilt rows need that the network holds) and `fired:NAME`; each takes `<`, `>`, `<=` or
+`>=`. A trigger's line says what the game read: `sim: on b fires: cbots_idle>=1 and
+total:iron-plate>=1; cbots_idle 50, iron-plate 57947 made in all`, and the play ends with which
+triggers never fired.
+A step pasted on the unfinished step before it competes with it for the same robots and stock, and
+robots do not build the oldest ghosts first; a `when` on the ghost count pastes it when the last
+one is down, whatever minute that turns out to be. Game time is ticks (60 a second) or carries
 its units: `h`, `m`, `s`, as in `1h5m`, `3m20s`, `90s`, `1.5m`. A colon time such as `at 3:20`
 reads two ways (3 h 20 min, or 3 min 20 s), so the play refuses it before it runs anything and
 names both ticks. Before its first action a play says where the script ends: the last tick, that
@@ -584,8 +608,8 @@ whole play), `fk sim status` says whether a play runs, on which script and at wh
 `fk sim stop` stops the planner). A runner that is gone, or a game whose tick has not moved for
 a minute, is said on the next read or status. While a play runs, the commands that change or move
 the game (`play`, `run`, `paste`, `save`, `load`, ...) wait: they say so and do nothing. `run` and
-`until` are one-line plays too (`sim\run.log`), with the same 30 s bound. Every `at` and
-`run` line leaves a checkpoint (save state `play-` and 12 hex of the script up to that line and
+`until` are one-line plays too (`sim\run.log`), with the same 30 s bound. Every `at`, `run` and
+`when` line leaves a checkpoint (save state `play-` and 12 hex of the script up to that line and
 the files its pastes read), so a rerun loads the newest one that still matches, prints the lines
 it printed before, and plays only what changed: edit a stage file and it replays from that
 file's paste on. `--fresh` plays from the top. A save keeps the paste records beside it, so a paste

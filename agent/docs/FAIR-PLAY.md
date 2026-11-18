@@ -13,6 +13,8 @@ The game's rules for this world, all in one place. The other docs are advice (`S
   manage the base or keep everything stocked through one-off crafters.
 - **Pressing a button a player could press is fine**, such as launching a rocket from its silo
   with `fk lua`.
+- **Changing the research queue by script is fine:** adding, removing or reordering research is
+  the research screen's own buttons. Research that is not paid for with packs in labs is not.
 - **Rotating and configuring a standing entity remotely is fine**, and a paste may do it on its
   own: a recipe, a filter, a limit, a circuit condition, a direction. It changes the entity where
   it stands instead of ordering it out and building it again.

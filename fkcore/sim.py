@@ -352,6 +352,33 @@ class Sim:
         with self.rcon(timeout) as r:
             return r.lua(text)
 
+    def when_state(self, tests):
+        """What a playback ``when`` line's tests read in the game now (``link.lua_when``): ->
+        {ghosts, stock: {item: n}, tech: {name: bool}}."""
+        tests = [x for t in tests for x in (_cond_leaves(t[1]) if t[0] == "cond" else [t])]
+        items = sorted({t[1] for t in tests if t[0] == "stock"})
+        techs = sorted({t[1] for t in tests if t[0] == "tech"})
+        made = sorted({t[1] for t in tests if t[0] == "made"})
+        # 4.0.22: totals made, robots, a machine's finished count, a placement's progress
+        total = sorted({t[1] for t in tests if t[0] == "total"})
+        bots = any(t[0] == "bots" for t in tests)
+        machines = sorted({t[1] for t in tests if t[0] == "finished"})
+        names = sorted({t[1] for t in tests if t[0] in ("built", "stocked")})
+        places = {}
+        if names:
+            from . import own as ownmod
+            rec = ownmod.load(self.root, SURFACE) or {}
+            for n in names:
+                # a paste's rows are keyed `<surface>:paste/<placement>/<row>`
+                places[n] = [[r.name, r.x, r.y] for r in rec.values()
+                             if str(r.key).split(":", 1)[-1].startswith((f"paste/{n}/", f"{n}/"))]
+        got = json.loads(self.lua(link.lua_when(SURFACE, FORCE, items, techs, made, total, bots,
+                                                machines, places), timeout=60))
+        for k in ("stock", "tech", "made", "total", "bots", "finished", "places"):
+            if not isinstance(got.get(k), dict):
+                got[k] = {}
+        return got
+
     def env(self):
         """The link settings that point any fkcore game command at the planner."""
         st = self.state()
@@ -549,6 +576,34 @@ class Sim:
             # 4.0.13: a poll sized to the ticks left at this speed (it was 1 s for 600 or more,
             # so a game minute at speed 100, 0.6 s of game, took a whole second or more)
             time.sleep(min(1.0, max(0.1, left / (60.0 * max(speed, 0.01)) / 2)))
+        raise SimError(f"the game did not run {n} ticks within {budget:.0f} s")
+
+    def run_through(self, n, each=None, wait_s=None):
+        """Move the game on ``n`` ticks as ONE run (4.0.20, for a server someone is watching):
+        nothing stops it on the way. ``each(tick)`` is called several times a wall second with
+        the tick the game is at, while it runs; when it returns true the run is cut short there.
+        -> (the tick it stands at, a report line)."""
+        now, n = self.tick(), int(n)
+        if n <= 0:
+            return now, f"sim: at tick {now}"
+        speed = float(self.lua("rcon.print(game.speed)").strip() or 1)
+        budget = wait_s if wait_s is not None else max(30.0, n / 60.0 / max(speed, 0.01) * 3 + 30)
+        self.lua(f"game.tick_paused = true game.ticks_to_run = {n} rcon.print('ok')")
+        t0 = time.time()
+        while time.time() - t0 < budget:
+            got = self.lua("rcon.print(game.ticks_to_run .. ' ' .. game.tick)").split()
+            left, at = (int(got[0]), int(got[1])) if len(got) > 1 else (0, now)
+            if self.beat:
+                self.beat(at)
+            if left == 0:
+                return at, f"sim: ran {at - now} ticks to tick {at} in {time.time() - t0:.1f} s"
+            if self.halt and self.halt():
+                at = int(self.lua("game.ticks_to_run = 0 rcon.print(game.tick)").strip())
+                raise PlayStopped(at)
+            if each and each(at):
+                at = int(self.lua("game.ticks_to_run = 0 rcon.print(game.tick)").strip())
+                return at, f"sim: ran {at - now} ticks to tick {at} in {time.time() - t0:.1f} s"
+            time.sleep(min(0.25, max(0.05, left / (60.0 * max(speed, 0.01)) / 2)))
         raise SimError(f"the game did not run {n} ticks within {budget:.0f} s")
 
     # -- building -----------------------------------------------------------------------------------
@@ -1012,10 +1067,31 @@ def play_lines(text):
                             upgrades and rewrites in place, and orders out what it drops
         save after-mine     a save state, as the game stands
         game research automation    any fkcore game command, on the planner (2.0.64)
+        when ghosts<=30 by 46m      4.0.19: move on until the game is in a state, not until a
+                            time: every test on the line holds, or the ``by`` time comes (a time
+                            as ``at`` takes them; ``+10m`` when none is given). Tests:
+                            ``ghosts<=N`` (the force's ghosts on the surface), ``ITEM>=N`` or
+                            ``ITEM<=N`` (the item in the logistic networks' stock),
+                            ``made:ITEM>=N`` (made in the last game minute),
+                            ``researched:TECH``. Looked at every 10 game seconds. After a
+                            ``when`` line an ``at TIME`` the game is already past runs nothing
+                            (it means "not before"); without one it is refused as a slip.
+        on t1 when cbots_active<=10 and finished@1010.5,971.5>=1 do paste r1.fkp @0,0 as r1
+                            4.0.22: a trigger. From this line on, while time runs (on ``at``,
+                            ``run`` and ``when`` lines), its condition is read every 10 game
+                            seconds; the first time it holds its actions run (any of place, paste,
+                            remove, decon, game, save, speed; ``;`` between them) and it is done.
+                            ``repeat 5m`` arms it again 5 game minutes after each time it fires.
+                            Triggers never wait on each other or on the script's lines: each one
+                            fires on its own condition. The condition takes the ``when`` tests and
+                            more (``WHEN_FORMS``), joined by ``and``, ``or``, ``not`` and
+                            parentheses. A script of triggers ends on a line that moves time, such
+                            as ``when fired:launch by 8h``.
     """
     out = []
     verbs = {"from": 1, "speed": 1, "at": 1, "run": 1, "place": 2, "paste": 2, "remove": 1,
-             "decon": 1, "save": 1, "game": None}
+             "decon": 1, "save": 1, "game": None, "when": None, "on": None}
+    names = set()
     for i, raw in enumerate(text.splitlines(), 1):
         line = raw.split("#", 1)[0].strip()
         if not line:
@@ -1024,7 +1100,14 @@ def play_lines(text):
         verb, args = words[0], words[1:]
         if verb not in verbs:
             raise SimError(f"line {i}: {verb}: a playback line is one of {', '.join(verbs)}")
-        if verbs[verb] is None:
+        if verb == "when":
+            args = list(_when_words(args, i))
+        elif verb == "on":
+            args = _on_words(args, i)
+            if args[0] in names:
+                raise SimError(f"line {i}: a trigger named {args[0]} is already on an earlier line")
+            names.add(args[0])
+        elif verbs[verb] is None:
             if not args:
                 raise SimError(f"line {i}: game COMMAND ARGS ... (research NAME, lua --file F)")
         elif verb in ("place", "paste") and len(args) >= 2 and _paste_words(args[2:]):
@@ -1048,6 +1131,331 @@ def play_lines(text):
             args = [_ticks(args[0][1:] if args[0].startswith("+") else args[0], i)]
         out.append((i, verb, args))
     return out
+
+
+#: 4.0.19: how often a ``when`` line looks at the game (ticks), and how long it waits when the
+#: line gives no ``by`` time
+WHEN_STEP, WHEN_BY = 600, ("+", 36000)
+_WHEN_TEST = re.compile(r"([a-z0-9][a-z0-9-]*)(<=|>=)(\d+)")
+WHEN_FORMS = ("ghosts<=N, ITEM>=N, ITEM<=N, made:ITEM>=N, researched:TECH, total:ITEM>=N, "
+              "cbots_active<=N (cbots, cbots_idle, lbots, lbots_active, lbots_idle), "
+              "finished@X,Y>=N, time>=2h, built:NAME>=90%, stocked:NAME>=100% or fired:NAME "
+              "(<, > too), then an optional `by TIME`")
+#: 4.0.22: robot counts a test may read, over the force's logistic networks on the surface
+BOTS = ("cbots", "cbots_active", "cbots_idle", "lbots", "lbots_active", "lbots_idle")
+_ITEM = re.compile(r"[a-z0-9][a-z0-9-]*")
+_NAME = re.compile(r"[A-Za-z0-9_.-]+")
+
+
+def _num(word, where, pct=False):
+    w = word[:-1] if pct and word.endswith("%") else word
+    try:
+        v = float(w)
+    except ValueError:
+        raise SimError(f"{where}{word}: a number" + (" (a percent may end in %)" if pct else ""))
+    return int(v) if v == int(v) else v
+
+
+def _test_word(w, i=None):
+    """One test of a ``when`` or ``on`` line -> a tuple. 4.0.19's: ("ghosts", op, n), ("stock",
+    item, op, n), ("made", item, op, n), ("tech", name). 4.0.22: ("total", item, op, n), ("bots",
+    which, op, n), ("finished", (x, y), op, n), ("time", op, ticks), ("built", name, op, pct),
+    ("stocked", name, op, pct), ("fired", name)."""
+    where = f"line {i}: " if i is not None else ""
+    bad = SimError(f"{where}when {w}: a test is {WHEN_FORMS}")
+    if w.startswith("researched:"):
+        if len(w) == 11:
+            raise bad
+        return ("tech", w[11:])
+    if w.startswith("fired:"):
+        if not _NAME.fullmatch(w[6:]):
+            raise bad
+        return ("fired", w[6:])
+    k = min([p for p in (w.find("<"), w.find(">")) if p > 0] or [-1])
+    if k < 0:
+        raise bad
+    op = w[k:k + 2] if w[k + 1:k + 2] == "=" else w[k]
+    left, right = w[:k], w[k + len(op):]
+    if not right:
+        raise bad
+    if left == "ghosts":
+        return ("ghosts", op, _num(right, where))
+    if left == "time":
+        return ("time", op, _ticks(right, i))
+    if left in BOTS:
+        return ("bots", left, op, _num(right, where))
+    if left.startswith("finished@"):
+        try:
+            x, y = _xy(left[8:])
+        except (SimError, ValueError):
+            raise bad
+        return ("finished", (x, y), op, _num(right, where))
+    for kind in ("made", "total", "built", "stocked"):
+        if left.startswith(kind + ":"):
+            name = left[len(kind) + 1:]
+            if not (_ITEM if kind in ("made", "total") else _NAME).fullmatch(name or "-"):
+                raise bad
+            return (kind, name, op, _num(right, where, kind in ("built", "stocked")))
+    if _ITEM.fullmatch(left):
+        return ("stock", left, op, _num(right, where))
+    raise bad
+
+
+def _when_words(words, i=None):
+    """The words of a ``when`` line -> ([test ...], by): a test is ("ghosts", op, n),
+    ("stock", item, op, n), ("made", item, op, n) or ("tech", name); ``by`` is ("+" or "=",
+    ticks)."""
+    where = f"line {i}: " if i is not None else ""
+    by = WHEN_BY
+    if "by" in words:
+        k = words.index("by")
+        if k != len(words) - 2:
+            raise SimError(f"{where}when TEST ... by TIME: `by` and its time go last")
+        w = words[k + 1]
+        by = ("+", _ticks(w[1:], i, "+")) if w.startswith("+") else ("=", _ticks(w, i))
+        words = words[:k]
+    if any(w in ("and", "or", "not", "&", "|") or w[:1] in "(!" or w.endswith(")")
+           for w in words if w):
+        tests = [("cond", _cond(words, i))]          # 4.0.22: and, or, not, parentheses
+    else:
+        tests = [_test_word(w, i) for w in words]
+    if not tests:
+        raise SimError(f"{where}when takes a test: {WHEN_FORMS}")
+    return tests, by
+
+
+def _cmp(n, op, v):
+    return n <= v if op == "<=" else n >= v if op == ">=" else n < v if op == "<" else n > v
+
+
+def _dict(state, key):
+    got = state.get(key)
+    return got if isinstance(got, dict) else {}
+
+
+def _leaf(t, state, ctx=None):
+    """One test against what the game read (``Sim.when_state``) -> (holds, in words). ``ctx``:
+    {"tick": the game's tick, "fired": {trigger: times fired}}."""
+    ctx = ctx or {}
+    kind = t[0]
+    if kind == "cond":
+        ok, said = _cond_eval(t[1], state, ctx)
+        return ok, ", ".join(said)
+    if kind == "ghosts":
+        n = int(state.get("ghosts", 0))
+        return _cmp(n, t[1], t[2]), f"ghosts {n}"
+    if kind in ("stock", "made", "total"):
+        n = _dict(state, kind).get(t[1], False)
+        if n is False or n is None:                # 4.0.21: no such item (a count is never below 0)
+            raise SimError(f"when {'' if kind == 'stock' else kind + ':'}{t[1]}{t[2]}{t[3]}: the "
+                           f"game has no item {t[1]}")
+        n = max(0, int(n))
+        return _cmp(n, t[2], t[3]), f"{t[1]} {n}" + (" made a minute" if kind == "made" else
+                                                      " made in all" if kind == "total" else "")
+    if kind == "tech":
+        got = _dict(state, "tech").get(t[1])
+        if got is None:
+            raise SimError(f"when researched:{t[1]}: the game has no technology {t[1]}")
+        return bool(got), f"{t[1]} {'researched' if got else 'not researched'}"
+    if kind == "bots":
+        n = int(_dict(state, "bots").get(t[1], 0))
+        return _cmp(n, t[2], t[3]), f"{t[1]} {n}"
+    if kind == "finished":
+        n = int(_dict(state, "finished").get(_xykey(t[1]), 0))
+        return _cmp(n, t[2], t[3]), f"{_xykey(t[1])} finished {n}"
+    if kind == "time":
+        n = int(ctx.get("tick") if ctx.get("tick") is not None else state.get("tick", 0))
+        return _cmp(n, t[1], t[2]), f"time {hm(n)}"
+    if kind in ("built", "stocked"):
+        p = _dict(state, "places").get(t[1])
+        if not p or not p.get("rows"):
+            return False, f"{t[1]} not pasted"
+        if kind == "built":
+            pct = 100.0 * p.get("built", 0) / p["rows"]
+            return _cmp(pct, t[2], t[3]), f"{t[1]} {pct:.0f}% built ({p.get('built', 0)} of {p['rows']})"
+        need = p.get("need", 0)
+        pct = 100.0 if not need else 100.0 * p.get("have", 0) / need
+        return _cmp(pct, t[2], t[3]), (f"{t[1]} {pct:.0f}% in stock ({p.get('have', 0)} of {need} "
+                                       "items its ghosts need)")
+    if kind == "fired":
+        n = int((ctx.get("fired") or {}).get(t[1], 0))
+        return n > 0, f"{t[1]} {'fired' if n else 'not fired'}"
+    raise SimError(f"a test {t!r}")
+
+
+def _when_reads(tests, state, ctx=None):
+    """-> (every test holds, what the game reads for each of them, in words)."""
+    ok, said = True, []
+    for t in tests:
+        got, words = _leaf(t, state, ctx)
+        ok = ok and got
+        said.append(words)
+    return ok, ", ".join(said)
+
+
+def _xykey(xy):
+    return f"{xy[0]:g},{xy[1]:g}"
+
+
+def _leaf_text(t):
+    kind = t[0]
+    if kind == "cond":
+        return _cond_text(t[1])
+    if kind == "ghosts":
+        return f"ghosts{t[1]}{t[2]}"
+    if kind == "stock":
+        return f"{t[1]}{t[2]}{t[3]}"
+    if kind in ("made", "total"):
+        return f"{kind}:{t[1]}{t[2]}{t[3]}"
+    if kind in ("built", "stocked"):
+        return f"{kind}:{t[1]}{t[2]}{t[3]}%"
+    if kind == "bots":
+        return f"{t[1]}{t[2]}{t[3]}"
+    if kind == "finished":
+        return f"finished@{_xykey(t[1])}{t[2]}{t[3]}"
+    if kind == "time":
+        return f"time{t[1]}{hm(t[2])}"
+    if kind == "fired":
+        return f"fired:{t[1]}"
+    return f"researched:{t[1]}"
+
+
+def _when_text(tests):
+    return " ".join(_leaf_text(t) for t in tests)
+
+
+# -- 4.0.22: `on NAME [repeat TIME] when COND do ACTION [; ACTION]`, a trigger -------------------------
+#: what a trigger may do: anything that acts on the game now, nothing that moves time
+ON_ACTS = ("place", "paste", "remove", "decon", "game", "save", "speed")
+
+
+def _cond(words, i=None):
+    """``a and (b or not c)`` (``&``, ``|``, ``!`` too) -> an expression: ("leaf", test),
+    ("not", e), ("and", [e ...]) or ("or", [e ...]); a line of tests with no word between them
+    reads as ``and``."""
+    where = f"line {i}: " if i is not None else ""
+    toks = []
+    for w in words:
+        while w.startswith("(") or w.startswith("!"):
+            toks.append("(" if w[0] == "(" else "not")
+            w = w[1:]
+        tail = []
+        while w.endswith(")"):
+            tail.append(")")
+            w = w[:-1]
+        if w:
+            toks.append({"&": "and", "|": "or", "!": "not"}.get(w, w))
+        toks += tail
+    pos = [0]
+
+    def peek():
+        return toks[pos[0]] if pos[0] < len(toks) else None
+
+    def take():
+        pos[0] += 1
+        return toks[pos[0] - 1]
+
+    def expr():
+        parts = [term()]
+        while peek() == "or":
+            take()
+            parts.append(term())
+        return parts[0] if len(parts) == 1 else ("or", parts)
+
+    def term():
+        parts = [factor()]
+        while peek() not in (None, "or", ")"):
+            if peek() == "and":
+                take()
+            parts.append(factor())
+        return parts[0] if len(parts) == 1 else ("and", parts)
+
+    def factor():
+        w = peek()
+        if w is None:
+            raise SimError(f"{where}a condition ends too soon: {' '.join(words)}")
+        take()
+        if w == "not":
+            return ("not", factor())
+        if w == "(":
+            e = expr()
+            if peek() != ")":
+                raise SimError(f"{where}a `(` with no `)`: {' '.join(words)}")
+            take()
+            return e
+        if w in ("and", "or", ")"):
+            raise SimError(f"{where}`{w}` where a test goes: {' '.join(words)}")
+        return ("leaf", _test_word(w, i))
+    e = expr()
+    if peek() is not None:
+        raise SimError(f"{where}`{peek()}` after the condition's end: {' '.join(words)}")
+    return e
+
+
+def _cond_leaves(e):
+    if e[0] == "leaf":
+        return [e[1]]
+    if e[0] == "not":
+        return _cond_leaves(e[1])
+    return [t for p in e[1] for t in _cond_leaves(p)]
+
+
+def _cond_eval(e, state, ctx=None):
+    """-> (holds, [each test's read in words]); every test is read, for the line."""
+    if e[0] == "leaf":
+        ok, said = _leaf(e[1], state, ctx)
+        return ok, [said]
+    if e[0] == "not":
+        ok, said = _cond_eval(e[1], state, ctx)
+        return not ok, said
+    got = [_cond_eval(p, state, ctx) for p in e[1]]
+    oks = [g[0] for g in got]
+    return (all(oks) if e[0] == "and" else any(oks)), [s for g in got for s in g[1]]
+
+
+def _cond_text(e, top=True):
+    if e[0] == "leaf":
+        return _leaf_text(e[1])
+    if e[0] == "not":
+        return "not " + _cond_text(e[1], False)
+    s = f" {e[0]} ".join(_cond_text(p, False) for p in e[1])
+    return s if top else f"({s})"
+
+
+def _on_words(words, i):
+    """The words of an ``on`` line -> [name, repeat ticks or None, condition, [(verb, args)]]."""
+    where = f"line {i}: "
+    form = "on NAME [repeat TIME] when CONDITION do ACTION [; ACTION]"
+    if len(words) < 4 or not _NAME.fullmatch(words[0]):
+        raise SimError(f"{where}{form}")
+    name, rest, rep = words[0], words[1:], None
+    if rest[0] == "repeat":
+        if len(rest) < 2:
+            raise SimError(f"{where}{form}")
+        rep = _ticks(rest[1][1:] if rest[1].startswith("+") else rest[1], i)
+        if rep <= 0:
+            raise SimError(f"{where}repeat takes a time above 0")
+        rest = rest[2:]
+    if not rest or rest[0] != "when" or "do" not in rest:
+        raise SimError(f"{where}{form}")
+    k = rest.index("do")
+    cond = _cond(rest[1:k], i)
+    acts = []
+    for part in " ".join(rest[k + 1:]).split(";"):
+        part = part.strip()
+        if not part:
+            continue
+        try:
+            (_n, verb, args), = play_lines(part)
+        except SimError as exc:
+            raise SimError(f"{where}on {name}: {str(exc).replace('line 1: ', '')}")
+        if verb not in ON_ACTS:
+            raise SimError(f"{where}on {name}: a trigger's action is one of {', '.join(ON_ACTS)}, "
+                           f"not {verb} (time moves on the script's at, run and when lines)")
+        acts.append((verb, args))
+    if not acts:
+        raise SimError(f"{where}on {name}: do takes an action")
+    return [name, rep, cond, acts]
 
 
 #: 4.0.13: a time with its units, ``1h5m``, ``3m20s``, ``90s``, ``1.5m`` (60 ticks a second)
@@ -1205,7 +1613,10 @@ def _norm(raw):
 
 
 def _reads(verb, args, base_dir, game_dir=None):
-    """The files a playback line reads: a paste's or place's file, a game command's --file."""
+    """The files a playback line reads: a paste's or place's file, a game command's --file, and a
+    trigger's actions' files (4.0.22)."""
+    if verb == "on":
+        return [p for v, a in args[3] for p in _reads(v, a, base_dir, game_dir)]
     if verb in ("place", "paste"):
         p = args[0]
         return [p if os.path.isabs(p) else os.path.join(base_dir, p)]
@@ -1238,7 +1649,7 @@ def play_keys(text, base_dir=".", game_dir=None):
         for p in _reads(verb, args, base_dir, game_dir):
             h.update(b"\0" + _file_sha(p).encode())
         h.update(b"\n")
-        if verb in ("at", "run"):
+        if verb in ("at", "run", "when"):
             keys[i] = CHECKPOINT + h.copy().hexdigest()[:12]
     return keys
 
@@ -1422,16 +1833,25 @@ def plan_end(steps, tick, speed=None):
     """Where the steps end when they start at ``tick`` with ``game.speed`` ``speed``: ->
     (the last tick, [(ticks, speed) a stretch of time runs at]). An ``at`` before the tick the
     lines before it reach is refused here, before anything runs."""
-    now, runs = tick, []
+    now, runs, loose = tick, [], False
     for i, verb, args in steps:
         if verb == "speed":
             speed = float(args[0])
+        elif verb == "when":
+            # 4.0.19: at the latest its `by` time; an `at` after it means "not before"
+            kind, t = args[1]
+            target = max(now, now + t if kind == "+" else t)
+            if target > now:
+                runs.append((target - now, speed))
+            now, loose = target, True
         elif verb in ("at", "run"):
             if verb == "at":
                 kind, t = args[0]
                 target = now + t if kind == "+" else t
             else:
                 target = now + args[0]
+            if target < now and loose:
+                target = now
             if target < now:
                 raise SimError(f"line {i}: tick {target} ({hm(target)}) is past: the lines before "
                                f"it reach tick {now} ({hm(now)})")
@@ -1471,14 +1891,46 @@ def _wall(secs):
         f"{secs // 3600} h {secs // 60 % 60:02d} min"
 
 
-def _time(sim, now, target, last, say, probes):
+def _time(sim, now, target, last, say, probes, through=None):
     """Run the game from ``now`` to ``target`` a game minute at a time, a minute line at each
-    minute's end. -> (the report, the tick it stands at, the last probe)."""
+    minute's end. -> (the report, the tick it stands at, the last probe).
+
+    4.0.20, ``through`` (a callable, for a server someone is watching): one run to ``target``
+    that nothing stops on the way. The minute lines are read while it runs (a line's tick is the
+    tick of its read, a few past the minute), and ``through(tick)`` is asked as it goes: true
+    ends the run there (a ``when`` line's tests)."""
     t0, extra, start = time.time(), [], now
     try:
         speed = sim.game_speed()
     except (OSError, ValueError, TypeError, link.LinkError, SimError):
         speed = None
+    if through is not None and now < target:
+        _halt(sim)
+        box = {"last": last, "next": now - now % 3600 + 3600}
+
+        def minute(at):
+            if at < box["next"]:
+                return
+            while at >= box["next"]:
+                box["next"] += 3600
+            try:
+                p = probe(sim)
+            except (OSError, ValueError, link.LinkError, SimError) as exc:
+                say(f"{hm(at)} tick {at} probe: {exc}")
+                return
+            say(minute_line(p, box["last"]))
+            if probes:
+                probes(p)
+            box["last"] = p
+
+        def each(at):
+            minute(at)
+            return bool(through(at))
+        now, _rep = sim.run_through(target - now, each)
+        minute(now)                                # a run that ends on the minute
+        record_rate(sim, speed, now - start, time.time() - t0)
+        return (f"sim: ran {now - start} ticks to tick {now} in {time.time() - t0:.1f} s"
+                if now != start else f"sim: at tick {now}"), now, box["last"]
     while now < target:
         _halt(sim)
         n = min(3600 - now % 3600, target - now)
@@ -1506,7 +1958,7 @@ def _time(sim, now, target, last, say, probes):
 
 
 def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_no_from=True,
-         planned=None):
+         planned=None, smooth=None):
     """Play a script on the planner (``play_lines``). -> the lines it printed: one per action,
     each with the game time (with its units) and the tick it acted on, and one per game minute
     while time runs (``minute_line``). ``say(line)`` gets each line as it comes, ``probes(dict)``
@@ -1518,9 +1970,21 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
     (``play_keys``: save state ``play-<12 hex>`` with the paste records beside it, and the lines so
     far), and a rerun loads the newest checkpoint whose key still matches, prints the lines that
     run printed up to it, and plays on from there. ``fresh``: from the top all the same. The play
-    adds nothing to a file and judges nothing: its lines are what the game did."""
+    adds nothing to a file and judges nothing: its lines are what the game did.
+
+    4.0.20, ``smooth`` (by default: a ``fresh`` play on a server started ``--spectate``): for a
+    person watching. The game is not stopped at the game minutes, nor every ten seconds while a
+    ``when`` line waits (its tests are read while time runs, and the game stands at the tick they
+    first read true, so a line may hold a few ticks later than on the planner), and no checkpoint
+    is saved (each save stalls the server). The same lines are printed."""
     steps = play_lines(text)
     lines, history = [], []
+    if smooth is None:
+        try:
+            st = sim.state()
+        except (OSError, ValueError):
+            st = None
+        smooth = bool(fresh and st and st.get("spectate"))
 
     def out(line, keep=True):
         lines.append(line)
@@ -1529,10 +1993,15 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
         if say:
             say(line)
     keys = play_keys(text, base_dir, _game_dir(sim)) if steps and steps[0][1] == "from" else {}
+    if smooth:
+        keys = {}
+        out("play: someone is watching (a spectate server, --fresh): time runs through the minutes "
+            "and the when lines' looks, and no checkpoints are saved", False)
     if not keys and any(v in ("at", "run") for _i, v, _a in steps) and \
             not (steps and steps[0][1] == "from") and note_no_from:
         out("play: no `from` line, so no checkpoints (it plays on the game as it stands)", False)
     first, last, speed = 0, None, None
+    armed = {}                                     # 4.0.22: trigger name -> its state
     got = resume_point(sim, steps, keys) if keys and not fresh else None
     if got:
         k, name, cp = got
@@ -1564,14 +2033,178 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
     out(end_line(sim, steps[first:], start_tick, speed), False)
     if planned:
         planned(start_tick, plan_end(steps[first:], start_tick, speed)[0])
+    whens = [i for i, v, _a in steps if v == "when"]
+
+    def keep(i, got):
+        if i in keys:
+            try:
+                sim.save(keys[i], records=True)
+                got += f"; checkpoint {keys[i]}"
+            except SimError as exc:
+                got += f"; no checkpoint ({exc})"
+                keys.pop(i)
+        return got
+
+    def act(verb, args, tick):
+        """A line that acts on the game now: -> what it did, in words."""
+        if verb == "speed":
+            return sim.speed(args[0])
+        if verb in ("place", "paste"):
+            path = args[0] if os.path.isabs(args[0]) else os.path.join(base_dir, args[0])
+            got = (sim.place if verb == "place" else sim.paste)(
+                path, args[1], cat, args[2] if len(args) > 2 else None,
+                **({"over": True} if len(args) > 3 and args[3] else {}))
+            return got + _hands_to(sim, path, tick)
+        if verb == "remove":
+            return sim.remove(args[0])
+        if verb == "decon":
+            return sim.decon(args[0])
+        if verb == "game":
+            got = game_command(sim, args)
+            sim.explore_game(args)
+            return got
+        return sim.save(args[0], records=True)
+
+    # -- 4.0.22: triggers ----------------------------------------------------------------------------
+    def live():
+        return [a for a in armed.values() if not a["done"]]
+
+    def ctx(now):
+        return {"tick": now, "fired": {n: a["fired"] for n, a in armed.items()}}
+
+    def read(trigs, more=()):
+        leaves = [t for a in trigs for t in a["leaves"]] + list(more)
+        if not [t for t in leaves if t[0] not in ("fired", "time")]:
+            return {}
+        return sim.when_state(leaves)
+
+    def holds_any(now):
+        due = [a for a in live() if a["next"] <= now]
+        if not due:
+            return False
+        state = read(due)
+        return any(_cond_eval(a["cond"], state, ctx(now))[0] for a in due)
+
+    def fire_due(now):
+        due = [a for a in live() if a["next"] <= now]
+        if not due:
+            return
+        state = read(due)
+        for a in due:
+            ok, said = _cond_eval(a["cond"], state, ctx(now))
+            if not ok:
+                continue
+            a["fired"] += 1
+            if a["repeat"]:
+                a["next"] = now + a["repeat"]
+            else:
+                a["done"] = True
+            nth = f" (time {a['fired']})" if a["repeat"] else ""
+            out(f"[{a['line']:>3}] {hm(now):>9} tick {now:>8}  sim: on {a['name']} fires{nth}: "
+                f"{_cond_text(a['cond'])}; {', '.join(said)}")
+            for verb, args in a["acts"]:
+                _halt(sim)
+                out(f"[{a['line']:>3}] {hm(now):>9} tick {now:>8}  {act(verb, args, now)}")
+
+    def advance(now, target, tests=None):
+        """Time from ``now`` to ``target`` with triggers armed: the game is looked at every 10
+        game seconds (WHEN_STEP), and each trigger whose condition holds fires; with ``tests``
+        (a ``when`` line's) it ends when they hold. -> (tick, extra lines, tests hold, reads)."""
+        nonlocal last
+        extra = []
+
+        def when_now(at):
+            return _when_reads(tests, sim.when_state(tests), ctx(at)) if tests else (False, "")
+        ok, said = when_now(now)
+        while not ok and now < target:
+            _halt(sim)
+            if smooth:
+                seen = {"next": now + WHEN_STEP, "stop": False}
+
+                def look(at, seen=seen):
+                    if at >= seen["next"]:
+                        seen["next"] = at + WHEN_STEP
+                        seen["stop"] = bool(tests and when_now(at)[0]) or holds_any(at)
+                    return seen["stop"]
+                _rep, at_, last = _time(sim, now, target, last, out, probes, through=look)
+            else:
+                rep_, at_, last = _time(sim, now, min(target, now + WHEN_STEP), last, out, probes)
+                extra += rep_.split("\n")[1:]
+            if at_ <= now:                         # explore mode ended the round: no time passes
+                break
+            now = at_
+            fire_due(now)
+            ok, said = when_now(now)
+        return now, extra, ok, said
+
+    def arm(i, args):
+        name, rep, cond, acts = args
+        armed[name] = {"line": i, "name": name, "repeat": rep, "cond": cond, "acts": acts,
+                       "leaves": _cond_leaves(cond), "fired": 0, "next": 0, "done": False}
+
+    if got:                                        # a resumed play: the triggers armed by then
+        for ii, v, a in steps[:first]:
+            if v == "on":
+                arm(ii, a)
+        for name, st in (got[2].get("armed") or {}).items():
+            if name in armed and isinstance(st, dict):
+                armed[name].update({k: st[k] for k in ("fired", "next", "done") if k in st})
     for i, verb, args in steps[first:]:
         _halt(sim)
         if verb == "from":
             out(sim.load(args[0]) if sim.state() else sim.start(args[0]))
             continue
         tick = sim.tick()
-        if verb == "speed":
-            got = sim.speed(args[0])
+        if verb == "on":
+            arm(i, args)
+            a = armed[args[0]]
+            out(f"[{i:>3}] {hm(tick):>9} tick {tick:>8}  sim: on {a['name']} armed: when "
+                f"{_cond_text(a['cond'])}" + (f", again {hm(a['repeat'])} after each time"
+                                              if a["repeat"] else ""))
+            fire_due(tick)
+            continue
+        if verb == "when":
+            # 4.0.19: on until the game is in the state the line names, or its `by` time
+            tests, (kind, t) = args
+            cap = tick + t if kind == "+" else t
+            if last is None:
+                try:
+                    last = probe(sim)
+                except (OSError, ValueError, link.LinkError, SimError):
+                    last = None
+            now, extra = tick, []
+            if live():
+                now, extra, ok, said = advance(tick, cap, tests)
+            else:
+                ok, said = _when_reads(tests, sim.when_state(tests), ctx(now))
+            if smooth and not ok and now < cap and not live():
+                seen = {"ok": False, "next": tick + WHEN_STEP}
+
+                def look(at, seen=seen, tests=tests):
+                    if at >= seen["next"]:
+                        seen["next"] = at + WHEN_STEP
+                        seen["ok"] = _when_reads(tests, sim.when_state(tests), ctx(at))[0]
+                    return seen["ok"]
+                _rep, now, last = _time(sim, now, cap, last, out, probes, through=look)
+                ok, said = _when_reads(tests, sim.when_state(tests), ctx(now))
+            while not smooth and not ok and now < cap and not live():
+                _halt(sim)
+                rep_, at_, last = _time(sim, now, min(cap, now + WHEN_STEP), last, out, probes)
+                extra += rep_.split("\n")[1:]
+                if at_ <= now:                     # explore mode ended the round: no time passes
+                    break
+                now = at_
+                ok, said = _when_reads(tests, sim.when_state(tests), ctx(now))
+            got_ = (f"sim: when {_when_text(tests)}: "
+                    + ("holds" if ok else f"not by {hm(cap)}, going on")
+                    + f" at tick {now} ({hm(now)}), {hm(now - tick)} on; {said}")
+            got_ = keep(i, "\n".join([got_] + extra))
+        elif verb == "at" and args[0][0] == "=" and args[0][1] < tick and \
+                any(w < i for w in whens):
+            # 4.0.19: after a `when` line a time the game is past is "not before": nothing runs
+            now = tick
+            got_ = keep(i, f"sim: at tick {tick}: {hm(args[0][1])} is {hm(tick - args[0][1])} past "
+                           f"(a when line moved the game on), nothing run")
         elif verb in ("at", "run"):
             if verb == "at":
                 kind, t = args[0]
@@ -1586,35 +2219,36 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
                     last = probe(sim)
                 except (OSError, ValueError, link.LinkError, SimError):
                     last = None
-            got, now, last = _time(sim, tick, target, last, out, probes)
+            if live():
+                t0 = time.time()
+                now, extra, _ok, _said = advance(tick, target)
+                got_ = "\n".join([f"sim: ran {now - tick} ticks to tick {now} in "
+                                  f"{time.time() - t0:.1f} s" if now != tick else
+                                  f"sim: at tick {now}"] + extra)
+            else:
+                got_, now, last = _time(sim, tick, target, last, out, probes,
+                                        through=(lambda at: False) if smooth else None)
             if i in keys:
                 try:
                     sim.save(keys[i], records=True)
-                    got += f"; checkpoint {keys[i]}"
+                    got_ += f"; checkpoint {keys[i]}"
                 except SimError as exc:
-                    got += f"; no checkpoint ({exc})"
+                    got_ += f"; no checkpoint ({exc})"
                     keys.pop(i)
-        elif verb in ("place", "paste"):
-            path = args[0] if os.path.isabs(args[0]) else os.path.join(base_dir, args[0])
-            got = (sim.place if verb == "place" else sim.paste)(
-                path, args[1], cat, args[2] if len(args) > 2 else None,
-                **({"over": True} if len(args) > 3 and args[3] else {}))
-            got += _hands_to(sim, path, tick)
-        elif verb == "remove":
-            got = sim.remove(args[0])
-        elif verb == "decon":
-            got = sim.decon(args[0])
-        elif verb == "game":
-            got = game_command(sim, args)
-            sim.explore_game(args)
         else:
-            got = sim.save(args[0], records=True)
-        out(f"[{i:>3}] {hm(tick):>9} tick {tick:>8}  {got}")
-        if verb in ("at", "run") and i in keys:
+            got_ = act(verb, args, tick)
+        out(f"[{i:>3}] {hm(tick):>9} tick {tick:>8}  {got_}")
+        if verb in ("at", "run", "when") and i in keys:
             tmp = _lines_path(sim, keys[i]) + ".tmp"
             with open(tmp, "w", encoding="utf-8") as fh:
-                json.dump({"line": i, "tick": now, "lines": history, "last": last}, fh)
+                json.dump({"line": i, "tick": now, "lines": history, "last": last,
+                           "armed": {n: {"fired": a["fired"], "next": a["next"], "done": a["done"]}
+                                     for n, a in armed.items()}}, fh)
             os.replace(tmp, _lines_path(sim, keys[i]))
+    if armed:
+        never = [n for n, a in armed.items() if not a["fired"]]
+        out(f"play: triggers at the end: {sum(1 for a in armed.values() if a['fired'])} of "
+            f"{len(armed)} fired" + (f"; never fired: {', '.join(never)}" if never else ""), False)
     return lines
 
 

@@ -1,3 +1,102 @@
+# 4.0.22: triggers in a play script, and more tests (2026-11-18)
+
+Rory, 11-18: "maybe we should have an option for the plan script to be fully trigger based
+instead of time based. Triggers would exist independent of each other. The main conditions would
+be Boolean expressions on quantities like active robots, and number of items created by a
+particular machine, total items in stock, and time etc. each trigger causes an action and none of
+them block each other", then "Percentage complete on an existing paste and percent in stock in an
+existing paste are probably other important features".
+
+- **`on NAME [repeat TIME] when COND do ACTION [; ACTION]`**: from its line on, while time runs
+  (`at`, `run`, `when` lines), the condition is read every 10 game seconds and the first time it
+  holds the actions run (`place`, `paste`, `remove`, `decon`, `game`, `save`, `speed`); `repeat`
+  arms it again that long after each firing. Triggers do not wait on each other or on the
+  script's lines. A script of triggers ends on a line that moves time, e.g. `when fired:launch by 6h`.
+- **Conditions** join tests with `and`, `or`, `not` and parentheses, in `on` and `when` lines
+  alike (a `when` line of tests side by side still reads as `and`).
+- **New tests:** `total:ITEM` (made in all, production statistics), `cbots_active`, `cbots_idle`,
+  `cbots`, `lbots_active`, `lbots_idle`, `lbots`, `finished@X,Y` (the crafting machine's
+  products_finished there), `time`, `built:NAME` (% of the placement's rows standing built),
+  `stocked:NAME` (% of the items its unbuilt rows need held in the network, item by item up to the
+  need), `fired:NAME`; every test takes `<`, `>`, `<=`, `>=`.
+- A placement's rows come from the paste record (`sim\out\own`, keys `nauvis:paste/NAME/...`).
+- Checkpoints keep each trigger's state (fired, next, done); a rerun from one keeps what fired.
+- The play's last line says how many triggers fired and which never did.
+- With triggers armed, time runs in 10-second steps (on a `--spectate` `--fresh` play, it runs
+  through and stops only when a trigger or the `when` line holds).
+
+Measured on the 1:45:10 checkpoint of play 66 (`C:\fk-exp\trig-test`): `core 99% built (5114 of
+5149), core 89% in stock (31 of 35 items its ghosts need)`; a furnace's `finished@42,60` read 89;
+`cbots_idle 50, iron-plate 57947 made in all`; ten game minutes with six triggers armed took 3 min
+26 s of wall time at speed 1000.
+
+Tests: `tests/test_sim.py` `TriggerTest` (6).
+
+# 4.0.21: a `when` line and a stock that reads below zero (2026-11-17)
+
+v13 play 59 failed at `when roboport>=2` with "the game has no item roboport". The item exists:
+`LuaLogisticNetwork.get_item_count` read **-1** for it, with one roboport in an active provider
+chest and a robot on its way to carry it to storage (more promised than stored). The `when` line's
+read used -1 to say "no such item".
+
+- `link.lua_when` gives `false` for an item the game does not have and never a count below 0 (a
+  negative network count is 0; a flow likewise). `_when_reads` refuses only `false`.
+
+Tests: `tests/test_sim.py` `WhenTest.test_a_negative_stock_is_none_in_stock`.
+
+# 4.0.20: a play someone is watching runs through (2026-11-17)
+
+Rory, watching the v13 plan on the spectate server (192.168.1.31:34199): "it seems like the game
+spends a lot of time paused ... Is that some bug? Or stopping to measure stats". It was the play:
+`_time` ran the game a minute at a time and stopped it at each minute's end for the minute line, a
+`when` line stopped it every 10 game seconds to look, and every `at`, `run` and `when` line saved a
+checkpoint, which stalls the server. On the watch server's log a game minute at speed 4 took 18.9 s
+where 15 s is the speed asked for.
+
+- **A `--fresh` play on a server started `--spectate` is `smooth`**: each `at`, `run` and `when`
+  line is one run (`Sim.run_through`: `game.ticks_to_run` set once). The minute lines are read
+  while the game runs (a line's tick is the tick of its read, a few past the minute), a `when`
+  line's tests are read every 10 game seconds while it runs and the game stands at the tick they
+  first read true, and no checkpoint is saved. The play says so in its first lines.
+- The game still stands still for what acts on it: a paste, a decon, a `game` line.
+- A `when` line may hold a few ticks later than on the planner (the look comes while time runs), so
+  a watched play is the same script, not tick for tick the same game. The planner is unchanged:
+  not `--spectate`, or not `--fresh` (the timeline watcher, which resumes from checkpoints).
+- `play(..., smooth=True/False)` sets it outright.
+
+Tests: `tests/test_sim.py` `SmoothTest` (4).
+
+# 4.0.19: a playback line that waits on the game: `when ghosts<=30 by 46m` (2026-11-16)
+
+In the v13 plays (C:\fk-exp\v13) every step was pasted at a minute read off the play before, and
+the same failure came four times (plays 38, 39 and twice in 47): a step pasted on the last ghosts of
+the step before it took the robots and the stock, robots do not build the oldest ghosts first, and
+an iron row that needed eight more drills stood dark for ten to fifteen minutes. The plan's own
+step table had said "when 1's ghosts are down"; the script had no way to say it. Play 47 also
+pasted assembler-2 ghosts before `automation-2` was researched, which nothing could then build.
+
+- **`when TEST ... [by TIME]`** in a playback script: the game moves on until every test holds, or
+  until the `by` time (a time as `at` takes them; `+10m` on when the line has none). Tests:
+  `ghosts<=N` / `ghosts>=N` (the force's ghosts on the surface), `ITEM>=N` / `ITEM<=N` (the item
+  over the force's logistic networks there), `made:ITEM>=N` (made on the surface in the last game
+  minute: the production statistics' one-minute flow), `researched:TECH`. The game is looked at every 10
+  game seconds (`WHEN_STEP`), minute lines come as in any run, and the line says which way it
+  ended and what the game read: `sim: when ghosts<=40 inserter>=7: holds at tick 1883400
+  (8h43m10s), 0h01m10s on; ghosts 30, inserter 7`, or `...: not by 8h42m45s, going on at tick ...`.
+  A test that holds already runs nothing. An item or a technology the game does not have is refused
+  by name.
+- **After a `when` line an `at TIME` the game is past runs nothing** and says so (`8h42m10s is
+  0h00m20s past (a when line moved the game on), nothing run`): it means "not before". Without a
+  `when` line before it a past time is still refused as a slip, as before.
+- A `when` line leaves a checkpoint as `at` and `run` do (the same key rule), so a rerun resumes
+  after it. The script's planned end (`plan_end`, the first line of a play) takes each `when` at
+  its `by` time: the latest the script can end.
+- Same script, same save, same game: the test is read at fixed ticks from the line's start.
+- `link.lua_when` reads only (ghost count, `get_item_count`, `get_flow_count`,
+  `technology.researched`).
+
+Tests: `tests/test_sim.py` `WhenTest` (9).
+
 # 4.0.18: a sim paste line can go over another placement: `paste FILE @X,Y [as NAME] over` (2026-11-16)
 
 In the v13 play (C:\fk-exp\v13) the second iron row stands where the opening's burner site stood.
