@@ -637,7 +637,7 @@ even when the hulls don't meet (a module placed by mistake on another's ground w
 ```
 
 ```
-shape: 5 nets: 5 connected, 0 open, 0 unrouted; 0 SPILL; 71 entities, 66 edges, 0 underground pairs
+shape: 5 nets: 5 connected, 0 open, 0 unrouted; 0 SPILL; 72 entities, 66 edges, 0 underground pairs
 ```
 
 **The idea.** A sealed module's frame has three sources, and each refines the last. The
@@ -1413,7 +1413,7 @@ three of its nets with them. It routes those three (`gas`, `coal_`, `plastic_a_`
 frame; `p1` did not change inside, so its three nets are laid from the store where it stands now;
 `PlasPair`'s fourth net and every other route stand (`79 kept`). `RedMod` and `PlasPair` get new
 store entries (a key holds its children's keys), and none of `RedMod`'s own eleven nets is
-touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1038 entities, 950 edges, 10 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
+touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1039 entities, 950 edges, 10 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
 That is the warning's claim, measured: the change reached exactly the module it was made in. Had
 the cell moved to where its plastic belt has no column left (`p2 = Plas2 @(13, 0)` does it), the
 failure would have been `PlasPair`'s too, a `no-route` line naming its net, and the fix inside

@@ -324,8 +324,9 @@ class StandingPolesTest(_Game):
         self.assertEqual(sorted(set(before) - set(after)), [])     # main: 3 of 10 moved
         self.assertGreater(len(after), len(before))                # the new chest is powered
         txt = self.read("out/cover_power.txt")
-        # the top level's five are kept as pinned; each unit's own are laid again on their spots
-        self.assertIn("5 kept where they stand", txt)
+        # all ten are kept as pinned: the top level's five and, since 91-stage-cover, each
+        # unit's own (they were laid again on their spots, and not counted)
+        self.assertIn("10 kept where they stand", txt)
         self.assertNotIn("NO_POWER", self.read("out/report_checks.txt"))
 
 

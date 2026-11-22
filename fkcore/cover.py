@@ -61,7 +61,8 @@ from . import fkp
 from .elaborate import Check
 from .fkp import Entity, natural_key
 
-__all__ = ["CoverReport", "cover_power", "apply_cover", "GRID_SOURCE_TYPES", "BRIDGE_PAD"]
+__all__ = ["CoverReport", "cover_power", "apply_cover", "check_power", "GRID_SOURCE_TYPES",
+           "BRIDGE_PAD"]
 
 _EPS = 1e-9
 #: Entity types that put power on the grid: they need a pole's supply area like a consumer does.
@@ -93,6 +94,7 @@ class CoverReport:
     grid: int = 0                  # 3.5: the world grid's poles in reach, the cover's roots
     robust_lines: list = field(default_factory=list)  # P7 (Rory 11-12): --robust / --seed
     robust_added: int = 0          # P7: of ``poles``, the ones laid only to hold --robust/--seed
+    woken: list = field(default_factory=list)   # 91: keys of the ``lend`` poles that are built
 
     @property
     def ok(self):
@@ -492,7 +494,8 @@ def _check_args(lay, cat, pole, owner):
 
 
 def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(), pinned=(),
-                only=None, deny=(), attrs=None, frame=None, more=(), roots=(), robust=None):
+                only=None, deny=(), attrs=None, frame=None, more=(), roots=(), robust=None,
+                lend=(), trim=True):
     """``(poles, report)``: the poles to add to ``lay`` and a :class:`CoverReport`.
 
     ``frame`` (2.1.35): the box (x0, y0, x1, y1) new poles stand in, in place of the layout's
@@ -527,8 +530,22 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     loss strands more than the tier or budget allows and every box round the seed is one
     network, where a chain of free spots can do it; what is left is a ``power-fragile`` check.
     None (or an empty Spec) changes nothing.
+
+    91-stage-cover (staging a design with ``dnp``, 11-22): ``lend``, the keys of DNP poles of
+    ``lay`` that an earlier pass laid for DNP pieces (a sealed unit's, :func:`cover_power_units`).
+    They are wire nodes and power what they reach, as they do in the build with nothing DNP, so
+    the cover lays the same poles in both; the ones the built part needs to stay powered and
+    joined come back as ``report.woken`` (the caller builds them), where 4.0.22 laid new poles
+    beside them that the full design does not have (t1, 11-22: three in a stage's step file,
+    ordered out again by the next stage's paste).
+
+    ``trim`` (Rory 11-22: "one grid, that has got extra poles removed for the earlier stages, or
+    just always there"): True, the poles that power nothing built and join nothing built are
+    ``dnp=1`` (the grid trimmed to the stage, 2.0.63 and FRICTION 11-11); False, every pole is
+    built, the lent ones too (the grid always there). Either way the poles laid are the same.
     """
     _check_args(lay, cat, pole, owner)
+    lend = frozenset(lend)
     more = tuple(dict.fromkeys(k for k in more if k != pole))
     for k in more:
         if not cat.has_entity(k) or cat.kind(k) != "electric-pole":
@@ -538,7 +555,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     rows = [e for e in rows if not _is_own_pole(e, owner, cat)]
 
     # Tiles taken, existing poles as wire nodes, and the entities that need power.
-    taken, existing, electric, unbuilt, enames = {}, [], [], set(), []
+    taken, existing, electric, unbuilt, enames, lent = {}, [], [], set(), [], []
     for e in rows:
         try:
             tiles = fkp.tiles_of(cat, e)
@@ -553,6 +570,12 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
             # 2.0.63: a DNP pole is never built, so it powers nothing; its tiles stay taken. What
             # a DNP piece would power still gets its poles, ready for when it is built (and DNP
             # themselves while only DNP pieces need them: _dnp_poles)
+            if e.key in lend:
+                # 91: a pole of the layout that is the cover's to build: a node in its place
+                # among the others (the order decides the main component and the bridges)
+                lent.append(_Node(float(e.x), float(e.y), cat.pole_supply(e.name),
+                                  cat.pole_reach(e.name), key=e.key))
+                existing.append(lent[-1])
             continue
         if kind == "electric-pole":
             existing.append(_Node(float(e.x), float(e.y), cat.pole_supply(e.name),
@@ -745,9 +768,13 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
                   and all(m is not o for o in order)]
 
     idle = set()
-    if unbuilt:
+    if trim and (unbuilt or lent):       # (not trim: every pole is built)
         built = [rect for i, (_k, rect) in enumerate(electric) if i not in unbuilt]
-        idle = _dnp_poles(nodes, fixed, built, powered)
+        # the lent poles are the cover's to build or leave, like its own: after the roots
+        lent_ids = {id(n) for n in lent}
+        stand = [n for n in nodes[:fixed] if id(n) not in lent_ids]
+        idle = _dnp_poles(stand + [n for n in nodes if id(n) in lent_ids] + nodes[fixed:],
+                          len(stand), built, powered)
     rob_net = None
     if robust:
         # P7: what holds the asked tier, budget and seed, on the network that is built
@@ -770,7 +797,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
     poles += [Entity(n.key, names.get(n.key, pole), n.x, n.y, None, dict(attrs or {}))
               for n in still]
     dnp_poles = 0
-    if unbuilt:
+    if idle:
         for e, n in [(e, n) for n, e in zip(new, poles)] + [(e, n) for n, e in
                                                              zip(still, poles[len(new):])]:
             if id(n) in idle:
@@ -805,6 +832,7 @@ def cover_power(lay, cat, pole="medium-electric-pole", owner="power", keep_out=(
                       len(electric) - len(uncovered), len(groups), uncovered, splits,
                       sum(1 for n in new if n.bridge), pruned, fixed - len(grid_nodes), checks,
                       len(still), dnp_poles, (pole,) + more, by_kind, len(grid_nodes))
+    rep.woken = [n.key for n in lent if id(n) not in idle]
     if rob_net is not None:
         rep.robust_added = sum(1 for n in new if n.robust)
         rep.robust_lines, more_checks = _robust_report(robust, rob_net(), nodes, pole, owner,
@@ -1209,7 +1237,7 @@ def wire_cap(lay, cat):
 
 
 def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power", keep_out=(),
-                      attrs=None, more=(), roots=(), pinned=(), robust=None):
+                      attrs=None, more=(), roots=(), pinned=(), robust=None, trim=True):
     """2.1.35 (Rory 2026-11-07: power in the hierarchy, as the routing is): ``(poles, report)``
     as :func:`cover_power`, laid unit by unit. ``units``: [(path, (x0, y0, x1, y1), twin)] of the
     sealed modules, innermost first; ``twin`` is what makes two units alike (their kind and turn),
@@ -1233,7 +1261,16 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
     of it (a unit's own poles depend only on what stands in it, and stay laid fresh).
 
     P7: ``robust``, for the last pass too: it judges the whole layout, the units' poles
-    standing."""
+    standing.
+
+    91-stage-cover (11-22): a unit's poles that only its DNP pieces need are DNP, and they are
+    lent to every pass above it (a parent unit's, the last one): a pass that needs one to power
+    or join what is built builds it, and lays nothing new in its place, so a build with parts DNP
+    has the poles of the build with nothing DNP, some of them DNP, and under the same keys.
+    And a unit keeps its committed poles too (``pinned`` inside its frame, the innermost unit's
+    first; one its pass has no use for is the next pass's to keep): t1, 11-22, one maker added
+    to a committed mall moved three of its poles, the unit being laid fresh each build.
+    ``trim``: as :func:`cover_power`'s, for every pass."""
     _check_args(lay, cat, pole, owner)
     from types import SimpleNamespace
     S = 32
@@ -1294,6 +1331,7 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
     for e in own:
         mine.setdefault(unit_of(e.key), set()).add(e.key)
     placed, twins, laid, reused = [], {}, 0, 0
+    pool = sorted(pinned, key=lambda e: natural_key(e.key))     # the committed poles not kept yet
     nospot = []                  # (unit, box, entity key, why): no spot inside the unit's frame
     for i, (path, box, twin) in enumerate(units):
         own_keys = mine.get(path, set())
@@ -1304,6 +1342,7 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
             continue
         x0, y0 = box[0], box[1]
         ko = ko_in(box)
+        pins = [p for p in pool if in_box(p, box)]
         key = None
         if twin is not None:
             key = (twin, box[2] - x0, box[3] - y0,
@@ -1313,9 +1352,13 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
                                  # cells built is not alike; its poles' dnp marks follow what it
                                  # builds
                                  bool((e.attrs or {}).get("dnp"))) for e in rows)),
-                   tuple(sorted((t[0] - x0, t[1] - y0) for t in ko)))
+                   tuple(sorted((t[0] - x0, t[1] - y0) for t in ko)),
+                   tuple(sorted((p.name, p.x - x0, p.y - y0) for p in pins)))
         if key is not None and key in twins:
-            src_x, src_y, src_poles, src_dark = twins[key]
+            src_x, src_y, src_poles, src_dark, src_woken = twins[key]
+            for p in kids:               # the children's poles the twin's pass built, here too
+                if (p.x - x0, p.y - y0) in src_woken:
+                    p.attrs.pop("dnp", None)
             got = [Entity(f"{owner}~{i}/p{k}", p.name, p.x - src_x + x0, p.y - src_y + y0,
                           None, dict(p.attrs)) for k, p in enumerate(src_poles)]
             reused += 1
@@ -1325,8 +1368,12 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
             sub = SimpleNamespace(name=lay.name, size=None, insts={}, covers={},
                                   entities={e.key: e for e in rows})
             only = own_keys | {p.key for p in kids}
+            asleep = {p.key: p for p in kids if p.attrs.get("dnp")}
             poles, urep = cover_power(sub, cat, pole=pole, owner=f"pw{i}", keep_out=ko,
-                                      only=only, attrs=attrs, frame=box, more=more)
+                                      only=only, attrs=attrs, frame=box, more=more,
+                                      lend=asleep, pinned=pins, trim=trim)
+            for k in urep.woken:
+                asleep[k].attrs.pop("dnp", None)
             got = [Entity(f"{owner}~{i}/p{k}", p.name, p.x, p.y, None, dict(p.attrs))
                    for k, p in enumerate(poles)]
             laid += 1
@@ -1335,19 +1382,28 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
             # pass may still power it from outside, and the line says the cell does not
             dark = [(k, why) for k, why in urep.uncovered if k in own_keys]
             if key is not None:
-                twins[key] = (x0, y0, got,
+                # (copies: a pass above may build a DNP pole of ``got`` later)
+                twins[key] = (x0, y0, [Entity(p.key, p.name, p.x, p.y, None, dict(p.attrs))
+                                       for p in got],
                               [((sub.entities[k].x - x0, sub.entities[k].y - y0), why)
-                               for k, why in dark])
+                               for k, why in dark],
+                              {(asleep[k].x - x0, asleep[k].y - y0) for k in urep.woken})
         nospot += [(path, box, k, why) for k, why in dark]
+        here = {(p.name, p.x, p.y) for p in got}
+        pool = [p for p in pool if (p.name, p.x, p.y) not in here]
         placed += got
         for p in got:
             tiles_of[p.key] = fkp.tiles_of(cat, p)
     # the last pass: the whole layout, the units' poles standing as wire nodes
     whole = SimpleNamespace(name=lay.name, size=lay.size, insts=lay.insts, covers=lay.covers,
                             entities={**{e.key: e for e in own}, **{p.key: p for p in placed}})
-    top = [p for p in pinned if not any(in_box(p, u[1]) for u in units)]
+    top = pool
+    asleep = {p.key: p for p in placed if p.attrs.get("dnp")}
     last, rep = cover_power(whole, cat, pole=pole, owner=owner, keep_out=keep_out, attrs=attrs,
-                            more=more, roots=roots, pinned=top, robust=robust)
+                            more=more, roots=roots, pinned=top, robust=robust, lend=asleep,
+                            trim=trim)
+    for k in rep.woken:
+        asleep[k].attrs.pop("dnp", None)
     for path, box, k, why in nospot:
         x0, y0, x1, y1 = box
         rep.checks.append(Check(
@@ -1355,16 +1411,74 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
             f"no free tile inside {path}'s {x1 - x0}x{y1 - y0} frame at {x0},{y0} holds a {pole} "
             f"that powers it ({why.split(': ', 1)[-1]}); a sealed module powers its own frame: "
             "move it into the parent, or leave a tile free beside it"))
+    # Keys: a pole that stands where a committed one of its kind stood keeps that one's key (91:
+    # one pole more in the mall renumbered every pole south of it); the others north to south,
+    # then west to east, after them. With nothing committed that is p0.. by place, as before.
+    was = {(p.name, p.x, p.y): p.key for p in pinned if _is_own_pole(p, owner, cat)}
     allp = sorted(placed + last, key=lambda p: (p.y, p.x))
-    poles = [Entity(f"{owner}/p{k}", p.name, p.x, p.y, None, dict(p.attrs))
-             for k, p in enumerate(allp)]
+    old = [p for p in allp if (p.name, p.x, p.y) in was]
+    top = max([int(was[p.name, p.x, p.y].rsplit("/p", 1)[1]) for p in old] + [-1]) + 1
+    fresh = iter(range(top, top + len(allp)))
+    poles = [Entity(was.get((p.name, p.x, p.y)) or f"{owner}/p{next(fresh)}", p.name, p.x, p.y,
+                    None, dict(p.attrs)) for p in allp]
+    poles.sort(key=lambda p: natural_key(p.key))
     rep.poles = [p.key for p in poles]
+    rep.dnp = sum(1 for p in poles if p.attrs.get("dnp"))       # the units' among them
+    rep.pinned = len(old)                                        # and the units' kept ones
     rep.by_kind = {}
     for p in poles:
         rep.by_kind[p.name] = rep.by_kind.get(p.name, 0) + 1
     rep.existing = max(0, rep.existing - len(placed))
     rep.units = (laid, reused)
     return poles, rep
+
+
+def check_power(lay, cat, owner="power", roots=()):
+    """``cover power --check`` (91, Rory 11-22: "the plan simply takes responsibility for
+    planning power"): the design's own poles judged, no pole laid. ``(lines, checks)``: the
+    built poles of ``lay`` that are not ``owner``'s (``Pole`` instances, a Literal's) and the
+    world grid's ``roots``; a ``NO_POWER`` check for each built electric entity outside every
+    supply area, with the nearest pole and how far it is, and a ``power-split`` check for each
+    wire network past the first. DNP rows are not built: neither judged nor counted."""
+    nodes, loads = [], []
+    for e in sorted(lay.entities.values(), key=lambda e: natural_key(e.key)):
+        if _is_own_pole(e, owner, cat) or e.attrs.get("dnp"):
+            continue
+        if _kind(cat, e) == "electric-pole":
+            nodes.append(_Node(float(e.x), float(e.y), cat.pole_supply(e.name),
+                               cat.pole_reach(e.name), key=e.key))
+        elif _needs_power(cat, e):
+            try:
+                loads.append((e, _rect(fkp.tiles_of(cat, e))))
+            except (KeyError, ValueError):
+                continue
+    for r in roots:
+        nodes.append(_Node(float(r.x), float(r.y), cat.pole_supply(r.name),
+                           cat.pole_reach(r.name), key=r.key, grid=r.grid))
+    checks, dark = [], 0
+    for e, rect in loads:
+        if any(_overlap(rect, n.x, n.y, n.supply) for n in nodes):
+            continue
+        dark += 1
+        near = min(nodes, key=lambda n: (n.x - e.x) ** 2 + (n.y - e.y) ** 2, default=None)
+        where = "the design has no pole" if near is None else (
+            f"the nearest is {near.key} at {fkp.fmt(near.x)},{fkp.fmt(near.y)}, "
+            f"{fkp.fmt(round(math.hypot(near.x - e.x, near.y - e.y), 1))} tiles away")
+        checks.append(Check("NO_POWER", e.key,
+                            f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)} is in no pole's supply "
+                            f"area ({where}); --check lays no pole: pin one beside it"))
+    groups = _groups(nodes)
+    for g in groups[1:]:
+        keys = [nodes[i].key for i in g]
+        shown = ", ".join(keys[:_SHOW]) + (f" ... {len(keys) - _SHOW} more" if len(keys) > _SHOW
+                                           else "")
+        checks.append(Check("power-split", f"cover {owner}",
+                            f"{shown} ({len(keys)} pole{'s' if len(keys) != 1 else ''}) are out "
+                            "of wire reach of the first network; --check lays no pole"))
+    n = len(groups)
+    return [f"cover {owner} power --check: no pole laid; {len(nodes)} poles of the design, "
+            f"{len(loads) - dark}/{len(loads)} built electric entities powered, "
+            f"{n} wire network{'s' if n != 1 else ''}"], checks
 
 
 def _why_not(ground, rect, s, pole, size, frame=None, sealed=False):
