@@ -388,8 +388,8 @@ tweak it; leave `apply` out while you design.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
   `--downgrade`).
-- `cover robots` lays roboports where the design's logistic chests need them (none on a free
-  surface; it places no storage chest, so put one in your hub); `cover power --pole any` the
+- `cover robots` lays roboports where the design's logistic chests and its `logistic=` hands
+  (a `keep=`) need them (none on a free surface, where a `Roboport` goes in the design; it places no storage chest, so put one in your hub); `cover power --pole any` the
   poles, medium where the network can build them, else small (`floorplan --bridge-power any` the
   same for the bridge to the plant's grid). The choice comes from `out\avail.json`, written by
   `report_bom --stock live`. `--pole` also takes a list in order of preference, `--pole
@@ -771,8 +771,8 @@ runs full: `tier minimize --allow yellow,red`, a second belt; for hands, from th
 `hands --allow inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size
 research), `no-route` / `partly-connected`
 / `unused`, `no-destination` (a maker whose product reaches none of its sinks; the template stops
-on it), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every logistic area, chapter
-2), `on-water-or-cliff` / `no-water` / `no-ore`, `mixed-patch` (an `@patch` row with no spot that
+on it), `bootstrap` (chapter 9), `no-robots` (a logistic chest, or a building with a `logistic=` condition, outside every
+logistic area, chapter 2; `fk lab` and `fk alone` print the first four), `on-water-or-cliff` / `no-water` / `no-ore`, `mixed-patch` (an `@patch` row with no spot that
 keeps every drill's mining area off a second resource: the drills that reach it, filtered to the
 row's resource when the drill has a filter, left out when it has none; no drill of the game has
 one, measured on 2.1.24, so they are left out: chapter 3), `by-hand` (diff: who changed what, where, and what

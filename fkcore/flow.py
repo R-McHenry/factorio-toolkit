@@ -2273,6 +2273,19 @@ def _infra(ctx):
     return list(fkp.load(path).entities.values())
 
 
+def _gates(ctx, factory, lay):
+    """The keys of ``factory``'s entities that will carry a logistic condition (``set ...:
+    logistic=``, ``keep=``): its circuits laid on a copy of the layout as it stands, since the
+    floorplan lays them for good after the cover steps (90-keep). None without a source."""
+    from . import circuits
+    flat = ctx.flats.get(factory)
+    if flat is None:
+        return None
+    probe, _lines, _checks = circuits.lay(flat, lay, ctx.cat,
+                                          keep_out=_frame_blocked(ctx, factory, lay.size))
+    return {k for k, e in probe.entities.items() if e.attrs.get("logistic")}
+
+
 def s_cover_robots(ctx, args):
     """Roboports so every logistic chest of a factory is in a logistic area (``fkcore.robots``);
     before ``cover power`` in the script, so the poles power them. A chest the surface's network
@@ -2286,7 +2299,8 @@ def s_cover_robots(ctx, args):
     o = _opts(args, roboport="roboport", storage=None)
     if ctx.surface is not None and ctx.surface.free:
         return ["cover robots: a free surface revives its ghosts, no robots build here; nothing "
-                "placed"], []
+                "placed (a logistic chest or a logistic= gate needs a Roboport of the design: "
+                "floorplan's no-robots lines name the gates outside every logistic area)"], []
     storage = None
     infra = _infra(ctx)
     places = ctx.surface.places if ctx.surface is not None else {}
@@ -2300,7 +2314,8 @@ def s_cover_robots(ctx, args):
         pinned = [] if o.get("fresh") is True else \
             _own(prev, "robots", "r")
         new, rep = robots.apply_robots(lay, ctx.cat, keep_out=keep_out, roboport=o["roboport"],
-                                       served=near, storage=storage, pinned=pinned)
+                                       served=near, storage=storage, pinned=pinned,
+                                       gates=_gates(ctx, factory, lay))
         ctx.layouts[factory] = new
         lines.append(f"{factory}: {rep.summary()}")
         checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in rep.checks]
@@ -2467,7 +2482,7 @@ def s_floorplan(ctx, args):
             s, robots.standing_rows(ports, ctx.cat), ctx.cat,
             read=f"read-terrain --entities found at tick {er.get('tick')}")
     else:
-        rlines, rchecks = robots.check_surface(s, ctx.cat)
+        rlines, rchecks = robots.check_surface(s, ctx.cat, free=sf.free)
     return lines + rlines, checks + rchecks + _invariant_checks(sf.name, s.problems)
 
 

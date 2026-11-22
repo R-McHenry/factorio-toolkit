@@ -102,6 +102,8 @@ FACTS = {"heat-exchanger": {"min_temperature": 500.0, "max_temperature": 500.0},
 #: an implicit wire's name: what instance I puts out, read by a ``when I.S``, ``fill`` or ``guard``
 IMPLICIT = "{}.signals"
 _CHEST_ROLES = ("provider", "storage", "buffer", "plain")
+#: the chests whose contents the logistic network counts (what a ``keep=`` fills)
+_NETWORK_ROLES = ("provider", "storage", "buffer")
 #: what a ``set`` statement may write on an object (2.0.27): the codec's circuit
 #: attributes, nothing else
 PROP_ATTRS = ("if", "logistic", "filter", "read", "signal", "signals")
@@ -544,11 +546,6 @@ class _Resolver:
                     self.check("LIMIT", path, f"{kind}={n}: {inst.kind} makes no item to limit",
                                inst.line)
                     continue
-                if kind == "keep":
-                    self.c.sets.append((lang.Props(path, "out", None,
-                                                   {"logistic": f"{made}<{n}"}, inst.line),
-                                        "",))
-                    continue
                 chests = []
                 for net in self.flat.nets.values():
                     if not any(k in inst.machines for k, _i in net.drivers):
@@ -556,6 +553,34 @@ class _Resolver:
                     for k, _i in net.consumers:
                         if self.flat.machines[k].sink and self.flat.machines[k].inst not in chests:
                             chests.append(self.flat.machines[k].inst)
+                if kind == "keep":
+                    # 90-keep (11-22): keep= limits what goes into the logistic network, so the
+                    # condition belongs on the hand that fills a logistic chest, not on every out
+                    # hand. Mall1's belt maker (keep=200) fed its provider chest and, by a belt,
+                    # the underground and splitter makers; both out hands carried
+                    # transport-belt<200, and with 200 belts in the network those makers starved.
+                    # `-> CHEST` also finds the hand that loads the chest from a belt the maker
+                    # shares with other consumers (setprops).
+                    logi = [c for c in chests if any(
+                        self.flat.machines[k].extra.get("role") in _NETWORK_ROLES
+                        for k in self.flat.insts[c].machines)]
+                    for chest in logi:
+                        self.c.sets.append((lang.Props(path, "out", chest,
+                                                       {"logistic": f"{made}<{n}"}, inst.line),
+                                            "",))
+                    if not logi:
+                        # no chest of the logistic network on a net it drives (the product leaves
+                        # by a port, or to a plain chest): as before, every out hand
+                        self.c.sets.append((lang.Props(path, "out", None,
+                                                       {"logistic": f"{made}<{n}"}, inst.line),
+                                            "",))
+                        self.check("LIMIT", path, f"keep={n}: no provider, storage or buffer chest "
+                                   f"takes its {made} on a net it drives, so every hand that takes "
+                                   f"{made} out of it waits on the network's count, the ones that "
+                                   "feed other machines too; with a chest on its net only the hand "
+                                   "that fills the chest waits (or name the hand: set NAME.out -> "
+                                   f"SINK: logistic={made}<{n})", inst.line)
+                    continue
                 if not chests:
                     self.check("LIMIT", path, f"fill={n}: no chest takes its product, so there is "
                                "no chest to count; keep= counts the logistic network", inst.line)

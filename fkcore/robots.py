@@ -36,6 +36,12 @@ logistic squares meet (centres at most twice the radius apart on both axes); the
 is the one holding a roboport outside every plot (shared infra: the kit's). Each factory's
 logistic chests must be inside a square of the main network, and each of its entities inside the
 main network's construction area, else a ``no-robots`` check line (never a gate). Pure, stdlib only.
+
+90-keep (2026-11-22): an entity with a logistic condition (``logistic=``: a ``keep=`` hand, a
+``set ...: logistic=``) reads the logistic network it stands in, and outside every logistic
+square it reads none and stays off. :func:`cover_robots` covers such entities like chests, and
+:func:`check_surface` names each one outside every roboport's square (:func:`check_gates`), with
+or without a main network, so a free surface, where the cover step places nothing, gets the line.
 """
 from __future__ import annotations
 
@@ -51,8 +57,8 @@ from .elaborate import Check
 from .fkp import Entity, natural_key
 
 __all__ = ["LOGISTIC_CHESTS", "RobotReport", "cover_robots", "apply_robots", "networks",
-           "served", "check_surface", "reach", "lua_roboports", "lua_standing", "Standing",
-           "StandingReport", "report", "minimal"]
+           "served", "check_surface", "check_gates", "is_gate", "reach", "lua_roboports",
+           "lua_standing", "Standing", "StandingReport", "report", "minimal"]
 
 LOGISTIC_CHESTS = frozenset({"requester-chest", "passive-provider-chest", "active-provider-chest",
                              "storage-chest", "buffer-chest"})
@@ -62,9 +68,12 @@ _Port = namedtuple("_Port", "key name x y plot")
 
 class RobotReport:
     def __init__(self, owner, roboports, chests, covered, uncovered, served=0, storage=(),
-                 no_room=0, pinned=0):
+                 no_room=0, pinned=0, gates=0, gates_covered=0):
         self.owner, self.roboports, self.chests, self.covered, self.uncovered = (
             owner, roboports, chests, covered, uncovered)
+        # 90-keep: the entities with a logistic condition (``logistic=``), which read a network
+        # only inside a logistic square; ``chests`` and ``covered`` count the chests alone
+        self.gates, self.gates_covered = gates, gates_covered
         self.served, self.storage, self.no_room = served, list(storage), no_room
         self.pinned = pinned           # of ``roboports``, the committed ones kept where they stand
         self.checks = [Check("no-robots", key, why) for key, why in uncovered]
@@ -80,6 +89,8 @@ class RobotReport:
         text += f"; {self.covered}/{self.chests} logistic chests inside a logistic area"
         if self.served:
             text += f" ({self.served} of them in the surface network's)"
+        if self.gates:
+            text += f"; {self.gates_covered}/{self.gates} logistic= gates inside one"
         return text
 
 
@@ -96,8 +107,16 @@ def _is_own(e, owner):
     return e.owner == owner and _OWN.fullmatch(e.key[len(owner) + 1:]) is not None
 
 
+def is_gate(e):
+    """Entity ``e`` carries a logistic condition (``set ...: logistic=ITEM<N``, a ``keep=``): it
+    reads the logistic network it stands in, and outside every logistic square it reads none and
+    stays off for good (90-keep, 11-22: Mall1's capped hands more than 25 tiles from its one
+    roboport had ``logistic_network == nil`` and ``disabled_by_control_behavior``)."""
+    return bool(e.attrs.get("logistic")) and not e.attrs.get("dnp")
+
+
 def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", served=(),
-                 storage=None, pinned=()):
+                 storage=None, pinned=(), gates=None):
     """-> (new Entities: roboports keyed ``<owner>/r<k>`` and, with ``storage`` (a chest
     prototype), a storage chest beside each keyed ``<owner>/s<k>``; RobotReport). ``served``:
     [(x, y, radius)] logistic squares of the surface's network in this factory's frame.
@@ -105,12 +124,20 @@ def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", ser
     that still fits and still reaches a chest of the factory stays where it stands, and so does
     its storage chest where that still fits; new roboports go only where no kept one reaches.
     Pure: nothing of the world comes in (3.1; whether robots can reach a new roboport is the
-    diff's ``UNREACHED`` and report_bom's ``REACH`` to say)."""
+    diff's ``UNREACHED`` and report_bom's ``REACH`` to say). 90-keep: an entity with a logistic
+    condition is covered like a chest (:func:`is_gate`); ``gates``: their keys where the caller
+    knows them better than the layout's attributes do (the flow lays circuits after this step),
+    None to read ``logistic`` off the entities."""
     r = _radius(cat, roboport, "logistic_radius")
     ents = sorted(lay.entities.values(), key=lambda e: natural_key(e.key))
     # 2.0.63: a DNP chest asks for no robots, and a DNP roboport serves none (never built)
-    chests = [e for e in ents if e.name in LOGISTIC_CHESTS and not _is_own(e, owner)
-              and not e.attrs.get("dnp")]
+    boxes = [e for e in ents if e.name in LOGISTIC_CHESTS and not _is_own(e, owner)
+             and not e.attrs.get("dnp")]
+    gated = [e for e in ents if e.name not in LOGISTIC_CHESTS and not _is_own(e, owner)
+             and not e.attrs.get("dnp")
+             and (is_gate(e) if gates is None else e.key in gates)]
+    gate_keys = {e.key for e in gated}
+    chests = sorted(boxes + gated, key=lambda e: natural_key(e.key))
     existing = [e for e in ents if cat.kind(e.name) == "roboport" and not _is_own(e, owner)
                 and not e.attrs.get("dnp")]
     outside = [c for c in chests
@@ -197,10 +224,15 @@ def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", ser
             chests_out.append(Entity(f"{owner}/s{k}", storage, tile[0] + 0.5, tile[1] + 0.5,
                                      None, {}))
     why = "no free 4x4 spot inside the factory's frame reaches it"
-    uncovered = [(c.key, why) for c in left]
-    rep = RobotReport(owner, [e.key for e in news], len(chests), len(chests) - len(left),
-                      uncovered, served=len(outside), storage=[e.key for e in chests_out],
-                      no_room=no_room, pinned=len(kept))
+    uncovered = [(c.key, why + (": its logistic= gate reads no network, so it never fires"
+                                if c.key in gate_keys else "")) for c in left]
+    left_gates = sum(1 for c in left if c.key in gate_keys)
+    rep = RobotReport(owner, [e.key for e in news], len(boxes),
+                      len(boxes) - (len(left) - left_gates),
+                      uncovered, served=sum(1 for c in outside if c.key not in gate_keys),
+                      storage=[e.key for e in chests_out],
+                      no_room=no_room, pinned=len(kept), gates=len(gated),
+                      gates_covered=len(gated) - left_gates)
     return news + chests_out, rep
 
 
@@ -301,10 +333,10 @@ def _clean(v):
 
 
 def apply_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", served=(),
-                 storage=None, pinned=()):
+                 storage=None, pinned=(), gates=None):
     """A new Layout: ``lay`` without ``owner``'s previous roboports and storage chests, with the
     new ones (the pinned ones that stay among them)."""
-    news, rep = cover_robots(lay, cat, owner, keep_out, roboport, served, storage, pinned)
+    news, rep = cover_robots(lay, cat, owner, keep_out, roboport, served, storage, pinned, gates)
     out = copy.deepcopy(lay)
     out.entities = {k: e for k, e in out.entities.items() if not _is_own(e, owner)}
     if news or owner in out.covers:
@@ -637,7 +669,46 @@ def check_reach(s, standing, cat, read=""):
     return lines, checks
 
 
-def check_surface(s, cat):
+def check_gates(s, cat, free=False):
+    """(lines, checks): every entity of the composed surface ``s`` with a logistic condition
+    (:func:`is_gate`) against the logistic squares of the design's roboports, whichever network
+    they are in: a gate reads the network it stands in, and outside every square it reads none
+    and never fires (90-keep, 11-22). ``free``: the surface is a free one, where ``cover robots``
+    places nothing, so the roboport has to be in the design."""
+    ports = [(float(e.x), float(e.y), _radius(cat, e.name, "logistic_radius"))
+             for e in s.entities.values()
+             if cat.has_entity(e.name) and cat.kind(e.name) == "roboport"
+             and not e.attrs.get("dnp")]
+    gates = [e for _k, e in sorted(s.entities.items(), key=lambda kv: natural_key(kv[0]))
+             if is_gate(e)]
+    if not gates:
+        return [], []
+    out = [e for e in gates
+           if not any(_inside(float(e.x), float(e.y), x, y, r) for x, y, r in ports)]
+    lines = [f"  logistic= gates: {len(gates) - len(out)}/{len(gates)} inside a logistic area "
+             f"of the design's {len(ports)} roboport{'s' if len(ports) != 1 else ''}"]
+    r = int(_radius(cat, "roboport", "logistic_radius")) if cat.has_entity("roboport") else 25
+    fix = (f"put a `Roboport` in the design within {r} tiles of it (a free surface gets none "
+           "from cover robots)" if free else
+           f"`cover robots` lays one for it, or put a `Roboport` within {r} tiles of it")
+    checks = [Check("no-robots", f"{s.name} {e.key}",
+                    f"{e.name} at {fkp.fmt(float(e.x))},{fkp.fmt(float(e.y))} has logistic="
+                    f"{e.attrs['logistic']} and is outside every logistic area: it reads no "
+                    f"network, so it never fires; {fix}") for e in out]
+    return lines, checks
+
+
+def check_surface(s, cat, free=False):
+    """(lines, checks) for a composed surface: every factory's chests and entities against the
+    main logistic network (the one holding a roboport outside every plot), and every entity with
+    a logistic condition against the design's roboports (:func:`check_gates`; judged with or
+    without a main network, on a free surface too)."""
+    lines, checks = _check_main(s, cat)
+    glines, gchecks = check_gates(s, cat, free)
+    return lines + glines, checks + gchecks
+
+
+def _check_main(s, cat):
     """(lines, checks) for a composed surface: every factory's chests and entities against the
     main logistic network (the one holding a roboport outside every plot)."""
     nets = networks(list(s.entities.values()), cat)

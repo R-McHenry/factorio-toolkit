@@ -65,7 +65,7 @@ the fix.
 | a machine or row | `beacons=8`, `beacon=speed-module-3` | the beacons that reach it when the layout can't say (a row, beacons placed in another module); a placed `Entity<name=beacon, modules=...>` within 3 tiles of a machine's box counts by itself (chapter 6) |
 | a machine | `when COND` | the machine runs only while COND holds (chapter 9) |
 | a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; every inserter filters, plain ones too (`cannot-filter` only for a hand the catalog gives no filter slots) |
-| a machine | `keep=200` | = `set NAME.out: logistic=ITEM<200` (the logistic network's count) |
+| a machine | `keep=200` | = `set NAME.out -> CHEST: logistic=ITEM<200` for each provider, storage or buffer chest on a net it drives: only the hand that fills the chest waits on the logistic network's count (the maker's own hand, or the one that loads the chest from a belt it shares), and the hands that feed other machines run on (a belt maker with `keep=` still feeds the underground and splitter makers). With no such chest on its nets it is `set NAME.out: logistic=ITEM<200` on every out hand, with a `LIMIT` line. The hand must stand in a roboport's logistic area (`no-robots`) |
 | a machine | `fill=50` | = `set NAME.out -> CHEST: if=ITEM<50` and `set NAME.in: if=ITEM<50` on the chest's red wire: the machine stops at most one craft past N, no robots |
 | a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default); `inserter=fast-inserter` means fast and nothing else. A single machine's `inserter=` does nothing: its hands are the router's (`route --hand`) |
 | a sealed instance | `size WxH`, `gap N`, `retired`, `temporary until ...` | its frame (a plot's ground), tiles kept free round it, its lifecycle (chapter 12) |
@@ -309,6 +309,12 @@ condition; name the chest with `-> CHEST` so it reads that chest), `filter=`, `r
 `signals=`, and any raw field `cb.FIELD=` or `bp.FIELD=`. Every `set` reports the hands it hit
 (`on 2 hands (~out/i0, ~out/i1)`); one that matches nothing is `no-match`. A limit does not quiet
 `CLOG`: `limited` does (chapter 9).
+
+A `logistic=` condition reads the logistic network its building stands in: outside every
+roboport's logistic square (25 tiles each way from a roboport's centre) it reads none and the
+building stays off (`disabled_by_control_behavior`). `cover robots` covers such buildings like
+logistic chests, and the floorplan's `no-robots` line names each one left outside; on a free
+surface (the lab) `cover robots` places nothing, so the `Roboport` goes in the design.
 
 ### Any setting of any building: `cb.` and `bp.`
 

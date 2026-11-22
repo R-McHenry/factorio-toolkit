@@ -65,6 +65,120 @@ class RobotsTest(unittest.TestCase):
         self.assertIn("nothing to judge against", lines[0])
 
 
+GATED = ("fkp 1 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
+         "e m/c0 passive-provider-chest 2.5,2.5\n"
+         "e m/i0 long-handed-inserter 2.5,3.5 N logistic=pipe<100\n"
+         "e m/i1 long-handed-inserter 70.5,3.5 N logistic=iron-chest<20\n")
+
+
+def lab_surface(lay):
+    """``lay`` as the one plot of a surface with no roboport of its own (a lab slot)."""
+    w, h = lay.size
+    return compose.compose(fkp.loads(f"fkp 1 surface lab\nplot t at 0,0 rot 0 size {w}x{h}\n"),
+                           {"t": lay}, CAT)
+
+
+class LogisticGateTest(unittest.TestCase):
+    """90-keep (11-22): a hand with a logistic condition reads the logistic network it stands in.
+    In the lab Mall1's four capped hands more than 25 tiles from its one roboport had no network
+    and stood disabled_by_control_behavior for good; with no roboport all eight did."""
+
+    def test_cover_robots_covers_a_gate_like_a_chest(self):
+        lay, rep = robots.apply_robots(fkp.loads(GATED), CAT)
+        ports = [e for e in lay.entities.values() if e.name == "roboport"]
+        self.assertEqual(len(ports), 2)                       # one by the chest, one by the far hand
+        for key in ("m/i0", "m/i1"):
+            e = lay.entities[key]
+            self.assertTrue(any(abs(e.x - p.x) <= 25 and abs(e.y - p.y) <= 25 for p in ports), key)
+        self.assertEqual((rep.chests, rep.covered, rep.gates, rep.gates_covered, rep.checks),
+                         (1, 1, 2, 2, []))
+        self.assertIn("1/1 logistic chests inside a logistic area; 2/2 logistic= gates inside "
+                      "one", rep.summary())
+
+    def test_the_callers_gates_stand_in_for_the_attribute_and_dnp_asks_for_nothing(self):
+        bare = GATED.replace(" logistic=pipe<100", "").replace(" logistic=iron-chest<20", "")
+        _lay, rep = robots.apply_robots(fkp.loads(bare), CAT)
+        self.assertEqual((len(rep.roboports), rep.gates), (1, 0))
+        _lay, rep = robots.apply_robots(fkp.loads(bare), CAT, gates={"m/i1"})
+        self.assertEqual((len(rep.roboports), rep.gates, rep.gates_covered), (2, 1, 1))
+        _lay, rep = robots.apply_robots(fkp.loads(GATED), CAT, gates=set())   # the source has none
+        self.assertEqual((len(rep.roboports), rep.gates), (1, 0))
+        dnp = GATED.replace("logistic=iron-chest<20", "logistic=iron-chest<20 dnp=1")
+        _lay, rep = robots.apply_robots(fkp.loads(dnp), CAT)
+        self.assertEqual((len(rep.roboports), rep.gates), (1, 1))
+
+    def test_a_gate_no_spot_reaches_is_a_no_robots_line(self):
+        every = {(x, y) for x in range(80) for y in range(12)}
+        _lay, rep = robots.apply_robots(fkp.loads(GATED), CAT, keep_out=every)
+        self.assertEqual((rep.gates, rep.gates_covered), (2, 0))
+        msgs = {c.where: c.msg for c in rep.checks}
+        self.assertEqual({c.code for c in rep.checks}, {"no-robots"})
+        self.assertIn("its logistic= gate reads no network, so it never fires", msgs["m/i1"])
+        self.assertNotIn("gate", msgs["m/c0"])
+
+    def test_the_surface_check_names_a_gate_outside_every_logistic_area(self):
+        one = fkp.loads(GATED + "e m/port roboport 6,6\n")       # as designed: one Roboport
+        lines, checks = robots.check_surface(lab_surface(one), CAT, free=True)
+        self.assertIn("nothing to judge against", lines[0])       # the chests, as before
+        self.assertIn("  logistic= gates: 1/2 inside a logistic area of the design's 1 roboport",
+                      lines)
+        c, = checks
+        self.assertEqual((c.code, c.where), ("no-robots", "lab lab:t/m/i1"))
+        self.assertIn("long-handed-inserter at 70.5,3.5 has logistic=iron-chest<20 and is outside "
+                      "every logistic area: it reads no network, so it never fires", c.msg)
+        self.assertIn("put a `Roboport` in the design within 25 tiles", c.msg)
+
+    def test_no_roboport_at_all_names_every_gate_and_a_second_roboport_clears_them(self):
+        _lines, checks = robots.check_surface(lab_surface(fkp.loads(GATED)), CAT, free=True)
+        self.assertEqual([c.where for c in checks], ["lab lab:t/m/i0", "lab lab:t/m/i1"])
+        _lines, checks = robots.check_surface(lab_surface(fkp.loads(GATED)), CAT)
+        self.assertIn("`cover robots` lays one for it", checks[0].msg)   # not a free surface
+        two = fkp.loads(GATED + "e m/port roboport 6,6\ne m/port2 roboport 60,6\n")
+        lines, checks = robots.check_surface(lab_surface(two), CAT, free=True)
+        self.assertEqual(checks, [])
+        self.assertIn("  logistic= gates: 2/2 inside a logistic area of the design's 2 roboports",
+                      lines)
+
+    def test_the_flow_covers_the_capped_hands_of_the_source_and_a_free_surface_gets_the_line(self):
+        d = tempfile.mkdtemp(prefix="fkgates-")
+        self.addCleanup(shutil.rmtree, d, True)
+        src = ("gears = Assembler<recipe=iron-gear-wheel> @(60, 4)\n"
+               "fein  = Chest<plain> @(56, 5)\nbox = Chest<plain> @(66, 5)\n"
+               "far   = Chest<provider> @(2, 5)\n"
+               "net fe: fein -> gears\nnet gear: gears -> box\n"
+               "set gears.out: logistic=iron-gear-wheel<50\n")
+        files = {"gears.fk": src,
+                 "nauvis.surface": "surface nauvis\nterrain none\n"
+                                   "place gears = gears plot 0,0 80x16\n",
+                 "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                     "place\nroute\ncover robots\nfloorplan\nreport_checks\n"}
+        for name, text in files.items():
+            with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+        script = os.path.join(d, "nauvis.build.fkb")
+        code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+        self.assertEqual(code, 0, ctx.log)
+        with open(os.path.join(d, "out", "cover_robots.txt"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("2 roboports; 1/1 logistic chests inside a logistic area; 1/1 logistic= "
+                      "gates inside one", text)
+        self.assertEqual([c for _s, c in ctx.checks if c.code == "no-robots"], [])
+        # the same design on a free surface: cover robots places nothing, the floorplan says so
+        with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("surface nauvis\nfree\nterrain none\nplace gears = gears plot 0,0 80x16\n")
+        shutil.rmtree(os.path.join(d, "out"), True)
+        for name in os.listdir(d):
+            if name.endswith(".fkp"):
+                os.remove(os.path.join(d, name))
+        code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
+        self.assertEqual(code, 0, ctx.log)
+        dead = [c for _s, c in ctx.checks if c.code == "no-robots"]
+        self.assertEqual(len(dead), 1, dead)
+        self.assertIn("has logistic=iron-gear-wheel<50 and is outside every logistic area",
+                      dead[0].msg)
+        self.assertIn("put a `Roboport` in the design", dead[0].msg)
+
+
 FAR = ("fkp 1 factory t\nsize 80x12\ninst m Literal at 0,0 rot 0 sig -\n"
        "e m/c0 passive-provider-chest 2.5,2.5\n")
 
