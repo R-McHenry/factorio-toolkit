@@ -13,8 +13,8 @@ Design, on paper (no game):
 
 | command | example | chapter |
 |---|---|---|
-| `fk check FILE.fk` | `fk check gears.fk`: the netlist checks (`no-feed`, `no-taker`, `cannot-carry`, ...) and the advice lines (`row-cell`, `gate-auto`, `limited-why`) | 1 |
-| `fk rates FILE.fk [--hand N]` | `fk rates gears.fk`: every machine's utilization, every net's supply and demand, `BUFFER` lines; after a build the routed rates as laid | 1, 4 |
+| `fk check FILE.fk [--module NAME]` | `fk check gears.fk`: the netlist checks (`no-feed`, `no-taker`, `cannot-carry`, ...) and the advice lines (`row-cell`, `gate-auto`, `limited-why`); a file that only defines a sealed module is checked as that module alone | 1 |
+| `fk rates FILE.fk [--hand N] [--module NAME]` | `fk rates gears.fk`: every machine's utilization, every net's supply and demand, `BUFFER` lines; after a build the routed rates as laid. A file that places nothing and defines a sealed module (`mall.fk`: `module Mall1 size 46x30 { port fe : in iron-plate ... }`) is modelled as that module alone, the one `fk alone` builds from it: each open in-port an unlimited supply, each open out-port a sink, and the first line says so and names the ports. Of several sealed modules it takes the one named like the file, else `--module NAME` says which. `fk lab NAME --measure S` shows the same model beside the measured numbers | 1, 4 |
 | `fk plan ITEM RATE \| --machines N` | `fk plan automation-science-pack 1/s`: the machines, furnaces and drills a rate takes, down to the ore; `--asm`, `--furnace`, `--mining-productivity N`, `--recipe ITEM=RECIPE`, `--raw ITEM,...` | 5 |
 | `fk explain FILE.fk INST \| NET` | `fk explain gears.fk gears`: one instance as its entities and where its belts attach; one net and what limits it | 7 |
 | `fk contract FILE.fk` | `fk contract busbase.fk`: every sealed module's ports with the rates they need and get | 8, 12 |
@@ -582,8 +582,17 @@ about 20 times real time, never the live game. `fk sim fetch [--live now]` (your
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
 blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [over]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it), `remove
-AREA | decon AREA`, `play plan.sim` (a file of actions), `game stats | look | lua | research ...` (any game
-command on the planner). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
+AREA | decon AREA`, `play plan.sim` (a file of actions), `game CMD ARGS...` (any game command on the planner: `fk sim
+game tech oil-processing`, `fk sim game lab mall`, `fk sim game lab mall --measure 60`, `fk sim
+game lua --file q.lua`, and `alone`, `standin`, `measure`, `research`, `recipes`, `stock`, `look`,
+`request`, `robots`, `stats` the same way; it prints what the command prints and ends with its exit
+code. A relative `--file` is read from `game\`, as a play script's `game lua --file` reads it, else
+from the folder you stand in. While a play runs, the commands that only read go through (`tech`,
+`recipes`, `stock`, `stats`, `look`, `robots`, `measure`, `research` with no name, `lab NAME
+--measure S`, ...) and so does `lua`, with a line saying that the play's checkpoints do not know
+what a chunk changes; a command that changes the game (`research NAME`, `lab NAME`, `standin`,
+`request`, ...) waits, as `paste` does. Without the `fk` wrapper it is `python -m fkcore sim game
+game CMD ARGS...`: the first `game` is the game folder). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
 plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk paste` does: what
 stands is kept, another tier upgraded, settings written in place, and a file pasted again under
 the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can

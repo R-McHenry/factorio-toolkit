@@ -58,8 +58,8 @@ def build(r, game, name, src=None, size=None, cat=None, extra=None, keep=False):
     line, _got = standin.supply(r, SURFACE, got.force, alone.box(*got.slot))
     lines.append(line)
     lines += fed
-    lines.append(f"  next: let it run a minute or two, then `fk lab {name} --measure 60`; Rory sees "
-                 f"it with /lab at {x + w // 2},{y + h // 2}")
+    lines.append(f"  next: let it run a minute or two, then `fk lab {name} --measure 60`; in the "
+                 f"game: /lab, at {x + w // 2},{y + h // 2}")
     return lines
 
 

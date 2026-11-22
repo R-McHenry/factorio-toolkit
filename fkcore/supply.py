@@ -54,6 +54,21 @@ def _q(s):
     return json.dumps(str(s))
 
 
+#: Lua: a recipe's crafting categories, its own first. Factorio 2.1 gives a recipe ``categories``
+#: (a list: transport-belt is crafting and metallurgy) and has no ``category``; 2.0 gave the one
+LUA_RCATS = """
+local function rcats(r)
+  local ok, c = pcall(function() return r.category end)
+  if ok and c then return {c} end
+  local ok2, cs = pcall(function() return r.categories end)
+  local out = {}
+  if ok2 and cs then
+    for k, v in pairs(cs) do out[#out + 1] = type(v) == 'string' and v or k end
+  end
+  return out
+end
+"""
+
 #: Lua: the technology row (name, researched, prerequisites, cost or trigger); ``unlock`` maps a
 #: recipe to the first technology whose unlock-recipe effect opens it
 _TECH_LUA = """
@@ -83,7 +98,13 @@ local function techrow(name)
   r.count = (proto and proto.research_unit_count) or 0
   local ok, tr = pcall(function() return proto and proto.research_trigger end)
   if ok and tr then
-    r.trigger = {type = tr.type, count = tr.count, item = rname(tr.item), entity = rname(tr.entity)}
+    -- 2.1: craft-item {item = {name}, count}, build-entity {entity = {name}}, mine-entity
+    -- {entities = {names}}, craft-fluid {fluid, amount}; capture-spawner and
+    -- create-space-platform name nothing
+    local ents = {}
+    for _, e in pairs(tr.entities or {}) do ents[#ents + 1] = rname(e) end
+    r.trigger = {type = tr.type, count = tr.count or tr.amount, item = rname(tr.item),
+      entity = rname(tr.entity), fluid = rname(tr.fluid), entities = #ents > 0 and ents or nil}
   end
   local unl = {}
   for _, e in pairs((proto and proto.effects) or {}) do
@@ -225,12 +246,14 @@ def lua_recipes(force, names, tag):
 local f = game.forces[{_q(force)}]
 if not f then rcon.print('no force') return end
 {_TECH_LUA}
+{LUA_RCATS}
 index()
 local W = helpers.json_to_table({_J(_J(list(names)))})
 local rows = {{}}
 local function add(n, r)
   local by = unlock[n] and unlock[n][1] or nil
-  rows[#rows + 1] = {{name = n, enabled = r.enabled, category = r.category, by = by,
+  local cs = rcats(r)
+  rows[#rows + 1] = {{name = n, enabled = r.enabled, category = cs[1], categories = cs, by = by,
     by_researched = by and f.technologies[by].researched or nil}}
 end
 if #W > 0 then
@@ -278,7 +301,15 @@ if not f or not s then rcon.print('no force or surface') return end
 local added, failed, front, inq, taken = {{}}, {{}}, {{}}, {{}}, {{}}
 for _, t in pairs(f.research_queue or {{}}) do inq[t.name] = true end
 local function what(v) if type(v) == 'table' then return v.name or '?' end return tostring(v or '') end
-local function trigger(tr) return tr.type .. ' ' .. what(tr.entity or tr.item or tr.fluid) end
+local function trigger(tr)
+  local w = tr.entity or tr.item or tr.fluid
+  if not w and tr.entities then
+    local ns = {{}}
+    for _, e in pairs(tr.entities) do ns[#ns + 1] = what(e) end
+    return tr.type .. ' ' .. table.concat(ns, ' or ')
+  end
+  return tr.type .. ' ' .. what(w)
+end
 local function close(t, order, seen)
   if t.researched or seen[t.name] or taken[t.name] then return nil end
   seen[t.name] = true
@@ -391,19 +422,45 @@ def _n(v):
 
 
 def cost_text(t):
-    """'25 automation-science-pack', '40 automation + 40 logistic science', 'craft lab x1'."""
+    """'25 automation-science-pack', '40 automation-science-pack + 40 logistic-science-pack',
+    'trigger: craft lab', 'trigger: mine crude-oil'."""
     if not t:
         return "?"
     trig = t.get("trigger")
     if trig:
-        kind = trig.get("type") or "?"
-        what = trig.get("item") or trig.get("entity") or ""
-        verb = {"craft-item": "craft", "mine-entity": "mine", "build-entity": "build"}.get(kind, kind)
-        return f"{verb} {what} x{_n(trig.get('count') or 1)}".strip()
+        return f"trigger: {trigger_text(trig)}"
     units = float(t.get("count") or 0)
     parts = [f"{_n(units * float(i.get('amount') or 0))} {i.get('name')}"
              for i in _list(t.get("ingredients"))]
     return " + ".join(parts) or "no cost"
+
+
+#: a research trigger's type as words; {what} is what it names
+_TRIGGER_WORDS = {"craft-item": "craft {what}", "craft-fluid": "make {what}",
+                  "mine-entity": "mine {what}", "build-entity": "build {what}",
+                  "capture-spawner": "capture a spawner", "send-item-to-orbit": "send {what} to orbit",
+                  "create-space-platform": "create a space platform",
+                  "scripted": "a scripted trigger"}
+
+
+def trigger_text(trig):
+    """A research trigger in plain words: 'mine crude-oil', 'craft 50 iron-plate', 'build
+    asteroid-collector', 'capture a spawner', 'mine big-volcanic-rock or huge-volcanic-rock'.
+    ``trig``: type, and what the game names of count, item, fluid, entity, entities."""
+    kind = trig.get("type") or "?"
+    names = [n for n in [trig.get("item"), trig.get("fluid"), trig.get("entity")] if n] \
+        or [n for n in _list(trig.get("entities")) if n]
+    what = " or ".join(str(n) for n in names[:3]) \
+        + (f" (or {len(names) - 3} more)" if len(names) > 3 else "")
+    count = float(trig.get("count") or 0)
+    if what and count > 1:
+        what = f"{_n(count)} {what}"
+    words = _TRIGGER_WORDS.get(kind)
+    if words is None:
+        return f"{kind} {what}".strip()
+    if "{what}" in words and not what:
+        return kind
+    return words.format(what=what)
 
 
 def _missing_prereqs(t):
@@ -597,7 +654,9 @@ def tech_lines(data):
         for t in _list(ask.get("techs")):
             done = "researched" if t.get("researched") else "NOT researched"
             first = _missing_prereqs(t)
-            out.append(f"  tech {t.get('name')}: {done}; cost {cost_text(t)}"
+            cost = cost_text(t)
+            out.append(f"  tech {t.get('name')}: {done}; "
+                       + (f"{cost} (no packs)" if t.get("trigger") else f"cost {cost}")
                        + (f"; research first: {', '.join(first)}" if first else
                           ("; its prerequisites are done" if not t.get("researched") else "")))
             unl = [u for u in _list(t.get("unlocks")) if u]

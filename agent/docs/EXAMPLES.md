@@ -509,7 +509,7 @@ generated under the slot`, the route and report_checks lines of the build, `plac
 plastic-cell: recorded in out/placements/lab.json (fk look plastic-cell, fk diff plastic-cell)`,
 `stand-in supply: power ...; requesters stocked: 1 coal; burners given a first load: 0`,
 `stand-in feed: N open ports (...)` and `next: let it run a minute or two, then `fk lab
-plastic-cell --measure 60`; Rory sees it with /lab at X,Y`. Chapter 13 has the rest of the lab.
+plastic-cell --measure 60`; in the game: /lab, at X,Y`. Chapter 13 has the rest of the lab.
 
 **What goes wrong here.** A machine standing on the tile just inside or outside a port leaves
 its route nowhere to meet it: a `port` line from `fk check` names it. A net that names a port
@@ -1553,7 +1553,7 @@ alone plastic-cell on lab (free): slot X,Y (WxH tiles for 19x27), workspace lab\
   placement plastic-cell: recorded in out/placements/lab.json (fk look plastic-cell, fk diff plastic-cell)
   stand-in supply: power ...; requesters stocked: 1 coal; burners given a first load: 0
   stand-in feed: N open ports (...):
-  next: let it run a minute or two, then `fk lab plastic-cell --measure 60`; Rory sees it with /lab at X,Y
+  next: let it run a minute or two, then `fk lab plastic-cell --measure 60`; in the game: /lab, at X,Y
 ```
 
 - `fk standin NAME supply`: power (an energy interface), the requesters' items, burners' coal,

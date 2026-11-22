@@ -1497,18 +1497,100 @@ def ticks_of(word):
     return "=", _ticks(word)
 
 
+#: game commands that only read the game (or, for a measure, read it twice): `fk sim GAME game
+#: CMD` runs these while a play is running too; `lua` as well, with a line saying so
+GAME_READS = ("tech", "recipes", "stock", "stats", "look", "robots", "chart", "capital",
+              "material", "alerts", "chat", "poll", "measure", "wait", "sense", "status",
+              "placements", "diff")
+#: game commands that take no GAME_DIR
+_NO_GAME_DIR = ("say",)
+
+
+def game_reads(args):
+    """Whether game command ``args`` only reads the game: a ``GAME_READS`` command, ``research``
+    with no technology named (what can be researched now), and ``lab`` / ``alone`` with
+    ``--measure`` or ``--list``."""
+    args = list(args)
+    if not args:
+        return False
+    if args[0] in GAME_READS:
+        return True
+    if args[0] == "research":
+        return not [w for w in args[1:] if not w.startswith("--")]
+    if args[0] in ("lab", "alone"):
+        return "--measure" in args or "--list" in args
+    return False
+
+
+def game_argv(sim, args, cwd=None):
+    """(argv after ``python -m fkcore``, the folder it runs in) of game command ``args`` on the
+    planner: the game folder put in after the command's name, and a relative ``--file`` read as a
+    play script's ``game lua --file`` reads it, from the game folder; one that is not there and is
+    in ``cwd`` (where the caller stands) is read from there."""
+    args = list(args)
+    if not args:
+        raise SimError("fk sim GAME game CMD ARGS...: any game command on the planner (lab, "
+                       "alone, standin, measure, lua, tech, research, recipes, stock, look, "
+                       "request, robots, stats, ...)")
+    game = _game_dir(sim)
+    if "--file" in args[:-1]:
+        k = args.index("--file") + 1
+        if not os.path.isabs(args[k]):
+            here = os.path.join(game or os.getcwd(), args[k])
+            there = os.path.join(cwd or os.getcwd(), args[k])
+            args[k] = os.path.abspath(here if os.path.exists(here) or not os.path.exists(there)
+                                      else there)
+    if args[0] in _NO_GAME_DIR:
+        return args, game
+    return [args[0], "."] + args[1:], game
+
+
+def _game_env(sim):
+    env = dict(os.environ, FK_LINK="on", **sim.env())
+    env["PYTHONPATH"] = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return env
+
+
 def game_command(sim, args):
     """An fkcore game command (``research NAME``, ``lua --file F``) run on the planner, as
     ``fk sim game`` runs it. -> what it printed, on one line."""
     import sys
-    game = _game_dir(sim)
-    env = dict(os.environ, FK_LINK="on", **sim.env())
-    env["PYTHONPATH"] = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    r = subprocess.run([sys.executable, "-m", "fkcore", args[0], "."] + list(args[1:]),
-                       cwd=game, env=env, capture_output=True, creationflags=_NO_WINDOW,
+    argv, game = game_argv(sim, args, cwd=_game_dir(sim))
+    r = subprocess.run([sys.executable, "-m", "fkcore"] + argv,
+                       cwd=game, env=_game_env(sim), capture_output=True, creationflags=_NO_WINDOW,
                        text=True, encoding="utf-8", errors="replace")
     out = " ".join((r.stdout + r.stderr).split())
     return f"game {args[0]}: {out[:200]}"
+
+
+def game_run(sim, args, cwd=None):
+    """``fk sim GAME game CMD ARGS...``: game command ``args`` on the planner, with the
+    planner's link and the folder's game dir; what it prints goes where this process prints.
+    -> its exit code. In explore mode a ``research``, ``lua`` or ``decon`` that ran goes into
+    the episode's trajectory, as a play script's ``game`` line does."""
+    import sys
+    argv, game = game_argv(sim, args, cwd=cwd)
+    if game is None:
+        raise SimError("no game folder for a game command (the one fk sim was given, or game\\ "
+                       "beside sim\\)")
+    env = _game_env(sim)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    cmd = [sys.executable, "-m", "fkcore"] + argv
+    try:
+        # the handles named: with no window (Windows) a child is given none it is not handed
+        code = subprocess.run(cmd, cwd=game, env=env, creationflags=_NO_WINDOW,
+                              stdin=subprocess.DEVNULL, stdout=sys.stdout.fileno(),
+                              stderr=sys.stderr.fileno()).returncode
+    except (AttributeError, OSError, ValueError):    # a stdout that is no file (a test's buffer)
+        r = subprocess.run(cmd, cwd=game, env=env, creationflags=_NO_WINDOW, capture_output=True,
+                           stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
+        sys.stdout.write(r.stdout)
+        sys.stderr.write(r.stderr)
+        code = r.returncode
+    if code == 0 and args[0] in ("research", "lua", "decon") and not game_reads(args):
+        sim.explore_game([argv[0]] + argv[2:])
+    return code
 
 
 # -- the minute line (3.8, from timeline\tools\tl.py) ---------------------------------------------

@@ -474,6 +474,30 @@ class SinkTest(unittest.TestCase):
                       {"g": ([("m/a", "iron-gear-wheel")], [])})
         self.assertEqual([c.code for c in rep.checks], ["no-route"])     # it makes, nothing takes
 
+class InfinityChestDriverTest(unittest.TestCase):
+    """92-sim-cli: a net a `Chest<infinity>` drives into a machine was laid and then judged "its
+    route does not connect N driver->consumer pairs": the judge's holders left the
+    infinity-container out (an inserter takes from it as from any chest; on the planner's lab
+    the cable machine below ran at 120.2/min of the model's 120)."""
+
+    def test_an_infinity_chest_feeds_a_machine(self):
+        from fkcore import connect as connectmod
+        from fkcore import lang, route
+        from fkcore.elaborate import elaborate
+        cat = Catalog.load()
+        f = lang.parse("""
+cu = Chest<infinity, item=copper-plate> @(2, 22)
+cable = Assembler<recipe=copper-cable> @(8, 20)
+box = Chest<provider> @(14, 20)
+net cu: cu -> cable
+net o: cable -> box
+""", "t.fk")
+        flat = elaborate(f, dict(f.modules), cat, "t")
+        lay, _notes = expand.expand_factory(flat, cat)
+        r = route.route_layout(flat, lay, cat)
+        self.assertEqual(r.failed, {})
+        self.assertIn("infinity-container", connectmod.HOLDER_TYPES)
+
 
 if __name__ == "__main__":
     unittest.main()

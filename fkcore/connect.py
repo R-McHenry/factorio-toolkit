@@ -106,7 +106,11 @@ HOLDER_TYPES = frozenset({"assembling-machine", "furnace", "mining-drill", "lab"
                           # Space Age: inserters take from and drop into these too
                           "rocket-silo", "asteroid-collector", "fusion-reactor",
                           "cargo-landing-pad", "space-platform-hub", "cargo-bay",
-                          "agricultural-tower"})
+                          "agricultural-tower",
+                          # Chest<infinity> (a free surface's source): an inserter takes from it
+                          # as from any chest. Without it a net an infinity chest drives into a
+                          # machine was laid and then judged "does not connect N pairs"
+                          "infinity-container"})
 #: Tiles from an inserter to its pickup and drop tile; every other inserter reaches 1.
 REACH = armsmod.REACH
 _FLUID_DRILLS = frozenset({"pumpjack"})
