@@ -195,7 +195,10 @@ local recipes, fluids = {}, {}
 local force = game.forces.player
 for name, r in pairs(prototypes.recipe) do
   if not g(r, 'parameter') then
-    local take = cats[r.category]
+    -- 2.1: a recipe has categories (a list, its own first) and no category
+    local rcs = g(r, 'category') and {r.category} or g(r, 'categories') or {}
+    local take = false
+    for _, c in pairs(rcs) do if cats[c] then take = true end end
     if not take then for _, x in pairs(r.products or {}) do if makes[x.name] then take = true end end end
     if not take and (P.mod or P.all) then
       local h = m(prototypes, 'get_history', 'recipe', name)
@@ -203,7 +206,7 @@ for name, r in pairs(prototypes.recipe) do
       take = (P.mod and by == P.mod) or (P.all and by and by ~= 'base' and by ~= 'core')
     end
     if take then
-      local row = {name = name, category = r.category, energy = r.energy,
+      local row = {name = name, category = rcs[1], energy = r.energy,
         enabled = force.recipes[name] and force.recipes[name].enabled or false, hidden = r.hidden or nil,
         ingredients = stack(r.ingredients), products = stack(r.products),
         effects = keys(g(r, 'allowed_effects')), max_productivity = g(r, 'maximum_productivity')}

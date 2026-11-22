@@ -439,6 +439,114 @@ class GameDirTest(unittest.TestCase):
         self.assertEqual(got, "game research: research: queued inserter-capacity-bonus-1")
 
 
+class GameVerbTest(unittest.TestCase):
+    """92-sim-cli: `python -m fkcore sim GAME game CMD ARGS...` runs any game command on the
+    planner (it answered `fk sim game: start, stop, ...`, and a hand-made wrapper that evaluated
+    `fk sim GAME env` stood in for it)."""
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-verb-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+        self.game = os.path.join(self.run, "game")
+        os.makedirs(self.game)
+        os.makedirs(os.path.join(self.run, "tools"))
+        self.s = sim.Sim(self.run, exe="none", game=self.game)
+        self.s.env = lambda: {"FK_RCON_PORT": "1"}
+        self.s.explore_game = lambda args: self.told.append(list(args))
+        self.told = []
+
+    def run_game(self, args, code=0, cwd=None):
+        from unittest import mock
+        seen = {}
+
+        def fake(cmd, cwd=None, env=None, **kw):
+            seen.update(cmd=cmd, cwd=cwd, env=env, kw=kw)
+            return mock.Mock(stdout="", stderr="", returncode=code)
+        with mock.patch.object(sim.subprocess, "run", fake):
+            seen["code"] = sim.game_run(self.s, args, cwd=cwd or self.run)
+        return seen
+
+    def test_the_command_gets_the_game_folder_the_link_and_its_exit_code(self):
+        got = self.run_game(["tech", "oil-processing"], code=3)
+        self.assertEqual(got["cmd"][1:], ["-m", "fkcore", "tech", ".", "oil-processing"])
+        self.assertEqual(got["cwd"], self.game)
+        self.assertEqual(got["env"]["FK_LINK"], "on")
+        self.assertEqual(got["env"]["FK_RCON_PORT"], "1")
+        self.assertEqual(got["code"], 3)
+        self.assertNotIn("capture_output", got["kw"])          # its output is its own, in full
+        self.assertEqual(self.run_game(["lab", "mall", "--measure", "60"])["cmd"][3:],
+                         ["lab", ".", "mall", "--measure", "60"])
+        self.assertEqual(self.run_game(["say", "hello"])["cmd"][3:], ["say", "hello"])
+
+    def test_no_command_says_what_it_takes(self):
+        with self.assertRaisesRegex(sim.SimError, "fk sim GAME game CMD ARGS"):
+            sim.game_run(self.s, [])
+
+    def test_a_relative_file_is_the_game_folders_then_the_callers(self):
+        for folder in (self.game, os.path.join(self.run, "tools")):
+            with open(os.path.join(folder, "q.lua" if folder == self.game else "t.lua"), "w") as fh:
+                fh.write("rcon.print(1)")
+        argv, cwd = sim.game_argv(self.s, ["lua", "--file", "q.lua"], cwd=self.run)
+        self.assertEqual(argv, ["lua", ".", "--file", os.path.join(self.game, "q.lua")])
+        self.assertEqual(cwd, self.game)
+        # one that is not in game\\ and is where the caller stands
+        argv, _ = sim.game_argv(self.s, ["lua", "--file", os.path.join("tools", "t.lua")],
+                                cwd=self.run)
+        self.assertEqual(argv[-1], os.path.join(self.run, "tools", "t.lua"))
+        # in neither: the game folder's path, as a play script's line reads it
+        argv, _ = sim.game_argv(self.s, ["lua", "--file", "none.lua"], cwd=self.run)
+        self.assertEqual(argv[-1], os.path.join(self.game, "none.lua"))
+        absolute = os.path.join(self.run, "tools", "t.lua")
+        self.assertEqual(sim.game_argv(self.s, ["lua", "--file", absolute])[0][-1], absolute)
+
+    def test_what_only_reads(self):
+        for args in (["tech", "oil-processing"], ["recipes", "requester-chest"], ["stock"],
+                     ["stats", "--items", "iron-plate"], ["look", "--source", "world"],
+                     ["robots"], ["measure", "--area", "0,0,9,9"], ["research"],
+                     ["lab", "mall", "--measure", "60"], ["alone", "--list"]):
+            self.assertTrue(sim.game_reads(args), args)
+        for args in (["research", "logistics"], ["research", "--first", "logistics"],
+                     ["lab", "mall"], ["alone", "mall", "--surface", "lab"],
+                     ["standin", "mall", "supply"], ["lua", "rcon.print(1)"],
+                     ["request", "0,0", "iron-plate", "5"], ["decon", "--area", "0,0,9,9"], []):
+            self.assertFalse(sim.game_reads(args), args)
+
+    def test_explore_mode_hears_what_changed_the_game(self):
+        self.run_game(["research", "logistics"])
+        self.run_game(["research"])                             # a read
+        self.run_game(["lua", "game.print(1)"], code=2)         # it failed
+        self.assertEqual(self.told, [["research", "logistics"]])
+
+    def test_the_verb_from_the_command_line(self):
+        """`fk sim GAME game ...` reaches game_run; a write waits while a play runs, a read and
+        lua go through."""
+        import contextlib
+        import io
+        from unittest import mock
+        from fkcore import __main__ as cli
+        calls, running = [], [None]
+
+        def fake_run(s, rest, cwd=None):
+            calls.append(list(rest))
+            return 5
+        info = {"script": "plan.sim", "tick": 600, "end": 7200, "status": "playing"}
+        with mock.patch.object(sim, "game_run", fake_run), \
+                mock.patch.object(sim.Playback, "running", lambda self: running[0]), \
+                mock.patch.object(sim.Playback, "where", staticmethod(lambda i: "plan.sim")):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(cli.main(["sim", self.game, "game", "tech", "oil-processing"]), 5)
+                running[0] = info
+                self.assertEqual(cli.main(["sim", self.game, "game", "tech", "x"]), 5)
+                self.assertEqual(cli.main(["sim", self.game, "game", "research", "x"]), 2)
+                self.assertIn("fk sim game research waits: a play is running", err.getvalue())
+                self.assertEqual(cli.main(["sim", self.game, "game", "lua", "rcon.print(1)"]), 5)
+                self.assertIn("this Lua runs on its game", err.getvalue())
+        self.assertEqual(calls, [["tech", "oil-processing"], ["tech", "x"],
+                                 ["lua", "rcon.print(1)"]])
+
+
 class CheckpointTest(unittest.TestCase):
     SCRIPT = "from tl-x\nspeed 1000\nat +3m\npaste s1.bp @0,0 as base\nat +2m\n"
 

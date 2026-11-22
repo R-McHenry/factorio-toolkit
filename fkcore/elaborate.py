@@ -271,11 +271,13 @@ class Flat:
 
 
 # -- loading --------------------------------------------------------------------------------------
-def load(path):
+def load(path, text=None):
     """Parse ``path`` and the modules it imports (relative to its folder). -> (File, modules).
     2.1: the kinds and tiers of every file it loads come with them (``f.kinds``, ``f.tiers``, its
-    own first), so a module from another file finds the kinds it was written with."""
-    f = lang.parse(snapshot.read(path), path)
+    own first), so a module from another file finds the kinds it was written with. ``text``: the
+    file's source when it is not on disk (a wrapper round a module modelled alone); ``path``
+    then only says which folder its imports are read from."""
+    f = lang.parse(snapshot.read(path) if text is None else text, path)
     modules = dict(f.modules)
     _imports(f, os.path.dirname(os.path.abspath(path)), modules, {os.path.abspath(path)},
              f.kinds, f.tiers, {os.path.abspath(path): f})
@@ -582,8 +584,8 @@ def _kind_merge(core, plist, src, line, path):
     return out
 
 
-def elaborate_file(path, cat, name=None, layout=None, sizes=None):
-    f, modules = load(path)
+def elaborate_file(path, cat, name=None, layout=None, sizes=None, text=None):
+    f, modules = load(path, text)
     return elaborate(f, modules, cat, name or os.path.splitext(os.path.basename(path))[0],
                      layout, sizes)
 
