@@ -565,6 +565,9 @@ def s_report_rates(ctx, args):
     for factory, flat in ctx.flats.items():
         model = ctx.model(factory)
         lines += rates.report(model, factory).splitlines() + [""]
+        from . import circuits
+        lim = circuits.limit_lines(flat)
+        lines += [f"limits {factory}:"] + [f"  {ln}" for ln in lim] + [""] if lim else []
         lines += _dnp_lines(flat, factory)
         for text, ok, value, target, op in model.asserts:
             if not ok and not again:
@@ -2300,7 +2303,7 @@ def s_cover_robots(ctx, args):
     if ctx.surface is not None and ctx.surface.free:
         return ["cover robots: a free surface revives its ghosts, no robots build here; nothing "
                 "placed (a logistic chest or a logistic= gate needs a Roboport of the design: "
-                "floorplan's no-robots lines name the gates outside every logistic area)"], []
+                "floorplan's logistic-out-of-range lines name the gates outside every one)"], []
     storage = None
     infra = _infra(ctx)
     places = ctx.surface.places if ctx.surface is not None else {}
@@ -2758,6 +2761,19 @@ def s_report_checks(ctx, args):
     if ctx.composed is not None:
         checks += _invariant_checks(ctx.surface.name, ctx.composed.problems)
     run = [(step, c) for step, c in ctx.checks] + [("report_checks", c) for c in checks]
+    # 90-keep: every limited hand and what it feeds, so a review sees the stock path has the
+    # limit and the path to another maker has none
+    from . import circuits
+    for factory, lay in ctx.layouts.items():
+        for k, cond, feeds in circuits.limited_hands(ctx.flats[factory], lay, ctx.cat):
+            lines.append(f"  limit     {factory} {k}: {cond} -> {feeds}")
+    dead = [c for _step, c in run if c.code == "logistic-out-of-range"]
+    if dead:
+        # Rory 2026-11-22: "logistic logic out of logistic range should be a loud problem"
+        lines.insert(1, f"!! LOGISTIC OUT OF RANGE: {len(dead)} logistic condition"
+                        f"{'s' if len(dead) != 1 else ''} outside every logistic area never "
+                        "fire: " + ", ".join(c.where.split(" ")[-1] for c in dead[:6])
+                        + (" ..." if len(dead) > 6 else ""))
     codes = {}
     for _step, c in run:
         codes[c.code] = codes.get(c.code, 0) + 1
@@ -3652,8 +3668,11 @@ def _steps(ctx, script, lines, first, last, width, written, notes, timings):
             _write_checkpoint(ctx, ln.cmd, lines[:i + 1])
         stops = [] if ln.later else _stopping(ctx, checks)
         head = report[0] if report else ""
+        dead = sum(1 for c in ([c for _s, c in ctx.checks] if ln.cmd == "report_checks"
+                               else checks) if c.code == "logistic-out-of-range")
         summary = (f"[{i + 1:>2}/{width}] {ln.text:<44} {head[:70]}"
                    + (f"  ({len(checks)} check lines)" if checks else "")
+                   + (f"  !! LOGISTIC OUT OF RANGE: {dead} never fire" if dead else "")
                    + (f"  [{took:.0f} s]" if took >= SLOW_STEP else ""))
         ctx.log.append(summary)
         echo(summary)

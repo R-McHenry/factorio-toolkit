@@ -55,8 +55,11 @@ class CheckReachTest(unittest.TestCase):
                      _placed("gate", "inserter", 40.5, 0.5, {"logistic": "construction-robot<20"}),
                      _placed("box2", "requester-chest", 30.5, 0.5))
         _lines, checks = robots.check_reach(s, self.STAND, CAT)
-        bad = {c.where.split("/")[-1]: c.msg for c in checks if c.code == "no-robots"}
-        self.assertEqual(set(bad), {"gate", "box2"})
+        bad = {c.where.split("/")[-1]: c.msg for c in checks
+               if c.code in ("no-robots", "logistic-out-of-range")}
+        self.assertEqual({c.where.split("/")[-1]: c.code for c in checks},
+                         {"gate": "logistic-out-of-range", "box2": "no-robots"})
+        self.assertIn("LOGISTIC OUT OF RANGE", bad["gate"])
         self.assertIn("logistic= gate reads no network", bad["gate"])
         self.assertIn("robots will not serve it", bad["box2"])
 

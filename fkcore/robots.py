@@ -37,9 +37,8 @@ is the one holding a roboport outside every plot (shared infra: the kit's). Each
 logistic chests must be inside a square of the main network, and each of its entities inside the
 main network's construction area, else a ``no-robots`` check line (never a gate). Pure, stdlib only.
 
-90-keep (2026-11-22): an entity with a logistic condition (``logistic=``: a ``keep=`` hand, a
-``set ...: logistic=``) reads the logistic network it stands in, and outside every logistic
-square it reads none and stays off. :func:`cover_robots` covers such entities like chests, and
+90-keep (2026-11-22): an entity with a logistic condition (``set ...: logistic=``) reads the
+logistic network it stands in, and outside every logistic square it reads none and stays off. :func:`cover_robots` covers such entities like chests, and
 :func:`check_surface` names each one outside every roboport's square (:func:`check_gates`), with
 or without a main network, so a free surface, where the cover step places nothing, gets the line.
 """
@@ -57,8 +56,14 @@ from .elaborate import Check
 from .fkp import Entity, natural_key
 
 __all__ = ["LOGISTIC_CHESTS", "RobotReport", "cover_robots", "apply_robots", "networks",
-           "served", "check_surface", "check_gates", "is_gate", "reach", "lua_roboports",
+           "served", "check_surface", "check_gates", "is_gate", "OUT_OF_RANGE", "LOUD", "reach",
+           "lua_roboports",
            "lua_standing", "Standing", "StandingReport", "report", "minimal"]
+
+#: the check code of an entity with a logistic condition outside every logistic area (90-keep,
+#: Rory 2026-11-22: "logistic logic out of logistic range should be a loud problem")
+OUT_OF_RANGE = "logistic-out-of-range"
+LOUD = "LOGISTIC OUT OF RANGE"
 
 LOGISTIC_CHESTS = frozenset({"requester-chest", "passive-provider-chest", "active-provider-chest",
                              "storage-chest", "buffer-chest"})
@@ -76,7 +81,8 @@ class RobotReport:
         self.gates, self.gates_covered = gates, gates_covered
         self.served, self.storage, self.no_room = served, list(storage), no_room
         self.pinned = pinned           # of ``roboports``, the committed ones kept where they stand
-        self.checks = [Check("no-robots", key, why) for key, why in uncovered]
+        self.checks = [Check(OUT_OF_RANGE if why.startswith(LOUD) else "no-robots", key, why)
+                       for key, why in uncovered]
 
     def summary(self):
         text = f"cover {self.owner} robots: {len(self.roboports)} roboports"
@@ -108,7 +114,7 @@ def _is_own(e, owner):
 
 
 def is_gate(e):
-    """Entity ``e`` carries a logistic condition (``set ...: logistic=ITEM<N``, a ``keep=``): it
+    """Entity ``e`` carries a logistic condition (``set ...: logistic=ITEM<N``): it
     reads the logistic network it stands in, and outside every logistic square it reads none and
     stays off for good (90-keep, 11-22: Mall1's capped hands more than 25 tiles from its one
     roboport had ``logistic_network == nil`` and ``disabled_by_control_behavior``)."""
@@ -224,8 +230,8 @@ def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", ser
             chests_out.append(Entity(f"{owner}/s{k}", storage, tile[0] + 0.5, tile[1] + 0.5,
                                      None, {}))
     why = "no free 4x4 spot inside the factory's frame reaches it"
-    uncovered = [(c.key, why + (": its logistic= gate reads no network, so it never fires"
-                                if c.key in gate_keys else "")) for c in left]
+    uncovered = [(c.key, (f"{LOUD}: its logistic condition reads no network, so it never "
+                          f"fires; {why}" if c.key in gate_keys else why)) for c in left]
     left_gates = sum(1 for c in left if c.key in gate_keys)
     rep = RobotReport(owner, [e.key for e in news], len(boxes),
                       len(boxes) - (len(left) - left_gates),
@@ -661,10 +667,12 @@ def check_reach(s, standing, cat, read=""):
                    "reach them" if ports_far else "")
                 + "; a roboport within reach first, or `stop_on out-of-reach` holds the build"))
         for r in unserved:
+            gate = bool(r[4].attrs.get("logistic")) and r[1] not in LOGISTIC_CHESTS
             what = ("its logistic= gate reads no network, so it never fires"
-                    if r[4].attrs.get("logistic") else "robots will not serve it")
-            checks.append(Check("no-robots", f"{s.name} {r[0]}",
-                                f"{r[1]} at {fkp.fmt(r[2])},{fkp.fmt(r[3])} is outside every "
+                    if gate else "robots will not serve it")
+            checks.append(Check(OUT_OF_RANGE if gate else "no-robots", f"{s.name} {r[0]}",
+                                (f"{LOUD}: " if gate else "")
+                                + f"{r[1]} at {fkp.fmt(r[2])},{fkp.fmt(r[3])} is outside every "
                                 f"logistic area: {what}"))
     return lines, checks
 
@@ -686,13 +694,14 @@ def check_gates(s, cat, free=False):
     out = [e for e in gates
            if not any(_inside(float(e.x), float(e.y), x, y, r) for x, y, r in ports)]
     lines = [f"  logistic= gates: {len(gates) - len(out)}/{len(gates)} inside a logistic area "
-             f"of the design's {len(ports)} roboport{'s' if len(ports) != 1 else ''}"]
+             f"of the design's {len(ports)} roboport{'s' if len(ports) != 1 else ''}"
+             + (f"; {LOUD}: {len(out)} never fire" if out else "")]
     r = int(_radius(cat, "roboport", "logistic_radius")) if cat.has_entity("roboport") else 25
     fix = (f"put a `Roboport` in the design within {r} tiles of it (a free surface gets none "
            "from cover robots)" if free else
            f"`cover robots` lays one for it, or put a `Roboport` within {r} tiles of it")
-    checks = [Check("no-robots", f"{s.name} {e.key}",
-                    f"{e.name} at {fkp.fmt(float(e.x))},{fkp.fmt(float(e.y))} has logistic="
+    checks = [Check(OUT_OF_RANGE, f"{s.name} {e.key}",
+                    f"{LOUD}: {e.name} at {fkp.fmt(float(e.x))},{fkp.fmt(float(e.y))} has logistic="
                     f"{e.attrs['logistic']} and is outside every logistic area: it reads no "
                     f"network, so it never fires; {fix}") for e in out]
     return lines, checks

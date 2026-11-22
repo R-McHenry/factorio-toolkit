@@ -188,21 +188,23 @@ class AloneTest(AloneBase):
         self.assertFalse(any("map_gen_settings" in s for s in said))    # the edge is the lab alias's
         self.assertIn("stopped", got.lines[-1])
 
-    def test_a_build_prints_the_no_robots_lines_of_its_flow(self):
+    def test_a_build_prints_the_logistic_out_of_range_lines_of_its_flow(self):
         """90-keep: a capped hand outside every logistic area is dead in the game; the build
         alone names the first four and counts the rest."""
         from fkcore.elaborate import Check
         r, _said = self.fake()
         ctx = mock.Mock()
-        ctx.checks = [("floorplan", Check("no-robots", f"lab lab:iron/~o/i{k}", "is outside every "
+        ctx.checks = [("floorplan", Check("logistic-out-of-range", f"lab lab:iron/~o/i{k}", "is outside every "
                                           "logistic area")) for k in range(6)] + \
                      [("elaborate", Check("port", "iron", "not wired yet"))]
         with mock.patch.object(alone.flow, "run", return_value=(0, ctx)):
             got = alone.build(r, self.game, "iron")
-        shown = [ln for ln in got.lines if ln.startswith("  no-robots")]
-        self.assertEqual(len(shown), 5, got.lines)
-        self.assertEqual(shown[0], "  no-robots lab lab:iron/~o/i0: is outside every logistic area")
-        self.assertIn("no-robots: 2 more", shown[-1])
+        shown = [ln for ln in got.lines if ln.startswith("  !! ")]
+        self.assertEqual(len(shown), 6, got.lines)
+        self.assertEqual(shown[0], "  !! LOGISTIC OUT OF RANGE: 6 logistic conditions outside "
+                                   "every logistic area never fire")
+        self.assertEqual(shown[1], "  !! lab lab:iron/~o/i0: is outside every logistic area")
+        self.assertIn("!! 2 more", shown[-1])
 
     def test_a_build_on_a_surface_that_is_not_free_destroys_nothing(self):
         r, said = self.fake()

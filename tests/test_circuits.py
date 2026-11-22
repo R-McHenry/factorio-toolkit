@@ -116,40 +116,56 @@ expect spent.fill < 1 within 289 h at full_load
         self.assertIn("W.no-signal, network.ITEM or INSTANCE.no-signal", str(cm.exception))
 
 
-def chained(bbox="(18, 3)", belts="belt -> ug, bbox"):
-    """MALL with an underground-belt maker fed by the belt maker (keep=50), as malls chain."""
-    return (mall(belt=", keep=50")
+STOCK = "set belt.out -> bbox: logistic=transport-belt<50\n"
+
+
+def chained(bbox="(18, 3)", belts="belt -> ug, bbox", limit=STOCK):
+    """MALL with an underground-belt maker fed by the belt maker, as malls chain, and the belt
+    maker's stock limit written on its path into the chest."""
+    return (mall()
             .replace("net fe:    fein -> gear, circ, belt, ins, pipe",
                      "net fe:    fein -> gear, circ, belt, ins, pipe, ug")
             .replace("net belts: belt -> bbox", f"net belts: {belts}")
             .replace("@(18, 3)", f"@{bbox}")
             + "ug = Assembler<recipe=underground-belt> @(20, 2)\n"
-              "ubox = Chest<provider> @(26, 0)\nnet ugs: ug -> ubox\n")
+              "ubox = Chest<provider> @(26, 0)\nnet ugs: ug -> ubox\n" + limit)
 
 
-class KeepTest(unittest.TestCase):
-    """90-keep (11-22): keep= limits what goes into the logistic network, the hand that fills a
-    logistic chest. In the lab Mall1's belt maker (keep=200) had transport-belt<200 on both out
-    hands, the chest's and the one feeding the underground and splitter makers, which starved
-    once the network held 200 belts."""
+class StockLimitTest(unittest.TestCase):
+    """90-keep (Rory, 2026-11-22): "It should be easy and obvious that the inserter -> stock path
+    is the one that gets a limit and the inserter -> fast inserter path does not." keep= is
+    retired (in the lab Mall1's belt maker, keep=200, had transport-belt<200 on both out hands
+    and starved the underground and splitter makers at 200 belts); the limit is written on the
+    path, `set MAKER.out -> CHEST: logistic=ITEM<N`."""
 
     def hands(self, flat, lay):
         L = circuits._Layer(flat, lay, CAT)
         return {k: L.drop(k) for k, e in lay.entities.items()
                 if e.attrs.get("net") == "belts" and "inserter" in e.name}
 
-    def test_only_the_hand_into_the_chest_waits_and_the_one_feeding_a_maker_runs_free(self):
+    def test_keep_is_refused_with_the_line_to_write_for_this_machine_and_its_chest(self):
+        with self.assertRaises(ElabError) as cm:
+            flat_of(mall(belt=", keep=50"))
+        msg = str(cm.exception)
+        self.assertIn("t.fk:4", msg)
+        self.assertIn("belt: keep= is retired", msg)
+        self.assertIn("set belt.out -> bbox: logistic=transport-belt<50", msg)
+        with self.assertRaises(ElabError) as cm:                  # no chest on its nets
+            flat_of(mall(gear=", keep=50"))
+        self.assertIn("set gear.out -> CHEST: logistic=iron-gear-wheel<50", str(cm.exception))
+        self.assertIn("name the chest that stocks it", str(cm.exception))
+
+    def test_direct_into_the_chest_only_that_hand_waits_and_the_one_to_a_maker_runs_free(self):
         flat, lay, lines, cks = laid(chained())
         hands = self.hands(flat, lay)
         chest_hand, = [k for k, to in hands.items() if to == "bbox/c0"]
         self.assertGreaterEqual(len(hands), 2, hands)       # the chest's, and the way to ug
         self.assertEqual(with_attr(lay, "logistic"), {chest_hand: "transport-belt<50"})
-        self.assertIn(f"set belt.out -> bbox: logistic=transport-belt<50 on 1 hand ({chest_hand})",
-                      lines)
+        self.assertIn(f"set belt.out -> bbox: logistic=transport-belt<50 on 1 hand ({chest_hand} "
+                      "-> bbox (stock))", lines)
         self.assertEqual(cks, [])
-        self.assertEqual(checks(flat, "LIMIT"), [])
 
-    def test_a_chest_filled_from_the_shared_belt_has_the_condition_on_its_loader(self):
+    def test_a_chest_filled_from_the_shared_belt_has_the_limit_on_its_loader(self):
         flat, lay, _lines, cks = laid(chained(bbox="(26, 8)"))
         hands = self.hands(flat, lay)
         out, = [k for k, _to in circuits._Layer(flat, lay, CAT).hops_out("belt/m0")]
@@ -158,24 +174,43 @@ class KeepTest(unittest.TestCase):
         self.assertEqual(with_attr(lay, "logistic"), {loader: "transport-belt<50"})
         self.assertEqual(cks, [])
 
-    def test_with_no_logistic_chest_every_out_hand_waits_and_a_LIMIT_line_says_so(self):
-        flat, lay, lines, _cks = laid(chained(belts="belt -> ug"))
-        outs = {k for k, _to in circuits._Layer(flat, lay, CAT).hops_out("belt/m0")}
-        self.assertEqual(set(with_attr(lay, "logistic")), outs)
-        self.assertTrue(any(ln.startswith("set belt.out: logistic=transport-belt<50")
-                            for ln in lines), lines)
-        (code, where), = checks(flat, "LIMIT")
-        self.assertEqual(where, "belt")
-        msg, = [c.msg for c in flat.checks if c.code == "LIMIT"]
-        self.assertIn("keep=50: no provider, storage or buffer chest takes its transport-belt",
-                      msg)
+    def test_no_hand_of_its_own_into_the_chest_is_loud_and_limits_nothing(self):
+        # ubox is on ug's net, not on one the belt maker drives: no hand carries belts into it
+        flat, lay, _lines, cks = laid(chained(
+            limit="set belt.out -> ubox: logistic=transport-belt<50\n"))
+        self.assertEqual(with_attr(lay, "logistic"), {})
+        c, = cks
+        self.assertEqual(c.code, "no-match")
+        self.assertIn("NOTHING IS LIMITED: no hand of its own carries belt's product into ubox",
+                      c.msg)
 
-    def test_a_plain_chest_is_not_the_network(self):
-        flat, lay, _lines, _cks = laid(chained().replace("bbox  = Chest<provider>",
-                                                         "bbox  = Chest<plain>"))
-        self.assertEqual(len(checks(flat, "LIMIT")), 1)
-        self.assertEqual(set(with_attr(lay, "logistic")),
-                         {k for k, _to in circuits._Layer(flat, lay, CAT).hops_out("belt/m0")})
+    def test_a_limit_without_a_chest_names_each_hand_it_lands_on_and_what_each_feeds(self):
+        flat, lay, lines, cks = laid(chained(
+            limit="set belt.out: logistic=transport-belt<50\n"))
+        outs = [k for k, _to in circuits._Layer(flat, lay, CAT).hops_out("belt/m0")]
+        self.assertEqual(set(with_attr(lay, "logistic")), set(outs))
+        self.assertEqual(len(outs), 2)
+        c, = cks
+        self.assertEqual((c.code, c.where), ("LIMIT", "set belt.out"))
+        self.assertIn("logistic=transport-belt<50 is on every hand out of belt: ", c.msg)
+        self.assertIn("-> bbox (stock)", c.msg)
+        self.assertIn("-> the belt of net belts to ug, bbox (stock)", c.msg)
+        self.assertIn("write set belt.out -> bbox: logistic=transport-belt<50", c.msg)
+        # a maker with one consumer, its chest, draws no line (MALL's belt maker)
+        _f, _l, _lines, cks = laid(mall() + "set belt.out: logistic=transport-belt<200\n")
+        self.assertEqual(cks, [])
+
+    def test_the_review_lines_say_which_path_has_the_limit(self):
+        flat, lay, _lines, _cks = laid(chained())
+        self.assertEqual(circuits.limit_lines(flat),
+                         ["limit belt -> bbox (stock): logistic=transport-belt<50; none on belt "
+                          "-> ug"])
+        (key, cond, feeds), = circuits.limited_hands(flat, lay, CAT)
+        self.assertEqual((cond, feeds), ("logistic=transport-belt<50", "bbox (stock)"))
+        flat = flat_of(chained(limit="set belt.out: logistic=transport-belt<50\n"))
+        self.assertEqual(circuits.limit_lines(flat),
+                         ["limit belt -> every consumer (ug, bbox (stock)): "
+                          "logistic=transport-belt<50"])
 
 
 class SetPropsTest(unittest.TestCase):
@@ -187,14 +222,16 @@ class SetPropsTest(unittest.TestCase):
                                       + "set belt.out: logistic=transport-belt<200\n")
         self.assertEqual(with_attr(lay, "logistic"), {"~belts/i0": "transport-belt<200"})
         self.assertEqual(lay.wires, [])                    # the network counts: no wire
-        self.assertIn("set belt.out: logistic=transport-belt<200 on 1 hand (~belts/i0)", lines)
+        self.assertIn("set belt.out: logistic=transport-belt<200 on 1 hand (~belts/i0 -> bbox "
+                      "(stock))", lines)
         self.assertEqual(cks, [])
 
     def test_narrowing_to_a_chest_takes_only_that_hand(self):
         _flat, lay, lines, cks = laid(mall(ins="") + "set ins.out -> ibox: if=inserter<50\n")
         self.assertEqual(with_attr(lay, "if"), {"~inss/i0": "inserter<50"})
         self.assertEqual(lay.wirenets, {"ibox.signals": fkp.WireNet("ibox.signals", "red")})
-        self.assertIn("set ins.out -> ibox: if=inserter<50 on 1 hand (~inss/i0)", lines)
+        self.assertIn("set ins.out -> ibox: if=inserter<50 on 1 hand (~inss/i0 -> ibox (stock))",
+                      lines)
         self.assertEqual(cks, [])
 
     def test_a_set_on_the_machine_is_its_own_enable(self):
@@ -207,6 +244,7 @@ class SetPropsTest(unittest.TestCase):
         _flat, _lay, _lines, cks = laid(mall(gear="") + "set gear.out -> bbox: if=x<5\n")
         self.assertEqual([c.code for c in cks], ["no-match"])
         self.assertIn("matches no hand or machine", cks[0].msg)
+        self.assertIn("NOTHING IS LIMITED", cks[0].msg)
 
     def test_an_if_without_a_chest_to_read_is_a_check(self):
         _flat, _lay, _lines, cks = laid(mall(belt="") + "set belt.out: if=transport-belt<20\n")
@@ -226,14 +264,9 @@ class SetPropsTest(unittest.TestCase):
         gone, _l, _c = circuits.lay(flat_of(mall(belt="")), again, CAT)
         self.assertEqual(with_attr(gone, "logistic"), {})
 
-    def test_keep_and_fill_are_shorthands_that_lower_to_the_same_properties(self):
-        """keep= is the hand's logistic condition; fill= is the chest hand's if= plus the machine's
-        input hands on the same wire — the gold standard, and now just a shortening of `set`."""
-        _flat, lay, lines, cks = laid(mall(belt=", keep=50"))
-        self.assertEqual(with_attr(lay, "logistic"), {"~belts/i0": "transport-belt<50"})
-        self.assertIn("set belt.out -> bbox: logistic=transport-belt<50 on 1 hand (~belts/i0)",
-                      lines)
-        self.assertEqual(cks, [])
+    def test_fill_is_a_shorthand_that_lowers_to_the_same_properties(self):
+        """fill= is the chest hand's if= plus the machine's input hands on the same wire, a
+        shortening of `set` (keep= is retired: StockLimitTest)."""
         _flat, lay, lines, cks = laid(mall(ins=", fill=50"))
         # the chest hand and every hand that feeds the machine, all on the chest's wire (3.9.5:
         # a link may take more than one hand, so they are named by their nets)

@@ -112,19 +112,22 @@ class LogisticGateTest(unittest.TestCase):
         _lay, rep = robots.apply_robots(fkp.loads(GATED), CAT, keep_out=every)
         self.assertEqual((rep.gates, rep.gates_covered), (2, 0))
         msgs = {c.where: c.msg for c in rep.checks}
-        self.assertEqual({c.code for c in rep.checks}, {"no-robots"})
-        self.assertIn("its logistic= gate reads no network, so it never fires", msgs["m/i1"])
+        self.assertEqual({c.where: c.code for c in rep.checks},
+                         {"m/c0": "no-robots", "m/i0": "logistic-out-of-range",
+                          "m/i1": "logistic-out-of-range"})
+        self.assertIn("LOGISTIC OUT OF RANGE: its logistic condition reads no network, so it "
+                      "never fires", msgs["m/i1"])
         self.assertNotIn("gate", msgs["m/c0"])
 
     def test_the_surface_check_names_a_gate_outside_every_logistic_area(self):
         one = fkp.loads(GATED + "e m/port roboport 6,6\n")       # as designed: one Roboport
         lines, checks = robots.check_surface(lab_surface(one), CAT, free=True)
         self.assertIn("nothing to judge against", lines[0])       # the chests, as before
-        self.assertIn("  logistic= gates: 1/2 inside a logistic area of the design's 1 roboport",
-                      lines)
+        self.assertIn("  logistic= gates: 1/2 inside a logistic area of the design's 1 roboport; "
+                      "LOGISTIC OUT OF RANGE: 1 never fire", lines)
         c, = checks
-        self.assertEqual((c.code, c.where), ("no-robots", "lab lab:t/m/i1"))
-        self.assertIn("long-handed-inserter at 70.5,3.5 has logistic=iron-chest<20 and is outside "
+        self.assertEqual((c.code, c.where), ("logistic-out-of-range", "lab lab:t/m/i1"))
+        self.assertIn("LOGISTIC OUT OF RANGE: long-handed-inserter at 70.5,3.5 has logistic=iron-chest<20 and is outside "
                       "every logistic area: it reads no network, so it never fires", c.msg)
         self.assertIn("put a `Roboport` in the design within 25 tiles", c.msg)
 
@@ -162,7 +165,8 @@ class LogisticGateTest(unittest.TestCase):
             text = fh.read()
         self.assertIn("2 roboports; 1/1 logistic chests inside a logistic area; 1/1 logistic= "
                       "gates inside one", text)
-        self.assertEqual([c for _s, c in ctx.checks if c.code == "no-robots"], [])
+        self.assertEqual([c for _s, c in ctx.checks
+                          if c.code in ("no-robots", "logistic-out-of-range")], [])
         # the same design on a free surface: cover robots places nothing, the floorplan says so
         with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write("surface nauvis\nfree\nterrain none\nplace gears = gears plot 0,0 80x16\n")
@@ -172,8 +176,15 @@ class LogisticGateTest(unittest.TestCase):
                 os.remove(os.path.join(d, name))
         code, ctx = flow.run(script, cat=CAT, echo=lambda _l: None)
         self.assertEqual(code, 0, ctx.log)
-        dead = [c for _s, c in ctx.checks if c.code == "no-robots"]
+        dead = [c for _s, c in ctx.checks if c.code == "logistic-out-of-range"]
         self.assertEqual(len(dead), 1, dead)
+        self.assertTrue(any("!! LOGISTIC OUT OF RANGE: 1 never fire" in ln for ln in ctx.log),
+                        ctx.log)                                  # the step's one-line summary
+        with open(os.path.join(d, "out", "report_checks.txt"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("!! LOGISTIC OUT OF RANGE: 1 logistic condition outside every logistic "
+                      "area never fire", text)
+        self.assertIn("  limit     gears ", text)
         self.assertIn("has logistic=iron-gear-wheel<50 and is outside every logistic area",
                       dead[0].msg)
         self.assertIn("put a `Roboport` in the design", dead[0].msg)
