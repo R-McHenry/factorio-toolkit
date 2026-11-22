@@ -2,14 +2,19 @@
 apply, look --source world, alerts, stats, chart, read-terrain and the game-link commands below
 use the game link, and only with FK_LINK=on)
 
-    check FILE.fk                         netlist checks (report lines, never a gate)
+    check FILE.fk [--module NAME]         netlist checks (report lines, never a gate)
     rates FILE.fk [--unbounded NET,...] [--share appetite|level] [--chain INST,...]
-          [--hand N] [--bulk-hand N]
+          [--hand N] [--bulk-hand N] [--module NAME]
                                           the nominal rate model and its asserts; n=auto rows
                                           sized first, as the build's size step sizes them;
                                           then the routed rates on FILE.fkp as last laid out
                                           (lanes and inserters: too-thin, WRONG-LANE), when it has
-                                          routes
+                                          routes. A file that places nothing and defines a sealed
+                                          module (rates and check): that module alone, as fk
+                                          alone builds it, each open in-port an unlimited supply
+                                          and each open out-port a sink (the first line says so);
+                                          of several sealed modules the one named like the file,
+                                          else --module NAME
     plan ITEM RATE | plan ITEM --machines N [--asm A] [--furnace F] [--mining-productivity L]
          [--recipe ITEM=RECIPE,...] [--raw ITEM,...]
                                           the other way round: the machines, furnaces and
@@ -115,6 +120,13 @@ use the game link, and only with FK_LINK=on)
          run N | until T | place FILE @X,Y | paste FILE @X,Y | remove AREA | decon AREA |
          play SCRIPT | env      the speedrun planner: the run's own map on this machine, paused
                                           between actions (fkcore.sim)
+    sim GAME_DIR game CMD ARGS...         any game command below or above (lab, alone, standin,
+                                          measure, lua, tech, research, recipes, stock, look,
+                                          request, robots, stats, ...) on the planner: its link,
+                                          GAME_DIR as the command's, the command's own output and
+                                          exit code; a relative --file is read from GAME_DIR (else
+                                          from where you stand). While a play runs, reads and lua
+                                          go through and what changes the game waits
     lab GAME_DIR NAME --copy-ore X0,Y0,X1,Y1 [--to X,Y] | --ore R --area X0,Y0,X1,Y1
          [--amount N] | --clear-ore       ore on NAME's slot: the world's, copied, or made
     fresh GAME_DIR --area X0,Y0,X1,Y1     belts there that carry items their net doesn't are
@@ -1882,6 +1894,18 @@ def _sim(a, cat):
         elif v == "explore-game":
             # fk sim game CMD ... in explore mode: the command into the episode's trajectory
             s.explore_game(json.loads(one("JSON")))
+        elif v == "game":
+            # 92-sim-cli: any game command on the planner, its output and exit code as they are.
+            # While a play runs: what only reads goes through, and so does lua (said on stderr:
+            # what a chunk changes, the play's checkpoints do not know); the rest waits
+            if not simmod.game_reads(rest) and pb.running():
+                if rest[:1] == ["lua"]:
+                    print(f"sim: a play is running ({pb.where(pb.running())}): this Lua runs on "
+                          "its game between two of its ticks; what it changes, the play's "
+                          "checkpoints do not know", file=sys.stderr)
+                else:
+                    pb.refuse_if_running(f"fk sim game {' '.join(rest[:1])}")
+            return simmod.game_run(s, rest, cwd=os.getcwd())
         elif v == "env":
             print(json.dumps(s.env()))
         elif v == "add-save":
@@ -1890,7 +1914,8 @@ def _sim(a, cat):
             print(s.add_save(rest[0], rest[1]))
         else:
             raise simmod.SimError(f"fk sim {v}: start, stop, status, kickoff, save, load, saves, speed, "
-                                  "run, until, place, paste, remove, decon, play, read, explore")
+                                  "run, until, place, paste, remove, decon, play, read, explore, "
+                                  "game CMD ARGS... (any game command on the planner), env")
     except (simmod.SimError, OSError, link.LinkError, ValueError) as exc:
         print(f"sim: {exc}", file=sys.stderr)
         return 2
@@ -2410,6 +2435,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check")
     c.add_argument("file")
+    c.add_argument("--module", default=None, metavar="NAME",
+                   help="a file that places nothing: which of its sealed modules to check alone")
     ms = sub.add_parser("migrate-surface", description="write the world design (the root .fk) from "
                                                        "a game codebase's place lines, and add "
                                                        "`design` to its surface file (2.0.43, "
@@ -2472,6 +2499,8 @@ def main(argv=None):
     ct.add_argument("file")
     r = sub.add_parser("rates")
     r.add_argument("file")
+    r.add_argument("--module", default=None, metavar="NAME",
+                   help="a file that places nothing: which of its sealed modules to model alone")
     r.add_argument("--unbounded", default="")
     r.add_argument("--share", default="appetite", choices=("appetite", "level"))
     r.add_argument("--chain", default="")
@@ -3080,6 +3109,9 @@ def main(argv=None):
         print(ch)
         return 0
     flat = _flat(a.file)
+    alone_title = None
+    if a.cmd in ("rates", "check"):
+        flat, alone_title = _module_alone(a, flat, cat)
     if a.cmd in ("explain", "unfold"):
         previous = fkp.load(_fkp_path(a.file)) if os.path.exists(_fkp_path(a.file)) else None
         lay, notes = expand.expand_factory(flat, cat, previous)
@@ -3103,9 +3135,14 @@ def main(argv=None):
               "entities pinned, every key kept")
         return 0
     if a.cmd == "check":
-        print(f"check {flat.name}: {len(flat.machines)} machines, {len(flat.nets)} nets, "
-              f"{len(flat.checks)} check lines")
-        for line in flat.checks:
+        checks = flat.checks
+        if alone_title:
+            # the module alone: its open ports are the premise, not a finding
+            checks = [c for c in checks if not (getattr(c, "code", "") == "port"
+                                                and "not wired yet" in getattr(c, "msg", ""))]
+        print(f"check {alone_title or flat.name}: {len(flat.machines)} machines, "
+              f"{len(flat.nets)} nets, {len(checks)} check lines")
+        for line in checks:
             print(f"  {line}")
         from .elaborate import advice
         for line in advice(flat):
@@ -3132,7 +3169,8 @@ def main(argv=None):
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    title = flat.name + (f" (unbounded: {', '.join(unbounded)})" if unbounded else "")
+    title = (alone_title or flat.name) + (f" (unbounded: {', '.join(unbounded)})"
+                                          if unbounded else "")
     sizing = getattr(flat, "_sizing", None)
     if sizing is not None:
         sz, note = sizing
@@ -3153,12 +3191,43 @@ def main(argv=None):
             return 2
         print()
         print("\n".join("  " + line for line in rates.chain(model, path)))
-    if flat.checks:
+    checks = flat.checks
+    if alone_title:
+        checks = [c for c in checks if not (getattr(c, "code", "") == "port"
+                                            and "not wired yet" in getattr(c, "msg", ""))]
+    if checks:
         print("\n  checks")
-        for line in flat.checks:
+        for line in checks:
             print(f"  {line}")
+    if alone_title:
+        stem = os.path.splitext(os.path.basename(a.file))[0]
+        print(f"\n  no routed rates for a module alone: fk lab {stem} builds it with those "
+              f"stand-ins, and fk lab {stem} --measure 60 shows this model beside the game")
+        return 0
     _routed_rates(a, flat, model, cat)
     return 0
+
+
+def _module_alone(a, flat, cat):
+    """``fk rates`` / ``fk check`` on a file that places nothing and defines a sealed module:
+    that module alone, as ``fk alone`` builds it (``alone.flat_alone``), each open in-port an
+    unlimited supply and each open out-port a sink (``rates.open_ports``). -> (the flat to
+    model, the report's title) or (``flat``, None) for a file modelled as written."""
+    from . import alone
+    want = getattr(a, "module", None)
+    if flat.insts and not want:
+        return flat, None
+    try:
+        got = alone.flat_alone(a.file, cat, want)
+    except (alone.AloneError, FkSyntaxError, ElabError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(2)
+    if got is None:
+        return flat, None
+    alone_flat, mod = got
+    view, ins, outs = rates.open_ports(alone_flat)
+    return view, (f"{mod} alone ({os.path.basename(a.file)} places nothing: its sealed module as "
+                  f"fk alone builds it, {rates.open_ports_line(ins, outs)})")
 
 
 def _routed_rates(a, flat, model, cat):

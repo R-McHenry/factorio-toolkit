@@ -36,6 +36,11 @@ RAW = {
 }
 
 
+def _read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
 class SupplyTest(unittest.TestCase):
     def setUp(self):
         self.sup = supply.from_raw(RAW)
@@ -71,7 +76,7 @@ class SupplyTest(unittest.TestCase):
                                  ("short-stock", "electric-mining-drill"),
                                  ("short-stock", "transport-belt")])
         lock = next(c for c in checks if c.where == "recipe automation-science-pack")
-        self.assertIn("craft lab x1", lock.msg)
+        self.assertIn("trigger: craft lab", lock.msg)
 
     def test_research_line(self):
         loud = supply.research_line(self.sup.research)
@@ -88,7 +93,54 @@ class SupplyTest(unittest.TestCase):
             {"name": "logistic-science-pack", "amount": 1}])),
             "40 automation-science-pack + 40 logistic-science-pack")
         self.assertEqual(supply.cost_text(tech("x", 0, [], {"type": "craft-item", "item": "lab",
-                                                            "count": 1})), "craft lab x1")
+                                                            "count": 1})), "trigger: craft lab")
+        # 92-sim-cli: what Factorio 2.1 gives per trigger type, as the planner read it
+        for trig, text in (
+                ({"type": "mine-entity", "entities": ["crude-oil"]}, "mine crude-oil"),
+                ({"type": "craft-item", "item": "iron-plate", "count": 50}, "craft 50 iron-plate"),
+                ({"type": "build-entity", "entity": "asteroid-collector"},
+                 "build asteroid-collector"),
+                ({"type": "capture-spawner"}, "capture a spawner"),
+                ({"type": "create-space-platform"}, "create a space platform"),
+                ({"type": "send-item-to-orbit", "item": "iron-plate"},
+                 "send iron-plate to orbit"),
+                ({"type": "craft-fluid", "fluid": "steam", "count": 100}, "make 100 steam"),
+                ({"type": "mine-entity", "entities": ["a", "b", "c", "d", "e"]},
+                 "mine a or b or c (or 2 more)"),
+                ({"type": "new-kind", "item": "x"}, "new-kind x"),
+                ({"type": "mine-entity"}, "mine-entity")):
+            self.assertEqual(supply.trigger_text(trig), text)
+            self.assertEqual(supply.cost_text(tech("x", 0, [], trig)), "trigger: " + text)
+
+    def test_trigger_line_names_what_it_mines(self):
+        """92-sim-cli: `fk tech oil-processing` said `cost mine  x1` (2.1's mine-entity trigger names
+        entities, not an entity)."""
+        t = tech("oil-processing", 0, [], {"type": "mine-entity", "entities": ["crude-oil"]})
+        t["prerequisites"] = [{"name": "oil-gathering", "researched": False}]
+        out = supply.tech_lines({"asks": [{"asked": "oil-processing", "kind": "tech",
+                                           "techs": [t]}]})
+        self.assertEqual(out[0], "  tech oil-processing: NOT researched; trigger: mine crude-oil "
+                                 "(no packs); research first: oil-gathering")
+
+    def test_lua_reads_what_2_1_has(self):
+        """92-sim-cli: a 2.1 recipe has `categories` and no `category` (`fk recipes NAME` stopped on
+        "LuaRecipe doesn't contain key category"); a mine-entity trigger has `entities`."""
+        import re
+        from fkcore import learn, techcost
+        lua = supply.lua_recipes("player", ["requester-chest"], "t")
+        self.assertIn("local function rcats(r)", lua)
+        self.assertIn("pcall(function() return r.category end)", lua)
+        self.assertIn("r.categories", lua)
+        self.assertIn("tr.entities", lua)
+        # no bare read of .category on a recipe outside a pcall, in any of the three chunks
+        for name, text in (("supply", lua), ("techcost", techcost.LUA_DUMP),
+                           ("learn", _read(learn.__file__))):
+            for line in text.splitlines():
+                if re.search(r"\br\.category\b", line):
+                    self.assertTrue("pcall" in line or "g(r, 'category') and" in line,
+                                    f"{name}: {line.strip()}")
+        self.assertIn("tr.entities", techcost.LUA_DUMP)
+        self.assertIn("tr.entities", supply.lua_add_research("player", "nauvis", ["x"]))
 
     def test_tech_lines(self):
         data = {"asks": [{"asked": "electric-mining-drill", "kind": "recipe",
@@ -116,7 +168,7 @@ class SupplyTest(unittest.TestCase):
                                      "research": RAW["research"]})
         self.assertTrue(av[0].startswith("research available now: 2"))   # the footer has the state
         self.assertIn("automation-science-pack", av[1])     # a trigger first: nothing to wait for
-        self.assertIn("craft lab x1", av[1])
+        self.assertIn("trigger: craft lab", av[1])
 
     def test_the_lua_is_safe(self):
         for lua in (supply.lua_read("player", "nauvis", ["transport-belt"], ["lab"], "t"),

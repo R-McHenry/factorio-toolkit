@@ -55,7 +55,8 @@ from . import surface as surfacemod
 
 __all__ = ["AloneError", "Built", "DEFAULTS", "SCRIPT", "SLOT", "PAD", "workspace", "slots",
            "slot_of", "cells", "prepare", "build", "measure_alone", "clear", "layout",
-           "surface_of", "props_of", "lua_clear", "box"]
+           "surface_of", "props_of", "lua_clear", "box", "wrap_text", "module_alone",
+           "flat_alone"]
 
 LAB = "lab"
 SLOT = 200                         # tiles a cell spans; a slot is one or more cells each way
@@ -274,9 +275,7 @@ def prepare(game, name, src=None, size=None, surface=LAB):
     if alone is not None:
         mod, _size = alone
         with open(os.path.join(ws, f"{WRAP}.fk"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(f"# {WRAP}.fk (fkcore.alone): {mod} from {module}.fk alone, {PAD} tiles round "
-                     f"it for its ports' stand-ins\nimport {mod} from \"{module}.fk\"\n"
-                     f"{re.sub(r'[^a-z0-9_]', '_', mod.lower())} = {mod} @({PAD}, {PAD})\n")
+            fh.write(wrap_text(mod, f"{module}.fk"))
         module = WRAP
     with open(os.path.join(ws, f"{surface}.surface"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"# {surface}.surface (fkcore.alone): {name} from "
@@ -292,6 +291,59 @@ def prepare(game, name, src=None, size=None, surface=LAB):
     with open(os.path.join(ws, f"{surface}.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(script)
     return ws, (x, y, w, h)
+
+
+def wrap_text(mod, file):
+    """The source of ``alone_wrap.fk``: sealed module ``mod`` of ``file`` (beside it) placed once,
+    PAD tiles in, as instance ``mod`` in lower case."""
+    return (f"# {WRAP}.fk (fkcore.alone): {mod} from {file} alone, {PAD} tiles round "
+            f"it for its ports' stand-ins\nimport {mod} from \"{file}\"\n"
+            f"{re.sub(r'[^a-z0-9_]', '_', mod.lower())} = {mod} @({PAD}, {PAD})\n")
+
+
+def module_alone(path, want=None):
+    """The sealed module ``fk rates FILE.fk`` and ``fk check FILE.fk`` model alone when the file
+    places nothing: the one ``fk alone`` would build from it. -> (module, (w, h)), or None for a
+    file with instances of its own or with no sealed module. The file's one sealed module; of
+    several, the one named ``want`` (``--module``), else the one named like the file (any case),
+    as ``fk alone STEM`` picks it; otherwise an AloneError that lists them."""
+    from . import lang
+    stem = os.path.splitext(os.path.basename(path))[0]
+    got = _sealed_alone(path, want or stem)
+    if got is not None and (want is None or got[0].lower() == want.lower()):
+        return got
+    try:
+        with open(path, encoding="utf-8") as fh:
+            f = lang.parse(fh.read(), path)
+    except (OSError, lang.FkSyntaxError):
+        return None
+    sealed = sorted(n for n, m in f.modules.items() if m.size is not None)
+    if f.body.insts or not sealed:
+        if want:
+            raise AloneError(f"--module {want}: {os.path.basename(path)} "
+                             + ("places instances of its own, so it is modelled as written"
+                                if f.body.insts else "defines no sealed module"))
+        return None
+    if want:
+        raise AloneError(f"--module {want}: {os.path.basename(path)} defines the sealed modules "
+                         f"{', '.join(sealed)}")
+    raise AloneError(f"{os.path.basename(path)} places nothing and defines {len(sealed)} sealed "
+                     f"modules ({', '.join(sealed)}), none named like the file: --module NAME "
+                     "says which one to model alone")
+
+
+def flat_alone(path, cat, want=None):
+    """``path``'s sealed module alone (``module_alone``), elaborated through the wrapper ``fk
+    alone`` writes (not written here). -> (Flat, module name), or None when the file is modelled
+    as written."""
+    from .elaborate import elaborate_file
+    got = module_alone(path, want)
+    if got is None:
+        return None
+    mod, _size = got
+    wrap = os.path.join(os.path.dirname(os.path.abspath(path)), f"{WRAP}.fk")
+    flat = elaborate_file(wrap, cat, name=mod, text=wrap_text(mod, os.path.basename(path)))
+    return flat, mod
 
 
 def _sealed_alone(path, name):
@@ -455,6 +507,17 @@ def measure_alone(r, game, name, seconds, cat=None, surface=LAB):
     model (``fkcore.measure``). -> the report lines."""
     ctx = layout(game, name, surface, cat)
     x, y, w, h = slots(game, surface)[name]
-    models = {f: rates.solve(flat) for f, flat in ctx.flats.items()}
+    # the model beside the game: each open port of a sealed module as its stand-in is (an
+    # unlimited supply at an in-port, a sink at an out-port); with the ports left open every
+    # machine behind one modelled 0.00 and had no ratio
+    models, ins, outs = {}, [], []
+    for f, flat in ctx.flats.items():
+        view, i_, o_ = rates.open_ports(flat)
+        models[f] = rates.solve(view)
+        ins += i_
+        outs += o_
     got = measure.measure(r, ctx.composed, ctx.cat, box(x, y, w, h), ctx.flats, models, seconds)
-    return [f"alone {name} on {surface} (slot {x},{y}):"] + got.lines()
+    lines = got.lines()
+    if ins or outs:
+        lines.insert(1, "  model: " + rates.open_ports_line(ins, outs))
+    return [f"alone {name} on {surface} (slot {x},{y}):"] + lines

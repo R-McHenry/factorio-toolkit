@@ -104,8 +104,20 @@ class LogisticGateTest(unittest.TestCase):
         _lay, rep = robots.apply_robots(fkp.loads(GATED), CAT, gates=set())   # the source has none
         self.assertEqual((len(rep.roboports), rep.gates), (1, 0))
         dnp = GATED.replace("logistic=iron-chest<20", "logistic=iron-chest<20 dnp=1")
-        _lay, rep = robots.apply_robots(fkp.loads(dnp), CAT)
-        self.assertEqual((len(rep.roboports), rep.gates), (1, 1))
+        # a DNP gate is laid out for like a DNP chest (91-stage-cover): its roboport stands
+        # where the full design has it, DNP while only DNP things need it, and no line is drawn
+        lay, rep = robots.apply_robots(fkp.loads(dnp), CAT)
+        self.assertEqual((len(rep.roboports), rep.dnp, rep.gates, rep.gates_covered, rep.checks),
+                         (2, 1, 1, 1, []))
+        full, _rep = robots.apply_robots(fkp.loads(GATED), CAT)
+        where = lambda l: sorted((e.x, e.y) for e in l.entities.values() if e.name == "roboport")
+        self.assertEqual(where(lay), where(full))
+        self.assertEqual(sorted(bool(e.attrs.get("dnp")) for e in lay.entities.values()
+                                if e.name == "roboport"), [False, True])
+        _lines, checks = robots.check_surface(lab_surface(fkp.loads(dnp)), CAT, free=True)
+        self.assertEqual([c.where for c in checks], ["lab lab:t/m/i0"])    # the built one only
+        _lay, rep = robots.apply_robots(fkp.loads(dnp), CAT, trim=False)
+        self.assertEqual((len(rep.roboports), rep.dnp), (2, 0))
 
     def test_a_gate_no_spot_reaches_is_a_no_robots_line(self):
         every = {(x, y) for x in range(80) for y in range(12)}

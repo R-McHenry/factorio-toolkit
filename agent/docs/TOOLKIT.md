@@ -13,8 +13,8 @@ Design, on paper (no game):
 
 | command | example | chapter |
 |---|---|---|
-| `fk check FILE.fk` | `fk check gears.fk`: the netlist checks (`no-feed`, `no-taker`, `cannot-carry`, ...) and the advice lines (`row-cell`, `gate-auto`, `limited-why`) | 1 |
-| `fk rates FILE.fk [--hand N]` | `fk rates gears.fk`: every machine's utilization, every net's supply and demand, `BUFFER` lines; after a build the routed rates as laid | 1, 4 |
+| `fk check FILE.fk [--module NAME]` | `fk check gears.fk`: the netlist checks (`no-feed`, `no-taker`, `cannot-carry`, ...) and the advice lines (`row-cell`, `gate-auto`, `limited-why`); a file that only defines a sealed module is checked as that module alone | 1 |
+| `fk rates FILE.fk [--hand N] [--module NAME]` | `fk rates gears.fk`: every machine's utilization, every net's supply and demand, `BUFFER` lines; after a build the routed rates as laid. A file that places nothing and defines a sealed module (`mall.fk`: `module Mall1 size 46x30 { port fe : in iron-plate ... }`) is modelled as that module alone, the one `fk alone` builds from it: each open in-port an unlimited supply, each open out-port a sink, and the first line says so and names the ports. Of several sealed modules it takes the one named like the file, else `--module NAME` says which. `fk lab NAME --measure S` shows the same model beside the measured numbers | 1, 4 |
 | `fk plan ITEM RATE \| --machines N` | `fk plan automation-science-pack 1/s`: the machines, furnaces and drills a rate takes, down to the ore; `--asm`, `--furnace`, `--mining-productivity N`, `--recipe ITEM=RECIPE`, `--raw ITEM,...` | 5 |
 | `fk explain FILE.fk INST \| NET` | `fk explain gears.fk gears`: one instance as its entities and where its belts attach; one net and what limits it | 7 |
 | `fk contract FILE.fk` | `fk contract busbase.fk`: every sealed module's ports with the rates they need and get | 8, 12 |
@@ -400,6 +400,33 @@ tweak it; leave `apply` out while you design.
   pole are both 1x1, so one fits wherever the other does: the ladder matters between a 2x2 pole
   and a 1x1 one, from a small pole's reach to a medium's, or where a medium's wider supply would
   reach another power domain.
+- The committed poles and roboports are the grid: a build keeps each one where it stands while
+  its tiles are free, inside sealed modules too, and under its key. `cover power` adds a pole
+  only for a machine no standing pole powers (one maker more in a committed mall: one pole
+  more, none moved) and `cover robots` a roboport only for a chest none reaches. `--fresh` lays
+  them all anew.
+- **Stages from one design.** Build the full design first and keep its `.fkp` as the last step
+  file. For each earlier stage add a `dnp a, b, ...` line for the parts that come later, build
+  again and keep that `.fkp` as the stage's step file. Every step file then has the same rows
+  at the same places under the same keys: the stage's poles and roboports are the full
+  design's, and no pole is laid for the stage alone, so a later step's paste under the same
+  name orders nothing of an earlier one out. What differs is `dnp=1`. With `--trim on` (the
+  default) a pole that powers nothing built and joins nothing built is `dnp=1`, and so is a
+  roboport that only DNP chests need (`cover robots`: `1 only for DNP chests, laid out, not
+  built`), with the poles only it needs; a DNP pole the built part needs for power or to stay
+  one network is built. `cover power --trim off` and `cover robots --trim off` build every
+  pole and roboport in every stage: the whole grid from the first paste, at the cost of its
+  poles then. The same holds built the other way round (a stage first, then fewer `dnp`
+  lines): poles and roboports stay and only lose `dnp=1`. `hands minimize` is not part of
+  this: built stage-first it can pick a slower inserter for a stage's smaller flow, which the
+  next step's paste then replaces.
+- A design can plan its own power: `Pole` instances in the `.fk` (in a module or at the top
+  level) are the design's and no step moves them. `cover power` counts them and adds a pole
+  only where they leave a machine unpowered or two networks apart, without saying which
+  machine it was for. `cover power --check` lays no pole and takes the cover's own out: it
+  judges the design's poles, with a `NO_POWER` line for each built machine in no supply area
+  (the nearest pole and its distance) and a `power-split` line for each network out of wire
+  reach of the first (`game\out\cover_power.txt`; `stop_on no-power` holds the build).
 - With the world's grid read (the surface's `power grid X,Y`, below), `cover power` takes that
   grid's poles near each plot as fixed roots and wires the plot's poles to them (the grid's poles
   are never laid or moved: they stand in the world). `floorplan` says which plots are on the
@@ -555,8 +582,17 @@ about 20 times real time, never the live game. `fk sim fetch [--live now]` (your
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
 blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [over]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it), `remove
-AREA | decon AREA`, `play plan.sim` (a file of actions), `game stats | look | lua | research ...` (any game
-command on the planner). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
+AREA | decon AREA`, `play plan.sim` (a file of actions), `game CMD ARGS...` (any game command on the planner: `fk sim
+game tech oil-processing`, `fk sim game lab mall`, `fk sim game lab mall --measure 60`, `fk sim
+game lua --file q.lua`, and `alone`, `standin`, `measure`, `research`, `recipes`, `stock`, `look`,
+`request`, `robots`, `stats` the same way; it prints what the command prints and ends with its exit
+code. A relative `--file` is read from `game\`, as a play script's `game lua --file` reads it, else
+from the folder you stand in. While a play runs, the commands that only read go through (`tech`,
+`recipes`, `stock`, `stats`, `look`, `robots`, `measure`, `research` with no name, `lab NAME
+--measure S`, ...) and so does `lua`, with a line saying that the play's checkpoints do not know
+what a chunk changes; a command that changes the game (`research NAME`, `lab NAME`, `standin`,
+`request`, ...) waits, as `paste` does. Without the `fk` wrapper it is `python -m fkcore sim game
+game CMD ARGS...`: the first `game` is the game folder). A `.fkp` is in its design's own tiles, so `world.fkp` goes in at the world
 plot's corner. A planner `place` or `paste` runs on the paste engine, as `fk paste` does: what
 stands is kept, another tier upgraded, settings written in place, and a file pasted again under
 the same name (`as NAME`, else the file's name) orders out what it no longer has, so a plan can

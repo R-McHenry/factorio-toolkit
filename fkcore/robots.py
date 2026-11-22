@@ -73,7 +73,7 @@ _Port = namedtuple("_Port", "key name x y plot")
 
 class RobotReport:
     def __init__(self, owner, roboports, chests, covered, uncovered, served=0, storage=(),
-                 no_room=0, pinned=0, gates=0, gates_covered=0):
+                 no_room=0, pinned=0, dnp=0, gates=0, gates_covered=0):
         self.owner, self.roboports, self.chests, self.covered, self.uncovered = (
             owner, roboports, chests, covered, uncovered)
         # 90-keep: the entities with a logistic condition (``logistic=``), which read a network
@@ -81,6 +81,7 @@ class RobotReport:
         self.gates, self.gates_covered = gates, gates_covered
         self.served, self.storage, self.no_room = served, list(storage), no_room
         self.pinned = pinned           # of ``roboports``, the committed ones kept where they stand
+        self.dnp = dnp                 # of ``roboports``, the ones only DNP chests need (91)
         self.checks = [Check(OUT_OF_RANGE if why.startswith(LOUD) else "no-robots", key, why)
                        for key, why in uncovered]
 
@@ -88,6 +89,8 @@ class RobotReport:
         text = f"cover {self.owner} robots: {len(self.roboports)} roboports"
         if self.pinned:
             text += f" ({self.pinned} kept where they stand)"
+        if self.dnp:
+            text += f" ({self.dnp} only for DNP chests, laid out, not built)"
         if self.storage or self.no_room:
             text += f", {len(self.storage)} storage chests beside them"
             if self.no_room:
@@ -122,7 +125,7 @@ def is_gate(e):
 
 
 def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", served=(),
-                 storage=None, pinned=(), gates=None):
+                 storage=None, pinned=(), trim=True, gates=None):
     """-> (new Entities: roboports keyed ``<owner>/r<k>`` and, with ``storage`` (a chest
     prototype), a storage chest beside each keyed ``<owner>/s<k>``; RobotReport). ``served``:
     [(x, y, radius)] logistic squares of the surface's network in this factory's frame.
@@ -130,22 +133,38 @@ def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", ser
     that still fits and still reaches a chest of the factory stays where it stands, and so does
     its storage chest where that still fits; new roboports go only where no kept one reaches.
     Pure: nothing of the world comes in (3.1; whether robots can reach a new roboport is the
-    diff's ``UNREACHED`` and report_bom's ``REACH`` to say). 90-keep: an entity with a logistic
-    condition is covered like a chest (:func:`is_gate`); ``gates``: their keys where the caller
-    knows them better than the layout's attributes do (the flow lays circuits after this step),
-    None to read ``logistic`` off the entities."""
+    diff's ``UNREACHED`` and report_bom's ``REACH`` to say).
+
+    91-stage-cover (staging a design with ``dnp``, 11-22): the roboports are laid for every
+    chest, the DNP ones too, so a stage has them where the full design has them; a roboport
+    that no built chest needs and that reaches a DNP chest nothing built reaches comes with
+    ``dnp=1`` (and its storage chest; ``cover power`` then leaves the poles only it needs DNP).
+    4.0.22 laid none for DNP chests and kept a committed one built while any built chest was
+    in its square (t1, 11-22: a roboport of the kit's few, for four chests of a later stage).
+    The report counts the built chests, as before. ``trim`` False: every roboport is built (the
+    network always there, as ``cover power --trim off`` keeps the grid).
+
+    90-keep: an entity with a logistic condition (``logistic=``) is covered like a chest, and a
+    DNP one like a DNP chest; the report counts the built ones apart (``gates``,
+    ``gates_covered``) and one no spot reaches is ``logistic-out-of-range``. ``gates``: their
+    keys where the caller knows them better than the layout's attributes do (the flow lays
+    circuits after this step), None to read ``logistic`` off the entities."""
     r = _radius(cat, roboport, "logistic_radius")
     ents = sorted(lay.entities.values(), key=lambda e: natural_key(e.key))
-    # 2.0.63: a DNP chest asks for no robots, and a DNP roboport serves none (never built)
-    boxes = [e for e in ents if e.name in LOGISTIC_CHESTS and not _is_own(e, owner)
-             and not e.attrs.get("dnp")]
+    # 2.0.63: a DNP chest asks for no robots, and a DNP roboport serves none (never built).
+    # 91: they are laid out for all the same (``every``, ``standing``)
+    # 90-keep: an entity with a logistic condition is covered like a chest, a DNP one like a DNP
+    # chest (laid out for; its roboport DNP while only DNP things need it)
     gated = [e for e in ents if e.name not in LOGISTIC_CHESTS and not _is_own(e, owner)
-             and not e.attrs.get("dnp")
-             and (is_gate(e) if gates is None else e.key in gates)]
+             and cat.kind(e.name) != "roboport"
+             and (bool(e.attrs.get("logistic")) if gates is None else e.key in gates)]
     gate_keys = {e.key for e in gated}
-    chests = sorted(boxes + gated, key=lambda e: natural_key(e.key))
-    existing = [e for e in ents if cat.kind(e.name) == "roboport" and not _is_own(e, owner)
-                and not e.attrs.get("dnp")]
+    every = sorted([e for e in ents if e.name in LOGISTIC_CHESTS and not _is_own(e, owner)]
+                   + gated, key=lambda e: natural_key(e.key))
+    standing = [e for e in ents if cat.kind(e.name) == "roboport" and not _is_own(e, owner)]
+    built_chests = [e for e in every if not e.attrs.get("dnp")]
+    built_ports = [e for e in standing if not e.attrs.get("dnp")]
+    chests, existing = every, standing
     outside = [c for c in chests
                if any(_inside(float(c.x), float(c.y), sx, sy, sr) for sx, sy, sr in served)]
     taken = {}
@@ -186,6 +205,71 @@ def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", ser
             and not any(_inside(float(c.x), float(c.y), float(p.x), float(p.y), r) for p in existing)
             and not any(_inside(float(c.x), float(c.y), x, y, r) for _k, _s, x, y in kept)]
     placed = []
+    left = _lay(ground, left, r, w, h, placed)
+    # 91: what is built of them. A built chest a DNP roboport of the layout alone reaches (never
+    # built) gets a roboport of its own, as before
+    def reached(c, squares):
+        return any(_inside(float(c.x), float(c.y), x, y, r) for x, y in squares)
+
+    fixed = [(float(p.x), float(p.y)) for p in built_ports]
+    need = [c for c in built_chests if c not in outside and not reached(c, fixed)]
+    lone = [c for c in need if not reached(c, [(x, y) for _k, _s, x, y in kept]
+                                           + [(x, y) for _s, x, y in placed])]
+    lone_left = _lay(ground, lone, r, w, h, placed) if lone else []
+    placed.sort(key=lambda p: (p[2], p[1]))
+    top = max([k for k, *_rest in kept] + [-1]) + 1      # new ones are numbered after the kept
+    ports = [(k, spot, x, y) for k, spot, x, y in kept] + \
+            [(top + k, spot, x, y) for k, (spot, x, y) in enumerate(placed)]
+    # a roboport goes DNP, the newest first, when every built chest is in another built square
+    # without it and it reaches a DNP chest that nothing of the layout or the surface reaches
+    asleep = set()
+    waiting = [c for c in every if c.attrs.get("dnp") and c not in outside
+               and not reached(c, [(float(p.x), float(p.y)) for p in standing])]
+    for k, _spot, x, y in sorted(ports, reverse=True) if trim else ():
+        if not _reached_any(waiting, x, y, r):
+            continue
+        rest = [(px, py) for pk, _s, px, py in ports if pk != k and pk not in asleep]
+        if all(reached(c, rest) for c in need):
+            asleep.add(k)
+    news = [Entity(f"{owner}/r{k}", roboport, _clean(x), _clean(y), None,
+                   {"dnp": 1} if k in asleep else {})
+            for k, _spot, x, y in ports]
+    chests_out, no_room = [], 0
+    if storage:
+        for k, spot, _x, _y in ports:
+            tile = kept_chests.get(k) or _beside(ground, spot, avoid)
+            if tile is None:
+                no_room += 1
+                continue
+            ground.placed.add(tile)
+            chests_out.append(Entity(f"{owner}/s{k}", storage, tile[0] + 0.5, tile[1] + 0.5,
+                                     None, {"dnp": 1} if k in asleep else {}))
+    why = "no free 4x4 spot inside the factory's frame reaches it"
+    dark = [c for c in built_chests if c in left or c in lone_left]
+    uncovered = [(c.key, (f"{LOUD}: its logistic condition reads no network, so it never "
+                          f"fires; {why}" if c.key in gate_keys else why)) for c in dark]
+    boxes = [c for c in built_chests if c.key not in gate_keys]      # the chests alone
+    dark_gates = sum(1 for c in dark if c.key in gate_keys)
+    rep = RobotReport(owner, [e.key for e in news], len(boxes),
+                      len(boxes) - (len(dark) - dark_gates), uncovered,
+                      served=sum(1 for c in outside if not c.attrs.get("dnp")
+                                 and c.key not in gate_keys),
+                      storage=[e.key for e in chests_out], no_room=no_room, pinned=len(kept),
+                      dnp=len(asleep), gates=len(built_chests) - len(boxes),
+                      gates_covered=len(built_chests) - len(boxes) - dark_gates)
+    return news + chests_out, rep
+
+
+def _reached_any(chests, x, y, r):
+    return any(_inside(float(c.x), float(c.y), x, y, r) for c in chests)
+
+
+def _lay(ground, left, r, w, h, placed):
+    """The greedy cover of :func:`cover_robots`: roboports on free spots of ``ground`` until
+    every chest of ``left`` is in a square, each the spot reaching the most chests still left
+    (ties: nearest their centre, then north, then west), appended to ``placed`` [(spot, x, y)].
+    -> the chests no free spot reaches."""
+    left = list(left)
     if left:
         cx = sum(float(c.x) for c in left) / len(left)
         cy = sum(float(c.y) for c in left) / len(left)
@@ -213,33 +297,7 @@ def cover_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", ser
         px, py = ground.centre(spot)
         placed.append((spot, px, py))
         left = [c for c in left if not _inside(float(c.x), float(c.y), px, py, r)]
-    placed.sort(key=lambda p: (p[2], p[1]))
-    top = max([k for k, *_rest in kept] + [-1]) + 1      # new ones are numbered after the kept
-    ports = [(k, spot, x, y) for k, spot, x, y in kept] + \
-            [(top + k, spot, x, y) for k, (spot, x, y) in enumerate(placed)]
-    news = [Entity(f"{owner}/r{k}", roboport, _clean(x), _clean(y), None, {})
-            for k, _spot, x, y in ports]
-    chests_out, no_room = [], 0
-    if storage:
-        for k, spot, _x, _y in ports:
-            tile = kept_chests.get(k) or _beside(ground, spot, avoid)
-            if tile is None:
-                no_room += 1
-                continue
-            ground.placed.add(tile)
-            chests_out.append(Entity(f"{owner}/s{k}", storage, tile[0] + 0.5, tile[1] + 0.5,
-                                     None, {}))
-    why = "no free 4x4 spot inside the factory's frame reaches it"
-    uncovered = [(c.key, (f"{LOUD}: its logistic condition reads no network, so it never "
-                          f"fires; {why}" if c.key in gate_keys else why)) for c in left]
-    left_gates = sum(1 for c in left if c.key in gate_keys)
-    rep = RobotReport(owner, [e.key for e in news], len(boxes),
-                      len(boxes) - (len(left) - left_gates),
-                      uncovered, served=sum(1 for c in outside if c.key not in gate_keys),
-                      storage=[e.key for e in chests_out],
-                      no_room=no_room, pinned=len(kept), gates=len(gated),
-                      gates_covered=len(gated) - left_gates)
-    return news + chests_out, rep
+    return left
 
 
 def reach(rows, standing, cat):
@@ -339,10 +397,11 @@ def _clean(v):
 
 
 def apply_robots(lay, cat, owner="robots", keep_out=(), roboport="roboport", served=(),
-                 storage=None, pinned=(), gates=None):
+                 storage=None, pinned=(), trim=True, gates=None):
     """A new Layout: ``lay`` without ``owner``'s previous roboports and storage chests, with the
     new ones (the pinned ones that stay among them)."""
-    news, rep = cover_robots(lay, cat, owner, keep_out, roboport, served, storage, pinned, gates)
+    news, rep = cover_robots(lay, cat, owner, keep_out, roboport, served, storage, pinned,
+                             trim, gates)
     out = copy.deepcopy(lay)
     out.entities = {k: e for k, e in out.entities.items() if not _is_own(e, owner)}
     if news or owner in out.covers:

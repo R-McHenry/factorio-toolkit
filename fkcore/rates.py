@@ -54,10 +54,11 @@ the designer's, and is not joined to the outside through them.
 """
 from __future__ import annotations
 
+import copy
 import dataclasses
 from dataclasses import dataclass, field
 
-__all__ = ["Model", "solve", "report", "buffer_lines"]
+__all__ = ["Model", "solve", "report", "buffer_lines", "open_ports", "open_ports_line"]
 
 INF = float("inf")
 DAMPING = 0.5
@@ -199,6 +200,48 @@ def _buffer_view(flat):
             takes=frozenset(items), sink=way in ("in", "inout"), drain=None,
             source=way in ("out", "inout"))
     return out
+
+
+def open_ports(flat):
+    """A sealed module's ports that nothing outside it is wired to, as the stand-ins of a module
+    built alone are (``fk lab``: a source at each open in-port, a sink at each open out-port).
+    -> (view, ins, outs): ``view`` is ``flat`` itself when it has none, else a copy whose open
+    in-ports are unlimited supplies of their items and whose open out-ports are unlimited sinks,
+    each an end of its net inside the module; ``ins`` and ``outs`` are their keys. ``flat`` is
+    not changed. A buffer module's ports and a bus's are left as they are."""
+    driven = {k for net in flat.nets.values() for k, _i in net.consumers}
+    drives = {k for net in flat.nets.values() for k, _i in net.drivers}
+    ins, outs, machines = [], [], dict(flat.machines)
+    for key, m in flat.machines.items():
+        way = m.extra.get("port")
+        if way not in ("in", "out") or m.extra.get("buffer"):
+            continue
+        items = list(dict.fromkeys(m.extra.get("items") or [m.extra.get("item")]))
+        extra = {k: v for k, v in m.extra.items() if k != "port"}
+        extra["open_port"] = way
+        if way == "in" and key not in driven:
+            ins.append(key)
+            machines[key] = dataclasses.replace(m, needs={}, makes={i: INF for i in items},
+                                                sink=False, source=True, drain=None, extra=extra)
+        elif way == "out" and key not in drives:
+            outs.append(key)
+            machines[key] = dataclasses.replace(m, needs={}, makes={}, takes=frozenset(items),
+                                                sink=True, source=False, drain=None, extra=extra)
+    if not ins and not outs:
+        return flat, [], []
+    view = copy.copy(flat)
+    view.machines = machines
+    return view, ins, outs
+
+
+def open_ports_line(ins, outs):
+    """What ``open_ports`` did, in words, for a report's first lines."""
+    parts = []
+    if ins:
+        parts.append(f"each open in-port an unlimited supply ({', '.join(ins)})")
+    if outs:
+        parts.append(f"each open out-port a sink ({', '.join(outs)})")
+    return "; ".join(parts) or "no open ports"
 
 
 def _is_end(flat, key, net):

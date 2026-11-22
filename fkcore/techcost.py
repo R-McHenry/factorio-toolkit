@@ -48,6 +48,13 @@ for name, t in pairs(prototypes.technology) do
     if tr.item then row.trigger_item = type(tr.item) == 'table' and tr.item.name or tr.item end
     if tr.fluid then row.trigger_item = type(tr.fluid) == 'table' and tr.fluid.name or tr.fluid end
     if tr.entity then row.trigger_item = type(tr.entity) == 'table' and tr.entity.name or tr.entity end
+    -- 2.1: a mine-entity trigger names its entities (oil-processing: {'crude-oil'}); the first
+    if not row.trigger_item and tr.entities then
+      for _, e in pairs(tr.entities) do
+        row.trigger_item = type(e) == 'table' and e.name or e
+        break
+      end
+    end
   end
   row.researched = game.forces['player'].technologies[name].researched
   techs[name] = row
@@ -67,9 +74,18 @@ for _, ty in pairs({'assembling-machine', 'furnace', 'rocket-silo'}) do
     end
   end
 end
+-- 2.1: a recipe has categories (a list, its own first) and no category
+local function rcat(r)
+  local ok, c = pcall(function() return r.category end)
+  if ok and c then return c end
+  local ok2, cs = pcall(function() return r.categories end)
+  if ok2 and cs then for k, v in pairs(cs) do return type(v) == 'string' and v or k end end
+  return nil
+end
 for name, r in pairs(prototypes.recipe) do
-  if not r.hidden and r.category ~= 'recycling' and r.category ~= 'parameters' then
-    local row = {ins = {}, outs = {}, ina = {}, outa = {}, energy = r.energy, jps = jps[r.category],
+  local rc = rcat(r)
+  if not r.hidden and rc ~= 'recycling' and rc ~= 'parameters' then
+    local row = {ins = {}, outs = {}, ina = {}, outa = {}, energy = r.energy, jps = rc and jps[rc] or nil,
                  enabled = game.forces['player'].recipes[name].enabled, default = r.enabled}
     for _, i in pairs(r.ingredients) do
       row.ins[#row.ins + 1] = i.name

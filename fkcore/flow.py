@@ -2161,6 +2161,17 @@ def _own(prev, owner, prefix):
             if e.owner == owner and pat.fullmatch(e.key[len(owner) + 1:])]
 
 
+def _trim(o, step):
+    """``--trim on|off`` of a cover step (91-stage-cover) -> bool; on when not given."""
+    v = o.get("trim", True)
+    if v is True or str(v).lower() in ("on", "yes", "true", "1"):
+        return True
+    if str(v).lower() in ("off", "no", "false", "0"):
+        return False
+    raise FlowError(f"{step} --trim {v}: on (the default: what only DNP pieces need is laid out "
+                    "with dnp=1, not built) or off (everything laid is built)")
+
+
 def s_cover_power(ctx, args):
     """Poles for every electric entity (``fkcore.cover``). 1.7 (Rory, 2026-10-21: pin and patch):
     the committed poles stay where they still fit and new ones go only where coverage is missing;
@@ -2179,7 +2190,18 @@ def s_cover_power(ctx, args):
     x%`` (no pole's loss darkens more than x% of the draw); ``--seed X,Y`` (factory frame) or
     ``--seed`` alone (the ``power grid`` pole): every box round the seed is one network. Poles
     are connected by distance (wire reach), never by the wires laid. What cannot be held is a
-    ``power-fragile`` check (``stop_on power-fragile`` gates)."""
+    ``power-fragile`` check (``stop_on power-fragile`` gates).
+
+    91-stage-cover (Rory 11-22: "one grid, that has got extra poles removed for the earlier
+    stages, or just always there"): the grid is the committed design's, sealed modules' poles
+    included: a pole stays where it stands while it fits, a build with parts DNP lays the poles
+    of the build without them, and new poles go only where a machine has none. ``--trim on``
+    (the default, 2.0.63's behaviour) marks the poles that power nothing built and join nothing
+    built ``dnp=1``; ``--trim off`` builds every pole. Power domains are not trimmed apart from
+    what their own cover does (``fkcore.domains``, unchanged). ``--check`` (Rory: "the plan
+    simply takes responsibility for planning power"): no pole is laid and the cover's own are
+    taken out; the design's poles are judged, ``NO_POWER`` naming each built machine none
+    powers and ``power-split`` each network apart (``cover.check_power``)."""
     from . import power as powermod
     from . import robust as robustmod
     o = _opts(args, pole="medium-electric-pole")
@@ -2189,6 +2211,7 @@ def s_cover_power(ctx, args):
     except ValueError as exc:
         raise FlowError(str(exc)) from None
     pole, more = kinds[0], kinds[1:]
+    trim = _trim(o, "cover power")
     try:
         from . import cover
     except ImportError:
@@ -2233,6 +2256,15 @@ def s_cover_power(ctx, args):
             checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in dchecks]
             checks += _invariant_checks(factory, fkp.invariants(new, ctx.cat))
             continue
+        if o.get("check") is True:
+            # 91: the design plans its own power; the step only judges it and lays nothing
+            new = cover.apply_cover(lay, ctx.cat, pole=pole, poles=[], more=prob.more)
+            ctx.layouts[factory] = new
+            clines, cchecks = cover.check_power(new, ctx.cat, roots=prob.roots)
+            lines += [f"{factory}: {ln}" for ln in clines]
+            checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in cchecks]
+            checks += _invariant_checks(factory, fkp.invariants(new, ctx.cat))
+            continue
         pinned = [] if o.get("fresh") is True else _own(ctx.previous.get(factory), "power", "p")
         units = [] if o.get("flat") is True else _power_units(ctx, factory, lay)
         if units:
@@ -2242,15 +2274,23 @@ def s_cover_power(ctx, args):
             top, pinned = pinned, []
             poles, rep = cover.cover_power_units(lay, ctx.cat, units, pole=pole,
                                                  keep_out=keep_out, more=prob.more,
-                                                 roots=prob.roots, pinned=top, robust=fspec or None)
+                                                 roots=prob.roots, pinned=top, robust=fspec or None,
+                                                 trim=trim)
         else:
             poles, rep = cover.cover_power(lay, ctx.cat, pole=pole, keep_out=keep_out,
                                            pinned=pinned, more=prob.more, roots=prob.roots,
-                                           robust=fspec or None)
+                                           robust=fspec or None, trim=trim)
         # 2.1.26: the poles just laid, not a second cover_power (the live world's took ~30 s each)
         new = cover.apply_cover(lay, ctx.cat, pole=pole, keep_out=keep_out, pinned=pinned,
                                 poles=poles, more=prob.more)
         ctx.layouts[factory] = new
+        # (the summary first: a build's step line shows the first line only)
+        lines.append(f"{factory}: {rep.summary()}"
+                     + (f"; {len(keep_out)} terrain tiles kept out" if ctx.ground is not None
+                        else ""))
+        if units:
+            lines.append(f"{factory}: by unit: {rep.units[0]} sealed modules laid, "
+                         f"{rep.units[1]} took a twin's poles")
         if units:
             lines.append(f"{factory}: by unit: {rep.units[0]} sealed modules laid, "
                          f"{rep.units[1]} took a twin's poles")
@@ -2278,7 +2318,7 @@ def _infra(ctx):
 
 def _gates(ctx, factory, lay):
     """The keys of ``factory``'s entities that will carry a logistic condition (``set ...:
-    logistic=``, ``keep=``): its circuits laid on a copy of the layout as it stands, since the
+    logistic=``): its circuits laid on a copy of the layout as it stands, since the
     floorplan lays them for good after the cover steps (90-keep). None without a source."""
     from . import circuits
     flat = ctx.flats.get(factory)
@@ -2297,7 +2337,9 @@ def s_cover_robots(ctx, args):
     places them all anew, as before. 3.0 (U5, Rory): no storage chest beside a roboport any more;
     ``--storage`` is ignored with one line. 3.1 (Rory 11-08): the roboports that stand in the
     world never decide where new ones go (2.1.3's chain from the last diff's read is gone); the
-    design says, and ``fk robots`` reports what stands against it."""
+    design says, and ``fk robots`` reports what stands against it. 91-stage-cover: roboports
+    are laid for DNP chests too, where the full design has them; ``--trim on`` (the default)
+    leaves one that only DNP chests need ``dnp=1``, ``--trim off`` builds them all."""
     from . import robots
     o = _opts(args, roboport="roboport", storage=None)
     if ctx.surface is not None and ctx.surface.free:
@@ -2318,6 +2360,7 @@ def s_cover_robots(ctx, args):
             _own(prev, "robots", "r")
         new, rep = robots.apply_robots(lay, ctx.cat, keep_out=keep_out, roboport=o["roboport"],
                                        served=near, storage=storage, pinned=pinned,
+                                       trim=_trim(o, "cover robots"),
                                        gates=_gates(ctx, factory, lay))
         ctx.layouts[factory] = new
         lines.append(f"{factory}: {rep.summary()}")
