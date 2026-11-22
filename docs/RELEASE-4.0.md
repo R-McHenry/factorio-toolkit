@@ -1,3 +1,42 @@
+# 4.0.23 to 4.0.25: a belt mall the toolkit's way (2026-11-22)
+
+Found by building a small mixed-recipe mall as a `.fk` module on a planner sim (`C:\fk-exp\ready\t1`),
+after a plan session laid its mall with a home-made generator instead (42 tests, no play to the
+launch). Rory, 11-22, on the gaps: "I dont like that keep= feature since it has never actually
+worked. It is the responsibility of the designer to set up the logic of when machines run. It
+should be easy to put a limit on an inserter"; "logistic logic out of logistic range should be a
+loud problem"; the module model "should be able to assume unimplemented other side of ports";
+poles: "cant we just have one grid, that is got extra poles removed for the earlier stages, or
+just always there".
+
+- **4.0.23 (claude/91-stage-cover): one pole grid for every stage of a design.** The committed
+  poles and roboports are the grid; a build keeps each where it stands under its key and adds one
+  only for a machine or chest none reaches. Staged build (parts marked `dnp`) against the full
+  design: 3 poles the full design lacked and 14 keys renumbered -> 0 and 0, the same 268 rows;
+  one maker added to a committed mall: 3 poles gone and 4 new -> 0 gone, 1 new. `cover power
+  --trim on|off` and `cover robots --trim on|off` (on: a pole that powers and joins nothing built
+  is `dnp=1`, a roboport only DNP chests need too; off: the whole grid in every stage). `cover
+  power --check` lays nothing and judges the design's own `Pole`s (`NO_POWER`, `power-split`).
+  Not fixed: built stage-first, `hands minimize` can pick a slower inserter for the stage.
+- **4.0.24 (claude/92-sim-cli): `fk sim GAME game CMD ARGS...`** in the plain `python -m fkcore`
+  form: any game command on the folder's planner (`lab`, `tech`, `lua`, `stock` ...), full output
+  and exit code; reads go through while a play runs. `fk rates` / `fk check` on a module-only
+  file model the module alone (open in-ports unlimited supplies, out-ports sinks) and `fk lab
+  NAME --measure` shows that model (was an empty table and model 0). `fk tech` words a trigger
+  (`trigger: mine crude-oil (no packs)`, was `cost mine  x1`). 2.1 recipes have `categories`:
+  `fk recipes`, the explore tech dump and `fk catalog learn` read them (each crashed). A net
+  driven by `Chest<infinity>` routes (`connect.HOLDER_TYPES`). No tool output names a person.
+- **4.0.25 (claude/90-keep): `keep=` is retired.** It put its limit on every out hand of the
+  maker, so a belt maker at 200 belts in stock starved the underground and splitter makers.
+  `keep=N` is refused with the replacement written out; the limit is the designer's line on the
+  stock path, `set MAKER.out -> CHEST: logistic=ITEM<N`, which lands on the hand that loads the
+  chest and never on one that feeds another maker (`NOTHING IS LIMITED` when the route has no
+  hand of its own into the chest); checks and rates list each limited hand and what it feeds.
+  **A logistic condition outside every logistic square** is `logistic-out-of-range`, shown as
+  `!! LOGISTIC OUT OF RANGE: N never fire` in the step summary, `report_checks` and `fk lab` /
+  `fk alone`, on a free surface too; `cover robots` covers such entities like chests. Not done:
+  the `fk look` verdict; `fill=` still stops the maker's input hands at a full chest.
+
 # 4.0.22: triggers in a play script, and more tests (2026-11-18)
 
 Rory, 11-18: "maybe we should have an option for the plan script to be fully trigger based
