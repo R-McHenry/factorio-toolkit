@@ -400,6 +400,33 @@ tweak it; leave `apply` out while you design.
   pole are both 1x1, so one fits wherever the other does: the ladder matters between a 2x2 pole
   and a 1x1 one, from a small pole's reach to a medium's, or where a medium's wider supply would
   reach another power domain.
+- The committed poles and roboports are the grid: a build keeps each one where it stands while
+  its tiles are free, inside sealed modules too, and under its key. `cover power` adds a pole
+  only for a machine no standing pole powers (one maker more in a committed mall: one pole
+  more, none moved) and `cover robots` a roboport only for a chest none reaches. `--fresh` lays
+  them all anew.
+- **Stages from one design.** Build the full design first and keep its `.fkp` as the last step
+  file. For each earlier stage add a `dnp a, b, ...` line for the parts that come later, build
+  again and keep that `.fkp` as the stage's step file. Every step file then has the same rows
+  at the same places under the same keys: the stage's poles and roboports are the full
+  design's, and no pole is laid for the stage alone, so a later step's paste under the same
+  name orders nothing of an earlier one out. What differs is `dnp=1`. With `--trim on` (the
+  default) a pole that powers nothing built and joins nothing built is `dnp=1`, and so is a
+  roboport that only DNP chests need (`cover robots`: `1 only for DNP chests, laid out, not
+  built`), with the poles only it needs; a DNP pole the built part needs for power or to stay
+  one network is built. `cover power --trim off` and `cover robots --trim off` build every
+  pole and roboport in every stage: the whole grid from the first paste, at the cost of its
+  poles then. The same holds built the other way round (a stage first, then fewer `dnp`
+  lines): poles and roboports stay and only lose `dnp=1`. `hands minimize` is not part of
+  this: built stage-first it can pick a slower inserter for a stage's smaller flow, which the
+  next step's paste then replaces.
+- A design can plan its own power: `Pole` instances in the `.fk` (in a module or at the top
+  level) are the design's and no step moves them. `cover power` counts them and adds a pole
+  only where they leave a machine unpowered or two networks apart, without saying which
+  machine it was for. `cover power --check` lays no pole and takes the cover's own out: it
+  judges the design's poles, with a `NO_POWER` line for each built machine in no supply area
+  (the nearest pole and its distance) and a `power-split` line for each network out of wire
+  reach of the first (`game\out\cover_power.txt`; `stop_on no-power` holds the build).
 - With the world's grid read (the surface's `power grid X,Y`, below), `cover power` takes that
   grid's poles near each plot as fixed roots and wires the plot's poles to them (the grid's poles
   are never laid or moved: they stand in the world). `floorplan` says which plots are on the
