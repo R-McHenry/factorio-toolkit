@@ -26,7 +26,8 @@ __all__ = ["MSpec", "TemplateError", "TEMPLATES", "COMMON_PARAMS", "CIRCUIT_PARA
 INF = float("inf")
 
 #: 2.0, circuits in the source (``fkcore.circuits``): a maker's limits and a crafter's guard.
-#: ``keep=N``: the logistic network keeps N of its product; ``fill=N``: each chest it fills
+#: ``keep=N`` is retired (90-keep: refused by ``circuits`` with the ``set`` line to write; it
+#: stays here so that error, not an unknown parameter, is what the author reads); ``fill=N``: each chest it fills
 #: straight holds at most N; ``guard``: its input inserters carry only what its recipe takes.
 CIRCUIT_PARAMS = ("keep", "fill", "guard")
 #: Parameters every instance may carry; the elaborator reads them, the templates ignore them.

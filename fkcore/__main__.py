@@ -3181,6 +3181,10 @@ def main(argv=None):
             print(f"  {c}")
         print()
     print(rates.report(model, title))
+    from . import circuits
+    lim = circuits.limit_lines(flat)
+    if lim:
+        print("limits:\n" + "\n".join(f"  {ln}" for ln in lim))
     for path in [p for p in a.chain.split(",") if p]:
         if path not in flat.insts:
             print(f"error: no instance {path}", file=sys.stderr)

@@ -61,6 +61,7 @@ __all__ = ["AloneError", "Built", "DEFAULTS", "SCRIPT", "SLOT", "PAD", "workspac
 LAB = "lab"
 SLOT = 200                         # tiles a cell spans; a slot is one or more cells each way
 ORIGIN = -900                      # a cell's corner is ORIGIN + SLOT * i (2.0.3's grid, extended)
+NO_ROBOTS_SHOWN = 4                # out-of-range lines a build alone prints one by one
 SPARE = 10                         # tiles a slot keeps free beyond its factory
 DEFAULT_SIZE = (100, 100)          # a factory no surface file places
 PAD = 4                            # tiles round a sealed module built alone: its ports' feeds
@@ -450,6 +451,21 @@ def build(r, game, name, src=None, size=None, cat=None, extra=None, keep=False,
         hit = next((s for s in steps if re.search(rf"\]\s+{want}\b", s)), None)
         if hit:
             lines.append("  " + " ".join(hit.split("]", 1)[1].split()))
+    # 90-keep: a hand with a logistic condition outside every logistic area is dead in the game
+    # and nothing else here says so (the lab's first Mall1 had no roboport: every capped maker
+    # stopped after 3 crafts)
+    from . import robots
+    said = getattr(ctx, "checks", None)
+    dead = [c for _step, c in (said if isinstance(said, list) else [])
+            if c.code == robots.OUT_OF_RANGE]
+    if dead:
+        lines.append(f"  !! {robots.LOUD}: {len(dead)} logistic condition"
+                     f"{'s' if len(dead) != 1 else ''} outside every logistic area never fire")
+    for c in dead[:NO_ROBOTS_SHOWN]:
+        lines.append(f"  !! {c.where}: {c.msg}")
+    if len(dead) > NO_ROBOTS_SHOWN:
+        lines.append(f"  !! {len(dead) - NO_ROBOTS_SHOWN} more (out\\report_checks.txt in the "
+                     "workspace)")
     if code != 0:
         lines.append(f"  stopped: {steps[-1] if steps else 'the flow'} (out\\*.txt in the workspace)")
     return got

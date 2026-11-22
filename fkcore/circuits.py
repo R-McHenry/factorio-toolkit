@@ -77,7 +77,7 @@ from . import fkp as fkpmod
 from . import lang
 
 __all__ = ["Circuit", "WireDef", "CondDef", "resolve", "lay", "NON_TRANSMITTING",
-           "auto_pool"]
+           "auto_pool", "limit_lines", "limited_hands", "LIMIT_ATTRS"]
 
 _WILDCARDS = frozenset({"signal-each", "signal-everything", "signal-anything",
                         "signal-any-quality"})
@@ -102,6 +102,8 @@ FACTS = {"heat-exchanger": {"min_temperature": 500.0, "max_temperature": 500.0},
 #: an implicit wire's name: what instance I puts out, read by a ``when I.S``, ``fill`` or ``guard``
 IMPLICIT = "{}.signals"
 _CHEST_ROLES = ("provider", "storage", "buffer", "plain")
+#: the properties that limit a hand or a machine (a condition it runs under)
+LIMIT_ATTRS = ("logistic", "if")
 #: what a ``set`` statement may write on an object (2.0.27): the codec's circuit
 #: attributes, nothing else
 PROP_ATTRS = ("if", "logistic", "filter", "read", "signal", "signals")
@@ -544,11 +546,6 @@ class _Resolver:
                     self.check("LIMIT", path, f"{kind}={n}: {inst.kind} makes no item to limit",
                                inst.line)
                     continue
-                if kind == "keep":
-                    self.c.sets.append((lang.Props(path, "out", None,
-                                                   {"logistic": f"{made}<{n}"}, inst.line),
-                                        "",))
-                    continue
                 chests = []
                 for net in self.flat.nets.values():
                     if not any(k in inst.machines for k, _i in net.drivers):
@@ -556,6 +553,24 @@ class _Resolver:
                     for k, _i in net.consumers:
                         if self.flat.machines[k].sink and self.flat.machines[k].inst not in chests:
                             chests.append(self.flat.machines[k].inst)
+                if kind == "keep":
+                    # 90-keep (Rory, 2026-11-22): "I dont like that keep= feature since it has
+                    # never actually worked. It is the responsibility of the designer to set up
+                    # the logic of when machines run." keep= put its condition on every hand out
+                    # of the machine: Mall1's belt maker (keep=200) fed its provider chest and,
+                    # by a belt, the underground and splitter makers, and both out hands carried
+                    # transport-belt<200. It is refused, with the limit written out on the stock
+                    # path for this machine and its chest.
+                    me = path.rsplit("/", 1)[-1]
+                    names = [c.rsplit("/", 1)[-1] for c in chests] or ["CHEST"]
+                    lines_ = "; ".join(f"set {me}.out -> {c}: logistic={made}<{n}" for c in names)
+                    raise ElabError(
+                        self.flat.path, inst.line,
+                        f"{path}: keep= is retired (it limited every hand out of the machine, "
+                        f"the ones that feed other machines too); write the limit on the hand "
+                        f"into the stock chest: {lines_}"
+                        + ("" if chests else " (no chest takes its product on a net it drives: "
+                           "name the chest that stocks it)"))
                 if not chests:
                     self.check("LIMIT", path, f"fill={n}: no chest takes its product, so there is "
                                "no chest to count; keep= counts the logistic network", inst.line)
@@ -916,6 +931,28 @@ class _Layer:
         got = [k for k, via in self.g.succ.get(ins, ()) if via == "drop"]
         return got[0] if got else None
 
+    def feeds(self, ins):
+        """What hand ``ins`` drops into, for a report: ``b_belt (stock)`` for a chest,
+        the instance for a machine, ``the belt to ug, spl`` for a belt of a net (its consumers).
+        -> (text, True when it is a stock chest)."""
+        d = self.drop(ins)
+        if d is None:
+            return "nothing", False
+        m = self.flat.machines.get(d)
+        if m is not None:
+            return (m.inst + (" (stock)" if self.store(d) else "")), self.store(d)
+        net = self.lay.entities[d].attrs.get("net") if d in self.lay.entities else None
+        n = self.flat.nets.get(net) if net else None
+        if n is None:
+            return d, False
+        who = []
+        for k, _i in n.consumers:
+            inst = self.flat.machines[k].inst if k in self.flat.machines else k
+            tag = inst + (" (stock)" if self.store(k) else "")
+            if tag not in who:
+                who.append(tag)
+        return f"the belt of net {net} to " + ", ".join(who), False
+
     def store(self, key):
         """Machine ``key`` is a chest that takes what reaches it."""
         m = self.flat.machines.get(key)
@@ -1047,6 +1084,14 @@ class _Layer:
                             if e.attrs.get("net") in driven and "inserter" in e.name
                             and self.drop(k) in sinks]
                 chest = next((k for k in sinks if self.store(k)), None)
+            if not keys and p.into is not None and p.side == "out":
+                # 90-keep: never the shared hand instead. Loud, because nothing is limited
+                self.check("no-match", label, f"NOTHING IS LIMITED: no hand of its own carries "
+                           f"{p.target}'s product into {p.into} (matches no hand or machine: "
+                           f"the route has no inserter that drops into {p.into} from {p.target} "
+                           f"or from a net {p.target} drives). Put {p.into} on a net {p.target} "
+                           "drives, so the route gives it a hand of its own")
+                continue
             if not keys:
                 self.check("no-match", label, "matches no hand or machine: the route has nothing "
                            "there")
@@ -1073,9 +1118,23 @@ class _Layer:
                 if wire:
                     self.join(wire, k)
             kind = "hand" if p.side else "machine"
+            limit = [a for a in p.attrs if a in LIMIT_ATTRS]
+            fed = {k: self.feeds(k) for k in keys} if p.side == "out" else {}
+            shown = [k + (f" -> {fed[k][0]}" if k in fed and limit else "") for k in keys[:4]]
             self.lines.append(f"{label}: " + ", ".join(f"{a}={v}" for a, v in p.attrs.items())
                               + f" on {len(keys)} {kind}" + ("s" if len(keys) != 1 else "")
-                              + f" ({', '.join(keys[:4])}" + (" ..." if len(keys) > 4 else "") + ")")
+                              + f" ({', '.join(shown)}" + (" ..." if len(keys) > 4 else "") + ")")
+            if limit and fed and p.into is None and any(st for _t, st in fed.values()) \
+                    and not all(st for _t, st in fed.values()):
+                # 90-keep (c): a limit with no `-> CHEST` on a maker whose hands serve a stock
+                # chest and other machines: say which hand got it and what each feeds
+                cond = ", ".join(f"{a}={p.attrs[a]}" for a in limit)
+                stock = next(self.flat.machines[self.drop(k)].inst.rsplit("/", 1)[-1]
+                             for k in keys if fed[k][1])
+                self.check("LIMIT", label, f"{cond} is on every hand out of {p.target}: "
+                           + "; ".join(f"{k} -> {fed[k][0]}" for k in keys)
+                           + f". The hands that feed other machines wait on it too; to limit "
+                           f"only the stock path write set {p.target}.out -> {stock}: {cond}")
 
     # raw settings (2.1)
     def raw(self, key, attr, value, why):
@@ -1516,6 +1575,59 @@ def lay(flat, layout, cat, keep_out=()):
     L.unwired()
     L.leaks()
     return out, c.notes + cut_lines + L.lines, cut_checks + L.checks
+
+
+def limit_lines(flat):
+    """On paper, per ``set`` that limits a maker's out hands (``logistic=`` / ``if=``): which
+    path has the limit and which paths of the same maker have none, so a review reads "limit on
+    belt -> b_belt (stock), none on belt -> ug, spl" (90-keep, Rory 2026-11-22: "It should be
+    easy and obvious that the inserter -> stock path is the one that gets a limit")."""
+    c = getattr(flat, "circuit", None)
+    out = []
+    for p, scope in (c.sets if c is not None else ()):
+        limit = [a for a in p.attrs if a in LIMIT_ATTRS]
+        if not limit or p.side != "out" or getattr(p, "inline", False):
+            continue
+        path = _join(scope, p.target)
+        inst = flat.insts.get(path)
+        if inst is None:
+            continue
+        cons = []
+        for net in flat.nets.values():
+            if not any(k in inst.machines for k, _i in net.drivers):
+                continue
+            for k, _i in net.consumers:
+                m = flat.machines.get(k)
+                if m is not None and m.inst not in [n for n, _s in cons]:
+                    cons.append((m.inst, bool(m.sink and m.extra.get("role") in _CHEST_ROLES)))
+        def say(rows):
+            return ", ".join(n + (" (stock)" if st else "") for n, st in rows)
+        cond = ", ".join(f"{a}={p.attrs[a]}" for a in limit)
+        if p.into is None:
+            out.append(f"limit {path} -> every consumer ({say(cons) or 'none on its nets'}): "
+                       f"{cond}")
+            continue
+        sink = _join(scope, p.into)
+        on = [r for r in cons if r[0] == sink] or [(sink, False)]
+        rest = [r for r in cons if r[0] != sink]
+        out.append(f"limit {path} -> {say(on)}: {cond}; "
+                   + (f"none on {path} -> {say(rest)}" if rest else "it has no other consumer"))
+    return out
+
+
+def limited_hands(flat, lay, cat):
+    """As laid: [(hand key, its condition, what it feeds)] for every inserter of ``lay`` with a
+    ``logistic=`` or ``if=`` condition (:meth:`_Layer.feeds`), for report_checks."""
+    if getattr(flat, "circuit", None) is None:
+        return []
+    L = _Layer(flat, lay, cat)
+    out = []
+    for k in sorted(lay.entities, key=fkpmod.natural_key):
+        e = lay.entities[k]
+        cond = [f"{a}={e.attrs[a]}" for a in LIMIT_ATTRS if e.attrs.get(a)]
+        if cond and "inserter" in e.name:
+            out.append((k, ", ".join(cond), L.feeds(k)[0]))
+    return out
 
 
 _COMBINATORS = frozenset({"arithmetic-combinator", "decider-combinator", "selector-combinator"})
