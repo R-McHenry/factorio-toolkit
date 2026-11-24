@@ -1,4 +1,4 @@
-"""4.0.26, inserters as carriers in the search (Rory 11-23: "nets to use inserters as well as
+"""4.0.27, inserters as carriers in the search (Rory 11-23: "nets to use inserters as well as
 belts, splitters, and undergrounds"; "a cost weight on any item"): with a ``carry`` price the tree
 search lays an inserter from one hold tile to the next as a move of its own, as wide as the flow
 it is for; a hold tile is a belt, or a chest where that is cheaper; the rate model passes a

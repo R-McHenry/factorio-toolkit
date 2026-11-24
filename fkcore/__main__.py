@@ -117,7 +117,8 @@ use the game link, and only with FK_LINK=on)
                                           the live map: saved, loaded (the server restarted on
                                           it), started over, paused (fkcore.mapctl; the host)
     sim GAME_DIR start [NAME] | stop | status | kickoff [NAME] | save NAME | load NAME | saves | speed X |
-         run N | until T | place FILE @X,Y | paste FILE @X,Y | remove AREA | decon AREA |
+         run N | until T | place FILE @X,Y | paste FILE @X,Y [as NAME] [on SURFACE] [over] |
+         remove AREA | decon AREA |
          play SCRIPT | env      the speedrun planner: the run's own map on this machine, paused
                                           between actions (fkcore.sim)
     sim GAME_DIR game CMD ARGS...         any game command below or above (lab, alone, standin,
@@ -1864,11 +1865,12 @@ def _sim(a, cat):
         elif v in ("place", "paste"):
             if len(rest) == 3 and rest[2] != "over":       # FILE @X,Y NAME, as before
                 rest = rest[:2] + ["as", rest[2]]
-            words = simmod._paste_words(rest[2:]) if len(rest) > 2 else (None, False)
+            words = simmod._paste_words(rest[2:]) if len(rest) > 2 else (None, False, None)
             if len(rest) < 2 or words is None:
-                raise simmod.SimError(f"fk sim {v} FILE @X,Y [as NAME] [over]")
+                raise simmod.SimError(f"fk sim {v} FILE @X,Y [as NAME] [on SURFACE] [over]")
             print((s.place if v == "place" else s.paste)(
-                rest[0], simmod._xy(rest[1]), cat, words[0], over=words[1]))
+                rest[0], simmod._xy(rest[1]), cat, words[0], over=words[1],
+                **({"surface": words[2]} if words[2] else {})))
         elif v in ("remove", "decon"):
             area = simmod._area(one("X0,Y0,X1,Y1"))
             print(s.remove(area) if v == "remove" else s.decon(area))

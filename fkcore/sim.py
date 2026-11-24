@@ -31,6 +31,10 @@ the machine allows, not in real time.
     paste FILE @X,Y     the same as ghosts, for the game's robots to build; [as NAME] names the
                         placement, and a last word ``over`` pastes over what another placement
                         has on its tiles (the old thing ordered out) where a row is held without
+                        [on SURFACE] (4.0.26, place too) pastes on another surface than nauvis,
+                        its records kept apart; on a space platform's (``on platform-1``) the
+                        foundation goes down first as tile ghosts and what the platform will
+                        not lay is said before the paste (``fkcore.platform``)
     remove X0,Y0,X1,Y1  everything there gone at once (not characters, not resources)
     decon X0,Y0,X1,Y1   everything there ordered out (the robots take it up)
     play SCRIPT [--fresh]
@@ -618,7 +622,7 @@ class Sim:
         rows, _wires = codec.read_blueprint(text)
         return rows
 
-    def _built(self, path, at, cat, free, name=None, over=False):
+    def _built(self, path, at, cat, free, name=None, over=False, surface=None):
         """3.7.1: a sim paste runs on the toolkit's paste engine (``apply.paste_at``, as ``fk
         paste`` does): what stands is diffed, identical rows are kept, other tiers upgraded,
         settings written in place, turned things re-laid, and the rows an earlier paste of the
@@ -630,8 +634,14 @@ class Sim:
         [as NAME] over``, 4.0.18) nothing is held: the paste goes over what another placement or
         the kit has on its tiles, as the player's force paste does (a ghost, the old thing ordered
         out), and the line says how many it took. The sim reports what the paste did in the game,
-        not checks of the build."""
+        not checks of the build.
+
+        4.0.26: ``surface`` (``on SURFACE``) is where it goes, nauvis by default; the engine's own
+        and placement records are a file a surface as they always were. On a space platform's
+        surface the foundation is laid first and a hub row is the platform's own hub
+        (:meth:`_platform`)."""
         from . import apply as applymod, own as ownmod, placements as placemod
+        surface = surface or SURFACE
         rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1])
                 for r in self._rows(path, cat)]
         if not rows:
@@ -645,7 +655,7 @@ class Sim:
         # one stage's file to the next
         for k, row in enumerate(rows):
             row["src"] = f"{pid}/{row.get('src') or row['name'] + str(k)}"
-        recs = placemod.load(self.root, SURFACE)
+        recs = placemod.load(self.root, surface)
         others = [rec for k, rec in recs.items() if k != pid]
         # an earlier paste of the same placement spans its own area: the new one covers both, so
         # the rows it drops are inside the scope and are ordered out
@@ -656,13 +666,57 @@ class Sim:
         # live server's
         out_dir, link.OUT_DIR = link.OUT_DIR, os.path.join(self.write, "script-output")
         try:
-            return self._engine(path, at, cat, free, rows, area, stem, pid, recs, others, over)
+            return self._engine(path, at, cat, free, rows, area, stem, pid, recs, others, over,
+                                surface)
         finally:
             link.OUT_DIR = out_dir
 
-    def _engine(self, path, at, cat, free, rows, area, stem, pid, recs, others, over=False):
+    def _platform(self, r, surface, rows, cat, area, at, free, pid=""):
+        """4.0.26: a paste that has to do with a space platform. A layout with a hub in it goes
+        on a platform's surface with its hub on the platform's own (the row is that hub: it is
+        not pasted); on a platform's surface the foundation the rows need is laid as tile ghosts
+        before the rows go down (set at once on a free build), and every tile the platform will
+        not lay is a line: an island, a collector's mouth with foundation in it.
+        -> (the rows to paste, lines to say first)."""
+        from . import platform as platmod
+        hubs = [row for row in rows if row["name"] == platmod.HUB]
+        if surface == SURFACE and not hubs:
+            return rows, []
+        got = platmod.read(r, surface, (area[0] - 8, area[1] - 8, area[2] + 8, area[3] + 8))
+        if got is None:
+            raise SimError(f"no surface {surface} in the game (a platform's is platform-N: "
+                           "`fk sim GAME game lua` reads game.surfaces)")
+        if not got.get("platform") or not got.get("hub"):
+            if hubs:
+                raise SimError(f"this layout has a {platmod.HUB}: it goes on its platform's "
+                               f"surface (`on platform-1`), and {surface} is no platform's")
+            return rows, []
+        gx, gy = got["hub"]
+        if hubs:
+            hx, hy = float(hubs[0]["x"]), float(hubs[0]["y"])
+            if (hx, hy) != (gx, gy):
+                raise SimError(f"the layout's hub would land at {hx:g},{hy:g} and the platform's "
+                               f"stands at {gx:g},{gy:g}: paste it @{at[0] + gx - hx:g},"
+                               f"{at[1] + gy - hy:g}")
+        ents = list(rows) if hubs else list(rows) + [{"src": "the hub", "name": platmod.HUB,
+                                                      "x": gx, "y": gy}]
+        f = platmod.foundation(ents, cat, standing=got["tiles"])
+        laid, left = platmod.lay(r, surface, FORCE, f)
+        if free and left:
+            r.lua(_lua_tiles(area, surface))
+        lines = [f"sim: foundation on {surface} ({got['platform']}): {f.summary()}; {laid} new "
+                 f"tile ghosts" + (", set at once" if free else f", {left} open on the surface")]
+        head = f"{pid}/"
+        lines += [f"  !! {code} {where[len(head):] if where.startswith(head) else where}: {msg}"
+                  for code, where, msg in f.problems]
+        return [row for row in rows if row["name"] != platmod.HUB], lines
+
+    def _engine(self, path, at, cat, free, rows, area, stem, pid, recs, others, over=False,
+                surface=SURFACE):
         from . import apply as applymod, own as ownmod, placements as placemod
+        SURFACE = surface                   # the paste's surface, for everything below
         with self.rcon() as r:
+            rows, first = self._platform(r, SURFACE, rows, cat, area, at, free, pid)
             r.lua(link.lua_generate_area(SURFACE, FORCE, area))
             r.lua(f"game.forces['{FORCE}'].chart(game.get_surface('{SURFACE}'), "
                   f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}) rcon.print('ok')")
@@ -683,7 +737,7 @@ class Sim:
         placemod.put_all(self.root, SURFACE, [placemod.Record(
             pid, SURFACE, stem, None, placemod.rows_key(rows, at), [at[0], at[1]], 0, list(area),
             rep.tick, f"fk sim {'place' if free else 'paste'} {path}", "paste", path, len(rows))])
-        return self._said(pid, len(rows), rep, free, ghosts)
+        return "\n".join(first + [self._said(pid, len(rows), rep, free, ghosts)])
 
     @staticmethod
     def _said(pid, n, rep, free, ghosts):
@@ -713,12 +767,12 @@ class Sim:
             held.append(f"  ... and {len(rep.refused) - 12} more MISMATCH rows")
         return "\n".join([line] + held)
 
-    def place(self, path, at, cat, name=None, over=False):
+    def place(self, path, at, cat, name=None, over=False, surface=None):
         self._fair("place")
-        return self._built(path, at, cat, True, name, over)
+        return self._built(path, at, cat, True, name, over, surface)
 
-    def paste(self, path, at, cat, name=None, over=False):
-        got = self._built(path, at, cat, False, name, over)
+    def paste(self, path, at, cat, name=None, over=False, surface=None):
+        got = self._built(path, at, cat, False, name, over, surface)
         arch = self.archive()
         if arch.on and arch.episode is not None:
             arch.record(self.tick(), "paste", [arch.keep_file(os.path.abspath(path)), at[0], at[1]])
@@ -968,17 +1022,20 @@ def _mod_version(f):
 
 
 def _paste_words(words):
-    """The words after ``FILE @X,Y`` of a place or paste line: ``[as NAME] [over]`` ->
-    (NAME or None, over), or None when they are something else."""
+    """The words after ``FILE @X,Y`` of a place or paste line: ``[as NAME] [on SURFACE] [over]``
+    -> (NAME or None, over, SURFACE or None), or None when they are something else."""
     words = list(words)
-    over = bool(words) and words[-1] == "over"
+    if not words:
+        return None
+    over = words[-1] == "over"
     if over:
         words = words[:-1]
-    if not words:
-        return (None, over) if over else None
-    if len(words) == 2 and words[0] in ("as", "--as"):
-        return (words[1], over)
-    return None
+    name = surface = None
+    if len(words) >= 2 and words[0] in ("as", "--as"):
+        name, words = words[1], words[2:]
+    if len(words) >= 2 and words[0] in ("on", "--on"):
+        surface, words = words[1], words[2:]
+    return None if words else (name, over, surface)
 
 
 def _lua_clear_marked(area):
@@ -994,11 +1051,12 @@ rcon.print(n)
 """
 
 
-def _lua_tiles(area):
-    """Lay the tile ghosts a paste left (the landfill the game puts under a blueprint on water)."""
+def _lua_tiles(area, surface=SURFACE):
+    """Lay the tile ghosts a paste left (the landfill the game puts under a blueprint on water;
+    4.0.26: a platform's foundation on a free build)."""
     x0, y0, x1, y1 = area
     return f"""
-local s = game.get_surface('{SURFACE}')
+local s = game.get_surface('{surface}')
 local tiles = {{}}
 for _, g in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, type = 'tile-ghost'}}) do
   tiles[#tiles + 1] = {{name = g.ghost_name, position = g.position}}
@@ -1111,12 +1169,15 @@ def play_lines(text):
             if not args:
                 raise SimError(f"line {i}: game COMMAND ARGS ... (research NAME, lua --file F)")
         elif verb in ("place", "paste") and len(args) >= 2 and _paste_words(args[2:]):
-            name, over = _paste_words(args[2:])
-            args = args[:2] + ([name, True] if over else [name])
+            # [FILE, @X,Y, NAME], then over where it is said, then the surface where one is
+            name, over, surface = _paste_words(args[2:])
+            args = args[:2] + ([name, over, surface] if surface else [name, True] if over
+                               else [name])
         elif len(args) != verbs[verb]:
             raise SimError(f"line {i}: {verb} takes {verbs[verb]} argument"
                            f"{'s' if verbs[verb] > 1 else ''}"
-                           + (" (FILE @X,Y [as NAME] [over])" if verb in ("place", "paste") else "")
+                           + (" (FILE @X,Y [as NAME] [on SURFACE] [over])"
+                              if verb in ("place", "paste") else "")
                            + f", got {len(args)}")
         if verb == "from" and out:
             raise SimError(f"line {i}: from goes first")
@@ -2135,7 +2196,8 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
             path = args[0] if os.path.isabs(args[0]) else os.path.join(base_dir, args[0])
             got = (sim.place if verb == "place" else sim.paste)(
                 path, args[1], cat, args[2] if len(args) > 2 else None,
-                **({"over": True} if len(args) > 3 and args[3] else {}))
+                **({"over": True} if len(args) > 3 and args[3] else {}),
+                **({"surface": args[4]} if len(args) > 4 and args[4] else {}))
             return got + _hands_to(sim, path, tick)
         if verb == "remove":
             return sim.remove(args[0])

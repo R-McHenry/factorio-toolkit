@@ -1,11 +1,11 @@
-# 4.0.26: inserters as carriers in the search, a price on any item (2026-11-23)
+# 4.0.27: inserters as carriers in the search, a price on any item (2026-11-23)
 
 Rory, 11-23: agents get undersized results; expected "many inserters going into a factory" and
 "nets to use inserters as well as belts, splitters, and undergrounds", from "a connectivity
 model, and a rate model, both of which know about inserters"; "the router should also be able to
 put a cost weight on any item" (dear splitters -> inserters, dear belts -> a bucket brigade).
 
-What the study found (v5 main 4.0.25, `de2e1c7`). The connectivity judge (`connect`) and the rate
+What the study found (v5 main 4.0.25, `de2e1c7`; merged after 4.0.26). The connectivity judge (`connect`) and the rate
 model (`lanes`, `throughput`, `routed`) know inserters as connectors with a rate. The router's
 search did not: its moves were belt, turn, underground and splitter, an inserter was only an end
 fitting where a belt passes a machine (`steiner.TapSink`), and how many was a side table counted
@@ -41,6 +41,47 @@ with a `carry` price runs in Python and skips the lane hub; a flow above one ins
 belts in a brigade (a group side by side needs a belt under its picks); taps are still counted
 before the search and capped at 6; `AsmRow` still lays one feeder a machine; none of the carry
 layouts has been built in the game yet (paper and the rate model only).
+# 4.0.26: a space platform from a `.fk` design (2026-11-23)
+
+A probe on 4.0.25 (`..\reference\space-platforms\README.md`, "fk-probe") designed, routed and
+built a space science platform with the language as it is, and needed two helper scripts for what
+the toolkit lacked. Both are in the toolkit now (`claude/platform-foundation-787a07`).
+
+- **The sim's paste takes a surface:** `fk sim GAME paste FILE @X,Y [as NAME] [on SURFACE]
+  [over]`, `place` too, and the same line in a play script. Nauvis is the default and a Nauvis
+  paste is unchanged (same arguments, same records); the engine's own and placement records were
+  already a file a surface (`sim\out\own\platform-1.json`).
+- **`fkcore\platform.py`: the foundation, and what a platform will not lay.** A layout with a
+  `space-platform-hub` is a platform. From its entities alone: a tile under every entity, the
+  hub's pack (its tiles and one row round) standing; an asteroid collector's front row and three
+  beyond kept empty; enclosed empty tiles filled (a platform lays no tile that closes a hole
+  in); and foundation joined to the hub's by no tile, side to side, found.
+  - **In the build's report:** `report_checks` has a `platform` line (tiles, fills, mouth) and
+    the checks `platform-island` (named entity, how far off it is; `!! PLATFORM ISLAND` at the
+    top) and `platform-mouth` (foundation in a mouth, or a mouth closed in). No game needed.
+  - **In the paste:** on a platform's surface the foundation goes down as tile ghosts before the
+    rows, with the same check lines before the paste's line. The layout's hub row is the
+    platform's own hub (not pasted), and a paste that would put it anywhere else is refused with
+    the right `@X,Y`. A layout with a hub pasted on a surface that is no platform's is refused.
+    On a free `place` the tiles are set at once.
+  - **`cover power` lays a platform no poles** (one grid): the cover's own are taken out.
+- **The probe redone with the toolkit alone** (`C:\fk-exp\ready\plat-tk`, saves `plat0` and
+  `toolkit-40m`): `fk sim game game lab plat` reports 14 of 14 nets, `foundation 183 tiles: 100
+  stand, 83 to lay; 24 tiles kept empty before 2 collectors` and `!! PLATFORM ISLAND ...
+  plat/pan3/m0`; `fk sim game paste lab/plat/alone_wrap.fkp @-24,-24 as plat on platform-1` laid
+  83 tile ghosts and 34 ghosts in one call; one game minute later 33 of 34 stood on 74 new
+  tiles, and the island panel was still a ghost on its 9 tile ghosts at 40 minutes, as the check
+  said. At 40 minutes the hub held 315 space science packs in one run and 200 in a second (the
+  same paste as a play script, `plan\plat.sim`; the probe read 270).
+- **Not done:** `fk paste` and a build's `apply` on the live game lay no foundation (the sim's
+  paste only); a play's `when` tests, minute lines and the paste's stock bill read nauvis and
+  the robot networks, not a platform's hub; no collector or hub rate in the model; nothing caps
+  what enters the hub; the collector is still a Literal with a belt tile.
+- **Checked:** `tests\test_platform.py` (22 tests: the foundation, a flow build's report and
+  poles, the paste words, the paste on a faked platform surface) with test_sim, test_cover,
+  test_paste, test_lab, test_dnp, test_golden, test_agent_kit and test_examples_docs: 207 OK.
+  The whole suite: 2,461 tests, 25 failing in 16 modules, the same 25 as main at 4.0.25 (the
+  16 modules run on both and compared by name).
 
 # 4.0.23 to 4.0.25: a belt mall the toolkit's way (2026-11-22)
 

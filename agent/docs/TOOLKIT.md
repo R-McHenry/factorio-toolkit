@@ -198,7 +198,7 @@ of the build script, or in `--with 'route ...'`:
   connected. Other prices change the order nets claim ground: at `split=6` one of the 12
   (`ins_`) is walled off. Only the nets a build lays anew get the prices; `fk build --reroute
   all` lays them all.
-  Inserters are priced too (4.0.26): `tap` an inserter between a belt and a machine (2),
+  Inserters are priced too (4.0.27): `tap` an inserter between a belt and a machine (2),
   `long_tap` a long-handed one (2.5), and `carry` an inserter that carries the net on from one
   tile to the next: a branch off a belt in a splitter's place, or a hop from belt to belt.
   `carry` has no default price: the router lays none until `--cost` names one (`carry=2`).
@@ -595,7 +595,7 @@ A second game of your own map on this machine: same seed, same first tick, yours
 about 20 times real time, never the live game. `fk sim fetch [--live now]` (your map as it stood
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
-blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [over]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it), `remove
+blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [on SURFACE] [over]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it; `on SURFACE` pastes on another surface than nauvis, `place` too, see "A space platform" below), `remove
 AREA | decon AREA`, `play plan.sim` (a file of actions), `game CMD ARGS...` (any game command on the planner: `fk sim
 game tech oil-processing`, `fk sim game lab mall`, `fk sim game lab mall --measure 60`, `fk sim
 game lua --file q.lua`, and `alone`, `standin`, `measure`, `research`, `recipes`, `stock`, `look`,
@@ -668,6 +668,23 @@ that build's `out\` beside it) writes the force's hand sizes at that tick into t
 `out\force.json`, so the stage's next build counts its inserters at the research it is pasted
 into (capacity research: fewer hands, bulk ones where they carry more). The planner's files are
 in `sim\` of your run folder.
+**A space platform.** A layout with a `space-platform-hub` in it is a platform: the hub is
+`Chest<plain, hold, chest=space-platform-hub>`, nets fill it and drain it, and every machine
+stands a tile off it. The build lays it no poles (a platform is one grid; solar panels are
+`Entity<name=solar-panel>`), and `report_checks` has a `platform` line: the foundation it needs
+(a tile under every entity; the hub's own tiles and one row round them stand from the starter
+pack), with a collector's front row and three rows beyond kept empty space and every enclosed
+empty tile filled, since a platform lays no tile that closes a hole in. A platform lays only
+foundation that touches what stands, so an entity whose foundation is joined to the hub's by no
+tile is `platform-island` (`!! PLATFORM ISLAND` at the top of the report: it would stay a ghost
+for good), and foundation in a collector's mouth is `platform-mouth`. `fk sim GAME paste
+plat.fkp @X,Y as plat on platform-1` pastes it on the platform's surface: the layout's hub goes
+on the platform's own (a wrong `@X,Y` is refused with the right one), the foundation goes down
+first as tile ghosts, the same check lines are printed before the paste's line, and the platform
+builds tiles and entities from its hub. A piece with no hub pasted `on` a platform's surface gets
+its foundation the same way, judged against what stands there. In a play script the line is the
+same: `paste plat.fkp @-24,-24 as plat on platform-1`. A play's `when` tests and minute lines
+still read nauvis.
 **Explore mode** (`fk sim
 explore on [--budget 36000] [--minutes M]`) hands the planning to the planner in short rounds, each
 with a manifest of items to make; `status`, `next`, `off`, `archive`, `best --to plan.sim`,
@@ -824,7 +841,9 @@ research), `no-route` / `partly-connected`
 on it), `bootstrap` (chapter 9), `no-robots` (a logistic chest outside every logistic area, chapter 2),
 `logistic-out-of-range` (a building with a `logistic=` condition outside every logistic area: it
 never fires; `!! LOGISTIC OUT OF RANGE` in the step line, at the top of `report_checks`, and in
-`fk lab` / `fk alone`), `on-water-or-cliff` / `no-water` / `no-ore`, `mixed-patch` (an `@patch` row with no spot that
+`fk lab` / `fk alone`), `platform-island` / `platform-mouth` (a space platform: foundation joined
+to the hub's by no tile is never laid, and a collector's mouth must be empty space; "A space
+platform" in the planner's chapter), `on-water-or-cliff` / `no-water` / `no-ore`, `mixed-patch` (an `@patch` row with no spot that
 keeps every drill's mining area off a second resource: the drills that reach it, filtered to the
 row's resource when the drill has a filter, left out when it has none; no drill of the game has
 one, measured on 2.1.24, so they are left out: chapter 3), `by-hand` (diff: who changed what, where, and what

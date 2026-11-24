@@ -67,6 +67,7 @@ from . import compose, connect, design, expand, fkp, placer, rates, rekey, route
 from . import own as ownmod
 from . import placements as placementsmod
 from . import pack as packmod
+from . import platform as platmod
 from . import surface as surfacemod
 from . import terrain as terrainmod
 from .catalog import Catalog
@@ -2229,6 +2230,13 @@ def s_cover_power(ctx, args):
             roots = powermod.grid_roots(grid, p, lay.size or terrainmod.frame_size(p), ctx.cat,
                                         kinds)
         prob = powermod.PowerProblem(kinds, roots, frozenset(keep_out), grid)
+        if platmod.is_platform(lay.entities.values()):
+            # 4.0.26: a space platform is one grid with no poles: none laid, the cover's own out
+            new = cover.apply_cover(lay, ctx.cat, pole=pole, poles=[], more=prob.more)
+            ctx.layouts[factory] = new
+            lines.append(f"{factory}: a space platform (it has a {platmod.HUB}) is one grid "
+                         "with no poles: none laid")
+            continue
         fspec = spec
         if spec.seed == "grid":
             # the ``power grid X,Y`` pole, in this factory's frame
@@ -2804,6 +2812,26 @@ def s_report_checks(ctx, args):
         checks += [c for c in _bootstrap_checks(ctx, factory, flat, lay) if c.where not in seen]
     if ctx.composed is not None:
         checks += _invariant_checks(ctx.surface.name, ctx.composed.problems)
+    # 4.0.26: a layout with a platform hub: its foundation, a collector's mouth, holes, islands
+    loud = []
+    for factory, lay in ctx.layouts.items():
+        f = platmod.foundation(lay.entities.values(), ctx.cat)
+        if f is None:
+            continue
+        lines.append(f"  platform  {factory}: {f.summary()}")
+        checks += [Check(code, f"{factory} {where}", msg) for code, where, msg in f.problems]
+        if f.islands:
+            loud.append(f"!! PLATFORM ISLAND: {len(f.islands)} entit"
+                        f"{'ies' if len(f.islands) != 1 else 'y'} of {factory} on foundation "
+                        "joined to the hub's by no tile; the platform never builds: "
+                        + ", ".join(i[0] for i in f.islands[:6])
+                        + (" ..." if len(f.islands) > 6 else ""))
+        n = sum(1 for code, _w, _m in f.problems if code == "platform-mouth")
+        if n:
+            loud.append(f"!! PLATFORM MOUTH: {n} collector{'s' if n != 1 else ''} of {factory} "
+                        "with foundation where empty space must be: "
+                        + ", ".join(w for code, w, _m in f.problems if code == "platform-mouth"))
+    lines[1:1] = loud
     run = [(step, c) for step, c in ctx.checks] + [("report_checks", c) for c in checks]
     # 90-keep: every limited hand and what it feeds, so a review sees the stock path has the
     # limit and the path to another maker has none
