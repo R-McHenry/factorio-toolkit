@@ -27,7 +27,8 @@ from . import learned as _learned
 from . import pack as _pack
 
 __all__ = ["PATH", "load", "entity", "energy_w", "is_burner", "burns", "mining_radius", "drop_vector",
-           "mining_time", "mines", "solid_resources", "fuel_value", "fuels", "module_slots",
+           "mining_time", "mines", "solid_resources", "fuel_value", "fuels", "spoils",
+           "spoil_result", "module_slots",
            "module_effects", "productive", "steam_per_s", "heat_w", "wire_reach", "signals",
            "never_transmit", "electric_consumer", "signal_type", "is_signal", "never_sent",
            "SIGNAL_TYPES"]
@@ -122,6 +123,18 @@ def solid_resources() -> dict:
 def fuel_value(item):
     r = load()["fuels"].get(item)
     return None if r is None else float(r["fuel_value_j"])
+
+
+def spoils() -> dict:
+    """{item: (ticks, result)} of every item that spoils (Space Age): its spoil time and what it
+    becomes, None when it vanishes (4.0.28, read from the game)."""
+    return {n: (int(r["ticks"]), r.get("result")) for n, r in (load().get("spoils") or {}).items()}
+
+
+def spoil_result(item):
+    """What ``item`` spoils into, or None (it does not spoil, or vanishes)."""
+    r = (load().get("spoils") or {}).get(item)
+    return None if r is None else r.get("result")
 
 
 def fuels(category="chemical") -> dict:

@@ -1,0 +1,136 @@
+# gleba-iron.fk: iron plates from iron bacteria on a spoil loop (11-24, built and measured on a
+# Space Age lab at Gleba's pressure: 147 plates/min for ten minutes from two cultivators).
+# Shows: the seed kept on a loop (each cultivator takes the bacteria the others made; on a one-way
+# line the first cultivator never sees its own and the line runs down), furnaces that take the ore
+# as the bacteria spoil on the belt (ore/s is about bacteria on the loop / 60 s), nutrients made
+# from bioflux on the loop, and a jelly starter that runs only while the loop has no bacteria.
+# Bacteria cultivation needs Gleba's pressure: the game sets no recipe elsewhere.
+# Run:  fk check gleba-iron.fk    fk build --to report_checks
+# Expect: `gleba-iron: 39 nets: 39 connected, 0 open, 0 unrouted`; in floorplan.txt the
+# cultivators on `if=iron-bacteria<150` and the starter on `if=iron-bacteria<5`.
+#
+module IronGateR<item, items, amount> size 3x3 {
+  port s_in  : in  $items @s2
+  port s_out : out $items @n2
+  stack s_in -> s_out
+  src = Chest<requester, item=$item> @(0, 1)
+  wire lw red: s
+  set s: read=hold-all
+  net s items $items limited "loads only while the loop holds less than its amount": s_in, src -> s_out when lw.$item < $amount
+  set src.out: filter=$item
+}
+
+module IronGateL<item, items, amount> size 3x3 {
+  port s_in  : in  $items @s0
+  port s_out : out $items @n0
+  stack s_in -> s_out
+  src = Chest<requester, item=$item> @(2, 1)
+  wire lw red: s
+  set s: read=hold-all
+  net s items $items limited "loads only while the loop holds less than its amount": s_in, src -> s_out when lw.$item < $amount
+  set src.out: filter=$item
+}
+
+# A biochamber on the loop, while the loop holds less than `amount` of `out`; what spoils in it
+# goes into a chest of its own.
+module IronBio<recipe, items, out, amount> size 7x3 {
+  port s_in  : in  $items @s0
+  port s_out : out $items @n0
+  stack s_in -> s_out
+  wire lw red: s
+  set s: read=hold-all
+  a   = Machine<entity=biochamber, recipe=$recipe> @(2, 0) when lw.$out < $amount
+  bin = Chest<plain> @(6, 1)
+  net s items $items limited "the loop's cells hold it": s_in, a -> a, s_out
+  net sp items spoilage: a -> bin
+}
+
+# Bacteria from jelly (a chest beside it) while the loop holds fewer than `amount` bacteria; its
+# spoilage (four a craft) into a chest.
+module IronStarter<items, amount> size 7x5 {
+  port s_in  : in  $items @s0
+  port s_out : out $items @n0
+  stack s_in -> s_out
+  wire lw red: s
+  set s: read=hold-all
+  a   = Machine<entity=biochamber, recipe=iron-bacteria> @(2, 0) when lw.iron-bacteria < $amount
+  jel = Chest<requester, item=jelly> @(2, 4)
+  bin = Chest<plain> @(6, 1)
+  net j: jel -> a
+  set jel.out: filter=jelly
+  net s items $items limited "the loop's cells hold it": s_in, a -> a, s_out
+  net sp items spoilage: a -> bin
+}
+
+# An electric furnace on the loop: it takes the ore as it passes; plates into a chest.
+module IronFurnace<items> size 7x3 {
+  port s_in  : in  $items @s0
+  port s_out : out $items @n0
+  stack s_in -> s_out
+  f   = Furnace<recipe=iron-plate, machine=electric-furnace> @(2, 0)
+  box = Chest<plain> @(6, 1)
+  net s items $items limited "the loop's cells hold it": s_in -> f, s_out
+  net p: f -> box
+}
+
+module IronSink<items> size 3x3 {
+  port s_in  : in  $items @s0
+  port s_out : out $items @n0
+  stack s_in -> s_out
+  bin = Chest<plain> @(2, 1)
+  net s items $items limited "the loop's cells hold it": s_in -> bin, s_out
+  set bin.in: filter=spoilage
+}
+
+module IronEnd<items> buffer size 1x3 {
+  port i : in  $items @s0
+  port o : out $items @n0
+  net t items $items limited "a belt through: the loop's cells hold it": i -> o
+}
+
+# -- the loop ----------------------------------------------------------------------------------
+
+# One belt goes round past every cell and carries bacteria, the ore they spoil into (one minute),
+# bioflux and nutrients:
+#   gates  : bioflux (stand-in for the bioflux loop's output), nutrients (a starter load only)
+#   nb     : nutrients from bioflux (bioflux keeps two hours, so the loop never runs on old fuel);
+#            60 nutrients/s at full speed, so duty=0.05: about 3/s, what the chambers burn
+#   st     : bacteria from jelly while the loop holds under 5 bacteria (it starts the loop, and
+#            starts it again if every bacterium spoiled)
+#   c1, c2 : cultivators while the loop holds under 150 bacteria: each takes its seed from the loop
+#            the others feed, so the loop keeps its own seed
+#   f1..f6 : furnaces on the loop take the ore as it appears; plates into chests
+#   sk     : spoilage off the loop into a chest
+# The ore comes at about (bacteria on the loop) / 60 s: 150 bacteria give 2.5 ore/s, four furnaces'.
+
+kind Iron = IronBio<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage>
+
+sk = IronSink<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage>                      @(6, 44)
+gb = IronGateR<item=bioflux, amount=40, items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage>   @(4, 41)
+gn = IronGateL<item=nutrients, amount=5, items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage>  @(6, 38)
+nb = Iron<recipe=nutrients-from-bioflux, out=nutrients, amount=50, duty=0.05>       @(6, 35)
+st = IronStarter<amount=5, items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage, duty=0.1>           @(6, 30)
+c1 = Iron<recipe=iron-bacteria-cultivation, out=iron-bacteria, amount=150> @(6, 27)
+c2 = Iron<recipe=iron-bacteria-cultivation, out=iron-bacteria, amount=150> @(6, 24)
+f1 = IronFurnace<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage> @(6, 21)
+f2 = IronFurnace<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage> @(6, 18)
+f3 = IronFurnace<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage> @(6, 15)
+f4 = IronFurnace<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage> @(6, 12)
+f5 = IronFurnace<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage> @(6, 9)
+f6 = IronFurnace<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage> @(6, 6)
+e  = IronEnd<items=iron-bacteria|iron-ore|bioflux|nutrients|spoilage>     @(6, 3)
+
+net l0 limited "the loop's cells hold it": sk.s_out -> gb.s_in
+net l1 limited "the loop's cells hold it": gb.s_out -> gn.s_in
+net l2 limited "the loop's cells hold it": gn.s_out -> nb.s_in
+net l3 limited "the loop's cells hold it": nb.s_out -> st.s_in
+net l4 limited "the loop's cells hold it": st.s_out -> c1.s_in
+net l5 limited "the loop's cells hold it": c1.s_out -> c2.s_in
+net l6 limited "the loop's cells hold it": c2.s_out -> f1.s_in
+net l7 limited "the loop's cells hold it": f1.s_out -> f2.s_in
+net l8 limited "the loop's cells hold it": f2.s_out -> f3.s_in
+net l9 limited "the loop's cells hold it": f3.s_out -> f4.s_in
+net l10 limited "the loop's cells hold it": f4.s_out -> f5.s_in
+net l11 limited "the loop's cells hold it": f5.s_out -> f6.s_in
+net l12 limited "the loop's cells hold it": f6.s_out -> e.i
+net back limited "the end feeds the head": e.o -> sk.s_in

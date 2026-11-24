@@ -83,7 +83,7 @@ def merge_catalog(data, ov):
 
 
 #: the facts sections an overlay adds to, by name
-FACT_SECTIONS = ("entities", "resources", "fuels", "fluids", "recipes", "modules")
+FACT_SECTIONS = ("entities", "resources", "fuels", "fluids", "recipes", "modules", "spoils")
 
 
 def merge_facts(facts, ov):

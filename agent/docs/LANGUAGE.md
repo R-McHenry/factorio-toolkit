@@ -81,7 +81,7 @@ that list equal to the file); **`game\routing.fk`** holds pieces for steering th
 
 | kind | what | belts |
 |---|---|---|
-| `Machine<entity, recipe>` | one machine of any crafting building: `Machine<entity=centrifuge, recipe=uranium-processing>`; `machine=` is the same as `entity=`; a furnace may take `ore=` for `recipe=`; a burner takes `fuel=` (coal). Size, power, fluid boxes and rates come from the game's data; a recipe with a fluid the building has no box for is refused (`no-fluidbox`) | the router lays its inserters and pipes (chapter 6) |
+| `Machine<entity, recipe>` | one machine of any crafting building: `Machine<entity=centrifuge, recipe=uranium-processing>`; `machine=` is the same as `entity=`; a furnace may take `ore=` for `recipe=`; a burner takes `fuel=` (coal). Size, power, fluid boxes and rates come from the game's data; a recipe with a fluid the building has no box for is refused (`no-fluidbox`). An ingredient or fuel that spoils comes out of the machine as what it spoils into, so the machine may drive that item at 0/s (a biochamber drives `spoilage`, a bacteria cultivator `iron-ore`); give it a net that carries only that item and every other hand out of it leaves the item behind (Spoilage, below) | the router lays its inserters and pipes (chapter 6) |
 | `Entity<name=...>` | any building that moves no items: a lamp, a speaker, a display panel, a beacon, a solar panel, a radar, a roboport on a wire. Placed, powered and wireable; a crafter is refused (write `Machine`) | none (chapter 9, 10) |
 | `Chest<provider, limit=4>`, `Chest<requester, item=iron-plate, rate=2/s, request=400, max=>`, `Chest<storage>`, `Chest<plain>` | a logistic chest, the robots' end of a net (`plain`: an iron chest off the network). `limit=` the slots it fills; `rate=` what the robots bring a second (the model's bound); `request=` how many it asks for; a requester takes several items (`item="iron-plate,copper-plate"`) and `trash` sends back what it no longer asks for. A requester can drive a net; a provider or storage chest is only a net's end. `Chest<infinity, item=iron-ore, rate=45/s>` is a god-mode source where things are free (the lab, chapter 13): the stand-in for a mine or a feed that the design itself declares, so the paste lays it and the diff knows it; `rate=` bounds the model | an inserter (chapter 1, 2) |
 | `Lab`, `Lab<rate=2/min>` | one lab, its inserters laid like an Assembler's | inserters (chapter 2) |
@@ -93,6 +93,7 @@ that list equal to the file); **`game\routing.fk`** holds pieces for steering th
 | `SteamEngine` | 3x5 standing, steam at both short ends; 900 kW on 30 steam/s, two per boiler | pipes (chapter 10) |
 | `Pumpjack<n>` | crude oil. A machine that makes several fluids (`Refinery<recipe=advanced-oil-processing>`) puts each on the net whose consumers take it | pipes, one per fluid |
 | `Reactor<read=temperature, signal=S>`, `HeatExchanger`, `SteamTurbine` | nuclear power: a reactor heats the exchangers it touches (`net heat items heat: reactor -> hx`, no route), 10 MW each, 103 steam/s for 1.7 turbines | pipes, an inserter for the cells |
+| `Reactor<machine=heating-tower, fuel=spoilage>` | a heating tower: any chemical fuel at up to 40 MW (160 spoilage/s), 100 MW of heat; the end of a spoilage belt (Spoilage, below) | an inserter for the fuel |
 | `InfinityPipe<fluid, rate=>` | a fluid from nowhere: a stand-in where things are free (the lab); in the base the fluid comes from a net | pipes (chapter 6) |
 | `Pump<fluid=lubricant>` | one pump, 1x2, ending two nets: `net a: x -> pm` in at its back, `net b: pm -> y` out at its front (rot 0 pushes north). A pipe segment past 320x320 tiles carries nothing (`pipe-too-long`); a pump starts a new one; in a chain, routing.fk's `InlinePump` | pipes |
 | `Constant<signals="S=N, T=M">`, `Decider<if, out>`, `Arithmetic<calc, out>` | combinators (Circuits, below) | wires (chapter 9, 10) |
@@ -261,6 +262,24 @@ machine on the loop that takes ITEM adds 40 s of its take, and at least two craf
 says it (`advice gate-auto`). A condition may compare with a module parameter (`< $amount`). A
 mall whose recipes change by circuit fixes none in the netlist: write the amount. `auto` on a
 machine's own `when` is refused.
+
+## Spoilage
+
+```
+net s  items yumako, yumako-mash, nutrients, spoilage: s_in, a -> a, s_out   # a sushi loop
+net sp items spoilage: sp_in, a -> sp_out                                     # a's spoilage belt
+tw = Reactor<machine=heating-tower, fuel=spoilage>
+```
+
+What spoils in a machine comes out with its products. A machine that drives a net carrying only
+what it spoils into gets a hand onto that net filtered to it, and its other hands are filtered to
+leave it behind: above, `a` puts its mash back on the loop and its spoilage on `sp`. Without such
+a net its spoilage goes out on a product net that lists `spoilage`, and stays in the machine when
+none does, until its output is full and it stops: `fk check` says `no-taker`.
+A chest of a spoiling item holds its spoilage too: filter the hand that loads from it (`set
+src.out: filter=nutrients`). The rate model leaves spoil times out: what spoils is a 0/s product,
+and a buffer or loop is taken to hold enough (bacteria that spoil into ore on a belt stay bacteria
+on paper). Chapter 16 has a sushi loop with a spoilage belt and a loop of iron bacteria.
 
 ## A bus
 

@@ -3407,6 +3407,12 @@ def _endpoint_checks(flat, cat):
             if side == "in" and len(nets) > 1 and single and \
                     all(flat.nets[n].items == [item] for n in nets if n in flat.nets):
                 continue
+            spoils = set(flat.machines[key].extra.get("spoils") or ())
+            if side == "out" and len(nets) > 1 and item in spoils and sum(
+                    1 for n in nets if n in flat.nets and set(flat.nets[n].items) <= spoils) == 1:
+                # 4.0.28: what a machine spoils into goes on the one net that carries only that
+                # (its spoilage belt); the router keeps it off the others (route._filter_loads)
+                continue
             if len(nets) > 1:
                 flat.checks.append(Check("two-nets", key, f"{item} ({side}) is on {len(nets)} "
                                          "nets: " + ", ".join(nets) + f". Name each net's items "

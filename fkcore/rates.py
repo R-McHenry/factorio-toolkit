@@ -622,6 +622,8 @@ def solve(flat, passes=50000, tol=1e-12, share="appetite", unbounded=()) -> Mode
                     if m.source:
                         unb = True
                         continue
+                    if m.makes.get(item, 0.0) <= 0:
+                        continue        # 4.0.28: a 0/s product (spoilage) has no grant
                     prod.append((k, m.makes.get(item, 0.0) / len(outs[(k, item)]),
                                  potential(k, belt.get((k, "out", n), (k, "out", n, item))),
                                  m.duty))

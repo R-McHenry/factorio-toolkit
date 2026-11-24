@@ -183,7 +183,9 @@ local function stack(list)
   for _, x in pairs(list or {}) do
     local row = {name = x.name, type = x.type, amount = x.amount}
     if x.amount_min then row.amount_min = x.amount_min row.amount_max = x.amount_max end
-    if x.probability and x.probability ~= 1 then row.probability = x.probability end
+    -- 4.0.28: 2.1 names a product's chance independent_probability (2.0: probability)
+    local pr = g(x, 'probability') or g(x, 'independent_probability')
+    if pr and pr ~= 1 then row.probability = pr end
     if x.extra_count_fraction and x.extra_count_fraction ~= 0 then row.extra_count_fraction = x.extra_count_fraction end
     if x.fluidbox_index and x.fluidbox_index ~= 0 then row.fluidbox_index = x.fluidbox_index end
     if x.temperature then row.temperature = x.temperature end

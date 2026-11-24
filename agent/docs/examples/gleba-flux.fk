@@ -1,0 +1,187 @@
+# gleba-flux.fk: a bioflux sushi loop on Gleba with a spoilage belt (11-24, built and measured on
+# a Space Age lab: 93 bioflux/min steady, the loop making its own nutrients).
+# Shows: a loop every cell reads whole on its own wire (read=hold-all); gates and makers that act
+# only while the loop is short of their item; a spoilage belt that every chamber puts its own
+# spoilage on (4.0.28), from a sink at the loop's head to a heating tower at its end.
+# Run:  fk check gleba-flux.fk    fk build --to report_checks
+# Expect: `gleba-flux: 43 nets: 43 connected, 0 open, 0 unrouted`; in floorplan.txt a hold-all
+# reader and a gated hand or machine for every cell (`gated net gy/s: 1 carrier if=yumako<80`).
+# On the lab it ran with express belts (`tier maximize --allow yellow,red,blue --all`) and bulk
+# hands (`hands maximize --allow inserter,fast-inserter,bulk-inserter`): a loop passes an item at
+# (its count / loop length) x belt speed, so a faster belt carries more for the same stock.
+#
+#
+# Two belts run up through every cell side by side: the loop (the cell's west column) and the
+# spoilage belt (its east column, 6 tiles east of the loop). Every cell reads the whole loop on its
+# own red wire (`read=hold-all`: one transport line, no splitter in it) and acts on the count of one
+# item:
+#   - a gate loads its item from a chest only while the loop holds less than its amount; its hand
+#     is filtered to that item, so a chest's spoilage never reaches the loop;
+#   - a maker runs only while the loop holds less than its amount of its product. Its loop hand puts
+#     back only its products; anything spoiled in it goes out by a hand of its own onto the
+#     spoilage belt (the toolkit filters both, 4.0.28);
+#   - the sink, at the loop's head, pulls spoilage off into a buffer chest that feeds the spoilage
+#     belt, and seeds into a chest of their own;
+#   - a take-off pulls one product (bioflux) off the loop into a chest;
+#   - the spoilage belt ends in a nutrients-from-spoilage chamber that feeds the loop, then a buffer
+#     chest and a heating tower that burns the rest, so the belt never backs up.
+# Biochambers burn nutrients: the loop carries them and the hand that feeds a chamber fuels it.
+
+# A source onto the loop's right lane (chest west of the loop).
+module GateR<item, items, amount=auto> size 9x3 {
+  port s_in   : in  $items  @s2
+  port s_out  : out $items  @n2
+  port sp_in  : in  spoilage @s8
+  port sp_out : out spoilage @n8
+  stack s_in -> s_out, sp_in -> sp_out
+  src = Chest<requester, item=$item> @(0, 1)
+  wire lw red: s
+  set s: read=hold-all
+  net s items $items limited "loads only while the loop holds less than its amount": s_in, src -> s_out when lw.$item < $amount
+  set src.out: filter=$item
+  net sp items spoilage limited "the heating tower at the end takes it all": sp_in -> sp_out
+}
+
+# A source onto the loop's left lane (chest east of the loop).
+module GateL<item, items, amount=auto> size 7x3 {
+  port s_in   : in  $items  @s0
+  port s_out  : out $items  @n0
+  port sp_in  : in  spoilage @s6
+  port sp_out : out spoilage @n6
+  stack s_in -> s_out, sp_in -> sp_out
+  src = Chest<requester, item=$item> @(2, 1)
+  wire lw red: s
+  set s: read=hold-all
+  net s items $items limited "loads only while the loop holds less than its amount": s_in, src -> s_out when lw.$item < $amount
+  set src.out: filter=$item
+  net sp items spoilage limited "the heating tower at the end takes it all": sp_in -> sp_out
+}
+
+# A biochamber on the loop: ingredients and nutrients from the loop, products back onto it, its
+# spoilage onto the spoilage belt; it runs only while the loop holds less than `amount` of `out`.
+module BioLoop<recipe, items, out, amount> size 7x3 {
+  port s_in   : in  $items  @s0
+  port s_out  : out $items  @n0
+  port sp_in  : in  spoilage @s6
+  port sp_out : out spoilage @n6
+  stack s_in -> s_out, sp_in -> sp_out
+  wire lw red: s
+  set s: read=hold-all
+  a = Machine<entity=biochamber, recipe=$recipe> @(2, 0) when lw.$out < $amount
+  net s items $items limited "the loop's gates and makers hold what goes round": s_in, a -> a, s_out
+  net sp items spoilage limited "the heating tower at the end takes it all": sp_in, a -> sp_out
+}
+
+# Spoilage back into nutrients: spoilage from the spoilage belt, nutrients fuel from the loop, the
+# nutrients onto the loop while it holds less than `amount`.
+module SpoilNutrients<items, amount> size 7x3 {
+  port s_in   : in  $items  @s0
+  port s_out  : out $items  @n0
+  port sp_in  : in  spoilage @s6
+  port sp_out : out spoilage @n6
+  stack s_in -> s_out, sp_in -> sp_out
+  wire lw red: s
+  set s: read=hold-all
+  a = Machine<entity=biochamber, recipe=nutrients-from-spoilage> @(2, 0) when lw.nutrients < $amount
+  net s items $items limited "the loop's gates and makers hold what goes round": s_in, a -> a, s_out
+  net sp items spoilage limited "the heating tower at the end takes it all": sp_in -> a, sp_out
+}
+
+# A take-off: one item off the loop into a chest.
+module TakeOff<item, items> size 7x3 {
+  port s_in   : in  $items  @s0
+  port s_out  : out $items  @n0
+  port sp_in  : in  spoilage @s6
+  port sp_out : out spoilage @n6
+  stack s_in -> s_out, sp_in -> sp_out
+  box = Chest<plain> @(2, 1)
+  net s items $items limited "the loop's gates and makers hold what goes round": s_in -> box, s_out
+  set box.in: filter=$item
+  net sp items spoilage limited "the heating tower at the end takes it all": sp_in -> sp_out
+}
+
+# The sink at the loop's head: spoilage off the loop into a buffer chest that starts the spoilage
+# belt; seeds into a chest of their own.
+module Sink<items, seeds> size 7x3 {
+  port s_in   : in  $items  @s0
+  port s_out  : out $items  @n0
+  port sp_out : out spoilage @n6
+  stack s_in -> s_out
+  buf  = Buffer<chest=iron-chest> @(2, 1)
+  seed = Chest<plain> @(2, 0)
+  net s items $items limited "the loop's gates and makers hold what goes round": s_in -> buf, seed, s_out
+  set buf.in: filter=spoilage
+  set seed.in: filter=$seeds
+  net sp items spoilage limited "the heating tower at the end takes it all": buf -> sp_out
+}
+
+# The spoilage belt's end: a buffer chest takes what it can, a heating tower burns the rest.
+module SpoilEnd size 7x5 {
+  port sp_in : in spoilage @s0
+  box = Chest<plain> @(2, 0)
+  tw  = Reactor<machine=heating-tower, fuel=spoilage> @(2, 2)
+  net sp items spoilage: sp_in -> box, tw
+}
+
+# The loop's end back to its head: a belt through, so the whole loop is one belt the cells read.
+module LoopEnd<items> buffer size 1x3 {
+  port i : in  $items @s0
+  port o : out $items @n0
+  net t items $items limited "a belt through: the loop's gates hold it": i -> o
+}
+
+# -- the loop ----------------------------------------------------------------------------------
+
+# The spoilage plan: make little spoilage, pull it off the loop onto a spoilage belt, give every
+# machine that spoils a hand onto that belt, and end the belt in consumers, a buffer and a heating
+# tower so it never backs up.
+#
+# The loop (x 6, going north) carries fruit, mash, jelly, nutrients, bioflux and whatever spoils on
+# the way; the spoilage belt (x 12, going north beside it) starts at the sink and ends at the tower.
+#   head   : sk, the sink: spoilage off the loop onto the spoilage belt, seeds into a chest
+#   gates  : nutrients (a backstop only), yumako and jellynut (the farms' stand-ins)
+#   makers : mash, jelly, nutrients, bioflux back onto the loop, each only while the loop is short
+#   out    : bioflux off the loop into a chest
+#   ns     : spoilage from the spoilage belt into nutrients for the loop
+#   end    : the spoilage belt into a buffer chest and a heating tower
+
+kind Sushi = BioLoop<items=yumako|jellynut|yumako-mash|jelly|nutrients|bioflux|spoilage|yumako-seed|jellynut-seed>
+
+sk = Sink<seeds=yumako-seed|jellynut-seed, items=yumako|jellynut|yumako-mash|jelly|nutrients|bioflux|spoilage|yumako-seed|jellynut-seed> @(6, 38)
+gn = GateL<item=nutrients, amount=10, items=yumako|jellynut|yumako-mash|jelly|nutrients|bioflux|spoilage|yumako-seed|jellynut-seed> @(6, 35)
+gy = GateR<item=yumako, amount=80, items=yumako|jellynut|yumako-mash|jelly|nutrients|bioflux|spoilage|yumako-seed|jellynut-seed>   @(4, 32)
+gj = GateR<item=jellynut, amount=20, items=yumako|jellynut|yumako-mash|jelly|nutrients|bioflux|spoilage|yumako-seed|jellynut-seed> @(4, 29)
+py = Sushi<recipe=yumako-processing, out=yumako-mash, amount=80, duty=0.6>       @(6, 26)
+pj = Sushi<recipe=jellynut-processing, out=jelly, amount=50, duty=0.4>           @(6, 23)
+nm = Sushi<recipe=nutrients-from-yumako-mash, out=nutrients, amount=40, duty=0.3> @(6, 20)
+# duty= on the makers: each runs only while the loop is short of its product, and the router sizes
+# its hands for that share. bf at 0.5 is what yellow belts and fast hands carry into a 7x3 cell; on
+# express belts with bulk hands it ran at 78% of full speed
+bf = Sushi<recipe=bioflux, out=bioflux, amount=20, duty=0.5>                     @(6, 17)
+out = TakeOff<item=bioflux, items=yumako|jellynut|yumako-mash|jelly|nutrients|bioflux|spoilage|yumako-seed|jellynut-seed> @(6, 14)
+ns = SpoilNutrients<amount=40, items=yumako|jellynut|yumako-mash|jelly|nutrients|bioflux|spoilage|yumako-seed|jellynut-seed, duty=0.1> @(6, 11)
+e  = LoopEnd<items=yumako|jellynut|yumako-mash|jelly|nutrients|bioflux|spoilage|yumako-seed|jellynut-seed> @(6, 8)
+se = SpoilEnd @(12, 2)
+
+net l0 limited "the loop's cells hold it": sk.s_out -> gn.s_in
+net l1 limited "the loop's cells hold it": gn.s_out -> gy.s_in
+net l2 limited "the loop's cells hold it": gy.s_out -> gj.s_in
+net l3 limited "the loop's cells hold it": gj.s_out -> py.s_in
+net l4 limited "the loop's cells hold it": py.s_out -> pj.s_in
+net l5 limited "the loop's cells hold it": pj.s_out -> nm.s_in
+net l6 limited "the loop's cells hold it": nm.s_out -> bf.s_in
+net l7 limited "the loop's cells hold it": bf.s_out -> out.s_in
+net l8 limited "the loop's cells hold it": out.s_out -> ns.s_in
+net l9 limited "the loop's cells hold it": ns.s_out -> e.i
+net back limited "the end feeds the head": e.o -> sk.s_in
+
+net p0 limited "the heating tower at the end takes it all": sk.sp_out -> gn.sp_in
+net p1 limited "the heating tower at the end takes it all": gn.sp_out -> gy.sp_in
+net p2 limited "the heating tower at the end takes it all": gy.sp_out -> gj.sp_in
+net p3 limited "the heating tower at the end takes it all": gj.sp_out -> py.sp_in
+net p4 limited "the heating tower at the end takes it all": py.sp_out -> pj.sp_in
+net p5 limited "the heating tower at the end takes it all": pj.sp_out -> nm.sp_in
+net p6 limited "the heating tower at the end takes it all": nm.sp_out -> bf.sp_in
+net p7 limited "the heating tower at the end takes it all": bf.sp_out -> out.sp_in
+net p8 limited "the heating tower at the end takes it all": out.sp_out -> ns.sp_in
+net p9 limited "the heating tower at the end takes it all": ns.sp_out -> se.sp_in

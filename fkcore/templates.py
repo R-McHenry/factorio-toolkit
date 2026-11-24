@@ -124,6 +124,15 @@ def _crafter(cat, local, machine, recipe, fuel=None):
     if fuel is not None:
         needs[fuel] = needs.get(fuel, 0.0) + _fuel_rate(machine, fuel)
     extra = {}
+    # 4.0.28 (Rory 11-24, Gleba): an ingredient or fuel that spoils inside the machine comes out
+    # of its output as what it spoils into (measured on the lab: spoiled mash and nutrients in a
+    # biochamber's output), so the machine may drive that item; at 0/s, since how much spoils
+    # depends on how fresh its inputs are
+    spoiled = sorted({r for i in needs for r in (_facts.spoil_result(i),) if r})
+    for r in spoiled:
+        makes.setdefault(r, 0.0)
+    if spoiled:
+        extra["spoils"] = spoiled
     cats = f.get("crafting_categories")
     category = cat.recipe(recipe).get("category")
     if cats and category and category not in cats:
@@ -456,7 +465,25 @@ def reactor(params, cat):
     is drawn, so it needs a cell per 200 s while it burns and makes as many used cells, and heat
     (MW) for the exchangers it touches. ``read=temperature`` puts its temperature on a wire as
     ``signal`` (a declared signal or a game one), a circuit setting (``fkcore.circuits``)."""
-    _only(params, ("fuel", "read", "signal"))
+    _only(params, ("fuel", "read", "signal", "machine"))
+    if params.get("read") not in (None, "temperature"):
+        raise TemplateError(f"read={params['read']}: a reactor reads its temperature")
+    machine = _word(params, "machine", "nuclear-reactor")
+    if machine != "nuclear-reactor":
+        # 4.0.28 (Gleba): `Reactor<machine=heating-tower, fuel=spoilage>`, a burner reactor that
+        # takes chemical fuel (spoilage, fruit, seeds) at up to 40 MW: the end of a spoilage belt,
+        # so the belt never backs up. Measured on the lab (2.1.25, 11-24): with nothing drawing
+        # heat it burned every load given it from 57 to 532 C and lost no heat; whether it still
+        # burns at its 1000 C top was not read, so give it a heat consumer
+        cats = _burner(machine)
+        if _facts.entity(machine).get("type") != "reactor" or not cats:
+            raise TemplateError(f"{machine} is no burner reactor")
+        fuel = _word(params, "fuel", "spoilage")
+        rate = _fuel_rate(machine, fuel)
+        heat = float(_facts.energy_w(machine)) * float(
+            _facts.entity(machine).get("effectivity") or 1.0) / 1e6
+        return [MSpec("m0", machine, None, {fuel: rate}, {"heat": heat}, frozenset({fuel}),
+                      extra={"fuel": fuel})]
     fuel = _word(params, "fuel", "uranium-fuel-cell")
     if fuel not in REACTOR_FUEL_S:
         raise TemplateError(f"{fuel} is no reactor fuel")
