@@ -1,3 +1,47 @@
+# 4.0.26: inserters as carriers in the search, a price on any item (2026-11-23)
+
+Rory, 11-23: agents get undersized results; expected "many inserters going into a factory" and
+"nets to use inserters as well as belts, splitters, and undergrounds", from "a connectivity
+model, and a rate model, both of which know about inserters"; "the router should also be able to
+put a cost weight on any item" (dear splitters -> inserters, dear belts -> a bucket brigade).
+
+What the study found (v5 main 4.0.25, `de2e1c7`). The connectivity judge (`connect`) and the rate
+model (`lanes`, `throughput`, `routed`) know inserters as connectors with a rate. The router's
+search did not: its moves were belt, turn, underground and splitter, an inserter was only an end
+fitting where a belt passes a machine (`steiner.TapSink`), and how many was a side table counted
+before the search from nominal rates (`route._tap_counts`, 6 a link at most). Rates were judged
+after the route, never weighed in it. Measured on one landfill assembler fed by 20 stone drills
+(10/s; one fast inserter 2.5/s):
+
+| written as | inserters in | stone delivered | why |
+|---|---|---|---|
+| `Assembler` + nets | 6 | 10.0/s | the router's taps, counted by `_tap_counts` |
+| `Stack<cell=AsmCell1>` | 3 | 7.5/s (`too-thin`) | the cell's 7x3 frame holds 3 tiles of belt beside the machine |
+| `AsmRow` | 1 | 2.5/s (`too-thin`) | the row's fragment lays one feeder a machine (`fragments.asm_row`) |
+
+- **`carry`: an inserter as a move of the tree search** (`steiner`, Python search). From a belt
+  tile, inserters beside it pick and drop two tiles on, onto a hold tile the path runs on from; a
+  branch may leave the tree the same way, in a splitter's place. A move is `ceil(flow /
+  carry_rate)` inserters side by side (the flow of the end it is for, `route._NEED`; the rate
+  `lanes.inserter_rate` onto a belt at the force's hand sizes), `carry_max` 6. A tree keeps what
+  flows through each group (`Tree.room`): no branch starts below a group with no room for it.
+  A hold tile with one inserter in and at most one out is a wooden chest where `chest` is priced
+  below `belt`. Laid reversed (a collector) the inserters turn round.
+- **`route --cost` takes any item** (`PRICE_KEYS` + `tap`, `long_tap`, `carry`, `chest`;
+  `PRICE_ITEMS`: `splitter=40`, `transport-belt=9`, `inserter=3`, `wooden-chest=1`; `belts=N`).
+  `carry` has no default price, so a route without one is searched as before, in the kernel.
+- **The rate model passes a route's chest on** (`lanes`: node kind `hold` for `~net/cN`): before,
+  a brigade read as delivering nothing.
+- On the fan-out example (one chest to three assemblers apart, 3 plates/s): default 1 splitter +
+  1 merge; `--cost carry=2` 0 splitters, 3 carry inserters, the same 1.5 gears/s; `--cost
+  belts=30,carry=2,chest=1` 33 chests and 33 carry inserters, 26 belts left of 68, 1.5 gears/s.
+
+Not done: the kernel (`native/fkroute`) and the lane-state search have no carry move, so a route
+with a `carry` price runs in Python and skips the lane hub; a flow above one inserter's keeps its
+belts in a brigade (a group side by side needs a belt under its picks); taps are still counted
+before the search and capped at 6; `AsmRow` still lays one feeder a machine; none of the carry
+layouts has been built in the game yet (paper and the rate model only).
+
 # 4.0.23 to 4.0.25: a belt mall the toolkit's way (2026-11-22)
 
 Found by building a small mixed-recipe mall as a `.fk` module on a planner sim (`C:\fk-exp\ready\t1`),

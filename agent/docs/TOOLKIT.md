@@ -198,6 +198,20 @@ of the build script, or in `--with 'route ...'`:
   connected. Other prices change the order nets claim ground: at `split=6` one of the 12
   (`ins_`) is walled off. Only the nets a build lays anew get the prices; `fk build --reroute
   all` lays them all.
+  Inserters are priced too (4.0.26): `tap` an inserter between a belt and a machine (2),
+  `long_tap` a long-handed one (2.5), and `carry` an inserter that carries the net on from one
+  tile to the next: a branch off a belt in a splitter's place, or a hop from belt to belt.
+  `carry` has no default price: the router lays none until `--cost` names one (`carry=2`).
+  A carry is laid as wide as its flow: a branch that takes 4/s leaves by two fast inserters
+  side by side (2.5/s each at hand size 1), six at most, and nothing more hangs off a branch
+  whose inserters are full. `chest` (3) is a tile between two carry inserters laid as a wooden
+  chest where that is cheaper than a belt. An item's name works as a key (`splitter=40`,
+  `transport-belt=9`, `inserter=3`, `wooden-chest=1`), and `belts=N` prices every belt item at
+  N times its default. So `--cost splitter=40,carry=2` branches by inserters, and `--cost
+  belts=30,carry=2,chest=1` routes a net of one inserter's flow as a bucket brigade of chests
+  and inserters (a larger flow keeps its belts). An inserter branch takes its fill before the
+  belt runs on, where a splitter halves; `fk rates` shows both as laid. Nets searched with a
+  `carry` price run in Python, not the kernel: slower on a large level.
 - `--ug red|blue|turbo` (default `any`, the fastest tier the network can build) for tunnels;
   `--pipe copper`; `--m2m` (a many-to-many net as runs above one lane); `--hand any` (the lowest
   hand the network can build; `hands minimize` raises only the connectors whose flow needs more).

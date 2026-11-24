@@ -1422,7 +1422,8 @@ def s_route(ctx, args):
               cost="", **{"try": "", "for": ""})
     # 4.0.17: --cost belt=2,ug=8,split=5 (route.PRICE_KEYS): the prices the search weighs by
     if o["cost"] is True:
-        raise FlowError("route --cost KEY=PRICE,... (belt, turn, ug, split)")
+        raise FlowError("route --cost KEY=PRICE,... (belt, turn, ug, split, tap, long_tap, carry, "
+                        "chest, belts, or an item's name)")
     try:
         costs = route.parse_costs(str(o["cost"] or ""))
     except ValueError as e:
