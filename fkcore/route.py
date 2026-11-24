@@ -164,7 +164,17 @@ _M2M = False
 #: at the defaults 6 against 5, never): then ``ug_open`` lets it tunnel over open ground too,
 #: a yellow pair two placements over up to six tiles (Rory 11-16: undergrounds cut the robots'
 #: work).
-PRICE_KEYS = ("belt", "turn", "ug", "split")
+#: 4.1 (Rory 11-23: "a cost weight on any item"): ``tap`` an inserter between a belt and a
+#: machine, ``long_tap`` a long-handed one, ``carry`` an inserter that carries the net on from one
+#: hold tile to the next (a branch off a belt in a splitter's place, a hop between two belts or
+#: two chests; naming it turns the move on), ``chest`` a hold tile laid as a chest. An item's
+#: name prices every key it is laid under (``PRICE_ITEMS``); ``belts=N`` every belt item at N
+#: times its default.
+PRICE_KEYS = ("belt", "turn", "ug", "split", "tap", "long_tap", "carry", "chest")
+PRICE_ITEMS = {"transport-belt": ("belt",), "underground-belt": ("ug",), "splitter": ("split",),
+               "inserter": ("tap", "carry"), "fast-inserter": ("tap", "carry"),
+               "long-handed-inserter": ("long_tap",), "wooden-chest": ("chest",),
+               "iron-chest": ("chest",)}
 _DEFAULT_COSTS = dict(COSTS)
 #: 2.1.19 (the live run, ~4525k: a real paste routed 15+ min with nothing said): a callable the
 #: route loop tells how far it is, at most every PROGRESS_EVERY seconds; None says nothing
@@ -973,10 +983,12 @@ def _belt_tiles(cat, ents):
 # -- trees ----------------------------------------------------------------------------------------
 def _carriers(job, tree_ents, net):
     """The tree's plan entities as keyed .fkp entities, in the tree's own order."""
-    count = {"b": 0, "u": 0, "s": 0, "i": 0}
+    count = {"b": 0, "u": 0, "s": 0, "i": 0, "c": 0}
     out = []
     for p in tree_ents:
         letter = {"transport-belt": "b", "underground-belt": "u", "splitter": "s"}.get(p["name"], "i")
+        if p["name"].endswith("chest"):          # 4.1: a hold tile laid as a chest
+            letter = "c"
         key = f"~{net}/{letter}{count[letter]}"
         count[letter] += 1
         attrs = {"net": net}
@@ -1180,6 +1192,16 @@ def _grow_attempts(fixed, machines, sources=False, tap=TapSink, drops=None, net=
     tile (drills: ``DropSink``). The native hub (PLAN-4.0 K3) tries the same lists."""
     drops = drops or {}
     passes = list(_HANDS)
+    if net is not None and steinermod.carry_on(COSTS):
+        # 4.1: what each end takes (or brings), for the width of the carry groups on its way
+        flow = _net_flow(net)
+        for s in fixed:
+            s.need = flow
+
+        def tap(key, rect, k, hands, arms=None, _tap=tap, _side="out" if sources else "in"):
+            s = _tap(key, rect, k, hands, arms=arms)
+            s.need = min(_NEED.get((net, key, _side), flow or 0.0), flow or INF_RATE)
+            return s
     # two drills facing one belt tile (a pair) drop on the same tile: one sink for both
     first = {}
     for key, _r in machines:
@@ -1204,6 +1226,22 @@ def _grow_attempts(fixed, machines, sources=False, tap=TapSink, drops=None, net=
                                     {k: t for k, t in drops.items() if not getattr(t, "hand", False)},
                                     net, cap)
     return out
+
+
+def _net_flow(net):
+    """What flows through ``net`` as the design asks (``_NEED``): the lesser of what its drivers
+    put on it and what its consumers take, items/s; None where nothing is known."""
+    put = [r for (n, _k, side), r in _NEED.items() if n == net and side == "out"]
+    take = [r for (n, _k, side), r in _NEED.items() if n == net and side == "in"]
+    known = [sum(v) for v in (put, take) if v]
+    return min(known) if known else None
+
+
+def _carry_how(c):
+    """', 3 carry inserters, 1 chest' for a tree's counts (4.1), or ''."""
+    n, ch = c.get("carries", 0), c.get("chests", 0)
+    return (f", {n} carry inserter{'s' if n != 1 else ''}" if n else "") + \
+        (f", {ch} chest{'s' if ch != 1 else ''}" if ch else "")
 
 
 def _grow(grid, root, fixed, machines, limit, sources=False, tap=TapSink, drops=None, net=None,
@@ -1246,7 +1284,7 @@ def _tree_job(cat, job, blocked, spans, clear, box, limit):
     c = res["counts"]
     how = (f"{c['belts']} belts, {c['undergrounds']} underground ends, {c['splitters']} "
            f"{'merges' if reverse else 'splitters'}" + (f", {c['taps']} inserters" if c["taps"]
-                                                         else ""))
+                                                         else "") + _carry_how(c))
     return res["reversed" if reverse else "entities"], how
 
 
@@ -1713,7 +1751,7 @@ LANE_HUB = os.environ.get("FK_LANE_HUB", "1") != "0"
 def _hub_lanes(cat, job, blocked, spans, clear, box, limit):
     """A net of several drivers: the lane search first (``_lane_hub``), the hub search where it
     finds no route. -> (plan, how)."""
-    if LANE_HUB:
+    if LANE_HUB and not steinermod.carry_on(COSTS):      # 4.1: the lane search has no carry yet
         plan, why = _lane_hub(cat, job, blocked, spans, box, limit)
         if plan is not None:
             return plan, why
@@ -1826,7 +1864,7 @@ def _hub_how(cr, cf, hub, f):
     taps = cr["taps"] + cf["taps"]
     return (f"{cr['belts'] + cf['belts']} belts, {cr['undergrounds'] + cf['undergrounds']} "
             f"underground ends, {cr['splitters']} merges, {cf['splitters']} splitters"
-            + (f", {taps} inserters" if taps else "")
+            + (f", {taps} inserters" if taps else "") + _carry_how(cr) + _carry_how(cf)
             + f", hub {hub[0]},{hub[1]} {'NESW'[f]}")
 
 
@@ -1858,7 +1896,7 @@ def _hub_search_native(cat, job, grid, blocked, spans, clear, box, limit, tap=Ta
     plan entities and counts come back (PLAN-4.0 K5: no Tree is rebuilt here), or the first
     failure's problems. ``tap``: the driver machines' sink kind. _UNSUPPORTED where the kernel
     can't: no kernel, a sink it does not know, a tile that is no int."""
-    if not steinermod.native_on():
+    if not steinermod.native_on() or steinermod.carry_on(COSTS):
         return _UNSUPPORTED
     ng = _native_box_grid(grid)
     if ng is None:
@@ -4113,6 +4151,12 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
         over = dict(over, ug_open=ug_open(dict(COSTS, **over)))
     COSTS.update(over)
     lsmod.COSTS.update(over)
+    if steinermod.carry_on(COSTS):
+        # 4.1: what one carry inserter passes, onto a belt, at the force's hand sizes
+        from . import lanes as lanesmod
+        name = hand if hand and _REACH.get(hand) == 1 else _sizing_hand(cat)
+        rate = lanesmod.inserter_rate(name, _HAND_SIZE[0], _HAND_SIZE[1], onto_belt=True, cat=cat)
+        COSTS.update(carry_name=name, carry_rate=rate or COSTS["carry_rate"])
     try:
         if not hand or hand == "fast-inserter":
             return _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
@@ -4147,16 +4191,21 @@ def parse_costs(spec):
     out = {}
     for k, v in pairs:
         k = str(k).strip()
-        if k not in PRICE_KEYS:
+        if k not in PRICE_KEYS and k not in PRICE_ITEMS and k != "belts":
             raise ValueError(f"route --cost KEY=PRICE,... with KEY one of {', '.join(PRICE_KEYS)}, "
-                             f"got {k!r}")
+                             f"belts, or an item ({', '.join(PRICE_ITEMS)}), got {k!r}")
         try:
             price = float(v)
         except (TypeError, ValueError):
             raise ValueError(f"route --cost {k}=PRICE needs a number, got {v!r}") from None
         if not (price > 0 and math.isfinite(price)):
             raise ValueError(f"route --cost {k}={v}: a price above 0")
-        out[k] = price
+        if k == "belts":                 # every belt item, at N times its default price
+            for b in ("belt", "ug", "split"):
+                out[b] = _DEFAULT_COSTS[b] * price
+            continue
+        for key in PRICE_ITEMS.get(k, (k,)):
+            out[key] = price
     return out
 
 

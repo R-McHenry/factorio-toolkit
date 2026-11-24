@@ -74,7 +74,38 @@ __all__ = ["Grid", "Tree", "FixedSink", "TapSink", "grow", "dw", "COSTS", "ribbo
 DX = (0, 1, 0, -1)
 DY = (-1, 0, 1, 0)
 INF = float("inf")
-COSTS = {"belt": 1.0, "turn": 0.6, "ug": 6.0, "split": 3.0, "tap": 2.0, "long_tap": 2.5, "max_ug": 5}
+COSTS = {"belt": 1.0, "turn": 0.6, "ug": 6.0, "split": 3.0, "tap": 2.0, "long_tap": 2.5, "max_ug": 5,
+         # 4.1 (Rory 11-23: inserters are carriers like belts, priced and rated in the search):
+         # ``carry`` an inserter that carries the net from one hold tile to the next (a belt, or a
+         # chest where that is cheaper: ``chest``), None: the search has no such move.
+         # ``carry_rate`` what one of them passes, items/s; a move is laid ``ceil(flow / rate)``
+         # wide, ``carry_max`` at most; ``carry_name`` the inserter laid
+         "carry": None, "chest": 3.0, "carry_rate": 2.0, "carry_max": 6,
+         "carry_name": "fast-inserter", "chest_name": "wooden-chest"}
+#: a state's fourth part: 0 a belt, 1 an underground exit, 1 + K a hold tile K carry inserters
+#: drop onto (4.1)
+_HOLD = 2
+
+
+def carry_on(costs=None):
+    """True when the search may lay carry inserters at these prices."""
+    k = COSTS if costs is None else costs
+    return k.get("carry") is not None
+
+
+def _need_of(sink):
+    n = getattr(sink, "need", None)
+    return float(n) if n and n < INF else 0.0
+
+
+def _carry_k(k, need):
+    """How many carry inserters side by side pass ``need`` items/s; None where more than
+    ``carry_max`` would be needed (a belt's work) or the move is off."""
+    if k.get("carry") is None:
+        return None
+    rate = float(k.get("carry_rate") or 0.0)
+    n = 1 if not need or rate <= 0 else max(1, math.ceil(need / rate - 1e-9))
+    return n if n <= int(k.get("carry_max", 1)) else None
 IMPROVE = 8      # grow's rip-up and re-route rounds
 
 
@@ -179,7 +210,7 @@ class FixedSink:
 
     def goal(self, state, tree, path=None):
         x, y, d, ex = state
-        return (x, y) == self.tile and d != (self.edir + 2) % 4 and (not ex or d == self.edir)
+        return (x, y) == self.tile and d != (self.edir + 2) % 4 and (ex != 1 or d == self.edir)
 
     def h(self, x, y):
         return abs(x - self.tile[0]) + abs(y - self.tile[1])
@@ -247,7 +278,7 @@ class TapSink:
 
     def goal(self, state, tree, path=None, taken=()):
         x, y, d, ex = state
-        if ex and not tree.grid.drop_taps and tree.grid.blocked((x + DX[d], y + DY[d])):
+        if ex == 1 and not tree.grid.drop_taps and tree.grid.blocked((x + DX[d], y + DY[d])):
             return False     # an exit can't turn: it would feed what stands ahead (2.0.78)
         return len(self.pick(path or [state], tree, taken)) >= self.k
 
@@ -286,23 +317,103 @@ class Tree:
     def __init__(self, grid, root, costs=None):
         self.grid, self.root, self.costs = grid, root, dict(COSTS, **(costs or {}))
         self.succ, self.sink_at, self.taps, self.reserved = {}, {}, [], set()
+        #: 4.1 carry inserters: (inserter tile, name, direction, the state it picks from, the
+        #: state it drops onto, group): a group is the inserters of one move, side by side,
+        #: named by the state the move arrives on. ``need``: {sink index: items/s}
+        self.hands, self.need = [], {}
         self._tiles = None
 
     def copy(self):
         t = Tree(self.grid, self.root, self.costs)
         t.succ, t.sink_at = dict(self.succ), dict(self.sink_at)
         t.taps, t.reserved = list(self.taps), set(self.reserved)
+        t.hands, t.need = list(self.hands), dict(self.need)
         return t
 
     def states(self):
-        out, stack = [], [self.root]
+        if not self.hands:
+            out, stack = [], [self.root]
+            while stack:
+                s = stack.pop()
+                out.append(s)
+                mv = self.succ.get(s)
+                if mv is None:
+                    continue
+                stack.extend(mv[2:] if mv[0] == "split" else [mv[1]])
+            return out
+        carried = {}
+        for h in self.hands:
+            carried.setdefault(h[3], []).append(h[4])
+        out, stack, seen = [], [self.root], set()
         while stack:
             s = stack.pop()
-            out.append(s)
-            mv = self.succ.get(s)
-            if mv is None:
+            if s in seen:
                 continue
-            stack.extend(mv[2:] if mv[0] == "split" else [mv[1]])
+            seen.add(s)
+            out.append(s)
+            stack.extend(carried.get(s, ()))
+            mv = self.succ.get(s)
+            if mv is not None:
+                stack.extend(mv[2:] if mv[0] == "split" else [mv[1]])
+        return out
+
+    # -- 4.1: carry inserters ---------------------------------------------------------------------
+    def picked(self, s):
+        """True when a carry inserter picks from state ``s``."""
+        return any(h[3] == s for h in self.hands)
+
+    def is_chest(self, s, sinks=None):
+        """A hold tile laid as a chest: one inserter in, no belt out, at most one inserter out,
+        and a chest the cheaper of the two."""
+        if s[3] != _HOLD or s in self.succ or s == self.root:
+            return False
+        if self.costs["chest"] >= self.costs["belt"]:
+            return False
+        i = self.sink_at.get(s)
+        if i is not None and sinks is not None and isinstance(sinks[i], FixedSink):
+            return False
+        return sum(h[3] == s for h in self.hands) <= 1
+
+    def _up(self):
+        """{state: (parent state, group or None)}: the state that feeds it, by a belt move or by
+        a carry group (then the parent is the group's first pick)."""
+        up, first = {}, {}
+        for h in self.hands:
+            first.setdefault(h[5], h[3])
+        for s, mv in self.succ.items():
+            for c in (mv[2:] if mv[0] == "split" else [mv[1]]):
+                up[c] = (s, None)
+        for h in self.hands:
+            up[h[4]] = (first[h[5]], h[5])      # a carried state is fed by its group
+        return up
+
+    def room(self):
+        """{state: items/s} the carry groups upstream of each state still pass, with the flows of
+        the sinks attached (``need``); a state with none upstream is not in it."""
+        if not self.hands:
+            return {}
+        up = self._up()
+        cap, flow = {}, {}
+        rate = float(self.costs.get("carry_rate") or 0.0)
+        for h in self.hands:
+            cap[h[5]] = cap.get(h[5], 0.0) + rate
+        for end, i in self.sink_at.items():
+            n, s, seen = self.need.get(i, 0.0), end, set()
+            while s in up and s not in seen:
+                seen.add(s)
+                s, g = up[s]
+                if g is not None:
+                    flow[g] = flow.get(g, 0.0) + n
+        out = {}
+        for s0 in self.states():
+            s, seen, r = s0, set(), INF
+            while s in up and s not in seen:
+                seen.add(s)
+                s, g = up[s]
+                if g is not None:
+                    r = min(r, cap[g] - flow.get(g, 0.0))
+            if r < INF:
+                out[s0] = r
         return out
 
     def tiles(self):
@@ -320,6 +431,8 @@ class Tree:
                         spare.add(self.spare_tile(s, mv[1]))
             for q, _n, _d, _s, _a in self.taps:
                 own.setdefault(q, []).append(("tap", q))
+            for h in self.hands:
+                own.setdefault(h[0], []).append(("carry", h[0]))
             self._tiles, self._spare = own, spare
         return self._tiles
 
@@ -385,12 +498,16 @@ class Tree:
                              "direction": _fdir(d), "role": "spine", "net": net})
             else:
                 out = mv[1][2]
-            if ex:
+            if ex == 1:
                 ents.append(_ent("underground-belt", x, y, d, net, "output"))
+            elif self.hands and self.is_chest(s, sinks):
+                ents.append(_chest_ent(self.costs["chest_name"], x, y, net))
             else:
                 ents.append(_ent("transport-belt", x, y, out, net))
         for q, name, direction, sink, arm in self.taps:
             ents.append(_tap_ent(name, q, direction, arm, f"{net}~{sink}"))
+        for q, name, direction, _p, _c, _g in self.hands:
+            ents.append(_tap_ent(name, q, direction, None, net))
         return ents
 
     def _entities_reversed(self, net):
@@ -406,29 +523,39 @@ class Tree:
                 n, m = self.split_tiles(s, mv[1])
                 ents.append({"name": "splitter", "x": (n[0] + m[0]) / 2 + 0.5, "y": (n[1] + m[1]) / 2 + 0.5,
                              "direction": _fdir(back), "role": "spine", "net": net})
-            if ex:
+            if ex == 1:
                 ents.append(_ent("underground-belt", x, y, back, net, "input"))
+            elif self.hands and self.is_chest(s):
+                ents.append(_chest_ent(self.costs["chest_name"], x, y, net))
             else:
+                # (a hold tile's belt, laid reversed, ends at the inserter that picks from it)
                 ents.append(_ent("transport-belt", x, y, back, net))
         for q, name, direction, sink, arm in self.taps:
             # laid reversed, the tap picks from the machine and drops onto the belt
             ents.append(_tap_ent(name, q, (direction + 8) % 16, arm and (arm[1], arm[0]),
                                  f"{sink}->{net}"))
+        for q, name, direction, _p, _c, _g in self.hands:
+            ents.append(_tap_ent(name, q, (direction + 8) % 16, None, net))
         return ents
 
     def counts(self):
         c = {"belts": 0, "turns": 0, "undergrounds": 0, "splitters": 0, "taps": len(self.taps)}
+        if self.hands:
+            c["carries"], c["chests"] = len(self.hands), 0
         for s in self.states():
             mv = self.succ.get(s)
-            if s[3]:
+            if s[3] == 1:
                 c["undergrounds"] += 1
             if mv is None:
-                c["belts"] += 0 if s[3] else 1
+                if self.hands and self.is_chest(s):
+                    c["chests"] += 1
+                else:
+                    c["belts"] += 0 if s[3] == 1 else 1
                 continue
             if mv[0] == "jump":
                 c["undergrounds"] += 1
                 continue
-            if not s[3]:
+            if s[3] != 1:
                 c["belts"] += 1
             if mv[0] == "split":
                 c["splitters"] += 1
@@ -440,7 +567,8 @@ class Tree:
         c, k = self.counts(), self.costs
         return round(c["belts"] * k["belt"] + c["turns"] * k["turn"] + c["undergrounds"] / 2 * k["ug"]
                      + c["splitters"] * k["split"]
-                     + sum(k["long_tap"] if n == "long-handed-inserter" else k["tap"] for _q, n, _d, _s, _a in self.taps), 3)
+                     + sum(k["long_tap"] if n == "long-handed-inserter" else k["tap"] for _q, n, _d, _s, _a in self.taps)
+                     + (len(self.hands) * k["carry"] + c["chests"] * k["chest"] if self.hands else 0.0), 3)
 
     def problems(self, sinks):
         """What would break in the game: shared tiles, blocked tiles, unreached sinks, tunnels
@@ -477,6 +605,11 @@ def _tap_ent(name, q, direction, arm, link):
         e["direction"] = armsmod.heading(arm[0])
         e.update(armsmod.canon(name, e["direction"], arm[0], arm[1]))
     return e
+
+
+def _chest_ent(name, x, y, net):
+    """A hold tile laid as a chest (4.1): the net's items wait in it between two inserters."""
+    return {"name": name, "x": x + 0.5, "y": y + 0.5, "direction": 0, "role": "spine", "net": net}
 
 
 def _ent(name, x, y, h, net, ug=None):
@@ -576,14 +709,74 @@ def audit(cat, others, ents, root, sinks, max_ug=5):
 
 
 # -- forward: grow the tree towards all sinks ---------------------------------------------------
-def _starts(tree):
+def _carry_run(tree, s, n):
+    """The ``n`` belt states from ``s`` on in one straight line (the picks of a carry group), or
+    None: a state that is a tunnel end or a chest, a turn, a splitter."""
+    run, d = [s], s[2]
+    while True:
+        c = run[-1]
+        mv = tree.succ.get(c)
+        if c[3] == 1 or (mv is not None and mv[0] == "jump") or tree.is_chest(c):
+            return None
+        if len(run) == n:
+            return run
+        if mv is None or mv[0] != "step" or mv[1][2] != d or c[2] != d:
+            return None
+        run.append(mv[1])
+
+
+def _carry_starts(tree, need):
+    """4.1: the starts a carry group gives: ``n`` inserters (what ``need`` items/s takes) side by
+    side off ``n`` straight belt tiles of the tree onto a new belt beside it, which the branch
+    runs on from; one inserter may leave any belt tile any way."""
+    k = tree.costs
+    n = _carry_k(k, need)
+    if n is None:
+        return []
+    name, hold = k["carry_name"], min(k["belt"], k["chest"])
+    out = []
+    for s in tree.states():
+        run = _carry_run(tree, s, n)
+        if run is None:
+            continue
+        d = s[2]
+        for h in range(4):
+            if n > 1 and h % 2 == d % 2:
+                continue                 # several side by side leave across the belt only
+            qs = [(p[0] + DX[h], p[1] + DY[h]) for p in run]
+            ts = [(p[0] + 2 * DX[h], p[1] + 2 * DY[h]) for p in run]
+            if len(set(qs + ts)) < 2 * n or not all(tree.free(t) for t in qs + ts):
+                continue
+            if any(t in tree.grid.keep_clear for t in ts):
+                continue
+            end = (ts[-1][0], ts[-1][1], d if n > 1 else h, _HOLD + n - 1)
+            g0 = n * k["carry"] + (n * k["belt"] if n > 1 else hold)
+            out.append((end, g0, ("carry", s, n, h, name), tuple(qs + ts[:-1])))
+    return out
+
+
+def _starts(tree, need=0.0):
     """(state, g0, how[, taken]) the next branch may leave the tree from: a dead-end leaf for
-    free, or a splitter cut into a straight belt (``taken``: its two tiles)."""
+    free, or a splitter cut into a straight belt (``taken``: its two tiles). 4.1: or a carry
+    group off the tree's belt (``_carry_starts``; ``need``: the flow the branch is for), and no
+    start downstream of a carry group that has no room for ``need``."""
+    out = _belt_starts(tree)
+    if carry_on(tree.costs):
+        out += _carry_starts(tree, need)
+        if tree.hands and need:
+            room = tree.room()
+            out = [st for st in out if room.get(st[2][1], INF) >= need - 1e-9]
+    return out
+
+
+def _belt_starts(tree):
     k = tree.costs
     out = []
     for s in tree.states():
         mv = tree.succ.get(s)
-        if mv is None and s not in tree.sink_at:
+        if mv is None and tree.hands and tree.is_chest(s):
+            out.append((s, 0.0, ("leaf", s)))   # (the search charges a belt in the chest's place)
+        elif mv is None and s not in tree.sink_at:
             out.append((s, 0.0, ("leaf", s)))
         elif mv is None and s in tree.sink_at and not tree.sink_terminal.get(s, True):
             out.append((s, 0.0, ("leaf", s)))
@@ -841,6 +1034,8 @@ def _astar(tree, starts, sinks, targets, limit=60000):
     Runs in fkroute when it is installed (``native_on``), else in Python (``_astar_py``).
     FK_NATIVE=check runs both and raises if they differ (the parity check)."""
     mode = os.environ.get("FK_NATIVE", "1")
+    if carry_on(tree.costs):
+        return _astar_py(tree, starts, sinks, targets, limit)    # 4.1: the kernel has no carry
     if _native is not None and mode != "0":
         try:
             got = _astar_native(tree, starts, sinks, targets, limit)
@@ -877,6 +1072,17 @@ def _astar_py(tree, starts, sinks, targets, limit=60000):
 
     def hh(x, y):
         return min(sinks[i].h(x, y) for i in targets)
+
+    # 4.1: carry inserters, as wide as the flow of what is searched for takes
+    carry_n = _carry_k(k, max((_need_of(sinks[i]) for i in targets), default=0.0))
+    hold = min(k["belt"], k["chest"])
+    if carry_n is not None:
+        # a hold tile is two tiles nearer per inserter: the heuristic stays a lower bound
+        per = min(k["belt"], (k["carry"] + hold) / 2.0, k["ug"] / max(1, int(k["max_ug"])))
+        scale = per / k["belt"] if k["belt"] > 0 else 1.0
+        if scale < 1.0:
+            def hh(x, y, _s=scale):                              # noqa: F811
+                return _s * min(sinks[i].h(x, y) for i in targets)
 
     tapped = set()           # laid reversed, a tapped belt takes a drop: it starts no tunnel
     if grid.drop_taps:
@@ -936,7 +1142,16 @@ def _astar_py(tree, starts, sinks, targets, limit=60000):
             if hit:
                 keys = keys or _trace(parent, st)
                 path = path or [p[:4] for p in keys]
-                if len({(p[0], p[1]) for p in path}) == len(path) and \
+                if carry_n is not None and any(p[3] >= _HOLD for p in path):
+                    # the tiles its carry groups lay beside the path: none twice, no tap on one
+                    laid = _carry_tiles(path, how_of[keys[0]])
+                    took = frozenset(taken_of[keys[0]])
+                    if laid is None or took & laid or took & {(p[0], p[1]) for p in path}:
+                        hit = False
+                    elif not sinks[i].terminal and not sinks[i].goal(
+                            here, tree, path, frozenset(taken_of[keys[0]]) | laid):
+                        hit = False
+                if hit and len({(p[0], p[1]) for p in path}) == len(path) and \
                         not crosses_own_spare(path, keys[0]):
                     return path, how_of[keys[0]], i, gs
         x, y, d, ex = here
@@ -944,14 +1159,38 @@ def _astar_py(tree, starts, sinks, targets, limit=60000):
         if (x, y) in sink_tiles and parent[st] is not None:
             continue   # nothing continues through a port's link tile
         lok = lane_ok.get((x, y)) if lane_ok else None
+        if carry_n is not None and ex != 1 and lok is None:
+            # 4.1 carry: inserters beside the belt pick from it and drop two tiles on, onto a
+            # hold tile the path runs on from. One leaves any way; several side by side take as
+            # many straight tiles of this belt and feed a belt beside it
+            cn = carry_n
+            for h in range(4):
+                if cn > 1 and (h % 2 == d % 2 or ex >= _HOLD):
+                    continue
+                ps = [(x + DX[d] * j, y + DY[d] * j) for j in range(cn)]
+                qs = [(p[0] + DX[h], p[1] + DY[h]) for p in ps]
+                ts = [(p[0] + 2 * DX[h], p[1] + 2 * DY[h]) for p in ps]
+                if any(blocked(t) or t in sink_tiles for t in ps[1:] + qs) or any(blocked(t) for t in ts):
+                    continue
+                if any(t in grid.keep_clear for t in ts):
+                    continue
+                if lane_ok and any(t in lane_ok for t in ps + ts):
+                    continue
+                cost = gs + cn * k["carry"] + ((2 * cn - 1) * k["belt"] if cn > 1 else hold)
+                if soft:
+                    cost += sum(soft.get(t, 0.0) for t in ps[1:] + qs + ts)
+                tx, ty = ts[-1]
+                _push(heap, g, parent, key(tx, ty, d if cn > 1 else h, _HOLD + cn - 1, st), st, cost, hh)
+        # a chest's place taken by a belt (the path runs on from a hold tile by belt)
+        as_belt = max(0.0, k["belt"] - hold) if ex == _HOLD and carry_n is not None else 0.0
         for nd in range(4):
-            if ex and nd != d:
+            if ex == 1 and nd != d:
                 continue
             if nd == (d + 2) % 4:
                 continue
             nx, ny = x + DX[nd], y + DY[nd]
-            step = k["belt"] + (k["turn"] if nd != d else 0.0)
-            if not blocked((nx, ny)) and (lok is None or lok >> ((8 + d) if ex else nd) & 1):
+            step = k["belt"] + (k["turn"] if nd != d else 0.0) + as_belt
+            if not blocked((nx, ny)) and (lok is None or lok >> ((8 + d) if ex == 1 else nd) & 1):
                 cost = gs + step
                 if soft:
                     cost += soft.get((nx, ny), 0.0)
@@ -992,16 +1231,71 @@ def _trace(parent, st):
     return out
 
 
+def _group(a, b):
+    """The carry group of the path move ``a`` -> ``b`` (b a hold state): (picks, inserter tiles,
+    drops, h) as tiles, in the belt's order; the last drop is b's tile."""
+    n = b[3] - _HOLD + 1
+    if n == 1:
+        h = b[2]
+        return [(a[0], a[1])], [(a[0] + DX[h], a[1] + DY[h])], [(b[0], b[1])], h
+    d = b[2]
+    ps = [(a[0] + DX[d] * j, a[1] + DY[d] * j) for j in range(n)]
+    vx, vy = (b[0] - ps[-1][0]) // 2, (b[1] - ps[-1][1]) // 2
+    h = DX.index(vx) if vy == 0 else (0 if vy < 0 else 2)
+    return ps, [(p[0] + vx, p[1] + vy) for p in ps], [(p[0] + 2 * vx, p[1] + 2 * vy) for p in ps], h
+
+
+def _carry_tiles(path, how):
+    """The tiles the carry groups of ``path`` lay beside it (their inserters, the rest of their
+    pick and drop runs), or None where two pieces would share a tile."""
+    on = [(p[0], p[1]) for p in path]
+    extra = []
+    for a, b in zip(path, path[1:]):
+        if b[3] >= _HOLD:
+            ps, qs, ts, _h = _group(a, b)
+            extra += ps[1:] + qs + ts[:-1]
+    if len(set(on + extra)) < len(on) + len(extra):
+        return None
+    return frozenset(extra)
+
+
+def _lay_group(tree, picks, qs, drops, h, d, name):
+    """Lay one carry group on ``tree``: ``picks`` are states, ``drops`` tiles; the drop run is a
+    belt heading ``d`` whose last state the group is named by. -> that state."""
+    n = len(picks)
+    run = [(t[0], t[1], d if n > 1 else h, _HOLD + n - 1) for t in drops]
+    for a, b in zip(run, run[1:]):
+        tree.succ[a] = ("step", b)
+    direction = _fdir((h + 2) % 4)          # an inserter faces the tile it picks from
+    for p, q, c in zip(picks, qs, run):
+        tree.hands.append((q, name, direction, p, c, run[-1]))
+    return run[-1]
+
+
 def _attach(tree, path, how, sink_i, sinks):
     tree = tree.copy()
     if how[0] == "split":
         _k, s, side, c = how
         nxt = tree.succ.pop(c)
         tree.succ[s] = ("split", side, nxt[1], path[0])
+    elif how[0] == "carry":
+        _k, s, n, h, name = how
+        picks = _carry_run(tree, s, n)
+        _lay_group(tree, picks, [(p[0] + DX[h], p[1] + DY[h]) for p in picks],
+                   [(p[0] + 2 * DX[h], p[1] + 2 * DY[h]) for p in picks], h, s[2], name)
     for a, b in zip(path, path[1:]):
-        tree.succ[a] = ("jump", b) if b[3] else ("step", b)
+        if b[3] >= _HOLD:
+            ps, qs, ts, h = _group(a, b)
+            picks = [a] + [(p[0], p[1], b[2], 0) for p in ps[1:]]
+            for u, v in zip(picks, picks[1:]):
+                tree.succ[u] = ("step", v)
+            _lay_group(tree, picks, qs, ts, h, b[2], tree.costs["carry_name"])
+            continue
+        tree.succ[a] = ("jump", b) if b[3] == 1 else ("step", b)
     end = path[-1]
     sink = sinks[sink_i]
+    if tree.hands:
+        tree.need[sink_i] = _need_of(sink)
     if isinstance(sink, TapSink):
         got = sink.pick(path, tree)    # the same choice the goal test made (before the path lands)
         tree.touch()
@@ -1016,6 +1310,8 @@ def _attach(tree, path, how, sink_i, sinks):
 
 def _detach(tree, sink_i, sinks):
     """The tree without sink i's own branch (back to its split point or its dead-end start)."""
+    if tree.hands:
+        return _detach_carried(tree, sink_i, sinks)
     tree = tree.copy()
     tree.sink_terminal = dict(getattr(tree, "sink_terminal", {}))
     end = next(s for s, i in tree.sink_at.items() if i == sink_i)
@@ -1066,6 +1362,60 @@ def _detach(tree, sink_i, sinks):
     return tree
 
 
+def _detach_carried(tree, sink_i, sinks):
+    """``_detach`` for a tree with carry inserters (4.1): the sink goes, then every piece that
+    serves nothing: a state with no move, no inserter picking from it and no sink, the move or
+    the inserter that fed it, a splitter left with one output (belts in its place)."""
+    tree = tree.copy()
+    tree.sink_terminal = dict(getattr(tree, "sink_terminal", {}))
+    end = next(s for s, i in tree.sink_at.items() if i == sink_i)
+    if tree.succ.get(end) or tree.picked(end):
+        return None   # the tree runs on through it: keep it
+    tree.sink_at.pop(end)
+    tree.sink_terminal.pop(end, None)
+    tree.need.pop(sink_i, None)
+    tree.taps = [t for t in tree.taps if t[3] != sinks[sink_i].name]
+    tree.reserved = {t[0] for t in tree.taps}
+    while True:
+        tree.touch()
+        picked = {h[3] for h in tree.hands}
+        dead = [s for s in tree.states() if s != tree.root and s not in tree.succ
+                and s not in tree.sink_at and s not in picked]
+        if not dead:
+            break
+        gone = set(dead)
+        tree.hands = [h for h in tree.hands if h[4] not in gone]
+        for p, mv in list(tree.succ.items()):
+            if mv[0] != "split":
+                if mv[1] in gone:
+                    tree.succ.pop(p)
+                continue
+            _k, side, c1, c2 = mv
+            if c1 not in gone and c2 not in gone:
+                continue
+            if c1 in gone and c2 in gone:
+                tree.succ.pop(p)
+                continue
+            n, m = Tree.split_tiles(p, side)
+            d = p[2]
+            if c2 in gone:
+                mid = (n[0], n[1], d, 0)
+                tree.succ[p] = ("step", mid)
+                tree.succ[mid] = ("step", c1)
+                laid = (p, mid)
+            else:
+                sh = (d + side) % 4
+                a, b = (n[0], n[1], d, 0), (m[0], m[1], sh, 0)
+                tree.succ[p] = ("step", a)
+                tree.succ[a] = ("step", b)
+                tree.succ[b] = ("step", c2)
+                laid = (p, a, b)
+            if not _lanes_hold(tree, laid):
+                return None
+    tree.touch()
+    return tree
+
+
 class _Grown(dict):
     """grow's result: {"cost", "counts", "problems", "seconds", "log", "entities", "reversed",
     "tree"}. A view not built yet is built on first access: the ``Tree`` of a native result
@@ -1091,6 +1441,8 @@ def grow(grid, root, sinks, costs=None, improve=IMPROVE, order=None, limit=60000
     (``_grow_py``, whose steps still use the native A*). FK_NATIVE=check runs both and raises if
     the trees, the entities, the counts, the problems or the cost differ."""
     mode = os.environ.get("FK_NATIVE", "1")
+    if carry_on(dict(COSTS, **(costs or {}))):
+        return _grow_py(grid, root, sinks, costs, improve, order, limit, net)   # 4.1: no kernel
     if _native is not None and mode != "0":
         t0 = time.time()
         try:
@@ -1203,7 +1555,18 @@ def _grow_py(grid, root, sinks, costs=None, improve=IMPROVE, order=None, limit=6
     log = []
     while left:
         targets = left if order is None else left[:1]
-        got = _astar(tree, _starts(tree), sinks, targets, limit)
+        if carry_on(tree.costs) and order is None and len({_need_of(sinks[i]) for i in left}) > 1:
+            # 4.1: a carry group is as wide as the flow it is for, so one flow a search: the
+            # cheapest branch over the flows that are left
+            got = None
+            for need in sorted({_need_of(sinks[i]) for i in left}):
+                same = [i for i in left if _need_of(sinks[i]) == need]
+                one = _astar(tree, _starts(tree, need), sinks, same, limit)
+                if one is not None and (got is None or one[3] < got[3] - 1e-9):
+                    got = one
+        else:
+            got = _astar(tree, _starts(tree, max((_need_of(sinks[i]) for i in targets),
+                                                 default=0.0)), sinks, targets, limit)
         if got is None:
             log.append(f"cannot reach {[sinks[i].name for i in targets]}")
             break
@@ -1217,7 +1580,7 @@ def _grow_py(grid, root, sinks, costs=None, improve=IMPROVE, order=None, limit=6
             cut = _detach(tree, i, sinks) if i in tree.sink_at.values() else None
             if cut is None:
                 continue
-            got = _astar(cut, _starts(cut), sinks, [i], limit)
+            got = _astar(cut, _starts(cut, _need_of(sinks[i])), sinks, [i], limit)
             if got is None:
                 continue
             new = _attach(cut, got[0], got[1], i, sinks)

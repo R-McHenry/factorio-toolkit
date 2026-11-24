@@ -113,7 +113,7 @@ def inserter_rate(name, hand=1, bulk_hand=1, onto_belt=False, cat=None, turn=0.5
 @dataclass
 class Node:
     id: tuple                      # (key, lane): lane "L" | "R" for a belt carrier, "" otherwise
-    kind: str                      # lane | splitter | inserter | machine
+    kind: str                      # lane | splitter | inserter | machine | hold
     key: str
     lane: str
     cap: float                     # items/s (INF for a machine)
@@ -229,7 +229,11 @@ def build(ents, cat, hand=1, bulk_hand=1) -> LaneGraph:
                 rate = INF
             lg.nodes[(key, "")] = Node((key, ""), "inserter", key, "", rate, n.name)
         elif n.kind in HOLDERS:
-            lg.nodes[(key, "")] = Node((key, ""), "machine", key, "", INF, n.name)
+            # 4.1: a route's own chest (a hold tile between two carry inserters, ``~net/c0``) is
+            # a carrier, not an end: what is dropped into it is there to pick
+            hold = key.startswith("~") and n.kind in PASS_THROUGH
+            lg.nodes[(key, "")] = Node((key, ""), "hold" if hold else "machine", key, "", INF,
+                                       n.name)
     drops = set()
     for a, b, via in g.edges():
         na, nb = g.nodes[a], g.nodes[b]
