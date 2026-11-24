@@ -28,7 +28,8 @@ the toolkit lacked. Both are in the toolkit now (`claude/platform-foundation-787
   plat/pan3/m0`; `fk sim game paste lab/plat/alone_wrap.fkp @-24,-24 as plat on platform-1` laid
   83 tile ghosts and 34 ghosts in one call; one game minute later 33 of 34 stood on 74 new
   tiles, and the island panel was still a ghost on its 9 tile ghosts at 40 minutes, as the check
-  said. At 40 minutes the hub held 315 space science packs.
+  said. At 40 minutes the hub held 315 space science packs in one run and 200 in a second (the
+  same paste as a play script, `plan\plat.sim`; the probe read 270).
 - **Not done:** `fk paste` and a build's `apply` on the live game lay no foundation (the sim's
   paste only); a play's `when` tests, minute lines and the paste's stock bill read nauvis and
   the robot networks, not a platform's hub; no collector or hub rate in the model; nothing caps
@@ -36,6 +37,8 @@ the toolkit lacked. Both are in the toolkit now (`claude/platform-foundation-787
 - **Checked:** `tests\test_platform.py` (22 tests: the foundation, a flow build's report and
   poles, the paste words, the paste on a faked platform surface) with test_sim, test_cover,
   test_paste, test_lab, test_dnp, test_golden, test_agent_kit and test_examples_docs: 207 OK.
+  The whole suite: 2,461 tests, 25 failing in 16 modules, the same 25 as main at 4.0.25 (the
+  16 modules run on both and compared by name).
 
 # 4.0.23 to 4.0.25: a belt mall the toolkit's way (2026-11-22)
 
