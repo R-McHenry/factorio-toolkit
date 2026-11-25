@@ -1,3 +1,43 @@
+# 4.0.30: `fk hand` reads the world: the check counts what stands, and the world comes out as hand lines (2026-11-25)
+
+Rory, 11-24, on 4.0.29's "cannot check what is outside the file": "an option to read the world
+sounds key. Perhaps even the default mode of look could be to dump in handplaced." About 20 of
+juniper's files reported missing power or a missing pickup only because the pole or belt stood in
+the world already.
+
+- **`fk hand GAME check FILE.txt [--at X,Y] [--margin N] [--surface S] [--offline]`**: with a game
+  folder and the link on, one snapshot (`link.snapshot`, built entities and ghosts) of the file's
+  box plus `--margin` tiles (10) is read, and what stands joins the checks:
+  - a standing pole powers, and a standing belt, chest or machine gives and takes;
+  - a file entity that stands already as written (same name, same centre) is counted in the first
+    line, not reported;
+  - `WORLD tile x,y: line N ... is on the world's NAME at X,Y (a ghost)` for anything else on a
+    file tile, and one `WORLD` line counts trees and rocks there;
+  - `POWER-SPLIT` is left out (the world's pole networks reach past the read).
+  - `--at X,Y` says where the file's 0,0 stands (default 0,0: the file is in world tiles, as
+    juniper writes them). `fk hand check FILE.txt` with no game, `--offline`, or no link checks the
+    file alone, and the first line says which it was.
+  - `fk sim game hand check hand/x.txt` works from where the caller stands (`sim.game_argv`), and
+    is a read, so it goes through while a play runs.
+- **`fk hand GAME dump --area X0,Y0,X1,Y1 [--to FILE.txt] [--at X,Y]`**, and the same as
+  **`fk look GAME --area A --hand [FILE.txt]`**: what stands there as hand lines, top-left tiles
+  in world coordinates (or relative to `--at`), sorted by row. The read is `fk capture`'s
+  blueprint, so settings come along: a key where one says exactly the game's field (`recipe`,
+  `req`, `filter`, `lim`, `bar`, `type`, `sfilter`, `prio`), and every other field as
+  **`raw={...}`**, the game's own JSON to the end of the line, which `fk hand check` and `--bp`
+  carry back. What a line cannot say (an entity the catalog lacks, a direction that is no n e s w:
+  rails) is named in `# not written:` lines. A ghost is written like a built entity.
+- **Checked on a laptop server** (2.0.77, `fk-play`): `power/fuel.txt` without its pole line beside
+  a standing pole, the ore belt's end and a chest ghost reports only the ghost under
+  `steel-chest 442 99` (offline: the PICKUP and the NO_POWER); the dump of nine entities (a
+  filtered inserter, a requester, an underground, a splitter, a turned boiler) reads back as the
+  same nine, all "stand already".
+- **Not yet:** `fk paste FILE.txt` and `Literal<file="x.txt">` taking the text directly, and the
+  line format brought in step with the `.fkp` entity line (the design note comes first). The
+  world check does not judge upgrades (a fast inserter over an inserter is a `WORLD` line; `fk
+  paste` would upgrade it), fluid boxes, belt direction or circuit wires.
+- **Tests:** `python -m unittest tests.test_hand` (23).
+
 # 4.0.29: `fk hand check`: a hand-written entity list, read as a Literal and checked (2026-11-24)
 
 Rory: the hand system (juniper's `NAME X Y [DIR] [key=value]` text, turned into a `.bp` by its own
