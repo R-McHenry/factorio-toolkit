@@ -13,10 +13,15 @@ Every entity is a node; an edge is one way items move from one entity into anoth
   on the open side gets through (Rory); this graph has no lanes, so the edge counts, and the lane
   graph (``fkcore.lanes``, the routed rates' ``WRONG-LANE`` line) says when a net's items are on the
   closed side. 1.x warned ``UG_SIDELOAD`` on every one; 2.0 tracks lanes, and that line went.
-- ``ug``: an underground input to the output the game pairs it with. Both ends face the flow. The
-  input looks ahead, up to the prototype's ``max_distance`` (catalog), through any other entity;
-  the first underground of the same name facing the same way decides: an output pairs, anything
-  else leaves it alone (v4's rule, C:\\fk-lead\\repo\\fk\\sight\\flow.py d6018d3).
+- ``ug``: an underground input to the output the game pairs it with. Both ends face the flow. Each
+  end looks along its tunnel side (ahead of an input, behind an output), up to the prototype's
+  ``max_distance`` (catalog), through any other entity; the first underground of the same name
+  on that axis decides: one whose tunnel faces back links, anything else leaves it alone. Two
+  inputs that link (pointing at each other), or two outputs, are turned into a pair by the game
+  as it builds them, one of them turned round: no edge, and a ``ug-facing`` line (``ug-order``
+  when ends stand between them, which keep them apart only when built first). Measured on
+  2.0.77 (``tools/ug_facing.py``); v4's rule (C:\\fk-lead\\repo\\fk\\sight\\flow.py d6018d3)
+  passed an end facing the other way.
 - ``pickup`` / ``drop``: an inserter faces the side it picks from (v4 convention) and reaches one
   tile, a long-handed one two (geometry from fk\\lanes.py). It picks from a belt, an underground, a
   splitter or a machine, and drops onto the same, an underground output too (measured on 2.0.77,
@@ -161,6 +166,11 @@ class Graph:
     fluid: dict = field(default_factory=dict)       # (key, box) -> [((key, box), via)] fluid moves
     joins: list = field(default_factory=list)       # [((key, box), (key, box), via)] each join once
     fluid_pairs: dict = field(default_factory=dict)  # pipe-to-ground -> its partner, both ways
+    #: [(a, b)]: two entrances (or exits) of one name whose tunnels face each other with
+    #: nothing between: the game links them, turning one round (``_pair_undergrounds``)
+    facing: list = field(default_factory=list)
+    #: [(a, b)]: the same with ends between them: they link when built before those
+    order: list = field(default_factory=list)
 
     @property
     def unpaired(self):
@@ -526,22 +536,54 @@ def _belt_edges(g):
         _edge(g, a, b, via)
 
 
+def tunnel_side(n):
+    """The heading (0, 4, 8, 12) of an underground end's tunnel: ahead of an entrance, behind an
+    exit; None for an end of unknown type."""
+    if n.ug == "in":
+        return n.dir
+    if n.ug == "out":
+        return (n.dir + 8) % 16
+    return None
+
+
 def _pair_undergrounds(g, cat):
-    for key, n in g.nodes.items():
-        step = _STEP.get(n.dir)
-        if n.kind != "underground-belt" or n.ug != "in" or step is None:
+    """The game's pairing (2.0.77, measured: ``tools/ug_facing.py``). Each end looks along its
+    tunnel side (``tunnel_side``) up to its reach; the first underground of the same name on
+    that axis decides: one whose tunnel side faces back links with it, any other stops it (an
+    end of unknown type too). Ends at right angles and other tiers are passed.
+
+    An entrance and the exit facing its way make a tunnel (``g.pairs``, a ``ug`` edge). Two
+    entrances that link (pointing at each other), or two exits (back to back, tunnels toward
+    each other), are a pair the game makes by turning one round as it builds them: the one
+    built second. Neither tunnel is the one laid: no pair and no edge, ``g.facing``. Two such
+    ends of one line within reach with ends between them link only when both are built before
+    what stands between; once turned an end stays turned: ``g.order``."""
+    ends = {k: n for k, n in g.nodes.items()
+            if n.kind == "underground-belt" and n.dir in _STEP}
+    seen = set()
+    for key, n in ends.items():
+        t = tunnel_side(n)
+        if t is None:
             continue
+        step = _STEP[t]
         reach = int(cat.entity(n.name).get("max_distance") or _UG_REACH)
         tx, ty = n.tiles[0]
+        first = True
         for k in range(1, reach + 1):
             other = g.at.get((tx + k * step[0], ty + k * step[1]))
-            m = g.nodes.get(other)
-            if m is None or m.name != n.name or m.dir != n.dir:
+            m = ends.get(other)
+            if m is None or m.name != n.name or m.dir % 8 != n.dir % 8:
                 continue                             # passed through
-            if m.ug == "out":
+            facing = tunnel_side(m) == (t + 8) % 16
+            pair = (key, other) if natural_key(key) <= natural_key(other) else (other, key)
+            if facing and m.ug == n.ug:
+                if pair not in seen:
+                    seen.add(pair)
+                    (g.facing if first else g.order).append(pair)
+            elif facing and first and n.ug == "in":
                 g.pairs[key], g.pairs[other] = other, key
                 _edge(g, key, other, "ug")
-            break
+            first = False
 
 
 def _fluid_joins(g, cat):
@@ -1152,7 +1194,43 @@ def connect(ents, cat, nets=None, ports=None) -> Report:
         checks += [Check("SPILL", f"net {name}", lk.text) for lk in r.leaks]
     checks += [Check("SPILL", f"net {lk.net}" if lk.net else "no net", lk.text)
                for lk in leaks if lk.net not in reports]
+    checks += ug_facing_checks(g)
     return Report(g, reports, leaks, checks)
+
+
+_NESW = {0: "N", 4: "E", 8: "S", 12: "W"}
+
+
+def _ug_word(n):
+    return f"{n.key} ({'entrance' if n.ug == 'in' else 'exit'} {_NESW[n.dir]})"
+
+
+def ug_facing_checks(g):
+    """``ug-facing``: two entrances of one name pointing at each other within reach, or two exits
+    whose tunnels meet, nothing between: the game links them and turns the one it builds second
+    round, so neither tunnel is the one laid. ``ug-order``: the same with ends between them,
+    which keep them apart once built; built before those, the two link and one turns round for
+    good. Both from ``g.facing`` / ``g.order`` (``_pair_undergrounds``)."""
+    out = []
+    for code, rows in (("ug-facing", g.facing), ("ug-order", g.order)):
+        for a, b in rows:
+            na, nb = g.nodes[a], g.nodes[b]
+            gap = abs(na.tiles[0][0] - nb.tiles[0][0]) + abs(na.tiles[0][1] - nb.tiles[0][1])
+            what = "two entrances pointing at each other" if na.ug == "in" else \
+                "two exits whose tunnels meet"
+            apart = f"{gap} tile{'s' if gap != 1 else ''} apart"
+            if code == "ug-facing":
+                msg = (f"{_ug_word(na)} and {_ug_word(nb)} are {what}, {apart}: the "
+                       f"game links them and turns the one it builds second round, so neither "
+                       f"tunnel is the one laid. Turn one so its tunnel faces away, or give one "
+                       f"another tier")
+            else:
+                msg = (f"{_ug_word(na)} and {_ug_word(nb)} are {what}, {apart}, with "
+                       f"underground ends between them: built before those, the two link and the "
+                       f"game turns one round for good. Give one another tier, or keep them "
+                       f"further apart than its reach")
+            out.append(Check(code, f"{a}, {b}", msg))
+    return out
 
 
 def _touch(a, b):

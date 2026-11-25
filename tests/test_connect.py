@@ -132,6 +132,106 @@ class UndergroundTest(unittest.TestCase):
         self.assertEqual(rep.nets["a"].unpaired, ["a/u0", "a/u1"])
 
 
+class FacingTest(unittest.TestCase):
+    """4.0.34: the game's pairing by tunnel side (2.0.77, ``tools/ug_facing.py``, 16 cases built
+    four ways). Two entrances pointing at each other, or two exits whose tunnels meet, link: the
+    game turns the one it builds second round."""
+
+    def codes(self, rep):
+        return [c.code for c in rep.checks if c.code.startswith("ug-")]
+
+    def test_two_entrances_pointing_at_each_other(self):
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 N net=a ug=in
+            e a/u1 underground-belt 0.5,-2.5 S net=a ug=in"""), CAT)
+        self.assertEqual(g.pairs, {})
+        self.assertEqual(g.facing, [("a/u0", "a/u1")])
+        rep = connect(g, CAT)
+        self.assertEqual(self.codes(rep), ["ug-facing"])
+        self.assertIn("two entrances pointing at each other, 3 tiles apart",
+                      str(rep.checks[-1]))
+
+    def test_back_to_back_entrances_whose_tunnels_meet(self):
+        # the lane-splitter trap: adjacent, each tunnel runs into the other
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 N net=a ug=in
+            e a/u1 underground-belt 0.5,-0.5 S net=a ug=in"""), CAT)
+        self.assertEqual(g.facing, [("a/u0", "a/u1")])
+
+    def test_two_exits_whose_tunnels_meet(self):
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 S net=a ug=out
+            e a/u1 underground-belt 0.5,-2.5 N net=a ug=out"""), CAT)
+        self.assertEqual(g.facing, [("a/u0", "a/u1")])
+        self.assertIn("two exits whose tunnels meet", str(connect(g, CAT).checks[-1]))
+
+    def test_tunnels_facing_away_do_not_link(self):
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 S net=a ug=in
+            e a/u1 underground-belt 0.5,-0.5 N net=a ug=in
+            e b/u0 underground-belt 2.5,0.5 N net=b ug=out
+            e b/u1 underground-belt 2.5,-0.5 S net=b ug=out"""), CAT)
+        self.assertEqual((g.pairs, g.facing, g.order), ({}, [], []))
+
+    def test_beyond_reach_does_not_link(self):
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 N net=a ug=in
+            e a/u1 underground-belt 0.5,-5.5 S net=a ug=in"""), CAT)
+        self.assertEqual(g.facing, [])
+
+    def test_an_entrance_facing_back_takes_the_entrance(self):
+        # v4's rule passed b/u0 (it faces the other way) and paired a/u0 with a/u1; the game
+        # links a/u0 with b/u0 and leaves a/u1 alone
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 N net=a ug=in
+            e b/u0 underground-belt 0.5,-1.5 S net=b ug=in
+            e a/u1 underground-belt 0.5,-3.5 N net=a ug=out"""), CAT)
+        self.assertEqual(g.pairs, {})
+        self.assertEqual(g.facing, [("a/u0", "b/u0")])
+
+    def test_an_exit_facing_away_stops_an_entrance(self):
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 N net=a ug=in
+            e b/u0 underground-belt 0.5,-1.5 S net=b ug=out
+            e a/u1 underground-belt 0.5,-3.5 N net=a ug=out"""), CAT)
+        self.assertEqual(g.pairs, {})
+        self.assertEqual(g.facing, [("a/u1", "b/u0")])
+        self.assertEqual(g.unpaired, ["a/u0", "a/u1", "b/u0"])
+
+    def test_head_to_head_tunnels_are_a_build_order_hazard(self):
+        # a north tunnel 0..-2 and a south one -5..-3: once built nothing links wrong, but the
+        # two entrances face each other 5 apart; built before the exits they link
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 N net=a ug=in
+            e a/u1 underground-belt 0.5,-1.5 N net=a ug=out
+            e b/u1 underground-belt 0.5,-2.5 S net=b ug=out
+            e b/u0 underground-belt 0.5,-4.5 S net=b ug=in"""), CAT)
+        self.assertEqual(g.pairs, {"a/u0": "a/u1", "a/u1": "a/u0", "b/u0": "b/u1",
+                                   "b/u1": "b/u0"})
+        self.assertEqual((g.facing, g.order), ([], [("a/u0", "b/u0")]))
+        self.assertEqual(self.codes(connect(g, CAT)), ["ug-order"])
+
+    def test_chained_tunnels_are_no_hazard(self):
+        # an entrance and a far exit facing it are linked for a moment, and the ends between
+        # take them back: nothing is turned
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 N net=a ug=in
+            e a/u1 underground-belt 0.5,-1.5 N net=a ug=out
+            e a/u2 underground-belt 0.5,-2.5 N net=a ug=in
+            e a/u3 underground-belt 0.5,-4.5 N net=a ug=out"""), CAT)
+        self.assertEqual(len(g.pairs), 4)
+        self.assertEqual((g.facing, g.order), ([], []))
+
+    def test_another_tier_and_right_angles_are_passed(self):
+        g = graph(L("""
+            e a/u0 underground-belt 0.5,0.5 N net=a ug=in
+            e b/u0 fast-underground-belt 0.5,-0.5 S net=b ug=in
+            e c/u0 underground-belt 0.5,-1.5 E net=c ug=in
+            e a/u1 underground-belt 0.5,-3.5 N net=a ug=out"""), CAT)
+        self.assertEqual(g.pairs, {"a/u0": "a/u1", "a/u1": "a/u0"})
+        self.assertEqual((g.facing, g.order), ([], []))
+
+
 class InserterTest(unittest.TestCase):
     LAYOUT = """
         e a/b0 transport-belt 1.5,0.5 N net=a

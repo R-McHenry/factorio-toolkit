@@ -203,6 +203,30 @@ class UndergroundGuardTest(GuardCase):
         """, wall(*column(10, 0, 9)), box=(0, 0, 22, 9))
         self.assert_sound(r, rep, nets=("p", "q"))
 
+    def test_an_entrance_facing_back_in_a_corridor_is_kept_with_a_ug_order_line(self):
+        # 4.0.34: a one-tile corridor in from the north at x=9, east along row 3 under a wall at
+        # x=11, and down at x=13; a Literal's entrance faces west at 14. Our only entrance (10)
+        # and the Literal's point at each other 4 apart, our exit between: built before the exit
+        # they link and the game turns one round. No route avoids it: kept, and the lines say so
+        rows = []
+        for x in range(3, 19):
+            for y in range(0, 8):
+                free = (x == 9 and y <= 3) or (y == 3 and 9 <= x <= 13) or \
+                    (x == 13 and 3 <= y <= 5) or (y == 5 and x >= 13)
+                if not free and not (x in (9, 14) and y in (0, 3)):
+                    rows.append(("iron-chest", x, y, "", ""))
+        rows += [("transport-belt", 11, 3, "N", ""), ("underground-belt", 14, 3, "W", "ug=in")]
+        _f, r, rep = self.route("""
+            src  = Chest<requester, item=iron-plate> @(9, 0)
+            dst  = Chest<provider>                   @(20, 5)
+            wall = Literal                           @(0, 0)
+            net p: src -> dst
+        """, wall(*rows), box=(0, 0, 22, 8))
+        self.assertEqual(r.routed, ["p"])
+        self.assertEqual(rep.nets["p"].status, "connected")
+        self.assertEqual([c.code for c in rep.checks], ["ug-order"])
+        self.assertIn("kept with a ug-order end: its underground ~p/u", " ".join(r.lines))
+
 
 class FeedGuardTest(GuardCase):
     def test_a_merge_spare_output_beside_a_foreign_belt(self):
@@ -277,6 +301,19 @@ class SpansTest(unittest.TestCase):
         self.assertEqual(spans[1], {(x, 0) for x in range(5)} | {(8, 0), (3, 3), (9, 3)}
                          | {(x, 5) for x in range(4)})
         self.assertEqual(spans[0], {(0, y) for y in range(3, 7)})
+
+    def test_facing_entrances_hide_what_lies_between(self):
+        # 4.0.34: the game links two entrances pointing at each other (turning one round), so
+        # the tiles between are a tunnel; an end facing the other way no longer is passed
+        lay = fkp.loads("fkp 1 factory t\n" + "\n".join([
+            "e a/u0 underground-belt 0.5,0.5 E net=a ug=in",
+            "e b/u0 underground-belt 3.5,0.5 W net=b ug=in",
+            "e c/u0 underground-belt 0.5,2.5 E net=c ug=in",      # stopped by d's exit
+            "e d/u0 underground-belt 2.5,2.5 W net=d ug=out",
+            "e c/u1 underground-belt 4.5,2.5 E net=c ug=out"]))
+        spans = route._ug_spans(CAT, list(lay.entities.values()))
+        self.assertEqual(spans[1], {(x, 0) for x in range(4)} | {(0, 2), (2, 2), (4, 2)}
+                         | {(2, 2), (3, 2), (4, 2)})
 
 
 if __name__ == "__main__":

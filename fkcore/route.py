@@ -607,9 +607,12 @@ def _hand_tiles(cat, ents):
 def _ug_spans(cat, ents):
     """Per axis, the tiles no new same-axis tunnel may cover (the game would pair it wrong):
     every underground end (any tier, paired or alone; ``ug`` known or not) and the hidden tiles of
-    every tunnel. A tunnel is paired as the game pairs it: an entrance looks ahead, up to its
-    tier's reach, for the first end of the same name facing the same way; an exit there makes the
-    tunnel. An end of unknown type counts as an entrance, and as an exit when one looks for it."""
+    every tunnel. A tunnel is paired as the game pairs it (2.0.77, ``connect._pair_undergrounds``):
+    each end looks along its tunnel side (ahead of an entrance, behind an exit), up to its tier's
+    reach; the first end of the same name on that axis decides, and one whose tunnel faces back
+    links with it: an entrance and its exit, or two entrances pointing at each other (two exits
+    back to back), which the game links by turning one round. An end of unknown type counts as
+    either."""
     spans = {0: set(), 1: set()}
     ugs = {}
     for e in ents:
@@ -621,17 +624,22 @@ def _ug_spans(cat, ents):
         t = (math.floor(e.x), math.floor(e.y))
         ugs[t] = (e, h)
         spans[h % 2].add(t)
+
+    def sides(e, h):
+        """The headings its tunnel may run: ahead of an entrance, behind an exit, either."""
+        ug = e.attrs.get("ug")
+        return {h} if ug == "in" else {(h + 2) % 4} if ug == "out" else {h, (h + 2) % 4}
+
     for (x, y), (e, h) in ugs.items():
-        if e.attrs.get("ug") == "out":
-            continue
         reach = int(cat.entity(e.name).get("max_distance") or 5)
-        for k in range(1, reach + 1):
-            o = ugs.get((x + _DX[h] * k, y + _DY[h] * k))
-            if o is None or o[0].name != e.name or o[1] != h:
-                continue                                  # passed through
-            if o[0].attrs.get("ug") != "in":
-                spans[h % 2] |= {(x + _DX[h] * j, y + _DY[h] * j) for j in range(k + 1)}
-            break
+        for t in sides(e, h):
+            for k in range(1, reach + 1):
+                o = ugs.get((x + _DX[t] * k, y + _DY[t] * k))
+                if o is None or o[0].name != e.name or o[1] % 2 != h % 2:
+                    continue                              # passed through
+                if (t + 2) % 4 in sides(*o):
+                    spans[h % 2] |= {(x + _DX[t] * j, y + _DY[t] * j) for j in range(k + 1)}
+                break
     return spans
 
 
@@ -2554,6 +2562,9 @@ def _guarded(cat, job, ents, frames, js, box, limit, terrain):
 
 
 # -- the judge ------------------------------------------------------------------------------------
+_ORDER_WHY = "its underground "      # _judge's ug-order reason: the one fault a route may keep
+
+
 def _judge(flat, lay, cat, mine, js):
     """{net: (reason, tiles at fault)} for the nets in ``mine`` (routed this run, in routing
     order) whose route leaks, or leaves a pair of its placed ends apart, by ``fkcore.connect``. A
@@ -2573,6 +2584,20 @@ def _judge(flat, lay, cat, mine, js):
             continue
         key = lk.dst if blame == b else lk.src
         _reason, tiles = out.setdefault(blame, (f"its route would SPILL: {lk.text}", set()))
+        tiles |= set(g.nodes[key].tiles)
+    # 4.0.34: two entrances (or exits) of one name facing each other within reach, ends between:
+    # the game links them when it builds them first, and turns one round for good (ug-order).
+    # The later route moves its end
+    for a, b in g.order:
+        na, nb = route_net(a), route_net(b)
+        blame = nb if nb is not None and (na is None or mine.index(nb) > mine.index(na)) else na
+        if blame is None:
+            continue
+        key = b if blame == nb else a
+        other = a if key == b else b
+        _reason, tiles = out.setdefault(blame, (
+            f"{_ORDER_WHY}{key} faces {other} within reach, the same kind of end: built "
+            f"before the ends between them, the two link and the game turns one round", set()))
         tiles |= set(g.nodes[key].tiles)
     for name in mine:
         rs = [rep.nets[n] for n in fkpmod.net_names(name) if n in rep.nets]   # a pair: both
@@ -5817,7 +5842,7 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
     (that hand went: its net was refused, or laid again with a hand of its own) is routed again
     as a net of its own, which lays its own hand; any other net found apart with no tile at
     fault is refused, as before."""
-    avoid = {}
+    avoid, soft_kept = {}, set()
     ribs, rib_of, rib_lines, net_frames, claims, joints = ribbons or ({}, {}, {}, None, {}, ())
     for round_ in range(_REPAIRS + 1):
         mine = [n for n in order if n in added]
@@ -5868,6 +5893,12 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
                         new.add(e)
                 rib_lines[key] = summary
                 continue
+            # 4.0.34: an end only the build order would turn round (ug-order) is moved when a
+            # route around it is found, else it stands as laid, and the ug-order line says so
+            soft = reason.startswith(_ORDER_WHY)
+            if soft and (round_ == _REPAIRS or net in soft_kept):
+                continue
+            old, old_how = added[net], how.get(net, "")
             for e in added.pop(net):
                 del new.entities[e.key]
             how.pop(net, None)
@@ -5879,6 +5910,13 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
                 avoid[net] |= region_of(net)
             got, why = _route_one(cat, js[net], list(new.entities.values()), frames, js, box,
                                   limit, terrain, avoid[net], allow=_crossings(flat))
+            if got is None and soft:
+                added[net] = old
+                how[net] = f"{old_how}; kept with a ug-order end: {reason}".lstrip("; ")
+                for e in old:
+                    new.add(e)
+                soft_kept.add(net)
+                continue
             if got is None and swaps is not None:
                 prom = _route_promoted(cat, js[net], list(new.entities.values()), frames, js, box,
                                        limit, terrain, avoid[net], _crossings(flat))
