@@ -2958,6 +2958,23 @@ class _Patch:
     def route_keys(self):
         return {e.key for e in self.kept + self.added}
 
+    def joints(self):
+        """What a new branch's last belt may point into on purpose (``_settle_leaves``): a port's
+        edge, and (4.0.33) the net's own joint ends, as the router's whole search allows them
+        (``_route_layout``'s ``joints``): a Literal's named belt, a bus's load or mouth. Wren's
+        trunk (the swarm, 11-25): a new consumer that is a standing belt (``c1.first``) found its
+        branch and lost it here, its last belt "pointing into another net's belt": the patch
+        answered "no branch from the standing route reaches c1.first" for every such end."""
+        out = set(_crossings(self.flat))
+        for m in self.members:
+            for k in (k for side in self.table.get(m, ((), ())) for k in side):
+                k = k[0] if isinstance(k, tuple) else k          # (machine, item) ends
+                mach = self.flat.machines.get(k)
+                if mach is not None and (mach.extra.get("belt_end")
+                                         or mach.extra.get("port") in ("load", "mouth")):
+                    out.add(k)
+        return frozenset(out)
+
     def standing(self, m):
         """(member ``m``'s drivers that reach one of its consumers, its consumers one reaches)."""
         drivers, consumers = self.ends[m]
@@ -3045,15 +3062,30 @@ class _Patch:
                 return f"{role}: {got}"
         grid, others = self.grid(belt[0] if belt is not None else None)
         starts = [s for s in self.out_starts(common) if (s[0][0], s[0][1]) not in others]
-        if not starts:
-            return None
         sinks = ([FixedSink(role, belt[0], belt[1])] if belt is not None else
                  [TapSink(machine[0], machine[1], 1, hands, arms=_ARMS) for hands in _HANDS])
-        for sink in sinks:
+        got = None
+        if belt is not None and belt[0] in g.at:
+            # 4.0.33 (wren's trunk taps, the swarm, 11-25): the tile behind the end's belt holds
+            # something (the trunk itself, where the end is the corner belt under a splitter's
+            # other half): no belt can come in from behind, so the branch comes in from a side,
+            # and the end's belt is a curve. A splitter cut in right beside it feeds it with no
+            # belt at all
+            sides = self._end_sides(belt)
+            got = self._split_onto(common, sides)
+            sinks = [FixedSink(role, t, eh) for t, eh in sides
+                     if t not in g.at and not grid.blocked(t)]
+        elif belt is not None:
+            # the same where the end's own tile is beside the route (a port entered from a
+            # side, ``port=NAME:SIDE``): the splitter's other half stands on it
+            got = self._split_onto(common, [belt])
+        if got is None and not starts:
+            return None
+        for sink in sinks if got is None else ():
             got = _new_branch(grid, starts, sink, self.net, False, self.limit)
             if got is not None:
                 break
-        else:
+        if got is None:
             return None
         plan, how, _path = got
         laid = _carriers(self.job, plan, self.net)
@@ -3072,7 +3104,7 @@ class _Patch:
             words = f"{how[1]} extended"
         also = frozenset(mine) if belt is None else frozenset()
         settled = _settle_leaves(self.cat, laid, self.ents + self.kept + self.added, also,
-                                 _crossings(self.flat))
+                                 self.joints())
         if settled is None:
             return None
         # FRICTION 11-11 (the bootstrap's s2c): a split start's side tile is no tile of the
@@ -3089,6 +3121,40 @@ class _Patch:
                 seen.add(t)
         laid = self.lay(settled, nets, replaced)
         return f"{role}: {words}, {_branch_words([e for e in laid if e.name != 'splitter'])}"
+
+    def _end_sides(self, belt):
+        """[(side tile, heading from it into the end's belt)] of a belt end ``belt`` (the tile
+        behind it, its heading): the two tiles beside the end's own belt."""
+        (bx, by), h = belt
+        tx, ty = bx + _DX[h], by + _DY[h]
+        return [((tx + _DX[(h + s) % 4], ty + _DY[(h + s) % 4]), (h + s + 2) % 4) for s in (1, 3)]
+
+    def _split_onto(self, common, ends):
+        """A splitter cut into a straight belt of ``common`` whose other half stands on one of
+        ``ends`` [(tile, heading)] flowing its way, so the branch is that half alone: (no
+        carriers, the split, None) as ``_new_branch`` answers, or None (4.0.33)."""
+        g = self.g
+        for st, eh in ends:
+            if st in g.at or st in self.base or st in self.fronts:
+                continue
+            for key in sorted(common, key=fkpmod.natural_key):
+                n = g.nodes[key]
+                if n.kind != "transport-belt" or _H.get(n.dir) != eh:
+                    continue
+                (kx, ky), = n.tiles
+                side = next((sd for sd in (1, 3) if (kx + _DX[(eh + sd) % 4],
+                                                     ky + _DY[(eh + sd) % 4]) == tuple(st)), None)
+                if side is None:
+                    continue
+                feeds = [(k, via) for k, via in g.pred.get(key, ())
+                         if g.nodes[k].kind in _BELT_KINDS]
+                ahead = [(k, via) for k, via in g.succ.get(key, ())
+                         if g.nodes[k].kind in _BELT_KINDS]
+                if len(feeds) == 1 and feeds[0][1] == "belt" and len(ahead) == 1 \
+                        and ahead[0][1] == "belt" \
+                        and set(g.nodes[ahead[0][0]].nets) & set(n.nets):
+                    return [], ("split", key, side), None
+        return None
 
     def _tap_from(self, keys, machine, nets):
         """An inserter from a standing belt the drivers reach straight into a new machine."""
@@ -3189,7 +3255,7 @@ class _Patch:
             return None
         plan, how, _path = got
         settled = _settle_leaves(self.cat, _carriers(self.job, plan, m),
-                                 self.ents + self.kept + self.added, allow=_crossings(self.flat))
+                                 self.ents + self.kept + self.added, allow=self.joints())
         if settled is None:
             return None
         laid = self.lay(settled, [m])
@@ -4096,7 +4162,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
-                 costs=None) -> Routed:
+                 costs=None, standing=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -4138,7 +4204,10 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     them (within; ``_region_ground``). ``costs`` (4.0.17, ``route --cost``): {belt, turn, ug,
     split: price} the search weighs routes by for this call (``parse_costs``; ``PRICE_KEYS``),
     over ``steiner.COSTS``; a net or module searched at other prices than its memo or store
-    entry is searched again (``price_part``)."""
+    entry is searched again (``price_part``). ``standing`` (4.0.33, ``terrain.frame_fluid``):
+    (tiles, pipe-to-ground ends) of the standing fluid carriers that are no entity of ``lay``
+    (they are tiles of ``blocked``): the fluid nets lay no pipe where it would join one
+    (``fluid_route._STANDING``)."""
     global _HANDS, _M2M, _PINNED, _HAND_SIZE
     over = parse_costs(costs)
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
@@ -4150,6 +4219,12 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     from . import fluid_route as fluidmod
     saved_ug, saved_m2m, saved_pipe = ribmod._UG, _M2M, list(fluidmod._LAY)
     fluidmod._LAY[:] = list(pipe or (fluidmod.PIPE, fluidmod.PTG))
+    saved_standing = list(fluidmod._STANDING)
+    if standing:
+        fluidmod._STANDING[:] = [tuple(sorted((tuple(t), tuple(s)) for t, s in standing[0])),
+                                 tuple(sorted((tuple(t), int(d)) for t, d in standing[1]))]
+    else:
+        fluidmod._STANDING[:] = [(), ()]
     ribmod._UG = ribmod.ug_tiers(cat, ug or "yellow")
     _M2M = "left" if m2m == "left" else bool(m2m)
     saved_pinned, saved_size = _PINNED, _HAND_SIZE
@@ -4187,6 +4262,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
         _M2M = saved_m2m
         _PINNED, _HAND_SIZE = saved_pinned, saved_size
         fluidmod._LAY[:] = saved_pipe
+        fluidmod._STANDING[:] = saved_standing
         COSTS.clear()
         COSTS.update(saved_costs)
         lsmod.COSTS.clear()
@@ -5120,8 +5196,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
     def fluid_key(net, ents):
         """The ground a unit's fluid net is searched on (its frame), as one hash."""
+        # 4.0.33: the standing pipes' join tiles are ground too (none: the key as it was)
+        stand = tuple(fluidmod._STANDING) if any(fluidmod._STANDING) else ()
         return _ground_key(cat, js[net], ents, net_frames(net)[1], terrain, region_of(net),
-                           (limit, budget), whole=True)
+                           (limit, budget) + ((stand,) if stand else ()), whole=True)
 
     def fluid_unit(u, order):
         """3.1.4: lay unit ``u``'s fluid nets in its frame, on the ground as it stands (its belts

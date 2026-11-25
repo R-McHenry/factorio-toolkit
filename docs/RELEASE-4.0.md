@@ -1,3 +1,88 @@
+# 4.0.33: four limits the swarm hit writing its joins as one source: standing pipes, a Literal port in the rate model, a standing belt as a new end of a standing route, corner ends (2026-11-25)
+
+The swarm (`C:\fk-exp\swarm`, five agents) now writes the joins between its designs as routed
+nets in one shared source, on 4.0.32, and listed twelve limits
+(`commons\marten-chain-source\TOOLKIT-LIMITS.md`). Its facilitator asked for these four, in this
+order. Each was reproduced from the agents' own files first; copies are in
+`tests/data/swarm_oil`, and wren's trunk is rebuilt in `tests/test_patch_ends.py`.
+
+- **1. The router laid pipes touching standing pipes of another fluid** (heron's fourth refinery
+  module: "heavy pipes full of water and gas", `other-item` on 13 rows). What stands in the game
+  and is no entity of the design reaches the router as blocked tiles (`read-terrain
+  --entities`), so its rule "no pipe next to another net's pipe" never saw a standing one. On
+  heron's files the router laid 8 plain pipes on tiles that touch standing pipes.
+  - **`read-terrain --entities` records the joins:** `entities.fluid` in the terrain file, every
+    tile where a new pipe would join a standing pipe, pipe-to-ground or machine (with the
+    standing tile it would join), and `entities.ptg`, the standing pipe-to-ground ends. Its
+    summary says `standing pipes: a new pipe would join one on N tiles`. A file read before
+    4.0.33 says `standing pipes: not recorded` and routes as before: **the swarm's
+    `map.terrain.json` needs its oil area read again with `--entities`** (without `--replace`).
+  - **The fluid router lays no pipe on a join tile**, and keeps its pairs clear of the standing
+    pipe-to-ground pairs.
+  - **A pipe-to-ground stands where a pipe may not.** It joins only at its open side, so a
+    pair's end may stand beside a foreign pipe (a standing one, or another net's), its open side
+    on its own net: a net whose port tile is next to a foreign pipe starts or ends with one,
+    open to its port. These ends are searched only when the search without them finds no route,
+    so every route that was found before is found the same.
+  - **A Literal's pipes group as the game joins them** (`literal._name_nets`), not by touching:
+    the standing block as one Literal of 189 entities had its crude header, water row and gas
+    row in one group of 151 carriers (a pipe-to-ground beside a pipe "joined" them), each port's
+    net named them all, and the judge refused the routes. They are 42, 81 and 26 now.
+  - **Checked:** heron's module as nets with the block as obstacles: 0 carriers touching a
+    standing one where 8 did; crude's port tile, beside the gas row, gets a pipe-to-ground. With
+    the refinery where heron put it the water net fails (its port is under crude's tunnel) and
+    says so; two tiles up all five nets route. With the block as one Literal (`oil7b_std.fk`,
+    the form in the shared source) all five nets route and connect, no leak, at heron's own
+    placement. Not checked in a game: no apply was run.
+- **2. `rates.py` `KeyError: ('std/pipe40', 'out', 'heavy', 'heavy-oil')`** (heron and birch,
+  `fk build --to diff` stopped in report_rates). A Literal's port drives what the machines
+  behind it make and is a sink as well, so it holds no grant, and the solve wrote one. The four
+  `tests/test_literal_ports.py` errors on main (`KeyError: ('ref/pipe5', 'out', 'gas',
+  'petroleum-gas')`) are the same fault, there since 3.2.4, when the router began to size hands
+  by the rate model (`git bisect`: `f73201d`); all 12 of that module pass now. Birch's copy of
+  the shared source with plots o7 and o7b in it gets through report_rates.
+- **3. A standing belt as a new consumer of a standing route** (wren's trunk taps: "no branch
+  from the standing route reaches c1.first", and `--reroute` laid the whole trunk anew a tile
+  over). Two causes:
+  - the branch was found and then thrown away: its last belt points into the end's own belt, a
+    Literal's, which the patch took for another net's (the whole search allows it; the patch
+    did not). Every belt end added to a standing route failed this way;
+  - an end that is the corner belt under a splitter's other half has the trunk on the tile
+    behind it. The splitter is now cut in beside it and feeds it from the side, with no belt
+    (`a splitter in place of ~iron/b14, 0 belts`).
+  - **Checked** on the iron trunk as wren wrote it (82 belts, x 401.5): the three taps added as
+    ends of one net come out as three splitters where the game's stand (402,25.5 / 402,53.5 /
+    402,72.5), 79 of 82 carriers kept, connected, no leak, and the next build keeps the route
+    as it is; added one at a time, each past the splitters before it, the same. So the trunk
+    need not be cut at its splitters: one net with the taps as ends owns them.
+- **4. Net ends on corner belts.** `as=first` means "from behind", and on a corner that sends
+  the route round to the tile behind it (UNREACHED where that is taken). `port=NAME:SIDE`
+  already names the side a belt is fed from (`fast-transport-belt 0.5 6.5 E port=first:n`), and
+  a net into it comes straight in from that side, on 4.0.32 too: LANGUAGE.md says so now. New:
+  in a patch the splitter's other half stands on such a port's tile where it can (it stood a
+  tile up the trunk with a belt between).
+- **Open:**
+  - **Whether a corner should be found without being told.** A belt line holds a facing, not a
+    shape, so the toolkit can't see that a standing belt is a curve. Options: (a) `fk capture`
+    and `fk hand dump` read the belt's shape from the game and write the fed side as the port
+    (today a captured corner on a frame's edge is marked `w1` by its facing, the wrong side);
+    (b) the router tries the sides of an `as=first` belt when from behind fails (the goal is one
+    tile and heading in 66 places of the search: a large change with a risk to standing
+    routes); (c) as it is, `port=NAME:SIDE` by hand. Recommended: (a).
+  - A net routed again whole (`--reroute`) still lays a trunk wherever is cheapest, not where
+    it stands; the patch is the way to add an end.
+  - A plain pipe may in fact stand beside the closed side of a pipe-to-ground; the router still
+    keeps off (heron's placement would need it for the water net).
+  - A route that already stands is not judged against the standing pipes' joins (only a net
+    being searched is).
+  - The other eight limits of the list are untouched.
+- **Tests:** `tests.test_fluid_standing` (6), `tests.test_patch_ends` (5),
+  `tests.test_rates.LiteralPortTest` (1); every new test fails on 4.0.32 except
+  `test_a_stretch_that_ends_on_a_corner` (what 4.0.32 could do already). The whole suite, six
+  modules at a time (5 min): 2,538 tests, 19 failing in 13 modules, each of them failing on
+  main at 4.0.32 too; five that fail on main pass (the four of test_literal_ports and
+  test_rekind's, the same KeyError).
+
 # 4.0.32: one entity line: the `.fkp`'s words, centres, names, ports, nets and wires on the line; eject (2026-11-25)
 
 `docs/DESIGN-ENTITY-LINES.md`, decided with Rory 11-25: "consistent explicit origins makes the most

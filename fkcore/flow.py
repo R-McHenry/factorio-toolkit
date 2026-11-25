@@ -1203,6 +1203,15 @@ def _terrain_blocked(ctx, factory, size):
     return terrainmod.frame_blocked(ctx.ground, p, size or terrainmod.frame_size(p))
 
 
+def _frame_standing(ctx, factory, size):
+    """4.0.33: the standing fluid carriers' join tiles and pipe-to-ground ends in ``factory``'s
+    frame (``terrain.frame_fluid``; None on a paper surface or a terrain that recorded none)."""
+    if ctx.ground is None or ctx.surface is None or factory not in ctx.surface.places:
+        return None
+    p = ctx.surface.places[factory]
+    return terrainmod.frame_fluid(ctx.ground, p, size or terrainmod.frame_size(p))
+
+
 def _to_factory(ctx, factory, size, tiles):
     """Surface tiles in ``factory``'s frame (its plot's ``to_frame``; a paper design with no plot
     reads them as its own)."""
@@ -1587,6 +1596,7 @@ def s_route(ctx, args):
         try:
             r = route.route_layout(flat, lay, ctx.cat, limit=limit, retries=retries,
                                    blocked=blocked, hand=hand, patch=pinned, ug=ug, pipe=pipe,
+                                   standing=_frame_standing(ctx, factory, lay.size),
                                    pinned_hand=not availmod.is_any(ctx.hand_requested),
                                    hand_size=_hands(ctx, {})[:2],
                                    m2m="left" if o["m2m"] == "left"
@@ -1688,6 +1698,7 @@ def _route_compile(ctx, module, hand_word, costs=None):
                                pinned_hand=not availmod.is_any(hand_word),
                                hand_size=_hands(ctx, {})[:2],
                                blocked=_frame_blocked(ctx, factory, lay.size),
+                               standing=_frame_standing(ctx, factory, lay.size),
                                skip=[n for n in flat.nets if n not in inside], store=store,
                                costs=costs)
         took = time.time() - began

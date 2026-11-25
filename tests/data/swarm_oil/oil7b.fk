@@ -1,0 +1,15 @@
+# heron's 7a join, part 2: the 4th refinery module (R + heavy cracker H + light cracker L) on the standing crude header, water row and gas row,
+# and the heavy sink (refinery 1's heavy pipe also feeds H). The standing pipes are the four small Literals; the rest of the standing block
+# is an obstacle (map.terrain.json read with --entities for x 15..70, y -40..30). Plot o7b stands at map 19,-34: (0,0) here is map 19,-34.
+header = Literal<file="oil7a/header.json"> @(11, 26)
+wrow   = Literal<file="oil7a/wrow.json"> @(11, 21)
+gasrow = Literal<file="oil7a/gasrow.json"> @(14, 24)
+heavy1 = Literal<file="oil7a/heavy1.json"> @(9, 31)
+R = Machine<entity=oil-refinery, recipe=advanced-oil-processing> @(8, 13)
+H = ChemPlant<recipe=heavy-oil-cracking> @(4, 6)
+L = ChemPlant<recipe=light-oil-cracking> @(15, 6)
+net crude items crude-oil: header.n1 -> R
+net water items water: wrow.n1 -> R, H, L
+net heavy items heavy-oil: R, heavy1.n1 -> H
+net light items light-oil: R, H -> L
+net gas items petroleum-gas: R, L -> gasrow.n1

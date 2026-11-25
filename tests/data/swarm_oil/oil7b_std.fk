@@ -1,0 +1,13 @@
+# heron's 7a join, part 2: the 4th refinery module (R + heavy cracker H + light cracker L) on the standing oil block, and the heavy sink
+# (refinery 1's heavy line also feeds H). `std` is the standing block captured (x 19..66, y -15..0), so the router sees every standing pipe;
+# the four joins are its ports: hdr (crude header), wrow (water row), gasrow (gas row), hv1 (refinery 1's heavy pipe).
+# Plot o7b stands at map 19,-34 (nauvis.fk): (0,0) here is map 19,-34.
+std = Literal<file="oil7a/std.json"> @(0, 19)
+R = Machine<entity=oil-refinery, recipe=advanced-oil-processing> @(8, 13)
+H = ChemPlant<recipe=heavy-oil-cracking> @(4, 6)
+L = ChemPlant<recipe=light-oil-cracking> @(15, 6)
+net crude items crude-oil: std.hdr -> R
+net water items water: std.wrow -> R, H, L
+net heavy items heavy-oil: R, std.hv1 -> H
+net light items light-oil: R, H -> L
+net gas items petroleum-gas: R, L -> std.gasrow
