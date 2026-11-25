@@ -99,7 +99,11 @@ mixer, a loop back), every template balanced (and throughput-unlimited or not, b
 4 belts), the tier rename, and chests through a piece routed with no check line. A ribbon alone
 gives `unreached` and `unbalanced`; `balance lane` without `mix` gives `one-lane`, and with it
 none. The game check is `python tools/balancer_game.py b4.txt ...` (a laptop server, about 25 s a
-template).
+template). The whole suite (4 h, one process): 2,566 tests, 18 failing and 1 error outside
+test_balance (its one failure was the templates before they were laid again; alone it passes).
+18 of them, the error included, fail on main at 4.0.34 too. The 19th,
+`test_fluid_standing.test_a_literal_s_pipes_group_as_the_game_joins_them`, passes alone on the
+branch: it failed only in the long run.
 
 **Not done:** the router doesn't place a piece itself; the player places it with `@(x, y)`. Only
 N in N out of 2, 4 or 8 belts are offered. k to m belts would need spare outputs looped back
