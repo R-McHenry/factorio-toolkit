@@ -1,6 +1,6 @@
 # Examples: the toolkit, one idea at a time
 
-Fifteen chapters, each a file in `docs\examples\` that builds, the command, the lines it prints,
+Sixteen chapters, each a file in `docs\examples\` that builds, the command, the lines it prints,
 and the one new thing. The files are the truth; this page quotes them. `START.md` walks the first
 one from copy to look. `LANGUAGE.md` and `TOOLKIT.md` are the reference: each row there names the
 chapter that uses it.
@@ -1805,3 +1805,101 @@ a module is placed in many places, so its inside keeps to its `shape` instead. `
 UNREACHED consumer0`: the footprint leaves the net no way round; its old route stands (`route
 --failed keep`) and the line names it until the footprint or the machines move. `--within at the
 top level needs the plot`: `fk layout` without the surface file's plot line takes `--plot WxH`.
+
+## 16. gleba-flux.fk and gleba-iron.fk: Gleba, sushi loops and spoilage
+
+Two loops of biochambers, each built on a Space Age lab and run there for ten minutes and more.
+Run `fk catalog learn biochamber heating-tower` in a Space Age game first: it gives the biochamber
+its nutrients burner and its built-in +50%.
+
+**gleba-flux.fk** (plot any) makes bioflux on one belt that goes round past every cell. Every cell
+reads the whole loop on a wire of its own and acts on the count of one item:
+
+```
+module GateR<item, items, amount=auto> size 9x3 {
+  ...
+  wire lw red: s
+  set s: read=hold-all
+  net s items $items limited "...": s_in, src -> s_out when lw.$item < $amount
+  set src.out: filter=$item
+  net sp items spoilage limited "...": sp_in -> sp_out
+}
+module BioLoop<recipe, items, out, amount> size 7x3 {
+  ...
+  a = Machine<entity=biochamber, recipe=$recipe> @(2, 0) when lw.$out < $amount
+  net s items $items limited "...": s_in, a -> a, s_out
+  net sp items spoilage limited "...": sp_in, a -> sp_out
+}
+```
+
+```
+fk check gleba-flux.fk
+fk build --to report_checks
+```
+
+```
+check gleba-flux: 55 machines, 43 nets, 50 check lines
+```
+
+`out\floorplan.txt`:
+
+```
+circuits gleba-flux: gated net gy/s: 1 carrier if=yumako<80 on gy/lw
+circuits gleba-flux: py/a: if=yumako-mash<80 on py/lw
+circuits gleba-flux: set src.out: filter=yumako on 1 hand (~gy/s/li0)
+circuits gleba-flux: wire gy/lw: net gy/s's belt ~gy/s/b1 reads hold-all
+circuits gleba-flux: wire py/lw: net py/s's belt ~py/s/b1 reads hold-all
+```
+
+```
+gleba-flux: 43 nets: 43 connected, 0 open, 0 unrouted; 0 SPILL; 204 entities, 207 edges, 0 underground pairs
+```
+
+A second belt, the spoilage belt, runs up beside the loop. It starts at the sink at the loop's
+head, which pulls spoilage off the loop into a chest that feeds it. Every chamber drives it
+(`net sp: sp_in, a -> sp_out`), so each chamber gets a hand of its own onto it filtered to
+spoilage, and its hand back onto the loop is filtered to its products. The belt ends in a
+nutrients-from-spoilage chamber that feeds the loop, then a chest and a heating tower
+(`Reactor<machine=heating-tower, fuel=spoilage>`), so it never backs up. Each gate's hand is
+filtered to its own item: a chest of nutrients becomes a chest of spoilage in five minutes.
+
+On the lab, with express belts and bulk hands, it made 93 bioflux a minute (560 in six minutes),
+made its own nutrients once the starter chest had spoiled, and carried no spoilage on the loop.
+What set the rate:
+
+- An item passes a hand on the loop at (its count on the loop / the loop's length) x belt speed.
+  25 mash on a 62-tile yellow loop passed the bioflux chamber at 0.75 a second, and it needs 5:
+  the amounts are sized for that, and a faster belt carries three times as much for the same stock.
+- One maker filling a lane at 6 a second on yellow (7.5 a lane) leaves the hands after it no gap.
+- A nutrient maker that stands idle for minutes loses its own fuel to spoilage and cannot start
+  again. Its amount is set so that it crafts every few minutes.
+
+**gleba-iron.fk** (plot any) makes iron plates from iron bacteria, which spoil into iron ore in a
+minute. Cultivators, a jelly starter, nutrients from bioflux and six furnaces share one loop, and
+each furnace takes the ore as the bacteria on the belt turn into it:
+
+```
+check gleba-iron: 52 machines, 39 nets, 33 check lines
+```
+
+```
+circuits gleba-iron: c1/a: if=iron-bacteria<150 on c1/lw
+circuits gleba-iron: nb/a: if=nutrients<50 on nb/lw
+circuits gleba-iron: st/a: if=iron-bacteria<5 on st/lw
+```
+
+```
+gleba-iron: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 185 entities, 174 edges, 2 underground pairs
+```
+
+On the lab (at Gleba's pressure: bacteria cultivation needs it, and elsewhere the game sets no
+recipe) it made 147 plates a minute for ten minutes from two cultivators, 2.45 ore a second from
+150 bacteria on the loop: ore comes at about bacteria in flight / 60 s. The loop is what keeps the
+seed. On a one-way line ending at furnaces, each cultivator's hand in stood before its hand out,
+so no cultivator saw the bacteria it made, and the line ran down in two minutes.
+
+**The idea.** A Gleba loop is held by its counts, not its belts: every maker and gate reads the
+whole loop and runs only while the loop is short of its item, so nothing waits long enough to
+spoil. What does spoil goes out by a hand of its own onto a belt that ends where it is burnt.
+`duty=` on the makers tells the router what share of the time each runs, so their hands fit. The
+rate model has no spoil times: it treats every buffer and loop as holding enough.

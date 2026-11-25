@@ -15,7 +15,8 @@
   "never_transmit": "taken by a constant combinator, never on its wire",
   "refused": "how many prototypes of each type a combinator would not take",
   "enable_condition": "a circuit condition can enable it: its control behavior takes circuit_enable_disable and it has a wire connector (4.0.10, read on a 2.1.24 laptop server; tools/read_facts.py reads it)",
-  "reach": "an inserter's reach in tiles: its pickup position's distance from its centre (4.0.10, read on a 2.1.24 laptop server: 1 for every inserter but the long-handed one, 2)"
+  "reach": "an inserter's reach in tiles: its pickup position's distance from its centre (4.0.10, read on a 2.1.24 laptop server: 1 for every inserter but the long-handed one, 2)",
+  "spoils": "{item: {ticks, result}}: every item that spoils, its spoil time in ticks and what it becomes (null: it vanishes), read with get_spoil_ticks() and spoil_result on Factorio 2.1.25 + Space Age (2026-11-24, C:\\fk-exp\\gleba); the times match 2.0's"
  },
  "entities": {
   "accumulator": {
@@ -9917,5 +9918,59 @@
    "signal-unknown"
   ]
  },
- "refused": {}
+ "refused": {},
+ "spoils": {
+  "agricultural-science-pack": {
+   "ticks": 216000,
+   "result": "spoilage"
+  },
+  "bioflux": {
+   "ticks": 432000,
+   "result": "spoilage"
+  },
+  "biter-egg": {
+   "ticks": 108000,
+   "result": null
+  },
+  "captive-biter-spawner": {
+   "ticks": 108000,
+   "result": null
+  },
+  "copper-bacteria": {
+   "ticks": 3600,
+   "result": "copper-ore"
+  },
+  "iron-bacteria": {
+   "ticks": 3600,
+   "result": "iron-ore"
+  },
+  "jelly": {
+   "ticks": 14400,
+   "result": "spoilage"
+  },
+  "jellynut": {
+   "ticks": 216000,
+   "result": "spoilage"
+  },
+  "nutrients": {
+   "ticks": 18000,
+   "result": "spoilage"
+  },
+  "pentapod-egg": {
+   "ticks": 54000,
+   "result": null
+  },
+  "raw-fish": {
+   "ticks": 453000,
+   "result": "spoilage"
+  },
+  "yumako": {
+   "ticks": 216000,
+   "result": "spoilage"
+  },
+  "yumako-mash": {
+   "ticks": 10800,
+   "result": "spoilage"
+  }
+ }
 }

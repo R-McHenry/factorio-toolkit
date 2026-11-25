@@ -702,7 +702,13 @@ class _Resolver:
 
     def driver_signals(self, kind, ref):
         if kind == "net":
-            return set(self.flat.nets[ref].items)
+            # 4.0.28: a net of a `lanes A | B` pair shares its belt with the other, and a belt's
+            # reading counts both lanes
+            got = set(self.flat.nets[ref].items)
+            for a, b in getattr(self.flat, "pairs", {}).values():
+                if ref in (a, b):
+                    got |= set(self.flat.nets[b if ref == a else a].items)
+            return got
         m = self.flat.machines.get(ref)
         if m is None:
             return None                 # a Literal's combinator: what its own circuit makes
@@ -988,10 +994,13 @@ class _Layer:
                               f"{'s' if len(carriers) != 1 else ''} {attr}={value}"
                               + (f" on {cd.wire}" if cd.wire else ""))
 
-    def trunk_belt(self, net):
+    def trunk_belt(self, net, also=()):
         """The first transport belt of net ``net``'s route that every head of the route reaches
-        (past the joins of all its drivers), or None."""
-        mine = {k for k, e in self.lay.entities.items() if e.attrs.get("net") == net}
+        (past the joins of all its drivers), or None. ``also``: nets on the same belt (a lanes
+        pair) whose heads count too."""
+        nets = {net, *also}
+        mine = {k for k, e in self.lay.entities.items()
+                if nets & set(fkpmod.net_names(e.attrs.get("net")))}
         if not mine:
             return None
         heads = [k for k in mine if not any(p in mine for p, _v in self.g.pred.get(k, ()))]
@@ -1081,7 +1090,8 @@ class _Layer:
                     driven = {n for n, net in self.flat.nets.items()
                               if any(k in inst.machines for k, _i in net.drivers)}
                     keys = [k for k, e in self.lay.entities.items()
-                            if e.attrs.get("net") in driven and "inserter" in e.name
+                            if driven & set(fkpmod.net_names(e.attrs.get("net")))
+                            and "inserter" in e.name
                             and self.drop(k) in sinks]
                 chest = next((k for k in sinks if self.store(k)), None)
             if not keys and p.into is not None and p.side == "out":
@@ -1268,10 +1278,22 @@ class _Layer:
                                           f"{self.net_read[ref]}")
 
     def reader(self, net, wire):
+        # 4.0.28 (lab, 11-24): a net on both lanes of its belt is written `net=s|s`; matched by
+        # name, the gate cells' loops had no belt to read and their gates stood open
         belts = [e for e in self.lay.entities.values()
-                 if e.attrs.get("net") == net and self.kind(e.key) == "transport-belt"]
+                 if net in fkpmod.net_names(e.attrs.get("net"))
+                 and self.kind(e.key) == "transport-belt"]
         if not belts:
             return None
+        if self.net_read.get(net) == "hold-all":
+            # 4.0.28 (lab, 11-24): a belt reads its own transport line, which a side-load ends: a
+            # reader on one source's branch before it joins the trunk counted that branch alone,
+            # and the feed's gates stood open. The whole belt is read from the trunk
+            pair = [b if net == a else a for a, b in getattr(self.flat, "pairs", {}).values()
+                    if net in (a, b)]
+            trunk = self.trunk_belt(net, pair)
+            if trunk is not None:
+                return trunk
         others = [self.lay.entities[k] for k, _p in self.members.get(wire, ())]
         if not others:
             return min(belts, key=lambda e: fkpmod.natural_key(e.key)).key
@@ -1555,14 +1577,16 @@ def lay(flat, layout, cat, keep_out=()):
         if e.owner in literal or any(e.owner.startswith(p + "/") for p in literal):
             continue
         for attr in codec.CIRCUIT_ATTRS + codec.RAW_ATTRS:
-            e.attrs.pop(attr, None)
+            # 4.0.28: a drill's resource filter is the placer's, not a circuit setting
+            if attr != "resource_filter":
+                e.attrs.pop(attr, None)
     # 2.1: the copper lines between power domains are the power step's, and stay
     out.wirenets = {n: w for n, w in out.wirenets.items() if w.colour == "copper"}
     out.wires = [w for w in out.wires if w.colour == "copper"]
     cut_lines, cut_checks = cut_wires(flat, out, cat)
     c = getattr(flat, "circuit", None)
     if c is None or c.empty:
-        return out, cut_lines, cut_checks
+        return out, cut_lines + _netlist_filters(flat, out, cat), cut_checks
     L = _Layer(flat, out, cat, keep_out)
     L.machine_settings()
     L.gates()
@@ -1574,7 +1598,19 @@ def lay(flat, layout, cat, keep_out=()):
     L.wire_up()
     L.unwired()
     L.leaks()
-    return out, c.notes + cut_lines + L.lines, cut_checks + L.checks
+    return (out, c.notes + cut_lines + L.lines + _netlist_filters(flat, out, cat),
+            cut_checks + L.checks)
+
+
+def _netlist_filters(flat, out, cat):
+    """4.0.28 (lab, 11-24): the filters the router works out from the netlist (a hand off a
+    machine or chest that holds more than its net carries, a tap into a chest, what a machine
+    spoils into kept to its own net: ``route._filter_loads``), laid again after the circuit
+    settings were cleared and written from the source, so a ``set ... filter=`` in the source
+    wins. Cleared with the circuit settings, they never reached a built .fkp: a sushi loop's
+    biochambers put their spoilage back on the loop. -> report lines."""
+    from . import route as routemod
+    return [line.strip() for line in routemod._filter_loads(flat, out, cat)]
 
 
 def limit_lines(flat):

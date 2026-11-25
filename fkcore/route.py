@@ -3599,6 +3599,16 @@ def _filter_loads(flat, lay, cat):
     than the hand has filter slots."""
     g = connectmod.graph(lay, cat)
     out = []
+    # 4.0.28 (Rory 11-24, Gleba): what each machine spoils into that it drives on a net of its own
+    # (a spoilage belt): every other hand out of it leaves that item behind, so its spoilage goes
+    # only where the design sends it, never onto the loop it feeds
+    own_spoil = {}
+    for n in flat.nets.values():
+        for d, _item in n.drivers:
+            m = flat.machines.get(d)
+            sp = set((m.extra or {}).get("spoils") or ()) if m is not None else set()
+            if sp and n.items and set(n.items) <= sp:
+                own_spoil.setdefault(d, set()).update(n.items)
     for key, e in lay.entities.items():
         if "inserter" not in e.name or not e.owner.startswith("~") or "filter" in e.attrs:
             continue
@@ -3621,6 +3631,8 @@ def _filter_loads(flat, lay, cat):
             if via != "pickup" or m is None:
                 continue
             mine = [i for i in items if i in m.makes]
+            if src in own_spoil and not set(items) <= own_spoil[src]:
+                mine = [i for i in mine if i not in own_spoil[src]]
             if not mine or set(m.makes) <= set(mine):
                 continue
             slots = _filter_slots(cat, e.name)

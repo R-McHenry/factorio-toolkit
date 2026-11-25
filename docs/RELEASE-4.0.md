@@ -1,3 +1,52 @@
+# 4.0.28: Gleba: spoilage in the netlist, the heating tower, filters that reach the build (2026-11-24)
+
+Rory, 11-24: look at how the circuit system reads and starts and stops belts, and with the buffer
+build Gleba designs: sushi loop factories, belt-end furnace or spoilage line factories. On
+spoilage in a sushi loop: limit how much is made, an inserter pulling it off the loop onto a main
+spoilage belt, every machine that makes spoilage with an inserter into that net, and the belt
+into a buffer, consumers and a heating tower so it never backs up. On the rate model: it need not
+account for spoilage; buffers can be taken to hold enough.
+
+Built and measured on a Space Age lab (Factorio 2.1.25, `C:\fk-exp\gleba`, notes in its
+`GLEBA-NOTES.md`): `gleba-flux.fk`, a bioflux sushi loop with that spoilage belt, 93 bioflux a
+minute steady (560 in six minutes; 120 on paper), its own nutrients once the stand-in chest's
+spoiled, no spoilage on the loop; `gleba-iron.fk`, iron bacteria on a loop with six furnaces,
+147 plates a minute for ten minutes, 2.45 ore a second from 150 bacteria (about stock / 60 s).
+A one-way belt-end line died in two minutes: no cultivator saw its own bacteria.
+
+- **Spoilage in the netlist.** `facts.json` has `spoils` (13 items, read from the game). A
+  machine whose ingredients or fuel spoil may drive what they spoil into, at 0/s (a biochamber
+  drives spoilage, a cultivator iron ore). One with a net of its own that carries only that item
+  gets a hand onto it filtered to it, its other hands leave it behind, and no `two-nets` line.
+- **`Reactor<machine=heating-tower, fuel=spoilage>`**: any chemical fuel at up to 40 MW, 100 MW of
+  heat. On the lab it burned every load with nothing drawing heat, 57 to 532 C (1000 C not read).
+- **Filters that reach the build.** The circuit step cleared `filter` on every entity and wrote
+  back only the source's `set` lines, so since the router began filtering from the netlist
+  (2.0.76, 4.0.6) no such hand was filtered in a built `.fkp`: on the lab a chest of nutrients
+  unloaded its spoilage onto a loop and the chambers put theirs back on it. They are worked out
+  again after the source's settings; a drill's `resource_filter` is no longer cleared there.
+- **Gate wires.** A wire's belt reader matched a belt's `net=` by name, and a net on both lanes is
+  written `net=s|s`: every gate cell's reader was dropped (`no-wire ... has no belt to read`) and
+  its gate stood open, so the first loop filled solid. `mall-loop` in test_examples_21, red on
+  main at 4.0.27, passes. A `hold-all` reader of a `lanes` pair goes on the trunk past the
+  side-loads (a side-load ends a transport line), and its paper signals include the partner's.
+- **`fk catalog learn` on 2.1** keeps a product's chance (`independent_probability`; seeds were
+  50 times too many on paper). The rate model takes a 0/s driver (a `KeyError` before).
+- **Docs:** LANGUAGE.md "Spoilage" and the heating tower row; EXAMPLES.md chapter 16.
+- **Game facts found:** bacteria cultivation needs Gleba's pressure (2000; on 1000 the game sets
+  no recipe, and the catalog has no surface conditions); a chest of a spoiling item holds its
+  spoilage too; a nutrient maker idle for minutes loses its own fuel and cannot restart; a
+  sushi loop passes an item at (count / length) x belt speed.
+- **Checked:** `tests\test_spoil.py` (12) with test_examples_docs, test_examples_21,
+  test_split_lanes, test_buffers, test_learn and test_limits: the 4 test_learn failures are
+  main's too. 18 modules run on the branch and on main at 4.0.27 and compared by name
+  (test_golden, test_circuits, test_cut_wires, test_open_circuits, test_tap_filters,
+  test_split_lanes, test_lanes_pairs, test_cells, test_paste, test_cleanpaste, test_limits,
+  test_rates, test_route_taps, test_hands, test_tiers, test_examples_21, test_buffers,
+  test_learn; 299 tests): 5 failing on the branch, the same 5 on main (4 in test_learn, 1 in
+  test_cut_wires), and main's sixth, mall-loop, passes. The whole suite was still running at
+  the merge.
+
 # 4.0.27: inserters as carriers in the search, a price on any item (2026-11-23)
 
 Rory, 11-23: agents get undersized results; expected "many inserters going into a factory" and
