@@ -103,6 +103,10 @@ class FlatNet:
     #: 3.0, `net NAME any:` connected when each driver reaches a consumer and each consumer is
     #: reached (connect.Dealt), not every driver every consumer
     any: bool = False
+    #: 4.0.35, `net NAME balance lane:` what reaching the consumers means (fkcore.balance):
+    #: reach | balance, of the belt | lane; a chain's segments carry the chain's
+    mode: str | None = None
+    level: str = "belt"
 
     @property
     def sushi(self):
@@ -636,6 +640,7 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     flat._port_named = {}
     flat._dnp_named = {}
     flat._auto_n = set()        # 2.1: the Stacks whose n=auto the size step counts
+    flat._balancers = {}        # 4.0.35: Balancer pieces, path -> (belts, mix, small, tier)
     _expand(flat, f.body, "", modules, cat, 1.0, f.path, ())
     for path, (line, src) in sorted(flat._dnp_named.items()):
         if path not in flat.insts:
@@ -645,6 +650,8 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     _beacons(flat, cat)
     _bus_conns(flat, cat)
     _resolve_nets(flat, cat)
+    _balancer_outs(flat)
+    _balancer_rates(flat)
     _split_nets(flat, cat)
     _bus_nets(flat)
     _resolve_lanes(flat, cat)
@@ -820,6 +827,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
         flat.sealed.add(prefix)
     for inst in mod.insts:
         path = _join(prefix, inst.name)
+        if inst.kind == "Balancer":
+            inst = _balancer_literal(flat, inst, path, src)
         if inst.name in ports:
             raise ElabError(src, inst.line, f"{inst.name} is a port of module {mod.name}: name the "
                                             "instance otherwise")
@@ -1523,6 +1532,84 @@ def _net_refs(flat, net, scope, src):
     return dataclasses.replace(net, drivers=drivers, consumers=consumers)
 
 
+def _balancer_literal(flat, inst, path, src):
+    """4.0.35: a ``Balancer<belts=N, mix, small, tier=...>`` instance as the Literal of its template
+    (``fkcore.balance``), its parameters kept in ``flat._balancers``."""
+    from . import balance
+    try:
+        n, mix, small, tier = balance.piece(inst.params)
+        file = balance.template_path(n, mix, small, tier)
+    except balance.BalancerError as exc:
+        raise ElabError(src, inst.line, f"{path} = Balancer: {exc}") from None
+    flat._balancers[path] = (n, mix, small, tier)
+    params = {k: v for k, v in inst.params.items() if k in META}
+    params["file"] = file
+    return dataclasses.replace(inst, kind="Literal", params=params)
+
+
+def _balancer_outs(flat):
+    """4.0.35: a Balancer's way out as one net per output belt, ``X@bal.o0`` .. (a wide net's
+    belts are one net, which the router may join, and a join after the piece undoes its split):
+    its consumers dealt out in their order, in runs as even as they come."""
+    for path, out in sorted(getattr(flat, "_balancer_out", {}).items()):
+        fn = flat.nets.get(out)
+        if fn is None:
+            continue
+        n = flat._balancers[path][0]
+        names = flat.literal_names.get(path, {})
+        ends = [names.get(f"o{k}") for k in range(n)]
+        cons = list(fn.consumers)
+        keys = list(dict.fromkeys(k for k, _i in cons))
+        sizes = [len(keys) // n + (1 if j < len(keys) % n else 0) for j in range(n)]
+        del flat.nets[out]
+        i = 0
+        for k, size in enumerate(sizes):
+            group = set(keys[i:i + size])
+            i += size
+            name = f"{out}.o{k}"
+            drivers = [(key, item) for key, item in fn.drivers if key == ends[k]]
+            consumers = [(key, item) for key, item in cons if key in group]
+            for key, item in drivers:
+                hold = flat._out_hold.get((key, item), [])
+                flat._out_hold[(key, item)] = [name if h == out else h for h in hold]
+            for key, item in consumers:
+                hold = flat._in_hold.get((key, item), [])
+                flat._in_hold[(key, item)] = [name if h == out else h for h in hold]
+            if not consumers:
+                flat.checks.append(Check(
+                    "balancer-spare", f"{path.replace('/', '.')}.o{k}",
+                    f"output {k} of Balancer {path.replace('/', '.')} has no consumer ({len(keys)} "
+                    f"consumers over {n} outputs): its belt fills and stops, and the other outputs "
+                    f"take its share", fn.line))
+                continue
+            flat.nets[name] = dataclasses.replace(fn, name=name, drivers=drivers,
+                                                  consumers=consumers, width=min(fn.width, 2))
+
+
+def _balancer_rates(flat):
+    """4.0.35: a Balancer's output belts drive what its inputs take, an even share each (the
+    rate model's view of a pass-through), not the unbounded supply of a Literal's belt end."""
+    for path, (n, *_rest) in getattr(flat, "_balancers", {}).items():
+        names = flat.literal_names.get(path, {})
+        ins = {names.get(f"i{k}") for k in range(n)} - {None}
+        outs = [names.get(f"o{k}") for k in range(n) if names.get(f"o{k}")]
+        total = {}
+        for net in flat.nets.values():
+            if not any(k in ins for k, _i in net.consumers):
+                continue
+            for k, item in net.drivers:
+                rate = flat.machines[k].makes.get(item, 0.0)
+                total[item] = total.get(item, 0.0) + rate
+        for key in list(ins) + outs:
+            flat.machines[key].extra["piece_end"] = path
+        if not total or any(v == INF for v in total.values()):
+            continue
+        for key in outs:
+            m = flat.machines[key]
+            m.makes = {i: v / len(outs) for i, v in total.items()}
+            m.source = False
+
+
 def _chain_nets(flat, net, names, src):
     """A chained net -> [lang.Net], its segments (3.0, PLAN-3.0 §3e).
 
@@ -1583,6 +1670,26 @@ def _chain_nets(flat, net, names, src):
         if piece in seen:
             raise ElabError(src, ref.line, f"{what}: {piece} is in the chain twice")
         seen.add(piece)
+        node = names.get(piece)
+        if node is not None and node.path in getattr(flat, "_balancers", {}):
+            # 4.0.35: a Balancer piece, every input belt a consumer of the way in and every
+            # output belt a driver of the way out (fkcore.balance)
+            belts = flat._balancers[node.path][0]
+            if piece in taken:
+                raise ElabError(src, ref.line, f"{what}: {piece} is a Balancer, whose outputs go "
+                                               "on together: no branch lines")
+            if len(stages) < 2:
+                raise ElabError(src, ref.line, f"{what}: {piece}'s outputs go nowhere: write "
+                                               f"what they feed after it")
+            segment(name, drivers, [port(piece, f"i{k}", ref.line) for k in range(belts)], line)
+            scope_of = node.path.rsplit("/", 1)[0] if "/" in node.path else ""
+            flat._balancer_feed = getattr(flat, "_balancer_feed", {})
+            flat._balancer_feed[node.path] = _join(scope_of, name)
+            flat._balancer_out = getattr(flat, "_balancer_out", {})
+            flat._balancer_out[node.path] = _join(scope_of, f"{net.name}@{piece}")
+            run(f"{net.name}@{piece}", [port(piece, f"o{k}", ref.line) for k in range(belts)],
+                stages[1:], ref.line)
+            return
         _path, way_in, outs = ways(ref)
         segment(name, drivers, [port(piece, way_in, ref.line)], line)
         free = [o for o in outs if o not in taken.get(piece, {})]
@@ -2382,6 +2489,11 @@ def _resolve_nets(flat, cat):
         keys = machines_of(p, ref, "driver")
         for key in keys:
             m = flat.machines[key]
+            feed = getattr(flat, "_balancer_feed", {}).get(key.rsplit("/", 1)[0])
+            if m.extra.get("belt_end") and not m.makes and not w["items"] and feed in work:
+                # 4.0.35: a Balancer's output belt drives what its inputs' net carries
+                items = work[feed]["items"] or [i for _k, i in work[feed]["drivers"]]
+                m.makes, m.source = {i: INF for i in dict.fromkeys(items)}, True
             if (m.extra.get("belt_end") or m.extra.get("pipe_end")) and not m.makes \
                     and w["items"]:
                 # 2.1.19: a Literal's named belt drives what its net says it carries, without
@@ -2476,7 +2588,9 @@ def _resolve_nets(flat, cat):
                                   None if when is None else (when, p.scope), p.scope,
                                   getattr(p.net, "width", 1), getattr(p.net, "lane", None),
                                   getattr(p.net, "why", None), group=p.group, chain=p.chain,
-                                  any=getattr(p.net, "any", False))
+                                  any=getattr(p.net, "any", False),
+                                  mode=getattr(p.net, "mode", None),
+                                  level=getattr(p.net, "level", "belt"))
     flat._out_hold, flat._in_hold = out_hold, in_hold
     _settle_inout(flat)
 

@@ -665,10 +665,10 @@ def endpoints(flat, surface=None, factory=None):
     ``main/gear``)."""
     pre = f"{surface}:{factory}/" if surface and factory else ""
     netpre = f"{factory}/" if surface and factory else ""
-    table = {netpre + name: (Dealt if getattr(n, "width", 1) > 2 or getattr(n, "any", False)
-                             else tuple)(
+    table = Ends({netpre + name: (Dealt if _dealt(n) else tuple)(
                  ([(pre + k, i) for k, i in n.drivers], [(pre + k, i) for k, i in n.consumers]))
-             for name, n in flat.nets.items()}
+                  for name, n in flat.nets.items()})
+    table.modes = _modes(flat, pre, netpre)
     # A bus's mouth has no entity of its own: the bus's own belt under the mouth is its carrier.
     # Swap the machine key for the carrier key, so the net reaches it and a crossing there is a
     # joint (a consumer of the net the items leave, a driver of the one they enter), not a LEAK.
@@ -690,6 +690,46 @@ def endpoints(flat, surface=None, factory=None):
             table[name] = type(ends)(([(alias.get(k, k), i) for k, i in drivers],
                                       [(alias.get(k, k), i) for k, i in consumers]))
     return table
+
+
+class Ends(dict):
+    """{net: (drivers, consumers)} (:func:`endpoints`), with ``modes``: {net or chain: (mode,
+    level, driver keys, consumer keys, whole)} of the nets that ask a mode (4.0.35,
+    ``fkcore.balance``), a chain's drivers and consumers across its pieces; ``whole``: its reach
+    from every driver to every consumer is judged there too (a wide net, a chain)."""
+    modes: dict = {}
+
+
+def _dealt(n):
+    """A wide net's relaxed reach (its ribbon's), or ``any``. A mode is judged apart, over the
+    lane graph (``Ends.modes``), so the router lays a wide net as a ribbon whatever it asks."""
+    return getattr(n, "width", 1) > 2 or getattr(n, "any", False)
+
+
+def _modes(flat, pre, netpre):
+    modes = {}
+    ports = getattr(flat, "ports", {})
+
+    def piece_end(k):
+        m = flat.machines.get(k)
+        return k in ports or (m is not None and m.extra.get("piece_end"))
+    for name, n in flat.nets.items():
+        mode = getattr(n, "mode", None)
+        if not mode:
+            continue
+        flow = netpre + (getattr(n, "chain", None) or name)
+        level = getattr(n, "level", "belt")
+        # a plain net's reach is judged as every net's is; a wide net's and a chain's (across
+        # its pieces) is judged here
+        whole = _dealt(n) or bool(getattr(n, "chain", None))
+        if (mode, level) == ("reach", "belt") and not whole:
+            continue
+        row = modes.setdefault(flow, (mode, level, [], [], whole))
+        for ends, out in ((n.drivers, row[2]), (n.consumers, row[3])):
+            for k, _i in ends:
+                if not piece_end(k) and pre + k not in out:
+                    out.append(pre + k)
+    return modes
 
 
 class Dealt(tuple):
@@ -1105,15 +1145,18 @@ def long_pipes(g):
     return out
 
 
-def connect(ents, cat, nets=None, ports=None) -> Report:
+def connect(ents, cat, nets=None, ports=None, modes=True) -> Report:
     """Per net: connected yes/no and its LEAKs, over :func:`graph` of ``ents`` (or a Graph).
 
     ``nets``: {net: (drivers, consumers)} of machine keys or (key, item) pairs (see
     :func:`endpoints`), or a flat netlist; None infers them from the carriers. ``ports``: the
-    sealed modules' port edges (2.0.48, ``expand.port_edges``), for a graph built here."""
+    sealed modules' port edges (2.0.48, ``expand.port_edges``), for a graph built here.
+    ``modes`` (4.0.35): judge the nets' ``reach`` / ``balance`` words too (``fkcore.balance``,
+    over the lane graph); the router's own rounds leave them out."""
     g = ents if isinstance(ents, Graph) else graph(ents, cat, ports)
     if nets is not None and hasattr(nets, "nets"):
         nets = endpoints(nets)
+    modes = (getattr(nets, "modes", None) or {}) if modes else {}
     carried = {}
     for key, n in g.nodes.items():
         if n.carrier:
@@ -1194,6 +1237,14 @@ def connect(ents, cat, nets=None, ports=None) -> Report:
         checks += [Check("SPILL", f"net {name}", lk.text) for lk in r.leaks]
     checks += [Check("SPILL", f"net {lk.net}" if lk.net else "no net", lk.text)
                for lk in leaks if lk.net not in reports]
+    if modes:
+        # 4.0.35: what the nets' modes ask of the layout, over its lane graph
+        from . import balance, lanes as lanesmod
+        lg = lanesmod.build(g, cat)
+        for name in sorted(modes, key=natural_key):
+            mode, level, drivers, consumers, whole = modes[name]
+            checks += balance.checks(name, mode, level, drivers, consumers, lg, Check,
+                                     reach=whole)
     checks += ug_facing_checks(g)
     return Report(g, reports, leaks, checks)
 
