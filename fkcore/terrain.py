@@ -371,6 +371,13 @@ def combine(old: "Terrain", new: "Terrain") -> "Terrain":
         kept = {t for t in old.entities if outside(*t)}
         ents = frozenset(kept | set(new.entities))
         ents_read = dict(new.entities_read)
+        # 4.0.33: the standing pipes' join tiles likewise: the old read's outside the new area
+        # stay (an old read from before 4.0.33 recorded none: its area has none until read again)
+        had = old.entities_read or {}
+        if isinstance(ents_read.get("fluid"), list):
+            for key in ("fluid", "ptg"):
+                rows = [list(r) for r in had.get(key) or () if outside(r[0], r[1])]
+                ents_read[key] = rows + [list(r) for r in ents_read.get(key) or ()]
         if kept and old.entities_read is not None:
             # the record is the new read's; its area grows to what the kept tiles came from, and
             # the count adds the old read's (an estimate: some of the old stood in the new area)
@@ -419,8 +426,61 @@ def obstacles(things, owned, area=None):
     return frozenset(tiles), names
 
 
+def fluid_joins(things, owned, cat, area=None):
+    """4.0.33 (the swarm's oil join: heavy pipes full of water and gas): what the standing fluid
+    entities among ``things`` (the rows :func:`obstacles` takes) offer a new pipe. -> (joins,
+    pipe-to-ground ends): ``[[x, y, fx, fy]]``, every tile (x, y) where a pipe would join one of
+    them (a pipe's four neighbours, a pipe-to-ground's open side, a machine's connection tiles)
+    and the tile (fx, fy) of it that the pipe would join; and ``[[x, y, direction]]``, each
+    standing pipe-to-ground (its open side). The fluid router keeps its pipes off the first and
+    its pairs clear of the second (``fluid_route._World``)."""
+    from .scene import box_tiles
+    joins, ptg = set(), set()
+    for row in things or ():
+        if row.get("g") or row.get("t") in NOT_OBSTACLES or not row.get("box"):
+            continue
+        name = row.get("n")
+        if not cat.has_entity(name) or not cat.has_fluid_boxes(name):
+            continue
+        mine = {tuple(t) for t in box_tiles(row["box"])}
+        if not mine or mine & owned:
+            continue
+        if area is not None:
+            x0, y0, x1, y1 = area
+            if not any(x0 <= t[0] < x1 and y0 <= t[1] < y1 for t in mine):
+                continue
+        d = int(row.get("d") or 0)
+        for b in cat.fluid_boxes_at(name, float(row["x"]), float(row["y"]), d, row.get("rc")):
+            joins |= {tuple(c.target) + tuple(c.tile) for c in b.conns if c.type == "normal"}
+        if cat.kind(name) == "pipe-to-ground":
+            ptg.add((math.floor(float(row["x"])), math.floor(float(row["y"])), d % 16))
+    return ([list(j) for j in sorted(joins, key=lambda j: (j[1], j[0], j[3], j[2]))],
+            [list(p) for p in sorted(ptg, key=lambda p: (p[1], p[0], p[2]))])
+
+
+def frame_fluid(t, plot, size=None, margin=8):
+    """The standing fluid entities' join tiles and pipe-to-ground ends (:func:`fluid_joins`, the
+    last ``read-terrain --entities``) in and ``margin`` around ``plot``, in the factory frame of
+    ``size``: (((tile, the standing tile it joins), ...), ((tile, direction), ...)); None when the file's entity read
+    recorded none (a read before 4.0.33, or no read)."""
+    er = t.entities_read if t is not None else None
+    if not er or not isinstance(er.get("fluid"), list):
+        return None
+    size = size or frame_size(plot)
+    x0, y0 = plot.x - margin, plot.y - margin
+    x1, y1 = plot.x + plot.w + margin, plot.y + plot.h + margin
+
+    def near(x, y):
+        return x0 <= x < x1 and y0 <= y < y1
+    joins = tuple((to_frame((int(x), int(y)), plot, size), to_frame((int(fx), int(fy)), plot, size))
+                  for x, y, fx, fy in er["fluid"] if near(x, y))
+    ends = tuple((to_frame((int(x), int(y)), plot, size), (int(d) - 4 * (plot.rot % 4)) % 16)
+                 for x, y, d in er.get("ptg") or () if near(x, y))
+    return joins, ends
+
+
 def read_entities(rcon, surface, area, owned, tag="terrain-entities", force="player",
-                  grid_at=None):
+                  grid_at=None, cat=None):
     """One snapshot of ``area`` (``link.snapshot``) -> (tiles, {"tick", "area", "count",
     "names", "roboports"}): the obstacles there, and every roboport of ``force`` on the surface
     ([name, x, y, logistic radius, construction radius, powered], ``robots.lua_standing``), so
@@ -443,6 +503,8 @@ def read_entities(rcon, surface, area, owned, tag="terrain-entities", force="pla
         ports = None
     out = {"tick": cap.get("tick"), "area": [int(v) for v in area],
            "count": sum(names.values()), "names": dict(sorted(names.items()))}
+    if cat is not None:
+        out["fluid"], out["ptg"] = fluid_joins(cap.get("things"), owned, cat, area)
     if ports is not None:
         out["roboports"] = ports
     if grid_at is not None:
@@ -720,6 +782,14 @@ def summary(t: Terrain, name="map", show=3) -> list:
                      f"area {','.join(str(v) for v in er.get('area', t.area))}): "
                      f"{er.get('count', 0)} standing entities the design does not own, "
                      f"{len(t.entities)} tiles" + (f" ({names})" if names else ""))
+        if isinstance(er.get("fluid"), list):
+            lines.append(f"  standing pipes: a new pipe would join one on {len(er['fluid'])} tiles "
+                         f"({len(er.get('ptg') or ())} pipe-to-ground ends): the router lays no "
+                         "pipe there")
+        elif t.entities:
+            lines.append("  standing pipes: not recorded (a read from before 4.0.33): a routed "
+                         "pipe may be laid touching one and join it; read-terrain --entities "
+                         "records them")
         if isinstance(er.get("roboports"), list):
             ports = er["roboports"]
             on = sum(1 for p in ports if len(p) >= 6 and p[5])

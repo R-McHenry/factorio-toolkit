@@ -337,6 +337,21 @@ def _name_nets(ents, inst, cat):
             by_tile[t] = e
     groups = {"fluid": [], "belt": []}
     seen = set()
+    # 4.0.33 (the swarm's refinery block, 189 entities: its crude header, water row and gas row
+    # came out as one group of 151 carriers, so the three nets at its ports each named the lot):
+    # pipes group as the game joins them, not by touching. A pipe-to-ground joins at its open
+    # side and with its pair underground; one that only stands beside a pipe does not.
+    joined = {}
+    by_key = {e.key: e for e in ents}
+    try:
+        from . import connect as connectmod
+        g = connectmod.graph([e for e in ents if e.name in _PIPES or cat.kind(e.name) in _PIPES],
+                             cat)
+        for (ka, _ba), (kb, _bb), _via in g.joins:
+            joined.setdefault(ka, set()).add(kb)
+            joined.setdefault(kb, set()).add(ka)
+    except (KeyError, ValueError, AttributeError):
+        joined = None                    # a catalog without their boxes: by touching, as before
     for e in ents:
         # 4.0.32: a carrier whose file names its net (a hand line's net=) keeps it, under the
         # instance, and is no part of a group found by touching
@@ -361,6 +376,10 @@ def _name_nets(ents, inst, cat):
                 continue
             seen.add(cur.key)
             group.append(cur)
+            if family == "fluid" and joined is not None:
+                todo += [by_key[k] for k in sorted(joined.get(cur.key, ()), key=fkpmod.natural_key)
+                         if k not in seen and not by_key[k].attrs.get("net")]
+                continue
             for tx, ty in fkpmod.tiles_of(cat, cur):
                 for nx, ny in ((tx + 1, ty), (tx - 1, ty), (tx, ty + 1), (tx, ty - 1)):
                     o = by_tile.get((nx, ny))

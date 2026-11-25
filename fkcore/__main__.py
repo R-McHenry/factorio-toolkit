@@ -2445,7 +2445,7 @@ def _read_terrain(a):
         with link.connect() as r:
             data = terrain.read(r, a.surface, area)
             ents = (terrain.read_entities(r, a.surface, area, owned, force=force,
-                                          grid_at=grid_at)
+                                          grid_at=grid_at, cat=cat)
                     if a.entities else None)
     except (OSError, link.LinkError) as exc:
         print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)

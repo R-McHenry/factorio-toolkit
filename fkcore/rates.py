@@ -645,7 +645,10 @@ def solve(flat, passes=50000, tol=1e-12, share="appetite", unbounded=()) -> Mode
                 for row, g in zip(cons, got):
                     new[(row[0], "in", n, item)] = g
                 for row, g in zip(prod, _grant([r[1:] for r in prod], can_take, share)):
-                    new[(row[0], "out", n, item)] = g
+                    # 4.0.33: a Literal's port drives what the machines behind it make and is
+                    # a sink as well: it holds no grant (it gives at its rate, as a chest does)
+                    if (row[0], "out", n, item) in grants:
+                        new[(row[0], "out", n, item)] = g
             change = 0.0
             for g, v in new.items():
                 nv = grants[g] + (v - grants[g]) * damping

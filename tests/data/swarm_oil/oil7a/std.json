@@ -1,0 +1,1361 @@
+{
+ "anchor": [
+  19,
+  -15
+ ],
+ "bp": "0eNrVm91u20YQhd9lr6mA+78r9E0Mw1Ak1iUikSoluQ0CvXuXEhoyqcbn0FcpEECgRX+emZ1dzsxhvqnP+0tzHNrurNbfVLvtu5NaP31Tp/a12+zHn3WbQ6PWqm/3q6H5ve2a4au6Vqrtds3faq2v1YObj+2xmd1krs+Varpze26bO/528fWluxw+N0OhVD/8ZqWO/anc3Hcjc/wr+ZOv1Fe1XmnzyV/Hv/kTwdCE/BhgfwCszv3qdegv3e49VHqMcrQt8THAf8AWV1CV2rVDs71/nx6AA21Z/diyCACmRguVaN8mVv7ZN20ekDNtmxB2XX8nnM79sHkt5m26L++RBCe1pm0RAq1RQhuNIq0tj9ACwvEIyRFPI4SdqQOfMhpsTR1pa6QkSTRBighMVANPu5oPiRF3kXtE1rRxQoCMoQlCgAxMXAsD5GiEkHXG0wQpEIEmBIEAs9XBQCw4b92y89bkD6AjhbZTfv9Qd7wDtv95/lWqVDPnod+/fG7+2Ly1/TD+0rYdtpf2/FK+230njWVPOerPt0pk2x+Om2FzHu9Xv6kSVVWgY/zXarN723TbZrcazToO/bY5ndruVf17y8ufl82+eFJu7frhUIqiR95pelmFHWLhHvMoMazlEcLTwToeITniaYRUtwWaIDwTbKQJwk63iSYIO93CZ0JAC+oWPBPComeC0x8gR4psaLeFBHIwjSMMnKMRQg46TxOEDHJTFp/KqbFfNfsSt6Hdro79/l2gE4CRNkkKS+IjKxAyTRBW19eIkNDqek0jhNX1hiZI/ZylCZIXMEdhh+w9jZACEWiCFAiUlRb2jz7RCMmNTBMENwLbKM7cEUgoOy1s84KhEUJAgqUJUkBQelrY0gRPIyQ3Ak2Q3IDpCRuPkGiE5AZfVk8sobSJNW2NEJKoP2BNYGZR0dC2ecE2SxOEp2R0NMEKBE8ThIyJgU86gcCnrTTWg1kLG82YaYSQaqmmCYIbCZ6msC1KhkcIy5Esj5AccTRCOEUSP0O2qEFKgbZGWtpIE6SIwAyFDVLKNEJwI9c0QXAjwwyF7Uo2NEJyw9IEoV3NMD9hXZ4XJGhaNj3KgZweTeD/0fQoRzr2UhLCvQSbiZx5hKQt1DXPkEbptaYZkrpQGxohiQq1pRGi9ORoRJAQqBRxsLnSdaAZYjAivbEdVuQSbY+YIihVHVbSND9bc3rRBEzPpEJq8jPxnWSsoR2WYgalQ2dwzBzNkFYfaocTQrSCFw9nPkmwSNsjRhYmtMWRzTRDiqypaYR03ECl0KH+TUOp0KEGTkOt0KEOTkOt0KEWTkOx0MH+SUO50Dm4qpFGiKsK89NjTzLNkDyxNY2QPJmpbIdm114O8GT1aJmh7OYCfinD0gwxOI5GSMcQ1N1cxJ4EmiF6EmmE6AlM2IQ9yTRD8sTVNELyxMEDFZblGgpqDlaiM0WN3DcZnbBQYXMZBgclrMfFrQs0QwxOpBGiJyhhPa5HobLm4WtMUFqbENIJC6U1j6vEmbj2fq8+sX7VXr1S7bk53N9vbXezt2FPx6ZwDv3usr+/FXu/rdzVvbTdWwlJXzy+/dp0VbZMMXT7Ra3rMW4Pv9HiN+b6fC3/HgXc0osmvtGHtrPHNSxUI2cMqRyHeuSMIfoSaYY0QICKpEcyjYaSpIcVfahphLSfoRjpcRUL1UiPhvgaypEel6AzQZJ7iHk0BNdQoPQeehaWWjXVk1IDBDVLj2tSKFp6WFAGmMG4oIRqpcelXIQ5jIsoqEx6PNyE2qTHw02oTno43ITypIfDTahPelhSQoHSw+EmVCgnhDRtgAqlz2jaACVKD2vhxCeolJ9pQX5KCD49pexMS4/YUKMVmomWS5GilbMX687NphC711JhPkAZaF1cjBKtSizKQ6vyYtTNqudK/VVK6LFcfRqH0L4aJyb+uXq6fVZjH3i7Gj+r8YF6uxo/q3HtZ1flsXa7SvfvfLl6vle5xajp/5dV6q0ZTjeDfDDZO+Pr2sRap+v1H7BdGp8=",
+ "entities": [
+  {
+   "bx": 19.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 0.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 19.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 0.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 19.5,
+   "by": -8.5,
+   "name": "pipe-to-ground",
+   "wx": 0.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 19.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 0.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 19.5,
+   "by": -4.5,
+   "name": "pipe-to-ground",
+   "wx": 0.5,
+   "wy": 10.5
+  },
+  {
+   "bx": 19.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 0.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 20.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 1.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 20.5,
+   "by": -9.5,
+   "name": "pipe-to-ground",
+   "wx": 1.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 20.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 1.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 20.5,
+   "by": -2.5,
+   "name": "storage-tank",
+   "wx": 1.5,
+   "wy": 12.5
+  },
+  {
+   "bx": 20.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 1.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 21.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 2.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 21.5,
+   "by": -11.5,
+   "name": "pipe",
+   "wx": 2.5,
+   "wy": 3.5
+  },
+  {
+   "bx": 21.5,
+   "by": -10.5,
+   "name": "pipe",
+   "wx": 2.5,
+   "wy": 4.5
+  },
+  {
+   "bx": 21.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 2.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 21.5,
+   "by": -8.5,
+   "name": "pipe-to-ground",
+   "wx": 2.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 21.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 2.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 21.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 2.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 22.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 3.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 22.5,
+   "by": -9.5,
+   "name": "pipe-to-ground",
+   "wx": 3.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 22.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 3.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 22.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 3.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 23.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 4.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 23.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 4.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 23.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 4.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 23.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 4.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 24.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 5.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 24.5,
+   "by": -9.5,
+   "name": "pipe-to-ground",
+   "wx": 5.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 24.5,
+   "by": -7.5,
+   "name": "pipe-to-ground",
+   "wx": 5.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 24.5,
+   "by": -3.5,
+   "name": "oil-refinery",
+   "wx": 5.5,
+   "wy": 11.5
+  },
+  {
+   "bx": 24.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 5.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 25.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 6.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 25.5,
+   "by": -11.5,
+   "name": "pipe",
+   "wx": 6.5,
+   "wy": 3.5
+  },
+  {
+   "bx": 25.5,
+   "by": -10.5,
+   "name": "pipe",
+   "wx": 6.5,
+   "wy": 4.5
+  },
+  {
+   "bx": 25.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 6.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 25.5,
+   "by": -8.5,
+   "name": "pipe",
+   "wx": 6.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 25.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 6.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 25.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 6.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 26.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 7.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 26.5,
+   "by": -9.5,
+   "name": "pipe-to-ground",
+   "wx": 7.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 26.5,
+   "by": -7.5,
+   "name": "pipe-to-ground",
+   "wx": 7.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 26.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 7.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 27.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 8.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 27.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 8.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 27.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 8.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 27.5,
+   "by": -4.5,
+   "name": "small-electric-pole",
+   "wx": 8.5,
+   "wy": 10.5
+  },
+  {
+   "bx": 27.5,
+   "by": -2.5,
+   "name": "pipe",
+   "wx": 8.5,
+   "wy": 12.5
+  },
+  {
+   "bx": 27.5,
+   "by": -1.5,
+   "name": "pipe",
+   "wx": 8.5,
+   "wy": 13.5
+  },
+  {
+   "bx": 27.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 8.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 28.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 9.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 28.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 9.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 28.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 9.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 28.5,
+   "by": -2.5,
+   "name": "pipe",
+   "wx": 9.5,
+   "wy": 12.5
+  },
+  {
+   "bx": 29.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 10.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 29.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 10.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 29.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 10.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 30.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 11.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 30.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 11.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 30.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 11.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 30.5,
+   "by": -1.5,
+   "name": "storage-tank",
+   "wx": 11.5,
+   "wy": 13.5
+  },
+  {
+   "bx": 31.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 12.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 31.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 12.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 31.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 12.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 32.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 13.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 32.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 13.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 32.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 13.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 33.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 33.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 33.5,
+   "by": -8.5,
+   "name": "pipe-to-ground",
+   "wx": 14.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 33.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 33.5,
+   "by": -6.5,
+   "name": "pipe-to-ground",
+   "wx": 14.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 33.5,
+   "by": -5.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 9.5
+  },
+  {
+   "bx": 33.5,
+   "by": -4.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 10.5
+  },
+  {
+   "bx": 33.5,
+   "by": -3.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 11.5
+  },
+  {
+   "bx": 33.5,
+   "by": -2.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 12.5
+  },
+  {
+   "bx": 33.5,
+   "by": -1.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 13.5
+  },
+  {
+   "bx": 33.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 14.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 34.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 15.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 34.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 15.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 34.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 15.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 35.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 16.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 35.5,
+   "by": -11.5,
+   "name": "pipe",
+   "wx": 16.5,
+   "wy": 3.5
+  },
+  {
+   "bx": 35.5,
+   "by": -10.5,
+   "name": "pipe",
+   "wx": 16.5,
+   "wy": 4.5
+  },
+  {
+   "bx": 35.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 16.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 35.5,
+   "by": -8.5,
+   "name": "pipe-to-ground",
+   "wx": 16.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 35.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 16.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 35.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 16.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 36.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 17.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 36.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 17.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 36.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 17.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 37.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 18.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 37.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 18.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 37.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 18.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 38.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 19.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 38.5,
+   "by": -7.5,
+   "name": "pipe-to-ground",
+   "wx": 19.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 38.5,
+   "by": -3.5,
+   "name": "oil-refinery",
+   "wx": 19.5,
+   "wy": 11.5
+  },
+  {
+   "bx": 38.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 19.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 39.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 20.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 39.5,
+   "by": -11.5,
+   "name": "pipe",
+   "wx": 20.5,
+   "wy": 3.5
+  },
+  {
+   "bx": 39.5,
+   "by": -10.5,
+   "name": "pipe",
+   "wx": 20.5,
+   "wy": 4.5
+  },
+  {
+   "bx": 39.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 20.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 39.5,
+   "by": -8.5,
+   "name": "pipe",
+   "wx": 20.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 39.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 20.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 39.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 20.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 40.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 21.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 40.5,
+   "by": -8.5,
+   "name": "pipe",
+   "wx": 21.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 40.5,
+   "by": -7.5,
+   "name": "pipe-to-ground",
+   "wx": 21.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 40.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 21.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 41.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 22.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 41.5,
+   "by": -7.5,
+   "name": "pipe-to-ground",
+   "wx": 22.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 41.5,
+   "by": -4.5,
+   "name": "small-electric-pole",
+   "wx": 22.5,
+   "wy": 10.5
+  },
+  {
+   "bx": 41.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 22.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 42.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 23.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 42.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 23.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 42.5,
+   "by": -2.5,
+   "name": "pipe",
+   "wx": 23.5,
+   "wy": 12.5
+  },
+  {
+   "bx": 42.5,
+   "by": -1.5,
+   "name": "pipe-to-ground",
+   "wx": 23.5,
+   "wy": 13.5
+  },
+  {
+   "bx": 42.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 23.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 43.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 24.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 43.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 24.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 43.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 24.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 43.5,
+   "by": -5.5,
+   "name": "pipe",
+   "wx": 24.5,
+   "wy": 9.5
+  },
+  {
+   "bx": 43.5,
+   "by": -4.5,
+   "name": "pipe",
+   "wx": 24.5,
+   "wy": 10.5
+  },
+  {
+   "bx": 43.5,
+   "by": -3.5,
+   "name": "pipe",
+   "wx": 24.5,
+   "wy": 11.5
+  },
+  {
+   "bx": 43.5,
+   "by": -2.5,
+   "name": "pipe",
+   "wx": 24.5,
+   "wy": 12.5
+  },
+  {
+   "bx": 44.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 25.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 44.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 25.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 44.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 25.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 45.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 26.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 45.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 26.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 45.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 26.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 45.5,
+   "by": -2.5,
+   "name": "medium-electric-pole",
+   "wx": 26.5,
+   "wy": 12.5
+  },
+  {
+   "bx": 46.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 27.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 46.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 27.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 46.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 27.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 47.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 28.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 47.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 28.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 47.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 28.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 48.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 29.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 48.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 29.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 48.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 29.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 49.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 30.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 49.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 30.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 49.5,
+   "by": -3.5,
+   "name": "medium-electric-pole",
+   "wx": 30.5,
+   "wy": 11.5
+  },
+  {
+   "bx": 49.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 30.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 50.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 31.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 50.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 31.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 50.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 31.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 51.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 32.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 51.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 32.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 51.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 32.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 52.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 33.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 52.5,
+   "by": -3.5,
+   "name": "oil-refinery",
+   "wx": 33.5,
+   "wy": 11.5
+  },
+  {
+   "bx": 52.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 33.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 53.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 34.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 53.5,
+   "by": -11.5,
+   "name": "pipe",
+   "wx": 34.5,
+   "wy": 3.5
+  },
+  {
+   "bx": 53.5,
+   "by": -10.5,
+   "name": "pipe",
+   "wx": 34.5,
+   "wy": 4.5
+  },
+  {
+   "bx": 53.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 34.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 53.5,
+   "by": -8.5,
+   "name": "pipe",
+   "wx": 34.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 53.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 34.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 53.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 34.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 54.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 35.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 54.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 35.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 55.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 36.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 55.5,
+   "by": -8.5,
+   "name": "medium-electric-pole",
+   "wx": 36.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 55.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 36.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 56.5,
+   "by": -14.5,
+   "name": "medium-electric-pole",
+   "wx": 37.5,
+   "wy": 0.5
+  },
+  {
+   "bx": 56.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 37.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 56.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 37.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 57.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 38.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 58.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 39.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 59.5,
+   "by": -12.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 2.5
+  },
+  {
+   "bx": 59.5,
+   "by": -11.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 3.5
+  },
+  {
+   "bx": 59.5,
+   "by": -10.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 4.5
+  },
+  {
+   "bx": 59.5,
+   "by": -9.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 5.5
+  },
+  {
+   "bx": 59.5,
+   "by": -8.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 6.5
+  },
+  {
+   "bx": 59.5,
+   "by": -7.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 7.5
+  },
+  {
+   "bx": 59.5,
+   "by": -6.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 8.5
+  },
+  {
+   "bx": 59.5,
+   "by": -5.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 9.5
+  },
+  {
+   "bx": 59.5,
+   "by": -4.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 10.5
+  },
+  {
+   "bx": 59.5,
+   "by": -3.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 11.5
+  },
+  {
+   "bx": 59.5,
+   "by": -2.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 12.5
+  },
+  {
+   "bx": 59.5,
+   "by": -1.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 13.5
+  },
+  {
+   "bx": 59.5,
+   "by": -0.5,
+   "name": "pipe",
+   "wx": 40.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 60.5,
+   "by": -5.5,
+   "name": "medium-electric-pole",
+   "wx": 41.5,
+   "wy": 9.5
+  },
+  {
+   "bx": 60.5,
+   "by": -0.5,
+   "name": "medium-electric-pole",
+   "wx": 41.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 62.5,
+   "by": -5.5,
+   "name": "steam-engine",
+   "wx": 43.5,
+   "wy": 9.5
+  },
+  {
+   "bx": 62.5,
+   "by": -0.5,
+   "name": "steam-engine",
+   "wx": 43.5,
+   "wy": 14.5
+  },
+  {
+   "bx": 65.5,
+   "by": -5.5,
+   "name": "steam-engine",
+   "wx": 46.5,
+   "wy": 9.5
+  },
+  {
+   "bx": 65.5,
+   "by": -0.5,
+   "name": "steam-engine",
+   "wx": 46.5,
+   "wy": 14.5
+  }
+ ],
+ "from": "area 19,-15,66,0 on nauvis",
+ "names": {
+  "refinery1": 29,
+  "refinery2": 95,
+  "refinery3": 151
+ },
+ "ports": {
+  "w1": {
+   "carrier": 0,
+   "side": "w"
+  },
+  "hdr": {
+   "carrier": 58,
+   "side": "n"
+  },
+  "wrow": {
+   "carrier": 56,
+   "side": "n"
+  },
+  "gasrow": {
+   "carrier": 67,
+   "side": "n"
+  },
+  "hv1": {
+   "carrier": 52,
+   "side": "n"
+  }
+ },
+ "surface": "nauvis"
+}

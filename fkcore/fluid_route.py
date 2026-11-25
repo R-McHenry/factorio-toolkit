@@ -29,7 +29,14 @@ are one group. The rules, from the game:
   so no other same-axis end stands between a pair's ends and no end stands inside another pair's
   span. Another net's pipe between the ends is fine: only the undergrounds cross over;
 - a fluid net is a graph: it branches freely, no splitters. An offshore pump's water tiles carry
-  nothing.
+  nothing;
+- 4.0.33 (the swarm's oil join, heron: "heavy pipes full of water and gas"): what stands in the
+  game and is no entity of the layout is on the ground as blocked tiles; the tiles where a pipe
+  would join one of those (``_STANDING``, from ``read-terrain --entities``) take no pipe. A
+  pipe-to-ground joins only at its open side, so where no pipe may stand beside a foreign
+  carrier (a standing one, or another net's) a pair's end may, its open side on its own net's
+  tile: a net whose port tile is next to a foreign pipe starts or ends with one. Such ends are
+  searched only when the search without them finds no route.
 
 The search is v4's fkc/pipes.py (C:\\fk-lead\\repo, d6018d3), copied and re-pointed at the V1
 layout: a net is a tree grown from a driver's group, one group at a time, nearest first; each
@@ -55,6 +62,11 @@ PIPE, PTG = "pipe", "pipe-to-ground"
 #: 3.0 (Rory, 11-02: "the ability to choose material for pipes"): the pipe and pipe-to-ground
 #: this router lays (``route --pipe``, else the pack's ``pipe``); PIPE and PTG stay the kinds
 _LAY = [PIPE, PTG]
+#: 4.0.33: what stands on the ground that is no entity of the layout (``terrain.frame_fluid``,
+#: set by ``route.route_layout`` for its call): (((tile, the standing tile a pipe on it would
+#: join), ...) of the standing pipes, pipe-to-ground and machines, ((tile, direction), ...) of
+#: each standing pipe-to-ground)
+_STANDING = [(), ()]
 
 
 def material(word, cat):
@@ -288,16 +300,23 @@ class _World:
         self.ends = {0: set(), 1: set()}     # axis -> tiles of pipe-to-ground ends
         self.spans = {0: set(), 1: set()}    # axis -> tiles strictly inside a pair
         self.cross = {}                      # (tile, tile) -> the nets of a fluid port's edge
+        self.hot = set()                     # 4.0.33: tiles where a pipe would join a standing one
 
     def inside(self, t):
         x0, y0, x1, y1 = self.box
         return x0 <= t[0] < x1 and y0 <= t[1] < y1
 
-    def ok(self, t, net):
-        """A carrier of ``net`` may stand on ``t``."""
+    def ok(self, t, net, end=False):
+        """A carrier of ``net`` may stand on ``t``. ``end`` (4.0.33): a pipe-to-ground whose open
+        side is on a tile of its own net: it joins nothing beside it, so what stands next to
+        ``t`` does not matter."""
         if not self.inside(t) or t in self.occ or t in self.owner:
             return False
         if self.reserve.get(t, net) != net:
+            return False
+        if end:
+            return True
+        if t in self.hot:
             return False
         for n in _nbrs(t):
             # 2.1: across a fluid port's edge, the nets the port joins meet on purpose
@@ -419,6 +438,26 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep):
             ta = (math.floor(float(ea.x)), math.floor(float(ea.y)))
             tb = (math.floor(float(eb.x)), math.floor(float(eb.y)))
             w.spans[_axis(ea.dir or 0)] |= set(_between(ta, tb))
+    # 4.0.33: the standing carriers that are no entity of the layout: no pipe on a tile where it
+    # would join one, and their pipe-to-ground pairs keep their pairing (an end pairs with the
+    # nearest one facing it on its line, as in the game)
+    hot, ends = _STANDING
+    mine = set()                     # a standing carrier the layout holds (a Literal's) is its own
+    for e in lay.entities.values():
+        if cat.has_fluid_boxes(e.name):
+            mine |= fkpmod.tiles_of(cat, e)
+    w.hot = {tuple(t) for t, src in hot if tuple(src) not in mine}
+    reach = 10
+    stand = {tuple(t): int(d) % 16 for t, d in ends if tuple(t) not in mine}
+    for t, d in stand.items():
+        w.ends[_axis(d)].add(t)
+        dx, dy = _STEP[(d + 8) % 16]
+        for k in range(1, reach + 1):
+            n = (t[0] + dx * k, t[1] + dy * k)
+            if n in stand and _axis(stand[n]) == _axis(d):
+                if stand[n] == (d + 8) % 16:
+                    w.spans[_axis(d)] |= set(_between(t, n))
+                break
     return w, owners, g
 
 
@@ -486,20 +525,28 @@ def _path(parent, st):
     return [tuple(x) for x in out]
 
 
-def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None):
+def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None, heads=None):
     """A* from ``starts`` [(tile, heading)] (a group's free connection tiles, heading away from
     the machine) to the tree: a step onto one of its ``pipes`` or onto one of its free ``ports``.
     -> [(tile, kind, dir)] from the start (the tree pipe stepped onto is not in it); kind pipe,
-    ug_in or ug_out, dir the step or jump that reached the tile. None: no route."""
+    ug_in or ug_out, dir the step or jump that reached the tile. None: no route.
+
+    ``heads`` (4.0.33; None: the search as it was): {port tile: its headings}. With it a tile
+    where no pipe may stand but a pair's end may (``_World.ok(end=True)``: beside a foreign
+    carrier) is searched as an end: stepped onto, it is the entry of a jump straight on (its
+    open side back on the path, or on its machine at a start tile); landed on, the exit; and a
+    jump may land on such a port tile of the tree, its open side on the port's machine."""
     goals = set(pipes) | set(ports)
     if hmap is None:
         hmap = _l1_map(w.box, goals)
     first = {t for t, _h in starts}
+    relaxed = heads is not None
+    began = set(starts)
     heap, best, parent = [], {}, {}
     for t, h in sorted(starts):
-        if t in ports:
+        if t in ports and (not relaxed or w.ok(t, net)):
             return [(t, PIPE, h)]                 # one pipe joins both groups
-        if w.ok(t, net):
+        if w.ok(t, net) or (relaxed and w.ok(t, net, end=True)):
             best[(t, h, False)] = 0.0
             heapq.heappush(heap, (_PER_TILE * hmap.get(t, 0), 0.0, (t, h, False)))
     seen = 0
@@ -511,6 +558,8 @@ def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None):
         if seen > limit:
             return None
         t, hd, ex = st
+        # 4.0.33: a tile only a pair's end may stand on, reached by a step: a jump's entry
+        entry = relaxed and not ex and not w.ok(t, net)
         for d in _DIRS:
             if (ex and d != hd) or d == (hd + 8) % 16:
                 continue                          # an exit goes straight on; no doubling back
@@ -518,23 +567,34 @@ def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None):
             n = (t[0] + dx, t[1] + dy)
             if (n, d) in bans:
                 continue
-            if n in pipes:
-                return _path(parent, st)
-            if n in ports and w.ok(n, net):
-                return _path(parent, st) + [(n, PIPE, d)]
-            if w.ok(n, net):
-                ns = (n, d, False)
-                ng = g + PIPE_COST + (TURN_COST if d != hd else 0.0)
-                if ng < best.get(ns, _INF):
-                    best[ns], parent[ns] = ng, (st, "step")
-                    heapq.heappush(heap, (ng + _PER_TILE * hmap.get(n, 0), ng, ns))
-            if ex or d != hd or t in first or t in w.reserve:
-                continue                          # a jump starts straight on, off a machine tile
+            if not entry:
+                if n in pipes:
+                    return _path(parent, st)
+                if n in ports and w.ok(n, net):
+                    return _path(parent, st) + [(n, PIPE, d)]
+                if w.ok(n, net) or (relaxed and n not in goals and n not in w.reserve
+                                    and w.ok(n, net, end=True)):
+                    ns = (n, d, False)
+                    ng = g + PIPE_COST + (TURN_COST if d != hd else 0.0)
+                    if ng < best.get(ns, _INF):
+                        best[ns], parent[ns] = ng, (st, "step")
+                        heapq.heappush(heap, (ng + _PER_TILE * hmap.get(n, 0), ng, ns))
+            if ex or d != hd:
+                continue                          # a jump starts straight on
+            if (t in first or t in w.reserve) and not (entry and (t, hd) in began):
+                continue                          # and off a machine tile
             for k in range(2, reach + 1):
                 n = (t[0] + dx * k, t[1] + dy * k)
                 if not w.inside(n):
                     break
-                if n in goals or n in w.reserve or (n, d) in bans or not w.ok(n, net):
+                if relaxed and n in ports and (d + 8) % 16 in heads.get(n, ()) \
+                        and (n, d) not in bans and not w.ok(n, net) \
+                        and w.ok(n, net, end=True) and w.jump_ok(t, n, d):
+                    path = _path(parent, st)      # the exit on the port tile, open to its machine
+                    path[-1] = (t, "ug_in", d)
+                    return path + [(n, "ug_out", d)]
+                if n in goals or n in w.reserve or (n, d) in bans \
+                        or not w.ok(n, net, end=relaxed):
                     continue
                 if not w.jump_ok(t, n, d):
                     continue
@@ -565,19 +625,21 @@ def _path_problem(path):
     return None
 
 
-def _join(w, net, starts, pipes, ports, reach, limit):
-    bans = set()
+def _join(w, net, starts, pipes, ports, reach, limit, heads=None):
     # 2.1.29: the distance map once per join, not once per try (a BFS of the whole box: the
     # 20261030-2352 world's frame is 1636x1329)
     hmap = _l1_map(w.box, set(pipes) | set(ports))
-    for _attempt in range(16):
-        path = _search(w, net, starts, pipes, ports, reach, limit, bans, hmap)
-        if path is None:
-            return None
-        bad = _path_problem(path)
-        if bad is None:
-            return path
-        bans.add(bad)
+    # 4.0.33: first as ever; then, when that finds nothing, with pair ends beside foreign pipes
+    for hd in (None,) if heads is None else (None, heads):
+        bans = set()
+        for _attempt in range(16):
+            path = _search(w, net, starts, pipes, ports, reach, limit, bans, hmap, hd)
+            if path is None:
+                break
+            bad = _path_problem(path)
+            if bad is None:
+                return path
+            bans.add(bad)
     return None
 
 
@@ -630,6 +692,10 @@ def _grow(w, net, groups, root, mode, reach, limit):
     (None, reason)."""
     placed = []
     pipes, ports = set(), {t for t, _h in groups[root]["ports"]}
+    heads = {}
+    for grp in groups:
+        for t, h in grp["ports"]:
+            heads.setdefault(t, set()).add(h)
     joined = {root}
     while len(joined) < len(groups):
         left = [i for i in range(len(groups)) if i not in joined]
@@ -642,7 +708,7 @@ def _grow(w, net, groups, root, mode, reach, limit):
         grp = groups[i]
         if not grp["ports"]:
             return None, f"{', '.join(grp['keys'])}: every connection tile of its box is taken"
-        path = _join(w, net, grp["ports"], pipes, ports, reach, limit)
+        path = _join(w, net, grp["ports"], pipes, ports, reach, limit, heads)
         if path is None:
             return None, (f"no pipe route joins {', '.join(grp['keys'])} to "
                           f"{', '.join(k for j in sorted(joined) for k in groups[j]['keys'])}")

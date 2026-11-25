@@ -529,7 +529,11 @@ in on purpose: `fk read-terrain --surface nauvis --area X0,Y0,X1,Y1 --entities` 
 entity there that the design does not own into `map.terrain.json` as blocked tiles, and the next
 build routes, poles and roboports round them. Ghosts, trees, rocks, cliffs and units are never
 obstacles; without `--entities` only the bare ground (water, cliffs, ore) is merged; `--replace`
-drops everything first. `fk robots [AREA]` reads the standing roboports against the design's
+drops everything first. The read also records where a new pipe would join a standing pipe,
+pipe-to-ground or machine (`standing pipes: ... tiles` in its summary): the router lays no pipe
+on those tiles, and starts or ends a net with a pipe-to-ground where its port tile is one. A
+terrain file read before 4.0.33 has no such record (`standing pipes: not recorded`), and a pipe
+routed beside a standing one joins it; reading the area again with `--entities` adds it. `fk robots [AREA]` reads the standing roboports against the design's
 logistic chests and changes nothing (chapter 14).
 
 `--entities` also records every roboport on the surface, so robot reach needs no game after it.

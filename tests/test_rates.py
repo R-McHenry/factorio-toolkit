@@ -152,6 +152,26 @@ class RuleTest(unittest.TestCase):
             model_of(self.SHORT, unbounded=["nope"])
 
 
+class LiteralPortTest(unittest.TestCase):
+    """4.0.33 (the swarm's refinery block, heron and birch, 11-25): a Literal's pipe port drives
+    what the machines behind it make and is a sink as well, so it held no grant, and the solve
+    wrote one: ``KeyError: ('std/pipe40', 'out', 'heavy', 'heavy-oil')`` in report_rates, and
+    since 3.2.4 (the router sizes hands by the model) in every route of such a Literal."""
+
+    def test_a_port_that_gives_at_a_rate_is_solved(self):
+        path = os.path.join(DATA, "swarm_oil", "oil7b_std.fk")
+        flat = elaborate_file(path, CAT)
+        port = flat.machines["std/pipe40"]
+        self.assertEqual((port.sink, port.makes), (True, {"heavy-oil": 5.0}))
+        m = rates.solve(flat)
+        # refinery 1's heavy pipe gives its 5/s, the new refinery its 5/s at the duty the
+        # light-oil net leaves it; the cracker takes what comes
+        self.assertEqual(m.util["std/pipe40"], 1.0)
+        heavy = m.nets[("heavy", "heavy-oil")]
+        self.assertAlmostEqual(heavy.full_make, 10.0)
+        self.assertAlmostEqual(heavy.delivered, 9.4118, places=3)
+
+
 class WaterfillTest(unittest.TestCase):
     def test_levels(self):
         self.assertEqual(rates.waterfill([(1, 1), (1, 1)], 3), rates.INF)

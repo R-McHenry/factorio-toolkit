@@ -1,0 +1,24 @@
+{
+ "anchor": [
+  28,
+  -3
+ ],
+ "bp": "0eNpFjkEKwjAURO8y67S0wWjNVUQk1U8Jtj8hScVScnfTiric4c1jVvTjTD5YTtAr7N1xhL6siHZgM24dm4mgEZMLZqAqGX4iC1h+0Bu6zVcB4mSTpe9yD8uN56mnUADxM3jrCQLexQI73txFILtaCSzQlaxV3mw20VTw/zGBF4W4T9RRntVBqqaRp6btcv4A3CY+wQ==",
+ "entities": [
+  {
+   "bx": 28.5,
+   "by": -2.5,
+   "name": "pipe",
+   "wx": 0.5,
+   "wy": 0.5
+  }
+ ],
+ "from": "area 28,-3,29,-2 on nauvis",
+ "ports": {
+  "n1": {
+   "carrier": 0,
+   "side": "n"
+  }
+ },
+ "surface": "nauvis"
+}
