@@ -9,7 +9,10 @@ hand somewhere else, here a file in the game codebase. Two file shapes are read:
   blueprint entity of the same name at its blueprint position (``bx``/``by``, else its world
   position);
 - a blueprint string (a ``.txt`` holding one, or a JSON ``{"bp": "0e..."}`` without an entity
-  list), read with ``fkcore.codec``.
+  list), read with ``fkcore.codec``;
+- 4.0.31: a hand entity list (``fkcore.hand``: a text file of ``NAME X Y [DIR] [key=value ...]``
+  lines, X Y the top-left tile in the file's own frame), read as the blueprint it makes; its
+  machines are named as a capture names them (``asm1``, ``furnace1``, ...).
 
 A bare JSON list of entities is the entity list too (1.4.2: the 2005 player's ``[{name, x, y}]``
 file read as a blueprint string, "a blueprint string starts with a version digit"). A listed entity
@@ -118,6 +121,8 @@ def _read_entities(path):
                            f'"0e..."}}, or an entity list: [{{"name", "x", "y", "direction"}}, '
                            f'...] (or {{"entities": [...]}})')
     bp = data.get("bp") if isinstance(data, dict) else text.strip()
+    if data is None:
+        bp = _hand_bp(path, text) or bp
     got, wires = [], []
     if bp or not listed:
         try:
@@ -146,6 +151,22 @@ def _read_entities(path):
                      own or (_settings(got[k]["attrs"]) if k is not None else {})))
     return rows, [(row_of[i], ci, row_of[j], cj) for i, ci, j, cj in wires
                   if i in row_of and j in row_of]
+
+
+def _hand_bp(path, text, names=False):
+    """4.0.31: a hand entity list (``fkcore.hand``: ``NAME X Y [DIR] [key=value ...]`` a line, X Y
+    the top-left tile) as the blueprint string it makes, None for any other text. With ``names``:
+    the names of its machines instead ({} for any other text). A line that would leave something
+    out (an unknown entity or key) stops the read: a Literal holds what its file says."""
+    from . import hand
+    if not hand.is_hand(text):
+        return {} if names else None
+    bp, named, problems = hand.as_blueprint(text, label=os.path.basename(path))
+    if problems:
+        more = f" ... and {len(problems) - 3} more" if len(problems) > 3 else ""
+        raise LiteralError(f"{path}: " + "; ".join(problems[:3]) + more
+                           + " (fk hand check FILE lists them)")
+    return named if names else bp
 
 
 def _own_settings(e):
@@ -367,11 +388,12 @@ def names_of(path, ents, box=None):
     into the file's entities (from 0), mapped to the key ``import_entities`` gave it (``ents``,
     after ``box``). {} when the file names nothing."""
     if not path.lower().endswith(".json"):
-        return {}
-    try:
-        data = json.loads(snapshot.read(path))
-    except ValueError:
-        return {}
+        data = {"names": _hand_bp(path, snapshot.read(path), names=True)}
+    else:
+        try:
+            data = json.loads(snapshot.read(path))
+        except ValueError:
+            return {}
     if not isinstance(data, dict) or not data.get("names"):
         return {}
     names = data["names"]

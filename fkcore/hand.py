@@ -291,6 +291,42 @@ def blueprint(pairs, label="hand"):
     return "0" + base64.b64encode(zlib.compress(json.dumps(doc).encode(), 9)).decode()
 
 
+_CAT = []
+
+
+def default_catalog():
+    """The catalog a reader without one uses (the Literal file reader): the default, loaded
+    once."""
+    if not _CAT:
+        from .catalog import Catalog
+        _CAT.append(Catalog.load())
+    return _CAT[0]
+
+
+def is_hand(text):
+    """Whether a file's text is a hand entity list and not a blueprint string (which starts with
+    its version digit) or JSON: its first line that is not blank or a comment starts with a
+    letter."""
+    for line in str(text).splitlines():
+        line = line.split("#")[0].strip()
+        if line:
+            return line[0].isalpha()
+    return False
+
+
+def as_blueprint(text, cat=None, label="hand"):
+    """4.0.31: a hand entity list as the blueprint string the Literal reader and the paste read
+    (:func:`blueprint`), with the names of its machines (``literal.machine_names``: asm1, ...).
+    -> (blueprint string, names, problems): ``problems`` the lines that left something out (an
+    unknown entity or key, a line that does not read); an unknown recipe is not one."""
+    cat = cat or default_catalog()
+    rows, problems = parse(text)
+    pairs = entities(rows, cat, problems)
+    names = literal.machine_names([e["name"] for _r, e in pairs], cat)
+    return (blueprint(pairs, label), names,
+            [p for p in problems if "unknown recipe" not in p])
+
+
 def _label(r):
     return f"line {r.line} `{r.text}`"
 

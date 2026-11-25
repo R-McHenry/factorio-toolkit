@@ -275,5 +275,61 @@ class SimArgs(unittest.TestCase):
         self.assertTrue(sim.game_reads(["hand", "check", "a.txt"]))
 
 
+class AsALiteral(unittest.TestCase):
+    """4.0.31: the hand text is a Literal file: ``Literal<file="x.txt">`` and ``fk paste x.txt``
+    read it as they read a capture."""
+
+    def test_the_literal_reader_takes_the_text(self):
+        from fkcore import literal
+        path = os.path.join(DATA, "oil2-workshop.txt")
+        ents, size, origin = literal.import_entities(path, "shop", CAT)
+        self.assertEqual((len(ents), size, origin), (9, (13, 4), (8, 9)))
+        self.assertEqual(ents[0].attrs.get("recipe"), "advanced-circuit")
+        self.assertEqual(literal.names_of(path, ents),
+                         {"asm1": "shop/assembling-machine-20", "asm2": "shop/assembling-machine-10",
+                          "asm3": "shop/assembling-machine-11"})
+
+    def test_a_design_places_it_and_names_its_machines(self):
+        from fkcore import lang
+        from fkcore.elaborate import elaborate
+        path = os.path.join(DATA, "oil2-workshop.txt").replace(chr(92), "/")
+        f = lang.parse(f'shop = Literal<file="{path}">\n', os.path.join(DATA, "t.fk"))
+        flat = elaborate(f, dict(f.modules), CAT)
+        self.assertEqual(sorted(flat.literal_names["shop"]), ["asm1", "asm2", "asm3"])
+
+    def test_paste_rows_are_the_file_at_its_origin(self):
+        from fkcore import placements
+        rows = placements.paste_rows(os.path.join(DATA, "power-fuel.txt"), "fuel", CAT, (0, 0))
+        at = {(r["name"], r["x"], r["y"]): r for r in rows}
+        self.assertIn(("centrifuge", 442.5, 102.5), at)           # world tiles, pasted at 0,0
+        fast = at[("fast-inserter", 442.5, 100.5)]
+        self.assertEqual(fast["direction"], 8)
+        self.assertIn("uranium-238", json.dumps(fast["attrs"]))
+        moved = placements.paste_rows(os.path.join(DATA, "power-fuel.txt"), "fuel", CAT, (10, 20))
+        self.assertIn(("centrifuge", 452.5, 122.5), {(r["name"], r["x"], r["y"]) for r in moved})
+
+    def test_the_sim_paste_reads_it(self):
+        from fkcore import sim
+        rows = sim.Sim._rows(None, os.path.join(DATA, "hand-seed.txt"), CAT)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[2]["attrs"].get("recipe"), "assembling-machine-1")
+
+    def test_a_line_that_would_be_left_out_stops_the_read(self):
+        from fkcore import literal
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "bad.txt")
+            with open(path, "w") as fh:
+                fh.write("wooden-chest 1 1\nwibble 3 3\n")
+            with self.assertRaises(literal.LiteralError) as cm:
+                literal.import_entities(path, "x", CAT)
+            self.assertIn("unknown entity 'wibble'", str(cm.exception))
+
+    def test_a_blueprint_string_in_a_txt_is_still_one(self):
+        res = hand.check(read("hand-seed.txt"), CAT)
+        self.assertFalse(hand.is_hand(hand.blueprint(res.pairs)))
+        self.assertTrue(hand.is_hand("# a comment\n\nwooden-chest 1 1\n"))
+        self.assertFalse(hand.is_hand('{"entities": []}'))
+
+
 if __name__ == "__main__":
     unittest.main()

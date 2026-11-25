@@ -619,6 +619,15 @@ class Sim:
             text = fh.read().strip()
         if path.endswith(".json"):
             text = json.loads(text)["bp"]
+        else:
+            # 4.0.31: a hand entity list (fkcore.hand) is pasted as the blueprint it makes
+            from . import hand
+            if hand.is_hand(text):
+                text, _names, problems = hand.as_blueprint(text, cat, os.path.basename(path))
+                if problems:
+                    raise SimError(f"{path}: " + "; ".join(problems[:3])
+                                   + (f" ... and {len(problems) - 3} more" if len(problems) > 3
+                                      else "") + " (fk hand check FILE lists them)")
         rows, _wires = codec.read_blueprint(text)
         return rows
 
