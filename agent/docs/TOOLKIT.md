@@ -50,6 +50,7 @@ Looking at the world:
 | `fk paste FILE --at X,Y [--rot R] [--as NAME] [--surface S] [--over-foreign]` | `fk paste captured/std.json --at 2500,-300 --surface lab`: a captured file or blueprint string pasted as a build pastes, recorded; twice at one origin places nothing | 14 |
 | `fk own X0,Y0,X1,Y1 [--surface S]` | what stands there becomes the toolkit's: the next build mates, upgrades, replaces or takes it up | 14 |
 | `fk register X0,Y0,X1,Y1 MODULE[/INSTANCE] \| --as NAME` | what stands there is that artifact | 14 |
+| `fk hand check FILE.txt [--bp [OUT.bp]] [--literal OUT.json] [--all]` | `fk hand check hand/yard1.txt --bp`: a hand-written entity list (`NAME X Y [DIR] [key=value]` a line) read as a Literal and checked: unknown names, overlapping footprints, electric entities in no pole's reach, inserters picking from or dropping onto nothing; `--bp` writes the blueprint string for `fk paste` | 14 |
 | `fk capture --from ID\|AREA --into FILE [--names]` | `fk capture --from 10,10,16,14 --into captured/std.json`: what stands, as a Literal file anchored where it stands | 14 |
 | `fk diff ID\|X0,Y0,X1,Y1` | the diff of a placement or an area | 14 |
 | `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world, and a foreign machine under a design row written in as the instance's building; a belt placed by hand into a net's route | 14 |

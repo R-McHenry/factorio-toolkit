@@ -1,3 +1,43 @@
+# 4.0.29: `fk hand check`: a hand-written entity list, read as a Literal and checked (2026-11-24)
+
+Rory: the hand system (juniper's `NAME X Y [DIR] [key=value]` text, turned into a `.bp` by its own
+`hand/bp.py`, pasted with `fk sim game paste`) should meet the toolkit with the least change:
+"naively convert it to literals and run some checks". bp.py had hard-coded sizes and no checks, and
+that cost two faults `fk build` catches: a centrifuge with no size in its table whose ghost overlapped
+the input inserter and kept vanishing, and an inserter nothing powered.
+
+- **`fk hand check FILE.txt [--bp [OUT.bp]] [--literal OUT.json] [--all]`** (`fkcore\hand.py`):
+  - reads the lines as bp.py does (`rep N DX DY` ... `end`, comments, `n e s w` as the way items move);
+  - each entity's centre comes from the catalog's size (no table), then the entities go through
+    the Literal file reader (`literal.import_entities`), settings as `config` (recipe, request,
+    filters, limit, bar, splitter priority, underground end);
+  - nothing is dropped silently: an unknown entity, recipe or key, a bad direction or number, and
+    a `rep` with no `end` each get a line, and the entity or key is left out of the Literal;
+  - the toolkit's own checks run on what the Literal read back: `OVERLAP` (`connect.graph`'s
+    "tile is already"), `NO_POWER` and `POWER-SPLIT` (`cover.check_power`), `PICKUP` and `DROP`
+    (the graph's inserter edges: the tile an inserter reaches holds nothing that gives or takes);
+  - each line says the source line and its text; six of a kind are shown, `--all` shows all;
+  - checks warn, never gate: the exit is 0.
+- **`--bp`** writes the `.bp` text bp.py writes: the same entities in the same order, the same JSON,
+  compressed alike, so a paste step does not change. Tested byte for byte against bp.py's own output
+  on four of juniper's files. It differs from bp.py's file only where bp.py's table sizes an entity
+  wrongly (the catalog's size is used).
+- **`--literal`** writes the Literal's JSON, for a `Literal<file="x.json">` in a `.fk`.
+- **Checked on juniper's real files** (swarm kit, 159 `.txt` files; about 75 are hand blueprints, the rest
+  other formats the first line reports): OVERLAP in two (`power/outpost1.txt`: five pipe tiles
+  written twice; `ful/power1.txt`: a medium pole on an accumulator's tile); NO_POWER in 20 files
+  (mostly pieces whose poles are in the world already); PICKUP/DROP in 14 (mostly the belt or
+  chest a piece meets, already built). `power/fuel.txt` as it stands: only the pickup from the ore
+  belt end at 439,102; without `medium-electric-pole 440 104`, `NO_POWER line 2` for the inserter
+  at 440,102; with the centrifuge written at 440,101, `OVERLAP` with that inserter.
+- **Cannot check yet:** what is outside the file (a pickup, a drop or a pole already standing in
+  the world is reported as missing; there is no `--at` to read the world); platform power; whether
+  an inserter's filter or limit item exists; fluid boxes (a pipe against a machine); belt
+  direction and underground pairs; circuit wires; a hand file does not name nets, so no netlist
+  check applies.
+- **Tests:** `python -m unittest tests.test_hand` (13; fixtures are copies of juniper's files in
+  `tests\data\hand`).
+
 # 4.0.28: Gleba: spoilage in the netlist, the heating tower, filters that reach the build (2026-11-24)
 
 Rory, 11-24: look at how the circuit system reads and starts and stops belts, and with the buffer
