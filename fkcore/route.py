@@ -2018,8 +2018,11 @@ def _driver_rate(flat, fn, entry, path):
         m = flat.machines.get(entry[0])
         return sum(r for i, r in (m.makes.items() if m else ()) if i in items)
     keys = flat.insts[path].machines if path in flat.insts else ()
-    return sum(r for k in keys if k in flat.machines
-               for i, r in flat.machines[k].makes.items() if i in items)
+    total = sum(r for k in keys if k in flat.machines
+                for i, r in flat.machines[k].makes.items() if i in items)
+    piece = getattr(flat, "_balancers", {}).get(path)
+    # 4.0.35: one output belt of a Balancer puts on its share, not the piece's whole
+    return total / piece[0] if piece else total
 
 
 def _mark_m2m(flat, cat, js):
@@ -2569,7 +2572,7 @@ def _judge(flat, lay, cat, mine, js):
     """{net: (reason, tiles at fault)} for the nets in ``mine`` (routed this run, in routing
     order) whose route leaks, or leaves a pair of its placed ends apart, by ``fkcore.connect``. A
     SPILL between two routes is the later one's fault."""
-    rep = connectmod.connect(lay, cat, connectmod.endpoints(flat), _ports(flat))
+    rep = connectmod.connect(lay, cat, connectmod.endpoints(flat), _ports(flat), modes=False)
     g = rep.graph
     out = {}
 

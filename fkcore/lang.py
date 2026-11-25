@@ -15,7 +15,8 @@
     place   := 'size' WxH | 'gap' num | 'retired' | 'temporary' [until ...] | hint   # its own line
     hint    := '@' '(' num ',' num (',' 'rot' num)? ')' | '@' 'patch' '(' word | STRING ')'
     net     := 'net' 'each'? name ('items' item (',' item)*)? ('width' num)? ('lane' ('L' | 'R'))?
-               'any'? 'split'? ('limited' STRING?)? ':' refs ('->' refs)+ ('when' cond)? branch*
+               (('reach' | 'balance') ('belt' | 'lane')?)? 'any'? 'split'? ('limited' STRING?)?
+               ':' refs ('->' refs)+ ('when' cond)? branch*
     branch  := name '.' name ('->' refs)+    # on a line of its own: one way out of a piece (3.0)
     lanes   := 'lanes' name '|' name    # two nets share every belt: left lane | right lane
     bundle  := 'bundle' name ':' name (',' name)*    # nets routed as one ribbon, in order (2.1)
@@ -55,6 +56,13 @@ share a belt) says nets A and B share every belt they are on, A on the left lane
 right looking downstream: the router lays them as one pair (``fkcore.pairs``). ``split`` on a net
 (2.0.76) gives each of its items a lane of its own: elaboration makes it one net per item and pairs
 them two to a belt, each loaded by its own inserter filtered to its item.
+
+Modes (4.0.35, ``fkcore.balance``): ``reach belt`` (a plain net's own: every driver reaches every
+consumer; on a wide net it asks that instead of a ribbon's relaxed reach), ``reach lane`` (both
+lanes of every consumer's belt), ``balance belt`` (``balance`` alone: each driver's items on every
+consumer's belt in one share) and ``balance lane`` (one share on every lane). ``Net.mode`` and
+``Net.level`` hold them; they are judged, not laid, except through a ``Balancer`` piece in the
+net's chain (``drivers -> bal -> consumers``).
 
 Ribbons (2.1, PLAN-2.1 "Bus routing: ribbons"): ``width N`` above 2 is a wide net, N lanes, so N/2
 belts routed side by side as one ribbon (N even). ``bundle NAME: a, b, c`` routes the nets a, b
@@ -292,6 +300,8 @@ class Net:
     each: bool = False     # 2.1: `net each`: one net per Stack cell, cell k with cell k
     any: bool = False      # 3.0: `net NAME any:` each driver reaches some consumer, each
     #                        consumer some driver (a pass-through, a split output)
+    mode: str | None = None    # 4.0.35: `reach` | `balance` (fkcore.balance), None: not asked
+    level: str = "belt"        # 4.0.35: `belt` | `lane`, what the mode asks of
     # 3.0 chained nets: `net gear: gears -> wp -> red`, every stage's refs in order (the middle
     # ones are pieces, instances with inout ports), and the branch lines `sp.a -> wp2 -> cable`,
     # each a list of stages starting with [piece.port]. None for a plain net.
@@ -1099,7 +1109,16 @@ class _P:
             if tok.text not in ("L", "R"):
                 self.err(f"lane {tok.text}: a lane is L or R (looking downstream)", tok)
             lane = tok.text
+        mode, level = None, "belt"
+        if self.peek().text in ("reach", "balance") and self.peek().kind == "word":
+            # 4.0.35 (fkcore.balance): what reaching the consumers means
+            mode = self.next().text
+            if self.peek().text in ("belt", "lane") and self.peek().kind == "word":
+                level = self.next().text
         any_ = self.accept("any") is not None
+        if any_ and mode:
+            self.err(f"net {name}: any relaxes reach (each driver some consumer) and {mode} "
+                     f"asks more of it: write one of them")
         split = self.accept("split") is not None
         limited = self.accept("limited") is not None
         why = None
@@ -1126,7 +1145,7 @@ class _P:
                 self.err(f'net {name} {mode} "": name a footprint (fk fp)', s)
             regions.append((mode, s.text[1:-1].strip()))
         net = Net(name, items, stages[0], stages[-1], line, limited, when, width, lane, split, why,
-                  each=each, any=any_)
+                  each=each, any=any_, mode=mode, level=level)
         net.regions = regions
         if len(stages) > 2:
             # 3.0 chained nets: the middle stages are pieces, one instance each

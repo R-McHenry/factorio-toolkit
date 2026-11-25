@@ -843,7 +843,11 @@ one tier on one line within reach whose tunnels face each other with nothing bet
 entrances pointing at each other, or two exits back to back. The game links them and turns the
 one it builds second round, so neither tunnel is the one laid. Back to back with the tunnels
 facing away is fine, and so is another tier), `ug-order` (the same with underground ends between
-them: if the two are built first they link, and one stays turned round), `too-thin` (a lane or inserter
+them: if the two are built first they link, and one stays turned round), `unreached` /
+`unbalanced` / `one-lane` (a net's `reach` or `balance` not met: drivers whose items miss a
+consumer, shares that differ, a consumer's belt that gets a driver's items on one lane only;
+LANGUAGE.md, `net ... reach / balance:`), `balancer-spare` (a `Balancer` output with no consumer:
+its belt fills and stops), `too-thin` (a lane or inserter
 runs full: `tier minimize --allow yellow,red`, a second belt; for hands, from the `hands` step:
 `hands --allow inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size
 research), `no-route` / `partly-connected`

@@ -1,3 +1,114 @@
+# 4.0.35: belt or lane, reach or balance: the net modes, and a Balancer piece the router laid (2026-11-25)
+
+Rory, on thick nets: "Maybe we can allow a special command to relax that constraint, enforce it,
+or also enforce it with balance/equal distribution. Would be interesting to see if our router can
+generate proper belt balancers too", and then: "another mode we might want is belt balanced or
+belt connected vs lane balanced. inserters pull from both lanes so lane switching isnt normally
+needed. but they do have priority to one side so people often have each lane go to each other."
+The study is in `..\assessment-20261125\THICK-NETS.md` and its `balancers\` folder.
+
+**The words** (`fkcore.lang`, after `width` and `lane`): `reach` / `balance`, each with `belt`
+(the default) or `lane`. `any` with a mode is refused.
+
+- `reach belt`: every driver reaches every consumer. A plain net asks this already; on a wide
+  net (`width` above 2) it asks it instead of the ribbon's one belt each.
+- `reach lane`: every driver's items on both lanes of every consumer's belt.
+- `balance belt`: each driver's items reach every consumer in one share.
+- `balance lane`: one share on each lane.
+
+**The judge** (`fkcore.balance`, from `connect`): one unit of each driver's items is followed
+through the lane graph, with every splitter halving each lane over its outputs (all of it to a
+preferred output), side-loads onto the near lane, and loops followed until what goes round is
+gone. A consumer's share is what passes the belt its inserter picks from, over the consumers that
+draw from that stretch of belt (two furnaces on one belt share it). There are three new lines:
+
+- `unreached`: a wide net's or a chain's driver whose items miss a consumer;
+- `unbalanced`: shares that differ, with the lowest and highest consumer;
+- `one-lane`: a lane mode where a driver's items reach one lane of a consumer's belt.
+
+A plain net's own reach is judged as before. The router's repair rounds leave the modes out
+(`connect(..., modes=False)`), and a build judges them once.
+
+**The piece.** `bal = Balancer<belts=N> @(x, y, rot r)` is a Literal of a template in
+`fkcore/data/balancers`, which `tools/make_balancers.py` lays with the router. Each template is
+columns of splitters on pairs of belts, with a perfect shuffle between columns (the omega
+network), and each wire is a 1->1 net the router routes with its own crossings. The tool keeps the
+smallest pitch and gap that routes every wire with no check line, and only if the judge agrees.
+Its words are `belts=2|4|8`, `mix` (a lane mixer on each output: a splitter whose two outputs
+side-load one belt from opposite sides), `small` (log2 N columns: balanced, not
+throughput-unlimited) and `tier=red|blue|turbo` (the yellow template renamed, cached in the temp
+folder). In a chain, `net ore width 8 balance: drills -> bal -> furnaces` is:
+
+- `ore`: the drills to `bal.i0 .. i3`, a ribbon;
+- `ore@bal.o0 .. o3`: one net per output belt, the furnaces dealt out in order. One wide net's
+  belts are one net, which the router may join, and a join after the piece undid its split: a
+  4-belt piece on one wide net measured 1/4 and 1/2.
+
+`balancer-spare` names an output with no consumer. Each output belt drives an even share of what
+its inputs take (`_balancer_rates`, `route._driver_rate`), not a Literal belt end's unbounded
+supply.
+
+The templates (`python tools/make_balancers.py`, about 8 minutes, most of it the max-flow checks
+of the 8-belt ones):
+
+| template | columns | frame | splitters | ug ends | balanced | lane-balanced | throughput-unlimited |
+|---|---|---|---|---|---|---|---|
+| `belts=2` | 1 | 3x2 | 1 | 0 | yes | no | yes |
+| `belts=2, mix` | 1 | 10x7 | 3 | 0 | yes | yes | yes |
+| `belts=4, small` | 2 | 10x6 | 4 | 2 | yes | no | no (4 subset pairs short) |
+| `belts=4` | 3 | 17x6 | 6 | 4 | yes | no | yes |
+| `belts=4, mix, small` | 2 | 17x15 | 8 | 4 | yes | yes | no |
+| `belts=4, mix` | 3 | 26x15 | 10 | 4 | yes | yes | yes |
+| `belts=8, small` | 3 | 21x14 | 12 | 20 | yes | no | no (1268 pairs short) |
+| `belts=8` | 5 | 39x14 | 20 | 40 | yes | no | yes |
+| `belts=8, mix, small` | 3 | 32x31 | 20 | 20 | yes | yes | no |
+| `belts=8, mix` | 5 | 50x31 | 28 | 40 | yes | yes | yes |
+
+Two things the router needed. First, its wires are fenced between the first column's outputs and
+the last column's inputs, and the tiles in front of every output are kept free: the first 4-belt
+layout ran wires behind its own inputs. Second, the 8-belt pieces needed two free rows between
+splitter pairs (pitch 4). At pitch 3, one wire into the last column stayed boxed in at every gap
+from 2 to 12, whatever the route order or search limit. Of the layouts that route, the tool keeps
+the smallest frame.
+
+**In the game** (`tools/balancer_game.py`, a laptop server at speed 8; feeds filled beforehand,
+two reads 6 s of real time, 48 s of game, apart, past the first items' trip):
+
+Every template was built and measured:
+
+| template | one input fed: share per output | one input lane fed (`mix`): per output lane | every input full, half the outputs shut: per open output | `small`: the judge's weakest pair, inputs 0-1 to outputs 0-1 (max-flow 15 of 30/s) |
+|---|---|---|---|---|
+| `belts=2` | 0.500, 0.500 | | 15.0/s | |
+| `belts=2, mix` | 0.500, 0.500 | 0.250 each | 15.0/s | |
+| `belts=4, small` | 0.250 x 4 | | 15.0/s | 15.0/s |
+| `belts=4` | 0.250 x 4 | | 15.0/s | |
+| `belts=4, mix, small` | 0.250-0.251 | 0.125 each | 15.0/s | 15.0/s |
+| `belts=4, mix` | 0.250-0.251 | 0.125-0.127 | 15.0/s | |
+| `belts=8, small` | 0.125-0.127 | | 15.0/s | 15.0/s |
+| `belts=8` | 0.125 x 8 | | 15.0/s | |
+| `belts=8, mix, small` | 0.125 x 8 | 22 / 23 of 45 a lane | 15.0/s | **10.1/s** |
+| `belts=8, mix` | 0.124-0.126 | 22 / 23 of 45 a lane | 15.0/s | |
+
+The split and the throughput claims hold everywhere. The one gap is `belts=8, mix, small` on its
+weakest pair: 10.1/s where max-flow allows 15. Max-flow is an upper bound, and the game's
+splitters did not reach it there. A piece that is not throughput-unlimited can run below its
+max-flow when outputs back up. The lane counts of 22 and 23 are 45 items split by a whole item.
+
+**Tests:** `tests.test_balance` (14): the words, the judge on hand-laid belts (a splitter, the
+mixer, a loop back), every template balanced (and throughput-unlimited or not, by max-flow, up to
+4 belts), the tier rename, and chests through a piece routed with no check line. A ribbon alone
+gives `unreached` and `unbalanced`; `balance lane` without `mix` gives `one-lane`, and with it
+none. The game check is `python tools/balancer_game.py b4.txt ...` (a laptop server, about 25 s a
+template). The whole suite (4 h, one process): 2,566 tests, 18 failing and 1 error outside
+test_balance (its one failure was the templates before they were laid again; alone it passes).
+18 of them, the error included, fail on main at 4.0.34 too. The 19th,
+`test_fluid_standing.test_a_literal_s_pipes_group_as_the_game_joins_them`, passes alone on the
+branch: it failed only in the long run.
+
+**Not done:** the router doesn't place a piece itself; the player places it with `@(x, y)`. Only
+N in N out of 2, 4 or 8 belts are offered. k to m belts would need spare outputs looped back
+(the judge follows loops already).
+
 # 4.0.34: undergrounds that face each other: the game's pairing, measured (2026-11-25)
 
 Rory: "if two underground belts are facing each other then they will link, so they cant both be
