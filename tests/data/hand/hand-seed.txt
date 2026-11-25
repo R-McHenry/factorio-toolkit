@@ -1,0 +1,7 @@
+# the seed at home (origin map 0,24), last form: one robot-fed builder bench; the rest moved to the yard
+requester-chest 0 1 req=iron-plate:36,iron-gear-wheel:20,electronic-circuit:12
+inserter 1 1 e
+assembling-machine-1 2 0 recipe=assembling-machine-1
+inserter 5 1 e lim=assembling-machine-1<12
+passive-provider-chest 6 1
+medium-electric-pole 3 3

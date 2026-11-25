@@ -1,0 +1,11 @@
+# WORKSHOP (kit): the builder (10,10) makes whatever its recipe says from item requests, hands it west into a storage chest;
+# its own cable -> circuit chain hands circuits straight in.
+assembling-machine-2 10 10 recipe=advanced-circuit
+inserter 9 10 w
+storage-chest 8 10
+assembling-machine-1 14 10 recipe=electronic-circuit
+inserter 13 11 w
+assembling-machine-1 18 10 recipe=copper-cable
+inserter 17 11 w
+small-electric-pole 13 9
+small-electric-pole 17 9

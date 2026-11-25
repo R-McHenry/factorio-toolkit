@@ -1488,6 +1488,28 @@ def _capture(a, cat):
     return 0
 
 
+def _hand(a):
+    """fk hand check FILE.txt (fkcore.hand): the checks warn and never gate, so the exit is 0."""
+    from . import hand as handmod
+    try:
+        with open(a.file, encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    cat = Catalog.load()
+    res = handmod.check(text, cat, literal_path=a.literal)
+    print("\n".join(res.lines(a.file, 10 ** 9 if a.all else 6)))
+    if a.bp is not None:
+        dst = a.bp or os.path.splitext(a.file)[0] + ".bp"
+        with open(dst, "w", encoding="utf-8") as fh:
+            fh.write(handmod.blueprint(res.pairs, a.file))
+        print(f"{dst}: {len(res.pairs)} entities")
+    if a.literal:
+        print(f"{a.literal}: the Literal file")
+    return 0
+
+
 def _avail(a):
     """What a design's ``inserter=any`` / ``route --hand any`` / ``cover power --pole any`` can
     build now: one read of the families' prototypes, and ``--save`` writes ``out/avail.json`` for
@@ -2921,6 +2943,17 @@ def main(argv=None):
                         "build now (fkcore.avail); --save writes out/avail.json for the next build")
     av.add_argument("game")
     av.add_argument("--save", action="store_true")
+    hd = sub.add_parser("hand", description="4.0.29: a hand-written entity list (NAME X Y [DIR] "
+                        "[key=value ...] a line, hand/bp.py's format) read as a Literal and checked: "
+                        "unknown names, overlapping footprints, electric entities out of every "
+                        "pole's reach, inserters whose pickup or drop holds nothing. --bp writes "
+                        "the .bp bp.py would, --literal the Literal's JSON")
+    hd.add_argument("verb", choices=("check",))
+    hd.add_argument("file")
+    hd.add_argument("--bp", nargs="?", const="", metavar="FILE.bp",
+                    help="also write the blueprint string (default: FILE beside it, .bp)")
+    hd.add_argument("--literal", metavar="FILE.json", help="also write the Literal's JSON")
+    hd.add_argument("--all", action="store_true", help="every problem line, not six of each kind")
     rc = sub.add_parser("recipes")
     rc.add_argument("game")
     rc.add_argument("names", nargs="*")
@@ -2963,6 +2996,8 @@ def main(argv=None):
         return _research(a)
     if a.cmd == "avail":
         return _avail(a)
+    if a.cmd == "hand":
+        return _hand(a)
     if a.cmd == "lua":
         return _lua(a)
     if a.cmd == "read-terrain":

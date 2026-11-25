@@ -1,0 +1,14 @@
+# uranium processing at the ore belt end (439,102): centrifuge -> fuel cell assembler -> provider chest
+inserter 440 102 e
+centrifuge 441 101 recipe=uranium-processing
+inserter 444 102 e
+assembling-machine-2 445 101 recipe=uranium-fuel-cell
+requester-chest 446 105 req=iron-plate:100
+inserter 446 104 n
+inserter 448 102 e
+passive-provider-chest 449 102
+medium-electric-pole 444 100
+medium-electric-pole 448 104
+medium-electric-pole 440 104
+fast-inserter 442 100 n filter=uranium-238
+steel-chest 442 99
