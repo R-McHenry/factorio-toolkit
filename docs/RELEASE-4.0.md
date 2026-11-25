@@ -158,6 +158,11 @@ the input inserter and kept vanishing, and an inserter nothing powered.
   check applies.
 - **Tests:** `python -m unittest tests.test_hand` (13; fixtures are copies of juniper's files in
   `tests\data\hand`).
+- **The whole suite** (started on the 4.0.29 commit, finished 11-25 after 3 h 57 min while 4.0.30
+  to 4.0.32 were being written in the same folder): 2,497 tests, 24 failing (18 failures, 6
+  errors) in 15 modules, none in test_hand. 4.0.28's note counts 24 failing on main; the names
+  were not compared one by one (the 4 in test_learn, the 1 in test_cut_wires and the 4 in
+  test_literal_ports are known from main).
 
 # 4.0.28: Gleba: spoilage in the netlist, the heating tower, filters that reach the build (2026-11-24)
 
