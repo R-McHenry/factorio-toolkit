@@ -1,3 +1,53 @@
+# 4.0.32: one entity line: the `.fkp`'s words, centres, names, ports, nets and wires on the line; eject (2026-11-25)
+
+`docs/DESIGN-ENTITY-LINES.md`, decided with Rory 11-25: "consistent explicit origins makes the most
+sense", and build the rest. The hand line is now the `.fkp` entity line without its key, and a
+file says where it stands.
+
+- **`positions centre`** (a first line): X Y is the entity's centre and DIR its facing (`N E S W`,
+  `NNE` ... for rails), the `.fkp`'s and the game's own numbers. Every dump, eject and capture
+  writes it. A file without the line (juniper's, hand/bp.py's format) reads as before: top-left
+  tiles, `n e s w` the way items move. `--corner` on a dump writes that form.
+- **`at X,Y`** (a line): where the file's 0,0 stands. `fk paste FILE.txt` and `fk hand GAME check
+  FILE.txt` use it when no `--at` is given; a dump writes it (the area's corner unless `--at`
+  says otherwise), so a dumped file pastes back where it stood and its placement records a tight
+  area.
+- **The `.fkp`'s words:** `ug=in|out`, `filter=a|b`, `logistic=item<40`, `if=item<50`, `read=`,
+  `signal=`, `signals=`, `pick=`/`drop=`, `net=NAME`; the line's own `bar=` and
+  `request=item:n|item:n`; `raw={...}` (or `config=`) for any other game field. They are made into
+  game fields by the codec, as a build's are. The first hand words (`lim`, `type`, `req`,
+  `filter=a,b`, `sfilter`, `prio`) still read and make the same entity. A dump writes a word only
+  where it says exactly the game's field; a field a word would only half say travels whole as
+  `raw=`.
+- **`as=NAME`** names an entity and **`port=NAME:SIDE`** makes a belt or pipe a port: a
+  `Literal<file="x.txt">`'s `inst.NAME` and `inst.PORT` are net ends, as a JSON Literal's
+  `"names"` and `"ports"` are. A dump marks the carriers that cross its frame's edge (`port=w1:w`,
+  `capture.ports`).
+- **`net=NAME`** on a carrier is kept by the Literal (`inst/NAME`), and `fk hand check` runs
+  `connect` on the named nets: `NET plate: its 4 carriers lie in 2 pieces that do not join`, and
+  `NET plate: line 5 feeds line 6 (net other)`.
+- **`w red|green A[.in|.out] B`**: a circuit wire between two `as=` names. A dump writes a
+  blueprint's wires this way (naming their ends `c1`, `c2`, ...).
+- **Eject: `fk hand GAME dump --design [FACTORY/]INST [--fkp F] [--to FILE.txt]`**: a built
+  instance's own entities and its own nets' routes as lines, with the `.fkp`'s words as they
+  stand (`net=` too), each entity that is no carrier named by its key (`as=m0`), and the swap
+  line for the `.fk` (`INST = Literal<file="FILE.txt"> @(x, y)`). Tested on
+  `tests/data/south-over-iron` (`smelt`, 80 entities): the file read back as a Literal at that
+  origin lays every entity where the instance's stood. Cover poles are the cover's, not the
+  instance's, and stay out, as in `fk capture design`.
+- **`fk capture --from ID|AREA --into FILE.txt`** writes the selection as lines (its 0,0 at the
+  anchor). JSON stays the default: the capture tests and `box=` cuts are written against it.
+- **`--bp`** writes hand/bp.py's own text for a file in its format, and the codec's blueprint for
+  a file that uses anything newer.
+- **Checked on a laptop server** (2.0.77): a dump of six standing entities, then `fk hand GAME
+  check` on it (6 of the file's stand already; its real findings: no pole within reach, an
+  inserter dropping onto nothing), `fk paste w.txt` with no `--at` (`paste: 6 same`, area
+  445,105,463,112), and `fk capture --from AREA --into c.txt`.
+- **Not built:** the nets that ended on an ejected instance's ports are not rewritten in the
+  `.fk` (the swap line says so); `fk capture`'s default is still JSON; a `rep` block in a centre
+  file works but a dump never writes one; `fk rates` does not run on a hand file.
+- **Tests:** `python -m unittest tests.test_hand` (42).
+
 # 4.0.31: the hand text is a Literal file: `fk paste x.txt`, `Literal<file="x.txt">`, `fk sim paste x.txt` (2026-11-25)
 
 Step 2 of the hand system joining the toolkit (4.0.29 the check, 4.0.30 the world): the text

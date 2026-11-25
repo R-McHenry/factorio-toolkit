@@ -380,9 +380,16 @@ def _paste(a, cat):
         print(f"error: paste: no file {a.file}", file=sys.stderr)
         return 2
     try:
-        x, y = (int(v) for v in a.at.split(","))
+        if a.at:
+            x, y = (int(v) for v in a.at.split(","))
+        else:
+            from . import hand as handmod
+            x, y = handmod.file_at(file) or (None, None)
+            if x is None:
+                raise ValueError
     except ValueError:
-        print("error: paste: --at X,Y (whole tiles)", file=sys.stderr)
+        print("error: paste: --at X,Y (whole tiles; only a hand file with an `at X,Y` line "
+              "says it itself)", file=sys.stderr)
         return 2
     rot = int(a.rot or 0) % 4
     force, surface = _surface_force(a.game, a.surface, a.force_name)
@@ -1350,6 +1357,18 @@ def _capture_from(a, cat):
             return 2
         with r:
             got = capture.from_game(r, surface, force, area)
+        if dest.lower().endswith(".txt"):
+            # 4.0.32: the selection as hand lines (fkcore.hand), its 0,0 at the anchor
+            from . import hand as handmod
+            text, n, left = handmod.dump_text(
+                got["bp"], got.get("at"), cat, anchor, ports=True,
+                head=(f"placement {rec.id}" if rec is not None else
+                      f"area {','.join(str(v) for v in area)}") + f" on {surface} (fk capture)")
+            os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
+            code = _hand_out(text, n, left, dest)
+            print(f"  in a module whose frame is the world's: {stem} = Literal<file=\"{rel}\"> "
+                  f"@({anchor[0]}, {anchor[1]}); fk paste {rel} puts it back where it stood")
+            return code
         data = capture.anchored(got, anchor, cat)
     except (capture.CaptureError, link.LinkError, OSError) as exc:
         print(f"error: capture: {exc}", file=sys.stderr)
@@ -1501,8 +1520,9 @@ def _hand_words(a):
 
 
 def _hand_dump(a, cat, game, area, to=None):
-    """The world in ``area`` as hand lines (fkcore.hand.dump), at world coordinates or relative to
-    ``--at``; printed, or written to ``to``."""
+    """The world in ``area`` as hand lines (fkcore.hand.dump_text): centres relative to ``--at``
+    (the area's corner when not given), with the ``at`` line that puts them back; printed, or
+    written to ``to``."""
     from . import capture, link
     from . import hand as handmod
     try:
@@ -1510,7 +1530,7 @@ def _hand_dump(a, cat, game, area, to=None):
     except (surfacemod.SurfaceError, OSError) as exc:
         print(f"error: hand dump: {exc}", file=sys.stderr)
         return 2
-    origin = _hand_at(a)
+    origin = _hand_at(a) if getattr(a, "at", None) else (area[0], area[1])
     r = _game_link("hand dump")
     if r is None:
         return 2
@@ -1520,19 +1540,57 @@ def _hand_dump(a, cat, game, area, to=None):
     except (capture.CaptureError, link.LinkError, OSError) as exc:
         print(f"error: hand dump: {exc}", file=sys.stderr)
         return 2
-    lines, left = handmod.dump_blueprint(got["bp"], got.get("at"), cat, origin)
-    head = (f"# {surface} {','.join(str(v) for v in area)}: {len(lines)} entities as they stand"
-            + (f", relative to {origin[0]},{origin[1]}" if origin != (0, 0) else "")
-            + " (fk hand dump)")
-    text = "\n".join([head] + lines + [f"# not written: {w}" for w in left]) + "\n"
+    text, n, left = handmod.dump_text(
+        got["bp"], got.get("at"), cat, origin, centre=not getattr(a, "corner", False),
+        ports=True, head=f"{surface} {','.join(str(v) for v in area)} as it stands (fk hand dump)")
+    return _hand_out(text, n, left, to)
+
+
+def _hand_out(text, n, left, to):
     if to:
         with open(to, "w", encoding="utf-8") as fh:
             fh.write(text)
-        print(f"{to}: {len(lines)} entities" + (f", {len(left)} not written (the file's last "
-                                                 "lines say which)" if left else ""))
+        print(f"{to}: {n} entities" + (f", {len(left)} not written (the file's last lines say "
+                                       "which)" if left else ""))
     else:
         print(text, end="")
     return 0
+
+
+def _design_layout(game, what, fkp_path=None):
+    """(layout path, instance path) of ``[FACTORY/]INST`` in a game folder, as fk capture design
+    finds it."""
+    if fkp_path:
+        return fkp_path, what
+    factory, _, rest = what.partition("/")
+    path = os.path.join(game, f"{factory}.fkp")
+    if rest and os.path.exists(path):
+        return path, rest
+    sf = surfacemod.load_game(game)
+    only = sorted(sf.places)
+    return (os.path.join(game, f"{only[0]}.fkp") if len(only) == 1 else path), what
+
+
+def _hand_eject(a, cat, game, to=None):
+    """fk hand GAME dump --design [FACTORY/]INST: a built instance as hand lines (hand.eject)."""
+    from . import capture
+    from . import hand as handmod
+    try:
+        fkp_path, inst = _design_layout(game, a.design, a.fkp)
+        if not os.path.exists(fkp_path):
+            raise capture.CaptureError(f"no layout {fkp_path} (a build writes it; --fkp names one)")
+        text, n, origin = handmod.eject(fkp.load(fkp_path), cat, inst)
+    except (capture.CaptureError, surfacemod.SurfaceError, fkp.FkpError, OSError) as exc:
+        print(f"error: hand dump --design: {exc}", file=sys.stderr)
+        return 2
+    code = _hand_out(text, n, [], to)
+    if to:
+        stem = inst.rsplit("/", 1)[-1]
+        print(f"  to own it by hand, in the .fk: {stem} = Literal<file=\"{to}\"> "
+              f"@({origin[0]}, {origin[1]}) in place of its instance; the build then finds every "
+              "entity standing as written (same). Nets that ended on its ports end on the "
+              "file's as= names or port= lines")
+    return code
 
 
 def _hand_at(a):
@@ -1551,8 +1609,11 @@ def _hand(a):
     game, verb, file = _hand_words(a)
     cat = Catalog.load()
     if verb == "dump":
+        if game is not None and a.design:
+            return _hand_eject(a, cat, game, a.to or file)
         if game is None or not a.area:
-            raise SystemExit("error: fk hand GAME dump --area X0,Y0,X1,Y1 [--to FILE.txt]")
+            raise SystemExit("error: fk hand GAME dump --area X0,Y0,X1,Y1 | --design INST "
+                             "[--to FILE.txt]")
         return _hand_dump(a, cat, game, _area(a.area), a.to or file)
     try:
         with open(file, encoding="utf-8") as fh:
@@ -1560,7 +1621,8 @@ def _hand(a):
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    world, at = None, _hand_at(a)
+    world = None
+    at = _hand_at(a) if a.at else (handmod.parse_file(text).at or (0, 0))
     if game is not None and not a.offline:
         probe = handmod.check(text, cat)
         tiles = set()
@@ -1585,8 +1647,9 @@ def _hand(a):
     if a.bp is not None:
         dst = a.bp or os.path.splitext(file)[0] + ".bp"
         with open(dst, "w", encoding="utf-8") as fh:
-            fh.write(handmod.blueprint(res.pairs, file))
-        print(f"{dst}: {len(res.pairs)} entities")
+            fh.write(handmod.blueprint_text(text, cat, file))
+        print(f"{dst}: {res.count} entities" + ("" if res.file.old else " (the codec's "
+              "blueprint: the file uses more than hand/bp.py's format)"))
     if a.literal:
         print(f"{a.literal}: the Literal file")
     return 0
@@ -2925,7 +2988,8 @@ def main(argv=None):
     pa.add_argument("game")
     pa.add_argument("file", help="a Literal file (.json with bp or entities) or a blueprint string "
                    "file (.bp, .txt), relative to GAME_DIR")
-    pa.add_argument("--at", required=True, help="X,Y: where the file's origin (0,0) goes")
+    pa.add_argument("--at", help="X,Y: where the file's origin (0,0) goes (a hand file's "
+                    "own `at X,Y` line when left out)")
     pa.add_argument("--rot", type=int, default=0, help="quarter turns clockwise about the origin")
     pa.add_argument("--as", dest="as_name", help="the placement's id (default the file's stem)")
     pa.add_argument("--surface", help="the surface (default the run's own)")
@@ -3047,6 +3111,11 @@ def main(argv=None):
     hd.add_argument("--surface", help="another surface than the game's own")
     hd.add_argument("--area", metavar="X0,Y0,X1,Y1", help="dump: the area")
     hd.add_argument("--to", metavar="FILE.txt", help="dump: write the lines there")
+    hd.add_argument("--design", metavar="[FACTORY/]INST", help="dump: a built instance of the "
+                    "game folder's layout (its machines and its own routes), to own by hand")
+    hd.add_argument("--fkp", help="dump --design: the layout to read (default the committed one)")
+    hd.add_argument("--corner", action="store_true", help="dump: top-left tiles and n e s w as "
+                    "items move (the first hand format), not centres and facings")
     rc = sub.add_parser("recipes")
     rc.add_argument("game")
     rc.add_argument("names", nargs="*")

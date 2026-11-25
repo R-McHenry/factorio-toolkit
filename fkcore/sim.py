@@ -623,11 +623,12 @@ class Sim:
             # 4.0.31: a hand entity list (fkcore.hand) is pasted as the blueprint it makes
             from . import hand
             if hand.is_hand(text):
-                text, _names, problems = hand.as_blueprint(text, cat, os.path.basename(path))
+                rows, problems = hand.codec_rows(text, cat)
                 if problems:
                     raise SimError(f"{path}: " + "; ".join(problems[:3])
                                    + (f" ... and {len(problems) - 3} more" if len(problems) > 3
                                       else "") + " (fk hand check FILE lists them)")
+                return rows
         rows, _wires = codec.read_blueprint(text)
         return rows
 

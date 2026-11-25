@@ -122,7 +122,9 @@ def _read_entities(path):
                            f'...] (or {{"entities": [...]}})')
     bp = data.get("bp") if isinstance(data, dict) else text.strip()
     if data is None:
-        bp = _hand_bp(path, text) or bp
+        got = _hand(path, text)
+        if got is not None:
+            return got[0], got[1]
     got, wires = [], []
     if bp or not listed:
         try:
@@ -153,20 +155,28 @@ def _read_entities(path):
                   if i in row_of and j in row_of]
 
 
-def _hand_bp(path, text, names=False):
-    """4.0.31: a hand entity list (``fkcore.hand``: ``NAME X Y [DIR] [key=value ...]`` a line, X Y
-    the top-left tile) as the blueprint string it makes, None for any other text. With ``names``:
-    the names of its machines instead ({} for any other text). A line that would leave something
-    out (an unknown entity or key) stops the read: a Literal holds what its file says."""
+def _hand(path, text):
+    """4.0.31: a hand entity list (``fkcore.hand``: ``NAME X Y [DIR] [key=value ...]`` a line) as
+    (rows, wires, names, ports), None for any other text. A line that would leave something out
+    (an unknown entity or key) stops the read: a Literal holds what its file says."""
     from . import hand
     if not hand.is_hand(text):
-        return {} if names else None
-    bp, named, problems = hand.as_blueprint(text, label=os.path.basename(path))
+        return None
+    rows, wires, names, ports, problems = hand.literal_rows(text)
     if problems:
         more = f" ... and {len(problems) - 3} more" if len(problems) > 3 else ""
         raise LiteralError(f"{path}: " + "; ".join(problems[:3]) + more
                            + " (fk hand check FILE lists them)")
-    return named if names else bp
+    return rows, wires, names, ports
+
+
+def _hand_doc(path):
+    """A hand file's names and ports as a JSON Literal file holds them, None for any other
+    file."""
+    if path.lower().endswith(".json"):
+        return None
+    got = _hand(path, snapshot.read(path))
+    return None if got is None else {"names": got[2], "ports": got[3]}
 
 
 def _own_settings(e):
@@ -217,13 +227,14 @@ FACING = frozenset({"train-stop", "rail-signal", "rail-chain-signal", "straight-
 
 
 
-def import_entities(path, inst, cat, box=None, notes=None):
+def import_entities(path, inst, cat, box=None, notes=None, rows=None):
     """-> (entities in the Literal's own frame, frame size, frame origin in file coordinates).
+    ``rows``: (rows, wires) already read (``fkcore.hand``'s check), ``path`` then only a label.
 
     3.0 (the walker's blueprints): an entity whose centre doesn't fit its size (old blueprint
     formats put some half a tile off) is snapped to the nearest centre that fits, and ``notes``
     gets a line naming it, instead of the build stopping on a ValueError."""
-    rows, wires = read_entities(path)
+    rows, wires = read_entities(path) if rows is None else rows
     kept = list(range(len(rows)))
     if box is not None:
         x0, y0, x1, y1 = _box(box)
@@ -327,6 +338,14 @@ def _name_nets(ents, inst, cat):
     groups = {"fluid": [], "belt": []}
     seen = set()
     for e in ents:
+        # 4.0.32: a carrier whose file names its net (a hand line's net=) keeps it, under the
+        # instance, and is no part of a group found by touching
+        if e.attrs.get("net"):
+            e.attrs["net"] = fkpmod.map_nets(e.attrs["net"], lambda n: f"{inst}/{n}")
+            seen.add(e.key)
+    for e in ents:
+        if e.key in seen:
+            continue
         kind = cat.kind(e.name)
         if kind == "inserter":
             e.attrs["net"] = f"{inst}/hand{sum(1 for x in ents[:ents.index(e)] if cat.kind(x.name) == 'inserter')}"
@@ -345,7 +364,7 @@ def _name_nets(ents, inst, cat):
             for tx, ty in fkpmod.tiles_of(cat, cur):
                 for nx, ny in ((tx + 1, ty), (tx - 1, ty), (tx, ty + 1), (tx, ty - 1)):
                     o = by_tile.get((nx, ny))
-                    if o is None or o.key in seen:
+                    if o is None or o.key in seen or o.attrs.get("net"):
                         continue
                     ok = cat.kind(o.name)
                     if (family == "fluid" and (o.name in _PIPES or ok in _PIPES)) or \
@@ -388,7 +407,7 @@ def names_of(path, ents, box=None):
     into the file's entities (from 0), mapped to the key ``import_entities`` gave it (``ents``,
     after ``box``). {} when the file names nothing."""
     if not path.lower().endswith(".json"):
-        data = {"names": _hand_bp(path, snapshot.read(path), names=True)}
+        data = _hand_doc(path)
     else:
         try:
             data = json.loads(snapshot.read(path))
@@ -423,7 +442,7 @@ def names_of(path, ents, box=None):
 
 def _json(path):
     if not path.lower().endswith(".json"):
-        return None
+        return _hand_doc(path)
     try:
         data = json.loads(snapshot.read(path))
     except ValueError:

@@ -1,7 +1,7 @@
 # One entity line: built, captured, hand-placed and Literal (design note, 2026-11-25)
 
-For Rory to decide. Nothing here is built except what the "Today" section says. Each open
-decision has a recommendation; the build order at the end says what each costs.
+Decided with Rory on 11-25 and built as 4.0.32 (`RELEASE-4.0.md`); "Decisions" below says what
+was decided and "Build order" what stands. The proposal text is kept as it was put to him.
 
 ## The question
 
@@ -56,10 +56,11 @@ The hand line stays the form a player writes, and takes the `.fkp`'s words:
     transport-belt 7 8 s net=plate port=out:s
     fast-inserter 9 8 n filter=uranium-238|uranium-235
 
-- **Position stays the top-left tile, direction stays the way items move.** These are the two
-  things a hand writer gets wrong with centres and facings: a 2x2 centres on a whole number, a
-  3x3 on a half, and a blueprint inserter faces where it picks from. The conversion to and from
-  the `.fkp` line is exact both ways, and one function owns it.
+- **Position stays the top-left tile, direction stays the way items move.** (Not what was
+  decided: see decision 1. Built: `positions centre`, the `.fkp`'s centre and facing, is what the
+  tools write; the top-left form still reads.) The argument made here was that a hand writer gets
+  centres and facings wrong: a 2x2 centres on a whole number, a 3x3 on a half, and a blueprint
+  inserter faces where it picks from.
 - **Settings are the `.fkp`'s:** `recipe`, `filter=a|b`, `logistic=`, `if=`, `read=`, `ug=in|out`,
   `config=` / `raw=` for the rest. Two words stay the hand text's own, because the `.fkp` has
   only `config=` JSON for them: `bar=4` and `request=item:n|item:n`. The old hand words (`lim`,
@@ -113,9 +114,13 @@ the line format plus "a blueprint string also reads".
 ## Decisions for Rory
 
 1. **Top-left tile and movement direction in the written line** (recommended), or the `.fkp`'s
-   centre and facing everywhere so there is literally one line? Recommended because the two
-   faults that started this (a centrifuge half a tile off, an inserter facing backwards) are
-   centre and facing mistakes, and the conversion is exact.
+   centre and facing everywhere so there is literally one line?
+   **Decided: the `.fkp`'s, stated in the file** (Rory: "consistent explicit origins makes the
+   most sense"). The recommendation rested on a wrong account of the two faults that started
+   this. They were: a centrifuge that had no entry in bp.py's size table, so its centre came out
+   a tile off and its ghost overlapped the input inserter; and an inserter with no pole in
+   reach. The first is a fault of the top-left form itself (it needs a size table to find the
+   centre); the second has nothing to do with positions. Neither was a facing mistake.
 2. **The `.fkp`'s setting words in the hand line, old words still read** (recommended), or keep
    the hand words as they are and only add `as`, `port`, `net`?
 3. **`fk capture` writes text by default** when there are no wires (recommended), or stays JSON
@@ -130,7 +135,15 @@ the line format plus "a blueprint string also reads".
    and the command stay `fk hand`, or the command could move (`fk lines`). Recommended: keep
    `fk hand`; it is what the players already type.
 
+Decisions 2 to 6: Rory, 11-25, "you can build all the rest": 2 built as recommended; 3 built as
+`--into FILE.txt`, the default left JSON (the capture tests and `box=` cuts are written against
+it); 4 built; 5 and 6 as recommended (the picture stays `fk look`'s default, the command stays
+`fk hand`).
+
 ## Build order
+
+All eight are in 4.0.32 except as noted: f's default switch is not made, and the ejected
+instance's nets are not rewritten in the `.fk`.
 
 Each step lands on main on its own and leaves every earlier file readable.
 

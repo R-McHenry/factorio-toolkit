@@ -215,49 +215,238 @@ class AgainstTheWorld(unittest.TestCase):
         self.assertIn("the world's centrifuge at 442.5,102.5", res.problems[0])   # world tiles
 
 
+def made(text):
+    """What the Literal reader takes of a hand text, each entity with the game fields it makes."""
+    rows, _wires, _names, _ports, _problems = hand.literal_rows(text, CAT)
+    return sorted((n, x, y, d, json.dumps(hand.game_fields(n, d, a), sort_keys=True))
+                  for n, x, y, d, a in rows)
+
+
 class Dump(unittest.TestCase):
-    """4.0.30: what stands, as hand lines."""
+    """4.0.30: what stands, as hand lines; 4.0.32: centres and facings, the .fkp's words."""
+
+    def bp_entities(self, name):
+        f = hand.parse_file(read(name))
+        return [dict(e, entity_number=k + 1)
+                for k, (_r, e) in enumerate(hand.entities(f.rows, CAT))]
 
     def test_the_real_files_go_round(self):
         for name in ("power-fuel.txt", "oil2-workshop.txt", "hand-yard1.txt", "hand-seed.txt"):
-            with self.subTest(name):
-                res = hand.check(read(name), CAT)
-                ents = [dict(e, entity_number=k + 1) for k, (_r, e) in enumerate(res.pairs)]
-                lines, left = hand.dump(ents, None, CAT)
-                self.assertEqual(left, [])
-                back = hand.check("\n".join(lines), CAT)
-                key = lambda e: (e["position"]["y"], e["position"]["x"], e["name"])
-                self.assertEqual(sorted((e for _r, e in back.pairs), key=key),
-                                 sorted((e for _r, e in res.pairs), key=key))
-                self.assertFalse(any("raw=" in ln for ln in lines))
+            for centre in (True, False):
+                with self.subTest(name=name, centre=centre):
+                    lines, left = hand.dump(self.bp_entities(name), None, CAT, centre=centre)
+                    self.assertEqual(left, [])
+                    head = "positions centre\n" if centre else ""
+                    self.assertEqual(made(head + "\n".join(lines)), made(read(name)))
+                    self.assertFalse(any("raw=" in ln for ln in lines))
 
-    def test_a_setting_no_key_carries_travels_as_raw(self):
+    def test_the_words_are_the_fkp_s(self):
+        lines, _left = hand.dump(self.bp_entities("power-fuel.txt"), None, CAT)
+        self.assertIn("fast-inserter 442.5 100.5 S filter=uranium-238", lines)
+        self.assertIn("requester-chest 446.5 105.5 request=iron-plate:100", lines)
+        self.assertIn("centrifuge 442.5 102.5 recipe=uranium-processing", lines)
+        seed, _left = hand.dump(self.bp_entities("hand-seed.txt"), None, CAT)
+        self.assertIn("inserter 5.5 1.5 W logistic=assembling-machine-1<12", seed)
+
+    def test_a_setting_no_word_carries_travels_as_raw(self):
         e = {"entity_number": 1, "name": "assembling-machine-2",
              "position": {"x": 451.5, "y": 110.5}, "recipe": "iron-gear-wheel",
              "recipe_quality": "normal"}
         line, why = hand.line_of(e, CAT)
         self.assertIsNone(why)
-        self.assertEqual(line, 'assembling-machine-2 450 109 recipe=iron-gear-wheel '
+        self.assertEqual(line, 'assembling-machine-2 451.5 110.5 recipe=iron-gear-wheel '
                                'raw={"recipe_quality":"normal"}')
-        rows, problems = hand.parse(line)
-        self.assertEqual(problems, [])
-        made = hand.entities(rows, CAT, problems)[0][1]
-        self.assertEqual(made, {k: v for k, v in e.items() if k != "entity_number"})
+        rows = hand.literal_rows("positions centre\n" + line, CAT)[0]
+        self.assertEqual(hand.game_fields(rows[0][0], 0, rows[0][4]),
+                         {"recipe": "iron-gear-wheel", "recipe_quality": "normal"})
+
+    def test_a_field_a_word_only_half_says_travels_whole(self):
+        e = {"name": "inserter", "position": {"x": 0.5, "y": 0.5},
+             "control_behavior": {"connect_to_logistic_network": True, "logistic_condition": {
+                 "first_signal": {"type": "item", "name": "coal"}, "comparator": "<",
+                 "constant": 5}, "circuit_set_stack_size": True}}
+        line, _why = hand.line_of(e, CAT)
+        self.assertNotIn("logistic=", line)
+        self.assertIn('"circuit_set_stack_size":true', line)
+        rows = hand.literal_rows("positions centre\n" + line, CAT)[0]
+        self.assertEqual(hand.game_fields("inserter", 0, rows[0][4]),
+                         {"control_behavior": e["control_behavior"]})
 
     def test_world_positions_and_an_origin(self):
         e = [{"entity_number": 1, "name": "fast-inserter", "position": {"x": 0.5, "y": 0.5},
               "direction": 12, "use_filters": True,
               "filters": [{"index": 1, "name": "iron-gear-wheel", "quality": "normal",
                            "comparator": "="}]}]
-        lines, _left = hand.dump(e, [[453.5, 110.5, "fast-inserter"]], CAT, origin=(450, 100))
-        self.assertEqual(lines, ["fast-inserter 3 10 e filter=iron-gear-wheel"])
+        at = [[453.5, 110.5, "fast-inserter"]]
+        self.assertEqual(hand.dump(e, at, CAT, origin=(450, 100))[0],
+                         ["fast-inserter 3.5 10.5 W filter=iron-gear-wheel"])
+        self.assertEqual(hand.dump(e, at, CAT, origin=(450, 100), centre=False)[0],
+                         ["fast-inserter 3 10 e filter=iron-gear-wheel"])
 
-    def test_what_a_line_cannot_say_is_named(self):
-        lines, left = hand.dump([{"name": "wibble", "position": {"x": 0.5, "y": 0.5}},
-                                 {"name": "straight-rail", "position": {"x": 1, "y": 1},
-                                  "direction": 2}], None, CAT)
-        self.assertEqual(lines, [])
-        self.assertEqual(len(left), 2)
+    def test_centres_say_what_corners_cannot(self):
+        ents = [{"name": "wibble", "position": {"x": 0.5, "y": 0.5}},
+                {"name": "straight-rail", "position": {"x": 1, "y": 1}, "direction": 2}]
+        lines, left = hand.dump(ents, None, CAT)
+        self.assertEqual((lines, left), (["wibble 0.5 0.5", "straight-rail 1 1 NE"], []))
+        lines, left = hand.dump(ents, None, CAT, centre=False)
+        self.assertEqual((lines, len(left)), ([], 2))
+
+    def test_a_whole_file_with_its_origin_ports_and_wires(self):
+        from fkcore import codec
+        rows = [{"src": "a/b0", "name": "transport-belt", "x": 10.5, "y": 20.5, "direction": 4,
+                 "attrs": {}},
+                {"src": "a/b1", "name": "transport-belt", "x": 11.5, "y": 20.5, "direction": 4,
+                 "attrs": {}},
+                {"src": "a/i0", "name": "inserter", "x": 11.5, "y": 21.5, "direction": 0,
+                 "attrs": {"if": "iron-plate<10", "wire": "1,c0,1"}},
+                {"src": "a/c0", "name": "wooden-chest", "x": 11.5, "y": 22.5, "direction": None,
+                 "attrs": {}}]
+        text, n, left = hand.dump_text(codec.blueprint(rows), None, CAT, origin=(10, 20),
+                                       ports=True, head="a test")
+        self.assertEqual((n, left), (4, []))
+        self.assertEqual(text.splitlines(), [
+            "# a test", "positions centre", "at 10,20",
+            "transport-belt 0.5 0.5 E port=w1:w",
+            "transport-belt 1.5 0.5 E port=e1:e",
+            "inserter 1.5 1.5 if=iron-plate<10 as=c1",
+            "wooden-chest 1.5 2.5 as=c2",
+            "w red c1 c2"])
+        f = hand.parse_file(text)
+        b = hand.build(f, CAT)
+        self.assertEqual((f.problems, f.at, b.wires), ([], (10, 20), [(2, 1, 3, 1)]))
+        self.assertEqual(sorted(b.ports), ["e1", "w1"])
+
+
+class Lines(unittest.TestCase):
+    """4.0.32 (docs/DESIGN-ENTITY-LINES.md): the .fkp's words, names, ports, nets and wires on
+    the line, and a file that says its own origin."""
+
+    TEXT = """positions centre
+at 100,200
+transport-belt 0.5 0.5 E net=plate port=in:w
+transport-belt 1.5 0.5 E net=plate
+transport-belt 3.5 0.5 E net=plate
+transport-belt 4.5 0.5 S net=other
+inserter 1.5 1.5 N net=plate logistic=iron-plate<200 as=arm
+assembling-machine-2 1.5 3.5 recipe=iron-gear-wheel as=gears
+wooden-chest 4.5 3.5 bar=4 as=box
+small-electric-pole 3.5 2.5
+requester-chest 6.5 3.5 request=iron-plate:100|copper-plate:50
+fast-inserter 5.5 3.5 E filter=iron-plate|copper-plate if=iron-plate>5
+w red arm box
+"""
+
+    def test_the_old_words_and_the_new_make_the_same_entity(self):
+        old = ("inserter 5 5 e lim=iron-plate<40\nfast-inserter 6 5 n filter=a,b\n"
+               "underground-belt 7 5 e type=input\nrequester-chest 8 5 req=iron-plate:40,coal:5\n")
+        new = ("positions centre\ninserter 5.5 5.5 W logistic=iron-plate<40\n"
+               "fast-inserter 6.5 5.5 S filter=a|b\nunderground-belt 7.5 5.5 E ug=in\n"
+               "requester-chest 8.5 5.5 request=iron-plate:40|coal:5\n")
+        self.assertEqual(made(old), made(new))
+        self.assertEqual(hand.parse(old)[1] + hand.parse(new)[1], [])
+
+    def test_names_ports_and_wires(self):
+        rows, wires, names, ports, problems = hand.literal_rows(self.TEXT, CAT)
+        self.assertEqual(problems, [])
+        self.assertEqual(names, {"arm": 4, "gears": 5, "box": 6})
+        self.assertEqual(ports, {"in": {"carrier": 0, "side": "w"}})
+        self.assertEqual(wires, [(4, 1, 6, 1)])
+        self.assertEqual(rows[4], ("inserter", 1.5, 1.5, 0, {"logistic": "iron-plate<200",
+                                                            "net": "plate"}))
+
+    def test_a_design_ends_nets_on_them(self):
+        from fkcore import literal
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "x.txt")
+            with open(path, "w") as fh:
+                fh.write(self.TEXT)
+            ents, _size, _origin = literal.import_entities(path, "lit", CAT)
+            self.assertEqual(literal.names_of(path, ents)["gears"], "lit/assembling-machine-20")
+            self.assertEqual(literal.ports_of(path, ents, CAT),
+                             {"in": ("lit/transport-belt0", "w")})
+            self.assertEqual(ents[0].attrs["net"], "lit/plate")        # a named net is kept
+            self.assertEqual(ents[4].attrs.get("wire"), "1,wooden-chest0,1")
+
+    def test_named_nets_are_checked(self):
+        res = hand.check(self.TEXT, CAT)
+        nets = [p for p in res.problems if p.startswith("NET")]
+        self.assertEqual(len(nets), 2, res.problems)
+        self.assertIn("NET plate: its 4 carriers lie in 2 pieces", nets[0])
+        self.assertIn("line 5 feeds line 6 (net other)", nets[1])
+        self.assertEqual(res.at, (100, 200))
+        joined = self.TEXT.replace("transport-belt 3.5 0.5 E net=plate",
+                                   "transport-belt 2.5 0.5 E net=plate\n"
+                                   "transport-belt 3.5 0.5 E net=plate").replace(
+                                       "S net=other", "S net=plate")
+        self.assertNotIn("NET", kinds(hand.check(joined, CAT)))
+
+    def test_the_file_s_own_origin_places_it_in_the_world(self):
+        text = ("positions centre\nat 439,100\ninserter 1.5 2.5 W\nsmall-electric-pole 1.5 1.5\n")
+        res = hand.check(text, CAT, world=WORLD)       # the inserter at 440,102, as before
+        self.assertEqual(res.problems, [])
+        self.assertIn("its 0,0 at 439,100", res.lines("f")[0])
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "x.txt")
+            with open(path, "w") as fh:
+                fh.write(text)
+            self.assertEqual(hand.file_at(path), (439, 100))
+            self.assertIsNone(hand.file_at(os.path.join(DATA, "power-fuel.txt")))
+
+    def test_what_is_wrong_on_a_line_is_said(self):
+        text = ("positions centre\ninserter 0.5 0.5 up\ninserter 1.5 0.5 if=nonsense\n"
+                "wooden-chest 2.5 0.5 as=my-chest\nwooden-chest 3.5 0.5 port=x:up\n"
+                "w red a b\ninserter 4.5 0.5 dir=UP\n")
+        said = "\n".join(hand.check(text, CAT).problems)
+        for want in ("'up' is no direction (N E S W", "a condition is", "as= is a word",
+                     "port= is NAME:SIDE", "no entity is as=a", "dir=UP is no facing"):
+            self.assertIn(want, said)
+
+    def test_a_centre_that_does_not_fit_is_noted(self):
+        res = hand.check("positions centre\nassembling-machine-2 5 5\n", CAT)
+        self.assertTrue(any("doesn't fit its size" in n for n in res.notes), res.notes)
+
+    def test_a_newer_file_s_bp_is_the_codec_s(self):
+        from fkcore import codec
+        self.assertTrue(hand.parse_file(read("hand-yard1.txt")).old)
+        bp = hand.blueprint_text(self.TEXT, CAT)
+        rows, _desc, wires = codec.parse_blueprint(bp)
+        self.assertEqual((len(rows), wires), (10, [(4, 1, 6, 1)]))
+
+
+class Eject(unittest.TestCase):
+    """4.0.32: a built instance as lines, to own by hand."""
+
+    LAYOUT = os.path.join(os.path.dirname(__file__), "data", "south-over-iron", "iron.fkp")
+
+    def test_the_file_reads_back_as_the_instance_stood(self):
+        from fkcore import fkp, literal
+        lay = fkp.load(self.LAYOUT)
+        text, n, origin = hand.eject(lay, CAT, "smelt")
+        mine = [e for e in lay.entities.values()
+                if e.owner == "smelt" or e.owner.startswith("~smelt/")]
+        self.assertEqual((n, origin), (len(mine), (4, 4)))
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "smelt.txt")
+            with open(path, "w") as fh:
+                fh.write(text)
+            ents, _size, o = literal.import_entities(path, "smelt", CAT)
+            names = literal.names_of(path, ents)
+
+        def key(e, dx=0.0, dy=0.0):
+            return (e.name, float(e.x) + dx, float(e.y) + dy, e.dir or 0, e.attrs.get("recipe"),
+                    (e.attrs.get("net") or "").split("/")[-1])
+        # the Literal at @(4, 4) lays every entity where the instance's stood: a paste finds
+        # them all standing as written
+        self.assertEqual(sorted(key(e, o[0] + origin[0], o[1] + origin[1]) for e in ents),
+                         sorted(key(e) for e in mine))
+        self.assertEqual(names["m0"], "smelt/stone-furnace0")
+        self.assertIn("net=plates", text)
+        self.assertEqual(hand.parse(text)[1], [])
+
+    def test_no_such_instance(self):
+        from fkcore import capture, fkp
+        with self.assertRaises(capture.CaptureError):
+            hand.eject(fkp.load(self.LAYOUT), CAT, "nope")
 
 
 class SimArgs(unittest.TestCase):
@@ -313,6 +502,7 @@ class AsALiteral(unittest.TestCase):
         rows = sim.Sim._rows(None, os.path.join(DATA, "hand-seed.txt"), CAT)
         self.assertEqual(len(rows), 6)
         self.assertEqual(rows[2]["attrs"].get("recipe"), "assembling-machine-1")
+        self.assertEqual(rows[3]["attrs"].get("logistic"), "assembling-machine-1<12")
 
     def test_a_line_that_would_be_left_out_stops_the_read(self):
         from fkcore import literal
