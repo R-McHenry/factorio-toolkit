@@ -1,3 +1,34 @@
+# 4.0.31: the hand text is a Literal file: `fk paste x.txt`, `Literal<file="x.txt">`, `fk sim paste x.txt` (2026-11-25)
+
+Step 2 of the hand system joining the toolkit (4.0.29 the check, 4.0.30 the world): the text
+needs no `.bp` step and no script of its own any more.
+
+- **The Literal file reader takes the text** (`literal._read_entities`, `hand.as_blueprint`): a
+  text file whose first line starts with a letter is a hand entity list (a blueprint string starts
+  with its version digit, and `.json` is JSON as before). It is read as the blueprint it makes,
+  so everything that reads a Literal file reads it:
+  - **`fk paste FILE.txt --at X,Y [--as NAME]`**: on the paste engine, so what stands is diffed
+    (same, new, settings, upgrade, clear, foreign held) and the paste is a placement (`fk look
+    NAME`, `fk diff NAME`, `fk capture --from NAME`). A file in world tiles goes `--at 0,0`.
+  - **`Literal<file="x.txt"> @(x, y)`** in a `.fk`: the file's 0,0 at `@(x, y)`. Its machines are
+    named as a capture names them (`asm1`, `furnace1`, `drill1`, ... in file order), so a net can
+    end on `shop.asm1`.
+  - **`fk sim paste FILE.txt @X,Y as NAME`** (`Sim._rows`): the planner's paste, the same way.
+- **A line that would leave something out stops the read** (an unknown entity or key, a line that
+  does not parse): a Literal holds what its file says. The error names the first three and points
+  at `fk hand check FILE`. An unknown recipe does not stop it.
+- **Checked on a laptop server** (2.0.77): `fk paste fuel.txt --at 0,0 --as fuel` beside a standing
+  pole, belt and a wooden-chest ghost on `steel-chest 442 99`'s tile: `paste: 11 new, 1 clear`;
+  `fk hand GAME check fuel.txt` then says 12 of the file's stand already, no problems; the same
+  paste again: `paste: 12 same`.
+- **Known:** a placement's recorded area spans its origin, so a file in world tiles pasted at 0,0
+  records an area from 0,0 to its far corner (`fuel: area 0,0,450,106`); `fk look NAME` then covers
+  all of it. `--at` with a file relative to its own corner keeps the area tight.
+- **Not yet (step 3, a design note first):** the line format in step with the `.fkp` entity
+  line (setting names, names and ports written on the line, a built instance exported as lines).
+  A hand Literal has no ports yet, so a net can end on its machines but not on its belts.
+- **Tests:** `python -m unittest tests.test_hand` (29).
+
 # 4.0.30: `fk hand` reads the world: the check counts what stands, and the world comes out as hand lines (2026-11-25)
 
 Rory, 11-24, on 4.0.29's "cannot check what is outside the file": "an option to read the world
