@@ -612,7 +612,23 @@ def check(text, cat, label="hand", literal_path=None, world=None, at=None):
     _inserters(res, ents, who, cat)
     _power(res, ents + around, who, cat, split=world is None)
     _nets(res, ents, cat)
+    _undergrounds(res)
     return res
+
+
+def _undergrounds(res):
+    """4.0.34: two undergrounds of one tier facing each other within reach (``connect``'s
+    ``ug-facing`` / ``ug-order``), when one of them is the file's."""
+    who, by = res._who, res._by
+
+    def label(key):
+        return _label(who[key]) if key in who else _stands(by[key])
+    for c in connect.ug_facing_checks(res._graph):
+        a, b = c.where.split(", ")
+        if a not in who and b not in who:
+            continue
+        msg = c.msg.split(" are ", 1)[1]
+        res.problems.append(f"{c.code.upper()} {label(a)} and {label(b)} are {msg}")
 
 
 def _world(res, ents, things, at, cat):

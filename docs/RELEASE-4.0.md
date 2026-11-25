@@ -1,3 +1,51 @@
+# 4.0.34: undergrounds that face each other: the game's pairing, measured (2026-11-25)
+
+Rory: "if two underground belts are facing each other then they will link, so they cant both be
+facing opposite directions. Its a very rare case but I think the agents hit it a few times. it
+does come up when trying to build lane balancers or lane splitter things." The judge
+(`connect._pair_undergrounds`, v4's rule) let an entrance look past any end of its tier that faced
+the other way, and the router's guard (`route._ug_spans`) worked out tunnels the same way.
+
+**The game's rule** (2.0.77, `tools/ug_facing.py`: 16 cases, each built four ways on a laptop
+server: created in the listed order, in reverse, outer ends first, and pasted as a blueprint;
+16 of 16 agree with the judge):
+
+- Each end looks along its tunnel side, ahead of an entrance and behind an exit, up to its
+  reach. The first end of the same name on that axis decides: one whose tunnel faces back links,
+  and anything else stops it. Ends at right angles and other tiers are passed, as before.
+- Two entrances that link (pointing at each other), or two exits (back to back, tunnels toward
+  each other), become a pair because the game turns round the one it builds second. In a
+  blueprint paste the revive order decides which one, so the flow can come out reversed. Back to
+  back with the tunnels facing away links nothing.
+- An end that is turned stays turned. Two such ends within reach with other ends between them
+  link if the two are built first: "head to head" (two tunnels running at each other, exits in the
+  middle) and "tail to tail" (two tunnels running apart from the same middle) both turned two ends
+  round when built outer ends first. Chained tunnels in one direction are safe in any order: the
+  entrance and the far exit link for a moment and the ends between take them back.
+- By TOOLKIT.md, `fk look` calls an underground that stands turned `re-laid`, and the next build
+  lays it again, where the game would turn it once more. That loop was not tried here.
+
+**What changed:**
+
+- `connect`: pairs by the game's rule. Linked ends of one type get no edge, and their net reads
+  open as it will be in the game. Two new lines: `ug-facing` (nothing between them) and `ug-order`
+  (ends between them). `Graph.facing`, `Graph.order` and `connect.tunnel_side` are new.
+- `route._ug_spans`: tunnels as the game pairs them, so the tiles between two facing entrances
+  are guarded too. An end of unknown type counts both ways.
+- `route._judge` / `_repair`: a route whose end makes a `ug-order` hazard is laid again around that
+  end. When no such route is found, the first one stands, its `routed` line says `kept with a
+  ug-order end`, and the `ug-order` check line names both ends. A route is never refused for this,
+  because the build order sets it off, not the layout.
+- `fk hand check`: `UG-FACING` / `UG-ORDER` for a file's own undergrounds, nets or not.
+- TOOLKIT.md: the two check codes and the hand-check line.
+- No ROUTER bump. A standing route the old guard let through is judged by the new rule on its
+  next build.
+
+**Tests:** `tests.test_connect.FacingTest` (10), `tests.test_route_guard` (a corridor case kept
+with a `ug-order` line, and `SpansTest.test_facing_entrances_hide_what_lies_between`),
+`tests.test_hand.Undergrounds` (2). The game check is `python tools/ug_facing.py` (a laptop
+server, about 4 s).
+
 # 4.0.33: four limits the swarm hit writing its joins as one source: standing pipes, a Literal port in the rate model, a standing belt as a new end of a standing route, corner ends (2026-11-25)
 
 The swarm (`C:\fk-exp\swarm`, five agents) now writes the joins between its designs as routed

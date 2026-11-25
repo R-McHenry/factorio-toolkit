@@ -50,7 +50,7 @@ Looking at the world:
 | `fk paste FILE --at X,Y [--rot R] [--as NAME] [--surface S] [--over-foreign]` | `fk paste captured/std.json --at 2500,-300 --surface lab`: a captured file or blueprint string pasted as a build pastes, recorded; twice at one origin places nothing | 14 |
 | `fk own X0,Y0,X1,Y1 [--surface S]` | what stands there becomes the toolkit's: the next build mates, upgrades, replaces or takes it up | 14 |
 | `fk register X0,Y0,X1,Y1 MODULE[/INSTANCE] \| --as NAME` | what stands there is that artifact | 14 |
-| `fk hand check FILE.txt [--at X,Y] [--all]`, `fk hand dump --area X0,Y0,X1,Y1 [--to FILE.txt]`, `fk hand dump --design INST --to FILE.txt`, `fk look --area A --hand` | entity lines, one a line: `NAME X Y [DIR] [key=value]` (`positions centre`: centres and facings, the `.fkp`'s words `recipe= filter=a|b logistic=item<40 if= ug= net=`, `as=NAME`, `port=NAME:SIDE`, `w red A B`; `at X,Y` says where the file stands). `fk hand check hand/yard1.txt` checks a file against what stands around it: unknown names, overlapping footprints, what already stands on its tiles, electric entities in no pole's reach, inserters picking from or dropping onto nothing, a named net in pieces. `fk hand dump --area 430,95,455,110 --to yard.txt` writes what stands as such a file, `--design INST` a built instance (to own it by hand). `fk paste yard.txt` pastes it, and `Literal<file="yard.txt">` puts it in a design | 14 |
+| `fk hand check FILE.txt [--at X,Y] [--all]`, `fk hand dump --area X0,Y0,X1,Y1 [--to FILE.txt]`, `fk hand dump --design INST --to FILE.txt`, `fk look --area A --hand` | entity lines, one a line: `NAME X Y [DIR] [key=value]` (`positions centre`: centres and facings, the `.fkp`'s words `recipe= filter=a|b logistic=item<40 if= ug= net=`, `as=NAME`, `port=NAME:SIDE`, `w red A B`; `at X,Y` says where the file stands). `fk hand check hand/yard1.txt` checks a file against what stands around it: unknown names, overlapping footprints, what already stands on its tiles, electric entities in no pole's reach, inserters picking from or dropping onto nothing, a named net in pieces, two undergrounds of one tier whose tunnels face each other within reach (`UG-FACING`, `UG-ORDER`: the game links them and turns one round). `fk hand dump --area 430,95,455,110 --to yard.txt` writes what stands as such a file, `--design INST` a built instance (to own it by hand). `fk paste yard.txt` pastes it, and `Literal<file="yard.txt">` puts it in a design | 14 |
 | `fk capture --from ID\|AREA --into FILE [--names]` | `fk capture --from 10,10,16,14 --into captured/std.json`: what stands, as a Literal file anchored where it stands | 14 |
 | `fk diff ID\|X0,Y0,X1,Y1` | the diff of a placement or an area | 14 |
 | `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world, and a foreign machine under a design row written in as the instance's building; a belt placed by hand into a net's route | 14 |
@@ -838,7 +838,12 @@ straight stem inside the frame has something standing in it) (chapter 11), `CIRC
 `wire-too-far`, `wires-share`, `gate-open`, `require-not-met`, `gate-auto`, `limited` (LANGUAGE.md,
 "Circuits"), `taken-up` (the build takes up a lot and the robots need minutes; `fk merge` when a
 factory moved), `rate-not-met` / `target-not-met`, `size` / `does-not-fit` (chapter 5),
-`pipe-too-long` (a pipe segment past 320x320 tiles; a `Pump`), `too-thin` (a lane or inserter
+`pipe-too-long` (a pipe segment past 320x320 tiles; a `Pump`), `ug-facing` (two undergrounds of
+one tier on one line within reach whose tunnels face each other with nothing between: two
+entrances pointing at each other, or two exits back to back. The game links them and turns the
+one it builds second round, so neither tunnel is the one laid. Back to back with the tunnels
+facing away is fine, and so is another tier), `ug-order` (the same with underground ends between
+them: if the two are built first they link, and one stays turned round), `too-thin` (a lane or inserter
 runs full: `tier minimize --allow yellow,red`, a second belt; for hands, from the `hands` step:
 `hands --allow inserter,fast-inserter,bulk-inserter`, room for a second hand, or hand-size
 research), `no-route` / `partly-connected`

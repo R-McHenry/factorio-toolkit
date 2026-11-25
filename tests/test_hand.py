@@ -135,6 +135,22 @@ class Reports(unittest.TestCase):
         self.assertTrue(res.lines("w")[0].startswith("hand w: 9 entities"))
 
 
+class Undergrounds(unittest.TestCase):
+    """4.0.34: the lane-splitter trap, two entrances back to back with their tunnels meeting."""
+
+    def test_entrances_whose_tunnels_meet_are_said(self):
+        res = hand.check("underground-belt 5 5 n type=input\n"
+                         "underground-belt 5 4 s type=input\n", CAT)
+        self.assertEqual(kinds(res), ["UG-FACING"])
+        self.assertIn("line 1 `underground-belt 5 5 n type=input` and line 2", res.problems[0])
+        self.assertIn("two entrances pointing at each other, 1 tile apart", res.problems[0])
+
+    def test_tunnels_facing_away_are_not(self):
+        res = hand.check("underground-belt 5 5 s type=input\n"
+                         "underground-belt 5 4 n type=input\n", CAT)
+        self.assertNotIn("UG-FACING", kinds(res))
+
+
 class BlueprintText(unittest.TestCase):
     """The ``.bp`` is what ``hand/bp.py`` writes, so a paste step does not change."""
 
