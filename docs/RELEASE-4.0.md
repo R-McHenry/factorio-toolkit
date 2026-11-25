@@ -44,8 +44,11 @@ A one-way belt-end line died in two minutes: no cultivator saw its own bacteria.
   test_split_lanes, test_lanes_pairs, test_cells, test_paste, test_cleanpaste, test_limits,
   test_rates, test_route_taps, test_hands, test_tiers, test_examples_21, test_buffers,
   test_learn; 299 tests): 5 failing on the branch, the same 5 on main (4 in test_learn, 1 in
-  test_cut_wires), and main's sixth, mall-loop, passes. The whole suite was still running at
-  the merge.
+  test_cut_wires), and main's sixth, mall-loop, passes. The whole suite finished after the merge:
+  2,484 tests on the branch and 2,472 on main at 4.0.27, 24 failing on each, the same 23 by
+  name. Main's 24th is mall-loop, which passes on the branch. The branch's 24th is
+  test_territory test_flower_tessellates: it took 61.2 s against its 60 s limit while both suites
+  ran at once, and it passes alone on the branch and on main.
 
 # 4.0.27: inserters as carriers in the search, a price on any item (2026-11-23)
 
