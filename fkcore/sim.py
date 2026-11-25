@@ -1562,7 +1562,7 @@ def ticks_of(word):
 #: CMD` runs these while a play is running too; `lua` as well, with a line saying so
 GAME_READS = ("tech", "recipes", "stock", "stats", "look", "robots", "chart", "capital",
               "material", "alerts", "chat", "poll", "measure", "wait", "sense", "status",
-              "placements", "diff")
+              "placements", "diff", "hand")
 #: game commands that take no GAME_DIR
 _NO_GAME_DIR = ("say",)
 
@@ -1601,6 +1601,12 @@ def game_argv(sim, args, cwd=None):
             there = os.path.join(cwd or os.getcwd(), args[k])
             args[k] = os.path.abspath(here if os.path.exists(here) or not os.path.exists(there)
                                       else there)
+    if args[0] == "hand":
+        # fk hand GAME check FILE: the file as the caller names it, from where the caller stands
+        for k in range(1, len(args)):
+            if args[k - 1] in ("check", "--to", "--bp", "--literal") and not os.path.isabs(args[k]) \
+                    and not args[k].startswith("--"):
+                args[k] = os.path.abspath(os.path.join(cwd or os.getcwd(), args[k]))
     if args[0] in _NO_GAME_DIR:
         return args, game
     return [args[0], "."] + args[1:], game

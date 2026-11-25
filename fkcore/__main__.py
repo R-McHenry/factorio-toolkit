@@ -1488,22 +1488,104 @@ def _capture(a, cat):
     return 0
 
 
-def _hand(a):
-    """fk hand check FILE.txt (fkcore.hand): the checks warn and never gate, so the exit is 0."""
+def _hand_words(a):
+    """``fk hand [GAME] check FILE`` / ``fk hand GAME dump``: (game or None, verb, file or None)."""
+    w = list(a.words)
+    game = None
+    if w and w[0] not in ("check", "dump"):
+        game = w.pop(0)
+    if not w or w[0] not in ("check", "dump") or len(w) > 2 or (w[0] == "check" and len(w) != 2):
+        raise SystemExit("error: fk hand [GAME] check FILE.txt | fk hand GAME dump --area "
+                         "X0,Y0,X1,Y1 [--to FILE.txt]")
+    return game, w[0], (w[1] if len(w) == 2 else None)
+
+
+def _hand_dump(a, cat, game, area, to=None):
+    """The world in ``area`` as hand lines (fkcore.hand.dump), at world coordinates or relative to
+    ``--at``; printed, or written to ``to``."""
+    from . import capture, link
     from . import hand as handmod
     try:
-        with open(a.file, encoding="utf-8") as fh:
+        force, surface = _surface_force(game, getattr(a, "surface", None))
+    except (surfacemod.SurfaceError, OSError) as exc:
+        print(f"error: hand dump: {exc}", file=sys.stderr)
+        return 2
+    origin = _hand_at(a)
+    r = _game_link("hand dump")
+    if r is None:
+        return 2
+    try:
+        with r:
+            got = capture.from_game(r, surface, force, area)
+    except (capture.CaptureError, link.LinkError, OSError) as exc:
+        print(f"error: hand dump: {exc}", file=sys.stderr)
+        return 2
+    lines, left = handmod.dump_blueprint(got["bp"], got.get("at"), cat, origin)
+    head = (f"# {surface} {','.join(str(v) for v in area)}: {len(lines)} entities as they stand"
+            + (f", relative to {origin[0]},{origin[1]}" if origin != (0, 0) else "")
+            + " (fk hand dump)")
+    text = "\n".join([head] + lines + [f"# not written: {w}" for w in left]) + "\n"
+    if to:
+        with open(to, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        print(f"{to}: {len(lines)} entities" + (f", {len(left)} not written (the file's last "
+                                                 "lines say which)" if left else ""))
+    else:
+        print(text, end="")
+    return 0
+
+
+def _hand_at(a):
+    try:
+        x, y = (int(v) for v in (getattr(a, "at", None) or "0,0").split(","))
+    except ValueError:
+        raise SystemExit("error: hand: --at X,Y (whole tiles)") from None
+    return x, y
+
+
+def _hand(a):
+    """fk hand [GAME] check FILE.txt (fkcore.hand): the checks warn and never gate, so the exit
+    is 0. With a GAME folder and the link on, the world around the file is read too (4.0.30)."""
+    from . import hand as handmod
+    from . import link
+    game, verb, file = _hand_words(a)
+    cat = Catalog.load()
+    if verb == "dump":
+        if game is None or not a.area:
+            raise SystemExit("error: fk hand GAME dump --area X0,Y0,X1,Y1 [--to FILE.txt]")
+        return _hand_dump(a, cat, game, _area(a.area), a.to or file)
+    try:
+        with open(file, encoding="utf-8") as fh:
             text = fh.read()
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    cat = Catalog.load()
-    res = handmod.check(text, cat, literal_path=a.literal)
-    print("\n".join(res.lines(a.file, 10 ** 9 if a.all else 6)))
+    world, at = None, _hand_at(a)
+    if game is not None and not a.offline:
+        probe = handmod.check(text, cat)
+        tiles = set()
+        for e in probe.entities:
+            tiles |= fkp.tiles_of(cat, e)
+        r = _game_link("hand check: the world") if tiles else None
+        if r is not None:
+            m = a.margin
+            area = (min(t[0] for t in tiles) + at[0] - m, min(t[1] for t in tiles) + at[1] - m,
+                    max(t[0] for t in tiles) + at[0] + 1 + m,
+                    max(t[1] for t in tiles) + at[1] + 1 + m)
+            try:
+                _force, surface = _surface_force(game, a.surface)
+                with r:
+                    world = link.snapshot(r, surface, area, tag="hand", keep=False).get("things")
+                    world = world if isinstance(world, list) else []
+            except (surfacemod.SurfaceError, link.LinkError, OSError) as exc:
+                print(f"hand check: the world was not read ({type(exc).__name__}: {exc})")
+                world = None
+    res = handmod.check(text, cat, literal_path=a.literal, world=world, at=at)
+    print("\n".join(res.lines(file, 10 ** 9 if a.all else 6)))
     if a.bp is not None:
-        dst = a.bp or os.path.splitext(a.file)[0] + ".bp"
+        dst = a.bp or os.path.splitext(file)[0] + ".bp"
         with open(dst, "w", encoding="utf-8") as fh:
-            fh.write(handmod.blueprint(res.pairs, a.file))
+            fh.write(handmod.blueprint(res.pairs, file))
         print(f"{dst}: {len(res.pairs)} entities")
     if a.literal:
         print(f"{a.literal}: the Literal file")
@@ -2624,6 +2706,9 @@ def main(argv=None):
     lk.add_argument("--image", nargs="?", const="", default=None, metavar="PATH",
                     help="write a PNG instead of the text renders (default "
                          "<game>/out/look-X0_Y0_X1_Y1-zN.png) and print its path")
+    lk.add_argument("--hand", nargs="?", const="", default=None, metavar="FILE.txt",
+                    help="4.0.30: what stands in --area as hand lines (fk hand GAME dump), "
+                         "printed or written to FILE.txt, instead of the render")
     lk.add_argument("--fp", action="append", default=[], metavar="EXPR",
                     help="PLAN-FOOTPRINT: draw a footprint (a saved name or an expression, fk fp) "
                          "as a layer of its own; give it again for more")
@@ -2943,17 +3028,25 @@ def main(argv=None):
                         "build now (fkcore.avail); --save writes out/avail.json for the next build")
     av.add_argument("game")
     av.add_argument("--save", action="store_true")
-    hd = sub.add_parser("hand", description="4.0.29: a hand-written entity list (NAME X Y [DIR] "
-                        "[key=value ...] a line, hand/bp.py's format) read as a Literal and checked: "
-                        "unknown names, overlapping footprints, electric entities out of every "
-                        "pole's reach, inserters whose pickup or drop holds nothing. --bp writes "
-                        "the .bp bp.py would, --literal the Literal's JSON")
-    hd.add_argument("verb", choices=("check",))
-    hd.add_argument("file")
+    hd = sub.add_parser("hand", description="a hand-written entity list (NAME X Y [DIR] "
+                        "[key=value ...] a line, X Y the top-left tile) read as a Literal and "
+                        "checked: unknown names, overlapping footprints, electric entities out of "
+                        "every pole's reach, inserters whose pickup or drop holds nothing. "
+                        "fk hand check FILE: the file alone. fk hand GAME check FILE: against "
+                        "what stands around it in the game (4.0.30). fk hand GAME dump --area A: "
+                        "what stands there, as such lines")
+    hd.add_argument("words", nargs="+", metavar="[GAME] check FILE | GAME dump")
     hd.add_argument("--bp", nargs="?", const="", metavar="FILE.bp",
-                    help="also write the blueprint string (default: FILE beside it, .bp)")
-    hd.add_argument("--literal", metavar="FILE.json", help="also write the Literal's JSON")
+                    help="check: also write the blueprint string (default: FILE beside it, .bp)")
+    hd.add_argument("--literal", metavar="FILE.json", help="check: also write the Literal's JSON")
     hd.add_argument("--all", action="store_true", help="every problem line, not six of each kind")
+    hd.add_argument("--at", metavar="X,Y", help="where the file's 0,0 stands in the world (check; "
+                    "default 0,0: the file is in world tiles); dump: lines relative to X,Y")
+    hd.add_argument("--margin", type=int, default=10, help="check: tiles read around the file")
+    hd.add_argument("--offline", action="store_true", help="check: the file alone, no world read")
+    hd.add_argument("--surface", help="another surface than the game's own")
+    hd.add_argument("--area", metavar="X0,Y0,X1,Y1", help="dump: the area")
+    hd.add_argument("--to", metavar="FILE.txt", help="dump: write the lines there")
     rc = sub.add_parser("recipes")
     rc.add_argument("game")
     rc.add_argument("names", nargs="*")
@@ -3115,6 +3208,10 @@ def main(argv=None):
             print(f"error: {exc}", file=sys.stderr)
             return 2
         return code
+    if a.cmd == "look" and a.hand is not None:
+        if not a.area:
+            raise SystemExit("error: look --hand: --area X0,Y0,X1,Y1")
+        return _hand_dump(a, cat, a.game, _area(a.area), a.hand or None)
     if a.cmd == "look":
         return _look(a, cat)
     if a.cmd == "fp":
