@@ -14,8 +14,9 @@ a small spider. It is a mobile roboport with free power of its own:
 
 One comes free in the kit (`kit-spider`, east of the kit's roboport) with an empty trunk. Its first
 job is to take robots out of the kit's roboport. More come from the **fk-spider** technology
-(after robotics: 100 x red, green and blue). Its recipe is 40 steel, 10 engines, 30 green circuits
-and 10 batteries, about 385 plates. The same technology gives **vehicle logistics**, so a
+(after robotics: 100 x red, green and blue). Its recipe is 40 steel, 10 engines, 30 green circuits,
+10 batteries, 100 raw fish and 1000 wood: about 385 plates, plus fish and trees that take real
+fishing and clearing, so a spider costs a lot more than the robots it carries. The same technology gives **vehicle logistics**, so a
 spider's requests and trash work. New spiders are named `spider-2`, `spider-3` and so on (their
 entity label), and every command takes that name.
 
@@ -34,7 +35,7 @@ entity label), and every command takes that name.
 | `fk spider GAME take NAME X,Y ITEM N` | **hands**: moves N of ITEM from what stands at X,Y into the trunk. That can be a chest, a roboport (robots), a machine, a landed pod's container, a landing pad or a hub. It must be within reach: 10 tiles from the spider to the edge of the thing. `--entity E` picks one of several at X,Y |
 | `fk spider GAME put NAME X,Y ITEM N` | **hands**: moves ITEM from the trunk into it. `--inventory chest` (a `defines.inventory` name) picks the inventory, and `--trash` also empties the trash slots |
 | `fk spider GAME place NAME ITEM X,Y [--dir N/E/S/W]` | **places by hand** from its trunk, within reach, where the game's own build check allows it. It costs one ITEM |
-| `fk spider GAME clear NAME [X,Y] [--radius R]` | orders trees, rocks and cliffs there out for **its robots** (the area has to lie inside radius 15). The wood comes back to its trunk. Cliffs wait for cliff explosives in the trunk |
+| `fk spider GAME clear NAME [X,Y] [--radius R]` | orders trees, rocks, fish and cliffs there out for **its robots** (the area has to lie inside radius 15). The wood and fish come back to its trunk. Cliffs wait for cliff explosives in the trunk |
 | `fk spider GAME request NAME ITEM=MIN[:MAX] ...` | logistic requests: `-ITEM` drops one, `--clear` drops them all, and `--trash-unrequested on/off` sets the trash flag |
 | `fk spider GAME trash NAME ITEM ...` | robots take every ITEM away (a request of `0:0`) |
 | `fk spider GAME board NAME X,Y` | folds into the rocket of the silo at X,Y, within reach, trunk and trash with it. Each stack takes a slot, and so does the spider (10 slots) |

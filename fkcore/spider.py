@@ -20,7 +20,7 @@ the mod's remote interface, one game call a command::
                                                      its hands: an entity within reach (10)
     fk spider GAME place NAME ITEM X,Y [--dir N|E|S|W]
                                                      an item from its trunk, placed by hand
-    fk spider GAME clear NAME [X,Y] [--radius R]     trees, rocks (and cliffs, with explosives in
+    fk spider GAME clear NAME [X,Y] [--radius R]     trees, rocks, fish (and cliffs, with explosives in
                                                      its trunk) ordered out for its robots
     fk spider GAME board NAME X,Y                    fold into the rocket of the silo there
     fk spider GAME launch X,Y PLATFORM [--surface S] the silo's launch button: its rocket to the
