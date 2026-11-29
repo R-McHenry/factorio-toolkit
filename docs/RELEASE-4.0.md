@@ -93,7 +93,7 @@ lab:
 The test copy's silo, platform, power source and research were set up by script. Each is marked
 in the test's Lua as a lab liberty.
 
-**Tests:** `tests/test_spider.py` (12 tests). The rest of the suite is unchanged.
+**Tests:** `tests/test_spider.py` (12 tests) passes. Run module by module with a 4-minute cap, 193 of 206 modules pass (2,555 tests ran). The other 13 fail the same way on main at 39e7df4, before this release: test_cut_wires, drill_cells, lane_trace, learn, link, nauvis_terrain, m2m, plan, port_unpinned, ports, route_cost, routed, turned. test_layout hangs past 4 minutes on both, and that is what stalls `unittest discover`.
 
 **Adopting it in a game folder** (the swarm):
 
