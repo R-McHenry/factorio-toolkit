@@ -1,3 +1,113 @@
+# 4.0.36: the robots' body: a small spider, the fk-spider mod and `fk spider` (2026-11-29)
+
+The swarm (agents playing one 2.1 Space Age save through `fk`) kept hitting jobs that need a
+body: the first roboport on a new planet from the pods, robots taken out of roboports for a ship's
+hub, trees in front of poles. Each one became a scripted exception. The user wanted robots to play,
+not humans, so there is still no player character. The body is a low-tier spidertron that is a
+mobile roboport with free power of its own. It is free in the kit, can be crafted after robotics,
+and rides a platform to another planet.
+
+**The mod** (`fkcore/mods/fk-spider`, 0.1.0, Factorio 2.1, Space Age optional; it ships inside
+`fkcore`, so every copy of the toolkit carries it):
+
+- **The unit:** vanilla's spidertron body and legs. It has no guns, 1000 health, a 30-slot trunk
+  and 10 trash slots, and walks on a void energy source (no fuel).
+- **Equipment:** a locked 4x2 grid holding a personal roboport mk1 (10 robots, radius 15) and a
+  750 kW generator with no burner. The mod puts both in on every kind of build.
+- **Crafting:** recipe 40 steel, 10 engines, 30 green circuits, 10 batteries (about 385 plates).
+  The `fk-spider` technology (after robotics, 100 x red, green and blue) unlocks it and gives
+  vehicle logistics, which vanilla gives only with logistic-system.
+- **Interface:** a remote interface takes one JSON string in and gives one out. Its handlers are
+  the mod's own, in control.lua; nothing is registered over RCON.
+- **No weapons:** it is a worker, and a weak gun would only invite fights it can't win. Defence
+  stays with turrets.
+
+**Up and down** (the least magical way found, measured): the spider travels as an item.
+
+- `board` folds it, trunk and all, into a ready rocket's cargo. In 2.1 that is the silo's
+  `rocket_silo_attached_cargo_unit`, 10 slots; `rocket_silo_rocket` has 0 slots once the rocket
+  stands.
+- `launch` presses the silo's button. In 2.1 a built platform is a `station` destination (its
+  hub). `space_platform` is only for a platform still waiting for its starter pack, and the silo
+  refuses it otherwise. `launch_rocket()` with no destination sent the cargo to orbit, and it was
+  lost.
+- `drop` sends a cargo pod from the hub to the ground below. This is the ground start from the
+  pods, ruled fair on 2026-11-28.
+- When a pod's container lands holding a spider item, the spider steps out
+  (`on_cargo_pod_delivered_cargo`). A landing pad or chest needs `deploy`.
+
+**`fk spider`** (`fkcore.spider`; `agent/docs/SPIDER.md`):
+
+- verbs: list, state, go (with `--path` and `--wait`), stop, take, put, place, clear, request,
+  trash, board, launch, drop, deploy, landed, grant and install;
+- hands and placing: reach is 10 tiles, a character's. Placing uses the game's manual build
+  check;
+- `clear`: its robots take trees, rocks and cliffs within its construction radius. Cliffs need
+  cliff explosives;
+- reads (list, state, landed) go through while a play runs.
+
+**The sim's mods:** `sim\toolkit-mods.txt` (written by `fk spider GAME install`, or env
+`FK_TOOLKIT_MODS`) adds the toolkit's mods to a game folder's sim. With no pack, every bundled
+mod stays on as the headless default does. A pack's mods get the spider too.
+
+**The kit:** `fkcore.kickoff_setup` (`fk sim kickoff`, `setup_v1.py`) has a fourth step. In a
+game with the mod, it builds the one free `kit-spider` at 14,4 east of the kit roboport, with an
+empty trunk. It refuses a second one, and without the mod it says so.
+
+**FAIR-PLAY.md** gets a short section, *The spider*. What it does with its own reach, cargo and
+robots is fair. It is the only body: there is no player character.
+
+**Measured** on a copy of the swarm's starter map (2.1.25 with Space Age, headless) and on its
+lab:
+
+- **Load:** the mod loads beside base, elevated-rails, quality, space-age and recycler.
+- **Hands:** the kit spider took 10 robots out of the kit roboport and kit items from the chests.
+  A chest 11 tiles off was refused.
+- **Walking:** 8 tiles in a few seconds. `--path` covered 104 tiles in under 40 s.
+- **Building:** its robots built 13 ghosts (assembler, inserter, chest, pole, provider, 8 belts)
+  from its trunk, 100 tiles from any roboport. On the lab they built 8 ghosts.
+- **Requests and trash:** with vehicle logistics, robots raised poles from 5 to 20 and inserters
+  from 3 to 10, and took 12 belts away.
+- **Crafting:** a second spider was crafted in an assembling machine 1. The test copy's power
+  and ingredients were put in by script; the spider took the unit out by hand and placed it as
+  `spider-2`.
+- **Clearing:** it cleared 5 trees, and 18 wood came back to its trunk.
+- **The ride:** `spider-2` took robots, a roboport and poles by hand, boarded a silo's rocket and
+  was launched to platform `ride`'s hub. The platform was moved to Vulcanus by script on the test
+  copy (it has no thrusters). `drop` brought the spider down at Vulcanus 0,0, where it stepped
+  out. Its hands emptied the pod container, its robots cleared 9 lichen trees, and it placed the
+  roboport and a pole.
+- **Logistic robots** (marten, from the live landing: a silo's request never gets them, because
+  roboports take every free robot first): the spider took 20 logistic robots out of the kit
+  roboport by hand. They rode up with it and came down in the pod, and it put them into the
+  roboport it placed on Vulcanus, whose network then counted 20.
+- **Exploring:** a straight walk from Vulcanus 0,0 to 261,0 generated the ground round it, from
+  81 to 100 chunks, and the new ground held 31 more geysers. `--path` refuses a goal on ground
+  that isn't generated yet; its message now says to walk straight.
+- **Charting** (marten's TOOLKIT-LIMITS #14): nothing is charted on a headless server with no
+  player. `force.chart()` queues the request (`is_chunk_requested_for_charting` is true) and it
+  is never processed. A bare vanilla 2.1.25 freeplay map, running freely and not stepped,
+  charted 0 of 400 chunks in 2,900 ticks. So the stepped play is not the cause, and no toolkit
+  fix is known. Untested: whether a player who joins starts it.
+
+The test copy's silo, platform, power source and research were set up by script. Each is marked
+in the test's Lua as a lab liberty.
+
+**Tests:** `tests/test_spider.py` (12 tests) passes. Run module by module with a 4-minute cap, 193 of 206 modules pass (2,555 tests ran). The other 13 fail the same way on main at 39e7df4, before this release: test_cut_wires, drill_cells, lane_trace, learn, link, nauvis_terrain, m2m, plan, port_unpinned, ports, route_cost, routed, turned. test_layout hangs past 4 minutes on both, and that is what stalls `unittest discover`.
+
+**Adopting it in a game folder** (the swarm):
+
+1. upgrade the folder's `.toolkit\fkcore` to this release. The mod ships inside it, at
+   `fkcore\mods\fk-spider`;
+2. `./fk sim game game spider install`, then stop the game and start it from a save. The start
+   line names `fk-spider` among the mods;
+3. give the save its unit once, as a kit step: `./fk sim game game spider grant X,Y --label
+   kit-spider`;
+4. copy `docs\FAIR-PLAY.md`'s new section and `docs\SPIDER.md` into the folder's docs.
+
+A client that joins needs the same mod in its own mods folder: it is not on the mod portal.
+A save that has had the mod should keep it. Loaded without it, the spiders are gone.
+
 # 4.0.35: belt or lane, reach or balance: the net modes, and a Balancer piece the router laid (2026-11-25)
 
 Rory, on thick nets: "Maybe we can allow a special command to relax that constraint, enforce it,

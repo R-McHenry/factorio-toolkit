@@ -31,6 +31,18 @@ The game's rules for this world, all in one place. The other docs are advice (`S
 - **Wires may be added and cut by script.** The build does it itself, so the red, green and
   copper wires between the design's entities match the design.
 
+## The spider
+
+In a game with the fk-spider mod (`fk spider`, `SPIDER.md`):
+
+- **What the spider does with its own reach, cargo and robots is fair.** Its hands take from and
+  put into what stands within its reach (10 tiles), it places items from its trunk by hand, its
+  robots build ghosts and clear trees and rocks from its trunk, and robots fill and empty it
+  through its requests. That is how a player's body acts, and the items it moves are real.
+- **It is the only body. There is no player character.** Nothing else carries items by hand; the
+  rule above on moving items by script holds everywhere the spider isn't doing it.
+- Cliffs near it still go only with cliff explosives in its trunk.
+
 ## Seeing the world
 
 - **Free to read any time:**

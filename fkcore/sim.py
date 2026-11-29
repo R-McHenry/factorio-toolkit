@@ -87,6 +87,35 @@ class SimError(RuntimeError):
     pass
 
 
+#: 4.0.36: the toolkit's own mods (``fkcore/mods/NAME``), and the file in a game folder's ``sim\``
+#: that turns them on (``fk spider install`` writes it: one mod name a line)
+TOOLKIT_MODS = ("fk-spider",)
+TOOLKIT_MODS_FILE = "toolkit-mods.txt"
+
+
+def toolkit_mod_dir(name):
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "mods", name)
+
+
+def toolkit_mods(sim_root):
+    """The toolkit mods a game folder's sim runs (``sim\\toolkit-mods.txt``; env
+    ``FK_TOOLKIT_MODS``, comma-separated, overrides it), each one the toolkit has."""
+    env = os.environ.get("FK_TOOLKIT_MODS")
+    if env is not None:
+        names = [n.strip() for n in env.split(",")]
+    else:
+        try:
+            with open(os.path.join(sim_root, TOOLKIT_MODS_FILE), encoding="utf-8") as fh:
+                names = [ln.split("#", 1)[0].strip() for ln in fh]
+        except OSError:
+            return []
+    bad = [n for n in names if n and n not in TOOLKIT_MODS]
+    if bad:
+        raise SimError(f"{TOOLKIT_MODS_FILE}: no toolkit mod {', '.join(bad)} "
+                       f"(the toolkit has {', '.join(TOOLKIT_MODS)})")
+    return [n for n in names if n]
+
+
 def _link(src, dst):
     """A mod into the planner's mods folder: a folder as a junction (Windows) or a symlink, a
     zip as a hard link or, failing that, a copy."""
@@ -181,6 +210,7 @@ class Sim:
         name = _pack.name()
         mods_dir = os.path.join(self.write, "mods")
         shutil.rmtree(mods_dir, ignore_errors=True)        # links only: rmtree leaves their mods
+        own = toolkit_mods(self.root)
         if not name:
             # 3.4: a replica runs the shared save's built-in mods (sim\mods.json, written by
             # fk replica from the gateway's hello): a headless server's own default turns every
@@ -189,12 +219,17 @@ class Sim:
                 with open(os.path.join(self.root, "mods.json"), encoding="utf-8") as fh:
                     on = set(json.load(fh)["mods"])
             except (OSError, ValueError, KeyError, TypeError):
-                return []
+                if not own:
+                    return []
+                on = set(BUILT_IN + BUNDLED_21)    # the headless default: every bundled mod on
             os.makedirs(mods_dir)
+            for n in own:
+                _link(toolkit_mod_dir(n), os.path.join(mods_dir, n))
             with open(os.path.join(mods_dir, "mod-list.json"), "w", encoding="utf-8") as fh:
                 json.dump({"mods": [{"name": n, "enabled": n == "base" or n in on}
-                                    for n in BUILT_IN + BUNDLED_21]}, fh)
-            return [f"mods: {', '.join(sorted(on | {'base'}))}"]
+                                    for n in BUILT_IN + BUNDLED_21]
+                           + [{"name": n, "enabled": True} for n in own]}, fh)
+            return [f"mods: {', '.join(sorted(on | {'base'} | set(own)))}"]
         with open(_pack.path("catalog.json"), encoding="utf-8") as fh:
             want = [m.rsplit(" ", 1) for m in json.load(fh).get("mods") or ()]
         src = os.environ.get("FK_SIM_MODS") or _pack.facts().get("mods_dir")
@@ -229,6 +264,11 @@ class Sim:
         if missing:
             raise SimError(f"pack {name}: no {', '.join(missing)} in "
                            f"{src or 'its mod folder'} (FK_SIM_MODS, or mods_dir in its pack.json)")
+        for n in own:
+            if n not in listed:
+                _link(toolkit_mod_dir(n), os.path.join(mods_dir, n))
+                listed.append(n)
+                notes.append(f"the toolkit's {n}")
         with open(os.path.join(mods_dir, "mod-list.json"), "w", encoding="utf-8") as fh:
             json.dump({"mods": [{"name": n, "enabled": n in listed} for n in BUILT_IN]
                       + [{"name": n, "enabled": True} for n in listed if n not in BUILT_IN]}, fh)
@@ -1590,6 +1630,8 @@ def game_reads(args):
         return not [w for w in args[1:] if not w.startswith("--")]
     if args[0] in ("lab", "alone"):
         return "--measure" in args or "--list" in args
+    if args[0] == "spider":                         # 4.0.36: the spider's reads
+        return len(args) > 1 and args[1] in ("list", "state", "landed")
     return False
 
 
