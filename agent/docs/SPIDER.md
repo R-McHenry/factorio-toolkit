@@ -65,6 +65,34 @@ A spider stepping out of a pod is the one thing the mod does by itself. The item
 unit, the way a player steps out of the pod they rode down in. Nothing is made from nothing: the
 item becomes the unit.
 
+## Logistic robots to another planet
+
+A silo's request can't get logistic robots into a rocket, because roboports take every free
+robot first. The spider's hands can:
+
+1. `take NAME X,Y logistic-robot N` from a roboport or a chest;
+2. `board` and `launch`, then `drop ... --with logistic-robot=N` (or they ride down in its trunk);
+3. on the planet, `place` the roboport, then `put NAME X,Y logistic-robot N` into it.
+
+Its own roboport launches construction robots only. Logistic robots ride as cargo.
+
+## Exploring
+
+A walking spider generates the ground round it, and ore and other resources exist only on
+generated ground. On Vulcanus, a walk from 0,0 to 261,0 grew the generated ground from 81 to
+100 chunks (its east edge from chunk 4 to chunk 9), and the new ground held 31 more sulfuric acid
+geysers.
+
+Use `go` with straight points to explore: `--path` plans over generated ground only, and says
+"no path" for a goal beyond it.
+
+The chart is a separate matter. A headless server with no player connected charts nothing:
+radars and `force.chart()` queue requests (`is_chunk_requested_for_charting` is true) that are
+never processed. This held even on a vanilla 2.1.25 freeplay map running freely: 0 of 400
+chunks charted after 2,900 ticks. So it isn't the sim's stepped time. Whether a player who joins
+starts the charting has not been checked. What the spider finds,
+you see where you look (`fk look`, or `fk lua` reads of the generated ground).
+
 ## Times measured (a copy of the starter map, 2026-11-29)
 
 - walk: 8 tiles in a few seconds. With `--path`, 104 tiles took 105 waypoints and under 40 s

@@ -248,7 +248,8 @@ script.on_event(defines.events.on_script_path_request_finished, function(ev)
   storage.path_result = storage.path_result or {}
   if not ev.path then
     storage.path_result[job.label] = {ok = false, tick = game.tick,
-                                      why = ev.try_again_later and "pathfinder busy" or "no path"}
+                                      why = ev.try_again_later and "pathfinder busy" or
+                                        "no path (the pathfinder plans over generated ground only: to explore, walk straight, and the ground generates round the spider as it goes)"}
     return
   end
   -- every 6th waypoint and the last: the legs step over the small stuff between them

@@ -77,6 +77,18 @@ lab:
   copy (it has no thrusters). `drop` brought the spider down at Vulcanus 0,0, where it stepped
   out. Its hands emptied the pod container, its robots cleared 9 lichen trees, and it placed the
   roboport and a pole.
+- **Logistic robots** (marten, from the live landing: a silo's request never gets them, because
+  roboports take every free robot first): the spider took 20 logistic robots out of the kit
+  roboport by hand. They rode up with it and came down in the pod, and it put them into the
+  roboport it placed on Vulcanus, whose network then counted 20.
+- **Exploring:** a straight walk from Vulcanus 0,0 to 261,0 generated the ground round it, from
+  81 to 100 chunks, and the new ground held 31 more geysers. `--path` refuses a goal on ground
+  that isn't generated yet; its message now says to walk straight.
+- **Charting** (marten's TOOLKIT-LIMITS #14): nothing is charted on a headless server with no
+  player. `force.chart()` queues the request (`is_chunk_requested_for_charting` is true) and it
+  is never processed. A bare vanilla 2.1.25 freeplay map, running freely and not stepped,
+  charted 0 of 400 chunks in 2,900 ticks. So the stepped play is not the cause, and no toolkit
+  fix is known. Untested: whether a player who joins starts it.
 
 The test copy's silo, platform, power source and research were set up by script. Each is marked
 in the test's Lua as a lab liberty.
