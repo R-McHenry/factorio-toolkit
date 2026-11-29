@@ -84,6 +84,9 @@ data:extend{
       {type = "item", name = "engine-unit", amount = 10},
       {type = "item", name = "electronic-circuit", amount = 30},
       {type = "item", name = "battery", amount = 10},
+      -- a high natural cost so spiders stay a body, not the way to play
+      {type = "item", name = "raw-fish", amount = 100},
+      {type = "item", name = "wood", amount = 1000},
     },
     results = {{type = "item", name = NAME, amount = 1}},
   },

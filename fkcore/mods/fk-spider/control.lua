@@ -382,7 +382,7 @@ function I.clear(a)
   end
   local by, n = {}, 0
   for _, t in pairs(e.surface.find_entities_filtered{position = c, radius = r,
-                                                     type = {"tree", "simple-entity", "cliff"}}) do
+                                                     type = {"tree", "simple-entity", "cliff", "fish"}}) do
     if t.valid and not t.to_be_deconstructed() and t.order_deconstruction(e.force) then
       by[t.type] = (by[t.type] or 0) + 1
       n = n + 1

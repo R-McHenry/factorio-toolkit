@@ -1,3 +1,13 @@
+# 4.0.37: the spider costs 100 fish and 1000 wood more (2026-11-29)
+
+Rory wanted the crafting cost to be high, so that building more spiders doesn't become the way to
+play. The `fk-spider` recipe (mod 0.1.1) now also needs 100 raw fish and 1000 wood, on top of
+40 steel, 10 engines, 30 green circuits and 10 batteries. The kit spider is still free. `fk spider clear`
+now orders fish out too, so the spider's robots catch fish from water in reach the way they cut
+trees. Measured on the starter copy: one marked fish came back as 5 raw fish in the trunk within
+4 seconds, so 100 fish is 20 caught. There were 22 fish within 60 tiles of the test spot, and fish
+don't come back. Tests: test_spider's 12 pass.
+
 # 4.0.36: the robots' body: a small spider, the fk-spider mod and `fk spider` (2026-11-29)
 
 The swarm (agents playing one 2.1 Space Age save through `fk`) kept hitting jobs that need a
