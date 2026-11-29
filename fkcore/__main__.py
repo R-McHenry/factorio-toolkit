@@ -2902,6 +2902,11 @@ def main(argv=None):
     sm.add_argument("game")
     sm.add_argument("verb")
     sm.add_argument("rest", nargs=argparse.REMAINDER)
+    sp = sub.add_parser("spider", description="4.0.36: the robots' body, a small spider with a "
+                        "personal roboport (the fk-spider mod; fkcore.spider has every verb)")
+    sp.add_argument("game")
+    sp.add_argument("verb")
+    sp.add_argument("rest", nargs=argparse.REMAINDER)
     cm = sub.add_parser("commons", description="3.4: a shared save's board, claims and journal "
                         "(fkcore.commons), through its gateway")
     cm.add_argument("game")
@@ -3166,6 +3171,9 @@ def main(argv=None):
         return _read_terrain(a)
     if a.cmd == "catalog":
         return _catalog(a)
+    if a.cmd == "spider":
+        from . import spider
+        return spider.main(a.game, a.verb, list(a.rest))
     cat = Catalog.load()
     if a.cmd == "robots":
         return _robots(a, cat)

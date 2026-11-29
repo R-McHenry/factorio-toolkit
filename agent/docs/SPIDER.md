@@ -1,0 +1,81 @@
+# The spider: the robots' body (`fk spider`, toolkit 4.0.36)
+
+There is no player character. In a game with the **fk-spider** mod, the one body in the world is
+a small spider. It is a mobile roboport with free power of its own:
+
+| part | what it is |
+|---|---|
+| body | vanilla's spidertron body and legs, tinted blue, 1000 health. It walks at the spidertron's own speed on its autopilot and needs no fuel |
+| roboport | a personal roboport mk1: 10 construction robots at a time, construction radius 15. Robots launch only from what is in its trunk |
+| generator | 750 kW, free, with no fuel. It fills the roboport's 35 MJ buffer in under a minute |
+| trunk | 30 slots, plus 10 trash slots. It takes logistic requests and trash once the force has vehicle logistics |
+| weapons | none. It is a worker. Enemies are for turrets, or set `peaceful.lua` |
+| grid | 4x2, locked: no hand puts equipment in or takes it out |
+
+One comes free in the kit (`kit-spider`, east of the kit's roboport) with an empty trunk. Its first
+job is to take robots out of the kit's roboport. More come from the **fk-spider** technology
+(after robotics: 100 x red, green and blue). Its recipe is 40 steel, 10 engines, 30 green circuits
+and 10 batteries, about 385 plates. The same technology gives **vehicle logistics**, so a
+spider's requests and trash work. New spiders are named `spider-2`, `spider-3` and so on (their
+entity label), and every command takes that name.
+
+## Commands
+
+`GAME` is the design folder, as for every `fk` command. In a game folder, use
+`./fk sim game game spider ...`. Add `--json` after the verb for the mod's own answer.
+
+| command | what it does |
+|---|---|
+| `fk spider GAME list` / `state NAME` | where each spider is, its cargo, trash, robots (free of all), power and requests |
+| `fk spider GAME go NAME X,Y [X,Y ...]` | walks there on its own autopilot, through the points in turn. This takes game time: the game has to run |
+| `... go NAME X,Y --path` | asks the game's pathfinder for a way round water and sets the waypoints. `landed` shows the answer |
+| `... go ... --wait S` | waits up to S seconds of wall time until it gets there, then says how many game seconds it took. Use it on a running game |
+| `fk spider GAME stop NAME` | stands still |
+| `fk spider GAME take NAME X,Y ITEM N` | **hands**: moves N of ITEM from what stands at X,Y into the trunk. That can be a chest, a roboport (robots), a machine, a landed pod's container, a landing pad or a hub. It must be within reach: 10 tiles from the spider to the edge of the thing. `--entity E` picks one of several at X,Y |
+| `fk spider GAME put NAME X,Y ITEM N` | **hands**: moves ITEM from the trunk into it. `--inventory chest` (a `defines.inventory` name) picks the inventory, and `--trash` also empties the trash slots |
+| `fk spider GAME place NAME ITEM X,Y [--dir N/E/S/W]` | **places by hand** from its trunk, within reach, where the game's own build check allows it. It costs one ITEM |
+| `fk spider GAME clear NAME [X,Y] [--radius R]` | orders trees, rocks and cliffs there out for **its robots** (the area has to lie inside radius 15). The wood comes back to its trunk. Cliffs wait for cliff explosives in the trunk |
+| `fk spider GAME request NAME ITEM=MIN[:MAX] ...` | logistic requests: `-ITEM` drops one, `--clear` drops them all, and `--trash-unrequested on/off` sets the trash flag |
+| `fk spider GAME trash NAME ITEM ...` | robots take every ITEM away (a request of `0:0`) |
+| `fk spider GAME board NAME X,Y` | folds into the rocket of the silo at X,Y, within reach, trunk and trash with it. Each stack takes a slot, and so does the spider (10 slots) |
+| `fk spider GAME launch X,Y PLATFORM` | the silo's launch button: its rocket goes to that platform's hub. The platform must be over this planet |
+| `fk spider GAME drop PLATFORM X,Y [--with ITEM=N,...]` | a cargo pod from the platform's hub to the ground below at X,Y, carrying a spider and what `--with` names |
+| `fk spider GAME deploy SURFACE X,Y [--label L]` | a spider item in a landing pad or chest at X,Y steps out beside it as the unit |
+| `fk spider GAME landed` | the spiders that stepped out of pods, and the answers to `--path` |
+| `fk spider GAME grant X,Y [--surface S]` | the kit's free unit. This is a kickoff step, like the kit's roboport, not a move in play |
+| `fk spider GAME install` | turns the mod on for this folder's sim (`sim\toolkit-mods.txt`). Start the game again afterwards |
+
+## Riding to another planet
+
+The spider travels as an item, the way a player travels in a pod:
+
+1. **Up.** It walks to a rocket silo with a rocket ready, and `board` folds it into the rocket
+   with its load. Then `launch X,Y PLATFORM` sends the rocket to the hub. (The base's robots
+   might also take it up as an item by deconstructing it; nobody has tried that yet.)
+2. **Across.** The platform flies as platforms do. The mod plays no part in this.
+3. **Down.** Over the planet, `drop PLATFORM X,Y --with construction-robot=10,roboport=1,...`
+   sends a pod from the hub. With no landing pad, the pod lands on the ground as a container (the
+   ground start from the pods). When it lands, **the spider steps out** next to it. Its hands then
+   empty the container (`take NAME X,Y ITEM N`), and it starts the landing:
+   `clear` the trees, then `place` the first roboport and a pole, and its robots do the rest.
+
+   Into a landing pad, the spider stays an item until `deploy SURFACE X,Y`.
+
+A spider stepping out of a pod is the one thing the mod does by itself. The item turns into the
+unit, the way a player steps out of the pod they rode down in. Nothing is made from nothing: the
+item becomes the unit.
+
+## Times measured (a copy of the starter map, 2026-11-29)
+
+- walk: 8 tiles in a few seconds. With `--path`, 104 tiles took 105 waypoints and under 40 s
+- hands: 10 robots out of the kit roboport in one call. Reach is enforced: a chest 11 tiles off
+  is refused
+- robots: 13 ghosts (an assembler, an inserter, a chest, a pole, a provider chest, 8 belts)
+  built from its trunk within 30 s, 100 tiles from any roboport
+- requests: with vehicle logistics, poles went from 5 to 20 and inserters from 3 to 10, and 12
+  belts were trashed, inside the kit network in 40 s
+- craft: one more spider in an assembling machine 1 (10 s recipe), taken out by hand and placed
+- ride: board, launch to a platform's hub, drop to Vulcanus 0,0. It stepped out of the pod,
+  emptied the container by hand, cleared 9 lichen trees, and placed a roboport and a pole
+
+Each `fk spider` call takes about 2 s of wall time (Python start-up and one game call).
