@@ -79,6 +79,19 @@ class ParseTest(unittest.TestCase):
         with self.assertRaises(spider.SpiderError):
             spider.parse("fly", [])
 
+    def test_research_keeper(self):
+        self.assertEqual(spider.parse("research", ["mining-productivity,steel-plate-productivity", "--min", "5"])[:2],
+                         ("research", {"techs": ["mining-productivity", "steel-plate-productivity"], "min": 5}))
+        self.assertEqual(spider.parse("research", ["--off"])[:2], ("research", {"off": True}))
+        self.assertEqual(spider.parse("research", [])[:2], ("research", {}))
+        for bad in (["--min", "9"], ["x", "--off"]):
+            with self.assertRaises(spider.SpiderError):
+                spider.parse("research", bad)
+        out = spider.lines("research", {"ok": True, "keep": ["mining-productivity"], "min": 4,
+                                         "queue": ["mining-productivity-3"], "current": "mining-productivity-3",
+                                         "level": 5, "added": []})
+        self.assertIn("keeps mining-productivity with at least 4 queued", out[0])
+
     def test_json_flag_is_local(self):
         fn, a, loc = spider.parse("state", ["s1", "--json"])
         self.assertEqual((fn, a, loc["json"]), ("state", {"unit": "s1"}, True))

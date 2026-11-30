@@ -559,6 +559,102 @@ function I.landed(_)
   return J{ok = true, landed = storage.landed or {}, paths = storage.path_result or {}}
 end
 
+-- The research keeper. An infinite technology leaves the queue when a level completes, so a queue of
+-- them drains and the labs stand idle. When the queue is shorter than fk-research-min, the keeper
+-- adds the technologies named in fk-research-keep (comma-separated) to its back, the one the queue
+-- holds least first. Off while fk-research-keep is blank.
+local function keep_names()
+  local s = settings.global["fk-research-keep"].value
+  local out = {}
+  for w in string.gmatch(s or "", "[^,%s]+") do out[#out + 1] = w end
+  return out
+end
+
+-- "mining-productivity" -> its infinite stage ("mining-productivity-3"): the name itself if a
+-- technology has it, else the highest NAME-K there is
+local function tech_of(force, name)
+  if force.technologies[name] then return force.technologies[name] end
+  local best, bk = nil, -1
+  for k = 1, 20 do
+    local t = force.technologies[name .. "-" .. k]
+    if t and k > bk then best, bk = t, k end
+  end
+  return best
+end
+
+local function queue_names(force)
+  local out = {}
+  for _, t in pairs(force.research_queue or {}) do out[#out + 1] = t.name end
+  return out
+end
+
+local function keep(force)
+  local names = keep_names()
+  if #names == 0 then return {} end
+  local want = settings.global["fk-research-min"].value
+  local techs = {}
+  for _, n in ipairs(names) do
+    local t = tech_of(force, n)
+    if t and t.enabled and not t.researched then techs[#techs + 1] = t end
+  end
+  local added = {}
+  local stuck = {}
+  while #force.research_queue < want do
+    local held = {}
+    for _, q in pairs(queue_names(force)) do held[q] = (held[q] or 0) + 1 end
+    local pick, pn
+    for _, t in ipairs(techs) do
+      if not stuck[t.name] and (not pick or (held[t.name] or 0) < pn) then
+        pick, pn = t, held[t.name] or 0
+      end
+    end
+    if not pick then break end
+    local before = #force.research_queue
+    force.add_research(pick)
+    if #force.research_queue > before then
+      added[#added + 1] = pick.name
+    else
+      stuck[pick.name] = true
+    end
+  end
+  return added
+end
+
+local function keep_all()
+  for _, f in pairs(game.forces) do
+    if #f.players > 0 or f.name == "player" then keep(f) end
+  end
+end
+
+script.on_event(defines.events.on_research_finished, function(ev)
+  keep(ev.research.force)
+end)
+script.on_event(defines.events.on_research_cancelled, function(ev) keep(ev.force) end)
+script.on_event(defines.events.on_runtime_mod_setting_changed, function(ev)
+  if ev.setting == "fk-research-keep" or ev.setting == "fk-research-min" then keep_all() end
+end)
+script.on_nth_tick(3600, keep_all)
+
+-- fk spider GAME research [TECH,...] [--min N] [--off]: set the keeper and show the queue
+function I.research(a)
+  if a.off then
+    settings.global["fk-research-keep"] = {value = ""}
+  elseif a.techs then
+    local f = game.forces[a.force or "player"]
+    for _, n in ipairs(a.techs) do
+      if not tech_of(f, n) then return fail("no technology " .. n) end
+    end
+    settings.global["fk-research-keep"] = {value = table.concat(a.techs, ",")}
+  end
+  if a.min then settings.global["fk-research-min"] = {value = a.min} end
+  local f = game.forces[a.force or "player"]
+  local added = keep(f)
+  local cur = f.current_research
+  return J{ok = true, keep = keep_names(), min = settings.global["fk-research-min"].value,
+           queue = queue_names(f), added = added, current = cur and cur.name or nil,
+           level = cur and cur.level or nil}
+end
+
 local iface = {}
 for k, f in pairs(I) do
   iface[k] = function(args)

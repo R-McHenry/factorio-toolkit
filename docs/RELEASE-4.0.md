@@ -1,3 +1,32 @@
+# 4.0.38: the research keeper (2026-11-29)
+
+The swarm's research queue kept running dry. An infinite technology leaves the queue when a level
+finishes, and with 44 fast labs a 6-entry queue drained in about 10 game minutes. It happened 4
+times in one day, and the labs stood idle each time. Marten asked for a keeper in fk's mod (research
+by script is fair play there). The fk-spider mod (0.2.0) has two runtime-global settings:
+
+- `fk-research-keep`: comma-separated technology names; a base name means its infinite stage.
+  Blank means off.
+- `fk-research-min`: N, from 1 to 7 (default 4).
+
+On `on_research_finished`, `on_research_cancelled`, a change to either setting, and every 3600
+ticks, the mod adds those technologies to the back of the queue while it holds fewer than N. It
+picks the one the queue holds least first, and skips any that can't be added.
+`fk spider GAME research [TECH ...] [--min N] [--off]` sets the settings and shows the queue.
+
+Measured on the starter copy with 11 labs:
+
+- keeper off: mining productivity level 3 finished and the queue went from 1 to 0;
+- keeper on, `--min 3`: level 4 finished and the queue was back at 3 on the same read.
+
+Setting `researched = true` by script finishes a level without taking it out of the queue, so it
+can't stand in for labs in a test.
+
+Tests: test_spider, 13 pass.
+
+The swarm turns it on with `fk spider GAME research mining-productivity steel-plate-productivity`
+once its game has mod 0.2.0, which needs a restart of the server with the new mod.
+
 # 4.0.37: the spider costs 100 fish and 1000 wood more (2026-11-29)
 
 Rory wanted the crafting cost to be high, so that building more spiders doesn't become the way to
