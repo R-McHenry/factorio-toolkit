@@ -34,6 +34,10 @@ the mod's remote interface, one game call a command::
                                                      the kit's free unit (a kickoff step)
     fk spider GAME landed                            spiders that stepped out of pods; path results
     fk spider GAME install                           turn the mod on for this folder's sim
+    fk spider GAME research [TECH ...] [--min N] [--off]
+                                                     the research keeper: when the queue is
+                                                     shorter than N (4), it re-adds these
+                                                     (infinite) technologies; no TECH: show it
 
 ``--json`` after the verb prints the mod's answer as it is. Pure but for :func:`main`'s game call.
 """
@@ -53,7 +57,7 @@ REACH = 10
 DIRS = {"N": 0, "E": 4, "S": 8, "W": 12}
 
 VERBS = ("list", "state", "go", "stop", "request", "trash", "take", "put", "place", "clear",
-         "board", "launch", "drop", "deploy", "grant", "landed", "install")
+         "board", "launch", "drop", "deploy", "grant", "landed", "install", "research")
 
 
 class SpiderError(ValueError):
@@ -137,6 +141,22 @@ def parse(verb, rest):
     if verb == "install":
         _want(rest, 0, verb)
         return verb, {}, local
+    if verb == "research":
+        pos, opt = _opts(rest, flags=("--off",), valued=("--min",))
+        a = {}
+        techs = [t for w in pos for t in w.split(",") if t]
+        if opt.get("--off"):
+            if techs:
+                raise SpiderError("research: --off or TECH ..., not both")
+            a["off"] = True
+        elif techs:
+            a["techs"] = techs
+        if "--min" in opt:
+            m = opt["--min"]
+            if not m.isdigit() or not 1 <= int(m) <= 7:
+                raise SpiderError(f"research: --min is 1 to 7, got {m!r}")
+            a["min"] = int(m)
+        return verb, a, local
     if verb in ("state", "stop"):
         (name,) = _want(rest, 1, f"{verb} NAME")
         return verb, {"unit": name}, local
@@ -306,6 +326,15 @@ def lines(fn, d):
         return out
     if fn in ("state", "grant"):
         return unit_lines(d["unit"])
+    if fn == "research":
+        keep = d.get("keep") or []
+        cur = d.get("current")
+        out = [f"research keeper: {'keeps ' + ', '.join(keep) + ' with at least ' + str(d.get('min')) + ' queued' if keep else 'off'}",
+               f"  researching: {cur + ' level ' + str(d.get('level')) if cur else 'nothing'}",
+               f"  queue ({len(d.get('queue') or [])}): {', '.join(d.get('queue') or []) or 'empty'}"]
+        if d.get("added"):
+            out.append(f"  added now: {', '.join(d['added'])}")
+        return out
     if fn == "go":
         if d["asked"] == "path":
             return [f"go: asked the pathfinder for a way to {_num(d['goal'][0])},{_num(d['goal'][1])}; "

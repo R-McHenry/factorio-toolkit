@@ -46,6 +46,29 @@ entity label), and every command takes that name.
 | `fk spider GAME grant X,Y [--surface S]` | the kit's free unit. This is a kickoff step, like the kit's roboport, not a move in play |
 | `fk spider GAME install` | turns the mod on for this folder's sim (`sim\toolkit-mods.txt`). Start the game again afterwards |
 
+## The research keeper
+
+The mod also carries a small research keeper, which has nothing to do with the spider. An
+infinite technology (mining productivity 3 and on, steel plate productivity) leaves the research
+queue when a level finishes, so a queue of them drains and the labs stand idle. With the keeper
+on, whenever a level finishes (and once a minute anyway), the mod adds the named technologies back
+to the end of the queue until it holds at least N. A base name like `mining-productivity` means
+its infinite stage.
+
+| Command | What happens |
+|---|---|
+| `fk spider GAME research mining-productivity steel-plate-productivity --min 4` | turns it on with those technologies; the queue is topped up right away |
+| `fk spider GAME research` | shows the keeper, the current research and the queue |
+| `fk spider GAME research --min 6` | changes N alone (1 to 7, default 4) |
+| `fk spider GAME research --off` | turns it off; the queue keeps what it holds |
+
+These are two runtime-global mod settings, `fk-research-keep` (comma-separated names; blank means
+off) and `fk-research-min`, so they live in the save. A technology whose prerequisites aren't done
+is skipped. Measured on the starter copy with 11 labs: with the keeper off, mining productivity
+level 3 finished and the queue went from 1 to 0. With it on (`--min 3`), level 4 finished and the
+queue was back at 3 straight away (mining productivity 5, steel plate productivity, mining
+productivity 5).
+
 ## Riding to another planet
 
 The spider travels as an item, the way a player travels in a pod:
