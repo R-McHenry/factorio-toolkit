@@ -72,7 +72,7 @@ Changing the world besides the build:
 | `fk fresh X0,Y0,X1,Y1` | belts, inserters and crafters holding stale items taken up | |
 | `fk decon X0,Y0,X1,Y1 [--name E] [--cancel]` | the deconstruction planner, as you'd drag it | 14 |
 | `fk request X,Y\|KEY ITEM N` | an item request on a standing entity: robots bring N | |
-| `fk spider list\|state\|go\|take\|put\|place\|clear\|request\|trash\|board\|launch\|drop\|deploy ...` | `fk spider go kit-spider 110,0 --path`: the robots' body, a small spider with a personal roboport, its hands and its trunk (with the fk-spider mod; `SPIDER.md`) | |
+| `fk spider list\|state\|go\|stop\|request\|trash\|clear\|empty\|equip\|board\|launch\|drop\|deploy\|pods\|grant\|research ...` | `fk spider game request kit-spider roboport=1`: the robots' body, a vanilla spidertron with personal roboports and no hands; its robots move everything (no mod; `SPIDER.md`). `research` keeps the research queue topped up each game minute of a play | |
 | `fk merge . A,B --into C`, `fk chests-to-net . C PROV REQ`, `fk net-to-chests . C NET --provider P --requester R`, `fk split-to-chest . FACTORY NET NAME --at X,Y` | two factories become one where they stand; chests and nets swapped | |
 | `fk catalog learn NAME... \| --mod M \| --all-mods \| show [NAME] \| forget NAME` | a building the catalog lacks, read from the game (BUILDING.md, "Adding a machine") | |
 | `fk stage list\|insert\|edit\|check\|next\|done\|rebase\|drop\|reorder` | the staged plan (below) | |

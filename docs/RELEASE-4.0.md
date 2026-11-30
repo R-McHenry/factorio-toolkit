@@ -1,3 +1,66 @@
+# 4.0.39: the spider with no mod: a vanilla spidertron, no hands, and the keeper on fk's side (2026-11-29)
+
+The user turned down a mod in the swarm's game, because every joining client has to sync it. The
+user's design, relayed by marten:
+
+- a full vanilla spidertron;
+- its grid filled by script for the kit's one;
+- no hands: its robots do all the moving;
+- Lua placement from a landed pod only where nothing else can do it;
+- the research keeper on fk's side.
+
+**What changed:**
+
+- **The mod is gone.** That is `fkcore/mods/fk-spider` and the sim's toolkit-mod list (sim.py is
+  back to 4.0.35 but for its read rule and the keeper hook).
+- **`fkcore/spider.lua`** holds the commands as vanilla Lua functions. Each `fk spider` command
+  sends it, plus one call, as a console command (about 16 KB). Nothing is registered, and nothing is
+  kept in `storage`.
+- **Verbs:**
+  - list, state, go (straight legs; no pathfinder without its event), stop;
+  - request and trash;
+  - clear (trees, rocks, fish, cliffs) and empty (landed pods ordered out, so its robots carry
+    their contents into the trunk);
+  - equip (the kit's equipment as grid ghosts that robots fill);
+  - board, launch and drop;
+  - deploy (a spidertron placed from a landed pod, with that pod's construction robots);
+  - pods and grant.
+- **Gone:** take, put and place (hands), install, landed, and go --path.
+- **`board`** needs an empty trunk, because a spidertron item weighs 1000 kg, a whole rocket.
+- **The kit step** grants a vanilla spidertron with a fission reactor and two personal roboports,
+  and moves up to 10 construction robots out of the kit roboport's robot slots. Docked robots never
+  answer a request: 2 of 20 came in 45 s from a network with 11,485.
+- **`fkcore/research_keep.py`:** `sim\research-keep.json` and one game call at every game minute of
+  a play (`sim._time`). `fk spider GAME research ...` sets it and tops up at once.
+- **FAIR-PLAY "The spider"** now says: no hands, the robots move everything, and the Lua steps are
+  named.
+
+**Measured on a copy of the swarm's HEAD** (`juniper-coalline-158h`, no mod), as `agent\docs\SPIDER.md`
+lists:
+
+- grant with 10 robots taken from the kit roboport;
+- walking and requests;
+- trash, then board, then launch to swarm-1's hub, where it arrived with its grid;
+- drop on Vulcanus 156 tiles from any roboport, then deploy with 20 robots, then empty (the pod's
+  contents into the trunk);
+- building a roboport, a pole and 3 panels from ghosts;
+- equip filled by the base's robots;
+- the keeper putting a queue cut to 1 back to 4 in the next play minute.
+
+Test scaffolding: the second rocket's load was inserted into the hub, the platform was moved by
+script, and the equipment for equip was put in a storage chest.
+
+**What only a mod could do:**
+
+- a cheaper recipe or other stats;
+- the pathfinder;
+- stepping out the moment a pod lands;
+- the keeper acting in the tick a level ends.
+
+**Tests:** test_spider, 14 pass. The swarm adopts it with this toolkit and no mod: `fk spider game
+grant X,Y --label kit-spider --robots 10`, then `fk spider game research mining-productivity
+steel-plate-productivity`.
+
 # 4.0.38: the research keeper (2026-11-29)
 
 The swarm's research queue kept running dry. An infinite technology leaves the queue when a level

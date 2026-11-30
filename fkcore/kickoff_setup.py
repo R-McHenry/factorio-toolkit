@@ -31,10 +31,11 @@ Steps, each one RCON call (``fkcore.link``: 5 s, nothing registered):
    (Rory, 2026-10-30): the output chest of the circuit auto mall.
 3. **rules**: robot speed 1 and cargo 1 only, steam power and electronics granted (there is no
    character to unlock them by hand), every player a spectator, no crash site.
-4. **the spider** (4.0.36): with the fk-spider mod loaded, the kit's one free unit, ``kit-spider``,
-   east of the roboport (``SPIDER_AT``), built directly like the roboport: the robots' body
-   (``fkcore.spider``). Its trunk is empty; its hands take robots from the kit's roboport. Without
-   the mod the step says so and does nothing.
+4. **the spider** (4.0.39, no mod): the kit's one free unit, ``kit-spider``, a vanilla spidertron
+   east of the roboport (``SPIDER_AT``), built directly like the roboport, with a fission reactor
+   and two personal roboports in its grid: the robots' body (``fkcore.spider``). Up to
+   ``SPIDER_ROBOTS`` construction robots move from the kit roboport's robot slots into its trunk
+   (docked robots never answer a request). A map with a spidertron already gets none.
 
 Guarded by ``storage.kickoff_setup``: a second run on the same map refuses.
     python3 kickoff/setup_v1.py [--dry] [--pack seablock]   (FK_RCON_PORT / FK_RCON_PW_FILE as for
@@ -221,15 +222,24 @@ rcon.print(helpers.table_to_json(o))
 
 #: 4.0.36: where the kit's free spider stands (the nearest free ground to it)
 SPIDER_AT = (14, 4)
+#: 4.0.39: construction robots it takes out of the kit roboport (a personal roboport holds 10)
+SPIDER_ROBOTS = 10
 
-LUA_SPIDER = """
-if not remote.interfaces['fk-spider'] then rcon.print('no fk-spider mod in this game: no unit')
-elseif game.surfaces[1].count_entities_filtered{name = 'fk-spider'} > 0 then rcon.print('a spider stands already')
-else
-  local d = helpers.json_to_table(remote.call('fk-spider', 'grant', %s))
-  rcon.print(d.ok and ('kit-spider at ' .. d.unit.position.x .. ',' .. d.unit.position.y) or ('FAILED: ' .. tostring(d.why)))
-end
-"""
+LUA_SPIDER_ANY = "rcon.print(game.surfaces[1].count_entities_filtered{name = 'spidertron'})"
+
+
+def spider_step(r):
+    """The kit's free spider (``fkcore.spider`` grant). -> a line."""
+    from . import spider
+    if int(r.lua(LUA_SPIDER_ANY).strip() or 0) > 0:
+        return "a spidertron stands already: no kit spider"
+    d = json.loads(r.lua(spider.lua_call("grant", {"x": SPIDER_AT[0], "y": SPIDER_AT[1], "surface": 1,
+                                                   "label": "kit-spider",
+                                                   "robots": SPIDER_ROBOTS})).strip())
+    if not d.get("ok"):
+        return f"FAILED: {d.get('why')}"
+    p = d["unit"]["position"]
+    return f"kit-spider at {p['x']},{p['y']} with {d.get('robots', 0)} construction robots"
 
 
 def run(r, dry=False, pack=None):
@@ -241,8 +251,7 @@ def run(r, dry=False, pack=None):
                                                   json.dumps(p.get("tile", "landfill")))).strip()
         out["kit"] = r.lua(LUA_KIT % (q(CHESTS), q(p["kit"]), "true" if p["sb_items"] else "false",
                                       q(p["bootstrap"]))).strip()
-        out["spider"] = r.lua(LUA_SPIDER % q({"x": SPIDER_AT[0], "y": SPIDER_AT[1],
-                                               "surface": 1, "label": "kit-spider"})).strip()
+        out["spider"] = spider_step(r)
     out["rules"] = json.loads(r.lua(LUA_RULES % (q(p["research"]), "true" if dry else "false")))
     return out
 

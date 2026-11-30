@@ -33,14 +33,23 @@ The game's rules for this world, all in one place. The other docs are advice (`S
 
 ## The spider
 
-In a game with the fk-spider mod (`fk spider`, `SPIDER.md`):
+The body is a vanilla spidertron, with no mod (`fk spider`, `SPIDER.md`):
 
-- **What the spider does with its own reach, cargo and robots is fair.** Its hands take from and
-  put into what stands within its reach (10 tiles), it places items from its trunk by hand, its
-  robots build ghosts and clear trees and rocks from its trunk, and robots fill and empty it
-  through its requests. That is how a player's body acts, and the items it moves are real.
-- **It is the only body. There is no player character.** Nothing else carries items by hand; the
-  rule above on moving items by script holds everywhere the spider isn't doing it.
+- **What its robots do from its trunk is fair.** Its personal roboports' robots build ghosts from
+  its trunk, clear trees, rocks, fish and cliffs into it, and empty a landed pod into it. The
+  base's robots fill and empty it through its logistic requests and trash. The items are real.
+- **It has no hands.** Nothing is taken from or put into an entity by the spider itself, and
+  nothing is placed by hand.
+- **It is the only body. There is no player character.** The rule above on moving items by
+  script holds everywhere.
+- **A few named steps are Lua, because nothing in the game can do them.** They are:
+  - the kit's free spider (`grant`), its grid filled, with robots taken out of the kit
+    roboport's robot slots;
+  - the ride: folding into a rocket beside it, the silo's launch button, and a pod from a
+    platform's hub to the ground;
+  - placing a spidertron out of a landed pod, with the construction robots in that pod (`deploy`).
+
+  More spiders come from the vanilla recipe, and robots fill their grids (`equip`).
 - Cliffs near it still go only with cliff explosives in its trunk.
 
 ## Seeing the world

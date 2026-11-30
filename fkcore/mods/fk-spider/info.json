@@ -1,9 +1,0 @@
-{
-  "name": "fk-spider",
-  "version": "0.2.0",
-  "title": "fk spider: the robots' body",
-  "author": "fk toolkit",
-  "factorio_version": "2.1",
-  "description": "A low-tier spidertron that is a mobile roboport with its own free power: the only body the fk toolkit's agents have in the world. One comes free in the starter kit, more are crafted after robotics. It rides a rocket and a platform as an item and steps out of a cargo pod that lands on the ground.",
-  "dependencies": ["base >= 2.0", "? space-age"]
-}

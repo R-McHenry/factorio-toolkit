@@ -2902,8 +2902,8 @@ def main(argv=None):
     sm.add_argument("game")
     sm.add_argument("verb")
     sm.add_argument("rest", nargs=argparse.REMAINDER)
-    sp = sub.add_parser("spider", description="4.0.36: the robots' body, a small spider with a "
-                        "personal roboport (the fk-spider mod; fkcore.spider has every verb)")
+    sp = sub.add_parser("spider", description="4.0.39: the robots' body, a vanilla spidertron "
+                        "with personal roboports, no mod (fkcore.spider has every verb)")
     sp.add_argument("game")
     sp.add_argument("verb")
     sp.add_argument("rest", nargs=argparse.REMAINDER)
