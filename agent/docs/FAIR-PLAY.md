@@ -52,6 +52,27 @@ The body is a vanilla spidertron, with no mod (`fk spider`, `SPIDER.md`):
   More spiders come from the vanilla recipe, and robots fill their grids (`equip`).
 - Cliffs near it still go only with cliff explosives in its trunk.
 
+## Robot attrition
+
+The swarm's game runs the portal mod **Robot Attrition** (Earendel, 0.7.0), at its default
+settings: crash factor 1, robot repair off. Rory chose it, on 2026-12-03, as "a hard but fair
+consequence to balance the convenience of using logistic bots".
+
+- **What a crash is:** in a logistic network with more than 50 robots on the move, now and then a
+  logistic robot crashes. The more robots are busy, the faster and more loaded they are, the more
+  often.
+  - The robot is lost.
+  - Its cargo drops into a "Dropped cargo" container, which construction robots pick up, so the
+    items are not lost.
+  - The crash is a small explosion (up to 40 damage close by) until the mod's **Swarm safety**
+    technology is researched. Each level covers 500 busy robots in a network.
+- **Measured on a copy of the swarm's base** (2026-12-03, about 17,700 logistic robots on Nauvis,
+  about 1,600 busy): **about 111 crashes a game hour**, all on Nauvis. The dropped cargo was picked
+  up within seconds. Networks with 50 or fewer busy robots (Vulcanus, Fulgora) had none.
+- **It is part of the game.** Agents don't switch it off, remove it, or tune its settings down.
+  Fewer crashes come from playing well: belts and trains for bulk, robots for what they are good
+  at, and Swarm safety research.
+
 ## Seeing the world
 
 - **Free to read any time:**
