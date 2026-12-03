@@ -103,6 +103,55 @@ def _link(src, dst):
         shutil.copyfile(src, dst)
 
 
+#: 4.1.1: portal mods a game folder's sim runs beside the built-in ones (``sim\portal-mods.txt``:
+#: ``NAME [VERSION]`` a line). Their zips stay where the Factorio client's mod manager puts a
+#: portal download (``FK_PORTAL_MODS``, else ``%APPDATA%\Factorio\mods``) and are hard-linked into
+#: the sim's mods folder, never copied: a portal mod's licence may limit redistribution
+PORTAL_MODS_FILE = "portal-mods.txt"
+
+
+def portal_mods_dir():
+    env = os.environ.get("FK_PORTAL_MODS")
+    if env:
+        return env
+    return os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "Factorio", "mods")
+
+
+def portal_mods(sim_root):
+    """-> [(name, version or None)] from ``sim\\portal-mods.txt`` (none: [])."""
+    try:
+        with open(os.path.join(sim_root, PORTAL_MODS_FILE), encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return []
+    out = []
+    for ln in text.splitlines():
+        w = ln.split("#", 1)[0].split()
+        if w:
+            out.append((w[0], w[1] if len(w) > 1 else None))
+    return out
+
+
+def portal_zip(name, version, src):
+    """The zip of ``name`` (``version``, else the newest) in ``src``, or None."""
+    have = sorted(os.listdir(src)) if os.path.isdir(src) else []
+    if version:
+        f = f"{name}_{version}.zip"
+        return f if f in have else None
+    got = [f for f in have if f.startswith(f"{name}_") and f.endswith(".zip")
+           and re.fullmatch(r"\d+\.\d+\.\d+", f[len(name) + 1:-4])]
+    return max(got, key=_mod_version) if got else None
+
+
+def _link_portal(src, dst):
+    """A portal mod's zip into the sim's mods folder as a hard link only (no copy)."""
+    try:
+        os.link(src, dst)
+    except OSError as exc:
+        raise SimError(f"could not hard-link {src} into {os.path.dirname(dst)} ({exc}); a portal "
+                       "mod is linked, never copied: put FK_PORTAL_MODS on the same drive") from None
+
+
 def _free_port(kind=socket.SOCK_STREAM):
     with socket.socket(socket.AF_INET, kind) as s:
         s.bind(("127.0.0.1", 0))
@@ -171,6 +220,24 @@ class Sim:
                 fh.write(os.urandom(12).hex())
         return self._mods()
 
+    def _link_portal_mods(self, mods_dir, portal):
+        """4.1.1: ``sim\\portal-mods.txt``'s zips hard-linked into ``mods_dir``. -> their names
+        with versions (``robot_attrition 0.7.0``)."""
+        src = portal_mods_dir()
+        out, missing = [], []
+        for n, ver in portal:
+            z = portal_zip(n, ver, src)
+            if z is None:
+                missing.append(f"{n} {ver or ''}".strip())
+                continue
+            _link_portal(os.path.join(src, z), os.path.join(mods_dir, z))
+            out.append(n)
+        if missing:
+            raise SimError(f"{PORTAL_MODS_FILE}: no {', '.join(missing)} in {src} (download it from "
+                           "the mod portal there, e.g. with the game's mod manager; FK_PORTAL_MODS "
+                           "names another folder)")
+        return out
+
     def _mods(self):
         """3.0: the run's pack's mods (``fkcore.pack``: FK_PACK or the game folder's ``pack``
         file), as its catalog lists them: the built-in ones it names on and the rest off, and
@@ -181,6 +248,7 @@ class Sim:
         name = _pack.name()
         mods_dir = os.path.join(self.write, "mods")
         shutil.rmtree(mods_dir, ignore_errors=True)        # links only: rmtree leaves their mods
+        portal = portal_mods(self.root)
         if not name:
             # 3.4: a replica runs the shared save's built-in mods (sim\mods.json, written by
             # fk replica from the gateway's hello): a headless server's own default turns every
@@ -189,12 +257,16 @@ class Sim:
                 with open(os.path.join(self.root, "mods.json"), encoding="utf-8") as fh:
                     on = set(json.load(fh)["mods"])
             except (OSError, ValueError, KeyError, TypeError):
-                return []
+                if not portal:
+                    return []
+                on = set(BUILT_IN + BUNDLED_21)    # the headless default: every bundled mod on
             os.makedirs(mods_dir)
+            names = self._link_portal_mods(mods_dir, portal)
             with open(os.path.join(mods_dir, "mod-list.json"), "w", encoding="utf-8") as fh:
                 json.dump({"mods": [{"name": n, "enabled": n == "base" or n in on}
-                                    for n in BUILT_IN + BUNDLED_21]}, fh)
-            return [f"mods: {', '.join(sorted(on | {'base'}))}"]
+                                    for n in BUILT_IN + BUNDLED_21]
+                           + [{"name": n, "enabled": True} for n in names]}, fh)
+            return [f"mods: {', '.join(sorted(on | {'base'}) + names)}"]
         with open(_pack.path("catalog.json"), encoding="utf-8") as fh:
             want = [m.rsplit(" ", 1) for m in json.load(fh).get("mods") or ()]
         src = os.environ.get("FK_SIM_MODS") or _pack.facts().get("mods_dir")

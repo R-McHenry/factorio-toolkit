@@ -1,3 +1,48 @@
+# 4.1.1: portal mods in a sim: Robot Attrition (2026-12-03)
+
+Rory, 2026-12-03, on the swarm's game: "Use the portal mod" (Robot Attrition by Earendel, 0.7.0,
+as "a hard but fair consequence to balance the convenience of using logistic bots").
+
+**How it loads:** a game folder lists portal mods in `sim\portal-mods.txt`, as `NAME [VERSION]` a
+line. The sim hard-links each zip from where the Factorio client's mod manager puts a portal
+download (`FK_PORTAL_MODS`, else `%APPDATA%\Factorio\mods`). The built-in mods stay on, and the
+mod's settings stay at their defaults (no mod-settings.dat). A zip is linked, never copied: if a
+link can't be made, the sim stops. The mod's licence (Limited Distribution Only) is respected
+that way, and no copy goes into the swarm's commons or a repo. Tests: tests/test_portal_mods.py.
+
+**The mod**, 0.7.0, SHA-1 `137863c84a45d76c562ea7a8b1a13d6c5d477f0c` (as the portal lists it);
+read before use:
+
+- **Settings:** `robot-attrition-factor` (runtime-global, default 1, 0.001 to 1000) and
+  `robot-attrition-repair` (startup, default "Disabled").
+- **When it acts:** every 10 ticks, in each logistic network with more than 50 robots on the
+  move, crashes build up at about factor × 1e-6 per busy robot per tick, weighted by its speed ×
+  (items carried + 0.5).
+- **A crash:**
+  - the robot dies;
+  - its cargo goes into a "Dropped cargo" container marked for deconstruction;
+  - an explosion does 40 damage within 0.5 tiles, falling to 5 at 3.5 tiles, unless the mod's
+    "Swarm safety" technology covers the network: 500 busy robots per researched level, after
+    logistic-system; logistic and utility science, 100·L² units.
+- **Which forces:** it watches only forces that have players. The swarm's has 1, disconnected,
+  which counts.
+- **Robot speed:** robots faster than 0.06 tiles a tick get a little slower (vanilla's 0.05 is
+  untouched).
+
+**Measured on a copy of the swarm's HEAD `wren-liqmall-live`** (tick 53,773,200, about 249h; 32.9
+game minutes):
+
+- **Robots:** 17,747 logistic robots on Nauvis, about 1,600 busy.
+- **Crashes:** 61, all on Nauvis, about **111 a game hour** (24 in the first 15 minutes, 49 by
+  27.8, 12 in a 5-minute stretch). Vulcanus and Fulgora had none: their networks have fewer than
+  50 busy robots.
+- **Containers:** of 12 crashes in 5 minutes, 5 left a container (3 or 4 steel plates or stone;
+  a robot with nothing in its hands leaves none). They were around the bus and the mines (x 446
+  to 832, y 21 to 112). Construction robots took each one within 0 to 6 game seconds, and none was
+  left standing.
+- **Damage:** at the end, 1 of 59,338 entities was damaged (a medium pole), with 373 repair packs
+  in the network.
+
 # 4.1.0: quality is part of an item's identity; `fk quality`; `fk plan` takes modules and beacons; facts read from 2.1.25 (2026-12-02)
 
 Rory, 2026-12-02: fix the old facts about not supporting modules and beacons, make quality part
