@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from . import facts as _facts
+from . import quality as _quality
 from .catalog import FUEL_USE_W, FUEL_VALUE_J, HEAT_W, MINING_TIME, REACTOR_FUEL_S, STEAM_PER_S
 from .fragments import FragmentError, bus_check, bus_ports
 
@@ -106,41 +107,67 @@ def _only(params, allowed):
             "s" if len(extra) > 1 else "", ", ".join(extra), ", ".join(allowed) or "none"))
 
 
+def _quality_word(word, what):
+    """(name, quality) of a ``recipe=`` or ``entity=`` word (``iron-gear-wheel@rare``)."""
+    name, q = _quality.split(word)
+    if not _quality.is_quality(q):
+        raise TemplateError(f"{what}={word}: {q} is no quality ({', '.join(_quality.names())})")
+    return name, q
+
+
 def _crafter(cat, local, machine, recipe, fuel=None):
-    if not cat.has_recipe(recipe):
-        raise TemplateError(f"unknown recipe {recipe}")
-    if not cat.has_entity(machine):
-        raise TemplateError(f"unknown machine {machine}")
-    speed = cat.entity(machine).get("crafting_speed")
+    """4.1: ``recipe`` and ``machine`` may carry a quality (``iron-gear-wheel@rare``,
+    ``assembling-machine-3@legendary``). The recipe's quality keys what it needs and makes
+    (``fkcore.quality``), the machine's sets its speed; both go in ``extra`` (``recipe_quality``,
+    ``quality``) for the paste, and ``prototype`` and ``recipe`` stay the game's names."""
+    rname, rq = _quality_word(recipe, "recipe")
+    mname, mq = _quality_word(machine, "machine")
+    if not cat.has_recipe(rname):
+        raise TemplateError(f"unknown recipe {rname}")
+    if not cat.has_entity(mname):
+        raise TemplateError(f"unknown machine {mname}")
+    speed = cat.entity(mname).get("crafting_speed")
     if speed is None:
-        raise TemplateError(f"{machine} does not craft")
+        raise TemplateError(f"{mname} does not craft")
+    if rq != _quality.NORMAL and (_facts.load()["recipes"].get(rname) or {}).get(
+            "can_set_quality") is False:
+        raise TemplateError(f"recipe={recipe}: the game sets {rname} at normal quality only (its "
+                            "ingredients are fluids); quality modules roll its products up")
+    speed = _quality.machine_speed(machine, speed)
     needs, makes = cat.recipe_rates(recipe, speed)
-    f = _facts.entity(machine)
+    f = _facts.entity(mname)
     # 3.0: a machine's built-in productivity (a foundry's or an electromagnetic plant's +50%,
     # the game's effect_receiver.base_effect), on the recipes that take productivity
     bonus = float((f.get("base_effect") or {}).get("productivity") or 0.0)
-    if bonus and recipe in PRODUCTIVE:
+    if bonus and rname in PRODUCTIVE:
         makes = {k: v * (1.0 + bonus) for k, v in makes.items()}
     if fuel is not None:
-        needs[fuel] = needs.get(fuel, 0.0) + _fuel_rate(machine, fuel)
+        needs[fuel] = needs.get(fuel, 0.0) + _fuel_rate(mname, fuel)
     extra = {}
+    if mq != _quality.NORMAL:
+        extra["quality"] = mq
+    if rq != _quality.NORMAL:
+        extra["recipe_quality"] = rq
     # 4.0.28 (Rory 11-24, Gleba): an ingredient or fuel that spoils inside the machine comes out
     # of its output as what it spoils into (measured on the lab: spoiled mash and nutrients in a
     # biochamber's output), so the machine may drive that item; at 0/s, since how much spoils
-    # depends on how fresh its inputs are
-    spoiled = sorted({r for i in needs for r in (_facts.spoil_result(i),) if r})
+    # depends on how fresh its inputs are (4.1: at the ingredient's quality)
+    spoiled = sorted({_quality.key(r, _quality.quality_of(i)) for i in needs
+                      for r in (_facts.spoil_result(_quality.base(i)),) if r})
     for r in spoiled:
         makes.setdefault(r, 0.0)
     if spoiled:
         extra["spoils"] = spoiled
     cats = f.get("crafting_categories")
-    category = cat.recipe(recipe).get("category")
-    if cats and category and category not in cats:
+    category = cat.recipe(rname).get("category")
+    # 4.1: 2.1 gives a recipe several categories (facts.json); the catalog's one counts too
+    if cats and category and _facts.crafts(mname, rname, category) is False:
         # 3.0: a check, never a gate (a catalog may lag the game, a mod may add a category)
-        extra["checks"] = [("wrong-category", f"{machine} doesn't craft {recipe}: it is a "
-                                              f"{category} recipe, and {machine} crafts "
+        which = " or ".join(_facts.recipe_categories(rname, category))
+        extra["checks"] = [("wrong-category", f"{mname} doesn't craft {rname}: it is a "
+                                              f"{which} recipe, and {mname} crafts "
                                               f"{', '.join(cats)}")]
-    return MSpec(local, machine, recipe, needs, makes, frozenset(needs), extra=extra)
+    return MSpec(local, mname, rname, needs, makes, frozenset(needs), extra=extra)
 
 
 def _burner(machine):
@@ -575,7 +602,8 @@ def lab_row(params, cat):
     takes one of each pack in T seconds, so ``rate=2/min`` for 30 s. Labs with a rate hold the
     science rows back when they can't keep up, and ``n=auto`` sizes them to take what comes."""
     _only(params, ("n", "rate"))
-    packs = science_packs(cat)
+    # 4.1: a lab takes a pack at any quality (the game's labs do)
+    packs = frozenset(k for p in science_packs(cat) for k in _quality.every(p))
     rate = _rate(params, "rate")
     return [MSpec(f"m{k}", "lab", None, {}, {}, packs, sink=True, drain=rate,
                   extra={} if rate is None else {"each": True})
@@ -642,9 +670,9 @@ def chest(params, cat):
         # infinity (47-cleanpaste, 3.2.2): a god-mode source where things are free (the lab): the
         # stand-in mine or feed the design itself declares, so a paste lays it and a diff knows
         # it (the T6 flower's stands were requesters swapped by Lua after every apply)
-        items = [i.strip() for i in str(params.get("item", "")).split(",") if i.strip()]
+        items = [_canon(i.strip()) for i in str(params.get("item", "")).split(",") if i.strip()]
         if not items:
-            items = [_word(params, "item")]
+            items = [_canon(_word(params, "item"))]
         extra = {"role": role}
         if limit is not None:
             extra["limit"] = limit
@@ -656,11 +684,19 @@ def chest(params, cat):
             extra["trash"] = True
         return [MSpec("c0", proto, None, {}, {it: INF if rate is None else rate for it in items},
                       frozenset(), source=rate is None, extra=extra)]
-    takes = None if "item" not in params else frozenset([_word(params, "item")])
+    takes = None if "item" not in params else frozenset([_canon(_word(params, "item"))])
     extra = {"role": role}
     if limit is not None:
         extra["limit"] = limit
     return [MSpec("c0", proto, None, {}, {}, takes, sink=True, drain=rate, extra=extra)]
+
+
+def _canon(item):
+    """4.1: an item key as the model keys it (``iron-plate@normal`` is ``iron-plate``)."""
+    try:
+        return _quality.canon(item)
+    except _quality.QualityError as exc:
+        raise TemplateError(str(exc)) from None
 
 
 def _hold_chest(params, roles):
@@ -692,7 +728,7 @@ def turret_row(params, cat):
     """``TurretRow<n, ammo=firearm-magazine>``: n gun turrets taking ammo (a sink)."""
     _only(params, ("n", "ammo"))
     ammo = _word(params, "ammo", "firearm-magazine")
-    return [MSpec(f"m{k}", "gun-turret", None, {}, {}, frozenset([ammo]), sink=True)
+    return [MSpec(f"m{k}", "gun-turret", None, {}, {}, frozenset([_canon(ammo)]), sink=True)
             for k in range(_int(params, "n"))]
 
 
@@ -850,24 +886,34 @@ def machines(kind, params, cat):
         raise TemplateError(f"unknown template {kind}") from None
     out = fn(params, cat)
     if params.get("modules") is not None:
-        out = with_modules(out, params["modules"])
+        out = with_modules(out, params["modules"], cat)
     return out
 
 
-def with_modules(specs, modules):
+def with_modules(specs, modules, cat=None):
     """``modules=speed-module`` fills every slot of each machine; ``modules=a|b`` names them slot by
     slot. A machine's needs and makes scale with the modules' speed, its makes with their
     productivity; ``extra["modules"]`` is the list the paste requests (``expand``). The machines
-    with no slots (an assembling-machine-1, a burner furnace, a chest) are left as they are."""
+    with no slots (an assembling-machine-1, a burner furnace, a chest) are left as they are.
+
+    4.1: a module may carry a quality (``quality-module-3@legendary``): its effects are the
+    game's at that quality (``fkcore.quality.module_effects``). The modules' quality effect (a
+    quality module's plus, a speed module's minus) rolls the machine's item products up
+    (``roll_makes``): ``iron-gear-wheel`` at 10% comes out 90% ``iron-gear-wheel``, 9%
+    ``iron-gear-wheel@uncommon`` and so on, each its own item. ``extra["quality_effect"]`` is the
+    effect and ``extra["unrolled"]`` the makes before the roll, for beacons (``elaborate``)."""
     words = [str(w) for w in (modules if isinstance(modules, list) else [modules])]
     for w in words:
-        if w not in MODULE_EFFECTS:
+        name, q = _quality.split(w)
+        if name not in MODULE_EFFECTS or not _quality.is_quality(q):
             raise TemplateError(f"modules={w}: not a module (speed-module, productivity-module, "
-                                "efficiency-module, or their -2 / -3)")
+                                "efficiency-module, quality-module, or their -2 / -3, each at a "
+                                "quality: quality-module-3@rare)")
     slotted = [s for s in specs if MODULE_SLOTS.get(s.prototype)]
     if not slotted:
         raise TemplateError(f"modules={'|'.join(words)}: {specs[0].prototype if specs else 'it'} has "
                             "no module slots (" + ", ".join(sorted(MODULE_SLOTS)) + " have)")
+    fluid = cat.is_fluid if cat is not None else (lambda _n: False)
     for s in slotted:
         slots = MODULE_SLOTS[s.prototype]
         mods = words * slots if len(words) == 1 else words
@@ -876,17 +922,63 @@ def with_modules(specs, modules):
         # 47-cleanpaste: the game refuses a productivity module on a recipe that takes no
         # productivity (rail, a machine, a module): the paste's request for it stood unfilled
         # and the model counted its bonus. Left out, with a check (never a gate)
-        refused = [m for m in mods if MODULE_EFFECTS[m][1] > 0] \
-            if s.recipe and s.recipe not in PRODUCTIVE else []
+        refused = [m for m in mods if _quality.module_effects(m).get("productivity", 0) > 0]             if s.recipe and s.recipe not in PRODUCTIVE else []
         if refused:
-            mods = [m for m in mods if MODULE_EFFECTS[m][1] <= 0]
+            mods = [m for m in mods if _quality.module_effects(m).get("productivity", 0) <= 0]
             s.extra = dict(s.extra, checks=list(s.extra.get("checks") or ()) + [(
                 "module-refused", f"{s.prototype} on {s.recipe}: the game takes no productivity "
                 f"there, so its {len(refused)} {refused[0]} are left out (speed or efficiency "
                 "modules go in)")])
-        speed = max(0.2, 1 + sum(MODULE_EFFECTS[m][0] for m in mods))
-        prod = 1 + sum(MODULE_EFFECTS[m][1] for m in mods)
+        # 4.1: the same for quality: a machine (a lab, a beacon) or a recipe that takes no
+        # quality effect refuses a quality module
+        if not _takes_quality(s):
+            refused = [m for m in mods if _quality.module_effects(m).get("quality", 0) > 0]
+            if refused:
+                mods = [m for m in mods if _quality.module_effects(m).get("quality", 0) <= 0]
+                s.extra = dict(s.extra, checks=list(s.extra.get("checks") or ()) + [(
+                    "module-refused", f"{s.prototype}" + (f" on {s.recipe}" if s.recipe else "")
+                    + f": the game takes no quality effect there, so its {len(refused)} "
+                    f"{refused[0]} are left out")])
+        effects = [_quality.module_effects(m) for m in mods]
+        speed = max(0.2, 1 + sum(e.get("speed", 0.0) for e in effects))
+        prod = 1 + sum(e.get("productivity", 0.0) for e in effects)
         s.needs = {i: r * speed for i, r in s.needs.items()}
         s.makes = {i: r * speed * prod for i, r in s.makes.items()}
         s.extra = dict(s.extra, modules=list(mods))
+        qeff = sum(e.get("quality", 0.0) for e in effects) if _takes_quality(s) else 0.0
+        if qeff:
+            s.extra["quality_effect"] = round(qeff, 6)
+            s.extra["unrolled"] = dict(s.makes)
+            s.makes = roll_makes(s.makes, qeff, fluid)
     return specs
+
+
+def _takes_quality(s):
+    """The machine and its recipe take a quality effect (``allowed_effects``; a machine the facts
+    don't know is taken to)."""
+    allowed = _facts.entity(s.prototype).get("allowed_effects")
+    if allowed is not None and "quality" not in allowed:
+        return False
+    if s.recipe:
+        effects = (_facts.load()["recipes"].get(s.recipe) or {}).get("effects")
+        if effects is not None and "quality" not in effects:
+            return False
+    return True
+
+
+def roll_makes(makes, effect, fluid=lambda _n: False):
+    """4.1: ``makes`` with every item product rolled by a quality ``effect`` (0.1 is 10%): each
+    key's rate spread over its quality and the ones above it (``fkcore.quality.roll``). Fluids
+    and an unbounded source stay as they are. A net effect at or below 0 rolls nothing."""
+    if effect <= 0:
+        return dict(makes)
+    out = {}
+    for k, r in makes.items():
+        name, q = _quality.split(k)
+        if fluid(name) or r == INF:
+            out[k] = out.get(k, 0.0) + r
+            continue
+        for q2, p in _quality.roll(q, effect).items():
+            k2 = _quality.key(name, q2)
+            out[k2] = out.get(k2, 0.0) + r * p
+    return out

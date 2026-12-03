@@ -16,9 +16,17 @@ use the game link, and only with FK_LINK=on)
                                           of several sealed modules the one named like the file,
                                           else --module NAME
     plan ITEM RATE | plan ITEM --machines N [--asm A] [--furnace F] [--mining-productivity L]
-         [--recipe ITEM=RECIPE,...] [--raw ITEM,...]
+         [--recipe ITEM=RECIPE,...] [--raw ITEM,...] [--modules M[|M...]]
+         [--beacons N --beacon M]
                                           the other way round: the machines, furnaces and
-                                          drills a rate takes, per item of its recipe tree
+                                          drills a rate takes, per item of its recipe tree;
+                                          modules (at a quality: productivity-module-3@rare)
+                                          in every crafter with slots, N beacons around each
+    quality ITEM RATE [--to legendary] [--from normal] [--top Q] [--machine M@Q]
+            [--modules M] [--final-modules M] [--recycler-modules M] [--once]
+                                          the quality calculator: crafters with quality modules,
+                                          recyclers on what comes out below --to, per quality,
+                                          and the input that RATE of ITEM at --to or above takes
     layout FILE.fk [--render]             expand placed instances into FILE.fkp (the writer
                                           refuses a layout that breaks an invariant)
     compact FILE.fk [MODULE ...] [--write] [--world] [--build FKB --loop N]
@@ -2493,13 +2501,30 @@ def _robots(a, cat):
     return _world(a, cat, "robots", body)
 
 
+def _quality_plan(a, cat):
+    """``quality ITEM RATE`` (4.1, fkcore.qualityplan): the quality calculator."""
+    from . import qualityplan
+    try:
+        rate = plan.parse_rate(a.rate)
+        p = qualityplan.plan_quality(
+            cat, a.item, rate, target=a.to, source=a.frm, top=a.top, machine=a.machine,
+            modules=a.modules, final_modules=a.final_modules, recycler=a.recycler,
+            recycler_modules=a.recycler_modules, recipe=a.recipe, once=a.once)
+    except (plan.PlanError, qualityplan.QualityPlanError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(qualityplan.report(p))
+    return 0
+
+
 def _plan(a, cat):
     """``plan ITEM RATE`` or ``plan ITEM --machines N`` (fkcore.plan): Rory, 2026-10-21, asked
     whether an agent can easily work out how many miners 15 blue science assemblers need."""
     try:
         rate = None if a.rate is None else plan.parse_rate(a.rate)
         p = plan.plan(cat, a.item, rate, a.machines, a.asm, a.furnace, a.mining_productivity,
-                      plan.parse_recipes(a.recipe), [x for x in a.raw.split(",") if x])
+                      plan.parse_recipes(a.recipe), [x for x in a.raw.split(",") if x],
+                      modules=a.modules, beacons=a.beacons, beacon=a.beacon)
     except plan.PlanError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -2689,6 +2714,34 @@ def main(argv=None):
                     help="make ITEM with RECIPE (petroleum-gas=advanced-oil-processing)")
     pl.add_argument("--raw", default="", metavar="ITEM,...",
                     help="items that come in from elsewhere: not planned further")
+    pl.add_argument("--modules", default=None, metavar="MODULE[|MODULE...]",
+                    help="modules in every crafter with slots (speed-module-3, "
+                         "productivity-module-3@rare, or slot by slot a|b|c|d)")
+    pl.add_argument("--beacons", type=int, default=0, metavar="N",
+                    help="beacons around every crafter (with --beacon MODULE, two each)")
+    pl.add_argument("--beacon", default=None, metavar="MODULE")
+    qp = sub.add_parser("quality", description="the quality calculator: crafters, recyclers "
+                        "and input for a rate of an item at a quality (fkcore.qualityplan)")
+    qp.add_argument("item")
+    qp.add_argument("rate", help="1/s, 60/min or 0.5/h of the item at --to or above")
+    qp.add_argument("--to", default="legendary", help="the target quality (default legendary)")
+    qp.add_argument("--from", dest="frm", default="normal",
+                    help="the ingredients' quality (default normal)")
+    qp.add_argument("--top", default=None,
+                    help="the highest quality the force has unlocked (default: all)")
+    qp.add_argument("--machine", default=None,
+                    help="the crafter, at a quality: assembling-machine-3@legendary (default: "
+                         "an assembling-machine-3 where it can, else the machine that crafts it)")
+    qp.add_argument("--recipe", default=None, help="the recipe (default: the item's own)")
+    qp.add_argument("--modules", default="quality-module-3",
+                    help="the crafters' modules below the target (default quality-module-3)")
+    qp.add_argument("--final-modules", default=None,
+                    help="the crafters' modules at the target (default productivity-module-3 "
+                         "where the recipe takes it; none for none)")
+    qp.add_argument("--recycler", default="recycler", help="the recycler, at a quality")
+    qp.add_argument("--recycler-modules", default="quality-module-3")
+    qp.add_argument("--once", action="store_true",
+                    help="one pass with no recycling: what comes out below the target is left")
     for name in ("explain", "unfold"):
         p = sub.add_parser(name)
         p.add_argument("file")
@@ -3230,6 +3283,8 @@ def main(argv=None):
 
     if a.cmd == "plan":
         return _plan(a, cat)
+    if a.cmd == "quality":
+        return _quality_plan(a, cat)
     if a.cmd == "render":
         print(_render(fkp.load(a.file), cat))
         return 0

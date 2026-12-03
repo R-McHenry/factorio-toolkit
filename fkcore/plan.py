@@ -8,9 +8,16 @@ answers it in one call: per item of the recipe tree, the rate it takes (/s and /
 and machine and how many machines that is (fractional, and whole to build), then the raw inputs:
 ore and coal with the electric drills for them, crude oil, water.
 
-The model is the hand calc's: every machine at full speed, no modules, beacons or quality, and
-mining productivity is the only bonus (+10% a level, on drills and pumpjacks). Burner furnaces
-burn coal (``FUEL_USE_W`` / ``FUEL_VALUE_J``), counted with the coal. Each item has one recipe:
+The model is the hand calc's: every machine at full speed, and mining productivity is the drills'
+only bonus (+10% a level, on drills and pumpjacks). 4.1: ``modules=`` puts modules in every
+crafter that has slots (``speed-module-3``, or slot by slot ``a|b``, each at a quality:
+``productivity-module-3@rare``), as the game applies them: productivity only on a recipe and a
+machine that take it (capped at the recipe's maximum), speed never below 20%; ``beacons=N`` with
+``beacon=MODULE`` adds N beacons of two such modules to each (effectivity x 1/sqrt(N), as
+``elaborate``'s beacons). Quality modules are refused here: a quality roll makes the item at
+several qualities, each its own item, and ``fk quality`` (``fkcore.qualityplan``) plans that.
+Burner furnaces burn coal (``FUEL_USE_W`` / ``FUEL_VALUE_J``), counted with the coal. Each item
+has one recipe:
 
 1. ``recipes`` (``--recipe ITEM=RECIPE``),
 2. the recipe named after the item (iron-plate, plastic-bar, engine-unit ...),
@@ -32,6 +39,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import facts as _facts
+from . import quality as _quality
 from .catalog import FUEL_USE_W, FUEL_VALUE_J, MINING_TIME, STEAM_PER_S
 
 __all__ = ["PlanError", "Plan", "Row", "plan", "parse_rate", "parse_recipes", "report",
@@ -93,6 +101,9 @@ class Step:
     items: list = field(default_factory=list)
     count: float = 0.0
     depth: int = 0
+    modules: list = field(default_factory=list)    # 4.1: what went in its slots
+    speed: float = 1.0                             # 4.1: modules' and beacons' speed factor
+    productivity: float = 0.0                      # 4.1: the bonus (0.4 is +40%)
 
 
 @dataclass
@@ -122,6 +133,9 @@ class Plan:
     drill: float                       # ore/s one electric drill mines (a 1 s ore), bonus included
     rows: list                         # [Row]: recipes, consumers before producers; raw inputs last
     notes: list
+    modules: list = field(default_factory=list)    # 4.1: modules= as asked
+    beacons: int = 0
+    beacon: str | None = None
 
     def row(self, item) -> Row:
         for r in self.rows:
@@ -158,8 +172,11 @@ def parse_recipes(text) -> dict:
 
 
 def plan(cat, item, rate=None, machines=None, asm="assembling-machine-2",
-         furnace="stone-furnace", mining_productivity=0, recipes=None, raw=()) -> Plan:
-    """The plan for ``rate`` items/s of ``item``, or for what ``machines`` of its machine make."""
+         furnace="stone-furnace", mining_productivity=0, recipes=None, raw=(), modules=None,
+         beacons=0, beacon=None) -> Plan:
+    """The plan for ``rate`` items/s of ``item``, or for what ``machines`` of its machine make.
+    4.1: ``modules`` (``speed-module-3`` or ``a|b|c``) in every crafter with slots, ``beacons``
+    of two ``beacon`` modules each around every one."""
     if (rate is None) == (machines is None):
         raise PlanError("give a rate (1/s, 60/min) or --machines N, one of the two")
     if rate is not None and not 0 < rate < math.inf:
@@ -173,6 +190,14 @@ def plan(cat, item, rate=None, machines=None, asm="assembling-machine-2",
     if mining_productivity < 0:
         raise PlanError(f"--mining-productivity is a research level, 0 or more, got "
                         f"{mining_productivity}")
+    mods = _module_words(modules)
+    if beacons < 0 or beacons != int(beacons):
+        raise PlanError(f"--beacons is a count, got {beacons}")
+    if beacons and not beacon:
+        raise PlanError("--beacons N takes --beacon MODULE (each beacon holds two)")
+    if beacon:
+        _module_words(beacon)
+    fx = (mods, int(beacons), beacon)
     recipes, raw = dict(recipes or {}), set(raw)
     known = _items(cat)
     for x in [item, *recipes, *sorted(raw)]:
@@ -194,7 +219,7 @@ def plan(cat, item, rate=None, machines=None, asm="assembling-machine-2",
         if r is None:
             return
         if r not in steps:
-            steps[r] = _step(cat, r, asm, furnace, notes)
+            steps[r] = _step(cat, r, asm, furnace, notes, fx)
         steps[r].items.append(x)
         for y in _inputs(steps[r]):
             visit(y, path + [x])
@@ -247,7 +272,8 @@ def plan(cat, item, rate=None, machines=None, asm="assembling-machine-2",
                 else "no recipe makes it"))
     notes += _notes(choice, steps, seen)
     drill = cat.entity(DRILL)["mining_speed"] * (1.0 + 0.1 * mining_productivity)
-    return Plan(item, rate, machines, asm, furnace, mining_productivity, drill, rows, notes)
+    return Plan(item, rate, machines, asm, furnace, mining_productivity, drill, rows, notes,
+                mods, int(beacons), beacon)
 
 
 # -- the recipe tree ------------------------------------------------------------------------------
@@ -321,7 +347,63 @@ def _choose(x, makers, recipes, raw, notes):
     return found[0] if found else None
 
 
-def _step(cat, recipe, asm, furnace, notes):
+def _module_words(text):
+    """``speed-module-3`` or ``a|b`` -> [module key]; quality modules refused (``fk quality``)."""
+    if text in (None, "", "none"):
+        return []
+    words = [w.strip() for w in str(text).split("|") if w.strip()]
+    known = _facts.load().get("modules") or {}
+    for w in words:
+        name, q = _quality.split(w)
+        if name not in known or not _quality.is_quality(q):
+            raise PlanError(f"{w}: not a module (speed-module-3, productivity-module-2@rare, ...)")
+        if _quality.module_effects(w).get("quality", 0) > 0:
+            raise PlanError(f"{w}: a quality module makes the item at several qualities, each "
+                            "its own item: fk quality ITEM RATE plans that")
+    return words
+
+
+def _apply_modules(st, recipe, notes, fx):
+    """4.1: the step's machine with ``fx`` = (modules, beacons, beacon module), as the game takes
+    them: its needs scale with speed, its makes with speed and productivity."""
+    mods, nb, bmod = fx
+    row = _facts.entity(st.machine)
+    slots = int(row.get("module_slots") or 0)
+    allowed = set(row.get("allowed_effects") or ())
+    rrow = _facts.load()["recipes"].get(recipe) or {}
+    rallowed = set(rrow.get("effects") or ())
+    put = []
+    if mods:
+        if not slots:
+            notes.append(f"{st.machine} ({recipe}) has no module slots: planned without modules")
+        else:
+            want = mods * slots if len(mods) == 1 else mods[:slots]
+            for m in want:
+                if _quality.module_effects(m).get("productivity", 0) > 0 and not (
+                        "productivity" in allowed and "productivity" in rallowed):
+                    note = (f"{recipe}: takes no productivity, so its {st.machine}s get no "
+                            f"{_quality.base(m)}")
+                    if note not in notes:
+                        notes.append(note)
+                    continue
+                put.append(m)
+    effects = [_quality.module_effects(m) for m in put]
+    bonus = 0.0
+    if nb and "speed" in allowed:
+        from .elaborate import beacon_effect
+        bonus = beacon_effect([[bmod, bmod]] * nb, "speed")
+    speed = max(0.2, 1 + sum(e.get("speed", 0.0) for e in effects) + bonus)
+    prod = sum(e.get("productivity", 0.0) for e in effects)
+    cap = rrow.get("max_productivity")
+    if cap is not None and prod > float(cap):
+        prod = float(cap)
+    st.modules, st.speed, st.productivity = put, speed, prod
+    st.needs = {k: v * speed for k, v in st.needs.items()}
+    st.makes = {k: v * speed * (1 + prod) for k, v in st.makes.items()}
+    return st
+
+
+def _step(cat, recipe, asm, furnace, notes, fx=((), 0, None)):
     rec = cat.recipe(recipe)
     kind = CATEGORY_MACHINE[rec["category"]]
     machine = {"asm": asm, "furnace": furnace}.get(kind, kind)
@@ -331,9 +413,11 @@ def _step(cat, recipe, asm, furnace, notes):
         notes.append(f"{recipe}: {machine} takes no fluid, so it is planned on "
                      "assembling-machine-2")
         machine = "assembling-machine-2"
-    needs, makes = _net(*cat.recipe_rates(recipe, cat.entity(machine)["crafting_speed"]))
+    needs, makes = cat.recipe_rates(recipe, cat.entity(machine)["crafting_speed"])
     fuel = FUEL_USE_W[machine] / FUEL_VALUE_J[FUEL] if machine in FUEL_USE_W else 0.0
-    return Step(recipe, machine, makes, needs, fuel)
+    st = _apply_modules(Step(recipe, machine, makes, needs, fuel), recipe, notes, fx)
+    st.needs, st.makes = _net(st.needs, st.makes)
+    return st
 
 
 def _inputs(st):
@@ -428,6 +512,18 @@ def _per(d):
     return ", ".join(f"{k} {v:.3f}" for k, v in sorted(d.items(), key=lambda kv: (-kv[1], kv[0])))
 
 
+def _effects_line(p):
+    """4.1: what modules and beacons the crafters have (the drills have none)."""
+    if not p.modules and not p.beacons:
+        return "no modules or beacons (--modules, --beacons)"
+    out = []
+    if p.modules:
+        out.append("modules " + "|".join(p.modules) + " in every crafter with slots")
+    if p.beacons:
+        out.append(f"{p.beacons} beacons of 2 {p.beacon} each")
+    return ", ".join(out) + " (drills without)"
+
+
 def report(p) -> str:
     """The plan as text: the target, the assumptions, one line per item, then the notes."""
     head = f"plan {p.item} {p.rate:.3f}/s ({p.rate * 60:.2f}/min)"
@@ -438,7 +534,8 @@ def report(p) -> str:
              + (", which burns coal" if p.furnace in FUEL_USE_W else ""),
              f"  an {DRILL} mines {p.drill:.3f} ore/s (--mining-productivity "
              f"{p.mining_productivity})",
-             "  every machine at full speed: no modules, beacons or quality; power is not planned",
+             "  every machine at full speed; " + _effects_line(p)
+             + "; quality: fk quality; power is not planned",
              ""]
     cols = "{:<24} {:>9} {:>10}  {:<29} {:<21} {:>8} {:>5}"
     steps = [r for r in p.rows if r.recipe is not None]

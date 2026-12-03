@@ -36,6 +36,7 @@ import os
 from collections import namedtuple
 
 from . import facts as _facts
+from . import quality as _quality
 from . import learned as _learned
 from . import pack as _pack
 
@@ -139,13 +140,13 @@ class Catalog:
     # -- prototypes -----------------------------------------------------------------------
     def entity(self, name) -> dict:
         try:
-            return self._entities[name]
+            return self._entities[_quality.base(name)]
         except KeyError:
             raise KeyError(name) from None
 
     def recipe(self, name) -> dict:
         try:
-            return self._recipes[name]
+            return self._recipes[_quality.base(name)]
         except KeyError:
             raise KeyError(name) from None
 
@@ -163,10 +164,10 @@ class Catalog:
         return rows
 
     def has_entity(self, name) -> bool:
-        return name in self._entities
+        return _quality.base(name) in self._entities
 
     def has_recipe(self, name) -> bool:
-        return name in self._recipes
+        return _quality.base(name) in self._recipes
 
     def kind(self, name) -> str:
         """The prototype's entity type (``transport-belt``, ``inserter``, ``assembling-machine``...)."""
@@ -176,7 +177,7 @@ class Catalog:
         """How many item filters an inserter takes: its ``filter_count`` as read from the game.
         Every inserter filters (2.x: burner, plain, long-handed, fast, bulk and stack all read 5);
         a row without the field is taken at the game's 5. Not an inserter: 0."""
-        row = self._entities.get(name)
+        row = self._entities.get(_quality.base(name))
         if row is None or row.get("type") != "inserter":
             return 0
         got = row.get("filter_count")
@@ -189,7 +190,7 @@ class Catalog:
 
     def fluid_boxes(self, name) -> list:
         """The prototype's fluid boxes as read from the game (``fluidboxes.json``), [] if none."""
-        row = (self._fluid.get("entities") or {}).get(name)
+        row = (self._fluid.get("entities") or {}).get(_quality.base(name))
         return list(row["boxes"]) if row else []
 
     def fluid_boxes_at(self, name, x, y, direction=None, recipe=None, resource=None) -> list:
@@ -206,7 +207,7 @@ class Catalog:
         box, an explicit ``fluidbox_index`` first; fewer fluids than boxes, the first fluid takes
         the extra boxes). No recipe: every prototype box, except where
         the boxes need a fluid recipe (assembling machines 2 and 3)."""
-        row = (self._fluid.get("entities") or {}).get(name)
+        row = (self._fluid.get("entities") or {}).get(_quality.base(name))
         if not row:
             return []
         d = int(direction or 0) % 16
@@ -259,7 +260,7 @@ class Catalog:
     def water_tiles(self, name, x, y, direction=None) -> set:
         """The tiles that must be water for an offshore pump at (x, y) facing ``direction`` (its
         ``tile_buildability_rules``, read from the game); empty for anything else."""
-        row = (self._fluid.get("entities") or {}).get(name) or {}
+        row = (self._fluid.get("entities") or {}).get(_quality.base(name)) or {}
         if not row.get("water_area"):
             return set()
         x0, y0, x1, y1 = row["water_area"]
@@ -332,15 +333,20 @@ class Catalog:
         """``(needs, makes)`` per second for one machine crafting ``recipe`` at ``speed``.
 
         Items and fluids alike; a product with a probability or an amount range counts its mean
-        (``expected``).
+        (``expected``). 4.1: ``recipe`` may carry a quality (``iron-gear-wheel@rare``): its item
+        ingredients and products are keyed at that quality (``fkcore.quality``), fluids as they
+        are. What modules roll up is the caller's (``templates.with_modules``).
         """
         rec = self.recipe(recipe)
+        q = _quality.quality_of(recipe)
         crafts = float(speed) / float(rec["energy"])
         needs, makes = {}, {}
         for ing in rec.get("ingredients", ()):
-            needs[ing["name"]] = needs.get(ing["name"], 0.0) + ing["amount"] * crafts
+            k = ing["name"] if ing.get("type") == "fluid" else _quality.key(ing["name"], q)
+            needs[k] = needs.get(k, 0.0) + ing["amount"] * crafts
         for prod in rec.get("products", ()):
-            makes[prod["name"]] = makes.get(prod["name"], 0.0) + expected(prod) * crafts
+            k = prod["name"] if prod.get("type") == "fluid" else _quality.key(prod["name"], q)
+            makes[k] = makes.get(k, 0.0) + expected(prod) * crafts
         return needs, makes
 
     def smelting_recipe(self, ingredient) -> str:
@@ -359,7 +365,7 @@ class Catalog:
         """3.0: the tile an entity of ``name`` centred at (x, y) facing ``direction`` (0..15, a
         cardinal) puts its output down on itself (``facts.drop_vector``: a drill, a recycler), or
         None (it has none, or faces no cardinal)."""
-        v = _facts.drop_vector(name)
+        v = _facts.drop_vector(_quality.base(name))
         d = int(direction or 0) % 16
         if v is None or d % 4:
             return None
@@ -414,22 +420,25 @@ class Catalog:
         """The entity draws power from the grid (``fkcore.facts``: an electric energy source that
         takes input)."""
         self.entity(name)
-        return _facts.electric_consumer(name)
+        return _facts.electric_consumer(_quality.base(name))
 
     def craft_rate(self, recipe, machine) -> dict[str, float]:
         """Products per second for one machine: amount * crafting_speed / energy."""
         rec = self.recipe(recipe)
         row = self.entity(machine)
         speed = row.get("crafting_speed")
+        if speed is not None:
+            speed = _quality.machine_speed(machine, speed)   # 4.1: at the machine's quality
         if speed is None:
             speed = row.get("mining_speed")
         if speed is None:
             raise KeyError(machine)
         energy = rec["energy"]
         rates = {}
+        q = _quality.quality_of(recipe)            # 4.1: products at the recipe's quality
         for product in rec.get("products", []):
-            rates[product["name"]] = rates.get(product["name"], 0.0) \
-                + expected(product) * speed / energy
+            k = product["name"] if product.get("type") == "fluid" else _quality.key(product["name"], q)
+            rates[k] = rates.get(k, 0.0) + expected(product) * speed / energy
         return rates
 
     def belt_throughput(self, name="transport-belt") -> float:
@@ -473,6 +482,7 @@ class Catalog:
                     if row.get("type", "item") == "item":
                         names.add(row["name"])
             self._items = frozenset(names)
+        name = _quality.base(name)            # 4.1: an item at any quality is an item
         return name in self._items and not self.is_fluid(name)
 
 

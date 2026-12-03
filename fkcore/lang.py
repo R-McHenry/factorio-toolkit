@@ -130,6 +130,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from . import quality as _quality
 
 __all__ = ["FkSyntaxError", "tokenize", "parse", "Ref", "Inst", "Net", "Lanes", "Assert", "Cover",
            "Module", "Port", "File", "Auto", "AUTO_TOP", "Signal", "Wire", "Cond", "Operand",
@@ -143,6 +144,9 @@ class FkSyntaxError(Exception):
         self.path, self.line, self.msg = path, line, msg
 
 
+#: 4.1: a word may end in ``@QUALITY`` (``iron-plate@rare``, ``recipe=iron-gear-wheel@rare``,
+#: ``entity=assembling-machine-3@legendary``), written with no space: quality is part of an item's
+#: identity (``fkcore.quality``)
 _TOKEN = re.compile(r"""
     (?P<ws>[ \t\r]+) | (?P<nl>\n) | (?P<comment>\#[^\n]*)
   | (?P<string>"[^"\n]*")
@@ -150,8 +154,8 @@ _TOKEN = re.compile(r"""
   | (?P<num>-?\d+(?:\.\d+)?(?![A-Za-z_\-]))
   | (?P<param>\$[A-Za-z_][A-Za-z0-9_]*)
   | (?P<op>->|>=|<=|==|!=|[{}()\[\]<>,:=|@./*])
-  | (?P<word>[A-Za-z_](?:[A-Za-z0-9_]|-(?!>))*)
-""", re.X)
+  | (?P<word>[A-Za-z_](?:[A-Za-z0-9_]|-(?!>))*(?:@(?:%s)(?![A-Za-z0-9_\-]))?)
+""" % "|".join(sorted(_quality.names(), key=len, reverse=True)), re.X)
 
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _UNITS = {"s": 1.0, "min": 60.0, "h": 3600.0}
@@ -186,7 +190,10 @@ def tokenize(text, path="<fk>"):
         if kind == "nl":
             line += 1
         elif kind not in ("ws", "comment"):
-            toks.append(Tok(kind, m.group(), line))
+            text_ = m.group()
+            if kind == "word" and _quality.SEP in text_:
+                text_ = _quality.canon(text_)        # 4.1: iron-plate@normal is iron-plate
+            toks.append(Tok(kind, text_, line))
         pos = m.end()
     toks.append(Tok("eof", "", line))
     return toks

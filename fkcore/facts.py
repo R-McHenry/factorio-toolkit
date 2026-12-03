@@ -143,6 +143,30 @@ def fuels(category="chemical") -> dict:
             if r.get("category") == category}
 
 
+def recipe_categories(recipe, fallback=None) -> list:
+    """4.1: the categories of ``recipe`` as the game reads them (2.1 gives a recipe several:
+    electronic-circuit is crafting and electromagnetics), else ``[fallback]`` (the catalog's
+    one category), else []."""
+    name = str(recipe).rpartition("@")[0] or str(recipe) if "@" in str(recipe) else str(recipe)
+    got = (load()["recipes"].get(name) or {}).get("categories")
+    if got:
+        return list(got)
+    return [fallback] if fallback else []
+
+
+def crafts(machine, recipe, fallback=None):
+    """4.1: True when ``machine`` crafts ``recipe`` (it crafts one of the recipe's categories,
+    or the catalog's ``fallback`` category); None when the facts don't say (no categories)."""
+    name = str(machine).rpartition("@")[0] or str(machine) if "@" in str(machine) else str(machine)
+    cats = entity(name).get("crafting_categories")
+    if not cats:
+        return None
+    want = set(recipe_categories(recipe)) | ({fallback} if fallback else set())
+    if not want:
+        return None
+    return bool(want & set(cats))
+
+
 def module_slots() -> dict:
     """{entity: slots} of every entity with module slots."""
     return {n: int(r["module_slots"]) for n, r in load()["entities"].items()

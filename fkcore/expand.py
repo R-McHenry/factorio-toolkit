@@ -40,6 +40,7 @@ from dataclasses import dataclass
 from . import arms as armsmod
 from . import avail as availmod
 from . import fkp as fkpmod
+from . import quality as _quality
 from . import placer
 from .codec import config_text
 from .compose import turn
@@ -660,7 +661,7 @@ def _module_fields(m, cat):
     per = {}
     for slot, name in enumerate(mods):
         per.setdefault(name, []).append({"inventory": inv, "stack": slot, "count": 1})
-    return {"items": [{"id": {"name": name, "quality": "normal"},
+    return {"items": [{"id": {"name": _quality.base(name), "quality": _quality.quality_of(name)},
                        "items": {"in_inventory": spots}} for name, spots in per.items()]}
 
 
@@ -767,7 +768,10 @@ def _facing(m, cat):
 def _machine_attrs(m):
     attrs = {}
     if m.recipe:
-        attrs["recipe"] = m.recipe
+        # 4.1: the recipe's quality rides on its key, the machine's own on quality=
+        attrs["recipe"] = _quality.key(m.recipe, m.extra.get("recipe_quality"))
+    if m.extra.get("quality"):
+        attrs["quality"] = m.extra["quality"]
     for k in ("resource", "role", "fuel", "fluid"):
         if k in m.extra:
             attrs[k] = m.extra[k]
@@ -794,8 +798,9 @@ def _machine_attrs(m):
         attrs["item"] = items[0]
         fields["infinity_settings"] = {
             "remove_unfiltered_items": True,
-            "filters": [{"index": k + 1, "name": it, "count": INFINITY_COUNT, "mode": "exactly"}
-                        for k, it in enumerate(items)]}
+            "filters": [{"index": k + 1, "name": _quality.base(it),
+                         "quality": _quality.quality_of(it), "count": INFINITY_COUNT,
+                         "mode": "exactly"} for k, it in enumerate(items)]}
     if m.extra.get("limit") is not None:
         fields["bar"] = int(m.extra["limit"])    # the chest's inventory bar: its usable slots
     if fields:
@@ -827,8 +832,8 @@ def _request_fields(item, request, rate, most=None):
     if top:
         count = min(count, top["max_count"])
     return {"request_filters": {"sections": [{"index": 1, "filters": [
-        dict({"index": k + 1, "name": it, "quality": "normal", "comparator": "=", "count": count},
-             **top)
+        dict({"index": k + 1, "name": _quality.base(it), "quality": _quality.quality_of(it),
+              "comparator": "=", "count": count}, **top)
         for k, it in enumerate(items)]}]}}
 
 
