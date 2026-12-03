@@ -15,8 +15,10 @@ CAT = Catalog.load()
 class FileTest(unittest.TestCase):
     def test_the_file_loads(self):
         f = facts.load()
-        self.assertEqual(f["version"], "2.0.77")
-        self.assertEqual(set(f["mods"]), {"base", "elevated-rails", "quality", "space-age"})
+        # 4.1: read from 2.1.25, where the recycler is a mod of its own
+        self.assertEqual(f["version"], "2.1.25")
+        self.assertEqual(set(f["mods"]), {"base", "elevated-rails", "quality", "recycler",
+                                          "space-age"})
         for key in ("entities", "resources", "fuels", "modules", "fluids", "recipes",
                     "steam_per_s", "heat_w", "circuit", "signals", "never_transmit"):
             self.assertIn(key, f)
@@ -27,7 +29,7 @@ class FileTest(unittest.TestCase):
     def test_every_catalog_entity_has_facts(self):
         names = {r["name"] for r in CAT._entities.values()}
         self.assertEqual(names, set(facts.load()["entities"]))
-        self.assertEqual(len(names), 145)
+        self.assertEqual(len(names), 146)        # 4.1: 2.1.25 adds the landing pad's unloading bay
 
     def test_an_unknown_name(self):
         self.assertEqual(facts.entity("no-such-thing"), {})
@@ -205,13 +207,14 @@ class AdoptedDictsTest(unittest.TestCase):
 
     def test_enable_types(self):
         # 4.0.10: the game's list, read on a laptop server: train stops, turrets and loaders take
-        # an enable condition too; a chest, a combinator or a boiler (no connector) does not
+        # an enable condition too; a chest or a combinator does not. 4.1: on 2.1.25 a boiler has
+        # wire connectors and takes one too
         from fkcore import circuits, facts
         got = facts.enable_types()
         for t in ("inserter", "train-stop", "ammo-turret", "electric-turret", "loader",
-                  "agricultural-tower", "transport-belt", "mining-drill", "power-switch"):
+                  "agricultural-tower", "transport-belt", "mining-drill", "power-switch", "boiler"):
             self.assertIn(t, got)
-        for t in ("container", "accumulator", "boiler", "decider-combinator", "splitter"):
+        for t in ("container", "accumulator", "decider-combinator", "splitter"):
             self.assertNotIn(t, got)
         self.assertEqual(circuits._ENABLE, got)
 

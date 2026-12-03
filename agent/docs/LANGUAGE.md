@@ -62,7 +62,8 @@ the fix.
 |---|---|---|
 | any instance | `duty=0.5` | caps it: a machine that runs only part of the time (chapter 12's mall) |
 | any instance | `dnp` | laid out, not built |
-| a machine or row | `modules=speed-module`, `modules=productivity-module\|speed-module` | every slot, or slot by slot; the paste asks for them and `fk rates` counts their speed and productivity. Slots: assembling-machine-2 2, -3 4, electric-furnace 2, chemical-plant 3, oil-refinery 3, electric-mining-drill 3, pumpjack 2, lab 2, beacon 2 (chapter 6) |
+| a machine or row | `modules=speed-module`, `modules=productivity-module\|speed-module` | every slot, or slot by slot; the paste asks for them and `fk rates` counts their speed, productivity and quality (a quality module's products come out at several qualities, each its own item: see Quality below). Slots: assembling-machine-2 2, -3 4, electric-furnace 2, chemical-plant 3, oil-refinery 3, electric-mining-drill 3, pumpjack 2, lab 2, beacon 2 (chapter 6) |
+| a machine | `entity=assembling-machine-3@legendary`, `recipe=iron-gear-wheel@rare`, `modules=quality-module-3@epic` | an entity, recipe or module at a quality: see Quality below |
 | a machine or row | `beacons=8`, `beacon=speed-module-3` | the beacons that reach it when the layout can't say (a row, beacons placed in another module); a placed `Entity<name=beacon, modules=...>` within 3 tiles of a machine's box counts by itself (chapter 6) |
 | a machine | `when COND` | the machine runs only while COND holds (chapter 9) |
 | a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; every inserter filters, plain ones too (`cannot-filter` only for a hand the catalog gives no filter slots) |
@@ -134,6 +135,28 @@ They run north to south; `rot 1` turns one to run east to west, `rot 3` west to 
 net's middle stages are such pieces (`net gear: gears -> wp -> red`), one net laid in segments
 that the route step's `chain` line and `fk status` show together. Merge is not a chain piece: it
 joins two nets.
+
+## Quality
+
+An item at another quality is another item. `iron-plate` is the normal plate and `iron-plate@rare`
+the rare one; `iron-plate@normal` is the same as `iron-plate`. Write the quality straight after
+the name, with no space, anywhere an item goes: a net's `items`, a chest's `item=`, a filter, a
+port. Fluids have no quality.
+
+- `Chest<provider, item=iron-plate>` takes normal plates only: a rare plate on its net goes
+  nowhere, and `fk rates` says so.
+- `recipe=iron-gear-wheel@rare` crafts with rare plates and makes rare gears; the paste sets the
+  recipe's quality. A recipe whose ingredients are fluids (casting, oil) has normal quality only.
+- `entity=assembling-machine-3@legendary` is a legendary machine: crafting speed x1.3, 1.6, 1.9 or
+  2.5 from uncommon up. `modules=quality-module-3@legendary` is a legendary module (6.25% quality).
+- A machine with quality modules makes its products at several qualities: with 10% quality, 90%
+  stay at the recipe's quality, 9% go one tier up, 0.9% two, and so on (the game's
+  `get_roll_chances`, read on 2.1.25). Speed modules take quality away (-2.5% each at Q3, through
+  beacons too); the total never goes below 0, and quality never goes down. A roll stops at the
+  highest quality your force has researched.
+- Labs take packs at any quality.
+
+`fk quality ITEM RATE` plans the loop that turns normal ingredients into a quality item (TOOLKIT.md).
 
 ## Counts the build chooses: `n=auto`, `machine=auto`, `modules=auto`
 

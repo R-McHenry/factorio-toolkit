@@ -89,6 +89,7 @@ import zlib
 
 from . import arms as armsmod
 from . import fkp as fkpmod
+from . import quality as _quality
 
 __all__ = ["CodecError", "BLUEPRINT_VERSION", "rows_of", "blueprint", "read_blueprint",
            "parse_blueprint", "fkp_to_blueprint", "blueprint_to_fkp", "pole_wires",
@@ -178,7 +179,19 @@ def signal_type(name):
 
 
 def _signal(name):
-    return {"type": signal_type(name), "name": name}
+    """4.1: an item key's quality goes in the SignalID's ``quality`` (normal is left out)."""
+    base, q = _quality.split(name)
+    out = {"type": signal_type(base), "name": base}
+    if q != _quality.NORMAL:
+        out["quality"] = q
+    return out
+
+
+def item_filter(name, **more):
+    """4.1: a filter or request row for an item key: ``iron-plate@rare`` is name iron-plate,
+    quality rare, compared with ``=`` (exactly that quality)."""
+    base, q = _quality.split(name)
+    return dict({"name": base, "quality": q, "comparator": "="}, **more)
 
 
 def signal_json(name):
@@ -264,7 +277,7 @@ def control_behavior(attrs, where="entity"):
         fields["use_filters"] = True
     elif flt:
         fields["use_filters"] = True
-        fields["filters"] = [{"index": k + 1, "name": it, "quality": "normal", "comparator": "="}
+        fields["filters"] = [dict(item_filter(it), index=k + 1)
                              for k, it in enumerate(str(flt).split("|"))]
     rf = attrs.get("resource_filter")
     if rf:
@@ -284,8 +297,8 @@ def control_behavior(attrs, where="entity"):
             name, _colon, count = part.rpartition(":")
             if not name or not re.fullmatch(r"-?\d+", count):
                 raise CodecError(f"{where}: signals= is S:N|T:M, got {attrs['signals']!r}")
-            rows.append(dict(_signal(name), index=k + 1, quality="normal", comparator="=",
-                             count=int(count)))
+            rows.append(dict(_signal(name), index=k + 1, comparator="=", count=int(count),
+                             quality=_quality.quality_of(name)))
         cb["sections"] = {"sections": [{"index": 1, "filters": rows}]}
     if cb:
         fields["control_behavior"] = cb
@@ -413,7 +426,13 @@ def _entity_json(row, number):
     attrs = dict(row.get("attrs") or {})
     recipe = attrs.pop("recipe", None)
     if recipe:
-        entity["recipe"] = recipe
+        # 4.1: a recipe key's quality is the game's recipe_quality
+        entity["recipe"], rq = _quality.split(recipe)
+        if rq != _quality.NORMAL:
+            entity["recipe_quality"] = rq
+    quality = attrs.pop("quality", None)
+    if quality and quality != _quality.NORMAL:
+        entity["quality"] = quality             # 4.1: the entity's own quality
     ug = attrs.pop("ug", None)
     if ug is not None:
         if ug not in _UG:
@@ -686,7 +705,12 @@ def parse_blueprint(s):
         extra = {f: v for f, v in entity.items() if f not in _OWN}
         attrs = {}
         if extra.get("recipe"):
-            attrs["recipe"] = extra.pop("recipe")
+            attrs["recipe"] = _quality.key(extra.pop("recipe"), extra.pop("recipe_quality", None))
+        extra.pop("recipe_quality", None)
+        if extra.get("quality"):
+            q = extra.pop("quality")
+            if q != _quality.NORMAL:
+                attrs["quality"] = q
         if "net" in tags:
             attrs["net"] = tags["net"]
         if extra.get("type") in _UG_BACK:

@@ -52,6 +52,7 @@ from dataclasses import dataclass, field
 
 from . import codec, connect, cover, literal
 from . import fkp as fkpmod
+from . import quality as _quality
 
 __all__ = ["parse", "parse_file", "build", "literal_rows", "codec_rows", "blueprint", "check",
            "Result", "dump", "dump_text", "eject", "is_hand", "file_at"]
@@ -265,7 +266,8 @@ def file_at(path):
 
 def _requests(pairs):
     return {"sections": [{"index": 1, "filters": [
-        {"index": k + 1, "name": n, "quality": "normal", "comparator": "=", "count": c}
+        {"index": k + 1, "name": _quality.base(n), "quality": _quality.quality_of(n),
+         "comparator": "=", "count": c}
         for k, (n, c) in enumerate(pairs)]}]}
 
 
@@ -301,7 +303,8 @@ def _attrs(name, inserter, kv, say):
             pairs.append((n, int(c)))
         cfg["request_filters"] = _requests(pairs)
     if "sfilter" in kv:
-        cfg["filter"] = {"name": kv["sfilter"], "quality": "normal", "comparator": "="}
+        cfg["filter"] = {"name": _quality.base(kv["sfilter"]),
+                         "quality": _quality.quality_of(kv["sfilter"]), "comparator": "="}
         cfg["output_priority"] = kv.get("prio", "left")
     elif "prio" in kv:
         cfg["output_priority"] = kv["prio"]
@@ -483,17 +486,19 @@ def _entity(r, cat, problems):
         for k, it in enumerate(kv["req"].split(",")):
             n, _c, c = it.partition(":")
             if c.isdigit():
-                fs.append({"index": k + 1, "name": n, "quality": "normal", "comparator": "=",
-                           "count": int(c)})
+                fs.append({"index": k + 1, "name": _quality.base(n),
+                           "quality": _quality.quality_of(n), "comparator": "=", "count": int(c)})
         e["request_filters"] = {"sections": [{"index": 1, "filters": fs}]}
     if "filter" in kv:
         if inserter:
             e["use_filters"] = True
-            e["filters"] = [{"index": k + 1, "name": n, "quality": "normal", "comparator": "="}
+            e["filters"] = [{"index": k + 1, "name": _quality.base(n),
+                             "quality": _quality.quality_of(n), "comparator": "="}
                             for k, n in enumerate(kv["filter"].split(","))]
         else:
             e["request_filters"] = {"sections": [{"index": 1, "filters": [
-                {"index": 1, "name": kv["filter"], "quality": "normal", "comparator": "=",
+                {"index": 1, "name": _quality.base(kv["filter"]),
+                 "quality": _quality.quality_of(kv["filter"]), "comparator": "=",
                  "count": 0}]}]}
     if "lim" in kv:
         op = "<" if "<" in kv["lim"] else ">"
@@ -503,7 +508,8 @@ def _entity(r, cat, problems):
                 "first_signal": {"type": "item", "name": it}, "constant": int(n),
                 "comparator": op}}
     if "sfilter" in kv:
-        e["filter"] = {"name": kv["sfilter"], "quality": "normal", "comparator": "="}
+        e["filter"] = {"name": _quality.base(kv["sfilter"]),
+                       "quality": _quality.quality_of(kv["sfilter"]), "comparator": "="}
         e["output_priority"] = kv.get("prio", "left")
     elif "prio" in kv:
         e["output_priority"] = kv["prio"]

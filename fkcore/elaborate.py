@@ -44,6 +44,8 @@ from dataclasses import dataclass, field
 from . import facts as _facts
 from . import lang
 from . import snapshot
+from . import quality as _quality
+from . import templates
 from .templates import (CONTACT, INF, SINGLE, TEMPLATES, MSpec, TemplateError, literal_machines,
                         machines as template_machines)
 
@@ -2189,13 +2191,20 @@ def _read_beacon_params():
 def beacon_bonus(modules_each, cat=None):
     """The speed a machine gets from beacons holding ``modules_each`` ([[module, ...] per
     beacon]): effectivity x the sum of their modules' speed x the profile at their count."""
-    from .templates import MODULE_EFFECTS
+    return beacon_effect(modules_each, "speed")
+
+
+def beacon_effect(modules_each, effect="speed"):
+    """4.1: what beacons holding ``modules_each`` give a machine of ``effect`` (speed, or quality:
+    a speed module's -2.5% quality goes through a beacon too), each module at its own quality."""
+    from . import quality as _quality
     if not modules_each:
         return 0.0
     eff, _reach, prof = _beacon_params()
     n = len(modules_each)
     p = prof[n - 1] if n <= len(prof) else prof[-1]
-    return eff * p * sum(MODULE_EFFECTS.get(m, (0.0, 0.0))[0] for ms in modules_each for m in ms)
+    return eff * p * sum(_quality.module_effects(m).get(effect, 0.0)
+                         for ms in modules_each for m in ms)
 
 
 def _beacon_override(text):
@@ -2275,7 +2284,7 @@ def _beacons(flat, cat):
         except ValueError as exc:
             flat.checks.append(Check("beacons", f"{path.replace('/', '.')}", str(exc), inst.line))
             continue
-        if mod is not None and mod not in MODULE_EFFECTS:
+        if mod is not None and _quality.base(mod) not in MODULE_EFFECTS:
             flat.checks.append(Check("beacons", f"{path.replace('/', '.')}",
                                      f"beacons={text}: {mod} is no module", inst.line))
             continue
@@ -2296,11 +2305,25 @@ def _beacons(flat, cat):
         if allowed is not None and "speed" not in allowed:
             continue
         bonus = beacon_bonus(got)
-        base = max(0.2, 1 + sum(MODULE_EFFECTS.get(x, (0.0, 0.0))[0] for x in own))
-        new = max(0.2, 1 + sum(MODULE_EFFECTS.get(x, (0.0, 0.0))[0] for x in own) + bonus)
+        own_speed = sum(_quality.module_effects(x).get("speed", 0.0) for x in own)
+        base = max(0.2, 1 + own_speed)
+        new = max(0.2, 1 + own_speed + bonus)
         f = new / base
+        before = dict(m.extra.get("unrolled") or m.makes)    # 4.1: the makes before any roll
         m.needs = {i: r * f for i, r in m.needs.items()}
         m.makes = {i: r * f for i, r in m.makes.items()}
+        # 4.1: the beacons' quality effect (a speed module's minus) joins the machine's own, and
+        # its products roll again from what they were before the roll
+        qb = beacon_effect(got, "quality")
+        own_q = float(m.extra.get("quality_effect") or 0.0)
+        if qb and own_q and templates._takes_quality(m):
+            unrolled = {i: r * f for i, r in before.items()}
+            total = own_q + qb
+            m.extra["unrolled"] = unrolled
+            m.extra["quality_effect"] = round(total, 6)
+            m.makes = templates.roll_makes(unrolled, total, cat.is_fluid)
+        elif m.extra.get("unrolled"):
+            m.extra["unrolled"] = {i: r * f for i, r in before.items()}
         flat.beacons[key] = (len(got), round(bonus, 4), how)
 
 

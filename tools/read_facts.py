@@ -89,6 +89,20 @@ for name, p in pairs(prototypes.entity) do
     r.energy = e
     r.circuit_reach = m(p, 'get_max_circuit_wire_distance')
     r.crafting_speed = m(p, 'get_crafting_speed')
+    local rs = g(p, 'researching_speed')
+    if r.crafting_speed or rs then
+      local by = {}
+      for qn, _ in pairs(prototypes.quality) do
+        if qn ~= 'quality-unknown' then
+          by[qn] = r.crafting_speed and m(p, 'get_crafting_speed', qn) or m(p, 'get_researching_speed', qn)
+        end
+      end
+      r.speed_by_quality = by
+    end
+    r.module_slots_quality_bonus = g(p, 'module_slots_quality_bonus')
+    local er = g(p, 'effect_receiver')
+    if er and er.base_effect and next(er.base_effect) then r.base_effect = er.base_effect end
+    r.quality_affects_module_slots = g(p, 'quality_affects_module_slots')
     r.crafting_categories = g(p, 'crafting_categories') and keys(p.crafting_categories)
     r.mining_speed = g(p, 'mining_speed') r.mining_drill_radius = g(p, 'mining_drill_radius')
     if p.type == 'mining-drill' then r.filter_count = g(p, 'filter_count') end
@@ -109,7 +123,8 @@ for name, p in pairs(prototypes.entity) do
     r.allowed_effects = g(p, 'allowed_effects') and keys(p.allowed_effects)
     r.allowed_module_categories = g(p, 'allowed_module_categories') and keys(p.allowed_module_categories)
     r.target_temperature = g(p, 'target_temperature') r.maximum_temperature = g(p, 'maximum_temperature')
-    r.fluid_usage_per_tick = g(p, 'fluid_usage_per_tick') r.neighbour_bonus = g(p, 'neighbour_bonus')
+    r.fluid_usage_per_tick = g(p, 'fluid_usage_per_tick') or m(p, 'get_fluid_usage_per_tick')
+    r.neighbour_bonus = g(p, 'neighbour_bonus')
     r.researching_speed = g(p, 'researching_speed')
     rows[#rows + 1] = r
   end
@@ -131,12 +146,47 @@ end
 for name, p in pairs(prototypes.item) do
   local fv = g(p, 'fuel_value')
   if fv and fv > 0 then
-    fuels[name] = {fuel_value = fv, category = g(p, 'fuel_category'),
+    -- 2.1 replaced fuel_category with fuel_categories (a set): the first by name, as before
+    local fc = g(p, 'fuel_category')
+    if not fc then
+      local fl = {}
+      for k, v in pairs(g(p, 'fuel_categories') or {}) do fl[#fl + 1] = type(k) == 'string' and k or v end
+      table.sort(fl) fc = fl[1]
+    end
+    fuels[name] = {fuel_value = fv, category = fc,
       burnt_result = g(p, 'burnt_result') and p.burnt_result.name or nil, order = p.order}
   end
   if p.type == 'module' then
+    local byq = {}
+    for qn, _ in pairs(prototypes.quality) do
+      if qn ~= 'quality-unknown' then byq[qn] = m(p, 'get_module_effects', qn) or {} end
+    end
     mods[name] = {category = g(p, 'category'), tier = g(p, 'tier'), effects = g(p, 'module_effects') or {},
-      order = p.order}
+      effects_by_quality = byq, order = p.order}
+  end
+end
+local quals = {}
+-- a roll stops at the highest quality the force has unlocked: the reader's own server unlocks them all
+for qn, _ in pairs(prototypes.quality) do pcall(function() game.forces.player.unlock_quality(qn) end) end
+for name, q in pairs(prototypes.quality) do
+  if name ~= 'quality-unknown' then
+    local r = {level = q.level, order = q.order, hidden = q.hidden,
+      next = g(q, 'next') and q.next.name or nil, previous = g(q, 'previous') and q.previous.name or nil}
+    for _, k in pairs({'next_probability', 'chain_probability', 'previous_probability',
+        'previous_chain_probability', 'default_multiplier', 'crafting_machine_speed_multiplier',
+        'crafting_machine_energy_usage_multiplier', 'crafting_machine_module_slots_bonus',
+        'mining_drill_module_slots_bonus', 'beacon_module_slots_bonus', 'lab_module_slots_bonus',
+        'lab_research_speed_multiplier', 'inserter_speed_multiplier', 'mining_drill_resource_drain_multiplier',
+        'beacon_power_usage_multiplier', 'science_pack_drain_multiplier', 'module_speed_multiplier',
+        'module_productivity_multiplier', 'module_quality_multiplier', 'module_consumption_multiplier',
+        'module_pollution_multiplier'}) do r[k] = g(q, k) end
+    local rolls = {}
+    for _, e in pairs({0.01, 0.1, 0.25, 1}) do
+      local ok, v = pcall(function() return q.get_roll_chances(e, 'player') end)
+      if ok then rolls[#rolls + 1] = {effect = e, chances = v} end
+    end
+    r.rolls = rolls
+    quals[name] = r
   end
 end
 for name, p in pairs(prototypes.fluid) do
@@ -144,13 +194,32 @@ for name, p in pairs(prototypes.fluid) do
     max_temperature = p.max_temperature, fuel_value = p.fuel_value, hidden = p.hidden}
 end
 for name, p in pairs(prototypes.recipe) do
+  local qx = {}
+  for i, ing in pairs(p.ingredients or {}) do
+    if ing.type == 'item' then
+      local iq = m(p, 'get_ingredient_quality', i, 'rare')
+      if iq and iq.name ~= 'rare' then qx[#qx + 1] = {ingredient = ing.name, at_rare = iq.name} end
+    end
+  end
+  for i, pr in pairs(p.products or {}) do
+    if pr.type == 'item' then
+      local pq = m(p, 'get_product_quality', i, 'rare')
+      if pq and pq.name ~= 'rare' then qx[#qx + 1] = {product = pr.name, at_rare = pq.name} end
+      if pr.affected_by_quality == false then qx[#qx + 1] = {product = pr.name, rolls = false} end
+    end
+  end
+  local cl = {}
+  for k, v in pairs(g(p, 'categories') or {}) do cl[#cl + 1] = type(k) == 'string' and k or v end
+  if #cl == 0 and g(p, 'category') then cl[1] = p.category end
+  table.sort(cl)
   recipes[name] = {effects = keys(g(p, 'allowed_effects')), max_productivity = g(p, 'maximum_productivity'),
-    category = g(p, 'category') or (g(p, 'categories') or {})[1], hidden = p.hidden}
+    category = cl[1], categories = cl, hidden = p.hidden,
+    can_set_quality = g(p, 'can_set_quality'), quality = qx}
 end
 local wire_ids = {}
 for k, v in pairs(defines.wire_connector_id) do wire_ids[k] = v end
 save('things', {resources = res, fuels = fuels, modules = mods, fluids = fluids, recipes = recipes,
-  mods = script.active_mods, wire_ids = wire_ids})
+  qualities = quals, mods = script.active_mods, wire_ids = wire_ids})
 rcon.print('ok')
 """
 
@@ -391,6 +460,10 @@ def read_game():
     return ents, things, conns, sset, sread
 
 
+def _qlevel(things, name):
+    return ((things.get("qualities") or {}).get(name) or {}).get("level", 99)
+
+
 def build_facts(ents, things, conns, sset, sread):
     """-> facts.json's dict."""
     by = {e["name"]: e for e in ents}
@@ -432,6 +505,18 @@ def build_facts(ents, things, conns, sset, sread):
         if e.get("module_slots"):
             row["module_slots"] = e["module_slots"]
             row["allowed_effects"] = _list(e.get("allowed_effects"))
+            if e.get("quality_affects_module_slots") and e.get("module_slots_quality_bonus"):
+                row["module_slots_quality_bonus"] = clean(e["module_slots_quality_bonus"])
+        if e.get("base_effect"):
+            # 4.1: a machine's built-in effect (a foundry's or an electromagnetic plant's +50%
+            # productivity), which templates count on the recipes that take productivity
+            row["base_effect"] = {k: clean(v) for k, v in sorted(e["base_effect"].items())}
+        if e.get("speed_by_quality"):
+            # 4.1: the crafting (or research) speed at each quality, as the game computes it
+            sq = {q: clean(v) for q, v in e["speed_by_quality"].items() if v is not None}
+            if sq and len(set(sq.values())) > 1:
+                row["speed_by_quality"] = dict(sorted(sq.items(),
+                                                      key=lambda kv: _qlevel(things, kv[0])))
         if e.get("type") == "beacon":
             # 2.1.33: the beacon's reach and strength; its profile is 1/sqrt(n) (fkcore.elaborate)
             for k in ("distribution_effectivity", "supply_area_distance"):
@@ -485,11 +570,40 @@ def build_facts(ents, things, conns, sset, sread):
     for name, md in sorted(things["modules"].items(), key=lambda kv: (kv[1].get("order") or "", kv[0])):
         modules[name] = {"category": md.get("category"), "tier": md.get("tier"),
                          "effects": {k: clean(v) for k, v in sorted((md.get("effects") or {}).items())}}
+        byq = md.get("effects_by_quality") or {}
+        if byq:
+            # 4.1: the module's effects at each quality of the module itself
+            modules[name]["effects_by_quality"] = {
+                q: {k: clean(v) for k, v in sorted((eff or {}).items())}
+                for q, eff in sorted(byq.items(), key=lambda kv: _qlevel(things, kv[0]))}
     recipes = {}
     for name, r in sorted(things["recipes"].items()):
         recipes[name] = {"effects": _list(r.get("effects"))}
+        if _list(r.get("categories")):
+            # 4.1: 2.1 gives a recipe several categories (electronic-circuit: crafting and
+            # electromagnetics); a machine crafts it when it crafts any of them
+            recipes[name]["categories"] = _list(r["categories"])
         if r.get("max_productivity") is not None:
             recipes[name]["max_productivity"] = clean(r["max_productivity"])
+        if r.get("can_set_quality") is False:
+            recipes[name]["can_set_quality"] = False
+        if _list(r.get("quality")):
+            # 4.1: an ingredient or product whose quality is not the recipe's (read at rare), or
+            # a product that never rolls
+            recipes[name]["quality"] = _list(r["quality"])
+    qualities = {}
+    for name, q in sorted((things.get("qualities") or {}).items(), key=lambda kv: kv[1]["level"]):
+        row = {k: (clean(v) if not isinstance(v, (str, list, dict)) else v)
+               for k, v in q.items() if k not in ("order", "rolls") and v is not None}
+        rolls = []
+        for roll in _list(q.get("rolls")):
+            rolls.append({"effect": clean(roll["effect"]),
+                          "chances": {k: clean(v) for k, v in sorted(
+                              (roll.get("chances") or {}).items(),
+                              key=lambda kv: _qlevel(things, kv[0]))}})
+        if rolls:
+            row["rolls"] = rolls
+        qualities[name] = row
     fl = {name: {"heat_capacity_j": clean(f["heat_capacity"]),
                  "default_temperature": clean(f["default_temperature"]),
                  "max_temperature": clean(f["max_temperature"])}
@@ -537,6 +651,7 @@ def build_facts(ents, things, conns, sset, sread):
         "resources": resources,
         "fuels": fuels,
         "modules": modules,
+        "qualities": qualities,
         "fluids": fl,
         "recipes": recipes,
         "steam_per_s": dict(sorted(steam.items())),
@@ -629,6 +744,26 @@ def widen_catalog(cat, ents, conns):
     return dict(cat, entities=rows), diffs
 
 
+def keep_unread(facts, path=None):
+    """4.1: ``facts`` with what the file holds that this reader doesn't read kept: a section
+    another release measured and added (4.0.28's ``spoils``, read on a Gleba lab) and its notes.
+    Before 4.1 a re-read dropped them."""
+    try:
+        with open(path or FACTS, encoding="utf-8") as fh:
+            old = json.load(fh)
+    except (OSError, ValueError):
+        return facts
+    out = dict(facts)
+    for k, v in old.items():
+        if k not in out:
+            out[k] = v
+    notes = dict(out.get("notes") or {})
+    for k, v in (old.get("notes") or {}).items():
+        notes.setdefault(k, v)
+    out["notes"] = notes
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry", action="store_true", help="read and print; write nothing")
@@ -673,6 +808,7 @@ def main(argv=None):
         print("  differs:", d)
     if a.dry:
         return 0
+    facts = keep_unread(facts)
     with open(FACTS, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(facts, fh, indent=1, sort_keys=False)
         fh.write("\n")

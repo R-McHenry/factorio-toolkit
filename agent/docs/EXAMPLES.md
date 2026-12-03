@@ -1852,7 +1852,7 @@ circuits gleba-flux: wire py/lw: net py/s's belt ~py/s/b1 reads hold-all
 ```
 
 ```
-gleba-flux: 43 nets: 43 connected, 0 open, 0 unrouted; 0 SPILL; 204 entities, 207 edges, 0 underground pairs
+gleba-flux: 43 nets: 43 connected, 0 open, 0 unrouted; 0 SPILL; 206 entities, 209 edges, 0 underground pairs
 ```
 
 A second belt, the spoilage belt, runs up beside the loop. It starts at the sink at the loop's
@@ -1889,7 +1889,7 @@ circuits gleba-iron: st/a: if=iron-bacteria<5 on st/lw
 ```
 
 ```
-gleba-iron: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 185 entities, 174 edges, 2 underground pairs
+gleba-iron: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 188 entities, 180 edges, 2 underground pairs
 ```
 
 On the lab (at Gleba's pressure: bacteria cultivation needs it, and elsewhere the game sets no
