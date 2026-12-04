@@ -2545,7 +2545,11 @@ def _resolve_nets(flat, cat):
                 flat.checks.append(Check("cannot-carry", f"net {name}", f"driver {ref} makes no "
                                          + _items_text(w["items"]) + (" that is still free"
                                                                       if free_only else "")
-                                         + (": it is a chest that only takes; a chest one net "
+                                         + (": it is a Void, where items are destroyed: nothing "
+                                            "takes from it" if keys and all(
+                                                flat.machines[k].extra.get("role") == "void"
+                                                for k in keys) else
+                                            ": it is a chest that only takes; a chest one net "
                                             "fills and another drains is a Buffer "
                                             "(Chest<plain, hold>)" if relay else ""),
                                          ref.line))

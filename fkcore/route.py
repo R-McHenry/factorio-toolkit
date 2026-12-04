@@ -2731,9 +2731,15 @@ def tag_dnp(flat, lay, cat):
     afresh, so un-DNP'ing a piece builds it where it was laid. -> how many entities are DNP."""
     for e in lay.entities.values():
         e.attrs.pop("dnp", None)
+    # 4.2.0: a Void's own chest is laid out and never built; its hand and route stay live
+    voids = 0
+    for e in lay.entities.values():
+        if e.attrs.get("role") == "void":
+            e.attrs["dnp"] = 1
+            voids += 1
     if not getattr(flat, "dnp", None):
-        return 0
-    by_net, n = {}, 0
+        return voids
+    by_net, n = {}, voids
     for e in lay.entities.values():
         if e.owner.startswith("~"):
             by_net.setdefault(e.owner[1:], []).append(e)
