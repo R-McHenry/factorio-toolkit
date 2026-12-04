@@ -1082,6 +1082,37 @@ rcon.print(helpers.table_to_json(out))
 """
 
 
+def lua_void_tiles(surface, points):
+    """4.1.2: which of ``points`` ([[x, y], ...], whole tiles) destroy an item dropped there: a
+    tile whose prototype has ``destroys_dropped_items`` (lava, lava-hot), and empty space on a
+    space platform (off its foundation). Measured 2026-12-03 (docs/RELEASE-4.1.md): every
+    inserter type drops into them at full speed and nothing lands; empty space on a planet's
+    surface holds the hand like water. -> [[x, y, tile name], ...] as JSON."""
+    pts = ",".join(f"{{{int(x)},{int(y)}}}" for x, y in points)
+    return f"""
+local s = game.get_surface({_q(surface)})
+local out = {{}}
+for _, p in pairs({{{pts}}}) do
+  local t = s.get_tile(p[1], p[2])
+  if t.valid and (t.prototype.destroys_dropped_items or (s.platform and t.name == "empty-space")) then
+    out[#out + 1] = {{p[1], p[2], t.name}}
+  end
+end
+rcon.print(#out > 0 and helpers.table_to_json(out) or "[]")
+"""
+
+
+def void_tiles(rcon, surface, points):
+    """``lua_void_tiles`` read -> {(x, y): tile name} of the points that destroy dropped items."""
+    if not points:
+        return {}
+    text = rcon.lua(lua_void_tiles(surface, points)).strip()
+    try:
+        return {(int(x), int(y)): str(n) for x, y, n in json.loads(text or "[]")}
+    except (ValueError, TypeError):
+        raise LinkError(f"void tiles read failed: {text[:300]}") from None
+
+
 def lua_stuck_hands(surface, area):
     """The inserters in ``area`` that hold an item the assembling machine they feed doesn't use
     (left in the hand by a recipe switch): [[name, x, y, item]] as JSON (1.1.1, a free read)."""
