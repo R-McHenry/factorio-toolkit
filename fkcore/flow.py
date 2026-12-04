@@ -2596,6 +2596,15 @@ def _on_terrain(t, s, cat):
     for key in sorted(s.entities, key=fkp.natural_key):
         e = s.entities[key]
         tiles = set(e.tiles)
+        if (e.attrs or {}).get("role") == "void":
+            # 4.2.0: a Void belongs on lava (the terrain's other blocked ground), never built
+            if not tiles <= t.other:
+                checks.append(Check("void-ground", key, (
+                    f"a Void at {fkp.fmt(e.x)},{fkp.fmt(e.y)} stands on "
+                    + ("water or a cliff" if tiles & (wet | t.cliff_tiles) else "plain ground")
+                    + ": its hand drops items there and stops, as on any ground. A Void is "
+                    "for lava, or empty space off a platform's edge")))
+            continue
         parts = [(len(tiles & wet), "water"), (len(tiles & t.cliff_tiles), "cliff"),
                  (len(tiles & t.other), "other blocked")]
         if not any(n for n, _k in parts):

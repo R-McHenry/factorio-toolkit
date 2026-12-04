@@ -621,7 +621,10 @@ def lab(params, cat):
 
 _CHEST = {"provider": "passive-provider-chest", "storage": "storage-chest",
           "requester": "requester-chest", "buffer": "buffer-chest", "plain": "iron-chest",
-          "infinity": "infinity-chest"}
+          "infinity": "infinity-chest", "void": "wooden-chest"}
+#: 4.2.0: the tiles a ``Void`` stands on, where the game destroys what an inserter drops (measured
+#: 2026-12-03, RELEASE-4.1.md 4.1.2): lava and lava-hot anywhere, empty space on a platform
+VOID_TILES = ("lava", "lava-hot", "empty-space")
 
 
 def chest(params, cat):
@@ -649,6 +652,15 @@ def chest(params, cat):
     (``elaborate`` fills ``makes`` in). Off the logistic network: ``plain`` is its only role.
     ``bar=`` is the game's word for ``limit=``. ``Buffer<chest=steel-chest, bar=N>`` is this
     chest (the prelude's ``kind Buffer = Chest<plain, hold, chest=steel-chest>``).
+
+    4.2.0, ``void`` (Rory, 2026-12-03: "a special buffer that can only be dumped into"): the end
+    of a net where items are thrown away. It is laid out and routed as a 1x1 chest (a wooden
+    chest's footprint), so nets and hands feed it, and the model takes it as an unlimited sink
+    (``item=`` narrows what it takes). Nothing can take from it. The build never pastes the
+    chest (``route.tag_dnp`` marks it ``dnp``): the inserter that feeds it drops onto the bare
+    tile, which must be lava or empty space off a platform's edge (:data:`VOID_TILES`), where
+    the game destroys every item at the hand's full rate. The prelude's ``kind Void =
+    Chest<void>``.
     """
     roles = [r for r in _CHEST if params.get(r) is True]
     if len(roles) > 1:
@@ -663,6 +675,16 @@ def chest(params, cat):
         params = dict(params, limit=params["bar"])
     if params.get("hold") not in (None, False):
         return [_hold_chest(params, roles)]
+    if role == "void":
+        for bad in ("rate", "request", "max", "trash", "limit", "chest"):
+            if params.get(bad) is not None:
+                raise TemplateError(f"void: an end where items are destroyed takes item= only, "
+                                    f"not {bad}= (it is never built, and never fills)")
+        takes = None if "item" not in params else frozenset(
+            _canon(i.strip()) for i in str(params["item"]).replace("|", ",").split(",")
+            if i.strip())
+        return [MSpec("c0", _CHEST["void"], None, {}, {}, takes, sink=True,
+                      extra={"role": "void"})]
     proto = _word(params, "chest", _CHEST[role])
     rate = _rate(params, "rate")
     limit = _int(params, "limit") if params.get("limit") is not None else None

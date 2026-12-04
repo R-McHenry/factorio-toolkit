@@ -37,7 +37,10 @@ stands in the world around it:
 - ``PICKUP`` / ``DROP``: an inserter whose tile holds nothing that gives or takes;
 - ``VOID`` (4.1.2, with the world read): an inserter that drops onto a tile that destroys what
   lands there, lava or empty space off a platform's edge (``link.void_tiles``): every item it
-  drops is gone, at its full rate. A way to void items, said so it is never an accident;
+  drops is gone, at its full rate. A way to void items, said so it is never an accident.
+  4.2.0: a ``void X Y`` line (the language's ``Void``: no entity) says the drop onto that tile
+  is meant, and then there is no ``VOID`` line; with the world read, ``VOID-GROUND`` says when
+  that tile keeps items after all (plain ground, water);
 - ``NET``: a named net whose belts do not join, or that runs into another's (``connect``).
 
 :func:`dump_text` writes blueprint entities (a capture of the world) as these lines,
@@ -97,6 +100,7 @@ class File:
     at: object = None        # (x, y) of an ``at X,Y`` line
     centre: bool = False
     wires: list = field(default_factory=list)      # [(line, colour, end a, end b)]
+    voids: dict = field(default_factory=dict)      # 4.2.0: {(x, y) tile: line} of `void X Y` lines
 
     @property
     def old(self):
@@ -176,6 +180,13 @@ def parse_file(text):
             x, y = float(p[1]) + ox, float(p[2]) + oy
         except ValueError:
             problems.append(f"line {n}: {line!r}: X and Y are numbers")
+            return
+        if p[0] == "void":
+            # 4.2.0: a Void end, the language's Void: no entity, the tile an inserter drops onto
+            # on purpose (lava, or empty space off a platform's edge)
+            if len(p) > 3:
+                problems.append(f"line {n}: {line!r}: void X Y takes nothing more")
+            f.voids[(math.floor(x), math.floor(y))] = n
             return
         d, kv = ("N" if f.centre else "n"), {}
         for w in p[3:]:
@@ -759,6 +770,14 @@ def _inserters(res, ents, who, cat):
                 continue
             there = g.at.get(tile)
             r = who[e.key]
+            if there is None and via == "drop" and tile in res.file.voids:
+                if res.read_world and tile not in getattr(res, "void", {}):
+                    res.problems.append(
+                        f"VOID-GROUND {_label(r)}: drops onto the void at {tile[0]},{tile[1]} "
+                        f"(line {res.file.voids[tile]}), but that tile keeps items: the first "
+                        "lands there and the hand stops. A void is lava, or empty space off a "
+                        "platform's edge")
+                continue
             if there is None and via == "drop" and tile in getattr(res, "void", {}):
                 res.problems.append(
                     f"VOID {_label(r)}: drops onto {res.void[tile]} at {tile[0]},{tile[1]}, where "

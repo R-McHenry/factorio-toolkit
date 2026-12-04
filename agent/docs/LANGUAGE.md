@@ -111,6 +111,7 @@ that list equal to the file); **`game\routing.fk`** holds pieces for steering th
 |---|---|
 | `Assembler`, `Furnace`, `ChemPlant`, `Refinery` | `Machine`s: an assembling-machine-1, a stone furnace on coal, a chemical plant, an oil refinery on basic oil processing. `Assembler<recipe=gear, machine=assembling-machine-2>` changes the building |
 | `Buffer` | `Chest<plain, hold, chest=steel-chest>`: a chest that is a buffer (Buffers, below) |
+| `Void` | `Chest<void>`: a buffer that can only be dumped into, on lava or off a platform's edge; never built (Voids, below) |
 | `PowerSwitch`, `Accumulator<read=S>` | for power domains (chapter 10) |
 | `RobotCounter` | a roboport that puts its robots on its wire: `signal-X`/`-Y` logistic free/total, `signal-Z`/`-T` construction, `signal-R` roboports |
 | `ColourLamp` | a small lamp that takes its colour from `signal-red`, `-green`, `-blue` |
@@ -293,6 +294,24 @@ machine on the loop that takes ITEM adds 40 s of its take, and at least two craf
 says it (`advice gate-auto`). A condition may compare with a module parameter (`< $amount`). A
 mall whose recipes change by circuit fixes none in the netlist: write the amount. `auto` on a
 machine's own `when` is refused.
+
+## Voids
+
+```
+v = Void @(20, 10)                  # on a lava tile, or empty space off a platform's edge
+net waste: crusher -> v             # Void<item=stone> takes only stone
+```
+
+A `Void` is a buffer that can only be dumped into: the end of a net where items are destroyed.
+The build lays it out and routes to it as a 1x1 chest, so belts and inserters reach it, but it
+never builds the chest (it is `dnp`). The inserter that feeds it drops onto the bare tile, and on
+lava (or lava-hot), or on empty space off a platform's edge, the game destroys every item it
+drops, at the hand's full rate: 2.4 a second for a burner inserter up to 40 for a stack
+inserter (measured). On any other ground the first item lands and the hand stops: `fk build`'s
+`void-ground` line says so when the terrain shows the Void on plain ground, water or a cliff. The
+rate model takes a Void as an unlimited sink. Nothing takes from it: a net it drives is
+`cannot-carry`. It takes `item=` only (`a|b` for several). In a hand file, `void X Y` is the
+same end: an inserter dropping there is meant, so `fk hand check` gives no `VOID` line for it.
 
 ## Spoilage
 
