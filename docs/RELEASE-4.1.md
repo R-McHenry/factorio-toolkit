@@ -1,3 +1,60 @@
+# 4.1.2: an inserter that drops onto lava or off a platform's edge: measured, and `VOID` in `fk hand check` (2026-12-03)
+
+Rory's fact (2026-12-03, swarm FACTS.md): an inserter that drops onto a lava tile, or into empty
+space off a space platform's edge, destroys the item.
+
+**Measured** on a copy of the swarm's base (2.1.25, tick 53,773,200; the force's hand bonus +2,
+bulk bonus +11). Each rig was a chest of 3,000 iron plates, an inserter, and a drop tile with
+nothing on it, on Vulcanus (lava) and on platform swarm-1 (empty space off its foundation). Lava
+and space gave the same numbers:
+
+| inserter | plates destroyed in the first game minute | the rate |
+|---|---|---|
+| burner-inserter | 144 | 2.4/s |
+| inserter | 156 | 2.6/s |
+| long-handed-inserter | 225 | 3.75/s |
+| fast-inserter | 450 | 7.5/s |
+| bulk-inserter | 1,800 | 30/s |
+| stack-inserter | 2,400 (the chest of 3,000 was empty within the second minute) | 40/s |
+
+- **Nothing landed:** no item was left on the ground. Every inserter kept working, and so it
+  destroys items at its full rate.
+- **The control** was the same rigs dropping onto concrete. Each put 1 item on the ground and then
+  waited (`waiting_for_space_in_destination`).
+- **A second lava run** on a chunk generated first gave the same numbers. The first run's tiles had
+  reverted afterwards: that chunk was generated late.
+- **Which tiles:** the game's rule is the tile prototype's `destroys_dropped_items`, which only
+  `lava` and `lava-hot` have. On a platform, empty space destroys items too.
+- **Tiles that don't destroy items** (a fast inserter each):
+  - empty space and `out-of-map` on a planet;
+  - water, deep water and the ammoniacal oceans;
+  - brash ice.
+
+  These held the hand, with nothing dropped. Shallow and mud water and both oil oceans took one
+  item onto the ground and then held, as ground does.
+
+**What the toolkit could already do:**
+
+- **Express it:** a hand file (an inserter line with nothing at its drop tile) and
+  `Literal<file=...>` can describe one. The `.fk` language can't: a hand in a design always
+  feeds a net or a machine, and there is no void consumer.
+- **Build it:** `fk paste` and `fk sim paste` don't refuse a drop tile with nothing on it, or a
+  lava or space tile. The router and placer never check what tile is under an inserter's drop
+  position. In the lab, a pasted burner-inserter rig on Vulcanus was built and destroyed 72
+  plates in 30 s.
+- **The sim** is the real game, and so it behaves as measured.
+
+**What 4.1.2 adds:**
+
+- **The `VOID` check:** `fk hand GAME check FILE` (with the world read) now reads the tiles under
+  the file's inserters' drop positions (`link.void_tiles`, `hand.drop_tiles`). An inserter
+  dropping onto a lava tile, or onto empty space on a platform, with nothing standing there, is
+  said as `VOID ...: the game destroys every item it drops, at the hand's full rate`, in place of
+  `DROP`. Like every check, it warns and never gates.
+- **The `DROP` line** for a file checked without the world now mentions that on lava, or off a
+  platform's edge, the inserter destroys what it drops.
+- **Tests:** tests/test_void_drop.py.
+
 # 4.1.1: portal mods in a sim: Robot Attrition (2026-12-03)
 
 Rory, 2026-12-03, on the swarm's game: "Use the portal mod" (Robot Attrition by Earendel, 0.7.0,

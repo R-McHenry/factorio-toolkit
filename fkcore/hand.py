@@ -35,6 +35,9 @@ stands in the world around it:
 - ``OVERLAP``: footprints on one tile; ``WORLD``: a file entity on something standing;
 - ``NO_POWER`` / ``POWER-SPLIT`` (``cover.check_power``);
 - ``PICKUP`` / ``DROP``: an inserter whose tile holds nothing that gives or takes;
+- ``VOID`` (4.1.2, with the world read): an inserter that drops onto a tile that destroys what
+  lands there, lava or empty space off a platform's edge (``link.void_tiles``): every item it
+  drops is gone, at its full rate. A way to void items, said so it is never an accident;
 - ``NET``: a named net whose belts do not join, or that runs into another's (``connect``).
 
 :func:`dump_text` writes blueprint entities (a capture of the world) as these lines,
@@ -579,12 +582,29 @@ def _label(r):
     return f"line {r.line} `{r.text}`"
 
 
-def check(text, cat, label="hand", literal_path=None, world=None, at=None):
+def drop_tiles(res, cat):
+    """4.1.2: the drop tiles of the file's inserters, in the file's coordinates (the tiles a
+    ``VOID`` read asks about). -> set of (x, y)."""
+    g, out = getattr(res, "_graph", None), set()
+    if g is None:
+        return out
+    for e in res.entities:
+        if cat.kind(e.name) == "inserter" and e.key in g.nodes:
+            hand = g.inserter_tiles(e.key)
+            if hand is not None:
+                out.add(hand[1])
+    return out
+
+
+def check(text, cat, label="hand", literal_path=None, world=None, at=None, void=None):
     """Parse ``text`` and run the checks. ``literal_path``: write the Literal's JSON there.
     ``world`` (4.0.30): what stands around the file, a game snapshot's ``things``
     (``link.snapshot``), with the file's 0,0 at ``at`` (the file's own ``at`` line when None,
     else 0,0): a standing pole powers, a standing belt or chest gives and takes, and a standing
-    entity on a file tile is said. -> :class:`Result`."""
+    entity on a file tile is said. ``void`` (4.1.2): {(x, y) world tile: tile name} of tiles that
+    destroy dropped items (``link.void_tiles``); an inserter dropping onto one is ``VOID``.
+    -> :class:`Result`."""
+    res_void = dict(void or {})
     f = parse_file(text)
     b = build(f, cat)
     problems = f.problems
@@ -614,6 +634,7 @@ def check(text, cat, label="hand", literal_path=None, world=None, at=None):
         around = _world(res, ents, world, at, cat)
         res.read_world = True
     res.world = around
+    res.void = {(x - at[0], y - at[1]): n for (x, y), n in res_void.items()}
     _overlaps(res, ents + around, who, cat)
     _inserters(res, ents, who, cat)
     _power(res, ents + around, who, cat, split=world is None)
@@ -738,11 +759,17 @@ def _inserters(res, ents, who, cat):
                 continue
             there = g.at.get(tile)
             r = who[e.key]
-            if there is None:
+            if there is None and via == "drop" and tile in getattr(res, "void", {}):
+                res.problems.append(
+                    f"VOID {_label(r)}: drops onto {res.void[tile]} at {tile[0]},{tile[1]}, where "
+                    "nothing stands: the game destroys every item it drops, at the hand's full "
+                    "rate (a way to void items; build it only to throw them away)")
+            elif there is None:
                 res.problems.append(
                     f"{where.upper()} {_label(r)}: {verb} tile {tile[0]},{tile[1]}, where nothing "
                     + ("stands, in this file or in the world" if res.read_world else
-                       "in this file stands (fine when it is already built in the world)"))
+                       "in this file stands (fine when it is already built in the world; on "
+                       "lava, or off a platform's edge, it destroys what it drops)"))
             else:
                 n = g.nodes[there]
                 res.problems.append(

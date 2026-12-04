@@ -1629,7 +1629,7 @@ def _hand(a):
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    world = None
+    world, void = None, None
     at = _hand_at(a) if a.at else (handmod.parse_file(text).at or (0, 0))
     if game is not None and not a.offline:
         probe = handmod.check(text, cat)
@@ -1647,10 +1647,13 @@ def _hand(a):
                 with r:
                     world = link.snapshot(r, surface, area, tag="hand", keep=False).get("things")
                     world = world if isinstance(world, list) else []
+                    # 4.1.2: the drop tiles that destroy what lands (lava, a platform's edge)
+                    drops = [(x + at[0], y + at[1]) for x, y in handmod.drop_tiles(probe, cat)]
+                    void = link.void_tiles(r, surface, drops)
             except (surfacemod.SurfaceError, link.LinkError, OSError) as exc:
                 print(f"hand check: the world was not read ({type(exc).__name__}: {exc})")
-                world = None
-    res = handmod.check(text, cat, literal_path=a.literal, world=world, at=at)
+                world, void = None, None
+    res = handmod.check(text, cat, literal_path=a.literal, world=world, at=at, void=void)
     print("\n".join(res.lines(file, 10 ** 9 if a.all else 6)))
     if a.bp is not None:
         dst = a.bp or os.path.splitext(file)[0] + ".bp"
