@@ -9,7 +9,11 @@ or pushes, and ``fkcore.alerts.track`` refuses anything but an alert-panel read.
   ``StatsRead``: per item (``fluids``: per fluid), the flow counts of
   ``LuaForce.get_item_production_statistics(surface)`` over the window (made and used per minute,
   and as counts) and the totals since the map began; ``series`` (2.0.70) adds the window's graph,
-  its 300 samples summed into that many points, as the production panel draws it;
+  its 300 samples summed into that many points, as the production panel draws it; 4.3.0:
+  ``source`` reads the game's other graphs the same way, "pollution" (emitted, absorbed),
+  "kills" (killed, lost), "built" (built, mined) and "power" (an electric network's made and
+  used per entity, in J/tick, picked by ``network`` or a pole ``at``; with neither, every
+  network's totals), on any surface;
 - ``chart(r, force, surface)`` -> ``ChartRead``: how many of the surface's generated chunks the
   force has charted, and their bounding box;
 - ``stock(r, force, surface)`` -> ``StockRead``: what the base holds per item, in chests and in
@@ -26,7 +30,7 @@ from dataclasses import dataclass
 from . import link
 
 __all__ = ["StatsRead", "ChartRead", "StockRead", "stats", "chart", "stock", "stats_from",
-           "chart_from", "stock_from", "stats_lines", "chart_lines", "stock_lines", "WINDOWS"]
+           "chart_from", "stock_from", "stats_lines", "LABELS", "watts", "chart_lines", "stock_lines", "WINDOWS"]
 
 WINDOWS = link.WINDOWS
 CHUNK = 32
@@ -40,6 +44,12 @@ class StatsRead:
     window: str
     items: tuple            # ({name, made_per_min, used_per_min, made, used, made_total,
                             #   used_total} | {name, unknown: True}, ...) sorted by name
+    source: str = "item"    # 4.3.0: item, fluid, pollution, kills, built or power
+    network: int | None = None      # power: the network read
+    pole: tuple | None = None       # power: the pole it was read by (name, x, y)
+    networks: tuple = ()    # power with no network named: ({id, poles, pole, made, used}, ...)
+    why: str = ""           # power: why nothing was read
+    pollution: float | None = None  # pollution: the surface's total pollution now
 
 
 @dataclass(frozen=True)
@@ -76,8 +86,15 @@ def _list(v):
 
 def stats_from(raw) -> StatsRead:
     rows = sorted(_list(raw.get("items")), key=lambda r: str(r.get("name")))
+    pole = raw.get("pole")
+    nets = sorted(_list(raw.get("networks")), key=lambda n: (-float(n.get("made") or 0),
+                                                             -int(n.get("poles") or 0)))
+    pol = raw.get("pollution")
     return StatsRead(str(raw.get("force")), str(raw.get("surface")), int(raw.get("tick") or 0),
-                     str(raw.get("window")), tuple(rows))
+                     str(raw.get("window")), tuple(rows), str(raw.get("source") or "item"),
+                     int(raw["network"]) if raw.get("network") is not None else None,
+                     tuple(_list(pole)) if pole else None, tuple(nets), str(raw.get("why") or ""),
+                     float(pol) if pol is not None else None)
 
 
 def chart_from(raw) -> ChartRead:
@@ -87,8 +104,10 @@ def chart_from(raw) -> ChartRead:
                      tuple(int(v) for v in _list(box)) if box else None)
 
 
-def stats(r, force, surface, items=None, window="1min", fluids=False, series=0) -> StatsRead:
-    return stats_from(link.stats(r, force, surface, items, window, fluids=fluids, series=series))
+def stats(r, force, surface, items=None, window="1min", fluids=False, series=0, source=None,
+          network=None, at=None) -> StatsRead:
+    return stats_from(link.stats(r, force, surface, items, window, fluids=fluids, series=series,
+                                 source=source, network=network, at=at))
 
 
 def chart(r, force, surface) -> ChartRead:
@@ -145,29 +164,109 @@ def _n(v):
     return f"{f:.0f}" if f.is_integer() or abs(f) >= 100 else f"{f:.2f}"
 
 
+#: per source: what a row is, and the names of the made and used sides (the graph's two halves)
+LABELS = {"item": ("items", "made", "used"), "fluid": ("fluids", "made", "used"),
+          "pollution": ("sources", "emitted", "absorbed"), "kills": ("kinds", "killed", "lost"),
+          "built": ("kinds", "built", "mined"), "power": ("kinds", "made", "used")}
+
+
+def _si(v, unit):
+    v = float(f"{float(v or 0):.3g}")      # 999.99 is 1 k, not 1e+03
+    for div, pre in ((1e12, "T"), (1e9, "G"), (1e6, "M"), (1e3, "k")):
+        if abs(v) >= div:
+            return f"{v / div:.3g} {pre}{unit}"
+    return f"{v:.3g} {unit}"
+
+
+def watts(jpt):
+    """A flow of J per tick (an electric network's graph) as power."""
+    return _si(float(jpt or 0) * link_FLOW_W, "W")
+
+
+link_FLOW_W = 60.0      # ticks a second: the electric graph's J/tick -> W (power.FLOW_W)
+
+
 def stats_lines(st: StatsRead):
+    if st.source == "power":
+        return _power_lines(st)
+    what, made, used = LABELS.get(st.source, LABELS["item"])
     known = [r for r in st.items if not r.get("unknown")]
-    out = [f"stats {st.surface}: force {st.force}, window {st.window}, tick {st.tick}: "
-           f"{len(known)} items (a free read: never an alert)"]
+    if st.source not in ("item", "fluid"):
+        known.sort(key=lambda r: (-(float(r.get("made_per_min") or 0)
+                                    + float(r.get("used_per_min") or 0)), str(r["name"])))
+    graph = "" if st.source in ("item", "fluid") else f" {st.source}"
+    out = [f"stats {st.surface}{graph}: force {st.force}, window {st.window}, tick {st.tick}: "
+           f"{len(known)} {what} (a free read: never an alert)"]
+    if st.pollution is not None:
+        out.append(f"  pollution on {st.surface} now: {_n(st.pollution)}")
+    first = {"pollution": "source", "kills": "entity", "built": "entity"}.get(st.source, "item")
+    w = max([28] + [len(str(r["name"])) for r in known])
     if known:
-        out.append(f"  {'item':<28} {'made/min':>10} {'used/min':>10} {'made':>8} {'used':>8} "
-                   f"{'made total':>11} {'used total':>11}")
+        out.append(f"  {first:<{w}} {made + '/min':>10} {used + '/min':>10} {made:>8} {used:>8} "
+                   f"{made + ' total':>11} {used + ' total':>11}")
     for r in known:
-        out.append(f"  {r['name']:<28} {_n(r.get('made_per_min')):>10} "
+        out.append(f"  {r['name']:<{w}} {_n(r.get('made_per_min')):>10} "
                    f"{_n(r.get('used_per_min')):>10} {_n(r.get('made')):>8} "
                    f"{_n(r.get('used')):>8} {_n(r.get('made_total')):>11} "
                    f"{_n(r.get('used_total')):>11}")
-    out += [f"  {r['name']}: not an item" for r in st.items if r.get("unknown")]
+    out += [f"  {r['name']}: not an {st.source}" for r in st.items if r.get("unknown")]
     series = [r for r in known if r.get("made_series") is not None]
     if series:
         n = len(_list(series[0]["made_series"]))
         step = WINDOW_MIN[st.window] / n if n else 0
         out.append(f"  per minute over the window, oldest first, {n} points of {_span(step)} "
-                   "each (the production panel's graph):")
+                   "each (the game's graph):")
         for r in series:
-            for what, key in (("made", "made_series"), ("used", "used_series")):
+            for side, key in ((made, "made_series"), (used, "used_series")):
                 vals = [float(v) / step for v in _list(r.get(key))] if step else []
-                out.append(f"  {r['name'] + ' ' + what:<33} " + " ".join(_n(v) for v in vals))
+                out.append(f"  {r['name'] + ' ' + side:<33} " + " ".join(_n(v) for v in vals))
+    return out
+
+
+def _power_lines(st: StatsRead):
+    tail = "(a free read: never an alert)"
+    if st.why:
+        return [f"stats {st.surface} power: force {st.force}, tick {st.tick}: {st.why}"]
+    if st.network is None:
+        out = [f"stats {st.surface} power: force {st.force}, window {st.window}, tick {st.tick}: "
+               f"{len(st.networks)} electric networks {tail}"]
+        if st.networks:
+            out.append(f"  {'network':>8} {'poles':>6} {'made':>10} {'used':>10}  a pole")
+        for n in st.networks:
+            pole = _list(n.get("pole"))
+            at = f"{pole[0]} at {_n(pole[1])},{_n(pole[2])}" if len(pole) >= 3 else ""
+            out.append(f"  {n.get('id'):>8} {n.get('poles'):>6} {watts(n.get('made')):>10} "
+                       f"{watts(n.get('used')):>10}  {at}")
+        if st.networks:
+            out.append("  one network's graph per entity: --network ID, or --at X,Y (a pole)")
+        return out
+    known = [r for r in st.items if not r.get("unknown")]
+    known.sort(key=lambda r: (-(float(r.get("made_per_min") or 0)
+                                + float(r.get("used_per_min") or 0)), str(r["name"])))
+    made = sum(float(r.get("made_per_min") or 0) for r in known)
+    used = sum(float(r.get("used_per_min") or 0) for r in known)
+    pole = st.pole or ()
+    by = f" (by the {pole[0]} at {_n(pole[1])},{_n(pole[2])})" if len(pole) >= 3 else ""
+    out = [f"stats {st.surface} power: network {st.network}{by}, force {st.force}, window "
+           f"{st.window}, tick {st.tick}: made {watts(made)}, used {watts(used)} {tail}"]
+    w = max([28] + [len(str(r["name"])) for r in known])
+    if known:
+        out.append(f"  {'entity':<{w}} {'made':>10} {'used':>10} {'made total':>11} "
+                   f"{'used total':>11}")
+    for r in known:
+        out.append(f"  {r['name']:<{w}} {watts(r.get('made_per_min')):>10} "
+                   f"{watts(r.get('used_per_min')):>10} {_si(r.get('made_total'), 'J'):>11} "
+                   f"{_si(r.get('used_total'), 'J'):>11}")
+    series = [r for r in known if r.get("made_series") is not None]
+    if series:
+        n = len(_list(series[0]["made_series"]))
+        step = WINDOW_MIN[st.window] / n if n else 0
+        out.append(f"  power over the window, oldest first, {n} points of {_span(step)} each "
+                   "(the game's graph):")
+        for r in series:
+            for side, key in (("made", "made_series"), ("used", "used_series")):
+                out.append(f"  {r['name'] + ' ' + side:<33} "
+                           + " ".join(watts(v).replace(" ", "") for v in _list(r.get(key))))
     return out
 
 
