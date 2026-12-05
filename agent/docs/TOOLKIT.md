@@ -56,7 +56,7 @@ Looking at the world:
 | `fk diff ID\|X0,Y0,X1,Y1` | the diff of a placement or an area | 14 |
 | `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world, and a foreign machine under a design row written in as the instance's building; a belt placed by hand into a net's route | 14 |
 | `fk read-terrain --surface S --area A [--entities] [--replace]` | `fk read-terrain --surface nauvis --area 0,0,200,200 --entities`: bare ground, and what stands, as constraints | 14 |
-| `fk stats [--items A,B] [--history] [--page]`, `fk stock`, `fk capital`, `fk chart`, `fk alerts` | production and the run's history (free reads); what the base holds; working capital; the map explored; the alert panel | |
+| `fk stats [--items A,B] [--pollution\|--kills\|--built\|--power] [--surface S] [--history] [--page]`, `fk stock`, `fk capital`, `fk chart`, `fk alerts` | production, the game's other graphs and the run's history (free reads); what the base holds; working capital; the map explored; the alert panel | |
 | `fk material [FILE.fkp ...] [--against OLD.fkp] [--bill ITEM=N,...] [--stock [--live]] [--made]` | `fk material s2.fkp --against s1.fkp`: a layout, a stage's difference, a bill or the network's stock in plates and where they go, beside the stock; `--made`: where the plates made went ("Stock and material") | |
 | `fk research [TECH...] [--first]`, `fk tech NAME`, `fk recipes [--enabled]` | what can be researched and what runs; a technology, or what opens an item | |
 | `fk chat`, `fk say "text"`, `fk ack` | the game chat; ack dismisses what you have read | |
@@ -883,7 +883,12 @@ the end of a list, `unknown template`).
   the share of the plates made that went into belts, inserters, ... ("Stock and material").
 - `fk stats`: the whole base in one report: research and its rate, capital, made and used a
   minute, power by domain, machines by state, the trend. `--items iron-plate,copper-plate
-  [--window 10min] [--series 30] [--fluids]`: the production panel's numbers. `--history`: every 5
+  [--window 10min] [--series 30] [--fluids]`: the production panel's numbers. 4.3.0, the game's
+  other graphs, with the same `--window` and `--series`: `--pollution` (emitted and absorbed per
+  entity or tile, and the surface's pollution now), `--kills` (what the force killed and lost),
+  `--built` (built and mined), `--power` (every electric network's id, poles, made and used; one
+  network's graph per entity with `--network ID` or `--at X,Y`, a pole). `--surface S` reads
+  another planet or a platform. `--history`: every 5
   game minutes a sample keeps what changed (items, power, research, machines working, short, full
   or unpowered); `--page` writes `game\out\stats\index.html`.
 - `fk chart`, `fk alerts`, `fk research`, `fk tech NAME`, `fk recipes [--enabled]`, `fk request

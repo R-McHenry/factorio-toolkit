@@ -58,7 +58,7 @@ from . import pack as _pack
 
 __all__ = ["LinkError", "Rcon", "Relay", "connect", "read_answer", "gateway_get", "gateway_post", "lua_snapshot", "lua_paste", "lua_revive", "lua_decon",
            "lua_decon_list", "lua_rip_load", "lua_stuck_hands", "lua_destroy", "lua_produced", "lua_generate", "lua_generate_area",
-           "lua_seed", "lua_ghosts", "ghosts", "lua_say", "lua_alerts", "lua_stats", "lua_chart", "assert_safe",
+           "lua_seed", "lua_ghosts", "ghosts", "lua_say", "lua_alerts", "lua_stats", "SOURCES", "lua_chart", "assert_safe",
            "snapshot", "paste", "alerts", "stats", "chart", "read_output", "enabled",
            "open_from_env", "OUT_DIR", "WINDOWS"]
 
@@ -1567,47 +1567,119 @@ WINDOWS = {"5s": "five_seconds", "1min": "one_minute", "10min": "ten_minutes",
            "250h": "two_hundred_fifty_hours", "1000h": "one_thousand_hours"}
 
 
-def lua_stats(force, surface, items=None, window="1min", tag="stats", fluids=False, series=0):
-    """The force's item (``fluids``: fluid) production statistics on ``surface``: per item, the
-    flow counts of ``get_item_production_statistics(surface)`` over ``window`` (per minute and as a
-    count) and the totals; every item with a total when ``items`` is None. ``series`` (2.0.70):
-    also the window's 300 samples, summed into that many points, oldest first (``made_series``,
-    ``used_series``: counts per point), the production panel's graph. Written to script-output."""
+#: what ``fk stats`` can read (4.3.0): each a LuaFlowStatistics, and which of its categories is
+#: the "made" side (the panel's left column) and which the "used" side
+SOURCES = {"item": ("f.get_item_production_statistics(s)", "input", "output"),
+           "fluid": ("f.get_fluid_production_statistics(s)", "input", "output"),
+           "pollution": ("game.get_pollution_statistics(s)", "input", "output"),
+           "kills": ("f.get_kill_count_statistics(s)", "input", "output"),
+           "built": ("f.get_entity_build_count_statistics(s)", "input", "output"),
+           "power": ("pole.electric_network_statistics", "output", "input")}
+
+
+def lua_stats(force, surface, items=None, window="1min", tag="stats", fluids=False, series=0,
+              source=None, network=None, at=None):
+    """The game's own statistics on ``surface`` over ``window``, the graphs a player opens:
+    ``source`` "item" (default; ``fluids``: "fluid") the production panel, "pollution" the
+    pollution graph (made = emitted, used = absorbed, per entity or tile), "kills" (made = what
+    the force killed, used = what it lost), "built" (made = built, used = mined), "power" an
+    electric network's graph (made = produced per entity, used = consumed; the flows are J per
+    tick). Per name: the flow over the window per minute (power: J/tick) and as a count, and the
+    totals since the map began; every name with a total when ``items`` is None. ``series``
+    (2.0.70): also the window's 300 samples in that many points, oldest first (``made_series``,
+    ``used_series``: counts per point; power: mean J/tick per point). Power reads the network of
+    the force's pole nearest ``at`` (within 1.5 tiles) or the network ``network``; with neither it
+    lists the surface's networks (``networks``: id, poles, one pole, made and used J/tick) and
+    reads none. Written to script-output."""
+    source = source or ("fluid" if fluids else "item")
+    stat, made_c, used_c = SOURCES[source]
     want = "nil" if not items else "{" + ", ".join(_q(i) for i in items) + "}"
-    kind, proto = ("fluid", "fluid") if fluids else ("item", "item")
+    proto = {"item": "item", "fluid": "fluid"}.get(source)
+    check = f"prototypes.{proto}[n]" if proto else "true"
+    power = source == "power"
+    if power:
+        if at is not None:
+            x, y = (float(v) for v in at)
+            pick = (f"for _, e in pairs(s.find_entities_filtered{{type = 'electric-pole', force = f, "
+                    f"area = {{{{{x} - 1.5, {y} - 1.5}}, {{{x} + 1.5, {y} + 1.5}}}}}}) do\n"
+                    f"  local d = (e.position.x - {x}) ^ 2 + (e.position.y - {y}) ^ 2\n"
+                    f"  if d <= 2.25 + 1e-6 and (bd == nil or d < bd) then pole, bd = e, d end\n"
+                    f"end\n"
+                    f"if not pole then out.why = 'no electric pole of force ' .. f.name .. "
+                    f"' within 1.5 tiles of {x:g},{y:g}' return done() end")
+        else:
+            pick = f"""local nets, want = {{}}, {int(network) if network is not None else 'nil'}
+for _, e in pairs(s.find_entities_filtered{{type = 'electric-pole', force = f}}) do
+  local id = e.electric_network_id
+  if id then
+    if id == want then pole = e break end
+    local n = nets[id]
+    if not n then n = {{id = id, poles = 0, pole = {{e.name, e.position.x, e.position.y}}, e = e}} nets[id] = n end
+    n.poles = n.poles + 1
+  end
+end
+if want and not pole then out.why = 'no electric network ' .. want .. ' on ' .. s.name .. ' (fk stats with power and no network lists them)' return done() end
+if not want then
+  local list = {{}}
+  for _, n in pairs(nets) do
+    local es, made, used = n.e.electric_network_statistics, 0, 0
+    for k in pairs(es.output_counts) do made = made + es.get_flow_count{{name = k, category = 'output', precision_index = p, count = false}} end
+    for k in pairs(es.input_counts) do used = used + es.get_flow_count{{name = k, category = 'input', precision_index = p, count = false}} end
+    list[#list + 1] = {{id = n.id, poles = n.poles, pole = n.pole, made = made, used = used}}
+  end
+  out.networks = list
+  return done()
+end"""
+        pick = ("local pole, bd = nil, nil\n" + pick + "\n"
+                "out.pole = {pole.name, pole.position.x, pole.position.y}\n"
+                "out.network = pole.electric_network_id\n"
+                "if not out.network then out.why = 'the pole there is on no electric network' "
+                "return done() end")
+    else:
+        pick = ""
+    count = "false" if power else "true"
     return f"""
 local f = game.forces[{_q(force)}]
 local s = game.get_surface({_q(surface)})
 if not f or not s then rcon.print('no force or surface') return end
-local st = f.get_{kind}_production_statistics(s)
 local p = defines.flow_precision_index[{_q(WINDOWS[window])}]
+local out = {{tick = game.tick, force = f.name, surface = s.name, window = {_q(window)}, source = {_q(source)}, items = {{}}}}
+local function done()
+  helpers.write_file('fk5/{tag}.json', helpers.table_to_json(out), false)
+  rcon.print(#out.items)
+end
+{pick}
+local st = {stat}
+{"out.pollution = s.get_total_pollution()" if source == "pollution" else ""}
 local names, want, points = {{}}, {want}, {int(series)}
 if want then for _, n in pairs(want) do names[n] = true end else
   for n in pairs(st.input_counts) do names[n] = true end
   for n in pairs(st.output_counts) do names[n] = true end
 end
 local function graph(n, c)
-  local out = {{}}
-  for k = 1, points do out[k] = 0 end
+  local out, per = {{}}, {{}}
+  for k = 1, points do out[k] = 0 per[k] = 0 end
   for i = 1, 300 do
     local k = points - math.floor((i - 1) * points / 300)
-    out[k] = out[k] + st.get_flow_count{{name = n, category = c, precision_index = p, sample_index = i, count = true}}
+    out[k] = out[k] + st.get_flow_count{{name = n, category = c, precision_index = p, sample_index = i, count = {count}}}
+    per[k] = per[k] + 1
   end
+  if {'true' if power else 'false'} then for k = 1, points do out[k] = out[k] / per[k] end end
   return out
 end
-local rows = {{}}
+local rows = out.items
 for n in pairs(names) do
-  if prototypes.{proto}[n] then
+  if {check} then
     local function flow(c, count) return st.get_flow_count{{name = n, category = c, precision_index = p, count = count}} end
-    local row = {{name = n, made_total = st.get_input_count(n), used_total = st.get_output_count(n), made_per_min = flow('input', false), used_per_min = flow('output', false), made = flow('input', true), used = flow('output', true)}}
-    if points > 0 then row.made_series, row.used_series = graph(n, 'input'), graph(n, 'output') end
+    local row = {{name = n, made_total = st.get_{made_c}_count(n), used_total = st.get_{used_c}_count(n), made_per_min = flow('{made_c}', false), used_per_min = flow('{used_c}', false)}}
+    if not {'true' if power else 'false'} then row.made, row.used = flow('{made_c}', true), flow('{used_c}', true) end
+    if points > 0 then row.made_series, row.used_series = graph(n, '{made_c}'), graph(n, '{used_c}') end
     rows[#rows + 1] = row
   else
     rows[#rows + 1] = {{name = n, unknown = true}}
   end
 end
-helpers.write_file('fk5/{tag}.json', helpers.table_to_json({{tick = game.tick, force = f.name, surface = s.name, window = {_q(window)}, items = rows}}), false)
-rcon.print(#rows)
+done()
 """
 
 
@@ -1692,13 +1764,16 @@ def alerts(rcon, force, tag="alerts"):
     return read_output(rcon, lua_alerts(force, tag), tag, "alerts", keep=False)
 
 
-def stats(rcon, force, surface, items=None, window="1min", tag="stats", fluids=False, series=0):
-    """The raw production statistics read (``lua_stats``)."""
+def stats(rcon, force, surface, items=None, window="1min", tag="stats", fluids=False, series=0,
+          source=None, network=None, at=None):
+    """The raw statistics read (``lua_stats``)."""
     if window not in WINDOWS:
         raise LinkError(f"a statistics window is one of {', '.join(WINDOWS)}, got {window!r}")
+    if source is not None and source not in SOURCES:
+        raise LinkError(f"a statistics source is one of {', '.join(SOURCES)}, got {source!r}")
     tag = f"{tag}-{os.getpid()}"
-    return read_output(rcon, lua_stats(force, surface, items, window, tag, fluids, series), tag,
-                       "stats", keep=False)
+    return read_output(rcon, lua_stats(force, surface, items, window, tag, fluids, series, source,
+                                       network, at), tag, "stats", keep=False)
 
 
 def chart(rcon, force, surface):

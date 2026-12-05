@@ -57,11 +57,15 @@ use the game link, and only with FK_LINK=on)
                                           surface file's remind), cleared ones; state in
                                           out/alerts.json; pushed to chat when notify is all
     stats GAME_DIR [--items A,B] [--window 5s|1min|10min|1h|10h|50h|250h|1000h] [--fluids]
+          [--pollution | --kills | --built | --power [--network ID | --at X,Y]] [--surface S]
           [--series N] [--force F]
                                           production and consumption per item (--fluids: per
                                           fluid) on the surface; --series N adds the window's
                                           graph in N points, oldest first (a free read, never an
-                                          alert)
+                                          alert); 4.3.0: the game's other graphs, pollution
+                                          (emitted, absorbed), kills (killed, lost), built
+                                          (built, mined) and power (one network's made and used
+                                          per entity, or every network's totals), on any surface
     stats GAME_DIR --sample [--now] | --history | --page
                                           the run's history (2.1, fkcore.runstats): --sample
                                           keeps the samples due (the scenario recorder's, or one
@@ -624,11 +628,37 @@ def _free_read(a, cat):
         print(f"error: --window is one of {', '.join(freereads.WINDOWS)}", file=sys.stderr)
         return 2
     items = [i for i in (a.items or "").split(",") if i] or None
-    if a.series and not items:
+    picked = [s for s in ("fluids", "pollution", "kills", "built", "power") if getattr(a, s)]
+    if len(picked) > 1:
+        print(f"error: one graph at a time: {', '.join('--' + s for s in picked)}", file=sys.stderr)
+        return 2
+    source = {"fluids": "fluid"}.get(picked[0], picked[0]) if picked else "item"
+    if a.series and not items and source in ("item", "fluid"):
         print("error: --series needs --items (the graph is per item)", file=sys.stderr)
         return 2
+    if (a.network is not None or a.at) and source != "power":
+        print("error: --network and --at pick an electric network: they go with --power",
+              file=sys.stderr)
+        return 2
+    if a.network is not None and a.at:
+        print("error: --network or --at, not both", file=sys.stderr)
+        return 2
+    at = _point(a.at) if a.at else None
+    if a.at and at is None:
+        print(f"error: --at is X,Y, got {a.at!r}", file=sys.stderr)
+        return 2
+    surface = a.surface or sf.name
     return _world(a, cat, "stats", lambda r: freereads.stats_lines(
-        freereads.stats(r, force, sf.name, items, a.window, a.fluids, a.series)))
+        freereads.stats(r, force, surface, items, a.window, False, a.series, source, a.network,
+                        at)))
+
+
+def _point(text):
+    try:
+        x, y = (float(v) for v in text.split(","))
+    except ValueError:
+        return None
+    return x, y
 
 
 def _run_stats(a, cat, force, surface):
@@ -2873,6 +2903,18 @@ def main(argv=None):
     st.add_argument("--items")
     st.add_argument("--window", default="1min")
     st.add_argument("--fluids", action="store_true")
+    st.add_argument("--pollution", action="store_true",
+                    help="4.3.0: the pollution graph: emitted and absorbed per entity or tile")
+    st.add_argument("--kills", action="store_true",
+                    help="4.3.0: the kill graph: what the force killed and what it lost")
+    st.add_argument("--built", action="store_true",
+                    help="4.3.0: the build graph: entities built and mined")
+    st.add_argument("--power", action="store_true",
+                    help="4.3.0: an electric network's graph (--network ID or --at X,Y); with "
+                         "neither, the surface's networks")
+    st.add_argument("--network", type=int, help="with --power: the network's id")
+    st.add_argument("--at", help="with --power: X,Y of a pole on the network")
+    st.add_argument("--surface", help="4.3.0: another surface (a planet, a platform)")
     st.add_argument("--series", type=int, default=0, choices=range(0, 301), metavar="N")
     st.add_argument("--force")
     st.add_argument("--sample", action="store_true",
