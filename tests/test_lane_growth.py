@@ -7,7 +7,7 @@ One net over three stages, ``a -> b``, then ``a -> b, c``, then ``a, x -> b, c``
 - **grown**: each build routes what is new into what stands (``route._patch_net``): ``c`` forks
   or taps off the standing belt, ``x`` side-loads onto it;
 - **routed once**: the last net routed whole with the later ends ``dnp``: a net of several
-  drivers is one lane-state job (``route._lane_hub``), ``x`` attaches to ``a``'s tree by the lane
+  drivers is one lane-state job (``route._lane_job``, was ``_lane_hub``), ``x`` attaches to ``a``'s tree by the lane
   table's side-load, no splitter merges the drivers, and every stage only adds to the one before.
 
 No lane rule is written here or in the router: what a side-load does is ``lanephys``' row.

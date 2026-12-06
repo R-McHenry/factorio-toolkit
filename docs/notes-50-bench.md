@@ -136,3 +136,112 @@ Every throughput gap is a real finding:
 At this size today's router takes seconds, not a minute. A step that makes the search a few times
 slower shows in the seconds column; one that makes it 5 to 15 times slower on the mid jobs hits
 `TIMEOUT`.
+
+## 5.0 step 1: every plain belt net is one lane job (branch `claude/router50-step1`)
+
+PLAN-ROUTER step 1, measured with the two tools above. New files beside the baselines:
+`tools/baselines/route_engines-5.0-step1.{json,txt}` and `route_bench-5.0-step1.{json,txt}`.
+
+**What changed in the router:**
+- `route._lane_job` (was `_lane_hub`) takes every plain belt net: one driver or many, one
+  consumer or many. `_lanes_first` puts it in front of the tile-state tree (`_tree_job`, the
+  forward and reverse modes) and the hub (`_hub_search`). The old engine runs only where the lane
+  search finds no route, and after it the lane job again with fewer hands (`fit`, lay what fits).
+- A net with k > 1 hands on one machine goes to the old engine first (`_lane_later`). The lane
+  search has no hand count in its state (a belt wrapping a 1x1 chest for three taps) and no
+  tunnel into its own tree (bench `green_cell`'s cu: the second hand drops onto an underground
+  whose exit takes the first hand's drop). Both belong to step 2, the inserter as a move.
+- `straight` is a property of the lane job (`LaneJob.straight`), honoured by the Python leg and
+  the kernel (`lane_astar(..., straight=True)`, fkroute 0.5.3):
+  - no state turns, and no stub or splitter;
+  - a belt end is met only heading the way it leaves;
+  - a tunnel spans exactly the tiles it passes under;
+  - a machine hands onto the one belt wherever it passes.
+  `_straight` is gone. A stack cell's net is searched straight first, then as any other net.
+- `_prejoined` is gone. A pair that comes in paired is one lane job from a start holding both
+  lanes, with every belt end wanting both (`_paired`).
+- Plain-net lane jobs lay no stub (`LaneJob.no_stub`). The search had taken a stub as a cheap
+  double turn: two belts against two turns. The rebuild's `_serving_only` then took the stub up
+  as serving no end, so the net counted as patched. Seen in test_net_contract's game: 4 nets.
+
+**The lane search's own failures, and their causes:**
+- The 8 searched-and-failed nets in the 4.3.0 tally were the 7 Gleba loop-cell nets and the
+  early mall's `mall_out`.
+- Gleba `nm/s`, `ns/s` and `c1/s`: a machine that both drives and taps the net could only attach
+  upstream of its own tap. In a 3-tile cell the tap stood on the first tile, so nothing was
+  upstream. The stem now leaves out the attaching driver's own taps (`_own_taps`).
+- Gleba `bf/s`, `pj/s` and `py/s` (and `nb/s`, also tried by pairs lanes): the same, and on top
+  of it 2 hands in and 2 out in a 3-tile column. `_lane_hub` had no ladder for the count. It
+  now steps the consumers' hands down first, then the drivers' (`fit`).
+- `mall_out`, cause 1: `_tree_entries` cached its per-lane trial by state and lane, not by the
+  side the feed comes from. A safe entry from the west vouched for a lossy one from the east,
+  whose items a side-load onto an underground entrance downstream then dropped.
+- `mall_out`, cause 2: with the caches fixed, the "simple tree" shortcut still skipped the trial
+  upstream of a lossy side-load. Those states are now tried (`lossy`).
+- `mall_out`, cause 3 (seen once the net routed): a drop leg could loop back over its own hand's
+  tile, laying a belt and an inserter on one tile (`~mall_out/i5` on `~mall_out/b87`). Such a
+  start is now refused (`_leg_clear`).
+- Found once straight and paired nets moved onto the search: `sink_at` held one goal per
+  state, so a second tap on the same belt tile overwrote the first. Two furnaces tapping one
+  tile (library-lines' smelter pairs) and a chest tapped from a belt end's own tile (Gleba
+  `sk/s`) each lost a goal. Goals met on a state that already meets one now go in
+  `LaneTree.also`, and a leg tries taps before belt ends.
+
+**Tally** (default set, 987 nets in 82 builds; 984 routed, 3 failed in both, the same 3 that
+fail on purpose):
+
+| laid by (final) | 4.3.0 (cf7bdb6) | step 1 |
+|---|---|---|
+| lane search (+ direct hands before it, + fit) | 10 | 330 (307 + 20 + 3) |
+| steiner forward | 187 | 6 |
+| steiner reverse | 42 (+1 after direct) | 10 |
+| steiner hub | 28 (+18 after direct) | 0 |
+| straight | 62 | 0 |
+| pairs lanes | 25 | 27 |
+| direct | 139 | 139 |
+| no search: twin unit, pass-through, store, held | 467 | 467 |
+
+- The 16 nets still laid by the tile-state tree are all `later: k hands on a machine (step 2)`.
+- So are the 3 laid by the lane search's fit ladder.
+- The lane search was not applicable (`_lane_na`: drills, `job.lanes`, carry prices) to no net
+  of the default set.
+
+**Bench:**
+- 12/12 routed and connected and 9/12 at full rate, as in 4.3.0. Every job's carriers are equal
+  to the baseline.
+- 8 jobs now laid by the lane search: one_to_one, pair_lanes' plates, machine_from_belt,
+  machine_to_chest, drills, sealed_module, smelter_cell's plates, green_cell's fe, gc and w.
+- 2.3 s in Python against 2.2 s.
+
+**The examples (paper builds):**
+- All 34 exit 0, every net connected, 0 SPILL, in both.
+- Entities per example (main to step 1): blue6 228 -> 226, busbase 1737 -> 1733, compact-mall
+  247 -> 287, early-mall 234 -> 211, gleba-iron 188 -> 186, layout 91 -> 85, library-lines
+  220 -> 221, mall 178 -> 162, red-chain 1038 -> 1048, shape 72 -> 73, steam 43 -> 45. In all,
+  +1 entity.
+- compact-mall is the one to look at:
+  - `cu` 51 -> 41 carriers;
+  - `fe` 85 -> 92;
+  - `products` 49 -> 90. It was the lane search's already. It grows because the nets laid
+    before it take other ways now: an order effect. Step 4's negotiation is where that belongs.
+
+**Seconds:**
+- Tally 41-49 s against 42 s.
+- Bench as above. No job got slower by more than 0.1 s, so there is nothing to split.
+
+**Native kernel:**
+- The fkroute installed on this laptop's Python is 0.2.0, older than the 0.4 that
+  `steiner._NATIVE_NEEDS` asks for. So every run here goes to Python, main's included, and
+  `FK_NATIVE=check` checks nothing.
+- The branch's 0.5.3 (`native/fkroute`), built with `maturin build` and loaded through
+  `PYTHONPATH`, runs every router test module with `FK_NATIVE=check` and no difference.
+  Exceptions: `test_route_cost`'s two tests that are red on main.
+- The bench runs in 1.1 s with it.
+- A Python with an older kernel still runs straight legs: `lane_astar` raises `TypeError` on the
+  `straight` argument, and `_leg` falls back to Python.
+
+**Tests changed to the new model:**
+- `test_route.SmallTest.test_a_split_and_a_merge`: 2 -> 1 is a side-load now, not a merge
+  splitter.
+- `test_route_guard.FeedGuardTest.test_a_merge_spare_output_beside_a_foreign_belt`: the same
+  change. The soundness checks stay.

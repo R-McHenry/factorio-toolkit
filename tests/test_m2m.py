@@ -70,7 +70,7 @@ class HourglassTest(unittest.TestCase):
         self.assertEqual(m["waist"], 1)
         self.assertEqual(m["runs"], 0)
         # 6.4/s fits a lane, so m2m leaves it to the plain router, which since 4.0.0 lays several
-        # drivers as one lane tree (route._lane_hub): side-loads onto one trunk, no splitter (the
+        # drivers as one lane tree (route._lane_job, was _lane_hub): side-loads onto one trunk, no splitter (the
         # hub search before it merged and split: 2 splitters)
         self.assertIn("lane search", m["line"])
         self.assertEqual(m["splitters"], 0)

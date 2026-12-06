@@ -79,13 +79,16 @@ class SmallTest(unittest.TestCase):
 
     def test_a_split_and_a_merge(self):
         # ore and fuel feed two smelter rows (1 -> 2: a splitter); the two rows feed one pipe row
-        # (2 -> 1: grown from the consumer and laid reversed, so its splitter is a merge)
+        # (2 -> 1: was grown from the consumer and laid reversed, its splitter a merge; 5.0: one
+        # lane-state tree, the second row's belt side-loads onto the first's)
         flat, lay = build(TWO_SMELTERS + "net plate: smelt, smelt2 -> pipes\n")
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {}, r.lines)
-        for net in ("ore_", "fuel", "plate"):
-            names = [e.name for k, e in r.layout.entities.items() if k.startswith(f"~{net}/")]
-            self.assertEqual(names.count("splitter"), 1, net)
+        for net, k in (("ore_", 1), ("fuel", 1), ("plate", 0)):
+            names = [e.name for k_, e in r.layout.entities.items() if k_.startswith(f"~{net}/")]
+            self.assertEqual(names.count("splitter"), k, net)
+        line = next(l for l in r.lines if " plate:" in l)
+        self.assertIn("lane search (2 drivers on one tree: 1 side-loads", line)
         status, rep = judged(flat, r)
         self.assertEqual(set(status.values()), {"connected"}, rep.lines())
         self.assertEqual(rep.leaks, [])

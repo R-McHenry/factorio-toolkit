@@ -281,11 +281,13 @@ fn push(
 /// depends on its heading); `no_jump`: start states that may not start a tunnel (a stub's
 /// target stays a plain belt); `taken`: tiles no hop may ride into; `costs`: (belt, turn, ug,
 /// ride, max_ug, the heuristic's price of a tile); `no_stub`: no stub move this leg (a net that
-/// must keep both lanes); `tap_goal(i, path)`: the Python tap goal test. The moves are
-/// `physics::table()`'s: `fkroute.physics` must have run.
+/// must keep both lanes); `tap_goal(i, path)`: the Python tap goal test; `straight` (0.5.3,
+/// router 5.0): the net is straight, so no state turns and a belt end is met only heading the
+/// way it leaves. The moves are `physics::table()`'s: `fkroute.physics` must have run.
 #[pyfunction]
 #[pyo3(signature = (grid, extra, tspan0, tspan1, starts, entries, host_tiles, hops, leaves, goals,
-                    targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal))]
+                    targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal,
+                    straight=false))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn lane_astar<'py>(
     grid: &Bound<'py, NativeGrid>,
@@ -308,6 +310,7 @@ pub fn lane_astar<'py>(
     limit: usize,
     no_stub: bool,
     tap_goal: &Bound<'py, PyAny>,
+    straight: bool,
 ) -> PyResult<Option<(Vec<(St, i64)>, i64, f64)>> {
     let goals: Vec<Goal> = goals
         .into_iter()
@@ -424,6 +427,7 @@ pub fn lane_astar<'py>(
                         && d != (edir + 2).rem_euclid(4)
                         && (ex == 0 || d == edir)
                         && (came != STUB || d == edir)
+                        && (!straight || d == edir)
                         && (lanes_ok(need, l, r, me) || s.meet_hit(need, st, edir, came))
                 }
                 Goal::Way { x: tx, y: ty, edir, need } => {
@@ -479,7 +483,7 @@ pub fn lane_astar<'py>(
         }
         let du = d as usize;
         // an exit runs straight on; so does a drop root and a belt a stub side-loads
-        let fixed_heading = ex != 0 || came == STUB || s.no_turn.contains(&st);
+        let fixed_heading = straight || ex != 0 || came == STUB || s.no_turn.contains(&st);
         for nd in 0..4i64 {
             if fixed_heading && nd != d {
                 continue;
@@ -533,12 +537,14 @@ pub fn lane_astar<'py>(
             }
             let ax = (d % 2) as usize;
             let mut seen_block = false;
+            let first_blocked = s.blocked((x + DX[du], y + DY[du]));
             for j in 2..=s.max_ug {
                 let m = (x + DX[du] * (j - 1), y + DY[du] * (j - 1));
                 if fixed_tiles.contains(&m) {
                     break;
                 }
-                if s.blocked(m) {
+                let m_blocked = s.blocked(m);
+                if m_blocked {
                     seen_block = true;
                 }
                 let t = (x + DX[du] * j, y + DY[du] * j);
@@ -549,7 +555,11 @@ pub fn lane_astar<'py>(
                 if crosses {
                     break;
                 }
-                if (seen_block || s.grid.ug_open) && !s.blocked(t) {
+                // a straight net's tunnel goes down on the tile before what it passes under and
+                // comes up on the tile after, so every tile it can surface on stays for a hand
+                if (seen_block || s.grid.ug_open) && !s.blocked(t)
+                    && (!straight || (m_blocked && first_blocked))
+                {
                     let cost = gs + s.ug + soft_at(t);
                     let ns = (t.0, t.1, d, 1, l, r);
                     let h = hh(ns.0, ns.1);
