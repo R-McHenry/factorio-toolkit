@@ -44,7 +44,7 @@ Looking at the world:
 |---|---|---|
 | `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--fp FP] [--image]`, `fk look ID` | `fk look 6,6,22,22`: that area against the design, one verdict per designed entity; `--design` the design alone, no game; `--fp FP` a footprint over it (Footprints) | 1, 8 |
 | `fk fp EXPR [--and EXPR] [--area A] [--zoom N] [--image] [--save NAME]` | `fk fp "net:coal + entity:beacon" --image`: a footprint (the tiles something stands on, or may stand on) drawn, and saved for `route --avoid` / `--within` ("Footprints", below) | |
-| `fk inspect [AREA \| X,Y] [--name A,B] [--type T] [--count] [--ghosts]` | `fk inspect 120,145,140,160`: every entity there with its recipe, state, contents, lanes, hands, requests; a ghost with what it asks for ("Reading the base") | |
+| `fk inspect [AREA \| X,Y] [--name A,B] [--type T] [--count] [--ghosts]` | `fk inspect 120,145,140,160`: every entity there with its recipe, state, contents, fuel, lanes, hands, requests; a ghost with what it asks for ("Reading the base") | |
 | `fk walk X,Y [--up 3] [--down 2]`, `fk walk X,Y --frame AREA` | `fk walk 112,40`: what the machine there waits on, up and down its belts; `--frame` a module frame drawn on the base, ready `port` lines | |
 | `fk measure X0,Y0,X1,Y1 [--seconds 30]` | what the machines there really make, against the model | 13 |
 | `fk robots [X0,Y0,X1,Y1] [--surface S]` | the roboports that stand against the design's chests: covered, redundant, how few would do | 14 |
@@ -881,7 +881,7 @@ the end of a list, `unknown template`).
   input, output and how many it made; a belt's lanes; a hand's held item, pickup and drop; a
   chest's contents, a requester's requests, a storage chest's filter, what robots are bringing
   (`coming`); a pole's network; a drill's ore; fluids; a ghost and what its insert plan asks for.
-  No area: the whole surface. `--count`: a census (name, recipe or ore, state: how many);
+  No area: the whole surface. `--count`: a census, one line per name and recipe or ore: how many, around where, and their states;
   `--ghosts`: the ghosts by name against the network's stock (`SHORT`). `--taps`: free spots for a
   hand and a chest beside each machine, chest or belt listed; `--carrying ITEM`: only belts with it
   on a lane (`fk inspect AREA --carrying coal --taps`: where to tap coal); `--room WxH AREA`:

@@ -24,6 +24,13 @@ in its jsonl) and `plan\run.log`.
 
 The run's `docs\TOOLKIT-REF.md` got a line for each of these (its own reference, not the plan).
 
+
+`makers.lua` counted machines by recipe with every state on one line, and `furn.lua` read each
+furnace's fuel, which inspect left out (16 furnaces at 76,108 said no_fuel and nothing else). Now
+`inspect --count` folds to one line per name and recipe, giving how many, where (around X,Y) and
+each state's count. Every burner's line gets `fuel coal=5` or `fuel none`. furn.lua had also failed
+on its own (`defines.inventory.fuel` is nil on 2.1).
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left

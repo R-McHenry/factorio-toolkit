@@ -99,6 +99,7 @@ for _, e in pairs(s.find_entities_filtered{{{where}force = f}}) do
         end
       end
     elseif not LIGHT then
+      if e.burner then row.fu = add(nil, e.get_fuel_inventory()) or false end
       if CRAFT[tt] then
         row.done = e.products_finished
         row.inp = add(nil, e.get_inventory(I.crafter_input or I.assembling_machine_input))
@@ -358,6 +359,8 @@ def line(row):
         parts.append(f"in {_items(row['inp'])}")
     if row.get("out"):
         parts.append(f"out {_items(row['out'])}")
+    if "fu" in row:
+        parts.append(f"fuel {_items(row['fu']) or 'none'}")
     if row.get("done") is not None and row["t"] in CRAFTERS:
         parts.append(f"made {row['done']}")
     if row.get("mod"):
@@ -399,13 +402,23 @@ def line(row):
 
 
 def census(rows):
-    """``--count``: rows folded by name, recipe or ore, state -> lines, most first."""
+    """``--count``: rows folded by name and recipe (or ore) -> one line each, most first, with
+    the group's middle and its states (exp10: the player wrote makers.lua for this view)."""
     c = {}
     for row in rows:
-        k = (("ghost " if row.get("g") else "") + row["n"]
-             + (f" [{row['rc']}]" if row.get("rc") else "") + (f" {row['st']}" if row.get("st") else ""))
-        c[k] = c.get(k, 0) + 1
-    return [f"{v:6d}  {k}" for k, v in sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))]
+        k = ("ghost " if row.get("g") else "") + row["n"] + (f" [{row['rc']}]" if row.get("rc") else "")
+        g = c.setdefault(k, {"n": 0, "x": 0.0, "y": 0.0, "st": {}})
+        g["n"] += 1
+        g["x"] += row.get("x", 0)
+        g["y"] += row.get("y", 0)
+        if row.get("st"):
+            g["st"][row["st"]] = g["st"].get(row["st"], 0) + 1
+    out = []
+    for k, g in sorted(c.items(), key=lambda kv: (-kv[1]["n"], kv[0])):
+        st = ", ".join(f"{s} {v}" for s, v in sorted(g["st"].items(), key=lambda sv: (-sv[1], sv[0])))
+        out.append(f"{g['n']:6d}  {k}  around {g['x'] / g['n']:.0f},{g['y'] / g['n']:.0f}"
+                   + (f"  {st}" if st else ""))
+    return out
 
 
 def ghosts(rows, stock):

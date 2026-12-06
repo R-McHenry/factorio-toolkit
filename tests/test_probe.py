@@ -83,8 +83,17 @@ class ProbeLinesTest(unittest.TestCase):
 
     def test_census_and_ghosts(self):
         cen = probe.census(ROWS)
-        self.assertEqual(cen[0], "     2  ghost iron-chest")
-        self.assertIn("     2  transport-belt working", cen)
+        self.assertTrue(cen[0].startswith("     2  ghost iron-chest  around "), cen[0])
+        belt = [c for c in cen if "transport-belt" in c][0]
+        self.assertTrue(belt.startswith("     2  transport-belt  around ") and belt.endswith("working 2"), belt)
+        mixed = probe.census([{"n": "a", "rc": "r", "x": 0, "y": 0, "st": "working"},
+                              {"n": "a", "rc": "r", "x": 4, "y": 2, "st": "no_power"},
+                              {"n": "a", "rc": "r", "x": 2, "y": 4, "st": "working"}])
+        self.assertEqual(mixed, ["     3  a [r]  around 2,2  working 2, no_power 1"])
+        burn = {"n": "stone-furnace", "t": "furnace", "x": 1, "y": 1, "st": "no_fuel", "done": 0}
+        self.assertIn("fuel none", probe.line(dict(burn, fu=False)))
+        self.assertIn("fuel coal=5", probe.line(dict(burn, fu={"coal": 5})))
+        self.assertNotIn("| fuel", probe.line(burn))
         gh = probe.ghosts(ROWS, {"iron-chest": 1, "assembling-machine-1": 4})
         self.assertEqual(gh, ["     2  iron-chest  the network holds 1  SHORT",
                               "     1  assembling-machine-1  the network holds 4"])
