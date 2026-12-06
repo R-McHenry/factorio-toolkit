@@ -1309,8 +1309,8 @@ def _inspect(a, cat):
         else:
             raise SystemExit(f"error: inspect: an area is X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, "
                              f"or X,Y; got {text}")
-    force, surface = _force_surface(a.game)
-    surface = a.surface or surface
+    # exp10: the surface's own force (the lab's is lab); --surface lab read 0 of its 261 entities
+    force, surface = _surface_force(a.game, a.surface)
     names = [n for n in a.name.split(",") if n]
     types = [t for t in a.type.split(",") if t]
     carry = [c for c in a.carrying.split(",") if c]

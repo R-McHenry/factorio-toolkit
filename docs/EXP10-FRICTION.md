@@ -78,6 +78,13 @@ one panel with a letter for each resource. On the run's ground (-20,0,210,200, z
 `--fp` footprints only by accident before (the View was rebuilt without them); it now keeps
 them and the terrain.
 
+
+`lanes.lua` read the lab's belt lanes by hand. `inspect --surface lab` read 0 entities: it filtered
+on the game's force (`player`), and the lab's 261 entities are force `lab`. inspect now takes the
+named surface's force, as `_surface_force` gives it to other commands. `inspect --surface lab
+--carrying automation-science-pack,logistic-science-pack` lists the lab's 50 belts and loaders
+with each lane's packs.
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left
