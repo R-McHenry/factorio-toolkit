@@ -1869,6 +1869,57 @@ def minute_line(p, last):
             f"techs={p.get('techs', 0)}")
 
 
+_MINUTE = re.compile(r"^(\d+h\d+m) tick (\d+) made\[([^\]]*)\] ghosts=(\d+)\(([^)]*)\) "
+                     r"cbots=(\S+) lbots=(\S+) research=(.*?) ?(\d+%) techs=(\d+)\s*$")
+
+
+def parse_minute(line):
+    """exp10: a ``minute_line`` back into its parts -> {time, tick, made {k: n}, ghosts,
+    gh {k: n} (the five most), cbots, lbots, research, progress, techs}, or None."""
+    m = _MINUTE.match(line.strip())
+    if not m:
+        return None
+
+    def kv(text):
+        out = {}
+        for w in text.split():
+            k, _, v = w.partition("=")
+            if v.lstrip("-").isdigit():
+                out[k] = int(v)
+        return out
+    return {"time": m.group(1), "tick": int(m.group(2)), "made": kv(m.group(3)),
+            "ghosts": int(m.group(4)), "gh": kv(m.group(5)), "cbots": m.group(6),
+            "lbots": m.group(7), "research": m.group(8).strip() or "-",
+            "progress": m.group(9), "techs": int(m.group(10))}
+
+
+#: exp10: the fields ``fk sim read --table`` knows beside a made item's short name
+TABLE_FIELDS = ("research", "ghosts", "ghosts:KIND", "cbots", "lbots", "techs", "ITEM")
+
+
+def table_cell(rec, field):
+    """One ``--table`` field of a parsed minute: research (name and %), ghosts (all),
+    ghosts:KIND (of the five most, else -), cbots, lbots, techs, else what the minute made of
+    that item (its short name as the line has it: red, green, circ, fe; 0 when none)."""
+    if field == "research":
+        return f"{rec['research']} {rec['progress']}"
+    if field in ("ghosts", "cbots", "lbots", "techs"):
+        return str(rec[field])
+    if field.startswith("ghosts:"):
+        k = field.split(":", 1)[1]
+        k = SHORT.get(k, k)
+        return str(rec["gh"][k]) if k in rec["gh"] else "-"
+    return str(rec["made"].get(SHORT.get(field, field), 0))
+
+
+def table_lines(fields, recs):
+    """The ``--table`` header and one row a parsed minute, columns as wide as they need."""
+    rows = [["time"] + list(fields)] + [[r["time"]] + [table_cell(r, f) for f in fields]
+                                         for r in recs]
+    w = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]
+    return ["  ".join(c.ljust(w[i]) for i, c in enumerate(row)).rstrip() for row in rows]
+
+
 # -- checkpoints (3.8, from timeline\tools\tl.py) ------------------------------------------------
 CHECKPOINT = "play-"
 
@@ -2689,7 +2740,7 @@ class Playback:
 
     # -- following it -----------------------------------------------------------------------------
     def follow(self, out, wait=WAIT_S, to_end=False, every=False, proc=None, until=None,
-               grep=None, stop=False):
+               grep=None, stop=False, table=None, step=None):
         """Print (``out``) the lines of the play since the last read, while it runs, for ``wait``
         wall seconds at most (``to_end``: to its end), then its status line. ``every``: from its
         first line. -> the health word.
@@ -2697,7 +2748,10 @@ class Playback:
         exp10: ``until`` (a tick): hold until the play has reached it (or ended), ``wait`` still
         bounding it; ``grep`` (a compiled pattern): print only the lines it finds (the rest are
         read past all the same); ``stop``: end the play once it has reached ``until``. The
-        player waited on a replay with shell loops over ``fk sim status`` (24 in one session)."""
+        player waited on a replay with shell loops over ``fk sim status`` (24 in one session).
+        ``table`` (fields, ``table_cell``): the minute lines as one table, printed after the
+        other lines (those ``grep`` keeps), a row every ``step`` ticks (default every minute);
+        the player cut these series out of run.log with grep -oE 32 times."""
         info = self.info()
         if not info:
             out(self.status_line("none", None))
@@ -2705,8 +2759,19 @@ class Playback:
         cursor = int(info.get("log_start") or 0) if every else self._cursor(info)
         deadline = time.time() + max(0.0, float(wait))
 
+        recs = []
+
         def show(lines):
             for ln in lines:
+                if table:
+                    rec = parse_minute(ln)
+                    if rec is not None:
+                        if not step or rec["tick"] % step == 0:
+                            recs.append(rec)
+                        continue
+                    if grep is not None and grep.search(ln):
+                        out(ln)
+                    continue
                 if grep is None or grep.search(ln):
                     out(ln)
         reached = False
@@ -2733,6 +2798,9 @@ class Playback:
             if not to_end and time.time() >= deadline:
                 break
             time.sleep(0.5)
+        if table:
+            for ln in table_lines(table, recs) if recs else ["table: no minute lines read"]:
+                out(ln)
         if until is not None and not reached and word in LIVE:
             out(f"play: not yet at tick {until} ({hm(until)}) after {float(wait):.0f} s")
         if stop and reached and word in LIVE:

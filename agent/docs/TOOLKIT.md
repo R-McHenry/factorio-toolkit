@@ -663,7 +663,9 @@ and one status line: finished, or still playing at tick X of Y. `fk sim read` pr
 since the last read (it too waits up to 30 s, `--wait 0` returns at once; `--all` prints the
 whole play; `--until 1h40m` holds until the play reaches that game time or ends, `+10m` from
 where it is; `--grep "game capital"` prints only the lines it finds; `--stop` with `--until`
-ends the play there), `fk sim status` says whether a play runs, on which script and at which tick, and
+ends the play there; `--table red,green,research,ghosts,cbots` prints the minute lines as one
+table, a column a field: `research`, `ghosts`, `ghosts:KIND`, `cbots`, `lbots`, `techs`, or what the
+minute made of an item by its short name, `--every 5m` a row every 5 game minutes), `fk sim status` says whether a play runs, on which script and at which tick, and
 `fk sim stop` ends it at once and leaves the planner up and paused where it stopped (a second
 `fk sim stop` stops the planner). A runner that is gone, or a game whose tick has not moved for
 a minute, is said on the next read or status. While a play runs, the commands that change or move

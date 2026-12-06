@@ -85,6 +85,14 @@ named surface's force, as `_surface_force` gives it to other commands. `inspect 
 --carrying automation-science-pack,logistic-science-pack` lists the lab's 50 belts and loaders
 with each lane's packs.
 
+
+The player cut time series out of the planner's minute lines by hand 32 times, with commands like
+`tail -n +$L plan/run.log | grep -oE "^[0-9h]+m|red=[0-9]+|green=[0-9]+|research=[a-z0-9-]+" |
+paste -sd' ' | sed ...`. The fields it pulled most were `research` (26), `ghosts` (22), `lbots`,
+`techs`, `red`, `green` and `cbots`. `fk sim read --table FIELDS [--every 5m]` now prints them as
+one table, with `--grep` lines (such as the capital reads) printed before it. The parser reads all
+11,725 minute lines of the run's log.
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left

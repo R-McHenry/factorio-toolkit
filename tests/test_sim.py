@@ -935,6 +935,33 @@ class PlaybackStateTest(unittest.TestCase):
         self.assertEqual(word, "stopped")
         self.assertTrue(out[-1].startswith("play: stopped p.sim at tick 7200"), out[-1])
 
+    def test_read_table(self):
+        """exp10: read --table FIELDS: the minute lines as one table, --every a row every N
+        ticks, --grep lines printed before it."""
+        import re
+        import time
+        info = self.record(pid=os.getpid(), status="done", tick=10800, end=10800, began=time.time(),
+                           ended=time.time())
+        with open(info["log"], "w") as fh:
+            fh.write("0h01m tick 3600 made[fe=10 red=5] ghosts=7(belt=4 inserter=3) cbots=2/50 "
+                     "lbots=0/50 research=automation 40% techs=1\n"
+                     "[ 1]     0h01m tick     3600  game capital: working capital 20%\n"
+                     "0h02m tick 7200 made[red=6 green=2] ghosts=0() cbots=0/50 lbots=0/50 "
+                     "research= 0% techs=2\n"
+                     "0h03m tick 10800 made[] ghosts=3(inserter=3) cbots=1/50 lbots=0/50 "
+                     "research=logistics 5% techs=2\n")
+        word, out = self.lines(table=["red", "green", "research", "ghosts:belt", "ghosts"],
+                               grep=re.compile("game capital"))
+        self.assertEqual(out[:5], [
+            "[ 1]     0h01m tick     3600  game capital: working capital 20%",
+            "time   red  green  research        ghosts:belt  ghosts",
+            "0h01m  5    0      automation 40%  4            7",
+            "0h02m  6    2      - 0%            -            0",
+            "0h03m  0    0      logistics 5%    -            3"])
+        self.assertTrue(out[5].startswith("play: finished p.sim"), out[5])
+        word, out = self.lines(every=True, table=["red"], step=7200)
+        self.assertEqual(out[:2], ["time   red", "0h02m  6"])
+
     def test_a_dead_runner_says_so(self):
         info = self.record(pid=99999999, status="playing", tick=7200, end=36000,
                            beat=__import__("time").time() - 5)

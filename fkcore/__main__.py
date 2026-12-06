@@ -2098,7 +2098,7 @@ def _sim(a, cat):
             # from where it is; no --wait bound unless given), --grep RE, --stop (end it there)
             waited = "--wait" in rest
             opts = {}
-            for flag in ("--until", "--grep"):
+            for flag in ("--until", "--grep", "--table", "--every"):
                 if flag in rest:
                     k = rest.index(flag)
                     if k + 1 >= len(rest):
@@ -2121,8 +2121,16 @@ def _sim(a, cat):
                 raise simmod.SimError("fk sim read --stop goes with --until T")
             import re as _re
             grep = _re.compile(opts["--grep"]) if "--grep" in opts else None
+            # exp10: --table FIELD,... (research, ghosts, ghosts:KIND, cbots, lbots, techs, or a
+            # made item: red, green, circ) a row a minute, --every 5m a row every 5 game minutes
+            table = [f for f in opts.get("--table", "").split(",") if f] or None
+            step = None
+            if "--every" in opts:
+                if not table:
+                    raise simmod.SimError("fk sim read --every goes with --table FIELDS")
+                step = simmod.ticks_of(opts["--every"].lstrip("+"))[1]
             word = pb.follow(say, wait=wait, to_end=to_end, every=every, until=until, grep=grep,
-                             stop=stop)
+                             stop=stop, table=table, step=step)
             return 2 if word in ("failed", "dead") else 0
         elif v == "_runner":
             # 4.0.13: the runner Playback.start spawns (fk sim play/run/until)
