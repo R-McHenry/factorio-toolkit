@@ -230,11 +230,13 @@ fail on purpose):
 - Bench as above. No job got slower by more than 0.1 s, so there is nothing to split.
 
 **Native kernel:**
-- The fkroute installed on this laptop's Python is 0.2.0, older than the 0.4 that
-  `steiner._NATIVE_NEEDS` asks for. So every run here goes to Python, main's included, and
-  `FK_NATIVE=check` checks nothing.
-- The branch's 0.5.3 (`native/fkroute`), built with `maturin build` and loaded through
-  `PYTHONPATH`, runs every router test module with `FK_NATIVE=check` and no difference.
+- Each tree runs its own kernel, `<tree>\fkroute.pyd`, built by `python tools/native_build.py`.
+  Python finds it before any installed fkroute. The main checkout had 0.5.2 and runs native.
+- A new worktree has no `fkroute.pyd` until that script runs. It then finds the pip install,
+  which is 0.2.0, older than the 0.4 that `steiner._NATIVE_NEEDS` asks for, and runs in Python
+  with `FK_NATIVE=check` checking nothing. (Correction: this note first said every run here,
+  main's included, was Python. That held only for this branch's new worktree.)
+- With 0.5.3 every router test module runs with `FK_NATIVE=check` and no difference.
   Exceptions: `test_route_cost`'s two tests that are red on main.
 - The bench runs in 1.1 s with it.
 - A Python with an older kernel still runs straight legs: `lane_astar` raises `TypeError` on the

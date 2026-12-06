@@ -4289,7 +4289,8 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     if over:
         over = dict(over, ug_open=ug_open(dict(COSTS, **over)))
     COSTS.update(over)
-    lsmod.COSTS.update(over)
+    # 5.0: the lane search's driver hand (``hand``) is a tap by another name: priced with it
+    lsmod.COSTS.update(over, **({"hand": over["tap"]} if "tap" in (over or {}) else {}))
     if steinermod.carry_on(COSTS):
         # 4.1: what one carry inserter passes, onto a belt, at the force's hand sizes
         from . import lanes as lanesmod
@@ -4390,6 +4391,8 @@ class _prices:
         self.was = [(d, dict(d)) for d in (COSTS, lsmod.COSTS)]
         for d, _v in self.was:
             d.update(self.set)
+        if "tap" in self.set:
+            lsmod.COSTS["hand"] = self.set["tap"]
         return self
 
     def __exit__(self, *exc):
