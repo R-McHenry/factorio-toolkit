@@ -1905,7 +1905,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
                       for key, rect in job.taps]
             lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
                             {me: sources}, goals, hands=_HANDS[-1], no_stub=True,
-                            straight=straight)
+                            straight=straight, rounds=steinermod.IMPROVE)
             res = ls.route(grid, lj, limit=limit)
             met = res.trees[me].met()
             if not res.problems and len(met) == len(goals):
