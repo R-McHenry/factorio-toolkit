@@ -115,5 +115,34 @@ class PairedDriversTest(unittest.TestCase):
         self.assertEqual(lane_mix(flat, r), [])
 
 
+class StandInTest(unittest.TestCase):
+    """exp10: the lab's stand-in feeds no in-port its own module drives (a stacked cell's pk_in:
+    an infinity chest there filled the pack belt and every pack maker stood full)."""
+
+    def test_a_pass_through_the_cell_drives_gets_no_source(self):
+        from fkcore import expand, standin
+        flat = flat_of("""
+module PCell size 12x8 {
+  port b_in  : in  iron-plate @w6
+  port b_out : out iron-plate @e6
+  port pk_in : in  automation-science-pack @e1
+  port pk_out: out automation-science-pack @w1
+  stack b_in -> b_out, pk_out -> pk_in
+  a = Assembler<recipe=iron-gear-wheel> @(4, 3)
+  r = Chest<infinity, item=automation-science-pack, rate=1/s> @(8, 3)
+  net fe: b_in -> a, b_out
+  net red: pk_in, r -> pk_out
+}
+c = PCell @(10, 10)
+""")
+        lay, _ = expand.expand_factory(flat, CAT)
+        ents, skipped = standin.feeds(flat, lay, CAT)
+        self.assertEqual([k for k, _why in skipped], ["c/pk_in"])
+        fed = {(e["port"], e["k"]) for e in ents}
+        self.assertIn(("c/b_in", "chest"), fed)          # a pass-through with takers only: fed
+        self.assertIn(("c/pk_out", "chest"), fed)        # the packs' way out: a sink
+        self.assertNotIn(("c/pk_in", "chest"), fed)
+
+
 if __name__ == "__main__":
     unittest.main()

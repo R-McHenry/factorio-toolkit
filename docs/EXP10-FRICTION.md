@@ -146,6 +146,36 @@ Measured:
   `test_examples_docs` fail the same tests on both (`ports`, `routed`, `m2m`, `lane_trace` and
   `port_unpinned` were already failing). The full suite was not rerun.
 
+
+**The player's five open issues from the bus work** (its `docs/TOOLKIT-ISSUES.md`, re-tested on
+0051db9):
+1. **"sci/0/fe: cannot reach r4, r5", though r4 and r5 take only copper.** With a paired port, the
+   left net's tree *is* the bus belt (both lanes), and copper reaches r4 and r5 only on it, so it
+   must reach them. In `dbus2/sci.fk` it can't: r4 stands boxed in with one-tile gaps the gear and
+   pack belts also need, and r5 sits far from the bus (the player's own reading of r4). The fix is
+   to the message: the failure now names `sci/0/fe|sci/0/cu (the belt from its paired port, both
+   lanes, which every taker of either net takes from)`.
+2. **The lab stand-in sourced `pk_in`.** That is a stacked cell's in-port its own makers drive
+   (`net red: pk_in, r1… -> pk_out`), and the infinity chest filled the pack belt. `standin.feeds`
+   now leaves such a port unfed ("a pass-through the module drives itself … as a line's last
+   cell"), while `bus_in` (takers only) is still fed and `pk_out` still sinks.
+3. **Stale route records outside the frame after a move.** Not reproduced (a moved and turned
+   test cell's routes were judged stale and routed again). A guard in `_standing` that took up
+   committed carriers outside `new.size` was tried and taken out: the size during routing is the
+   placed frame, which routes legitimately run past (red-chain's `cu_`/`fe_` at y 71-72 of 87x71,
+   patched for nothing). Open, and it needs the layout that did it.
+4. **A patched net whose new end would SPILL stays FAILED.** This is the standing-route hold
+   (2.0.74), as designed: the message names `fk build --reroute NET` to lay it again whole.
+5. **No active provider.** `Chest<provider, chest=active-provider-chest>` already works (routed,
+   the entity laid); LANGUAGE.md now says `chest=` picks the entity for any role.
+6. **`bfe|bcu` failed in one build and connected in another** ("left lane gets nothing of bfe").
+   The rejected layout had two entities on one tile, a drop inserter and a belt (`~bfe|bcu/ri0`,
+   `~bfe|bcu/z0` at 2.5,45.5). A maker's leg starts from its own hand, whose tile isn't in the tree
+   until the leg is attached, and `_tiles_apart` didn't count it, so the leg could lay a belt on
+   its own inserter. It now does (`sp.start_q`). If the native kernel's leg crosses the hand, the
+   Python leg runs instead. Measured: the old cell 22 → 24 of 24 connected. The player's current
+   `dbus` built fresh 18 → 22 of 22 (the base code also left 4 unrouted from fresh).
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left

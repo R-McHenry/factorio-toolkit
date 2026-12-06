@@ -1125,7 +1125,7 @@ def _leg_py(sp, starts, targets, limit):
             # an attachment, as a goal: no two pieces of the leg on one tile (a drop root's leg
             # that loops back over its own first tile would lay two belts there)
             path = _trace(parent, st)
-            if _tiles_apart(path):
+            if _tiles_apart(path, sp):
                 return path, -1, gs
             continue
         came = parent[st][1] if parent[st] is not None else -1
@@ -1145,7 +1145,7 @@ def _leg_py(sp, starts, targets, limit):
                 hit = _tap_goal(sp, i, [p for p, _how in path])
             if hit:
                 path = path or _trace(parent, st)
-                if _tiles_apart(path):
+                if _tiles_apart(path, sp):
                     return path, i, gs
         riding = (x, y) in hops
         if riding and hops[(x, y)]:
@@ -1252,11 +1252,23 @@ def _meet_hit(sp, goal, need, st, came):
     return not (grid.blocked(flank) or flank in sp.extra) and behind not in sp.hosts
 
 
-def _tiles_apart(path):
+def _start_hands(rows):
+    """exp10: {start state: the tile of the inserter that dropped it} of a driver's starts."""
+    return {st: tuple(how[1]) for st, _g0, how in rows
+            if how and how[0] in ("drop", "drop_attach", "drop_host")}
+
+
+def _tiles_apart(path, sp=None):
     """No two pieces of ``path`` on one tile: its states' tiles and the stubs' (the empty belt
-    behind a state a stub side-load reached)."""
+    behind a state a stub side-load reached), and (exp10) the inserter its first state was
+    dropped by (``sp.start_q``: a driver's hand is not in the tree until the leg is attached, so
+    a leg could lay a belt or a stub's root on its own hand: dbus's bfe|bcu, "left lane gets
+    nothing" in one build and connected in another)."""
     tiles = [(p[0], p[1]) for p, _how in path]
     tiles += [(p[0] - DX[p[2]], p[1] - DY[p[2]]) for p, how in path if how == STUB]
+    q = (getattr(sp, "start_q", None) or {}).get(path[0][0]) if path else None
+    if q is not None:
+        tiles.append(tuple(q))
     return len(set(tiles)) == len(tiles)
 
 
@@ -1334,6 +1346,9 @@ def _leg(sp, starts, targets, limit=60000):
             got = _leg_native(sp, starts, targets, limit)
         except (TypeError, OverflowError):
             got = steiner._UNSUPPORTED
+        if got is not steiner._UNSUPPORTED and got is not None and \
+                not _tiles_apart(got[0], sp):
+            got = steiner._UNSUPPORTED      # exp10: the kernel knows no start_q; the Python leg does
         if got is not steiner._UNSUPPORTED:
             if mode == "check":
                 py = _leg_py(sp, starts, targets, limit)
@@ -1790,6 +1805,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                 rows = _tree_starts(tree, splits=True)
             starts = [(st, g0) for st, g0, _how in rows]
             hows = {st: how for st, g0, how in rows}
+            sp.start_q = _start_hands(rows)
             stubbed = tree.stub_targets()
             sp.no_jump = {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in stubbed}
             sp.no_turn = {st for st, _g0, how in rows if how[0] == "drop"} | sp.no_jump
@@ -1848,6 +1864,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                     rows = [r for r in rows if not _drop_masked(tree, sp, r[2], full)]
                 starts = [(st, g0) for st, g0, _how in rows]
                 hows = hows or {st: how for st, g0, how in rows}
+                sp.start_q = _start_hands(rows)
                 sp.no_turn = {st for st, _g0, how in rows if how[0] == "drop"}
                 if not starts:
                     continue

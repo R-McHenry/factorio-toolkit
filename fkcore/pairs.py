@@ -358,7 +358,13 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
         if best is not None:
             break
     if best is None:
-        return None, why or "no order of the pair routes"
+        why = why or "no order of the pair routes"
+        if both:
+            # exp10: the left net's tree is the belt from the paired port, both lanes: what it
+            # cannot reach is the pair's belt not reaching a machine (one of either net's)
+            why = why.replace(f"{left.net}: ", f"{left.net}|{right.net} (the belt from its "
+                              "paired port, both lanes, which every taker of either net takes from): ")
+        return None, why
     res, hub = best
     laid, parts = _laid(cat, job, res)
     need = {"L": set(), "R": set()}
