@@ -472,7 +472,20 @@ local function cls_of(t, n, d)
   if c == '' then return nil end
   return c or '?'
 end
+local function fluid21(e)
+  local ok, f = pcall(function() return e.get_fluid_box_pipe_connections end)
+  return ok and f ~= nil
+end
 local function fluidrow(e)
+  local okn, nf = pcall(function() return e.fluids_count end)
+  if okn and nf and fluid21(e) then
+    if nf < 1 then return nil end
+    local fl = e.get_fluid(1)
+    local okc, cap = pcall(function() return e.get_fluid_capacity(1) end)
+    local oks, seg = pcall(function() return e.get_fluid_segment_id(1) end)
+    return {{e.position.x, e.position.y, e.name, e.type, e.direction, oks and seg or -1,
+      fl and fl.name or '', fl and fl.amount or 0, okc and cap or 0}}
+  end
   local okb, fb = pcall(function() return e.fluidbox end)
   if not okb or not fb or #fb < 1 then return nil end
   local fl = fb[1]
@@ -482,6 +495,22 @@ local function fluidrow(e)
     fl and fl.name or '', fl and fl.amount or 0, okc and cap or 0}}
 end
 local function opens(e)
+  local okn, nf = pcall(function() return e.fluids_count end)
+  if okn and nf and fluid21(e) then
+    local n = 0
+    for i = 1, nf do
+      local okf, filt = pcall(function() return e.get_fluid_filter(i) end)
+      if e.get_fluid(i) or (okf and filt) then
+        local ok, conns = pcall(function() return e.get_fluid_box_pipe_connections(i) end)
+        if ok and conns then
+          for _, c in pairs(conns) do
+            if c.connection_type == 'normal' and not c.target then n = n + 1 end
+          end
+        end
+      end
+    end
+    return n
+  end
   local okb, fb = pcall(function() return e.fluidbox end)
   if not okb or not fb or #fb < 1 then return 0 end
   local n = 0

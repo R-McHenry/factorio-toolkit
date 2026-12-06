@@ -49,6 +49,13 @@ class ProbeLinesTest(unittest.TestCase):
                       text)
         self.assertEqual(out[1].split(" @")[0], "small-electric-pole")    # sorted by y, then x
 
+    def test_an_open_fluid_connection_is_named(self):
+        row = {"n": "chemical-plant", "t": "assembling-machine", "x": -20.5, "y": -39.5,
+               "rc": "sulfur", "st": "no_input_fluid", "fl": {"water": 50},
+               "open": [[2, "input", -21.5, -41.5]]}
+        self.assertTrue(probe.line(row).endswith("| fluid water=50 | unconnected box2 input to "
+                                                 "-21.5,-41.5"), probe.line(row))
+
     def test_the_limit_says_how_many_more(self):
         out = probe.lines({"tick": 1, "rows": [dict(r) for r in ROWS]}, None, limit=3)
         self.assertEqual(len(out), 5)

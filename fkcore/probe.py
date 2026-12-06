@@ -4,7 +4,7 @@ exp10 (12-05): the run wrote some 25 read-only Lua files to see this (``area.lua
 ``ac.lua``, ``plastic.lua``, ``req.lua``, ``storage.lua``, ``cellghosts.lua``, ``chk*.lua`` ...).
 ``fk look`` judges an area against the design and ``fk walk`` follows one machine's belts; this
 says plainly what each entity of the force is doing: a crafter's recipe, state, input, output and
-how many it made; a belt's lanes; a hand's held item, pickup and drop; a chest's contents, a
+how many it made; a belt's lanes; a fluid connection with nothing on it (``unconnected``); a hand's held item, pickup and drop; a chest's contents, a
 requester's requests, a storage chest's filter; a pole's network; a drill's ore; fluids; a ghost
 (``ghost NAME``) with what its insert plan asks for; an order to take it up (``DECON``); items
 robots are bringing (``coming``). ``--count`` folds the lines into a census (name, recipe or ore,
@@ -145,11 +145,34 @@ for _, e in pairs(s.find_entities_filtered{{{where}force = f}}) do
           if okF and sf then row.sf = sf.name and (type(sf.name) == 'string' and sf.name or sf.name.name) or tostring(sf) end
         end
       end
-      local okf, fb = pcall(function() return e.fluidbox end)
-      if okf and fb and #fb > 0 then
-        local fl
-        for i = 1, #fb do local b = fb[i] if b then fl = fl or {{}} fl[b.name] = (fl[b.name] or 0) + b.amount end end
-        row.fl = fl
+      local nbox, conns, fl = 0, nil, nil
+      local okc, fc = pcall(function() return e.get_fluid_contents() end)
+      local new = pcall(function() return e.get_fluid_box_pipe_connections end)
+      if okc and fc and new then
+        if next(fc) then fl = fc end
+        nbox = e.fluids_count or 0
+        conns = function(i) return e.get_fluid_box_pipe_connections(i) end
+      else
+        local okf, fb = pcall(function() return e.fluidbox end)
+        if okf and fb and #fb > 0 then
+          for i = 1, #fb do local b = fb[i] if b then fl = fl or {{}} fl[b.name] = (fl[b.name] or 0) + b.amount end end
+          nbox = #fb
+          conns = function(i) return fb.get_pipe_connections(i) end
+        end
+      end
+      row.fl = fl
+      if conns and tt ~= 'pipe' then
+        for i = 1, nbox do
+          local okp, cs = pcall(conns, i)
+          if okp and cs then
+            for _, pc in pairs(cs) do
+              if pc.connection_type == 'normal' and not pc.target and pc.target_position then
+                row.open = row.open or {{}}
+                row.open[#row.open + 1] = {{i, pc.flow_direction, pc.target_position.x, pc.target_position.y}}
+              end
+            end
+          end
+        end
       end
       local okq, px = pcall(function() return e.item_request_proxy end)
       if okq and px then
@@ -253,6 +276,10 @@ def line(row):
         parts.append("empty")
     if row.get("fl"):
         parts.append(f"fluid {_items(row['fl'])}")
+    if row.get("open"):
+        parts.append("unconnected " + " ".join(
+            f"box{_list(o)[0]} {_list(o)[1]} to {_xy(_list(o)[2], _list(o)[3])}"
+            for o in _list(row["open"])))
     if row.get("rq"):
         parts.append(f"coming {_items(row['rq'])}")
     return head + (" | " + " | ".join(parts) if parts else "")
