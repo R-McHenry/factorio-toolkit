@@ -56,8 +56,9 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: same inside raises it, and every stored unit is laid again once (3.1: one store, one version;
 #: 3.1.4: an entry holds the unit whole, its fluid nets included; 4.0: pairs, wide nets and
 #: plain nets of several drivers through the lane search; 4.0.5: a pair's one-item end gets
-#: its own net alone; 4.0.7: a wide net branches by a splitter to its consumer belts)
-ROUTER = "4.0.7"
+#: its own net alone; 4.0.7: a wide net branches by a splitter to its consumer belts; 5.0-step1:
+#: every plain belt net through the lane search, straight a property it honours)
+ROUTER = "5.0-step1"
 
 
 def store_dir(out):

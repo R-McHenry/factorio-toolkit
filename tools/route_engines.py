@@ -11,8 +11,8 @@ examples and ``DEFAULT_MODULES``: the set PLAN-ROUTER section 1 counted, and lin
 
 How it counts: the router's engine entry points are wrapped from outside (fkcore is not edited):
 the tile-state tree (``_tree_job``, forward or reverse), the tile-state hub (``_hub_search``), the
-lane search on plain nets (``_lane_hub``), direct hands (``_direct_plan``), the straight belt
-(``_straight``), the pair lane search (``pairs.route_lanes``), ``m2m.route``, ``ribbons.route``,
+lane search on plain nets (``_lane_job``, was ``_lane_hub``), direct hands (``_direct_plan``), the straight belt
+(``_straight``, retired in 5.0 step 1), the pair lane search (``pairs.route_lanes``), ``m2m.route``, ``ribbons.route``,
 a seed (``_route_seeded``) and a patch (``_patch_net``). Each call is an event: routed, failed
 (it searched and found nothing, with its reason) or not applicable (the net is not its shape,
 with the reason). A net's tries are grouped by the outermost ``_route_one`` (or a ribbon, seed or
@@ -179,7 +179,9 @@ def hooked(rec):
     saved = []
 
     def wrap(mod, name, make):
-        real = getattr(mod, name)
+        real = getattr(mod, name, None)
+        if real is None:                     # an entry point a later router retired (5.0
+            return                           # step 1: ``_straight``, ``_lane_hub``)
         saved.append((mod, name, real))
         setattr(mod, name, make(real))
 
@@ -198,19 +200,27 @@ def hooked(rec):
             return res
         return f
 
-    def lane_hub(real):
+    def lane_job(real):
+        # 5.0 step 1: ``_lane_job`` (was ``_lane_hub``) takes every plain belt net; a net it is
+        # not offered is counted n/a by ``_lanes_first``'s gate (``_lane_na``)
         def f(cat, job, *a, **k):
             res = real(cat, job, *a, **k)
+            eng = "lane search (fit)" if k.get("fit") else "lane search"
             if res[0] is not None:
-                rec.event(job.net, "lane hub", "routed", res[1])
+                rec.event(job.net, eng, "routed", res[1])
             elif res[1] == "":
-                why = ("drills (job.drops)" if job.drops else "port lane needs (job.lanes)"
-                       if job.lanes else "fewer than 2 drivers" if job.drivers() < 2
-                       else "a pair (job.parts)" if job.parts else "carry prices on")
-                rec.event(job.net, "lane hub", "n/a", why)
+                rec.event(job.net, eng, "n/a", route._lane_na(job) or "fewer hands than one")
             else:
-                rec.event(job.net, "lane hub", "failed", res[1])
+                rec.event(job.net, eng, "failed", res[1])
             return res
+        return f
+
+    def lanes_first(real):
+        def f(cat, job, *a, **k):
+            why = route._lane_na(job) or route._lane_later(job)
+            if why:
+                rec.event(job.net, "lane search", "n/a" if route._lane_na(job) else "later", why)
+            return real(cat, job, *a, **k)
         return f
 
     def direct(real):
@@ -316,7 +326,8 @@ def hooked(rec):
     wrap(route, "_patch_net", patch)
     wrap(route, "_tree_job", tree)
     wrap(route, "_hub_search", hub)
-    wrap(route, "_lane_hub", lane_hub)
+    wrap(route, "_lane_job", lane_job)
+    wrap(route, "_lanes_first", lanes_first)
     wrap(route, "_direct_plan", direct)
     wrap(route, "_straight", straight)
     wrap(pairs, "route_lanes", plain("pairs lanes"))
@@ -424,7 +435,8 @@ def tally(nets):
     """{engine: {routed: n, failed: Counter(reason), na: Counter(reason)}} counting nets, and
     Counter(final engine)."""
     per = collections.defaultdict(lambda: {"routed": 0, "failed": collections.Counter(),
-                                           "na": collections.Counter()})
+                                           "na": collections.Counter(),
+                                           "later": collections.Counter()})
     finals = collections.Counter()
     for n in nets:
         finals[n["engine"] if n["outcome"] == "routed" else "FAILED"] += 1
@@ -442,6 +454,8 @@ def tally(nets):
                 per[t["engine"]]["failed"][_norm(t["why"])] += 1
             elif t["outcome"] == "n/a":
                 per[t["engine"]]["na"][t["why"]] += 1
+            elif t["outcome"] == "later":      # 5.0 step 1: offered after the old engine
+                per[t["engine"]]["later"][t["why"]] += 1
     return per, finals
 
 
@@ -451,15 +465,15 @@ def report(data, nets_too=False, top=6, echo=print):
     routed = sum(1 for n in nets if n["outcome"] == "routed")
     echo(f"\n{len(nets)} nets in {data['builds']} builds: {routed} routed, "
          f"{len(nets) - routed} failed ({data.get('head', '?')})")
-    echo(f"\n  {'engine':<16} {'routed':>6} {'failed':>6} {'n/a':>6}   (nets; a net counts once per "
-         f"engine and reason)")
+    echo(f"\n  {'engine':<18} {'routed':>6} {'failed':>6} {'n/a':>6} {'later':>6}   (nets; a net "
+         f"counts once per engine and reason; later: offered after the old engine)")
     for eng in sorted(per, key=lambda e: -per[e]["routed"]):
         p = per[eng]
-        echo(f"  {eng:<16} {p['routed']:>6} {sum(p['failed'].values()):>6} "
-             f"{sum(p['na'].values()):>6}")
+        echo(f"  {eng:<18} {p['routed']:>6} {sum(p['failed'].values()):>6} "
+             f"{sum(p['na'].values()):>6} {sum(p['later'].values()):>6}")
     for eng in sorted(per):
         p = per[eng]
-        for word, c in (("failed", p["failed"]), ("n/a", p["na"])):
+        for word, c in (("failed", p["failed"]), ("n/a", p["na"]), ("later", p["later"])):
             for why, k in c.most_common(top):
                 echo(f"    {eng} {word} x{k}: {why}")
             if len(c) > top:

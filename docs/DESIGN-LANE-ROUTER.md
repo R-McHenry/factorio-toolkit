@@ -133,7 +133,8 @@ next mask is tried. A leg never lays two pieces on one tile, an attachment inclu
 on the attach path, the kernel too: a drop root's leg looped back over its own first tile, two
 belts on one tile, which the judge then saw as a broken route). **A plain net of several drivers**
 (the old hub: every driver merged by splitters into one trunk) is one lane-state job
-(`route._lane_hub`): its first driver's tree to every consumer, every other driver attached by the
+(`route._lane_hub`; 5.0 step 1: `route._lane_job`, for every plain belt net, one driver or many, see
+`notes-50-bench.md`): its first driver's tree to every consumer, every other driver attached by the
 table's moves, its belt ends' goals `Fixed(need=(ANY, ANY), nets={1})`; a machine the tree taps is
 tapped once (an attaching driver's leg goes into the tree or a goal not met yet); the hub search is
 the fallback where the lane search finds no route (and stays for drills and ports with lane

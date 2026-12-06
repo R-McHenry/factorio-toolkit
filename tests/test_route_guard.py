@@ -241,7 +241,9 @@ class FeedGuardTest(GuardCase):
         """, wall(("iron-chest", 21, 13, "", ""), ("transport-belt", 5, 7, "S", "")),
             box=(0, 0, 22, 14))
         self.assert_sound(r, rep, nets=("ore",))
-        self.assertIn("1 merges", r.lines[0])
+        # 5.0: no merge splitter (and so no spare output) any more: one lane-state tree, the
+        # second row side-loads onto the first's belt
+        self.assertIn("lane search (2 drivers on one tree: 1 side-loads", r.lines[0])
 
     def test_a_tapped_belt_end_before_a_foreign_belt(self):
         _f, r, rep = self.route(ONE.replace("@(20, 3)", "@(8, 5)"),

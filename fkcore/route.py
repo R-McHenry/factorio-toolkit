@@ -1744,7 +1744,7 @@ def _hub_job(cat, job, blocked, spans, clear, box, limit):
         if sub.mode == "hub":
             plan, how = _hub_lanes(cat, sub, set(blocked) | taken, spans, clear, box, limit)
         else:
-            plan, how = _tree_job(cat, sub, set(blocked) | taken, spans, clear, box, limit)
+            plan, how = _tree_lanes(cat, sub, set(blocked) | taken, spans, clear, box, limit)
         if plan is not None:
             job.rode = ridden
             return direct + plan, f"{n}, then {how}"
@@ -1752,22 +1752,21 @@ def _hub_job(cat, job, blocked, spans, clear, box, limit):
 
 
 #: 4.0 (PLAN-4.0 N, Rory 11-14: growth from the router itself): a plain net of several drivers
-#: is one lane-state job; FK_LANE_HUB=0 routes it by the hub search alone (a measurement switch)
+#: is one lane-state job; 5.0 (PLAN-ROUTER step 1): every plain belt net is (``_lanes_first``).
+#: FK_LANE_HUB=0 routes them by the tile-state tree and hub alone (a measurement switch)
 LANE_HUB = os.environ.get("FK_LANE_HUB", "1") != "0"
 
 
 def _hub_lanes(cat, job, blocked, spans, clear, box, limit):
-    """A net of several drivers: the lane search first (``_lane_hub``), the hub search where it
-    finds no route. -> (plan, how)."""
-    if LANE_HUB and not steinermod.carry_on(COSTS):      # 4.1: the lane search has no carry yet
-        plan, why = _lane_hub(cat, job, blocked, spans, box, limit)
-        if plan is not None:
-            return plan, why
-        plan, how = _hub_search(cat, job, blocked, spans, clear, box, limit)
-        if plan is not None and why:
-            how = f"{how} (the lane search: {why})"
-        return plan, how
-    return _hub_search(cat, job, blocked, spans, clear, box, limit)
+    """A net of several drivers and consumers: the lane search first, the hub search where it
+    finds no route (``_lanes_first``). -> (plan, how)."""
+    return _lanes_first(cat, job, blocked, spans, clear, box, limit, _hub_search)
+
+
+def _tree_lanes(cat, job, blocked, spans, clear, box, limit):
+    """A net of one driver belt or one consumer belt: the lane search first, the tile-state tree
+    where it finds no route (``_lanes_first``). -> (plan, how)."""
+    return _lanes_first(cat, job, blocked, spans, clear, box, limit, _tree_job)
 
 
 def _no_tails(tree, net):
@@ -1795,41 +1794,126 @@ def _no_tails(tree, net):
             for _h, p in preds[s]:
                 t.succ.pop(p, None)
             t.sink_at.pop(s, None)
+            t.also = {i: a for i, a in t.also.items() if a != s}
             t.lanes.pop(s, None)
         t.touch()
 
 
-def _lane_hub(cat, job, blocked, spans, box, limit):
-    """A plain net of several drivers as one lane-state job (``fkcore.lanesearch``): the first
-    driver's tree to every consumer, then every other driver attached to it where the search
-    finds it cheapest, by the moves of the lane table (a side-load onto the tree, straight into
-    an unfed root's back, a drop onto a tree belt), no splitter merging the drivers. A driver
-    reaches a consumer the way its items really flow, so a later stage that adds a driver grows
-    the same tree. -> (plan entities, report text) or (None, why); "" when the net is not such a
-    job (drills, a port's lane needs: the hub search's)."""
+def _lane_na(job):
+    """Why a plain net is not a lane-state job yet (step 2 of PLAN-ROUTER's 5.0), or ""."""
+    if job.drops:
+        return "drills (job.drops)"
+    if job.lanes:
+        return "lane needs at fed tiles (job.lanes)"
+    if job.parts:
+        return "a pair (job.parts)"
+    if steinermod.carry_on(COSTS):
+        return "carry prices on"
+    if not job.drivers():
+        return "no driver"
+    if not job.consumers():
+        return "no consumer"
+    return ""
+
+
+def _lane_later(job):
+    """Why the old engine goes before the lane search for this net, or "": a machine that
+    takes or gives k > 1 hands. The lane search has no count of a machine's hands in its state
+    (a belt wrapping a 1x1 chest for three taps) and no tunnel into the tree (a second hand
+    dropping onto an underground whose exit takes the first hand's drop: green_cell's cu); the
+    tile-state engines have both. PLAN-ROUTER step 2 makes the inserter a move of the search."""
+    if any(_TAPS.get((job.net, key), 1) > 1 for key, _r in job.sources + job.taps):
+        return "k hands on a machine (step 2)"
+    return ""
+
+
+def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
+    """5.0 (PLAN-ROUTER step 1): a plain belt net is one lane-state job (``_lane_job``) with
+    the hands the sizing asks; where it finds no route the old engine ``old`` (the tile-state
+    tree or hub, which counts a machine's k hands in its search state) is tried with the same
+    hands, and where that finds none too, the lane job again with fewer hands (lay what fits).
+    A net with k > 1 hands on a machine tries the old engine first (``_lane_later``). A
+    straight net (``NetJob.straight``, a stack cell's through belt) is searched straight first,
+    with every hand that fits (5.0, D4: straight is a property of the net the search honours;
+    the separate ``_straight`` layer is gone), then as any other net. -> (plan, how)."""
+    if not LANE_HUB or _lane_na(job):
+        return old(cat, job, blocked, spans, clear, box, limit)
+    if job.straight:
+        for fit in (False, True):
+            plan, why = _lane_job(cat, job, blocked, spans, box, limit, fit=fit, straight=True)
+            if plan is not None:
+                return plan, why
+    how = None
+    if _lane_later(job):
+        plan, how = old(cat, job, blocked, spans, clear, box, limit)
+        if plan is not None:
+            return plan, how
+    plan, why = _lane_job(cat, job, blocked, spans, box, limit)
+    if plan is not None:
+        return plan, why
+    if how is None:
+        plan, how = old(cat, job, blocked, spans, clear, box, limit)
+        if plan is not None:
+            return plan, f"{how} (the lane search: {why})" if why else how
+    plan2, why2 = _lane_job(cat, job, blocked, spans, box, limit, fit=True)
+    if plan2 is not None:
+        return plan2, why2
+    return None, how
+
+
+def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, both=False):
+    """A plain belt net as one lane-state job (``fkcore.lanesearch``): the first driver's tree
+    to every consumer, then every other driver attached to it where the search finds it
+    cheapest, by the moves of the lane table (a side-load onto the tree, straight into an unfed
+    root's back, a drop onto a tree belt), no splitter merging the drivers. A driver reaches a
+    consumer the way its items really flow, so a later stage that adds a driver grows the same
+    tree. One driver or many, one consumer or many (5.0: the tile-state tree's forward and
+    reverse modes are this job too). ``fit``: the hands the sizing asks did not fit; fewer, down
+    to one a machine. ``straight``: no turn (``LaneJob.straight``). ``both``: the belt carries
+    the net on both lanes and every belt end wants both (a pair that comes in paired: the
+    start holds both, so a side-load, which would squeeze them onto one lane, never meets an
+    end). -> (plan entities, report text) or (None, why); "" when the net is not such a job
+    (``_lane_na``)."""
     from . import lanesearch as ls
-    if job.drops or job.lanes or job.drivers() < 2 or job.parts:
+    if _lane_na(job):
         return None, ""
     net, me = job.net, 1
-    # the short hands first, a long one only where no short one routes (``_passes``' rungs);
-    # as many hands on a machine as the hub's own sink lists ask (``_TAPS``)
-    sources = []
-    for key, rect in job.sources:
-        sources += [(key, rect)] * min(_TAPS.get((net, key), 1), TAPS_MAX)
     grid = _Bounded(blocked, box, spans)
     why = ""
-    for hands in _HANDS:                 # the taps' short hands first, as ``_passes``
-        goals = [ls.Fixed(f"g{i}", t, h, (ls.ANY, ls.ANY), nets={me})
-                 for i, (t, h) in enumerate(job.goals)]
-        goals += [ls.Tap(key, rect, {me}, min(_TAPS.get((net, key), 1), TAPS_MAX), hands)
-                  for key, rect in job.taps]
-        lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]}, {me: sources},
-                        goals, hands=_HANDS[-1])
-        res = ls.route(grid, lj, limit=limit)
-        met = set(res.trees[me].sink_at.values())
-        if not res.problems and len(met) == len(goals):
-            break
-        why = "; ".join(res.problems[:3]) or f"{len(goals) - len(met)} consumers not reached"
+    # as many hands on a machine as the sizing asks (``_TAPS``); ``fit``: one fewer down to one
+    # each (5.0: lay what fits, too-thin says what it costs; ``_grow_attempts``' ladder, which
+    # the lane path lacked: a 3-tile stack cell has room for 3 hands, not 2 + 2). The
+    # consumers' hands step down first, then the drivers' (the hub sized them in two trees, each
+    # with its own ladder)
+    def top(ends):
+        return max([min(_TAPS.get((net, key), 1), TAPS_MAX) for key, _r in ends] or [1])
+    ts, tt = top(job.sources), top(job.taps)
+    ladder = [(ts, c) for c in range(tt, 0, -1)] + [(s, 1) for s in range(ts - 1, 0, -1)]
+    ladder = ladder[1:] if fit else ladder[:1]
+    if not ladder:
+        return None, why
+    for cap_src, cap in ladder:
+        sources = []
+        for key, rect in job.sources:
+            sources += [(key, rect)] * min(_TAPS.get((net, key), 1), cap_src)
+        # the short hands first, a long one only where no short one routes (``_passes``' rungs)
+        for hands in _HANDS:
+            need = (me, me) if both else (ls.ANY, ls.ANY)
+            goals = [ls.Fixed(f"g{i}", t, h, need, nets={me})
+                     for i, (t, h) in enumerate(job.goals)]
+            goals += [ls.Tap(key, rect, {me}, min(_TAPS.get((net, key), 1), cap), hands)
+                      for key, rect in job.taps]
+            lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
+                            {me: sources}, goals, hands=_HANDS[-1], no_stub=True,
+                            straight=straight)
+            res = ls.route(grid, lj, limit=limit)
+            met = res.trees[me].met()
+            if not res.problems and len(met) == len(goals):
+                break
+            why = "; ".join(res.problems[:3]) or f"{len(goals) - len(met)} consumers not reached"
+        else:
+            continue
+        break
     else:
         return None, why
     tree = _no_tails(res.trees[me], net)
@@ -1848,7 +1932,7 @@ def _lane_hub(cat, job, blocked, spans, box, limit):
         f"{c['belts']} belts, {c['undergrounds']} underground ends, {c['splitters']} splitters"
         + (f", {ins} inserters" if ins else "")
         + f", lane search ({job.drivers()} drivers on one tree" + (f": {said}" if said else "")
-        + ")")
+        + (", straight" if straight else "") + ")")
 
 
 def _hub_search(cat, job, blocked, spans, clear, box, limit, tap=TapSink):
@@ -2384,51 +2468,18 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
     if terrain:
         terrain = _clipped((), terrain, box)[1]
     if job.parts:
-        joined = _prejoined(job)
-        if joined is None:
+        left, right, pair = job.parts
+        if not (list(pair.starts) or [s for s in left.starts if s in right.starts]):
             from . import pairs
             return pairs.route(cat, job, ents, frames, js, box, limit, terrain, avoid, spans,
                                allow)
-        # a pair already paired where it comes in (a stack cell's paired port, 2.0.48): its one
-        # belt runs straight on, both lanes, and every machine hands on or off it
-        blocked = _ground(cat, ents, frames, js, net, terrain, box) | \
-            (set(avoid) - set(job.ends()))
-        plan = _straight(joined, _Bounded(blocked, box))
-        if plan is None and not (joined.sources or joined.taps or joined.drops):
-            # 45-pairports: a pair already on one belt with no machine on the way (a river's tap
-            # from its mouth port to the core's port): nothing hands on or off it, so any belt
-            # keeps both lanes; route it as one plain net from where it comes in
-            seen, goals = set(), []
-            for g in joined.goals:
-                if (tuple(g[0]), g[1]) not in seen:
-                    seen.add((tuple(g[0]), g[1]))
-                    goals.append(g)
-            plain = NetJob(net, starts=list(joined.starts), goals=goals, owners=list(job.owners),
-                           anchors=dict(job.anchors))
-            got, how = _route_in(cat, plain, ents, frames, dict(js, **{net: plain}), box, limit,
-                                 terrain, avoid, spans, allow, promoted, soft)
-            if got is not None:
-                return got, f"{how}; both lanes on one belt from its paired port, no machine on the way"
-        if plan is None:
-            return None, ("its two lanes come in paired, and no straight belt runs on from there "
-                          "past every machine to its end")
-        laid = _carriers(job, plan, net)
-        for e in laid:
-            if e.name not in _BELT_NAMES:
-                e.attrs["net"] = fkpmod.hand_net(net)
-        return laid, f"a straight belt of both lanes, {len(laid)} carriers (paired at its port)"
+        return _paired(cat, job, ents, frames, js, box, limit, terrain, avoid, spans, allow)
     blocked = (_ground(cat, ents, frames, js, net, terrain, box)
                | (set(avoid) - set(job.ends()))) - set(promoted)
     spans = _ug_spans(cat, ents) if spans is None else spans
     clear = _belt_tiles(cat, ents)
-    if job.straight:
-        # a stack cell's through belt: straight across the cell, port edge to port edge, when it
-        # can (Rory, 2026-10-26: "every belt routing as 3 belts in a row, no bends")
-        straight = _straight(job, _Bounded(blocked, box))
-        if straight is not None:
-            laid = _settle_leaves(cat, _carriers(job, straight, net), ents, allow=allow)
-            if laid is not None:
-                return laid, f"a straight belt, {len(straight)} carriers"
+    # 5.0 (D4): a straight net (a stack cell's through belt: Rory, 2026-10-26, "every belt
+    # routing as 3 belts in a row, no bends") is the lane search's to honour (``_lanes_first``)
     # negotiated: the tree or hub may lay belts on what only other nets' routes hold, paying (a
     # tile its own ground blocks stays blocked)
     if soft:
@@ -2442,7 +2493,7 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
         with steinermod.soft_ground(soft):
             if job.mode == "hub":
                 return _hub_job(cat, job, soft_blocked, spans, clear, box, limit)
-            return _tree_job(cat, job, soft_blocked, spans, clear, box, limit)
+            return _tree_lanes(cat, job, soft_blocked, spans, clear, box, limit)
     plan, how = search()
     if plan is None and COSTS.get("ug_open"):
         # route --cost: a trunk of tunnels over open ground has no belt tile to split from, so a
@@ -2453,12 +2504,6 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
         how = f"{how2}; tunnels under what stands only (with open-ground ones: {how})" \
             if plan is not None else how
     if plan is None:
-        # 2.0.48: a belt that runs straight through, every machine handing on or off it by one
-        # inserter (a stack cell's through belt: no room for a tree's turns or hub)
-        straight = _straight(job, _Bounded(blocked, box))
-        if straight is not None:
-            plan, how = straight, f"a straight belt, {len(straight)} carriers"
-    if plan is None:
         return None, how
     laid = _settle_leaves(cat, _carriers(job, plan, net), ents, allow=allow)
     if laid is None:
@@ -2467,86 +2512,59 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
 
 
 _BELT_NAMES = ("transport-belt", "underground-belt", "splitter")
-_UG_REACH = 5        # a yellow underground's exit at most 5 tiles from its entrance
 
 
-def _prejoined(job):
-    """A pair job whose two nets come in on one belt already (both start where a paired port's
-    belt crosses into a stack cell): -> one NetJob of both, from that start, or None."""
+def _paired(cat, job, ents, frames, js, box, limit, terrain, avoid, spans, allow):
+    """A pair whose two nets come in on one belt already (both start where a paired port's belt
+    crosses into a stack cell, 2.0.48; a river's tap from its mouth port, 45-pairports): one
+    lane job from that start, which holds both lanes (5.0, PLAN-ROUTER step 1: "a paired port
+    is a start holding (A, B)"; ``_prejoined`` and its straight belt are gone). Straight first
+    (a stack cell's through belt), then any way; every belt end wants both lanes, so no
+    side-load squeezes them together. -> (carriers, report text) or (None, why)."""
     left, right, pair = job.parts
-    shared = list(pair.starts) or [s for s in left.starts if s in right.starts]
-    if not shared:
-        return None
-    return NetJob(job.net, starts=shared[:1],
-                  goals=list(pair.goals) + list(left.goals) + list(right.goals),
-                  taps=list(pair.taps) + list(left.taps) + list(right.taps),
-                  sources=list(left.sources) + list(right.sources),
-                  drops={**left.drops, **right.drops}, owners=list(job.owners))
+    net = job.net
+    start = (list(pair.starts) or [s for s in left.starts if s in right.starts])[:1]
 
-
-def _straight(job, grid):
-    """A net laid as one straight belt from its one start to its one goal, and one inserter for
-    each machine on it (fast where it reaches, long-handed where only that reaches), taking from
-    the belt into a consumer or dropping from a driver onto it (2.0.48, Rory 2026-10-26: "it should
-    be possible to do it with every belt routing as 3 belts in a row, no bends or undergrounds").
-    -> plan entities, or None when the two ends don't line up, a tile is taken or a machine finds
-    no inserter tile."""
-    if len(job.starts) != 1 or len(job.goals) != 1:
-        return None
-    (s, h), (g, gh) = job.starts[0], job.goals[0]
-    if h != gh:
-        return None
-    tiles = [tuple(s)]
-    while tiles[-1] != tuple(g):
-        if len(tiles) > 64:
-            return None
-        tiles.append((tiles[-1][0] + _DX[h], tiles[-1][1] + _DY[h]))
-    # a taken tile in the middle (a pinned pole, 2.0.49) is tunnelled under: an entrance on the
-    # tile before it, an exit on the tile after, within an underground's reach
-    ends = {tuple(s), tuple(g)}
-    kind = {t: "belt" for t in tiles}
-    i = 1
-    while i < len(tiles) - 1:
-        if not grid.blocked(tiles[i]) or tiles[i] in ends:
-            i += 1
-            continue
-        j = i
-        while j < len(tiles) - 1 and grid.blocked(tiles[j]) and tiles[j] not in ends:
-            j += 1
-        if j - (i - 1) > _UG_REACH or kind[tiles[i - 1]] != "belt":
-            return None
-        kind[tiles[i - 1]] = "in"
-        kind[tiles[j]] = "out"
-        for t in tiles[i:j]:
-            kind[t] = None
-        i = j + 1
-    plan = []
-    for x, y in tiles:
-        k = kind[(x, y)]
-        if k == "belt":
-            plan.append({"name": "transport-belt", "x": x + 0.5, "y": y + 0.5, "direction": h * 4})
-        elif k is not None:
-            plan.append({"name": "underground-belt", "x": x + 0.5, "y": y + 0.5,
-                         "direction": h * 4,
-                         "belt_to_ground_type": "input" if k == "in" else "output"})
-    laid = [t for t in tiles if kind[t] is not None]
-    taken = set(tiles)
-    for want, pairs in ((job.taps, False), (job.sources, True)):
-        for key, rect in want:
-            k, n = _TAPS.get((job.net, key), 1), 0
-            for x, y in laid:
-                belt = (x, y, x + 1, y + 1)
-                got = _direct_pair(rect, belt, grid, taken) if pairs else \
-                    _direct_pair(belt, rect, grid, taken)
-                if got:
-                    taken.add((math.floor(got["x"]), math.floor(got["y"])))
-                    plan.append(got)
-                    n += 1
-                    if n >= k:
-                        break
-            if not n:
-                return None
-    return plan
+    def once(rows, key):
+        seen, out = set(), []
+        for r in rows:
+            k = key(r)
+            if k not in seen:
+                seen.add(k)
+                out.append(r)
+        return out
+    one = NetJob(net, starts=start,
+                 goals=once(list(pair.goals) + list(left.goals) + list(right.goals),
+                            lambda g: (tuple(g[0]), g[1])),
+                 taps=once(list(pair.taps) + list(left.taps) + list(right.taps), lambda t: t[0]),
+                 sources=once(list(left.sources) + list(right.sources), lambda s: s[0]),
+                 drops={**left.drops, **right.drops}, owners=list(job.owners),
+                 anchors=dict(job.anchors))
+    na = _lane_na(one)
+    if na:
+        return None, f"its two lanes come in paired, and that is not a lane job yet: {na}"
+    blocked = _ground(cat, ents, frames, js, net, terrain, box) | (set(avoid) - set(job.ends()))
+    spans = _ug_spans(cat, ents) if spans is None else spans
+    plan, why = None, ""
+    for straight in (True, False):
+        for fit in (False, True):
+            plan, how = _lane_job(cat, one, blocked, spans, box, limit, fit=fit,
+                                  straight=straight, both=True)
+            if plan is not None:
+                break
+            why = why or how
+        if plan is not None:
+            break
+    if plan is None:
+        return None, f"its two lanes come in paired, and no belt runs on from there: {why}"
+    laid = _settle_leaves(cat, _carriers(job, plan, net), ents, allow=allow)
+    if laid is None:
+        return None, "a tapped belt's last tile points into another net's belt"
+    for e in laid:
+        if e.name not in _BELT_NAMES:
+            e.attrs["net"] = fkpmod.hand_net(net)
+    return laid, (f"{how}, both lanes (paired at its port)" if straight else
+                  f"{how}; both lanes on one belt from its paired port")
 
 
 def _guarded(cat, job, ents, frames, js, box, limit, terrain):
