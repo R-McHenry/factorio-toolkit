@@ -90,7 +90,7 @@ class OpenGround(unittest.TestCase):
     def test_native_random_fields(self):
         """test_native's random fields (obstacles, a foreign tunnel, taps) at belt=2 with open
         tunnels: the native grow gives the Python tree."""
-        from test_native import _case, _run
+        from tests.test_native import _case, _run
         for seed in range(80):
             grid, root, sinks = _case(seed)
             if not sinks:
