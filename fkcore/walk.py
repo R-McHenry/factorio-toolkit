@@ -80,7 +80,9 @@ def _q(text):
 
 def lua_read(surface, area, tag):
     """Lua that reads ``area`` (x0, y0, x1, y1) on ``surface`` into ``fk5/<tag>.json``:
-    ``{tick, area, rows, protos, recipes}``, and replies with the row count. Reads only."""
+    ``{tick, area, rows, protos, recipes}``, and replies with the row count. Reads only.
+    exp10 (12-05): ``e.fluidbox`` is read under pcall; an entity without the key stopped the
+    whole walk (``LuaEntity doesn't contain key fluidbox``)."""
     x0, y0, x1, y1 = area
     skip = ", ".join(_q(t) for t in _SKIP)
     return f"""
@@ -150,9 +152,10 @@ for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1
   elseif t == 'lab' then
     row.inp = contents(e.get_inventory(defines.inventory.lab_input))
   end
-  if #e.fluidbox > 0 then
+  local okf, fb = pcall(function() return e.fluidbox end)
+  if okf and fb and #fb > 0 then
     local f = {{}}
-    for i = 1, #e.fluidbox do local b = e.fluidbox[i] if b then f[b.name] = (f[b.name] or 0) + b.amount end end
+    for i = 1, #fb do local b = fb[i] if b then f[b.name] = (f[b.name] or 0) + b.amount end end
     if next(f) then row.fl_ = f end
   end
   if not protos[e.name] then

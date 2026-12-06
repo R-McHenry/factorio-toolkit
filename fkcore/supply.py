@@ -293,12 +293,15 @@ def lua_add_research(force, surface, names, first=False):
     as on their way, and the missing ones are queued with it, in order); ``first``: the named
     technologies and their prerequisites go to the front of the queue. The first lead run
     (2026-10-21): `fk research A B` refused B while A was only queued, and putting plastics
-    first took a Lua ``research_queue = {...}``."""
+    first took a Lua ``research_queue = {...}``. exp10 (12-05): with the queue full, ``first``
+    refused every new name before the reorder ran; now the front is laid down whole and what no
+    longer fits (the queue holds 7) falls off the end, reported as ``bumped``."""
     return f"""
 local f = game.forces[{_q(force)}]
 local s = game.get_surface({_q(surface)})
 if not f or not s then rcon.print('no force or surface') return end
 local added, failed, front, inq, taken = {{}}, {{}}, {{}}, {{}}, {{}}
+local FIRST = {"true" if first else "false"}
 for _, t in pairs(f.research_queue or {{}}) do inq[t.name] = true end
 local function what(v) if type(v) == 'table' then return v.name or '?' end return tostring(v or '') end
 local function trigger(tr)
@@ -334,7 +337,7 @@ for _, n in pairs(helpers.json_to_table({_J(_J(list(names)))})) do
       for _, m in pairs(order) do
         taken[m] = true
         front[#front + 1] = m
-        if not inq[m] then
+        if not inq[m] and not FIRST then
           local ok, res = pcall(function() return f.add_research(m) end)
           if ok and res then added[#added + 1] = m; inq[m] = true
           else failed[#failed + 1] = m .. ' (the game refused it: the queue is full)' end
@@ -343,16 +346,25 @@ for _, n in pairs(helpers.json_to_table({_J(_J(list(names)))})) do
     end
   end
 end
-local moved = 0
-if {"true" if first else "false"} and #front > 0 then
+local moved, bumped = 0, {{}}
+if FIRST and #front > 0 then
   local q = {{}}
-  for _, m in pairs(front) do if inq[m] then q[#q + 1] = m end end
+  for _, m in pairs(front) do q[#q + 1] = m end
   for _, t in pairs(f.research_queue or {{}}) do if not taken[t.name] then q[#q + 1] = t.name end end
-  local ok = pcall(function() f.research_queue = q end)
-  if ok then moved = #front else failed[#failed + 1] = 'the queue could not be reordered' end
+  local keep = {{}}
+  for i, m in ipairs(q) do if i <= 7 then keep[#keep + 1] = m elseif not taken[m] then bumped[#bumped + 1] = m end end
+  local ok = pcall(function() f.research_queue = keep end)
+  if ok then
+    local now = {{}}
+    for _, t in pairs(f.research_queue or {{}}) do now[t.name] = true end
+    for _, m in pairs(front) do
+      if now[m] then moved = moved + 1 if not inq[m] then added[#added + 1] = m end
+      else failed[#failed + 1] = m .. ' (no room: the queue holds 7 and the front alone is longer)' end
+    end
+  else failed[#failed + 1] = 'the queue could not be reordered' end
 end
 {_STATE_LUA}
-rcon.print(helpers.table_to_json({{added = added, failed = failed, moved = moved, front = front, research = research}}))
+rcon.print(helpers.table_to_json({{added = added, failed = failed, moved = moved, front = front, bumped = bumped, research = research}}))
 """
 
 

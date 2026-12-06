@@ -167,6 +167,22 @@ def _alive(pid):
     if not pid:
         return False
     if os.name == "nt":
+        # exp10 (12-05): tasklist cost ~1 s a call on a loaded laptop and left plays idle;
+        # ask the process handle directly (STILL_ACTIVE = 259), tasklist as the fallback
+        try:
+            import ctypes
+            k32 = ctypes.windll.kernel32
+            h = k32.OpenProcess(0x1000, False, int(pid))
+            if h:
+                code = ctypes.c_ulong()
+                ok = k32.GetExitCodeProcess(h, ctypes.byref(code))
+                k32.CloseHandle(h)
+                if ok:
+                    return code.value == 259
+            else:
+                return False
+        except Exception:
+            pass
         out = subprocess.run(["tasklist", "/FI", f"PID eq {int(pid)}", "/NH"],
                              capture_output=True, text=True, creationflags=_NO_WINDOW).stdout
         return str(int(pid)) in out
@@ -248,6 +264,11 @@ class Sim:
         name = _pack.name()
         mods_dir = os.path.join(self.write, "mods")
         shutil.rmtree(mods_dir, ignore_errors=True)        # links only: rmtree leaves their mods
+        for _try in range(20):                             # exp10: a dying server still holds it
+            if not os.path.exists(mods_dir):
+                break
+            time.sleep(0.5)
+            shutil.rmtree(mods_dir, ignore_errors=True)
         portal = portal_mods(self.root)
         if not name:
             # 3.4: a replica runs the shared save's built-in mods (sim\mods.json, written by
@@ -260,7 +281,7 @@ class Sim:
                 if not portal:
                     return []
                 on = set(BUILT_IN + BUNDLED_21)    # the headless default: every bundled mod on
-            os.makedirs(mods_dir)
+            os.makedirs(mods_dir, exist_ok=True)
             names = self._link_portal_mods(mods_dir, portal)
             with open(os.path.join(mods_dir, "mod-list.json"), "w", encoding="utf-8") as fh:
                 json.dump({"mods": [{"name": n, "enabled": n == "base" or n in on}
@@ -270,7 +291,7 @@ class Sim:
         with open(_pack.path("catalog.json"), encoding="utf-8") as fh:
             want = [m.rsplit(" ", 1) for m in json.load(fh).get("mods") or ()]
         src = os.environ.get("FK_SIM_MODS") or _pack.facts().get("mods_dir")
-        os.makedirs(mods_dir)
+        os.makedirs(mods_dir, exist_ok=True)
         have = sorted(os.listdir(src)) if src and os.path.isdir(src) else []
         # 3.0 (11-02): the live game's own versions (``fk sim fetch`` lists them), else the
         # catalog's, else the newest there
@@ -726,12 +747,19 @@ class Sim:
         surface = surface or SURFACE
         rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1])
                 for r in self._rows(path, cat)]
-        if not rows:
-            raise SimError(f"{path}: no entities in it")
-        x0, y0, x1, y1 = applymod.scope_area(rows, cat, margin=0)
-        area = (x0 - 1, y0 - 1, x1 + 1, y1 + 1)
         stem = name or re.sub(r"\.(fkp|json|bp|txt)$", "", os.path.basename(path), flags=re.I)
         pid = re.sub(r"[^A-Za-z0-9_.-]+", "-", stem).strip("-") or "paste"
+        if not rows:
+            # exp10 (12-05): toolkit 4.0.22 took a placement up when an empty layout was
+            # pasted under its name (v16's *-off.fkp steps); keep that, refuse otherwise
+            recs0 = placemod.load(self.root, surface or SURFACE)
+            if pid in recs0 and getattr(recs0[pid], "area", None):
+                area = tuple(recs0[pid].area)
+            else:
+                raise SimError(f"{path}: no entities in it")
+        else:
+            x0, y0, x1, y1 = applymod.scope_area(rows, cat, margin=0)
+            area = (x0 - 1, y0 - 1, x1 + 1, y1 + 1)
         # paste_surface keys a row by its src without the first part: keep the whole src (a
         # layout's keys, `lk1/m0`), so rows stay apart and one design's rows keep their keys from
         # one stage's file to the next

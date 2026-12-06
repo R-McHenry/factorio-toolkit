@@ -1780,6 +1780,9 @@ def _research(a):
                      + (f" ({', '.join(pre)} first: prerequisites)" if pre else "")]
             if got.get("moved"):
                 lines.append(f"  at the front of the queue now: {', '.join(front)}")
+            bumped = supply._list(got.get("bumped"))
+            if bumped:
+                lines.append(f"  off the end of the queue (it holds 7): {', '.join(bumped)}")
             lines += [f"  not queued: {f}" for f in failed]
             if added or got.get("moved"):
                 lines.append(supply.research_line(got.get("research")))
