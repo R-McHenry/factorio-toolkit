@@ -676,12 +676,21 @@ def route(cat, job, blocked, spans, clear, box, limit, ents):
             hands = tuple(h for h in hands if h != "long-handed-inserter") or hands
         return TapSink(key, rect, k, hands, arms=arms)
 
-    plan, how = rt._hub_search(cat, job, blocked, spans, clear, box, limit,
-                               tap=either if both else tap)
-    left = True
-    if plan is None and not both:
-        plan, how = rt._hub_search(cat, job, blocked, spans, clear, box, limit)
-        left = False
+    # the hub lays one hand a machine; the runs below add the rest where they raise the flow
+    # (4.0.35: since 3.9.5 the hub took each machine's sized count, ``route._TAPS``, with no stock
+    # read too, and a 4/s consumer's two hands took both its sides: 32to16 walled its consumer
+    # column, no run reached the sink side, 61.5 -> 33.9/s by the game's rules)
+    saved_taps = rt._TAPS
+    rt._TAPS = {k: v for k, v in saved_taps.items() if k[0] != job.net}
+    try:
+        plan, how = rt._hub_search(cat, job, blocked, spans, clear, box, limit,
+                                   tap=either if both else tap)
+        left = True
+        if plan is None and not both:
+            plan, how = rt._hub_search(cat, job, blocked, spans, clear, box, limit)
+            left = False
+    finally:
+        rt._TAPS = saved_taps
     if plan is None:
         return None, how
     hub = how.rsplit(", hub ", 1)[-1] if ", hub " in how else "?"
