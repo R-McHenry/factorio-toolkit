@@ -33,7 +33,7 @@ def _lua_list(values):
     return "{" + ", ".join(_q(v) for v in values) + "}"
 
 
-def lua_read(surface, force, area, tag, names=(), types=(), light=False):
+def lua_read(surface, force, area, tag, names=(), types=(), light=False, taps=False):
     """Lua that reads the force's entities in ``area`` (x0, y0, x1, y1; None: the whole surface)
     into ``fk5/<tag>.json`` as ``{tick, rows, stock}`` and replies with the row count. ``light``
     leaves contents out (the census). ``names`` / ``types`` keep those only (a ghost by what it
@@ -44,6 +44,12 @@ def lua_read(surface, force, area, tag, names=(), types=(), light=False):
 local s, f = game.get_surface({_q(surface)}), game.forces[{_q(force)}]
 if not s or not f then rcon.print('no surface or force') return end
 local LIGHT = {"true" if light else "false"}
+local TAPS = {"true" if taps else "false"}
+local function free(p, name)
+  local a = {{{{p[1] - 0.45, p[2] - 0.45}}, {{p[1] + 0.45, p[2] + 0.45}}}}
+  if s.count_entities_filtered{{area = a, type = 'entity-ghost'}} > 0 then return false end
+  return s.can_place_entity{{name = name, position = p, force = f}}
+end
 local skip, want_n, want_t = {{}}, {{}}, {{}}
 for _, t in pairs({_lua_list(SKIP_TYPES)}) do skip[t] = true end
 for _, t in pairs({_lua_list(names)}) do want_n[t] = true end
@@ -184,6 +190,32 @@ for _, e in pairs(s.find_entities_filtered{{{where}force = f}}) do
         end
       end
     end
+    if TAPS and not ghost and (CRAFT[tt] or BELT[tt] or tt == 'container' or tt == 'logistic-container'
+        or tt == 'mining-drill' or tt == 'lab' or tt == 'reactor' or tt == 'boiler') then
+      local bb = e.bounding_box
+      local l, tp = math.floor(bb.left_top.x + 0.01), math.floor(bb.left_top.y + 0.01)
+      local r, b = math.ceil(bb.right_bottom.x - 0.01), math.ceil(bb.right_bottom.y - 0.01)
+      local d = e.direction
+      local sides = {{}}
+      if not BELT[tt] or d == 0 or d == 8 then
+        for y = tp, b - 1 do
+          sides[#sides + 1] = {{'W', {{l - 0.5, y + 0.5}}, {{l - 1.5, y + 0.5}}}}
+          sides[#sides + 1] = {{'E', {{r + 0.5, y + 0.5}}, {{r + 1.5, y + 0.5}}}}
+        end
+      end
+      if not BELT[tt] or d == 4 or d == 12 then
+        for x = l, r - 1 do
+          sides[#sides + 1] = {{'N', {{x + 0.5, tp - 0.5}}, {{x + 0.5, tp - 1.5}}}}
+          sides[#sides + 1] = {{'S', {{x + 0.5, b + 0.5}}, {{x + 0.5, b + 1.5}}}}
+        end
+      end
+      for _, sd in pairs(sides) do
+        if free(sd[2], 'inserter') and free(sd[3], 'iron-chest') then
+          row.taps = row.taps or {{}}
+          if #row.taps < 8 then row.taps[#row.taps + 1] = {{sd[1], sd[2][1], sd[2][2], sd[3][1], sd[3][2]}} end
+        end
+      end
+    end
     rows[#rows + 1] = row
   end
 end
@@ -198,12 +230,88 @@ rcon.print(#rows)
 """
 
 
-def read(r, surface, force, area, names=(), types=(), light=False, tag="inspect"):
+def read(r, surface, force, area, names=(), types=(), light=False, tag="inspect", taps=False):
     """-> the read (one game call, file through script-output)."""
     from . import link
     tag = f"{tag}-{os.getpid()}"
-    return link.read_output(r, lua_read(surface, force, area, tag, names, types, light), tag,
-                            "inspect read", keep=False)
+    return link.read_output(r, lua_read(surface, force, area, tag, names, types, light, taps),
+                            tag, "inspect read", keep=False)
+
+
+def lua_room(surface, force, area, w, h, step, tag):
+    """Lua for ``--room WxH``: every ``step`` tiles in ``area``, a WxH rectangle with nothing on it
+    (ore is no obstacle; trees, rocks, cliffs, water and ghosts are), whether a powered
+    roboport's construction area holds all of it, and the nearest pole of the force. -> file
+    ``{tick, rooms: [[x0, y0, reach, px, py, dist]]}``, distinct rooms (none overlapping one
+    listed before), nearest the area's middle first."""
+    x0, y0, x1, y1 = area
+    return f"""
+local s, f = game.get_surface({_q(surface)}), game.forces[{_q(force)}]
+if not s or not f then rcon.print('no surface or force') return end
+local W, H, STEP = {int(w)}, {int(h)}, {int(step)}
+local mx, my = {(x0 + x1) / 2}, {(y0 + y1) / 2}
+local ports = {{}}
+for _, r in pairs(s.find_entities_filtered{{type = 'roboport', force = f, area = {{{{{x0} - 60, {y0} - 60}}, {{{x1} + 60, {y1} + 60}}}}}}) do
+  local c = r.logistic_cell
+  if c and c.transmitting then ports[#ports + 1] = {{r.position.x, r.position.y, c.construction_radius}} end
+end
+local cand = {{}}
+for x = math.floor({x0}), math.floor({x1}) - W, STEP do
+  for y = math.floor({y0}), math.floor({y1}) - H, STEP do
+    local a = {{{{x, y}}, {{x + W, y + H}}}}
+    if s.count_entities_filtered{{area = a, type = 'resource', invert = true}} == 0
+        and s.count_tiles_filtered{{area = a, collision_mask = 'water_tile'}} == 0 then
+      local reach = false
+      for _, p in pairs(ports) do
+        if x >= p[1] - p[3] and x + W <= p[1] + p[3] and y >= p[2] - p[3] and y + H <= p[2] + p[3] then reach = true break end
+      end
+      local cx, cy = x + W / 2, y + H / 2
+      cand[#cand + 1] = {{x, y, reach, (cx - mx) ^ 2 + (cy - my) ^ 2}}
+    end
+  end
+end
+table.sort(cand, function(p, q) if p[3] ~= q[3] then return p[3] end return p[4] < q[4] end)
+local rooms = {{}}
+for _, c in pairs(cand) do
+  local clash = false
+  for _, o in pairs(rooms) do
+    if c[1] < o[1] + W and o[1] < c[1] + W and c[2] < o[2] + H and o[2] < c[2] + H then clash = true break end
+  end
+  if not clash then
+    local cx, cy = c[1] + W / 2, c[2] + H / 2
+    local pole = s.find_entities_filtered{{type = 'electric-pole', force = f, position = {{cx, cy}}, radius = W + H + 12, limit = 30}}
+    local best, bd = nil, 1e9
+    for _, p in pairs(pole) do local dd = math.abs(p.position.x - cx) + math.abs(p.position.y - cy) if dd < bd then best, bd = p, dd end end
+    rooms[#rooms + 1] = {{c[1], c[2], c[3], best and best.position.x or false, best and best.position.y or false, best and bd or false}}
+    if #rooms >= 40 then break end
+  end
+end
+helpers.write_file('fk5/{tag}.json', helpers.table_to_json({{tick = game.tick, rooms = rooms}}), false)
+rcon.print(#rooms)
+"""
+
+
+def room(r, surface, force, area, w, h, step=2, tag="room"):
+    from . import link
+    tag = f"{tag}-{os.getpid()}"
+    return link.read_output(r, lua_room(surface, force, area, w, h, step, tag), tag, "room read",
+                            keep=False)
+
+
+def room_lines(dump, area, w, h, limit=12):
+    rooms = _list(dump.get("rooms"))
+    head = (f"room {w}x{h} in {_xy(area[0], area[1])} to {_xy(area[2], area[3])}: "
+            f"{len(rooms)} distinct{' (first 40)' if len(rooms) >= 40 else ''}")
+    out = [head]
+    for rm in rooms[:limit]:
+        x, y, reach, px, py, d = _list(rm)
+        out.append(f"  {_xy(x, y)} to {_xy(x + w, y + h)}  "
+                   + ("roboport reaches it" if reach else "NO roboport reaches all of it")
+                   + (f"  pole {_xy(px, py)} ({_n(d)} tiles)" if px is not False else "  no pole near"))
+    if not rooms:
+        out.append("  none: nothing that size is free there (ore is no obstacle; trees, rocks, "
+                   "water, cliffs and ghosts are)")
+    return out
 
 
 #: 2.0's 16 directions; belts and hands use the four
@@ -282,6 +390,10 @@ def line(row):
             for o in _list(row["open"])))
     if row.get("rq"):
         parts.append(f"coming {_items(row['rq'])}")
+    if row.get("taps"):
+        parts.append("taps " + " ".join(
+            f"{_list(t)[0]} hand {_xy(_list(t)[1], _list(t)[2])} chest {_xy(_list(t)[3], _list(t)[4])}"
+            for t in _list(row["taps"])))
     return head + (" | " + " | ".join(parts) if parts else "")
 
 
@@ -310,8 +422,16 @@ def ghosts(rows, stock):
     return out or ["no ghosts"]
 
 
-def lines(dump, area, count=False, only_ghosts=False, limit=150):
+def carrying(rows, items):
+    """Belts whose lanes hold any of ``items``."""
+    want = set(items)
+    return [r for r in rows if "ln" in r and any(want & set(c or {}) for c in _list(r["ln"]))]
+
+
+def lines(dump, area, count=False, only_ghosts=False, limit=150, carry=()):
     rows = _list(dump.get("rows"))
+    if carry:
+        rows = carrying(rows, carry)
     where = "the whole surface" if area is None else f"{_xy(area[0], area[1])} to {_xy(area[2], area[3])}"
     nghost = sum(1 for r in rows if r.get("g"))
     head = f"inspect: {len(rows)} entities in {where} at tick {dump.get('tick')}" + (

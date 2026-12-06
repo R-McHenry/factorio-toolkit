@@ -56,6 +56,25 @@ class ProbeLinesTest(unittest.TestCase):
         self.assertTrue(probe.line(row).endswith("| fluid water=50 | unconnected box2 input to "
                                                  "-21.5,-41.5"), probe.line(row))
 
+    def test_taps_carrying_and_room(self):
+        belt = {"n": "transport-belt", "t": "transport-belt", "x": 4.5, "y": 10.5, "d": 4,
+                "st": "working", "ln": [{"coal": 1}, {}],
+                "taps": [["N", 4.5, 9.5, 4.5, 8.5], ["S", 4.5, 11.5, 4.5, 12.5]]}
+        self.assertTrue(probe.line(belt).endswith(
+            "| taps N hand 4.5,9.5 chest 4.5,8.5 S hand 4.5,11.5 chest 4.5,12.5"))
+        rows = [belt, dict(belt, x=5.5, ln=[{"iron-plate": 2}, {}]), ROWS[0]]
+        self.assertEqual([r["x"] for r in probe.carrying(rows, ["coal"])], [4.5])
+        out = probe.lines({"tick": 1, "rows": rows}, (0, 0, 9, 9), carry=["iron-plate"])
+        self.assertEqual(len(out), 2)
+        rl = probe.room_lines({"rooms": [[-8, -2, True, 0, -3, 8], [20, 0, False, False, False,
+                                                                      False]]},
+                              (-40, -40, 40, 40), 10, 8)
+        self.assertEqual(rl[1], "  -8,-2 to 2,6  roboport reaches it  pole 0,-3 (8 tiles)")
+        self.assertEqual(rl[2], "  20,0 to 30,8  NO roboport reaches all of it  no pole near")
+        self.assertIn("none", probe.room_lines({"rooms": {}}, (0, 0, 5, 5), 9, 9)[1])
+        link.assert_safe(probe.lua_room("nauvis", "player", (0, 0, 50, 50), 9, 9, 2, "t"))
+        link.assert_safe(probe.lua_read("nauvis", "player", (0, 0, 9, 9), "t", taps=True))
+
     def test_the_limit_says_how_many_more(self):
         out = probe.lines({"tick": 1, "rows": [dict(r) for r in ROWS]}, None, limit=3)
         self.assertEqual(len(out), 5)
@@ -79,7 +98,8 @@ class ProbeLinesTest(unittest.TestCase):
                 self.assertFalse("--" in ln, ln)
         self.assertIn("area = {{0, 0}, {10, 10}}", probe.lua_read("nauvis", "player",
                                                                 (0, 0, 10, 10), "t"))
-        self.assertNotIn("area =", probe.lua_read("nauvis", "player", None, "t"))
+        self.assertIn("find_entities_filtered{force = f}", probe.lua_read("nauvis", "player",
+                                                                        None, "t"))
 
     def test_a_minus_area_is_no_option(self):
         self.assertEqual(_glue(["inspect", "g", "-60,-100,20,20", "--count"]),

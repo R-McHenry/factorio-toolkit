@@ -1306,10 +1306,24 @@ def _inspect(a, cat):
     surface = a.surface or surface
     names = [n for n in a.name.split(",") if n]
     types = [t for t in a.type.split(",") if t]
+    carry = [c for c in a.carrying.split(",") if c]
+    if carry and not types:
+        types = list(probe.BELTS)
+    if a.room:
+        m = re.fullmatch(r"(\d+)x(\d+)", a.room)
+        if not m or area is None:
+            raise SystemExit("error: inspect --room takes WxH (18x14) and an area to look in")
+        w, h = int(m.group(1)), int(m.group(2))
+
+        def body(r):
+            return probe.room_lines(probe.room(r, surface, force, area, w, h, max(1, a.step)),
+                                    area, w, h, a.limit if a.limit != 150 else 12)
+        return _world(a, cat, "inspect", body)
 
     def body(r):
-        dump = probe.read(r, surface, force, area, names, types, light=a.count or a.ghosts)
-        return probe.lines(dump, area, a.count, a.ghosts, a.limit)
+        dump = probe.read(r, surface, force, area, names, types,
+                          light=(a.count or a.ghosts) and not carry, taps=a.taps)
+        return probe.lines(dump, area, a.count, a.ghosts, a.limit, carry)
     return _world(a, cat, "inspect", body)
 
 
@@ -3205,6 +3219,13 @@ def main(argv=None):
     ins.add_argument("--ghosts", action="store_true", help="ghosts by name, with the stock")
     ins.add_argument("--limit", type=int, default=150)
     ins.add_argument("--surface", default=None)
+    ins.add_argument("--taps", action="store_true", help="free spots for a hand and a chest "
+                     "beside each machine, chest or belt listed (a belt: its two sides)")
+    ins.add_argument("--carrying", default="", metavar="ITEM[,ITEM]",
+                     help="only belts with one of these on a lane")
+    ins.add_argument("--room", default="", metavar="WxH", help="free WxH rectangles in the "
+                     "area: roboport reach and the nearest pole (needs an area)")
+    ins.add_argument("--step", type=int, default=2, help="--room's scan step in tiles")
     wk = sub.add_parser("walk", description="the net walker, world mode (fkcore.walk, PLAN-3.0 3f)")
     wk.add_argument("game")
     wk.add_argument("what", help="X,Y (a machine or belt there), an entity key, a net (n7), "

@@ -882,7 +882,11 @@ the end of a list, `unknown template`).
   chest's contents, a requester's requests, a storage chest's filter, what robots are bringing
   (`coming`); a pole's network; a drill's ore; fluids; a ghost and what its insert plan asks for.
   No area: the whole surface. `--count`: a census (name, recipe or ore, state: how many);
-  `--ghosts`: the ghosts by name against the network's stock (`SHORT`). Reads only.
+  `--ghosts`: the ghosts by name against the network's stock (`SHORT`). `--taps`: free spots for a
+  hand and a chest beside each machine, chest or belt listed; `--carrying ITEM`: only belts with it
+  on a lane (`fk inspect AREA --carrying coal --taps`: where to tap coal); `--room WxH AREA`:
+  distinct free rectangles there, whether a roboport reaches all of each, and the nearest pole.
+  Open fluid connections read `unconnected boxN input to X,Y`. Reads only.
 - `fk stock`: what the base holds, per item: chests, roboports, your pack and the robots in the
   air (a robot in a chest is an item and does nothing).
 - `fk capital [--area A]`: working capital, what the base owns in raw units, working against idle;
