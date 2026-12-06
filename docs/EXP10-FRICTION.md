@@ -31,6 +31,14 @@ furnace's fuel, which inspect left out (16 furnaces at 76,108 said no_fuel and n
 each state's count. Every burner's line gets `fuel coal=5` or `fuel none`. furn.lua had also failed
 on its own (`defines.inventory.fuel` is nil on 2.1).
 
+
+`beltload.lua` (and before it `drawmap.py` over `dumpmap.lua`) drew character maps by hand, so
+I checked `fk look`, the toolkit's map. On the planner its layers (recipes, power, robots, pipes)
+came back empty over standing machines ("recipes: no crafting machine here" over 9 assemblers).
+The cause: a play read skips uncharted chunks, and the planner charts none
+(`is_chunk_charted` false at 0,0, 1,1 and 3,3). Now `fk sim` sets `FK_PLANNER=1` and a look
+there reads every chunk; the same look shows red/green/circuit makers and their states.
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left
@@ -48,6 +56,10 @@ on its own (`defines.inventory.fuel` is nil on 2.1).
 - **`dumpmap.lua`** (the opening redesign) dumps every entity's bounding box over 520×520 tiles
   (2,777 entities) to find free ground near the starting ore. `inspect --room WxH` does that
   search, so the player got a tip rather than a new command.
+- **`fk look` on a run without designs** lists every entity twice: a `marked` verdict (160 for
+  a 30x15 area) and a `no last_user (plots, keep)` change (about 180), about 350 lines above the
+  map. Folding them would change the core look report; the player reads the base through
+  `inspect` now. No belt-cargo layer either (what `beltload.lua` drew).
 ## Tests
 
 Every `tests\test_*.py` run as its own process (12-06, at 9241ac5 + the inspect filter fix):

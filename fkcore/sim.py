@@ -483,7 +483,7 @@ class Sim:
             raise SimError("the planner is not running (fk sim start)")
         return {"FK_RCON_HOST": "127.0.0.1", "FK_RCON_PORT": str(st["rcon_port"]),
                 "FK_RCON_PW_FILE": self.pw_file,
-                "FK_SCRIPT_OUTPUT": os.path.join(self.write, "script-output")}
+                "FK_SCRIPT_OUTPUT": os.path.join(self.write, "script-output"), "FK_PLANNER": "1"}
 
     # -- save states ------------------------------------------------------------------------------
     def save(self, name, records=False):

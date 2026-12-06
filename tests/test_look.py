@@ -289,3 +289,23 @@ class LookTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlannerChartTest(unittest.TestCase):
+    """exp10: the planner charts no chunks; a look there reads every chunk of its area."""
+
+    def cfg(self, env):
+        from types import SimpleNamespace
+        from fkcore import vision
+        sf = SimpleNamespace(free=False, name="nauvis", force_name="player")
+        got = {}
+        with mock.patch.dict(os.environ, env, clear=False), \
+                mock.patch.object(link, "vision_read", lambda r, cfg, timings=None: got.update(cfg) or {}):
+            if "FK_PLANNER" not in env:
+                os.environ.pop("FK_PLANNER", None)
+            look._vision_facts(None, sf, None, (0, 0, 32, 32), vision.View(1, ("recipes",)), (), False, [])
+        return got
+
+    def test_planner_reads_uncharted_chunks(self):
+        self.assertFalse(self.cfg({"FK_PLANNER": "1"})["play"])
+        self.assertTrue(self.cfg({})["play"])

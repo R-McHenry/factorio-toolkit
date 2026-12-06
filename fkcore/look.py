@@ -286,7 +286,9 @@ def image_path(game, area, zoom):
 
 
 def _vision_facts(r, sf, s, area, view, plots, cells, timings):
-    play = not sf.free
+    # exp10: the planner (FK_PLANNER, set by fk sim) charts no chunks, and a play read skipped
+    # every uncharted one, so its layers came back empty over standing machines
+    play = not sf.free and not os.environ.get("FK_PLANNER")
     want = [n for n in view.layers if n != "tags"]
     if not want and not cells and not (play and view.zoom > 1):
         return None
