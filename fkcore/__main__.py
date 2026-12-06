@@ -1308,13 +1308,16 @@ def _request(a, cat):
             raise link.LinkError(got[:300]) from None
         if not d.get("ok"):
             raise link.LinkError(d.get("why") or got[:300])
-        where = f"{d['name']} at {_fmt_xy(d['x'], d['y'])}"
+        where = ("the ghost of " if d.get("ghost") else "") + f"{d['name']} at {_fmt_xy(d['x'], d['y'])}"
         asked, stock = int(d["asked"]), int(d["stock"])
         if not asked:
             return [f"request: nothing asked: {where} has no room for {a.item} "
                     f"(inventory {d['inventory']})"]
         out = [f"request: robots bring {asked} {a.item} to {where} (inventory {d['inventory']})"
                + (f", with the {d['had']} request(s) it had" if d.get("had") else "")]
+        if d.get("ghost"):
+            out.append("  it is still a ghost: the request rides on it, and the robots bring the "
+                       "items once it is built")
         if asked < a.count:
             out.append(f"  only {asked} of {a.count} fit (room for {d['room']})")
         if stock < asked:
