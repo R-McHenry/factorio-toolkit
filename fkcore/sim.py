@@ -2687,16 +2687,28 @@ class Playback:
                 "lines since, fk sim stop ends it")
 
     # -- following it -----------------------------------------------------------------------------
-    def follow(self, out, wait=WAIT_S, to_end=False, every=False, proc=None):
+    def follow(self, out, wait=WAIT_S, to_end=False, every=False, proc=None, until=None,
+               grep=None, stop=False):
         """Print (``out``) the lines of the play since the last read, while it runs, for ``wait``
         wall seconds at most (``to_end``: to its end), then its status line. ``every``: from its
-        first line. -> the health word."""
+        first line. -> the health word.
+
+        exp10: ``until`` (a tick): hold until the play has reached it (or ended), ``wait`` still
+        bounding it; ``grep`` (a compiled pattern): print only the lines it finds (the rest are
+        read past all the same); ``stop``: end the play once it has reached ``until``. The
+        player waited on a replay with shell loops over ``fk sim status`` (24 in one session)."""
         info = self.info()
         if not info:
             out(self.status_line("none", None))
             return "none"
         cursor = int(info.get("log_start") or 0) if every else self._cursor(info)
         deadline = time.time() + max(0.0, float(wait))
+
+        def show(lines):
+            for ln in lines:
+                if grep is None or grep.search(ln):
+                    out(ln)
+        reached = False
         while True:
             word, info = self.health()
             if proc is not None and word == "starting" and proc.poll() is not None:
@@ -2705,14 +2717,26 @@ class Playback:
                 self.write(info)
                 word = "failed"
             lines, cursor = self.lines_from(info.get("log"), cursor)
-            for ln in lines:
-                out(ln)
+            show(lines)
             self._set_cursor(info, cursor)
             if word not in LIVE:
+                break
+            if until is not None and info.get("tick") is not None and int(info["tick"]) >= until:
+                # the minute line of that tick may follow the heartbeat by a moment
+                time.sleep(1.0)
+                lines, cursor = self.lines_from(info.get("log"), cursor)
+                show(lines)
+                self._set_cursor(info, cursor)
+                reached = True
                 break
             if not to_end and time.time() >= deadline:
                 break
             time.sleep(0.5)
+        if until is not None and not reached and word in LIVE:
+            out(f"play: not yet at tick {until} ({hm(until)}) after {float(wait):.0f} s")
+        if stop and reached and word in LIVE:
+            self.stop(lambda ln: None)
+            word, info = self.health()
         out(self.status_line(word, info))
         return word
 

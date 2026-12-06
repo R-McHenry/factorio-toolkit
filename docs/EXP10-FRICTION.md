@@ -39,6 +39,16 @@ The cause: a play read skips uncharted chunks, and the planner charts none
 (`is_chunk_charted` false at 0,0, 1,1 and 3,3). Now `fk sim` sets `FK_PLANNER=1` and a look
 there reads every chunk; the same look shows red/green/circuit makers and their states.
 
+
+The player waited on its replays by hand: 24 shell loops of the form `until fk sim game status |
+grep -qE "at tick (39[6-9][0-9]{3}|4[0-9]{5})"; do sleep 20; done`. 42 commands grepped
+`plan/run.log` after `L=$(grep -n "^== run.sim" plan/run.log | tail -1 | cut -d: -f1)` for the
+`game capital:` lines of the current play. Of 261 shell calls since the opening redesign, these
+two patterns were the most common after `fk game`. `fk sim read` already followed a play from its
+last read, but could not stop at a game time. Now `fk sim read --until 1h40m` holds until the play
+gets there or ends, `--grep RE` keeps only the matching lines, and `--stop` ends the play once
+it is there.
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left
@@ -60,6 +70,10 @@ there reads every chunk; the same look shows red/green/circuit makers and their 
   a 30x15 area) and a `no last_user (plots, keep)` change (about 180), about 350 lines above the
   map. Folding them would change the core look report; the player reads the base through
   `inspect` now. No belt-cargo layer either (what `beltload.lua` drew).
+- **`rend.py`, `drawmap.py`, `cuts10.py`** (the player's own Python): a character render of a
+  `.fkp` at its offset, a terrain map from `map.terrain.json`, and its cut script over the v16
+  source. `fk look --design` draws the design, but not a stray `.fkp`. Not changed: they work,
+  and the player owns the cut workflow.
 ## Tests
 
 Every `tests\test_*.py` run as its own process (12-06, at 9241ac5 + the inspect filter fix):

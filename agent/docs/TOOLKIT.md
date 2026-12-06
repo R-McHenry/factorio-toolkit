@@ -661,7 +661,9 @@ line with its `bill[...]`, `short[...]` and `material:` lines under it, "Stock a
 wall time (`--wait S` for another bound, `--to-end` to stay to its end) with the lines so far
 and one status line: finished, or still playing at tick X of Y. `fk sim read` prints the lines
 since the last read (it too waits up to 30 s, `--wait 0` returns at once; `--all` prints the
-whole play), `fk sim status` says whether a play runs, on which script and at which tick, and
+whole play; `--until 1h40m` holds until the play reaches that game time or ends, `+10m` from
+where it is; `--grep "game capital"` prints only the lines it finds; `--stop` with `--until`
+ends the play there), `fk sim status` says whether a play runs, on which script and at which tick, and
 `fk sim stop` ends it at once and leaves the planner up and paused where it stopped (a second
 `fk sim stop` stops the planner). A runner that is gone, or a game whose tick has not moved for
 a minute, is said on the next read or status. While a play runs, the commands that change or move

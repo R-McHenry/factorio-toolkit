@@ -910,6 +910,31 @@ class PlaybackStateTest(unittest.TestCase):
         self.assertIn("a play waits: a play is running (p.sim at tick 3600 (0h01m) of 36000",
                       str(cm.exception))
 
+    def test_read_until_grep_stop(self):
+        """exp10: read --until T holds to tick T, --grep keeps the lines it finds, --stop ends
+        the play there."""
+        import re
+        import time
+        from unittest import mock
+        info = self.record(pid=os.getpid(), status="playing", tick=7200, end=36000, began=time.time())
+        with open(info["log"], "w") as fh:
+            fh.write("0h01m tick 3600 made[]\n[ 3]  0h02m tick 7200 game capital: working 26%\n"
+                     "0h02m tick 7200 made[]\n")
+        word, out = self.lines(until=3600, grep=re.compile("game capital"))
+        self.assertEqual(word, "playing")
+        self.assertEqual(out[0], "[ 3]  0h02m tick 7200 game capital: working 26%")
+        self.assertEqual(len(out), 2)
+        self.assertTrue(out[1].startswith("play: still playing p.sim at tick 7200"), out[1])
+        # not there yet within the wait: said so
+        word, out = self.lines(until=36000)
+        self.assertEqual(out[0], "play: not yet at tick 36000 (0h10m) after 0 s")
+        # --stop: the play is ended once there
+        with mock.patch.object(self.pb, "stop", lambda o: self.record(
+                pid=os.getpid(), status="stopped", tick=7200, ended=time.time())) as _:
+            word, out = self.lines(until=7200, stop=True)
+        self.assertEqual(word, "stopped")
+        self.assertTrue(out[-1].startswith("play: stopped p.sim at tick 7200"), out[-1])
+
     def test_a_dead_runner_says_so(self):
         info = self.record(pid=99999999, status="playing", tick=7200, end=36000,
                            beat=__import__("time").time() - 5)

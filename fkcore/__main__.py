@@ -2087,9 +2087,36 @@ def _sim(a, cat):
             print("save states: " + (", ".join(s.names()) or "none"))
         elif v == "read":
             # 4.0.13: the play's lines since the last read, then its status line
+            # exp10: --until T (hold until the play reaches game time T: 1h40m, a tick, or +10m
+            # from where it is; no --wait bound unless given), --grep RE, --stop (end it there)
+            waited = "--wait" in rest
+            opts = {}
+            for flag in ("--until", "--grep"):
+                if flag in rest:
+                    k = rest.index(flag)
+                    if k + 1 >= len(rest):
+                        raise simmod.SimError(f"fk sim read {flag} needs a value")
+                    opts[flag] = rest[k + 1]
+                    del rest[k:k + 2]
+            stop = "--stop" in rest
+            rest = [w for w in rest if w != "--stop"]
             wait, to_end = bound()
             every = "--all" in rest
-            pb.follow(say, wait=wait, to_end=to_end, every=every)
+            until = None
+            if "--until" in opts:
+                kind, n = simmod.ticks_of(opts["--until"])
+                if kind == "+":
+                    now = (pb.info() or {}).get("tick")
+                    n += int(now if now is not None else s.tick())
+                until = n
+                to_end = to_end or not waited
+            elif stop:
+                raise simmod.SimError("fk sim read --stop goes with --until T")
+            import re as _re
+            grep = _re.compile(opts["--grep"]) if "--grep" in opts else None
+            word = pb.follow(say, wait=wait, to_end=to_end, every=every, until=until, grep=grep,
+                             stop=stop)
+            return 2 if word in ("failed", "dead") else 0
         elif v == "_runner":
             # 4.0.13: the runner Playback.start spawns (fk sim play/run/until)
             fresh = "--fresh" in rest
