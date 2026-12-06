@@ -5468,7 +5468,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     for net in sorted(failed):
         if net in rib_of or net in remembered or js[net].fluid:
             continue          # a ribbon's net is never tried alone (it would be a loose belt)
-        guard = _guarded(cat, js[net], list(new.entities.values()), frames, js, box, limit,
+        fnet, bnet = net_frames(net)       # its unit's frame, as _repair searched it
+        guard = _guarded(cat, js[net], list(new.entities.values()), fnet, js, bnet, limit,
                          terrain)
         if guard:
             failed[net] = f"{failed[net]}; {guard}"
@@ -5917,7 +5918,10 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
             avoid.setdefault(net, set()).update(tiles)
             if region_of is not None:
                 avoid[net] |= region_of(net)
-            got, why = _route_one(cat, js[net], list(new.entities.values()), frames, js, box,
+            # 5.0 step 6 (tests/test_net_contract.py): a sealed unit's net searches in its unit's
+            # frame; the top level's blocks every sealed frame, the net's own included
+            fnet, bnet = net_frames(net) if net_frames else (frames, box)
+            got, why = _route_one(cat, js[net], list(new.entities.values()), fnet, js, bnet,
                                   limit, terrain, avoid[net], allow=_crossings(flat))
             if got is None and soft:
                 added[net] = old
@@ -5927,7 +5931,7 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
                 soft_kept.add(net)
                 continue
             if got is None and swaps is not None:
-                prom = _route_promoted(cat, js[net], list(new.entities.values()), frames, js, box,
+                prom = _route_promoted(cat, js[net], list(new.entities.values()), fnet, js, bnet,
                                        limit, terrain, avoid[net], _crossings(flat))
                 if prom is not None:
                     got, why, mine = prom

@@ -1011,9 +1011,15 @@ def _with_last_routes(ctx, factory, flat, lay, pinned, again, used=None):
     -> (pinned, again), in net order."""
     last = os.path.join(design.folder(ctx.out, factory), "base.fkp")
     committed = os.path.join(ctx.root, f"{factory}.fkp")
-    if not os.path.exists(last) or (os.path.exists(committed)
-                                    and os.path.getmtime(last) <= os.path.getmtime(committed)):
+    if not os.path.exists(last):
         return pinned, again
+    if os.path.exists(committed) and os.path.getmtime(last) <= os.path.getmtime(committed):
+        # 5.0 step 6 (tests/test_net_contract.py): a net file written after the committed .fkp
+        # was edited by hand, and a hand edit is always read
+        at = os.path.getmtime(committed)
+        if not any(r["mtime"] > at for r in design.read_all(ctx.out, factory).values()
+                   if r["status"] in ("routed", "kept", "patched")):
+            return pinned, again
     prev = rekey.layout(design.layout(ctx.out, factory), ctx.renames.get(factory))
     if prev is None:
         return pinned, again
