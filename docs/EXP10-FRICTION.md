@@ -16,14 +16,18 @@ in its jsonl) and `plan\run.log`.
 | `fk walk` stopped on any entity without a fluidbox key | tx 2580 `walk read failed: ... LuaEntity doesn't contain key fluidbox` | `e.fluidbox` read under pcall (laptop server: old Lua fails on a wall/turret/mine area, new reads 7 rows) | df1753d |
 | `fk request` on a maker that was still a ghost failed (`nothing of the force stands at ... named assembling-machine-1`), so bills were gated on `built:X>=100%` | tx 1507 (2:21:10), tx 1516, 2942 (`scq2`), `asmkq` | with only a ghost there, the request goes on the ghost's insert plan (as a blueprint's item request); robots bring it once built. Crafter input: one stack at the item's ingredient slot (a wrong slot is dropped silently by the game) | 9929493 |
 
-## Seen, not changed (yet)
+| About 25 read-only Lua probes in `plan\*.lua` for an area or the base: machines with recipe, state and contents (`area.lua`, `ac.lua`, `plastic.lua`, `blue.lua`, `cudrills.lua`), belts and hands (`belts.lua`, `tiles2.lua`), ghosts (`cellghosts.lua`, `ghostsat.lua`), requesters (`req.lua`), storage chests (`storage.lua`), poles (`chk2/7.lua`, `poles.lua`). `fk look` judges against the design, and `fk walk` follows one machine | the files themselves; tx 2937 runs three of them in a row | `fk inspect [AREA\|X,Y] [--name] [--type] [--count] [--ghosts]`: one line per entity, a census, or ghosts against stock. Run's live planner: 4,697 entities, whole-surface `--ghosts` in about 2 s | c660349 |
+| `fk sim game walk` / `inspect` waited while a play ran, so the run stopped its play to look | tx 2937 (stop, then `area.lua`); first live `inspect` refused | both added to `GAME_READS` | 29c5f8b |
 
-- **Read-only Lua probes.** About 25 of the run's `plan\*.lua` read an area or the whole base:
-  machines with recipe, status and contents (`area.lua`, `ac.lua`, `plastic.lua`, `blue.lua`,
-  `cudrills.lua`), belts and inserters with what they carry (`belts.lua`, `tiles2.lua`), ghosts by
-  name (`cellghosts.lua`, `ghostsat.lua`), requesters and what they want (`req.lua`), storage chests
-  (`storage.lua`), poles near a spot (`chk2.lua`, `chk7.lua`, `poles.lua`), network stock of a list
-  (`stockq.lua`). `fk look` judges against the design (v16's inherited base reads mostly as other
-  placements), and `fk walk` follows one machine. Working on a command for this next.
+The run's `docs\TOOLKIT-REF.md` got a line for each of these (its own reference, not the plan).
+
+## Seen, not changed
+
+- **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left
+  in the maker is 499. The last one is most likely in the hand. That's the game, not the toolkit.
+- **Docs the run started from:** the run's own `docs\` (from the starter) had the reference but
+  not the playbook (`agent\docs\START.md`, `STRATEGY.md`, `BUILDING.md`) or `fk capital`, and
+  the user had to point the player to them over many turns (tx 1850-2200). That's run setup and
+  belongs to the main process, so nothing was changed here.
 - `tests.test_link.LinkLuaTest.test_the_link_is_on_only_with_fk_link_on` fails on this branch and
   on `cf7bdb6` alike (an env message, not touched here).
