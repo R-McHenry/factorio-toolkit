@@ -230,11 +230,13 @@ fail on purpose):
 - Bench as above. No job got slower by more than 0.1 s, so there is nothing to split.
 
 **Native kernel:**
-- The fkroute installed on this laptop's Python is 0.2.0, older than the 0.4 that
-  `steiner._NATIVE_NEEDS` asks for. So every run here goes to Python, main's included, and
-  `FK_NATIVE=check` checks nothing.
-- The branch's 0.5.3 (`native/fkroute`), built with `maturin build` and loaded through
-  `PYTHONPATH`, runs every router test module with `FK_NATIVE=check` and no difference.
+- Each tree runs its own kernel, `<tree>\fkroute.pyd`, built by `python tools/native_build.py`.
+  Python finds it before any installed fkroute. The main checkout had 0.5.2 and runs native.
+- A new worktree has no `fkroute.pyd` until that script runs. It then finds the pip install,
+  which is 0.2.0, older than the 0.4 that `steiner._NATIVE_NEEDS` asks for, and runs in Python
+  with `FK_NATIVE=check` checking nothing. (Correction: this note first said every run here,
+  main's included, was Python. That held only for this branch's new worktree.)
+- With 0.5.3 every router test module runs with `FK_NATIVE=check` and no difference.
   Exceptions: `test_route_cost`'s two tests that are red on main.
 - The bench runs in 1.1 s with it.
 - A Python with an older kernel still runs straight legs: `lane_astar` raises `TypeError` on the
@@ -245,3 +247,91 @@ fail on purpose):
   splitter.
 - `test_route_guard.FeedGuardTest.test_a_merge_spare_output_beside_a_foreign_belt`: the same
   change. The soundness checks stay.
+
+## 5.0 step 1b: prices, tap hands, and three findings (branch `claude/router50-step1b`)
+
+All runs are on the tree's own kernel (fkroute 0.5.3, `tools/native_build.py`). New baselines:
+`tools/baselines/route_engines-5.0-step1b.*` and `route_bench-5.0-step1b.*`.
+
+**`route --cost`: the keys and where each is read.**
+
+| key | tile-state search (steiner) | lane search (Python leg / `lane.rs`) |
+|---|---|---|
+| belt | step; tree cost | step, stub, leave, drop onto a new belt; tree cost; kernel `costs[0]` |
+| turn | step | step; kernel `costs[1]` |
+| ug, max_ug | jump; tree cost | jump; tree cost; kernel `costs[2]`, `costs[4]` |
+| ug_open | jumps over open ground | `_leg_py`; the kernel reads it from the `NativeGrid` |
+| split | the split start's price | `_tree_starts`' split start (Python, before the leg) |
+| tap, long_tap | the tap goal's price in the A*; tree cost | tree cost; a drop start's price (`hand` = tap, `long_tap`) |
+| carry, chest, carry_* | carry moves | none: a net with carry prices on is not a lane job (step 2) |
+
+- **The bug.** The heuristic's price of a tile (`_Spec.hscale`) was the belt's. Steiner's
+  heuristic is plain distance. At `belt=2` a yellow tunnel costs 1.2 a tile (6 over 5), so the
+  lane search's heuristic overestimated and the A* went greedy. On redgreen it laid iron as 24
+  belts and 34 underground ends, where the tile tree laid 53 and 2.
+- **The fix.** `hscale` is now `min(belt, ug / max_ug)`, or the ride price where a host can be
+  ridden. At the default prices that is 1.0, as before, so no default route changes; the
+  tally shows 0 nets changed.
+- **Also fixed.** `route --cost tap=X` now prices the lane search's driver hand (`hand`), which
+  had kept the default 2.0.
+- **Left.** The lane leg does not add the tap price at a tap goal; the job's tree cost counts it.
+  Steiner adds it in the A*, where it matters for long against short hands.
+
+**`test_redgreen_dear_belts` is still red: [403, 323], against a bar of 322.4.**
+- At `belt=2` every net now lays what the tile tree laid, net by net, except `gear`: 98
+  carriers against 78.
+- On gear's identical job (prices, ground, earlier nets) the lane tree costs 212 and the tile
+  tree 156. The lane tree reaches the first of the two top ports by one branch, then branches
+  again from near the root for the second, a parallel belt along row 29. The tile tree's
+  reroute rounds serve both from one branch.
+- The bar is relative to the default run, which the lane search now lays at 403 against 445 on
+  4.3, so it also rose by 10%.
+- Rip-up and reroute is listed in DESIGN-LANE-ROUTER section 7 as not yet in the search.
+- Tried and dropped: trying each of the first 4 goals as the first leg's target and keeping the
+  cheapest tree. It took redgreen to [377, 289], but it broke three tests:
+  - `test_the_compact_mall_packs_its_rows` (223 carriers against a cap of 200);
+  - the m2m hourglass waist (a splitter);
+  - LabKxm's golden file.
+  Each net's cheapest tree made the nets after it dearer.
+
+**A bug found on the way.** A leg could meet a tap by picking from its own drop start's hand
+tile, which is not laid until the leg is. The tap then counted as met with no inserter laid:
+bench `mall_cell`'s `cue` failed the judge ("does not connect 1 driver->consumer pairs"). Such a
+start is now refused (`_leg_clear`), and `_attach` refuses a tap whose hands no longer fit.
+
+**compact-mall: products 49 -> 103 carriers, fe 85 -> 108 (cu 51 -> 44).** The cause, net by net
+(the tiles each net stands on, 4.3 against now):
+1. `cu` (routed first) now runs along row y=7 from x=16 to 42. That is 25 tiles of `fe`'s old hub
+   trunk. On identical ground, the lane route for `cu` is cheaper than the hub's (41 against 53).
+2. `fe`, pushed off row 7, takes row 6 (x=3..23, and 3 more tiles): 28 tiles `products` used.
+   On that same ground the lane route for `fe` is dearer than the hub's (120 against 106): a
+   21-tap tree, where the hub's trunk-and-taps shape does better.
+3. `products`, pushed off row 6, goes round by row 14 (`fe`'s old tiles) and more. On that ground
+   the old hub cannot route `products` at all.
+
+Order alone does not undo it. With `route --first fe,products`, cu + fe + products come to 228
+entities; with `products,fe` first, 229. Now it is 259, and 185 before step 1. What would fix
+it: `fe`'s own search quality (the reroute rounds above), and then negotiation (step 4) or
+shared corridors.
+
+**Bench `mall_cell`: short `cro 0.00/2.50` before, `gio 0.47/7.25` now.** The label is the worst
+row.
+- `cro` (circuits out of `cr`) had a consumer asking 2.5/s and got nothing. Now nothing asks for
+  `cro`: the machines downstream run on what the new routes bring.
+- `gio` (gears out of `gi`) was short in both: 0.50 then 0.47 of 7.25.
+- By the judge the new route is better:
+  - 6 short rows against 9;
+  - the mall's products into chests 1.99/s against 1.25/s (8 products flowing against 7);
+  - 151 carriers against 172.
+- What it lost: underground belts, splitters and fast undergrounds now get nothing (they had
+  0.02-0.05/s).
+
+**Runs:**
+- Every router test module passes on the kernel except `test_redgreen_dear_belts`:
+  `test_route*`, `test_lane*`, `test_m2m`, `test_pair*`, `test_ribbons`, `test_stacks`,
+  `test_smelter_array`, `test_net_contract`, `test_native` and `test_compile_once`.
+- An `FK_NATIVE=check` sample (`test_route`, `test_lane_state`, `test_lanes_pairs`,
+  `test_stacks`, `test_route_cost`, `test_route_taps`, `test_m2m`: 126 tests) found no
+  difference.
+- Tally: 984/987 routed, 0 nets changed against step 1.
+- Bench: 17/17 routed and connected, 10/17 at full rate, 3.4 s (8.1 s at 81023e0).

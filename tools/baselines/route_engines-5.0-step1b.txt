@@ -1,0 +1,91 @@
+route_engines: 39 sources
+  example:beacon-cells                        1.0 s  exit 0
+  example:belt-switch                         1.2 s  exit 0
+  example:beltless                            0.2 s  exit 0
+  example:blue6                               0.6 s  exit 0
+  example:bus4                                0.3 s  exit 0
+  example:bus4ribs                            0.5 s  exit 0
+  example:busbase                             1.7 s  exit 0
+  example:compact                             0.2 s  exit 0
+  example:compact-mall                        0.5 s  exit 0
+  example:early-mall                          0.6 s  exit 0
+  example:furnace-column                      0.4 s  exit 0
+  example:gears                               0.1 s  exit 0
+  example:gleba-flux                          0.7 s  exit 0
+  example:gleba-iron                          0.8 s  exit 0
+  example:layout                              0.8 s  exit 0
+  example:library-lines                       0.6 s  exit 0
+  example:mall                                0.3 s  exit 0
+  example:mall-loop                           0.3 s  exit 0
+  example:mate                                0.1 s  exit 0
+  example:mixed-patch                         0.1 s  exit 0
+  example:ore-patch                           0.1 s  exit 0
+  example:plastic-cell                        0.4 s  exit 0
+  example:power-shed                          0.5 s  exit 0
+  example:red                                 0.2 s  exit 0
+  example:red-chain                           2.4 s  exit 0
+  example:ribbon-bus                          0.8 s  exit 0
+  example:robot-feed                          0.1 s  exit 0
+  example:shape                               0.3 s  exit 0
+  example:shared-belt                         0.3 s  exit 0
+  example:sized                               0.3 s  exit 0
+  example:smelter-array                       0.4 s  exit 0
+  example:smelting                            0.2 s  exit 0
+  example:steam                               0.2 s  exit 0
+  example:territory                           0.2 s  exit 0
+  tests.test_route                            1.7 s  25 tests, 0 failed, 0 errors
+  tests.test_route_units                      0.1 s  3 tests, 0 failed, 0 errors
+  tests.test_stacks                           0.6 s  10 tests, 0 failed, 0 errors
+  tests.test_smelter_array                    1.2 s  10 tests, 0 failed, 0 errors
+  tests/data/line11.fk                        0.3 s  exit 0
+
+987 nets in 82 builds: 984 routed, 3 failed (9845994)
+
+  engine             routed failed    n/a  later   (nets; a net counts once per engine and reason; later: offered after the old engine)
+  lane search           327     24      0     22
+  direct                159      0     43      0
+  pairs lanes            27      0      0      0
+  steiner reverse        10      0      0      0
+  steiner forward         6     10      0      0
+  ribbon                  4      0      0      0
+  lane search (fit)       3      0     17      0
+  seeded                  1      0      0      0
+  steiner hub             0      3      0      0
+  patch                   0      3      0      0
+    direct n/a x43: no machine pair a hand joins
+    lane search failed x4: line/N/c: nowhere to start from
+    lane search failed x3: blue/N/ts|blue/N/tp: blue/N/blueN/mN has no way out
+    lane search failed x3: blue/N/ts|blue/N/tp: nowhere to start from; blue/N/ts|blue/N/tp: blue/N/blueN/mN cannot reach the net; blue/N/
+    lane search failed x1: bf/s: bf/a/mN cannot reach the net
+    lane search failed x1: py/s: py/a/mN cannot reach the net
+    lane search failed x1: cN/s: cN/a/mN cannot reach the net
+    lane search failed: 11 more reasons
+    lane search later x22: k hands on a machine (step 2)
+    lane search (fit) n/a x17: fewer hands than one
+    patch failed x2: no branch from the standing route reaches aN.inN
+    patch failed x1: no branch from the standing route reaches b.inN
+    steiner forward failed x8: UNREACHED consumerN
+    steiner forward failed x1: UNREACHED consumerN; UNREACHED consumerN
+    steiner forward failed x1: UNREACHED consumerN; UNREACHED consumerN; UNREACHED consumerN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED bf/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED py/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED cN/a/mN
+
+  laid by (final)                               nets
+  lane search                                    307
+  no search (twin unit)                          228
+  passthrough                                    227
+  direct                                         139
+  pairs lanes                                     27
+  direct+lane search                              20
+  steiner reverse                                 10
+  no search (routed unit)                          7
+  steiner forward                                  6
+  no search (held, offered or direct claim)        5
+  ribbon                                           4
+  lane search (fit)                                3
+  FAILED                                           3
+  seeded                                           1
+
+21.4 s
+wrote tools/baselines/route_engines-5.0-step1b.json

@@ -1058,8 +1058,13 @@ class _Spec:
         # belt there with the item aboard meets the tap with no inserter of its own
         self.tapped = {i: set(ts) for i, ts in (tapped or {}).items()}
         # the heuristic's price of a tile: with a host to ride, a ride's (else it over-estimates)
-        self.hscale = min(tree.costs["ride"], tree.costs["belt"]) if any(hops.values()) \
-            else tree.costs["belt"]
+        # 5.0: and a tunnel's share of a tile (``ug / max_ug``), so the heuristic stays a lower
+        # bound whatever ``route --cost`` sets: at belt=2 a yellow pair over 5 tiles is 1.2 a
+        # tile, and a heuristic of 2 a tile made the A* greedy (redgreen at belt=2 laid iron as
+        # 17 tunnels). At the default prices it is the belt's 1.0 as before
+        k = tree.costs
+        per = min(k["belt"], k["ug"] / max(1, int(k["max_ug"])))
+        self.hscale = min(k["ride"], per) if any(hops.values()) else per
         # the tile ahead of a belt end is its consumer's own belt
         self.fronts = {_step(g.tile, g.edir) for g in goals if isinstance(g, Fixed)}
         # a Fixed (or Way) goal's need for this leg: the net's own lanes PENDING while drivers
@@ -1387,7 +1392,11 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
         if how and how[0] in ("drop", "drop_attach", "drop_host"):
             tiles = {(p[0], p[1]) for p, _m in path}
             tiles |= {(p[0] - DX[p[2]], p[1] - DY[p[2]]) for p, m in path if m == STUB}
-            if tuple(how[1]) in tiles:
+            # a tap met on the way may pick from that hand's tile too, which the leg could not
+            # see taken (bench mall_cell's cue: ki's tap "met" with no inserter laid)
+            goal = sp.goals[got[1]] if got[1] >= 0 else None
+            if tuple(how[1]) in tiles or (isinstance(goal, Tap) and tuple(how[1]) in {
+                    g[0] for g in goal._sink.pick([p[:4] for p, _m in path], sp.tree)}):
                 starts = [s for s in starts if s[0] != path[0][0]]
                 continue
         return got
@@ -1608,6 +1617,8 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None):
             pass                           # the tree goes on from here (a leaf)
         elif (end[0], end[1]) not in (tapped or {}).get(goal_i, ()):
             got = goal._sink.pick([p[:4] for p, _h in path], t)
+            if len(got) < goal.k:
+                return None        # 5.0: its hands no longer fit (a drop took a tile)
             t.touch()
             t.taps += got
             t.reserved |= {g[0] for g in got}
