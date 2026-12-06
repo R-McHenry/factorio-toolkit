@@ -136,6 +136,15 @@ Measured:
   side-loads from the north, and a long-handed inserter reaches across onto the other side's stub.
 - **The player's current `dbus` and `v16src/game` as they stand:** 22/22 and 1026/1026 connected.
 - `tests/test_paired_drivers.py` fails both cases on the base commit.
+- **Where no layout keeps the lanes** (2.1.31's PU-bay cell, `test_port_pairs`: 3 rows, the gear
+  maker's only hand drops onto the iron lane), the straight belt is still laid as before. The route
+  line says `LANES MIXED: …` and report_checks' LANE-MIX says it too, rather than failing a design
+  that built before.
+- **The trial-cache fix also found a cheaper layout** for an ordinary pair: `library-lines`' ore and
+  fuel trunk is 16 belts, not 17 (EXAMPLES.md quotes 219 entities now).
+- **Tests.** Against the base commit, 24 router, pair, lane, stack and port modules plus
+  `test_examples_docs` fail the same tests on both (`ports`, `routed`, `m2m`, `lane_trace` and
+  `port_unpinned` were already failing). The full suite was not rerun.
 
 ## Seen, not changed
 

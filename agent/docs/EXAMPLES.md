@@ -698,7 +698,7 @@ check library-lines: 58 machines, 46 nets, 0 check lines
 ```
 
 ```
-library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 220 entities, 220 edges, 2 underground pairs
+library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 219 entities, 219 edges, 2 underground pairs
 ```
 
 **The idea.** The library's cells make iron unless you say. A Stack passes every parameter but

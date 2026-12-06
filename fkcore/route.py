@@ -2433,6 +2433,7 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
                     return None, ("its two lanes come in paired, and other nets' carriers stand "
                                   "on its straight belt's line")
                 straight_why = f"a straight belt would not keep the lanes ({bad})"
+        laid = None
         if plan is not None:
             laid = _carriers(job, plan, net)
             for e in laid:
@@ -2456,6 +2457,12 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
                                allow)
         if got is not None:
             return got, f"{how}; from its paired port by the lane search: {straight_why}"
+        if laid is not None:
+            # no room for a layout that keeps the lanes (a 3-row cell: every hand on one side):
+            # the straight belt as before 4.3, said here and by report_checks' LANE-MIX
+            return laid, (f"a straight belt of both lanes, {len(laid)} carriers (paired at its "
+                          f"port); LANES MIXED: {straight_why[len('a straight belt would not keep the lanes ('):-1]}"
+                          f"; the lane search found no layout that keeps them ({how})")
         return None, f"its two lanes come in paired: {straight_why}; the lane search: {how}"
     blocked = (_ground(cat, ents, frames, js, net, terrain, box)
                | (set(avoid) - set(job.ends()))) - set(promoted)
