@@ -1,0 +1,547 @@
+"""route_engines: which router engine laid each net, over a fixed set of builds (5.0 step 0).
+
+    python tools/route_engines.py [SOURCE ...] [--nets] [--json PATH] [--quiet]
+    python tools/route_engines.py --diff A.json B.json
+
+A SOURCE is ``examples`` (every agent/docs/examples/*.fk, built on paper as
+tests/test_examples_docs.py builds it), ``example:NAME`` (one of them), a test module
+(``tests.test_route`` or ``test_route``, run with unittest, every test's builds counted), or a
+``.fk`` file (built on paper in a scratch copy of its folder, plot 200x200). With none: the
+examples and ``DEFAULT_MODULES``: the set PLAN-ROUTER section 1 counted, and line11.fk.
+
+How it counts: the router's engine entry points are wrapped from outside (fkcore is not edited):
+the tile-state tree (``_tree_job``, forward or reverse), the tile-state hub (``_hub_search``), the
+lane search on plain nets (``_lane_hub``), direct hands (``_direct_plan``), the straight belt
+(``_straight``), the pair lane search (``pairs.route_lanes``), ``m2m.route``, ``ribbons.route``,
+a seed (``_route_seeded``) and a patch (``_patch_net``). Each call is an event: routed, failed
+(it searched and found nothing, with its reason) or not applicable (the net is not its shape,
+with the reason). A net's tries are grouped by the outermost ``_route_one`` (or a ribbon, seed or
+patch call) and each ``route_layout`` call is one build; for every net a build routed, the engine
+that laid it is the one whose result the last successful try returned ("direct+X" when direct
+hands took part of it and X the rest). A routed net with no try at all came from the compile
+store, a twin, a held net file or a pass-through, and says so.
+
+Prints per engine: nets routed, nets searched and failed (by reason), nets not applicable (by
+reason); then the nets per final engine. ``--nets`` adds a line per net. ``--json`` writes it all
+(one record per (source, build, net)) for ``--diff``, which lists the nets whose engine or
+outcome changed between two runs, and the counts that moved.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import contextlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+#: the test modules PLAN-ROUTER section 1's tally ran (with the examples), and the step-0 bench's
+#: .fk files that build on paper as they stand (tests/data/mall-shared.fk stops at elaborate:
+#: "no netlist")
+DEFAULT_MODULES = ["tests.test_route", "tests.test_route_units", "tests.test_stacks",
+                   "tests.test_smelter_array", "tests/data/line11.fk"]
+
+
+def _norm(why):
+    """A reason with its numbers and tiles folded, so like failures count together."""
+    why = re.sub(r"-?\d+(\.\d+)?", "N", str(why or ""))
+    return why[:110]
+
+
+class Recorder:
+    """The engine events of every build, grouped by try and by net."""
+
+    def __init__(self):
+        self.source = "?"
+        self.builds = collections.Counter()   # source -> builds seen
+        self.nets = []                        # one dict per (source, build, net)
+        self.depth = 0                        # route_layout nesting
+        self.window = None                    # the records of the build in progress
+        self.stack = []                       # open tries (records)
+        self.wall = collections.Counter()     # source -> seconds
+
+    # -- records --------------------------------------------------------------------------------
+    def event(self, net, engine, outcome, why=""):
+        if self.window is None:
+            return
+        ev = {"net": net, "engine": engine, "outcome": outcome, "why": str(why or "")}
+        if self.stack:
+            self.stack[-1]["events"].append(ev)
+        else:
+            self.window.append({"kind": "loose", "net": net, "events": [ev], "ok": None,
+                                "label": engine, "secs": 0.0})
+
+    def open(self, net, kind):
+        rec = {"kind": kind, "net": net, "events": [], "ok": None, "secs": time.perf_counter()}
+        self.stack.append(rec)
+        return rec
+
+    def close(self, rec, ok, why=""):
+        self.stack.remove(rec)
+        rec["ok"], rec["why"] = ok, str(why or "")
+        rec["secs"] = time.perf_counter() - rec["secs"]
+        if rec["kind"] in ("ribbon", "seeded", "patch"):
+            rec["label"] = rec["kind"]
+        else:
+            rec["label"] = _label(rec["events"]) if ok else None
+        if self.stack:                       # a try inside another: its events count there too
+            self.stack[-1]["events"].extend(rec["events"])
+            if rec["kind"] != "attempt":
+                self.stack[-1]["events"].append({"net": rec["net"], "engine": rec["kind"],
+                                                 "outcome": "routed" if ok else "failed",
+                                                 "why": rec["why"]})
+        if self.window is not None:
+            self.window.append(rec)
+
+    # -- one build ------------------------------------------------------------------------------
+    def build_done(self, r):
+        recs, self.window = self.window, None
+        self.builds[self.source] += 1
+        build = self.builds[self.source]
+        per = collections.defaultdict(list)
+        for rec in recs:
+            for ev in rec["events"]:
+                per[ev["net"]].append(ev)
+            if rec["kind"] in ("ribbon", "seeded", "patch"):
+                for net in rec.get("nets") or [rec["net"]]:
+                    per[net].append({"net": net, "engine": rec["kind"],
+                                     "outcome": "routed" if rec["ok"] else "failed",
+                                     "why": rec.get("why", "")})
+        compiled = getattr(r, "compiled", {}) or {}
+        passthrough = set(getattr(r, "passthrough", []) or [])
+        names = list(dict.fromkeys(list(r.routed) + list(r.failed) + list(per)))
+        for net in names:
+            win = [rec for rec in recs if rec["ok"] and _covers(rec, net)]
+            secs = sum(rec["secs"] for rec in recs if rec["kind"] != "loose" and _covers(rec, net))
+            if net in r.failed:
+                final, outcome, why = "-", "failed", r.failed[net]
+            elif net in r.routed:
+                outcome, why = "routed", ""
+                if win:
+                    final = win[-1]["label"] or "other"
+                elif net in passthrough:
+                    final = "passthrough"
+                else:
+                    unit = _unit_of(net, compiled)
+                    how = str(compiled[unit].get("from") or "unkeyed").split()[0] if unit else ""
+                    final = f"no search ({how} unit)" if unit else \
+                        "no search (held, offered or direct claim)"
+            else:
+                continue                  # a try outside this build's nets (a probe, a part)
+            tried = []
+            for ev in per.get(net, []):
+                t = {"engine": ev["engine"], "outcome": ev["outcome"], "why": ev["why"]}
+                if t not in tried:
+                    tried.append(t)
+            self.nets.append({"source": self.source, "build": build, "net": net,
+                              "outcome": outcome, "engine": final, "why": why,
+                              "secs": round(secs, 3), "tried": tried})
+
+
+def _covers(rec, net):
+    return rec["net"] == net or (rec["kind"] == "ribbon" and net in rec.get("nets", ()))
+
+
+def _unit_of(net, compiled):
+    best = ""
+    for u in compiled:
+        if u and (net.startswith(u + "/")) and len(u) > len(best):
+            best = u
+    return best
+
+
+def _label(events):
+    """The engine of a successful try: the last engine that routed, and direct hands before it."""
+    ok = [e for e in events if e["outcome"] == "routed"]
+    if not ok:
+        return "other"
+    last = ok[-1]["engine"]
+    part = any(e["outcome"] == "part" for e in events)
+    return f"direct+{last}" if part and last != "direct" else last
+
+
+# -- the hooks ------------------------------------------------------------------------------------
+@contextlib.contextmanager
+def hooked(rec):
+    """Wrap the engine entry points of fkcore.route, pairs, m2m and ribbons; undo on exit."""
+    sys.path.insert(0, ROOT)
+    from fkcore import m2m, pairs, ribbons, route
+    saved = []
+
+    def wrap(mod, name, make):
+        real = getattr(mod, name)
+        saved.append((mod, name, real))
+        setattr(mod, name, make(real))
+
+    def tree(real):
+        def f(cat, job, *a, **k):
+            res = real(cat, job, *a, **k)
+            rec.event(job.net, f"steiner {job.mode}", "routed" if res[0] is not None else "failed",
+                      res[1])
+            return res
+        return f
+
+    def hub(real):
+        def f(cat, job, *a, **k):
+            res = real(cat, job, *a, **k)
+            rec.event(job.net, "steiner hub", "routed" if res[0] is not None else "failed", res[1])
+            return res
+        return f
+
+    def lane_hub(real):
+        def f(cat, job, *a, **k):
+            res = real(cat, job, *a, **k)
+            if res[0] is not None:
+                rec.event(job.net, "lane hub", "routed", res[1])
+            elif res[1] == "":
+                why = ("drills (job.drops)" if job.drops else "port lane needs (job.lanes)"
+                       if job.lanes else "fewer than 2 drivers" if job.drivers() < 2
+                       else "a pair (job.parts)" if job.parts else "carry prices on")
+                rec.event(job.net, "lane hub", "n/a", why)
+            else:
+                rec.event(job.net, "lane hub", "failed", res[1])
+            return res
+        return f
+
+    def direct(real):
+        def f(job, grid, ends):
+            res = real(job, grid, ends)
+            if res is None:
+                rec.event(job.net, "direct", "n/a", "no machine pair a hand joins")
+            elif res[2] is None:
+                rec.event(job.net, "direct", "routed", f"{len(res[0])} hands")
+            else:
+                rec.event(job.net, "direct", "part", f"{len(res[0])} hands, a belt for the rest")
+            return res
+        return f
+
+    def straight(real):
+        def f(job, grid):
+            res = real(job, grid)
+            if res is not None:
+                rec.event(job.net, "straight", "routed", f"{len(res)} carriers")
+            elif len(job.starts) != 1 or len(job.goals) != 1:
+                rec.event(job.net, "straight", "n/a", "not one start and one goal")
+            else:
+                rec.event(job.net, "straight", "failed", "no straight belt fits")
+            return res
+        return f
+
+    def plain(engine):
+        def make(real):
+            def f(cat, job, *a, **k):
+                res = real(cat, job, *a, **k)
+                rec.event(job.net, engine, "routed" if res[0] is not None else "failed", res[1])
+                return res
+            return f
+        return make
+
+    def attempt(real):
+        def f(cat, job, *a, **k):
+            r = rec.open(job.net, "attempt")
+            res = (None, "raised")
+            try:
+                res = real(cat, job, *a, **k)
+            finally:
+                rec.close(r, res[0] is not None, res[1])
+            return res
+        return f
+
+    def seeded(real):
+        def f(cat, job, *a, **k):
+            r = rec.open(job.net, "seeded")
+            res = (None, "raised")
+            try:
+                res = real(cat, job, *a, **k)
+            finally:
+                rec.close(r, res[0] is not None, res[1])
+            return res
+        return f
+
+    def patch(real):
+        def f(flat, cat, table, job, *a, **k):
+            r = rec.open(job.net, "patch")
+            res = (None, "raised", None)
+            try:
+                res = real(flat, cat, table, job, *a, **k)
+            finally:
+                rec.close(r, res[0] is not None, res[1])
+            return res
+        return f
+
+    def ribbon(real):
+        def f(cat, rib, *a, **k):
+            r = rec.open(rib.nets[0] if rib.nets else "?", "ribbon")
+            r["nets"] = list(rib.nets)
+            res = (None, "raised", None)
+            try:
+                res = real(cat, rib, *a, **k)
+            finally:
+                ok = res[0] is not None
+                rec.close(r, ok, "" if ok else res[1])     # covers every net of the ribbon
+            return res
+        return f
+
+    def layout(real):
+        def f(*a, **k):
+            outer = rec.depth == 0
+            if outer:
+                rec.window = []
+            rec.depth += 1
+            t0 = time.perf_counter()
+            try:
+                r = real(*a, **k)
+            finally:
+                rec.depth -= 1
+                if outer:
+                    rec.wall[rec.source] += time.perf_counter() - t0
+            if outer:
+                rec.build_done(r)
+            return r
+        return f
+
+    wrap(route, "route_layout", layout)
+    wrap(route, "_route_one", attempt)
+    wrap(route, "_route_seeded", seeded)
+    wrap(route, "_patch_net", patch)
+    wrap(route, "_tree_job", tree)
+    wrap(route, "_hub_search", hub)
+    wrap(route, "_lane_hub", lane_hub)
+    wrap(route, "_direct_plan", direct)
+    wrap(route, "_straight", straight)
+    wrap(pairs, "route_lanes", plain("pairs lanes"))
+    wrap(m2m, "route", plain("m2m"))
+    wrap(ribbons, "route", ribbon)
+    try:
+        yield rec
+    finally:
+        for mod, name, real in reversed(saved):
+            setattr(mod, name, real)
+
+
+# -- the sources ----------------------------------------------------------------------------------
+def _examples():
+    sys.path.insert(0, ROOT)
+    from tests import test_examples_docs as ted
+    names = sorted(set(ted.examples()) | set(ted.TERRAIN))
+    return ted, names
+
+
+def run_example(rec, name):
+    ted, _names = _examples()
+    rec.source = f"example:{name}"
+    code, _summary, _checks, d = ted.paper_build(name)
+    shutil.rmtree(d, True)
+    return f"exit {code}"
+
+
+def run_module(rec, mod):
+    if not mod.startswith("tests.") and not os.path.exists(mod):
+        mod = "tests." + mod
+    suite = unittest.defaultTestLoader.loadTestsFromName(mod)
+
+    class Result(unittest.TextTestResult):
+        def startTest(self, test):
+            rec.source = test.id().replace("tests.", "", 1)
+            super().startTest(test)
+
+    runner = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0, resultclass=Result)
+    res = runner.run(suite)
+    return f"{res.testsRun} tests, {len(res.failures)} failed, {len(res.errors)} errors"
+
+
+def run_fk(rec, path, plot="200x200"):
+    sys.path.insert(0, ROOT)
+    from fkcore import flow
+    from fkcore.catalog import Catalog
+    from tests import test_examples_docs as ted
+    path = os.path.abspath(path)
+    name = os.path.splitext(os.path.basename(path))[0]
+    d = tempfile.mkdtemp(prefix="fkengines-")
+    try:
+        for f in os.listdir(os.path.dirname(path)):
+            p = os.path.join(os.path.dirname(path), f)
+            if os.path.isfile(p) and (f.endswith(".fk") or f.endswith(".json")):
+                shutil.copy(p, d)
+        with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(ted.SCRIPT)
+        with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(f"surface nauvis\nterrain none\nplace {name} = {name} plot 0,0 {plot}\n")
+        rec.source = f"fk:{os.path.relpath(path, ROOT) if path.startswith(ROOT) else path}"
+        said = []
+        code, _ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=Catalog.load(),
+                              echo=said.append)
+        last = next((str(s).strip() for s in reversed(said) if str(s).strip()), "")
+        return f"exit {code}" + (f": {last[:120]}" if code else "")
+    finally:
+        shutil.rmtree(d, True)
+
+
+def expand_sources(args):
+    out = []
+    for s in args or (["examples"] + DEFAULT_MODULES):
+        if s == "examples":
+            out += [f"example:{n}" for n in _examples()[1]]
+        else:
+            out.append(s)
+    return out
+
+
+def run(sources, echo=print):
+    rec = Recorder()
+    done = []
+    with hooked(rec):
+        for s in sources:
+            t0 = time.perf_counter()
+            with contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    if s.startswith("example:"):
+                        how = run_example(rec, s.split(":", 1)[1])
+                    elif s.endswith(".fk"):
+                        how = run_fk(rec, s)
+                    else:
+                        how = run_module(rec, s)
+                except Exception as exc:          # noqa: BLE001 - one source's error is reported
+                    how = f"{type(exc).__name__}: {exc}"
+            secs = time.perf_counter() - t0
+            done.append({"source": s, "result": how, "secs": round(secs, 1)})
+            echo(f"  {s:<40} {secs:6.1f} s  {how}")
+    return rec, done
+
+
+# -- the report -----------------------------------------------------------------------------------
+def tally(nets):
+    """{engine: {routed: n, failed: Counter(reason), na: Counter(reason)}} counting nets, and
+    Counter(final engine)."""
+    per = collections.defaultdict(lambda: {"routed": 0, "failed": collections.Counter(),
+                                           "na": collections.Counter()})
+    finals = collections.Counter()
+    for n in nets:
+        finals[n["engine"] if n["outcome"] == "routed" else "FAILED"] += 1
+        if n["outcome"] == "routed":
+            for eng in n["engine"].split("+"):
+                if not eng.startswith("no search") and eng not in ("other", "passthrough"):
+                    per[eng]["routed"] += 1
+        seen = set()
+        for t in n["tried"]:
+            key = (t["engine"], t["outcome"], _norm(t["why"]))
+            if key in seen:
+                continue
+            seen.add(key)
+            if t["outcome"] == "failed":
+                per[t["engine"]]["failed"][_norm(t["why"])] += 1
+            elif t["outcome"] == "n/a":
+                per[t["engine"]]["na"][t["why"]] += 1
+    return per, finals
+
+
+def report(data, nets_too=False, top=6, echo=print):
+    nets = data["nets"]
+    per, finals = tally(nets)
+    routed = sum(1 for n in nets if n["outcome"] == "routed")
+    echo(f"\n{len(nets)} nets in {data['builds']} builds: {routed} routed, "
+         f"{len(nets) - routed} failed ({data.get('head', '?')})")
+    echo(f"\n  {'engine':<16} {'routed':>6} {'failed':>6} {'n/a':>6}   (nets; a net counts once per "
+         f"engine and reason)")
+    for eng in sorted(per, key=lambda e: -per[e]["routed"]):
+        p = per[eng]
+        echo(f"  {eng:<16} {p['routed']:>6} {sum(p['failed'].values()):>6} "
+             f"{sum(p['na'].values()):>6}")
+    for eng in sorted(per):
+        p = per[eng]
+        for word, c in (("failed", p["failed"]), ("n/a", p["na"])):
+            for why, k in c.most_common(top):
+                echo(f"    {eng} {word} x{k}: {why}")
+            if len(c) > top:
+                echo(f"    {eng} {word}: {len(c) - top} more reasons")
+    echo(f"\n  {'laid by (final)':<44} {'nets':>5}")
+    for eng, k in finals.most_common():
+        echo(f"  {eng:<44} {k:>5}")
+    if nets_too:
+        echo("")
+        for n in nets:
+            tried = ", ".join(f"{t['engine']}:{t['outcome']}" for t in n["tried"])
+            echo(f"  {n['source']}#{n['build']} {n['net']}: {n['outcome']} by {n['engine']} "
+                 f"({n['secs']:.2f} s) [{tried}]" + (f" -- {n['why'][:100]}" if n["why"] else ""))
+
+
+def diff(a, b, echo=print):
+    def key(n):
+        return (n["source"], n["build"], n["net"])
+    old, new = {key(n): n for n in a["nets"]}, {key(n): n for n in b["nets"]}
+    changed = 0
+    for k in sorted(set(old) | set(new)):
+        o, n = old.get(k), new.get(k)
+        name = f"{k[0]}#{k[1]} {k[2]}"
+        if o is None:
+            echo(f"  + {name}: {n['outcome']} by {n['engine']}")
+        elif n is None:
+            echo(f"  - {name}: was {o['outcome']} by {o['engine']}")
+        elif (o["outcome"], o["engine"]) != (n["outcome"], n["engine"]):
+            echo(f"  ~ {name}: {o['outcome']} by {o['engine']} -> {n['outcome']} by {n['engine']}"
+                 + (f" -- {n['why'][:90]}" if n["why"] else ""))
+        else:
+            continue
+        changed += 1
+    _pa, fa = tally(a["nets"])
+    _pb, fb = tally(b["nets"])
+    echo(f"\n{changed} nets changed ({a.get('head', '?')} -> {b.get('head', '?')})")
+    for eng in sorted(set(fa) | set(fb), key=lambda e: -(fb.get(e, 0))):
+        if fa.get(eng, 0) != fb.get(eng, 0):
+            echo(f"  {eng:<44} {fa.get(eng, 0):>5} -> {fb.get(eng, 0):>5}")
+    return changed
+
+
+def head():
+    try:
+        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True,
+                             capture_output=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "fkcore"], cwd=ROOT,
+                               text=True, capture_output=True).stdout.strip()
+        return sha + ("-dirty" if dirty else "")
+    except OSError:
+        return "?"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("sources", nargs="*")
+    ap.add_argument("--nets", action="store_true", help="a line per net")
+    ap.add_argument("--json", help="write the records here")
+    ap.add_argument("--diff", nargs=2, metavar=("A", "B"))
+    ap.add_argument("--top", type=int, default=6, help="reasons shown per engine and outcome")
+    a = ap.parse_args(argv)
+    if a.diff:
+        with open(a.diff[0], encoding="utf-8") as fa, open(a.diff[1], encoding="utf-8") as fb:
+            diff(json.load(fa), json.load(fb))
+        return 0
+    os.chdir(ROOT)
+    sources = expand_sources(a.sources)
+    print(f"route_engines: {len(sources)} sources")
+    t0 = time.perf_counter()
+    rec, done = run(sources)
+    data = {"tool": "route_engines", "version": 1, "head": head(),
+            "date": time.strftime("%Y-%m-%d %H:%M"), "secs": round(time.perf_counter() - t0, 1),
+            "builds": sum(rec.builds.values()), "sources": done, "nets": rec.nets}
+    report(data, a.nets, a.top)
+    print(f"\n{data['secs']} s")
+    if a.json:
+        with open(a.json, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(data, fh, indent=1, sort_keys=True)
+            fh.write("\n")
+        print(f"wrote {a.json}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

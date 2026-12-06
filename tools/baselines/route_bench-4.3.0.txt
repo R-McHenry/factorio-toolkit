@@ -1,0 +1,16 @@
+route_bench: 12 jobs, budget 62 s
+  one_to_one         routed    0.08 /3  s  21 (19b 0u 0s 2i)  connect ok; throughput ok; by steiner hub
+  fan_out            routed    0.22 /3  s  40 (32b 2u 0s 6i)  connect ok; throughput ok; by steiner hub
+  many_to_one        routed    0.44 /3  s  37 (29b 2u 0s 6i)  connect ok; throughput ok; by steiner hub
+  pair_lanes         routed    0.08 /3  s  27 (24b 0u 0s 3i)  connect ok; throughput ok; by pairs lanes, steiner forward
+  machine_from_belt  routed    0.01 /3  s  18 (15b 0u 0s 3i)  connect ok; throughput ok; by direct, steiner hub
+  machine_to_chest   routed    0.01 /3  s  18 (15b 0u 0s 3i)  connect ok; throughput ok; by direct, steiner hub
+  drills             routed    0.04 /3  s  54 (52b 0u 0s 2i)  connect ok; throughput ok; by steiner forward, steiner reverse
+  direct             routed    0.01 /3  s   4 (0b 0u 0s 4i)  connect ok; throughput ok; by direct
+  sealed_module      routed    0.01 /5  s  19 (15b 0u 0s 4i)  connect ok; throughput ok; by steiner forward, steiner reverse
+  alongside          routed    0.21 /3  s  41 (33b 2u 0s 6i)  connect ok; throughput too-thin; by steiner hub
+  smelter_cell       routed    0.32 /5  s  33 (30b 2u 0s 1i)  connect ok; throughput short ore_ 2.00/2.50; by pairs lanes, steiner forward
+  green_cell         routed    0.18 /5  s  71 (59b 8u 0s 4i)  connect ok; throughput short w 2.40/6.00; too-thin; by steiner forward, steiner reverse
+
+12/12 routed and connected, 9/12 at full rate; 2.2 s of a 62 s budget
+wrote tools/baselines/route_bench-4.3.0.json
