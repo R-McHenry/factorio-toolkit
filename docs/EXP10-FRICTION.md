@@ -20,6 +20,7 @@ in its jsonl) and `plan\run.log`.
 | Factorio 2.1.26 has no `LuaEntity.fluidbox`, so fluids in `walk`, `inspect` and the vision's fluid layer (`FLUID_OPEN`/`FLUID_DRY`) read nothing. The run hand-wrote `fb.lua` / `fb2.lua` for a chemical plant's pipe connections and hit `LuaEntity doesn't contain key fluidbox` | monitor, `plan\fb.lua`; laptop server reports base 2.1.26 | 2.1's `get_fluid_contents` / `fluids_count` / `get_fluid_box_pipe_connections` when present, 2.0's `fluidbox` otherwise; `inspect` prints `unconnected boxN input to X,Y` (pipes left out). `fk snapshot` already had the 2.1 fallback | ad1bb03 |
 | Hand-written searches for space: a hand+chest spot beside a machine (`sulf.lua`) or a coal belt (`coalbelt.lua`), a free WxH inside roboport reach near a pole (`freespot2.lua`, `freecol.lua`, `pumpspot.lua`) | the files; `sulf.lua` arrived during the watch | `inspect --taps`, `--carrying ITEM`, `--room WxH`. Live: `--taps` on the sulfur plant at 151.5,37.5 gave four spots | c0ee33a |
 | `rgtech.lua`: open technologies taking only red and green packs, and their effects | the file | `fk research --packs red,green`: the filter, and each line names its unlocks; stays a read during a play | 1e5379e |
+| `inspect --type oil-refinery,chemical-plant,storage-tank` gave 0 entities (both are `assembling-machine`s); `--name` gave 13 | tx 3345 / 3350 | each word of `--name` and `--type` matches a name or a type | 7d49a5e |
 
 The run's `docs\TOOLKIT-REF.md` got a line for each of these (its own reference, not the plan).
 
