@@ -10,9 +10,10 @@ from fkcore.elaborate import elaborate, elaborate_file
 CAT = Catalog.load()
 REDGREEN = os.path.join(os.path.dirname(__file__), "..", "games", "redgreen")
 
-#: four green-circuit assemblers fed from two requester chests: the cables come through one fast
-#: inserter (2.5/s) and reach each assembler by a long-handed inserter (1.2/s), where an
-#: assembler-1 on green circuits wants 3/s
+#: four green-circuit assemblers fed from two requester chests: the row asks 9 cables/s, so the
+#: router lays the chest's link as four fast inserters (3.9.5: links are sized with no stock read,
+#: 9 / 2.5 a hand), and the cables reach each assembler by the row's long-handed inserter (1.2/s),
+#: where an assembler-1 on green circuits at its nominal 0.75 wants 2.25/s
 CIRCUITS = """
 cables = Chest<requester, item=copper-cable, rate=20/s> @(2, 2)
 plates = Chest<requester, item=iron-plate, rate=10/s>   @(2, 6)
@@ -27,7 +28,7 @@ net circuits: circ -> box
 class CircuitRowTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        avail.install(None)     # nothing read (another test's snapshot would size the hands: route._TAPS)
+        avail.install(None)     # nothing read: hands counted in the fast inserter (route._sizing_hand)
         f = lang.parse(CIRCUITS, "t.fk")
         cls.flat = elaborate(f, dict(f.modules), CAT, "t")
         lay, _notes = expand.expand_factory(cls.flat, CAT)
@@ -39,33 +40,40 @@ class CircuitRowTest(unittest.TestCase):
         rep = connect.connect(self.lay, CAT, connect.endpoints(self.flat))
         self.assertEqual({n.status for n in rep.nets.values()}, {"connected"})
 
+    def test_the_chest_link_is_sized(self):
+        hands = [e for e in self.lay.entities.values()
+                 if e.owner == "~cable_in" and e.name == "fast-inserter"]
+        self.assertEqual(len(hands), 4)             # ceil(9 / 2.5)
+
     def test_the_inserters_bind(self):
+        # the chest's four hands carry the 9/s; the row's long-handed hands are what binds
         self.assertEqual([(c.code, c.where) for c in self.checks],
-                         [("too-thin", "t net cable_in"), ("too-thin", "t net cable_in")])
-        fast, long_ = sorted((str(c) for c in self.checks), key=lambda s: "long" in s)
-        # what the design asks: the row at its nominal 0.75, 9 cables/s, 2.25 an assembler
-        self.assertIn("9.00/s required where its fast-inserters carry 2.50/s (ratio 3.60): "
-                      "~cable_in/i0", fast)
+                         [("too-thin", "t net cable_in")])
+        long_ = str(self.checks[0])
         self.assertIn("2.25/s required where its long-handed-inserters carry 1.20/s (ratio 1.88)",
                       long_)
-        self.assertIn("it delivers 2.50/s of copper-cable to its consumers, 9.00/s nominal", fast)
+        self.assertIn("it delivers 4.80/s of copper-cable to its consumers, 9.00/s nominal", long_)
 
     def test_routed_rates(self):
-        # the chest's one inserter lets 2.5 cables/s through: 0.83 circuits/s where 3 are nominal;
-        # belt order gives the first two assemblers all their long-handed inserters carry
+        # each long-handed hand lets 1.2 cables/s into its assembler: 0.4 of a full-speed one,
+        # 1.6 circuits/s made where 3 are nominal
         made = sum(self.r.util(k) for k in self.flat.insts["circ"].machines)
-        self.assertAlmostEqual(made, 2.5 / 3, places=3)
+        self.assertAlmostEqual(made, 4 * 1.2 / 3, places=3)
         self.assertAlmostEqual(self.r.model.util["circ/m0"], 0.75)
-        self.assertEqual([round(self.r.util(f"circ/m{k}"), 3) for k in range(2)], [0.4, 0.4])
+        self.assertEqual([round(self.r.util(f"circ/m{k}"), 3) for k in range(4)], [0.4] * 4)
         row = next(l for l in self.lines if l.strip().startswith("circ "))
         self.assertIn("4 of 4 starved of copper-cable", row)
 
     def test_more_hand_lifts_it(self):
-        # a force with the inserter capacity research (hand 2): 5 cables/s through the chest's
-        # inserter, 2.4 into each assembler
+        # a force with the inserter capacity research (hand 2): 2.4 cables/s a long-handed hand,
+        # more than the 2.25 asked; the chest's hands put every cable on one lane, and that
+        # yellow lane's 7.5/s binds next: 2.5 circuits/s
         r = routed.solve(self.flat, self.lay, CAT, hand=2)
         made = sum(r.util(k) for k in self.flat.insts["circ"].machines)
-        self.assertAlmostEqual(made, 5.0 / 3, places=3)
+        self.assertAlmostEqual(made, 7.5 / 3, places=3)
+        _lines, checks = routed.report(r, "t")
+        self.assertEqual(len(checks), 1)
+        self.assertIn("9.00/s required where its yellow lanes carry 7.50/s", str(checks[0]))
 
 
 class RedgreenRoutedTest(unittest.TestCase):
