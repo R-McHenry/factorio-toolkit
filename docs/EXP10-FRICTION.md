@@ -38,6 +38,9 @@ The run's `docs\TOOLKIT-REF.md` got a line for each of these (its own reference,
 - **`pugate.lua`** sets two standing makers' recipe to none until rocket-silo research starts
   (352 idle processing units at 4:00). It's a production call, done with a setting a player can
   change. One case so far; a `set recipe` command waits for a second.
+- **`dumpmap.lua`** (the opening redesign) dumps every entity's bounding box over 520×520 tiles
+  (2,777 entities) to find free ground near the starting ore. `inspect --room WxH` does that
+  search, so the player got a tip rather than a new command.
 ## Tests
 
 Every `tests\test_*.py` run as its own process (12-06, at 9241ac5 + the inspect filter fix):
