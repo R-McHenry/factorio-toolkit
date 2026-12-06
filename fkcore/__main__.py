@@ -1285,6 +1285,34 @@ def _request_at(a, cat):
     return float(e.x), float(e.y), a.name or e.name
 
 
+def _inspect(a, cat):
+    """fk inspect [AREA|X,Y] (exp10): what stands there, one line per entity (fkcore.probe)."""
+    from . import probe
+    text = a.where or a.area
+    area = None
+    if text:
+        try:
+            v = [float(p) for p in text.split(",")]
+        except ValueError:
+            raise SystemExit(f"error: inspect: {text} is no X0,Y0,X1,Y1 or X,Y")
+        if len(v) == 2:
+            area = (v[0] - 0.49, v[1] - 0.49, v[0] + 0.49, v[1] + 0.49)
+        elif len(v) == 4 and v[2] > v[0] and v[3] > v[1]:
+            area = tuple(v)
+        else:
+            raise SystemExit(f"error: inspect: an area is X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, "
+                             f"or X,Y; got {text}")
+    force, surface = _force_surface(a.game)
+    surface = a.surface or surface
+    names = [n for n in a.name.split(",") if n]
+    types = [t for t in a.type.split(",") if t]
+
+    def body(r):
+        dump = probe.read(r, surface, force, area, names, types, light=a.count or a.ghosts)
+        return probe.lines(dump, area, a.count, a.ghosts, a.limit)
+    return _world(a, cat, "inspect", body)
+
+
 def _request(a, cat):
     """fk request ENTITY ITEM N (2.1.3): an item-request proxy, the game's own way to have robots
     bring items to an entity that stands (robots into a roboport, ammo into a turret, barrels into
@@ -2594,6 +2622,10 @@ def _glue(argv):
                 pos.append(argv[i])
                 i += 1
         return ["request"] + opts + (["--"] + pos if pos else [])
+    if argv and argv[0] == "inspect":
+        # ``inspect GAME -60,-100,20,20``: an area that starts with a minus is no option
+        return ["inspect"] + [f"--where={v}" if re.fullmatch(r"-[\d.]+(,-?[\d.]+)+", v) else v
+                               for v in argv[1:]]
     out, i = [], 0
     while i < len(argv):
         if argv[i] in ("--area", "--at") and i + 1 < len(argv) \
@@ -3157,6 +3189,22 @@ def main(argv=None):
     rq.add_argument("--name", default="", metavar="ENTITY", help="the entity's prototype there")
     rq.add_argument("--inventory", default="", metavar="NAME",
                     help="a defines.inventory name (default: the one its kind takes ITEM in)")
+    ins = sub.add_parser("inspect", description="exp10: what stands in an area, one line per "
+                         "entity as the game has it now (recipe, state, contents, lanes, hands, "
+                         "requests, ghosts and what they ask for); --count a census, --ghosts "
+                         "the ghosts against the network's stock. Reads only.")
+    ins.add_argument("game")
+    ins.add_argument("area", nargs="?", default=None, metavar="X0,Y0,X1,Y1|X,Y",
+                     help="an area, or X,Y (what stands on that tile); none: the whole surface")
+    ins.add_argument("--where", default=None, help=argparse.SUPPRESS)
+    ins.add_argument("--name", default="", metavar="A,B", help="only these (a ghost by what it "
+                     "will be)")
+    ins.add_argument("--type", default="", metavar="A,B", help="only these prototype types "
+                     "(assembling-machine, inserter, transport-belt, logistic-container ...)")
+    ins.add_argument("--count", action="store_true", help="a census: name, recipe or ore, state")
+    ins.add_argument("--ghosts", action="store_true", help="ghosts by name, with the stock")
+    ins.add_argument("--limit", type=int, default=150)
+    ins.add_argument("--surface", default=None)
     wk = sub.add_parser("walk", description="the net walker, world mode (fkcore.walk, PLAN-3.0 3f)")
     wk.add_argument("game")
     wk.add_argument("what", help="X,Y (a machine or belt there), an entity key, a net (n7), "
@@ -3317,6 +3365,8 @@ def main(argv=None):
         return _decon(a, cat)
     if a.cmd == "request":
         return _request(a, cat)
+    if a.cmd == "inspect":
+        return _inspect(a, cat)
     if a.cmd == "dnp":
         return _dnp(a, cat)
     if a.cmd == "adopt":
