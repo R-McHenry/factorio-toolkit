@@ -159,7 +159,72 @@ grown and the routed-once forms end alike.
   claim; ownership (`~A/b3`) still says who laid it. Every belt two nets share gets one `shared`
   line in the route report.
 
-## 7. Open, and answered
+## 7. Step 2 of 5.0: holds, and the inserter as a move (PLAN-ROUTER step 2)
+
+**Holds.** A hold is where a net's items can be. A belt lane is a hold already: the search state
+`(x, y, h, ex, L, R)`. A machine or chest is a `Hold` (`lanesearch.Hold`, which replaces `Tap` and
+the `("source", key, rect)` driver tuple). It has a rect, the nets it gives or takes, and `flow`,
+the items/s that pass through it for this net (`route._NEED`, the same flows the rate model
+uses). A drill is a hold too, with the tile it drops on and the lane `mine_lane` gives there. A
+belt reaches it by standing on that tile, with no inserter.
+
+**The inserter move.** One function (`lanesearch.hand_moves`) lists the inserters that can stand
+between two holds. Each one is a tile, a hand name and a facing. The holds can be a machine's
+rect or a 1x1 belt tile; the reach comes from the hand (1 short, 2 long) or from the force's arm
+vectors. Every inserter link the search lays goes through this function:
+
+| link | where the search offers it | was |
+|---|---|---|
+| machine -> belt | a driver's start: a drop onto a new belt, a tree belt or a host | `_driver_starts`' ring |
+| belt -> machine | a tap goal met at the path's end | `TapSink.pick` |
+| machine -> machine | a start that is already the goal: zero belts, the hand's price | `_direct_plan`, `_direct_pair` |
+| chest -> belt, belt -> belt | the drop start and the carry hop (step 2.4) | steiner's 4.1 carry |
+
+A move costs the price of its hand, per inserter, from one table: `inserter` (the short hands)
+2.0 and `long-handed-inserter` 2.5. These were `tap`, `hand` and `long_tap`, and they are still
+read under those names. `carry` is the price of a hop between belts. It stays off (None) by
+default.
+
+**Machine to machine.** A link between two machines with no belt costs exactly one hand per
+inserter. Any belt leg costs a hand, at least one belt and a tap. So the direct link is the
+cheapest leg wherever it fits, and the search takes it first: for every pair of a driver hold
+and a consumer hold of the net, before any belt leg. A net is served when every driver reaches
+every consumer. A driver with links into every consumer needs no belt. A consumer that every
+driver links into needs none either. The belt tree is searched for the rest, from the drivers
+and to the consumers that some pair still leaves apart. A link between two ends that the tree
+joins anyway is not laid (that was `_direct_plan`'s `keep`). A pair whose hand another net laid
+(`NetJob.shared`, `route._ridden`) counts as linked and lays nothing. It is step 3's host in
+miniature.
+
+**How many.** The count of a link comes from its flow: `ceil(flow / rate)`, where `rate` is what
+one hand of that name carries at the force's hand sizes (`lanes.inserter_rate`, taking off a belt
+or putting onto one). The search computes it when it lays the link, from the hold's `flow` less
+what the hold's other links already carry. That covers a machine fed by a direct hand and a belt
+tap, and a source with two drops. Nothing counts it beforehand, and there is no cap. Where k do not fit, the
+leg is searched again for what fits round that hold, then one fewer at a time. That is a ladder
+per goal, inside the search, not a whole-job retry. The rate check reports the shortfall.
+
+**Lanes of several hands.** Each drop of a driver hold onto one belt fills the lane its tile
+gives (`drop_lane`). When a hold's k drops would fill one lane past its capacity, each next drop
+is first offered onto the other lane (`_full_lanes` with the job's lane cap and per-drop loads).
+Wide nets already did this. Plain nets now do it too, without the wide net's other rules (no stub,
+no splits).
+
+**Shared inserter.** A hand into a machine takes every item the machine takes. So a hand of one
+net that picks from a belt also carrying a second net's items, into a machine taking both,
+serves both nets. The search offers this as a tap met where another net of the job already
+picks (`Spec.tapped`, which exists today). It is the same move as the pair's `A+B` tap. Pricing
+decides: the second net's tap costs nothing there. Across jobs it waits for step 3's hosts.
+
+**Retired by this step.** `_direct_plan`, `_direct_pair`, `_direct_link`, `_direct_claims` and
+`_direct_pairs_of` go into `hand_moves` and the direct leg. `_lane_later` goes with the per-goal
+ladder. `_tap_counts` as a pre-pass, `TAPS_MAX`, `_grow_attempts`' ladder and the mall special
+case go into the count from flow (a mall chest's flow is one hand's worth by `_flow`, so the same
+arithmetic gives one hand). `_lane_na`'s drill and carry refusals go into drill holds and the
+carry hop. `TapSink`, `DropSink` and `LeftTap` go once nothing calls them. The tile-state tree
+and hub stay only as the fallback that `_lanes_first` names, until step 3.
+
+## 8. Open, and answered
 
 - *May a net ride another net's belt that carries one lane?* Yes, priced, reported `shared`; a
   rebuild of the host re-lays the rider (Rory, 2026-10-24).
