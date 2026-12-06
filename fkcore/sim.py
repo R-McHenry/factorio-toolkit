@@ -1672,7 +1672,7 @@ def ticks_of(word):
 #: CMD` runs these while a play is running too; `lua` as well, with a line saying so
 GAME_READS = ("tech", "recipes", "stock", "stats", "look", "robots", "chart", "capital",
               "material", "alerts", "chat", "poll", "measure", "wait", "sense", "status",
-              "placements", "diff", "hand")
+              "placements", "diff", "hand", "walk", "inspect")   # walk, inspect: exp10 (12-06)
 #: game commands that take no GAME_DIR
 _NO_GAME_DIR = ("say",)
 
