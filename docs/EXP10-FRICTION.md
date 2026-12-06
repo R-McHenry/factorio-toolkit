@@ -34,5 +34,8 @@ The run's `docs\TOOLKIT-REF.md` got a line for each of these (its own reference,
 - **`rgfill.lua`** (red/green research to the front while labs wait on blue) is the run's own
   research policy; `research --first` does its reorder. `fkcore.research_keep` is about infinite
   technologies draining the queue, a different job.
+- **`pugate.lua`** sets two standing makers' recipe to none until rocket-silo research starts
+  (352 idle processing units at 4:00). It's a production call, done with a setting a player can
+  change. One case so far; a `set recipe` command waits for a second.
 - `tests.test_link.LinkLuaTest.test_the_link_is_on_only_with_fk_link_on` fails on this branch and
   on `cf7bdb6` alike (an env message, not touched here).
