@@ -19,6 +19,7 @@ in its jsonl) and `plan\run.log`.
 | `fk sim game walk` / `inspect` waited while a play ran, so the run stopped its play to look | tx 2937 (stop, then `area.lua`); first live `inspect` refused | both added to `GAME_READS` | 29c5f8b |
 | Factorio 2.1.26 has no `LuaEntity.fluidbox`, so fluids in `walk`, `inspect` and the vision's fluid layer (`FLUID_OPEN`/`FLUID_DRY`) read nothing. The run hand-wrote `fb.lua` / `fb2.lua` for a chemical plant's pipe connections and hit `LuaEntity doesn't contain key fluidbox` | monitor, `plan\fb.lua`; laptop server reports base 2.1.26 | 2.1's `get_fluid_contents` / `fluids_count` / `get_fluid_box_pipe_connections` when present, 2.0's `fluidbox` otherwise; `inspect` prints `unconnected boxN input to X,Y` (pipes left out). `fk snapshot` already had the 2.1 fallback | ad1bb03 |
 | Hand-written searches for space: a hand+chest spot beside a machine (`sulf.lua`) or a coal belt (`coalbelt.lua`), a free WxH inside roboport reach near a pole (`freespot2.lua`, `freecol.lua`, `pumpspot.lua`) | the files; `sulf.lua` arrived during the watch | `inspect --taps`, `--carrying ITEM`, `--room WxH`. Live: `--taps` on the sulfur plant at 151.5,37.5 gave four spots | c0ee33a |
+| `rgtech.lua`: open technologies taking only red and green packs, and their effects | the file | `fk research --packs red,green`: the filter, and each line names its unlocks; stays a read during a play | 1e5379e |
 
 The run's `docs\TOOLKIT-REF.md` got a line for each of these (its own reference, not the plan).
 
@@ -30,5 +31,8 @@ The run's `docs\TOOLKIT-REF.md` got a line for each of these (its own reference,
   not the playbook (`agent\docs\START.md`, `STRATEGY.md`, `BUILDING.md`) or `fk capital`, and
   the user had to point the player to them over many turns (tx 1850-2200). That's run setup and
   belongs to the main process, so nothing was changed here.
+- **`rgfill.lua`** (red/green research to the front while labs wait on blue) is the run's own
+  research policy; `research --first` does its reorder. `fkcore.research_keep` is about infinite
+  technologies draining the queue, a different job.
 - `tests.test_link.LinkLuaTest.test_the_link_is_on_only_with_fk_link_on` fails on this branch and
   on `cf7bdb6` alike (an env message, not touched here).
