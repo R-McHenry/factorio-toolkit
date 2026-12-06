@@ -165,7 +165,7 @@ def _direct(cat, job, grid):
             if (sk, tk) in shared:
                 ridden.append((sk, tk))
                 continue
-            got = routemod._direct_pair(src, dst, grid, taken)
+            got = (routemod._hand_link(src, dst, grid, taken) or [None])[0]
             if got is None:
                 apart.add(tk)
                 continue

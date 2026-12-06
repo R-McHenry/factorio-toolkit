@@ -40,6 +40,7 @@ import itertools
 import os
 import time
 
+from . import arms as armsmod
 from . import lanephys as phys
 from . import steiner
 from .steiner import DX, DY, INF, TapSink, _ent, _fdir, _tap_ent
@@ -138,8 +139,17 @@ class LaneJob:
     [(key, rect)]} the driver machines (drops), ``goals`` [Fixed | Tap]."""
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
-                 rates=None, cap=None, no_stub=False, straight=False, rounds=0):
+                 rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
+                 link_k=None, shared=(), direct=False):
         self.nets = list(nets)
+        #: 5.0 step 2: machine-to-machine links (``_direct_links``): on for a plain net; ``arms``
+        #: the force's inserter vectors (``fkcore.arms``) or None, ``link_k`` {(driver key,
+        #: consumer key): inserters} a link's count, ``shared`` the (driver, consumer) pairs
+        #: another net's hand already joins (it carries this net too: lays nothing)
+        self.direct = bool(direct)
+        self.arms = arms
+        self.link_k = dict(link_k or {})
+        self.shared = frozenset(shared)
         #: 5.0 step 1c: reroute rounds after a net's consumer legs (``_reroute``, steiner's
         #: rip-up and re-route): each goal's own branch searched again against the rest of the
         #: tree, kept where the tree's cost falls; at most this many rounds (0: none)
@@ -171,7 +181,8 @@ class LaneJob:
 
     def with_goals(self, goals):
         return LaneJob(self.nets, self.starts, self.sources, goals, self.hands, self.hands_of,
-                       self.rates, self.cap, self.no_stub, self.straight, self.rounds)
+                       self.rates, self.cap, self.no_stub, self.straight, self.rounds, self.arms,
+                       self.link_k, self.shared, self.direct)
 
     def rungs(self, key=None):
         """[hands] to try in turn for a driver: the short ones, then all of them; a source in
@@ -304,6 +315,125 @@ def _ids(sets):
     return tuple(out)
 
 
+# -- the inserter move (5.0 step 2) -----------------------------------------------------------------
+def _inside(t, rect):
+    return rect[0] <= t[0] < rect[2] and rect[1] <= t[1] < rect[3]
+
+
+def hand_moves(src, dst, free, hands=("inserter", "long-handed-inserter"), arms=None):
+    """The inserters that may stand between hold ``src`` (a tile rect it picks from: a machine,
+    a chest, a belt tile as a 1x1 rect) and hold ``dst`` (the rect it drops into), best first:
+    (tile, name, facing 0-3 towards its pickup, arm). ``free(tile)``: the tile may take one.
+    The short hands swinging straight, then a short hand with the force's vectors (``arms``,
+    ``fkcore.arms``: round a corner, further out; arm = (pick, drop) offsets), then the long
+    ones. One move for every inserter link (DESIGN-LANE-ROUTER section 7): a generator, so a
+    caller takes as many as its link needs."""
+    short = [n for n in hands if armsmod.REACH.get(n, 1) == 1]
+    long_ = [n for n in hands if n not in short]
+    cells = [(x, y) for x in range(src[0], src[2]) for y in range(src[1], src[3])]
+
+    def straight(names):
+        for name in names:
+            r = armsmod.REACH.get(name, 1)
+            for x, y in cells:
+                for g in range(4):
+                    q = (x - DX[g] * r, y - DY[g] * r)
+                    drop = (q[0] - DX[g] * r, q[1] - DY[g] * r)
+                    if _inside(drop, dst) and not _inside(q, src) and not _inside(q, dst) \
+                            and free(q):
+                        yield q, name, g, None
+    yield from straight(short)
+    if arms is not None and short:
+        for pick, drop in armsmod.pairs(arms, straight=False):
+            for x, y in cells:
+                q = (x - pick[0], y - pick[1])
+                d = (q[0] + drop[0], q[1] + drop[1])
+                if _inside(d, dst) and not _inside(q, src) and not _inside(q, dst) and free(q):
+                    yield q, short[0], armsmod.heading(pick) // 4, (pick, drop)
+    yield from straight(long_)
+
+
+def hand_link(src, dst, free, k=1, hands=("inserter", "long-handed-inserter"), arms=None):
+    """Up to ``k`` inserters from hold ``src`` into hold ``dst`` (``hand_moves``), each on a tile
+    of its own: [] where none fits, fewer than k where only those fit."""
+    got, tiles = [], set()
+    for mv in hand_moves(src, dst, lambda q: q not in tiles and free(q), hands, arms):
+        if mv[0] in tiles:
+            continue
+        got.append(mv)
+        tiles.add(mv[0])
+        if len(got) >= max(1, k):
+            break
+    return got
+
+
+def hand_plan(mv, link=None):
+    """A link's inserter (``hand_moves``' tuple) as a plan entity, facing its pickup."""
+    q, name, g, arm = mv
+    e = {"name": name, "x": q[0] + 0.5, "y": q[1] + 0.5, "direction": g * 4, "role": "ins"}
+    if link is not None:
+        e["link"] = link
+    if arm:
+        e["direction"] = armsmod.heading(arm[0])
+        e.update(armsmod.canon(name, e["direction"], arm[0], arm[1]))
+    return e
+
+
+def _direct_links(grid, job, me, drivers, blocked=()):
+    """The machine-to-machine links of net ``me`` (5.0 step 2: the inserter move from a driver
+    hold straight into a consumer hold, zero belts). A link costs only its hands, and every belt
+    leg costs a hand, a belt and a tap more, so it is the cheapest leg wherever it fits: every
+    pair of a driver machine and a consumer machine gets one when its hands fit (``link_k`` of
+    them), or rides a hand another net laid (``job.shared``). The belt tree then serves the
+    rest: the drivers some consumer is still apart from, the consumers some driver is still
+    apart from (a belt driver and a belt end are never linked). A link between two ends the
+    tree joins anyway is not laid. -> (links [(tile, name, facing, arm, driver key, consumer
+    key)], ridden [(driver key, consumer key)], linked goal indexes, the drivers left for the
+    tree) or None where no link is laid or ridden."""
+    goals = job.goals
+    srcs, seen = [], set()
+    for d in drivers:
+        if d[0] == "source" and d[1] not in seen:
+            seen.add(d[1])
+            srcs.append(d)
+    taps = [i for i in job.goals_of(me) if isinstance(goals[i], Tap)]
+    if not job.direct or not srcs or not taps:
+        return None
+    ends = {t for rows in job.starts.values() for t, _h, _ln in rows} | \
+        {g.tile for g in goals if isinstance(g, Fixed)} | set(blocked)
+    held, hands, ridden = set(), {}, []
+    names = job.hands if job.hands else ("inserter", "long-handed-inserter")
+    for i in taps:
+        g = goals[i]
+        for _s, sk, srect in srcs:
+            if (sk, g.name) in job.shared:
+                ridden.append((sk, i))
+                continue
+            got = hand_link(srect, g.rect, lambda q: not grid.blocked(q) and q not in held
+                            and q not in ends, job.link_k.get((sk, g.name), 1), names, job.arms)
+            if got:
+                hands[(sk, i)] = got
+                held |= {mv[0] for mv in got}
+    if not hands and not ridden:
+        return None
+    joined = set(hands) | {p for p in ridden}
+    keys = [s[1] for s in srcs]
+    belt_drivers = any(d[0] == "start" for d in drivers)
+    belt_ends = any(isinstance(goals[j], Fixed) for j in job.goals_of(me))
+    rest_t = {i for i in taps if belt_drivers or any((sk, i) not in joined for sk in keys)}
+    rest_s = {sk for sk in keys if belt_ends or any((sk, i) not in joined for i in taps)}
+
+    def keep(p):
+        return not (p[0] in rest_s and p[1] in rest_t)
+    links = [mv + (sk, goals[i].name) for (sk, i), got in hands.items() if keep((sk, i))
+             for mv in got]
+    ridden = [(sk, goals[i].name) for sk, i in ridden if keep((sk, i))]
+    if not links and not ridden:
+        return None
+    left = [d for d in drivers if d[0] == "start" or d[1] in rest_s]
+    return links, ridden, set(taps) - rest_t, left
+
+
 # -- the tree -------------------------------------------------------------------------------------
 class LaneTree:
     """One net's carriers: own states (steiner's 4-tuples: x, y, the heading it arrived with,
@@ -331,6 +461,11 @@ class LaneTree:
         self.edir_at = {}     # state -> the heading a Fixed end leaves with
         self.taps = []        # (q, name, direction, goal name, arm)
         self.drops = []       # (q, name, facing 0-3, source key, tile)
+        # 5.0 step 2: machine-to-machine links (``_direct_links``): (q, name, facing 0-3, arm,
+        # driver key, consumer key); the pairs another net's hand carries; the goals they serve
+        self.links = []
+        self.ridden = []
+        self.linked = set()
         self.reserved = set()
         self.blocked_extra = set()   # the job's other trees' inserters: no tile of ours there
         self.feeds_in = {}    # state -> [(heading, (L, R))] another net's belt feeding it (a joint)
@@ -353,6 +488,7 @@ class LaneTree:
         t.joined = dict(self.joined)
         t.terminal, t.edir_at = dict(self.terminal), dict(self.edir_at)
         t.taps, t.drops, t.reserved = list(self.taps), list(self.drops), set(self.reserved)
+        t.links, t.ridden, t.linked = list(self.links), list(self.ridden), set(self.linked)
         return t
 
     def states(self):
@@ -383,7 +519,7 @@ class LaneTree:
                 if mv and mv[0] == "split":
                     for t in steiner.Tree.split_tiles(s, mv[1]):
                         own.setdefault(t, []).append(("splitter", s))
-            for q, *_r in self.taps + self.drops:
+            for q, *_r in self.taps + self.drops + self.links:
                 own.setdefault(q, []).append(("ins", q))
             self._tiles = own
         return self._tiles
@@ -684,8 +820,9 @@ class LaneTree:
         return self.free(_step((s[0], s[1]), come))
 
     def met(self):
-        """The goal indexes met so far (``sink_at`` and ``also``)."""
-        return set(self.sink_at.values()) | set(self.also)
+        """The goal indexes met so far (``sink_at`` and ``also``, and the consumers every driver
+        links into by hand)."""
+        return set(self.sink_at.values()) | set(self.also) | self.linked
 
     def goals_ok(self, goals, strict=False):
         """Every goal met so far still holds on the lanes as propagated (``strict``: as
@@ -752,11 +889,13 @@ class LaneTree:
             ents.append(_tap_ent(name, q, direction, arm, f"{net}~{sink}"))
         for q, name, g, key, _tile in self.drops:
             ents.append(_tap_ent(name, q, _fdir(g), None, f"{key}->{net}"))
+        for q, name, g, arm, sk, tk in self.links:
+            ents.append(hand_plan((q, name, g, arm), f"{sk}->{tk}"))
         return ents
 
     def counts(self):
         c = {"belts": 0, "turns": 0, "undergrounds": 0, "splitters": 0, "taps": len(self.taps),
-             "drops": len(self.drops), "rides": len(self.rides)}
+             "drops": len(self.drops), "rides": len(self.rides), "links": len(self.links)}
         for s in self.own():
             mv = self.succ.get(s)
             if s[3]:
@@ -779,7 +918,9 @@ class LaneTree:
                      + sum(k["long_tap"] if n == "long-handed-inserter" else k["tap"]
                            for _q, n, _d, _s, _a in self.taps)
                      + sum(k["long_tap"] if n == "long-handed-inserter" else k["hand"]
-                           for _q, n, _d, _s, _t in self.drops), 3)
+                           for _q, n, _d, _s, _t in self.drops)
+                     + sum(k["long_tap"] if n == "long-handed-inserter" else k["tap"]
+                           for _q, n, *_r in self.links), 3)
 
     def shared(self):
         """The host tiles the net rides, in flow order (the report's ``shared`` line)."""
@@ -816,7 +957,7 @@ class LaneTree:
         """Everything that makes this tree, for a parity check."""
         return (sorted(self.succ.items()), sorted(self.roots.items()), sorted(self.rides),
                 sorted(self.lanes.items()), sorted(self.sink_at.items()), sorted(self.taps),
-                sorted(self.drops), sorted(self.reserved))
+                sorted(self.drops), sorted(self.reserved), sorted(map(repr, self.links)))
 
 
 # -- hosts ----------------------------------------------------------------------------------------
@@ -2077,6 +2218,16 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     goals = job.goals
     left = job.goals_of(me)
     problems = []
+    # 5.0 step 2: the inserter move from a driver machine straight into a consumer machine, the
+    # cheapest leg there is, first; the tree is searched for the ends it leaves apart
+    direct = _direct_links(grid, job, me, drivers, blocked)
+    if direct is not None:
+        tree.links, tree.ridden, tree.linked, drivers = direct
+        tree.reserved |= {mv[0] for mv in tree.links}
+        tree.touch()
+        left = [i for i in left if i not in tree.linked]
+        if not left:
+            return tree, problems
     if not drivers:
         return tree, [f"{name}: no driver"]
     first = True
@@ -2206,7 +2357,7 @@ def route(grid, job, hosts=(), costs=None, limit=60000, orders=None):
             riders = {(s[0], s[1]): tree.lanes.get(s, (EMPTY, EMPTY)) for s in tree.rides}
             items = [(t, h, k, riders.get(t, ln)) for t, h, k, ln in items] + tree.hosts()
             behind.update(tree.behind())
-            blocked |= {q for q, *_r in tree.taps + tree.drops}
+            blocked |= {q for q, *_r in tree.taps + tree.drops + tree.links}
             for s, i in list(tree.sink_at.items()) + [(s, i) for i, s in tree.also.items()]:
                 if isinstance(job.goals[i], Fixed):
                     met[(s[0], s[1])] = i

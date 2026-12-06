@@ -206,7 +206,15 @@ def hooked(rec):
         def f(cat, job, *a, **k):
             res = real(cat, job, *a, **k)
             eng = "lane search (fit)" if k.get("fit") else "lane search"
-            if res[0] is not None:
+            text = res[1] or ""
+            # 5.0 step 2: the lane search lays machine-to-machine links itself (its inserter
+            # move); counted as "direct" as ``_direct_plan``'s hands were
+            links = res[0] is not None and "(direct insertion)" in text
+            if links and "lane search (" not in text:
+                rec.event(job.net, "direct", "routed", text)
+            elif res[0] is not None:
+                if links:
+                    rec.event(job.net, "direct", "part", text.split(", then ")[0])
                 rec.event(job.net, eng, "routed", res[1])
             elif res[1] == "":
                 rec.event(job.net, eng, "n/a", route._lane_na(job) or "fewer hands than one")
@@ -217,14 +225,15 @@ def hooked(rec):
 
     def lanes_first(real):
         def f(cat, job, *a, **k):
-            why = route._lane_na(job) or route._lane_later(job)
+            later = getattr(route, "_lane_later", None)
+            why = route._lane_na(job) or (later(job) if later else "")
             if why:
                 rec.event(job.net, "lane search", "n/a" if route._lane_na(job) else "later", why)
             return real(cat, job, *a, **k)
         return f
 
     def direct(real):
-        def f(job, grid, ends):
+        def f(job, grid, ends=()):
             res = real(job, grid, ends)
             if res is None:
                 rec.event(job.net, "direct", "n/a", "no machine pair a hand joins")
@@ -329,6 +338,7 @@ def hooked(rec):
     wrap(route, "_lane_job", lane_job)
     wrap(route, "_lanes_first", lanes_first)
     wrap(route, "_direct_plan", direct)
+    wrap(route, "_direct_rest", direct)       # 5.0 step 2: links for the old engines
     wrap(route, "_straight", straight)
     wrap(pairs, "route_lanes", plain("pairs lanes"))
     wrap(m2m, "route", plain("m2m"))
