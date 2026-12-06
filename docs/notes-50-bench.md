@@ -335,3 +335,75 @@ row.
   difference.
 - Tally: 984/987 routed, 0 nets changed against step 1.
 - Bench: 17/17 routed and connected, 10/17 at full rate, 3.4 s (8.1 s at 81023e0).
+
+## 5.0 step 1c: reroute rounds in the lane search (branch `claude/router50-step1c`)
+
+All runs on the tree's own kernel (fkroute 0.5.3). New baselines:
+`tools/baselines/route_engines-5.0-step1c.*` and `route_bench-5.0-step1c.*`.
+
+**What was built.** Steiner's rip-up and re-route (`_grow_py`'s improve loop with `_detach`),
+done in the lane search itself.
+- **Consumer branches** (`_detach`, `_reroute`): after a net's consumer legs, each goal's own
+  branch is taken up. It goes back to its split point, the nearest other goal or a root, and a
+  splitter left with one output becomes the belts it stood in place of. It is then searched
+  again by the same leg from what is left, and the new tree is kept where `LaneTree.cost` falls.
+  Rounds run until one changes nothing, at most `LaneJob.rounds` (`route` sets
+  `steiner.IMPROVE`, 8). This runs before other drivers attach: a branch moved after a driver
+  joined could leave that driver upstream of fewer goals.
+- **Driver joins** (`_join`, the driver step factored out; `_detach_driver`, `_reroute_drivers`):
+  each later driver's join (its belts and its hand, recorded in `LaneTree.joined`) is taken up
+  and attached again the same way.
+- Off for pairs, wide nets with rates, and nets riding hosts.
+- The leg search is unchanged, so `lane.rs` is too.
+
+**redgreen:**
+- `gear` at `belt=2` lays 74 carriers, against 98 at step 1b and 78 on the tile tree.
+- `test_redgreen_dear_belts` passes by the code: [403, 299] against a bar of 322.4.
+
+**compact-mall, cu + fe + products, route carriers:**
+
+| | 4.3 (before step 1) | step 1b (fe8fed4) | step 1c |
+|---|---|---|---|
+| cu | 51 | 41 | 41 |
+| fe | 85 | 93 | 92 |
+| products | 49 | 90 | 80 |
+| sum | 185 | 224 | 213 |
+
+(Step 1 alone was 259. This note's step-1b section compared against that figure.)
+
+- On identical ground the lane search now beats the old engine on all three nets: cu 44 against
+  53, fe 100 against 109, products 83 against 136.
+- What is left is the three nets' interaction. `cu`, routed first, takes row 7, which was `fe`'s
+  trunk. With `cu` forced onto the old hub route, the three come to 206 (cu 52, fe 78,
+  products 76).
+- **Trunk and taps.** On that ground `fe` comes out of the rounds as a trunk with one splitter
+  and its 21 taps: 53 belts and 2 underground ends, 78 carriers against the hub's 85. So the
+  shape falls out where its row is free. With row 7 taken it is 3 branches, still cheaper by
+  the search's prices than the hub on that ground.
+- No move or price is missing for this one. Getting back to 185 needs nets that do not take
+  each other's corridors: negotiation (step 4).
+
+**Tests:**
+- Every router test module passes on the kernel: `test_route*`, `test_lane*`, `test_m2m`,
+  `test_pair*`, `test_ribbons`, `test_stacks`, `test_smelter_array`, `test_net_contract`,
+  `test_native`, `test_compile_once`.
+- That includes `test_the_compact_mall_packs_its_rows`, the m2m hourglass, LabKxm's golden file
+  and `test_redgreen_dear_belts`.
+- `FK_NATIVE=check` sample (126 tests): no Python/Rust difference. `test_redgreen_dear_belts`
+  fails in that mode only. Checking every leg twice makes `cable`'s group retry take 5.9 s
+  against `GROUP_BUDGET` (3 s), so it gives up. With a 30 s budget it routes; in a normal run the
+  retry takes 0.3 s.
+
+**Tally:** 984/987 routed, 0 nets changed against step 1b. The rounds change routes, not
+engines.
+
+**Bench** against step 1b, run back to back on one quiet machine:
+- carriers equal in all 17 jobs; 17/17 routed and connected; 10/17 at full rate;
+- 2.7 s -> 3.0 s; no job slowed by double;
+- largest row12 0.117 -> 0.185 s (1.6x), then smelter_cell 0.097 -> 0.116 and green_cell
+  0.074 -> 0.091;
+- the rounds themselves took under 0.1 s in each mid-sized job.
+A first run under another session's load read 3.4 -> 8.6 s; it was not repeatable.
+
+**Examples, entities:** all 34 connected with 0 SPILL, as in step 1b. Only compact-mall changed:
+287 -> 276. In all 8538 -> 8527.
