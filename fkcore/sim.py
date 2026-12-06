@@ -1687,7 +1687,11 @@ def game_reads(args):
     if args[0] in GAME_READS:
         return True
     if args[0] == "research":
-        return not [w for w in args[1:] if not w.startswith("--")]
+        rest = list(args[1:])
+        for flag in ("--packs",):                   # exp10: an option's value is no tech
+            if flag in rest and rest.index(flag) + 1 < len(rest):
+                del rest[rest.index(flag) + 1]
+        return not [w for w in rest if not w.startswith("--")]
     if args[0] in ("lab", "alone"):
         return "--measure" in args or "--list" in args
     if args[0] == "spider":                         # 4.0.39: the spider's reads

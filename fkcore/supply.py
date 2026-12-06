@@ -677,14 +677,43 @@ def tech_lines(data):
     return out or ["tech: nothing asked"]
 
 
-def available_lines(data):
+#: ``fk research --packs``: colour words for the science packs (exp10)
+PACK_WORDS = {"red": "automation-science-pack", "green": "logistic-science-pack",
+              "gray": "military-science-pack", "grey": "military-science-pack",
+              "black": "military-science-pack", "blue": "chemical-science-pack",
+              "purple": "production-science-pack", "yellow": "utility-science-pack",
+              "white": "space-science-pack"}
+
+
+def pack_names(words):
+    """``red,green`` / ``automation,logistic`` / item names -> the packs' item names."""
+    out = set()
+    for w in words:
+        w = w.strip()
+        if not w:
+            continue
+        out.add(PACK_WORDS.get(w) or (w if w.endswith("-science-pack") else f"{w}-science-pack"))
+    return out
+
+
+def available_lines(data, packs=None):
+    """``packs``: only technologies whose units take no pack outside it (triggers kept out).
+    exp10 (12-06): each line also names what it unlocks, the run hand-wrote rgtech.lua for
+    'open now, red and green only, and what it gives'."""
     techs = sorted(_list((data or {}).get("techs")),
                    key=lambda t: (0 if t.get("trigger") else 1, float(t.get("count") or 0),
                                   t.get("name") or ""))
-    out = [f"research available now: {len(techs)} (prerequisites done; a trigger first, then the "
+    if packs:
+        techs = [t for t in techs if not t.get("trigger") and _list(t.get("ingredients"))
+                 and all(i.get("name") in packs for i in _list(t.get("ingredients")))]
+    out = [f"research available now: {len(techs)}"
+           + (f" taking only {', '.join(sorted(packs))}" if packs else "")
+           + " (prerequisites done; a trigger first, then the "
            "cheapest; a trigger technology completes when you craft or build what it names)"]
     for t in techs[:40]:
-        out.append(f"  {t.get('name'):<36} {cost_text(t)}")
+        unl = _list(t.get("unlocks"))
+        tail = f"  -> {', '.join(unl[:4])}{' ...' if len(unl) > 4 else ''}" if unl else ""
+        out.append(f"  {t.get('name'):<36} {cost_text(t)}{tail}")
     if len(techs) > 40:
         out.append(f"  ... {len(techs) - 40} more")
     return out

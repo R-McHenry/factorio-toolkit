@@ -1832,7 +1832,8 @@ def _research(a):
             if added or got.get("moved"):
                 lines.append(supply.research_line(got.get("research")))
         elif a.cmd == "research":
-            lines = supply.available_lines(supply.available(r, force, surface))
+            lines = supply.available_lines(supply.available(r, force, surface),
+                                           supply.pack_names(a.packs.split(",")))
         elif a.cmd == "tech":
             lines = supply.tech_lines(supply.tech(r, force, a.names))
         else:
@@ -3263,6 +3264,9 @@ def main(argv=None):
     rs.add_argument("techs", nargs="*")
     rs.add_argument("--first", action="store_true",
                     help="put them (and their prerequisites) at the front of the queue")
+    rs.add_argument("--packs", default="", metavar="red,green",
+                    help="with no names: only what takes these packs (red green gray blue "
+                         "purple yellow white, or item names)")
     th = sub.add_parser("tech")
     th.add_argument("game")
     th.add_argument("names", nargs="+")

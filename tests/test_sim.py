@@ -505,7 +505,8 @@ class GameVerbTest(unittest.TestCase):
                      ["stats", "--items", "iron-plate"], ["look", "--source", "world"],
                      ["robots"], ["measure", "--area", "0,0,9,9"], ["research"],
                      ["lab", "mall", "--measure", "60"], ["alone", "--list"],
-                     ["walk", "112,40"], ["inspect", "0,0,9,9", "--count"]):
+                     ["walk", "112,40"], ["inspect", "0,0,9,9", "--count"],
+                     ["research", "--packs", "red,green"], ["research", "--packs=red"]):
             self.assertTrue(sim.game_reads(args), args)
         for args in (["research", "logistics"], ["research", "--first", "logistics"],
                      ["lab", "mall"], ["alone", "mall", "--surface", "lab"],
