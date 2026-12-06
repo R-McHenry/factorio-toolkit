@@ -62,7 +62,9 @@ def at(name, x, y):
 
 
 def path(game, surface):
-    return os.path.join(game, "out", "own", f"{surface}.json")
+    # exp10: a game command fk sim runs on the planner (FK_RECORDS, the sim folder) reads and
+    # writes the planner's records, where its pastes went; in the game folder a look found none
+    return os.path.join(os.environ.get("FK_RECORDS") or game, "out", "own", f"{surface}.json")
 
 
 def load(game, surface):

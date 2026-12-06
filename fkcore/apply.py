@@ -542,6 +542,10 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         # the toolkit's own that still stand stay in the record: ordered out, held up or upgrading
         standing = [ownmod.at(v.name, v.x, v.y) for v in before.verdicts
                     if v.verdict == "unowned" and v.action == "own"]
+        # exp10: another placement's paste (sense: "as placement ID pasted it") stays its own
+        standing += [ownmod.at(v.name, v.x, v.y) for v in before.verdicts
+                     if v.verdict == "ok" and v.action == "own"
+                     and (v.detail or "").startswith("as placement ")]
         rep.dropped = sum(1 for v in gone if v.action == "own")
         rep.held = len(held)
         rep.decon = _decon(r, s.name, force, [(v.name, v.x, v.y) for v in gone])
@@ -587,14 +591,17 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         # what a design row upgrades or replaces where it stands is not dropped: it is swapped
         swapped = {ownmod.at(n, x, y) for m in (plan.of("upgrade", "replace") if plan else ())
                    for n, x, y in m.under}
+        pasted = _pasted_rows(own, placements, s.name)
         gone = [row for row in ownmod.dropped(own, s)
                 if ownmod.in_scope(row, cat, None if given is None else area, keys)
-                and ownmod.at(row.name, row.x, row.y) not in swapped]
+                and ownmod.at(row.name, row.x, row.y) not in swapped
+                and ownmod.at(row.name, row.x, row.y) not in pasted]
         if gone:
             rep.dropped = _destroy(r, s.name, [(row.name, row.x, row.y) for row in gone])
             rep.notes.append(f"free: {rep.dropped} of the toolkit's own that the design dropped "
                              f"destroyed where they stood ({len(gone)} in the record)")
-        rep.own = ownmod.update(own, s, cat, None if given is None else area, keys)
+        rep.own = ownmod.update(own, s, cat, None if given is None else area, keys,
+                                sorted(pasted))
         if plan is not None:
             rep.plan = plan
             rep.refused = plan.of("refuse")
@@ -786,6 +793,16 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
 
 def _ownat(name, x, y):
     return ownmod.at(name, x, y)
+
+
+def _pasted_rows(own, placements, surface):
+    """exp10: the own-record indexes of rows another placement's paste wrote (key
+    ``<surface>:paste/<id>/``, the id in ``placements``): not this design's to drop."""
+    from . import placements as placemod
+    heads = tuple(placemod.paste_head(surface, rec.id) for rec in placements or ())
+    if not heads:
+        return set()
+    return {k for k, row in (own or {}).items() if (row.key or "").startswith(heads)}
 
 
 def _row_tiles(row, cat):

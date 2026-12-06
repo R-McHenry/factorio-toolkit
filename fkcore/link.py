@@ -400,7 +400,8 @@ for _, e in pairs(s.find_entities_filtered{{area = {_area(area)}, type = {_SKIP}
   if t == 'underground-belt' then
     row.ug = e.belt_to_ground_type
     if not g then
-      local ok, nb = pcall(function() return e.neighbours end)
+      local ok, nb = pcall(function() return e.underground_belt_neighbour end)
+      if not ok then ok, nb = pcall(function() return e.neighbours end) end
       if ok and nb then row.pair = {{nb.position.x, nb.position.y}} end
     end
   end

@@ -311,6 +311,47 @@ class MismatchTest(unittest.TestCase):
         self.assertEqual(sense.conflicts(rep), [])
         self.assertEqual(rep.counts().get("other-entity"), 1)
 
+    def test_a_placements_own_paste_is_ok(self):
+        """exp10: what a placement's paste wrote into the own record (key nauvis:paste/ID/...)
+        is as that placement pasted it, not dropped from the design."""
+        live = copy.deepcopy(live_as_designed(self.s))
+        live["things"].append(scene.thing(name="iron-chest", type="container", x=45.5, y=2.5))
+        mine = {own.at("iron-chest", 45.5, 2.5): own.Row("nauvis:paste/std/std/c0", "iron-chest",
+                                                         45.5, 2.5, None, None)}
+        rep = self.run_sense(live, [rec(area=(44, 0, 48, 6))], mine)
+        v = next(v for v in rep.verdicts if v.name == "iron-chest")
+        self.assertEqual((v.verdict, v.key, v.detail),
+                         ("ok", "nauvis:paste/std/std/c0", "as placement std pasted it"))
+        self.assertEqual(rep.changes, [])
+        # a paste whose placement is not in the registry: as before, dropped from the design
+        rep = self.run_sense(live, [], mine)
+        v = next(v for v in rep.verdicts if v.name == "iron-chest")
+        self.assertEqual(v.verdict, "unowned")
+
+    def test_a_build_keeps_other_placements_rows(self):
+        """exp10: the rows another placement pasted are not the design's to drop."""
+        mine = {own.at("iron-chest", 45.5, 2.5): own.Row("nauvis:paste/std/std/c0", "iron-chest",
+                                                         45.5, 2.5, None, None),
+                own.at("iron-chest", 46.5, 2.5): own.Row("nauvis:paste/gone/c0", "iron-chest",
+                                                         46.5, 2.5, None, None),
+                own.at("iron-chest", 47.5, 2.5): own.Row("nauvis:mini/x/c0", "iron-chest",
+                                                         47.5, 2.5, None, None)}
+        self.assertEqual(applymod._pasted_rows(mine, [rec(area=(44, 0, 48, 6))], "nauvis"),
+                         {own.at("iron-chest", 45.5, 2.5)})
+        self.assertEqual(applymod._pasted_rows(mine, [], "nauvis"), set())
+
+    def test_the_planner_records(self):
+        """exp10: fk sim hands its game commands FK_RECORDS, the planner's records folder."""
+        with mock.patch.dict(os.environ, {"FK_RECORDS": os.path.join("C:", "run", "sim")}):
+            self.assertEqual(placements.path("game", "nauvis"),
+                             os.path.join("C:", "run", "sim", "out", "placements", "nauvis.json"))
+            self.assertEqual(own.path("game", "nauvis"),
+                             os.path.join("C:", "run", "sim", "out", "own", "nauvis.json"))
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("FK_RECORDS", None)
+            self.assertEqual(own.path("game", "nauvis"),
+                             os.path.join("game", "out", "own", "nauvis.json"))
+
     def test_the_apply_refuses_the_tile_and_pastes_the_rest(self):
         live = copy.deepcopy(live_as_designed(self.s))
         live["things"].remove(find(live, "transport-belt", 10.5, 0.5))

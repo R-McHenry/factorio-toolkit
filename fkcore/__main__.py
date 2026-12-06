@@ -591,7 +591,7 @@ def _diff_cmd(a, cat):
 def _placements_cmd(a):
     """fk placements (3.1): the registry, every surface of the game."""
     from . import placements
-    folder = os.path.join(a.game, "out", "placements")
+    folder = os.path.dirname(placements.path(a.game, "x"))      # FK_RECORDS on the planner
     names = sorted(f[:-5] for f in os.listdir(folder) if f.endswith(".json")) \
         if os.path.isdir(folder) else []
     if not names:

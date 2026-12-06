@@ -49,6 +49,26 @@ last read, but could not stop at a game time. Now `fk sim read --until 1h40m` ho
 gets there or ends, `--grep RE` keeps only the matching lines, and `--stop` ends the play once
 it is there.
 
+
+`fk look` on the planner judged the run's own pastes (`paste c30y.fkp @-1000,-1000 as core` and
+the rest) as nobody's. Over 100,100,130,115 it listed 160 `marked` verdicts and about 180
+`no last_user` changes, roughly 350 lines above the map. There were three causes:
+1. The planner's paste records live in `sim\out\own` and `sim\out\placements`, and a game command
+   `fk sim` runs read `game\out\...`. `fk sim` now passes `FK_RECORDS` (its folder), and
+   `own.path`, `placements.path`/`find`/`resolve` and `fk placements` use it.
+2. With the records found, sense still called a paste's own rows "dropped from the design: the next
+   apply removes it", since the run's pastes aren't in `game\*.fkp`. A row whose key is
+   `<surface>:paste/<id>/` for a registered placement is now `ok`: "as placement ID pasted it".
+   `fk build` used to order such rows out, and on a free surface destroy them. Now it keeps them
+   standing and in the record. A re-paste of the same placement still clears what it drops: its
+   callers pass the other placements only.
+3. Underground pairs came from `LuaEntity.neighbours`, which 2.1 renamed to
+   `underground_belt_neighbour`. The look then walked for partners inside its area only, and every
+   underground whose partner stood past the edge read UNPAIRED.
+
+After the fix, the same look is 26 lines (`ok 174/174`, no UNPAIRED), `--area mall` gives
+`ok 102/102`, and the burn area gives `ok 33/33`.
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left
@@ -74,6 +94,8 @@ it is there.
   `.fkp` at its offset, a terrain map from `map.terrain.json`, and its cut script over the v16
   source. `fk look --design` draws the design, but not a stray `.fkp`. Not changed: they work,
   and the player owns the cut workflow.
+- **`look`'s design render on a run without designs** stays blank (`239 tiles differ`): the
+  pastes are judged by the registry, but not drawn as the design side.
 ## Tests
 
 Every `tests\test_*.py` run as its own process (12-06, at 9241ac5 + the inspect filter fix):

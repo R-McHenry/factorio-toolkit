@@ -85,7 +85,9 @@ class Record:
 
 
 def path(game, surface):
-    return os.path.join(game, "out", "placements", f"{surface}.json")
+    # exp10: the planner's registry when fk sim runs the command (FK_RECORDS: own.path)
+    return os.path.join(os.environ.get("FK_RECORDS") or game, "out", "placements",
+                        f"{surface}.json")
 
 
 def load(game, surface):
@@ -222,7 +224,7 @@ def at(records, x, y):
 def find(game, pid, surface=None):
     """(surface, Record) of placement ``pid`` in ``surface``'s registry, or in every registry of
     the game when none is named; None when there is none."""
-    folder = os.path.join(game, "out", "placements")
+    folder = os.path.dirname(path(game, "x"))                  # FK_RECORDS on the planner
     names = [f"{surface}.json"] if surface else (sorted(os.listdir(folder))
                                                  if os.path.isdir(folder) else [])
     for name in names:
@@ -249,7 +251,7 @@ def resolve(game, text, surface=None):
     got = find(game, text, surface)
     if got is None:
         have = []
-        folder = os.path.join(game, "out", "placements")
+        folder = os.path.dirname(path(game, "x"))
         if os.path.isdir(folder):
             for name in sorted(os.listdir(folder)):
                 if name.endswith(".json"):
