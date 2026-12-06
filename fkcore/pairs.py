@@ -526,11 +526,15 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
             return False, (f"{', '.join(sorted(got[node]))} side-load into an underground from "
                            "its closed side and stop")
     mine = {e.key for e in trunk}
+    # a tap may pick off one part's own belt where the search laid no shared trunk to it (each
+    # net reaches the consumer on its own belt): that belt is judged as its part's, both lanes
+    own = {e.key: part_a for e in laid_a}
+    own.update({e.key: part_b for e in laid_b})
     ends = []
     for e in trunk:
         if cat.has_entity(e.name) and cat.kind(e.name) == "inserter":
             ends += [ed.src for ed in lg.inn.get((e.key, ""), ()) if ed.via == "pickup"
-                     and ed.src[0] in mine]
+                     and (ed.src[0] in mine or ed.src[0] in own)]
     for t, _h in goals:
         key = g.at.get((int(t[0]), int(t[1])))
         if key in mine:
@@ -542,10 +546,23 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
     same = part_a is not part_b and bool(set(part_a.items) & set(part_b.items))
     tok = {part_a.net: "#" + part_a.net, part_b.net: "#" + part_b.net}
     toks = trace(lambda part: (tok[part.net],)) if same else {}
+    starved = {}                            # a part's own belt: does either lane get its items
     for node in sorted(set(ends)):
         side, part = ("left", part_a) if node[1] == "L" else ("right", part_b)
-        other = part_b if part is part_a else part_a
         driven = need["L"] if node[1] == "L" else need["R"]
+        if node[0] in own and node[0] not in mine and part_a is not part_b:
+            # a part's own belt: both its lanes are the part's, and a drop fills only one of them
+            part = own[node[0]]
+            driven = need["L"] if part is part_a else need["R"]
+            has = set(got.get(node, ()))
+            if has - set(part.items):
+                return False, (f"{node[0]}'s {side} lane holds {', '.join(sorted(has - set(part.items)))}"
+                               f", which {part.net} does not carry")
+            if driven:
+                fed = starved.setdefault(node[0], [False, part])
+                fed[0] = fed[0] or bool(has & set(part.items))
+            continue
+        other = part_b if part is part_a else part_a
         has = set(got.get(node, ()))
         want = set(part.items) if driven else set()
         if has - want:
@@ -556,6 +573,10 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
             return False, f"{node[0]}'s {side} lane gets {other.net}'s drivers too"
         if driven and not (has & want if not same else tok[part.net] in toks.get(node, ())):
             return False, (f"{node[0]}'s {side} lane gets nothing of {part.net} "
+                           f"({', '.join(sorted(part.items)) or 'no items'})")
+    for key, (fed, part) in sorted(starved.items()):
+        if not fed:
+            return False, (f"{key} gets nothing of {part.net} "
                            f"({', '.join(sorted(part.items)) or 'no items'})")
     return True, ""
 

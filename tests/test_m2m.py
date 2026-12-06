@@ -69,7 +69,11 @@ class HourglassTest(unittest.TestCase):
         m = self.rows["8to8"]
         self.assertEqual(m["waist"], 1)
         self.assertEqual(m["runs"], 0)
-        self.assertEqual(m["splitters"], 2)          # one merge, one split: the hub as today
+        # 6.4/s fits a lane, so m2m leaves it to the plain router, which since 4.0.0 lays several
+        # drivers as one lane tree (route._lane_hub): side-loads onto one trunk, no splitter (the
+        # hub search before it merged and split: 2 splitters)
+        self.assertIn("lane search", m["line"])
+        self.assertEqual(m["splitters"], 0)
 
     def test_the_waist_is_a_band_of_belts(self):
         # two lanes a run: the waist is the flow in belts, rounded up
