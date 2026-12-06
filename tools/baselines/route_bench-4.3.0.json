@@ -1,0 +1,438 @@
+{
+ "budget": 62.0,
+ "date": "2026-12-06 17:06",
+ "head": "cf7bdb6",
+ "jobs": [
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 19,
+    "inserters": 2,
+    "splitters": 0,
+    "total": 21,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "a": "steiner hub"
+   },
+   "failed": {},
+   "job": "one_to_one",
+   "nets": 1,
+   "outcome": "routed",
+   "rates": {
+    "a:iron-plate": [
+     "inf",
+     2.0
+    ]
+   },
+   "route_secs": 0.079,
+   "secs": 0.082,
+   "shape": "one-to-one",
+   "throughput": "ok",
+   "wall": 0.1
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 32,
+    "inserters": 6,
+    "splitters": 0,
+    "total": 40,
+    "undergrounds": 2
+   },
+   "connect": "ok",
+   "engines": {
+    "a": "steiner hub"
+   },
+   "failed": {},
+   "job": "fan_out",
+   "nets": 1,
+   "outcome": "routed",
+   "rates": {
+    "a:iron-plate": [
+     "inf",
+     6.0
+    ]
+   },
+   "route_secs": 0.215,
+   "secs": 0.22,
+   "shape": "fan-out 1->3",
+   "throughput": "ok",
+   "wall": 0.221
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 29,
+    "inserters": 6,
+    "splitters": 0,
+    "total": 37,
+    "undergrounds": 2
+   },
+   "connect": "ok",
+   "engines": {
+    "a": "steiner hub"
+   },
+   "failed": {},
+   "job": "many_to_one",
+   "nets": 1,
+   "outcome": "routed",
+   "rates": {
+    "a:iron-plate": [
+     "inf",
+     6.0
+    ]
+   },
+   "route_secs": 0.435,
+   "secs": 0.441,
+   "shape": "many-to-one 3->1",
+   "throughput": "ok",
+   "wall": 0.441
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 24,
+    "inserters": 3,
+    "splitters": 0,
+    "total": 27,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "ore_|fuel": "pairs lanes",
+    "plates": "steiner forward"
+   },
+   "failed": {},
+   "job": "pair_lanes",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "fuel:coal": [
+     0.045,
+     0.045
+    ],
+    "ore_:iron-ore": [
+     0.625,
+     0.625
+    ],
+    "plates:iron-plate": [
+     "inf",
+     0.625
+    ]
+   },
+   "route_secs": 0.072,
+   "secs": 0.081,
+   "shape": "pair (two nets, one belt)",
+   "throughput": "ok",
+   "wall": 0.082
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 15,
+    "inserters": 3,
+    "splitters": 0,
+    "total": 18,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "fe": "steiner hub",
+    "g": "direct"
+   },
+   "failed": {},
+   "job": "machine_from_belt",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "fe:iron-plate": [
+     2.0,
+     2.0
+    ],
+    "g:iron-gear-wheel": [
+     "inf",
+     1.0
+    ]
+   },
+   "route_secs": 0.012,
+   "secs": 0.015,
+   "shape": "machine fed by inserter from a belt",
+   "throughput": "ok",
+   "wall": 0.015
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 15,
+    "inserters": 3,
+    "splitters": 0,
+    "total": 18,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "fe": "direct",
+    "g": "steiner hub"
+   },
+   "failed": {},
+   "job": "machine_to_chest",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "fe:iron-plate": [
+     2.0,
+     2.0
+    ],
+    "g:iron-gear-wheel": [
+     "inf",
+     1.0
+    ]
+   },
+   "route_secs": 0.012,
+   "secs": 0.015,
+   "shape": "chest source and sink, machine between",
+   "throughput": "ok",
+   "wall": 0.015
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 52,
+    "inserters": 2,
+    "splitters": 0,
+    "total": 54,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "fuel": "steiner reverse",
+    "ore_": "steiner forward",
+    "plates": "steiner forward"
+   },
+   "failed": {},
+   "job": "drills",
+   "nets": 3,
+   "outcome": "routed",
+   "rates": {
+    "fuel:coal": [
+     0.045,
+     0.045
+    ],
+    "ore_:iron-ore": [
+     0.625,
+     0.625
+    ],
+    "plates:iron-plate": [
+     "inf",
+     0.625
+    ]
+   },
+   "route_secs": 0.02,
+   "secs": 0.035,
+   "shape": "drills onto a belt into furnaces",
+   "throughput": "ok",
+   "wall": 0.035
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 0,
+    "inserters": 4,
+    "splitters": 0,
+    "total": 4,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "cu": "direct",
+    "fe": "direct",
+    "gears": "direct",
+    "packs": "direct"
+   },
+   "failed": {},
+   "job": "direct",
+   "nets": 4,
+   "outcome": "routed",
+   "rates": {
+    "cu:copper-plate": [
+     0.1,
+     0.1
+    ],
+    "fe:iron-plate": [
+     0.2,
+     0.2
+    ],
+    "gears:iron-gear-wheel": [
+     0.1,
+     0.1
+    ],
+    "packs:automation-science-pack": [
+     "inf",
+     0.1
+    ]
+   },
+   "route_secs": 0.005,
+   "secs": 0.009,
+   "shape": "direct hands (no belt)",
+   "throughput": "ok",
+   "wall": 0.009
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 15,
+    "inserters": 4,
+    "splitters": 0,
+    "total": 19,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "fa": "steiner reverse",
+    "go": "steiner forward",
+    "m/fe": "steiner forward",
+    "m/g": "steiner reverse"
+   },
+   "failed": {},
+   "job": "sealed_module",
+   "nets": 4,
+   "outcome": "routed",
+   "rates": {
+    "go:iron-gear-wheel": [
+     "inf",
+     1.0
+    ],
+    "m/fe:iron-plate": [
+     2.0,
+     2.0
+    ]
+   },
+   "route_secs": 0.006,
+   "secs": 0.009,
+   "shape": "a net in a sealed module with ports",
+   "throughput": "ok",
+   "wall": 0.009
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 33,
+    "inserters": 6,
+    "splitters": 0,
+    "total": 41,
+    "undergrounds": 2
+   },
+   "connect": "ok",
+   "engines": {
+    "cu": "steiner hub",
+    "fe": "steiner hub"
+   },
+   "failed": {},
+   "job": "alongside",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "cu:copper-plate": [
+     "inf",
+     2.5
+    ],
+    "fe:iron-plate": [
+     "inf",
+     2.5
+    ]
+   },
+   "route_secs": 0.204,
+   "secs": 0.209,
+   "shape": "two nets side by side",
+   "throughput": "too-thin",
+   "wall": 0.209
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 30,
+    "inserters": 1,
+    "splitters": 0,
+    "total": 33,
+    "undergrounds": 2
+   },
+   "connect": "ok",
+   "engines": {
+    "ore_|fuel": "pairs lanes",
+    "plates": "steiner forward"
+   },
+   "failed": {},
+   "job": "smelter_cell",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "fuel:coal": [
+     0.144,
+     0.144
+    ],
+    "ore_:iron-ore": [
+     2.5,
+     2.0
+    ],
+    "plates:iron-plate": [
+     "inf",
+     2.0
+    ]
+   },
+   "route_secs": 0.291,
+   "secs": 0.317,
+   "shape": "a cell: drills, a lane pair, 8 furnaces, plates out",
+   "throughput": "short ore_ 2.00/2.50",
+   "wall": 0.318
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 59,
+    "inserters": 4,
+    "splitters": 0,
+    "total": 71,
+    "undergrounds": 8
+   },
+   "connect": "ok",
+   "engines": {
+    "cu": "steiner reverse",
+    "fe": "steiner reverse",
+    "gc": "steiner forward",
+    "w": "steiner forward"
+   },
+   "failed": {},
+   "job": "green_cell",
+   "nets": 4,
+   "outcome": "routed",
+   "rates": {
+    "cu:copper-plate": [
+     1.2,
+     1.2
+    ],
+    "fe:iron-plate": [
+     0.8,
+     0.8
+    ],
+    "gc:electronic-circuit": [
+     "inf",
+     0.8
+    ],
+    "w:copper-cable": [
+     6.0,
+     2.4
+    ]
+   },
+   "route_secs": 0.156,
+   "secs": 0.176,
+   "shape": "a cell: cable into circuits, machine to machine",
+   "throughput": "short w 2.40/6.00; too-thin",
+   "wall": 0.177
+  }
+ ],
+ "secs": 2.2,
+ "tool": "route_bench",
+ "version": 1
+}
