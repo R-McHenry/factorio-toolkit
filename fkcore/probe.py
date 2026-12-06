@@ -37,7 +37,8 @@ def lua_read(surface, force, area, tag, names=(), types=(), light=False, taps=Fa
     """Lua that reads the force's entities in ``area`` (x0, y0, x1, y1; None: the whole surface)
     into ``fk5/<tag>.json`` as ``{tick, rows, stock}`` and replies with the row count. ``light``
     leaves contents out (the census). ``names`` / ``types`` keep those only (a ghost by what it
-    will be). ``stock``: the network's count of every item a listed ghost needs."""
+    will be); each word matches a name or a type, since the run asked ``--type oil-refinery,
+    chemical-plant`` and got nothing (both are assembling-machines). ``stock``: the network's count of every item a listed ghost needs."""
     where = "" if area is None else (
         f"area = {{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}, ")
     return f"""
@@ -71,7 +72,7 @@ for _, e in pairs(s.find_entities_filtered{{{where}force = f}}) do
   local ghost = t == 'entity-ghost'
   local n = ghost and e.ghost_name or e.name
   local tt = ghost and e.ghost_type or t
-  if not skip[t] and (not any_n or want_n[n]) and (not any_t or want_t[tt]) then
+  if not skip[t] and (not any_n or want_n[n] or want_n[tt]) and (not any_t or want_t[tt] or want_t[n]) then
     local row = {{n = n, t = tt, x = e.position.x, y = e.position.y}}
     if ghost then row.g = true end
     if e.to_be_deconstructed() then row.dec = true end
