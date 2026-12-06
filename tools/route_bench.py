@@ -4,7 +4,9 @@
 
 Each job in ``JOBS`` is a small .fk the size a sealed unit should be (one shape the router plan
 cares about: one-to-one, fan-out, many-to-one, a lane pair, a machine fed from a belt, a machine
-into a chest, drills, direct hands, a sealed module with ports, two nets side by side), routed by
+into a chest, drills, direct hands, a sealed module with ports, two nets side by side), and five
+mid-sized ones still one unit's worth (150 to 500 route carriers: a 12-machine row, a 14-cell
+furnace column, a 30-net mall cell, a module with eight ports, three nets crossing), routed by
 ``route.route_layout`` as it stands and judged:
 
 - ``connect``: fkcore.connect on the routed layout: ``ok`` when every net is connected with no
@@ -155,6 +157,182 @@ net fe: fe -> circ
 net cu: cu -> cable
 net w:  cable -> circ
 net gc: circ -> box
+"""),
+    # -- 50-bench-mid: mid-sized jobs, still one sealed unit's worth (150 to 500 route carriers)
+    Job("row12", "a row of 12 machines, two inputs and an output", 5, """
+cu   = Chest<requester, item=copper-plate, rate=4/s> @(0, 0)
+gear = Chest<requester, item=iron-gear-wheel, rate=4/s> @(0, 24)
+box  = Chest<provider> @(62, 12)
+r0  = Assembler<recipe=automation-science-pack> @(8, 10)
+r1  = Assembler<recipe=automation-science-pack> @(12, 10)
+r2  = Assembler<recipe=automation-science-pack> @(16, 10)
+r3  = Assembler<recipe=automation-science-pack> @(20, 10)
+r4  = Assembler<recipe=automation-science-pack> @(24, 10)
+r5  = Assembler<recipe=automation-science-pack> @(28, 10)
+r6  = Assembler<recipe=automation-science-pack> @(32, 10)
+r7  = Assembler<recipe=automation-science-pack> @(36, 10)
+r8  = Assembler<recipe=automation-science-pack> @(40, 10)
+r9  = Assembler<recipe=automation-science-pack> @(44, 10)
+r10 = Assembler<recipe=automation-science-pack> @(48, 10)
+r11 = Assembler<recipe=automation-science-pack> @(52, 10)
+net copp:  cu -> r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11
+net gear:  gear -> r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11
+net packs: r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11 -> box
+"""),
+    Job("furnace_column", "a stack of 14 furnace cells fed by drills", 5, """
+module FurnaceCell size 7x3 {
+  port ore_in  : in  iron-ore   @s0
+  port ore_out : out iron-ore   @n0
+  port pl_in   : in  iron-plate @n6
+  port pl_out  : out iron-plate @s6
+  stack ore_in -> ore_out, pl_out -> pl_in
+  f = Furnace<recipe=iron-plate, machine=electric-furnace, modules=productivity-module> @(2, 0)
+  net o: ore_in -> f, ore_out
+  net p: pl_in, f -> pl_out
+}
+
+ore = MinerRow<n=8, resource=iron-ore> @(19, 7, rot 2)
+col = Stack<cell=FurnaceCell, n=14>     @(10, 12)
+box = Chest<provider>                  @(30, 58)
+
+net ore_:   ore -> col.ore_in
+net plates: col.pl_out -> box
+"""),
+    Job("mall_cell", "a mall cell: 30 nets, shared iron, copper, gears, circuits", 6, """
+yu      = Assembler<recipe=underground-belt>                 @(10, 3)
+ru      = Assembler<recipe=fast-underground-belt>            @(16, 3)
+yb      = Assembler<recipe=transport-belt>                   @(10, 9)
+rb      = Assembler<recipe=fast-transport-belt>              @(16, 9)
+ys      = Assembler<recipe=splitter>                         @(10, 15)
+rs      = Assembler<recipe=fast-splitter>                    @(16, 15)
+yu_c    = Chest<provider, limit=2>                           @(11, 1)
+ru_c    = Chest<provider, limit=2>                           @(17, 1)
+yb_c    = Chest<provider, limit=2>                           @(10, 7)
+rb_c    = Chest<provider, limit=2>                           @(16, 7)
+ys_c    = Chest<provider, limit=2>                           @(12, 19)
+rs_c    = Chest<provider, limit=2>                           @(18, 19)
+
+gy      = Assembler<recipe=iron-gear-wheel>                  @(4, 9)
+gr1     = Assembler<recipe=iron-gear-wheel>                  @(22, 3)
+gr2     = Assembler<recipe=iron-gear-wheel>                  @(22, 9)
+gr3     = Assembler<recipe=iron-gear-wheel>                  @(21, 17)
+gi      = Assembler<recipe=iron-gear-wheel>                  @(34, 9)
+gl      = Assembler<recipe=iron-gear-wheel>                  @(28, 21)
+
+cy      = Assembler<recipe=electronic-circuit>               @(9, 19)
+cr      = Assembler<recipe=electronic-circuit>               @(16, 21)
+ci      = Assembler<recipe=electronic-circuit>               @(40, 9)
+ky      = Assembler<recipe=copper-cable>                     @(4, 21)
+kr      = Assembler<recipe=copper-cable>                     @(22, 21)
+ki      = Assembler<recipe=copper-cable>                     @(46, 9)
+ki2     = Assembler<recipe=copper-cable>                     @(41, 13)
+
+fins    = Assembler<recipe=fast-inserter>                    @(28, 3)
+ins     = Assembler<recipe=inserter>                         @(28, 9)
+lins    = Assembler<recipe=long-handed-inserter>             @(28, 15)
+asm     = Assembler<recipe=assembling-machine-1>             @(34, 3)
+drill   = Assembler<recipe=electric-mining-drill>            @(34, 15)
+fins_c  = Chest<provider, limit=2>                           @(29, 1)
+ins_c   = Chest<provider, limit=2>                           @(32, 10)
+lins_c  = Chest<provider, limit=2>                           @(30, 19)
+asm_c   = Chest<provider, limit=2>                           @(35, 1)
+drill_c = Chest<provider, limit=2>                           @(35, 19)
+
+pipe    = Assembler<recipe=pipe>                             @(0, 3)
+ptg     = Assembler<recipe=pipe-to-ground>                   @(4, 3)
+pipe_c  = Chest<provider, limit=2>                           @(1, 1)
+ptg_c   = Chest<provider, limit=2>                           @(5, 1)
+
+few     = Chest<requester, item=iron-plate, rate=2/s>        @(8, 9)
+fem     = Chest<requester, item=iron-plate, rate=2/s>        @(26, 10)
+fee     = Chest<requester, item=iron-plate, rate=2/s>        @(38, 10)
+cuin    = Chest<requester, item=copper-plate, rate=1.5/s>    @(8, 22)
+cue     = Chest<requester, item=copper-plate, rate=1/s>      @(45, 10)
+
+net few: few -> pipe, ptg, gy, yb, yu, ys, cy
+net fem: fem -> gr1, gr2, gr3, cr, gl, ins, fins, lins
+net fee: fee -> gi, ci, asm, drill
+net cu: cuin -> ky, kr
+net cue: cue -> ki, ki2
+net caby: ky -> cy
+net cabr: kr -> cr
+net cabi: ki, ki2 -> ci
+net gyo: gy -> yb
+net gr1o: gr1 -> ru
+net gr2o: gr2 -> rb
+net gr3o: gr3 -> rs
+net gio: gi -> ins, asm, drill
+net glo: gl -> lins
+net cyo: cy -> ys
+net cro: cr -> rs
+net cio: ci -> ins, fins, asm, drill
+net ybo: yb -> yu, ys, rb, yb_c
+net yuo: yu -> ru, yu_c
+net yso: ys -> rs, ys_c
+net rbo: rb -> rb_c
+net ruo: ru -> ru_c
+net rso: rs -> rs_c
+net inso: ins -> fins, lins, ins_c
+net finso: fins -> fins_c
+net linso: lins -> lins_c
+net asmo: asm -> asm_c
+net drillo: drill -> drill_c
+net pipeo: pipe -> ptg, pipe_c
+net ptgo: ptg -> ptg_c
+"""),
+    Job("module_8ports", "a sealed module with eight ports", 3, """
+module Parts size 24x16 {
+  port fe_a  : in iron-plate @w2
+  port fe_b  : in iron-plate @w8
+  port cu    : in copper-plate @w13
+  port g_out : out iron-gear-wheel @e1
+  port p_out : out pipe @e4
+  port s_out : out iron-stick @e7
+  port k_out : out copper-cable @e10
+  port c_out : out electronic-circuit @e13
+  ga = Assembler<recipe=iron-gear-wheel> @(4, 0)
+  pa = Assembler<recipe=pipe> @(10, 0)
+  sa = Assembler<recipe=iron-stick> @(16, 0)
+  ka = Assembler<recipe=copper-cable> @(4, 11)
+  ca = Assembler<recipe=electronic-circuit> @(12, 11)
+  net fa: fe_a -> ga, pa
+  net fb: fe_b -> sa, ca
+  net cu: cu -> ka
+  net k:  ka -> ca, k_out
+  net g:  ga -> g_out
+  net p:  pa -> p_out
+  net s:  sa -> s_out
+  net c:  ca -> c_out
+}
+s1 = Chest<requester, item=iron-plate, rate=3/s> @(0, 0)
+s2 = Chest<requester, item=iron-plate, rate=3/s> @(0, 12)
+s3 = Chest<requester, item=copper-plate, rate=3/s> @(0, 22)
+m  = Parts @(8, 4)
+b1 = Chest<provider> @(44, 0)
+b2 = Chest<provider> @(44, 6)
+b3 = Chest<provider> @(44, 12)
+b4 = Chest<provider> @(44, 18)
+b5 = Chest<provider> @(44, 24)
+net a1: s1 -> m.fe_a
+net a2: s2 -> m.fe_b
+net a3: s3 -> m.cu
+net o1: m.g_out -> b1
+net o2: m.p_out -> b2
+net o3: m.s_out -> b3
+net o4: m.k_out -> b4
+net o5: m.c_out -> b5
+"""),
+    Job("crossing", "three nets crossing round a machine", 8, """
+w1 = Chest<requester, item=iron-plate, rate=5/s> @(0, 20)
+e1 = Chest<provider> @(44, 22)
+n1 = Chest<requester, item=copper-plate, rate=5/s> @(20, 0)
+s1 = Chest<provider> @(23, 44)
+d1 = Chest<requester, item=coal, rate=5/s> @(2, 2)
+d2 = Chest<provider> @(42, 42)
+x  = Assembler<recipe=iron-gear-wheel> @(21, 21)
+net fe: w1 -> e1
+net cu: n1 -> s1
+net co: d1 -> d2
 """),
 ]
 #: seconds the worker may take to start (imports, the catalog): outside every job's budget

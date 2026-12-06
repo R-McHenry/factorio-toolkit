@@ -114,3 +114,25 @@ Not in the bench yet, from the step-0 list in the plan:
 `tests/data/mall-shared.fk` stops at elaborate ("no netlist") when built as a file on its own, so
 the tally leaves it out. `route_engines.py` takes any of these as a `.fk` source once they build
 on paper.
+
+**Mid-sized jobs (after 81023e0).** Five jobs follow the first twelve. Each is still one sealed
+unit's worth, with 172 to 285 route carriers:
+- `row12`: 12 assemblers, two inputs and an output; 5 s budget.
+- `furnace_column`: a stack of 14 furnace cells fed by drills; 5 s.
+- `mall_cell`: early-mall's 30 nets; 6 s.
+- `module_8ports`: a sealed module with eight ports; 3 s.
+- `crossing`: three nets crossing; 8 s.
+
+The bench's budget is now 89 s. The first twelve are unchanged, so `route_bench-4.3.0.json` still
+diffs; the new jobs show as `+`. Baseline `tools/baselines/route_bench-81023e0.json`: 17 of 17
+routed and connected, 10 of 17 at full rate, 8.1 s in all. The new jobs take 0.2 to 2.5 s, which is
+3 to 15 times under their budgets. `crossing` is the slowest at 2.5 s, laid by the steiner hub.
+Every throughput gap is a real finding:
+- `furnace_column`: its far cells starve, as EXAMPLES.md says.
+- `mall_cell`: `cro` gets nothing.
+- `module_8ports`: cable 2 of 3/s.
+- `crossing`: too-thin.
+
+At this size today's router takes seconds, not a minute. A step that makes the search a few times
+slower shows in the seconds column; one that makes it 5 to 15 times slower on the mid jobs hits
+`TIMEOUT`.
