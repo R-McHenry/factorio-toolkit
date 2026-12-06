@@ -804,8 +804,10 @@ level's layout keeps off its plot's terrain too (water, cliffs, what the design 
 
 **Seeing one over the base.** `fk look AREA --fp FP` (again for more) draws each footprint as a
 layer of its own: `~` where it covers free ground, `@` where something stands; with `--image` it
-is a tint over the picture. `--layers terrain` draws `water`, `cliffs` and `ore`, and `--layers
-frames` every module's frame and hull, the same way.
+is a tint over the picture. `--layers frames` draws every module's frame and hull the same way.
+`--layers terrain` is one panel: `~` water, `#` cliffs, and each resource by its own letter (`i`
+iron, `c` copper, `k` coal, `s` stone, `u` uranium, `O` crude oil, `o` any other), `@` where
+something stands on it, with a count of cells for each.
 
 ```
 fk fp "box:400,-200,460,-180 - water" --save north-lane --image

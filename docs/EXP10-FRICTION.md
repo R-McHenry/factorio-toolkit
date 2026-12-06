@@ -69,6 +69,15 @@ the rest) as nobody's. Over 100,100,130,115 it listed 160 `marked` verdicts and 
 After the fix, the same look is 26 lines (`ok 174/174`, no UNPAIRED), `--area mall` gives
 `ok 102/102`, and the burn area gives `ok 33/33`.
 
+
+The player drew the terrain around its base by hand four times: `drawmap.py`, and inline Python
+over `game/map.terrain.json` with `i`/`c`/`k`/`s` per ore, last for the bus layout. `look
+--layers terrain` drew water, cliffs and ore as three panels of `~`, all ores alike. It is now
+one panel with a letter for each resource. On the run's ground (-20,0,210,200, zoom 4) it shows
+`k coal 27, c copper-ore 35, i iron-ore 72, s stone 24` cells. `look --image` also kept its
+`--fp` footprints only by accident before (the View was rebuilt without them); it now keeps
+them and the terrain.
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left
@@ -96,6 +105,10 @@ After the fix, the same look is 26 lines (`ok 174/174`, no UNPAIRED), `--area ma
   and the player owns the cut workflow.
 - **`look`'s design render on a run without designs** stays blank (`239 tiles differ`): the
   pastes are judged by the registry, but not drawn as the design side.
+- **The run's `./fk`** is `python -m fkcore "$@"`. The `bin\fk` that `TOOLKIT-REF.md` describes
+  (the game folder implied, `fk look AREA`) is not in this run, so the doc's short forms fail:
+  `fk look 0,0,200,200 --design` gives `unrecognized arguments: --design`. Run setup, not the
+  toolkit: the player uses the long forms (`fk sim game game look --source world --area ...`).
 ## Tests
 
 Every `tests\test_*.py` run as its own process (12-06, at 9241ac5 + the inspect filter fix):

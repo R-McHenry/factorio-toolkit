@@ -286,7 +286,7 @@ def _world(a, cat, what, body):
 
 
 #: PLAN-FOOTPRINT wave 2: look layers that are footprints: --layers terrain / frames
-_FP_LAYERS = {"terrain": ("water", "cliffs", "ore"), "frames": ("frame:*", "hull:*")}
+_FP_LAYERS = {"frames": ("frame:*", "hull:*")}     # exp10: terrain is one panel of its own
 
 
 def _view(a, cat=None):
@@ -297,7 +297,14 @@ def _view(a, cat=None):
     exprs = list(getattr(a, "fp", None) or [])
     for n in [n for n in names if n in _FP_LAYERS]:
         exprs += list(_FP_LAYERS[n])
-    names = [n for n in names if n not in _FP_LAYERS]
+    terrain = ()
+    if "terrain" in names:
+        from . import footprint as fpmod
+        try:
+            terrain = vision.terrain_parts(fpmod.Sources(a.game, cat).terrain)
+        except fpmod.FootprintError as exc:
+            raise SystemExit(f"error: look --layers terrain: {exc}") from None
+    names = [n for n in names if n not in _FP_LAYERS and n != "terrain"]
     try:
         layers = vision.parse_layers(",".join(names))
     except ValueError as exc:
@@ -315,7 +322,7 @@ def _view(a, cat=None):
             except fpmod.FootprintError as exc:
                 raise SystemExit(f"error: look --fp {expr}: {exc}") from None
             fps.append((expr, frozenset(f.tiles())))
-    return vision.View(a.zoom, layers, a.image, tuple(fps))
+    return vision.View(a.zoom, layers, a.image, tuple(fps), terrain)
 
 
 def _area_or_placement(game, text, surface=None):

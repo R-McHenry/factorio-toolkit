@@ -340,7 +340,8 @@ def run(r, game, cat, area=None, notify=None, watch=None, write_marks=False, tag
         if area is None:
             raise LookError("nothing is designed on this surface")
     if view is not None and view.image == "":
-        view = vision.View(view.zoom, view.layers, image_path(game, area, view.zoom))
+        import dataclasses
+        view = dataclasses.replace(view, image=image_path(game, area, view.zoom))
     if view is not None and not view.plain:
         tags = vision.design_tags(game, sf, s)
         area = tuple(int(v) for v in area)

@@ -142,11 +142,15 @@ class View:
     #: PLAN-FOOTPRINT wave 2: ``look --fp EXPR``: ((label, frozenset of surface tiles), ...),
     #: each drawn as a layer of its own (``footprint_layer``)
     footprints: tuple = ()
+    #: exp10: ``--layers terrain`` as one panel: ((name, mark, rgb, tiles), ...), first wins
+    #: (``terrain_layer``)
+    terrain: tuple = ()
 
     @property
     def plain(self):
         """The look of 2.0.78, byte for byte."""
-        return self.zoom == 1 and not self.layers and not self.image and not self.footprints
+        return self.zoom == 1 and not self.layers and not self.image and not self.footprints \
+            and not self.terrain
 
 
 def parse_layers(text):
@@ -1009,6 +1013,53 @@ def footprint_layer(label, tiles, rgb, frame, grid):
     return lay
 
 
+#: exp10: the terrain panel's mark for each resource (``terrain_layer``); others are ``o``
+ORE_MARK = {"iron-ore": "i", "copper-ore": "c", "coal": "k", "stone": "s",
+            "uranium-ore": "u", "crude-oil": "O"}
+
+
+def terrain_parts(terrain):
+    """exp10: ``--layers terrain`` as one panel's parts, from a ``terrain`` (water, cliff_tiles,
+    resources): water ``~``, cliffs ``#``, each resource by ``ORE_MARK``."""
+    from .footprint import PALETTE
+    parts = [("water", "~", (70, 130, 220), frozenset(map(tuple, terrain.water or ()))),
+             ("cliffs", "#", (150, 120, 90), frozenset(map(tuple, terrain.cliff_tiles or ())))]
+    for k, (name, tiles) in enumerate(sorted((terrain.resources or {}).items())):
+        parts.append((name, ORE_MARK.get(name, "o"), PALETTE[k % len(PALETTE)],
+                      frozenset(map(tuple, tiles))))
+    return tuple(parts)
+
+
+def terrain_layer(parts, frame, grid):
+    """exp10: water, cliffs and each ore on one panel, a mark each (``terrain_parts``) on free
+    cells and ``@`` where something stands; a cell takes the first part that covers it. The
+    player drew this by hand four times (iron, copper, coal and stone apart); the footprint
+    panels it replaces drew all ore as one ``~``."""
+    cells, counts = {}, {}
+    for name, mark, rgb, tiles in parts:
+        n = 0
+        for t in tiles:
+            if frame.inside(*t):
+                c = frame.cell(*t)
+                if c not in cells:
+                    cells[c] = (mark, rgb, t)
+                    n += 1
+        counts[name] = n
+    lay = Layer("terrain", image_points=False, tint=(0.55, 0.45))
+
+    def area(x, y):
+        got = cells.get(frame.cell_at(x, y))
+        return (got[0], got[1]) if got else None
+
+    lay.area = area
+    over = [c for c in cells if (grid or {}).get(c, ".") not in (".", " ")]
+    lay.points = [(cells[c][2][0], cells[c][2][1], "@", 0, cells[c][1]) for c in over]
+    shown = [f"{mark} {name} {counts[name]}" for name, mark, _rgb, _t in parts if counts[name]]
+    lay.legend = ["terrain (cells): " + (", ".join(shown) if shown else "none here")
+                  + "; @ where something stands on it"]
+    return lay
+
+
 # -- text -----------------------------------------------------------------------------------------
 def with_plots(frame, grid, plots, counts):
     """The grid with each plot drawn as its outline, name and machine count (zoom 8 and up):
@@ -1354,6 +1405,18 @@ def compose_view(view, frame, cat, design_sc=None, live_sc=None, live=None, plot
         drows = grid_rows(frame, overlay(frame, tdg, dl)) if dl is not None else None
         lrows = grid_rows(frame, overlay(frame, tlg, ll, dark)) if ll is not None else None
         text += panel_lines(frame, f"layer {name}", drows, lrows)[0] + lines
+        legend += lines
+        if dl is not None:
+            panels_d.append(dl)
+        if ll is not None:
+            panels_l.append(ll)
+    if getattr(view, "terrain", ()):
+        dl = terrain_layer(view.terrain, frame, tdg) if dgrid is not None else None
+        ll = terrain_layer(view.terrain, frame, tlg) if lgrid is not None else None
+        drows = grid_rows(frame, overlay(frame, tdg, dl)) if dl is not None else None
+        lrows = grid_rows(frame, overlay(frame, tlg, ll, dark)) if ll is not None else None
+        lines = (dl or ll).legend
+        text += panel_lines(frame, "terrain", drows, lrows)[0] + lines
         legend += lines
         if dl is not None:
             panels_d.append(dl)
