@@ -2409,14 +2409,54 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
                                  terrain, avoid, spans, allow, promoted, soft)
             if got is not None:
                 return got, f"{how}; both lanes on one belt from its paired port, no machine on the way"
+        from . import pairs
+        straight_why = ("no straight belt runs on from its paired port past every machine to "
+                        "its end")
         if plan is None:
-            return None, ("its two lanes come in paired, and no straight belt runs on from there "
-                          "past every machine to its end")
-        laid = _carriers(job, plan, net)
-        for e in laid:
-            if e.name not in _BELT_NAMES:
-                e.attrs["net"] = fkpmod.hand_net(net)
-        return laid, f"a straight belt of both lanes, {len(laid)} carriers (paired at its port)"
+            # exp10: other nets' carriers on the straight line are the order's business (the
+            # group retry lifts them and lays this belt first); the lane search is for a line
+            # the bare ground and the machines' reach refuse
+            def carrier(e):
+                n = e.name
+                return n.endswith("transport-belt") or "underground-belt" in n or \
+                    "splitter" in n or (cat.has_entity(n) and cat.kind(n) == "inserter")
+            bare = [e for e in ents if not carrier(e)]
+            bplan = _straight(joined, _Bounded(_ground(cat, bare, frames, js, net, terrain, box)
+                                               | (set(avoid) - set(job.ends())), box))
+            if bplan is not None:
+                left, right, pair = job.parts
+                blaid = _carriers(job, bplan, net)
+                ok, bad = pairs._lanes_hold(cat, bare + blaid, [], [], blaid, left, right,
+                                            {"L": {"l"}, "R": {"r"}}, pair.goals,
+                                            paired=pairs.paired_starts(job))
+                if ok:
+                    return None, ("its two lanes come in paired, and other nets' carriers stand "
+                                  "on its straight belt's line")
+                straight_why = f"a straight belt would not keep the lanes ({bad})"
+        if plan is not None:
+            laid = _carriers(job, plan, net)
+            for e in laid:
+                if e.name not in _BELT_NAMES:
+                    e.attrs["net"] = fkpmod.hand_net(net)
+            # exp10: the straight belt hands each machine on where it stands, and an inserter
+            # fills the lane across from it: traced, it is laid only when every lane holds its
+            # own net's items (a maker on the other net's side put red on green's lane, unseen
+            # until report_checks' LANE-MIX)
+            left, right, pair = job.parts
+            ok, bad = pairs._lanes_hold(cat, list(ents) + laid, [], [], laid, left, right,
+                                        {"L": {"l"}, "R": {"r"}}, pair.goals,
+                                        paired=pairs.paired_starts(job))
+            if ok:
+                return laid, (f"a straight belt of both lanes, {len(laid)} carriers (paired at "
+                              "its port)")
+            straight_why = f"a straight belt would not keep the lanes ({bad})"
+        # the lane search from the paired port: the left net's tree starts there holding both
+        # lanes, the right net's makers attach to it where the lanes come out right
+        got, how = pairs.route(cat, job, ents, frames, js, box, limit, terrain, avoid, spans,
+                               allow)
+        if got is not None:
+            return got, f"{how}; from its paired port by the lane search: {straight_why}"
+        return None, f"its two lanes come in paired: {straight_why}; the lane search: {how}"
     blocked = (_ground(cat, ents, frames, js, net, terrain, box)
                | (set(avoid) - set(job.ends()))) - set(promoted)
     spans = _ug_spans(cat, ents) if spans is None else spans

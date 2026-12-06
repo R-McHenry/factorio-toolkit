@@ -93,6 +93,50 @@ paste -sd' ' | sed ...`. The fields it pulled most were `research` (26), `ghosts
 one table, with `--grep` lines (such as the capital reads) printed before it. The parser reads all
 11,725 minute lines of the run's log.
 
+
+**The labs' jam: a paired belt with makers on it.** The player's first bus science cell
+(`dbus/sci.fk`, a3d23f9) jammed: red and green science both landed on lane 2 of the pack belt,
+lane 1 stayed empty, and the labs waited for red behind green. All 11 makers stood in one row on
+one side of the belt, and the cell declared `lanes red | grn`; the router said "a straight belt of
+both lanes … (paired at its port)". `report_checks` did print `LANE-MIX … automation-science-pack
+reaches its right lane (46 carrier lanes)`, but the player's builds grep only the summary line
+("(4 check lines)"). The player found the jam in the game with `inspect --carrying`, and fixed it
+by putting red and green on opposite sides.
+
+The cause was in the router. A pair whose belt comes in paired at a port took the stack cells'
+shortcut from release 2.0.49: `_prejoined` merged both halves' makers into one list (dropping which
+lane each fills), and `_straight` laid one belt and handed each machine on where it stood, with no
+lane trace. Rory's intent there was a straight belt of a pass-through in a tightly packed cell. The
+full pair router (`pairs.route`, the lane search) traces lanes and would have laid it right, but it
+could not start from a paired port ("no driver"). So it never saw a pair whose items come in
+through a port, and the shortcut also caught pairs with makers inside.
+
+Now (exp10, Rory: the router should route a cell with an input port, an output port and any
+number of machines that take from or put onto either net):
+- **The straight belt is traced** (`pairs._lanes_hold`, the router's lane judge) and laid only
+  when every lane holds its own net's items.
+- **Otherwise the lane search routes the pair from its paired port.** The left net's tree starts
+  there holding both lanes (`pairs.paired_starts`, `lane_job`). The right net's makers attach to it
+  where the lanes come out right, by a stub side-loading onto the near lane, a long-handed reach
+  across, or a drop. A right net with nothing of its own inside is carried (`LaneJob.carried`).
+- **A straight line that only other nets' carriers block** is still failed, so the group retry
+  lifts them and lays it first, as before. Bare ground plus a lane trace decide which case it is.
+- **Two bugs found on the way.**
+  - `lanesearch._tree_entries` cached each trial by tile and lane but not by the feed's side, so a
+    tree holding another net's lane found no entry from its good side.
+  - `pairs.merge` left a half made there (a sealed cell's pass-through) without its net's items,
+    so the lane judge traced "no items".
+
+Measured:
+- **The old cell (a3d23f9):** the pack belt goes by the lane search ("sci/0/red on the left lane,
+  sci/0/grn on the right", 24 trunk belts and 10 underground ends) and the bus stays a straight
+  belt. LANE-MIX 2 → 0, with 22 of 24 nets connected (the 2 left, `bfe`/`bcu`, failed the same way
+  before).
+- **A test cell with makers of both items on both sides:** 4 of 4 nets. A one-tile stub
+  side-loads from the north, and a long-handed inserter reaches across onto the other side's stub.
+- **The player's current `dbus` and `v16src/game` as they stand:** 22/22 and 1026/1026 connected.
+- `tests/test_paired_drivers.py` fails both cases on the base commit.
+
 ## Seen, not changed
 
 - **One brick short** (tx 2810: 99 walls from a 500-brick bill): 99 x 5 = 495 used plus 4 left

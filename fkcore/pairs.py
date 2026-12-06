@@ -50,6 +50,11 @@ def merge(flat, js):
         pair = js.pop(key, None) or routemod.NetJob(key)
         left = js.pop(a, None) or routemod.NetJob(a)
         right = js.pop(b, None) or routemod.NetJob(b)
+        # exp10: a part made here (no job of its own: a sealed cell's paired pass-through) still
+        # carries its net's items, which the lane judge traces
+        for p, n in ((left, a), (right, b)):
+            if not p.items and n in flat.nets:
+                p.items = tuple(flat.nets[n].items)
         job = routemod.NetJob(key)
         for part in (left, right, pair):
             job.starts += part.starts
@@ -204,6 +209,16 @@ _MEETS = 4           # meet points tried per order, from ``joins``
 A_, B_ = 1, 2        # the ids of a pair's nets in its LaneJob (left, right)
 
 
+def paired_starts(job):
+    """exp10: the belt ends where a pair comes in already paired, A on the left lane and B on
+    the right (a paired ``in`` port, or a port both nets name as a driver): [(tile, heading)]."""
+    left, right, pair = job.parts
+    if pair.starts:
+        return [(t, h) for t, h in pair.starts]
+    rs = {(tuple(t), h) for t, h in right.starts}
+    return [(t, h) for t, h in left.starts if (tuple(t), h) in rs]
+
+
 def lane_job(job, cat=None, flip=False):
     """A pairs NetJob (parts (left, right, pair)) as a ``lanesearch.LaneJob``: ids 1 (left) and 2
     (right), their belt ends carrying themselves on both lanes, their machine drivers, the pair's
@@ -240,10 +255,19 @@ def lane_job(job, cat=None, flip=False):
         nets, ids = [job.net], {A_}
         k_of = {key: routemod._link_k(job.net, dst=key) for key, _r in pair.taps}
     else:
-        starts = {A_: [(t, h, (A_, A_)) for t, h in left.starts],
-                  B_: [(t, h, (B_, B_)) for t, h in right.starts]}
+        # exp10: a paired port is one belt end holding A on the left and B on the right: the
+        # left net's start, both lanes as they come; B's items ride on it from there (B is
+        # carried when nothing of its own drives it), and B's own makers attach to that belt
+        both = paired_starts(job)
+        bt = {(tuple(t), h) for t, h in both}
+        lst = [(t, h) for t, h in left.starts if (tuple(t), h) not in bt]
+        rst = [(t, h) for t, h in right.starts if (tuple(t), h) not in bt]
+        starts = {A_: [(t, h, (A_, B_)) for t, h in both] + [(t, h, (A_, A_)) for t, h in lst],
+                  B_: [(t, h, (B_, B_)) for t, h in rst]}
         sources = {A_: drops(left, left.net), B_: drops(right, right.net)}
-        need = (A_ if left.drivers() else ls.EMPTY, B_ if right.drivers() else ls.EMPTY)
+        need = (A_ if left.drivers() or both else ls.EMPTY,
+                B_ if right.drivers() or both else ls.EMPTY)
+        carried = {B_} if both and not rst and not right.sources else set()
         nets = [left.net, right.net]
         ids = {i for i, n in ((A_, need[0]), (B_, need[1])) if n != ls.EMPTY}
         # one inserter picks both lanes: the tap's hands carry what both nets bring the machine
@@ -260,13 +284,15 @@ def lane_job(job, cat=None, flip=False):
         if part.starts:
             return (me, me)
         return (ls.EMPTY, me) if flip else (me, ls.EMPTY)
+    if job.wide or job.pin:
+        carried = set()
     goals = [ls.Fixed(f"g{i}", t, h, need_of(t, h)) for i, (t, h) in enumerate(pair.goals)]
     goals += [ls.Tap(key, rect, ids, k_of[key], routemod._HANDS[-1], need=need)
               for key, rect in pair.taps]
     if not goals:
         return None, "no belt goal or tap"
     return ls.LaneJob(nets, starts, sources, goals, hands=routemod._HANDS[-1], hands_of=hands_of,
-                      rates=dict(job.rates), cap=cap), ""
+                      rates=dict(job.rates), cap=cap, carried=carried), ""
 
 
 def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spans=None,
@@ -303,8 +329,9 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
         if not p.items:
             p.items = job.items
     one = job.wide or job.pin
+    both = [] if one else paired_starts(job)
     meets = [None]
-    if not one and left.drivers() and right.drivers():
+    if not one and not both and left.drivers() and right.drivers():
         meets += joins(grid, left, right, pair, job.ends())[:_MEETS]
     best, why = None, None
     # an end of one net alone whose net comes from machines wants it on the lane their drops
@@ -315,7 +342,8 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
         lj, why0 = lane_job(job, cat, flip)
         if lj is None:
             return None, why0
-        for order in ([(A_,)] if one else [(A_, B_), (B_, A_)]):
+        # a paired port is the left net's start: that net first, B's makers onto its belt
+        for order in ([(A_,)] if one else [(A_, B_)] if both else [(A_, B_), (B_, A_)]):
             for hub in meets:
                 goals = list(lj.goals)
                 if hub is not None:
@@ -343,10 +371,10 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
         ok, bad = _lanes_hold(cat, list(ents) + laid, parts["l"] + parts["r"], [], parts[""],
                               part, part, need, pair.goals)
     else:
-        need["L"] = {"l"} if left.drivers() else set()
-        need["R"] = {"r"} if right.drivers() else set()
+        need["L"] = {"l"} if left.drivers() or both else set()
+        need["R"] = {"r"} if right.drivers() or both else set()
         ok, bad = _lanes_hold(cat, list(ents) + laid, parts["l"], parts["r"], parts[""], left,
-                              right, need, pair.goals)
+                              right, need, pair.goals, paired=both)
     if not ok:
         return None, f"lanes: {bad}"
     return laid, _text(job, res, hub, parts)
@@ -472,7 +500,7 @@ def _clip(ents, laid, cat, margin=4):
 
 
 
-def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()):
+def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=(), paired=()):
     """Does the lane trace put A's items, and only A's, on the left lane and B's on the right at
     every place the trunk hands to a consumer? -> (ok, reason).
 
@@ -496,9 +524,21 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
         loading inserters move only them, a port it starts at puts them on (or what the unit
         behind the port was traced to put there)."""
         seeds, makes, filters = [], {}, dict(filters0)
+        pt = {(tuple(t), h) for t, h in paired}
+        for t, h in paired:
+            # exp10: a paired port puts A's items on the left lane and B's on the right
+            back = (int(t[0]) - routemod._DX[h], int(t[1]) - routemod._DY[h])
+            key = g.at.get(back)
+            if (key, "L") not in lg.nodes:
+                key = g.at.get((int(t[0]), int(t[1])))
+            if key is not None:
+                seeds += [((key, "L"), frozenset(what(part_a))),
+                          ((key, "R"), frozenset(what(part_b)))]
         for part in (part_a, part_b):
             mine = frozenset(what(part))
             for t, h in part.starts:        # the belt end that feeds the part's first tile
+                if (tuple(t), h) in pt:
+                    continue
                 back = (int(t[0]) - routemod._DX[h], int(t[1]) - routemod._DY[h])
                 feed = getattr(part, "feeds", {}).get(back)
                 key = g.at.get(back)

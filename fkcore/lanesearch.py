@@ -138,8 +138,12 @@ class LaneJob:
     [(key, rect)]} the driver machines (drops), ``goals`` [Fixed | Tap]."""
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
-                 rates=None, cap=None):
+                 rates=None, cap=None, carried=()):
         self.nets = list(nets)
+        #: exp10: ids that come in on another net's start (a paired port: one belt end holding
+        #: (A, B)) and have no driver of their own: their items are on the job's belt already, so
+        #: their tree is empty, not missing
+        self.carried = frozenset(carried)
         self.starts = {i: list(v) for i, v in (starts or {}).items()}
         self.sources = {i: list(v) for i, v in (sources or {}).items()}
         self.goals = list(goals)
@@ -159,7 +163,7 @@ class LaneJob:
 
     def with_goals(self, goals):
         return LaneJob(self.nets, self.starts, self.sources, goals, self.hands, self.hands_of,
-                       self.rates, self.cap)
+                       self.rates, self.cap, self.carried)
 
     def rungs(self, key=None):
         """[hands] to try in turn for a driver: the short ones, then all of them; a source in
@@ -970,7 +974,10 @@ def _tree_entries(tree, goals):
     trials = {}
 
     def ok_on(s, src, ln):
-        key = (s, ln)
+        # exp10: by the feed's side too: a side-load lands on the near lane, so the same lane in
+        # from the north and from the south are two trials (one key took the first side's verdict
+        # for both, and a tree holding another net's lane found no entry from its good side)
+        key = (s, src, ln)
         if key not in trials:
             ln_in = [EMPTY, EMPTY]
             ln_in[ln] = me
@@ -1759,6 +1766,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     left = job.goals_of(me)
     problems = []
     if not drivers:
+        if me in getattr(job, "carried", ()):
+            return tree, []
         return tree, [f"{name}: no driver"]
     first = True
     tree.pending = len(drivers) > 1
