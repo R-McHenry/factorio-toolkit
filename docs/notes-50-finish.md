@@ -964,3 +964,139 @@ summary, no difference reported.
   as flaky).
 - A report may carry a new note "short: X gets half of what its hands had (a splitter is the
   only way on to the net's next end)".
+
+## W11
+
+Hosts in production: other nets' carriers, template belts, the shared hand. Built from
+7147a7c (W10).
+
+### What was built
+
+- **`fkcore/unitroute.py`**
+  - `World(cat, flat, js, flow_of)`: what a build knows that a host is read against (per net
+    its items and consumer machines, per machine what it takes and makes, every net's driver
+    belt ends and belt end goals).
+  - `HostView(world, ents, box, nets)`: one ground of one unit. `view(net)` ->
+    `lanesearch.Hosts` or None. The lanes come from one lane trace of the ground
+    (`connect.graph`, `lanes.build`, `lanes.contents`: what the machines make and the driver
+    belt ends carry), never from a `net=`. A route carrier of another net of the unit is
+    EMPTY on a lane nothing flows on, this net's own id where only its items flow, FOREIGN
+    otherwise; everything else that stands is FOREIGN; the net's own carriers are left out.
+    `_picks` reads every hand that picks off a belt: `poison` (it would take this net's item
+    into a machine that is no consumer of it, or onto a belt), `lent` (into a consumer of
+    this net: the shared hand). `no_pick`: the tiles where a consumer of this net would take
+    another net's item. `ends`: other nets' belt end goals. `alias`: the template belts of
+    the net's own behind its belt end, up to the first tile a hand picks from, only where
+    the net's flow is known to fit one lane. No hosts for a unit frame over `HOST_MAX` (1500)
+    entities.
+  - `HostView.mixes(net, laid)`: the same rules judged again on the lane trace of the ground
+    with the route on it, before a route that rode is kept.
+  - `Ride` (belts with the lanes ridden, lent hands, shared machine-to-machine hands, the
+    host nets, `need`: each host carrier as it stood, `stretches()`), `ride_tag`,
+    `with_rider`, `hands_of` (moved from `route._ridden`), `route_net_of`.
+  - `UnitState.rides`, `riders_of`, `stale`, `moves`; `land(net, got, how, ride)`; `holds(...,
+    riding)` leaves the host tiles a rider points into or picks off out of what it forbids.
+  - `negotiate(..., can_ride)`: the search may answer `(carriers, how, ride)`. A unit whose
+    rounds settled at once is tightened over the nets with something to ride; `tighten` skips
+    a net that is ridden and a net no route moved under since its last search; `ordered`
+    restores rides with the routes; riders whose host moved are routed again at the end.
+- **`fkcore/lanesearch.py`**: `Hosts(list)` (rows plus `ends`, `poison`, `lent`, `no_pick`,
+  `owner`, `spare`, `alias`); `Host.owner/spare/ends/poison`; `_usable` (only tiles an entry
+  may land on and the chain on from them, and only chains that pass somewhere a ride can end:
+  a tile within a long hand's reach of one of the job's machines, a lent hand, an alias);
+  `_down_ok` refuses a chain with a foreign belt end or a poison pick; `_host_entries` never
+  enters a foreign root straight from behind; `Tap.lent`, `Tap.no_pick`, `Tap.have` counts
+  lent hands, `Tap.borrowed`; a Fixed goal is met on its alias tiles; the heuristic keeps the
+  belt price with hosts and heads for the nearest of goals, entries and tiles beside a host.
+- **`fkcore/route.py`**: `_lane_job` hands `ctx.hosts(net)` to `lanejob.run` for a plain net
+  and leaves `job.ride`; `_route_in` lets the rider's last belt point into the belts it rides;
+  in `_route_layout`: `search` (one search with hosts and shared hands, `mixes` checked, a
+  failed or mixing hosted search done again with none), `host_view`, `unit_view`, `rider`,
+  `shares`, `ridable(net, on)`, `stands` (a proposed route's hosts as they were); a host is
+  laid before its riders; `_Dressing` writes riders into host carriers and takes them out
+  again (`_repair` undresses a net it takes up); one `shared` line per stretch of belt ridden
+  and per hand shared; `Routed.rides`.
+- **`fkcore/connect.py`**: `_hand_leaves`: a hand that picks from a belt of two nets is no
+  SPILL where the machine it drops into has a recipe that takes none of the other net's items.
+- **`fkcore/design.py`**: `rides:` in the net file (`net_text`, `write_net`, `read_net`),
+  `fk status NET` prints `rides:` and `ridden by:`.
+- **`fkcore/flow.py`**: `_write_nets` writes `rides`; a pinned net whose host is not pinned
+  is laid again ("its host X is laid again").
+- **`fkcore/ladder.py`**: `RouteCtx.hosts`, `hosted()`.
+- **`native/fkroute`** 0.5.6 (`lane.rs`: host tiles in the heuristic), `_LEG_NEEDS` (0, 5, 6),
+  rebuilt with `python tools\native_build.py`. `compiled.ROUTER` is `5.0-w11`.
+- **`tests/data/mall-shared.fk`**: the retired `keep=` parameters taken off, so it elaborates.
+
+### What was deleted
+
+- `route._ridden` (now `unitroute.hands_of`), `route._with_rider` (now
+  `unitroute.with_rider`), the `riders` dict of `_route_layout` (now `_Dressing`).
+- `lay_net`'s rule that a net with a ridable hand drops its negotiated route: with sharing on
+  the shared hand is offered inside the negotiation's hard-ground searches.
+- The ride-price heuristic scale for a search with hosts (`min(ride, per)`).
+
+### What is left, and why
+
+- **mall-shared: fe does not ride gear's belt.** It routes 9 of 9 with fe riding cu's belt
+  and green riding fe's belt (three hands shared). Which host a net rides is the search's
+  choice on the ground the nets before it left; the test asserts 9 of 9 with iron on a
+  shared belt, not the pair the bar names.
+- **No `unchosen` check line.** Nothing in the code prints one. A ride is refused at route
+  time by `HostView.mixes`; the tally can show 0 `unchosen` lines only because none exists.
+- **Pairs, wide nets, pins, seeded nets, growth (`standing`), many-to-many nets and pipes get
+  no hosts.** They still share machine-to-machine hands as before.
+- **Soft rounds ride only the hard ground.** Another net's route becomes a host in `settle`,
+  `tighten`, `ordered` and `lay_net`. A lane lost is not a clash yet (W12).
+- **A twin or stored unit carries no ride record**: its carriers come dressed, but
+  `Routed.rides` and the `shared` lines list only nets searched this build.
+- **A kept host keeps a rider's name on its lane** when the rider is laid again and no longer
+  rides it; the next search reads that lane as the rider's own.
+- **A hosted search sometimes fails where the plain one routes** (bench mall_cell, net `fee`);
+  `search` then runs the plain one. Not looked into.
+- **A ride ends only at a hand or an alias.** `_usable` drops a chain that passes none, so
+  riding a belt to its end and walking on (LEAVE) is not offered.
+- **Share off is not byte-for-byte W10 in two places**: `connect._hand_leaves` judges for
+  every build, and the kernel is 0.5.6 (its heuristic differs only when hosts are passed).
+
+### Python-only moves
+
+- The alias goal hit (`_leg_py`, `_extend_rides`): a job with an alias runs its legs in Python.
+- `_usable`, `Hosts`, `Tap.lent` / `no_pick` / `borrowed`: set up before the leg, data to it.
+- The foreign-root rule in `_host_entries` (entries are computed in Python and passed).
+- The tap goal's `no_pick` refusal (`_tap_goal`, the kernel's Python callback).
+
+### Tests
+
+- New `tests/test_unit_hosts.py` (12 tests, about 3 s; listed in `tools/router_tests.py`).
+- `tests/test_template_frames.py`: `test_a_feed_belt_is_entered_upstream_of_its_hands` added.
+- `tests/test_direct_share.py`: `test_a_rider_that_loses_its_hand_is_not_lost` patched
+  `route._with_rider`, which is gone; it patches `route.unitroute.with_rider` now.
+- Run here: those three files, also under `FK_NATIVE=check` and `test_unit_hosts` under
+  `FK_NATIVE=0`; all pass. No other test was run.
+
+### Bench
+
+`python tools\route_bench.py --short`:
+
+- before (7147a7c): 19/19 routed and connected, 14/19 at full rate, 11.7 s of 97 s; root
+  shortfalls 3 design-bound, 1 router-bound, 16 following.
+- after: 19/19 routed and connected, 14/19 at full rate, 9.2 s of 97 s (9 to 12.5 s over
+  four runs); the same shortfall line.
+- carriers that moved: drills 54 -> 51 (fuel joins the smelter row's feed belt from the
+  side), row12 220 -> 201 (gear rides copp's belt and nine of its hands), mall_cell 158 ->
+  161 (cio rides fee's belt). row12 takes 2.3 to 2.9 s of its 5 (1.8 before); one run under
+  load read 4.93.
+
+### What the test stage should show
+
+- `tests/test_unit_hosts.py`, `tests/test_template_frames.py`, `tests/test_direct_share.py`
+  green.
+- The tally: 0 leaks. Carrier counts move wherever a net rides; share off should give the
+  W10 tally, subject to the two points above.
+- A test pinned to a carrier count of a multi-net unit, to a `net=` of one name on a route
+  belt, or to the number of searches in `tighten` may read differently; a pin on row12 (220),
+  drills (54) or mall_cell (158) reads 201, 51, 161.
+- Unit keys and route memo keys change with ROUTER `5.0-w11`; `fkroute.pyd` must be the 0.5.6
+  build (an older kernel runs every leg in Python).
+- The three tests red before this item (`test_driver_side`, `test_route_promote`,
+  `test_layout.LoopTest`) were not touched.

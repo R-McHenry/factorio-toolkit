@@ -244,7 +244,7 @@ class NetJob:
     feeds: dict = field(default_factory=dict)   # 53-lanetrace: {tile: {"L", "R": items}} a
     #                                          sealed unit's out-port puts on the belt there
     # Rory 11-11: {(driver, consumer): net} the pairs another net's hand (laid this run, or
-    # standing) already joins (``_ridden``): the net rides on it instead of laying its own; not
+    # standing) already joins (``unitroute.hands_of``): the net rides on it instead of laying its own; not
     # part of the signature
     shared: dict = field(default_factory=dict)
 

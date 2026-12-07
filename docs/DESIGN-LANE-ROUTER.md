@@ -193,8 +193,8 @@ every consumer. A driver with links into every consumer needs no belt. A consume
 driver links into needs none either. The belt tree is searched for the rest, from the drivers
 and to the consumers that some pair still leaves apart. A link between two ends that the tree
 joins anyway is not laid (that was `_direct_plan`'s `keep`). A pair whose hand another net laid
-(`NetJob.shared`, `route._ridden`) counts as linked and lays nothing. It is step 3's host in
-miniature.
+(`NetJob.shared`, `unitroute.hands_of`) counts as linked and lays nothing. It is step 3's host in
+miniature (the finish's W11: the same record as a ridden belt, `unitroute.Ride.hands`).
 
 **How many.** The count of a link comes from its flow: `ceil(flow / rate)`, where `rate` is what
 one hand of that name carries at the force's hand sizes (`lanes.inserter_rate`, taking off a belt
