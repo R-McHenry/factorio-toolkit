@@ -126,6 +126,7 @@ FILE_AREAS = {
     "fkcore/design.py": ["flow"],
     "tools/hourglass.py": ["m2m"],
     "tools/route_engines.py": [], "tools/route_bench.py": [], "tools/shortfall.py": [],
+    "tools/route_done.py": [],
     "tools/router_tests.py": [], "tools/router_test_times.json": [],
 }
 

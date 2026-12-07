@@ -14,10 +14,12 @@ tool prints the distance to each as one whole number, 0 when the target is met:
    could not read.
 2. **router-bound**: router-bound shortfalls at zero or each one named. The number is the
    router-bound root shortfalls of the tally and of the bench (``tools/shortfall.py``: a root is
-   a row that does not follow from another) that nobody has put a reason to. A reason is put
+   a row that does not follow from another) that nobody has put a reason to (a net its test
+   makes fail is not one). A reason is put
    by hand in ``tools/baselines/route_done-named.json`` ({"SOURCE#BUILD NET:ITEM": "why it
    stays"}; the file is not there until the first one is). Roots that name no element are
-   printed apart: the classifier is meant to keep that at 0.
+   printed apart: the classifier is meant to keep that at 0. So is the count of distinct
+   connectors the roots name (one hand at capacity is often the root of several nets' rows).
 3. **carriers**: carriers per example at or below 4.3.0. The number is the examples whose
    belts + underground ends + splitters are above the baseline's
    (``tools/baselines/route_engines-4.3.0-carriers.json``, made at ``cf7bdb6``). Inserters are
@@ -179,7 +181,9 @@ def nets_distance(tally):
 
 
 def roots_distance(tally, bench, named):
-    """Target 2 -> {n, tally, bench, named, unnamed, roots: [{id, text, element, named}]}."""
+    """Target 2 -> {n, tally, bench, named, unnamed, elements, roots: [{id, text, element,
+    named}]}. ``elements``: the distinct connectors the roots name (one hand at capacity is
+    often the root of several nets' rows)."""
     sys.path.insert(0, HERE)
     import shortfall
     roots = []
@@ -188,10 +192,13 @@ def roots_distance(tally, bench, named):
         if r.get("verdict") != "router" or shortfall.follows(r):
             return
         roots.append({"id": rid, "where": where, "text": shortfall.line(r),
-                      "element": bool(shortfall.named(r)), "named": named.get(rid)})
+                      "element": bool(shortfall.named(r)), "named": named.get(rid),
+                      "at": (rid.rsplit(" ", 1)[0], (r.get("binding") or {}).get("key") or rid)})
 
     for f in tally.get("short") or []:
         for r in f.get("rows") or []:
+            if r.get("by") == "not routed" and (f["source"], r["net"]) in ASKED_TO_FAIL:
+                continue                  # the net its test makes fail: target 1 leaves it out
             take(f"{f['source']}#{f['build']} {r['net']}:{r['item']}", r, "tally")
     for j in bench.get("jobs") or []:
         for r in j.get("short") or []:
@@ -202,6 +209,7 @@ def roots_distance(tally, bench, named):
             "bench": sum(1 for r in roots if r["where"] == "bench"),
             "named": sum(1 for r in roots if r["named"]),
             "unnamed": sum(1 for r in roots if not r["element"]),
+            "elements": len({r.pop("at") for r in roots}),
             "stale": sorted(set(named) - {r["id"] for r in roots}), "roots": roots}
 
 
@@ -244,8 +252,8 @@ def report(tally, bench, base, named, verbose=False, echo=print):
         echo(f"     {t}")
     n2 = roots_distance(tally, bench, named)
     echo(f"2. router-bound  {n2['n']:>4}   {n2['tally']} roots in the tally, {n2['bench']} in "
-         f"the bench; {n2['named']} with a reason put to them; {n2['unnamed']} that name no "
-         "element")
+         f"the bench, at {n2['elements']} places; {n2['named']} with a reason put to them; "
+         f"{n2['unnamed']} that name no element")
     for r in n2["roots"]:
         if verbose or not r["element"]:
             echo(f"     {r['id'].rsplit(' ', 1)[0]}: {r['text'][:230]}"
