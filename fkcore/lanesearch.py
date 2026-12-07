@@ -529,6 +529,11 @@ class LaneTree:
     def touch(self):
         self._tiles = None
 
+    def overlaps(self):
+        """The tiles two of the tree's own carriers share (a belt, an underground end, a
+        splitter's half, an inserter): a tree may lay nothing over itself. -> sorted tiles."""
+        return sorted(t for t, owners in self.tiles().items() if len(set(owners)) > 1)
+
     def free(self, t):
         return (not self.grid.blocked(t) and t not in self.tiles() and t not in self.reserved
                 and t not in self.blocked_extra and t not in getattr(self.grid, "soft", ()))
@@ -1578,7 +1583,10 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
     """``_leg``, refusing a path that runs over its own start's inserter (a drop's hand tile is
     not laid until the leg is: the mall's mall_out looped back over it, a belt and an inserter
     on one tile). Such a start is dropped and the leg searched again; the kernel and Python
-    return the same path, so they drop the same starts."""
+    return the same path, so they drop the same starts. The same for a splitter cut into the
+    tree (``_tree_starts``): its half beside the belt is not laid until the leg is either, and a
+    leg out of it that turns back over that half laid a belt and a splitter on one tile
+    (redgreen's iron once template frames were ground)."""
     starts = list(starts)
     while starts:
         got = _leg(sp, starts, targets, limit)
@@ -1586,13 +1594,18 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
             return None
         path = got[0]
         how = hows.get(path[0][0], ())
+        held = None
         if how and how[0] in ("drop", "drop_attach", "drop_host"):
+            held = tuple(how[1])
+        elif how and how[0] == "split":
+            held = steiner.Tree.split_tiles(how[1], how[2])[1]
+        if held is not None:
             tiles = {(p[0], p[1]) for p, _m in path}
             tiles |= {(p[0] - DX[p[2]], p[1] - DY[p[2]]) for p, m in path if m == STUB}
             # a tap met on the way may pick from that hand's tile too, which the leg could not
             # see taken (bench mall_cell's cue: ki's tap "met" with no inserter laid)
             goal = sp.goals[got[1]] if got[1] >= 0 else None
-            if tuple(how[1]) in tiles or (isinstance(goal, Tap) and tuple(how[1]) in {
+            if held in tiles or (isinstance(goal, Tap) and held in {
                     g[0] for g in goal._sink.pick([p[:4] for p, _m in path], sp.tree)}):
                 starts = [s for s in starts if s[0] != path[0][0]]
                 continue
@@ -1820,8 +1833,8 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None):
             t.taps += got
             t.reserved |= {g[0] for g in got}
     t.touch()
-    if not t.propagate() or not t.goals_ok(goals):
-        return None
+    if t.overlaps() or not t.propagate() or not t.goals_ok(goals):
+        return None                        # (a tree lays nothing over itself: ``overlaps``)
     return t
 
 
@@ -2077,8 +2090,8 @@ def _detach(tree, i, goals):
     t.taps = [g for g in t.taps if g[3] != name]
     t.reserved = {g[0] for g in t.taps} | {d_[0] for d_ in t.drops}
     t.touch()
-    if not t.propagate() or not t.goals_ok(goals):
-        return None
+    if t.overlaps() or not t.propagate() or not t.goals_ok(goals):
+        return None                        # (a tree lays nothing over itself: ``overlaps``)
     return t
 
 
@@ -2219,8 +2232,8 @@ def _detach_driver(tree, n, goals):
     t.reserved = {g[0] for g in t.taps} | {d_[0] for d_ in t.drops}
     del t.joined[n]
     t.touch()
-    if not t.propagate() or not t.goals_ok(goals):
-        return None
+    if t.overlaps() or not t.propagate() or not t.goals_ok(goals):
+        return None                        # (a tree lays nothing over itself: ``overlaps``)
     return t
 
 
@@ -2372,6 +2385,9 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         short = [goals[i].name for s, i in tree.sink_at.items()
                  if not tree.copy().goals_ok(goals, strict=True)]
         problems.append(f"{name}: its drivers do not fill the lanes {sorted(set(short))} ask")
+    ov = tree.overlaps()
+    if ov:              # every step refuses such a tree; a net is never routed over itself
+        problems.append(f"{name}: two of its carriers share {ov[0][0]},{ov[0][1]}")
     return tree, problems
 
 
