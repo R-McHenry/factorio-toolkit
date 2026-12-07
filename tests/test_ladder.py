@@ -356,8 +356,8 @@ class KeptTest(_Fresh):
     def under(self):
         real = route._sizing
 
-        def low(flat, cat, *, ctx):
-            need, hand = real(flat, cat, ctx=ctx)
+        def low(flat, cat, *, ctx, **kw):
+            need, hand = real(flat, cat, ctx=ctx, **kw)
             return {k: v * 0.4 for k, v in need.items()}, hand
         return mock.patch.object(route, "_sizing", low)
 

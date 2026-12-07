@@ -1637,18 +1637,24 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
                                       and not (pre and n.startswith(pre))]
     j = UnitJudge(flat, cat, rr, unit, nets, cx, checks)
     j.route_ctx = ctx
-    for net in (flat.nets if nets is None else nets):
-        for item in flat.nets[net].items:
-            per = design_asks(flat, rr, net, item, cat)
-            if per:
-                j.asks[(net, item)] = sum(a for _k, a, _g in per)
-                j.got[(net, item)] = sum(g for _k, _a, g in per)
     for key, items in (rr.ports or {}).items():
         nids = [(key, t) for t in ("", "L", "R") if (key, t) in rr.lg.nodes]
         for item, (way, asked) in items.items():
             table = rr.res.supplied if way == "in" else rr.res.delivered
             j.ports.setdefault(key, {})[item] = (
                 way, asked, sum(table.get(n, {}).get(item, 0.0) for n in nids))
+    for net in (flat.nets if nets is None else nets):
+        for item in flat.nets[net].items:
+            per = design_asks(flat, rr, net, item, cat)
+            # a port of the boundary that takes the net's items is one of its consumers here,
+            # asked what the design asks through it (a module's output net, a feed into a nested
+            # unit): the net's rate is the same row the climb and the boundary row read
+            per += [(k, a, g) for k, i in flat.nets[net].consumers if i == item
+                    for way, a, g in [j.ports.get(k, {}).get(item, (None, INF, 0.0))]
+                    if way == "out" and a != INF]
+            if per:
+                j.asks[(net, item)] = sum(a for _k, a, _g in per)
+                j.got[(net, item)] = sum(g for _k, _a, g in per)
     j.secs = time.perf_counter() - t0
     return j
 

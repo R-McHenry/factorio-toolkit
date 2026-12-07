@@ -72,5 +72,43 @@ class StackTest(_Fresh):
         self.assertEqual(self.r.shorts, [])
 
 
+class PortNetTest(_Fresh):
+    """A net whose only consumer is a port is climbed like any other: its rate is the port's."""
+
+    def test_a_module_output_net(self):
+        src = """
+module M size 14x8 {
+  port st_out : out stone @e4
+  q = Chest<requester, item=stone, rate=5/s> @(2, 4)
+  net st: q -> st_out
+}
+m = M @(2, 2)
+box = Chest<provider, rate=5/s> @(26, 6)
+net so: m.st_out -> box
+"""
+        with under():
+            _f, r = build(src)
+        self.assertEqual([s.net for s in r.shorts], [])
+        self.assertTrue(any(c.startswith("climb: m/st:stone rung 1: ") and
+                            "kept (2.50 -> 5.00/s)" in c for c in r.climbs), r.climbs)
+
+    def test_a_feed_into_a_module(self):
+        src = """
+module M size 14x8 {
+  port st_in : in stone @w4
+  box = Chest<provider, rate=5/s> @(10, 4)
+  net st: st_in -> box
+}
+q = Chest<requester, item=stone, rate=5/s> @(2, 6)
+m = M @(12, 2)
+net si: q -> m.st_in
+"""
+        with under():
+            _f, r = build(src)
+        self.assertEqual([s.net for s in r.shorts], [])
+        self.assertTrue(any(c.startswith("climb: si:stone rung 1: ") and
+                            "kept (2.50 -> 5.00/s)" in c for c in r.climbs), r.climbs)
+
+
 if __name__ == "__main__":
     unittest.main()
