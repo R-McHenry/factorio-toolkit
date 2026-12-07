@@ -1044,7 +1044,7 @@ _ARMS = None
 INF_RATE = float("inf")
 
 
-def _link_k(net, src=None, dst=None, need=None):
+def _link_k(net, src=None, dst=None, need=None, cap=TAPS_MAX):
     """How many inserters one link of ``net`` needs: what flows through it (the lesser of what
     machine ``src`` puts on the net and what ``dst`` takes from it; ``need`` when given) over what
     one hand of the best the force can build carries, 1 to TAPS_MAX. 1 when nothing is known."""
@@ -1052,7 +1052,8 @@ def _link_k(net, src=None, dst=None, need=None):
                                           _NEED.get((net, dst, "in"), INF_RATE))
     if not _HAND or not 0 < r < INF_RATE:
         return 1
-    return max(1, min(TAPS_MAX, math.ceil(r / _HAND - 1e-9)))
+    k = max(1, math.ceil(r / _HAND - 1e-9))
+    return k if cap is None else min(cap, k)
 
 
 def _sizing(flat, cat):
@@ -1112,7 +1113,12 @@ def _tap_counts(flat, cat, need=None, hand=None):
         want = {}
         for key, item in net.consumers:
             m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item) or key in mall:
+            if m is None or cat.is_fluid(item):
+                continue
+            if key in mall:
+                # a mall runs as fast as its chests empty, one hand of whatever kind through
+                # each link: no flow of its own, so the search lays one hand (5.0 step 2: a
+                # flow of one fast hand made a long hand a third of the link: 3 long hands)
                 continue
             r = m.needs.get(item, 0.0) * model.util.get(key, 1.0)
             if not r and m.sink:         # a chest at a net's end: its share of what reaches sinks
@@ -1125,7 +1131,9 @@ def _tap_counts(flat, cat, need=None, hand=None):
                 want[(key, "in")] = want.get((key, "in"), 0.0) + r
         for key, item in net.drivers:
             m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item) or key in mall:
+            if m is None or cat.is_fluid(item):
+                continue
+            if key in mall:
                 continue
             r = m.makes.get(item, 0.0)
             if r >= INF_RATE:
@@ -1483,8 +1491,23 @@ def _passes():
 
 
 def _link_ks(job):
-    """{(driver key, consumer key): inserters} every machine pair's link count (``_link_k``)."""
-    return {(sk, tk): _link_k(job.net, sk, tk) for sk, _r in job.sources for tk, _t in job.taps}
+    """{(driver key, consumer key): inserters} every machine pair's link count: what flows
+    through the link over one hand (``_link_k``), with no cap (5.0 step 2)."""
+    return {(sk, tk): _link_k(job.net, sk, tk, cap=None) for sk, _r in job.sources
+            for tk, _t in job.taps}
+
+
+def _hand_rates(cat):
+    """({hand: items/s off a belt}, {hand: items/s onto a belt}) for the hands the router lays
+    (``_HANDS``), at the force's hand sizes (``_HAND_SIZE``): the rate of each link the lane
+    search lays (5.0 step 2)."""
+    from . import lanes as lanesmod
+    hsize, bsize = _HAND_SIZE
+    names = _HANDS[-1]
+    take = {n: lanesmod.inserter_rate(n, hsize, bsize, cat=cat) or 0.0 for n in names}
+    put = {n: lanesmod.inserter_rate(n, hsize, bsize, onto_belt=True, cat=cat) or 0.0
+           for n in names}
+    return take, put
 
 
 def _hand_link(src, dst, grid, taken=(), k=1):
@@ -1771,53 +1794,26 @@ def _lane_na(job):
     return ""
 
 
-def _lane_later(job):
-    """Why the old engine goes before the lane search for this net, or "": a machine that
-    takes or gives k > 1 hands. The lane search has no count of a machine's hands in its state
-    (a belt wrapping a 1x1 chest for three taps) and no tunnel into the tree (a second hand
-    dropping onto an underground whose exit takes the first hand's drop: green_cell's cu); the
-    tile-state engines have both. PLAN-ROUTER step 2 makes the inserter a move of the search."""
-    if any(_TAPS.get((job.net, key), 1) > 1 for key, _r in job.sources + job.taps):
-        return "k hands on a machine (step 2)"
-    return ""
-
-
 def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
-    """5.0 (PLAN-ROUTER step 1): a plain belt net is one lane-state job (``_lane_job``) with
-    the hands the sizing asks; where it finds no route the old engine ``old`` (the tile-state
-    tree or hub, which counts a machine's k hands in its search state) is tried with the same
-    hands, and where that finds none too, the lane job again with fewer hands (lay what fits).
-    A net with k > 1 hands on a machine tries the old engine first (``_lane_later``). A
-    straight net (``NetJob.straight``, a stack cell's through belt) is searched straight first,
-    with every hand that fits (5.0, D4: straight is a property of the net the search honours;
-    the separate ``_straight`` layer is gone), then as any other net. -> (plan, how)."""
+    """5.0 (PLAN-ROUTER step 1): a plain belt net is one lane-state job (``_lane_job``); where
+    it finds no route the old engine ``old`` (the tile-state tree or hub) lays the belt after
+    the search's machine-to-machine links. Step 2: the lane search counts a machine's hands
+    from its flow where it lays them and lays what fits, so no net goes to the old engine first
+    and no whole-job ladder of fewer hands follows. A straight net (``NetJob.straight``, a stack
+    cell's through belt) is searched straight first (5.0, D4: straight is a property of the net
+    the search honours), then as any other net. -> (plan, how)."""
     if not LANE_HUB or _lane_na(job):
         return old(cat, job, blocked, spans, clear, box, limit)
-    plain = old
-
-    def old(cat, job, blocked, spans, clear, box, limit):
-        # the old engine lays the belt after the search's machine-to-machine links
-        return _old_with_links(cat, job, blocked, spans, clear, box, limit, plain)
     if job.straight:
-        for fit in (False, True):
-            plan, why = _lane_job(cat, job, blocked, spans, box, limit, fit=fit, straight=True)
-            if plan is not None:
-                return plan, why
-    how = None
-    if _lane_later(job):
-        plan, how = old(cat, job, blocked, spans, clear, box, limit)
+        plan, why = _lane_job(cat, job, blocked, spans, box, limit, straight=True)
         if plan is not None:
-            return plan, how
+            return plan, why
     plan, why = _lane_job(cat, job, blocked, spans, box, limit)
     if plan is not None:
         return plan, why
-    if how is None:
-        plan, how = old(cat, job, blocked, spans, clear, box, limit)
-        if plan is not None:
-            return plan, f"{how} (the lane search: {why})" if why else how
-    plan2, why2 = _lane_job(cat, job, blocked, spans, box, limit, fit=True)
-    if plan2 is not None:
-        return plan2, why2
+    plan, how = _old_with_links(cat, job, blocked, spans, clear, box, limit, old)
+    if plan is not None:
+        return plan, f"{how} (the lane search: {why})" if why else how
     return None, how
 
 
@@ -1840,42 +1836,30 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
     net, me = job.net, 1
     grid = _Bounded(blocked, box, spans)
     why = ""
-    # as many hands on a machine as the sizing asks (``_TAPS``); ``fit``: one fewer down to one
-    # each (5.0: lay what fits, too-thin says what it costs; ``_grow_attempts``' ladder, which
-    # the lane path lacked: a 3-tile stack cell has room for 3 hands, not 2 + 2). The
-    # consumers' hands step down first, then the drivers' (the hub sized them in two trees, each
-    # with its own ladder)
-    def top(ends):
-        return max([min(_TAPS.get((net, key), 1), TAPS_MAX) for key, _r in ends] or [1])
-    ts, tt = top(job.sources), top(job.taps)
-    ladder = [(ts, c) for c in range(tt, 0, -1)] + [(s, 1) for s in range(ts - 1, 0, -1)]
-    ladder = ladder[1:] if fit else ladder[:1]
-    if not ladder:
-        return None, why
-    for cap_src, cap in ladder:
-        sources = []
-        for key, rect in job.sources:
-            sources += [(key, rect)] * min(_TAPS.get((net, key), 1), cap_src)
+    if fit:
+        return None, why           # 5.0 step 2: what fits is laid by the search itself
+    # 5.0 step 2: each machine's flow (``_NEED``) and what one hand of each kind carries; the
+    # search counts the hands where it lays them (``Tap.flow``, ``LaneJob.flows``), no cap
+    take, put = _hand_rates(cat)
+    flows = {key: _NEED.get((net, key, "out")) for key, _r in job.sources}
+    flows = {k: v for k, v in flows.items() if v and v < INF_RATE}
+    for hands in _HANDS:
         # the short hands first, a long one only where no short one routes (``_passes``' rungs)
-        for hands in _HANDS:
-            need = (me, me) if both else (ls.ANY, ls.ANY)
-            goals = [ls.Fixed(f"g{i}", t, h, need, nets={me})
-                     for i, (t, h) in enumerate(job.goals)]
-            goals += [ls.Tap(key, rect, {me}, min(_TAPS.get((net, key), 1), cap), hands)
-                      for key, rect in job.taps]
-            lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
-                            {me: sources}, goals, hands=_HANDS[-1], no_stub=True,
-                            straight=straight, rounds=steinermod.IMPROVE, arms=_ARMS,
-                            link_k=_link_ks(job), shared=set(job.shared),
-                            direct=True)
-            res = ls.route(grid, lj, limit=limit)
-            met = res.trees[me].met()
-            if not res.problems and len(met) == len(goals):
-                break
-            why = "; ".join(res.problems[:3]) or f"{len(goals) - len(met)} consumers not reached"
-        else:
-            continue
-        break
+        need = (me, me) if both else (ls.ANY, ls.ANY)
+        goals = [ls.Fixed(f"g{i}", t, h, need, nets={me})
+                 for i, (t, h) in enumerate(job.goals)]
+        goals += [ls.Tap(key, rect, {me}, 1, hands, flow=_NEED.get((net, key, "in")),
+                         rates=take) for key, rect in job.taps]
+        lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
+                        {me: list(job.sources)}, goals, hands=_HANDS[-1], no_stub=True,
+                        straight=straight, rounds=steinermod.IMPROVE, arms=_ARMS,
+                        link_k=_link_ks(job), shared=set(job.shared), direct=True,
+                        flows=flows, put=put, cap=_lane_cap(cat) if flows else None)
+        res = ls.route(grid, lj, limit=limit)
+        met = res.trees[me].met()
+        if not res.problems and len(met) == len(goals):
+            break
+        why = "; ".join(res.problems[:3]) or f"{len(goals) - len(met)} consumers not reached"
     else:
         return None, why
     tree = _no_tails(res.trees[me], net)
@@ -2514,14 +2498,10 @@ def _paired(cat, job, ents, frames, js, box, limit, terrain, avoid, spans, allow
     spans = _ug_spans(cat, ents) if spans is None else spans
     plan, why = None, ""
     for straight in (True, False):
-        for fit in (False, True):
-            plan, how = _lane_job(cat, one, blocked, spans, box, limit, fit=fit,
-                                  straight=straight, both=True)
-            if plan is not None:
-                break
-            why = why or how
+        plan, how = _lane_job(cat, one, blocked, spans, box, limit, straight=straight, both=True)
         if plan is not None:
             break
+        why = why or how
     if plan is None:
         return None, f"its two lanes come in paired, and no belt runs on from there: {why}"
     laid = _settle_leaves(cat, _carriers(job, plan, net), ents, allow=allow)
