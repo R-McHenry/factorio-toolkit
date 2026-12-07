@@ -538,3 +538,114 @@ capacity".
 
 **By kind:** 9 want a second (or faster) hand, 2 a parallel belt or a red one, 9 the other lane
 (8 of them whose lane runs full of other items), 4 were not looked into (one test). 24 in all: 3 bench, 21 tally.
+
+## The twin tests' order leak (branch `claude/router50-twinleak`)
+
+Cut from main `5d9bf03`. Code and tests in `bb976e5`; this section and
+`docs/notes-50-globals.md` in the commit after it. Not merged, not pushed.
+
+### What it was
+
+`python -m unittest tests.test_circuit_stack tests.test_compile_once` does not fail by itself:
+40 runs of the pair and 40 of `test_compile_once` alone on `5d9bf03` were all green.
+`test_circuit_stack` builds with no store and leaves nothing. The two twin tests
+(`test_a_twin_takes_the_first_ones_routes`, `test_a_twin_turned_180_...`) fail in the **first
+process after** a one-process run of the router modules, alone or with any module before them,
+and that run then heals the fault, so the next one passes. Reproduced every time as: the router
+list in one process, then `test_compile_once` in a new one. Two leaks met:
+
+1. **`fkcore.avail._snapshot`**, a module global (what the game can build now).
+   - `flow.run` reads its root's `out/avail.json` into it and left it standing.
+   - `tests/test_hands.py`'s `Codebase` installs its kit (`avail.save`), and four of its test
+     classes never put the old one back. `test_bob_inserters` left one through `flow.run`.
+   - A bare `route_layout` afterwards asks `route._sizing_hand` for the best hand the force can
+     build and gets a plain inserter (0.86/s) where the default is a fast one (2.5/s). The
+     `Gears` module then keys `fa51e5c5407dc1e1ca79` in place of `1c2813e03ea296c5f27f` (the
+     key's `sizing` part) and is laid with 30 carriers for 15.
+2. **`out/frames.json` under the working directory.** `hull.record` writes each sealed unit's
+   hull beside the design. A Flat parsed from text as `t.fk` has no folder, so the path
+   resolved against the process's cwd: the worktree root.
+   - In the router list `test_compile_once` runs right after `test_bob_inserters`, so with the
+     leaked snapshot. Its twin tests pass there (routes and hulls agree), and its own store
+     tests write the hulls of the 30-carrier routes for `ga`, `gb`, `gc` and `gz`.
+   - The next process's `test_compile_once` lays the default routes, reads those hulls for `ga`
+     and `gb` (a hull is stamped with the unit's inside, which has not changed), and
+     `seal_checks` said `crosses-frame ~gb/g/b0 ... stands outside its frame` for every carrier
+     the old hull does not hold: 14 lines in one test, 7 in the other.
+   - The same file made the twin tests fail once after any checkout that changes what the
+     router lays for that module (seen between `00d29f8` and `f20e8d7`, step 1's merge), so each
+     5.0 step's first test run in a worktree could show it.
+
+### What is fixed
+
+- `fkcore/flow.py`, `run`: the caller's `avail._snapshot` and `_notes` are put back on return.
+- `tests/test_hands.py`, `Codebase.__init__`: a cleanup puts back the snapshot it replaces.
+- `fkcore/hull.py`, `_design_of`: None for a design that is not a file on disk, so such a Flat
+  reads and writes no `frames.json`. Real builds are unchanged (`test_hull`'s builds in a
+  folder record as before).
+- `tests/test_state_leaks.py` (4 tests; 3 fail on main):
+  - a build puts the caller's snapshot back, and a bare route after it keys alike;
+  - `test_hands` and `test_bob_inserters`, then the twins, in one process: same key, same
+    carriers, no seal check;
+  - a stale `out/frames.json` in the working directory is neither read nor written by a Flat
+    whose design is no file;
+  - a design that is a file still gets its three hulls.
+
+### Can a real `fk` session hit it
+
+- **The snapshot: not through `flow.run`.** Every build starts with `avail.use(root)`, so two
+  factories built in one process each read their own `out/avail.json` (none: an empty
+  snapshot). `fk stage` and `fkcore.alone` build that way. Code that calls `route_layout` or
+  `expand_factory` directly after a build in the same process did read the last build's game:
+  the tests, `tools/route_bench.py`, `tools/hourglass.py`, `tools/make_balancers.py`, and
+  `tools/route_engines.py`, which runs `flow.run` builds and test modules in one process. The
+  tally's numbers did not move with the fix (below), so no baseline was skewed by it.
+- **The hull file: yes, in another form, and it is not fixed here.** In a real design folder a
+  build that lays a sealed unit on other routes without its inside changing still reads the old
+  hull for that build. Measured with `THREE` as a real `t.fk`: build 1 with plain inserters
+  only, build 2 after fast inserters are buildable gives 15 `crosses-frame` lines, build 3 gives
+  none (build 2 wrote the new hulls, but its own Resolver had read the old ones first). The
+  same happens after a router upgrade, `route --hand` or `route --cost`: anything in the compile
+  key that is not in `hull.inside_sha`. It is one build of false check lines, and a `stop_on
+  crosses-frame` script would stop on them. A fix belongs with the hull's owner: the Resolver
+  could drop a unit's hull once the build lays that unit anew. Not done here: it changes which
+  frame the rest of that build reads for the unit, and that is outside this track.
+
+### Measures
+
+- Router modules in one process, on the kernel (fkroute 0.5.3): 458 tests, OK, 4 expected
+  failures, 121 s. Main gives the same 458. With `test_circuit_stack` first and
+  `test_state_leaks` last: 468, OK. The pair and `test_compile_once` alone in the next process:
+  OK, and no `out` folder is left in the worktree.
+- Whole suite (`unittest discover`, 2681 tests): 44 failures and 1 error on this branch, the
+  same 45 by name on main `5d9bf03` (docs quotes, `test_ports`' elaboration shas, `test_learn`,
+  `test_link` and others). None is a router module; they fail on main alike and are not this
+  track's.
+- `tools/route_engines.py --short`, against `route_engines-bea9cf7.json`: 0 nets changed, 0
+  shortfalls changed. 47 of 82 builds at full rate, 115 design-bound and 21 router-bound rows,
+  70.6 s. Against a run of unchanged main the same day: 0 and 0.
+- `tools/route_bench.py --short`, against `route_bench-bea9cf7.json`: 0 jobs changed, carriers
+  and verdicts alike, 2.7 s then, 2.4 s now. 10 of 17 jobs at full rate, 20 design-bound and 3
+  router-bound rows. 60 more runs while the whole suite ran in another worktree: 0 jobs changed
+  in each, so the bench does not move with load or with a neighbour's tests.
+
+### Tests changed
+
+- `tests/test_hands.py`: one cleanup added in the `Codebase` helper. No expectation changed.
+- `tests/test_state_leaks.py`: new.
+
+### Where the task and the plan were off
+
+- The task named `test_circuit_stack` as the module that leaves the state. It leaves none. The
+  snapshot is left by `test_bob_inserters` and `test_hands`, the file is written by
+  `test_compile_once` itself while that snapshot stands, and the victim is the next process.
+- `0ff61c3` (the sizing put back) closed a real leak but not this one, as its message says.
+- Step 7 says "the per-call module globals in `route.py` become one settings object". The
+  global that caused this is in `fkcore/avail.py`, and `ribbons._UG`, `fluid_route._LAY` and
+  `_STANDING`, `lanesearch.COSTS` and `steiner._SOFT` are per-call state outside `route.py`
+  too. `docs/notes-50-globals.md` has the table.
+- `route_layout` sets eight of those before its `try:` (4243-4272), so an exception there
+  leaves them set. Read from the code, not seen in a run.
+- The session scratchpad is shared by the parallel tracks: a `bench1.json` of mine was
+  overwritten by another track's run, and its diff read as 12 jobs changed until the file's
+  date gave it away. Results belong in a folder named for the track.
