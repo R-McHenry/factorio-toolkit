@@ -78,7 +78,8 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_native", "test_compile_once", "test_direct_share", "test_burner_row",
                 "test_routed", "test_carry", "test_hand*", "test_steiner*", "test_port_pairs",
                 "test_stack*", "test_split_lanes", "test_bob_inserters", "test_circuit_stack",
-                "test_template_frames", "test_state_leaks", "test_patch_ends"]
+                "test_template_frames", "test_state_leaks", "test_patch_ends",
+                "test_sink_side"]
 
 # Modules with a test that races the router's wall-clock budgets (``GROUP_BUDGET``). They start
 # early beside at most QUIET_COMPANY other jobs, and nothing else starts until they finish:
@@ -139,14 +140,15 @@ ROUTE_SECTIONS = [("the ground", "ground"), ("promotion", "promote"), ("trees", 
 # An area's own unit tests, run whatever the table says they touch.
 AREA_MODULES = {
     "lanesearch": ["test_lane_state", "test_lane_reroute", "test_lanephys", "test_native",
-                   "test_route_cost", "test_steiner_split_tap", "test_handopts"],
+                   "test_route_cost", "test_steiner_split_tap", "test_handopts",
+                   "test_sink_side"],
     "steiner": ["test_native", "test_steiner_split_tap", "test_route_cost", "test_lane_state"],
     "pairs": ["test_lanes_pairs", "test_pair_leak", "test_pair_ports", "test_lanejob"],
     "m2m": ["test_m2m"],
     "ribbons": ["test_ribbons"],
     "compile": ["test_compile_once", "test_route_units"],
     "patch": ["test_route_guard", "test_router_keep", "test_route_keep_2074"],
-    "handopts": ["test_handopts"],
+    "handopts": ["test_handopts", "test_sink_side"],
     "ground": ["test_route_ground", "test_route_guard", "test_route_cost"],
     "promote": ["test_route_promote", "test_route_guard"],
     "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace"],
