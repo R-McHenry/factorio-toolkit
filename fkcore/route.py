@@ -1086,7 +1086,8 @@ def _link_k(net, src=None, dst=None, need=None, *, ctx):
 #: one only where no short one routes (Rory's rule, "fast ones"; ``LaneJob.far_last``). "auto"
 #: prices both in one search (``long_tap`` against ``tap``), "off" lays no long hand.
 #: The finish, target 3: in "last" a machine one long hand serves has both priced in one
-#: search as well (``lanesearch.Tap.far_now``, ``Put.far_now``).
+#: search as well (``lanesearch.Tap.far_now``, ``Put.far_now``), and so has a driver machine a
+#: set of long hands side by side serves (two carry 2.4/s), the set laid whole or not started.
 #: 5.0 step 7: they are the ``hands`` of the net's ladder (``RouteCtx.ladder_of(net).hands``)
 
 

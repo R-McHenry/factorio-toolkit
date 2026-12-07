@@ -1,6 +1,8 @@
 """The finish, target 3: a machine one long hand serves has the long hand priced against the
 short one and the belts a short one would cost, in one search; short hands first stays for the
-machine a long hand alone would leave short (``Tap.far_now``, ``Put.far_now``)."""
+machine a long hand alone would leave short (``Tap.far_now``, ``Put.far_now``). A driver
+machine a set of long hands serves (two side by side) has the set priced the same way, and the
+set is laid whole or not started."""
 import unittest
 
 from fkcore import handopts, lanesearch as ls
@@ -101,12 +103,15 @@ class TapTest(unittest.TestCase):
 
 
 class PutTest(unittest.TestCase):
-    def offers(self, flow, ask=None):
+    def offers(self, flow, ask=None, more=()):
         put = ls.Put(opts(flow), PRICES, RATES, flow, ask=ask)
         job = ls.LaneJob(["a"], sources={A: [("s", MACHINE)]},
                          goals=[ls.Fixed("g0", (19, ROW), E, (ls.ANY, ls.ANY), nets={A})],
                          puts={"s": put}, no_stub=True)
-        return job, put, ls.route(grid(WALL | machine_tiles()), job)
+        return job, put, ls.route(grid(WALL | machine_tiles() | set(more)), job)
+
+    def carried(self, put, tree):
+        return put.carried(ls._puts_of(tree, "s"))
 
     def test_a_driver_a_long_hand_serves_is_offered_every_hand_at_once(self):
         job, put, res = self.offers(0.5)
@@ -116,12 +121,36 @@ class PutTest(unittest.TestCase):
         self.assertEqual([d[1] for d in t.drops], ["long-handed-inserter"], t.drops)
         self.assertTrue(all(s[1] == ROW for s in t.own()), t.own())
 
-    def test_a_driver_that_puts_out_more_takes_the_short_hands_first(self):
+    def test_a_driver_two_long_hands_serve_takes_the_set_side_by_side(self):
+        # 2/s: one fast hand, or two long ones (2.4/s) over the wall; the fast one's belt
+        # would run round the wall
         job, put, res = self.offers(2.0)
-        self.assertFalse(put.far_now())
+        self.assertTrue(put.far_now())
         self.assertEqual(res.problems, [])
         t = res.trees[A]
+        self.assertEqual(sorted(d[1] for d in t.drops), ["long-handed-inserter"] * 2, t.drops)
+        self.assertTrue(all(s[1] == ROW for s in t.own()), t.own())
+        self.assertGreaterEqual(self.carried(put, t), 2.0)
+        self.assertEqual(t.short, {})
+
+    def test_a_long_set_that_does_not_fit_whole_is_not_started(self):
+        # one long hand has room over the wall and its second has none anywhere: the machine
+        # is not left at 1.2/s of its 2, it takes the short hand and the belt round the wall
+        x0, y0, x1, y1 = MACHINE
+        ring = {(x, y) for x in range(x0 - 1, x1 + 1) for y in range(y0 - 1, y1 + 1)}
+        ring -= machine_tiles() | {(x0, y1), (x0 - 1, y0 + 1)}
+        # (a long hand also stands a tile off the machine: those tiles, or where it would drop)
+        off = {(x, y0 - 2) for x in range(x0, x1)} | {(x1 + 1, y) for y in range(y0, y1)}
+        off |= {(x0 - 4, y) for y in range(y0, y1)} | {(x0 - 3, y0 + 1)}
+        job, put, res = self.offers(2.0, more=ring | off)
+        self.assertTrue(put.far_now())
+        self.assertEqual(res.problems, [])
+        t = res.trees[A]
+        self.assertTrue(any("short hands first" in ln for ln in res.log), res.log)
         self.assertEqual([d[1] for d in t.drops], ["fast-inserter"], t.drops)
+        self.assertGreaterEqual(self.carried(put, t), 2.0)
+        self.assertEqual(t.short, {})
+        self.assertTrue(put.done(ls._puts_of(t, "s")))
 
     def test_a_source_that_puts_out_more_than_a_long_hand_carries(self):
         # mall's iron chest: no flow its hands are sized by, 2/s by the model

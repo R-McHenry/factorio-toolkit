@@ -120,6 +120,14 @@ def _one_long(options, rates, ask):
         and ask <= rates.get(o.hands[0][0], 0.0) + 1e-9 for o in options)
 
 
+def _long_set(options, rates, ask):
+    """A set of long hands alone (one, or several side by side) is one of ``options`` and
+    carries ``ask`` items/s (None: not known, so no)."""
+    return ask is not None and any(
+        o.hands and all(armsmod.REACH.get(n, 1) == 2 for n, _c in o.hands)
+        and ask <= sum(rates.get(n, 0.0) * c for n, c in o.hands) + 1e-9 for o in options)
+
+
 class Tap:
     """A machine (tile rect) fed by inserters of the nets in ``nets``, each picking off a belt
     of the job that holds its item on some lane. ``reject``: ids whose items the machine would
@@ -365,9 +373,20 @@ class Put:
         return any(all(have.get(n, 0) >= c for n, c in o.hands) for o in self.options)
 
     def far_now(self):
-        """Is one long hand alone an option that carries all the machine puts out (as
-        ``Tap.far_now``)? Then its drop is offered every hand at once, each at its price."""
-        return _one_long(self.options, self.rates, self.ask)
+        """Is a set of long hands alone an option that carries all the machine puts out (one
+        long hand as ``Tap.far_now``, or several side by side: two carry 2.4/s)? Then its
+        drop is offered every hand at once, each at its price: the long one at its own and at
+        what its set costs over the cheapest option (``offers``), against the short one and
+        the belts that one would need. A set is taken whole: where its other hands do not
+        fit, the net is routed again with this machine's short hands first
+        (``_route_tree``'s ``short``)."""
+        return _long_set(self.options, self.rates, self.ask)
+
+    def long_part(self, have):
+        """Is ``have`` {hand: count} a set of long hands that is not yet a whole option: the
+        start of a long set that did not fit whole?"""
+        return bool(have) and not self.done(have) and \
+            all(armsmod.REACH.get(n, 1) == 2 for n in have)
 
     def offers(self, have):
         """{hand name: price} the hands the next drop may be: each at its own price, plus what
@@ -3730,25 +3749,27 @@ def _mine_order(drivers, job, me):
     return out
 
 
-def _offers(tree, job, drv):
+def _offers(tree, job, drv, short=()):
     """([hands] to try in turn, {hand: price}) for the next drop of driver machine ``drv``,
-    by its hand options (``LaneJob.puts``); (None, None) for a driver with none."""
+    by its hand options (``LaneJob.puts``); (None, None) for a driver with none. ``short``:
+    the machines whose long set did not fit whole (``_route_tree``): short hands first."""
     if drv[0] != "source" or drv[1] not in job.puts:
         return None, None
     offers = job.puts[drv[1]].offers(_puts_of(tree, drv[1]))
     if not offers:
         return None, None
     hands = tuple(sorted(offers, key=lambda n: (armsmod.REACH.get(n, 1), n)))
-    short = tuple(n for n in hands if armsmod.REACH.get(n, 1) == 1)
     # the short hands first, the long ones too where no short one routes (``far_last``); a
     # driver in ``hands_of`` is offered every hand at once, each at its price (as ``rungs``),
-    # and so is one a long hand alone serves (``Put.far_now``)
-    return ([short, hands] if job.far_last and short and short != hands
-            and drv[1] not in job.hands_of and not job.puts[drv[1]].far_now()
+    # and so is one a set of long hands alone serves (``Put.far_now``)
+    near = tuple(n for n in hands if armsmod.REACH.get(n, 1) == 1)
+    return ([near, hands] if job.far_last and near and near != hands
+            and drv[1] not in job.hands_of
+            and (drv[1] in short or not job.puts[drv[1]].far_now())
             else [hands]), offers
 
 
-def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
+def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub, short=()):
     """One more driver attached to the tree (``_route_net``'s driver step): the lane with no
     room for its flow masked first, then the other's, then none. -> (why, tree, cost): why is
     "" and the tree the new one, or why says what failed ("has no way out", "cannot reach the
@@ -3762,7 +3783,7 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
     token = drv[1] if drv[0] == "source" else tuple(drv[1])
     hows, best, sp = {}, None, None
     # a machine with hand options: every hand an option still takes, each at its price
-    offered, prices = _offers(tree, job, drv)
+    offered, prices = _offers(tree, job, drv, short)
     masks = [want, want ^ 3, 0] if want else [0]
     plain = not job.rates and bool(job.cap)
     for full in masks:
@@ -3884,7 +3905,8 @@ def _detach_driver(tree, n, goals):
     return t
 
 
-def _reroute_drivers(tree, drivers, job, me, hosts, met, tapped, table, limit, log, no_stub):
+def _reroute_drivers(tree, drivers, job, me, hosts, met, tapped, table, limit, log, no_stub,
+                     short=()):
     """Reroute rounds over the drivers attached after the first (``LaneJob.rounds``): each
     one's join taken up (``_detach_driver``) and attached again by the same step, kept where the
     tree's cost falls. -> the tree."""
@@ -3897,7 +3919,7 @@ def _reroute_drivers(tree, drivers, job, me, hosts, met, tapped, table, limit, l
             if cut is None:
                 continue
             why, new, _gcost = _join(cut, drv, job, me, hosts, met, tapped, table, limit,
-                                     no_stub)
+                                     no_stub, short)
             if why or new.cost() >= tree.cost() - 1e-9:
                 continue
             new.joined[n] = _joined_part(cut, new)
@@ -4253,13 +4275,15 @@ def _link_short(tree, job, me):
 
 
 def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), tapped=None,
-                no_stub=False, later=frozenset(), extend=False):
+                no_stub=False, later=frozenset(), extend=False, short=frozenset()):
     """One net's tree over ``hosts``: consumers first (forward legs from the first driver), then
     every other driver attached; ``blocked`` the job's other inserters, ``tapped`` {goal: tiles}
     where they pick; ``no_stub``: no leg squeezes the net onto one lane (a stub), for a net
     whose goals want it on both; ``later``: the goals the first leg does not go to while it has
     another (the search's own second try, below: a first leg that closed with nothing to go on
-    from). -> (tree, problems)."""
+    from); ``short``: the driver machines whose set of long hands did not fit whole on the
+    try before (below, the drivers' other drops): their short hands first. -> (tree,
+    problems)."""
     tree = LaneTree(grid, me, costs, table)
     # the job's other inserters, the tile ahead of every belt end (its consumer's own belt), the
     # other nets' belt ends and the ends of the goals this net has no part in
@@ -4337,7 +4361,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
         # a waypoint first: everything downstream carries what it gathers there
         ways = [i for i in left if isinstance(goals[i], Way)]
         got, hows = None, {}
-        offered, prices = _offers(tree, job, drivers[0]) if first else (None, None)
+        offered, prices = _offers(tree, job, drivers[0], short) if first else (None, None)
         for hands in ((offered or
                        job.rungs(drivers[0][1] if drivers[0][0] == "source" else None))
                       if first else [()]):
@@ -4496,7 +4520,8 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
         if drv[0] == "start":
             tree.blocked_extra = tree.blocked_extra - {drv[1]}
         label = drv[1] if drv[0] == "source" else f"the belt at {drv[1][0]},{drv[1][1]}"
-        why, new, gcost = _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub)
+        why, new, gcost = _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub,
+                                short)
         if why:
             problems.append(f"{name}: {label} {why}")
             if why != "has no way out" and why != "breaks the lanes":
@@ -4510,7 +4535,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
             and not job.rates and len(drivers) > 1 and not seeded:
         # 5.0 step 1c: every other driver's branch looked at again the same way
         tree = _reroute_drivers(tree, drivers, job, me, {}, met, tapped, table, limit, log,
-                                no_stub)
+                                no_stub, short)
     # 5.0 step 2.3: a driver machine's other drops, until one of its hand options is whole; one
     # that does not fit is a shortfall (``tree.short``), not a failure
     for drv in ([] if first else list(dict.fromkeys(d for d in drivers if d[0] == "source"))):
@@ -4521,7 +4546,22 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
                 break
             tree.pending = True
             why, new, gcost = _join(tree, drv, job, me, hosts, met, tapped, table, limit,
-                                    no_stub)
+                                    no_stub, short)
+            if why and drv[1] not in short and put.long_part(have):
+                # (target 3) a set of long hands is taken whole: its other hands do not fit,
+                # so the net once more with this machine's short hands first; kept where the
+                # machine then puts more on the net and nothing else is lost
+                log2 = []
+                tree2, probs2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2,
+                                            table, blocked, tapped, no_stub, later, extend,
+                                            frozenset(short) | {drv[1]})
+                if len(probs2) <= len(problems) and \
+                        put.carried(_puts_of(tree2, drv[1])) > put.carried(have) + 1e-9:
+                    log.append(f"{name}: {drv[1]} short hands first (its "
+                               f"{sum(have.values())} long hands of a set did not fit whole: "
+                               f"{why})")
+                    log.extend(log2)
+                    return tree2, probs2
             if why:
                 tree.short[drv[1]] = {"have": have, "carried": put.carried(have), "why": why,
                                       "rings": _ring_state(tree, drv[2])}

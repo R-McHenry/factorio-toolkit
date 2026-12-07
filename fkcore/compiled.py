@@ -116,8 +116,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.10: a machine one long hand serves (its flow at most a long hand's rate, or no rate
 #: asked of it) has the long hand priced against the short one and the belts in one search,
 #: consumer and driver alike; short hands first is kept for the machine a long hand would
-#: leave short (compact-mall's iron ran round both machine rows for 22 fast hands)
-ROUTER = "5.0-w16.10"
+#: leave short (compact-mall's iron ran round both machine rows for 22 fast hands);
+#: 5.0-w16.11: a driver machine a set of long hands side by side serves (two carry 2.4/s) has
+#: the set priced the same way, laid whole or not started (red-chain's plastic plants: a fast
+#: hand on the far side and seven belts round, where two long hands over the coal belt do it)
+ROUTER = "5.0-w16.11"
 
 
 def store_dir(out):

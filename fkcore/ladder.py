@@ -82,7 +82,9 @@ def _hands_default():
     # ``LaneJob.far_last``). "auto" prices both in one search (``long_tap`` against ``tap``),
     # "off" lays no long hand. In "last" too, a machine one long hand serves (its flow at
     # most a long hand's rate, or no rate asked of it) has both priced in one search
-    # (``lanesearch.Tap.far_now``): short first is for the machine a long hand leaves short
+    # (``lanesearch.Tap.far_now``): short first is for the machine a long hand leaves short.
+    # A driver machine's set of long hands that carries its flow is priced the same way
+    # (``lanesearch.Put.far_now``), and laid whole or not started
     return Settings(far=Choice("last"))
 
 
