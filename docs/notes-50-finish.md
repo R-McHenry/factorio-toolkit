@@ -2129,3 +2129,57 @@ outside the kernel's leg).
   route now (tally: fewer unrouted, none more). A ribbon line may carry the new "runs into a
   belt of the ribbon" note; a test that pins the heading of a ribbon's last loose belt
   beside its consumer moves with the turn.
+
+### Group 8: `test_flow`'s six, pinned to what older routers laid (`tests/test_flow.py`)
+
+No shared cause in the flow build, and nothing is missing from any layout: no unit, row or net
+is left out. Six tests held numbers and names of older routes. No code changed
+(`compiled.ROUTER` and the kernel as they were); the code is the intended side in all six.
+Measured by running the same three builds on main (971f768) and here.
+
+- **941 against 1051 (`test_from_diff_replays_the_floorplan`).** All 12 nets route and
+  connect in both; the difference is belts. redgreen's composed surface: 1051 in the
+  fixture (3.0), 976 on main (698 belts, 24 underground ends, 41 poles), 941 here (658 belts,
+  30 ends, 40 poles); machines, hands and splitters are the same counts. So the test was
+  already red on main, and the last 35 are W12's shorter first build (group 4 measured the
+  same on the carriers: 369 -> 335). Rewritten to the property: the `--from diff` replay
+  composes the same entities (name and position) as the build that laid out, the committed
+  `.fkp` holds as many, and its power-owned entities are the poles `cover power` reports.
+- **(8, 9) against (9, 10), and `~in/i1`'s filter (the two shop resumes).** The shop is laid
+  the same on main and here: 9 entities (3 designed, a pole, 2 belts, 2 hands of `in`, 1 long
+  hand of `out`), and the hand into the crafter is `~in/i0` (the one off the chest is `i1`).
+  Both red on main too; the fixture's 10 and `i1` are from before the lane search. The guard
+  works: `gear/m0` reads its ingredients and the filter is on the hand that feeds it.
+  Rewritten: the look counts every entity of the new layout as designed and all but the
+  crafter ok; the guard's filter is on the one hand `connect.graph` says feeds `gear/m0`, a
+  hand of `in`, and on no other carrier.
+- **41 poles, 38 kept (`test_a_moved_row_keeps_the_poles_that_stand`).** The grid follows the
+  layout (40 poles on the first build here, 41 after the labs move, 38 of the first 40 where
+  they stood; the fixture's 40 and 36 are 3.0's). Rewritten: the report's two counts are the
+  `.fkp`'s (poles, and poles shared with the first build), at least nine in ten of the first
+  build's poles stand, not all of them (the labs' moved), every electric entity is covered.
+  The `--fresh` half is unchanged.
+- **No bootstrap, no tunnel under the fuel (the two bootstrap tests): the fixture leaned on
+  which of two crossing nets tunnels.** These two were green on main: iron tunnelled under
+  the fuel belt (fuel 27 belts; iron 31 belts and 2 ends). Here W12's rounds lay iron straight
+  and tunnel the fuel (fuel 21 belts and 2 ends; iron 37 belts): the same 60 carriers, both
+  nets connected. The undergrounds are then on `fuel`, whose maker (`ug`) takes nothing from
+  `fuel`, so `_bootstrap_checks` rightly says nothing; the check itself is unchanged and
+  was not at fault. The fixture (`build_bootstrap_factory`) now makes a crossing only iron
+  can make: the fuel net is gone and a wall of 32 storage chests stands the whole height of
+  the plot (50x32) between the plates and their consumers. Iron: 31 belts, 2 underground
+  ends, the bootstrap line for `net boot/iron`; with the requester chest of undergrounds,
+  none. The assertions are as they were.
+- Seen and not changed: both here and on main the tunnel under a one-tile obstacle is five
+  tiles long (in at x=14, out at x=19 under the wall at x=15; the fuel's under iron's row the
+  same). It costs no entity (a tunnelled tile for a belt) and is within a yellow underground's
+  reach; a design that wants short tunnels would have to price them.
+- Seen and not changed: redgreen's top level takes 5.1 s to route here against 0.4 s on main
+  (the legs that run in Python, group 1's note; W17's port), which is most of
+  `test_flow`'s 54 to 61 s.
+- Ran: the six tests alone (5.2, 0.3, 0.2, 11.1, 0.2, 0.2 s), then `tests.test_flow` whole: 22
+  tests OK in 60.8 s (it sits on the 60 s line; its row in the timing table wants retiming).
+  Import check ok. Bench `--short`: 14/20 at full rate, roots 6 design-bound and 1
+  router-bound, before and after.
+- What the test stage should show: `tests.test_flow` green, 22 tests (its seventh failure,
+  the added row, was group 4's). Nothing else moves: no code outside the test file changed.
