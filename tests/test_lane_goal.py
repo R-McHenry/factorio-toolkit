@@ -1,5 +1,5 @@
 """PLAN-LANES phases 3 and 4: what a router's own belts carry, by the lane graph (``lanes.reach``),
-and a pair routed by the lane goal (``pairs.route_lanes``): a trunk first, then A and B
+and a pair routed by the lane goal (``lanejob.build``, written by ``pairs.write``): a trunk first, then A and B
 side-loading its stem wherever the lane graph says the lanes come out right."""
 import unittest
 

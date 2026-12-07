@@ -5821,7 +5821,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         driver machine with it (Rory 11-11): a hand of theirs into a consumer of ``net`` carries
         ``net`` too. A
         wide net, a pin or an m2m net lays hands of its own; a lane pair rides by its machine
-        drivers and consumers (``pairs._direct``)."""
+        drivers and consumers (``lanejob.links``)."""
         job = js[net]
         if not job.sources or not job.taps or job.wide or job.pin \
                 or job.m2m is not None or job.straight:

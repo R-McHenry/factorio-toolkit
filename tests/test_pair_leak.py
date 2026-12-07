@@ -3,7 +3,7 @@ onto one lane"): two nets that meet at a cell's paired port are one belt whereve
 implied ``lanes A | B``), and a net of them that also ends at a one-item belt end (a column's
 pass-through ``r_out``) was served from that belt by a splitter with both lanes. 3.2.4 had the
 elaborator name it (``pair-leak``); 4.0.5: the lane router serves such an end with its own net
-alone (``NetJob.alone``, ``pairs.lane_job``), so the lanes come out right and no line is said."""
+alone (``NetJob.alone``, ``lanejob.build``), so the lanes come out right and no line is said."""
 import os
 import shutil
 import tempfile
