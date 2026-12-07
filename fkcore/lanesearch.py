@@ -418,7 +418,9 @@ def _direct_links(grid, job, me, drivers, blocked=()):
         return None
     joined = set(hands) | {p for p in ridden}
     keys = [s[1] for s in srcs]
-    belt_drivers = any(d[0] == "start" for d in drivers)
+    # a belt driver, or a machine no inserter may take from (a drill dropping onto a belt): it
+    # reaches every consumer by the belt, so every consumer stays on the tree
+    belt_drivers = any(d[0] != "source" for d in drivers)
     belt_ends = any(isinstance(goals[j], Fixed) for j in job.goals_of(me))
     rest_t = {i for i in taps if belt_drivers or any((sk, i) not in joined for sk in keys)}
     rest_s = {sk for sk in keys if belt_ends or any((sk, i) not in joined for i in taps)}
@@ -430,7 +432,7 @@ def _direct_links(grid, job, me, drivers, blocked=()):
     ridden = [(sk, goals[i].name) for sk, i in ridden if keep((sk, i))]
     if not links and not ridden:
         return None
-    left = [d for d in drivers if d[0] == "start" or d[1] in rest_s]
+    left = [d for d in drivers if d[0] != "source" or d[1] in rest_s]
     return links, ridden, set(taps) - rest_t, left
 
 

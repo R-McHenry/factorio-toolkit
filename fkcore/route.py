@@ -1583,9 +1583,18 @@ def _link_job(job):
     lj = ls.LaneJob([job.net], {me: [(t, h, (me, me)) for t, h in job.starts]},
                     {me: list(job.sources)}, goals, hands=_HANDS[-1], arms=_ARMS,
                     link_k=_link_ks(job), shared=set(job.shared), direct=True)
+    # a drill drops its output onto a belt and no inserter takes from it (``_Drop.hand``): a
+    # driver of the belt only, never a link's
     drivers = [("start", t, h, (me, me)) for t, h in job.starts] + \
-        [("source", key, rect) for key, rect in job.sources]
+        [("source", key, rect) if _hand_from(job, key) else ("drop", key, rect)
+         for key, rect in job.sources]
     return lj, drivers
+
+
+def _hand_from(job, key):
+    """Whether an inserter may take from driver machine ``key`` of ``job``: not a drill that
+    drops onto a belt (``_Drop.hand`` False); a recycler's drop may be emptied by a hand."""
+    return key not in job.drops or getattr(job.drops[key], "hand", False)
 
 
 def _direct_rest(job, grid, ends=()):
@@ -1605,7 +1614,7 @@ def _direct_rest(job, grid, ends=()):
     names = {i: g.name for i, g in enumerate(lj.goals)}
     gone = {names[i] for i in linked}
     rest_t = [t for t in job.taps if t[0] not in gone]
-    keys = {d[1] for d in left if d[0] == "source"}
+    keys = {d[1] for d in left if d[0] in ("source", "drop")}
     rest = None
     if rest_t or job.goals:
         rest = NetJob(job.net, starts=list(job.starts), goals=list(job.goals), taps=rest_t,
