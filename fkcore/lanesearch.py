@@ -265,11 +265,14 @@ class Put:
     carry what it puts out (``fkcore.handopts.options``, onto a belt), cheapest first, with
     their ``prices``, ``rates`` and the ``flow``. The first drop joins the machine to the tree;
     more are laid, one a join, until an option is whole, and one that does not fit is a
-    shortfall of the route, not a failure."""
+    shortfall of the route, not a failure. ``leave`` {1: n, 2: n}: free tiles of the machine's
+    near and far ring no drop's hand may take (a ``Tap``'s ``leave``: the other nets on the
+    machine, laid after this one)."""
 
-    def __init__(self, options, prices=None, rates=None, flow=None):
+    def __init__(self, options, prices=None, rates=None, flow=None, leave=None):
         self.options = list(options)
         self.prices, self.rates, self.flow = dict(prices or {}), dict(rates or {}), flow
+        self.leave = {r: int(n) for r, n in (leave or {}).items() if n}
 
     def price(self, name):
         return float(self.prices.get(name, 1.0))
@@ -1854,13 +1857,15 @@ def _ring(rect, r):
 
 
 def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserter"),
-                   prices=None):
+                   prices=None, leave=None):
     """The start states of a driver not yet in the tree: a belt end ``("start", tile, h, (L,
     R))`` as it stands, or a machine ``("source", key, rect)``: an inserter on a free tile beside
     it dropping onto a new belt (any heading, the lane the table gives) or onto a belt of the tree
     or a host (the lane by drop_lane or turn_drop_lane; at once an attachment). ``prices``
     {hand name: price} a machine's hand options price each hand (``Put.offers``); else the
-    table's ``hand`` and ``long_tap``. -> [(state6, g0, how)]."""
+    table's ``hand`` and ``long_tap``. ``leave`` {1: n, 2: n}: no hand on a tile that leaves the
+    machine's near or far ring fewer free tiles than that (``Put.leave``).
+    -> [(state6, g0, how)]."""
     k, me = tree.costs, tree.me
     out = []
     if driver[0] == "start":
@@ -1872,13 +1877,19 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
     # a straight net's machines hand onto its one belt wherever it passes them (a stack cell's
     # through belt: 2.0.48's straight belt, which the judge takes as it stands)
     stem = (set(tree.own()) if sp.straight else tree.stem(sp.skip)) if sp.attach_tiles else set()
+    full = set()
+    if leave:
+        near = {q for q, _g in _ring(rect, 1)}
+        for r, tiles in ((1, near), (2, {q for q, _g in _ring(rect, 2)} - near)):
+            if sum(1 for q in tiles if tree.free(q)) - 1 < leave.get(r, 0):
+                full |= tiles
     for name in inserters:
         r = 2 if name == "long-handed-inserter" else 1
         hand = k["long_tap"] if r == 2 else k["hand"]
         if prices is not None:
             hand = prices[name]
         for q, g in _ring(rect, r):
-            if not tree.free(q) or q in sp.hosts or q in sp.leaves:
+            if not tree.free(q) or q in sp.hosts or q in sp.leaves or q in full:
                 continue
             t = (q[0] - DX[g] * r, q[1] - DY[g] * r)
             ddir = (g + 2) % 4
@@ -2467,6 +2478,11 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
         log.append(f"{name}: +{goal.name}, more hands ({got[2]:.2f})")
 
 
+def _put_leave(job, drv):
+    put = job.puts.get(drv[1]) if drv[0] == "source" else None
+    return put.leave if put is not None else None
+
+
 def _offers(tree, job, drv):
     """([hands] to try in turn, {hand: price}) for the next drop of driver machine ``drv``,
     by its hand options (``LaneJob.puts``); (None, None) for a driver with none."""
@@ -2503,7 +2519,7 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
         sp.straight = job.straight
         rows_of = {}
         for hands in (offered or job.rungs(drv[1] if drv[0] == "source" else None)):
-            rows = _driver_starts(tree, sp, drv, hands, prices)
+            rows = _driver_starts(tree, sp, drv, hands, prices, _put_leave(job, drv))
             if job.straight:  # a straight net's later drivers hand onto its one belt
                 rows = [r for r in rows if r[2][0] == "drop_attach"]
             if full:          # a drop straight onto a masked lane is no start either
@@ -2664,7 +2680,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         for hands in ((offered or
                        job.rungs(drivers[0][1] if drivers[0][0] == "source" else None))
                       if first else [()]):
-            rows = _driver_starts(tree, sp, drivers[0], hands, prices) if first else \
+            rows = _driver_starts(tree, sp, drivers[0], hands, prices,
+                                  _put_leave(job, drivers[0])) if first else \
                 _tree_starts(tree, splits=not job.rates and not job.straight)
             if not first and not rows and job.rates and not job.straight:
                 # more belt ends to reach and no leaf to go on from: a splitter, which keeps both

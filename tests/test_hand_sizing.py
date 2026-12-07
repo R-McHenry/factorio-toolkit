@@ -61,14 +61,35 @@ class SizingTest(_Fresh):
         flat, lay = placed(CAB)
         with tempfile.TemporaryDirectory() as store:
             # what every build did before: one hand a link. 5.0 step 2.3: the lane search has
-            # no cap (TAPS_MAX is the old engines'); one hand a link is the count setting
-            one = handopts.Settings(far=route.SETTINGS.far, count=handopts.Choice(1))
+            # no cap (TAPS_MAX is the old engines') and lays an end's hands from its options,
+            # so one hand a link is also every end asked as if no flow were known. The settings
+            # are the same in both builds: the key moves by the hands alone
+            real = route._end_options
+
+            def one_hand(cat, net, key, side, rect=None):
+                _opts, rates, prices, _flow = real(cat, net, key, side, rect)
+                return handopts.options(None, rates, prices), rates, prices, None
+            seen, parts_of = [], route.unit_parts
+
+            def spy(*a, **k):
+                seen.append(dict(parts_of(*a, **k) or ()))
+                return parts_of(*a, **k)
             with mock.patch.object(route, "TAPS_MAX", 1), \
-                    mock.patch.object(route, "SETTINGS", one):
+                    mock.patch.object(route, "_end_options", one_hand), \
+                    mock.patch.object(route, "unit_parts", spy):
                 old = route.route_layout(flat, lay, CAT, store=store)
             self.assertEqual(old.failed, {})
-            new = route.route_layout(flat, lay, CAT, store=store)
+            self.assertTrue(seen)
+            self.assertTrue(all("sizing" not in p and "hand options" not in p
+                                and "hand settings" not in p for p in seen), seen)
+            del seen[:]
+            with mock.patch.object(route, "unit_parts", spy):
+                new = route.route_layout(flat, lay, CAT, store=store)
             self.assertEqual(new.failed, {})
+            # the count the old engines lay and the options the lane search lays from are both
+            # parts of the key, and the settings are not what moved it
+            self.assertTrue(all("sizing" in p and "hand options" in p
+                                and "hand settings" not in p for p in seen), seen)
             self.assertNotIn("1 from the compiled store", compile_line(new))
             self.assertGreater(len(hands_of(new.layout, "h/k")), len(hands_of(old.layout, "h/k")))
             again = route.route_layout(flat, lay, CAT, store=store)
@@ -86,10 +107,12 @@ class SizingTest(_Fresh):
             parts = real(*a, **k)
             seen.append([n for n, _v in parts or ()])
             return parts
+        # at a hand of 2 every inserter type alone carries the cable (2/s): one hand, whichever
         with mock.patch.object(route, "unit_parts", spy):
-            route.route_layout(flat, lay, CAT)
+            route.route_layout(flat, lay, CAT, hand_size=(2, 2))
         self.assertTrue(seen)
-        self.assertTrue(all("sizing" not in names for names in seen), seen)
+        self.assertTrue(all("sizing" not in names and "hand options" not in names
+                            for names in seen), seen)
 
 
 class BulkTest(_Fresh):
@@ -206,7 +229,10 @@ class MallTest(_Fresh):
 class ThinCheckTest(_Fresh):
     def test_a_hand_short_at_the_top_rung_is_a_too_thin_check(self):
         flat, lay = placed(CAB)
-        with mock.patch.object(route, "TAPS_MAX", 1):
+        # plain inserters alone (the far row off: with it, long-handed hands join them on the
+        # chest and the check names those, ``test_a_long_handed_hand_is_judged``)
+        plain = handopts.Settings(far=handopts.Choice("off"))
+        with mock.patch.object(route, "TAPS_MAX", 1), mock.patch.object(route, "SETTINGS", plain):
             r = route.route_layout(flat, lay, CAT, hand="inserter")
         cks = []
         _new, lines, _changed = hands.assign(r.layout, flat, CAT, allow=("inserter",),

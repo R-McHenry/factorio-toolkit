@@ -1077,6 +1077,9 @@ SETTINGS = handoptsmod.Settings(far=handoptsmod.Choice("last"))
 
 
 _SETTINGS_DEFAULT = SETTINGS
+#: how many of a machine end's options are tried one at a time where the short-hands-first
+#: search and the joint one both leave it short (``_lane_job``)
+FAR_TRIES = 3
 
 
 def _count_settings():
@@ -1084,44 +1087,72 @@ def _count_settings():
     return handoptsmod.Settings(count=SETTINGS.count)
 
 
+def _short_rungs(cat):
+    """The short inserters a hand may be: the one the design pinned (``route --hand inserter``:
+    nothing raises those later); else every rung of ``SIZING_RUNGS`` robots can build now when
+    the stock was read; else every one the catalog has."""
+    from . import avail as availmod
+    if _PINNED:
+        return (_PINNED,)
+    if availmod.snapshot().sup is None:
+        rungs = [h for h in SIZING_RUNGS if cat.has_entity(h)]
+    else:
+        rungs = [h for h in SIZING_RUNGS if availmod.buildable(h)]
+    return tuple(rungs) or (availmod.HANDS[0],)
+
+
 def _hand_rates(cat, onto_belt=False):
-    """{hand name: items/s} what one hand of each kind the router lays carries, the input of
-    the options stage: the short hand (``_HANDS``: the fast inserter, or the one the design
-    pinned) at the rate of the best short rung the force has (``_sizing_hand``; the ``hands``
-    step sets each short hand's rung afterwards by what flows through it), and the long-handed
-    one, at the force's hand sizes."""
+    """{inserter name: items/s} what one hand of every type the force has carries, at its hand
+    sizes: the input of the options stage (``handopts.options``). Every short rung is its own
+    type (``_short_rungs``: plain, fast and bulk, or the pinned one), and the long-handed one;
+    which of them a machine end gets is the options stage's and the search's, by rate and
+    price (5.0 step 2.3: no one sizing type is chosen beforehand)."""
     from . import lanes as lanesmod
     hsize, bsize = _HAND_SIZE
     out = {}
-    for name in _HANDS[-1]:
-        rung = _sizing_hand(cat) if _REACH.get(name, 1) == 1 else name
-        r = lanesmod.inserter_rate(rung, hsize, bsize, onto_belt=onto_belt, cat=cat)
+    for name in _short_rungs(cat) + tuple(n for n in _HANDS[-1] if _REACH.get(n, 1) == 2):
+        r = lanesmod.inserter_rate(name, hsize, bsize, onto_belt=onto_belt, cat=cat)
         if r:
             out[name] = r
     return out
 
 
-def _hand_prices(drop=False):
-    """{hand name: price} of one hand in the search: ``tap`` (a driver's: ``hand``) for the
-    short ones and ``long_tap``, times the settings' weights."""
+def _hand_prices(names, drop=False):
+    """{hand name: price} of one hand of each of ``names`` in the search: ``tap`` (a driver's:
+    ``hand``) for the short ones and ``long_tap`` (the settings' weights come on top)."""
     from . import lanesearch as ls
     short = ls.COSTS["hand"] if drop else COSTS["tap"]
-    return {n: (COSTS["long_tap"] if _REACH.get(n, 1) == 2 else short) for n in _HANDS[-1]}
+    return {n: (COSTS["long_tap"] if _REACH.get(n, 1) == 2 else short) for n in names}
+
+
+def _own_names():
+    """Are the short hands laid under the names the options chose? Where the design pinned the
+    hand, or the settings price the types apart (``SETTINGS.types``), yes. Else the types cost
+    the same, the options keep the one fastest short rung, and its hands are laid as the
+    route's hand (``_HANDS``: the fast inserter, or the lowest rung of ``--hand any``), which
+    the ``hands`` step then sets by what flows through each."""
+    return bool(_PINNED or SETTINGS.types)
 
 
 def _end_options(cat, net, key, side, rect=None):
     """The hand options of machine ``key``'s end of ``net`` (``side`` "in": it takes from the
     net, "out": it puts onto it): ``handopts.options`` of the flow the design asks there
     (``_NEED``; a mall machine has none and gets one hand of any kind), the rates and prices of
-    the hands the force has, and the room of the machine's two rings (``rect``). -> ([Option]
-    cheapest first, rates, prices, flow). No set meets the flow on the perimeter: [] (the
-    search lays what fits); with the count fixed by the settings, that count."""
+    every inserter type the force has (``_hand_rates``), and the room of the machine's two
+    rings (``rect``). -> ([Option] cheapest first, rates, prices, flow), the rates and prices of
+    the types no other type beats (``handopts``: of two of one reach, the one that moves as
+    much for no more). No set meets the flow on the perimeter: [] (the search lays what fits);
+    with the count fixed by the settings, that count."""
     flow = _NEED.get((net, key, side))
     if flow is not None and not 0 < flow < INF_RATE:
         flow = None
     rates = {n: r for n, r in _hand_rates(cat, onto_belt=side == "out").items()
              if SETTINGS.allowed(n)}
-    prices = {n: p for n, p in _hand_prices(drop=side == "out").items() if n in rates}
+    prices = _hand_prices(rates, drop=side == "out")
+    kept = {n for o in handoptsmod.options(None, rates, prices, None, SETTINGS)
+            for n, _c in o.hands}
+    rates = {n: r for n, r in rates.items() if n in kept}
+    prices = {n: p for n, p in prices.items() if n in kept}
     room = handoptsmod.room_of(rect[2] - rect[0], rect[3] - rect[1]) if rect else None
     opts = handoptsmod.options(flow, rates, prices, room, SETTINGS)
     if any(o.count == 0 for o in opts):
@@ -1131,7 +1162,24 @@ def _end_options(cat, net, key, side, rect=None):
     if not opts and SETTINGS.count.mode not in ("auto", "off"):
         opts = handoptsmod.options(None, rates, prices, room, SETTINGS)
     weighted = {n: p * SETTINGS.weight(n) for n, p in prices.items()}
+    if not _own_names():
+        lay = {n: (_HANDS[0][0] if _REACH.get(n, 1) == 1 else n) for n in rates}
+        opts = [handoptsmod.Option(tuple(sorted((lay[n], c) for n, c in o.hands)), o.rate,
+                                   o.price) for o in opts]
+        rates = {lay[n]: r for n, r in rates.items()}
+        weighted = {lay[n]: p for n, p in weighted.items()}
     return opts, rates, weighted, flow
+
+
+def _options_part(cat, net, key, side, rect):
+    """What the compile-store key says of one machine end's hands (``unit_parts``): its flow and
+    option list, or None where the end takes one hand whatever it is (no flow known, or every
+    option one hand of the same types as with none: such a unit keys as before)."""
+    opts, rates, _prices, flow = _end_options(cat, net, key, side, rect)
+    if flow is None or (opts and all(o.count == 1 for o in opts)
+                        and {n for o in opts for n, _c in o.hands} == set(rates)):
+        return None
+    return (side, round(flow, 6), [o.hands for o in opts])
 
 
 def _sizing(flat, cat):
@@ -1152,16 +1200,10 @@ def _sizing_hand(cat):
     design pinned (``route --hand inserter``: nothing raises those later); else the best rung
     robots can build now when the stock was read; else the best rung the catalog has (the fast
     inserter the router lays by default)."""
-    from . import avail as availmod
     from . import lanes as lanesmod
-    if _PINNED:
-        return _PINNED
-    if availmod.snapshot().sup is None:
-        rungs = [h for h in SIZING_RUNGS if cat.has_entity(h)]
-    else:
-        rungs = [h for h in SIZING_RUNGS if availmod.buildable(h)]
-    if not rungs:
-        return availmod.HANDS[0]
+    rungs = list(_short_rungs(cat))
+    if len(rungs) == 1:
+        return rungs[0]
     # 3.9.6: the fastest, at the force's hand sizes; on a tie the lower rung (a bulk inserter at
     # a bulk hand of 1 moves what a fast one does, and needs research the force may not have)
     hand, bulk = _HAND_SIZE
@@ -1963,9 +2005,15 @@ def _leave(cat, job, key, rect):
     near = far = 0
     for other, side in job.later.get(key, ()):
         opts = _end_options(cat, other, key, side, rect)[0]
+        if SETTINGS.far.mode == "last":
+            # that net's search lays short hands first: its cheapest set of short hands, where
+            # it has one (the cheapest of all may be one long hand, which it would not lay)
+            opts = [o for o in opts if not o.far()] or opts
         if opts:
             near += opts[0].near()
             far += opts[0].far()
+        else:
+            near += 1                     # no set meets its flow: one hand's tile at least
     return {1: near, 2: far} if near or far else {}
 
 
@@ -2050,41 +2098,80 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
     sources = list({key: (key, rect) for key, rect in job.sources}.values())
     need = (me, me) if both else (ls.ANY, ls.ANY)
     puts = {}
+    kept = {key: _leave(cat, job, key, rect) for key, rect in list(job.taps) + sources}
     for key, rect in sources:
         opts, rates, prices, flow = _end_options(cat, net, key, "out", rect)
         puts[key] = ls.Put(opts, prices, rates, flow)
-    took = []
+    took, all_opts = [], {}
     # the hands the settings allow (a type or the far row turned off is not laid at all)
     hands = tuple(h for h in _HANDS[-1] if SETTINGS.allowed(h)) or _HANDS[-1]
 
-    def run(reserve):
+    def run(reserve, far_last=SETTINGS.far.mode == "last", only=None):
         goals = [ls.Fixed(f"g{i}", t, h, need, nets={me}) for i, (t, h) in enumerate(job.goals)]
         for key, rect in job.taps:
             opts, rates, prices, flow = _end_options(cat, net, key, "in", rect)
-            goals.append(ls.Tap(key, rect, {me}, inserters=hands, options=opts,
+            if only and key in only:
+                opts = [only[key]]
+            names = tuple(sorted(rates, key=lambda n: _REACH.get(n, 1))) or hands
+            goals.append(ls.Tap(key, rect, {me}, inserters=names, options=opts,
                                 prices=prices, rates=rates, flow=flow,
-                                leave=_leave(cat, job, key, rect) if reserve else None))
+                                leave=kept[key] if reserve else None))
+            goals[-1].options_all = all_opts.setdefault(key, list(opts)) if not only else \
+                all_opts[key]
+        for key, put in puts.items():
+            put.leave = dict(kept[key]) if reserve else {}
         lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
                         {me: sources}, goals, hands=hands, no_stub=True,
                         straight=straight, rounds=steinermod.IMPROVE, arms=_ARMS,
                         link_k=_link_ks(job), shared=set(job.shared), direct=True,
-                        puts=puts, cap=_lane_cap(cat),
-                        far_last=SETTINGS.far.mode == "last")
+                        puts=puts, cap=_lane_cap(cat), far_last=far_last)
         res = ls.route(grid, lj, limit=limit)
         ok = not res.problems and len(res.trees[me].met()) == len(goals)
         return lj, res, ok
 
-    reserve = any(_leave(cat, job, key, rect) for key, rect in job.taps)
+    def lacks(lj, res):
+        """(ends left short, the items/s they lack) of a run that routed."""
+        n, gap = 0, 0.0
+        for k, info in res.trees[me].short.items():
+            end = lj.goals[k] if isinstance(k, int) else lj.puts.get(k)
+            n += 1
+            gap += max(0.0, (getattr(end, "flow", None) or 0.0) - info.get("carried", 0.0))
+        return n, round(gap, 6)
+
+    reserve = any(kept.values())
     lj, res, ok = run(reserve)
-    if reserve and (not ok or any(isinstance(k, int) for k in res.trees[me].short)):
-        # the tiles kept for the nets laid after it are what it lacked: once more, taking them
+    if reserve and (not ok or res.trees[me].short):
+        # the tiles kept for the nets laid after it may be what it lacked: once more, taking
+        # them, kept where that routes it or meets an end (an end that stays short either way
+        # leaves the tiles: a few more hands there are not worth the other net's)
         lj2, res2, ok2 = run(False)
-        short1 = sum(1 for k in res.trees[me].short if isinstance(k, int)) if ok else None
-        short2 = sum(1 for k in res2.trees[me].short if isinstance(k, int))
-        if ok2 and (short1 is None or short2 < short1):
+        if ok2 and (not ok or lacks(lj2, res2)[0] < lacks(lj, res)[0]):
             lj, res, ok = lj2, res2, ok2
-            took = sorted({f"{n} on {key}" for key, _r in job.taps
+            reserve = False
+            took = sorted({f"{n} on {key}" for key in kept
                            for n, _side in job.later.get(key, ())})
+    if ok and SETTINGS.far.mode == "last" and any(
+            isinstance(k, int) and lj.goals[k].far_types() for k in res.trees[me].short):
+        # short hands first left a machine short where a set with long hands is among its
+        # options: once more with both rows priced in one search ("auto"), kept where the
+        # ends lack less
+        lj2, res2, ok2 = run(reserve, far_last=False)
+        if ok2 and lacks(lj2, res2) < lacks(lj, res):
+            lj, res, ok = lj2, res2, ok2
+        # still short: the search fills a set a leg at a time and may have laid short hands
+        # where the set that fits wants long ones. Each of the machine's cheapest options on
+        # its own, until one is laid whole (``FAR_TRIES`` of them)
+        for n in range(FAR_TRIES):
+            left = [lj.goals[k] for k in res.trees[me].short if isinstance(k, int)]
+            only = {g.name: g.options_all[n] for g in left if len(g.options_all) > n}
+            if not only:
+                break
+            lj2, res2, ok2 = run(reserve, far_last=False, only=only)
+            if ok2 and lacks(lj2, res2) < lacks(lj, res):
+                for g in lj2.goals:
+                    if getattr(g, "name", None) in only:      # the report names every option
+                        g.options = list(all_opts[g.name])
+                lj, res, ok = lj2, res2, ok2
     if not ok:
         met = res.trees[me].met()
         return None, "; ".join(res.problems[:3]) or \
@@ -4193,7 +4280,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     # 3.9.5: how many inserters each link is laid with is an input of the routes. Only a link
     # of more than one is named, so a unit with none keys as before and its stored routes stand;
     # one whose links grow (or shrink) is laid again
-    sizing = []
+    sizing, options = [], []
     for n in sorted(mine, key=lambda m: rel[m]):
         j = js[n]
         got = sorted({(key_of(k), _TAPS[(n, k)]) for k, _r in list(j.taps) + list(j.sources)
@@ -4202,8 +4289,18 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
                        for t, _r2 in j.taps if _link_k(n, s, t) > 1)
         if got or links:
             sizing.append((rel[n], got, links))
+        # 5.0 step 2.3: the lane search lays a machine end's hands from its option list, which
+        # comes of its flow (no cap, so ``_TAPS`` no longer says it all: 20/s and 30/s both
+        # count six there and lay 8 and 11 hands). Only an end of more than one hand is named
+        ends = sorted((key_of(k),) + part for side, row in (("in", j.taps), ("out", j.sources))
+                      for k, r in row
+                      for part in [_options_part(cat, n, k, side, r)] if part is not None)
+        if ends:
+            options.append((rel[n], ends))
     if sizing:
         parts.append(("sizing", sizing))
+    if options:
+        parts.append(("hand options", options))
     # 5.0 step 2.3: the options stage's settings are an input of every hand laid; the defaults
     # are not named, so a unit routed under them keys as before
     if SETTINGS != _SETTINGS_DEFAULT:
