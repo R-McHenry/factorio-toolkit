@@ -249,7 +249,8 @@ def hooked(rec):
                     rec.event(job.net, "direct", "part", text.split(", then ")[0])
                 rec.event(job.net, eng, "routed", res[1])
             elif res[1] == "":
-                rec.event(job.net, eng, "n/a", route._lane_na(job) or "fewer hands than one")
+                rec.event(job.net, eng, "n/a",
+                          route._lane_na(job, ctx=k["ctx"]) or "fewer hands than one")
             else:
                 rec.event(job.net, eng, "failed", res[1])
             return res
@@ -258,11 +259,13 @@ def hooked(rec):
     def lanes_first(real):
         def f(cat, job, *a, **k):
             later = getattr(route, "_lane_later", None)
-            why = route._lane_na(job) or (later(job) if later else "")
+            ctx = k["ctx"]                   # 5.0 step 7: the route's settings, handed down
+            na = route._lane_na(job, ctx=ctx)
+            why = na or (later(job, ctx=ctx) if later else "")
             if why:
-                rec.event(job.net, "lane search", "n/a" if route._lane_na(job) else "later", why)
+                rec.event(job.net, "lane search", "n/a" if na else "later", why)
             res = real(cat, job, *a, **k)
-            if why and not route._lane_na(job) and res[0] is not None \
+            if why and not na and res[0] is not None \
                     and "lane search (" in (res[1] or ""):
                 # 5.0 step 2.3: both engines were asked and the lane search's plan was kept
                 # (the old engine's event is the last one otherwise)
@@ -271,8 +274,8 @@ def hooked(rec):
         return f
 
     def direct(real):
-        def f(job, grid, ends=()):
-            res = real(job, grid, ends)
+        def f(job, grid, ends=(), **k):
+            res = real(job, grid, ends, **k)
             if res is None:
                 rec.event(job.net, "direct", "n/a", "no machine pair a hand joins")
             elif res[2] is None:
@@ -283,8 +286,8 @@ def hooked(rec):
         return f
 
     def straight(real):
-        def f(job, grid):
-            res = real(job, grid)
+        def f(job, grid, **k):
+            res = real(job, grid, **k)
             if res is not None:
                 rec.event(job.net, "straight", "routed", f"{len(res)} carriers")
             elif len(job.starts) != 1 or len(job.goals) != 1:
