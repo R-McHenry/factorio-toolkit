@@ -228,10 +228,15 @@ class SharedHandTest(Judged):
         self.assert_sound(flat, r)
         laid = [e for k, e in r.layout.entities.items() if k.startswith("~")]
         self.assertEqual([e.name for e in laid], ["fast-inserter"], r.lines)
-        self.assertEqual(laid[0].attrs["net"], "fe+gw")
-        self.assertEqual(len(shared(r, "gw")), 1, r.lines)
-        self.assertIn("carries it too", shared(r, "gw")[0])
-        self.assertEqual(r.rides, {"gw": ["fe"]})
+        # which of the two lays the hand is the negotiation's choice; the hand is its own
+        # carrier, tagged with it first and the rider after (the design's ``net=A+B``)
+        (rider, (host,)), = r.rides.items()
+        self.assertEqual({rider, host}, {"fe", "gw"})
+        self.assertEqual(unitroute.route_net_of(
+            next(k for k in r.layout.entities if k.startswith("~"))), host)
+        self.assertEqual(laid[0].attrs["net"], f"{host}+{rider}")
+        self.assertEqual(len(shared(r, rider)), 1, r.lines)
+        self.assertIn("carries it too", shared(r, rider)[0])
 
 
 class RecordTest(unittest.TestCase):

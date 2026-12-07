@@ -4,7 +4,7 @@ source and dest are a tile apart")."""
 import unittest
 from unittest import mock
 
-from fkcore import connect, expand, fkp, lang, route
+from fkcore import connect, expand, fkp, lang, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -47,6 +47,23 @@ def line(r, net):
     return next(l for l in r.lines if l.split()[1].rstrip(":") == net)
 
 
+def riders(r):
+    """{rider: the net whose hand it shares}. Which of two nets lays the hand and which rides
+    on it is the negotiation's choice (5.0 W12: every net is searched alone first, then a net
+    with something to ride takes it), so the tests read it from ``Routed.rides`` and hold what
+    a shared hand is whichever way it went."""
+    return {n: hosts[0] for n, hosts in r.rides.items() if len(hosts) == 1}
+
+
+def names(r, kind=None):
+    """The nets each laid carrier names, as sorted lists."""
+    return sorted(sorted(fkp.net_names(e.attrs["net"])) for e in laid(r, kind).values())
+
+
+def items_of(flat, *nets):
+    return {i for n in nets for m in fkp.net_names(n) for i in flat.nets[m].items}
+
+
 class DirectShareTest(unittest.TestCase):
     def assert_connected(self, flat, r):
         self.assertEqual(r.failed, {}, r.lines)
@@ -56,10 +73,29 @@ class DirectShareTest(unittest.TestCase):
         self.assertEqual(rep.leaks, [])
         self.assertEqual(rep.checks, [])
 
+    def assert_one_hand(self, flat, r, rider, host):
+        """``rider`` and ``host`` are joined by one hand: the host's own carrier, written
+        ``net=host+rider`` (the design's ``net=A+B``: the net that laid it first); where it
+        has a filter (the chest holds more than its machine takes) the filter is every item of
+        both (one net's would never let the other's through); and the rider's report line
+        names whose hand it is."""
+        both = sorted(fkp.net_names(host) + fkp.net_names(rider))
+        got = [(k, e) for k, e in laid(r).items()
+               if sorted(fkp.net_names(e.attrs["net"])) == both]
+        self.assertEqual(len(got), 1, r.lines)
+        key, e = got[0]
+        self.assertEqual(unitroute.route_net_of(key), host)
+        self.assertEqual(fkp.net_names(e.attrs["net"]),
+                         fkp.net_names(host) + fkp.net_names(rider))
+        if "filter" in e.attrs:
+            self.assertEqual(set(e.attrs["filter"].split("|")), items_of(flat, host, rider))
+        self.assertIn(f"shared with {host}'s", line(r, rider))
+        return e
+
     def test_the_hub_of_one_net_per_item_shares_its_hands(self):
         # iron-plate goes into n and e, gears into e; wood and cable both into w. Each pair is one
-        # hand: gw rides on fe's hand into e, wd on cb's into w (both FAILED: "no free tile is
-        # reached from every driver and consumer")
+        # hand: one of fe and gw rides on the other's hand into e, one of wd and cb on the
+        # other's into w (both FAILED: "no free tile is reached from every driver and consumer")
         flat, r = routed(HUB + """
 net fe items iron-plate: q -> n, e
 net gw items iron-gear-wheel: q -> e
@@ -71,20 +107,34 @@ net cb items copper-cable: q -> w
         self.assertEqual(laid(r, "transport-belt"), {})
         hands = laid(r)
         self.assertEqual(len(hands), 4)
-        self.assertEqual(sorted(e.attrs["net"] for e in hands.values()),
-                         ["cb+wd", "cu", "fe", "fe+gw"])
-        self.assertIn("its hand is shared with fe's (direct insertion)", line(r, "gw"))
-        self.assertIn("its hand is shared with cb's (direct insertion)", line(r, "wd"))
+        self.assertEqual(names(r), [["cb", "wd"], ["cu"], ["fe"], ["fe", "gw"]])
+        rd = riders(r)
+        self.assertEqual({frozenset(p) for p in rd.items()},
+                         {frozenset(("fe", "gw")), frozenset(("cb", "wd"))}, r.rides)
         # a shared hand off the requester is filtered to every item of its nets, not to one
         # net's (gears would never reach e)
+        for rider, host in rd.items():
+            self.assertIn("filter", self.assert_one_hand(flat, r, rider, host).attrs)
+        # a net with no hand of its own says so
+        lone = next(n for n in rd if n in ("cb", "wd"))
+        self.assertIn(f"its hand is shared with {rd[lone]}'s (direct insertion)", line(r, lone))
         by_net = {e.attrs["net"]: e for e in hands.values()}
-        self.assertEqual(by_net["fe+gw"].attrs["filter"], "iron-plate|iron-gear-wheel")
-        self.assertEqual(by_net["cb+wd"].attrs["filter"], "copper-cable|wood")
         self.assertEqual(by_net["fe"].attrs["filter"], "iron-plate")
 
+    def test_who_lays_the_shared_hand_does_not_follow_the_order_of_the_file(self):
+        nets = ["net fe items iron-plate: q -> n, e", "net gw items iron-gear-wheel: q -> e",
+                "net cu items copper-plate: q -> s", "net wd items wood: q -> w",
+                "net cb items copper-cable: q -> w"]
+        got = []
+        for order in (nets, nets[::-1], [nets[i] for i in (1, 0, 4, 3, 2)]):
+            _flat, r = routed(HUB + "\n".join(order) + "\n")
+            got.append((r.rides, {k: e.attrs for k, e in laid(r).items()}))
+        self.assertEqual(got[1], got[0])
+        self.assertEqual(got[2], got[0])
+
     def test_a_rebuild_keeps_the_shared_hands(self):
-        # route --only stale: fe's committed hand (filtered to both items) stands, and gw, which
-        # has no carrier of its own to keep, rides on it again instead of failing
+        # route --only stale: a committed shared hand (filtered to both nets' items) stands, and
+        # a rider with no carrier of its own to keep rides on it again instead of failing
         from fkcore import flow
         text = HUB + """
 net fe items iron-plate: q -> n, e
@@ -99,12 +149,16 @@ net cb items copper-cable: q -> w
         self.assertEqual(again, {})
         r2 = route.route_layout(flat, lay, CAT, patch=pinned)
         self.assert_connected(flat, r2)
-        self.assertIn("its hand is shared with fe's", line(r2, "gw"))
+        lone = {n: h for n, h in riders(r).items()
+                if not any(unitroute.route_net_of(k) == n for k in laid(r))}
+        self.assertTrue(lone, r.rides)
+        for rider, host in lone.items():
+            self.assertIn(f"its hand is shared with {host}'s", line(r2, rider))
         self.assertEqual({k: e.attrs for k, e in laid(r2).items()},
                          {k: e.attrs for k, e in laid(r).items()})
 
     def test_a_shared_hand_saves_a_belt(self):
-        # fe into g and c, cu into c: fe rode on cu's hand into c (it belted c, 6 belts, before)
+        # fe into g and c, cu into c: one hand into c carries both (fe belted c, 6 belts, before)
         flat, r = routed("""
 q   = Chest<requester, item="iron-plate,copper-cable"> @(5, 5)
 g   = Assembler<recipe=iron-gear-wheel> @(7, 4)
@@ -114,7 +168,9 @@ net cu items copper-cable: q -> c
 """)
         self.assert_connected(flat, r)
         self.assertEqual(laid(r, "transport-belt"), {})
-        self.assertEqual(sorted(e.attrs["net"] for e in laid(r).values()), ["cu+fe", "fe"])
+        self.assertEqual(names(r), [["cu", "fe"], ["fe"]])
+        (rider, host), = riders(r).items()
+        self.assert_one_hand(flat, r, rider, host)
 
     def test_two_chests_into_two_machines_each_beside_both(self):
         # several drivers and several consumers: every pair a hand, no belt (it laid 17 belts)
@@ -157,15 +213,16 @@ net fe: q -> g, far
     def test_the_split_hub_goes_direct(self):
         # a requester's split: net, one pair per two items: one hand from the chest into each
         # assembler carries both nets of a pair (it wanted two, one per net, and failed), and the
-        # cable net's hand into w carries the copper-plate|wood pair too
+        # hand into w carries the cable net and the copper-plate|wood pair
         flat, r = routed(HUB + """
 net all items iron-plate, iron-gear-wheel, copper-plate, wood, copper-cable split: q -> n, e, s, w
 """)
         self.assert_connected(flat, r)
         self.assertEqual(laid(r, "transport-belt"), {})
         self.assertEqual(len(laid(r)), 4)
-        self.assertIn("1 hand shared with all_copper_cable's",
-                      line(r, "all_copper_plate|all_wood"))
+        (rider, host), = riders(r).items()
+        self.assertEqual({rider, host}, {"all_copper_cable", "all_copper_plate|all_wood"})
+        self.assert_one_hand(flat, r, rider, host)
 
     def test_a_split_net_goes_direct_where_it_can_and_belts_the_rest(self):
         flat, r = routed("""
@@ -185,25 +242,32 @@ net all items iron-plate, iron-gear-wheel split: q -> n, e, far
         # the hand a net rode on is laid without it (here: never tagged): the judge finds the
         # rider apart, and it is routed again on its own (B: a belt to c) or reported (the hub:
         # no way out of the chest)
-        with mock.patch.object(route.unitroute, "with_rider", lambda e, net, lanes=None: e):
-            flat, r = routed("""
+        two = """
 q   = Chest<requester, item="iron-plate,copper-cable"> @(5, 5)
 g   = Assembler<recipe=iron-gear-wheel> @(7, 4)
 c   = Assembler<recipe=electronic-circuit> @(1, 4)
 net fe items iron-plate: q -> g, c
 net cu items copper-cable: q -> c
-""")
-            self.assert_connected(flat, r)
-            self.assertNotIn("shared", line(r, "fe"))
-            flat, r = routed(HUB + """
+"""
+        hub = HUB + """
 net fe items iron-plate: q -> n, e
 net gw items iron-gear-wheel: q -> e
 net cu items copper-plate: q -> s
 net wd items wood: q -> w
 net cb items copper-cable: q -> w
-""")
-        self.assertEqual(sorted(r.failed), ["gw", "wd"])
-        self.assertIn("does not connect", r.failed["gw"])
+"""
+        (rider2, _host), = riders(routed(two)[1]).items()
+        lost = sorted(riders(routed(hub)[1]))
+        self.assertEqual(len(lost), 2)
+        with mock.patch.object(route.unitroute, "with_rider", lambda e, net, lanes=None: e):
+            flat, r = routed(two)
+            self.assert_connected(flat, r)
+            self.assertNotIn("shared", line(r, rider2))
+            self.assertTrue(laid(r, "transport-belt"))
+            flat, r = routed(hub)
+        self.assertEqual(sorted(r.failed), lost)
+        for n in lost:
+            self.assertIn("does not connect", r.failed[n])
 
 
 if __name__ == "__main__":

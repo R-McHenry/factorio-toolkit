@@ -1976,3 +1976,47 @@ Two causes, not one: a router fault (one test) and golden counts that W12 moved 
 - What the test stage should show: the three named failures gone; unit keys change with the
   ROUTER line; a growth whose new machine has a belt of its net two or three free tiles off
   may read "an inserter from" where round 1 read "a splitter in place of" (fewer carriers).
+
+### Group 5: shared hands, which net lays the hand (`tests/test_direct_share.py`, `test_unit_hosts.py`)
+
+The tests were pinned to who rode on whom; the code is the intended side. No router code
+changed (`compiled.ROUTER` and the kernel as they were).
+
+- **Cause (read from the routes, not from a bisect).** Nothing is wrong where the name is
+  built: `unitroute.with_rider` writes the hand `owner+rider` (the design's "written
+  `net=A+B`"), and it did before. What moved is which of the two nets owns the hand. Under
+  W11 the nets were laid in order, so the first (fe) laid the hand and the next (gw) found it
+  (`ridable` / `hands_of`) and rode: `fe+gw`. W12's rounds search every net alone first and
+  lay none; then a net "that has something to ride" takes it at its turn. So the earlier net
+  is now the rider and the later one keeps its hand: `gw+fe`, `wd+cb`, `fe+cu`, and in the
+  split hub the copper-plate|wood pair lays the hand into w and the cable net rides. The
+  report lines follow the roles ("its hand is shared with wd's" is on cb now, "1 hand shared
+  with gw's" on fe); no wording changed. The number of hands, the belts (none) and the
+  filters' items are the same as before.
+- **Measured:** the hub's nets in the file's order, reversed and mixed give the same rides
+  (`{'cb': ['wd'], 'fe': ['gw']}`) and the same carriers. Who lays the hand does not follow
+  the order of the file any more (it did under W11).
+- **Tests rewritten to the property, not the names** (`riders(r)` reads the roles from
+  `Routed.rides`; `assert_one_hand`): each pair is one hand; it is the host's own carrier
+  (`route_net_of(key)`), tagged host first then rider; a filter on it holds every item of
+  both nets; the rider's line says "shared with <host>'s". Six rewritten:
+  - `test_the_hub_of_one_net_per_item_shares_its_hands`, `test_a_shared_hand_saves_a_belt`,
+    `test_the_split_hub_goes_direct`, `SharedHandTest.test_two_nets_from_one_chest...`: as
+    above, the pairs asserted as sets.
+  - `test_a_rebuild_keeps_the_shared_hands`: every rider with no carrier of its own rides
+    again on the rebuild (cb now; it was gw), and the carriers are the first build's.
+  - `test_a_rider_that_loses_its_hand_is_not_lost`: the nets reported are the riders of the
+    clean route (fe and cb now; gw and wd before); the two-net case also asserts the belt.
+  - New: `test_who_lays_the_shared_hand_does_not_follow_the_order_of_the_file` (three
+    orders, same rides and carriers).
+- **Seen and not changed:**
+  - On a rebuild a pinned rider that has a carrier of its own (fe, with its hand into n)
+    reads "kept: its carriers are already laid (pinned)" and is not in `Routed.rides` or the
+    `shared` lines (W11's note: those list only nets searched this build). It is connected.
+  - In the lost-hand test (a mocked `with_rider`, not a real route) the rider that fails is
+    fe now, and a failed net lays nothing, so fe's hand into n goes with it (`connect`: fe
+    unrouted). Before, the failed rider was gw with its one consumer. Only that mock shows it.
+- Ran: `tests.test_direct_share` (10) and `tests.test_unit_hosts.SharedHandTest` (1): green,
+  1 s. Bench `--short`: 14/20 at full rate, roots 6 design-bound and 1 router-bound, before
+  and after.
+- What the test stage should show: the six named failures gone, nothing else moved.
