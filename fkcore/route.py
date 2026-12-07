@@ -338,6 +338,10 @@ class Routed:
     #: line a decision of the climbs (a try kept, a row stopped)
     shorts: list = field(default_factory=list)
     climbs: list = field(default_factory=list)
+    #: seconds the build's climbs took, and of them the unit judges' own (``judge_unit`` and
+    #: the classification of its rows)
+    climb_secs: float = 0.0
+    judge_secs: float = 0.0
 
 
 class _Dressing:
@@ -5441,6 +5445,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
     # -- the finish, W13: the ladder (``fkcore.ladder.climb``), per unit, after its nets are laid --
     unit_shorts, climb_log, climb_notes = {}, [], []
+    climb_time = [0.0, 0.0]                 # the climbs' seconds, the judges' among them
     table_box, model_box = [], []
 
     def climb_unit(u, laid_now, negotiated):
@@ -5494,6 +5499,15 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             return e
 
         def judge():
+            t0 = time.perf_counter()
+            try:
+                j = judge_()
+                j.roots()                   # classified here: the judge's whole cost
+                return j
+            finally:
+                climb_time[1] += time.perf_counter() - t0
+
+        def judge_():
             over = [as_set(e) for n in own for e in added.get(n, ())]
             return flowcut.judge_unit(flat, base, cat, over, u, ctx, model=model_box[0],
                                       failed={n: w for n, w in failed.items() if n in own},
@@ -6212,7 +6226,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         # the finish, W13: the climb, on the unit as it is laid (before its pipes: a net laid
         # again must not meet them); a twin and the store take the routes it leaves
         if len(swaps) == swaps_before:
+            t_climb = time.perf_counter()
             climb_unit(u, [n for n in mine if n not in rib_of], plain)
+            climb_time[0] += time.perf_counter() - t_climb
         gidx = _Buckets(ents)
         order += [m for n in u_order for m in (dict.fromkeys(ribs[n].nets) if n in ribs else [n])]
         passes = max(passes, u_passes)
@@ -6443,7 +6459,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     lines += climb_notes
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
                   short, known, cinfo, sorted(through), pressure, levels, rides=rides,
-                  shorts=shorts, climbs=list(climb_log))
+                  shorts=shorts, climbs=list(climb_log), climb_secs=climb_time[0],
+                  judge_secs=climb_time[1])
 
 
 def seal_checks(flat, lay, cat):

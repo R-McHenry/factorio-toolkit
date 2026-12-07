@@ -1612,7 +1612,7 @@ def laddered(rows, shorts):
 def reason_of(row):
     """A row's reason: the ladder's where a climb stopped at it (design, accepted, router),
     else the judge's verdict."""
-    return (row.get("ladder") or {}).get("reason") or row["verdict"]
+    return (row.get("ladder") or {}).get("reason") or row.get("verdict")
 
 
 #: a row that follows from another row (a chain behind a root shortfall), counted apart
