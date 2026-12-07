@@ -1,45 +1,45 @@
 route_engines: 39 sources
-  example:beacon-cells                        1.4 s  exit 0
-  example:belt-switch                         3.7 s  exit 0
+  example:beacon-cells                        1.9 s  exit 0
+  example:belt-switch                         4.3 s  exit 0
   example:beltless                            0.3 s  exit 0
-  example:blue6                               1.0 s  exit 0
-  example:bus4                                0.5 s  exit 0
-  example:bus4ribs                            0.9 s  exit 0
-  example:busbase                             7.4 s  exit 0
+  example:blue6                               1.1 s  exit 0
+  example:bus4                                0.6 s  exit 0
+  example:bus4ribs                            1.0 s  exit 0
+  example:busbase                             7.1 s  exit 0
   example:compact                             0.3 s  exit 0
-  example:compact-mall                        1.4 s  exit 0
-  example:early-mall                          1.3 s  exit 0
-  example:furnace-column                      0.5 s  exit 0
+  example:compact-mall                        1.3 s  exit 0
+  example:early-mall                          1.4 s  exit 0
+  example:furnace-column                      0.6 s  exit 0
   example:gears                               0.2 s  exit 0
-  example:gleba-flux                          1.1 s  exit 0
-  example:gleba-iron                          1.2 s  exit 0
-  example:layout                              1.1 s  exit 0
-  example:library-lines                       1.0 s  exit 0
+  example:gleba-flux                          1.4 s  exit 0
+  example:gleba-iron                          1.3 s  exit 0
+  example:layout                              1.2 s  exit 0
+  example:library-lines                       0.8 s  exit 0
   example:mall                                1.0 s  exit 0
-  example:mall-loop                           0.4 s  exit 0
+  example:mall-loop                           0.5 s  exit 0
   example:mate                                0.2 s  exit 0
-  example:mixed-patch                         0.1 s  exit 0
+  example:mixed-patch                         0.2 s  exit 0
   example:ore-patch                           0.2 s  exit 0
   example:plastic-cell                        0.5 s  exit 0
-  example:power-shed                          0.6 s  exit 0
+  example:power-shed                          0.5 s  exit 0
   example:red                                 0.3 s  exit 0
-  example:red-chain                           6.0 s  exit 0
-  example:ribbon-bus                          1.7 s  exit 0
+  example:red-chain                           5.9 s  exit 0
+  example:ribbon-bus                          1.5 s  exit 0
   example:robot-feed                          0.2 s  exit 0
   example:shape                               0.7 s  exit 0
-  example:shared-belt                         0.6 s  exit 0
+  example:shared-belt                         0.5 s  exit 0
   example:sized                               0.7 s  exit 0
-  example:smelter-array                       1.1 s  exit 0
-  example:smelting                            0.6 s  exit 0
-  example:steam                               0.4 s  exit 0
-  example:territory                           0.4 s  exit 0
-  tests.test_route                           16.0 s  28 tests, 0 failed, 0 errors
+  example:smelter-array                       1.0 s  exit 0
+  example:smelting                            0.5 s  exit 0
+  example:steam                               0.3 s  exit 0
+  example:territory                           0.3 s  exit 0
+  tests.test_route                           19.4 s  28 tests, 0 failed, 0 errors
   tests.test_route_units                      0.1 s  3 tests, 0 failed, 0 errors
   tests.test_stacks                           0.9 s  10 tests, 0 failed, 0 errors
-  tests.test_smelter_array                    2.7 s  10 tests, 0 failed, 0 errors
-  tests/data/line11.fk                        1.8 s  exit 0
+  tests.test_smelter_array                    3.0 s  10 tests, 0 failed, 0 errors
+  tests/data/line11.fk                        1.6 s  exit 0
 
-990 nets in 88 builds: 987 routed, 3 failed (82d0e34)
+990 nets in 88 builds: 987 routed, 3 failed (6cf48ba)
 
   engine             routed failed    n/a  later   (nets; a net counts once per engine and reason; later: offered after the old engine)
   lane search           347     15      0     16
@@ -418,7 +418,7 @@ shortfalls per build (design-bound: a bound under the ask; router-bound: the ele
     o6:small-lamp 0.00/0.28  router-bound: hand ~fe_/i8 @(0.5,3.5) carries 2.50/s of 4.00 required via fe_:iron-plate (router-bound by hand); bounds source 0.28, sink 13.60 (of 0.28), corridor adjacent
 
 66/88 builds at full rate; root shortfalls: 40 design-bound, 93 router-bound; following from them: 36 design, 145 router
-(the judge took 28.2 s of it)
+(the judge took 31.7 s of it)
 
-60.6 s
-wrote C:/Users/Admin/AppData/Local/Temp/claude/s/166226002054/scratchpad/engines-integ.json
+64.7 s
+wrote C:/Users/Admin/AppData/Local/Temp/claude/s/166226002054/scratchpad/eng-fix.json

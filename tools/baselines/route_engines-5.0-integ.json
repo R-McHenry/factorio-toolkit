@@ -1,7 +1,7 @@
 {
  "builds": 88,
- "date": "2026-12-07 01:02",
- "head": "82d0e34",
+ "date": "2026-12-07 01:52",
+ "head": "6cf48ba",
  "nets": [
   {
    "build": 1,
@@ -24,7 +24,7 @@
    "engine": "lane search",
    "net": "cu/0/p",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -160,7 +160,7 @@
    "engine": "steiner reverse",
    "net": "cuo",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.008,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -191,7 +191,7 @@
    "engine": "pairs lanes",
    "net": "cup|fep",
    "outcome": "routed",
-   "secs": 0.057,
+   "secs": 0.077,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -223,7 +223,7 @@
    "engine": "lane search",
    "net": "fe/0/p",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -319,7 +319,7 @@
    "engine": "steiner reverse",
    "net": "feo",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.005,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -350,7 +350,7 @@
    "engine": "lane search",
    "net": "g",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.011,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -381,7 +381,7 @@
    "engine": "lane search",
    "net": "green/0/cu|green/0/fe",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -397,7 +397,7 @@
    "engine": "direct",
    "net": "green/0/k",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -413,7 +413,7 @@
    "engine": "lane search",
    "net": "green/0/o",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.008,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -429,7 +429,7 @@
    "engine": "lane search",
    "net": "green/1/cu|green/1/fe",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:beacon-cells",
    "tried": [
     {
@@ -497,7 +497,7 @@
    "engine": "lane search",
    "net": "bay/c1/fe",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.005,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -513,7 +513,7 @@
    "engine": "lane search",
    "net": "bay/c1/fea/0/o",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -1025,7 +1025,7 @@
    "engine": "lane search",
    "net": "bay/c1/fs",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.009,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -1057,7 +1057,7 @@
    "engine": "lane search",
    "net": "bay/c1/sa/0/p",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -1633,7 +1633,7 @@
    "engine": "lane search",
    "net": "bay/c1/steel",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.009,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -1649,7 +1649,7 @@
    "engine": "lane search",
    "net": "bay/ore_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.006,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -1665,7 +1665,7 @@
    "engine": "pairs lanes",
    "net": "bay/out_|bay/tap_",
    "outcome": "routed",
-   "secs": 0.043,
+   "secs": 0.046,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -1681,7 +1681,7 @@
    "engine": "lane search",
    "net": "feed",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.006,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -1702,7 +1702,7 @@
    "engine": "lane search",
    "net": "take",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.006,
    "source": "example:belt-switch",
    "tried": [
     {
@@ -1782,7 +1782,7 @@
    "engine": "lane search",
    "net": "blue/0/a",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:blue6",
    "tried": [
     {
@@ -1798,7 +1798,7 @@
    "engine": "direct",
    "net": "blue/0/ad0",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "example:blue6",
    "tried": [
     {
@@ -1830,7 +1830,7 @@
    "engine": "lane search",
    "net": "blue/0/b",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:blue6",
    "tried": [
     {
@@ -1878,7 +1878,7 @@
    "engine": "direct",
    "net": "blue/0/en0",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "example:blue6",
    "tried": [
     {
@@ -2081,7 +2081,7 @@
    "engine": "lane search",
    "net": "ca",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.005,
    "source": "example:blue6",
    "tried": [
     {
@@ -2097,7 +2097,7 @@
    "engine": "pairs lanes",
    "net": "ci|pl",
    "outcome": "routed",
-   "secs": 0.056,
+   "secs": 0.053,
    "source": "example:blue6",
    "tried": [
     {
@@ -2113,7 +2113,7 @@
    "engine": "pairs lanes",
    "net": "fe_a|ge_a",
    "outcome": "routed",
-   "secs": 0.059,
+   "secs": 0.052,
    "source": "example:blue6",
    "tried": [
     {
@@ -2129,7 +2129,7 @@
    "engine": "lane search",
    "net": "out",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:blue6",
    "tried": [
     {
@@ -2177,7 +2177,7 @@
    "engine": "lane search",
    "net": "fe",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.007,
    "source": "example:bus4",
    "tried": [
     {
@@ -2209,7 +2209,7 @@
    "engine": "lane search",
    "net": "gear",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "example:bus4",
    "tried": [
     {
@@ -2241,7 +2241,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:bus4",
    "tried": [
     {
@@ -2273,7 +2273,7 @@
    "engine": "lane search",
    "net": "g0",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:bus4ribs",
    "tried": [
     {
@@ -2289,7 +2289,7 @@
    "engine": "lane search",
    "net": "g1",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "example:bus4ribs",
    "tried": [
     {
@@ -2321,7 +2321,7 @@
    "engine": "lane search",
    "net": "g3",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "example:bus4ribs",
    "tried": [
     {
@@ -2337,7 +2337,7 @@
    "engine": "lane search",
    "net": "in1",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.006,
    "source": "example:bus4ribs",
    "tried": [
     {
@@ -2358,7 +2358,7 @@
    "engine": "lane search",
    "net": "r0",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.006,
    "source": "example:bus4ribs",
    "tried": [
     {
@@ -2390,7 +2390,7 @@
    "engine": "lane search",
    "net": "r2",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:bus4ribs",
    "tried": [
     {
@@ -2406,7 +2406,7 @@
    "engine": "lane search",
    "net": "r3",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:bus4ribs",
    "tried": [
     {
@@ -2438,7 +2438,7 @@
    "engine": "lane search",
    "net": "rib0/g",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:bus4ribs",
    "tried": [
     {
@@ -2514,7 +2514,7 @@
    "engine": "lane search",
    "net": "cc",
    "outcome": "routed",
-   "secs": 0.009,
+   "secs": 0.011,
    "source": "example:busbase",
    "tried": [
     {
@@ -2530,7 +2530,7 @@
    "engine": "lane search",
    "net": "ci",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.007,
    "source": "example:busbase",
    "tried": [
     {
@@ -2610,7 +2610,7 @@
    "engine": "lane search",
    "net": "cu/fuel",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.005,
    "source": "example:busbase",
    "tried": [
     {
@@ -2626,7 +2626,7 @@
    "engine": "lane search",
    "net": "cu/ore_",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.008,
    "source": "example:busbase",
    "tried": [
     {
@@ -2674,7 +2674,7 @@
    "engine": "lane search",
    "net": "fe/ore_",
    "outcome": "routed",
-   "secs": 0.009,
+   "secs": 0.006,
    "source": "example:busbase",
    "tried": [
     {
@@ -2690,7 +2690,7 @@
    "engine": "lane search",
    "net": "fe/out",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:busbase",
    "tried": [
     {
@@ -2706,7 +2706,7 @@
    "engine": "lane search",
    "net": "fl",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.008,
    "source": "example:busbase",
    "tried": [
     {
@@ -2722,7 +2722,7 @@
    "engine": "lane search",
    "net": "kl",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.01,
    "source": "example:busbase",
    "tried": [
     {
@@ -2738,7 +2738,7 @@
    "engine": "direct",
    "net": "mall/ao",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:busbase",
    "tried": [
     {
@@ -2770,7 +2770,7 @@
    "engine": "lane search",
    "net": "mall/ci",
    "outcome": "routed",
-   "secs": 0.009,
+   "secs": 0.013,
    "source": "example:busbase",
    "tried": [
     {
@@ -2786,7 +2786,7 @@
    "engine": "direct",
    "net": "mall/do_",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:busbase",
    "tried": [
     {
@@ -2802,7 +2802,7 @@
    "engine": "lane search",
    "net": "mall/fe",
    "outcome": "routed",
-   "secs": 0.013,
+   "secs": 0.019,
    "source": "example:busbase",
    "tried": [
     {
@@ -2818,7 +2818,7 @@
    "engine": "lane search",
    "net": "mall/gr",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.01,
    "source": "example:busbase",
    "tried": [
     {
@@ -2882,7 +2882,7 @@
    "engine": "lane search",
    "net": "mi",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.01,
    "source": "example:busbase",
    "tried": [
     {
@@ -2898,7 +2898,7 @@
    "engine": "lane search",
    "net": "sc",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.008,
    "source": "example:busbase",
    "tried": [
     {
@@ -2914,7 +2914,7 @@
    "engine": "lane search",
    "net": "sc2",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.012,
    "source": "example:busbase",
    "tried": [
     {
@@ -2930,7 +2930,7 @@
    "engine": "lane search",
    "net": "sci/ci",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.009,
    "source": "example:busbase",
    "tried": [
     {
@@ -2946,7 +2946,7 @@
    "engine": "lane search",
    "net": "sci/cu",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.007,
    "source": "example:busbase",
    "tried": [
     {
@@ -2962,7 +2962,7 @@
    "engine": "lane search",
    "net": "sci/fe",
    "outcome": "routed",
-   "secs": 0.009,
+   "secs": 0.013,
    "source": "example:busbase",
    "tried": [
     {
@@ -2978,7 +2978,7 @@
    "engine": "lane search",
    "net": "sci/gr",
    "outcome": "routed",
-   "secs": 0.027,
+   "secs": 0.026,
    "source": "example:busbase",
    "tried": [
     {
@@ -2994,7 +2994,7 @@
    "engine": "lane search",
    "net": "sci/greens",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.008,
    "source": "example:busbase",
    "tried": [
     {
@@ -3010,7 +3010,7 @@
    "engine": "pairs lanes",
    "net": "sci/insn|sci/beltn",
    "outcome": "routed",
-   "secs": 0.066,
+   "secs": 0.071,
    "source": "example:busbase",
    "tried": [
     {
@@ -3042,7 +3042,7 @@
    "engine": "lane search",
    "net": "si",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.009,
    "source": "example:busbase",
    "tried": [
     {
@@ -3058,7 +3058,7 @@
    "engine": "lane search",
    "net": "s/a",
    "outcome": "routed",
-   "secs": 0.013,
+   "secs": 0.008,
    "source": "example:compact",
    "tried": [
     {
@@ -3074,7 +3074,7 @@
    "engine": "lane search",
    "net": "s/c",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "example:compact",
    "tried": [
     {
@@ -3090,7 +3090,7 @@
    "engine": "lane search",
    "net": "s/d",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "example:compact",
    "tried": [
     {
@@ -3138,7 +3138,7 @@
    "engine": "direct",
    "net": "cdo",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3154,7 +3154,7 @@
    "engine": "direct",
    "net": "cso",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3186,7 +3186,7 @@
    "engine": "direct+lane search",
    "net": "fe",
    "outcome": "routed",
-   "secs": 0.049,
+   "secs": 0.043,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3207,7 +3207,7 @@
    "engine": "direct",
    "net": "gao",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3223,7 +3223,7 @@
    "engine": "direct",
    "net": "gco",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3255,7 +3255,7 @@
    "engine": "direct",
    "net": "geo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3287,7 +3287,7 @@
    "engine": "direct",
    "net": "gxo",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3319,7 +3319,7 @@
    "engine": "direct",
    "net": "kco",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3383,7 +3383,7 @@
    "engine": "lane search",
    "net": "products",
    "outcome": "routed",
-   "secs": 0.061,
+   "secs": 0.076,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3415,7 +3415,7 @@
    "engine": "direct",
    "net": "ybo",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:compact-mall",
    "tried": [
     {
@@ -3495,7 +3495,7 @@
    "engine": "lane search",
    "net": "cio",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.008,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3511,7 +3511,7 @@
    "engine": "direct",
    "net": "cro",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3596,7 +3596,7 @@
    "engine": "direct+lane search",
    "net": "fee",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3617,7 +3617,7 @@
    "engine": "direct+lane search",
    "net": "fem",
    "outcome": "routed",
-   "secs": 0.012,
+   "secs": 0.011,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3638,7 +3638,7 @@
    "engine": "direct+lane search",
    "net": "few",
    "outcome": "routed",
-   "secs": 0.01,
+   "secs": 0.008,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3659,7 +3659,7 @@
    "engine": "direct",
    "net": "finso",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3675,7 +3675,7 @@
    "engine": "direct",
    "net": "gio",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3707,7 +3707,7 @@
    "engine": "direct",
    "net": "gr1o",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3723,7 +3723,7 @@
    "engine": "direct",
    "net": "gr2o",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3787,7 +3787,7 @@
    "engine": "direct",
    "net": "linso",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3819,7 +3819,7 @@
    "engine": "direct",
    "net": "ptgo",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3851,7 +3851,7 @@
    "engine": "direct",
    "net": "rso",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3867,7 +3867,7 @@
    "engine": "direct",
    "net": "ruo",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:early-mall",
    "tried": [
     {
@@ -3899,7 +3899,7 @@
    "engine": "direct",
    "net": "yso",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:early-mall",
    "tried": [
     {
@@ -4243,7 +4243,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "example:furnace-column",
    "tried": [
     {
@@ -4259,7 +4259,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.006,
    "source": "example:furnace-column",
    "tried": [
     {
@@ -4290,7 +4290,7 @@
    "engine": "lane search",
    "net": "gear",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "example:gears",
    "tried": [
     {
@@ -4306,7 +4306,7 @@
    "engine": "lane search",
    "net": "plates_in",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:gears",
    "tried": [
     {
@@ -4338,7 +4338,7 @@
    "engine": "lane search",
    "net": "bf/s",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4354,7 +4354,7 @@
    "engine": "lane search",
    "net": "bf/sp",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4370,7 +4370,7 @@
    "engine": "lane search",
    "net": "e/t",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4402,7 +4402,7 @@
    "engine": "lane search",
    "net": "gj/sp",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4418,7 +4418,7 @@
    "engine": "pairs lanes",
    "net": "gn/s",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4614,7 +4614,7 @@
    "engine": "lane search",
    "net": "ns/s",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4646,7 +4646,7 @@
    "engine": "lane search",
    "net": "out/s",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4662,7 +4662,7 @@
    "engine": "lane search",
    "net": "out/sp",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4784,7 +4784,7 @@
    "engine": "pairs lanes",
    "net": "pj/s",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.005,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4800,7 +4800,7 @@
    "engine": "lane search",
    "net": "pj/sp",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4816,7 +4816,7 @@
    "engine": "lane search",
    "net": "py/s",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.005,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4832,7 +4832,7 @@
    "engine": "lane search",
    "net": "py/sp",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4864,7 +4864,7 @@
    "engine": "lane search",
    "net": "sk/s",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4880,7 +4880,7 @@
    "engine": "lane search",
    "net": "sk/sp",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:gleba-flux",
    "tried": [
     {
@@ -4896,7 +4896,7 @@
    "engine": "lane search",
    "net": "back",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.005,
    "source": "example:gleba-iron",
    "tried": [
     {
@@ -4996,7 +4996,7 @@
    "engine": "lane search",
    "net": "f1/s",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:gleba-iron",
    "tried": [
     {
@@ -5274,7 +5274,7 @@
    "engine": "pairs lanes",
    "net": "nb/s",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:gleba-iron",
    "tried": [
     {
@@ -5354,7 +5354,7 @@
    "engine": "direct",
    "net": "st/sp",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:gleba-iron",
    "tried": [
     {
@@ -5418,7 +5418,7 @@
    "engine": "direct",
    "net": "cu",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:layout",
    "tried": [
     {
@@ -5434,7 +5434,7 @@
    "engine": "direct+lane search",
    "net": "fe",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.005,
    "source": "example:layout",
    "tried": [
     {
@@ -5492,7 +5492,7 @@
    "engine": "lane search",
    "net": "pipes",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "example:layout",
    "tried": [
     {
@@ -5620,7 +5620,7 @@
    "engine": "pairs lanes",
    "net": "ore_|fuel",
    "outcome": "routed",
-   "secs": 0.211,
+   "secs": 0.227,
    "source": "example:library-lines",
    "tried": [
     {
@@ -5636,7 +5636,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.006,
    "source": "example:library-lines",
    "tried": [
     {
@@ -5668,7 +5668,7 @@
    "engine": "lane search",
    "net": "smelt/0/pe",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "example:library-lines",
    "tried": [
     {
@@ -5684,7 +5684,7 @@
    "engine": "lane search",
    "net": "smelt/0/pw",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:library-lines",
    "tried": [
     {
@@ -5987,7 +5987,7 @@
    "engine": "lane search",
    "net": "cab",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "example:mall",
    "tried": [
     {
@@ -6003,7 +6003,7 @@
    "engine": "lane search",
    "net": "circs",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "example:mall",
    "tried": [
     {
@@ -6035,7 +6035,7 @@
    "engine": "lane search",
    "net": "fe",
    "outcome": "routed",
-   "secs": 0.014,
+   "secs": 0.013,
    "source": "example:mall",
    "tried": [
     {
@@ -6051,7 +6051,7 @@
    "engine": "lane search",
    "net": "gears",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "example:mall",
    "tried": [
     {
@@ -6147,7 +6147,7 @@
    "engine": "pairs lanes",
    "net": "g2/s",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:mall-loop",
    "tried": [
     {
@@ -6313,7 +6313,7 @@
    "engine": "direct",
    "net": "m3/o",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "example:mall-loop",
    "tried": [
     {
@@ -6329,7 +6329,7 @@
    "engine": "lane search",
    "net": "m3/s",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:mall-loop",
    "tried": [
     {
@@ -6377,7 +6377,7 @@
    "engine": "direct",
    "net": "fe",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "example:mate",
    "tried": [
     {
@@ -6393,7 +6393,7 @@
    "engine": "lane search",
    "net": "out",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:mate",
    "tried": [
     {
@@ -6450,7 +6450,7 @@
    "engine": "lane search",
    "net": "line/0/c",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.004,
    "source": "example:plastic-cell",
    "tried": [
     {
@@ -6497,7 +6497,7 @@
    "engine": "lane search",
    "net": "line/1/c",
    "outcome": "routed",
-   "secs": 0.021,
+   "secs": 0.019,
    "source": "example:plastic-cell",
    "tried": [
     {
@@ -6528,7 +6528,7 @@
    "engine": "lane search",
    "net": "line/1/p",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "example:plastic-cell",
    "tried": [
     {
@@ -6591,7 +6591,7 @@
    "engine": "lane search",
    "net": "line/3/c",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.006,
    "source": "example:plastic-cell",
    "tried": [
     {
@@ -6622,7 +6622,7 @@
    "engine": "lane search",
    "net": "line/3/p",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:plastic-cell",
    "tried": [
     {
@@ -6728,7 +6728,7 @@
    "engine": "lane search",
    "net": "plastic",
    "outcome": "routed",
-   "secs": 0.011,
+   "secs": 0.008,
    "source": "example:plastic-cell",
    "tried": [
     {
@@ -6759,7 +6759,7 @@
    "engine": "lane search",
    "net": "field/0/labs/0/r|field/0/labs/0/g",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:power-shed",
    "tried": [
     {
@@ -6875,7 +6875,7 @@
    "engine": "pairs lanes",
    "net": "field/0/r|field/0/g",
    "outcome": "routed",
-   "secs": 0.037,
+   "secs": 0.031,
    "source": "example:power-shed",
    "tried": [
     {
@@ -7031,7 +7031,7 @@
    "engine": "lane search",
    "net": "g",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.002,
    "source": "example:power-shed",
    "tried": [
     {
@@ -7047,7 +7047,7 @@
    "engine": "lane search",
    "net": "r",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "example:power-shed",
    "tried": [
     {
@@ -7079,7 +7079,7 @@
    "engine": "lane search",
    "net": "gear",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:red",
    "tried": [
     {
@@ -7095,7 +7095,7 @@
    "engine": "lane search",
    "net": "packs",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "example:red",
    "tried": [
     {
@@ -7111,7 +7111,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:red",
    "tried": [
     {
@@ -7127,7 +7127,7 @@
    "engine": "lane search",
    "net": "chain/coal_",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.005,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7143,7 +7143,7 @@
    "engine": "lane search",
    "net": "chain/cu",
    "outcome": "routed",
-   "secs": 0.012,
+   "secs": 0.021,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7159,7 +7159,7 @@
    "engine": "pairs lanes",
    "net": "chain/cu1|chain/fe1",
    "outcome": "routed",
-   "secs": 0.088,
+   "secs": 0.113,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7207,7 +7207,7 @@
    "engine": "lane search",
    "net": "chain/cu2/1/o",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7299,7 +7299,7 @@
    "engine": "lane search",
    "net": "chain/cu5",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.012,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7607,7 +7607,7 @@
    "engine": "lane search",
    "net": "chain/fe",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.005,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7623,7 +7623,7 @@
    "engine": "lane search",
    "net": "chain/fea/0/o",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7807,7 +7807,7 @@
    "engine": "lane search",
    "net": "chain/ga/0/o",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.008,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7823,7 +7823,7 @@
    "engine": "lane search",
    "net": "chain/ga/1/cu|chain/ga/1/fe",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7855,7 +7855,7 @@
    "engine": "pairs lanes",
    "net": "chain/ga/1/o",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.008,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7901,7 +7901,7 @@
    "engine": "pairs lanes",
    "net": "chain/green1|chain/plastic",
    "outcome": "routed",
-   "secs": 0.177,
+   "secs": 0.172,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7917,7 +7917,7 @@
    "engine": "lane search",
    "net": "chain/pl/coal_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.009,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7943,7 +7943,7 @@
    "engine": "lane search",
    "net": "chain/pl/p1/c",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.005,
    "source": "example:red-chain",
    "tried": [
     {
@@ -7969,7 +7969,7 @@
    "engine": "pairs lanes",
    "net": "chain/pl/p1/p",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.007,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8015,7 +8015,7 @@
    "engine": "lane search",
    "net": "chain/pl/plastic_a_",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.006,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8031,7 +8031,7 @@
    "engine": "lane search",
    "net": "chain/pl/plastic_b_",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8047,7 +8047,7 @@
    "engine": "lane search",
    "net": "chain/ra",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.006,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8063,7 +8063,7 @@
    "engine": "lane search",
    "net": "chain/rb",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.032,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8079,7 +8079,7 @@
    "engine": "lane search",
    "net": "chain/rp/cu",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.012,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8095,7 +8095,7 @@
    "engine": "lane search",
    "net": "chain/rp/gp",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.012,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8111,7 +8111,7 @@
    "engine": "lane search",
    "net": "chain/rp/ra",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.006,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8127,7 +8127,7 @@
    "engine": "lane search",
    "net": "chain/rp/rb",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.006,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8143,7 +8143,7 @@
    "engine": "lane search",
    "net": "chain/rp/red/0/cu",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8191,7 +8191,7 @@
    "engine": "lane search",
    "net": "chain/rp/red/0/r",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.009,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8457,7 +8457,7 @@
    "engine": "lane search",
    "net": "coal_",
    "outcome": "routed",
-   "secs": 0.012,
+   "secs": 0.015,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8488,7 +8488,7 @@
    "engine": "lane search",
    "net": "cu_",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.023,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8509,7 +8509,7 @@
    "engine": "steiner reverse",
    "net": "fe_",
    "outcome": "routed",
-   "secs": 0.011,
+   "secs": 0.017,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8550,7 +8550,7 @@
    "engine": "lane search",
    "net": "red_a",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.01,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8581,7 +8581,7 @@
    "engine": "lane search",
    "net": "red_b",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.009,
    "source": "example:red-chain",
    "tried": [
     {
@@ -8597,7 +8597,7 @@
    "engine": "lane search",
    "net": "box/n0",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -8613,7 +8613,7 @@
    "engine": "lane search",
    "net": "box/n1",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -8629,7 +8629,7 @@
    "engine": "lane search",
    "net": "box/n2",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -8645,7 +8645,7 @@
    "engine": "lane search",
    "net": "box/n3",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -8714,7 +8714,7 @@
    "engine": "lane search",
    "net": "cols/0/s/0/p",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -9200,7 +9200,7 @@
    "engine": "lane search",
    "net": "feed",
    "outcome": "routed",
-   "secs": 0.013,
+   "secs": 0.007,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -9231,7 +9231,7 @@
    "engine": "ribbon",
    "net": "plates_0",
    "outcome": "routed",
-   "secs": 0.122,
+   "secs": 0.095,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -9247,7 +9247,7 @@
    "engine": "ribbon",
    "net": "plates_1",
    "outcome": "routed",
-   "secs": 0.132,
+   "secs": 0.1,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -9268,7 +9268,7 @@
    "engine": "ribbon",
    "net": "plates_2",
    "outcome": "routed",
-   "secs": 0.127,
+   "secs": 0.1,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -9289,7 +9289,7 @@
    "engine": "ribbon",
    "net": "plates_3",
    "outcome": "routed",
-   "secs": 0.126,
+   "secs": 0.098,
    "source": "example:ribbon-bus",
    "tried": [
     {
@@ -9326,7 +9326,7 @@
    "engine": "lane search",
    "net": "feed",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "example:shape",
    "tried": [
     {
@@ -9342,7 +9342,7 @@
    "engine": "lane search",
    "net": "m/fe",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "example:shape",
    "tried": [
     {
@@ -9358,7 +9358,7 @@
    "engine": "lane search",
    "net": "m/g",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.006,
    "source": "example:shape",
    "tried": [
     {
@@ -9374,7 +9374,7 @@
    "engine": "lane search",
    "net": "gears",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "example:shape",
    "tried": [
     {
@@ -9406,7 +9406,7 @@
    "engine": "pairs lanes",
    "net": "ore_|fuel",
    "outcome": "routed",
-   "secs": 0.087,
+   "secs": 0.085,
    "source": "example:shared-belt",
    "tried": [
     {
@@ -9454,7 +9454,7 @@
    "engine": "lane search",
    "net": "gear",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.005,
    "source": "example:sized",
    "tried": [
     {
@@ -9486,7 +9486,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.005,
    "source": "example:sized",
    "tried": [
     {
@@ -9502,7 +9502,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.01,
+   "secs": 0.009,
    "source": "example:smelter-array",
    "tried": [
     {
@@ -9534,7 +9534,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.01,
+   "secs": 0.013,
    "source": "example:smelter-array",
    "tried": [
     {
@@ -9550,7 +9550,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "example:smelting",
    "tried": [
     {
@@ -9566,7 +9566,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "example:smelting",
    "tried": [
     {
@@ -9582,7 +9582,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "example:smelting",
    "tried": [
     {
@@ -9598,7 +9598,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.004,
    "source": "example:steam",
    "tried": [
     {
@@ -9634,7 +9634,7 @@
    "engine": "direct",
    "net": "a/f",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "example:territory",
    "tried": [
     {
@@ -9650,7 +9650,7 @@
    "engine": "lane search",
    "net": "a/g",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "example:territory",
    "tried": [
     {
@@ -9682,7 +9682,7 @@
    "engine": "lane search",
    "net": "g",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "example:territory",
    "tried": [
     {
@@ -9698,7 +9698,7 @@
    "engine": "lane search",
    "net": "mix",
    "outcome": "routed",
-   "secs": 0.02,
+   "secs": 0.034,
    "source": "test_route.LabKxmTest.test_the_flow_on_paper",
    "tried": [
     {
@@ -9730,7 +9730,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.005,
    "source": "test_route.PatchTest.test_a_dropped_end_takes_its_branch_up",
    "tried": [
     {
@@ -9746,7 +9746,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.007,
    "source": "test_route.PatchTest.test_a_dropped_end_takes_its_branch_up",
    "tried": [
     {
@@ -9762,7 +9762,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.011,
+   "secs": 0.009,
    "source": "test_route.PatchTest.test_a_hand_alone_off_what_stands",
    "tried": [
     {
@@ -9794,7 +9794,7 @@
    "engine": "direct",
    "net": "p",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.001,
    "source": "test_route.PatchTest.test_a_lone_hand_grows_a_belt_to_a_far_consumer",
    "tried": [
     {
@@ -9810,7 +9810,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again",
    "tried": [
     {
@@ -9858,7 +9858,7 @@
    "engine": "-",
    "net": "plates",
    "outcome": "failed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again",
    "tried": [
     {
@@ -9874,7 +9874,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.013,
+   "secs": 0.011,
    "source": "test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again",
    "tried": [
     {
@@ -9911,7 +9911,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "test_route.PatchTest.test_a_start_whose_leg_does_not_attach_is_not_the_last_word",
    "tried": [
     {
@@ -9927,7 +9927,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.008,
    "source": "test_route.PatchTest.test_a_start_whose_leg_does_not_attach_is_not_the_last_word",
    "tried": [
     {
@@ -9943,7 +9943,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -9959,7 +9959,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -9975,7 +9975,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.007,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -9991,7 +9991,7 @@
    "engine": "lane search",
    "net": "belt",
    "outcome": "routed",
-   "secs": 0.026,
+   "secs": 0.024,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10012,7 +10012,7 @@
    "engine": "lane search",
    "net": "cable",
    "outcome": "routed",
-   "secs": 0.075,
+   "secs": 0.067,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10043,7 +10043,7 @@
    "engine": "lane search",
    "net": "circ",
    "outcome": "routed",
-   "secs": 0.026,
+   "secs": 0.022,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10059,7 +10059,7 @@
    "engine": "lane search",
    "net": "copper",
    "outcome": "routed",
-   "secs": 0.017,
+   "secs": 0.015,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10075,7 +10075,7 @@
    "engine": "lane search",
    "net": "copper_fuel",
    "outcome": "routed",
-   "secs": 0.028,
+   "secs": 0.015,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10091,7 +10091,7 @@
    "engine": "lane search",
    "net": "copper_ore",
    "outcome": "routed",
-   "secs": 0.081,
+   "secs": 0.054,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10122,7 +10122,7 @@
    "engine": "lane search",
    "net": "gear",
    "outcome": "routed",
-   "secs": 0.06,
+   "secs": 0.054,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10143,7 +10143,7 @@
    "engine": "lane search",
    "net": "ins_",
    "outcome": "routed",
-   "secs": 0.084,
+   "secs": 0.059,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10174,7 +10174,7 @@
    "engine": "lane search",
    "net": "iron",
    "outcome": "routed",
-   "secs": 0.082,
+   "secs": 0.068,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10195,7 +10195,7 @@
    "engine": "lane search",
    "net": "iron_fuel",
    "outcome": "routed",
-   "secs": 0.01,
+   "secs": 0.007,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10211,7 +10211,7 @@
    "engine": "lane search",
    "net": "iron_ore",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.007,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10227,7 +10227,7 @@
    "engine": "lane search",
    "net": "packs",
    "outcome": "routed",
-   "secs": 0.013,
+   "secs": 0.014,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier",
    "tried": [
     {
@@ -10243,7 +10243,7 @@
    "engine": "direct",
    "net": "ybo",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.005,
    "source": "test_route.SeveralDriversTest.test_a_machine_hands_to_every_neighbour_by_an_inserter",
    "tried": [
     {
@@ -10259,7 +10259,7 @@
    "engine": "direct+lane search",
    "net": "ybo",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.009,
    "source": "test_route.SeveralDriversTest.test_a_machine_hands_to_every_neighbour_by_an_inserter",
    "tried": [
     {
@@ -10280,7 +10280,7 @@
    "engine": "lane search",
    "net": "out",
    "outcome": "routed",
-   "secs": 0.01,
+   "secs": 0.013,
    "source": "test_route.SeveralDriversTest.test_a_sushi_output_into_one_chest",
    "tried": [
     {
@@ -10296,7 +10296,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.012,
    "source": "test_route.SeveralDriversTest.test_deterministic",
    "tried": [
     {
@@ -10312,7 +10312,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.014,
    "source": "test_route.SeveralDriversTest.test_deterministic",
    "tried": [
     {
@@ -10328,7 +10328,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.01,
    "source": "test_route.SeveralDriversTest.test_deterministic",
    "tried": [
     {
@@ -10344,7 +10344,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.008,
    "source": "test_route.SeveralDriversTest.test_deterministic",
    "tried": [
     {
@@ -10360,7 +10360,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.011,
    "source": "test_route.SeveralDriversTest.test_deterministic",
    "tried": [
     {
@@ -10376,7 +10376,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.01,
    "source": "test_route.SeveralDriversTest.test_deterministic",
    "tried": [
     {
@@ -10392,7 +10392,7 @@
    "engine": "direct+lane search",
    "net": "p",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.007,
    "source": "test_route.SeveralDriversTest.test_direct_insertion_never_costs_a_net",
    "tried": [
     {
@@ -10413,7 +10413,7 @@
    "engine": "direct+lane search",
    "net": "x",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_direct_insertion_never_costs_a_net",
    "tried": [
     {
@@ -10434,7 +10434,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.008,
    "source": "test_route.SeveralDriversTest.test_machine_drivers",
    "tried": [
     {
@@ -10450,7 +10450,7 @@
    "engine": "lane search",
    "net": "p",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.007,
    "source": "test_route.SeveralDriversTest.test_machine_drivers",
    "tried": [
     {
@@ -10482,7 +10482,7 @@
    "engine": "direct",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_machine_drivers",
    "tried": [
     {
@@ -10514,7 +10514,7 @@
    "engine": "direct",
    "net": "cco",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10530,7 +10530,7 @@
    "engine": "direct",
    "net": "cdo",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10546,7 +10546,7 @@
    "engine": "direct",
    "net": "cso",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10562,7 +10562,7 @@
    "engine": "lane search",
    "net": "cu",
    "outcome": "routed",
-   "secs": 0.01,
+   "secs": 0.013,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10578,7 +10578,7 @@
    "engine": "direct+lane search",
    "net": "fe",
    "outcome": "routed",
-   "secs": 0.054,
+   "secs": 0.087,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10599,7 +10599,7 @@
    "engine": "direct",
    "net": "gao",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.006,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10615,7 +10615,7 @@
    "engine": "direct",
    "net": "gco",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10631,7 +10631,7 @@
    "engine": "direct",
    "net": "gdo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10647,7 +10647,7 @@
    "engine": "direct",
    "net": "geo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10663,7 +10663,7 @@
    "engine": "direct",
    "net": "gso",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10679,7 +10679,7 @@
    "engine": "direct",
    "net": "gxo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10695,7 +10695,7 @@
    "engine": "direct",
    "net": "kbo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10711,7 +10711,7 @@
    "engine": "direct",
    "net": "kco",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10727,7 +10727,7 @@
    "engine": "direct",
    "net": "kdo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10743,7 +10743,7 @@
    "engine": "direct",
    "net": "kso",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10759,7 +10759,7 @@
    "engine": "direct",
    "net": "p2o",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10775,7 +10775,7 @@
    "engine": "lane search",
    "net": "products",
    "outcome": "routed",
-   "secs": 0.069,
+   "secs": 0.129,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10791,7 +10791,7 @@
    "engine": "direct",
    "net": "yb2o",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.007,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10807,7 +10807,7 @@
    "engine": "direct",
    "net": "ybo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.009,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows",
    "tried": [
     {
@@ -10823,7 +10823,7 @@
    "engine": "direct",
    "net": "asmo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.005,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10839,7 +10839,7 @@
    "engine": "direct",
    "net": "cabi",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10855,7 +10855,7 @@
    "engine": "direct",
    "net": "cabr",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10871,7 +10871,7 @@
    "engine": "direct",
    "net": "caby",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10887,7 +10887,7 @@
    "engine": "lane search",
    "net": "cio",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.014,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10903,7 +10903,7 @@
    "engine": "direct",
    "net": "cro",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10919,7 +10919,7 @@
    "engine": "direct+lane search",
    "net": "cu",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.005,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10940,7 +10940,7 @@
    "engine": "lane search",
    "net": "cue",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.006,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10956,7 +10956,7 @@
    "engine": "direct",
    "net": "cyo",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10972,7 +10972,7 @@
    "engine": "direct",
    "net": "drillo",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -10988,7 +10988,7 @@
    "engine": "direct+lane search",
    "net": "fee",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.006,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11009,7 +11009,7 @@
    "engine": "direct+lane search",
    "net": "fem",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.018,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11030,7 +11030,7 @@
    "engine": "direct+lane search",
    "net": "few",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.018,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11051,7 +11051,7 @@
    "engine": "direct",
    "net": "finso",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.006,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11067,7 +11067,7 @@
    "engine": "direct",
    "net": "gio",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11083,7 +11083,7 @@
    "engine": "direct",
    "net": "glo",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11099,7 +11099,7 @@
    "engine": "direct",
    "net": "gr1o",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.004,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11115,7 +11115,7 @@
    "engine": "direct",
    "net": "gr2o",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11131,7 +11131,7 @@
    "engine": "direct",
    "net": "gr3o",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.004,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11147,7 +11147,7 @@
    "engine": "direct",
    "net": "gyo",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11163,7 +11163,7 @@
    "engine": "direct",
    "net": "inso",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11179,7 +11179,7 @@
    "engine": "direct",
    "net": "linso",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11195,7 +11195,7 @@
    "engine": "direct",
    "net": "pipeo",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11211,7 +11211,7 @@
    "engine": "direct",
    "net": "ptgo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11243,7 +11243,7 @@
    "engine": "direct",
    "net": "rso",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11291,7 +11291,7 @@
    "engine": "direct",
    "net": "yso",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11307,7 +11307,7 @@
    "engine": "direct",
    "net": "yuo",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters",
    "tried": [
     {
@@ -11323,7 +11323,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.014,
    "source": "test_route.SeveralDriversTest.test_three_drivers_two_consumers",
    "tried": [
     {
@@ -11339,7 +11339,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.017,
    "source": "test_route.SeveralDriversTest.test_three_drivers_two_consumers",
    "tried": [
     {
@@ -11355,7 +11355,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.014,
    "source": "test_route.SeveralDriversTest.test_three_drivers_two_consumers",
    "tried": [
     {
@@ -11371,7 +11371,7 @@
    "engine": "lane search",
    "net": "mix",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.014,
    "source": "test_route.SeveralDriversTest.test_two_sushi_chests_into_two_chests",
    "tried": [
     {
@@ -11387,7 +11387,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "test_route.SmallTest.test_a_fluid_net_goes_to_the_fluid_plug_in",
    "tried": [
     {
@@ -11403,7 +11403,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.005,
    "source": "test_route.SmallTest.test_a_fluid_net_goes_to_the_fluid_plug_in",
    "tried": [
     {
@@ -11419,7 +11419,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "test_route.SmallTest.test_a_fluid_net_goes_to_the_fluid_plug_in",
    "tried": [
     {
@@ -11445,7 +11445,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.009,
    "source": "test_route.SmallTest.test_a_split_and_a_merge",
    "tried": [
     {
@@ -11461,7 +11461,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.006,
    "source": "test_route.SmallTest.test_a_split_and_a_merge",
    "tried": [
     {
@@ -11477,7 +11477,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.006,
    "source": "test_route.SmallTest.test_a_split_and_a_merge",
    "tried": [
     {
@@ -11493,7 +11493,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.006,
    "source": "test_route.SmallTest.test_an_unreachable_net_fails_with_a_reason",
    "tried": [
     {
@@ -11509,7 +11509,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.005,
    "source": "test_route.SmallTest.test_an_unreachable_net_fails_with_a_reason",
    "tried": [
     {
@@ -11525,7 +11525,7 @@
    "engine": "-",
    "net": "plate",
    "outcome": "failed",
-   "secs": 0.034,
+   "secs": 0.061,
    "source": "test_route.SmallTest.test_an_unreachable_net_fails_with_a_reason",
    "tried": [
     {
@@ -11551,7 +11551,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.006,
    "source": "test_route.SmallTest.test_blocked_ground_is_avoided",
    "tried": [
     {
@@ -11567,7 +11567,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.005,
    "source": "test_route.SmallTest.test_blocked_ground_is_avoided",
    "tried": [
     {
@@ -11583,7 +11583,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.006,
    "source": "test_route.SmallTest.test_blocked_ground_is_avoided",
    "tried": [
     {
@@ -11599,7 +11599,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.005,
    "source": "test_route.SmallTest.test_blocked_ground_is_avoided",
    "tried": [
     {
@@ -11615,7 +11615,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "test_route.SmallTest.test_blocked_ground_is_avoided",
    "tried": [
     {
@@ -11631,7 +11631,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SmallTest.test_blocked_ground_is_avoided",
    "tried": [
     {
@@ -11647,44 +11647,44 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
+   "secs": 0.005,
+   "source": "test_route.SmallTest.test_deterministic",
+   "tried": [
+    {
+     "engine": "lane search",
+     "outcome": "routed",
+     "why": "25 belts, 2 underground ends, 0 splitters, lane search (1 drivers on one tree)"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "build": 1,
+   "engine": "lane search",
+   "net": "ore_",
+   "outcome": "routed",
+   "secs": 0.005,
+   "source": "test_route.SmallTest.test_deterministic",
+   "tried": [
+    {
+     "engine": "lane search",
+     "outcome": "routed",
+     "why": "17 belts, 2 underground ends, 0 splitters, lane search (1 drivers on one tree)"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "build": 1,
+   "engine": "lane search",
+   "net": "plate",
+   "outcome": "routed",
    "secs": 0.003,
    "source": "test_route.SmallTest.test_deterministic",
    "tried": [
     {
      "engine": "lane search",
      "outcome": "routed",
-     "why": "25 belts, 2 underground ends, 0 splitters, lane search (1 drivers on one tree)"
-    }
-   ],
-   "why": ""
-  },
-  {
-   "build": 1,
-   "engine": "lane search",
-   "net": "ore_",
-   "outcome": "routed",
-   "secs": 0.002,
-   "source": "test_route.SmallTest.test_deterministic",
-   "tried": [
-    {
-     "engine": "lane search",
-     "outcome": "routed",
-     "why": "17 belts, 2 underground ends, 0 splitters, lane search (1 drivers on one tree)"
-    }
-   ],
-   "why": ""
-  },
-  {
-   "build": 1,
-   "engine": "lane search",
-   "net": "plate",
-   "outcome": "routed",
-   "secs": 0.002,
-   "source": "test_route.SmallTest.test_deterministic",
-   "tried": [
-    {
-     "engine": "lane search",
-     "outcome": "routed",
      "why": "7 belts, 0 underground ends, 0 splitters, lane search (1 drivers on one tree)"
     }
    ],
@@ -11695,7 +11695,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.005,
    "source": "test_route.SmallTest.test_deterministic",
    "tried": [
     {
@@ -11711,7 +11711,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SmallTest.test_deterministic",
    "tried": [
     {
@@ -11727,7 +11727,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.003,
    "source": "test_route.SmallTest.test_deterministic",
    "tried": [
     {
@@ -11743,7 +11743,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.005,
    "source": "test_route.SmallTest.test_laid_nets_are_kept",
    "tried": [
     {
@@ -11759,7 +11759,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.005,
    "source": "test_route.SmallTest.test_laid_nets_are_kept",
    "tried": [
     {
@@ -11775,7 +11775,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SmallTest.test_laid_nets_are_kept",
    "tried": [
     {
@@ -11791,7 +11791,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.005,
    "source": "test_route.SmallTest.test_paths",
    "tried": [
     {
@@ -11807,7 +11807,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.004,
    "source": "test_route.SmallTest.test_paths",
    "tried": [
     {
@@ -11823,7 +11823,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SmallTest.test_paths",
    "tried": [
     {
@@ -11839,7 +11839,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.008,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -11855,7 +11855,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.008,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -11871,7 +11871,7 @@
    "engine": "lane search",
    "net": "plate",
    "outcome": "routed",
-   "secs": 0.007,
+   "secs": 0.008,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -11887,7 +11887,7 @@
    "engine": "lane search",
    "net": "circuit",
    "outcome": "routed",
-   "secs": 0.012,
+   "secs": 0.015,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -11903,7 +11903,7 @@
    "engine": "lane search",
    "net": "gear",
    "outcome": "routed",
-   "secs": 0.021,
+   "secs": 0.025,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -11919,7 +11919,7 @@
    "engine": "steiner forward",
    "net": "iron_plate",
    "outcome": "routed",
-   "secs": 0.397,
+   "secs": 0.505,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -11966,7 +11966,7 @@
    "engine": "direct+lane search",
    "net": "mall/m_ins",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.007,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -12019,7 +12019,7 @@
    "engine": "lane search",
    "net": "mall_gear",
    "outcome": "routed",
-   "secs": 0.054,
+   "secs": 0.068,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -12035,7 +12035,7 @@
    "engine": "direct+lane search",
    "net": "mall_out",
    "outcome": "routed",
-   "secs": 0.348,
+   "secs": 0.362,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -12056,7 +12056,7 @@
    "engine": "lane search",
    "net": "steel_plate",
    "outcome": "routed",
-   "secs": 0.014,
+   "secs": 0.013,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split",
    "tried": [
     {
@@ -12072,7 +12072,7 @@
    "engine": "lane search",
    "net": "m/e",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "test_route_units.UnitsTest.test_a_world_net_never_lifts_a_module_it_only_runs_beside",
    "tried": [
     {
@@ -12120,7 +12120,7 @@
    "engine": "-",
    "net": "top",
    "outcome": "failed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "test_route_units.UnitsTest.test_a_world_net_never_lifts_a_module_it_only_runs_beside",
    "tried": [
     {
@@ -12168,7 +12168,7 @@
    "engine": "lane search",
    "net": "m/e",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "test_route_units.UnitsTest.test_negotiation_leaves_a_seeded_net_to_its_seed",
    "tried": [
     {
@@ -12184,7 +12184,7 @@
    "engine": "seeded",
    "net": "top",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.008,
    "source": "test_route_units.UnitsTest.test_negotiation_leaves_a_seeded_net_to_its_seed",
    "tried": [
     {
@@ -12241,7 +12241,7 @@
    "engine": "lane search",
    "net": "line/0/f",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "test_stacks.RoutingTest.test_a_line_routes_straight_and_its_joins_lay_nothing",
    "tried": [
     {
@@ -12425,7 +12425,7 @@
    "engine": "direct",
    "net": "blue/0/ad0",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12441,7 +12441,7 @@
    "engine": "direct",
    "net": "blue/0/ad1",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12457,7 +12457,7 @@
    "engine": "lane search",
    "net": "blue/0/b",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12473,7 +12473,7 @@
    "engine": "lane search",
    "net": "blue/0/c",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12489,7 +12489,7 @@
    "engine": "lane search",
    "net": "blue/0/d",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.005,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12505,7 +12505,7 @@
    "engine": "direct",
    "net": "blue/0/en0",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12521,7 +12521,7 @@
    "engine": "direct",
    "net": "blue/0/en1",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12708,7 +12708,7 @@
    "engine": "lane search",
    "net": "ca",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12724,7 +12724,7 @@
    "engine": "pairs lanes",
    "net": "ci|pl",
    "outcome": "routed",
-   "secs": 0.054,
+   "secs": 0.062,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12740,7 +12740,7 @@
    "engine": "pairs lanes",
    "net": "fe_a|ge_a",
    "outcome": "routed",
-   "secs": 0.056,
+   "secs": 0.06,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on",
    "tried": [
     {
@@ -12836,7 +12836,7 @@
    "engine": "direct",
    "net": "blue/0/ad1",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles",
    "tried": [
     {
@@ -12884,7 +12884,7 @@
    "engine": "lane search",
    "net": "blue/0/d",
    "outcome": "routed",
-   "secs": 0.004,
+   "secs": 0.003,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles",
    "tried": [
     {
@@ -12916,7 +12916,7 @@
    "engine": "direct",
    "net": "blue/0/en1",
    "outcome": "routed",
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles",
    "tried": [
     {
@@ -13103,7 +13103,7 @@
    "engine": "lane search",
    "net": "ca",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles",
    "tried": [
     {
@@ -13119,7 +13119,7 @@
    "engine": "pairs lanes",
    "net": "ci|pl",
    "outcome": "routed",
-   "secs": 0.053,
+   "secs": 0.058,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles",
    "tried": [
     {
@@ -13135,7 +13135,7 @@
    "engine": "pairs lanes",
    "net": "fe_a|ge_a",
    "outcome": "routed",
-   "secs": 0.094,
+   "secs": 0.101,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles",
    "tried": [
     {
@@ -13151,7 +13151,7 @@
    "engine": "lane search",
    "net": "out",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles",
    "tried": [
     {
@@ -13167,7 +13167,7 @@
    "engine": "lane search",
    "net": "pi",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles",
    "tried": [
     {
@@ -13199,7 +13199,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.009,
    "source": "test_smelter_array.ExampleTest.test_smelter_array_as_examples_md_says",
    "tried": [
     {
@@ -13215,7 +13215,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "test_smelter_array.ExampleTest.test_smelter_array_as_examples_md_says",
    "tried": [
     {
@@ -13231,7 +13231,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.006,
+   "secs": 0.005,
    "source": "test_smelter_array.ExampleTest.test_smelter_array_as_examples_md_says",
    "tried": [
     {
@@ -13247,7 +13247,7 @@
    "engine": "lane search",
    "net": "fuel",
    "outcome": "routed",
-   "secs": 0.011,
+   "secs": 0.012,
    "source": "test_smelter_array.GeometryTest.test_what_it_takes",
    "tried": [
     {
@@ -13263,7 +13263,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.038,
+   "secs": 0.044,
    "source": "test_smelter_array.GeometryTest.test_what_it_takes",
    "tried": [
     {
@@ -13279,7 +13279,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.015,
+   "secs": 0.018,
    "source": "test_smelter_array.GeometryTest.test_what_it_takes",
    "tried": [
     {
@@ -13311,7 +13311,7 @@
    "engine": "lane search",
    "net": "ore_",
    "outcome": "routed",
-   "secs": 0.008,
+   "secs": 0.009,
    "source": "test_smelter_array.RatesTest.test_a_25th_per_column_starves",
    "tried": [
     {
@@ -13327,7 +13327,7 @@
    "engine": "lane search",
    "net": "plates",
    "outcome": "routed",
-   "secs": 0.014,
+   "secs": 0.017,
    "source": "test_smelter_array.RatesTest.test_a_25th_per_column_starves",
    "tried": [
     {
@@ -13385,7 +13385,7 @@
    "engine": "lane search",
    "net": "fe_",
    "outcome": "routed",
-   "secs": 0.013,
+   "secs": 0.01,
    "source": "fk:tests\\data\\line11.fk",
    "tried": [
     {
@@ -13401,7 +13401,7 @@
    "engine": "lane search",
    "net": "gw",
    "outcome": "routed",
-   "secs": 0.035,
+   "secs": 0.061,
    "source": "fk:tests\\data\\line11.fk",
    "tried": [
     {
@@ -13417,7 +13417,7 @@
    "engine": "direct",
    "net": "k2",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "fk:tests\\data\\line11.fk",
    "tried": [
     {
@@ -13465,7 +13465,7 @@
    "engine": "direct",
    "net": "o2",
    "outcome": "routed",
-   "secs": 0.003,
+   "secs": 0.002,
    "source": "fk:tests\\data\\line11.fk",
    "tried": [
     {
@@ -13481,7 +13481,7 @@
    "engine": "direct",
    "net": "o3",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "fk:tests\\data\\line11.fk",
    "tried": [
     {
@@ -13513,7 +13513,7 @@
    "engine": "direct",
    "net": "o5",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "fk:tests\\data\\line11.fk",
    "tried": [
     {
@@ -13529,7 +13529,7 @@
    "engine": "direct",
    "net": "o6",
    "outcome": "routed",
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "fk:tests\\data\\line11.fk",
    "tried": [
     {
@@ -13541,7 +13541,7 @@
    "why": ""
   }
  ],
- "secs": 60.6,
+ "secs": 64.7,
  "short": [
   {
    "build": 1,
@@ -13906,7 +13906,7 @@
      }
     }
    ],
-   "secs": 0.286,
+   "secs": 0.413,
    "source": "example:beacon-cells"
   },
   {
@@ -15257,7 +15257,7 @@
      "verdict": "design"
     }
    ],
-   "secs": 2.01,
+   "secs": 2.286,
    "source": "example:belt-switch"
   },
   {
@@ -15269,13 +15269,13 @@
   {
    "build": 1,
    "rows": [],
-   "secs": 0.085,
+   "secs": 0.103,
    "source": "example:blue6"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.066,
+   "secs": 0.075,
    "source": "example:bus4"
   },
   {
@@ -15360,7 +15360,7 @@
      }
     }
    ],
-   "secs": 0.172,
+   "secs": 0.198,
    "source": "example:bus4ribs"
   },
   {
@@ -15484,13 +15484,13 @@
      }
     }
    ],
-   "secs": 4.471,
+   "secs": 4.519,
    "source": "example:busbase"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.016,
+   "secs": 0.009,
    "source": "example:compact"
   },
   {
@@ -16604,7 +16604,7 @@
      }
     }
    ],
-   "secs": 0.522,
+   "secs": 0.506,
    "source": "example:compact-mall"
   },
   {
@@ -17105,19 +17105,19 @@
      }
     }
    ],
-   "secs": 0.51,
+   "secs": 0.587,
    "source": "example:early-mall"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.058,
+   "secs": 0.078,
    "source": "example:furnace-column"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.005,
+   "secs": 0.006,
    "source": "example:gears"
   },
   {
@@ -17289,7 +17289,7 @@
      }
     }
    ],
-   "secs": 0.268,
+   "secs": 0.326,
    "source": "example:gleba-flux"
   },
   {
@@ -18199,7 +18199,7 @@
      }
     }
    ],
-   "secs": 0.277,
+   "secs": 0.354,
    "source": "example:gleba-iron"
   },
   {
@@ -18245,7 +18245,7 @@
      }
     }
    ],
-   "secs": 0.161,
+   "secs": 0.168,
    "source": "example:layout"
   },
   {
@@ -18320,7 +18320,7 @@
      }
     }
    ],
-   "secs": 0.113,
+   "secs": 0.074,
    "source": "example:library-lines"
   },
   {
@@ -18535,7 +18535,7 @@
      }
     }
    ],
-   "secs": 0.626,
+   "secs": 0.629,
    "source": "example:mall"
   },
   {
@@ -18774,13 +18774,13 @@
      }
     }
    ],
-   "secs": 0.037,
+   "secs": 0.046,
    "source": "example:mall-loop"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.005,
+   "secs": 0.003,
    "source": "example:mate"
   },
   {
@@ -18874,7 +18874,7 @@
      "verdict": "design"
     }
    ],
-   "secs": 0.027,
+   "secs": 0.03,
    "source": "example:plastic-cell"
   },
   {
@@ -19743,13 +19743,13 @@
      }
     }
    ],
-   "secs": 0.037,
+   "secs": 0.031,
    "source": "example:power-shed"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.033,
+   "secs": 0.028,
    "source": "example:red"
   },
   {
@@ -21080,13 +21080,13 @@
      "verdict": "design"
     }
    ],
-   "secs": 2.516,
+   "secs": 2.666,
    "source": "example:red-chain"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.154,
+   "secs": 0.117,
    "source": "example:ribbon-bus"
   },
   {
@@ -21098,7 +21098,7 @@
   {
    "build": 1,
    "rows": [],
-   "secs": 0.011,
+   "secs": 0.01,
    "source": "example:shape"
   },
   {
@@ -21184,7 +21184,7 @@
      }
     }
    ],
-   "secs": 0.034,
+   "secs": 0.039,
    "source": "example:shape"
   },
   {
@@ -21196,79 +21196,79 @@
   {
    "build": 1,
    "rows": [],
-   "secs": 0.083,
+   "secs": 0.061,
    "source": "example:sized"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.291,
+   "secs": 0.244,
    "source": "example:smelter-array"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.106,
+   "secs": 0.068,
    "source": "example:smelting"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.01,
+   "secs": 0.007,
    "source": "example:steam"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "example:territory"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.014,
+   "secs": 0.015,
    "source": "test_route.LabKxmTest.test_the_flow_on_paper"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.208,
+   "secs": 0.207,
    "source": "test_route.PatchTest.test_a_dropped_end_takes_its_branch_up"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.23,
+   "secs": 0.191,
    "source": "test_route.PatchTest.test_a_dropped_end_takes_its_branch_up"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.05,
+   "secs": 0.045,
    "source": "test_route.PatchTest.test_a_hand_alone_off_what_stands"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.06,
+   "secs": 0.047,
    "source": "test_route.PatchTest.test_a_hand_alone_off_what_stands"
   },
   {
    "build": 3,
    "rows": [],
-   "secs": 0.052,
+   "secs": 0.046,
    "source": "test_route.PatchTest.test_a_hand_alone_off_what_stands"
   },
   {
    "build": 4,
    "rows": [],
-   "secs": 0.051,
+   "secs": 0.054,
    "source": "test_route.PatchTest.test_a_hand_alone_off_what_stands"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.013,
+   "secs": 0.015,
    "source": "test_route.PatchTest.test_a_lone_hand_grows_a_belt_to_a_far_consumer"
   },
   {
@@ -21280,103 +21280,103 @@
   {
    "build": 1,
    "rows": [],
-   "secs": 0.191,
+   "secs": 0.166,
    "source": "test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.205,
+   "secs": 0.196,
    "source": "test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again"
   },
   {
    "build": 3,
    "rows": [],
-   "secs": 0.198,
+   "secs": 0.23,
    "source": "test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.18,
+   "secs": 0.219,
    "source": "test_route.PatchTest.test_a_start_whose_leg_does_not_attach_is_not_the_last_word"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.252,
+   "secs": 0.181,
    "source": "test_route.PatchTest.test_a_start_whose_leg_does_not_attach_is_not_the_last_word"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.184,
+   "secs": 0.185,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.21,
+   "secs": 0.192,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier"
   },
   {
    "build": 3,
    "rows": [],
-   "secs": 2.139,
+   "secs": 2.557,
    "source": "test_route.PatchTest.test_an_assembler_added_keeps_every_carrier"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.028,
+   "secs": 0.041,
    "source": "test_route.SeveralDriversTest.test_a_machine_hands_to_every_neighbour_by_an_inserter"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.048,
+   "secs": 0.067,
    "source": "test_route.SeveralDriversTest.test_a_machine_hands_to_every_neighbour_by_an_inserter"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.007,
+   "secs": 0.013,
    "source": "test_route.SeveralDriversTest.test_a_sushi_output_into_one_chest"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.063,
+   "secs": 0.11,
    "source": "test_route.SeveralDriversTest.test_deterministic"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.061,
+   "secs": 0.147,
    "source": "test_route.SeveralDriversTest.test_deterministic"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.007,
+   "secs": 0.013,
    "source": "test_route.SeveralDriversTest.test_direct_insertion_never_costs_a_net"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.029,
+   "secs": 0.053,
    "source": "test_route.SeveralDriversTest.test_direct_insertion_never_costs_a_net"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.007,
+   "secs": 0.011,
    "source": "test_route.SeveralDriversTest.test_machine_drivers"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.002,
+   "secs": 0.003,
    "source": "test_route.SeveralDriversTest.test_machine_drivers"
   },
   {
@@ -21388,7 +21388,7 @@
   {
    "build": 4,
    "rows": [],
-   "secs": 0.001,
+   "secs": 0.002,
    "source": "test_route.SeveralDriversTest.test_machine_drivers"
   },
   {
@@ -22502,7 +22502,7 @@
      }
     }
    ],
-   "secs": 0.479,
+   "secs": 0.965,
    "source": "test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows"
   },
   {
@@ -23003,85 +23003,85 @@
      }
     }
    ],
-   "secs": 0.557,
+   "secs": 1.013,
    "source": "test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.078,
+   "secs": 0.217,
    "source": "test_route.SeveralDriversTest.test_three_drivers_two_consumers"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.007,
+   "secs": 0.009,
    "source": "test_route.SeveralDriversTest.test_two_sushi_chests_into_two_chests"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.028,
+   "secs": 0.042,
    "source": "test_route.SmallTest.test_a_fluid_net_goes_to_the_fluid_plug_in"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.047,
+   "secs": 0.105,
    "source": "test_route.SmallTest.test_a_split_and_a_merge"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.025,
+   "secs": 0.057,
    "source": "test_route.SmallTest.test_an_unreachable_net_fails_with_a_reason"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.03,
+   "secs": 0.05,
    "source": "test_route.SmallTest.test_blocked_ground_is_avoided"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.02,
+   "secs": 0.045,
    "source": "test_route.SmallTest.test_blocked_ground_is_avoided"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.024,
+   "secs": 0.043,
    "source": "test_route.SmallTest.test_deterministic"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.027,
+   "secs": 0.066,
    "source": "test_route.SmallTest.test_deterministic"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.02,
+   "secs": 0.055,
    "source": "test_route.SmallTest.test_laid_nets_are_kept"
   },
   {
    "build": 2,
    "rows": [],
-   "secs": 0.024,
+   "secs": 0.046,
    "source": "test_route.SmallTest.test_laid_nets_are_kept"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.023,
+   "secs": 0.031,
    "source": "test_route.SmallTest.test_paths"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.062,
+   "secs": 0.071,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split"
   },
   {
@@ -25039,7 +25039,7 @@
      }
     }
    ],
-   "secs": 6.62,
+   "secs": 7.457,
    "source": "test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split"
   },
   {
@@ -25085,43 +25085,43 @@
   {
    "build": 1,
    "rows": [],
-   "secs": 0.005,
+   "secs": 0.004,
    "source": "test_route_units.UnitsTest.test_negotiated_routes_go_through_route_once"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.003,
+   "secs": 0.004,
    "source": "test_route_units.UnitsTest.test_negotiation_leaves_a_seeded_net_to_its_seed"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.045,
+   "secs": 0.038,
    "source": "test_stacks.RoutingTest.test_a_line_routes_straight_and_its_joins_lay_nothing"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.085,
+   "secs": 0.096,
    "source": "test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.094,
+   "secs": 0.087,
    "source": "test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.17,
+   "secs": 0.184,
    "source": "test_smelter_array.ExampleTest.test_smelter_array_as_examples_md_says"
   },
   {
    "build": 1,
    "rows": [],
-   "secs": 0.241,
+   "secs": 0.266,
    "source": "test_smelter_array.GeometryTest.test_what_it_takes"
   },
   {
@@ -25241,7 +25241,7 @@
      }
     }
    ],
-   "secs": 0.719,
+   "secs": 0.865,
    "source": "test_smelter_array.RatesTest.test_a_25th_per_column_starves"
   },
   {
@@ -25760,7 +25760,7 @@
      }
     }
    ],
-   "secs": 1.239,
+   "secs": 1.136,
    "source": "fk:tests\\data\\line11.fk"
   }
  ],
@@ -25777,13 +25777,13 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.4,
+   "secs": 1.9,
    "source": "example:beacon-cells"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 3.7,
+   "secs": 4.3,
    "source": "example:belt-switch"
   },
   {
@@ -25795,25 +25795,25 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.0,
+   "secs": 1.1,
    "source": "example:blue6"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.5,
+   "secs": 0.6,
    "source": "example:bus4"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.9,
+   "secs": 1.0,
    "source": "example:bus4ribs"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 7.4,
+   "secs": 7.1,
    "source": "example:busbase"
   },
   {
@@ -25825,19 +25825,19 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.4,
+   "secs": 1.3,
    "source": "example:compact-mall"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.3,
+   "secs": 1.4,
    "source": "example:early-mall"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.5,
+   "secs": 0.6,
    "source": "example:furnace-column"
   },
   {
@@ -25849,25 +25849,25 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.1,
+   "secs": 1.4,
    "source": "example:gleba-flux"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.2,
+   "secs": 1.3,
    "source": "example:gleba-iron"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.1,
+   "secs": 1.2,
    "source": "example:layout"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.0,
+   "secs": 0.8,
    "source": "example:library-lines"
   },
   {
@@ -25879,7 +25879,7 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.4,
+   "secs": 0.5,
    "source": "example:mall-loop"
   },
   {
@@ -25891,7 +25891,7 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.1,
+   "secs": 0.2,
    "source": "example:mixed-patch"
   },
   {
@@ -25909,7 +25909,7 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.6,
+   "secs": 0.5,
    "source": "example:power-shed"
   },
   {
@@ -25921,13 +25921,13 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 6.0,
+   "secs": 5.9,
    "source": "example:red-chain"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.7,
+   "secs": 1.5,
    "source": "example:ribbon-bus"
   },
   {
@@ -25945,7 +25945,7 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.6,
+   "secs": 0.5,
    "source": "example:shared-belt"
   },
   {
@@ -25957,31 +25957,31 @@
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.1,
+   "secs": 1.0,
    "source": "example:smelter-array"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.6,
+   "secs": 0.5,
    "source": "example:smelting"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.4,
+   "secs": 0.3,
    "source": "example:steam"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 0.4,
+   "secs": 0.3,
    "source": "example:territory"
   },
   {
    "problem": false,
    "result": "28 tests, 0 failed, 0 errors",
-   "secs": 16.0,
+   "secs": 19.4,
    "source": "tests.test_route"
   },
   {
@@ -25999,13 +25999,13 @@
   {
    "problem": false,
    "result": "10 tests, 0 failed, 0 errors",
-   "secs": 2.7,
+   "secs": 3.0,
    "source": "tests.test_smelter_array"
   },
   {
    "problem": false,
    "result": "exit 0",
-   "secs": 1.8,
+   "secs": 1.6,
    "source": "tests/data/line11.fk"
   }
  ],

@@ -2,8 +2,9 @@
 
 Cut from main `2feae90`. Five merges with `git merge --no-ff`, in this order, then one commit of
 fixes for what the merges broke outside the router test list. Not merged into main, not pushed.
-Kernel: fkroute 0.5.3 for the first four merges, 0.5.4 from the step 2.3 merge (built in the
-worktree both times). `compiled.ROUTER` is `5.0-integ`.
+Kernel: fkroute 0.5.3 for the first four merges, 0.5.4 from the step 2.3 merge, 0.5.5 from
+`6cf48ba` (built in the worktree each time, `python tools/native_build.py`). `compiled.ROUTER`
+is `5.0-integ`.
 
 | commit | what |
 |---|---|
@@ -13,6 +14,10 @@ worktree both times). `compiled.ROUTER` is `5.0-integ`.
 | `fec22d0` | merge `claude/router50-step3` |
 | `623f442` | merge `claude/router50-step2c` |
 | `82d0e34` | two breaks of the merges, found by the whole suite (below) |
+| `3d433f6`, `2dec807`, `6cf48ba` | two defects an independent check found at `7462ddc` ("After the check", below) |
+
+The sections from "The merges" to "The four targets" were written at `82d0e34`. "After the
+check" says what changed since; the baselines in `tools/baselines` are of `6cf48ba`.
 
 "The router list" below is the router test modules in one process on the kernel
 (`tests/test_route*.py`, `test_lane*`, `test_m2m`, `test_pair*`, `test_port_pairs`,
@@ -161,6 +166,80 @@ and 1 error.
 | `test_footprint.SourceRegionTest.test_net_line_avoid` | overlap | `gear` routed again off its avoid box fails: "TILE_SHARED (16, 30): 2 pieces", and its last route stands. Cause not traced. |
 | `test_examples_docs` quoted summary, `bus4ribs` | overlap and step 2.3 | The docs quote the old entity counts. |
 | `test_examples_docs` quoted summary, `belt-switch`, `plastic-cell`, `ribbon-bus` | step 2.3 | The same: the hands laid changed, the docs quote the old counts. |
+
+## After the check (`6cf48ba`)
+
+An independent check of `7462ddc` found no change of the five branches lost, and two defects.
+Both are fixed, each with a test.
+
+### 1. A grown net's report (step 3 with step 2.3)
+
+- **What was wrong:** `_grow_net` built its "patched" line from `_grow_words` alone. The lane
+  job's "short:" lines and "took the tiles kept for" were dropped, and each leg's inserters
+  were counted before `lanesearch._fill` laid the machine's other hands.
+- **Seen on:** `tests/test_hand_options.py` ONE with a second landfill assembler added to both
+  nets, rate 0.4, `hand="inserter"`. The line said "3 belts, 2 inserters" where 11 hands were
+  laid on the new assembler, and no "short: q/c0 puts on 3.77/s of 20.00/s". Routed whole, the
+  same net prints the short line.
+- **Fix (`3d433f6`, `2dec807`):** `_lane_job` keeps what it says past the counts in
+  `job.notes`, and `_grow_net` appends them. A leg's inserter count is the new hands standing
+  at its machine end (`tree.taps` / `tree.drops` on new tiles) where that is more than the
+  leg's own. The leg's own hand at the other end is still counted ("16 belts, 2 inserters":
+  a drop and a tap).
+- **Test:** `test_hand_options.GrownTest`, two tests.
+
+### 2. A net kept off a box on its own net line (overlap)
+
+`test_footprint.SourceRegionTest.test_net_line_avoid`. Red on the overlap tip alone, green on
+main `2feae90`, step 6 and step 2.3 (each run from `git archive`, Python legs).
+
+- **Cause:** a leg is refused at its end when its path runs over itself (`_tiles_apart`). By
+  then the states that path went through are closed, so no other start can use them. The
+  search from every start at once then finds no leg although one start alone has one.
+- **Here:** `gear` is routed again with `cable` standing (the surface keep-out lifts `cable`
+  too, which is why that test passed). Its first leg is a straight belt down x=15. The legs
+  to the two far ports start at a splitter cut into that belt. With template frames as
+  ground, the cheapest way out of the pocket is through the row of assemblers at y=27. The
+  two cheapest legs ran back over their own splitter's half and were dropped (`_leg_clear`).
+  Of the five starts left, the west halves' legs looped over themselves and were refused,
+  and the one clean leg, from the east half at (16, 33), went through states they had closed.
+  The start at (16, 33) alone finds it (cost 92).
+- **After "cannot reach":** the old tile-state engine answered "TILE_SHARED (16, 30)" and laid
+  nothing, and the promoting pass found a route that was not kept.
+- **Fix (`2dec807`, `6cf48ba`):** `_leg_py` and the kernel's `lane_astar` (0.5.5) say when
+  they found no leg after refusing one (`sp.refused`; the kernel answers an empty path with
+  goal -2). `_leg_clear` then asks each start alone and keeps the cheapest leg.
+  `FK_NATIVE=check` compares the word too. A kernel older than 0.5.5 runs the legs in Python
+  (`_LEG_NEEDS`).
+- **Why the kernel says it:** asking each start alone whenever the search found none cost a
+  whole search a start where there was none to find. Bench `sink_bound` went 0.3 -> 1.8 s
+  of its 3 s, `corridor_bound` 0.9 -> 2.0 s. With the word, both are as before.
+- **Tests:** `test_lane_overlap.EveryStartAlone` (5 tests; seed 395 for the kernel's word),
+  and `test_net_line_avoid` is green: `gear` is routed at once, off the box.
+
+### Also changed
+
+- `test_flow.FlowTest.test_a_row_added_is_patched_into_the_routes_that_stand` asked "54 of 55
+  carriers kept" of the iron route. With template frames as ground that route has 69 carriers.
+  The test asks "68 of 69" now and is green.
+
+### Tests at `6cf48ba`
+
+- **Router list:** 45 modules, 534 tests, 170 s of an 840 s budget: 1 failure, 2 expected
+  failures. The failure is `test_lanes_pairs...test_a_driver_of_one_net_joins_its_own_lane`,
+  as before. (The count at `82d0e34` above, 47 modules and 553 tests, was taken with a wider
+  list.)
+- **`FK_NATIVE=check`** (200 s budget): `test_lane_overlap`, `test_lane_growth`,
+  `test_hand_options`, `test_patch_ends`, `test_route_overlap`, `test_template_frames`,
+  `test_net_contract`, `test_route.PatchTest` and `test_footprint.SourceRegionTest`, 96 tests
+  in 86 s, green, 2 expected failures.
+- **`FK_NATIVE=0`:** `test_lane_overlap` and `test_footprint.SourceRegionTest`, 15 tests, green.
+- **Outside the list** (200 s budget): `test_footprint`, `test_avail`, `test_patch_ends` and
+  the `test_flow` test above, 56 tests, green.
+- **Not run again:** the other 175 modules. Of the 6 reds that came with the branches, the two
+  above are green now; the four `test_examples_docs` quoted summaries stand.
+- **Tally and bench against the `82d0e34` baselines:** 0 nets changed, 0 shortfalls changed,
+  0 bench jobs changed. Tally 64.7 s, bench 5.2 s of 97 s.
 
 ## The tally: `route_engines --short` (`tools/baselines/route_engines-5.0-integ.*`)
 
