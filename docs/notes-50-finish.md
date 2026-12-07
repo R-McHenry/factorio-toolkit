@@ -2227,3 +2227,55 @@ Measured by running the same three builds on main (971f768) and here.
 - What the test stage should show: `tests.test_route_cost` green. Unit keys change with
   ROUTER; no carrier moves at the default prices (the deleted branch ran only under
   `route --cost` with `ug < max_ug * belt`).
+
+## Fixes, round 3
+
+### Group: shortfall.py, mall_cell's unit judge over its 500 ms (`fkcore/throughput.py::_solve_item`, `_plan`)
+
+- **What the test stage saw.** `tools\shortfall.py`: mall_cell's top-level unit judge 665-720 ms
+  against 500 (W7's done-when: under 0.5 s on mall_cell). 0 rows differ. Here before the fix:
+  734 ms (best of 3).
+- **Cause, measured.** All of it is `throughput.solve`'s machine coupling, none of it the
+  classifier: mall_cell has 26 machines and 18 items on 288 lane nodes, the coupling settles
+  in 60 outer rounds, and each round solves every item twice (the required flows, then the
+  flows with capacities): 2,046 calls of `_solve_item`, 2 to 4 inner rounds each (they start
+  from the round before), about 85,000 node visits forward and as many backward, 0.6 s of the
+  0.73. The memo of unchanged items almost never hits (16 to 18 of 18 items solved in every
+  round: the grants move a little each round). Per visit `_solve_item` built the node's
+  inputs grouped by rank as a dict, sorted the groups, built the admit dict, and for the
+  required pass rebuilt the whole item's `ins`/`outs`/`split` on every call; who feeds whom is
+  the same in every round of every solve of an item. W13's note already named it ("121 rounds
+  on that mall ... the solve is W7's and was not touched").
+- **Fix.** `_plan(prep, prio)`: an item's walk made once per item and `prio` and kept in the
+  prep (`_prepare` now returns a sixth element, the dict of them): edges numbered in the order
+  a forward pass offers on them, and per node its inputs, its admit groups by rank, its output
+  groups and its inputs by rank as tuples of those numbers. `_solve_item` walks the rows over
+  lists (offers, acceptances, capacities by number) with the one-input and one-output cases
+  written out; `_admit` is inlined there (`_shares` still calls it). Every sum is added in the
+  order it was. `state["end"]` (what the next solve of the item starts from) is now lists by
+  the plan's numbers; only `_solve_all`'s memo reads it, per (caps_on, item), so a start
+  always meets its own plan.
+- **Checked the same to the last bit.** Every `throughput.solve` Result (flow, edge_flow,
+  required, required_edge, delivered, supplied, demand, supply, util, rounds, residual, outer,
+  settled, moved, grant, as `repr`, so dict order too) and every judge's rows, for the whole
+  layout, the top level and each sealed unit of all 20 bench jobs: 228 records, hashes
+  identical before and after. The coupling's rounds are untouched (still 60 outer rounds on
+  mall_cell); this is the same solve done in less time, not a looser one.
+- **Times** (`tools\shortfall.py --repeat 3`, top-level unit judge, before -> after):
+  mall_cell 734 -> 226-238 ms; row12 23.5 -> 14.5; crossing 38 -> 28; corridor_bound 30 -> 16;
+  smelter_cell 21 -> 10; module_8ports 24 -> 12; furnace_column's whole-layout judge 376 -> 112.
+  The laptop's timing swings by a third between runs (one run of mall_cell read 376 ms under
+  other load), still inside 500.
+- No router change, no kernel change, `compiled.ROUTER` unchanged (nothing lays differently:
+  the judge's flows are the same bits). Nothing new for W17.
+- **Left as it is, seen:** the 60 outer rounds are the cost that remains (the coupling moves
+  every grant a little each round, so every item is solved again; most of those solves change
+  flows in the 5th decimal). Fewer rounds would change the flows it settles on, so it was not
+  touched here. W13's 30% bar (judge time against route time on mall_cell) should now read
+  about 15-20%; not measured by this fix.
+- Ran: `tests.test_throughput` (22), `tests.test_flowcut` (26), `tests.test_routed` (14): OK.
+  Import check ok. Bench `--short`: 14/20 at full rate, roots 6 design-bound and 1
+  router-bound, before and after. `python tools\shortfall.py --repeat 3`: 0 rows differ, every
+  unit judge inside its time.
+- What the test stage should show: `shortfall.py` with no limit breach (mall_cell about
+  230-380 ms by load), 0 rows differ; no test or tally figure moves.
