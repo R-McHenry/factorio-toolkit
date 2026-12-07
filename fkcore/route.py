@@ -4893,6 +4893,12 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             view = view_of(net, on)
             return (view is not None and view(net) is not None) or bool(ridable(net, on))
 
+        def clean(net, got, on):
+            # (a remembered ride judged again on the ground of now, as ``search`` judges a
+            # ride it has just found)
+            view = view_of(net, on)
+            return view is None or view(net) is None or not view.mixes(net, got)
+
         def progress(rnd, k, todo, net, which):
             _progress(rnd, k, todo, net, which=which)
         state = unitroute.negotiate(
@@ -4902,7 +4908,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             stuck=lambda n: stuck(n) and not (n in cxs and cxs[n].delta is not None
                                               and cxs[n].delta.legs),
             short_of=lambda n: len(js[n].short),
-            can_ride=can_ride if not alone and any(shares(n) for n in plain) else None)
+            can_ride=can_ride if not alone and any(shares(n) for n in plain) else None,
+            clean=clean if not alone else None)
         for n, laid in state.routes.items():
             if id(laid) in said:
                 _got, js[n].short, js[n].notes = said[id(laid)]

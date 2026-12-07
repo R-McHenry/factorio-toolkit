@@ -14,7 +14,7 @@ order of its nets.
   of ``rounds``, who rides whom (``rides``), and the routes every search of a net found
   (``known``: ``Found``).
 - ``negotiate(state, order, route)``: the rounds, then ``settle``, ``tighten``, ``give_way``,
-  ``ordered``.
+  ``ordered``, ``swap``.
 - ``clashes(state, ends_of)``: the nets on one resource and the tiles they fight over.
 - ``settle(state, order, clash, route)``: the nets still clashing, on hard ground.
 - ``tighten(state, order, route)``: each net once more on the ground the others left, kept
@@ -22,6 +22,8 @@ order of its nets.
 - ``give_way(state, order, route, ends_of)``: a net takes a shorter route known for it and the
   nets in its way are laid again, kept where the unit gets cheaper.
 - ``ordered(state, order, route)``: the unit once in order, kept where that is cheaper.
+- ``swap(state, order, route, ends_of)``: a host and its riders laid again with a rider
+  first, kept where the unit gets cheaper.
 - ``fits(cat, laid, others, ends)``: a negotiated route against carriers laid after it.
 - ``ring_price(rings)``: the static pre-price of the machines' ring tiles.
 - ``Soft``: a round's prices, per tile and per tunnel axis.
@@ -93,6 +95,27 @@ of the design is not reached: what differs between two orders is which of two lo
 the tree search the unit lands in, and one net's move does not get from one to the other.
 ``ordered`` (W10's guard) is still kept for that: it wins in some orders.
 
+The finish, target 3 (who hosts and who rides). Two things were found on line11, early-mall,
+compact-mall and redgreen in six orders each:
+
+- **No move turned a ride round.** Which of two nets hosts was whichever stood when the
+  other was searched; ``tighten`` skips a net another rides and ``give_way`` lifts riders
+  only with a net in the way of a known route. ``swap`` takes a host up with its riders and
+  lays a rider first (compact-mall in one order: 221 -> 192 carriers).
+- **A remembered ride was taken unjudged.** A search's ride is judged on the lane trace
+  (``HostView.mixes``) before it is kept; a route known from an earlier search was taken
+  again where its carriers stood (``stands``), whatever had got onto the lane since. line11
+  in three of six orders: ``circ`` rode ``fe_``'s free lane, then ``gw`` took its remembered
+  two-carrier ride onto the same lane, gears and circuits mixed to a dead end, 82 carriers
+  where the orders that judged every ride laid 93. ``UnitState.sound`` judges it again on
+  the ground of now (``clean``), and a rider another net boarded upstream of is laid again
+  at the end (``unclean``).
+
+What is left of the order after it (carriers, six orders): line11 89 to 94, early-mall 144 to
+145, compact-mall 191 to 202, redgreen 335 to 370. None of what is left is a ride's
+direction: redgreen rides nothing, and the rest is which of two routes of one net the tree
+search found (redgreen's ``iron`` on 81 against 56).
+
 ``route`` is the caller's search: ``route(net, ents, soft) -> (carriers or None, how or why)``
 or ``(carriers, how, ride)``, on the ground ``ents`` with the soft prices ``soft`` ({tile:
 extra cost} or a ``Soft``; None: hard ground only). ``fkcore.route`` hands in ``_route_one``
@@ -104,7 +127,8 @@ from . import fkp as fkpmod
 
 __all__ = ["NEG_ROUNDS", "NEG_PRES", "NEG_GROW", "NEG_HIST", "UnitState", "holds", "tile_of",
            "Soft", "unblocked",
-           "negotiate", "clashes", "settle", "tighten", "ordered", "fits", "ring_price",
+           "negotiate", "clashes", "settle", "tighten", "ordered", "swap", "fits",
+           "ring_price",
            "World", "HostView", "Ride", "hands_of", "ride_tag", "with_rider", "route_net_of",
            "HOST_MAX"]
 
@@ -656,6 +680,9 @@ class UnitState:
         #: net -> [``Found``] the routes its searches found, the shortest first (``learn``)
         self.known = {}
         self._at, self._hard_at = (-1, {}), None
+        #: ``clean(net, carriers, ground) -> bool``: a route that rides mixes nothing on that
+        #: ground (``HostView.mixes``), and the nets in their fixed order (``negotiate``)
+        self.clean, self.order, self._clean = None, None, {}
 
     def riders_of(self, net):
         """The nets whose routes ride ``net``'s carriers."""
@@ -667,6 +694,15 @@ class UnitState:
         return sorted(r for r, ride in self.rides.items()
                       if any(self.routes.get(h) is not was for h, was in ride.seen.items())
                       and not (ride.need and self.stands(ride)))
+
+    def unclean(self):
+        """The riders whose route, as the routes stand, mixes where it rides (``clean``): a
+        net that took a lane after the rider did (boarding upstream of it, where the lane
+        was still empty) is one the rider's own search never saw."""
+        if self.clean is None:
+            return set()
+        return {r for r, ride in self.rides.items() if ride.belts
+                and not self.clean(r, self.routes[r], self.ground(r, self.order))}
 
     def _carrier(self, key):
         """The carrier ``key`` as it stands now: on the hard ground, or of a route."""
@@ -691,6 +727,28 @@ class UnitState:
             if e is None or (e.name, e.x, e.y, e.dir) != was:
                 return False
         return True
+
+    def sound(self, net, found):
+        """True where the route ``found`` of ``net`` can be taken as the routes stand now: the
+        carriers it rides stand (``stands``), and riding them still mixes nothing
+        (``clean``). A ride is judged on the lane trace when it is searched; a route
+        remembered from an earlier search is judged again on the ground of now, where
+        another net may have taken the lane since (line11: ``gw``'s ride on ``fe_``'s free
+        lane, found before ``circ`` rode it, was taken again after, gears and circuits on
+        one lane with no judge asked; the search itself refuses that lane)."""
+        ride = found.ride
+        if not self.stands(ride):
+            return False
+        if not ride or not ride.belts or self.clean is None:
+            return True
+        key = (net, id(found))
+        got = self._clean.get(key)
+        if got is None or got[0] != self.moves or got[2] is not self.routes.get(net):
+            # (the ground of a net is every other route: it is the same while none moved
+            # and the net's own route is the same)
+            ok = bool(self.clean(net, found.got, self.ground(net, self.order)))
+            got = self._clean[key] = (self.moves, ok, self.routes.get(net), found)
+        return got[1]
 
     def learn(self, net, got, how="", ride=None, lacks=None):
         """A search of ``net`` found ``got``: remembered among its ``known`` routes (the
@@ -785,7 +843,7 @@ class UnitState:
         fewest machines short on the fewest carriers. None: none."""
         out, cost = None, None
         for found in self.known.get(net, ()):
-            if found is not fresh and not self.stands(found.ride):
+            if found is not fresh and not self.sound(net, found):
                 continue
             if ends_of is not None:
                 if found is not fresh and not self.clear(net, found, ends_of):
@@ -931,7 +989,7 @@ def clashes(state, ends_of):
 
 
 def negotiate(state, order, route, ends_of, weight_of=None, progress=None, rounds=NEG_ROUNDS,
-              prior=None, stuck=None, short_of=None, can_ride=None):
+              prior=None, stuck=None, short_of=None, can_ride=None, clean=None):
     """Negotiate ``order`` (the unit's nets, in their fixed order) on ``state``; -> ``state``.
 
     Round by round the clashing nets (and the ones that failed) are routed again, ``pres``
@@ -969,6 +1027,7 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
     its first round is tightened over the nets with something to ride."""
     order = list(order)
     state.lacks = short_of
+    state.clean, state.order = clean, order
     deaf = set()          # the nets a search over ground they may cross at a price found no route for
 
     def judged(changed):
@@ -1050,8 +1109,11 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
             tighten(state, order, route, progress, ends_of=ends_of)
     elif can_ride is not None:
         tighten(state, order, route, progress, can_ride, ends_of)
+    if can_ride is not None and swap(state, order, route, ends_of, progress):
+        tighten(state, order, route, progress, ends_of=ends_of)
     for _pass in range(2):
-        again = [n for n in order if n in set(state.stale())]
+        late = set(state.stale()) | state.unclean()
+        again = [n for n in order if n in late]
         for k, net in enumerate(again):
             if progress is not None:
                 progress(state.rounds, k, again, net, "negotiate: riders")
@@ -1208,7 +1270,7 @@ def give_way(state, order, route, ends_of, progress=None):
                 if cur is not None and (found.lacks, len(found.got)) >= (
                         state.short.get(net, 0), len(cur)):
                     break
-                if found.got is cur or not state.stands(found.ride):
+                if found.got is cur or not state.sound(net, found):
                     continue
                 group = state.blockers(net, found, ends_of)
                 hang = set(state.riders_of(net))
@@ -1235,6 +1297,64 @@ def give_way(state, order, route, ends_of, progress=None):
                     kept = any_kept = True
                     if net not in state.tightened:
                         state.tightened.append(net)
+                    break
+                state.restore(was)
+        if not kept:
+            break
+    return any_kept
+
+
+#: ``swap``: passes at most, and the most nets one try takes up
+SWAP_PASSES, SWAP_GROUP = 3, 5
+
+
+def swap(state, order, route, ends_of, progress=None):
+    """Host and rider change places. A net another rides is taken up together with the nets
+    that ride it (and the ones that ride those), and they are laid again on hard ground
+    (``_lay``) with a rider first and the host after it, so the host is the one that finds a
+    belt standing: once per rider (that rider, the host, the other riders in order) and once
+    with every rider before the host. The try is kept where the unit then costs less
+    (``UnitState.cost``: nets with no route, machines short, carriers); else everything is
+    put back. Which of two nets hosts is otherwise whichever was laid first: ``tighten``
+    does not move a net another rides and ``give_way`` lifts riders only with a net in the
+    way of a known route, so no other move turns a ride round. -> True where a try was
+    kept."""
+    tried, any_kept = set(), False
+    for _pass in range(SWAP_PASSES):
+        kept = False
+        for k, host in enumerate(order):
+            if host not in state.routes:
+                continue
+            group, todo = [], [host]
+            while todo:
+                n = todo.pop()
+                for r in state.riders_of(n):
+                    if r != host and r not in group:
+                        group.append(r)
+                        todo.append(r)
+            if not group or len(group) + 1 > SWAP_GROUP:
+                continue
+            riders = [n for n in order if n in group]
+            tries = [[r, host] + [n for n in riders if n != r] for r in riders]
+            if len(riders) > 1:
+                tries.append(riders + [host])
+            mark = (host, tuple((n, id(state.routes[n])) for n in [host] + riders))
+            if mark in tried:
+                continue
+            tried.add(mark)
+            for again in tries:
+                if progress is not None:
+                    progress(state.rounds, k, order, host, "negotiate: swap")
+                was, cost = state.snapshot(), state.cost()
+                for n in again:
+                    state.lift(n)
+                for n in again:
+                    _lay(state, n, order, route, None, ends_of)
+                if state.cost() < cost and not state.stale():
+                    kept = any_kept = True
+                    for n in again:
+                        if n not in state.tightened:
+                            state.tightened.append(n)
                     break
                 state.restore(was)
         if not kept:

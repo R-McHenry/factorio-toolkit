@@ -4,8 +4,10 @@ The measure is ``tools/route_orders.py`` (early-mall, compact-mall and redgreen 
 the file and three shuffled ones; about 50 s). Here its smallest source that shows an order
 effect, early-mall, and ``tests/data/line11.fk``: every net routes and connects in every order,
 with no leak, and the spread of carriers stays inside what was measured when W12 landed (149
-to 156 on early-mall: 4.7%; 150 to 162 before it). The design's bar, 2%, is not reached: that
-test is an expected failure, so the day the spread gets inside it this file says so.
+to 156 on early-mall: 4.7%; 150 to 162 before it) and, since the finish's target 3 (short
+hands first, then who hosts and who rides: 144 to 145, 0.7%), inside the design's bar of 2%.
+line11 in six orders: no two riders are left on one lane of a host (a ride remembered from
+an earlier search is judged again on the ground it is taken on).
 """
 import os
 import sys
@@ -54,10 +56,28 @@ class OrdersTest(unittest.TestCase):
         # no order lays more than the worst order did before W12 (162)
         self.assertLessEqual(max(x["carriers"] for x in got), 160)
 
-    @unittest.expectedFailure
     def test_the_spread_is_inside_the_bar_of_the_design(self):
         got = rows("early-mall")
         self.assertLessEqual(route_orders.spread(got), 2.0, [x["carriers"] for x in got])
+
+    def test_no_order_leaves_two_riders_on_one_lane(self):
+        # line11: gears (gw) and circuits (circ) both have a short ride on the free lane of
+        # the iron belt (fe_). A search refuses the lane once the other is on it (the two
+        # would mix to the belt's dead end); in three of six orders the second took a ride
+        # it remembered from before the first rode, unjudged, and the unit came out 11
+        # carriers cheaper than any order that judged every ride. Whatever the order, a
+        # lane of a host carries one rider.
+        from fkcore import fkp, route
+        path = os.path.join(route_orders.ROOT, "tests", "data", "line11.fk")
+        flat, lay = route_orders.placed(path, CAT)
+        for seed in (None, 1, 2, 3, 4, 5):
+            r = route.route_layout(flat, lay, CAT, first=route_orders.order_of(flat, seed))
+            self.assertEqual(sorted(r.failed), [], seed)
+            for key, e in r.layout.entities.items():
+                lanes = fkp.net_lanes(e.attrs.get("net")) if key.startswith("~") \
+                    and "inserter" not in e.name else None
+                for ln, names in (lanes or {}).items():
+                    self.assertLessEqual(len(names or ()), 1, (seed, key, e.attrs["net"]))
 
     def test_spread_is_most_over_fewest(self):
         self.assertEqual(route_orders.spread([{"carriers": 100}, {"carriers": 102}]), 2.0)

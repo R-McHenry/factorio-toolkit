@@ -122,8 +122,12 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: hand on the far side and seven belts round, where two long hands over the coal belt do it);
 #: 5.0-w16.12: a net of several machine drivers with a belt end to reach has each of them
 #: lead its tree once, and the cheapest tree that leaves no machine with less is laid (shape's
-#: gears: the trunk on the port's row from the nearer machine, 19 belts for 20)
-ROUTER = "5.0-w16.12"
+#: gears: the trunk on the port's row from the nearer machine, 19 belts for 20);
+#: 5.0-w16.13: host and rider change places where the unit gets cheaper
+#: (``unitroute.swap``), and a ride remembered from an earlier search is judged on the lane
+#: trace of the ground it is taken on (``UnitState.sound``: line11's gears and circuits no
+#: longer end on one lane in some orders)
+ROUTER = "5.0-w16.13"
 
 
 def store_dir(out):

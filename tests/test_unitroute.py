@@ -185,6 +185,85 @@ class LoopTest(unittest.TestCase):
         st.lift("h")
         self.assertEqual(st.stale(), ["r"])
 
+    def test_host_and_rider_change_places_where_the_unit_gets_cheaper(self):
+        # a alone lays 3 belts and b alone 12; either rides the other on one carrier. Which
+        # hosts is whichever tightens first (the rider) and no single net's move turns it
+        # round (a net another rides is not moved): ``swap`` takes both up, lays the rider
+        # first and keeps it where the unit lays fewer carriers. Both orders end the same.
+        own = {"a": 3, "b": 12}
+
+        def search(net, ents, soft):
+            other = "b" if net == "a" else "a"
+            host = [e for e in ents if e.key.startswith(f"~{other}/b") and int(e.y) < 4]
+            y = 0 if net == "a" else 2
+            if host and soft is None:
+                h = host[0]
+                ride = unitroute.Ride([((int(h.x), int(h.y)), (True, False))],
+                                      key_at={(int(h.x), int(h.y)): h.key})
+                ride.need = {h.key: (h.name, h.x, h.y, h.dir)}
+                return row(net, y + 6, [30]), "rides", ride
+            return row(net, y, range(own[net])), "alone", None
+
+        got = {}
+        for order in (["a", "b"], ["b", "a"]):
+            st = unitroute.negotiate(unitroute.UnitState(CAT), order, search, lambda n: (),
+                                     can_ride=lambda net, ground: True)
+            got[tuple(order)] = ({n: len(v) for n, v in st.routes.items()},
+                                 {n: sorted(r.hosts) for n, r in st.rides.items()})
+            self.assertEqual(st.stale(), [])
+        self.assertEqual(got[("a", "b")], ({"a": 3, "b": 1}, {"b": ["a"]}))
+        self.assertEqual(got[("a", "b")], got[("b", "a")])
+        # with no swap the first to tighten rides, whatever that costs the unit
+        with mock.patch.object(unitroute, "swap", lambda *a, **k: False):
+            st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], search,
+                                     lambda n: (), can_ride=lambda net, ground: True)
+        self.assertEqual({n: len(v) for n, v in st.routes.items()}, {"a": 1, "b": 12})
+
+    def test_a_swap_that_is_no_cheaper_is_put_back(self):
+        st = unitroute.UnitState(CAT)
+        host = row("h", 0, range(4))
+        st.land("h", host)
+        ride = unitroute.Ride(hands=[("h", host[0].key)])
+        ride.need = {host[0].key: (host[0].name, host[0].x, host[0].y, host[0].dir)}
+        rider = row("r", 7, range(2))
+        st.land("r", rider, ride=ride)
+        # laid again, the rider first, the two lay 4 + 4 on rows of their own
+        search = Made({"h": [0, 2], "r": [5]})
+        self.assertFalse(unitroute.swap(st, ["h", "r"], search, lambda n: ()))
+        self.assertIs(st.routes["h"], host)
+        self.assertIs(st.routes["r"], rider)
+        self.assertEqual(st.riders_of("h"), ["r"])
+
+    def test_a_remembered_ride_is_judged_again_on_the_ground_of_now(self):
+        # r knows a ride on h's belt (one carrier) and a row of its own (four). The ride was
+        # clean when it was searched; once another net is on that lane it would mix, and the
+        # remembered route is not taken for being short: every route a net takes is judged
+        # on the ground it is taken on, a search's own or one known from before.
+        st = unitroute.UnitState(CAT)
+        host = row("h", 0, range(4))
+        st.land("h", host)
+        t = (int(host[1].x), int(host[1].y))
+        ride = unitroute.Ride([(t, (True, False))], key_at={t: host[1].key})
+        ride.need = {host[1].key: (host[1].name, host[1].x, host[1].y, host[1].dir)}
+        rode = st.learn("r", row("r", 7, [30]), "rides", ride)
+        own = st.learn("r", row("r", 5, range(4)), "alone")
+        mixed, asked = [], []
+
+        def clean(net, got, ground):
+            asked.append((net, len(got), sorted({e.key.split("/")[0] for e in ground})))
+            return not mixed
+        st.clean, st.order = clean, ["h", "r"]
+        self.assertIs(st.best("r", None, lambda n: ()), rode)
+        self.assertEqual(asked[-1], ("r", 1, ["~h"]))
+        mixed.append("another net rides the lane now")
+        st.land("x", row("x", 9, range(2)))             # (a route moved: the ground is new)
+        self.assertIs(st.best("r", None, lambda n: ()), own)
+        # a rider that stands on a lane another net took after it is laid again at the end
+        st.land("r", rode.got, rode.how, rode.ride)
+        self.assertEqual(st.unclean(), {"r"})
+        mixed.clear()
+        self.assertEqual(st.unclean(), set())
+
     def test_a_net_takes_the_cheapest_route_known_for_it(self):
         st = unitroute.UnitState(CAT)
         short = st.learn("c", row("c", 1, range(3)), "short")
