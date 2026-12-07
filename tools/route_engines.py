@@ -10,11 +10,12 @@ tests/test_examples_docs.py builds it), ``example:NAME`` (one of them), a test m
 examples and ``DEFAULT_MODULES``: the set PLAN-ROUTER section 1 counted, and line11.fk.
 
 How it counts: the router's engine entry points are wrapped from outside (fkcore is not edited):
-the tile-state tree (``_tree_job``, forward or reverse), the tile-state hub (``_hub_search``), the
-lane search (``_lane_job``: every lane job, built by ``fkcore.lanejob``; a pair, a wide net and a
-pin are its too since the finish's W4, when ``pairs.route_lanes`` went), direct hands
-(``_direct_rest``), ``ribbons.route``,
-a seed (``_route_seeded``) and growth over what stands (``_grow_net``). Each call is an event: routed, failed
+the lane search (``_lane_job``: every lane job, built by ``fkcore.lanejob``; a plain net, a pair,
+a wide net and a pin, drills and carry prices; its machine-to-machine hands are counted
+"direct"), ``ribbons.route``, a seed (``_route_seeded``) and growth over what stands
+(``_grow_net``). The finish, W16: the tile-state tree, the hub, the old engines' direct links
+and 4.3.0's straight belt are gone, and their wrappers with them: a searched net is the lane
+search's or a ribbon's. Each call is an event: routed, failed
 (it searched and found nothing, with its reason) or not applicable (the net is not its shape,
 with the reason). A net's tries are grouped by the outermost ``_route_one`` (or a ribbon, seed or
 growth call) and each ``route_layout`` call is one build; for every net a build routed, the engine
@@ -347,26 +348,9 @@ def hooked(rec):
     saved = []
 
     def wrap(mod, name, make):
-        real = getattr(mod, name, None)
-        if real is None:                     # an entry point a later router retired (5.0
-            return                           # step 1: ``_straight``, ``_lane_hub``)
+        real = getattr(mod, name)            # the finish, W16: every name wrapped here exists
         saved.append((mod, name, real))
         setattr(mod, name, make(real))
-
-    def tree(real):
-        def f(cat, job, *a, **k):
-            res = real(cat, job, *a, **k)
-            rec.event(job.net, f"steiner {job.mode}", "routed" if res[0] is not None else "failed",
-                      res[1])
-            return res
-        return f
-
-    def hub(real):
-        def f(cat, job, *a, **k):
-            res = real(cat, job, *a, **k)
-            rec.event(job.net, "steiner hub", "routed" if res[0] is not None else "failed", res[1])
-            return res
-        return f
 
     def lane_job(real):
         # 5.0 step 1: ``_lane_job`` (was ``_lane_hub``) takes every plain belt net. The finish,
@@ -390,39 +374,6 @@ def hooked(rec):
                 rec.event(job.net, eng, "failed", res[1])
             return res
         return f
-
-    def direct(real):
-        def f(job, grid, ends=(), **k):
-            res = real(job, grid, ends, **k)
-            if res is None:
-                rec.event(job.net, "direct", "n/a", "no machine pair a hand joins")
-            elif res[2] is None:
-                rec.event(job.net, "direct", "routed", f"{len(res[0])} hands")
-            else:
-                rec.event(job.net, "direct", "part", f"{len(res[0])} hands, a belt for the rest")
-            return res
-        return f
-
-    def straight(real):
-        def f(job, grid, **k):
-            res = real(job, grid, **k)
-            if res is not None:
-                rec.event(job.net, "straight", "routed", f"{len(res)} carriers")
-            elif len(job.starts) != 1 or len(job.goals) != 1:
-                rec.event(job.net, "straight", "n/a", "not one start and one goal")
-            else:
-                rec.event(job.net, "straight", "failed", "no straight belt fits")
-            return res
-        return f
-
-    def plain(engine):
-        def make(real):
-            def f(cat, job, *a, **k):
-                res = real(cat, job, *a, **k)
-                rec.event(job.net, engine, "routed" if res[0] is not None else "failed", res[1])
-                return res
-            return f
-        return make
 
     def attempt(real):
         def f(cat, job, *a, **k):
@@ -496,12 +447,7 @@ def hooked(rec):
     wrap(route, "_route_one", attempt)
     wrap(route, "_route_seeded", seeded)
     wrap(route, "_grow_net", grow)
-    wrap(route, "_tree_job", tree)
-    wrap(route, "_hub_search", hub)
     wrap(route, "_lane_job", lane_job)
-    wrap(route, "_direct_plan", direct)
-    wrap(route, "_direct_rest", direct)       # 5.0 step 2: links for the old engines
-    wrap(route, "_straight", straight)
     wrap(ribbons, "route", ribbon)
     try:
         yield rec

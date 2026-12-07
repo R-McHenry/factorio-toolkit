@@ -401,16 +401,12 @@ CLIMB_RING_PRICE = 4.0
 
 class _Bounded(Grid):
     """A Grid that is also blocked outside a box, so no search wanders off the factory.
-    ``belts`` (the tiles belts stand on) makes it the ground of a tree laid reversed: no merge's
-    spare output may point at one, and taps drop onto their belt. ``ctx``: the route's settings;
-    the grid takes its soft ground (``RouteCtx.softened``: a negotiated round)."""
+    ``ctx``: the route's settings; the grid takes its soft ground (``RouteCtx.softened``: a
+    negotiated round)."""
 
-    def __init__(self, blocked, box, spans=None, belts=None, *, ctx):
+    def __init__(self, blocked, box, spans=None, *, ctx):
         super().__init__(blocked, (), spans, soft=ctx.soft, ug_open=bool(ctx.costs.get("ug_open")))
         self.box = box
-        if belts is not None:
-            self.keep_clear = set(belts)
-            self.drop_taps = True
 
     def blocked(self, t):
         x0, y0, x1, y1 = self.box
@@ -3014,7 +3010,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
             both = {(s[0], s[1]) for s in tree.own() if ls.FOREIGN in tree.lanes.get(s, ())}
             for s, mv in tree.succ.items():          # a splitter is its feed's move
                 if mv[0] == "split" and (s[0], s[1]) in both:
-                    both |= set(steinermod.Tree.split_tiles(s, mv[1]))
+                    both |= set(steinermod.split_tiles(s, mv[1]))
             tapping = {tuple(t[0]) for t in tree.taps}
 
             def tiles(e):
@@ -3195,7 +3191,7 @@ def _grow_words(flat, cat, job, tree, kept, route, laid, lane=None):
                 words.append(f"{goal_role(i)}: {was.get((s[0], s[1])) or now.get((s[0], s[1]), '?')} "
                              f"extended, {laid_words(d, 0, n)}")
             elif how[0] == "out":
-                o = steinermod.Tree.split_tiles(how[1], tree.succ[how[1]][1])[how[2]]
+                o = steinermod.split_tiles(how[1], tree.succ[how[1]][1])[how[2]]
                 words.append(f"{goal_role(i)}: off {was.get(o, 'a splitter')}'s free output, "
                              f"{laid_words(d, 0, n)}")
             else:

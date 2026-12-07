@@ -54,7 +54,7 @@ import time
 from . import arms as armsmod
 from . import lanephys as phys
 from . import steiner
-from .steiner import DX, DY, INF, TapSink, _ent, _fdir, _tap_ent
+from .steiner import DX, DY, INF, _ent, _fdir, _tap_ent
 
 __all__ = ["EMPTY", "FOREIGN", "ANY", "COSTS", "Fixed", "Way", "Tap", "Host", "Hosts",
            "LaneJob", "LaneTree", "Result", "Standing", "route", "build_hosts", "lanes_ok",
@@ -145,8 +145,6 @@ class Tap:
             self.inserters = tuple(sorted(dict.fromkeys(names),
                                           key=lambda n: armsmod.REACH.get(n, 1)))
             self.k = max([o.count for o in self.options] or [1])
-        self._sink = TapSink(name, self.rect, self.k, self.inserters)
-        self._sinks = {}
         self._rings = None
         #: the finish, W11 (``Hosts``): {host tile: (hand name, hand key)} where a hand of
         #: another net already picks into this machine: the net's item aboard on that tile is
@@ -157,7 +155,29 @@ class Tap:
         self.no_pick = frozenset()
 
     def h(self, x, y):
-        return self._sink.h(x, y)
+        """The ring distance: belt steps at least from (x, y) to a tile a hand of this machine
+        picks from (a long hand reaches 3 tiles from the footprint), 0 inside that ring."""
+        x0, y0, x1, y1 = self.rect
+        dx = max(x0 - x, 0, x - (x1 - 1))
+        dy = max(y0 - y, 0, y - (y1 - 1))
+        return max(0, dx + dy - 3)
+
+    def hands_at(self, tile, free, names=None):
+        """[(inserter tile, name, direction, None)] the hands of ``names`` (this machine's
+        inserters) that pick off a belt on ``tile`` straight into the machine: per side of the
+        tile, each name in order, on a ``free`` tile one (a long hand: two) away whose far side
+        lies in the machine. (The finish, W16: the tile-state tree's ``steiner.TapSink`` did
+        this for the lane search until it went.)"""
+        x0, y0, x1, y1 = self.rect
+        out = []
+        for h in range(4):
+            for name in (self.inserters if names is None else names):
+                r = 2 if name == "long-handed-inserter" else 1
+                q = (tile[0] + DX[h] * r, tile[1] + DY[h] * r)
+                p = (q[0] + DX[h] * r, q[1] + DY[h] * r)
+                if free(q) and x0 <= p[0] < x1 and y0 <= p[1] < y1:
+                    out.append((q, name, _fdir((h + 2) % 4), None))
+        return out
 
     def price(self, name):
         return float(self.prices.get(name, 1.0))
@@ -260,20 +280,16 @@ class Tap:
         base = min([rest for _l, _t, rest in rows] or [0.0])
         for lack, total, rest in rows:
             rest = round(rest - base, 6)
-            key = tuple(sorted(t for t, c in lack.items() if c > 0))
-            sink = self._sinks.get(key)
-            if sink is None:
-                sink = self._sinks[key] = TapSink(
-                    self.name, self.rect, 1, tuple(t for t in self.inserters if t in key))
+            names = tuple(t for t in self.inserters if lack.get(t, 0) > 0)
             left, got, used = dict(lack), [], set()
             any_type = self.options is None
             paid = 0.0
             for s in reversed(path[-(6 + 4 * (total - 1)):]):
                 if (s[0], s[1]) in self.no_pick:
                     continue           # a host's tile whose other lane this machine would take
-                rows_at = sink.taps_at(
+                rows_at = self.hands_at(
                     (s[0], s[1]), lambda q: tree.free(q) and q not in on and q not in used
-                    and q not in taken)
+                    and q not in taken, names)
                 if soft:
                     rows_at = sorted(rows_at, key=lambda row: soft.get(row[0], 0.0))
                 for q, name, direction, arm in rows_at:
@@ -904,7 +920,7 @@ class LaneTree:
                 own.setdefault((s[0], s[1]), []).append(s)
                 mv = self.succ.get(s)
                 if mv and mv[0] == "split":
-                    for t in steiner.Tree.split_tiles(s, mv[1]):
+                    for t in steiner.split_tiles(s, mv[1]):
                         own.setdefault(t, []).append(("splitter", s))
             for q, *_r in self.taps + self.drops + self.links:
                 own.setdefault(q, []).append(("ins", q))
@@ -1424,8 +1440,8 @@ class LaneTree:
                 ents.append(_ent("underground-belt", x, y, d, net, "input"))
                 continue
             if mv is not None and mv[0] == "split" and \
-                    frozenset(steiner.Tree.split_tiles(s, mv[1])) not in split_at:
-                n, m = steiner.Tree.split_tiles(s, mv[1])
+                    frozenset(steiner.split_tiles(s, mv[1])) not in split_at:
+                n, m = steiner.split_tiles(s, mv[1])
                 split_at.add(frozenset((n, m)))        # a merge: one splitter, two feeds
                 ents.append({"name": "splitter", "x": (n[0] + m[0]) / 2 + 0.5,
                              "y": (n[1] + m[1]) / 2 + 0.5, "direction": _fdir(d), "role": "spine",
@@ -1500,7 +1516,7 @@ class LaneTree:
         for s in self.own():
             mv = self.succ.get(s)
             if mv is not None and mv[0] == "split":
-                for t in steiner.Tree.split_tiles(s, mv[1]):
+                for t in steiner.split_tiles(s, mv[1]):
                     out.append((t, s[2], "splitter", self.lanes.get(s, (EMPTY, EMPTY))))
             if s in self.under:
                 continue
@@ -2258,7 +2274,7 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
         elif how and how[0] == "carry":
             held = tuple(how[2])
         elif how and how[0] == "split":
-            held = steiner.Tree.split_tiles(how[1], how[2])[1]
+            held = steiner.split_tiles(how[1], how[2])[1]
         if held is not None:
             tiles = {(p[0], p[1]) for p, _m in path}
             tiles |= {(p[0] - DX[p[2]], p[1] - DY[p[2]]) for p, m in path if m == STUB}
@@ -2647,7 +2663,7 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, need=0.0):
             out.append(((s[0], s[1], s[2], s[3], ln[0], ln[1]), 0.0, ("leaf", s)))
         if mv is not None and mv[0] == "split" and None in mv[2:] and s not in tree.rides:
             # 5.0 step 3: a standing splitter's output nothing takes (its branch was taken up)
-            for idx, o in enumerate(steiner.Tree.split_tiles(s, mv[1])):
+            for idx, o in enumerate(steiner.split_tiles(s, mv[1])):
                 o2 = (o[0] + DX[s[2]], o[1] + DY[s[2]])
                 if mv[2 + idx] is None and tree.free(o2):
                     out.append(((o2[0], o2[1], s[2], 0, ln[0], ln[1]),
@@ -2663,7 +2679,7 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, need=0.0):
         if s[2] != d:
             continue
         for side in (1, 3):
-            n, m = steiner.Tree.split_tiles(s, side)
+            n, m = steiner.split_tiles(s, side)
             o2 = (m[0] + DX[d], m[1] + DY[d])
             if tree.free(m) and tree.free(o2):
                 lc = tree.lanes.get(c, ln)
@@ -3084,7 +3100,7 @@ def _detach(tree, i, goals):
         mv = t.succ[p]
         if mv[0] == "split":
             _k, side, c1, c2 = mv
-            n, m = steiner.Tree.split_tiles(p, side)
+            n, m = steiner.split_tiles(p, side)
             d = p[2]
             if s == c2:                    # the side branch goes: a belt where the splitter was
                 mid = (n[0], n[1], d, 0)

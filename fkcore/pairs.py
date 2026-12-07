@@ -263,7 +263,7 @@ def _laid(cat, job, res):
                 put(prefix, steiner._ent("underground-belt", x, y, d, net, "input"), on)
                 continue
             if mv is not None and mv[0] == "split":
-                n, m = steiner.Tree.split_tiles(s, mv[1])
+                n, m = steiner.split_tiles(s, mv[1])
                 put(prefix, {"name": "splitter", "x": (n[0] + m[0]) / 2 + 0.5,
                              "y": (n[1] + m[1]) / 2 + 0.5, "direction": steiner._fdir(d),
                              "role": "spine", "net": net}, on)
