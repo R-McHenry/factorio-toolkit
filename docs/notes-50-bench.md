@@ -538,3 +538,85 @@ capacity".
 
 **By kind:** 9 want a second (or faster) hand, 2 a parallel belt or a red one, 9 the other lane
 (8 of them whose lane runs full of other items), 4 were not looked into (one test). 24 in all: 3 bench, 21 tally.
+
+## Bench fixes after review (5d9bf03)
+
+A review found five blind spots in `route_bench.py`. All five are fixed, and `route_engines.py` and
+`shortfall.py` share the fixes where the same gap applied.
+
+1. **Sinks without a rate were never judged.** Provider chests, labs and other unrated sinks asked
+   "unbounded", so the row was skipped. They are now judged together against what V1's model
+   sends to sinks, shared as `routed.required` shares it. Where that is unbounded too, getting
+   nothing counts as short.
+2. **A starved machine asked nothing.** The ask came from the solved flows, which drop to 0 when a
+   machine is starved of something else. Asks now come from V1's nominal model
+   (`shortfall.design_asks`):
+   - a machine asks its need at its nominal utilization;
+   - a sink with a rate asks that rate.
+
+   Machines and rated sinks are judged as a net total, plus any one that gets nothing while the
+   others stay at or under nominal. One running above nominal can take another's share, and no
+   route stops that. Fluids are left out: the judge does not model pipes.
+3. **`--diff` missed rate changes.** It now lists every net whose asked or delivered rate moved,
+   and the throughput text counts the short nets (`+N nets`). The tally's diff lists shortfall
+   rows whose rates or verdict changed.
+4. **Exit status ignored failures.**
+   - Bench: 1 for a failed route, an open net or leak, a judge or worker error, or a TIMEOUT; 3
+     for the time budget alone.
+   - Tally: 1 for a source that raised, a build that did not exit 0, a failing test, or a judge
+     error. Failed nets are not counted, since tests fail some on purpose.
+   - `--report-only` always exits 0 on both. A short rate is a finding, not a failure.
+5. **A failed worker restart lost the run.** A worker start or restart that fails now marks the
+   job and the bench carries on. Checked by forcing a TIMEOUT, then every start to fail: every
+   result was kept and each job marked.
+
+**Classifier:** a shortfall can follow from another row: a machine held by another input, a chain
+whose output backs up, or a driver starved upstream. Such a row takes the verdict of the row it
+follows, and the headline counts it apart. "Upstream share" means the upstream net delivers its
+total, but machines ahead run above nominal and take this one's share; that is design-bound.
+
+**Sink and corridor cases.** Earlier these bounds had never decided a row, so the bench has two
+new jobs, each in a fixed box:
+- `sink_bound`: an 8/s chest walled in to one hand tile. Design-bound, sink 3.70/s
+  (2.5 + 1.2). Routed 2.5.
+- `corridor_bound`: 32/s through a one-tile gap in a wall 8 thick. Design-bound, corridor 15.0/s
+  (one belt path). Routed 15.0.
+
+### Baselines and what changed
+
+The old tools and the fixed ones were both run at 5d9bf03:
+
+| | old tools | fixed tools |
+|---|---|---|
+| bench, the 17 jobs at full rate | 10/17 | 13/17 (19 jobs with the two new, both short) |
+| bench root shortfalls | 20 design, 3 router | 3 design, 3 router (+16 design follow-on) |
+| tally builds at full rate | 47/82 | 60/82 |
+| tally root shortfalls | 115 design, 21 router | 40 design, 92 router (+36 design, 148 router follow-on) |
+
+- **Bench: no "ok" verdict was wrong.** `alongside` and `crossing` read "too-thin" before; they now
+  name the short nets too (2.5 of 5). Three jobs turned ok: `smelter_cell`, `furnace_column` and
+  `module_8ports`. They had been short only against full-speed asks above the design's nominal.
+  `mall_cell` now lists a chain of 13 standing machines. All 13 are design-bound: the 2/s iron
+  chest is eaten by the machines ahead.
+- **Tally: 2 builds read full rate and were not.**
+  - `example:power-shed`: its labs. 21 rows, mostly `field/0/labs/N` with packs used up before
+    them; the first lab gets 0.5 of 1.0.
+  - `test_a_world_net_never_lifts_a_module_it_only_runs_beside` (build 2): `top` copper 0 of 1,
+    nothing at capacity.
+
+  15 builds went the other way, short to full: their only rows had been asks above nominal.
+- **Tally rows: 315 now against 135.** 222 are new: 61 roots, all router-bound, and the rest follow
+  on. 42 rows dropped out, all of them old "design/source" verdicts against full-speed asks.
+- **The new router-bound roots, beyond the earlier list:**
+  - belt-switch: 10 bay cells fed by one hand, `~feed/i1` @(1.5,10.5). One hand per cell, or a
+    belt.
+  - red-chain: 6 cells behind lane `~cu_/b9.L`. The other lane, or a second belt.
+  - beacon-cells: 2 more one-hand feeds. A second hand.
+  - compact-mall `fe`, `~fe/i20`, also in its test: 2.5 of 4. A second hand.
+  - line11 `fe_`, `~fe_/i8`: 2.5 of 4. A second hand.
+  - gleba-flux and gleba-iron: spoilage and ore sinks behind hands full of other items.
+- `test_route` `test_several_drivers_and_consumers_merge_then_split` has 19 roots; a contrived
+  layout, not looked into.
+- **Baseline files:** `tools/baselines/route_bench-5d9bf03.{json,txt}` and
+  `route_engines-5d9bf03.{json,txt}`.
+- **Times:** bench 3.7 s of a 97 s budget; tally 58 s, of which the judge took 29 s.
