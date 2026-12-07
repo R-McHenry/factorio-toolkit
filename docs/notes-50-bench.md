@@ -538,3 +538,126 @@ capacity".
 
 **By kind:** 9 want a second (or faster) hand, 2 a parallel belt or a red one, 9 the other lane
 (8 of them whose lane runs full of other items), 4 were not looked into (one test). 24 in all: 3 bench, 21 tally.
+
+## 5.0 step 6: one contract for held, seeded, manual and kept routes (branch `claude/router50-step6`)
+
+Cut from main `5d9bf03`; the work is commit `60a9095`, and the commit after it adds these notes and
+the baselines. Not merged, not pushed. All runs on the tree's own kernel (fkroute 0.5.3). New
+baselines: `tools/baselines/route_engines-5.0-step6.*` and `route_bench-5.0-step6.*`.
+
+**The contract.** The carriers in a net file are the player's to pin and the build's to judge.
+
+| status | what the build lays | judged in the route step by | file after the build |
+|---|---|---|---|
+| `routed`, `kept`, `patched` | what still serves; patched or routed again otherwise | `_standing` (as before) | rewritten |
+| `seeded` | the seed, and the router completes the route | `_route_seeded`, then `_repair`'s `_judge` (as before) | rewritten, the seed kept |
+| `held` | all of them, nothing added | `_judge`, new | status and carriers as written; `why` when at fault |
+| `manual` with carriers | all of them, nothing added | `_judge`, new | the same; never deleted |
+
+**Done:**
+- **Every status is judged in the route step** (`route._route_layout`). A net whose carriers
+  are on the layout before the step (a held or manual file's, a route outside `route --area`,
+  a caller's own) gets `_judge`, the judge a route laid this run gets: it joins its placed
+  ends, leaks into no other net, and its underground ends pair. It runs after `_repair`, on
+  the layout as the step leaves it. One at fault is in `Routed.failed` with the judge's
+  reason, leaves `Routed.kept`, gets a `FAILED` line and a `no-route` check, and its carriers
+  stand. redgreen with one belt out of held `gear`: `0 routed, 11 kept ..., 1 failed`, where
+  4.3.0 said `12 kept, 0 failed`.
+- **A manual net's carriers are laid and kept** (`flow._held_nets`, `_write_nets`). `route
+  --skip gear` with carriers in `gear.net` (`status: manual`): they go on the layout as they
+  are, the line is `manual gear: ...; your carriers stand and join its ends`, or `...; FAILED:
+  its route does not connect ...` and the net counts failed. A manual net with no carriers is
+  as before (reported, never a failure; `route --compile` skips every outside net that way).
+  A manual file with carriers also stands without `--skip` (the line then says `its net file
+  leaves it to you`).
+- **A held or manual file is the player's.** `_write_nets` writes back the carriers the file
+  has, not the ones that fitted: a held carrier left out for a taken tile was dropped from the
+  file before. Neither kind of file is deleted by a build.
+- **The hash gate** (`design.carriers_sum`, `# sum:` in each net file, `read_net`'s `edited`).
+  The route step stamps every file it writes with a hash of its carrier lines (sorted, so
+  order, comments and blank lines are no part of it). `flow._with_last_routes` reads the net
+  files in place of the committed `.fkp` when a routed, kept or patched file's carriers do not
+  hash to its `sum`. A file edited with its time set back a minute before the committed `.fkp`
+  is read; twelve files touched and given a comment line are not. `fk hold` and `fk unhold`
+  carry the `sum` line over unchanged.
+- **`hold` on the net line** (D3; `lang.Net.hold`, `elaborate.FlatNet.hold`,
+  `flow._source_holds`). `net gear hold: gears -> red, belts, ins`: the first build routes it
+  and writes `status: held`, `pin: source`; from then on the file's carriers stand as `fk
+  hold` holds them. Taking the word off makes the file a kept route again (only where the hold
+  came from the source: a `fk hold` stays).
+- **`straight` on the net line** (D4; `route.STRAIGHT_NET`). `NetJob.straight` is set from the
+  word, and `_lanes_first` returns the straight lane job's failure where it finds no route
+  (`no straight route (net top straight): ...`), in place of trying a bent one. A stack cell's
+  nets keep straight-first-then-any. `lang` refuses `straight` with `width` above 1 or
+  `split`.
+- Docs: `agent/docs/LANGUAGE.md` (two rows in the net table), `agent/docs/TOOLKIT.md` (the
+  net files paragraph and `--skip`), the grammar and a Pins paragraph in `lang.py`, the
+  contract in `design.py`'s header.
+
+**Not done, and why:**
+- **The route step's judge is `_judge` (connect: joined, no leak, underground pairing).**
+  `lanes.reach` and the throughput model run in `report_checks` and `report_rates` for every
+  net alike, held ones included; no status has them in the route step, so none were added for
+  held nets alone.
+- **A held fluid net is not judged in the route step.** `_judge` is the belt judge (`_repair`
+  gives it belt nets only); the fluid judge is the plug-in's and takes a unit's nets.
+- **A seed for pairs, wide nets and m2m nets** (the plan: "a seed is just a set of hosts").
+  `_route_seeded` still refuses them. Hosts are step 3's, and the seed route is a search.
+- **Ribbons take hold and seed.** A held net of a ribbon stands and is judged like any held
+  net, by its name; the rest of its ribbon is then not routed as a ribbon. No test, no change.
+- **`straight` reaches plain belt nets only**, the ones `_lanes_first` takes. A net of drills
+  (`_lane_na`), a lane pair, a ribbon or a seeded net does not read it.
+- **`on_reach` still uses a file time** (`mtime < began`) to skip reading a net file that was
+  not written since the step began. It is a shortcut before a read of the status, not a
+  judgement of an edit; a touch costs one read.
+- **The outer test in `_with_last_routes` is still two file times**: whether `base.fkp` is
+  newer than the committed `.fkp` (a build that stopped before `write_layout`). Only the edit
+  test inside it became a content check.
+- **Finding 4** (the router reading `reach | balance`) stays an expected failure: step 5.
+
+**Tally** (`route_engines.py`, 82 builds, 987 nets), against `route_engines-bea9cf7.json`:
+0 nets changed, 0 shortfalls changed; 984 routed and the same 3 failed; 47/82 builds at full
+rate, 115 design-bound and 21 router-bound rows; 57.1 s (54 s).
+
+**Bench** (`route_bench.py --short`, 17 jobs), against `route_bench-bea9cf7.json`: 0 jobs
+changed; 17/17 routed and connected, 10/17 at full rate, 20 design-bound and 3 router-bound
+rows; carriers equal in every job; 2.7 -> 2.8 s, no job slower by more than 0.07 s. The new
+judge runs only where carriers stand before the step, which no bench job has.
+
+**Tests:**
+- Router modules in one process on the kernel (the list in the step's brief): 468 tests, OK,
+  1 expected failure (finding 4), 167 s.
+- `tests/test_net_contract.py`: 27 tests (17 before). The three step-6 expected failures are
+  plain tests now, with nothing about what they assert relaxed:
+  `test_the_route_step_judges_a_held_route`,
+  `test_a_manual_net_file_and_its_carriers_survive_the_build`,
+  `test_report_checks_judges_the_planted_manual_route`. Added: the edit found by content with
+  the file time set back; a touch that is not an edit; a planted manual route judged in the
+  route step; a whole manual route that stands and counts; the `hold` word (first route, a
+  hole judged with the file kept, the word taken off); `fk hold` not undone by the source;
+  the two words parsed, in the netlist, and `straight` laid without a turn or failed.
+- No other test's expectation changed.
+- Red on main and here alike, none of them in this step's area: `test_design`'s
+  `test_the_routing_library_pieces` (asks for `1 merges`, a side-load since step 1), and 38
+  more in `test_examples_docs`, `test_flow`, `test_ports`, `test_learn`, `test_hull`,
+  `test_layout`, `test_nauvis_terrain`, `test_cut_wires`, `test_turned` and
+  `test_port_unpinned`. `test_balance`'s two `PieceTest` failures come when `tests.test_avail`
+  runs before it in one process, on main too.
+
+**Where the plan is off:**
+- Step 6 lists "`_repair` re-routes a sealed unit's net inside that unit's frames" and "a hand
+  edit is always read" as open. Both were fixed on main before this step
+  (`RepairFrameTest` and `HandEditTest` passed at `5d9bf03`); the hand edit was found by file
+  time, which is what changed here.
+- "`held` means all of them and nothing added" was not what the code did where a carrier's
+  tile was taken: the carrier was left out and then dropped from the file. The file keeps it
+  now; the layout still leaves it out and says so, and the judge decides whether the route
+  still serves.
+- "A plain `routed` file means keep what still serves" depends on the patcher (step 3 retires
+  it). Seen here: held `gear` with a belt out, then released, came back `FAILED: its standing
+  route is kept as it is (7 of 68 carriers), the new end is not joined`, where the same hole
+  in a routed file after `write_layout` is patched. The test mends the file before releasing
+  it; the patcher's case is left for step 3.
+- D3 says the `hold` word "points at the net file". The word alone cannot say which build's
+  route is the pinned one, so the first route after the word appears is it. A net with the
+  word and no route yet is searched like any other.
