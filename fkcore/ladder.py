@@ -139,6 +139,9 @@ class RouteCtx:
     #: leaves out: one hand each), from the same rate model. Read for one thing: whether a
     #: long hand carries what the machine's end asks (``route._end_ask``)
     ask: dict = field(default_factory=dict)
+    #: the design's own rate model (``rates.solve``): what the climb's judge asks of every
+    #: machine (``flowcut.judge_unit``), and so a part of the compile key (``route._asks_part``)
+    model: object = None
     #: the finish's target 2: {net: items/s} what comes in by a net's belt ends through a
     #: sealed unit's ports as the design asks (``route._thru``), for the nets with a machine
     #: driver beside them: a through belt a cell adds to (``lanejob.thru_of``)
@@ -156,7 +159,8 @@ class RouteCtx:
     hosts: object = None
     #: the finish, W13: what a climb's search changes (``lanejob.Delta``), or None. Set for
     #: one search by ``climbing``; no part of a key (a climb is a function of the unit's
-    #: inputs and its ladders, which are)
+    #: inputs, its ladders, the force's hand sizes and the rate model's asks of its machines,
+    #: which are: ``route.unit_parts``)
     delta: object = None
 
     # -- the ladder of a net or a unit ---------------------------------------------------------

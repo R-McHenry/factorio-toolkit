@@ -1268,7 +1268,7 @@ def _sizing(flat, cat, *, ctx, of_mall=False):
         # ``routed.required``), not the unbounded solve hands are sized by: sized at full
         # speed the compact mall's assembler-maker asks 9 iron/s (``_mall_makers``)
         from . import rates as ratesmod
-        model = ratesmod.solve(flat)
+        model = ctx.model if ctx.model is not None else ratesmod.solve(flat)
     mall = _mall_makers(flat, cat)
     need = {}
     for name, net in flat.nets.items():
@@ -3916,7 +3916,31 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     ladders = ctx.key_part(u)
     if ladders:
         parts.append(("ladders", ladders))
+    # review (store and keys): the climb's judge reads the rate model's asks of the unit's
+    # machines (``flowcut.judge_unit``), which the parts above leave out where an end takes
+    # one hand: two units asked differently are laid differently
+    asks = _asks_part(u, ctx=ctx)
+    if asks:
+        parts.append(("asks", asks))
     return parts
+
+
+def _asks_part(u, *, ctx):
+    """What the compile key says of the rate model's asks (``RouteCtx.model``) of unit ``u``:
+    the utilisation of each machine in it (what the climb's judge asks of a machine is its
+    need or make at it, ``flowcut.design_asks``) and the share of each sink in it, to 3 places.
+    What the model sends through the unit's ports is left out: it is decided outside the unit,
+    and twins fed unevenly by one outer net stay twins. () with no model."""
+    model = ctx.model
+    if model is None:
+        return ()
+    pre = u + "/"
+    util = tuple(sorted((k[len(pre):], round(v, 3)) for k, v in model.util.items()
+                        if k.startswith(pre)))
+    sinks = tuple(sorted((k[len(pre):], _renamed(n, u, "") or n, i, round(v, 3))
+                         for (k, n, i), v in (model.sink_share or {}).items()
+                         if k.startswith(pre)))
+    return (util, sinks) if util or sinks else ()
 
 
 def _twin_routes(lay, sealed, own_all, routes_of, src, dst):
@@ -4331,6 +4355,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # context is this build's own, made by ``route_layout``)
     ctx.arms = armsmod.of()
     ctx.need, ctx.hand_rate = _sizing(flat, cat, ctx=ctx)
+    from . import rates as ratesmod
+    ctx.model = ratesmod.solve(flat)
     ctx.ask = _sizing(flat, cat, ctx=ctx, of_mall=True)[0]
     ctx.thru = _thru(flat, cat)
     js = jobs(flat, lay, cat, ctx=ctx)
@@ -5028,7 +5054,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # -- the finish, W13: the ladder (``fkcore.ladder.climb``), per unit, after its nets are laid --
     unit_shorts, climb_log, climb_notes = {}, [], []
     climb_time = [0.0, 0.0]                 # the climbs' seconds, the judges' among them
-    table_box, model_box = [], []
+    table_box = []
 
     def climb_unit(u, laid_now, negotiated):
         """Climb unit ``u`` (design section 2.3): the unit judge says which of its nets are
@@ -5064,8 +5090,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             climb_notes.append(f"ladder    {u or 'the top level'}: not judged ({size} entities, "
                                f"over the {CLIMB_MAX} a unit is climbed at: a level to split)")
             return
-        if not model_box:
-            model_box.append(ratesmod.solve(flat))
         hsize, bsize = ctx.hand_size
         own = [n for n in js if _unit(n, sealed) == u]
 
@@ -5091,7 +5115,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
         def judge_():
             over = [as_set(e) for n in own for e in added.get(n, ())]
-            return flowcut.judge_unit(flat, base, cat, over, u, ctx, model=model_box[0],
+            return flowcut.judge_unit(flat, base, cat, over, u, ctx, model=ctx.model,
                                       failed={n: w for n, w in failed.items() if n in own},
                                       bounds=None if u else bounds, margin=margin,
                                       hand=hsize, bulk_hand=bsize)
@@ -5649,7 +5673,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         store = compiledmod.Store(store)
     from . import fluid_route as fluidmod
     settings = (tuple(ctx.hands), tuple(ctx.ug_tiers or ()), tuple(ctx.pipe)) \
-        + ((price_part(ctx=ctx),) if price_part(ctx=ctx) else ())
+        + ((price_part(ctx=ctx),) if price_part(ctx=ctx) else ()) \
+        + ((("hand size",) + tuple(ctx.hand_size),) if tuple(ctx.hand_size) != (1, 1) else ()) \
+        + ((("pinned", ctx.pinned),) if ctx.pinned else ())
+    # (review, store and keys: the force's hand sizes and the pinned hand are what the
+    # climb's judge counts a hand at, ``climb_unit``; the defaults are not named)
     twins, compiled, reused, keys_of, cinfo = {}, {}, {}, {}, {}
     pressure = {}                # R2: unit -> the negotiation's history (the units that negotiated)
     fpass = None                 # 3.1.4: the fluid world, built at the first unit with pipes

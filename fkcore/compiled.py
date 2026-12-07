@@ -147,7 +147,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.19 (review, growth over what stands): a seed's growth that joins the ends past the
 #: seed (fed by nothing) is none for a net on one belt, laid through it piece by piece; other
 #: kinds say so on their line (``route._grow_net``)
-ROUTER = "5.0-w16.19"
+#: 5.0-w16.20 (review, store and keys): the key holds the rate model's asks of the unit's
+#: machines and the force's hand sizes, which the climb reads (``route._asks_part``); an entry
+#: keeps what the unit's climb left short and the ladder's words on each net's line
+ROUTER = "5.0-w16.20"
 
 
 def store_dir(out):
