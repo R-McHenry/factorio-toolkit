@@ -2189,23 +2189,25 @@ def _trace(parent, st):
 
 # -- the native kernel (optional) -------------------------------------------------------------------
 def native_on():
-    """True when the leg runs in fkroute (its ``lane_astar`` with the physics taken, and
-    FK_NATIVE is not 0)."""
+    """True when the leg runs in fkroute: its ``lane_astar`` with the physics taken, FK_NATIVE
+    not 0, and its version ``KERNEL`` exactly. Any other fkroute (an older one pip left on the
+    path, a newer one from another tree) and the legs run in Python: the leg is mirrored step
+    for step, so a kernel is right for one ``_leg_py`` only."""
     n = steiner._native
-    return n is not None and hasattr(n, "lane_astar") and n.physics_ready() \
-        and os.environ.get("FK_NATIVE", "1") != "0" \
-        and steiner._kernel_version() >= _LEG_NEEDS
+    return n is not None and hasattr(n, "lane_astar") \
+        and str(getattr(n, "__version__", "")) == KERNEL and n.physics_ready() \
+        and os.environ.get("FK_NATIVE", "1") != "0"
 
 
-#: the kernel whose ``lane_astar`` takes a tap goal's price (0.5.4, 5.0 step 2.3: an older one
-#: ends the leg at the first tap it meets) and says that it refused a hit whose path ran over
-#: itself (0.5.5, ``_leg_clear``: an older one answers "no leg" either way), and whose jumps
-#: pay the price of a tunnel under another net's tunnel on its axis (0.5.7, the finish's W12:
-#: ``unitroute.Soft.spans``; an older one lays such tunnels for free). 0.5.8 (the finish's
-#: W16) is the same leg in the kernel that lost the tile-state searches (``astar``, ``grow``,
-#: ``hubs``, ``hub_search``); the version is kept in step. With an older kernel the legs run
-#: in Python
-_LEG_NEEDS = (0, 5, 8)
+#: the one fkroute version whose ``lane_astar`` mirrors ``_leg_py`` as it stands here (the
+#: crate's version in native/fkroute/Cargo.toml: raise both together, and rebuild with
+#: tools/native_build.py). 0.5.4 took a tap goal's price (5.0 step 2.3), 0.5.5 says that it
+#: refused a hit whose path ran over itself (``_leg_clear``), 0.5.7 makes a jump pay the price
+#: of a tunnel under another net's tunnel on its axis (the finish's W12: ``unitroute.Soft.spans``),
+#: and 0.5.8 (the finish's W16) is the same leg in the kernel that lost the tile-state searches.
+#: tests/test_lane_parity.py holds the two legs together and is skipped, not passed, where the
+#: kernel found is another; any other version and the legs run in Python
+KERNEL = "0.5.8"
 
 
 def _leg_native(sp, starts, targets, limit):

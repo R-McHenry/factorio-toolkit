@@ -22,6 +22,10 @@ that asks more than one belt carries (10 producers to 10 consumers, 20/s), route
   with a rate that rate, and the sinks without one (provider chests) together what the model sends
   to sinks; where that is unbounded, getting nothing is short (``tools/shortfall.design_asks``).
 
+The header names what runs the lane search's legs: ``fkroute <version>`` (the kernel
+``fkcore.lanesearch.KERNEL`` names, found on the path) or ``python`` with the reason (no kernel,
+a stale one found first, FK_NATIVE=0); ``--json`` keeps it as ``engine``.
+
 Per job it prints routed or not, the seconds it took (routing and judging), the route carriers
 (belts, underground ends, splitters, inserters), the engine that laid each net (as
 tools/route_engines.py names it) and the two verdicts. The budget beside each job is its timeout:
@@ -654,9 +658,31 @@ def problems(results):
     return out
 
 
+def engine():
+    """What runs the lane search's legs here, for the header: ``fkroute <version>`` when the
+    kernel found is the one ``lanesearch.KERNEL`` names, else ``python`` with why (no fkroute,
+    another version found first on the path, FK_NATIVE=0). The worker imports the same tree
+    with the same environment, so this is its answer too."""
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    from fkcore import lanesearch
+    if lanesearch.native_on():
+        return f"fkroute {lanesearch.KERNEL}"
+    if os.environ.get("FK_NATIVE", "1") == "0":
+        return "python (FK_NATIVE=0)"
+    try:
+        import fkroute
+        found = getattr(fkroute, "__version__", "?")
+    except ImportError:
+        return f"python (no fkroute; lanesearch wants {lanesearch.KERNEL})"
+    return f"python (fkroute {found} found, lanesearch wants {lanesearch.KERNEL})"
+
+
 def diff(a, b, echo=print):
     old, new = {r["job"]: r for r in a["jobs"]}, {r["job"]: r for r in b["jobs"]}
     changed = 0
+    if a.get("engine") != b.get("engine") and (a.get("engine") or b.get("engine")):
+        echo(f"  legs by {a.get('engine') or '?'} -> {b.get('engine') or '?'}")
     for name in list(dict.fromkeys(list(old) + list(new))):
         o, n = old.get(name), new.get(name)
         if o is None or n is None:
@@ -721,7 +747,8 @@ def main(argv=None):
     sys.path.insert(0, HERE)
     from route_engines import head
     budget = START_BUDGET + sum(j.budget for j in jobs)
-    print(f"route_bench: {len(jobs)} jobs, budget {budget:g} s")
+    legs = engine()
+    print(f"route_bench: {len(jobs)} jobs, budget {budget:g} s, legs by {legs}")
     t0 = time.perf_counter()
     log = open(a.log, "w", encoding="utf-8") if a.log else subprocess.DEVNULL
     try:
@@ -738,6 +765,7 @@ def main(argv=None):
     if a.json:
         data = {"tool": "route_bench", "version": 1, "head": head(),
                 "date": time.strftime("%Y-%m-%d %H:%M"), "secs": total, "budget": budget,
+                "engine": legs,
                 "shortfall": head_short, "jobs": results}
         with open(a.json, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(data, fh, indent=1, sort_keys=True)

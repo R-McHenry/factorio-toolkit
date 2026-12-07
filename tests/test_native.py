@@ -33,9 +33,9 @@ def _field(seed):
 @unittest.skipIf(steiner._native is None, "fkroute not installed")
 class NativeParity(unittest.TestCase):
     def test_the_kernel_is_the_one_the_lane_search_expects(self):
-        """One version on both sides: the crate's and ``lanesearch._LEG_NEEDS`` (a kernel
-        older than that runs no leg)."""
-        self.assertEqual(steiner._kernel_version(), lanesearch._LEG_NEEDS)
+        """One version on both sides: the crate's and ``lanesearch.KERNEL`` (any other kernel
+        runs no leg)."""
+        self.assertEqual(".".join(map(str, steiner._kernel_version())), lanesearch.KERNEL)
         with mock.patch.dict(os.environ, {"FK_NATIVE": "1"}):
             self.assertTrue(lanesearch.native_on())
             self.assertTrue(steiner.native_on())
