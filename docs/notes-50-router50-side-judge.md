@@ -135,3 +135,183 @@ it; nothing here depends on it.
   baseline, on this tree. Later items move these.
 - `python tools/route_done.py`: exit 1 and the line at the top of "The gate's numbers", on
   this tree.
+
+
+# Router 5.0 finish, W7: the unit judge, cuts, bounds and Short rows (12-07)
+
+Same branch and worktree as W1 above, after it. Kernel fkroute 0.5.5, untouched;
+`compiled.ROUTER` unchanged: the router lays nothing new and nothing in `route.py` or
+`lanesearch.py` changed. No Python-only move. No bridge deleted (the item has none).
+
+The start was the first builder's work kept on `claude/router50-side-judge-w7wip` (`c7a61fc`,
+never run): cherry-picked whole, then run, corrected and finished. That branch is now a
+leftover and can go.
+
+## What exists now
+
+| file | what |
+|---|---|
+| `fkcore/flowcut.py` (new) | The classifier that was `tools/shortfall.py`, moved whole, plus `judge_unit`, `UnitJudge`, `cut`, `CutEl`, `bounds`, `Bounds`, `Short`, `unit_of`. |
+| `fkcore/routed.py` | `solve(..., unit=, ents=, inner=)`; `Part`, `in_unit`, `children`, `unit_entities`, `port_flows`, `port_asks`, `_boundary`; `Routed.unit`, `.ports`, `.skip`; `required(..., boundary=, lean=)`; `_ends(..., nominal=)`. |
+| `fkcore/maxflow.py` | `Flow.elements`: the cut as `(key, lane, kind, tile, items/s)`, kind `hand`, `lane`, `splitter` or `belt` (both lanes of one belt on the cut are one belt). |
+| `fkcore/throughput.py` | Two changes that only save time (below): `solve(required_only=)`, and an unfed sink's ask left out of an item's inputs. |
+| `tools/shortfall.py` | A caller: `analyse` is the whole layout's `judge_unit`, each row a `Short.row`; the names the bench and the tally import are flowcut's. Run as a script it checks the unit judge against the whole-layout judge on the bench jobs and times both. |
+| `tests/test_flowcut.py` (new) | 25 tests, 3 s. |
+| `tools/router_tests.py` | `test_flowcut` in the globs and in the `judge` area; `fkcore/flowcut.py` maps to `judge`. No entry in `router_test_times.json` yet. |
+
+### The calls
+
+- `flowcut.judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bounds=,
+  margin=, failed=, name=, rr=, checks=, model=, hand=, bulk_hand=) -> UnitJudge`.
+  - `unit`: a sealed module's path, `""` the top level, `None` the whole layout exactly as
+    `routed.solve(flat, lay, cat)`.
+  - `ents`: entities laid over the layout's by key (a route not written to `lay` yet), a list
+    or `{key: entity}`.
+  - `ctx`: the `RouteCtx`, kept as `judge.route_ctx` for the ladder. The judge reads no
+    setting from it.
+  - `model`: the design's rate model if the caller has it (`rates.solve(flat)` costs 20 ms on
+    mall_cell; the ladder should solve it once per build).
+  - `UnitJudge`: `asks` and `got` per `(net, item)`, `ports {port: {item: (way, asked,
+    got)}}`, `short_nets()`, `met` (cheap, no classification); `rows`, `port_rows`, `shorts`,
+    `short(net)`, `roots()` (classified on first use); `rr` the solve, `nets`, `secs`.
+- `flowcut.cut(judge, net, item=None, flow=True) -> [CutEl(node, kind, tile, asked, carries,
+  why, own)]`: connectors at capacity on the way into the net's short consumers, worst ratio
+  first; then where the classifier found the items stop; then the max-flow cut of the net's
+  own carriers when they could not pass the ask even alone. `own` is `router` or `design`.
+- `flowcut.bounds(judge, net, item=None) -> Bounds` (a dict `source`, `sink`, `corridor` in
+  items/s, with `.asked`, `.binding`, `.raw`, `.why`).
+- `flowcut.Short(net, item, asked, got, reason, by, element, at, rung, would, follows, via,
+  unit, port, row)`. `reason` is `design` or `router` today; `accepted`, `rung` and `would`
+  are W13's to fill. `text` is the report's line.
+
+## Where this differs from the design, and why
+
+1. **A unit is judged over its own entities; what is sealed inside it is boundary.** The
+   design says "the unit's entities with ports as boundary". For a sealed leaf that is plain.
+   For a unit with sealed units inside it (furnace_column's top level holds 14 cells) the
+   first version judged all 225 entities, which is the whole-layout judge and cost 470 ms. Now
+   the nested units' entities are left out and their ports join the boundary the other way
+   round (a nested in-port takes what the design asks through it, a nested out-port brings
+   it). furnace_column's top level is 99 entities and 17 ms. `inner=True` gives the old
+   reading (unit `""` is then the whole layout, row for row).
+2. **What a port carries comes from the netlist: `routed.port_flows(flat, model)`.** The
+   first version read the rate model's per-net figures, and the model pools nets across ports,
+   so a stacked cell's `pl_in` was given the whole column's 4.32/s, filled its own `pl_out`
+   and made the cell's furnace look blocked (the one row that differed on the bench). Now each
+   net's item is conserved with machines at nominal utilization, a port is the unknown two
+   nets share, and ports are solved from the nets with one unknown left. A port no net pins
+   (an unbounded source one side, a sink without a rate the other) is INF; a port with a net
+   on one side only is 0. The result is kept on the model object.
+3. **Behind a boundary the machines run at nominal utilization at most; with no boundary, at
+   their duty.** The whole-layout judge runs machines flat out, so a machine ahead on a belt
+   takes more than its nominal share (the classifier calls those rows "upstream share",
+   design-bound). With ports that bring and take exactly the nominal flows, flat-out machines
+   made the solver's machine coupling take 21 to 47 rounds (module_8ports' unit: 310 ms for
+   105 entities) to find that nothing is short. At nominal it is 1 or 2 rounds (18 ms). So a
+   unit with a boundary answers "do the carriers as laid carry the design's nominal flows",
+   and `got` never exceeds `asks` there. A top level with nothing sealed in it has no boundary
+   and is the whole-layout judge unchanged, which is what keeps the bench rows identical.
+   **This is a real difference between the two judges, not only a speed-up:** on a layout
+   where a machine over-takes inside a sealed unit, the whole-layout judge has an "upstream
+   share" row and the unit judge has none. No bench job has such a row inside a sealed unit;
+   the tally has not been checked for one (see "Left undone").
+4. **Two ports with nothing laid between them are joined node to node** (`_boundary`): two
+   cells of a stack that meet on an edge, or a nested unit flush with its parent's edge.
+   Without that the parent's judge saw col/1's ore stop at col/0's edge.
+5. **Boundary rows.** An out-port of the unit, or an in-port of a nested unit, that gets less
+   than its ask is a row of its own (`basis="boundary"`, `Short.port`), in `port_rows` and
+   `shorts`, not in `rows`. The whole-layout judge has no such row (there the net past the
+   port shows it), so `analyse` leaves them out.
+
+## The two changes in `throughput.py`
+
+Not in the item's file list; both leave every flow as it was and are held by tests.
+
+- `solve(required_only=True)` (used by `routed.solve` through `required(lean=True)`): the
+  required flows need no solve with capacities, and `Routed` reads only `required` and
+  `required_edge` of that second solve. About a quarter of the judge's time on a job that
+  settles in one round. `hands.py` and `tiers.py` call `required` as before.
+- In `_solve_all`, a sink that nothing of an item can reach is left out of that item's
+  demand. It got nothing either way, but its ask is an input of the memo: crossing's
+  assembler has no net, lowers its ask every outer round, and each of 21 rounds solved every
+  item again. crossing: 100 ms to 36 ms.
+
+## Measured (ran)
+
+`python tools\shortfall.py` (best of 3, laptop loaded by other builders):
+
+    0 rows differ; every unit judge inside its time (50 ms; mall_cell 500 ms)
+
+| job | whole layout | unit judges |
+|---|---|---|
+| furnace_column | 416 to 484 ms | top 17 to 25 ms; 14 cells, worst 3 to 12 ms |
+| module_8ports | 36 ms | top 19 ms; unit `m` 18 ms |
+| mall_cell | 384 to 428 ms | top 364 to 495 ms (no boundary: the same solve) |
+| crossing | 36 to 44 ms | top 37 to 41 ms |
+| corridor_bound | 32 to 39 ms | top 29 to 35 ms |
+| row12 | 29 to 31 ms | top 25 to 32 ms |
+| the other 14 | under 30 ms | under 25 ms |
+
+mall_cell is under its 0.5 s but not by much, and it is the plain whole-layout solve (33
+rounds of the machine coupling over 18 items, 195 entities). Nothing here makes that solve
+faster except the quarter saved on the required flows. If the ladder judges mall_cell several
+times per climb, that is where its time goes.
+
+Bench, `python tools\route_bench.py --short`:
+
+- before (at `3e49c1f`): 20/20 routed and connected, 14/20 at full rate; root shortfalls 4
+  design-bound, 2 router-bound; following 15 design, 0 router; 0 without an element; 4.9 s.
+- after: the same line; every job's `short` rows, rates and carriers equal field for field in
+  the two `--json` files (only `wall` differs); 3.9 s.
+
+Tests, each under 60 s, all OK: `test_flowcut` (25), `test_shortfall_rows` (4),
+`test_route_done` (10), `test_routed` (14), `test_carry` + `test_lanes_check` +
+`test_lane_trace` (27), `test_throughput` (22), `test_hands` (14), `test_tiers` (17). None
+rewritten or deleted; no golden number moved.
+
+## Left undone
+
+- **The tally's rows were not compared** (the tally is the test stage's). `analyse` on the
+  whole layout goes through the same classifier code, moved, and the two `throughput.py`
+  changes are argued and tested to leave flows as they were, so the expectation is 0 rows
+  changed; it is an expectation.
+- **The unit judge was compared with the whole-layout judge on the bench's three jobs with
+  sealed modules only** (sealed_module, furnace_column, module_8ports: 16 sealed units, all at
+  full rate, so both judges say "nothing short"). The cases where a unit is short were made by
+  taking entities out of sealed_module in `test_flowcut` (a fault inside shows in the unit and
+  not the parent; a fault outside the other way round). The tally's examples with sealed
+  modules that are short have not been put through both judges; `tools\shortfall.py` only
+  knows the bench's jobs.
+- **`port_flows` where it has to guess.** A net with two unknown ports on one side shares its
+  balance evenly; a net with unknown ports on both sides, or with an unbounded end, gets INF.
+  A bus port and a buffer count as unbounded ends. None of the bench's three jobs reaches
+  those branches, and there is no test of them.
+- **A unit's bounds are cut in its own frame** (`route.frame_shape_of(...).box`), so a sealed
+  unit's corridor bound can differ in number from the whole layout's for the same net. The
+  check compares net, item, basis, asked, got, verdict and `by`, not the bounds' numbers.
+- **`cut`'s third part (the max-flow cut) returned nothing on every bench job**: where a net
+  is short on the bench its own carriers could pass the ask if the lanes were used evenly
+  (hourglass) or a hand binds first. `Flow.elements` is tested on a six-entity line; the path
+  through `_flow_cut` has no test that reaches a non-empty answer.
+- **`cut` lists every lane tile of a full run** (hourglass: 27 lanes of one belt, same ratio),
+  the row's own tile first. The ladder wants the first; a caller that walks the list should
+  know it is long.
+- **W1's note on "taken upstream" rows** (a hand that takes exactly its ask is named) is as it
+  was: `cut` passes the classifier's element on with `why` set to the row's reason.
+- `judge_unit` solves the rate model itself when not handed one. Nothing caches it per flat.
+
+## What the test stage should show
+
+- `tests.test_flowcut`: 25 pass. `tests.test_shortfall_rows` 4, `tests.test_route_done` 10,
+  as before this item.
+- `python tools\route_bench.py --short`: the line above, `--diff` against
+  `tools\baselines\route_bench-5.0-w1.json` 0 jobs changed on this tree (later items move it).
+- `python tools\route_engines.py --short` against `tools\baselines\route_engines-5.0-w1.json`
+  (`--diff`): 0 shortfalls changed on this tree. If a row moved, look first at whether its
+  got/asked moved (then one of the two `throughput.py` changes is not as exact as argued:
+  revert `required_only` first, it is the one with a second code path) or only its text (then
+  the classifier's move to `flowcut.py` lost something).
+- `python tools\shortfall.py`: exit 0, "0 rows differ". The times depend on the load; mall_cell
+  can pass 500 ms on a busy laptop.
+- `python tools\route_done.py`: its numbers as W1 left them (nets 0, router-bound 98,
+  carriers 5, bench 0, bridges 20); this item moves none of them.
