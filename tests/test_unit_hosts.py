@@ -277,6 +277,42 @@ class FurnaceTest(Judged):
         self.assertTrue(wrong_picks(flat, r.layout))
 
 
+# a circuit belt along y 7 and three small nets beside it that could each ride its free lane
+# (the review of 5.0, never-mix, fuzz seed 41: a ride found on one ground was landed again from
+# what the negotiation knew after another net had taken that lane, gears and wood on one lane)
+RIDERS = """
+h = Chest<requester, item=electronic-circuit, rate=1/s> @(0, 7)
+hc = Assembler<recipe=constant-combinator> @(36, 6)
+c0 = Chest<requester, item=iron-gear-wheel, rate=0.5/s> @(21, 9)
+m0 = Assembler<recipe=burner-inserter> @(30, 9)
+c1 = Chest<requester, item=wood, rate=0.5/s> @(15, 5)
+m1 = Assembler<recipe=wooden-chest> @(30, 3)
+c2 = Chest<requester, item=coal, rate=0.5/s> @(3, 5)
+m2 = Assembler<recipe=grenade> @(21, 3)
+net host: h -> hc
+net r0: c0 -> m0
+net r1: c1 -> m1
+net r2: c2 -> m2
+"""
+
+
+def mixed_belt_lanes(flat, layout):
+    """[(belt, lane, items)] every belt lane the lane trace puts two items on."""
+    g = connect.graph(list(layout.entities.values()), CAT)
+    makes = {k: [i for i in m.makes if not CAT.is_fluid(i)] for k, m in flat.machines.items()
+             if m.makes and k in g.nodes}
+    have = lanes.contents(lanes.build(g, CAT), CAT, makes=makes)
+    return sorted((k, ln, sorted(v)) for (k, ln), v in have.items()
+                  if len(v) > 1 and g.nodes[k].kind in _BELTS)
+
+
+class TwoRidersTest(Judged):
+    def test_two_riders_never_end_on_one_lane_of_a_host(self):
+        flat, r = routed(RIDERS)
+        self.assert_sound(flat, r)
+        self.assertEqual(mixed_belt_lanes(flat, r.layout), [], (r.rides, r.lines))
+
+
 class SharedHandTest(Judged):
     def test_two_nets_from_one_chest_into_one_assembler_are_one_inserter(self):
         flat, r = routed(ONE_HAND)
