@@ -525,3 +525,187 @@ variant in lanejob.
   of `tests` and `tools` found none).
 - `test_driver_side` 16 OK, `test_carry` 12 OK, `test_lanejob` 25 OK, `test_drill_cells` 9 OK.
 - Unit keys change with ROUTER `5.0-w6`.
+
+## W8
+
+Negotiation on by default, moved to its own file (track U). `compiled.ROUTER` is `5.0-w8`.
+Commits `52eda90` (the move, the default), `ed942a6` (the texts, test_layout), `b91acf0` (tests)
+and the one after it (these notes). The kernel is untouched (fkroute 0.5.5).
+
+**What the code already did, and what this item added**
+
+`route._negotiate` was the PathFinder loop behind `FK_NEGOTIATE=1`. Run as it stood on the
+bench, the examples and `tests/data` (61 sources, 52 that build here), it laid 4518 -> 4606
+carriers: green_cell +16, blue6 +18, line11 +17. Three reasons, each read from a run:
+
+- A net priced off a tile in an early round kept its detour after the net it gave way to had
+  moved on, because a round searches only the nets that clash (green_cell `w`: 17 -> 39 belts).
+- Two nets whose clash the prices cannot settle (hands are not priced: line11 `circ` and `fe_`
+  at one machine) ran to the round cap, were laid again on hard ground, and found the ground
+  the other nets had taken while negotiating alone (line11 `fe_`: 36 -> 85 carriers).
+- A negotiated search had no reserve for the nets after it at a machine (`_later_on`), and a
+  negotiated route never rode another net's hand.
+
+So the loop was moved, and three things were added to it: `tighten`, the wider `settle`, and
+the reserve in the negotiated search. With them the same 61 sources lay 4518 -> 4474 carriers,
+with no net failed, open or leaking that was not before.
+
+**Built**
+
+- `fkcore/unitroute.py` (new; no clock, no import of `route` at module level):
+  - `NEG_ROUNDS, NEG_PRES, NEG_GROW, NEG_HIST` (8, 1.0, 2.0, 1.0, as they were).
+  - `holds(cat, laid)` and `tile_of(res)`: `route._holds` and `_tile_of`, moved.
+  - `UnitState(cat, hard)`: `routes`, `how`, `failed`, `holds`, `total`, `hist`, `pres`,
+    `rounds`, `settled`, `tightened`; `land(net, got, how)`, `lift(net, why=None)`,
+    `soft(net, pres, weight=1.0)`, `ground(net, order)`, `record()`.
+  - `negotiate(state, order, route, ends_of, weight_of=None, progress=None, rounds=NEG_ROUNDS)`:
+    the rounds, then `settle`, then `tighten` where more than one round ran.
+    `route(net, ents, soft) -> (carriers | None, how | why)` is the caller's search.
+  - `clashes(state, ends_of) -> (nets, tiles)`.
+  - `settle(state, order, clash, route)`: from the first clashing net of the order on, every
+    net is taken up and laid on hard ground in order (it was: the clashing nets only). From
+    that net on the unit is laid as one pass in order lays it.
+  - `tighten(state, order, route)`: each routed net once more on hard ground with the others
+    standing, kept where it lays fewer carriers.
+  - `fits(cat, laid, others, ends)`: a negotiated route against carriers laid after the
+    negotiation that were no part of it (resources either forbids the other, tunnels on one
+    axis).
+- `fkcore/route.py`, inside `_route_layout`:
+  - `lay_lead(lead)`: the unit's ribbons and seeded nets are laid first, on hard ground (the
+    design's loop; they were laid where the order had them, after the negotiation had run
+    without them).
+  - `negotiate_unit(plain, hard)`: builds the `route` callback (`_route_one` over the unit's
+    jobs, with `_later_on`'s reserve for the nets after it in the order, `_serving_only` for a
+    pair, a wide net or a pin) and calls `unitroute.negotiate`.
+  - the unit loop: `plain` is every net of the unit that is no ribbon, not seeded, not a
+    remembered failure, and whose ladder's `ground.mode` is not "off"; none where the unit's own
+    ladder says "off". The record for `fk layout --from` (`Routed.pressure`) is written for
+    every unit that negotiated.
+  - `lay_net`: a net with a ridable hand (Rory 11-11) drops its negotiated route and is
+    searched with that hand offered; a negotiated route is laid only where it also passes
+    `unitroute.fits` against `strangers` (what was laid in the unit after the negotiation
+    outside it).
+  - `route_once(order, unit, done=())` skips what `lay_lead` laid.
+- `FK_NEGOTIATE` became `Ladder.ground`: `ctx.ladder_of(unit).ground.mode` and
+  `ctx.ladder_of(net).ground.mode` ("off": no negotiation, each net once in order), and
+  `ground.weight` scales what a net pays for ground another holds. A build with a ladder that
+  is not the default keys apart through `RouteCtx.key_part`, as W3 left it. There is no word in
+  a file or flag on the command line for it yet (W15); `route_layout(ladders=)` takes it.
+- `tests/test_unitroute.py` (new, 17 tests): the loop on a made-up search (one round, the price
+  moving a net, a weight, the settle from the first clash on, a failure on hard ground, the
+  tightening search, ends and tunnels, `fits`), and through `route_layout` (every build
+  negotiates and leaves its record, ground off for the build and for one net, two runs lay the
+  same entities, the switch's names are gone, no clock in the file).
+  `tools/router_tests.py` lists it (ROUTER_GLOBS, the compile area, `fkcore/unitroute.py` in the
+  file table).
+
+**Deleted**
+
+- route: `_negotiate`, `_holds`, `_tile_of`, `negotiate_on`, `_NEG_LAST`, the `NEG_*` constants,
+  the `FK_NEGOTIATE` switch, the ribbon branch of `_negotiate` (its one caller handed it no
+  ribbon).
+- The words `FK_NEGOTIATE` in `fkcore` (`__main__`, `design`, `flow`, `layout`), in
+  `agent/docs/TOOLKIT.md` (the sentence now says what a level does) and in one sentence of
+  `agent/docs/EXAMPLES.md`.
+
+**Left undone, and why**
+
+- **Hands are not priced, and other nets' carriers are not hosts** (W10, W11; the item says
+  so). A clash at a machine's ring runs to the round cap and is settled in order: row12,
+  line11 and compact-mall take all 8 rounds. That is where the time goes: row12 0.16 -> 1.14 s
+  of 5, compact-mall 0.19 -> 1.0 s.
+- **The reserve (`_later_on`, `_leave`) and the group try (`GROUP_BUDGET`, `in_way`) stand**
+  (W10 deletes them). The group try reads a clock, so "no clock inside a unit" holds for the
+  negotiation and not yet for a unit whose net fails after it.
+- **A rider is not negotiated**: a net with a ridable hand is searched at its turn, on the
+  ground as it stands (W11 and W12 put the shared hand and stale riders in the loop).
+- **A pair's lane trace does not see its feeders' negotiated routes**: a pair is searched on
+  the hard ground of the round. blue6's `ci|pl` lays 17 belts where it laid 11 and 2
+  underground ends (its neighbour `ca` 4 fewer; the build's total is the same).
+- **`UnitState` is routes, hist and pres only.** The design's `belts`, `picks`, `hands`,
+  `rides` and `hosts_for` are W11's.
+- **`fk layout --from` and a tight second round.** Every build now leaves a pressure record,
+  so `fk layout --from out --write` seeds its price field and moves instances where it moved
+  none. On the stripped mall of `tests.test_layout.LoopTest.test_two_rounds_do_not_get_worse`
+  round 2 moves 5 instances, and the build after it leaves `fe` unrouted ("nowhere to start
+  from": the feed chest's one free side tile faces a hand of `gears`, which was patched before
+  `fe` was searched and is not lifted for it). The test failed the same way at `259e408` under
+  `FK_NEGOTIATE=1` (ran: 1 unrouted, 60 entities), so it was red before this item for every
+  build that asked for the negotiation; it is every build now. It is the patcher standing
+  before the search (W9), not the negotiation. Not fixed here.
+- **`agent/docs/EXAMPLES.md`'s "Two rounds" block** quotes the round-2 lines of a build that
+  did not negotiate (`no negotiation record (a build with FK_NEGOTIATE=1 writes ...)`,
+  `real belts 40 -> estimated 4`, `0 placed now, 11 kept`). They are false now (ran: `10 tiles
+  fought over in 4 negotiation rounds seed the price field`, `real belts 34 -> estimated 2`, `5
+  placed now, 6 kept`, then the unrouted `fe` above). The block and
+  `tests/test_examples_docs.py`'s pin of it were left as they are: the honest text is a loop
+  that fails a net, which W9 changes again, and W18 owns the docs.
+- No gate tool (`tools/route_done.py`, W1) is in the worktree, so "carriers per example printed
+  by route_done.py" was read with a script of my own over the bench jobs, `agent/docs/examples`,
+  `tests/data/stacks` and `tests/data` (below). The tally and the suite were not run.
+
+**Python-only moves**
+
+None in a leg: the negotiation is a loop round `_route_one`, in Python as it was. The soft
+ground reaches the kernel as before (`RouteCtx.softened`). `FK_NATIVE=check` on the bench: 19/19.
+
+**Tests rewritten or deleted**
+
+- `tests/test_route_units.py`: the two negotiation tests lost the environment variable; the
+  seeded one spies on `unitroute.negotiate` (the name moved) and also holds that the module's
+  own net is negotiated. 3 OK.
+- `tests/test_footprint.py`: `test_negotiate_keeps_off_too` lost the variable and holds that the
+  net was negotiated. 29 OK.
+- `tests/test_layout.py`: `test_write_then_build` pinned `no negotiation record` after a
+  plain build; a plain build negotiates now, so it reads the record's line (`N tiles fought
+  over in M negotiation rounds seed the price field`, or `no tile fought over`). `LoopTest`
+  lost the variable. 22 of 23 OK; the one failure is `test_two_rounds_do_not_get_worse`, above.
+- No golden number was bumped.
+
+**Bench** (`python tools\route_bench.py --short`)
+
+- Before (`259e408`, ran): 19/19 routed and connected, 14/19 at full rate, 2.6-2.8 s of 97;
+  root shortfalls 3 design-bound, 1 router-bound.
+- After: 19/19, 14/19 at full rate, 4.1 s of 97; the same roots, no rate moved. Three jobs
+  changed, carriers only:
+  - `green_cell` 42b 8u 4i -> 30b 8u 4i (0.04 -> 0.06 s of 5);
+  - `module_8ports` 182b 10u 1s 21i -> 176b 12u 1s 21i;
+  - `crossing` 167b 8u 12i -> 169b 6u 12i, 187 carriers both (0.12 -> 0.33 s of 8).
+  `alongside`: 42 carriers, 0.02 s of 3, as before.
+- The 61 sources side by side with `259e408` (52 build; the 9 that do not are the ones that
+  need a library file or a retired word, the same in both): 10 builds differ, 4518 -> 4474
+  carriers, route time 3.1 -> 6.5-8.0 s in all. No failed net, open net or leak added or
+  removed. With `ground` off for the build: 0 of 61 differ from `259e408` (so laying ribbons
+  and seeded nets first moved nothing here). Two runs under different `PYTHONHASHSEED`: 0 of 61
+  differ.
+- **Every net whose carriers rose** (all carriers of the net, before -> after), with its build:
+  - compact-mall `cu` 41 -> 45 (`products` 80 -> 77): **the one build that rose, 230 -> 231**;
+  - blue6 and stacks/blue `ci|pl` 15 -> 19 (`ca` 19 -> 15; builds equal);
+  - bus4 `fuel` 5 -> 7, `gear` 5 -> 8 (`fe` 12 -> 8, `ore_` 9 -> 5; build 50 -> 47);
+  - mall `cu` 6 -> 5 and `fe` 62 -> 58 fell (115 -> 110); none rose;
+  - bench crossing `fe` 46 -> 55 (`co` 89 -> 81, `cu` 52 -> 51; build equal);
+  - bench green_cell `fe` 3 -> 5 (`cu` 16 -> 9, `w` 17 -> 11, `gc` 18 -> 17; build 54 -> 42).
+  Builds that fell with no net rising: busbase 539 -> 518 (`mall/fe` 55 -> 42, `mall/ci`,
+  `mall/gr`), module_8ports 214 -> 210.
+
+**What the test stage should show**
+
+- The tally: 0 nets with a changed outcome against W6's head is what the 61 sources show
+  (every net routed before is routed, by the same engine). Not run here.
+- Carrier pins move in the builds listed above and in tests built on them or on their like
+  (three or more nets round one machine, a mall): a pinned count there needs reading against
+  the list, not bumping. Where a test needs the route of one pass in order, `ladders={"":
+  Ladder(ground=Choice("off"))}` gives it, at another unit key.
+- `test_compile_once` and the twin tests: the keys change with ROUTER `5.0-w8`; a unit's key
+  has no ladder part at the defaults. Two builds of one source give the same entities (held by
+  `test_unitroute` on one source and by the 61 above under two hash seeds).
+- A test that patches `route._negotiate`, `route.negotiate_on` or sets `FK_NEGOTIATE` to get
+  the negotiation: a grep of `tests` and `tools` finds none left. A test that counts
+  `_route_one` calls, or mocks it to fail a net's first search, sees the negotiated searches
+  first (`test_route_units`' own mock still passes).
+- `r.pressure` is not empty after a plain build, and `out/design/<factory>/pressure.json` is
+  written by every build that lays a net: a test that holds either absent fails
+  (`test_layout` was the one found).
+- `tests.test_layout.LoopTest.test_two_rounds_do_not_get_worse` and `test_examples_docs`'
+  two-rounds quote: red, for the reason above.
+- `test_unitroute` 17 OK, `test_route_units` 3 OK, `test_footprint` 29 OK.

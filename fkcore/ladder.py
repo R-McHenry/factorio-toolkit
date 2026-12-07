@@ -13,7 +13,9 @@ search, the soft ground of one round, one net's sizing taken out) is a copy made
 ``lanes``, ``branch``, ``ground``, ``width``, ``tier`` and ``share``, plus ``effort`` (climbs
 per unit). ``RouteCtx.ladders`` keys them by scope: ``""`` the build, a module path, or a net
 name; ``ladder_of(net)`` resolves build < module < net. Only the defaults exist: nothing
-climbs yet, and only ``hands`` is read by the search.
+climbs yet. ``hands`` is read by the search, and ``ground`` by the unit loop ("off": the unit,
+or the one net, does not negotiate; its ``weight`` scales what the net pays for ground another
+net holds, ``fkcore.unitroute``).
 
 Pure, stdlib only.
 """
@@ -49,7 +51,8 @@ class Ladder:
     """The choices of one scope (the build, a module or a net), each a ``Choice`` (a mode, a
     weight, ``accept``). ``hands``: the options stage's settings (``handopts.Settings``).
     ``lanes``: both lanes of a belt used; ``branch``: a parallel tap, an output priority, a
-    second splitter; ``ground``: other nets' ground asked for; ``width``: a second belt (off:
+    second splitter; ``ground``: other nets' ground asked for (the negotiation: "off" lays each
+    net once, in order, on what the nets before it left); ``width``: a second belt (off:
     the designer's choice); ``tier``: a faster belt (off, the same); ``share``: riding other
     nets' carriers. ``effort``: how many climbs a unit gets."""
     hands: Settings = field(default_factory=_hands_default)

@@ -6,7 +6,6 @@ skipped seeds, holds and the failure memo. A group try now lifts a nested unit's
 the failing net's way enters that unit's frame, and a negotiated route is laid through the same
 route-once loop as any.
 """
-import os
 import unittest
 from unittest import mock
 
