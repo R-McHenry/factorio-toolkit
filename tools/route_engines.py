@@ -257,20 +257,15 @@ def hooked(rec):
         return f
 
     def lanes_first(real):
+        # the finish, W5: ``_lane_later`` is gone (a net with k hands on a 1x1 chest is the
+        # lane search's alone), and with it the "later" outcome and the old engine's event
+        # beside the lane search's
         def f(cat, job, *a, **k):
-            later = getattr(route, "_lane_later", None)
             ctx = k["ctx"]                   # 5.0 step 7: the route's settings, handed down
             na = route._lane_na(job, ctx=ctx)
-            why = na or (later(job, ctx=ctx) if later else "")
-            if why:
-                rec.event(job.net, "lane search", "n/a" if na else "later", why)
-            res = real(cat, job, *a, **k)
-            if why and not na and res[0] is not None \
-                    and "lane search (" in (res[1] or ""):
-                # 5.0 step 2.3: both engines were asked and the lane search's plan was kept
-                # (the old engine's event is the last one otherwise)
-                rec.event(job.net, "lane search", "routed", res[1])
-            return res
+            if na:
+                rec.event(job.net, "lane search", "n/a", na)
+            return real(cat, job, *a, **k)
         return f
 
     def direct(real):

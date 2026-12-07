@@ -70,8 +70,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: held, seeded, manual and kept routes; straight judged on what stands) and the judge's two
 #: carriers on one tile); 5.0-w4: one builder for every lane job (``fkcore.lanejob``): a pair's,
 #: a wide net's and a pin's machine ends are laid from their hand options, a plain net the
-#: lane search finds no route for is laid by no other engine
-ROUTER = "5.0-w4"
+#: lane search finds no route for is laid by no other engine; 5.0-w5: k hands on a 1x1 chest
+#: are the lane search's alone (the old engine no longer asked beside it), a second drop turns
+#: into the first one's belt, a splitter's branch to a hand is laid only where it carries the
+#: hand's share, the hand options count the edge cells the two rows share
+ROUTER = "5.0-w5"
 
 
 def store_dir(out):

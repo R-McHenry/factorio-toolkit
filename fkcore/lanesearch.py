@@ -1495,7 +1495,13 @@ def _tree_entries(tree, goals, skip=()):
             via = _entry(kind, hn, src, heads + [src])
             if via is None:
                 continue
-            if via == "turn" and tree.lanes.get(s, (EMPTY, EMPTY)) != (EMPTY, EMPTY):
+            if via == "turn" and tree.lanes.get(s, (EMPTY, EMPTY)) != (EMPTY, EMPTY) and \
+                    not (simple and s not in lossy):
+                # a belt nothing feeds but a hand's drop, entered from the side, becomes a
+                # curve and the drop's lane moves with it (``drop_lane_at``). Where the tree
+                # holds the net alone and every goal takes it on either lane that breaks
+                # nothing (the finish, W5: a chest's second hand joins the first one's belt
+                # by a turn into it; ``_attach`` propagates the curve); else no entry
                 continue
             if simple and s in lossy and not tree.is_turn(s, preds):
                 # (a curve's feed changes when a second one comes in: a trial says what then)
@@ -2588,6 +2594,11 @@ def _reroute(tree, job, me, hosts, met, tapped, table, limit, log, no_stub):
     return tree
 
 
+#: how many splitters ``_fill`` tries for one more hand of a machine where the cheaper ones'
+#: branches are too thin (``_thin``)
+SPLIT_TRIES = 6
+
+
 def _far_rungs(job, goals, targets):
     """The tries of one leg towards ``targets``: (False, True), without long hands and then
     with them, where the job takes the short hands first (``LaneJob.far_last``) and a target
@@ -2605,23 +2616,173 @@ def _carried(tree, goal):
 
 def _ring_state(tree, goal):
     """{ring 1 | 2: (free tiles, tiles of this net's own carriers and hands, the other taken
-    tiles)} round a machine: what stood in a hand's way (the report of a set left short)."""
+    tiles)} round a machine: what stood in a hand's way (the report of a set left short).
+    ``goal``: a Tap, or a machine's tile rect (a driver's)."""
+    if isinstance(goal, Tap):
+        rings = goal.rings()
+    else:
+        near = sorted({q for q, _g in _ring(goal, 1)})
+        rings = {1: near, 2: sorted({q for q, _g in _ring(goal, 2)} - set(near))}
     own = set(tree.tiles()) | set(tree.reserved)
     out = {}
-    for r, tiles in goal.rings().items():
+    for r, tiles in rings.items():
         free = [q for q in tiles if tree.free(q)]
         mine = [q for q in tiles if q in own]
         out[r] = (len(free), len(mine), [q for q in tiles if q not in own and not tree.free(q)])
     return out
 
 
+def _tap_tile(tap):
+    """The belt tile the hand of ``tap`` (a row of ``LaneTree.taps``) picks from."""
+    q, name, direction, _sink, arm = tap
+    if arm is not None:
+        return (q[0] + arm[0][0], q[1] + arm[0][1])
+    r = armsmod.REACH.get(name, 1)
+    h = (int(direction) // 4 + 2) % 4
+    return (q[0] - DX[h] * r, q[1] - DY[h] * r)
+
+
+def _hand_flows(tree, job):
+    """What the hands of every tapped machine get of the net's flow down ``tree`` as laid (the
+    finish, W5: flow per branch): -> ({machine: items/s got}, {machine: items/s its hands
+    ask}), or None where the job knows no rates to count by (a tap with a plain count).
+
+    What comes on: every driver machine at what it puts out (``Put.flow``; ``LaneJob.rates``)
+    and every driver belt end at its rate, a full belt where none is known. A hand asks
+    its rate, a machine's hands together no more than its flow. A belt carries on what the
+    hands along it leave. A splitter gives each output half, and what one output does not take
+    goes to the other (the judge's rule, ``fkcore.throughput``); an output takes what the hands
+    below it ask, a belt end of the net or a ride anything. A count on the tree alone, with no
+    lanes: it says whether a splitter's branch carries its hands' share, not what the build
+    will measure."""
+    taps_of = {g.name: g for g in job.goals if isinstance(g, Tap)}
+    if not job.cap or any(g.options is None or not g.rates for g in taps_of.values()
+                          if g.have(tree)):
+        return None
+    belt = 2.0 * job.cap
+    every = tree.states()
+    at = {(s[0], s[1]): s for s in every}
+    # what each hand asks
+    total = {}
+    for _q, name, _d, sink, _arm in tree.taps:
+        total[sink] = total.get(sink, 0.0) + taps_of[sink].rates.get(name, 0.0)
+    asks, want = {}, {}
+    for tap in tree.taps:
+        g = taps_of[tap[3]]
+        r = g.rates.get(tap[1], 0.0)
+        if g.flow and total[tap[3]] > g.flow:
+            r *= g.flow / total[tap[3]]
+        s = at.get(_tap_tile(tap))
+        if s is not None:
+            asks.setdefault(s, []).append((tap[3], r))
+            want[tap[3]] = want.get(tap[3], 0.0) + r
+    # what comes on: every driver of the net at its whole flow, laid or not. The consumers'
+    # tree is laid before the other drivers join and before a machine's later drops, and
+    # those come on upstream of the goals (the stem): a driver not in the tree yet is counted
+    # at the tree's first root, a machine with some of its drops laid at those
+    come = {}
+    first = next(iter(sorted(tree.roots)), None)
+
+    def on(s, r):
+        if s is not None:
+            come[s] = come.get(s, 0.0) + r
+    stood = set()
+    for s, (_init, how) in tree.roots.items():
+        if how[0] == "start":
+            stood.add((s[0], s[1]))
+            on(s, job.rates.get((s[0], s[1])) or belt)
+    for t, _h, _ln in job.starts.get(tree.me, ()):
+        if tuple(t) not in stood:
+            on(first, job.rates.get(tuple(t)) or belt)
+    drops = {}
+    for _q, _name, _g, key, tile in tree.drops:
+        drops.setdefault(key, []).append(tile)
+    for key, _rect in dict.fromkeys(job.sources.get(tree.me, ())):
+        put = job.puts.get(key)
+        flow = (put.flow if put is not None else None) or job.rates.get(key) or belt
+        tiles = drops.get(key)
+        if not tiles:
+            on(first, flow)
+        for tile in tiles or ():
+            on(at.get(tile, first), flow / len(tiles))
+    # each state after the states that feed it
+    kids = {s: [c for c in _children(tree.succ[s]) if c is not None] if s in tree.succ else []
+            for s in every}
+    left = {s: 0 for s in every}
+    for s in every:
+        for c in kids[s]:
+            if c in left:
+                left[c] += 1
+    order, ready = [], [s for s in every if not left[s]]
+    while ready:
+        s = ready.pop()
+        order.append(s)
+        for c in kids[s]:
+            if c in left:
+                left[c] -= 1
+                if not left[c]:
+                    ready.append(c)
+    ends = {s for s, i in list(tree.sink_at.items()) + [(s, i) for i, s in tree.also.items()]
+            if not isinstance(job.goals[i], Tap)}
+    need = {}
+    for s in reversed(order):
+        d = sum(r for _n, r in asks.get(s, ())) + sum(need.get(c, 0.0) for c in kids[s])
+        if s in ends or (not kids[s] and s in tree.rides):
+            d = INF
+        need[s] = d
+    got, flow_in = {}, {}
+    for s in order:
+        x = min(belt, flow_in.get(s, 0.0) + come.get(s, 0.0))
+        for name, r in asks.get(s, ()):
+            take = min(x, r)
+            x -= take
+            got[name] = got.get(name, 0.0) + take
+        cs = kids[s]
+        if len(cs) == 1:
+            flow_in[cs[0]] = flow_in.get(cs[0], 0.0) + x
+        elif len(cs) == 2:
+            a, b = cs
+            flow_in[a] = flow_in.get(a, 0.0) + min(need[a], max(x / 2, x - need[b]))
+            flow_in[b] = flow_in.get(b, 0.0) + min(need[b], max(x / 2, x - need[a]))
+    return got, want
+
+
+def _thin(before, after, name, job):
+    """Is a splitter's branch laid for machine ``name``'s hands too thin (``before`` and
+    ``after``: the tree without and with it)? -> None where it is kept: the hands it serves get
+    their share (what the machine's hands ask more with them than without) and no other
+    machine's hands get less than they did. Else (what the machine gains, what the new hands
+    ask, the machines that would lose)."""
+    was, now = _hand_flows(before, job), _hand_flows(after, job)
+    if was is None or now is None:
+        return None
+    eps = 1e-6
+    gain = now[0].get(name, 0.0) - was[0].get(name, 0.0)
+    ask = now[1].get(name, 0.0) - was[1].get(name, 0.0)
+    lose = sorted(n for n, v in was[0].items() if n != name and now[0].get(n, 0.0) < v - eps)
+    if gain >= ask - eps and gain > eps and not lose:
+        return None
+    return gain, ask, lose
+
+
 def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
     """More hands for machine ``i`` until one of its options is whole (5.0 step 2.3): legs
-    from the tree's leaves (the belt runs on along the machine and round it: a ring of hands, a
-    1x1 chest wrapped), and where no leaf gets one, from a splitter cut into the tree. Each leg
-    ends at the nearest tile that gives a hand an option still lacks. Where no leg finds one
-    the set stays as it is, and ``tree.short`` says what it carries and what stood on the
-    machine's rings (lay what fits, D2). -> the tree."""
+    from the tree's leaves (the belt runs on along the machine and round it, past the hand
+    it has: a ring of hands, a 1x1 chest wrapped, by a tunnel under it where the way round is
+    shut), and where no leaf gets one, from a splitter cut into the tree: a branch of its own
+    for each hand still lacking. Each leg ends at the nearest tile that gives a hand an option
+    still lacks.
+
+    A splitter's branch is kept only where it carries its hands' share (the finish, W5:
+    ``_thin``, flow per branch by ``_hand_flows``): the hands it serves get what they ask and
+    no other machine's hands get less. A splitter halves what reaches it, so a branch cut in
+    ahead of a belt end of the net gets half at most, while one whose other output only feeds
+    more hands of the same chest gets whatever those leave. A branch that is too thin is not
+    laid and the next cheapest splitter is tried (``SPLIT_TRIES`` of them).
+
+    Where no leg finds a hand the set stays as it is, and ``tree.short`` says what it carries
+    and what stood on the machine's rings, or that the branches were too thin (lay what fits,
+    D2). -> the tree."""
     goals = job.goals
     goal = goals[i]
     name = job.nets[me - 1]
@@ -2635,33 +2796,50 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
         if goal.done(have) or any((s[0], s[1]) in (tapped or {}).get(i, ()) for s in ends):
             tree.short.pop(i, None)
             return tree
-        new = got = None
+        new = got = thin = None
+        banned = set()
         for splits in ((False,) if job.rates or job.straight else (False, True)):
-            sp = _spec(tree, hosts, goals, table, False, met, tapped)
-            sp.no_stub = no_stub or bool(job.rates) or job.no_stub or job.straight
-            sp.straight = job.straight
-            rows = _tree_starts(tree, splits=splits)
-            hows = {st: how for st, _g0, how in rows}
-            stubbed = tree.stub_targets()
-            sp.no_jump = {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in stubbed}
-            sp.no_turn = set(sp.no_jump)
-            starts = [(st, g0) for st, g0, _how in rows]
-            if not starts:
-                continue
-            for sp.far in _far_rungs(job, goals, [i]):
-                got = _leg_clear(sp, starts, hows, [i], limit)
-                if got is None:
-                    continue
-                new = _attach(tree, got[0], hows[got[0][0][0]], got[1], goals, sp.entries,
-                              tapped, sp.hops, far=sp.far)
-                if new is not None:
+            for _try in range(SPLIT_TRIES if splits else 1):
+                sp = _spec(tree, hosts, goals, table, False, met, tapped)
+                sp.no_stub = no_stub or bool(job.rates) or job.no_stub or job.straight
+                sp.straight = job.straight
+                rows = [r for r in _tree_starts(tree, splits=splits) if r[2] not in banned]
+                hows = {st: how for st, _g0, how in rows}
+                stubbed = tree.stub_targets()
+                sp.no_jump = {st for st, _g0, how in rows
+                              if how[0] == "leaf" and how[1] in stubbed}
+                sp.no_turn = set(sp.no_jump)
+                starts = [(st, g0) for st, g0, _how in rows]
+                if not starts:
                     break
+                how = None
+                for sp.far in _far_rungs(job, goals, [i]):
+                    got = _leg_clear(sp, starts, hows, [i], limit)
+                    if got is None:
+                        continue
+                    how = hows[got[0][0][0]]
+                    new = _attach(tree, got[0], how, got[1], goals, sp.entries, tapped,
+                                  sp.hops, far=sp.far)
+                    if new is not None:
+                        break
+                if new is None or how[0] not in ("split", "split_end", "out"):
+                    break
+                bad = _thin(tree, new, goal.name, job)
+                if bad is None:
+                    break
+                # the branch does not carry its hands' share: not laid, the next splitter
+                thin, new = bad, None
+                banned.add(how)
             if new is not None:
                 break
         if new is None:
             tree.short[i] = {"have": have, "carried": goal.carried(have),
                              "rings": _ring_state(tree, goal)}
-            log.append(f"{name}: {goal.name} keeps {sum(have.values())} hands (no more fit)")
+            if thin is not None:
+                tree.short[i]["thin"] = thin
+            log.append(f"{name}: {goal.name} keeps {sum(have.values())} hands (no more fit)"
+                       + (f": a splitter's branch would carry {thin[0]:.2f}/s of the "
+                          f"{thin[1]:.2f}/s its hands ask" if thin is not None else ""))
             return tree
         tree = new
         log.append(f"{name}: +{goal.name}, more hands ({got[2]:.2f})")
@@ -3248,7 +3426,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             why, new, gcost = _join(tree, drv, job, me, hosts, met, tapped, table, limit,
                                     no_stub)
             if why:
-                tree.short[drv[1]] = {"have": have, "carried": put.carried(have), "why": why}
+                tree.short[drv[1]] = {"have": have, "carried": put.carried(have), "why": why,
+                                      "rings": _ring_state(tree, drv[2])}
                 log.append(f"{name}: {drv[1]} keeps {sum(have.values())} hands ({why})")
                 break
             tree = new

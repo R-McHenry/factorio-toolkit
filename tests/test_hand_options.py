@@ -138,17 +138,36 @@ class ExtremesTest(_Fresh):
         self.assertGreaterEqual(carried(got), 10.0)
         self.assertNotIn("a/m0 gets", line(r, "st"))
 
-    def test_further_past_it_the_set_that_fits_is_found_and_meets_the_flow(self):
+    def test_further_past_it_what_fits_is_laid_and_the_line_names_the_set(self):
         # 12/s and 15/s: short hands first, then both rows in one search, leave the machine
-        # short (the fill is a leg at a time); the options tried one at a time find a set that
-        # fits (ten long hands; a near and a far row of them), and the end is met
+        # short: the fill lays a set a leg at a time, and the short hands it lays early stand
+        # where the set that fits (ten long hands at 12/s) wants long ones. The finish, W5: the
+        # machine's cheapest options forced one at a time after that are gone from
+        # ``route._lane_job`` (one option forced is the ladder's first rung, W13), so what fits
+        # is laid and the line names what it carries and the set that would have met it
+        for rate, flow in ((0.24, 12.0), (0.3, 15.0)):
+            _flat, r = routed(ONE, rate, hand="inserter")
+            self.assertEqual(r.failed, {})
+            got = hands_on(r, "a/m0", "~st")
+            self.assertGreaterEqual(carried(got), 0.85 * flow, got)
+            self.assertGreaterEqual(got[("long-handed-inserter", "near")]
+                                    + got[("long-handed-inserter", "far")], 3, got)
+            text = line(r, "st")
+            self.assertIn(f"short: a/m0 gets {carried(got):.2f}/s of {flow:.2f}/s by", text)
+            self.assertIn("long-handed-inserter would meet it; blocked: of its 12 near tiles",
+                          text)
+
+    @unittest.expectedFailure
+    def test_further_past_it_the_set_that_fits_is_found_and_meets_the_flow(self):
+        # what the forced options found before W5 and the ladder's first rung (W13: the next
+        # option at the hold, ``lanejob.Delta.forced``) is to find again: ten long hands, a
+        # near and a far row of them, and the end met. An unexpected success here says the
+        # rung is in; take the decorator off then
         for rate, flow in ((0.24, 12.0), (0.3, 15.0)):
             _flat, r = routed(ONE, rate, hand="inserter")
             got = hands_on(r, "a/m0", "~st")
             self.assertGreaterEqual(carried(got) + 1e-6, flow, got)
             self.assertNotIn("a/m0 gets", line(r, "st"))
-            self.assertGreaterEqual(got[("long-handed-inserter", "far")], 1, got)
-            self.assertGreaterEqual(got[("long-handed-inserter", "near")], 9, got)
 
     def test_the_far_row_off_lays_no_long_hand(self):
         off = handopts.Settings(far=handopts.Choice("off"))

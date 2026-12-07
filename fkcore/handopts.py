@@ -9,9 +9,10 @@ has a price (the sum of its hands' prices, times each choice's weight). The rout
 chooses among them: a machine end is met when any one option is laid.
 
 A machine has two rows of tiles to stand hands on: the near ring (a short hand reaches over one
-tile) and the far ring (a long-handed one reaches over two). ``room`` bounds each ring's count,
-so a 3x3 assembler can come out as 12 near hands in a ring, or as near plus long-handed rows on
-each side, whichever the rates call for.
+tile) and the far ring (a long-handed one reaches over two). ``room`` bounds the counts by the
+edge cells the two rows share (``room_of``, ``fits``), so a 3x3 assembler can come out as 12
+near hands in a ring, or as near plus long-handed rows on each side, whichever the rates call
+for, and a 1x1 chest as four hands in all.
 
 The settings (``Settings``) hold one ``Choice`` per decision the step 5 ladder will climb: each
 inserter type, the far row, and the count. Each has a mode (``auto``: the router may use it;
@@ -23,7 +24,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-__all__ = ["REACH", "Choice", "Settings", "Option", "options", "room_of", "rates_of"]
+__all__ = ["REACH", "Choice", "Settings", "Option", "options", "room_of", "fits", "rates_of"]
 
 #: how far each hand reaches over the machine's edge: 1 the near ring, 2 the far ring
 REACH = {"long-handed-inserter": 2}
@@ -95,10 +96,37 @@ class Option:
 
 
 def room_of(w, h):
-    """{1: tiles in the near ring, 2: tiles in the far ring} of a w x h machine, straight swings
-    only: one tile per edge cell on each side (a 3x3: 12 and 12; a 1x1 chest: 4 and 4)."""
+    """The room round a w x h machine for hands that swing straight: {1: the most short hands,
+    2: the most long hands, "edge": its edge cells, "deep": the edge cells with two tiles or
+    more of the machine behind them}.
+
+    Each edge cell has one near tile and one far tile. A short hand stands on the near tile and
+    its belt lies on the far one. A long hand stands on the far tile (its belt two further
+    out), and where the machine is two tiles deep behind the cell it may stand on the near tile
+    too (it drops two tiles in; its belt three out). So the two rows are not counted apart
+    (the finish, W5): a short hand takes its cell's far tile with its belt, and a 1x1 chest,
+    one tile deep, has four cells for four hands of either kind, not four and four
+    (``fits``). A 3x3: 12 short hands, or up to 24 long ones in two rows, or a mix."""
     edge = 2 * (w + h)
-    return {1: edge, 2: edge}
+    deep = (2 * w if h >= 2 else 0) + (2 * h if w >= 2 else 0)
+    return {1: edge, 2: edge + deep, "edge": edge, "deep": deep}
+
+
+def fits(room, short, long_):
+    """Do ``short`` short hands and ``long_`` long ones fit ``room`` (``room_of``; a room with
+    only the two counts bounds each alone; None: no bound)? The short hands are stood on the
+    shallow cells first; a long hand takes a far tile no short hand's belt lies on, or a near
+    tile of a deep cell no short hand stands on."""
+    if not room:
+        return True
+    if short > room.get(1, math.inf) or long_ > room.get(2, math.inf):
+        return False
+    if "edge" not in room:
+        return True
+    edge, deep = room["edge"], room.get("deep", 0)
+    free = edge - short
+    near = deep - max(0, short - (edge - deep))
+    return long_ <= free + max(0, min(near, free))
 
 
 def rates_of(cat, names, hand=1, bulk_hand=1, onto_belt=False):
@@ -117,8 +145,8 @@ def options(flow, rates, prices=None, room=None, settings=None, most=MOST):
     """The minimal hand sets that carry ``flow`` items/s, cheapest first: [Option].
 
     ``rates`` {inserter name: items/s one hand moves} (the types the force has); ``prices``
-    {name: price} (default 1 each); ``room`` {1: near tiles, 2: far tiles} the most hands of
-    each reach (None: no bound); ``settings`` a ``Settings`` (None: the defaults). A flow that
+    {name: price} (default 1 each); ``room`` the machine's room for hands (``room_of``: the
+    most of each reach, and the edge cells the two share; None: no bound); ``settings`` a ``Settings`` (None: the defaults). A flow that
     is unknown or zero asks for one hand: every allowed type alone is an option. No set meets
     the flow within ``room``: [] (the caller lays the best partial set and reports it)."""
     s = settings or Settings()
@@ -162,9 +190,11 @@ def options(flow, rates, prices=None, room=None, settings=None, most=MOST):
         reach = REACH.get(n, 1)
         top = min(math.ceil((flow - rate) / rates[n] - eps), room.get(reach, math.inf) - used[reach])
         for c in range(int(max(0, top)), -1, -1):
-            counts[n] = c
             u = dict(used)
             u[reach] += c
+            if not fits(room, u[1], u[2]):
+                continue                  # the two rows share the machine's edge cells
+            counts[n] = c
             walk(i + 1, counts, rate + c * rates[n], u)
         counts.pop(n, None)
     walk(0, {}, 0.0, {1: 0, 2: 0})

@@ -56,13 +56,19 @@ class AssemblerExtremesTest(unittest.TestCase):
         self.assertEqual(sets(opts), [{"inserter": 12}])
 
     def test_near_and_far_rows(self):
-        # hand 1, plain and long-handed: 20/s is more than the near ring (10.3/s) or the far ring
-        # (14.4/s) carries alone, so every option stands hands in both
-        opts = ho.options(20.0, rates(["inserter", "long-handed-inserter"]), PRICES, ASM)
+        # hand 1, plain and long-handed: 20/s is more than a ring of plain inserters carries
+        # (10.3/s), so every option stands long hands, and more of them than one row holds
+        # beside its short hands: the long hands stand in two rows (the finish, W5: a long hand
+        # stands on a near tile too where the machine is deep enough to drop into)
+        r = rates(["inserter", "long-handed-inserter"])
+        opts = ho.options(20.0, r, PRICES, ASM)
         self.assertTrue(opts)
         for o in opts:
-            self.assertGreater(o.near(), 0)
             self.assertGreater(o.far(), 0)
+            self.assertTrue(ho.fits(ASM, o.near(), o.far()), o)
+            self.assertGreater(o.far(), 12 - o.near())
+        self.assertIn({"long-handed-inserter": 17}, sets(ho.options(20.0, r, PRICES, ASM,
+                                                                    most=10 ** 6)))
 
     def test_nothing_meets_the_flow(self):
         # both rings full of the slow hands carry 24.7/s: 30/s has no option (lay the best
@@ -130,8 +136,38 @@ class SettingsTest(unittest.TestCase):
 
 class RoomTest(unittest.TestCase):
     def test_rings(self):
-        self.assertEqual(ho.room_of(3, 3), {1: 12, 2: 12})
-        self.assertEqual(ho.room_of(1, 1), {1: 4, 2: 4})
+        # the most of each reach alone, and the edge cells the two rows share (W5)
+        self.assertEqual(ho.room_of(3, 3), {1: 12, 2: 24, "edge": 12, "deep": 12})
+        self.assertEqual(ho.room_of(1, 1), {1: 4, 2: 4, "edge": 4, "deep": 0})
+        self.assertEqual(ho.room_of(1, 3), {1: 8, 2: 10, "edge": 8, "deep": 2})
+
+    def test_a_short_hands_belt_takes_its_cells_far_tile(self):
+        # a 1x1 chest: four cells, one hand each of either kind
+        chest = ho.room_of(1, 1)
+        self.assertTrue(ho.fits(chest, 4, 0))
+        self.assertTrue(ho.fits(chest, 0, 4))
+        self.assertTrue(ho.fits(chest, 3, 1))
+        self.assertFalse(ho.fits(chest, 4, 1))
+        self.assertFalse(ho.fits(chest, 2, 3))
+        # a 3x3: a cell holds a short hand, or a long one on its near tile, its far tile or both
+        self.assertTrue(ho.fits(ASM, 12, 0))
+        self.assertFalse(ho.fits(ASM, 12, 1))
+        self.assertTrue(ho.fits(ASM, 5, 14))
+        self.assertFalse(ho.fits(ASM, 5, 15))
+        self.assertTrue(ho.fits(ASM, 0, 24))
+        # the two counts alone, as before, where a room names no cells
+        self.assertTrue(ho.fits({1: 4, 2: 4}, 4, 4))
+        self.assertTrue(ho.fits(None, 99, 99))
+
+    def test_a_chest_is_offered_no_set_its_four_sides_cannot_hold(self):
+        # 8/s into a 1x1 chest: four fast hands; three fast and a long one carry it too and
+        # fit, three fast and two long ones would and do not
+        r = rates(["fast-inserter", "long-handed-inserter"])
+        opts = ho.options(8.0, r, PRICES, ho.room_of(1, 1), most=10 ** 6)
+        self.assertEqual(opts[0].as_dict(), {"fast-inserter": 4})
+        self.assertTrue(all(o.count <= 4 for o in opts), sets(opts))
+        # 11/s: more than four hands of any kind carry (the caller lays what fits)
+        self.assertEqual(ho.options(11.0, r, PRICES, ho.room_of(1, 1)), [])
 
     def test_infinite_flow_is_one_hand(self):
         self.assertEqual(len(ho.options(math.inf, rates(["inserter"]), PRICES)), 1)

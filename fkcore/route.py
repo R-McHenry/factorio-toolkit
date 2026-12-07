@@ -1077,9 +1077,6 @@ def _link_k(net, src=None, dst=None, need=None, *, ctx):
 #: one only where no short one routes (Rory's rule, "fast ones"; ``LaneJob.far_last``). "auto"
 #: prices both in one search (``long_tap`` against ``tap``), "off" lays no long hand.
 #: 5.0 step 7: they are the ``hands`` of the net's ladder (``RouteCtx.ladder_of(net).hands``)
-#: how many of a machine end's options are tried one at a time where the short-hands-first
-#: search and the joint one both leave it short (``_lane_job``)
-FAR_TRIES = 3
 
 
 def _count_settings(net=None, *, ctx):
@@ -1907,69 +1904,17 @@ def _lane_na(job, *, ctx):
     return ""
 
 
-def _one_tile(rect):
-    return rect[2] - rect[0] == 1 and rect[3] - rect[1] == 1
-
-
-def _lane_later(job, cat=None, *, ctx):
-    """Why the old engine is asked as well as the lane search for this net, or "": a 1x1 end
-    (a chest) with k > 1 hands, whose four sides are one tile each. The lane search lays a
-    machine's hands a leg at a time and wraps a belt round it (5.0 step 2.3,
-    ``lanesearch._fill``); what it still lacks there (step 5's rung 3, flow per branch):
-
-    - into a chest the belt cannot wrap, the other hands want branches of their own, each with
-      its share of the flow, and the search has no flow per branch;
-    - out of a chest, the tile-state hub lays a tunnel under the chest itself, so the hands on
-      its two sides drop onto one line (bench green_cell's ``cu``); the lane search has no
-      tunnel into the tree, and its second drop takes a belt round the chest.
-
-    The two plans are compared (``_lanes_first``): the one with more hands, then the cheaper.
-    A chest that puts on more than one lane carries is the lane search's alone: it spreads the
-    drops over both lanes (``LaneJob.cap``), which the hub does not."""
-    if os.environ.get("FK_LANE_LATER", "1") == "0":       # a measurement switch
-        return ""
-    cap = _lane_cap(cat) if cat is not None else INF_RATE
-    ends = [(k, r, "out") for k, r in job.sources] + [(k, r, "in") for k, r in job.taps]
-    if any(side == "out" and _one_tile(rect) and ctx.taps.get((job.net, key), 1) > 1
-           and ctx.need.get((job.net, key, "out"), 0.0) > cap + 1e-9 for key, rect, side in ends):
-        return ""
-    if any(_one_tile(rect) and ctx.taps.get((job.net, key), 1) > 1 for key, rect, _side in ends):
-        return "k hands on a 1x1 chest (flow per branch, a tunnel under it: step 5)"
-    return ""
-
-
-def _plan_price(plan, *, ctx):
-    """A plan's entities at the search's prices (turns apart): what two engines' plans of one
-    net are compared by."""
-    total = 0.0
-    for e in plan or ():
-        name = e["name"]
-        if "inserter" in name:
-            total += ctx.costs["long_tap"] if _REACH.get(name, 1) == 2 else ctx.costs["tap"]
-        elif "underground" in name:
-            total += ctx.costs["ug"] / 2
-        elif "splitter" in name:
-            total += ctx.costs["split"]
-        else:
-            total += ctx.costs["belt"]
-    return total
-
-
-def _hands_in(plan):
-    return sum(1 for e in plan or () if "inserter" in e["name"])
-
-
 def _lanes_first(cat, job, blocked, spans, clear, box, limit, old, *, ctx):
     """5.0 (PLAN-ROUTER step 1): a plain belt net is one lane-state job (``_lane_job``), every
     machine end with its hand options (step 2.3); where an end's options do not fit it lays
     what fits and says so. A net the lane search finds no route for fails with the lane
-    search's reason (the finish, W4: the old engine ``old`` is no longer asked after it; it
-    laid no net of the tally). ``old`` (the tile-state tree or hub) lays the nets that are no
-    lane job yet (``_lane_na``: drills, carry prices), and for a net with k > 1 hands on a 1x1
-    chest it is asked as well, and the plan with more hands, then the cheaper, is laid
-    (``_lane_later``). A straight net (``NetJob.straight``, a stack cell's through belt) is
-    searched straight first (5.0, D4: straight is a property of the net the search honours;
-    the separate ``_straight`` layer is gone), then as any other net. -> (plan, how)."""
+    search's reason (the finish, W4). ``old`` (the tile-state tree or hub) lays only the nets
+    that are no lane job yet (``_lane_na``: drills, carry prices). The finish, W5: a net with
+    k > 1 hands on a 1x1 chest is the lane search's alone like any other (the old engine is no
+    longer asked beside it and the two plans compared). A straight net (``NetJob.straight``, a
+    stack cell's through belt) is searched straight first (5.0, D4: straight is a property of
+    the net the search honours; the separate ``_straight`` layer is gone), then as any other
+    net. -> (plan, how)."""
     if not LANE_HUB or _lane_na(job, ctx=ctx):
         return old(cat, job, blocked, spans, clear, box, limit, ctx=ctx)
     if job.straight:
@@ -1980,17 +1925,7 @@ def _lanes_first(cat, job, blocked, spans, clear, box, limit, old, *, ctx):
             # 5.0 (D4): the source says straight, so no other shape is tried
             return None, (f"no straight route (net {job.net} straight)"
                           + (f": {why}" if why else ""))
-    plan, why = _lane_job(cat, job, blocked, spans, box, limit, ctx=ctx)
-    if plan is None or not _lane_later(job, cat, ctx=ctx):
-        return plan, why
-    rode, short = list(getattr(job, "rode", ())), list(getattr(job, "short", ()))
-    # the old engine lays the belt after the search's machine-to-machine links
-    plan2, how = _old_with_links(cat, job, blocked, spans, clear, box, limit, old, ctx=ctx)
-    if plan2 is not None and (-_hands_in(plan2), _plan_price(plan2, ctx=ctx)) < \
-            (-_hands_in(plan), _plan_price(plan, ctx=ctx)):
-        return plan2, how
-    job.rode, job.short = rode, short
-    return plan, why
+    return _lane_job(cat, job, blocked, spans, box, limit, ctx=ctx)
 
 
 def _later_on(job, laid, nets_on):
@@ -2068,8 +2003,16 @@ def _short_lines(job, lj, tree, box, me=1):
                 if parts:
                     why.append(f"of its {free + own + len(taken)} {word2} tiles "
                                + ", ".join(parts))
-            text += "; blocked: " + ("; ".join(why) if why else
+            # a driver's line says why its next hand did not join, then what stands on its
+            # rings; a consumer's what stands on its rings, or that no belt came to a free tile
+            said = [f"the next hand {info['why']}"] if info.get("why") else []
+            text += "; blocked: " + ("; ".join(said + why) if said or why else
                                      "no belt of the net reaches a free hand tile")
+            if info.get("thin"):
+                gain, ask, lose = info["thin"]
+                text += (f"; a splitter's branch to one more hand would carry {gain:.2f}/s of "
+                         f"the {ask:.2f}/s it asks"
+                         + (f" and take from {', '.join(lose)}" if lose else ""))
         elif info.get("why"):
             text += f"; blocked: the next hand {info['why']}"
         out.append(text)
@@ -2100,9 +2043,10 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     The search runs once in the common case. More searches are the same job with a
     ``lanejob.Delta``: the tiles kept for later nets taken; for a machine left short by short
     hands first (the hand settings' far row "last") whose options hold long hands, both rows
-    priced in one search, and then its ``FAR_TRIES`` cheapest options one at a time (the fill
-    lays a set a leg at a time, and short hands laid early can stand where the set that fits
-    wants long ones); each is kept where the ends lack less.
+    priced in one search; each is kept where the ends lack less. (The finish, W5: the machine's
+    cheapest options forced one at a time after that are gone: an option's hands are counted
+    against the edge tiles they share, ``handopts.room_of``, so the list holds no set the
+    perimeter cannot take; one option forced is the ladder's rung, ``lanejob.Delta.forced``.)
 
     ``straight``: no turn (``LaneJob.straight``). ``standing`` (5.0 step 3,
     ``lanesearch.Standing``): what stands of a plain net; the job's tree is seeded with it and
@@ -2160,21 +2104,6 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
         v2, res2, got2 = once(d2)
         if v2 is not None and lanejob.lacks(v2, res2) < lanejob.lacks(v, res):
             v, res, got = v2, res2, got2
-        # still short: the search fills a set a leg at a time and may have laid short hands
-        # where the set that fits wants long ones. Each of the machine's cheapest options on
-        # its own, until one is laid whole (``FAR_TRIES`` of them)
-        for n in range(FAR_TRIES):
-            left = [v.job.goals[k] for t in (res.trees.values() if res is not None else ())
-                    for k in t.short if isinstance(k, int)]
-            only = {g.name: g.options_all[n] for g in left if len(g.options_all) > n}
-            if not only:
-                break
-            v2, res2, got2 = once(lanejob.Delta(forced=only, far_last=False, leave=delta.leave))
-            if v2 is not None and lanejob.lacks(v2, res2) < lanejob.lacks(v, res):
-                for g in v2.job.goals:
-                    if getattr(g, "name", None) in v2.options:    # the report names every option
-                        g.options = list(v2.options[g.name])
-                v, res, got = v2, res2, got2
     if v is None:
         return None, got
     lj = v.job
