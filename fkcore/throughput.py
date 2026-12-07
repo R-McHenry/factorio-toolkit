@@ -405,9 +405,14 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
     worst, most = 0.0, 0
     for item, prep in preps.items():
         sup = {v: min(t[item], BIG) for v, t in supply.items() if item in t and t[item] > EPS}
-        dem = {v: t[item] for v, t in demand.items() if item in t and t[item] > EPS}
         if not sup:
             continue
+        # a sink nothing of the item can reach gets none of it whatever it asks, so its ask is
+        # no input of the solve (5.0: a machine no net feeds lowers its ask every outer round,
+        # and each round solved the item again for the same flows)
+        fed = prep[1]
+        dem = {v: t[item] for v, t in demand.items() if item in t and t[item] > EPS
+               and (v in fed or v in sup)}
         cap, ecap = {}, {}
         if caps_on:
             cap = {v: lg.nodes[v].cap * shares.get(v, {}).get(item, 1.0) for v in prep[0]
@@ -444,10 +449,13 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
 
 
 def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, outer=80,
-          outer_tol=1e-4, budget=None):
+          outer_tol=1e-4, budget=None, required_only=False):
     """Flows over ``lg`` (``fkcore.lanes.LaneGraph``). ``supply`` / ``demand``: {node id: {item:
     items/s}} (a demand of INF takes everything); ``machines``: {node id: Machine}, whose needs
-    and products join the demand and supply at their utilization. -> Result."""
+    and products join the demand and supply at their utilization. -> Result.
+    ``required_only`` (5.0, no machines): only ``required`` and ``required_edge`` are wanted
+    (the flows with no capacities), so the solve with capacities is not made; the Result's
+    other flows are then the required ones."""
     supply = {v: dict(t) for v, t in (supply or {}).items()}
     demand = {v: dict(t) for v, t in (demand or {}).items()}
     machines = dict(machines or {})
@@ -506,6 +514,10 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
                 sup.setdefault(m, {})[item] = sup.get(m, {}).get(item, 0.0) + offered[(m, item)]
         req, req_edge, _a, _l, n0, _r = _solve_all(lg, preps, sup, dem, False, {}, rounds, tol,
                                                    memo)
+        if required_only and not machines:
+            flow, edge, ate, left, n, res = req, req_edge, _a, _l, n0, _r
+            most = n0
+            break
         shares = _shares(lg, order, req, req_edge, sup, dem)
         flow, edge, ate, left, n, res = _solve_all(lg, preps, sup, dem, True, shares, rounds, tol,
                                                    memo)

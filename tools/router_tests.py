@@ -80,7 +80,7 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_stack*", "test_split_lanes", "test_bob_inserters", "test_circuit_stack",
                 "test_template_frames", "test_state_leaks", "test_patch_ends",
                 "test_sink_side", "test_driver_side", "test_drill_cells", "test_unitroute",
-                "test_unit_hosts"]
+                "test_unit_hosts", "test_flowcut"]
 
 # Modules with a test that raced the router's wall-clock budgets (``GROUP_BUDGET``, gone with
 # W10's group try; not measured again since). They start
@@ -125,6 +125,7 @@ FILE_AREAS = {
     "fkcore/arms.py": ["handopts", "lanesearch"],
     "fkcore/route.py": ["route"],
     "fkcore/routed.py": ["judge"],
+    "fkcore/flowcut.py": ["judge"],
     "fkcore/throughput.py": ["judge"],
     "fkcore/connect.py": ["judge"],
     "fkcore/flow.py": ["flow"],
@@ -132,6 +133,7 @@ FILE_AREAS = {
     "tools/hourglass.py": ["m2m"],
     "tools/route_engines.py": [], "tools/route_bench.py": [], "tools/shortfall.py": [],
     "tools/route_orders.py": ["compile"],
+    "tools/route_done.py": [],
     "tools/router_tests.py": [], "tools/router_test_times.json": [],
 }
 
@@ -157,7 +159,8 @@ AREA_MODULES = {
     "handopts": ["test_handopts", "test_sink_side"],
     "ground": ["test_route_ground", "test_route_guard", "test_route_cost"],
     "promote": ["test_route_promote", "test_route_guard"],
-    "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace"],
+    "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace",
+              "test_flowcut"],
     "flow": ["test_router_keep", "test_route_keep_2074", "test_lane_growth", "test_pair_leak",
              "test_net_contract", "test_direct_share", "test_burner_row"],
 }

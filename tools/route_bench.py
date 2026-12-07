@@ -8,7 +8,8 @@ into a chest, drills, direct hands, a sealed module with ports, two nets side by
 mid-sized ones still one unit's worth (150 to 500 route carriers: a 12-machine row, a 14-cell
 furnace column, a 30-net mall cell, a module with eight ports, three nets crossing), and two
 in a fixed box that the design bounds on purpose (a chest walled in to one hand tile, a wall with
-a one-tile gap: the shortfall report must call them sink- and corridor-bound), routed by
+a one-tile gap: the shortfall report must call them sink- and corridor-bound), and an hourglass
+that asks more than one belt carries (10 producers to 10 consumers, 20/s), routed by
 ``route.route_layout`` as it stands and judged:
 
 - ``connect``: fkcore.connect on the routed layout: ``ok`` when every net is connected with no
@@ -362,6 +363,18 @@ net a: src -> dst
         + "".join(f"w{x}_{y} = Chest<storage> @({x}, {y})\n"
                   for x in range(11, 19) for y in range(16) if y != 7)
         + "net a: s0, s1, s2, s3 -> d0, d1, d2, d3\n", bounds=(0, 0, 30, 16)),
+    # -- 5.0 W1: the hourglass (tools/hourglass.py's shape: a column of producers, a column of
+    # consumers, one net from every producer to every consumer). The seconds were chosen first
+    # (8, the bench's dearest job), then the size to fit them: 10 producers at 2/s to 10
+    # consumers 20 tiles away is 20/s, more than one belt carries, so only a route two belts
+    # wide somewhere meets it. Routed as every other job is, with no word on the call
+    # (``m2m=True`` lays it at full rate in 0.5 s; without it one trunk carries 13.5/s and the
+    # shortfall report names the lane): the job for the width rung (W14).
+    Job("hourglass", "an hourglass: 10 producers to 10 consumers, 20/s (above one belt)", 8,
+        "".join(f"p{i} = Chest<requester, item=iron-plate, rate=2/s> @(0, {2 * i})\n"
+                f"c{i} = Chest<provider, rate=2/s> @(20, {2 * i})\n" for i in range(10))
+        + "net plates: " + ", ".join(f"p{i}" for i in range(10)) + " -> "
+        + ", ".join(f"c{i}" for i in range(10)) + "\n", bounds=(-8, -8, 29, 28)),
 ]
 #: seconds the worker may take to start (imports, the catalog): outside every job's budget
 START_BUDGET = 20.0

@@ -1,0 +1,449 @@
+route_engines: 39 sources
+  example:beacon-cells                        1.5 s  exit 0
+  example:belt-switch                         3.8 s  exit 0
+  example:beltless                            0.3 s  exit 0
+  example:blue6                               1.0 s  exit 0
+  example:bus4                                0.5 s  exit 0
+  example:bus4ribs                            0.8 s  exit 0
+  example:busbase                             6.2 s  exit 0
+  example:compact                             0.3 s  exit 0
+  example:compact-mall                        1.6 s  exit 0
+  example:early-mall                          1.5 s  exit 0
+  example:furnace-column                      0.5 s  exit 0
+  example:gears                               0.2 s  exit 0
+  example:gleba-flux                          1.1 s  exit 0
+  example:gleba-iron                          1.1 s  exit 0
+  example:layout                              1.2 s  exit 0
+  example:library-lines                       0.8 s  exit 0
+  example:mall                                1.1 s  exit 0
+  example:mall-loop                           0.5 s  exit 0
+  example:mate                                0.2 s  exit 0
+  example:mixed-patch                         0.1 s  exit 0
+  example:ore-patch                           0.2 s  exit 0
+  example:plastic-cell                        0.6 s  exit 0
+  example:power-shed                          0.7 s  exit 0
+  example:red                                 0.3 s  exit 0
+  example:red-chain                          10.9 s  exit 0
+  example:ribbon-bus                          1.3 s  exit 0
+  example:robot-feed                          0.2 s  exit 0
+  example:shape                               0.7 s  exit 0
+  example:shared-belt                         0.5 s  exit 0
+  example:sized                               0.4 s  exit 0
+  example:smelter-array                       0.8 s  exit 0
+  example:smelting                            0.4 s  exit 0
+  example:steam                               0.2 s  exit 0
+  example:territory                           0.3 s  exit 0
+  tests.test_route                           18.9 s  25 tests, 0 failed, 0 errors
+  tests.test_route_units                      0.1 s  3 tests, 0 failed, 0 errors
+  tests.test_stacks                           1.2 s  10 tests, 0 failed, 0 errors
+  tests.test_smelter_array                    4.1 s  10 tests, 0 failed, 0 errors
+  tests/data/line11.fk                        1.5 s  exit 0
+
+987 nets in 82 builds: 984 routed, 3 failed (cf7bdb6)
+
+  engine             routed failed    n/a  later   (nets; a net counts once per engine and reason; later: offered after the old engine)
+  steiner forward       187     11      0      0
+  direct                158      0     45      0
+  straight               62     13     23      0
+  steiner hub            46     10      0      0
+  steiner reverse        43      0      0      0
+  pairs lanes            25      2      0      0
+  ribbon                  4      0      0      0
+  seeded                  1      0      0      0
+  patch                   0      3      0      0
+    direct n/a x45: no machine pair a hand joins
+    pairs lanes failed x1: pj/s: pj/a/mN has no way out; pj/s: pj/a/mN has no way out
+    pairs lanes failed x1: nb/s: nb/a/mN cannot reach the net; nb/s: nb/a/mN cannot reach the net
+    patch failed x2: no branch from the standing route reaches aN.inN
+    patch failed x1: no branch from the standing route reaches b.inN
+    steiner forward failed x8: UNREACHED consumerN
+    steiner forward failed x1: UNREACHED sk/seed/cN
+    steiner forward failed x1: UNREACHED consumerN; UNREACHED consumerN
+    steiner forward failed x1: UNREACHED consumerN; UNREACHED consumerN; UNREACHED consumerN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED bf/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED nm/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED ns/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED pj/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED py/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED cN/a/mN
+    steiner hub failed: 4 more reasons
+    straight failed x13: no straight belt fits
+    straight n/a x23: not one start and one goal
+
+  laid by (final)                               nets
+  no search (twin unit)                          228
+  passthrough                                    227
+  steiner forward                                187
+  direct                                         139
+  straight                                        62
+  steiner reverse                                 42
+  steiner hub                                     28
+  pairs lanes                                     25
+  direct+steiner hub                              18
+  other                                           10
+  no search (routed unit)                          7
+  no search (held, offered or direct claim)        5
+  ribbon                                           4
+  FAILED                                           3
+  direct+steiner reverse                           1
+  seeded                                           1
+
+shortfalls per build (design-bound: a bound under the ask; router-bound: the element at capacity); builds at full rate not listed
+  example:beacon-cells#1: 9 short
+    cu/0/o:copper-ore 0.22/1.15  router-bound: output stops: hand ~green/0/cu|green/0/fe/i0 @(30.5,19.5) at capacity (holds copper-plate 2.5): cu/0/f/m0 (out copper-plate); bounds source 4.92, sink 33.30 (of 1.15), corridor adjacent
+    fe/0/o:iron-ore 0.92/1.29  router-bound: hand ~green/0/cu|green/0/fe/i0 @(30.5,19.5) carries 2.50/s of 2.56 required: fe/0/f/m0 (out iron-plate) -> green/0/g/m0 (in copper-cable) via green/0/k:copper-cable (router-bound by upstream); bounds source 4.07, sink 33.30 (of 1.29), corridor adjacent
+    green/0/cu:copper-plate 2.50/2.56  router-bound: hand ~green/0/cu|green/0/fe/i0 @(30.5,19.5) carries 2.50/s of 2.56 required; bounds source 2.56, sink 29.70 (of 2.56), corridor >=15.0
+    green/0/fe:iron-plate 2.07/2.12  router-bound: hand ~green/0/cu|green/0/fe/i0 @(30.5,19.5) carries 2.50/s of 2.56 required via green/0/k:copper-cable (router-bound by upstream); bounds source 2.12, sink 40.80 (of 2.12), corridor adjacent
+    green/0/k:copper-cable 6.20/6.34  router-bound: hand ~green/0/cu|green/0/fe/i0 @(30.5,19.5) carries 2.50/s of 2.56 required via green/0/cu:copper-plate (router-bound by hand); bounds source 6.34, sink 29.70 (of 6.34), corridor adjacent
+    green/1/cu:copper-plate 2.50/2.95  router-bound: hand ~green/1/cu|green/1/fe/i0 @(30.5,12.5) carries 2.50/s of 2.95 required; bounds source 2.95, sink 40.80 (of 2.95), corridor >=15.0
+    green/1/fe:iron-plate 2.07/2.44  router-bound: hand ~green/1/cu|green/1/fe/i0 @(30.5,12.5) carries 2.50/s of 2.95 required via green/1/k:copper-cable (router-bound by upstream); bounds source 2.44, sink 29.70 (of 2.44), corridor adjacent
+    green/1/k:copper-cable 6.20/7.32  router-bound: hand ~green/1/cu|green/1/fe/i0 @(30.5,12.5) carries 2.50/s of 2.95 required via green/1/cu:copper-plate (router-bound by hand); bounds source 7.32, sink 29.70 (of 7.32), corridor adjacent
+    g:electronic-circuit 5.12/5.65  router-bound: hand ~g/i2 @(36.5,35.5) carries 2.50/s of 5.65 required; bounds source 5.65, sink 14.80 (of 5.65), corridor >=15.0
+  example:belt-switch#1: 56 short
+    bay/c1/fea/0/o:iron-ore 0.00/1.29  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.29, sink 33.30 (of 1.29), corridor adjacent
+    bay/c1/fea/1/o:iron-ore 0.00/1.47  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.47, sink 22.20 (of 1.47), corridor adjacent
+    bay/c1/fea/2/o:iron-ore 0.00/1.47  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.47, sink 22.20 (of 1.47), corridor adjacent
+    bay/c1/fea/3/o:iron-ore 0.00/1.47  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.47, sink 22.20 (of 1.47), corridor adjacent
+    bay/c1/fea/4/o:iron-ore 0.00/1.47  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.47, sink 22.20 (of 1.47), corridor adjacent
+    bay/c1/fea/5/o:iron-ore 0.00/1.47  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.47, sink 22.20 (of 1.47), corridor adjacent
+    bay/c1/fea/6/o:iron-ore 0.00/1.47  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.47, sink 22.20 (of 1.47), corridor adjacent
+    bay/c1/fea/7/o:iron-ore 0.00/1.47  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.47, sink 22.20 (of 1.47), corridor adjacent
+    bay/c1/fea/8/o:iron-ore 0.38/1.47  router-bound: hand ~feed/i1 @(1.5,10.5) carries 2.50/s of 4.70 required; bounds source 1.47, sink 22.20 (of 1.47), corridor adjacent
+    bay/c1/sa/0/o:iron-plate 0.00/1.25  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/0/f/m0 (out steel-plate); bounds source 1.25, sink 33.30 (of 1.25), corridor adjacent
+    bay/c1/sa/1/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/1/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/2/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/2/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/3/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/3/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/4/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/4/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/5/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/5/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/6/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/6/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/7/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/7/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/8/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/8/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/9/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/9/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/10/o:iron-plate 0.00/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/10/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    bay/c1/sa/11/o:iron-plate 1.34/1.43  router-bound: output stops: hand ~take/i0 @(60.5,43.5) at capacity (holds iron-plate 1.25, steel-plate 1.25): bay/c1/sa/11/f/m0 (out steel-plate); bounds source 1.43, sink 22.20 (of 1.43), corridor adjacent
+    take:steel-plate 1.25/4.72  router-bound: hand ~take/i0 @(60.5,43.5) carries 2.50/s of 4.72 required; bounds source 4.72, sink 14.80 (of 4.72), corridor >=15.0
+    port bay/c1/fe_in 15.00/18.81  design-bound: port width 15.00/s
+    port bay/c1/fea/0/ore_in 15.00/18.81  design-bound: port width 15.00/s
+    port bay/c1/fea/0/ore_out 15.00/17.51  design-bound: port width 15.00/s
+    port bay/c1/fea/0/pl_in 7.50/21.07  design-bound: port width 7.50/s
+    port bay/c1/fea/0/pl_out 7.50/21.07  design-bound: port width 7.50/s
+    port bay/c1/fea/1/ore_in 15.00/17.51  design-bound: port width 15.00/s
+    port bay/c1/fea/1/ore_out 15.00/16.04  design-bound: port width 15.00/s
+    port bay/c1/fea/1/pl_in 7.50/19.62  design-bound: port width 7.50/s
+    port bay/c1/fea/1/pl_out 7.50/19.62  design-bound: port width 7.50/s
+    port bay/c1/fea/2/ore_in 15.00/16.04  design-bound: port width 15.00/s
+    port bay/c1/fea/2/pl_in 7.50/17.96  design-bound: port width 7.50/s
+    port bay/c1/fea/2/pl_out 7.50/17.96  design-bound: port width 7.50/s
+    port bay/c1/fea/3/pl_in 7.50/16.31  design-bound: port width 7.50/s
+    port bay/c1/fea/3/pl_out 7.50/16.31  design-bound: port width 7.50/s
+    port bay/c1/fea/4/pl_in 7.50/14.66  design-bound: port width 7.50/s
+    port bay/c1/fea/4/pl_out 7.50/14.66  design-bound: port width 7.50/s
+    port bay/c1/fea/5/pl_in 7.50/13.01  design-bound: port width 7.50/s
+    port bay/c1/fea/5/pl_out 7.50/13.01  design-bound: port width 7.50/s
+    port bay/c1/fea/6/pl_in 7.50/11.36  design-bound: port width 7.50/s
+    port bay/c1/fea/6/pl_out 7.50/11.36  design-bound: port width 7.50/s
+    port bay/c1/fea/7/pl_in 7.50/9.71  design-bound: port width 7.50/s
+    port bay/c1/fea/7/pl_out 7.50/9.71  design-bound: port width 7.50/s
+    port bay/c1/fea/8/pl_in 7.50/8.06  design-bound: port width 7.50/s
+    port bay/c1/fea/8/pl_out 7.50/8.06  design-bound: port width 7.50/s
+    port bay/c1/sa/0/ore_in 15.00/21.07  design-bound: port width 15.00/s
+    port bay/c1/sa/0/ore_out 15.00/19.81  design-bound: port width 15.00/s
+    port bay/c1/sa/1/ore_in 15.00/19.81  design-bound: port width 15.00/s
+    port bay/c1/sa/1/ore_out 15.00/18.38  design-bound: port width 15.00/s
+    port bay/c1/sa/2/ore_in 15.00/18.38  design-bound: port width 15.00/s
+    port bay/c1/sa/2/ore_out 15.00/16.96  design-bound: port width 15.00/s
+    port bay/c1/sa/3/ore_in 15.00/16.96  design-bound: port width 15.00/s
+    port bay/c1/sa/3/ore_out 15.00/15.53  design-bound: port width 15.00/s
+    port bay/c1/sa/4/ore_in 15.00/15.53  design-bound: port width 15.00/s
+    port bay/ore 15.00/18.81  design-bound: port width 15.00/s
+  example:bus4ribs#1: 2 short
+    rib3/fe:iron-plate 1.50/2.00  router-bound: hand ~in1/i2 @(1.5,20.5) carries 2.50/s of 2.67 required; bounds source 2.00, sink 34.70 (of 2.00), corridor >=15.0
+    g3:iron-gear-wheel 0.75/1.00  design-bound: taken upstream: designed splitter bus/tap2s2.L @(21.5,22) takes 1.50/s of iron-gear-wheel where 0.67 is asked, into bus/tap2s3 (holds iron-plate 1.5); bounds source 1.00, sink 14.80 (of 1.00), corridor adjacent
+  example:busbase#1: 4 short
+    mall/fe:iron-plate 0.40/0.46  design-bound: upstream share, via mall/gr:iron-gear-wheel reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.46, sink 44.40 (of 0.11), corridor >=15.0
+    mall/bo:transport-belt 0.00/0.02  design-bound: upstream share, via mall/gr:iron-gear-wheel reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.02, sink 14.80 (of 0.02), corridor adjacent
+    mall/ao:assembling-machine-1 0.00/0.01  design-bound: upstream share, via mall/gr:iron-gear-wheel reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.01, sink 14.80 (of 0.01), corridor adjacent
+    mall/do_:electric-mining-drill 0.00/0.00  design-bound: upstream share, via mall/gr:iron-gear-wheel reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.00, sink 13.60 (of 0.00), corridor adjacent
+  example:compact-mall#1: 22 short
+    fe:iron-plate 2.50/4.00  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required; bounds source 4.00, sink 13.60 (of 4.00), corridor adjacent
+    products:underground-belt 0.01/0.11  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.11, sink 11.10 (of 0.11), corridor >=15.0
+    products:transport-belt 0.00/0.28  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via gxo:iron-gear-wheel (router-bound by upstream); bounds source 0.28, sink 11.10 (of 0.28), corridor >=15.0
+    products:pipe 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 11.10 (of 0.14), corridor >=15.0
+    products:pipe-to-ground 0.00/0.03  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.03, sink 11.10 (of 0.03), corridor >=15.0
+    products:splitter 0.00/0.03  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.03, sink 11.10 (of 0.03), corridor >=15.0
+    products:assembling-machine-1 0.00/0.03  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.03, sink 11.10 (of 0.03), corridor >=15.0
+    products:electric-mining-drill 0.00/0.03  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.03, sink 11.10 (of 0.03), corridor >=15.0
+    gao:iron-gear-wheel 0.01/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required: yb/m0 (out transport-belt) -> yu/m0 (in iron-plate) via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 37.20 (of 0.14), corridor adjacent
+    ybo:transport-belt 0.03/0.28  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.28, sink 29.70 (of 0.28), corridor adjacent
+    gxo:iron-gear-wheel 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 29.70 (of 0.14), corridor adjacent
+    p2o:pipe 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 28.50 (of 0.14), corridor adjacent
+    gso:iron-gear-wheel 0.00/0.06  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.06, sink 29.70 (of 0.06), corridor adjacent
+    yb2o:transport-belt 0.00/0.11  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.11, sink 37.20 (of 0.11), corridor adjacent
+    cso:electronic-circuit 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 37.20 (of 0.14), corridor adjacent
+    kso:copper-cable 0.00/0.42  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.42, sink 37.20 (of 0.42), corridor adjacent
+    gdo:iron-gear-wheel 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 29.70 (of 0.14), corridor adjacent
+    cco:electronic-circuit 0.00/0.08  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.08, sink 37.20 (of 0.08), corridor adjacent
+    kco:copper-cable 0.00/0.25  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.25, sink 29.70 (of 0.25), corridor adjacent
+    geo:iron-gear-wheel 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 29.70 (of 0.14), corridor adjacent
+    cdo:electronic-circuit 0.00/0.08  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.08, sink 37.20 (of 0.08), corridor adjacent
+    kdo:copper-cable 0.00/0.25  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.25, sink 37.20 (of 0.25), corridor adjacent
+  example:early-mall#1: 14 short
+    cu:copper-plate 0.40/0.73  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.73, sink 13.60 (of 0.73), corridor >=15.0
+    cabr:copper-cable 0.00/0.76  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.76, sink 42.00 (of 0.76), corridor adjacent
+    gr3o:iron-gear-wheel 0.00/0.25  design-bound: held by another input, via cro:electronic-circuit (design-bound by upstream share); bounds source 0.25, sink 42.00 (of 0.25), corridor adjacent
+    glo:iron-gear-wheel 0.00/0.03  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.03, sink 43.20 (of 0.03), corridor adjacent
+    cro:electronic-circuit 0.00/0.25  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.25, sink 43.20 (of 0.25), corridor adjacent
+    ybo:transport-belt 0.44/0.47  design-bound: upstream share, via few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.47, sink 42.00 (of 0.47), corridor adjacent
+    yso:splitter 0.00/0.03  design-bound: held by another input, via cro:electronic-circuit (design-bound by upstream share); bounds source 0.05, sink 40.80 (of 0.03), corridor adjacent
+    rso:fast-splitter 0.00/0.03  design-bound: upstream, via cro:electronic-circuit (design-bound by upstream share); bounds source 0.03, sink 12.40 (of 0.03), corridor adjacent
+    inso:inserter 0.00/0.06  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.06, sink 42.00 (of 0.06), corridor adjacent
+    finso:fast-inserter 0.00/0.03  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.03, sink 12.40 (of 0.03), corridor adjacent
+    linso:long-handed-inserter 0.00/0.03  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.03, sink 12.40 (of 0.03), corridor adjacent
+    asmo:assembling-machine-1 0.03/0.06  design-bound: upstream share, via gio:iron-gear-wheel reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.06, sink 12.40 (of 0.06), corridor adjacent
+    pipeo:pipe 0.00/0.24  design-bound: upstream share, via few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.24, sink 28.50 (of 0.24), corridor adjacent
+    ptgo:pipe-to-ground 0.00/0.05  design-bound: upstream share, via few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.05, sink 12.40 (of 0.05), corridor adjacent
+  example:gleba-flux#1: 13 short
+    py/s:yumako 0.83/1.20  router-bound: output stops: hand ~py/s/i2 @(7.5,26.5) at capacity (holds yumako-mash 2.5, yumako-seed 0.03): py/a/m0 (out yumako-mash); bounds source 1.20, sink 33.30 (of 1.20), corridor adjacent
+    py/s:nutrients 0.10/0.15  router-bound: output stops: hand ~py/s/i2 @(7.5,26.5) at capacity (holds yumako-mash 2.5, yumako-seed 0.03): py/a/m0 (out yumako-mash); bounds source 0.15, sink 33.30 (of 0.15), corridor adjacent
+    pj/s:jellynut 0.42/0.80  router-bound: output stops: hand ~pj/s/i2 @(7.5,23.5) at capacity (holds jelly 2.5, jellynut-seed 0.01): pj/a/m0 (out jelly); bounds source 0.80, sink 22.20 (of 0.80), corridor adjacent
+    pj/s:nutrients 0.05/0.10  router-bound: output stops: hand ~pj/s/i2 @(7.5,23.5) at capacity (holds jelly 2.5, jellynut-seed 0.01): pj/a/m0 (out jelly); bounds source 0.10, sink 22.20 (of 0.10), corridor adjacent
+    bf/s:yumako-mash 1.90/2.50  router-bound: full of other items: hand ~bf/s/i0 @(7.5,19.5) at capacity (holds yumako-mash 1.9, jelly 0.76, nutrients 0.05); bounds source 2.50, sink 32.10 (of 2.50), corridor adjacent
+    bf/s:jelly 1.52/2.00  router-bound: hand ~bf/s/i0 @(7.5,19.5) carries 2.50/s of 0.00 required via bf/s:yumako-mash (router-bound by full of other items); bounds source 2.00, sink 32.10 (of 2.00), corridor adjacent
+    bf/s:nutrients 0.10/0.12  router-bound: hand ~bf/s/i0 @(7.5,19.5) carries 2.50/s of 0.00 required via bf/s:yumako-mash (router-bound by full of other items); bounds source 0.12, sink 32.10 (of 0.12), corridor adjacent
+    out/s:yumako-mash 0.00/inf  router-bound: full of other items: hand ~out/s/i0 @(7.5,15.5) at capacity (holds jellynut 1.74, yumako 1.67, jelly 0.98, nutrients 0.82, bioflux 0.76, yumako-seed 0.03, jellynut-seed 0.01); bounds source inf, sink 12.40 (of 0.00), corridor adjacent
+    out/s:spoilage 0.00/inf  router-bound: full of other items: hand ~out/s/i0 @(7.5,15.5) at capacity (holds jellynut 1.74, yumako 1.67, jelly 0.98, nutrients 0.82, bioflux 0.76, yumako-seed 0.03, jellynut-seed 0.01); bounds source inf, sink 12.40 (of 0.00), corridor adjacent
+    ns/s:nutrients 0.00/0.03  design-bound: upstream, via ns/s:spoilage (design-bound by source); bounds source 0.03, sink 43.20 (of 0.03), corridor adjacent
+    ns/s:spoilage 0.00/1.00  design-bound: source 0.50/s (V1's rate model delivers it (no carriers)); bounds source 0.50, sink 43.20 (of 1.00), corridor adjacent
+    ns/sp:spoilage 0.00/1.00  design-bound: source 0.50/s (V1's rate model delivers it (no carriers)); bounds source 0.50, sink 43.20 (of 1.00), corridor adjacent
+    se/sp:spoilage 0.00/inf  router-bound: driver short: machine bf/a/m0 @(9.5,18.5) the driver puts out less than is asked (in yumako-mash) (holds yumako-mash 1.9, jelly 1.52, bioflux 0.76, nutrients 0.1); bounds source inf, sink 13.60 (of 0.00), corridor >=15.0
+  example:gleba-iron#1: 26 short
+    sk/s:iron-ore 0.00/inf  router-bound: full of other items: hand ~sk/s/i0 @(7.5,45.5) at capacity (holds nutrients 2.5, bioflux 1.25, iron-bacteria 1.25); bounds source inf, sink 14.80 (of 0.00), corridor adjacent
+    sk/s:spoilage 0.00/inf  router-bound: hand ~sk/s/i0 @(7.5,45.5) carries 2.50/s of 5.63 required; bounds source inf, sink 14.80 (of 0.00), corridor adjacent
+    nb/s:bioflux 0.01/0.25  router-bound: output stops: lane ~nb/s/b2.L @(6.5,35.5) at capacity (holds nutrients 7.5, iron-bacteria 6.25): nb/a/m0 (out nutrients); bounds source 0.25, sink 39.50 (of 0.25), corridor adjacent
+    nb/s:nutrients 0.00/0.01  router-bound: output stops: lane ~nb/s/b2.L @(6.5,35.5) at capacity (holds nutrients 7.5, iron-bacteria 6.25): nb/a/m0 (out nutrients); bounds source 0.01, sink 39.50 (of 0.01), corridor adjacent
+    st/j:jelly 0.00/1.20  router-bound: output stops: lane ~c1/s/b2.L @(6.5,27.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4): st/a/m0 (out iron-bacteria) -> c1/a/m0 (out iron-bacteria); bounds source 1.20, sink 9.90 (of 1.20), corridor adjacent
+    st/s:nutrients 0.00/0.03  router-bound: output stops: lane ~c1/s/b2.L @(6.5,27.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4): st/a/m0 (out iron-bacteria) -> c1/a/m0 (out iron-bacteria); bounds source 0.03, sink 30.90 (of 0.03), corridor >=15.0
+    st/sp:spoilage 0.00/0.60  router-bound: full of other items: hand ~sk/s/i0 @(7.5,45.5) at capacity (holds nutrients 2.5, bioflux 1.25, iron-bacteria 1.25); bounds source 0.60, sink 13.60 (of 0.60), corridor adjacent
+    c1/s:iron-bacteria 0.21/0.50  router-bound: output stops: lane ~c1/s/b2.L @(6.5,27.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4): c1/a/m0 (out iron-bacteria); bounds source 0.50, sink 21.00 (of 0.50), corridor adjacent
+    c1/s:bioflux 0.21/0.50  router-bound: output stops: lane ~c1/s/b2.L @(6.5,27.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4): c1/a/m0 (out iron-bacteria); bounds source 0.50, sink 21.00 (of 0.50), corridor adjacent
+    c1/s:nutrients 0.10/0.25  router-bound: output stops: lane ~c1/s/b2.L @(6.5,27.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4): c1/a/m0 (out iron-bacteria); bounds source 0.25, sink 21.00 (of 0.25), corridor adjacent
+    c2/s:iron-bacteria 0.00/0.50  router-bound: output stops: lane ~c2/s/b2.L @(6.5,24.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4): c2/a/m0 (out iron-bacteria); bounds source 0.50, sink 21.00 (of 0.50), corridor adjacent
+    c2/s:bioflux 0.00/0.50  router-bound: output stops: lane ~c2/s/b2.L @(6.5,24.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4): c2/a/m0 (out iron-bacteria); bounds source 0.50, sink 21.00 (of 0.50), corridor adjacent
+    c2/s:nutrients 0.00/0.25  router-bound: output stops: lane ~c2/s/b2.L @(6.5,24.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4): c2/a/m0 (out iron-bacteria); bounds source 0.25, sink 21.00 (of 0.25), corridor adjacent
+    f1/s:iron-ore 0.00/0.62  router-bound: full of other items: lane ~f1/s/b0.L @(6.5,23.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4); bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f1/p:iron-plate 0.00/0.62  router-bound: lane ~f1/s/b0.L @(6.5,23.5) carries 7.50/s of 5.03 required via f1/s:iron-ore (router-bound by full of other items); bounds source 0.62, sink 13.60 (of 0.62), corridor adjacent
+    f2/s:iron-ore 0.00/0.62  router-bound: full of other items: lane ~f2/s/b0.L @(6.5,20.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4); bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f2/p:iron-plate 0.00/0.62  router-bound: lane ~f2/s/b0.L @(6.5,20.5) carries 7.50/s of 5.03 required via f2/s:iron-ore (router-bound by full of other items); bounds source 0.62, sink 13.60 (of 0.62), corridor adjacent
+    f3/s:iron-ore 0.00/0.62  router-bound: full of other items: lane ~f3/s/b0.L @(6.5,17.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4); bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f3/p:iron-plate 0.00/0.62  router-bound: lane ~f3/s/b0.L @(6.5,17.5) carries 7.50/s of 5.03 required via f3/s:iron-ore (router-bound by full of other items); bounds source 0.62, sink 13.60 (of 0.62), corridor adjacent
+    f4/s:iron-ore 0.00/0.62  router-bound: full of other items: lane ~f4/s/b0.L @(6.5,14.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4); bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f4/p:iron-plate 0.00/0.62  router-bound: lane ~f4/s/b0.L @(6.5,14.5) carries 7.50/s of 5.03 required via f4/s:iron-ore (router-bound by full of other items); bounds source 0.62, sink 13.60 (of 0.62), corridor adjacent
+    f5/s:iron-ore 0.00/0.62  router-bound: full of other items: lane ~f5/s/b0.L @(6.5,11.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4); bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f5/p:iron-plate 0.00/0.62  router-bound: lane ~f5/s/b0.L @(6.5,11.5) carries 7.50/s of 5.03 required via f5/s:iron-ore (router-bound by full of other items); bounds source 0.62, sink 13.60 (of 0.62), corridor adjacent
+    f6/s:iron-ore 0.00/0.62  router-bound: full of other items: lane ~f6/s/b0.L @(6.5,8.5) at capacity (holds iron-bacteria 7.5, nutrients 7.4); bounds source 0.62, sink 32.10 (of 0.62), corridor adjacent
+    f6/p:iron-plate 0.00/0.62  router-bound: lane ~f6/s/b0.L @(6.5,8.5) carries 7.50/s of 5.03 required via f6/s:iron-ore (router-bound by full of other items); bounds source 0.62, sink 13.60 (of 0.62), corridor adjacent
+    sk/s:iron-bacteria 1.25/5.03 (nominal)  router-bound: hand ~sk/s/i0 @(7.5,45.5) carries 2.50/s of 5.63 required; bounds source inf, sink 14.80 (of 5.03), corridor adjacent
+  example:layout#1: 1 short
+    pipes:pipe 0.00/0.73  design-bound: upstream share, via fe:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.73, sink 7.40 (of 0.73), corridor adjacent
+  example:library-lines#1: 2 short
+    smelt/0/o:copper-ore 0.56/0.61  design-bound: output stops: what takes copper-plate past it gets all it asks (cable/0/a/m0, cable/1/a/m0, cable/2/a/m0); the net's other drivers put on more than their nominal share: smelt/0/w/m0 (out copper-plate); bounds source 0.61, sink 22.20 (of 0.30), corridor adjacent
+    smelt/0/c:coal 0.04/0.04  design-bound: output stops: what takes copper-plate past it gets all it asks (cable/0/a/m0, cable/1/a/m0, cable/2/a/m0); the net's other drivers put on more than their nominal share: smelt/0/w/m0 (out copper-plate); bounds source 0.04, sink 22.20 (of 0.02), corridor adjacent
+  example:mall#1: 5 short
+    cu:copper-plate 0.02/0.27  design-bound: upstream share, via fe:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.27, sink 11.10 (of 0.27), corridor >=15.0
+    cab:copper-cable 0.20/0.55  design-bound: upstream share, via fe:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.55, sink 44.40 (of 0.55), corridor >=15.0
+    circs:electronic-circuit 0.07/0.18  design-bound: upstream share, via fe:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.18, sink 44.40 (of 0.18), corridor >=15.0
+    inss:inserter 0.01/0.18  design-bound: upstream, via circs:electronic-circuit (design-bound by upstream share); bounds source 0.18, sink 14.80 (of 0.18), corridor adjacent
+    pipes:pipe 0.00/0.73  design-bound: upstream share, via fe:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.73, sink 14.80 (of 0.73), corridor >=15.0
+  example:mall-loop#1: 5 short
+    m3/s:iron-plate 0.50/1.00  router-bound: full of other items: lane ~m2/s/b0.L @(6.5,13.5) at capacity (holds copper-plate 5, iron-gear-wheel 2.5); bounds source 1.00, sink 21.00 (of 1.00), corridor adjacent
+    m3/s:iron-gear-wheel 0.50/1.00  router-bound: lane ~m2/s/b0.L @(6.5,13.5) carries 7.50/s of 0.00 required via m3/s:iron-plate (router-bound by full of other items); bounds source 1.00, sink 21.00 (of 1.00), corridor adjacent
+    m3/o:transport-belt 1.00/2.00  router-bound: lane ~m2/s/b0.L @(6.5,13.5) carries 7.50/s of 0.00 required via m3/s:iron-plate (router-bound by full of other items); bounds source 2.00, sink 13.60 (of 2.00), corridor adjacent
+    m4/s:iron-plate 0.00/1.00  router-bound: full of other items: lane ~m2/s/b0.L @(6.5,13.5) at capacity (holds copper-plate 5, iron-gear-wheel 2.5); bounds source 1.00, sink 32.10 (of 1.00), corridor adjacent
+    m4/o:pipe 0.00/1.00  router-bound: lane ~m2/s/b0.L @(6.5,13.5) carries 7.50/s of 0.00 required via m4/s:iron-plate (router-bound by full of other items); bounds source 1.00, sink 13.60 (of 1.00), corridor adjacent
+  example:plastic-cell#1: 6 short
+    line/0/c:coal 0.60/1.00  router-bound: output stops: hand ~line/0/p/i0 @(11.5,20.5) at capacity (holds plastic-bar 1.2): line/0/plant/m0 (out plastic-bar); bounds source 1.00, sink 44.40 (of 1.00), corridor >=15.0
+    line/1/c:coal 0.60/1.00  router-bound: output stops: hand ~line/1/p/i0 @(11.5,15.5) at capacity (holds plastic-bar 1.2): line/1/plant/m0 (out plastic-bar); bounds source 1.00, sink 44.40 (of 1.00), corridor >=15.0
+    line/2/c:coal 0.60/1.00  router-bound: output stops: hand ~line/2/p/i0 @(11.5,10.5) at capacity (holds plastic-bar 1.2): line/2/plant/m0 (out plastic-bar); bounds source 1.00, sink 44.40 (of 1.00), corridor >=15.0
+    line/3/c:coal 0.60/1.00  router-bound: output stops: hand ~line/3/p/i0 @(11.5,5.5) at capacity (holds plastic-bar 1.2): line/3/plant/m0 (out plastic-bar); bounds source 1.00, sink 44.40 (of 1.00), corridor >=15.0
+    plastic:plastic-bar 4.80/8.00  router-bound: hand ~plastic/i3 @(18.5,25.5) carries 2.50/s of 8.00 required; bounds source 8.00, sink 14.80 (of 8.00), corridor >=15.0
+    port line/0/p_out 7.50/8.00  design-bound: port width 7.50/s
+  example:power-shed#1: 21 short
+    field/0/labs/0/r:automation-science-pack 0.50/1.00  router-bound: driver short: machine red/c0 @(18.5,26.5) the driver puts out less than is asked, nothing holds it (holds automation-science-pack 1); bounds source 1.00, sink 33.30 (of 1.00), corridor adjacent
+    field/0/labs/1/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of automation-science-pack where 0.50 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/0/labs/1/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/0/labs/2/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of automation-science-pack where 0.50 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/0/labs/2/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/0/labs/3/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of automation-science-pack where 0.50 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/0/labs/3/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/0/labs/4/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of automation-science-pack where 0.50 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/0/labs/4/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/0/labs/5/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of automation-science-pack where 0.50 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 33.30 (of 0.08), corridor adjacent
+    field/0/labs/5/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/0/labs/0/r|field/0/labs/0/g/i0 @(28.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/0/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 33.30 (of 0.08), corridor adjacent
+    field/1/labs/1/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of automation-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/1/labs/1/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/1/labs/2/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of automation-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/1/labs/2/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/1/labs/3/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of automation-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/1/labs/3/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/1/labs/4/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of automation-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/1/labs/4/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 22.20 (of 0.08), corridor adjacent
+    field/1/labs/5/r:automation-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of automation-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 33.30 (of 0.08), corridor adjacent
+    field/1/labs/5/g:logistic-science-pack 0.00/0.08  router-bound: taken upstream: hand ~field/1/labs/0/r|field/1/labs/0/g/i0 @(37.5,23.5) takes 0.50/s of logistic-science-pack where 0.08 is asked, into field/1/labs/0/lab/m0 (holds automation-science-pack 0.5, logistic-science-pack 0.5); bounds source 0.08, sink 33.30 (of 0.08), corridor adjacent
+  example:red-chain#1: 33 short
+    chain/cua/2/o:copper-ore 0.72/1.88  router-bound: lane ~cu_/b9.L @(4.5,68.5) carries 7.50/s of 12.00 required; bounds source 1.88, sink 22.20 (of 1.88), corridor adjacent
+    chain/cua/3/o:copper-ore 0.00/1.19  router-bound: lane ~cu_/b9.L @(4.5,68.5) carries 7.50/s of 12.00 required; bounds source 1.19, sink 22.20 (of 1.19), corridor adjacent
+    chain/fea/0/o:iron-ore 0.00/1.22  router-bound: hand ~chain/ga/0/cu|chain/ga/0/fe/i0 @(26.5,33.5) carries 2.50/s of 4.16 required: chain/fea/0/f/m0 (out iron-plate) -> chain/ga/0/g/m0 (in copper-cable) via chain/ga/0/k:copper-cable (router-bound by upstream); bounds source 1.22, sink 33.30 (of 1.22), corridor adjacent
+    chain/fea/1/o:iron-ore 0.00/1.41  router-bound: hand ~chain/ga/0/cu|chain/ga/0/fe/i0 @(26.5,33.5) carries 2.50/s of 4.16 required: chain/fea/1/f/m0 (out iron-plate) -> chain/ga/0/g/m0 (in copper-cable) via chain/ga/0/k:copper-cable (router-bound by upstream); bounds source 1.41, sink 22.20 (of 1.41), corridor adjacent
+    chain/ga/0/cu:copper-plate 2.50/4.16  router-bound: hand ~chain/ga/0/cu|chain/ga/0/fe/i0 @(26.5,33.5) carries 2.50/s of 4.16 required; bounds source 4.16, sink 29.70 (of 4.16), corridor >=15.0
+    chain/ga/0/fe:iron-plate 2.07/3.44  router-bound: hand ~chain/ga/0/cu|chain/ga/0/fe/i0 @(26.5,33.5) carries 2.50/s of 4.16 required via chain/ga/0/k:copper-cable (router-bound by upstream); bounds source 3.44, sink 40.80 (of 3.44), corridor adjacent
+    chain/ga/0/k:copper-cable 6.20/10.31  router-bound: hand ~chain/ga/0/cu|chain/ga/0/fe/i0 @(26.5,33.5) carries 2.50/s of 4.16 required via chain/ga/0/cu:copper-plate (router-bound by hand); bounds source 10.31, sink 29.70 (of 10.31), corridor adjacent
+    chain/ga/1/cu:copper-plate 2.14/3.20  router-bound: full of other items: splitter ~chain/cu/s0.L @(6,40.5) at capacity (holds copper-ore 7.5); bounds source 3.20, sink 40.80 (of 3.20), corridor >=15.0
+    chain/ga/1/fe:iron-plate 1.58/2.65  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required via chain/ga/1/k:copper-cable (router-bound by upstream); bounds source 2.65, sink 29.70 (of 2.65), corridor adjacent
+    chain/ga/1/k:copper-cable 4.87/7.94  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required via chain/ga/1/cu:copper-plate (router-bound by full of other items); bounds source 7.94, sink 29.70 (of 7.94), corridor adjacent
+    chain/cur/0/o:copper-ore 0.00/0.85  router-bound: lane ~cu_/b9.L @(4.5,68.5) carries 7.50/s of 12.00 required; bounds source 0.85, sink 33.30 (of 0.85), corridor adjacent
+    chain/cur/1/o:copper-ore 0.00/0.98  router-bound: lane ~cu_/b9.L @(4.5,68.5) carries 7.50/s of 12.00 required; bounds source 0.98, sink 22.20 (of 0.98), corridor adjacent
+    chain/cu2/0/o:copper-ore 0.00/0.85  router-bound: lane ~cu_/b9.L @(4.5,68.5) carries 7.50/s of 12.00 required; bounds source 0.85, sink 33.30 (of 0.85), corridor adjacent
+    chain/cu2/1/o:copper-ore 0.01/0.98  router-bound: lane ~cu_/b9.L @(4.5,68.5) carries 7.50/s of 12.00 required; bounds source 0.98, sink 22.20 (of 0.98), corridor adjacent
+    chain/rp/red/1/g:electronic-circuit 0.58/1.59  router-bound: full of other items: splitter ~chain/cu/s0.L @(6,40.5) at capacity (holds copper-ore 7.5); bounds source 1.59, sink 29.70 (of 0.80), corridor adjacent
+    chain/rp/red/1/p:plastic-bar 0.58/1.59  router-bound: hand ~chain/pl/p1/p/li1 @(36.5,50.5) carries 1.20/s of 1.89 required; bounds source 1.59, sink 29.70 (of 0.80), corridor adjacent
+    chain/rp/red/1/cu:copper-plate 0.47/1.28  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required: chain/rp/red/1/c/m0 (out copper-cable) -> chain/rp/red/1/r1/m0 (in electronic-circuit) via chain/rp/red/1/g:electronic-circuit (router-bound by full of other items); bounds source 1.28, sink 37.20 (of 1.28), corridor >=15.0
+    chain/rp/red/1/k:copper-cable 1.17/3.19  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required via chain/rp/red/1/g:electronic-circuit (router-bound by full of other items); bounds source 3.19, sink 37.20 (of 3.19), corridor adjacent
+    chain/rp/red/2/g:electronic-circuit 0.00/1.49  router-bound: full of other items: splitter ~chain/cu/s0.L @(6,40.5) at capacity (holds copper-ore 7.5); bounds source 1.49, sink 29.70 (of 0.80), corridor adjacent
+    chain/rp/red/2/p:plastic-bar 0.00/1.49  router-bound: hand ~chain/pl/p1/p/li1 @(36.5,50.5) carries 1.20/s of 1.89 required; bounds source 1.49, sink 29.70 (of 0.80), corridor adjacent
+    chain/rp/red/2/cu:copper-plate 0.00/1.20  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required: chain/rp/red/2/c/m0 (out copper-cable) -> chain/rp/red/2/r1/m0 (in electronic-circuit) via chain/rp/red/2/g:electronic-circuit (router-bound by full of other items); bounds source 1.20, sink 37.20 (of 1.20), corridor >=15.0
+    chain/rp/red/2/k:copper-cable 0.00/2.98  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required via chain/rp/red/2/g:electronic-circuit (router-bound by full of other items); bounds source 2.98, sink 37.20 (of 2.98), corridor adjacent
+    chain/rp/red2/1/g:electronic-circuit 0.58/1.49  router-bound: full of other items: splitter ~chain/cu/s0.L @(6,40.5) at capacity (holds copper-ore 7.5); bounds source 1.49, sink 29.70 (of 0.80), corridor adjacent
+    chain/rp/red2/1/p:plastic-bar 0.58/1.49  router-bound: hand ~chain/pl/p1/p/li1 @(36.5,50.5) carries 1.20/s of 1.89 required; bounds source 1.49, sink 29.70 (of 0.80), corridor adjacent
+    chain/rp/red2/1/cu:copper-plate 0.47/1.20  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required: chain/rp/red2/1/c/m0 (out copper-cable) -> chain/rp/red2/1/r1/m0 (in electronic-circuit) via chain/rp/red2/1/g:electronic-circuit (router-bound by full of other items); bounds source 1.20, sink 37.20 (of 1.20), corridor >=15.0
+    chain/rp/red2/1/k:copper-cable 1.17/2.98  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required via chain/rp/red2/1/g:electronic-circuit (router-bound by full of other items); bounds source 2.98, sink 37.20 (of 2.98), corridor adjacent
+    chain/pl/p1/c:coal 1.57/1.60  router-bound: output stops: hand ~chain/pl/p1/p/li1 @(36.5,50.5) at capacity (holds plastic-bar 1.2): chain/pl/p1/m2/m0 (out plastic-bar); bounds source 1.60, sink 40.80 (of 0.80), corridor adjacent
+    chain/pl/p2/c:coal 0.35/1.60  router-bound: splitter ~chain/cu/s0.L @(6,40.5) carries 7.50/s of 12.00 required: chain/pl/p2/m1/m0 (out plastic-bar) -> chain/rp/red/1/r2/m0 (in electronic-circuit) via chain/rp/red/1/g:electronic-circuit (router-bound by full of other items); bounds source 1.60, sink 40.80 (of 0.80), corridor adjacent
+    red_a:advanced-circuit 1.40/2.83  router-bound: full of other items: splitter ~chain/cu/s0.L @(6,40.5) at capacity (holds copper-ore 7.5); bounds source 2.83, sink 14.80 (of 2.83), corridor >=15.0
+    red_b:advanced-circuit 1.40/1.84  router-bound: full of other items: splitter ~chain/cu/s0.L @(6,40.5) at capacity (holds copper-ore 7.5); bounds source 1.84, sink 14.80 (of 1.84), corridor >=15.0
+    port chain/ga/0/g_out 7.50/7.54  design-bound: port width 7.50/s
+    port chain/rp/gp_in 7.50/7.54  design-bound: port width 7.50/s
+    port chain/rp/gp_in 7.50/7.54  design-bound: port width 7.50/s
+  example:shape#2: 2 short
+    m/fe:iron-plate 0.86/4.00  router-bound: hand ~feed/i0 @(0.5,5.5) carries 0.86/s of 4.00 required; bounds source 4.00, sink 40.70 (of 2.00), corridor adjacent
+    s/x:iron-gear-wheel 0.43/2.00  router-bound: full of other items: hand ~feed/i0 @(0.5,5.5) at capacity (holds iron-plate 0.86); bounds source 2.00, sink 14.80 (of 2.00), corridor adjacent
+  test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows#1: 22 short
+    fe:iron-plate 2.50/4.00  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required; bounds source 4.00, sink 13.60 (of 4.00), corridor adjacent
+    products:underground-belt 0.01/0.11  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.11, sink 11.10 (of 0.11), corridor >=15.0
+    products:transport-belt 0.00/0.28  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via gxo:iron-gear-wheel (router-bound by upstream); bounds source 0.28, sink 11.10 (of 0.28), corridor >=15.0
+    products:pipe 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 11.10 (of 0.14), corridor >=15.0
+    products:pipe-to-ground 0.00/0.03  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.03, sink 11.10 (of 0.03), corridor >=15.0
+    products:splitter 0.00/0.03  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.03, sink 11.10 (of 0.03), corridor >=15.0
+    products:assembling-machine-1 0.00/0.03  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.03, sink 11.10 (of 0.03), corridor >=15.0
+    products:electric-mining-drill 0.00/0.03  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.03, sink 11.10 (of 0.03), corridor >=15.0
+    gao:iron-gear-wheel 0.01/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required: yb/m0 (out transport-belt) -> yu/m0 (in iron-plate) via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 37.20 (of 0.14), corridor adjacent
+    ybo:transport-belt 0.03/0.28  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.28, sink 29.70 (of 0.28), corridor adjacent
+    gxo:iron-gear-wheel 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 29.70 (of 0.14), corridor adjacent
+    p2o:pipe 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 28.50 (of 0.14), corridor adjacent
+    gso:iron-gear-wheel 0.00/0.06  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.06, sink 29.70 (of 0.06), corridor adjacent
+    yb2o:transport-belt 0.00/0.11  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.11, sink 37.20 (of 0.11), corridor adjacent
+    cso:electronic-circuit 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 37.20 (of 0.14), corridor adjacent
+    kso:copper-cable 0.00/0.42  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.42, sink 37.20 (of 0.42), corridor adjacent
+    gdo:iron-gear-wheel 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 29.70 (of 0.14), corridor adjacent
+    cco:electronic-circuit 0.00/0.08  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.08, sink 37.20 (of 0.08), corridor adjacent
+    kco:copper-cable 0.00/0.25  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.25, sink 29.70 (of 0.25), corridor adjacent
+    geo:iron-gear-wheel 0.00/0.14  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.14, sink 29.70 (of 0.14), corridor adjacent
+    cdo:electronic-circuit 0.00/0.08  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.08, sink 37.20 (of 0.08), corridor adjacent
+    kdo:copper-cable 0.00/0.25  router-bound: hand ~fe/i1 @(24.5,7.5) carries 2.50/s of 3.86 required via fe:iron-plate (router-bound by hand); bounds source 0.25, sink 37.20 (of 0.25), corridor adjacent
+  test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters#1: 14 short
+    cu:copper-plate 0.40/0.73  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.73, sink 13.60 (of 0.73), corridor >=15.0
+    cabr:copper-cable 0.00/0.76  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.76, sink 42.00 (of 0.76), corridor adjacent
+    gr3o:iron-gear-wheel 0.00/0.25  design-bound: held by another input, via cro:electronic-circuit (design-bound by upstream share); bounds source 0.25, sink 42.00 (of 0.25), corridor adjacent
+    glo:iron-gear-wheel 0.00/0.03  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.03, sink 43.20 (of 0.03), corridor adjacent
+    cro:electronic-circuit 0.00/0.25  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.25, sink 43.20 (of 0.25), corridor adjacent
+    ybo:transport-belt 0.44/0.47  design-bound: upstream share, via few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.47, sink 42.00 (of 0.47), corridor adjacent
+    yso:splitter 0.00/0.03  design-bound: held by another input, via cro:electronic-circuit (design-bound by upstream share); bounds source 0.05, sink 40.80 (of 0.03), corridor adjacent
+    rso:fast-splitter 0.00/0.03  design-bound: upstream, via cro:electronic-circuit (design-bound by upstream share); bounds source 0.03, sink 12.40 (of 0.03), corridor adjacent
+    inso:inserter 0.00/0.06  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.06, sink 42.00 (of 0.06), corridor adjacent
+    finso:fast-inserter 0.00/0.03  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.03, sink 12.40 (of 0.03), corridor adjacent
+    linso:long-handed-inserter 0.00/0.03  design-bound: upstream share, via fem:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.03, sink 12.40 (of 0.03), corridor adjacent
+    asmo:assembling-machine-1 0.03/0.06  design-bound: upstream share, via gio:iron-gear-wheel reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.06, sink 12.40 (of 0.06), corridor adjacent
+    pipeo:pipe 0.00/0.24  design-bound: upstream share, via few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.24, sink 28.50 (of 0.24), corridor adjacent
+    ptgo:pipe-to-ground 0.00/0.05  design-bound: upstream share, via few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share; bounds source 0.05, sink 12.40 (of 0.05), corridor adjacent
+  test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split#2: 55 short
+    iron/ore:iron-ore 0.00/5.00  design-bound: not placed: its drivers iron/mine/m0, iron/mine/m1, iron/mine/m2 stand nowhere in the layout: no route can reach them; bounds source 5.00, sink 6.20 (of 0.31), corridor n/a
+    copper/ore:copper-ore 0.00/1.34  design-bound: not placed: its drivers copper/mine/m0, copper/mine/m1, copper/mine/m2 stand nowhere in the layout: no route can reach them; bounds source 1.34, sink inf, corridor n/a
+    oil/sulf_x:sulfur 0.00/0.02  design-bound: not placed: its drivers oil/sulfx/m0 stand nowhere in the layout: no route can reach them; bounds source 0.02, sink inf, corridor n/a
+    oil/boom:explosives 0.00/0.04  design-bound: not placed: its drivers oil/expl/m0 stand nowhere in the layout: no route can reach them; bounds source 0.04, sink inf, corridor n/a
+    mall/m_cable:copper-cable 0.00/0.01  design-bound: not placed: its drivers mall/cable_i/m0 stand nowhere in the layout: no route can reach them; bounds source 0.01, sink 44.40 (of 0.01), corridor n/a
+    mall/m_stick:iron-stick 0.00/0.01  design-bound: held by another input, via mall/m_cable:copper-cable (design-bound by not placed); bounds source 0.01, sink 44.40 (of 0.01), corridor >=15.0
+    mall/m_belt:transport-belt 0.00/0.01  design-bound: upstream, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.01, sink 44.40 (of 0.01), corridor >=15.0
+    mall/m_ins:inserter 0.00/0.01  design-bound: upstream, via mall_circ:electronic-circuit (design-bound by not placed); bounds source 0.01, sink 44.40 (of 0.01), corridor adjacent
+    mall/m_pipe:pipe 0.00/0.01  design-bound: held by another input, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.01, sink 44.40 (of 0.01), corridor adjacent
+    mall/m_chest:steel-chest 0.00/0.00  design-bound: not placed: its drivers mall/schest_i/m0 stand nowhere in the layout: no route can reach them; bounds source 0.00, sink 44.40 (of 0.00), corridor n/a
+    iron_fuel:coal 0.00/0.36  design-bound: not placed: its drivers coal/for_iron/m0, coal/for_iron/m1 stand nowhere in the layout: no route can reach them; bounds source 0.36, sink 6.20 (of 0.02), corridor n/a
+    copper_fuel:coal 0.00/0.10  design-bound: not placed: its drivers coal/for_copper/m0 stand nowhere in the layout: no route can reach them; bounds source 0.10, sink inf, corridor n/a
+    steel_fuel:coal 0.00/0.06  design-bound: not placed: its drivers coal/for_steel/m0 stand nowhere in the layout: no route can reach them; bounds source 0.06, sink 6.20 (of 0.01), corridor n/a
+    oil_coal:coal 0.00/0.11  design-bound: not placed: its drivers coal/for_oil/m0 stand nowhere in the layout: no route can reach them; bounds source 0.11, sink inf, corridor n/a
+    iron_plate:iron-plate 0.00/5.00  design-bound: upstream, via iron_fuel:coal (design-bound by not placed); bounds source 5.00, sink 94.80 (of 5.00), corridor >=15.0
+    copper_plate:copper-plate 0.00/1.34  design-bound: not placed: its drivers copper/smelt/m0, copper/smelt/m1, copper/smelt/m2 stand nowhere in the layout: no route can reach them; bounds source 1.34, sink 44.40 (of 0.00), corridor n/a
+    steel_plate:steel-plate 0.00/0.16  design-bound: not placed: its consumers engines/m0, engines/m1, engines/m2 stand nowhere in the layout: no route can reach them; bounds source 0.16, sink 54.80 (of 0.16), corridor n/a
+    stone_:stone 0.00/0.10  design-bound: not placed: its drivers stone/mine/m0, stone/mine/m1, stone/mine/m2 stand nowhere in the layout: no route can reach them; bounds source 2.00, sink 44.40 (of 0.10), corridor n/a
+    gear:iron-gear-wheel 0.00/0.94  design-bound: not placed: its consumers red/m0, red/m1, red/m2 stand nowhere in the layout: no route can reach them; bounds source 0.94, sink 59.70 (of 0.94), corridor n/a
+    cable_:copper-cable 0.00/1.81  design-bound: not placed: its drivers cable/m0, cable/m1, cable/m2 stand nowhere in the layout: no route can reach them; bounds source 1.81, sink 22.30 (of 0.73), corridor n/a
+    circuit:electronic-circuit 0.00/0.49  design-bound: not placed: its consumers adv/m0, adv/m1, adv/m2 stand nowhere in the layout: no route can reach them; bounds source 0.49, sink 42.20 (of 0.49), corridor n/a
+    belt:transport-belt 0.00/0.31  design-bound: not placed: its consumers green/m0, green/m1, green/m2 stand nowhere in the layout: no route can reach them; bounds source 0.31, sink 32.20 (of 0.31), corridor n/a
+    inserter_:inserter 0.00/0.31  design-bound: not placed: its consumers green/m0, green/m1, green/m2 stand nowhere in the layout: no route can reach them; bounds source 0.31, sink 29.70 (of 0.31), corridor n/a
+    pipe:pipe 0.00/0.09  design-bound: not placed: its consumers engines/m0, engines/m1, engines/m2 stand nowhere in the layout: no route can reach them; bounds source 0.09, sink 34.70 (of 0.09), corridor n/a
+    engine:engine-unit 0.00/0.04  design-bound: not placed: its drivers engines/m0, engines/m1, engines/m2 stand nowhere in the layout: no route can reach them; bounds source 0.04, sink inf, corridor n/a
+    advc:advanced-circuit 0.00/0.09  design-bound: not placed: its drivers adv/m0, adv/m1, adv/m2 stand nowhere in the layout: no route can reach them; bounds source 0.09, sink 44.40 (of 0.02), corridor n/a
+    plastic:plastic-bar 0.00/0.17  design-bound: not placed: its drivers oil/plast/m0 stand nowhere in the layout: no route can reach them; bounds source 0.17, sink inf, corridor n/a
+    sulfur:sulfur 0.00/0.02  design-bound: not placed: its drivers oil/sulf/m0 stand nowhere in the layout: no route can reach them; bounds source 0.02, sink inf, corridor n/a
+    packs:automation-science-pack 0.00/0.43  design-bound: not placed: its drivers red/m0, red/m1, red/m2 stand nowhere in the layout: no route can reach them; bounds source 0.43, sink inf, corridor n/a
+    packs:logistic-science-pack 0.00/0.31  design-bound: not placed: its drivers green/m0, green/m1, green/m2 stand nowhere in the layout: no route can reach them; bounds source 0.31, sink inf, corridor n/a
+    blue_packs:chemical-science-pack 0.00/0.04  design-bound: not placed: its drivers blue/m0, blue/m1, blue/m2 stand nowhere in the layout: no route can reach them; bounds source 0.04, sink inf, corridor n/a
+    magazines:firearm-magazine 0.00/0.20  design-bound: not placed: its consumers mags_chest/c0 stand nowhere in the layout: no route can reach them; bounds source 0.20, sink 59.70 (of 0.20), corridor n/a
+    mines:land-mine 0.00/0.09  design-bound: not placed: its drivers oil/mine/m0 stand nowhere in the layout: no route can reach them; bounds source 0.09, sink inf, corridor n/a
+    mall_gear:iron-gear-wheel 0.00/0.13  design-bound: upstream, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.13, sink 34.70 (of 0.13), corridor >=15.0
+    mall_circ:electronic-circuit 0.00/0.10  design-bound: not placed: its drivers circ_tap/c0 stand nowhere in the layout: no route can reach them; bounds source 0.10, sink 44.40 (of 0.04), corridor n/a
+    mall_out:stone-furnace 0.00/0.02  design-bound: upstream, via stone_:stone (design-bound by not placed); bounds source 0.02, sink 14.80 (of 0.02), corridor >=15.0
+    mall_out:gun-turret 0.00/0.00  design-bound: upstream, via copper_plate:copper-plate (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:medium-electric-pole 0.00/0.00  design-bound: upstream, via mall/m_cable:copper-cable (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:steel-chest 0.00/0.00  design-bound: upstream, via steel_plate:steel-plate (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:roboport 0.00/0.00  design-bound: upstream, via advc:advanced-circuit (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:storage-chest 0.00/0.00  design-bound: upstream, via advc:advanced-circuit (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:requester-chest 0.00/0.00  design-bound: upstream, via advc:advanced-circuit (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:repair-pack 0.00/0.02  design-bound: upstream, via mall_circ:electronic-circuit (design-bound by not placed); bounds source 0.02, sink 14.80 (of 0.02), corridor >=15.0
+    mall_out:assembling-machine-1 0.00/0.01  design-bound: upstream, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.01, sink 14.80 (of 0.01), corridor >=15.0
+    mall_out:electric-mining-drill 0.00/0.00  design-bound: upstream, via mall_circ:electronic-circuit (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:inserter 0.00/0.01  design-bound: upstream, via mall_circ:electronic-circuit (design-bound by not placed); bounds source 0.01, sink 14.80 (of 0.01), corridor >=15.0
+    mall_out:fast-inserter 0.00/0.00  design-bound: upstream, via mall_circ:electronic-circuit (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:long-handed-inserter 0.00/0.00  design-bound: upstream, via mall/m_ins:inserter (design-bound by upstream); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:splitter 0.00/0.00  design-bound: upstream, via mall_circ:electronic-circuit (design-bound by not placed); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:underground-belt 0.00/0.00  design-bound: upstream, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.00, sink 14.80 (of 0.00), corridor adjacent
+    mall_out:transport-belt 0.00/0.01  design-bound: upstream, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.01, sink 14.80 (of 0.01), corridor >=15.0
+    mall_out:iron-gear-wheel 0.00/0.01  design-bound: upstream, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.01, sink 14.80 (of 0.01), corridor >=15.0
+    mall_out:pipe-to-ground 0.00/0.00  router-bound: driver short: machine iron/smelt/m15 @(61,9) the driver puts out less than is asked (in coal, in iron-ore); bounds source 0.00, sink 14.80 (of 0.00), corridor >=15.0
+    mall_out:pipe 0.00/0.01  design-bound: upstream, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.01, sink 14.80 (of 0.01), corridor >=15.0
+    mall_out:iron-chest 0.00/0.01  design-bound: upstream, via iron_plate:iron-plate (design-bound by upstream); bounds source 0.01, sink 14.80 (of 0.01), corridor >=15.0
+  test_route_units.UnitsTest.test_a_world_net_never_lifts_a_module_it_only_runs_beside#2: 1 short
+    top:copper-plate 0.00/1.00  router-bound: not routed: the router failed the net: made to fail; bounds source 1.00, sink 7.40 (of 1.00), corridor >=15.0
+  test_smelter_array.RatesTest.test_a_25th_per_column_starves#1: 3 short
+    ore_:iron-ore 15.00/15.62  router-bound: lane ~ore_/b9.R @(1.5,12.5) carries 7.50/s of 7.81 required; bounds source 15.62, sink 13.26 (of 0.31), corridor >=30.0
+    fuel:coal 1.08/1.12  design-bound: output stops: designed lane smelt/out0u0.L @(9.5,62.5) at capacity (holds iron-plate 7.5): smelt/m0 (out iron-plate); bounds source 1.12, sink 13.26 (of 0.02), corridor >=15.0
+    plates:iron-plate 15.00/15.62  router-bound: splitter ~plates/s0.R @(9,93.5) carries 7.50/s of 7.81 required; bounds source 15.62, sink 14.80 (of 2.23), corridor >=30.0
+  fk:tests\data\line11.fk#1: 10 short
+    fe_:iron-plate 2.50/4.00  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required; bounds source 4.00, sink 11.10 (of 4.00), corridor adjacent
+    cu_:copper-plate 0.00/1.41  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required: cab/m0 (out copper-cable) -> ci/m0 (in iron-plate) via fe_:iron-plate (router-bound by hand); bounds source 1.41, sink 13.60 (of 1.41), corridor adjacent
+    gw:iron-gear-wheel 0.50/0.66  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required via fe_:iron-plate (router-bound by hand); bounds source 0.66, sink 42.00 (of 0.66), corridor >=15.0
+    kc:copper-cable 0.00/1.98  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required via fe_:iron-plate (router-bound by hand); bounds source 1.98, sink 37.20 (of 1.98), corridor adjacent
+    circ:electronic-circuit 0.00/0.66  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required via fe_:iron-plate (router-bound by hand); bounds source 0.66, sink 37.20 (of 0.66), corridor adjacent
+    k2:copper-cable 0.00/0.84  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required via circ:electronic-circuit (router-bound by upstream); bounds source 0.84, sink 37.20 (of 0.84), corridor adjacent
+    o1:inserter 0.00/0.08  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required via circ:electronic-circuit (router-bound by upstream); bounds source 0.08, sink 13.60 (of 0.08), corridor adjacent
+    o3:electric-mining-drill 0.00/0.02  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required via gw:iron-gear-wheel (router-bound by upstream); bounds source 0.02, sink 13.60 (of 0.02), corridor adjacent
+    o4:assembling-machine-1 0.00/0.08  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required via circ:electronic-circuit (router-bound by upstream); bounds source 0.08, sink 13.60 (of 0.08), corridor adjacent
+    o6:small-lamp 0.00/0.28  router-bound: hand ~fe_/i0 @(0.5,1.5) carries 2.50/s of 4.00 required via circ:electronic-circuit (router-bound by upstream); bounds source 0.28, sink 13.60 (of 0.28), corridor adjacent
+
+60/82 builds at full rate; root shortfalls: 73 design-bound, 109 router-bound; following from them: 64 design, 80 router; router-bound roots that name no element: 0
+(the judge took 36.3 s of it)
+
+67.7 s
+wrote C:/Users/Admin/AppData/Local/Temp/claude/s/166226002054/scratchpad/base430.json
+
+real	1m9.392s
+user	0m0.030s
+sys	0m0.015s

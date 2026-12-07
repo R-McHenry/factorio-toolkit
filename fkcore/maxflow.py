@@ -54,6 +54,10 @@ class Flow:
     through: dict = field(default_factory=dict)   # key -> items/s through it
     lane_S: set = field(default_factory=set)      # with ``lanes``: (node id, 0 | 1) reached
     lane_T: set = field(default_factory=set)      # with ``lanes``: (node id, 0 | 1) that reach
+    #: 5.0 (the unit judge's cut): ``cut`` as elements, in its order: (key, lane, kind, tile,
+    #: items/s it carries). kind: hand | lane | splitter (one half's lane) | belt (a whole run,
+    #: without ``lanes``; with them, both lanes of one belt on the cut are one belt element)
+    elements: list = field(default_factory=list)
 
     @property
     def short(self):
@@ -187,17 +191,45 @@ def solve(ents, cat, supply, take, demand=None, unbounded=False, hand=1, lane=No
     def name_of(n):
         return f"{n[0]}:{n[1]}" if lanes and n[1] else key_of(n)
 
-    cut = []
+    def element(n, carries):
+        k = key_of(n)
+        g = lg.graph.nodes[k]
+        kind = "hand" if g.kind == "inserter" else "splitter" if g.kind == "splitter" else \
+            ("lane" if lanes else "belt")
+        return (k, n[1] if lanes else "", kind, (int(g.x // 1), int(g.y // 1)), carries)
+
+    cut, elements = [], []
     for n in sorted(cap, key=str):
         k = key_of(n)
         if (n, 0) in S and (n, 1) not in S and k in lg.graph.nodes \
                 and lg.graph.nodes[k].kind in ("transport-belt", "underground-belt", "splitter",
                                                "inserter"):
             cut.append(name_of(n))
+            elements.append(element(n, cap[n]))
     for (a, b) in sorted(edges, key=str):
         if (a, 1) in S and (b, 0) not in S and edges[(a, b)] < _BIG / 2 and \
                 name_of(b) not in cut:
             cut.append(f"{name_of(a)}>{name_of(b)}")
+            ka = key_of(a)
+            at = a if ka in lg.graph.nodes and lg.graph.nodes[ka].kind == "splitter" else b
+            if key_of(at) in lg.graph.nodes:
+                elements.append(element(at, edges[(a, b)]))
+    if lanes:                          # both lanes of one belt on the cut: the belt is the element
+        both = {}
+        for el in elements:
+            if el[2] == "lane":
+                both.setdefault(el[0], []).append(el)
+        whole = {k: (k, "", "belt", rows[0][3], sum(r[4] for r in rows))
+                 for k, rows in both.items() if len(rows) == 2}
+        seen, merged = set(), []
+        for el in elements:
+            if el[2] == "lane" and el[0] in whole:
+                if el[0] not in seen:
+                    seen.add(el[0])
+                    merged.append(whole[el[0]])
+                continue
+            merged.append(el)
+        elements = merged
     through = {}
     for n in cap:
         k = key_of(n)
@@ -210,7 +242,7 @@ def solve(ents, cat, supply, take, demand=None, unbounded=False, hand=1, lane=No
         T = {(key_of(n), side) for n, side in lane_T}
     value = min(flow, _BIG)
     return Flow(value if value < _BIG / 2 else INF, demand, lane, cut, S, T, through, lane_S,
-                lane_T)
+                lane_T, elements)
 
 
 def rates_of(flat, net):
