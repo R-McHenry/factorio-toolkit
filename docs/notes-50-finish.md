@@ -2701,3 +2701,25 @@ the router meets it. plastic-cell is at full rate, 0 rows.
     into (tight frames, or the mask's entries); none of those rows is short today.
   - "port line/0/p_out 7.50/8.00 design-bound: port width 7.50/s" (seen with thru off): a
     port that is one belt carries 15/s; the row's bound is one lane's. Not touched.
+
+## Target 2: 8. Stale test name in the gate's made-to-fail list (1)
+
+- **Diagnosis checked.** `tools/route_done.py` `ASKED_TO_FAIL` named
+  `test_route_units.UnitsTest.test_a_world_net_never_lifts_a_module_it_only_runs_beside`; W10
+  renamed the test to `test_a_world_net_that_fails_lifts_nothing` (it still makes `top` fail:
+  "made to fail"). The key no longer matched, so `top` counted as a failed net (target 1) and
+  as a router root (target 2).
+- **Done.** The key renamed. Not a router or classifier change: `compiled.ROUTER` and the
+  kernel are untouched. New test `tests.test_route_done.DistancesTest.
+  test_every_made_to_fail_key_names_a_test_in_the_tree` reads the test files (ast, no import)
+  and holds that each key's test exists, so the next rename shows up there.
+- **Numbers** (the kept run at 617c0c7, `route_done.py --tally ... --bench ...`, no routing):
+  nets 1 -> 0 (985 of 988 routed, 3 made to fail by their tests, was 2); router-bound
+  49 -> 48 (49 roots in the tally, was 50; 1 in the bench; 31 places, was 32; 2 with a
+  reason). Carriers 6, bench 0, bridges 0 as before.
+- **Ran:** import check, `tests.test_route_done` (the module, under a second). Not run: the
+  suite, `router_tests.py`, the tally.
+- **Left as is.** The old name in `tools/baselines/route_engines-4.3.0-carriers.json` (the
+  4.3.0 baseline's own source names, made at `cf7bdb6`) and in the older notes
+  (`notes-50-bench.md`, `notes-50-integ.md`): history. Whether target 3 matches tally sources
+  to that baseline by test name was not looked into; it compares the examples.

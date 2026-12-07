@@ -75,8 +75,7 @@ BRIDGES = ("_lane_na", "_lane_later", "_lanes_first", "_old_with_links", "_direc
 ASKED_TO_FAIL = {
     ("test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again", "plates"),
     ("test_route.SmallTest.test_an_unreachable_net_fails_with_a_reason", "plate"),
-    ("test_route_units.UnitsTest.test_a_world_net_never_lifts_a_module_it_only_runs_beside",
-     "top"),
+    ("test_route_units.UnitsTest.test_a_world_net_that_fails_lifts_nothing", "top"),
 }
 
 

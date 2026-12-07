@@ -92,6 +92,18 @@ class DistancesTest(unittest.TestCase):
         self.assertEqual((d["n"], d["of"], d["asked"]), (3, 3, 1))
         self.assertEqual(d["failed"], ["example:a#1 y: no way"])
 
+    def test_every_made_to_fail_key_names_a_test_in_the_tree(self):
+        # a renamed test left its old key behind once: its net counted as a failed net and as
+        # a router-bound root. The tree is read, nothing is imported
+        import ast
+        for source, _net in sorted(route_done.ASKED_TO_FAIL):
+            mod, cls, name = source.split(".")
+            with open(os.path.join(ROOT, "tests", mod + ".py"), encoding="utf-8") as f:
+                tree = ast.parse(f.read())
+            tests = {n.name for c in tree.body if isinstance(c, ast.ClassDef) and c.name == cls
+                     for n in c.body if isinstance(n, ast.FunctionDef)}
+            self.assertIn(name, tests, source)
+
     def test_router_bound_roots_are_counted_and_a_reason_takes_one_out(self):
         rows = [row("a"), row("b", by="upstream"), row("c", verdict="design"),
                 row("d", key="~a/i0"), row("e", by="not routed", key=None)]
