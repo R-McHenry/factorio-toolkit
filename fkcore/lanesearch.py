@@ -604,10 +604,14 @@ class LaneTree:
         preds = self.preds()
         content = {s: self.lanes[s] for s in self.rides if s in self.lanes}
         drops = {}
+        ride_tiles = {(s[0], s[1]) for s in self.rides}
+        orphan = False
         for q, _n, _d, _k, tile in self.drops:
-            for s in self.tiles().get(tile, ()):
-                if isinstance(s, tuple):
-                    drops.setdefault(s, []).append(q)
+            held = [s for s in self.tiles().get(tile, ()) if isinstance(s, tuple)]
+            for s in held:
+                drops.setdefault(s, []).append(q)
+            if tile not in ride_tiles and not any(s[0] != "ins" for s in held):
+                orphan = True              # a hand dropping onto no belt of the tree
         ok = True
         every = self.states()
         for _round in range(len(every) + 3):
@@ -664,6 +668,7 @@ class LaneTree:
                 break
         for s in every:
             self.lanes[s] = content.get(s, self.lanes.get(s, (EMPTY, EMPTY)))
+        ok = ok and not orphan
         self.lost = not ok
         return ok
 
@@ -2198,6 +2203,9 @@ def _detach_driver(tree, n, goals):
     for s, mv in tree.succ.items():
         if s not in states and any(c in states for c in _children(mv)):
             return None                    # another driver's belt runs into this one's
+    tiles = {(s[0], s[1]) for s in states}
+    if any(d_[4] in tiles for d_ in tree.drops if d_ not in drops):
+        return None                        # another driver's hand drops onto this one's belt
     t = tree.copy()
     for c in states:
         for d_ in (t.succ, t.lanes, t.roots, t.sink_at, t.edir_at, t.terminal, t.feeds_in):
