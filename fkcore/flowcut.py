@@ -1221,12 +1221,17 @@ class UnitJudge:
                      row.get("port") if row["basis"] == "boundary" else None, _public(row))
 
 
-def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, bounds=None, margin=None,
-               failed=None, name=None, rr=None, checks=None, model=None, hand=1, bulk_hand=1):
+def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bounds=None,
+               margin=None, failed=None, name=None, rr=None, checks=None, model=None, hand=1,
+               bulk_hand=1):
     """The flow judge over one unit (the module's doc) -> ``UnitJudge``.
 
-    ``unit``: a sealed module's path, "" the top level (every entity, no boundary), None the
-    whole layout exactly as ``routed.solve(flat, lay, cat)`` (``analyse``). ``ents``: entities
+    ``unit``: a sealed module's path, "" the top level, None the whole layout exactly as
+    ``routed.solve(flat, lay, cat)`` (``analyse``). A unit is judged over its own entities: the
+    sealed units inside it are left out, their ports part of its boundary (a nested unit's
+    in-port takes what the design asks through it, its out-port brings it), so the judge costs
+    what the unit itself holds. ``inner=True`` judges it with everything sealed inside it (unit
+    "" is then every entity and no boundary: the whole layout's flows). ``ents``: entities
     laid over the layout's by key (the carriers of a route not written to ``lay`` yet).
     ``ctx``: the build's ``RouteCtx`` (kept on the judge for the ladder; the judge reads no
     setting from it: one judge for every setting). ``bounds``: the box the corridor bound cuts
@@ -1239,7 +1244,7 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, bounds=None, mar
             rr = routed.solve(flat, lay, cat, model, hand=hand, bulk_hand=bulk_hand)
         else:
             rr = routed.solve(flat, lay, cat, model, hand=hand, bulk_hand=bulk_hand,
-                              unit=unit or "", ents=ents)
+                              unit=unit or "", ents=ents, inner=inner)
     if checks is None:
         _lines, checks = routed.report(rr, name)
     if bounds is None and unit:
@@ -1250,7 +1255,9 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, bounds=None, mar
             bounds = None
     cx = _Ctx(flat, rr.lay, cat, rr, bounds, 4 if margin is None else margin)
     cx.failed = dict(failed or {})
-    nets = None if unit is None else [n for n in flat.nets if routed.in_unit(n, unit)]
+    pre = tuple(c + "/" for c in (rr.skip or ()))
+    nets = None if unit is None else [n for n in flat.nets if routed.in_unit(n, unit)
+                                      and not (pre and n.startswith(pre))]
     j = UnitJudge(flat, cat, rr, unit, nets, cx, checks)
     j.route_ctx = ctx
     for net in (flat.nets if nets is None else nets):

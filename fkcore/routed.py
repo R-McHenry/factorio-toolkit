@@ -71,7 +71,9 @@ class Routed:
     unit: str = None              # the sealed unit this is the solve of (``solve(unit=)``), ""
     #                               the top level with every entity, None the whole layout
     ports: dict = None            # a unit's boundary: port key -> {item: ("in" | "out", items/s
-    #                               the design asks through it)}; its node is (port key, "")
+    #                               the design asks through it)}; its node is (port key, "").
+    #                               "in": items come into the solve by it
+    skip: tuple = ()              # the sealed units inside it that were left out (``inner``)
 
     def nodes_of(self, net):
         """The connectors that carry ``net``: its lanes (one of a pair's belts, both of a V1
@@ -121,8 +123,10 @@ def _fluid_bound(model, key, cat):
     return b is not None and b[0] in ("in", "out") and b[1] is not None and cat.is_fluid(b[1])
 
 
-def _ends(flat, lay, cat, model, lg):
-    """(machines, supply, demand, base) of the netlist's machines the layout holds."""
+def _ends(flat, lay, cat, model, lg, nominal=False):
+    """(machines, supply, demand, base) of the netlist's machines the layout holds. ``nominal``
+    (a unit behind its ports): a machine runs at V1's nominal utilization at most, as the ports
+    bring and take the nominal flows; without it, at its duty (flat out)."""
     machines, supply, demand, base = {}, {}, {}, {}
     fed = {}
     for (key, item), nets in flat._in_hold.items():
@@ -152,7 +156,7 @@ def _ends(flat, lay, cat, model, lg):
                 base[key] = 1.0
             continue
         share = m.duty
-        if _fluid_bound(model, key, cat):
+        if nominal or _fluid_bound(model, key, cat):
             share = min(share, model.util.get(key, share))
         base[key] = share
         machines[nid] = tp.Machine({i: r * share for i, r in solid_needs.items()},
@@ -178,83 +182,173 @@ def in_unit(key, unit):
     return not unit or key.lstrip("~").startswith(unit + "/")
 
 
-def unit_entities(lay, unit, ents=None):
-    """{key: entity} of sealed unit ``unit``: the layout's entities inside it (the units nested
-    in it included), with ``ents`` (an iterable of entities, or {key: entity}: carriers the
-    layout does not hold yet, or holds otherwise) laid over them by key."""
-    out = {k: e for k, e in lay.entities.items() if in_unit(k, unit)}
+def children(flat, unit):
+    """The sealed units directly inside ``unit`` ("" the top level): the ones no other sealed
+    unit inside it holds."""
+    inside = [s for s in flat.sealed if s != unit and in_unit(s + "/", unit)]
+    return sorted(s for s in inside
+                  if not any(t != s and s.startswith(t + "/") for t in inside))
+
+
+def unit_entities(lay, unit, ents=None, skip=()):
+    """{key: entity} of sealed unit ``unit``: the layout's entities inside it, with ``ents`` (an
+    iterable of entities, or {key: entity}: carriers the layout does not hold yet, or holds
+    otherwise) laid over them by key. ``skip``: sealed units inside it whose entities are left
+    out (``children``: the unit's own entities alone)."""
+    pre = tuple(c + "/" for c in skip)
+
+    def mine(k):
+        return in_unit(k, unit) and not (pre and k.lstrip("~").startswith(pre))
+
+    out = {k: e for k, e in lay.entities.items() if mine(k)}
     if ents is not None:
         rows = ents.values() if hasattr(ents, "values") else ents
         for e in rows:
-            if in_unit(e.key, unit):
+            if mine(e.key):
                 out[e.key] = e
     return out
 
 
-def port_asks(flat, model, unit, cat=None):
-    """{port key: {item: ("in" | "out", items/s)}} for the ports of sealed unit ``unit``: what
-    the design asks through each, from V1's nominal model alone (so the figure is the same
-    whatever is laid, inside or out). An in-port brings what the unit's net it drives delivers
-    nominally; an out-port takes what that net's drivers put on beyond what its consumers
-    inside take, shared evenly by the net's out-ports. INF where the model has no end to it.
-    Fluids are left out (pipes are not judged)."""
-    out = {}
-    if not unit:
-        return out
+def port_flows(flat, model):
+    """{(port key, item): items/s} through every sealed module's port at V1's nominal rates,
+    from the netlist alone (so the figure is the same whatever is laid, inside or out): each
+    net's item is conserved (what its drivers put on is what its consumers take), a machine
+    makes and takes at its nominal utilization, and a port is the one unknown two nets share,
+    so the ports are found from the nets that have one unknown left. INF where no net pins a
+    port (an unbounded source on one side and a sink without a rate on the other). A port with
+    a net on one side only passes nothing. Kept on the model."""
+    got = getattr(model, "_port_flows", None)
+    if got is not None and got[0] is flat:
+        return got[1]
+    val, eqs = {}, []
+    held = {}
+    for net, fn in flat.nets.items():
+        for item in fn.items:
+            eq = {"in": 0.0, "out": 0.0, "vin": [], "vout": [], "free": False}
+            for side, ends, hold in (("in", fn.drivers, flat._out_hold),
+                                     ("out", fn.consumers, flat._in_hold)):
+                for k, i in ends:
+                    if i != item:
+                        continue
+                    m = flat.machines[k]
+                    if k in flat.ports:
+                        eq["v" + side].append((k, item))
+                        held[(k, item)] = held.get((k, item), 0) + 1
+                    elif m.extra.get("port") or m.extra.get("buffer"):
+                        eq["free"] = True                     # a bus port, a buffer: no rate here
+                    elif side == "in":
+                        if m.source:
+                            eq["free"] = True
+                        else:
+                            share = 1.0 if m.extra.get("role") == "requester" else \
+                                model.util.get(k, m.duty)
+                            eq["in"] += m.makes.get(item, 0.0) * share / max(
+                                1, len(hold.get((k, item), ())))
+                    elif m.sink:
+                        cap = model.sink_share.get((k, net, item), INF if m.drain is None
+                                                   else m.drain)
+                        if cap == INF:
+                            eq["free"] = True
+                        else:
+                            eq["out"] += cap
+                    else:
+                        eq["out"] += m.needs.get(item, 0.0) * model.util.get(k, m.duty) / max(
+                            1, len(hold.get((k, item), ())))
+            if eq["vin"] or eq["vout"]:
+                eqs.append(eq)
+    for v, n in held.items():
+        if n < 2:
+            val[v] = 0.0                                      # nothing on its other side
+
+    def settle(eq, force):
+        """One net's unknown ports from its balance; -> something was found."""
+        if any(val.get(v) == INF for v in eq["vin"] + eq["vout"]):
+            eq["free"] = True
+        ui = [v for v in eq["vin"] if v not in val]
+        uo = [v for v in eq["vout"] if v not in val]
+        if not ui and not uo:
+            return False
+        if eq["free"] or (ui and uo):
+            if not force:
+                return False
+            for v in ui + uo:
+                val[v] = INF
+            return True
+        if len(ui) + len(uo) > 1 and not force:
+            return False
+        fin = [val[v] for v in eq["vin"] + eq["vout"] if v in val]
+        total_in = eq["in"] + sum(val[v] for v in eq["vin"] if v in val)
+        total_out = eq["out"] + sum(val[v] for v in eq["vout"] if v in val)
+        del fin
+        rest = (total_in - total_out) if uo else (total_out - total_in)
+        for v in ui or uo:
+            val[v] = max(0.0, rest) / len(ui or uo)
+        return True
+
+    while True:
+        if any([settle(eq, False) for eq in eqs]):
+            continue
+        # stuck: the net with the fewest unknowns shares its balance evenly, or has no bound
+        open_ = [eq for eq in eqs if any(v not in val for v in eq["vin"] + eq["vout"])]
+        if not open_:
+            break
+        open_.sort(key=lambda eq: (eq["free"], sum(v not in val for v in eq["vin"] + eq["vout"])))
+        settle(open_[0], True)
+    try:
+        model._port_flows = (flat, val)
+    except AttributeError:
+        pass
+    return val
+
+
+def port_asks(flat, model, unit, cat=None, skip=()):
+    """({port key: {item: ("in" | "out", items/s)}}, the keys among them that are a nested
+    unit's) for the boundary of sealed unit ``unit``: what the design asks through each port
+    (``port_flows``), and which way seen from the unit's own entities. The unit's own in-port
+    brings items in and its out-port takes them; a port of a nested unit left out (``skip``)
+    is the other way round: its in-port takes, its out-port brings. Fluids are left out (pipes
+    are not judged)."""
+    out, outer = {}, set()
+    flows = None
     for key in sorted(flat.ports):
         port = flat.ports[key]
-        if port.scope != unit:
+        own = bool(unit) and port.scope == unit
+        if not own and port.scope not in skip:
             continue
-        for net, fn in flat.nets.items():
-            if not in_unit(net, unit):
+        for item in dict.fromkeys(port.all_items):
+            if cat is not None and cat.is_fluid(item):
                 continue
-            for item in fn.items:
-                if cat is not None and cat.is_fluid(item):
-                    continue
-                st = model.nets.get((net, item))
-                if (key, item) in fn.drivers:
-                    rate = st.delivered if st is not None else INF
-                    cur = out.setdefault(key, {}).get(item, ("in", 0.0))[1]
-                    out[key][item] = ("in", cur + rate)
-                elif (key, item) in fn.consumers:
-                    total = st.supply if st is not None else INF
-                    inside, outs = 0.0, 0
-                    for k, i in fn.consumers:
-                        if i != item:
-                            continue
-                        m = flat.machines[k]
-                        if k in flat.ports and flat.ports[k].scope == unit:
-                            outs += 1                # the unit's own out-ports share the rest
-                        elif k in flat.ports:        # a nested unit's in-port: what its net takes
-                            for n2 in flat._out_hold.get((k, i), ()):
-                                st2 = model.nets.get((n2, i)) if n2 != net else None
-                                if st2 is not None and st2.delivered != INF:
-                                    inside += st2.delivered
-                        elif m.extra.get("port"):
-                            continue                 # a bus port: no rate of its own
-                        elif m.sink:
-                            inside += m.drain if m.drain is not None else 0.0
-                        else:
-                            inside += m.needs.get(item, 0.0) * model.util.get(k, m.duty)
-                    rate = INF if total == INF else max(0.0, total - inside) / max(1, outs)
-                    cur = out.setdefault(key, {}).get(item, ("out", 0.0))[1]
-                    out[key][item] = ("out", cur + rate)
-    return out
+            if flows is None:
+                flows = port_flows(flat, model)
+            if (key, item) not in flows:
+                continue
+            drives = bool(flat._out_hold.get((key, item)))     # it drives the net past it
+            inward = (port.dir == "in") if port.dir in ("in", "out") else drives
+            way = ("in" if inward else "out") if own else ("out" if inward else "in")
+            out.setdefault(key, {})[item] = (way, flows[(key, item)])
+            if not own:
+                outer.add(key)
+    return out, outer
 
 
-def _boundary(flat, lay, lg, asks):
+def _boundary(flat, lay, lg, asks, outer=()):
     """A unit's ports as ends of its lane graph: per port a node ``(port key, "")`` joined to
-    the lanes of the belt on the tile just inside its edge (a pinned port its one lane; a pair
-    ``A | B`` each item its lane; else both, the node's flow spread as the lanes take it), and
-    what it supplies (an in-port) or takes (an out-port). -> (supply, demand). A pair whose
-    lanes differ is two nodes, ``(port key, "L")`` and ``(port key, "R")``. A port with no
-    belt inside its edge gets a node and no edge: nothing is laid to it."""
+    the lanes of the belt on the tile just inside its edge (a nested unit's port, ``outer``:
+    the tile just outside it; a pinned port its one lane; a pair ``A | B`` each item its lane;
+    else both, the node's flow spread as the lanes take it), and what it supplies (items come
+    in by it) or takes. -> (supply, demand). A pair whose lanes differ is two nodes,
+    ``(port key, "L")`` and ``(port key, "R")``. A port with no belt at its edge gets a node
+    and no edge (nothing is laid to it), unless the port that takes its items stands on the
+    other side of the same edge (two cells of a stack, a nested unit flush with this unit's
+    edge): those two are joined, one to the other."""
     supply, demand = {}, {}
     edges = getattr(flat, "_port_edges", None) or {}
     g = lg.graph
+    bare = {"in": {}, "out": {}}                 # way -> {(tile the belt would be on): [node]}
     for key, items in asks.items():
         port, pe = flat.ports[key], edges.get(key)
-        ent = g.at.get(tuple(pe.inside)) if pe is not None else None
+        tile = None if pe is None else tuple(pe.outside if key in outer else pe.inside)
+        ent = g.at.get(tile) if tile is not None else None
         way = next(iter(items.values()))[0]
         if port.right is not None and not port.both:
             groups = [("L", ("L",), [i for i in items if i in port.items]),
@@ -272,12 +366,25 @@ def _boundary(flat, lay, lg, asks):
                         lg.add(nid, (ent, lane), "straight", 0)
                     else:
                         lg.add((ent, lane), nid, "straight", 0)
+            elif pe is not None:
+                # no belt: the tile on each side of the edge names where its partner would be
+                bare[way].setdefault((tuple(pe.inside), tuple(pe.outside)), []).append(
+                    (nid, key in outer))
             table = supply if way == "in" else demand
             table[nid] = {i: items[i][1] for i in mine}
+    for (a, b), rows in bare["in"].items():
+        for nid, nested in rows:
+            # its partner: across the same edge (two nested units that meet), or on the same
+            # tiles (a nested unit flush with the unit's own edge)
+            for there in ((b, a), (a, b)):
+                for other, nested2 in bare["out"].get(there, ()):
+                    if (there == (b, a)) == (nested == nested2) and other[1] == nid[1]:
+                        lg.add(nid, other, "straight", 0)
     return supply, demand
 
 
-def solve(flat, lay, cat, model=None, hand=1, bulk_hand=1, unit=None, ents=None) -> Routed:
+def solve(flat, lay, cat, model=None, hand=1, bulk_hand=1, unit=None, ents=None,
+          inner=True) -> Routed:
     """The netlist ``flat`` on its layout ``lay`` through the flow solver. ``hand``/``bulk_hand``:
     the force's inserter hand sizes (1 = no research).
 
@@ -285,27 +392,36 @@ def solve(flat, lay, cat, model=None, hand=1, bulk_hand=1, unit=None, ents=None)
     (``unit_entities``; ``ents`` laid over the layout's) with its ports as the boundary: an
     in-port a source of what the design asks through it, an out-port a sink of it
     (``port_asks``). Nothing outside the unit is read, so two units with the same inside solve
-    the same. ``unit=""`` is the top level: every entity, no boundary, the same flows as
-    ``unit=None`` (``ents`` still laid over the layout's)."""
+    the same. Behind a boundary the machines run at V1's nominal utilization at most (the ports
+    carry the nominal flows, so a machine that ran flat out would only take what the design
+    gives another, or make what no port takes); a solve with no boundary runs them at their
+    duty, as the whole layout's does. ``unit=""`` is the top level: every entity, no boundary, the same flows as
+    ``unit=None`` (``ents`` still laid over the layout's).
+
+    ``inner=False``: the unit's own entities alone. The sealed units inside it (``children``)
+    are left out and their ports join the boundary the other way round (a nested unit's in-port
+    takes what the design asks through it, its out-port brings it), so a unit's solve costs
+    what the unit itself holds, however much is sealed inside it."""
     model = model or ratesmod.solve(flat)
+    skip = () if inner or unit is None else tuple(children(flat, unit))
     if unit is not None or ents is not None:
-        lay = Part(lay, unit_entities(lay, unit or "", ents))
+        lay = Part(lay, unit_entities(lay, unit or "", ents, skip))
     if flat.ports:
         from .expand import port_edges
         flat._port_edges = port_edges(flat, lay, cat)       # 2.0.48: ports are edges
     lg = lanesmod.build(list(lay.entities.values()) if isinstance(lay, Part) else lay, cat,
                         hand=hand, bulk_hand=bulk_hand)
-    machines, supply, demand, base = _ends(flat, lay, cat, model, lg)
-    asks = port_asks(flat, model, unit, cat) if unit else {}
+    asks, outer = port_asks(flat, model, unit, cat, skip) if (unit or skip) else ({}, set())
+    machines, supply, demand, base = _ends(flat, lay, cat, model, lg, nominal=bool(asks))
     edge = None
     if asks:
-        edge = _boundary(flat, lay, lg, asks)
+        edge = _boundary(flat, lay, lg, asks, outer)
         supply.update(edge[0])
         demand.update(edge[1])
     res = tp.solve(lg, supply=supply, demand=demand, machines=machines)
-    _lg, need = required(flat, lay, cat, model, lg=lg, boundary=edge)
+    _lg, need = required(flat, lay, cat, model, lg=lg, boundary=edge, lean=True)
     return Routed(flat, lay, lg, res, model, machines, base, lane_nets(lay, lg), need.required,
-                  need.required_edge, unit, asks or None)
+                  need.required_edge, unit, asks or None, skip)
 
 
 def lane_nets(lay, lg):
@@ -380,13 +496,15 @@ def sizing_model(flat, model=None):
     return got
 
 
-def required(flat, lay, cat, model=None, hand=1, bulk_hand=1, lg=None, boundary=None):
+def required(flat, lay, cat, model=None, hand=1, bulk_hand=1, lg=None, boundary=None,
+             lean=False):
     """What the design asks of every connector: the flows with every machine at V1's nominal rate
     and no capacities (the solver's ``required``), so a lane that binds today still shows what it
     would carry. An unbounded requester chest puts on what its nets deliver nominally; an overflow
     chest (``overflow``) asks nothing, and any other sink without a rate (a lab, a turret) its
     share of what its nets leave for sinks (the first one on a belt would otherwise ask it all).
     ``boundary``: a unit's ports as (supply, demand) (``_boundary``), already nominal.
+    ``lean``: the caller reads only ``required`` and ``required_edge`` of the result.
     -> (lane graph, throughput.Result)."""
     model = model or ratesmod.solve(flat)
     lg = lg or lanesmod.build(lay, cat, hand=hand, bulk_hand=bulk_hand)
@@ -435,7 +553,7 @@ def required(flat, lay, cat, model=None, hand=1, bulk_hand=1, lg=None, boundary=
                     total += st.delivered / max(1, drivers)
             items[i] = total
     supply.update(port_supply)                # an unbounded in-port stays unbounded (BIG)
-    return lg, tp.solve(lg, supply=supply, demand=demand)
+    return lg, tp.solve(lg, supply=supply, demand=demand, required_only=lean)
 
 
 # -- report ---------------------------------------------------------------------------------------

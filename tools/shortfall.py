@@ -12,12 +12,15 @@ Run it to check the unit judge against the whole-layout judge on the bench's job
 
 Per job it routes the job, judges the whole layout (``routed.solve`` over every entity, as the
 bench does), then judges each unit on its own (``flowcut.judge_unit``: the top level "", and
-every sealed module with its ports as the boundary) and compares the rows:
+every sealed module, each over its own entities with its ports and the ports of the units
+sealed inside it as the boundary) and compares the rows:
 
-- the top level's rows must be the whole layout's, field for field;
-- a sealed unit's rows must be the whole layout's rows of that unit's nets by net, item,
-  asked, got, verdict and what binds (its bounds are cut in its own frame, so their numbers
-  may differ; ``-v`` prints them).
+- a job with no sealed module has one unit, the top level, and no boundary: its rows must be
+  the whole layout's, field for field;
+- with sealed modules, the top level judged with everything inside it (``inner=True``) must
+  again be the whole layout's rows field for field, and each unit's own rows must be the whole
+  layout's rows of that unit's nets by net, item, asked, got, verdict and what binds (its
+  bounds are cut in its own frame, so their numbers may differ; ``-v`` prints them).
 
 It prints each judge's time (the best of ``--repeat`` runs) and exits 1 when any row differs.
 """
@@ -79,6 +82,14 @@ def check_job(job, cat, repeat=3, verbose=False, echo=print):
                        failed=r.failed)
     t_whole, rows = _best(whole, repeat)
     out = {"job": job.name, "whole_ms": round(t_whole * 1e3, 1), "units": [], "differs": []}
+    if flat.sealed:                 # one judge: the top level with everything inside it
+        deep = judge_unit(flat, lay, cat, None, "", inner=True, name=job.name, failed=r.failed,
+                          bounds=job.bounds).rows
+        if deep != rows:
+            out["differs"].append(f"{job.name} top level with every unit inside: "
+                                  f"{len(deep)} rows against {len(rows)}")
+            out["differs"] += [f"  unit : {line(x)}" for x in deep if x not in rows]
+            out["differs"] += [f"  whole: {line(x)}" for x in rows if x not in deep]
     for unit in [""] + sorted(flat.sealed):
         def one(unit=unit):
             return judge_unit(flat, lay, cat, None, unit, name=job.name, failed=r.failed,
@@ -87,8 +98,9 @@ def check_job(job, cat, repeat=3, verbose=False, echo=print):
         t0 = time.perf_counter()
         mine = judge.rows
         t_class = time.perf_counter() - t0
-        if unit:
-            theirs = [x for x in rows if x["net"] in judge.nets]
+        if flat.sealed:
+            theirs = [x for x in rows if x["net"] in judge.nets or
+                      (x["basis"] == "port" and x["net"][5:] in (judge.rr.ports or {}))]
             a = [tuple(x.get(k) for k in _SAME) for x in mine]
             b = [tuple(x.get(k) for k in _SAME) for x in theirs]
         else:
@@ -97,14 +109,15 @@ def check_job(job, cat, repeat=3, verbose=False, echo=print):
         if not same:
             out["differs"].append(f"{job.name} unit {unit or '(top)'}: {len(mine)} rows against "
                                   f"{len(theirs)}")
-            for x in mine:
-                if x not in theirs:
+            for x, t in zip(mine, a):
+                if t not in b:
                     out["differs"].append(f"  unit : {line(x)}")
-            for x in theirs:
-                if x not in mine:
+            for x, t in zip(theirs, b):
+                if t not in a:
                     out["differs"].append(f"  whole: {line(x)}")
         out["units"].append({"unit": unit, "ms": round(t_unit * 1e3, 1),
                              "classify_ms": round(t_class * 1e3, 1), "rows": len(mine),
+                             "ents": len(judge.rr.lay.entities),
                              "ports": len(judge.port_rows), "same": same})
         if verbose:
             echo(f"    unit {unit or '(top)'}: {t_unit * 1e3:.1f} ms, {len(mine)} rows, "
