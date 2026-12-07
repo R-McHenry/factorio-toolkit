@@ -3418,3 +3418,145 @@ SPILL) / `fkp.invariants`:
   the bench.
 - The suite, `tools\router_tests.py` and the fuzz were not run (the test stage's job).
   `test_unitroute` and `test_unit_hosts` were run: 53 tests, 8 s, with the one failure above.
+
+## Review job: growth over what stands
+
+Four findings found at 617c0c7: builder-growth[0], builder-growth[1], empirical[1] and
+dispatch-store[1]. Each was checked again at daf459c before any change was made. ROUTER
+5.0-w16.15 -> 5.0-w16.19. The kernel is unchanged (0.5.9).
+
+**What still reproduced at daf459c.**
+
+- builder-growth[0]: reproduced. In the reviewer's goal_tile case, red's standing belt holds
+  sci2's belt end tile (19,14). Plain `cu` and the pair `cu|gear` both FAILED with "a new tapped
+  belt's last tile points into another net's belt".
+- builder-growth[1]: reproduced. WIDE less ~a/b19 leaves dst with 1 hand of 4, less b23 with 2,
+  less b27 with 3. Less b0 or li0 leaves s1 with 1 of 2. Each says "N carriers taken up (no end
+  of the net needs them now)" and nothing more.
+- empirical[1]: reproduced, though in a different mix from the review's. The inc batch (all 59
+  designs of f2.json, m99 added to the iron net, built again in the same folder) gave:
+  - 40 patched;
+  - 17 laid again whole, every one on a false "what stands of its route would SPILL: ~n2/iK
+    picks from ~n2/bJ", where bJ is a belt a rider shares;
+  - 2 FAILED (z2_8, z2_14), "the growth would SPILL";
+  - 697 of 6621 router carriers moved.
+
+  The review's own z2_10 had been laid again whole and z2_28 patched.
+- dispatch-store[1]: partly closed already. The default seed (4.5,4.5, south) is now
+  side-loaded onto and carries the flow. The seed at (3.5,3.5, west) was still a dead stub:
+  "~top/seed0 extended", the driver dropping onto ~top/b2 below it, and nothing pointing into
+  the seed.
+
+**1. The growth knows its riders (a73f9b0, f5faae7: `route._grow_net`, `lanesearch`).**
+
+- Both judges in `_grow_net` (what stands, and the grown route) now take a table with the net's
+  members plus every net that shares a carrier with them, the way the whole build's judge does.
+  That ends the false SPILL.
+- With only that change, 18 of 59 designs FAILED. The growth now cut its splitter, or extended a
+  leaf, inside the ridden stretch, so the rider's items would run down the new branch. Those
+  were real SPILLs.
+- A plain net's `Standing` now holds its riders as `FOREIGN` lanes (`_standing_of(net=)`, which
+  feeds `tree.also_on`). The seeded start rows mirror the pair rule already there: when no
+  target wants `FOREIGN`, only rows without it aboard are kept. This is a new condition, the
+  converse of an existing one.
+- In 9 designs every branch point carries the rider. In z2_1, for example, the chest drops onto
+  b0 and b6, so the trunk starts at b6 and n1 joins at b8. Two other cases go the same way:
+  - a route that rides another net's belt ("no tree to go on from", z2_35 and z2_58);
+  - a growth whose new hand would pick off a ridden belt into a machine that takes the rider's
+    items (test_unit_hosts' chest).
+
+  All three are now laid again whole, with the reason on the line ("a new branch off it would
+  carry n1, which rides it"), and `_standing` judges the rider again (8a1c5c2). Before f5faae7,
+  a73f9b0 had held that chest case open as FAILED, which broke
+  `test_a_host_laid_again_in_the_route_step_takes_its_rider`; it passes again.
+- Tests: `test_lane_growth_kinds.RiderGrowthTest`, which runs z2_10, z2_8 and z2_43. Both
+  tests fail without the fix.
+
+**2. A belt end behind another net's carrier (6bc74f5, `_grow_net.search`).**
+
+- When the end's tile holds another net's standing carrier, the end is now entered from a clear
+  side (`_end_sides`), or where the net's own belt already enters it (a pair's second net). The
+  tile stays blocked rather than being freed.
+- A pair's parts get the moved end too (`regoal`). Without `regoal` the pair still fails; I
+  checked.
+- Taken from the cut-off engineer's stash, one part at a time. I dropped its "unless that
+  carrier runs into the end's belt" exception, because no case I ran needed it.
+- Result: plain `cu` gives "a splitter in place of ~cu/b16; 20 of 21 kept" and the pair gives
+  "a splitter in place of ~cu|gear/b15; 26 of 27 kept". Both are clean, as with 4.3.0.
+- Test: `GoalTileTest`. It fails without the fix.
+
+**3. An end that stands short of hands is filled (1071415, `lanesearch._route_tree`).**
+
+- In a seeded tree, a consumer end met with no option whole (`lacking`) is filled by `_fill`
+  after the new ends' legs.
+- A driver whose drops are short of an option (`owing`) keeps the tree going to the drivers'
+  other drops, which is the code a first route uses.
+- WIDE less b19, b23, b27, b0 or li0: dst back to 4 hands and s1 back to 2. The growth's line
+  now carries the same "short: dst/c0 gets 10.00/s of 15.00/s" note as the first route.
+  WIDE's dst is short by design, so it is always `lacking`. `_fill` adds nothing there and
+  only writes the short note.
+- A two-driver variant (dst whole) less s1's hand: s1 1 -> 2 with `owing`, and 1 without it.
+  So `owing` is needed.
+- The stash's `_as_option` (a standing hand's name mapped to the options' hand) changed nothing
+  in any test, the wide holes or the inc batch, so I left it out.
+- Test: `WideHoleTest`. It fails without the fix.
+
+**4. A seed the route bypasses (d1e7af3, `_grow_net`).**
+
+- A seed growth where no belt of the seed is on a driver-to-consumer path no longer counts as a
+  growth for a net on one belt. `_route_seeded` then lays the net through the seed piece by
+  piece.
+- A net of another kind has no piece-by-piece path. It keeps its growth, and its line says "the
+  seed is on no driver's way: they join the route past it". The case is `SeedTest`'s pair
+  seeded at its trunk's first belt, where the drivers side-load onto the next belt. This is a
+  new condition by kind.
+- (3.5,3.5, west): "6 carriers into it at 4,3; 5 carriers out of it at 2,3", fed by ~top/b4.
+  The other three seed spots are unchanged and all fed.
+- Test: `SeedTest.test_a_seed_off_the_straight_line_is_fed_not_left_a_stub`. It fails without
+  the fix.
+
+**Numbers.**
+
+inc batch, all 59 designs of f2.json, second build after adding m99 to the iron net:
+
+| | daf459c | + judge only | head (f5faae7) |
+|---|---|---|---|
+| iron net patched | 40 | 41 | 50 |
+| laid again whole | 17 (false SPILL) | 0 | 9 (reason said) |
+| FAILED | 2 | 18 | 0 |
+| second builds not whole | 2 | 18 | 0 |
+| router carriers moved | 697 / 6621 | 47 / 6621 | 434 / 6621 |
+
+The review's 30 (z2_0 to z2_29): 21 / 7 / 2 -> 26 / 4 / 0 (patched / laid again / FAILED).
+Moved carriers went from 310 to 211 of 3144; main moved 27 of 3696. Main's first builds put
+fewer riders on the iron net.
+
+- `route_bench --short`: the same carriers and shortfalls on all 20 jobs after every commit,
+  20/20 routed and connected, 14/20 at full rate.
+- Tests run: test_lane_growth_kinds, test_lane_growth, test_lanes_pairs, test_patch_ends,
+  test_unitroute, test_unit_hosts, test_compiled, test_lane_trace, test_walker_lessons, and
+  test_route_units -k seed. All pass except
+  `test_unit_hosts.RideTest.test_a_chest_that_would_take_the_hosts_item_refuses_the_ride`,
+  which failed before this job.
+
+**Left open / to know.**
+
+- A net missing only one hand of an end (WIDE less ~a/i0: dst 3 of 4) still has all its pairs
+  joined. `_standing` keeps it ("kept: its carriers are already laid (pinned)") and never grows
+  it, so it gets no fill and no note. Fixing that means counting each end's hands against its
+  options in the standing judge, which is a mechanism of its own.
+- The 9 designs laid again whole move 434 carriers. A cheaper answer would move the rider
+  rather than the host, or let the growth tap a hand off the ridden belt where the machine
+  rejects the rider's items (`Tap.reject` with `FOREIGN`). Neither was tried.
+- "N carriers taken up (no end of the net needs them now)" is still the wording when a hole cut
+  an end's hands off and the growth laid them again. Two tests match that text. The end no
+  longer loses its hands, so I left the wording.
+- These tests fail on daf459c and on head alike, and I did not look into them:
+  - test_hand_options: ExtremesTest x2, ForceTest, PartialTest, PerimeterTest, TypeTest;
+  - test_route: LabKxmTest, PatchTest.test_a_lone_hand_grows_a_belt_to_a_far_consumer;
+  - test_net_contract.RepairFrameTest (an error).
+- The stash (stash@{0}) is still on the worktree. Its "turned ends" part (`LaneTree.turned`) and
+  its `CLIMB_RING_PRICE` change belong to other jobs and were not taken.
+- The scripts are in
+  C:\Users\Admin\AppData\Local\Temp\claude\s\166226002054\scratchpad\growjob: batch.py (inc
+  batch), probe_e1.py, goal_tile.py, wide_hole.py, wide2.py, seed_bypass.py.
