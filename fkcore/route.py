@@ -123,6 +123,7 @@ from . import steiner as steinermod
 from .expand import attach_points, claim_shape_of, frame_of, frame_shape_of, port_edges, record_misfit
 from .steiner import DropSink, FixedSink, Grid, TapSink, Tree, grow
 from .ladder import RouteCtx
+from . import unitroute
 from . import handopts as handoptsmod
 from .steiner import _astar as _search      # one A* from many start states: grow()'s own step
 from .steiner import _UNSUPPORTED
@@ -323,7 +324,7 @@ class Routed:
     #: dropping straight into its consumer): counted apart from the nets searched, so a build's
     #: summary says what it searched (a stack base's 584 pass-through nets read as "584 routed")
     passthrough: list = field(default_factory=list)
-    #: PLAN-ORGANIC R2: the negotiation's history per unit (FK_NEGOTIATE=1 only), unit path ('' the
+    #: PLAN-ORGANIC R2: the negotiation's history per unit that negotiated, unit path ('' the
     #: top level) -> {module, key, frame [w, h], rounds, pres, tiles [[x, y, hist], ...] relative to
     #: the unit's unturned frame}; ``fk layout --from`` seeds its price field from it
     pressure: dict = field(default_factory=dict)
@@ -2471,7 +2472,7 @@ def _route_one(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spa
     when the whole box would cost more than ``WALK_BUDGET``, in boxes twice as big in turn, as far
     as the budget allows; then it fails, saying how far it looked. ``promoted``: tiles freed for it
     (``_route_promoted``). ``soft``: {tile: extra cost} of the tiles only other nets' routes hold
-    (``_negotiate``): its tree or hub may lay belts there, paying."""
+    (``unitroute.negotiate``): its tree or hub may lay belts there, paying."""
     near = _near_box(job, box)
     seeds = _seeds_of(job)
     if near is None:
@@ -5089,203 +5090,6 @@ def _named(net, patterns):
     return any(net == p or fnmatchcase(net, p) for p in patterns)
 
 
-# -- negotiation (PathFinder): nets share ground at a price until none overlaps ---------------------
-#: rounds, the price of a tile another net holds (x2 each round), the history a contested tile adds
-NEG_ROUNDS, NEG_PRES, NEG_GROW, NEG_HIST = 8, 1.0, 2.0, 1.0
-
-
-def negotiate_on():
-    """FK_NEGOTIATE=1: route_layout negotiates before its passes (opt-in while it is measured)."""
-    return os.environ.get("FK_NEGOTIATE", "0") == "1"
-
-
-def _holds(cat, laid):
-    """(the resources a net's carriers hold, the resources they forbid another net: those, the
-    tiles their belts point into, the tiles their hands reach; their tunnels' spans per axis) --
-    ``_ground``'s and ``_ug_spans``' rules for one net. PLAN-4.0 N4: a belt's resource is a lane
-    slot ``(x, y, lane)`` for each lane its ``net=`` holds (``A|B`` both, ``A|`` the left, a V1
-    net both); everything else (an underground, a splitter, an inserter, a front tile, a hand's
-    reach) is the tile ``(x, y)``, and a tile forbidden covers both its slots. Two nets holding
-    one belt tile on different lanes do not clash: a rider on a host's free lane lays no carrier
-    of its own there (its hold is the slot it rides; a belt laid there is an entity and forbids
-    the whole tile)."""
-    on, forbid = set(), set()
-    for e in laid:
-        ts, fs, hs, _ins = _ent_ground(cat, e)
-        if e.name == "transport-belt":
-            lanes = fkpmod.net_lanes(e.attrs.get("net"))
-            held = [ln for ln in ("L", "R") if lanes is None or lanes.get(ln)]
-            on.update((t[0], t[1], ln) for t in ts for ln in held)
-        else:
-            on.update(ts)
-        forbid.update(ts)
-        forbid.update(fs)
-        forbid.update(hs)
-    return on, forbid, _ug_spans(cat, laid)
-
-
-def _tile_of(res):
-    """The tile of a negotiation resource: a lane slot's or the tile itself."""
-    return (res[0], res[1])
-
-
-def _negotiate(flat, cat, js, order, ribs, base_ents, net_frames, claims, rib_of, joints, limit,
-               terrain, region_of=None, *, ctx):
-    """Every net routed as if alone but for a price: on the hard ground (the layout, ribbons,
-    terrain, claims), a belt may go where another net's route is, paying (1 + history) *
-    (1 + pres * nets there) - 1 a tile (``soft``; its tree and hub only, never a splitter or a
-    tap). A clash: a net's carrier on a resource another net's route forbids (``_holds``: a
-    belt's lane slots, every other carrier's tile), or two nets' tunnels overlapping on one
-    axis. The price and the history are per tile (the kernel's ``soft`` is), the most of the
-    tile's slots. Round by round the clashing nets are routed again, ``pres`` doubling
-    and every contested tile's history growing, until none clashes (PathFinder); a net that
-    cannot move (a straight belt, a pair) keeps its tiles and the others go round it. Nets still
-    clashing after ``NEG_ROUNDS`` are laid again on hard ground, in order, each seeing the rest.
-    Ribbons are laid first, on hard ground, as a pass lays them. -> the pass loop's ``best``."""
-    from . import ribbons as ribmod
-    added, failed, how, rlines = {}, {}, {}, {}
-    hard = list(base_ents)
-    plain = []
-
-    def avoid_of(net):
-        out = set()
-        for other, tiles in claims.items():
-            if other != net and rib_of.get(other) != net:
-                out |= tiles
-        out -= claims.get(net, set())            # Rory 11-11: a hand two nets share
-        if region_of is not None:                # PLAN-FOOTPRINT wave 2: FK_NEGOTIATE too
-            for m in (ribs[net].nets if net in ribs else (net,)):
-                out |= region_of(m)
-        return out
-
-    for key in order:
-        if key not in ribs:
-            plain.append(key)
-            continue
-        rib = ribs[key]
-        fnet, bnet = net_frames(rib.nets[0])
-        got, why, summary = ribmod.route(cat, rib, hard, fnet, js, bnet, limit, terrain,
-                                         avoid_of(key), joints, ctx=ctx)
-        if got is None:
-            for m in rib.nets:
-                if js[m].skip is None:
-                    failed[m] = why
-            continue
-        for m, laid in got.items():
-            added[m] = laid
-            how[m] = why[m]
-            hard += laid
-        rlines[key] = summary
-
-    routes, holds, hist = {}, {}, {}
-    total = {}                       # resource (a lane slot or a tile) -> nets whose routes forbid it
-
-    def hold(net, h):
-        old = holds.pop(net, None)
-        if old is not None:
-            for t in old[1]:
-                total[t] -= 1
-                if not total[t]:
-                    del total[t]
-        if h is not None:
-            holds[net] = h
-            for t in h[1]:
-                total[t] = total.get(t, 0) + 1
-
-    todo, rounds, clash = list(plain), 0, set()
-    for rnd in range(NEG_ROUNDS):
-        rounds = rnd + 1
-        pres = NEG_PRES * NEG_GROW ** rnd
-        for k, net in enumerate(todo):
-            _progress(rnd, k, todo, net, which="negotiate")
-            fnet, bnet = net_frames(net)
-            avoid = avoid_of(net)
-            mine = holds[net][1] if net in holds else ()
-            soft = {}                    # _route_in keeps what its own ground blocks out of it
-            for res, n in total.items():
-                n -= res in mine
-                if n > 0:
-                    t = _tile_of(res)
-                    soft[t] = max(soft.get(t, 0.0),
-                                  (1.0 + hist.get(t, 0.0)) * (1.0 + pres * n) - 1.0)
-            got, why = _route_one(cat, js[net], hard, fnet, js, bnet, limit, terrain, avoid,
-                                  allow=joints, soft=soft, ctx=ctx)
-            if got is not None and (js[net].wide or js[net].pin or _pair(net)):
-                got = _serving_only(flat, cat, js[net], hard, got)
-            if got is None:
-                routes.pop(net, None)
-                hold(net, None)
-                failed[net] = why
-                continue
-            failed.pop(net, None)
-            routes[net], how[net] = got, why
-            hold(net, _holds(cat, got))
-        # a clash: a net's carrier on a tile another net's route forbids (its own ends excepted:
-        # _ground frees those for it)
-        owners, tunnels = {}, ({}, {})
-        for net, (_on, forbid, spans) in holds.items():
-            for res in forbid:
-                owners.setdefault(res, []).append(net)
-            for ax in (0, 1):
-                for t in spans[ax]:
-                    tunnels[ax].setdefault(t, []).append(net)
-        clash, bad = set(), set()
-        for a, (on, _forbid, _spans) in holds.items():
-            ends = set(js[a].ends())
-            for res in on:
-                if _tile_of(res) in ends:
-                    continue
-                others = [b for b in list(owners.get(res, ())) + list(owners.get(_tile_of(res), ()))
-                          if b != a]
-                if others:
-                    clash.add(a)
-                    clash.update(others)
-                    bad.add(_tile_of(res))
-        for ax in (0, 1):
-            for t, nets in tunnels[ax].items():
-                if len(set(nets)) > 1:
-                    clash.update(nets)
-                    bad.add(t)
-        for t in bad:
-            hist[t] = hist.get(t, 0.0) + NEG_HIST
-        if not clash:
-            break
-        todo = [n for n in plain if n in clash or n in failed]
-
-    # still overlapping: rip those up, lay them again on hard ground in order
-    for net in clash:
-        routes.pop(net, None)
-        hold(net, None)
-    for k, net in enumerate([n for n in plain if n in clash]):
-        _progress(rounds, k, plain, net, which="negotiate: settle")
-        fnet, bnet = net_frames(net)
-        ents = hard + [e for laid in routes.values() for e in laid]
-        got, why = _route_one(cat, js[net], ents, fnet, js, bnet, limit, terrain, avoid_of(net),
-                              allow=joints, ctx=ctx)
-        if got is not None and (js[net].wide or js[net].pin or _pair(net)):
-            got = _serving_only(flat, cat, js[net], ents, got)
-        if got is None:
-            failed[net] = why
-            how.pop(net, None)
-            continue
-        failed.pop(net, None)
-        routes[net], how[net] = got, why
-    for net in plain:
-        if net in routes:
-            added[net] = routes[net]
-    _NEG_LAST.clear()
-    _NEG_LAST.update(rounds=rounds, settled=len(clash), routed=len(added), failed=len(failed),
-                     why={n: str(w)[:160] for n, w in failed.items()})
-    # the last element (PLAN-ORGANIC R2): the contested tiles' history and the last round's pres,
-    # what the layout's price field starts from
-    return ((len(added), 0, 0), added, failed, how, rounds, list(order), [], rlines,
-            (dict(hist), NEG_PRES * NEG_GROW ** max(0, rounds - 1), rounds))
-
-
-#: the last negotiation's numbers: rounds, nets settled on hard ground, routed, failed
-_NEG_LAST = {}
-
-
 def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=60000,
                   blocked=(), patch=None, group_budget=None, group_max=None, first=(),
                   skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
@@ -5303,8 +5107,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     yet), reported as the ones ``skip`` names are and never searched.
 
     The nets route per compile unit (PLAN-3.0 §4): each sealed module's own nets on their own,
-    innermost first, then the rest. FK_NEGOTIATE=1 (3.0.1): a unit's nets are negotiated
-    first, and each negotiated route is laid when its net comes up, if it still fits. A sealed
+    innermost first, then the rest. A unit's ribbons and seeded nets are laid first; its other
+    nets are negotiated (``fkcore.unitroute``; ``Ladder.ground`` "off": not), and each
+    negotiated route is laid when its net comes up, if it still fits. A sealed
     module routed whole is compiled: a twin of it later in the build, or in a later build
     through ``store`` (a folder), takes its routes moved to the twin's frame.
 
@@ -5576,10 +5381,12 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         for sk, _r in j.sources:
             by_source.setdefault(sk, []).append(n)
 
-    # -- FK_NEGOTIATE=1 (3.0.1): negotiation proposes a unit's routes; ``lay_net`` lays a
-    # proposed route when it still fits the ground, so seeds, holds, the memo and the group try
-    # apply to negotiated nets as to any. Empty unless FK_NEGOTIATE=1.
-    proposed = {}
+    # -- the negotiation (``fkcore.unitroute``) proposes a unit's routes; ``lay_net`` lays a
+    # proposed route when it still fits the ground, so holds, the memo and the group try apply
+    # to negotiated nets as to any. ``strangers``: the carriers laid in the unit after its
+    # negotiation that were no part of it (a net it failed, a rider), which a proposed route
+    # is checked against (``unitroute.fits``).
+    proposed, strangers = {}, []
 
     # -- 3.0: each net once, in order, keeping what it lays -----------------------------------------
     def unsearched(net, why):
@@ -5653,13 +5460,17 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             added[net], how[net] = got, why
             return ents + got
         offer = None if promo else proposed.pop(net, None)
-        if offer is not None:
-            taken = {t for e in ents for t in fkpmod.tiles_of(cat, e)}
-            if any(fkpmod.tiles_of(cat, e) & taken for e in offer[0]):
-                offer = None                  # the ground changed under it: searched as any net
         job, hands = js[net], ridable(net)
         if hands:
+            # a hand of another net carries this one too: searched now, on the ground as it
+            # stands, with that hand offered (the negotiation knows no shared hand yet)
             job = _replace(job, shared={p: o for p, (o, _k) in hands.items()})
+            offer = None
+        if offer is not None:
+            taken = {t for e in ents for t in fkpmod.tiles_of(cat, e)}
+            if any(fkpmod.tiles_of(cat, e) & taken for e in offer[0]) \
+                    or not unitroute.fits(cat, offer[0], strangers, job.ends()):
+                offer = None                  # the ground changed under it: searched as any net
         later = _later_on(job, set(added) | set(standing_of), nets_on)
         if later:
             job = _replace(job, later=later)
@@ -5686,6 +5497,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             got = _serving_only(flat, cat, js[net], ents, got)
         added[net] = got
         how[net] = why
+        if proposed and offer is None:
+            strangers.extend(got)             # laid beside the negotiated routes, no part of them
         # Rory 11-11: the hands this net rides on carry it too (``net=`` of both, as a pair's
         # hands are), so connect and the judge see it served there. A copy in place of the hand
         # (in the owner's carriers and on the ground): a group try that is undone gets the
@@ -5791,10 +5604,44 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 hits[other] = hits.get(other, 0) + 1
         return sorted(hits, key=lambda o: (-hits[o], o))[:gmax]
 
-    def route_once(order, unit):
+    def lay_lead(lead):
+        """The unit's ribbons and seeded nets, in order, on hard ground before its negotiation:
+        they are ground to the nets that negotiate, never moved."""
+        nonlocal ents
+        for k, net in enumerate(lead):
+            t0 = time.monotonic()
+            ents = lay_net(net, ents, k, lead, "pass 1")
+            landed(net, time.monotonic() - t0)
+
+    def negotiate_unit(plain, hard):
+        """``plain`` (the unit's nets that negotiate, in their fixed order) negotiated on
+        ``hard``: -> the ``unitroute.UnitState``. Each is searched as ``lay_net`` searches it
+        (the same reserve for the nets after it at a machine), but for the shared hand."""
+        place = {n: k for k, n in enumerate(plain)}
+        before = set(added) | set(standing_of)
+
+        def route(net, on, soft):
+            fnet, bnet = net_frames(net)
+            job = js[net]
+            later = _later_on(job, before | set(plain[:place[net]]), nets_on)
+            if later:
+                job = _replace(job, later=later)
+            got, why = _route_one(cat, job, on, fnet, js, bnet, limit, terrain, avoid(net),
+                                  allow=joints, soft=soft, ctx=ctx)
+            if got is not None and (job.wide or job.pin or _pair(net)):
+                got = _serving_only(flat, cat, job, on, got)
+            return got, why
+
+        def progress(rnd, k, todo, net, which):
+            _progress(rnd, k, todo, net, which=which)
+        return unitroute.negotiate(unitroute.UnitState(cat, hard), plain, route,
+                                   lambda n: js[n].ends(),
+                                   lambda n: ctx.ladder_of(n).ground.weight, progress)
+
+    def route_once(order, unit, done=()):
         """3.0: lay compile unit ``unit``'s ``order`` (net names and ribbon keys) once each, in
-        order; a net that failed gets its group try on the budget, then one promoting search.
-        -> passes (1 or 2)."""
+        order (``done``: the ones laid already, ``lay_lead``); a net that failed gets its group
+        try on the budget, then one promoting search. -> passes (1 or 2)."""
         nonlocal ents
         # a net that failed last build, on ground as it stands now, is not searched again; one
         # whose ground differs waits for the end of the pass, where its last search was
@@ -5810,6 +5657,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                         ents = lay_net(net, ents, j, later, "pass 1, the nets that failed last build")
                         landed(net, time.monotonic() - t0)
                 break
+            if net in done:
+                continue
             if memo.get(net) and net not in ribs and not _named(net, fresh):
                 if same(net, key_of(net, ents)):
                     failed[net] = memo[net]["why"]
@@ -5932,7 +5781,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     settings = (tuple(ctx.hands), tuple(ctx.ug_tiers or ()), tuple(ctx.pipe),
                 ctx.m2m) + ((price_part(ctx=ctx),) if price_part(ctx=ctx) else ())
     twins, compiled, reused, keys_of, cinfo = {}, {}, {}, {}, {}
-    pressure = {}                # R2: unit -> the negotiation's history (negotiate_on only)
+    pressure = {}                # R2: unit -> the negotiation's history (the units that negotiated)
     fpass = None                 # 3.1.4: the fluid world, built at the first unit with pipes
     fluid_done = []              # the fluid nets laid with their units (not in the pass after)
 
@@ -6150,28 +5999,34 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if feed_at:
             mark_feeds(u, keys)
         swaps_before = len(swaps)
-        if negotiate_on():
-            plain = [n for n in keys if n not in ribs and n not in seeds
-                     and not (memo.get(n) and not _named(n, fresh))]
-            if plain:
-                neg = _negotiate(flat, cat, js, plain, {}, list(ents), net_frames, claims,
-                                 rib_of, joints, limit, terrain, region_of, ctx=ctx)
-                _score, n_added, _f, n_how = neg[:4]
-                proposed.update({n: (laid, n_how.get(n, "")) for n, laid in n_added.items()})
-                hist, pres, rounds = neg[8]
-                if u:
-                    tf = _UnitTurn(sealed[u], lay.insts[u].rot)
-                    fw, fh = tf.w, tf.h
-                else:
-                    tf = _UnitTurn((0, 0, w, h), 0)
-                    fw, fh = w, h
-                pressure[u] = {
-                    "module": cinfo[u]["module"] if u else compiledmod.module_name(flat.name),
-                    "key": ckey, "frame": [fw, fh], "rounds": rounds, "pres": pres,
-                    "tiles": sorted([*tf.tile(t), round(v, 3)] for t, v in hist.items()
-                                    if 0 <= tf.tile(t)[0] < fw and 0 <= tf.tile(t)[1] < fh)}
-        u_order, u_passes = keys, route_once(keys, u)
+        # the unit's ribbons and seeded nets first, on hard ground; then its other nets
+        # negotiate for the ground that is left (``Ladder.ground``; "off": each net once, in
+        # order, on what the nets before it left), and each negotiated route is laid when its
+        # net comes up
+        lead = [n for n in keys if n in ribs or n in seeds]
+        keys = lead + [n for n in keys if n not in ribs and n not in seeds]
+        lay_lead(lead)
+        plain = [n for n in keys[len(lead):] if not (memo.get(n) and not _named(n, fresh))
+                 and ctx.ladder_of(n).ground.mode != "off"] \
+            if ctx.ladder_of(u or None).ground.mode != "off" else []
+        if plain:
+            state = negotiate_unit(plain, list(ents))
+            proposed.update({n: (laid, state.how.get(n, "")) for n, laid in state.routes.items()})
+            hist, pres, rounds = state.record()
+            if u:
+                tf = _UnitTurn(sealed[u], lay.insts[u].rot)
+                fw, fh = tf.w, tf.h
+            else:
+                tf = _UnitTurn((0, 0, w, h), 0)
+                fw, fh = w, h
+            pressure[u] = {
+                "module": cinfo[u]["module"] if u else compiledmod.module_name(flat.name),
+                "key": ckey, "frame": [fw, fh], "rounds": rounds, "pres": pres,
+                "tiles": sorted([*tf.tile(t), round(v, 3)] for t, v in hist.items()
+                                if 0 <= tf.tile(t)[0] < fw and 0 <= tf.tile(t)[1] < fh)}
+        u_order, u_passes = keys, route_once(keys, u, set(lead))
         proposed.clear()
+        del strangers[:]
         gidx = _Buckets(ents)
         order += [m for n in u_order for m in (dict.fromkeys(ribs[n].nets) if n in ribs else [n])]
         passes = max(passes, u_passes)
