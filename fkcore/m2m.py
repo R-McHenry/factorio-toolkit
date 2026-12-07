@@ -343,7 +343,8 @@ def augment(cat, name, laid, measure, grid_of, sources, taps, hands, costs=None,
             if f is None:
                 return None
             if full():
-                return f"width {belts} is reached"
+                return (f"the width allowed is reached ({belts} belt{'s' if belts != 1 else ''} "
+                        "across)")
             found, w = search(f, banned)
             if found is None:
                 return w

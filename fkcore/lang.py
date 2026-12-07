@@ -9,14 +9,16 @@
     frame   := 'size' WxH | 'shape' ('(' num ',' num ')')+   # a box, or a closed polygon (41-hull)
     mparam  := name ('=' value)?                          # no default: required (2.1)
     stmt    := inst | net | lanes | bundle | assert | cover | signal | wire | behave | expect | set
-             | port | copper
+             | port | copper | ladder
     port    := 'port' name ':' ('in' | 'out' | 'inout') items ('|' items)? '@' side (pos)? (lane)?
     inst    := name '=' Kind ('<' param (',' param)* '>')? hint* place ('when' cond)?
     place   := 'size' WxH | 'gap' num | 'retired' | 'temporary' [until ...] | hint   # its own line
     hint    := '@' '(' num ',' num (',' 'rot' num)? ')' | '@' 'patch' '(' word | STRING ')'
-    net     := 'net' 'each'? name ('items' item (',' item)*)? ('width' num)? ('lane' ('L' | 'R'))?
-               (('reach' | 'balance') ('belt' | 'lane')?)? 'any'? 'straight'? 'hold'? 'split'?
+    net     := 'net' 'each'? name ('items' item (',' item)*)? ('width' (num | 'auto' | 'off'))?
+               ('lane' ('L' | 'R'))? (('reach' | 'balance') ('belt' | 'lane')?)? 'any'?
+               ('straight' | 'hold' | 'accept' rung+)* 'split'?
                ('limited' STRING?)? ':' refs ('->' refs)+ ('when' cond)? branch*
+    ladder  := 'ladder' (name (',' name)*)? ':' <settings, the rest of the line: fkcore.rungs>
     branch  := name '.' name ('->' refs)+    # on a line of its own: one way out of a piece (3.0)
     lanes   := 'lanes' name '|' name    # two nets share every belt: left lane | right lane
     bundle  := 'bundle' name ':' name (',' name)*    # nets routed as one ribbon, in order (2.1)
@@ -70,6 +72,16 @@ build lays that route as it is, judges it and searches nothing for it (``fkcore.
 travels with the design; the carriers stay in the one file. ``straight`` (``Net.straight``) says
 the net's belt has no turn: the search refuses turns for it, and the net fails where no straight
 route fits.
+
+The ladder (5.0, PLAN-ROUTER step 5; ``fkcore.rungs`` has the settings' grammar): the router
+climbs rungs to reach a net's rate (hands, lanes, a branch, dearer ground, width, belt tier), and
+each rung is a setting with a mode, a weight and ``accept`` (a bottleneck there is the designer's
+choice). A body's ``ladder: far off, accept tier`` line sets them for that module (the file's own
+body: the whole factory); ``ladder fe, mall: width auto`` for the nets and module instances it
+names (``Module.ladders``). On a net's own line ``width auto`` and ``width off`` set the width
+rung where ``width N`` fixes it, and ``accept RUNG ...`` accepts a bottleneck on those rungs
+(``Net.rungs``). A net's design file can say the same in a ``# ladder:`` line, and the build
+script for the whole build (``route --ladder``); the later is laid over the earlier.
 
 Ribbons (2.1, PLAN-2.1 "Bus routing: ribbons"): ``width N`` above 2 is a wide net, N lanes, so N/2
 belts routed side by side as one ribbon (N even). ``bundle NAME: a, b, c`` routes the nets a, b
@@ -138,6 +150,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from . import quality as _quality
+from . import rungs as _rungs
 
 __all__ = ["FkSyntaxError", "tokenize", "parse", "Ref", "Inst", "Net", "Lanes", "Assert", "Cover",
            "Module", "Port", "File", "Auto", "AUTO_TOP", "Signal", "Wire", "Cond", "Operand",
@@ -318,6 +331,9 @@ class Net:
     level: str = "belt"        # 4.0.35: `belt` | `lane`, what the mode asks of
     hold: bool = False         # 5.0: `net NAME hold:` its route stands as its net file has it
     straight: bool = False     # 5.0: `net NAME straight:` its route has no turn
+    #: 5.0: the ladder settings written on the net's line (`width auto`, `accept tier`), as
+    #: fkcore.rungs has them: ((rung, mode, weight, accept), ...)
+    rungs: tuple = ()
     # 3.0 chained nets: `net gear: gears -> wp -> red`, every stage's refs in order (the middle
     # ones are pieces, instances with inout ports), and the branch lines `sp.a -> wp2 -> cable`,
     # each a list of stages starting with [piece.port]. None for a plain net.
@@ -356,6 +372,16 @@ class Behave:
 @dataclass
 class Expect:
     text: str
+    line: int
+
+
+@dataclass
+class LadderLine:
+    """``ladder: SETTINGS`` or ``ladder NAME, NAME: SETTINGS`` (5.0): ``names`` the nets and module
+    instances of the body it sets (none: the body itself), ``settings`` as ``fkcore.rungs`` has
+    them."""
+    names: list
+    settings: tuple
     line: int
 
 
@@ -430,6 +456,7 @@ class Module:
     #: footprint (surface tiles) nothing the build lays may stand on
     keep_outs: list = field(default_factory=list)
     params: list = field(default_factory=list)     # [MParam]: `module NAME<p, q=v>` (2.1)
+    ladders: list = field(default_factory=list)    # [LadderLine]: the body's `ladder` lines (5.0)
     args: dict | None = None                       # the values a substituted copy was made with
 
 
@@ -843,6 +870,8 @@ class _P:
             mod.lanes.append(self.lanes())
         elif tok.text == "bundle" and self.peek(1).kind == "word" and self.peek(2).text == ":":
             mod.bundles.append(self.bundle())
+        elif tok.text == "ladder" and (self.peek(1).text == ":" or self.peek(1).kind == "word"):
+            mod.ladders.append(self.ladder_line())
         elif tok.text == "assert":
             mod.asserts.append(self.assert_())
         elif tok.text in _COVER_KINDS and self.peek(1).kind == "word" and self.peek(2).text == ":":
@@ -1108,7 +1137,12 @@ class _P:
             while self.accept(","):
                 items.append(self.pword("item"))
         width = 1
-        if self.accept("width"):
+        rungs = []
+        said_width = self.accept("width") is not None
+        if said_width and self.peek().kind == "word" and self.peek().text in ("auto", "off"):
+            # 5.0: the width rung left to the router (auto), or closed (off, the default)
+            rungs.append(("width", self.next().text, None, None))
+        elif said_width:
             tok = self.peek()
             width = self.number()
             if width != int(width) or width < 1 or width > 2 and width % 2:
@@ -1135,10 +1169,19 @@ class _P:
         if any_ and mode:
             self.err(f"net {name}: any relaxes reach (each driver some consumer) and {mode} "
                      f"asks more of it: write one of them")
-        # 5.0 (PLAN-ROUTER D3, D4): the pin words, in either order
+        # 5.0 (PLAN-ROUTER D3, D4): the pin words, in either order; and `accept RUNG ...`, a
+        # bottleneck on those rungs is the designer's choice (fkcore.rungs)
         straight = hold = False
-        while self.peek().kind == "word" and self.peek().text in ("straight", "hold"):
+        while self.peek().kind == "word" and self.peek().text in ("straight", "hold", "accept"):
             tok = self.next()
+            if tok.text == "accept":
+                if not (self.peek().kind == "word" and _rungs.is_rung(self.peek().text)):
+                    self.err(f"net {name} accept: accept names a rung, like accept tier (one "
+                             f"of {', '.join(_rungs.HAND_RUNGS + _rungs.RUNGS)}, or an "
+                             "inserter's name)")
+                while self.peek().kind == "word" and _rungs.is_rung(self.peek().text):
+                    rungs.append((self.next().text, None, None, True))
+                continue
             if (straight if tok.text == "straight" else hold):
                 self.err(f"net {name}: {tok.text} is written once", tok)
             straight, hold = straight or tok.text == "straight", hold or tok.text == "hold"
@@ -1176,6 +1219,7 @@ class _P:
         net = Net(name, items, stages[0], stages[-1], line, limited, when, width, lane, split, why,
                   each=each, any=any_, mode=mode, level=level, hold=hold, straight=straight)
         net.regions = regions
+        net.rungs = tuple(rungs)
         if len(stages) > 2:
             # 3.0 chained nets: the middle stages are pieces, one instance each
             if each:
@@ -1208,6 +1252,26 @@ class _P:
             if net.stages is None:
                 net.stages = stages
         return net
+
+    def ladder_line(self):
+        """``ladder [NAME (, NAME)*]: SETTINGS``, the settings the rest of the source line."""
+        line = self.expect("ladder").line
+        names = []
+        while not self.accept(":"):
+            names.append(self.name("a net's or a module instance's name").text)
+            if self.peek().text != ":":
+                self.expect(",")
+        if self.peek().line != line or self.peek().kind == "eof":
+            self.err("ladder: write the settings on the same line, like ladder: far off, "
+                     "accept tier")
+        words = self.rest_of_line(line)
+        try:
+            settings = _rungs.parse(words)
+        except ValueError as e:
+            raise FkSyntaxError(self.path, line, f"ladder: {e}") from None
+        if not settings:
+            raise FkSyntaxError(self.path, line, "ladder: no setting is written")
+        return LadderLine(names, settings, line)
 
     def lanes(self):
         line = self.expect("lanes").line

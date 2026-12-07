@@ -169,7 +169,7 @@ class DefaultTest(unittest.TestCase):
         self.assertFalse(any(ln.startswith("MAXFLOW") for ln in m["lines"]))
         short = next(ln for ln in m["lines"] if ln.startswith("short "))
         self.assertIn("ladder: design at rung 5; width is off (a second belt is the next rung): "
-                      "width 2 fits and would meet it", short)
+                      "width 4 fits and would meet it", short)
         # above one lane the lane search puts the net on both lanes by itself
         lg = lanes.build(m["layout"], CAT)
         onto = {e.dst[1] for e in lg.edges() if e.via == "drop"

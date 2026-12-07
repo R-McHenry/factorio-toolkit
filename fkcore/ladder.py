@@ -49,7 +49,7 @@ A try is kept only when the judge's rate for the net rises and no other net of t
 below its ask (``better``); else it is undone. A unit gets ``Ladder.effort`` tries that lay
 something. Every row left short gets a reason: ``design`` (a bound under the ask, an element
 the design laid, or the next rung is off: the designer's choice, with ``would``: for width and
-tier the rung is tried, judged and undone, so the line says "width 2 fits and would meet it"), ``accepted``
+tier the rung is tried, judged and undone, so the line says "width 4 fits and would meet it"), ``accepted``
 (the next rung's choice says ``accept``), or ``router`` (gave up at rung N, with what each
 rung tried). A choice whose mode is "off" stops its rung; a fixed hand count is kept by the
 options (``handopts.options``), so rung 1 finds no larger set there.
@@ -155,29 +155,32 @@ class RouteCtx:
             got = self.ladders.get(net)
             if got is not None:
                 return got
-            best = ""
-            for path in self.ladders:
-                if path and len(path) > len(best) and net.startswith(path + "/"):
-                    best = path
-            return self.ladders[best] if best else self.ladders.get("", _DEFAULT)
+            # up the path, so a design with a ladder on every other net costs its depth
+            path = net
+            while "/" in path:
+                path = path.rsplit("/", 1)[0]
+                got = self.ladders.get(path)
+                if got is not None:
+                    return got
+            return self.ladders.get("", _DEFAULT)
         return self.ladders.get("", _DEFAULT)
 
     def key_part(self, unit="") -> tuple:
         """What a compile-store key says of the ladders unit ``unit`` is routed under
-        (``route.unit_parts``): ((scope, the ladder's text), ...) of every ladder that is not
-        the default and that reaches the unit (the build's, a module's the unit stands in, one
-        of a module or net inside it). () at the defaults, so a key from before the ladder
-        stands."""
+        (``route.unit_parts``): ((scope, the ladder's text), ...). ``"."`` is the unit's own
+        ladder (its module's, an outer module's or the build's, whichever reaches it), named
+        only when it is not the default; every scope inside the unit (a module instance, a
+        net) follows under its name from the unit, as the key names the unit's nets. So two
+        instances of one module under one ladder key alike (twins), a ladder outside the unit
+        is no part of its key, and at the defaults the part is (): a key from before the
+        ladder stands."""
         unit = str(unit or "")
-        out = []
+        base = self.ladder_of(unit) if unit else self.ladders.get("", _DEFAULT)
+        out = [] if base == _DEFAULT else [(".", repr(base))]
+        pre = unit + "/" if unit else ""
         for scope in sorted(self.ladders):
-            lad = self.ladders[scope]
-            if lad == _DEFAULT:
-                continue
-            if scope and unit and not (scope == unit or scope.startswith(unit + "/")
-                                       or unit.startswith(scope + "/")):
-                continue
-            out.append((scope, repr(lad)))
+            if scope and scope != unit and scope.startswith(pre):
+                out.append((scope[len(pre):], repr(self.ladders[scope])))
         return tuple(out)
 
     # -- derived contexts: a copy for one search, the caller's own untouched -------------------
@@ -310,7 +313,7 @@ def better(before, after, key):
 class Try:
     """One try of a rung: ``net`` the net it lays again or grows, ``what`` it is in words,
     ``do()`` lays it and answers a callable that undoes it, or a str: why it laid nothing.
-    ``label()``: what was laid in a word or two, asked after ``do`` ("width 2", "tier red")."""
+    ``label()``: what was laid in a word or two, asked after ``do`` ("width 4", "tier red")."""
     net: str
     what: str
     do: object

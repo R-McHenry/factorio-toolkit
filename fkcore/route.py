@@ -306,6 +306,9 @@ class Routed:
     #: line a decision of the climbs (a try kept, a row stopped)
     shorts: list = field(default_factory=list)
     climbs: list = field(default_factory=list)
+    #: the join of W13 and W15: {net: text} for the rows the climbs stopped at a rung the
+    #: net's ladder accepts (``Short.reason`` accepted), the net file's ``accepted`` line
+    accepted: dict = field(default_factory=dict)
     #: seconds the build's climbs took, and of them the unit judges' own (``judge_unit`` and
     #: the classification of its rows)
     climb_secs: float = 0.0
@@ -3960,11 +3963,17 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     (they are tiles of ``blocked``): the fluid nets lay no pipe where it would join one
     (``RouteCtx.standing_pipes``). ``ladders`` (5.0 step 7): {"" | module path | net:
     ``ladder.Ladder``}, the choices of the build, a module or a net over the defaults
-    (``RouteCtx.ladder_of``).
+    (``RouteCtx.ladder_of``); None: the ones ``flat``'s source writes (``rungs.resolve``).
 
     The settings of the call are one ``ladder.RouteCtx`` (``route_ctx``), made here and handed
     down to every search; no module global is set, so nothing is put back on return."""
     over = parse_costs(costs)
+    if ladders is None:
+        # W15: the ladders the source writes (a net's width, lane and accept words, the
+        # `ladder` lines); a caller with a build script or net files resolves its own
+        # (``rungs.resolve``, as ``flow`` does)
+        from . import rungs as rungsmod
+        ladders = rungsmod.resolve(flat)
     policy = dict(group_budget=group_budget, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
@@ -5080,7 +5089,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             """Rung 5 (the finish, W14): ``net`` widened where it stands: runs added by the
             lane search from the source side of what binds to its sink side while its own
             measure rises (``fkcore.m2m.augment``). ``mode``: the width choice's (a number:
-            the most belts across its narrowest cut). ``told``: a dict for what was laid.
+            the most lanes across its narrowest cut, as the ``width`` word counts them: 1 or 2
+            is one belt, 4 two belts; ``m2m.augment`` takes belts). ``told``: a dict for what
+            was laid.
             -> the undo, or why nothing was laid."""
             from . import m2m as m2mmod
             job, fn = js[net], flat.nets.get(net)
@@ -5114,7 +5125,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             got, text, info = m2mmod.augment(
                 cat, net, old, measure, grid_of, dict(job.sources), dict(job.taps),
                 tuple(ctx.hands[0]), ctx.lane_costs, limit,
-                belts=mode if isinstance(mode, int) and not isinstance(mode, bool) else None,
+                belts=(max(1, (mode + 1) // 2) if isinstance(mode, int)
+                       and not isinstance(mode, bool) else None),
                 clear=_belt_tiles(cat, g_ents))
             told.update(info)
             if not info["runs"]:
@@ -5136,6 +5148,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             allow = tiersmod.TIERS
             if mode in tiersmod.TIERS:
                 allow = tiersmod.TIERS[:tiersmod.TIERS.index(mode) + 1]
+            elif isinstance(mode, str) and tiersmod.tier_of(mode):
+                # a belt's name (the ``.fk`` words, W15): its tier is the fastest allowed
+                allow = tiersmod.TIERS[:tiersmod.tier_of(mode)[1] + 1]
             mine_ = {e.key: e for e in added[net]}
             names = tiersmod.ask(J.rr.lg, J.rr.need or {}, cat, mine_, allow, J.rr.need_edge)
             if not names:
@@ -5298,7 +5313,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                     return [Try(owner, "a second belt: runs added from the source side of "
                                 "what binds to its sink side",
                                 lambda: widen(owner, lad.width.mode, told),
-                                lambda: f"width {max(2, math.ceil(told.get('belts', 0) - 1e-6))}")]
+                                # in lanes, as the ``width`` word counts them (4: two belts)
+                                lambda: "width "
+                                f"{2 * max(2, math.ceil(told.get('belts', 0) - 1e-6))}")]
                 from . import tiers as tiersmod
                 return [Try(owner, "a faster tier on the carriers the design asks more of "
                             "than they carry", lambda: faster(J, owner, lad.tier.mode, told),
@@ -5923,10 +5940,16 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if not s_.follows and not s_.via and s_.net not in failed:
             lines.append(f"short     {flowcutmod.line(s_.stopped())}")
     lines += climb_notes
+    accepted = {}
+    for s_ in shorts:
+        if s_.reason == "accepted" and s_.net not in failed:
+            accepted.setdefault(s_.net, []).append(
+                f"{s_.item} {s_.got:.2f}/{s_.asked:.2f}: {s_.stop}")
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
                   short, known, cinfo, sorted(through), pressure, levels, rides=rides,
                   shorts=shorts, climbs=list(climb_log), climb_secs=climb_time[0],
-                  judge_secs=climb_time[1])
+                  judge_secs=climb_time[1],
+                  accepted={n: "; ".join(t) for n, t in accepted.items()})
 
 
 def seal_checks(flat, lay, cat):

@@ -373,7 +373,7 @@ net a: src -> dst
     # consumers 20 tiles away is 20/s, more than one belt carries, so only a route two belts
     # wide somewhere meets it. Routed as every other job is, with no word on the call: one
     # trunk carries 13.5/s, and the short line names the lane and says what the width rung,
-    # which is off, would do ("width 2 fits and would meet it": the rung is tried, judged and
+    # which is off, would do ("width 4 fits and would meet it": the rung is tried, judged and
     # undone; with ``Ladder(width=Choice("auto"))`` it is laid, 20 of 20/s). The job for the
     # width rung (the finish, W14).
     Job("hourglass", "an hourglass: 10 producers to 10 consumers, 20/s (above one belt)", 8,

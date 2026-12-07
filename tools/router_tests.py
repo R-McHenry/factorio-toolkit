@@ -80,7 +80,8 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_stack*", "test_split_lanes", "test_bob_inserters", "test_circuit_stack",
                 "test_template_frames", "test_state_leaks", "test_patch_ends",
                 "test_sink_side", "test_driver_side", "test_drill_cells", "test_unitroute",
-                "test_unit_hosts", "test_flowcut", "test_ladder"]
+                "test_unit_hosts", "test_flowcut", "test_ladder",
+                "test_ladder_words"]
 
 # Modules with a test that raced the router's wall-clock budgets (``GROUP_BUDGET``, gone with
 # W10's group try; not measured again since). They start
@@ -130,6 +131,7 @@ FILE_AREAS = {
     "fkcore/connect.py": ["judge"],
     "fkcore/flow.py": ["flow"],
     "fkcore/design.py": ["flow"],
+    "fkcore/rungs.py": ["flow"],
     "tools/hourglass.py": ["m2m"],
     "tools/route_engines.py": [], "tools/route_bench.py": [], "tools/shortfall.py": [],
     "tools/route_orders.py": ["compile"],
@@ -162,7 +164,7 @@ AREA_MODULES = {
     "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace",
               "test_flowcut", "test_ladder"],
     "flow": ["test_router_keep", "test_route_keep_2074", "test_lane_growth", "test_pair_leak",
-             "test_net_contract", "test_direct_share", "test_burner_row"],
+             "test_net_contract", "test_direct_share", "test_burner_row", "test_ladder_words"],
 }
 
 

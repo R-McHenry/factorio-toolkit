@@ -238,7 +238,7 @@ class ModesTest(_Fresh):
         s = self.root(r)
         self.assertEqual((s.net, s.reason, s.rung), ("plates", "design", 5))
         # the width rung was tried, judged and undone: the line says what it would do
-        self.assertIn("width is off (a second belt is the next rung): width 2 fits and would "
+        self.assertIn("width is off (a second belt is the next rung): width 4 fits and would "
                       "meet it (13.50 -> 20.00/s)", s.would)
         _f, r0 = routed(GLASS, Ladder(effort=0), bounds=self.BOX)
         self.assertEqual(carriers(r), carriers(r0))  # and nothing of it stands
@@ -271,6 +271,9 @@ class ModesTest(_Fresh):
         h = flowcut.headline([rows])
         self.assertEqual((h["design"], h["router"], h["accepted"]), (0, 0, 1))
         self.assertIn("accepted: 1", flowcut.headline_text(h))
+        # the join of W13 and W15: the net file's `accepted` line is Routed.accepted's
+        self.assertEqual(list(r.accepted), [s.net])
+        self.assertIn("accepted at rung 2", r.accepted[s.net])
 
     def test_width_on_lays_a_second_belt_where_one_is_full(self):
         # the finish, W14: runs added by the lane search from the source side of the lane
@@ -301,7 +304,7 @@ class ModesTest(_Fresh):
         s = self.root(r)
         self.assertEqual((s.reason, s.rung), ("design", 6))
         self.assertIn("rung 5: a second belt", s.why)
-        self.assertIn("width 1 is reached", s.why)
+        self.assertIn("the width allowed is reached (1 belt across)", s.why)
         self.assertIn("tier is off (a faster belt is the next rung): tier red fits and would "
                       "meet it", s.would)
         self.assertFalse([e for e in r.layout.entities.values() if e.name == "splitter"])

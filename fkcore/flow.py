@@ -64,6 +64,7 @@ from . import lanes as lanesmod
 from . import avail as availmod
 from . import compiled as compiledmod
 from . import compose, connect, design, expand, fkp, placer, rates, rekey, route, snapshot
+from . import rungs as rungsmod
 from . import own as ownmod
 from . import placements as placementsmod
 from . import pack as packmod
@@ -1098,7 +1099,7 @@ def _held_nets(ctx, flat, lay, recs):
     return lay, out, lines
 
 
-def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=()):
+def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=(), used=None):
     """Every net's file (``fkcore.design``) as the route step left it; a net held while it ran
     stays held, a seed stays (``fk seed``), and the file of a net the design no longer has goes.
 
@@ -1107,8 +1108,16 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=()):
     from the file), with the judge's reason as ``why`` when its route is at fault, and is never
     deleted. ``said``: the nets the source holds (``hold`` on the net line): one of them routed
     this build is held from now on, ``pin: source``. Every file gets the hash of its carriers
-    (``stamp``)."""
+    (``stamp``).
+
+    W15: ``used(net)`` -> text, the ladder each net was routed under where it is not the default
+    (``rungs.used``), written as the file's ``used`` line; a held or manual file keeps the one
+    it has (its route is the one laid then). ``Routed.accepted`` {net: text}, where the router
+    has it (W13), is the file's ``accepted`` line. The designer's own ``ladder`` line stays
+    through every write (``design.write_net``)."""
     seeds = seeds or {}
+    used = used or (lambda _net: "")
+    accepted = getattr(r, "accepted", None) or {}
     said = {n for n in said}
     by_owner = {}
     for e in r.layout.entities.values():
@@ -1141,12 +1150,15 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=()):
                 design.PIN_SOURCE if word and not mine else None)
             design.write_net(ctx.out, factory, net, "manual" if net in manual else "held",
                              rec["ents"] if mine else ents, r.failed.get(net, ""),
-                             seed=rec["seed"] if mine else (), stamp=True, pin=pin)
+                             seed=rec["seed"] if mine else (), stamp=True, pin=pin,
+                             used=rec["used"] if mine else used(net),
+                             accepted=accepted.get(net))
             continue
         if word and ents and net not in r.failed:
             # the source holds it (`net NAME hold:`): routed this build, held from now on
             design.write_net(ctx.out, factory, net, "held", ents, stamp=True,
-                             pin=design.PIN_SOURCE)
+                             pin=design.PIN_SOURCE, used=used(net),
+                             accepted=accepted.get(net))
             continue
         if net in r.failed:
             status, why = "unrouted", r.failed[net]
@@ -1165,7 +1177,8 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=()):
         design.write_net(ctx.out, factory, net, status, ents, why,
                          key=(r.memo.get(net) or {}).get("key") if status == "unrouted" else None,
                          seed=[e.key for e in sd], stamp=True,
-                         rides=rides if status != "unrouted" else ())
+                         rides=rides if status != "unrouted" else (), used=used(net),
+                         accepted=accepted.get(net))
 
 
 def _module_pinned(flat, prev, cat, path):
@@ -1489,6 +1502,38 @@ def _factory_regions(ctx, factory, lay, flat, fps, lines):
     return tuple(out)
 
 
+def _ladders(flat, recs, build, factory, lines):
+    """W15, the ladders one factory is routed under (``rungs.resolve``): the build script's
+    (``route --ladder``, ``build``), the source's (``flat``: the `ladder` lines, a net's width,
+    lane and accept words) and each net file's ``# ladder:`` line (``recs``), the later laid
+    over the earlier. -> {scope: Ladder} for ``route.route_layout``; ``lines`` gets what was
+    read from where, and a net file's line that does not read (it is left out, and said)."""
+    files = {}
+    for net, rec in sorted(recs.items()):
+        if not rec.get("ladder"):
+            continue
+        if not all(m in flat.nets for m in fkp.net_names(net) or [net]):
+            continue
+        try:
+            files[net] = rungsmod.parse(rec["ladder"])
+        except ValueError as e:
+            lines.append(f"{factory}: ladder {net}: its net file's ladder line is not read: {e}")
+    lads = rungsmod.resolve(flat, build, files)
+    modules, nets = rungsmod.of_flat(flat)
+    if build:
+        lines.append(f"{factory}: ladder: {rungsmod.text(build)} (route --ladder)")
+    for scope in sorted(modules):
+        lines.append(f"{factory}: ladder{' ' + scope if scope else ''}: "
+                     f"{rungsmod.text(modules[scope])} (the source"
+                     + ("" if scope else ", the file's own body") + ")")
+    said = getattr(flat, "net_ladders", None) or {}
+    for net in sorted(set(said) | set(files)):
+        parts = [f"{rungsmod.text(v)} ({where})" for v, where in
+                 ((said.get(net), "the source"), (files.get(net), "its net file")) if v]
+        lines.append(f"{factory}: ladder {net}: {'; '.join(parts)}")
+    return lads
+
+
 def s_route(ctx, args):
     # 3.0: the routing policy is the build script's: --group-budget S (router 5.0: the seconds a
     # failed fluid net's other orders get; the belt nets of a unit negotiate, with no group try),
@@ -1500,7 +1545,7 @@ def s_route(ctx, args):
               group_budget=route.FLUID_BUDGET, group_max=8, first="",
               skip="", retry_failed="changed", failed="keep", area="", compiled="yes",
               reuse_lab=False, compile="", pipe="", store="", keep="", avoid="", within="",
-              cost="", **{"try": "", "for": ""})
+              cost="", ladder="", **{"try": "", "for": ""})
     # 4.0.17: --cost belt=2,ug=8,split=5 (route.PRICE_KEYS): the prices the search weighs by
     if o["cost"] is True:
         raise FlowError("route --cost KEY=PRICE,... (belt, turn, ug, split, tap, long_tap, carry, "
@@ -1509,10 +1554,19 @@ def s_route(ctx, args):
         costs = route.parse_costs(str(o["cost"] or ""))
     except ValueError as e:
         raise FlowError(str(e)) from None
+    # W15: --ladder "far off, ground weight 2, accept tier, effort 5" (fkcore.rungs; without
+    # spaces far=off,ground=*2,tier=accept,effort=5): the build's rungs, under the source's
+    if o["ladder"] is True:
+        raise FlowError("route --ladder SETTING,... (fkcore.rungs: far off, width auto, "
+                        "ground weight 2, accept tier, effort 5)")
+    try:
+        build_rungs = rungsmod.parse(str(o["ladder"] or ""))
+    except ValueError as e:
+        raise FlowError(f"route --ladder: {e}") from None
     if o["try"]:
         return _route_try(ctx, str(o["try"]))
     if o["compile"]:
-        return _route_compile(ctx, str(o["compile"]), str(o["hand"]), costs)
+        return _route_compile(ctx, str(o["compile"]), str(o["hand"]), costs, build_rungs)
     if o["retry_failed"] not in ("changed", "always", "never"):
         raise FlowError(f"route --retry-failed changed|always|never, got {o['retry_failed']!r}")
     if o["failed"] not in ("keep", "drop"):
@@ -1569,6 +1623,21 @@ def s_route(ctx, args):
                 pinned.pop(net, None)
                 again[net] = "unrouted by you (fk unroute)"
         recs, said = _source_holds(flat, recs)
+        # W15: the ladders of this factory, and the nets whose route was laid under another
+        # (a fresh build reads no earlier route, and still the designer's own ladder lines)
+        lads = _ladders(flat, recs if not ctx.fresh else rekey.records(
+            design.read_all(ctx.out, factory), ctx.renames.get(factory)), build_rungs, factory,
+            lines)
+        ladctx = route.RouteCtx(ladders=dict(lads))
+        def used(net, flat=flat, ladctx=ladctx):
+            return rungsmod.used(flat, net, ladctx.ladder_of(net))
+        for net in sorted(pinned):
+            rec = recs.get(net)
+            if rungsmod.relaid(flat, net, ladctx.ladder_of(net), rec["used"] if rec else ""):
+                pinned.pop(net)
+                again[net] = ("its ladder changed (laid under: "
+                              f"{(rec['used'] if rec else '') or 'the default'}; now: "
+                              f"{used(net) or 'the default'})")
         lay, held, held_lines = _held_nets(ctx, flat, lay, recs)
         # a manual file with no carriers leaves its net to the player as well: nothing of it is
         # laid, searched or kept from the committed .fkp
@@ -1665,12 +1734,12 @@ def s_route(ctx, args):
         design.write_base(ctx.out, factory, lay)
         began = time.time()
 
-        def on_net(net, status, ents, why, took, f=factory, seeds=seeds):
+        def on_net(net, status, ents, why, took, f=factory, seeds=seeds, used=used):
             sd = seeds.get(net) or ()
             if sd and status == "unrouted":
                 ents = sd                          # a seed stays, routed or not
             design.write_net(ctx.out, f, net, status, ents, why, took, seed=[e.key for e in sd],
-                             stamp=True)
+                             stamp=True, used=used(net))
 
         def on_reach(net, which, k, n, f=factory):
             design.write_now(ctx.out, f, f"route, {which}: {k + 1} of {n}, {net}")
@@ -1700,7 +1769,7 @@ def s_route(ctx, args):
                                    keep={n for n in pinned if not _inside(n, changed)}
                                    if keep else (),
                                    stale={n: w for n, w in stale_kept.items() if n in pinned},
-                                   regions=regions, costs=costs, manual=yours)
+                                   regions=regions, costs=costs, manual=yours, ladders=lads)
         finally:
             route.PROGRESS = saved
             design.clear_now(ctx.out, factory)
@@ -1711,7 +1780,7 @@ def s_route(ctx, args):
             r.layout, standing = _keep_failed(ctx, r, old)
             lines += [f"  standing  {n}: unrouted; its last route ({k} carriers) stands until it "
                       f"routes (route --failed keep)" for n, k in sorted(standing.items())]
-        _write_nets(ctx, factory, r, held, seeds, stood, said)
+        _write_nets(ctx, factory, r, held, seeds, stood, said, used)
         lines += [f"{factory}: held {n}: the source holds it (net {n} hold): routed this build, "
                   "it stands as laid from now on" for n in sorted(said)
                   if n in r.routed and n not in r.failed and n not in r.passthrough]
@@ -1765,7 +1834,7 @@ def s_route(ctx, args):
     return lines, checks
 
 
-def _route_compile(ctx, module, hand_word, costs=None):
+def _route_compile(ctx, module, hand_word, costs=None, ladder=()):
     """``route --compile MODULE`` (``fk compile MODULE``): every placed sealed instance of MODULE
     routed alone (its own nets and its children's, the router's compile units) and stored in
     the one compile store (fkcore.compiled); a twin routes once. Nothing else is laid, written
@@ -1789,7 +1858,7 @@ def _route_compile(ctx, module, hand_word, costs=None):
                                blocked=_frame_blocked(ctx, factory, lay.size),
                                standing=_frame_standing(ctx, factory, lay.size),
                                skip=[n for n in flat.nets if n not in inside], store=store,
-                               costs=costs)
+                               costs=costs, ladders=rungsmod.resolve(flat, ladder))
         took = time.time() - began
         for path in mine:
             c = r.compiled.get(path)
