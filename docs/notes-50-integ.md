@@ -227,8 +227,9 @@ main `2feae90`, step 6 and step 2.3 (each run from `git archive`, Python legs).
 
 - **Router list:** 45 modules, 534 tests, 170 s of an 840 s budget: 1 failure, 2 expected
   failures. The failure is `test_lanes_pairs...test_a_driver_of_one_net_joins_its_own_lane`,
-  as before. (The count at `82d0e34` above, 47 modules and 553 tests, was taken with a wider
-  list.)
+  as before. The check counted 45 modules and 527 tests on this list at `7462ddc`; the 7
+  more are the new tests. (The 47 modules and 553 tests written above for `82d0e34` were not
+  counted again.)
 - **`FK_NATIVE=check`** (200 s budget): `test_lane_overlap`, `test_lane_growth`,
   `test_hand_options`, `test_patch_ends`, `test_route_overlap`, `test_template_frames`,
   `test_net_contract`, `test_route.PatchTest` and `test_footprint.SourceRegionTest`, 96 tests
