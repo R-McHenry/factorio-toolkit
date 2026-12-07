@@ -1,0 +1,335 @@
+"""Router 5.0, the finish's W11: what stands in a unit is a host. A plain net's search may enter
+another net's belt on its free lane, ride it and pick off it (``unitroute.HostView`` hands every
+search its ``lanesearch.Hosts``), and share another net's hand; the two are kept apart by what
+really flows on each lane (the lane trace), never by a ``net=``:
+
+- a ride is taken where it lays fewer carriers (the October bar: ``mall-shared.fk`` 9 of 9,
+  ``line11.fk`` 12 of 12, each with ``shared`` lines);
+- a ride is refused where a hand on the host would take the rider's item into a machine that is
+  no consumer of it, or where the rider's own consumer would take the host's item (a chest);
+- two nets from one chest into one assembler are one inserter, tagged with both;
+- ``Ladder.share`` off lays every net on carriers of its own.
+
+Every route here is also read back by a judge of its own (``wrong_picks``): on the lane trace
+of what was laid, no hand takes off a belt an item its machine accepts and no net delivers
+there."""
+import os
+import unittest
+
+from fkcore import connect, expand, fkp, lang, lanes, route, unitroute
+from fkcore.catalog import Catalog
+from fkcore.elaborate import elaborate
+from fkcore.ladder import Choice, Ladder
+
+CAT = Catalog.load()
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+_BELTS = ("transport-belt", "underground-belt", "splitter")
+
+# an iron belt along y 5 from a chest to a gear maker; a copper chest beside its start and a
+# copper consumer beside it 14 tiles on. Riding the iron belt's free lane is two belts and two
+# hands; a belt of its own is twelve
+RIDE = """
+fe   = Chest<requester, item=iron-plate, rate=2/s> @(0, 5)
+g    = Assembler<recipe=iron-gear-wheel> @(26, 4)
+cu   = Chest<requester, item=copper-plate, rate=1/s> @(4, 3)
+k    = {consumer}
+net fe_: fe -> g
+net cu_: cu -> k
+"""
+CABLE = "Assembler<recipe=copper-cable> @(18, 1)"
+CHEST = "Chest<provider> @(19, 3)"
+
+# the same ground, the host a belt of copper cable into a circuit maker (which takes iron
+# plates too, and is no consumer of the iron net): iron on that belt would end in the circuits
+POISON = """
+cab  = Chest<requester, item=copper-cable, rate=2/s> @(0, 5)
+c    = Assembler<recipe=electronic-circuit> @(26, 4)
+fe   = Chest<requester, item=iron-plate, rate=1/s> @(4, 3)
+k    = Assembler<recipe=iron-gear-wheel> @(18, 1)
+net cab_: cab -> c
+net fe_: fe -> k
+"""
+
+# one chest and one assembler a tile apart: two nets, one gap
+ONE_HAND = """
+q   = Chest<requester, item="iron-plate,iron-gear-wheel"> @(5, 5)
+e   = Assembler<recipe=transport-belt> @(7, 4)
+net fe items iron-plate: q -> e
+net gw items iron-gear-wheel: q -> e
+"""
+
+
+def build(text):
+    f = lang.parse(text, "t.fk")
+    flat = elaborate(f, dict(f.modules), CAT, "t")
+    return flat, expand.expand_factory(flat, CAT)[0]
+
+
+def routed(text, **kw):
+    flat, lay = build(text)
+    return flat, route.route_layout(flat, lay, CAT, **kw)
+
+
+def from_file(name, **kw):
+    with open(os.path.join(DATA, name), encoding="utf-8") as fh:
+        return routed(fh.read(), **kw)
+
+
+def shared(r, net=None):
+    return [ln for ln in r.lines if ln.startswith("shared")
+            and (net is None or ln.split()[1] == f"{net}:")]
+
+
+def carriers(r, net):
+    return [e for e in r.layout.entities.values() if e.owner == f"~{net}"]
+
+
+def wrong_picks(flat, layout):
+    """[(hand, machine, items)]: every hand that would take off a belt an item its machine
+    accepts and no net delivers there, by the lane trace of what the machines make and the
+    chests hand out (``lanes.contents``), whatever any ``net=`` says."""
+    g = connect.graph(list(layout.entities.values()), CAT)
+    lg = lanes.build(g, CAT)
+    makes = {k: [i for i in m.makes if not CAT.is_fluid(i)] for k, m in flat.machines.items()
+             if m.makes and k in g.nodes}
+    have = lanes.contents(lg, CAT, makes=makes)
+    wants = {}
+    for n in flat.nets.values():
+        for k, i in n.consumers:
+            wants.setdefault(k, set()).add(i)
+    out = []
+    for key, n in g.nodes.items():
+        if n.kind != "inserter":
+            continue
+        pd = g.inserter_tiles(key)
+        if pd is None:
+            continue
+        src, dst = g.at.get(tuple(pd[0])), g.at.get(tuple(pd[1]))
+        if src is None or dst not in flat.machines or g.nodes[src].kind not in _BELTS:
+            continue
+        on = set(have.get((src, "L"), ())) | set(have.get((src, "R"), ()))
+        bad = {i for i in on if flat.machines[dst].accepts(i) and i not in wants.get(dst, ())}
+        if bad:
+            out.append((key, dst, sorted(bad)))
+    return out
+
+
+class Judged(unittest.TestCase):
+    def assert_sound(self, flat, r):
+        self.assertEqual(r.failed, {}, r.lines)
+        self.assertEqual(fkp.invariants(r.layout, CAT, nets=flat.nets), [])
+        rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
+        self.assertEqual({n: x.status for n, x in rep.nets.items() if x.status != "connected"},
+                         {}, rep.lines())
+        self.assertEqual([lk.text for lk in rep.leaks], [])
+        self.assertEqual(wrong_picks(flat, r.layout), [])
+
+
+class OctoberBarTest(Judged):
+    def test_mall_shared_routes_nine_of_nine_on_shared_belts(self):
+        flat, r = from_file("mall-shared.fk")
+        self.assert_sound(flat, r)
+        self.assertEqual(len([ln for ln in r.lines if ln.startswith("routed")]), 9)
+        # iron shares a corridor belt with another net (which one is the search's choice: the
+        # cheapest ride on the ground the nets before it left)
+        self.assertTrue([ln for ln in shared(r) if "fe" in ln.split(":", 1)[0]
+                         or "rides fe's belt" in ln], shared(r))
+        self.assertTrue(r.rides, r.lines)
+        # every host named is a net routed this build, and its belt names its rider by lane
+        for net, hosts in r.rides.items():
+            for h in hosts:
+                self.assertIn(h, r.routed)
+                self.assertTrue(any(net in fkp.net_names(e.attrs.get("net"))
+                                    for e in carriers(r, h)), (net, h))
+
+    def test_line11_routes_twelve_of_twelve_with_a_shared_line(self):
+        flat, r = from_file("line11.fk")
+        self.assert_sound(flat, r)
+        self.assertEqual(len([ln for ln in r.lines if ln.startswith("routed")]), 12)
+        self.assertTrue(shared(r), r.lines)
+
+
+class RideTest(Judged):
+    def test_a_net_rides_the_free_lane_of_a_belt_that_passes_its_ends(self):
+        flat, r = routed(RIDE.format(consumer=CABLE))
+        self.assert_sound(flat, r)
+        self.assertEqual(len(shared(r, "cu_")), 1, r.lines)
+        self.assertIn("rides fe_'s belt", shared(r, "cu_")[0])
+        self.assertEqual(r.rides, {"cu_": ["fe_"]})
+        mine = carriers(r, "cu_")
+        self.assertLess(len([e for e in mine if e.name == "transport-belt"]), 6, r.lines)
+        # the host's belts say which lane is whose from where the rider comes on
+        tags = {e.attrs["net"] for e in carriers(r, "fe_") if e.name == "transport-belt"}
+        self.assertTrue(tags & {"fe_|cu_", "cu_|fe_"}, tags)
+        # the iron hand at the belt's end stays the iron net's: it takes no copper into gears
+        hands = [e for e in carriers(r, "fe_") if "inserter" in e.name]
+        self.assertEqual({e.attrs["net"] for e in hands}, {"fe_"})
+
+    def test_a_chest_that_would_take_the_hosts_item_refuses_the_ride(self):
+        # the copper net's consumer is a chest: a hand from the iron belt into it would take
+        # iron plates too, so no tile of that belt is a place to pick, and copper lays its own
+        flat, r = routed(RIDE.format(consumer=CHEST))
+        self.assert_sound(flat, r)
+        self.assertEqual(shared(r), [], r.lines)
+        self.assertEqual(r.rides, {})
+        self.assertGreater(len([e for e in carriers(r, "cu_") if e.name == "transport-belt"]), 8)
+        self.assertEqual({e.attrs["net"] for e in carriers(r, "fe_")}, {"fe_"})
+
+    def test_a_hand_on_the_host_that_would_take_the_riders_item_refuses_the_ride(self):
+        # the host belt ends at a circuit maker, which takes iron plates: iron on that belt
+        # would end in a machine that is no consumer of the iron net
+        flat, r = routed(POISON)
+        self.assert_sound(flat, r)
+        self.assertEqual(shared(r), [], r.lines)
+        self.assertGreater(len([e for e in carriers(r, "fe_") if e.name == "transport-belt"]), 8)
+
+    def test_the_host_view_says_why(self):
+        # the same two refusals read off the hosts a search is handed, on the host's route alone
+        for text, rider, word in ((RIDE.format(consumer=CHEST), "cu_", "no_pick"),
+                                  (POISON, "fe_", "poison")):
+            flat, lay = build(text)
+            host = next(n for n in flat.nets if n != rider)
+            r = route.route_layout(flat, lay, CAT, skip=[rider])
+            js = route.jobs(flat, r.layout, CAT)
+            world = unitroute.World(CAT, flat, js, lambda n: 1.0)
+            w, h = r.layout.size
+            view = unitroute.HostView(world, list(r.layout.entities.values()),
+                                      (0, 0, w + 2, h + 2), set(flat.nets))
+            hosts = view(rider)
+            belts = {(int(e.x), int(e.y)) for e in carriers(r, host)
+                     if e.name == "transport-belt"}
+            self.assertTrue(belts)
+            if word == "poison":
+                self.assertTrue(set(hosts.poison) & belts, (rider, hosts.poison))
+            else:
+                (machine, tiles), = hosts.no_pick.items()
+                self.assertTrue(belts <= set(tiles), (machine, sorted(belts - set(tiles))))
+
+    def test_share_off_lays_every_net_on_its_own_carriers(self):
+        off = {"": Ladder(share=Choice("off"))}
+        flat, r = routed(RIDE.format(consumer=CABLE), ladders=off)
+        self.assert_sound(flat, r)
+        self.assertEqual(shared(r), [])
+        self.assertEqual(r.rides, {})
+        self.assertEqual({e.attrs["net"] for e in carriers(r, "fe_")}, {"fe_"})
+        self.assertGreater(len([e for e in carriers(r, "cu_") if e.name == "transport-belt"]), 8)
+        flat, r = from_file("line11.fk", ladders=off)
+        self.assertEqual([ln for ln in shared(r) if "rides" in ln], [])
+        # no belt of a plain net names a second net
+        self.assertEqual({k: e.attrs.get("net") for k, e in r.layout.entities.items()
+                          if k.startswith("~") and e.name in _BELTS
+                          and "|" not in unitroute.route_net_of(k)
+                          and len(fkp.net_names(e.attrs.get("net"))) > 1}, {})
+
+
+class SharedHandTest(Judged):
+    def test_two_nets_from_one_chest_into_one_assembler_are_one_inserter(self):
+        flat, r = routed(ONE_HAND)
+        self.assert_sound(flat, r)
+        laid = [e for k, e in r.layout.entities.items() if k.startswith("~")]
+        self.assertEqual([e.name for e in laid], ["fast-inserter"], r.lines)
+        self.assertEqual(laid[0].attrs["net"], "fe+gw")
+        self.assertEqual(len(shared(r, "gw")), 1, r.lines)
+        self.assertIn("carries it too", shared(r, "gw")[0])
+        self.assertEqual(r.rides, {"gw": ["fe"]})
+
+
+class RecordTest(unittest.TestCase):
+    def test_ride_tag_writes_the_rider_on_its_lane(self):
+        self.assertEqual(unitroute.ride_tag("a", "b", False, True), "a|b")
+        self.assertEqual(unitroute.ride_tag("a", "b", True, False), "b|a")
+        self.assertEqual(unitroute.ride_tag("a|", "b", False, True), "a|b")
+        self.assertEqual(unitroute.ride_tag("a|b", "b", False, True), "a|b")
+        self.assertEqual(unitroute.ride_tag("a|b", "c", False, True), "a|b+c")
+
+    def test_a_host_laid_again_marks_its_riders_stale(self):
+        state = unitroute.UnitState(CAT)
+        belt = fkp.Entity("~a/b0", "transport-belt", 2.5, 2.5, 4, {"net": "a"})
+        state.land("a", [belt], "")
+        ride = unitroute.Ride([((2, 2), (False, True))], key_at={(2, 2): "~a/b0"})
+        self.assertEqual(ride.hosts, {"a"})
+        mine = fkp.Entity("~b/b0", "transport-belt", 2.5, 1.5, 8, {"net": "b"})
+        state.land("b", [mine], "", ride)
+        self.assertEqual(state.riders_of("a"), ["b"])
+        self.assertEqual(state.stale(), [])
+        # the rider's belt points into the host on purpose: no clash between the two
+        self.assertEqual(unitroute.clashes(state, lambda n: ())[0], set())
+        state.land("a", [belt], "")                 # laid again, even the same way
+        self.assertEqual(state.stale(), ["b"])
+        state.lift("b")
+        self.assertEqual(state.stale(), [])
+
+    def test_the_net_file_keeps_what_it_rides(self):
+        from fkcore import design
+        text = design.net_text("f", "b", "routed", rides=["a10", "a2"])
+        self.assertIn("# rides: a2,a10\n", text)
+        import tempfile
+        with tempfile.TemporaryDirectory() as out:
+            design.write_net(out, "f", "a2", "routed")
+            design.write_net(out, "f", "b", "routed", rides=["a2"])
+            self.assertEqual(design.read_net(design.net_path(out, "f", "b"))["rides"], ["a2"])
+            self.assertEqual(design.read_net(design.net_path(out, "f", "a2"))["rides"], [])
+            self.assertTrue(any("rides: a2" in ln for ln in design.status_lines(out, "f", "b")))
+            self.assertTrue(any("ridden by: b" in ln
+                                for ln in design.status_lines(out, "f", "a2")))
+
+
+class BuildTest(unittest.TestCase):
+    """The record through ``fk build``: the rider's net file says what it rides, a build that
+    keeps both keeps that, and a build that lays the host again lays the rider again."""
+
+    def setUp(self):
+        import shutil
+        import tempfile
+        game = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "games", "redgreen")
+        self.dir = tempfile.mkdtemp(prefix="fkhosts-")
+        self.addCleanup(shutil.rmtree, self.dir, True)
+        for name in ("nauvis.surface", "nauvis.build.fkb"):
+            shutil.copy(os.path.join(game, name), self.dir)
+        with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
+            fh.write(RIDE.format(consumer=CABLE))
+        self.script = os.path.join(self.dir, "nauvis.build.fkb")
+        self.out = os.path.join(self.dir, "out")
+
+    def build(self, again=None, to="route"):
+        from fkcore import flow
+        with open(self.script, encoding="utf-8") as fh:
+            text = fh.read()
+        text = "\n".join(ln.split(" --again ")[0] + (f" --again {again}" if again else "")
+                         if ln.startswith("route ") else ln for ln in text.splitlines()) + "\n"
+        with open(self.script, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        flow.run(self.script, cat=CAT, echo=lambda _line: None, to=to)
+        with open(os.path.join(self.out, f"{to}.txt"), encoding="utf-8") as fh:
+            return fh.read()
+
+    def recs(self):
+        from fkcore import design
+        return {n: (r["status"], r["rides"])
+                for n, r in design.read_all(self.out, "main").items()}
+
+    def test_the_rider_follows_its_host(self):
+        from fkcore import design
+        said = self.build()
+        self.assertIn("shared    cu_: rides fe_'s belt", said)
+        self.assertEqual(self.recs(), {"cu_": ("routed", ["fe_"]), "fe_": ("routed", [])})
+        # nothing changed: both stand, and the file still says what rides what
+        self.build()
+        self.assertEqual(self.recs(), {"cu_": ("kept", ["fe_"]), "fe_": ("kept", [])})
+        self.assertTrue(any("rides: fe_" in ln
+                            for ln in design.status_lines(self.out, "main", "cu_")))
+        self.assertTrue(any("ridden by: cu_" in ln
+                            for ln in design.status_lines(self.out, "main", "fe_")))
+        # the host is laid again: so is its rider
+        said = self.build(again="fe_")
+        self.assertIn("cu_: routed again: its host fe_ is laid again", said)
+        self.assertEqual(self.recs(), {"cu_": ("routed", ["fe_"]), "fe_": ("routed", [])})
+        # the rider alone is laid again: the host stands, and carries it as before
+        said = self.build(again="cu_")
+        self.assertEqual(self.recs(), {"cu_": ("routed", ["fe_"]), "fe_": ("kept", [])})
+        checks = self.build(again="cu_", to="report_checks")
+        self.assertIn("2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL", checks)
+
+
+if __name__ == "__main__":
+    unittest.main()

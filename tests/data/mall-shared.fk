@@ -12,13 +12,13 @@ k2     = Assembler<recipe=copper-cable>           @(18, 2)
 c2     = Assembler<recipe=electronic-circuit>     @(22, 2)
 
 # row B at y 9: the makers that take gears and circuits, and two that take what a neighbour makes
-ins    = Assembler<recipe=inserter, keep=100>     @(2, 9)
-asm    = Assembler<recipe=assembling-machine-1, keep=20> @(6, 9)
-drill  = Assembler<recipe=electric-mining-drill, keep=20> @(10, 9)
+ins    = Assembler<recipe=inserter>     @(2, 9)
+asm    = Assembler<recipe=assembling-machine-1> @(6, 9)
+drill  = Assembler<recipe=electric-mining-drill> @(10, 9)
 yb     = Assembler<recipe=transport-belt>         @(14, 9)
-yu     = Assembler<recipe=underground-belt, keep=50> @(18, 9)
+yu     = Assembler<recipe=underground-belt> @(18, 9)
 pipe   = Assembler<recipe=pipe>                   @(22, 9)
-ptg    = Assembler<recipe=pipe-to-ground, keep=50> @(26, 9)
+ptg    = Assembler<recipe=pipe-to-ground> @(26, 9)
 
 # the one chest every product goes into, at the corridor's west end; the plates in
 box    = Chest<provider>                          @(0, 6)

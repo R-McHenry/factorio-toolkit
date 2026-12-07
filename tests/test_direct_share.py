@@ -185,7 +185,7 @@ net all items iron-plate, iron-gear-wheel split: q -> n, e, far
         # the hand a net rode on is laid without it (here: never tagged): the judge finds the
         # rider apart, and it is routed again on its own (B: a belt to c) or reported (the hub:
         # no way out of the chest)
-        with mock.patch.object(route, "_with_rider", lambda e, net: e):
+        with mock.patch.object(route.unitroute, "with_rider", lambda e, net, lanes=None: e):
             flat, r = routed("""
 q   = Chest<requester, item="iron-plate,copper-cable"> @(5, 5)
 g   = Assembler<recipe=iron-gear-wheel> @(7, 4)
