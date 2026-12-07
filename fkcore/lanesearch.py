@@ -418,7 +418,9 @@ def _direct_links(grid, job, me, drivers, blocked=()):
         return None
     joined = set(hands) | {p for p in ridden}
     keys = [s[1] for s in srcs]
-    belt_drivers = any(d[0] == "start" for d in drivers)
+    # a belt driver, or a machine no inserter may take from (a drill dropping onto a belt): it
+    # reaches every consumer by the belt, so every consumer stays on the tree
+    belt_drivers = any(d[0] != "source" for d in drivers)
     belt_ends = any(isinstance(goals[j], Fixed) for j in job.goals_of(me))
     rest_t = {i for i in taps if belt_drivers or any((sk, i) not in joined for sk in keys)}
     rest_s = {sk for sk in keys if belt_ends or any((sk, i) not in joined for i in taps)}
@@ -430,7 +432,7 @@ def _direct_links(grid, job, me, drivers, blocked=()):
     ridden = [(sk, goals[i].name) for sk, i in ridden if keep((sk, i))]
     if not links and not ridden:
         return None
-    left = [d for d in drivers if d[0] == "start" or d[1] in rest_s]
+    left = [d for d in drivers if d[0] != "source" or d[1] in rest_s]
     return links, ridden, set(taps) - rest_t, left
 
 
@@ -604,10 +606,14 @@ class LaneTree:
         preds = self.preds()
         content = {s: self.lanes[s] for s in self.rides if s in self.lanes}
         drops = {}
+        ride_tiles = {(s[0], s[1]) for s in self.rides}
+        orphan = False
         for q, _n, _d, _k, tile in self.drops:
-            for s in self.tiles().get(tile, ()):
-                if isinstance(s, tuple):
-                    drops.setdefault(s, []).append(q)
+            held = [s for s in self.tiles().get(tile, ()) if isinstance(s, tuple)]
+            for s in held:
+                drops.setdefault(s, []).append(q)
+            if tile not in ride_tiles and not any(s[0] != "ins" for s in held):
+                orphan = True              # a hand dropping onto no belt of the tree
         ok = True
         every = self.states()
         for _round in range(len(every) + 3):
@@ -664,6 +670,7 @@ class LaneTree:
                 break
         for s in every:
             self.lanes[s] = content.get(s, self.lanes.get(s, (EMPTY, EMPTY)))
+        ok = ok and not orphan
         self.lost = not ok
         return ok
 
@@ -875,7 +882,10 @@ class LaneTree:
         """The own states upstream of every goal met so far (where a driver may attach), less
         the goals in ``skip`` (5.0: a machine that drives and takes from one net needs none of
         its own items back, so the belt past its own tap is stem for it)."""
-        ends = {s for s, i in self.sink_at.items() if i not in skip}
+        # a state where a second machine's tap is met (``also``) is an end as much as its
+        # ``sink_at`` one: whichever was met first, the other still needs the items there
+        ends = {s for s, i in self.sink_at.items() if i not in skip} | \
+            {s for i, s in self.also.items() if i not in skip}
         if not ends:
             return set(self.own())
         desc = {}
@@ -2198,6 +2208,9 @@ def _detach_driver(tree, n, goals):
     for s, mv in tree.succ.items():
         if s not in states and any(c in states for c in _children(mv)):
             return None                    # another driver's belt runs into this one's
+    tiles = {(s[0], s[1]) for s in states}
+    if any(d_[4] in tiles for d_ in tree.drops if d_ not in drops):
+        return None                        # another driver's hand drops onto this one's belt
     t = tree.copy()
     for c in states:
         for d_ in (t.succ, t.lanes, t.roots, t.sink_at, t.edir_at, t.terminal, t.feeds_in):
