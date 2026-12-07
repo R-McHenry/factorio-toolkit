@@ -38,6 +38,18 @@ does not join the net's ends is reported and counted failed.
   file times say; a file touched without a change is not an edit.
 - ``pin: source``: the hold comes from the net's ``hold`` word in the ``.fk`` source, so it goes
   when the word does.
+
+The ladder (5.0, PLAN-ROUTER step 5; ``fkcore.rungs`` has the words):
+
+- ``ladder``: the designer's own settings for this net, written by hand (``# ladder: accept
+  tier`` or ``# ladder: far off, width auto``). They are laid over the net's words in the source,
+  which are laid over its module's and the build's. Every write of the file keeps the line; only
+  the designer changes it.
+- ``used``: the ladder the route in the file was laid under, as far as it is not the default,
+  written by the route step. A net whose ladder now lays differently (``rungs.routing``) is
+  routed again.
+- ``accepted``: what the router left short on a rung the ladder accepts, in the route step's
+  words.
 """
 from __future__ import annotations
 
@@ -48,7 +60,7 @@ import time
 from . import fkp
 
 STATUSES = ("routed", "kept", "patched", "unrouted", "held", "manual", "skipped", "seeded")
-_FIELDS = ("status", "why", "took", "key", "seed", "sum", "pin")
+_FIELDS = ("status", "why", "took", "key", "seed", "sum", "pin", "ladder", "used", "accepted")
 #: the statuses whose carriers stand exactly as the file has them: the build lays them, judges
 #: them, and leaves the file's carriers alone
 YOURS = ("held", "manual")
@@ -86,9 +98,10 @@ def carriers_sum(ents):
 
 
 def net_text(factory, net, status, ents=(), why="", took=None, key=None, seed=(), sum=None,
-             pin=None):
+             pin=None, ladder=None, used=None, accepted=None):
     """``sum``: the ``sum`` line as it is written (``carriers_sum`` of the carriers when the route
-    step writes the file; a rewrite of a file's status passes the one it read)."""
+    step writes the file; a rewrite of a file's status passes the one it read). ``ladder``: the
+    designer's settings line; ``used``, ``accepted``: the route step's (the module's text)."""
     if status not in STATUSES:
         raise ValueError(f"status is one of {', '.join(STATUSES)}, got {status!r}")
     ents = list(ents)
@@ -105,26 +118,50 @@ def net_text(factory, net, status, ents=(), why="", took=None, key=None, seed=()
         lines.append(f"# key: {key}")
     if seed:
         lines.append(f"# seed: {','.join(sorted(seed, key=fkp.natural_key))}")
+    for name, value in (("ladder", ladder), ("used", used), ("accepted", accepted)):
+        if value and str(value).strip():
+            lines.append(f"# {name}: {' '.join(str(value).split())}")
     lines.append(f"fkp 1 factory {factory}")
     lines += [fkp.entity_line(e) for e in sorted(ents, key=lambda e: fkp.natural_key(e.key))]
     return "\n".join(lines) + "\n"
 
 
 def write_net(out, factory, net, status, ents=(), why="", took=None, key=None, seed=(),
-              stamp=False, sum=None, pin=None):
+              stamp=False, sum=None, pin=None, ladder=None, used=None, accepted=None):
     """``stamp`` (the route step's writes): the file records the hash of its carriers, so a later
-    edit of them by hand shows (``read_net``'s ``edited``)."""
+    edit of them by hand shows (``read_net``'s ``edited``). ``ladder`` None: the ``ladder`` line
+    of the file this write replaces stays (it is the designer's; ``""`` takes it out)."""
     ents = list(ents)
     if stamp:
         sum = carriers_sum(ents)
-    _write(net_path(out, factory, net),
-           net_text(factory, net, status, ents, why, took, key, seed, sum, pin))
+    path = net_path(out, factory, net)
+    if ladder is None:
+        ladder = ladder_line(path)
+    _write(path, net_text(factory, net, status, ents, why, took, key, seed, sum, pin, ladder,
+                          used, accepted))
+
+
+def ladder_line(path):
+    """The ``# ladder:`` line of the net file at ``path`` as written, "" when it has none (or
+    there is no file)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.startswith("#"):
+                    break
+                name, _, value = line[1:].strip().partition(":")
+                if name.strip() == "ladder":
+                    return value.strip()
+    except OSError:
+        pass
+    return ""
 
 
 def read_net(path):
-    """-> {net, status, why, took, key, seed, sum, pin, ents: [Entity], edited, mtime}, or None
-    when it can't be read. ``edited``: the carriers are not the ones the route step wrote (their
-    hash is not the file's ``sum``, or the file has none)."""
+    """-> {net, status, why, took, key, seed, sum, pin, ladder, used, accepted, ents: [Entity],
+    edited, mtime}, or None when it can't be read. ``edited``: the carriers are not the ones the
+    route step wrote (their hash is not the file's ``sum``, or the file has none). ``ladder``,
+    ``used`` and ``accepted`` are text ("" when not written)."""
     try:
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
@@ -132,7 +169,7 @@ def read_net(path):
     except OSError:
         return None
     rec = {"net": None, "status": None, "why": "", "took": None, "key": None, "seed": None,
-           "sum": None, "pin": None, "mtime": mtime}
+           "sum": None, "pin": None, "ladder": "", "used": "", "accepted": "", "mtime": mtime}
     for line in text.splitlines():
         if not line.startswith("#"):
             continue
@@ -178,7 +215,8 @@ def seed(out, factory, net, ents=None):
     else:
         ents = [fkp.Entity(f"~{net}/p{k}", e.name, e.x, e.y, e.dir, dict(e.attrs, net=net))
                 for k, e in enumerate(ents)]
-    text = net_text(factory, net, "seeded", ents, seed=[e.key for e in ents])
+    text = net_text(factory, net, "seeded", ents, seed=[e.key for e in ents],
+                    ladder=rec["ladder"] if rec else None)
     _write(path, text)
     return text
 
@@ -293,6 +331,11 @@ def status_lines(out, factory, net=None):
                 + f", {len(rec['ents'])} carriers"]
         if rec["why"]:
             out_.append(f"  why: {rec['why']}")
+        for name, what in (("ladder", "ladder, yours (its file's line)"),
+                           ("used", "ladder its route was laid under"),
+                           ("accepted", "accepted")):
+            if rec.get(name):
+                out_.append(f"  {what}: {rec[name]}")
         segs = chain_of(recs, net)
         if len(segs) > 1:
             out_.append("  chain: " + ", ".join(f"{s} ({recs[s]['status']})" for s in segs))
@@ -348,6 +391,7 @@ def set_status(out, factory, net, status, why=""):
         ents, keep = rec["ents"], rec["seed"]
     # the sum line stays as it was read: the carriers are the same ones, edited or not
     text = net_text(factory, net, status, ents, why, rec["took"], seed=keep,
-                    sum=rec["sum"] if ents else None)
+                    sum=rec["sum"] if ents else None, ladder=rec["ladder"],
+                    used=rec["used"] if ents else None)
     _write(path, text)
     return text

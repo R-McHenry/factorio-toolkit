@@ -108,29 +108,32 @@ class RouteCtx:
             got = self.ladders.get(net)
             if got is not None:
                 return got
-            best = ""
-            for path in self.ladders:
-                if path and len(path) > len(best) and net.startswith(path + "/"):
-                    best = path
-            return self.ladders[best] if best else self.ladders.get("", _DEFAULT)
+            # up the path, so a design with a ladder on every other net costs its depth
+            path = net
+            while "/" in path:
+                path = path.rsplit("/", 1)[0]
+                got = self.ladders.get(path)
+                if got is not None:
+                    return got
+            return self.ladders.get("", _DEFAULT)
         return self.ladders.get("", _DEFAULT)
 
     def key_part(self, unit="") -> tuple:
         """What a compile-store key says of the ladders unit ``unit`` is routed under
-        (``route.unit_parts``): ((scope, the ladder's text), ...) of every ladder that is not
-        the default and that reaches the unit (the build's, a module's the unit stands in, one
-        of a module or net inside it). () at the defaults, so a key from before the ladder
-        stands."""
+        (``route.unit_parts``): ((scope, the ladder's text), ...). ``"."`` is the unit's own
+        ladder (its module's, an outer module's or the build's, whichever reaches it), named
+        only when it is not the default; every scope inside the unit (a module instance, a
+        net) follows under its name from the unit, as the key names the unit's nets. So two
+        instances of one module under one ladder key alike (twins), a ladder outside the unit
+        is no part of its key, and at the defaults the part is (): a key from before the
+        ladder stands."""
         unit = str(unit or "")
-        out = []
+        base = self.ladder_of(unit) if unit else self.ladders.get("", _DEFAULT)
+        out = [] if base == _DEFAULT else [(".", repr(base))]
+        pre = unit + "/" if unit else ""
         for scope in sorted(self.ladders):
-            lad = self.ladders[scope]
-            if lad == _DEFAULT:
-                continue
-            if scope and unit and not (scope == unit or scope.startswith(unit + "/")
-                                       or unit.startswith(scope + "/")):
-                continue
-            out.append((scope, repr(lad)))
+            if scope and scope != unit and scope.startswith(pre):
+                out.append((scope[len(pre):], repr(self.ladders[scope])))
         return tuple(out)
 
     # -- derived contexts: a copy for one search, the caller's own untouched -------------------

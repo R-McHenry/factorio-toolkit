@@ -270,6 +270,13 @@ class Flat:
     #: `net ... within "EXPR"` / `avoid "EXPR"`, and the top level's `keep-out "EXPR"` lines
     regions: dict = field(default_factory=dict)
     keep_outs: list = field(default_factory=list)
+    #: 5.0 (PLAN-ROUTER step 5), the ladder settings the source writes (``fkcore.rungs``):
+    #: ``ladders`` {"" (the file's body) | instance path: settings} from the bodies' `ladder:`
+    #: lines; ``net_ladders`` {net: settings} from a net line's own words (`width auto`,
+    #: `accept tier`) and the `ladder NET: ...` lines, in that order. ``rungs.resolve`` lays
+    #: them over the build's
+    ladders: dict = field(default_factory=dict)
+    net_ladders: dict = field(default_factory=dict)
 
     def is_dnp(self, key):
         """A machine key or instance path inside a DNP instance (2.0.63)."""
@@ -346,7 +353,8 @@ def _imports(f, folder, modules, seen, kinds=None, tiers=None, parsed=None):
                                   wires=body.wires, behaves=body.behaves, expects=body.expects,
                                   lanes=body.lanes, sets=body.sets, ports=body.ports,
                                   size=body.size, stacks=body.stacks,
-                                  bundles=getattr(body, "bundles", []))
+                                  bundles=getattr(body, "bundles", []),
+                                  ladders=getattr(body, "ladders", []))
                 # 2.1: the body uses its own file's modules, so they come with it (a world.fk
                 # body placed by nauvis.fk finds the Mall module world.fk defines)
                 for other, m in g.modules.items():
@@ -644,6 +652,8 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     flat._sizes = dict(sizes or {})
     flat._lanes = []
     flat._bundles = []
+    flat._ladder_lines = []     # 5.0: (lang.LadderLine, scope, src) of every body
+    flat._net_rungs = []        # 5.0: (net as written, settings, line, src) of the net lines
     flat._port_named = {}
     flat._dnp_named = {}
     flat._auto_n = set()        # 2.1: the Stacks whose n=auto the size step counts
@@ -663,6 +673,7 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     _bus_nets(flat)
     _resolve_lanes(flat, cat)
     _resolve_bundles(flat, cat)
+    _resolve_ladders(flat, cat)
     _port_pairs(flat, cat)
     _width_checks(flat, cat)
     _both_port_checks(flat)
@@ -975,6 +986,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
             raise ElabError(src, net.line, f"net {net.name} is defined twice")
         if getattr(net, "regions", None):
             flat.regions[full] = list(net.regions)
+        if getattr(net, "rungs", None):
+            flat._net_rungs.append((full, tuple(net.rungs), net.line, src))
         if full in flat.insts and flat.insts[full].kind == "Bus":
             raise ElabError(src, net.line, f"net {net.name}: {net.name} is a Bus, which is a net "
                                            "of its own (its belts carry it); name this net "
@@ -1019,6 +1032,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
         flat._lanes.append((ln, prefix, src))
     for b in getattr(mod, "bundles", ()):
         flat._bundles.append((b, prefix, src))
+    for ln in getattr(mod, "ladders", ()):
+        flat._ladder_lines.append((ln, prefix, src))
 
 
 def _auto(flat, path, inst, src, core=None):
@@ -2792,6 +2807,63 @@ def _resolve_lanes(flat, cat):
         key = f"{a}|{b}"
         flat.pairs[key] = (a, b)
         flat.lane_of[a] = flat.lane_of[b] = key
+
+
+def _resolve_ladders(flat, cat):
+    """The ladder settings of the source (5.0, ``fkcore.rungs``) -> ``flat.ladders`` (a body's
+    `ladder:` line, by its instance path) and ``flat.net_ladders`` (a net line's `width auto` and
+    `accept RUNG`, then the `ladder NET: ...` lines that name it). A name of a `ladder` line is a
+    net of its body (a `net each`, a chain, a split net or a bundle: every net of it) or an
+    instance of it. Refused: a name that is neither, an inserter or a belt the game does not
+    have, and a width or a lane other than the one the net's own line fixes."""
+    def members(full):
+        got = [full] if full in flat.nets else []
+        got += [n for n, net in flat.nets.items() if full in (net.chain, net.group)]
+        got += list(getattr(flat, "split", {}).get(full, ()))
+        got += list(flat.each.get(full, ())) + list(flat.bundles.get(full, ()))
+        return list(dict.fromkeys(got))
+
+    def known(settings, src, line, what):
+        for rung, mode, _w, _a in settings:
+            if rung.endswith("inserter") and not cat.has_entity(rung):
+                raise ElabError(src, line, f"{what}: {rung} is no inserter of this game")
+            if rung == "tier" and mode not in (None, "auto", "off") and not cat.has_entity(mode):
+                raise ElabError(src, line, f"{what}: tier {mode}: no such belt in this game")
+
+    def to_nets(nets, settings, src, line, what):
+        for name in nets:
+            net = flat.nets[name]
+            for rung, mode, _w, _a in settings:
+                if rung == "width" and mode is not None and net.width > 1 and mode != net.width:
+                    raise ElabError(src, line, f"{what}: net {name} is width {net.width} on "
+                                    f"its own line, and this says width {mode}: write one "
+                                    "(a weight or accept may stand beside the line's width)")
+                if rung == "lanes" and mode is not None and net.lane and mode != net.lane:
+                    raise ElabError(src, line, f"{what}: net {name} is lane {net.lane} on its "
+                                    f"own line, and this says lanes {mode}: write one")
+            flat.net_ladders[name] = flat.net_ladders.get(name, ()) + tuple(settings)
+
+    for full, settings, line, src in flat._net_rungs:
+        what = f"net {full.rsplit('/', 1)[-1]}"
+        known(settings, src, line, what)
+        to_nets(members(full), settings, src, line, what)
+    for ln, prefix, src in flat._ladder_lines:
+        what = "ladder" + (f" {', '.join(ln.names)}" if ln.names else "")
+        known(ln.settings, src, ln.line, what)
+        if not ln.names:
+            flat.ladders[prefix] = flat.ladders.get(prefix, ()) + tuple(ln.settings)
+            continue
+        for short in ln.names:
+            full = _join(prefix, short)
+            nets = members(full)
+            if nets:
+                to_nets(nets, ln.settings, src, ln.line, what)
+            elif full in flat.insts:
+                flat.ladders[full] = flat.ladders.get(full, ()) + tuple(ln.settings)
+            else:
+                raise ElabError(src, ln.line, f"{what}: {short} is no net and no instance of "
+                                "this body (a ladder line names its own body's, or none: "
+                                "`ladder: ...` is the body's own)")
 
 
 def _resolve_bundles(flat, cat):

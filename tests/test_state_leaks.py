@@ -98,10 +98,11 @@ class RouteSettingsTest(unittest.TestCase):
         self.assertIs(ctx.ladder_of("a/b/m"), mod)
         self.assertIs(ctx.ladder_of("a/bc/m"), build_)
         self.assertIs(ctx.ladder_of(), build_)
-        # the store key names only what is not the default and reaches the unit
+        # the store key names the unit's own ladder (".") when it is not the default, and the
+        # scopes inside the unit by their names from it (W15: so twins key alike)
         self.assertEqual(route.RouteCtx().key_part("a"), ())
-        self.assertEqual([s for s, _t in ctx.key_part("a/b")], ["a/b", "a/b/n"])
-        self.assertEqual([s for s, _t in ctx.key_part("a")], ["a/b", "a/b/n"])
+        self.assertEqual([s for s, _t in ctx.key_part("a/b")], [".", "n"])
+        self.assertEqual([s for s, _t in ctx.key_part("a")], ["b", "b/n"])
         self.assertEqual(ctx.key_part("z"), ())
 
 

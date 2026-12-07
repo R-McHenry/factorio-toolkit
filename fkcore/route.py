@@ -5126,11 +5126,17 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     (they are tiles of ``blocked``): the fluid nets lay no pipe where it would join one
     (``RouteCtx.standing_pipes``). ``ladders`` (5.0 step 7): {"" | module path | net:
     ``ladder.Ladder``}, the choices of the build, a module or a net over the defaults
-    (``RouteCtx.ladder_of``).
+    (``RouteCtx.ladder_of``); None: the ones ``flat``'s source writes (``rungs.resolve``).
 
     The settings of the call are one ``ladder.RouteCtx`` (``route_ctx``), made here and handed
     down to every search; no module global is set, so nothing is put back on return."""
     over = parse_costs(costs)
+    if ladders is None:
+        # W15: the ladders the source writes (a net's width, lane and accept words, the
+        # `ladder` lines); a caller with a build script or net files resolves its own
+        # (``rungs.resolve``, as ``flow`` does)
+        from . import rungs as rungsmod
+        ladders = rungsmod.resolve(flat)
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
