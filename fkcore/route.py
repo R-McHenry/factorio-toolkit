@@ -4101,14 +4101,74 @@ def _store_differs(store, module, ckey, parts):
     return cur, parts_differ(parts or {}, theirs)
 
 
-def _store_save(store, ckey, module, u, frame, routes, rot=0, inputs=None):
+def _store_save(store, ckey, module, u, frame, routes, rot=0, inputs=None, climb=None):
     """Write sealed unit ``u``'s routes ({net: carriers}) to the compile store
-    (``compiled.Store``), relative to its frame (unturned), under ``module`` and its key. -> 1
-    when written, 0 when the key was there already or the store can't be written."""
+    (``compiled.Store``), relative to its frame (unturned), under ``module`` and its key, with
+    ``climb`` ({"shorts": ``_shorts_moved``'s rows, "how": {net: ``_ladder_tail``}}). -> 1 when written, 0 when the key was there already or the store
+    can't be written."""
     nets = _unit_rel(routes, u, frame, rot)
     if nets is None:
         return 0
-    return store.save(module, ckey, u, nets, inputs)
+    return store.save(module, ckey, u, nets, inputs, climb)
+
+
+def _moved_name(name, src, dst):
+    """A name of unit ``src``'s (a net, a lane pair, a carrier's key ``~net/b3``) as the same
+    of unit ``dst`` (either may be ``_REL``, the store's name for the unit it is read into).
+    Any other text is left as it is."""
+    if not isinstance(name, str):
+        return name
+
+    def one(part):
+        tilde = "~" if part.startswith("~") else ""
+        bare = part[len(tilde):]
+        if not bare.startswith(src + "/"):
+            return part
+        return tilde + dst + "/" + bare[len(src) + 1:]
+    return re.sub(r"[^|+]+", lambda m: one(m.group(0)), name)
+
+
+#: the unit a compile store entry's climb names its nets and carriers under (``_shorts_moved``)
+_REL = "@"
+
+
+def _moved_row(row, src, dst):
+    """A short row (``flowcut.Short.row``) of unit ``src``'s as unit ``dst``'s: every name in
+    it moved (``_moved_name``); a position stays as the unit it came from laid it."""
+    if isinstance(row, dict):
+        return {k: _moved_row(v, src, dst) for k, v in row.items()}
+    if isinstance(row, (list, tuple)):
+        return [_moved_row(v, src, dst) for v in row]
+    return _moved_name(row, src, dst)
+
+
+#: the fields of a ``flowcut.Short`` a unit's climb leaves that the compile store keeps
+_SHORT_KEPT = ("net", "item", "asked", "got", "reason", "by", "rung", "would", "follows",
+               "via", "port", "row", "why")
+
+
+def _shorts_moved(shorts, src, dst):
+    """Unit ``src``'s short rows (``flowcut.Short``, or the store's dicts of them) as unit
+    ``dst``'s (``_REL`` for either: the store's dicts): what a twin or a store entry takes over
+    with the routes. The element that binds (``CutEl``) is the source's own and is not
+    moved."""
+    from . import flowcut as flowcutmod
+    out = []
+    for s in shorts:
+        d = s if isinstance(s, dict) else {k: getattr(s, k) for k in _SHORT_KEPT}
+        d = {k: d.get(k) for k in _SHORT_KEPT}
+        for k in ("net", "via", "port"):
+            d[k] = _moved_name(d[k], src, dst)
+        d["row"] = _moved_row(d["row"], src, dst) if d["row"] is not None else None
+        d["follows"] = bool(d["follows"])
+        out.append(d if dst == _REL else flowcutmod.Short(**d, unit=dst))
+    return out
+
+
+def _ladder_tail(how):
+    """The ladder's words on a net's line (``how``): from "; ladder " on, or ""."""
+    at = str(how or "").find("; ladder ")
+    return str(how)[at:] if at >= 0 else ""
 
 
 def _store_load(store, ckey, module, u, frame, rot=0):
@@ -5870,9 +5930,23 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                             ok = False
                             break
                 if ok:
+                    # review (store and keys): what the climb found comes with the routes,
+                    # from the twin's build or the store's entry
+                    if src == "the compiled store":
+                        took = store.climb(cinfo[u]["module"], ckey)
+                        tails = {_moved_name(n, _REL, u): t
+                                 for n, t in (took.get("how") or {}).items()}
+                        took = _shorts_moved(took.get("shorts") or (), _REL, u)
+                    else:
+                        tails = {n: _ladder_tail(how.get(_moved_name(n, u, src)))
+                                 for n in lay_now}
+                        took = _shorts_moved(unit_shorts.get(src, ()), src, u)
+                    if took:
+                        unit_shorts[u] = took
                     for net in lay_now:
                         added[net] = take[net]
-                        how[net] = f"laid as {src} laid it (compiled once, PLAN-3.0 §4)"
+                        how[net] = (f"laid as {src} laid it (compiled once, PLAN-3.0 §4)"
+                                    + tails.get(net, ""))
                         failed.pop(net, None)
                         ents = ents + take[net]
                         gidx.extend(take[net])
@@ -5881,12 +5955,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                             fluid_done.append(net)
                     order += mine
                     reused[u] = src
-                    if src in unit_shorts:
-                        # the twin's rows, as its twin's climb left them
-                        unit_shorts[u] = [
-                            _replace(s_, net=_renamed(s_.net, src, u), unit=u, at=None,
-                                     row=dict(s_.row or {}, net=_renamed(s_.net, src, u)))
-                            for s_ in unit_shorts[src]]
                     cinfo[u]["from"] = "store" if src == "the compiled store" else f"twin {src}"
                     for net in lay_now:
                         landed(net, 0.0)
@@ -6144,7 +6212,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 cinfo[u]["stored"] = _store_save(
                     store, ckey, cinfo[u]["module"], u, sealed[u],
                     {n: [new.entities.get(e.key, e) for e in routes[n]] for n in own_all[u]},
-                    lay.insts[u].rot, inputs)
+                    lay.insts[u].rot, inputs,
+                    {"shorts": _shorts_moved(unit_shorts.get(u, ()), u, _REL),
+                     "how": {_moved_name(n, u, _REL): t for n in own_all[u]
+                             for t in [_ladder_tail(how.get(n))] if t}})
                 stored += cinfo[u]["stored"]
         twin = sum(1 for s in reused.values() if s != "the compiled store")
         lines.append(f"compile   {len(sealed_units)} sealed module{'s' if len(sealed_units) != 1 else ''}"

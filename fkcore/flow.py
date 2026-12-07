@@ -1174,11 +1174,19 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=(), used=None)
         # the finish, W11: what its route rides (a kept net's rides are its file's)
         rides = r.rides.get(net) or (
             (now.get(net) or {}).get("rides") if status == "kept" else None) or ()
+        # review (store and keys): a kept net's route is the one its file's shortfall was
+        # accepted of, so the line stays and the step says it again (while the ladder that
+        # accepted it is the one the file records)
+        took = accepted.get(net)
+        if not took and status == "kept" and (now.get(net) or {}).get("used", "") == used(net):
+            took = (now.get(net) or {}).get("accepted") or None
+            if took:
+                r.lines.append(f"short     {net}: kept as laid, short as it was then: {took}")
         design.write_net(ctx.out, factory, net, status, ents, why,
                          key=(r.memo.get(net) or {}).get("key") if status == "unrouted" else None,
                          seed=[e.key for e in sd], stamp=True,
                          rides=rides if status != "unrouted" else (), used=used(net),
-                         accepted=accepted.get(net))
+                         accepted=took)
 
 
 def _module_pinned(flat, prev, cat, path):

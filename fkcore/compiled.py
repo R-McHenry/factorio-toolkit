@@ -248,9 +248,18 @@ class Store:
         self._point(module, key)
         return nets
 
-    def save(self, module, key, unit, nets, inputs=None):
-        """Write ``module``'s entry under ``key`` (``nets`` in the unit's frame terms). -> 1 when
-        written, 0 when the store has it, is read only or can't be written."""
+    def climb(self, module, key):
+        """The stored ``climb`` of ``module`` under ``key``: what the unit's climb left short and
+        the ladder's words on each net's line (``route._shorts_moved``, ``route._ladder_tail``), {}
+        when none."""
+        path = self.find(module, key)
+        data = self._read(path) if path is not None else None
+        return (data or {}).get("climb") or {}
+
+    def save(self, module, key, unit, nets, inputs=None, climb=None):
+        """Write ``module``'s entry under ``key`` (``nets`` in the unit's frame terms; ``climb``
+        what its climb found: {"shorts": [...], "how": {net: ladder words}}). -> 1 when written, 0 when the store has it,
+        is read only or can't be written."""
         if self.dir is None or self.find(module, key) is not None:
             return 0
         path = entry_path(self.dir, module, key)
@@ -259,7 +268,8 @@ class Store:
             tmp = f"{path}.{os.getpid()}.tmp"
             with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
                 json.dump({"router": ROUTER, "module": module, "key": key, "unit": unit,
-                           "inputs": inputs or {}, "nets": nets}, fh)
+                           "inputs": inputs or {}, "nets": nets,
+                           **({"climb": climb} if climb else {})}, fh)
             os.replace(tmp, path)
         except OSError:
             return 0
