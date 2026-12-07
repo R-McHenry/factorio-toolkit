@@ -494,8 +494,10 @@ class PatchTest(unittest.TestCase):
         self.assertEqual([k for k, _v in rep.graph.pred.get("a2/m0", ())], [])  # nothing feeds a2
 
     def test_a_patch_that_cannot_be_laid_routes_the_net_again(self):
-        # one inserter from the chest into a stands; b, far off, has no branch to take from it,
-        # so the net is laid again as a whole (an inserter for a, a belt for b)
+        # one inserter from the chest into a stands; b is far off. 5.0 step 3: the net grows by
+        # its own lane job over what stands, so the hand into a is kept and the chest gets a
+        # belt to b (the patcher had no branch to take from a lone hand: the net was laid again
+        # whole, with the same carriers)
         src = ("src = Chest<requester, item=iron-plate, rate=1/s> @(0, 1)\n"
                "a   = Assembler<recipe=iron-gear-wheel>         @(2, 0)\n"
                "b   = Assembler<recipe=iron-gear-wheel>         @(14, 6)\n"
@@ -507,10 +509,11 @@ class PatchTest(unittest.TestCase):
         flat, lay = build(src + "net p: src -> a, b\n")
         r = route.route_layout(flat, lay, CAT, patch=old)
         connected(self, flat, r)
-        self.assertEqual((r.routed, r.kept, r.patched), (["p"], ["ga"], {}))
-        self.assertEqual(r.again["p"], "its committed route does not join src/c0 -> b/m0; "
-                                       "patching it failed: no branch from the standing route "
-                                       "reaches b.in1")
+        self.assertEqual((r.routed, r.kept, r.again), ([], ["ga"], {}))
+        self.assertRegex(r.patched["p"], r"^1 -> 2, b\.in1: \d+ belts, 2 inserters; 1 of 1 "
+                                         r"carriers kept$")
+        self.assertEqual([e.name for e in r.layout.entities.values() if e.key == old["p"][0].key],
+                         ["fast-inserter"])
         # 2.0.74 (the 10-30 run's MIL step: four mains re-laid, 549 belts short, the base
         # stopped): a BELT net whose new branch can't be laid is held, not laid again: its belts
         # stand as they are, only the new end fails, and --reroute lays it again on purpose
@@ -519,12 +522,19 @@ class PatchTest(unittest.TestCase):
         flat, lay = build(PLATES.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-gear-"
                                          "wheel> @(22, 24)\na3 = Assembler")
                           .replace("-> a1, a2, a3", "-> a1, a2, a3, a4"))
-        with mock.patch.object(route._Patch, "add_consumer", return_value=None):
+        real = route._lane_job
+
+        def no_growth(*a, **k):
+            # 5.0 step 3: the lane job over what stands finds no way (the net's own job, routed
+            # whole, is untouched)
+            return (None, "no way") if k.get("standing") else real(*a, **k)
+        with mock.patch.object(route, "_lane_job", side_effect=no_growth):
             r = route.route_layout(flat, lay, CAT, patch=old)
         self.assertEqual((r.routed, r.patched, r.again), ([], {}, {}))
         self.assertRegex(r.failed["plates"], r"^its standing route is kept as it is \((\d+) of "
-                                             r"\1 carriers\), the new end is not joined: no "
-                                             r"branch from the standing route reaches a4\.in1; "
+                                             r"\1 carriers\), the new end is not joined: the "
+                                             r"lane search does not join the new end to what "
+                                             r"stands \(no way\); "
                                              r"to lay the net again whole: fk build --reroute "
                                              r"plates$")
         now = {(e.name, e.x, e.y, e.dir) for e in r.layout.entities.values()
@@ -532,7 +542,7 @@ class PatchTest(unittest.TestCase):
         self.assertEqual(now, {(e.name, e.x, e.y, e.dir) for e in old["plates"]})
         # FRICTION 11-11 (the bootstrap stages): `--retry-failed always` lays it again whole
         # rather than hold it (a port moved, and w_cu stood 1 of 4 pairs through every retry)
-        with mock.patch.object(route._Patch, "add_consumer", return_value=None):
+        with mock.patch.object(route, "_lane_job", side_effect=no_growth):
             r = route.route_layout(flat, lay, CAT, patch=old, retry="always")
         self.assertNotIn("plates", r.failed)
         self.assertIn("plates", r.routed)

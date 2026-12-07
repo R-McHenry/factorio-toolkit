@@ -103,6 +103,7 @@ from __future__ import annotations
 
 import hashlib
 import heapq
+import itertools
 import math
 import os
 import re
@@ -1727,12 +1728,13 @@ def _tree_lanes(cat, job, blocked, spans, clear, box, limit):
     return _lanes_first(cat, job, blocked, spans, clear, box, limit, _tree_job)
 
 
-def _no_tails(tree, net):
+def _no_tails(tree, net, used=()):
     """A lane tree less the belts past the last tile anything uses: a leaf no inserter picks
     from or drops on and no belt end goal ends at (a tap met at a leg's end whose hand picks a
     tile before it). The rule ``_serving_only`` keeps a committed route by, so a rebuild keeps
-    this one as it stands."""
-    used = set()
+    this one as it stands. ``used``: more tiles in use (5.0 step 3: where the hands of a tree
+    that stands pick and drop, by their own vectors)."""
+    used = set(used)
     for e in tree.entities(net):
         if "inserter" in e["name"]:
             pd = armsmod.tiles(e["name"], int(e["direction"]), e,
@@ -1824,7 +1826,8 @@ def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
     return None, how
 
 
-def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, both=False):
+def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, both=False,
+              standing=None):
     """A plain belt net as one lane-state job (``fkcore.lanesearch``): the first driver's tree
     to every consumer, then every other driver attached to it where the search finds it
     cheapest, by the moves of the lane table (a side-load onto the tree, straight into an unfed
@@ -1835,8 +1838,10 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
     to one a machine. ``straight``: no turn (``LaneJob.straight``). ``both``: the belt carries
     the net on both lanes and every belt end wants both (a pair that comes in paired: the
     start holds both, so a side-load, which would squeeze them onto one lane, never meets an
-    end). -> (plan entities, report text) or (None, why); "" when the net is not such a job
-    (``_lane_na``)."""
+    end). ``standing`` (5.0 step 3, ``lanesearch.Standing``): what stands of the net; the job's
+    tree is seeded with it and the search lays only what the ends that do not stand in it need
+    (``_grow_net``); the tree is left in ``job.grown``. -> (plan entities, report text) or
+    (None, why); "" when the net is not such a job (``_lane_na``)."""
     from . import lanesearch as ls
     if _lane_na(job):
         return None, ""
@@ -1870,7 +1875,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
                             {me: sources}, goals, hands=_HANDS[-1], no_stub=True,
                             straight=straight, rounds=steinermod.IMPROVE, arms=_ARMS,
                             link_k=_link_ks(job), shared=set(job.shared),
-                            direct=True)
+                            direct=True, standing={me: standing} if standing else None)
             res = ls.route(grid, lj, limit=limit)
             met = res.trees[me].met()
             if not res.problems and len(met) == len(goals):
@@ -1881,7 +1886,8 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
         break
     else:
         return None, why
-    tree = _no_tails(res.trees[me], net)
+    tree = _no_tails(res.trees[me], net, standing.used() if standing else ())
+    job.grown = tree
     c = tree.counts()
     links = [ls.hand_plan(mv[:4]) for mv in tree.links]
     job.rode = list(tree.ridden)
@@ -2906,6 +2912,14 @@ def _reach_margin(cat, names):
     return max(_CLIP, reach + 8)
 
 
+def _end_sides(belt):
+    """[(side tile, heading from it into the end's belt)] of a belt end ``belt`` (the tile
+    behind it, its heading): the two tiles beside the end's own belt."""
+    (bx, by), h = belt
+    tx, ty = bx + _DX[h], by + _DY[h]
+    return [((tx + _DX[(h + s) % 4], ty + _DY[(h + s) % 4]), (h + s + 2) % 4) for s in (1, 3)]
+
+
 class _Patch:
     """One net's patch in the making: its standing carriers, what it adds, and the ground. A lane
     pair (``A|B``, 2.0) is patched by its two member nets: each has its own drivers, consumers and
@@ -3145,11 +3159,7 @@ class _Patch:
         return f"{role}: {words}, {_branch_words([e for e in laid if e.name != 'splitter'])}"
 
     def _end_sides(self, belt):
-        """[(side tile, heading from it into the end's belt)] of a belt end ``belt`` (the tile
-        behind it, its heading): the two tiles beside the end's own belt."""
-        (bx, by), h = belt
-        tx, ty = bx + _DX[h], by + _DY[h]
-        return [((tx + _DX[(h + s) % 4], ty + _DY[(h + s) % 4]), (h + s + 2) % 4) for s in (1, 3)]
+        return _end_sides(belt)
 
     def _split_onto(self, common, ends):
         """A splitter cut into a straight belt of ``common`` whose other half stands on one of
@@ -3487,6 +3497,308 @@ def _patch_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain
     return p.kept + p.added, text, None
 
 
+#: 5.0 step 3: growth by the lane search (``_grow_net``); off, every changed net is the patcher's
+GROW = os.environ.get("FK_GROW", "1") != "0"
+#: what ``_grow_net`` answers for a net that is no lane job (``_lane_na``, a lane pair): the
+#: patcher's still
+_NO_GROW = "not a lane job"
+#: counts of this process, for the notes: nets grown, nets the lane search could not grow (with
+#: why), nets that were no lane job
+GROWN = {"grown": 0, "failed": [], "na": []}
+
+
+def _standing_of(cat, kept):
+    """``kept`` (a net's standing carriers) as a ``lanesearch.Standing``, or None where one of
+    them is no belt, underground end, splitter or inserter the search knows."""
+    from . import lanesearch as ls
+    belts, hands = [], []
+    for e in kept:
+        if not cat.has_entity(e.name):
+            return None
+        kind = cat.kind(e.name)
+        tiles = sorted(fkpmod.tiles_of(cat, e))
+        if kind == "inserter":
+            got = armsmod.tiles(e.name, e.dir, e.attrs, tiles[0])
+            if got is None:
+                return None
+            arm = None
+            if e.attrs.get("pick") or e.attrs.get("drop"):
+                arm = armsmod.vectors(e.name, e.dir, e.attrs)
+            hands.append((tiles[0], e.name, e.dir, arm, got[0], got[1]))
+            continue
+        h = _heading(e)
+        if h is None:
+            return None
+        if kind == "transport-belt":
+            belts.append((tiles[0], h, "belt"))
+        elif kind == "underground-belt" and e.attrs.get("ug") in ("in", "out"):
+            belts.append((tiles[0], h, "ug_in" if e.attrs["ug"] == "in" else "ug_out"))
+        elif kind == "splitter":
+            belts += [(t, h, "splitter") for t in tiles]
+        else:
+            return None
+    return ls.Standing(belts, hands)
+
+
+def _net_joints(flat, table, members):
+    """What a new branch's last belt may point into on purpose (``_settle_leaves``): a port's
+    edge, and (4.0.33) the net's own joint ends, as the router's whole search allows them
+    (``_route_layout``'s ``joints``): a Literal's named belt, a bus's load or mouth."""
+    out = set(_crossings(flat))
+    for m in members:
+        for k in (k for side in table.get(m, ((), ())) for k in side):
+            k = k[0] if isinstance(k, tuple) else k          # (machine, item) ends
+            mach = flat.machines.get(k)
+            if mach is not None and (mach.extra.get("belt_end")
+                                     or mach.extra.get("port") in ("load", "mouth")):
+                out.add(k)
+    return frozenset(out)
+
+
+def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=(), avoid=(),
+              near=None):
+    """5.0 step 3 (PLAN-ROUTER, "what stands is a host"): one net's committed route ``old`` on
+    the layout ``ents``, whose ends all still stand where they stood, grown by the router
+    itself. What still serves is kept, what serves no end is taken up (the judge's test), and
+    what is kept is the net's own tree in its lane job (``_lane_job`` with ``standing``): a new
+    consumer branches off it and a new driver joins it by the search's own moves (a leaf
+    extended, a splitter cut into a straight belt, a hand off a belt; a side-load, a belt's
+    back, a hand onto a belt), on the router's ground, and ``fkcore.connect`` judges the
+    result. -> as ``_patch_net``: (carriers, report text, None), or (None, why, held); why is
+    ``_NO_GROW`` for a net that is no lane job (a lane pair, drills: the patcher's still)."""
+    net = job.net
+    members = fkpmod.net_names(net) or [net]
+    if not GROW or not LANE_HUB or len(members) > 1 or _lane_na(job) or job.m2m is not None \
+            or job.wide or job.pin:
+        return None, _NO_GROW, None
+    sub = {net: table.get(net, ((), ()))}
+    mine = {e.key for e in old}
+    ground = None
+
+    def graph(route):
+        nonlocal ground
+        if near is not None:
+            return near.graph(route, ents)
+        if ground is None:
+            ground = list(ents() if callable(ents) else ents)
+        return connectmod.graph(ground + list(route), cat, _ports(flat))
+    g = graph(old)
+    ends = _ends_of(flat, table, job, g, routed=False)
+    serve = _serving(g, net, *ends, mine)
+    trunked = False
+    if not serve:
+        serve = _trunk(g, net, ends, mine, {e.key: e.name for e in old})
+        trunked = bool(serve)
+    rep = connectmod.connect(g, cat, sub)
+    leak = next((lk for lk in rep.leaks if lk.src in serve or lk.dst in serve), None)
+    if leak is not None:
+        return None, f"what stands of its route would SPILL: {leak.text}", None
+    kept = [e for e in old if e.key in serve]
+    if len(kept) != len(old):
+        g = graph(kept)
+    drivers, consumers = _ends_of(flat, table, job, g)
+    fwd, _bwd = _flows(g, net, drivers, consumers)
+    cons, keys = set(consumers), {e.key for e in kept}
+    sd = [d for d in drivers if fwd[d] & cons] or [d for d in drivers if fwd[d] & keys]
+    sc = [c for c in consumers if any(c in fwd[d] for d in drivers)]
+    if not sd:
+        return None, "nothing of its committed route joins a driver to a consumer now", None
+    apart = [(d, c) for d in sd for c in sc if c not in fwd[d]]
+    if apart:
+        return None, f"its committed route leaves {apart[0][0]} -> {apart[0][1]} apart", None
+    st = _standing_of(cat, kept)
+    if st is None:
+        return None, _NO_GROW, None
+    if ground is None:
+        ground = list(ents() if callable(ents) else ents)
+    # 4.0.33 (wren's trunk taps, the swarm, 11-25): a belt end whose own tile behind holds the
+    # standing route (the end is the corner belt beside the trunk) is entered from a side: the
+    # end is then the tile beside its belt, flowing into it; the one a splitter's half stands
+    # on already where an earlier build cut one in
+    occupied = {t: (h, kind) for t, h, kind in st.belts}
+    options = []
+    for t, h in job.goals:
+        got = occupied.get(tuple(t))
+        if got is None or got[0] == h:
+            options.append([(t, h)])
+            continue
+        sides = _end_sides((t, h))
+        there = [sd for sd in sides if occupied.get(sd[0]) == (sd[1], "splitter")]
+        options.append(there[:1] or [sd for sd in sides if sd[0] not in occupied] or [(t, h)])
+    plan = how = gjob = None
+    nb = _near_box(job, box)
+    for b in ([nb, box] if nb is not None and nb != box else [box]):
+        gents, gframes = _clipped(ground, frames, b)
+        gterrain = _clipped((), terrain, b)[1] if terrain else terrain
+        blocked = (_ground(cat, gents, gframes, js, net, gterrain, b)
+                   | (set(avoid) - set(job.ends())))
+        spans = _ug_spans(cat, gents)
+        tries = [(True, False), (True, True)] if job.straight else []
+        for straight, fit in tries + [(False, False), (False, True)]:
+            best = None                # of the ends' sides, the cheapest tree
+            for goals in itertools.islice(itertools.product(*options), 8):
+                j = job if list(goals) == list(job.goals) else _replace(job, goals=list(goals))
+                got, why = _lane_job(cat, j, blocked - {tuple(t) for t, _h in goals}, spans, b,
+                                     limit, fit=fit, straight=straight, standing=st)
+                how = how or why
+                if got is None and "no tree to go on from" in why:
+                    return None, f"the lane search does not grow it ({why})", kept
+                if got is not None and (best is None or j.grown.cost() < best[0]):
+                    best = (j.grown.cost(), got, why, j)
+            if best is not None:
+                _cost, plan, how, gjob = best
+                break
+        if plan is not None:
+            break
+    if plan is None:
+        return None, f"the lane search does not join the new end to what stands ({how})", kept
+    tree = gjob.grown
+    # the plan against what stood: a carrier in its place is kept under its key (a leaf the new
+    # branch turns keeps its key and turns), the rest is new; a kept carrier the plan has not
+    # is the belt a splitter was cut into
+    stood = {(cat.kind(e.name), float(e.x), float(e.y)): e for e in kept}
+    out, fresh, turned = [], [], 0
+    for p in plan:
+        e = stood.pop((cat.kind(p["name"]), float(p["x"]), float(p["y"])), None)
+        if e is None:
+            fresh.append(p)
+        elif cat.kind(e.name) == "inserter" or e.dir == int(p["direction"]):
+            out.append(e)
+        else:
+            out.append(fkpmod.Entity(e.key, e.name, e.x, e.y, int(p["direction"]), dict(e.attrs)))
+            turned += 1
+    laid = _carriers(job, fresh, net)
+    for e in laid:
+        lanes = cat.has_entity(e.name) and cat.kind(e.name) in fkpmod.LANE_TYPES
+        e.attrs["net"] = net if lanes else fkpmod.hand_net(net)
+    laid = _settle_leaves(cat, laid, ground + out, allow=_net_joints(flat, table, members))
+    if laid is None:
+        return None, "a new tapped belt's last tile points into another net's belt", kept
+    laid = _fresh_keys(laid, net, mine)
+    # a kept carrier the plan has not: the belt a splitter was cut into, or a tail past the
+    # last tile anything uses now (a trunk whose ends moved: ``_no_tails``); the judge below
+    # says whether every end is still joined without it
+    under = {t for e in laid if e.name == "splitter" for t in fkpmod.tiles_of(cat, e)}
+    tail = sum(not fkpmod.tiles_of(cat, e) <= under for e in stood.values())
+    seen = {t for e in out for t in fkpmod.tiles_of(cat, e)}
+    for e in laid:
+        ts = fkpmod.tiles_of(cat, e)
+        if ts & seen:
+            return None, f"the growth lays two pieces on one tile ({e.name} at {e.x},{e.y})", kept
+        seen |= ts
+    route = out + laid
+    g2 = graph(route)
+    rep = connectmod.connect(g2, cat, sub)
+    rkeys = {e.key for e in route}
+    leak = next((lk for lk in rep.leaks if lk.src in rkeys or lk.dst in rkeys), None)
+    if leak is not None:
+        return None, f"the growth would SPILL: {leak.text}", kept
+    r = rep.nets.get(net)
+    drivers, consumers = _ends_of(flat, table, job, g2)
+    apart = [(d, c) for d, c in (r.unreached if r else ()) if d in drivers and c in consumers]
+    if apart:
+        return None, f"the growth leaves {apart[0][0]} -> {apart[0][1]} apart", kept
+    alone = [k for k in (r.unpaired if r else ()) if k in rkeys]
+    if alone:
+        return None, f"the game would pair no exit with {', '.join(alone[:4])}", kept
+    if trunked:         # the trunk's tail past the new branches went to where the ends stood
+        serving = _serving(g2, net, drivers, consumers, rkeys)
+        tail += sum(e.key not in serving for e in out)
+        out = [e for e in out if e.key in serving]
+        route = out + laid
+    words = _grow_words(flat, cat, job, tree, kept, route, laid)
+    gone = len(old) - len(kept) + tail
+    if gone:
+        words.append(f"{gone} carrier{'s' if gone != 1 else ''} taken up (no end of the net "
+                     f"needs {'them' if gone != 1 else 'it'} now)")
+    text = (f"{job.drivers()} -> {job.consumers()}, " + ("; ".join(words) or "nothing new")
+            + f"; {len(out) - turned} of {len(old)} carriers kept"
+            + (f", {turned} turned" if turned else ""))
+    return route, text, None
+
+
+def _grow_words(flat, cat, job, tree, kept, route, laid):
+    """The report words of a growth, one entry per new end, in the patch's own words: what each
+    leg of the lane tree (``LaneTree.legs``) left from or joined, and what it laid."""
+    from . import lanesearch as ls
+    was, now, new_at = {}, {}, {}
+    for e in kept:
+        for t in fkpmod.tiles_of(cat, e):
+            was[t] = e.key
+    for e in route:
+        for t in fkpmod.tiles_of(cat, e):
+            now[t] = e.key
+    for e in laid:
+        for t in fkpmod.tiles_of(cat, e):
+            new_at[t] = e.key
+    role_of = {}
+    for role, entries in job.anchors.items():
+        for a in entries:
+            role_of[(a[0],) + ((tuple(a[1][0]), a[1][1]) if len(a) == 2 else (a[1],))] = role
+    lgoals = [("in", tuple(t), h) for t, h in job.goals] + [("in", key) for key, _r in job.taps]
+
+    def goal_role(i):
+        return role_of.get(lgoals[i], lgoals[i][1] if len(lgoals[i]) == 2 else "a belt end")
+
+    def laid_words(d, more=0):
+        belts = d.get("belts", 0) + more
+        ins = d.get("taps", 0) + d.get("drops", 0)
+        words = [f"{belts} belt{'s' if belts != 1 else ''}"]
+        if d.get("undergrounds"):
+            words.append(f"{d['undergrounds']} underground ends")
+        if ins:
+            words.append(f"{ins} inserter{'s' if ins != 1 else ''}")
+        return ", ".join(words)
+    words = []
+    for leg in tree.legs:
+        if leg[0] == "goal":
+            _k, i, how, d = leg
+            if how[0] in ("split", "split_end"):
+                c = how[3]
+                words.append(f"{goal_role(i)}: a splitter in place of {was.get((c[0], c[1]), '?')}"
+                             f", {laid_words(d, 1)}")
+            elif how[0] == "leaf":
+                s = how[1]
+                words.append(f"{goal_role(i)}: {was.get((s[0], s[1])) or now.get((s[0], s[1]), '?')} "
+                             f"extended, {laid_words(d)}")
+            elif how[0] == "out":
+                o = steinermod.Tree.split_tiles(how[1], tree.succ[how[1]][1])[how[2]]
+                words.append(f"{goal_role(i)}: off {was.get(o, 'a splitter')}'s free output, "
+                             f"{laid_words(d)}")
+            else:
+                words.append(f"{goal_role(i)}: {laid_words(d)}")
+        elif leg[0] == "tap":
+            _k, i, s, d = leg
+            q = next((t[0] for t in tree.taps if t[3] == lgoals[i][1] and t[0] in new_at), None)
+            n = d.get("taps", 1)
+            words.append(f"{goal_role(i)}: {'an inserter' if n == 1 else f'{n} inserters'} from "
+                         f"{now.get((s[0], s[1]), '?')}" + (f" ({new_at[q]})" if q in new_at else ""))
+        elif leg[0] == "driver":
+            _k, drv, how, d, last, i = leg
+            role = role_of.get(("out", drv[1]) if drv[0] == "source"
+                               else ("out", tuple(drv[1]), drv[2]), str(drv[1]))
+            end = last[-1]
+            onto = now.get((end[0], end[1]), "?")
+            if how[0] == "drop_attach":
+                q = tuple(how[1])
+                words.append(f"{role}: an inserter onto {onto}"
+                             + (f" ({new_at[q]})" if q in new_at else ""))
+            elif i >= 0:
+                words.append(f"{role}: {laid_words(d)}, to {goal_role(i)}")
+            else:
+                mv = tree.succ.get(last[0]) if len(last) > 1 else None
+                way = "into the back of" if mv is not None and mv[0] == "step" else "side-loaded onto"
+                words.append(f"{role}: {laid_words(d)}, {way} {onto}")
+    fresh = [mv for mv in tree.links if tuple(mv[0]) in new_at]
+    by = {}
+    for mv in fresh:
+        by.setdefault((mv[4], mv[5]), []).append(mv)
+    for (sk, tk), rows in sorted(by.items()):
+        n = len(rows)
+        words.append(f"{role_of.get(('in', tk), tk)}: {n} inserter{'s' if n != 1 else ''} from {sk}")
+    return words
+
+
 def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net_frames=None,
               hold=True, keep_all=frozenset(), stale=None):
     """The committed routes of ``patch`` ({net: carriers}: nets none of whose ends moved) on
@@ -3637,8 +3949,18 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
         near = _Near(cat, flat, idx, live, fixed_of(js[net]), margin)
         fnet, bnet = net_frames(net) if net_frames else (frames, box)
         try:
-            got, how, hold = _patch_net(flat, cat, table, js[net], old, ground, fnet, js, bnet,
-                                        limit, terrain, avoid, near)
+            # 5.0 step 3: the net grows by its own lane job over what stands; the patcher
+            # only where it is no lane job (a lane pair, drills)
+            got, how, hold = _grow_net(flat, cat, table, js[net], old, ground, fnet, js, bnet,
+                                       limit, terrain, avoid, near)
+            if got is not None:
+                GROWN["grown"] += 1
+            elif how != _NO_GROW:
+                GROWN["failed"].append((net, how))
+            else:
+                GROWN["na"].append((net, how))
+                got, how, hold = _patch_net(flat, cat, table, js[net], old, ground, fnet, js,
+                                            bnet, limit, terrain, avoid, near)
         except Exception as exc:         # noqa: BLE001 - the net is routed again, as before 2.0
             got, how, hold = None, f"{type(exc).__name__}: {exc}", None
         # a route of inserters alone (direct insertion) is laid again whole: nothing to tear up

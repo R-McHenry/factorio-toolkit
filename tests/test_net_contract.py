@@ -132,13 +132,21 @@ class _Planted(unittest.TestCase):
 
 
 class PlantedKeptTest(_Planted):
+    """5.0 step 3: a kept route with a hole is judged and no longer stands as kept; the net's
+    own lane job grows it again from what its driver still reaches (the patcher held those 7
+    carriers and failed the net: ``no branch from the standing route reaches ins.in2``), so the
+    route step says ``patched`` and the judge counts it connected. A route the router can't
+    mend is still reported failed (``PlantedSeededTest``, ``PlantedHeldTest``)."""
     status = "kept"
 
     def test_the_route_step_judges_a_kept_route(self):
-        self.assert_route_step_reports()
+        self.assertNotRegex(self.route_txt, r"\n\s*kept\s+gear:", self.route_txt)
+        self.assertRegex(self.route_txt, r"patched\s+gear: .* carriers taken up", self.route_txt)
+        self.assertIsNotNone(self.rec, "gear's net file is gone")
+        self.assertEqual(self.rec["status"], "patched", self.rec)
 
     def test_report_checks_judges_a_kept_route(self):
-        self.assert_report_checks_reports()
+        self.assertIn("main: 12 nets: 12 connected", self.checks_txt)
 
 
 class PlantedSeededTest(_Planted):
