@@ -3560,3 +3560,88 @@ fewer riders on the iron net.
 - The scripts are in
   C:\Users\Admin\AppData\Local\Temp\claude\s\166226002054\scratchpad\growjob: batch.py (inc
   batch), probe_e1.py, goal_tile.py, wide_hole.py, wide2.py, seed_bypass.py.
+
+## Review job: store and keys
+
+Three findings, found at 617c0c7: dispatch-store[0], [2] and [3]. Each was checked again at
+8e3e871 with the reviewer's scripts before any change. ROUTER 5.0-w16.19 -> 5.0-w16.20;
+MEMO_VERSION 1 -> 2. The kernel is unchanged (0.5.9).
+
+**What still reproduced at 8e3e871.**
+
+- dispatch-store[0]: partly closed already. The review's twin_asks (1/s and 7/s, either name
+  order) and store_asks no longer share a key: the target 3 `(side, "far")` part tells a mall
+  maker one long hand serves from one it does not. Two cases were still open:
+  - store_handsize: an entry laid at hand size (3, 3) (1 hand) was taken at (1, 1), "from
+    store", 1 hand. The same build without the store lays 3 hands.
+  - asks the "far" part does not split. Two Malls fed 3/s and 7/s keyed alike; b was "twin a"
+    with 2 hands, which carry 5 of 7/s, and no short line.
+- dispatch-store[2]: reproduced. In store_shorts, build 2 (from the store) has shorts [],
+  accepted {} and no short line; under `width auto` no MAXFLOW line. In rebuild_accept, builds 2
+  and 3 (net kept) had no `# accepted:` line in the net file and no short line.
+- dispatch-store[3]: reproduced. memo_ladder: after `far off` failed, the default ladder with
+  the memo said "not searched again"; without the memo it routes.
+
+**1. The compile key holds what the climb reads (5790a88).**
+
+- `route._asks_part`: the rate model's asks of the unit's machines (each machine's utilisation,
+  each sink's share, to 3 places) are a key part. The model is solved once per build and kept
+  on `RouteCtx.model`. The climb's judge and the mall's asks (`_sizing(of_mall=True)`) read
+  that copy, so `climb_unit`'s own `model_box` is gone.
+- The force's hand sizes and the pinned hand go in the key's settings, named only when they
+  are not the defaults.
+- My first version also keyed each net's delivered and to-sinks totals. That split the twins
+  of `test_compiled`'s world: one outer net feeds a and b, and the model gives a/fe 8/s and
+  b/fe 4/s. What the model sends through a unit's ports is decided outside the unit, so it is
+  left out now. A port row that differs between twins is the one input still not keyed.
+- The `RouteCtx.delta` comment in ladder.py, which said the climb is a function of what the
+  key holds, now names the parts it holds.
+
+**2. The climb's findings come with the routes (2d68173).**
+
+- A store entry now keeps `climb`: {"shorts": the climb's rows, "how": the ladder's words on
+  each net's line}, with names relative to the unit (`_REL`, "@").
+- A store hit and a twin take them through one path (`_shorts_moved`, `_ladder_tail`). The
+  twin's own copy, which renamed only the row's net, went into that path. A carrier key in a
+  row is moved too; a position is not (a row read into another place names the first unit's
+  tiles).
+- The net's line keeps the ladder's words ("laid as the compiled store laid it ...; ladder rung
+  5: ..."), so the MAXFLOW line comes back by the code that already writes it.
+- In the flow (`_write_nets`), a kept net keeps its file's accepted text while the file's
+  `used` line is the ladder now, and the step adds "short     NET: kept as laid, short as it
+  was then: ...". This is a new condition, the counterpart of the one `rides` already had.
+- A unit compiled "from standing" (nothing laid this build) is stored with no climb, so after a
+  lost store its rows are back only when it is laid again. I left that.
+
+**3. The failure memo's key holds the ladder (631d771, `route._search_part`).**
+
+- The ladder without its accepts (`rungs.routing`), the hand sizes and the pinned hand are
+  added to the belt and fluid memo keys, each only when it is not the default.
+- No flow change was needed. Flow's memo is the last build's key, and that key now moves with
+  the ladder.
+
+**Numbers (before 8e3e871 -> after 631d771).**
+
+- 3/s and 7/s Malls: b "twin a", 2 hands (5 of 7/s, no line) -> b routed and climbed, 3
+  hands.
+- store_handsize, at hand size (1, 1) after a (3, 3) build: "from store", 1 hand -> routed, 3
+  hands, the same as no store.
+- store_shorts, build 2 from the store:
+  - no ladder words: short rows 0 -> 1 ("design at rung 5"), short lines 0 -> 1;
+  - `lanes accept`: Routed.accepted {} -> the build-1 text;
+  - `width auto`: MAXFLOW lines 0 -> 1.
+- rebuild_accept, builds 2 and 3 (kept): `# accepted:` lines 0 -> 1 and short lines 0 -> 1.
+- memo_ladder, default ladder after `far off` failed: FAILED "not searched again" -> routed (1
+  belt, 2 inserters). The same ladder with the memo still says "not searched again".
+- route_bench --short: unchanged, 20/20 routed and connected, 14/20 at full rate, every
+  carrier count the same; 4.2 s -> 4.0 s.
+- Tests: `tests/test_store_keys.py`, 6 tests, 1.1 s. All 6 fail at 8e3e871. Also run:
+  test_compiled, test_compile_once, test_compile_fluids, test_route_policy, test_ladder_words.
+  All pass.
+
+**Failing before this job, not touched.** Each was checked on 8e3e871 with this job's
+changes stashed:
+
+- `test_hand_sizing.test_a_unit_with_one_hand_a_link_keys_as_before`: its unit keys a "hand
+  options" part.
+- 3 tests in `test_through_belt` (the stack's last cell).
