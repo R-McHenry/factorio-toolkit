@@ -110,6 +110,10 @@ class Codebase:
     def __init__(self, test, fk, rows=(), mode="minimize"):
         self.dir = tmp()
         test.addCleanup(gone, self.dir)
+        # 5.0: ``snapshot`` installs its rows as the process's availability (avail.save); the
+        # one the test began with comes back, or every later module routes with this kit's hands
+        test.addCleanup(lambda saved=(avail._snapshot, avail._notes):
+                        setattr(avail, "_snapshot", saved[0]) or setattr(avail, "_notes", saved[1]))
         self.write("main.fk", fk)
         self.write("small.surface", SURFACE)
         self.write("small.build.fkb", SCRIPT.format(mode=mode))

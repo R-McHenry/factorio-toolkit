@@ -3621,10 +3621,15 @@ def run(script, frm=None, to=None, cat=None, echo=print, link=None, extra=None,
 
     2.1.19: the whole build reads the source as it began (``fkcore.snapshot``). A file edited
     while it runs is left for the next build, and the build says which ones were."""
+    # 5.0: the process's availability snapshot is the caller's again when the build returns
+    # (``_run`` reads this root's out/avail.json into it): left standing, a later bare
+    # ``route_layout`` or ``expand`` in this process sized and chose its hands by this build's game
+    saved_avail = (availmod._snapshot, availmod._notes)
     with snapshot.held() as snap:
         try:
             return _run(script, frm, to, cat, echo, link, extra, compiled, fresh)
         finally:
+            availmod._snapshot, availmod._notes = saved_avail
             moved = snapshot.changed(snap)
             if moved:
                 names = ", ".join(os.path.relpath(p, os.path.dirname(os.path.abspath(script)))
