@@ -133,6 +133,10 @@ class RouteCtx:
     arms: object = None
     need: dict = field(default_factory=dict)
     hand_rate: float = 0.0
+    #: the finish's target 3: ``need``'s rows for a mall's makers and chests (which ``need``
+    #: leaves out: one hand each), from the same rate model. Read for one thing: whether a
+    #: long hand carries what the machine's end asks (``route._end_ask``)
+    ask: dict = field(default_factory=dict)
     #: the finish's target 2: {net: items/s} what comes in by a net's belt ends through a
     #: sealed unit's ports as the design asks (``route._thru``), for the nets with a machine
     #: driver beside them: a through belt a cell adds to (``lanejob.thru_of``)

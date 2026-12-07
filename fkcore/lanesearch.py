@@ -112,6 +112,14 @@ class Way:
         return abs(x - self.tile[0]) + abs(y - self.tile[1])
 
 
+def _one_long(options, rates, ask):
+    """One long hand alone is one of ``options`` and carries ``ask`` items/s (None: not known,
+    so no)."""
+    return ask is not None and any(
+        len(o.hands) == 1 and o.hands[0][1] == 1 and armsmod.REACH.get(o.hands[0][0], 1) == 2
+        and ask <= rates.get(o.hands[0][0], 0.0) + 1e-9 for o in options)
+
+
 class Tap:
     """A machine (tile rect) fed by inserters of the nets in ``nets``, each picking off a belt
     of the job that holds its item on some lane. ``reject``: ids whose items the machine would
@@ -131,7 +139,8 @@ class Tap:
     the machine's perimeter, so every hand that fits is laid."""
 
     def __init__(self, name, rect, nets, k=1, inserters=("inserter", "long-handed-inserter"),
-                 reject=(), need=None, options=None, prices=None, rates=None, flow=None):
+                 reject=(), need=None, options=None, prices=None, rates=None, flow=None,
+                 ask=None):
         self.name, self.rect, self.nets, self.k = name, tuple(rect), frozenset(nets), int(k)
         self.inserters, self.reject = tuple(inserters), frozenset(reject)
         #: lanes the tapped tile must hold, as a Fixed goal's (a wide net's taps want it on
@@ -139,6 +148,9 @@ class Tap:
         self.need = None if need is None else tuple(need)
         self.options = None if options is None else list(options)
         self.prices, self.rates, self.flow = dict(prices or {}), dict(rates or {}), flow
+        #: what the machine asks where the options are not sized by it (a mall's maker: one
+        #: hand of any kind, ``route._end_ask``); the flow where they are
+        self.ask = flow if ask is None else ask
         if self.options is not None:
             names = [n for o in self.options for n, _c in o.hands] or list(self.inserters)
             # the short hands first: a tile that takes either gets the short one
@@ -226,15 +238,14 @@ class Tap:
             armsmod.REACH.get(t, 1) == 2 for t in self.inserters)
 
     def far_now(self):
-        """Is one long hand alone an option? Then a long hand carries all the machine asks (its
-        flow is at most a long hand's rate, or the design asks no rate of it: a mall's maker),
-        and the long hand is priced against the short one and the belts a short one would cost
-        in one search, whatever ``LaneJob.far_last`` says: short hands first is for the machine
-        a long hand would leave short."""
+        """Is one long hand alone an option, and does it carry what the machine asks (``ask``:
+        its flow, or the rate model's figure for a mall's maker)? Then the long hand is priced
+        against the short one and the belts a short one would cost in one search, whatever
+        ``LaneJob.far_last`` says: short hands first is for the machine a long hand would
+        leave short, and for one whose ask is not known."""
         if self._far_now is None:
-            self._far_now = self.options is not None and any(
-                len(o.hands) == 1 and o.hands[0][1] == 1
-                and armsmod.REACH.get(o.hands[0][0], 1) == 2 for o in self.options)
+            self._far_now = self.options is not None and _one_long(
+                self.options, self.rates, self.ask)
         return self._far_now
 
     def want(self, have, far=True):
@@ -339,9 +350,10 @@ class Put:
     more are laid, one a join, until an option is whole, and one that does not fit is a
     shortfall of the route, not a failure."""
 
-    def __init__(self, options, prices=None, rates=None, flow=None):
+    def __init__(self, options, prices=None, rates=None, flow=None, ask=None):
         self.options = list(options)
         self.prices, self.rates, self.flow = dict(prices or {}), dict(rates or {}), flow
+        self.ask = flow if ask is None else ask       # as ``Tap.ask``
 
     def price(self, name):
         return float(self.prices.get(name, 1.0))
@@ -353,10 +365,9 @@ class Put:
         return any(all(have.get(n, 0) >= c for n, c in o.hands) for o in self.options)
 
     def far_now(self):
-        """Is one long hand alone an option (as ``Tap.far_now``: a long hand carries all the
-        machine puts out)? Then its drop is offered every hand at once, each at its price."""
-        return any(len(o.hands) == 1 and o.hands[0][1] == 1
-                   and armsmod.REACH.get(o.hands[0][0], 1) == 2 for o in self.options)
+        """Is one long hand alone an option that carries all the machine puts out (as
+        ``Tap.far_now``)? Then its drop is offered every hand at once, each at its price."""
+        return _one_long(self.options, self.rates, self.ask)
 
     def offers(self, have):
         """{hand name: price} the hands the next drop may be: each at its own price, plus what

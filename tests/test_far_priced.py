@@ -33,10 +33,10 @@ def opts(flow):
     return handopts.options(flow, RATES, PRICES, room={1: 6, 2: 6})
 
 
-def tapped(flow, far_last=True):
+def tapped(flow, far_last=True, ask=None):
     job = ls.LaneJob(["a"], starts={A: [((8, ROW), E, (A, A))]},
                      goals=[ls.Tap("m", MACHINE, {A}, options=opts(flow), prices=PRICES,
-                                   rates=RATES, flow=flow)],
+                                   rates=RATES, flow=flow, ask=ask)],
                      far_last=far_last, no_stub=True)
     res = ls.route(grid(WALL | machine_tiles()), job)
     return job, res
@@ -58,12 +58,23 @@ class TapTest(unittest.TestCase):
         # and it carries what the machine asks
         self.assertGreaterEqual(job.goals[0].carried(job.goals[0].have(t)), 0.9)
 
-    def test_no_ask_is_one_hand_of_any_kind(self):
-        # a mall's maker: the design asks no rate of it
-        job, res = tapped(None)
+    def test_a_makers_ask_decides_where_its_hands_are_not_sized(self):
+        # a mall's maker: one hand of any kind (no flow), and the rate model's figure says
+        # whether a long one carries it
+        job, res = tapped(None, ask=0.3)
         self.assertEqual(res.problems, [])
         self.assertTrue(job.goals[0].far_now())
         self.assertEqual(names(res.trees[A]), ["long-handed-inserter"])
+        job, res = tapped(None, ask=2.0)
+        self.assertEqual(res.problems, [])
+        self.assertFalse(job.goals[0].far_now())
+        self.assertEqual(names(res.trees[A]), ["fast-inserter"])
+
+    def test_an_ask_nobody_knows_keeps_the_short_hands_first(self):
+        job, res = tapped(None)
+        self.assertEqual(res.problems, [])
+        self.assertFalse(job.goals[0].far_now())
+        self.assertEqual(names(res.trees[A]), ["fast-inserter"])
 
     def test_a_short_hand_where_it_costs_no_more(self):
         # no wall: the short hand is the cheaper one and the belt to it no longer
@@ -90,8 +101,8 @@ class TapTest(unittest.TestCase):
 
 
 class PutTest(unittest.TestCase):
-    def offers(self, flow):
-        put = ls.Put(opts(flow), PRICES, RATES, flow)
+    def offers(self, flow, ask=None):
+        put = ls.Put(opts(flow), PRICES, RATES, flow, ask=ask)
         job = ls.LaneJob(["a"], sources={A: [("s", MACHINE)]},
                          goals=[ls.Fixed("g0", (19, ROW), E, (ls.ANY, ls.ANY), nets={A})],
                          puts={"s": put}, no_stub=True)
@@ -111,6 +122,44 @@ class PutTest(unittest.TestCase):
         self.assertEqual(res.problems, [])
         t = res.trees[A]
         self.assertEqual([d[1] for d in t.drops], ["fast-inserter"], t.drops)
+
+    def test_a_source_that_puts_out_more_than_a_long_hand_carries(self):
+        # mall's iron chest: no flow its hands are sized by, 2/s by the model
+        job, put, res = self.offers(None, ask=2.0)
+        self.assertFalse(put.far_now())
+        self.assertEqual(res.problems, [])
+        self.assertEqual([d[1] for d in res.trees[A].drops], ["fast-inserter"])
+
+
+class AskTest(unittest.TestCase):
+    """``route._end_ask`` and the mall rows of ``route._sizing`` on the mall example."""
+
+    def test_the_mall_example_serves_its_source_with_a_hand_that_carries_it(self):
+        import contextlib
+        import io
+        import shutil
+        from tests import test_examples_docs as ted
+        from fkcore import route
+        real, seen = route.route_layout, []
+
+        def spy(*a, **k):
+            r = real(*a, **k)
+            seen.append(r)
+            return r
+        route.route_layout = spy
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                _code, _summary, _checks, d = ted.paper_build("mall")
+        finally:
+            route.route_layout = real
+        shutil.rmtree(d, True)
+        r = seen[-1]
+        # the iron chest puts out 2/s: no long hand (1.2/s) takes it off the chest
+        fe = [e for key, e in r.layout.entities.items()
+              if key.startswith("~fe/") and "inserter" in e.name]
+        self.assertTrue(fe)
+        lines = [ln for ln in r.lines if ln.startswith("short") and "router-bound" in ln]
+        self.assertEqual([ln for ln in lines if "long-handed" in ln or " fe:" in ln], [], lines)
 
 
 if __name__ == "__main__":

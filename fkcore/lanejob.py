@@ -165,7 +165,7 @@ def _tap(cat, net, key, rect, ids, need, ctx, delta, hands, options):
         options[key] = every
     names = tuple(sorted(rates, key=lambda n: routemod._REACH.get(n, 1))) or hands
     tap = ls.Tap(key, rect, ids, inserters=names, need=need, options=opts, prices=prices,
-                 rates=rates, flow=flow)
+                 rates=rates, flow=flow, ask=routemod._end_ask(net, key, "in", flow, ctx=ctx))
     tap.options_all = every
     return tap
 
@@ -174,7 +174,7 @@ def _put(cat, net, key, rect, ctx, delta):
     opts, rates, prices, flow = routemod._end_options(cat, net, key, "out", rect, ctx=ctx)
     if key in delta.forced:
         opts = [delta.forced[key]]
-    return ls.Put(opts, prices, rates, flow)
+    return ls.Put(opts, prices, rates, flow, ask=routemod._end_ask(net, key, "out", flow, ctx=ctx))
 
 
 def thru_of(cat, job, ctx):
