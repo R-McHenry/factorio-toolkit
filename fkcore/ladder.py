@@ -101,6 +101,10 @@ class RouteCtx:
     pipe: tuple = ("pipe", "pipe-to-ground")
     standing_pipes: tuple = ((), ())
     ladders: dict = field(default_factory=lambda: {"": Ladder()})
+    #: the finish, W11: what one search may ride (``fkcore.unitroute.HostView``: the other
+    #: nets' carriers and the unit's standing belts on the ground it is searched on), or None:
+    #: a net alone. Set for one search by ``hosted``; no part of a key
+    hosts: object = None
 
     # -- the ladder of a net or a unit ---------------------------------------------------------
     def ladder_of(self, net=None) -> Ladder:
@@ -150,6 +154,10 @@ class RouteCtx:
         made with it (``route._Bounded``) lets a belt step onto such a tile at that cost; no
         splitter and no tap goes there."""
         return replace(self, soft=(soft or None))
+
+    def hosted(self, hosts) -> "RouteCtx":
+        """This context for one search over ``hosts`` (a ``unitroute.HostView``, or None)."""
+        return replace(self, hosts=hosts)
 
     def without_taps(self, net) -> "RouteCtx":
         """This context with no inserter counts for ``net`` (``m2m``'s hub search sizes its

@@ -34,7 +34,20 @@ would take a machine's ring as if they were alone on it: ``ring_price`` is the s
 pre-price that stands in for the routes not laid yet (the hands the other nets still ask at
 a machine over its free ring tiles), handed in as ``prior``. It replaces the claim pre-pass
 (``route._direct_claims``), the arithmetic reserve (``route._leave``) and the group retry.
-Other nets' carriers are not hosts here yet (W11).
+
+The finish, W11: other nets' carriers are hosts. ``World`` is what a build knows of its nets and
+machines (items, consumers, what a machine takes, the belt ends); ``HostView`` is one ground
+seen through it: ``view(net)`` -> the ``lanesearch.Hosts`` a search of ``net`` may ride (every
+belt that stands in the unit with what the lane trace, ``lanes.contents``, puts on each lane:
+this net's own item, nothing, or another net's), ``view.mixes(net, laid)`` -> what a route that
+rode would mix (the search's own rules judged again on the trace, before the route is kept).
+``hands_of`` is the machine-to-machine hand two nets share. ``ride_tag`` / ``with_rider`` write
+a rider into a host carrier's ``net=``. ``UnitState`` keeps who rides whom (``rides``,
+``riders_of``, ``stale``): a host laid again marks its riders stale, and they are routed again.
+In a round over soft ground only the hard ground's belts are hosts (another net's route may
+still move); every search on hard ground (``settle``, ``tighten``, ``ordered``) gets every
+belt that stands, and ``tighten`` runs whenever sharing is on, so a net takes a ride where
+that lays fewer carriers. A net that is ridden is not moved again.
 
 ``route`` is the caller's search: ``route(net, ents, soft) -> (carriers or None, how or why)``
 on the ground ``ents`` with the soft prices ``soft`` ({tile: extra cost}, None: hard ground
@@ -45,7 +58,9 @@ from __future__ import annotations
 from . import fkp as fkpmod
 
 __all__ = ["NEG_ROUNDS", "NEG_PRES", "NEG_GROW", "NEG_HIST", "UnitState", "holds", "tile_of",
-           "negotiate", "clashes", "settle", "tighten", "ordered", "fits", "ring_price"]
+           "negotiate", "clashes", "settle", "tighten", "ordered", "fits", "ring_price",
+           "World", "HostView", "Ride", "hands_of", "ride_tag", "with_rider", "route_net_of",
+           "HOST_MAX"]
 
 #: rounds, the price of a tile another net holds (x2 each round), the history a contested tile adds
 NEG_ROUNDS, NEG_PRES, NEG_GROW, NEG_HIST = 8, 1.0, 2.0, 1.0
@@ -53,7 +68,7 @@ NEG_ROUNDS, NEG_PRES, NEG_GROW, NEG_HIST = 8, 1.0, 2.0, 1.0
 TIGHTEN_PASSES = 4
 
 
-def holds(cat, laid):
+def holds(cat, laid, riding=()):
     """(the resources a net's carriers hold, the resources they forbid another net: those, the
     tiles their belts point into, the tiles their hands reach; their tunnels' spans per axis) --
     ``route._ground``'s and ``route._ug_spans``' rules for one net. PLAN-4.0 N4: a belt's
@@ -62,9 +77,12 @@ def holds(cat, laid):
     front tile, a hand's reach) is the tile ``(x, y)``, and a tile forbidden covers both its
     slots. Two nets holding one belt tile on different lanes do not clash: a rider on a host's
     free lane lays no carrier of its own there (its hold is the slot it rides; a belt laid there
-    is an entity and forbids the whole tile)."""
+    is an entity and forbids the whole tile). ``riding`` (the finish, W11): the host tiles the
+    net rides or shares a hand at: its belt points into one and its hand picks off one on
+    purpose, so those are no tiles it forbids the host."""
     from . import route as routemod
     on, forbid = set(), set()
+    riding = set(riding)
     for e in laid:
         ts, fs, hs, _ins = routemod._ent_ground(cat, e)
         if e.name == "transport-belt":
@@ -74,8 +92,8 @@ def holds(cat, laid):
         else:
             on.update(ts)
         forbid.update(ts)
-        forbid.update(fs)
-        forbid.update(hs)
+        forbid.update(t for t in fs if t not in riding)
+        forbid.update(t for t in hs if t not in riding)
     return on, forbid, routemod._ug_spans(cat, laid)
 
 
@@ -102,6 +120,418 @@ def ring_price(rings):
     return out
 
 
+# -- the finish, W11: what stands is a host ------------------------------------------------------
+#: a unit with more entities than this in its frame offers no hosts (its lane trace is read
+#: for every search on hard ground; a level that big is a design finding, the ``flat`` line)
+HOST_MAX = 1500
+_BELTS = ("transport-belt", "underground-belt", "splitter")
+_DX4, _DY4 = (0, 1, 0, -1), (-1, 0, 1, 0)
+_ME, _EMPTY, _FOREIGN = 1, 0, 255          # ``lanesearch``'s ids for a plain net's job
+
+
+def ride_tag(tag, net, on_left, on_right):
+    """The ``net=`` of a host belt once ``net`` rides its left and / or right lane: written by
+    lane as a pair's is (``A`` ridden on the right -> ``A|net``; ``A|`` -> ``A|net``). The
+    lane the rider is on is the rider's: a plain host (no lanes written) keeps the other."""
+    lanes = fkpmod.net_lanes(tag)
+    names = fkpmod.net_names(tag)
+    if lanes is None:
+        lanes = {"L": [] if on_left else list(names), "R": [] if on_right else list(names)}
+        if on_left and on_right:
+            lanes = {"L": list(names), "R": list(names)}       # (never: a host has its lane)
+    out = {}
+    for ln, on in (("L", on_left), ("R", on_right)):
+        got = list(lanes.get(ln) or ())
+        if on and net not in got:
+            got.append(net)
+        out[ln] = got
+    return fkpmod.pair_net("+".join(out["L"]), "+".join(out["R"]))
+
+
+def with_rider(e, net, lanes=None):
+    """Carrier ``e`` of another net carrying ``net`` too: a copy. A hand's ``net=`` names the
+    nets joined as a pair's hands are (``fkp.hand_net``); a belt's (``lanes`` (on the left,
+    on the right)) is written by lane (``ride_tag``)."""
+    if lanes is not None:
+        tag = ride_tag(e.attrs.get("net"), net, bool(lanes[0]), bool(lanes[1]))
+    else:
+        names = fkpmod.net_names(e.attrs.get("net"))
+        tag = fkpmod.hand_net("+".join(names + [n for n in [net] if n not in names]))
+    return fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs, net=tag))
+
+
+def hands_of(cat, sources, taps, laid_by, items=None):
+    """{(driver, consumer): (net, key)} the hands other nets laid (``laid_by`` {net: its
+    carriers}) that pick from one of the driver machines ``sources`` {key: rect} and drop into
+    one of the consumer machines ``taps`` {key: rect} (Rory 11-11: one inserter when a source
+    and a dest are a tile apart, whatever nets want it). A hand into a machine takes what that
+    machine takes, so it carries this net's items too. One with a filter (a committed route's,
+    ``route._filter_loads``; a gated net's) is shared only when the filter holds every one of
+    ``items`` (the net's): a filter is never widened."""
+    from . import arms as armsmod
+    import math
+    out = {}
+    if not sources or not taps:
+        return out
+
+    def inside(t, r):
+        return r[0] <= t[0] < r[2] and r[1] <= t[1] < r[3]
+    for other in sorted(laid_by):
+        for e in laid_by[other]:
+            if not cat.has_entity(e.name) or cat.kind(e.name) != "inserter":
+                continue
+            if "filter" in e.attrs and (not items or not set(items) <= set(
+                    str(e.attrs["filter"]).split("|"))):
+                continue
+            pd = armsmod.tiles(e.name, e.dir, e.attrs, (math.floor(e.x), math.floor(e.y)))
+            if pd is None:
+                continue
+            for sk, sr in sources.items():
+                if not inside(pd[0], sr):
+                    continue
+                for tk, tr in taps.items():
+                    if inside(pd[1], tr):
+                        out.setdefault((sk, tk), (other, e.key))
+    return out
+
+
+class Ride:
+    """What one net's route rides: ``belts`` [(host tile, (on the left lane, on the right))]
+    the host belts its items are on, ``lent`` [(tile, hand key)] the other nets' hands that
+    serve its machines there, ``hands`` [(owner net, hand key)] the machine-to-machine hands
+    it shares, ``hosts`` the nets those carriers are of, ``tiles`` the host tiles (what its
+    own belts point into and its own hands pick off on purpose)."""
+
+    def __init__(self, belts=(), lent=(), hands=(), key_at=None):
+        key_at = key_at or {}
+        self.belts = sorted((tuple(t), (bool(ln[0]), bool(ln[1]))) for t, ln in belts)
+        self.lent = sorted((tuple(t), key) for t, key in lent)
+        self.hands = sorted((o, k) for o, k in hands)
+        self.tiles = {t for t, _ln in self.belts} | {t for t, _k in self.lent}
+        #: host tile -> the key of the belt that stands there
+        self.keys = {t: key_at[t] for t, _ln in self.belts if t in key_at}
+        self.hosts = {o for o, _k in self.hands} | {
+            n for n in map(route_net_of, list(self.keys.values())
+                           + [k for _t, k in self.lent]) if n is not None}
+        self.seen = {}
+        #: carrier key -> (name, x, y, dir) as it stood when the route was searched
+        self.need = {}
+
+    def carriers(self):
+        """The keys of every carrier of another net the route rides or shares."""
+        return sorted(set(self.keys.values()) | {k for _t, k in self.lent}
+                      | {k for _o, k in self.hands})
+
+    @staticmethod
+    def _whose(key):
+        """The net whose route carrier ``key`` is, or the instance a template's belt is of."""
+        return route_net_of(key) or key.rsplit("/", 1)[0]
+
+    def stretches(self):
+        """[(host net or key owner, [tiles])] the belts ridden, one run of touching tiles of
+        one host each (the report's ``shared`` lines)."""
+        left, out = dict(self.keys), []
+        for t in sorted(left):
+            if t not in left:
+                continue
+            who = self._whose(left[t])
+            run, todo = [], [t]
+            while todo:
+                q = todo.pop()
+                if q not in left or self._whose(left[q]) != who:
+                    continue
+                del left[q]
+                run.append(q)
+                todo += [(q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)]
+            out.append((who, sorted(run)))
+        return out
+
+    def __bool__(self):
+        return bool(self.belts or self.lent or self.hands)
+
+
+class World:
+    """What a build knows that a host is read against: per net its items and consumer
+    machines, per machine what it takes (None: anything, a chest) and makes, every net's
+    driver belt ends (the lane trace's seeds, as ``pairs._lanes_hold`` seeds them) and belt
+    end goals (another net's is where a ride would leave with that net). ``flow_of(net)``:
+    what flows through it as the design asks, items/s, or None (``route._net_flow``)."""
+
+    def __init__(self, cat, flat, js, flow_of=None):
+        self.cat = cat
+        self.flow_of = flow_of or (lambda net: None)
+        self.items = {n: frozenset(i for i in net.items if not cat.is_fluid(i))
+                      for n, net in flat.nets.items()}
+        self.consumers = {n: frozenset(k for k, _i in net.consumers)
+                          for n, net in flat.nets.items()}
+        self.takes = {k: m.takes for k, m in flat.machines.items()}
+        self.makes = {k: [i for i in m.makes if not cat.is_fluid(i)]
+                      for k, m in flat.machines.items() if m.makes and not m.extra.get("port")}
+        self.starts, self.goals, self.goal_of = [], {}, {}
+        for key, j in js.items():
+            if j.fluid or j.skip is not None:
+                continue
+            self.goal_of[key] = [(tuple(t), int(h)) for t, h in j.goals]
+            for part in (j.parts or (j,)):
+                names = fkpmod.net_names(part.net) or [part.net]
+                items = self.items_of(part.net)
+                for t, h in part.starts:
+                    self.starts.append((tuple(t), int(h), items))
+                for t, _h in part.goals:
+                    self.goals.setdefault(tuple(t), set()).update(names)
+
+    def items_of(self, net):
+        out = frozenset()
+        for n in fkpmod.net_names(net) or [net]:
+            out |= self.items.get(n, frozenset())
+        return out
+
+    def consumers_of(self, net):
+        out = frozenset()
+        for n in fkpmod.net_names(net) or [net]:
+            out |= self.consumers.get(n, frozenset())
+        return out
+
+    def accepts(self, machine, item):
+        if machine not in self.takes:
+            return True
+        takes = self.takes[machine]
+        return takes is None or item in takes
+
+
+def _filter_of(e):
+    flt = e.attrs.get("filter")
+    if not flt:
+        return None
+    return frozenset(x.strip() for x in str(flt).replace(",", "|").split("|") if x.strip())
+
+
+def route_net_of(key):
+    """The net whose route carrier ``key`` is (``~net/b3`` -> ``net``), or None."""
+    return key[1:].rsplit("/", 1)[0] if key.startswith("~") and "/" in key else None
+
+
+class HostView:
+    """One ground of one unit, as the nets searched on it may share it.
+
+    ``ents``: the ground (what stands and every other net's route as it is now), ``box`` the
+    unit's frame, ``nets`` the unit's nets: only their route carriers are entered (a sealed
+    child's belts, a template's and a port's are never another net's to ride; a template's
+    belt of the net's own is its own, ``Hosts.alias``). ``view(net)`` -> ``lanesearch.Hosts``
+    or None (nothing to ride, a unit over ``HOST_MAX``, a net with no items). One lane trace
+    a ground (``lanes.contents`` from what the machines make and the driver belt ends carry:
+    what is on a lane is what flows there, never what a ``net=`` says)."""
+
+    def __init__(self, world, ents, box, nets):
+        self.world, self.nets = world, frozenset(nets)
+        x0, y0, x1, y1 = box
+        self.near = [e for e in ents if x0 - 1 <= e.x < x1 + 1 and y0 - 1 <= e.y < y1 + 1]
+        self.ok = len(self.near) <= HOST_MAX and any(
+            e.name in _BELTS for e in self.near)
+        self._trace, self._hosts = None, {}
+
+    def _traced(self, more=()):
+        from . import connect as connectmod, lanes as lanesmod
+        world = self.world
+        ents = self.near + list(more)
+        g = connectmod.graph(ents, world.cat)
+        lg = lanesmod.build(g, world.cat)
+        makes = {k: v for k, v in world.makes.items() if k in g.nodes}
+        seeds = []
+        for t, h, items in world.starts:
+            key = g.at.get((t[0] - _DX4[h], t[1] - _DY4[h]))
+            if (key, "L") not in lg.nodes:
+                key = g.at.get(t)
+            if (key, "L") in lg.nodes and items:
+                seeds += [((key, "L"), items), ((key, "R"), items)]
+        have = lanesmod.contents(lg, world.cat, makes=makes, seeds=seeds,
+                                 filters=lanesmod.filters_of(ents, world.items))
+        return g, have, {e.key: e for e in ents}
+
+    def trace(self):
+        if self._trace is None:
+            self._trace = self._traced()
+        return self._trace
+
+    def __call__(self, net):
+        if not self.ok:
+            return None
+        if net not in self._hosts:
+            self._hosts[net] = self._build(net)
+        return self._hosts[net]
+
+    def _picks(self, g, by_key, net, mine, cons, tiles):
+        """(poison tiles, lent {machine: {tile: (hand name, key)}}, every tile picked from)
+        among the belt ``tiles``: the hands that are not ``net``'s own."""
+        world = self.world
+        poison, lent, picked = set(), {}, set()
+        for key, n in g.nodes.items():
+            if n.kind != "inserter" or route_net_of(key) == net:
+                continue
+            pd = g.inserter_tiles(key)
+            if pd is None:
+                continue
+            pick, drop = tuple(pd[0]), tuple(pd[1])
+            if pick not in tiles:
+                continue
+            picked.add(pick)
+            flt = _filter_of(by_key[key])
+            if flt is not None and not (mine & flt):
+                continue                    # it leaves this net's items on the belt
+            dst = g.at.get(drop)
+            if dst not in world.takes:
+                poison.add(pick)            # onto a belt, or into something no net names
+                continue
+            if not any(world.accepts(dst, i) for i in mine):
+                continue
+            if dst in cons:
+                lent.setdefault(dst, {})[pick] = (n.name, key)
+            else:
+                poison.add(pick)
+        return poison, lent, picked
+
+    def _build(self, net):
+        from . import lanesearch as ls
+        from .lanes import lane_rate
+        world = self.world
+        mine = world.items_of(net)
+        if not mine:
+            return None
+        g, have, by_key = self.trace()
+        my_names = set(fkpmod.net_names(net)) | {net}
+        cons = world.consumers_of(net)
+        rows, owner, spare, lane_items, open_ = [], {}, {}, {}, False
+        for key, n in g.nodes.items():
+            if n.kind not in _BELTS:
+                continue
+            who = route_net_of(key)
+            if who is not None and (who in my_names):
+                continue                    # its own carriers are its tree, not its hosts
+            names = fkpmod.net_names(n.net)
+            li = [have.get((key, ln), frozenset()) for ln in ("L", "R")]
+            if who is not None and who in self.nets:
+                tagl = fkpmod.net_lanes(n.net)
+                known = bool(li[0] or li[1])       # nothing traced: its feed is not known
+                ids = []
+                for k, ln in enumerate("LR"):
+                    if li[k]:
+                        ids.append(_ME if (my_names & set(names)) and li[k] <= mine
+                                   else _FOREIGN)
+                    elif not known or (tagl is not None and not set(tagl.get(ln) or ())
+                                       <= my_names):
+                        # (a lane written for this net with nothing on it: a host that
+                        # stands from a build in which this net rode it)
+                        ids.append(_FOREIGN)
+                    else:
+                        ids.append(_EMPTY)
+            elif who is None and names and set(names) <= my_names:
+                ids = [_EMPTY if not li[k] else (_ME if li[k] <= mine else _FOREIGN)
+                       for k in (0, 1)]
+            else:
+                ids = [_FOREIGN, _FOREIGN]
+            if who is not None and _EMPTY in ids:
+                open_ = True
+            kind = "splitter" if n.kind == "splitter" else "belt" \
+                if n.kind == "transport-belt" else ("ug_in" if n.ug == "in" else "ug_out")
+            rate = lane_rate(world.cat, n.name) if world.cat.has_entity(n.name) else 0.0
+            for t in n.tiles:
+                t = (int(t[0]), int(t[1]))
+                rows.append((t, n.dir // 4, kind, tuple(ids)))
+                owner[t] = tuple(names)
+                lane_items[t] = li
+                spare[t] = tuple(rate if i == _EMPTY else 0.0 for i in ids)
+        tiles = {r[0] for r in rows}
+        poison, lent, picked = self._picks(g, by_key, net, mine, cons, tiles)
+        # the belts of the net's own that stand behind a belt end of it (a template's feed):
+        # entered from the side up to the first tile a hand picks from, where the net's flow
+        # is known to fit one lane (a side-load puts it all on the near lane)
+        alias = {}
+        flow = world.flow_of(net)
+        lane = lane_rate(world.cat, "transport-belt")
+        for gt, gh in (world.goal_of.get(net, ()) if flow is not None and flow <= lane + 1e-9
+                       else ()):
+            got, t = set(), (gt[0] + _DX4[gh], gt[1] + _DY4[gh])
+            for k in range(32):
+                key = g.at.get(t)
+                n = g.nodes.get(key) if key is not None else None
+                if n is None or n.kind != "transport-belt" or key.startswith("~") \
+                        or not n.net or not set(fkpmod.net_names(n.net)) <= my_names \
+                        or (k == 0 and n.dir // 4 != gh) or t in poison:
+                    break
+                got.add(t)
+                if t in picked:
+                    break
+                t = (t[0] + _DX4[n.dir // 4], t[1] + _DY4[n.dir // 4])
+            if got:
+                alias[(gt, gh)] = got
+        if not open_ and not alias:
+            return None
+        ends = {t for t, names in world.goals.items() if t in tiles and not names & my_names}
+        no_pick = {}
+        for m in cons:
+            bad = set()
+            for t in tiles:
+                for k in (0, 1):
+                    other = lane_items[t][k] - mine
+                    if not other:
+                        continue
+                    if any(world.accepts(m, i) and not any(
+                            i in world.items.get(y, ()) and m in world.consumers.get(y, ())
+                            for y in owner[t]) for i in other):
+                        bad.add(t)
+            if bad:
+                no_pick[m] = bad
+        hosts = ls.Hosts(rows, ends, poison, lent, no_pick, owner, spare, alias)
+        hosts.key_at = {(int(t[0]), int(t[1])): key for key, n in g.nodes.items()
+                        if n.kind in _BELTS for t in n.tiles}
+        return hosts
+
+    def mixes(self, net, laid):
+        """What ``net``'s route ``laid`` (its own carriers) would mix where it rides, by the
+        lane trace of the ground with it: its items on a lane of another net's carrier that
+        holds something else, its items picked there by a hand into a machine that takes
+        them and is no consumer of the net, its items on another net's belt end, another
+        net's items on a belt of its own. -> [words]; [] where the ride is clean."""
+        world = self.world
+        mine = world.items_of(net)
+        if not mine:
+            return []
+        _g0, have0, _b0 = self.trace()
+        g, have, by_key = self._traced(laid)
+        own = {e.key for e in laid}
+        my_names = set(fkpmod.net_names(net)) | {net}
+        cons = world.consumers_of(net)
+        out, new = [], set()
+        for (key, ln), items in sorted(have.items()):
+            if ln not in ("L", "R"):
+                continue
+            if key in own:
+                if items - mine:
+                    out.append(f"{', '.join(sorted(items - mine))} would get onto {key}")
+                continue
+            got = items & mine
+            if not got or got <= have0.get((key, ln), frozenset()):
+                continue
+            new.add(key)
+            if items - mine:
+                out.append(f"{', '.join(sorted(got))} would share a lane of {key} with "
+                           f"{', '.join(sorted(items - mine))}")
+        tiles = {(int(t[0]), int(t[1])) for key in new for t in g.nodes[key].tiles}
+        for t in sorted(tiles):
+            names = world.goals.get(t)
+            if names and not names & my_names:
+                out.append(f"it would ride to the belt end of {', '.join(sorted(names))} at "
+                           f"{t[0]},{t[1]}")
+        poison, _lent, _picked = self._picks(g, by_key, net, mine, cons, tiles)
+        for key, n in g.nodes.items():
+            if n.kind == "inserter" and key not in own:
+                pd = g.inserter_tiles(key)
+                if pd is not None and tuple(pd[0]) in poison:
+                    out.append(f"{key} would pick it off {pd[0][0]},{pd[0][1]} into "
+                               f"{g.at.get(tuple(pd[1])) or 'nothing'}")
+        return out
+
+
 class UnitState:
     """One unit's negotiation: the routes as they stand and what they hold.
 
@@ -121,6 +551,19 @@ class UnitState:
         self.settled, self.tightened, self.in_order = [], [], False
         #: net -> the machines its route leaves short (``lacks(net)`` right after its search)
         self.short, self.lacks = {}, None
+        #: net -> the ``Ride`` of its route (the finish, W11), where it rides
+        self.rides = {}
+        #: how many times a route was laid or taken up: the ground of every other net
+        self.moves = 0
+
+    def riders_of(self, net):
+        """The nets whose routes ride ``net``'s carriers."""
+        return sorted(r for r, ride in self.rides.items() if net in ride.hosts)
+
+    def stale(self):
+        """The riders whose host was laid again (or taken up) since they rode it."""
+        return sorted(r for r, ride in self.rides.items()
+                      if any(self.routes.get(h) is not was for h, was in ride.seen.items()))
 
     def _hold(self, net, h):
         old = self.holds.pop(net, None)
@@ -135,18 +578,26 @@ class UnitState:
             for t in h[1]:
                 total[t] = total.get(t, 0) + 1
 
-    def land(self, net, got, how=""):
-        """``net``'s route is ``got`` now."""
+    def land(self, net, got, how="", ride=None):
+        """``net``'s route is ``got`` now; ``ride``: what it rides (a ``Ride``), if anything."""
         self.failed.pop(net, None)
+        self.moves += 1
         self.routes[net], self.how[net] = got, how
         self.short[net] = self.lacks(net) if self.lacks is not None else 0
-        self._hold(net, holds(self.cat, got))
+        if ride:
+            ride.seen = {h: self.routes.get(h) for h in ride.hosts}
+            self.rides[net] = ride
+        else:
+            self.rides.pop(net, None)
+        self._hold(net, holds(self.cat, got, ride.tiles if ride else ()))
 
     def lift(self, net, why=None):
         """``net`` has no route (``why``: it failed, for that reason)."""
+        self.moves += net in self.routes
         self.routes.pop(net, None)
         self.how.pop(net, None)
         self.short.pop(net, None)
+        self.rides.pop(net, None)
         self._hold(net, None)
         if why is not None:
             self.failed[net] = why
@@ -217,7 +668,7 @@ def clashes(state, ends_of):
 
 
 def negotiate(state, order, route, ends_of, weight_of=None, progress=None, rounds=NEG_ROUNDS,
-              prior=None, stuck=None, short_of=None):
+              prior=None, stuck=None, short_of=None, can_ride=None):
     """Negotiate ``order`` (the unit's nets, in their fixed order) on ``state``; -> ``state``.
 
     Round by round the clashing nets (and the ones that failed) are routed again over soft
@@ -232,7 +683,14 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
     failed. ``stuck(net)``: the net cannot move (machine-to-machine hands and nothing else);
     ``settle`` lays those first. ``short_of(net)``: the machines the net's last search left
     short of what their hands ask (``UnitState.short``): ``tighten`` and ``ordered`` keep no
-    route that leaves more short for fewer carriers."""
+    route that leaves more short for fewer carriers.
+
+    The finish, W11: ``route`` may answer ``(carriers, how, ride)`` (``Ride``: what the route
+    rides). ``can_ride(net, ground) -> bool``: sharing is on, and whether a search of ``net``
+    on ``ground`` has anything to ride; then ``tighten`` runs after a first round that
+    settled everything too, over the nets that have (no route of another net may be ridden
+    while it can still move, so the rounds themselves ride only the hard ground). A rider
+    whose host moved after it rode is routed again at the end."""
     order = list(order)
     state.lacks = short_of
     todo, clash = list(order), set()
@@ -246,11 +704,11 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
             if prior is not None:
                 for t, c in prior(net, state.routes).items():
                     soft[t] = soft.get(t, 0.0) + c
-            got, why = route(net, state.hard, soft)
+            got, why, ride = _answer(route(net, state.hard, soft))
             if got is None:
                 state.lift(net, why)
             else:
-                state.land(net, got, why)
+                state.land(net, got, why, ride)
         clash, bad = clashes(state, ends_of)
         for t in bad:
             state.hist[t] = state.hist.get(t, 0.0) + NEG_HIST
@@ -261,7 +719,27 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
     if state.rounds > 1:
         tighten(state, order, route, progress)
         ordered(state, order, route, progress, prior, stuck)
+    elif can_ride is not None:
+        tighten(state, order, route, progress, can_ride)
+    for _pass in range(2):
+        again = [n for n in order if n in set(state.stale())]
+        for k, net in enumerate(again):
+            if progress is not None:
+                progress(state.rounds, k, again, net, "negotiate: riders")
+            state.lift(net)
+            got, why, ride = _answer(route(net, state.ground(net, order), None))
+            if got is None:
+                state.lift(net, why)
+            else:
+                state.land(net, got, why, ride)
+        if not again:
+            break
     return state
+
+
+def _answer(got):
+    """A search's answer as (carriers, how, ride): ``route`` may leave the ride out."""
+    return (got[0], got[1], got[2] if len(got) > 2 else None)
 
 
 def settle(state, order, clash, route, progress=None, prior=None, stuck=None):
@@ -284,12 +762,13 @@ def settle(state, order, clash, route, progress=None, prior=None, stuck=None):
     for k, net in enumerate(again):
         if progress is not None:
             progress(state.rounds, k, again, net, "negotiate: settle")
-        got, why = route(net, state.ground(net, order),
-                         (prior(net, state.routes) or None) if prior is not None else None)
+        got, why, ride = _answer(route(
+            net, state.ground(net, order),
+            (prior(net, state.routes) or None) if prior is not None else None))
         if got is None:
             state.lift(net, why)
         else:
-            state.land(net, got, why)
+            state.land(net, got, why, ride)
     state.settled = again
 
 
@@ -311,7 +790,7 @@ def ordered(state, order, route, progress=None, prior=None, stuck=None):
     if len(nets) < 2 or set(state.settled) >= set(nets):
         return False
     was = (dict(state.routes), dict(state.how), dict(state.failed), dict(state.holds),
-           dict(state.total), list(state.settled), dict(state.short))
+           dict(state.total), list(state.settled), dict(state.short), dict(state.rides))
     settle(state, order, set(nets), route, progress, prior, stuck)
     cost = (len(state.failed), sum(state.short.values()),
             sum(len(v) for v in state.routes.values()))
@@ -320,28 +799,39 @@ def ordered(state, order, route, progress=None, prior=None, stuck=None):
         state.tightened = []
         return True
     (state.routes, state.how, state.failed, state.holds, state.total, state.settled,
-     state.short) = was
+     state.short, state.rides) = was
     return False
 
 
-def tighten(state, order, route, progress=None):
+def tighten(state, order, route, progress=None, can_ride=None):
     """Each routed net once more, in order, on hard ground with every other route standing; the
     new route is kept where it leaves fewer machines short, or as many and lays fewer
     carriers. A net priced off a tile in an early round
     keeps its detour after the net it gave way to has moved on (the rounds route only the nets
     that clash); this is where it comes back. No route of another net moves, so nothing clashes
-    that did not before."""
-    todo = [n for n in order if n in state.routes and n not in state.settled]
+    that did not before. The finish, W11: on hard ground every belt that stands is a host, so
+    this is where a net takes a ride that lays fewer carriers; a net another rides is not
+    moved (its riders would hang). ``can_ride(net, ground)``: only the nets with something to
+    ride are searched (a unit whose rounds settled at once: nothing else can get shorter)."""
+    todo = [n for n in order if n in state.routes and (n not in state.settled or can_ride)]
+    seen = {}             # net -> ``state.moves`` at its last search here: the ground it saw
     for _pass in range(TIGHTEN_PASSES):
         moved = False
         for k, net in enumerate(todo):
+            if state.riders_of(net) or seen.get(net) == state.moves:
+                continue      # ridden; or no route moved since its last search (same answer)
+            ground = state.ground(net, order)
+            if can_ride is not None and not can_ride(net, ground):
+                continue
             if progress is not None:
                 progress(state.rounds, k, todo, net, "negotiate: tighten")
-            got, why = route(net, state.ground(net, order), None)
+            was_short = state.short.get(net, 0)
+            got, why, ride = _answer(route(net, ground, None))
             lacks = state.lacks(net) if state.lacks is not None and got is not None else 0
-            if got is not None and (lacks, len(got)) < (state.short.get(net, 0),
-                                                        len(state.routes[net])):
-                state.land(net, got, why)
+            seen[net] = state.moves
+            if got is not None and (lacks, len(got)) < (was_short, len(state.routes[net])):
+                state.land(net, got, why, ride)
+                seen[net] = state.moves
                 moved = True
                 if net not in state.tightened:
                     state.tightened.append(net)
