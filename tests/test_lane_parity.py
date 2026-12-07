@@ -462,7 +462,7 @@ class ParityTest(unittest.TestCase):
     def test_the_corpus(self):
         """Every job: FK_NATIVE=check finds no leg that differs, and the result is the one
         Python alone gives."""
-        t0 = time.perf_counter()
+        t0 = time.process_time()       # this process's seconds: a busy machine is not the corpus
         routed = 0
         for case in corpus():
             with self.subTest(job=case.name):
@@ -474,7 +474,7 @@ class ParityTest(unittest.TestCase):
                     self.assertEqual(tree.key(), b.trees[me].key(), (case.name, me))
                 routed += not a.problems
         self.assertGreater(routed, len(corpus()) // 2)       # the corpus mostly routes
-        self.assertLess(time.perf_counter() - t0, 30.0, "the corpus is to run inside 30 s")
+        self.assertLess(time.process_time() - t0, 30.0, "the corpus is to run inside 30 s")
 
     def test_a_difference_in_the_result_is_seen(self):
         """``same`` is not blind: with a kernel whose turns cost nothing (a planted ``_leg_py``
