@@ -242,8 +242,9 @@ is the check `flat` (chapter 11). Its summary counts what was searched: `5 route
 pass-through` means five nets were laid, 737 stand as they were, and 584 lay nothing (two ports
 that meet on one edge, a drill dropping straight in); a rebuild with no change searches nothing.
 A level's nets negotiate for ground before they are laid: each is searched as if alone, the
-ones that end up on one tile are searched again at a rising price, and what still overlaps after
-eight rounds is laid in order.
+ones that end up on one tile are searched again at a rising price (each takes the cheapest of
+the routes its searches have found: over the others' tiles at the price, or round them), and
+what still overlaps after eight rounds is taken up and laid again on what the others left.
 
 ### Sealed modules compile once
 

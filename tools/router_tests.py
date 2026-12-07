@@ -131,6 +131,7 @@ FILE_AREAS = {
     "fkcore/design.py": ["flow"],
     "tools/hourglass.py": ["m2m"],
     "tools/route_engines.py": [], "tools/route_bench.py": [], "tools/shortfall.py": [],
+    "tools/route_orders.py": ["compile"],
     "tools/router_tests.py": [], "tools/router_test_times.json": [],
 }
 
@@ -149,7 +150,8 @@ AREA_MODULES = {
     "pairs": ["test_lanes_pairs", "test_pair_leak", "test_pair_ports", "test_lanejob"],
     "m2m": ["test_m2m"],
     "ribbons": ["test_ribbons"],
-    "compile": ["test_compile_once", "test_route_units", "test_unitroute", "test_unit_hosts"],
+    "compile": ["test_compile_once", "test_route_units", "test_unitroute", "test_unit_hosts",
+                "test_route_orders"],
     "patch": ["test_route_guard", "test_router_keep", "test_route_keep_2074",
               "test_lane_growth_kinds", "test_lane_growth"],
     "handopts": ["test_handopts", "test_sink_side"],

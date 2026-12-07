@@ -1,35 +1,43 @@
 """fkcore.unitroute: one compile unit's nets negotiated for ground (router 5.0, PLAN-ROUTER
-step 4; the finish design's W8).
+step 4; the finish design's W8, W10, W11, W12).
 
 PathFinder: every net of the unit is routed as if alone but for a price. On the hard ground (the
 layout, what stands, the unit's ribbons and seeded nets, terrain, claims) a belt may go where
 another net's route is, paying; the nets that end up on one resource are routed again at a
 higher price, and a tile fought over keeps a history that makes it dearer for every net, until no
-two nets clash or the round cap is reached. What still clashes then is laid on hard ground, in
-order. Nothing here reads a clock: a unit's result is a function of its jobs, its ground and the
-fixed order of its nets.
+two nets clash or the round cap is reached. What still clashes then is laid on hard ground.
+Nothing here reads a clock: a unit's result is a function of its jobs, its ground and the fixed
+order of its nets.
 
 - ``UnitState``: the unit's ``routes`` (net -> carriers), ``how``, ``failed``, what each route
-  holds (``holds``), the history ``hist`` {tile: price}, the last round's ``pres`` and the
-  count of ``rounds``.
-- ``negotiate(state, order, route)``: the rounds, then ``settle``, ``tighten``, ``ordered``.
+  holds (``holds``), the history ``hist`` {tile: price}, the last round's ``pres``, the count
+  of ``rounds``, who rides whom (``rides``), and the routes every search of a net found
+  (``known``: ``Found``).
+- ``negotiate(state, order, route)``: the rounds, then ``settle``, ``tighten``, ``give_way``,
+  ``ordered``.
 - ``clashes(state, ends_of)``: the nets on one resource and the tiles they fight over.
-- ``settle(state, order, clash, route)``: the nets still clashing, on hard ground, in order.
+- ``settle(state, order, clash, route)``: the nets still clashing, on hard ground.
 - ``tighten(state, order, route)``: each net once more on the ground the others left, kept
-  where it lays fewer carriers (a net pushed off a tile by a price that is gone by the end).
+  where it lays fewer carriers.
+- ``give_way(state, order, route, ends_of)``: a net takes a shorter route known for it and the
+  nets in its way are laid again, kept where the unit gets cheaper.
 - ``ordered(state, order, route)``: the unit once in order, kept where that is cheaper.
 - ``fits(cat, laid, others, ends)``: a negotiated route against carriers laid after it.
 - ``ring_price(rings)``: the static pre-price of the machines' ring tiles.
+- ``Soft``: a round's prices, per tile and per tunnel axis.
 
 A resource (PLAN-4.0 N4) is a lane slot ``(x, y, lane)`` for a belt and the tile ``(x, y)`` for
 everything else (``holds``). The price is per tile (the search's ``soft`` is): the most of the
-tile's slots.
+tile's slots. Two tunnels on one line clash too (the game would pair their ends wrong); a tile
+under a tunnel is no resource of ``holds``, so that has a price of its own: ``Soft.spans``,
+per axis, what a tunnel of that axis pays for each tile it covers that another net's tunnel
+of the axis covers (the finish, W12; the kernel's grid takes it from 0.5.7).
 
 The finish, W10: a machine's ring tiles and the tile a hand stands on are ground like any
 other. A hand, a link's hand or a splitter's half may stand on a tile another net's route
 holds, paying the tile's price (``lanesearch.LaneTree.soft_at``), and the two nets then clash
 there like two belts (an inserter's tile is a resource of ``holds``), so two nets on one
-machine settle by price. What no route holds yet has no price, so the first nets of round 0
+machine settle by price. What no route holds yet has no price, so the first nets searched
 would take a machine's ring as if they were alone on it: ``ring_price`` is the static
 pre-price that stands in for the routes not laid yet (the hands the other nets still ask at
 a machine over its free ring tiles), handed in as ``prior``. It replaces the claim pre-pass
@@ -43,15 +51,52 @@ this net's own item, nothing, or another net's), ``view.mixes(net, laid)`` -> wh
 rode would mix (the search's own rules judged again on the trace, before the route is kept).
 ``hands_of`` is the machine-to-machine hand two nets share. ``ride_tag`` / ``with_rider`` write
 a rider into a host carrier's ``net=``. ``UnitState`` keeps who rides whom (``rides``,
-``riders_of``, ``stale``): a host laid again marks its riders stale, and they are routed again.
-In a round over soft ground only the hard ground's belts are hosts (another net's route may
-still move); every search on hard ground (``settle``, ``tighten``, ``ordered``) gets every
-belt that stands, and ``tighten`` runs whenever sharing is on, so a net takes a ride where
-that lays fewer carriers. A net that is ridden is not moved again.
+``riders_of``, ``stale``).
+
+The finish, W12 (negotiation with rides; order effects out). What was measured before it, on
+early-mall, compact-mall and redgreen routed in the order of the file and in three shuffled
+ones: 150 to 162, 220 to 237 and 308 (two nets unrouted) to 422 carriers. Four things were
+found and changed:
+
+- **Round 1 is every net alone.** Each net is searched on the hard ground with no other
+  net's route there, and none is laid before all are searched: the start does not depend on
+  the order, and every net's shortest route is known (``UnitState.known``) from then on.
+- **A net's turn is the cheapest of what is known for it.** In a round a net is searched over
+  the soft ground (every other net's tiles at a price) and, where that route pays or the net
+  has something to ride, on the other nets' routes as they stand: hard ground, where they
+  are its hosts (the design's "hosts in each round are the other nets' current routes"). It
+  takes the cheapest at the round's prices of those two and of the routes its earlier
+  searches found whose hosts still stand (``UnitState.best``). The search is a greedy tree
+  (one leg at a time), not a shortest route: over soft ground it laid 23 carriers through
+  priced tiles where on harder ground it had laid 19 clear of them, and two nets met on four
+  tiles at 128 a tile to the round cap. With the other answer beside it a net goes round
+  where that is cheaper than the price, and a unit that took the eight rounds settles in two
+  to six.
+- **A tunnel under a tunnel has a price** (``Soft.spans``): redgreen's ``circ`` and ``iron``
+  both tunnelled along one row under a line of hands, clashed there every round (no tile of
+  theirs was on a tile of the other's), and were settled on hard ground, where two nets
+  after them found no way.
+- **Only what clashes is laid again.** ``settle`` took up every net from the first clashing
+  one on and laid them in order; the nets after it in the order then failed on redgreen. It
+  takes up the nets that clash (and the riders whose host moved), the most-ridden first.
+
+A rider whose host moved off the carriers it rides is stale: it clashes, is routed again in the
+next round, and is settled with the nets that clash after the last. ``tighten`` and
+``give_way`` then work on hard ground with every route standing: a net another rides is not
+moved by ``tighten``; ``give_way`` takes its riders up with it.
+
+What is left of the order: the rounds after the first search the nets in order (the first of
+two that clash is the first to be offered the way round), and ``settle``, ``tighten``,
+``give_way`` and ``ordered`` go through them in order. Measured after: 149 to 156, 218 to 227
+and 335 to 343 carriers, every net routed in every order (``tools/route_orders.py``). The 2%
+of the design is not reached: what differs between two orders is which of two local optima of
+the tree search the unit lands in, and one net's move does not get from one to the other.
+``ordered`` (W10's guard) is still kept for that: it wins in some orders.
 
 ``route`` is the caller's search: ``route(net, ents, soft) -> (carriers or None, how or why)``
-on the ground ``ents`` with the soft prices ``soft`` ({tile: extra cost}, None: hard ground
-only). ``fkcore.route`` hands in ``_route_one`` over the unit's jobs.
+or ``(carriers, how, ride)``, on the ground ``ents`` with the soft prices ``soft`` ({tile:
+extra cost} or a ``Soft``; None: hard ground only). ``fkcore.route`` hands in ``_route_one``
+over the unit's jobs.
 """
 from __future__ import annotations
 
@@ -689,9 +734,9 @@ class UnitState:
             for t in spans[ax]:
                 if tun.get(t, 0) - (t in own_spans[ax]) > 0:
                     return False
-        return not self.in_way(net, found, ends_of, first=True, back_only=True)
+        return not self.blockers(net, found, ends_of, first=True, back_only=True)
 
-    def in_way(self, net, found, ends_of, first=False, back_only=False):
+    def blockers(self, net, found, ends_of, first=False, back_only=False):
         """The nets whose routes, as they stand, clash with the route ``found`` of ``net``
         (``clashes``' rule): the ones in its way. ``first``: the first one found is enough.
         ``back_only``: only the nets with a carrier on what ``found`` forbids (``clear`` has
@@ -1000,7 +1045,9 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
         tighten(state, order, route, progress, ends_of=ends_of)
         if give_way(state, order, route, ends_of, progress):
             tighten(state, order, route, progress, ends_of=ends_of)
-        ordered(state, order, route, progress, prior, stuck, ends_of)
+        if not ordered(state, order, route, progress, prior, stuck, ends_of) \
+                and give_way(state, order, route, ends_of, progress):
+            tighten(state, order, route, progress, ends_of=ends_of)
     elif can_ride is not None:
         tighten(state, order, route, progress, can_ride, ends_of)
     for _pass in range(2):
@@ -1143,7 +1190,7 @@ YIELD_PASSES, YIELD_GROUP = 3, 4
 
 def give_way(state, order, route, ends_of, progress=None):
     """A net laid on more carriers than a route known for it (or with no route at all) takes
-    that route, the nets in its way (``UnitState.in_way``) and the riders left hanging are
+    that route, the nets in its way (``UnitState.blockers``) and the riders left hanging are
     taken up and laid again on hard ground in order (``_lay``), and the try is kept where the
     unit then costs less (``UnitState.cost``: nets with no route, machines short, carriers);
     else everything is put back. ``tighten`` moves one net with the others standing, so it
@@ -1163,7 +1210,7 @@ def give_way(state, order, route, ends_of, progress=None):
                     break
                 if found.got is cur or not state.stands(found.ride):
                     continue
-                group = state.in_way(net, found, ends_of)
+                group = state.blockers(net, found, ends_of)
                 hang = set(state.riders_of(net))
                 for b in group:
                     hang.update(state.riders_of(b))

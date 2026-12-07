@@ -2170,8 +2170,10 @@ def native_on():
 
 #: the kernel whose ``lane_astar`` takes a tap goal's price (0.5.4, 5.0 step 2.3: an older one
 #: ends the leg at the first tap it meets) and says that it refused a hit whose path ran over
-#: itself (0.5.5, ``_leg_clear``: an older one answers "no leg" either way). With an older
-#: kernel the legs run in Python
+#: itself (0.5.5, ``_leg_clear``: an older one answers "no leg" either way), and whose jumps
+#: pay the price of a tunnel under another net's tunnel on its axis (0.5.7, the finish's W12:
+#: ``unitroute.Soft.spans``; an older one lays such tunnels for free). With an older kernel
+#: the legs run in Python
 _LEG_NEEDS = (0, 5, 7)
 
 

@@ -1,7 +1,9 @@
 """Router 5.0, W8: a unit's nets negotiate for ground (``fkcore.unitroute``), by default.
 
 The loop on a made-up search (what a round prices, what clashes, how it settles, what the last
-tightening search gives back), and through ``route_layout``: every build negotiates unless the
+tightening search gives back; the finish's W12: round 1 every net alone, a net's turn the
+cheapest of the routes known for it, ``settle`` over the clashing nets only, ``give_way``, the
+price of a tunnel under a tunnel), and through ``route_layout``: every build negotiates unless the
 ladder's ``ground`` is off, the ribbons and seeded nets stand first, two runs lay the same
 entities, and the names of the opt-in switch are gone.
 """
@@ -83,6 +85,12 @@ def rows_of(state):
     return {n: int(laid[0].y) for n, laid in state.routes.items()}
 
 
+def tunnel(net, x0, x1, y):
+    """An east-going yellow tunnel of ``net`` on row ``y``, in at ``x0`` and out at ``x1``."""
+    return [fkpmod.Entity(f"~{net}/u{x}_{y}", "underground-belt", x + 0.5, y + 0.5, 4,
+                          {"ug": ug}) for x, ug in ((x0, "in"), (x1, "out"))]
+
+
 class LoopTest(unittest.TestCase):
     def test_holds_are_lane_slots_for_a_belt_and_tiles_for_what_it_forbids(self):
         on, forbid, spans = unitroute.holds(CAT, row("a", 0, [0, 1]))
@@ -96,11 +104,12 @@ class LoopTest(unittest.TestCase):
         st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], search, lambda n: ())
         self.assertEqual((st.rounds, st.settled, st.tightened, st.hist), (1, [], [], {}))
         self.assertEqual(rows_of(st), {"a": 0, "b": 3})
-        self.assertEqual(search.calls, [("a", "soft"), ("b", "soft")])
+        # W12: round 1 is every net alone on the hard ground (no price: nothing is laid yet)
+        self.assertEqual(search.calls, [("a", "hard"), ("b", "hard")])
 
     def test_the_price_moves_the_net_that_can_move(self):
-        # both like row 0; b pays up to 4 (round 1's price of a's four tiles is 4, so it stays
-        # and clashes; round 2's, with history, is 16)
+        # both like row 0 and each alone takes it (round 1). b pays up to 4; round 2's price
+        # of a's four tiles, with history, is more, and a has no other row
         search = Made({"a": [0], "b": [0, 3]}, pays={"b": 4.0})
         st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], search, lambda n: ())
         self.assertEqual(rows_of(st), {"a": 0, "b": 3})
@@ -118,28 +127,127 @@ class LoopTest(unittest.TestCase):
         self.assertEqual(half[(0, 0)], 0.5)
         self.assertEqual(st.soft("a", 1.0), {})                      # its own ground is free
 
-    def test_what_still_clashes_is_laid_in_order_from_the_first_of_them(self):
-        # a and b both pay anything for row 0: no round settles it. c never clashed, but it
-        # comes after a in the order, so it is laid again too, on what a and b left
+    def test_a_net_goes_round_where_that_is_cheaper_than_the_price(self):
+        # a and b both pay anything for row 0, and the search over soft ground keeps each on
+        # it at any price (the tree search is greedy: it does not find the way round). W12:
+        # in its turn a is searched on b's route as it stands too, and row 5 there costs less
+        # than row 0 at b's price, so a goes round in round 2 and nothing is left to settle
         search = Made({"a": [0, 5], "b": [0, 1], "c": [3]}, pays={"a": 1e9, "b": 1e9})
         st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b", "c"], search,
                                  lambda n: (), rounds=3)
-        self.assertEqual(st.rounds, 3)
-        self.assertEqual(st.settled, ["a", "b", "c"])
-        self.assertEqual(rows_of(st), {"a": 0, "b": 1, "c": 3})
-        self.assertEqual(search.calls[-3:], [("a", "hard"), ("b", "hard"), ("c", "hard")])
+        self.assertEqual(st.rounds, 2)
+        self.assertEqual(st.settled, [])
+        self.assertEqual(rows_of(st), {"a": 5, "b": 0, "c": 3})
+        self.assertEqual(search.calls[:5], [("a", "hard"), ("b", "hard"), ("c", "hard"),
+                                            ("a", "soft"), ("a", "hard")])
         self.assertEqual(unitroute.clashes(st, lambda n: ())[0], set())
 
-    def test_a_net_before_the_first_clash_keeps_its_negotiated_route(self):
-        search = Made({"z": [7], "a": [0, 5], "b": [0, 1]}, pays={"a": 1e9, "b": 1e9})
-        st = unitroute.negotiate(unitroute.UnitState(CAT), ["z", "a", "b"], search,
-                                 lambda n: (), rounds=2)
+    def test_settle_lays_only_what_clashes(self):
+        # c stands before a in the order and clashes with nothing: it is not taken up and not
+        # searched (before W12 every net from the first clashing one on was laid again)
+        st = unitroute.UnitState(CAT)
+        for net, y in (("c", 3), ("a", 0), ("b", 0)):
+            st.land(net, row(net, y, range(4)))
+        was = st.routes["c"]
+        search = Made({"a": [0, 5], "b": [0, 1], "c": [3]})
+        unitroute.settle(st, ["c", "a", "b"], {"a", "b"}, search, ends_of=lambda n: ())
         self.assertEqual(st.settled, ["a", "b"])
-        self.assertEqual(rows_of(st)["z"], 7)
-        # the tightening search, and the unit once in order (W10, ``ordered``: not kept here)
-        self.assertEqual([c for c in search.calls if c[0] == "z" and c[1] == "hard"],
-                         [("z", "hard")] * 2)
-        self.assertFalse(st.in_order)
+        self.assertEqual(rows_of(st), {"a": 0, "b": 1, "c": 3})
+        self.assertIs(st.routes["c"], was)
+        self.assertEqual(search.calls, [("a", "hard"), ("b", "hard")])
+        self.assertEqual(unitroute.clashes(st, lambda n: ())[0], set())
+
+    def test_settle_lays_the_most_ridden_net_first(self):
+        # a and h clash on row 0 and r rides h: h is laid first (its rider needs it where it
+        # is), though a comes first in the order
+        st = unitroute.UnitState(CAT)
+        st.land("a", row("a", 0, range(4)))
+        st.land("h", row("h", 0, range(4)))
+        st.land("r", row("r", 7, range(4)), ride=unitroute.Ride(hands=[("h", "~h/i0")]))
+        self.assertEqual(st.riders_of("h"), ["r"])
+        search = Made({"a": [0, 5], "h": [0, 2]})
+        unitroute.settle(st, ["a", "h", "r"], {"a", "h"}, search, ends_of=lambda n: ())
+        self.assertEqual(st.settled, ["h", "a"])
+        self.assertEqual((rows_of(st)["a"], rows_of(st)["h"]), (5, 0))
+
+    def test_a_rider_whose_host_moved_is_stale(self):
+        st = unitroute.UnitState(CAT)
+        host = row("h", 0, range(4))
+        st.land("h", host)
+        ride = unitroute.Ride(hands=[("h", host[0].key)])
+        ride.need = {host[0].key: (host[0].name, host[0].x, host[0].y, host[0].dir)}
+        st.land("r", row("r", 7, range(4)), ride=ride)
+        self.assertEqual(st.stale(), [])
+        st.land("h", list(host))            # laid again with the carrier r rides where it was
+        self.assertEqual(st.stale(), [])
+        st.land("h", row("h", 2, range(4)))
+        self.assertEqual(st.stale(), ["r"])
+        st.lift("h")
+        self.assertEqual(st.stale(), ["r"])
+
+    def test_a_net_takes_the_cheapest_route_known_for_it(self):
+        st = unitroute.UnitState(CAT)
+        short = st.learn("c", row("c", 1, range(3)), "short")
+        long = st.learn("c", row("c", 6, range(4)), "long")
+        self.assertIs(st.learn("c", row("c", 1, range(3))), short)      # one shape once
+        self.assertEqual([f.how for f in st.known["c"]], ["short", "long"])
+        st.land("b", row("b", 1, range(4)))
+        ends = lambda n: ()
+        # b is on the short one: at a price of 1 a tile it costs 3 + 3, the long one 4
+        self.assertIs(st.best("c", st.soft("c", 1.0)), long)
+        self.assertIs(st.best("c", st.soft("c", 0.25)), short)
+        self.assertIs(st.best("c", None, ends), long)                   # hard: the clear one
+        self.assertFalse(st.clear("c", short, ends))
+        self.assertEqual(st.blockers("c", short, ends), {"b"})
+        st.land("c", long.got)
+        self.assertTrue(st.longer("c"))
+        st.lift("b")                        # what pushed it off has left: back to the short one
+        self.assertIs(st.best("c", st.soft("c", 1.0)), short)
+        self.assertIs(st.best("c", None, ends), short)
+
+    def test_a_net_no_soft_search_finds_keeps_its_route(self):
+        # b's search over soft ground runs to its limit (no route): it is not failed, its
+        # known route stands in, a goes round it, and b is not searched over soft ground again
+        class Search(Made):
+            def __call__(self, net, ents, soft):
+                if net == "b" and soft is not None:
+                    self.calls.append((net, "soft"))
+                    return None, "limit"
+                return Made.__call__(self, net, ents, soft)
+        search = Search({"a": [0, 5], "b": [0]}, pays={"a": 1e9})
+        st = unitroute.negotiate(unitroute.UnitState(CAT), ["b", "a"], search, lambda n: ())
+        self.assertEqual(st.failed, {})
+        self.assertEqual(rows_of(st), {"a": 5, "b": 0})
+        self.assertEqual(search.calls.count(("b", "soft")), 1)
+
+    def test_give_way_moves_two_nets_together_and_keeps_what_is_cheaper(self):
+        # a is on its long route; its short one is where b stands, and b has another row of
+        # the same length: a takes the short one, b is laid again, the unit is 2 carriers
+        # cheaper. ``tighten`` cannot do it: it moves one net with the others standing
+        def state():
+            st = unitroute.UnitState(CAT)
+            short = st.learn("a", row("a", 0, range(2)), "short")
+            st.land("a", st.learn("a", row("a", 5, range(4)), "long").got)
+            st.land("b", row("b", 0, range(4)))
+            return st, short
+        st, short = state()
+        unitroute.tighten(st, ["a", "b"], Made({"a": [5], "b": [0]}), ends_of=lambda n: ())
+        self.assertEqual(rows_of(st), {"a": 5, "b": 0})
+        st, short = state()
+        search = Made({"a": [5], "b": [0, 1]})
+        self.assertTrue(unitroute.give_way(st, ["a", "b"], search, lambda n: ()))
+        self.assertIs(st.routes["a"], short.got)
+        self.assertEqual(rows_of(st), {"a": 0, "b": 1})
+        self.assertEqual(search.calls, [("b", "hard")])     # no search for a: the route is known
+        self.assertEqual(st.tightened, ["a"])
+        # b has no other row: it would fail, so everything is put back
+        st, short = state()
+        was = dict(st.routes)
+        self.assertFalse(unitroute.give_way(st, ["a", "b"], Made({"a": [5], "b": [0]}),
+                                            lambda n: ()))
+        self.assertEqual(st.routes, was)
+        self.assertEqual(st.failed, {})
+        self.assertEqual(unitroute.clashes(st, lambda n: ())[0], set())
 
     def test_a_net_that_fails_on_hard_ground_is_failed_with_the_reason(self):
         search = Made({"a": [0], "b": [0]}, pays={"a": 1e9, "b": 1e9})
@@ -149,21 +257,30 @@ class LoopTest(unittest.TestCase):
         self.assertEqual(st.failed, {"b": "no row left"})
 
     def test_the_last_search_gives_back_a_detour_whose_reason_left(self):
-        # round 1: a on row 0, b pays nothing so it takes row 1, c likes row 1 and pays 4: it
-        # clashes with b. Round 2: b moves on to row 9... the made-up search has b give way to
-        # c's price, and c, still dearer on row 1, goes to row 6. At the end row 1 is free of
-        # b, and c's last search on hard ground takes a shorter route there.
+        # c stands on row 6, a detour from a round in which b held row 1; b has gone to row 9
+        # since. ``tighten``: c's search on hard ground, the others standing, takes the
+        # shorter route on row 1
         class Search(Made):
             def __call__(self, net, ents, soft):
                 got = Made.__call__(self, net, ents, soft)
                 if net == "c" and soft is None and got[0] is not None and int(got[0][0].y) == 1:
                     return got[0][:3], got[1]                         # the short way
                 return got
+        st = unitroute.UnitState(CAT)
+        for net, y in (("a", 0), ("b", 9), ("c", 6)):
+            st.land(net, row(net, y, range(4)))
+        search = Search({"a": [0], "b": [1, 9], "c": [1, 6]})
+        unitroute.tighten(st, ["a", "b", "c"], search, ends_of=lambda n: ())
+        self.assertEqual(st.tightened, ["c"])
+        self.assertEqual(rows_of(st), {"a": 0, "b": 9, "c": 1})
+        self.assertEqual(len(st.routes["c"]), 3)
+        # through the rounds (W12): c alone finds the short way in round 1, b gives way to
+        # its price in round 2, and nothing is left for the last search to give back
         search = Search({"a": [0], "b": [1, 9], "c": [1, 6]}, pays={"c": 4.0})
         st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b", "c"], search,
                                  lambda n: ())
         self.assertEqual(st.rounds, 2)
-        self.assertEqual(st.tightened, ["c"])
+        self.assertEqual(st.tightened, [])
         self.assertEqual(rows_of(st), {"a": 0, "b": 9, "c": 1})
         self.assertEqual(len(st.routes["c"]), 3)
 
@@ -212,47 +329,53 @@ class LoopTest(unittest.TestCase):
                                  prior=prior)
         self.assertEqual(st.rounds, 1)
         self.assertEqual(rows_of(st), {"a": 5, "b": 0})
-        self.assertEqual(asked, [("a", []), ("b", ["a"])])
-        # without it a, first in the order, takes row 0 and b is the one that gives way
+        # (W12: round 1 searches every net before any is laid, so the prior stands for all
+        # the others, whatever the order)
+        self.assertEqual(asked, [("a", []), ("b", [])])
+        # without it each alone takes row 0, and it takes a second round to part them
         search = Made({"a": [0, 5], "b": [0, 1]}, pays={"b": 0.5})
         st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], search, lambda n: ())
-        self.assertEqual(rows_of(st), {"a": 0, "b": 1})
+        self.assertEqual(st.rounds, 2)
+        self.assertEqual(unitroute.clashes(st, lambda n: ())[0], set())
 
     def test_what_cannot_move_is_settled_first(self):
-        # a and b both pay anything for row 0 and b has no other row (a hand in the one gap
-        # between its two machines): laid in order a would take it and b fail
-        search = Made({"a": [0, 5], "b": [0]}, pays={"a": 1e9, "b": 1e9})
-        st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], search, lambda n: (),
-                                 rounds=2, stuck=lambda n: n == "b")
+        # a and b clash on row 0 and b has no other row (a hand in the one gap between its
+        # two machines): laid in order a would take it and b fail
+        st = unitroute.UnitState(CAT)
+        st.land("a", row("a", 0, range(4)))
+        st.land("b", row("b", 0, range(4)))
+        search = Made({"a": [0, 5], "b": [0]})
+        unitroute.settle(st, ["a", "b"], {"a", "b"}, search, stuck=lambda n: n == "b",
+                         ends_of=lambda n: ())
         self.assertEqual(st.settled, ["b", "a"])
         self.assertEqual(rows_of(st), {"a": 5, "b": 0})
         self.assertEqual(st.failed, {})
 
     def test_the_unit_in_order_is_kept_where_it_is_cheaper(self):
-        # the rounds part a and b on routes neither can shorten alone (each one's short way
-        # needs the row the other's detour holds); laid once in order both get the short way
-        class Search:
-            def __init__(self):
-                self.b_soft = 0
-
-            def __call__(self, net, ents, soft):
-                taken = {int(e.y) for e in ents}
-                if soft is not None:
-                    if net == "a":
-                        return row("a", 5, range(4)), "row 5"
-                    self.b_soft += 1
-                    return (row("b", 5, range(4)), "row 5") if self.b_soft == 1 else \
-                        (row("b", 1, range(4)), "row 1, the long way")
-                if net == "a":
-                    return (row("a", 5, range(4)), "row 5") if 1 in taken else \
-                        (row("a", 0, range(2)), "row 0, the short way")
-                return (row("b", 1, range(4)), "row 1, the long way") if 5 in taken else \
-                    (row("b", 1, range(2)), "row 1, the short way")
-        st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], Search(), lambda n: ())
-        self.assertEqual(st.rounds, 2)
+        # a and b stand on routes neither can shorten alone (each one's short way needs the
+        # row the other's detour holds) and no search has found the short ways yet; laid
+        # once in order both get them
+        def search(net, ents, soft):
+            taken = {int(e.y) for e in ents}
+            if net == "a":
+                return (row("a", 5, range(4)), "row 5") if 1 in taken else \
+                    (row("a", 0, range(2)), "row 0, the short way")
+            return (row("b", 1, range(4)), "row 1, the long way") if 5 in taken else \
+                (row("b", 1, range(2)), "row 1, the short way")
+        st = unitroute.UnitState(CAT)
+        st.land("a", row("a", 5, range(4)))
+        st.land("b", row("b", 1, range(4)))
+        unitroute.tighten(st, ["a", "b"], search, ends_of=lambda n: ())
+        self.assertEqual({n: len(v) for n, v in st.routes.items()}, {"a": 4, "b": 4})
+        self.assertTrue(unitroute.ordered(st, ["a", "b"], search, ends_of=lambda n: ()))
         self.assertTrue(st.in_order)
         self.assertEqual({n: len(v) for n, v in st.routes.items()}, {"a": 2, "b": 2})
         self.assertEqual(unitroute.clashes(st, lambda n: ())[0], set())
+        # once more: no cheaper, and the routes stand as they were
+        was = dict(st.routes)
+        self.assertFalse(unitroute.ordered(st, ["a", "b"], search, ends_of=lambda n: ()))
+        self.assertFalse(st.in_order)
+        self.assertTrue(all(st.routes[n] is was[n] for n in was))
 
     def test_ends_are_no_clash_and_tunnels_on_one_axis_are(self):
         st = unitroute.UnitState(CAT)
@@ -261,6 +384,38 @@ class LoopTest(unittest.TestCase):
         # a's belt points into (3, 0), which b holds: b is on ground a forbids
         self.assertEqual(unitroute.clashes(st, lambda n: ())[0], {"a", "b"})
         self.assertEqual(unitroute.clashes(st, lambda n: {(3, 0)} if n == "b" else ())[0], set())
+
+    def test_a_tunnel_under_a_tunnel_clashes_and_has_a_price(self):
+        # W12: a's tunnel on row 5 from 3 to 5; b's from 1 to 6 on the same row covers it (no
+        # tile of b's two ends is a tile of a's); c's crosses it going south
+        st = unitroute.UnitState(CAT)
+        st.land("a", tunnel("a", 3, 5, 5))
+        soft = st.soft("b", 1.0)
+        self.assertIsInstance(soft, unitroute.Soft)
+        along = [ax for ax in (0, 1) if soft.spans[ax]]
+        self.assertEqual(len(along), 1)
+        self.assertEqual(soft.spans[along[0]], {(3, 5): 1.0, (4, 5): 1.0, (5, 5): 1.0})
+        self.assertNotIn((4, 5), soft)                    # a hidden tile is free ground
+        self.assertFalse(st.soft("a", 1.0))               # its own tunnel costs it nothing
+        under = unitroute.Found(tunnel("b", 1, 6, 5))
+        self.assertEqual(unitroute._paid(st, under, soft) - sum(
+            soft.get((x, 5), 0.0) for x in (1, 6)), 2 + 3.0)
+        self.assertFalse(st.clear("b", under, lambda n: ()))
+        st.land("b", under.got)
+        self.assertEqual(unitroute.clashes(st, lambda n: ())[0], {"a", "b"})
+        st.lift("b")
+        st.land("c", [fkpmod.Entity(f"~c/u{y}", "underground-belt", 4.5, y + 0.5, 8, {"ug": ug})
+                      for y, ug in ((4, "in"), (6, "out"))])
+        self.assertEqual(unitroute.clashes(st, lambda n: ())[0], set())
+
+    def test_soft_ground_keeps_its_spans_without_the_blocked_tiles(self):
+        self.assertFalse(unitroute.Soft())
+        soft = unitroute.Soft({(0, 0): 1.0, (1, 0): 2.0}, ({(4, 5): 1.0}, {}))
+        self.assertTrue(unitroute.Soft(spans=({(4, 5): 1.0}, {})))
+        out = unitroute.unblocked(soft, {(1, 0)})
+        self.assertEqual((dict(out), out.spans), ({(0, 0): 1.0}, soft.spans))
+        self.assertEqual(unitroute.unblocked({(0, 0): 1.0, (1, 0): 2.0}, {(1, 0)}), {(0, 0): 1.0})
+        self.assertIsNone(unitroute.unblocked(None, {(1, 0)}))
 
     def test_fits_reads_what_was_laid_after_the_negotiation(self):
         mine = row("a", 0, range(3))

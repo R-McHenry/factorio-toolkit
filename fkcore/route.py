@@ -5356,16 +5356,19 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
         def view_of(net, on):
             """``host_view(net, on)``, one lane trace a ground: the hard ground's for all its
-            rounds, any other ground's while the negotiation asks about that same list."""
+            rounds, and one for every other ground the negotiation asks about (the others'
+            routes as they stand: the same carriers again after a try that was put back,
+            ``unitroute.give_way``, and in the pass after a pass that moved nothing near)."""
             if not rider(net):
                 return None
             if on is hard:
                 if "hard" not in views:
                     views["hard"] = unit_view(net, on)
                 return views["hard"]
-            if views.get("on") is not on:
-                views["on"], views["view"] = on, unit_view(net, on)
-            return views["view"]
+            key = tuple(map(id, on))
+            if key not in views:
+                views[key] = (on, unit_view(net, on))      # (``on`` kept: its ids stay its)
+            return views[key][1]
 
         def route(net, on, soft):
             # (a search over soft ground rides only what no net of the unit can move, the
@@ -5731,6 +5734,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             state = negotiate_unit(plain, list(ents))
             proposed.update({n: (laid, state.how.get(n, ""), state.rides.get(n))
                              for n, laid in state.routes.items()})
+            # a net the negotiation found no route for is searched after the routes it did
+            # find are laid (the finish, W12: searched at its turn in the order it took the
+            # ground of the proposed routes after it, and those nets failed with it)
+            lost = [n for n in plain if n not in state.routes]
+            keys = [n for n in keys if n not in lost] + lost
             # a host is laid before its riders
             for n in [n for n in keys if n in state.rides]:
                 after = [keys.index(h) for h in state.rides[n].hosts if h in keys]
