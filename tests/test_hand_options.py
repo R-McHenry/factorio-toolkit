@@ -12,7 +12,7 @@ import unittest
 from collections import Counter
 from unittest import mock
 
-from fkcore import avail, connect, expand, handopts, lang, route, supply
+from fkcore import avail, connect, expand, handopts, ladder, lang, route, supply
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -72,8 +72,10 @@ def routed(src, rate, settings=None, **kw):
     f = lang.parse(src.replace("RATE", str(rate)), "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    with mock.patch.object(route, "SETTINGS", settings or route.SETTINGS):
-        return flat, route.route_layout(flat, lay, CAT, **kw)
+    # 5.0 step 7: the hand settings are the build ladder's ``hands`` (``route_layout(ladders=)``)
+    if settings is not None:
+        kw["ladders"] = {"": ladder.Ladder(hands=settings)}
+    return flat, route.route_layout(flat, lay, CAT, **kw)
 
 
 def hands_on(r, machine, owner):
@@ -189,8 +191,7 @@ class TypeTest(_Fresh):
     and price: which type a hand is comes out of the options and the search."""
 
     def test_every_short_rung_goes_in_with_its_own_rate(self):
-        with mock.patch.object(route, "_HAND_SIZE", (1, 4)):
-            rates = route._hand_rates(CAT)
+        rates = route._hand_rates(CAT, ctx=route.route_ctx(CAT, hand_size=(1, 4)))
         self.assertEqual(sorted(rates), ["bulk-inserter", "fast-inserter", "inserter",
                                          "long-handed-inserter"])
         self.assertEqual((rates["fast-inserter"], rates["bulk-inserter"]), (2.5, 10.0))
@@ -273,7 +274,7 @@ class PerimeterTest(_Fresh):
     def test_without_it_the_other_net_is_refused_and_the_router_starts_over(self):
         # what the reservation saves: the stone net on all twelve near tiles, the landfill net
         # with nowhere to start from, and both laid again in the other order
-        with mock.patch.object(route, "_leave", lambda *a: {}):
+        with mock.patch.object(route, "_leave", lambda *a, **k: {}):
             _flat, r, seen = self.searches(STONE_FIRST, 1)
         self.assertEqual(r.failed, {})
         self.assertIn(("zz", False), [(n, ok) for n, ok, _why in seen], seen)
@@ -283,8 +284,8 @@ class PerimeterTest(_Fresh):
         # against two plain ones at 4.0) is kept the near tiles of its short hands
         calls, real = [], route._leave
 
-        def spy(cat, job, key, rect):
-            calls.append((job.net, key, real(cat, job, key, rect)))
+        def spy(cat, job, key, rect, **k):
+            calls.append((job.net, key, real(cat, job, key, rect, **k)))
             return calls[-1][2]
         with mock.patch.object(route, "_leave", spy):
             routed(STONE_FIRST, 1, hand="inserter")
@@ -362,8 +363,8 @@ class HoweverWrittenTest(_Fresh):
         # names the set that would have met the flow and the frame as what blocked it
         seen, real = {}, route._end_options
 
-        def spy(cat, net, key, side, rect=None):
-            out = real(cat, net, key, side, rect)
+        def spy(cat, net, key, side, rect=None, **k):
+            out = real(cat, net, key, side, rect, **k)
             seen[(net, key, side)] = (out[3], [o.hands for o in out[0]])
             return out
         with mock.patch.object(route, "_end_options", spy):

@@ -78,6 +78,9 @@ class RouteCtx:
     - ``ug_tiers``: the underground tiers a ribbon may lay, slowest first.
     - ``m2m``: ``route --m2m``: False, True or "left".
     - ``soft``: {tile: extra cost} the ground other nets hold this negotiation round, or None.
+    - ``pipe``: the (pipe, pipe-to-ground) names the fluid router lays (``route --pipe``);
+      ``standing_pipes``: the standing fluid carriers that are no entity of the layout
+      (``fluid_route.Pass``'s ``standing``).
     - ``ladders``: {"" | module path | net: Ladder}.
     """
     hands: tuple = HANDS
@@ -92,6 +95,8 @@ class RouteCtx:
     ug_tiers: tuple = UG_TIERS
     m2m: object = False
     soft: object = None
+    pipe: tuple = ("pipe", "pipe-to-ground")
+    standing_pipes: tuple = ((), ())
     ladders: dict = field(default_factory=lambda: {"": Ladder()})
 
     # -- the ladder of a net or a unit ---------------------------------------------------------

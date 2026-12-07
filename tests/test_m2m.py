@@ -211,7 +211,7 @@ class GateTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT, bounds=bounds)
         self.assertFalse(any(ln.startswith("MAXFLOW") for ln in r.lines))
         self.assertFalse(any("m2m:" in ln for ln in r.lines))
-        self.assertFalse(route._M2M)
+        self.assertFalse(route.route_ctx(CAT).m2m)
         # above one lane, the router as it was puts the net on both lanes by a side-load
         lg = lanes.build(r.layout, CAT)
         self.assertTrue(any(e.via == "side" for e in lg.edges()

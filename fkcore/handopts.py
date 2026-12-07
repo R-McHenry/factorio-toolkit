@@ -38,7 +38,7 @@ RUNGS = ("burner-inserter", "inserter", "fast-inserter", "bulk-inserter", "stack
 class Choice:
     """One setting: ``mode`` "auto" | "off" | a fixed value; ``weight`` multiplies the price of
     what it governs; ``accept``: a bottleneck here is the designer's choice. The far row also
-    takes "last" (the router's default, ``route.SETTINGS``): the options list long hands as
+    takes "last" (the router's default, ``ladder.Ladder.hands``): the options list long hands as
     under "auto", and the search lays one only where no short hand routes."""
     mode: object = "auto"
     weight: float = 1.0

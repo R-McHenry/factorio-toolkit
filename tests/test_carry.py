@@ -99,10 +99,13 @@ class CarryTest(_Fresh):
         # the rate model passes a route's chest on: every plate still arrives as gears
         self.assertAlmostEqual(gears(flat, r), 1.5, places=3)
 
-    def test_prices_are_put_back(self):
+    def test_a_builds_prices_are_its_own(self):
+        # 5.0 step 7: the prices are the build's ``RouteCtx``; the modules' defaults are never
+        # written, so there is nothing to put back
         routed_fan("belts=30,carry=2,chest=1")
         self.assertFalse(steiner.carry_on())
-        self.assertEqual(route.COSTS, route._DEFAULT_COSTS)
+        self.assertEqual(steiner.COSTS, route._DEFAULT_COSTS)
+        self.assertFalse(hasattr(route, "COSTS"))
 
 
 class TreeTest(unittest.TestCase):

@@ -66,7 +66,8 @@ class WalkBudgetTest(unittest.TestCase):
         route._route_in = fake
         route.WALK_BUDGET = 2 * 10_000           # 2 ends: a box of 10000 tiles at most
         try:
-            got, how = route._route_one(CAT, job, [], frozenset(), {}, (0, 0, 1000, 1000), 1000)
+            got, how = route._route_one(CAT, job, [], frozenset(), {}, (0, 0, 1000, 1000), 1000,
+                                        ctx=route.RouteCtx())
         finally:
             route._route_in, route.WALK_BUDGET = saved_in, saved_budget
         self.assertIsNone(got)
@@ -84,7 +85,8 @@ class WalkBudgetTest(unittest.TestCase):
             return None, "no route"
         route._route_in = fake
         try:
-            route._route_one(CAT, job, [], frozenset(), {}, (0, 0, 300, 300), 1000)
+            route._route_one(CAT, job, [], frozenset(), {}, (0, 0, 300, 300), 1000,
+                             ctx=route.RouteCtx())
         finally:
             route._route_in = saved
         self.assertEqual(seen, [route._near_box(job, (0, 0, 300, 300)), (0, 0, 300, 300)])

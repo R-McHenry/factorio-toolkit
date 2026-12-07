@@ -34,7 +34,7 @@ def _row(name, stock, enabled):
 
 def _run_keeping_sizing(path, sizing, **kw):
     """flow.run(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
-    build's _TAPS/_NEED/_HAND, which route_layout puts back on return (5.0)."""
+    build's own sizing (its ``RouteCtx``'s taps, need and hand rate), gone on return (5.0)."""
     real = route.route_layout
 
     def spy(*a, **k):
@@ -125,8 +125,8 @@ class TapsTest(unittest.TestCase):
             fh.write(PAIR)
         n = self.route(fast=False)
         self.assertGreaterEqual(n["h/k"], 2)
-        with mock.patch.multiple(route, _NEED=self.sizing["need"], _HAND=self.sizing["hand"]):
-            self.assertEqual(route._link_k("h/k", "h/a/m0", "h/c/m0"), n["h/k"])
+        ctx = route.RouteCtx(need=self.sizing["need"], hand_rate=self.sizing["hand"])
+        self.assertEqual(route._link_k("h/k", "h/a/m0", "h/c/m0", ctx=ctx), n["h/k"])
 
     def test_two_machines_side_by_side_one_fast_hand(self):
         with open(os.path.join(self.dir, "t.fk"), "w", encoding="utf-8", newline="\n") as fh:

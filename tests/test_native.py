@@ -286,13 +286,15 @@ class NativeParity(unittest.TestCase):
             job, occ, spans, clear, box = self._hub_case(seed)
             if job.mode != "hub" or not job.sources:
                 continue
-            grid = route._Bounded(occ, box, spans)
+            grid = route._Bounded(occ, box, spans, ctx=route.RouteCtx())
             with self.subTest(seed=seed), mock.patch.dict(os.environ, {"FK_NATIVE": "1"}):
                 with mock.patch.object(route, "_hub_search_py", side_effect=AssertionError("python hub ran")), \
                         mock.patch.object(steiner, "_grow_py", side_effect=AssertionError("python grow ran")), \
                         mock.patch.object(m2m.LeftTap, "pick", side_effect=AssertionError("python pick ran")):
-                    got = route._hub_search(cat, job, occ, spans, clear, box, 20000, tap=m2m.LeftTap)
-                py = route._hub_search_py(cat, job, grid, occ, spans, clear, box, 20000, tap=m2m.LeftTap)
+                    got = route._hub_search(cat, job, occ, spans, clear, box, 20000, tap=m2m.LeftTap,
+                                            ctx=route.RouteCtx())
+                py = route._hub_search_py(cat, job, grid, occ, spans, clear, box, 20000, tap=m2m.LeftTap,
+                                          ctx=route.RouteCtx())
                 self.assertEqual(got, py)
                 routed += got[0] is not None
         self.assertGreater(routed, 5)
@@ -336,11 +338,13 @@ class NativeParity(unittest.TestCase):
             job, occ, spans, clear, box = self._hub_case(seed)
             if job.mode != "hub":
                 continue
-            grid = route._Bounded(occ, box, spans)
+            grid = route._Bounded(occ, box, spans, ctx=route.RouteCtx())
             with self.subTest(seed=seed), mock.patch.dict(os.environ, {"FK_NATIVE": "1"}):
-                got = route._hub_search_native(cat, job, grid, occ, spans, clear, box, 20000)
+                got = route._hub_search_native(cat, job, grid, occ, spans, clear, box, 20000,
+                                               ctx=route.RouteCtx())
                 self.assertIsNot(got, steiner._UNSUPPORTED)
-                py = route._hub_search_py(cat, job, grid, occ, spans, clear, box, 20000)
+                py = route._hub_search_py(cat, job, grid, occ, spans, clear, box, 20000,
+                                          ctx=route.RouteCtx())
                 self.assertEqual(got, py)
                 routed += got[0] is not None
                 failed += got[0] is None and "first:" in got[1]
@@ -355,7 +359,8 @@ class NativeParity(unittest.TestCase):
                 mock.patch.object(steiner, "_grow_py", side_effect=AssertionError("python grow ran")), \
                 mock.patch.object(steiner, "_tree_from_native", side_effect=AssertionError("a Tree was built")), \
                 mock.patch.dict(os.environ, {"FK_NATIVE": "1"}):
-            plan, how = route._hub_search(Catalog.load(), job, occ, spans, clear, box, 20000)
+            plan, how = route._hub_search(Catalog.load(), job, occ, spans, clear, box, 20000,
+                                          ctx=route.RouteCtx())
         self.assertIsNotNone(plan, how)
         self.assertIn("hub ", how)
 
@@ -370,8 +375,7 @@ class NativeParity(unittest.TestCase):
             rnd = random.Random(seed + 99)
             soft = {(rnd.randrange(24), rnd.randrange(18)): rnd.choice((0.5, 2.0, 9.0))
                     for _ in range(60)}
-            with steiner.soft_ground(soft):
-                g2 = Grid(grid.occ, (), grid.spans)
+            g2 = Grid(grid.occ, (), grid.spans, soft=soft)      # 5.0 step 7: the grid is handed it
             g2.drop_taps, g2.keep_clear = grid.drop_taps, grid.keep_clear
             self.assertIs(g2.soft, soft)
             with self.subTest(seed=seed):
@@ -385,7 +389,7 @@ class NativeParity(unittest.TestCase):
                         self.assertNotIn(m, soft)
                 self.assertFalse({q for q, *_r in a[2]} & set(soft))
         self.assertGreater(crossed, 10)             # belts did step on soft tiles
-        self.assertEqual(Grid(set()).soft, {})      # outside soft_ground: none
+        self.assertEqual(Grid(set()).soft, {})      # a grid made with none: none
 
     def test_fed_tiles(self):
         """PLAN-LANES phase 2: tiles other belts feed (a pair's join from both sides, or one
@@ -466,7 +470,7 @@ class NativeParity(unittest.TestCase):
             grid, _root, _sinks = _case(seed)
             rnd = random.Random(seed + 1000)
             box = (-1, -2, 23, 17)
-            bg = route._Bounded(grid.occ, box, grid.spans)
+            bg = route._Bounded(grid.occ, box, grid.spans, ctx=route.RouteCtx())
             free = [(x, y) for x in range(box[0], box[2]) for y in range(box[1], box[3])
                     if (x, y) not in grid.occ]
             near_d = [rnd.sample(free, rnd.randrange(1, 3)) for _ in range(rnd.randrange(1, 4))]

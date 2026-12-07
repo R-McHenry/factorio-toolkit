@@ -121,7 +121,7 @@ from . import hull as hullmod
 from . import steiner as steinermod
 from .expand import attach_points, claim_shape_of, frame_of, frame_shape_of, port_edges, record_misfit
 from .steiner import DropSink, FixedSink, Grid, TapSink, Tree, grow
-from .ladder import Ladder, RouteCtx
+from .ladder import RouteCtx
 from . import handopts as handoptsmod
 from .steiner import _astar as _search      # one A* from many start states: grow()'s own step
 from .steiner import _UNSUPPORTED
@@ -330,8 +330,8 @@ class Routed:
     #: {nets: [the nets laid this run at that level], took: seconds}; a unit laid from the store
     #: or as a twin searched nothing and is not here. fkcore.flow's `level` lines read it
     levels: dict = field(default_factory=dict)
-    #: 5.0: the inserter sizing this build routed with, {"taps": ctx.taps, "need": ctx.need, "hand":
-    #: ctx.hand_rate}; route_layout puts the module's own back on return, so this is where it is read
+    #: 5.0: the inserter sizing this build routed with, {"taps": ctx.taps, "need": ctx.need,
+    #: "hand": ctx.hand_rate} (the build's ``RouteCtx`` is gone on return: read it here)
     sizing: dict = field(default_factory=dict)
 
 
@@ -1121,7 +1121,6 @@ def _hand_rates(cat, onto_belt=False, *, ctx):
 def _hand_prices(names, drop=False, *, ctx):
     """{hand name: price} of one hand of each of ``names`` in the search: ``tap`` (a driver's:
     ``hand``) for the short ones and ``long_tap`` (the settings' weights come on top)."""
-    from . import lanesearch as ls
     short = ctx.lane_costs["hand"] if drop else ctx.costs["tap"]
     return {n: (ctx.costs["long_tap"] if _REACH.get(n, 1) == 2 else short) for n in names}
 
@@ -5078,7 +5077,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
-                 costs=None, standing=None, manual=()) -> Routed:
+                 costs=None, standing=None, manual=(), ladders=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -5125,40 +5124,33 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     entry is searched again (``price_part``). ``standing`` (4.0.33, ``terrain.frame_fluid``):
     (tiles, pipe-to-ground ends) of the standing fluid carriers that are no entity of ``lay``
     (they are tiles of ``blocked``): the fluid nets lay no pipe where it would join one
-    (``fluid_route._STANDING``)."""
+    (``RouteCtx.standing_pipes``). ``ladders`` (5.0 step 7): {"" | module path | net:
+    ``ladder.Ladder``}, the choices of the build, a module or a net over the defaults
+    (``RouteCtx.ladder_of``).
+
+    The settings of the call are one ``ladder.RouteCtx`` (``route_ctx``), made here and handed
+    down to every search; no module global is set, so nothing is put back on return."""
     over = parse_costs(costs)
     policy = dict(group_budget=group_budget, group_max=group_max, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
                   keep=frozenset(keep or ()), stale=dict(stale or {}),
                   regions=tuple(regions or ()), manual=tuple(manual or ()))
-    from . import fluid_route as fluidmod
     ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug, m2m=m2m,
-                    costs=over)
-    # the fluid router's two settings are still its module's own (not part of step 7)
-    saved_pipe, saved_standing = list(fluidmod._LAY), list(fluidmod._STANDING)
-    fluidmod._LAY[:] = list(pipe or (fluidmod.PIPE, fluidmod.PTG))
-    if standing:
-        fluidmod._STANDING[:] = [tuple(sorted((tuple(t), tuple(s)) for t, s in standing[0])),
-                                 tuple(sorted((tuple(t), int(d)) for t, d in standing[1]))]
-    else:
-        fluidmod._STANDING[:] = [(), ()]
-    try:
-        res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
-                            store=store, **policy, ctx=ctx)
-        res.sizing = {"taps": dict(ctx.taps), "need": dict(ctx.need), "hand": ctx.hand_rate}
-        return res
-    finally:
-        fluidmod._LAY[:] = saved_pipe
-        fluidmod._STANDING[:] = saved_standing
+                    costs=over, ladders=ladders, pipe=pipe, standing=standing)
+    res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
+                        store=store, **policy, ctx=ctx)
+    res.sizing = {"taps": dict(ctx.taps), "need": dict(ctx.need), "hand": ctx.hand_rate}
+    return res
 
 
 def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, m2m=False, costs=None,
-              ladders=None) -> RouteCtx:
+              ladders=None, pipe=None, standing=None) -> RouteCtx:
     """The settings one ``route_layout`` runs with (``fkcore.ladder.RouteCtx``), from its
     arguments: ``hand``, ``pinned_hand``, ``hand_size``, ``ug``, ``m2m`` and ``costs`` as
     ``route_layout`` documents them; ``ladders``: {"" | module path | net: Ladder} over the
-    defaults. The sizing (``taps``, ``need``, ``hand_rate``) and the inserter vectors
+    defaults; ``pipe`` and ``standing``: the fluid router's (the names it lays, the standing
+    carriers that are no entity). The sizing (``taps``, ``need``, ``hand_rate``) and the inserter vectors
     (``arms``) are the design's: ``_route_layout`` fills them in before it searches."""
     from . import ribbons as ribmod
     over = parse_costs(costs)
@@ -5188,6 +5180,11 @@ def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, m2m=Fal
         ctx.costs.update(carry_name=name, carry_rate=rate or ctx.costs["carry_rate"])
     if ladders:
         ctx.ladders.update(ladders)
+    if pipe:
+        ctx.pipe = tuple(pipe)
+    if standing:
+        ctx.standing_pipes = (tuple(sorted((tuple(t), tuple(s)) for t, s in standing[0])),
+                              tuple(sorted((tuple(t), int(d)) for t, d in standing[1])))
     return ctx
 
 
@@ -6100,7 +6097,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     if isinstance(store, str):
         store = compiledmod.Store(store)
     from . import fluid_route as fluidmod
-    settings = (tuple(ctx.hands), tuple(ctx.ug_tiers or ()), tuple(fluidmod._LAY),
+    settings = (tuple(ctx.hands), tuple(ctx.ug_tiers or ()), tuple(ctx.pipe),
                 ctx.m2m) + ((price_part(ctx=ctx),) if price_part(ctx=ctx) else ())
     twins, compiled, reused, keys_of, cinfo = {}, {}, {}, {}, {}
     pressure = {}                # R2: unit -> the negotiation's history (negotiate_on only)
@@ -6130,13 +6127,14 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         nonlocal fpass
         if fpass is None:
             fpass = fluidmod.Pass(flat, base, cat, terrain, box, limit, jobs=js,
-                                  region_of=region_of)
+                                  region_of=region_of, pipe=ctx.pipe,
+                                  standing=ctx.standing_pipes)
         return fpass
 
     def fluid_key(net, ents):
         """The ground a unit's fluid net is searched on (its frame), as one hash."""
         # 4.0.33: the standing pipes' join tiles are ground too (none: the key as it was)
-        stand = tuple(fluidmod._STANDING) if any(fluidmod._STANDING) else ()
+        stand = tuple(ctx.standing_pipes) if any(ctx.standing_pipes) else ()
         return _ground_key(cat, js[net], ents, net_frames(net)[1], terrain, region_of(net),
                            (limit, budget) + ((stand,) if stand else ()), whole=True, ctx=ctx)
 
@@ -6434,7 +6432,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     plugin = _fluid_plugin() if fluid_todo else None
     if plugin is not None:
         f_added, f_how, f_failed = plugin.route(flat, new, cat, fluid_todo, terrain, box, limit,
-                                                budget=budget, jobs=js, region_of=region_of)
+                                                budget=budget, jobs=js, region_of=region_of,
+                                                pipe=ctx.pipe, standing=ctx.standing_pipes)
         for net in fluid_todo:
             for e in f_added.get(net, ()):
                 new.add(e)

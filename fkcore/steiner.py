@@ -61,7 +61,6 @@ Pure, stdlib only.
 """
 from __future__ import annotations
 
-import contextlib
 import heapq
 import math
 import os
@@ -1083,7 +1082,7 @@ def _astar_py(tree, starts, sinks, targets, limit=60000):
             tapped.add((q[0] + arm[0][0], q[1] + arm[0][1]) if arm else
                        (q[0] + DX[g0] * r, q[1] + DY[g0] * r))
 
-    # 3.0: a tap sink that wants k > 1 inserters (route._TAPS) needs a path that passes k tap
+    # 3.0: a tap sink that wants k > 1 inserters (``RouteCtx.taps``) needs a path that passes k tap
     # tiles, a wrap round a 1x1 chest say, which costs more than the straight path to the same
     # state: near such a sink a state carries how many taps its own path has (up to k), so the
     # costlier path isn't dropped. A search with none of them keeps its four-part states.

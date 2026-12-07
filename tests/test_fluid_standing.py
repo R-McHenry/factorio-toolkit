@@ -94,7 +94,9 @@ class StandingPipesTest(unittest.TestCase):
         self.assertNotIn("crude", r.failed)
         # the water port is under crude's tunnel here: that net fails, it is not merged
         self.assertEqual(sorted(r.failed), ["water"])
-        self.assertEqual(fluid_route._STANDING, [(), ()])       # the call's setting is put back
+        # the call's standing carriers were its own settings: a later build starts with none
+        self.assertEqual(route.route_ctx(CAT).standing_pipes, ((), ()))
+        self.assertFalse(hasattr(fluid_route, "_STANDING"))
 
     def test_the_module_routes_whole_with_the_refinery_two_tiles_up(self):
         flat, lay = build("oil7b.fk", lambda s: s.replace("@(8, 13)", "@(8, 11)"))
