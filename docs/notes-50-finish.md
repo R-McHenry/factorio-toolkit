@@ -3310,3 +3310,111 @@ line of its own for that reason.
   checked; the lane search no longer lays them.
 - No end-to-end `fk route` of a net with `Settings.types` (finding 1) was run; the test is
   on the lane job the builder makes of it.
+
+## Review job: rides after a re-lay
+
+Four findings found at 617c0c7, checked again on this branch before anything was changed:
+never-mix[2] and empirical[0] (one mechanism), empirical[2], negotiation[1]. ROUTER
+5.0-w16.15. Kernel unchanged (0.5.9).
+
+**What still reproduced.**
+
+- never-mix[2] and empirical[0] (a host laid again in the route step leaves its rider `kept`
+  and unconnected, with `0 failed`): reproduced on 4a23ccf. Fixed in 8a1c5c2.
+- empirical[2] (two riders bound for different sinks on one lane, WRONG-LANE / LANE-MIX):
+  closed already. On 8a1c5c2 the reviewer's five repros (z2_9, z4_12, z4_31, z4_36, z4_10,
+  `show.py`) print no WRONG-LANE or LANE-MIX check and no "wrong lane" short. This is
+  consistent with `UnitState.sound` (0172163), which judges a remembered ride again on the
+  ground it is taken on. I did not bisect to prove that commit is the one. No change was made.
+- negotiation[1] (a route a search just found is cut off `known`): reproduced on 8a1c5c2. The
+  reviewer's `best()` wrapper counted the fresh route missing from `known` on mall-shared 61
+  times under the default ladder (50 of them with nothing else to take) and 20 times with
+  share off.
+
+**1. A rider of a host laid again is judged again (8a1c5c2, `route._standing`).**
+
+- The standing pass judged each pinned net once, and only then laid the stale ones again. A
+  net that stood, or was patched, on the carriers of a net laid again was left `kept`.
+- Now each net that stood or was patched is judged again once the nets laid again are taken
+  up (connect over the ground as it stands now). A net left apart is taken up and laid
+  again too, with a line naming the host it rode. This repeats until no more nets fall apart.
+- Test: `test_unit_hosts.BuildTest.test_a_host_laid_again_in_the_route_step_takes_its_rider`.
+  It fails without the fix (`kept cu_` found).
+
+**2. A tap is met where the machine's last hand picks (0af08e3, `lanesearch._path_tree`).**
+
+The fix for negotiation[1] exposed this on mall-shared, where the net `products` was left
+failed. It is a second mechanism and a new condition in the leg's tree:
+
+- `Tap.h` gates the tap goal at 3 tiles off the footprint, but a long hand picks 4 off (belt
+  on 10, hand on 12, drop into 14). So a leg runs one belt past the pickup, and `Tap.pick`
+  takes the hand off the tile behind the leg's end. That is by design: `route._no_tails`
+  takes the tail up later.
+- The tree's sink was the leg's end, though, so `stem()` counted the tail as upstream of the
+  sink. A driver's hand could then drop onto it, past the pickup. In mall-shared, ins's long
+  hand dropped on 3,6 while box's hand picks on 4,6. Every `products` route found was "open"
+  (ins/m0 -> box/c0). The old `learn` cut happened to save it, by falling back on a 26-carrier
+  route found later.
+- Now the sink is the most-downstream path state a hand picks from (`_picks_at`). The tail is
+  not stem and `_no_tails` takes it up as before.
+- Tried first and not kept:
+  - Refusing a tap unless a hand picks at the leg's end: route_bench +2 on machine_to_chest,
+    sealed_module and row12, +4 on module_8ports (the legs that used the look-back).
+  - That refusal plus `Tap.h` at 4 (kernel 0.5.10): bench -3 carriers in all, but mall-shared
+    159 -> 176 and line11 93 -> 101. Both were reverted; the kernel was rebuilt at 0.5.9.
+- Test: `test_unitroute.BuildTest.test_a_leg_to_a_machine_ends_where_its_hand_picks`. Every
+  hand-only `products` route the unit lands on mall-shared joins its drivers to box. It fails
+  without the fix.
+
+**3. `learn` keeps the route just found (aee63d2, `UnitState.learn`).**
+
+- When the new route sorts past `KNOWN_MAX`, it takes the place of the worst other row. It is
+  no longer cut and returned. No new path: the cut runs on a different row.
+- Test: `test_unitroute.LoopTest.test_a_route_just_found_is_kept_among_the_known`. It fails
+  without the fix.
+
+**Numbers.**
+
+mall-shared and line11, `route_layout`, carriers / failed / lane checks (WRONG-LANE, LANE-MIX,
+SPILL) / `fkp.invariants`:
+
+| | 8a1c5c2 | + fix 2 | + fix 3 (head) |
+|---|---|---|---|
+| mall-shared, default | 159 / 0 / 0 / 0 | 124 / 0 / 0 / 0 | 147 / 0 / 0 / 0 |
+| mall-shared, share off | 168 / 0 / 0 / 0 | 172 / 0 / 0 / 0 | 141 / 0 / 0 / 0 |
+| line11, default | 93 | 93 | 93 |
+| line11, share off | 132 | 132 | 132 |
+| fresh route not in `known` (mall-shared, default / share off) | 61 / 20 | | 0 / 0 |
+
+- Fix 3 without fix 2 left `products` failed on mall-shared (110 carriers): its fresh route
+  was an open one.
+- The commit message of 0af08e3 gives 159 -> 147 and 168 -> 141. Those are the numbers with
+  both fixes, not with fix 2 alone; the table is right.
+- `route_bench --short`: the same carriers on all 20 jobs as on 8a1c5c2, 20/20 routed and
+  connected, 14/20 at full rate.
+- The reviewer's inc batch (f2.json, 30 designs, a consumer on the iron net and one new net,
+  then built again in the same folder):
+
+| | review (617c0c7) | head |
+|---|---|---|
+| second builds not whole | 10 | 2 |
+| of them with "0 failed" (silent) | 8 | 0 |
+
+  The two left, z2_8 and z2_14, say "1 failed", and their fresh builds are whole. n2's growth
+  would SPILL, so its standing route is kept and the new end is not joined. They are the same
+  on 4a23ccf, before this job.
+- Reviewer's z4_36 (`show.py`): n7 failed on 8a1c5c2 ("does not connect 1 pair"); all 8 nets
+  route at head. The other four repros are unchanged: all routed, no lane check.
+
+**Left open / to know.**
+
+- `test_unit_hosts.RideTest.test_a_chest_that_would_take_the_hosts_item_refuses_the_ride`
+  fails on 4a23ccf, 8a1c5c2 and head alike: cu_ gets 8 belts where the test wants more than
+  8. It was there before this job and I did not look into it.
+- `Tap.h`'s 3 is still one short of a long hand's reach. Changing it moves many trees (see
+  above), so it is a job of its own.
+- The fresh-not-in-known count under the default ladder is now 0 on mall-shared. Builds
+  where `best()` takes a fresh 7th route have not been looked at past mall-shared, line11 and
+  the bench.
+- The suite, `tools\router_tests.py` and the fuzz were not run (the test stage's job).
+  `test_unitroute` and `test_unit_hosts` were run: 53 tests, 8 s, with the one failure above.
