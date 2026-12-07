@@ -546,7 +546,7 @@ class FlowTest(unittest.TestCase):
                       route_txt)
         # a new consumer: a splitter in place of one straight iron belt, a branch from it
         self.assertRegex(route_txt, r"patched   iron: 1 -> 5, gears2\.in1: a splitter in place of "
-                                    r"~iron/b\d+, \d+ belts.*; 54 of 55 carriers kept\n")
+                                    r"~iron/b\d+, \d+ belts.*; 68 of 69 carriers kept\n")
         # a new driver: its belt side-loads onto the gear belt before its first split
         self.assertRegex(route_txt, r"patched   gear: 2 -> 3, gears2\.out: \d+ belts.*, "
                                     r"side-loaded onto ~gear/b\d+; 69 of 69 carriers kept\n")

@@ -238,6 +238,9 @@ class CompileOnceTest(unittest.TestCase):
         lays them in: sealed, so no crosses-frame. A foreign net still keeps out of the hull."""
         from fkcore import hull
         with tempfile.TemporaryDirectory() as d:
+            # a design file on disk: a made-up name has no out folder (``hull._design_of``)
+            with open(os.path.join(d, "t.fk"), "w", encoding="utf-8") as fh:
+                fh.write(THREE)
             f = lang.parse(THREE, os.path.join(d, "t.fk"))     # frames.json goes to d/out
             flat = elaborate(f, dict(f.modules), CAT, "t")
             res = hull.bind(flat)

@@ -72,6 +72,8 @@ struct HeapEntry {
     f: f64,
     ng: f64,
     st: St,
+    /// -1, or the tap goal this entry ends the leg at (0.5.4: a tap met at a price)
+    term: i64,
 }
 
 impl PartialEq for HeapEntry {
@@ -92,6 +94,7 @@ impl Ord for HeapEntry {
             .unwrap_or(Ordering::Equal)
             .then_with(|| o.ng.partial_cmp(&self.ng).unwrap_or(Ordering::Equal))
             .then_with(|| o.st.cmp(&self.st))
+            .then_with(|| o.term.cmp(&self.term))
     }
 }
 
@@ -266,7 +269,7 @@ fn push(
     if cost < *g.get(&st).unwrap_or(&f64::INFINITY) {
         g.insert(st, cost);
         parent.insert(st, Some((prev, how)));
-        heap.push(HeapEntry { f: cost + h, ng: -cost, st });
+        heap.push(HeapEntry { f: cost + h, ng: -cost, st, term: -1 });
     }
 }
 
@@ -281,9 +284,16 @@ fn push(
 /// depends on its heading); `no_jump`: start states that may not start a tunnel (a stub's
 /// target stays a plain belt); `taken`: tiles no hop may ride into; `costs`: (belt, turn, ug,
 /// ride, max_ug, the heuristic's price of a tile); `no_stub`: no stub move this leg (a net that
-/// must keep both lanes); `tap_goal(i, path)`: the Python tap goal test; `straight` (0.5.3,
+/// must keep both lanes); `tap_goal(i, path)`: the Python tap goal test (0.5.4, router 5.0
+/// step 2.3: it answers None, no hit, or the hit's price: 0 ends the leg there as before, more
+/// goes on the heap as a terminal entry and ends the leg when it is popped); `straight` (0.5.3,
 /// router 5.0): the net is straight, so no state turns and a belt end is met only heading the
 /// way it leaves. The moves are `physics::table()`'s: `fkroute.physics` must have run.
+///
+/// 0.5.5: where no leg is found and a hit was refused on the way because its path ran over
+/// itself (`tiles_apart`), the answer is an empty path with goal -2 in place of None: the
+/// states that path went through are closed, so another start may still have a leg
+/// (`lanesearch._leg_clear` then asks each start alone).
 #[pyfunction]
 #[pyo3(signature = (grid, extra, tspan0, tspan1, starts, entries, host_tiles, hops, leaves, goals,
                     targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal,
@@ -392,18 +402,24 @@ pub fn lane_astar<'py>(
         if g0 < *g.get(&st).unwrap_or(&f64::INFINITY) {
             g.insert(st, g0);
             parent.insert(st, None);
-            heap.push(HeapEntry { f: g0 + hh(st.0, st.1), ng: -g0, st });
+            heap.push(HeapEntry { f: g0 + hh(st.0, st.1), ng: -g0, st, term: -1 });
         }
     }
     let mut done: FxHashSet<St> = FxHashSet::default();
-    while let Some(HeapEntry { ng, st, .. }) = heap.pop() {
+    let mut refused = false;
+    let none = |refused: bool| if refused { Some((Vec::new(), -2i64, 0.0f64)) } else { None };
+    while let Some(HeapEntry { ng, st, term, .. }) = heap.pop() {
         let gs = -ng;
+        if term >= 0 {
+            // a tap met at a price: the leg ends when its terminal entry is popped
+            return Ok(Some((trace(&parent, st), term, gs)));
+        }
         if done.contains(&st) || gs > *g.get(&st).unwrap_or(&f64::INFINITY) {
             continue;
         }
         done.insert(st);
         if done.len() > limit {
-            return Ok(None);
+            return Ok(none(refused));
         }
         let (x, y, d, ex, l, r) = st;
         if s.attach.contains(&(x, y)) {
@@ -413,6 +429,7 @@ pub fn lane_astar<'py>(
             if tiles_apart(&p) {
                 return Ok(Some((p, -1, gs)));
             }
+            refused = true;
             continue;
         }
         let came = match parent.get(&st) {
@@ -439,7 +456,25 @@ pub fn lane_astar<'py>(
                     } else {
                         let p = path.get_or_insert_with(|| trace(&parent, st));
                         let states: Vec<St> = p.iter().map(|(q, _)| *q).collect();
-                        tap_goal.call1((i, states))?.is_truthy()?
+                        // 0.5.4: the tap goal's price, or None; at no price the leg ends here
+                        // like a belt end, at a price the hit waits on the heap
+                        let r = tap_goal.call1((i, states))?;
+                        if r.is_none() {
+                            false
+                        } else {
+                            let price: f64 = r.extract()?;
+                            if price > 0.0 {
+                                if tiles_apart(p) {
+                                    let f = gs + price;
+                                    heap.push(HeapEntry { f, ng: -f, st, term: i as i64 });
+                                } else {
+                                    refused = true;
+                                }
+                                false
+                            } else {
+                                true
+                            }
+                        }
                     }
                 }
             };
@@ -448,6 +483,7 @@ pub fn lane_astar<'py>(
                 if tiles_apart(p) {
                     return Ok(Some((p.clone(), i as i64, gs)));
                 }
+                refused = true;
             }
         }
         let riding = s.hops.contains_key(&(x, y));
@@ -569,5 +605,5 @@ pub fn lane_astar<'py>(
         }
     }
     let _ = VIA_STRAIGHT;
-    Ok(None)
+    Ok(none(refused))
 }

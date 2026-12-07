@@ -176,6 +176,14 @@ class ChooseTest(unittest.TestCase):
 
 
 class SnapshotTest(unittest.TestCase):
+    def setUp(self):
+        # save() installs what it saves: put back, as the other classes here do. Left standing
+        # it reached every later test in the process (a build puts its caller's snapshot back
+        # now, so no later build cleared it), and the hand options sized by it
+        saved = (avail._snapshot, avail._notes)
+        self.addCleanup(lambda: (setattr(avail, "_snapshot", saved[0]),
+                                 setattr(avail, "_notes", saved[1])))
+
     def test_save_and_load_round_trip(self):
         d = tmp()
         self.addCleanup(gone, d)

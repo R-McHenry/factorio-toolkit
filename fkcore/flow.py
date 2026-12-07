@@ -1014,10 +1014,11 @@ def _with_last_routes(ctx, factory, flat, lay, pinned, again, used=None):
     if not os.path.exists(last):
         return pinned, again
     if os.path.exists(committed) and os.path.getmtime(last) <= os.path.getmtime(committed):
-        # 5.0 step 6 (tests/test_net_contract.py): a net file written after the committed .fkp
-        # was edited by hand, and a hand edit is always read
-        at = os.path.getmtime(committed)
-        if not any(r["mtime"] > at for r in design.read_all(ctx.out, factory).values()
+        # 5.0 step 6 (tests/test_net_contract.py): the committed .fkp has what the last route
+        # step laid, unless a net file was edited by hand since: its carriers are not the ones
+        # the route step wrote (``design.read_net``'s ``edited``, by their hash). A hand edit is
+        # always read; a file only touched is not one (the file times decided this until 5.0)
+        if not any(r["edited"] for r in design.read_all(ctx.out, factory).values()
                    if r["status"] in ("routed", "kept", "patched")):
             return pinned, again
     prev = rekey.layout(design.layout(ctx.out, factory), ctx.renames.get(factory))
@@ -1043,11 +1044,35 @@ def _with_last_routes(ctx, factory, flat, lay, pinned, again, used=None):
     return dict(sorted(out.items())), again
 
 
+def _source_holds(flat, recs):
+    """5.0 step 6 (D3), the ``hold`` word on a net line: ``recs`` with the word applied. A net
+    the source holds whose file has a route (routed, kept, patched) is held, ``pin: source``; a
+    net held that way whose word is gone from the source is a kept route again. -> (records, the
+    nets the source holds)."""
+    said = {n for n in flat.nets if getattr(flat.nets[n], "hold", False)}
+    if not said and not any(r.get("pin") == design.PIN_SOURCE for r in recs.values()):
+        return recs, said
+    out = {}
+    for net, rec in recs.items():
+        word = any(m in said for m in fkp.net_names(net) or [net])
+        if word and rec["ents"] and rec["status"] in ("routed", "kept", "patched", "held"):
+            rec = dict(rec, status="held", pin=rec.get("pin") or (
+                design.PIN_SOURCE if rec["status"] != "held" else None))
+        elif not word and rec["status"] == "held" and rec.get("pin") == design.PIN_SOURCE:
+            rec = dict(rec, status="kept", pin=None)
+        out[net] = rec
+    return out, said
+
+
 def _held_nets(ctx, flat, lay, recs):
-    """3.0: the nets the player holds (``fk hold NET``, or ``status: held`` in a net file) stand as
-    they are: their carriers go on the layout before the router, which keeps them. A carrier on a
-    tile something else now holds is left out, and said. -> (layout, {net: carriers}, lines)."""
-    held = {n: r["ents"] for n, r in recs.items() if r["status"] == "held"
+    """3.0: the nets the player holds (``fk hold NET``, ``status: held`` in a net file, or the
+    ``hold`` word on the net's line) stand as they are: their carriers go on the layout before
+    the router, which judges them and lays nothing of its own for them. 5.0 step 6: so do the
+    carriers of a ``manual`` net's file (a net left to the player, ``route --skip``). A carrier
+    on a tile something else now holds is left out, and said. -> (layout, {net: carriers},
+    lines)."""
+    held = {n: r["ents"] for n, r in recs.items()
+            if (r["status"] == "held" or r["status"] == "manual" and r["ents"])
             and all(m in flat.nets for m in fkp.net_names(n) or [n])}
     if not held:
         return lay, {}, []
@@ -1061,24 +1086,46 @@ def _held_nets(ctx, flat, lay, recs):
             lay.entities[e.key] = e
             taken |= fkp.tiles_of(ctx.cat, e)
         out[net] = mine
+        if recs[net]["status"] == "manual":
+            lines.append(f"manual {net}: {len(mine)} carriers of its net file stand as you "
+                         "laid them"
+                         + (f" ({len(ents) - len(mine)} left out: their tiles are taken now)"
+                            if len(mine) < len(ents) else ""))
+            continue
         lines.append(f"held {net}: {len(mine)} carriers stand as you hold them"
                      + (f" ({len(ents) - len(mine)} left out: their tiles are taken now)"
                         if len(mine) < len(ents) else ""))
     return lay, out, lines
 
 
-def _write_nets(ctx, factory, r, held, seeds=None, stood=()):
+def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=()):
     """Every net's file (``fkcore.design``) as the route step left it; a net held while it ran
-    stays held, a seed stays (``fk seed``), and the file of a net the design no longer has goes."""
+    stays held, a seed stays (``fk seed``), and the file of a net the design no longer has goes.
+
+    5.0 step 6: a held or manual net's file keeps its status and its carriers exactly as the
+    file has them (they are the player's: one the build left out for its tile is not dropped
+    from the file), with the judge's reason as ``why`` when its route is at fault, and is never
+    deleted. ``said``: the nets the source holds (``hold`` on the net line): one of them routed
+    this build is held from now on, ``pin: source``. Every file gets the hash of its carriers
+    (``stamp``)."""
     seeds = seeds or {}
+    said = {n for n in said}
     by_owner = {}
     for e in r.layout.entities.values():
         if e.owner.startswith("~"):
             by_owner.setdefault(e.owner[1:], []).append(e)
     kept, routed = set(r.kept) | set(stood), set(r.routed)
     now = design.read_all(ctx.out, factory)
-    held = set(held) | {n for n, rec in now.items() if rec["status"] == "held"}
-    nets = set(by_owner) | set(r.failed) | held
+    # a manual file with no carriers yet is the player's too: the net is left to them, not routed
+    manual = {n for n, rec in now.items() if rec["status"] == "manual"
+              and (rec["ents"] or n not in by_owner)}
+
+    def word_of(net):
+        return any(m in said for m in fkp.net_names(net) or [net])
+    # held in the file, but for one the source held and holds no longer (`hold` taken off its line)
+    held = (set(held) | {n for n, rec in now.items() if rec["status"] == "held"
+                         and (rec.get("pin") != design.PIN_SOURCE or word_of(n))}) - manual
+    nets = set(by_owner) | set(r.failed) | held | manual
     for net in set(now) - nets:
         try:
             os.remove(design.net_path(ctx.out, factory, net))
@@ -1086,9 +1133,22 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=()):
             pass
     for net in sorted(nets):
         ents = by_owner.get(net, [])
-        if net in held:
-            status, why = "held", ""
-        elif net in r.failed:
+        word = word_of(net)
+        if net in held or net in manual:
+            rec = now.get(net)
+            mine = rec is not None and rec["status"] in design.YOURS
+            pin = (rec.get("pin") if mine else None) or (
+                design.PIN_SOURCE if word and not mine else None)
+            design.write_net(ctx.out, factory, net, "manual" if net in manual else "held",
+                             rec["ents"] if mine else ents, r.failed.get(net, ""),
+                             seed=rec["seed"] if mine else (), stamp=True, pin=pin)
+            continue
+        if word and ents and net not in r.failed:
+            # the source holds it (`net NAME hold:`): routed this build, held from now on
+            design.write_net(ctx.out, factory, net, "held", ents, stamp=True,
+                             pin=design.PIN_SOURCE)
+            continue
+        if net in r.failed:
             status, why = "unrouted", r.failed[net]
         elif net in r.patched:
             status, why = "patched", r.patched[net]
@@ -1101,7 +1161,7 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=()):
             ents = sd
         design.write_net(ctx.out, factory, net, status, ents, why,
                          key=(r.memo.get(net) or {}).get("key") if status == "unrouted" else None,
-                         seed=[e.key for e in sd])
+                         seed=[e.key for e in sd], stamp=True)
 
 
 def _module_pinned(flat, prev, cat, path):
@@ -1503,8 +1563,13 @@ def s_route(ctx, args):
             if rec["status"] == "unrouted" and rec["why"].startswith(design.UNROUTED_BY_YOU):
                 pinned.pop(net, None)
                 again[net] = "unrouted by you (fk unroute)"
+        recs, said = _source_holds(flat, recs)
         lay, held, held_lines = _held_nets(ctx, flat, lay, recs)
-        for net in held:
+        # a manual file with no carriers leaves its net to the player as well: nothing of it is
+        # laid, searched or kept from the committed .fkp
+        yours = sorted(n for n, rec in recs.items() if rec["status"] == "manual"
+                       and all(m in flat.nets for m in fkp.net_names(n) or [n]))
+        for net in [*held, *yours]:
             pinned.pop(net, None)
             again.pop(net, None)
         lines += [f"{factory}: {line}" for line in held_lines]
@@ -1587,7 +1652,8 @@ def s_route(ctx, args):
             sd = seeds.get(net) or ()
             if sd and status == "unrouted":
                 ents = sd                          # a seed stays, routed or not
-            design.write_net(ctx.out, f, net, status, ents, why, took, seed=[e.key for e in sd])
+            design.write_net(ctx.out, f, net, status, ents, why, took, seed=[e.key for e in sd],
+                             stamp=True)
 
         def on_reach(net, which, k, n, f=factory):
             design.write_now(ctx.out, f, f"route, {which}: {k + 1} of {n}, {net}")
@@ -1620,7 +1686,7 @@ def s_route(ctx, args):
                                    keep={n for n in pinned if not _inside(n, changed)}
                                    if keep else (),
                                    stale={n: w for n, w in stale_kept.items() if n in pinned},
-                                   regions=regions, costs=costs)
+                                   regions=regions, costs=costs, manual=yours)
         finally:
             route.PROGRESS = saved
             design.clear_now(ctx.out, factory)
@@ -1631,7 +1697,10 @@ def s_route(ctx, args):
             r.layout, standing = _keep_failed(ctx, r, old)
             lines += [f"  standing  {n}: unrouted; its last route ({k} carriers) stands until it "
                       f"routes (route --failed keep)" for n, k in sorted(standing.items())]
-        _write_nets(ctx, factory, r, held, seeds, stood)
+        _write_nets(ctx, factory, r, held, seeds, stood, said)
+        lines += [f"{factory}: held {n}: the source holds it (net {n} hold): routed this build, "
+                  "it stands as laid from now on" for n in sorted(said)
+                  if n in r.routed and n not in r.failed and n not in r.passthrough]
         # R2: what the negotiation fought over (FK_NEGOTIATE=1), for `fk layout --from`
         design.write_pressure(ctx.out, factory, r.pressure, routed=bool(r.routed))
         # 3.1: what the compile store did for each sealed unit (route.Routed.compiled)
@@ -3621,10 +3690,17 @@ def run(script, frm=None, to=None, cat=None, echo=print, link=None, extra=None,
 
     2.1.19: the whole build reads the source as it began (``fkcore.snapshot``). A file edited
     while it runs is left for the next build, and the build says which ones were."""
+    # 5.0: the process's availability snapshot is the caller's again when the build returns
+    # (``_run`` reads this root's out/avail.json into it): left standing, a later bare
+    # ``route_layout`` or ``expand`` in this process sized and chose its hands by this build's game
+    # The notes are not put back: the build drains them into its report, and a list put back
+    # here said the same lines again in every later build's report.
+    saved_avail = availmod._snapshot
     with snapshot.held() as snap:
         try:
             return _run(script, frm, to, cat, echo, link, extra, compiled, fresh)
         finally:
+            availmod._snapshot = saved_avail
             moved = snapshot.changed(snap)
             if moved:
                 names = ", ".join(os.path.relpath(p, os.path.dirname(os.path.abspath(script)))

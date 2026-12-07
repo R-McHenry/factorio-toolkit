@@ -15,8 +15,8 @@
     place   := 'size' WxH | 'gap' num | 'retired' | 'temporary' [until ...] | hint   # its own line
     hint    := '@' '(' num ',' num (',' 'rot' num)? ')' | '@' 'patch' '(' word | STRING ')'
     net     := 'net' 'each'? name ('items' item (',' item)*)? ('width' num)? ('lane' ('L' | 'R'))?
-               (('reach' | 'balance') ('belt' | 'lane')?)? 'any'? 'split'? ('limited' STRING?)?
-               ':' refs ('->' refs)+ ('when' cond)? branch*
+               (('reach' | 'balance') ('belt' | 'lane')?)? 'any'? 'straight'? 'hold'? 'split'?
+               ('limited' STRING?)? ':' refs ('->' refs)+ ('when' cond)? branch*
     branch  := name '.' name ('->' refs)+    # on a line of its own: one way out of a piece (3.0)
     lanes   := 'lanes' name '|' name    # two nets share every belt: left lane | right lane
     bundle  := 'bundle' name ':' name (',' name)*    # nets routed as one ribbon, in order (2.1)
@@ -63,6 +63,13 @@ lanes of every consumer's belt), ``balance belt`` (``balance`` alone: each drive
 consumer's belt in one share) and ``balance lane`` (one share on every lane). ``Net.mode`` and
 ``Net.level`` hold them; they are judged, not laid, except through a ``Balancer`` piece in the
 net's chain (``drivers -> bal -> consumers``).
+
+Pins (5.0, PLAN-ROUTER D3 and D4): ``hold`` on a net (``Net.hold``) says its route is pinned: once
+the net has a route in its net file (``out\\design\\<factory>\\nets``, where the carriers stay), every
+build lays that route as it is, judges it and searches nothing for it (``fkcore.flow``). The word
+travels with the design; the carriers stay in the one file. ``straight`` (``Net.straight``) says
+the net's belt has no turn: the search refuses turns for it, and the net fails where no straight
+route fits.
 
 Ribbons (2.1, PLAN-2.1 "Bus routing: ribbons"): ``width N`` above 2 is a wide net, N lanes, so N/2
 belts routed side by side as one ribbon (N even). ``bundle NAME: a, b, c`` routes the nets a, b
@@ -309,6 +316,8 @@ class Net:
     #                        consumer some driver (a pass-through, a split output)
     mode: str | None = None    # 4.0.35: `reach` | `balance` (fkcore.balance), None: not asked
     level: str = "belt"        # 4.0.35: `belt` | `lane`, what the mode asks of
+    hold: bool = False         # 5.0: `net NAME hold:` its route stands as its net file has it
+    straight: bool = False     # 5.0: `net NAME straight:` its route has no turn
     # 3.0 chained nets: `net gear: gears -> wp -> red`, every stage's refs in order (the middle
     # ones are pieces, instances with inout ports), and the branch lines `sp.a -> wp2 -> cable`,
     # each a list of stages starting with [piece.port]. None for a plain net.
@@ -1126,7 +1135,20 @@ class _P:
         if any_ and mode:
             self.err(f"net {name}: any relaxes reach (each driver some consumer) and {mode} "
                      f"asks more of it: write one of them")
+        # 5.0 (PLAN-ROUTER D3, D4): the pin words, in either order
+        straight = hold = False
+        while self.peek().kind == "word" and self.peek().text in ("straight", "hold"):
+            tok = self.next()
+            if (straight if tok.text == "straight" else hold):
+                self.err(f"net {name}: {tok.text} is written once", tok)
+            straight, hold = straight or tok.text == "straight", hold or tok.text == "hold"
         split = self.accept("split") is not None
+        if split and straight:
+            self.err(f"net {name} straight split: split lays its items as lane pairs, which the "
+                     "straight word does not reach; write one of them")
+        if straight and width > 1:
+            self.err(f"net {name} width {width} straight: straight is for a net on one lane of "
+                     "one belt (a wide net is a ribbon or a pair)")
         limited = self.accept("limited") is not None
         why = None
         if limited and self.peek().kind == "string":
@@ -1152,7 +1174,7 @@ class _P:
                 self.err(f'net {name} {mode} "": name a footprint (fk fp)', s)
             regions.append((mode, s.text[1:-1].strip()))
         net = Net(name, items, stages[0], stages[-1], line, limited, when, width, lane, split, why,
-                  each=each, any=any_, mode=mode, level=level)
+                  each=each, any=any_, mode=mode, level=level, hold=hold, straight=straight)
         net.regions = regions
         if len(stages) > 2:
             # 3.0 chained nets: the middle stages are pieces, one instance each

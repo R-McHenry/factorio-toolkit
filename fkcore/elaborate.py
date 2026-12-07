@@ -109,6 +109,11 @@ class FlatNet:
     #: reach | balance, of the belt | lane; a chain's segments carry the chain's
     mode: str | None = None
     level: str = "belt"
+    #: 5.0 (PLAN-ROUTER D3), `net NAME hold:` the net's route stands as its net file has it
+    #: (out\design), once it has one: laid as it is, judged, never searched (fkcore.flow)
+    hold: bool = False
+    #: 5.0 (PLAN-ROUTER D4), `net NAME straight:` its route has no turn (route.STRAIGHT_NET)
+    straight: bool = False
 
     @property
     def sushi(self):
@@ -2617,7 +2622,9 @@ def _resolve_nets(flat, cat):
                                   getattr(p.net, "why", None), group=p.group, chain=p.chain,
                                   any=getattr(p.net, "any", False),
                                   mode=getattr(p.net, "mode", None),
-                                  level=getattr(p.net, "level", "belt"))
+                                  level=getattr(p.net, "level", "belt"),
+                                  hold=getattr(p.net, "hold", False),
+                                  straight=getattr(p.net, "straight", False))
     flat._out_hold, flat._in_hold = out_hold, in_hold
     _settle_inout(flat)
 
@@ -2750,7 +2757,7 @@ def _split_nets(flat, cat):
                 for end in ends:
                     hold[end] = [sub if n == name else n for n in hold.get(end, [])]
             flat.nets[sub] = FlatNet(sub, [item], drivers, consumers, True, net.line, net.limited,
-                                     net.when, net.scope, why=net.why)
+                                     net.when, net.scope, why=net.why, hold=net.hold)
             subs.append(sub)
         del flat.nets[name]
         flat.split[name] = subs
