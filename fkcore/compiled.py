@@ -59,8 +59,9 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: its own net alone; 4.0.7: a wide net branches by a splitter to its consumer belts; 5.0-step1:
 #: every plain belt net through the lane search, straight a property it honours; 5.0-step1b: a
 #: tap the leg met on its own drop's hand tile is refused, the heuristic a bound at any price;
-#: 5.0-step1c: reroute rounds in the lane search)
-ROUTER = "5.0-step1c"
+#: 5.0-step1c: reroute rounds in the lane search; 5.0-step2.3: a machine end's hands are one of
+#: its hand options, laid by the search a leg at a time, a source's drops over both lanes)
+ROUTER = "5.0-step2.3"
 
 
 def store_dir(out):
