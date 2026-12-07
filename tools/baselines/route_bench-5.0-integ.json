@@ -1,0 +1,1782 @@
+{
+ "budget": 97.0,
+ "date": "2026-12-07 01:02",
+ "head": "82d0e34",
+ "jobs": [
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 19,
+    "inserters": 2,
+    "splitters": 0,
+    "total": 21,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "a": "lane search"
+   },
+   "failed": {},
+   "job": "one_to_one",
+   "nets": 1,
+   "outcome": "routed",
+   "rates": {
+    "a:iron-plate": [
+     2.0,
+     2.0
+    ]
+   },
+   "route_secs": 0.127,
+   "secs": 0.143,
+   "shape": "one-to-one",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 1.319
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 32,
+    "inserters": 6,
+    "splitters": 1,
+    "total": 39,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "a": "lane search"
+   },
+   "failed": {},
+   "job": "fan_out",
+   "nets": 1,
+   "outcome": "routed",
+   "rates": {
+    "a:iron-plate": [
+     6.0,
+     6.0
+    ]
+   },
+   "route_secs": 0.022,
+   "secs": 0.033,
+   "shape": "fan-out 1->3",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.033
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 31,
+    "inserters": 6,
+    "splitters": 0,
+    "total": 37,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "a": "lane search"
+   },
+   "failed": {},
+   "job": "many_to_one",
+   "nets": 1,
+   "outcome": "routed",
+   "rates": {
+    "a:iron-plate": [
+     6.0,
+     6.0
+    ]
+   },
+   "route_secs": 0.028,
+   "secs": 0.039,
+   "shape": "many-to-one 3->1",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.039
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 24,
+    "inserters": 3,
+    "splitters": 0,
+    "total": 27,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "ore_|fuel": "pairs lanes",
+    "plates": "lane search"
+   },
+   "failed": {},
+   "job": "pair_lanes",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "fuel:coal": [
+     0.045,
+     0.045
+    ],
+    "ore_:iron-ore": [
+     0.625,
+     0.625
+    ],
+    "plates:iron-plate": [
+     0.625,
+     0.625
+    ]
+   },
+   "route_secs": 0.045,
+   "secs": 0.056,
+   "shape": "pair (two nets, one belt)",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.056
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 15,
+    "inserters": 3,
+    "splitters": 0,
+    "total": 18,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "fe": "lane search",
+    "g": "direct"
+   },
+   "failed": {},
+   "job": "machine_from_belt",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "fe:iron-plate": [
+     2.0,
+     2.0
+    ],
+    "g:iron-gear-wheel": [
+     1.0,
+     1.0
+    ]
+   },
+   "route_secs": 0.008,
+   "secs": 0.012,
+   "shape": "machine fed by inserter from a belt",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.012
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 15,
+    "inserters": 3,
+    "splitters": 0,
+    "total": 18,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "fe": "direct",
+    "g": "lane search"
+   },
+   "failed": {},
+   "job": "machine_to_chest",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "fe:iron-plate": [
+     2.0,
+     2.0
+    ],
+    "g:iron-gear-wheel": [
+     1.0,
+     1.0
+    ]
+   },
+   "route_secs": 0.008,
+   "secs": 0.012,
+   "shape": "chest source and sink, machine between",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.012
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 52,
+    "inserters": 2,
+    "splitters": 0,
+    "total": 54,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "fuel": "lane search",
+    "ore_": "lane search",
+    "plates": "lane search"
+   },
+   "failed": {},
+   "job": "drills",
+   "nets": 3,
+   "outcome": "routed",
+   "rates": {
+    "fuel:coal": [
+     0.045,
+     0.045
+    ],
+    "ore_:iron-ore": [
+     0.625,
+     0.625
+    ],
+    "plates:iron-plate": [
+     0.625,
+     0.625
+    ]
+   },
+   "route_secs": 0.019,
+   "secs": 0.038,
+   "shape": "drills onto a belt into furnaces",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.038
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 0,
+    "inserters": 4,
+    "splitters": 0,
+    "total": 4,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "cu": "direct",
+    "fe": "direct",
+    "gears": "direct",
+    "packs": "direct"
+   },
+   "failed": {},
+   "job": "direct",
+   "nets": 4,
+   "outcome": "routed",
+   "rates": {
+    "cu:copper-plate": [
+     0.1,
+     0.1
+    ],
+    "fe:iron-plate": [
+     0.2,
+     0.2
+    ],
+    "gears:iron-gear-wheel": [
+     0.1,
+     0.1
+    ],
+    "packs:automation-science-pack": [
+     0.1,
+     0.1
+    ]
+   },
+   "route_secs": 0.01,
+   "secs": 0.014,
+   "shape": "direct hands (no belt)",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.015
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 15,
+    "inserters": 4,
+    "splitters": 0,
+    "total": 19,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "fa": "lane search",
+    "go": "lane search",
+    "m/fe": "lane search",
+    "m/g": "lane search"
+   },
+   "failed": {},
+   "job": "sealed_module",
+   "nets": 4,
+   "outcome": "routed",
+   "rates": {
+    "go:iron-gear-wheel": [
+     1.0,
+     1.0
+    ],
+    "m/fe:iron-plate": [
+     2.0,
+     2.0
+    ]
+   },
+   "route_secs": 0.014,
+   "secs": 0.019,
+   "shape": "a net in a sealed module with ports",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.019
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 34,
+    "inserters": 7,
+    "splitters": 0,
+    "total": 43,
+    "undergrounds": 2
+   },
+   "connect": "ok",
+   "engines": {
+    "cu": "lane search",
+    "fe": "lane search"
+   },
+   "failed": {},
+   "job": "alongside",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "cu:copper-plate": [
+     5.0,
+     5.0
+    ],
+    "fe:iron-plate": [
+     5.0,
+     2.5
+    ]
+   },
+   "route_secs": 0.021,
+   "secs": 0.029,
+   "shape": "two nets side by side",
+   "short": [
+    {
+     "asked": 5.0,
+     "basis": "design",
+     "binding": {
+      "carries": 2.5,
+      "key": "~fe/i2",
+      "kind": "hand",
+      "lane": "",
+      "name": "fast-inserter",
+      "pos": [
+       1.5,
+       0.5
+      ],
+      "required": 5.0
+     },
+     "bounds": {
+      "corridor": 15.0,
+      "sink": 6.2,
+      "source": 5.0
+     },
+     "by": "hand",
+     "corridor_full": true,
+     "got": 2.5,
+     "item": "iron-plate",
+     "net": "fe",
+     "number": 2.5,
+     "short": [
+      "b1/c0"
+     ],
+     "sink_of": 5.0,
+     "verdict": "router",
+     "why": {
+      "corridor": "1 free belt paths x 15.0 (transport-belt) (enough; not cut further)",
+      "sink": "the drivers' hands 6.20",
+      "source": "1 driver at nominal"
+     }
+    }
+   ],
+   "short_secs": 0.001,
+   "throughput": "short fe 2.50/5.00; too-thin",
+   "wall": 0.03
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 30,
+    "inserters": 1,
+    "splitters": 0,
+    "total": 33,
+    "undergrounds": 2
+   },
+   "connect": "ok",
+   "engines": {
+    "ore_|fuel": "pairs lanes",
+    "plates": "lane search"
+   },
+   "failed": {},
+   "job": "smelter_cell",
+   "nets": 2,
+   "outcome": "routed",
+   "rates": {
+    "fuel:coal": [
+     0.144,
+     0.144
+    ],
+    "ore_:iron-ore": [
+     2.0,
+     2.0
+    ],
+    "plates:iron-plate": [
+     2.0,
+     2.0
+    ]
+   },
+   "route_secs": 0.074,
+   "secs": 0.118,
+   "shape": "a cell: drills, a lane pair, 8 furnaces, plates out",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.118
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 42,
+    "inserters": 4,
+    "splitters": 0,
+    "total": 54,
+    "undergrounds": 8
+   },
+   "connect": "ok",
+   "engines": {
+    "cu": "steiner reverse",
+    "fe": "lane search",
+    "gc": "lane search",
+    "w": "lane search"
+   },
+   "failed": {},
+   "job": "green_cell",
+   "nets": 4,
+   "outcome": "routed",
+   "rates": {
+    "cu:copper-plate": [
+     3.0,
+     1.2
+    ],
+    "fe:iron-plate": [
+     2.0,
+     0.8
+    ],
+    "gc:electronic-circuit": [
+     2.0,
+     0.8
+    ],
+    "w:copper-cable": [
+     6.0,
+     2.4
+    ]
+   },
+   "route_secs": 0.021,
+   "secs": 0.05,
+   "shape": "a cell: cable into circuits, machine to machine",
+   "short": [
+    {
+     "asked": 2.0,
+     "basis": "design",
+     "binding": {
+      "carries": 1.2,
+      "key": "circ/l1",
+      "kind": "hand",
+      "lane": "",
+      "name": "long-handed-inserter",
+      "pos": [
+       8.5,
+       3.5
+      ],
+      "required": 3.0
+     },
+     "bounds": {
+      "corridor": 15.0,
+      "sink": 7.4,
+      "source": 2.0
+     },
+     "by": "held by another input",
+     "corridor_full": true,
+     "got": 0.8,
+     "item": "iron-plate",
+     "net": "fe",
+     "note": "its consumer waits on another input, so it takes none of this one",
+     "number": null,
+     "short": [
+      "circ/m0",
+      "circ/m1"
+     ],
+     "sink_of": 2.0,
+     "taken": [],
+     "upstream": [
+      [
+       "w",
+       "copper-cable"
+      ]
+     ],
+     "verdict": "design",
+     "via": "w:copper-cable (design-bound by designed carrier)",
+     "why": {
+      "corridor": "1 free belt paths x 15.0 (transport-belt) (enough; not cut further)",
+      "sink": "the drivers' hands 7.40",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 3.0,
+     "basis": "design",
+     "binding": {
+      "carries": 1.2,
+      "key": "circ/l1",
+      "kind": "hand",
+      "lane": "",
+      "name": "long-handed-inserter",
+      "pos": [
+       8.5,
+       3.5
+      ],
+      "required": 3.0
+     },
+     "bounds": {
+      "corridor": null,
+      "sink": 11.1,
+      "source": 3.0
+     },
+     "by": "output backs up",
+     "chain": [
+      "cable/m0 (out copper-cable)",
+      "circ/m0 (in copper-cable)"
+     ],
+     "corridor_full": true,
+     "got": 1.2,
+     "item": "copper-plate",
+     "net": "cu",
+     "note": "its consumers stand because their output has nowhere to go; the end of the chain is the last machine named",
+     "number": null,
+     "short": [
+      "cable/m0",
+      "cable/m1"
+     ],
+     "sink_of": 3.0,
+     "taken": [],
+     "upstream": [
+      [
+       "w",
+       "copper-cable"
+      ]
+     ],
+     "verdict": "design",
+     "via": "w:copper-cable (design-bound by designed carrier)",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "the drivers' hands 11.10",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 6.0,
+     "basis": "design",
+     "binding": {
+      "carries": 1.2,
+      "key": "circ/l1",
+      "kind": "hand",
+      "lane": "",
+      "name": "long-handed-inserter",
+      "pos": [
+       8.5,
+       3.5
+      ],
+      "required": 3.0
+     },
+     "bounds": {
+      "corridor": 15.0,
+      "sink": 22.3,
+      "source": 6.0
+     },
+     "by": "designed carrier",
+     "corridor_full": true,
+     "got": 2.4,
+     "item": "copper-cable",
+     "net": "w",
+     "number": 1.2,
+     "short": [
+      "circ/m0",
+      "circ/m1"
+     ],
+     "sink_of": 3.0,
+     "verdict": "design",
+     "why": {
+      "corridor": "1 free belt paths x 15.0 (transport-belt) (enough; not cut further)",
+      "sink": "consumer circ/m0 asks 3.00: 6 tiles x 2.50 + 3 long x 1.20 + 2 designed hands 3.70",
+      "source": "3 drivers at nominal"
+     }
+    },
+    {
+     "asked": 2.0,
+     "basis": "design",
+     "binding": {
+      "carries": 1.2,
+      "key": "circ/l1",
+      "kind": "hand",
+      "lane": "",
+      "name": "long-handed-inserter",
+      "pos": [
+       8.5,
+       3.5
+      ],
+      "required": 3.0
+     },
+     "bounds": {
+      "corridor": 15.0,
+      "sink": 14.8,
+      "source": 2.0
+     },
+     "by": "upstream",
+     "corridor_full": true,
+     "got": 0.8,
+     "item": "electronic-circuit",
+     "net": "gc",
+     "number": null,
+     "short": [
+      "box/c0"
+     ],
+     "sink_of": 2.0,
+     "taken": [],
+     "upstream": [
+      [
+       "w",
+       "copper-cable"
+      ]
+     ],
+     "verdict": "design",
+     "via": "w:copper-cable (design-bound by designed carrier)",
+     "why": {
+      "corridor": "1 free belt paths x 15.0 (transport-belt) (enough; not cut further)",
+      "sink": "consumer box/c0 asks 2.00: 4 tiles x 2.50 + 4 long x 1.20",
+      "source": "2 drivers at nominal"
+     }
+    }
+   ],
+   "short_secs": 0.004,
+   "throughput": "short fe 0.80/2.00 (+3 nets); too-thin",
+   "wall": 0.055
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 180,
+    "inserters": 39,
+    "splitters": 1,
+    "total": 220,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "copp": "lane search",
+    "gear": "lane search",
+    "packs": "lane search"
+   },
+   "failed": {},
+   "job": "row12",
+   "nets": 3,
+   "outcome": "routed",
+   "rates": {
+    "copp:copper-plate": [
+     1.2,
+     1.2
+    ],
+    "gear:iron-gear-wheel": [
+     1.2,
+     1.2
+    ],
+    "packs:automation-science-pack": [
+     1.2,
+     1.2
+    ]
+   },
+   "route_secs": 0.182,
+   "secs": 0.238,
+   "shape": "a row of 12 machines, two inputs and an output",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.238
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 161,
+    "inserters": 30,
+    "splitters": 0,
+    "total": 191,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "col/0/o": "lane search",
+    "col/0/p": "lane search",
+    "col/1/o": "no search (twin unit)",
+    "col/1/p": "no search (twin unit)",
+    "col/10/o": "no search (twin unit)",
+    "col/10/p": "no search (twin unit)",
+    "col/11/o": "no search (twin unit)",
+    "col/11/p": "no search (twin unit)",
+    "col/12/o": "no search (twin unit)",
+    "col/12/p": "no search (twin unit)",
+    "col/13/o": "no search (twin unit)",
+    "col/13/p": "no search (twin unit)",
+    "col/2/o": "no search (twin unit)",
+    "col/2/p": "no search (twin unit)",
+    "col/3/o": "no search (twin unit)",
+    "col/3/p": "no search (twin unit)",
+    "col/4/o": "no search (twin unit)",
+    "col/4/p": "no search (twin unit)",
+    "col/5/o": "no search (twin unit)",
+    "col/5/p": "no search (twin unit)",
+    "col/6/o": "no search (twin unit)",
+    "col/6/p": "no search (twin unit)",
+    "col/7/o": "no search (twin unit)",
+    "col/7/p": "no search (twin unit)",
+    "col/8/o": "no search (twin unit)",
+    "col/8/p": "no search (twin unit)",
+    "col/9/o": "no search (twin unit)",
+    "col/9/p": "no search (twin unit)",
+    "col/ore_out_1": "passthrough",
+    "col/ore_out_10": "passthrough",
+    "col/ore_out_11": "passthrough",
+    "col/ore_out_12": "passthrough",
+    "col/ore_out_13": "passthrough",
+    "col/ore_out_2": "passthrough",
+    "col/ore_out_3": "passthrough",
+    "col/ore_out_4": "passthrough",
+    "col/ore_out_5": "passthrough",
+    "col/ore_out_6": "passthrough",
+    "col/ore_out_7": "passthrough",
+    "col/ore_out_8": "passthrough",
+    "col/ore_out_9": "passthrough",
+    "col/pl_in_1": "passthrough",
+    "col/pl_in_10": "passthrough",
+    "col/pl_in_11": "passthrough",
+    "col/pl_in_12": "passthrough",
+    "col/pl_in_13": "passthrough",
+    "col/pl_in_2": "passthrough",
+    "col/pl_in_3": "passthrough",
+    "col/pl_in_4": "passthrough",
+    "col/pl_in_5": "passthrough",
+    "col/pl_in_6": "passthrough",
+    "col/pl_in_7": "passthrough",
+    "col/pl_in_8": "passthrough",
+    "col/pl_in_9": "passthrough",
+    "ore_": "lane search",
+    "plates": "lane search"
+   },
+   "failed": {},
+   "job": "furnace_column",
+   "nets": 56,
+   "outcome": "routed",
+   "rates": {
+    "col/0/o:iron-ore": [
+     0.562,
+     0.562
+    ],
+    "col/1/o:iron-ore": [
+     0.562,
+     0.562
+    ],
+    "col/10/o:iron-ore": [
+     0.0,
+     0.0
+    ],
+    "col/11/o:iron-ore": [
+     0.0,
+     0.0
+    ],
+    "col/12/o:iron-ore": [
+     0.0,
+     0.0
+    ],
+    "col/13/o:iron-ore": [
+     0.0,
+     0.0
+    ],
+    "col/2/o:iron-ore": [
+     0.562,
+     0.562
+    ],
+    "col/3/o:iron-ore": [
+     0.562,
+     0.562
+    ],
+    "col/4/o:iron-ore": [
+     0.562,
+     0.562
+    ],
+    "col/5/o:iron-ore": [
+     0.562,
+     0.562
+    ],
+    "col/6/o:iron-ore": [
+     0.562,
+     0.562
+    ],
+    "col/7/o:iron-ore": [
+     0.063,
+     0.062
+    ],
+    "col/8/o:iron-ore": [
+     0.0,
+     0.0
+    ],
+    "col/9/o:iron-ore": [
+     0.0,
+     0.0
+    ],
+    "plates:iron-plate": [
+     4.32,
+     4.32
+    ]
+   },
+   "route_secs": 0.072,
+   "secs": 0.764,
+   "shape": "a stack of 14 furnace cells fed by drills",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.765
+  },
+  {
+   "budget": 6,
+   "carriers": {
+    "belts": 67,
+    "inserters": 68,
+    "splitters": 2,
+    "total": 151,
+    "undergrounds": 14
+   },
+   "connect": "ok",
+   "engines": {
+    "asmo": "direct",
+    "cabi": "direct",
+    "cabr": "direct",
+    "caby": "direct",
+    "cio": "lane search",
+    "cro": "direct",
+    "cu": "direct+lane search",
+    "cue": "lane search",
+    "cyo": "direct",
+    "drillo": "direct",
+    "fee": "direct+lane search",
+    "fem": "direct+lane search",
+    "few": "direct+lane search",
+    "finso": "direct",
+    "gio": "direct",
+    "glo": "direct",
+    "gr1o": "direct",
+    "gr2o": "direct",
+    "gr3o": "direct",
+    "gyo": "direct",
+    "inso": "direct",
+    "linso": "direct",
+    "pipeo": "direct",
+    "ptgo": "direct",
+    "rbo": "direct",
+    "rso": "direct",
+    "ruo": "direct",
+    "ybo": "direct",
+    "yso": "direct",
+    "yuo": "direct"
+   },
+   "failed": {},
+   "job": "mall_cell",
+   "nets": 30,
+   "outcome": "routed",
+   "rates": {
+    "asmo:assembling-machine-1": [
+     0.063,
+     0.032
+    ],
+    "cabi:copper-cable": [
+     1.087,
+     1.358
+    ],
+    "cabr:copper-cable": [
+     0.763,
+     0.0
+    ],
+    "caby:copper-cable": [
+     0.703,
+     0.0
+    ],
+    "cio:electronic-circuit": [
+     0.362,
+     0.453
+    ],
+    "cro:electronic-circuit": [
+     0.254,
+     0.0
+    ],
+    "cu:copper-plate": [
+     0.733,
+     0.0
+    ],
+    "cue:copper-plate": [
+     0.543,
+     0.679
+    ],
+    "cyo:electronic-circuit": [
+     0.234,
+     0.0
+    ],
+    "drillo:electric-mining-drill": [
+     0.016,
+     0.032
+    ],
+    "fee:iron-plate": [
+     2.0,
+     2.0
+    ],
+    "fem:iron-plate": [
+     2.0,
+     2.0
+    ],
+    "few:iron-plate": [
+     2.0,
+     2.0
+    ],
+    "finso:fast-inserter": [
+     0.031,
+     0.053
+    ],
+    "gio:iron-gear-wheel": [
+     0.457,
+     0.474
+    ],
+    "glo:iron-gear-wheel": [
+     0.031,
+     0.053
+    ],
+    "gr1o:iron-gear-wheel": [
+     0.254,
+     0.0
+    ],
+    "gr2o:iron-gear-wheel": [
+     0.254,
+     0.789
+    ],
+    "gr3o:iron-gear-wheel": [
+     0.254,
+     0.0
+    ],
+    "gyo:iron-gear-wheel": [
+     0.236,
+     0.4
+    ],
+    "inso:inserter": [
+     0.063,
+     0.105
+    ],
+    "linso:long-handed-inserter": [
+     0.031,
+     0.053
+    ],
+    "pipeo:pipe": [
+     0.236,
+     0.32
+    ],
+    "ptgo:pipe-to-ground": [
+     0.047,
+     0.064
+    ],
+    "rbo:fast-transport-belt": [
+     0.051,
+     0.158
+    ],
+    "rso:fast-splitter": [
+     0.025,
+     0.0
+    ],
+    "ruo:fast-underground-belt": [
+     0.013,
+     0.0
+    ],
+    "ybo:transport-belt": [
+     0.472,
+     0.158
+    ],
+    "yso:splitter": [
+     0.025,
+     0.0
+    ],
+    "yuo:underground-belt": [
+     0.013,
+     0.0
+    ]
+   },
+   "route_secs": 0.148,
+   "secs": 0.823,
+   "shape": "a mall cell: 30 nets, shared iron, copper, gears, circuits",
+   "short": [
+    {
+     "asked": 0.733,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 13.6,
+      "source": 0.733
+     },
+     "by": "upstream share",
+     "chain": [
+      "ky/m0 (out copper-cable)",
+      "cy/m0 (in iron-plate)"
+     ],
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "copper-plate",
+     "net": "cu",
+     "note": "its consumers stand because their output has nowhere to go; the end of the chain is the last machine named",
+     "number": null,
+     "short": [
+      "ky/m0",
+      "kr/m0"
+     ],
+     "sink_of": 0.733,
+     "taken": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "upstream": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "verdict": "design",
+     "via": "few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "the drivers' hands 13.60",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.703,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 39.5,
+      "source": 0.703
+     },
+     "by": "upstream share",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "copper-cable",
+     "net": "caby",
+     "note": "its consumer waits on another input, so it takes none of this one",
+     "number": null,
+     "short": [
+      "cy/m0"
+     ],
+     "sink_of": 0.703,
+     "taken": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "upstream": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "verdict": "design",
+     "via": "few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "consumer cy/m0 asks 0.70: 11 tiles x 2.50 + 10 long x 1.20",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.763,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 42.0,
+      "source": 0.763
+     },
+     "by": "output backs up",
+     "chain": [
+      "cr/m0 (out electronic-circuit)",
+      "rs/m0 (in splitter)"
+     ],
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "copper-cable",
+     "net": "cabr",
+     "note": "its consumers stand because their output has nowhere to go; the end of the chain is the last machine named",
+     "number": null,
+     "short": [
+      "cr/m0"
+     ],
+     "sink_of": 0.763,
+     "taken": [],
+     "upstream": [
+      [
+       "yso",
+       "splitter"
+      ]
+     ],
+     "verdict": "design",
+     "via": "yso:splitter (design-bound by upstream share)",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "the drivers' hands 42.00",
+      "source": "V1's rate model delivers it (no carriers)"
+     }
+    },
+    {
+     "asked": 0.254,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 42.0,
+      "source": 0.254
+     },
+     "by": "held by another input",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "iron-gear-wheel",
+     "net": "gr1o",
+     "note": "its consumer waits on another input, so it takes none of this one",
+     "number": null,
+     "short": [
+      "ru/m0"
+     ],
+     "sink_of": 0.254,
+     "taken": [],
+     "upstream": [
+      [
+       "yuo",
+       "underground-belt"
+      ]
+     ],
+     "verdict": "design",
+     "via": "yuo:underground-belt (design-bound by upstream share)",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "consumer ru/m0 asks 0.25: 12 tiles x 2.50 + 10 long x 1.20",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.254,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 42.0,
+      "source": 0.254
+     },
+     "by": "held by another input",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "iron-gear-wheel",
+     "net": "gr3o",
+     "note": "its consumer waits on another input, so it takes none of this one",
+     "number": null,
+     "short": [
+      "rs/m0"
+     ],
+     "sink_of": 0.254,
+     "taken": [],
+     "upstream": [
+      [
+       "yso",
+       "splitter"
+      ]
+     ],
+     "verdict": "design",
+     "via": "yso:splitter (design-bound by upstream share)",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "the drivers' hands 42.00",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.234,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 39.5,
+      "source": 0.234
+     },
+     "by": "upstream share",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "electronic-circuit",
+     "net": "cyo",
+     "number": null,
+     "short": [
+      "ys/m0"
+     ],
+     "sink_of": 0.234,
+     "taken": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "upstream": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "verdict": "design",
+     "via": "few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "the drivers' hands 39.50",
+      "source": "V1's rate model delivers it (no carriers)"
+     }
+    },
+    {
+     "asked": 0.254,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 43.2,
+      "source": 0.254
+     },
+     "by": "held by another input",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "electronic-circuit",
+     "net": "cro",
+     "note": "its consumer waits on another input, so it takes none of this one",
+     "number": null,
+     "short": [
+      "rs/m0"
+     ],
+     "sink_of": 0.254,
+     "taken": [],
+     "upstream": [
+      [
+       "yso",
+       "splitter"
+      ]
+     ],
+     "verdict": "design",
+     "via": "yso:splitter (design-bound by upstream share)",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "consumer rs/m0 asks 0.25: 12 tiles x 2.50 + 11 long x 1.20",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.472,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 42.0,
+      "source": 0.472
+     },
+     "by": "upstream share",
+     "corridor_full": true,
+     "got": 0.158,
+     "item": "transport-belt",
+     "net": "ybo",
+     "note": "its consumer waits on another input, so it takes none of this one",
+     "number": null,
+     "short": [
+      "yu/m0",
+      "ys/m0"
+     ],
+     "sink_of": 0.472,
+     "taken": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "upstream": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "verdict": "design",
+     "via": "few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "the drivers' hands 42.00",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.013,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 42.0,
+      "source": 0.094
+     },
+     "by": "upstream share",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "underground-belt",
+     "net": "yuo",
+     "number": null,
+     "short": [
+      "ru/m0"
+     ],
+     "sink_of": 0.013,
+     "taken": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "upstream": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "verdict": "design",
+     "via": "few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "consumer ru/m0 asks 0.01: 12 tiles x 2.50 + 10 long x 1.20",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.025,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 40.8,
+      "source": 0.047
+     },
+     "by": "upstream share",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "splitter",
+     "net": "yso",
+     "number": null,
+     "short": [
+      "rs/m0"
+     ],
+     "sink_of": 0.025,
+     "taken": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "upstream": [
+      [
+       "few",
+       "iron-plate"
+      ]
+     ],
+     "verdict": "design",
+     "via": "few:iron-plate reaches its consumers in full, but those ahead run above nominal and take this driver's share",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "the drivers' hands 40.80",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.013,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 12.4,
+      "source": 0.013
+     },
+     "by": "upstream",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "fast-underground-belt",
+     "net": "ruo",
+     "number": null,
+     "short": [
+      "ru_c/c0"
+     ],
+     "sink_of": 0.013,
+     "taken": [],
+     "upstream": [
+      [
+       "yuo",
+       "underground-belt"
+      ]
+     ],
+     "verdict": "design",
+     "via": "yuo:underground-belt (design-bound by upstream share)",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "consumer ru_c/c0 asks 0.01: 4 tiles x 2.50 + 2 long x 1.20",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.025,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 12.4,
+      "source": 0.025
+     },
+     "by": "upstream",
+     "corridor_full": true,
+     "got": 0.0,
+     "item": "fast-splitter",
+     "net": "rso",
+     "number": null,
+     "short": [
+      "rs_c/c0"
+     ],
+     "sink_of": 0.025,
+     "taken": [],
+     "upstream": [
+      [
+       "yso",
+       "splitter"
+      ]
+     ],
+     "verdict": "design",
+     "via": "yso:splitter (design-bound by upstream share)",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "consumer rs_c/c0 asks 0.03: 4 tiles x 2.50 + 2 long x 1.20",
+      "source": "1 driver at nominal"
+     }
+    },
+    {
+     "asked": 0.063,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": null,
+      "sink": 12.4,
+      "source": 0.063
+     },
+     "by": "upstream share",
+     "corridor_full": true,
+     "got": 0.032,
+     "item": "assembling-machine-1",
+     "net": "asmo",
+     "number": null,
+     "short": [
+      "asm_c/c0"
+     ],
+     "sink_of": 0.063,
+     "taken": [
+      [
+       "gio",
+       "iron-gear-wheel"
+      ]
+     ],
+     "upstream": [
+      [
+       "gio",
+       "iron-gear-wheel"
+      ]
+     ],
+     "verdict": "design",
+     "via": "gio:iron-gear-wheel reaches its consumers in full, but those ahead run above nominal and take this driver's share",
+     "why": {
+      "corridor": "next to each other",
+      "sink": "consumer asm_c/c0 asks 0.06: 4 tiles x 2.50 + 2 long x 1.20",
+      "source": "1 driver at nominal"
+     }
+    }
+   ],
+   "short_secs": 0.003,
+   "throughput": "short cabr 0.00/0.76 (+12 nets)",
+   "wall": 0.828
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 182,
+    "inserters": 21,
+    "splitters": 1,
+    "total": 214,
+    "undergrounds": 10
+   },
+   "connect": "ok",
+   "engines": {
+    "a1": "lane search",
+    "a2": "lane search",
+    "a3": "lane search",
+    "m/c": "lane search",
+    "m/cu": "lane search",
+    "m/fa": "lane search",
+    "m/fb": "lane search",
+    "m/g": "lane search",
+    "m/k": "lane search",
+    "m/p": "lane search",
+    "m/s": "lane search",
+    "o1": "lane search",
+    "o2": "lane search",
+    "o3": "lane search",
+    "o4": "lane search",
+    "o5": "lane search"
+   },
+   "failed": {},
+   "job": "module_8ports",
+   "nets": 16,
+   "outcome": "routed",
+   "rates": {
+    "m/cu:copper-plate": [
+     1.0,
+     1.0
+    ],
+    "m/fa:iron-plate": [
+     3.0,
+     3.0
+    ],
+    "m/fb:iron-plate": [
+     1.667,
+     1.667
+    ],
+    "m/k:copper-cable": [
+     2.0,
+     2.0
+    ],
+    "o1:iron-gear-wheel": [
+     1.0,
+     1.0
+    ],
+    "o2:pipe": [
+     1.0,
+     1.0
+    ],
+    "o3:iron-stick": [
+     2.0,
+     2.0
+    ],
+    "o4:copper-cable": [
+     0.0,
+     0.0
+    ],
+    "o5:electronic-circuit": [
+     0.667,
+     0.667
+    ]
+   },
+   "route_secs": 0.083,
+   "secs": 0.164,
+   "shape": "a sealed module with eight ports",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.166
+  },
+  {
+   "budget": 8,
+   "carriers": {
+    "belts": 162,
+    "inserters": 12,
+    "splitters": 0,
+    "total": 184,
+    "undergrounds": 10
+   },
+   "connect": "ok",
+   "engines": {
+    "co": "steiner hub",
+    "cu": "lane search",
+    "fe": "lane search"
+   },
+   "failed": {},
+   "job": "crossing",
+   "nets": 3,
+   "outcome": "routed",
+   "rates": {
+    "co:coal": [
+     5.0,
+     5.0
+    ],
+    "cu:copper-plate": [
+     5.0,
+     5.0
+    ],
+    "fe:iron-plate": [
+     5.0,
+     5.0
+    ]
+   },
+   "route_secs": 0.155,
+   "secs": 0.342,
+   "shape": "three nets crossing round a machine",
+   "short": [],
+   "short_secs": 0.0,
+   "throughput": "ok",
+   "wall": 0.343
+  },
+  {
+   "budget": 3,
+   "carriers": {
+    "belts": 21,
+    "inserters": 4,
+    "splitters": 0,
+    "total": 25,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "a": "lane search"
+   },
+   "failed": {},
+   "job": "sink_bound",
+   "nets": 1,
+   "outcome": "routed",
+   "rates": {
+    "a:iron-plate": [
+     8.0,
+     2.5
+    ]
+   },
+   "route_secs": 0.187,
+   "secs": 0.194,
+   "shape": "a chest walled in to one hand tile (design: sink)",
+   "short": [
+    {
+     "asked": 8.0,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": 15.0,
+      "sink": 3.7,
+      "source": 8.0
+     },
+     "by": "sink",
+     "corridor_full": true,
+     "got": 2.5,
+     "item": "iron-plate",
+     "net": "a",
+     "number": 3.7,
+     "short": [
+      "dst/c0"
+     ],
+     "sink_of": 8.0,
+     "verdict": "design",
+     "why": {
+      "corridor": "1 free belt paths x 15.0 (transport-belt) (enough; not cut further)",
+      "sink": "consumer dst/c0 asks 8.00: 1 tiles x 2.50 + 1 long x 1.20",
+      "source": "1 driver at nominal"
+     }
+    }
+   ],
+   "short_secs": 0.001,
+   "throughput": "short a 2.50/8.00; too-thin",
+   "wall": 0.195
+  },
+  {
+   "budget": 5,
+   "carriers": {
+    "belts": 95,
+    "inserters": 23,
+    "splitters": 2,
+    "total": 120,
+    "undergrounds": 0
+   },
+   "connect": "ok",
+   "engines": {
+    "a": "lane search"
+   },
+   "failed": {},
+   "job": "corridor_bound",
+   "nets": 1,
+   "outcome": "routed",
+   "rates": {
+    "a:iron-plate": [
+     32.0,
+     15.0
+    ]
+   },
+   "route_secs": 0.845,
+   "secs": 0.916,
+   "shape": "32/s through a one-tile gap in a wall 8 thick (design: corridor)",
+   "short": [
+    {
+     "asked": 32.0,
+     "basis": "design",
+     "binding": null,
+     "bounds": {
+      "corridor": 15.0,
+      "sink": 54.4,
+      "source": 32.0
+     },
+     "by": "corridor",
+     "corridor_full": false,
+     "got": 15.0,
+     "item": "iron-plate",
+     "net": "a",
+     "number": 15.0,
+     "short": [
+      "d0/c0",
+      "d1/c0",
+      "d2/c0",
+      "d3/c0"
+     ],
+     "sink_of": 32.0,
+     "verdict": "design",
+     "why": {
+      "corridor": "1 free belt paths x 15.0 (transport-belt)",
+      "sink": "the drivers' hands 54.40",
+      "source": "4 drivers at nominal"
+     }
+    }
+   ],
+   "short_secs": 0.003,
+   "throughput": "short a 15.00/32.00; too-thin",
+   "wall": 0.92
+  }
+ ],
+ "secs": 5.2,
+ "shortfall": {
+  "design": 3,
+  "design_follow": 16,
+  "full": 14,
+  "of": 19,
+  "router": 1,
+  "router_follow": 0
+ },
+ "tool": "route_bench",
+ "version": 1
+}
