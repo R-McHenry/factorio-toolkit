@@ -478,9 +478,19 @@ class LaneJob:
     #: to another side of the consumer (``_direct_links``). Off in a first search: the legs
     #: stand where the unit's other nets have their belts and hands, and what they cost
     #: those is the unit judge's to weigh (the climb keeps them where the rate rises).
+    #: ``thru`` (the finish's target 2): items/s the net's one belt end brings in from outside
+    #: the unit (a stack cell's through belt), on lanes the unit cannot know, where that and
+    #: what its machines put on are more than one lane carries and each alone is not: None
+    #: otherwise. The machines then come first and the belt end joins their tree last, kept
+    #: off the lane their drops are on (a side-load squeezes it onto the other), and counted
+    #: whole on every lane it lands on. Set by the builder (``lanejob.thru_of``), which takes
+    #: the tree only where the two ended on a lane each (``thru_apart``) and else lays the
+    #: net as any plain net (``mixed``: the through flow of that job, for the report)
     spread = False
     branch = None
     legs = False
+    thru = None
+    mixed = None
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
@@ -556,6 +566,7 @@ class LaneJob:
                       self.link_k, self.shared, self.direct, self.standing, self.puts,
                       self.far_last, self.mines, self.flow, self.under)
         new.spread, new.branch, new.legs = self.spread, self.branch, self.legs
+        new.thru, new.mixed = self.thru, self.mixed
         return new
 
     def rungs(self, key=None):
@@ -888,6 +899,9 @@ class LaneTree:
         self.blocked_extra = set()   # the job's other trees' inserters: no tile of ours there
         self.feeds_in = {}    # state -> [(heading, (L, R))] another net's belt feeding it (a joint)
         self.loads = [0.0, 0.0]  # items/s the drivers attached so far put on each lane
+        #: ``LaneJob.thru``: the lanes (0, 1) the through belt's end lands its flow on where
+        #: it joined, or None: not joined (the flow is counted whole on each of them)
+        self.thru_at = None
         self.src_loads = {}   # 5.0 step 2.3: source key -> [L, R] items/s its own drops put on
         # 5.0 step 2.3: the machine ends no option was laid whole at: goal index (a consumer) or
         # source key (a driver) -> {"have": {hand: n}, "carried": items/s, "rings": ...}
@@ -916,6 +930,7 @@ class LaneTree:
         t.pending, t.blocked_extra = self.pending, self.blocked_extra
         t.feeds_in = dict(self.feeds_in)
         t.loads = list(self.loads)
+        t.thru_at = self.thru_at
         t.src_loads = {k: list(v) for k, v in self.src_loads.items()}
         t.short = dict(self.short)
         t.starved = list(self.starved)
@@ -3081,6 +3096,8 @@ def _rate_of(job, drv, tree=None):
     if not job.rates and drv[0] == "source" and drv[1] in job.puts:
         # 5.0 step 2.3: a plain net's machine: one drop's share of what it puts out
         return job.puts[drv[1]].share(_drops_of(tree, drv[1]) if tree is not None else {})
+    if not job.rates and drv[0] == "start" and job.thru:
+        return job.thru               # a through belt's end: what comes in by it
     return job.rates.get(drv[1] if drv[0] == "source" else tuple(drv[1]))
 
 
@@ -3097,11 +3114,37 @@ def _full_lanes(tree, job, drv):
         # hands side by side fill one lane; CircuitRowTest's chest, four hands on one yellow
         # lane). (The finish, W13, ``LaneJob.spread``: every driver's drops counted, the
         # ladder's rung 2 where the judge found a lane of the net at capacity)
-        if drv[0] != "source" or drv[1] not in tree.src_loads:
+        # (``LaneJob.thru``: the through belt's end against every drop laid, and a later drop
+        # against the through flow too)
+        if job.thru:
+            if drv[0] == "source" and drv[1] not in tree.src_loads:
+                return 0
+            loads = _thru_loads(tree, job, drv[0] == "source")
+        elif drv[0] != "source" or drv[1] not in tree.src_loads:
             return 0
-        loads = tree.src_loads[drv[1]]
+        else:
+            loads = tree.src_loads[drv[1]]
     full = [ln for ln in (0, 1) if loads[ln] + rate > job.cap + 1e-9]
     return 1 << full[0] if len(full) == 1 else 0
+
+
+def _thru_loads(tree, job, through):
+    """[L, R] items/s on the lanes of a net with a through belt (``LaneJob.thru``): every
+    machine's drops as they lie now and, with ``through``, the through flow whole on each
+    lane its end landed on (``LaneTree.thru_at``)."""
+    loads = [sum(v[ln] for v in tree.src_loads.values()) for ln in (0, 1)]
+    if through and tree.thru_at:
+        for ln in tree.thru_at:
+            loads[ln] += job.thru
+    return loads
+
+
+def thru_apart(tree, job):
+    """Whether the through belt of ``job`` (``LaneJob.thru``) joined ``tree`` on a lane the
+    machines' drops leave room on: no lane is asked more than it carries with the through
+    flow whole on each lane it landed on."""
+    return tree.thru_at is not None and \
+        max(_thru_loads(tree, job, True)) <= job.cap + 1e-9
 
 
 def _received(moves, via, src, dst, ug, lanes, me):
@@ -3130,7 +3173,11 @@ def _filled(tree, path, how, sp):
 
 def _add_load(tree, job, drv, lanes, before=None):
     rate = _rate_of(job, drv, before)
-    if rate and lanes:
+    if job.thru and drv[0] == "start" and not job.rates:
+        # a through belt's flow lies on lanes nobody here knows: kept as the lanes it lands
+        # on, and counted whole on each where a lane is asked for room (``_thru_loads``)
+        tree.thru_at = tuple(lanes)
+    elif rate and lanes:
         for ln in lanes:
             tree.loads[ln] += rate / len(lanes)
         if not job.rates and drv[0] == "source":
@@ -3726,6 +3773,12 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
             # 5.0 step 2.3: a plain net's drop lanes, counted on the tree as it now stands (a
             # turn into a drop-fed belt moves the earlier drop's lane, ``_settle_loads``)
             _add_load(new, job, drv, new.fill, tree)
+            if job.thru and drv[0] == "start" and full and \
+                    any(v > job.cap + 1e-9 for v in _thru_loads(new, job, True)):
+                # the through flow landed on a lane the drops leave no room on: kept for
+                # where no mask does better
+                best = best if best is not None and best[0] is not None else (new, got, sp)
+                continue
             over = _over(new, job, drv)
             if over and over != 3 and (full or len(masks) == 1):
                 # the join left one lane with more of this machine's drops than it carries
@@ -4180,6 +4233,10 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
     drivers = [("start", t, h, ln) for t, h, ln in job.starts.get(me, ())] + \
         [("source", key, rect) for key, rect in job.sources.get(me, ())]
     drivers = _mine_order(drivers, job, me)
+    if job.thru and not job.rates:
+        # ``LaneJob.thru``: the machines' tree first, the through belt's end onto it
+        drivers = [d for d in drivers if d[0] != "start"] + \
+            [d for d in drivers if d[0] == "start"]
     goals = job.goals
     left = job.goals_of(me)
     problems = []

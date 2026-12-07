@@ -109,8 +109,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: link's hands (rung 1 alone, rung 4 with the nets around both machines), kept when the judge's
 #: rate rises; 5.0-w16.8: the judge's hands bound holds one hand an edge tile, inside the frame
 #: of the net's unit, and a hand at capacity at a hold asked past that bound is the design's row
-#: (no rung is climbed for a chest with too few sides)
-ROUTER = "5.0-w16.8"
+#: (no rung is climbed for a chest with too few sides); 5.0-w16.9: a through belt a cell's
+#: machines add to (a stack cell's pass-through port) is kept off the lane they drop on where
+#: the two together are more than one lane carries: the machines' tree first, the belt end
+#: side-loaded onto its other lane (plastic-cell's four cells put 8/s on one 7.5/s lane)
+ROUTER = "5.0-w16.9"
 
 
 def store_dir(out):

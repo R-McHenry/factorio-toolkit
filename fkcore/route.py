@@ -1315,6 +1315,27 @@ def _mall_makers(flat, cat=None):
     return mall
 
 
+def _thru(flat, cat):
+    """``RouteCtx.thru``: {net: items/s} what the sealed units' ports bring into a belt net
+    as the design asks (``routed.port_flows``), for the nets a machine drives too (a stack
+    cell's through belt: ``net p: p_in, plant -> p_out``). {} for a design with no such net."""
+    from . import routed as routedmod
+    ports = getattr(flat, "ports", None) or {}
+    if not ports:
+        return {}
+    out, flows = {}, None
+    for name, net in flat.nets.items():
+        keys = [(k, i) for k, i in net.drivers if k in ports and not cat.is_fluid(i)]
+        if not keys or len(keys) == len(net.drivers):
+            continue
+        if flows is None:
+            flows = routedmod.port_flows(flat, routedmod.sizing_model(flat))
+        total = sum(flows.get(ki, 0.0) for ki in keys)
+        if 0 < total < INF_RATE:
+            out[name] = total
+    return out
+
+
 def _net_flow(net, *, ctx):
     """What flows through ``net`` as the design asks (``ctx.need``): the lesser of what its drivers
     put on it and what its consumers take, items/s; None where nothing is known."""
@@ -1569,6 +1590,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     job.short = []
     job.notes = []
     job.ride = None
+    job.apart = None        # ``lanejob.thru_of``: the through belt kept on a lane of its own
     net = job.net
     hset = ctx.ladder_of(net).hands
     grid = _Bounded(blocked, box, spans, ctx=ctx)
@@ -1619,6 +1641,18 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
                   f"on to the net's next end)" for n in tree.starved]
     if v.note:
         notes.append(f"{v.note} ({v.before})" if v.before else v.note)
+    job.apart = bool(lj is not None and lj.thru)
+    if lj is not None and (lj.thru or lj.mixed):
+        # the finish's target 2 (``lanejob.thru_of``): whether the through flow and the
+        # machines' drops were kept on a lane each, in words (the unit judge cannot say: its
+        # in-port brings the flow on whichever lane takes it)
+        if lj.thru:
+            notes.append(f"the {lj.thru:.2f}/s that comes in by its belt end kept off the "
+                         "lane its machines drop on")
+        else:
+            notes.append(f"lanes: the {lj.mixed:.2f}/s that comes in by its belt end and "
+                         "its machines' drops may meet on one lane (more than a lane's "
+                         f"{lj.cap:.2f}/s together): no route keeps them apart")
     if lanejob.kind(v.sub) in ("pair", "wide", "pin"):
         laid, text = got
         job.rode = list(v.ridden)
@@ -2122,6 +2156,13 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
         # way. The finish, W16: no other engine lays a belt net (the tile-state tree, the hub
         # and 4.3.0's straight belt are gone, with FK_LANE_HUB)
         sctx = ctx.softened(soft)
+        # (the finish's target 2: a stack cell's through belt that its machines cannot share
+        # a lane with is not laid straight: the straight run puts both on the one lane a hand
+        # reaches, ``lanejob.thru_of``; the source's own ``straight`` word is still honoured)
+        if job.straight and job.straight != STRAIGHT_NET and lanejob.thru_of(cat, job, sctx):
+            plan, why = _lane_job(cat, job, blocked, spans, box, limit, ctx=sctx)
+            if plan is not None and getattr(job, "apart", None):
+                return plan, why
         if job.straight:
             plan, why = _lane_job(cat, job, blocked, spans, box, limit, straight=True, ctx=sctx)
             if plan is not None:
@@ -3717,6 +3758,14 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
         parts.append(("sizing", sizing))
     if options:
         parts.append(("hand options", options))
+    # the finish's target 2: a through belt kept apart from its cell's drops is laid by what
+    # comes in by it (``lanejob.thru_of``); named only where it is, so every other unit keys
+    # as before
+    from . import lanejob
+    through = [(rel[n], round(t, 6)) for n in sorted(mine, key=lambda m: rel[m])
+               for t in [lanejob.thru_of(cat, js[n], ctx)] if t]
+    if through:
+        parts.append(("through", through))
     # 5.0 step 2.3: the options stage's settings are an input of every hand laid; the defaults
     # are not named, so a unit routed under them keys as before. Step 7: they are the ladders
     # that reach the unit (``RouteCtx.key_part``)
@@ -4138,6 +4187,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # context is this build's own, made by ``route_layout``)
     ctx.arms = armsmod.of()
     ctx.need, ctx.hand_rate = _sizing(flat, cat, ctx=ctx)
+    ctx.thru = _thru(flat, cat)
     js = jobs(flat, lay, cat, ctx=ctx)
     flat._port_edges = port_edges(flat, lay, cat)   # 2.0.48: a port is an edge of its frame
     for name, job in js.items():                      # 2.0.49: a stack cell's nets go straight first

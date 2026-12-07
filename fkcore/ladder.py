@@ -114,6 +114,7 @@ class RouteCtx:
       "out"): items/s}, ``hand_rate`` what one sizing hand carries. (The finish, W16: ``taps``,
       the old engines' hand count per machine, is gone; a machine end's hands are its options,
       ``route._end_options``.)
+      ``thru``: what a through belt brings into a net a machine also drives.
     - ``costs``: the prices as ``route --cost`` names them (``steiner.COSTS`` with the flag
       laid over, ``ug_open``, the carry hand): the hand options, the ribbons and the keys read
       them; ``lane_costs``: the lane search's copy (plus ``ride`` and ``hand``).
@@ -130,6 +131,10 @@ class RouteCtx:
     arms: object = None
     need: dict = field(default_factory=dict)
     hand_rate: float = 0.0
+    #: the finish's target 2: {net: items/s} what comes in by a net's belt ends through a
+    #: sealed unit's ports as the design asks (``route._thru``), for the nets with a machine
+    #: driver beside them: a through belt a cell adds to (``lanejob.thru_of``)
+    thru: dict = field(default_factory=dict)
     costs: dict = field(default_factory=lambda: dict(_steiner.COSTS))
     lane_costs: dict = field(default_factory=lambda: dict(_ls.COSTS))
     ug_tiers: tuple = UG_TIERS

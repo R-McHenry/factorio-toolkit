@@ -42,7 +42,7 @@ from . import pairs as pairsmod
 from . import route as routemod
 from . import steiner as steinermod
 
-__all__ = ["kind", "flat", "Delta", "Variant", "Variants", "build", "run", "lacks"]
+__all__ = ["kind", "flat", "Delta", "Variant", "Variants", "build", "run", "lacks", "thru_of"]
 
 A_, B_ = 1, 2        # the ids of a pair's nets in its LaneJob (left, right)
 MEETS = 4            # meet points tried per order of a pair, from ``pairs.joins``
@@ -177,6 +177,27 @@ def _put(cat, net, key, rect, ctx, delta):
     return ls.Put(opts, prices, rates, flow)
 
 
+def thru_of(cat, job, ctx):
+    """``LaneJob.thru`` of a plain NetJob (the finish's target 2): the items/s its one belt
+    end brings in through a sealed unit's port (``RouteCtx.thru``) where the net's machines
+    put more on, the two together are more than one lane carries and each alone is not; else
+    None. A stack's cells pass one belt through each other and every cell is laid alone: the
+    through flow may lie on either lane, so a cell that drops onto the lane it happens to lie
+    on overfills it (plastic-cell: four cells' 2/s all on one lane, 8/s asked of 7.5). The
+    lane search keeps the two apart (``lanesearch.LaneJob.thru``)."""
+    if kind(job) != "plain" or len(job.starts) != 1 or not job.sources:
+        return None
+    thru = (getattr(ctx, "thru", None) or {}).get(job.net)
+    if not thru:
+        return None
+    own = sum(ctx.need.get((job.net, key, "out"), 0.0) for key in dict(job.sources))
+    cap = routemod._lane_cap(cat)
+    eps = 1e-9
+    if not own or thru + own <= cap + eps or thru > cap + eps or own > cap + eps:
+        return None
+    return float(thru)
+
+
 def mines(job):
     """``LaneJob.mines`` of a NetJob: {machine key: (drop tile, the heading 0-3 from the machine
     to it, a hand may empty it instead)} for the drivers that put their output down on a tile
@@ -235,7 +256,22 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta),
                     mines=mined,
                     flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
+    if not both and standing is None and needs is None and tap_need is None \
+            and (sub is None or sub is job):
+        if straight:
+            # a straight run holds both on the lane a hand reaches: the report says so (a
+            # stack cell's net was searched the other way first, ``route._route_net``)
+            lj.mixed = thru_of(cat, job, ctx)
+        else:
+            lj.thru = thru_of(cat, job, ctx)
     out = [Variant(lj, None, tier, sub or job, note=note, options=options)]
+    if lj.thru:
+        # the same job as any plain net's (the belt end first), for where the machines' tree
+        # leaves the belt end no way onto a lane of its own: a tier of its own, tried when
+        # the other does not keep the two apart (``run``)
+        lj0 = lj.with_goals(lj.goals)
+        lj0.thru, lj0.mixed = None, lj.thru
+        out.append(Variant(lj0, None, tier + 0.5, sub or job, note=note, options=options))
     # the finish, W6: a source small enough to tunnel under whose cheapest hands are two or
     # more: the same job with its first hand dropping onto a tunnel under it, so the second
     # drops onto the exit (``lanesearch._under_starts``); ``run`` keeps the cheaper of the two
@@ -559,6 +595,10 @@ def run(grid, variants, ctx, limit=60000, hosts=(), accept=None):
                 met = sum(len(t.met()) for t in res.trees.values())
                 why = why or "; ".join(res.problems[:3]) or \
                     f"{len(v.job.goals) - met} consumers not reached"
+                continue
+            if v.job.thru and not all(ls.thru_apart(t, v.job) for t in res.trees.values()):
+                # a through belt its machines' drops were to be kept apart from
+                # (``thru_of``) that found no lane of its own: the net as any plain net
                 continue
             done.append((res.cost, n, v, res))
         for _cost, _n, v, res in sorted(done, key=lambda r: r[:2]):
