@@ -1837,19 +1837,22 @@ def _trace(parent, st):
 
 # -- the native kernel (optional) -------------------------------------------------------------------
 def native_on():
-    """True when the leg runs in fkroute (its ``lane_astar`` with the physics taken, and
-    FK_NATIVE is not 0)."""
+    """True when the leg runs in fkroute: its ``lane_astar`` with the physics taken, FK_NATIVE
+    not 0, and its version ``KERNEL`` exactly. Any other fkroute (an older one pip left on the
+    path, a newer one from another tree) and the legs run in Python: the leg is mirrored step
+    for step, so a kernel is right for one ``_leg_py`` only."""
     n = steiner._native
-    return n is not None and hasattr(n, "lane_astar") and n.physics_ready() \
-        and os.environ.get("FK_NATIVE", "1") != "0" \
-        and steiner._kernel_version() >= _LEG_NEEDS
+    return n is not None and hasattr(n, "lane_astar") \
+        and str(getattr(n, "__version__", "")) == KERNEL and n.physics_ready() \
+        and os.environ.get("FK_NATIVE", "1") != "0"
 
 
-#: the kernel whose ``lane_astar`` takes a tap goal's price (0.5.4, 5.0 step 2.3: an older one
-#: ends the leg at the first tap it meets) and says that it refused a hit whose path ran over
-#: itself (0.5.5, ``_leg_clear``: an older one answers "no leg" either way). With an older
-#: kernel the legs run in Python
-_LEG_NEEDS = (0, 5, 5)
+#: the one fkroute version whose ``lane_astar`` mirrors ``_leg_py`` as it stands here (the
+#: crate's version in native/fkroute/Cargo.toml: raise both together, and rebuild with
+#: tools/native_build.py). 0.5.4 took a tap goal's price (5.0 step 2.3), 0.5.5 says that it
+#: refused a hit whose path ran over itself (``_leg_clear``). tests/test_lane_parity.py holds
+#: the two legs together and is skipped, not passed, where the kernel found is another
+KERNEL = "0.5.5"
 
 
 def _leg_native(sp, starts, targets, limit):
