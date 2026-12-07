@@ -388,3 +388,140 @@ Ran, each under 60 s: `test_sink_side` (14 OK, 0.3 s), `test_handopts` (20 OK),
   or sets `FK_LANE_LATER` would fail on the missing name; a grep of `tests` and `tools` finds
   none.
 - `FK_NATIVE=check` parity: unchanged legs; nothing new for the kernel.
+
+## W6
+
+Driver side: drills, the tunnel under a source, the carry hop (track C). `compiled.ROUTER` is
+`5.0-w6`. Commits `0a7f6f5` (drills), `25a726f` (carry; `_lane_na` out), `0b97fe2` (tunnel
+under a source) and the one after it (these notes). The kernel is untouched (fkroute 0.5.5).
+
+**What the code already did, and what this item added**
+
+The bench's `drills`, `smelter_cell` and `furnace_column` are MinerRow jobs: the row brings its
+own belt, the net starts at a belt end, and they were lane-search nets before this item. Their
+carriers are the same before and after. What was the old engine's was the bare drill (a Literal
+drill, a DrillCell stack cell, a recycler: `NetJob.drops`), the pair or wide net with drills on
+it, and the nets `_lane_na` named. Those are lane jobs now, and `_lane_na` is gone.
+
+How the judge reads a drop onto an underground end (the question the design left open):
+`lanes._drop` has a row for it. It calls `drop_lane(drop_dir, nb.dir)` for any belt kind, both
+underground ends included. `docs/LAB-LANES-20261020.md` lines 31 and 33 measured the entrance
+dropped onto across from its left (R) and the exit dropped onto across, in line from behind
+and in line from ahead (R). The tunnel under a source uses one case that is the table's rule
+but not a lab line of its own: the entrance dropped onto in line from ahead (rule: in line ->
+R). So the tunnel part is built; a lab line for that one case would confirm it.
+
+**Built**
+
+- `fkcore/lanesearch.py`:
+  - **mine**: `LaneJob.mines {key: (drop tile, heading machine->tile, a hand may empty it)}`,
+    `LaneTree.mines`, `mine_lane_at`, `_mine_starts` (start kinds `mine` on the drop tile,
+    `mine_attach` behind a belt of the tree, `mine_host` on another net's belt), `_mine_of`,
+    `_mine_order` (drills nearest the tree first). `propagate` gives a mined tile its lane by
+    `lanephys.mine_lane`; `_seed` reads a drill whose drop tile is on a standing belt as
+    stood; `_direct_links` leaves a pure drill on the tree; `_hand_flows` counts mines.
+  - **carry**: `carry_on`, `_carry_starts` (start kind `carry`: a hand off a plain belt of the
+    tree onto a new belt, g0 = the carry price + a belt), `_carry_room`, `_goal_need`,
+    `_need_new`, `LaneJob.flow`, `LaneTree.carried()`. A carry is a `drops` row with root kind
+    `("carry", q)`. Offered only where the costs price a carry (`carry_name`, `carry_rate` in
+    `ctx.lane_costs`); no start lies below a hop that has no room for the goal's need, and no
+    hop is offered for more than one hand passes. `tokens`, `stem`, `trunk`, `entities`,
+    `counts` (`carries`) and `cost` follow carried roots.
+  - **drop under**: `LaneJob.under` (source keys), `_under_starts` (start kind `drop_under`:
+    the first hand drops onto the entrance, the second onto the exit, the start state is the
+    exit), `_under_of`.
+  - `_driver_starts(..., mine=, under=)`, `_tree_starts(..., sp=, job=, need=)`; `_attach`,
+    `_leg_clear`, `_detach`, `_detach_driver`, `_joined_part`, `_drop_masked`, `_filled` know
+    the new kinds. `_detach` stops at a belt a carry hand picks from and at the exit of a
+    tunnel under a source (a reroute had cut the first and re-dug the second longer).
+- `fkcore/lanejob.py`: `mines(job)`; `_plain` gives a pure drill no `Put`, passes `mines` and
+  `flow`, and lists a second variant of the same tier with `under` for a source whose cheapest
+  option has two or more hands (`run` keeps the cheaper whole route); `links()` is None where
+  a member has drops; `_asked` (pair, wide) lists a drill once. The "its drivers are drills"
+  refusal is gone.
+- `fkcore/route.py`: `_Drop.m`; `_route_in` sends every kind to the lane job; `_grow_net`
+  refuses only a net with no driver or no consumer; `_lane_job`'s line says "N drills on their
+  drop tiles" and names carry inserters (`_carry_how`).
+- `tests/test_driver_side.py` (new, 16 tests): the 8-drill row into one chest (one belt through
+  the drop tiles plus the run, hands only beside the chest, every mine edge on lane L by the
+  judge), mine starts, the carry hop (belt, hand, belt with carry=3), the tunnel under a
+  source (the judge takes the drops on both ends; bench `green_cell` `cu`).
+  `tools/router_tests.py` lists it and `test_drill_cells` (ROUTER_GLOBS, the lanesearch area).
+
+**Deleted**
+
+- route: `_lane_na`, `_paired_old`; the `_lane_na` gates in `_hub_job` and `_lanes_first`.
+- lanejob: the "its drivers are drills (DropSink)" refusal in `_lanes`.
+- tools/route_engines.py: the `lanes_first` wrapper (it called `route._lane_na`) and its `wrap`
+  line.
+
+**Left undone, and why**
+
+- `FK_LANE_HUB`, `_old_with_links`, `_straight_belt` as the last resort, `_tree_job` and
+  `_hub_search` still stand: with `LANE_HUB` on (the default) no net reaches them through
+  `_route_in`; they are W16's to delete.
+- The carry hop is one short straight hand per hop off a plain belt of the net's own tree. Not
+  built: a hop inside a leg (the old bucket brigade), a chest as a hold tile, a long hand or a
+  hand round a corner as the hop, two hands side by side on one hop. A net whose end is a
+  `Fixed` with no known flow gets no hop upstream of it (`_carry_room` cannot size it).
+- A drill's drop onto a curve is judged by the straight `mine_lane` rule (the judge's own
+  rule; not a lab line).
+- The entrance dropped onto in line from ahead is the table's rule, not a lab line (above).
+- The `under` variant is offered for plain nets only (not a pair, a wide net, a straight or
+  standing net), and it doubles the search of a net that has such a source.
+- A machine that drives both nets of a pair is still listed per hand (W4's note) unless it is a
+  drill.
+- Growth of a drill net now reaches the lane job (`_grow_net`); it is tested at `_seed` only.
+  `mine_host` and a recycler whose tile is unreachable but not blocked have no test.
+- No gate tool of W1 (`tools/route_done.py`) is in the worktree and these notes hold no W0-W2
+  sections, so "the parity test agrees" was read as `FK_NATIVE=check` on the four test files.
+- The suite, `tools/router_tests.py` and the tally were not run (this stage does not run them).
+
+**Python-only moves**
+
+None inside a leg: `mine`, `mine_attach`, `mine_host`, `carry` and `drop_under` are start rows,
+which the kernel's `lane_astar` takes as data. `FK_NATIVE=check` on `test_driver_side`,
+`test_carry`, `test_lanejob` and `test_drill_cells`: OK. Outside the leg, in Python as the rest
+of the driver group is: `_mine_order`, `_carry_room`, the `_detach` stops, and the `under`
+variant in lanejob.
+
+**Tests rewritten or deleted**
+
+- `tests/test_carry.py`: `test_dear_belts_route_as_a_bucket_brigade` ->
+  `test_dear_belts_branch_by_hops_and_lay_no_chest` (the lane search's carry is a hop off the
+  tree; it lays no in-leg hop and no chest); added
+  `test_a_hop_passes_no_more_than_one_hand_carries`. 12 OK.
+- `tests/test_lanejob.py`: `test_drills_on_a_pair_are_no_lane_job_and_say_so` ->
+  `test_drills_on_a_pair_are_a_lane_job`; `test_the_old_engine_still_lays_what_is_no_lane_job_yet`
+  -> `test_no_net_is_the_old_engines_any_more`; `test_a_wide_net_asks_both_lanes_then_any`
+  tiers `[0, 1]` -> `[0, 1, 1]` (the any-lane tier comes as the plain and the `under` variant).
+  25 OK.
+- `tests/test_drill_cells.py`: the recycler test's hand count `== 1` -> present. It failed at
+  `a574c2d` before any W6 change (4 hands, from step 2.3's hand options). 9 OK.
+
+**Bench (`tools\route_bench.py --short`)**
+
+- Before (`a574c2d`): 19/19 routed and connected, 14/19 at full rate, 3.3-3.6 s; root
+  shortfalls 3 design-bound, 1 router-bound.
+- After (`0b97fe2`): 19/19 routed and connected, 14/19 at full rate, 2.9 s; the same roots.
+- `--diff`: two jobs changed, carriers only. `green_cell` 49b 6u 4i -> 42b 8u 4i (`cu` runs
+  under its source chest again: entrance at 0,8, exit at 0,12; route_bench-4.3.0 has 59b 8u
+  4i). `crossing` 173b 6u 12i -> 167b 8u 12i (`w1`'s chest tunnel). No rate moved.
+- Against route_bench-4.3.0: `drills`, `smelter_cell`, `furnace_column` and `green_cell` are
+  the lane search's, connected, carriers at or below the baseline.
+- Side by side with `a574c2d` on `agent/docs/examples`, `tests/data/stacks` and `tests/data`
+  (41 builds; `mall-shared.fk` does not elaborate in either): no build's carrier counts or
+  per-net entity counts changed.
+
+**What the test stage should show**
+
+- The tally: no net on steiner forward, steiner reverse or the hub, and no "lane search n/a"
+  row (the hook that printed it is gone). Nets with drops (`test_drill_cells`,
+  `test_route_review50`'s drills, drill stack cells) under the lane search.
+- Carrier counts may move by a few belts and two underground ends where a 1x1 or 2x2 source
+  has two or more hands (the `under` variant), and `lanejob.build` returns one more variant
+  for such a plain net; a test that pins either needs the number read, not bumped.
+- A test that patches `route._lane_na` or `route._paired_old` fails on the missing name (a grep
+  of `tests` and `tools` found none).
+- `test_driver_side` 16 OK, `test_carry` 12 OK, `test_lanejob` 25 OK, `test_drill_cells` 9 OK.
+- Unit keys change with ROUTER `5.0-w6`.
