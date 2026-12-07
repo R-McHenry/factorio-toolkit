@@ -1173,8 +1173,6 @@ def _end_options(cat, net, key, side, rect=None, *, ctx):
         # a flow too small to count (a machine nothing takes from yet): one hand of any kind
         flow = None
         opts = handoptsmod.options(None, rates, prices, room, hset)
-    if not opts and hset.count.mode not in ("auto", "off"):
-        opts = handoptsmod.options(None, rates, prices, room, hset)
     weighted = {n: p * hset.weight(n) for n, p in prices.items()}
     if not _own_names(net, ctx=ctx):
         lay = {n: (ctx.hands[0][0] if _REACH.get(n, 1) == 1 else n) for n in rates}

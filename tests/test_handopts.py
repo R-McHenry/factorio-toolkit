@@ -120,6 +120,18 @@ class SettingsTest(unittest.TestCase):
         opts = ho.options(4.0, rates(["inserter", "fast-inserter"]), PRICES, ASM, s)
         self.assertEqual(sets(opts), [{"fast-inserter": 2}])
 
+    def test_a_fixed_count_no_minimal_set_has(self):
+        # the review's ladder-judge[4]: exactly N hands, whether or not N meets the flow
+        r = rates(["inserter", "fast-inserter"])
+        few = ho.options(9.0, r, PRICES, ASM, ho.Settings(count=ho.Choice(2)))
+        self.assertEqual(sets(few)[0], {"fast-inserter": 2})       # 5.00 of 9/s: the most 2 carry
+        many = ho.options(4.0, r, PRICES, ASM, ho.Settings(count=ho.Choice(3)))
+        self.assertEqual(sets(many)[0], {"fast-inserter": 3})      # more than 4/s needs
+        self.assertTrue(all(o.count == 3 for o in many))
+        # more than a 1x1 chest's four sides hold: the most that fit
+        chest = ho.options(4.0, r, PRICES, ho.room_of(1, 1), ho.Settings(count=ho.Choice(6)))
+        self.assertEqual(sets(chest)[0], {"fast-inserter": 4})
+
     def test_weight_reprices(self):
         r = rates(["inserter", "long-handed-inserter"])
         plain = ho.options(2.0, r, PRICES, ASM)[0]

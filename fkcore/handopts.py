@@ -21,6 +21,7 @@ is the designer's choice). Only the defaults exist now; nothing here climbs.
 """
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import dataclass, field
 
@@ -50,7 +51,7 @@ class Choice:
 class Settings:
     """The choices the options stage reads. ``types`` {inserter name: Choice} (a type not named
     is auto at weight 1); ``far`` the far row (long-handed hands); ``count`` the number of hands
-    (a fixed int keeps only options of that size)."""
+    (a fixed int lists the sets of that many hands, whether or not they meet the flow)."""
     types: dict = field(default_factory=dict)
     far: Choice = field(default_factory=Choice)
     count: Choice = field(default_factory=Choice)
@@ -148,7 +149,8 @@ def options(flow, rates, prices=None, room=None, settings=None, most=MOST):
     {name: price} (default 1 each); ``room`` the machine's room for hands (``room_of``: the
     most of each reach, and the edge cells the two share; None: no bound); ``settings`` a ``Settings`` (None: the defaults). A flow that
     is unknown or zero asks for one hand: every allowed type alone is an option. No set meets
-    the flow within ``room``: [] (the caller lays the best partial set and reports it)."""
+    the flow within ``room``: [] (the caller lays what fits and reports it). A fixed count
+    (``settings.count``) lists the sets of exactly that many hands instead (``_fixed``)."""
     s = settings or Settings()
     prices = prices or {}
     types = sorted((n for n, r in rates.items() if r and r > 0 and s.allowed(n)),
@@ -174,6 +176,8 @@ def options(flow, rates, prices=None, room=None, settings=None, most=MOST):
         return sorted(out, key=lambda o: (o.price, -o.rate, o.hands))[:most]
     room = dict(room) if room else {1: math.inf, 2: math.inf}
     eps = 1e-9
+    if s.count.mode not in ("auto", "off"):
+        return _fixed(int(s.count.mode), flow, types, rates, price, room, most)
     out = []
 
     def walk(i, counts, rate, used):
@@ -198,8 +202,31 @@ def options(flow, rates, prices=None, room=None, settings=None, most=MOST):
             walk(i + 1, counts, rate + c * rates[n], u)
         counts.pop(n, None)
     walk(0, {}, 0.0, {1: 0, 2: 0})
-    fixed = s.count.mode
-    if fixed not in ("auto", "off"):
-        out = [o for o in out if o.count == int(fixed)]
     out.sort(key=lambda o: (o.price, o.count, -o.rate, o.hands))
     return out[:most]
+
+
+def _fixed(n, flow, types, rates, price, room, most):
+    """The sets of exactly ``n`` hands (a fixed count) that fit ``room``: those that carry
+    ``flow`` first, cheapest first, then the rest, most carried first (the count is the
+    designer's, so a set too few for the flow is laid whole and reads short, and a set more
+    than the flow needs is laid whole too). Where no set of ``n`` fits the room, the largest
+    count that fits."""
+    top = max(room.get(1, math.inf), room.get(2, math.inf))
+    for k in range(int(min(max(1, n), top)), 0, -1):
+        out = []
+        for combo in itertools.combinations_with_replacement(types, k):
+            near = sum(1 for t in combo if REACH.get(t, 1) == 1)
+            if not fits(room, near, k - near):
+                continue
+            counts = {}
+            for t in combo:
+                counts[t] = counts.get(t, 0) + 1
+            hands = tuple(sorted(counts.items()))
+            rate = sum(rates[t] for t in combo)
+            out.append(Option(hands, round(rate, 6), round(sum(price(t) for t in combo), 6)))
+        if out:
+            out.sort(key=lambda o: (0, o.price, -o.rate, o.hands) if o.rate + 1e-9 >= flow
+                     else (1, -o.rate, o.price, o.hands))
+            return out[:most]
+    return []
