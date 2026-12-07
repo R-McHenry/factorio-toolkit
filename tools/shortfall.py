@@ -1,1131 +1,171 @@
 """shortfall: is a rate shortfall the design's or the router's? (5.0, the bench's ``--short``).
 
-Rory's framing: a net that gets less than it asks points at the router unless the design itself
-bounds the rate; more routing effort should find a dearer route at full throughput. So for every
-row the judge (``fkcore.routed``) reports short or too-thin, three upper bounds on what any route
-could deliver are worked out, and the row is classified:
+The judge and the classifier are ``fkcore.flowcut`` (5.0, W7: the unit judge). This file is
+what the tools call: ``analyse`` gives a layout's shortfalls as rows, each made from a
+``flowcut.Short`` (``Short.row``), and the names the bench and the tally read (``design_asks``,
+``short_of``, ``line``, ``headline``) are flowcut's own.
 
-- **source**: what the net's drivers make at V1's nominal rate (the design's rate model with no
-  carriers, so a drill field or an upstream that starves them counts), each driver's output split
-  over the nets it holds; a port or a source without a rate is unbounded;
-- **sink**: per short consumer, the free tiles around it from which a hand could reach (the ring
-  beside it for any hand, the ring past that for a long one) times the best hand the router lays
-  (``fast-inserter``, ``long-handed-inserter``, at the judge's hand size), plus the design's own
-  inserters into it at their rates; and the same for the drivers taking the item out, against all
-  the net asks. Optimistic on purpose: every free tile counts for this item alone, so a design is
-  called bound only where no arrangement of hands could do it;
-- **corridor**: a cut estimate. The free tiles (no design entity on them; the router's own carriers
-  count as free) inside the job's box (the router's own: the bounds the call gave, else the
-  layout's frame and a 4-tile margin), and the most tile-disjoint belt paths from the drivers' reach to the
-  short consumers' reach (4-neighbour steps, and an underground hop of up to 4 tiles over design
-  entities), times one belt of the net's tier, both lanes. Only as many paths as the ask needs are
-  looked for, so a corridor that is not binding reads ``>= X``. Each net is cut alone: other nets'
-  belts are not charged against it.
+Run it to check the unit judge against the whole-layout judge on the bench's jobs::
 
-Then **design-bound** (the lowest bound under what is asked, by name and number), also when the
-connector that binds is one the design laid (a row's own belt or hand, not the router's ``~``),
-or the row is a sealed module's port asked past its declared width; otherwise **router-bound**,
-with the binding element the judge's flows name: the router's connector at capacity on the way
-into the short consumer (lane, splitter half, hand) and its position, or the upstream net whose
-shortfall starves the driver, or "nothing at capacity" (the flow goes elsewhere: a split, a lane
-the item is not on). Pure, stdlib only, read-only on what it is given.
+    python tools/shortfall.py                 # every bench job
+    python tools/shortfall.py mall_cell -v    # one job, its rows and its cuts
+
+Per job it routes the job, judges the whole layout (``routed.solve`` over every entity, as the
+bench does), then judges each unit on its own (``flowcut.judge_unit``: the top level "", and
+every sealed module with its ports as the boundary) and compares the rows:
+
+- the top level's rows must be the whole layout's, field for field;
+- a sealed unit's rows must be the whole layout's rows of that unit's nets by net, item,
+  asked, got, verdict and what binds (its bounds are cut in its own frame, so their numbers
+  may differ; ``-v`` prints them).
+
+It prints each judge's time (the best of ``--repeat`` runs) and exits 1 when any row differs.
 """
 from __future__ import annotations
 
-import math
-import re
-from collections import deque
-
-INF = float("inf")
-#: a row is short when it gets less than this share of what it asks (the bench's 1% slack)
-SLACK = 0.99
-BEST_HAND = "fast-inserter"
-LONG_HAND = "long-handed-inserter"
-#: an underground hop: tiles between its ends (yellow reaches 4; the slowest tier, so the cut is
-#: not made narrower by a tier the router may not lay)
-UG_GAP = 4
-_STEPS = ((1, 0), (-1, 0), (0, 1), (0, -1))
-_BELT_KINDS = ("transport-belt", "underground-belt", "splitter")
-
-
-def _fmt(x):
-    return "inf" if x == INF else f"{x:.2f}"
-
-
-class _Ctx:
-    def __init__(self, flat, lay, cat, rr, bounds=None, margin=4):
-        from fkcore import lanes
-        self.flat, self.lay, self.cat, self.rr = flat, lay, cat, rr
-        self.g = rr.lg.graph
-        self.fast = lanes.inserter_rate(BEST_HAND, cat=cat) or 2.5
-        self.long = lanes.inserter_rate(LONG_HAND, cat=cat) or 1.2
-        g = self.g
-        size = getattr(lay, "size", None)
-        if bounds:                               # the router's box: route._route_layout's
-            self.box = tuple(int(v) for v in bounds)
-        elif size:
-            self.box = (0, 0, int(size[0]) + margin, int(size[1]) + margin)
-        else:
-            ts = [t for k, n in g.nodes.items() if not k.startswith("~") for t in n.tiles]
-            if not ts:
-                ts = [t for n in g.nodes.values() for t in n.tiles] or [(0, 0)]
-            xs, ys = [t[0] for t in ts], [t[1] for t in ts]
-            self.box = (min(xs) - margin, min(ys) - margin, max(xs) + 1 + margin,
-                        max(ys) + 1 + margin)
-        self._paths = {}
-        self._capped = None                      # node -> its capped edges (``_full``)
-        self.failed = {}                         # net -> why the router failed it
-
-    # -- tiles ----------------------------------------------------------------------------------
-    def inside(self, t):
-        x0, y0, x1, y1 = self.box
-        return x0 <= t[0] < x1 and y0 <= t[1] < y1
-
-    def free(self, t):
-        if not self.inside(t):
-            return False
-        k = self.g.at.get(t)
-        return k is None or k.startswith("~")
-
-    @staticmethod
-    def rings(fp):
-        """(the ring beside a footprint, the ring past it), corners left out: where a short hand,
-        and a long one, stand to reach it."""
-        xs, ys = [t[0] for t in fp], [t[1] for t in fp]
-        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-        r1, r2 = [], []
-        for d, ring in ((1, r1), (2, r2)):
-            for x in range(x0, x1 + 1):
-                ring += [(x, y0 - d), (x, y1 + d)]
-            for y in range(y0, y1 + 1):
-                ring += [(x0 - d, y), (x1 + d, y)]
-        return r1, r2
-
-    # -- the sink bound ---------------------------------------------------------------------------
-    def hands(self, key, side):
-        """(items/s every hand that could reach ``key`` could move, why): ``side`` "in" for a
-        consumer, "out" for a driver."""
-        g = self.g
-        n = g.nodes.get(key)
-        if n is None or not n.tiles:
-            return INF, "no footprint (a port)"
-        if n.kind == "mining-drill" and side == "out":
-            return INF, "a drill drops on its own"
-        if side == "in" and any(via == "mine" for _k, via in g.pred.get(key, ())):
-            return INF, "a drill mines into it"
-        fp = set(n.tiles)
-        designed = 0.0
-        own = 0
-        for k, m in g.nodes.items():
-            if m.kind != "inserter" or k.startswith("~"):
-                continue
-            ht = g.inserter_tiles(k)
-            if ht is None:
-                continue
-            if (side == "in" and ht[1] in fp) or (side == "out" and ht[0] in fp):
-                cap = self.rr.lg.nodes.get((k, ""))
-                designed += cap.cap if cap is not None and cap.cap != INF else self.fast
-                own += 1
-        r1, r2 = self.rings(fp)
-        f1 = sum(1 for t in r1 if self.free(t))
-        f2 = sum(1 for t in r2 if self.free(t))
-        total = designed + f1 * self.fast + f2 * self.long
-        why = f"{f1} tiles x {self.fast:.2f} + {f2} long x {self.long:.2f}" + (
-            f" + {own} designed hands {designed:.2f}" if own else "")
-        return total, why
-
-    # -- the corridor bound -----------------------------------------------------------------------
-    def reach(self, key, forward):
-        """The free tiles from which a route meets endpoint ``key``: around it and around the
-        design's own carriers it feeds (``forward``) or is fed by, up to the next machine."""
-        g = self.g
-        if key not in g.nodes:
-            pe = (getattr(self.flat, "_port_edges", None) or {}).get(key)
-            if pe is None:
-                return None
-            out = set()
-            for t in (tuple(pe.inside), tuple(getattr(pe, "outside", pe.inside))):
-                for dx, dy in ((0, 0),) + _STEPS:
-                    u = (t[0] + dx, t[1] + dy)
-                    if self.free(u):
-                        out.add(u)
-            return out
-        ents, todo = {key}, [key]
-        adj = g.succ if forward else g.pred
-        while todo and len(ents) < 400:
-            for k, _via in adj.get(todo.pop(), ()):
-                m = g.nodes[k]
-                if k in ents or k.startswith("~") or not m.carrier:
-                    continue
-                ents.add(k)
-                todo.append(k)
-        out = set()
-        for k in ents:
-            r1, r2 = self.rings(g.nodes[k].tiles)
-            out |= {t for t in r1 + r2 if self.free(t)}
-        return out
-
-    def _nbrs(self, t):
-        for dx, dy in _STEPS:
-            u = (t[0] + dx, t[1] + dy)
-            if self.free(u):
-                yield u
-            elif self.inside(u):                  # an underground hop over the design's tiles
-                for d in range(2, UG_GAP + 2):
-                    w = (t[0] + dx * d, t[1] + dy * d)
-                    if not self.inside(w):
-                        break
-                    if self.free(w):
-                        yield w
-                        break
-
-    def paths(self, src, dst, need):
-        """The most tile-disjoint paths from ``src`` to ``dst`` (free tiles), up to ``need``."""
-        if src & dst:
-            return INF
-        flow = {}                                # (u, v) -> 1 where a path runs u -> v
-        back = {}                                # v -> {u: a path runs u -> v}
-
-        def cap(u, v):
-            base = 0
-            if u == "S":
-                base = 1
-            elif v == "T":
-                base = 1
-            elif u[1] == 0 and v == (u[0], 1):
-                base = 1
-            elif u[1] == 1 and v[1] == 0:
-                base = 1
-            return base - flow.get((u, v), 0) + flow.get((v, u), 0)
-
-        def succ(u):
-            if u == "S":
-                yield from ((s, 0) for s in src)
-                return
-            t, side = u
-            if side == 0:
-                yield (t, 1)
-            else:
-                if t in dst:
-                    yield "T"
-                for w in self._nbrs(t):
-                    yield (w, 0)
-            yield from back.get(u, ())
-
-        got = 0
-        while got < need:
-            prev, q = {"S": None}, deque(["S"])
-            while q and "T" not in prev:
-                u = q.popleft()
-                for v in succ(u):
-                    if v not in prev and cap(u, v) > 0:
-                        prev[v] = u
-                        q.append(v)
-            if "T" not in prev:
-                break
-            v = "T"
-            while prev[v] is not None:
-                u = prev[v]
-                if flow.get((v, u), 0):          # cancel a path that ran the other way
-                    flow[(v, u)] -= 1
-                    back.get(u, {}).pop(v, None)
-                else:
-                    flow[(u, v)] = flow.get((u, v), 0) + 1
-                    back.setdefault(v, {})[u] = 1
-                v = u
-            got += 1
-        return got
-
-
-def _belt_rate(ctx, net):
-    """Both lanes of one belt of the net's fastest tier (yellow when it has none)."""
-    from fkcore import lanes
-    best = "transport-belt"
-    for k, n in ctx.g.nodes.items():
-        if n.kind in _BELT_KINDS and net in n.nets:
-            if lanes.lane_rate(ctx.cat, n.name) > lanes.lane_rate(ctx.cat, best):
-                best = n.name
-    return 2 * lanes.lane_rate(ctx.cat, best), best
-
-
-# -- rows -----------------------------------------------------------------------------------------
-def design_asks(flat, rr, net, item, cat=None):
-    """[(consumer, asked, got)] of a net's item: what the **design** asks of each consumer, from
-    V1's nominal rate model (topology-free, so a starved or cut chain still asks its nominal; the
-    solved model's ``res.demand`` falls to 0 there), and what it got as routed. A machine asks its
-    need at its nominal utilization; a sink with a rate asks that rate; the sinks without one
-    share what the model sends to sinks (as ``routed.required`` shares it), INF where that is
-    unbounded. Left out: a fluid (``cat`` given: pipes are not judged), a port (judged on its own side) and an overflow chest (it takes what is
-    left; the design asks nothing of the carriers into it)."""
-    from fkcore import routed
-    if cat is not None and cat.is_fluid(item):
-        return []                            # pipes: the flow judge does not model them
-    spill = routed.overflow(flat, net, item)
-    cons = [k for k, i in flat.nets[net].consumers if i == item
-            and not flat.machines[k].extra.get("port") and k not in spill]
-    st = rr.model.nets.get((net, item))
-    to_sinks = st.to_sinks if st is not None else INF
-    out, open_ = [], []
-    for k in cons:
-        m = flat.machines[k]
-        got = routed._took(rr, k, item, False)
-        if m.sink:
-            items = rr.res.demand.get((k, ""), {})
-            rate = items.get(item, INF)
-            if rate == INF:
-                open_.append((k, got))
-                continue
-            out.append((k, rate, got))
-        else:
-            r = m.needs.get(item, 0.0)
-            out.append((k, r * rr.model.util.get(k, m.duty), got))
-    if open_:
-        finite = sum(a for k, a, _g in out if flat.machines[k].sink)
-        each = INF if to_sinks == INF else max(0.0, to_sinks - finite) / len(open_)
-        out += [(k, each, g) for k, g in open_]
-    return out
-
-
-def short_of(flat, per):
-    """The consumers of ``per`` (``design_asks``) that run short: the machines and sinks with a rate
-    when together they get less than they ask (each that is short), and any of them that gets
-    nothing at all; the sinks without a rate together (what one takes another would have), all
-    of them when together they get less than they ask, or nothing at all of an unbounded ask."""
-    rated = [(k, a, g) for k, a, g in per if not _open(flat, k)]
-    out = []
-    if rated:                                # machines and rated sinks: the net's total, or a
-        asked = sum(a for _k, a, _g in rated)    # consumer that gets nothing at all (one that
-        got = sum(g for _k, _a, g in rated)      # runs above nominal may take another's share:
-        if is_short(asked, got):                 # no route stops that, so only the total counts)
-            out = [k for k, a, g in rated if is_short(a, g)]
-        zero = [k for k, a, g in rated if a > 1e-6 and g <= 1e-6 and k not in out]
-        rest_a = sum(a for k, a, _g in rated if k not in zero)
-        rest_g = sum(g for k, _a, g in rated if k not in zero)
-        if zero and rest_g <= rest_a * (1 + 1e-3) + 1e-6:
-            out += zero                       # nothing reached it, and nobody ate its share
-    group = [(k, a, g) for k, a, g in per if _open(flat, k)]
-    if group:
-        asked, got = sum(a for _k, a, _g in group), sum(g for _k, _a, g in group)
-        if is_short(asked, got):
-            out += [k for k, a, g in group if a == INF or g < a * SLACK - 1e-6] or \
-                [k for k, _a, _g in group]
-    return out
-
-
-def _open(flat, k):
-    m = flat.machines[k]
-    return bool(m.sink) and m.drain is None
-
-
-def is_short(asked, got):
-    """Short of what it asks (``SLACK``); an unbounded ask is short only of nothing at all."""
-    if asked == INF:
-        return got <= 1e-6
-    return asked > 1e-9 and got < asked * SLACK - 1e-6
-
-
-def short_rows(flat, rr, checks, cat=None):
-    """[row] the judge reports short: a net's item whose consumers (a port's left out: judged on
-    its own) get under ``SLACK`` of what they ask as routed, or a net a too-thin check names whose
-    consumers get under their nominal; and every port a too-thin check names."""
-    from fkcore import routed
-    rows, seen = [], set()
-
-    def add(net, item, basis):
-        cons = [k for k, i in flat.nets[net].consumers if i == item
-                and not flat.machines[k].extra.get("port")]
-        spill = routed.overflow(flat, net, item)
-        cons = [k for k in cons if k not in spill]
-        if not cons:
-            return
-        if basis == "design":
-            per = design_asks(flat, rr, net, item, cat)
-        else:
-            per = [(k, (rr.need or {}).get((k, ""), {}).get(item, 0.0),
-                    routed._took(rr, k, item, False)) for k in cons]
-        asked = sum(a for _k, a, _g in per)
-        got = sum(g for _k, _a, g in per)
-        short = short_of(flat, per)
-        if not short:
-            return
-        seen.add((net, item))
-        rows.append({"net": net, "item": item, "basis": basis, "asked": asked, "got": got,
-                     "consumers": per, "short": short})
-
-    for net in flat.nets:
-        for item in flat.nets[net].items:
-            add(net, item, "design")
-    for c in checks:
-        if c.code != "too-thin":
-            continue
-        subj = str(c.where)
-        if " port " in f" {subj}" and "net " not in subj:
-            m = re.search(r"port (\S+)$", subj)
-            asked = re.search(r"([\d.]+)/s asked", c.msg)
-            carries = re.search(r"carries ([\d.]+)/s", c.msg)
-            rows.append({"net": f"port {m.group(1) if m else subj}", "item": "", "basis": "port",
-                         "asked": float(asked.group(1)) if asked else 0.0,
-                         "got": float(carries.group(1)) if carries else 0.0, "consumers": [],
-                         "short": [], "port": c.msg})
-            continue
-        m = re.search(r"net (\S+)$", subj)
-        net = m.group(1) if m else None
-        if net in flat.nets:
-            for item in flat.nets[net].items:
-                if (net, item) not in seen:
-                    add(net, item, "nominal")
-    return rows
-
-
-# -- one row --------------------------------------------------------------------------------------
-def _source(ctx, net, item):
-    flat, rr = ctx.flat, ctx.rr
-    total, parts = 0.0, []
-    for k, i in flat.nets[net].drivers:
-        if i != item:
-            continue
-        m = flat.machines.get(k)
-        if m is None or m.extra.get("port") or m.makes.get(item, 0.0) == INF:
-            total = INF                      # a port, a source without a rate: V1's model says
-            parts.append(k)
-            continue
-        r = m.makes.get(item, 0.0)
-        u = rr.model.util.get(k, 1.0)
-        share = max(1, len(flat._out_hold.get((k, item), ()) or (net,)))
-        total += r * u / share
-        parts.append(k)
-    why = f"{len(parts)} driver{'s' if len(parts) != 1 else ''} at nominal" if parts else ""
-    if not parts:
-        total = INF
-    st = rr.model.nets.get((net, item))
-    if st is not None and st.delivered != INF and st.delivered < total:
-        total, why = st.delivered, "V1's rate model delivers it (no carriers)"
-    return total, why or "no driver"
-
-
-def _binding(ctx, row):
-    """The connector at capacity on the way into the row's short consumers: (node id, ratio)."""
-    rr, item = ctx.rr, row["item"]
-    lg = rr.lg
-    best = None
-    for k in row["short"]:
-        start = (k, "")
-        seen, todo = {start}, [start]
-        while todo:
-            v = todo.pop()
-            for e in lg.inn.get(v, ()):
-                u = e.src
-                if u in seen:
-                    continue
-                seen.add(u)
-                node = lg.nodes[u]
-                if node.kind == "machine":
-                    continue
-                todo.append(u)
-                carries = (rr.need or {}).get(u, {}).get(item, 0.0) > 1e-6 or \
-                    rr.res.flow.get(u, {}).get(item, 0.0) > 1e-6
-                if carries and rr.binds(u) and rr.asked(u) < 1e9:
-                    key = (rr.ratio(u), str(u))
-                    if best is None or key > best[0]:
-                        best = (key, u)
-    return best[1] if best else None
-
-
-def _taken(ctx, ups):
-    """The (net, item) of ``ups`` that reach their consumers in full as a total: a driver
-    short of them lost its share to machines running above nominal (no route changes that)."""
-    out = []
-    for n, it in ups:
-        per = design_asks(ctx.flat, ctx.rr, n, it, ctx.cat)
-        a, g = sum(x for _k, x, _g in per), sum(y for _k, _x, y in per)
-        if per and not is_short(a, g):
-            out.append((n, it))
-    return out
-
-
-def _feeds(ctx, key, item):
-    return [(n, item) for n in ctx.flat._in_hold.get((key, item), ())]
-
-
-def _other_input(ctx, row):
-    """A short consumer held by another of its inputs: [(net, item)] feeding that input."""
-    out = []
-    for k in row["short"]:
-        if (k, "") not in ctx.rr.machines:
-            continue
-        for side, it in ctx.rr.res.limits((k, "")):
-            if side == "in" and it != row["item"]:
-                out += [u for u in _feeds(ctx, k, it) if u not in out]
-    return out
-
-
-# -- the lane graph walked from a machine: where its items stop, where its inputs went -----------
-_CARRIERS = ("lane", "splitter", "inserter")
-
-
-def _takes(ctx, nid, item):
-    m = ctx.rr.machines.get(nid)
-    return (m is not None and item in m.needs) or item in ctx.rr.res.demand.get(nid, {})
-
-
-def _gives(ctx, nid, item):
-    m = ctx.rr.machines.get(nid)
-    return (m is not None and item in m.makes) or item in ctx.rr.res.supply.get(nid, {})
-
-
-def _accepts(ctx, nid, item):
-    """``item`` can move into a node (as ``throughput._usable``): any belt; a machine that takes
-    it; a hand that drops into one that does, or onto a belt."""
-    lg = ctx.rr.lg
-    kind = lg.nodes[nid].kind
-    if kind == "inserter":
-        return any(lg.nodes[e.dst].kind in ("lane", "splitter") or _takes(ctx, e.dst, item)
-                   for e in lg.out.get(nid, ()))
-    return True if kind in _CARRIERS else _takes(ctx, nid, item)
-
-
-def _full(ctx, nid):
-    """At capacity as routed: the node, or one of its capped edges (a splitter's half)."""
-    res = ctx.rr.res
-    if ctx._capped is None:
-        ctx._capped = {}
-        for k in res.edge_cap or {}:
-            for end in k:
-                ctx._capped.setdefault(end, []).append(k)
-    c = res.cap.get(nid, INF)
-    if c not in (0, INF) and res.total(nid) >= c * (1 - 1e-6):
-        return True
-    return any(sum(res.edge_flow.get(k, {}).values()) >= res.edge_cap[k] * (1 - 1e-6)
-               for k in ctx._capped.get(nid, ()))
-
-
-def _blocked(ctx, key, item, limit=6000):
-    """Down the lane graph from machine ``key`` along every way ``item`` can move, up to the
-    first thing on each way that refuses it: {"full": [(steps, node)] connectors at capacity,
-    "held": [(steps, machine node, limits)] machines that take the item and stand for another
-    reason, "served": [machine node] those that get all they ask, "ends": [node] carriers
-    with no way on}. A machine short of this very item is no cause (it wants more) and is left
-    out. Ports are no nodes here: the belts of two modules join as laid."""
-    rr = ctx.rr
-    lg, res = rr.lg, rr.res
-    start = (key, "")
-    out = {"full": [], "held": [], "served": [], "ends": []}
-    if start not in lg.nodes:
-        return out
-    dist, q = {start: 0}, deque([start])
-    while q and len(dist) < limit:
-        v = q.popleft()
-        moved = False
-        for e in lg.out.get(v, ()):
-            u = e.dst
-            if not _accepts(ctx, u, item):
-                continue
-            moved = True
-            if u in dist:
-                continue
-            dist[u] = dist[v] + 1
-            if lg.nodes[u].kind not in _CARRIERS:
-                lim = res.limits(u) if u in rr.machines else []
-                if ("in", item) in lim:
-                    continue
-                if lim:
-                    out["held"].append((dist[u], u, lim))
-                else:
-                    out["served"].append(u)
-                continue
-            if _full(ctx, u):
-                out["full"].append((dist[u], u))
-                continue
-            q.append(u)
-        if not moved and v != start:
-            out["ends"].append(v)
-    return out
-
-
-def _backs_up(ctx, row):
-    """The short consumers stand with their output backed up: -> (chain, ends, stop, item).
-    ``chain``: [machine key (limits), ...] down the lane graph, machine to machine, while the
-    nearest thing that refuses the output is a machine that stands itself. ``ends``: [(net,
-    item)] feeding the input the last machine lacks. ``stop``: where the output stops when it
-    is no such machine: ("full", node) the nearest connector at capacity, ("served", [node])
-    everything past it takes all it asks, ("end", node) a carrier with no way on, ("none",
-    machine node) nothing takes it out of the machine. ``item``: the output that stops."""
-    rr = ctx.rr
-    for k in row["short"]:
-        if (k, "") not in rr.machines:
-            continue
-        lim = rr.res.limits((k, ""))
-        if not any(side == "out" for side, _i in lim) or ("in", row["item"]) in lim:
-            continue
-        chain, cur, seen, ends, stop, item = [], k, {k}, [], None, None
-        while len(chain) < 12:
-            lim = rr.res.limits((cur, ""))
-            chain.append(f"{cur} ({', '.join(f'{s} {i}' for s, i in lim) or 'free'})")
-            outs = [i for side, i in lim if side == "out"]
-            if not outs:
-                for side, i in lim:            # the end: held by an input it lacks
-                    if side == "in":
-                        ends += _feeds(ctx, cur, i)
-                break
-            item = outs[0]
-            b = _blocked(ctx, cur, item)
-            near = sorted([(d, 0, u) for d, u in b["full"]]
-                          + [(d, 1, u) for d, u, _l in b["held"] if u[0] not in seen],
-                          key=lambda t: (t[0], t[1], str(t[2])))
-            if near and near[0][1] == 1:
-                cur = near[0][2][0]
-                seen.add(cur)
-                continue
-            if near:
-                stop = ("full", near[0][2])
-            elif b["served"]:
-                stop = ("served", sorted(b["served"]))
-            elif b["ends"]:
-                stop = ("end", sorted(b["ends"])[0])
-            else:
-                stop = ("none", (cur, ""))
-            break
-        return chain, ends, stop, item
-    return [], [], None, None
-
-
-def _surplus(ctx, u, item, but=None):
-    """The way out of node ``u`` that takes more of ``item`` than the design asks of it (the
-    most over), ``but`` left out: (edge, flow, asked) or None."""
-    rr = ctx.rr
-    best = None
-    for e in rr.lg.out.get(u, ()):
-        if e.dst == but:
-            continue
-        f = rr.res.edge_flow.get((u, e.dst), {}).get(item, 0.0)
-        a = (rr.need_edge or {}).get((u, e.dst), {}).get(item, 0.0)
-        if f - a > 1e-6 and (best is None or f - a > best[1] - best[2]):
-            best = (e, f, a)
-    return best
-
-
-def _parts(ctx, u, sur):
-    """The stop for items that leave node ``u`` by ``sur`` (``_surplus``): the hand that picks
-    them, or the place the belt parts."""
-    e, f, a = sur
-    lg = ctx.rr.lg
-    hand = lg.nodes[e.dst].kind == "inserter"
-    into = next((x.dst[0] for x in lg.out.get(e.dst, ())), None) if hand else e.dst[0]
-    return ("taken", e.dst if hand else u, {"rate": f, "asked": a, "into": into})
-
-
-def _driver(ctx, u, item, toward, depth, seen):
-    """Machine ``u`` puts out less of ``item`` than is asked of it: the stop behind that."""
-    rr = ctx.rr
-    lim = rr.res.limits(u) if u in rr.machines else []
-    ins = [i for side, i in lim if side == "in"]
-    outs = [i for side, i in lim if side == "out"]
-    if ins and depth < 8 and u not in seen:
-        deeper = _origin(ctx, u[0], ins[0], depth + 1, seen | {u})
-        if deeper is not None:
-            return deeper
-    if outs:
-        b = _blocked(ctx, u[0], outs[0])
-        if b["full"]:
-            return ("full", min(b["full"], key=lambda t: (t[0], str(t[1])))[1], None)
-    sur = _surplus(ctx, u, item, toward)
-    if sur is not None:
-        return _parts(ctx, u, sur)
-    return ("driver", u, {"limits": lim})
-
-
-def _lost(ctx, key, item, depth=0, seen=frozenset()):
-    """Up the lane graph from machine ``key`` along the way it is short of ``item`` (the edge the
-    design asks the most more of than it carries, ``Routed.need_edge``), to where the items
-    are: -> (kind, node, info) or None when the design's required flows ask no more here.
-    "full": a connector at capacity; "taken": the hand that picks them ahead, or the node where
-    the belt parts and they go the other way (info: rate, asked, into); "start": a carrier
-    nothing feeds; "driver": a machine that puts out less with nothing holding it. A driver
-    starved of an input is followed into that input, up to 8 machines."""
-    rr = ctx.rr
-    lg, res = rr.lg, rr.res
-    ne, need = rr.need_edge or {}, rr.need or {}
-    v, went = (key, ""), set()
-    if v not in lg.nodes:
-        return None
-    while True:
-        best = None
-        for e in lg.inn.get(v, ()):
-            d = ne.get((e.src, v), {}).get(item, 0.0) - \
-                res.edge_flow.get((e.src, v), {}).get(item, 0.0)
-            if d > 1e-6 and (best is None or (d, str(e.src)) > (best[0], str(best[1]))):
-                best = (d, e.src)
-        if best is None:
-            if v == (key, ""):
-                return None
-            return ("start", v, None)
-        d, u = best
-        if u in went:
-            return ("start", u, None)
-        went.add(u)
-        if lg.nodes[u].kind not in _CARRIERS:
-            return _driver(ctx, u, item, v, depth, seen)
-        if _full(ctx, u):
-            return ("full", u, None)
-        own = need.get(u, {}).get(item, 0.0) - res.flow.get(u, {}).get(item, 0.0)
-        if d - own > max(own, 0.0) + 1e-6:       # most of it parts here, not further up
-            sur = _surplus(ctx, u, item, v)
-            if sur is not None:
-                return _parts(ctx, u, sur)
-        v = u
-
-
-def _flow_up(ctx, key, item):
-    """No edge is asked more than it carries (the required flows and the design's ask differ, or
-    nothing is laid): by topology. Up from ``key`` over every way ``item`` could come, nearest
-    first: -> (kind, node, info). A connector at capacity ("full"); the nearest node that holds
-    the item while the way on from it does not ("taken", by where it goes instead); a driver of
-    the item (``_driver``); a carrier nothing feeds ("start"); and "none" at the machine itself
-    when no carrier leads into it."""
-    rr = ctx.rr
-    lg, res = rr.lg, rr.res
-    start = (key, "")
-    if start not in lg.nodes or not lg.inn.get(start):
-        return ("none", start, None)
-    child, q = {start: None}, deque([start])
-    full = held = None
-    drivers, roots = [], []
-    while q and len(child) < 6000:
-        v = q.popleft()
-        for e in lg.inn.get(v, ()):
-            u = e.src
-            if u in child:
-                continue
-            child[u] = v
-            if lg.nodes[u].kind not in _CARRIERS:
-                if _gives(ctx, u, item):
-                    drivers.append((u, v))
-                continue
-            if full is None and _full(ctx, u):
-                full = u
-            if held is None and res.flow.get(u, {}).get(item, 0.0) > 1e-6 and \
-                    res.edge_flow.get((u, v), {}).get(item, 0.0) <= 1e-6:
-                held = u
-            if not lg.inn.get(u):
-                roots.append(u)
-            q.append(u)
-    if full is not None:
-        return ("full", full, None)
-    if held is not None:
-        outs = [(res.edge_flow.get((held, e.dst), {}).get(item, 0.0), str(e.dst), e)
-                for e in lg.out.get(held, ())]
-        f, _s, e = max(outs, key=lambda t: t[:2])
-        if f > 1e-6:
-            a = (rr.need_edge or {}).get((held, e.dst), {}).get(item, 0.0)
-            return _parts(ctx, held, (e, f, a))
-    for u, v in drivers:
-        return _driver(ctx, u, item, v, 8, frozenset())
-    if roots:
-        return ("start", sorted(roots, key=str)[0], None)
-    return ("none", start, None)
-
-
-def _origin(ctx, key, item, depth=0, seen=frozenset()):
-    """Where what machine ``key`` lacks of ``item`` is: ``_lost``, else ``_flow_up``."""
-    return _lost(ctx, key, item, depth, seen) or (_flow_up(ctx, key, item) if depth == 0
-                                                  else None)
-
-
-def _named(ctx, stop, item=None, why=""):
-    """A stop as the fields a row takes: binding (an element with its tile), reason, and
-    verdict (design when the element is the design's own, or a design reason)."""
-    kind, nid, info = (tuple(stop) + (None,))[:3]
-    if kind == "served":
-        names = ", ".join(n[0] for n in nid[:3]) + (" ..." if len(nid) > 3 else "")
-        return {"verdict": "design", "binding": None, "stop": kind,
-                "reason": f"what takes {item} past it gets all it asks ({names}); the net's "
-                          "other drivers put on more than their nominal share"}
-    el = _element(ctx, nid)
-    holds = _holds(ctx, nid)
-    if holds:
-        el["holds"] = holds
-    own = not nid[0].startswith("~") and el["kind"] in ("lane", "splitter", "hand")
-    out = {"binding": el, "stop": kind, "verdict": "design" if own else "router"}
-    if kind == "full":
-        out["reason"] = "at capacity"
-    elif kind == "taken":
-        el["takes"] = {"item": item, "rate": round(info["rate"], 3),
-                       "asked": round(info["asked"], 3), "into": info["into"]}
-        out["reason"] = (f"takes {info['rate']:.2f}/s of {item} where {info['asked']:.2f} is "
-                         f"asked" + (f", into {info['into']}" if info["into"] else ""))
-    elif kind == "start":
-        out["reason"] = "nothing feeds the route there"
-    elif kind == "end":
-        out["reason"] = f"the way on for {item} ends there"
-    elif kind == "driver":
-        lim = (info or {}).get("limits") or []
-        out["reason"] = "the driver puts out less than is asked" + (
-            " (" + ", ".join(f"{s} {i}" for s, i in lim) + ")" if lim else ", nothing holds it")
-    else:                                     # none
-        out["reason"] = why or (f"nothing takes {item} out of it" if item else
-                                "no carrier leads into it")
-    return out
-
-
-def _unplaced(ctx, row):
-    """The ends of a row the layout does not hold: (drivers, short consumers). No route feeds a
-    machine that is not placed, or carries from one."""
-    flat, lg = ctx.flat, ctx.rr.lg
-
-    def gone(k):
-        m = flat.machines.get(k)
-        return m is not None and not m.extra.get("port") and (k, "") not in lg.nodes
-    drv = [k for k, i in flat.nets[row["net"]].drivers if i == row["item"]]
-    return ([k for k in drv if gone(k)] if drv and all(gone(k) for k in drv) else [],
-            [k for k in row["short"] if gone(k)])
-
-
-def _holds(ctx, nid):
-    flow = ctx.rr.res.flow.get(nid, {})
-    return {i: round(x, 2) for i, x in sorted(flow.items(), key=lambda kv: -kv[1]) if x > 1e-6}
-
-
-def _where(ctx, nid):
-    n = ctx.g.nodes.get(nid[0])
-    return [round(n.x, 1), round(n.y, 1)] if n is not None else None
-
-
-def _element(ctx, nid):
-    rr = ctx.rr
-    node = rr.lg.nodes[nid]
-    kind = {"lane": "lane", "splitter": "splitter", "inserter": "hand"}.get(node.kind, node.kind)
-    req, cap = rr.at(nid)
-    return {"kind": kind, "key": nid[0], "lane": nid[1], "name": node.name,
-            "pos": _where(ctx, nid), "required": round(req, 3), "carries": round(cap, 3)}
-
-
-def _upstream(ctx, row):
-    """[(net, item)] whose shortfall starves a driver of the row's net."""
-    flat, rr = ctx.flat, ctx.rr
-    out = []
-    for k, i in flat.nets[row["net"]].drivers:
-        if i != row["item"] or (k, "") not in rr.machines:
-            continue
-        u, nominal = rr.util(k), rr.model.util.get(k, 1.0)
-        if u is None or u >= nominal - 1e-3:
-            continue
-        for side, it in rr.res.limits((k, "")):
-            if side == "in":
-                for n in flat._in_hold.get((k, it), ()):
-                    if (n, it) not in out:
-                        out.append((n, it))
-    return out
-
-
-def classify(ctx, row, lane_nets):
-    """Fill in a row's bounds and verdict. An unbounded ask (a sink without a rate fed without
-    end) that got nothing counts as a token 0.001/s: any route that carries at all clears it."""
-    def fin(a):
-        return 1e-3 if a == INF else a
-    asked = fin(row["asked"])
-    cons = [(k, fin(a), g) for k, a, g in row.get("consumers", ())]
-    if row["basis"] == "port":
-        row.update(bounds={"port": row["got"]}, verdict="design", by="port",
-                   number=row["got"], binding=None,
-                   note="a sealed module's port asked past its declared width")
-        return row
-    net, item = row["net"], row["item"]
-    src, src_why = _source(ctx, net, item)
-    # sink: the short consumers each, then the drivers together against the whole ask
-    sink, sink_why, worst, sink_of = INF, "", INF, asked
-    for k, a, _g in cons:
-        if k not in row["short"] or a <= 1e-9:
-            continue
-        h, why = ctx.hands(k, "in")
-        if h / a < worst:                    # the tightest short consumer, against its own ask
-            worst, sink, sink_of = h / a, h, a
-            sink_why = f"consumer {k} asks {a:.2f}: {why}"
-    drv = 0.0
-    for k, i in ctx.flat.nets[net].drivers:
-        if i != item:
-            continue
-        h, _why = ctx.hands(k, "out")
-        drv += h
-    if drv / max(asked, 1e-9) < worst:
-        worst, sink, sink_of = drv / max(asked, 1e-9), drv, asked
-        sink_why = f"the drivers' hands {drv:.2f}"
-    # corridor: from the drivers' reach to the short consumers'
-    rate, tier = _belt_rate(ctx, net)
-    want = asked                             # the whole ask may have to cross the line
-    need = max(1, math.ceil(want / rate - 1e-9))
-    srcs, dsts = set(), set()
-    known = True
-    for k, i in ctx.flat.nets[net].drivers:
-        if i == item:
-            t = ctx.reach(k, True)
-            known &= t is not None
-            srcs |= t or set()
-    for k in row["short"]:
-        t = ctx.reach(k, False)
-        known &= t is not None
-        dsts |= t or set()
-    if not known or not srcs or not dsts:
-        corridor, cor_why, cor_full = INF, "n/a: an end has no tiles to cut by", False
-    else:
-        p = ctx.paths(srcs, dsts, need)
-        corridor = INF if p == INF else p * rate
-        cor_full = p == INF or p >= need
-        cor_why = "next to each other" if p == INF else \
-            f"{p} free belt paths x {rate:.1f} ({tier})" + (" (enough; not cut further)"
-                                                         if cor_full else "")
-    bounds = {"source": src, "sink": sink, "corridor": corridor}
-    row["bounds"] = {k: (None if v == INF else round(v, 3)) for k, v in bounds.items()}
-    row["why"] = {"source": src_why, "sink": sink_why, "corridor": cor_why}
-    row["corridor_full"] = cor_full
-    row["sink_of"] = round(sink_of, 3)
-    # each bound against what it bounds: the source and the drivers' hands the whole ask, a
-    # consumer's hands its own ask, the corridor what the short consumers ask
-    ratios = {"source": src / max(asked, 1e-9), "sink": worst,
-              "corridor": INF if cor_full else corridor / max(want, 1e-9)}
-    low = min(ratios, key=lambda k: ratios[k])
-    if ratios[low] < SLACK:
-        row.update(verdict="design", by=low, number=round(bounds[low], 3), binding=None)
-        return row
-    gone_d, gone_c = _unplaced(ctx, row)
-    if gone_d or gone_c:
-        what = ("its drivers " + ", ".join(gone_d[:3]) if gone_d else
-                "its consumers " + ", ".join(gone_c[:3]))
-        row.update(verdict="design", by="not placed", number=None, binding=None,
-                   reason=f"{what} stand nowhere in the layout: no route can reach them")
-        return row
-    if net in ctx.failed:
-        row.update(verdict="router", by="not routed", number=None, binding=None,
-                   reason=f"the router failed the net: {str(ctx.failed[net])[:140]}")
-        return row
-    nid = _binding(ctx, row)
-    if nid is not None:
-        el = _element(ctx, nid)
-        if not nid[0].startswith("~"):
-            row.update(verdict="design", by="designed carrier", number=el["carries"],
-                       binding=el)
-            return row
-        row.update(verdict="router", by=el["kind"], number=el["carries"], binding=el)
-        return row
-    ups = _upstream(ctx, row)
-    if ups:
-        row.update(verdict="router", by="upstream", number=None, binding=None,
-                   upstream=[list(u) for u in ups], taken=_taken(ctx, ups))
-        return row
-    if net in lane_nets:
-        row.update(verdict="router", by="wrong lane", number=None, binding=None,
-                   note=lane_nets[net])
-        return row
-    chain, ends, stop, out_item = _backs_up(ctx, row)
-    if chain and ends:
-        row.update(verdict="router", by="output backs up", number=None, binding=None,
-                   chain=chain, upstream=[list(u) for u in ends], taken=_taken(ctx, ends),
-                   note="its consumers stand because their output has nowhere to go; the end "
-                   "of the chain is the last machine named")
-        return row
-    if chain:
-        # the chain ends where the output stops, not at a machine short of an input: that
-        # place is the root (an element with its tile, or the design's reason)
-        last = chain[-1].split(" (")[0]
-        named = _named(ctx, stop or ("none", (last, "")), out_item)
-        row.update(verdict=named["verdict"], by="output stops", number=None,
-                   binding=named["binding"], stop=named["stop"], reason=named["reason"],
-                   chain=chain, note="its consumers stand because their output has nowhere "
-                   "to go; the binding is where that output stops")
-        return row
-    other = _other_input(ctx, row)
-    if other:
-        row.update(verdict="router", by="held by another input", number=None, binding=None,
-                   upstream=[list(u) for u in other], taken=_taken(ctx, other),
-                   note="its consumer waits on another input, so it takes none of this one")
-        return row
-    # nothing binds on the way in: where the item is (the lane graph walked up from each short
-    # consumer); a connector at capacity is the first choice among them
-    stops = []
-    for k in row["short"]:
-        st = _origin(ctx, k, item)
-        if st is not None:
-            stops.append(st)
-    order = {"full": 0, "taken": 1, "driver": 2, "start": 3, "none": 4}
-    stops.sort(key=lambda t: (order.get(t[0], 9), str(t[1])))
-    stop = stops[0] if stops else ("none", (row["short"][0], "") if row["short"] else None)
-    if stop[1] is None or stop[1] not in ctx.rr.lg.nodes:
-        row.update(verdict="router", by="nothing at capacity", number=None, binding=None,
-                   note="no connector into it is full and the lane graph holds no end of it")
-        return row
-    named = _named(ctx, stop, item)
-    by = {"full": "full of other items", "taken": "taken upstream", "start": "no feed",
-          "driver": "driver short", "none": "no way in"}[stop[0]]
-    row.update(verdict=named["verdict"], by=by, binding=named["binding"], stop=named["stop"],
-               reason=named["reason"],
-               number=named["binding"]["carries"] if stop[0] == "full" else None)
-    return row
-
-
-def _resolve(rows):
-    """A row starved upstream takes the verdict of the upstream row it names, when that row is
-    here (a design bound upstream is a design bound here)."""
-    by = {(r["net"], r["item"]): r for r in rows}
-    for _ in range(4):
-        for r in rows:
-            if r.get("by") not in ("upstream", "output backs up", "held by another input") or \
-                    r.get("via"):
-                continue
-            for u in r.get("upstream", ()):
-                if tuple(u) in {tuple(t) for t in r.get("taken", ())}:
-                    r["verdict"], r["by"] = "design", "upstream share"
-                    r["via"] = (f"{u[0]}:{u[1]} reaches its consumers in full, but those ahead "
-                                "run above nominal and take this driver's share")
-                    break
-                up = by.get(tuple(u))
-                if up is None or up is r or (up.get("by") in (
-                        "upstream", "output backs up", "held by another input")
-                        and not up.get("via")):
-                    continue
-                r["verdict"] = up["verdict"]
-                r["via"] = f"{u[0]}:{u[1]} ({up['verdict']}-bound by {up['by']})"
-                if up.get("binding"):
-                    r["binding"] = up["binding"]
-                break
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from fkcore import flowcut                                          # noqa: E402
+from fkcore.flowcut import (FOLLOW, INF, SLACK, Short, bounds, cut,  # noqa: E402,F401
+                            design_asks, follows, headline, headline_text, is_short,
+                            judge_unit, line, named, short_of, short_rows)
 
 
 def analyse(flat, lay, cat, rr=None, checks=None, bounds=None, name=None, margin=4, failed=None):
-    """-> [row] of every shortfall of a routed layout, classified (see the module's doc).
-    ``failed``: {net: why} the router failed (``RouteResult.failed``); a short row of such a
-    net says so."""
-    from fkcore import routed
-    if rr is None:
+    """-> [row] of every shortfall of a routed layout, classified (``flowcut``'s doc): the
+    ``Short``s of the whole layout's judge, each as its row. ``failed``: {net: why} the router
+    failed (``RouteResult.failed``); a short row of such a net says so."""
+    judge = judge_unit(flat, lay, cat, None, None, bounds=bounds, margin=margin, failed=failed,
+                       name=name, rr=rr, checks=checks)
+    return [s.row for s in judge.shorts if s.port is None]
+
+
+# -- the check: unit judge against whole-layout judge, on the bench's jobs -------------------------
+_SAME = ("net", "item", "basis", "asked", "got", "verdict", "by")
+
+
+def _best(fn, repeat):
+    best, out = None, None
+    for _ in range(max(1, repeat)):
+        t0 = time.perf_counter()
+        out = fn()
+        dt = time.perf_counter() - t0
+        best = dt if best is None else min(best, dt)
+    return best, out
+
+
+def check_job(job, cat, repeat=3, verbose=False, echo=print):
+    """Route one bench job and compare its judges -> {job, whole_ms, units: [{unit, ms,
+    classify_ms, rows, same}], differs: [text]}."""
+    from fkcore import expand, lang, route, routed
+    from fkcore.elaborate import elaborate
+    f = lang.parse(job.text, f"{job.name}.fk")
+    flat = elaborate(f, dict(f.modules), cat, job.name)
+    lay, _notes = expand.expand_factory(flat, cat)
+    r = route.route_layout(flat, lay, cat, bounds=job.bounds)
+    lay = r.layout
+
+    def whole():
         rr = routed.solve(flat, lay, cat)
-    if checks is None:
-        _lines, checks = routed.report(rr, name)
-    ctx = _Ctx(flat, lay, cat, rr, bounds, margin)
-    ctx.failed = dict(failed or {})
-    lane_nets = {}
-    for c in checks:
-        if c.code == "WRONG-LANE":
-            m = re.search(r"net (\S+)$", str(c.where))
-            if m:
-                lane_nets.setdefault(m.group(1), c.msg[:140])
-    rows = short_rows(flat, rr, checks, cat)
-    for row in rows:
-        classify(ctx, row, lane_nets)
-    _resolve(rows)
-    out = []
-    for r in rows:
-        out.append({k: (round(v, 3) if isinstance(v, float) and v != INF else v)
-                    for k, v in r.items() if k != "consumers"})
+        _lines, checks = routed.report(rr, job.name)
+        return analyse(flat, lay, cat, rr=rr, checks=checks, bounds=job.bounds,
+                       failed=r.failed)
+    t_whole, rows = _best(whole, repeat)
+    out = {"job": job.name, "whole_ms": round(t_whole * 1e3, 1), "units": [], "differs": []}
+    for unit in [""] + sorted(flat.sealed):
+        def one(unit=unit):
+            return judge_unit(flat, lay, cat, None, unit, name=job.name, failed=r.failed,
+                              bounds=job.bounds if not unit else None)
+        t_unit, judge = _best(one, repeat)
+        t0 = time.perf_counter()
+        mine = judge.rows
+        t_class = time.perf_counter() - t0
+        if unit:
+            theirs = [x for x in rows if x["net"] in judge.nets]
+            a = [tuple(x.get(k) for k in _SAME) for x in mine]
+            b = [tuple(x.get(k) for k in _SAME) for x in theirs]
+        else:
+            theirs, a, b = rows, mine, rows
+        same = a == b
+        if not same:
+            out["differs"].append(f"{job.name} unit {unit or '(top)'}: {len(mine)} rows against "
+                                  f"{len(theirs)}")
+            for x in mine:
+                if x not in theirs:
+                    out["differs"].append(f"  unit : {line(x)}")
+            for x in theirs:
+                if x not in mine:
+                    out["differs"].append(f"  whole: {line(x)}")
+        out["units"].append({"unit": unit, "ms": round(t_unit * 1e3, 1),
+                             "classify_ms": round(t_class * 1e3, 1), "rows": len(mine),
+                             "ports": len(judge.port_rows), "same": same})
+        if verbose:
+            echo(f"    unit {unit or '(top)'}: {t_unit * 1e3:.1f} ms, {len(mine)} rows, "
+                 f"{len(judge.port_rows)} boundary rows")
+            for s in judge.shorts:
+                echo(f"      {s.text}")
+                if not s.follows and not s.via:
+                    for el in cut(judge, s.net, s.item)[:3]:
+                        echo(f"        cut: {el.kind} {el.node[0]}"
+                             f"{'.' + el.node[1] if el.node[1] else ''} @{el.tile} asked "
+                             f"{el.asked:.2f} carries {el.carries:.2f} ({el.why}; {el.own})")
+                    b = bounds(judge, s.net, s.item)
+                    echo("        bounds: " + ", ".join(
+                        f"{k} {'inf' if v == INF else f'{v:.2f}'}" for k, v in b.items())
+                        + f" of {b.asked:.2f}" + (f"; binds: {b.binding}" if b.binding else ""))
     return out
 
 
-# -- text -----------------------------------------------------------------------------------------
-def _el_text(b):
-    pos = f" @({b['pos'][0]:g},{b['pos'][1]:g})" if b.get("pos") else ""
-    return f"{b['kind']} {b['key']}{'.' + b['lane'] if b['lane'] else ''}{pos}"
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="the unit judge against the whole-layout judge, "
+                                 "on the bench's jobs")
+    ap.add_argument("jobs", nargs="*")
+    ap.add_argument("-v", "--verbose", action="store_true", help="each unit's rows and cuts")
+    ap.add_argument("--repeat", type=int, default=3, help="time each judge this often, keep "
+                    "the best (default 3)")
+    a = ap.parse_args(argv)
+    sys.path.insert(0, HERE)
+    import route_bench
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+    names = {j.name for j in route_bench.JOBS}
+    unknown = [n for n in a.jobs if n not in names]
+    if unknown:
+        ap.error(f"no job {', '.join(unknown)}")
+    bad, slow = [], []
+    print(f"{'job':<18} {'whole':>8}  units (ms to judge; the top level first)")
+    for job in route_bench.JOBS:
+        if a.jobs and job.name not in a.jobs:
+            continue
+        res = check_job(job, cat, a.repeat, a.verbose)
+        units = res["units"]
+        top, rest = units[0], units[1:]
+        tail = f"top {top['ms']:.1f}"
+        if rest:
+            tail += (f"; {len(rest)} sealed: worst {max(u['ms'] for u in rest):.1f}, "
+                     f"sum {sum(u['ms'] for u in rest):.1f}")
+        tail += f"; rows {top['rows']}" + ("" if all(u["same"] for u in units) else "  DIFFERS")
+        print(f"{res['job']:<18} {res['whole_ms']:>6.1f}ms  {tail}")
+        bad += res["differs"]
+        limit = 500.0 if job.name == "mall_cell" else 50.0
+        worst = max(u["ms"] for u in units)
+        if worst > limit:
+            slow.append(f"{job.name}: {worst:.1f} ms (the limit {limit:g})")
+    for b in bad:
+        print(b)
+    print(f"\n{'0 rows differ' if not bad else 'rows differ'}; "
+          + (f"over the time limit: {'; '.join(slow)}" if slow else "every unit judge inside "
+             "its time (50 ms; mall_cell 500 ms)"))
+    return 1 if bad else 0
 
 
-def _holds_text(b):
-    h = b.get("holds")
-    return " (holds " + ", ".join(f"{i} {x:g}" for i, x in h.items()) + ")" if h else ""
-
-
-def named(row):
-    """A row says what binds it: a bound with its number, an element with its tile, the row it
-    follows, or a reason in words. The gate counts the router-bound roots that do not."""
-    if row.get("binding") or row.get("reason") or row.get("via") or row.get("upstream"):
-        return True
-    return row.get("verdict") == "design" and (row.get("number") is not None
-                                               or row.get("by") == "port")
-
-
-def line(row):
-    """One row as text."""
-    what = f"{row['net']}:{row['item']}" if row["item"] else row["net"]
-    head = f"{what} {row['got']:.2f}/{row['asked']:.2f}"
-    if row["basis"] == "nominal":
-        head += " (nominal)"
-    if row["verdict"] == "design":
-        if row["by"] == "designed carrier":
-            b = row["binding"]
-            tail = (f"design-bound: designed {b['kind']} {b['key']}{'.' + b['lane'] if b['lane'] else ''}"
-                    f" carries {b['carries']:.2f}/s of {b['required']:.2f}")
-        elif row["by"] == "port":
-            tail = f"design-bound: port width {row['number']:.2f}/s"
-        elif row.get("reason"):
-            b = row.get("binding")
-            tail = f"design-bound: {row['by']}: " + (
-                f"designed {_el_text(b)} {row['reason']}" + _holds_text(b) if b else row["reason"])
-            if row.get("chain"):
-                tail += ": " + " -> ".join(row["chain"][:5]) + (" ..." if len(row["chain"]) > 5
-                                                                else "")
-        elif row["by"] == "upstream" or row.get("number") is None:
-            # starved upstream of a row that is design-bound (``_resolve``): no number of its own
-            tail = f"design-bound: {row['by']}" + (f", via {row['via']}" if row.get("via") else "")
-        else:
-            tail = f"design-bound: {row['by']} {row['number']:.2f}/s ({row['why'][row['by']]})"
-    else:
-        b = row.get("binding")
-        if row.get("reason") and b:
-            tail = f"router-bound: {row['by']}: {_el_text(b)} {row['reason']}" + _holds_text(b)
-        elif row.get("reason"):
-            tail = f"router-bound: {row['by']}: {row['reason']}"
-        elif b:
-            pos = f" @({b['pos'][0]:g},{b['pos'][1]:g})" if b.get("pos") else ""
-            el = f"{b['kind']} {b['key']}{'.' + b['lane'] if b['lane'] else ''}{pos}"
-            if row["by"] == "full of other items":
-                tail = (f"router-bound: {el} full at {b['carries']:.2f}/s of "
-                        + ", ".join(f"{i} {x:g}" for i, x in b["holds"].items()))
-            elif row["by"] == "used up upstream":
-                tail = (f"router-bound: used up upstream, last seen on {el} ("
-                        + ", ".join(f"{i} {x:g}" for i, x in b["holds"].items()) + ")")
-            else:
-                tail = (f"router-bound: {el} carries {b['carries']:.2f}/s of "
-                        f"{b['required']:.2f} required")
-        else:
-            tail = f"router-bound: {row['by']}"
-        if row.get("chain"):
-            tail += ": " + " -> ".join(row["chain"][:5]) + (" ..." if len(row["chain"]) > 5
-                                                            else "")
-        if row.get("via"):
-            tail += f" via {row['via']}"
-        elif row.get("upstream"):
-            tail += " (" + ", ".join(f"{n}:{i}" for n, i in row["upstream"]) + ")"
-    if row.get("bounds") and row["basis"] != "port":
-        bd = row["bounds"]
-        cor = bd["corridor"]
-        cw = row["why"]["corridor"]
-        cor = ("n/a" if cw.startswith("n/a") else "adjacent" if cw.startswith("next") else
-               "inf") if cor is None else (f">={cor:.1f}" if row.get("corridor_full") else
-                                         f"{cor:.1f}")
-        tail += (f"; bounds source {_fmt(bd['source'] if bd['source'] is not None else INF)}, "
-                 f"sink {_fmt(bd['sink'] if bd['sink'] is not None else INF)}"
-                 + (f" (of {row['sink_of']:.2f})" if bd["sink"] is not None else "")
-                 + f", corridor {cor}")
-    return f"{head}  {tail}"
-
-
-#: a row that follows from another row (a chain behind a root shortfall), counted apart
-FOLLOW = ("upstream", "upstream share", "output backs up", "held by another input")
-
-
-def follows(row):
-    return row.get("by") in FOLLOW
-
-
-def headline(groups):
-    """Over [rows] per job: {full, of, design, router, design_follow, router_follow}: the jobs
-    at full rate, and the root shortfalls (a bound, or the element at capacity) apart from the
-    rows that only follow from another (a chain starved or backed up behind a root)."""
-    out = {"full": sum(1 for rows in groups if not rows), "of": len(groups), "design": 0,
-           "router": 0, "design_follow": 0, "router_follow": 0, "unnamed": 0}
-    for rows in groups:
-        for r in rows:
-            out[r["verdict"] + ("_follow" if follows(r) else "")] += 1
-            if r["verdict"] == "router" and not follows(r) and not named(r):
-                out["unnamed"] += 1               # a router-bound root that names nothing
-    return out
-
-
-def headline_text(h, what="jobs"):
-    return (f"{h['full']}/{h['of']} {what} at full rate; root shortfalls: {h['design']} "
-            f"design-bound, {h['router']} router-bound; following from them: "
-            f"{h['design_follow']} design, {h['router_follow']} router; router-bound roots "
-            f"that name no element: {h.get('unnamed', 0)}")
+if __name__ == "__main__":
+    sys.exit(main())
