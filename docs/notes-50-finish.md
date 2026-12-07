@@ -1080,12 +1080,12 @@ Hosts in production: other nets' carriers, template belts, the shared hand. Buil
 
 - before (7147a7c): 19/19 routed and connected, 14/19 at full rate, 11.7 s of 97 s; root
   shortfalls 3 design-bound, 1 router-bound, 16 following.
-- after: 19/19 routed and connected, 14/19 at full rate, 9.2 s of 97 s (9 to 12.5 s over
-  four runs); the same shortfall line.
+- after: 19/19 routed and connected, 14/19 at full rate, 8.0 s and 9.2 s of 97 s in two
+  runs of the final code; the same shortfall line.
 - carriers that moved: drills 54 -> 51 (fuel joins the smelter row's feed belt from the
   side), row12 220 -> 201 (gear rides copp's belt and nine of its hands), mall_cell 158 ->
-  161 (cio rides fee's belt). row12 takes 2.3 to 2.9 s of its 5 (1.8 before); one run under
-  load read 4.93.
+  161 (cio rides fee's belt). row12 takes 2.0 and 2.35 s of its 5 in those two runs (2.23
+  before); before `tighten` skipped a net whose ground had not moved, one run read 4.93.
 
 ### What the test stage should show
 
