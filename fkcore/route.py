@@ -209,6 +209,11 @@ def _progress(attempt, k, order, net, promo=False, which=None):
              f"{len(order)} ({net})")
 
 
+#: ``NetJob.straight`` of a net the source declares straight (5.0, D4: `net NAME straight:`):
+#: truthy as a stack cell's is, and the lane job is its only search (no bent route after it)
+STRAIGHT_NET = "net"
+
+
 @dataclass
 class NetJob:
     net: str
@@ -1806,6 +1811,9 @@ def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
             plan, why = _lane_job(cat, job, blocked, spans, box, limit, fit=fit, straight=True)
             if plan is not None:
                 return plan, why
+        if job.straight == STRAIGHT_NET:
+            # 5.0 (D4): the source says straight, so no other shape is tried
+            return None, f"no straight route (net {job.net} straight): {why}"
     how = None
     if _lane_later(job):
         plan, how = old(cat, job, blocked, spans, clear, box, limit)
@@ -4184,7 +4192,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  group_max=None, first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
-                 costs=None, standing=None) -> Routed:
+                 costs=None, standing=None, manual=()) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -4202,7 +4210,9 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     3.0, the build script's routing policy: ``group_budget`` / ``group_max`` (GROUP_BUDGET,
     GROUP_MAX; a budget of 0 lays every net once and alone), ``first``: net names or patterns
     (``fnmatch``, ``mall/*``) laid first, in that order; ``skip``: nets or patterns the router
-    leaves to the player (reported ``manual``, never a failure). ``memo``: the last build's
+    leaves to the player (reported ``manual``; a failure only where carriers of the player's
+    stand for it and the judge finds them at fault), ``manual``: the nets a net file leaves to
+    the player the same way (``status: manual``). ``memo``: the last build's
     ``Routed.memo``; a net in it whose ends and ground are as they were then is not searched again
     (it fails with its last reason), unless ``again`` (names or patterns) names it.
 
@@ -4236,7 +4246,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
                   keep=frozenset(keep or ()), stale=dict(stale or {}),
-                  regions=tuple(regions or ()))
+                  regions=tuple(regions or ()), manual=tuple(manual or ()))
     from . import ribbons as ribmod
     from . import fluid_route as fluidmod
     saved_ug, saved_m2m, saved_pipe = ribmod._UG, _M2M, list(fluidmod._LAY)
@@ -4597,8 +4607,15 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                   blocked=(), patch=None, group_budget=None, group_max=None, first=(),
                   skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
                   seeds=None, retry="changed", store=None, keep=frozenset(),
-                  stale=None, regions=()) -> Routed:
+                  stale=None, regions=(), manual=()) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
+
+    5.0 (PLAN-ROUTER step 6, one contract): a net whose carriers are in ``lay`` already (a held
+    or manual net file's, a route outside ``route --area``) is not searched, and it is judged
+    as a route laid this run is (``_judge``: it joins its placed ends, leaks into no other net,
+    its underground ends pair). One at fault fails with the judge's reason, its carriers
+    standing as they are. ``manual``: the nets whose net file leaves them to the player
+    (``status: manual``), reported as the ones ``skip`` names are.
 
     The nets route per compile unit (PLAN-3.0 §4): each sealed module's own nets on their own,
     innermost first, then the rest. FK_NEGOTIATE=1 (3.0.1): a unit's nets are negotiated
@@ -4623,6 +4640,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     for name, job in js.items():                      # 2.0.49: a stack cell's nets go straight first
         job.straight = any(name.startswith(f"{p}/") and name.count("/") > p.count("/") + 1
                            for p in getattr(flat, "stacks", {}))
+        # 5.0 (D4): `net NAME straight:` in the source, a constraint the search honours
+        if any(getattr(flat.nets.get(m), "straight", False)
+               for m in fkpmod.net_names(name) or [name]):
+            job.straight = STRAIGHT_NET
     terrain = frozenset(tuple(t) for t in blocked)
     region_of = _region_ground(flat, js, regions)
     have = {e.owner[1:] for e in lay.entities.values() if e.owner.startswith("~")}
@@ -4739,9 +4760,13 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                                                    net_frames, hold=retry != "always",
                                                    keep_all=keep, stale=stale)
         todo += [n for n in again if js[n].skip is None and not js[n].fluid]
-    kept = sorted(n for n in js if n in have or n in standing)
+    # 5.0 step 6: a net left to the player (route --skip, or its net file says manual) whose
+    # carriers are on the layout is manual still, not kept: laid as they are and judged
+    by_file = frozenset(manual)
+    yours = {n for n in js if n in have and (_named(n, skip) or n in by_file)}
+    kept = sorted(n for n in js if (n in have and n not in yours) or n in standing)
     # 3.0: the nets the build script leaves to the player (route --skip)
-    manual = sorted(n for n in todo if _named(n, skip))
+    manual = sorted({n for n in todo if _named(n, skip) or n in by_file} | yours)
     todo = [n for n in todo if n not in manual]
     # 3.1.4: a sealed unit's fluid nets are laid with the unit, in its frame, as its belts are
     # (PLAN-3.0 §4's "not done": every fluid net went to one whole-world pass after the belts,
@@ -4752,7 +4777,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     fluid_abut = _fluid_plugin()
     for n in sorted(js, key=fkpmod.natural_key):
         if js[n].fluid and n not in have and n not in kept and js[n].skip is None:
-            if _named(n, skip):
+            if _named(n, skip) or n in by_file:
                 manual.append(n)              # the build script leaves it (route --skip)
                 continue
             # 3.1.5: two fluid ports that meet on one edge (a Stack's cells) lay nothing, as two
@@ -5486,6 +5511,28 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         known[net] = was
         failed[net] = unsearched(net, was["why"])
     failed.update(held)
+    # 5.0 step 6: the routes that were on the layout before this step (held, manual, outside
+    # route --area) get the judge a route laid this run gets, on the layout as it is now. They
+    # are judged after the nets of this run, so a leak between the two is the standing one's
+    # only where the repair above left it
+    planted = {}
+    stand = [n for n in sorted(js, key=fkpmod.natural_key)
+             if n in have and n not in failed and not js[n].fluid and js[n].skip is None]
+    if stand:
+        count = {}
+        for e in new.entities.values():
+            if e.owner.startswith("~"):
+                count[e.owner[1:]] = count.get(e.owner[1:], 0) + 1
+        for net, (why, _tiles) in _judge(flat, new, cat, stand, js).items():
+            planted[net] = why
+            if net not in manual:
+                failed[net] = (f"{why}; its {count.get(net, 0)} carriers were laid before this "
+                               "route step (a held net, or one outside route --area) and "
+                               "stand as they are: nothing of it was searched")
+            else:
+                failed[net] = (f"{why}; its {count.get(net, 0)} carriers are yours (a manual "
+                               "net) and stand as they are")
+        kept = [n for n in kept if n not in planted]
     # the fluid nets outside every sealed unit (3.1.4: a unit's own are laid with the unit)
     fluid_todo = sorted(n for n in js if js[n].fluid and n not in have and n not in kept
                         and js[n].skip is None and n not in manual and n not in abut
@@ -5545,7 +5592,13 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         elif job.skip:
             lines.append(f"skipped   {net}: {job.skip}")
         elif net in manual:
-            lines.append(f"manual    {net}: the build script leaves it to you (route --skip)")
+            who = ("the build script leaves it to you (route --skip)" if _named(net, skip)
+                   else "its net file leaves it to you (status: manual)")
+            if net in planted:
+                who += f"; FAILED: {failed[net]}"
+            elif net in have:
+                who += "; your carriers stand and join its ends"
+            lines.append(f"manual    {net}: {who}")
         elif net in added and job.fluid:
             lines.append(f"routed    {net}: {how[net]}")
         elif net in added:
