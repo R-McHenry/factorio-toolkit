@@ -3362,7 +3362,7 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
         for e in patch[net]:
             del new.entities[e.key]
     standing = sorted(n for n in patch if n not in faulty)
-    patched, again, held = {}, {}, {}
+    patched, again, held, laid = {}, {}, {}, {}
     pending = {n: patch[n] for n in faulty}
     # 54-presearch: each patch judges on the graph of the ground around its net (``_Near``), not
     # of the whole layout. The ground is the layout with what stands, plus the routes still
@@ -3463,6 +3463,43 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
         idx.add(got)
         index(got)
         patched[net] = how
+        laid[net] = got
+    # review, rides after a re-lay (never-mix[2], empirical[0]): a net judged whole above may
+    # have been whole on carriers of a net laid again since (a rider on its host's belt and
+    # hand). Each that stands or was patched is judged again on the ground as it is now; one
+    # left apart is laid again too, with the nets it lost named
+    gone = {n: patch[n] for n in again}
+    while gone:
+        g = connectmod.graph(new, cat, _ports(flat))
+        rep = connectmod.connect(g, cat, table)
+        lost = {}
+        for net in [*standing, *patched]:
+            if js[net].fluid or js[net].skip:
+                continue
+            apart = []
+            for m in fkpmod.net_names(net):
+                drivers, consumers = _ends_of(flat, table, js[net], g, net=m)
+                r = rep.nets.get(m)
+                apart += [(d, c) for d, c in (r.unreached if r else ())
+                          if d in drivers and c in consumers]
+            if apart:
+                hosts = sorted(h for h, ents in gone.items()
+                               if any(set(fkpmod.net_names(net)) & set(fkpmod.net_names(
+                                   e.attrs.get("net"))) for e in ents)) or sorted(gone)
+                lost[net] = (f"its committed route does not join {apart[0][0]} -> {apart[0][1]} "
+                             f"once {', '.join(hosts)} {'is' if len(hosts) == 1 else 'are'} laid "
+                             f"again (it rode {hosts[0] + chr(39) + 's' if len(hosts) == 1 else 'their'}"
+                             f" carriers)")
+        gone = {}
+        for net, why in sorted(lost.items()):
+            ents = laid.pop(net, None) or patch[net]
+            for e in ents:
+                new.entities.pop(e.key, None)
+            if net in standing:
+                standing.remove(net)
+            patched.pop(net, None)
+            again[net] = why
+            gone[net] = ents
     return standing, patched, again, held
 
 

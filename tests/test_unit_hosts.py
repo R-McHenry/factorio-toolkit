@@ -426,6 +426,24 @@ class BuildTest(unittest.TestCase):
         checks = self.build(again="cu_", to="report_checks")
         self.assertIn("2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL", checks)
 
+    def test_a_host_laid_again_in_the_route_step_takes_its_rider(self):
+        """Review (never-mix[2], empirical[0]): the host is pinned when the route step starts and
+        found stale inside it (a new consumer its growth can't join without a SPILL): it is laid
+        again, on other tiles. Its rider was reported ``kept`` with ``0 failed`` while its belt
+        pointed into bare ground and its hand picked from an empty tile."""
+        said = self.build()
+        self.assertIn("shared    cu_: rides fe_'s belt", said)
+        with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
+            fh.write(RIDE.format(consumer=CABLE).replace(
+                "net fe_: fe -> g", "box  = Chest<provider> @(12, 7)\nnet fe_: fe -> g, box"))
+        checks = self.build(to="report_checks")       # one build: a third would mend it
+        with open(os.path.join(self.out, "route.txt"), encoding="utf-8") as fh:
+            said = fh.read()
+        self.assertIn("stale     fe_: routed again", said)
+        self.assertNotIn("kept      cu_", said)
+        self.assertIn("0 failed", said.splitlines()[1])
+        self.assertIn("2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL", checks)
+
 
 if __name__ == "__main__":
     unittest.main()
