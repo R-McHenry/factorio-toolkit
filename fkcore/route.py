@@ -2438,8 +2438,8 @@ def try_route(flat, lay, cat, a, b, bounds=None, margin=4, blocked=(), limit=600
     js = jobs(flat, lay, cat)
     frames = set()
     for path, rec in lay.insts.items():
-        if rec.kind in ("Literal", "Bus") or path not in flat.insts:
-            continue
+        if rec.kind in ("Literal", "Bus") or path not in flat.insts or path not in flat.sealed:
+            continue                    # 5.0: only a sealed frame blocks (as _route_layout)
         frames |= frame_shape_of(flat, lay, path, cat).tiles()      # 41-hull: the frame's tiles
     w, h = lay.size or (0, 0)
     box = bounds or (0, 0, w + margin, h + margin)
@@ -4792,6 +4792,12 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     sealed = {}                                  # module path -> its frame, for a sealed module
     for path, rec in lay.insts.items():
         if rec.kind in ("Literal", "Bus") or path not in flat.insts:
+            continue
+        if path not in flat.sealed:
+            # 5.0 (Rory 12-06, "the blocking on template frame"): only a sealed module's frame
+            # is a boundary (the designer's, crossed at ports). A template, a machine or an
+            # unsealed module blocks only what it lays, which stands in ``lay`` as entities:
+            # its frame's free tiles are ground for any net of the enclosing frame
             continue
         # 41-hull (H4): the keep-out is the frame's tiles, a polygon's included; what lies in
         # the box outside a polygon is the parent's ground
