@@ -1,0 +1,3693 @@
+{
+ "classes": {
+  "tests.test_burner_row.BurnerRowTest": 0.0,
+  "tests.test_burner_row.LabsFromAChestTest": 0.0,
+  "tests.test_carry.CarryTest": 0.0,
+  "tests.test_carry.PricesTest": 0.0,
+  "tests.test_carry.TreeTest": 0.0,
+  "tests.test_compile_once.CompileOnceTest": 0.0,
+  "tests.test_direct_share.DirectShareTest": 0.0,
+  "tests.test_handopts.ArithmeticTest": 0.0,
+  "tests.test_handopts.AssemblerExtremesTest": 0.0,
+  "tests.test_handopts.RoomTest": 0.0,
+  "tests.test_handopts.SettingsTest": 0.0,
+  "tests.test_lane_goal.LaneGoal": 0.0,
+  "tests.test_lane_goal.Reach": 0.0,
+  "tests.test_lane_growth.GrownTest": 0.0,
+  "tests.test_lane_growth.RoutedOnceTest": 0.0,
+  "tests.test_lane_reroute.RerouteKeepsHands": 0.0,
+  "tests.test_lane_reroute.StemSeesEveryTap": 0.0,
+  "tests.test_lane_state.DropTest": 0.0,
+  "tests.test_lane_state.HostTest": 0.0,
+  "tests.test_lane_state.NativeParityTest": 0.0,
+  "tests.test_lane_state.PairTest": 0.0,
+  "tests.test_lane_state.RandomFieldsTest": 0.0,
+  "tests.test_lane_state.TableTest": 0.0,
+  "tests.test_lane_state.TapTest": 0.0,
+  "tests.test_lane_trace.Contents": 0.0,
+  "tests.test_lane_trace.LaneMix": 0.0,
+  "tests.test_lane_trace.PairJudge": 0.0,
+  "tests.test_lanephys.LaneRows": 0.0,
+  "tests.test_lanes_check.LanesCheckTest": 0.0,
+  "tests.test_lanes_pairs.ClosedSideTest": 0.0,
+  "tests.test_lanes_pairs.ExampleTest": 0.0,
+  "tests.test_lanes_pairs.InserterCatalogTest": 0.0,
+  "tests.test_lanes_pairs.JudgeTest": 0.0,
+  "tests.test_lanes_pairs.ModuleTest": 0.0,
+  "tests.test_lanes_pairs.PatchPairTest": 0.087,
+  "tests.test_lanes_pairs.RatesCommandTest": 0.0,
+  "tests.test_lanes_pairs.RecordTest": 0.0,
+  "tests.test_lanes_pairs.RouteTest": 0.1,
+  "tests.test_lanes_pairs.SourceTest": 0.0,
+  "tests.test_lanes_pairs.WrongLaneTest": 0.0,
+  "tests.test_m2m.BalancerTest": 0.0,
+  "tests.test_m2m.BigTest": 0.0,
+  "tests.test_m2m.GateTest": 0.0,
+  "tests.test_m2m.HourglassTest": 2.609,
+  "tests.test_m2m.LeftTest": 2.45,
+  "tests.test_m2m.MaxflowTest": 0.0,
+  "tests.test_native.NativeParity": 0.0,
+  "tests.test_net_contract.HandEditTest": 0.0,
+  "tests.test_net_contract.ModeBlindTest": 1.023,
+  "tests.test_net_contract.PlantedHeldTest": 4.705,
+  "tests.test_net_contract.PlantedKeptTest": 4.244,
+  "tests.test_net_contract.PlantedManualTest": 5.922,
+  "tests.test_net_contract.PlantedSeededTest": 4.965,
+  "tests.test_net_contract.RepairFrameTest": 0.011,
+  "tests.test_pair_leak.LabFieldTest": 0.0,
+  "tests.test_pair_ports.PairPortsTest": 0.0,
+  "tests.test_ribbons.BundleRouteTest": 0.0,
+  "tests.test_ribbons.ElaborateTest": 0.0,
+  "tests.test_ribbons.NetEachTest": 0.0,
+  "tests.test_ribbons.SearchTest": 0.0,
+  "tests.test_ribbons.SyntaxTest": 0.0,
+  "tests.test_ribbons.TunnelTest": 0.0,
+  "tests.test_ribbons.WideNetTest": 0.0,
+  "tests.test_route.LabKxmTest": 0.0,
+  "tests.test_route.PatchTest": 0.0,
+  "tests.test_route.RedgreenTest": 2.657,
+  "tests.test_route.SeveralDriversTest": 0.0,
+  "tests.test_route.SmallTest": 0.0,
+  "tests.test_route.Spm10Test": 1.144,
+  "tests.test_route_cost.OpenGround": 0.0,
+  "tests.test_route_cost.Prices": 0.0,
+  "tests.test_route_cost.RouteLayout": 0.0,
+  "tests.test_route_cycle.CycleTest": 0.0,
+  "tests.test_route_ground.GroundPartsTest": 0.0,
+  "tests.test_route_guard.FeedGuardTest": 0.0,
+  "tests.test_route_guard.SpansTest": 0.0,
+  "tests.test_route_guard.UndergroundGuardTest": 0.0,
+  "tests.test_route_keep_2074.KeepTest": 0.0,
+  "tests.test_route_policy.FluidBudgetTest": 0.0,
+  "tests.test_route_policy.PolicyTest": 0.0,
+  "tests.test_route_promote.PromoteTest": 0.0,
+  "tests.test_route_review50.DrillsAreNeverLinked": 0.0,
+  "tests.test_route_review50.FitLadder": 0.0,
+  "tests.test_route_review50.PairedPairs": 0.0,
+  "tests.test_route_review50.RouterVersion": 0.0,
+  "tests.test_route_review50.StraightNetsOffTheLanePath": 0.0,
+  "tests.test_route_taps.TapsTest": 0.0,
+  "tests.test_route_units.UnitsTest": 0.0,
+  "tests.test_routed.CircuitRowTest": 0.159,
+  "tests.test_routed.CouplingTest": 0.0,
+  "tests.test_routed.RedgreenRoutedTest": 2.79,
+  "tests.test_router_keep.HistoryTest": 0.0,
+  "tests.test_router_keep.KeepStandingTest": 0.0,
+  "tests.test_router_keep.MovedPortTest": 0.0,
+  "tests.test_router_keep.RenameTest": 0.0,
+  "tests.test_router_keep.StandingPolesTest": 0.0,
+  "tests.test_smelter_array.AutoTest": 0.0,
+  "tests.test_smelter_array.ExampleTest": 0.0,
+  "tests.test_smelter_array.GeometryTest": 0.0,
+  "tests.test_smelter_array.RatesTest": 0.44,
+  "tests.test_stacks.CarryoverTest": 0.0,
+  "tests.test_stacks.ElaborationTest": 0.0,
+  "tests.test_stacks.MosaicTest": 0.0,
+  "tests.test_stacks.RoutingTest": 0.0,
+  "tests.test_steiner_split_tap.SplitTapTest": 0.0
+ },
+ "count": 365,
+ "jobs": 18,
+ "modules": {
+  "test_burner_row": {
+   "load": 0.284,
+   "routes": true,
+   "secs": 0.788,
+   "tests": 6
+  },
+  "test_carry": {
+   "load": 0.008,
+   "routes": true,
+   "secs": 3.202,
+   "tests": 11
+  },
+  "test_compile_once": {
+   "load": 0.013,
+   "routes": true,
+   "secs": 0.494,
+   "tests": 12
+  },
+  "test_direct_share": {
+   "load": 0.136,
+   "routes": true,
+   "secs": 0.326,
+   "tests": 9
+  },
+  "test_handopts": {
+   "load": 0.019,
+   "routes": false,
+   "secs": 0.025,
+   "tests": 18
+  },
+  "test_lane_goal": {
+   "load": 0.338,
+   "routes": true,
+   "secs": 1.528,
+   "tests": 6
+  },
+  "test_lane_growth": {
+   "load": 0.014,
+   "routes": true,
+   "secs": 0.893,
+   "tests": 3
+  },
+  "test_lane_reroute": {
+   "load": 0.004,
+   "routes": false,
+   "secs": 4.071,
+   "tests": 4
+  },
+  "test_lane_state": {
+   "load": 0.016,
+   "routes": false,
+   "secs": 44.105,
+   "tests": 16
+  },
+  "test_lane_trace": {
+   "load": 0.005,
+   "routes": true,
+   "secs": 0.505,
+   "tests": 8
+  },
+  "test_lanephys": {
+   "load": 0.002,
+   "routes": false,
+   "secs": 0.002,
+   "tests": 9
+  },
+  "test_lanes_check": {
+   "load": 0.007,
+   "routes": true,
+   "secs": 0.072,
+   "tests": 8
+  },
+  "test_lanes_pairs": {
+   "load": 0.0,
+   "routes": true,
+   "secs": 0.942,
+   "tests": 30
+  },
+  "test_m2m": {
+   "load": 0.014,
+   "routes": true,
+   "secs": 13.955,
+   "tests": 23
+  },
+  "test_native": {
+   "load": 0.008,
+   "routes": false,
+   "secs": 56.342,
+   "tests": 20
+  },
+  "test_net_contract": {
+   "load": 0.018,
+   "routes": true,
+   "secs": 30.112,
+   "tests": 17
+  },
+  "test_pair_leak": {
+   "load": 0.006,
+   "routes": true,
+   "secs": 0.724,
+   "tests": 2
+  },
+  "test_pair_ports": {
+   "load": 0.013,
+   "routes": true,
+   "secs": 0.078,
+   "tests": 1
+  },
+  "test_ribbons": {
+   "load": 0.014,
+   "routes": true,
+   "secs": 2.141,
+   "tests": 21
+  },
+  "test_route": {
+   "load": 0.016,
+   "routes": true,
+   "secs": 5.289,
+   "tests": 25
+  },
+  "test_route_cost": {
+   "load": 0.011,
+   "routes": true,
+   "secs": 6.009,
+   "tests": 15
+  },
+  "test_route_cycle": {
+   "load": 0.003,
+   "routes": true,
+   "secs": 0.035,
+   "tests": 1
+  },
+  "test_route_ground": {
+   "load": 0.001,
+   "routes": false,
+   "secs": 0.002,
+   "tests": 2
+  },
+  "test_route_guard": {
+   "load": 0.01,
+   "routes": true,
+   "secs": 0.177,
+   "tests": 16
+  },
+  "test_route_keep_2074": {
+   "load": 0.007,
+   "routes": true,
+   "secs": 0.65,
+   "tests": 2
+  },
+  "test_route_policy": {
+   "load": 0.009,
+   "routes": true,
+   "secs": 0.082,
+   "tests": 9
+  },
+  "test_route_promote": {
+   "load": 0.009,
+   "routes": true,
+   "secs": 0.135,
+   "tests": 4
+  },
+  "test_route_review50": {
+   "load": 0.004,
+   "routes": true,
+   "secs": 0.189,
+   "tests": 8
+  },
+  "test_route_taps": {
+   "load": 0.009,
+   "routes": true,
+   "secs": 0.892,
+   "tests": 7
+  },
+  "test_route_units": {
+   "load": 0.007,
+   "routes": true,
+   "secs": 0.051,
+   "tests": 3
+  },
+  "test_routed": {
+   "load": 0.01,
+   "routes": true,
+   "secs": 3.645,
+   "tests": 14
+  },
+  "test_router_keep": {
+   "load": 0.014,
+   "routes": true,
+   "secs": 3.465,
+   "tests": 12
+  },
+  "test_smelter_array": {
+   "load": 0.011,
+   "routes": true,
+   "secs": 1.93,
+   "tests": 10
+  },
+  "test_stacks": {
+   "load": 0.0,
+   "routes": true,
+   "secs": 0.639,
+   "tests": 10
+  },
+  "test_steiner_split_tap": {
+   "load": 0.002,
+   "routes": false,
+   "secs": 0.003,
+   "tests": 3
+  }
+ },
+ "one_process_secs": 184.85722389999137,
+ "parallel_slowdown": 1.0,
+ "smoke": [
+  "tests.test_route_units.UnitsTest.test_negotiation_leaves_a_seeded_net_to_its_seed",
+  "tests.test_route_guard.UndergroundGuardTest.test_the_only_crossing_inside_a_tunnel_of_unknown_type_is_refused",
+  "tests.test_route.SeveralDriversTest.test_a_machine_hands_to_every_neighbour_by_an_inserter",
+  "tests.test_lanes_pairs.ModuleTest.test_a_pair_in_a_module_and_merged",
+  "tests.test_route_promote.PromoteTest.test_a_net_that_routes_promotes_nothing",
+  "tests.test_route_review50.StraightNetsOffTheLanePath.test_a_straight_net_stays_straight_with_the_lane_hub_off",
+  "tests.test_route_promote.PromoteTest.test_the_promoting_pass_takes_the_last_pass_answers",
+  "tests.test_ribbons.WideNetTest.test_more_than_its_belts_carry_is_refused",
+  "tests.test_ribbons.TunnelTest.test_only_the_blocked_belts_go_under",
+  "tests.test_route_policy.PolicyTest.test_each_net_once_with_no_budget",
+  "tests.test_m2m.GateTest.test_without_m2m_nothing_changes",
+  "tests.test_compile_once.CompileOnceTest.test_two_builds_of_an_unchanged_module_reuse_the_entry",
+  "tests.test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again",
+  "tests.test_route_review50.PairedPairs.test_carry_prices_lose_no_paired_pair",
+  "tests.test_lane_trace.PairJudge.test_a_pair_is_not_laid_on_a_feed_that_brings_another_item",
+  "tests.test_router_keep.MovedPortTest.test_a_moved_fluid_port_routes_its_outside_net_again",
+  "tests.test_net_contract.PlantedManualTest.test_the_route_step_leaves_a_manual_net_to_you",
+  "tests.test_burner_row.LabsFromAChestTest.test_a_mixed_belt_into_labs_still_can_clog",
+  "tests.test_carry.PricesTest.test_a_group_is_as_wide_as_its_flow",
+  "tests.test_direct_share.DirectShareTest.test_two_chests_into_two_machines_each_beside_both",
+  "tests.test_handopts.ArithmeticTest.test_cheapest_first",
+  "tests.test_lane_goal.Reach.test_one_side_feed_with_nothing_behind_turns",
+  "tests.test_lane_growth.RoutedOnceTest.test_two_drivers_join_by_a_side_load_not_a_splitter_merge",
+  "tests.test_lane_reroute.StemSeesEveryTap.test_a_tap_met_second_on_a_state_still_ends_the_stem",
+  "tests.test_lane_state.TableTest.test_entry_is_what_fed_uses",
+  "tests.test_lanephys.LaneRows.test_drill_drop",
+  "tests.test_lanes_check.LanesCheckTest.test_a_side_loading_template_is_left_alone",
+  "tests.test_native.NativeParity.test_join_runs_straight_on",
+  "tests.test_pair_leak.LabFieldTest.test_each_pack_forks_to_its_pass_through_before_the_two_meet",
+  "tests.test_pair_ports.PairPortsTest.test_a_paired_pair_between_two_ports_routes_round_corners",
+  "tests.test_route_cost.Prices.test_lines",
+  "tests.test_route_cycle.CycleTest.test_two_nets_that_block_each_other_never_repeat_an_order",
+  "tests.test_route_ground.GroundPartsTest.test_a_nets_own_tiles_are_free_to_it",
+  "tests.test_route_keep_2074.KeepTest.test_a_moved_chest_is_patched_and_its_net_keeps_its_belts",
+  "tests.test_route_taps.TapsTest.test_nothing_read_sizes_in_the_fast_inserter",
+  "tests.test_routed.CouplingTest.test_a_fluid_holds_a_machine_and_an_unbounded_requester_gives_what_it_needs",
+  "tests.test_smelter_array.GeometryTest.test_the_feed_belts_carry_both_nets"
+ ],
+ "smoke_missed": [],
+ "smoke_secs": 7.2,
+ "startup": 0.95,
+ "tests": {
+  "tests.test_burner_row.BurnerRowTest.test_it_lays_out_and_routes": {
+   "cls": "tests.test_burner_row.BurnerRowTest",
+   "module": "test_burner_row",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by steiner hub",
+    "lane search:failed",
+    "lane search:routed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.215,
+   "status": "ok"
+  },
+  "tests.test_burner_row.BurnerRowTest.test_the_rates_count_fuel_and_ore": {
+   "cls": "tests.test_burner_row.BurnerRowTest",
+   "module": "test_burner_row",
+   "paths": [],
+   "secs": 0.007,
+   "status": "ok"
+  },
+  "tests.test_burner_row.LabsFromAChestTest.test_a_mixed_belt_into_labs_still_can_clog": {
+   "cls": "tests.test_burner_row.LabsFromAChestTest",
+   "module": "test_burner_row",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_burner_row.LabsFromAChestTest.test_a_products_belt_into_one_chest_can_clog": {
+   "cls": "tests.test_burner_row.LabsFromAChestTest",
+   "module": "test_burner_row",
+   "paths": [],
+   "secs": 0.006,
+   "status": "ok"
+  },
+  "tests.test_burner_row.LabsFromAChestTest.test_labs_around_a_requester_take_their_packs_by_one_inserter_each": {
+   "cls": "tests.test_burner_row.LabsFromAChestTest",
+   "module": "test_burner_row",
+   "paths": [
+    "direct:routed",
+    "laid by direct"
+   ],
+   "secs": 0.01,
+   "status": "ok"
+  },
+  "tests.test_burner_row.LabsFromAChestTest.test_the_route_step_clears_clog_for_one_inserter_and_keeps_it_for_a_belt": {
+   "cls": "tests.test_burner_row.LabsFromAChestTest",
+   "module": "test_burner_row",
+   "paths": [
+    "direct:routed",
+    "laid by direct",
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.264,
+   "status": "ok"
+  },
+  "tests.test_carry.CarryTest.test_an_inserter_branch_takes_a_splitters_place": {
+   "cls": "tests.test_carry.CarryTest",
+   "module": "test_carry",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "steiner hub:routed"
+   ],
+   "secs": 0.449,
+   "status": "ok"
+  },
+  "tests.test_carry.CarryTest.test_dear_belts_route_as_a_bucket_brigade": {
+   "cls": "tests.test_carry.CarryTest",
+   "module": "test_carry",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "lane search:later",
+    "steiner hub:routed"
+   ],
+   "secs": 1.293,
+   "status": "ok"
+  },
+  "tests.test_carry.CarryTest.test_no_carry_price_lays_splitters_as_before": {
+   "cls": "tests.test_carry.CarryTest",
+   "module": "test_carry",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "lane search:later",
+    "steiner hub:routed"
+   ],
+   "secs": 0.027,
+   "status": "ok"
+  },
+  "tests.test_carry.CarryTest.test_prices_are_put_back": {
+   "cls": "tests.test_carry.CarryTest",
+   "module": "test_carry",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "steiner hub:routed"
+   ],
+   "secs": 1.406,
+   "status": "ok"
+  },
+  "tests.test_carry.PricesTest.test_a_group_is_as_wide_as_its_flow": {
+   "cls": "tests.test_carry.PricesTest",
+   "module": "test_carry",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_carry.PricesTest.test_an_item_prices_every_key_it_is_laid_under": {
+   "cls": "tests.test_carry.PricesTest",
+   "module": "test_carry",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_carry.PricesTest.test_an_unknown_key_is_refused": {
+   "cls": "tests.test_carry.PricesTest",
+   "module": "test_carry",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_carry.PricesTest.test_belts_prices_every_belt_item_at_a_multiple_of_its_default": {
+   "cls": "tests.test_carry.PricesTest",
+   "module": "test_carry",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_carry.PricesTest.test_the_move_is_off_at_the_default_prices": {
+   "cls": "tests.test_carry.PricesTest",
+   "module": "test_carry",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_carry.TreeTest.test_no_branch_below_a_group_with_no_room": {
+   "cls": "tests.test_carry.TreeTest",
+   "module": "test_carry",
+   "paths": [],
+   "secs": 0.009,
+   "status": "ok"
+  },
+  "tests.test_carry.TreeTest.test_two_inserters_side_by_side_for_twice_one_hands_flow": {
+   "cls": "tests.test_carry.TreeTest",
+   "module": "test_carry",
+   "paths": [],
+   "secs": 0.011,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_a_lane_pairs_inserter_keeps_its_plus": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [],
+   "secs": 0.021,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_a_stale_hull_does_not_fail_the_seal": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.035,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_a_stored_module_of_another_router_version_is_laid_again": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (store unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.081,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_a_twin_takes_the_first_ones_routes": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.042,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_a_twin_that_does_not_fit_is_laid_on_its_own": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.023,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_a_twin_turned_180_takes_the_first_ones_routes_turned": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (store unit)",
+    "laid by no search (twin unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.075,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_an_old_store_is_not_read_and_said_once": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.031,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_another_ground_is_laid_on_its_own": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.024,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_nested_twins_and_their_parents": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.043,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_the_store_keeps_a_compiled_module_for_the_next_build": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (store unit)",
+    "laid by no search (twin unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.058,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_two_builds_of_an_unchanged_module_reuse_the_entry": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (store unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.049,
+   "status": "ok"
+  },
+  "tests.test_compile_once.CompileOnceTest.test_unit_and_names": {
+   "cls": "tests.test_compile_once.CompileOnceTest",
+   "module": "test_compile_once",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_a_rebuild_keeps_the_shared_hands": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "direct:routed",
+    "laid by direct"
+   ],
+   "secs": 0.024,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_a_rider_that_loses_its_hand_is_not_lost": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "direct:n/a",
+    "direct:part",
+    "direct:routed",
+    "laid by direct",
+    "laid by direct+lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "net failed",
+    "steiner hub:failed"
+   ],
+   "secs": 0.037,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_a_shared_hand_saves_a_belt": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "direct:routed",
+    "laid by direct"
+   ],
+   "secs": 0.008,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_a_split_net_goes_direct_where_it_can_and_belts_the_rest": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "laid by pairs lanes",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.06,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_an_adjacent_consumer_and_a_far_one": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "direct:part",
+    "laid by direct+lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.012,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_the_hub_of_one_net_per_item_shares_its_hands": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "direct:routed",
+    "laid by direct"
+   ],
+   "secs": 0.014,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_the_split_hub_goes_direct": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "direct:routed",
+    "laid by direct",
+    "laid by pairs lanes",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.01,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_two_chests_each_beside_one_machine_still_belt_the_rest": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.017,
+   "status": "ok"
+  },
+  "tests.test_direct_share.DirectShareTest.test_two_chests_into_two_machines_each_beside_both": {
+   "cls": "tests.test_direct_share.DirectShareTest",
+   "module": "test_direct_share",
+   "paths": [
+    "direct:routed",
+    "laid by direct"
+   ],
+   "secs": 0.007,
+   "status": "ok"
+  },
+  "tests.test_handopts.ArithmeticTest.test_cheapest_first": {
+   "cls": "tests.test_handopts.ArithmeticTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.ArithmeticTest.test_minimal_sets_only": {
+   "cls": "tests.test_handopts.ArithmeticTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_handopts.ArithmeticTest.test_unknown_flow_is_one_hand": {
+   "cls": "tests.test_handopts.ArithmeticTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.AssemblerExtremesTest.test_fast_hands_make_it_four": {
+   "cls": "tests.test_handopts.AssemblerExtremesTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.AssemblerExtremesTest.test_more_hand_halves_the_ring": {
+   "cls": "tests.test_handopts.AssemblerExtremesTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.AssemblerExtremesTest.test_near_and_far_rows": {
+   "cls": "tests.test_handopts.AssemblerExtremesTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.AssemblerExtremesTest.test_nothing_meets_the_flow": {
+   "cls": "tests.test_handopts.AssemblerExtremesTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.AssemblerExtremesTest.test_one_bulk_hand": {
+   "cls": "tests.test_handopts.AssemblerExtremesTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.AssemblerExtremesTest.test_twelve_near_hands_in_a_ring": {
+   "cls": "tests.test_handopts.AssemblerExtremesTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.RoomTest.test_infinite_flow_is_one_hand": {
+   "cls": "tests.test_handopts.RoomTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.RoomTest.test_rings": {
+   "cls": "tests.test_handopts.RoomTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.SettingsTest.test_a_fixed_count": {
+   "cls": "tests.test_handopts.SettingsTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.SettingsTest.test_a_fixed_type": {
+   "cls": "tests.test_handopts.SettingsTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.SettingsTest.test_a_tie_keeps_the_lower_rung": {
+   "cls": "tests.test_handopts.SettingsTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.SettingsTest.test_a_type_off": {
+   "cls": "tests.test_handopts.SettingsTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.SettingsTest.test_defaults_accept_nothing": {
+   "cls": "tests.test_handopts.SettingsTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.SettingsTest.test_far_row_off": {
+   "cls": "tests.test_handopts.SettingsTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_handopts.SettingsTest.test_weight_reprices": {
+   "cls": "tests.test_handopts.SettingsTest",
+   "module": "test_handopts",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_goal.LaneGoal.test_a_wide_net_is_one_tree": {
+   "cls": "tests.test_lane_goal.LaneGoal",
+   "module": "test_lane_goal",
+   "paths": [
+    "direct:n/a",
+    "laid by pairs lanes",
+    "laid by steiner forward",
+    "lane search:later",
+    "pairs lanes:routed",
+    "steiner forward:routed"
+   ],
+   "secs": 0.986,
+   "status": "ok"
+  },
+  "tests.test_lane_goal.LaneGoal.test_the_smelter_pair_by_the_lane_goal": {
+   "cls": "tests.test_lane_goal.LaneGoal",
+   "module": "test_lane_goal",
+   "paths": [
+    "laid by lane search",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.201,
+   "status": "ok"
+  },
+  "tests.test_lane_goal.Reach.test_an_empty_root_belt_is_the_stub": {
+   "cls": "tests.test_lane_goal.Reach",
+   "module": "test_lane_goal",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lane_goal.Reach.test_one_side_feed_with_nothing_behind_turns": {
+   "cls": "tests.test_lane_goal.Reach",
+   "module": "test_lane_goal",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_goal.Reach.test_side_loads_apart_on_the_stem": {
+   "cls": "tests.test_lane_goal.Reach",
+   "module": "test_lane_goal",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lane_goal.Reach.test_two_side_loads_make_the_pair": {
+   "cls": "tests.test_lane_goal.Reach",
+   "module": "test_lane_goal",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_growth.GrownTest.test_a_new_consumer_forks_and_a_new_driver_side_loads": {
+   "cls": "tests.test_lane_growth.GrownTest",
+   "module": "test_lane_growth",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.307,
+   "status": "ok"
+  },
+  "tests.test_lane_growth.RoutedOnceTest.test_each_stage_only_adds": {
+   "cls": "tests.test_lane_growth.RoutedOnceTest",
+   "module": "test_lane_growth",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.446,
+   "status": "ok"
+  },
+  "tests.test_lane_growth.RoutedOnceTest.test_two_drivers_join_by_a_side_load_not_a_splitter_merge": {
+   "cls": "tests.test_lane_growth.RoutedOnceTest",
+   "module": "test_lane_growth",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.126,
+   "status": "ok"
+  },
+  "tests.test_lane_reroute.RerouteKeepsHands.test_fuzz": {
+   "cls": "tests.test_lane_reroute.RerouteKeepsHands",
+   "module": "test_lane_reroute",
+   "paths": [],
+   "secs": 4.009,
+   "status": "ok"
+  },
+  "tests.test_lane_reroute.RerouteKeepsHands.test_known_seeds": {
+   "cls": "tests.test_lane_reroute.RerouteKeepsHands",
+   "module": "test_lane_reroute",
+   "paths": [],
+   "secs": 0.049,
+   "status": "ok"
+  },
+  "tests.test_lane_reroute.RerouteKeepsHands.test_propagate_refuses_a_drop_onto_nothing": {
+   "cls": "tests.test_lane_reroute.RerouteKeepsHands",
+   "module": "test_lane_reroute",
+   "paths": [],
+   "secs": 0.008,
+   "status": "ok"
+  },
+  "tests.test_lane_reroute.StemSeesEveryTap.test_a_tap_met_second_on_a_state_still_ends_the_stem": {
+   "cls": "tests.test_lane_reroute.StemSeesEveryTap",
+   "module": "test_lane_reroute",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_state.DropTest.test_a_drop_onto_a_turn_takes_the_turns_lane": {
+   "cls": "tests.test_lane_state.DropTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_lane_state.DropTest.test_a_machine_driver_starts_the_net_by_a_drop": {
+   "cls": "tests.test_lane_state.DropTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_lane_state.HostTest.test_a_host_whose_lane_is_taken_is_not_entered": {
+   "cls": "tests.test_lane_state.HostTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.017,
+   "status": "ok"
+  },
+  "tests.test_lane_state.HostTest.test_a_ride_on_a_hosts_free_lane": {
+   "cls": "tests.test_lane_state.HostTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_lane_state.HostTest.test_an_underground_side_loaded_from_the_closed_side_loses_the_lane": {
+   "cls": "tests.test_lane_state.HostTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_lane_state.NativeParityTest.test_check_mode_raises_on_a_difference": {
+   "cls": "tests.test_lane_state.NativeParityTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.007,
+   "status": "ok"
+  },
+  "tests.test_lane_state.NativeParityTest.test_check_mode_runs_both_and_agrees": {
+   "cls": "tests.test_lane_state.NativeParityTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.008,
+   "status": "ok"
+  },
+  "tests.test_lane_state.NativeParityTest.test_random_fields": {
+   "cls": "tests.test_lane_state.NativeParityTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 29.86,
+   "status": "ok"
+  },
+  "tests.test_lane_state.NativeParityTest.test_the_leg_runs_native": {
+   "cls": "tests.test_lane_state.NativeParityTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.015,
+   "status": "ok"
+  },
+  "tests.test_lane_state.PairTest.test_a_side_loads_bs_belt_mid_way": {
+   "cls": "tests.test_lane_state.PairTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_lane_state.PairTest.test_cheaper_of_both_orders": {
+   "cls": "tests.test_lane_state.PairTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.017,
+   "status": "ok"
+  },
+  "tests.test_lane_state.PairTest.test_two_side_loads_onto_an_empty_stub": {
+   "cls": "tests.test_lane_state.PairTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.007,
+   "status": "ok"
+  },
+  "tests.test_lane_state.RandomFieldsTest.test_the_search_and_the_judge_agree": {
+   "cls": "tests.test_lane_state.RandomFieldsTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 14.14,
+   "status": "ok"
+  },
+  "tests.test_lane_state.TableTest.test_entry_is_what_fed_uses": {
+   "cls": "tests.test_lane_state.TableTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_state.TableTest.test_the_table_as_data_is_the_table": {
+   "cls": "tests.test_lane_state.TableTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lane_state.TapTest.test_a_tap_wants_the_item_on_some_lane": {
+   "cls": "tests.test_lane_state.TapTest",
+   "module": "test_lane_state",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lane_trace.Contents.test_a_feed_that_carries_two_items_puts_both_on_one_lane": {
+   "cls": "tests.test_lane_trace.Contents",
+   "module": "test_lane_trace",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_trace.Contents.test_a_machine_passes_on_only_what_it_makes": {
+   "cls": "tests.test_lane_trace.Contents",
+   "module": "test_lane_trace",
+   "paths": [
+    "laid by lane search",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.083,
+   "status": "ok"
+  },
+  "tests.test_lane_trace.Contents.test_a_turn_keeps_its_lanes": {
+   "cls": "tests.test_lane_trace.Contents",
+   "module": "test_lane_trace",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_trace.Contents.test_items_ride_on_past_where_nothing_picks_them": {
+   "cls": "tests.test_lane_trace.Contents",
+   "module": "test_lane_trace",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_trace.Contents.test_two_one_item_feeds_make_two_lanes": {
+   "cls": "tests.test_lane_trace.Contents",
+   "module": "test_lane_trace",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lane_trace.LaneMix.test_a_one_item_port_off_a_paired_belt_is_named": {
+   "cls": "tests.test_lane_trace.LaneMix",
+   "module": "test_lane_trace",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "laid by pairs lanes",
+    "laid by passthrough",
+    "laid by steiner forward",
+    "lane search:later",
+    "lane search:routed",
+    "pairs lanes:routed",
+    "steiner forward:routed"
+   ],
+   "secs": 0.125,
+   "status": "ok"
+  },
+  "tests.test_lane_trace.PairJudge.test_a_pair_after_the_nets_that_feed_its_unit": {
+   "cls": "tests.test_lane_trace.PairJudge",
+   "module": "test_lane_trace",
+   "paths": [],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_lane_trace.PairJudge.test_a_pair_is_not_laid_on_a_feed_that_brings_another_item": {
+   "cls": "tests.test_lane_trace.PairJudge",
+   "module": "test_lane_trace",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "laid by pairs lanes",
+    "laid by passthrough",
+    "lane search:routed",
+    "net failed",
+    "pairs lanes:failed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.286,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_drill_drop": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_every_rule_has_its_row": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_inserter_drop": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_side_load_is_a_two_to_one_merge": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_straight_turn_tunnel_splitter_keep_lanes": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_turn_drop": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_two_side_loads_make_a_pair": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_underground_side_load_drops_the_closed_lane": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanephys.LaneRows.test_unknown_move": {
+   "cls": "tests.test_lanephys.LaneRows",
+   "module": "test_lanephys",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_check.LanesCheckTest.test_a_lab_row_fed_two_science_rows_is_named": {
+   "cls": "tests.test_lanes_check.LanesCheckTest",
+   "module": "test_lanes_check",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_lanes_check.LanesCheckTest.test_a_paired_design_is_quiet": {
+   "cls": "tests.test_lanes_check.LanesCheckTest",
+   "module": "test_lanes_check",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_lanes_check.LanesCheckTest.test_a_side_loading_template_is_left_alone": {
+   "cls": "tests.test_lanes_check.LanesCheckTest",
+   "module": "test_lanes_check",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_check.LanesCheckTest.test_an_unbounded_feed_is_not_named": {
+   "cls": "tests.test_lanes_check.LanesCheckTest",
+   "module": "test_lanes_check",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_check.LanesCheckTest.test_machine_feeds_are_named_too": {
+   "cls": "tests.test_lanes_check.LanesCheckTest",
+   "module": "test_lanes_check",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_check.LanesCheckTest.test_pairing_saves_belts_in_the_route": {
+   "cls": "tests.test_lanes_check.LanesCheckTest",
+   "module": "test_lanes_check",
+   "paths": [
+    "laid by lane search",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.054,
+   "status": "ok"
+  },
+  "tests.test_lanes_check.LanesCheckTest.test_two_chest_feeds_are_named": {
+   "cls": "tests.test_lanes_check.LanesCheckTest",
+   "module": "test_lanes_check",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_lanes_check.LanesCheckTest.test_two_products_into_a_chest_is_not_a_run": {
+   "cls": "tests.test_lanes_check.LanesCheckTest",
+   "module": "test_lanes_check",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.ClosedSideTest.test_items_on_the_closed_side_of_an_underground": {
+   "cls": "tests.test_lanes_pairs.ClosedSideTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.004,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.ExampleTest.test_shared_belt_as_examples_md_says": {
+   "cls": "tests.test_lanes_pairs.ExampleTest",
+   "module": "test_lanes_pairs",
+   "paths": [
+    "laid by lane search",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.098,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.InserterCatalogTest.test_an_inserter_only_the_catalog_knows": {
+   "cls": "tests.test_lanes_pairs.InserterCatalogTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.InserterCatalogTest.test_the_catalog_carries_the_game_values": {
+   "cls": "tests.test_lanes_pairs.InserterCatalogTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.JudgeTest.test_a_pair_into_one_of_its_nets_leaks_the_other": {
+   "cls": "tests.test_lanes_pairs.JudgeTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.JudgeTest.test_a_side_load_onto_its_pair_is_no_leak": {
+   "cls": "tests.test_lanes_pairs.JudgeTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.ModuleTest.test_a_pair_in_a_module_and_merged": {
+   "cls": "tests.test_lanes_pairs.ModuleTest",
+   "module": "test_lanes_pairs",
+   "paths": [
+    "laid by lane search",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.PatchPairTest.test_a_consumer_of_the_pair_branches_off_both_lanes": {
+   "cls": "tests.test_lanes_pairs.PatchPairTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.132,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.PatchPairTest.test_a_driver_of_one_net_joins_its_own_lane": {
+   "cls": "tests.test_lanes_pairs.PatchPairTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.122,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.PatchPairTest.test_a_dropped_consumer_takes_its_branch_up": {
+   "cls": "tests.test_lanes_pairs.PatchPairTest",
+   "module": "test_lanes_pairs",
+   "paths": [
+    "laid by lane search",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.155,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.PatchPairTest.test_a_pair_that_cannot_be_patched_is_held": {
+   "cls": "tests.test_lanes_pairs.PatchPairTest",
+   "module": "test_lanes_pairs",
+   "paths": [
+    "net failed",
+    "patch:failed"
+   ],
+   "secs": 0.016,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RatesCommandTest.test_routed_section": {
+   "cls": "tests.test_lanes_pairs.RatesCommandTest",
+   "module": "test_lanes_pairs",
+   "paths": [
+    "laid by lane search",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.162,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RecordTest.test_invariants": {
+   "cls": "tests.test_lanes_pairs.RecordTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RecordTest.test_notation": {
+   "cls": "tests.test_lanes_pairs.RecordTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RecordTest.test_the_row_belt_of_a_pair": {
+   "cls": "tests.test_lanes_pairs.RecordTest",
+   "module": "test_lanes_pairs",
+   "paths": [
+    "laid by lane search",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RouteTest.test_a_rebuild_keeps_the_pair": {
+   "cls": "tests.test_lanes_pairs.RouteTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.011,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RouteTest.test_connected_no_leak": {
+   "cls": "tests.test_lanes_pairs.RouteTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RouteTest.test_each_net_keeps_its_lane": {
+   "cls": "tests.test_lanes_pairs.RouteTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RouteTest.test_one_job_and_a_join": {
+   "cls": "tests.test_lanes_pairs.RouteTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RouteTest.test_routed_report_per_lane": {
+   "cls": "tests.test_lanes_pairs.RouteTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RouteTest.test_swapped_lanes_draw_lane": {
+   "cls": "tests.test_lanes_pairs.RouteTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.035,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.RouteTest.test_the_parts_and_their_nets": {
+   "cls": "tests.test_lanes_pairs.RouteTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.SourceTest.test_a_fluid_net_has_no_lanes": {
+   "cls": "tests.test_lanes_pairs.SourceTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.SourceTest.test_lanes_is_still_an_instance_name": {
+   "cls": "tests.test_lanes_pairs.SourceTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.SourceTest.test_lanes_needs_two_nets": {
+   "cls": "tests.test_lanes_pairs.SourceTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.SourceTest.test_lanes_parses": {
+   "cls": "tests.test_lanes_pairs.SourceTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.SourceTest.test_malformed_pairs": {
+   "cls": "tests.test_lanes_pairs.SourceTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.SourceTest.test_the_pair": {
+   "cls": "tests.test_lanes_pairs.SourceTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.SourceTest.test_two_single_nets_on_one_belt_draw_no_clog": {
+   "cls": "tests.test_lanes_pairs.SourceTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_lanes_pairs.WrongLaneTest.test_each_lane_its_own_net": {
+   "cls": "tests.test_lanes_pairs.WrongLaneTest",
+   "module": "test_lanes_pairs",
+   "paths": [],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_m2m.BalancerTest.test_every_case_through_a_balancer": {
+   "cls": "tests.test_m2m.BalancerTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.253,
+   "status": "ok"
+  },
+  "tests.test_m2m.BalancerTest.test_n_minus_one_layers_reach_for_even_n_only": {
+   "cls": "tests.test_m2m.BalancerTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.BalancerTest.test_the_plan": {
+   "cls": "tests.test_m2m.BalancerTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.BigTest.test_twenty_four_to_twenty_four": {
+   "cls": "tests.test_m2m.BigTest",
+   "module": "test_m2m",
+   "paths": [
+    "laid by m2m",
+    "m2m:routed",
+    "steiner hub:routed"
+   ],
+   "secs": 8.149,
+   "status": "ok"
+  },
+  "tests.test_m2m.GateTest.test_one_lane_lays_as_today": {
+   "cls": "tests.test_m2m.GateTest",
+   "module": "test_m2m",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.057,
+   "status": "ok"
+  },
+  "tests.test_m2m.GateTest.test_width_is_a_minimum_lane_count": {
+   "cls": "tests.test_m2m.GateTest",
+   "module": "test_m2m",
+   "paths": [
+    "laid by m2m",
+    "laid by ribbon",
+    "lane search:routed",
+    "m2m:routed",
+    "ribbon:routed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.33,
+   "status": "ok"
+  },
+  "tests.test_m2m.GateTest.test_without_m2m_nothing_changes": {
+   "cls": "tests.test_m2m.GateTest",
+   "module": "test_m2m",
+   "paths": [
+    "laid by lane search",
+    "laid by m2m",
+    "laid by pairs lanes",
+    "lane search:routed",
+    "m2m:routed",
+    "pairs lanes:routed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.05,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_a_run_comes_first_out_of_its_split": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_drivers_drop_on_both_lanes": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_eight_to_eight_has_a_waist_of_one": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_maxflow_line": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_maxflow_meets_demand": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_reach_on_every_case": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_side_loads_onto_plain_belts": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.015,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_table": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_the_waist_is_a_band_of_belts": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.HourglassTest.test_under_the_games_rules": {
+   "cls": "tests.test_m2m.HourglassTest",
+   "module": "test_m2m",
+   "paths": [
+    "laid by lane search",
+    "laid by m2m",
+    "lane search:routed",
+    "m2m:routed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.LeftTest.test_drivers_drop_on_the_left_lane": {
+   "cls": "tests.test_m2m.LeftTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.015,
+   "status": "ok"
+  },
+  "tests.test_m2m.LeftTest.test_reach_and_demand": {
+   "cls": "tests.test_m2m.LeftTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.LeftTest.test_the_waist_is_a_band_of_lanes": {
+   "cls": "tests.test_m2m.LeftTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_m2m.MaxflowTest.test_lanes_a_belt_filled_from_one_side_carries_one_lane": {
+   "cls": "tests.test_m2m.MaxflowTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_m2m.MaxflowTest.test_one_belt_past_every_machine": {
+   "cls": "tests.test_m2m.MaxflowTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_m2m.MaxflowTest.test_short_names_the_cut": {
+   "cls": "tests.test_m2m.MaxflowTest",
+   "module": "test_m2m",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_check_mode_compares_grow": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.032,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_check_mode_raises_on_a_difference": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_entities_out": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 12.025,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_fed_tiles": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 10.008,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_grow_runs_native": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_hub_search": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.431,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_hub_search_runs_native": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.016,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_join_runs_straight_on": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_m2m_end_taps": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.173,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_m2m_hub_runs_native": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.23,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_m2m_left_taps": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 5.587,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_physics_table_is_lanephys": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_random_fields": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 5.539,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_reversed_and_ordered": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 6.641,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_reversed_runs_native": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.13,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_soft_ground": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 6.156,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_taps_30": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 6.817,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_taps_30_run_native": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_unknown_grid_falls_back": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 0.013,
+   "status": "ok"
+  },
+  "tests.test_native.NativeParity.test_walk_and_hubs": {
+   "cls": "tests.test_native.NativeParity",
+   "module": "test_native",
+   "paths": [],
+   "secs": 2.526,
+   "status": "ok"
+  },
+  "tests.test_net_contract.HandEditTest.test_a_hand_edited_net_file_is_read_after_a_committed_build": {
+   "cls": "tests.test_net_contract.HandEditTest",
+   "module": "test_net_contract",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "net failed",
+    "patch:failed",
+    "steiner forward:failed"
+   ],
+   "secs": 5.107,
+   "status": "ok"
+  },
+  "tests.test_net_contract.HandEditTest.test_an_untouched_design_keeps_the_committed_routes": {
+   "cls": "tests.test_net_contract.HandEditTest",
+   "module": "test_net_contract",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by ribbon",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:later",
+    "lane search:routed",
+    "ribbon:routed",
+    "steiner forward:failed",
+    "steiner forward:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 4.097,
+   "status": "ok"
+  },
+  "tests.test_net_contract.ModeBlindTest.test_only_the_judge_reads_the_mode": {
+   "cls": "tests.test_net_contract.ModeBlindTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.ModeBlindTest.test_the_router_lays_the_same_route_whatever_the_mode": {
+   "cls": "tests.test_net_contract.ModeBlindTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.ModeBlindTest.test_the_router_searches_for_what_the_mode_asks": {
+   "cls": "tests.test_net_contract.ModeBlindTest",
+   "module": "test_net_contract",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "steiner forward:failed"
+   ],
+   "secs": 0.0,
+   "status": "xfail"
+  },
+  "tests.test_net_contract.PlantedHeldTest.test_a_held_route_stands_as_held": {
+   "cls": "tests.test_net_contract.PlantedHeldTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.PlantedHeldTest.test_report_checks_judges_a_held_route": {
+   "cls": "tests.test_net_contract.PlantedHeldTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.PlantedHeldTest.test_the_route_step_judges_a_held_route": {
+   "cls": "tests.test_net_contract.PlantedHeldTest",
+   "module": "test_net_contract",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "net failed",
+    "patch:failed",
+    "steiner forward:failed"
+   ],
+   "secs": 0.0,
+   "status": "xfail"
+  },
+  "tests.test_net_contract.PlantedKeptTest.test_report_checks_judges_a_kept_route": {
+   "cls": "tests.test_net_contract.PlantedKeptTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.PlantedKeptTest.test_the_route_step_judges_a_kept_route": {
+   "cls": "tests.test_net_contract.PlantedKeptTest",
+   "module": "test_net_contract",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "steiner forward:failed"
+   ],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.PlantedManualTest.test_a_manual_net_file_and_its_carriers_survive_the_build": {
+   "cls": "tests.test_net_contract.PlantedManualTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "xfail"
+  },
+  "tests.test_net_contract.PlantedManualTest.test_report_checks_does_not_count_a_manual_net_connected": {
+   "cls": "tests.test_net_contract.PlantedManualTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.PlantedManualTest.test_report_checks_judges_the_planted_manual_route": {
+   "cls": "tests.test_net_contract.PlantedManualTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "xfail"
+  },
+  "tests.test_net_contract.PlantedManualTest.test_the_route_step_leaves_a_manual_net_to_you": {
+   "cls": "tests.test_net_contract.PlantedManualTest",
+   "module": "test_net_contract",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "net failed",
+    "seeded:failed",
+    "steiner forward:failed"
+   ],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.PlantedSeededTest.test_report_checks_judges_a_seeded_route": {
+   "cls": "tests.test_net_contract.PlantedSeededTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.PlantedSeededTest.test_the_route_step_judges_a_seeded_route": {
+   "cls": "tests.test_net_contract.PlantedSeededTest",
+   "module": "test_net_contract",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_net_contract.RepairFrameTest.test_a_sealed_units_net_is_repaired_inside_its_own_frame": {
+   "cls": "tests.test_net_contract.RepairFrameTest",
+   "module": "test_net_contract",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.018,
+   "status": "ok"
+  },
+  "tests.test_pair_leak.LabFieldTest.test_each_pack_forks_to_its_pass_through_before_the_two_meet": {
+   "cls": "tests.test_pair_leak.LabFieldTest",
+   "module": "test_pair_leak",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "laid by pairs lanes",
+    "laid by passthrough",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.344,
+   "status": "ok"
+  },
+  "tests.test_pair_leak.LabFieldTest.test_no_pack_reaches_the_other_packs_pass_through": {
+   "cls": "tests.test_pair_leak.LabFieldTest",
+   "module": "test_pair_leak",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "laid by pairs lanes",
+    "laid by passthrough",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.374,
+   "status": "ok"
+  },
+  "tests.test_pair_ports.PairPortsTest.test_a_paired_pair_between_two_ports_routes_round_corners": {
+   "cls": "tests.test_pair_ports.PairPortsTest",
+   "module": "test_pair_ports",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by pairs lanes",
+    "laid by steiner reverse",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:later",
+    "lane search:routed",
+    "pairs lanes:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 0.066,
+   "status": "ok"
+  },
+  "tests.test_ribbons.BundleRouteTest.test_belts_end_one_by_one": {
+   "cls": "tests.test_ribbons.BundleRouteTest",
+   "module": "test_ribbons",
+   "paths": [
+    "laid by lane search",
+    "laid by ribbon",
+    "lane search:routed",
+    "ribbon:routed"
+   ],
+   "secs": 0.1,
+   "status": "ok"
+  },
+  "tests.test_ribbons.BundleRouteTest.test_four_belts_two_turns_and_a_crossing": {
+   "cls": "tests.test_ribbons.BundleRouteTest",
+   "module": "test_ribbons",
+   "paths": [
+    "laid by lane search",
+    "laid by ribbon",
+    "lane search:routed",
+    "ribbon:routed"
+   ],
+   "secs": 0.089,
+   "status": "ok"
+  },
+  "tests.test_ribbons.BundleRouteTest.test_no_way_wide_enough_is_unrouted_not_loose": {
+   "cls": "tests.test_ribbons.BundleRouteTest",
+   "module": "test_ribbons",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "net failed",
+    "ribbon:failed",
+    "steiner forward:failed"
+   ],
+   "secs": 0.043,
+   "status": "ok"
+  },
+  "tests.test_ribbons.BundleRouteTest.test_running_different_ways_is_refused": {
+   "cls": "tests.test_ribbons.BundleRouteTest",
+   "module": "test_ribbons",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed",
+    "net failed",
+    "ribbon:failed"
+   ],
+   "secs": 0.024,
+   "status": "ok"
+  },
+  "tests.test_ribbons.ElaborateTest.test_a_bundle_lists_its_nets": {
+   "cls": "tests.test_ribbons.ElaborateTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_ribbons.ElaborateTest.test_a_wide_net_short_of_drivers_is_a_check": {
+   "cls": "tests.test_ribbons.ElaborateTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_ribbons.ElaborateTest.test_refused": {
+   "cls": "tests.test_ribbons.ElaborateTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_ribbons.NetEachTest.test_the_smelter_bus_is_one_ribbon": {
+   "cls": "tests.test_ribbons.NetEachTest",
+   "module": "test_ribbons",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "laid by passthrough",
+    "laid by ribbon",
+    "laid by steiner reverse",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:later",
+    "lane search:routed",
+    "ribbon:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 0.827,
+   "status": "ok"
+  },
+  "tests.test_ribbons.SearchTest.test_two_turns_and_a_crossing_keep_the_order": {
+   "cls": "tests.test_ribbons.SearchTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.016,
+   "status": "ok"
+  },
+  "tests.test_ribbons.SyntaxTest.test_bundle_refusals": {
+   "cls": "tests.test_ribbons.SyntaxTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_ribbons.SyntaxTest.test_wide_and_bundle_parse": {
+   "cls": "tests.test_ribbons.SyntaxTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_ribbons.SyntaxTest.test_width_must_be_whole_belts": {
+   "cls": "tests.test_ribbons.SyntaxTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_ribbons.TunnelTest.test_eight_belts_cross_six_rows_on_red": {
+   "cls": "tests.test_ribbons.TunnelTest",
+   "module": "test_ribbons",
+   "paths": [
+    "laid by lane search",
+    "laid by ribbon",
+    "lane search:routed",
+    "ribbon:routed"
+   ],
+   "secs": 0.159,
+   "status": "ok"
+  },
+  "tests.test_ribbons.TunnelTest.test_eight_rows_fit_blue_not_yellow_or_red": {
+   "cls": "tests.test_ribbons.TunnelTest",
+   "module": "test_ribbons",
+   "paths": [
+    "laid by lane search",
+    "laid by ribbon",
+    "lane search:routed",
+    "net failed",
+    "ribbon:failed",
+    "ribbon:routed"
+   ],
+   "secs": 0.175,
+   "status": "ok"
+  },
+  "tests.test_ribbons.TunnelTest.test_on_yellow_six_rows_is_unrouted": {
+   "cls": "tests.test_ribbons.TunnelTest",
+   "module": "test_ribbons",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed",
+    "net failed",
+    "ribbon:failed"
+   ],
+   "secs": 0.062,
+   "status": "ok"
+  },
+  "tests.test_ribbons.TunnelTest.test_only_the_blocked_belts_go_under": {
+   "cls": "tests.test_ribbons.TunnelTest",
+   "module": "test_ribbons",
+   "paths": [
+    "laid by lane search",
+    "laid by ribbon",
+    "lane search:routed",
+    "ribbon:routed"
+   ],
+   "secs": 0.037,
+   "status": "ok"
+  },
+  "tests.test_ribbons.TunnelTest.test_route_ug_option": {
+   "cls": "tests.test_ribbons.TunnelTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_ribbons.TunnelTest.test_search_tunnels_each_belt_on_its_own": {
+   "cls": "tests.test_ribbons.TunnelTest",
+   "module": "test_ribbons",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_ribbons.WideNetTest.test_more_than_its_belts_carry_is_refused": {
+   "cls": "tests.test_ribbons.WideNetTest",
+   "module": "test_ribbons",
+   "paths": [
+    "net failed",
+    "ribbon:failed"
+   ],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_ribbons.WideNetTest.test_too_few_consumers_is_refused": {
+   "cls": "tests.test_ribbons.WideNetTest",
+   "module": "test_ribbons",
+   "paths": [
+    "net failed",
+    "ribbon:failed"
+   ],
+   "secs": 0.007,
+   "status": "ok"
+  },
+  "tests.test_ribbons.WideNetTest.test_two_belts_drivers_dealt_out": {
+   "cls": "tests.test_ribbons.WideNetTest",
+   "module": "test_ribbons",
+   "paths": [
+    "direct:n/a",
+    "laid by ribbon",
+    "lane search:later",
+    "ribbon:routed",
+    "steiner forward:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 0.574,
+   "status": "ok"
+  },
+  "tests.test_route.LabKxmTest.test_the_flow_on_paper": {
+   "cls": "tests.test_route.LabKxmTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.123,
+   "status": "ok"
+  },
+  "tests.test_route.PatchTest.test_a_dropped_end_takes_its_branch_up": {
+   "cls": "tests.test_route.PatchTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.06,
+   "status": "ok"
+  },
+  "tests.test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again": {
+   "cls": "tests.test_route.PatchTest",
+   "module": "test_route",
+   "paths": [
+    "direct:part",
+    "direct:routed",
+    "laid by direct",
+    "laid by direct+lane search",
+    "laid by lane search",
+    "lane search:routed",
+    "net failed",
+    "patch:failed"
+   ],
+   "secs": 0.097,
+   "status": "ok"
+  },
+  "tests.test_route.PatchTest.test_an_assembler_added_keeps_every_carrier": {
+   "cls": "tests.test_route.PatchTest",
+   "module": "test_route",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "steiner forward:failed"
+   ],
+   "secs": 0.058,
+   "status": "ok"
+  },
+  "tests.test_route.RedgreenTest.test_counts": {
+   "cls": "tests.test_route.RedgreenTest",
+   "module": "test_route",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route.RedgreenTest.test_every_net_routes_and_connects_without_leak": {
+   "cls": "tests.test_route.RedgreenTest",
+   "module": "test_route",
+   "paths": [],
+   "secs": 0.008,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_a_machine_hands_to_every_neighbour_by_an_inserter": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "direct:part",
+    "direct:routed",
+    "laid by direct",
+    "laid by direct+lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.017,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_a_sushi_output_into_one_chest": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.015,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_deterministic": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.084,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_direct_insertion_never_costs_a_net": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "direct:part",
+    "laid by direct+lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.021,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_machine_drivers": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "direct:routed",
+    "laid by direct",
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.03,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_rorys_bus_reads_as_one_literal": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "direct:part",
+    "direct:routed",
+    "laid by direct",
+    "laid by direct+lane search",
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.263,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "direct:part",
+    "direct:routed",
+    "laid by direct",
+    "laid by direct+lane search",
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.189,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_three_drivers_two_consumers": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.069,
+   "status": "ok"
+  },
+  "tests.test_route.SeveralDriversTest.test_two_sushi_chests_into_two_chests": {
+   "cls": "tests.test_route.SeveralDriversTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.016,
+   "status": "ok"
+  },
+  "tests.test_route.SmallTest.test_a_fluid_net_goes_to_the_fluid_plug_in": {
+   "cls": "tests.test_route.SmallTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (held, offered or direct claim)",
+    "lane search:routed"
+   ],
+   "secs": 0.044,
+   "status": "ok"
+  },
+  "tests.test_route.SmallTest.test_a_split_and_a_merge": {
+   "cls": "tests.test_route.SmallTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.044,
+   "status": "ok"
+  },
+  "tests.test_route.SmallTest.test_an_unreachable_net_fails_with_a_reason": {
+   "cls": "tests.test_route.SmallTest",
+   "module": "test_route",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "net failed",
+    "steiner forward:failed"
+   ],
+   "secs": 0.108,
+   "status": "ok"
+  },
+  "tests.test_route.SmallTest.test_blocked_ground_is_avoided": {
+   "cls": "tests.test_route.SmallTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.054,
+   "status": "ok"
+  },
+  "tests.test_route.SmallTest.test_deterministic": {
+   "cls": "tests.test_route.SmallTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.046,
+   "status": "ok"
+  },
+  "tests.test_route.SmallTest.test_laid_nets_are_kept": {
+   "cls": "tests.test_route.SmallTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.035,
+   "status": "ok"
+  },
+  "tests.test_route.SmallTest.test_paths": {
+   "cls": "tests.test_route.SmallTest",
+   "module": "test_route",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.029,
+   "status": "ok"
+  },
+  "tests.test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split": {
+   "cls": "tests.test_route.SmallTest",
+   "module": "test_route",
+   "paths": [
+    "direct:n/a",
+    "direct:part",
+    "direct:routed",
+    "laid by direct",
+    "laid by direct+lane search",
+    "laid by lane search",
+    "laid by steiner forward",
+    "lane search:later",
+    "lane search:routed",
+    "steiner forward:routed"
+   ],
+   "secs": 0.046,
+   "status": "ok"
+  },
+  "tests.test_route.Spm10Test.test_the_iron_net_and_the_mall_output_connect": {
+   "cls": "tests.test_route.Spm10Test",
+   "module": "test_route",
+   "paths": [],
+   "secs": 0.012,
+   "status": "ok"
+  },
+  "tests.test_route_cost.OpenGround.test_dear_belts_tunnel": {
+   "cls": "tests.test_route_cost.OpenGround",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_route_cost.OpenGround.test_defaults_lay_belts": {
+   "cls": "tests.test_route_cost.OpenGround",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.002,
+   "status": "ok"
+  },
+  "tests.test_route_cost.OpenGround.test_flag_off_no_tunnel": {
+   "cls": "tests.test_route_cost.OpenGround",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.011,
+   "status": "ok"
+  },
+  "tests.test_route_cost.OpenGround.test_native_random_fields": {
+   "cls": "tests.test_route_cost.OpenGround",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 2.427,
+   "status": "ok"
+  },
+  "tests.test_route_cost.OpenGround.test_native_same": {
+   "cls": "tests.test_route_cost.OpenGround",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.02,
+   "status": "ok"
+  },
+  "tests.test_route_cost.Prices.test_lines": {
+   "cls": "tests.test_route_cost.Prices",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_cost.Prices.test_open_ground_only_when_a_pair_pays": {
+   "cls": "tests.test_route_cost.Prices",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_cost.Prices.test_parse": {
+   "cls": "tests.test_route_cost.Prices",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_cost.RouteLayout.test_check_mode": {
+   "cls": "tests.test_route_cost.RouteLayout",
+   "module": "test_route_cost",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.047,
+   "status": "ok"
+  },
+  "tests.test_route_cost.RouteLayout.test_dear_belts_more_tunnels": {
+   "cls": "tests.test_route_cost.RouteLayout",
+   "module": "test_route_cost",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.05,
+   "status": "ok"
+  },
+  "tests.test_route_cost.RouteLayout.test_dear_splitters": {
+   "cls": "tests.test_route_cost.RouteLayout",
+   "module": "test_route_cost",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.022,
+   "status": "ok"
+  },
+  "tests.test_route_cost.RouteLayout.test_memo_key_has_prices": {
+   "cls": "tests.test_route_cost.RouteLayout",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_cost.RouteLayout.test_prices_block_restores": {
+   "cls": "tests.test_route_cost.RouteLayout",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_cost.RouteLayout.test_redgreen_dear_belts": {
+   "cls": "tests.test_route_cost.RouteLayout",
+   "module": "test_route_cost",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "steiner forward:failed"
+   ],
+   "secs": 3.414,
+   "status": "ok"
+  },
+  "tests.test_route_cost.RouteLayout.test_step_option": {
+   "cls": "tests.test_route_cost.RouteLayout",
+   "module": "test_route_cost",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_cycle.CycleTest.test_two_nets_that_block_each_other_never_repeat_an_order": {
+   "cls": "tests.test_route_cycle.CycleTest",
+   "module": "test_route_cycle",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed",
+    "net failed"
+   ],
+   "secs": 0.032,
+   "status": "ok"
+  },
+  "tests.test_route_ground.GroundPartsTest.test_a_nets_own_tiles_are_free_to_it": {
+   "cls": "tests.test_route_ground.GroundPartsTest",
+   "module": "test_route_ground",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_ground.GroundPartsTest.test_the_view_and_the_set_agree_tile_by_tile": {
+   "cls": "tests.test_route_ground.GroundPartsTest",
+   "module": "test_route_ground",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_guard.FeedGuardTest.test_a_merge_spare_output_beside_a_foreign_belt": {
+   "cls": "tests.test_route_guard.FeedGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.012,
+   "status": "ok"
+  },
+  "tests.test_route_guard.FeedGuardTest.test_a_root_that_turns_is_never_split": {
+   "cls": "tests.test_route_guard.FeedGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.011,
+   "status": "ok"
+  },
+  "tests.test_route_guard.FeedGuardTest.test_a_tapped_belt_end_before_a_foreign_belt": {
+   "cls": "tests.test_route_guard.FeedGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.006,
+   "status": "ok"
+  },
+  "tests.test_route_guard.FeedGuardTest.test_a_tapped_belt_never_starts_a_tunnel_when_laid_reversed": {
+   "cls": "tests.test_route_guard.FeedGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.01,
+   "status": "ok"
+  },
+  "tests.test_route_guard.FeedGuardTest.test_another_inserter_picks_from_the_straight_line": {
+   "cls": "tests.test_route_guard.FeedGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.008,
+   "status": "ok"
+  },
+  "tests.test_route_guard.SpansTest.test_every_end_and_every_tunnel": {
+   "cls": "tests.test_route_guard.SpansTest",
+   "module": "test_route_guard",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_route_guard.SpansTest.test_facing_entrances_hide_what_lies_between": {
+   "cls": "tests.test_route_guard.SpansTest",
+   "module": "test_route_guard",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_a_lone_entrance_past_a_wall": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.011,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_a_lone_exit_past_a_wall": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.009,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_a_pinned_route_tunnel": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.01,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_an_end_of_unknown_type": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.009,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_an_entrance_facing_back_in_a_corridor_is_kept_with_a_ug_order_line": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "steiner hub:failed"
+   ],
+   "secs": 0.03,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_another_tier": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.009,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_nested_in_a_pinned_tunnel": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.01,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_parallel_tunnels_through_one_wall": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.015,
+   "status": "ok"
+  },
+  "tests.test_route_guard.UndergroundGuardTest.test_the_only_crossing_inside_a_tunnel_of_unknown_type_is_refused": {
+   "cls": "tests.test_route_guard.UndergroundGuardTest",
+   "module": "test_route_guard",
+   "paths": [
+    "direct:n/a",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "net failed",
+    "steiner forward:failed"
+   ],
+   "secs": 0.016,
+   "status": "ok"
+  },
+  "tests.test_route_keep_2074.KeepTest.test_a_moved_chest_is_patched_and_its_net_keeps_its_belts": {
+   "cls": "tests.test_route_keep_2074.KeepTest",
+   "module": "test_route_keep_2074",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.283,
+   "status": "ok"
+  },
+  "tests.test_route_keep_2074.KeepTest.test_a_new_module_port_is_patched_into_a_standing_net": {
+   "cls": "tests.test_route_keep_2074.KeepTest",
+   "module": "test_route_keep_2074",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (store unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.359,
+   "status": "ok"
+  },
+  "tests.test_route_policy.FluidBudgetTest.test_a_second_pass_that_fits_the_budget": {
+   "cls": "tests.test_route_policy.FluidBudgetTest",
+   "module": "test_route_policy",
+   "paths": [],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_route_policy.FluidBudgetTest.test_one_pass_when_another_would_go_past_it": {
+   "cls": "tests.test_route_policy.FluidBudgetTest",
+   "module": "test_route_policy",
+   "paths": [],
+   "secs": 0.007,
+   "status": "ok"
+  },
+  "tests.test_route_policy.PolicyTest.test_a_net_that_failed_on_this_ground_is_not_searched_again": {
+   "cls": "tests.test_route_policy.PolicyTest",
+   "module": "test_route_policy",
+   "paths": [
+    "laid by no search (held, offered or direct claim)",
+    "net failed"
+   ],
+   "secs": 0.017,
+   "status": "ok"
+  },
+  "tests.test_route_policy.PolicyTest.test_each_net_once_with_no_budget": {
+   "cls": "tests.test_route_policy.PolicyTest",
+   "module": "test_route_policy",
+   "paths": [
+    "laid by no search (held, offered or direct claim)",
+    "net failed"
+   ],
+   "secs": 0.004,
+   "status": "ok"
+  },
+  "tests.test_route_policy.PolicyTest.test_first_sets_the_order": {
+   "cls": "tests.test_route_policy.PolicyTest",
+   "module": "test_route_policy",
+   "paths": [
+    "laid by no search (held, offered or direct claim)",
+    "net failed"
+   ],
+   "secs": 0.01,
+   "status": "ok"
+  },
+  "tests.test_route_policy.PolicyTest.test_patterns": {
+   "cls": "tests.test_route_policy.PolicyTest",
+   "module": "test_route_policy",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_policy.PolicyTest.test_retry_failed_is_the_scripts_choice": {
+   "cls": "tests.test_route_policy.PolicyTest",
+   "module": "test_route_policy",
+   "paths": [
+    "laid by no search (held, offered or direct claim)",
+    "net failed"
+   ],
+   "secs": 0.022,
+   "status": "ok"
+  },
+  "tests.test_route_policy.PolicyTest.test_skip_leaves_a_net_to_the_player": {
+   "cls": "tests.test_route_policy.PolicyTest",
+   "module": "test_route_policy",
+   "paths": [
+    "laid by no search (held, offered or direct claim)"
+   ],
+   "secs": 0.004,
+   "status": "ok"
+  },
+  "tests.test_route_policy.PolicyTest.test_the_group_try_lays_the_failed_net_first": {
+   "cls": "tests.test_route_policy.PolicyTest",
+   "module": "test_route_policy",
+   "paths": [
+    "laid by no search (held, offered or direct claim)"
+   ],
+   "secs": 0.004,
+   "status": "ok"
+  },
+  "tests.test_route_promote.PromoteTest.test_a_band_too_wide_to_tunnel_is_crossed_by_promotion": {
+   "cls": "tests.test_route_promote.PromoteTest",
+   "module": "test_route_promote",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "lane search (fit):failed",
+    "lane search:failed",
+    "lane search:later",
+    "steiner hub:failed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.065,
+   "status": "ok"
+  },
+  "tests.test_route_promote.PromoteTest.test_a_belt_an_inserter_touches_is_not_promoted": {
+   "cls": "tests.test_route_promote.PromoteTest",
+   "module": "test_route_promote",
+   "paths": [],
+   "secs": 0.01,
+   "status": "ok"
+  },
+  "tests.test_route_promote.PromoteTest.test_a_net_that_routes_promotes_nothing": {
+   "cls": "tests.test_route_promote.PromoteTest",
+   "module": "test_route_promote",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "lane search:later",
+    "steiner hub:routed"
+   ],
+   "secs": 0.012,
+   "status": "ok"
+  },
+  "tests.test_route_promote.PromoteTest.test_the_promoting_pass_takes_the_last_pass_answers": {
+   "cls": "tests.test_route_promote.PromoteTest",
+   "module": "test_route_promote",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "lane search (fit):failed",
+    "lane search:failed",
+    "lane search:later",
+    "steiner hub:failed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.039,
+   "status": "ok"
+  },
+  "tests.test_route_review50.DrillsAreNeverLinked.test_two_drills_two_consumers_get_a_belt": {
+   "cls": "tests.test_route_review50.DrillsAreNeverLinked",
+   "module": "test_route_review50",
+   "paths": [],
+   "secs": 0.018,
+   "status": "ok"
+  },
+  "tests.test_route_review50.FitLadder.test_a_tight_driver_cuts_no_consumers_hands": {
+   "cls": "tests.test_route_review50.FitLadder",
+   "module": "test_route_review50",
+   "paths": [],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_route_review50.PairedPairs.test_carry_prices_lose_no_paired_pair": {
+   "cls": "tests.test_route_review50.PairedPairs",
+   "module": "test_route_review50",
+   "paths": [
+    "laid by other",
+    "laid by pairs lanes",
+    "laid by steiner forward",
+    "laid by steiner reverse",
+    "lane search:n/a",
+    "pairs lanes:routed",
+    "steiner forward:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 0.107,
+   "status": "ok"
+  },
+  "tests.test_route_review50.PairedPairs.test_no_link_carries_the_wrong_net": {
+   "cls": "tests.test_route_review50.PairedPairs",
+   "module": "test_route_review50",
+   "paths": [],
+   "secs": 0.015,
+   "status": "ok"
+  },
+  "tests.test_route_review50.PairedPairs.test_promoted_and_soft_ground_reach_the_search": {
+   "cls": "tests.test_route_review50.PairedPairs",
+   "module": "test_route_review50",
+   "paths": [],
+   "secs": 0.011,
+   "status": "ok"
+  },
+  "tests.test_route_review50.RouterVersion.test_raised_past_what_step_2_2_changed": {
+   "cls": "tests.test_route_review50.RouterVersion",
+   "module": "test_route_review50",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_review50.StraightNetsOffTheLanePath.test_a_straight_net_stays_straight_with_the_lane_hub_off": {
+   "cls": "tests.test_route_review50.StraightNetsOffTheLanePath",
+   "module": "test_route_review50",
+   "paths": [
+    "laid by no search (twin unit)",
+    "laid by other",
+    "laid by passthrough",
+    "laid by steiner forward",
+    "laid by steiner reverse",
+    "lane search:later",
+    "steiner forward:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 0.028,
+   "status": "ok"
+  },
+  "tests.test_route_review50.StraightNetsOffTheLanePath.test_the_last_resort_straight_belt": {
+   "cls": "tests.test_route_review50.StraightNetsOffTheLanePath",
+   "module": "test_route_review50",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_route_taps.TapsTest.test_a_pinned_hand_is_sized_in_itself": {
+   "cls": "tests.test_route_taps.TapsTest",
+   "module": "test_route_taps",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "lane search:later",
+    "steiner hub:routed"
+   ],
+   "secs": 0.171,
+   "status": "ok"
+  },
+  "tests.test_route_taps.TapsTest.test_nothing_read_sizes_in_the_fast_inserter": {
+   "cls": "tests.test_route_taps.TapsTest",
+   "module": "test_route_taps",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by steiner hub",
+    "lane search:later",
+    "lane search:routed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.084,
+   "status": "ok"
+  },
+  "tests.test_route_taps.TapsTest.test_one_chest_loads_its_belt_from_two_sides": {
+   "cls": "tests.test_route_taps.TapsTest",
+   "module": "test_route_taps",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "lane search:later",
+    "steiner hub:routed"
+   ],
+   "secs": 0.173,
+   "status": "ok"
+  },
+  "tests.test_route_taps.TapsTest.test_one_fast_inserter_is_enough": {
+   "cls": "tests.test_route_taps.TapsTest",
+   "module": "test_route_taps",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by steiner hub",
+    "lane search:later",
+    "lane search:routed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.09,
+   "status": "ok"
+  },
+  "tests.test_route_taps.TapsTest.test_plain_inserters_double_up_on_two_cable_a_second": {
+   "cls": "tests.test_route_taps.TapsTest",
+   "module": "test_route_taps",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner hub",
+    "lane search:later",
+    "steiner hub:routed"
+   ],
+   "secs": 0.171,
+   "status": "ok"
+  },
+  "tests.test_route_taps.TapsTest.test_two_machines_side_by_side_one_fast_hand": {
+   "cls": "tests.test_route_taps.TapsTest",
+   "module": "test_route_taps",
+   "paths": [
+    "direct:routed",
+    "laid by direct",
+    "lane search:later"
+   ],
+   "secs": 0.101,
+   "status": "ok"
+  },
+  "tests.test_route_taps.TapsTest.test_two_machines_side_by_side_take_two_hands": {
+   "cls": "tests.test_route_taps.TapsTest",
+   "module": "test_route_taps",
+   "paths": [
+    "direct:routed",
+    "laid by direct",
+    "lane search:later"
+   ],
+   "secs": 0.093,
+   "status": "ok"
+  },
+  "tests.test_route_units.UnitsTest.test_a_world_net_never_lifts_a_module_it_only_runs_beside": {
+   "cls": "tests.test_route_units.UnitsTest",
+   "module": "test_route_units",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed",
+    "net failed"
+   ],
+   "secs": 0.018,
+   "status": "ok"
+  },
+  "tests.test_route_units.UnitsTest.test_negotiated_routes_go_through_route_once": {
+   "cls": "tests.test_route_units.UnitsTest",
+   "module": "test_route_units",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.013,
+   "status": "ok"
+  },
+  "tests.test_route_units.UnitsTest.test_negotiation_leaves_a_seeded_net_to_its_seed": {
+   "cls": "tests.test_route_units.UnitsTest",
+   "module": "test_route_units",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by seeded",
+    "laid by steiner forward",
+    "laid by steiner reverse",
+    "lane search:later",
+    "lane search:routed",
+    "seeded:routed",
+    "steiner forward:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 0.013,
+   "status": "ok"
+  },
+  "tests.test_routed.CircuitRowTest.test_more_hand_lifts_it": {
+   "cls": "tests.test_routed.CircuitRowTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.154,
+   "status": "ok"
+  },
+  "tests.test_routed.CircuitRowTest.test_routed_rates": {
+   "cls": "tests.test_routed.CircuitRowTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_routed.CircuitRowTest.test_the_chest_link_is_sized": {
+   "cls": "tests.test_routed.CircuitRowTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_routed.CircuitRowTest.test_the_inserters_bind": {
+   "cls": "tests.test_routed.CircuitRowTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_routed.CircuitRowTest.test_the_layout_connects": {
+   "cls": "tests.test_routed.CircuitRowTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_routed.CouplingTest.test_a_fluid_holds_a_machine_and_an_unbounded_requester_gives_what_it_needs": {
+   "cls": "tests.test_routed.CouplingTest",
+   "module": "test_routed",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (held, offered or direct claim)",
+    "lane search:routed"
+   ],
+   "secs": 0.03,
+   "status": "ok"
+  },
+  "tests.test_routed.CouplingTest.test_a_maker_held_by_its_output_inserter": {
+   "cls": "tests.test_routed.CouplingTest",
+   "module": "test_routed",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.034,
+   "status": "ok"
+  },
+  "tests.test_routed.CouplingTest.test_a_requester_feeds_each_item_on_its_own": {
+   "cls": "tests.test_routed.CouplingTest",
+   "module": "test_routed",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.04,
+   "status": "ok"
+  },
+  "tests.test_routed.CouplingTest.test_an_overflow_chest_is_no_consumer": {
+   "cls": "tests.test_routed.CouplingTest",
+   "module": "test_routed",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by steiner hub",
+    "lane search:later",
+    "lane search:routed",
+    "steiner hub:routed"
+   ],
+   "secs": 0.198,
+   "status": "ok"
+  },
+  "tests.test_routed.CouplingTest.test_not_settled_says_so": {
+   "cls": "tests.test_routed.CouplingTest",
+   "module": "test_routed",
+   "paths": [
+    "direct:n/a",
+    "laid by steiner forward",
+    "laid by steiner reverse",
+    "lane search:later",
+    "steiner forward:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 0.226,
+   "status": "ok"
+  },
+  "tests.test_routed.RedgreenRoutedTest.test_every_row_runs_as_nominal": {
+   "cls": "tests.test_routed.RedgreenRoutedTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_routed.RedgreenRoutedTest.test_no_capacity_line": {
+   "cls": "tests.test_routed.RedgreenRoutedTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_routed.RedgreenRoutedTest.test_the_circuit_rows_cable_inserter_binds_one_assembler": {
+   "cls": "tests.test_routed.RedgreenRoutedTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_routed.RedgreenRoutedTest.test_the_machines_settle": {
+   "cls": "tests.test_routed.RedgreenRoutedTest",
+   "module": "test_routed",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_router_keep.HistoryTest.test_a_build_on_history_names_what_it_reused": {
+   "cls": "tests.test_router_keep.HistoryTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.364,
+   "status": "ok"
+  },
+  "tests.test_router_keep.HistoryTest.test_a_build_on_its_own_history_lays_what_a_clean_one_lays": {
+   "cls": "tests.test_router_keep.HistoryTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.225,
+   "status": "ok"
+  },
+  "tests.test_router_keep.KeepStandingTest.test_a_bad_word_is_refused": {
+   "cls": "tests.test_router_keep.KeepStandingTest",
+   "module": "test_router_keep",
+   "paths": [],
+   "secs": 0.027,
+   "status": "ok"
+  },
+  "tests.test_router_keep.KeepStandingTest.test_a_module_that_moved_its_ports_gets_its_outside_nets_patched_not_laid_again": {
+   "cls": "tests.test_router_keep.KeepStandingTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed",
+    "net failed",
+    "patch:failed"
+   ],
+   "secs": 0.288,
+   "status": "ok"
+  },
+  "tests.test_router_keep.KeepStandingTest.test_a_stale_fluid_net_is_held_and_fails": {
+   "cls": "tests.test_router_keep.KeepStandingTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (held, offered or direct claim)",
+    "laid by no search (routed unit)",
+    "laid by no search (store unit)",
+    "lane search:routed",
+    "net failed"
+   ],
+   "secs": 0.507,
+   "status": "ok"
+  },
+  "tests.test_router_keep.KeepStandingTest.test_without_it_the_same_build_lays_them_again": {
+   "cls": "tests.test_router_keep.KeepStandingTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.258,
+   "status": "ok"
+  },
+  "tests.test_router_keep.MovedPortTest.test_a_moved_belt_port_is_patched_to_where_it_stands": {
+   "cls": "tests.test_router_keep.MovedPortTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (store unit)",
+    "lane search:routed",
+    "patch:failed"
+   ],
+   "secs": 0.334,
+   "status": "ok"
+  },
+  "tests.test_router_keep.MovedPortTest.test_a_moved_fluid_port_routes_its_outside_net_again": {
+   "cls": "tests.test_router_keep.MovedPortTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (held, offered or direct claim)",
+    "laid by no search (routed unit)",
+    "laid by no search (store unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.35,
+   "status": "ok"
+  },
+  "tests.test_router_keep.RenameTest.test_a_module_swapped_for_one_with_the_same_frame_and_ports_keeps_its_outside_nets": {
+   "cls": "tests.test_router_keep.RenameTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.302,
+   "status": "ok"
+  },
+  "tests.test_router_keep.RenameTest.test_a_renamed_plain_instance_keeps_its_nets": {
+   "cls": "tests.test_router_keep.RenameTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.16,
+   "status": "ok"
+  },
+  "tests.test_router_keep.RenameTest.test_a_renamed_sealed_instance_keeps_every_route": {
+   "cls": "tests.test_router_keep.RenameTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.236,
+   "status": "ok"
+  },
+  "tests.test_router_keep.StandingPolesTest.test_a_new_net_moves_no_standing_pole": {
+   "cls": "tests.test_router_keep.StandingPolesTest",
+   "module": "test_router_keep",
+   "paths": [
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "lane search:routed"
+   ],
+   "secs": 0.4,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.AutoTest.test_n_auto_sizes_to_an_assert": {
+   "cls": "tests.test_smelter_array.AutoTest",
+   "module": "test_smelter_array",
+   "paths": [],
+   "secs": 0.07,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.ExampleTest.test_smelter_array_as_examples_md_says": {
+   "cls": "tests.test_smelter_array.ExampleTest",
+   "module": "test_smelter_array",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.374,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.GeometryTest.test_any_count": {
+   "cls": "tests.test_smelter_array.GeometryTest",
+   "module": "test_smelter_array",
+   "paths": [],
+   "secs": 0.005,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.GeometryTest.test_rorys_two_units": {
+   "cls": "tests.test_smelter_array.GeometryTest",
+   "module": "test_smelter_array",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.GeometryTest.test_steel_furnaces_take_12_a_column": {
+   "cls": "tests.test_smelter_array.GeometryTest",
+   "module": "test_smelter_array",
+   "paths": [],
+   "secs": 0.004,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.GeometryTest.test_the_feed_belts_carry_both_nets": {
+   "cls": "tests.test_smelter_array.GeometryTest",
+   "module": "test_smelter_array",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.GeometryTest.test_what_it_takes": {
+   "cls": "tests.test_smelter_array.GeometryTest",
+   "module": "test_smelter_array",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.003,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.RatesTest.test_48_furnaces_make_a_full_belt": {
+   "cls": "tests.test_smelter_array.RatesTest",
+   "module": "test_smelter_array",
+   "paths": [],
+   "secs": 0.009,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.RatesTest.test_a_25th_per_column_starves": {
+   "cls": "tests.test_smelter_array.RatesTest",
+   "module": "test_smelter_array",
+   "paths": [
+    "laid by lane search",
+    "lane search:routed"
+   ],
+   "secs": 0.973,
+   "status": "ok"
+  },
+  "tests.test_smelter_array.RatesTest.test_routed_and_connected": {
+   "cls": "tests.test_smelter_array.RatesTest",
+   "module": "test_smelter_array",
+   "paths": [],
+   "secs": 0.039,
+   "status": "ok"
+  },
+  "tests.test_stacks.CarryoverTest.test_a_feed_riding_into_the_products_chest": {
+   "cls": "tests.test_stacks.CarryoverTest",
+   "module": "test_stacks",
+   "paths": [],
+   "secs": 0.039,
+   "status": "ok"
+  },
+  "tests.test_stacks.CarryoverTest.test_filtered_hands_keep_it_out": {
+   "cls": "tests.test_stacks.CarryoverTest",
+   "module": "test_stacks",
+   "paths": [],
+   "secs": 0.029,
+   "status": "ok"
+  },
+  "tests.test_stacks.ElaborationTest.test_a_pair_must_meet_across_the_cell": {
+   "cls": "tests.test_stacks.ElaborationTest",
+   "module": "test_stacks",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_stacks.ElaborationTest.test_cells_edge_to_edge_and_a_net_per_pair": {
+   "cls": "tests.test_stacks.ElaborationTest",
+   "module": "test_stacks",
+   "paths": [],
+   "secs": 0.004,
+   "status": "ok"
+  },
+  "tests.test_stacks.ElaborationTest.test_dead_ends_are_no_port_lines": {
+   "cls": "tests.test_stacks.ElaborationTest",
+   "module": "test_stacks",
+   "paths": [],
+   "secs": 0.004,
+   "status": "ok"
+  },
+  "tests.test_stacks.ElaborationTest.test_refs_to_the_stack_name_its_end_cells": {
+   "cls": "tests.test_stacks.ElaborationTest",
+   "module": "test_stacks",
+   "paths": [],
+   "secs": 0.004,
+   "status": "ok"
+  },
+  "tests.test_stacks.MosaicTest.test_the_hand_patched_unit_loads_as_a_literal": {
+   "cls": "tests.test_stacks.MosaicTest",
+   "module": "test_stacks",
+   "paths": [],
+   "secs": 0.006,
+   "status": "ok"
+  },
+  "tests.test_stacks.RoutingTest.test_a_line_routes_straight_and_its_joins_lay_nothing": {
+   "cls": "tests.test_stacks.RoutingTest",
+   "module": "test_stacks",
+   "paths": [
+    "direct:n/a",
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "laid by passthrough",
+    "laid by steiner reverse",
+    "lane search:later",
+    "lane search:routed",
+    "steiner reverse:routed"
+   ],
+   "secs": 0.028,
+   "status": "ok"
+  },
+  "tests.test_stacks.RoutingTest.test_a_paired_port_runs_its_pair_straight_on": {
+   "cls": "tests.test_stacks.RoutingTest",
+   "module": "test_stacks",
+   "paths": [
+    "direct:routed",
+    "laid by direct",
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "laid by pairs lanes",
+    "laid by passthrough",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.261,
+   "status": "ok"
+  },
+  "tests.test_stacks.RoutingTest.test_the_blue_stack_routes_straight_under_its_poles": {
+   "cls": "tests.test_stacks.RoutingTest",
+   "module": "test_stacks",
+   "paths": [
+    "direct:routed",
+    "laid by direct",
+    "laid by lane search",
+    "laid by no search (twin unit)",
+    "laid by pairs lanes",
+    "laid by passthrough",
+    "lane search (fit):n/a",
+    "lane search:failed",
+    "lane search:routed",
+    "pairs lanes:routed"
+   ],
+   "secs": 0.261,
+   "status": "ok"
+  },
+  "tests.test_steiner_split_tap.SplitTapTest.test_a_tap_branch_never_ends_on_an_exit_facing_what_stands": {
+   "cls": "tests.test_steiner_split_tap.SplitTapTest",
+   "module": "test_steiner_split_tap",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  },
+  "tests.test_steiner_split_tap.SplitTapTest.test_no_tap_on_the_splitter_it_cuts": {
+   "cls": "tests.test_steiner_split_tap.SplitTapTest",
+   "module": "test_steiner_split_tap",
+   "paths": [],
+   "secs": 0.001,
+   "status": "ok"
+  },
+  "tests.test_steiner_split_tap.SplitTapTest.test_problems_names_a_tap_sink_without_its_tap": {
+   "cls": "tests.test_steiner_split_tap.SplitTapTest",
+   "module": "test_steiner_split_tap",
+   "paths": [],
+   "secs": 0.0,
+   "status": "ok"
+  }
+ },
+ "timed_at": "2026-12-07 01:25"
+}
