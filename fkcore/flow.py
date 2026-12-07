@@ -1159,9 +1159,13 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=()):
         sd = seeds.get(net) or ()
         if sd and status == "unrouted":
             ents = sd
+        # the finish, W11: what its route rides (a kept net's rides are its file's)
+        rides = r.rides.get(net) or (
+            (now.get(net) or {}).get("rides") if status == "kept" else None) or ()
         design.write_net(ctx.out, factory, net, status, ents, why,
                          key=(r.memo.get(net) or {}).get("key") if status == "unrouted" else None,
-                         seed=[e.key for e in sd], stamp=True)
+                         seed=[e.key for e in sd], stamp=True,
+                         rides=rides if status != "unrouted" else ())
 
 
 def _module_pinned(flat, prev, cat, path):
@@ -1637,6 +1641,18 @@ def s_route(ctx, args):
         for net, why in _off_footprint(ctx, factory, flat, lay, pinned, regions).items():
             pinned.pop(net, None)
             again[net] = why
+        # the finish, W11: a net that rides another net's carriers (its file's ``rides``) is
+        # laid again when its host is: what it rode may not stand as it did
+        moved = True
+        while moved:
+            moved = False
+            for net, rec in sorted(recs.items()):
+                gone = [h for h in rec.get("rides") or () if h in flat.nets
+                        and h not in pinned and h not in held and h not in yours]
+                if net in pinned and gone:
+                    pinned.pop(net)
+                    again[net] = f"its host {gone[0]} is laid again (it rides {gone[0]}'s carriers)"
+                    moved = True
         # 2.1.19: a long route says how far it is, every route.PROGRESS_EVERY seconds
         saved = route.PROGRESS
         if ctx.echo is not None:

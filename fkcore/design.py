@@ -48,7 +48,7 @@ import time
 from . import fkp
 
 STATUSES = ("routed", "kept", "patched", "unrouted", "held", "manual", "skipped", "seeded")
-_FIELDS = ("status", "why", "took", "key", "seed", "sum", "pin")
+_FIELDS = ("status", "why", "took", "key", "seed", "sum", "pin", "rides")
 #: the statuses whose carriers stand exactly as the file has them: the build lays them, judges
 #: them, and leaves the file's carriers alone
 YOURS = ("held", "manual")
@@ -86,9 +86,12 @@ def carriers_sum(ents):
 
 
 def net_text(factory, net, status, ents=(), why="", took=None, key=None, seed=(), sum=None,
-             pin=None):
+             pin=None, rides=()):
     """``sum``: the ``sum`` line as it is written (``carriers_sum`` of the carriers when the route
-    step writes the file; a rewrite of a file's status passes the one it read)."""
+    step writes the file; a rewrite of a file's status passes the one it read). ``rides``
+    (router 5.0, the finish's W11): the nets whose carriers this net's route rides (a free
+    lane of their belt, a hand of theirs): a build that lays one of them again lays this net
+    again too."""
     if status not in STATUSES:
         raise ValueError(f"status is one of {', '.join(STATUSES)}, got {status!r}")
     ents = list(ents)
@@ -105,24 +108,26 @@ def net_text(factory, net, status, ents=(), why="", took=None, key=None, seed=()
         lines.append(f"# key: {key}")
     if seed:
         lines.append(f"# seed: {','.join(sorted(seed, key=fkp.natural_key))}")
+    if rides:
+        lines.append(f"# rides: {','.join(sorted(rides, key=fkp.natural_key))}")
     lines.append(f"fkp 1 factory {factory}")
     lines += [fkp.entity_line(e) for e in sorted(ents, key=lambda e: fkp.natural_key(e.key))]
     return "\n".join(lines) + "\n"
 
 
 def write_net(out, factory, net, status, ents=(), why="", took=None, key=None, seed=(),
-              stamp=False, sum=None, pin=None):
+              stamp=False, sum=None, pin=None, rides=()):
     """``stamp`` (the route step's writes): the file records the hash of its carriers, so a later
     edit of them by hand shows (``read_net``'s ``edited``)."""
     ents = list(ents)
     if stamp:
         sum = carriers_sum(ents)
     _write(net_path(out, factory, net),
-           net_text(factory, net, status, ents, why, took, key, seed, sum, pin))
+           net_text(factory, net, status, ents, why, took, key, seed, sum, pin, rides))
 
 
 def read_net(path):
-    """-> {net, status, why, took, key, seed, sum, pin, ents: [Entity], edited, mtime}, or None
+    """-> {net, status, why, took, key, seed, sum, pin, rides, ents: [Entity], edited, mtime}, or None
     when it can't be read. ``edited``: the carriers are not the ones the route step wrote (their
     hash is not the file's ``sum``, or the file has none)."""
     try:
@@ -132,7 +137,7 @@ def read_net(path):
     except OSError:
         return None
     rec = {"net": None, "status": None, "why": "", "took": None, "key": None, "seed": None,
-           "sum": None, "pin": None, "mtime": mtime}
+           "sum": None, "pin": None, "rides": None, "mtime": mtime}
     for line in text.splitlines():
         if not line.startswith("#"):
             continue
@@ -153,6 +158,7 @@ def read_net(path):
         return None
     rec["ents"] = list(lay.entities.values()) if lay else []
     rec["seed"] = [k for k in (rec["seed"] or "").split(",") if k.strip()]
+    rec["rides"] = [k.strip() for k in (rec["rides"] or "").split(",") if k.strip()]
     rec["edited"] = rec["sum"] != carriers_sum(rec["ents"])
     if rec["status"] not in STATUSES or not rec["net"]:
         return None
@@ -297,6 +303,13 @@ def status_lines(out, factory, net=None):
         segs = chain_of(recs, net)
         if len(segs) > 1:
             out_.append("  chain: " + ", ".join(f"{s} ({recs[s]['status']})" for s in segs))
+        if rec.get("rides"):
+            out_.append("  rides: " + ", ".join(rec["rides"]) + " (their carriers carry it "
+                        "too; when one of them is laid again, so is this net)")
+        ridden = sorted((n for n, r in recs.items() if net in (r.get("rides") or ())),
+                        key=fkp.natural_key)
+        if ridden:
+            out_.append("  ridden by: " + ", ".join(ridden) + " (laid again when this net is)")
         out_.append(f"  file: {net_path(out, factory, net)}")
         return out_
     count = {}
@@ -349,6 +362,6 @@ def set_status(out, factory, net, status, why=""):
         ents, keep = rec["ents"], rec["seed"]
     # the sum line stays as it was read: the carriers are the same ones, edited or not
     text = net_text(factory, net, status, ents, why, rec["took"], seed=keep,
-                    sum=rec["sum"] if ents else None)
+                    sum=rec["sum"] if ents else None, rides=rec.get("rides") if ents else ())
     _write(path, text)
     return text

@@ -329,6 +329,72 @@ class Routed:
     #: 5.0: the inserter sizing this build routed with, {"taps": ctx.taps, "need": ctx.need,
     #: "hand": ctx.hand_rate} (the build's ``RouteCtx`` is gone on return: read it here)
     sizing: dict = field(default_factory=dict)
+    #: the finish, W11: net -> the nets whose carriers its route rides (a belt's free lane, a
+    #: shared hand), sorted; the net file's ``rides:`` and ``fk status``'s dependency line
+    rides: dict = field(default_factory=dict)
+
+
+class _Dressing:
+    """The carriers of this build that carry a rider (the finish, W11): a host belt's ``net=``
+    names the rider on the lane it rides, a shared hand's names both nets
+    (``unitroute.with_rider``). ``rides`` {rider: its ``unitroute.Ride``}; ``orig`` {key: the
+    carrier as its own net laid it}; ``by`` {key: {rider: lanes or None}}. ``put`` and
+    ``take`` answer {key: the carrier as it reads now} for the caller to put on its ground
+    and in the owner's carriers (``swap``)."""
+
+    def __init__(self):
+        self.rides, self.orig, self.by = {}, {}, {}
+
+    def __contains__(self, net):
+        return net in self.rides
+
+    def _now(self, key):
+        e = self.orig[key]
+        for net, lanes in self.by.get(key, {}).items():
+            e = unitroute.with_rider(e, net, lanes)
+        return e
+
+    def put(self, net, ride, find):
+        """``net`` rides ``ride`` now. ``find(key)`` -> the carrier as it stands, or None."""
+        want = {}
+        for t, lanes in ride.belts:
+            key = ride.keys.get(t)
+            if key is not None:
+                was = want.get(key) or (False, False)
+                want[key] = (was[0] or lanes[0], was[1] or lanes[1])
+        for key in [k for _t, k in ride.lent] + [k for _o, k in ride.hands]:
+            want.setdefault(key, None)
+        out = {}
+        for key, lanes in want.items():
+            if key not in self.orig:
+                e = find(key)
+                if e is None or not key.startswith("~"):
+                    continue                # a template's belt is not written on
+                self.orig[key] = e
+            self.by.setdefault(key, {})[net] = lanes
+            out[key] = self._now(key)
+        self.rides[net] = ride
+        return out
+
+    def take(self, net):
+        """``net``'s route is gone: it rides nothing, and what rode its carriers hangs (those
+        riders stay in ``rides``: the judge finds them apart and they are routed again)."""
+        out = {}
+        self.rides.pop(net, None)
+        for key in list(self.by):
+            if key.startswith(f"~{net}/"):
+                del self.by[key], self.orig[key]
+            elif net in self.by[key]:
+                del self.by[key][net]
+                out[key] = self._now(key)
+                if not self.by[key]:
+                    del self.by[key], self.orig[key]
+        return out
+
+    @staticmethod
+    def swap(carriers, new_of):
+        """``carriers`` with the ones of ``new_of`` {key: carrier} in place."""
+        return [new_of.get(e.key, e) for e in carriers]
 
 
 #: PLAN-ORGANIC D5: the seconds one level (the top, or one sealed unit) may search before the
@@ -1692,47 +1758,6 @@ def _direct_how(plan, ridden, shared):
     return ", ".join(words)
 
 
-def _ridden(cat, job, laid_by, items=None):
-    """{(driver, consumer): (net, key)} for the hands other nets laid (``laid_by``: {net: its
-    carriers}) that pick from one of ``job``'s driver machines and drop into one of its consumer
-    machines (Rory 11-11: one inserter when a source and a dest are a tile apart, whatever nets
-    want it). A hand into a machine takes what that machine takes, so it carries this net's items
-    too. One with a filter (a committed route's, ``_filter_loads``; a gated net's) is ridden only
-    when the filter holds every one of ``items`` (the net's): a filter is never widened."""
-    out = {}
-    srcs, dsts = dict(job.sources), dict(job.taps)
-    if not srcs or not dsts:
-        return out
-
-    def inside(t, r):
-        return r[0] <= t[0] < r[2] and r[1] <= t[1] < r[3]
-    for other in sorted(laid_by):
-        for e in laid_by[other]:
-            if not cat.has_entity(e.name) or cat.kind(e.name) != "inserter":
-                continue
-            if "filter" in e.attrs and (not items or not set(items) <= set(
-                    str(e.attrs["filter"]).split("|"))):
-                continue
-            pd = armsmod.tiles(e.name, e.dir, e.attrs, (math.floor(e.x), math.floor(e.y)))
-            if pd is None:
-                continue
-            for sk, sr in srcs.items():
-                if not inside(pd[0], sr):
-                    continue
-                for tk, tr in dsts.items():
-                    if inside(pd[1], tr):
-                        out.setdefault((sk, tk), (other, e.key))
-    return out
-
-
-def _with_rider(e, net):
-    """Hand ``e`` carrying ``net`` too: a copy, its ``net=`` the nets joined as a pair's hands
-    are (``fkpmod.hand_net``)."""
-    names = fkpmod.net_names(e.attrs.get("net")) + [net]
-    return fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir,
-                         dict(e.attrs, net=fkpmod.hand_net("+".join(names))))
-
-
 def _hub_job(cat, job, blocked, spans, clear, box, limit, *, ctx):
     """hub: a net of several drivers or consumers. -> (plan, how). A plain belt net is the lane
     search's (``_lanes_first``), machine-to-machine links included (5.0 step 2: the inserter
@@ -1945,10 +1970,16 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     from . import pairs as pairsmod
     job.short = []
     job.notes = []
+    job.ride = None
     net = job.net
     hset = ctx.ladder_of(net).hands
     grid = _Bounded(blocked, box, spans, ctx=ctx)
     asked = member is None and lanejob.kind(job) in ("pair", "wide", "pin")
+    # the finish, W11: what stands is a host (``unitroute.HostView``, handed in by the unit
+    # pass as ``ctx.hosts``): a plain net's search may enter, ride and pick off other nets'
+    # belts. A pair, a wide net, a pin and a growth get none yet
+    hosts = ctx.hosts(net) if ctx.hosts is not None and not asked and member is None \
+        and standing is None and lanejob.kind(job) == "plain" else None
 
     def accept(v, res):
         if lanejob.kind(v.sub) in ("pair", "wide", "pin"):
@@ -1958,7 +1989,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     def once(delta):
         vs = lanejob.build(cat, job, ctx, standing=standing, delta=delta, straight=straight,
                            grid=grid, relax=relax, member=member)
-        return lanejob.run(grid, vs, ctx, limit, accept=accept)
+        return lanejob.run(grid, vs, ctx, limit, hosts=hosts or (), accept=accept)
 
     def far_short(v, res):
         return res is not None and any(isinstance(k, int) and v.job.goals[k].far_types()
@@ -1999,6 +2030,12 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     links = [ls.hand_plan(mv[:4]) for mv in tree.links]
     job.rode = list(tree.ridden)
     direct = _direct_how(links, tree.ridden, job.shared) if links or tree.ridden else ""
+    if hosts and tree.rides:
+        job.ride = unitroute.Ride(
+            [((s[0], s[1]), tuple(x == me for x in tree.lanes.get(s, (0, 0))))
+             for s in tree.rides],
+            [b for g in lj.goals if isinstance(g, ls.Tap) for b in g.borrowed(tree)],
+            key_at=hosts.key_at)
     # what the report says past the counts; a growth's report says the same (``_grow_net``)
     job.notes = notes
     if not tree.own() and not tree.taps and not tree.drops:
@@ -2565,6 +2602,7 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
               allow=frozenset(), promoted=frozenset(), soft=None, relax=True, *, ctx):
     from . import lanejob
     net = job.net
+    job.ride = None
     ents, frames = _clipped(ents, frames, box)
     if terrain:
         terrain = _clipped((), terrain, box)[1]
@@ -2619,6 +2657,10 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
             plan, how = straight, f"a straight belt, {len(straight)} carriers"
     if plan is None:
         return None, how
+    ride = getattr(job, "ride", None)
+    if ride:
+        # the host belts it rides: its own belts point into those on purpose
+        allow = set(allow) | set(ride.keys.values())
     laid = _settle_leaves(cat, _carriers(job, plan, net), ents, allow=allow)
     if laid is None:
         return None, "a tapped belt's last tile points into another net's belt"
@@ -4919,7 +4961,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     added, failed, how, swaps, rlines = {}, {}, {}, [], {}
     # Rory 11-11: driver machine -> the nets it drives (whose hands a net may ride on), and
     # net -> the nets whose hands it rode on (``lay_net``)
-    by_source, riders = {}, {}
+    by_source, riders = {}, _Dressing()
+    world_box = []                  # ``unitroute.World`` of this build, made when first asked
+    unit_nets = {}                  # compile unit -> its nets (whose carriers may be hosts)
+    for n in js:
+        unit_nets.setdefault(_unit(n, sealed), set()).add(n)
     # 5.0 step 2.3c: {machine: [(net, side)]} the belt nets on each machine
     nets_on = {}
     for n in sorted(flat.nets):
@@ -5010,25 +5056,27 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             added[net], how[net] = got, why
             return ents + got
         offer = None if promo else proposed.pop(net, None)
-        job, hands = js[net], ridable(net)
-        if hands:
-            # a hand of another net carries this one too: searched now, on the ground as it
-            # stands, with that hand offered (the negotiation knows no shared hand yet)
-            job = _replace(job, shared={p: o for p, (o, _k) in hands.items()})
+        job, ride = js[net], None
+        if offer is not None and not shares(net) and ridable(net, ents):
+            # sharing off (``Ladder.share``): as before the finish's W11, the negotiation
+            # knows no shared hand, and a net with one to ride (Rory 11-11: one hand per
+            # machine pair, whatever the setting) is searched at its turn with it offered
             offer = None
         if offer is not None:
             taken = {t for e in ents for t in fkpmod.tiles_of(cat, e)}
             if any(fkpmod.tiles_of(cat, e) & taken for e in offer[0]) \
-                    or not unitroute.fits(cat, offer[0], strangers, job.ends()):
+                    or not unitroute.fits(cat, offer[0], strangers, job.ends()) \
+                    or not stands(offer[2], ents):
                 offer = None                  # the ground changed under it: searched as any net
         if offer is not None:
-            got, why = offer
+            got, why, ride = offer
+        elif promo:
+            got, why = None, failed.get(net)
         else:
             # (a net searched outside the negotiation pays the pre-price of the ring tiles
-            # the unit's nets with nothing laid yet ask for, ``ring_prior``)
-            got, why = (None, failed.get(net)) if promo else \
-                _route_one(cat, job, ents, fnet, js, bnet, limit, terrain, av, allow=joints,
-                           soft=ring_prior(net, ()) or None, ctx=ctx)
+            # the unit's nets with nothing laid yet ask for, ``ring_prior``; it rides what
+            # stands as a negotiated net does, ``search``)
+            got, why, ride = search(net, ents, ring_prior(net, ()) or None, laying=True)
         if got is None and promo:
             # once more, crossing other nets' straight belts by promoting them
             prom = _route_promoted(cat, job, ents, fnet, js, bnet, limit, terrain, av,
@@ -5049,46 +5097,131 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         how[net] = why
         if proposed and offer is None:
             strangers.extend(got)             # laid beside the negotiated routes, no part of them
-        # Rory 11-11: the hands this net rides on carry it too (``net=`` of both, as a pair's
-        # hands are), so connect and the judge see it served there. A copy in place of the hand
-        # (in the owner's carriers and on the ground): a group try that is undone gets the
-        # untagged hand back with the rest
-        rode = [hands[p] for p in getattr(job, "rode", ()) if p in hands] if offer is None else []
-        if rode:
-            new_of = {}
-            for owner, key in rode:
+        # the carriers this net rides carry it too (the finish, W11; Rory 11-11 for the hand
+        # two nets share): a host belt's ``net=`` names it on the lane it rides, a shared
+        # hand's names both nets as a pair's hands do, so connect and the judge see it served
+        # there. Copies in place of the carriers (in the owner's carriers and on the ground)
+        if ride:
+            by_key = {e.key: e for e in ents}
+            new_of = riders.put(net, ride, by_key.get)
+            for owner in {unitroute.route_net_of(k) for k in new_of}:
                 if owner in added:
-                    i = next(i for i, e in enumerate(added[owner]) if e.key == key)
-                    new_of[key] = _with_rider(added[owner][i], net)
-                    added[owner] = added[owner][:i] + [new_of[key]] + added[owner][i + 1:]
+                    added[owner] = riders.swap(added[owner], new_of)
                 elif owner in standing_of:
                     # a route that stands (route --only stale): the rider of the build that laid
                     # it has no carrier of its own to keep, so it rides again
-                    mine = standing_of[owner]
-                    i = next(i for i, e in enumerate(mine) if e.key == key)
-                    new_of[key] = mine[i] = _with_rider(mine[i], net)
-                    base.entities[key] = new_of[key]
-            ents = [new_of.get(e.key, e) for e in ents]
-            riders.setdefault(net, set()).update(o for o, _k in rode)
+                    standing_of[owner][:] = riders.swap(standing_of[owner], new_of)
+                    for e in standing_of[owner]:
+                        if e.key in new_of:
+                            base.entities[e.key] = e
+            ents = riders.swap(ents, new_of)
         return ents + got
 
-    def ridable(net):
-        """``_ridden`` over the nets of ``net``'s unit, laid this run or standing, that share a
-        driver machine with it (Rory 11-11): a hand of theirs into a consumer of ``net`` carries
-        ``net`` too. A
-        wide net, a pin or an m2m net lays hands of its own; a lane pair rides by its machine
-        drivers and consumers (``lanejob.links``)."""
+    def stands(ride, ents):
+        """True when every carrier a proposed route rides (``ride``) stands on ``ents`` as it
+        did when the route was searched (its host was laid as the negotiation left it)."""
+        if not ride:
+            return True
+        by_key = {e.key: e for e in ents}
+        for key, was in ride.need.items():
+            e = by_key.get(key)
+            if e is None or (e.name, e.x, e.y, e.dir) != was:
+                return False
+        return True
+
+    def ridable(net, on):
+        """``unitroute.hands_of`` over the nets of ``net``'s unit with carriers on the ground
+        ``on`` that share a driver machine with it (Rory 11-11): a hand of theirs into a
+        consumer of ``net`` carries ``net`` too. A wide net, a pin or an m2m net lays hands of
+        its own; a lane pair rides by its machine drivers and consumers
+        (``lanejob.links``)."""
         job = js[net]
         if not job.sources or not job.taps or job.wide or job.pin \
                 or job.m2m is not None or job.straight:
             return {}
         u = _unit(net, sealed)
         others = {o for sk, _r in job.sources for o in by_source.get(sk, ())
-                  if o != net and (o in added or o in standing_of) and o not in rib_of
-                  and _unit(o, sealed) == u}
+                  if o != net and o not in rib_of and _unit(o, sealed) == u}
+        if not others:
+            return {}
+        laid_by = {}
+        for e in on:
+            o = unitroute.route_net_of(e.key)
+            if o in others:
+                laid_by.setdefault(o, []).append(e)
         items = [i for m in fkpmod.net_names(net) if m in flat.nets for i in flat.nets[m].items]
-        return _ridden(cat, job, {o: added[o] if o in added else standing_of[o]
-                                  for o in others}, items) if others else {}
+        return unitroute.hands_of(cat, dict(job.sources), dict(job.taps), laid_by, items) \
+            if laid_by else {}
+
+    def shares(net):
+        """Whether ``net`` may ride what stands (``Ladder.share``; "off": every net lays
+        carriers of its own, as before the finish's W11)."""
+        return ctx.ladder_of(net).share.mode != "off" and net not in ribs \
+            and net not in seeds
+
+    def rider(net):
+        """A net whose search takes hosts: sharing on, a plain belt net (a pair, a wide net,
+        a pin, a many-to-many net and a pipe ride nothing yet)."""
+        from . import lanejob
+        job = js[net]
+        return shares(net) and not job.fluid and job.m2m is None \
+            and lanejob.kind(job) == "plain"
+
+    def unit_view(net, on):
+        """The ``unitroute.HostView`` of the ground ``on`` in ``net``'s unit, or None (nothing
+        on its frame to ride)."""
+        if not world_box:
+            world_box.append(unitroute.World(cat, flat, js, lambda n: _net_flow(n, ctx=ctx)))
+        _fnet, bnet = net_frames(net)
+        view = unitroute.HostView(world_box[0], on, bnet, unit_nets.get(_unit(net, sealed), ()))
+        return view if view.ok else None
+
+    def host_view(net, on):
+        """``unit_view`` for a search of ``net``, or None where it takes no hosts."""
+        return unit_view(net, on) if rider(net) else None
+
+    def search(net, on, soft, view=False, laying=False):
+        """``net`` searched on the ground ``on`` (``soft``: the round's prices): -> (carriers
+        or None, how or why, its ``unitroute.Ride`` or None). The finish, W11: with what
+        stands on ``on`` as hosts (``view``: the ground's ``HostView`` where the caller has
+        one), and the hands of other nets it may share (``ridable``; with sharing off only
+        where the net is laid, ``laying``). A route that rode is
+        judged on the lane trace before it is kept (``HostView.mixes``); one that would mix,
+        and a search that found no route with hosts, is searched again with none."""
+        fnet, bnet = net_frames(net)
+        job, av = js[net], avoid(net)
+        hands = ridable(net, on) if shares(net) or laying else {}
+        if hands:
+            job = _replace(job, shared={p: o for p, (o, _k) in hands.items()})
+        if view is False:
+            view = host_view(net, on)
+        if view is not None and view(net) is None:
+            view = None
+        got = why = ride = None
+        if view is not None:
+            got, why = _route_one(cat, job, on, fnet, js, bnet, limit, terrain, av, allow=joints,
+                                  soft=soft, ctx=ctx.hosted(view))
+            ride = getattr(job, "ride", None)
+            if got is not None and ride and view.mixes(net, got):
+                got = None
+            if got is None:
+                view = ride = None
+        if got is None and view is None:
+            got, why = _route_one(cat, job, on, fnet, js, bnet, limit, terrain, av, allow=joints,
+                                  soft=soft, ctx=ctx)
+        if job is not js[net]:
+            js[net].short, js[net].notes = job.short, job.notes
+        if got is None:
+            return None, why, None
+        rode = [hands[p] for p in getattr(job, "rode", ()) if p in hands]
+        if rode or ride:
+            ride = unitroute.Ride([(t, ln) for t, ln in ride.belts] if ride else (),
+                                  ride.lent if ride else (), rode,
+                                  key_at=ride.keys if ride else None)
+            by_key = {e.key: e for e in on}
+            ride.need = {k: (e.name, e.x, e.y, e.dir) for k in ride.carriers()
+                         if (e := by_key.get(k)) is not None}
+        return got, why, ride or None
 
     # -- the finish, W10: the static pre-price of the machines' ring tiles -----------------------
     machines_of, rect_of, name_of = {}, {}, {}
@@ -5221,14 +5354,27 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         but for the shared hand; the ring tiles the nets with no route yet ask for are
         pre-priced (``ring_prior``)."""
 
+        views = {}
+
         def route(net, on, soft):
-            fnet, bnet = net_frames(net)
             job = js[net]
-            got, why = _route_one(cat, job, on, fnet, js, bnet, limit, terrain, avoid(net),
-                                  allow=joints, soft=soft, ctx=ctx)
+            if on is hard:
+                # a round over soft ground rides only what no net of the unit can move (the
+                # hard ground's belts and hands): one lane trace for all its rounds
+                if "hard" not in views:
+                    views["hard"] = unit_view(net, on) if any(rider(n) for n in plain) else None
+                got, why, ride = search(net, on, soft, views["hard"] if rider(net) else None)
+            else:
+                got, why, ride = search(net, on, soft)
             if got is not None and (job.wide or job.pin or _pair(net)):
                 got = _serving_only(flat, cat, job, on, got)
-            return got, why
+            return got, why, ride
+
+        def can_ride(net, on):
+            if not shares(net):
+                return False
+            view = host_view(net, on)
+            return (view is not None and view(net) is not None) or bool(ridable(net, on))
 
         def progress(rnd, k, todo, net, which):
             _progress(rnd, k, todo, net, which=which)
@@ -5236,7 +5382,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                                    lambda n: js[n].ends(),
                                    lambda n: ctx.ladder_of(n).ground.weight, progress,
                                    prior=ring_prior, stuck=stuck,
-                                   short_of=lambda n: len(js[n].short))
+                                   short_of=lambda n: len(js[n].short),
+                                   can_ride=can_ride if any(shares(n) for n in plain) else None)
 
     def route_once(order, unit, done=()):
         """3.0: lay compile unit ``unit``'s ``order`` (net names and ribbon keys) once each, in
@@ -5569,7 +5716,14 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             if ctx.ladder_of(u or None).ground.mode != "off" else []
         if plain:
             state = negotiate_unit(plain, list(ents))
-            proposed.update({n: (laid, state.how.get(n, "")) for n, laid in state.routes.items()})
+            proposed.update({n: (laid, state.how.get(n, ""), state.rides.get(n))
+                             for n, laid in state.routes.items()})
+            # a host is laid before its riders
+            for n in [n for n in keys if n in state.rides]:
+                after = [keys.index(h) for h in state.rides[n].hosts if h in keys]
+                if after and max(after) > keys.index(n):
+                    keys.remove(n)
+                    keys.insert(max(after), n)
             hist, pres, rounds = state.record()
             if u:
                 tf = _UnitTurn(sealed[u], lay.insts[u].rot)
@@ -5783,8 +5937,30 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # 43-hierarchy: a net laid with no carrier (a stored route of nothing) is a pass-through in
     # the summary too: nothing was searched or laid, and nothing will pin it
     through = set(abut) | {n for n in added if not added[n] and n not in failed}
+    # the finish, W11: one ``shared`` line per stretch of another net's belt a net rides, and
+    # per hand it shares
+    rides = {}
+    for net in sorted(riders.rides, key=fkpmod.natural_key):
+        ride = riders.rides[net]
+        if net not in added or net in failed:
+            continue
+        hosts = sorted(h for h in ride.hosts if h in added or h in have or h in kept)
+        if hosts:
+            rides[net] = hosts
+        for who, tiles in ride.stretches():
+            a, b = tiles[0], tiles[-1]
+            lines.append(f"shared    {net}: "
+                         + (f"rides {who}'s belt" if who in js else
+                            f"joins {who}'s own belt of it from the side")
+                         + f", {len(tiles)} tile"
+                         f"{'s' if len(tiles) != 1 else ''} ({a[0]},{a[1]}"
+                         + (f" to {b[0]},{b[1]}" if b != a else "") + ")")
+        for key in sorted({k for _t, k in ride.lent} | {k for _o, k in ride.hands},
+                          key=fkpmod.natural_key):
+            lines.append(f"shared    {net}: {key} carries it too (one hand, "
+                         f"{unitroute.route_net_of(key) or 'the layout'}'s)")
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
-                  short, known, cinfo, sorted(through), pressure, levels)
+                  short, known, cinfo, sorted(through), pressure, levels, rides=rides)
 
 
 def seal_checks(flat, lay, cat):
@@ -6098,7 +6274,16 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
             for e in added.pop(net):
                 del new.entities[e.key]
             how.pop(net, None)
-            if round_ == _REPAIRS or (not tiles and net not in rode):
+            rider, ride_was = net in rode, getattr(rode, "rides", {}).get(net)
+            if hasattr(rode, "take"):
+                # what it rode carries it no longer (the finish, W11)
+                back = {k: e for k, e in rode.take(net).items() if k in new.entities}
+                for k, e in back.items():
+                    new.entities[k] = e
+                for o in {unitroute.route_net_of(k) for k in back}:
+                    if o in added:
+                        added[o] = rode.swap(added[o], back)
+            if round_ == _REPAIRS or (not tiles and not rider):
                 failed[net] = reason
                 continue
             avoid.setdefault(net, set()).update(tiles)
@@ -6114,6 +6299,13 @@ def _repair(flat, new, cat, js, order, added, failed, how, frames, box, limit, t
                 how[net] = f"{old_how}; kept with a ug-order end: {reason}".lstrip("; ")
                 for e in old:
                     new.add(e)
+                if ride_was is not None:
+                    back = rode.put(net, ride_was, new.entities.get)
+                    for k, e in back.items():
+                        new.entities[k] = e
+                    for o in {unitroute.route_net_of(k) for k in back}:
+                        if o in added:
+                            added[o] = rode.swap(added[o], back)
                 soft_kept.add(net)
                 continue
             if got is None and swaps is not None:

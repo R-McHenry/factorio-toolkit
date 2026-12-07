@@ -80,7 +80,7 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: hand or a splitter's half on a tile another net holds pays the soft price (the claim
 #: pre-pass, the ring reserve and the group try are gone), a unit is laid once more in order
 #: and the cheaper kept, no splitter that halves what a machine's hands had on a first route
-ROUTER = "5.0-w10"
+ROUTER = "5.0-w11"
 
 
 def store_dir(out):
