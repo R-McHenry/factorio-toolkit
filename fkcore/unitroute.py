@@ -119,6 +119,8 @@ class UnitState:
         self.holds, self.total = {}, {}
         self.hist, self.pres, self.rounds = {}, NEG_PRES, 0
         self.settled, self.tightened, self.in_order = [], [], False
+        #: net -> the machines its route leaves short (``lacks(net)`` right after its search)
+        self.short, self.lacks = {}, None
 
     def _hold(self, net, h):
         old = self.holds.pop(net, None)
@@ -137,12 +139,14 @@ class UnitState:
         """``net``'s route is ``got`` now."""
         self.failed.pop(net, None)
         self.routes[net], self.how[net] = got, how
+        self.short[net] = self.lacks(net) if self.lacks is not None else 0
         self._hold(net, holds(self.cat, got))
 
     def lift(self, net, why=None):
         """``net`` has no route (``why``: it failed, for that reason)."""
         self.routes.pop(net, None)
         self.how.pop(net, None)
+        self.short.pop(net, None)
         self._hold(net, None)
         if why is not None:
             self.failed[net] = why
@@ -213,7 +217,7 @@ def clashes(state, ends_of):
 
 
 def negotiate(state, order, route, ends_of, weight_of=None, progress=None, rounds=NEG_ROUNDS,
-              prior=None, stuck=None):
+              prior=None, stuck=None, short_of=None):
     """Negotiate ``order`` (the unit's nets, in their fixed order) on ``state``; -> ``state``.
 
     Round by round the clashing nets (and the ones that failed) are routed again over soft
@@ -226,8 +230,11 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
     nets with no route in ``routes`` yet (``ring_price``), added to the round's soft ground:
     in round 0 it stands for the nets after ``net`` in the order, later for the ones that
     failed. ``stuck(net)``: the net cannot move (machine-to-machine hands and nothing else);
-    ``settle`` lays those first."""
+    ``settle`` lays those first. ``short_of(net)``: the machines the net's last search left
+    short of what their hands ask (``UnitState.short``): ``tighten`` and ``ordered`` keep no
+    route that leaves more short for fewer carriers."""
     order = list(order)
+    state.lacks = short_of
     todo, clash = list(order), set()
     for rnd in range(rounds):
         state.rounds = rnd + 1
@@ -288,8 +295,8 @@ def settle(state, order, clash, route, progress=None, prior=None, stuck=None):
 
 def ordered(state, order, route, progress=None, prior=None, stuck=None):
     """The whole unit laid once more, in order on hard ground (``settle`` from the first net
-    on), and kept where that fails fewer nets or lays fewer carriers than the negotiated
-    routes; else the negotiated routes stand as they were. -> True where the pass in order
+    on), and kept where that fails fewer nets, leaves fewer machines short or lays
+    fewer carriers than the negotiated routes (in that order); else the negotiated routes stand as they were. -> True where the pass in order
     was kept (``state.in_order``).
 
     Why (the finish, W10, measured): with hands priced, two nets that want the same side of a
@@ -304,20 +311,23 @@ def ordered(state, order, route, progress=None, prior=None, stuck=None):
     if len(nets) < 2 or set(state.settled) >= set(nets):
         return False
     was = (dict(state.routes), dict(state.how), dict(state.failed), dict(state.holds),
-           dict(state.total), list(state.settled))
+           dict(state.total), list(state.settled), dict(state.short))
     settle(state, order, set(nets), route, progress, prior, stuck)
-    cost = (len(state.failed), sum(len(v) for v in state.routes.values()))
-    if cost < (len(was[2]), sum(len(v) for v in was[0].values())):
+    cost = (len(state.failed), sum(state.short.values()),
+            sum(len(v) for v in state.routes.values()))
+    if cost < (len(was[2]), sum(was[6].values()), sum(len(v) for v in was[0].values())):
         state.in_order = True
         state.tightened = []
         return True
-    (state.routes, state.how, state.failed, state.holds, state.total, state.settled) = was
+    (state.routes, state.how, state.failed, state.holds, state.total, state.settled,
+     state.short) = was
     return False
 
 
 def tighten(state, order, route, progress=None):
     """Each routed net once more, in order, on hard ground with every other route standing; the
-    new route is kept where it lays fewer carriers. A net priced off a tile in an early round
+    new route is kept where it leaves fewer machines short, or as many and lays fewer
+    carriers. A net priced off a tile in an early round
     keeps its detour after the net it gave way to has moved on (the rounds route only the nets
     that clash); this is where it comes back. No route of another net moves, so nothing clashes
     that did not before."""
@@ -328,7 +338,9 @@ def tighten(state, order, route, progress=None):
             if progress is not None:
                 progress(state.rounds, k, todo, net, "negotiate: tighten")
             got, why = route(net, state.ground(net, order), None)
-            if got is not None and len(got) < len(state.routes[net]):
+            lacks = state.lacks(net) if state.lacks is not None and got is not None else 0
+            if got is not None and (lacks, len(got)) < (state.short.get(net, 0),
+                                                        len(state.routes[net])):
                 state.land(net, got, why)
                 moved = True
                 if net not in state.tightened:

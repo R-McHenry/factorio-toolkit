@@ -36,27 +36,16 @@ def placed(text):
 
 
 class UnitsTest(unittest.TestCase):
-    def test_a_world_net_never_lifts_a_module_it_only_runs_beside(self):
+    def test_a_world_net_that_fails_lifts_nothing(self):
+        # 3.0.1 held that a failed world net's group try never lifted a module it only ran
+        # beside. The finish, W10: there is no group try, so a net that fails lifts no net at
+        # all: the module's net stands as it was laid and no group pass is reported
         flat, lay = placed(BESIDE)
-        # the world net's way runs within GROUP_MARGIN of the module's belt (what 3.0.0 lifted)
-        r0 = route.route_layout(flat, lay, CAT)
-        tiles = {}
-        for e in r0.layout.entities.values():
-            if e.key.startswith("~"):
-                tiles.setdefault(e.key[1:].rsplit("/", 1)[0], set()).update(
-                    fkpmod.tiles_of(CAT, e))
-        g = route.GROUP_MARGIN
-        near = {(x + dx, y + dy) for x, y in tiles["top"] for dx in range(-g, g + 1)
-                for dy in range(-g, g + 1)}
-        self.assertTrue(tiles["m/e"] & near, tiles)
         real = route._route_one
-        calls = {"top": 0}
 
-        def first_fails(cat, job, ents, *a, **kw):
+        def top_fails(cat, job, ents, *a, **kw):
             if job.net == "top":
-                calls["top"] += 1
-                if calls["top"] == 1:
-                    return None, "made to fail"
+                return None, "made to fail"
             return real(cat, job, ents, *a, **kw)
 
         seen = []
@@ -64,13 +53,15 @@ class UnitsTest(unittest.TestCase):
         def progress(attempt, k, order, net, promo=False, which=None):
             seen.append((which, tuple(order), net))
 
-        with mock.patch.object(route, "_route_one", first_fails), \
+        with mock.patch.object(route, "_route_one", top_fails), \
+                mock.patch.object(route, "_route_promoted", lambda *a, **k: None), \
                 mock.patch.object(route, "_progress", progress):
-            r = route.route_layout(flat, lay, CAT, group_budget=30)
+            r = route.route_layout(flat, lay, CAT)
+        self.assertIn("top", r.failed)
         laid = {e.key for e in r.layout.entities.values() if e.key.startswith("~m/")}
         self.assertTrue(laid, r.lines)               # the module's net stands as it was laid
-        groups = [o for which, o, _n in seen if which and which.startswith("the group of top")]
-        self.assertFalse(any(n.startswith("m/") for o in groups for n in o), groups)
+        self.assertFalse([w for w, _o, _n in seen if w and "group" in w], seen)
+        self.assertFalse(any(l.startswith("group ") for l in r.lines), r.lines)
 
     def test_negotiated_routes_go_through_route_once(self):
         flat, lay = placed(BESIDE)

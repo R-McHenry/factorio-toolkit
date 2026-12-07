@@ -131,10 +131,16 @@ class ExtremesTest(_Fresh):
     def test_past_the_ring_long_hands_join_the_near_ones(self):
         # 10/s is more than the eleven near tiles carry in plain inserters (9.4/s): long-handed
         # hands (1.2/s) stand among the near ones and in the far row, and the end is met
+        # (the finish, W10: which whole set is laid follows the ground. The landfill net's one
+        # hand stands on a near tile now, at the tile's price: the reserve had pushed it out
+        # to the far row with a long hand. On the eleven near tiles left the cheapest whole
+        # set the search finds is 8 plain + 3 long, 10.46/s, where it was 5 + 5, 10.29/s)
         _flat, r = routed(ONE, 0.2, hand="inserter")
         got = hands_on(r, "a/m0", "~st")
-        self.assertEqual(got, {("inserter", "near"): 5, ("long-handed-inserter", "near"): 4,
-                               ("long-handed-inserter", "far"): 1})
+        self.assertEqual(set(got), {("inserter", "near"), ("long-handed-inserter", "near"),
+                                    ("long-handed-inserter", "far")}, got)
+        self.assertLessEqual(sum(got.values()), 11, got)
+        self.assertEqual(sum(hands_on(r, "a/m0", "~lf").values()), 1)
         self.assertGreaterEqual(carried(got), 10.0)
         self.assertNotIn("a/m0 gets", line(r, "st"))
 
@@ -193,9 +199,12 @@ class ForceTest(unittest.TestCase):
         self.assertNotIn("a/m0 gets", line(r, "st"))
         _flat, r = routed(ONE, 0.2, hand="inserter", pinned_hand=False)
         got = hands_on(r, "a/m0", "~st")
-        self.assertEqual(got[("inserter", "near")], 5, got)
-        self.assertEqual(got[("long-handed-inserter", "near")]
-                         + got[("long-handed-inserter", "far")], 5, got)
+        # a whole set of plain and long hands (which one follows the ground: ExtremesTest)
+        long_ = got[("long-handed-inserter", "near")] + got[("long-handed-inserter", "far")]
+        self.assertGreaterEqual(got[("inserter", "near")], 5, got)
+        self.assertGreaterEqual(long_, 3, got)
+        self.assertGreaterEqual(carried(got), 10.0, got)
+        self.assertNotIn("a/m0 gets", line(r, "st"))
 
     def test_fast_inserters_in_the_force_a_few_hands(self):
         avail.install(stock("inserter", "fast-inserter", "long-handed-inserter"))
@@ -264,61 +273,47 @@ class PartialTest(_Fresh):
 
 
 class PerimeterTest(_Fresh):
-    """(c): a net leaves ring tiles for the nets on the same machine laid after it, by
-    arithmetic (until the negotiation prices those tiles)."""
+    """(c): two nets on one machine settle its ring tiles by price (the finish, W10). A hand
+    may stand on a tile another net's route holds, paying; the two clash there and the
+    negotiation prices the tile up, and one more hand of a machine that has one does not stand
+    on a tile that costs as much as itself. The arithmetic reserve (``route._leave``,
+    ``Tap.leave``) that stood in for this is gone, and with it its tests (the tiles kept, the
+    refusal without it, a drop's kept tiles)."""
 
-    def searches(self, src, rate, **kw):
-        seen, real = [], route._lane_job
-
-        def spy(cat, job, *a, **k):
-            out = real(cat, job, *a, **k)
-            seen.append((job.net, out[0] is not None, out[1]))
-            return out
-        with mock.patch.object(route, "_lane_job", spy):
-            flat, r = routed(src, rate, **kw)
-        return flat, r, seen
-
-    def test_the_net_laid_first_leaves_the_other_its_tile(self):
-        # the stone net is laid first and no set meets its 50/s: it lays every hand that fits,
-        # all but the tile the landfill net's hand stands on. Each net is searched once and
-        # neither is refused
-        flat, r, seen = self.searches(STONE_FIRST, 1)
-        self.assertEqual(r.failed, {})
-        self.assertEqual([(n, ok) for n, ok, _why in seen], [("aa", True), ("zz", True)], seen)
-        self.assertEqual(hands_on(r, "a/m0", "~aa")[("fast-inserter", "near")], 11)
-        self.assertEqual(sum(hands_on(r, "a/m0", "~zz").values()), 1)
+    def both(self, src, stone, fill):
+        flat, r = routed(src, 1)
+        self.assertEqual(r.failed, {}, r.lines)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n.status for n in rep.nets.values()}, {"connected"})
+        return hands_on(r, "a/m0", "~" + stone), hands_on(r, "a/m0", "~" + fill), r
 
-    def test_without_it_the_other_net_is_refused_and_the_router_starts_over(self):
-        # what the reservation saves: the stone net on all twelve near tiles, the landfill net
-        # with nowhere to start from, and both laid again in the other order
-        with mock.patch.object(route, "_leave", lambda *a, **k: {}):
-            _flat, r, seen = self.searches(STONE_FIRST, 1)
-        self.assertEqual(r.failed, {})
-        self.assertIn(("zz", False), [(n, ok) for n, ok, _why in seen], seen)
+    def test_the_net_laid_first_leaves_the_other_its_tile(self):
+        # the stone net is laid first and no set meets its 50/s: it lays every hand that fits.
+        # The landfill net's hand stands on one of its tiles at a price, the two clash, and the
+        # stone net's twelfth hand is not worth the tile: eleven and one, neither refused
+        stone, fill, r = self.both(STONE_FIRST, "aa", "zz")
+        self.assertEqual(stone[("fast-inserter", "near")], 11)
+        self.assertEqual(sum(fill.values()), 1)
+        self.assertIn("short: a/m0 gets 27.50/s of 50.00/s by 11 fast-inserter", line(r, "aa"))
+        self.assertGreater(r.pressure[""]["rounds"], 1)       # settled by the rounds' prices
 
-    def test_the_tiles_kept_are_the_ones_the_other_net_will_stand_on(self):
-        # the far row is laid last, so a net whose cheapest set on paper is one long hand (2.5
-        # against two plain ones at 4.0) is kept the near tiles of its short hands
-        calls, real = [], route._leave
+    def test_the_same_hands_in_either_source_order(self):
+        # the landfill net first in the order (its name sorts first): the same counts
+        first = self.both(STONE_FIRST, "aa", "zz")[:2]
+        other = self.both(ONE, "st", "lf")[:2]
+        self.assertEqual(first, other)
 
-        def spy(cat, job, key, rect, **k):
-            calls.append((job.net, key, real(cat, job, key, rect, **k)))
-            return calls[-1][2]
-        with mock.patch.object(route, "_leave", spy):
-            routed(STONE_FIRST, 1, hand="inserter")
-        self.assertIn(("aa", "a/m0", {1: 2, 2: 0}), calls)
-
-    def test_a_drop_leaves_the_tiles_too(self):
-        # a machine's hands onto the net (``Put``) keep off a ring that would be left with fewer
-        # free tiles than the nets after it need
+    def test_a_hand_pays_for_a_tile_another_net_holds(self):
+        # the driver side of the same rule (``lanesearch._driver_starts``): a first drop's hand
+        # on a tile another net holds costs the tile's price more, and one more hand of a
+        # machine that has a drop does not stand on a tile that costs as much as itself
         from fkcore import lanesearch as ls
-        put = ls.Put([], leave={1: 12, 2: 0})
-        self.assertEqual(put.leave, {1: 12})
+        drv = ("source", "m", (0, 0, 3, 3))
+        dear = {q: 9.0 for q, _g in ls._ring(drv[2], 1)}
 
         class _Tree:
-            costs, me = dict(ls.COSTS), 1
+            costs, me, drops = dict(ls.COSTS), 1, []
+            soft = {}
 
             def preds(self):
                 return {}
@@ -329,6 +324,9 @@ class PerimeterTest(_Fresh):
             def tiles(self):
                 return {}
 
+            def soft_at(self, *tiles):
+                return sum(self.soft.get(t, 0.0) for t in tiles)
+
             class grid:
                 @staticmethod
                 def blocked(_q):
@@ -336,11 +334,27 @@ class PerimeterTest(_Fresh):
 
         class _Spec:
             straight, attach_tiles, hosts, leaves, extra = False, (), {}, {}, set()
-        drv = ("source", "m", (0, 0, 3, 3))
-        free = ls._driver_starts(_Tree(), _Spec(), drv, ("fast-inserter",))
-        kept = ls._driver_starts(_Tree(), _Spec(), drv, ("fast-inserter",), leave=put.leave)
-        self.assertTrue(free)
-        self.assertEqual(kept, [])
+        tree = _Tree()
+        free = ls._driver_starts(tree, _Spec(), drv, ("fast-inserter",))
+        tree.soft = dear
+        paid = ls._driver_starts(tree, _Spec(), drv, ("fast-inserter",))
+        self.assertEqual(len(paid), len(free))
+        self.assertEqual(sorted(round(g0 - 9.0, 6) for _s, g0, _h in paid),
+                         sorted(round(g0, 6) for _s, g0, _h in free))
+        tree.drops = [((9, 9), "fast-inserter", 0, "m", (9, 8))]
+        self.assertEqual(ls._driver_starts(tree, _Spec(), drv, ("fast-inserter",)), [])
+        tree.soft = {}
+        self.assertEqual(len(ls._driver_starts(tree, _Spec(), drv, ("fast-inserter",))),
+                         len(free))
+
+    def test_the_reserve_is_gone(self):
+        from fkcore import lanejob, lanesearch as ls
+        for name in ("_leave", "_later_on", "_direct_claims", "_direct_pairs_of"):
+            self.assertFalse(hasattr(route, name), name)
+        self.assertFalse(hasattr(ls.Tap("m", (0, 0, 3, 3), {1}), "leave"))
+        self.assertFalse(hasattr(ls.Put([]), "leave"))
+        self.assertFalse(hasattr(lanejob.Delta(), "leave"))
+        self.assertFalse(hasattr(route.NetJob("x"), "later"))
 
 
 class StoreTest(_Fresh):

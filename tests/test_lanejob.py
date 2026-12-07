@@ -351,16 +351,5 @@ class NoFallbackTest(unittest.TestCase):
             self.assertEqual(asked, [])
 
 
-class LaterTest(unittest.TestCase):
-    def test_a_pair_keeps_no_tiles_for_its_own_nets(self):
-        both = route.NetJob("x|y", taps=[("m", (4, 4, 5, 5))])
-        on = {"m": [("x", "in"), ("y", "in"), ("z", "out")]}
-        self.assertEqual(route._later_on(both, set(), on), {"m": [("z", "out")]})
-        # and a pair that is laid has laid its two nets
-        z = route.NetJob("z", sources=[("m", (4, 4, 5, 5))])
-        self.assertEqual(route._later_on(z, {"x|y"}, on), {})
-        self.assertEqual(route._later_on(z, set(), on), {"m": [("x", "in"), ("y", "in")]})
-
-
 if __name__ == "__main__":
     unittest.main()

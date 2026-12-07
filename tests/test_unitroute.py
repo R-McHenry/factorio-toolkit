@@ -9,7 +9,7 @@ import os
 import unittest
 from unittest import mock
 
-from fkcore import expand, fkp as fkpmod, lang, route, unitroute
+from fkcore import connect, expand, fkp as fkpmod, lang, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 from fkcore.ladder import Choice, Ladder
@@ -28,6 +28,15 @@ x  = Assembler<recipe=iron-gear-wheel> @(10, 10)
 net fe: w1 -> e1
 net cu: n1 -> s1
 net co: d1 -> d2
+"""
+
+# one assembler with a net in and a net out: its ring is ground both nets want
+ONE_MACHINE = """
+c = Chest<requester, item=iron-plate, rate=1/s> @(2, 5)
+a = Assembler<recipe=iron-gear-wheel> @(8, 4)
+d = Chest<provider> @(16, 5)
+net x: c -> a
+net y: a -> d
 """
 
 
@@ -126,8 +135,11 @@ class LoopTest(unittest.TestCase):
         st = unitroute.negotiate(unitroute.UnitState(CAT), ["z", "a", "b"], search,
                                  lambda n: (), rounds=2)
         self.assertEqual(st.settled, ["a", "b"])
+        self.assertEqual(rows_of(st)["z"], 7)
+        # the tightening search, and the unit once in order (W10, ``ordered``: not kept here)
         self.assertEqual([c for c in search.calls if c[0] == "z" and c[1] == "hard"],
-                         [("z", "hard")])                            # the tightening search only
+                         [("z", "hard")] * 2)
+        self.assertFalse(st.in_order)
 
     def test_a_net_that_fails_on_hard_ground_is_failed_with_the_reason(self):
         search = Made({"a": [0], "b": [0]}, pays={"a": 1e9, "b": 1e9})
@@ -154,6 +166,93 @@ class LoopTest(unittest.TestCase):
         self.assertEqual(st.tightened, ["c"])
         self.assertEqual(rows_of(st), {"a": 0, "b": 9, "c": 1})
         self.assertEqual(len(st.routes["c"]), 3)
+
+    def test_a_shorter_route_that_leaves_a_machine_short_is_not_kept(self):
+        # the same unit, but c's short way leaves a machine short of what its hands ask
+        # (``short_of``: W10, a splitter that halves a machine's flow lays fewer carriers)
+        last = {}
+
+        class Search(Made):
+            def __call__(self, net, ents, soft):
+                got = Made.__call__(self, net, ents, soft)
+                last[net] = 0
+                if net == "c" and soft is None and got[0] is not None and int(got[0][0].y) == 1:
+                    last[net] = 1
+                    return got[0][:3], got[1]
+                return got
+        search = Search({"a": [0], "b": [1, 9], "c": [1, 6]}, pays={"c": 4.0})
+        st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b", "c"], search,
+                                 lambda n: (), short_of=lambda n: last[n])
+        self.assertEqual(st.tightened, [])
+        self.assertFalse(st.in_order)
+        self.assertEqual(len(st.routes["c"]), 4)
+        self.assertEqual(st.short, {"a": 0, "b": 0, "c": 0})
+
+    def test_the_ring_price_is_hands_asked_over_free_tiles(self):
+        near = [(0, 0), (1, 0), (2, 0), (3, 0)]
+        self.assertEqual(unitroute.ring_price([(near, 1)]), {t: 0.25 for t in near})
+        # a ring asked for whole, or for more, costs what a held tile costs in round 1
+        self.assertEqual(unitroute.ring_price([(near[:2], 5)]),
+                         {(0, 0): unitroute.NEG_PRES, (1, 0): unitroute.NEG_PRES})
+        # nothing asked or no free tile: no price; a tile on two rings pays both
+        self.assertEqual(unitroute.ring_price([(near, 0), ([], 3)]), {})
+        self.assertEqual(unitroute.ring_price([(near[:2], 1), (near[1:3], 1)]),
+                         {(0, 0): 0.5, (1, 0): 1.0, (2, 0): 0.5})
+
+    def test_the_prior_prices_the_nets_with_no_route_yet(self):
+        # a is searched first, when b has no route: the prior speaks for b on row 0, and a,
+        # which pays nothing, keeps off it from the start, so nothing ever clashes
+        asked = []
+
+        def prior(net, routes):
+            asked.append((net, sorted(routes)))
+            return {(x, 0): 1.0 for x in range(4)} if net == "a" and "b" not in routes else {}
+        search = Made({"a": [0, 5], "b": [0, 1]}, pays={"b": 0.5})
+        st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], search, lambda n: (),
+                                 prior=prior)
+        self.assertEqual(st.rounds, 1)
+        self.assertEqual(rows_of(st), {"a": 5, "b": 0})
+        self.assertEqual(asked, [("a", []), ("b", ["a"])])
+        # without it a, first in the order, takes row 0 and b is the one that gives way
+        search = Made({"a": [0, 5], "b": [0, 1]}, pays={"b": 0.5})
+        st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], search, lambda n: ())
+        self.assertEqual(rows_of(st), {"a": 0, "b": 1})
+
+    def test_what_cannot_move_is_settled_first(self):
+        # a and b both pay anything for row 0 and b has no other row (a hand in the one gap
+        # between its two machines): laid in order a would take it and b fail
+        search = Made({"a": [0, 5], "b": [0]}, pays={"a": 1e9, "b": 1e9})
+        st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], search, lambda n: (),
+                                 rounds=2, stuck=lambda n: n == "b")
+        self.assertEqual(st.settled, ["b", "a"])
+        self.assertEqual(rows_of(st), {"a": 5, "b": 0})
+        self.assertEqual(st.failed, {})
+
+    def test_the_unit_in_order_is_kept_where_it_is_cheaper(self):
+        # the rounds part a and b on routes neither can shorten alone (each one's short way
+        # needs the row the other's detour holds); laid once in order both get the short way
+        class Search:
+            def __init__(self):
+                self.b_soft = 0
+
+            def __call__(self, net, ents, soft):
+                taken = {int(e.y) for e in ents}
+                if soft is not None:
+                    if net == "a":
+                        return row("a", 5, range(4)), "row 5"
+                    self.b_soft += 1
+                    return (row("b", 5, range(4)), "row 5") if self.b_soft == 1 else \
+                        (row("b", 1, range(4)), "row 1, the long way")
+                if net == "a":
+                    return (row("a", 5, range(4)), "row 5") if 1 in taken else \
+                        (row("a", 0, range(2)), "row 0, the short way")
+                return (row("b", 1, range(4)), "row 1, the long way") if 5 in taken else \
+                    (row("b", 1, range(2)), "row 1, the short way")
+        st = unitroute.negotiate(unitroute.UnitState(CAT), ["a", "b"], Search(), lambda n: ())
+        self.assertEqual(st.rounds, 2)
+        self.assertTrue(st.in_order)
+        self.assertEqual({n: len(v) for n, v in st.routes.items()}, {"a": 2, "b": 2})
+        self.assertEqual(unitroute.clashes(st, lambda n: ())[0], set())
 
     def test_ends_are_no_clash_and_tunnels_on_one_axis_are(self):
         st = unitroute.UnitState(CAT)
@@ -241,6 +340,32 @@ class BuildTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"FK_NEGOTIATE": "0"}):
             b = carriers(route.route_layout(*placed(CROSSING), CAT))
         self.assertEqual(a, b)
+
+    def test_two_nets_on_one_machine_settle_by_price(self):
+        # the finish, W10: a hand may stand on a tile another net's route holds, paying, and
+        # the two then clash there like two belts. The chest c feeds a (net x) and the
+        # assembler's product leaves to d (net y): both hands and belts go round one 3x3
+        flat, lay = placed(ONE_MACHINE)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(r.failed, {}, r.lines)
+        rep = connect.connect(r.layout, CAT, connect.endpoints(flat), route._ports(flat))
+        self.assertEqual({x.status for x in rep.nets.values()}, {"connected"})
+        self.assertFalse(rep.leaks)
+        tiles = {}
+        for e in r.layout.entities.values():
+            if e.key.startswith("~"):
+                for t in fkpmod.tiles_of(CAT, e):
+                    tiles.setdefault(t, set()).add(e.owner)
+        self.assertFalse({t: o for t, o in tiles.items() if len(o) > 1})
+
+    def test_the_claims_the_reserve_and_the_group_try_are_gone(self):
+        for name in ("_direct_claims", "_direct_pairs_of", "_leave", "_later_on",
+                     "GROUP_BUDGET", "GROUP_MAX", "GROUP_MARGIN"):
+            self.assertFalse(hasattr(route, name), name)
+        with open(route.__file__, encoding="utf-8") as fh:
+            src = fh.read()
+        for word in ("def in_way", "def liftable", "the group of"):
+            self.assertNotIn(word, src)
 
     def test_no_clock_in_the_negotiation(self):
         with open(unitroute.__file__, encoding="utf-8") as fh:

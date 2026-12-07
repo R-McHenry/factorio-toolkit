@@ -171,9 +171,9 @@ run of the other route becomes an underground pair; `promoted` in `out\route.txt
 > frame (a minute at one level is too long). The options below tune a search inside one module;
 > none of them fixes a design. The checks name the module and the cause.
 
-Each net is routed **once**, in order, and keeps what it laid. A net that fails is tried again with
-the nets laid near its ends (up to `--group-max 8`, for `--group-budget 3` seconds), and if they
-don't all fit the old routes stay and the net gets one last search of its own. On the `route` line
+The nets of a module negotiate for the ground (hands and splitter halves too: two nets on one
+machine settle by price), then each is laid **once** and keeps what it laid. A net that fails gets
+one last search of its own; no net laid before it is moved. On the `route` line
 of the build script, or in `--with 'route ...'`:
 
 - `--first coal,fe3p,mall/*`: those nets first, in that order.

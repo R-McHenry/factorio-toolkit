@@ -81,7 +81,8 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_template_frames", "test_state_leaks", "test_patch_ends",
                 "test_sink_side", "test_driver_side", "test_drill_cells", "test_unitroute"]
 
-# Modules with a test that races the router's wall-clock budgets (``GROUP_BUDGET``). They start
+# Modules with a test that raced the router's wall-clock budgets (``GROUP_BUDGET``, gone with
+# W10's group try; not measured again since). They start
 # early beside at most QUIET_COMPANY other jobs, and nothing else starts until they finish:
 # test_redgreen_dear_belts failed in 1 of 1 --full runs with 17 modules beside it, 1 of 4 with
 # 2, 1 of 2 alone; it costs nothing measurable, so it stays.
@@ -91,7 +92,7 @@ QUIET_COMPANY = 2
 # test_redgreen_dear_belts gave [367, 299] against < 293.6 in 1 of 4 one-process runs and in a
 # --full where it ran alone, under outside load on the laptop (2026-12-07).
 FLAKY = {"tests.test_route_cost.RouteLayout.test_redgreen_dear_belts":
-         "races GROUP_BUDGET; fails ~1 in 4 runs anywhere under load"}
+         "raced GROUP_BUDGET (gone in W10, not measured since); failed ~1 in 4 runs under load"}
 
 # --full and --changed: a module over SPLIT seconds runs as chunks of about CHUNK seconds (a
 # class, or a class's tests, each chunk paying its classes' set-up).

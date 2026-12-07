@@ -1980,6 +1980,10 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
         # the machines left short of hands (``_sink_short``)
         job.short += [lj.goals[k].name if isinstance(k, int) else k for k in tree.short]
         notes += [f"short: {line}" for line in _short_lines(job, lj, tree, box, me)]
+        # (the finish, W10) and the ones a splitter left with less than their hands had
+        job.short += [n for n in tree.starved if n not in job.short]
+        notes += [f"short: {n} gets half of what its hands had (a splitter is the only way "
+                  f"on to the net's next end)" for n in tree.starved]
     if v.note:
         notes.append(f"{v.note} ({v.before})" if v.before else v.note)
     if lanejob.kind(v.sub) in ("pair", "wide", "pin"):
@@ -5231,7 +5235,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         return unitroute.negotiate(unitroute.UnitState(cat, hard), plain, route,
                                    lambda n: js[n].ends(),
                                    lambda n: ctx.ladder_of(n).ground.weight, progress,
-                                   prior=ring_prior, stuck=stuck)
+                                   prior=ring_prior, stuck=stuck,
+                                   short_of=lambda n: len(js[n].short))
 
     def route_once(order, unit, done=()):
         """3.0: lay compile unit ``unit``'s ``order`` (net names and ribbon keys) once each, in

@@ -222,11 +222,15 @@ class Tap:
         the machine can still get, plus the soft price of the tiles the hands stand on) or
         None. One hand a belt tile, newest first, no tile of ``taken``; of a belt tile's hand
         tiles the one on the cheapest ground (a tile no other net holds before one another
-        holds, ``LaneTree.soft_at``). ``far`` False: no long hand (the short hands first,
-        ``LaneJob.far_last``)."""
+        holds, ``LaneTree.soft_at``). The machine's first hand stands wherever the leg ends,
+        at the tile's price; one more hand of a machine that has one does not stand on a tile
+        that costs as much as the hand itself (its own price): there another net wants the
+        tile more than this machine wants one more hand, and the set is left short, with its
+        line. ``far`` False: no long hand (the short hands first, ``LaneJob.far_last``)."""
         have = self.have(tree) if have is None else have
         on = {(s[0], s[1]) for s in path}
         soft = getattr(tree.grid, "soft", None) or None
+        more = sum(have.values()) > 0
         first = None
         rows = self.want(have, far)
         # the price is what the option costs over the cheapest one this machine could still
@@ -250,6 +254,8 @@ class Tap:
                     rows_at = sorted(rows_at, key=lambda row: soft.get(row[0], 0.0))
                 for q, name, direction, arm in rows_at:
                     if left.get(name, 0) <= 0:
+                        continue
+                    if soft and (more or got) and soft.get(q, 0.0) >= self.price(name):
                         continue
                     got.append((q, name, direction, self.name, arm))
                     used.add(q)
@@ -759,6 +765,9 @@ class LaneTree:
         # 5.0 step 2.3: the machine ends no option was laid whole at: goal index (a consumer) or
         # source key (a driver) -> {"have": {hand: n}, "carried": items/s, "rings": ...}
         self.short = {}
+        # the finish, W10: the machines a splitter cut into the tree left with less than their
+        # hands had (no other start reached the goal it was cut in for)
+        self.starved = []
         self.lost = False
         self.pending = False  # drivers still to attach: a lane of the net's own may be EMPTY yet
         # 5.0 step 3: what each leg laid, in order: ("goal", goal index, the start it left
@@ -782,6 +791,7 @@ class LaneTree:
         t.loads = list(self.loads)
         t.src_loads = {k: list(v) for k, v in self.src_loads.items()}
         t.short = dict(self.short)
+        t.starved = list(self.starved)
         t.ride_edges = dict(self.ride_edges)
         t.succ, t.roots, t.rides = dict(self.succ), dict(self.roots), set(self.rides)
         t.lanes, t.sink_at = dict(self.lanes), dict(self.sink_at)
@@ -2259,7 +2269,8 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
     {hand name: price} a machine's hand options price each hand (``Put.offers``); else the
     table's ``hand`` and ``long_tap``. A hand, and the new belt it drops onto, on a tile another
     net holds this negotiation round pays that tile's soft price in its start cost (the finish,
-    W10; the reserve ``leave`` is gone).
+    W10; the reserve ``leave`` is gone); one more hand of a machine that has a drop in the tree
+    does not stand on a tile that costs as much as the hand itself (``Tap.pick``'s rule).
     ``mine`` (``LaneJob.mines``' row): the machine drops on a tile itself (``_mine_starts``);
     one a hand may empty instead (a recycler) gets the hands' starts where its tile gives none.
     -> [(state6, g0, how)]."""
@@ -2281,7 +2292,8 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
     # a straight net's machines hand onto its one belt wherever it passes them (a stack cell's
     # through belt: 2.0.48's straight belt, which the judge takes as it stands)
     stem = (set(tree.own()) if sp.straight else tree.stem(sp.skip)) if sp.attach_tiles else set()
-    if under and not _drops_of(tree, key):
+    more = bool(_drops_of(tree, key))
+    if under and not more:
         out = _under_starts(tree, sp, key, rect, inserters, prices)
         if out:
             return out
@@ -2292,6 +2304,8 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
             hand = prices[name]
         for q, g in _ring(rect, r):
             if not tree.free(q) or q in sp.hosts or q in sp.leaves:
+                continue
+            if more and tree.soft_at(q) >= hand:
                 continue
             t = (q[0] - DX[g] * r, q[1] - DY[g] * r)
             ddir = (g + 2) % 4
@@ -2988,7 +3002,8 @@ def _reroute(tree, job, me, hosts, met, tapped, table, limit, log, no_stub):
     """Reroute rounds over one net's consumer tree (``LaneJob.rounds``; steiner's ``_grow_py``
     improve loop): every goal's own branch is taken up (``_detach``) and searched again by one
     leg from what is left, the same leg as the first search; the new tree is kept where its
-    cost (``LaneTree.cost``, the search's own prices) falls. Until a round changes nothing, at
+    cost (``LaneTree.cost``, the search's own prices) falls and no machine's hands get less
+    than they had (``_starves``). Until a round changes nothing, at
     most ``job.rounds`` rounds. -> the tree."""
     goals = job.goals
     name = job.nets[me - 1]
@@ -3007,6 +3022,9 @@ def _reroute(tree, job, me, hosts, met, tapped, table, limit, log, no_stub):
                     continue               # fewer hands there: not a cheaper way of the same
             if new is None or new.cost() >= tree.cost() - 1e-9:
                 continue
+            if not job.rates and _starves(tree, new, job):
+                continue                   # (the finish, W10) cheaper by a splitter that
+                #                            halves what a machine's hands had: not the same
             log.append(f"{name}: reroute {goals[i].name}: {tree.cost():.1f} -> {new.cost():.1f}")
             tree, better = new, True
         if not better:
@@ -3191,6 +3209,15 @@ def _thin(before, after, name, job):
     if gain >= ask - eps and gain > eps and not lose:
         return None
     return gain, ask, lose
+
+
+def _starves(before, after, job):
+    """Does a splitter's branch (``before`` and ``after``: the tree without and with it) leave
+    a machine's hands less than they had (``_hand_flows``)? The machines that lose."""
+    was, now = _hand_flows(before, job), _hand_flows(after, job)
+    if was is None or now is None:
+        return []
+    return sorted(n for n, v in was[0].items() if now[0].get(n, 0.0) < v - 1e-6)
 
 
 def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
@@ -3804,6 +3831,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     # 5.0 step 3: the starts of a tree that stands whose cheapest leg did not attach (a
     # splitter's half on the tile its hand would take): the leg is searched again without them
     banned, broke = set(), None
+    thin_ban, thin_ok = set(), False
     tree.pending = bool(rest)
     if seeded and left:
         tree = _tap_standing(tree, job, me, hosts, met, tapped, table, left, log)
@@ -3850,6 +3878,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                 if tree.also_on and all(FOREIGN in (getattr(goals[i], "need", None) or ())
                                         for i in (ways or left)):
                     rows = [r for r in rows if FOREIGN in r[0][4:6]]
+            if thin_ban:
+                rows = [r for r in rows if r[2] not in thin_ban]
             if not first and not rows and job.rates and not job.straight:
                 # more belt ends to reach and no leaf to go on from: a splitter, which keeps both
                 # lanes and shares the flow between the branches (a net of several consumer belts)
@@ -3881,6 +3911,10 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                     break
             if got is not None:
                 break
+        if got is None and thin_ban:
+            # no way but a splitter that leaves a machine short: that splitter, then
+            thin_ban, thin_ok = set(), True
+            continue
         if broke is not None and got is None:
             problems.append(f"{name}: the lanes break at {broke}")
             log.append(problems[-1])
@@ -3910,9 +3944,21 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             _add_load(new, job, drivers[0], _filled(tree, path, hows[path[0][0]], sp), tree)
             if job.rates:
                 new.loads = new.end_loads(job.rates)
+        elif not seeded and not job.rates \
+                and hows[path[0][0]][0] in ("split", "split_end", "out"):
+            # the finish, W10: a splitter cut into a first route halves what passes it, and its
+            # half may stand on ground another net is priced on: one that leaves a machine's
+            # hands less than they had is not laid while another start reaches the goal, and
+            # where none does the tree says who lost (``starved``)
+            lost = _starves(tree, new, job)
+            if lost and not thin_ok and len(thin_ban) < SPLIT_TRIES:
+                thin_ban.add(hows[path[0][0]])
+                continue
+            new.starved = sorted(set(new.starved) | set(lost))
         new.legs.append(("goal", i, hows[path[0][0]], _delta(tree, new)))
         tree, first, no_end = new, False, False
         banned, broke = set(), None
+        thin_ban, thin_ok = set(), False
         left.remove(i)
         order.append(i)
         log.append(f"{name}: +{goals[i].name} ({gcost:.2f})")
