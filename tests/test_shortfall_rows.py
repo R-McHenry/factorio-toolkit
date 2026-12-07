@@ -1,6 +1,7 @@
 """tools/shortfall.py on four bench jobs (5.0, W1): every root shortfall says what binds it, a
 bound with its number or an element with its tile. Each job routes in well under a second."""
 import os
+import re
 import sys
 import unittest
 
@@ -148,6 +149,90 @@ class ShareTest(unittest.TestCase):
         for n in full:
             self.assertIsNone(flowcut._share(ctx, {"asked": 1.0, "got": 0.0},
                                              ("full", n, None), "iron-plate"))
+
+
+EXAMPLES = os.path.join(ROOT, "agent", "docs", "examples")
+
+
+def example(name, edit=None):
+    with open(os.path.join(EXAMPLES, f"{name}.fk"), encoding="utf-8") as fh:
+        text = fh.read()
+    return judged(edit(text) if edit else text, name)
+
+
+class LimitedTest(unittest.TestCase):
+    """A net the source writes ``limited`` (a gated sushi loop) is judged with its gates open:
+    the judge has no gate model, so a lane "full of other items" there is the design's, with
+    the source's own reason (5.0, the finish)."""
+
+    def test_a_loop_the_source_limits_has_no_router_row(self):
+        flat, j = example("gleba-iron")
+        rows = j.rows
+        self.assertTrue(rows)
+        self.assertEqual([shortfall.line(r) for r in rows if r["verdict"] == "router"], [])
+        own = [r for r in rows if r["by"] == "limited"]
+        self.assertTrue(own)
+        for r in own:
+            net = flat.nets[r["limited"]]
+            self.assertTrue(net.limited, r["net"])
+            self.assertIn(net.why, r["reason"])          # the source's words, as written
+            self.assertIn("design-bound: limited: ", shortfall.line(r))
+            self.assertTrue(shortfall.named(r))
+            self.assertFalse(shortfall.follows(r))
+        # a furnace's plates follow its ore, which the loop holds
+        behind = [r for r in rows if r["by"] != "limited"]
+        self.assertTrue(behind)
+        for r in behind:
+            self.assertEqual(r["verdict"], "design", shortfall.line(r))
+
+    def test_it_is_the_sources_word_that_decides(self):
+        # the same loop with every `limited "..."` taken out of the source: the same flows,
+        # and the rows are the router's again
+        strip = lambda text: re.sub(r' limited "[^"]*"', "", text)       # noqa: E731
+        flat, j = example("gleba-iron", strip)
+        self.assertFalse(any(n.limited for n in flat.nets.values()))
+        rows = j.rows
+        self.assertEqual([r for r in rows if r["by"] == "limited"], [])
+        self.assertTrue([r for r in rows if r["verdict"] == "router"])
+
+    def test_a_sink_without_a_rate_on_a_limited_net_asks_nothing(self):
+        # the spoilage chest at the loop's head, and the chest at the spoilage belt's end that
+        # only limited nets feed: "whatever comes" of a held flow is no row
+        for name in ("gleba-iron", "gleba-flux"):
+            flat, j = example(name)
+            for r in j.rows:
+                self.assertNotEqual(r["asked"], float("inf"), shortfall.line(r))
+        strip = lambda text: re.sub(r' limited "[^"]*"', "", text)       # noqa: E731
+        flat, j = example("gleba-iron", strip)
+        self.assertTrue([r for r in j.rows if r["asked"] == float("inf")])
+
+    def test_limited_by_reads_the_net_or_its_only_feed(self):
+        flat, _j = example("gleba-flux")
+        net, why = flowcut.limited_by(flat, "out/s", "spoilage")
+        self.assertEqual((net, why), ("out/s", flat.nets["out/s"].why))
+        # the spoilage belt's end is not written limited; the belt into it is
+        self.assertFalse(flat.nets["se/sp"].limited)
+        net, why = flowcut.limited_by(flat, "se/sp", "spoilage")
+        self.assertTrue(flat.nets[net].limited)
+        self.assertIn((flat.nets["se/sp"].drivers[0][0], "spoilage"), flat.nets[net].consumers)
+        self.assertEqual(why, "the heating tower at the end takes it all")
+        # a net a machine or a chest drives is nobody's but its own (a furnace's plates)
+        flat, _j = example("gleba-iron")
+        plain = [n for n, o in flat.nets.items() if not o.limited and o.drivers
+                 and not any(flat.machines[k].extra.get("port") for k, _i in o.drivers)]
+        self.assertTrue(plain)
+        for n in plain:
+            self.assertIsNone(flowcut.limited_by(flat, n))
+
+    def test_a_row_behind_a_net_the_source_does_not_limit_still_follows_it(self):
+        # compact-mall's `products` is written limited, and gets nothing because its makers
+        # are starved of iron by a hand of the router's: those rows follow the iron's
+        flat, j = example("compact-mall")
+        rows = [r for r in j.rows if r["net"] == "products"]
+        self.assertTrue(flat.nets["products"].limited)
+        for r in rows:
+            self.assertNotEqual(r["by"], "limited", shortfall.line(r))
+            self.assertTrue(shortfall.follows(r), shortfall.line(r))
 
 
 if __name__ == "__main__":

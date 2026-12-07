@@ -2374,3 +2374,80 @@ lay differently.
     read router-bound "hand" on a build where that first hand runs full.
   - red-chain's `red2/1/g` is design-bound by the share rule, but its net is also short in
     total because of group 3; when that is fixed the row should go.
+
+## Target 2: 2. Nets the source declares `limited` (13)
+
+The diagnosis held: every one of the 13 roots is on a net written `limited "..."`, or (gleba-flux
+`se/sp`) fed only through one, and nothing in the classifier read the word. One change, in the
+classifier (`fkcore\flowcut.py`); no router search change, no kernel change (fkroute stays 0.5.8).
+`compiled.ROUTER` 5.0-w16.5 -> 5.0-w16.6, because the ladder climbs by these verdicts and one
+build lays differently (belt-switch, below).
+
+- **Result, the 13 roots.** All 13 are no router-bound roots now; nothing went into
+  `tools\baselines\route_done-named.json` (the file still does not exist). Each example alone,
+  `route_engines.py example:X --short --report-only`, before -> after:
+  - mall-loop: 2 router roots + 3 router rows behind -> 3 design roots ("limited") + 2 design
+    rows behind. 0 router.
+  - gleba-iron: 22 short (8 design roots by the ladder's line, 8 router roots, 6 router rows
+    behind) -> 21 short: 15 design roots by "limited", 6 design rows behind (each furnace's
+    plates follow its ore). `sk/s:iron-ore 0.00/inf` is no row.
+  - gleba-flux: 5 short (2 design, 2 router roots, 1 design behind) -> 3 short, all design
+    (`ns/s:nutrients` by "limited", the two spoilage rows by source 0.50/s as before). The two
+    inf rows (`out/s:spoilage`, `se/sp:spoilage`) are no rows.
+  - belt-switch: 57 short with 1 router root -> 56 short, 0 router. `take:steel-plate` reads
+    design-bound "limited", and gets 1.25/4.72 where it got 0.84: see the next point.
+- **What the router lays: belt-switch only.** With `take` design-bound the ladder climbs no
+  rung for it. The rung-1 climb it kept before laid a second hand and 4 belts and brought
+  *less* steel in the judge's flows (0.84/s; without it 1.25/s). Carriers 399 belts, 62
+  inserters -> 395 belts, 61 inserters; splitters and undergrounds the same. mall-loop,
+  gleba-iron, gleba-flux, compact-mall and cells (the other examples with a `limited` net) lay
+  the same carriers as before.
+- **The rule, as built.**
+  - `flowcut.limited_by(flat, net, item)` -> (the limited net, its reason as written) or None:
+    the net itself, else the net it is fed through when every driver of the item is a port that
+    only `limited` nets feed (followed through ports, any depth).
+  - `_bind`: after "not placed" and "not routed", a row with `limited_by` reads
+    `design-bound: limited: the source limits the net: "<net.why>" (the flow judge has no gate
+    model)`, or `fed only through net X, which the source limits: ...`. No number, no binding;
+    the row is a root, `named` by its reason. A bare `limited` reads "it gives no reason".
+  - The three bounds come first as before (gleba-flux's spoilage rows stay "source 0.50/s"),
+    and so does a net the router failed.
+  - `short_rows`: on such a net a sink without a rate (an INF ask) asks nothing, so it makes no
+    row. Rated consumers on the same net are judged as before.
+- **Narrowed after the first cut.** With the rule first in `_bind` without exception,
+  compact-mall's six `products:*` rows (a bare `limited` chest net) turned from rows that
+  follow `fe:iron-plate` (router-bound, hand `~fe/i20` 2.50 of 3.86) into design roots: the
+  makers are starved by a hand of the router's, which has nothing to do with the gate. Now a
+  row whose driver is starved by a net the source does **not** limit (`_upstream`) keeps
+  following that net. compact-mall reads exactly as before (1 router root, 23 behind).
+- **Tests** (`tests.test_shortfall_rows`, 13 run, OK, 16 s; five new): gleba-iron has no
+  router row and its "limited" rows carry the source's words; the same source with every
+  `limited "..."` taken out gives router rows and an INF row again (the word decides, not the
+  flows); no INF-asked row on gleba-iron or gleba-flux; `limited_by` on `out/s`, on `se/sp`
+  (through the port) and None for every net a machine or chest drives; compact-mall's
+  `products` rows still follow.
+- Ran besides: import check; `route_bench.py --short` before and after (identical but for
+  times: 14/20 at full rate, 6 design roots, 0 router, 15 design behind); the six examples one
+  by one. Not run: the suite, `router_tests.py`, the tally.
+- **What the test stage may find.**
+  - A test that pins belt-switch's carrier or inserter count, or `take`'s rate, reads 395/61
+    and 1.25 now.
+  - A test over tests\library\mall.fk, mall_chest.fk, tests\data\mall-shared.fk or
+    tests\data\flower\core.fk (all have `limited` nets) that asserts a router-bound row, a
+    "full of other items" text or a climb on those nets. I did not build those four.
+  - A unit whose only short nets are limited no longer climbs at all (it stopped as "design at
+    rung 5" before), so its ladder line is gone from reports and its build is a little faster.
+- **Left open.**
+  - This is the source's word taken as a bound, not a measurement: the judge still solves a
+    limited net with its gates open, and the rates printed on those rows (0.00/0.62 for a
+    furnace's ore) are that model's, not the game's (gleba-iron measured 147 plates/min on the
+    lab). A gate model in the flow judge would replace the rule; not needed for the gate.
+  - A genuinely thin route on a limited net (a router hand at capacity with nothing else on
+    it) reads design-bound "limited" too. belt-switch's `take` is close to that case: one hand
+    at 2.50/s for a 4.72/s ask, with room for more (sink bound 14.80). The source says the
+    switch stops each lane, so the 4.72 is not a steady flow, and the one climb tried made it
+    worse; but the classifier cannot tell these apart without the gate model.
+  - mall-loop's `m3/s:iron-gear-wheel` is a root now (it followed `m3/s:iron-plate` before):
+    both are on the limited net, so each says "limited" on its own. Root counts of design rows
+    rise by such rows (mall-loop +1, gleba-iron +7 that the ladder's line called design
+    before); the gate counts router roots only.

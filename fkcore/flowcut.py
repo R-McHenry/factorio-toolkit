@@ -54,7 +54,11 @@ design's nominal total, so where a consumer ahead on the way takes more than the
 it (the whole layout's judge runs a machine flat out) through a hand that is not at capacity, or
 a machine's output stops at a connector that carries all the design asks of it while what it
 feeds gets all it asks, the items went to a machine running above nominal and no route brings
-them back. Pure, stdlib only, read-only on what it is given.
+them back. And **limited** (``limited_by``): a net the source writes ``limited "..."`` (a
+circuit-gated sushi loop, a belt switch), or one fed only through such a net, is judged with
+its gates open, since the flow judge has no gate model; what it gets there is not what the
+design runs at, so a short row reads design-bound with the source's own reason, and a sink
+without a rate asks nothing of it. Pure, stdlib only, read-only on what it is given.
 """
 from __future__ import annotations
 
@@ -392,11 +396,44 @@ def is_short(asked, got):
     return asked > 1e-9 and got < asked * SLACK - 1e-6
 
 
+def limited_by(flat, net, item=None, _seen=()):
+    """What the source says limits a net's flow, or None: -> (the net written ``limited``, its
+    reason as written or None). The net itself, else the one it is fed through when **every**
+    driver of ``item`` (of any item when None) is a port that only ``limited`` nets feed (a
+    spoilage belt's end behind the loop's cells). The flow judge has no gate model (the rate
+    model takes a gated net as always open), so what it reads on such a net is not what the
+    design runs at: the source's word stands in for a bound."""
+    n = flat.nets.get(net)
+    if n is None or net in _seen:
+        return None
+    if n.limited:
+        return net, n.why
+    drivers = {k for k, i in n.drivers if item is None or i == item}
+    if not drivers:
+        return None
+    first = None
+    for k in sorted(drivers):
+        if not flat.machines[k].extra.get("port"):
+            return None
+        feeds = [name for name, o in flat.nets.items() if name != net
+                 and any(c == k and (item is None or i == item) for c, i in o.consumers)]
+        if not feeds:
+            return None
+        for name in feeds:
+            got = limited_by(flat, name, item, _seen + (net,))
+            if got is None:
+                return None
+            first = first or got
+    return first
+
+
 def short_rows(flat, rr, checks, cat=None, nets=None):
     """[row] the judge reports short: a net's item whose consumers (a port's left out: judged on
     its own) get under ``SLACK`` of what they ask as routed, or a net a too-thin check names whose
     consumers get under their nominal; and every port a too-thin check names. ``nets``: only
-    these (a unit's own)."""
+    these (a unit's own). A sink without a rate on a net the source limits (``limited_by``) asks
+    nothing: "whatever comes" of a flow the design holds back is no shortfall when none comes
+    in the judge's flows."""
     rows, seen = [], set()
 
     def add(net, item, basis):
@@ -411,6 +448,8 @@ def short_rows(flat, rr, checks, cat=None, nets=None):
         else:
             per = [(k, (rr.need or {}).get((k, ""), {}).get(item, 0.0),
                     routed._took(rr, k, item, False)) for k in cons]
+        if any(a == INF for _k, a, _g in per) and limited_by(flat, net, item):
+            per = [(k, a, g) for k, a, g in per if a != INF]
         asked = sum(a for _k, a, _g in per)
         got = sum(g for _k, _a, g in per)
         short = short_of(flat, per)
@@ -1063,6 +1102,17 @@ def _bind(ctx, row, lane_nets):
     if net in ctx.failed:
         row.update(verdict="router", by="not routed", number=None, binding=None,
                    reason=f"the router failed the net: {str(ctx.failed[net])[:140]}")
+        return row
+    lim = limited_by(ctx.flat, net, item) if net in ctx.flat.nets else None
+    if lim and all(limited_by(ctx.flat, n, i) for n, i in _upstream(ctx, row)):
+        # the judge's flows take the gates as open: the lane or hand it would name is full of
+        # what the design holds back. The source's own reason is the bound. Not where a driver
+        # is starved by a net the source does not limit: that row follows the other, as ever
+        said = f'"{lim[1]}"' if lim[1] else "it gives no reason"
+        row.update(verdict="design", by="limited", number=None, binding=None, limited=lim[0],
+                   reason=(f"the source limits the net: {said}" if lim[0] == net else
+                           f"fed only through net {lim[0]}, which the source limits: {said}")
+                   + " (the flow judge has no gate model)")
         return row
     nid = _binding(ctx, row)
     if nid is not None:

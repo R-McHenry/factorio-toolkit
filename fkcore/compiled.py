@@ -102,8 +102,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.4: route --cost's second search (tunnels under what stands only) is gone, a net with
 #: open-ground tunnels is the one lane search; 5.0-w16.5: the judge the ladder climbs by holds
 #: sinks without a rate that share an item to their shares (a pool's figure over all the
-#: pool's sinks: a field's first lab asked every lab's packs) and serves an overflow chest last
-ROUTER = "5.0-w16.5"
+#: pool's sinks: a field's first lab asked every lab's packs) and serves an overflow chest last;
+#: 5.0-w16.6: a short row of a net the source writes `limited` is the design's, so the ladder
+#: climbs no rung for it (belt-switch's `take` kept a second hand that brought less steel)
+ROUTER = "5.0-w16.6"
 
 
 def store_dir(out):
