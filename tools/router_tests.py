@@ -33,9 +33,9 @@ router modules that import it. Then the smoke tests of the other modules. Module
 **Full:** one process per module, slowest first, ``--jobs`` at once (cores minus 2), each with a
 timeout of 3x its timed seconds (plus start-up). A module over ``SPLIT`` seconds runs as chunks
 (its last chunk is the module less the other chunks' tests, so a test added since the table
-still runs). Modules that race the router's wall-clock budgets (``QUIET``) run beside at most
+still runs). Modules that race the router's wall-clock budgets (``QUIET``) start beside at most
 ``QUIET_COMPANY`` others. One line per job and a total, and any test whose pass/fail differs
-from the timed one-process run.
+from the timed one-process run; a known flaky test (``FLAKY``) says so where it fails.
 
 **One process:** today's ``python -m unittest`` of every router module, the only run that catches
 state leaking between modules; for once before a report.
@@ -78,11 +78,17 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_native", "test_compile_once", "test_direct_share", "test_burner_row",
                 "test_routed", "test_carry", "test_handopts", "test_steiner_split_tap"]
 
-# Modules with a test that races the router's wall-clock budgets (``GROUP_BUDGET``):
-# test_redgreen_dear_belts passes alone and failed with 17 modules beside it. They start beside
-# at most QUIET_COMPANY other jobs, and nothing else starts until they finish.
+# Modules with a test that races the router's wall-clock budgets (``GROUP_BUDGET``). They start
+# early beside at most QUIET_COMPANY other jobs, and nothing else starts until they finish:
+# test_redgreen_dear_belts failed in 1 of 1 --full runs with 17 modules beside it, 1 of 4 with
+# 2, 1 of 2 alone; it costs nothing measurable, so it stays.
 QUIET = {"test_route_cost"}
 QUIET_COMPANY = 2
+# Tests that fail now and then wherever they run (marked in the output, still counted):
+# test_redgreen_dear_belts gave [367, 299] against < 293.6 in 1 of 4 one-process runs and in a
+# --full where it ran alone, under outside load on the laptop (2026-12-07).
+FLAKY = {"tests.test_route_cost.RouteLayout.test_redgreen_dear_belts":
+         "races GROUP_BUDGET; fails ~1 in 4 runs anywhere under load"}
 
 # --full and --changed: a module over SPLIT seconds runs as chunks of about CHUNK seconds (a
 # class, or a class's tests, each chunk paying its classes' set-up).
@@ -783,7 +789,7 @@ def summary(jobs, wall, est, killed, echo=print, table=None, compare=True):
     echo(f"total: {n} tests, {n - len(bad)} passed ({xf} expected failures), {len(bad)} failed;"
          f" {len(jobs) - len(unfinished)}/{len(jobs)} jobs finished; {wall:.1f}s (est {est:.1f})")
     for t in bad[:30]:
-        echo(f"  FAILED {t}: {st[t]}")
+        echo(f"  FAILED {t}: {st[t]}" + (f" (known flaky: {FLAKY[t]})" if t in FLAKY else ""))
     if len(bad) > 30:
         echo(f"  ... {len(bad) - 30} more")
     for j in jobs:
@@ -796,9 +802,11 @@ def summary(jobs, wall, est, killed, echo=print, table=None, compare=True):
             echo(f"  differs from the timed one-process run ({table.get('timed_at', '?')}):")
             for t in sorted(diff):
                 echo(f"    {t}: {ref[t]} then, {st[t]} now")
+    shown = set()
     for j in jobs:
         for t, v in ((j.result or {}).get("tests") or {}).items():
-            if v["status"] not in PASS and v.get("err"):
+            if v["status"] not in PASS and v.get("err") and t not in shown:
+                shown.add(t)
                 tail = v["err"].strip().splitlines()[-1][:160]
                 echo(f"  {t}: {tail}")
     if killed:

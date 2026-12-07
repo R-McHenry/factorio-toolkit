@@ -107,6 +107,10 @@
   "tests.test_steiner_split_tap.SplitTapTest": 0.0
  },
  "count": 365,
+ "full_differs": [],
+ "full_factor": 1.0,
+ "full_jobs": 18,
+ "full_secs": 35.2,
  "jobs": 18,
  "modules": {
   "test_burner_row": {
@@ -321,7 +325,7 @@
   }
  },
  "one_process_secs": 184.85722389999137,
- "parallel_slowdown": 1.0,
+ "parallel_slowdown": 1.88,
  "smoke": [
   "tests.test_route_units.UnitsTest.test_negotiation_leaves_a_seeded_net_to_its_seed",
   "tests.test_route_guard.UndergroundGuardTest.test_the_only_crossing_inside_a_tunnel_of_unknown_type_is_refused",
