@@ -77,3 +77,71 @@ Every job's entity counts are identical before and after.
 - docs/notes-50-finish.md:2177-2179 says redgreen's 5.1 s comes from Python legs (W17's port).
   The review found the cause was a missing 0.5.8 kernel. That note belongs to the spine and is
   not edited here.
+
+## Review job: every leg on the kernel
+
+This is item W17 of assessment-20261206\finish_design.json, as the finishing round words it:
+in an ordinary build, no leg of the lane search runs in Python. Before this change, `_leg` sent
+any leg with an aliased target (`sp.alias`: `Hosts.alias`, the net's own belts standing behind
+a belt end of it) to `_leg_py`. The review measured 41% of spm10's legs on that path. The
+branch's head was 5dd69b8 (kernel 0.5.9), and the fallback still happened there: 481 of
+spm10's 1081 legs ran in Python.
+
+### What changed (3c37b2f)
+
+- **Kernel 0.5.10.** I raised the crate and `lanesearch.KERNEL` together and rebuilt with
+  tools/native_build.py.
+  - `lane_astar` takes a keyword `alias` [(goal index, host tiles)].
+  - At a Fixed goal, a state whose move in was ENTER or RIDE, sitting on one of that goal's
+    alias tiles, meets the end when `lanes_ok(need, L, R)` holds. This is `_leg_py`'s line,
+    step for step.
+- **Python side.** `_leg_native` passes `sp.alias`, and `_leg` drops its alias condition. That
+  removes a condition and adds no special case.
+  - `_leg_py` stays as the reference for FK_NATIVE=check and for FK_NATIVE=0.
+  - The other ways back to Python are unchanged and did not occur on any job measured here: a
+    grid the kernel cannot take (`_UNSUPPORTED`) and a TypeError or OverflowError.
+- **Parity corpus** (tests/test_lane_parity.py):
+  - A new family, `alias`, with 24 seeds. Each is a Fixed end with a row of the net's own belts
+    standing ahead of it, given as `Hosts(..., alias=...)`. On 3 seeds in 4 the end's other
+    sides are walled in, so the row is the only way in.
+  - `Case` now keeps a `Hosts` as given. Before, `list(hosts)` dropped its alias.
+  - `CoverageTest` counts the legs that end on an alias tile and requires more than 0. Without
+    the fix it fails with "a Python leg ran".
+  - A new plant, "an end's alias not met", which `PlantedTest` catches.
+  - tests.test_lane_parity takes 12.8 s in all, and tests.test_native passes.
+
+### Numbers (before 5dd69b8 with kernel 0.5.9; after 3c37b2f with kernel 0.5.10)
+
+Legs were counted with the review's legcount.py, which wraps `_leg_native` and `_leg_py`.
+
+| | before | after |
+|---|---|---|
+| route_bench --short: legs on the kernel | 1005 of 1039 (96.7%; 34 alias legs in Python: drills 4, green_cell 30) | 1039 of 1039 (100%) |
+| spm10 (Spm10Test's set-up): legs on the kernel | 600 of 1081 (55.5%) | 1081 of 1081 (100%) |
+| spm10: time in legs | 0.53 s kernel + 28.04 s Python | 1.50 s |
+| spm10: route_layout | 36.96 s | 9.60 s |
+| redgreen top level (games/redgreen/main.fk): legs | 511 of 511 on the kernel (it has no alias leg) | 511 of 511 |
+| redgreen top level: route_layout | 2.03 s | 1.92 s (noise) |
+| route_bench --short | 20/20 routed and connected, 14/20 at full rate, 0 router-bound roots | the same |
+
+- In route_bench --short, every job's entity counts and throughput line are the same before
+  and after. The total is 4.2 s against a 105 s budget.
+- I ran spm10 under FK_NATIVE=check after the change. All 1081 legs, the 481 aliased ones
+  included, gave the same path, goal and cost from the kernel as from `_leg_py`. The trees
+  laid are therefore the ones Python alone lays.
+
+### Review findings
+
+kernel[0] (stub soft-price order) and kernel[1] (a wrong fkroute falling back to Python in
+silence) were closed earlier on this branch (c7edba4, db456c8). No finding in
+review_findings.json is about the alias fallback itself. The 41% figure comes from the
+finishing round's W17 wording, and it reproduced at 5dd69b8 (44% of spm10's legs).
+
+### Left
+
+- Merging this branch needs `python tools/native_build.py` wherever it lands (main, the
+  host's .so). Without that, an older kernel raises `KernelMismatch` instead of routing.
+- The other parts of W17 are not done here: the tap goal as data (no callback into Python),
+  and the tree bookkeeping in Rust. This job was only the alias legs.
+- spm10's remaining 8 s are outside the legs (1.5 s of 9.6 s is leg time). That is not kernel
+  time.
