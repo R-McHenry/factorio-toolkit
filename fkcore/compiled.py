@@ -68,8 +68,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: lanes (the review's fit ladder is the options'); 5.0-integ: all of these in one tree, with
 #: step 3 (a changed net grows by its own lane job over what stands), step 6 (one contract for
 #: held, seeded, manual and kept routes; straight judged on what stands) and the judge's two
-#: carriers on one tile)
-ROUTER = "5.0-integ"
+#: carriers on one tile); 5.0-w4: one builder for every lane job (``fkcore.lanejob``): a pair's,
+#: a wide net's and a pin's machine ends are laid from their hand options, a plain net the
+#: lane search finds no route for is laid by no other engine
+ROUTER = "5.0-w4"
 
 
 def store_dir(out):

@@ -1,0 +1,462 @@
+"""fkcore.lanejob: the one builder of lane jobs (router 5.0, the finish: W4).
+
+Every belt net the lane search routes reaches it through ``build``: a ``route.NetJob`` in, the
+``lanesearch.LaneJob`` variants to try out, and ``run`` searches them and returns the cheapest
+one that routes (and that the caller's ``accept`` takes). There is one builder for every kind
+of net, and the kinds differ only in what their ends ask:
+
+- **plain**: one id; a belt end takes the net on any lane.
+- **pair** (``lanes A | B``, ``NetJob.parts``): ids 1 (left) and 2 (right); an end asks A on
+  the left lane and B on the right. Routed in both orders, with and without a meet point
+  (``lanesearch.Way``, from ``pairs.joins``).
+- **paired**: a pair whose two nets come in on one belt already (a paired port); one id that
+  stands for both, every belt end asks it on both lanes, no machine-to-machine link.
+- **wide** (``width 2``, or a flow above one lane with two or more drivers): one id, every end
+  asks it on both lanes (need (1, 1)), the drivers' ``rates`` and the lane's ``cap`` spread
+  them over the lanes.
+- **pin** (``lane L`` / ``lane R``): one id, an end asks it on that lane and the other empty.
+
+Every machine end of every kind goes in with its hand options (5.0 step 2.3, ``Tap`` and
+``Put``; ``route._end_options``): a pair's tap is sized by what both nets bring the machine.
+
+Variants come in tiers (``Variant.tier``): ``run`` tries a tier's variants, takes the
+cheapest that routes and is accepted, and goes on to the next tier only when none is. The
+tiers are: the consumers the machine-to-machine hands leave apart (the hands standing) before
+the whole job; an end of one net alone on the lane a drop gives it before the other lane; a
+wide net's or a pin's lanes before the same net on any lane (``build``'s ``relax``;
+``Variant.note`` says so in the report).
+
+``delta`` (``Delta``) is what a second search of the same job changes: an end's one option
+forced, the far row priced with the near one, the ring tiles kept for later nets taken. The
+ladder's rungs (W13) are more of the same.
+
+Pure, stdlib only.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+
+from . import lanesearch as ls
+from . import pairs as pairsmod
+from . import route as routemod
+from . import steiner as steinermod
+
+__all__ = ["kind", "flat", "Delta", "Variant", "Variants", "build", "run", "lacks"]
+
+A_, B_ = 1, 2        # the ids of a pair's nets in its LaneJob (left, right)
+MEETS = 4            # meet points tried per order of a pair, from ``pairs.joins``
+
+
+def kind(job) -> str:
+    """plain | pair | paired | wide | pin: what ``job``'s ends ask of the lanes."""
+    if job.parts:
+        left, right, pair = job.parts
+        if list(pair.starts) or [s for s in left.starts if s in right.starts]:
+            return "paired"
+        return "pair"
+    if job.wide:
+        return "wide"
+    if job.pin:
+        return "pin"
+    return "plain"
+
+
+def _once(rows, key):
+    seen, out = set(), []
+    for r in rows:
+        k = key(r)
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    return out
+
+
+def flat(job):
+    """A paired pair's job (``kind`` "paired") as one net from where its two lanes come in: its
+    first paired start, every end of the pair and of its two nets once (5.0, PLAN-ROUTER step
+    1: "a paired port is a start holding (A, B)"). Any other job: itself."""
+    if kind(job) != "paired":
+        return job
+    left, right, pair = job.parts
+    start = (list(pair.starts) or [s for s in left.starts if s in right.starts])[:1]
+    return routemod.NetJob(
+        job.net, starts=start,
+        goals=_once(list(pair.goals) + list(left.goals) + list(right.goals),
+                    lambda g: (tuple(g[0]), g[1])),
+        taps=_once(list(pair.taps) + list(left.taps) + list(right.taps), lambda t: t[0]),
+        sources=_once(list(left.sources) + list(right.sources), lambda s: s[0]),
+        drops={**left.drops, **right.drops}, owners=list(job.owners),
+        anchors=dict(job.anchors), straight=job.straight, shared=dict(job.shared),
+        later=dict(job.later), items=job.items)
+
+
+@dataclass
+class Delta:
+    """What one more search of a job changes. ``forced`` {machine key: Option}: that end's
+    one option (the others are still named in the report); ``far_last``: None the net's
+    setting, False both rows of hands priced in one search; ``leave`` False: the ring tiles
+    kept for the nets laid later on the same machine are taken."""
+    forced: dict = field(default_factory=dict)
+    far_last: object = None
+    leave: bool = True
+
+
+class Variant:
+    """One LaneJob to search. ``job`` the LaneJob (None: nothing to search, the ``links`` are
+    the route); ``orders`` the id orders to try (None: the search's own); ``tier``; ``sub``
+    the NetJob it was built from (the job itself, or what its machine-to-machine hands leave);
+    ``links`` those hands (plan entities) and ``ridden`` the (driver, consumer) pairs another
+    net's hand carries; ``taken`` the tiles the hands stand on; ``meet`` a pair's meet point
+    (tile, heading) or None; ``note``: what the report adds; ``options`` {machine key: every
+    option of the end} where ``Delta.forced`` left it one; ``leave``: tiles were kept for
+    later nets; ``before``: why the tiers before this one laid nothing (``run`` writes it)."""
+
+    def __init__(self, job, orders=None, tier=0, sub=None, links=(), ridden=(), taken=(),
+                 meet=None, flip=False, note="", options=None, leave=False):
+        self.job, self.orders, self.tier, self.sub = job, orders, tier, sub
+        self.links, self.ridden, self.taken = list(links), list(ridden), frozenset(taken)
+        self.meet, self.flip, self.note = meet, flip, note
+        self.options = dict(options or {})
+        self.leave = leave
+        self.before = ""
+
+
+class Variants(list):
+    """``build``'s result: the variants, and ``why`` where there is none."""
+    why = ""
+
+
+def _over(grid, taken):
+    """``grid`` with ``taken`` blocked too (a copy)."""
+    if not taken:
+        return grid
+    g = copy.copy(grid)
+    g.__dict__.pop("_native", None)
+    g.occ = set(grid.occ) | set(taken)
+    return g
+
+
+# -- the ends -------------------------------------------------------------------------------------
+def _kept(cat, job, ctx):
+    """{machine key: {1: n, 2: n}} the ring tiles ``job`` leaves for the nets laid after it
+    (``route._leave``), its own member nets apart."""
+    return {key: routemod._leave(cat, job, key, rect, ctx=ctx)
+            for key, rect in list(job.taps) + list(job.sources)}
+
+
+def _tap(cat, net, key, rect, ids, need, ctx, delta, kept, hands, options):
+    """A consumer machine's Tap with its hand options (``route._end_options``: a pair's by what
+    both nets bring it)."""
+    opts, rates, prices, flow = routemod._end_options(cat, net, key, "in", rect, ctx=ctx)
+    every = list(opts)
+    if key in delta.forced:
+        opts = [delta.forced[key]]
+        options[key] = every
+    names = tuple(sorted(rates, key=lambda n: routemod._REACH.get(n, 1))) or hands
+    tap = ls.Tap(key, rect, ids, inserters=names, need=need, options=opts, prices=prices,
+                 rates=rates, flow=flow, leave=kept.get(key) if delta.leave else None)
+    tap.options_all = every
+    return tap
+
+
+def _put(cat, net, key, rect, ctx, delta, kept):
+    opts, rates, prices, flow = routemod._end_options(cat, net, key, "out", rect, ctx=ctx)
+    return ls.Put(opts, prices, rates, flow, dict(kept.get(key) or {}) if delta.leave else {})
+
+
+def _hands(job, ctx):
+    """The hands the net's settings allow (a type or the far row turned off is not laid)."""
+    hset = ctx.ladder_of(job.net).hands
+    return tuple(h for h in ctx.hands[-1] if hset.allowed(h)) or ctx.hands[-1]
+
+
+def _far_last(job, ctx, delta):
+    if delta.far_last is not None:
+        return bool(delta.far_last)
+    return ctx.ladder_of(job.net).hands.far.mode == "last"
+
+
+# -- one id on any lane, or a paired pair on both -------------------------------------------------
+def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note="", sub=None):
+    net, me = job.net, 1
+    hands = _hands(job, ctx)
+    sources = list({key: (key, rect) for key, rect in job.sources}.values())
+    need = (me, me) if both else (ls.ANY, ls.ANY)
+    kept = _kept(cat, job, ctx)
+    options = {}
+    puts = {key: _put(cat, net, key, rect, ctx, delta, kept) for key, rect in sources}
+    goals = [ls.Fixed(f"g{i}", t, h, need, nets={me}) for i, (t, h) in enumerate(job.goals)]
+    goals += [_tap(cat, net, key, rect, {me}, None, ctx, delta, kept, hands, options)
+              for key, rect in job.taps]
+    lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]}, {me: sources},
+                    goals, hands=hands, no_stub=True, straight=straight,
+                    rounds=steinermod.IMPROVE, arms=ctx.arms,
+                    link_k=routemod._link_ks(job, ctx=ctx), shared=set(job.shared),
+                    direct=not both, standing={me: standing} if standing else None,
+                    puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta))
+    return [Variant(lj, None, tier, sub or job, note=note, options=options,
+                    leave=delta.leave and any(kept.values()))]
+
+
+# -- lanes asked: a pair, a wide net, a pin -------------------------------------------------------
+def _members(job):
+    """[(id, the NetJob of that id's drivers)] and the NetJob of the consumers."""
+    if job.parts:
+        left, right, pair = job.parts
+        return [(A_, left), (B_, right)], pair
+    return [(A_, job)], job
+
+
+def links(cat, job, grid, ctx):
+    """The machine-to-machine hands of a pair, a wide net or a pin whose drivers are all
+    machines and that has no belt end: one inserter from each driver into each consumer it
+    stands beside (``lanesearch.hand_link``, the search's one inserter move). -> (plan,
+    ridden, rest) or None when no consumer is joined so. ``ridden``: the (driver, consumer)
+    pairs another net's hand already joins (``NetJob.shared``, Rory 11-11); ``rest``: the job
+    of the consumers left (some driver hands to them by no inserter), or None.
+
+    A machine that drives both nets of a pair is one driver (one hand into a consumer carries
+    both), and a consumer joined to every driver by a hand takes nothing from the belt: only
+    the rest go to the search. Decided for the pair as one, before its two ids are searched:
+    ``lanesearch._direct_links`` links one id at a time, and a consumer only one net of the
+    pair reaches by hand still needs the belt to bring both."""
+    members, cons = _members(job)
+    if any(p.starts for _i, p in members) or cons.goals or not cons.taps:
+        return None
+    shared = getattr(job, "shared", None) or {}
+    sources = list({k: (k, r) for _i, p in members for k, r in p.sources}.values())
+    hands, ridden, apart, taken = [], [], set(), set(job.ends())
+    for sk, src in sources:
+        for tk, dst in cons.taps:
+            if (sk, tk) in shared:
+                ridden.append((sk, tk))
+                continue
+            got = (routemod._hand_link(src, dst, grid, taken, ctx=ctx) or [None])[0]
+            if got is None:
+                apart.add(tk)
+                continue
+            taken.add((int(got["x"] // 1), int(got["y"] // 1)))
+            hands.append((tk, got))
+    rest = [t for t in cons.taps if t[0] in apart]
+    if len(rest) == len(cons.taps):
+        return None
+    plan = [h for tk, h in hands if tk not in apart]
+    ridden = [p for p in ridden if p[1] not in apart]
+    if not rest:
+        return plan, ridden, None
+    if job.parts:
+        left, right, pair = job.parts
+        part = routemod._replace(pair, taps=rest)
+        sub = routemod._replace(job, taps=list(left.taps) + list(right.taps) + rest,
+                                parts=(left, right, part), shared={})
+    else:
+        sub = routemod._replace(job, taps=rest, shared={})
+    return plan, ridden, sub
+
+
+def _asked(cat, job, ctx, delta, flip):
+    """A pair's, a wide net's or a pin's LaneJob: its ids' belt ends carrying themselves on
+    both lanes, their machine drivers (a ``Put`` each), the consumers as goals in lanes. An
+    end of a pair that takes one net's item alone (``NetJob.alone``) wants that net and
+    nothing else: on both lanes where the net comes in on a belt, else on the lane a drop
+    gives it (``flip``: the other one). -> (LaneJob, {machine key: every option}, kept)."""
+    members, cons = _members(job)
+    k = kind(job)
+    hands = _hands(job, ctx)
+    kept = _kept(cat, job, ctx)
+    drives = {}
+    for i, part in members:
+        for key, _rect in part.sources:
+            drives.setdefault(key, set()).add(i)
+    starts, sources, puts, hands_of = {}, {}, {}, {}
+    from . import lanes as lanesmod
+    long_rate = lanesmod.inserter_rate("long-handed-inserter", onto_belt=True, cat=cat) or 0.0
+    for i, part in members:
+        net = job.net if k != "pair" else part.net
+        starts[i] = [(t, h, (i, i)) for t, h in part.starts]
+        rows = []
+        for key, rect in part.sources:
+            # a source whose flow a long hand carries too may use one at once, at its price
+            # (else the short hands first: a long hand moves less than the flow asks)
+            flow = ctx.need.get((net, key, "out"))
+            if flow is not None and long_rate and flow <= long_rate + 1e-9:
+                hands_of[key] = ctx.hands[-1]
+            if len(drives[key]) > 1:
+                # a machine that drives both nets of the pair: ``LaneJob.puts`` is by machine,
+                # and its two nets' flows differ, so it is listed once per hand its flow asks
+                # (``route._link_k``), as before the options
+                rows += [(key, rect)] * routemod._link_k(net, src=key, ctx=ctx)
+            elif key not in puts:
+                puts[key] = _put(cat, net, key, rect, ctx, delta, kept)
+                rows.append((key, rect))
+        sources[i] = rows
+    if k == "pair":
+        left, right = members[0][1], members[1][1]
+        need = (A_ if left.drivers() else ls.EMPTY, B_ if right.drivers() else ls.EMPTY)
+        nets = [left.net, right.net]
+        ids = {i for i, n in ((A_, need[0]), (B_, need[1])) if n != ls.EMPTY}
+        alone = getattr(job, "alone", None) or {}
+    else:
+        need = (A_, A_) if k == "wide" else (A_, ls.EMPTY) if job.pin == "L" else (ls.EMPTY, A_)
+        nets, ids, alone = [job.net], {A_}, {}
+
+    def need_of(t, h):
+        side = alone.get((tuple(t), h))
+        if side is None:
+            return need
+        me, part = members[0] if side == "l" else members[1]
+        if part.starts:
+            return (me, me)
+        return (ls.EMPTY, me) if flip else (me, ls.EMPTY)
+    options = {}
+    goals = [ls.Fixed(f"g{i}", t, h, need_of(t, h)) for i, (t, h) in enumerate(cons.goals)]
+    goals += [_tap(cat, job.net, key, rect, ids, need, ctx, delta, kept, hands, options)
+              for key, rect in cons.taps]
+    if not goals:
+        return None, options, kept
+    rates = dict(job.rates)
+    lj = ls.LaneJob(nets, starts, sources, goals, hands=hands, hands_of=hands_of, rates=rates,
+                    cap=routemod._lane_cap(cat) if rates else None, arms=ctx.arms, puts=puts,
+                    far_last=_far_last(job, ctx, delta))
+    return lj, options, kept
+
+
+def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=()):
+    """The variants of a pair, a wide net or a pin on ``grid``: per lane an alone end's drop
+    gives it (a tier each), per order of the ids, with no meet point and with each of
+    ``pairs.joins``' best. -> (variants, why)."""
+    members, cons = _members(job)
+    k = kind(job)
+    if any(p.drops for _i, p in members):
+        return [], "its drivers are drills (DropSink): not a lane-state job yet"
+    one = k != "pair"
+    meets = [None]
+    if grid is not None and not one and all(p.drivers() for _i, p in members):
+        left, right, pair = job.parts
+        meets += pairsmod.joins(grid, left, right, pair, job.ends())[:MEETS]
+    # an end of one net alone whose net comes from machines wants it on the lane their drops
+    # give it: the one lane first, the other where that routes nothing
+    dropped = not one and any(not (members[0][1] if s == "l" else members[1][1]).starts
+                              for s in (job.alone or {}).values())
+    out = []
+    for n, flip in enumerate((False, True) if dropped else (False,)):
+        lj, options, kept = _asked(cat, job, ctx, delta, flip)
+        if lj is None:
+            return [], "no belt goal or tap"
+        for order in ([(A_,)] if one else [(A_, B_), (B_, A_)]):
+            for hub in meets:
+                goals = list(lj.goals)
+                if hub is not None:
+                    goals.append(ls.Way("meet", hub[0], (A_, B_), nets={order[0]}, edir=hub[1]))
+                out.append(Variant(lj.with_goals(goals) if hub is not None else lj, [order],
+                                   tier0 + n, job, links_, ridden, taken, hub, flip,
+                                   options=options,
+                                   leave=delta.leave and any(kept.values())))
+    return out, ""
+
+
+def build(cat, job, ctx, standing=None, hosts=(), delta=None, straight=False, grid=None,
+          relax=True):
+    """The LaneJob variants of ``job`` (``route.NetJob``), in tiers: -> ``Variants`` (a list
+    of ``Variant``; empty, with ``why``, for a net that is no lane job).
+
+    ``ctx``: the route's settings (``ladder.RouteCtx``); ``standing`` (``lanesearch.Standing``):
+    what stands of a plain net, its tree's seed (5.0 step 3); ``hosts``: not read here, ``run``
+    is handed them; ``delta`` (``Delta``): what this search changes; ``straight``: no turn
+    (``LaneJob.straight``); ``grid``: the ground, for a pair's meet points and the
+    machine-to-machine hands of a job with lanes asked (none: neither is offered); ``relax``
+    False: a wide net or a pin is not offered on any lane (the caller has a wider box to
+    search its lanes in first)."""
+    delta = delta or Delta()
+    out = Variants()
+    k = kind(job)
+    if k == "plain":
+        out += _plain(cat, job, ctx, standing, delta, straight)
+        return out
+    if k == "paired":
+        # no machine-to-machine links: the job holds both nets' ends as one, and a link from a
+        # left driver into a right-only consumer would carry the wrong item
+        out += _plain(cat, flat(job), ctx, None, delta, straight, both=True)
+        return out
+    tier = 0
+    got = links(cat, job, grid, ctx) if grid is not None else None
+    if got is not None:
+        plan, ridden, rest = got
+        if rest is None:
+            out.append(Variant(None, None, 0, job, plan, ridden))
+            return out
+        # the consumers left by the lane goal, the direct hands standing; when they find no
+        # way the whole job is searched (the hands may have taken its way out)
+        taken = routemod._tiles_of(plan)
+        vs, _why = _lanes(cat, rest, ctx, _over(grid, taken), delta, 0, plan, ridden, taken)
+        out += vs
+        tier = 1 + max([v.tier for v in vs] or [0])
+    vs, why = _lanes(cat, job, ctx, grid, delta, tier)
+    out += vs
+    if not vs and not out:
+        out.why = why
+        return out
+    if k in ("wide", "pin") and vs and relax:
+        # no join for its lanes routes: the net on any lane, as it went before it asked
+        # (2.0.54), and the report says so
+        what = "both lanes" if k == "wide" else f"lane {job.pin}"
+        any_lane = routemod._replace(job, wide=False, pin=None, rates={})
+        out += _plain(cat, any_lane, ctx, None, delta, straight,
+                      tier=1 + max(v.tier for v in out),
+                      note=f"one lane: no join for {what} routes", sub=any_lane)
+    return out
+
+
+# -- the search -----------------------------------------------------------------------------------
+def whole(v, res):
+    """Did ``res`` route variant ``v``: no problem, and every id's goals met."""
+    if res is None:
+        return True
+    return not res.problems and all(set(v.job.goals_of(me)) <= res.trees[me].met()
+                                    for me in res.trees)
+
+
+def lacks(v, res):
+    """(ends left short, the items/s they lack) of a variant that routed."""
+    n, gap = 0, 0.0
+    for tree in (res.trees.values() if res is not None else ()):
+        for k, info in tree.short.items():
+            end = v.job.goals[k] if isinstance(k, int) else v.job.puts.get(k)
+            n += 1
+            gap += max(0.0, (getattr(end, "flow", None) or 0.0) - info.get("carried", 0.0))
+    return n, round(gap, 6)
+
+
+def run(grid, variants, ctx, limit=60000, hosts=(), accept=None):
+    """Search ``variants`` on ``grid``, a tier at a time: the cheapest of a tier's variants
+    that routes whole (``whole``) and that ``accept(variant, result)`` takes, else the next
+    tier's. ``accept`` -> (what the caller lays, "") or (None, why); none: every routed
+    variant is taken. ``hosts``: the standing carriers (``lanesearch.route``).
+    -> (variant, result, what ``accept`` gave) or (None, None, why). A variant with no LaneJob
+    (its hands are the whole route) has no result."""
+    why = judged = ""
+    for tier in sorted({v.tier for v in variants}):
+        done = []
+        for n, v in enumerate(v for v in variants if v.tier == tier):
+            if v.job is None:
+                done.append((0.0, n, v, None))
+                continue
+            res = ls.route(_over(grid, v.taken), v.job, hosts, costs=ctx.lane_costs,
+                           limit=limit, orders=v.orders)
+            if not whole(v, res):
+                met = sum(len(t.met()) for t in res.trees.values())
+                why = why or "; ".join(res.problems[:3]) or \
+                    f"{len(v.job.goals) - met} consumers not reached"
+                continue
+            done.append((res.cost, n, v, res))
+        for _cost, _n, v, res in sorted(done, key=lambda r: r[:2]):
+            if accept is None:
+                v.before = why
+                return v, res, None
+            v.before = judged or why
+            got, bad = accept(v, res)
+            if got is not None:
+                return v, res, got
+            judged = judged or bad
+    return None, None, judged or why or getattr(variants, "why", "") or "no variant routes"

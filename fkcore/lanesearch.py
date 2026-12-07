@@ -2682,8 +2682,10 @@ def _offers(tree, job, drv):
         return None, None
     hands = tuple(sorted(offers, key=lambda n: (armsmod.REACH.get(n, 1), n)))
     short = tuple(n for n in hands if armsmod.REACH.get(n, 1) == 1)
-    # the short hands first, the long ones too where no short one routes (``far_last``)
-    return ([short, hands] if job.far_last and short and short != hands else [hands]), offers
+    # the short hands first, the long ones too where no short one routes (``far_last``); a
+    # driver in ``hands_of`` is offered every hand at once, each at its price (as ``rungs``)
+    return ([short, hands] if job.far_last and short and short != hands
+            and drv[1] not in job.hands_of else [hands]), offers
 
 
 def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):

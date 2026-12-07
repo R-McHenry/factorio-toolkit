@@ -431,7 +431,7 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
         pairs.merge(flat, out)
     if ctx.m2m:
         _mark_m2m(flat, cat, out, ctx=ctx)
-    _widen(flat, cat, out)
+    _lane_asks(flat, cat, out)
     for net, job in out.items():
         if job.skip is not None or job.fluid or _abuts(job):
             continue
@@ -766,7 +766,7 @@ def _feed_order(js, keys):
         return {_inst_of(o) for o, a in job.anchors.items() if any(x[0] == "out" for x in a)} \
             | {_inst_of(k) for k, _r in job.sources}
     jobs = {k: js[k] for k in keys if k in js}
-    if not any(j.parts for j in jobs.values()):
+    if not any(j.parts or j.wide or j.pin for j in jobs.values()):
         return list(keys)
     into = {}
     for k, j in jobs.items():
@@ -786,7 +786,7 @@ def _feed_order(js, keys):
                         todo.append(f)
         return seen
     here = set(keys)
-    need = {k: feeders(k) & here for k, j in jobs.items() if j.parts}
+    need = {k: feeders(k) & here for k, j in jobs.items() if j.parts or j.wide or j.pin}
 
     def ready(w, wait):
         """``w`` may be laid now: every feeder of it is laid, or is a waiting pair that waits on
@@ -961,7 +961,7 @@ def _promote(cat, ents, got, promote):
 def _route_promoted(cat, job, ents, frames, js, box, limit, terrain, avoid, allow, *, ctx):
     """``_route_one`` again with other nets' promotable belt tiles as ground. -> (carriers,
     report text, swaps) or None."""
-    if job.parts or job.fluid:
+    if job.parts or job.wide or job.pin or job.fluid:
         return None
     promote = _promotable(cat, ents, js, job.net, frames, terrain)
     promote = {t: p for t, p in promote.items() if t not in avoid}
@@ -1143,7 +1143,11 @@ def _end_options(cat, net, key, side, rect=None, *, ctx):
     the types no other type beats (``handopts``: of two of one reach, the one that moves as
     much for no more). No set meets the flow on the perimeter: [] (the search lays what fits);
     with the count fixed by the settings, that count."""
-    flow = ctx.need.get((net, key, side))
+    # a lane pair's end (``A|B``): what both its nets bring the machine (one inserter picks
+    # both lanes), or put on from it
+    flows = [ctx.need[(n, key, side)] for n in fkpmod.net_names(net) or [net]
+             if (n, key, side) in ctx.need]
+    flow = sum(flows) if flows else None
     if flow is not None and not 0 < flow < INF_RATE:
         flow = None
     hset = ctx.ladder_of(net).hands
@@ -1703,24 +1707,6 @@ def _direct_pairs_of(job):
     return []
 
 
-def _link_job(job, *, ctx):
-    """(a LaneJob of ``job``'s ends for ``lanesearch._direct_links``, its drivers)."""
-    from . import lanesearch as ls
-    me = 1
-    goals = [ls.Fixed(f"g{i}", t, h, (ls.ANY, ls.ANY), nets={me})
-             for i, (t, h) in enumerate(job.goals)]
-    goals += [ls.Tap(key, rect, {me}) for key, rect in job.taps]
-    lj = ls.LaneJob([job.net], {me: [(t, h, (me, me)) for t, h in job.starts]},
-                    {me: list(job.sources)}, goals, hands=ctx.hands[-1], arms=ctx.arms,
-                    link_k=_link_ks(job, ctx=ctx), shared=set(job.shared), direct=True)
-    # a drill drops its output onto a belt and no inserter takes from it (``_Drop.hand``): a
-    # driver of the belt only, never a link's
-    drivers = [("start", t, h, (me, me)) for t, h in job.starts] + \
-        [("source", key, rect) if _hand_from(job, key) else ("drop", key, rect)
-         for key, rect in job.sources]
-    return lj, drivers
-
-
 def _hand_from(job, key):
     """Whether an inserter may take from driver machine ``key`` of ``job``: not a drill that
     drops onto a belt (``_Drop.hand`` False); a recycler's drop may be emptied by a hand."""
@@ -1735,7 +1721,18 @@ def _direct_rest(job, grid, ends=(), *, ctx):
     (driver, consumer) pairs a hand another net laid carries (``job.shared``), ``rest``: the
     NetJob of the ends the belt still serves, or None."""
     from . import lanesearch as ls
-    lj, drivers = _link_job(job, ctx=ctx)
+    me = 1
+    goals = [ls.Fixed(f"g{i}", t, h, (ls.ANY, ls.ANY), nets={me})
+             for i, (t, h) in enumerate(job.goals)]
+    goals += [ls.Tap(key, rect, {me}) for key, rect in job.taps]
+    lj = ls.LaneJob([job.net], {me: [(t, h, (me, me)) for t, h in job.starts]},
+                    {me: list(job.sources)}, goals, hands=ctx.hands[-1], arms=ctx.arms,
+                    link_k=_link_ks(job, ctx=ctx), shared=set(job.shared), direct=True)
+    # a drill drops its output onto a belt and no inserter takes from it (``_Drop.hand``): a
+    # driver of the belt only, never a link's
+    drivers = [("start", t, h, (me, me)) for t, h in job.starts] + \
+        [("source", key, rect) if _hand_from(job, key) else ("drop", key, rect)
+         for key, rect in job.sources]
     got = ls._direct_links(grid, lj, 1, drivers, ends)
     if got is None:
         return None
@@ -1901,10 +1898,6 @@ def _lane_na(job, *, ctx):
     """Why a plain net is not a lane-state job yet (step 2 of PLAN-ROUTER's 5.0), or ""."""
     if job.drops:
         return "drills (job.drops)"
-    if job.lanes:
-        return "lane needs at fed tiles (job.lanes)"
-    if job.parts:
-        return "a pair (job.parts)"
     if steinermod.carry_on(ctx.costs):
         return "carry prices on"
     if not job.drivers():
@@ -1969,19 +1962,16 @@ def _hands_in(plan):
 def _lanes_first(cat, job, blocked, spans, clear, box, limit, old, *, ctx):
     """5.0 (PLAN-ROUTER step 1): a plain belt net is one lane-state job (``_lane_job``), every
     machine end with its hand options (step 2.3); where an end's options do not fit it lays
-    what fits and says so. Where it finds no route the old engine ``old`` (the tile-state tree
-    or hub) is tried. For a net with k > 1 hands on a 1x1 chest the old engine is asked too,
-    and the plan with more hands, then the cheaper, is laid (``_lane_later``). A straight net
-    (``NetJob.straight``, a stack cell's through belt) is searched straight first (5.0, D4:
-    straight is a property of the net the search honours; the separate ``_straight`` layer is
-    gone), then as any other net. -> (plan, how)."""
+    what fits and says so. A net the lane search finds no route for fails with the lane
+    search's reason (the finish, W4: the old engine ``old`` is no longer asked after it; it
+    laid no net of the tally). ``old`` (the tile-state tree or hub) lays the nets that are no
+    lane job yet (``_lane_na``: drills, carry prices), and for a net with k > 1 hands on a 1x1
+    chest it is asked as well, and the plan with more hands, then the cheaper, is laid
+    (``_lane_later``). A straight net (``NetJob.straight``, a stack cell's through belt) is
+    searched straight first (5.0, D4: straight is a property of the net the search honours;
+    the separate ``_straight`` layer is gone), then as any other net. -> (plan, how)."""
     if not LANE_HUB or _lane_na(job, ctx=ctx):
         return old(cat, job, blocked, spans, clear, box, limit, ctx=ctx)
-    plain = old
-
-    def old(cat, job, blocked, spans, clear, box, limit):
-        # the old engine lays the belt after the search's machine-to-machine links
-        return _old_with_links(cat, job, blocked, spans, clear, box, limit, plain, ctx=ctx)
     if job.straight:
         plan, why = _lane_job(cat, job, blocked, spans, box, limit, straight=True, ctx=ctx)
         if plan is not None:
@@ -1991,14 +1981,11 @@ def _lanes_first(cat, job, blocked, spans, clear, box, limit, old, *, ctx):
             return None, (f"no straight route (net {job.net} straight)"
                           + (f": {why}" if why else ""))
     plan, why = _lane_job(cat, job, blocked, spans, box, limit, ctx=ctx)
-    if plan is not None and not _lane_later(job, cat, ctx=ctx):
+    if plan is None or not _lane_later(job, cat, ctx=ctx):
         return plan, why
     rode, short = list(getattr(job, "rode", ())), list(getattr(job, "short", ()))
-    plan2, how = old(cat, job, blocked, spans, clear, box, limit)
-    if plan is None:
-        if plan2 is not None:
-            return plan2, f"{how} (the lane search: {why})" if why else how
-        return None, how
+    # the old engine lays the belt after the search's machine-to-machine links
+    plan2, how = _old_with_links(cat, job, blocked, spans, clear, box, limit, old, ctx=ctx)
     if plan2 is not None and (-_hands_in(plan2), _plan_price(plan2, ctx=ctx)) < \
             (-_hands_in(plan), _plan_price(plan, ctx=ctx)):
         return plan2, how
@@ -2011,8 +1998,13 @@ def _later_on(job, laid, nets_on):
     have nothing laid yet (``laid``: the nets laid this run or standing; ``nets_on`` {machine:
     [(net, side)]}): the nets whose hands this one leaves tiles for (``_leave``)."""
     out = {}
+    # a lane pair is laid under its own name: its two nets are laid when it is, and are no
+    # other net to their own pair
+    laid = set(laid) | {m for n in laid for m in fkpmod.net_names(n)}
+    own = set(fkpmod.net_names(job.net))
     for key, _r in list(job.taps) + list(job.sources):
-        rest = [(n, side) for n, side in nets_on.get(key, ()) if n != job.net and n not in laid]
+        rest = [(n, side) for n, side in nets_on.get(key, ())
+                if n != job.net and n not in own and n not in laid]
         if rest:
             out[key] = rest
     return out
@@ -2084,15 +2076,16 @@ def _short_lines(job, lj, tree, box, me=1):
     return out
 
 
-def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, both=False,
-              direct=True, standing=None, *, ctx):
-    """A plain belt net as one lane-state job (``fkcore.lanesearch``): the first driver's tree
-    to every consumer, then every other driver attached to it where the search finds it
-    cheapest, by the moves of the lane table (a side-load onto the tree, straight into an unfed
-    root's back, a drop onto a tree belt), no splitter merging the drivers. A driver reaches a
-    consumer the way its items really flow, so a later stage that adds a driver grows the same
-    tree. One driver or many, one consumer or many (5.0: the tile-state tree's forward and
-    reverse modes are this job too).
+def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=None, ents=(),
+              allow=frozenset(), relax=True, *, ctx):
+    """A belt net as one lane-state job (``fkcore.lanesearch``), whatever its ends ask of the
+    lanes: built by the one builder (``fkcore.lanejob.build``: a plain net, a lane pair, a pair
+    that comes in paired, a wide net, a pin) and searched by ``lanejob.run``. The first
+    driver's tree to every consumer, then every other driver attached to it where the search
+    finds it cheapest, by the moves of the lane table (a side-load onto the tree, straight into
+    an unfed root's back, a drop onto a tree belt), no splitter merging the drivers. A driver
+    reaches a consumer the way its items really flow, so a later stage that adds a driver grows
+    the same tree. One driver or many, one consumer or many.
 
     5.0 step 2.3: every machine end goes in with its hand options (``_end_options``,
     ``fkcore.handopts``): an end is met when any one option's hands are laid, and which option,
@@ -2104,143 +2097,136 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
     meet an end otherwise it takes them and says so. A machine's drops spread over both lanes
     where one lane cannot take its flow (``LaneJob.cap``).
 
-    The search runs once in the common case. A machine left short by short hands first
-    (the hand settings' far row "last") whose options hold long hands is searched again with both
-    rows priced in one search, and then with its ``FAR_TRIES`` cheapest options one at a time
-    (the fill lays a set a leg at a time, and short hands laid early can stand where the set
-    that fits wants long ones); each is kept where the ends lack less.
+    The search runs once in the common case. More searches are the same job with a
+    ``lanejob.Delta``: the tiles kept for later nets taken; for a machine left short by short
+    hands first (the hand settings' far row "last") whose options hold long hands, both rows
+    priced in one search, and then its ``FAR_TRIES`` cheapest options one at a time (the fill
+    lays a set a leg at a time, and short hands laid early can stand where the set that fits
+    wants long ones); each is kept where the ends lack less.
 
-    ``fit``: not used any more (the hands that fit are laid in one pass). ``straight``: no turn
-    (``LaneJob.straight``). ``both``: the belt carries the net on both lanes and every belt end
-    wants both (a pair that comes in paired: the start holds both, so a side-load, which would
-    squeeze them onto one lane, never meets an end). -> (plan entities, report text) or (None,
-    why); "" when the net is not such a job (``_lane_na``). ``direct`` False: no machine-to-machine
-    link is laid (a pair's member nets, ``_paired``: the links took the two nets as one).
-    ``standing`` (5.0 step 3, ``lanesearch.Standing``): what stands of the net; the job's tree is
-    seeded with it and the search lays only what the ends that do not stand in it need
-    (``_grow_net``); the tree is left in ``job.grown``."""
+    ``straight``: no turn (``LaneJob.straight``). ``standing`` (5.0 step 3,
+    ``lanesearch.Standing``): what stands of a plain net; the job's tree is seeded with it and
+    the search lays only what the ends that do not stand in it need (``_grow_net``); the tree
+    is left in ``job.grown``. ``ents``: what stands (the lane graph a pair's lanes are judged
+    on, ``pairs.write``). ``relax`` False: a wide net or a pin is not offered on any lane yet
+    (``lanejob.build``).
+    -> (plan entities, report text) for a plain net and a pair that comes in paired; (the
+    carriers as the record has them, report text) for a pair, a wide net and a pin
+    (``pairs.write``); or (None, why)."""
+    from . import lanejob
     from . import lanesearch as ls
-    if _lane_na(job, ctx=ctx):
-        return None, ""
+    from . import pairs as pairsmod
     job.short = []
     job.notes = []
-    if fit:
-        return None, ""
-    net, me = job.net, 1
+    net = job.net
     hset = ctx.ladder_of(net).hands
     grid = _Bounded(blocked, box, spans, ctx=ctx)
-    sources = list({key: (key, rect) for key, rect in job.sources}.values())
-    need = (me, me) if both else (ls.ANY, ls.ANY)
-    puts = {}
-    kept = {key: _leave(cat, job, key, rect, ctx=ctx) for key, rect in list(job.taps) + sources}
-    for key, rect in sources:
-        opts, rates, prices, flow = _end_options(cat, net, key, "out", rect, ctx=ctx)
-        puts[key] = ls.Put(opts, prices, rates, flow)
-    took, all_opts = [], {}
-    # the hands the settings allow (a type or the far row turned off is not laid at all)
-    hands = tuple(h for h in ctx.hands[-1] if hset.allowed(h)) or ctx.hands[-1]
+    asked = lanejob.kind(job) in ("pair", "wide", "pin")
 
-    def run(reserve, far_last=hset.far.mode == "last", only=None):
-        goals = [ls.Fixed(f"g{i}", t, h, need, nets={me}) for i, (t, h) in enumerate(job.goals)]
-        for key, rect in job.taps:
-            opts, rates, prices, flow = _end_options(cat, net, key, "in", rect, ctx=ctx)
-            if only and key in only:
-                opts = [only[key]]
-            names = tuple(sorted(rates, key=lambda n: _REACH.get(n, 1))) or hands
-            goals.append(ls.Tap(key, rect, {me}, inserters=names, options=opts,
-                                prices=prices, rates=rates, flow=flow,
-                                leave=kept[key] if reserve else None))
-            goals[-1].options_all = all_opts.setdefault(key, list(opts)) if not only else \
-                all_opts[key]
-        for key, put in puts.items():
-            put.leave = dict(kept[key]) if reserve else {}
-        lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
-                        {me: sources}, goals, hands=hands, no_stub=True,
-                        straight=straight, rounds=steinermod.IMPROVE, arms=ctx.arms,
-                        link_k=_link_ks(job, ctx=ctx), shared=set(job.shared), direct=direct,
-                        standing={me: standing} if standing else None,
-                        puts=puts, cap=_lane_cap(cat), far_last=far_last)
-        res = ls.route(grid, lj, costs=ctx.lane_costs, limit=limit)
-        ok = not res.problems and len(res.trees[me].met()) == len(goals)
-        return lj, res, ok
+    def accept(v, res):
+        if lanejob.kind(v.sub) in ("pair", "wide", "pin"):
+            return pairsmod.write(cat, job, v, res, ents)
+        return True, ""
 
-    def lacks(lj, res):
-        """(ends left short, the items/s they lack) of a run that routed."""
-        n, gap = 0, 0.0
-        for k, info in res.trees[me].short.items():
-            end = lj.goals[k] if isinstance(k, int) else lj.puts.get(k)
-            n += 1
-            gap += max(0.0, (getattr(end, "flow", None) or 0.0) - info.get("carried", 0.0))
-        return n, round(gap, 6)
+    def once(delta):
+        vs = lanejob.build(cat, job, ctx, standing=standing, delta=delta, straight=straight,
+                           grid=grid, relax=relax)
+        return lanejob.run(grid, vs, ctx, limit, accept=accept)
 
-    reserve = any(kept.values())
-    lj, res, ok = run(reserve)
-    if reserve and (not ok or res.trees[me].short):
+    def short(v, res):
+        return res is not None and any(t.short for t in res.trees.values())
+
+    def far_short(v, res):
+        return res is not None and any(isinstance(k, int) and v.job.goals[k].far_types()
+                                       for t in res.trees.values() for k in t.short)
+    delta, took = lanejob.Delta(), []
+    v, res, got = once(delta)
+    if any(job.later.get(key) for key, _r in list(job.taps) + list(job.sources)) and \
+            (v is None or short(v, res)):
         # the tiles kept for the nets laid after it may be what it lacked: once more, taking
         # them, kept where that routes it or meets an end (an end that stays short either way
         # leaves the tiles: a few more hands there are not worth the other net's)
-        lj2, res2, ok2 = run(False)
-        if ok2 and (not ok or lacks(lj2, res2)[0] < lacks(lj, res)[0]):
-            lj, res, ok = lj2, res2, ok2
-            reserve = False
-            took = sorted({f"{n} on {key}" for key in kept
+        d2 = lanejob.Delta(leave=False)
+        v2, res2, got2 = once(d2)
+        if v2 is not None and (v is None or lanejob.lacks(v2, res2)[0] < lanejob.lacks(v, res)[0]):
+            v, res, got, delta = v2, res2, got2, d2
+            took = sorted({f"{n} on {key}" for key, _r in list(job.taps) + list(job.sources)
                            for n, _side in job.later.get(key, ())})
-    if ok and hset.far.mode == "last" and any(
-            isinstance(k, int) and lj.goals[k].far_types() for k in res.trees[me].short):
+    if v is not None and hset.far.mode == "last" and far_short(v, res):
         # short hands first left a machine short where a set with long hands is among its
         # options: once more with both rows priced in one search ("auto"), kept where the
         # ends lack less
-        lj2, res2, ok2 = run(reserve, far_last=False)
-        if ok2 and lacks(lj2, res2) < lacks(lj, res):
-            lj, res, ok = lj2, res2, ok2
+        d2 = lanejob.Delta(far_last=False, leave=delta.leave)
+        v2, res2, got2 = once(d2)
+        if v2 is not None and lanejob.lacks(v2, res2) < lanejob.lacks(v, res):
+            v, res, got = v2, res2, got2
         # still short: the search fills a set a leg at a time and may have laid short hands
         # where the set that fits wants long ones. Each of the machine's cheapest options on
         # its own, until one is laid whole (``FAR_TRIES`` of them)
         for n in range(FAR_TRIES):
-            left = [lj.goals[k] for k in res.trees[me].short if isinstance(k, int)]
+            left = [v.job.goals[k] for t in (res.trees.values() if res is not None else ())
+                    for k in t.short if isinstance(k, int)]
             only = {g.name: g.options_all[n] for g in left if len(g.options_all) > n}
             if not only:
                 break
-            lj2, res2, ok2 = run(reserve, far_last=False, only=only)
-            if ok2 and lacks(lj2, res2) < lacks(lj, res):
-                for g in lj2.goals:
-                    if getattr(g, "name", None) in only:      # the report names every option
-                        g.options = list(all_opts[g.name])
-                lj, res, ok = lj2, res2, ok2
-    if not ok:
-        met = res.trees[me].met()
-        return None, "; ".join(res.problems[:3]) or \
-            f"{len(lj.goals) - len(met)} consumers not reached"
+            v2, res2, got2 = once(lanejob.Delta(forced=only, far_last=False, leave=delta.leave))
+            if v2 is not None and lanejob.lacks(v2, res2) < lanejob.lacks(v, res):
+                for g in v2.job.goals:
+                    if getattr(g, "name", None) in v2.options:    # the report names every option
+                        g.options = list(v2.options[g.name])
+                v, res, got = v2, res2, got2
+    if v is None:
+        return None, got
+    lj = v.job
+    notes = []
+    for me, tree in sorted(res.trees.items() if res is not None else ()):
+        # the machines left short of hands (``_sink_short``)
+        job.short += [lj.goals[k].name if isinstance(k, int) else k for k in tree.short]
+        notes += [f"short: {line}" for line in _short_lines(job, lj, tree, box, me)]
+    if took:
+        notes.append(f"took the tiles kept for {', '.join(took)}")
+    if v.note:
+        notes.append(f"{v.note} ({v.before})" if v.before else v.note)
+    if lanejob.kind(v.sub) in ("pair", "wide", "pin"):
+        laid, text = got
+        job.rode = list(v.ridden)
+        job.notes = notes
+        return laid, text + "".join(f"; {n}" for n in notes)
+    me = 1
     tree = _no_tails(res.trees[me], net, standing.used() if standing else ())
     job.grown = tree
     c = tree.counts()
     links = [ls.hand_plan(mv[:4]) for mv in tree.links]
     job.rode = list(tree.ridden)
-    # the machines left short of hands (``_sink_short``)
-    job.short = [lj.goals[k].name if isinstance(k, int) else k for k in tree.short]
     direct = _direct_how(links, tree.ridden, job.shared) if links or tree.ridden else ""
-    if not tree.own() and not tree.taps and not tree.drops:
-        return tree.entities(net), direct
-    joins = {}
-    for s, mv in tree.succ.items():
-        if mv[0] == "side" and tree.roots.get(s, ((), ("",)))[1][0] != "stub":
-            joins["side-loads"] = joins.get("side-loads", 0) + 1
-    attached = sum(1 for _q, *_r in tree.drops) - len(
-        [r for r in tree.roots.values() if r[1][0] == "drop"])
-    if attached:
-        joins["drops onto the tree"] = attached
-    said = ", ".join(f"{n} {w}" for w, n in joins.items())
-    ins = len(tree.taps) + len(tree.drops)
-    text = (f"{c['belts']} belts, {c['undergrounds']} underground ends, {c['splitters']} splitters"
-            + (f", {ins} inserters" if ins else "")
-            + f", lane search ({job.drivers()} drivers on one tree" + (f": {said}" if said else "")
-            + (", straight" if straight else "") + ")")
     # what the report says past the counts; a growth's report says the same (``_grow_net``)
-    job.notes = [f"short: {line}" for line in _short_lines(job, lj, tree, box)]
-    if took:
-        job.notes.append(f"took the tiles kept for {', '.join(took)}")
-    text += "".join(f"; {n}" for n in job.notes)
-    return tree.entities(net), (f"{direct}, then {text}" if direct else text)
+    job.notes = notes
+    if not tree.own() and not tree.taps and not tree.drops:
+        plan, text = tree.entities(net), direct
+    else:
+        joins = {}
+        for s, mv in tree.succ.items():
+            if mv[0] == "side" and tree.roots.get(s, ((), ("",)))[1][0] != "stub":
+                joins["side-loads"] = joins.get("side-loads", 0) + 1
+        attached = sum(1 for _q, *_r in tree.drops) - len(
+            [r for r in tree.roots.values() if r[1][0] == "drop"])
+        if attached:
+            joins["drops onto the tree"] = attached
+        said = ", ".join(f"{n} {w}" for w, n in joins.items())
+        ins = len(tree.taps) + len(tree.drops)
+        text = (f"{c['belts']} belts, {c['undergrounds']} underground ends, {c['splitters']} "
+                f"splitters" + (f", {ins} inserters" if ins else "")
+                + f", lane search ({job.drivers()} drivers on one tree"
+                + (f": {said}" if said else "") + (", straight" if straight else "") + ")")
+        text += "".join(f"; {n}" for n in notes)
+        plan, text = tree.entities(net), (f"{direct}, then {text}" if direct else text)
+    if not asked:
+        return plan, text
+    # a wide net or a pin laid on any lane: its carriers, as a plain net's are written
+    laid = _settle_leaves(cat, _carriers(job, plan, net), ents, allow=allow)
+    if laid is None:
+        return None, "a tapped belt's last tile points into another net's belt"
+    return laid, text
 
 
 def _hub_search(cat, job, blocked, spans, clear, box, limit, tap=TapSink, *, ctx):
@@ -2434,13 +2420,14 @@ def _mark_m2m(flat, cat, js, *, ctx):
             job.m2m["both"] = ctx.m2m != "left"
 
 
-def _widen(flat, cat, js):
-    """A net on both lanes of its belt (``width 2``, or a flow above one lane) with two or more
-    drivers: its job is a pair of itself (``fkcore.pairs``, one lane-state job since PLAN-4.0 N3):
-    every driver attached to one tree wherever the search finds it cheapest, the goal the net on
-    both lanes at every consumer (Rory, 2026-10-28: the router picks the grouping; nothing
-    prescribes it). 2.0.54 split the drivers in two groups by rate (``_halves``); the search
-    needs no groups."""
+def _lane_asks(flat, cat, js):
+    """A net on both lanes of its belt (``width 2``, or a flow above one lane with two or more
+    drivers) is ``NetJob.wide``, and one the source pins to a lane (``lane L``) is
+    ``NetJob.pin``: what its ends ask of the lanes in its lane job (``lanejob.build``: both
+    lanes at every consumer, or the one lane and the other empty). A wide net's ``rates`` are
+    what each driver puts on, so the search fills one lane, then the other (Rory, 2026-10-28:
+    the router picks the grouping; nothing prescribes it). Until the finish (W4) such a net
+    was made a pair of itself (``_widen``)."""
     cap = _lane_cap(cat)
     for net, job in list(js.items()):
         fn = flat.nets.get(net)
@@ -2452,31 +2439,14 @@ def _widen(flat, cat, js):
         if pin is None and (job.drivers() < 2 or
                             fn.width < 2 and _flow(flat, fn) <= cap + 1e-9):
             continue
-        # every driver in one part: `lane L` (2.0.54) ends on that lane, a wide net on both;
-        # each driver's flow goes with it, so the search fills one lane, then the other
-        every = [entry for entry, _path in job.drv]
-        halves = ([], every) if pin == "R" else (every, [])
         # a wide net balances its drivers' flow over both lanes; a pin puts it all on one, by a
         # stub (the search lays no stub on a net that balances its flow)
-        rates = {(entry[0] if isinstance(entry[0], str) else tuple(entry[0])):
-                 _driver_rate(flat, fn, entry, path) for entry, path in job.drv} \
+        job.wide, job.pin = pin is None, pin
+        job.rates = {(entry[0] if isinstance(entry[0], str) else tuple(entry[0])):
+                     _driver_rate(flat, fn, entry, path) for entry, path in job.drv} \
             if pin is None else {}
-        parts = []
-        its = job.items or (tuple(flat.nets[net].items) if net in flat.nets else ())
-        for side, group in zip("lr", halves):
-            part = NetJob(f"{net}.{side}", items=its)    # 53-lanetrace: the pair judge's items
-            for entry in group:
-                (part.sources if isinstance(entry[0], str) else part.starts).append(entry)
-                if isinstance(entry[0], str) and entry[0] in job.drops:
-                    part.drops[entry[0]] = job.drops[entry[0]]
-            parts.append(part)
-        both = NetJob(net, goals=list(job.goals), taps=list(job.taps), owners=list(job.owners),
-                      items=its)
-        wide = NetJob(net, starts=list(job.starts), goals=list(job.goals), taps=list(job.taps),
-                      sources=list(job.sources), drops=dict(job.drops), owners=list(job.owners),
-                      anchors=dict(job.anchors), parts=(parts[0], parts[1], both),
-                      wide=pin is None, pin=pin, drv=list(job.drv), items=its, rates=rates)
-        js[net] = wide
+        if not job.items:
+            job.items = tuple(fn.items)
 
 
 def _near_box(job, box, margin=None):
@@ -2594,21 +2564,13 @@ def _route_one(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spa
                    f"box ({b[2] - b[0]}x{b[3] - b[1]}, {seeds} ends to walk from) costs more than "
                    f"the route's walk budget")
             break
+        # the widest box: a wide net or a pin that finds no join for its lanes there is
+        # offered on any lane (``lanejob.build``'s ``relax``)
         got, how = _route_in(cat, job, ents, frames, js, b, limit, terrain, avoid, spans, allow,
-                             promoted, soft, ctx=ctx)
+                             promoted, soft, relax=k == len(boxes) - 1, ctx=ctx)
         if got is not None:
             break
-    if got is not None or not (job.wide or job.pin):
-        return got, how
-    # 2.0.54: no join routes, so the net goes on as one lane, the way it went before
-    plain = NetJob(job.net, starts=list(job.starts), goals=list(job.goals), taps=list(job.taps),
-                   sources=list(job.sources), drops=dict(job.drops), owners=list(job.owners), anchors=dict(job.anchors))
-    got, text = _route_one(cat, plain, ents, frames, js, box, limit, terrain, avoid, spans, allow,
-                           promoted, soft, ctx=ctx)
-    if got is None:
-        return None, how
-    what = "both lanes" if job.wide else f"lane {job.pin}"
-    return got, f"{text}; one lane: no join for {what} routes ({how})"
+    return got, how
 
 
 def _seed_ends(cat, seed):
@@ -2772,22 +2734,27 @@ def try_route(flat, lay, cat, a, b, bounds=None, margin=4, blocked=(), limit=600
 
 
 def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spans=None,
-              allow=frozenset(), promoted=frozenset(), soft=None, *, ctx):
+              allow=frozenset(), promoted=frozenset(), soft=None, relax=True, *, ctx):
+    from . import lanejob
     net = job.net
     ents, frames = _clipped(ents, frames, box)
     if terrain:
         terrain = _clipped((), terrain, box)[1]
-    if job.parts:
-        left, right, pair = job.parts
-        if not (list(pair.starts) or [s for s in left.starts if s in right.starts]):
-            from . import pairs
-            return pairs.route(cat, job, ents, frames, js, box, limit, terrain, avoid, spans,
-                               allow, ctx=ctx)
-        return _paired(cat, job, ents, frames, js, box, limit, terrain, avoid, spans, allow,
-                       promoted, soft, ctx=ctx)
     blocked = (_ground(cat, ents, frames, js, net, terrain, box)
                | (set(avoid) - set(job.ends()))) - set(promoted)
     spans = _ug_spans(cat, ents) if spans is None else spans
+    kind = lanejob.kind(job)
+    if kind == "paired":
+        na = _lane_na(lanejob.flat(job), ctx=ctx)
+        if na:
+            return _paired_old(cat, job, lanejob.flat(job), ents, frames, js, box, limit,
+                               terrain, avoid, spans, allow, promoted, soft, blocked, na, ctx=ctx)
+    if kind != "plain" and not (kind in ("wide", "pin") and job.drops):
+        # lanes asked (a pair, a pair that comes in paired, a wide net, a pin): the lane job
+        # and nothing else. A wide net or a pin of drills is laid as the drills' plain net is
+        # until drills are lane jobs (``_lane_na``)
+        return _lanes_asked(cat, job, kind, ents, blocked, spans, box, limit, allow, soft,
+                            relax, ctx=ctx)
     clear = _belt_tiles(cat, ents)
     # 5.0 (D4): a straight net (a stack cell's through belt: Rory, 2026-10-26, "every belt
     # routing as 3 belts in a row, no bends") is the lane search's to honour (``_lanes_first``);
@@ -2915,58 +2882,31 @@ def _straight_belt(job, grid, *, ctx):
     return plan
 
 
-def _paired(cat, job, ents, frames, js, box, limit, terrain, avoid, spans, allow,
-            promoted=frozenset(), soft=None, *, ctx):
-    """A pair whose two nets come in on one belt already (both start where a paired port's belt
-    crosses into a stack cell, 2.0.48; a river's tap from its mouth port, 45-pairports): one
-    lane job from that start, which holds both lanes (5.0, PLAN-ROUTER step 1: "a paired port
-    is a start holding (A, B)"; ``_prejoined`` and its straight belt are gone). Straight first
-    (a stack cell's through belt), then any way; every belt end wants both lanes, so no
-    side-load squeezes them together. -> (carriers, report text) or (None, why)."""
-    left, right, pair = job.parts
+def _lanes_asked(cat, job, kind, ents, blocked, spans, box, limit, allow, soft, relax, *, ctx):
+    """A net whose ends ask lanes, by its lane job (``_lane_job``): a pair (two nets, a lane
+    each), a wide net (both lanes), a pin (one lane, the other empty), and a pair whose two
+    nets come in on one belt already (both start where a paired port's belt crosses into a
+    stack cell, 2.0.48; a river's tap from its mouth port, 45-pairports): one lane job from
+    that start, which holds both lanes (5.0, PLAN-ROUTER step 1: "a paired port is a start
+    holding (A, B)"), straight first (a stack cell's through belt), then any way; every belt
+    end wants both lanes, so no side-load squeezes them together.
+    -> (carriers, report text) or (None, why)."""
     net = job.net
-    start = (list(pair.starts) or [s for s in left.starts if s in right.starts])[:1]
-
-    def once(rows, key):
-        seen, out = set(), []
-        for r in rows:
-            k = key(r)
-            if k not in seen:
-                seen.add(k)
-                out.append(r)
-        return out
-    one = NetJob(net, starts=start,
-                 goals=once(list(pair.goals) + list(left.goals) + list(right.goals),
-                            lambda g: (tuple(g[0]), g[1])),
-                 taps=once(list(pair.taps) + list(left.taps) + list(right.taps), lambda t: t[0]),
-                 sources=once(list(left.sources) + list(right.sources), lambda s: s[0]),
-                 drops={**left.drops, **right.drops}, owners=list(job.owners),
-                 anchors=dict(job.anchors))
-    blocked = (_ground(cat, ents, frames, js, net, terrain, box)
-               | (set(avoid) - set(job.ends()))) - set(promoted)
-    na = _lane_na(one, ctx=ctx)
-    if na:
-        return _paired_old(cat, job, one, ents, frames, js, box, limit, terrain, avoid, spans,
-                           allow, promoted, soft, blocked, na, ctx=ctx)
-    spans = _ug_spans(cat, ents) if spans is None else spans
     if soft:
         soft = {t: c for t, c in soft.items() if t not in blocked}
-    plan, why = None, ""
-    # no machine-to-machine links: the job holds both nets' ends as one, and a link from a
-    # left driver into a right-only consumer would carry the wrong item
     sctx = ctx.softened(soft)
-    for straight in (True, False):
-        for fit in (False, True):
-            plan, how = _lane_job(cat, one, blocked, spans, box, limit, fit=fit,
-                                  straight=straight, both=True, direct=False, ctx=sctx)
-            if plan is not None:
-                break
-            why = why or how
-        if plan is not None:
+    got, how, why = None, "", ""
+    for straight in ((True, False) if kind == "paired" else (False,)):
+        got, how = _lane_job(cat, job, blocked, spans, box, limit, straight=straight, ents=ents,
+                             allow=allow, relax=relax, ctx=sctx)
+        if got is not None:
             break
-    if plan is None:
+        why = why or how
+    if kind != "paired":
+        return got, how
+    if got is None:
         return None, f"its two lanes come in paired, and no belt runs on from there: {why}"
-    laid = _settle_leaves(cat, _carriers(job, plan, net), ents, allow=allow)
+    laid = _settle_leaves(cat, _carriers(job, got, net), ents, allow=allow)
     if laid is None:
         return None, "a tapped belt's last tile points into another net's belt"
     for e in laid:
@@ -4153,13 +4093,12 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         blocked = (_ground(cat, gents, gframes, js, net, gterrain, b)
                    | (set(avoid) - set(job.ends())))
         spans = _ug_spans(cat, gents)
-        tries = [(True, False), (True, True)] if job.straight else []
-        for straight, fit in tries + [(False, False), (False, True)]:
+        for straight in ((True, False) if job.straight else (False,)):
             best = None                # of the ends' sides, the cheapest tree
             for goals in itertools.islice(itertools.product(*options), 8):
                 j = job if list(goals) == list(job.goals) else _replace(job, goals=list(goals))
                 got, why = _lane_job(cat, j, blocked - {tuple(t) for t, _h in goals}, spans, b,
-                                     limit, fit=fit, straight=straight, standing=st, ctx=ctx)
+                                     limit, straight=straight, standing=st, ctx=ctx)
                 how = how or why
                 if got is None and "no tree to go on from" in why:
                     return None, f"the lane search does not grow it ({why})", kept
@@ -6172,7 +6111,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # is laid (its in-ports at their declared lanes: what feeds them is laid later), so a pair
     # that starts at one is judged by what rides on it even while that belt is lifted
     feed_at, unit_feed = {}, {}
-    if any(j.parts for j in js.values()):
+    if any(j.parts or j.wide or j.pin for j in js.values()):
         try:
             pe_all = port_edges(flat, lay, cat)
         except Exception:                       # a frame that can't place its ports: no feeds
@@ -6218,9 +6157,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         """Give the pairs among ``keys`` the feeds of the sealed units they start at."""
         for k in keys:
             j = js.get(k)
-            if j is None or not j.parts:
+            if j is None or not (j.parts or j.wide or j.pin):
                 continue
-            for part in j.parts:
+            for part in j.parts or (j,):
                 for t, h in part.starts:
                     back = (int(t[0]) - _DX[h], int(t[1]) - _DY[h])
                     v = feed_at.get(back)

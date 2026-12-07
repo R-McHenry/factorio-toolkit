@@ -101,7 +101,7 @@ MODULE_PICK = 1.0
 
 # Engine paths (route_engines' engine names) -> the area of the router that lays them.
 ENGINE_AREA = [("lane search", "lanesearch"), ("direct", "lanesearch"), ("steiner", "steiner"),
-               ("pairs lanes", "pairs"), ("m2m", "m2m"), ("ribbon", "ribbons"),
+               ("m2m", "m2m"), ("ribbon", "ribbons"),
                ("seeded", "compile"), ("no search", "compile"), ("patch", "patch")]
 
 # A changed file -> areas. "route" is every module that routes at all.
@@ -113,6 +113,7 @@ FILE_AREAS = {
     "fkcore/maxflow.py": ["m2m"],
     "native/*": ["lanesearch", "steiner"],
     "fkcore/pairs.py": ["pairs"],
+    "fkcore/lanejob.py": ["lanesearch", "pairs"],
     "fkcore/m2m.py": ["m2m"],
     "fkcore/ribbons.py": ["ribbons"],
     "fkcore/compiled.py": ["compile"],
@@ -140,7 +141,7 @@ AREA_MODULES = {
     "lanesearch": ["test_lane_state", "test_lane_reroute", "test_lanephys", "test_native",
                    "test_route_cost", "test_steiner_split_tap", "test_handopts"],
     "steiner": ["test_native", "test_steiner_split_tap", "test_route_cost", "test_lane_state"],
-    "pairs": ["test_lanes_pairs", "test_pair_leak", "test_pair_ports"],
+    "pairs": ["test_lanes_pairs", "test_pair_leak", "test_pair_ports", "test_lanejob"],
     "m2m": ["test_m2m"],
     "ribbons": ["test_ribbons"],
     "compile": ["test_compile_once", "test_route_units"],

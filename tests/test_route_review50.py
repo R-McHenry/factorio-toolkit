@@ -64,8 +64,8 @@ class PairedPairs(unittest.TestCase):
         """Review 9: the pair's two nets went to the links as one, so left driver S got a hand
         into T2, which takes the right net's item only."""
         job, S, T2, held = _pair_job()
-        got, how = route._paired(CAT, job, {}, [], {"a|b": job}, (-10, -10, 30, 30), 60000,
-                                 (), held, None, frozenset(), ctx=route.RouteCtx())
+        got, how = route._route_in(CAT, job, [], set(), {"a|b": job}, (-10, -10, 30, 30),
+                                   60000, (), held, None, frozenset(), ctx=route.RouteCtx())
         self.assertIsNotNone(got, how)
         for e in got:
             if "inserter" not in e.name:
@@ -74,7 +74,8 @@ class PairedPairs(unittest.TestCase):
             self.assertFalse(_in(pd[0], S) and _in(pd[1], T2), f"{how}: {e} links S into T2")
 
     def test_promoted_and_soft_ground_reach_the_search(self):
-        """Review 8: ``_paired`` dropped ``promoted`` and ``soft``."""
+        """Review 8: ``_paired`` dropped ``promoted`` and ``soft`` (the finish, W4: a pair
+        that comes in paired is ``_route_in``'s lane job like every other)."""
         job, _S, _T2, held = _pair_job()
         seen = []
         real = route._lane_job
@@ -84,9 +85,9 @@ class PairedPairs(unittest.TestCase):
             return real(cat, j, blocked, *a, **k)
         route._lane_job = spy
         try:
-            route._paired(CAT, job, {}, [], {"a|b": job}, (-10, -10, 30, 30), 60000, (),
-                          held | {(20, 20)}, None, frozenset(), promoted={(20, 20)},
-                          soft={(21, 21): 2.0}, ctx=route.RouteCtx())
+            route._route_in(CAT, job, [], set(), {"a|b": job}, (-10, -10, 30, 30), 60000, (),
+                            held | {(20, 20)}, None, frozenset(), promoted={(20, 20)},
+                            soft={(21, 21): 2.0}, ctx=route.RouteCtx())
         finally:
             route._lane_job = real
         self.assertTrue(seen)

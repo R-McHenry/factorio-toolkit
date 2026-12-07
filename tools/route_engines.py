@@ -11,8 +11,9 @@ examples and ``DEFAULT_MODULES``: the set PLAN-ROUTER section 1 counted, and lin
 
 How it counts: the router's engine entry points are wrapped from outside (fkcore is not edited):
 the tile-state tree (``_tree_job``, forward or reverse), the tile-state hub (``_hub_search``), the
-lane search on plain nets (``_lane_job``, was ``_lane_hub``), direct hands (``_direct_plan``), the straight belt
-(``_straight``, retired in 5.0 step 1), the pair lane search (``pairs.route_lanes``), ``m2m.route``, ``ribbons.route``,
+lane search (``_lane_job``: every lane job, built by ``fkcore.lanejob``; a pair, a wide net and a
+pin are its too since the finish's W4, when ``pairs.route_lanes`` went), direct hands
+(``_direct_rest``), ``m2m.route``, ``ribbons.route``,
 a seed (``_route_seeded``) and a patch (``_patch_net``). Each call is an event: routed, failed
 (it searched and found nothing, with its reason) or not applicable (the net is not its shape,
 with the reason). A net's tries are grouped by the outermost ``_route_one`` (or a ribbon, seed or
@@ -207,7 +208,7 @@ def _label(events):
 def hooked(rec):
     """Wrap the engine entry points of fkcore.route, pairs, m2m and ribbons; undo on exit."""
     sys.path.insert(0, ROOT)
-    from fkcore import m2m, pairs, ribbons, route
+    from fkcore import m2m, ribbons, route
     saved = []
 
     def wrap(mod, name, make):
@@ -234,23 +235,22 @@ def hooked(rec):
 
     def lane_job(real):
         # 5.0 step 1: ``_lane_job`` (was ``_lane_hub``) takes every plain belt net; a net it is
-        # not offered is counted n/a by ``_lanes_first``'s gate (``_lane_na``)
+        # not offered is counted n/a by ``_lanes_first``'s gate (``_lane_na``). The finish, W4:
+        # a pair, a wide net and a pin are its too (one builder, ``fkcore.lanejob``)
         def f(cat, job, *a, **k):
             res = real(cat, job, *a, **k)
-            eng = "lane search (fit)" if k.get("fit") else "lane search"
+            eng = "lane search"
             text = res[1] or ""
             # 5.0 step 2: the lane search lays machine-to-machine links itself (its inserter
-            # move); counted as "direct" as ``_direct_plan``'s hands were
+            # move); counted as "direct" as ``_direct_plan``'s hands were. Hands and nothing
+            # else: no ", then " (a plain net's links, a pair's "no belt")
             links = res[0] is not None and "(direct insertion)" in text
-            if links and "lane search (" not in text:
+            if links and ", then " not in text:
                 rec.event(job.net, "direct", "routed", text)
             elif res[0] is not None:
                 if links:
                     rec.event(job.net, "direct", "part", text.split(", then ")[0])
                 rec.event(job.net, eng, "routed", res[1])
-            elif res[1] == "":
-                rec.event(job.net, eng, "n/a",
-                          route._lane_na(job, ctx=k["ctx"]) or "fewer hands than one")
             else:
                 rec.event(job.net, eng, "failed", res[1])
             return res
@@ -400,7 +400,6 @@ def hooked(rec):
     wrap(route, "_direct_plan", direct)
     wrap(route, "_direct_rest", direct)       # 5.0 step 2: links for the old engines
     wrap(route, "_straight", straight)
-    wrap(pairs, "route_lanes", plain("pairs lanes"))
     wrap(m2m, "route", plain("m2m"))
     wrap(ribbons, "route", ribbon)
     try:
