@@ -1279,3 +1279,174 @@ with `ptgo` following from it. That is a regression of this item and is not fixe
 - The tally: fewer carriers on the sum (78 builds measured by hand mid-way: 6924 -> 6827, no
   new failure), with rises on single examples: compact-mall 220 -> 227 and line11 108 -> 113
   in the file's order. Shortfalls: mall_cell's `pipeo` above; no other was looked at.
+
+## W13
+
+The ladder, rungs 1 to 4, per unit; reasons from the router. Branch `claude/router50-finish`,
+on top of W12 and of `claude/router50-side-judge` (W1's gate tool and W7's unit judge), which
+was merged here first (c32b13e: `fkcore/flowcut.py` was not on this branch; one conflict, in
+`tools/router_tests.py`, both sides kept).
+
+### What was built
+
+- `fkcore/ladder.py`: `RUNGS`, `PATH` (the kind of element a cut names -> the rungs that could
+  widen it: hand 1, 3, 4; lane 2, 3, 5, 6; splitter 3, 5, 6; belt 5, 6), `BUILT = 4`,
+  `choice_of`, `next_rung(kind, ladder, tried)` (go, accept, off, fixed, unbuilt, none),
+  `better(before, after, key)` (the row's rate rises; no net and no out-port that met its ask
+  falls below it; a net short already loses no more than this one gains), `Try`, and
+  `climb(judge, acts, ladder_of, effort, keep, log, cut)`: the unit's router-bound roots one at
+  a time, the first router element of `flowcut.cut`, the next rung, each try judged again and
+  kept or undone; `effort` counts the tries that lay something; no clock. Every row it stops
+  at gets `reason` (design, accepted, router), `rung`, `would`, `why`, the element and its
+  tile. `RouteCtx.delta`, `climbing(delta)`, `asking(need)`.
+- `fkcore/route.py`, in `_route_layout`: `climb_unit(u, laid_now, negotiated)`, called per unit
+  after `route_once` and before the unit's pipes, twins and the store (so a twin and the store
+  take the routes a climb leaves). Its judge is `flowcut.judge_unit` over the unit's own
+  entities with the build's rate model solved once; its moves:
+  - rung 1 (a hand at capacity): every hold of the net whose hands carry less than the judge
+    requires of them is asked at once (`RouteCtx.asking`: the judge's nominal requirement laid
+    over the sizing's ask), and the net is laid again with both rows of hands priced, then
+    grown over what stands (`_grow_net`), then laid again with the hold's cheapest options
+    forced one at a time (`Delta.forced`, `CLIMB_FORCED = 2`);
+  - rung 2 (a lane): laid again with `Delta(spread=True)` (every driver's drops kept off a lane
+    with no room), or, where the lane is full of another net's items, the rider laid again
+    riding nothing (`Delta(alone=True)`);
+  - rung 3: a growth with `Delta(branch=True)` (a splitter's thin branch laid and judged by the
+    unit), output priority left then right on the nearest splitter of the net (the entity's
+    `config`, which the judge models), and for a splitter element a re-lay with
+    `Delta(branch=False)` (no leg starts at a splitter);
+  - rung 4: the nets that negotiated and stand on the hold's two rings are taken up with the
+    owner and negotiated again (`negotiate_unit(extra=, cxs=, alone=)`), those tiles priced
+    for them (`CLIMB_RING_PRICE`).
+  What a try may touch: a net searched this run in this unit that rides nothing and that
+  nothing rides; never a ribbon, a seeded, held or many-to-many net, nor a lane pair's hands.
+  A unit where a net promoted another's belt, or over `CLIMB_MAX = 1500` entities, is not
+  climbed (the second says so in a `ladder` line). An exception inside a climb restores the
+  unit as it was routed and says so in a `ladder ... not climbed` line.
+- `Routed.shorts` (the `flowcut.Short` rows left after the climbs), `Routed.climbs` (one line a
+  decision), `climb_secs`, `judge_secs`. The route report has one `short` line a root:
+  `flowcut.line(row)` and `; ladder: <reason> at rung N; <would>: <element>: <what each rung
+  tried and what the judge said>`. A kept try is in the net's `routed` line (`; ladder rung N:
+  ...`). `search(cx=, alone=)`, `dressed()` (the rider dressing, out of `lay_net`).
+- `fkcore/lanejob.py`: `Delta.spread`, `alone`, `branch`; `_put` honours `forced`; `build` sets
+  `LaneJob.spread` and `branch`.
+- `fkcore/flowcut.py`: `Short.why`, `Short.stop`, `Short.stopped()`; `laddered(rows, shorts)`
+  (the router's reason on the rows of `analyse`), `reason_of(row)`; `line` prints the ladder's
+  words; `headline` counts a root by the ladder's reason (`accepted`, and `stopped`: router
+  roots that carry the ladder's line). The hands bound (`_Ctx.hands`) was wrong and is
+  corrected: see below.
+- `tools/route_bench.py` and `tools/route_engines.py` put `Routed.shorts` on their rows
+  (`shortfall.laddered`); `tools/route_done.py` `roots_distance` counts a root only where
+  `reason_of` is router, and gives each root its `ladder` text. A router root with a ladder
+  line is still a root of the gate: it is not counted as named.
+- `compiled.ROUTER` is `5.0-w13`. The store key's ladder part was there (`RouteCtx.key_part`
+  is the ladder's repr, `effort` and every choice in it).
+
+### The hands bound (a finding)
+
+The bench's `alongside` cannot reach 5 of 5/s on `fe` in its frame: chest `a1` at (0, 0) has
+the copper chest two tiles south and the frame's edge west and north, so one fast hand (east)
+and one long hand fit, 3.70/s. `flowcut`'s sink bound counted a hand on every free tile next
+to the chest, 6.20/s, and so the row read router-bound with nothing a router could do. The
+bound now counts a near tile only where the tile behind it is free, a belt or a machine of
+the net, a long hand only where its belt tile is, and it counts the hands the build may lay
+when the router's context is given (the pinned hand, types and the far row turned off). The
+row is `design-bound: sink 3.70/s`. The done-when's "alongside fe at 5 of 5/s" is not met and
+cannot be in that frame; the job would need a wider frame or its chests further apart.
+
+### Asks
+
+The lead's decision (an end asks the design's nominal rate, not the solved flow) is in the
+climb, not in `_end_options`: `ctx.need` is still the sizing's (`routed.sizing_model`), and a
+hold the judge finds short is asked again at what the judge requires of its hands
+(`rr.asked`). `_end_options` reads it through the context. Not done: the first lay does not
+ask flowcut's nominal rate, so a net under-asked by the sizing costs one climb to mend
+(`tests/test_ladder.py` `KeptTest` does exactly this with the sizing made to ask 40%).
+
+### Deleted
+
+Nothing. No bridge was made dead by this item (`Delta.forced` and `Tap.options_all`, kept by
+W5 for this, are in use).
+
+### Left undone, and why
+
+- Rungs 5 and 6 (W14). A row whose next rung is width or tier stops as `design ... width is
+  off (a second belt is the next rung)` at the defaults, and as `router ... no move for it
+  yet` where the designer turned the rung on.
+- No kept climb of rungs 2 and 3 was seen on a real layout. Their moves run (the bench's
+  `hourglass` and `corridor_bound` ask them and the judge says no); rung 1 and rung 4 were
+  seen kept (rung 4 only with the sizing made to under-ask and rungs 1 and 3 turned off, on
+  `sealed_module` and `module_8ports`). There is no test of a kept rung 2, 3 or 4.
+- The item's `mask` and `full` on `lanejob`, `_drop_masked`, `_add_load` and "a general
+  parallel tap" are not built under those names: `spread` (through `_full_lanes`) and `alone`
+  stand for mask and full, and the parallel tap is the growth with `branch=True`, which lays a
+  splitter's thin branch but does not search for a second tap on purpose.
+- The unit judge's cost: on the mid-sized bench jobs it is 5% (row12), 10% (module_8ports),
+  15% (crossing), 13% (corridor_bound), 29% (furnace_column) of the job's route time, and 46%
+  on `mall_cell` (one judge, 0.93 s of 2.03 s: `throughput.solve` takes 121 rounds on that
+  mall). The 30% bar is missed on `mall_cell`; the solve is W7's and was not touched.
+- `mall_cell`'s `pipeo` (W12's regression) is still router-bound: the hand the cut names is
+  under its capacity and takes what its machine holds; the climb stops there with that line
+  and tries no rung. Nothing in rungs 1 to 4 acts on it.
+- A unit loaded from the store has no `Routed.shorts` (it is not judged again); a twin copies
+  its source unit's rows, renamed. A row that follows from a root the ladder accepted is
+  still counted `router_follow` by `headline`.
+- The tally was not run: the remainder of the 92 router-bound roots and their one line each
+  are not in these notes.
+- Two tests of `tests/test_hand_options.py` were red at c32b13e before this item and still
+  are or were removed: see below.
+
+### Python-only moves (for W17)
+
+`LaneJob.spread` and `branch` and their reads in `_full_lanes`, `_tree_starts`, `_fill` and
+`_route_net` (all outside the kernel's leg); all of `fkcore/ladder.py`'s climb; `climb_unit`.
+`native\fkroute` is unchanged (0.5.7).
+
+### Tests
+
+- New: `tests/test_ladder.py` (18; in `tools/router_tests.py`'s router globs and the judge
+  area): the rungs' order and what a setting does to its rung; a try kept, one undone because
+  another net fell, one undone because the rate did not rise, effort; one per mode on made-up
+  judges and on routed layouts (off stops the rung, a fixed hand count is honoured, accept
+  turns router into accepted, a rung that is on with no move stays the router's, effort 0, a
+  weight of 10 on far lays no long hand where eleven plain ones fit); a kept rung 1 with its
+  layout connected and at full rate, and the same climb on a second run.
+- `tests/test_flowcut.py`: three tests read `alongside`'s `fe` as the router-bound example;
+  it is design-bound now, so they judge the same route in a roomier box (`ROOMY`), and one
+  test is added for the corrected bound (3.70/s, design, sink).
+- `tests/test_hand_options.py`: at c32b13e, before this item, the file had 2 failures and 1
+  unexpected success (the machine's end is met at 12/s and 15/s since W12 without a forced
+  option). The expected failure kept by W5 for this rung is now a plain test
+  (`test_further_past_it_the_machines_hands_meet_the_flow`);
+  `test_further_past_it_what_fits_is_laid_and_the_line_names_the_set` asserted the short line
+  that no longer exists and is deleted. `test_the_same_hands_off_a_net_and_off_a_port` still
+  fails as it did before this item (the net lays 7 plain + 5 long, the module 10 + 3): not
+  looked into.
+- Run: `test_ladder`, `test_flowcut`, `test_hand_options` (1 failure, above), `test_lanejob`,
+  `test_shortfall_rows`. Nothing else.
+
+### Bench
+
+`python tools\route_bench.py --short`. Before (c32b13e): 20/20 routed and connected, 14/20 at
+full rate, roots 4 design-bound and 3 router-bound (`alongside` fe, `mall_cell` pipeo,
+`hourglass` plates), 6.3 s. After: 20/20 routed and connected, 14/20 at full rate, roots 6
+design-bound and 1 router-bound (`mall_cell` pipeo, with the ladder's line), 7.8 s; carriers
+of every job as before (row12 165, mall_cell 156, module_8ports 200, crossing 185). `alongside`
+is design-bound by the corrected bound; `hourglass` is `design at rung 5; width is off`. No
+job gained rate: no climb is kept on the bench as it is.
+
+### What the test stage should show
+
+- Every unit key changes (`ROUTER` 5.0-w13).
+- Route reports have `short` lines (one a root left short in a climbed unit) and, rarely,
+  `ladder` lines; a test that pins the whole of `r.lines` of a short build moves by those.
+- The tally (`route_engines.py --short`): router-bound roots fall where the corrected hands
+  bound makes a row the design's and where the next rung is width or tier at the defaults
+  (those read `design at rung 5`); the rest carry a ladder line with the rung, the element and
+  why it stopped. How many of the 92 is not known. Its time rises by the judges: about a
+  quarter of route time over the bench (1.3 of 4.9 s), more on malls.
+- Carriers and rates change only where a climb is kept; a kept climb is a `; ladder rung N:`
+  in the net's `routed` line and a `kept` line in `Routed.climbs`. A build whose rate fell
+  against 5.0-w12 would be a finding (a climb is kept only where the unit judge's rate rises).
+- `tests/test_shortfall_rows.py`, `tests/test_route_done.py`: expected green (the rows keep
+  their verdict; `reason_of` falls back on it).
