@@ -1754,3 +1754,104 @@ same failed and open nets).
   lane search's reason. None was found in 43 sources and the bench.
 - `router_tests.py` with the old table may name the two deleted test modules until `--time`
   rewrites it.
+
+## Join
+
+The side branches merged into the spine. From f9be88d (W16).
+
+- `claude/router50-side-judge` (W1, W7): already in (W13 merged it at c32b13e).
+- `claude/router50-side-parity` (W2): merged at b69079c.
+- `claude/router50-side-words` (W15): merged at 1cb948a.
+
+### Parity (W2)
+
+- One conflict, `fkcore/lanesearch.py`'s kernel block: W2's exact `KERNEL` (a string,
+  `native_on` takes that version and no other) replaces the spine's floor `_LEG_NEEDS`.
+  `KERNEL = "0.5.8"`, the spine's crate since W16 (W2 was cut at 0.5.5). The comment keeps
+  what each version added (0.5.4, 0.5.5, 0.5.7, 0.5.8).
+- `tests/test_native.py` read `_LEG_NEEDS`; it reads `KERNEL` now (rewritten, same check).
+- `tests/test_lane_parity.py`: the `options` family passed `Tap(leave=...)`, which W10
+  deleted; the argument is out of the corpus (rewritten to the Tap that exists). With it in,
+  the family built no job and two tests were red. Now 9 tests OK, 20 s.
+- `tools/route_bench.py` auto-merged: the header names what runs the legs
+  (`legs by fkroute 0.5.8`).
+
+### Words (W15)
+
+Conflicts, each resolved with both sides kept:
+- `fkcore/design.py`: a net file's fields are W11's `rides` and W15's `ladder`, `used`,
+  `accepted`; `net_text` and `write_net` take all four (`rides` before the three, as
+  keywords everywhere they are called); `set_status` keeps rides and the ladder line.
+- `fkcore/flow.py` `_write_nets`: the last `write_net` passes `rides`, `used` and
+  `accepted`.
+- `fkcore/route.py` `route_layout`: W15's `ladders=None` -> `rungs.resolve(flat)`; the policy
+  without `group_max` (gone in W10).
+- `tools/router_tests.py`: `test_ladder_words` beside W13's globs.
+
+W15's `ladder.py` changes (`key_part` by relative scope names, `ladder_of` walking up the
+path) auto-merged into W13's file; W13's `climb`, `next_rung` and the rest are untouched.
+
+### Where W13/W14 and W15 met, and what was fitted
+
+`RouteCtx.ladder_of` was already the one reader: W13's climb, W14's width and tier moves and
+the hand options read every setting through it, and W15's words fill `RouteCtx.ladders`
+(`flow._ladders` -> `route_layout(ladders=)`, or `rungs.resolve(flat)` when a caller passes
+none). Three things did not meet and are fitted to the spine:
+- **`Routed.accepted`** (new field): {net: text} from the climbs' rows of reason
+  `accepted` (`"<item> got/asked: <the ladder's words>"`, a row each, `; `-joined). It is
+  what `flow._write_nets` writes as the net file's `accepted` line (W15 left a `getattr`
+  hook). `tests/test_ladder.py` `test_accept_turns_router_into_accepted` now also asserts it.
+- **Width in lanes.** W15's `width N` counts lanes as the net line's `width` word does (2 is
+  both lanes of one belt, 4 two belts) and mirrors a net line's `width N` into the ladder;
+  W14's widen took the number as belts. `widen` now hands `m2m.augment` `max(1, (N+1)//2)`
+  belts, and the rung's "would" names lanes: `width 4 fits and would meet it` where it said
+  `width 2` (one more belt). `m2m`'s stop line is `the width allowed is reached (N belt(s)
+  across)` where it said `width N is reached`. Rewritten to that: `tests/test_ladder.py`
+  (two asserts), `tests/test_m2m.py` (one), the comments in `ladder.py` and `route_bench.py`.
+- **Tier words.** W14 reads `yellow`/`red`/`blue`/`turbo` (`tiers.TIERS`), W15 parsed only a
+  belt's name. `rungs` takes both now (`rungs.TIER_WORDS`; elaborate's check lets the words
+  through), and `faster` maps a belt name to its tier. So the "would" line's `tier red`
+  can be written back as a setting. Test: `test_ladder_words`
+  `test_the_tier_rung_takes_the_tier_words_the_climb_names`.
+
+Not fitted (a finding): a net line's `lane L` is mirrored as `lanes` fixed at L; `next_rung`
+treats any mode other than off on rung 2 as "go", so such a net can be laid again with
+`spread` by the climb. The lane pin itself comes from the net line, so the lay keeps its lane;
+whether a fixed `lanes` should read "fixed" like rung 1 is a call for whoever owns the ladder.
+Likewise a `width 2` net (not a ribbon) now reads rung 5 as on at one belt, so its line says
+"the width allowed is reached (1 belt across)" where it said "width is off".
+
+### Kernel and ROUTER
+
+No Rust changed on either side: the kernel stays 0.5.8, no rebuild. `compiled.ROUTER` stays
+`5.0-w16`: nothing the router lays changed (W15 said the same of its side). Unit keys of units
+with a wide or `lane` net change all the same (W15's `key_part`: such nets have a ladder
+entry now), so those units are routed once more and stored under the new key.
+
+### Run
+
+- Import check: ok. `native_on()` true on 0.5.8.
+- Tests, each alone: `test_lane_parity` 9 OK, `test_native` 7 OK, `test_ladder_words` 14 OK,
+  `test_state_leaks` 11 OK, `test_ladder` 23 OK, `test_m2m` 29 OK; `test_net_contract` ran
+  past 60 s whole (W15 measured 30 s on its branch), so its `LadderFileTest` and
+  `HeldRibbonTest` ran alone: 4 OK.
+- `route_bench --short`, before (f9be88d) and after: 20/20 routed and connected, 14/20 at full
+  rate, roots 6 design-bound and 1 router-bound (`mall_cell` pipeo), carriers as before. 6.6 s.
+- `router_tests.py --smoke` once: 37 tests, 31 passed, 6 failed. Five are picks of the old
+  timing table that no longer exist (`test_route_ground`, `test_m2m.GateTest`,
+  `test_route_review50.StraightNetsOffTheLanePath`, `PolicyTest.test_each_net_once_with_no_budget`,
+  `PricesTest.test_a_group_is_as_wide_as_its_flow`: deleted by W10, W14, W16;
+  `router_tests.py --time` rewrites the table). The sixth,
+  `test_route_cycle.CycleTest.test_two_nets_that_block_each_other_never_repeat_an_order`,
+  fails the same at f9be88d (checked on an archive of it): it mocks `route._route_one`, which
+  W16's `_route_in` no longer calls for a plain net, so nothing fails. Not this item's; left
+  for the test stage.
+
+### What the test stage should show
+
+- `tests.test_lane_parity`: 9 OK with the kernel built.
+- Tally and bench: no net and no job changed by the join.
+- Tests that pinned `width 2 fits` or `width N is reached` move as above (the three rewritten
+  here; a grep of `tests` and `tools` found no other).
+- `test_route_cycle` red as at W16 (above), and the smoke table's five stale names until
+  `--time` runs.
