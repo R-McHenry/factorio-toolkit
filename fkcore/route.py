@@ -3063,6 +3063,13 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
 
     words, notes, turned, tail, how = [], [], 0, 0, ""
     stay = len(kept)
+    # the review of 5.0 (empirical[1]): the nets that ride a plain net's belts. Where the net
+    # cannot grow without carrying one to its new end (no branch point free of it, a hand off
+    # its belt into a machine that takes its items), it is laid again whole, the rider judged
+    # again after it (``_standing``), not held open
+    riders = sorted({n for e in kept for n in fkpmod.net_names(e.attrs.get("net"))
+                     if n not in members}) if kind != "pair" else []
+    ridden = None if riders else kept
     if kind == "pair":
         # a net at a time, the second over what the first laid
         route = list(kept)
@@ -3140,14 +3147,11 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
             if plan is not None:
                 break
         if plan is None:
-            # the review of 5.0 (empirical[1]): a route that rides another net's belt (no tree
-            # of its own to go on from), or one whose stretches a new branch could leave all
-            # carry a rider, is laid again whole, the rider judged again after it (``_standing``)
-            riders = sorted({n for e in kept for n in fkpmod.net_names(e.attrs.get("net"))
-                             if n not in members})
+            # a route that rides another net's belt (no tree of its own to go on from) is laid
+            # again whole too
             if "no tree to go on from" in how:
                 return None, how, None
-            if riders and st is not None and st.lanes:
+            if riders:
                 return None, (f"{how}; a new branch off it would carry "
                               f"{', '.join(riders)}, which ride"
                               f"{'s' if len(riders) == 1 else ''} it"), None
@@ -3182,7 +3186,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     rkeys = {e.key for e in route}
     leak = next((lk for lk in rep.leaks if lk.src in rkeys or lk.dst in rkeys), None)
     if leak is not None:
-        return None, f"the growth would SPILL: {leak.text}", kept
+        return None, f"the growth would SPILL: {leak.text}", ridden
     serving = set()
     for m in members:
         r = rep.nets.get(m)
