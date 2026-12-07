@@ -95,3 +95,61 @@ level's) judge reads short where the whole-layout judge does not, or the other w
   1.15); short or met agrees.
 - The "None" label on a second cell's port rows (empirical[4]) could not be checked: blue6 has no
   port rows any more.
+
+## Review job: reasons
+
+Findings ladder-judge[3] and ladder-judge[4] of `assessment-20261206\review_findings.json`,
+checked again at 90332af with the reviewer's scripts (pointed at this worktree).
+
+**ladder-judge[3] (an off rung's "design" whatever the dry run found): reproduced, fixed in
+e2ba1f7.** At 90332af the climb still stopped every row whose next rung is off as `design`.
+`ladder.climb` now notes whether any dry-run rung raised the row's rate (`would_do` answers a
+third value). Where every rung left on the element's path is off, every one of them was dry-run,
+and none raised the rate, the row stops as `router` at that rung, with the dry run's words in its
+why ("no rung left would raise it (width is off ...: it lays nothing ...; tier is off: ...)").
+A rung that would raise the rate (meet it or carry more) keeps the row `design`, and so does a dry
+budget used up before every off rung was asked (untried). No path was removed; it is one condition
+on the existing stop, not a new special case.
+
+- Reviewer's 7 x 2/s one-lane net (14/s on one yellow belt, 13.50 got): still `design` at rung
+  5. The tier dry run says red would meet it, so the plan's reading holds; the headline is
+  unchanged (1 design-bound).
+- gleba-iron `st/sp` spoilage 0.00/0.60 (both off rungs lay nothing): `design` at rung 5 ->
+  `router` at rung 5. At this head the whole-layout headline reads 15 design-bound, 0 router-bound
+  before and after: the whole judge already reads the row design-bound, so the finding's 8/8 split
+  (at 617c0c7) no longer reproduces, and only the unit row's reason changes.
+- The 35 doc examples (28 route; 7 fail to load, before and after): ladder rows (design 5: 1,
+  router 4: 1, router: 1) -> (router 5: 1, router 4: 1, router: 1). The one that moved is gleba-iron's.
+- One existing mock test (`test_a_try_that_does_not_raise_the_rate_is_undone`) asserted the old
+  reading (width and tier with no move, read `design`); it now asserts `router`.
+
+**ladder-judge[4] (`count N` laid one hand an end when no minimal set had exactly N): reproduced,
+fixed in 7d62afe.** `handopts.options` with a fixed count now lists the sets of exactly N hands
+(`_fixed`): those that meet the flow first, cheapest first, then the rest, most carried first.
+Where N hands do not fit the machine's room, it lists the largest count that fits. The
+fallback in `route._end_options` that laid one hand of any kind on an empty fixed list is
+removed, because nothing reaches it now.
+
+Chest to chest, 2.50/s a hand (reviewer's `fixed_count.py`), hands an end and rate, before ->
+after:
+
+| ask | count | before | after |
+|---|---|---|---|
+| 5/s | 3 | 1+1, 2.50, design rung 1 | 3+3, 5.00, met |
+| 5/s | 4 | 3+4, 4.90, design rung 1 | 4+4, 5.00, met |
+| 5/s | 6 | 1+1, 2.50, design rung 1 | 4+4 (a chest holds 4), 5.00, met |
+| 9/s | 2 | 1+1, 2.50, design rung 1 | 2+2, 5.00, design rung 1 |
+| 9/s | 3 | 1+1, 2.50, design rung 1 | 3+3, 7.50, design rung 1 |
+| 9/s | 6 | 1+1, 2.50, design rung 1 | 4+4, 9.00, met |
+| auto, 1, 2 (5/s), 4 (9/s) | | unchanged | unchanged |
+
+What is left: the review's second idea, that the ladder's "fixed" stop should check how many
+hands stand before calling a short the designer's, was not built. The climb sees no layout, and
+since N hands are now laid wherever the room holds them, the stop's words match what stands in
+every case measured here. A fixed count with no known flow (a mall machine) still gets one hand of
+each type, as before.
+
+Checks: import ok; `tests.test_ladder`, `tests.test_handopts`, `tests.test_ladder_words`,
+`tests.test_lane_overlap` 69 tests OK in 7.8 s (the three new tests fail with the fkcore changes
+stashed); `route_bench --short` 20/20 routed, 14/20 at full rate, 6 design-bound / 0 router-bound
+before and after (5.1 s -> 4.8 s).
