@@ -5783,18 +5783,27 @@ def seal_checks(flat, lay, cat):
     outside its frame. One line per carrier at fault; none when every sealed module is sealed.
     FRAME (2.0.40): an entity of the module's own (a machine, a template's belt) outside its frame.
     A carrier of another sealed module's net on the tiles the two frames share is not a crossing
-    (2.0.75: overlapping frames share those tiles)."""
+    (2.0.75: overlapping frames share those tiles).
+
+    5.0: a module's own entities and own nets are judged against its claim (``claim_shape_of``:
+    its declaration or territory, the box the router lays them in), a foreign net against its
+    hull (``frame_shape_of``, what other nets keep out of). The hull in out/frames.json is the
+    last build's: the first build after a router change re-lays the unit and its new carriers
+    may stand past the old hull but inside the claim, which is sealed (the twin tests' flake)."""
     out = []
     boxes = {}
     shapes = {}                                   # 41-hull: path -> its Frame (tiles, a polygon's)
+    claims = {}                                   # 5.0: path -> its claim (own contents' frame)
     for path in lay.insts:
         if path in flat.insts and path in flat.sealed:
             try:
                 shape = frame_shape_of(flat, lay, path, cat)
+                claim = claim_shape_of(flat, lay, path, cat)
             except Exception:
                 continue
             boxes[path] = shape.box
             shapes[path] = shape
+            claims[path] = claim
 
     def shared(path, net, tiles):
         """True when ``net`` is a net of a sealed module foreign to ``path`` (neither inside the
@@ -5832,21 +5841,24 @@ def seal_checks(flat, lay, cat):
     for path, rec in sorted(lay.insts.items()):
         if path not in boxes:
             continue
-        x0, y0, x1, y1 = boxes[path]
-        frame = shapes[path]
-        where = f"{x0},{y0}..{x1 - 1},{y1 - 1}" if frame.is_box else \
-            f"{x0},{y0}..{x1 - 1},{y1 - 1} ({frame.area} tiles of the box: its shape)"
+        frame, claim = shapes[path], claims[path]
+        x0, y0, x1, y1 = claim.box
+        where = f"{x0},{y0}..{x1 - 1},{y1 - 1}" if claim.is_box else \
+            f"{x0},{y0}..{x1 - 1},{y1 - 1} ({claim.area} tiles of the box: its shape)"
         near = (set(by_prefix.get(path, ())) | set(by_net.get(path, ()))
                 | set(by_bucket.get(None, ())))
-        for bx in range(math.floor(x0) // S, math.floor(x1 - 1) // S + 1):
-            for by in range(math.floor(y0) // S, math.floor(y1 - 1) // S + 1):
+        bx0, by0 = (min(frame.box[0], claim.box[0]), min(frame.box[1], claim.box[1]))
+        bx1, by1 = (max(frame.box[2], claim.box[2]), max(frame.box[3], claim.box[3]))
+        for bx in range(math.floor(bx0) // S, math.floor(bx1 - 1) // S + 1):
+            for by in range(math.floor(by0) // S, math.floor(by1 - 1) // S + 1):
                 near.update(by_bucket.get((bx, by), ()))
         for i in sorted(near):
             key, e = rows[i]
             net = e.attrs.get("net")
             tiles = tiles_at[i]
-            inside = all(t in frame for t in tiles)
-            if key.startswith(path + "/") and not inside:
+            inside = all(t in frame for t in tiles)          # the hull: a foreign net keeps out
+            within = all(t in claim for t in tiles)          # the claim: its own stay in
+            if key.startswith(path + "/") and not within:
                 # FRAME (2.0.40): the module's own contents past its declared size (2.0.37's rib:
                 # a row one tile past the south edge, its port under the assembler)
                 out.append(f"FRAME     {key} ({e.name}) is part of sealed module {path} but stands "
@@ -5859,7 +5871,7 @@ def seal_checks(flat, lay, cat):
             if inside and not mine and not shared(path, net, tiles):
                 out.append(f"crosses-frame      {key} ({net}) stands inside sealed module {path}: a net "
                            "crosses a sealed frame only at a port's edge")
-            elif mine and not inside:
+            elif mine and not within:
                 out.append(f"crosses-frame      {key} ({net}) belongs to sealed module {path} but stands "
                            "outside its frame")
     return out

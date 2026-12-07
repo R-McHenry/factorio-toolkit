@@ -231,6 +231,30 @@ class CompileOnceTest(unittest.TestCase):
                                      {tile: {"other"}}, {"gb/fe", "gb/g"}))
         self.assertTrue(js)
 
+    def test_a_stale_hull_does_not_fail_the_seal(self):
+        """5.0, the twin flake: out/frames.json holds the hull the last build laid (keyed by the
+        design's inside, not the router's code). The first build after a router change re-lays
+        the unit, and its carriers can stand past that old hull while inside the claim the router
+        lays them in: sealed, so no crosses-frame. A foreign net still keeps out of the hull."""
+        from fkcore import hull
+        with tempfile.TemporaryDirectory() as d:
+            f = lang.parse(THREE, os.path.join(d, "t.fk"))     # frames.json goes to d/out
+            flat = elaborate(f, dict(f.modules), CAT, "t")
+            res = hull.bind(flat)
+            stale = {u: {"module": "Gears", "inside": res.sha(u), "at": [0, 0, 0],
+                         "box": [0, 0, 4, 3], "area": 12, "runs": [[y, 0, 4] for y in range(3)]}
+                     for u in ("ga", "gb", "gc")}               # a 4x3 corner of the 20x10 claim
+            os.makedirs(os.path.join(d, "out"))
+            with open(os.path.join(d, "out", "frames.json"), "w", encoding="utf-8") as fh:
+                json.dump({"design": "t.fk", "hulls": stale}, fh)
+            flat = elaborate(f, dict(f.modules), CAT, "t")      # bound afresh: reads the file
+            lay = expand.expand_factory(flat, CAT)[0]
+            self.assertEqual(hull.bind(flat).source("gb"), "hull")
+            r = route.route_layout(flat, lay, CAT)
+            self.assertEqual(r.failed, {})
+            self.assertIn("2 laid as a twin", compile_line(r))
+            self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
+
     def test_unit_and_names(self):
         sealed = {"a": None, "a/b": None}
         self.assertEqual(route._unit("a/b/n", sealed), "a/b")
