@@ -3624,12 +3624,14 @@ def run(script, frm=None, to=None, cat=None, echo=print, link=None, extra=None,
     # 5.0: the process's availability snapshot is the caller's again when the build returns
     # (``_run`` reads this root's out/avail.json into it): left standing, a later bare
     # ``route_layout`` or ``expand`` in this process sized and chose its hands by this build's game
-    saved_avail = (availmod._snapshot, availmod._notes)
+    # The notes are not put back: the build drains them into its report, and a list put back
+    # here said the same lines again in every later build's report.
+    saved_avail = availmod._snapshot
     with snapshot.held() as snap:
         try:
             return _run(script, frm, to, cat, echo, link, extra, compiled, fresh)
         finally:
-            availmod._snapshot, availmod._notes = saved_avail
+            availmod._snapshot = saved_avail
             moved = snapshot.changed(snap)
             if moved:
                 names = ", ".join(os.path.relpath(p, os.path.dirname(os.path.abspath(script)))

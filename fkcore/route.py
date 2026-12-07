@@ -5631,6 +5631,7 @@ def seal_checks(flat, lay, cat):
     out = []
     boxes = {}
     shapes = {}                                   # 41-hull: path -> its Frame (tiles, a polygon's)
+    claims = {}                                   # path -> its claim, read when a carrier needs it
     for path in lay.insts:
         if path in flat.insts and path in flat.sealed:
             try:
@@ -5704,6 +5705,18 @@ def seal_checks(flat, lay, cat):
                 out.append(f"crosses-frame      {key} ({net}) stands inside sealed module {path}: a net "
                            "crosses a sealed frame only at a port's edge")
             elif mine and not inside:
+                # 5.0: a unit's own nets are searched in its claim (``claim_shape_of``), and the
+                # hull read here is the last build's: a unit laid anew on other routes with its
+                # inside unchanged (other hands buildable, a router upgrade, --cost) stands in
+                # its claim but not in that hull, and every such carrier was a false line for
+                # one build (the hull it records now is the next build's)
+                if path not in claims:
+                    try:
+                        claims[path] = claim_shape_of(flat, lay, path, cat)
+                    except Exception:
+                        claims[path] = frame
+                if all(t in claims[path] for t in tiles):
+                    continue
                 out.append(f"crosses-frame      {key} ({net}) belongs to sealed module {path} but stands "
                            "outside its frame")
     return out

@@ -22,7 +22,8 @@ import os
 import tempfile
 import unittest
 
-from fkcore import avail, hull, route
+from fkcore import avail, expand, hull, lang, route
+from fkcore.elaborate import elaborate
 from tests.test_compile_once import CAT, THREE, carriers, placed
 from tests.test_hands import GEARS, Codebase, row
 
@@ -52,11 +53,25 @@ class AvailSnapshotTest(unittest.TestCase):
         self.assertIs(avail.snapshot(), mine)
         self.assertEqual(twin_build()[:2], (key, laid))
 
+    def test_a_build_drains_its_notes_and_they_stay_drained(self):
+        # the notes go into the build's report once: a list put back on return said them again
+        # in every later build's report
+        code = Codebase(self, GEARS.format(extra=""),
+                        (row("inserter", 60), row("fast-inserter", 0, enabled=False)))
+        avail._notes = ["a note from before the build"]
+        rc, _ctx = code.run()
+        self.assertEqual(rc, 0)
+        self.assertEqual(avail._notes, [])
+        said = sum(code.text(s[:-4]).count("a note from before the build")
+                   for s in os.listdir(os.path.join(code.dir, "out")) if s.endswith(".txt"))
+        self.assertEqual(said, 1)
+
     def test_the_hand_modules_leave_the_twins_their_routes(self):
-        # the pair in one process: the modules that build with a stock read, then the twins
+        # the pair in one process: the module the report named, the modules that build with a
+        # stock read, then the twins
         key, laid, _checks = twin_build()
         suite = unittest.defaultTestLoader.loadTestsFromNames(
-            ["tests.test_hands", "tests.test_bob_inserters"])
+            ["tests.test_circuit_stack", "tests.test_hands", "tests.test_bob_inserters"])
         res = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)
         self.assertTrue(res.wasSuccessful())
         self.assertIsNone(avail.snapshot().sup)
@@ -91,6 +106,38 @@ class FramesFileTest(unittest.TestCase):
         self.assertEqual([ln for ln in r.lines if ln.startswith("hull")], [])
         with open(path, encoding="utf-8") as fh:
             self.assertEqual(json.load(fh), stale)       # not written either
+
+    def test_a_unit_laid_anew_is_judged_by_its_claim_not_the_last_builds_hull(self):
+        # a real design folder: build 1 where only plain inserters can be built (30 carriers a
+        # unit), build 2 with the default hands (15, on other tiles). The inside has not
+        # changed, so build 2 reads build 1's hulls: its own carriers stand in the unit's claim
+        # and were 15 false crosses-frame lines for that one build
+        from tests.test_hands import supply_of
+        saved = avail._snapshot
+        self.addCleanup(setattr, avail, "_snapshot", saved)
+        with open("t.fk", "w", encoding="utf-8") as fh:
+            fh.write(THREE)
+        store = os.path.join(self.dir, "store")
+
+        def build():
+            f = lang.parse(THREE, os.path.join(self.dir, "t.fk"))
+            flat = elaborate(f, dict(f.modules), CAT, "t")
+            r = route.route_layout(flat, expand.expand_factory(flat, CAT)[0], CAT, store=store)
+            return r, route.seal_checks(flat, r.layout, CAT), flat
+
+        avail.install(supply_of(row("inserter", 60), row("fast-inserter", 0, enabled=False)))
+        r1, checks1, _flat = build()
+        avail._snapshot = avail.Snapshot()
+        r2, checks2, flat2 = build()
+        self.assertNotEqual(r1.compiled["ga"]["key"], r2.compiled["ga"]["key"])
+        self.assertNotEqual(carriers(r1.layout, "ga/"), carriers(r2.layout, "ga/"))
+        self.assertEqual(checks1, [])
+        self.assertEqual(checks2, [])
+        # the check still has its teeth: a carrier of ga's net outside ga's claim is a line
+        key = next(k for k in r2.layout.entities if k.startswith("~ga/"))
+        r2.layout.entities[key].x += 100
+        self.assertEqual(len([c for c in route.seal_checks(flat2, r2.layout, CAT)
+                              if "belongs to sealed module ga but stands outside" in c]), 1)
 
     def test_a_design_file_still_gets_its_hulls(self):
         with open("t.fk", "w", encoding="utf-8") as fh:
