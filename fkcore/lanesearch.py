@@ -882,7 +882,10 @@ class LaneTree:
         """The own states upstream of every goal met so far (where a driver may attach), less
         the goals in ``skip`` (5.0: a machine that drives and takes from one net needs none of
         its own items back, so the belt past its own tap is stem for it)."""
-        ends = {s for s, i in self.sink_at.items() if i not in skip}
+        # a state where a second machine's tap is met (``also``) is an end as much as its
+        # ``sink_at`` one: whichever was met first, the other still needs the items there
+        ends = {s for s, i in self.sink_at.items() if i not in skip} | \
+            {s for i, s in self.also.items() if i not in skip}
         if not ends:
             return set(self.own())
         desc = {}

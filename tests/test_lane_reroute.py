@@ -85,5 +85,24 @@ class RerouteKeepsHands(unittest.TestCase):
         self.assertFalse(tree.propagate())
 
 
+class StemSeesEveryTap(unittest.TestCase):
+    def test_a_tap_met_second_on_a_state_still_ends_the_stem(self):
+        """Review 7: ``stem(skip)`` built its ends from ``sink_at`` only, so skipping driver
+        A's own tap there dropped the state where B's tap is met too (``also``), and A was
+        offered the belt downstream of B: order-dependent."""
+        def stem_with(first, second):
+            tree = ls.LaneTree(_grid(()), A)
+            row = [(x, 0, 1, 0) for x in range(6)]
+            tree.roots[row[0]] = ((A, A), ("start", 1))
+            for a, b in zip(row, row[1:]):
+                tree.succ[a] = ("step", b)
+            tree.sink_at[row[2]] = first
+            tree.also[second] = row[2]
+            tree.sink_at[row[5]] = 2
+            return sorted(s[0] for s in tree.stem({0}))
+        self.assertEqual(stem_with(1, 0), [0, 1, 2])    # B met first, A also
+        self.assertEqual(stem_with(0, 1), [0, 1, 2])    # A met first, B also
+
+
 if __name__ == "__main__":
     unittest.main()
