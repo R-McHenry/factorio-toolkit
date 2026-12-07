@@ -107,8 +107,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: climbs no rung for it (belt-switch's `take` kept a second hand that brought less steel);
 #: 5.0-w16.7: the ladder lays a link too short for its flow again with a belt leg beside the
 #: link's hands (rung 1 alone, rung 4 with the nets around both machines), kept when the judge's
-#: rate rises
-ROUTER = "5.0-w16.7"
+#: rate rises; 5.0-w16.8: the judge's hands bound holds one hand an edge tile, inside the frame
+#: of the net's unit, and a hand at capacity at a hold asked past that bound is the design's row
+#: (no rung is climbed for a chest with too few sides)
+ROUTER = "5.0-w16.8"
 
 
 def store_dir(out):

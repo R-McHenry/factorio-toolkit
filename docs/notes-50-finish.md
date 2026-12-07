@@ -2520,3 +2520,72 @@ Router 5.0-w16.7. Kernel unchanged (0.5.8).
   - The leg is a ladder move only. Tried in the first lay it took the plate pair's hand tiles
     in the negotiation (iron down to one hand), so the unit judge decides instead.
   - Rung 4 prices the ring for the holders, so they lay one hand each in the priced rounds.
+
+## Target 2: 4. Hold has too few usable sides; sink bound over-counts (6)
+
+Router 5.0-w16.8 (the judge the ladder climbs by changed; nothing the search lays did). Kernel
+unchanged (0.5.8). Verdict for all six members: design-bound, and the classifier now says so.
+
+- **The diagnosis, checked.** Right on both chests. `_Ctx.hands` counted a line out of an edge
+  tile twice: a short hand on the near tile and a long hand on the far tile, though the short
+  hand takes from the tile the long one stands on. A chest read 14.80/s (4 x 2.50 + 4 x 1.20)
+  where 10.00 stands; bus4ribs' `feed` at x = 0 read 11.10 where 7.50 stands. Not quite right
+  on the box for these two: the whole-layout judge already gets the router's own box, so
+  `feed`'s west side was already out. The box was wrong only for nets inside a sealed unit,
+  judged from the whole layout (the layout's box, where the router keeps to the unit's frame).
+  And one thing the diagnosis left out: a tighter `hands` alone moves no member, because the
+  rows are other nets' (`rib3/fe`, `chain/cua/0/o`, ...) and `_bounds` only reads the row's
+  own consumers and drivers. The chest's own net (`in1`, `cu_`) ends in a port and has no row.
+- **What changed** (`fkcore\flowcut.py`).
+  - `_Ctx.hands`: one hand an edge tile, the better of the short and the long one; the tiles
+    count inside `_Ctx.box_of(net)`, the frame of the net's sealed unit cut to the judge's box
+    (the judge's box for a net of the top level). The words end ", one hand an edge tile".
+  - `_hold_bound`, read in `_bind` where the connector at capacity is a routed hand: the hold
+    the hand picks from or drops into, what every hand that could stand there carries, and
+    what the design asks through that side's hands of the item. Under the ask (`SLACK`) the
+    row is "design-bound: sink N/s (hold K gives A through its hands: ...)", `sink_of` the
+    hold's ask, the hand kept on the row as `hold`. No bound where a hand laid at the hold
+    carries more than the bound's best hand.
+  - `_source`: a net between two ports (bus tap into a sealed in-port) has supply and demand 0
+    in V1's model; that is no word on its source. The top-level unit judge read bus4ribs' `r3`
+    as "design-bound: source 0.00/s (V1's rate model delivers it (no carriers))"; it now reads
+    the chest's bound like the whole-layout row, source inf.
+- **Numbers.**
+  - bus4ribs: `rib3/fe` 1.50/2.00 "router-bound: hand ~in1/i2 carries 2.50/s of 2.67" ->
+    "design-bound: sink 7.50/s (hold feed/c0 gives 8.00 through its hands: 3 tiles x 2.50 + 0
+    long x 1.20, one hand an edge tile)". Roots 1 design + 1 router -> 2 design + 0 router.
+  - red-chain: the five `~cu_/i3` rows (`cua/0/o`, `cua/1/o`, `cur/0/o`, `cur/1/o`, `cur/2/o`)
+    -> "design-bound: sink 10.00/s (hold cu_ore/c0 gives 12.00 through its hands: 4 tiles x
+    2.50 ...)". Roots 3 design + 7 router -> 8 design + 2 router (the two `k`, named by group
+    3); behind them 4 design + 16 router, as before; 30 short, as before.
+  - beacon-cells, blue6, early-mall, mall-loop, compact-mall, plastic-cell, library-lines,
+    power-shed: summary lines identical before and after.
+  - `route_bench.py --short`: 20/20 routed, 14/20 at full rate, 6 design roots, 0 router, 15
+    behind: the same, entity counts the same. Sink bounds fell to what stands: `alongside`
+    fe 3.70 -> 2.50 and `sink_bound` a 3.70 -> 2.50, both now equal to what the route carries;
+    `corridor_bound` sink 39.60 -> 30.00 of 32 (still read by its corridor, 15.00).
+- **Tests.** New `tests.test_hold_sides` (5, 0.5 s): a chest on open ground takes four hands;
+  asked 12/s it is the design's row and the route is at or under the bound; a side outside
+  the frame holds none; bus4ribs' `rib3/fe` reads the chest's bound with no element; the top
+  level reads `r3` the same with no source bound. Rewritten: `test_flowcut.BoundsTest.
+  test_the_hands_bound_counts_only_tiles_a_hand_can_work_from` pinned 3.70; it now holds that
+  the bound is one fast hand and that the route carries exactly the bound. Ran: import check,
+  `tests.test_hold_sides`, `tests.test_flowcut` (26), `tests.test_hands` (14),
+  `tests.test_shortfall_rows` (13), all OK. Not run: the suite, `router_tests.py`, the tally.
+- **What the test stage may find.** A test or baseline that pins a sink number or the words
+  "N tiles x 2.50 + M long x 1.20" (`tools\baselines\route_bench-5.0-*.txt/json` hold the
+  old 3.70 and were left as the record they are); a row that was "router-bound: hand" at a
+  chest and is "design-bound: sink" now, in a build none of the ten examples above covers; the
+  ladder climbing no rung for such a row (its lines get shorter, carriers can only fall).
+- **Left open.**
+  - The design levers are not offered in words: a second chest, a hold two tiles wide, a
+    faster hand. The row gives the bound and the ask only.
+  - The router's own line ("no set of the force's hands meets it on the machine's perimeter")
+    is not handed to the judge; the judge finds the same number on its own. The two can part
+    where the force's hands differ from the judge's (`analyse` without a route context counts
+    fast and long-handed inserters; the ladder's judge counts the hands the build allows).
+  - `hands` still takes any routed carrier's tile as free, so a hold walled in by other nets'
+    belts reads a bound no route as laid reaches; that row stays router-bound by its hand.
+  - bus4ribs' other row, `g3` 0.75/1.00 "taken upstream: designed splitter bus/tap2s2.L takes
+    1.50/s of iron-gear-wheel", was design-bound before and is untouched; its wording names
+    gears on a plate splitter and looks like a follower of the same chest. Not looked into.

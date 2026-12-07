@@ -108,6 +108,7 @@ class _Ctx:
             self.box = (min(xs) - margin, min(ys) - margin, max(xs) + 1 + margin,
                         max(ys) + 1 + margin)
         self._paths = {}
+        self._boxes = {}                         # unit -> its frame's box (``box_of``)
         self._capped = None                      # node -> its capped edges (``_full``)
         self.failed = {}                         # net -> why the router failed it
 
@@ -116,11 +117,31 @@ class _Ctx:
         x0, y0, x1, y1 = self.box
         return x0 <= t[0] < x1 and y0 <= t[1] < y1
 
-    def free(self, t):
-        if not self.inside(t):
+    def free(self, t, box=None):
+        x0, y0, x1, y1 = box or self.box
+        if not (x0 <= t[0] < x1 and y0 <= t[1] < y1):
             return False
         k = self.g.at.get(t)
         return k is None or k.startswith("~")
+
+    def box_of(self, net):
+        """The box the router lays ``net`` in: its sealed unit's frame (the router keeps a
+        unit's carriers and hands inside it), the judge's own box for a net of the top level
+        or where the frame cannot be read."""
+        unit = unit_of(self.flat, net) if net is not None and net in self.flat.nets else ""
+        if not unit:
+            return self.box
+        if unit not in self._boxes:
+            try:
+                from . import route
+                b = tuple(int(v) for v in route.frame_shape_of(self.flat, self.lay, unit,
+                                                               self.cat).box)
+                x0, y0, x1, y1 = self.box
+                b = (max(b[0], x0), max(b[1], y0), min(b[2], x1), min(b[3], y1))
+            except Exception:                    # noqa: BLE001 - no frame: the judge's box
+                b = self.box
+            self._boxes[unit] = b
+        return self._boxes[unit]
 
     @staticmethod
     def rings(fp):
@@ -137,11 +158,11 @@ class _Ctx:
         return r1, r2
 
     # -- the sink bound ---------------------------------------------------------------------------
-    def _lands(self, t, peers):
+    def _lands(self, t, peers, box=None):
         """May the far end of a hand rest on tile ``t``: a free tile (a belt can be laid
         there), a belt that stands, or a machine of ``peers`` (the net's other ends: a hand
         straight from one machine into the other)."""
-        if self.free(t):
+        if self.free(t, box):
             return True
         k = self.g.at.get(t)
         n = self.g.nodes.get(k) if k is not None else None
@@ -159,7 +180,13 @@ class _Ctx:
         side faced another net's chest one tile away was bounded as if a hand could stand
         between them (the bench's ``alongside``: 6.20/s where 3.70 can stand), and the row
         read router-bound with no route that could meet it. ``net``: the net asked about (a
-        hand between two machines of it rests on the other machine)."""
+        hand between two machines of it rests on the other machine).
+
+        The finish, target 2: one hand an edge tile. The short hand beside the hold takes
+        from the tile behind it, which is where the long hand of that same line would stand,
+        so a line out of an edge tile holds one of them, the better. A chest is four lines:
+        10.00/s of fast hands, not 14.80 (red-chain's ``cu_ore`` asked 12). And the tiles
+        count inside the frame of the net's own unit (``box_of``), as the router lays them."""
         g = self.g
         n = g.nodes.get(key)
         if n is None or not n.tiles:
@@ -191,20 +218,26 @@ class _Ctx:
             + [((x, y1), (0, 1), y1 - y0) for x in range(x0, x1 + 1)] \
             + [((x0, y), (-1, 0), x1 - x0) for y in range(y0, y1 + 1)] \
             + [((x1, y), (1, 0), x1 - x0) for y in range(y0, y1 + 1)]
+        box = self.box_of(net)
+        short_first = self.fast >= self.long
         f1 = f2 = 0
         for (ex, ey), (dx, dy), deep in edge:
             def at(n, ex=ex, ey=ey, dx=dx, dy=dy):
                 return (ex + n * dx, ey + n * dy)
-            if self.free(at(1)):
-                if self._lands(at(2), peers):
-                    f1 += 1
-                elif deep >= 1 and self._lands(at(3), peers):
-                    f2 += 1                 # a long hand on the near tile, two tiles in
-            if self.free(at(2)) and self._lands(at(4), peers):
+            near = self.free(at(1), box)
+            short = near and self._lands(at(2), peers, box)
+            # a long hand: on the near tile two tiles into the machine, or on the far tile
+            long_ = self.long > 0 and (
+                (near and not short and deep >= 1 and self._lands(at(3), peers, box))
+                or (self.free(at(2), box) and self._lands(at(4), peers, box)))
+            if short and (short_first or not long_):
+                f1 += 1
+            elif long_:
                 f2 += 1
         total = designed + f1 * self.fast + f2 * self.long
         why = f"{f1} tiles x {self.fast:.2f} + {f2} long x {self.long:.2f}" + (
-            f" + {own} designed hands {designed:.2f}" if own else "")
+            f" + {own} designed hands {designed:.2f}" if own else "") + \
+            ", one hand an edge tile"
         return total, why
 
     # -- the corridor bound -----------------------------------------------------------------------
@@ -515,7 +548,11 @@ def _source(ctx, net, item):
     if not parts:
         total = INF
     st = rr.model.nets.get((net, item))
-    if st is not None and st.delivered != INF and st.delivered < total:
+    # a net between two ports (a bus tap into a sealed module's in-port, a sealed out-port
+    # into a bus) has no end V1's model gives a rate: supply and demand both 0 there say
+    # nothing about what its source can give (bus4ribs' ``r3`` read "source 0.00/s")
+    silent = st is not None and total == INF and st.supply <= 1e-9 and st.demand <= 1e-9
+    if st is not None and not silent and st.delivered != INF and st.delivered < total:
         total, why = st.delivered, "V1's rate model delivers it (no carriers)"
     return total, why or "no driver"
 
@@ -552,6 +589,43 @@ def _bindings(ctx, row):
                 if carries and rr.binds(u) and rr.asked(u) < 1e9:
                     best[u] = (rr.ratio(u), str(u))
     return sorted(best, key=lambda u: best[u], reverse=True)
+
+
+def _hold_bound(ctx, nid, item):
+    """A routed hand at capacity that picks from or drops into a hold: (the most all hands
+    that could stand at the hold on that side carry, what the design asks through them, why)
+    when that is under the ask (``SLACK``), else None. The hand may be another net's than the
+    row's (a chest that feeds a bus port starves every consumer behind the port: bus4ribs'
+    ``feed`` on the frame's edge, red-chain's ``cu_ore``); the hold's own net has no row where
+    its consumers are ports, so the bound is found from the hand."""
+    rr = ctx.rr
+    lg = rr.lg
+    hnet = nid[0][1:].rsplit("/", 1)[0] if nid[0].startswith("~") else None
+    if hnet not in ctx.flat.nets:
+        hnet = None
+    for side, edges, end in (("out", lg.inn, "src"), ("in", lg.out, "dst")):
+        for e in edges.get(nid, ()):
+            m = getattr(e, end)
+            if lg.nodes[m].kind != "machine" or m[0] not in ctx.g.nodes:
+                continue
+            cap, why = ctx.hands(m[0], side, hnet)
+            if cap == INF:
+                continue
+            # what the design asks through the hold's hands on this side, of this item
+            need, back, best = 0.0, (lg.out if side == "out" else lg.inn), 0.0
+            for e2 in back.get(m, ()):
+                h = e2.dst if side == "out" else e2.src
+                if lg.nodes[h].kind == "inserter":
+                    need += (rr.need or {}).get(h, {}).get(item, 0.0)
+                    c = rr.res.cap.get(h, INF)
+                    if h[0].startswith("~") and c != INF:
+                        best = max(best, c)
+            if best > max(ctx.fast, ctx.long) + 1e-6:
+                continue                     # a hand laid here beats the bound's: no bound
+            if need > 1e-9 and cap < need * SLACK - 1e-6:
+                word = "gives" if side == "out" else "asks"
+                return cap, need, f"hold {m[0]} {word} {need:.2f} through its hands: {why}"
+    return None
 
 
 def _taken(ctx, ups):
@@ -1126,6 +1200,17 @@ def _bind(ctx, row, lane_nets):
         if not nid[0].startswith("~"):
             row.update(verdict="design", by="designed carrier", number=el["carries"],
                        binding=el)
+            return row
+        held = _hold_bound(ctx, nid, item) if el["kind"] == "hand" else None
+        if held:
+            # the hand at capacity stands at a hold whose every hand together cannot move what
+            # the design asks through it: no route of the hand's net meets it (the router's
+            # own line: "no set of the force's hands meets it on the machine's perimeter")
+            cap, need, why = held
+            row["bounds"]["sink"], row["why"]["sink"] = round(cap, 3), why
+            row["sink_of"] = round(need, 3)
+            row.update(verdict="design", by="sink", number=round(cap, 3), binding=None,
+                       hold=el)
             return row
         row.update(verdict="router", by=el["kind"], number=el["carries"], binding=el)
         return row

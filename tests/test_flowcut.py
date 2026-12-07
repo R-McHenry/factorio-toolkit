@@ -273,15 +273,18 @@ class BoundsTest(unittest.TestCase):
         self.assertGreaterEqual(min(b.values()), b.asked - 1e-6)
 
     def test_the_hands_bound_counts_only_tiles_a_hand_can_work_from(self):
-        # the finish, W13: in its own frame the iron chest's hands carry 3.70/s at most (one
-        # fast hand east, one long hand; no hand between the two chests, none outside the
-        # frame), under the 5/s asked: the design's row
+        # the finish, W13: in its own frame the iron chest has one line a hand can work from,
+        # east (no hand between the two chests, none outside the frame), and a line holds one
+        # hand (target 2: the short hand takes from the tile the long one would stand on).
+        # So the bound is one fast hand, under the 5/s asked: the design's row, and the
+        # route as laid is at the bound
         j = unit("alongside")
         b = flowcut.bounds(j, "fe")
         self.assertEqual(b.binding, "sink")
-        self.assertAlmostEqual(b["sink"], 3.7)
+        self.assertAlmostEqual(b["sink"], j.ctx.fast)
         (s,) = j.shorts
         self.assertEqual((s.net, s.reason, s.by), ("fe", "design", "sink"))
+        self.assertAlmostEqual(s.got, b["sink"])
 
     def test_a_net_that_is_not_short_is_bounded_too(self):
         b = flowcut.bounds(unit("alongside"), "cu")
