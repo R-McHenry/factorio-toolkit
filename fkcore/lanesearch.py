@@ -1610,6 +1610,10 @@ def _leg_py(sp, starts, targets, limit):
     belts on."""
     k, grid, me = sp.k, sp.tree.grid, sp.me
     extra, tspans, hops, entries, leaves = sp.extra, sp.tspans, sp.hops, sp.entries, sp.leaves
+    # whether a hit was refused because its path ran over itself (``_tiles_apart``): the states
+    # that path went through are closed, so "no leg" from these starts together does not say
+    # that none of them has one (``_leg_clear``). The word of a search that found no leg
+    sp.refused = False
     soft = getattr(grid, "soft", None) or None
     goals = sp.goals
     fixed_tiles = {goals[i].tile for i in range(len(goals)) if isinstance(goals[i], Fixed)}
@@ -1661,6 +1665,7 @@ def _leg_py(sp, starts, targets, limit):
             path = _trace(parent, st)
             if _tiles_apart(path):
                 return path, -1, gs
+            sp.refused = True
             continue
         came = parent[st][1] if parent[st] is not None else -1
         for i in targets:
@@ -1681,11 +1686,14 @@ def _leg_py(sp, starts, targets, limit):
                 if hit and price > 0.0:
                     if _tiles_apart(path):
                         heapq.heappush(heap, (gs + price, -(gs + price), st, i))
+                    else:
+                        sp.refused = True
                     hit = False
             if hit:
                 path = path or _trace(parent, st)
                 if _tiles_apart(path):
                     return path, i, gs
+                sp.refused = True
         riding = (x, y) in hops
         if riding and hops[(x, y)]:
             for nt, via, hn, ug, nex, content in hops[(x, y)]:
@@ -1834,12 +1842,14 @@ def native_on():
     n = steiner._native
     return n is not None and hasattr(n, "lane_astar") and n.physics_ready() \
         and os.environ.get("FK_NATIVE", "1") != "0" \
-        and steiner._kernel_version() >= _TAP_PRICE_NEEDS
+        and steiner._kernel_version() >= _LEG_NEEDS
 
 
-#: the kernel whose ``lane_astar`` takes a tap goal's price (5.0 step 2.3): an older one ends
-#: the leg at the first tap it meets, so its legs run in Python
-_TAP_PRICE_NEEDS = (0, 5, 4)
+#: the kernel whose ``lane_astar`` takes a tap goal's price (0.5.4, 5.0 step 2.3: an older one
+#: ends the leg at the first tap it meets) and says that it refused a hit whose path ran over
+#: itself (0.5.5, ``_leg_clear``: an older one answers "no leg" either way). With an older
+#: kernel the legs run in Python
+_LEG_NEEDS = (0, 5, 5)
 
 
 def _leg_native(sp, starts, targets, limit):
@@ -1876,13 +1886,18 @@ def _leg_native(sp, starts, targets, limit):
         sorted(sp.no_turn), sorted(sp.no_jump), sorted(sp.taken), int(sp.me),
         (float(k["belt"]), float(k["turn"]), float(k["ug"]), float(k["ride"]), int(k["max_ug"]),
          float(sp.hscale)), int(limit), bool(sp.no_stub), tap_goal, **more)
+    # 0.5.5: no leg, with a hit refused on the way, is an empty path with goal -2
+    sp.refused = False
     if got is None:
         return None
     path, i, gs = got
+    if i == -2:
+        sp.refused = True
+        return None
     return [(tuple(p), how) for p, how in path], i, gs
 
 
-def _leg_clear(sp, starts, hows, targets, limit=60000, alone=False):
+def _leg_clear(sp, starts, hows, targets, limit=60000):
     """``_leg``, refusing a path that runs over its own start's inserter (a drop's hand tile is
     not laid until the leg is: the mall's mall_out looped back over it, a belt and an inserter
     on one tile). Such a start is dropped and the leg searched again; the kernel and Python
@@ -1919,19 +1934,18 @@ def _leg_clear(sp, starts, hows, targets, limit=60000, alone=False):
         if not over(got):
             return got
         starts = [s for s in starts if s[0] != got[0][0][0]]
-    if len(starts) < 2 or not alone:
-        return None
-    # 5.0 integ: the search from every start at once found no leg, which does not say that no
-    # start has one. A leg is refused at its end when it runs over itself (``_tiles_apart``),
-    # and by then the states it went through are closed to every other start: one start's
-    # cheap loop hides another's clean leg (redgreen's gear kept off a box, its cable net
-    # standing: the legs out of the west halves looped back over themselves through the row
-    # of assemblers, and the east half's leg went the same way after them). Each start on its
-    # own, the cheapest leg kept; the first of equals, in the starts' order
-    # (``alone``: asked for where no leg means the net is not routed, the tree's own legs
-    # in ``_route_net``; every start costs a whole search where there is none, and the fill's
-    # one more hand or a branch looked at again end that way as a rule: bench sink_bound
-    # 0.3 -> 1.8 s with it everywhere)
+    if len(starts) < 2 or not sp.refused:
+        return None                              # one start, or no leg was refused: no leg
+    # 5.0 integ: the search from every start at once found no leg and refused one on the way
+    # (``sp.refused``, kernel 0.5.5). That does not say that no start has a leg. A leg is
+    # refused at its end when it runs over itself (``_tiles_apart``), and by then the states
+    # it went through are closed to every other start: one start's cheap loop hides another's
+    # clean leg (redgreen's gear kept off a box, its cable net standing: the legs out of the
+    # west halves looped back over themselves through the row of assemblers, and the east
+    # half's leg went the same way after them). Each start on its own, the cheapest leg
+    # kept; the first of equals, in the starts' order. (Asked whenever the search found none,
+    # refused or not, it cost a whole search a start where there was none to find: bench
+    # sink_bound 0.3 -> 1.8 s, corridor_bound 0.9 -> 2.0 s.)
     best = None
     for s in starts:
         got = _leg(sp, [s], targets, limit)
@@ -1949,9 +1963,12 @@ def _leg(sp, starts, targets, limit=60000):
             got = steiner._UNSUPPORTED
         if got is not steiner._UNSUPPORTED:
             if mode == "check":
+                said = sp.refused
                 py = _leg_py(sp, starts, targets, limit)
-                if py != got:
-                    raise AssertionError(f"fkroute.lane_astar differs from _leg_py: {got!r} != {py!r}")
+                # (``refused`` is the word of a search that found no leg)
+                if py != got or (got is None and sp.refused != said):
+                    raise AssertionError(f"fkroute.lane_astar differs from _leg_py: {got!r} "
+                                         f"(refused {said}) != {py!r} (refused {sp.refused})")
             return got
     return _leg_py(sp, starts, targets, limit)
 
@@ -3124,7 +3141,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             # tries the targets in this order too
             targets = ways or sorted(left, key=lambda i: not isinstance(goals[i], Tap))
             for sp.far in _far_rungs(job, goals, targets):
-                was, got = got, _leg_clear(sp, starts, hows, targets, limit, alone=True)
+                was, got = got, _leg_clear(sp, starts, hows, targets, limit)
                 if was is not None:
                     # the short rung ran past a machine to a belt end: the long rung's tap on
                     # the way (no dearer a path) is taken first, or the belt would close with

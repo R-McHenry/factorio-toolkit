@@ -289,6 +289,11 @@ fn push(
 /// goes on the heap as a terminal entry and ends the leg when it is popped); `straight` (0.5.3,
 /// router 5.0): the net is straight, so no state turns and a belt end is met only heading the
 /// way it leaves. The moves are `physics::table()`'s: `fkroute.physics` must have run.
+///
+/// 0.5.5: where no leg is found and a hit was refused on the way because its path ran over
+/// itself (`tiles_apart`), the answer is an empty path with goal -2 in place of None: the
+/// states that path went through are closed, so another start may still have a leg
+/// (`lanesearch._leg_clear` then asks each start alone).
 #[pyfunction]
 #[pyo3(signature = (grid, extra, tspan0, tspan1, starts, entries, host_tiles, hops, leaves, goals,
                     targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal,
@@ -401,6 +406,8 @@ pub fn lane_astar<'py>(
         }
     }
     let mut done: FxHashSet<St> = FxHashSet::default();
+    let mut refused = false;
+    let none = |refused: bool| if refused { Some((Vec::new(), -2i64, 0.0f64)) } else { None };
     while let Some(HeapEntry { ng, st, term, .. }) = heap.pop() {
         let gs = -ng;
         if term >= 0 {
@@ -412,7 +419,7 @@ pub fn lane_astar<'py>(
         }
         done.insert(st);
         if done.len() > limit {
-            return Ok(None);
+            return Ok(none(refused));
         }
         let (x, y, d, ex, l, r) = st;
         if s.attach.contains(&(x, y)) {
@@ -422,6 +429,7 @@ pub fn lane_astar<'py>(
             if tiles_apart(&p) {
                 return Ok(Some((p, -1, gs)));
             }
+            refused = true;
             continue;
         }
         let came = match parent.get(&st) {
@@ -459,6 +467,8 @@ pub fn lane_astar<'py>(
                                 if tiles_apart(p) {
                                     let f = gs + price;
                                     heap.push(HeapEntry { f, ng: -f, st, term: i as i64 });
+                                } else {
+                                    refused = true;
                                 }
                                 false
                             } else {
@@ -473,6 +483,7 @@ pub fn lane_astar<'py>(
                 if tiles_apart(p) {
                     return Ok(Some((p.clone(), i as i64, gs)));
                 }
+                refused = true;
             }
         }
         let riding = s.hops.contains_key(&(x, y));
@@ -594,5 +605,5 @@ pub fn lane_astar<'py>(
         }
     }
     let _ = VIA_STRAIGHT;
-    Ok(None)
+    Ok(none(refused))
 }

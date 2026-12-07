@@ -113,21 +113,27 @@ class NoSelfOverlap(unittest.TestCase):
 class EveryStartAlone(unittest.TestCase):
     """5.0 integ: a leg is refused at its end when it runs over itself, and the states it went
     through are then closed to the other starts: the search from every start at once finding
-    nothing does not say that no start has a leg. ``_leg_clear`` then asks each start alone
-    (redgreen's gear kept off a box: tests.test_footprint ``test_net_line_avoid``)."""
+    nothing does not say that no start has a leg. The search says that it refused one
+    (``sp.refused``, kernel 0.5.5), and ``_leg_clear`` then asks each start alone (redgreen's
+    gear kept off a box: tests.test_footprint ``test_net_line_avoid``)."""
 
-    def clear(self, alone):
+    class Spec:
+        refused = False
+
+    def clear(self, alone, refused=True, n=4):
         calls = []
 
-        def leg(_sp, starts, _targets, _limit):
+        def leg(sp, starts, _targets, _limit):
             calls.append([s[0] for s in starts])
+            sp.refused = False
             if len(starts) > 1:
+                sp.refused = refused
                 return None
-            cost = (alone or {}).get(starts[0][0])
+            cost = alone.get(starts[0][0])
             return None if cost is None else ([(starts[0][0], -1)], 0, cost)
-        starts = [((x, 0, 1, 0, 1, 1), 2.0) for x in range(4)]
+        starts = [((x, 0, 1, 0, 1, 1), 2.0) for x in range(n)]
         with mock.patch.object(ls, "_leg", leg):
-            got = ls._leg_clear(None, starts, {}, [0], 100, alone=alone is not None)
+            got = ls._leg_clear(self.Spec(), starts, {}, [0], 100)
         return got, calls
 
     def test_the_cheapest_leg_of_the_starts_tried_alone(self):
@@ -136,27 +142,47 @@ class EveryStartAlone(unittest.TestCase):
         self.assertEqual(got, ([(b, -1)], 0, 7.0))          # the first of equals
         self.assertEqual(len(calls), 5)                     # all at once, then each alone
 
-    def test_only_where_it_is_asked_for(self):
-        # a leg whose failure is the usual end (one more hand on a full machine, a branch
-        # looked at again) is searched once: every start alone costs a whole search each
-        got, calls = self.clear(None)
+    def test_not_where_the_search_refused_no_leg(self):
+        # no leg and none refused: no start has one, and none is asked alone (every start
+        # would cost a whole search)
+        got, calls = self.clear({(1, 0, 1, 0, 1, 1): 3.0}, refused=False)
         self.assertIsNone(got)
         self.assertEqual(len(calls), 1)
 
     def test_no_start_has_one(self):
-        got, _calls = self.clear({})
+        got, calls = self.clear({})
         self.assertIsNone(got)
+        self.assertEqual(len(calls), 5)
 
     def test_one_start_is_not_asked_twice(self):
         calls = []
 
-        def leg(_sp, starts, _targets, _limit):
+        def leg(sp, starts, _targets, _limit):
             calls.append(len(starts))
+            sp.refused = True
             return None
         with mock.patch.object(ls, "_leg", leg):
-            self.assertIsNone(ls._leg_clear(None, [((0, 0, 1, 0, 1, 1), 0.0)], {}, [0], 100,
-                                            alone=True))
+            self.assertIsNone(ls._leg_clear(self.Spec(), [((0, 0, 1, 0, 1, 1), 0.0)], {}, [0],
+                                            100))
         self.assertEqual(calls, [1])
+
+    def test_the_search_says_that_it_refused_a_leg(self):
+        # seed 395: a search from several starts finds no leg after refusing one that ran over
+        # itself; the kernel says so, as Python does
+        occ, job = _case(395)
+        real, seen = ls._leg, []
+
+        def leg(sp, starts, targets, limit=60000):
+            got = real(sp, starts, targets, limit)
+            if got is None and len(starts) > 1:
+                said = sp.refused
+                self.assertIsNone(ls._leg_py(sp, starts, targets, limit))
+                self.assertEqual(sp.refused, said)
+                seen.append(said)
+            return got
+        with mock.patch.object(ls, "_leg", leg):
+            ls.route(_grid(occ), job, limit=20000)
+        self.assertIn(True, seen)
 
 
 if __name__ == "__main__":
