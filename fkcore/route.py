@@ -880,50 +880,6 @@ def _clipped(ents, frames, box):
     return near, fr
 
 
-class _GroundParts:
-    """``_ground`` for many nets of one layout: the parts every net shares, worked out once
-    (2.1.32: ``_direct_claims`` worked them out again for every net, most of a megabase grid's
-    route setup). ``of(net)`` == ``_ground(cat, ents, frames, js, net, terrain)``."""
-
-    def __init__(self, cat, ents, frames, js, terrain=()):
-        self.base = set(frames) | set(terrain)
-        for e in ents:
-            self.base |= fkpmod.tiles_of(cat, e)
-        self.parts = []                         # (every tile, {owner: its tiles})
-        for tiles in (_belt_fronts(cat, ents), _hand_tiles(cat, ents)):
-            mine = {}
-            for tile, owner in tiles.items():
-                mine.setdefault(owner, set()).add(tile)
-            self.parts.append((set(tiles), mine))
-        self.ends = set()                       # every net's ends: its own are taken off after
-        for job in js.values():
-            self.ends |= set(job.ends())
-        self.js = js
-
-    def grid(self, net, box):
-        """A ground for one net's direct inserters: ``blocked(t)`` as ``_Bounded(of(net), box)``
-        has it, tile by tile, with no set of the whole frame built for the net."""
-        parts, own = self, set(self.js[net].ends())
-        x0, y0, x1, y1 = box
-
-        class _View:
-            def blocked(self, t):
-                if not (x0 <= t[0] < x1 and y0 <= t[1] < y1):
-                    return True
-                if t in own:
-                    return False
-                if t in parts.base or t in parts.ends:
-                    return True
-                return any(t in every and t not in mine.get(net, ()) for every, mine in parts.parts)
-        return _View()
-
-    def of(self, net):
-        blocked = self.base | self.ends
-        for every, mine in self.parts:
-            blocked |= every - mine.get(net, set())
-        return blocked - set(self.js[net].ends())
-
-
 # -- promotion: another net's belt becomes an underground pair (2.0.78) ----------------------------
 #: Rory, 2026-10-31: "a mutation option for a belt that is blocking a path to be modified into an
 #: underground. Even if its pinned ... as long as that does not affect inserter connectivity".
@@ -6091,10 +6047,6 @@ def seal_checks(flat, lay, cat):
                 out.append(f"crosses-frame      {key} ({net}) belongs to sealed module {path} but stands "
                            "outside its frame")
     return out
-
-
-def _in_box(t, box):
-    return box[0] <= t[0] < box[2] and box[1] <= t[1] < box[3]
 
 
 def port_checks(flat, lay, cat):

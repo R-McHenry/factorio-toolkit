@@ -97,14 +97,11 @@ class OneEngineTest(_Fresh):
 
     def test_k_hands_on_a_chest_are_the_lane_searchs(self):
         # 6/s into one chest: three hands, by a belt that wraps it; no other engine is asked
-        asked = []
-        with mock.patch.object(route, "_hub_search", side_effect=lambda *a, **k: asked.append(
-                "hub") or (None, "not asked")), \
-                mock.patch.object(route, "_tree_job", side_effect=lambda *a, **k: asked.append(
-                    "tree") or (None, "not asked")):
-            _flat, r = routed(THREE)
+        # (the finish, W16: the hub and tree engines this test mocked are deleted)
+        for name in ("_hub_search", "_tree_job"):
+            self.assertFalse(hasattr(route, name), name)
+        _flat, r = routed(THREE)
         self.assertEqual(r.failed, {})
-        self.assertEqual(asked, [])
         self.assertIn("lane search", line(r, "a"))
         self.assertEqual(hands_at(r, "a", "dst/c0"), 3)
         self.assertEqual(laid(r, "a")["splitters"], 0)

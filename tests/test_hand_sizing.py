@@ -2,11 +2,12 @@
 inserters are counted with no stock read too, the count is part of a sealed unit's compile key
 (a unit stored at one hand a link is laid again), and the ``hands`` step names every hand that
 still carries less than its link needs as a ``too-thin`` check, long-handed ones included."""
+import math
 import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import avail, expand, handopts, hands, ladder, lang, route
+from fkcore import avail, expand, handopts, hands, ladder, lanes, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -37,6 +38,13 @@ def hands_of(lay, net):
                   if "inserter" in e.name and e.owner == "~" + net)
 
 
+def hands_asked(sizing, net, key, side, hand="fast-inserter"):
+    """How many ``hand`` inserters the flow the sizing asks at machine ``key``'s ``side`` of
+    ``net`` takes (the finish, W16: the per-machine count the old engines kept is gone)."""
+    rate = lanes.inserter_rate(hand, 1, 1, onto_belt=side == "out", cat=CAT)
+    return max(1, math.ceil(sizing["need"].get((net, key, side), 0.0) / rate - 1e-9))
+
+
 def compile_line(r):
     return next(ln for ln in r.lines if ln.startswith("compile"))
 
@@ -54,14 +62,14 @@ class SizingTest(_Fresh):
         flat, lay = placed(CAB)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
-        self.assertEqual(r.sizing["taps"].get(("h/k", "h/b/c0")), 2)
+        self.assertEqual(hands_asked(r.sizing, "h/k", "h/b/c0", "in"), 2)
         self.assertGreaterEqual(len(hands_of(r.layout, "h/k")), 4)   # 1+ out of each, 2 in
 
     def test_a_unit_stored_at_one_hand_a_link_is_laid_again(self):
         flat, lay = placed(CAB)
         with tempfile.TemporaryDirectory() as store:
             # what every build did before: one hand a link. 5.0 step 2.3: the lane search has
-            # no cap (TAPS_MAX is the old engines') and lays an end's hands from its options,
+            # no cap and lays an end's hands from its options,
             # so one hand a link is also every end asked as if no flow were known. The settings
             # are the same in both builds: the key moves by the hands alone
             real = route._end_options
@@ -74,8 +82,7 @@ class SizingTest(_Fresh):
             def spy(*a, **k):
                 seen.append(dict(parts_of(*a, **k) or ()))
                 return parts_of(*a, **k)
-            with mock.patch.object(route, "TAPS_MAX", 1), \
-                    mock.patch.object(route, "_end_options", one_hand), \
+            with mock.patch.object(route, "_end_options", one_hand), \
                     mock.patch.object(route, "unit_parts", spy):
                 old = route.route_layout(flat, lay, CAT, store=store)
             self.assertEqual(old.failed, {})
@@ -86,9 +93,10 @@ class SizingTest(_Fresh):
             with mock.patch.object(route, "unit_parts", spy):
                 new = route.route_layout(flat, lay, CAT, store=store)
             self.assertEqual(new.failed, {})
-            # the count the old engines lay and the options the lane search lays from are both
-            # parts of the key, and the settings are not what moved it
-            self.assertTrue(all("sizing" in p and "hand options" in p
+            # the options the lane search lays from are a part of the key (no link between two
+            # machines is above one hand here, so no "sizing" part), and the settings are not
+            # what moved it
+            self.assertTrue(all("sizing" not in p and "hand options" in p
                                 and "ladders" not in p for p in seen), seen)
             self.assertNotIn("1 from the compiled store", compile_line(new))
             self.assertGreater(len(hands_of(new.layout, "h/k")), len(hands_of(old.layout, "h/k")))
@@ -125,7 +133,6 @@ class BulkTest(_Fresh):
         flat, lay = placed(CAB)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.sizing["hand"], 2.5)
-        self.assertEqual(route.TAPS_MAX, 6)
         ctx = route.RouteCtx(hand_rate=r.sizing["hand"])                # the build's hand
         self.assertEqual(route._link_k("x", need=9.61, ctx=ctx), 4)
         self.assertEqual(route._link_k("x", need=40.0, ctx=ctx), 16)
@@ -148,7 +155,7 @@ class BulkTest(_Fresh):
         r = route.route_layout(flat, lay, CAT, hand_size=(3, 4))
         # fast at hand 3: 7.5/s; bulk at bulk hand 4: 10/s, so 9/s is one bulk hand
         self.assertEqual(r.sizing["hand"], 10.0)
-        self.assertNotIn(("h/cu", "h/q/c0"), r.sizing["taps"])
+        self.assertEqual(hands_asked(r.sizing, "h/cu", "h/q/c0", "out", "bulk-inserter"), 1)
         # the hand sizes were that build's own (``RouteCtx.hand_size``): a later one starts at 1
         self.assertEqual(route.route_ctx(CAT).hand_size, (1, 1))
 
@@ -228,7 +235,7 @@ class MallTest(_Fresh):
         lay = expand.expand_factory(flat, CAT)[0]
         r = route.route_layout(flat, lay, CAT)
         self.assertGreater(len(mall), 20)
-        self.assertEqual({k: n for k, n in r.sizing["taps"].items() if k[1] in mall}, {})
+        self.assertEqual({k: v for k, v in r.sizing["need"].items() if k[1] in mall}, {})
 
     def test_a_line_into_a_chest_of_one_item_is_no_mall(self):
         flat, _lay = placed(CAB)
@@ -241,9 +248,8 @@ class ThinCheckTest(_Fresh):
         # plain inserters alone (the far row off: with it, long-handed hands join them on the
         # chest and the check names those, ``test_a_long_handed_hand_is_judged``)
         plain = handopts.Settings(far=handopts.Choice("off"))
-        with mock.patch.object(route, "TAPS_MAX", 1):
-            r = route.route_layout(flat, lay, CAT, hand="inserter",
-                                   ladders={"": ladder.Ladder(hands=plain)})
+        r = route.route_layout(flat, lay, CAT, hand="inserter",
+                               ladders={"": ladder.Ladder(hands=plain)})
         cks = []
         _new, lines, _changed = hands.assign(r.layout, flat, CAT, allow=("inserter",),
                                              checks=cks, where="t")

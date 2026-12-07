@@ -39,8 +39,8 @@ def jobs_of(text):
     """(flat, lay, the build's context with its sizing, {net: NetJob})."""
     flat, lay = laid_out(text)
     ctx = route.route_ctx(CAT)
-    taps, need, hand = route._sizing(flat, CAT, ctx=ctx)
-    ctx = ctx.sized(taps, need, hand, None)
+    need, hand = route._sizing(flat, CAT, ctx=ctx)
+    ctx = ctx.sized(need, hand, None)
     return flat, lay, ctx, route.jobs(flat, lay, CAT, ctx=ctx)
 
 
@@ -319,36 +319,29 @@ class NoFallbackTest(unittest.TestCase):
 
     def test_a_net_the_lane_search_cannot_route_fails_with_its_reason(self):
         job, held = self.job()
-        asked = []
-
-        def old(*a, **k):
-            asked.append(a[1].net)
-            return [{"name": "transport-belt", "x": 0.5, "y": 0.5, "direction": 0}], "old engine"
-        plan, why = route._lanes_first(CAT, job, held, {0: set(), 1: set()}, set(),
-                                       (-4, -4, 14, 6), 60000, old, ctx=route.RouteCtx())
+        plan, why = route._lane_job(CAT, job, held, {0: set(), 1: set()}, (-4, -4, 14, 6),
+                                    60000, ctx=route.RouteCtx())
         self.assertIsNone(plan)
-        self.assertEqual(asked, [])
         self.assertIn("n:", why)
 
     def test_no_net_is_the_old_engines_any_more(self):
         # the finish, W6: was "the old engine still lays what is no lane job yet" (drills,
-        # carry prices: ``route._lane_na``, which is gone): neither is asked of it
-        self.assertFalse(hasattr(route, "_lane_na"))
-        self.assertFalse(hasattr(route, "_paired_old"))
+        # carry prices: ``route._lane_na``, which is gone). W16: the old engines themselves and
+        # the door that chose between them and the lane search (``_lanes_first``) are gone too
+        for name in ("_lane_na", "_paired_old", "_lanes_first", "_tree_job", "_hub_job",
+                     "_hub_search", "_grow", "_straight_belt", "_direct_rest", "LANE_HUB",
+                     "TAPS_MAX"):
+            self.assertFalse(hasattr(route, name), name)
         for drops, costs in (({"s": route._Drop((0, 1))}, {}), ({}, {"carry": 3.0})):
             job, held = self.job()
             job.drops = drops
-            asked = []
-
-            def old(*a, **k):
-                asked.append(a[1].net)
-                return None, "old engine"
             ctx = route.RouteCtx()
             ctx.costs.update(costs)
             ctx.lane_costs.update(costs)
-            route._lanes_first(CAT, job, held, {0: set(), 1: set()}, set(), (-4, -4, 14, 6),
-                               60000, old, ctx=ctx)
-            self.assertEqual(asked, [])
+            plan, why = route._lane_job(CAT, job, held, {0: set(), 1: set()}, (-4, -4, 14, 6),
+                                        60000, ctx=ctx)
+            self.assertIsNone(plan)
+            self.assertIn("n:", why)
 
 
 if __name__ == "__main__":

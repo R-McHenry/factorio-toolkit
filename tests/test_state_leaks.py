@@ -82,13 +82,13 @@ class RouteSettingsTest(unittest.TestCase):
     def test_two_contexts_share_nothing(self):
         a, b = route.route_ctx(CAT, costs={"belt": 2}), route.route_ctx(CAT)
         self.assertEqual((a.costs["belt"], b.costs["belt"]), (2.0, steiner.COSTS["belt"]))
-        a.taps[("n", "m")] = 3
+        a.need[("n", "m", "in")] = 3.0
         a.ladders["n"] = ladder.Ladder(effort=9)
-        self.assertEqual((b.taps, sorted(b.ladders)), ({}, [""]))
+        self.assertEqual((b.need, sorted(b.ladders)), ({}, [""]))
         # a derived context is a copy: the caller's own is untouched
         soft = a.softened({(1, 1): 2.0})
-        self.assertEqual((a.soft, soft.soft, a.taps, soft.taps),
-                         (None, {(1, 1): 2.0}, {("n", "m"): 3}, {("n", "m"): 3}))
+        self.assertEqual((a.soft, soft.soft, a.need, soft.need),
+                         (None, {(1, 1): 2.0}, {("n", "m", "in"): 3.0}, {("n", "m", "in"): 3.0}))
 
     def test_the_ladder_of_a_net_is_its_own_then_its_modules_then_the_builds(self):
         build_, mod, net = ladder.Ladder(), ladder.Ladder(effort=5), ladder.Ladder(effort=7)

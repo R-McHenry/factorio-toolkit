@@ -13,7 +13,7 @@ def _in(t, r):
 
 class DrillsAreNeverLinked(unittest.TestCase):
     """Review 3: a drill drops its output onto a belt and no inserter takes from it, so the
-    machine-to-machine links (``_direct_rest``) never use one as a driver; several drills and
+    machine-to-machine links (``_direct_rest`` then, ``m2m`` now) never use one as a driver; several drills and
     several consumers got four inserters picking from the drills and no belt."""
 
     def test_two_drills_two_consumers_get_a_belt(self):
@@ -23,8 +23,8 @@ class DrillsAreNeverLinked(unittest.TestCase):
                            taps=[("c0", (4, 0, 5, 1)), ("c1", (4, 2, 5, 3))], drops=drops)
         occ = {(x, y) for r in (d0, d1, (4, 0, 5, 1), (4, 2, 5, 3))
                for x in range(r[0], r[2]) for y in range(r[1], r[3])}
-        plan, how = route._hub_job(CAT, job, occ, {0: set(), 1: set()}, set(),
-                                   (-10, -10, 20, 20), 60000, ctx=route.RouteCtx())
+        plan, how = route._lane_job(CAT, job, occ, {0: set(), 1: set()},
+                                    (-10, -10, 20, 20), 60000, ctx=route.RouteCtx())
         self.assertIsNotNone(plan, how)
         for e in plan:
             if "inserter" not in e["name"]:
@@ -124,37 +124,35 @@ class FitLadder(unittest.TestCase):
         self.assertNotIn("short: t gets", how)
 
 
-class StraightNetsOffTheLanePath(unittest.TestCase):
-    def test_a_straight_net_stays_straight_with_the_lane_hub_off(self):
-        """Review 5: a straight net the lane job does not take (FK_LANE_HUB=0, or ``_lane_na``)
-        got the old engines with no straight at all; 4.3.0's straight belt goes first again."""
+class StraightNets(unittest.TestCase):
+    """Review 5 was two tests of the paths round the lane search: a straight net with
+    FK_LANE_HUB off, and ``_route_in``'s last resort straight belt. The finish, W16: the switch,
+    the old engines and the last resort are gone; a straight net is the lane search's, and one
+    it cannot lay straight fails with its reason."""
+
+    def test_a_straight_net_is_the_lane_searchs(self):
         from fkcore import expand
         from tests.test_stacks import flat_of, LINE
         flat = flat_of(LINE)
         lay, _ = expand.expand_factory(flat, CAT)
-        old = route.LANE_HUB
-        route.LANE_HUB = False
-        try:
-            r = route.route_layout(flat, lay, CAT)
-        finally:
-            route.LANE_HUB = old
+        r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         line = next(ln for ln in r.lines if ln.startswith("routed    line/0/f"))
-        self.assertIn("a straight belt", line)
+        self.assertIn("lane search", line)
+        self.assertFalse(hasattr(route, "LANE_HUB"))
+        self.assertFalse(hasattr(route, "_straight_belt"))
 
-    def test_the_last_resort_straight_belt(self):
-        """Review 5: ``_route_in``'s last resort for a one-start one-goal net, a straight belt
-        where every search fails, is back (here the old engine is made to find nothing)."""
+    def test_no_last_resort_where_the_search_fails(self):
         job = route.NetJob("s", starts=[((0, 0), 1)], goals=[((6, 0), 1)])
-        real = route._tree_lanes
-        route._tree_lanes = lambda *a, **k: (None, "no way")
+        real = route._lane_job
+        route._lane_job = lambda *a, **k: (None, "no way")
         try:
             got, how = route._route_in(CAT, job, {}, [], {"s": job}, (-5, -5, 12, 5), 60000,
                                        ctx=route.RouteCtx())
         finally:
-            route._tree_lanes = real
-        self.assertIsNotNone(got, how)
-        self.assertIn("a straight belt", how)
+            route._lane_job = real
+        self.assertIsNone(got)
+        self.assertIn("no way", how)
 
 
 class RouterVersion(unittest.TestCase):

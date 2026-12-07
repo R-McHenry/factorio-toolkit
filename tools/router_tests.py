@@ -157,7 +157,7 @@ AREA_MODULES = {
     "patch": ["test_route_guard", "test_router_keep", "test_route_keep_2074",
               "test_lane_growth_kinds", "test_lane_growth"],
     "handopts": ["test_handopts", "test_sink_side"],
-    "ground": ["test_route_ground", "test_route_guard", "test_route_cost"],
+    "ground": ["test_route_guard", "test_route_cost"],
     "promote": ["test_route_promote", "test_route_guard"],
     "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace",
               "test_flowcut", "test_ladder"],

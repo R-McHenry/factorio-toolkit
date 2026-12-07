@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 from fkcore import lanesearch as ls
-from fkcore.steiner import Grid, Tree
+from fkcore.steiner import Grid, split_tiles
 
 A = 1
 
@@ -58,7 +58,7 @@ def _shared(tree):
         owners.setdefault((s[0], s[1]), set()).add(s)
         mv = tree.succ.get(s)
         if mv and mv[0] == "split":
-            for t in Tree.split_tiles(s, mv[1]):
+            for t in split_tiles(s, mv[1]):
                 owners.setdefault(t, set()).add(("splitter", s))
     for q, *_r in tree.taps + tree.drops + tree.links:
         owners.setdefault(q, set()).add(("ins", q))

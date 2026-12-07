@@ -7,7 +7,7 @@ from unittest import mock
 from fkcore import connect, expand, fkp, flow, lang, lanesearch, route, steiner
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
-from fkcore.steiner import FixedSink, Grid
+from fkcore.steiner import Grid
 
 CAT = Catalog.load()
 
@@ -34,10 +34,16 @@ def count(r, name):
 
 
 def straight(mode, costs):
-    """A belt 16 tiles east over open ground, at ``costs`` laid over steiner.COSTS."""
-    with mock.patch.dict(steiner.COSTS, costs), mock.patch.dict(os.environ, {"FK_NATIVE": mode}):
-        out = steiner.grow(Grid(set()), (0, 0, 1, 0), [FixedSink("s", (16, 0), 1)], limit=20000)
-    return out["counts"], out["cost"], sorted(out["tree"].succ.items())
+    """A belt 16 tiles east over open ground by the lane search, at ``costs`` laid over its
+    prices. (The finish, W16: this was ``steiner.grow``'s tree until the tile-state tree went.)"""
+    k = dict(lanesearch.COSTS, **costs)
+    job = lanesearch.LaneJob(["a"], starts={1: [((0, 0), 1, (1, 1))]},
+                             goals=[lanesearch.Fixed("g", (16, 0), 1,
+                                                     (lanesearch.ANY, lanesearch.ANY), nets={1})])
+    with mock.patch.dict(os.environ, {"FK_NATIVE": mode}):
+        res = lanesearch.route(Grid(set(), ug_open=bool(k.get("ug_open"))), job, costs=k)
+    tree = res.trees[1]
+    return tree.counts(), res.problems, sorted(tree.succ.items())
 
 
 class Prices(unittest.TestCase):
@@ -67,17 +73,18 @@ class Prices(unittest.TestCase):
 
 class OpenGround(unittest.TestCase):
     def test_defaults_lay_belts(self):
-        counts, _cost, _succ = straight("0", {})
+        counts, problems, _succ = straight("0", {})
+        self.assertEqual(problems, [])
         self.assertEqual(counts["undergrounds"], 0)
 
     def test_dear_belts_tunnel(self):
-        counts, cost, _succ = straight("0", {"belt": 2.0, "ug_open": True})
+        counts, _problems, _succ = straight("0", {"belt": 2.0, "ug_open": True})
         self.assertGreaterEqual(counts["undergrounds"], 4, counts)  # two pairs or more
         self.assertLess(counts["belts"], 10, counts)
 
     def test_flag_off_no_tunnel(self):
         """A dear belt alone, without ug_open, still tunnels only under what stands."""
-        counts, _cost, _succ = straight("0", {"belt": 2.0})
+        counts, _problems, _succ = straight("0", {"belt": 2.0})
         self.assertEqual(counts["undergrounds"], 0)
 
     @unittest.skipUnless(steiner._native is not None, "fkroute not installed")
@@ -85,18 +92,6 @@ class OpenGround(unittest.TestCase):
         for costs in ({}, {"belt": 2.0, "ug_open": True}, {"belt": 3.0, "ug": 7.0, "ug_open": True}):
             with self.subTest(costs=costs):
                 self.assertEqual(straight("1", costs), straight("0", costs))
-
-    @unittest.skipUnless(steiner._native is not None, "fkroute not installed")
-    def test_native_random_fields(self):
-        """test_native's random fields (obstacles, a foreign tunnel, taps) at belt=2 with open
-        tunnels: the native grow gives the Python tree."""
-        from tests.test_native import _case, _run
-        for seed in range(80):
-            grid, root, sinks = _case(seed)
-            if not sinks:
-                continue
-            with self.subTest(seed=seed), mock.patch.dict(steiner.COSTS, belt=2.0, ug_open=True):
-                self.assertEqual(_run("1", grid, root, sinks), _run("0", grid, root, sinks))
 
 
 class RouteLayout(unittest.TestCase):
@@ -124,7 +119,7 @@ class RouteLayout(unittest.TestCase):
 
     @unittest.skipUnless(steiner._native is not None, "fkroute not installed")
     def test_check_mode(self):
-        """FK_NATIVE=check: every kernel call (grow, lane search, hub) agrees with Python at
+        """FK_NATIVE=check: every kernel call (the lane leg, the walks) agrees with Python at
         belt=2 with open-ground tunnels."""
         flat, lay = build(BASE)
         with mock.patch.dict(os.environ, {"FK_NATIVE": "check"}):

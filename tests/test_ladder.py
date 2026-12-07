@@ -354,8 +354,8 @@ class KeptTest(_Fresh):
         real = route._sizing
 
         def low(flat, cat, *, ctx):
-            taps, need, hand = real(flat, cat, ctx=ctx)
-            return {k: 1 for k in taps}, {k: v * 0.4 for k, v in need.items()}, hand
+            need, hand = real(flat, cat, ctx=ctx)
+            return {k: v * 0.4 for k, v in need.items()}, hand
         return mock.patch.object(route, "_sizing", low)
 
     def test_rung_one_lays_the_hands_the_judge_asks_for(self):

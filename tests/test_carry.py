@@ -72,12 +72,6 @@ class PricesTest(unittest.TestCase):
 
     def test_the_move_is_off_at_the_default_prices(self):
         self.assertFalse(steiner.carry_on())
-        self.assertEqual(steiner._carry_k(steiner.COSTS, 1.0), None)
-
-    def test_a_group_is_as_wide_as_its_flow(self):
-        k = dict(steiner.COSTS, carry=2.0, carry_rate=2.0, carry_max=6)
-        self.assertEqual([steiner._carry_k(k, n) for n in (0, 1.9, 2.0, 2.1, 12.0, 12.1)],
-                         [1, 1, 1, 2, 6, None])
 
 
 class CarryTest(_Fresh):
@@ -126,38 +120,6 @@ class CarryTest(_Fresh):
         self.assertFalse(steiner.carry_on())
         self.assertEqual(steiner.COSTS, route._DEFAULT_COSTS)
         self.assertFalse(hasattr(route, "COSTS"))
-
-
-class TreeTest(unittest.TestCase):
-    """The search alone, on open ground."""
-
-    def grow(self, sinks, **costs):
-        grid = steiner.Grid(set())
-        return steiner.grow(grid, (2, 10, 1, 0), sinks, costs=costs)
-
-    def sink(self, name, tile, need):
-        s = steiner.FixedSink(name, tile, 1)
-        s.need = need
-        return s
-
-    def test_two_inserters_side_by_side_for_twice_one_hands_flow(self):
-        k = dict(carry=2.5, carry_rate=2.0, split=50.0)
-        one = self.grow([self.sink("a", (20, 10), 1.0), self.sink("b", (12, 16), 2.0)], **k)
-        two = self.grow([self.sink("a", (20, 10), 4.0), self.sink("b", (12, 16), 4.0)], **k)
-        self.assertEqual(one["problems"], [])
-        self.assertEqual(two["problems"], [])
-        self.assertEqual(one["counts"]["splitters"], 0)
-        self.assertEqual(one["counts"]["carries"], 1)
-        self.assertEqual(two["counts"]["carries"], 2)
-
-    def test_no_branch_below_a_group_with_no_room(self):
-        # b's branch leaves by one inserter (2/s); c, 2/s more, may not hang off that branch
-        k = dict(carry=2.5, carry_rate=2.0, split=50.0)
-        got = self.grow([self.sink("a", (20, 10), 1.0), self.sink("b", (12, 16), 2.0),
-                         self.sink("c", (12, 22), 2.0)], **k)
-        self.assertEqual(got["problems"], [])
-        tree = got["tree"]
-        self.assertTrue(all(v >= -1e-9 for v in tree.room().values()))
 
 
 if __name__ == "__main__":
