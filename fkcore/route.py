@@ -2674,12 +2674,14 @@ def _lane_ids(net, member):
                  for side in "LR")
 
 
-def _standing_of(cat, kept, member=None, must_keep=False):
+def _standing_of(cat, kept, member=None, must_keep=False, net=None):
     """``kept`` (a net's standing carriers) as a ``lanesearch.Standing``, or None where one of
     them is no belt, underground end, splitter or inserter the search knows. ``member`` (the
     finish, W9): one net of a lane pair: the carriers that carry it, with what else their
     lanes hold (``Standing.lanes``: the other net is ``FOREIGN`` on the belts they share), and
-    the pair's hands that join none of its ends left standing. ``must_keep``: a seed."""
+    the pair's hands that join none of its ends left standing. ``must_keep``: a seed. ``net``:
+    the net of a tree that is one net (no ``member``): its belts a rider shares hold the rider
+    ``FOREIGN`` there too (the review of 5.0, empirical[1]), so a new branch keeps off them."""
     from . import lanesearch as ls
     belts, hands, lanes, outside = [], [], {}, []
     for e in kept:
@@ -2713,7 +2715,7 @@ def _standing_of(cat, kept, member=None, must_keep=False):
             belts += [(t, h, "splitter") for t in tiles]
         else:
             return None
-        ids = _lane_ids(e.attrs.get("net"), member) if member is not None else None
+        ids = _lane_ids(e.attrs.get("net"), member or net) if (member or net) else None
         if ids is not None and ls.FOREIGN in ids and not _is_stub(e):
             for t in tiles:
                 lanes[t] = ids
@@ -2867,8 +2869,20 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     if not job.drivers() or not job.consumers():
         return None, "no driver or no consumer of it is placed", None
     kind = lanejob.kind(job)
-    sub = {m: table.get(m, ((), ())) for m in members}
     mine = {e.key for e in old}
+
+    def sub(g):
+        """The judge's table: the net's members, and every net that shares a carrier with one
+        (a rider on its free lane, a lane pair's other net), as the whole build's judge has
+        them (the review of 5.0, empirical[1]: with the members alone a hand of the net that
+        picks off a belt a rider shares was a SPILL, and a net whose rider stood was laid
+        again whole on that word)."""
+        names = set(members)
+        for n in g.nodes.values():
+            if n.carrier and names.intersection(n.nets):
+                names.update(n.nets)
+        return {m: table[m] for m in names if m in table} | \
+            {m: table.get(m, ((), ())) for m in members}
     ground = None
 
     def the_ground():
@@ -2893,7 +2907,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
             s = _trunk(g, m, ends, mine, {e.key: e.name for e in old})
             trunked = trunked or bool(s)
         serve |= s
-    rep = connectmod.connect(g, cat, sub)
+    rep = connectmod.connect(g, cat, sub(g))
     leak = next((lk for lk in rep.leaks if lk.src in serve or lk.dst in serve), None)
     if leak is not None:
         return None, f"what stands of its route would SPILL: {leak.text}", None
@@ -3079,7 +3093,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                 have = {id(e) for e in kept}
                 upto = [e for e in old if id(e) not in have and id(e) not in past
                         and e.key in fed and _is_belt(cat, e)]
-            st = _standing_of(cat, kept + upto, must_keep=seed)
+            st = _standing_of(cat, kept + upto, must_keep=seed, net=net)
             if st is None:
                 return None, "a carrier of its route is none the lane search knows", kept
             if pieces:
@@ -3095,6 +3109,17 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
             if plan is not None:
                 break
         if plan is None:
+            # the review of 5.0 (empirical[1]): a route that rides another net's belt (no tree
+            # of its own to go on from), or one whose stretches a new branch could leave all
+            # carry a rider, is laid again whole, the rider judged again after it (``_standing``)
+            riders = sorted({n for e in kept for n in fkpmod.net_names(e.attrs.get("net"))
+                             if n not in members})
+            if "no tree to go on from" in how:
+                return None, how, None
+            if riders and st is not None and st.lanes:
+                return None, (f"{how}; a new branch off it would carry "
+                              f"{', '.join(riders)}, which ride"
+                              f"{'s' if len(riders) == 1 else ''} it"), None
             return None, how, kept
         got = place(plan, kept + upto, plain_tag, lambda e: "")
         if isinstance(got, str):
@@ -3122,7 +3147,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     if seed and (turned or {e.key for e in out} != mine):
         return None, "the lane search would turn or replace a carrier of the seed", kept
     g2 = graph(route)
-    rep = connectmod.connect(g2, cat, sub)
+    rep = connectmod.connect(g2, cat, sub(g2))
     rkeys = {e.key for e in route}
     leak = next((lk for lk in rep.leaks if lk.src in rkeys or lk.dst in rkeys), None)
     if leak is not None:

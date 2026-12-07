@@ -109,5 +109,101 @@ class SeedTest(Base):
         self.assertIn("a|a", {e.net for k, e in r.layout.entities.items() if k.startswith("~a/")})
 
 
+#: the review of 5.0 (empirical[1]), designs of its inc batch (f2.json): a consumer m99 of the
+#: iron net n2 added after a first build in which another net rides n2's belt
+Z2_10 = """
+m1 = Assembler<recipe=copper-cable> @(7, 7)
+m2 = Assembler<recipe=electronic-circuit> @(13, 30)
+m3 = Assembler<recipe=iron-gear-wheel> @(0, 1)
+m4 = Assembler<recipe=iron-gear-wheel> @(7, 12)
+m5 = Assembler<recipe=transport-belt> @(18, 0)
+s_copper = Chest<requester, item=copper-plate, rate=4/s> @(7, 18)
+s_iron = Chest<requester, item=iron-plate, rate=2/s> @(13, 0)
+x_transp = Chest<provider> @(8, 2)
+x_electr = Chest<provider> @(1, 24)
+net n1: s_copper -> m1
+net n2: s_iron -> m2, m3, m4, m5
+net n3: m1 -> m2
+net n4: m2 -> x_electr
+net n5: m3, m4 -> m5
+net n6: m5 -> x_transp
+"""
+Z2_8 = """
+m1 = Assembler<recipe=copper-cable> @(28, 16)
+m2 = Assembler<recipe=copper-cable> @(28, 10)
+m3 = Assembler<recipe=electronic-circuit> @(28, 38)
+m4 = Assembler<recipe=inserter> @(9, 3)
+m5 = Assembler<recipe=iron-gear-wheel> @(37, 3)
+m6 = Assembler<recipe=transport-belt> @(28, 0)
+s_copper = Chest<requester, item=copper-plate, rate=2/s> @(9, 36)
+s_iron = Chest<requester, item=iron-plate, rate=8/s> @(17, 16)
+x_transp = Chest<provider> @(22, 14)
+x_insert = Chest<provider> @(8, 17)
+net n1: s_copper -> m1, m2
+net n2: s_iron -> m3, m4, m5, m6
+net n3: m1, m2 -> m3
+net n4: m3 -> m4
+net n5: m4 -> x_insert
+net n6: m5 -> m4, m6
+net n7: m6 -> x_transp
+"""
+Z2_43 = """
+m1 = Assembler<recipe=copper-cable> @(8, 30)
+m2 = Assembler<recipe=electronic-circuit> @(12, 13)
+m3 = Assembler<recipe=electronic-circuit> @(14, 24)
+m4 = Assembler<recipe=iron-gear-wheel> @(2, 12)
+m5 = Assembler<recipe=transport-belt> @(7, 7)
+s_copper = Chest<requester, item=copper-plate, rate=1/s> @(6, 13)
+s_iron = Chest<requester, item=iron-plate, rate=1/s> @(7, 26)
+x_transp = Chest<provider> @(13, 30)
+x_electr = Chest<provider> @(14, 18)
+net n1: s_copper -> m1
+net n2: s_iron -> m2, m3, m4, m5
+net n3: m1 -> m2, m3
+net n4: m2, m3 -> x_electr
+net n5: m4 -> m5
+net n6: m5 -> x_transp
+"""
+
+
+def with_m99(text):
+    """``text`` with a pipe assembler m99 east of everything on the iron net, and its chest."""
+    xs = [int(m.group(1)) for m in re.finditer(r"@\((\d+), (\d+)\)", text)]
+    ys = [int(m.group(2)) for m in re.finditer(r"@\((\d+), (\d+)\)", text)]
+    x, y = max(xs) + 7, (min(ys) + max(ys)) // 2
+    text = re.sub(r"^(net n2: s_iron -> .*)$", r"\1, m99", text, flags=re.M)
+    return re.sub(r"^(net n1:)", f"m99 = Assembler<recipe=pipe> @({x}, {y})\n"
+                  f"x99 = Chest<provider> @({x + 6}, {y + 5})\n\\1", text, count=1,
+                  flags=re.M) + "net n99: m99 -> x99\n"
+
+
+class RiderGrowthTest(Base):
+    """The review of 5.0 (empirical[1]): a net another net rides grows like any other. The
+    growth's judge knows the rider (a hand of the net that picks off the shared belt is no
+    SPILL), and a new branch leaves where the rider is not aboard."""
+
+    def grown(self, text):
+        f0, r0 = routed(text)
+        old = committed(r0)
+        self.assertTrue(any("|" in (e.net or "") and set(fkp.net_names(e.net)) - {"n2"}
+                            for e in old["n2"]), "nothing rides n2 in the first build")
+        flat, r = routed(with_m99(text), patch=old)
+        self.sound(flat, r)
+        return r, old
+
+    def test_a_new_consumer_of_a_net_a_rider_shares_is_patched_in(self):
+        for text in (Z2_10, Z2_8):
+            r, old = self.grown(text)
+            self.assertEqual((r.routed, r.again), (["n99"], {}))       # n99 is new
+            m = re.search(r"m99\.in1: .*; (\d+) of (\d+) carriers kept", r.patched.get("n2", ""))
+            self.assertTrue(m, r.patched.get("n2"))
+            self.assertGreaterEqual(int(m.group(1)), int(m.group(2)) - 1)
+
+    def test_a_net_with_no_branch_point_free_of_its_rider_is_laid_again_and_says_so(self):
+        r, _old = self.grown(Z2_43)
+        self.assertIn("n2", r.routed)
+        self.assertRegex(r.again["n2"], r"a new branch off it would carry n3, which rides it$")
+
+
 if __name__ == "__main__":
     unittest.main()

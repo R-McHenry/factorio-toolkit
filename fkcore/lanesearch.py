@@ -4611,10 +4611,15 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
                         and (r[2][0] in ("leaf", "out", "carry")
                              or (r[2][3][0], r[2][3][1]) not in onto)]
                 # the finish, W9: ends that want the other net of a lane pair aboard
-                # (``Standing.lanes``) are branched off where it is
-                if tree.also_on and all(FOREIGN in (getattr(goals[i], "need", None) or ())
-                                        for i in (ways or left)):
+                # (``Standing.lanes``) are branched off where it is; ends none of which wants it
+                # (a plain net's new end, its belts a rider shares: the review of 5.0,
+                # empirical[1]) off where it is not, or the branch carries it to them
+                wants = [FOREIGN in (getattr(goals[i], "need", None) or ())
+                         for i in (ways or left)]
+                if tree.also_on and all(wants):
                     rows = [r for r in rows if FOREIGN in r[0][4:6]]
+                elif tree.also_on and not any(wants):
+                    rows = [r for r in rows if FOREIGN not in r[0][4:6]]
             if thin_ban:
                 rows = [r for r in rows if r[2] not in thin_ban]
             if not first and not rows and job.rates and not job.straight:

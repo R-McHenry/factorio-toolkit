@@ -135,8 +135,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.15 (review, rides after a re-lay): a net that stood on carriers of a net laid again
 #: in the standing pass is judged again (``route._standing``); a tap is met where its last hand
 #: picks, not at a tail past it (``lanesearch._path_tree``); the route a search just found is
-#: kept among the known (``UnitState.learn``)
-ROUTER = "5.0-w16.15"
+#: kept among the known (``UnitState.learn``);
+#: 5.0-w16.16 (review, growth over what stands): a growth's judge knows the nets that ride the
+#: net's belts, a new branch leaves where no rider is aboard, and a net with nowhere else to
+#: branch (or that rides another net's belt) is laid again whole (``route._grow_net``)
+ROUTER = "5.0-w16.16"
 
 
 def store_dir(out):
