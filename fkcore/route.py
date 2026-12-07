@@ -214,6 +214,10 @@ class NetJob:
     rates: dict = field(default_factory=dict)      # 4.0: {source key | start tile: items/s} a wide net's drivers put on
     alone: dict = field(default_factory=dict)      # 4.0.5: a pair's {(goal tile, heading): "l" | "r"}: an end that takes one net's item alone
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
+    # 5.0 review: a `balance` net (fkcore.balance): its consumers along one belt, no splitter.
+    # A consumer before a splitter sees all of the flow and one after it half, and the search
+    # has no flow model to keep every hand after the split (as a wide net's, LaneJob.rates)
+    even: bool = False
     direct: list = field(default_factory=list)     # 3.0: [(driver, consumer)] dropped straight in
     # 53-lanetrace: the items the netlist gives the net (its lane's goal: a lane of it holds
     # these and nothing else); not part of the signature
@@ -1493,6 +1497,19 @@ def _direct_how(plan, ridden, shared):
     return ", ".join(words)
 
 
+def _cut_feeds_own(t, p, s):
+    """Would ``p``, left a leaf by cutting ``s`` off, point into a carrier of the tree's own?
+    A leaf runs its arrival heading (``LaneTree.out_heading``): where the leg turned into ``s``
+    that is a new tile, and a belt of the tree there makes a loop or a second side feed the
+    lanes know nothing of (review, balancers: a balance net's last leg turned off its own
+    trunk's side, and the cut turned it back into the trunk, a ring)."""
+    d = t.edir_at.get(p, p[2])
+    front = (p[0] + steinermod.DX[d], p[1] + steinermod.DY[d])
+    if front == (s[0], s[1]):
+        return False
+    return any(o[0] != "ins" for o in t.tiles().get(front, ()))
+
+
 def _no_tails(tree, net, used=()):
     """A lane tree less the belts past the last tile anything uses: a leaf no inserter picks
     from or drops on and no belt end goal ends at (a tap met at a leg's end whose hand picks a
@@ -1512,7 +1529,7 @@ def _no_tails(tree, net, used=()):
         cut = [s for s in t.own() if s not in t.succ and s not in t.roots
                and not t.terminal.get(s, False) and (s[0], s[1]) not in used
                and preds.get(s) and all(t.succ.get(p, ("",))[0] in ("step", "side", "jump")
-                                        for _h, p in preds[s])]
+                                        and not _cut_feeds_own(t, p, s) for _h, p in preds[s])]
         if not cut:
             return t
         for s in cut:
@@ -4232,6 +4249,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if any(getattr(flat.nets.get(m), "straight", False)
                for m in fkpmod.net_names(name) or [name]):
             job.straight = STRAIGHT_NET
+        job.even = any(getattr(flat.nets.get(m), "mode", None) == "balance"
+                       for m in fkpmod.net_names(name) or [name])
     terrain = frozenset(tuple(t) for t in blocked)
     region_of = _region_ground(flat, js, regions)
     have = {e.owner[1:] for e in lay.entities.values() if e.owner.startswith("~")}
