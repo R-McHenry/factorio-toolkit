@@ -831,3 +831,136 @@ Run here, all green: `test_lane_growth_kinds` 5, `test_lanes_pairs` 30, `test_la
   the lane search over it; ..." where the seed is a tree (only `test_design` was found).
 - `tests.test_layout.LoopTest.test_two_rounds_do_not_get_worse`, which W8 left red: not
   looked at here.
+
+## W10
+
+Ring and hand tiles as negotiated resources; the claim pre-pass, the reserve and the group retry
+out. Commits 4eec024 and b59dabc. Kernel untouched (fkroute 0.5.5). ROUTER `5.0-w10`.
+
+**Built**
+
+- `fkcore/lanesearch.py`
+  - `LaneTree.free` no longer shuts a hand out of a tile on soft ground; `LaneTree.soft_at`
+    sums the soft price of tiles. A hand's tile pays it in `Tap.pick` (the tap goal price, the
+    one the kernel calls back for too; candidates of a belt tile sorted by soft price), in
+    `_driver_starts`, `_under_starts`, `_carry_starts`, `_mine_starts` (g0 of the start rows)
+    and for a splitter's half in `_tree_starts` (`out`, `split`, `split_end`).
+  - One more hand of a machine that has one stands on no tile whose soft price is as much as
+    the hand itself (`Tap.pick`, `_driver_starts`): the set stays short there, with its line.
+    This is what makes stone and landfill come out 11 + 1 in either source order.
+  - `hand_link(..., soft=)`: a machine-to-machine hand takes the cheapest gap tile by soft
+    price; `_direct_links` passes the grid's.
+  - `_starves(before, after, job)`: the machines whose hands get less with a splitter's branch
+    than without (`_hand_flows`). In `_route_net` a first route's leg that starts at a
+    splitter and starves a machine is not laid while another start reaches the goal (up to
+    `SPLIT_TRIES` starts banned; where none does the splitter is laid and the tree says who
+    lost, `LaneTree.starved`). In `_reroute` a cheaper branch that starves a machine is not
+    taken. Before W10 a splitter's half could not stand on a tile another net was priced on,
+    which kept such splitters rare; with hands priced, bench module_8ports laid `m/k` by one
+    and `ca` got 1.00 of 2.00 cable/s.
+- `fkcore/unitroute.py`
+  - `ring_price(rings)`: the static pre-price, `NEG_PRES * min(1, hands asked / free tiles)`
+    per tile, summed over rings. `negotiate(..., prior=, stuck=, short_of=)`: round 0 carries
+    it for the nets after the one searched, later rounds for the nets that failed; `settle`
+    lays the nets that cannot move (`stuck`) first and keeps the prior as soft on hard ground.
+  - `ordered`: the whole unit once more in order on hard ground, kept where (failed nets,
+    machines left short, carriers) is lower, else the negotiated routes stand.
+    `UnitState.in_order`, `UnitState.short`.
+  - `tighten`: up to `TIGHTEN_PASSES = 4` passes; a route is kept where it leaves fewer
+    machines short, or as many on fewer carriers.
+- `fkcore/route.py` (`_route_layout`): `ring_prior(net, routes)` builds the pre-price from
+  the rings of the machines the unrouted nets ask hands at (`ring_of`, `asks_of`: the near
+  and far hands of the cheapest option, `_end_options`) and the gap tiles of their direct
+  links (`links_of`); `stuck(net)` (a pure machine-to-machine net) goes first in the unit's
+  order; `lay_net` searches with the prior as soft; `job.short` also names the machines a
+  splitter starved, with a `short:` note.
+- `fkcore/lanejob.py`: `_tap`, `_put`, `_asked` without the reserve.
+
+**Deleted**
+
+`route._direct_claims`, `_direct_pairs_of`, `_leave`, `_later_on`, `NetJob.later`, the leave
+retry in `_lane_job` and its "took the tiles kept for" note, `claim_at` / `avoid_of` claims,
+`in_way`, `liftable`, `inside`, `held_now`, the group loop in `route_once`, the `group` report
+lines, `GROUP_BUDGET`, `GROUP_MAX`, `GROUP_MARGIN`, the `claimed` parameter of `_fits`, the
+claims in `_repair`, `group_max` of `route_layout`; `Tap.leave`, `Put.leave`,
+`lanesearch._put_leave`, `Delta.leave`, `Variant.leave`, `lanejob._kept`.
+
+**Left undone, and why**
+
+- `ordered` is a guard, not the design: with hands priced, two nets on one side of a row of
+  machines chase each other and stop on longer routes than a pass in order lays (row12: 253
+  carriers negotiated, 220 in order). W12 (order effects out) is where the rounds should beat
+  the order on their own; `ordered` should go then.
+- With ground off (pure in-order, `Ladder(ground=Choice("off"))`) there is no reserve and no
+  negotiation: stone-first there fails the second net ("nowhere to start from"). The ground
+  choice is W15's to remove.
+- `group_budget` stays as the fluid pass's seconds (`route.FLUID_BUDGET = 3.0`,
+  `fluid_route.Pass.lay`); `flow.py` still reads `--group-max` and does nothing with it. The
+  option words are W15's.
+- The unit has no flow judge (the notes hold no W7 section): `ordered` and `tighten` count
+  machines left short by the lane search's own hand flows, which is per net. A unit judge
+  would replace that count.
+- `_unstick` lays its legs with no `_starves` check (it runs where no other leg reaches).
+- The tally was not run here (builders do not run it). The group retry count before deletion,
+  measured by my side-by-side over 58 builds (bench jobs, examples, tests/data): 1 net,
+  `blue/0/ts|blue/0/tp` (example blue6 and tests/data/stacks/blue6.fk), not 0. It routes
+  without the group try, same carriers; no net is lost in the 58 builds.
+- "0 nets changed outcome otherwise": no net changed routed/failed. Carriers moved in 11 of
+  58 builds (6575 -> 6572 in all): corridor_bound 120 -> 126, crossing 187 -> 184, mall_cell
+  and early-mall 151 -> 158 (68 inserters both ways; `cio` 6b -> 13b, `fee` +2b +1s, `cu` +1,
+  `fem` -2), module_8ports 210 -> 203, busbase 518 -> 506, compact-mall 231 -> 220 (53
+  inserters both ways), layout 50 -> 52, mall 110 -> 113, red-chain 778 -> 787 (103 -> 105
+  inserters: `chain/pl/p1/p` and `p2/p` 2 -> 3 hands), stacks/blue.fk 182 -> 178.
+- Red before W10 and still red, not looked at:
+  `tests.test_driver_side.TunnelUnderASourceTest.test_the_builder_offers_it_beside_the_plain_job_and_the_cheaper_is_kept`,
+  `tests.test_route_promote.PromoteTest.test_the_promoting_pass_takes_the_last_pass_answers`.
+
+**Python-only moves**
+
+All of it. The soft price reaches the kernel as data: start rows carry it in g0, the tap goal
+price comes from `Tap.pick` by the callback, link tiles are chosen in `hand_link`. `_starves`
+runs after `_attach`, outside the kernel. `FK_NATIVE=check` over the short bench: same
+summary, no difference reported.
+
+**Tests rewritten or deleted**
+
+- `tests/test_hand_options.py`: `PerimeterTest` rewritten: the net laid first leaves the other
+  its tile (11 + 1, by price), the same hands in either source order, a hand pays for a tile
+  another net holds, the reserve's names are gone. Deleted
+  `test_without_it_the_other_net_is_refused...` and `test_the_tiles_kept_are_the_ones...`
+  (both mocked `_leave`). `test_past_the_ring_long_hands_join_the_near_ones` and ForceTest's
+  second half read the set of hand kinds and the flow carried (the landfill hand stands on a
+  near tile now, so stone lays 8 plain + 3 long where it laid 5 + 5). 23 OK, 2 expected
+  failures.
+- `tests/test_lanejob.py`: `LaterTest` deleted (`_later_on` gone). 24 OK.
+- `tests/test_route_units.py`: the group-lift test is `test_a_world_net_that_fails_lifts_nothing`. 3 OK.
+- `tests/test_route_policy.py`: runs with ground off, `group_budget=0` gone,
+  `test_no_group_try`, `test_each_net_once`. 9 OK (2 failures and 2 errors at W9's head).
+- `tests/test_unitroute.py`: hard-call count for z is 2 with `in_order` False; new tests for
+  `ring_price`, the prior, stuck first, `ordered`, `short_of`, two nets on one machine, the
+  names gone. 24 OK.
+- Also run, unchanged: `test_sink_side` 14 OK, `test_lane_growth_kinds` 5 OK,
+  `test_driver_side` 15 of 16 (the one above).
+
+**Bench** (`python tools\route_bench.py --short`)
+
+| | routed and connected | full rate | roots | time |
+|---|---|---|---|---|
+| before (W9, b1a504b) | 19/19 | 14/19 | 3 design-bound, 1 router-bound | about 7 s of 97 |
+| after | 19/19 | 14/19 | 3 design-bound, 1 router-bound | 7.8 to 9.1 s of 97 |
+
+**What the test stage should show**
+
+- No `group` line in any route report; the tally's group retry count has nothing to count.
+- Unit keys change with ROUTER `5.0-w10`; route memo keys change too (the ground key lost
+  the budget and group size).
+- A test that names `_leave`, `_later_on`, `_direct_claims`, `GROUP_BUDGET`, `GROUP_MAX`,
+  `GROUP_MARGIN`, `Tap(leave=`, or passes `group_max=` to `route_layout`, fails on the
+  missing name; grep found them only in the files rewritten above.
+- Carrier pins move in the builds listed under "left undone"; inserter counts moved only in
+  red-chain (+2). A pin on mall_cell / early-mall carriers (151) reads 158.
+- `tests.test_route_cost.RouteLayout.test_redgreen_dear_belts` raced `GROUP_BUDGET`; with the
+  group try gone it may be steady now (not measured; `tools/router_tests.py` still lists it
+  as flaky).
+- A report may carry a new note "short: X gets half of what its hands had (a splitter is the
+  only way on to the net's next end)".
