@@ -58,7 +58,7 @@ from .steiner import DX, DY, INF, _ent, _fdir, _tap_ent
 
 __all__ = ["EMPTY", "FOREIGN", "ANY", "COSTS", "Fixed", "Way", "Tap", "Host", "Hosts",
            "LaneJob", "LaneTree", "Result", "Standing", "route", "build_hosts", "lanes_ok",
-           "native_on"]
+           "native_on", "KernelMismatch"]
 
 EMPTY, FOREIGN, ANY = 0, 255, -1
 #: in a goal's need while a net still has drivers to attach: the net itself, or nothing yet
@@ -2391,15 +2391,29 @@ def _trace(parent, st):
 
 
 # -- the native kernel (optional) -------------------------------------------------------------------
+class KernelMismatch(RuntimeError):
+    """The fkroute found is not the kernel ``KERNEL`` names."""
+
+
 def native_on():
-    """True when the leg runs in fkroute: its ``lane_astar`` with the physics taken, FK_NATIVE
-    not 0, and its version ``KERNEL`` exactly. Any other fkroute (an older one pip left on the
-    path, a newer one from another tree) and the legs run in Python: the leg is mirrored step
-    for step, so a kernel is right for one ``_leg_py`` only."""
-    n = steiner._native
-    return n is not None and hasattr(n, "lane_astar") \
-        and str(getattr(n, "__version__", "")) == KERNEL and n.physics_ready() \
-        and os.environ.get("FK_NATIVE", "1") != "0"
+    """True when the leg runs in fkroute: its ``lane_astar`` with the physics taken and its
+    version ``KERNEL`` exactly; False with FK_NATIVE=0 or no fkroute at all (the legs run in
+    Python). Any other fkroute (an older one pip left on the path, one not rebuilt, a newer one
+    from another tree) raises ``KernelMismatch`` naming the rebuild: the leg is mirrored step
+    for step, so a kernel is right for one ``_leg_py`` only, and a quiet fall back to Python
+    legs is a route ~3x slower that nothing reports."""
+    if os.environ.get("FK_NATIVE", "1") == "0":
+        return False
+    n = steiner._native if steiner._native is not None else steiner._found
+    if n is None:
+        return False
+    v = str(getattr(n, "__version__", "?"))
+    if v != KERNEL or not hasattr(n, "lane_astar"):
+        raise KernelMismatch(
+            f"fkroute {v} found ({getattr(n, '__file__', '?')}), the lane search is written for "
+            f"{KERNEL}: rebuild it with 'python tools/native_build.py' in this tree (or set "
+            f"FK_NATIVE=0 to run every leg in Python)")
+    return n.physics_ready()
 
 
 #: the one fkroute version whose ``lane_astar`` mirrors ``_leg_py`` as it stands here (the
@@ -2409,8 +2423,8 @@ def native_on():
 #: of a tunnel under another net's tunnel on its axis (the finish's W12: ``unitroute.Soft.spans``),
 #: 0.5.8 (the finish's W16) is the same leg in the kernel that lost the tile-state searches,
 #: and 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``).
-#: tests/test_lane_parity.py holds the two legs together and is skipped, not passed, where the
-#: kernel found is another; any other version and the legs run in Python
+#: tests/test_lane_parity.py holds the two legs together; any other version found is an error
+#: (``native_on``)
 KERNEL = "0.5.9"
 
 

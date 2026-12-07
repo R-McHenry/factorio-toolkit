@@ -11,9 +11,10 @@ machine-to-machine links, a standing tree grown, waypoints, soft prices and othe
 so a move the kernel mirrors is on some job's path. ``CoverageTest`` holds that: the legs the
 kernel ran, the moves on the paths, the tree's hops.
 
-When the kernel is not the one ``lanesearch.KERNEL`` names (none built, or a stale one found
-first on the path), ``native_on()`` is False, every leg runs in Python and there is nothing to
-compare: the comparing tests are *skipped*, never passed. ``PlantedTest`` plants one-line
+With no fkroute at all (or FK_NATIVE=0) ``native_on()`` is False, every leg runs in Python and
+there is nothing to compare: the comparing tests are *skipped*, never passed. A kernel that is
+not the one ``lanesearch.KERNEL`` names (a stale one found first on the path) is an error:
+``native_on()`` raises ``KernelMismatch`` naming tools/native_build.py. ``PlantedTest`` plants one-line
 changes in ``_leg_py``'s own source and holds that the corpus catches each.
 
     python -m unittest tests.test_lane_parity            (inside 30 s)
@@ -22,6 +23,7 @@ changes in ``_leg_py``'s own source and holds that the corpus catches each.
 import inspect
 import os
 import random
+import re
 import sys
 import time
 import unittest
@@ -56,8 +58,8 @@ def why_python():
         found = f"fkroute {getattr(fkroute, '__version__', '?')} ({fkroute.__file__})"
     except ImportError:
         found = "no fkroute"
-    return (f"{found} is not the kernel lanesearch.KERNEL names ({ls.KERNEL}): the legs run in "
-            f"Python, nothing to compare (python tools/native_build.py)")
+    return (f"{found}: the legs run in Python, nothing to compare (python tools/native_build.py "
+            f"builds {ls.KERNEL})")
 
 
 # -- the corpus -------------------------------------------------------------------------------------
@@ -391,7 +393,7 @@ def same(a, b):
 
 # -- the tests ----------------------------------------------------------------------------------------
 class GateTest(unittest.TestCase):
-    """``native_on`` takes the kernel ``KERNEL`` names and no other."""
+    """``native_on`` takes the kernel ``KERNEL`` names; any other found is an error."""
 
     def test_the_kernel_is_named_exactly(self):
         self.assertRegex(ls.KERNEL, r"^\d+\.\d+\.\d+$")
@@ -400,11 +402,10 @@ class GateTest(unittest.TestCase):
             crate = next(l.split('"')[1] for l in fh if l.startswith("version"))
         self.assertEqual(ls.KERNEL, crate, "lanesearch.KERNEL is not the crate's version")
 
-    def test_any_other_version_runs_python(self):
+    def test_any_other_version_is_an_error(self):
         n = steiner._native
         if n is None or not hasattr(n, "lane_astar"):
-            self.assertFalse(ls.native_on())
-            self.skipTest("no fkroute: nothing to refuse")
+            self.skipTest("no fkroute of this tree to dress as another")
 
         class Other:
             def __init__(self, v):
@@ -417,16 +418,25 @@ class GateTest(unittest.TestCase):
             for v in (f"{major}.{minor}.{patch - 1}", f"{major}.{minor}.{patch + 1}",
                       f"{major}.{minor + 1}.0", f"{major}.{minor}", "0", "?"):
                 with mock.patch.object(steiner, "_native", Other(v)):
-                    self.assertFalse(ls.native_on(), v)
+                    with self.assertRaisesRegex(ls.KernelMismatch, "tools/native_build.py"):
+                        ls.native_on()
+                # an fkroute too old for steiner to drive (site-packages' 0.2.0) is named too
+                with mock.patch.object(steiner, "_native", None), \
+                        mock.patch.object(steiner, "_found", Other(v)):
+                    with self.assertRaisesRegex(ls.KernelMismatch, re.escape(f"fkroute {v} found")):
+                        ls.native_on()
             with mock.patch.object(steiner, "_native", Other(ls.KERNEL)):
                 self.assertTrue(ls.native_on())
-            with mock.patch.object(steiner, "_native", None):
+            with mock.patch.object(steiner, "_native", None), \
+                    mock.patch.object(steiner, "_found", None):
                 self.assertFalse(ls.native_on())
-        with mock.patch.dict(os.environ, {"FK_NATIVE": "0"}):
+        with mock.patch.dict(os.environ, {"FK_NATIVE": "0"}), \
+                mock.patch.object(steiner, "_native", Other("0.0.1")):
             self.assertFalse(ls.native_on())
 
-    def test_a_stale_kernel_runs_no_native_leg(self):
-        """With another version on the path every leg is Python's, check mode included."""
+    def test_a_stale_kernel_routes_nothing(self):
+        """With another version on the path a route stops on the error, in check mode too; it
+        lays no tree of Python legs in silence."""
         n = steiner._native
         if n is None or not hasattr(n, "lane_astar"):
             self.skipTest("no fkroute")
@@ -439,8 +449,10 @@ class GateTest(unittest.TestCase):
         case = corpus()[0]
         with mock.patch.object(steiner, "_native", Stale()), \
                 mock.patch.object(ls, "_leg_native", side_effect=AssertionError("native leg")):
-            case.route("check")
-            case.route("1")
+            for mode in ("check", "1"):
+                with self.assertRaises(ls.KernelMismatch):
+                    case.route(mode)
+            case.route("0")
 
 
 class CorpusTest(unittest.TestCase):
