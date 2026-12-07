@@ -28,6 +28,12 @@ outcome changed between two runs, and the counts that moved. ``--short`` judges 
 (``tools/shortfall.py``: each net the judge reports short or too-thin, design- or router-bound)
 and puts that in the JSON, where ``--diff`` lists the shortfalls whose verdict changed.
 
+Carriers: every build's router-laid entities are counted from its layout by kind (belts,
+underground ends, splitters, inserters, pipes) and written per build in the JSON (version 2).
+``--carriers BASE.json`` (and ``--diff`` of two runs that have them) prints each example against
+the baseline: the target is belts + underground ends + splitters at or below it; inserters are
+printed apart, beside what the example is short of on each side (the rate a rise bought).
+
 Exit status: 1 when a source raised, a build did not exit 0, a test module had failures or
 errors, or the judge could not read a build; else 0. ``--report-only`` always exits 0. A failed
 net is reported, not counted: the tests make some fail on purpose.
@@ -78,6 +84,7 @@ class Recorder:
         self.short = False                    # --short: judge each build's shortfalls
         self.falls = []                       # one dict per judged build: its shortfall rows
         self.judge_secs = 0.0
+        self.carriers = []                    # one dict per build: what the router laid, by kind
 
     # -- records --------------------------------------------------------------------------------
     def event(self, net, engine, outcome, why=""):
@@ -117,6 +124,7 @@ class Recorder:
         recs, self.window = self.window, None
         self.builds[self.source] += 1
         build = self.builds[self.source]
+        self.carriers.append(dict(count_carriers(r), source=self.source, build=build))
         per = collections.defaultdict(list)
         for rec in recs:
             for ev in rec["events"]:
@@ -157,6 +165,128 @@ class Recorder:
                               "secs": round(secs, 3), "tried": tried})
 
 
+#: the kinds a build's route carriers are counted in. The carriers target (PLAN-ROUTER, 12-06
+#: evening; the lead's reading 12-07) is on ``TARGET_KINDS``; inserters are printed apart, since
+#: a route at full rate may need hands 4.3.0 left out; pipes are no part of it.
+KINDS = ("belts", "undergrounds", "splitters", "inserters", "pipes")
+TARGET_KINDS = ("belts", "undergrounds", "splitters")
+
+
+def _kind(name):
+    if name == "underground-belt" or name.endswith("underground-belt"):
+        return "undergrounds"
+    if name == "splitter" or name.endswith("splitter"):
+        return "splitters"
+    if "inserter" in name:
+        return "inserters"
+    if name.endswith("transport-belt"):
+        return "belts"
+    if "pipe" in name:
+        return "pipes"
+    return "other"
+
+
+def count_carriers(r):
+    """What the router laid in a build's layout (the ``~`` entities: twins, stored units and
+    pass-throughs are in it as they stand), by kind: {belts, undergrounds (ends), splitters,
+    inserters, pipes, other}."""
+    out = dict.fromkeys(KINDS + ("other",), 0)
+    lay = getattr(r, "layout", None)
+    for key, e in (getattr(lay, "entities", None) or {}).items():
+        if key.startswith("~"):
+            out[_kind(e.name)] += 1
+    return out
+
+
+def carriers_by_source(data):
+    """{source: {kind: n, builds: n}} summed over a source's builds; None when the run has no
+    carrier counts (a JSON older than version 2)."""
+    if data.get("carriers") is None:
+        return None
+    out = {}
+    for c in data["carriers"]:
+        row = out.setdefault(c["source"], dict.fromkeys(KINDS + ("other", "builds"), 0))
+        for k in KINDS + ("other",):
+            row[k] += c.get(k, 0)
+        row["builds"] += 1
+    return out
+
+
+def carriers_against(base, now, only="example:"):
+    """The sources of both runs (``only``: a prefix; the target is per example) -> [row]:
+    {source, base, now (TARGET_KINDS summed), more (now - base), kinds {kind: (base, now)},
+    hands (base, now), builds (base, now)}, by name; and the sources in one run only."""
+    a, b = carriers_by_source(base) or {}, carriers_by_source(now) or {}
+    rows, alone = [], []
+    for src in sorted(set(a) | set(b)):
+        if not src.startswith(only):
+            continue
+        if src not in a or src not in b:
+            alone.append((src, "base" if src in a else "now"))
+            continue
+        x, y = a[src], b[src]
+        bx, by = sum(x[k] for k in TARGET_KINDS), sum(y[k] for k in TARGET_KINDS)
+        rows.append({"source": src, "base": bx, "now": by, "more": by - bx,
+                     "kinds": {k: (x[k], y[k]) for k in TARGET_KINDS},
+                     "hands": (x["inserters"], y["inserters"]),
+                     "builds": (x["builds"], y["builds"])})
+    return rows, alone
+
+
+def _rates_by_source(data):
+    """{source: (got, asked)} summed over a --short run's shortfall rows with a finite ask."""
+    out = {}
+    for f in data.get("short") or []:
+        g, a = out.get(f["source"], (0.0, 0.0))
+        for r in f["rows"]:
+            if isinstance(r.get("asked"), (int, float)) and r["asked"] != float("inf"):
+                g, a = g + r["got"], a + r["asked"]
+        out[f["source"]] = (g, a)
+    return out
+
+
+def carriers_report(base, now, echo=print):
+    """Carriers per example against a baseline: belts, underground ends and splitters (the
+    target), inserters apart with the shortfall each side has (the rate a rise bought). ->
+    {over: [source], of: n, more: total over, hands_up: [source]}."""
+    rows, alone = carriers_against(base, now)
+    sa, sb = _rates_by_source(base), _rates_by_source(now)
+    echo(f"\ncarriers per example against {base.get('head', '?')}: belts, underground ends, "
+         "splitters (the target); inserters apart")
+    echo(f"  {'example':<26} {'base':>5} {'now':>5} {'':>5}   {'b/u/s base':>12} {'b/u/s now':>12}"
+         f"   {'hands':>9}  short of its asks (got/asked): base -> now")
+    over, hands_up = [], []
+    for r in rows:
+        k = r["kinds"]
+        name = r["source"].split(":", 1)[1]
+        word = f"+{r['more']}" if r["more"] > 0 else (str(r["more"]) if r["more"] else "")
+        hb, hn = r["hands"]
+        rate = ""
+        if hn != hb or r["more"] > 0:
+            def w(d, src=r["source"]):
+                if src not in d:
+                    return "?"
+                g, a = d[src]
+                return "full" if a <= 0 else f"{g:.2f}/{a:.2f}"
+            rate = f"{w(sa)} -> {w(sb)}"
+        echo(f"  {name:<26} {r['base']:>5} {r['now']:>5} {word:>5}   "
+             f"{'/'.join(str(k[x][0]) for x in TARGET_KINDS):>12} "
+             f"{'/'.join(str(k[x][1]) for x in TARGET_KINDS):>12}   {hb:>4}>{hn:<4}  {rate}"
+             + ("  (builds differ)" if r["builds"][0] != r["builds"][1] else ""))
+        if r["more"] > 0:
+            over.append(name)
+        if hn > hb:
+            hands_up.append(name)
+    for src, side in alone:
+        echo(f"  {src}: in the {side} run only")
+    echo(f"  {len(over)} of {len(rows)} examples above the baseline"
+         + (f" ({', '.join(over)})" if over else "")
+         + f"; inserters up in {len(hands_up)}"
+         + (f" ({', '.join(hands_up)})" if hands_up else ""))
+    return {"over": over, "of": len(rows), "more": sum(r["more"] for r in rows if r["more"] > 0),
+            "hands_up": hands_up}
+
+
 def _judge(self, a, k, r):
     """--short: the build's shortfalls (``shortfall.analyse``), after the build and outside its
     wall time; a judge error is recorded in the rows' place."""
@@ -169,7 +299,11 @@ def _judge(self, a, k, r):
         cat = a[2] if len(a) > 2 else k["cat"]
         bounds = k.get("bounds", a[3] if len(a) > 3 else None)
         margin = k.get("margin", a[4] if len(a) > 4 else 4)
-        entry["rows"] = shortfall.analyse(flat, r.layout, cat, bounds=bounds, margin=margin)
+        more = {}
+        if "failed" in shortfall.analyse.__code__.co_varnames:
+            more["failed"] = dict(getattr(r, "failed", None) or {})
+        entry["rows"] = shortfall.analyse(flat, r.layout, cat, bounds=bounds, margin=margin,
+                                          **more)
     except Exception as exc:                  # noqa: BLE001 - one build's judge error is reported
         entry["rows"], entry["error"] = [], f"{type(exc).__name__}: {str(exc)[:160]}"
     entry["secs"] = round(time.perf_counter() - t0, 3)
@@ -677,17 +811,23 @@ def main(argv=None):
                     help="exit 0 whatever failed (the report is the result)")
     ap.add_argument("--short", action="store_true",
                     help="judge every build's shortfalls: design- or router-bound (in --json too)")
+    ap.add_argument("--carriers", metavar="BASE.json",
+                    help="carriers per example against this run (belts, underground ends and "
+                         "splitters; inserters apart)")
     a = ap.parse_args(argv)
     if a.diff:
         with open(a.diff[0], encoding="utf-8") as fa, open(a.diff[1], encoding="utf-8") as fb:
-            diff(json.load(fa), json.load(fb))
+            da, db = json.load(fa), json.load(fb)
+        diff(da, db)
+        if da.get("carriers") is not None and db.get("carriers") is not None:
+            carriers_report(da, db)
         return 0
     os.chdir(ROOT)
     sources = expand_sources(a.sources)
     print(f"route_engines: {len(sources)} sources")
     t0 = time.perf_counter()
     rec, done = run(sources, short=a.short)
-    data = {"tool": "route_engines", "version": 1, "head": head(),
+    data = {"tool": "route_engines", "version": 2, "head": head(), "carriers": rec.carriers,
             "date": time.strftime("%Y-%m-%d %H:%M"), "secs": round(time.perf_counter() - t0, 1),
             "builds": sum(rec.builds.values()), "sources": done, "nets": rec.nets}
     report(data, a.nets, a.top)
@@ -695,6 +835,10 @@ def main(argv=None):
         data["short"] = rec.falls
         data["shortfall"] = short_report(data)
         print(f"(the judge took {rec.judge_secs:.1f} s of it)")
+    if a.carriers:
+        with open(a.carriers, encoding="utf-8") as fh:
+            data["carriers_against"] = dict(carriers_report(json.load(fh), data),
+                                            base=os.path.basename(a.carriers))
     print(f"\n{data['secs']} s")
     if a.json:
         with open(a.json, "w", encoding="utf-8", newline="\n") as fh:

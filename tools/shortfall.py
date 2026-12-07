@@ -73,6 +73,8 @@ class _Ctx:
             self.box = (min(xs) - margin, min(ys) - margin, max(xs) + 1 + margin,
                         max(ys) + 1 + margin)
         self._paths = {}
+        self._capped = None                      # node -> its capped edges (``_full``)
+        self.failed = {}                         # net -> why the router failed it
 
     # -- tiles ----------------------------------------------------------------------------------
     def inside(self, t):
@@ -457,17 +459,105 @@ def _other_input(ctx, row):
     return out
 
 
+# -- the lane graph walked from a machine: where its items stop, where its inputs went -----------
+_CARRIERS = ("lane", "splitter", "inserter")
+
+
+def _takes(ctx, nid, item):
+    m = ctx.rr.machines.get(nid)
+    return (m is not None and item in m.needs) or item in ctx.rr.res.demand.get(nid, {})
+
+
+def _gives(ctx, nid, item):
+    m = ctx.rr.machines.get(nid)
+    return (m is not None and item in m.makes) or item in ctx.rr.res.supply.get(nid, {})
+
+
+def _accepts(ctx, nid, item):
+    """``item`` can move into a node (as ``throughput._usable``): any belt; a machine that takes
+    it; a hand that drops into one that does, or onto a belt."""
+    lg = ctx.rr.lg
+    kind = lg.nodes[nid].kind
+    if kind == "inserter":
+        return any(lg.nodes[e.dst].kind in ("lane", "splitter") or _takes(ctx, e.dst, item)
+                   for e in lg.out.get(nid, ()))
+    return True if kind in _CARRIERS else _takes(ctx, nid, item)
+
+
+def _full(ctx, nid):
+    """At capacity as routed: the node, or one of its capped edges (a splitter's half)."""
+    res = ctx.rr.res
+    if ctx._capped is None:
+        ctx._capped = {}
+        for k in res.edge_cap or {}:
+            for end in k:
+                ctx._capped.setdefault(end, []).append(k)
+    c = res.cap.get(nid, INF)
+    if c not in (0, INF) and res.total(nid) >= c * (1 - 1e-6):
+        return True
+    return any(sum(res.edge_flow.get(k, {}).values()) >= res.edge_cap[k] * (1 - 1e-6)
+               for k in ctx._capped.get(nid, ()))
+
+
+def _blocked(ctx, key, item, limit=6000):
+    """Down the lane graph from machine ``key`` along every way ``item`` can move, up to the
+    first thing on each way that refuses it: {"full": [(steps, node)] connectors at capacity,
+    "held": [(steps, machine node, limits)] machines that take the item and stand for another
+    reason, "served": [machine node] those that get all they ask, "ends": [node] carriers
+    with no way on}. A machine short of this very item is no cause (it wants more) and is left
+    out. Ports are no nodes here: the belts of two modules join as laid."""
+    rr = ctx.rr
+    lg, res = rr.lg, rr.res
+    start = (key, "")
+    out = {"full": [], "held": [], "served": [], "ends": []}
+    if start not in lg.nodes:
+        return out
+    dist, q = {start: 0}, deque([start])
+    while q and len(dist) < limit:
+        v = q.popleft()
+        moved = False
+        for e in lg.out.get(v, ()):
+            u = e.dst
+            if not _accepts(ctx, u, item):
+                continue
+            moved = True
+            if u in dist:
+                continue
+            dist[u] = dist[v] + 1
+            if lg.nodes[u].kind not in _CARRIERS:
+                lim = res.limits(u) if u in rr.machines else []
+                if ("in", item) in lim:
+                    continue
+                if lim:
+                    out["held"].append((dist[u], u, lim))
+                else:
+                    out["served"].append(u)
+                continue
+            if _full(ctx, u):
+                out["full"].append((dist[u], u))
+                continue
+            q.append(u)
+        if not moved and v != start:
+            out["ends"].append(v)
+    return out
+
+
 def _backs_up(ctx, row):
-    """The short consumers stand with their output backed up: [machine key (limit), ...] down
-    the chain to the first machine held by something else (an input it lacks), or []."""
-    flat, rr = ctx.flat, ctx.rr
+    """The short consumers stand with their output backed up: -> (chain, ends, stop, item).
+    ``chain``: [machine key (limits), ...] down the lane graph, machine to machine, while the
+    nearest thing that refuses the output is a machine that stands itself. ``ends``: [(net,
+    item)] feeding the input the last machine lacks. ``stop``: where the output stops when it
+    is no such machine: ("full", node) the nearest connector at capacity, ("served", [node])
+    everything past it takes all it asks, ("end", node) a carrier with no way on, ("none",
+    machine node) nothing takes it out of the machine. ``item``: the output that stops."""
+    rr = ctx.rr
     for k in row["short"]:
         if (k, "") not in rr.machines:
             continue
         lim = rr.res.limits((k, ""))
         if not any(side == "out" for side, _i in lim) or ("in", row["item"]) in lim:
             continue
-        chain, cur, seen, ends = [], k, {k}, []
+        chain, cur, seen, ends, stop, item = [], k, {k}, [], None, None
         while len(chain) < 12:
             lim = rr.res.limits((cur, ""))
             chain.append(f"{cur} ({', '.join(f'{s} {i}' for s, i in lim) or 'free'})")
@@ -477,47 +567,217 @@ def _backs_up(ctx, row):
                     if side == "in":
                         ends += _feeds(ctx, cur, i)
                 break
-            nxt = None
-            for n in flat._out_hold.get((cur, outs[0]), ()):
-                for c, it in flat.nets[n].consumers:
-                    if it == outs[0] and c not in seen and (c, "") in rr.machines:
-                        nxt = c
-                        break
-                if nxt:
-                    break
-            if nxt is None:
-                chain.append(f"(no machine takes {outs[0]})")
-                break
-            seen.add(nxt)
-            cur = nxt
-        return chain, ends
-    return [], []
-
-
-def _trace(ctx, row):
-    """Nothing binds: (the nearest full connector on the way into a short consumer, the
-    nearest one upstream that still carries the item), either None."""
-    rr, item, lg = ctx.rr, row["item"], ctx.rr.lg
-    full = seen = None
-    for k in row["short"]:
-        start = (k, "")
-        dist, q = {start: 0}, deque([start])
-        while q:
-            v = q.popleft()
-            for e in lg.inn.get(v, ()):
-                u = e.src
-                if u in dist or lg.nodes[u].kind == "machine":
-                    continue
-                dist[u] = dist[v] + 1
-                q.append(u)
-                if full is None and rr.res.load(u) >= 1 - 1e-6 and \
-                        rr.res.cap.get(u, INF) not in (0, INF):
-                    full = u
-                if seen is None and rr.res.flow.get(u, {}).get(item, 0.0) > 1e-6:
-                    seen = u
-        if full is not None:
+            item = outs[0]
+            b = _blocked(ctx, cur, item)
+            near = sorted([(d, 0, u) for d, u in b["full"]]
+                          + [(d, 1, u) for d, u, _l in b["held"] if u[0] not in seen],
+                          key=lambda t: (t[0], t[1], str(t[2])))
+            if near and near[0][1] == 1:
+                cur = near[0][2][0]
+                seen.add(cur)
+                continue
+            if near:
+                stop = ("full", near[0][2])
+            elif b["served"]:
+                stop = ("served", sorted(b["served"]))
+            elif b["ends"]:
+                stop = ("end", sorted(b["ends"])[0])
+            else:
+                stop = ("none", (cur, ""))
             break
-    return full, seen
+        return chain, ends, stop, item
+    return [], [], None, None
+
+
+def _surplus(ctx, u, item, but=None):
+    """The way out of node ``u`` that takes more of ``item`` than the design asks of it (the
+    most over), ``but`` left out: (edge, flow, asked) or None."""
+    rr = ctx.rr
+    best = None
+    for e in rr.lg.out.get(u, ()):
+        if e.dst == but:
+            continue
+        f = rr.res.edge_flow.get((u, e.dst), {}).get(item, 0.0)
+        a = (rr.need_edge or {}).get((u, e.dst), {}).get(item, 0.0)
+        if f - a > 1e-6 and (best is None or f - a > best[1] - best[2]):
+            best = (e, f, a)
+    return best
+
+
+def _parts(ctx, u, sur):
+    """The stop for items that leave node ``u`` by ``sur`` (``_surplus``): the hand that picks
+    them, or the place the belt parts."""
+    e, f, a = sur
+    lg = ctx.rr.lg
+    hand = lg.nodes[e.dst].kind == "inserter"
+    into = next((x.dst[0] for x in lg.out.get(e.dst, ())), None) if hand else e.dst[0]
+    return ("taken", e.dst if hand else u, {"rate": f, "asked": a, "into": into})
+
+
+def _driver(ctx, u, item, toward, depth, seen):
+    """Machine ``u`` puts out less of ``item`` than is asked of it: the stop behind that."""
+    rr = ctx.rr
+    lim = rr.res.limits(u) if u in rr.machines else []
+    ins = [i for side, i in lim if side == "in"]
+    outs = [i for side, i in lim if side == "out"]
+    if ins and depth < 8 and u not in seen:
+        deeper = _origin(ctx, u[0], ins[0], depth + 1, seen | {u})
+        if deeper is not None:
+            return deeper
+    if outs:
+        b = _blocked(ctx, u[0], outs[0])
+        if b["full"]:
+            return ("full", min(b["full"], key=lambda t: (t[0], str(t[1])))[1], None)
+    sur = _surplus(ctx, u, item, toward)
+    if sur is not None:
+        return _parts(ctx, u, sur)
+    return ("driver", u, {"limits": lim})
+
+
+def _lost(ctx, key, item, depth=0, seen=frozenset()):
+    """Up the lane graph from machine ``key`` along the way it is short of ``item`` (the edge the
+    design asks the most more of than it carries, ``Routed.need_edge``), to where the items
+    are: -> (kind, node, info) or None when the design's required flows ask no more here.
+    "full": a connector at capacity; "taken": the hand that picks them ahead, or the node where
+    the belt parts and they go the other way (info: rate, asked, into); "start": a carrier
+    nothing feeds; "driver": a machine that puts out less with nothing holding it. A driver
+    starved of an input is followed into that input, up to 8 machines."""
+    rr = ctx.rr
+    lg, res = rr.lg, rr.res
+    ne, need = rr.need_edge or {}, rr.need or {}
+    v, went = (key, ""), set()
+    if v not in lg.nodes:
+        return None
+    while True:
+        best = None
+        for e in lg.inn.get(v, ()):
+            d = ne.get((e.src, v), {}).get(item, 0.0) - \
+                res.edge_flow.get((e.src, v), {}).get(item, 0.0)
+            if d > 1e-6 and (best is None or (d, str(e.src)) > (best[0], str(best[1]))):
+                best = (d, e.src)
+        if best is None:
+            if v == (key, ""):
+                return None
+            return ("start", v, None)
+        d, u = best
+        if u in went:
+            return ("start", u, None)
+        went.add(u)
+        if lg.nodes[u].kind not in _CARRIERS:
+            return _driver(ctx, u, item, v, depth, seen)
+        if _full(ctx, u):
+            return ("full", u, None)
+        own = need.get(u, {}).get(item, 0.0) - res.flow.get(u, {}).get(item, 0.0)
+        if d - own > max(own, 0.0) + 1e-6:       # most of it parts here, not further up
+            sur = _surplus(ctx, u, item, v)
+            if sur is not None:
+                return _parts(ctx, u, sur)
+        v = u
+
+
+def _flow_up(ctx, key, item):
+    """No edge is asked more than it carries (the required flows and the design's ask differ, or
+    nothing is laid): by topology. Up from ``key`` over every way ``item`` could come, nearest
+    first: -> (kind, node, info). A connector at capacity ("full"); the nearest node that holds
+    the item while the way on from it does not ("taken", by where it goes instead); a driver of
+    the item (``_driver``); a carrier nothing feeds ("start"); and "none" at the machine itself
+    when no carrier leads into it."""
+    rr = ctx.rr
+    lg, res = rr.lg, rr.res
+    start = (key, "")
+    if start not in lg.nodes or not lg.inn.get(start):
+        return ("none", start, None)
+    child, q = {start: None}, deque([start])
+    full = held = None
+    drivers, roots = [], []
+    while q and len(child) < 6000:
+        v = q.popleft()
+        for e in lg.inn.get(v, ()):
+            u = e.src
+            if u in child:
+                continue
+            child[u] = v
+            if lg.nodes[u].kind not in _CARRIERS:
+                if _gives(ctx, u, item):
+                    drivers.append((u, v))
+                continue
+            if full is None and _full(ctx, u):
+                full = u
+            if held is None and res.flow.get(u, {}).get(item, 0.0) > 1e-6 and \
+                    res.edge_flow.get((u, v), {}).get(item, 0.0) <= 1e-6:
+                held = u
+            if not lg.inn.get(u):
+                roots.append(u)
+            q.append(u)
+    if full is not None:
+        return ("full", full, None)
+    if held is not None:
+        outs = [(res.edge_flow.get((held, e.dst), {}).get(item, 0.0), str(e.dst), e)
+                for e in lg.out.get(held, ())]
+        f, _s, e = max(outs, key=lambda t: t[:2])
+        if f > 1e-6:
+            a = (rr.need_edge or {}).get((held, e.dst), {}).get(item, 0.0)
+            return _parts(ctx, held, (e, f, a))
+    for u, v in drivers:
+        return _driver(ctx, u, item, v, 8, frozenset())
+    if roots:
+        return ("start", sorted(roots, key=str)[0], None)
+    return ("none", start, None)
+
+
+def _origin(ctx, key, item, depth=0, seen=frozenset()):
+    """Where what machine ``key`` lacks of ``item`` is: ``_lost``, else ``_flow_up``."""
+    return _lost(ctx, key, item, depth, seen) or (_flow_up(ctx, key, item) if depth == 0
+                                                  else None)
+
+
+def _named(ctx, stop, item=None, why=""):
+    """A stop as the fields a row takes: binding (an element with its tile), reason, and
+    verdict (design when the element is the design's own, or a design reason)."""
+    kind, nid, info = (tuple(stop) + (None,))[:3]
+    if kind == "served":
+        names = ", ".join(n[0] for n in nid[:3]) + (" ..." if len(nid) > 3 else "")
+        return {"verdict": "design", "binding": None, "stop": kind,
+                "reason": f"what takes {item} past it gets all it asks ({names}); the net's "
+                          "other drivers put on more than their nominal share"}
+    el = _element(ctx, nid)
+    holds = _holds(ctx, nid)
+    if holds:
+        el["holds"] = holds
+    own = not nid[0].startswith("~") and el["kind"] in ("lane", "splitter", "hand")
+    out = {"binding": el, "stop": kind, "verdict": "design" if own else "router"}
+    if kind == "full":
+        out["reason"] = "at capacity"
+    elif kind == "taken":
+        el["takes"] = {"item": item, "rate": round(info["rate"], 3),
+                       "asked": round(info["asked"], 3), "into": info["into"]}
+        out["reason"] = (f"takes {info['rate']:.2f}/s of {item} where {info['asked']:.2f} is "
+                         f"asked" + (f", into {info['into']}" if info["into"] else ""))
+    elif kind == "start":
+        out["reason"] = "nothing feeds the route there"
+    elif kind == "end":
+        out["reason"] = f"the way on for {item} ends there"
+    elif kind == "driver":
+        lim = (info or {}).get("limits") or []
+        out["reason"] = "the driver puts out less than is asked" + (
+            " (" + ", ".join(f"{s} {i}" for s, i in lim) + ")" if lim else ", nothing holds it")
+    else:                                     # none
+        out["reason"] = why or (f"nothing takes {item} out of it" if item else
+                                "no carrier leads into it")
+    return out
+
+
+def _unplaced(ctx, row):
+    """The ends of a row the layout does not hold: (drivers, short consumers). No route feeds a
+    machine that is not placed, or carries from one."""
+    flat, lg = ctx.flat, ctx.rr.lg
+
+    def gone(k):
+        m = flat.machines.get(k)
+        return m is not None and not m.extra.get("port") and (k, "") not in lg.nodes
+    drv = [k for k, i in flat.nets[row["net"]].drivers if i == row["item"]]
+    return ([k for k in drv if gone(k)] if drv and all(gone(k) for k in drv) else [],
+            [k for k in row["short"] if gone(k)])
 
 
 def _holds(ctx, nid):
@@ -626,6 +886,17 @@ def classify(ctx, row, lane_nets):
     if ratios[low] < SLACK:
         row.update(verdict="design", by=low, number=round(bounds[low], 3), binding=None)
         return row
+    gone_d, gone_c = _unplaced(ctx, row)
+    if gone_d or gone_c:
+        what = ("its drivers " + ", ".join(gone_d[:3]) if gone_d else
+                "its consumers " + ", ".join(gone_c[:3]))
+        row.update(verdict="design", by="not placed", number=None, binding=None,
+                   reason=f"{what} stand nowhere in the layout: no route can reach them")
+        return row
+    if net in ctx.failed:
+        row.update(verdict="router", by="not routed", number=None, binding=None,
+                   reason=f"the router failed the net: {str(ctx.failed[net])[:140]}")
+        return row
     nid = _binding(ctx, row)
     if nid is not None:
         el = _element(ctx, nid)
@@ -644,12 +915,22 @@ def classify(ctx, row, lane_nets):
         row.update(verdict="router", by="wrong lane", number=None, binding=None,
                    note=lane_nets[net])
         return row
-    chain, ends = _backs_up(ctx, row)
-    if chain:
+    chain, ends, stop, out_item = _backs_up(ctx, row)
+    if chain and ends:
         row.update(verdict="router", by="output backs up", number=None, binding=None,
                    chain=chain, upstream=[list(u) for u in ends], taken=_taken(ctx, ends),
                    note="its consumers stand because their output has nowhere to go; the end "
                    "of the chain is the last machine named")
+        return row
+    if chain:
+        # the chain ends where the output stops, not at a machine short of an input: that
+        # place is the root (an element with its tile, or the design's reason)
+        last = chain[-1].split(" (")[0]
+        named = _named(ctx, stop or ("none", (last, "")), out_item)
+        row.update(verdict=named["verdict"], by="output stops", number=None,
+                   binding=named["binding"], stop=named["stop"], reason=named["reason"],
+                   chain=chain, note="its consumers stand because their output has nowhere "
+                   "to go; the binding is where that output stops")
         return row
     other = _other_input(ctx, row)
     if other:
@@ -657,24 +938,26 @@ def classify(ctx, row, lane_nets):
                    upstream=[list(u) for u in other], taken=_taken(ctx, other),
                    note="its consumer waits on another input, so it takes none of this one")
         return row
-    full, seen = _trace(ctx, row)
-    if full is not None:
-        el = _element(ctx, full)
-        el["holds"] = _holds(ctx, full)
-        row.update(verdict="router", by="full of other items", number=el["carries"],
-                   binding=el, note="a connector on the way in runs full of items the "
-                   "design asks less of there; the item does not get on")
+    # nothing binds on the way in: where the item is (the lane graph walked up from each short
+    # consumer); a connector at capacity is the first choice among them
+    stops = []
+    for k in row["short"]:
+        st = _origin(ctx, k, item)
+        if st is not None:
+            stops.append(st)
+    order = {"full": 0, "taken": 1, "driver": 2, "start": 3, "none": 4}
+    stops.sort(key=lambda t: (order.get(t[0], 9), str(t[1])))
+    stop = stops[0] if stops else ("none", (row["short"][0], "") if row["short"] else None)
+    if stop[1] is None or stop[1] not in ctx.rr.lg.nodes:
+        row.update(verdict="router", by="nothing at capacity", number=None, binding=None,
+                   note="no connector into it is full and the lane graph holds no end of it")
         return row
-    if seen is not None:
-        el = _element(ctx, seen)
-        el["holds"] = _holds(ctx, seen)
-        row.update(verdict="router", by="used up upstream", number=None, binding=el,
-                   note="nothing on the way in is full: the item is taken before it gets "
-                        "here; the binding is where it was last seen")
-        return row
-    row.update(verdict="router", by="nothing at capacity", number=None, binding=None,
-               note="no connector into it is full: the flow goes elsewhere (a split, a lane "
-                    "the item is not on) or does not reach it")
+    named = _named(ctx, stop, item)
+    by = {"full": "full of other items", "taken": "taken upstream", "start": "no feed",
+          "driver": "driver short", "none": "no way in"}[stop[0]]
+    row.update(verdict=named["verdict"], by=by, binding=named["binding"], stop=named["stop"],
+               reason=named["reason"],
+               number=named["binding"]["carries"] if stop[0] == "full" else None)
     return row
 
 
@@ -705,14 +988,17 @@ def _resolve(rows):
                 break
 
 
-def analyse(flat, lay, cat, rr=None, checks=None, bounds=None, name=None, margin=4):
-    """-> [row] of every shortfall of a routed layout, classified (see the module's doc)."""
+def analyse(flat, lay, cat, rr=None, checks=None, bounds=None, name=None, margin=4, failed=None):
+    """-> [row] of every shortfall of a routed layout, classified (see the module's doc).
+    ``failed``: {net: why} the router failed (``RouteResult.failed``); a short row of such a
+    net says so."""
     from fkcore import routed
     if rr is None:
         rr = routed.solve(flat, lay, cat)
     if checks is None:
         _lines, checks = routed.report(rr, name)
     ctx = _Ctx(flat, lay, cat, rr, bounds, margin)
+    ctx.failed = dict(failed or {})
     lane_nets = {}
     for c in checks:
         if c.code == "WRONG-LANE":
@@ -731,6 +1017,25 @@ def analyse(flat, lay, cat, rr=None, checks=None, bounds=None, name=None, margin
 
 
 # -- text -----------------------------------------------------------------------------------------
+def _el_text(b):
+    pos = f" @({b['pos'][0]:g},{b['pos'][1]:g})" if b.get("pos") else ""
+    return f"{b['kind']} {b['key']}{'.' + b['lane'] if b['lane'] else ''}{pos}"
+
+
+def _holds_text(b):
+    h = b.get("holds")
+    return " (holds " + ", ".join(f"{i} {x:g}" for i, x in h.items()) + ")" if h else ""
+
+
+def named(row):
+    """A row says what binds it: a bound with its number, an element with its tile, the row it
+    follows, or a reason in words. The gate counts the router-bound roots that do not."""
+    if row.get("binding") or row.get("reason") or row.get("via") or row.get("upstream"):
+        return True
+    return row.get("verdict") == "design" and (row.get("number") is not None
+                                               or row.get("by") == "port")
+
+
 def line(row):
     """One row as text."""
     what = f"{row['net']}:{row['item']}" if row["item"] else row["net"]
@@ -744,6 +1049,13 @@ def line(row):
                     f" carries {b['carries']:.2f}/s of {b['required']:.2f}")
         elif row["by"] == "port":
             tail = f"design-bound: port width {row['number']:.2f}/s"
+        elif row.get("reason"):
+            b = row.get("binding")
+            tail = f"design-bound: {row['by']}: " + (
+                f"designed {_el_text(b)} {row['reason']}" + _holds_text(b) if b else row["reason"])
+            if row.get("chain"):
+                tail += ": " + " -> ".join(row["chain"][:5]) + (" ..." if len(row["chain"]) > 5
+                                                                else "")
         elif row["by"] == "upstream" or row.get("number") is None:
             # starved upstream of a row that is design-bound (``_resolve``): no number of its own
             tail = f"design-bound: {row['by']}" + (f", via {row['via']}" if row.get("via") else "")
@@ -751,7 +1063,11 @@ def line(row):
             tail = f"design-bound: {row['by']} {row['number']:.2f}/s ({row['why'][row['by']]})"
     else:
         b = row.get("binding")
-        if b:
+        if row.get("reason") and b:
+            tail = f"router-bound: {row['by']}: {_el_text(b)} {row['reason']}" + _holds_text(b)
+        elif row.get("reason"):
+            tail = f"router-bound: {row['by']}: {row['reason']}"
+        elif b:
             pos = f" @({b['pos'][0]:g},{b['pos'][1]:g})" if b.get("pos") else ""
             el = f"{b['kind']} {b['key']}{'.' + b['lane'] if b['lane'] else ''}{pos}"
             if row["by"] == "full of other items":
@@ -799,14 +1115,17 @@ def headline(groups):
     at full rate, and the root shortfalls (a bound, or the element at capacity) apart from the
     rows that only follow from another (a chain starved or backed up behind a root)."""
     out = {"full": sum(1 for rows in groups if not rows), "of": len(groups), "design": 0,
-           "router": 0, "design_follow": 0, "router_follow": 0}
+           "router": 0, "design_follow": 0, "router_follow": 0, "unnamed": 0}
     for rows in groups:
         for r in rows:
             out[r["verdict"] + ("_follow" if follows(r) else "")] += 1
+            if r["verdict"] == "router" and not follows(r) and not named(r):
+                out["unnamed"] += 1               # a router-bound root that names nothing
     return out
 
 
 def headline_text(h, what="jobs"):
     return (f"{h['full']}/{h['of']} {what} at full rate; root shortfalls: {h['design']} "
             f"design-bound, {h['router']} router-bound; following from them: "
-            f"{h['design_follow']} design, {h['router_follow']} router")
+            f"{h['design_follow']} design, {h['router_follow']} router; router-bound roots "
+            f"that name no element: {h.get('unnamed', 0)}")
