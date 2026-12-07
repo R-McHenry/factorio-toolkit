@@ -581,6 +581,9 @@ def line(row):
                     f" carries {b['carries']:.2f}/s of {b['required']:.2f}")
         elif row["by"] == "port":
             tail = f"design-bound: port width {row['number']:.2f}/s"
+        elif row["by"] == "upstream" or row.get("number") is None:
+            # starved upstream of a row that is design-bound (``_resolve``): no number of its own
+            tail = f"design-bound: {row['by']}" + (f" via {row['via']}" if row.get("via") else "")
         else:
             tail = f"design-bound: {row['by']} {row['number']:.2f}/s ({row['why'][row['by']]})"
     else:

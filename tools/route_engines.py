@@ -257,7 +257,13 @@ def hooked(rec):
             why = route._lane_na(job) or (later(job) if later else "")
             if why:
                 rec.event(job.net, "lane search", "n/a" if route._lane_na(job) else "later", why)
-            return real(cat, job, *a, **k)
+            res = real(cat, job, *a, **k)
+            if why and not route._lane_na(job) and res[0] is not None \
+                    and "lane search (" in (res[1] or ""):
+                # 5.0 step 2.3: both engines were asked and the lane search's plan was kept
+                # (the old engine's event is the last one otherwise)
+                rec.event(job.net, "lane search", "routed", res[1])
+            return res
         return f
 
     def direct(real):
