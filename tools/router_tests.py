@@ -76,7 +76,9 @@ NO_WINDOW = 0x08000000 if WIN else 0          # CREATE_NO_WINDOW
 ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_pair*",
                 "test_ribbons", "test_stacks", "test_smelter_array", "test_net_contract",
                 "test_native", "test_compile_once", "test_direct_share", "test_burner_row",
-                "test_routed", "test_carry", "test_handopts", "test_steiner_split_tap"]
+                "test_routed", "test_carry", "test_hand*", "test_steiner*", "test_port_pairs",
+                "test_stack*", "test_split_lanes", "test_bob_inserters", "test_circuit_stack",
+                "test_template_frames", "test_state_leaks", "test_patch_ends"]
 
 # Modules with a test that races the router's wall-clock budgets (``GROUP_BUDGET``). They start
 # early beside at most QUIET_COMPANY other jobs, and nothing else starts until they finish:
