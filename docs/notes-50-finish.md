@@ -2183,3 +2183,47 @@ Measured by running the same three builds on main (971f768) and here.
   router-bound, before and after.
 - What the test stage should show: `tests.test_flow` green, 22 tests (its seventh failure,
   the added row, was group 4's). Nothing else moves: no code outside the test file changed.
+
+## Fixes, round 2
+
+### Group: redgreen at belt=2, the second search with tunnels under what stands only (`fkcore/route.py::_route_in`)
+
+- **What the test stage saw.** `tests.test_route_cost.RouteLayout.test_redgreen_dear_belts`
+  failed on its last line only: no line "tunnels under what stands only" in the report. Every
+  time, alone: a fixed result, not the old `GROUP_BUDGET` race.
+- **Cause, measured.** The assertion was about `iron` (one start, four ports), and iron has
+  been one search since the overlap work (`_unstick`, docs\notes-50-overlap.md section 3):
+  at belt=2 it is laid on the first search, open-ground tunnels and three splitters. The
+  second search in `_route_in` (4.0.17: a net that fails with `ug_open` searched again with
+  tunnels under what stands only) was not dead, though: on redgreen at belt=2 it still ran
+  once, for `gear` (three belt ends; its first leg to g2 costs 10.6 and closes with "nowhere
+  to start from"), in a round of W12's negotiation whose result a later round laid again, so
+  its line never reached the report. The suspected cause (iron routes first time) is right
+  about iron and wrong that the retry never ran.
+- **Decided: the second search is a fallback, and it is deleted.** With it gone the rounds
+  lay the same nets: measured on games\redgreen, tests\data\line11.fk and
+  tests\data\mall-shared.fk at belt 1.5, 2 and 3, with and without it: no failed net and
+  every net connected in all eighteen runs; belts + underground ends + splitters without it
+  against with it: redgreen 260/251 (1.5), 248/252 (2), 223/235 (3); line11 66/66, 46/52,
+  44/44; mall-shared the same in all three. `_route_in` is now one `search(ctx)` at any price.
+- **The test, rewritten to the property.** It keeps: no failed net, all connected, placements
+  under 0.8 of the default's. In place of the line it now holds what the docstring is about:
+  no "under what stands only" line; iron's own line has more underground ends than at the
+  default prices (18 against 6), fewer belts + ends (40 against 53), and the same splitters
+  (3, more than none): a trunk of open-ground tunnels branched to every port in one search.
+- `compiled.ROUTER = "5.0-w16.4"` (a `route --cost` build can lay differently: the figures
+  above). No kernel change, nothing new for W17.
+- **Left as it is, seen:** a first leg laid as open-ground tunnels can still close with
+  nothing to branch from (gear above; one such search on redgreen at belt 2 and 3, two at
+  1.5, two on mall-shared at 2). Inside one search neither `_unstick` (one leg laid, nothing
+  to take up) nor "that end not first" finds a way; the rounds lay the net on their next
+  pass. A net with no later round to lay it would fail with "nowhere to start from" where
+  4.0.17 laid it with tunnels under what stands; not seen in the builds above. The move
+  that would close it in the search is a branch cut into an open-ground tunnel (the tunnel
+  taken up to belts where the splitter goes).
+- docs\RELEASE-4.0.md line 960 still describes the 4.0.17 behaviour (history, left).
+- Ran: `tests.test_route_cost` whole, 14 tests OK in 4.6 s. Import check ok. Bench `--short`:
+  14/20 at full rate, roots 6 design-bound and 1 router-bound, before and after.
+- What the test stage should show: `tests.test_route_cost` green. Unit keys change with
+  ROUTER; no carrier moves at the default prices (the deleted branch ran only under
+  `route --cost` with `ug < max_ug * belt`).

@@ -2130,14 +2130,10 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
                 return None, (f"no straight route (net {job.net} straight)"
                               + (f": {why}" if why else ""))
         return _lane_job(cat, job, blocked, spans, box, limit, ctx=sctx)
+    # route --cost with open-ground tunnels (``ug_open``) is this one search too: the lane
+    # search branches off a trunk of tunnels (the belt between two tunnels, a met end taken up
+    # and laid again), so 4.0.17's second search with tunnels under what stands only is gone
     plan, how = search(ctx)
-    if plan is None and ctx.costs.get("ug_open"):
-        # route --cost: a trunk of tunnels over open ground has no belt tile to split from, so a
-        # consumer further along its line is not reached (redgreen's iron at belt=2); searched
-        # again at the same prices with tunnels only under what stands
-        plan, how2 = search(ctx.priced(ug_open=False))
-        how = f"{how2}; tunnels under what stands only (with open-ground ones: {how})" \
-            if plan is not None else how
     if plan is None:
         return None, how
     ride = getattr(job, "ride", None)

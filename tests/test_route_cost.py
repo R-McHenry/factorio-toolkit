@@ -128,8 +128,10 @@ class RouteLayout(unittest.TestCase):
 
     def test_redgreen_dear_belts(self):
         """games/redgreen at belt=2: every net routes and connects with fewer placements. Its
-        iron (one start, four ports in a row) is not reached over a trunk of open-ground tunnels
-        (no belt tile to split from), so it is laid again with tunnels under what stands only."""
+        iron (one start, four ports in a row) is one search like any net: a trunk of open-ground
+        tunnels, split to every port as at the default prices (4.0.17 laid it a second time with
+        tunnels under what stands only; that second search is gone)."""
+        import re
         from fkcore.elaborate import elaborate_file
         flat = elaborate_file(os.path.join(os.path.dirname(__file__), "..", "games", "redgreen",
                                            "main.fk"), CAT)
@@ -142,7 +144,20 @@ class RouteLayout(unittest.TestCase):
         placed = [sum(count(r, n) for n in ("transport-belt", "underground-belt", "splitter"))
                   for r in (r0, r2)]
         self.assertLess(placed[1], placed[0] * 0.8, placed)
-        self.assertTrue(any("tunnels under what stands only" in ln for ln in r2.lines), r2.lines)
+        self.assertFalse(any("under what stands only" in ln for ln in r2.lines), r2.lines)
+
+        def iron(r):
+            for ln in r.lines:
+                m = re.search(r"routed\s+iron: 1 -> 4, (\d+) belts, (\d+) underground ends, "
+                              r"(\d+) splitters", ln)
+                if m:
+                    return tuple(int(v) for v in m.groups())
+            self.fail(r.lines)
+        (b0, u0, s0), (b2, u2, s2) = iron(r0), iron(r2)
+        self.assertGreater(u2, u0)              # the trunk is tunnels over open ground
+        self.assertLess(b2 + u2, b0 + u0)       # and iron itself is fewer placements
+        self.assertEqual(s2, s0)                # branched to the same ports off that trunk
+        self.assertGreater(s2, 0)
 
     def test_other_prices_are_a_copy(self):
         # 5.0 step 7 (was ``_prices``, a with-block that set and restored the two COSTS dicts):
