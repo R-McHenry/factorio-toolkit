@@ -131,8 +131,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: as the row the leg was priced at; no new belt on the tile ahead of an open end of the
 #: net's own tree but that end's own next belt, and no leg ends pointing into the tree
 #: (``LaneTree.fronts``, kernel 0.5.9); under ``carry`` a hop's room is asked of the goal a
-#: leg ends at (``_leg_room``), not of the least of its targets
-ROUTER = "5.0-w16.14"
+#: leg ends at (``_leg_room``), not of the least of its targets;
+#: 5.0-w16.15 (review, balancers): a ``balance`` net lays no splitter (``NetJob.even``); a
+#: tail cut off a leaf never leaves it pointing into its own tree (``route._cut_feeds_own``);
+#: a refused leg is searched again from each start with its own tile shut (``_leg_clear``)
+ROUTER = "5.0-w16.15"
 
 
 def store_dir(out):
