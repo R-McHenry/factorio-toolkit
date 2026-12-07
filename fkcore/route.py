@@ -8,44 +8,33 @@ its first belt, pointing into it). Output: carriers keyed ``~<net>/b<k>`` (belts
 (undergrounds) and ``s<k>`` (splitters), ``net=<net>``, plus a report line per net. A net it
 can't route is reported with the reason, never raised; nothing else is moved.
 
-The search is ``fkcore.steiner`` (v4's tree router, copied): one net is a tree of belt steps,
-underground jumps and splitters. Every driver must reach every consumer (CORE: a route is any
-connected graph joining every driver to every consumer); a net is laid in one of three shapes:
-
-- **forward** (one driver belt): the tree grows from it to all consumers, splitting where it
-  branches.
-- **reverse** (one consumer belt): the tree grows from the consumer to all drivers and is laid
-  reversed, so the splitters become merges (``Tree.entities(reverse)``).
-- **hub** (everything else: several drivers and several consumers, a machine driver into a
-  machine, a machine driver into several consumers, several drivers into one machine): every
-  driver merges into one trunk, which then splits to every consumer. The trunk is a hub of two
-  tiles, H and F = H + f: a reversed tree from H to the drivers (laid as merges, H's belt pointing
-  into F) and a forward tree from F to the consumers, grown on the ground the first one left.
-  Merge-then-split is the shape that joins every driver to every consumer with the fewest
-  splitters: each driver joins once and each consumer leaves once (k - 1 merges, m - 1
-  splitters), where pairwise trees would need k * m paths and a crossbar of splitters; the trunk
-  carries everything, which V1 does not rate (throughput is V2). The hub is searched: free tiles
-  ranked by the belt distance (around obstacles, tunnels included) from every driver to H and
-  from F to every consumer, 3 tiles apart, tried in order; the cheapest pair of trees of the
-  first three that route wins. A hub within 2 tiles of an end, on a side with several ends,
-  ranks last: a tree whose first branch ends at once has no straight belt left to cut its next
-  splitter into. One machine driver into one machine: a single inserter, where one reaches.
+The search is the lane-state search (``fkcore.lanesearch``; router 5.0): one net is one job
+(``_lane_job``, built by ``fkcore.lanejob``) whose state is a belt tile, its heading and what
+each of its two lanes carries. Every driver must reach every consumer (CORE: a route is any
+connected graph joining every driver to every consumer). The first driver's tree goes to every
+consumer, branching by splitters; every other driver joins it where the search finds it
+cheapest (a side-load, straight into an unfed root's back, a drop onto a tree belt). One driver
+or many, one consumer or many, a belt end or a machine: the same job. Until 5.0 a net was laid
+by v4's tile-state tree (forward or reversed) or by a hub of two trees; the finish (W16) took
+those engines, their switch and their fallbacks out, so a net the lane search cannot lay fails
+with its reason.
 
 A consumer that is a single machine (a chest, an assembler cell: its role has no attach tile) is
-reached by direct insertion: a fast (or long-handed) inserter beside the belt picks into it
-(``steiner.TapSink``), keyed ``~<net>/i<k>``. A single machine as a driver works the same way on a
-reversed tree, so its inserter turns round to pick from the machine. A driver that puts its output
-down itself (3.0: a drill, a recycler; ``Catalog.drop_tile``, the game's drop vector) is reached
-by a belt over its drop tile, any heading and no inserter (``NetJob.drops``; the finish, W6:
-``lanesearch.LaneJob.mines``, a start on that tile; the tile-state tree's ``steiner.DropSink``
-only with FK_LANE_HUB=0); the tile is its net's end, so the through-belt of a cell may pass it. A
-recycler no belt reaches that way is emptied by an inserter. One whose drop tile lies in a
-consumer of its net (a drill into a furnace or a chest) feeds it straight: nothing to lay
-(``NetJob.direct``).
+reached by direct insertion: inserters beside the belt pick into it (``lanesearch.Tap``), keyed
+``~<net>/i<k>``; how many, which type and which row are the search's, from the end's hand
+options (``fkcore.handopts``). A single machine as a driver is emptied the same way, its hands
+dropping onto the belt. A driver that puts its output down itself (3.0: a drill, a recycler;
+``Catalog.drop_tile``, the game's drop vector) is reached by a belt over its drop tile, any
+heading and no inserter (``NetJob.drops``; ``lanesearch.LaneJob.mines``, a start on that tile);
+the tile is its net's end, so the through-belt of a cell may pass it. A recycler no belt reaches
+that way is emptied by an inserter. One whose drop tile lies in a consumer of its net (a drill
+into a furnace or a chest) feeds it straight: nothing to lay (``NetJob.direct``). Two machines
+an inserter apart are linked by hands alone (``lanesearch.hand_link``), and a net asked more
+than its belt carries gets more runs from the ladder's width rung (``fkcore.m2m.augment``).
 
-Two nets that share a belt (``lanes A | B``, 2.0) are one job, ``A|B``: each net from its drivers
-to its side of a join, and one route of both lanes from the join to every consumer
-(``fkcore.pairs``, which lays it through ``_route_one`` part by part; ``NetJob.parts``).
+Two nets that share a belt (``lanes A | B``, 2.0) are one job, ``A|B`` (``NetJob.parts``): the
+lane search carries each net on its own lane, and ``fkcore.pairs`` joins two nets that arrive
+on belts of their own.
 
 A **fluid net** (every item a fluid) is not a belt job: it goes to the fluid plug-in,
 ``fkcore.fluid_route.route(flat, lay, cat, nets, blocked, box, limit, budget) -> (added, how,
@@ -72,15 +61,14 @@ tunnel may hide another same-axis underground end, and no new end may sit in ano
 alone, or of unknown type as a Literal imported from an entity list has them) and the hidden
 tiles of every tunnel, paired as the game pairs them; ``steiner`` refuses a jump whose span
 touches one, and its own tree's spans likewise. A net that only the guard stops is refused with
-the tiles it protects. Laid reversed, a merge splitter's spare output may not point at a belt
-(``Grid.keep_clear``) and a tapped belt never starts a tunnel (``Grid.drop_taps``: reversed it is
-an exit, which takes no drop); a tapped belt's last tile never points into another net's belt.
+the tiles it protects.
 
-Nets are routed one at a time, each seeing the ones before it; a net that fails moves to the
-front and the pass is retried, and the pass that routes the most nets is kept. ``fkcore.connect``
-is the judge: a routed layout is done when every net is connected with no SPILL. The router runs it
-on its own result: a net whose route leaks or does not connect is re-routed around the tiles at
-fault (twice at most), else refused with the judge's line.
+The nets of a unit are negotiated (``fkcore.unitroute``): each is laid seeing the others' tiles
+at a price, and the ones that still clash are laid again. ``fkcore.connect`` is the judge: a
+routed layout is done when every net is connected with no SPILL. The router runs it on its own
+result: a net whose route leaks or does not connect is re-routed around the tiles at fault, else
+refused with the judge's line. What a unit carries is judged by ``fkcore.flowcut``, and a unit
+that is short climbs its ladder (``fkcore.ladder``).
 
 **A rebuild patches what stands** (2.0, Rory 2026-10-21: "Pin what stands and make patch changes
 rather than regenerating the base"). ``route --only stale`` hands the router, as ``patch``, the
@@ -1887,7 +1875,7 @@ def _route_one(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spa
     when the whole box would cost more than ``WALK_BUDGET``, in boxes twice as big in turn, as far
     as the budget allows; then it fails, saying how far it looked. ``promoted``: tiles freed for it
     (``_route_promoted``). ``soft``: {tile: extra cost} of the tiles only other nets' routes hold
-    (``unitroute.negotiate``): its tree or hub may lay belts there, paying."""
+    (``unitroute.negotiate``): its lane job may lay belts there, paying."""
     near = _near_box(job, box)
     seeds = _seeds_of(job)
     if near is None:

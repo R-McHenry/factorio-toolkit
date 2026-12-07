@@ -91,8 +91,9 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: climb per unit (rungs 1 to 4); 5.0-w14: no ``route --m2m`` (a many-to-many net above a lane is
 #: laid by the lane search like any other), the ladder's width and tier rungs where a
 #: designer turns them on (runs added by the lane search, a faster tier on the carriers asked
-#: more than theirs carries)
-ROUTER = "5.0-w14"
+#: more than theirs carries); 5.0-w16: the old engines are deleted (the tile-state tree, the hub,
+#: 4.3.0's straight belt), and a unit's key no longer names the count per machine they were handed
+ROUTER = "5.0-w16"
 
 
 def store_dir(out):

@@ -1,5 +1,5 @@
 """3.0, drills in cells: a drill drops its ore on a fixed tile, so the router reaches it by a belt
-over that tile (``steiner.DropSink``), never an inserter, and a cell's through-belt passes it. A
+over that tile (``lanesearch.LaneJob.mines``), never an inserter, and a cell's through-belt passes it. A
 MinerRow whose own belt would leave its cell's frame lays no belt; a row anywhere else keeps it."""
 import os
 import shutil

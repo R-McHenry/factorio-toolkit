@@ -72,7 +72,7 @@ WIN = sys.platform == "win32"
 NO_WINDOW = 0x08000000 if WIN else 0          # CREATE_NO_WINDOW
 
 # The router test modules (notes-50-step2: the one-process set, plus the rest of test_route*,
-# test_lane* and test_steiner_split_tap).
+# test_lane*).
 ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_pair*",
                 "test_ribbons", "test_stacks", "test_smelter_array", "test_net_contract",
                 "test_native", "test_compile_once", "test_direct_share", "test_burner_row",
@@ -140,15 +140,15 @@ FILE_AREAS = {
 # route.py's sections (its ``# -- title --`` lines) -> areas; lines before the first and in a
 # section not named here map to "route". A change given by --files (no lines) is "route".
 ROUTE_SECTIONS = [("the ground", "ground"), ("promotion", "promote"), ("trees", "steiner"),
-                  ("the hub", "steiner"), ("one net on both lanes", "pairs"),
+                  ("one net on both lanes", "pairs"),
                   ("the judge", "judge"), ("patching", "patch")]
 
 # An area's own unit tests, run whatever the table says they touch.
 AREA_MODULES = {
     "lanesearch": ["test_lane_state", "test_lane_reroute", "test_lanephys", "test_native",
-                   "test_route_cost", "test_steiner_split_tap", "test_handopts",
+                   "test_route_cost", "test_handopts",
                    "test_sink_side", "test_driver_side", "test_drill_cells", "test_carry"],
-    "steiner": ["test_native", "test_steiner_split_tap", "test_route_cost", "test_lane_state"],
+    "steiner": ["test_native", "test_route_cost", "test_lane_state"],
     "pairs": ["test_lanes_pairs", "test_pair_leak", "test_pair_ports", "test_lanejob"],
     "m2m": ["test_m2m"],
     "ribbons": ["test_ribbons"],

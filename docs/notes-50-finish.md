@@ -1601,3 +1601,156 @@ same minutes, took 11.0 and 11.7 s against 11.1 s, with `mall_cell` at 4.6 s in 
   or the four test files; other tests were searched by name only (`grep m2m`), not run.
 - `tools/route_done.py`'s list still names `_mark_m2m`, `LeftTap` and `m2m.route`: all three
   should now count as gone.
+
+## W16
+
+What is left of the old engines, deleted. From 5bb2c08. Every belt net is now laid by the lane
+search (`route._lane_job`), a ribbon, the held or seeded contract, or hands alone; there is no
+other engine in `fkcore`, no switch between engines and no fallback behind the lane search.
+
+### What was built
+
+- `fkcore/route.py` `_route_in`: a plain net is its lane job, called there (straight first
+  where the net asks, then the search, the `ug_open` retry as before). A net marked straight
+  that has no straight route fails with "no straight route"; a net the search cannot lay
+  fails with the search's reason. The file header is rewritten for the one search.
+- `fkcore/route.py` `_sizing` returns `(need, hand rate)`; `Routed.sizing` is
+  `{"need", "hand"}`; `unit_parts`' "sizing" part is the links above one hand only.
+  `ladder.RouteCtx.sized(need, hand_rate, arms)`.
+- `fkcore/steiner.py` is what the searches share: `Grid`, `COSTS`, `carry_on`, `IMPROVE`,
+  `split_tiles` (a function now), `_ent`, `_tap_ent`, the kernel's door, `ribbon`.
+- `fkcore/lanesearch.py` `Tap`: `h` is a ring distance of its own (`max(0, dx + dy - 3)`),
+  `hands_at(tile, free, names)` finds the straight hands itself; no `TapSink` behind it.
+- `native/fkroute` 0.5.8: `lane_astar`, `walk`, physics, place, territory.
+  `lanesearch._LEG_NEEDS = (0, 5, 8)`. Built with `python tools\native_build.py`.
+- `compiled.ROUTER = "5.0-w16"` (the unit key lost the count per machine and `NetJob.lanes`).
+
+### What was deleted
+
+- `fkcore/route.py` (6897 -> 6292 lines): `_grow_attempts`, `_grow`, `_tree_job`, `_hub_near`,
+  `_hubs`, `_hubs_py`, `_hub_trees`, `_driver_sinks`, `_consumer_sinks`, `_forward_ground`,
+  `_arm_plan`, `_passes`, `_direct_rest`, `_hub_job`, `_old_with_links`, `_hub_lanes`,
+  `_tree_lanes`, `_lanes_first`, `_hub_search`, `_hub_how`, `_hub_search_py`,
+  `_hub_search_native`, `_straight_belt`, `_GroundParts`, `_in_box`, `_tap_counts`; the
+  constants `_HUBS`, `_HUB_WINS`, `TAPS_MAX`, `LANE_HUB` (and the `FK_LANE_HUB` read),
+  `_UG_REACH`; `NetJob.mode`, `NetJob.lanes` (never set); `RouteCtx.taps`;
+  `_Bounded`'s `belts` argument.
+- `fkcore/steiner.py` (2076 -> 536 lines): `FixedSink`, `TapSink`, `DropSink`, `Tree`, `grow`
+  (Python and native), `_astar` (Python and native), `dw`, `audit`, the carry-run and group
+  code, `Grid.from_entities`, `Grid.keep_clear`, `Grid.drop_taps`, `Grid.lane_ok`. The design
+  said `_astar` stays "while ribbons and the ground call it": nothing called it (`ribbon` has
+  its own search), so it went by the caller graph.
+- `native/fkroute/src/grow.rs`, `hub.rs`, `search.rs`; `grid.rs`'s `hubs`, `run_hubs`,
+  `derived`; their functions in `lib.rs` (1,775 lines of Rust and README).
+- `tools/native_share.py` (it counted calls of the deleted searches).
+  `tools/route_engines.py`: the wrappers of tree, hub, direct, straight and plain.
+- Measured before the delete: `_straight_belt` as last resort laid 0 nets over 43 sources
+  (the examples, `tests/data`, the stacks, `games/redgreen`).
+
+### What is left, and why
+
+- **The line count.** `route.py`, `steiner.py`, `m2m.py` and `pairs.py` together: 9,838 at the
+  start of this item, 7,693 now, 2,145 shorter (10,102 at fec22d0, so 2,409 against the
+  integration). The done-when's 3,000 is not met. By the caller graph nothing else in the four
+  files is dead: one top-level name has no reader (`route.unit_key`, 7 lines, a documented
+  name). `route.py` grew through W8 to W14; what would shorten it further is rework, not
+  deletion (the next three points).
+- `NetJob.parts`, `wide`, `pin`, `alone`, `direct`, `shared` stay: each has live readers
+  (`lanejob.build`, `pairs`, `_route_in`, the flow). `NetJob.m2m` went in W14, `mode` and
+  `lanes` here.
+- `_route_seeded`'s piece-by-piece body and `_promotable` / `_promote` / `_route_promoted`
+  stay (W9 and W12 kept them, with reasons in their sections).
+- Two price dicts on the context, `ctx.costs` and `ctx.lane_costs`: `costs` is read by the
+  ribbons and the walk, `lane_costs` by the lane search. Not merged.
+- `RouteCtx.with_ladder` has no caller in `fkcore` (tests only). Left.
+- `tools/route_engines.py` keeps its "later" column, which can only read 0 now.
+- `tools/router_test_times.json` still lists `test_route_ground` and
+  `test_steiner_split_tap` (two modules deleted here). The table is rewritten by
+  `router_tests.py --time`, which this stage does not run.
+- `native/fkroute/src/grid.rs`'s first comment line still says "route._hubs". A comment.
+- `docs/DESIGN-LANE-ROUTER.md` and `docs/notes-40-kernel.md` name the deleted things as
+  history. Not changed.
+
+### Abilities that went with the old engines (findings)
+
+- **Corner taps on a belt.** `TapSink` could offer a Bob's-vector hand from a belt off a
+  machine's corner. `lanesearch.Tap` always built its `TapSink` without the force's arms, so
+  the lane search never laid one; that is unchanged, and now nothing lays one. `hand_moves`
+  (machine to machine links) still offers corners (`tests/test_bob_inserters.py`).
+- **Group carry** (two hands side by side as one carrier) was the tree's (W6 said so). Gone.
+- **The hand count per machine** (`sizing["taps"]`, capped at six) is no longer computed. The
+  lane search lays an end's hands from its options; a reader of `Routed.sizing["taps"]` gets
+  a KeyError.
+
+### Python-only moves (for W17)
+
+- `Tap.h` and `Tap.hands_at` are Python (they replaced calls into `TapSink`, which was Python
+  too). The kernel's lane leg is unchanged apart from the version.
+
+### Tests
+
+Rewritten:
+- `tests/test_native.py`: was the parity of the tile-state searches. Now 7 tests: the kernel's
+  version is `_LEG_NEEDS`, the tile-state names are gone from kernel, steiner and route, the
+  join mask, walk parity, check mode raises, the physics table, an unknown grid falls back.
+- `tests/test_route_cost.py`: `straight()` runs `lanesearch.route` (it ran `steiner.grow`).
+- `tests/test_route_taps.py`, `tests/test_hand_sizing.py`, `tests/test_bob_inserters.py`:
+  `sizing["taps"]` is replaced by the flow the sizing asks over one hand's rate
+  (`hands_asked`); the `TAPS_MAX` patches and its `== 6` assert are gone. In
+  `test_a_unit_stored_at_one_hand_a_link_is_laid_again` the key now moves by "hand options"
+  alone (no link there is above one hand, so no "sizing" part).
+- `tests/test_bob_inserters.py`: `test_tap_sink_offers_corners_after_the_straight_ones` is
+  `test_the_hand_move_offers_corners_after_the_straight_ones`, on `lanesearch.hand_moves`.
+- `tests/test_route_review50.py`: the drills test calls `_lane_job` (was `_hub_job`). The two
+  review-5 tests (a straight net with FK_LANE_HUB off; the last resort straight belt) are
+  replaced by `test_a_straight_net_is_the_lane_searchs` and
+  `test_no_last_resort_where_the_search_fails`: both paths they pinned are deleted.
+- `tests/test_lanejob.py` `NoFallbackTest`: calls `_lane_job` (was `_lanes_first` with a fake
+  old engine) and asserts the old names are gone. `tests/test_sink_side.py`: the mocks of
+  `_hub_search` and `_tree_job` are an assert that they are gone.
+- `tests/test_ladder.py`, `tests/test_state_leaks.py`, `tests/test_lane_overlap.py`: the
+  two-value `_sizing`, `ctx.need` in place of `ctx.taps`, `steiner.split_tiles`.
+
+Deleted:
+- `tests/test_steiner_split_tap.py` (3 tests of `Tree` and `grow`).
+- `tests/test_route_ground.py` (2 tests of `_GroundParts`, whose last caller went in W10).
+- `tests/test_carry.py` `TreeTest` and `test_a_group_is_as_wide_as_its_flow` (the tree's
+  carry and group carry).
+- `tests/test_route_cost.py` `test_native_random_fields` (parity of the deleted A*).
+
+Run, each alone, green: test_native 7, test_route_cost + test_carry 23, test_route_taps 7,
+test_hand_sizing 14, test_bob_inserters 25, test_ladder 23, test_state_leaks 11,
+test_lanejob 24, test_lane_overlap 9, test_route_review50 8, test_sink_side 14. Nothing else
+was run. `tests/test_route_done.py` and `tests/test_m2m.py` name old things in their own
+fixture text; not changed.
+
+### Bench
+
+`python tools\route_bench.py --short`. Before (5bb2c08): 20/20 routed and connected, 14/20 at
+full rate, roots 6 design-bound and 1 router-bound (`mall_cell` pipeo), 6.9 s. After: the
+same, `--diff` says 0 jobs changed, 8.7 and 8.8 s. The laptop was slower for the after runs:
+5bb2c08 from an archive beside it with its own kernel (0.5.7), the same minutes, took 10.8
+and 9.0 s. `FK_NATIVE=check`: 20/20 on kernel 0.5.8.
+
+Side by side, 43 sources built and routed before and after: 0 differ (3,423 carriers, the
+same failed and open nets).
+
+`python tools\route_done.py --bridges`: 0 of 20 names still defined in `fkcore`.
+
+### What the test stage should show
+
+- Bridges 0. In the tally every searched net shows the lane search or a ribbon; the tree,
+  hub, direct, straight and plain columns no longer exist in `tools/route_engines.py`, so a
+  reader of those columns needs the new shape.
+- Every unit key changes (`ROUTER` 5.0-w16). No carrier and no rate should move against
+  5.0-w14, so the four distances should be where they were.
+- The four files are 2,145 lines shorter than at the start of this item, not 3,000.
+- A test not listed above that names `TAPS_MAX`, `sizing["taps"]`, `ctx.taps`, `_hub_*`,
+  `_tree_job`, `_lanes_first`, `LANE_HUB`, `TapSink`, `DropSink`, `FixedSink`, `Tree`,
+  `steiner.grow`, `steiner._astar` or `fkroute.grow` / `hub_search` / `astar` fails by name.
+  A grep of `tests`, `tools`, `fkcore` and `kickoff` finds none left outside the asserts that
+  they are gone.
+- A net that only 4.3.0's straight belt or the tile-state tree could lay now fails with the
+  lane search's reason. None was found in 43 sources and the bench.
+- `router_tests.py` with the old table may name the two deleted test modules until `--time`
+  rewrites it.
