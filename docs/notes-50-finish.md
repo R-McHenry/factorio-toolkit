@@ -2723,3 +2723,103 @@ the router meets it. plastic-cell is at full rate, 0 rows.
   4.3.0 baseline's own source names, made at `cf7bdb6`) and in the older notes
   (`notes-50-bench.md`, `notes-50-integ.md`): history. Whether target 3 matches tally sources
   to that baseline by test name was not looked into; it compares the examples.
+
+## Target 3: Short hands first at any belt price: consumer taps
+
+Commits f652a77, 050225c (ROUTER 5.0-w16.10; no kernel change: the tap goal test and the driver
+offers are Python on both legs, fkroute stays 0.5.8).
+
+**The diagnosis, checked.** Right about the mechanism: `_far_rungs` tried every leg with short
+hands only and took whatever route that found, of any length, before a long hand was priced; the
+same in `_tap_standing(far=not job.far_last)` and, for drivers of plain nets, in `_offers`
+(`[short, hands]`). Two parts of it were wrong:
+
+- red_a's `Tap.flow` is not None: it is 2.83/s, options 2 fast | 1 fast + 1 long | 3 long. With
+  every hand priced the first leg took a long hand and the set stayed at 1.2/s. That is a machine a
+  long hand leaves short, not a missing ask.
+- The consumer taps alone do not bring compact-mall down (167 with them, as the taps-only patch
+  gave). Its products' drivers have to drop over the corridor belt too: the drivers of a plain net
+  had the same short-first rungs, and only a pair's drivers were let off them (`hands_of`).
+
+**What changed.**
+
+- `lanesearch.Tap.far_now()` / `Put.far_now()` (`_one_long`): one long hand alone is an option of
+  the machine's end and carries its ask. Such an end takes a long hand on either rung, at its
+  price (2.5 against 2.0) against the short one and the belts: `_tap_goal`, the leg's `over`
+  check and `_attach` read `far or goal.far_now()`; `_far_rungs` gives `(True,)` when no target
+  needs short-first; `_offers` gives one rung for such a driver. A machine with a multi-hand
+  option list (red_a) keeps short hands first, as does every machine whose ask is not known.
+- The ask: `Tap.ask` / `Put.ask` = the flow where the design sizes the end (`ctx.need`), else
+  `RouteCtx.ask` (new; `route._end_ask`): the rows `_sizing` leaves out for a mall's makers, at the
+  utilisation of the design's own solve (`rates.solve`, what the judge's `routed.required` asks),
+  not the unbounded sizing solve (that one asks compact-mall's assembler-maker 9 iron/s). No
+  figure (a sealed module laid alone on paper has none: shape's `m`) -> short hands first.
+- `route._options_part`: a one-hand end priced with its long hand is named in the unit key
+  (`(side, "far")`), so two units that differ in it are not twins.
+
+The first cut took "one hand of any kind" (flow None) as "asks nothing". It cost rate at once:
+`mall`'s iron chest `fein/c0` puts out 2.0/s and got a 1.2/s long hand (fe 1.20/2.00,
+router-bound, seven rows following). Hence `RouteCtx.ask`; `tests/test_far_priced.AskTest` holds
+that on the example.
+
+**Numbers** (tally.py + tcmp.py over the 32 examples, 747 nets, all routed, before -> after):
+
+| | before | after |
+|---|---|---|
+| examples above 4.3.0 | 6 (compact-mall, library-lines, plastic-cell, red-chain, shape, steam) | 3 (library-lines, red-chain, shape) |
+| carriers above, summed | 38 | 11 |
+| router-bound roots | 6 | 5 (layout's fe hand root, 1.68/2.00, is gone) |
+| route_bench --short | 14/20 full, 0 router-bound | 14/20 full, 0 router-bound |
+
+Members:
+
+| member | 4.3.0 | before | after |
+|---|---|---|---|
+| compact-mall (example) | 151 | 174 | 149 |
+| compact-mall fe | 64 (15 long) | 86 (0 long) | 78 (10 long) |
+| compact-mall products | 40 | 43 | 30 |
+| compact-mall cu | 47 | 45 | 41 |
+| steam fuel | 12 | 13 | 10 (3 long, 0.45/s each asked) |
+| plastic-cell line/0..3/c | 8 each | 8 each | 7 each (example 75 / 78 / 74) |
+| shape (example) | 81 | 83 | 83 |
+| library-lines wire | 12 | 12 | 12 (example 117 / 118 / 118) |
+| red-chain red_a | 13 | 13 | 13 (example 645 / 653 / 653) |
+
+Other examples moved down with it: mall 90 -> 79, early-mall 88 -> 78, busbase 480 -> 465,
+layout 22 -> 19, mate 7 -> 3, red 19 -> 15, power-shed 90 -> 86, sized 19 -> 17,
+territory 12 -> 10, blue6 127 -> 125, bus4 43 -> 41. None went up.
+
+**What is left above, and why this change does not take it.**
+
+- shape +2: `m/fe` is level with 4.3.0 (5 and 5 per build); the two are `m/g` (19 -> 20 per
+  build: 4.3.0 merged the two gear machines' drops with a splitter, the lane search runs a belt
+  round). No long hand in it. The 8 the taps-only patch showed came from long hands on machines
+  whose ask the sealed module does not know; in the world they take 2/s each, more than a long
+  hand's 1.2.
+- library-lines +1: `wire` is level (12; its chest asks 6/s, three fast hands). The one is
+  `ore_|fuel` (33 -> 34), a pair whose 4.3.0 route had a long hand on a 3/s driver.
+- red-chain +8: `red_a` is level (13; 2.83/s asked, two fast hands). The 9 the taps-only patch
+  showed is the 1.2/s hand: a rise that would be the price of rate, not laid. The +8 is in the
+  chain's other nets (chain/pl/p*/p 9 -> 16 each: 2.13/s drivers 4.3.0 served with a long hand;
+  chain/cu5, chain/fe, green1|plastic).
+
+No exception is recorded from this group: no member is above 4.3.0 for rate's sake after it.
+
+**Left open / to know.**
+
+- Design-bound rows moved in the malls (who starves when the iron runs short depends on the order
+  along the belt, and the order changed): early-mall's short rows sum 0.87/3.03 -> 0.18/3.81,
+  mall 0.83/1.09 -> 0.20/1.91, all `design` (upstream share, output backs up); busbase's mall rows
+  0.51/0.54 -> 0.01/0.05. No router-bound row came of it.
+- "Rory's rule, fast ones" (ladder.py, route.py:1086) now reads: fast ones first where a long hand
+  would leave the machine short or the ask is not known; where one long hand carries the ask it
+  is priced against belts. The comments say so; the rule's wording in the docs is unchanged.
+- The leg search meets a long hand only with its belt three tiles from the machine (`Tap.h`: the
+  hand beside the machine); a long hand standing one tile off (belt four away) is offered by
+  `_tap_standing` alone. Not touched.
+- A flow "too small to count" (`_end_options` sets it None) has no ask and keeps short first.
+- The suite was not run (the rule of this stage). Tests that may pin a fast hand where a long one
+  is now cheaper: any that count belts or hand names on small-flow or mall machines
+  (test_hand_options, test_route_taps, test_examples_docs' carrier counts, the store-key tests
+  for one-hand units, which now carry `(side, "far")`).
+- New: tests/test_far_priced.py (10 tests, 1.3 s).
