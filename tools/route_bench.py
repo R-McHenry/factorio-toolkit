@@ -6,14 +6,20 @@ Each job in ``JOBS`` is a small .fk the size a sealed unit should be (one shape 
 cares about: one-to-one, fan-out, many-to-one, a lane pair, a machine fed from a belt, a machine
 into a chest, drills, direct hands, a sealed module with ports, two nets side by side), and five
 mid-sized ones still one unit's worth (150 to 500 route carriers: a 12-machine row, a 14-cell
-furnace column, a 30-net mall cell, a module with eight ports, three nets crossing), routed by
+furnace column, a 30-net mall cell, a module with eight ports, three nets crossing), and two
+in a fixed box that the design bounds on purpose (a chest walled in to one hand tile, a wall with
+a one-tile gap: the shortfall report must call them sink- and corridor-bound), routed by
 ``route.route_layout`` as it stands and judged:
 
 - ``connect``: fkcore.connect on the routed layout: ``ok`` when every net is connected with no
   leak, else what is open;
 - ``throughput``: fkcore.routed (the V2 flow solver on the lane graph): ``ok`` when every
   consumer of every net gets what the design asks of it (1% slack) and no ``too-thin`` or
-  ``WRONG-LANE`` check fires, else the shortest net (got/asked) and the checks.
+  ``WRONG-LANE`` check fires, else the shortest net (got/asked), how many nets are short, and the
+  checks. What the design asks comes from V1's nominal rate model, not the solved flows (a
+  starved machine asks its nominal still): a machine its need at its nominal utilization, a sink
+  with a rate that rate, and the sinks without one (provider chests) together what the model sends
+  to sinks; where that is unbounded, getting nothing is short (``tools/shortfall.design_asks``).
 
 Per job it prints routed or not, the seconds it took (routing and judging), the route carriers
 (belts, underground ends, splitters, inserters), the engine that laid each net (as
@@ -24,7 +30,13 @@ practice: choose the seconds first; a hit timeout means the job, or the router, 
 The whole bench's budget is ``sum(budget)`` plus the worker's start: ``BENCH_BUDGET``.
 
 ``--json`` writes the results for ``--diff A B``, which lists the jobs whose verdicts, carriers,
-engines or outcome changed, and the seconds side by side.
+engines or outcome changed, every net whose asked or delivered rate moved, and the seconds side by
+side.
+
+Exit status: 0 when every job routed, connected, was judged and finished within its budget and
+the bench within its own; 1 when any job failed a route, left a net open, hit a judge or worker
+error or a TIMEOUT; 3 when only the time budget was exceeded. ``--report-only`` always exits 0.
+A short rate is a finding, not a failure: it does not change the exit status.
 """
 from __future__ import annotations
 
@@ -48,6 +60,7 @@ class Job:
     shape: str
     budget: float          # seconds: the job's timeout
     text: str
+    bounds: tuple = None   # the router's box (x0, y0, x1, y1); None: the frame and its margin
 
 
 # -- the jobs: the budget is stated beside each (seconds), and enforced as its timeout -------------
@@ -334,6 +347,21 @@ net fe: w1 -> e1
 net cu: n1 -> s1
 net co: d1 -> d2
 """),
+    # -- 50-benchfix: one case each that the design truly bounds by its sink and by its corridor,
+    # in a fixed box (the shortfall report must call both design-bound, by that bound)
+    Job("sink_bound", "a chest walled in to one hand tile (design: sink)", 3, """
+src = Chest<requester, item=iron-plate, rate=8/s> @(1, 5)
+dst = Chest<provider> @(15, 5)
+""" + "".join(f"w{i} = Chest<storage> @({x}, {y})\n" for i, (x, y) in enumerate(
+        [(16, 5), (15, 4), (15, 6), (17, 5), (15, 3), (15, 7)])) + """
+net a: src -> dst
+""", bounds=(0, 0, 20, 12)),
+    Job("corridor_bound", "32/s through a one-tile gap in a wall 8 thick (design: corridor)",
+        5, "".join(f"s{i} = Chest<requester, item=iron-plate, rate=8/s> @(1, {y})\n"
+                   f"d{i} = Chest<provider> @(27, {y})\n" for i, y in enumerate((2, 5, 9, 12)))
+        + "".join(f"w{x}_{y} = Chest<storage> @({x}, {y})\n"
+                  for x in range(11, 19) for y in range(16) if y != 7)
+        + "net a: s0, s1, s2, s3 -> d0, d1, d2, d3\n", bounds=(0, 0, 30, 16)),
 ]
 #: seconds the worker may take to start (imports, the catalog): outside every job's budget
 START_BUDGET = 20.0
@@ -381,7 +409,7 @@ def run_job(job):
     flat = elaborate(f, dict(f.modules), cat, job.name)
     lay, _notes = expand.expand_factory(flat, cat)
     rec.source, before = job.name, len(rec.nets)
-    r = route.route_layout(flat, lay, cat)
+    r = route.route_layout(flat, lay, cat, bounds=job.bounds)
     t_route = time.perf_counter() - t0
     carriers = {"belts": 0, "undergrounds": 0, "splitters": 0, "inserters": 0, "other": 0}
     for key, e in r.layout.entities.items():
@@ -399,28 +427,32 @@ def run_job(job):
                   + ([f"{len(rep.leaks)} leaks"] if rep.leaks else []))
     # the judge: throughput
     try:
+        import shortfall
         rr = routed.solve(flat, r.layout, cat)
         _lines, checks = routed.report(rr, job.name)
         rows, short = {}, []
         for net in flat.nets:
             for item in flat.nets[net].items:
-                cons = [(k, i) for k, i in flat.nets[net].consumers if i == item
-                        and not flat.machines[k].extra.get("port")]
-                if not cons:          # into a sealed module's port: judged inside it
+                per = shortfall.design_asks(flat, rr, net, item, cat)
+                if not per:           # into a sealed module's port: judged inside it
                     continue
-                asked = sum(routed._took(rr, k, i, True) for k, i in cons)
-                got = sum(routed._took(rr, k, i, False) for k, i in cons)
+                asked = sum(a for _k, a, _g in per)
+                got = sum(g for _k, _a, g in per)
                 rows[f"{net}:{item}"] = [round(asked, 3) if asked != float("inf") else "inf",
                                          round(got, 3)]
-                if asked != float("inf") and got < asked * 0.99 - 1e-6:
-                    short.append((got / asked if asked else 0.0, f"{net} {got:.2f}/{asked:.2f}"))
+                if shortfall.short_of(flat, per):
+                    frac = 0.0 if asked == float("inf") else (got / asked if asked else 0.0)
+                    ask = "unbounded" if asked == float("inf") else f"{asked:.2f}"
+                    short.append((frac, f"{net} {got:.2f}/{ask}"))
         bad = sorted({c.code for c in checks if c.code in ("too-thin", "WRONG-LANE")})
         thr = "ok" if not short and not bad else \
-            "; ".join(([f"short {min(short)[1]}"] if short else []) + bad)
+            "; ".join(([f"short {min(short)[1]}" + (f" (+{len(short) - 1} nets)"
+                                                    if len(short) > 1 else "")]
+                       if short else []) + bad)
         t_judged = time.perf_counter()      # the shortfall's own time is kept out of secs
         try:                                # the shortfall report (--short): design or router
-            import shortfall
-            falls = shortfall.analyse(flat, r.layout, cat, rr=rr, checks=checks)
+            falls = shortfall.analyse(flat, r.layout, cat, rr=rr, checks=checks,
+                                      bounds=job.bounds)
         except Exception as exc:            # noqa: BLE001 - reported in its place
             falls = [{"error": f"{type(exc).__name__}: {exc}"}]
     except Exception as exc:                # noqa: BLE001 - a judge error is the verdict
@@ -463,8 +495,13 @@ class Worker:
                                   stderr=log, text=True, bufsize=1)
         self.q = queue.Queue()
         threading.Thread(target=self._read, daemon=True).start()
-        line = self.q.get(timeout=START_BUDGET)
+        try:
+            line = self.q.get(timeout=START_BUDGET)
+        except queue.Empty:
+            self.kill()
+            raise RuntimeError(f"the worker did not start within {START_BUDGET:g} s") from None
         if line is None or line.strip() != "ready":
+            self.kill()
             raise RuntimeError(f"the worker did not start: {line!r}")
 
     def _read(self):
@@ -506,21 +543,24 @@ def line(res):
 def run(jobs, log, echo=print):
     out, w = [], None
     for job in jobs:
-        if w is None:
-            w = Worker(log)
         t0 = time.perf_counter()
         try:
+            if w is None:                   # a start (or a restart after a TIMEOUT) that fails
+                w = Worker(log)             # marks this job and the bench goes on
             res = w.ask(job)
         except queue.Empty:
-            w.kill()
+            if w is not None:
+                w.kill()
             w = None
             res = {"job": job.name, "shape": job.shape, "budget": job.budget,
                    "outcome": "TIMEOUT", "secs": round(time.perf_counter() - t0, 1),
                    "error": f"still running at its budget of {job.budget:g} s: killed"}
-        except RuntimeError as exc:
-            w.kill()
+        except (RuntimeError, OSError, ValueError) as exc:
+            if w is not None:
+                w.kill()
             w = None
-            res = {"job": job.name, "budget": job.budget, "outcome": "error", "error": str(exc)}
+            res = {"job": job.name, "shape": job.shape, "budget": job.budget, "outcome": "error",
+                   "error": f"worker: {exc}"}
         res["wall"] = round(time.perf_counter() - t0, 3)
         out.append(res)
         echo(line(res))
@@ -558,10 +598,44 @@ def short_report(results, echo=print):
              + (f"  (judge error: {errs[0][:100]})" if errs else ""))
         for r in rows:
             echo(f"    {shortfall.line(r)}")
-    full, n, design, router = shortfall.headline(groups)
-    echo(f"\n{full}/{n} jobs at full rate; {design} design-bound, {router} router-bound "
-         f"shortfalls")
-    return {"full": full, "jobs": n, "design": design, "router": router}
+    h = shortfall.headline(groups)
+    echo("\n" + shortfall.headline_text(h, "jobs"))
+    return h
+
+
+def _rate(r):
+    """[asked, got] -> 'got/asked'."""
+    if r is None:
+        return "-"
+    return f"{r[1]:g}/{r[0]:g}" if r[0] != "inf" else f"{r[1]:g}/unbounded"
+
+
+def _same_rate(x, y, tol=1e-3):
+    if x is None or y is None:
+        return x is y
+    return all(a == b if "inf" in (a, b) else abs(a - b) <= tol * max(1.0, abs(a), abs(b))
+               for a, b in zip(x, y))
+
+
+def problems(results):
+    """[text] per job the exit status counts: a failed route, an open net or a leak, a judge or
+    worker error, a TIMEOUT."""
+    out = []
+    for r in results:
+        name = r.get("job", "?")
+        if r.get("outcome") in ("TIMEOUT", "error"):
+            out.append(f"{name}: {r['outcome']} {r.get('error', '')}"[:160])
+            continue
+        if r.get("outcome") != "routed":
+            out.append(f"{name}: failed {', '.join(r.get('failed') or {})}")
+        if r.get("connect") != "ok":
+            out.append(f"{name}: connect {r.get('connect')}")
+        if str(r.get("throughput", "")).startswith("error"):
+            out.append(f"{name}: judge {r['throughput']}"[:160])
+        errs = [x["error"] for x in r.get("short") or [] if "error" in x]
+        if errs:
+            out.append(f"{name}: shortfall judge {errs[0]}"[:160])
+    return out
 
 
 def diff(a, b, echo=print):
@@ -581,6 +655,11 @@ def diff(a, b, echo=print):
             what.append(f"shortfalls {_fall_word(o)} -> {_fall_word(n)}")
         if o.get("carriers") != n.get("carriers"):
             what.append(f"carriers {_carry(o.get('carriers', {}))} -> {_carry(n.get('carriers', {}))}")
+        orates, nrates = o.get("rates") or {}, n.get("rates") or {}
+        for key in sorted(set(orates) | set(nrates)):
+            x, y = orates.get(key), nrates.get(key)
+            if not _same_rate(x, y):
+                what.append(f"{key} {_rate(x)} -> {_rate(y)}")
         if o.get("engines") != n.get("engines"):
             for net in sorted(set(o.get("engines", {})) | set(n.get("engines", {}))):
                 if o.get("engines", {}).get(net) != n.get("engines", {}).get(net):
@@ -603,6 +682,8 @@ def main(argv=None):
     ap.add_argument("--log", help="the worker's stderr goes here (default: discarded)")
     ap.add_argument("--short", action="store_true",
                     help="each shortfall, design- or router-bound (always in --json)")
+    ap.add_argument("--report-only", action="store_true",
+                    help="exit 0 whatever failed (the report is the result)")
     ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.worker:
@@ -646,7 +727,12 @@ def main(argv=None):
             json.dump(data, fh, indent=1, sort_keys=True)
             fh.write("\n")
         print(f"wrote {a.json}")
-    return 0 if total <= budget else 3
+    bad = problems(results)
+    for p in bad:
+        print(f"  problem: {p}")
+    if a.report_only:
+        return 0
+    return 1 if bad else (0 if total <= budget else 3)
 
 
 if __name__ == "__main__":

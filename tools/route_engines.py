@@ -1,6 +1,6 @@
 """route_engines: which router engine laid each net, over a fixed set of builds (5.0 step 0).
 
-    python tools/route_engines.py [SOURCE ...] [--nets] [--short] [--json PATH] [--quiet]
+    python tools/route_engines.py [SOURCE ...] [--nets] [--short] [--json PATH] [--report-only]
     python tools/route_engines.py --diff A.json B.json
 
 A SOURCE is ``examples`` (every agent/docs/examples/*.fk, built on paper as
@@ -27,6 +27,10 @@ reason); then the nets per final engine. ``--nets`` adds a line per net. ``--jso
 outcome changed between two runs, and the counts that moved. ``--short`` judges every build too
 (``tools/shortfall.py``: each net the judge reports short or too-thin, design- or router-bound)
 and puts that in the JSON, where ``--diff`` lists the shortfalls whose verdict changed.
+
+Exit status: 1 when a source raised, a build did not exit 0, a test module had failures or
+errors, or the judge could not read a build; else 0. ``--report-only`` always exits 0. A failed
+net is reported, not counted: the tests make some fail on purpose.
 """
 from __future__ import annotations
 
@@ -438,6 +442,26 @@ def run_fk(rec, path, plot="200x200"):
         shutil.rmtree(d, True)
 
 
+def _problem(how):
+    """A source's result the exit status counts: an exception, a build that did not exit 0, a
+    test module with failures or errors."""
+    if how.startswith("error "):
+        return True
+    if how.startswith("exit "):
+        return not how.startswith("exit 0")
+    m = re.search(r"(\d+) failed, (\d+) errors", how)
+    return bool(m and (int(m.group(1)) or int(m.group(2))))
+
+
+def problems(data):
+    """[text] the exit status counts: sources that raised, failed a build or a test, and builds
+    the shortfall judge could not read. A failed net is not one: tests fail some on purpose."""
+    out = [f"{d['source']}: {d['result'][:140]}" for d in data["sources"] if d.get("problem")]
+    out += [f"{f['source']}#{f['build']}: judge {f['error'][:120]}"
+            for f in data.get("short") or [] if f.get("error")]
+    return out
+
+
 def expand_sources(args):
     out = []
     for s in args or (["examples"] + DEFAULT_MODULES):
@@ -464,9 +488,10 @@ def run(sources, echo=print, short=False):
                     else:
                         how = run_module(rec, s)
                 except Exception as exc:          # noqa: BLE001 - one source's error is reported
-                    how = f"{type(exc).__name__}: {exc}"
+                    how = f"error {type(exc).__name__}: {exc}"
             secs = time.perf_counter() - t0
-            done.append({"source": s, "result": how, "secs": round(secs, 1)})
+            done.append({"source": s, "result": how, "secs": round(secs, 1),
+                         "problem": _problem(how)})
             echo(f"  {s:<40} {secs:6.1f} s  {how}")
     return rec, done
 
@@ -545,11 +570,11 @@ def short_report(data, echo=print):
             for r in f["rows"]:
                 echo(f"    {shortfall.line(r)}")
     judged = [f["rows"] for f in falls if not f.get("error")]
-    full, n, design, router = shortfall.headline(judged)
-    errors = sum(1 for f in falls if f.get("error"))
-    echo(f"\n{full}/{n} builds at full rate; {design} design-bound, {router} router-bound "
-         f"shortfalls" + (f"; {errors} builds the judge could not read" if errors else ""))
-    return {"full": full, "builds": n, "design": design, "router": router, "errors": errors}
+    h = shortfall.headline(judged)
+    h["errors"] = sum(1 for f in falls if f.get("error"))
+    echo("\n" + shortfall.headline_text(h, "builds")
+         + (f"; {h['errors']} builds the judge could not read" if h["errors"] else ""))
+    return h
 
 
 def _fall_key(r):
@@ -557,7 +582,7 @@ def _fall_key(r):
 
 
 def diff_short(a, b, echo=print):
-    """The shortfalls whose verdict changed between two --short runs."""
+    """The shortfalls whose rates (got/asked) or verdict changed between two --short runs."""
     def rows(d):
         return {(f["source"], f["build"], _fall_key(r)): r for f in d.get("short") or []
                 for r in f["rows"]}
@@ -565,8 +590,12 @@ def diff_short(a, b, echo=print):
     changed = 0
     for k in sorted(set(old) | set(new)):
         o, n = old.get(k), new.get(k)
-        ov = f"{o['verdict']}/{o['by']}" if o else "full rate"
-        nv = f"{n['verdict']}/{n['by']}" if n else "full rate"
+        def word(r):
+            if not r:
+                return "full rate"
+            ask = r["asked"] if isinstance(r["asked"], str) else f"{r['asked']:g}"
+            return f"{r['got']:g}/{ask} {r['verdict']}/{r['by']}"
+        ov, nv = word(o), word(n)
         if ov != nv:
             echo(f"  ~ {k[0]}#{k[1]} {k[2]}: {ov} -> {nv}")
             changed += 1
@@ -621,6 +650,8 @@ def main(argv=None):
     ap.add_argument("--json", help="write the records here")
     ap.add_argument("--diff", nargs=2, metavar=("A", "B"))
     ap.add_argument("--top", type=int, default=6, help="reasons shown per engine and outcome")
+    ap.add_argument("--report-only", action="store_true",
+                    help="exit 0 whatever failed (the report is the result)")
     ap.add_argument("--short", action="store_true",
                     help="judge every build's shortfalls: design- or router-bound (in --json too)")
     a = ap.parse_args(argv)
@@ -647,7 +678,10 @@ def main(argv=None):
             json.dump(data, fh, indent=1, sort_keys=True)
             fh.write("\n")
         print(f"wrote {a.json}")
-    return 0
+    bad = problems(data)
+    for p in bad:
+        print(f"  problem: {p}")
+    return 0 if a.report_only or not bad else 1
 
 
 if __name__ == "__main__":
