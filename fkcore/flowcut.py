@@ -586,9 +586,46 @@ def _bindings(ctx, row):
                 todo.append(u)
                 carries = (rr.need or {}).get(u, {}).get(item, 0.0) > 1e-6 or \
                     rr.res.flow.get(u, {}).get(item, 0.0) > 1e-6
-                if carries and rr.binds(u) and rr.asked(u) < 1e9:
+                if carries and rr.binds(u) and rr.asked(u) < 1e9 \
+                        and (node.kind != "inserter" or _hand_row_binds(rr, u)):
                     best[u] = (rr.ratio(u), str(u))
     return sorted(best, key=lambda u: best[u], reverse=True)
+
+
+def _hand_row_binds(rr, u):
+    """Whether hand ``u`` binds as one of its row: the hands of its net that drop into the
+    same machine or chest from further down the belt it picks from (what it leaves on the
+    belt passes them). ``required`` puts a hold's whole ask on the first hand of such a row
+    (plastic-cell's chest: 8.00/s required of one hand of four), so a hand at capacity ahead
+    of one with room read as the element that binds while the belt brought the row too
+    little (the full lane upstream is the element). The row binds where every hand of it is
+    at capacity and together they are asked more than they carry; a hand with no such hand
+    after it binds as any connector does."""
+    lg, res = rr.lg, rr.res
+    nets = set(rr.net_of.get(u, ()))
+    holds = {e.dst for e in lg.out.get(u, ()) if lg.nodes[e.dst].kind in ("machine", "hold")}
+    after = {s for h in holds for e in lg.inn.get(h, ())
+             for s in [e.src] if s != u and lg.nodes[s].kind == "inserter"
+             and nets & set(rr.net_of.get(s, ()))}
+    if not after:
+        return True
+    # the lanes downstream of where it picks, the net's own carriers only
+    seen = {e.src for e in lg.inn.get(u, ()) if lg.nodes[e.src].kind != "machine"}
+    todo = list(seen)
+    while todo and len(seen) < 4000:
+        v = todo.pop()
+        for e in lg.out.get(v, ()):
+            w = e.dst
+            if w not in seen and lg.nodes[w].kind not in ("machine", "hold", "inserter"):
+                seen.add(w)
+                todo.append(w)
+    row = {u} | {s for s in after if any(e.src in seen for e in lg.inn.get(s, ()))}
+    if len(row) == 1:
+        return True
+    if any(res.load(s) < 1 - 1e-6 for s in row):
+        return False
+    cap = sum(res.cap.get(s, INF) for s in row)
+    return cap != INF and sum(rr.asked(s) for s in row) > cap * (1 + 1e-6)
 
 
 def _hold_bound(ctx, nid, item):

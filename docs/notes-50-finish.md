@@ -2589,3 +2589,115 @@ unchanged (0.5.8). Verdict for all six members: design-bound, and the classifier
   - bus4ribs' other row, `g3` 0.75/1.00 "taken upstream: designed splitter bus/tap2s2.L takes
     1.50/s of iron-gear-wheel", was design-bound before and is untouched; its wording names
     gears on a plate splitter and looks like a follower of the same chest. Not looked into.
+
+## Target 2: 6. Chained cells all drop on one lane (2)
+
+Router 5.0-w16.9 (what the search lays changed for one kind of net). Kernel unchanged (0.5.8:
+the leg search is as it was; the change is in the Python around it). Verdict for both members:
+the router meets it. plastic-cell is at full rate, 0 rows.
+
+- **The diagnosis, checked.** Right in every part: all four cells drop on L, L carries 2, 4, 6,
+  8/s, no unit judge has a row (a unit's in-port brings its flow "on whichever lane takes
+  it"), `_binding` named the chest's first hand. One thing it left out, which decided the
+  fix: **the plan's first two ways do not work in this cell.** The gas pipe is laid after the
+  belts and runs up column x=10, between the plant and the hands, so the only hands that
+  reach the plant on the belt's side are long ones at x=11, and a long hand from the west
+  drops on the east lane of a belt running south, whatever is asked. A straight run with L
+  masked has no start at all (tried: the mask falls away and the same route is laid), so
+  `Delta.spread` with the lane loads handed to it would lay the same route (reasoned from
+  that, not run as a climb). The
+  other lane is reached only by a short hand and a stub, laid before the pipe, with the pipe
+  going under the stub. And "a driver's drops alternate lanes by default" has nothing to
+  alternate: one fast hand carries the plant's 2/s, and a cell cannot know which lane the
+  cells above it used.
+- **What was built instead** (the same aim: the pass-through flow reaches the unit that adds
+  to it). A cell is told how much comes in on its through belt, not on which lane, and lays
+  itself so that the lane does not matter: its machines' tree first, then the belt end
+  side-loaded onto the lane their drops are not on. Both lanes of what comes in are squeezed
+  onto one lane; the cell's own items have the other.
+  - `route._thru` -> `RouteCtx.thru`: {net: items/s} what sealed units' ports bring into a net
+    a machine drives too (`routed.port_flows`).
+  - `lanejob.thru_of(cat, job, ctx)`: that flow for a plain net with one belt end and machine
+    drivers (no drills), where through + own is more than one lane carries and each alone is
+    not; else None. plastic-cell: `line/0/p` 6.00 + 2.00 > 7.50; `line/1/p` (4 + 2) is None
+    and is laid as before.
+  - `lanesearch.LaneJob.thru`: the sources come first in `_route_tree`, the belt end joins
+    last; `_full_lanes` masks for it the lane the drops are on (`_thru_loads`: the drops as
+    they lie, the through flow whole on every lane it lands on, since nobody knows its
+    split), and a later drop is kept off the through flow's lane the same way.
+    `LaneTree.thru_at` holds the lanes it landed on; `thru_apart` says whether no lane is
+    asked more than it carries.
+  - `lanejob._plain`: the thru job, and the same job as any plain net one tier later;
+    `lanejob.run` takes the thru tree only where `thru_apart` holds. A stack cell's net
+    (`NetJob.straight` True) is searched this way before its straight run (`route._route_net`);
+    a net the source writes `straight` is not.
+  - Where no route keeps them apart the net is laid exactly as before and its line says
+    "lanes: the N/s that comes in by its belt end and its machines' drops may meet on one lane
+    (more than a lane's 7.50/s together): no route keeps them apart". Where it does:
+    "the 6.00/s that comes in by its belt end kept off the lane its machines drop on".
+  - The unit key names the through flow where `thru_of` reads it (`unit_parts`' "through"
+    part); every other unit keys as before.
+- **The classifier** (`flowcut._hand_row_binds`, read in `_bindings`): a hand at capacity
+  whose net has another hand into the same hold further down the belt it picks from binds
+  only where every hand of that row is at capacity and together they are asked more than they
+  carry. On plastic-cell as it was laid before (thru off): `plastic` read "hand ~plastic/i0
+  carries 2.50/s of 8.00 required" and reads "lane ~plastic/b5.L carries 7.50/s of 8.00
+  required"; `cut` gives lanes only.
+- **Numbers.**
+  - plastic-cell: 3 short (1 design + 2 router roots) -> 0 short, 1/1 builds at full rate;
+    15.75/17.00 -> full. `line/0/p`: 5 belts + 2 long hands -> 8 belts + 1 fast hand (stub
+    (11,22), (12,22); the belt end jogs (13,21) west, (12,21) south, side-loads the stub);
+    `line/0/g` 11 pipes -> 12 pipes + 1 pipe-to-ground pair; the frame 57/60 -> 60/60 tiles.
+    Flows at the out port: L 6.00, R 2.00. Twins: `line/2`, `line/3` are now laid as
+    `line/1` laid it (before: no cell was a twin; why was not looked into).
+  - **Carriers: plastic-cell 75 -> 78 (71/0/4 -> 74/0/4), against 4.3.0's 75.** Target 3
+    counts it as one example above the baseline. The three belts are the lane change itself:
+    a squeeze by side-load needs the belt to leave its column and come back (two belts) and
+    something for it to side-load onto (one). 4.3.0's 75 carriers deliver 14.70 of 20.00.
+    Inserters 18 -> 17.
+  - Other examples with such a net, all laid as before (no route keeps them apart; the line
+    says so): beacon-cells `green/0/o`, red-chain `chain/cua/0/p` and `chain/ga/0/o`,
+    belt-switch `bay/c1/fea/8/p`. Their carriers and rows: beacon-cells 146, red-chain 653,
+    belt-switch 396, the same before and after; root counts the same (0+0, 8+2, 56+0).
+    belt-switch's `fea/8` is keyed by its through flow and no longer a twin of `fea/0`: its
+    `o` row lost the ladder words it had borrowed from the twin (it named `fea/0`'s belt).
+  - Rows of red-chain, beacon-cells, blue6, early-mall, mall-loop, compact-mall, bus4ribs,
+    library-lines, power-shed, busbase, gleba-iron, gleba-flux: identical text before and
+    after the classifier change.
+  - `route_bench.py --short`: 20/20 routed, 14/20 at full rate, 6 design roots, 0 router, 15
+    behind: the same.
+- **Tests.** New `tests.test_through_belt` (6, 0.3 s): every net of the stack gets its ask; no
+  lane of a through belt is asked more than it carries; in the last cell both lanes of the belt
+  end reach one lane of the belt out and the hand the other (read off the lane graph, so it
+  holds whichever lane the cells above use); a cell whose lane takes both is one straight
+  column; with `thru_of` off the `plastic` row's element is a lane while the chest's hands
+  have room, and `cut` names no hand. Rewritten: `tests.test_compile_fluids` (2 of 6): its
+  4-cell PlasticN stack pinned "3 laid as a twin" and "line/1 stored 0"; they now hold that
+  cells keyed alike are laid once and moved, and that every key is stored once (the last cell
+  is keyed by its through flow; in that 10x3 cell no route keeps them apart, so it is laid
+  as its twins and its line says so). Ran: import check, both modules (12 OK),
+  `FK_NATIVE=check` on plastic-cell. Not run: the suite, `router_tests.py`, the tally.
+- **What the test stage may find.**
+  - Target 3 for plastic-cell (+3 belts, above).
+  - A test that counts twins or stored entries in a stack whose last cell has through + own
+    over one lane (one twin fewer, one entry more); candidates by reading:
+    `test_stacks` (`net g: g_in, a ->`), `test_learn` (`net g: g_in, m.f ->`),
+    `test_compile_once`, `test_compiled`.
+  - A test that pins a whole route line of such a net (the "lanes: ..." words are new at its
+    end).
+  - A hand row that read "router-bound: hand X" with a later hand of the same net at the
+    same hold not at capacity: it names what is at capacity upstream now, or falls to the
+    classifier's other readings. None in the twelve examples above.
+- **Left open.**
+  - Through flow over one lane (a fifth cell: 8/s in, 2/s own): nothing is kept apart, the
+    line says so, and whether it is short depends on the lanes above. The plan's other way
+    (the top level judged with its units inside, a lane root handed to that unit's climb)
+    is what would decide it; not built.
+  - The unit judge still brings an in-port's flow on whichever lane takes it, so a cell laid
+    the old way has no row of its own; only the route line and the whole-layout judge say it.
+    The megabelt-style PlasticN stack of `test_compile_fluids` is such a case: 7.50/8.00 at
+    the whole layout, row "lane ~plastic/b2.L", no climb acts (the lane is another unit's).
+  - Why no route keeps them apart in beacon-cells, red-chain and belt-switch was not looked
+    into (tight frames, or the mask's entries); none of those rows is short today.
+  - "port line/0/p_out 7.50/8.00 design-bound: port width 7.50/s" (seen with thru off): a
+    port that is one belt carries 15/s; the row's bound is one lane's. Not touched.

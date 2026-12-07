@@ -187,6 +187,8 @@ def thru_of(cat, job, ctx):
     lane search keeps the two apart (``lanesearch.LaneJob.thru``)."""
     if kind(job) != "plain" or len(job.starts) != 1 or not job.sources:
         return None
+    if mines(job):
+        return None        # drills drop where they stand: their row is one belt, as it was
     thru = (getattr(ctx, "thru", None) or {}).get(job.net)
     if not thru:
         return None
