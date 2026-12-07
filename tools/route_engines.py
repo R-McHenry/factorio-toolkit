@@ -234,9 +234,9 @@ def hooked(rec):
         return f
 
     def lane_job(real):
-        # 5.0 step 1: ``_lane_job`` (was ``_lane_hub``) takes every plain belt net; a net it is
-        # not offered is counted n/a by ``_lanes_first``'s gate (``_lane_na``). The finish, W4:
-        # a pair, a wide net and a pin are its too (one builder, ``fkcore.lanejob``)
+        # 5.0 step 1: ``_lane_job`` (was ``_lane_hub``) takes every plain belt net. The finish,
+        # W4: a pair, a wide net and a pin are its too (one builder, ``fkcore.lanejob``); W6:
+        # drills and carry prices too (``_lane_na``, the gate that counted them n/a, is gone)
         def f(cat, job, *a, **k):
             res = real(cat, job, *a, **k)
             eng = "lane search"
@@ -254,18 +254,6 @@ def hooked(rec):
             else:
                 rec.event(job.net, eng, "failed", res[1])
             return res
-        return f
-
-    def lanes_first(real):
-        # the finish, W5: ``_lane_later`` is gone (a net with k hands on a 1x1 chest is the
-        # lane search's alone), and with it the "later" outcome and the old engine's event
-        # beside the lane search's
-        def f(cat, job, *a, **k):
-            ctx = k["ctx"]                   # 5.0 step 7: the route's settings, handed down
-            na = route._lane_na(job, ctx=ctx)
-            if na:
-                rec.event(job.net, "lane search", "n/a", na)
-            return real(cat, job, *a, **k)
         return f
 
     def direct(real):
@@ -391,7 +379,6 @@ def hooked(rec):
     wrap(route, "_tree_job", tree)
     wrap(route, "_hub_search", hub)
     wrap(route, "_lane_job", lane_job)
-    wrap(route, "_lanes_first", lanes_first)
     wrap(route, "_direct_plan", direct)
     wrap(route, "_direct_rest", direct)       # 5.0 step 2: links for the old engines
     wrap(route, "_straight", straight)

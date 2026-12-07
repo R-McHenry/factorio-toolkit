@@ -1,8 +1,13 @@
 """4.0.27, inserters as carriers in the search (Rory 11-23: "nets to use inserters as well as
-belts, splitters, and undergrounds"; "a cost weight on any item"): with a ``carry`` price the tree
-search lays an inserter from one hold tile to the next as a move of its own, as wide as the flow
-it is for; a hold tile is a belt, or a chest where that is cheaper; the rate model passes a
-route's chest on. With no ``carry`` price the search is what it was."""
+belts, splitters, and undergrounds"; "a cost weight on any item"): with a ``carry`` price the
+search lays an inserter from one belt to the next as a move of its own. With no ``carry`` price
+the search is what it was.
+
+Router 5.0, the finish (W6): a build's nets are the lane search's under carry prices too, and
+its carry move is the hop: one hand off a belt of the tree onto a new belt, in a splitter's
+place, offered only where one hand passes what the branch takes (``lanesearch._carry_room``).
+The tile-state tree's own carry moves (``TreeTest`` below: groups as wide as the flow, a hold
+tile laid as a chest, a hop in the middle of a leg) are no longer what a build lays."""
 import unittest
 from collections import Counter
 
@@ -90,13 +95,28 @@ class CarryTest(_Fresh):
         self.assertIn("carry inserter", line)
         self.assertAlmostEqual(gears(flat, r), 1.5, places=3)     # 3 plates/s, all of them
 
-    def test_dear_belts_route_as_a_bucket_brigade(self):
+    def test_dear_belts_branch_by_hops_and_lay_no_chest(self):
+        # the finish, W6: was the tile-state tree's bucket brigade (a chest a hold tile, 20 of
+        # them and half the belts). The lane search's carry move is a hop off the tree, not a
+        # move in the middle of a leg, and it lays no chest: every branch is a hop, no
+        # splitter, and every plate still arrives as gears
         flat, r, names = routed_fan("belts=30,carry=2,chest=1")
         self.assertEqual(r.failed, {})
-        self.assertGreaterEqual(names["wooden-chest"], 20)
-        _f, _r, plain = routed_fan()
-        self.assertLess(names["transport-belt"], plain["transport-belt"] / 2)
-        # the rate model passes a route's chest on: every plate still arrives as gears
+        self.assertEqual((names["splitter"], names["wooden-chest"]), (0, 0))
+        line = next(ln for ln in r.lines if "h/fe:" in ln)
+        self.assertRegex(line, r"[2-9] carry inserters")
+        self.assertAlmostEqual(gears(flat, r), 1.5, places=3)
+
+    def test_a_hop_passes_no_more_than_one_hand_carries(self):
+        # three machines at 1/s each behind a fast inserter's 2.5/s: no hop has all three
+        # below it (the first try laid one, and the gears came to 1.25/s)
+        from fkcore import lanesearch as ls
+        flat, r, _names = routed_fan("carry=2")
+        hops = [e for e in r.layout.entities.values() if e.owner.startswith("~h/fe")
+                and "inserter" in e.name and e.attrs.get("net") == "h/fe"]
+        self.assertTrue(hops)
+        self.assertTrue(ls.carry_on({"carry": 2.0}))
+        self.assertFalse(ls.carry_on(ls.COSTS))
         self.assertAlmostEqual(gears(flat, r), 1.5, places=3)
 
     def test_a_builds_prices_are_its_own(self):

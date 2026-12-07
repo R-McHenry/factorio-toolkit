@@ -161,5 +161,71 @@ class MineStartTest(unittest.TestCase):
         self.assertEqual((tree.mines, len(tree.drops)), ([], 1))
 
 
+class CarryHopTest(unittest.TestCase):
+    """Belt, hand, belt: the carry hop, a start off a belt of the tree, only where priced."""
+
+    COSTS = {"carry": 3.0, "split": 50.0, "carry_rate": 2.5, "carry_name": "fast-inserter"}
+
+    def job(self, flow=1.0):
+        a = ls.Fixed("a", (12, 5), 1, (ls.ANY, ls.ANY), nets={1})
+        b = ls.Fixed("b", (6, 10), 2, (ls.ANY, ls.ANY), nets={1})
+        return ls.LaneJob(["n"], {1: [((0, 5), 1, (1, 1))]}, {}, [a, b], no_stub=True, flow=flow)
+
+    def test_belt_hand_belt_routes_with_carry_3(self):
+        res = ls.route(_grid(), self.job(), costs=self.COSTS)
+        self.assertEqual(res.problems, [])
+        tree = res.trees[1]
+        c = tree.counts()
+        self.assertEqual((c["carries"], c["splitters"]), (1, 0))
+        (q, name, g, key, tile), = tree.drops
+        self.assertEqual((name, key[0]), ("fast-inserter", "carry"))
+        # the hand stands between the belt it picks from and the belt it drops onto
+        src = key[1]
+        self.assertEqual((abs(q[0] - src[0]) + abs(q[1] - src[1]),
+                          abs(q[0] - tile[0]) + abs(q[1] - tile[1]),
+                          abs(src[0] - tile[0]) + abs(src[1] - tile[1])), (1, 1, 2))
+        self.assertIn(src, {(s[0], s[1]) for s in tree.own()})
+        root = next(s for s, (_i, how) in tree.roots.items() if how == ("carry", q))
+        self.assertEqual(root[:2], tile)
+        self.assertEqual(tree.met(), {0, 1})
+        # the lane is the table's, for the heading the new belt takes
+        lane = lanephys.drop_lane(((g + 2) % 4) * 4, tree.out_heading(root) * 4)
+        self.assertEqual(tree.lanes[root], (1, 0) if lane == "L" else (0, 1))
+        hands = [e for e in tree.entities("n") if "inserter" in e["name"]]
+        self.assertEqual([(e["x"], e["y"]) for e in hands], [(q[0] + 0.5, q[1] + 0.5)])
+        self.assertAlmostEqual(tree.cost(), sum(
+            {"transport-belt": 1.0, "fast-inserter": 3.0}[e["name"]]
+            for e in tree.entities("n")) + 0.6 * c["turns"], places=3)
+
+    def test_no_hop_where_carry_is_not_priced(self):
+        res = ls.route(_grid(), self.job(), costs={"split": 50.0})
+        self.assertEqual(res.problems, [])
+        c = res.trees[1].counts()
+        self.assertEqual((c["carries"], c["splitters"]), (0, 1))
+
+    def test_no_hop_for_more_than_one_hand_carries(self):
+        # a branch that takes 4/s is a belt's work: a splitter, whatever it costs
+        res = ls.route(_grid(), self.job(flow=4.0), costs=self.COSTS)
+        self.assertEqual(res.problems, [])
+        c = res.trees[1].counts()
+        self.assertEqual((c["carries"], c["splitters"]), (0, 1))
+
+    def test_a_driver_joins_upstream_of_the_hop(self):
+        # the stem runs through the hop: a second driver belt joins the belt before it, where
+        # its items reach both ends
+        job = self.job()
+        job.starts[1].append(((0, 0), 1, (1, 1)))
+        res = ls.route(_grid(), job, costs=self.COSTS)
+        self.assertEqual(res.problems, [])
+        tree = res.trees[1]
+        self.assertEqual(tree.counts()["carries"], 1)
+        (q, _name, _g, key, _tile), = tree.drops
+        src = next(s for s in tree.own() if (s[0], s[1]) == key[1])
+        self.assertIn(src, tree.stem())
+        toks = tree.tokens()
+        root = next(s for s, (_i, how) in tree.roots.items() if how == ("carry", q))
+        self.assertEqual(toks[root]["L"] | toks[root]["R"], {(0, 5), (0, 0)})
+
+
 if __name__ == "__main__":
     unittest.main()

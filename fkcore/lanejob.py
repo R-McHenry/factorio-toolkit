@@ -216,7 +216,8 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     link_k=routemod._link_ks(job, ctx=ctx), shared=set(job.shared),
                     direct=not both, standing={me: standing} if standing else None,
                     puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta),
-                    mines=mined)
+                    mines=mined,
+                    flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
     return [Variant(lj, None, tier, sub or job, note=note, options=options,
                     leave=delta.leave and any(kept.values()))]
 

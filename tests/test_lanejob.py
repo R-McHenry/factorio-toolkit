@@ -170,15 +170,21 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(vs[0].job.cap)
         self.assertIn("lane L", vs[-1].note)
 
-    def test_drills_on_a_pair_are_no_lane_job_and_say_so(self):
+    def test_drills_on_a_pair_are_a_lane_job(self):
+        # the finish, W6: was "no lane job, and says so" (the drills went to the old engine):
+        # a drill is a start on its drop tile in the pair's job like in any other
         left = route.NetJob("x", sources=[("d", (0, 0, 3, 3))],
                             drops={"d": route._Drop((1, 3))})
         right = route.NetJob("y", starts=[((0, 9), 1)])
         both = route.NetJob("x|y", taps=[("m", (6, 4, 7, 5))])
         job = route.NetJob("x|y", parts=(left, right, both), drops=dict(left.drops))
         vs = lanejob.build(CAT, job, route.RouteCtx())
-        self.assertEqual(list(vs), [])
-        self.assertIn("drills", vs.why)
+        self.assertTrue(vs)
+        self.assertEqual(vs.why, "")
+        for v in vs:
+            self.assertEqual(v.job.mines, {"d": ((1, 3), 2, False)})   # it drops south
+            self.assertNotIn("d", v.job.puts)                           # and has no hand
+            self.assertEqual(v.job.sources[1], [("d", (0, 0, 3, 3))])
 
     def test_a_delta_forces_an_option_and_takes_the_kept_tiles(self):
         _flat, _lay, ctx, js = jobs_of(PLAIN)
@@ -321,17 +327,25 @@ class NoFallbackTest(unittest.TestCase):
         self.assertEqual(asked, [])
         self.assertIn("n:", why)
 
-    def test_the_old_engine_still_lays_what_is_no_lane_job_yet(self):
-        job, held = self.job()
-        job.drops = {"s": route._Drop((0, 1))}
-        asked = []
+    def test_no_net_is_the_old_engines_any_more(self):
+        # the finish, W6: was "the old engine still lays what is no lane job yet" (drills,
+        # carry prices: ``route._lane_na``, which is gone): neither is asked of it
+        self.assertFalse(hasattr(route, "_lane_na"))
+        self.assertFalse(hasattr(route, "_paired_old"))
+        for drops, costs in (({"s": route._Drop((0, 1))}, {}), ({}, {"carry": 3.0})):
+            job, held = self.job()
+            job.drops = drops
+            asked = []
 
-        def old(*a, **k):
-            asked.append(a[1].net)
-            return None, "old engine"
-        route._lanes_first(CAT, job, held, {0: set(), 1: set()}, set(), (-4, -4, 14, 6), 60000,
-                           old, ctx=route.RouteCtx())
-        self.assertEqual(asked, ["n"])
+            def old(*a, **k):
+                asked.append(a[1].net)
+                return None, "old engine"
+            ctx = route.RouteCtx()
+            ctx.costs.update(costs)
+            ctx.lane_costs.update(costs)
+            route._lanes_first(CAT, job, held, {0: set(), 1: set()}, set(), (-4, -4, 14, 6),
+                               60000, old, ctx=ctx)
+            self.assertEqual(asked, [])
 
 
 class LaterTest(unittest.TestCase):
