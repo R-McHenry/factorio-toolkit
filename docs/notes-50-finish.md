@@ -3059,3 +3059,111 @@ exception recorded: the member is 3 under 4.3.0 with the same three hands and no
 - beacon-cells `cup|fep` (26, a candidate at 25), shared-belt `ore_|fuel` (23, one at 22) and
   red-chain `chain/cu1|chain/fe1` (15, one at 13 in one of its searches) have a meet outside
   the four that lays fewer; none is among the 8 best-ranked except red-chain's.
+
+## Target 3: Net order: who hosts and who rides, and which net tunnels at a crossing
+
+Commit `0172163`, ROUTER `5.0-w16.13`. `fkcore\unitroute.py` (`swap`, `UnitState.sound`,
+`unclean`), `fkcore\route.py` (`negotiate_unit` hands in `clean`), tests in
+`tests\test_unitroute.py` and `tests\test_route_orders.py`.
+
+**Where the group stood when I started** (`555f527`; the numbers in the task are older, the
+short-hands and greedy-tree work moved them). `python tools\route_orders.py
+tests/data/line11.fk compact-mall early-mall redgreen --orders 5 --nets`, carriers with
+hands:
+
+| source | file's | s1 | s2 | s3 | s4 | s5 | spread |
+|---|---|---|---|---|---|---|---|
+| line11 | 93 | 93 | 83 | 93 | 82 | 82 | 13.4% |
+| compact-mall | 202 | 202 | 143, `products` failed | 191 | 221 | 202 | 54.5% |
+| early-mall | 145 | 144 | 145 | 144 | 144 | 145 | 0.7% |
+| redgreen | 335 | 341 | 342 | 343 | 370 | 341 | 10.4% |
+
+Against 4.3.0 in the file's order (belts + underground ends + splitters, `route_engines.py
+... --carriers`): compact-mall 149 (151), early-mall 78 (104), red-chain 640 (645). None of
+the group's members is above the baseline, before or after this work, so no exception is
+recorded.
+
+**The diagnosis, checked.** Half right.
+
+- *No move turns a ride round*: true. `tighten` skips a ridden net, `give_way` lifts riders
+  only with a blocker of a known route. Built: `swap`. A net another rides is taken up with
+  the nets that ride it (and theirs), up to 5 nets, and laid again on hard ground once per
+  rider with that rider first and the host after it, and once with every rider first; kept
+  where `UnitState.cost` falls, else put back. compact-mall shuffle 4: 221 -> 192. Nothing
+  else moved by it.
+- *line11's cheap optimum (82 to 84, "gw and circ ride fe_")*: not an optimum, a hole. A
+  search's ride is judged on the lane trace (`HostView.mixes`) before it is kept. A route
+  remembered in `UnitState.known` was taken again wherever its host carriers still stood
+  (`stands`), with no judge. In shuffles 2, 4 and 5 `circ` rode `fe_`'s free lane and then
+  `gw` took its remembered 2-carrier ride onto the same lane: `~fe_/b11.. net=circ+gw|fe_`,
+  gears and circuits on one lane to the belt's dead end past `asm`, where nothing takes
+  gears. The search itself refuses that lane (it reads FOREIGN once the other net's items
+  are traced on it), which is why the file's order laid 93. Built: `UnitState.sound` (the
+  carriers stand and the ride is `clean` on the ground of now) in place of `stands` in
+  `best` and `give_way`, and `unclean` at the end of `negotiate` (a rider another net
+  boarded upstream of is laid again with the stale ones). The judge is `view.mixes` on the
+  ground's own view, cached per (net, route) while no route moves.
+- *"Not shown: why cu_ keeps 28 belts alone"*: with every ride judged the ride graph is the
+  same in all six orders (`gw` on `fe_`, `cu_` on `circ`). What differs is `circ`'s own
+  32-carrier route: on row 3 with short hands (`cu_` joins it for 14) or on row 2 with long
+  hands (`cu_` joins for 10). Both are 32, the row-2 one is found only in a round-2 soft
+  search of some orders, and a host does not move for its rider's sake.
+
+**After** (same command):
+
+| source | file's | s1 | s2 | s3 | s4 | s5 | spread |
+|---|---|---|---|---|---|---|---|
+| line11 | 93 | 93 | 94 | 93 | 89 | 93 | 5.6% |
+| compact-mall | 202 | 202 | 143, `products` failed | 191 | 192 | 202 | 5.8% of the five that route |
+| early-mall | 145 | 144 | 145 | 144 | 144 | 145 | 0.7% |
+| redgreen | 335 | 341 | 342 | 343 | 370 | 341 | 10.4% |
+
+The file's order is unchanged on all four, and on red-chain (640). line11's rise in three
+shuffled orders (82/83 -> 89 to 94) is the price of not mixing a lane; it is not a gate
+example and its file-order build did not change.
+
+**Tried and not kept** (each measured on the four sources, six orders):
+
+- `swap` with the host laid first and the riders after: no build changed.
+- `swap` with the host on each other known route no longer than its own: no build changed
+  (the row-2 `circ` is not among the routes known in the orders that need it).
+- `ordered` a second time, longest route first, and in reverse order: redgreen shuffle 3
+  343 -> 340 with longest-first, nothing else; about one more whole-unit lay per unit. More
+  orders of the whole unit do not get there.
+- `give_way` laying the lifted nets a second time with the most carriers first: redgreen
+  shuffle 1 341 -> 340, nothing else. (A first version of it reused one snapshot for two
+  restores and kept states with a failed net; `restore` hands the snapshot's dicts back, so
+  a snapshot is good for one restore. Noted for whoever adds a second try anywhere.)
+
+**What the rest of the spread is.** Not ride direction. redgreen rides nothing in any order.
+Shuffle 4's 370 is `iron` on 81 against 56: `give_way` knows a 55 for it, the nets in its
+way are `gear`, `cable`, `copper`, and laid again in order `cable` takes 49 and `copper`
+finds no way (most-carriers-first: `copper` 55, then `cable` finds no way). compact-mall's
+202 against 191 is `fe` on 100 against 84, no ride in either. These are the tree search's
+two local optima of one net, the W12 note's finding, still open.
+
+**Numbers.** Import check passes. `tests.test_route_orders` 6 tests pass (12 s);
+the three new `tests.test_unitroute` tests pass. `route_bench.py --short`: 0 jobs changed,
+14/20 at full rate as before, total 5.7 -> 4.8 s (noise). Single builds as in the tables.
+
+**Tests.** `test_host_and_rider_change_places_where_the_unit_gets_cheaper` (both orders of
+two nets end with the same host; with `swap` patched out the first to tighten rides),
+`test_a_swap_that_is_no_cheaper_is_put_back`,
+`test_a_remembered_ride_is_judged_again_on_the_ground_of_now`,
+`test_no_order_leaves_two_riders_on_one_lane` (line11, six orders; fails with `clean` off:
+`~fe_/b5 net=gw+circ|fe_`). `test_the_spread_is_inside_the_bar_of_the_design` was an
+`expectedFailure` and early-mall has been inside 2% since the short-hands work (144 to 145),
+so it would have read as an unexpected success: the mark is gone and it asserts the bar.
+
+**Left open / to know.**
+
+- compact-mall shuffle 2: `products` is routed by the negotiation (71 carriers) and then
+  refused by the final judge, "its route does not connect 4 driver->consumer pairs". Same
+  before this work. A search and the judge disagree on one route; not looked into.
+- red-chain's crossings (which of two nets tunnels) were not worked on: zero-sum against
+  4.3.0 in the task's own table, and the example is 5 under the baseline.
+- Whether a rider may share a lane with another rider was decided by which was searched
+  first. It is now never, by the search's own rule. If two items on one lane are wanted
+  where every taker is fed before the dead end, that is a rule for the search and `mixes`
+  together, with the judge's rate for it.
+- A host's equal-length routes are not tried for its riders' sake (line11, 4 carriers).
