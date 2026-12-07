@@ -1833,6 +1833,29 @@ def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
     return None, how
 
 
+def _fit_ladder(job, grid):
+    """The hands on each machine of ``job``, rung by rung, for ``_lane_job``: [{("s" | "t",
+    key): hands}], the first as the sizing asks (``_TAPS``, at most ``TAPS_MAX``), then one
+    machine stepped down at a time to one, the tightest first: the least room beside it (free
+    tiles on its sides) for the hands it asks. A driver's hands come in its key's rows; a machine
+    that drives and takes has a cap of each."""
+    caps, room = {}, {}
+    for side, ends in (("s", job.sources), ("t", job.taps)):
+        for key, rect in ends:
+            caps[(side, key)] = min(_TAPS.get((job.net, key), 1), TAPS_MAX)
+            x0, y0, x1, y1 = rect
+            beside = [(x, y0 - 1) for x in range(x0, x1)] + [(x, y1) for x in range(x0, x1)] + \
+                [(x0 - 1, y) for y in range(y0, y1)] + [(x1, y) for y in range(y0, y1)]
+            room[(side, key)] = sum(1 for t in beside if not grid.blocked(t))
+    ladder = [dict(caps)]
+    for m in sorted((m for m in caps if caps[m] > 1),
+                    key=lambda m: (room[m] - caps[m], m)):
+        while caps[m] > 1:
+            caps[m] -= 1
+            ladder.append(dict(caps))
+    return ladder
+
+
 def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, both=False,
               direct=True):
     """A plain belt net as one lane-state job (``fkcore.lanesearch``): the first driver's tree
@@ -1853,28 +1876,25 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
     net, me = job.net, 1
     grid = _Bounded(blocked, box, spans)
     why = ""
-    # as many hands on a machine as the sizing asks (``_TAPS``); ``fit``: one fewer down to one
-    # each (5.0: lay what fits, too-thin says what it costs; ``_grow_attempts``' ladder, which
-    # the lane path lacked: a 3-tile stack cell has room for 3 hands, not 2 + 2). The
-    # consumers' hands step down first, then the drivers' (the hub sized them in two trees, each
-    # with its own ladder)
-    def top(ends):
-        return max([min(_TAPS.get((net, key), 1), TAPS_MAX) for key, _r in ends] or [1])
-    ts, tt = top(job.sources), top(job.taps)
-    ladder = [(ts, c) for c in range(tt, 0, -1)] + [(s, 1) for s in range(ts - 1, 0, -1)]
+    # as many hands on a machine as the sizing asks (``_TAPS``); ``fit``: fewer, one machine at
+    # a time, the tightest first (the fewest free tiles beside it for what it asks), each down
+    # to one before the next (5.0: lay what fits, too-thin says what it costs; a 3-tile stack
+    # cell has room for 3 hands, not 2 + 2, and a machine with room for one hand cuts no other
+    # machine's hands)
+    ladder = _fit_ladder(job, grid)
     ladder = ladder[1:] if fit else ladder[:1]
     if not ladder:
         return None, why
-    for cap_src, cap in ladder:
+    for caps in ladder:
         sources = []
         for key, rect in job.sources:
-            sources += [(key, rect)] * min(_TAPS.get((net, key), 1), cap_src)
+            sources += [(key, rect)] * caps[("s", key)]
         # the short hands first, a long one only where no short one routes (``_passes``' rungs)
         for hands in _HANDS:
             need = (me, me) if both else (ls.ANY, ls.ANY)
             goals = [ls.Fixed(f"g{i}", t, h, need, nets={me})
                      for i, (t, h) in enumerate(job.goals)]
-            goals += [ls.Tap(key, rect, {me}, min(_TAPS.get((net, key), 1), cap), hands)
+            goals += [ls.Tap(key, rect, {me}, caps[("t", key)], hands)
                       for key, rect in job.taps]
             lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
                             {me: sources}, goals, hands=_HANDS[-1], no_stub=True,

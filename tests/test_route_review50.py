@@ -94,6 +94,33 @@ class PairedPairs(unittest.TestCase):
         self.assertEqual(seen[0], (False, {(21, 21): 2.0}))
 
 
+class FitLadder(unittest.TestCase):
+    def test_a_tight_driver_cuts_no_consumers_hands(self):
+        """Review 4: one cap for every consumer and one for every driver, consumers held at 1
+        on every rung that steps drivers down: a driver with room for one hand cut a consumer
+        with room for three to one. Each machine steps down alone, the tightest first."""
+        S, T = (1, -2, 2, 0), (0, 3, 3, 6)
+        job = route.NetJob("n7", starts=[((0, 1), 1)], goals=[((2, 1), 1)],
+                           sources=[("s", S)], taps=[("t", T)], straight=True)
+        held = {(x, y) for r in (S, T) for x in range(r[0], r[2]) for y in range(r[1], r[3])}
+        old = dict(route._TAPS)
+        route._TAPS.update({("n7", "s"): 3, ("n7", "t"): 3})
+        try:
+            plan, how = route._lane_job(CAT, job, held, {0: set(), 1: set()}, (-6, -6, 8, 9),
+                                        60000, fit=True, straight=True)
+        finally:
+            route._TAPS.clear()
+            route._TAPS.update(old)
+        self.assertIsNotNone(plan, how)
+        into = 0
+        for e in plan:
+            if "inserter" in e["name"]:
+                pd = armsmod.tiles(e["name"], int(e["direction"]), e,
+                                   (math.floor(e["x"]), math.floor(e["y"])))
+                into += _in(pd[1], T)
+        self.assertEqual(into, 3, how)
+
+
 class StraightNetsOffTheLanePath(unittest.TestCase):
     def test_a_straight_net_stays_straight_with_the_lane_hub_off(self):
         """Review 5: a straight net the lane job does not take (FK_LANE_HUB=0, or ``_lane_na``)
