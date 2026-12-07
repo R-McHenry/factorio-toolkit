@@ -2717,7 +2717,7 @@ the router meets it. plastic-cell is at full rate, 0 rows.
   nets 1 -> 0 (985 of 988 routed, 3 made to fail by their tests, was 2); router-bound
   49 -> 48 (49 roots in the tally, was 50; 1 in the bench; 31 places, was 32; 2 with a
   reason). Carriers 6, bench 0, bridges 0 as before.
-- **Ran:** import check, `tests.test_route_done` (the module, under a second). Not run: the
+- **Ran:** import check, `tests.test_route_done` (the module: 11 OK in 2.6 s). Not run: the
   suite, `router_tests.py`, the tally.
 - **Left as is.** The old name in `tools/baselines/route_engines-4.3.0-carriers.json` (the
   4.3.0 baseline's own source names, made at `cf7bdb6`) and in the older notes
