@@ -153,5 +153,13 @@ class StraightNetsOffTheLanePath(unittest.TestCase):
         self.assertIn("a straight belt", how)
 
 
+class RouterVersion(unittest.TestCase):
+    def test_raised_past_what_step_2_2_changed(self):
+        """Review 6: step 2.2 (e1ec3c2) changed what is laid and kept ROUTER at 5.0-step1c, so
+        units stored by step 1c were taken as this router's; these fixes change it again."""
+        from fkcore import compiled
+        self.assertNotIn(compiled.ROUTER, ("5.0-step1", "5.0-step1b", "5.0-step1c"))
+
+
 if __name__ == "__main__":
     unittest.main()
