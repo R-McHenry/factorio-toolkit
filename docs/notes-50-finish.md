@@ -2020,3 +2020,52 @@ changed (`compiled.ROUTER` and the kernel as they were).
   1 s. Bench `--short`: 14/20 at full rate, roots 6 design-bound and 1 router-bound, before
   and after.
 - What the test stage should show: the six named failures gone, nothing else moved.
+
+### Group 6: a chest's four hands on one lane; the same hand mix off a net and off a port
+
+Two unrelated causes, and neither is W16 (the suspected one). Found by running both tests on
+an archive of each item's commit: the first went red at W5 (`1f89f46`), the second at W12
+(between `27e6d5e` and `cbfa2b4`).
+
+- **`CircuitRowTest.test_more_hand_lifts_it`: a router fault (confirmed), fixed in
+  `fkcore/lanesearch.py`.** A plain net's machine spreads its drops over both lanes by a
+  count kept a drop at a time (`LaneTree.src_loads`, read by `_full_lanes`). W5 let a later
+  drop's belt turn into the belt an earlier hand drops onto (`_tree_entries`, "a second drop
+  turns into the first one's belt"). That belt becomes a curve and the earlier drop lands on
+  its other lane (`drop_lane_at`), but the count still held the lane it was laid on. The
+  chest's count read 6.75 and 2.25/s (three hands and one, as the test's comment says) while
+  all four hands stood on one lane: 9/s on a 7.5/s yellow lane, 2.5 circuits/s.
+  - `LaneTree.drop_lanes(key)`: for each drop of a source, the lanes its items hold at the
+    goals met downstream, read off the tree as it stands.
+  - `_settle_loads(tree)`: `src_loads` (and their part of `loads`) put back on those lanes;
+    called from `_add_load`, so after every join of a plain net.
+  - `_over(tree, job, drv)` and `_join`: a plain net's load is added inside the mask loop,
+    and a join that leaves one lane with more of the machine's own drops than it carries
+    (the other with room) is kept only as the fallback while the entries onto that lane are
+    masked (then the other's). Before, only a job with `rates` looked at where the items
+    ended up after the leg.
+  - The row's cables now come by a tunnel under the chest and two side-loads (11 belts and 2
+    underground ends, was 16 belts), 3.0 circuits/s with hand 2. No test changed for it.
+  - `compiled.ROUTER = "5.0-w16.2"`. Python only (`_join`'s loop and the count are outside
+    the kernel's leg), nothing new for W17.
+- **`HoweverWrittenTest.test_the_same_hands_off_a_net_and_off_a_port`: the test was pinned to
+  a coincidence; the code is the intended side.** At 12/s by plain inserters both builds are
+  asked the same eight options (read through `route._end_options`). Until W11 both stopped
+  short on the same greedy set (9 plain + 3 long, 11.31/s; W5's note). Since W12's rounds
+  both lay a whole option that meets the flow: 7 plain + 5 long (12.0/s) off the chest's
+  net, 10 + 3 (12.17/s) in the module's 13x13 frame. W13's notes saw this and left it "not
+  looked into". Rewritten as `test_the_same_options_off_a_net_and_off_a_port`: the two ends
+  are asked the same set; where a set fits, each build's hands are one of the options whole,
+  carry the flow, and the line has no `short: <machine> gets`; where none fits (50/s by fast
+  inserters) each lays less than the flow and its line says no set meets it. The mixes are
+  no longer compared.
+- Ran: `test_routed` 14, `test_hand_options` 22 (1 expected failure, the AsmRow one from
+  before), `test_sink_side` 14, `test_ladder` 23, `test_lanejob` 24, `test_hand_sizing` 14:
+  green. Bench `--short`: 14/20 at full rate, roots 6 design-bound and 1 router-bound, before
+  and after; `--diff` 0 jobs changed.
+- What the test stage should show: the two named failures gone (the second under its new
+  name). Every unit key changes with the ROUTER line. A plain net whose chest or machine
+  puts on more than one lane carries by several hands, where a later hand's belt turns into
+  an earlier one's, may be laid differently (a drop on the other lane, a tunnel under the
+  chest) and read a higher rate; a test that pins the carriers of such a net moves with it.
+  Not seen in the bench.

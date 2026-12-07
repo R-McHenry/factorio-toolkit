@@ -361,14 +361,46 @@ class HoweverWrittenTest(_Fresh):
     """The 11-23 landfill case: the assembler got 6, 3 or 1 hands by how it was written. The
     end's options come from its flow, whatever feeds the net: a chest's hands or a belt port."""
 
-    def test_the_same_hands_off_a_net_and_off_a_port(self):
+    def test_the_same_options_off_a_net_and_off_a_port(self):
+        # the end is asked the same option set however it is written, and where a set fits
+        # each build lays one of them whole (on 11-23 the count itself differed, and fell short
+        # of the flow). Which of the options is laid is the search's choice on the ground it
+        # has: since the finish's W12 (a net takes the cheapest route known for it) 12/s by
+        # plain inserters is met by 7 plain + 5 long hands off the chest's net and by 10 + 3
+        # in the module's frame, both whole options; before, both stopped at 9 + 3 (11.31/s).
+        # So the mixes are not compared, the options and what they carry are
+        seen, real = {}, route._end_options
+
+        def spy(cat, net, key, side, rect=None, **k):
+            out = real(cat, net, key, side, rect, **k)
+            seen[(net, key, side)] = (out[3], [o.hands for o in out[0]])
+            return out
         for rate, kw in ((0.2, {}), (0.2, {"hand": "inserter"}), (0.24, {"hand": "inserter"}),
                          (1, {})):
-            _f1, one = routed(ONE, rate, **kw)
-            _f2, mod = routed(MOD, rate, **kw)
+            seen.clear()
+            with mock.patch.object(route, "_end_options", spy):
+                _f1, one = routed(ONE, rate, **kw)
+                _f2, mod = routed(MOD, rate, **kw)
             self.assertEqual(mod.failed, {})
-            self.assertEqual(hands_on(one, "a/m0", "~st"), hands_on(mod, "f/a/m0", "~f/st"),
-                             (rate, kw))
+            asked = seen[("st", "a/m0", "in")]
+            self.assertEqual(seen[("f/st", "f/a/m0", "in")], asked, (rate, kw))
+            flow = 50 * rate
+            for r, machine, net in ((one, "a/m0", "st"), (mod, "f/a/m0", "f/st")):
+                got = hands_on(r, machine, "~" + net)
+                mix = Counter()
+                for (name, _ring), n in got.items():
+                    mix[name] += n
+                text = line(r, net)
+                if asked[1]:
+                    # a set fits: the hands laid are one of the options, whole
+                    self.assertIn(dict(mix), [dict(o) for o in asked[1]], (rate, kw, net))
+                    self.assertGreaterEqual(carried(got), flow - 1e-6, (rate, kw, net))
+                    self.assertNotIn(f"short: {machine} gets", text)
+                else:
+                    # none does (50/s by fast inserters): what fits is laid and the line says so
+                    self.assertLess(carried(got), flow)
+                    self.assertIn(f"short: {machine} gets", text)
+                    self.assertIn("no set of the force's hands meets it", text)
 
     def test_a_stack_cell_is_asked_the_same_set_and_says_what_its_frame_holds(self):
         # as ``Stack<cell=AsmCell1>`` (3 hands on 11-23, with only a too-thin check to say so):

@@ -94,8 +94,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: more than theirs carries); 5.0-w16: the old engines are deleted (the tile-state tree, the hub,
 #: 4.3.0's straight belt), and a unit's key no longer names the count per machine they were handed;
 #: 5.0-w16.1: the hand-only tap looks as far as a long hand reaches (a belt three tiles off a
-#: machine), where W9's window stopped at a short hand's
-ROUTER = "5.0-w16.1"
+#: machine), where W9's window stopped at a short hand's; 5.0-w16.2: a plain net's drop
+#: loads are counted on the lanes the drops hold in the tree as it stands (a belt turned into
+#: a drop-fed belt moves the drop's lane), so a chest's hands spread over both lanes again
+ROUTER = "5.0-w16.2"
 
 
 def store_dir(out):

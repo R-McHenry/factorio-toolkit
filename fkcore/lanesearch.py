@@ -1282,6 +1282,28 @@ class LaneTree:
                 out[s] = tuple(m)
         return out
 
+    def drop_lanes(self, key, lmap=None, preds=None):
+        """[[lane (0, 1), ...]] for each drop source ``key`` has in the tree as it stands: the
+        lanes its items hold at the goals met downstream (``lane_map``), or the lane it drops
+        onto where no goal is downstream of it yet. The lane is read off the belt as it is now
+        (``drop_lane_at``): a belt that became a curve since the hand was laid (a later
+        driver's belt turned into it) has moved its drop to the other lane. None where a drop
+        stands on no state of the tree."""
+        lmap = self.lane_map() if lmap is None else lmap
+        preds = self.preds() if preds is None else preds
+        tiles = self.tiles()
+        out = []
+        for q, _n, _d, k, tile in self.drops:
+            if k != key:
+                continue
+            s = next((o for o in tiles.get(tile, ()) if isinstance(o, tuple)), None)
+            if s is None:
+                return None
+            ln = phys.LANES.index(self.drop_lane_at(s, q, preds))
+            bits = lmap.get(s, (0, 0))[ln]
+            out.append([i for i in (0, 1) if bits >> i & 1] or [ln])
+        return out
+
     def lost_lanes(self, preds=None):
         """{state: bits (1 L, 2 R)} the lanes whose items are lost downstream: a move on the way
         blocks them (a side-load onto an underground end, the table's ``blocked``). What a
@@ -3064,6 +3086,47 @@ def _add_load(tree, job, drv, lanes, before=None):
             mine = tree.src_loads.setdefault(drv[1], [0.0, 0.0])
             for ln in lanes:
                 mine[ln] += rate / len(lanes)
+    if not job.rates and tree.src_loads:
+        _settle_loads(tree)
+
+
+def _settle_loads(tree):
+    """A plain net's drop loads (``src_loads``, and their part of ``loads``) put on the lanes
+    the drops hold in the tree as it stands now (``LaneTree.drop_lanes``). The count is kept a
+    drop at a time as each joins, and a later join can move an earlier drop's lane: a belt
+    turned into the belt a hand drops onto makes that belt a curve (``_tree_entries``, W5's
+    turn onto a drop-fed belt), and the drop lands on its other lane. Counted where they were
+    laid, CircuitRowTest's chest read three hands on one lane and one on the other with all
+    four on one (9/s on a 7.5/s lane)."""
+    lmap = preds = None
+    for key, mine in tree.src_loads.items():
+        total = mine[0] + mine[1]
+        if not total:
+            continue
+        if lmap is None:
+            lmap, preds = tree.lane_map(), tree.preds()
+        placed = tree.drop_lanes(key, lmap, preds)
+        if not placed:
+            continue
+        now = [0.0, 0.0]
+        for lanes in placed:
+            for ln in lanes:
+                now[ln] += total / len(placed) / len(lanes)
+        for ln in (0, 1):
+            tree.loads[ln] += now[ln] - mine[ln]
+            mine[ln] = now[ln]
+
+
+def _over(tree, job, drv):
+    """The lanes (bits) a plain net's source ``drv`` has more of its own drops on than one lane
+    carries (``LaneJob.cap``), in ``tree`` with its loads counted; 0 where none, or where the
+    job counts by ``rates`` (``end_loads``)."""
+    if job.rates or not job.cap or drv[0] != "source":
+        return 0
+    mine = tree.src_loads.get(drv[1])
+    if not mine:
+        return 0
+    return sum(1 << ln for ln in (0, 1) if mine[ln] > job.cap + 1e-9)
 
 
 def _detach(tree, i, goals):
@@ -3563,7 +3626,9 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
     hows, best, sp = {}, None, None
     # a machine with hand options: every hand an option still takes, each at its price
     offered, prices = _offers(tree, job, drv)
-    for full in ([want, want ^ 3, 0] if want else [0]):
+    masks = [want, want ^ 3, 0] if want else [0]
+    plain = not job.rates and bool(job.cap)
+    for full in masks:
         got = None
         sp = _spec(tree, hosts, goals, table, True, met, tapped, full, drv)
         sp.no_stub = no_stub or job.no_stub or job.straight
@@ -3606,6 +3671,19 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
                 all(want >> ln & 1 for ln in new.end_lanes(token) or [-1]):
             best = best if best is not None and best[0] is not None else (new, got, sp)
             continue          # its items reach the full lane after all: the other mask
+        if plain:
+            # 5.0 step 2.3: a plain net's drop lanes, counted on the tree as it now stands (a
+            # turn into a drop-fed belt moves the earlier drop's lane, ``_settle_loads``)
+            _add_load(new, job, drv, new.fill, tree)
+            over = _over(new, job, drv)
+            if over and over != 3 and (full or len(masks) == 1):
+                # the join left one lane with more of this machine's drops than it carries
+                # and the other with room: kept for where no mask does better, and the
+                # entries onto that lane masked next (then the other's)
+                best = best if best is not None and best[0] is not None else (new, got, sp)
+                if not full:
+                    masks += [over, over ^ 3]
+                continue
         best = (new, got, sp)
         break
     if not hows:
@@ -3619,8 +3697,6 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
     new.how_in = (new.how_in, tuple(p[:4] for p, _m in got[0][-2:]), got[1])
     if job.rates:
         new.loads = new.end_loads(job.rates)
-    elif job.cap:
-        _add_load(new, job, drv, new.fill, tree)       # 5.0 step 2.3: a plain net's drop lanes
     _extend_rides(new, sp, [])
     return "", new, got[2]
 
