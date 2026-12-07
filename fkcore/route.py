@@ -2938,6 +2938,25 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     the_ground()
     joints = _net_joints(flat, table, members)
     used = set(mine)
+    on_ground = None
+
+    def held():
+        """{tile: what stands on it} of the ground (everything but this net's own route)."""
+        nonlocal on_ground
+        if on_ground is None:
+            on_ground = {t: e for e in ground for t in fkpmod.tiles_of(cat, e)}
+        return on_ground
+
+    def regoal(sjob, goals):
+        """``sjob`` with its belt ends entered at ``goals`` (one per goal of it, in order): the
+        job's own, and those of its parts (a pair's ends are read off its parts, a pair's ends
+        of one net alone by the end: ``NetJob.alone``)."""
+        to = {(tuple(a[0]), a[1]): (tuple(b[0]), b[1]) for a, b in zip(sjob.goals, goals)}
+
+        def moved(j):
+            return _replace(j, goals=[to.get((tuple(g[0]), g[1]), g) for g in j.goals],
+                            alone={to.get(k, k): v for k, v in (j.alone or {}).items()})
+        return _replace(moved(sjob), parts=tuple(moved(p) for p in sjob.parts))
 
     def search(sjob, st, extra=(), member=None, sides=True):
         """One lane job over ``st`` on the ground and ``extra`` (carriers of the net that are
@@ -2951,6 +2970,18 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         options = []
         for t, h in sjob.goals:
             got = occupied.get(tuple(t))
+            other = held().get(tuple(t)) if got is None else None
+            if other is not None:
+                # the review of 5.0 (builder-growth[0]): the tile behind the end holds another
+                # net's carrier. It is not this net's to lay on: the end is entered from a side
+                # that is clear (a turn into its belt, as 4.3.0's patcher did), or one the net's
+                # own belt enters it by already (a lane pair's second net, where the first went
+                # in), or the tile stays blocked and the search says the end cannot be reached
+                ss = _end_sides((t, h))
+                there = [sd for sd in ss if occupied.get(sd[0], (None,))[0] == sd[1]]
+                options.append(there[:1] or [sd for sd in ss if sd[0] not in occupied
+                                             and sd[0] not in held()] or [(t, h)])
+                continue
             if got is None or got[0] == h or not sides:
                 options.append([(t, h)])
                 continue
@@ -2968,11 +2999,11 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
             for straight in ((True, False) if job.straight else (False,)):
                 best = None                # of the ends' sides, the cheapest tree
                 for goals in itertools.islice(itertools.product(*options), 8):
-                    j = sjob if list(goals) == list(sjob.goals) else \
-                        _replace(sjob, goals=list(goals))
-                    got, why = _lane_job(cat, j, blocked - {tuple(t) for t, _h in goals}, spans,
-                                         b, limit, straight=straight, standing=st, ents=gents,
-                                         member=member, ctx=ctx)
+                    j = sjob if list(goals) == list(sjob.goals) else regoal(sjob, goals)
+                    free = {tuple(t) for t, _h in goals}
+                    got, why = _lane_job(cat, j, (blocked - free) | (free & set(held())),
+                                         spans, b, limit, straight=straight, standing=st,
+                                         ents=gents, member=member, ctx=ctx)
                     how = how or why
                     if got is None and "no tree to go on from" in why:
                         return None, f"the lane search does not grow it ({why})", None, None, j
@@ -3079,7 +3110,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         frags = _fragments(cat, job, [e for e in old if e not in kept],
                            {t for e in kept for t in fkpmod.tiles_of(cat, e)}) \
             if kind == "plain" else []
-        on_ground = {t for e in ground for t in fkpmod.tiles_of(cat, e)}
+        on_ground = held()
         off = terrain if isinstance(terrain, (set, frozenset)) else set(terrain or ())
         frags = [f for f in frags if f[1][0] not in on_ground and f[1][0] not in frames
                  and f[1][0] not in off and not (f[3] and f[3] <= served)]

@@ -205,5 +205,49 @@ class RiderGrowthTest(Base):
         self.assertRegex(r.again["n2"], r"a new branch off it would carry n3, which rides it$")
 
 
+#: the review of 5.0 (builder-growth[0]): sci2's belt end (the tile behind its in-belt, 19,14)
+#: is held by red's standing belt when sci2 is added
+GOAL_PLAIN = """
+ca  = Chest<requester, item=copper-plate, rate=1/s>    @(0, 0)
+sci = AsmRow<n=2, recipe=copper-cable>                 @(20, 4)
+box = Chest<provider>                                  @(30, 16)
+net cu:   ca -> sci
+net red:  sci -> box
+"""
+GOAL_PAIR = """
+ca  = Chest<requester, item=copper-plate, rate=1/s>    @(0, 0)
+cb  = Chest<requester, item=iron-gear-wheel, rate=1/s> @(0, 10)
+sci = AsmRow<n=2, recipe=automation-science-pack>      @(20, 4)
+box = Chest<provider>                                  @(30, 16)
+net cu:   ca -> sci
+net gear: cb -> sci
+net red:  sci -> box
+lanes cu | gear
+"""
+
+
+def with_sci2(text):
+    recipe = re.search(r"sci = AsmRow<n=2, recipe=([\w-]+)>", text).group(1)
+    text = text.replace("box = ", f"sci2 = AsmRow<n=1, recipe={recipe}> @(20, 14)\nbox = ")
+    return re.sub(r"^(net \w+: +c[ab]) -> sci$", r"\1 -> sci, sci2", text, flags=re.M) \
+        .replace("net red:  sci ->", "net red:  sci, sci2 ->")
+
+
+class GoalTileTest(Base):
+    """A new end whose belt end's tile another net's standing carrier holds is entered from a
+    side that is clear (a lane pair's second net where the first went in), not laid onto that
+    carrier."""
+
+    def test_a_new_end_behind_another_nets_belt_is_entered_from_the_side(self):
+        for text, net in ((GOAL_PLAIN, "cu"), (GOAL_PAIR, "cu|gear")):
+            _f0, r0 = routed(text)
+            old = committed(r0)
+            self.assertIn((19.5, 14.5), {(e.x, e.y) for e in old["red"]})
+            flat, r = routed(with_sci2(text), patch=old)
+            self.sound(flat, r)
+            self.assertRegex(r.patched.get(net, ""), r"sci2\.in1: .*; (\d+) of (\d+) carriers kept",
+                             r.failed)
+
+
 if __name__ == "__main__":
     unittest.main()
