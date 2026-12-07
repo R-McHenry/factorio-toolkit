@@ -1,0 +1,65 @@
+route_bench: 17 jobs, budget 89 s
+  one_to_one         routed    0.10 /3  s  21 (19b 0u 0s 2i)  connect ok; throughput ok; by lane search
+  fan_out            routed    0.02 /3  s  40 (32b 2u 0s 6i)  connect ok; throughput ok; by steiner hub
+  many_to_one        routed    0.02 /3  s  37 (29b 2u 0s 6i)  connect ok; throughput ok; by steiner hub
+  pair_lanes         routed    0.04 /3  s  27 (24b 0u 0s 3i)  connect ok; throughput ok; by lane search, pairs lanes
+  machine_from_belt  routed    0.01 /3  s  18 (15b 0u 0s 3i)  connect ok; throughput ok; by direct, lane search
+  machine_to_chest   routed    0.01 /3  s  18 (15b 0u 0s 3i)  connect ok; throughput ok; by direct, lane search
+  drills             routed    0.03 /3  s  54 (52b 0u 0s 2i)  connect ok; throughput ok; by lane search
+  direct             routed    0.01 /3  s   4 (0b 0u 0s 4i)  connect ok; throughput ok; by direct
+  sealed_module      routed    0.01 /5  s  19 (15b 0u 0s 4i)  connect ok; throughput ok; by lane search
+  alongside          routed    0.02 /3  s  41 (33b 2u 0s 6i)  connect ok; throughput too-thin; by steiner hub
+  smelter_cell       routed    0.09 /5  s  33 (30b 2u 0s 1i)  connect ok; throughput short ore_ 2.00/2.50; by lane search, pairs lanes
+  green_cell         routed    0.08 /5  s  71 (59b 8u 0s 4i)  connect ok; throughput short w 2.40/6.00; too-thin; by lane search, steiner reverse
+  row12              routed    0.15 /5  s 220 (180b 0u 1s 39i)  connect ok; throughput ok; by lane search
+  furnace_column     routed    0.51 /5  s 191 (161b 0u 0s 30i)  connect ok; throughput short col/10/o 0.00/0.56; by lane search, no search (twin unit), passthrough, steiner forward
+  mall_cell          routed    0.50 /6  s 151 (67b 14u 2s 68i)  connect ok; throughput short gio 0.47/7.25; by direct, direct+lane search, lane search
+  module_8ports      routed    0.09 /3  s 214 (182b 10u 1s 21i)  connect ok; throughput short m/k 2.00/3.00; by lane search, steiner hub, steiner reverse
+  crossing           routed    0.14 /8  s 181 (160b 10u 0s 11i)  connect ok; throughput too-thin; by steiner hub
+
+17/17 routed and connected, 10/17 at full rate; 2.7 s of a 89 s budget
+
+shortfalls (design-bound: a bound under the ask; router-bound: the element at capacity)
+  one_to_one         full rate
+  fan_out            full rate
+  many_to_one        full rate
+  pair_lanes         full rate
+  machine_from_belt  full rate
+  machine_to_chest   full rate
+  drills             full rate
+  direct             full rate
+  sealed_module      full rate
+  alongside          2 short
+    fe:iron-plate 2.50/5.00 (nominal)  router-bound: hand ~fe/i2 @(15.5,0.5) carries 2.50/s of 5.00 required; bounds source 5.00, sink 6.20 (of 5.00), corridor >=15.0
+    cu:copper-plate 2.50/5.00 (nominal)  router-bound: hand ~cu/i2 @(15.5,2.5) carries 2.50/s of 5.00 required; bounds source 5.00, sink 9.90 (of 5.00), corridor >=15.0
+  smelter_cell       1 short
+    ore_:iron-ore 2.00/2.50  design-bound: source 2.00/s (4 drivers at nominal); bounds source 2.00, sink 7.50 (of 0.31), corridor adjacent
+  green_cell         1 short
+    w:copper-cable 2.40/6.00  design-bound: designed hand circ/l1 carries 1.20/s of 3.00; bounds source 6.00, sink 22.30 (of 3.00), corridor >=15.0
+  row12              full rate
+  furnace_column     7 short
+    col/7/o:iron-ore 0.06/0.56  design-bound: source 0.06/s (V1's rate model delivers it (no carriers)); bounds source 0.06, sink 22.20 (of 0.56), corridor adjacent
+    col/8/o:iron-ore 0.00/0.56  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 22.20 (of 0.56), corridor adjacent
+    col/9/o:iron-ore 0.00/0.56  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 22.20 (of 0.56), corridor adjacent
+    col/10/o:iron-ore 0.00/0.56  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 22.20 (of 0.56), corridor adjacent
+    col/11/o:iron-ore 0.00/0.56  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 22.20 (of 0.56), corridor adjacent
+    col/12/o:iron-ore 0.00/0.56  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 22.20 (of 0.56), corridor adjacent
+    col/13/o:iron-ore 0.00/0.56  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 33.30 (of 0.56), corridor adjacent
+  mall_cell          10 short
+    few:iron-plate 2.00/12.06  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 12.06), corridor adjacent
+    fem:iron-plate 2.00/2.42  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 2.42), corridor adjacent
+    fee:iron-plate 2.00/3.05  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 3.05), corridor adjacent
+    gyo:iron-gear-wheel 0.40/1.00  design-bound: source 0.24/s (1 driver at nominal); bounds source 0.24, sink 42.00 (of 1.00), corridor adjacent
+    gr2o:iron-gear-wheel 0.79/5.00  design-bound: source 0.25/s (1 driver at nominal); bounds source 0.25, sink 43.20 (of 5.00), corridor adjacent
+    gio:iron-gear-wheel 0.47/7.25  design-bound: source 0.46/s (1 driver at nominal); bounds source 0.46, sink 42.00 (of 7.25), corridor adjacent
+    yuo:underground-belt 0.00/0.50  design-bound: source 0.09/s (1 driver at nominal); bounds source 0.09, sink 42.00 (of 0.50), corridor adjacent
+    yso:splitter 0.00/0.25  design-bound: source 0.05/s (1 driver at nominal); bounds source 0.05, sink 40.80 (of 0.25), corridor adjacent
+    inso:inserter 0.10/2.00  design-bound: source 0.06/s (1 driver at nominal); bounds source 0.06, sink 42.00 (of 2.00), corridor adjacent
+    pipeo:pipe 0.32/10.00  design-bound: source 0.24/s (1 driver at nominal); bounds source 0.24, sink 28.50 (of 10.00), corridor adjacent
+  module_8ports      1 short
+    m/k:copper-cable 2.00/3.00  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 44.40 (of 3.00), corridor >=15.0
+  crossing           1 short
+    cu:copper-plate 2.50/5.00 (nominal)  router-bound: hand ~cu/i2 @(23.5,43.5) carries 2.50/s of 5.00 required; bounds source 5.00, sink 11.10 (of 5.00), corridor >=15.0
+
+10/17 jobs at full rate; 20 design-bound, 3 router-bound shortfalls
+wrote tools/baselines/route_bench-bea9cf7.json
