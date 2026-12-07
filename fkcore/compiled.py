@@ -80,11 +80,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: hand or a splitter's half on a tile another net holds pays the soft price (the claim
 #: pre-pass, the ring reserve and the group try are gone), a unit is laid once more in order
 #: and the cheaper kept, no splitter that halves what a machine's hands had on a first route;
-#: 5.0-w11: every plain search is handed what stands in its unit as hosts (another net's free
+#: 5.0-w12: every plain search is handed what stands in its unit as hosts (another net's free
 #: lane entered, ridden and picked off, a template's feed belt of the net's own joined from the
 #: side), a host's ``net=`` names its rider by lane, a unit that settled in one round is
 #: tightened where a net has something to ride
-ROUTER = "5.0-w11"
+ROUTER = "5.0-w12"
 
 
 def store_dir(out):

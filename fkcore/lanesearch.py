@@ -1921,6 +1921,11 @@ def _leg_py(sp, starts, targets, limit):
     # that none of them has one (``_leg_clear``). The word of a search that found no leg
     sp.refused = False
     soft = getattr(grid, "soft", None) or None
+    # (the finish, W12) what a tunnel pays per tile it covers that another net's tunnel of
+    # its axis covers this round (``unitroute.Soft.spans``)
+    sspans = getattr(soft, "spans", None)
+    if sspans is not None and not (sspans[0] or sspans[1]):
+        sspans = None
     goals = sp.goals
     fixed_tiles = {goals[i].tile for i in range(len(goals)) if isinstance(goals[i], Fixed)}
     attach_tiles = sp.attach_tiles
@@ -2097,6 +2102,10 @@ def _leg_py(sp, starts, targets, limit):
                     cost = gs + k["ug"]
                     if soft:
                         cost += soft.get((tx, ty), 0.0)
+                    if sspans is not None:
+                        ss = sspans[d % 2]
+                        for q in sorted(span):
+                            cost += ss.get(q, 0.0)
                     _push(heap, g, parent, (tx, ty, d, 1, L, R), st, JUMP, cost, hh)
     return None
 
@@ -2163,7 +2172,7 @@ def native_on():
 #: ends the leg at the first tap it meets) and says that it refused a hit whose path ran over
 #: itself (0.5.5, ``_leg_clear``: an older one answers "no leg" either way). With an older
 #: kernel the legs run in Python
-_LEG_NEEDS = (0, 5, 6)
+_LEG_NEEDS = (0, 5, 7)
 
 
 def _leg_native(sp, starts, targets, limit):

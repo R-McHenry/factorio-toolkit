@@ -841,6 +841,8 @@ _NATIVE_NEEDS = (0, 4)
 
 #: 4.0.17: the kernel whose NativeGrid takes ``ug_open`` (route --cost's open-ground tunnels)
 _UG_OPEN_NEEDS = (0, 5, 2)
+#: the kernel whose grid takes what a tunnel pays under another net's tunnel (the finish, W12)
+_SOFT_SPANS_NEED = (0, 5, 7)
 
 
 def _kernel_version(mod=None):
@@ -892,15 +894,25 @@ def _native_grid(grid, costs=None):
     ug_open = bool(costs.get("ug_open") if costs is not None else getattr(grid, "ug_open", False))
     if ug_open and _kernel_version() < _UG_OPEN_NEEDS:
         return None                          # an older kernel: the Python search runs
+    # (kernel 0.5.7, the finish's W12) what a tunnel pays under another net's (``Soft.spans``)
+    sspans = getattr(soft, "spans", None)
+    if sspans is not None and not (sspans[0] or sspans[1]):
+        sspans = None
+    if sspans is not None and _kernel_version() < _SOFT_SPANS_NEED:
+        return None                          # an older kernel: the Python search runs
     key = (box, id(grid.occ), len(grid.occ), id(grid.fronts), len(grid.fronts), len(sp[0]), len(sp[1]),
-           id(soft), len(soft), ug_open)
+           id(soft), len(soft), ug_open,
+           None if sspans is None else (len(sspans[0]), len(sspans[1])))
     got = grid.__dict__.get("_native")
     if got is not None and got[0] == key:
         return got[1]
     tiles = grid.occ if box is not None else grid.occ | grid.fronts
     ng = _native.NativeGrid(list(tiles), list(sp[0]), list(sp[1]), box,
                             [(t, float(c)) for t, c in soft.items()],
-                            **({"ug_open": True} if ug_open else {}))    # 0.5.1 takes no ug_open
+                            **({"ug_open": True} if ug_open else {}),    # 0.5.1 takes no ug_open
+                            **({"soft_span0": [(t, float(c)) for t, c in sspans[0].items()],
+                                "soft_span1": [(t, float(c)) for t, c in sspans[1].items()]}
+                               if sspans is not None else {}))
     grid.__dict__["_native"] = (key, ng)
     return ng
 

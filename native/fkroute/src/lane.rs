@@ -605,7 +605,18 @@ pub fn lane_astar<'py>(
                 if (seen_block || s.grid.ug_open) && !s.blocked(t)
                     && (!straight || (m_blocked && first_blocked))
                 {
-                    let cost = gs + s.ug + soft_at(t);
+                    let mut cost = gs + s.ug + soft_at(t);
+                    // 0.5.7: a tunnel pays for every tile it covers that another net's tunnel
+                    // of its axis covers this round (the tiles in ascending order, as Python
+                    // sums them)
+                    let ss = &s.grid.soft_spans[ax];
+                    if !ss.is_empty() {
+                        let mut span: Vec<T> = (0..=j).map(|q| (x + DX[du] * q, y + DY[du] * q)).collect();
+                        span.sort();
+                        for u in span {
+                            cost += ss.get(&u).copied().unwrap_or(0.0);
+                        }
+                    }
                     let ns = (t.0, t.1, d, 1, l, r);
                     let h = hh(ns.0, ns.1);
                     push(&mut heap, &mut g, &mut parent, ns, st, JUMP, cost, h);

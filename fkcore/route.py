@@ -2628,8 +2628,7 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
                 return laid, f"a straight belt, {len(straight)} carriers"
     # negotiated: the tree or hub may lay belts on what only other nets' routes hold, paying (a
     # tile its own ground blocks stays blocked)
-    if soft:
-        soft = {t: c for t, c in soft.items() if t not in blocked}
+    soft = unitroute.unblocked(soft, blocked)
     soft_blocked = blocked
 
     def search(ctx):
@@ -2756,8 +2755,7 @@ def _lanes_asked(cat, job, kind, ents, blocked, spans, box, limit, allow, soft, 
     end wants both lanes, so no side-load squeezes them together.
     -> (carriers, report text) or (None, why)."""
     net = job.net
-    if soft:
-        soft = {t: c for t, c in soft.items() if t not in blocked}
+    soft = unitroute.unblocked(soft, blocked)
     sctx = ctx.softened(soft)
     got, how, why = None, "", ""
     for straight in ((True, False) if kind == "paired" else (False,)):
@@ -5354,36 +5352,51 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         but for the shared hand; the ring tiles the nets with no route yet ask for are
         pre-priced (``ring_prior``)."""
 
-        views = {}
+        views, said = {}, {}
+
+        def view_of(net, on):
+            """``host_view(net, on)``, one lane trace a ground: the hard ground's for all its
+            rounds, any other ground's while the negotiation asks about that same list."""
+            if not rider(net):
+                return None
+            if on is hard:
+                if "hard" not in views:
+                    views["hard"] = unit_view(net, on)
+                return views["hard"]
+            if views.get("on") is not on:
+                views["on"], views["view"] = on, unit_view(net, on)
+            return views["view"]
 
         def route(net, on, soft):
+            # (a search over soft ground rides only what no net of the unit can move, the
+            # hard ground's belts and hands; a search on the other nets' routes rides those)
             job = js[net]
-            if on is hard:
-                # a round over soft ground rides only what no net of the unit can move (the
-                # hard ground's belts and hands): one lane trace for all its rounds
-                if "hard" not in views:
-                    views["hard"] = unit_view(net, on) if any(rider(n) for n in plain) else None
-                got, why, ride = search(net, on, soft, views["hard"] if rider(net) else None)
-            else:
-                got, why, ride = search(net, on, soft)
+            got, why, ride = search(net, on, soft, view_of(net, on))
             if got is not None and (job.wide or job.pin or _pair(net)):
                 got = _serving_only(flat, cat, job, on, got)
+            if got is not None:
+                # what this search left the net short of, for the route that is kept: a
+                # later search of the net (one the negotiation does not keep) writes over it
+                said[id(got)] = (got, job.short, job.notes)
             return got, why, ride
 
         def can_ride(net, on):
             if not shares(net):
                 return False
-            view = host_view(net, on)
+            view = view_of(net, on)
             return (view is not None and view(net) is not None) or bool(ridable(net, on))
 
         def progress(rnd, k, todo, net, which):
             _progress(rnd, k, todo, net, which=which)
-        return unitroute.negotiate(unitroute.UnitState(cat, hard), plain, route,
-                                   lambda n: js[n].ends(),
-                                   lambda n: ctx.ladder_of(n).ground.weight, progress,
-                                   prior=ring_prior, stuck=stuck,
-                                   short_of=lambda n: len(js[n].short),
-                                   can_ride=can_ride if any(shares(n) for n in plain) else None)
+        state = unitroute.negotiate(
+            unitroute.UnitState(cat, hard), plain, route, lambda n: js[n].ends(),
+            lambda n: ctx.ladder_of(n).ground.weight, progress, prior=ring_prior, stuck=stuck,
+            short_of=lambda n: len(js[n].short),
+            can_ride=can_ride if any(shares(n) for n in plain) else None)
+        for n, laid in state.routes.items():
+            if id(laid) in said:
+                _got, js[n].short, js[n].notes = said[id(laid)]
+        return state
 
     def route_once(order, unit, done=()):
         """3.0: lay compile unit ``unit``'s ``order`` (net names and ribbon keys) once each, in

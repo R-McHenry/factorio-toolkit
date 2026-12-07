@@ -17,6 +17,9 @@ pub struct NativeGrid {
     pub(crate) bbox: Option<(i64, i64, i64, i64)>,
     dense: OnceLock<Vec<bool>>, // a bounded grid's blocked tiles as a bitmap over its box
     pub(crate) soft: FxHashMap<T, f64>,    // negotiated: the extra cost of a step onto a tile another net holds
+    // 0.5.7 (the finish, W12): per axis, what a tunnel of that axis pays for each tile it covers
+    // that another net's tunnel of the same axis covers this round (unitroute.Soft.spans)
+    pub(crate) soft_spans: [FxHashMap<T, f64>; 2],
     // 4.0.17 route --cost: an underground may jump over open ground too, not only over a blocked
     // tile (steiner.COSTS["ug_open"], on when the prices make a pair cheaper than its belts)
     pub(crate) ug_open: bool,
@@ -25,15 +28,20 @@ pub struct NativeGrid {
 #[pymethods]
 impl NativeGrid {
     #[new]
-    #[pyo3(signature = (blocked, span0, span1, bbox=None, soft=None, ug_open=false))]
+    #[pyo3(signature = (blocked, span0, span1, bbox=None, soft=None, ug_open=false,
+                        soft_span0=None, soft_span1=None))]
+    #[allow(clippy::too_many_arguments)]
     fn new(blocked: Vec<T>, span0: Vec<T>, span1: Vec<T>, bbox: Option<(i64, i64, i64, i64)>,
-           soft: Option<Vec<(T, f64)>>, ug_open: bool) -> Self {
+           soft: Option<Vec<(T, f64)>>, ug_open: bool,
+           soft_span0: Option<Vec<(T, f64)>>, soft_span1: Option<Vec<(T, f64)>>) -> Self {
         NativeGrid {
             occ: blocked.into_iter().collect(),
             spans: [span0.into_iter().collect(), span1.into_iter().collect()],
             bbox,
             dense: OnceLock::new(),
             soft: soft.unwrap_or_default().into_iter().collect(),
+            soft_spans: [soft_span0.unwrap_or_default().into_iter().collect(),
+                         soft_span1.unwrap_or_default().into_iter().collect()],
             ug_open,
         }
     }
@@ -44,7 +52,7 @@ impl NativeGrid {
     /// grounds).
     pub(crate) fn derived(&self, occ: FxHashSet<T>, spans: [FxHashSet<T>; 2]) -> NativeGrid {
         NativeGrid { occ, spans, bbox: self.bbox, dense: OnceLock::new(), soft: self.soft.clone(),
-                     ug_open: self.ug_open }
+                     soft_spans: self.soft_spans.clone(), ug_open: self.ug_open }
     }
 
     #[inline]
