@@ -125,3 +125,10 @@ moved aside the bench header read `legs by python (fkroute 0.2.0 found, lanesear
 and the parity file `OK (skipped=7)`; moved back, `legs by fkroute 0.5.5`. `route_bench --short`
 before and after: 19/19 routed, 14/19 at full rate, root shortfalls 3 design-bound and 1
 router-bound, 16 following.
+
+## Third sitting
+
+The tree was clean at 5f964fd and the spine still at 971f768; nothing was left to build. Checked
+again: import ok (`KERNEL` 0.5.5, `native_on()` true), `tests.test_lane_parity` 9 tests OK in
+22 s, bench header `legs by fkroute 0.5.5`, `route_bench --short` 19 jobs, 14/19 at full rate,
+root shortfalls 3 design-bound and 1 router-bound, 16 following.
