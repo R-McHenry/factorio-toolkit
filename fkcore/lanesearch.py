@@ -16,6 +16,10 @@ what the belt's two lanes hold, as small ids: ``EMPTY`` (0), one of the job's ne
   itself is aboard;
 - **drop** from a driver machine: an inserter onto a new belt or onto a belt of the tree or a
   host, filling the lane ``drop_lane`` names, ``turn_drop_lane`` onto a turn;
+- **drop under** (the finish, W6): a source's first hand drops onto an underground entrance
+  that runs under the hand and the source and comes up where a hand on the far side drops, so
+  the source's second hand joins by a drop onto the exit and no belt goes round the source
+  (``LaneJob.under``: tried beside the plain job, the cheaper kept);
 - **mine** (the finish, W6): a driver that puts its output down on a tile itself (a drill, a
   recycler; ``LaneJob.mines``) starts as a belt on that tile, any heading but into the machine,
   or joins where that tile lies on the tree or a host; no inserter, the lane ``mine_lane`` names;
@@ -363,8 +367,12 @@ class LaneJob:
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
                  link_k=None, shared=(), direct=False, standing=None, puts=None,
-                 far_last=True, mines=None, flow=None):
+                 far_last=True, mines=None, flow=None, under=()):
         self.nets = list(nets)
+        #: the finish, W6: the source machines whose first hand drops onto a tunnel under the
+        #: machine where one fits (``_under_starts``): its second hand then drops onto the
+        #: tunnel's exit. The builder offers the job with and without (``lanejob``)
+        self.under = frozenset(under)
         #: the finish, W6: what flows through the net as the design asks, items/s, or None; a
         #: carry hop (one hand) is offered only where what it must pass fits its rate, and a
         #: belt end counts as taking this much (none known: no hop upstream of a belt end)
@@ -428,7 +436,7 @@ class LaneJob:
         return LaneJob(self.nets, self.starts, self.sources, goals, self.hands, self.hands_of,
                        self.rates, self.cap, self.no_stub, self.straight, self.rounds, self.arms,
                        self.link_k, self.shared, self.direct, self.standing, self.puts,
-                       self.far_last, self.mines, self.flow)
+                       self.far_last, self.mines, self.flow, self.under)
 
     def rungs(self, key=None):
         """[hands] to try in turn for a driver: the short ones, then all of them; a source in
@@ -2024,8 +2032,11 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
         path = got[0]
         how = hows.get(path[0][0], ())
         held = None
-        if how and how[0] in ("drop", "drop_attach", "drop_host"):
+        also = None
+        if how and how[0] in ("drop", "drop_attach", "drop_host", "drop_under"):
             held = tuple(how[1])
+            if how[0] == "drop_under":
+                also = tuple(how[5])       # its entrance is not laid until the leg is either
         elif how and how[0] == "carry":
             held = tuple(how[2])
         elif how and how[0] == "split":
@@ -2038,7 +2049,8 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
             goal = sp.goals[got[1]] if got[1] >= 0 else None
             picked = goal.pick([p[:4] for p, _m in path], sp.tree, sp.have.get(got[1]),
                                far=sp.far) if isinstance(goal, Tap) else None
-            return held in tiles or bool(picked and held in {g[0] for g in picked[0]})
+            return held in tiles or also in tiles or \
+                bool(picked and {held, also} & {g[0] for g in picked[0]})
         return False
 
     while starts:
@@ -2152,8 +2164,52 @@ def _mine_starts(tree, sp, key, rect, mine):
     return out
 
 
+def _under_starts(tree, sp, key, rect, inserters, prices, full):
+    """The first drop of a source as a tunnel under it (``LaneJob.under``): a hand on a free
+    tile beside the machine drops onto an underground entrance that heads back under the hand
+    and the machine, and the exit comes up two tiles past the machine's far side, where a
+    short hand on that side drops. The start is the exit (it runs straight on, as every exit),
+    the entrance its root. Only where the far hand's tile is free too and the tunnel is within
+    an underground's reach and crosses no other on its axis.
+    -> [(state6, g0, ("drop_under", q, name, g, key, entrance tile, exit tile))]."""
+    k, me = tree.costs, tree.me
+    x0, y0, x1, y1 = rect
+    spans, tspans = tree.grid.spans, tree.spans()
+    out = []
+    for name in inserters:
+        r = armsmod.REACH.get(name, 1)
+        hand = prices[name] if prices is not None else k["long_tap"] if r == 2 else k["hand"]
+        for q, g in _ring(rect, r):
+            if not tree.free(q) or q in sp.hosts or q in sp.leaves or q in full:
+                continue
+            t = (q[0] - DX[g] * r, q[1] - DY[g] * r)
+            if not tree.free(t) or t in sp.extra or t in sp.hosts:
+                continue
+            # the far side: the last tile of the machine on the hand's line, then a short
+            # hand's tile and the tile it drops onto
+            far = q
+            while not _inside(far, rect):
+                far = (far[0] + DX[g], far[1] + DY[g])
+            while _inside((far[0] + DX[g], far[1] + DY[g]), rect):
+                far = (far[0] + DX[g], far[1] + DY[g])
+            q2 = (far[0] + DX[g], far[1] + DY[g])
+            e = (q2[0] + DX[g], q2[1] + DY[g])
+            j = abs(e[0] - t[0]) + abs(e[1] - t[1])
+            if j > int(k["max_ug"]) or not tree.free(q2) or q2 in sp.hosts or q2 in sp.leaves \
+                    or not tree.free(e) or e in sp.extra or e in sp.hosts:
+                continue
+            span = {(t[0] + DX[g] * n, t[1] + DY[g] * n) for n in range(j + 1)}
+            if span & spans[g % 2] or span & tspans[g % 2]:
+                continue
+            lanes = [EMPTY, EMPTY]
+            lanes[_LI[phys.drop_lane(((g + 2) % 4) * 4, g * 4)]] = me
+            out.append(((e[0], e[1], g, 1, lanes[0], lanes[1]), hand + k["ug"],
+                        ("drop_under", q, name, g, key, t, e)))
+    return out
+
+
 def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserter"),
-                   prices=None, leave=None, mine=None):
+                   prices=None, leave=None, mine=None, under=False):
     """The start states of a driver not yet in the tree: a belt end ``("start", tile, h, (L,
     R))`` as it stands, or a machine ``("source", key, rect)``: an inserter on a free tile beside
     it dropping onto a new belt (any heading, the lane the table gives) or onto a belt of the tree
@@ -2188,6 +2244,10 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
         for r, tiles in ((1, near), (2, {q for q, _g in _ring(rect, 2)} - near)):
             if sum(1 for q in tiles if tree.free(q)) - 1 < leave.get(r, 0):
                 full |= tiles
+    if under and not _drops_of(tree, key):
+        out = _under_starts(tree, sp, key, rect, inserters, prices, full)
+        if out:
+            return out
     for name in inserters:
         r = 2 if name == "long-handed-inserter" else 1
         hand = k["long_tap"] if r == 2 else k["hand"]
@@ -2420,6 +2480,15 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
         init = [EMPTY, EMPTY]
         init[li] = t.me
         t.roots[first] = (tuple(init), ("drop", q))
+        t.drops.append((q, name, g, key, tile))
+        t.reserved.add(q)
+    elif kind == "drop_under":
+        _k, q, name, g, key, tile, _exit = how
+        gate = (tile[0], tile[1], g, 0)                # the entrance, the drop's root
+        init = [EMPTY, EMPTY]
+        init[_LI[phys.drop_lane(((g + 2) % 4) * 4, g * 4)]] = t.me
+        t.roots[gate] = (tuple(init), ("drop", q))
+        t.succ[gate] = ("jump", first)
         t.drops.append((q, name, g, key, tile))
         t.reserved.add(q)
     elif kind == "carry":
@@ -2768,6 +2837,9 @@ def _detach(tree, i, goals):
         p = parent[s]
         if t.succ[p][0] not in ("step", "jump") or p in ends or p in t.roots or p in carried:
             break
+        if p[3] and parent.get(p) in t.roots and any(d_[4] == (p[0], p[1]) or d_[4] == parent[p][:2]
+                                                     for d_ in t.drops):
+            break                          # the exit of a tunnel under a source: its hands' own
         chain.append(p)
         s = p
     p = parent.get(s)
@@ -3158,6 +3230,10 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
         log.append(f"{name}: +{goal.name}, more hands ({got[2]:.2f})")
 
 
+def _under_of(job, drv):
+    return drv[0] == "source" and drv[1] in job.under
+
+
 def _mine_of(job, drv):
     """``LaneJob.mines``' row of a driver machine that drops on a tile itself, or None."""
     return job.mines.get(drv[1]) if drv[0] == "source" else None
@@ -3233,7 +3309,7 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
         rows_of = {}
         for hands in (offered or job.rungs(drv[1] if drv[0] == "source" else None)):
             rows = _driver_starts(tree, sp, drv, hands, prices, _put_leave(job, drv),
-                                  _mine_of(job, drv))
+                                  _mine_of(job, drv), under=_under_of(job, drv))
             if job.straight:  # a straight net's later drivers hand onto its one belt
                 rows = [r for r in rows if r[2][0] in ("drop_attach", "mine_attach")]
             if full:          # a drop straight onto a masked lane is no start either
@@ -3655,7 +3731,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                     if isinstance(goals[i], Fixed)} if seeded and not no_end else None
             rows = _driver_starts(tree, sp, drivers[0], hands, prices,
                                   _put_leave(job, drivers[0]),
-                                  _mine_of(job, drivers[0])) if first else \
+                                  _mine_of(job, drivers[0]),
+                                  under=_under_of(job, drivers[0])) if first else \
                 _tree_starts(tree, splits=not job.rates and not job.straight, ends=ends, sp=sp,
                              job=job, need=_need_new(job, ways or left))
             if seeded:

@@ -152,8 +152,11 @@ class BuildTest(unittest.TestCase):
     def test_a_wide_net_asks_both_lanes_then_any(self):
         _flat, _lay, ctx, js = jobs_of(WIDE)
         vs = lanejob.build(CAT, js["a"], ctx)
-        self.assertEqual([v.tier for v in vs], [0, 1])
-        wide, any_lane = vs
+        # (the finish, W6: the any-lane tier is a plain job, so it comes twice: as it is, and
+        # with its 5/s chests' first hands on a tunnel under them, ``LaneJob.under``)
+        self.assertEqual([v.tier for v in vs], [0, 1, 1])
+        wide, any_lane, under = vs
+        self.assertEqual((sorted(any_lane.job.under), bool(under.job.under)), ([], True))
         self.assertEqual({g.need for g in wide.job.goals}, {(1, 1)})
         self.assertEqual(sorted(wide.job.rates.values()), [5.0, 5.0, 5.0])
         self.assertIsNotNone(wide.job.cap)

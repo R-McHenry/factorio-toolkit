@@ -218,8 +218,21 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta),
                     mines=mined,
                     flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
-    return [Variant(lj, None, tier, sub or job, note=note, options=options,
-                    leave=delta.leave and any(kept.values()))]
+    out = [Variant(lj, None, tier, sub or job, note=note, options=options,
+                   leave=delta.leave and any(kept.values()))]
+    # the finish, W6: a source small enough to tunnel under whose cheapest hands are two or
+    # more: the same job with its first hand dropping onto a tunnel under it, so the second
+    # drops onto the exit (``lanesearch._under_starts``); ``run`` keeps the cheaper of the two
+    span = int(ctx.lane_costs.get("max_ug", 5)) - 4      # entrance, hand, machine, hand, exit
+    under = [key for key, (_k, rect) in ((s[0], s) for s in sources)
+             if key in puts and puts[key].options and puts[key].options[0].count >= 2
+             and min(rect[2] - rect[0], rect[3] - rect[1]) <= span + 1]
+    if under and not straight and not both and standing is None:
+        lj2 = lj.with_goals(lj.goals)
+        lj2.under = frozenset(under)
+        out.append(Variant(lj2, None, tier, sub or job, options=options,
+                           note=note, leave=delta.leave and any(kept.values())))
+    return out
 
 
 # -- lanes asked: a pair, a wide net, a pin -------------------------------------------------------

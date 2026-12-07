@@ -36,8 +36,9 @@ reached by direct insertion: a fast (or long-handed) inserter beside the belt pi
 (``steiner.TapSink``), keyed ``~<net>/i<k>``. A single machine as a driver works the same way on a
 reversed tree, so its inserter turns round to pick from the machine. A driver that puts its output
 down itself (3.0: a drill, a recycler; ``Catalog.drop_tile``, the game's drop vector) is reached
-by a belt over its drop tile, any heading and no inserter (``steiner.DropSink``,
-``NetJob.drops``); the tile is its net's end, so the through-belt of a cell may pass it. A
+by a belt over its drop tile, any heading and no inserter (``NetJob.drops``; the finish, W6:
+``lanesearch.LaneJob.mines``, a start on that tile; the tile-state tree's ``steiner.DropSink``
+only with FK_LANE_HUB=0); the tile is its net's end, so the through-belt of a cell may pass it. A
 recycler no belt reaches that way is emptied by an inserter. One whose drop tile lies in a
 consumer of its net (a drill into a furnace or a chest) feeds it straight: nothing to lay
 (``NetJob.direct``).

@@ -73,8 +73,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: lane search finds no route for is laid by no other engine; 5.0-w5: k hands on a 1x1 chest
 #: are the lane search's alone (the old engine no longer asked beside it), a second drop turns
 #: into the first one's belt, a splitter's branch to a hand is laid only where it carries the
-#: hand's share, the hand options count the edge cells the two rows share
-ROUTER = "5.0-w5"
+#: hand's share, the hand options count the edge cells the two rows share; 5.0-w6: a drill is a
+#: start on its drop tile in the lane search (a row of drills one belt through their drop
+#: tiles), the carry hop is the lane search's under carry prices, a source's two hands may
+#: share a tunnel under it (the first onto its entrance, the second onto its exit)
+ROUTER = "5.0-w6"
 
 
 def store_dir(out):

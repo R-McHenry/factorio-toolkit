@@ -160,6 +160,26 @@ class MineStartTest(unittest.TestCase):
         tree = res.trees[1]
         self.assertEqual((tree.mines, len(tree.drops)), ([], 1))
 
+    def test_a_drill_on_a_belt_that_stands_stands_in_it_and_a_new_one_joins(self):
+        # growth (5.0 step 3): the standing belt is the tree's seed; the drill whose drop tile
+        # lies on it is met with nothing laid, the one whose tile lies off it joins by a leg
+        goal = ls.Fixed("g0", (6, 3), 1, (ls.ANY, ls.ANY), nets={1})
+        srcs = [("a", (0, 0, 3, 3)), ("b", (0, 6, 3, 9))]
+        st = ls.Standing([((x, 3), 1, "belt") for x in range(1, 7)])
+        job = ls.LaneJob(["o"], {}, {1: srcs}, [goal], no_stub=True, standing={1: st},
+                         mines={"a": ((1, 3), 2), "b": ((1, 5), 0)})
+        blocked = {(x, y) for x in range(3) for y in (0, 1, 2, 6, 7, 8)}
+        res = ls.route(_grid(blocked), job)
+        self.assertEqual(res.problems, [])
+        tree = res.trees[1]
+        self.assertEqual(sorted(k for k, _t, _m in tree.mines), ["a", "b"])
+        kinds = {s[:2]: how[0] for s, (_i, how) in tree.roots.items()}
+        self.assertEqual(kinds, {(1, 3): "mine", (1, 5): "mine"})
+        self.assertEqual(tree.drops, [])
+        tiles = {(e["x"] - 0.5, e["y"] - 0.5) for e in tree.entities("o")}
+        self.assertLessEqual({(x, 3) for x in range(1, 7)} | {(1, 5)}, tiles)
+        self.assertLessEqual(len(tiles), 9)
+
 
 class CarryHopTest(unittest.TestCase):
     """Belt, hand, belt: the carry hop, a start off a belt of the tree, only where priced."""
@@ -225,6 +245,81 @@ class CarryHopTest(unittest.TestCase):
         toks = tree.tokens()
         root = next(s for s, (_i, how) in tree.roots.items() if how == ("carry", q))
         self.assertEqual(toks[root]["L"] | toks[root]["R"], {(0, 5), (0, 0)})
+
+
+class TunnelUnderASourceTest(unittest.TestCase):
+    """A chest's two hands on one tunnel under it: the first drops onto the entrance, the
+    second onto the exit, and no belt goes round the chest."""
+
+    def job(self, under):
+        from fkcore import handopts
+        opt = handopts.Option((("inserter", 2),), 1.66, 4.0)
+        put = ls.Put([opt], {"inserter": 2.0}, {"inserter": 0.83}, 1.5)
+        goal = ls.Fixed("g", (0, 8), 2, (ls.ANY, ls.ANY), nets={1})      # south of the chest
+        return ls.LaneJob(["n"], {}, {1: [("s", (0, 0, 1, 1))]}, [goal], no_stub=True,
+                          puts={"s": put}, cap=7.5, under={"s"} if under else ())
+
+    def test_the_first_hand_drops_onto_the_entrance_the_second_onto_the_exit(self):
+        res = ls.route(_grid({(0, 0)}), self.job(True))
+        self.assertEqual(res.problems, [])
+        tree = res.trees[1]
+        self.assertEqual(tree.short, {})
+        ents = tree.entities("n")
+        ugs = {(e["x"] - 0.5, e["y"] - 0.5): e["belt_to_ground_type"] for e in ents
+               if e["name"] == "underground-belt"}
+        self.assertEqual(ugs, {(0, -2): "input", (0, 2): "output"})
+        self.assertEqual(sorted((d[0], d[4]) for d in tree.drops),
+                         [((0, -1), (0, -2)), ((0, 1), (0, 2))])
+        belts = {(e["x"] - 0.5, e["y"] - 0.5) for e in ents if e["name"] == "transport-belt"}
+        self.assertEqual(belts, {(0, y) for y in range(3, 9)})          # straight on, no wrap
+        # both drops are in line with the tunnel: the table's right lane
+        gate = next(s for s in tree.roots)
+        self.assertEqual((gate[:2], tree.lanes[gate]), ((0, -2), (0, 1)))
+
+    def test_the_judge_takes_a_drop_onto_either_underground_end(self):
+        from fkcore import fkp
+        res = ls.route(_grid({(0, 0)}), self.job(True))
+        laid = route._carriers(None, res.trees[1].entities("n"), "n")
+        chest = fkp.Entity("s", "wooden-chest", 0.5, 0.5, 0, {})
+        lg = lanes.build([chest] + laid, CAT)
+        self.assertEqual(lg.problems, [])
+        ug = {e.key: e.attrs["ug"] for e in laid if e.name == "underground-belt"}
+        drops = {ug[e.dst[0]]: e.dst[1] for e in lg.edges() if e.via == "drop"}
+        self.assertEqual(drops, {"in": "R", "out": "R"})
+        # and the two ends are one tunnel: what is dropped at the entrance comes up at the exit
+        tunnel = [(e.src[0], e.dst[0]) for e in lg.edges() if e.via == "tunnel"]
+        self.assertEqual({(ug[a], ug[b]) for a, b in tunnel}, {("in", "out")})
+
+    def test_without_it_the_second_hand_s_belt_goes_round(self):
+        res = ls.route(_grid({(0, 0)}), self.job(False))
+        self.assertEqual(res.problems, [])
+        under = ls.route(_grid({(0, 0)}), self.job(True))
+        plain = res.trees[1].counts()
+        self.assertEqual(plain["undergrounds"], 0)
+        self.assertGreater(plain["belts"], under.trees[1].counts()["belts"])
+
+    def test_the_builder_offers_it_beside_the_plain_job_and_the_cheaper_is_kept(self):
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "tools"))
+        import route_bench
+        from fkcore import lang
+        from fkcore.elaborate import elaborate
+        job = next(j for j in route_bench.JOBS if j.name == "green_cell")
+        f = lang.parse(job.text, "green_cell.fk")
+        flat = elaborate(f, dict(f.modules), CAT, "green_cell")
+        lay, _notes = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(r.failed, {})
+        cu = [e for k, e in r.layout.entities.items() if k.startswith("~cu/")]
+        ends = {(int(e.x // 1), int(e.y // 1)): e.attrs.get("ug") for e in cu
+                if e.name == "underground-belt"}
+        # the chest stands at 0,10: an entrance two tiles north of it, its exit two south
+        self.assertEqual((ends.get((0, 8)), ends.get((0, 12))), ("in", "out"))
+        hands = {(int(e.x // 1), int(e.y // 1)) for e in cu if CAT.kind(e.name) == "inserter"}
+        self.assertLessEqual({(0, 9), (0, 11)}, hands)
+        rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
+        self.assertEqual((rep.nets["cu"].status, rep.leaks), ("connected", []))
 
 
 if __name__ == "__main__":
