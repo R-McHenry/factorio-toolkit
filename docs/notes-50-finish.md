@@ -1855,3 +1855,50 @@ entry now), so those units are routed once more and stored under the new key.
   here; a grep of `tests` and `tools` found no other).
 - `test_route_cycle` red as at W16 (above), and the smoke table's five stale names until
   `--time` runs.
+
+## Fixes, round 1
+
+### Group 1: the timing table behind the tests (`tools/router_tests.py`)
+
+Not a router defect; three things in the test runner, and one router fact it showed.
+
+- **The nine `_FailedTest` errors.** The table (`tools/router_test_times.json`, timed
+  12-07 01:25, before any W item: 365 tests, 27 of today's 60 modules missing) still named
+  W16's deleted `NativeParity` tests. The child already meant to leave such a name out
+  (`except AttributeError` around `loadTestsFromName`), but the loader does not raise: it
+  returns a `_FailedTest` that errors when run. The child now imports the module first and
+  takes a name that loads as a `_FailedTest` as `gone`; the summary names them in a note and
+  they are not failures. The same five stale smoke picks the Join saw are notes now too.
+- **`test_net_contract[3/3]` timeout.** The module went from 17 to 43 tests. The last chunk
+  runs "the module less the other chunks", so all 26 new tests ran in it on an estimate (and a
+  timeout) made from its 5 old ones. `file_tests`/`untimed`/`untimed_secs`: the parent reads
+  each module's source (ast, no import) for tests the table has no seconds for and adds them
+  at the module's mean seconds a test, to the module's job or to its last chunk
+  (`chunk_costs`). A start note lists the modules with untimed tests.
+- **`test_route` timeout.** Its seconds really moved: 5.3 s to 50 s, 39 s of it
+  `Spm10Test.setUpClass` (1.1 s in the old table). Sampled: the time is in
+  `lanesearch._leg_py`, `h`, `hh`: the spm10 legs run in Python (`_leg` takes the Python leg
+  for a target with an alias and where the kernel says unsupported). That is W17's port, not
+  built yet; nothing was changed in the router for it. `chunks` now keeps a class that is
+  mostly set-up whole (it would have cut Spm10Test into tests, each chunk paying the 39 s).
+- A child also writes its results every 2 s (`FLUSH_EVERY`), so a job killed at its timeout
+  says which tests it finished (round 1's two said "0 tests").
+- **`--retime MODULE ...`** (new): times those modules, a process each, one at a time, with
+  the hooks, and replaces their rows in the table. Used for `test_native` (7 tests, 2.3 s, was
+  56.3 s; 16 rows gone), `test_route` (28 tests, 49.7 s), `test_net_contract` (43 tests,
+  100.6 s with the hooks, was 30.1 s; it does not fit 60 s whole, run once with a 140 s
+  budget) and the new `test_router_tests_tool`. The rest of the table is still the 01:25 one:
+  27 modules at the 30 s default, 27 tests in 7 modules untimed, `parallel_slowdown` and the
+  smoke set uncalibrated. A whole `--time` was not run (it is the suite twice); it wants
+  running once the fixes are in, and again after W17 (test_route's seconds will drop).
+- Test: `tests/test_router_tests_tool.py` (7 tests, 0.3 s; new, in the router globs): a gone
+  name is left out and named, the summary does not fail on it, untimed tests widen the
+  module's and the last chunk's estimate, a set-up-heavy class stays whole.
+- The plan now: `test_route` as 3 chunks (timeouts 224, 57, 48 s), `test_net_contract` as 8
+  (74 to 97 s), `test_native` whole (26 s).
+- What the test stage should show: no `_FailedTest` line; `test_net_contract[*]` and
+  `test_route[*]` finish. Still red inside them and not this group's:
+  `PlantedKeptTest.test_the_route_step_judges_a_kept_route` (55 against >= 60) and
+  `PatchTest.test_a_hand_alone_off_what_stands`.
+- Bench `--short` before and after: 14/20 at full rate, 6 design-bound and 1 router-bound
+  roots; unchanged (no router code touched, `compiled.ROUTER` and the kernel as they were).
