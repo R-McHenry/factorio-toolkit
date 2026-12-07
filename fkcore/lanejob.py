@@ -27,7 +27,7 @@ wide net's or a pin's lanes before the same net on any lane (``build``'s ``relax
 ``Variant.note`` says so in the report).
 
 ``delta`` (``Delta``) is what a second search of the same job changes: an end's one option
-forced, the far row priced with the near one, the ring tiles kept for later nets taken. The
+forced, the far row priced with the near one. The
 ladder's rungs (W13) are more of the same.
 
 Pure, stdlib only.
@@ -88,18 +88,18 @@ def flat(job):
         sources=_once(list(left.sources) + list(right.sources), lambda s: s[0]),
         drops={**left.drops, **right.drops}, owners=list(job.owners),
         anchors=dict(job.anchors), straight=job.straight, shared=dict(job.shared),
-        later=dict(job.later), items=job.items)
+        items=job.items)
 
 
 @dataclass
 class Delta:
     """What one more search of a job changes. ``forced`` {machine key: Option}: that end's
     one option (the others are still named in the report); ``far_last``: None the net's
-    setting, False both rows of hands priced in one search; ``leave`` False: the ring tiles
-    kept for the nets laid later on the same machine are taken."""
+    setting, False both rows of hands priced in one search. (The finish, W10: ``leave``, the
+    ring tiles kept for the nets laid later on the same machine, is gone with the reserve: a
+    ring tile is ground the negotiation prices.)"""
     forced: dict = field(default_factory=dict)
     far_last: object = None
-    leave: bool = True
 
 
 class Variant:
@@ -109,16 +109,14 @@ class Variant:
     ``links`` those hands (plan entities) and ``ridden`` the (driver, consumer) pairs another
     net's hand carries; ``taken`` the tiles the hands stand on; ``meet`` a pair's meet point
     (tile, heading) or None; ``note``: what the report adds; ``options`` {machine key: every
-    option of the end} where ``Delta.forced`` left it one; ``leave``: tiles were kept for
-    later nets; ``before``: why the tiers before this one laid nothing (``run`` writes it)."""
+    option of the end} where ``Delta.forced`` left it one; ``before``: why the tiers before this one laid nothing (``run`` writes it)."""
 
     def __init__(self, job, orders=None, tier=0, sub=None, links=(), ridden=(), taken=(),
-                 meet=None, flip=False, note="", options=None, leave=False):
+                 meet=None, flip=False, note="", options=None):
         self.job, self.orders, self.tier, self.sub = job, orders, tier, sub
         self.links, self.ridden, self.taken = list(links), list(ridden), frozenset(taken)
         self.meet, self.flip, self.note = meet, flip, note
         self.options = dict(options or {})
-        self.leave = leave
         self.before = ""
 
 
@@ -138,14 +136,7 @@ def _over(grid, taken):
 
 
 # -- the ends -------------------------------------------------------------------------------------
-def _kept(cat, job, ctx):
-    """{machine key: {1: n, 2: n}} the ring tiles ``job`` leaves for the nets laid after it
-    (``route._leave``), its own member nets apart."""
-    return {key: routemod._leave(cat, job, key, rect, ctx=ctx)
-            for key, rect in list(job.taps) + list(job.sources)}
-
-
-def _tap(cat, net, key, rect, ids, need, ctx, delta, kept, hands, options):
+def _tap(cat, net, key, rect, ids, need, ctx, delta, hands, options):
     """A consumer machine's Tap with its hand options (``route._end_options``: a pair's by what
     both nets bring it)."""
     opts, rates, prices, flow = routemod._end_options(cat, net, key, "in", rect, ctx=ctx)
@@ -155,14 +146,14 @@ def _tap(cat, net, key, rect, ids, need, ctx, delta, kept, hands, options):
         options[key] = every
     names = tuple(sorted(rates, key=lambda n: routemod._REACH.get(n, 1))) or hands
     tap = ls.Tap(key, rect, ids, inserters=names, need=need, options=opts, prices=prices,
-                 rates=rates, flow=flow, leave=kept.get(key) if delta.leave else None)
+                 rates=rates, flow=flow)
     tap.options_all = every
     return tap
 
 
-def _put(cat, net, key, rect, ctx, delta, kept):
+def _put(cat, net, key, rect, ctx, delta):
     opts, rates, prices, flow = routemod._end_options(cat, net, key, "out", rect, ctx=ctx)
-    return ls.Put(opts, prices, rates, flow, dict(kept.get(key) or {}) if delta.leave else {})
+    return ls.Put(opts, prices, rates, flow)
 
 
 def mines(job):
@@ -205,16 +196,14 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
     hands = _hands(job, ctx)
     sources = list({key: (key, rect) for key, rect in job.sources}.values())
     need = (me, me) if both else (ls.ANY, ls.ANY)
-    kept = _kept(cat, job, ctx)
     options = {}
     mined = mines(job)
     # a drill has no hand to choose; a recycler has (where no belt can lie on its tile)
-    puts = {key: _put(cat, net, key, rect, ctx, delta, kept) for key, rect in sources
+    puts = {key: _put(cat, net, key, rect, ctx, delta) for key, rect in sources
             if key not in mined or mined[key][2]}
     goals = [ls.Fixed(f"g{i}", t, h, needs(t, h) if needs else need, nets={me})
              for i, (t, h) in enumerate(job.goals)]
-    goals += [_tap(cat, tap_net or net, key, rect, {me}, tap_need, ctx, delta, kept, hands,
-                   options)
+    goals += [_tap(cat, tap_net or net, key, rect, {me}, tap_need, ctx, delta, hands, options)
               for key, rect in job.taps]
     lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]}, {me: sources},
                     goals, hands=hands, no_stub=True, straight=straight,
@@ -225,8 +214,7 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta),
                     mines=mined,
                     flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
-    out = [Variant(lj, None, tier, sub or job, note=note, options=options,
-                   leave=delta.leave and any(kept.values()))]
+    out = [Variant(lj, None, tier, sub or job, note=note, options=options)]
     # the finish, W6: a source small enough to tunnel under whose cheapest hands are two or
     # more: the same job with its first hand dropping onto a tunnel under it, so the second
     # drops onto the exit (``lanesearch._under_starts``); ``run`` keeps the cheaper of the two
@@ -237,8 +225,7 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
     if under and not straight and not both and standing is None:
         lj2 = lj.with_goals(lj.goals)
         lj2.under = frozenset(under)
-        out.append(Variant(lj2, None, tier, sub or job, options=options,
-                           note=note, leave=delta.leave and any(kept.values())))
+        out.append(Variant(lj2, None, tier, sub or job, options=options, note=note))
     return out
 
 
@@ -255,7 +242,7 @@ def member_job(job, i):
     return routemod.NetJob(part.net, starts=list(part.starts), sources=list(part.sources),
                            drops=dict(part.drops), goals=goals, taps=list(pair.taps),
                            owners=list(job.owners), anchors=dict(job.anchors),
-                           later=dict(job.later), items=part.items or job.items)
+                           items=part.items or job.items)
 
 
 def _member(cat, job, i, ctx, standing, delta, straight):
@@ -342,11 +329,10 @@ def _asked(cat, job, ctx, delta, flip, standing=None):
     both lanes, their machine drivers (a ``Put`` each), the consumers as goals in lanes. An
     end of a pair that takes one net's item alone (``NetJob.alone``) wants that net and
     nothing else: on both lanes where the net comes in on a belt, else on the lane a drop
-    gives it (``flip``: the other one). -> (LaneJob, {machine key: every option}, kept)."""
+    gives it (``flip``: the other one). -> (LaneJob, {machine key: every option})."""
     members, cons = _members(job)
     k = kind(job)
     hands = _hands(job, ctx)
-    kept = _kept(cat, job, ctx)
     drives = {}
     for i, part in members:
         for key, _rect in part.sources:
@@ -376,7 +362,7 @@ def _asked(cat, job, ctx, delta, flip, standing=None):
                 # (``route._link_k``), as before the options
                 rows += [(key, rect)] * routemod._link_k(net, src=key, ctx=ctx)
             elif key not in puts:
-                puts[key] = _put(cat, net, key, rect, ctx, delta, kept)
+                puts[key] = _put(cat, net, key, rect, ctx, delta)
                 rows.append((key, rect))
         sources[i] = rows
     if k == "pair":
@@ -399,16 +385,16 @@ def _asked(cat, job, ctx, delta, flip, standing=None):
         return (ls.EMPTY, me) if flip else (me, ls.EMPTY)
     options = {}
     goals = [ls.Fixed(f"g{i}", t, h, need_of(t, h)) for i, (t, h) in enumerate(cons.goals)]
-    goals += [_tap(cat, job.net, key, rect, ids, need, ctx, delta, kept, hands, options)
+    goals += [_tap(cat, job.net, key, rect, ids, need, ctx, delta, hands, options)
               for key, rect in cons.taps]
     if not goals:
-        return None, options, kept
+        return None, options
     rates = dict(job.rates)
     lj = ls.LaneJob(nets, starts, sources, goals, hands=hands, hands_of=hands_of, rates=rates,
                     cap=routemod._lane_cap(cat) if rates else None, arms=ctx.arms, puts=puts,
                     far_last=_far_last(job, ctx, delta), mines=mined,
                     standing={A_: standing} if standing is not None and k != "pair" else None)
-    return lj, options, kept
+    return lj, options
 
 
 def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=(), standing=None):
@@ -428,7 +414,7 @@ def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=(), 
                               for s in (job.alone or {}).values())
     out = []
     for n, flip in enumerate((False, True) if dropped else (False,)):
-        lj, options, kept = _asked(cat, job, ctx, delta, flip, standing)
+        lj, options = _asked(cat, job, ctx, delta, flip, standing)
         if lj is None:
             return [], "no belt goal or tap"
         for order in ([(A_,)] if one else [(A_, B_), (B_, A_)]):
@@ -438,8 +424,7 @@ def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=(), 
                     goals.append(ls.Way("meet", hub[0], (A_, B_), nets={order[0]}, edir=hub[1]))
                 out.append(Variant(lj.with_goals(goals) if hub is not None else lj, [order],
                                    tier0 + n, job, links_, ridden, taken, hub, flip,
-                                   options=options,
-                                   leave=delta.leave and any(kept.values())))
+                                   options=options))
     return out, ""
 
 

@@ -77,7 +77,7 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: start on its drop tile in the lane search (a row of drills one belt through their drop
 #: tiles), the carry hop is the lane search's under carry prices, a source's two hands may
 #: share a tunnel under it (the first onto its entrance, the second onto its exit)
-ROUTER = "5.0-w9"
+ROUTER = "5.0-w10"
 
 
 def store_dir(out):

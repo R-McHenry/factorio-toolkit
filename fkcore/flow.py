@@ -1486,13 +1486,14 @@ def _factory_regions(ctx, factory, lay, flat, fps, lines):
 
 
 def s_route(ctx, args):
-    # 3.0: the routing policy is the build script's: --group-budget S (a failed net's group try,
-    # 0 = every net once and alone), --group-max N, --first NET,... (patterns too: mall/*), and
+    # 3.0: the routing policy is the build script's: --group-budget S (router 5.0: the seconds a
+    # failed fluid net's other orders get; the belt nets of a unit negotiate, with no group try),
+    # --group-max N (read and not used since router 5.0), --first NET,... (patterns too: mall/*), and
     # --skip NET,... (left to the player, reported manual); --retry-failed changed|always|never (a
     # net that failed last build), --failed keep|drop (a net that fails now keeps the route that
     # stands, or loses it), --area X0,Y0,X1,Y1 (only the nets there are routed; the rest stand)
     o = _opts(args, only="all", effort="normal", hand="any", module="", again="", ug="any",
-              m2m=False, group_budget=route.GROUP_BUDGET, group_max=route.GROUP_MAX, first="",
+              m2m=False, group_budget=route.FLUID_BUDGET, group_max=8, first="",
               skip="", retry_failed="changed", failed="keep", area="", compiled="yes",
               reuse_lab=False, compile="", pipe="", store="", keep="", avoid="", within="",
               cost="", **{"try": "", "for": ""})
@@ -1674,7 +1675,6 @@ def s_route(ctx, args):
                                    m2m="left" if o["m2m"] == "left"
                                    else o["m2m"] not in (False, "no"),
                                    group_budget=float(o["group_budget"]),
-                                   group_max=int(o["group_max"]),
                                    first=[p for p in str(o["first"]).split(",") if p],
                                    skip=[p for p in str(o["skip"]).split(",") if p],
                                    memo=memo,

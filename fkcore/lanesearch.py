@@ -122,15 +122,15 @@ class Tap:
     at least one hand an option still lacks, priced at what that option costs over the
     cheapest, and the net's next legs go on from the tree until one option is whole (``_fill``). ``prices``
     {hand name: price}, ``rates`` {hand name: items/s} and ``flow`` are the options' inputs, for
-    the price of a leg and the report of a set that stays short. ``leave`` {1: n, 2: n}: free
-    tiles of the machine's near and far ring to leave for the nets on the same machine laid
-    after this one. ``options`` None: ``k`` hands of any of ``inserters``, all on one leg, at no
+    the price of a leg and the report of a set that stays short. A hand on a tile another net
+    holds this negotiation round pays that tile's soft price (the finish, W10: a machine's ring
+    tiles are ground like any other, settled by price; the reserve ``leave`` is gone).
+    ``options`` None: ``k`` hands of any of ``inserters``, all on one leg, at no
     price (a pair's and a wide net's taps, as before); ``options`` []: no set meets the flow on
     the machine's perimeter, so every hand that fits is laid."""
 
     def __init__(self, name, rect, nets, k=1, inserters=("inserter", "long-handed-inserter"),
-                 reject=(), need=None, options=None, prices=None, rates=None, flow=None,
-                 leave=None):
+                 reject=(), need=None, options=None, prices=None, rates=None, flow=None):
         self.name, self.rect, self.nets, self.k = name, tuple(rect), frozenset(nets), int(k)
         self.inserters, self.reject = tuple(inserters), frozenset(reject)
         #: lanes the tapped tile must hold, as a Fixed goal's (a wide net's taps want it on
@@ -138,7 +138,6 @@ class Tap:
         self.need = None if need is None else tuple(need)
         self.options = None if options is None else list(options)
         self.prices, self.rates, self.flow = dict(prices or {}), dict(rates or {}), flow
-        self.leave = {r: int(n) for r, n in (leave or {}).items() if n}
         if self.options is not None:
             names = [n for o in self.options for n, _c in o.hands] or list(self.inserters)
             # the short hands first: a tile that takes either gets the short one
@@ -220,16 +219,14 @@ class Tap:
         """The hands the last tiles of ``path`` (states, newest last) give this machine towards
         the cheapest option that gets any: -> (hands [(tile, name, direction, machine, arm)],
         is an option whole with them, the price: what that option costs over the cheapest one
-        the machine can still get) or None. One hand a belt tile, newest first, no tile of ``taken``, and never one that
-        leaves a ring fewer free tiles than ``leave`` asks. ``far`` False: no long hand (the
-        short hands first, ``LaneJob.far_last``)."""
+        the machine can still get, plus the soft price of the tiles the hands stand on) or
+        None. One hand a belt tile, newest first, no tile of ``taken``; of a belt tile's hand
+        tiles the one on the cheapest ground (a tile no other net holds before one another
+        holds, ``LaneTree.soft_at``). ``far`` False: no long hand (the short hands first,
+        ``LaneJob.far_last``)."""
         have = self.have(tree) if have is None else have
         on = {(s[0], s[1]) for s in path}
-        rings = self.rings() if self.leave else None
-        room = None
-        if rings:
-            room = {r: sum(1 for q in rings[r] if tree.free(q) and q not in on
-                           and q not in taken) for r in (1, 2)}
+        soft = getattr(tree.grid, "soft", None) or None
         first = None
         rows = self.want(have, far)
         # the price is what the option costs over the cheapest one this machine could still
@@ -243,31 +240,30 @@ class Tap:
                 sink = self._sinks[key] = TapSink(
                     self.name, self.rect, 1, tuple(t for t in self.inserters if t in key))
             left, got, used = dict(lack), [], set()
-            mine = dict(room) if room else None
             any_type = self.options is None
+            paid = 0.0
             for s in reversed(path[-(6 + 4 * (total - 1)):]):
-                for q, name, direction, arm in sink.taps_at(
-                        (s[0], s[1]), lambda q: tree.free(q) and q not in on and q not in used
-                        and q not in taken):
+                rows_at = sink.taps_at(
+                    (s[0], s[1]), lambda q: tree.free(q) and q not in on and q not in used
+                    and q not in taken)
+                if soft:
+                    rows_at = sorted(rows_at, key=lambda row: soft.get(row[0], 0.0))
+                for q, name, direction, arm in rows_at:
                     if left.get(name, 0) <= 0:
                         continue
-                    if mine is not None:
-                        r = 1 if q in rings[1] else 2 if q in rings[2] else 0
-                        if r and mine[r] - 1 < self.leave.get(r, 0):
-                            continue
-                        if r:
-                            mine[r] -= 1
                     got.append((q, name, direction, self.name, arm))
                     used.add(q)
+                    if soft:
+                        paid += soft.get(q, 0.0)
                     for t in (left if any_type else (name,)):
                         left[t] -= 1
                     break
                 if len(got) >= total:
                     break
             if len(got) >= total:
-                return got, True, rest
+                return got, True, round(rest + paid, 6)
             if got and first is None and self.options is not None:
-                first = (got, False, rest)
+                first = (got, False, round(rest + paid, 6))
         return first
 
 
@@ -276,14 +272,11 @@ class Put:
     carry what it puts out (``fkcore.handopts.options``, onto a belt), cheapest first, with
     their ``prices``, ``rates`` and the ``flow``. The first drop joins the machine to the tree;
     more are laid, one a join, until an option is whole, and one that does not fit is a
-    shortfall of the route, not a failure. ``leave`` {1: n, 2: n}: free tiles of the machine's
-    near and far ring no drop's hand may take (a ``Tap``'s ``leave``: the other nets on the
-    machine, laid after this one)."""
+    shortfall of the route, not a failure."""
 
-    def __init__(self, options, prices=None, rates=None, flow=None, leave=None):
+    def __init__(self, options, prices=None, rates=None, flow=None):
         self.options = list(options)
         self.prices, self.rates, self.flow = dict(prices or {}), dict(rates or {}), flow
-        self.leave = {r: int(n) for r, n in (leave or {}).items() if n}
 
     def price(self, name):
         return float(self.prices.get(name, 1.0))
@@ -628,11 +621,18 @@ def hand_moves(src, dst, free, hands=("inserter", "long-handed-inserter"), arms=
     yield from straight(long_)
 
 
-def hand_link(src, dst, free, k=1, hands=("inserter", "long-handed-inserter"), arms=None):
+def hand_link(src, dst, free, k=1, hands=("inserter", "long-handed-inserter"), arms=None,
+              soft=None):
     """Up to ``k`` inserters from hold ``src`` into hold ``dst`` (``hand_moves``), each on a tile
-    of its own: [] where none fits, fewer than k where only those fit."""
+    of its own: [] where none fits, fewer than k where only those fit. ``soft`` {tile: price}
+    (a negotiation round's ground): the tiles no other net holds first, in ``hand_moves``'
+    order, then the others, the cheapest first (the finish, W10: a link's hand may stand on a
+    tile another net holds; the clash is the negotiation's to settle)."""
     got, tiles = [], set()
-    for mv in hand_moves(src, dst, lambda q: q not in tiles and free(q), hands, arms):
+    moves = hand_moves(src, dst, lambda q: q not in tiles and free(q), hands, arms)
+    if soft:
+        moves = sorted(moves, key=lambda mv: soft.get(mv[0], 0.0))
+    for mv in moves:
         if mv[0] in tiles:
             continue
         got.append(mv)
@@ -689,7 +689,8 @@ def _direct_links(grid, job, me, drivers, blocked=(), have=()):
                 ridden.append((sk, i))
                 continue
             got = hand_link(srect, g.rect, lambda q: not grid.blocked(q) and q not in held
-                            and q not in ends, job.link_k.get((sk, g.name), 1), names, job.arms)
+                            and q not in ends, job.link_k.get((sk, g.name), 1), names, job.arms,
+                            soft=getattr(grid, "soft", None))
             if got:
                 hands[(sk, i)] = got
                 held |= {mv[0] for mv in got}
@@ -840,8 +841,19 @@ class LaneTree:
                       if len({o for o in owners if o not in self.under}) > 1)
 
     def free(self, t):
+        """May a carrier of the tree stand on ``t``? Not on the hard ground, the tree's own
+        tiles or a reserved one. A tile only another net's route holds this negotiation round
+        (the grid's ``soft``) is free at a price (``soft_at``): the finish, W10, a hand or a
+        splitter's half pays for it as a belt does, where before it was refused."""
         return (not self.grid.blocked(t) and t not in self.tiles() and t not in self.reserved
-                and t not in self.blocked_extra and t not in getattr(self.grid, "soft", ()))
+                and t not in self.blocked_extra)
+
+    def soft_at(self, *tiles):
+        """The soft price of ``tiles`` together (0.0 on hard ground alone)."""
+        soft = getattr(self.grid, "soft", None)
+        if not soft:
+            return 0.0
+        return sum(soft.get(t, 0.0) for t in tiles)
 
     def spans(self):
         out = {0: set(), 1: set()}
@@ -2188,12 +2200,12 @@ def _mine_starts(tree, sp, key, rect, mine):
             continue                       # a belt does not run into the machine
         lanes = [EMPTY, EMPTY]
         lanes[_LI[phys.mine_lane(m * 4, h * 4)]] = me
-        out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]), k["belt"],
+        out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]), k["belt"] + tree.soft_at(t),
                     ("mine", None, None, m, key, t)))
     return out
 
 
-def _under_starts(tree, sp, key, rect, inserters, prices, full):
+def _under_starts(tree, sp, key, rect, inserters, prices):
     """The first drop of a source as a tunnel under it (``LaneJob.under``): a hand on a free
     tile beside the machine drops onto an underground entrance that heads back under the hand
     and the machine, and the exit comes up two tiles past the machine's far side, where a
@@ -2209,7 +2221,7 @@ def _under_starts(tree, sp, key, rect, inserters, prices, full):
         r = armsmod.REACH.get(name, 1)
         hand = prices[name] if prices is not None else k["long_tap"] if r == 2 else k["hand"]
         for q, g in _ring(rect, r):
-            if not tree.free(q) or q in sp.hosts or q in sp.leaves or q in full:
+            if not tree.free(q) or q in sp.hosts or q in sp.leaves:
                 continue
             t = (q[0] - DX[g] * r, q[1] - DY[g] * r)
             if not tree.free(t) or t in sp.extra or t in sp.hosts:
@@ -2232,20 +2244,22 @@ def _under_starts(tree, sp, key, rect, inserters, prices, full):
                 continue
             lanes = [EMPTY, EMPTY]
             lanes[_LI[phys.drop_lane(((g + 2) % 4) * 4, g * 4)]] = me
-            out.append(((e[0], e[1], g, 1, lanes[0], lanes[1]), hand + k["ug"],
+            out.append(((e[0], e[1], g, 1, lanes[0], lanes[1]),
+                        hand + k["ug"] + tree.soft_at(q, t, q2, e),
                         ("drop_under", q, name, g, key, t, e)))
     return out
 
 
 def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserter"),
-                   prices=None, leave=None, mine=None, under=False):
+                   prices=None, mine=None, under=False):
     """The start states of a driver not yet in the tree: a belt end ``("start", tile, h, (L,
     R))`` as it stands, or a machine ``("source", key, rect)``: an inserter on a free tile beside
     it dropping onto a new belt (any heading, the lane the table gives) or onto a belt of the tree
     or a host (the lane by drop_lane or turn_drop_lane; at once an attachment). ``prices``
     {hand name: price} a machine's hand options price each hand (``Put.offers``); else the
-    table's ``hand`` and ``long_tap``. ``leave`` {1: n, 2: n}: no hand on a tile that leaves the
-    machine's near or far ring fewer free tiles than that (``Put.leave``).
+    table's ``hand`` and ``long_tap``. A hand, and the new belt it drops onto, on a tile another
+    net holds this negotiation round pays that tile's soft price in its start cost (the finish,
+    W10; the reserve ``leave`` is gone).
     ``mine`` (``LaneJob.mines``' row): the machine drops on a tile itself (``_mine_starts``);
     one a hand may empty instead (a recycler) gets the hands' starts where its tile gives none.
     -> [(state6, g0, how)]."""
@@ -2267,14 +2281,8 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
     # a straight net's machines hand onto its one belt wherever it passes them (a stack cell's
     # through belt: 2.0.48's straight belt, which the judge takes as it stands)
     stem = (set(tree.own()) if sp.straight else tree.stem(sp.skip)) if sp.attach_tiles else set()
-    full = set()
-    if leave:
-        near = {q for q, _g in _ring(rect, 1)}
-        for r, tiles in ((1, near), (2, {q for q, _g in _ring(rect, 2)} - near)):
-            if sum(1 for q in tiles if tree.free(q)) - 1 < leave.get(r, 0):
-                full |= tiles
     if under and not _drops_of(tree, key):
-        out = _under_starts(tree, sp, key, rect, inserters, prices, full)
+        out = _under_starts(tree, sp, key, rect, inserters, prices)
         if out:
             return out
     for name in inserters:
@@ -2283,10 +2291,11 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
         if prices is not None:
             hand = prices[name]
         for q, g in _ring(rect, r):
-            if not tree.free(q) or q in sp.hosts or q in sp.leaves or q in full:
+            if not tree.free(q) or q in sp.hosts or q in sp.leaves:
                 continue
             t = (q[0] - DX[g] * r, q[1] - DY[g] * r)
             ddir = (g + 2) % 4
+            hand_q = hand + tree.soft_at(q)
             own = [s for s in tree.tiles().get(t, ()) if isinstance(s, tuple)]
             if own:
                 s = own[0]
@@ -2301,7 +2310,7 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
                 if not (trial.propagate() and trial.goals_ok(sp.goals)):
                     continue
                 new = trial.lanes[s]
-                out.append(((s[0], s[1], s[2], s[3], new[0], new[1]), hand,
+                out.append(((s[0], s[1], s[2], s[3], new[0], new[1]), hand_q,
                             ("drop_attach", q, name, g, key, t, li)))
                 continue
             host = sp.hosts.get(t)
@@ -2314,7 +2323,7 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
                 new = list(host.lanes)
                 new[li] = me
                 ex = 1 if host.kind == "ug_out" else 0
-                out.append(((t[0], t[1], host.heading, ex, new[0], new[1]), hand + k["ride"],
+                out.append(((t[0], t[1], host.heading, ex, new[0], new[1]), hand_q + k["ride"],
                             ("drop_host", q, name, g, key, t, li)))
                 continue
             if tree.grid.blocked(t) or t in sp.extra:
@@ -2325,7 +2334,8 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
                 li = _LI[phys.drop_lane(ddir * 4, h * 4)]
                 lanes = [EMPTY, EMPTY]
                 lanes[li] = me
-                out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]), hand + k["belt"],
+                out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]),
+                            hand_q + k["belt"] + tree.soft_at(t),
                             ("drop", q, name, g, key, t)))
     return out
 
@@ -2415,7 +2425,8 @@ def _carry_starts(tree, sp):
                     continue
                 lanes = [EMPTY, EMPTY]
                 lanes[_LI[phys.drop_lane(ddir * 4, h * 4)]] = me
-                out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]), k["carry"] + k["belt"],
+                out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]),
+                            k["carry"] + k["belt"] + tree.soft_at(q, t),
                             ("carry", s, q, t, name, g)))
     return out
 
@@ -2456,8 +2467,8 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, need=0.0):
             for idx, o in enumerate(steiner.Tree.split_tiles(s, mv[1])):
                 o2 = (o[0] + DX[s[2]], o[1] + DY[s[2]])
                 if mv[2 + idx] is None and tree.free(o2):
-                    out.append(((o2[0], o2[1], s[2], 0, ln[0], ln[1]), k["belt"],
-                                ("out", s, idx)))
+                    out.append(((o2[0], o2[1], s[2], 0, ln[0], ln[1]),
+                                k["belt"] + tree.soft_at(o2), ("out", s, idx)))
         if not splits or mv is None or mv[0] != "step" or s in tree.rides:
             continue
         c = mv[1]
@@ -2473,11 +2484,15 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, need=0.0):
             o2 = (m[0] + DX[d], m[1] + DY[d])
             if tree.free(m) and tree.free(o2):
                 lc = tree.lanes.get(c, ln)
-                out.append(((o2[0], o2[1], d, 0, lc[0], lc[1]), k["split"] - k["belt"],
+                # (the finish, W10: the splitter's other half and its first belt on a tile
+                # another net holds pay the soft price)
+                out.append(((o2[0], o2[1], d, 0, lc[0], lc[1]),
+                            k["split"] - k["belt"] + tree.soft_at(m, o2),
                             ("split", s, side, c)))
             elif ends and ends.get(m) == d and tree.free(m):
                 lc = tree.lanes.get(c, ln)
-                out.append(((m[0], m[1], d, 0, lc[0], lc[1]), k["split"] - k["belt"],
+                out.append(((m[0], m[1], d, 0, lc[0], lc[1]),
+                            k["split"] - k["belt"] + tree.soft_at(m),
                             ("split_end", s, side, c)))
     return out
 
@@ -3294,11 +3309,6 @@ def _mine_order(drivers, job, me):
     return out
 
 
-def _put_leave(job, drv):
-    put = job.puts.get(drv[1]) if drv[0] == "source" else None
-    return put.leave if put is not None else None
-
-
 def _offers(tree, job, drv):
     """([hands] to try in turn, {hand: price}) for the next drop of driver machine ``drv``,
     by its hand options (``LaneJob.puts``); (None, None) for a driver with none."""
@@ -3337,7 +3347,7 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
         sp.straight = job.straight
         rows_of = {}
         for hands in (offered or job.rungs(drv[1] if drv[0] == "source" else None)):
-            rows = _driver_starts(tree, sp, drv, hands, prices, _put_leave(job, drv),
+            rows = _driver_starts(tree, sp, drv, hands, prices,
                                   _mine_of(job, drv), under=_under_of(job, drv))
             if job.straight:  # a straight net's later drivers hand onto its one belt
                 rows = [r for r in rows if r[2][0] in ("drop_attach", "mine_attach")]
@@ -3824,7 +3834,6 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             ends = {goals[i].tile: goals[i].edir for i in left
                     if isinstance(goals[i], Fixed)} if not no_end else None
             rows = _driver_starts(tree, sp, drivers[0], hands, prices,
-                                  _put_leave(job, drivers[0]),
                                   _mine_of(job, drivers[0]),
                                   under=_under_of(job, drivers[0])) if first else \
                 _tree_starts(tree, splits=not job.rates and not job.straight, ends=ends, sp=sp,

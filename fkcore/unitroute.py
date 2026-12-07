@@ -12,17 +12,29 @@ fixed order of its nets.
 - ``UnitState``: the unit's ``routes`` (net -> carriers), ``how``, ``failed``, what each route
   holds (``holds``), the history ``hist`` {tile: price}, the last round's ``pres`` and the
   count of ``rounds``.
-- ``negotiate(state, order, route)``: the rounds, then ``settle``, then ``tighten``.
+- ``negotiate(state, order, route)``: the rounds, then ``settle``, ``tighten``, ``ordered``.
 - ``clashes(state, ends_of)``: the nets on one resource and the tiles they fight over.
 - ``settle(state, order, clash, route)``: the nets still clashing, on hard ground, in order.
 - ``tighten(state, order, route)``: each net once more on the ground the others left, kept
   where it lays fewer carriers (a net pushed off a tile by a price that is gone by the end).
+- ``ordered(state, order, route)``: the unit once in order, kept where that is cheaper.
 - ``fits(cat, laid, others, ends)``: a negotiated route against carriers laid after it.
+- ``ring_price(rings)``: the static pre-price of the machines' ring tiles.
 
 A resource (PLAN-4.0 N4) is a lane slot ``(x, y, lane)`` for a belt and the tile ``(x, y)`` for
 everything else (``holds``). The price is per tile (the search's ``soft`` is): the most of the
-tile's slots. Hands are not priced and other nets' carriers are not hosts here (W10, W11): a
-splitter or a tap never stands on soft ground.
+tile's slots.
+
+The finish, W10: a machine's ring tiles and the tile a hand stands on are ground like any
+other. A hand, a link's hand or a splitter's half may stand on a tile another net's route
+holds, paying the tile's price (``lanesearch.LaneTree.soft_at``), and the two nets then clash
+there like two belts (an inserter's tile is a resource of ``holds``), so two nets on one
+machine settle by price. What no route holds yet has no price, so the first nets of round 0
+would take a machine's ring as if they were alone on it: ``ring_price`` is the static
+pre-price that stands in for the routes not laid yet (the hands the other nets still ask at
+a machine over its free ring tiles), handed in as ``prior``. It replaces the claim pre-pass
+(``route._direct_claims``), the arithmetic reserve (``route._leave``) and the group retry.
+Other nets' carriers are not hosts here yet (W11).
 
 ``route`` is the caller's search: ``route(net, ents, soft) -> (carriers or None, how or why)``
 on the ground ``ents`` with the soft prices ``soft`` ({tile: extra cost}, None: hard ground
@@ -33,10 +45,12 @@ from __future__ import annotations
 from . import fkp as fkpmod
 
 __all__ = ["NEG_ROUNDS", "NEG_PRES", "NEG_GROW", "NEG_HIST", "UnitState", "holds", "tile_of",
-           "negotiate", "clashes", "settle", "tighten", "fits"]
+           "negotiate", "clashes", "settle", "tighten", "ordered", "fits", "ring_price"]
 
 #: rounds, the price of a tile another net holds (x2 each round), the history a contested tile adds
 NEG_ROUNDS, NEG_PRES, NEG_GROW, NEG_HIST = 8, 1.0, 2.0, 1.0
+#: passes of ``tighten`` at most (a pass in which no net got shorter is the last)
+TIGHTEN_PASSES = 4
 
 
 def holds(cat, laid):
@@ -70,6 +84,24 @@ def tile_of(res):
     return (res[0], res[1])
 
 
+def ring_price(rings):
+    """{tile: price} the static pre-price of machines' ring tiles for one net (the finish,
+    W10). ``rings``: [(the free tiles of one ring of one machine, the hands the other nets
+    with no route yet ask on that ring)]. Every tile of a ring pays ``NEG_PRES`` times the
+    hands asked over the free tiles, at most ``NEG_PRES`` (a ring asked for whole costs what a
+    tile one net holds costs in the first round); a tile on two machines' rings pays both. A
+    prior, not a reserve: a net that needs the tile takes it and pays, and once the other
+    nets have routes the prices are theirs (``UnitState.soft``)."""
+    out = {}
+    for tiles, asked in rings:
+        if asked <= 0 or not tiles:
+            continue
+        p = NEG_PRES * min(1.0, asked / len(tiles))
+        for t in tiles:
+            out[t] = out.get(t, 0.0) + p
+    return out
+
+
 class UnitState:
     """One unit's negotiation: the routes as they stand and what they hold.
 
@@ -86,7 +118,7 @@ class UnitState:
         self.routes, self.how, self.failed = {}, {}, {}
         self.holds, self.total = {}, {}
         self.hist, self.pres, self.rounds = {}, NEG_PRES, 0
-        self.settled, self.tightened = [], []
+        self.settled, self.tightened, self.in_order = [], [], False
 
     def _hold(self, net, h):
         old = self.holds.pop(net, None)
@@ -180,13 +212,21 @@ def clashes(state, ends_of):
     return clash, bad
 
 
-def negotiate(state, order, route, ends_of, weight_of=None, progress=None, rounds=NEG_ROUNDS):
+def negotiate(state, order, route, ends_of, weight_of=None, progress=None, rounds=NEG_ROUNDS,
+              prior=None, stuck=None):
     """Negotiate ``order`` (the unit's nets, in their fixed order) on ``state``; -> ``state``.
 
     Round by round the clashing nets (and the ones that failed) are routed again over soft
     ground, ``pres`` doubling and every contested tile's history growing, until none clashes
-    or ``rounds`` are run; a net that cannot move (a straight belt, a pair) keeps its tiles and
-    the others go round it. Then ``settle`` and ``tighten``."""
+    or ``rounds`` are run; a net that cannot move (a straight belt, a pair, a machine-to-machine
+    hand in its one gap) keeps its tiles and the others go round it. Then ``settle`` and
+    ``tighten``.
+
+    ``prior(net, routes) -> {tile: price}`` (the finish, W10): the static pre-price for the
+    nets with no route in ``routes`` yet (``ring_price``), added to the round's soft ground:
+    in round 0 it stands for the nets after ``net`` in the order, later for the ones that
+    failed. ``stuck(net)``: the net cannot move (machine-to-machine hands and nothing else);
+    ``settle`` lays those first."""
     order = list(order)
     todo, clash = list(order), set()
     for rnd in range(rounds):
@@ -196,6 +236,9 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
             if progress is not None:
                 progress(rnd, k, todo, net, "negotiate")
             soft = state.soft(net, pres, weight_of(net) if weight_of is not None else 1.0)
+            if prior is not None:
+                for t, c in prior(net, state.routes).items():
+                    soft[t] = soft.get(t, 0.0) + c
             got, why = route(net, state.hard, soft)
             if got is None:
                 state.lift(net, why)
@@ -207,31 +250,69 @@ def negotiate(state, order, route, ends_of, weight_of=None, progress=None, round
         if not clash:
             break
         todo = [n for n in order if n in clash or n in state.failed]
-    settle(state, order, clash, route, progress)
+    settle(state, order, clash, route, progress, prior, stuck)
     if state.rounds > 1:
         tighten(state, order, route, progress)
+        ordered(state, order, route, progress, prior, stuck)
     return state
 
 
-def settle(state, order, clash, route, progress=None):
+def settle(state, order, clash, route, progress=None, prior=None, stuck=None):
     """The nets still clashing after the last round, and every net after the first of them in
     the order: taken up, and laid again on hard ground in order, each seeing what stands. From
     the first clashing net on the unit is laid as one pass in order lays it, so a clash the
-    prices cannot settle (two nets' hands at one machine: hands are not priced) costs no net
-    after it the ground it would have had."""
+    prices cannot settle in the rounds there are costs no net after it the ground it would
+    have had. ``prior`` (``negotiate``): the pre-price for the nets still to be laid again,
+    over the hard ground. ``stuck(net)``: of the nets laid again, the ones that cannot move go
+    first (the design's order: the fewest free tiles per hand asked), then the rest in order:
+    a hand in the one gap between its two machines is not what gives way to a belt that has
+    another way."""
     first = next((k for k, n in enumerate(order) if n in clash), len(order))
     again = [n for n in order[first:] if n in clash or n in state.routes]
+    if stuck is not None:
+        fixed = [n for n in again if stuck(n)]
+        again = fixed + [n for n in again if n not in fixed]
     for net in again:
         state.lift(net)
     for k, net in enumerate(again):
         if progress is not None:
             progress(state.rounds, k, again, net, "negotiate: settle")
-        got, why = route(net, state.ground(net, order), None)
+        got, why = route(net, state.ground(net, order),
+                         (prior(net, state.routes) or None) if prior is not None else None)
         if got is None:
             state.lift(net, why)
         else:
             state.land(net, got, why)
     state.settled = again
+
+
+def ordered(state, order, route, progress=None, prior=None, stuck=None):
+    """The whole unit laid once more, in order on hard ground (``settle`` from the first net
+    on), and kept where that fails fewer nets or lays fewer carriers than the negotiated
+    routes; else the negotiated routes stand as they were. -> True where the pass in order
+    was kept (``state.in_order``).
+
+    Why (the finish, W10, measured): with hands priced, two nets that want the same side of a
+    row of machines chase each other for a few rounds (a hand hops along the other's belt, the
+    belt tunnels under the hand) and stop clashing on routes longer than a pass in order lays
+    (bench row12: 253 carriers negotiated, 220 in order), and ``tighten`` moves one net at a
+    time so it cannot undo that. Not run where ``settle`` already laid the whole unit in
+    order. W12 (order effects out) is where the rounds should come to beat the order on their
+    own; this is the guard until then."""
+    nets = [n for n in order if n in state.routes or n in state.failed]
+    state.in_order = False
+    if len(nets) < 2 or set(state.settled) >= set(nets):
+        return False
+    was = (dict(state.routes), dict(state.how), dict(state.failed), dict(state.holds),
+           dict(state.total), list(state.settled))
+    settle(state, order, set(nets), route, progress, prior, stuck)
+    cost = (len(state.failed), sum(len(v) for v in state.routes.values()))
+    if cost < (len(was[2]), sum(len(v) for v in was[0].values())):
+        state.in_order = True
+        state.tightened = []
+        return True
+    (state.routes, state.how, state.failed, state.holds, state.total, state.settled) = was
+    return False
 
 
 def tighten(state, order, route, progress=None):
@@ -241,13 +322,19 @@ def tighten(state, order, route, progress=None):
     that clash); this is where it comes back. No route of another net moves, so nothing clashes
     that did not before."""
     todo = [n for n in order if n in state.routes and n not in state.settled]
-    for k, net in enumerate(todo):
-        if progress is not None:
-            progress(state.rounds, k, todo, net, "negotiate: tighten")
-        got, why = route(net, state.ground(net, order), None)
-        if got is not None and len(got) < len(state.routes[net]):
-            state.land(net, got, why)
-            state.tightened.append(net)
+    for _pass in range(TIGHTEN_PASSES):
+        moved = False
+        for k, net in enumerate(todo):
+            if progress is not None:
+                progress(state.rounds, k, todo, net, "negotiate: tighten")
+            got, why = route(net, state.ground(net, order), None)
+            if got is not None and len(got) < len(state.routes[net]):
+                state.land(net, got, why)
+                moved = True
+                if net not in state.tightened:
+                    state.tightened.append(net)
+        if not moved or len(todo) < 2:
+            break
 
 
 def fits(cat, laid, others, ends=()):
