@@ -2095,6 +2095,53 @@ def _detach(tree, i, goals):
     return t
 
 
+def _leg_on(tree, job, hosts, met, tapped, table, limit, no_stub, targets):
+    """One forward leg from what the tree has laid (a leaf, or a splitter cut into a straight
+    belt) to the first of ``targets`` it reaches, laid. -> (the new tree, the goal met), or
+    (None, -1)."""
+    goals = job.goals
+    sp = _spec(tree, hosts, goals, table, False, met, tapped)
+    sp.no_stub = no_stub or job.no_stub or job.straight
+    sp.straight = job.straight
+    rows = _tree_starts(tree, splits=not job.straight)
+    hows = {st: how for st, _g0, how in rows}
+    stubbed = tree.stub_targets()
+    sp.no_jump = {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in stubbed}
+    sp.no_turn = set(sp.no_jump)
+    starts = [(st, g0) for st, g0, _how in rows]
+    if not starts:
+        return None, -1
+    got = _leg_clear(sp, starts, hows, targets, limit)
+    if got is None:
+        return None, -1
+    new = _attach(tree, got[0], hows[got[0][0][0]], got[1], goals, sp.entries, tapped, sp.hops)
+    return (new, got[1]) if new is not None else (None, -1)
+
+
+def _unstick(tree, order, left, job, hosts, met, tapped, table, limit, no_stub):
+    """The goals ``left`` no leg reaches from ``tree`` (no belt to split from, an end that
+    closes its branch: redgreen's iron at belt=2, whose leg to the nearest port ran as tunnels
+    under a row of machines with one belt between each): each goal met after the first
+    (``order``), the latest first, taken up (``_detach``), the stuck goals reached before it,
+    then it. -> (the tree, the goal taken up) or (None, -1)."""
+    goals = job.goals
+    for j in reversed(order[1:]):
+        cut = _detach(tree, j, goals)
+        if cut is None:
+            continue
+        t, rem = cut, list(left)
+        while t is not None and rem:
+            t, i = _leg_on(t, job, hosts, met, tapped, table, limit, no_stub,
+                           sorted(rem, key=lambda k: not isinstance(goals[k], Tap)))
+            if t is not None:
+                rem.remove(i)
+        if t is not None:
+            t, _i = _leg_on(t, job, hosts, met, tapped, table, limit, no_stub, [j])
+        if t is not None:
+            return t, j
+    return None, -1
+
+
 def _reroute(tree, job, me, hosts, met, tapped, table, limit, log, no_stub):
     """Reroute rounds over one net's consumer tree (``LaneJob.rounds``; steiner's ``_grow_py``
     improve loop): every goal's own branch is taken up (``_detach``) and searched again by one
@@ -2111,22 +2158,7 @@ def _reroute(tree, job, me, hosts, met, tapped, table, limit, log, no_stub):
             cut = _detach(tree, i, goals)
             if cut is None:
                 continue
-            sp = _spec(cut, hosts, goals, table, False, met, tapped)
-            sp.no_stub = no_stub or job.no_stub or job.straight
-            sp.straight = job.straight
-            rows = _tree_starts(cut, splits=not job.straight)
-            hows = {st: how for st, _g0, how in rows}
-            stubbed = cut.stub_targets()
-            sp.no_jump = {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in stubbed}
-            sp.no_turn = set(sp.no_jump)
-            starts = [(st, g0) for st, g0, _how in rows]
-            if not starts:
-                continue
-            got = _leg_clear(sp, starts, hows, [i], limit)
-            if got is None:
-                continue
-            new = _attach(cut, got[0], hows[got[0][0][0]], got[1], goals, sp.entries, tapped,
-                          sp.hops)
+            new, _i = _leg_on(cut, job, hosts, met, tapped, table, limit, no_stub, [i])
             if new is None or new.cost() >= tree.cost() - 1e-9:
                 continue
             log.append(f"{name}: reroute {goals[i].name}: {tree.cost():.1f} -> {new.cost():.1f}")
@@ -2298,6 +2330,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         return tree, [f"{name}: no driver"]
     first = True
     tree.pending = len(drivers) > 1
+    order = []
     while left:
         sp = _spec(tree, hosts, goals, table, False, met, tapped)
         # a net balancing its drivers' flow over its lanes (``rates``) lays no stub on its stem:
@@ -2349,10 +2382,19 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                 new.loads = new.end_loads(job.rates)
         tree, first = new, False
         left.remove(i)
+        order.append(i)
         log.append(f"{name}: +{goals[i].name} ({gcost:.2f})")
         for j in _extend_rides(tree, sp, left):
             left.remove(j)
             log.append(f"{name}: +{goals[j].name} (carried on)")
+    if left and problems and not first and not hosts and not job.rates and len(order) > 1:
+        # 5.0 overlap: the goals no leg reaches from what the first legs laid: one of those
+        # legs taken up and laid after them (``_unstick``)
+        got, j = _unstick(tree, order, left, job, hosts, met, tapped, table, limit, no_stub)
+        if got is not None:
+            log.append(f"{name}: {', '.join(goals[i].name for i in left)} before "
+                       f"{goals[j].name}")
+            tree, left, problems = got, [], []
     if job.rounds and not first and not problems and not hosts and not job.rates:
         # 5.0 step 1c: the consumers' tree looked at again before any other driver attaches
         # (a branch moved after a driver joined could leave that driver upstream of fewer goals)
