@@ -1920,3 +1920,21 @@ Not a router defect; three things in the test runner, and one router fact it sho
   before and after (14/20 at full rate, roots 6 design-bound, 1 router-bound).
 - What the test stage should show: the six `test_route_policy` errors gone; no
   `'NetJob' object has no attribute 'short'` anywhere else in the suite.
+
+### Group 3: `test_compile_once` called `route._fits` with the claims W9 deleted
+
+The test was stale; the code is the intended side. `_fits(cat, got, ground, frame, blocked,
+terrain)` lost its `claimed` and `nets` parameters in W9 (its Deleted list names "the
+`claimed` parameter of `_fits`": the direct-link claims went with the negotiated hands), and
+the one caller (`route_layout`, the stored-or-twin unit) passes six. Nothing in the router
+changed.
+
+- `tests/test_compile_once.py::test_a_twin_that_does_not_fit_is_laid_on_its_own` rewritten to
+  the property `_fits` holds now: a moved twin fits on free tiles in its frame, and is refused
+  by a terrain tile, by a blocked frame tile, by an entity standing on one of its tiles, and by
+  a frame it reaches out of. The old third assertion (a tile claimed by another net refuses the
+  twin) is gone with the claims; the blocked, entity and frame cases are new (the old test
+  held only terrain).
+- Ran: that test (0.08 s) and the file. Bench unchanged, 14/20 before and after (no router
+  code touched).
+- What the test stage should show: no `TypeError` from `test_compile_once`.

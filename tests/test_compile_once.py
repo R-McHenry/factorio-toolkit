@@ -222,13 +222,17 @@ class CompileOnceTest(unittest.TestCase):
             sealed["gb"])
         self.assertEqual(set(got), {"gb/fe", "gb/g"})
         ground = list(lay.entities.values())
-        self.assertTrue(route._fits(CAT, got, ground, sealed["gb"], frozenset(), frozenset(), {},
-                                    {"gb/fe", "gb/g"}))
-        tile = next(iter(fkpmod.tiles_of(CAT, got["gb/g"][0])))
-        self.assertFalse(route._fits(CAT, got, ground, sealed["gb"], frozenset(),
-                                     frozenset({tile}), {}, {"gb/fe", "gb/g"}))
-        self.assertFalse(route._fits(CAT, got, ground, sealed["gb"], frozenset(), frozenset(),
-                                     {tile: {"other"}}, {"gb/fe", "gb/g"}))
+        # 5.0 (W9): no claims; a moved route fits on free tiles inside the frame, and each of
+        # the three things that can hold a tile (terrain, a blocked frame, an entity) refuses it
+        none = frozenset()
+        self.assertTrue(route._fits(CAT, got, ground, sealed["gb"], none, none))
+        first = got["gb/g"][0]
+        tile = next(iter(fkpmod.tiles_of(CAT, first)))
+        self.assertFalse(route._fits(CAT, got, ground, sealed["gb"], none, frozenset({tile})))
+        self.assertFalse(route._fits(CAT, got, ground, sealed["gb"], frozenset({tile}), none))
+        self.assertFalse(route._fits(CAT, got, ground + [first], sealed["gb"], none, none))
+        x0, y0, x1, y1, tiles = sealed["gb"]
+        self.assertFalse(route._fits(CAT, got, ground, (x0, y0, tile[0], y1, tiles), none, none))
         self.assertTrue(js)
 
     def test_a_stale_hull_does_not_fail_the_seal(self):
