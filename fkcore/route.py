@@ -2524,7 +2524,7 @@ def _seed_ends(cat, seed):
 
 
 def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
-                  allow=frozenset(), *, ctx):
+                  allow=frozenset(), flat=None, *, ctx):
     """3.0 ``fk seed NET``: one net laid through carriers the player pinned (a splitter, a belt,
     a short run), the rest of it the router's (Rory, 2026-11-01: "a manual way to just pin the
     splitter in"). Each driver goes to the seed's nearest way in, each consumer comes from its
@@ -2533,9 +2533,31 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
 
     3.0 (the walker's blueprints): a seed may hold inserters too. One that picks from a machine
     and drops on a seed belt feeds it from that driver, one that picks from a seed belt and drops
-    into a machine feeds that consumer, so the router lays no hand of its own for them."""
-    if job.parts or job.m2m is not None or job.fluid:
-        return None, "a seed takes a net on one belt (not a lane pair, an m2m net or a pipe)"
+    into a machine feeds that consumer, so the router lays no hand of its own for them.
+
+    The finish, W9: a seed is what stands of the net with nothing taken up
+    (``lanesearch.Standing`` with ``must_keep``), and the net is grown from it by its own lane
+    job (``_grow_net``), whatever its kind: a plain net, a wide net, a pin, a lane pair (the
+    seed is a belt of both). Where the seed is no tree the search can go on from (two runs
+    apart, a hand that joins no end yet), a net on one belt is laid piece by piece as before:
+    each driver to the seed's nearest way in, each consumer from its nearest way out."""
+    if job.m2m is not None or job.fluid:
+        return None, "a seed takes a belt net (not a many-to-many net or a pipe)"
+    grown = why_not = None
+    if flat is not None:
+        pinned = []
+        for e in seed:
+            lanes = cat.has_entity(e.name) and cat.kind(e.name) in fkpmod.LANE_TYPES
+            pinned.append(fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(
+                e.attrs, net=job.net if lanes else fkpmod.hand_net(job.net))))
+        grown, why_not, _held = _grow_net(flat, cat, connectmod.endpoints(flat), job, pinned,
+                                          list(ents), frames, js, box, limit, terrain, avoid,
+                                          seed=True, ctx=ctx)
+        if grown is not None:
+            return grown, why_not
+    if job.parts or job.wide or job.pin:
+        return None, (f"the lane search does not grow the net from the seed ({why_not}), and "
+                      "only a net on one belt is laid through a seed piece by piece")
     hands = [e for e in seed if cat.has_entity(e.name) and cat.kind(e.name) == "inserter"
              and _heading(e) is not None]
     for e in seed:
@@ -3419,7 +3441,7 @@ def _fragments(cat, job, loose, taken):
 
 
 def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=(), avoid=(),
-              near=None, *, ctx):
+              near=None, seed=False, *, ctx):
     """5.0 step 3 (PLAN-ROUTER, "what stands is a host"): one net's committed route ``old`` on
     the layout ``ents``, whose ends all still stand where they stood, grown by the router
     itself. What still serves is kept, what serves no end is taken up (the judge's test), and
@@ -3438,7 +3460,11 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     (``Standing.lanes``), so a new end joins its own net's lane and a new consumer of both
     branches off where both are aboard. A piece of a holed route that still leads to an end
     stays and is joined again (``_fragments``): a one-belt hole is mended by one belt. A
-    many-to-many net is not grown (it is laid again whole)."""
+    many-to-many net is not grown (it is laid again whole).
+
+    ``seed``: ``old`` is a seed (``fk seed``, ``_route_seeded``), a ``Standing`` with
+    ``must_keep``: every carrier of it stays as the player put it, whatever it serves yet, and
+    the net is grown from it and into it; a growth that would turn or replace one is none."""
     from . import lanejob
     from . import lanesearch as ls
     net = job.net
@@ -3466,8 +3492,8 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     def of(m):
         return f" of {m}" if len(members) > 1 else ""
     g = graph(old)
-    serve, trunked = set(), False
-    for m in members:
+    serve, trunked = set(mine) if seed else set(), False
+    for m in ([] if seed else members):
         ends = _ends_of(flat, table, job, g, routed=False, net=m)
         s = _serving(g, m, *ends, mine)
         if not s:
@@ -3480,10 +3506,16 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         return None, f"what stands of its route would SPILL: {leak.text}", None
     kept = [e for e in old if e.key in serve]
     kept += [e for e in old if _is_stub(e) and e.key not in serve and kept]   # a lane pin's join
+    fed = set()
     if len(kept) != len(old):
+        if kind == "plain":
+            # what a driver still feeds though it reaches no consumer now (the belts up to a
+            # hole): kept with the pieces past the hole (``_fragments``), below
+            fwd, _bwd = _flows(g, net, *_ends_of(flat, table, job, g, routed=False))
+            fed = set().union(*fwd.values()) if fwd else set()
         g = graph(kept)
     served = set()
-    for m in members:
+    for m in ([] if seed else members):
         drivers, consumers = _ends_of(flat, table, job, g, net=m)
         fwd, _bwd = _flows(g, m, drivers, consumers)
         cons, keys = set(consumers), {e.key for e in kept}
@@ -3597,7 +3629,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         # a net at a time, the second over what the first laid
         route = list(kept)
         for i, m in enumerate(members[:2]):
-            st = _standing_of(cat, route, member=m)
+            st = _standing_of(cat, route, member=m, must_keep=seed)
             if st is None:
                 return None, "a carrier of its route is none the lane search knows", kept
             inside = [e for e in route if m in (fkpmod.net_names(e.attrs.get("net")) or ())]
@@ -3646,17 +3678,24 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                  and f[1][0] not in off and not (f[3] and f[3] <= served)]
         plan = None
         for pieces in ([frags, []] if frags else [[]]):
-            st = _standing_of(cat, kept)
+            sjob, extra, upto = job, [], []
+            if pieces:
+                # the belts a driver still feeds up to the hole stand too: the tree's leaf
+                # there is where the mend starts (a tail no leg uses is taken up after)
+                past = {id(e) for f in pieces for e in f[0]}
+                have = {id(e) for e in kept}
+                upto = [e for e in old if id(e) not in have and id(e) not in past
+                        and e.key in fed and _is_belt(cat, e)]
+            st = _standing_of(cat, kept + upto, must_keep=seed)
             if st is None:
                 return None, "a carrier of its route is none the lane search knows", kept
-            sjob, extra = job, []
             if pieces:
                 met = {gl for f in pieces for gl in f[2]}
-                fed = set().union(*(f[3] for f in pieces))
+                fed_taps = set().union(*(f[3] for f in pieces))
                 sjob = _replace(job, goals=[gl for gl in job.goals
                                             if (tuple(gl[0]), gl[1]) not in met]
                                 + [f[1] for f in pieces],
-                                taps=[t for t in job.taps if t[0] not in fed])
+                                taps=[t for t in job.taps if t[0] not in fed_taps])
                 extra = [e for f in pieces for e in f[0]]
             wjob = sjob
             plan, how, tree, more, sjob = search(sjob, st, extra)
@@ -3664,18 +3703,18 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                 break
         if plan is None:
             return None, how, kept
-        got = place(plan, kept, plain_tag, lambda e: "")
+        got = place(plan, kept + upto, plain_tag, lambda e: "")
         if isinstance(got, str):
             return None, got, kept
         out, laid, turned, gone = got
         out += extra
-        stay += len(extra)
+        stay += len(extra) + len(upto)
         # a kept carrier the plan has not: the belt a splitter was cut into, or a tail past
         # the last tile anything uses now (a trunk whose ends moved: ``_no_tails``); the judge
         # below says whether every end is still joined without it
         under = {t for e in laid if e.name == "splitter" for t in fkpmod.tiles_of(cat, e)}
         tail = sum(not fkpmod.tiles_of(cat, e) <= under for e in gone)
-        words = _grow_words(flat, cat, wjob, tree, kept + extra, out + laid, laid)
+        words = _grow_words(flat, cat, wjob, tree, kept + upto + extra, out + laid, laid)
         if extra:
             words.append(f"{len(pieces)} piece{'s' if len(pieces) != 1 else ''} of the route past "
                          f"a hole joined again ({len(extra)} carriers)")
@@ -3687,6 +3726,8 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
             return None, f"the growth lays two pieces on one tile ({e.name} at {e.x},{e.y})", kept
         seen |= ts
     route = out + laid
+    if seed and (turned or {e.key for e in out} != mine):
+        return None, "the lane search would turn or replace a carrier of the seed", kept
     g2 = graph(route)
     rep = connectmod.connect(g2, cat, sub)
     rkeys = {e.key for e in route}
@@ -3716,6 +3757,9 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     if gone:
         words.append(f"{gone} carrier{'s' if gone != 1 else ''} taken up (no end of the net "
                      f"needs {'them' if gone != 1 else 'it'} now)")
+    if seed:
+        return route, (f"through your seed, {len(old)} carriers; {len(laid)} carriers by the "
+                       f"lane search over it" + "".join(f"; {w}" for w in words)), None
     text = (f"{job.drivers()} -> {job.consumers()}, " + ("; ".join(words) or "nothing new")
             + f"; {len(out) - turned} of {len(old)} carriers kept"
             + (f", {turned} turned" if turned else ""))
@@ -3770,7 +3814,8 @@ def _grow_words(flat, cat, job, tree, kept, route, laid, lane=None):
             n = hands(lgoals[i][1], "in") if len(lgoals[i]) == 2 else None
             if how[0] in ("split", "split_end"):
                 c = how[3]
-                words.append(f"{goal_role(i)}: a splitter in place of {was.get((c[0], c[1]), '?')}"
+                words.append(f"{goal_role(i)}: a splitter in place of "
+                             f"{was.get((c[0], c[1])) or now.get((c[0], c[1]), '?')}"
                              f", {laid_words(d, 1, n)}")
             elif how[0] == "leaf":
                 s = how[1]
@@ -5102,7 +5147,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         fnet, bnet = net_frames(net)
         if net in seeds:
             got, why = _route_seeded(cat, js[net], ents, fnet, js, bnet, limit, terrain, av,
-                                     seeds[net], allow=joints, ctx=ctx)
+                                     seeds[net], allow=joints, flat=flat, ctx=ctx)
             if got is None:
                 failed[net] = f"through your seed: {why}"
                 return ents

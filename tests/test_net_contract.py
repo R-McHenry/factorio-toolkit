@@ -11,6 +11,7 @@ hand edit is found by the hash of the file's carriers (``# sum:``), not by file 
 net file's carriers are laid, judged and never deleted; ``hold`` and ``straight`` on a net line.
 """
 import os
+import re
 import shutil
 import tempfile
 import time
@@ -186,12 +187,21 @@ class PlantedKeptTest(_Planted):
     own lane job grows it again from what its driver still reaches (the patcher held those 7
     carriers and failed the net: ``no branch from the standing route reaches ins.in2``), so the
     route step says ``patched`` and the judge counts it connected. A kept route the router
-    can't mend is still reported failed (``PlantedKeptUnmendedTest``)."""
+    can't mend is still reported failed (``PlantedKeptUnmendedTest``).
+
+    The finish, W9: the piece of the route past the hole still leads to its ends, so it stays
+    and is joined again: the one-belt hole is mended by one belt (step 3 laid everything past
+    the hole again and took 61 of the 68 carriers up)."""
     status = "kept"
 
     def test_the_route_step_judges_a_kept_route(self):
         self.assertNotRegex(self.route_txt, r"\n\s*kept\s+gear:", self.route_txt)
-        self.assertRegex(self.route_txt, r"patched\s+gear: .* carriers taken up", self.route_txt)
+        m = re.search(r"patched\s+gear: .* extended, 1 belt; 1 piece of the route past a hole "
+                      r"joined again \(\d+ carriers\); (\d+) of (\d+) carriers kept",
+                      self.route_txt)
+        self.assertTrue(m, self.route_txt)
+        self.assertEqual(m.group(1), m.group(2))          # every carrier that stood stays
+        self.assertGreaterEqual(int(m.group(1)), 60)
         self.assertIsNotNone(self.rec, "gear's net file is gone")
         self.assertEqual(self.rec["status"], "patched", self.rec)
 

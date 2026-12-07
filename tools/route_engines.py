@@ -14,10 +14,10 @@ the tile-state tree (``_tree_job``, forward or reverse), the tile-state hub (``_
 lane search (``_lane_job``: every lane job, built by ``fkcore.lanejob``; a pair, a wide net and a
 pin are its too since the finish's W4, when ``pairs.route_lanes`` went), direct hands
 (``_direct_rest``), ``m2m.route``, ``ribbons.route``,
-a seed (``_route_seeded``) and a patch (``_patch_net``). Each call is an event: routed, failed
+a seed (``_route_seeded``) and growth over what stands (``_grow_net``). Each call is an event: routed, failed
 (it searched and found nothing, with its reason) or not applicable (the net is not its shape,
 with the reason). A net's tries are grouped by the outermost ``_route_one`` (or a ribbon, seed or
-patch call) and each ``route_layout`` call is one build; for every net a build routed, the engine
+growth call) and each ``route_layout`` call is one build; for every net a build routed, the engine
 that laid it is the one whose result the last successful try returned ("direct+X" when direct
 hands took part of it and X the rest). A routed net with no try at all came from the compile
 store, a twin, a held net file or a pass-through, and says so.
@@ -100,7 +100,7 @@ class Recorder:
         self.stack.remove(rec)
         rec["ok"], rec["why"] = ok, str(why or "")
         rec["secs"] = time.perf_counter() - rec["secs"]
-        if rec["kind"] in ("ribbon", "seeded", "patch", "grow"):
+        if rec["kind"] in ("ribbon", "seeded", "grow"):
             rec["label"] = rec["kind"]
         else:
             rec["label"] = _label(rec["events"]) if ok else None
@@ -122,7 +122,7 @@ class Recorder:
         for rec in recs:
             for ev in rec["events"]:
                 per[ev["net"]].append(ev)
-            if rec["kind"] in ("ribbon", "seeded", "patch", "grow"):
+            if rec["kind"] in ("ribbon", "seeded", "grow"):
                 for net in rec.get("nets") or [rec["net"]]:
                     per[net].append({"net": net, "engine": rec["kind"],
                                      "outcome": "routed" if rec["ok"] else "failed",
@@ -311,30 +311,16 @@ def hooked(rec):
             return res
         return f
 
-    def patch(real):
-        def f(flat, cat, table, job, *a, **k):
-            r = rec.open(job.net, "patch")
-            res = (None, "raised", None)
-            try:
-                res = real(flat, cat, table, job, *a, **k)
-            finally:
-                rec.close(r, res[0] is not None, res[1])
-            return res
-        return f
-
     def grow(real):
-        # 5.0 step 3: growth by the lane job over what stands; a net that is no lane job is
-        # not its row (the patcher's, which the call falls back to)
+        # growth by the lane job over what stands (every lane job since the finish's W9, when
+        # the patcher went)
         def f(flat, cat, table, job, *a, **k):
             r = rec.open(job.net, "grow")
             res = (None, "raised", None)
             try:
                 res = real(flat, cat, table, job, *a, **k)
             finally:
-                if res[1] == getattr(route, "_NO_GROW", None):
-                    rec.stack.remove(r)
-                else:
-                    rec.close(r, res[0] is not None, res[1])
+                rec.close(r, res[0] is not None, res[1])
             return res
         return f
 
@@ -374,7 +360,6 @@ def hooked(rec):
     wrap(route, "route_layout", layout)
     wrap(route, "_route_one", attempt)
     wrap(route, "_route_seeded", seeded)
-    wrap(route, "_patch_net", patch)
     wrap(route, "_grow_net", grow)
     wrap(route, "_tree_job", tree)
     wrap(route, "_hub_search", hub)

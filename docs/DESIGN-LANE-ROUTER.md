@@ -138,9 +138,9 @@ belts on one tile, which the judge then saw as a broken route). **A plain net of
 table's moves, its belt ends' goals `Fixed(need=(ANY, ANY), nets={1})`; a machine the tree taps is
 tapped once (an attaching driver's leg goes into the tree or a goal not met yet); the hub search is
 the fallback where the lane search finds no route (and stays for drills and ports with lane
-needs). A later build that adds a driver to a route that stands is still the patch's
-(`_patch_net`, 2.0: the new driver side-loaded onto the standing belt, judged by `connect`), not
-yet the lane search over the standing route as a host (N2); `tests/test_lane_growth.py` shows the
+needs). A later build that adds a driver to a route that stands is the lane search over
+the standing route as its seeded tree (`route._grow_net`, 5.0; the 2.0 patcher `_patch_net` is
+gone), judged by `connect`; `tests/test_lane_growth.py` shows the
 grown and the routed-once forms end alike.
 
 ## 6. Where it lives in 3.x

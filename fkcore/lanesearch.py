@@ -2624,8 +2624,8 @@ def _prune_stubs(trees, table):
     for me, tree in trees.items():
         preds = tree.preds()
         for z, (_init, how) in list(tree.roots.items()):
-            if how[0] != "stub" or z not in tree.succ:
-                continue
+            if how[0] != "stub" or z not in tree.succ or tree.succ[z][0] == "split":
+                continue                           # (a seed's splitter fed by its one stub stays)
             n = tree.succ[z][1]
             if any(z in t.rides or (z[0], z[1]) in t.ride_tiles() for t in trees.values()):
                 continue                           # another net entered the root itself
@@ -3570,7 +3570,7 @@ def _seed(tree, st, job, me):
                     under[c] = end
                 else:
                     kids.append(None)
-            if kids == [None, None]:
+            if kids == [None, None] and not st.must_keep:
                 return "a splitter with no output", set(), set()
             tree.succ[s] = ("split", side, kids[0], kids[1])
         else:
@@ -3669,7 +3669,7 @@ def _seed(tree, st, job, me):
         for s, i in list(tree.sink_at.items()) + [(s, i) for i, s in tree.also.items()]:
             g = goals[i]
             if getattr(g, "need", None) is not None and \
-                    not lanes_ok(g.need, *tree.lanes.get(s, (EMPTY, EMPTY)), me):
+                    not lanes_ok(_pending(g.need, me), *tree.lanes.get(s, (EMPTY, EMPTY)), me):
                 g.need = tuple(tree.lanes.get(s, (EMPTY, EMPTY)))
     if not tree.goals_ok(goals):
         return "its lanes do not hold by the table", set(), set()
