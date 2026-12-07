@@ -9,6 +9,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 from fkcore import connect, expand, lanephys, lanes, route
 from fkcore import lanesearch as ls
@@ -309,15 +310,41 @@ class TunnelUnderASourceTest(unittest.TestCase):
         f = lang.parse(job.text, "green_cell.fk")
         flat = elaborate(f, dict(f.modules), CAT, "green_cell")
         lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
+        # both jobs are searched: the plain one and the one with the tunnel under the chest
+        real, seen = ls.route, {}
+
+        def both(grid, lj, *a, **kw):
+            res = real(grid, lj, *a, **kw)
+            if lj.nets == ["cu"] and not res.problems:
+                seen[bool(lj.under)] = (res.cost, res.trees[1].counts())
+            return res
+
+        with mock.patch.object(ls, "route", both):
+            r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
+        self.assertEqual(set(seen), {False, True})
+        # the tunnel job lays the tunnel (the first hand onto its entrance, the second onto
+        # its exit); the plain job lays none
+        self.assertEqual((seen[True][1]["undergrounds"], seen[False][1]["undergrounds"]), (2, 0))
+        self.assertEqual((seen[True][1]["drops"], seen[False][1]["drops"]), (2, 2))
         cu = [e for k, e in r.layout.entities.items() if k.startswith("~cu/")]
-        ends = {(int(e.x // 1), int(e.y // 1)): e.attrs.get("ug") for e in cu
-                if e.name == "underground-belt"}
-        # the chest stands at 0,10: an entrance two tiles north of it, its exit two south
-        self.assertEqual((ends.get((0, 8)), ends.get((0, 12))), ("in", "out"))
+        ends = [e for e in cu if e.name == "underground-belt"]
+        belts = [e for e in cu if e.name == "transport-belt"]
         hands = {(int(e.x // 1), int(e.y // 1)) for e in cu if CAT.kind(e.name) == "inserter"}
-        self.assertLessEqual({(0, 9), (0, 11)}, hands)
+        # the cheaper of the two is what stands. (The finish: the plain job is the cheaper
+        # here, 7 belts: the second hand's belt is the first one's, turned past the chest. At
+        # W6 the plain job went round the chest and the tunnel won.)
+        kept = min(seen, key=lambda u: seen[u][0])
+        self.assertEqual((len(ends), len(belts)),
+                         (seen[kept][1]["undergrounds"], seen[kept][1]["belts"]))
+        self.assertEqual(len(hands), 2)
+        # the chest stands at 0,10: its two hands are beside it
+        self.assertTrue(all(abs(x - 0) + abs(y - 10) == 1 for x, y in hands), hands)
+        if kept:
+            # an entrance two tiles off the chest, its exit two off the other side
+            at = {(int(e.x // 1), int(e.y // 1)): e.attrs.get("ug") for e in ends}
+            self.assertEqual((at.get((0, 8)), at.get((0, 12))), ("in", "out"))
+            self.assertEqual(hands, {(0, 9), (0, 11)})
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual((rep.nets["cu"].status, rep.leaks), ("connected", []))
 

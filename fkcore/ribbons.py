@@ -457,7 +457,7 @@ def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, 
          ctx):
     """The search's ribbon as belts, then its loose parts: -> (carriers, texts, summary) or a
     reason."""
-    from .route import NetJob, _route_one
+    from .route import NetJob, _route_one, _settle_leaves as settle
     n = rib.n
     reverse = mode == "reverse"
     body, tiles = {}, set()
@@ -518,6 +518,20 @@ def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, 
             sub[p.net] = p
             got_p, text = _route_one(cat, p, now2, frames, sub, box, limit, terrain, avoid,
                                      None, allow, ctx=ctx)
+            if got_p is not None:
+                # a loose belt ends pointing into no belt of the ribbon: none of its other
+                # belts (the belts of a wide net are one net, so nothing else keeps the last
+                # tile of one belt's way on, beside its consumer, from side-loading what is
+                # left onto the next: the drivers are dealt out no more), and on from the tail
+                # not back into its own. Turned where a turn is clear (``_settle_leaves``);
+                # where none is the route stands and its line says so
+                rest = [e for b2 in range(n) if b2 != b or side == "out" for e in carriers[b2]] \
+                    + [e for m, got_m in laid.items() if order[m][0] != b for e in got_m]
+                turned = settle(cat, got_p, rest, also={e.key for e in rest})
+                if turned is None:
+                    text += "; its last belt runs into a belt of the ribbon (no turn is clear)"
+                else:
+                    got_p = turned
             if got_p is None:
                 why = f"belt {b} ({rib.nets[b]}), {'to the head' if side == 'in' else 'from the tail'}: {text}"
                 ok = False

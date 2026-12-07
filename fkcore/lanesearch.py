@@ -4053,11 +4053,13 @@ def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log, far=True)
 
 
 def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), tapped=None,
-               no_stub=False):
+               no_stub=False, later=frozenset()):
     """One net's tree over ``hosts``: consumers first (forward legs from the first driver), then
     every other driver attached; ``blocked`` the job's other inserters, ``tapped`` {goal: tiles}
     where they pick; ``no_stub``: no leg squeezes the net onto one lane (a stub), for a net
-    whose goals want it on both. -> (tree, problems)."""
+    whose goals want it on both; ``later``: the goals the first leg does not go to while it has
+    another (the search's own second try, below: a first leg that closed with nothing to go on
+    from). -> (tree, problems)."""
     tree = LaneTree(grid, me, costs, table)
     # the job's other inserters, the tile ahead of every belt end (its consumer's own belt), the
     # other nets' belt ends and the ends of the goals this net has no part in
@@ -4172,6 +4174,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             # branch, the tap does not (5.0: a chest tapped from the end's own tile); the kernel
             # tries the targets in this order too
             targets = ways or sorted(left, key=lambda i: not isinstance(goals[i], Tap))
+            if first and later:
+                targets = [i for i in targets if i not in later] or targets
             for sp.far in _far_rungs(job, goals, targets):
                 was, got = got, _leg_clear(sp, starts, hows, targets, limit)
                 if was is not None:
@@ -4256,6 +4260,20 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             log.append(f"{name}: {', '.join(goals[i].name for i in left)} before "
                        f"{goals[j].name}")
             tree, left, problems = got, [], []
+    if left and problems and not first and alone and not job.rates and not seeded \
+            and order[0] not in later and set(left) - later:
+        # the first leg closed at the nearest belt end with nothing to go on from (a chest two
+        # tiles from a row's own belt: one hand, two belts, no straight to cut a splitter into,
+        # and ``_unstick`` has no later leg to take up): the net once more with that end not the
+        # first leg's, so it is branched to off the belt to another; kept where it reaches all
+        log2 = []
+        tree2, probs2 = _route_net(grid, job, me, hosts, met, costs, limit, log2, table,
+                                   blocked, tapped, no_stub, later | {order[0]})
+        if not probs2:
+            log.append(f"{name}: {goals[order[0]].name} not first (nothing to go on from "
+                       f"after it)")
+            log.extend(log2)
+            return tree2, probs2
     alone = not hosts or not tree.rides
     if job.rounds and not first and not problems and alone and not job.rates and not seeded:
         # 5.0 step 1c: the consumers' tree looked at again before any other driver attaches

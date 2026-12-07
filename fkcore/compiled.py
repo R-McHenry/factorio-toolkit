@@ -96,8 +96,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.1: the hand-only tap looks as far as a long hand reaches (a belt three tiles off a
 #: machine), where W9's window stopped at a short hand's; 5.0-w16.2: a plain net's drop
 #: loads are counted on the lanes the drops hold in the tree as it stands (a belt turned into
-#: a drop-fed belt moves the drop's lane), so a chest's hands spread over both lanes again
-ROUTER = "5.0-w16.2"
+#: a drop-fed belt moves the drop's lane), so a chest's hands spread over both lanes again;
+#: 5.0-w16.3: a first leg that closes with nothing to go on from is searched again with that
+#: end later (burner_row's fuel), and a ribbon's loose belt ends pointing into no belt of the ribbon
+ROUTER = "5.0-w16.3"
 
 
 def store_dir(out):

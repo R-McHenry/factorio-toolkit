@@ -2069,3 +2069,63 @@ an archive of each item's commit: the first went red at W5 (`1f89f46`), the seco
   an earlier one's, may be laid differently (a drop on the other lane, a tunnel under the
   chest) and read a higher rate; a test that pins the carriers of such a net moves with it.
   Not seen in the bench.
+
+### Group 7: four tests built on what the old engines laid
+
+Four causes, two of them router faults (fixed in the code), two tests pinned to what is gone.
+`compiled.ROUTER = "5.0-w16.3"`. No kernel change; nothing new for W17 (both code changes sit
+outside the kernel's leg).
+
+- **`test_burner_row`: `fuel: nowhere to start from` (a router fault, confirmed; fixed in
+  `fkcore/lanesearch.py`).** Not new in the lane search: main says the same line for this net
+  ("hub 3,7 S (the lane search: fuel: nowhere to start from)") and the hub engine laid it, 17
+  belts. With the hub gone the failure showed. The cause: the first leg goes to the nearest
+  end, the miner row's own fuel belt, two tiles from the chest: one hand and two belts. That
+  tree has no leaf (the belt end closes it) and no straight to cut a splitter into
+  (`_tree_starts` wants a belt, its next and the one after), and `_unstick` takes up only
+  legs after the first, so the second end had no start.
+  - `_route_net(..., later=frozenset())`: where goals are left, nothing reaches them and
+    `_unstick` did not help, the net is searched once more with the first leg's goal not the
+    first leg's (`later`), so that end is branched to off the belt to another. Kept only
+    where it leaves no problem; the log says "g0 not first (nothing to go on from after
+    it)". One more try per goal at most (the set grows), no clock.
+  - The row's fuel now: 7 belts, 2 underground ends, 1 splitter, 1 hand; connected.
+- **`test_ribbons.WideNetTest.test_two_belts_drivers_dealt_out` (a router fault, confirmed;
+  fixed in `fkcore/ribbons.py`).** The belts' ways on from the tail are lane-search routes
+  now, and a route's last belt (the one the consumer's hand picks from) points wherever the
+  leg came from. Belt 1's ended pointing into belt 0's row, so what k0's hands left was
+  side-loaded onto the other belt (d0 and d1 reached both chests), and belt 0's ended
+  pointing back into its own row (a loop). `_settle_leaves` turns such a tile only off
+  another net's belt, and a wide net's belts are one net. `_lay` now settles each loose part
+  against the ribbon's other belts (and, for a way on from the tail, its own): the last belt
+  is turned where a turn is clear; where none is the route stands and its line says "its
+  last belt runs into a belt of the ribbon (no turn is clear)" (not seen). The test is
+  unchanged and green; it holds the other-belt case, nothing holds the own-belt loop.
+- **`test_driver_side.TunnelUnderASourceTest.test_the_builder_offers_it...`: the test was
+  pinned to which of the two jobs won; the code is the intended side.** Both jobs are still
+  offered (`lanejob._plain`) and searched; the plain one costs 12.2 (7 belts, the second
+  hand's drop on the first one's belt turned past the chest), the tunnel one 17.8 (6 belts
+  and 2 ends). At W6 the plain job went round the chest and the tunnel won. Rewritten to the
+  property: both are searched, the tunnel job lays the tunnel and the plain none, what
+  stands is the cheaper of the two by the search's own cost (its ends and belts counted
+  against that job's), two hands beside the chest, connected with no leak; the tunnel's
+  tiles are asserted only where the tunnel is the one kept.
+- **`test_route_cycle`: rewritten; its subject is deleted.** It mocked `route._route_one` to
+  make two nets block each other and counted the unit's passes and the group try's orders.
+  W10 deleted the group try, W12 the passes, and W16's `_route_in` does not call
+  `_route_one` for a plain net, so the mock did nothing and all three nets routed (the side
+  join is a real route, not a fault). What stands in its place is the negotiation, so the
+  file now holds that on `unitroute.negotiate` with a made-up search: two nets with one way
+  each, the same one, in every order of the unit: the earlier keeps it, the other fails with
+  its search's reason, no clash is left, the rounds stay within `NEG_ROUNDS`, a round takes
+  a net once, the net out of their way is searched once in the rounds, and the searches stay
+  under a bound that does not depend on the order.
+- Ran: `test_burner_row` 6, `test_route_cycle` 2, `test_driver_side` 16, `test_ribbons` 21:
+  green (3.3 s). Bench `--short`: 14/20 at full rate, roots 6 design-bound and 1
+  router-bound, before and after; `--diff` 0 jobs changed.
+- What the test stage should show: the four named failures gone (`test_route_cycle` under
+  its new test names; the old name is a `gone` note until the table is retimed). Every unit
+  key changes with the ROUTER line. A net that failed with "nowhere to start from" may
+  route now (tally: fewer unrouted, none more). A ribbon line may carry the new "runs into a
+  belt of the ribbon" note; a test that pins the heading of a ribbon's last loose belt
+  beside its consumer moves with the turn.
