@@ -5943,9 +5943,12 @@ def seal_checks(flat, lay, cat):
         if path in flat.insts and path in flat.sealed:
             try:
                 shape = frame_shape_of(flat, lay, path, cat)
-                claim = claim_shape_of(flat, lay, path, cat)
             except Exception:
                 continue
+            try:
+                claim = claim_shape_of(flat, lay, path, cat)
+            except Exception:
+                claim = shape                     # no claim to read: its hull judges its own too
             boxes[path] = shape.box
             shapes[path] = shape
             claims[path] = claim
@@ -6017,6 +6020,11 @@ def seal_checks(flat, lay, cat):
                 out.append(f"crosses-frame      {key} ({net}) stands inside sealed module {path}: a net "
                            "crosses a sealed frame only at a port's edge")
             elif mine and not within:
+                # 5.0: a unit's own nets are searched in its claim (``claim_shape_of``), and the
+                # hull is the last build's: a unit laid anew on other routes with its inside
+                # unchanged (other hands buildable, a router upgrade, --cost) stands in its
+                # claim but not in that hull, and every such carrier was a false line for one
+                # build (the hull it records now is the next build's). So the claim judges it
                 out.append(f"crosses-frame      {key} ({net}) belongs to sealed module {path} but stands "
                            "outside its frame")
     return out

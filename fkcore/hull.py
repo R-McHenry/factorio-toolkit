@@ -91,8 +91,17 @@ def read_frames(design):
 
 
 def _design_of(flat):
+    """The design file ``flat`` was read from, or None: no path, or a path that is no file (text
+    parsed under a made-up name such as ``t.fk``). 5.0: such a Flat has no ``out`` folder: it
+    used to read and write ``out/frames.json`` under the process's working directory, so one
+    build's hulls were read by any later build that named an instance alike (the tests' ``ga``:
+    a hull from routes laid by another router or other hands, and ``seal_checks`` then said the
+    new routes cross the frame)."""
     path = getattr(flat, "path", None)
-    return os.path.abspath(path) if path else None
+    if not path:
+        return None
+    path = os.path.abspath(path)
+    return path if os.path.isfile(path) else None
 
 
 # -- the fingerprint ------------------------------------------------------------------------------

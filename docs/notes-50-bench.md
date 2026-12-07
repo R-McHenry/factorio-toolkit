@@ -836,3 +836,140 @@ changed, 2.8 -> 3.0 s. The 82-build tally was not run again.
 Still open: `lanes.reach` and the throughput model are not in the route step for any status;
 a held fluid net is not judged there; a leak between two committed routes blames by
 `_standing`'s order as before.
+
+## The twin tests' order leak (branch `claude/router50-twinleak`)
+
+Cut from main `5d9bf03`. Code and tests in `bb976e5` and, after a review, `b7b6289`; this
+section and `docs/notes-50-globals.md` in the commits after each. Not merged, not pushed.
+
+### What it was
+
+`python -m unittest tests.test_circuit_stack tests.test_compile_once` does not fail by itself:
+40 runs of the pair and 40 of `test_compile_once` alone on `5d9bf03` were all green.
+`test_circuit_stack` builds with no store and leaves nothing. The two twin tests
+(`test_a_twin_takes_the_first_ones_routes`, `test_a_twin_turned_180_...`) fail in the **first
+process after** a one-process run of the router modules, alone or with any module before them,
+and that run then heals the fault, so the next one passes. Reproduced every time as: the router
+list in one process, then `test_compile_once` in a new one. Two leaks met:
+
+1. **`fkcore.avail._snapshot`**, a module global (what the game can build now).
+   - `flow.run` reads its root's `out/avail.json` into it and left it standing.
+   - `tests/test_hands.py`'s `Codebase` installs its kit (`avail.save`), and four of its test
+     classes never put the old one back. `test_bob_inserters` left one through `flow.run`.
+   - A bare `route_layout` afterwards asks `route._sizing_hand` for the best hand the force can
+     build and gets a plain inserter (0.86/s) where the default is a fast one (2.5/s). The
+     `Gears` module then keys `fa51e5c5407dc1e1ca79` in place of `1c2813e03ea296c5f27f` (the
+     key's `sizing` part) and is laid with 30 carriers for 15.
+2. **`out/frames.json` under the working directory.** `hull.record` writes each sealed unit's
+   hull beside the design. A Flat parsed from text as `t.fk` has no folder, so the path
+   resolved against the process's cwd: the worktree root.
+   - In the router list `test_compile_once` runs right after `test_bob_inserters`, so with the
+     leaked snapshot. Its twin tests pass there (routes and hulls agree), and its own store
+     tests write the hulls of the 30-carrier routes for `ga`, `gb`, `gc` and `gz`.
+   - The next process's `test_compile_once` lays the default routes, reads those hulls for `ga`
+     and `gb` (a hull is stamped with the unit's inside, which has not changed), and
+     `seal_checks` said `crosses-frame ~gb/g/b0 ... stands outside its frame` for every carrier
+     the old hull does not hold: 14 lines in one test, 7 in the other.
+   - The same file made the twin tests fail once after any checkout that changes what the
+     router lays for that module (seen between `00d29f8` and `f20e8d7`, step 1's merge), so each
+     5.0 step's first test run in a worktree could show it.
+
+### What is fixed
+
+- `fkcore/flow.py`, `run`: the caller's `avail._snapshot` is put back on return. `bb976e5` put
+  `_notes` back too, which was a fault: the build drains the notes into its report, so the list
+  put back said the same lines again in every later build's report. `b7b6289` puts back the
+  snapshot only.
+- `fkcore/route.py`, `seal_checks` (`b7b6289`): a sealed unit's own carriers are judged by its
+  claim, the frame its nets are searched in, not by the hull the last build recorded. This is
+  the stale hull in a real design folder (below). Other nets are judged by the hull as before.
+- `tests/test_hands.py`, `Codebase.__init__`: a cleanup puts back the snapshot it replaces.
+- `fkcore/hull.py`, `_design_of`: None for a design that is not a file on disk, so such a Flat
+  reads and writes no `frames.json`. Real builds are unchanged (`test_hull`'s builds in a
+  folder record as before).
+- `tests/test_state_leaks.py` (6 tests; 4 fail on main `5d9bf03` by the count of each
+  commit's check: three of the first four, and the stale-hull one; the notes test fails on
+  `bb976e5`, whose fault it guards):
+  - a build puts the caller's snapshot back, and a bare route after it keys alike;
+  - `test_circuit_stack`, `test_hands` and `test_bob_inserters`, then the twins, in one
+    process: same key, same carriers, no seal check;
+  - a build leaves `avail._notes` empty, and a note from before it is in its report once;
+  - three twins in a real folder, built with plain inserters only and then with the default
+    hands: other keys, other carriers, no `crosses-frame` line in either build, and a carrier
+    moved out of the unit's claim is still a line;
+  - a stale `out/frames.json` in the working directory is neither read nor written by a Flat
+    whose design is no file;
+  - a design that is a file still gets its three hulls.
+
+### Can a real `fk` session hit it
+
+- **The snapshot: not through `flow.run`.** Every build starts with `avail.use(root)`, so two
+  factories built in one process each read their own `out/avail.json` (none: an empty
+  snapshot). `fk stage` and `fkcore.alone` build that way. Code that calls `route_layout` or
+  `expand_factory` directly after a build in the same process did read the last build's game:
+  the tests, `tools/route_bench.py`, `tools/hourglass.py`, `tools/make_balancers.py`, and
+  `tools/route_engines.py`, which runs `flow.run` builds and test modules in one process. The
+  tally's numbers did not move with the fix (below), so no baseline was skewed by it.
+- **The hull file: yes, in another form; fixed in `b7b6289`.** In a real design folder a
+  build that lays a sealed unit on other routes without its inside changing still reads the old
+  hull for that build. Measured with `THREE` as a real `t.fk`: build 1 with plain inserters
+  only, build 2 after fast inserters are buildable gives 15 `crosses-frame` lines, build 3 gives
+  none (build 2 wrote the new hulls, but its own Resolver had read the old ones first). The
+  same happens after a router upgrade, `route --hand` or `route --cost`: anything in the compile
+  key that is not in `hull.inside_sha`. It is one build of false check lines, and a `stop_on
+  crosses-frame` script would stop on them. The fix is in the check, not the Resolver: the
+  router searches a unit's own nets in its claim (`claim_shape_of`; `route.py` 4654), so a
+  carrier of the unit's inside its claim is where the router may put it, whatever the last hull
+  was. The same three builds now give 0, 0 and 0 lines. The Resolver still reads the old hull
+  for that one build, so the keep-out of other nets and the placer's taken tiles are the old
+  hull's until the next build. Not seen to give a wrong line; one case is open by reading: a
+  parent's net laid in that build beside the unit's new carriers stands in the hull the build
+  records, and the next build with `--only stale` would say `stands inside sealed module` for
+  it. Not reproduced.
+
+### Measures
+
+- Router modules in one process, on the kernel (fkroute 0.5.3), at `b7b6289`: the 37 modules
+  of the 5.0 list (`test_bob_inserters` to `test_steiner_split_tap`) are 446 tests, OK, 4
+  expected failures, 135 s. The 458 this section gave before was from a longer module list of
+  mine and is withdrawn. The pair: 17 OK. `test_compile_once`, `test_state_leaks` and
+  `test_hands` together: 31 OK. No `out` folder is left in the worktree.
+- The modules that name `crosses-frame` or `seal_checks`, with `test_hull`, `test_frame` and
+  `test_territory` (14 modules, 143 tests, 52 s): 1 failure,
+  `test_hull.ShapeExampleTest.test_two_steps_and_the_docs_quotes`, a docs quote that fails on
+  main alike. `test_own` was left out: the checker's run hung at its `ApplyTest` with and
+  without this branch's fixes.
+- Whole suite (`unittest discover`, 2681 tests): 44 failures and 1 error on this branch, the
+  same 45 by name on main `5d9bf03` (docs quotes, `test_ports`' elaboration shas, `test_learn`,
+  `test_link` and others). None is a router module; they fail on main alike and are not this
+  track's.
+- `tools/route_engines.py --short`, against `route_engines-bea9cf7.json`: 0 nets changed, 0
+  shortfalls changed. 47 of 82 builds at full rate, 115 design-bound and 21 router-bound rows,
+  70.6 s. Against a run of unchanged main the same day: 0 and 0. Again at `b7b6289`: 0 and 0,
+  50.0 s.
+- `tools/route_bench.py --short`, against `route_bench-bea9cf7.json`: 0 jobs changed, carriers
+  and verdicts alike, 2.7 s then, 2.4 s now. 10 of 17 jobs at full rate, 20 design-bound and 3
+  router-bound rows. Again at `b7b6289`: 0 jobs changed, 2.6 s. 60 more runs while the whole suite ran in another worktree: 0 jobs changed
+  in each, so the bench does not move with load or with a neighbour's tests.
+
+### Tests changed
+
+- `tests/test_hands.py`: one cleanup added in the `Codebase` helper. No expectation changed.
+- `tests/test_state_leaks.py`: new; two tests added and `test_circuit_stack` put in the
+  one-process test in `b7b6289`. No test was weakened.
+
+### Where the task and the plan were off
+
+- The task named `test_circuit_stack` as the module that leaves the state. It leaves none. The
+  snapshot is left by `test_bob_inserters` and `test_hands`, the file is written by
+  `test_compile_once` itself while that snapshot stands, and the victim is the next process.
+- `0ff61c3` (the sizing put back) closed a real leak but not this one, as its message says.
+- Step 7 says "the per-call module globals in `route.py` become one settings object". The
+  global that caused this is in `fkcore/avail.py`, and `ribbons._UG`, `fluid_route._LAY` and
+  `_STANDING`, `lanesearch.COSTS` and `steiner._SOFT` are per-call state outside `route.py`
+  too. `docs/notes-50-globals.md` has the table.
+- `route_layout` sets eight of those before its `try:` (4243-4272), so an exception there
+  leaves them set. Read from the code, not seen in a run.
+- The session scratchpad is shared by the parallel tracks: a `bench1.json` of mine was
+  overwritten by another track's run, and its diff read as 12 jobs changed until the file's
+  date gave it away. Results belong in a folder named for the track.
