@@ -2823,3 +2823,92 @@ No exception is recorded from this group: no member is above 4.3.0 for rate's sa
   (test_hand_options, test_route_taps, test_examples_docs' carrier counts, the store-key tests
   for one-hand units, which now carry `(side, "far")`).
 - New: tests/test_far_priced.py (10 tests, 1.3 s).
+
+## Target 3: Short hands first at any belt price: driver hands
+
+Commit c1b2ba5 (ROUTER 5.0-w16.11; no kernel change: the driver offers are Python on both legs,
+fkroute stays 0.5.8). Carries on from the section above (f652a77, 050225c), which had already
+given plain-net drivers the one-long-hand rule; compact-mall stood at 149 and the roots at 5
+when this started. What was left of the group was red-chain's plastic plants.
+
+**The diagnosis, checked.** `chain/pl/p1/p`'s two plants each put out 2.13/s; their options are
+`1 fast | 2 long`. `Put.far_now` asked for ONE long hand that carries the ask, so these drivers
+kept `[short, all]`: a fast hand on the plant's far side (32.5,51.5) and seven belts round
+through the gap at y49. 4.3.0's one long hand there was 1.2/s of 2.13 (its coal row 1.57/1.60,
+router-bound). The plan's "long-hand options counted as sets" is the fix; `hands_of` was not
+needed (the previous commits put the rule in `Put.far_now` / `_offers`, which every plain driver
+reads).
+
+**What changed** (fkcore\lanesearch.py).
+
+- `_long_set`, `Put.far_now`: a set of long hands alone (one, or several side by side) that is
+  one of the machine's options and carries its ask. Such a driver is offered every hand at once;
+  the first long hand is priced at its own price plus what its set costs over the cheapest option
+  (`Put.offers`: 5.5 for the first of two long hands against 2.0 for the fast one, the second
+  2.5), against the belts the fast one would need.
+- A set is laid whole or not started: where a later hand of the set does not fit (`_route_tree`,
+  the drivers' other drops), the net is routed once more with that machine's short hands first
+  (`short=`, threaded to `_join`, `_offers`, `_reroute_drivers`; `Put.long_part`), and that tree
+  is kept where the machine then puts more on the net and no problem is added. The log line:
+  "... short hands first (its 1 long hands of a set did not fit whole: ...)". No machine is left
+  at 1.2/s for the sake of a belt count.
+- `Tap.far_now` (consumers) is unchanged: one long hand. red_a (2.83/s, `2 fast | 1 fast + 1 long
+  | 3 long`) keeps short hands first.
+- The unit key needs nothing new: an end with a multi-hand option already names its option list
+  (`route._options_part`), and an all-long option in the list carries the flow by construction.
+
+**Numbers** (single builds, tools of the scratch folder: one.py / cmp2.py; belts + underground
+ends + splitters, hands apart):
+
+| example | 4.3.0 | before | after | short rows / router-bound lines, before -> after |
+|---|---|---|---|---|
+| red-chain | 645 + 99 hands | 653 + 103 | 640 + 105 | 6 / 2 -> 6 / 2 (the two named `chain/ga/*/k` roots) |
+| plastic-cell | 75 + 14 | 74 + 17 | 71 + 18 | 0 / 0 -> 0 / 0 |
+| library-lines | 117 + 32 | 118 + 32 | 114 + 32 | 0 / 0 -> 0 / 0 |
+| compact-mall | 151 + 53 | 149 + 53 | 149 + 53 | 1 / 1 -> 1 / 1 |
+| shape | 81 + 11 | 83 + 11 | 83 + 11 | 1 / 1 -> 1 / 1 |
+| mall, steam, early-mall, busbase, layout | | 79, 10, 78, 465, 19 | the same | 0 / 0 each |
+
+Members:
+
+- red-chain `chain/pl/p1/p`, `chain/pl/p2/p`: 16 + 2 hands -> 10 + 3 hands each (4.3.0: 9 + 2);
+  their `c` nets stay 3 + 2 (4.3.0: 6 + 2). The cell is 13 carriers against 4.3.0's 15, with
+  plant 2 on two long hands over the coal belt (2.4/s for its 2.13) where 4.3.0 had one (1.2/s).
+  No short row on p1 or p2. `coal_` 14 -> 13 with it.
+- plastic-cell `line/0/p` 8 + 1 -> 5 + 2 (the other three cells were 5 + 2 already).
+- library-lines `ore_|fuel` 34 -> 30 (4.3.0: 33): the one that was left above in the section
+  above is under now.
+- compact-mall: unchanged at 149 (done line: at or under 151).
+
+Examples above 4.3.0 among the ten built: shape only (+2, `m/g`, no hand in it: see above). No
+exception is recorded from this group: red-chain is under 4.3.0 at a higher rate than 4.3.0
+gave, so there is no rise to excuse.
+
+`python tools\route_bench.py --short`: 14/20 jobs at full rate, 6 design-bound roots, 0
+router-bound, as before.
+
+**Tests.** tests\test_far_priced.py (11 tests, 1.3 s, green):
+`test_a_driver_that_puts_out_more_takes_the_short_hands_first` pinned the old behaviour (2/s
+driver -> a fast hand and the belt round the wall); it is now
+`test_a_driver_two_long_hands_serve_takes_the_set_side_by_side` (two long hands, no belt off
+the row, carried >= flow, nothing short) and
+`test_a_long_set_that_does_not_fit_whole_is_not_started` (room for one long hand only: the
+retry lays the fast hand, carried >= flow, the log says so).
+
+**Left open / to know.**
+
+- The suite and the tally were not run (the rule of this stage). Only ten examples were built
+  one by one: red-chain, compact-mall, plastic-cell, mall, library-lines, shape, steam,
+  early-mall, busbase, layout. The other 22 and the router-bound root count over the whole
+  tally (5 before this) are for the test stage. Tests that may pin a fast hand on a driver of
+  1.2 .. 2.4/s where two long hands are now cheaper: the same families as named above
+  (test_hand_options, test_route_taps, test_examples_docs' carrier counts).
+- The set is chosen leg by leg: the first long hand is taken for the belts it saves, and the
+  second is then joined wherever it fits, at any belt price. Where the second hand fits only
+  with a long belt of its own the result is two long hands plus that belt, not the fast hand
+  the short-first try would have laid. Not seen in the ten examples; the whole-set price is not
+  searched as one.
+- Hands go up where a set replaces a fast hand (red-chain +2, plastic-cell +1): target 3 counts
+  carriers, and route_done prints inserters apart with the rates.
+- Consumers with an all-long option of several hands (red_a's `3 long`) are not offered it at
+  once; that would need the same whole-or-not-started retry in `_fill`.
