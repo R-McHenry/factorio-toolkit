@@ -1172,14 +1172,19 @@ def _end_options(cat, net, key, side, rect=None):
 
 
 def _options_part(cat, net, key, side, rect):
-    """What the compile-store key says of one machine end's hands (``unit_parts``): its flow and
-    option list, or None where the end takes one hand whatever it is (no flow known, or every
-    option one hand of the same types as with none: such a unit keys as before)."""
+    """What the compile-store key says of one machine end's hands (``unit_parts``): its option
+    list, or None where the end takes one hand whatever it is (no flow known, or every option
+    one hand of the same types as with none: such a unit keys as before). The flow itself is
+    named only where the search reads it past the options: no set meets it (every hand that
+    fits is laid, and the report gives the flow), or a machine puts out more than a lane
+    carries (its drops are spread by their share of it, ``Put.share``). Two units whose flows
+    differ and whose options are the same are laid the same, and stay twins."""
     opts, rates, _prices, flow = _end_options(cat, net, key, side, rect)
     if flow is None or (opts and all(o.count == 1 for o in opts)
                         and {n for o in opts for n, _c in o.hands} == set(rates)):
         return None
-    return (side, round(flow, 6), [o.hands for o in opts])
+    read = not opts or (side == "out" and flow > _lane_cap(cat) + 1e-9)
+    return (side, [o.hands for o in opts], round(flow, 6) if read else None)
 
 
 def _sizing(flat, cat):
@@ -2078,9 +2083,15 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
     Nothing counts a machine's hands or names their type beforehand. Where no option fits, what
     fits is laid and the report says what it carries, the cheapest option that would have met
     the flow, and what stood in its way. The hands of the nets on the same machine that are
-    not laid yet keep their tiles (``_leave``); where this net cannot fit otherwise it takes
-    them and says so. A machine's drops spread over both lanes where one lane cannot take its
-    flow (``LaneJob.cap``).
+    not laid yet keep their tiles (``_leave``: taps and drops); where this net cannot route or
+    meet an end otherwise it takes them and says so. A machine's drops spread over both lanes
+    where one lane cannot take its flow (``LaneJob.cap``).
+
+    The search runs once in the common case. A machine left short by short hands first
+    (``SETTINGS`` far row "last") whose options hold long hands is searched again with both
+    rows priced in one search, and then with its ``FAR_TRIES`` cheapest options one at a time
+    (the fill lays a set a leg at a time, and short hands laid early can stand where the set
+    that fits wants long ones); each is kept where the ends lack less.
 
     ``fit``: not used any more (the hands that fit are laid in one pass). ``straight``: no turn
     (``LaneJob.straight``). ``both``: the belt carries the net on both lanes and every belt end

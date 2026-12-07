@@ -130,6 +130,14 @@ class BulkTest(_Fresh):
             self.assertEqual(route._link_k("x", need=9.61), 4)
             self.assertEqual(route._link_k("x", need=40.0), 16)
 
+    def test_a_link_asked_more_than_fits_lays_what_fits(self):
+        # what replaces the cap: a link's hands stand between its two machines, a tile each, so
+        # two 3x3 machines a tile apart hold three whatever the count asks
+        from fkcore import lanesearch as ls
+        got = ls.hand_link((0, 0, 3, 3), (4, 0, 7, 3), lambda q: True, k=16,
+                           hands=("fast-inserter",))
+        self.assertEqual(sorted(mv[0] for mv in got), [(3, 0), (3, 1), (3, 2)])
+
     def test_a_bulk_hand_of_one_counts_in_the_fast_inserter(self):
         # at a bulk hand of 1 a bulk inserter moves what a fast one does: no reason to lay it
         route._HAND_SIZE = (1, 1)
