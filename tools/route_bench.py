@@ -367,9 +367,11 @@ net a: src -> dst
     # consumers, one net from every producer to every consumer). The seconds were chosen first
     # (8, the bench's dearest job), then the size to fit them: 10 producers at 2/s to 10
     # consumers 20 tiles away is 20/s, more than one belt carries, so only a route two belts
-    # wide somewhere meets it. Routed as every other job is, with no word on the call
-    # (``m2m=True`` lays it at full rate in 0.5 s; without it one trunk carries 13.5/s and the
-    # shortfall report names the lane): the job for the width rung (W14).
+    # wide somewhere meets it. Routed as every other job is, with no word on the call: one
+    # trunk carries 13.5/s, and the short line names the lane and says what the width rung,
+    # which is off, would do ("width 2 fits and would meet it": the rung is tried, judged and
+    # undone; with ``Ladder(width=Choice("auto"))`` it is laid, 20 of 20/s). The job for the
+    # width rung (the finish, W14).
     Job("hourglass", "an hourglass: 10 producers to 10 consumers, 20/s (above one belt)", 8,
         "".join(f"p{i} = Chest<requester, item=iron-plate, rate=2/s> @(0, {2 * i})\n"
                 f"c{i} = Chest<provider, rate=2/s> @(20, {2 * i})\n" for i in range(10))

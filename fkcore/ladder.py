@@ -5,8 +5,8 @@ step 7; the survey behind it is docs/notes-50-globals.md).
 searched and put back afterwards: the hands, the sizing, the prices, the ribbon tiers, the soft
 ground of a negotiated round. ``route_layout`` makes one and every router function is handed it
 (``ctx``, keyword only). Nothing is saved and restored: a derived context (other prices for one
-search, the soft ground of one round, one net's sizing taken out) is a copy made by ``priced``,
-``softened`` or ``without_taps``, and the caller's own stays as it was.
+search, the soft ground of one round) is a copy made by ``priced`` or ``softened``, and the
+caller's own stays as it was.
 
 ``Ladder`` holds the choices the effort ladder will climb for one scope: ``hands`` (a
 ``handopts.Settings``: each inserter type, the far row, the count), and one ``Choice`` each for

@@ -127,6 +127,8 @@ WIDTH = {"": Ladder(width=Choice("auto"), effort=8)}
 def measure(name, cat, gap=GAP, router="width"):
     """One row of the table, as a dict. ``router``: "width" (the width rung on) or "today"
     (the defaults: width off)."""
+    if router not in ("width", "today"):
+        raise ValueError(f"router is width or today, got {router!r}")
     flat, lay, bounds, blocked, mid = build(name, cat, gap)
     t0 = time.time()
     r = route.route_layout(flat, lay, cat, bounds=bounds, blocked=sorted(blocked),

@@ -60,7 +60,7 @@ class RouteSettingsTest(unittest.TestCase):
         key, laid, _checks = twin_build()
         flat, lay = placed(THREE)
         hands = ladder.Settings(far=ladder.Choice("off"))
-        r = route.route_layout(flat, lay, CAT, hand="inserter", hand_size=(2, 3), m2m=True,
+        r = route.route_layout(flat, lay, CAT, hand="inserter", hand_size=(2, 3),
                                costs={"belt": 2, "tap": 3}, ug="red",
                                ladders={"": ladder.Ladder(hands=hands)})
         self.assertNotEqual(r.compiled["ga"]["key"], key)       # the settings are in the key
@@ -87,9 +87,8 @@ class RouteSettingsTest(unittest.TestCase):
         self.assertEqual((b.taps, sorted(b.ladders)), ({}, [""]))
         # a derived context is a copy: the caller's own is untouched
         soft = a.softened({(1, 1): 2.0})
-        bare = a.without_taps("n")
-        self.assertEqual((a.soft, soft.soft, a.taps, bare.taps),
-                         (None, {(1, 1): 2.0}, {("n", "m"): 3}, {}))
+        self.assertEqual((a.soft, soft.soft, a.taps, soft.taps),
+                         (None, {(1, 1): 2.0}, {("n", "m"): 3}, {("n", "m"): 3}))
 
     def test_the_ladder_of_a_net_is_its_own_then_its_modules_then_the_builds(self):
         build_, mod, net = ladder.Ladder(), ladder.Ladder(effort=5), ladder.Ladder(effort=7)

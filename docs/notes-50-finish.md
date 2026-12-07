@@ -1450,3 +1450,154 @@ job gained rate: no climb is kept on the bench as it is.
   against 5.0-w12 would be a finding (a climb is kept only where the unit judge's rate rises).
 - `tests/test_shortfall_rows.py`, `tests/test_route_done.py`: expected green (the rows keep
   their verdict; `reason_of` falls back on it).
+
+## W14
+
+Width and tier: flow above one belt by augmenting legs of the lane search; `m2m`'s search out.
+
+### What was built
+
+- `fkcore/lanesearch.py`: `_augment(grid, belts, cut, lane, sources, taps, hands, costs, table,
+  limit, banned, clear, winding)`, one leg of the lane search (`_leg`: the kernel's
+  `lane_astar`, or `_leg_py`) from every start at once to the nearest end, on a run-tree of
+  its own over the net's laid carriers. A start is a split of a straight belt upstream of the
+  cut (`_split_plan`: the splitter gets the output priority on the run's side) or a new drop
+  from a driver with supply left; an end is a merge splitter into a straight belt downstream,
+  a side-load onto a lane nothing feeds, or a new tap. `Cut` holds the two sides. `_straights`
+  finds the belts a splitter may stand on; with `winding` an end may also be a belt that runs
+  on into a turn. `AUG_TRIES`, `_run_plan`, `_aug_run`.
+- `fkcore/m2m.py` (about 420 lines, was about 1,500): the measure and the loop, no search.
+  `spec_of`, `Net` (a net's carriers by key with the runs laid, `version`), `Measure` (the
+  max-flow on lanes, the net by the game's rules, the cut as a `lanesearch.Cut`; solved once a
+  state of the net), `augment` (runs added while the max-flow rises, then while what the
+  consumers get by the game's rules rises; strict ends first, winding ends only once those
+  raise nothing more), `report` (the `MAXFLOW` line).
+- `fkcore/ladder.py`: rungs 5 and 6 are built (`BUILT = 6`, `WOULD = (5, 6)`, `Try.label`).
+  With the rung on, its tries are laid and kept by the unit judge like any rung's. With it
+  off the climb stops as before (`design at rung 5`) and the line says what the rung would
+  do: the tries are laid, judged and undone (`would_do`), at most `effort` of them a unit:
+  "width 2 fits and would meet it (13.50 -> 20.00/s)", "... would carry x of y/s", "... would
+  not help (why)", "it lays nothing (why)", "it has no move here (why)". A later off rung
+  follows after "; tier is off: ...".
+- `fkcore/route.py`, in `climb_unit`: `widen(net, mode, told)` (the ground with the other
+  nets' carriers blocked, `m2m.Measure`, `m2m.augment`; a fixed width 2 caps the narrowest
+  cut at two belts; a repeat on unchanged carriers is skipped) and `faster(J, net, mode,
+  told)` (`tiers.ask`, the carriers renamed in place); `acts` returns them for rungs 5 and 6.
+  A ribbon, a seeded net and a lane pair are refused by both. The `MAXFLOW` line is reported
+  for a net whose `routed` line carries "; ladder rung 5".
+- `fkcore/tiers.py`: `ask(lg, required, cat, entities, allow, required_edge)`: per carrier of
+  one net, the slowest tier that carries what is asked of it.
+- `fkcore/compiled.py`: `ROUTER = "5.0-w14"`.
+- `tools/hourglass.py`: the bench on the one router, `router="width"` (`Ladder(width=auto,
+  effort=8)`) or `"today"` (defaults); `tools/hourglass_live.py`, `tools/hourglass_png.py`
+  follow.
+
+### The hourglass, width auto (by the game's rules; 2.1.25's figure in brackets)
+
+8to8 6.4 (6.4), 16to16 22.4 of 22.4 (21.5), 16to4 8.8 (8.8), 4to16 8.8 (8.8), uneven 9.2
+(9.2), wall 12.0 (12.0), 24to24 48.0 of 48 (44.5), 32to16 63.0 of 64 (61.5), 32to32 64 of 64.
+Seconds on a loaded laptop: 0.1 to 0.9 for the first six, 24to24 7 to 10, 32to16 16 to 19,
+32to32 9 to 13. Almost all of it is `throughput.solve` on the growing net, once a run tried.
+At the defaults 16to16 lays one trunk (14.5/s) and 24to24 15.0/s, with the would text.
+
+### Deleted
+
+- `m2m.route`, `_Ctx`, `_Net`, `_Run`, `_improve`, `LeftTap`, `_EndTap`, `_drop_side`,
+  `_path_plan`, `_splitter`, `_belt`, `_away`, `_straights` (m2m's).
+- `route._mark_m2m`, the m2m branch of `_route_in`, `NetJob.m2m`, the `m2m` parameter of
+  `route_layout` and `route_ctx`, `RouteCtx.m2m`, `RouteCtx.without_taps`, `m2m` in the
+  store's settings.
+- `flow.py`'s `m2m=` (the `--m2m` flag), its mention in `agent/docs/TOOLKIT.md`, the m2m wrap
+  in `tools/route_engines.py`.
+- `tools/hourglass.py`: `lay_balancer`, `_Laid`, `_groups`, `_rect`, `--left`, `--balancer`
+  (the left-lane version and the balancer laid at the waist both stood on the tree search
+  that fed them). `balancer_plan`, `balancer_reach`, `balancer_layers` stay (a plan only).
+
+### Left undone, and why
+
+- **The augmenting run is not a move inside `LaneTree`.** The spec names "merge-splitter
+  attach, splitter priority, reach modes" in lanesearch.py. What is built is a leg of the lane
+  search on a run-tree of its own, over the net's carriers as entities: the merge and the
+  priority are in the plan `_augment` returns (`_split_plan`), not in `_attach` or
+  `LaneTree.entities`, and `goals_ok`'s reach modes are unchanged. The climb works on laid
+  entities (snap, lay, judge, undo), so this was the short way to one search; the cost is
+  that a growth over a widened net starts from its entities and was not tried.
+- **`test_smelter_array`'s line does not read "would meet it".** Read by a one-off script
+  (the test file was not run): 48.0 furnaces' worth and 4 short as before, and
+  `ore_` reads "width is off (a second belt is the next rung): it lays nothing (no run
+  added ...); tier is off: tier red fits and would not help (15.00 -> 15.00/s)"; `plates`
+  reads "width is off ...: it lays nothing (... stopped: no start or no target)". The 25th
+  furnace of a column is short at the template's own lanes (a column's ore lane and its plate
+  lane hold 7.5/s; `fuel`'s row names `smelt/out0u0.L` at capacity), which no second belt and
+  no faster router belt reaches. The done-when's text is not met and was not forced. One
+  thing not looked into: `m2m.spec_of` gives `ore_` a demand of 7.5/s (one lane a port)
+  where the net carries 15.
+- **32to16 is 63.0 of 64**, above 2.1.25's 61.5, not the demand.
+- **The dry run of an off rung costs what a real try costs.** `hourglass` on the bench went
+  from 0.27 s to about 0.7 s for its one would text; 24to24 at the defaults takes as long as
+  with width on (10 s), all of it to say "width 2 fits and would carry". On a unit with many
+  router-bound roots above a belt this is `effort` widen-and-judge rounds.
+- `_improve` (m2m's pass that took runs up again) is gone with nothing in its place: the
+  figures above are without it.
+- The kernel is unchanged (0.5.7). Its sink kinds for `LeftTap` and `_EndTap` have no caller
+  now (W16/W17).
+- `docs/DESIGN-M2M.md` and the release notes still describe `route --m2m`; history, not
+  edited.
+
+### Python-only moves (for W17)
+
+- `lanesearch._augment`'s set-up (starts, goals, `_aug_run`) is Python; its search is `_leg`,
+  the kernel's where it is present.
+- `m2m.Measure` and `m2m.augment` (the loop; `maxflow.solve`, `throughput.solve`).
+- `ladder.climb`'s `would_do`; `route`'s `widen` and `faster`; `tiers.ask`.
+
+### Tests
+
+- `tests/test_m2m.py` rewritten on the one router with width on. Kept in substance: reach,
+  max-flow against demand, the waist, no belt into a splitter's side, the game's-rules
+  figures (now "no case under 2.1.25's"), the priority splitter, the table, 24to24, the
+  balancer as a plan, `MaxflowTest` as it was. New: 32to16; `DefaultTest` (width off: one
+  trunk and the would text; a width above 2 is a ribbon with and without the rung);
+  `GoneTest` (no search in m2m.py, no m2m switch in route or flow); `AugmentTest` and
+  `NetTest` on a belt laid by hand. Deleted: `LeftTest` (the left-lane version is gone),
+  `test_every_case_through_a_balancer` (`lay_balancer` is gone), the tests of `_improve`,
+  hub side-loads and `m2m=True` gating (the things they tested are gone). 29 tests, 30 s.
+- `tests/test_ladder.py`: `next_rung` goes at rungs 5 and 6; the off-rung texts; width on
+  lays a second belt where one is full; a fixed width is the most the net gets; tier on lays
+  a faster belt. `test_a_rung_that_is_on_with_no_move_yet_stays_the_routers` is replaced (the
+  rungs have moves now). 23 tests.
+- `tests/test_native.py`: `test_m2m_left_taps`, `test_m2m_end_taps`,
+  `test_m2m_hub_runs_native` and `_m2m_case` deleted (`LeftTap`, `_EndTap` and the hub are
+  gone). 17 tests.
+- `tests/test_state_leaks.py`: `m2m=True` and `without_taps` taken out of two tests.
+- Run: those four files, green. Nothing else. `tests/test_route_done.py` names `LeftTap` and
+  `m2m.route` in a fixture of its own text; not changed, not run.
+
+### Bench
+
+`python tools\route_bench.py --short`. Before (d03953d): 20/20 routed and connected, 14/20 at
+full rate, roots 6 design-bound and 1 router-bound (`mall_cell` pipeo), 6.2 s. After: the same
+counts and the same carriers (row12 165, mall_cell 156, module_8ports 200, crossing 185,
+hourglass 76); `hourglass` reads "ladder: design at rung 5; width is off (a second belt is
+the next rung): width 2 fits and would meet it (13.50 -> 20.00/s)", 0.7 s of its 8 s. The
+laptop was loaded for the after runs (10.1 to 12.8 s); d03953d from an archive beside it, the
+same minutes, took 11.0 and 11.7 s against 11.1 s, with `mall_cell` at 4.6 s in both.
+
+### What the test stage should show
+
+- Every unit key changes (`ROUTER` 5.0-w14). At the defaults no carrier and no rate should
+  move against 5.0-w13: both rungs are off and a dry try is undone.
+- `short` lines whose climb stops at rung 5 are longer: "width is off (a second belt is the
+  next rung): <what it would do>", and "; tier is off: ..." where width would not meet it. A
+  test that pins the old text ("width is off (a second belt is the next rung)" and nothing
+  after) moves by that.
+- `test_smelter_array`: `test_a_25th_per_column_starves` expected green (it pins the rates
+  and `routed.report`, not the route's short line); the line reads as under "Left undone".
+- The tally and the suite take longer where roots stop at rung 5 above a belt (a dry try
+  each, to `effort` a unit). How much is not known; a job over its budget for that reason
+  would be a finding against the dry run.
+- Anything that passes `m2m=` to `route_layout`, `route_ctx` or `flow`, or reads
+  `NetJob.m2m`, fails with a TypeError or AttributeError: none is left in `fkcore`, `tools`
+  or the four test files; other tests were searched by name only (`grep m2m`), not run.
+- `tools/route_done.py`'s list still names `_mark_m2m`, `LeftTap` and `m2m.route`: all three
+  should now count as gone.

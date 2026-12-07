@@ -13,7 +13,7 @@ How it counts: the router's engine entry points are wrapped from outside (fkcore
 the tile-state tree (``_tree_job``, forward or reverse), the tile-state hub (``_hub_search``), the
 lane search (``_lane_job``: every lane job, built by ``fkcore.lanejob``; a pair, a wide net and a
 pin are its too since the finish's W4, when ``pairs.route_lanes`` went), direct hands
-(``_direct_rest``), ``m2m.route``, ``ribbons.route``,
+(``_direct_rest``), ``ribbons.route``,
 a seed (``_route_seeded``) and growth over what stands (``_grow_net``). Each call is an event: routed, failed
 (it searched and found nothing, with its reason) or not applicable (the net is not its shape,
 with the reason). A net's tries are grouped by the outermost ``_route_one`` (or a ribbon, seed or
@@ -341,9 +341,9 @@ def _label(events):
 # -- the hooks ------------------------------------------------------------------------------------
 @contextlib.contextmanager
 def hooked(rec):
-    """Wrap the engine entry points of fkcore.route, pairs, m2m and ribbons; undo on exit."""
+    """Wrap the engine entry points of fkcore.route, pairs and ribbons; undo on exit."""
     sys.path.insert(0, ROOT)
-    from fkcore import m2m, ribbons, route
+    from fkcore import ribbons, route
     saved = []
 
     def wrap(mod, name, make):
@@ -502,7 +502,6 @@ def hooked(rec):
     wrap(route, "_direct_plan", direct)
     wrap(route, "_direct_rest", direct)       # 5.0 step 2: links for the old engines
     wrap(route, "_straight", straight)
-    wrap(m2m, "route", plain("m2m"))
     wrap(ribbons, "route", ribbon)
     try:
         yield rec

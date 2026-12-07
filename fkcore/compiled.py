@@ -87,8 +87,12 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: net's turn in a round is the cheapest of the routes known for it (over priced ground, on the
 #: other nets' routes as hosts, remembered), a tunnel pays under another net's tunnel, only
 #: the nets that still clash are laid again on hard ground, a net takes back a route known
-#: for it with the nets in its way laid again where the unit gets cheaper
-ROUTER = "5.0-w13"
+#: for it with the nets in its way laid again where the unit gets cheaper; 5.0-w13: the ladder's
+#: climb per unit (rungs 1 to 4); 5.0-w14: no ``route --m2m`` (a many-to-many net above a lane is
+#: laid by the lane search like any other), the ladder's width and tier rungs where a
+#: designer turns them on (runs added by the lane search, a faster tier on the carriers asked
+#: more than theirs carries)
+ROUTER = "5.0-w14"
 
 
 def store_dir(out):

@@ -217,7 +217,7 @@ of the build script, or in `--with 'route ...'`:
   belt runs on, where a splitter halves; `fk rates` shows both as laid. Nets searched with a
   `carry` price run in Python, not the kernel: slower on a large level.
 - `--ug red|blue|turbo` (default `any`, the fastest tier the network can build) for tunnels;
-  `--pipe copper`; `--m2m` (a many-to-many net as runs above one lane); `--hand any` (the lowest
+  `--pipe copper`; `--hand any` (the lowest
   hand the network can build; `hands minimize` raises only the connectors whose flow needs more).
 - `--compiled no`, `--store DIR`, `--reuse-lab`: the compile store (chapter 11).
 
