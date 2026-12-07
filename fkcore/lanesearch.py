@@ -1882,7 +1882,7 @@ def _leg_native(sp, starts, targets, limit):
     return [(tuple(p), how) for p, how in path], i, gs
 
 
-def _leg_clear(sp, starts, hows, targets, limit=60000):
+def _leg_clear(sp, starts, hows, targets, limit=60000, alone=False):
     """``_leg``, refusing a path that runs over its own start's inserter (a drop's hand tile is
     not laid until the leg is: the mall's mall_out looped back over it, a belt and an inserter
     on one tile). Such a start is dropped and the leg searched again; the kernel and Python
@@ -1891,10 +1891,9 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
     leg out of it that turns back over that half laid a belt and a splitter on one tile
     (redgreen's iron once template frames were ground)."""
     starts = list(starts)
-    while starts:
-        got = _leg(sp, starts, targets, limit)
-        if got is None:
-            return None
+
+    def over(got):
+        """Whether the leg ``got`` runs over what its own start holds."""
         path = got[0]
         how = hows.get(path[0][0], ())
         held = None
@@ -1910,11 +1909,35 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
             goal = sp.goals[got[1]] if got[1] >= 0 else None
             picked = goal.pick([p[:4] for p, _m in path], sp.tree, sp.have.get(got[1]),
                                far=sp.far) if isinstance(goal, Tap) else None
-            if held in tiles or (picked and held in {g[0] for g in picked[0]}):
-                starts = [s for s in starts if s[0] != path[0][0]]
-                continue
-        return got
-    return None
+            return held in tiles or bool(picked and held in {g[0] for g in picked[0]})
+        return False
+
+    while starts:
+        got = _leg(sp, starts, targets, limit)
+        if got is None:
+            break
+        if not over(got):
+            return got
+        starts = [s for s in starts if s[0] != got[0][0][0]]
+    if len(starts) < 2 or not alone:
+        return None
+    # 5.0 integ: the search from every start at once found no leg, which does not say that no
+    # start has one. A leg is refused at its end when it runs over itself (``_tiles_apart``),
+    # and by then the states it went through are closed to every other start: one start's
+    # cheap loop hides another's clean leg (redgreen's gear kept off a box, its cable net
+    # standing: the legs out of the west halves looped back over themselves through the row
+    # of assemblers, and the east half's leg went the same way after them). Each start on its
+    # own, the cheapest leg kept; the first of equals, in the starts' order
+    # (``alone``: asked for where no leg means the net is not routed, the tree's own legs
+    # in ``_route_net``; every start costs a whole search where there is none, and the fill's
+    # one more hand or a branch looked at again end that way as a rule: bench sink_bound
+    # 0.3 -> 1.8 s with it everywhere)
+    best = None
+    for s in starts:
+        got = _leg(sp, [s], targets, limit)
+        if got is not None and not over(got) and (best is None or got[2] < best[2] - 1e-9):
+            best = got
+    return best
 
 
 def _leg(sp, starts, targets, limit=60000):
@@ -3101,7 +3124,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             # tries the targets in this order too
             targets = ways or sorted(left, key=lambda i: not isinstance(goals[i], Tap))
             for sp.far in _far_rungs(job, goals, targets):
-                was, got = got, _leg_clear(sp, starts, hows, targets, limit)
+                was, got = got, _leg_clear(sp, starts, hows, targets, limit, alone=True)
                 if was is not None:
                     # the short rung ran past a machine to a belt end: the long rung's tap on
                     # the way (no dearer a path) is taken first, or the belt would close with

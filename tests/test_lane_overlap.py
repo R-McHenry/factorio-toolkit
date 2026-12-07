@@ -9,6 +9,7 @@ taps and machine drivers, rounds on."""
 import random
 import time
 import unittest
+from unittest import mock
 
 from fkcore import lanesearch as ls
 from fkcore.steiner import Grid, Tree
@@ -107,6 +108,55 @@ class NoSelfOverlap(unittest.TestCase):
         tree.succ[(2, 1, 1, 0)] = ("step", (1, 1, 2, 0))   # back over the half at (1, 1)
         tree.touch()
         self.assertEqual(tree.overlaps(), [(1, 1)])
+
+
+class EveryStartAlone(unittest.TestCase):
+    """5.0 integ: a leg is refused at its end when it runs over itself, and the states it went
+    through are then closed to the other starts: the search from every start at once finding
+    nothing does not say that no start has a leg. ``_leg_clear`` then asks each start alone
+    (redgreen's gear kept off a box: tests.test_footprint ``test_net_line_avoid``)."""
+
+    def clear(self, alone):
+        calls = []
+
+        def leg(_sp, starts, _targets, _limit):
+            calls.append([s[0] for s in starts])
+            if len(starts) > 1:
+                return None
+            cost = (alone or {}).get(starts[0][0])
+            return None if cost is None else ([(starts[0][0], -1)], 0, cost)
+        starts = [((x, 0, 1, 0, 1, 1), 2.0) for x in range(4)]
+        with mock.patch.object(ls, "_leg", leg):
+            got = ls._leg_clear(None, starts, {}, [0], 100, alone=alone is not None)
+        return got, calls
+
+    def test_the_cheapest_leg_of_the_starts_tried_alone(self):
+        a, b, c = (1, 0, 1, 0, 1, 1), (2, 0, 1, 0, 1, 1), (3, 0, 1, 0, 1, 1)
+        got, calls = self.clear({a: 9.0, b: 7.0, c: 7.0})
+        self.assertEqual(got, ([(b, -1)], 0, 7.0))          # the first of equals
+        self.assertEqual(len(calls), 5)                     # all at once, then each alone
+
+    def test_only_where_it_is_asked_for(self):
+        # a leg whose failure is the usual end (one more hand on a full machine, a branch
+        # looked at again) is searched once: every start alone costs a whole search each
+        got, calls = self.clear(None)
+        self.assertIsNone(got)
+        self.assertEqual(len(calls), 1)
+
+    def test_no_start_has_one(self):
+        got, _calls = self.clear({})
+        self.assertIsNone(got)
+
+    def test_one_start_is_not_asked_twice(self):
+        calls = []
+
+        def leg(_sp, starts, _targets, _limit):
+            calls.append(len(starts))
+            return None
+        with mock.patch.object(ls, "_leg", leg):
+            self.assertIsNone(ls._leg_clear(None, [((0, 0, 1, 0, 1, 1), 0.0)], {}, [0], 100,
+                                            alone=True))
+        self.assertEqual(calls, [1])
 
 
 if __name__ == "__main__":

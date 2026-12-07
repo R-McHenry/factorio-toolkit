@@ -4269,10 +4269,11 @@ def _grow_words(flat, cat, job, tree, kept, route, laid):
         rows = tree.taps if side == "in" else tree.drops
         return sum(1 for t in rows if t[3] == key and tuple(t[0]) in new_at)
 
-    def laid_words(d, more=0, ins=None):
+    def laid_words(d, more=0, taps=None, drops=None):
+        """``taps`` / ``drops``: the new hands at the leg's own machine end (``hands``), where
+        they are more than the leg laid itself."""
         belts = d.get("belts", 0) + more
-        if ins is None:
-            ins = d.get("taps", 0) + d.get("drops", 0)
+        ins = max(d.get("taps", 0), taps or 0) + max(d.get("drops", 0), drops or 0)
         words = [f"{belts} belt{'s' if belts != 1 else ''}"]
         if d.get("undergrounds"):
             words.append(f"{d['undergrounds']} underground ends")
@@ -4317,11 +4318,11 @@ def _grow_words(flat, cat, job, tree, kept, route, laid):
                              f"onto {onto}"
                              + (f" ({new_at[q]})" if q in new_at else ""))
             elif i >= 0:
-                words.append(f"{role}: {laid_words(d, 0, n)}, to {goal_role(i)}")
+                words.append(f"{role}: {laid_words(d, drops=n)}, to {goal_role(i)}")
             else:
                 mv = tree.succ.get(last[0]) if len(last) > 1 else None
                 way = "into the back of" if mv is not None and mv[0] == "step" else "side-loaded onto"
-                words.append(f"{role}: {laid_words(d, 0, n)}, {way} {onto}")
+                words.append(f"{role}: {laid_words(d, drops=n)}, {way} {onto}")
     fresh = [mv for mv in tree.links if tuple(mv[0]) in new_at]
     by = {}
     for mv in fresh:
