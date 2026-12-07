@@ -930,8 +930,9 @@ def _hand_leaves(g, b, out, table, items, cat):
     from (router 5.0, the finish's W11: a net rides another net's free lane, and that net's
     hands pick beside it). A hand takes off a belt only what the machine it drops into takes:
     a net's items stay where that machine has a recipe none of them is an ingredient of. A
-    machine with no recipe (a chest, a furnace) takes anything; a net whose items the netlist
-    does not name is not judged this way."""
+    machine with no recipe (a chest) takes anything; a furnace takes what the game lets a hand
+    put in it whatever its recipe, and a burner any fuel (``Catalog.hand_takes``, the review
+    of 5.0: never-mix); a net whose items the netlist does not name is not judged this way."""
     if cat is None or g.nodes[b].kind != "inserter":
         return False
     into = [k for k, _via in g.succ.get(b, ()) if not g.nodes[k].carrier]
@@ -940,7 +941,7 @@ def _hand_leaves(g, b, out, table, items, cat):
     recipe = g.nodes[into[0]].recipe
     if not recipe or not cat.has_recipe(recipe):
         return False
-    takes = set(cat.recipe_rates(recipe, 1)[0])
+    takes = cat.hand_takes(g.nodes[into[0]].name, cat.recipe_rates(recipe, 1)[0])
     for x in out:
         if x not in table or x not in items:
             return False

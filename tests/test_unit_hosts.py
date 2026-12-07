@@ -108,7 +108,9 @@ def wrong_picks(flat, layout):
         if src is None or dst not in flat.machines or g.nodes[src].kind not in _BELTS:
             continue
         on = set(have.get((src, "L"), ())) | set(have.get((src, "R"), ()))
-        bad = {i for i in on if flat.machines[dst].accepts(i) and i not in wants.get(dst, ())}
+        m = flat.machines[dst]
+        takes = CAT.hand_takes(m.prototype, m.takes)       # the game's (a furnace any ore)
+        bad = {i for i in on if (takes is None or i in takes) and i not in wants.get(dst, ())}
         if bad:
             out.append((key, dst, sorted(bad)))
     return out
@@ -220,6 +222,59 @@ class RideTest(Judged):
                           if k.startswith("~") and e.name in _BELTS
                           and "|" not in unitroute.route_net_of(k)
                           and len(fkp.net_names(e.attrs.get("net"))) > 1}, {})
+
+
+# an iron-ore belt into a stone furnace; beside its start a chest of RIDER, and that item's
+# consumer 14 tiles on (the review of 5.0, never-mix: a furnace takes any ore it smelts, plates
+# into steel and any fuel, whatever its modelled recipe)
+FURNACE = """
+fe   = Chest<requester, item=iron-ore, rate=2/s> @(0, 5)
+g    = Furnace<recipe=iron-plate> @(26, 4)
+cu   = Chest<requester, item={rider}, rate=1/s> @(4, 3)
+k    = {consumer}
+net fe_: fe -> g
+net cu_: cu -> k
+"""
+FURNACE_RIDERS = (("copper-ore", "Furnace<recipe=copper-plate> @(18, 2)"),
+                  ("iron-plate", "Assembler<recipe=iron-gear-wheel> @(18, 1)"),
+                  ("wood", "Assembler<recipe=wooden-chest> @(18, 1)"))
+
+
+class FurnaceTest(Judged):
+    def test_a_furnace_takes_what_the_game_lets_a_hand_put_in(self):
+        takes = CAT.hand_takes("stone-furnace", {"iron-ore", "coal"})
+        for item in ("iron-ore", "coal", "copper-ore", "stone", "iron-plate", "wood",
+                     "copper-ore@rare"):
+            self.assertIn(item, takes)
+        self.assertNotIn("iron-gear-wheel", takes)
+        # an electric furnace burns nothing; an assembler takes its recipe's
+        self.assertNotIn("wood", CAT.hand_takes("electric-furnace", {"iron-ore"}))
+        self.assertEqual(CAT.hand_takes("assembling-machine-1", {"iron-plate"}),
+                         {"iron-plate"})
+        self.assertIsNone(CAT.hand_takes("wooden-chest", None))
+
+    def test_no_rider_passes_a_furnace_hand_with_an_item_it_would_take(self):
+        for rider, consumer in FURNACE_RIDERS:
+            with self.subTest(rider=rider):
+                flat, r = routed(FURNACE.format(rider=rider, consumer=consumer))
+                self.assert_sound(flat, r)
+                self.assertEqual(r.rides, {}, r.lines)
+
+    def test_the_leak_check_sees_a_furnace_hand_on_a_belt_of_two_nets(self):
+        # route as the model alone would (the furnace takes its recipe's ore and fuel): the
+        # rider rides past the iron furnace's hand; the check says SPILL
+        model = Catalog.hand_takes
+        Catalog.hand_takes = lambda self, name, takes: \
+            None if takes is None else frozenset(takes)
+        try:
+            flat, r = routed(FURNACE.format(rider="copper-ore", consumer=FURNACE_RIDERS[0][1]))
+        finally:
+            Catalog.hand_takes = model
+        self.assertEqual(r.rides, {"cu_": ["fe_"]}, r.lines)
+        rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
+        self.assertTrue(any("picks from" in lk.text for lk in rep.leaks),
+                        [lk.text for lk in rep.leaks])
+        self.assertTrue(wrong_picks(flat, r.layout))
 
 
 class SharedHandTest(Judged):

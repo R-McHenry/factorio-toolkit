@@ -364,7 +364,9 @@ class World:
                       for n, net in flat.nets.items()}
         self.consumers = {n: frozenset(k for k, _i in net.consumers)
                           for n, net in flat.nets.items()}
-        self.takes = {k: m.takes for k, m in flat.machines.items()}
+        # what a hand puts in, as the game lets it (a furnace any ore it smelts, a burner any
+        # fuel: ``Catalog.hand_takes``), not the model's recipe
+        self.takes = {k: cat.hand_takes(m.prototype, m.takes) for k, m in flat.machines.items()}
         self.makes = {k: [i for i in m.makes if not cat.is_fluid(i)]
                       for k, m in flat.machines.items() if m.makes and not m.extra.get("port")}
         self.starts, self.goals, self.goal_of = [], {}, {}
