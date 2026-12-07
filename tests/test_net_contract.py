@@ -5,6 +5,10 @@ each settled by a test that runs in seconds.
 2. ``_repair`` re-routes a sealed unit's net inside that unit's frames.
 3. Every status is judged: a held, seeded, manual or kept route that does not connect is reported.
 4. The router reads a net's ``reach|balance`` mode while it searches.
+
+5.0 step 6 built 1 to 3 (finding 4 is step 5's and stays an expected failure), and added: the
+hand edit is found by the hash of the file's carriers (``# sum:``), not by file times; a manual
+net file's carriers are laid, judged and never deleted; ``hold`` and ``straight`` on a net line.
 """
 import os
 import shutil
@@ -71,6 +75,47 @@ class HandEditTest(_Game):
         self.assertRegex(route_txt, r"(patched|routed|FAILED)\s+gear:", route_txt)
         # the other eleven still stand as the committed build left them
         self.assertIn(" 11 kept", route_txt)
+
+    def test_the_edit_is_found_by_content_not_by_file_time(self):
+        # the same edit made in a text editor, with the file's time set back to before the
+        # committed .fkp: the times say nothing was edited, the carriers' hash says one was
+        self.build(to="write_layout")
+        path = design.net_path(self.out, "main", "gear")
+        before = design.read_net(path)
+        self.assertFalse(before["edited"])
+        self.assertTrue(before["sum"])
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+        belts = [k for k, ln in enumerate(lines) if "transport-belt" in ln]
+        del lines[belts[len(belts) // 2]]
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(lines) + "\n")
+        old = os.path.getmtime(os.path.join(self.dir, "main.fkp")) - 60
+        os.utime(path, (old, old))
+        self.assertTrue(design.read_net(path)["edited"])
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        self.assertNotRegex(route_txt, r"\n\s*kept\s+gear:", route_txt)
+        self.assertRegex(route_txt, r"(patched|routed|FAILED)\s+gear:", route_txt)
+        self.assertIn(" 11 kept", route_txt)
+        # the route step wrote the file again: its carriers are the ones it laid
+        self.assertFalse(design.read_net(path)["edited"])
+
+    def test_a_touch_without_a_change_is_not_an_edit(self):
+        # every net file gets a time after the committed .fkp and a comment line, no carrier
+        # changes: the committed routes stand, and the net files are not read in their place
+        self.build(to="write_layout")
+        later = time.time() + 5
+        for rec in design.read_all(self.out, "main").values():
+            path = design.net_path(self.out, "main", rec["net"])
+            with open(path, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write("# looked at, changed nothing\n")
+            os.utime(path, (later, later))
+            self.assertFalse(design.read_net(path)["edited"], rec["net"])
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        self.assertIn("0 routed, 12 kept (12 pinned from the committed .fkp)", route_txt)
+        self.assertNotIn("from the last route step's net files", route_txt)
 
     def test_an_untouched_design_keeps_the_committed_routes(self):
         # the gate still holds when nothing was edited: the committed routes are what stand
@@ -159,8 +204,10 @@ class PlantedSeededTest(_Planted):
 
 
 class PlantedHeldTest(_Planted):
-    """4.3.0: the route step stands a held route unjudged and counts it kept (route.txt: "12
-    kept ... 0 failed", "kept gear"); only report_checks' connect finds it partly connected."""
+    """4.3.0: the route step stood a held route unjudged and counted it kept (route.txt: "12
+    kept ... 0 failed", "kept gear"); only report_checks' connect found it partly connected.
+    5.0 step 6: the route step judges it as it judges a route it laid; the net fails, and the
+    file stays held with every carrier the player planted."""
     status = "held"
 
     def test_a_held_route_stands_as_held(self):
@@ -169,17 +216,19 @@ class PlantedHeldTest(_Planted):
     def test_report_checks_judges_a_held_route(self):
         self.assert_report_checks_reports()
 
-    @unittest.expectedFailure
     def test_the_route_step_judges_a_held_route(self):
-        # PLAN-ROUTER step 6, "every status is judged": the rework changes this code
+        # PLAN-ROUTER step 6, "every status is judged"
         self.assert_route_step_reports()
+        self.assertIn("does not connect", self.rec["why"])
+        self.assertIn(" 11 kept", self.route_txt)       # gear is failed, not kept
 
 
 class PlantedManualTest(_Planted):
-    """4.3.0: ``route --skip gear`` (manual): the file's carriers are never put on the layout
-    (``design.layout`` and ``_held_nets`` read other statuses), and ``_write_nets`` deletes the
-    file, since gear has no carriers, is not failed and is not held. report_checks then judges an
-    empty net: it says unrouted, but of nothing the player planted."""
+    """4.3.0: ``route --skip gear`` (manual): the file's carriers were never put on the layout
+    (``design.layout`` and ``_held_nets`` read other statuses), and ``_write_nets`` deleted the
+    file, since gear had no carriers, was not failed and was not held. report_checks then judged
+    an empty net: unrouted, but of nothing the player planted. 5.0 step 6: the carriers are laid
+    as they are and judged, and the file stays the player's."""
     status = "manual"
 
     @classmethod
@@ -196,17 +245,304 @@ class PlantedManualTest(_Planted):
     def test_report_checks_does_not_count_a_manual_net_connected(self):
         self.assertIn("main: 12 nets: 11 connected", self.checks_txt)
 
-    @unittest.expectedFailure
     def test_a_manual_net_file_and_its_carriers_survive_the_build(self):
         # PLAN-ROUTER step 6: the carriers in a net file are holds the build keeps and judges
         self.assertIsNotNone(self.rec, "gear's manual net file was deleted by the build")
         self.assertEqual(len(self.rec["ents"]), len(self.planted))
+        self.assertEqual(self.rec["status"], "manual")
 
-    @unittest.expectedFailure
+    def test_the_route_step_judges_a_planted_manual_route(self):
+        # one line for the net, as for any: manual, and what the judge found of the carriers
+        self.assertRegex(self.route_txt, r"manual    gear: .*FAILED: its route does not connect")
+        self.assertRegex(self.route_txt, r"main: \d+ routed, \d+ kept .*, 1 failed")
+        self.assertIn("does not connect", self.rec["why"])
+
     def test_report_checks_judges_the_planted_manual_route(self):
         # PLAN-ROUTER step 6: the planted route is on the layout, so the judge sees it partly
         # connected rather than not there at all
         self.assertRegex(self.checks_txt, r"partly-connected main net gear:")
+
+
+class PlantedManualWholeTest(_Planted):
+    """A manual net whose planted carriers are a whole route (the router's own, taken as the
+    player's): laid as they are, judged, connected, and no failure."""
+    status = "manual"
+
+    @classmethod
+    def plant(cls):
+        gear = design.read_all(cls.out, "main")["gear"]
+        cls.planted = list(gear["ents"])
+        design.write_net(cls.out, "main", "gear", "manual", cls.planted)
+        with open(cls.script, encoding="utf-8") as fh:
+            s = fh.read()
+        with open(cls.script, "w", encoding="utf-8") as fh:
+            fh.write(s.replace("--hand any", "--hand any --skip gear"))
+
+    def test_a_whole_manual_route_stands_and_counts(self):
+        self.assertIn("manual    gear: the build script leaves it to you (route --skip); your "
+                      "carriers stand and join its ends", self.route_txt)
+        self.assertRegex(self.route_txt, r"main: \d+ routed, \d+ kept .*, 0 failed")
+        self.assertIn("main: 12 nets: 12 connected", self.checks_txt)
+        self.assertEqual((self.rec["status"], len(self.rec["ents"])),
+                         ("manual", len(self.planted)))
+
+
+def _side_load(out, net, onto):
+    """One more belt for ``net`` on a free tile, pointing into the side of a belt of ``onto``'s
+    route: the leak a hand edit makes. -> the belt (key ``~net/zz9``)."""
+    import dataclasses
+    recs = design.read_all(out, "main")
+    taken = {t for e in design.layout(out, "main").entities.values()
+             for t in fkp.tiles_of(CAT, e)}
+    like = next(e for e in recs[net]["ents"] if e.name == "transport-belt")
+    step = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
+    for b in recs[onto]["ents"]:
+        if b.name != "transport-belt":
+            continue
+        fx, fy = step[b.dir]
+        for d, (dx, dy) in step.items():
+            tile = (int(b.x) - dx, int(b.y) - dy)
+            if (dx, dy) in ((fx, fy), (-fx, -fy)) or tile in taken:
+                continue
+            return dataclasses.replace(like, key=f"~{net}/zz9", x=tile[0] + 0.5,
+                                       y=tile[1] + 0.5, dir=d, attrs=dict(like.attrs))
+    raise AssertionError(f"no free tile beside a belt of {onto}")
+
+
+class PlantedHeldLeakTest(_Planted):
+    """A held route that is whole and has one belt more, side-loading net belt's route: the leak
+    is the held net's fault. Before the fix the route step failed net belt (its committed route
+    "would SPILL", routed again and refused, its file unrouted) and counted gear as standing."""
+    status = "held"
+
+    @classmethod
+    def plant(cls):
+        gear = design.read_all(cls.out, "main")["gear"]
+        cls.planted = list(gear["ents"]) + [_side_load(cls.out, "gear", "belt")]
+        design.write_net(cls.out, "main", "gear", cls.status, cls.planted)
+
+    def test_the_leak_is_the_planted_nets_fault(self):
+        self.assert_route_step_reports()
+        self.assertRegex(self.route_txt, r"FAILED\s+gear: its route would SPILL: ~gear/zz9")
+        self.assertIn("would SPILL", self.rec["why"])
+        self.assertEqual((self.rec["status"], len(self.rec["ents"])),
+                         (self.status, len(self.planted)))
+
+    def test_the_net_it_leaks_into_stands(self):
+        self.assertRegex(self.route_txt, r"kept\s+belt:")
+        self.assertNotRegex(self.route_txt, r"(FAILED|stale|standing)\s+belt:")
+        self.assertIn(" 11 kept", self.route_txt)
+        belt = design.read_all(self.out, "main")["belt"]
+        self.assertEqual((belt["status"], belt["why"]), ("kept", ""))
+
+    def test_report_checks_names_the_same_net(self):
+        self.assertRegex(self.checks_txt, r"SPILL main net gear: ~gear/zz9")
+
+
+class PlantedManualLeakTest(PlantedHeldLeakTest):
+    """The same leak from a manual net file (no ``--skip``): the net's one line says FAILED."""
+    status = "manual"
+
+    def test_the_leak_is_the_planted_nets_fault(self):
+        self.assertRegex(self.route_txt,
+                         r"manual    gear: its net file leaves it to you \(status: manual\); "
+                         r"FAILED: its route would SPILL: ~gear/zz9")
+        self.assertNotIn("your carriers stand and join its ends", self.route_txt)
+        self.assertRegex(self.route_txt, r"main: \d+ routed, \d+ kept .*, 1 failed")
+        self.assertIn("would SPILL", self.rec["why"])
+        self.assertEqual((self.rec["status"], len(self.rec["ents"])),
+                         (self.status, len(self.planted)))
+
+
+class ManualFileTest(_Game):
+    """A net file that says ``manual`` leaves its net to the player whether it has carriers yet
+    or not, with no ``route --skip`` in the build script: nothing is searched for the net, and
+    the file stays as it is (it was ignored, the net routed and the file rewritten ``routed``)."""
+
+    def test_a_manual_file_with_no_carriers_leaves_the_net_to_you(self):
+        self.build(to="write_layout")
+        self.edit("gear", "manual", [])
+        self.build(to="report_checks")
+        route_txt = self.read("out/route.txt")
+        self.assertIn("manual    gear: its net file leaves it to you (status: manual)", route_txt)
+        self.assertIn("0 routed, 11 kept", route_txt)
+        rec = design.read_all(self.out, "main").get("gear")
+        self.assertIsNotNone(rec, "gear's manual net file was deleted by the build")
+        self.assertEqual((rec["status"], rec["ents"]), ("manual", []))
+        self.assertRegex(self.read("out/report_checks.txt"), r"no-route main net gear:|"
+                         r"main: 12 nets: 11 connected, \d+ open, 1 unrouted")
+        # and the next build still leaves it
+        self.build(to="route")
+        self.assertEqual(design.read_all(self.out, "main")["gear"]["status"], "manual")
+
+
+class StraightStandingTest(_Game):
+    """``straight`` on the line of a net whose route already stands: the word is judged on the
+    carriers that stand, not only where the net is searched. It was reported kept, bent."""
+
+    def say(self, words):
+        path = os.path.join(self.dir, "main.fk")
+        text = self.read("main.fk")
+        self.assertIn("net gear:   gears", text)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text.replace("net gear:   gears", f"net gear {words}: gears"))
+
+    def bent(self):
+        return len({e.dir for e in design.read_all(self.out, "main")["gear"]["ents"]
+                    if e.name in ("transport-belt", "underground-belt", "splitter")}) > 1
+
+    def test_a_kept_route_with_a_turn_is_not_kept(self):
+        self.build(to="write_layout")
+        self.assertTrue(self.bent())
+        self.say("straight")
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        self.assertNotRegex(route_txt, r"\n\s*kept\s+gear:", route_txt)
+        self.assertRegex(route_txt, r"stale\s+gear: routed again: its committed route: has a "
+                         r"turn \(net gear straight\)", route_txt)
+        # gear's ends are not on one line here: no straight route, and the net fails
+        self.assertRegex(route_txt, r"FAILED\s+gear: .*no straight route \(net gear straight\)")
+        self.assertIn(" 11 kept", route_txt)
+
+    def test_a_held_route_with_a_turn_fails(self):
+        self.build(to="write_layout")
+        gear = design.read_all(self.out, "main")["gear"]
+        self.edit("gear", "held", gear["ents"])
+        self.say("straight")
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        self.assertRegex(route_txt, r"FAILED\s+gear: its route has a turn \(net gear straight\)")
+        self.assertIn(", 1 failed", route_txt)
+        after = design.read_all(self.out, "main")["gear"]
+        self.assertEqual((after["status"], len(after["ents"])), ("held", len(gear["ents"])))
+        self.assertIn("has a turn", after["why"])
+
+
+class HoldWordTest(_Game):
+    """Decision D3: ``hold`` on the net's line in the .fk source. The word travels with the
+    design; the carriers stay in the net file under out\\design."""
+
+    def source(self, old, new):
+        path = os.path.join(self.dir, "main.fk")
+        with open(path, encoding="utf-8") as fh:
+            s = fh.read()
+        self.assertIn(old, s)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(s.replace(old, new))
+
+    def gear(self):
+        return design.read_all(self.out, "main")["gear"]
+
+    def test_the_word_holds_the_net_from_its_first_route_on(self):
+        self.source("net gear:   gears", "net gear hold: gears")
+        self.build(to="route")
+        first = self.gear()
+        self.assertEqual((first["status"], first["pin"]), ("held", "source"))
+        self.assertTrue(first["ents"])
+        self.assertIn("main: held gear: the source holds it", self.read("out/route.txt"))
+        # the player takes a belt out of the held route: it stands as edited, judged, failed
+        belts = [e for e in first["ents"] if e.name == "transport-belt"]
+        gone = belts[len(belts) // 2].key
+        planted = [e for e in first["ents"] if e.key != gone]
+        design.write_net(self.out, "main", "gear", "held", planted, pin="source")
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        again = self.gear()
+        self.assertRegex(route_txt, r"FAILED\s+gear:.*does not connect", route_txt)
+        self.assertEqual((again["status"], again["pin"], len(again["ents"])),
+                         ("held", "source", len(planted)))
+        # the player mends it, and the word comes off the line: the route is the router's
+        # again, a kept route like any other
+        design.write_net(self.out, "main", "gear", "held", first["ents"], pin="source")
+        self.source("net gear hold: gears", "net gear:   gears")
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        free = self.gear()
+        self.assertEqual((free["status"], free["pin"]), ("kept", None), route_txt)
+        self.assertRegex(route_txt, r"kept\s+gear:", route_txt)
+        self.assertRegex(route_txt, r"main: 0 routed, 12 kept .*, 0 failed", route_txt)
+
+    def test_fk_hold_stays_when_the_source_never_said_it(self):
+        # a hold by the net file alone (fk hold) is not the word's to take away
+        self.build(to="route")
+        design.set_status(self.out, "main", "gear", "held")
+        self.build(to="route")
+        rec = self.gear()
+        self.assertEqual((rec["status"], rec["pin"]), ("held", None))
+        self.assertFalse(rec["edited"])
+
+
+class PinWordsTest(unittest.TestCase):
+    """``hold`` and ``straight`` as words of the net line (fkcore.lang), and ``straight`` as a
+    constraint the search honours (``route.NetJob.straight``)."""
+
+    def test_the_words_parse_in_either_order(self):
+        from fkcore import lang
+        for words, want in (("hold", (True, False)), ("straight", (False, True)),
+                            ("hold straight", (True, True)), ("straight hold", (True, True)),
+                            ("any hold", (True, False)), ("", (False, False))):
+            f = lang.parse(f"a = Chest<requester, item=iron-plate, rate=1> @(0, 0)\n"
+                           f"b = Chest<provider> @(0, 9)\nnet e {words}: a -> b\n", "t.fk")
+            net = f.body.nets[0]
+            self.assertEqual((net.hold, net.straight), want, words)
+        # a net may still be named hold or straight
+        f = lang.parse("a = Chest<requester, item=iron-plate, rate=1> @(0, 0)\n"
+                       "b = Chest<provider> @(0, 9)\nnet hold: a -> b\n", "t.fk")
+        net = f.body.nets[0]
+        self.assertEqual((net.name, net.hold), ("hold", False))
+        for bad in ("net e hold hold: a -> b", "net e width 2 straight: a -> b",
+                    "net e straight split: a -> b"):
+            with self.assertRaises(lang.FkSyntaxError, msg=bad):
+                lang.parse(bad + "\n", "t.fk")
+
+    def test_the_words_reach_the_flat_netlist(self):
+        flat, _lay = _placed(STRAIGHT.format(words="straight hold", x=1))
+        self.assertTrue(flat.nets["top"].hold and flat.nets["top"].straight)
+
+    def test_a_straight_net_is_laid_without_a_turn(self):
+        from fkcore import route
+        flat, lay = _placed(STRAIGHT.format(words="straight", x=1))
+        r = route.route_layout(flat, lay, CAT)
+        self.assertFalse(r.failed, r.lines)
+        dirs = {e.dir for e in r.layout.entities.values() if e.key.startswith("~top/")
+                and e.name in ("transport-belt", "underground-belt")}
+        self.assertEqual(len(dirs), 1, r.lines)
+
+    def test_a_straight_net_with_no_straight_route_fails(self):
+        from fkcore import route
+        # the two chests thirteen columns and nine rows apart: no one line passes both, even
+        # with a long hand at each end
+        flat, lay = _placed(STRAIGHT.format(words="straight", x=14))
+        r = route.route_layout(flat, lay, CAT)
+        self.assertIn("top", r.failed, r.lines)
+        self.assertIn("no straight route (net top straight)", r.failed["top"])
+        self.assertFalse(_net_tiles(r.layout, "top"))
+        # without the word the same net routes, with a turn
+        flat, lay = _placed(STRAIGHT.format(words="", x=14))
+        r = route.route_layout(flat, lay, CAT)
+        self.assertFalse(r.failed, r.lines)
+
+    def test_a_straight_net_whose_carriers_stand_bent_fails(self):
+        from fkcore import route
+        # carriers no straight search laid (here: on the layout before the route step, as a held
+        # or manual file's are): the judge reads the word, and a route with a turn is at fault
+        flat, lay = _placed(STRAIGHT.format(words="", x=14))
+        bent = [e for e in route.route_layout(flat, lay, CAT).layout.entities.values()
+                if e.key.startswith("~top/")]
+        self.assertGreater(len(route._turns(bent)), 1)
+        self.assertEqual(route._turns([e for e in bent if e.dir == bent[0].dir]), [])
+        flat, lay = _placed(STRAIGHT.format(words="straight", x=14))
+        for e in bent:
+            lay.add(e)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertIn("its route has a turn (net top straight)", r.failed.get("top", ""), r.lines)
+
+
+STRAIGHT = """
+s = Chest<requester, item=copper-plate, rate=1> @(1, 0)
+t = Chest<provider> @({x}, 9)
+net top {words}: s -> t
+"""
 
 
 # tests/test_route_units.py's thin sealed module: its belt down its own 1x10 frame, a world net beside

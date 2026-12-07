@@ -177,7 +177,8 @@ don't all fit the old routes stay and the net gets one last search of its own. O
 of the build script, or in `--with 'route ...'`:
 
 - `--first coal,fe3p,mall/*`: those nets first, in that order.
-- `--skip st3o,oil/*`: left to you (`manual` in route.txt): a Literal, `fk adopt`.
+- `--skip st3o,oil/*`: left to you (`manual` in route.txt): a Literal, `fk adopt`. Carriers you write
+  into its net file (`status: manual`) are laid as they are and judged like any route.
 - `--retry-failed changed` (the template's): a failed net is not searched again while its ends
   and the ground around it stand as they did (`always`, `never`; `--again NET` or `fk route NET`).
 - `--failed keep` (the template's): a net that fails keeps the route that stood where its tiles
@@ -222,7 +223,16 @@ of the build script, or in `--with 'route ...'`:
 
 The route step writes one file per net, `out\design\<factory>\nets\<net>.net` (its status, seed and
 carriers), and the next build starts from these, even when the last one stopped mid-route. `fk
-status`, `fk hold`, `fk seed` and `fk route NET` work on them (chapter 11). A net the router can't
+status`, `fk hold`, `fk seed` and `fk route NET` work on them (chapter 11). Whatever its status
+(routed, held, seeded, manual), a route is judged the same way, and one that does not join its
+net's ends, or leaks into another net, is `FAILED` and counted (a leak between a held or manual
+route and a route the build kept is the held or manual one's fault). A held or manual file is
+never deleted by a build, and its status, carriers, seed and pin stay exactly as they are; each
+route step writes the file again with them (its `# sum:` and `# why:` lines are the build's, and
+a comment line of your own is not kept). A file that says `status: manual` leaves its net to
+you with no `--skip`, whether it has carriers yet or not. A file whose carriers you edit by hand is read on the next build (each file records a hash
+of its carriers, `# sum:`), and `hold` on a net's line in the source pins it from there
+(LANGUAGE.md). A net the router can't
 find a way for can be sent through a piece from `game\routing.fk` (LANGUAGE.md). `out\route.txt`
 has a `group` line for each net that got a group try, a `ribbon` line per ribbon (chapter 8),
 `compiled` lines for the store, and a `level` line per level that searched this build (the top
