@@ -10,7 +10,7 @@ import unittest
 import zlib
 from unittest import mock
 
-from fkcore import apply as applymod, circuits, codec, expand, fkp, lang, link, own, route
+from fkcore import apply as applymod, circuits, codec, connect, expand, fkp, lang, link, own, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate
 
@@ -269,10 +269,17 @@ class SetPropsTest(unittest.TestCase):
         shortening of `set` (keep= is retired: StockLimitTest)."""
         _flat, lay, lines, cks = laid(mall(ins=", fill=50"))
         # the chest hand and every hand that feeds the machine, all on the chest's wire (3.9.5:
-        # a link may take more than one hand, so they are named by their nets)
+        # a link may take more than one hand; 5.0: one hand may carry two nets, "fe+gears", so
+        # the feeding hands are read from the layout's graph, and between them they carry every
+        # net into the machine)
         self.assertIn("~inss/i0", with_attr(lay, "if"))
-        self.assertEqual({k.split("/")[0] for k in with_attr(lay, "if")},
-                         {"~inss", "~fe", "~circs", "~gears"})
+        g = connect.graph(lay, CAT)
+        m = next(k for k, e in lay.entities.items()
+                 if k.startswith("ins/") and e.name.startswith("assembling-machine"))
+        feeding = {k for k, how in g.pred.get(m, ()) if how == "drop"}
+        self.assertEqual(set(with_attr(lay, "if")), feeding | {"~inss/i0"})
+        self.assertEqual({n for k in feeding for n in lay.entities[k].attrs["net"].split("+")},
+                         {"fe", "circs", "gears"})
         self.assertEqual(set(with_attr(lay, "if").values()), {"inserter<50"})
         self.assertEqual(set(lay.wirenets), {"ibox.signals"})
         self.assertTrue(any(ln.startswith("set ins.out -> ibox: if=inserter<50")
@@ -322,7 +329,9 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(cks, [])
         hands = {k: e.name for k, e in out.entities.items() if e.attrs.get("filter") == "circuit"}
         self.assertTrue(hands)
-        self.assertEqual(set(hands.values()), {"inserter"})
+        # the pinned short hand, or a long one where the search priced it cheaper (5.0 target 3,
+        # f652a77: the gear machine's one input hand is long here): no fast or bulk hand
+        self.assertLessEqual(set(hands.values()), {"inserter", "long-handed-inserter"})
 
     def test_a_hand_with_no_filter_slots_says_so(self):
         # only a catalog row with no filter slots (a pack's) can't take it
