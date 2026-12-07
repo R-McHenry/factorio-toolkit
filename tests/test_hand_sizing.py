@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import avail, expand, hands, lang, route
+from fkcore import avail, expand, handopts, hands, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -60,11 +60,36 @@ class SizingTest(_Fresh):
     def test_a_unit_stored_at_one_hand_a_link_is_laid_again(self):
         flat, lay = placed(CAB)
         with tempfile.TemporaryDirectory() as store:
-            with mock.patch.object(route, "TAPS_MAX", 1):        # what every build did before
+            # what every build did before: one hand a link. 5.0 step 2.3: the lane search has
+            # no cap (TAPS_MAX is the old engines') and lays an end's hands from its options,
+            # so one hand a link is also every end asked as if no flow were known. The settings
+            # are the same in both builds: the key moves by the hands alone
+            real = route._end_options
+
+            def one_hand(cat, net, key, side, rect=None):
+                _opts, rates, prices, _flow = real(cat, net, key, side, rect)
+                return handopts.options(None, rates, prices), rates, prices, None
+            seen, parts_of = [], route.unit_parts
+
+            def spy(*a, **k):
+                seen.append(dict(parts_of(*a, **k) or ()))
+                return parts_of(*a, **k)
+            with mock.patch.object(route, "TAPS_MAX", 1), \
+                    mock.patch.object(route, "_end_options", one_hand), \
+                    mock.patch.object(route, "unit_parts", spy):
                 old = route.route_layout(flat, lay, CAT, store=store)
             self.assertEqual(old.failed, {})
-            new = route.route_layout(flat, lay, CAT, store=store)
+            self.assertTrue(seen)
+            self.assertTrue(all("sizing" not in p and "hand options" not in p
+                                and "hand settings" not in p for p in seen), seen)
+            del seen[:]
+            with mock.patch.object(route, "unit_parts", spy):
+                new = route.route_layout(flat, lay, CAT, store=store)
             self.assertEqual(new.failed, {})
+            # the count the old engines lay and the options the lane search lays from are both
+            # parts of the key, and the settings are not what moved it
+            self.assertTrue(all("sizing" in p and "hand options" in p
+                                and "hand settings" not in p for p in seen), seen)
             self.assertNotIn("1 from the compiled store", compile_line(new))
             self.assertGreater(len(hands_of(new.layout, "h/k")), len(hands_of(old.layout, "h/k")))
             again = route.route_layout(flat, lay, CAT, store=store)
@@ -82,10 +107,12 @@ class SizingTest(_Fresh):
             parts = real(*a, **k)
             seen.append([n for n, _v in parts or ()])
             return parts
+        # at a hand of 2 every inserter type alone carries the cable (2/s): one hand, whichever
         with mock.patch.object(route, "unit_parts", spy):
-            route.route_layout(flat, lay, CAT)
+            route.route_layout(flat, lay, CAT, hand_size=(2, 2))
         self.assertTrue(seen)
-        self.assertTrue(all("sizing" not in names for names in seen), seen)
+        self.assertTrue(all("sizing" not in names and "hand options" not in names
+                            for names in seen), seen)
 
 
 class BulkTest(_Fresh):
@@ -93,14 +120,23 @@ class BulkTest(_Fresh):
 
     def test_a_link_takes_more_than_three_hands(self):
         # lay16's grove cable->circuit link, 9.61/s: four fast hands (2.5/s each), where three
-        # was the cap; past six it is the cap and too-thin says the rest
+        # was the cap. 5.0 step 2.3: the count is the cheapest hand option's (handopts) and has
+        # no cap of its own: the machine's perimeter is the limit, and the search lays what fits
         flat, lay = placed(CAB)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.sizing["hand"], 2.5)
         self.assertEqual(route.TAPS_MAX, 6)
         with mock.patch.object(route, "_HAND", r.sizing["hand"]):     # the build's hand
             self.assertEqual(route._link_k("x", need=9.61), 4)
-            self.assertEqual(route._link_k("x", need=40.0), 6)
+            self.assertEqual(route._link_k("x", need=40.0), 16)
+
+    def test_a_link_asked_more_than_fits_lays_what_fits(self):
+        # what replaces the cap: a link's hands stand between its two machines, a tile each, so
+        # two 3x3 machines a tile apart hold three whatever the count asks
+        from fkcore import lanesearch as ls
+        got = ls.hand_link((0, 0, 3, 3), (4, 0, 7, 3), lambda q: True, k=16,
+                           hands=("fast-inserter",))
+        self.assertEqual(sorted(mv[0] for mv in got), [(3, 0), (3, 1), (3, 2)])
 
     def test_a_bulk_hand_of_one_counts_in_the_fast_inserter(self):
         # at a bulk hand of 1 a bulk inserter moves what a fast one does: no reason to lay it
@@ -165,9 +201,11 @@ net fe: q -> c
     def test_research_means_fewer_hands_and_bulk_where_it_pays(self):
         plain, thin1 = self.build()
         researched, thin2 = self.build({"hand": 3, "bulk_hand": 4})
-        # at hand 1: 9/s asks four fast hands a side (2.5/s each); the 1x1 chests fit six in all,
-        # and what that leaves short is a too-thin check
-        self.assertEqual(plain, ["fast-inserter"] * 6, plain)
+        # at hand 1: 9/s asks four fast hands a side (2.5/s each). The provider gets its four,
+        # one on every side (5.0 step 2.3: the hands are laid a leg at a time and the belt goes
+        # round the chest; before, three). The requester stands a tile off the plot's edge and
+        # fits three, and what that leaves short is a too-thin check
+        self.assertEqual(plain, ["fast-inserter"] * 7, plain)
         self.assertEqual([c.where for c in thin1], ["t net fe"])
         # hand 3, bulk hand 4: into the provider one bulk hand (10/s); out of the requester two
         # (a bulk hand of 4 drops onto a belt at 6/s), each at its share, 4.5/s, a fast one
@@ -199,7 +237,10 @@ class MallTest(_Fresh):
 class ThinCheckTest(_Fresh):
     def test_a_hand_short_at_the_top_rung_is_a_too_thin_check(self):
         flat, lay = placed(CAB)
-        with mock.patch.object(route, "TAPS_MAX", 1):
+        # plain inserters alone (the far row off: with it, long-handed hands join them on the
+        # chest and the check names those, ``test_a_long_handed_hand_is_judged``)
+        plain = handopts.Settings(far=handopts.Choice("off"))
+        with mock.patch.object(route, "TAPS_MAX", 1), mock.patch.object(route, "SETTINGS", plain):
             r = route.route_layout(flat, lay, CAT, hand="inserter")
         cks = []
         _new, lines, _changed = hands.assign(r.layout, flat, CAT, allow=("inserter",),

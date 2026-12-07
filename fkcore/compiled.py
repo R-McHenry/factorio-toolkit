@@ -61,10 +61,15 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: tap the leg met on its own drop's hand tile is refused, the heuristic a bound at any price;
 #: 5.0-step1c: reroute rounds in the lane search; 5.0-review: the machine-to-machine links
 #: of step 2.2 (e1ec3c2, laid without a raise) and the review's fixes: no link from a drill,
-#: 4.3.0's straight belt for the nets the lane job does not take, the fit ladder per machine;
-#: 5.0-overlap: template frames are ground (95fbc9d), no leg over its own splitter's half, a
-#: tree never laid over itself, stuck goals reached before a leg laid again after)
-ROUTER = "5.0-overlap"
+#: 4.3.0's straight belt for the nets the lane job does not take; 5.0-overlap: template frames
+#: are ground (95fbc9d), no leg over its own splitter's half, a tree never laid over itself,
+#: stuck goals reached before a leg laid again after; 5.0-step2.3: a machine end's hands are
+#: one of its hand options, laid by the search a leg at a time, a source's drops over both
+#: lanes (the review's fit ladder is the options'); 5.0-integ: all of these in one tree, with
+#: step 3 (a changed net grows by its own lane job over what stands), step 6 (one contract for
+#: held, seeded, manual and kept routes; straight judged on what stands) and the judge's two
+#: carriers on one tile)
+ROUTER = "5.0-integ"
 
 
 def store_dir(out):

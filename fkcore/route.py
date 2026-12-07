@@ -121,6 +121,7 @@ from . import hull as hullmod
 from . import steiner as steinermod
 from .expand import attach_points, claim_shape_of, frame_of, frame_shape_of, port_edges, record_misfit
 from .steiner import COSTS, DropSink, FixedSink, Grid, TapSink, Tree, grow
+from . import handopts as handoptsmod
 from .steiner import _astar as _search      # one A* from many start states: grow()'s own step
 from .steiner import _UNSUPPORTED
 
@@ -250,6 +251,10 @@ class NetJob:
     # standing) already joins (``_ridden``): the net rides on it instead of laying its own; not
     # part of the signature
     shared: dict = field(default_factory=dict)
+    # 5.0 step 2.3c: {machine key: [(net, side)]} the other belt nets on this net's machines
+    # with nothing laid yet (``_later_on``): their hands' tiles are left free; not part of the
+    # signature
+    later: dict = field(default_factory=dict)
 
     def ends(self):
         return [t for t, _h in self.starts] + [t for t, _h in self.goals] + list(self.reserved) \
@@ -1061,7 +1066,131 @@ def _link_k(net, src=None, dst=None, need=None):
                                           _NEED.get((net, dst, "in"), INF_RATE))
     if not _HAND or not 0 < r < INF_RATE:
         return 1
-    return max(1, min(TAPS_MAX, math.ceil(r / _HAND - 1e-9)))
+    # 5.0 step 2.3: the cheapest hand option of that flow in the short hand (``handopts``); a
+    # link's hands stand between two machines, where only short ones are laid first
+    # (``lanesearch.hand_link``), and as many as fit: no cap
+    opts = handoptsmod.options(r, {"short": _HAND}, settings=_count_settings())
+    return max(1, opts[0].count) if opts else 1
+
+
+#: 5.0 step 2.3 (PLAN-ROUTER "inserter options, searched"): the choices the options stage reads
+#: (``handopts.Settings``: each inserter type, the far row, the count; a mode, a weight and
+#: ``accept`` each). Only the defaults exist; step 5's ladder and the build script set them
+#: The far row's mode is "last": a leg is searched with the short hands first and takes a long
+#: one only where no short one routes (Rory's rule, "fast ones"; ``LaneJob.far_last``). "auto"
+#: prices both in one search (``long_tap`` against ``tap``), "off" lays no long hand
+SETTINGS = handoptsmod.Settings(far=handoptsmod.Choice("last"))
+
+
+_SETTINGS_DEFAULT = SETTINGS
+#: how many of a machine end's options are tried one at a time where the short-hands-first
+#: search and the joint one both leave it short (``_lane_job``)
+FAR_TRIES = 3
+
+
+def _count_settings():
+    """``SETTINGS`` with only its count (a link between two machines has one hand type)."""
+    return handoptsmod.Settings(count=SETTINGS.count)
+
+
+def _short_rungs(cat):
+    """The short inserters a hand may be: the one the design pinned (``route --hand inserter``:
+    nothing raises those later); else every rung of ``SIZING_RUNGS`` robots can build now when
+    the stock was read; else every one the catalog has."""
+    from . import avail as availmod
+    if _PINNED:
+        return (_PINNED,)
+    if availmod.snapshot().sup is None:
+        rungs = [h for h in SIZING_RUNGS if cat.has_entity(h)]
+    else:
+        rungs = [h for h in SIZING_RUNGS if availmod.buildable(h)]
+    return tuple(rungs) or (availmod.HANDS[0],)
+
+
+def _hand_rates(cat, onto_belt=False):
+    """{inserter name: items/s} what one hand of every type the force has carries, at its hand
+    sizes: the input of the options stage (``handopts.options``). Every short rung is its own
+    type (``_short_rungs``: plain, fast and bulk, or the pinned one), and the long-handed one;
+    which of them a machine end gets is the options stage's and the search's, by rate and
+    price (5.0 step 2.3: no one sizing type is chosen beforehand)."""
+    from . import lanes as lanesmod
+    hsize, bsize = _HAND_SIZE
+    out = {}
+    for name in _short_rungs(cat) + tuple(n for n in _HANDS[-1] if _REACH.get(n, 1) == 2):
+        r = lanesmod.inserter_rate(name, hsize, bsize, onto_belt=onto_belt, cat=cat)
+        if r:
+            out[name] = r
+    return out
+
+
+def _hand_prices(names, drop=False):
+    """{hand name: price} of one hand of each of ``names`` in the search: ``tap`` (a driver's:
+    ``hand``) for the short ones and ``long_tap`` (the settings' weights come on top)."""
+    from . import lanesearch as ls
+    short = ls.COSTS["hand"] if drop else COSTS["tap"]
+    return {n: (COSTS["long_tap"] if _REACH.get(n, 1) == 2 else short) for n in names}
+
+
+def _own_names():
+    """Are the short hands laid under the names the options chose? Where the design pinned the
+    hand, or the settings price the types apart (``SETTINGS.types``), yes. Else the types cost
+    the same, the options keep the one fastest short rung, and its hands are laid as the
+    route's hand (``_HANDS``: the fast inserter, or the lowest rung of ``--hand any``), which
+    the ``hands`` step then sets by what flows through each."""
+    return bool(_PINNED or SETTINGS.types)
+
+
+def _end_options(cat, net, key, side, rect=None):
+    """The hand options of machine ``key``'s end of ``net`` (``side`` "in": it takes from the
+    net, "out": it puts onto it): ``handopts.options`` of the flow the design asks there
+    (``_NEED``; a mall machine has none and gets one hand of any kind), the rates and prices of
+    every inserter type the force has (``_hand_rates``), and the room of the machine's two
+    rings (``rect``). -> ([Option] cheapest first, rates, prices, flow), the rates and prices of
+    the types no other type beats (``handopts``: of two of one reach, the one that moves as
+    much for no more). No set meets the flow on the perimeter: [] (the search lays what fits);
+    with the count fixed by the settings, that count."""
+    flow = _NEED.get((net, key, side))
+    if flow is not None and not 0 < flow < INF_RATE:
+        flow = None
+    rates = {n: r for n, r in _hand_rates(cat, onto_belt=side == "out").items()
+             if SETTINGS.allowed(n)}
+    prices = _hand_prices(rates, drop=side == "out")
+    kept = {n for o in handoptsmod.options(None, rates, prices, None, SETTINGS)
+            for n, _c in o.hands}
+    rates = {n: r for n, r in rates.items() if n in kept}
+    prices = {n: p for n, p in prices.items() if n in kept}
+    room = handoptsmod.room_of(rect[2] - rect[0], rect[3] - rect[1]) if rect else None
+    opts = handoptsmod.options(flow, rates, prices, room, SETTINGS)
+    if any(o.count == 0 for o in opts):
+        # a flow too small to count (a machine nothing takes from yet): one hand of any kind
+        flow = None
+        opts = handoptsmod.options(None, rates, prices, room, SETTINGS)
+    if not opts and SETTINGS.count.mode not in ("auto", "off"):
+        opts = handoptsmod.options(None, rates, prices, room, SETTINGS)
+    weighted = {n: p * SETTINGS.weight(n) for n, p in prices.items()}
+    if not _own_names():
+        lay = {n: (_HANDS[0][0] if _REACH.get(n, 1) == 1 else n) for n in rates}
+        opts = [handoptsmod.Option(tuple(sorted((lay[n], c) for n, c in o.hands)), o.rate,
+                                   o.price) for o in opts]
+        rates = {lay[n]: r for n, r in rates.items()}
+        weighted = {lay[n]: p for n, p in weighted.items()}
+    return opts, rates, weighted, flow
+
+
+def _options_part(cat, net, key, side, rect):
+    """What the compile-store key says of one machine end's hands (``unit_parts``): its option
+    list, or None where the end takes one hand whatever it is (no flow known, or every option
+    one hand of the same types as with none: such a unit keys as before). The flow itself is
+    named only where the search reads it past the options: no set meets it (every hand that
+    fits is laid, and the report gives the flow), or a machine puts out more than a lane
+    carries (its drops are spread by their share of it, ``Put.share``). Two units whose flows
+    differ and whose options are the same are laid the same, and stay twins."""
+    opts, rates, _prices, flow = _end_options(cat, net, key, side, rect)
+    if flow is None or (opts and all(o.count == 1 for o in opts)
+                        and {n for o in opts for n, _c in o.hands} == set(rates)):
+        return None
+    read = not opts or (side == "out" and flow > _lane_cap(cat) + 1e-9)
+    return (side, [o.hands for o in opts], round(flow, 6) if read else None)
 
 
 def _sizing(flat, cat):
@@ -1082,16 +1211,10 @@ def _sizing_hand(cat):
     design pinned (``route --hand inserter``: nothing raises those later); else the best rung
     robots can build now when the stock was read; else the best rung the catalog has (the fast
     inserter the router lays by default)."""
-    from . import avail as availmod
     from . import lanes as lanesmod
-    if _PINNED:
-        return _PINNED
-    if availmod.snapshot().sup is None:
-        rungs = [h for h in SIZING_RUNGS if cat.has_entity(h)]
-    else:
-        rungs = [h for h in SIZING_RUNGS if availmod.buildable(h)]
-    if not rungs:
-        return availmod.HANDS[0]
+    rungs = list(_short_rungs(cat))
+    if len(rungs) == 1:
+        return rungs[0]
     # 3.9.6: the fastest, at the force's hand sizes; on a tie the lower rung (a bulk inserter at
     # a bulk hand of 1 moves what a fast one does, and needs research the force may not have)
     hand, bulk = _HAND_SIZE
@@ -1148,7 +1271,12 @@ def _tap_counts(flat, cat, need=None, hand=None):
         for (key, side), r in want.items():
             if need is not None:
                 need[(name, key, side)] = r
-            k = min(TAPS_MAX, math.ceil(r / (take if side == "in" else put) - 1e-9))
+            # 5.0 step 2.3: the count is the cheapest hand option's (``handopts``, in the short
+            # hand: what the old engines lay and what a stored unit is keyed by); the lane
+            # search takes the whole option list (``_end_options``) and has no cap
+            opts = handoptsmod.options(r, {"short": take if side == "in" else put},
+                                       settings=_count_settings())
+            k = min(TAPS_MAX, opts[0].count) if opts else 1
             if k > 1:
                 out[(name, key)] = k
     return out
@@ -1790,26 +1918,67 @@ def _lane_na(job):
     return ""
 
 
-def _lane_later(job):
-    """Why the old engine goes before the lane search for this net, or "": a machine that
-    takes or gives k > 1 hands. The lane search has no count of a machine's hands in its state
-    (a belt wrapping a 1x1 chest for three taps) and no tunnel into the tree (a second hand
-    dropping onto an underground whose exit takes the first hand's drop: green_cell's cu); the
-    tile-state engines have both. PLAN-ROUTER step 2 makes the inserter a move of the search."""
-    if any(_TAPS.get((job.net, key), 1) > 1 for key, _r in job.sources + job.taps):
-        return "k hands on a machine (step 2)"
+def _one_tile(rect):
+    return rect[2] - rect[0] == 1 and rect[3] - rect[1] == 1
+
+
+def _lane_later(job, cat=None):
+    """Why the old engine is asked as well as the lane search for this net, or "": a 1x1 end
+    (a chest) with k > 1 hands, whose four sides are one tile each. The lane search lays a
+    machine's hands a leg at a time and wraps a belt round it (5.0 step 2.3,
+    ``lanesearch._fill``); what it still lacks there (step 5's rung 3, flow per branch):
+
+    - into a chest the belt cannot wrap, the other hands want branches of their own, each with
+      its share of the flow, and the search has no flow per branch;
+    - out of a chest, the tile-state hub lays a tunnel under the chest itself, so the hands on
+      its two sides drop onto one line (bench green_cell's ``cu``); the lane search has no
+      tunnel into the tree, and its second drop takes a belt round the chest.
+
+    The two plans are compared (``_lanes_first``): the one with more hands, then the cheaper.
+    A chest that puts on more than one lane carries is the lane search's alone: it spreads the
+    drops over both lanes (``LaneJob.cap``), which the hub does not."""
+    if os.environ.get("FK_LANE_LATER", "1") == "0":       # a measurement switch
+        return ""
+    cap = _lane_cap(cat) if cat is not None else INF_RATE
+    ends = [(k, r, "out") for k, r in job.sources] + [(k, r, "in") for k, r in job.taps]
+    if any(side == "out" and _one_tile(rect) and _TAPS.get((job.net, key), 1) > 1
+           and _NEED.get((job.net, key, "out"), 0.0) > cap + 1e-9 for key, rect, side in ends):
+        return ""
+    if any(_one_tile(rect) and _TAPS.get((job.net, key), 1) > 1 for key, rect, _side in ends):
+        return "k hands on a 1x1 chest (flow per branch, a tunnel under it: step 5)"
     return ""
 
 
+def _plan_price(plan):
+    """A plan's entities at the search's prices (turns apart): what two engines' plans of one
+    net are compared by."""
+    total = 0.0
+    for e in plan or ():
+        name = e["name"]
+        if "inserter" in name:
+            total += COSTS["long_tap"] if _REACH.get(name, 1) == 2 else COSTS["tap"]
+        elif "underground" in name:
+            total += COSTS["ug"] / 2
+        elif "splitter" in name:
+            total += COSTS["split"]
+        else:
+            total += COSTS["belt"]
+    return total
+
+
+def _hands_in(plan):
+    return sum(1 for e in plan or () if "inserter" in e["name"])
+
+
 def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
-    """5.0 (PLAN-ROUTER step 1): a plain belt net is one lane-state job (``_lane_job``) with
-    the hands the sizing asks; where it finds no route the old engine ``old`` (the tile-state
-    tree or hub, which counts a machine's k hands in its search state) is tried with the same
-    hands, and where that finds none too, the lane job again with fewer hands (lay what fits).
-    A net with k > 1 hands on a machine tries the old engine first (``_lane_later``). A
-    straight net (``NetJob.straight``, a stack cell's through belt) is searched straight first,
-    with every hand that fits (5.0, D4: straight is a property of the net the search honours;
-    the separate ``_straight`` layer is gone), then as any other net. -> (plan, how)."""
+    """5.0 (PLAN-ROUTER step 1): a plain belt net is one lane-state job (``_lane_job``), every
+    machine end with its hand options (step 2.3); where an end's options do not fit it lays
+    what fits and says so. Where it finds no route the old engine ``old`` (the tile-state tree
+    or hub) is tried. For a net with k > 1 hands on a 1x1 chest the old engine is asked too,
+    and the plan with more hands, then the cheaper, is laid (``_lane_later``). A straight net
+    (``NetJob.straight``, a stack cell's through belt) is searched straight first (5.0, D4:
+    straight is a property of the net the search honours; the separate ``_straight`` layer is
+    gone), then as any other net. -> (plan, how)."""
     if not LANE_HUB or _lane_na(job):
         return old(cat, job, blocked, spans, clear, box, limit)
     plain = old
@@ -1818,53 +1987,105 @@ def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
         # the old engine lays the belt after the search's machine-to-machine links
         return _old_with_links(cat, job, blocked, spans, clear, box, limit, plain)
     if job.straight:
-        for fit in (False, True):
-            plan, why = _lane_job(cat, job, blocked, spans, box, limit, fit=fit, straight=True)
-            if plan is not None:
-                return plan, why
+        plan, why = _lane_job(cat, job, blocked, spans, box, limit, straight=True)
+        if plan is not None:
+            return plan, why
         if job.straight == STRAIGHT_NET:
             # 5.0 (D4): the source says straight, so no other shape is tried
             return None, (f"no straight route (net {job.net} straight)"
                           + (f": {why}" if why else ""))
-    how = None
-    if _lane_later(job):
-        plan, how = old(cat, job, blocked, spans, clear, box, limit)
-        if plan is not None:
-            return plan, how
     plan, why = _lane_job(cat, job, blocked, spans, box, limit)
-    if plan is not None:
+    if plan is not None and not _lane_later(job, cat):
         return plan, why
-    if how is None:
-        plan, how = old(cat, job, blocked, spans, clear, box, limit)
-        if plan is not None:
-            return plan, f"{how} (the lane search: {why})" if why else how
-    plan2, why2 = _lane_job(cat, job, blocked, spans, box, limit, fit=True)
-    if plan2 is not None:
-        return plan2, why2
-    return None, how
+    rode, short = list(getattr(job, "rode", ())), list(getattr(job, "short", ()))
+    plan2, how = old(cat, job, blocked, spans, clear, box, limit)
+    if plan is None:
+        if plan2 is not None:
+            return plan2, f"{how} (the lane search: {why})" if why else how
+        return None, how
+    if plan2 is not None and (-_hands_in(plan2), _plan_price(plan2)) < \
+            (-_hands_in(plan), _plan_price(plan)):
+        return plan2, how
+    job.rode, job.short = rode, short
+    return plan, why
 
 
-def _fit_ladder(job, grid):
-    """The hands on each machine of ``job``, rung by rung, for ``_lane_job``: [{("s" | "t",
-    key): hands}], the first as the sizing asks (``_TAPS``, at most ``TAPS_MAX``), then one
-    machine stepped down at a time to one, the tightest first: the least room beside it (free
-    tiles on its sides) for the hands it asks. A driver's hands come in its key's rows; a machine
-    that drives and takes has a cap of each."""
-    caps, room = {}, {}
-    for side, ends in (("s", job.sources), ("t", job.taps)):
-        for key, rect in ends:
-            caps[(side, key)] = min(_TAPS.get((job.net, key), 1), TAPS_MAX)
-            x0, y0, x1, y1 = rect
-            beside = [(x, y0 - 1) for x in range(x0, x1)] + [(x, y1) for x in range(x0, x1)] + \
-                [(x0 - 1, y) for y in range(y0, y1)] + [(x1, y) for y in range(y0, y1)]
-            room[(side, key)] = sum(1 for t in beside if not grid.blocked(t))
-    ladder = [dict(caps)]
-    for m in sorted((m for m in caps if caps[m] > 1),
-                    key=lambda m: (room[m] - caps[m], m)):
-        while caps[m] > 1:
-            caps[m] -= 1
-            ladder.append(dict(caps))
-    return ladder
+def _later_on(job, laid, nets_on):
+    """{machine key: [(net, side)]} the other belt nets on each of ``job``'s machines that
+    have nothing laid yet (``laid``: the nets laid this run or standing; ``nets_on`` {machine:
+    [(net, side)]}): the nets whose hands this one leaves tiles for (``_leave``)."""
+    out = {}
+    for key, _r in list(job.taps) + list(job.sources):
+        rest = [(n, side) for n, side in nets_on.get(key, ()) if n != job.net and n not in laid]
+        if rest:
+            out[key] = rest
+    return out
+
+
+def _leave(cat, job, key, rect):
+    """{1: near tiles, 2: far tiles} of machine ``key``'s rings that ``job``'s hands leave free
+    (5.0 step 2.3c): what the cheapest hand option of every net on the machine not laid yet
+    stands on (``job.later``). Arithmetic only, and only between nets on one machine: it stands
+    in until negotiation (step 4) prices those tiles like any other."""
+    near = far = 0
+    for other, side in job.later.get(key, ()):
+        opts = _end_options(cat, other, key, side, rect)[0]
+        if SETTINGS.far.mode == "last":
+            # that net's search lays short hands first: its cheapest set of short hands, where
+            # it has one (the cheapest of all may be one long hand, which it would not lay)
+            opts = [o for o in opts if not o.far()] or opts
+        if opts:
+            near += opts[0].near()
+            far += opts[0].far()
+        else:
+            near += 1                     # no set meets its flow: one hand's tile at least
+    return {1: near, 2: far} if near or far else {}
+
+
+def _hands_text(hands):
+    return " + ".join(f"{c} {n}" for n, c in sorted(dict(hands).items())) or "no hand"
+
+
+def _short_lines(job, lj, tree, box, me=1):
+    """The report words for the machine ends of ``tree`` no hand option was laid whole at
+    (``LaneTree.short``, 5.0 step 2.3d): what the hands laid carry of the flow, the cheapest
+    option that would have met it, and what stood on the machine's rings."""
+    out = []
+    for at, info in sorted(tree.short.items(), key=lambda kv: str(kv[0])):
+        if isinstance(at, int):
+            end, name, word = lj.goals[at], lj.goals[at].name, "gets"
+        else:
+            end, name, word = lj.puts[at], at, "puts on"
+        if end.options is None:
+            continue
+        best = min(end.options, key=lambda o: o.price) if end.options else None
+        flow = f" of {end.flow:.2f}/s" if end.flow else ""
+        text = (f"{name} {word} {info['carried']:.2f}/s{flow} by {_hands_text(info['have'])}; "
+                + (f"{_hands_text(best.hands)} would meet it" if best is not None else
+                   "no set of the force's hands meets it on the machine's perimeter"))
+        rings = info.get("rings")
+        if rings:
+            why = []
+            for r, word2 in ((1, "near"), (2, "far")):
+                free, own, taken = rings[r]
+                out_box = [q for q in taken if not (box[0] <= q[0] < box[2]
+                                                    and box[1] <= q[1] < box[3])] if box else []
+                parts = []
+                if own:
+                    parts.append(f"{own} by this net's own belt and hands")
+                if len(taken) - len(out_box):
+                    parts.append(f"{len(taken) - len(out_box)} by the ground or other nets")
+                if out_box:
+                    parts.append(f"{len(out_box)} outside the unit's frame")
+                if parts:
+                    why.append(f"of its {free + own + len(taken)} {word2} tiles "
+                               + ", ".join(parts))
+            text += "; blocked: " + ("; ".join(why) if why else
+                                     "no belt of the net reaches a free hand tile")
+        elif info.get("why"):
+            text += f"; blocked: the next hand {info['why']}"
+        out.append(text)
+    return out
 
 
 def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, both=False,
@@ -1875,60 +2096,130 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
     root's back, a drop onto a tree belt), no splitter merging the drivers. A driver reaches a
     consumer the way its items really flow, so a later stage that adds a driver grows the same
     tree. One driver or many, one consumer or many (5.0: the tile-state tree's forward and
-    reverse modes are this job too). ``fit``: the hands the sizing asks did not fit; fewer, down
-    to one a machine. ``straight``: no turn (``LaneJob.straight``). ``both``: the belt carries
-    the net on both lanes and every belt end wants both (a pair that comes in paired: the
-    start holds both, so a side-load, which would squeeze them onto one lane, never meets an
-    end). ``standing`` (5.0 step 3, ``lanesearch.Standing``): what stands of the net; the job's
-    tree is seeded with it and the search lays only what the ends that do not stand in it need
-    (``_grow_net``); the tree is left in ``job.grown``. -> (plan entities, report text) or
-    (None, why); "" when the net is not such a job (``_lane_na``)."""
+    reverse modes are this job too).
+
+    5.0 step 2.3: every machine end goes in with its hand options (``_end_options``,
+    ``fkcore.handopts``): an end is met when any one option's hands are laid, and which option,
+    which tiles, the near or the far row, which side and which hand are the search's, priced.
+    Nothing counts a machine's hands or names their type beforehand. Where no option fits, what
+    fits is laid and the report says what it carries, the cheapest option that would have met
+    the flow, and what stood in its way. The hands of the nets on the same machine that are
+    not laid yet keep their tiles (``_leave``: taps and drops); where this net cannot route or
+    meet an end otherwise it takes them and says so. A machine's drops spread over both lanes
+    where one lane cannot take its flow (``LaneJob.cap``).
+
+    The search runs once in the common case. A machine left short by short hands first
+    (``SETTINGS`` far row "last") whose options hold long hands is searched again with both
+    rows priced in one search, and then with its ``FAR_TRIES`` cheapest options one at a time
+    (the fill lays a set a leg at a time, and short hands laid early can stand where the set
+    that fits wants long ones); each is kept where the ends lack less.
+
+    ``fit``: not used any more (the hands that fit are laid in one pass). ``straight``: no turn
+    (``LaneJob.straight``). ``both``: the belt carries the net on both lanes and every belt end
+    wants both (a pair that comes in paired: the start holds both, so a side-load, which would
+    squeeze them onto one lane, never meets an end). -> (plan entities, report text) or (None,
+    why); "" when the net is not such a job (``_lane_na``). ``direct`` False: no machine-to-machine
+    link is laid (a pair's member nets, ``_paired``: the links took the two nets as one).
+    ``standing`` (5.0 step 3, ``lanesearch.Standing``): what stands of the net; the job's tree is
+    seeded with it and the search lays only what the ends that do not stand in it need
+    (``_grow_net``); the tree is left in ``job.grown``."""
     from . import lanesearch as ls
     if _lane_na(job):
         return None, ""
+    job.short = []
+    if fit:
+        return None, ""
     net, me = job.net, 1
     grid = _Bounded(blocked, box, spans)
-    why = ""
-    # as many hands on a machine as the sizing asks (``_TAPS``); ``fit``: fewer, one machine at
-    # a time, the tightest first (the fewest free tiles beside it for what it asks), each down
-    # to one before the next (5.0: lay what fits, too-thin says what it costs; a 3-tile stack
-    # cell has room for 3 hands, not 2 + 2, and a machine with room for one hand cuts no other
-    # machine's hands)
-    ladder = _fit_ladder(job, grid)
-    ladder = ladder[1:] if fit else ladder[:1]
-    if not ladder:
-        return None, why
-    for caps in ladder:
-        sources = []
-        for key, rect in job.sources:
-            sources += [(key, rect)] * caps[("s", key)]
-        # the short hands first, a long one only where no short one routes (``_passes``' rungs)
-        for hands in _HANDS:
-            need = (me, me) if both else (ls.ANY, ls.ANY)
-            goals = [ls.Fixed(f"g{i}", t, h, need, nets={me})
-                     for i, (t, h) in enumerate(job.goals)]
-            goals += [ls.Tap(key, rect, {me}, caps[("t", key)], hands)
-                      for key, rect in job.taps]
-            lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
-                            {me: sources}, goals, hands=_HANDS[-1], no_stub=True,
-                            straight=straight, rounds=steinermod.IMPROVE, arms=_ARMS,
-                            link_k=_link_ks(job), shared=set(job.shared),
-                            direct=direct, standing={me: standing} if standing else None)
-            res = ls.route(grid, lj, limit=limit)
-            met = res.trees[me].met()
-            if not res.problems and len(met) == len(goals):
+    sources = list({key: (key, rect) for key, rect in job.sources}.values())
+    need = (me, me) if both else (ls.ANY, ls.ANY)
+    puts = {}
+    kept = {key: _leave(cat, job, key, rect) for key, rect in list(job.taps) + sources}
+    for key, rect in sources:
+        opts, rates, prices, flow = _end_options(cat, net, key, "out", rect)
+        puts[key] = ls.Put(opts, prices, rates, flow)
+    took, all_opts = [], {}
+    # the hands the settings allow (a type or the far row turned off is not laid at all)
+    hands = tuple(h for h in _HANDS[-1] if SETTINGS.allowed(h)) or _HANDS[-1]
+
+    def run(reserve, far_last=SETTINGS.far.mode == "last", only=None):
+        goals = [ls.Fixed(f"g{i}", t, h, need, nets={me}) for i, (t, h) in enumerate(job.goals)]
+        for key, rect in job.taps:
+            opts, rates, prices, flow = _end_options(cat, net, key, "in", rect)
+            if only and key in only:
+                opts = [only[key]]
+            names = tuple(sorted(rates, key=lambda n: _REACH.get(n, 1))) or hands
+            goals.append(ls.Tap(key, rect, {me}, inserters=names, options=opts,
+                                prices=prices, rates=rates, flow=flow,
+                                leave=kept[key] if reserve else None))
+            goals[-1].options_all = all_opts.setdefault(key, list(opts)) if not only else \
+                all_opts[key]
+        for key, put in puts.items():
+            put.leave = dict(kept[key]) if reserve else {}
+        lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
+                        {me: sources}, goals, hands=hands, no_stub=True,
+                        straight=straight, rounds=steinermod.IMPROVE, arms=_ARMS,
+                        link_k=_link_ks(job), shared=set(job.shared), direct=direct,
+                        standing={me: standing} if standing else None,
+                        puts=puts, cap=_lane_cap(cat), far_last=far_last)
+        res = ls.route(grid, lj, limit=limit)
+        ok = not res.problems and len(res.trees[me].met()) == len(goals)
+        return lj, res, ok
+
+    def lacks(lj, res):
+        """(ends left short, the items/s they lack) of a run that routed."""
+        n, gap = 0, 0.0
+        for k, info in res.trees[me].short.items():
+            end = lj.goals[k] if isinstance(k, int) else lj.puts.get(k)
+            n += 1
+            gap += max(0.0, (getattr(end, "flow", None) or 0.0) - info.get("carried", 0.0))
+        return n, round(gap, 6)
+
+    reserve = any(kept.values())
+    lj, res, ok = run(reserve)
+    if reserve and (not ok or res.trees[me].short):
+        # the tiles kept for the nets laid after it may be what it lacked: once more, taking
+        # them, kept where that routes it or meets an end (an end that stays short either way
+        # leaves the tiles: a few more hands there are not worth the other net's)
+        lj2, res2, ok2 = run(False)
+        if ok2 and (not ok or lacks(lj2, res2)[0] < lacks(lj, res)[0]):
+            lj, res, ok = lj2, res2, ok2
+            reserve = False
+            took = sorted({f"{n} on {key}" for key in kept
+                           for n, _side in job.later.get(key, ())})
+    if ok and SETTINGS.far.mode == "last" and any(
+            isinstance(k, int) and lj.goals[k].far_types() for k in res.trees[me].short):
+        # short hands first left a machine short where a set with long hands is among its
+        # options: once more with both rows priced in one search ("auto"), kept where the
+        # ends lack less
+        lj2, res2, ok2 = run(reserve, far_last=False)
+        if ok2 and lacks(lj2, res2) < lacks(lj, res):
+            lj, res, ok = lj2, res2, ok2
+        # still short: the search fills a set a leg at a time and may have laid short hands
+        # where the set that fits wants long ones. Each of the machine's cheapest options on
+        # its own, until one is laid whole (``FAR_TRIES`` of them)
+        for n in range(FAR_TRIES):
+            left = [lj.goals[k] for k in res.trees[me].short if isinstance(k, int)]
+            only = {g.name: g.options_all[n] for g in left if len(g.options_all) > n}
+            if not only:
                 break
-            why = "; ".join(res.problems[:3]) or f"{len(goals) - len(met)} consumers not reached"
-        else:
-            continue
-        break
-    else:
-        return None, why
+            lj2, res2, ok2 = run(reserve, far_last=False, only=only)
+            if ok2 and lacks(lj2, res2) < lacks(lj, res):
+                for g in lj2.goals:
+                    if getattr(g, "name", None) in only:      # the report names every option
+                        g.options = list(all_opts[g.name])
+                lj, res, ok = lj2, res2, ok2
+    if not ok:
+        met = res.trees[me].met()
+        return None, "; ".join(res.problems[:3]) or \
+            f"{len(lj.goals) - len(met)} consumers not reached"
     tree = _no_tails(res.trees[me], net, standing.used() if standing else ())
     job.grown = tree
     c = tree.counts()
     links = [ls.hand_plan(mv[:4]) for mv in tree.links]
     job.rode = list(tree.ridden)
+    # the machines left short of hands (``_sink_short``)
+    job.short = [lj.goals[k].name if isinstance(k, int) else k for k in tree.short]
     direct = _direct_how(links, tree.ridden, job.shared) if links or tree.ridden else ""
     if not tree.own() and not tree.taps and not tree.drops:
         return tree.entities(net), direct
@@ -1946,6 +2237,10 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
             + (f", {ins} inserters" if ins else "")
             + f", lane search ({job.drivers()} drivers on one tree" + (f": {said}" if said else "")
             + (", straight" if straight else "") + ")")
+    for line in _short_lines(job, lj, tree, box):
+        text += f"; short: {line}"
+    if took:
+        text += f"; took the tiles kept for {', '.join(took)}"
     return tree.entities(net), (f"{direct}, then {text}" if direct else text)
 
 
@@ -4547,7 +4842,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     # 3.9.5: how many inserters each link is laid with is an input of the routes. Only a link
     # of more than one is named, so a unit with none keys as before and its stored routes stand;
     # one whose links grow (or shrink) is laid again
-    sizing = []
+    sizing, options = [], []
     for n in sorted(mine, key=lambda m: rel[m]):
         j = js[n]
         got = sorted({(key_of(k), _TAPS[(n, k)]) for k, _r in list(j.taps) + list(j.sources)
@@ -4556,8 +4851,22 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
                        for t, _r2 in j.taps if _link_k(n, s, t) > 1)
         if got or links:
             sizing.append((rel[n], got, links))
+        # 5.0 step 2.3: the lane search lays a machine end's hands from its option list, which
+        # comes of its flow (no cap, so ``_TAPS`` no longer says it all: 20/s and 30/s both
+        # count six there and lay 8 and 11 hands). Only an end of more than one hand is named
+        ends = sorted((key_of(k),) + part for side, row in (("in", j.taps), ("out", j.sources))
+                      for k, r in row
+                      for part in [_options_part(cat, n, k, side, r)] if part is not None)
+        if ends:
+            options.append((rel[n], ends))
     if sizing:
         parts.append(("sizing", sizing))
+    if options:
+        parts.append(("hand options", options))
+    # 5.0 step 2.3: the options stage's settings are an input of every hand laid; the defaults
+    # are not named, so a unit routed under them keys as before
+    if SETTINGS != _SETTINGS_DEFAULT:
+        parts.append(("hand settings", repr(SETTINGS)))
     return parts
 
 
@@ -5438,6 +5747,16 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # Rory 11-11: driver machine -> the nets it drives (whose hands a net may ride on), and
     # net -> the nets whose hands it rode on (``lay_net``)
     by_source, riders = {}, {}
+    # 5.0 step 2.3c: {machine: [(net, side)]} the belt nets on each machine
+    nets_on = {}
+    for n in sorted(flat.nets):
+        fn = flat.nets[n]
+        for key, item in fn.consumers:
+            if not cat.is_fluid(item) and (n, "in") not in nets_on.setdefault(key, []):
+                nets_on[key].append((n, "in"))
+        for key, item in fn.drivers:
+            if not cat.is_fluid(item) and (n, "out") not in nets_on.setdefault(key, []):
+                nets_on[key].append((n, "out"))
     for n, j in js.items():
         for sk, _r in j.sources:
             by_source.setdefault(sk, []).append(n)
@@ -5526,6 +5845,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         job, hands = js[net], ridable(net)
         if hands:
             job = _replace(job, shared={p: o for p, (o, _k) in hands.items()})
+        later = _later_on(job, set(added) | set(standing_of), nets_on)
+        if later:
+            job = _replace(job, later=later)
         if offer is not None:
             got, why = offer
         else:

@@ -98,27 +98,34 @@ class FitLadder(unittest.TestCase):
     def test_a_tight_driver_cuts_no_consumers_hands(self):
         """Review 4: one cap for every consumer and one for every driver, consumers held at 1
         on every rung that steps drivers down: a driver with room for one hand cut a consumer
-        with room for three to one. Each machine steps down alone, the tightest first."""
+        with room for three to one. The fix stepped each machine down alone; with step 2.3
+        every machine end has its own hand options and there is no ladder, and the review's
+        case holds the same way: the driver is laid short by one hand and says so, the
+        consumer gets the three its flow asks."""
         S, T = (1, -2, 2, 0), (0, 3, 3, 6)
         job = route.NetJob("n7", starts=[((0, 1), 1)], goals=[((2, 1), 1)],
                            sources=[("s", S)], taps=[("t", T)], straight=True)
         held = {(x, y) for r in (S, T) for x in range(r[0], r[2]) for y in range(r[1], r[3])}
-        old = dict(route._TAPS)
-        route._TAPS.update({("n7", "s"): 3, ("n7", "t"): 3})
+        flow = 2.5 * max(route._hand_rates(CAT).values())      # three of the fastest hand
+        old = dict(route._NEED)
+        route._NEED.update({("n7", "s", "out"): flow, ("n7", "t", "in"): flow})
         try:
             plan, how = route._lane_job(CAT, job, held, {0: set(), 1: set()}, (-6, -6, 8, 9),
-                                        60000, fit=True, straight=True)
+                                        60000, straight=True)
         finally:
-            route._TAPS.clear()
-            route._TAPS.update(old)
+            route._NEED.clear()
+            route._NEED.update(old)
         self.assertIsNotNone(plan, how)
-        into = 0
+        into = out = 0
         for e in plan:
             if "inserter" in e["name"]:
                 pd = armsmod.tiles(e["name"], int(e["direction"]), e,
                                    (math.floor(e["x"]), math.floor(e["y"])))
                 into += _in(pd[1], T)
-        self.assertEqual(into, 3, how)
+                out += _in(pd[0], S)
+        self.assertEqual((into, out), (3, 1), how)
+        self.assertIn("short: s puts on", how)
+        self.assertNotIn("short: t gets", how)
 
 
 class StraightNetsOffTheLanePath(unittest.TestCase):

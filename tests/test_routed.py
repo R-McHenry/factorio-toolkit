@@ -66,14 +66,15 @@ class CircuitRowTest(unittest.TestCase):
 
     def test_more_hand_lifts_it(self):
         # a force with the inserter capacity research (hand 2): 2.4 cables/s a long-handed hand,
-        # more than the 2.25 asked; the chest's hands put every cable on one lane, and that
-        # yellow lane's 7.5/s binds next: 2.5 circuits/s
+        # more than the 2.25 asked. Before 5.0 step 2.3 the chest's hands put every cable on one
+        # lane, and that yellow lane's 7.5/s bound next (2.5 circuits/s); the search now spreads
+        # a source's drops over both lanes where its flow is more than one carries (three hands
+        # onto one lane, the fourth onto the other), so the row runs at its nominal 3 circuits/s
         r = routed.solve(self.flat, self.lay, CAT, hand=2)
         made = sum(r.util(k) for k in self.flat.insts["circ"].machines)
-        self.assertAlmostEqual(made, 7.5 / 3, places=3)
+        self.assertAlmostEqual(made, 3.0, places=3)
         _lines, checks = routed.report(r, "t")
-        self.assertEqual(len(checks), 1)
-        self.assertIn("9.00/s required where its yellow lanes carry 7.50/s", str(checks[0]))
+        self.assertEqual(checks, [])
 
 
 class RedgreenRoutedTest(unittest.TestCase):
