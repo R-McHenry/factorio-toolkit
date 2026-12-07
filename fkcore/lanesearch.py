@@ -777,8 +777,11 @@ class LaneTree:
 
     def overlaps(self):
         """The tiles two of the tree's own carriers share (a belt, an underground end, a
-        splitter's half, an inserter): a tree may lay nothing over itself. -> sorted tiles."""
-        return sorted(t for t, owners in self.tiles().items() if len(set(owners)) > 1)
+        splitter's half, an inserter): a tree may lay nothing over itself. A state under a
+        splitter's half (``under``, 5.0 step 3: the half that feeds a consumer's belt itself,
+        or a standing splitter's) is that half, no carrier of its own. -> sorted tiles."""
+        return sorted(t for t, owners in self.tiles().items()
+                      if len({o for o in owners if o not in self.under}) > 1)
 
     def free(self, t):
         return (not self.grid.blocked(t) and t not in self.tiles() and t not in self.reserved
