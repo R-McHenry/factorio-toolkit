@@ -1100,3 +1100,182 @@ Hosts in production: other nets' carriers, template belts, the shared hand. Buil
   build (an older kernel runs every leg in Python).
 - The three tests red before this item (`test_driver_side`, `test_route_promote`,
   `test_layout.LoopTest`) were not touched.
+
+## W12
+
+Negotiation with rides; order effects out. Built from 27e6d5e (W11). Two of the four
+done-whens are not met (the 2% spread and the 185 carriers); both are listed below with their
+figures and what was found to be the cause.
+
+### The measure
+
+`python tools\route_orders.py` routes early-mall, compact-mall and redgreen from scratch in
+the order of the file and in three shuffled ones (`route --first` with every net, shuffled by
+seed 1, 2, 3) and prints carriers, nets failed, nets open and leaks by `connect`, rounds and
+seconds per order (`--nets`: carriers per net; any `.fk` path is a source). About 50 s.
+
+| source | before (27e6d5e) | after | spread before -> after |
+|---|---|---|---|
+| early-mall | 150 to 162 | 156, 149, 156, 150 | 8.0% -> 4.7% |
+| compact-mall | 220 to 237 | 227, 218, 227, 220 | 7.7% -> 4.1% |
+| redgreen | 308 with `cable` and `ins_` unrouted, to 422 | 335, 341, 342, 343 | 37% -> 2.4% |
+
+After: every net routed, none open, no leak, in all twelve runs.
+
+### What was built
+
+- **`fkcore/unitroute.py`**
+  - `negotiate`: round 1 searches every net alone on the hard ground (with the ring
+    pre-price) and lays none before all are searched. In rounds 2 to 8 a net's turn is: a
+    search over the soft ground; where that route pays, or the net has something to ride, a
+    search on the other nets' routes as they stand (hard ground: this is where hosts are
+    the others' current routes, inside a round); then it takes the cheapest at the round's
+    prices of every route known for it whose hosts still stand (`UnitState.best`). A net
+    whose soft search finds nothing (the search limit at high prices) keeps its known
+    routes and is not searched over soft ground again. The next round's nets: the clashing
+    ones, the failed ones, the stale riders, and, while a route changed, the nets laid on
+    more carriers than their shortest known route.
+  - `UnitState.known` / `Found` / `learn` / `longer` / `best` / `clear` / `blockers` /
+    `stands` / `cost` / `snapshot` / `restore`; `KNOWN_MAX` 6 routes a net.
+  - `UnitState.stale`: a rider is stale only where a carrier it rides no longer stands as it
+    was (`Ride.need`), not whenever its host was laid again. Stale riders clash (`judged`).
+  - `Soft` (a dict of tile prices with `spans`, per axis the price of a tile under another
+    net's tunnel of that axis), `unblocked`; `UnitState.tunnels`, `soft()` fills the spans;
+    `clashes` unchanged (two tunnels on one axis clashed before, with no price).
+  - `settle`: takes up only the clashing nets (and stale riders), lays the most-ridden first,
+    then the stuck ones, then in order (`_lay`: the shortest of a fresh hard search and the
+    known routes that stand clear).
+  - `give_way` (`YIELD_PASSES` 3, `YIELD_GROUP` 4): a net takes a shorter route already known
+    for it, the nets in its way and the riders left hanging are taken up and laid again, and
+    the try is kept only where `UnitState.cost` drops; else `restore`. No clock, no new
+    search for the net itself, the same result every run. Said plainly: this is a relative
+    of W10's deleted group try (move a net and the nets in its way together), without the
+    clock, the orders tried or the budget.
+  - `tighten` takes known clear routes too; after `settle`: `tighten`, `give_way`,
+    `ordered`, and `give_way` again where `ordered` was not kept.
+- **`fkcore/route.py`**: `negotiate_unit` caches a `HostView` per ground (`view_of`), keeps
+  each search's `short`/`notes` by route so the final route's are the job's; the two soft
+  filters use `unitroute.unblocked`; a net the negotiation found no route for is searched
+  after the proposed routes are laid, not at its turn in the order (it took the ground of the
+  proposals after it: mall-shared, shuffle 2, lost `cu`, `fe` and `green` to a failed
+  `gear`).
+- **`fkcore/lanesearch.py`** `_leg_py` and **`native/fkroute` 0.5.7** (`grid.rs`
+  `soft_span0/1`, `lane.rs`): a jump pays the span price of every tile its tunnel covers.
+  `_LEG_NEEDS` and `steiner._SOFT_SPANS_NEED` are (0, 5, 7); rebuilt with
+  `python tools\native_build.py`.
+- **`fkcore/compiled.py`**: `ROUTER = "5.0-w12"`.
+- **`tools/route_orders.py`**, **`tests/test_route_orders.py`**; `tools/router_tests.py` lists
+  both under `compile`. `agent/docs/TOOLKIT.md`: the sentence on what happens after eight
+  rounds.
+
+### What was deleted
+
+- `settle`'s "every net from the first clashing one on, in order" (redgreen's two unrouted
+  nets came from it).
+- The rule that a net rides only in `tighten` after the rounds: hosts are searched in every
+  round.
+- `stale` on any re-lay of the host.
+- No bridge name was removed. `route._promotable`, `_promote` and `_route_promoted` are
+  **kept**, see below.
+
+### What is left, and why
+
+- **The 2% bar is not met.** early-mall 4.7%, compact-mall 4.1%, redgreen 2.4% (its three
+  shuffles alone: 0.6%). What differs between two orders is which of two local optima the
+  unit ends in: the tree search (`_route_one`) is greedy, one leg at a time, and the rounds
+  after the first, `settle`, `tighten`, `give_way` and `ordered` still go through the nets in
+  order. `KNOWN_MAX` 12, `YIELD_GROUP` 6 and more passes changed no figure. Getting from one
+  optimum to the other takes a move of three or more nets at once or a search that is not
+  greedy; neither is built.
+- **Wider spreads outside the three.** `tests/data/line11.fk`: 113, 85, 125, 113 (47%; 108
+  to 117 before). In shuffle 1 `fe_` is laid 16 carriers longer and `gw` and `cu_` ride it
+  (4 and 10 carriers for 27 and 31): a longer host that pays for itself in its riders is not
+  something a net's own turn can choose. `tests/data/mall-shared.fk`: 127, 149, 137, 116
+  with `green` unrouted in shuffle 3 (before: 167, 162 with `gear` unrouted, 226, 150 with
+  `green` unrouted).
+- **No discount for a host on the slots it is ridden on.** The design asks for it if the
+  shuffle test shows oscillation. What the rounds showed was not oscillation between ridden
+  and unridden routes: units that ran to the cap were two nets on one tunnel row (now
+  priced) and soft searches that would not leave priced tiles (now answered by the hard
+  search beside them). Units settle in 2 to 6 rounds. So `share.weight` on the ride price is
+  still the only discount.
+- **compact-mall cu + fe + products is 210, not 185** (file's order; shuffles 201, 210, 203;
+  213 on 4.3.0).
+  Net by net, file's order, against 4.3.0 (`main` 971f768, `FK_NATIVE=0`): `cu` 50 (41), `fe`
+  108 (92), `products` 52 (80). The whole design: 227 (230). `products` rides and is 28
+  shorter; `cu` and `fe` are 9 and 16 longer, both going round what the other holds. In
+  shuffle 3 they are 32 and 99 with `products` at 72: the sum barely moves.
+- **Carriers against 4.3.0** (measured by hand on the three, same way): early-mall 156 (151),
+  compact-mall 227 (230), redgreen 335 (369). early-mall is the exception: `glo` 7 (1 on
+  4.3.0), `fee` 14 (12), `cu` 11 (10), against `cio` 14 (16), `fem` 33 (34), `few` 37 (38);
+  in shuffles 1 and 3 it is 149 and 150. The other examples are the tally's to say.
+- **`ordered` is kept** (W10's guard): it still wins in some orders.
+- **`_route_promoted` is kept**, named here as the design asks. Over 39 sources in two orders
+  each: 10 calls and 1 win before W12, 6 calls and 0 wins after. It is kept because its
+  case is not one the negotiation covers: `tests/test_route_promote.py` crosses a band of
+  belts of nets that are not laid this run (they stand on the layout, hard ground no round
+  can price), and because the measure the design ties its deletion to does not hold.
+- A tunnel a search starts under (`_under_starts`) pays no span price, in Python or in the
+  kernel.
+- Pairs, wide nets and pinned nets still get no hosts (W11's list).
+- `HostView`'s lane traces are the larger share of the time on a unit with rides (redgreen:
+  about 1.8 of 3.8 s); cached per ground, not made cheaper.
+
+### Python-only moves
+
+None in the leg: the span price is in `_leg_py` and in the kernel (0.5.7). Everything else of
+W12 is the loop (`unitroute.py`), which has no kernel side.
+
+### Tests
+
+- `tests/test_unitroute.py`, `LoopTest`, rewritten to the new loop (31 tests, 1 s):
+  - `test_no_clash_is_one_round_and_no_last_search`: the two searches are on hard ground now
+    (round 1 is every net alone).
+  - `test_what_still_clashes_is_laid_in_order_from_the_first_of_them` and
+    `test_a_net_before_the_first_clash_keeps_its_negotiated_route`: deleted, they pinned the
+    removed settle. In their place `test_a_net_goes_round_where_that_is_cheaper_than_the_price`
+    (the same made-up unit now parts in round 2) and `test_settle_lays_only_what_clashes`.
+  - `test_what_cannot_move_is_settled_first`, `test_the_unit_in_order_is_kept_where_it_is_cheaper`,
+    `test_the_last_search_gives_back_a_detour_whose_reason_left`: the made-up units no longer
+    reach `settle`, `ordered` or `tighten` through the rounds (the rounds solve them), so each
+    now calls the function on a state laid by hand; the last also keeps the run through
+    `negotiate` with what it does now.
+  - `test_the_prior_prices_the_nets_with_no_route_yet`: round 1 asks the prior with no route
+    laid for every net.
+  - New: most-ridden first, a stale rider, the cheapest known route, a net no soft search
+    finds, `give_way` kept and put back, a tunnel under a tunnel, `Soft`/`unblocked`.
+- `tests/test_route_promote.py::test_the_promoting_pass_takes_the_last_pass_answers`: red
+  since W10 (it counted one plain search of `x`; the negotiation and the laying pass each
+  search it). Rewritten to what it guards: the build runs the same plain searches with the
+  promoting search as without, but for `_guarded`'s one for the net then left unrouted.
+- `tests/test_route_orders.py` (new, 11 s): early-mall and line11 route every net in four
+  orders; early-mall's spread at most 6% and no order over 160 carriers; the 2% bar as an
+  expected failure.
+- Run: these three files, green (`test_route_orders`: 1 expected failure). Nothing else was
+  run.
+
+### Bench
+
+`python tools\route_bench.py --short`: before (27e6d5e) 19/19 routed, 14/19 at full rate,
+roots 3 design-bound and 1 router-bound, 7.9 s. After: 19/19 routed, 14/19 at full rate,
+roots 3 design-bound and 2 router-bound, 9.5 s, every job inside its budget (mall_cell 3.8 of
+6 s, was 2.1). Carriers: row12 201 -> 165 (32 underground ends -> 2; 2.2 -> 1.0 s), mall_cell
+161 -> 156, module_8ports 203 -> 200, green_cell 42 -> 43, crossing 184 -> 185. mall_cell:
+the 13 design-bound shortfalls stand (`cabr` and its chain now carry 0.27 where they carried
+0), and `pipeo` is new: router-bound, "used up upstream" at hand `~pipeo/i1` (0.18 of 0.24),
+with `ptgo` following from it. That is a regression of this item and is not fixed.
+
+### What the test stage should show
+
+- The kernel is 0.5.7 (`python tools\native_build.py` in a fresh worktree); with an older
+  one the legs run in Python.
+- Every unit key changes (`ROUTER` 5.0-w12): stores route again.
+- `python tools\route_orders.py` exits 3: every net routed in every order, spreads 4.7%, 4.1%
+  and 2.4%, over the bar of 2.
+- Tests that pin carriers, rounds, `settled` or the count of `_route_one` calls of a
+  negotiated build move: fewer rounds (2 to 6 where 8), `settled` mostly empty, row12 165
+  carriers. Each should be read before its number is changed; a net that fails or leaks where
+  it did not is a finding, not a number.
+- The tally: fewer carriers on the sum (78 builds measured by hand mid-way: 6924 -> 6827, no
+  new failure), with rises on single examples: compact-mall 220 -> 227 and line11 108 -> 113
+  in the file's order. Shortfalls: mall_cell's `pipeo` above; no other was looked at.
