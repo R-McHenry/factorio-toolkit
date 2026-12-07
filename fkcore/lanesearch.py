@@ -2492,32 +2492,46 @@ def _seed(tree, st, job, me):
 
 
 def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log):
-    """5.0 step 3: a consumer machine beside a belt of a tree that stands is fed by the inserter
-    move alone, off a belt every driver's items pass (``LaneTree.trunk``): one hand and no belt,
-    the cheapest leg there is, so it goes before any belt leg. -> the tree, with ``left`` less
-    the goals met."""
+    """5.0 step 3: a consumer machine within a hand's reach of a tree that stands is fed by the
+    inserter move alone, off a belt or an underground end every driver's items pass
+    (``LaneTree.trunk``): one hand and no belt, the cheapest leg there is, so it goes before any
+    belt leg, and with any hand of the job (``job.hands``: a long one where no short one
+    reaches, before a splitter and belts for a short one; the patcher's ``_tap_from`` order).
+    A goal of several hands is left to the belt legs. -> the tree, with ``left`` less the goals
+    met."""
     goals = job.goals
     name = job.nets[me - 1]
     for i in [i for i in left if isinstance(goals[i], Tap)]:
         g = goals[i]
-        sp = _spec(tree, hosts, goals, table, False, met, tapped)
-        trunk = tree.trunk()
-        for s in tree.own():
-            if s not in trunk or g.h(s[0], s[1]) > 0 or tree.carrier(s) != "belt" \
-                    or (tree.succ.get(s) or ("",))[0] == "split":
-                continue
-            ln = tree.lanes.get(s, (EMPTY, EMPTY))
-            path = [(s + ln, -1)]
-            if not _tap_goal(sp, i, [s + ln]):
-                continue
-            new = _attach(tree, path, ("leaf", s), i, goals, sp.entries, tapped, sp.hops)
-            if new is None:
-                continue
-            new.legs.append(("tap", i, s, _delta(tree, new)))
-            tree = new
-            left.remove(i)
-            log.append(f"{name}: +{g.name} (a hand off what stands)")
-            break
+        rungs = [g.inserters]
+        if g.k == 1 and set(job.hands) - set(g.inserters):
+            rungs.append(tuple(g.inserters) + tuple(n for n in job.hands if n not in g.inserters))
+        for hands in rungs:
+            gl = goals
+            if hands is not g.inserters:
+                gl = list(goals)
+                gl[i] = Tap(g.name, g.rect, g.nets, g.k, hands, g.reject, g.need)
+            sp = _spec(tree, hosts, gl, table, False, met, tapped)
+            trunk = tree.trunk()
+            new = None
+            for s in tree.own():
+                if s not in trunk or (tree.succ.get(s) or ("",))[0] == "split":
+                    continue
+                ln = tree.lanes.get(s, (EMPTY, EMPTY))
+                # a standing exit's front is its own belt: the hand's fit alone decides there
+                # (``_tap_goal``'s exit test is for an exit the leg lays)
+                if not _tap_goal(sp, i, [s[:3] + (0,) + ln]):
+                    continue
+                new = _attach(tree, [(s + ln, -1)], ("leaf", s), i, gl, sp.entries, tapped,
+                              sp.hops)
+                if new is not None:
+                    new.legs.append(("tap", i, s, _delta(tree, new)))
+                    break
+            if new is not None:
+                tree = new
+                left.remove(i)
+                log.append(f"{name}: +{g.name} (a hand off what stands)")
+                break
     return tree
 
 
@@ -2571,6 +2585,9 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         return tree, [f"{name}: no driver"]
     first = not seeded
     no_end = False
+    # 5.0 step 3: the starts of a tree that stands whose cheapest leg did not attach (a
+    # splitter's half on the tile its hand would take): the leg is searched again without them
+    banned, broke = set(), None
     tree.pending = bool(rest)
     if seeded and left:
         tree = _tap_standing(tree, job, me, hosts, met, tapped, table, left, log)
@@ -2594,7 +2611,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                 # off a tree that stands, only where every driver's items pass, and no
                 # splitter in place of a belt a hand drops onto
                 trunk, onto = tree.trunk(), {d[4] for d in tree.drops}
-                rows = [r for r in rows if r[2][1] in trunk
+                rows = [r for r in rows if r[2][1] in trunk and r[2] not in banned
                         and (r[2][0] in ("leaf", "out")
                              or (r[2][3][0], r[2][3][1]) not in onto)]
             if not first and not rows and job.rates and not job.straight:
@@ -2615,6 +2632,10 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                 left, key=lambda i: not isinstance(goals[i], Tap)), limit)
             if got is not None:
                 break
+        if broke is not None and got is None:
+            problems.append(f"{name}: the lanes break at {broke}")
+            log.append(problems[-1])
+            break
         if not hows:
             problems.append(f"{name}: nowhere to start from")
             break
@@ -2627,6 +2648,10 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             no_end = True          # a splitter's half is no belt to go on from: without it
             continue
         new = _attach(tree, path, hows[path[0][0]], i, goals, sp.entries, tapped, sp.hops)
+        if new is None and seeded and len(banned) < 16:
+            banned.add(hows[path[0][0]])
+            broke = goals[i].name
+            continue
         if new is None:
             problems.append(f"{name}: the lanes break at {goals[i].name}")
             log.append(problems[-1])
@@ -2637,6 +2662,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                 new.loads = new.end_loads(job.rates)
         new.legs.append(("goal", i, hows[path[0][0]], _delta(tree, new)))
         tree, first, no_end = new, False, False
+        banned, broke = set(), None
         left.remove(i)
         log.append(f"{name}: +{goals[i].name} ({gcost:.2f})")
         for j in _extend_rides(tree, sp, left):

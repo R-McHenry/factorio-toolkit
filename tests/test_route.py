@@ -493,7 +493,7 @@ class PatchTest(unittest.TestCase):
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual([k for k, _v in rep.graph.pred.get("a2/m0", ())], [])  # nothing feeds a2
 
-    def test_a_patch_that_cannot_be_laid_routes_the_net_again(self):
+    def test_a_lone_hand_grows_a_belt_to_a_far_consumer(self):
         # one inserter from the chest into a stands; b is far off. 5.0 step 3: the net grows by
         # its own lane job over what stands, so the hand into a is kept and the chest gets a
         # belt to b (the patcher had no branch to take from a lone hand: the net was laid again
@@ -510,10 +510,56 @@ class PatchTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT, patch=old)
         connected(self, flat, r)
         self.assertEqual((r.routed, r.kept, r.again), ([], ["ga"], {}))
-        self.assertRegex(r.patched["p"], r"^1 -> 2, b\.in1: \d+ belts, 2 inserters; 1 of 1 "
-                                         r"carriers kept$")
+        self.assertEqual(r.patched["p"], "1 -> 2, b.in1: 16 belts, 2 inserters; 1 of 1 "
+                                         "carriers kept")
+        self.assertEqual(len(carriers(r, "p")), 19)
         self.assertEqual([e.name for e in r.layout.entities.values() if e.key == old["p"][0].key],
                          ["fast-inserter"])
+
+    def test_a_start_whose_leg_does_not_attach_is_not_the_last_word(self):
+        # 5.0 step 3: a4 beside the trunk's down-run, no room for a hand between. The cheapest
+        # leg cuts a splitter whose other half takes the very tile a4's hand needs, so it does
+        # not attach; the search goes on from the next start (it failed the net here: "the
+        # lanes break at a4/m0", 6 of 8 pairs, where the patcher laid a branch)
+        flat, lay = build(PLATES)
+        old = committed(route.route_layout(flat, lay, CAT))
+        flat, lay = build(PLATES.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-gear-"
+                                         "wheel> @(2, 18)\na3 = Assembler")
+                          .replace("-> a1, a2, a3", "-> a1, a2, a3, a4"))
+        r = route.route_layout(flat, lay, CAT, patch=old)
+        connected(self, flat, r)
+        self.assertEqual((r.routed, r.kept, r.again, r.failed), ([], ["fuel", "ore_"], {}, {}))
+        self.assertRegex(r.patched["plates"], r"^1 -> 4, a4\.in1: a splitter in place of "
+                                              r"~plates/b\d+, \d+ belts, 2 underground ends, 1 "
+                                              r"inserter; 18 of 19 carriers kept$")
+
+    def test_a_hand_alone_off_what_stands(self):
+        # 5.0 step 3: a new consumer within a hand's reach of the standing route gets one
+        # inserter and no belt, before any splitter: a long hand off a belt three tiles away,
+        # and a hand off an underground exit (growth cut a splitter and laid 2 to 8 belts for a
+        # short hand in these, and took a standing belt up)
+        chest = ("src = Chest<requester, item=iron-plate, rate=2/s> @(0, 10)\n"
+                 "a1 = Assembler<recipe=iron-gear-wheel>     @(4, 24)\n"
+                 "a2 = Assembler<recipe=iron-gear-wheel>     @(10, 24)\n"
+                 "a3 = Assembler<recipe=iron-gear-wheel>     @(16, 16)\n"
+                 "net plates: src -> a1, a2, a3\n")
+        flat, lay = build(chest)
+        old = committed(route.route_layout(flat, lay, CAT))
+        for at, frm in (((2, 4), "b0"), ((6, 20), "b9"), ((6, 28), "u1")):
+            with self.subTest(at=at):
+                flat, lay = build(chest.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-"
+                                                f"gear-wheel> @({at[0]}, {at[1]})\na3 = Assembler")
+                                  .replace("-> a1, a2, a3", "-> a1, a2, a3, a4"))
+                r = route.route_layout(flat, lay, CAT, patch=old)
+                connected(self, flat, r)
+                n = len(old["plates"])
+                self.assertEqual(r.patched, {"plates": f"1 -> 4, a4.in1: an inserter from "
+                                                       f"~plates/{frm} (~plates/i4); {n} of {n} "
+                                                       f"carriers kept"})
+                self.assertEqual(standing(r, "plates", old["plates"]), n)
+                self.assertEqual(len(carriers(r, "plates")), n + 1)
+
+    def test_a_patch_that_cannot_be_laid_routes_the_net_again(self):
         # 2.0.74 (the 10-30 run's MIL step: four mains re-laid, 549 belts short, the base
         # stopped): a BELT net whose new branch can't be laid is held, not laid again: its belts
         # stand as they are, only the new end fails, and --reroute lays it again on purpose
