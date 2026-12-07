@@ -46,7 +46,7 @@ from . import steiner
 from .steiner import DX, DY, INF, TapSink, _ent, _fdir, _tap_ent
 
 __all__ = ["EMPTY", "FOREIGN", "ANY", "COSTS", "Fixed", "Way", "Tap", "Host", "LaneJob",
-           "LaneTree", "Result", "route", "build_hosts", "lanes_ok", "native_on"]
+           "LaneTree", "Result", "Standing", "route", "build_hosts", "lanes_ok", "native_on"]
 
 EMPTY, FOREIGN, ANY = 0, 255, -1
 #: in a goal's need while a net still has drivers to attach: the net itself, or nothing yet
@@ -133,6 +133,24 @@ class Host:
         return _entry(self.kind, self.heading, src, [h for h, _ln in self.feeds] + list(extra))
 
 
+class Standing:
+    """5.0 step 3 (PLAN-ROUTER, "what stands is a host"): what stands of one net of a job, given
+    to the search as that net's own tree (``_seed``). ``belts`` [(tile, heading 0-3, kind)] with
+    kind belt | ug_in | ug_out | splitter (a splitter: one row per half); ``hands`` [(tile, name,
+    direction (16-way), arm (pick, drop) or None, pickup tile, drop tile)] its inserters. The
+    job's ends that stand in it are met (a belt end, a tapped machine, a linked pair) or attached
+    (a driver belt end, a machine that drops onto it); the search lays only what the other ends
+    need, off the tree and into it, by the moves it lays any net with."""
+
+    def __init__(self, belts=(), hands=()):
+        self.belts = [(tuple(t), int(h), kind) for t, h, kind in belts]
+        self.hands = [tuple(r) for r in hands]
+
+    def used(self):
+        """The tiles its inserters pick from and drop onto."""
+        return {tuple(t) for r in self.hands for t in r[4:6]}
+
+
 class LaneJob:
     """What one job routes: ``nets`` the net names (ids 1..k by position), ``starts`` {id:
     [(tile, heading, (L, R))]} the driver belt ends with what they carry, ``sources`` {id:
@@ -140,8 +158,11 @@ class LaneJob:
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
-                 link_k=None, shared=(), direct=False):
+                 link_k=None, shared=(), direct=False, standing=None):
         self.nets = list(nets)
+        #: 5.0 step 3: {id: Standing} what stands of a net: its tree is seeded with it and only
+        #: the ends that do not stand in it are searched (a rebuild that grows the net)
+        self.standing = dict(standing or {})
         #: 5.0 step 2: machine-to-machine links (``_direct_links``): on for a plain net; ``arms``
         #: the force's inserter vectors (``fkcore.arms``) or None, ``link_k`` {(driver key,
         #: consumer key): inserters} a link's count, ``shared`` the (driver, consumer) pairs
@@ -182,7 +203,7 @@ class LaneJob:
     def with_goals(self, goals):
         return LaneJob(self.nets, self.starts, self.sources, goals, self.hands, self.hands_of,
                        self.rates, self.cap, self.no_stub, self.straight, self.rounds, self.arms,
-                       self.link_k, self.shared, self.direct)
+                       self.link_k, self.shared, self.direct, self.standing)
 
     def rungs(self, key=None):
         """[hands] to try in turn for a driver: the short ones, then all of them; a source in
@@ -297,8 +318,8 @@ def _moves_of(table=None):
 
 def _children(mv):
     """The child states of a move: a split's two, a two-way ride's two, else the one."""
-    if mv[0] == "split":
-        return mv[2:]
+    if mv[0] == "split":       # 5.0 step 3: a standing splitter may have one output (None)
+        return tuple(c for c in mv[2:] if c is not None)
     if mv[0] == "ride2":
         return mv[1:]
     return (mv[1],)
@@ -379,7 +400,7 @@ def hand_plan(mv, link=None):
     return e
 
 
-def _direct_links(grid, job, me, drivers, blocked=()):
+def _direct_links(grid, job, me, drivers, blocked=(), have=()):
     """The machine-to-machine links of net ``me`` (5.0 step 2: the inserter move from a driver
     hold straight into a consumer hold, zero belts). A link costs only its hands, and every belt
     leg costs a hand, a belt and a tap more, so it is the cheapest leg wherever it fits: every
@@ -389,7 +410,9 @@ def _direct_links(grid, job, me, drivers, blocked=()):
     apart from (a belt driver and a belt end are never linked). A link between two ends the
     tree joins anyway is not laid. -> (links [(tile, name, facing, arm, driver key, consumer
     key)], ridden [(driver key, consumer key)], linked goal indexes, the drivers left for the
-    tree) or None where no link is laid or ridden."""
+    tree) or None where no link is laid or ridden. ``have``: the (driver key, consumer key)
+    pairs a hand of the net's own standing route joins (5.0 step 3): they count as joined and
+    lay nothing, like a ridden pair."""
     goals = job.goals
     srcs, seen = [], set()
     for d in drivers:
@@ -406,7 +429,7 @@ def _direct_links(grid, job, me, drivers, blocked=()):
     for i in taps:
         g = goals[i]
         for _s, sk, srect in srcs:
-            if (sk, g.name) in job.shared:
+            if (sk, g.name) in job.shared or (sk, g.name) in have:
                 ridden.append((sk, i))
                 continue
             got = hand_link(srect, g.rect, lambda q: not grid.blocked(q) and q not in held
@@ -474,6 +497,13 @@ class LaneTree:
         self.loads = [0.0, 0.0]  # items/s the drivers attached so far put on each lane
         self.lost = False
         self.pending = False  # drivers still to attach: a lane of the net's own may be EMPTY yet
+        # 5.0 step 3: what each leg laid, in order: ("goal", goal index, the start it left
+        # from, counts added), ("tap", goal index, the state tapped, counts added), ("driver",
+        # the driver, its start, counts added, its last two states, the goal it met or -1)
+        self.legs = []
+        # 5.0 step 3: states that are a splitter's own half, no belt (a splitter cut into the
+        # tree whose other half stands on a belt end's tile and feeds its consumer: ``split_end``)
+        self.under = set()
         self._tiles = None
 
     def copy(self):
@@ -491,6 +521,8 @@ class LaneTree:
         t.terminal, t.edir_at = dict(self.terminal), dict(self.edir_at)
         t.taps, t.drops, t.reserved = list(self.taps), list(self.drops), set(self.reserved)
         t.links, t.ridden, t.linked = list(self.links), list(self.ridden), set(self.linked)
+        t.legs = list(self.legs)
+        t.under = set(self.under)
         return t
 
     def states(self):
@@ -906,19 +938,46 @@ class LaneTree:
             return got
         return {s for s in self.own() if ends <= below(s)}
 
+    def trunk(self):
+        """The own states every driver's items pass (5.0 step 3: where a new consumer may branch
+        off a tree that stands): downstream of every root that puts items on and of every belt
+        a hand drops onto. All of them where nothing feeds the tree yet."""
+        tiles = self.tiles()
+        srcs = {s for s, (_init, how) in self.roots.items() if how[0] in ("start", "drop")}
+        for _q, _n, _g, _key, tile in self.drops:
+            srcs |= {s for s in tiles.get(tile, ()) if len(s) == 4 and not isinstance(s[0], str)}
+        out = None
+        for r in srcs:
+            got, todo = set(), [r]
+            while todo:
+                s = todo.pop()
+                if s in got:
+                    continue
+                got.add(s)
+                mv = self.succ.get(s)
+                if mv is not None:
+                    todo.extend(_children(mv))
+            out = got if out is None else out & got
+        own = set(self.own())
+        return own if out is None else out & own
+
     # -- views ------------------------------------------------------------------------------------
     def entities(self, net="net"):
         """Plan entities of the tree (steiner's format): own belts, undergrounds, splitters and
         the inserters; rides lay nothing."""
-        ents = []
+        ents, split_at = [], set()
         for s in self.own():
             x, y, d, ex = s
             mv = self.succ.get(s)
+            if s in self.under:
+                continue
             if mv is not None and mv[0] == "jump":
                 ents.append(_ent("underground-belt", x, y, d, net, "input"))
                 continue
-            if mv is not None and mv[0] == "split":
+            if mv is not None and mv[0] == "split" and \
+                    frozenset(steiner.Tree.split_tiles(s, mv[1])) not in split_at:
                 n, m = steiner.Tree.split_tiles(s, mv[1])
+                split_at.add(frozenset((n, m)))        # a merge: one splitter, two feeds
                 ents.append({"name": "splitter", "x": (n[0] + m[0]) / 2 + 0.5,
                              "y": (n[1] + m[1]) / 2 + 0.5, "direction": _fdir(d), "role": "spine",
                              "net": net})
@@ -939,6 +998,8 @@ class LaneTree:
              "drops": len(self.drops), "rides": len(self.rides), "links": len(self.links)}
         for s in self.own():
             mv = self.succ.get(s)
+            if s in self.under:
+                continue
             if s[3]:
                 c["undergrounds"] += 1
             if mv is not None and mv[0] == "jump":
@@ -989,6 +1050,8 @@ class LaneTree:
             if mv is not None and mv[0] == "split":
                 for t in steiner.Tree.split_tiles(s, mv[1]):
                     out.append((t, s[2], "splitter", self.lanes.get(s, (EMPTY, EMPTY))))
+            if s in self.under:
+                continue
             kind = self.carrier(s)
             h = self.out_heading(s) if kind == "belt" else s[2]
             out.append(((s[0], s[1]), h, kind, self.lanes.get(s, (EMPTY, EMPTY))))
@@ -1710,11 +1773,14 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
     return out
 
 
-def _tree_starts(tree, splits=True):
+def _tree_starts(tree, splits=True, ends=None):
     """Where the next forward leg may leave the tree: a leaf (own or riding) for free, or a
     splitter cut into a straight own belt (steiner's ``_starts``; a splitter keeps the lanes).
     ``splits`` False: no splitter (a wide net needs its whole flow along one belt: a splitter
-    halves it to each branch, and the search has no flow model)."""
+    halves it to each branch, and the search has no flow model). ``ends`` {tile: heading}
+    (5.0 step 3): belt ends still to reach; a splitter whose other half would stand on one,
+    flowing its way, is a start that is already there (``split_end``: the half feeds the
+    consumer's belt itself, no belt between)."""
     k = tree.costs
     out = []
     side_into = {mv[1] for mv in tree.succ.values() if mv[0] == "side"}
@@ -1723,6 +1789,13 @@ def _tree_starts(tree, splits=True):
         ln = tree.lanes.get(s, (EMPTY, EMPTY))
         if mv is None and (s not in tree.sink_at or not tree.terminal.get(s, True)):
             out.append(((s[0], s[1], s[2], s[3], ln[0], ln[1]), 0.0, ("leaf", s)))
+        if mv is not None and mv[0] == "split" and None in mv[2:] and s not in tree.rides:
+            # 5.0 step 3: a standing splitter's output nothing takes (its branch was taken up)
+            for idx, o in enumerate(steiner.Tree.split_tiles(s, mv[1])):
+                o2 = (o[0] + DX[s[2]], o[1] + DY[s[2]])
+                if mv[2 + idx] is None and tree.free(o2):
+                    out.append(((o2[0], o2[1], s[2], 0, ln[0], ln[1]), k["belt"],
+                                ("out", s, idx)))
         if not splits or mv is None or mv[0] != "step" or s in tree.rides:
             continue
         c = mv[1]
@@ -1740,6 +1813,10 @@ def _tree_starts(tree, splits=True):
                 lc = tree.lanes.get(c, ln)
                 out.append(((o2[0], o2[1], d, 0, lc[0], lc[1]), k["split"] - k["belt"],
                             ("split", s, side, c)))
+            elif ends and ends.get(m) == d and tree.free(m):
+                lc = tree.lanes.get(c, ln)
+                out.append(((m[0], m[1], d, 0, lc[0], lc[1]), k["split"] - k["belt"],
+                            ("split_end", s, side, c)))
     return out
 
 
@@ -1752,10 +1829,16 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None):
     t = tree.copy()
     first = path[0][0][:4]
     kind = how[0]
-    if kind == "split":
+    if kind in ("split", "split_end"):
         _k, s, side, c = how
         nxt = t.succ.pop(c)
         t.succ[s] = ("split", side, nxt[1], first)
+        if kind == "split_end":
+            t.under.add(first)
+    elif kind == "out":
+        _k, s, idx = how
+        mv = t.succ[s]
+        t.succ[s] = mv[:2 + idx] + (first,) + mv[3 + idx:]
     elif kind == "start":
         t.roots[first] = (tuple(how[3]), ("start", how[2]))
     elif kind == "drop":
@@ -2213,6 +2296,7 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
         if new is None:
             best = best or (None, got, sp)
             continue
+        new.how_in = rows_of[path[0][0]]
         if want and full and all(want >> ln & 1 for ln in new.end_lanes(token) or [-1]):
             best = best if best is not None and best[0] is not None else (new, got, sp)
             continue          # its items reach the full lane after all: the other mask
@@ -2225,6 +2309,8 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
     new, got, sp = best
     if new is None:
         return "breaks the lanes", None, 0.0
+    # 5.0 step 3: how it joined (``LaneTree.legs``): its start, its last two states, the goal
+    new.how_in = (new.how_in, tuple(p[:4] for p, _m in got[0][-2:]), got[1])
     if job.rates:
         new.loads = new.end_loads(job.rates)
     _extend_rides(new, sp, [])
@@ -2294,6 +2380,219 @@ def _reroute_drivers(tree, drivers, job, me, hosts, met, tapped, table, limit, l
     return tree
 
 
+def _delta(a, b):
+    """What tree ``b`` has more than ``a``, by ``LaneTree.counts``."""
+    ca, cb = a.counts(), b.counts()
+    return {k: cb[k] - ca[k] for k in cb}
+
+
+def _seed(tree, st, job, me):
+    """5.0 step 3: ``tree`` made of what stands of net ``me`` (``Standing``): every belt a state
+    with the move its carrier makes (step, side-load, tunnel, splitter), the roots where its
+    drivers come on (a driver belt end, a hand's drop), its hands as drops, taps and links, and
+    the job's goals it meets. The lanes are then the table's (``propagate``), as for a tree the
+    search laid. -> (why it is no tree the search can go on from, or ""; the drivers that
+    stand in it: a belt end's tile, a machine's key; the (driver, consumer) pairs its hands
+    link)."""
+    goals = job.goals
+    at = {t: (h, kind) for t, h, kind in st.belts}
+    if len(at) != len(st.belts):
+        return "two of its carriers stand on one tile", set(), set()
+    half, feeds, out, exit_of, under = {}, {t: [] for t in at}, {}, {}, {}
+    for t, (h, kind) in at.items():
+        if kind == "splitter":
+            half[t] = next((m for m in (_step(t, (h + 1) % 4), _step(t, (h + 3) % 4))
+                            if at.get(m) == (h, "splitter")), None)
+            if half[t] is None:
+                return "half a splitter", set(), set()
+    for t, (h, kind) in at.items():
+        if kind == "ug_in":
+            for k in range(1, 12):
+                got = at.get(_step(t, h, k))
+                if got is not None and got[0] == h and got[1] in ("ug_in", "ug_out"):
+                    if got[1] == "ug_out":
+                        exit_of[t] = _step(t, h, k)
+                    break
+            if t not in exit_of:
+                return "an underground entrance with no exit", set(), set()
+            continue
+        f = _step(t, h)
+        if f not in at:
+            continue
+        fh, fk = at[f]
+        if fk == "splitter":
+            if fh != h:
+                continue
+        elif fh == (h + 2) % 4 or _entry(fk, fh, h, [h]) is None:
+            continue
+        feeds[f].append((h, t))
+        out[t] = f
+    if set(exit_of.values()) != {t for t, (_h, kind) in at.items() if kind == "ug_out"}:
+        return "an underground exit with no entrance", set(), set()
+    starts = {tuple(t): (h, tuple(ln)) for t, h, ln in job.starts.get(me, ())}
+    state = {}
+    for t, (h, kind) in at.items():
+        if kind == "splitter":
+            continue
+        fs = [fh for fh, _p in feeds[t]]
+        if kind != "belt":
+            state[t] = (t[0], t[1], h, 1 if kind == "ug_out" else 0)
+        elif t in starts:
+            state[t] = (t[0], t[1], starts[t][0], 0)
+        elif at.get(out.get(t), ("", ""))[1] == "splitter":
+            state[t] = (t[0], t[1], h, 0)             # a splitter's feed runs its way
+        else:                       # a curve arrived the way its one feed comes
+            state[t] = (t[0], t[1], fs[0] if len(fs) == 1 and fs[0] != h else h, 0)
+    for t, f in out.items():
+        h, kind = at[t]
+        if kind == "splitter":
+            continue                                  # laid from the belt that feeds it
+        s = state[t]
+        fh, fk = at[f]
+        if fk == "splitter":
+            # a splitter of one feed and two outputs is the search's own split; one a second
+            # belt feeds (a merge, as the tile-state hub laid them) is a split from each feed,
+            # and an output nothing takes is None
+            n, m = f, half[f]
+            if s[2] != h:
+                return "a belt that turns into a splitter", set(), set()
+            side = 1 if _step(n, (h + 1) % 4) == m else 3
+            kids = []
+            for o in (n, m):
+                c = _step(o, h)
+                end = next((i for i in job.goals_of(me) if isinstance(goals[i], Fixed)
+                            and goals[i].tile == o and goals[i].edir == h), None)
+                if c in state and (h, o) in feeds[c]:
+                    kids.append(state[c])
+                elif end is not None:
+                    # the half stands on a belt end's tile and feeds its consumer's belt
+                    c = (o[0], o[1], h, 0)
+                    kids.append(c)
+                    under[c] = end
+                else:
+                    kids.append(None)
+            if kids == [None, None]:
+                return "a splitter with no output", set(), set()
+            tree.succ[s] = ("split", side, kids[0], kids[1])
+        else:
+            heads = [x for x, _p in feeds[f]] + ([starts[f][0]] if f in starts else [])
+            via = _entry(fk, fh, h, heads)
+            tree.succ[s] = ("step" if via in ("straight", "turn") else "side", state[f])
+    if any(not feeds[t] and not feeds[m] for t, m in half.items()):
+        return "a splitter nothing feeds", set(), set()
+    for t, u in exit_of.items():
+        tree.succ[state[t]] = ("jump", state[u])
+    # the hands: a drop (a driver machine onto a belt), a tap (a belt into a consumer), a link
+    srcs = dict(job.sources.get(me, ()))
+    taps = {goals[i].name: i for i in job.goals_of(me) if isinstance(goals[i], Tap)}
+    stood, pairs, dropped = set(), set(), {}
+    for i in job.goals_of(me):                        # belt ends first: a tap there gives way
+        g = goals[i]
+        if isinstance(g, Fixed) and g.tile in state and at[g.tile][0] == g.edir \
+                and state[g.tile] not in tree.succ:
+            s = state[g.tile]
+            tree.sink_at[s], tree.terminal[s], tree.edir_at[s] = i, True, g.edir
+    for c, i in under.items():
+        tree.under.add(c)
+        tree.sink_at[c], tree.terminal[c], tree.edir_at[c] = i, True, c[2]
+    for q, name, direction, arm, pick, drop in st.hands:
+        q, pick, drop = tuple(q), tuple(pick), tuple(drop)
+        sk = next((k for k, r in srcs.items() if _inside(pick, r)), None)
+        tk = next((k for k, i in taps.items() if _inside(drop, goals[i].rect)), None)
+        if sk is not None and tk is not None:
+            tree.links.append((q, name, _towards(q, pick), arm, sk, tk))
+            pairs.add((sk, tk))
+            stood.add(sk)
+        elif sk is not None and drop in state:
+            tree.drops.append((q, name, _towards(q, pick), sk, drop))
+            dropped.setdefault(drop, q)
+            stood.add(sk)
+        elif tk is not None and pick in state:
+            tree.taps.append((q, name, direction, tk, arm))
+            s, i = state[pick], taps[tk]
+            if i in tree.sink_at.values() or i in tree.also:
+                pass                                   # a second hand of the same machine
+            elif s in tree.sink_at:
+                tree.also[i] = s
+            else:
+                tree.sink_at[s], tree.terminal[s] = i, False
+        else:
+            return f"a hand at {q[0]},{q[1]} that joins no end of it", set(), set()
+        tree.reserved.add(q)
+    for t, s in state.items():
+        h, kind = at[t]
+        if kind == "belt" and s not in tree.succ and s not in tree.edir_at and h != s[2]:
+            tree.edir_at[s] = h                        # a leaf that turns
+        if kind == "ug_out":
+            continue
+        if t in starts:
+            tree.roots[s] = (starts[t][1], ("start", starts[t][0]))
+            stood.add(t)
+        elif not feeds[t]:
+            if t in dropped:
+                q = dropped[t]
+                init = [EMPTY, EMPTY]
+                init[_LI[phys.drop_lane(_towards(q, t) * 4, h * 4)]] = me
+                tree.roots[s] = (tuple(init), ("drop", q))
+            else:
+                tree.roots[s] = ((EMPTY, EMPTY), ("stub",))
+    tree.touch()
+    if set(tree.states()) != set(state.values()) | set(under):
+        return "a loop of belts", set(), set()
+    belt_drivers = bool(job.starts.get(me))
+    for name, i in taps.items():
+        if not belt_drivers and srcs and all((sk, name) in pairs for sk in srcs):
+            tree.linked.add(i)
+    tree.pending = True
+    if not tree.propagate() or not tree.goals_ok(goals):
+        return "its lanes do not hold by the table", set(), set()
+    return "", stood, pairs
+
+
+def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log):
+    """5.0 step 3: a consumer machine within a hand's reach of a tree that stands is fed by the
+    inserter move alone, off a belt or an underground end every driver's items pass
+    (``LaneTree.trunk``): one hand and no belt, the cheapest leg there is, so it goes before any
+    belt leg, and with any hand of the job (``job.hands``: a long one where no short one
+    reaches, before a splitter and belts for a short one; the patcher's ``_tap_from`` order).
+    A goal of several hands is left to the belt legs. -> the tree, with ``left`` less the goals
+    met."""
+    goals = job.goals
+    name = job.nets[me - 1]
+    for i in [i for i in left if isinstance(goals[i], Tap)]:
+        g = goals[i]
+        rungs = [g.inserters]
+        if g.k == 1 and set(job.hands) - set(g.inserters):
+            rungs.append(tuple(g.inserters) + tuple(n for n in job.hands if n not in g.inserters))
+        for hands in rungs:
+            gl = goals
+            if hands is not g.inserters:
+                gl = list(goals)
+                gl[i] = Tap(g.name, g.rect, g.nets, g.k, hands, g.reject, g.need)
+            sp = _spec(tree, hosts, gl, table, False, met, tapped)
+            trunk = tree.trunk()
+            new = None
+            for s in tree.own():
+                if s not in trunk or (tree.succ.get(s) or ("",))[0] == "split":
+                    continue
+                ln = tree.lanes.get(s, (EMPTY, EMPTY))
+                # a standing exit's front is its own belt: the hand's fit alone decides there
+                # (``_tap_goal``'s exit test is for an exit the leg lays)
+                if not _tap_goal(sp, i, [s[:3] + (0,) + ln]):
+                    continue
+                new = _attach(tree, [(s + ln, -1)], ("leaf", s), i, gl, sp.entries, tapped,
+                              sp.hops)
+                if new is not None:
+                    new.legs.append(("tap", i, s, _delta(tree, new)))
+                    break
+            if new is not None:
+                tree = new
+                left.remove(i)
+                log.append(f"{name}: +{g.name} (a hand off what stands)")
+                break
+    return tree
+
+
 def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), tapped=None,
                no_stub=False):
     """One net's tree over ``hosts``: consumers first (forward legs from the first driver), then
@@ -2311,25 +2610,45 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     name = job.nets[me - 1]
     drivers = [("start", t, h, ln) for t, h, ln in job.starts.get(me, ())] + \
         [("source", key, rect) for key, rect in job.sources.get(me, ())]
-    # the net's own later drivers' belt ends: theirs until they attach
-    tree.blocked_extra |= {d[1] for d in drivers[1:] if d[0] == "start"}
     goals = job.goals
     left = job.goals_of(me)
     problems = []
+    # 5.0 step 3: what stands of the net is its tree already; the search goes on from it for
+    # the ends that do not stand in it (a consumer branches off it, a driver joins it)
+    seed, stood, have = job.standing.get(me), set(), set()
+    if seed is not None:
+        why, stood, have = _seed(tree, seed, job, me)
+        if why:
+            return tree, [f"{name}: what stands of it is no tree to go on from ({why})"]
+    seeded = bool(tree.own())
     # 5.0 step 2: the inserter move from a driver machine straight into a consumer machine, the
     # cheapest leg there is, first; the tree is searched for the ends it leaves apart
-    direct = _direct_links(grid, job, me, drivers, blocked)
+    direct = _direct_links(grid, job, me, drivers, set(blocked) | set(tree.tiles()), have)
     if direct is not None:
-        tree.links, tree.ridden, tree.linked, drivers = direct
+        links, ridden, linked, drivers = direct
+        tree.links += links
+        tree.ridden = [p for p in ridden if p not in have]
+        tree.linked |= linked
         tree.reserved |= {mv[0] for mv in tree.links}
         tree.touch()
-        left = [i for i in left if i not in tree.linked]
-        if not left:
-            return tree, problems
+    left = [i for i in left if i not in tree.met()]
+    # the drivers still to join: all but the first, or all that do not stand in the tree
+    rest = [d for d in drivers if (d[1] if d[0] == "source" else tuple(d[1])) not in stood] \
+        if seeded else drivers[1:]
+    # the net's own later drivers' belt ends: theirs until they attach
+    tree.blocked_extra |= {d[1] for d in rest if d[0] == "start"}
+    if not left and (direct is not None or seeded) and not (seeded and rest):
+        return tree, problems
     if not drivers:
         return tree, [f"{name}: no driver"]
-    first = True
-    tree.pending = len(drivers) > 1
+    first = not seeded
+    no_end = False
+    # 5.0 step 3: the starts of a tree that stands whose cheapest leg did not attach (a
+    # splitter's half on the tile its hand would take): the leg is searched again without them
+    banned, broke = set(), None
+    tree.pending = bool(rest)
+    if seeded and left:
+        tree = _tap_standing(tree, job, me, hosts, met, tapped, table, left, log)
     order = []
     while left:
         sp = _spec(tree, hosts, goals, table, False, met, tapped)
@@ -2343,8 +2662,17 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         got, hows = None, {}
         for hands in (job.rungs(drivers[0][1] if drivers[0][0] == "source" else None)
                       if first else [()]):
+            ends = {goals[i].tile: goals[i].edir for i in left
+                    if isinstance(goals[i], Fixed)} if seeded and not no_end else None
             rows = _driver_starts(tree, sp, drivers[0], hands) if first else \
-                _tree_starts(tree, splits=not job.rates and not job.straight)
+                _tree_starts(tree, splits=not job.rates and not job.straight, ends=ends)
+            if seeded:
+                # off a tree that stands, only where every driver's items pass, and no
+                # splitter in place of a belt a hand drops onto
+                trunk, onto = tree.trunk(), {d[4] for d in tree.drops}
+                rows = [r for r in rows if r[2][1] in trunk and r[2] not in banned
+                        and (r[2][0] in ("leaf", "out")
+                             or (r[2][3][0], r[2][3][1]) not in onto)]
             if not first and not rows and job.rates and not job.straight:
                 # more belt ends to reach and no leaf to go on from: a splitter, which keeps both
                 # lanes and shares the flow between the branches (a net of several consumer belts)
@@ -2363,6 +2691,10 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                 left, key=lambda i: not isinstance(goals[i], Tap)), limit)
             if got is not None:
                 break
+        if broke is not None and got is None:
+            problems.append(f"{name}: the lanes break at {broke}")
+            log.append(problems[-1])
+            break
         if not hows:
             problems.append(f"{name}: nowhere to start from")
             break
@@ -2371,7 +2703,14 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             log.append(problems[-1])
             break
         path, i, gcost = got
+        if hows[path[0][0]][0] == "split_end" and len(path) > 1:
+            no_end = True          # a splitter's half is no belt to go on from: without it
+            continue
         new = _attach(tree, path, hows[path[0][0]], i, goals, sp.entries, tapped, sp.hops)
+        if new is None and seeded and len(banned) < 16:
+            banned.add(hows[path[0][0]])
+            broke = goals[i].name
+            continue
         if new is None:
             problems.append(f"{name}: the lanes break at {goals[i].name}")
             log.append(problems[-1])
@@ -2380,26 +2719,31 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             _add_load(new, job, drivers[0], _filled(tree, path, hows[path[0][0]], sp))
             if job.rates:
                 new.loads = new.end_loads(job.rates)
-        tree, first = new, False
+        new.legs.append(("goal", i, hows[path[0][0]], _delta(tree, new)))
+        tree, first, no_end = new, False, False
+        banned, broke = set(), None
         left.remove(i)
         order.append(i)
         log.append(f"{name}: +{goals[i].name} ({gcost:.2f})")
         for j in _extend_rides(tree, sp, left):
             left.remove(j)
             log.append(f"{name}: +{goals[j].name} (carried on)")
-    if left and problems and not first and not hosts and not job.rates and len(order) > 1:
+    if left and problems and not first and not hosts and not job.rates and len(order) > 1 \
+            and not seeded:
         # 5.0 overlap: the goals no leg reaches from what the first legs laid: one of those
-        # legs taken up and laid after them (``_unstick``)
+        # legs taken up and laid after them (``_unstick``); not off a tree that stands,
+        # whose legs start only where every driver's items pass
         got, j = _unstick(tree, order, left, job, hosts, met, tapped, table, limit, no_stub)
         if got is not None:
             log.append(f"{name}: {', '.join(goals[i].name for i in left)} before "
                        f"{goals[j].name}")
             tree, left, problems = got, [], []
-    if job.rounds and not first and not problems and not hosts and not job.rates:
+    if job.rounds and not first and not problems and not hosts and not job.rates and not seeded:
         # 5.0 step 1c: the consumers' tree looked at again before any other driver attaches
         # (a branch moved after a driver joined could leave that driver upstream of fewer goals)
+        # (not a tree that stands: its branches are built)
         tree = _reroute(tree, job, me, hosts, met, tapped, table, limit, log, no_stub)
-    for n_drv, drv in enumerate(drivers[1:]):
+    for n_drv, drv in enumerate(rest):
         if first:
             break
         # a lane of the net's own may stay EMPTY while any driver attaches; the strict check
@@ -2415,10 +2759,11 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
                 log.append(problems[-1])
             continue
         new.joined[n_drv] = _joined_part(tree, new)
+        new.legs.append(("driver", drv) + new.how_in[:1] + (_delta(tree, new),) + new.how_in[1:])
         tree = new
         log.append(f"{name}: {label} joins ({gcost:.2f})")
     if job.rounds and not first and not problems and not hosts and not job.rates \
-            and len(drivers) > 1:
+            and len(drivers) > 1 and not seeded:
         # 5.0 step 1c: every other driver's branch looked at again the same way
         tree = _reroute_drivers(tree, drivers, job, me, hosts, met, tapped, table, limit, log,
                                 no_stub)

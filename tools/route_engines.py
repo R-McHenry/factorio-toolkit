@@ -99,7 +99,7 @@ class Recorder:
         self.stack.remove(rec)
         rec["ok"], rec["why"] = ok, str(why or "")
         rec["secs"] = time.perf_counter() - rec["secs"]
-        if rec["kind"] in ("ribbon", "seeded", "patch"):
+        if rec["kind"] in ("ribbon", "seeded", "patch", "grow"):
             rec["label"] = rec["kind"]
         else:
             rec["label"] = _label(rec["events"]) if ok else None
@@ -121,7 +121,7 @@ class Recorder:
         for rec in recs:
             for ev in rec["events"]:
                 per[ev["net"]].append(ev)
-            if rec["kind"] in ("ribbon", "seeded", "patch"):
+            if rec["kind"] in ("ribbon", "seeded", "patch", "grow"):
                 for net in rec.get("nets") or [rec["net"]]:
                     per[net].append({"net": net, "engine": rec["kind"],
                                      "outcome": "routed" if rec["ok"] else "failed",
@@ -330,6 +330,22 @@ def hooked(rec):
             return res
         return f
 
+    def grow(real):
+        # 5.0 step 3: growth by the lane job over what stands; a net that is no lane job is
+        # not its row (the patcher's, which the call falls back to)
+        def f(flat, cat, table, job, *a, **k):
+            r = rec.open(job.net, "grow")
+            res = (None, "raised", None)
+            try:
+                res = real(flat, cat, table, job, *a, **k)
+            finally:
+                if res[1] == getattr(route, "_NO_GROW", None):
+                    rec.stack.remove(r)
+                else:
+                    rec.close(r, res[0] is not None, res[1])
+            return res
+        return f
+
     def ribbon(real):
         def f(cat, rib, *a, **k):
             r = rec.open(rib.nets[0] if rib.nets else "?", "ribbon")
@@ -367,6 +383,7 @@ def hooked(rec):
     wrap(route, "_route_one", attempt)
     wrap(route, "_route_seeded", seeded)
     wrap(route, "_patch_net", patch)
+    wrap(route, "_grow_net", grow)
     wrap(route, "_tree_job", tree)
     wrap(route, "_hub_search", hub)
     wrap(route, "_lane_job", lane_job)

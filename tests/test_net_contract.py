@@ -15,8 +15,9 @@ import shutil
 import tempfile
 import time
 import unittest
+from unittest import mock
 
-from fkcore import design, fkp, flow
+from fkcore import design, fkp, flow, route
 from fkcore.catalog import Catalog
 
 CAT = Catalog.load()
@@ -145,7 +146,7 @@ class _Planted(unittest.TestCase):
         gone = belts[len(belts) // 2].key
         cls.planted = [e for e in gear["ents"] if e.key != gone]
         cls.plant()
-        flow.run(cls.script, cat=CAT, echo=lambda _l: None, to="report_checks")
+        cls.rebuild()
         cls.route_txt = cls.text("out/route.txt")
         cls.checks_txt = cls.text("out/report_checks.txt")
         cls.rec = design.read_all(cls.out, "main").get("gear")
@@ -163,6 +164,10 @@ class _Planted(unittest.TestCase):
     def plant(cls):
         design.write_net(cls.out, "main", "gear", cls.status, cls.planted)
 
+    @classmethod
+    def rebuild(cls):
+        flow.run(cls.script, cat=CAT, echo=lambda _l: None, to="report_checks")
+
     def assert_route_step_reports(self):
         """The route step counts gear as failed: its route.txt line and its net file say so."""
         self.assertRegex(self.route_txt, r"FAILED\s+gear:", self.route_txt)
@@ -177,12 +182,44 @@ class _Planted(unittest.TestCase):
 
 
 class PlantedKeptTest(_Planted):
+    """5.0 step 3: a kept route with a hole is judged and no longer stands as kept; the net's
+    own lane job grows it again from what its driver still reaches (the patcher held those 7
+    carriers and failed the net: ``no branch from the standing route reaches ins.in2``), so the
+    route step says ``patched`` and the judge counts it connected. A kept route the router
+    can't mend is still reported failed (``PlantedKeptUnmendedTest``)."""
     status = "kept"
 
     def test_the_route_step_judges_a_kept_route(self):
-        self.assert_route_step_reports()
+        self.assertNotRegex(self.route_txt, r"\n\s*kept\s+gear:", self.route_txt)
+        self.assertRegex(self.route_txt, r"patched\s+gear: .* carriers taken up", self.route_txt)
+        self.assertIsNotNone(self.rec, "gear's net file is gone")
+        self.assertEqual(self.rec["status"], "patched", self.rec)
 
     def test_report_checks_judges_a_kept_route(self):
+        self.assertIn("main: 12 nets: 12 connected", self.checks_txt)
+
+
+class PlantedKeptUnmendedTest(_Planted):
+    """A kept route with a hole that the router cannot mend (the lane job over what stands
+    finds no way) is reported: FAILED with a reason in route.txt and the net file, and the
+    judge counts 11 of 12 connected (what ``PlantedKeptTest`` asserted before growth mended
+    its case)."""
+    status = "kept"
+
+    @classmethod
+    def rebuild(cls):
+        real = route._lane_job
+
+        def no_growth(*a, **k):
+            return (None, "no way") if k.get("standing") else real(*a, **k)
+        with mock.patch.object(route, "_lane_job", side_effect=no_growth):
+            super().rebuild()
+
+    def test_the_route_step_reports_a_kept_route_it_cannot_mend(self):
+        self.assert_route_step_reports()
+        self.assertNotRegex(self.route_txt, r"\n\s*(kept|patched)\s+gear:", self.route_txt)
+
+    def test_report_checks_reports_a_kept_route_it_cannot_mend(self):
         self.assert_report_checks_reports()
 
 
