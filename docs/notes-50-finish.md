@@ -709,3 +709,125 @@ ground reaches the kernel as before (`RouteCtx.softened`). `FK_NATIVE=check` on 
 - `tests.test_layout.LoopTest.test_two_rounds_do_not_get_worse` and `test_examples_docs`'
   two-rounds quote: red, for the reason above.
 - `test_unitroute` 17 OK, `test_route_units` 3 OK, `test_footprint` 29 OK.
+
+## W9
+
+Growth for every lane job; the patcher out. ROUTER `5.0-w9`. The kernel is not touched
+(fkroute stays at its version).
+
+**What was built**
+
+- `route._grow_net` grows every kind of lane job from what stands of it, by the net's own lane
+  job (`lanejob.build(..., standing=...)`) over `lanesearch.Standing`:
+  - a plain net, a wide net, a pin and a pair that comes in paired: one job, one seeded tree;
+  - a lane pair: a net (member) at a time. `lanejob.member_job` / `_member` make the member a
+    single-id job over the carriers that carry it (the trunk and its own `l*`/`r*` belts); the
+    other net is a passenger: `Standing.lanes` gives each shared belt's `FOREIGN` lane, which
+    `_seed` puts in `LaneTree.also_on` and `propagate()` adds on that belt; the other net's
+    feeders are geometry only (`Standing.feeds` -> `tree.feeds_in`); a pair hand that joins no
+    end of this member stands (`Standing.partial`). New carriers are tagged by the tree's
+    lanes: both nets' where `FOREIGN` rides, else the member's own (`l`/`r` keys,
+    `_fresh_keys`).
+  - This is not the design's "two-id `_seed`": the seeded tree stays one id, and the second
+    net is injected. It gave both PatchPairTest shapes without a two-id seed.
+- `route._standing_of(cat, kept, member=None, must_keep=False)` builds the Standing;
+  `route._lane_ids` reads a carrier's lanes from its `net=`.
+- Pieces of a holed route (`route._fragments`): a piece past the hole stays, the tile behind
+  its first belt becomes a belt-end goal of the job, and the belts a driver still feeds up to
+  the hole are in the seeded tree, so the leaf is extended. The planted one-belt hole of
+  `tests/test_net_contract.py` (gear) reads `~gear/b30 extended, 1 belt; 1 piece of the route
+  past a hole joined again (N carriers); 68 of 68 carriers kept`.
+  This is narrower than "same-net hosts": the piece is a goal, not a host in the search; plain
+  nets only; only a piece with one first belt.
+- First route too (`lanesearch._route_net`): the hand-only tap (`_tap_standing`, for goals that
+  have a one-hand option, states within 2 tiles of the machine) and the `split_end` starts are
+  offered when the tree is not seeded. Bench: 0 jobs changed.
+- A seed is a Standing with `must_keep` (`_route_seeded` -> `_grow_net(seed=True)`): nothing of
+  it is taken up, turned or replaced, else the growth is refused. `_seed` under `must_keep`:
+  a splitter nothing feeds gets one belt behind a free half; a splitter with no output yet is
+  allowed; `_prune_stubs` leaves a stub that feeds a splitter. Measured: a lone splitter
+  (`tests/test_design.py`, 78 carriers by the lane search), a wide net from one belt, a lane
+  pair from one trunk belt and from a run of three (each net's driver side-loads onto its own
+  lane).
+  - Fault found on the way: `_seed`'s "an end that stands is met as it stands" compared the
+    end's need without the pending rule, so a pair member with no driver in the tree yet had
+    its need frozen at `(FOREIGN, EMPTY)` and its driver could never join. It compares
+    `_pending(need)` now.
+- `_settle_leaves`: kept, name compare fixed (bad only when the two carriers share no net name,
+  `fkp.net_names`, or the key is one the caller named). Not folded into the search.
+- `_grow_words`: "side-loaded onto the left/right lane of" for a pair's belt; a splitter cut
+  into a belt laid in the same growth names that belt.
+
+**What was deleted**
+
+`route._patch_net`, `_Patch`, `_new_branch`, `_branch_words`, `_common`, `_role_keys`,
+`_role_ends`, `_NO_GROW`, `GROW` / `FK_GROW`, `GROWN["na"]`, the patcher fall back in
+`_standing`. `tools/route_engines.py`: the `patch` wrapper and the `_NO_GROW` row filter.
+
+**Left undone, and why**
+
+- `_Cells`, `_Near`, `_reach_margin`, `_end_sides` stay, against the design's delete list: the
+  growth's judge runs on `near.graph` (the 54-presearch local window). Without them each
+  grown net judges on the whole layout's graph, which is what notes-54 measured as the
+  megabase's cost.
+- `_route_seeded`'s piece-by-piece body stays, for a seed the tree cannot hold: a plain net
+  whose seed is hands alone (`tests/test_walker_lessons`), two runs apart. A pair, a wide net
+  or a pin with such a seed is refused with the search's reason. This is a second path, not
+  yet one.
+- A many-to-many net is not grown; it is laid again (W14's).
+- `Standing.owned` is not built (W11 names it).
+- The 112-build growth fuzz is not in the repo (no tool by that name; the 5074 figure is in
+  `docs/notes-50-bench.md`), and with `FK_GROW` gone there is no patcher to compare against.
+  Not run; the "0 failures, carriers at or below 5074" line is not measured.
+- `_unstick`, `_reroute`, `_detach` were not changed.
+- The hand-only tap on a first route has no test of its own (the bench's 0 changed jobs is
+  what holds it).
+
+**Python-only moves** (W17): all of it. `LaneTree.also_on` in `propagate()`, `Standing.feeds`,
+`partial`, `must_keep`, the `_seed` changes, `_tap_standing` and `split_end` on a first route
+are outside the kernel's leg search; the kernel was not rebuilt.
+
+**Tests rewritten or added**
+
+- `tests/test_lanes_pairs.py` PatchPairTest: the new ore miner may join ore_'s own belt (the
+  patcher side-loaded onto the pair's; both are right, the search takes the cheaper); the
+  held case mocks `_lane_job` in place of `_Patch.add_consumer` (gone) and expects "the lane
+  search does not join the new end to what stands (no way)".
+- `tests/test_net_contract.py` PlantedKeptTest: the planted hole is mended by one belt with at
+  least 60 of 68 kept (was pinned to the patcher's text).
+- `tests/test_design.py` seed test: the line is the growth's ("N carriers by the lane search
+  over it; ... off ~gear/p0's free output ...") in place of "into it at 9,29; out of it at".
+- New `tests/test_lane_growth_kinds.py` (5 tests, 1 s): a wide net grown by a driver and by a
+  consumer, a pin grown by a consumer (lanes still clean), a seed for a pair and for a wide
+  net. Listed under `patch` in `tools/router_tests.py`.
+- `tests/test_lane_growth.py`, `docs/DESIGN-LANE-ROUTER.md`: the words that named
+  `_patch_net`.
+
+**Bench** (`python tools\route_bench.py --short`, laptop shared with other work)
+
+| | routed and connected | full rate | roots | time |
+|---|---|---|---|---|
+| before (W8, f741d6c) | 19/19 | 14/19 | 3 design-bound, 1 router-bound | 6.9 s of 97 |
+| after | 19/19 | 14/19 | 3 design-bound, 1 router-bound | 5.9 to 9.4 s over four runs |
+
+`--diff`: 0 jobs changed.
+
+Run here, all green: `test_lane_growth_kinds` 5, `test_lanes_pairs` 30, `test_lane_growth` 3,
+`test_presearch` 3, `test_patch_ends` 5, `test_route_keep_2074` 2, `test_router_keep` 12,
+`test_walker_lessons` 5, `test_route_units` 3, `test_compiled` 10, the design seed test,
+`test_net_contract.PlantedKeptTest` 2.
+
+**What the test stage should show**
+
+- The tally has no `patch` row (the wrapper is gone) and no "no lane job" reason; growth rows
+  are `grow` for every kind.
+- Unit keys change with ROUTER `5.0-w9`.
+- A test that pins a patcher line ("a branch from", the patcher's carrier counts for a grown
+  pair, wide net or pin) reads the growth's line now; grep found `route._Patch` /
+  `_patch_net` named only in `test_lanes_pairs` (rewritten). Carrier counts of grown nets can
+  differ by a few from the patcher's; `docs/notes-50-bench.md` measured growth dearer by 1 to
+  5 carriers on some.
+- Any test with a seed for a plain net reads "through your seed, N carriers; M carriers by
+  the lane search over it; ..." where the seed is a tree (only `test_design` was found).
+- `tests.test_layout.LoopTest.test_two_rounds_do_not_get_worse`, which W8 left red: not
+  looked at here.
