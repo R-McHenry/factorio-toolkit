@@ -12,8 +12,8 @@ and see brief stats reports on nets that are in progress too."
   ``took``; ``key``, the ground an unrouted net failed on), then its carriers as a small .fkp. A
   net inside an instance (``mall/fe``) is ``nets/mall/fe.net``.
 - ``route.now``: what the route step is doing (the net, how far, since when).
-- ``pressure.json`` (PLAN-ORGANIC R2): the negotiation's history when the route step negotiated
-  (FK_NEGOTIATE=1): per compile unit the store's module and key, the frame, and the contested
+- ``pressure.json`` (PLAN-ORGANIC R2): the negotiation's history of the units the route step negotiated
+  (``fkcore.unitroute``): per compile unit the store's module and key, the frame, and the contested
   tiles with how often each was fought over. ``fk layout --from`` seeds its price field from it,
   so an instance on a fought-over corridor is pushed first. Nothing else reads it.
 
@@ -235,7 +235,8 @@ def write_pressure(out, factory, units, routed=True):
     """``pressure.json``: ``route.Routed.pressure`` as the step left it. A step that negotiated
     nothing leaves the file alone when it laid nothing either (every route kept: the fight that
     laid them is still the one that stands) and removes it when it laid routes without
-    negotiating (``routed``; FK_NEGOTIATE unset: the record no longer describes what stands)."""
+    negotiating (``routed``; every unit's ground is "off", or only ribbons and seeded nets were
+    laid: the record no longer describes what stands)."""
     import json
     path = os.path.join(folder(out, factory), "pressure.json")
     if not units:

@@ -1701,7 +1701,7 @@ def s_route(ctx, args):
         lines += [f"{factory}: held {n}: the source holds it (net {n} hold): routed this build, "
                   "it stands as laid from now on" for n in sorted(said)
                   if n in r.routed and n not in r.failed and n not in r.passthrough]
-        # R2: what the negotiation fought over (FK_NEGOTIATE=1), for `fk layout --from`
+        # R2: what the negotiation fought over, for `fk layout --from`
         design.write_pressure(ctx.out, factory, r.pressure, routed=bool(r.routed))
         # 3.1: what the compile store did for each sealed unit (route.Routed.compiled)
         through = set(r.passthrough)
