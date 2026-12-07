@@ -779,6 +779,32 @@ class LaneTree:
                 out[s] = tuple(m)
         return out
 
+    def lost_lanes(self, preds=None):
+        """{state: bits (1 L, 2 R)} the lanes whose items are lost downstream: a move on the way
+        blocks them (a side-load onto an underground end, the table's ``blocked``). What a
+        trial propagation of a tree of the net alone finds, in one pass (``_tree_entries``)."""
+        preds = self.preds() if preds is None else preds
+        out = {}
+        for root in self.states():
+            stack = [(root, False)]
+            while stack:
+                s, done = stack.pop()
+                if s in out:
+                    continue
+                kids = _children(self.succ[s]) if s in self.succ else ()
+                if not done:
+                    stack.append((s, True))
+                    stack.extend((c, False) for c in kids if c not in out)
+                    continue
+                bits = 0
+                for c in kids:
+                    for ln in (0, 1):
+                        to = self._edge_lanes(s, c, ln, preds)
+                        if not to or any(out.get(c, 0) >> l2 & 1 for l2 in to):
+                            bits |= 1 << ln
+                out[s] = bits
+        return out
+
     def end_loads(self, rates):
         """[L, R] items/s at the goals met so far (the most at any of them): each driver's rate
         (``rates`` {token: items/s}) split over the lanes its items reach there."""
@@ -1151,6 +1177,7 @@ def _tree_entries(tree, goals, skip=()):
                 lossy.add(s)
                 todo += [p for _h, p in preds.get(s, ())]
     trials = {}
+    lost = None
 
     def ok_on(s, src, ln):
         # 5.0: per feed side too (keyed by state and lane only, a safe entry from one side
@@ -1175,8 +1202,21 @@ def _tree_entries(tree, goals, skip=()):
                 continue
             if via == "turn" and tree.lanes.get(s, (EMPTY, EMPTY)) != (EMPTY, EMPTY):
                 continue
-            ok = 3 if simple and s not in lossy else \
-                sum(1 << ln for ln in (0, 1) if ok_on(s, src, ln))
+            if simple and s in lossy and not tree.is_turn(s, preds):
+                # (a curve's feed changes when a second one comes in: a trial says what then)
+                # 5.0 step 2: a tree of the net alone breaks only where a lane is lost, which
+                # one pass over the tree says for every state (``LaneTree.lost_lanes``), not a trial
+                # propagation per state, side and lane (spm10's mall_out: 29k trials, 38 s)
+                lost = lost if lost is not None else tree.lost_lanes(preds)
+                edges, blocked = tree.moves[(_VIA[via], src, hn, 0 if kind == "ug_in" else 1)]
+                ok = 0
+                for a in (0, 1):            # the feed's lanes, as a trial's bits are
+                    tos = [b for x, b in edges if x == a]
+                    if a != blocked and tos and not any(lost.get(s, 0) >> b & 1 for b in tos):
+                        ok |= 1 << a
+            else:
+                ok = 3 if simple and s not in lossy else \
+                    sum(1 << ln for ln in (0, 1) if ok_on(s, src, ln))
             if ok:
                 out[(t, src)] = (hn, s[3], _VIA[via], 0 if kind == "ug_in" else 1,
                                  tree.lanes.get(s, (EMPTY, EMPTY)), ok, 0)
