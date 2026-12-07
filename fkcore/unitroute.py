@@ -755,7 +755,10 @@ class UnitState:
     def learn(self, net, got, how="", ride=None, lacks=None):
         """A search of ``net`` found ``got``: remembered among its ``known`` routes (the
         ``KNOWN_MAX`` that leave the fewest machines short on the fewest carriers; one shape
-        once) -> its ``Found``."""
+        once) -> its ``Found``. The route just found is always kept, the worst other one going in
+        its place: it is the one the caller takes next (``best``), and a route found on hard
+        ground is by nature longer than the ones found alone (review, negotiation[1]: cut at
+        once, its net was lifted as failed with the search's own line as the reason)."""
         if lacks is None:
             lacks = self.lacks(net) if self.lacks is not None else 0
         found = Found(got, how, ride, lacks)
@@ -765,6 +768,9 @@ class UnitState:
                 return old
         rows.append(found)
         rows.sort(key=lambda f: (f.lacks, len(f.got)))
+        if rows.index(found) >= KNOWN_MAX:
+            rows.remove(found)
+            rows[KNOWN_MAX - 1:] = [found]
         del rows[KNOWN_MAX:]
         return found
 

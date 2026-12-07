@@ -506,6 +506,21 @@ class LoopTest(unittest.TestCase):
         into = [fkpmod.Entity("~b/b0", "transport-belt", 1.5, 1.5, 0, {})]   # north, into a
         self.assertFalse(unitroute.fits(CAT, mine, into))
 
+    def test_a_route_just_found_is_kept_among_the_known(self):
+        """Review (negotiation[1]): ``learn`` cut the known routes to the ``KNOWN_MAX``
+        shortest and returned the one it had just cut; ``best`` looks through the known only,
+        so a net whose fresh route (on hard ground, the longest) was the one cut was lifted as
+        failed with the search's own line as the reason."""
+        state = unitroute.UnitState(CAT)
+        for y in range(unitroute.KNOWN_MAX):
+            state.learn("a", row("a", y, range(2 + y)), f"row {y}", lacks=0)
+        fresh = state.learn("a", row("a", 20, range(30)), "row 20", lacks=0)
+        known = state.known["a"]
+        self.assertEqual(len(known), unitroute.KNOWN_MAX)
+        self.assertTrue(any(f is fresh for f in known))
+        self.assertEqual([len(f.got) for f in known], [2, 3, 4, 5, 6, 30])
+        self.assertIs(state.best("a", None, lambda n: (), fresh), known[0])
+
 
 class BuildTest(unittest.TestCase):
     def test_every_build_negotiates_and_leaves_its_record(self):

@@ -131,8 +131,12 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: as the row the leg was priced at; no new belt on the tile ahead of an open end of the
 #: net's own tree but that end's own next belt, and no leg ends pointing into the tree
 #: (``LaneTree.fronts``, kernel 0.5.9); under ``carry`` a hop's room is asked of the goal a
-#: leg ends at (``_leg_room``), not of the least of its targets
-ROUTER = "5.0-w16.14"
+#: leg ends at (``_leg_room``), not of the least of its targets;
+#: 5.0-w16.15 (review, rides after a re-lay): a net that stood on carriers of a net laid again
+#: in the standing pass is judged again (``route._standing``); a tap is met where its last hand
+#: picks, not at a tail past it (``lanesearch._path_tree``); the route a search just found is
+#: kept among the known (``UnitState.learn``)
+ROUTER = "5.0-w16.15"
 
 
 def store_dir(out):
