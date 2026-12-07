@@ -61,7 +61,6 @@ Pure, stdlib only.
 """
 from __future__ import annotations
 
-import contextlib
 import heapq
 import math
 import os
@@ -122,39 +121,29 @@ def _axis(h):
 
 
 # -- the ground ---------------------------------------------------------------------------------
-#: The soft ground of a negotiated route (``soft_ground``): {tile: extra cost} for tiles other nets
-#: hold this round. A Grid made while it is set takes it as ``Grid.soft``.
-_SOFT = None
-
-
-@contextlib.contextmanager
-def soft_ground(soft):
-    """Grids made inside take ``soft`` ({tile: extra cost}): a belt may step onto such a tile,
-    paying its extra cost; no splitter and no tap goes there (route's negotiation)."""
-    global _SOFT
-    old, _SOFT = _SOFT, (soft or None)
-    try:
-        yield
-    finally:
-        _SOFT = old
-
-
 class Grid:
     """Blocked tiles, plus the tiles a foreign belt points into (a belt there would get its items
     side-loaded) and the hidden spans of foreign undergrounds per axis (no same-axis tunnel may
     overlap one: fk.route has the same interleave rule in fkc.build._fix_ug_interleave).
-    ``soft``: {tile: extra cost} a belt step pays there (empty but in a negotiated route)."""
+    ``soft``: {tile: extra cost} a belt step pays there (empty but in a negotiated route: the
+    tiles other nets hold this round; a belt may step onto one, paying; no splitter and no tap
+    goes there). ``ug_open``: the searches over this ground tunnel over open ground too
+    (``route --cost``; the kernel's copy of the grid is told so). Both come from the route's
+    settings (``ladder.RouteCtx``, through ``route._Bounded``)."""
 
     soft = {}
+    ug_open = False
 
-    def __init__(self, blocked, fronts=(), spans=None):
+    def __init__(self, blocked, fronts=(), spans=None, soft=None, ug_open=False):
         self.occ = set(blocked)
         self.fronts = set(fronts)
         self.spans = spans or {0: set(), 1: set()}
         self.keep_clear = set()      # no split's spare (reversed) output may point at these
         self.drop_taps = False       # laid reversed: taps drop onto their belt
-        if _SOFT:
-            self.soft = _SOFT
+        if soft:
+            self.soft = soft
+        if ug_open:
+            self.ug_open = True
         # PLAN-LANES phase 2: tile -> lanephys.tile_mask, the carriers a fed tile (a pair's join)
         # may hold; the search puts nothing else there. The mask counts the outside feeds only:
         # exact where a tree starts (nothing of its own behind), as at a join; the tree's own
@@ -886,9 +875,10 @@ def native_on():
     return _native is not None and os.environ.get("FK_NATIVE", "1") != "0"
 
 
-def _native_grid(grid):
+def _native_grid(grid, costs=None):
     """The grid's fkroute.NativeGrid, built once and cached on it; None for a Grid subclass whose
-    blocked() the kernel does not know."""
+    blocked() the kernel does not know. ``costs``: the prices of the search that asks (their
+    ``ug_open`` is the kernel grid's); none (a walk): the grid's own ``ug_open``."""
     blocked_fn = type(grid).blocked
     if blocked_fn is Grid.blocked:
         box = None
@@ -898,7 +888,8 @@ def _native_grid(grid):
         return None
     sp = grid.spans
     soft = getattr(grid, "soft", None) or {}
-    ug_open = bool(COSTS.get("ug_open"))     # 4.0.17: route --cost's open-ground tunnels
+    # 4.0.17: route --cost's open-ground tunnels
+    ug_open = bool(costs.get("ug_open") if costs is not None else getattr(grid, "ug_open", False))
     if ug_open and _kernel_version() < _UG_OPEN_NEEDS:
         return None                          # an older kernel: the Python search runs
     key = (box, id(grid.occ), len(grid.occ), id(grid.fronts), len(grid.fronts), len(sp[0]), len(sp[1]),
@@ -981,7 +972,7 @@ def _astar_native(tree, starts, sinks, targets, limit):
     grid = tree.grid
     if not targets:
         return _UNSUPPORTED
-    ng = _native_grid(grid)
+    ng = _native_grid(grid, tree.costs)
     if ng is None:
         return _UNSUPPORTED
     ins = _Inserters(tree.costs)
@@ -1091,7 +1082,7 @@ def _astar_py(tree, starts, sinks, targets, limit=60000):
             tapped.add((q[0] + arm[0][0], q[1] + arm[0][1]) if arm else
                        (q[0] + DX[g0] * r, q[1] + DY[g0] * r))
 
-    # 3.0: a tap sink that wants k > 1 inserters (route._TAPS) needs a path that passes k tap
+    # 3.0: a tap sink that wants k > 1 inserters (``RouteCtx.taps``) needs a path that passes k tap
     # tiles, a wrap round a 1x1 chest say, which costs more than the straight path to the same
     # state: near such a sink a state carries how many taps its own path has (up to k), so the
     # costlier path isn't dropped. A search with none of them keeps its four-part states.
@@ -1528,10 +1519,10 @@ _COUNTS = ("belts", "turns", "undergrounds", "splitters", "taps")
 def _grow_native(grid, root, sinks, costs, improve, order, limit, net="net"):
     """grow in the kernel: the plan entities (both views), counts, problems and cost come back
     with the tree (PLAN-4.0 K5); the Tree is built only when asked for."""
-    ng = _native_grid(grid)
+    k = dict(COSTS, **(costs or {}))
+    ng = _native_grid(grid, k)
     if ng is None:
         return _UNSUPPORTED
-    k = dict(COSTS, **(costs or {}))
     ins = _Inserters(k)
     got = _grow_specs(sinks, ins)
     if got is None:

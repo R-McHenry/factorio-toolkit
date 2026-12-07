@@ -54,7 +54,7 @@ class Prices(unittest.TestCase):
         self.assertFalse(route.ug_open(k))                       # 6 against 5 belts: never
         self.assertTrue(route.ug_open(dict(k, belt=2)))          # 6 against 10
         self.assertFalse(route.ug_open(dict(k, belt=2, ug=10)))  # 10 against 10: a tie, no
-        self.assertEqual(route.price_part(), ())                 # the defaults: the old keys
+        self.assertEqual(route.price_part(ctx=route.RouteCtx()), ())   # the defaults: the old keys
 
     def test_lines(self):
         self.assertEqual(route.price_lines({}), [])
@@ -105,7 +105,7 @@ class RouteLayout(unittest.TestCase):
         before = dict(steiner.COSTS), dict(lanesearch.COSTS)
         r0 = route.route_layout(flat, lay, CAT)
         r2 = route.route_layout(flat, lay, CAT, costs={"belt": 2})
-        self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)   # restored
+        self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)   # never written
         self.assertEqual(r2.failed, {}, r2.lines)
         rep = connect.connect(r2.layout, CAT, connect.endpoints(flat))
         self.assertEqual({x.status for x in rep.nets.values()}, {"connected"}, rep.lines())
@@ -149,17 +149,24 @@ class RouteLayout(unittest.TestCase):
         self.assertLess(placed[1], placed[0] * 0.8, placed)
         self.assertTrue(any("tunnels under what stands only" in ln for ln in r2.lines), r2.lines)
 
-    def test_prices_block_restores(self):
+    def test_other_prices_are_a_copy(self):
+        # 5.0 step 7 (was ``_prices``, a with-block that set and restored the two COSTS dicts):
+        # ``RouteCtx.priced`` gives a context at other prices for both searches and leaves the
+        # caller's and the modules' defaults as they were
         before = dict(steiner.COSTS), dict(lanesearch.COSTS)
-        with route._prices(belt=5.0, ug_open=True):
-            self.assertEqual((steiner.COSTS["belt"], lanesearch.COSTS["ug_open"]), (5.0, True))
+        ctx = route.RouteCtx()
+        dear = ctx.priced(belt=5.0, ug_open=True, tap=3.0)
+        self.assertEqual((dear.costs["belt"], dear.lane_costs["ug_open"]), (5.0, True))
+        self.assertEqual(dear.lane_costs["hand"], 3.0)           # a driver's hand is a tap
+        self.assertEqual((ctx.costs, ctx.lane_costs), before)
         self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)
 
     def test_memo_key_has_prices(self):
         job = route.NetJob("n")
-        a = route._ground_key(CAT, job, [], (0, 0, 10, 10), set(), set(), (), whole=True)
-        with mock.patch.dict(steiner.COSTS, belt=2.0):
-            b = route._ground_key(CAT, job, [], (0, 0, 10, 10), set(), set(), (), whole=True)
+        ctx = route.RouteCtx()
+        a = route._ground_key(CAT, job, [], (0, 0, 10, 10), set(), set(), (), whole=True, ctx=ctx)
+        b = route._ground_key(CAT, job, [], (0, 0, 10, 10), set(), set(), (), whole=True,
+                              ctx=ctx.priced(belt=2.0))
         self.assertNotEqual(a, b)
 
     def test_step_option(self):

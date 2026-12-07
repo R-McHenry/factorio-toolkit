@@ -47,7 +47,7 @@ def _ins(key, x, y, d, **attrs):
 
 def _run_keeping_sizing(path, sizing, **kw):
     """flow.run(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
-    build's _TAPS/_NEED/_HAND, which route_layout puts back on return (5.0)."""
+    build's own sizing (its ``RouteCtx``'s taps, need and hand rate), gone on return (5.0)."""
     real = route.route_layout
 
     def spy(*a, **k):

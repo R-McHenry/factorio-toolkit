@@ -25,7 +25,7 @@ class GroundPartsTest(unittest.TestCase):
     def test_the_view_and_the_set_agree_tile_by_tile(self):
         g = self.parts()
         for net in ("a", "b"):
-            full = route._Bounded(g.of(net), (0, 0, 9, 9))
+            full = route._Bounded(g.of(net), (0, 0, 9, 9), ctx=route.RouteCtx())
             view = g.grid(net, (0, 0, 9, 9))
             for x in range(-1, 10):
                 for y in range(-1, 10):

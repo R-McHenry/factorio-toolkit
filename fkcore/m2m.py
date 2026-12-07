@@ -70,7 +70,7 @@ from . import lanephys
 from . import lanes as lanesmod
 from . import maxflow as mfmod
 from . import throughput as tp
-from .steiner import COSTS, DX, DY, FixedSink, TapSink, Tree, _astar
+from .steiner import DX, DY, FixedSink, TapSink, Tree, _astar
 
 __all__ = ["LeftTap", "route", "spec_of", "report"]
 
@@ -241,15 +241,6 @@ class _Net:
                 out[t] = i
         return out
 
-    def cost(self):
-        c = 0.0
-        for p in self.items.values():
-            n = p["name"]
-            c += {"transport-belt": COSTS["belt"], "underground-belt": COSTS["ug"] / 2,
-                  "splitter": COSTS["split"]}.get(n, COSTS["long_tap"] if "long" in n
-                                                  else COSTS["tap"])
-        return round(c, 3)
-
 
 def _clean(v):
     return int(v) if float(v).is_integer() else v
@@ -349,7 +340,9 @@ def _path_plan(path, last_head):
 
 # -- the router -----------------------------------------------------------------------------------
 class _Ctx:
-    def __init__(self, cat, job, blocked, spans, clear, box, limit, ents, spec):
+    def __init__(self, cat, job, blocked, spans, clear, box, limit, ents, spec, settings):
+        #: ``settings``: the route's (``ladder.RouteCtx``: the prices, the hands)
+        self.settings = settings
         self.cat, self.job, self.blocked, self.spans = cat, job, blocked, spans
         self.clear, self.box, self.limit, self.spec = clear, box, limit, spec
         keys = {k for k, _r in list(job.sources) + list(job.taps)}
@@ -413,7 +406,7 @@ class _Ctx:
         fronts = set(rt._belt_fronts(self.cat, mine))
         spans = rt._ug_spans(self.cat, mine)
         g = rt._Bounded(set(self.blocked) | set(at) | fronts, self.box,
-                        {a: set(self.spans[a]) | spans[a] for a in (0, 1)})
+                        {a: set(self.spans[a]) | spans[a] for a in (0, 1)}, ctx=self.settings)
         return g, at
 
     def search(self, net, f, banned=()):
@@ -441,10 +434,10 @@ class _Ctx:
 
         grid, at = self.grid(net)
         anchor = next(iter(sorted(at)))
-        tree = Tree(grid, (anchor[0], anchor[1], 0, 0))
+        k = self.settings.costs
+        tree = Tree(grid, (anchor[0], anchor[1], 0, 0), k)
         tree.sink_terminal = {}
         belts = set(self.clear) | set(at)
-        k = COSTS
         starts, sinks, ends = [], [], []
         straights = _straights(net)
         for i, n, d in straights:
@@ -469,7 +462,7 @@ class _Ctx:
                     how = ("src", key, q, b, h, r)
                     if how not in banned and tree.free(q) and tree.free(b) and tree.free(c):
                         starts.append(((c[0], c[1], h, 0), k["tap"] + k["belt"], how, (q, b)))
-        hands = rt._HANDS[0]
+        hands = self.settings.hands[0]
         for i, n, d in straights:
             if not downstream(net.key(i)):
                 continue
@@ -534,7 +527,7 @@ class _Ctx:
             taken |= {m}
         else:
             _k, key, q, b, h, r = how
-            adds.append({"name": rt_hand(), "x": q[0] + 0.5, "y": q[1] + 0.5,
+            adds.append({"name": self.settings.hands[0][0], "x": q[0] + 0.5, "y": q[1] + 0.5,
                          "direction": ((r + 2) % 4) * 4, "role": "ins"})
             adds.append(_belt(b, h))
             taken |= {q, b}
@@ -548,7 +541,7 @@ class _Ctx:
             swaps.append((i, _splitter(n, m, d)))
             adds += _path_plan(path, d)
             taken |= {m, (m[0] + DX[d], m[1] + DY[d])}     # its spare output points there
-            cost += COSTS["split"] - COSTS["belt"]
+            cost += self.settings.costs["split"] - self.settings.costs["belt"]
         elif end[0] == "side":
             _k, i, side, m = end
             if any(sw[0] == i for sw in swaps):
@@ -563,7 +556,7 @@ class _Ctx:
                 adds.append({"name": name, "x": q[0] + 0.5, "y": q[1] + 0.5,
                              "direction": direction, "role": "ins"})
                 taken |= {q}
-                cost += COSTS["tap"]
+                cost += self.settings.costs["tap"]
         if len(set(tiles)) != len(tiles) or set(tiles) & taken:
             return None
         return adds, swaps, round(cost, 3), how, end
@@ -636,11 +629,6 @@ def _reach(lg, start, back=False, room=None):
     return seen
 
 
-def rt_hand():
-    from . import route as rt
-    return rt._HANDS[0][0]
-
-
 def _away(rect, q):
     """The heading from a machine's rectangle out to the tile ``q`` beside it."""
     x0, y0, x1, y1 = rect
@@ -653,9 +641,10 @@ def _away(rect, q):
     return 3
 
 
-def route(cat, job, blocked, spans, clear, box, limit, ents):
+def route(cat, job, blocked, spans, clear, box, limit, ents, *, ctx):
     """An m2m job's plan: the hub without side-loads, then augmenting runs, then improved.
-    -> (plan entities, report text) or (None, reason)."""
+    ``ctx``: the route's settings (``ladder.RouteCtx``). -> (plan entities, report text) or
+    (None, reason)."""
     from . import route as rt
     from .lanes import inserter_rate
     t0 = time.time()
@@ -677,24 +666,20 @@ def route(cat, job, blocked, spans, clear, box, limit, ents):
         return TapSink(key, rect, k, hands, arms=arms)
 
     # the hub lays one hand a machine; the runs below add the rest where they raise the flow
-    # (4.0.35: since 3.9.5 the hub took each machine's sized count, ``route._TAPS``, with no stock
+    # (4.0.35: since 3.9.5 the hub took each machine's sized count, ``RouteCtx.taps``, with no stock
     # read too, and a 4/s consumer's two hands took both its sides: 32to16 walled its consumer
     # column, no run reached the sink side, 61.5 -> 33.9/s by the game's rules)
-    saved_taps = rt._TAPS
-    rt._TAPS = {k: v for k, v in saved_taps.items() if k[0] != job.net}
-    try:
-        plan, how = rt._hub_search(cat, job, blocked, spans, clear, box, limit,
-                                   tap=either if both else tap)
-        left = True
-        if plan is None and not both:
-            plan, how = rt._hub_search(cat, job, blocked, spans, clear, box, limit)
-            left = False
-    finally:
-        rt._TAPS = saved_taps
+    hub_ctx = ctx.without_taps(job.net)
+    plan, how = rt._hub_search(cat, job, blocked, spans, clear, box, limit,
+                               tap=either if both else tap, ctx=hub_ctx)
+    left = True
+    if plan is None and not both:
+        plan, how = rt._hub_search(cat, job, blocked, spans, clear, box, limit, ctx=hub_ctx)
+        left = False
     if plan is None:
         return None, how
     hub = how.rsplit(", hub ", 1)[-1] if ", hub " in how else "?"
-    ctx = _Ctx(cat, job, blocked, spans, clear, box, limit, ents, job.m2m)
+    ctx = _Ctx(cat, job, blocked, spans, clear, box, limit, ents, job.m2m, ctx)
     net = _Net(cat, job.net, plan)
     runs, why, before, banned, bans = [], None, ctx.flow(net), set(), 0
     cap = max(_RUNS, _RUNS_A_LANE * math.ceil(job.m2m["demand"] / max(before.lane, 1e-9)))

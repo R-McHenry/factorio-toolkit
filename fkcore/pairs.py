@@ -142,7 +142,7 @@ def joins(grid, left, right, pair, ends=(), most=_JOINS):
     return out
 
 
-def _direct(cat, job, grid):
+def _direct(cat, job, grid, *, ctx):
     """Machine drivers, machine consumers: one inserter from each driver into each consumer it
     stands beside. -> (plan, ridden, rest) or None when no consumer is joined so. ``ridden``:
     the (driver, consumer) pairs another net's hand already joins (``NetJob.shared``, Rory 11-11);
@@ -165,7 +165,7 @@ def _direct(cat, job, grid):
             if (sk, tk) in shared:
                 ridden.append((sk, tk))
                 continue
-            got = (routemod._hand_link(src, dst, grid, taken) or [None])[0]
+            got = (routemod._hand_link(src, dst, grid, taken, ctx=ctx) or [None])[0]
             if got is None:
                 apart.add(tk)
                 continue
@@ -185,10 +185,11 @@ def _direct(cat, job, grid):
 
 
 def route(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spans=None,
-          allow=frozenset()):
+          allow=frozenset(), *, ctx):
     """Lay a pair's job (``merge``) by the lane goal: -> (carriers, report text) or (None, the
     reason). PLAN-LANES phase 5 retired the join construct (a join tile, a stub, no_bend)."""
-    return route_lanes(cat, job, ents, frames, js, box, limit, terrain, avoid, spans, allow)
+    return route_lanes(cat, job, ents, frames, js, box, limit, terrain, avoid, spans, allow,
+                       ctx=ctx)
 
 
 # -- the pair as one lane-state job (PLAN-4.0 N3) --------------------------------------------------
@@ -204,12 +205,13 @@ _MEETS = 4           # meet points tried per order, from ``joins``
 A_, B_ = 1, 2        # the ids of a pair's nets in its LaneJob (left, right)
 
 
-def lane_job(job, cat=None, flip=False):
+def lane_job(job, cat=None, flip=False, *, ctx):
     """A pairs NetJob (parts (left, right, pair)) as a ``lanesearch.LaneJob``: ids 1 (left) and 2
     (right), their belt ends carrying themselves on both lanes, their machine drivers, the pair's
     consumers as goals in lanes; a wide net or a lane pin is one id. An end that takes one net's
     item alone (``NetJob.alone``) wants that net and nothing else: on both lanes where the net
     comes in on a belt, else on the lane a drop gives it (``flip``: the other one).
+    ``ctx``: the route's settings (``ladder.RouteCtx``: the hands, the sizing).
     -> (job, "") or (None, why)."""
     from . import lanesearch as ls
     left, right, pair = job.parts
@@ -228,17 +230,17 @@ def lane_job(job, cat=None, flip=False):
         # first, as ``route._passes``: a long hand moves less than the sizing assumed)
         out = []
         for key, rect in part.sources:
-            need = routemod._NEED.get((net, key, "out"))
+            need = ctx.need.get((net, key, "out"))
             if need is not None and long_rate and need <= long_rate + 1e-9:
-                hands_of[key] = routemod._HANDS[-1]
-            out += [(key, rect)] * routemod._link_k(net, src=key)
+                hands_of[key] = ctx.hands[-1]
+            out += [(key, rect)] * routemod._link_k(net, src=key, ctx=ctx)
         return out
     if job.wide or job.pin:
         starts = {A_: [(t, h, (A_, A_)) for t, h in left.starts + right.starts]}
         sources = {A_: drops(left, job.net) + drops(right, job.net)}
         need = (A_, A_) if job.wide else (A_, ls.EMPTY) if job.pin == "L" else (ls.EMPTY, A_)
         nets, ids = [job.net], {A_}
-        k_of = {key: routemod._link_k(job.net, dst=key) for key, _r in pair.taps}
+        k_of = {key: routemod._link_k(job.net, dst=key, ctx=ctx) for key, _r in pair.taps}
     else:
         starts = {A_: [(t, h, (A_, A_)) for t, h in left.starts],
                   B_: [(t, h, (B_, B_)) for t, h in right.starts]}
@@ -248,7 +250,7 @@ def lane_job(job, cat=None, flip=False):
         ids = {i for i, n in ((A_, need[0]), (B_, need[1])) if n != ls.EMPTY}
         # one inserter picks both lanes: the tap's hands carry what both nets bring the machine
         k_of = {key: routemod._link_k(job.net, need=sum(
-            routemod._NEED.get((n, key, "in"), 0.0) for n in nets) or None)
+            ctx.need.get((n, key, "in"), 0.0) for n in nets) or None, ctx=ctx)
             for key, _r in pair.taps}
     alone = {} if (job.wide or job.pin) else (getattr(job, "alone", None) or {})
 
@@ -261,16 +263,16 @@ def lane_job(job, cat=None, flip=False):
             return (me, me)
         return (ls.EMPTY, me) if flip else (me, ls.EMPTY)
     goals = [ls.Fixed(f"g{i}", t, h, need_of(t, h)) for i, (t, h) in enumerate(pair.goals)]
-    goals += [ls.Tap(key, rect, ids, k_of[key], routemod._HANDS[-1], need=need)
+    goals += [ls.Tap(key, rect, ids, k_of[key], ctx.hands[-1], need=need)
               for key, rect in pair.taps]
     if not goals:
         return None, "no belt goal or tap"
-    return ls.LaneJob(nets, starts, sources, goals, hands=routemod._HANDS[-1], hands_of=hands_of,
+    return ls.LaneJob(nets, starts, sources, goals, hands=ctx.hands[-1], hands_of=hands_of,
                       rates=dict(job.rates), cap=cap), ""
 
 
 def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spans=None,
-                allow=frozenset()):
+                allow=frozenset(), *, ctx):
     """Lay a pair's job by the lane goal: -> (carriers, report text) or (None, the reason)."""
     from . import lanesearch as ls
     left, right, pair = job.parts
@@ -279,9 +281,9 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
     blocked = routemod._ground(cat, ents, frames, js, net, terrain, box) | \
         (set(avoid) - set(job.ends()))
     grid = routemod._Bounded(blocked, box, routemod._ug_spans(cat, ents) if spans is None
-                             else spans)
+                             else spans, ctx=ctx)
     job.rode = []
-    direct = _direct(cat, job, grid)
+    direct = _direct(cat, job, grid, ctx=ctx)
     if direct is not None:
         plan, ridden, rest = direct
         laid = routemod._carriers(job, plan, net)
@@ -295,7 +297,7 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
         # the consumers left by the lane goal, the direct hands standing; when they find no way
         # the whole pair is searched as before (the hands may have taken its way out)
         got, how = route_lanes(cat, rest, list(ents) + laid, frames, js, box, limit, terrain,
-                               avoid, spans, allow)
+                               avoid, spans, allow, ctx=ctx)
         if got is not None:
             job.rode = ridden
             return got + routemod._fresh_keys(laid, net, {e.key for e in got}), f"{n}, then {how}"
@@ -312,7 +314,7 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
     dropped = not one and any(not (left if s == "l" else right).starts
                               for s in (job.alone or {}).values())
     for flip in ((False, True) if dropped else (False,)):
-        lj, why0 = lane_job(job, cat, flip)
+        lj, why0 = lane_job(job, cat, flip, ctx=ctx)
         if lj is None:
             return None, why0
         for order in ([(A_,)] if one else [(A_, B_), (B_, A_)]):
@@ -320,7 +322,7 @@ def route_lanes(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), sp
                 goals = list(lj.goals)
                 if hub is not None:
                     goals.append(ls.Way("meet", hub[0], (A_, B_), nets={order[0]}, edir=hub[1]))
-                res = ls.route(grid, lj.with_goals(goals),
+                res = ls.route(grid, lj.with_goals(goals), costs=ctx.lane_costs,
                                limit=limit, orders=[order])
                 if res.problems:
                     why = why or "; ".join(res.problems)

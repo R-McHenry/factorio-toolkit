@@ -1853,7 +1853,7 @@ _LEG_NEEDS = (0, 5, 5)
 
 
 def _leg_native(sp, starts, targets, limit):
-    ng = steiner._native_grid(sp.tree.grid)
+    ng = steiner._native_grid(sp.tree.grid, sp.tree.costs)
     if ng is None:
         return steiner._UNSUPPORTED
     goals = sp.goals

@@ -168,7 +168,7 @@ class PlayerPatchesTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT, hand="inserter")
         self.assertEqual([e.name for k, e in r.layout.entities.items() if k.startswith("~plates/")],
                          ["inserter"])
-        self.assertEqual(route._HANDS[0], ("fast-inserter",))      # the default is back after it
+        self.assertEqual(route.route_ctx(CAT).hands[0], ("fast-inserter",))   # that build's own
         with self.assertRaises(ValueError):
             route.route_layout(flat, lay, CAT, hand="long-handed-inserter")
 

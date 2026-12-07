@@ -15,6 +15,12 @@
 Each is closed where the state is set: ``flow.run`` puts the snapshot back, ``test_hands``'
 codebase puts back what it installs, and a Flat whose design is no file has no ``out`` folder
 (``hull._design_of``).
+
+5.0 step 7 (``RouteSettingsTest``): the router's own settings (the hands, the sizing, the
+prices, the ribbon tiers, the pipe names, the soft ground) were module globals one function set
+and another's ``finally`` put back (docs/notes-50-globals.md). They are one ``ladder.RouteCtx``
+made by ``route_layout`` and handed down, so there is nothing to leave behind: no global holds
+them, and the modules' defaults are never written.
 """
 import io
 import json
@@ -22,7 +28,8 @@ import os
 import tempfile
 import unittest
 
-from fkcore import avail, expand, hull, lang, route
+from fkcore import avail, expand, fluid_route, hull, ladder, lanesearch, lang, ribbons, route
+from fkcore import steiner
 from fkcore.elaborate import elaborate
 from tests.test_compile_once import CAT, THREE, carriers, placed
 from tests.test_hands import GEARS, Codebase, row
@@ -33,6 +40,69 @@ def twin_build():
     flat, lay = placed(THREE)
     r = route.route_layout(flat, lay, CAT)
     return r.compiled["ga"]["key"], carriers(r.layout, "ga/"), route.seal_checks(flat, r.layout, CAT)
+
+
+#: the per-build globals of the survey, by module: none of them exists any more
+GONE = {route: ("_HANDS", "_PINNED", "_HAND_SIZE", "_ARMS", "_TAPS", "_NEED", "_HAND", "_M2M",
+                "SETTINGS", "COSTS", "_prices", "_restore_sizing"),
+        ribbons: ("_UG",), steiner: ("_SOFT", "soft_ground"),
+        fluid_route: ("_LAY", "_STANDING")}
+
+
+class RouteSettingsTest(unittest.TestCase):
+    def test_no_module_global_holds_a_builds_settings(self):
+        for mod, names in GONE.items():
+            for name in names:
+                self.assertFalse(hasattr(mod, name), f"{mod.__name__}.{name}")
+
+    def test_a_build_with_every_setting_leaves_the_defaults_as_they_were(self):
+        before = dict(steiner.COSTS), dict(lanesearch.COSTS)
+        key, laid, _checks = twin_build()
+        flat, lay = placed(THREE)
+        hands = ladder.Settings(far=ladder.Choice("off"))
+        r = route.route_layout(flat, lay, CAT, hand="inserter", hand_size=(2, 3), m2m=True,
+                               costs={"belt": 2, "tap": 3}, ug="red",
+                               ladders={"": ladder.Ladder(hands=hands)})
+        self.assertNotEqual(r.compiled["ga"]["key"], key)       # the settings are in the key
+        self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)
+        self.assertEqual(twin_build()[:2], (key, laid))         # and the next build has none
+
+    def test_a_build_that_raises_leaves_nothing_behind(self):
+        # the survey's gap: settings set before the ``try`` stayed when what followed raised
+        before = dict(steiner.COSTS), dict(lanesearch.COSTS)
+        key, laid, _checks = twin_build()
+        flat, lay = placed(THREE)
+        with self.assertRaises(ValueError):
+            route.route_layout(flat, lay, CAT, hand="long-handed-inserter", costs={"belt": 9})
+        with self.assertRaises(Exception):
+            route.route_layout(flat, lay, CAT, costs={"belt": 9}, ug="no-such-tier")
+        self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)
+        self.assertEqual(twin_build()[:2], (key, laid))
+
+    def test_two_contexts_share_nothing(self):
+        a, b = route.route_ctx(CAT, costs={"belt": 2}), route.route_ctx(CAT)
+        self.assertEqual((a.costs["belt"], b.costs["belt"]), (2.0, steiner.COSTS["belt"]))
+        a.taps[("n", "m")] = 3
+        a.ladders["n"] = ladder.Ladder(effort=9)
+        self.assertEqual((b.taps, sorted(b.ladders)), ({}, [""]))
+        # a derived context is a copy: the caller's own is untouched
+        soft = a.softened({(1, 1): 2.0})
+        bare = a.without_taps("n")
+        self.assertEqual((a.soft, soft.soft, a.taps, bare.taps),
+                         (None, {(1, 1): 2.0}, {("n", "m"): 3}, {}))
+
+    def test_the_ladder_of_a_net_is_its_own_then_its_modules_then_the_builds(self):
+        build_, mod, net = ladder.Ladder(), ladder.Ladder(effort=5), ladder.Ladder(effort=7)
+        ctx = route.RouteCtx(ladders={"": build_, "a/b": mod, "a/b/n": net})
+        self.assertIs(ctx.ladder_of("a/b/n"), net)
+        self.assertIs(ctx.ladder_of("a/b/m"), mod)
+        self.assertIs(ctx.ladder_of("a/bc/m"), build_)
+        self.assertIs(ctx.ladder_of(), build_)
+        # the store key names only what is not the default and reaches the unit
+        self.assertEqual(route.RouteCtx().key_part("a"), ())
+        self.assertEqual([s for s, _t in ctx.key_part("a/b")], ["a/b", "a/b/n"])
+        self.assertEqual([s for s, _t in ctx.key_part("a")], ["a/b", "a/b/n"])
+        self.assertEqual(ctx.key_part("z"), ())
 
 
 class AvailSnapshotTest(unittest.TestCase):

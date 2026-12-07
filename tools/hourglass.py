@@ -306,6 +306,7 @@ def lay_balancer(flat, lay, cat, bounds, blocked, mid, limit=60000):
                                     (ck[i] for i in cg[k])]) for k in range(n)]
     # the trees one at a time, each on the ground the ones before left; a tree that finds no way
     # moves to the front and the pass starts again, as the router does with its nets
+    rctx = route.route_ctx(cat)          # the router's settings at their defaults
     for _pass in range(len(jobs)):
         ents, failed = list(frame), {}
         for job in jobs:
@@ -316,10 +317,11 @@ def lay_balancer(flat, lay, cat, bounds, blocked, mid, limit=60000):
             spans = route._ug_spans(cat, ents)
             reverse = side == "in"
             clear = route._belt_tiles(cat, ents)
-            grid = route._Bounded(occ, bounds, spans, clear if reverse else None)
+            grid = route._Bounded(occ, bounds, spans, clear if reverse else None, ctx=rctx)
             root = (tile[0], tile[1], 3 if reverse else 1, 0)
             res, _sinks = route._grow(grid, root, [], machines, limit, sources=reverse,
-                                      tap=m2mmod.LeftTap if reverse else route.TapSink, net=NET)
+                                      tap=m2mmod.LeftTap if reverse else route.TapSink, net=NET,
+                                      ctx=rctx)
             if res["problems"]:
                 failed[NET] = f"{side} {k}: " + "; ".join(res["problems"][:2])
                 jobs = [job] + [j for j in jobs if j is not job]
