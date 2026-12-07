@@ -1038,7 +1038,7 @@ with its ports fixed: `fk layout grove.fk Grove`; a Stack inside it moves as one
 **Two rounds.** The estimate is a relaxation; the router's count is the truth, and the second
 round starts from it. `fk layout layout.fk --from out --write` reads the last build's output
 (the net files the route step wrote, `out\design\layout\nets`): every routed net's real carrier
-count stands for the relaxed `before`, and a build run with `FK_NEGOTIATE=1` leaves the tiles its
+count stands for the relaxed `before`, and the build leaves the tiles its
 nets fought over in `out\design\layout\pressure.json`, which seeds the price field. The loop is by
 hand, each tool consuming the one before: round 1 is `fk layout layout.fk --write` (`estimated
 belts 62 -> 4 over 8 nets`) and `fk build --to report_checks` (52 belt pieces, 40 of them the

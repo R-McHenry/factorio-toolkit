@@ -1,7 +1,7 @@
 """3.0.1: route-once across compile units.
 
 The review of 3.0.0 found that a world net's group try could lift any sealed module's routes
-(the top level counted every unit as nested), and that FK_NEGOTIATE=1 ran 2.1's own passes, which
+(the top level counted every unit as nested), and that the negotiation ran 2.1's own passes, which
 skipped seeds, holds and the failure memo. A group try now lifts a nested unit's nets only when
 the failing net's way enters that unit's frame, and a negotiated route is laid through the same
 route-once loop as any.
@@ -10,7 +10,7 @@ import os
 import unittest
 from unittest import mock
 
-from fkcore import expand, fkp as fkpmod, lang, route
+from fkcore import expand, fkp as fkpmod, lang, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -80,8 +80,7 @@ class UnitsTest(unittest.TestCase):
         def progress(attempt, k, order, net, promo=False, which=None):
             seen.append(which)
 
-        with mock.patch.dict(os.environ, {"FK_NEGOTIATE": "1"}), \
-                mock.patch.object(route, "_progress", progress):
+        with mock.patch.object(route, "_progress", progress):
             r = route.route_layout(flat, lay, CAT)
         self.assertFalse(r.failed, r.lines)
         self.assertIn("negotiate", seen)
@@ -90,16 +89,16 @@ class UnitsTest(unittest.TestCase):
     def test_negotiation_leaves_a_seeded_net_to_its_seed(self):
         flat, lay = placed(BESIDE)
         negotiated = []
-        real = route._negotiate
+        real = unitroute.negotiate
 
-        def spy(flat_, cat, js, order, *a, **kw):
+        def spy(state, order, *a, **kw):
             negotiated.extend(order)
-            return real(flat_, cat, js, order, *a, **kw)
+            return real(state, order, *a, **kw)
 
         seed = [fkpmod.Entity("~top/seed0", "transport-belt", 1.5, 4.5, 8, {})]
-        with mock.patch.dict(os.environ, {"FK_NEGOTIATE": "1"}), \
-                mock.patch.object(route, "_negotiate", spy):
+        with mock.patch.object(unitroute, "negotiate", spy):
             route.route_layout(flat, lay, CAT, seeds={"top": seed})
+        self.assertIn("m/e", negotiated)             # the module's own net negotiates
         self.assertNotIn("top", negotiated)
 
 

@@ -79,7 +79,7 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_routed", "test_carry", "test_hand*", "test_steiner*", "test_port_pairs",
                 "test_stack*", "test_split_lanes", "test_bob_inserters", "test_circuit_stack",
                 "test_template_frames", "test_state_leaks", "test_patch_ends",
-                "test_sink_side", "test_driver_side", "test_drill_cells"]
+                "test_sink_side", "test_driver_side", "test_drill_cells", "test_unitroute"]
 
 # Modules with a test that races the router's wall-clock budgets (``GROUP_BUDGET``). They start
 # early beside at most QUIET_COMPANY other jobs, and nothing else starts until they finish:
@@ -115,6 +115,7 @@ FILE_AREAS = {
     "native/*": ["lanesearch", "steiner"],
     "fkcore/pairs.py": ["pairs"],
     "fkcore/lanejob.py": ["lanesearch", "pairs"],
+    "fkcore/unitroute.py": ["route", "compile"],
     "fkcore/m2m.py": ["m2m"],
     "fkcore/ribbons.py": ["ribbons"],
     "fkcore/compiled.py": ["compile"],
@@ -146,7 +147,7 @@ AREA_MODULES = {
     "pairs": ["test_lanes_pairs", "test_pair_leak", "test_pair_ports", "test_lanejob"],
     "m2m": ["test_m2m"],
     "ribbons": ["test_ribbons"],
-    "compile": ["test_compile_once", "test_route_units"],
+    "compile": ["test_compile_once", "test_route_units", "test_unitroute"],
     "patch": ["test_route_guard", "test_router_keep", "test_route_keep_2074"],
     "handopts": ["test_handopts", "test_sink_side"],
     "ground": ["test_route_ground", "test_route_guard", "test_route_cost"],
