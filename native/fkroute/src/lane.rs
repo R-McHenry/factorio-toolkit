@@ -296,6 +296,10 @@ fn push(
 /// only from the end's own tile (its continuation), and no stub's empty belt and no tunnel's
 /// exit stands there.
 ///
+/// 0.5.10 (`alias`, lanesearch's `Hosts.alias`): (goal index, host tiles) the net's own belts
+/// that stand behind a Fixed belt end; a state that entered or rode a host onto one of them
+/// meets that end with its lanes as they are (the net aboard there runs into it).
+///
 /// 0.5.5: where no leg is found and a hit was refused on the way because its path ran over
 /// itself (`tiles_apart`), the answer is an empty path with goal -2 in place of None: the
 /// states that path went through are closed, so another start may still have a leg
@@ -303,7 +307,7 @@ fn push(
 #[pyfunction]
 #[pyo3(signature = (grid, extra, tspan0, tspan1, starts, entries, host_tiles, hops, leaves, goals,
                     targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal,
-                    straight=false, fronts=Vec::new()))]
+                    straight=false, fronts=Vec::new(), alias=Vec::new()))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn lane_astar<'py>(
     grid: &Bound<'py, NativeGrid>,
@@ -328,6 +332,7 @@ pub fn lane_astar<'py>(
     tap_goal: &Bound<'py, PyAny>,
     straight: bool,
     fronts: Vec<(T, T)>,
+    alias: Vec<(usize, Vec<T>)>,
 ) -> PyResult<Option<(Vec<(St, i64)>, i64, f64)>> {
     let goals: Vec<Goal> = goals
         .into_iter()
@@ -341,6 +346,8 @@ pub fn lane_astar<'py>(
             }
         })
         .collect();
+    let alias: FxHashMap<usize, FxHashSet<T>> =
+        alias.into_iter().map(|(i, ts)| (i, ts.into_iter().collect())).collect();
     if targets.iter().any(|&i| i >= goals.len()) {
         return Err(pyo3::exceptions::PyValueError::new_err("targets: out of range"));
     }
@@ -457,12 +464,17 @@ pub fn lane_astar<'py>(
         for &i in &targets {
             let hit = match s.goals[i] {
                 Goal::Fixed { x: tx, y: ty, edir, need } => {
-                    (x, y) == (tx, ty)
+                    let hit = (x, y) == (tx, ty)
                         && d != (edir + 2).rem_euclid(4)
                         && (ex == 0 || d == edir)
                         && (came != STUB || d == edir)
                         && (!straight || d == edir)
-                        && (lanes_ok(need, l, r, me) || s.meet_hit(need, st, edir, came))
+                        && (lanes_ok(need, l, r, me) || s.meet_hit(need, st, edir, came));
+                    if !hit && (came == ENTER || came == RIDE) && alias.get(&i).is_some_and(|a| a.contains(&(x, y))) {
+                        lanes_ok(need, l, r, me)
+                    } else {
+                        hit
+                    }
                 }
                 Goal::Way { x: tx, y: ty, edir, need } => {
                     (x, y) == (tx, ty) && (edir < 0 || d == edir) && lanes_ok(need, l, r, me)

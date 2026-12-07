@@ -68,7 +68,8 @@ class Case:
 
     def __init__(self, name, occ, job, hosts=(), size=(22, 16), soft=None, costs=None,
                  orders=None, ug_open=False):
-        self.name, self.occ, self.job, self.hosts = name, set(occ), job, list(hosts)
+        self.name, self.occ, self.job = name, set(occ), job
+        self.hosts = hosts if isinstance(hosts, ls.Hosts) else list(hosts)   # (its alias kept)
         self.size, self.soft, self.costs, self.orders = size, soft, costs, orders
         self.ug_open = ug_open
 
@@ -356,11 +357,45 @@ def fam_way(rnd):
     return Case("", occ, job, size=(w, h))
 
 
+def fam_alias(rnd):
+    """A belt end with belts of the net's own standing on behind it (the finish's W11,
+    ``Hosts.alias``: a template's feed belt): a leg that enters or rides onto one of them meets
+    the end there (kernel 0.5.10, the finish's W17). The end's own tile is walled in on some
+    seeds, so the row is the only way in."""
+    w, h = 22, 16
+    occ = {(rnd.randrange(w), rnd.randrange(h)) for _ in range(rnd.randrange(10, 40))}
+    y, gx = rnd.randrange(2, h - 2), rnd.randrange(8, 13)
+    x1 = min(w - 1, gx + 1 + rnd.randrange(3, 8))
+    lanes_ = rnd.choice([(0, 0), (0, 0), (0, F), (F, 0)])
+    row = [((x, y), E, "belt", lanes_) for x in range(gx + 1, x1)]
+    tiles = {t for t, *_r in row}
+    occ -= {(gx, y)}
+    occ |= tiles
+    if rnd.random() < 0.75:
+        occ |= {(gx - 1, y), (gx, y - 1), (gx, y + 1)}          # the end only by its row
+    starts, used = {}, {(gx, y)} | tiles
+    for _ in range(rnd.randint(1, 2)):
+        sy = rnd.randrange(0, h)
+        if (0, sy) in used:
+            continue
+        starts.setdefault(A, []).append(((0, sy), E, rnd.choice([(A, A), (A, 0), (0, A)])))
+        occ.discard((0, sy))
+        used.add((0, sy))
+    if not starts:
+        return None
+    # (a side-load onto the row puts the net on one lane: (A, A) is met only at the end's tile)
+    need = rnd.choice([(A, 0), (0, A), (A, ls.ANY), (ls.ANY, A), (A, A)])
+    goals = [ls.Fixed("c", (gx, y), E, need)]
+    hosts = ls.Hosts(row, alias={((gx, y), E): tiles})
+    job = ls.LaneJob(["a"], starts, None, goals, no_stub=rnd.random() < 0.3)
+    return Case("", occ, job, hosts, (w, h))
+
+
 #: (family, its maker, the seeds asked): a seed whose maker finds no room is no job
 FAMILIES = (("ends", fam_ends, 30), ("prices", fam_prices, 18), ("taps", fam_taps, 36),
             ("options", fam_options, 24), ("straight", fam_straight, 14),
             ("links", fam_links, 16), ("standing", fam_standing, 16), ("way", fam_way, 10),
-            ("soft", fam_soft, 16))
+            ("soft", fam_soft, 16), ("alias", fam_alias, 24))
 _CORPUS = []
 
 
@@ -523,7 +558,7 @@ class CoverageTest(unittest.TestCase):
 
     def test_the_kernel_runs_the_legs_and_every_move_is_on_some_path(self):
         real = ls._leg_native
-        legs = {"asked": 0, "native": 0, "found": 0}
+        legs = {"asked": 0, "native": 0, "found": 0, "alias": 0}
         hows, fams = set(), {}
 
         def count(sp, starts, targets, limit):
@@ -536,6 +571,8 @@ class CoverageTest(unittest.TestCase):
                     hows.update(how for _p, how in got[0])
                     hows.update({"exit"} if any(p[3] for p, _h in got[0]) else ())
                     fams[self.fam] = fams.get(self.fam, 0) + 1
+                    end = got[0][-1][0]
+                    legs["alias"] += got[1] >= 0 and (end[0], end[1]) in sp.alias.get(got[1], ())
             return got
         moves, kinds = set(), set()
         with mock.patch.object(ls, "_leg_native", count), \
@@ -551,6 +588,8 @@ class CoverageTest(unittest.TestCase):
                     kinds.update(("ride",) if tree.rides else ())
         self.assertEqual(legs["asked"], legs["native"])       # no leg fell back
         self.assertGreater(legs["found"], 300)
+        # (kernel 0.5.10) a belt end met on its alias: the net's own belt behind it
+        self.assertGreater(legs["alias"], 0)
         # the path's move codes: every one the kernel lays is on some path
         self.assertEqual({ls.STEP, ls.JUMP, ls.STUB, ls.ENTER, ls.RIDE, ls.LEAVE, ls.ATTACH}
                          - hows, set())
@@ -592,6 +631,9 @@ PLANTS = (
      "cost += soft.get(n, 0.0) + soft.get(b, 0.0)", "soft"),
     ("a tap's price not weighed", "if hit and price > 0.0:", "if hit and price > 1.0:",
      "options"),
+    ("an end's alias not met",
+     "if not hit and came in (ENTER, RIDE) and (x, y) in sp.alias.get(i, ()):", "if False:",
+     "alias"),
 )
 
 

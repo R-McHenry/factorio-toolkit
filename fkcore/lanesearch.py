@@ -2052,8 +2052,8 @@ class _Spec:
         self.moves = tree.moves
         self.host_ok = {t: e[5] for (t, _s), e in entries.items() if e[6] == 1}
         #: the finish, W11: {goal index: host tiles} this net's own belts that stand behind a
-        #: belt end of it (``Hosts.alias``): the net aboard there meets the end. A Python-only
-        #: move: a leg with one runs in Python (``_leg``)
+        #: belt end of it (``Hosts.alias``): the net aboard there meets the end (kernel 0.5.10
+        #: takes it too)
         self.alias = {}
 
     def merge(self, via, src, dst, ug, lanes, content):
@@ -2422,10 +2422,11 @@ def native_on():
 #: refused a hit whose path ran over itself (``_leg_clear``), 0.5.7 makes a jump pay the price
 #: of a tunnel under another net's tunnel on its axis (the finish's W12: ``unitroute.Soft.spans``),
 #: 0.5.8 (the finish's W16) is the same leg in the kernel that lost the tile-state searches,
-#: and 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``).
-#: tests/test_lane_parity.py holds the two legs together; any other version found is an error
-#: (``native_on``)
-KERNEL = "0.5.9"
+#: 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``), and
+#: 0.5.10 meets a belt end on a host tile of its ``alias`` (the finish's W17: no leg is left to
+#: Python). tests/test_lane_parity.py holds the two legs together; any other version found is
+#: an error (``native_on``)
+KERNEL = "0.5.10"
 
 
 def _leg_native(sp, starts, targets, limit):
@@ -2462,7 +2463,8 @@ def _leg_native(sp, starts, targets, limit):
         sorted(sp.no_turn), sorted(sp.no_jump), sorted(sp.taken), int(sp.me),
         (float(k["belt"]), float(k["turn"]), float(k["ug"]), float(k["ride"]), int(k["max_ug"]),
          float(sp.hscale)), int(limit), bool(sp.no_stub), tap_goal,
-        fronts=sorted(sp.own_fronts.items()), **more)
+        fronts=sorted(sp.own_fronts.items()),
+        alias=sorted((i, sorted(ts)) for i, ts in sp.alias.items() if ts), **more)
     # 0.5.5: no leg, with a hit refused on the way, is an empty path with goal -2
     sp.refused = False
     if got is None:
@@ -2573,7 +2575,7 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
 
 def _leg(sp, starts, targets, limit=60000):
     mode = os.environ.get("FK_NATIVE", "1")
-    if native_on() and not any(sp.alias.get(i) for i in targets):
+    if native_on():
         try:
             got = _leg_native(sp, starts, targets, limit)
         except (TypeError, OverflowError):
