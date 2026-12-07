@@ -544,12 +544,16 @@ class FlowTest(unittest.TestCase):
         route_txt = self.read("out/route.txt")
         self.assertIn("main: 0 routed, 10 kept, 2 patched (12 pinned from the committed .fkp)",
                       route_txt)
-        # a new consumer: a splitter in place of one straight iron belt, a branch from it
+        # a new consumer: a splitter in place of one straight iron belt, a branch from it: all
+        # of what stood stays but that belt (the counts are the first build's own: W12's rounds
+        # lay iron and gear in 56 carriers each where 69 stood before, so no number is pinned)
+        n = len(first["iron"])
         self.assertRegex(route_txt, r"patched   iron: 1 -> 5, gears2\.in1: a splitter in place of "
-                                    r"~iron/b\d+, \d+ belts.*; 68 of 69 carriers kept\n")
+                                    rf"~iron/b\d+, \d+ belts.*; {n - 1} of {n} carriers kept\n")
         # a new driver: its belt side-loads onto the gear belt before its first split
+        n = len(first["gear"])
         self.assertRegex(route_txt, r"patched   gear: 2 -> 3, gears2\.out: \d+ belts.*, "
-                                    r"side-loaded onto ~gear/b\d+; 69 of 69 carriers kept\n")
+                                    rf"side-loaded onto ~gear/b\d+; {n} of {n} carriers kept\n")
         self.assertIn("12 nets: 12 connected, 0 open, 0 unrouted; 0 SPILL",
                       self.read("out/report_checks.txt"))
         now = routes()

@@ -1938,3 +1938,41 @@ changed.
 - Ran: that test (0.08 s) and the file. Bench unchanged, 14/20 before and after (no router
   code touched).
 - What the test stage should show: no `TypeError` from `test_compile_once`.
+
+### Group 4: a patch laid a splitter where one long hand reaches (`fkcore/lanesearch.py`)
+
+Two causes, not one: a router fault (one test) and golden counts that W12 moved (two tests).
+
+- **The fault (confirmed, `PatchTest.test_a_hand_alone_off_what_stands`).** The lane search's
+  choice of a splitter (the suspected line) is only what is left when the hand-only tap offers
+  nothing. `_tap_standing` offered nothing: W9 gave it a window, "only the belts a hand could
+  reach the machine from (two tiles off it at most)", `x0 - 2 <= x < x1 + 2`. That is a short
+  hand's reach. A long hand stands up to two tiles off the machine and picks two tiles
+  further (`Tap.hands_at`), so its belt is up to three free tiles away, which is the test's
+  three cases (`near` was empty in all three). The window is 4 now where the goal or the job
+  has a long hand, 2 otherwise. All three subtests read "an inserter from ~plates/b0
+  (~plates/i4); 34 of 34 carriers kept" again. ROUTER `5.0-w16.1` (what a growth lays changes).
+  Python only, as `_tap_standing` already was (W17).
+- **The counts (`test_net_contract.PlantedKeptTest`, `test_flow`'s row added).** Nothing is
+  lost in either: the reports read "55 of 55" and "55 of 56 / 56 of 56". The first build of
+  `games/redgreen` is shorter. Measured by routing it at each item's commit (copies from
+  `git archive`): w9 369 carriers (gear 69, iron 69), w10 and w11 308 with `cable` and `ins_`
+  not laid, w12 to w16 335 with all 12 laid (gear 56, iron 56, copper 55 -> 48). So it is
+  W12's rounds (a net's turn takes the cheapest route known for it), which is what W12 was
+  for. Tests rewritten to the property, no number: the kept-route test asserts every planted
+  carrier is kept (`len(cls.planted)`, was `>= 60`); the flow test asserts iron keeps all but
+  the one belt the splitter replaces and gear keeps all, counted from the first build (was
+  "68 of 69", "69 of 69"). The patch shapes there are as before (a splitter in place of one
+  iron belt, gear side-loaded).
+- "PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again#2 plates still failed":
+  that test mocks the growth to "no way" on purpose and asserts the net is held as failed;
+  it passes, and the failed net is its subject. Nothing to fix.
+- Seen and not changed: `Tap.h` (W16's ring distance, `max(0, dx + dy - 3)`) is 1, not 0, on
+  the furthest tile a long hand picks from (4 off the footprint's row), so the heuristic
+  over-estimates by one step there. It is in the kernel's parity; left for W17 to look at.
+- Ran: `test_route.PatchTest` 6, `test_net_contract.PlantedKeptTest` 2, the flow test,
+  `test_lane_growth` 3, `test_patch_ends` 5, `test_lane_growth_kinds` 5: green. Bench
+  `--short`: 14/20 at full rate before and after, `--diff` 0 jobs changed.
+- What the test stage should show: the three named failures gone; unit keys change with the
+  ROUTER line; a growth whose new machine has a belt of its net two or three free tiles off
+  may read "an inserter from" where round 1 read "a splitter in place of" (fewer carriers).

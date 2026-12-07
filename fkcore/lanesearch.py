@@ -3927,10 +3927,13 @@ def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log, far=True)
         g = goals[i]
         if g.options is not None and not any(o.count == 1 for o in g.options):
             continue                    # no option of its is one hand: the belt legs'
-        # only the belts a hand could reach the machine from (two tiles off it at most)
+        # only the belts a hand could reach the machine from: a hand picks one tile (a long
+        # hand: two) from where it stands and drops as far the other way, into the machine, so
+        # its belt is two tiles (four) from the footprint's row at most (``Tap.hands_at``)
         own = tree.own() if own is None else own
         x0, y0, x1, y1 = g.rect
-        near = [s for s in own if x0 - 2 <= s[0] < x1 + 2 and y0 - 2 <= s[1] < y1 + 2]
+        m = 4 if "long-handed-inserter" in set(g.inserters) | set(job.hands) else 2
+        near = [s for s in own if x0 - m <= s[0] < x1 + m and y0 - m <= s[1] < y1 + m]
         if not near:
             continue
         rungs = [g.inserters]

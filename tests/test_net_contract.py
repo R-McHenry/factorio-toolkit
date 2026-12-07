@@ -205,8 +205,8 @@ class PlantedKeptTest(_Planted):
                       r"joined again \(\d+ carriers\); (\d+) of (\d+) carriers kept",
                       self.route_txt)
         self.assertTrue(m, self.route_txt)
-        self.assertEqual(m.group(1), m.group(2))          # every carrier that stood stays
-        self.assertGreaterEqual(int(m.group(1)), 60)
+        self.assertEqual(m.group(1), m.group(2))          # every carrier that stood stays:
+        self.assertEqual(int(m.group(1)), len(self.planted))    # all of gear but the hole
         self.assertIsNotNone(self.rec, "gear's net file is gone")
         self.assertEqual(self.rec["status"], "patched", self.rec)
 
