@@ -1,22 +1,22 @@
 //! fkroute: native kernels for fkcore's router.
 //!
-//! `grid`: the ground (NativeGrid), `walk` and `hubs`; `search`: `astar`, fkcore.steiner._astar
-//! step for step; `grow`: steiner.grow, the whole tree; `hub`: route._hub_search, the hub
-//! composite; `physics`: the lane physics as data. The heap orders entries as Python's tuple
-//! `(f, -g, state)` does, and costs are summed in the same order, so every kernel pops the same
-//! states and returns the same tree as the Python search it mirrors.
+//! `grid`: the ground (NativeGrid) and `walk`; `lane`: `lane_astar`, one leg of the lane search
+//! (fkcore.lanesearch._leg_py step for step); `physics`: the lane physics as data; `place` and
+//! `territory`: the layout's kernels. The heap orders entries as Python's tuple `(f, -g, state)`
+//! does, and costs are summed in the same order, so every kernel pops the same states and
+//! returns the same path as the Python search it mirrors.
+//!
+//! 0.5.8 (router 5.0, the finish's W16): `astar`, `grow`, `hubs` and `hub_search` (the
+//! tile-state tree and hub, fkcore.steiner and route._hub_search) are gone with their Python
+//! originals.
 use pyo3::prelude::*;
 
 mod grid;
-mod grow;
-mod hub;
 mod lane;
 mod physics;
 mod place;
-mod search;
 mod territory;
 
-pub(crate) type St = (i64, i64, i64, i64); // x, y, heading 0..3 = N E S W, just exited an underground
 pub(crate) type T = (i64, i64);
 
 pub(crate) const DX: [i64; 4] = [0, 1, 0, -1];
@@ -25,11 +25,7 @@ pub(crate) const DY: [i64; 4] = [-1, 0, 1, 0];
 #[pymodule]
 fn fkroute(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<grid::NativeGrid>()?;
-    m.add_function(wrap_pyfunction!(search::astar, m)?)?;
     m.add_function(wrap_pyfunction!(grid::walk, m)?)?;
-    m.add_function(wrap_pyfunction!(grid::hubs, m)?)?;
-    m.add_function(wrap_pyfunction!(grow::grow, m)?)?;
-    m.add_function(wrap_pyfunction!(hub::hub_search, m)?)?;
     m.add_function(wrap_pyfunction!(lane::lane_astar, m)?)?;
     m.add_function(wrap_pyfunction!(physics::physics, m)?)?;
     m.add_function(wrap_pyfunction!(physics::physics_ready, m)?)?;

@@ -48,13 +48,6 @@ impl NativeGrid {
 }
 
 impl NativeGrid {
-    /// The same box and soft tiles over other blocked tiles and spans (the hub's per-candidate
-    /// grounds).
-    pub(crate) fn derived(&self, occ: FxHashSet<T>, spans: [FxHashSet<T>; 2]) -> NativeGrid {
-        NativeGrid { occ, spans, bbox: self.bbox, dense: OnceLock::new(), soft: self.soft.clone(),
-                     soft_spans: self.soft_spans.clone(), ug_open: self.ug_open }
-    }
-
     #[inline]
     pub(crate) fn blocked(&self, t: T) -> bool {
         if let Some((x0, y0, x1, y1)) = self.bbox {
@@ -188,61 +181,4 @@ pub(crate) fn walk(grid: &Bound<'_, NativeGrid>, seeds: Vec<T>, reach: i64) -> P
     need_box(grid)?;
     let w = run_walk(grid, &seeds, reach);
     Ok(w.order.iter().map(|&t| (t, w.get(t).unwrap())).collect())
-}
-
-/// route._hubs after its seeds: [(H, f)] hub candidates, best first. ``near_d`` / ``near_c``: per
-/// driver / consumer the tiles its walk starts from; ``ends``: tiles no hub may take.
-#[pyfunction]
-#[pyo3(signature = (grid, near_d, near_c, ends, most, reach=5))]
-pub(crate) fn hubs(
-    grid: &Bound<'_, NativeGrid>,
-    near_d: Vec<Vec<T>>,
-    near_c: Vec<Vec<T>>,
-    ends: Vec<T>,
-    most: usize,
-    reach: i64,
-) -> PyResult<Vec<(T, i64)>> {
-    let grid = grid.get();
-    need_box(grid)?;
-    let ends: FxHashSet<T> = ends.into_iter().collect();
-    Ok(run_hubs(grid, &near_d, &near_c, &ends, most, reach))
-}
-
-/// route._hubs_py: the candidates, best first.
-pub(crate) fn run_hubs(grid: &NativeGrid, near_d: &[Vec<T>], near_c: &[Vec<T>], ends: &FxHashSet<T>, most: usize, reach: i64) -> Vec<(T, i64)> {
-    if near_d.is_empty() || near_c.is_empty() {
-        return vec![];
-    }
-    let dd: Vec<Walk> = near_d.iter().map(|s| run_walk(grid, s, reach)).collect();
-    let dc: Vec<Walk> = near_c.iter().map(|s| run_walk(grid, s, reach)).collect();
-    let all = || dd.iter().chain(dc.iter());
-    let in_common = |t: T| !ends.contains(&t) && all().all(|w| w.get(t).is_some());
-    let mut rows: Vec<(bool, i64, i64, i64, i64)> = Vec::new();
-    for &t in &dd[0].order {
-        if !in_common(t) {
-            continue;
-        }
-        let a: Vec<i64> = dd.iter().map(|w| w.get(t).unwrap()).collect();
-        for f in 0..4usize {
-            let u = (t.0 + DX[f], t.1 + DY[f]);
-            if !in_common(u) {
-                continue;
-            }
-            let b: Vec<i64> = dc.iter().map(|w| w.get(u).unwrap()).collect();
-            let short = (a.len() > 1 && *a.iter().min().unwrap() < 3) || (b.len() > 1 && *b.iter().min().unwrap() < 3);
-            rows.push((short, a.iter().sum::<i64>() + b.iter().sum::<i64>(), t.1, t.0, f as i64));
-        }
-    }
-    rows.sort();
-    let mut out: Vec<(T, i64)> = Vec::new();
-    for (_short, _score, y, x, f) in rows {
-        if out.iter().any(|(o, _)| (x - o.0).abs() + (y - o.1).abs() < 3) {
-            continue;
-        }
-        out.push(((x, y), f));
-        if out.len() >= most {
-            break;
-        }
-    }
-    out
 }
