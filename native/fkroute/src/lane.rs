@@ -374,6 +374,12 @@ pub fn lane_astar<'py>(
     let mut entry_tiles: Vec<T> = s.entries.iter().filter(|(_, e)| e.kind == 0).map(|((t, _), _)| *t).collect();
     entry_tiles.sort();
     entry_tiles.dedup();
+    // 0.5.6 (the finish, W11): a host tile is somewhere a leg may be heading too. The
+    // heuristic keeps the belt price per tile (hscale) and takes the nearest of the goals,
+    // the tree's entries and the tiles beside a host, where it took the ride price for every
+    // tile once any host stood (a search with hosts was near enough a flood)
+    let mut host_h: Vec<T> = s.hops.keys().copied().collect();
+    host_h.sort();
     let fixed_tiles: FxHashSet<T> = s
         .goals
         .iter()
@@ -389,6 +395,9 @@ pub fn lane_astar<'py>(
         }
         for t in &entry_tiles {
             best = best.min((x - t.0).abs() + (y - t.1).abs());
+        }
+        for t in &host_h {
+            best = best.min(((x - t.0).abs() + (y - t.1).abs() - 1).max(0));
         }
         if best == i64::MAX { 0.0 } else { best as f64 * s.hscale }
     };
