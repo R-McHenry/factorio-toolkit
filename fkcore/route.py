@@ -2438,8 +2438,8 @@ def try_route(flat, lay, cat, a, b, bounds=None, margin=4, blocked=(), limit=600
     js = jobs(flat, lay, cat)
     frames = set()
     for path, rec in lay.insts.items():
-        if rec.kind in ("Literal", "Bus") or path not in flat.insts:
-            continue
+        if rec.kind in ("Literal", "Bus") or path not in flat.insts or path not in flat.sealed:
+            continue                    # 5.0: only a sealed frame blocks (as _route_layout)
         frames |= frame_shape_of(flat, lay, path, cat).tiles()      # 41-hull: the frame's tiles
     w, h = lay.size or (0, 0)
     box = bounds or (0, 0, w + margin, h + margin)
@@ -2712,6 +2712,36 @@ def _guarded(cat, job, ents, frames, js, box, limit, terrain):
 _ORDER_WHY = "its underground "      # _judge's ug-order reason: the one fault a route may keep
 
 
+def _overlaps(lay, cat, mine):
+    """{net: (reason, tiles)} for the nets of ``mine`` (routed this run, in routing order) one
+    of whose carriers stands on a tile another of this run's carriers holds: the later net's
+    fault, or the net's own where it lays over itself."""
+    order = {n: i for i, n in enumerate(mine)}
+    taken, out = {}, {}
+    for key, e in lay.entities.items():
+        owner = key.rsplit("/", 1)[0]
+        if not owner.startswith("~") or owner[1:] not in order:
+            continue
+        try:
+            tiles = fkpmod.tiles_of(cat, e)
+        except ValueError:
+            continue
+        for t in tiles:
+            other = taken.get(t)
+            if other is None:
+                taken[t] = key
+                continue
+            if fkpmod.rails_share(e.name, lay.entities[other].name):
+                continue
+            a, b = owner[1:], other.rsplit("/", 1)[0][1:]
+            blame = a if order[a] >= order[b] else b
+            reason, at = out.setdefault(blame, (
+                f"its route lays two carriers on one tile: {key} and {other} at {t[0]},{t[1]}",
+                set()))
+            at.add(t)
+    return out
+
+
 def _judge(flat, lay, cat, mine, js):
     """{net: (reason, tiles at fault)} for the nets in ``mine`` (routed this run, in routing
     order) whose route leaks, or leaves a pair of its placed ends apart, by ``fkcore.connect``. A
@@ -2746,6 +2776,12 @@ def _judge(flat, lay, cat, mine, js):
             f"{_ORDER_WHY}{key} faces {other} within reach, the same kind of end: built "
             f"before the ends between them, the two link and the game turns one round", set()))
         tiles |= set(g.nodes[key].tiles)
+    # 5.0: two of this run's carriers on one tile (``fkp.invariants``' "already" line): connect
+    # sees a gap there, or nothing, never the overlap, so it is judged here. The later route is
+    # at fault, a route over itself its own
+    for name, (reason, tiles) in _overlaps(lay, cat, mine).items():
+        if name not in out:
+            out[name] = (reason, tiles)
     for name in mine:
         rs = [rep.nets[n] for n in fkpmod.net_names(name) if n in rep.nets]   # a pair: both
         if not rs or name in out:
@@ -4792,6 +4828,12 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     sealed = {}                                  # module path -> its frame, for a sealed module
     for path, rec in lay.insts.items():
         if rec.kind in ("Literal", "Bus") or path not in flat.insts:
+            continue
+        if path not in flat.sealed:
+            # 5.0 (Rory 12-06, "the blocking on template frame"): only a sealed module's frame
+            # is a boundary (the designer's, crossed at ports). A template, a machine or an
+            # unsealed module blocks only what it lays, which stands in ``lay`` as entities:
+            # its frame's free tiles are ground for any net of the enclosing frame
             continue
         # 41-hull (H4): the keep-out is the frame's tiles, a polygon's included; what lies in
         # the box outside a polygon is the parent's ground
