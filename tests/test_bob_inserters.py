@@ -9,6 +9,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 from fkcore import arms, codec, connect, flow, lanes, route, settings, supply
 from fkcore import fkp as fkpmod
@@ -43,6 +44,20 @@ def _ins(key, x, y, d, **attrs):
     return fkpmod.Entity(key, "inserter", x, y, d, dict(attrs))
 
 
+
+def _run_keeping_sizing(path, sizing, **kw):
+    """flow.run(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
+    build's _TAPS/_NEED/_HAND, which route_layout puts back on return (5.0)."""
+    real = route.route_layout
+
+    def spy(*a, **k):
+        r = real(*a, **k)
+        sizing.clear()
+        sizing.update(r.sizing)
+        return r
+    with mock.patch.object(route, "route_layout", spy):
+        return flow.run(path, **kw)
+
 class Paper(unittest.TestCase):
     """A paper Sea Block game (FK_PACK=seablock) with an ``out/avail.json``."""
 
@@ -70,8 +85,9 @@ class Paper(unittest.TestCase):
                            "entities": [_row("inserter", 50, True),
                                         _row("fast-inserter", 0, False)],
                            "recipes": [], "research": {"techs": techs}}, fh)
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        self.sizing = {}
+        code, ctx = _run_keeping_sizing(os.path.join(self.dir, "nauvis.build.fkb"), self.sizing,
+                                        cat=CAT, echo=lambda _l: None)
         self.assertEqual(code, 0, ctx.log)
         return ctx.layouts["t"]
 
@@ -210,7 +226,7 @@ class RouterTest(Paper):
 h = Cab @(2, 2)
 """
         lay = self.route(cable, techs={})
-        k = route._TAPS.get(("h/k", "h/a1/m0"), 1)
+        k = self.sizing["taps"].get(("h/k", "h/a1/m0"), 1)
         out = sum(1 for e in self.laid(lay) if "inserter" in e.name and e.owner == "~h/k")
         self.assertGreaterEqual(out, 2 * k + 1)
         rep = connect.connect(lay, CAT)

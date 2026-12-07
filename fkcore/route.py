@@ -323,6 +323,9 @@ class Routed:
     #: {nets: [the nets laid this run at that level], took: seconds}; a unit laid from the store
     #: or as a twin searched nothing and is not here. fkcore.flow's `level` lines read it
     levels: dict = field(default_factory=dict)
+    #: 5.0: the inserter sizing this build routed with, {"taps": _TAPS, "need": _NEED, "hand":
+    #: _HAND}; route_layout puts the module's own back on return, so this is where it is read
+    sizing: dict = field(default_factory=dict)
 
 
 #: PLAN-ORGANIC D5: the seconds one level (the top, or one sealed unit) may search before the
@@ -4247,6 +4250,9 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     ribmod._UG = ribmod.ug_tiers(cat, ug or "yellow")
     _M2M = "left" if m2m == "left" else bool(m2m)
     saved_pinned, saved_size = _PINNED, _HAND_SIZE
+    # 5.0: the sizing _route_layout sets (_TAPS, _NEED, _HAND, _ARMS) is put back on return too:
+    # left standing, a later jobs() or pair/m2m route outside a build read this build's counts
+    saved_sizing = (_TAPS, _NEED, _HAND, _ARMS)
     _HAND_SIZE = tuple(int(v) for v in hand_size) if hand_size else (1, 1)
     if pinned_hand is None:
         pinned_hand = bool(hand) and hand != "fast-inserter"
@@ -4266,18 +4272,22 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
         COSTS.update(carry_name=name, carry_rate=rate or COSTS["carry_rate"])
     try:
         if not hand or hand == "fast-inserter":
-            return _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
-                                 store=store, **policy)
-        if _REACH.get(hand) != 1:
-            short = ", ".join(sorted(n for n, r in _REACH.items() if r == 1))
-            raise ValueError(f"hand is a short inserter ({short}), got {hand!r}")
-        saved, _HANDS = _HANDS, ((hand,), (hand, "long-handed-inserter"))
-        try:
-            return _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
-                                 store=store, **policy)
-        finally:
-            _HANDS = saved
+            res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
+                                store=store, **policy)
+        else:
+            if _REACH.get(hand) != 1:
+                short = ", ".join(sorted(n for n, r in _REACH.items() if r == 1))
+                raise ValueError(f"hand is a short inserter ({short}), got {hand!r}")
+            saved, _HANDS = _HANDS, ((hand,), (hand, "long-handed-inserter"))
+            try:
+                res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked,
+                                    patch, store=store, **policy)
+            finally:
+                _HANDS = saved
+        res.sizing = {"taps": dict(_TAPS), "need": dict(_NEED), "hand": _HAND}
+        return res
     finally:
+        _restore_sizing(saved_sizing)
         ribmod._UG = saved_ug
         _M2M = saved_m2m
         _PINNED, _HAND_SIZE = saved_pinned, saved_size
@@ -4287,6 +4297,11 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
         COSTS.update(saved_costs)
         lsmod.COSTS.clear()
         lsmod.COSTS.update(saved_lane)
+
+
+def _restore_sizing(saved):
+    global _TAPS, _NEED, _HAND, _ARMS
+    _TAPS, _NEED, _HAND, _ARMS = saved
 
 
 def parse_costs(spec):
