@@ -2981,3 +2981,81 @@ rounds, no other lead.
   fixed belt end, and none of the 32 examples moved, so whether taps-only nets have the same
   waste was not measured.
 - The "all rows priced" variant of m/g (18, the hand one tile over) was not built here.
+
+## Target 3: A lane pair's meet point laid as a hump
+
+**The diagnosis, checked. No router change: the member is under 4.3.0 already, and the meet
+points are not what holds carriers up.** ROUTER stays 5.0-w16.12, kernel 0.5.8.
+
+Where library-lines `ore_|fuel` stands (single builds, this tree against the 4.3.0 worktree
+`router50-base430`):
+
+| | 4.3.0 | at the diagnosis | now (since w16.11, driver hands) |
+|---|---|---|---|
+| `ore_|fuel` belts + underground ends | 29 + 4 = 33 | 34 | 26 + 4 = 30 |
+| its hands | 3 (2 fast, 1 long) | 3 | 3 (1 fast, 2 long) |
+| library-lines, the example | 117 (112/4/1) | 118 | 114 (110/4/0) |
+
+The "6,2 N" meet of the diagnosis is no longer laid. With the chests' long hands priced the
+search takes meet "9,2 N", fuel first: this is the "30 with all rows priced" the plan named.
+
+**What `pairs.joins` offers and what each variant costs** (first search of the pair, lane
+cost, `lanejob.run` picks the cheapest that routes whole):
+
+| meet | ore first | fuel first |
+|---|---|---|
+| none | 64.55 | 54.40 |
+| 9,2 N | 52.55 | **50.40** (laid: 30 carriers) |
+| 6,2 N | 54.00 | 55.85 |
+| 12,2 N | 62.10 | 57.50 |
+| 8,4 N | 65.80 | 56.25 |
+
+- All four meets run north, away from the consumers. `joins` ranks a candidate by walking
+  distances (drivers of A to its left tile, of B to its right, the tile ahead to the
+  consumers), sorts ties by y, x, heading and picks 3 tiles apart, so one heading per tile is
+  ever offered. Here the trunk runs south with ore on its east lane and the ore chest west of
+  it: a north meet has each chest on its own side (4 tiles nearer in the rank) and costs the
+  rank only 2 for pointing the wrong way.
+- 4.3.0's shape (fuel turns onto the trunk at 8,2, ore under the trunk and back in from the
+  east) is not among the ten. "No meet, fuel first" puts the trunk on x=9 and takes ore over
+  the top on two short hands (41 carriers).
+- What is left of the hump: the trunk starts 9,3 north, 9,1 west, 8,1 south (two belts more
+  than a turn at 8,2). It buys the ore chest's long hand a straight trunk tile to drop on
+  (8,2) with fuel already on the west lane. A fuel-first meet heading south on that column
+  (8,3 S: 52.2, 34 carriers; 8,2 S: 51.6, 34) leaves 8,2 a turn, and ore then goes over the
+  top on two short hands.
+
+**Is a better meet being missed? Measured, not much.** Every candidate of any heading, the 60
+best-ranked, both orders (120 searches of the first job): the fewest carriers of any is 30
+(7,3 E ore first, cost 49.85; and the one laid); the cheapest is 6,3 E at 49.35 with 31. Over
+all 32 examples (35 pair searches that have meets, 9 nets in 7 examples; the 80 best-ranked
+candidates, each search judged alone on the unchanged build):
+
+| meets offered per order | searches | carriers, summed over the 35 | lane cost, summed |
+|---|---|---|---|
+| 4, 3 tiles apart (as it is) | 280 | 862 | 1191.45 |
+| 8, 3 apart | 506 | 862 | 1191.45 |
+| the 8 best-ranked, no spacing | 560 | 862 | 1189.85 |
+| the 4, and the best of each heading not among them | 474 | 858 | 1176.85 |
+| all 80 | 5600 | 850 | 1165.95 |
+
+**Tried and not kept: the best candidate of every heading beside the four.** Built:
+library-lines `ore_|fuel` 30 -> 34 (32 belts + 2 underground ends). The variant it picks is
+cheaper in lane cost and lays more: a tunnel pair is priced 6, the same as six belts, and
+counts 2 carriers. The 4 fewer of the table are searches judged alone; the first search's
+other pick changes the ground of the later ones. Reverted, nothing committed from it.
+
+**Numbers.** No code changed, so nothing was rebuilt beyond the single builds above;
+`route_bench.py --short` and the import check were not rerun for the same reason. No
+exception recorded: the member is 3 under 4.3.0 with the same three hands and no short row.
+
+**Left open / to know.**
+
+- The pick among variants is by lane cost, and lane cost is not carriers where a tunnel
+  stands against belts (6 a pair against 1 a belt). Offering more variants therefore moves
+  carriers either way; a wider meet offer is only worth trying together with that price.
+- `joins`' rank cannot tell headings apart (it sees no turn and no hand's reach). It costs
+  nothing measurable in the 32 examples today; the all-north offer is still there.
+- beacon-cells `cup|fep` (26, a candidate at 25), shared-belt `ore_|fuel` (23, one at 22) and
+  red-chain `chain/cu1|chain/fe1` (15, one at 13 in one of its searches) have a meet outside
+  the four that lays fewer; none is among the 8 best-ranked except red-chain's.
