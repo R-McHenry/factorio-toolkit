@@ -2536,8 +2536,8 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
         if not over(got):
             return got
         starts = [s for s in starts if s[0] != got[0][0][0]]
-    if len(starts) < 2 or not sp.refused:
-        return None                              # one start, or no leg was refused: no leg
+    if not starts or not sp.refused:
+        return None                              # no leg was refused: no leg
     # 5.0 integ: the search from every start at once found no leg and refused one on the way
     # (``sp.refused``, kernel 0.5.5). That does not say that no start has a leg. A leg is
     # refused at its end when it runs over itself (``_tiles_apart``), and by then the states
@@ -2548,9 +2548,22 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
     # kept; the first of equals, in the starts' order. (Asked whenever the search found none,
     # refused or not, it cost a whole search a start where there was none to find: bench
     # sink_bound 0.3 -> 1.8 s, corridor_bound 0.9 -> 2.0 s.)
+    # Each start on its own steps back onto its own tile no more (review, balancers): a leg
+    # that does is refused at its end anyway, and its loop closed the states a clean leg
+    # needed (a ribbon's loose belt from its tail, one start, turned back over its first
+    # tile on the way to a tunnel under it, and the clean way round was never popped). The
+    # tile is shut to steps and tunnel exits only; a tunnel still passes under it.
     best = None
     for s in starts:
-        got = _leg(sp, [s], targets, limit)
+        tile = (s[0][0], s[0][1])
+        shut = tile not in sp.extra
+        if shut:
+            sp.extra.add(tile)
+        try:
+            got = _leg(sp, [s], targets, limit)
+        finally:
+            if shut:
+                sp.extra.discard(tile)
         if got is not None and not over(got) and (best is None or got[2] < best[2] - 1e-9):
             best = got
     return best
