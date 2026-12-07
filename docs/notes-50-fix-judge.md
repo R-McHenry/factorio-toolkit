@@ -153,3 +153,106 @@ Checks: import ok; `tests.test_ladder`, `tests.test_handopts`, `tests.test_ladde
 `tests.test_lane_overlap` 69 tests OK in 7.8 s (the three new tests fail with the fkcore changes
 stashed); `route_bench --short` 20/20 routed, 14/20 at full rate, 6 design-bound / 0 router-bound
 before and after (5.1 s -> 4.8 s).
+
+## Review job: ladder defaults
+
+PLAN-ROUTER "Added 12-07 (Rory): concessions to finish sooner". Commits 73d69c6, dcd9799,
+699faa8. No review finding is this job's own. The two that touch it were reproduced closed
+already: ladder-judge[3] (an off rung that buys nothing reads design) was closed in e2ba1f7, and
+under this job it applies only when `would` is asked. ladder-judge[4] was closed in 7d62afe.
+
+**What changed:**
+
+- **Defaults (`ladder.Ladder`).** Rung 1 (the hands) is the only rung the climb takes by default.
+  `lanes`, `branch`, `width` and `tier` default to `off`. `ground` defaults to a new mode,
+  `negotiate`: the unit's nets still negotiate as they are laid (D5, "negotiation goes on by
+  default"), and the climb does not renegotiate them. `ground auto` turns rung 4 on, and
+  `ground off` lays each net once, in order, as before. The designer turns a rung on with
+  `auto` or a fixed value, in any of the three places `fkcore.rungs` reads.
+  - **A new special case:** `ground` is the one rung whose mode also governs something besides
+    the climb, so it needs a third word. `next_rung` treats `negotiate` as off.
+- **The line (`ladder.climb`, `flowcut.Short.stop`).** A row stopped by an off rung reads
+  "design: rung N (name) is off: <element that binds>". For example: `design: rung 2 (lanes) is
+  off: lane ~plates/b9.L @(11,0)`. A fixed count reads `design: rung 1 (hands): the hand count
+  is fixed at N (...)`. `Short.stop` puts the ladder's `would` words straight after the reason,
+  where it used to print "design at rung N; ...".
+- **The "would" text on request only.** The new ladder word `would` (`route --ladder would`, a
+  `.fk` `ladder: would`, a net file's `# ladder: would`) has an off rung's row lay, judge and
+  undo the off rungs left, as before: "rung 5 (width) is off: width 4 fits and would meet it".
+  It is set for the unit, or for the row's own net. `rungs.routing` leaves `would` out, so
+  turning it on lays no pinned net again. An ordinary build makes no dry run.
+- **Riders and ridden nets are not climbed.** A climb would lay again the net of the element
+  that binds. When that net rides another net's belt, or is ridden, the row stops before any
+  rung, with reason router: "other nets ride fe_'s belt: a net that is ridden is not climbed",
+  or "X rides Y's belt: a net that rides another net's belt is not climbed". A net that is
+  kept as laid (pinned, held, laid as a twin) stops with reason design: "X is kept as laid: not
+  re-sized in place (fk build --reroute X lays it again)". This is `climb(frozen=)`, built in
+  `route.climb_unit`.
+- **Kept nets whose ask rose.** A net file records `# asked:`: the items/s into its consumers
+  that the design asked when its route was laid (`flow.net_ask` over the sizing's `need`). A
+  kept net keeps the ask it was laid for, and a file with no `asked` line gets today's. Where
+  today's ask is higher, the kept line reads `kept a: kept as laid; its ask rose from 2.50 to
+  5.00/s (fk build --reroute a lays it again)` (`flow.ask_rose`). Nothing re-sizes a kept net:
+  `_standing` never did, and the climb now stops at it.
+- **Removed:** rung 2's "laid again riding nothing" try for a rider, `lanejob.Delta.alone` and
+  `again(alone=)`. They served only the automatic climb, since a rider is no longer climbed.
+  The dry-run code itself stays behind `would`.
+
+**Numbers before -> after:**
+
+`route_bench --short`, run twice on each tree:
+
+| | before (ad99922) | after (699faa8) |
+|---|---|---|
+| whole bench | 3.9 s, 3.8 s (4.1 s earlier) | 3.7 s, 3.7 s |
+| hourglass | 0.21 s, 0.21 s (0.24 s) | 0.07 s, 0.07 s |
+| hourglass line | `design at rung 5; width is off (...): width 4 fits and would meet it (13.50 -> 20.00/s): lane ~plates/b9.L @(11,0): rung 2: ...; rung 3: ...` | `design: rung 2 (lanes) is off: lane ~plates/b9.L @(11,0)` |
+
+Routed, connected and full-rate counts are the same (20/20, 14/20). Root shortfalls are the same
+(6 design-bound, 0 router-bound).
+
+Docs examples, `route_layout` at the defaults (route seconds, climb seconds, root reasons):
+
+| example | before | after |
+|---|---|---|
+| compact-mall | 1.67 s, climbs 0.50 s, 1 router (gave up at rung 4) | 1.34 s, climbs 0.18 s, 1 design (rung 3 (branch) is off) |
+| gleba-iron | 0.23 s, climbs 0.10 s, 14 design + 1 router (st/sp: no rung left would raise it) | 0.20 s, climbs 0.09 s, 15 design (st/sp: rung 2 (lanes) is off) |
+| gleba-flux, blue6, smelter-array, mall | unchanged | unchanged |
+
+**What this costs:** an off rung is now always the designer's line. Two router-bound roots read
+design in these examples. compact-mall's fe was tried at rungs 3 and 4 before, and neither
+helped. For gleba-iron's st/sp, the dry run had shown that no rung would help. The ladder word
+`would` brings that reading back.
+
+**Tests:**
+
+- `tests/test_ladder.py`: the default ladder climbs only rung 1. The off-rung line for a lane, a
+  belt, a splitter and a hand. A frozen row. The "would" text on request. The hourglass at the
+  defaults reads rung 2 off, with nothing dry-run, and with `would` it reads what width would
+  buy.
+- `tests/test_ladder_words.py`: the defaults, the words `would` and `ground negotiate`, and their
+  errors.
+- `tests/test_ladder_defaults.py`, new: a ridden net's line on a routed layout, the `asked`
+  line, `net_ask`, the kept line, and that a kept file keeps its ask.
+- `tests/test_m2m.py`: DefaultTest's text.
+
+**Checks:**
+
+- Import check ok.
+- `test_ladder`, `test_ladder_words`, `test_ladder_defaults`, `test_m2m.DefaultTest`,
+  `test_unitroute`, `test_route_policy`: 95 tests OK in 3.4 s.
+- Red here and also red at ad99922, unchanged by this job: `test_m2m.HourglassTest`
+  (8to8), `test_flowcut.CutTest`, `test_unit_hosts` (chest refuses ride),
+  `test_net_contract.RepairFrameTest`, `test_hand_options` (6), `test_hand_sizing` (1),
+  `test_link_legs` (1, same message).
+
+**Left:**
+
+- The player docs (agent/docs) say nothing of the ladder yet. The caveats are in the `ladder`
+  and `rungs` docstrings, which leaves the plan's "each with its caveat in the docs" for the
+  docs pass.
+- The kept-net line is written from flow's net files. A kept net inside a unit that comes from
+  the compiled store gets no unit judge row (dispatch-store finding), so only the kept line
+  speaks for it.
+- The frozen stop for a kept net is tested at the climb level only. No routed test pins a
+  held net under a short.
