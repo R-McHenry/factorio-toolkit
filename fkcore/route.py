@@ -5482,10 +5482,22 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         hsize, bsize = ctx.hand_size
         own = [n for n in js if _unit(n, sealed) == u]
 
+        # where the options chose no hand names (no pinned hand, no type setting), a short
+        # hand of a route is laid under the route's own name for the hands step to set
+        # (``_own_names``): the judge reads it as the hand that step sets, the sizing's
+        set_as = None if _own_names(u or None, ctx=ctx) else _sizing_hand(cat, ctx=ctx)
+
+        def as_set(e):
+            if set_as and e.name != set_as and cat.has_entity(e.name) \
+                    and cat.kind(e.name) == "inserter" and _REACH.get(e.name, 1) == 1:
+                return fkpmod.Entity(e.key, set_as, e.x, e.y, e.dir, e.attrs)
+            return e
+
         def judge():
-            over = [e for n in own for e in added.get(n, ())]
+            over = [as_set(e) for n in own for e in added.get(n, ())]
             return flowcut.judge_unit(flat, base, cat, over, u, ctx, model=model_box[0],
                                       failed={n: w for n, w in failed.items() if n in own},
+                                      bounds=None if u else bounds, margin=margin,
                                       hand=hsize, bulk_hand=bsize)
 
         def table():
@@ -5562,8 +5574,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             return out
 
         def cap_at(net, key, side):
-            return sum(lanesmod.inserter_rate(e.name, hsize, bsize, onto_belt=side == "out",
-                                              cat=cat) or 0.0
+            return sum(lanesmod.inserter_rate(as_set(e).name, hsize, bsize,
+                                              onto_belt=side == "out", cat=cat) or 0.0
                        for e in hands_at(net, key, side))
 
         def lay(net, got, why, ground, ride=None):
@@ -5683,33 +5695,52 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             return lambda: restore(was)
 
         def held(J, el):
-            """The hold a hand element is at and what its hands lack: -> (owner, key, side,
-            asked, laid, the context with the ask raised, check) or a str: why no rung acts
-            there."""
+            """The hold a hand element stands for and what its hands lack: the hold the hand
+            is at where that one is short of hands, else the first hold of its net that is
+            (the cut names the first hand at capacity on the way; the hold that starves it
+            may be the net's other end): -> (owner, hold, key, side, asked, laid, the context
+            with the ask raised, check), or a str: why no rung acts there."""
             owner = unitroute.route_net_of(el.node[0])
             bad = fixed(owner)
             if bad:
                 return bad
-            e = next((x for x in added[owner] if x.key == el.node[0]), None)
-            hold = hold_of(owner, e) if e is not None else []
-            if not hold:
-                return f"{el.node[0]} stands at no machine of {owner}"
             if len(fkpmod.net_names(owner) or [owner]) > 1:
                 return f"{owner} is a lane pair: its hands are sized by both nets (not climbed)"
-            key, side = hold[-1] if len(hold) > 1 else hold[0]
-            asked = sum(J.rr.asked((h.key, "")) for h in hands_at(owner, key, side))
-            laid = cap_at(owner, key, side)
-            if not asked < INF_RATE or asked <= laid * (1 + 1e-6) + 1e-9:
-                return (f"{key}'s {len(hands_at(owner, key, side))} hands of {owner} carry "
-                        f"{laid:.2f}/s and the design asks {asked:.2f}/s of them: one more "
-                        "would carry nothing more")
-            cx = ctx.asking({(owner, k, sd): asked for k, sd in hold})
+            e = next((x for x in added[owner] if x.key == el.node[0]), None)
+            first = hold_of(owner, e) if e is not None else []
+            if not first:
+                return f"{el.node[0]} stands at no machine of {owner}"
+            job = js[owner]
+            holds = [first] + [[h] for h in [(k, "out") for k, _r in job.sources]
+                               + [(k, "in") for k, _r in job.taps] if h not in first]
+            said, short, need = [], [], {}
+            for hold in holds:
+                key, side = hold[-1]
+                hs = hands_at(owner, key, side)
+                asked = sum(J.rr.asked((h.key, "")) for h in hs)
+                if not hs or not asked < INF_RATE:
+                    asked = ctx.need.get((owner, key, side), 0.0)
+                laid = cap_at(owner, key, side)
+                if not asked < INF_RATE or asked <= laid * (1 + 1e-6) + 1e-9:
+                    said.append(f"{key}'s {len(hs)} hands of {owner} carry {laid:.2f}/s and "
+                                f"the design asks {asked:.2f}/s of them")
+                    continue
+                short.append((hold, key, side, asked, laid))
+                need.update({(owner, k, sd): asked for k, sd in hold})
+            if not short:
+                return "; ".join(said[:3]) + ": one more hand would carry nothing more"
+            # every hold of the net that is short of hands is asked at once (a net with one
+            # hand too few at each end gains nothing from the one end alone)
+            hold, key, side, asked, laid = short[0]
 
             def check():
-                now = cap_at(owner, key, side)
-                return None if now > laid + 1e-6 else \
-                    f"no more hands fit at {key} ({now:.2f}/s laid, {asked:.2f} asked)"
-            return owner, hold, key, side, asked, laid, cx, check
+                for _h, k, sd, ask, was in short:
+                    if cap_at(owner, k, sd) > was + 1e-6:
+                        return None
+                return "no more hands fit at " + ", ".join(
+                    f"{k} ({cap_at(owner, k, sd):.2f}/s laid, {ask:.2f} asked)"
+                    for _h, k, sd, ask, _w in short)
+            return owner, hold, key, side, asked, laid, ctx.asking(need), check
 
         def acts(J, s, el, rung):
             Try, Delta = laddermod.Try, lanejob.Delta
@@ -5719,8 +5750,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 if isinstance(got, str):
                     return got
                 owner, hold, key, side, asked, laid, cx, check = got
-                tries = [Try(owner, f"{key} asks {asked:.2f}/s of its hands ({laid:.2f} laid): "
-                             "grown over what stands, both rows of hands priced",
+                what = f"{key} asks {asked:.2f}/s of its hands ({laid:.2f} laid): "
+                tries = [Try(owner, what + "laid again for what the judge asks of every hold, "
+                             "both rows of hands priced",
+                             lambda: again(owner, Delta(far_last=False), cx, check=check)),
+                         Try(owner, what + "grown over what stands",
                              lambda: grow(owner, Delta(far_last=False), cx, check))]
                 if len(hold) == 1:
                     opts = _end_options(cat, owner, key, side, rect_of[key], ctx=cx)[0]
@@ -5730,10 +5764,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                                          lambda o=o: again(owner, Delta(forced={key: o},
                                                                         far_last=False),
                                                            cx, check=check)))
-                else:
-                    tries.append(Try(owner, f"laid again with the hands between "
-                                     f"{hold[0][0]} and {hold[1][0]} counted for {asked:.2f}/s",
-                                     lambda: again(owner, Delta(), cx, check=check)))
                 return tries
             if rung == 2:
                 if s.by == "full of other items" or "full" in str(el.why):

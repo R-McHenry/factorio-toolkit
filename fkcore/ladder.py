@@ -205,8 +205,11 @@ class RouteCtx:
         laid over the sizing's: a hold's ask raised to what the judge requires of it (the
         ladder's rung 1). The options, a link's count and the report read it as they read
         the sizing."""
-        return replace(self, need=dict(self.need, **{k: v for k, v in need.items()})) \
-            if need else self
+        if not need:
+            return self
+        both = dict(self.need)
+        both.update(need)
+        return replace(self, need=both)
 
     def without_taps(self, net) -> "RouteCtx":
         """This context with no inserter counts for ``net`` (``m2m``'s hub search sizes its
@@ -317,7 +320,7 @@ def _el_text(el):
     return f"{el.kind} {el.node[0]}{lane}{at}"
 
 
-def climb(judge, acts, ladder_of, effort=3, keep=None, log=None):
+def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
     """Climb one unit (the module's doc): -> (the last ``flowcut.UnitJudge``, its ``Short``
     rows with the ladder's reason, ``rung``, ``would`` and ``why`` filled in, the tries kept
     [(net, rung, what)]).
@@ -326,11 +329,13 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None):
     [Try] | str``: the tries of ``rung`` for the element ``el`` (``flowcut.CutEl``) that binds
     ``short``, or why the rung has nothing to do there. ``ladder_of(net) -> Ladder``.
     ``effort``: the tries that lay something this unit gets. ``keep(net, rung, what)``: told
-    of every try kept. ``log``: a list for one line a decision.
+    of every try kept. ``log``: a list for one line a decision. ``cut(judge, net, item) -> [CutEl]``: ``flowcut.cut``
+    (a test hands its own).
 
     One judge a unit that is not short or only design-bound; one more for every try that lays
     something. No clock: the same unit climbs the same way every run."""
-    from . import flowcut
+    if cut is None:
+        from .flowcut import cut
     log = [] if log is None else log
     J = judge()
     stops, tried, said, kept = {}, {}, {}, []
@@ -354,7 +359,7 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None):
         s = roots[0]
         key = (s.net, s.item)
         lad = ladder_of(s.net)
-        els = flowcut.cut(J, s.net, s.item)
+        els = cut(J, s.net, s.item)
         el = next((e for e in els if e.own == "router" and e.kind in PATH), None)
         if el is None:
             if els and all(e.own == "design" for e in els):

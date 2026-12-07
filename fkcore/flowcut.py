@@ -1321,6 +1321,19 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
             bounds = None
     cx = _Ctx(flat, rr.lay, cat, rr, bounds, 4 if margin is None else margin)
     cx.failed = dict(failed or {})
+    if ctx is not None and hasattr(ctx, "ladder_of"):
+        # the finish, W13: the hands bound counts the hands this build may lay (the router's
+        # context: the hand the design pinned, the types its ladder turns off, the far row
+        # off), not the catalog's best: a chest asked for more than its four tiles carry in
+        # plain inserters is the design's row, not the router's
+        from . import route
+        allowed = ctx.ladder_of(unit or None).hands.allowed
+        near, far = [0.0], [0.0]
+        for n, r in route._hand_rates(cat, ctx=ctx).items():
+            if allowed(n):
+                (far if route._REACH.get(n, 1) == 2 else near).append(r)
+        if max(near) > 0:
+            cx.fast, cx.long = max(near), max(far)
     pre = tuple(c + "/" for c in (rr.skip or ()))
     nets = None if unit is None else [n for n in flat.nets if routed.in_unit(n, unit)
                                       and not (pre and n.startswith(pre))]
@@ -1581,13 +1594,17 @@ def laddered(rows, shorts):
     (``shorts``: ``route.Routed.shorts``, by net and item): ``row["ladder"]`` = {reason, rung,
     would, why, text}. The verdict stays the judge's; ``headline`` counts a root by the
     ladder's reason where there is one."""
-    by = {(s.net, s.item): s for s in shorts or () if s.stop}
+    by = {(s.net, s.item): s for s in shorts or ()}
     out = []
     for r in rows:
         s = by.get((r.get("net"), r.get("item"))) if "error" not in r else None
-        if s is not None and not follows(r):
+        if s is not None and not follows(r) and not s.follows and not s.via \
+                and (s.stop or s.reason != r["verdict"]):
+            # no climb, and the router's judge (under the build's settings: a pinned hand)
+            # read the row otherwise than this one: the router's reason, with its row
+            text = s.stop or f"{s.reason}: {line(s.row).split('  ', 1)[-1].split('; bounds')[0]}"
             r = dict(r, ladder={"reason": s.reason, "rung": s.rung, "would": s.would,
-                                "why": s.why, "text": s.stop})
+                                "why": s.why, "text": text})
         out.append(r)
     return out
 

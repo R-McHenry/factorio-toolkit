@@ -54,6 +54,13 @@ def unit(name, path="", **kw):
     return flowcut.judge_unit(flat, lay, CAT, None, path, failed=failed, **kw)
 
 
+#: the finish, W13: in its own frame ``alongside``'s iron chest has room for 3.70/s of hands
+#: (its south tile faces the copper chest, west and north lie outside the frame), so its row is
+#: the design's, by the sink bound. Judged in a box with room around the chests the same route
+#: is short at the router's one hand: the router-bound row these tests read
+ROOMY = (-4, -4, 24, 10)
+
+
 def without(lay, keys):
     """A copy of the layout with some entities taken out."""
     out = lay.copy()
@@ -193,7 +200,7 @@ class BoundaryTest(unittest.TestCase):
 
 class CutTest(unittest.TestCase):
     def test_a_router_hand_at_capacity_is_the_cut(self):
-        j = unit("alongside")
+        j = unit("alongside", bounds=ROOMY)
         els = flowcut.cut(j, "fe")
         self.assertEqual([e.kind for e in els[:2]], ["hand", "hand"])
         first = els[0]
@@ -261,9 +268,20 @@ class BoundsTest(unittest.TestCase):
         self.assertEqual(sorted(b), ["corridor", "sink", "source"])
 
     def test_a_router_bound_net_has_no_binding_bound(self):
-        b = flowcut.bounds(unit("alongside"), "fe")
+        b = flowcut.bounds(unit("alongside", bounds=ROOMY), "fe")
         self.assertIsNone(b.binding)
         self.assertGreaterEqual(min(b.values()), b.asked - 1e-6)
+
+    def test_the_hands_bound_counts_only_tiles_a_hand_can_work_from(self):
+        # the finish, W13: in its own frame the iron chest's hands carry 3.70/s at most (one
+        # fast hand east, one long hand; no hand between the two chests, none outside the
+        # frame), under the 5/s asked: the design's row
+        j = unit("alongside")
+        b = flowcut.bounds(j, "fe")
+        self.assertEqual(b.binding, "sink")
+        self.assertAlmostEqual(b["sink"], 3.7)
+        (s,) = j.shorts
+        self.assertEqual((s.net, s.reason, s.by), ("fe", "design", "sink"))
 
     def test_a_net_that_is_not_short_is_bounded_too(self):
         b = flowcut.bounds(unit("alongside"), "cu")
@@ -274,7 +292,7 @@ class BoundsTest(unittest.TestCase):
 
 class ShortTest(unittest.TestCase):
     def test_a_router_short_names_its_element_and_tile(self):
-        j = unit("alongside")
+        j = unit("alongside", bounds=ROOMY)
         (s,) = j.shorts
         self.assertIsInstance(s, flowcut.Short)
         self.assertEqual((s.net, s.item, s.reason, s.by), ("fe", "iron-plate", "router", "hand"))
