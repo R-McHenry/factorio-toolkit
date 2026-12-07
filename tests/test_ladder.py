@@ -1,0 +1,305 @@
+"""The finish, W13: the ladder's climb (``fkcore.ladder.climb``, ``route``'s ``climb_unit``).
+
+The climb's own rules on made-up judges (which rung is next under a ladder, a try kept only
+where the judge's rate rises and no other net falls, what a stop says), then one test a mode on
+routed layouts: off stops the rung, a fixed value is honoured, accept turns router into
+accepted, and a weight of 10 on the far row lays no long hand where a short set fits."""
+import unittest
+from unittest import mock
+
+from fkcore import avail, connect, expand, flowcut, handopts, ladder, lang, route
+from fkcore.catalog import Catalog
+from fkcore.elaborate import elaborate
+from fkcore.ladder import Choice, Ladder
+
+CAT = Catalog.load()
+
+
+class _Judge:
+    """A judge with the rates a test gives it: {(net, item): (asked, got, by)}."""
+
+    def __init__(self, rates):
+        self.asks = {k: v[0] for k, v in rates.items()}
+        self.got = {k: v[1] for k, v in rates.items()}
+        self.ports = {}
+        self.shorts = [flowcut.Short(n, i, a, g, "router", by, row={})
+                       for (n, i), (a, g, by) in rates.items() if flowcut.is_short(a, g)]
+
+    def roots(self):
+        return list(self.shorts)
+
+
+def el(kind, key="~a/x0", lane=""):
+    return flowcut.CutEl((key, lane), kind, (3, 4), 5.0, 2.5, "at capacity")
+
+
+def climb(states, kind, lad=None, moves=None, effort=3):
+    """Climb over ``states``: a list of rate tables, the judge reading the one at ``at[0]``;
+    ``moves``: {rung: [(what, step)]}, a try moving ``at`` by ``step`` (0: it lays nothing).
+    -> (shorts, kept, the rungs asked, log)."""
+    at, asked, log = [0], [], []
+    lad = lad or Ladder()
+
+    def acts(_j, _s, _el, rung):
+        asked.append(rung)
+        out = []
+        for what, step in (moves or {}).get(rung, ()):
+            def do(step=step):
+                if not step:
+                    return "nothing to lay"
+                at[0] += step
+                return lambda: at.__setitem__(0, at[0] - step)
+            out.append(ladder.Try("a", what, do))
+        return out or "nothing there"
+
+    _j, shorts, kept = ladder.climb(lambda: _Judge(states[at[0]]), acts, lambda _n: lad, effort,
+                                    None, log, cut=lambda _j, _n, _i: [el(kind)])
+    return shorts, kept, asked, log
+
+
+SHORT = {("a", "x"): (5.0, 2.5, "hand"), ("b", "y"): (1.0, 1.0, "")}
+MET = {("a", "x"): (5.0, 5.0, ""), ("b", "y"): (1.0, 1.0, "")}
+ROBBED = {("a", "x"): (5.0, 5.0, ""), ("b", "y"): (1.0, 0.4, "lane")}
+SAME = dict(SHORT)
+
+
+class RungsTest(unittest.TestCase):
+    def test_the_rungs_of_an_element_lowest_first(self):
+        lad = Ladder()
+        self.assertEqual(ladder.next_rung("hand", lad), (1, "go"))
+        self.assertEqual(ladder.next_rung("hand", lad, {1}), (3, "go"))
+        self.assertEqual(ladder.next_rung("hand", lad, {1, 3}), (4, "go"))
+        self.assertEqual(ladder.next_rung("hand", lad, {1, 3, 4}), (None, "none"))
+        self.assertEqual(ladder.next_rung("lane", lad), (2, "go"))
+        # width and tier are off unless the designer turns them on: the row says what the
+        # next rung would be
+        self.assertEqual(ladder.next_rung("lane", lad, {2, 3}), (5, "off"))
+        self.assertEqual(ladder.next_rung("belt", lad), (5, "off"))
+        on = Ladder(width=Choice("auto"))
+        self.assertEqual(ladder.next_rung("belt", on), (5, "unbuilt"))
+
+    def test_a_setting_decides_its_rung(self):
+        self.assertEqual(ladder.next_rung("lane", Ladder(lanes=Choice("off"))), (3, "go"))
+        self.assertEqual(ladder.next_rung("lane", Ladder(lanes=Choice(accept=True))),
+                         (2, "accept"))
+        fixed = Ladder(hands=handopts.Settings(count=Choice(4)))
+        self.assertEqual(ladder.next_rung("hand", fixed), (1, "fixed"))
+        none = Ladder(hands=handopts.Settings(count=Choice("off")), branch=Choice("off"),
+                      ground=Choice("off"))
+        self.assertEqual(ladder.next_rung("hand", none), (1, "off"))
+
+
+class ClimbTest(unittest.TestCase):
+    def test_a_try_that_raises_the_rate_is_kept(self):
+        shorts, kept, asked, log = climb([SHORT, MET], "hand", moves={1: [("two more hands", 1)]})
+        self.assertEqual(shorts, [])
+        self.assertEqual(kept, [("a", 1, "two more hands")])
+        self.assertEqual(asked, [1])
+        self.assertIn("kept (2.50 -> 5.00/s)", log[0])
+
+    def test_a_try_that_takes_another_net_below_its_ask_is_undone(self):
+        shorts, kept, asked, _log = climb([SHORT, ROBBED], "hand",
+                                          moves={1: [("two more hands", 1)]})
+        self.assertEqual(kept, [])
+        self.assertEqual(asked, [1, 3, 4])            # the rungs after it are asked in turn
+        (s,) = shorts                                # and the unit stands as it was judged
+        self.assertEqual((s.net, s.got, s.reason, s.rung), ("a", 2.5, "router", 4))
+        self.assertIn("rung 1: two more hands: b fell below its ask (1.00 -> 0.40 of 1.00/s)",
+                      s.why)
+        self.assertIn("hand ~a/x0 @(3,4)", s.why)
+        self.assertEqual(s.at, (3, 4))
+        self.assertTrue(s.stop.startswith("router: gave up at rung 4: "))
+
+    def test_a_try_that_does_not_raise_the_rate_is_undone(self):
+        shorts, kept, _asked, _log = climb([SHORT, SAME], "lane", moves={2: [("spread", 1)]})
+        self.assertEqual(kept, [])
+        self.assertIn("rung 2: spread: the judge's rate did not rise (2.50 -> 2.50/s)",
+                      shorts[0].why)
+        # past rungs 2 and 3 a lane's next rung is a second belt, off by default: the row is
+        # the designer's, and says what the setting would do
+        self.assertEqual((shorts[0].reason, shorts[0].rung), ("design", 5))
+        self.assertIn("width is off", shorts[0].would)
+
+    def test_effort_bounds_the_tries_that_lay_something(self):
+        shorts, _kept, _asked, _log = climb([SHORT, SAME, SAME], "hand", effort=1,
+                                            moves={1: [("one", 1)], 3: [("two", 1)]})
+        self.assertIn("the unit's 1 climbs are used", shorts[0].why)
+        _shorts, _kept, asked, _log = climb([SHORT], "hand", effort=0, moves={1: [("one", 1)]})
+        self.assertEqual(asked, [])
+
+    def test_off_stops_the_rung(self):
+        lad = Ladder(lanes=Choice("off"), branch=Choice("off"))
+        shorts, _kept, asked, _log = climb([SHORT, MET], "lane", lad, {2: [("spread", 1)]})
+        self.assertEqual(asked, [])                  # no rung is tried: the try would have met it
+        self.assertEqual((shorts[0].reason, shorts[0].rung), ("design", 2))
+        self.assertIn("lanes is off (both lanes is the next rung)", shorts[0].would)
+
+    def test_a_fixed_hand_count_is_honoured(self):
+        lad = Ladder(hands=handopts.Settings(count=Choice(2)))
+        shorts, _kept, asked, _log = climb([SHORT, MET], "hand", lad, {1: [("more hands", 1)]})
+        self.assertEqual(asked, [])                  # no hand is added to the designer's count
+        self.assertEqual((shorts[0].reason, shorts[0].rung), ("design", 1))
+        self.assertIn("the hand count is fixed at 2", shorts[0].would)
+
+    def test_accept_turns_router_into_accepted(self):
+        lad = Ladder(branch=Choice(accept=True))
+        shorts, _kept, asked, _log = climb([SHORT, SAME], "hand", lad, {1: [("more hands", 1)]})
+        self.assertEqual(asked, [1])                 # the rung below it is tried first
+        self.assertEqual((shorts[0].reason, shorts[0].rung), ("accepted", 3))
+        self.assertTrue(shorts[0].stop.startswith("accepted at rung 3: "), shorts[0].stop)
+        row = shorts[0].stopped()
+        self.assertEqual(row["ladder"]["reason"], "accepted")
+
+
+# -- on routed layouts ---------------------------------------------------------------------------
+#: ten producers at 2/s to ten consumers on one net: 20/s, more than one belt carries (the
+#: bench's ``hourglass``): the lane that is full is the router's, and no rung under the width
+#: rung widens it
+GLASS = "".join(f"p{i} = Chest<requester, item=iron-plate, rate=2/s> @(0, {2 * i})\n"
+                f"c{i} = Chest<provider, rate=2/s> @(20, {2 * i})\n" for i in range(10)) \
+    + "net plates: " + ", ".join(f"p{i}" for i in range(10)) + " -> " \
+    + ", ".join(f"c{i}" for i in range(10)) + "\n"
+#: the 11-23 landfill assembler (tests/test_hand_options.py): stone at 9.4/s into a 3x3 machine
+STONE = """
+q = Chest<requester, item=stone, rate=60> @(2, 11)
+a = Assembler<recipe=landfill> @(14, 10)
+b = Chest<provider, rate=0.188> @(27, 11)
+net st: q -> a
+net lf: a -> b
+"""
+
+
+def routed(src, lad=None, **kw):
+    f = lang.parse(src, "t.fk")
+    flat = elaborate(f, dict(f.modules), CAT, "t")
+    lay, _notes = expand.expand_factory(flat, CAT)
+    if lad is not None:
+        kw["ladders"] = {"": lad}
+    return flat, route.route_layout(flat, lay, CAT, **kw)
+
+
+class _Fresh(unittest.TestCase):
+    def setUp(self):
+        saved = avail._snapshot
+        avail.install(None)
+        self.addCleanup(setattr, avail, "_snapshot", saved)
+
+
+class ModesTest(_Fresh):
+    BOX = (-8, -8, 29, 28)
+
+    def root(self, r):
+        (s,) = [s for s in r.shorts if not s.follows and not s.via]
+        return s
+
+    def test_the_default_ladder_stops_at_the_width_rung_and_says_so(self):
+        flat, r = routed(GLASS, bounds=self.BOX)
+        s = self.root(r)
+        self.assertEqual((s.net, s.reason, s.rung), ("plates", "design", 5))
+        self.assertIn("width is off (a second belt is the next rung)", s.would)
+        self.assertIn("rung 2: ", s.why)             # the rungs under it were asked
+        self.assertIsNotNone(s.at)
+        line = next(l for l in r.lines if l.startswith("short "))
+        self.assertIn("plates:iron-plate", line)
+        self.assertIn("; ladder: design at rung 5; width is off", line)
+        # the bench's and the tally's rows take the router's reason
+        rows = flowcut.laddered(flowcut.analyse(flat, r.layout, CAT, bounds=self.BOX), r.shorts)
+        (row,) = [x for x in rows if not flowcut.follows(x)]
+        self.assertEqual((row["verdict"], flowcut.reason_of(row)), ("router", "design"))
+        h = flowcut.headline([rows])
+        self.assertEqual((h["design"], h["router"], h["accepted"]), (1, 0, 0))
+
+    def test_off_stops_the_rung(self):
+        _flat, r = routed(GLASS, Ladder(lanes=Choice("off"), branch=Choice("off")),
+                          bounds=self.BOX)
+        s = self.root(r)
+        self.assertEqual((s.reason, s.rung), ("design", 2))
+        self.assertIn("lanes is off", s.would)
+        self.assertNotIn("rung 2: ", s.why or "")    # nothing was laid again
+
+    def test_accept_turns_router_into_accepted(self):
+        flat, r = routed(GLASS, Ladder(lanes=Choice(accept=True)), bounds=self.BOX)
+        s = self.root(r)
+        self.assertEqual((s.reason, s.rung), ("accepted", 2))
+        rows = flowcut.laddered(flowcut.analyse(flat, r.layout, CAT, bounds=self.BOX), r.shorts)
+        h = flowcut.headline([rows])
+        self.assertEqual((h["design"], h["router"], h["accepted"]), (0, 0, 1))
+        self.assertIn("accepted: 1", flowcut.headline_text(h))
+
+    def test_a_rung_that_is_on_with_no_move_yet_stays_the_routers(self):
+        _flat, r = routed(GLASS, Ladder(width=Choice("auto")), bounds=self.BOX)
+        s = self.root(r)
+        self.assertEqual((s.reason, s.rung), ("router", 5))
+        self.assertIn("width is on and this build has no move for it yet", s.why)
+
+    def test_effort_zero_climbs_nothing(self):
+        _flat, r = routed(GLASS, Ladder(effort=0), bounds=self.BOX)
+        self.assertEqual((r.shorts, r.climbs), ([], []))
+        self.assertFalse([l for l in r.lines if l.startswith("short ")])
+
+    def test_a_weight_of_ten_on_far_lays_no_long_hand_where_a_short_set_fits(self):
+        # 9.4/s is eleven plain inserters on the machine's near tiles: with the far row ten
+        # times its price the set laid is that one, and no climb adds a long hand to it
+        far = handopts.Settings(far=Choice("auto", weight=10.0))
+        _flat, r = routed(STONE, Ladder(hands=far), hand="inserter")
+        self.assertEqual(r.failed, {})
+        at_m = [e.name for e in r.layout.entities.values()
+                if e.owner == "~st" and "inserter" in e.name
+                and max(abs(e.x - 14.5), abs(e.y - 10.5)) <= 3.5 and e.x > 8]
+        self.assertEqual(set(at_m), {"inserter"}, at_m)
+        self.assertEqual(len(at_m), 11)
+        self.assertFalse([c for c in r.climbs if "kept" in c], r.climbs)
+
+    def test_the_pinned_hand_bounds_what_the_drivers_hands_can_carry(self):
+        # a chest asked for 12/s through plain inserters: four near tiles and the far row carry
+        # 7/s at most, and the unit judge (which knows the hand the design pinned) says the
+        # design binds; no rung is tried
+        _flat, r = routed(STONE.replace("0.188", "0.24"), hand="inserter")
+        s = self.root(r)
+        self.assertEqual((s.net, s.reason, s.by), ("st", "design", "sink"))
+        self.assertEqual(s.stop, "")
+
+
+class KeptTest(_Fresh):
+    """A climb that is kept, on a layout: the sizing is made to ask too little (every link
+    one hand, 40% of the flow), so the first lay is short at the router's own hands and the
+    unit judge, which asks the design's nominal rate, says so."""
+
+    def under(self):
+        real = route._sizing
+
+        def low(flat, cat, *, ctx):
+            taps, need, hand = real(flat, cat, ctx=ctx)
+            return {k: 1 for k in taps}, {k: v * 0.4 for k, v in need.items()}, hand
+        return mock.patch.object(route, "_sizing", low)
+
+    def test_rung_one_lays_the_hands_the_judge_asks_for(self):
+        src = STONE.replace("0.188", "0.1")          # 5/s of stone: two fast hands an end
+        with self.under():
+            flat, r = routed(src)
+            _f, r0 = routed(src, Ladder(effort=0))
+        hands = lambda x: sum(1 for e in x.layout.entities.values()      # noqa: E731
+                              if e.owner == "~st" and "inserter" in e.name)
+        self.assertEqual((hands(r0), hands(r)), (2, 4))
+        self.assertEqual([s for s in r.shorts if s.net == "st"], [])
+        (kept,) = [c for c in r.climbs if "kept" in c]
+        self.assertIn("st:stone rung 1: ", kept)
+        self.assertIn("kept (2.50 -> 5.00/s)", kept)
+        self.assertIn("; ladder rung 1: ", next(l for l in r.lines if " st: " in l))
+        self.assertEqual(flowcut.analyse(flat, r.layout, CAT), [])
+        rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
+        self.assertEqual({n.status for n in rep.nets.values()}, {"connected"})
+        self.assertEqual(rep.leaks, [])
+
+    def test_the_climb_is_the_same_every_run(self):
+        src = STONE.replace("0.188", "0.1")
+        with self.under():
+            _f, a = routed(src)
+            _f, b = routed(src)
+        key = lambda r: sorted((e.name, e.x, e.y, e.dir) for e in r.layout.entities.values())  # noqa: E731
+        self.assertEqual(key(a), key(b))
+        self.assertEqual(a.climbs, b.climbs)
+
+
+if __name__ == "__main__":
+    unittest.main()
