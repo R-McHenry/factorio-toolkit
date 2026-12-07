@@ -110,5 +110,19 @@ net si: q -> m.st_in
                             "kept (2.50 -> 5.00/s)" in c for c in r.climbs), r.climbs)
 
 
+class LiteralPieceTest(_Fresh):
+    """A net into a Balancer piece: the piece's belts stand in the layout and are read on
+    their lanes."""
+
+    def test_a_balancer_chain_is_not_read_as_unplaced(self):
+        from tests.test_balance import chests, routed
+        flat, r, rep = routed(chests(8, 8, "balance", "Balancer<belts=4>"))
+        self.assertEqual(r.failed, {})
+        self.assertEqual({n.status for n in rep.nets.values()}, {"connected"})
+        self.assertEqual([l for l in r.lines if "stand nowhere" in l], [])
+        j = flowcut.judge_unit(flat, r.layout, CAT, None, None)
+        self.assertGreater(j.got[("plates", "iron-plate")], 20.0)
+
+
 if __name__ == "__main__":
     unittest.main()

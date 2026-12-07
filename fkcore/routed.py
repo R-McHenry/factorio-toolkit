@@ -716,9 +716,10 @@ def report(r: Routed, factory=None):
 
 
 def _took(r, key, item, asked):
-    """What a consumer asked of an item (``asked``), or got, as routed. A bus port is no machine:
-    what crosses its belt, both lanes (what the design asks of it, or the flow)."""
-    if r.flat.machines[key].extra.get("port"):
+    """What a consumer asked of an item (``asked``), or got, as routed. A bus port, or a literal
+    piece's belt, is no machine (the graph holds it as lanes): what crosses its belt, both
+    lanes (what the design asks of it, or the flow)."""
+    if r.flat.machines[key].extra.get("port") or (key, "") not in r.lg.nodes:
         table = (r.need or {}) if asked else r.res.flow
         return sum(table.get((key, lane), {}).get(item, 0.0) for lane in ("L", "R"))
     table = r.res.demand if asked else r.res.delivered

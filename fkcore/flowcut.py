@@ -1073,12 +1073,13 @@ def _share(ctx, row, stop, item):
 
 def _unplaced(ctx, row):
     """The ends of a row the layout does not hold: (drivers, short consumers). No route feeds a
-    machine that is not placed, or carries from one."""
-    flat, lg = ctx.flat, ctx.rr.lg
+    machine that is not placed, or carries from one. Placed is what the layout holds (the
+    graph's entities), whatever its lanes are: a literal piece's belt is a machine of the net."""
+    flat, g = ctx.flat, ctx.g
 
     def gone(k):
         m = flat.machines.get(k)
-        return m is not None and not m.extra.get("port") and (k, "") not in lg.nodes
+        return m is not None and not m.extra.get("port") and k not in g.nodes
     drv = [k for k, i in flat.nets[row["net"]].drivers if i == row["item"]]
     return ([k for k in drv if gone(k)] if drv and all(gone(k) for k in drv) else [],
             [k for k in row["short"] if gone(k)])
