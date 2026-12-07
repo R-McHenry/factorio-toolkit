@@ -3167,3 +3167,127 @@ so it would have read as an unexpected success: the mark is gone and it asserts 
   where every taker is fed before the dead end, that is a rule for the search and `mixes`
   together, with the judge's rate for it.
 - A host's equal-length routes are not tried for its riders' sake (line11, 4 carriers).
+
+
+## Review fixes: sink-driver
+
+Three findings of the "sink-driver" review lens (found at 617c0c7), each checked again on
+b17b223 before anything was changed: all three still reproduced with the reviewer's scripts
+(`hand_type.py`, `carry_min_need.py`, `own_front.py` on fuzz seeds 93 and 710). All three are
+fixed in the one lane search. ROUTER 5.0-w16.14, kernel 0.5.9 (`lanesearch.KERNEL` in step,
+`python tools\native_build.py` in a fresh worktree).
+
+**1. A driver machine's hand is laid as the row the leg was priced at.**
+
+- Cause as found: start rows were folded into `{state: how}` at six places, so of two rows
+  with one state the last was laid, at the price of the cheapest. Two rows share a state when
+  two hands of one reach stand on one tile, and also when two hand tiles drop onto one belt of
+  the tree on one lane.
+- `lanesearch._hows(rows)` is now the one fold: the cheapest row of a state, and of equals
+  the last (as it was, so equal-priced rows lay what they laid). Used by `_leg_on`, `_fill`,
+  `_join` (three places) and `_route_tree`.
+- It also reaches default prices, which the finding did not say: a hand's tile another net
+  holds this negotiation round pays its soft price in g0, so two rows of one hand type could
+  differ in price there too.
+- Reviewer's script after the fix, FK_NATIVE=0, 1 and check: `fast-inserter` x1 laid (was
+  `inserter` x3), plain and tunnel-under; the control still lays its one cheap hand.
+
+**2. A carry hop's room is asked of the goal the leg ends at.**
+
+- `_need_new` is gone. `_tree_starts(..., targets=, fill=)` opens the hop's starts where the
+  least need of the targets fits one hand, as before, and writes `sp.room` {how: items/s}
+  for every start with a limit: a hop's own start (the hand's rate, less where it stands
+  below another hop) and any start below a hop.
+- `_leg_room` searches the starts in groups, each with the targets its room passes, and
+  keeps the cheapest leg. With no hop in the tree and none offered it is one search, as
+  before. `_leg_on`, `_fill` and `_route_tree` call it.
+- `_fill` passes the machine: its whole need is asked of the start, and `_carry_room(skip=)`
+  does not count it where it is met already. Before, `_fill` asked for no room at all.
+- `_tap_standing` (a hand off a belt that stands) skips a belt whose room is under the
+  machine's need.
+- `_hand_flows`: a hop's root takes what its branch asks, capped at `carry_rate`, the way a
+  tap's hand does, and the belt runs on with the rest. Before, a belt with one child and one
+  hop was counted as a splitter (half each, uncapped).
+- Reviewer's script after: with the 0.5/s chest in the net, carries 1 and splitters 1, the
+  only goal below a hop is the chest (was carries 2, splitters 0, belt end `a` below a hop).
+- Default routes are untouched: carry is a move only under `route --cost carry=N`.
+
+**3. No new belt in front of the tree's own open end, and no leg ends pointing into the tree.**
+
+- `LaneTree.fronts()`: {the tile ahead of an open end: that end's tile}, for every own leaf
+  that is no Fixed end and every splitter output nothing takes. `_Spec.own_fronts` holds it.
+- In `_leg_py` and the kernel (`lane_astar(fronts=...)`), a step lays a belt on such a tile
+  only from the end's own tile (the leaf going on, which is a move of the tree); no stub's
+  empty belt and no tunnel exit stands there.
+- `_on_front` drops the start rows that would lay a belt, an underground end or a splitter's
+  half there (drop, mine, carry, tunnel-under, split, split_end; a splitter's free output
+  keeps its own front). It runs at the top of `_leg_clear`, so every leg passes it.
+- The end's side, which the fuzz showed after the first part (3 seeds left: 1954, 3094,
+  3133): `_feeds_own` in `_tap_goal` refuses a tap whose last belt points into a belt, an
+  entrance or a splitter's back of the tree, or into an earlier belt of the same leg. It is
+  Python on both legs (the kernel calls `_tap_goal`).
+- Not done: a Way goal's end is not checked this way, and a driver belt end that stands on a
+  front (a `start` row) is left alone.
+
+**Numbers.** Reviewer's `fuzz.py`, seeds 0-3499 (3246 jobs), base b17b223 against this:
+
+| | base | now |
+|---|---|---|
+| "runs into the tree's own" | 45 | 0 |
+| a hop feeding more than one hand passes | 13 | 0 |
+| jobs with a problem | 43 | 40 |
+| `FK_NATIVE=check` differences | not run | 0 |
+
+- The 11 messages left are other lenses' (8 "one lane over 7.5", 3 "the tree has no such
+  mine"), the same seeds as on the base.
+- Carry off (2282 jobs): 33 trees differ, cost +48.8 in all. 26 had the fault on the base.
+  The other 7 change only with the front rule or the end check switched on; in one looked at
+  (3316) the fourth hand's belt ended in the back of the tree's own splitter, which the fuzz
+  rule does not look for.
+- Carry on (964 jobs): 356 trees differ. 7 jobs that failed now route, 4 that routed now
+  fail (1298, 3025, 3053, 3362: "cannot reach the net" twice, "has no way out" twice). All
+  four fail the same with the front rule and the end check switched off, so it is the hop
+  fix that moved their trees. Only 3025 was looked into: without the hop the tree runs a
+  belt off the stem over a drill's drop tile.
+- `route_bench.py --short`: 20/20 routed, 14/20 at full rate, 6 design roots, 0 router, as
+  on the base. One job's carriers changed, corridor_bound 99b 2u 2s 23i -> 103b 4u 0s 21i,
+  same 15.00/32.00 corridor verdict; it is the end check.
+- Single example builds against the base (`route_engines.py example:NAME --short`): 0 nets
+  and 0 shortfalls changed, carriers equal, in compact-mall 149, red-chain 640, shape 81,
+  mall 79, early-mall 78, smelter-array 109, furnace-column 104, mall-loop 50, blue6 125,
+  plastic-cell 71 and cells 0.
+
+**Tests** (tests/test_driver_side.py, 13 new, all pass under FK_NATIVE=0 and 1; run on the
+base's code 8 fail, 4 error on names the base does not have, and 1 passes: the leaf going on
+through its own front, which the base did too):
+
+- `HandLaidAtItsPriceTest` (3): the cheaper option's hand whichever name sorts last, the
+  same onto a tunnel, `_hows`.
+- `CarryRoomPerGoalTest` (3): the reviewer's job (no goal set below a hop takes more than
+  the hop passes), `_leg_room`'s groups, `_hand_flows` on a hand-built tree (2.5/s to a
+  hop's branch, was 5.0).
+- `OwnFrontTest` (7): fuzz seeds 93, 3133, 3316 and 710 as literal jobs, asserting that no
+  belt of the tree points into a carrier of its own without a move; `fronts()`; the leaf
+  goes on through its own front; another start goes round it, the same leg from `_leg_py`
+  and the kernel.
+
+`CarryHopTest` (4, same file, unchanged) passes. The suite, `tools\router_tests.py` and
+`tests/test_lane_parity.py` were not run (the test stage's). `_leg_py`'s planted lines
+(test_lane_parity `PLANTS`) are each still in its source once: the stub's front test is a
+line of its own for that reason.
+
+**Left open / to know.**
+
+- Seen while checking, not changed: `sp.no_turn` holds start states (a drop's, a mine's, a
+  hop's root), and the leg applies it to any state equal to one, so a path from another
+  start that crosses such a tile with that heading and those lanes may not turn there. In
+  fuzz seed 3025 on the base, a hop start's state kept the leaf's 5.2 leg from turning and
+  the leg laid was a 6.0 tunnel. It is in Python and the kernel alike, and drop roots are in
+  `no_turn` at default prices too. Over the carry-on jobs that route on both, tree cost fell
+  by 450 in all with the hop fix; whether this is why was not measured.
+- The front rule keeps a free tile for the leaf's own use. Where a net has no other way, it
+  now fails or goes round (carry off: +48.8 cost over 33 of 2282 fuzz jobs, no new failure).
+- Whether flowcut's unit judge would have caught either fault in a full `fk route` was not
+  checked; the lane search no longer lays them.
+- No end-to-end `fk route` of a net with `Settings.types` (finding 1) was run; the test is
+  on the lane job the builder makes of it.
