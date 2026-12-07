@@ -127,6 +127,30 @@ net fa: src -> a.fe_in
         for r in (r1, r2):
             self.assertTrue(any(ln.startswith("MAXFLOW   m/plates") for ln in r.lines), r.lines)
 
+    def test_a_failure_is_searched_again_under_a_wider_ladder(self):
+        # dispatch-store[3]: a chest walled on its four near tiles fails with `far off`; with
+        # the default ladder the memo said "not searched again" though it routes
+        src = """
+p = Chest<requester, item=iron-plate, rate=1> @(2, 10)
+c = Chest<provider> @(10, 10)
+w1 = Chest<provider> @(9, 10)
+w2 = Chest<provider> @(11, 10)
+w3 = Chest<provider> @(10, 9)
+w4 = Chest<provider> @(10, 11)
+net fe: p -> c
+"""
+
+        def build(words, memo=None):
+            flat, lay = _layout(src)
+            return route.route_layout(flat, lay, CAT, memo=memo,
+                                      ladders=rungs.resolve(flat, rungs.parse(words)))
+        r1 = build("far off")
+        self.assertIn("fe", r1.failed)
+        r2 = build("", r1.memo)
+        self.assertNotIn("fe", r2.failed)
+        r3 = build("far off", r1.memo)          # the same ladder: the memo stands
+        self.assertIn("not searched again", r3.failed.get("fe", ""))
+
     def test_a_kept_nets_accepted_shortfall_stays(self):
         # dispatch-store[2], the flow: `route --only stale` keeps the net on builds 2 and 3, and
         # its file lost the accepted line, the step its short line

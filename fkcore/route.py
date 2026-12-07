@@ -135,7 +135,8 @@ FLUID_BUDGET = 3.0
 #: 3.0: a net that failed is not searched again while its ends and the ground it was searched on
 #: stand as they did (``route --again NET`` tries it); the 20261030-2352 world's six nets that
 #: never route cost 5-10 s each in every build. Bump it when the router can find more.
-MEMO_VERSION = 1
+#: 2 (review, store and keys): the key holds what the net is searched under (``_search_part``)
+MEMO_VERSION = 2
 #: 4.0.17 ``route --cost belt=2,ug=8,split=5``: the prices the search weighs a route by, laid over
 #: ``steiner.COSTS`` (and the lane search's copy) for one ``route_layout``. belt is a belt tile's
 #: price, turn a turn's on top, ug an underground pair's (whatever its span), split a splitter's.
@@ -1943,6 +1944,20 @@ def _ground_key(cat, job, ents, box, terrain, avoid, extra, whole=False, *, ctx)
                  sorted(t for t in terrain if inside(t)), sorted(t for t in avoid if inside(t)),
                  sorted(items)) + ((prices,) if prices else ()))
     return hashlib.sha1(text.encode()).hexdigest()
+
+
+def _search_part(net, *, ctx):
+    """What the failure memo's key (``_ground_key``) says of the settings ``net`` is searched
+    under, beyond its ground: the ladder that reaches it without its accepts
+    (``rungs.routing``), the force's hand sizes and the pinned hand, each only where it is not
+    the default. A net that failed under a ladder that took a way away is searched again when
+    the ladder gives it back."""
+    from . import rungs as rungsmod
+    from .ladder import Ladder
+    lad = rungsmod.routing(ctx.ladder_of(net))
+    return (((("ladder", repr(lad)),) if lad != Ladder() else ())
+            + ((("hand size",) + tuple(ctx.hand_size),) if tuple(ctx.hand_size) != (1, 1) else ())
+            + ((("pinned", ctx.pinned),) if ctx.pinned else ()))
 
 
 def _route_one(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spans=None,
@@ -4687,7 +4702,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
     def key_of(net, ents):
         _fnet, bnet = net_frames(net)
-        return _ground_key(cat, js[net], ents, bnet, terrain, avoid(net), (limit,), ctx=ctx)
+        return _ground_key(cat, js[net], ents, bnet, terrain, avoid(net),
+                           (limit,) + _search_part(net, ctx=ctx), ctx=ctx)
 
     def lay_net(net, ents, k, steps, which, promo=False):
         """Lay ``net`` (a net, or a ribbon's key) on ``ents``, into added / failed / how: -> the
@@ -5775,7 +5791,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         # 4.0.33: the standing pipes' join tiles are ground too (none: the key as it was)
         stand = tuple(ctx.standing_pipes) if any(ctx.standing_pipes) else ()
         return _ground_key(cat, js[net], ents, net_frames(net)[1], terrain, region_of(net),
-                           (limit, budget) + ((stand,) if stand else ()), whole=True, ctx=ctx)
+                           (limit, budget) + ((stand,) if stand else ())
+                           + _search_part(net, ctx=ctx), whole=True, ctx=ctx)
 
     def fluid_unit(u, order):
         """3.1.4: lay unit ``u``'s fluid nets in its frame, on the ground as it stands (its belts
