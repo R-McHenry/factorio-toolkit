@@ -407,3 +407,62 @@ A first run under another session's load read 3.4 -> 8.6 s; it was not repeatabl
 
 **Examples, entities:** all 34 connected with 0 SPILL, as in step 1b. Only compact-mall changed:
 287 -> 276. In all 8538 -> 8527.
+
+## 5.0 step 2: holds and the inserter move (branch `claude/router50-step2`, partial)
+
+All runs on the tree's own kernel (fkroute 0.5.3). New baselines:
+`tools/baselines/route_engines-5.0-step2.*` and `route_bench-5.0-step2.*`. The design is
+DESIGN-LANE-ROUTER section 7.
+
+**Done: 2.1 (the design note) and 2.2 (machine to machine by the search), `e1ec3c2`.**
+- `lanesearch.hand_moves` is the one inserter move. Its order: short hands straight, a short
+  hand with the force's vectors, then long hands. `hand_link` lays k of them, and `hand_plan`
+  turns one into an entity.
+- `_direct_links` gives every driver/consumer machine pair of a lane job a link: the cheapest
+  leg there is (only its hands). The tree is then searched for the ends the links leave apart.
+  A link between two ends the tree joins anyway is not laid. A pair another net's hand already
+  joins (`job.shared`) counts as linked.
+- `LaneTree.links`, `ridden` and `linked` hold them. `met()` counts a linked consumer.
+- A straight net gets links too, since a link lays no belt. Without them, 4 stack-cell nets fell
+  to the fit ladder.
+- `_direct_plan`, `_direct_pair`, `_direct_link` and `_direct` are gone. The old engines (the
+  fallback, and drills until 2.4) get the same links through `_direct_rest`
+  (`_old_with_links`). `pairs._direct` and the patcher use `_hand_link`.
+- Tally: 0 nets changed against step 1c. The `direct` label now counts the lane search's
+  links (the tool reads them from the route text). Bench: 0 jobs changed, 2.5 s.
+- Router test modules in one process: 331 tests, OK (4 expected failures), 188 s.
+- **`_direct_claims` stays.** Off, 14 nets lose their hands to belts that earlier nets laid
+  first (direct 139 -> 125, all in the compact and early mall tests). It is a cross-net order
+  question, steps 3 and 4. It now places its hands with `hand_link`.
+
+**Tried, not green: 2.3 (counts from flow), branch `claude/router50-step2-wip3` (`d2ebce6`;
+reverted on the step-2 branch by `51fb219`).**
+- What it does:
+  - `Tap.flow` and `rates` count a machine's hands where they are laid, until they carry its
+    flow; a long hand counts at its own rate. There is no cap.
+  - `LaneJob.flows` and `put` expand a source into as many drops as its flow takes. An extra
+    drop that does not fit is a shortfall, not a failure.
+  - `Tap.want` is a ladder per goal, in the search.
+  - `_more_hands` reaches a short machine again from the tree.
+  - A machine's own drops fill one lane, then the other (`src_loads`, `_full_lanes`).
+    CircuitRowTest at hand 2: 3.0 circuits/s, where the yellow lane bound it at 2.5.
+  - `_lane_later` and the whole-job fit ladder are gone.
+  - The tally moves all 16 old-engine nets and the 3 fit nets onto the lane search.
+- Open on that branch:
+  - Bench `green_cell`: `gc` is boxed in once `cu` and `w` take their new lane routes. It
+    fails in both engines, so it is a ground or order effect.
+  - Example `shape` m/fe fails.
+  - Bench `many_to_one`: its third hand into the 1x1 chest comes by a splitter branch,
+    which is too thin. The old hub wrapped the belt round the chest. The lane state has no
+    hand count, which is `_lane_later`'s first reason, and it still holds.
+- A mall's links: the flow of one fast hand made a long hand a third of a link. So mall
+  machines keep no flow, and the search lays one hand of whatever kind.
+- **A trap found there, fixed on that branch.** `_tree_entries` runs one trial propagation per
+  stem state, side and lane wherever a side-load onto an underground end makes the stem lossy.
+  On spm10's `mall_out` (20 drivers into one chest) that came to 29k trials and 38 s.
+  `LaneTree.lost_lanes` gives the same bits in one pass, except at a curve (a second feed
+  changes it). It was checked against the trials with no difference: 5 s. Step 1c's route for
+  the same net took 0.2 s, since it had no such side-load.
+
+**Not started:** 2.4 (drills as holds, the carry hop), 2.5 (`lane.rs`) and 2.6 (retiring
+`TapSink`, `DropSink`, `LeftTap`).
