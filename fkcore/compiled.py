@@ -140,8 +140,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: net's belts, a new branch leaves where no rider is aboard, and a net with nowhere else to
 #: branch (or that rides another net's belt) is laid again whole (``route._grow_net``);
 #: 5.0-w16.17 (review, growth over what stands): a new end whose belt end's tile another net's
-#: carrier holds is entered from a clear side, that tile kept blocked (``route._grow_net``)
-ROUTER = "5.0-w16.17"
+#: carrier holds is entered from a clear side, that tile kept blocked (``route._grow_net``);
+#: 5.0-w16.18 (review, growth over what stands): an end that stands with fewer hands than one
+#: of its options is filled as a first route fills it, a consumer's and a driver's alike
+#: (``lanesearch._route_tree``)
+ROUTER = "5.0-w16.18"
 
 
 def store_dir(out):

@@ -4557,7 +4557,25 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
         if seeded else drivers[1:]
     # the net's own later drivers' belt ends: theirs until they attach
     tree.blocked_extra |= {d[1] for d in rest if d[0] == "start"}
-    if not left and (direct is not None or seeded) and not (seeded and rest):
+    # the review of 5.0 (builder-growth[1]): an end that stands is met by any one hand of it,
+    # but it stands whole only with one of its hand options whole (a wide net's chest asked
+    # four hands; with one carrier of its branch gone, one hand was left and the growth said
+    # nothing). The ends that stand with less are filled as a first route fills them (``_fill``,
+    # a driver's other drops below), and what does not fit is ``tree.short`` (an end another
+    # net's hand serves too, or one a machine-to-machine hand joins, is counted by neither:
+    # left as it stands)
+    lent = {tk for _sk, tk in job.shared} | {mv[5] for mv in tree.links}
+    lacking = [i for i in job.goals_of(me) if isinstance(goals[i], Tap)
+               and goals[i].options is not None and i in tree.met() and i not in tree.linked
+               and goals[i].name not in lent and not goals[i].lent
+               and not goals[i].done(goals[i].have(tree))] if seeded else []
+    gave = {sk for sk, _tk in job.shared} | {mv[4] for mv in tree.links}
+    owing = seeded and any(
+        job.puts.get(k) is not None and k not in gave and _drops_of(tree, k)
+        and not job.puts[k].done(_puts_of(tree, k)) and job.puts[k].offers(_puts_of(tree, k))
+        for k, _r in job.sources.get(me, ()))
+    if not left and (direct is not None or seeded) and not (seeded and rest) \
+            and not lacking and not owing:
         if not extend:
             _link_short(tree, job, me)
         return tree, problems
@@ -4711,6 +4729,8 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
         if isinstance(goals[i], Tap):
             # 5.0 step 2.3: the machine's other hands, until one of its options is whole
             tree = _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub)
+    for i in lacking:             # after the new ends' legs: a new end before one more hand
+        tree = _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub)
     # (the finish, W11: the rounds below take a tree up and lay it again; one that rides
     # nothing is searched as a net alone, the hosts' tiles being ground to it)
     alone = not hosts or not tree.rides

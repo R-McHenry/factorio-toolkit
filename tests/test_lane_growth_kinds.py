@@ -65,6 +65,36 @@ class WideGrowthTest(Base):
         self.assertGreaterEqual(kept, of - 1)        # at most the one belt a splitter or turn takes
 
 
+class WideHoleTest(Base):
+    """The review of 5.0 (builder-growth[1]): a wide net's route with a carrier gone is grown,
+    and an end that stands with fewer hands than it had gets them again (``lanesearch._fill``
+    over the ends that stand), not left with the one hand the hole left it and nothing said."""
+
+    def hands(self, r):
+        ins = [e for e in committed(r)["a"] if "inserter" in e.name]
+        at = {"s1": (0, 0), "s2": (0, 6), "s3": (0, 12), "dst": (16, 6)}
+        return {k: sum(abs(e.x - x - 0.5) <= 1.6 and abs(e.y - y - 0.5) <= 1.6 for e in ins)
+                for k, (x, y) in at.items()}
+
+    def test_an_end_cut_off_by_a_hole_gets_its_hands_again(self):
+        # WIDE's dst is short by design (4 hands carry 10 of 15/s); with s3 gone it is whole,
+        # and a driver's lost hand is laid again for its own sake (``owing``)
+        two = WIDE.replace("s3  = Chest<requester, item=iron-plate, rate=5/s> @(0, 12)\n", "") \
+            .replace("s1, s2, s3 ->", "s1, s2 ->")
+        for text, holes in ((WIDE, ((14.5, 5.5), (0.5, 2.5))), (two, ((1.5, 0.5),))):
+            _flat, r0 = routed(text)
+            old = committed(r0)
+            first = self.hands(r0)
+            for x, y in holes:          # dst's feed belt; s1's first belt; s1's hand
+                cut = dict(old)
+                cut["a"] = [e for e in old["a"] if (e.x, e.y) != (x, y)]
+                self.assertEqual(len(cut["a"]), len(old["a"]) - 1)
+                flat, r = routed(text, patch=cut)
+                self.sound(flat, r)
+                self.assertIn("a", r.patched)
+                self.assertEqual(self.hands(r), first, (x, y))
+
+
 class PinGrowthTest(Base):
     def test_a_new_consumer_of_a_pinned_net(self):
         _flat, r0 = routed(PIN)
