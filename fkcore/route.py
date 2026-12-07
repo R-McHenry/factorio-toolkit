@@ -1022,7 +1022,7 @@ def _clean(v):
 #: inserters there, and one where k don't fit
 _TAPS = {}
 #: 3.9.6 (Rory 11-14, bulk and more than 3 a link): a 9.6/s link is four fast hands; where the
-#: ground has fewer free tiles, ``_grow_attempts`` and ``_direct_link`` lay as many as fit
+#: ground has fewer free tiles, ``_grow_attempts`` and ``_hand_link`` lay as many as fit
 TAPS_MAX = 6
 #: 3.9.6: the force's hand sizes, (hand, bulk hand): 1 + its inserter capacity bonuses
 #: (``flow._hands``: the game link, or the last ``diff``'s out/force.json, else 1)
@@ -1482,59 +1482,22 @@ def _passes():
     return out + [(hands, None) for hands in _HANDS[1:]]
 
 
-def _direct_pair(src, dst, grid, taken=()):
-    """An inserter from machine rect ``src`` into machine rect ``dst`` on a free tile not in
-    ``taken`` (one this plan already holds), if one fits: a short hand first, then (3.0) one with
-    the force's vectors (round a corner, further out), else a long one."""
-    for hands, arms in _passes():
-        if arms is not None:
-            for pick, drop in arms:
-                for x in range(src[0], src[2]):
-                    for y in range(src[1], src[3]):
-                        q = (x - pick[0], y - pick[1])
-                        d = (q[0] + drop[0], q[1] + drop[1])
-                        if q in taken or grid.blocked(q) or not (dst[0] <= d[0] < dst[2]
-                                                                 and dst[1] <= d[1] < dst[3]):
-                            continue
-                        return _arm_plan(hands[0], q, (pick, drop))
-            continue
-        for name in hands:
-            r = _REACH[name]
-            for x in range(src[0], src[2]):
-                for y in range(src[1], src[3]):
-                    for g in range(4):           # the inserter faces its pickup side, g
-                        q = (x - _DX[g] * r, y - _DY[g] * r)
-                        drop = (q[0] - _DX[g] * r, q[1] - _DY[g] * r)
-                        if q in taken or grid.blocked(q) or not (dst[0] <= drop[0] < dst[2]
-                                                                 and dst[1] <= drop[1] < dst[3]):
-                            continue
-                        return {"name": name, "x": q[0] + 0.5, "y": q[1] + 0.5,
-                                "direction": g * 4, "role": "ins"}
-    return None
+def _link_ks(job):
+    """{(driver key, consumer key): inserters} every machine pair's link count (``_link_k``)."""
+    return {(sk, tk): _link_k(job.net, sk, tk) for sk, _r in job.sources for tk, _t in job.taps}
 
 
-def _direct_link(src, dst, grid, taken=(), k=1):
-    """Up to ``k`` inserters from machine rect ``src`` into ``dst`` (``_direct_pair``, each on a
-    tile of its own): [] when none fits, fewer than k where only those fit."""
-    got, held = [], set(taken)
-    for _ in range(max(1, k)):
-        one = _direct_pair(src, dst, grid, held)
-        if one is None:
-            break
-        got.append(one)
-        held.add((math.floor(one["x"]), math.floor(one["y"])))
-    return got
+def _hand_link(src, dst, grid, taken=(), k=1):
+    """Up to ``k`` inserters from machine rect ``src`` into ``dst`` as plan entities, on free
+    tiles not in ``taken`` (``lanesearch.hand_link``: the one inserter move of the search; the
+    force's hands, ``_HANDS``, and vectors, ``_ARMS``)."""
+    from . import lanesearch as ls
+    return [ls.hand_plan(mv) for mv in ls.hand_link(
+        src, dst, lambda q: q not in taken and not grid.blocked(q), k, _HANDS[-1], _ARMS)]
 
 
 def _tiles_of(plans):
     return {(math.floor(p["x"]), math.floor(p["y"])) for p in plans}
-
-
-def _direct(cat, job, grid):
-    """One machine driver into one machine: a single inserter between them, if one fits."""
-    (sk, src), = job.sources
-    (tk, dst), = job.taps
-    return _direct_link(src, dst, grid, (), _link_k(job.net, sk, tk)) or None
 
 
 def _direct_claims(cat, js, todo, ents, frames, box, terrain=()):
@@ -1566,7 +1529,7 @@ def _direct_claims(cat, js, todo, ents, frames, box, terrain=()):
                 per[(sk, tk)] = held[(sk, tk)]
                 mine |= held[(sk, tk)]
                 continue
-            got = _tiles_of(_direct_link(src, dst, grid, taken | mine | ends,
+            got = _tiles_of(_hand_link(src, dst, grid, taken | mine | ends,
                                          _link_k(net, sk, tk)))
             held[(sk, tk)] = per[(sk, tk)] = got
             own.add((sk, tk))
@@ -1607,56 +1570,44 @@ def _direct_pairs_of(job):
     return []
 
 
-def _direct_plan(job, grid, ends):
-    """The direct hands of ``job`` (a hub net of machines): -> (plan, ridden, rest) or None for a
-    net of no such shape. ``plan``: the inserters laid, ``ridden``: the (driver, consumer) pairs a
-    hand another net laid already carries (``job.shared``), ``rest``: the NetJob of what is left
-    for a belt, or None when nothing is.
+def _link_job(job):
+    """(a LaneJob of ``job``'s ends for ``lanesearch._direct_links``, its drivers)."""
+    from . import lanesearch as ls
+    me = 1
+    goals = [ls.Fixed(f"g{i}", t, h, (ls.ANY, ls.ANY), nets={me})
+             for i, (t, h) in enumerate(job.goals)]
+    goals += [ls.Tap(key, rect, {me}) for key, rect in job.taps]
+    lj = ls.LaneJob([job.net], {me: [(t, h, (me, me)) for t, h in job.starts]},
+                    {me: list(job.sources)}, goals, hands=_HANDS[-1], arms=_ARMS,
+                    link_k=_link_ks(job), shared=set(job.shared), direct=True)
+    drivers = [("start", t, h, (me, me)) for t, h in job.starts] + \
+        [("source", key, rect) for key, rect in job.sources]
+    return lj, drivers
 
-    Every pair of one driver machine and a consumer machine (1.3), of several drivers and one
-    consumer (1.4), or (Rory 11-11) of several of each gets a hand when one fits. The netlist
-    asks that every driver reach every consumer (``connect``), so a belt is laid for the drivers
-    and consumers any pair of which no hand joins, and a hand between two of those is not laid
-    (the belt carries it). One driver and one consumer each side: as 1.3 and 1.4 laid them."""
-    shared = job.shared
-    if len(job.sources) == 1 and not job.starts and job.taps:
-        pairs = [(job.sources[0], t) for t in job.taps]
-    elif len(job.taps) == 1 and len(job.sources) > 1 and not job.starts and not job.goals:
-        pairs = [(s, job.taps[0]) for s in job.sources]
-    elif len(job.taps) > 1 and len(job.sources) > 1 and not job.starts and not job.goals \
-            and not job.drops:
-        pairs = [(s, t) for t in job.taps for s in job.sources]
-    else:
+
+def _direct_rest(job, grid, ends=()):
+    """The machine-to-machine links of ``job`` by the lane search's inserter move
+    (``lanesearch._direct_links``), for a net the lane search does not route itself (drills
+    until step 2.4) or where it found no route and the old engine lays the belt: -> (plan,
+    ridden, rest) or None where no link is laid. ``plan``: the inserters, ``ridden``: the
+    (driver, consumer) pairs a hand another net laid carries (``job.shared``), ``rest``: the
+    NetJob of the ends the belt still serves, or None."""
+    from . import lanesearch as ls
+    lj, drivers = _link_job(job)
+    got = ls._direct_links(grid, lj, 1, drivers, ends)
+    if got is None:
         return None
-    taken, hands, ridden = set(), {}, []
-    for (sk, src), (tk, dst) in pairs:
-        if (sk, tk) in shared:
-            ridden.append((sk, tk))
-            continue
-        got = _direct_link(src, dst, grid, taken | ends, _link_k(job.net, sk, tk))
-        if got:
-            hands[(sk, tk)] = got
-            taken |= _tiles_of(got)
-    if not hands and not ridden:
-        return None
-    joined = set(hands) | set(ridden)
-    rest_t = [t for t in job.taps if any((s[0], t[0]) not in joined for s in job.sources)]
-    rest_s = [s for s in job.sources if any((s[0], t[0]) not in joined for t in job.taps)]
-    # a pair both of whose ends the belt joins needs no hand of its own
-    keep = lambda p: not (p[0] in {s[0] for s in rest_s} and p[1] in {t[0] for t in rest_t})
-    plan = [h for p, got in hands.items() if keep(p) for h in got]
-    ridden = [p for p in ridden if keep(p)]
+    links, ridden, linked, left = got
+    plan = [ls.hand_plan(mv[:4]) for mv in links]
+    names = {i: g.name for i, g in enumerate(lj.goals)}
+    gone = {names[i] for i in linked}
+    rest_t = [t for t in job.taps if t[0] not in gone]
+    keys = {d[1] for d in left if d[0] == "source"}
     rest = None
-    if len(job.sources) == 1:
-        if rest_t or job.goals:
-            rest = NetJob(job.net, starts=list(job.starts), goals=list(job.goals), taps=rest_t,
-                          sources=list(job.sources), drops=dict(job.drops),
-                          owners=list(job.owners))
-    elif rest_s:
-        rest = NetJob(job.net, taps=rest_t, sources=rest_s, drops=dict(job.drops),
+    if rest_t or job.goals:
+        rest = NetJob(job.net, starts=list(job.starts), goals=list(job.goals), taps=rest_t,
+                      sources=[s for s in job.sources if s[0] in keys], drops=dict(job.drops),
                       owners=list(job.owners))
-    if not plan and not ridden:
-        return None
     return plan, ridden, rest
 
 
@@ -1717,38 +1668,42 @@ def _with_rider(e, net):
 
 
 def _hub_job(cat, job, blocked, spans, clear, box, limit):
-    """hub: merge every driver into a trunk, split it to every consumer. -> (plan, how).
+    """hub: a net of several drivers or consumers. -> (plan, how). A plain belt net is the lane
+    search's (``_lanes_first``), machine-to-machine links included (5.0 step 2: the inserter
+    move, the cheapest leg wherever it fits). A net the lane search does not take yet (drills,
+    ``_lane_na``) gets its links by the same move (``_direct_rest``), and the old engines lay the
+    belt for the rest.
 
     One machine driver (1.3, Rory 2026-10-20: a mall placed with care): every consumer machine
     standing next to it takes from it by an inserter of its own (a yellow belt assembler hands its
     belts to the underground, splitter and red belt assemblers beside it), and only the rest is
-    laid as a belt tree from the driver."""
-    grid = _Bounded(blocked, box, spans)
-    # 1.4.1 (the router review): a direct inserter never stands on the net's own belt ends, and
-    # when the belt tree for the consumers left can't get out (the direct inserters and other
-    # nets' claims took every side of the driver), the whole net is laid as a tree, as before 1.4
-    ends = set(job.ends())
-    # several machine drivers beside one consumer machine: each hands to it by an inserter of its
-    # own (1.4), and only the drivers left are laid as a belt tree into it; Rory 11-11: several of
-    # each, every pair a hand fits, and a pair another net's hand already joins (``job.shared``)
-    # is joined (``_direct_plan``)
+    laid as a belt tree from the driver; several drivers beside one consumer (1.4), several of
+    each (Rory 11-11), a pair another net's hand already joins (``job.shared``) rides it."""
     job.rode = []
-    got = _direct_plan(job, grid, ends)
-    if got is not None:
-        direct, ridden, sub = got
-        n = _direct_how(direct, ridden, job.shared)
-        if sub is None:
-            job.rode = ridden
-            return direct, n
-        taken = _tiles_of(direct)
-        if sub.mode == "hub":
-            plan, how = _hub_lanes(cat, sub, set(blocked) | taken, spans, clear, box, limit)
-        else:
-            plan, how = _tree_lanes(cat, sub, set(blocked) | taken, spans, clear, box, limit)
-        if plan is not None:
-            job.rode = ridden
-            return direct + plan, f"{n}, then {how}"
-    return _hub_lanes(cat, job, blocked, spans, clear, box, limit)
+    if LANE_HUB and not _lane_na(job):
+        return _hub_lanes(cat, job, blocked, spans, clear, box, limit)
+    return _old_with_links(cat, job, blocked, spans, clear, box, limit, _hub_search)
+
+
+def _old_with_links(cat, job, blocked, spans, clear, box, limit, old):
+    """The old engine ``old`` for ``job`` after its machine-to-machine links (``_direct_rest``):
+    the links, then the belt for the ends they leave apart. -> (plan, how)."""
+    grid = _Bounded(blocked, box, spans)
+    got = _direct_rest(job, grid, set(job.ends()))
+    if got is None:
+        return old(cat, job, blocked, spans, clear, box, limit)
+    direct, ridden, sub = got
+    n = _direct_how(direct, ridden, job.shared)
+    if sub is None:
+        job.rode = ridden
+        return direct, n
+    taken = _tiles_of(direct)
+    eng = _hub_search if sub.mode == "hub" else _tree_job
+    plan, how = eng(cat, sub, set(blocked) | taken, spans, clear, box, limit)
+    if plan is not None:
+        job.rode = ridden
+        return direct + plan, f"{n}, then {how}"
+    return old(cat, job, blocked, spans, clear, box, limit)
 
 
 #: 4.0 (PLAN-4.0 N, Rory 11-14: growth from the router itself): a plain net of several drivers
@@ -1838,6 +1793,11 @@ def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
     the separate ``_straight`` layer is gone), then as any other net. -> (plan, how)."""
     if not LANE_HUB or _lane_na(job):
         return old(cat, job, blocked, spans, clear, box, limit)
+    plain = old
+
+    def old(cat, job, blocked, spans, clear, box, limit):
+        # the old engine lays the belt after the search's machine-to-machine links
+        return _old_with_links(cat, job, blocked, spans, clear, box, limit, plain)
     if job.straight:
         for fit in (False, True):
             plan, why = _lane_job(cat, job, blocked, spans, box, limit, fit=fit, straight=True)
@@ -1905,7 +1865,9 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
                       for key, rect in job.taps]
             lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]},
                             {me: sources}, goals, hands=_HANDS[-1], no_stub=True,
-                            straight=straight, rounds=steinermod.IMPROVE)
+                            straight=straight, rounds=steinermod.IMPROVE, arms=_ARMS,
+                            link_k=_link_ks(job), shared=set(job.shared),
+                            direct=True)
             res = ls.route(grid, lj, limit=limit)
             met = res.trees[me].met()
             if not res.problems and len(met) == len(goals):
@@ -1918,6 +1880,11 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
         return None, why
     tree = _no_tails(res.trees[me], net)
     c = tree.counts()
+    links = [ls.hand_plan(mv[:4]) for mv in tree.links]
+    job.rode = list(tree.ridden)
+    direct = _direct_how(links, tree.ridden, job.shared) if links or tree.ridden else ""
+    if not tree.own() and not tree.taps and not tree.drops:
+        return tree.entities(net), direct
     joins = {}
     for s, mv in tree.succ.items():
         if mv[0] == "side" and tree.roots.get(s, ((), ("",)))[1][0] != "stub":
@@ -1928,11 +1895,11 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
         joins["drops onto the tree"] = attached
     said = ", ".join(f"{n} {w}" for w, n in joins.items())
     ins = len(tree.taps) + len(tree.drops)
-    return tree.entities(net), (
-        f"{c['belts']} belts, {c['undergrounds']} underground ends, {c['splitters']} splitters"
-        + (f", {ins} inserters" if ins else "")
-        + f", lane search ({job.drivers()} drivers on one tree" + (f": {said}" if said else "")
-        + (", straight" if straight else "") + ")")
+    text = (f"{c['belts']} belts, {c['undergrounds']} underground ends, {c['splitters']} splitters"
+            + (f", {ins} inserters" if ins else "")
+            + f", lane search ({job.drivers()} drivers on one tree" + (f": {said}" if said else "")
+            + (", straight" if straight else "") + ")")
+    return tree.entities(net), (f"{direct}, then {text}" if direct else text)
 
 
 def _hub_search(cat, job, blocked, spans, clear, box, limit, tap=TapSink):
@@ -3239,7 +3206,7 @@ class _Patch:
         grid, _others = self.grid(None)
         plan, taken = [], set()
         for d, m in drivers:
-            got = _direct_link(rects[d], machine[1], grid, taken, _link_k(m, d, machine[0]))
+            got = _hand_link(rects[d], machine[1], grid, taken, _link_k(m, d, machine[0]))
             if not got:
                 return None
             plan += [(g, m) for g in got]
@@ -3362,7 +3329,7 @@ class _Patch:
         grid, _others = self.grid(None)
         plan, taken = [], set()
         for c in consumers:
-            got = _direct_link(machine[1], rects[c], grid, taken, _link_k(m, machine[0], c))
+            got = _hand_link(machine[1], rects[c], grid, taken, _link_k(m, machine[0], c))
             if not got:
                 return None
             plan += got
