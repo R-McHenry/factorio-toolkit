@@ -656,7 +656,7 @@ ground reaches the kernel as before (`RouteCtx.softened`). `FK_NATIVE=check` on 
   own net is negotiated. 3 OK.
 - `tests/test_footprint.py`: `test_negotiate_keeps_off_too` lost the variable and holds that the
   net was negotiated. 29 OK.
-- `tests/test_layout.py`: `test_write_then_build` pinned `no negotiation record` after a
+- `tests/test_layout.py`: `test_write_round_trip_builds` pinned `no negotiation record` after a
   plain build; a plain build negotiates now, so it reads the record's line (`N tiles fought
   over in M negotiation rounds seed the price field`, or `no tile fought over`). `LoopTest`
   lost the variable. 22 of 23 OK; the one failure is `test_two_rounds_do_not_get_worse`, above.
