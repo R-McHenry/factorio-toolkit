@@ -146,6 +146,7 @@ class Tap:
                                           key=lambda n: armsmod.REACH.get(n, 1)))
             self.k = max([o.count for o in self.options] or [1])
         self._rings = None
+        self._far_now = None
         #: the finish, W11 (``Hosts``): {host tile: (hand name, hand key)} where a hand of
         #: another net already picks into this machine: the net's item aboard on that tile is
         #: served by it (the shared hand), and it counts as one of the machine's hands
@@ -223,6 +224,18 @@ class Tap:
         """Has an option a long hand (a hand of the far row)?"""
         return self.options is not None and any(
             armsmod.REACH.get(t, 1) == 2 for t in self.inserters)
+
+    def far_now(self):
+        """Is one long hand alone an option? Then a long hand carries all the machine asks (its
+        flow is at most a long hand's rate, or the design asks no rate of it: a mall's maker),
+        and the long hand is priced against the short one and the belts a short one would cost
+        in one search, whatever ``LaneJob.far_last`` says: short hands first is for the machine
+        a long hand would leave short."""
+        if self._far_now is None:
+            self._far_now = self.options is not None and any(
+                len(o.hands) == 1 and o.hands[0][1] == 1
+                and armsmod.REACH.get(o.hands[0][0], 1) == 2 for o in self.options)
+        return self._far_now
 
     def want(self, have, far=True):
         """What ``have`` still lacks, per option it can still become, cheapest first: [(lack
@@ -338,6 +351,12 @@ class Put:
 
     def done(self, have):
         return any(all(have.get(n, 0) >= c for n, c in o.hands) for o in self.options)
+
+    def far_now(self):
+        """Is one long hand alone an option (as ``Tap.far_now``: a long hand carries all the
+        machine puts out)? Then its drop is offered every hand at once, each at its price."""
+        return any(len(o.hands) == 1 and o.hands[0][1] == 1
+                   and armsmod.REACH.get(o.hands[0][0], 1) == 2 for o in self.options)
 
     def offers(self, have):
         """{hand name: price} the hands the next drop may be: each at its own price, plus what
@@ -517,7 +536,11 @@ class LaneJob:
         #: 5.0 step 2.3: a leg is searched with the short hands first, and with the long ones
         #: too only where no short one routes (Rory's rule: fast ones; a hand of the far row
         #: where the near row does not carry the flow or does not fit); False: every hand an
-        #: option names in one search, each at its price
+        #: option names in one search, each at its price. The finish, target 3: short first
+        #: holds for the machine one long hand would leave short; a machine one long hand
+        #: serves (``Tap.far_now``, ``Put.far_now``) has it priced against the short one and
+        #: the belts in one search either way (short first at any belt price laid a belt
+        #: round a machine row where a long hand over the belt already there did it)
         self.far_last = bool(far_last)
         #: 5.0 step 2.3: {source key: Put} a driver machine's hand options: it gets drops until
         #: one is whole, and with ``cap`` (one lane's items/s) its second and later drops go
@@ -2007,7 +2030,7 @@ def _tap_goal(sp, i, path6):
     if ex and sp.tree.grid.blocked(front):
         return None
     path4 = [p[:4] for p in path6]
-    got = g.pick(path4, sp.tree, sp.have.get(i), far=sp.far)
+    got = g.pick(path4, sp.tree, sp.have.get(i), far=sp.far or g.far_now())
     return None if got is None else float(got[2])
 
 
@@ -2363,7 +2386,7 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
             # see taken (bench mall_cell's cue: ki's tap "met" with no inserter laid)
             goal = sp.goals[got[1]] if got[1] >= 0 else None
             picked = goal.pick([p[:4] for p, _m in path], sp.tree, sp.have.get(got[1]),
-                               far=sp.far) if isinstance(goal, Tap) else None
+                               far=sp.far or goal.far_now()) if isinstance(goal, Tap) else None
             return held in tiles or also in tiles or \
                 bool(picked and {held, also} & {g[0] for g in picked[0]})
         return False
@@ -2897,7 +2920,7 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
         elif isinstance(goal, Way):
             pass                           # the tree goes on from here (a leaf)
         elif (end[0], end[1]) not in (tapped or {}).get(goal_i, ()):
-            got = goal.pick([p[:4] for p, _h in path], t, far=far)
+            got = goal.pick([p[:4] for p, _h in path], t, far=far or goal.far_now())
             if got is None:
                 return None        # 5.0: its hands no longer fit (a drop took a tile)
             t.touch()
@@ -3397,8 +3420,11 @@ SPLIT_TRIES = 6
 def _far_rungs(job, goals, targets):
     """The tries of one leg towards ``targets``: (False, True), without long hands and then
     with them, where the job takes the short hands first (``LaneJob.far_last``) and a target
-    machine has an option with a long hand; else (True,)."""
-    if job.far_last and any(isinstance(goals[i], Tap) and goals[i].far_types() for i in targets):
+    machine has an option with a long hand that one long hand alone does not carry; else
+    (True,). A machine one long hand serves (``Tap.far_now``) takes one on either try, at its
+    price against the short hand's and the belts'."""
+    if job.far_last and any(isinstance(goals[i], Tap) and goals[i].far_types()
+                            and not goals[i].far_now() for i in targets):
         return (False, True)
     return (True,)
 
@@ -3704,9 +3730,11 @@ def _offers(tree, job, drv):
     hands = tuple(sorted(offers, key=lambda n: (armsmod.REACH.get(n, 1), n)))
     short = tuple(n for n in hands if armsmod.REACH.get(n, 1) == 1)
     # the short hands first, the long ones too where no short one routes (``far_last``); a
-    # driver in ``hands_of`` is offered every hand at once, each at its price (as ``rungs``)
+    # driver in ``hands_of`` is offered every hand at once, each at its price (as ``rungs``),
+    # and so is one a long hand alone serves (``Put.far_now``)
     return ([short, hands] if job.far_last and short and short != hands
-            and drv[1] not in job.hands_of else [hands]), offers
+            and drv[1] not in job.hands_of and not job.puts[drv[1]].far_now()
+            else [hands]), offers
 
 
 def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):

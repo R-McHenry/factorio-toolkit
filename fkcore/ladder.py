@@ -80,7 +80,9 @@ def _hands_default():
     # 5.0 step 2.3: the far row's mode is "last": a leg is searched with the short hands first
     # and takes a long one only where no short one routes (Rory's rule, "fast ones";
     # ``LaneJob.far_last``). "auto" prices both in one search (``long_tap`` against ``tap``),
-    # "off" lays no long hand
+    # "off" lays no long hand. In "last" too, a machine one long hand serves (its flow at
+    # most a long hand's rate, or no rate asked of it) has both priced in one search
+    # (``lanesearch.Tap.far_now``): short first is for the machine a long hand leaves short
     return Settings(far=Choice("last"))
 
 

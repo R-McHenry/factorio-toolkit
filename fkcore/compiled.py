@@ -112,8 +112,12 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: (no rung is climbed for a chest with too few sides); 5.0-w16.9: a through belt a cell's
 #: machines add to (a stack cell's pass-through port) is kept off the lane they drop on where
 #: the two together are more than one lane carries: the machines' tree first, the belt end
-#: side-loaded onto its other lane (plastic-cell's four cells put 8/s on one 7.5/s lane)
-ROUTER = "5.0-w16.9"
+#: side-loaded onto its other lane (plastic-cell's four cells put 8/s on one 7.5/s lane);
+#: 5.0-w16.10: a machine one long hand serves (its flow at most a long hand's rate, or no rate
+#: asked of it) has the long hand priced against the short one and the belts in one search,
+#: consumer and driver alike; short hands first is kept for the machine a long hand would
+#: leave short (compact-mall's iron ran round both machine rows for 22 fast hands)
+ROUTER = "5.0-w16.10"
 
 
 def store_dir(out):
