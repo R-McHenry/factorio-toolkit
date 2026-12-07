@@ -538,3 +538,144 @@ capacity".
 
 **By kind:** 9 want a second (or faster) hand, 2 a parallel belt or a red one, 9 the other lane
 (8 of them whose lane runs full of other items), 4 were not looked into (one test). 24 in all: 3 bench, 21 tally.
+
+
+## Step 2.3b to 2.3e: inserter options in the search (12-06, `claude/router50-step2c`)
+
+Branch `claude/router50-step2c`, cut from main `5d9bf03`. Router `5.0-step2.3`, kernel 0.5.4.
+Not merged, not pushed.
+
+### What is in
+
+- **(b) The option list per machine end.** `route._end_options` gives every machine end of a
+  plain belt net its `handopts.options` (flow from `_NEED`, rates and prices of the hands the
+  router lays, the room of the machine's two rings). `lanesearch.Tap` takes the list, `Put`
+  the same for a source machine's drops. An end is met when one option's hands are laid.
+  - Hands are laid a leg at a time (`_fill` goes on from the tree's leaves, then by splits).
+    Which option, tile, near or far row, side and type are the search's.
+  - A tap hit is priced: the option's remaining price less the cheapest still-open option's.
+    0 ends the leg as before; more goes on the heap as a terminal entry. Python `_leg_py` and
+    the kernel's `lane_astar` (0.5.4) both do it. `FK_NATIVE=check` over nine modules (135
+    tests) agrees.
+  - `route.SETTINGS` far-row mode is "last": a leg tries the short hands first and a long one
+    only where no short one routes. "auto" prices both in one search, "off" lays none.
+  - `_link_k` and `_tap_counts` count by handopts. The lane search has no cap; `TAPS_MAX`
+    still caps the old engines. `_sizing_hand` stays as the rate of the short hand (the
+    `hands` step sets each rung after routing).
+  - `SETTINGS` is in the compile-store key when it is not the default.
+- **(c) The perimeter.** `route._leave` keeps ring tiles for the nets on the same machine
+  that are not laid yet, by arithmetic (their cheapest option's near and far counts). A net
+  that cannot fit otherwise takes them and its line says so. This stands in until step 4's
+  negotiation prices those tiles. No order guard between nets.
+- **(d) Partial sets.** Where no option fits, every hand that fits is laid and the net's
+  line says what they carry, the cheapest option that would have met the flow, and what
+  stands on the rings. Example: `short: a/m0 gets 9.43/s of 10.00/s by 11 inserter; 2 inserter
+  + 7 long-handed-inserter would meet it; blocked: of its 12 near tiles 11 by this net's own
+  belt and hands, 1 by the ground or other nets; ...`.
+- **(e) Both lanes.** A source's drops spread over both lanes where one lane cannot take its
+  flow (`LaneTree.src_loads`, `_full_lanes`). `CircuitRowTest`'s cables now ride both lanes.
+- **`_lane_later`, narrowed.** One reason is left: a 1x1 source of several hands. The hub
+  can tunnel under the chest and the lane search cannot (bench `green_cell` `cu` boxed in
+  `gc` without it). Both engines are asked and the plan with more hands, then the cheaper,
+  is kept. The 1x1 sink reason no longer held on the bench and is gone.
+
+### Rory's two extremes
+
+A 3x3 landfill assembler, flow set by its box (`tests/test_hand_options.py`):
+
+| Hands the force has | Flow | Laid on the assembler |
+|---|---|---|
+| fast | 10/s | 4 fast, near |
+| plain inserter (pinned) | 9.4/s | 11 near, the 12th near tile the landfill's own hand: the ring |
+| plain inserter (pinned) | 12/s | 10 near plain + 2 long-handed (1 near, 1 far); 10.97/s, reported short |
+| plain, far row off | 12/s | 11 near plain, no long hand |
+
+### Measures
+
+**Suite** (38 router modules, one process, kernel): 454 tests green, 4 expected failures
+(446 on main plus the 8 new), 105 to 175 s by machine load.
+
+**Bench** (`--short`, against `route_bench-bea9cf7.json`): 17 of 17 routed, 11 of 17 at full
+rate (10 before). Router-bound shortfalls 3 -> 1. Total 2.7 -> 2.4 to 2.8 s. 7 jobs changed:
+
+| Job | Change |
+|---|---|
+| `crossing` | too-thin -> ok; `cu` shortfall gone; 160b 10u 11i -> 162b 10u 12i; `cu`, `fe` hub -> lane search |
+| `alongside` | `cu` shortfall gone, `fe` stays (1 of 2 fast hands: "the next hand has no way out"); 33b 2u 6i -> 34b 2u 7i |
+| `fan_out` | 32b 2u 0s 6i -> 32b 0u 1s 6i; hub -> lane search |
+| `many_to_one` | 29b 2u 6i -> 31b 0u 6i; hub -> lane search |
+| `green_cell` | `cu` steiner reverse -> lane search |
+| `furnace_column` | `plates` steiner forward -> lane search |
+| `module_8ports` | `a1` steiner reverse -> lane search; `m/k` hub -> lane search |
+
+**Tally** (`--short`, against `route_engines-bea9cf7.json`): 13 nets changed engine, all to
+the lane search. Lane search 307 -> 320, steiner forward 6 -> 1, steiner reverse 10 -> 5,
+"lane search (fit)" 3 -> 0. 47 of 82 builds at full rate, as before. Design-bound 115 -> 113,
+router-bound 21 -> 20: `red-chain` `chain/cua/2/o` (a lane asked 12 of 7.5) is at full rate
+now, and `cua/3` and `cua/4` behind it. 53.9 -> 67.5 s, of which the judge 28.4 -> 30.2 s, so
+routing went from about 25 to about 37 s.
+
+**The 9 shortfalls that wanted a second or faster hand: 2 gone, 1 better, 6 left.**
+
+| Shortfall | Now |
+|---|---|
+| bench `crossing` `cu` | gone |
+| bench `alongside` `cu` | gone |
+| bench `alongside` `fe` | left: 2.5 of 5/s, the second hand has no way out |
+| `plastic-cell` `plastic` | better: 4.8 -> 7.5 of 8/s. Four hands are laid; 7.5 is one lane of the belt |
+| `beacon-cells` `g` | left: 5.12 of 5.65. The box's option (3 fast) is laid; not looked into further |
+| `belt-switch` `take` | left: no flow is known at that end, so one hand |
+| `gleba-iron` `sk/s` | left: no flow is known at that end, so one hand |
+| `bus4ribs` `rib3/fe` | left: a 1x1 chest; 3 of 4 fast hands fit, and the line says so |
+| `shape` `m/fe` | left: the tally judges `feed`'s hand at the plain inserter's 0.86/s; a direct route lays two fast hands. Not looked into further |
+
+### Tests changed, and why
+
+- `test_hand_sizing.BulkTest.test_a_link_takes_more_than_three_hands`: `_link_k("x",
+  need=40.0)` is 16, was 6. The count is the cheapest option's and has no cap of its own.
+- `test_hand_sizing.ResearchedHandsTest`: 7 fast hands at hand 1, was 6. The provider chest
+  now gets a hand on each of its four sides (the belt goes round it); the requester still
+  fits three at the plot's edge, so the too-thin check stands.
+- `test_hand_sizing.SizingTest.test_a_unit_stored_at_one_hand_a_link_is_laid_again`: the
+  test's "one hand a link" build patched `TAPS_MAX` to 1, which no longer limits the lane
+  search. It now also patches `SETTINGS` to a count of 1. The assertions are unchanged.
+- `test_routed.CircuitRowTest.test_more_hand_lifts_it`: 3.0 circuits/s and no check, was 2.5
+  and one "yellow lanes carry 7.50/s" check. That is (e): the chest's cables on both lanes.
+- New `tests/test_hand_options.py`, 8 tests: the table above, the same hands off a net and
+  off a belt port, the ring tile kept for the other net, the partial set's line.
+- Mall links: `test_route.SeveralDriversTest` and `test_hand_sizing.MallTest` are green
+  unchanged.
+
+### Not done, and limits
+
+- **The far row is not searched jointly by default.** With "auto" the long hand at 2.5
+  against the fast one at 2.0 was chosen where a fast one would route a little further on
+  (sushi, coupling and split-lane tests). "last" keeps Rory's "fast ones" rule per leg.
+- **The partial set is greedy.** Short hands first, then long ones where they fit. At 12/s
+  in plain inserters 5 long + 7 near would carry 12.0/s on paper; the search laid 10 + 2.
+- **`handopts.room_of` is optimistic.** It counts 12 near and 12 far tiles, but a near
+  hand's belt stands where the far hand would, so the options name sets no layout holds
+  (the "would meet it" in the line above is one).
+- **A consumer's flow is what the machine can take**, not what the net delivers (the 3.0
+  sizing rule: a shortage upstream never shrinks a hand). The landfill assembler on a 10/s
+  supply with nothing bounding it downstream is asked 50/s and gets every hand that fits
+  (11 fast). It is the same however the assembler is written, which was the measure; whether
+  the supply should cap it is a call for the plan.
+- **`Stack<cell=AsmCell1>` and `AsmRow` forms of the landfill case have no test.** The first
+  is bounded by its 7x3 frame, the second lays its own feeder outside the router.
+- **`lane.rs` mirrors only the priced tap hit.** The fill, the options and the lane spread
+  are Python.
+- **Routing in the tally is about 45% slower** (25 -> 37 s): more legs a net, and both
+  engines asked for 1x1 sources of several hands.
+
+### Seen on the way
+
+- `tests.test_compile_once`'s two twin tests fail when `out/frames.json` beside the working
+  directory was left by a run of `tests.test_compile_once` alone and `test_bob_inserters`
+  runs first. The same happens at `5d9bf03` without this branch; main `2feae90` does not
+  show it. With the file removed, or left by a full run, the suite is green.
+- Under `FK_NATIVE=check`, `test_route_cost.RouteLayout.test_redgreen_dear_belts` fails
+  (299 placements against a bound of 293.6) on main too.
+- `tools/shortfall.py` crashed on a verdict resolved upstream with no number; fixed.
+  `tools/route_engines.py` names the lane search where both engines were asked and its plan
+  was kept.
