@@ -538,3 +538,49 @@ capacity".
 
 **By kind:** 9 want a second (or faster) hand, 2 a parallel belt or a red one, 9 the other lane
 (8 of them whose lane runs full of other items), 4 were not looked into (one test). 24 in all: 3 bench, 21 tally.
+
+## Review fixes (claude/router50-reviewfix, from 5d9bf03)
+
+An independent review of the merged 5.0 work found nine defects. Each has a test that fails on
+5d9bf03 and passes here: `tests/test_lane_reroute.py` and `tests/test_route_review50.py`.
+
+1. **A driver's hand was left over nothing.** `_detach_driver` took up a driver's belt that a
+   later driver's hand dropped onto (`drop_attach` adds a drop and no states), and `propagate()`
+   skipped a drop onto a tile with no state. Now the detach refuses when another driver's drop
+   lands on its tiles, and `propagate()` fails a drop onto no belt, splitter or host tile, so
+   no path can return such a tree. Tests: the four fuzz seeds that did it (228, 501, 679, 1039),
+   about 4 s of fresh random jobs, and a direct `propagate` check.
+2. **Paired pairs refused under carry prices or drills** (`_lane_na`). The lane job cannot take
+   a drill's fixed drop tile yet (step 2.4), so the 4.3.0 path is kept for these: `_paired_old`
+   lays `_straight_belt` (4.3.0's `_straight`, its hands now by `lanesearch.hand_link`), else,
+   with no machine on the way, routes one plain net through `_route_in`. Test: test_pair_ports'
+   PAIR with `costs={"carry": 3.0}` fails nothing (on 5d9bf03 it failed `ta|tb` and
+   `arm/na|arm/nb`).
+3. **Drills got machine-to-machine links.** `_link_job` now gives a drill whose `_Drop.hand` is
+   False (a mining drill) as a `drop` driver: never a link's, and it keeps every consumer on the
+   belt. A recycler, whose drop a hand may empty, still links. This covers the one-drill and
+   several-drills-one-consumer shapes too, which linked from a drill before 5.0 as well. Test:
+   two drills and two consumers get belts on both drop tiles, and no inserter picks from a drill.
+4. **The fit ladder.** `_fit_ladder` caps each machine on its own. One machine at a time steps
+   down to one, the tightest first (least free side tiles for what it asks). Test: a driver with
+   room for one hand leaves the consumer its 3 hands; on 5d9bf03 it got 1.
+5. **Straight nets off the lane path.** When `_lane_na` or FK_LANE_HUB=0 keeps a straight net
+   from the lane job, `_route_in` tries `_straight_belt` first, as 4.3.0 did. The last-resort
+   straight belt for a one-start one-goal net, after every search fails, is back. Tests: LINE's
+   cells with the lane hub off lay "a straight belt", and the last resort with the old engine
+   stubbed out.
+6. **compiled.ROUTER** is now `5.0-review`. Step 2.2's links (e1ec3c2) and these fixes change
+   what is laid.
+7. **`stem(skip)`** takes the states of `also` (a second machine's tap met on a state) as ends
+   too. Test: a hand-built tree, with both meeting orders.
+8. **`_paired` ground.** It takes `promoted` and `soft`: blocked less promoted, and the lane job
+   runs under `soft_ground` like `_route_in`'s search. Test: a spy on `_lane_job`.
+9. **Links across a pair's nets.** `_paired` runs the lane job with `direct=False`, a new
+   `_lane_job` argument, so no link joins a left driver to a right-only consumer. 4.3.0 laid no
+   links for a paired pair either. Test: the pair from the finding gets no S-to-T2 hand.
+
+**Checks:** 561 router-module tests pass in one process (4 expected failures), and the new
+tests pass with FK_NATIVE=check. The tally shows 0 nets changed against both 5d9bf03 and the
+bea9cf7 baseline. The bench shows 0 jobs changed, total 2.7 s (bea9cf7 2.7 s, 5d9bf03 3.0 s
+measured back to back), and no job slowed past 1.1x. None of the default sets has one of these
+shapes, so no new baseline is written.
