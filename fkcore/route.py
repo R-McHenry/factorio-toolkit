@@ -1813,7 +1813,8 @@ def _lanes_first(cat, job, blocked, spans, clear, box, limit, old):
                 return plan, why
         if job.straight == STRAIGHT_NET:
             # 5.0 (D4): the source says straight, so no other shape is tried
-            return None, f"no straight route (net {job.net} straight): {why}"
+            return None, (f"no straight route (net {job.net} straight)"
+                          + (f": {why}" if why else ""))
     how = None
     if _lane_later(job):
         plan, how = old(cat, job, blocked, spans, clear, box, limit)
@@ -2562,12 +2563,27 @@ def _guarded(cat, job, ents, frames, js, box, limit, terrain):
 
 # -- the judge ------------------------------------------------------------------------------------
 _ORDER_WHY = "its underground "      # _judge's ug-order reason: the one fault a route may keep
+_LINE = ("transport-belt", "underground-belt", "splitter")    # what a straight net's line is of
+
+
+def _turns(ents):
+    """The headings of the belts, tunnels and splitters among ``ents``, when they are more than
+    one: the route has a turn. A net the source declares straight (5.0, D4) has none, whoever
+    laid its carriers (the search, a seed, a held or manual net file, an earlier build)."""
+    dirs = sorted({e.dir for e in ents if e.dir is not None and e.name.endswith(_LINE)})
+    return dirs if len(dirs) > 1 else []
+
+
+def _bent_why(net, dirs):
+    return (f"its route has a turn (net {net} straight): its belts run "
+            f"{len(dirs)} ways ({', '.join(fkpmod.DIRS[d] for d in dirs)})")
 
 
 def _judge(flat, lay, cat, mine, js):
     """{net: (reason, tiles at fault)} for the nets in ``mine`` (routed this run, in routing
     order) whose route leaks, or leaves a pair of its placed ends apart, by ``fkcore.connect``. A
-    SPILL between two routes is the later one's fault."""
+    SPILL between two routes is the later one's fault. A net the source declares straight
+    (``STRAIGHT_NET``) whose route has a turn is at fault too, with no tile to go round."""
     rep = connectmod.connect(lay, cat, connectmod.endpoints(flat), _ports(flat), modes=False)
     g = rep.graph
     out = {}
@@ -2598,6 +2614,15 @@ def _judge(flat, lay, cat, mine, js):
             f"{_ORDER_WHY}{key} faces {other} within reach, the same kind of end: built "
             f"before the ends between them, the two link and the game turns one round", set()))
         tiles |= set(g.nodes[key].tiles)
+    line = {name: [] for name in mine if js[name].straight == STRAIGHT_NET and name not in out}
+    if line:
+        for e in lay.entities.values():
+            if e.owner[1:] in line and e.owner.startswith("~"):
+                line[e.owner[1:]].append(e)
+        for name, ents in line.items():
+            dirs = _turns(ents)
+            if dirs:
+                out[name] = (_bent_why(name, dirs), set())
     for name in mine:
         rs = [rep.nets[n] for n in fkpmod.net_names(name) if n in rep.nets]   # a pair: both
         if not rs or name in out:
@@ -3496,7 +3521,7 @@ def _patch_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain
 
 
 def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net_frames=None,
-              hold=True, keep_all=frozenset(), stale=None):
+              hold=True, keep_all=frozenset(), stale=None, planted=frozenset()):
     """The committed routes of ``patch`` ({net: carriers}: nets none of whose ends moved) on
     ``new``, judged against the netlist as it is now (``fkcore.connect``). A route that joins
     every driver of its net to every consumer, leaks nowhere and has no carrier that serves no
@@ -3514,7 +3539,16 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
     ``keep_all`` (67-router-keep R4, ``route --keep standing``): the nets whose committed route is
     never laid again whole. A fluid route that no longer serves, and a belt route the patch can't mend, stand as
     they are (what is left of them on free ground) and their nets fail, held; ``--again`` (``fk
-    build --reroute``) is the way to lay one anew."""
+    build --reroute``) is the way to lay one anew.
+
+    ``planted`` (5.0 step 6): the nets whose carriers were on ``new`` before this (a held or
+    manual net file's). A leak between one of them and a committed route is the planted one's
+    fault, as the route step's judge of them says after (``_route_layout``): the committed route
+    stands. Until this the committed route was the one found faulty, routed again and refused
+    (its own tiles were not at fault), and the planted net was counted as standing whole.
+
+    A committed route with a turn, of a net the source now declares straight (D4), is laid
+    again whole (never patched: a patch keeps the turn)."""
     keep_held = hold
     table = connectmod.endpoints(flat)
     # FRICTION 11-11 (the bootstrap stages): a committed carrier on a tile the terrain now blocks
@@ -3535,10 +3569,16 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
     g = connectmod.graph(new, cat, _ports(flat))
     rep = connectmod.connect(g, cat, table)
     first_leak = {}                  # 54-presearch: carrier key -> its first leak (report order)
+    def planted_end(key):
+        owner = key.rsplit("/", 1)[0]
+        return owner.startswith("~") and owner[1:] in planted
+
     for i, lk in enumerate(rep.leaks):
+        if planted and (planted_end(lk.src) or planted_end(lk.dst)):
+            continue                 # the planted net's fault, judged with the planted nets
         first_leak.setdefault(lk.src, i)
         first_leak.setdefault(lk.dst, i)
-    faulty = {}
+    faulty, bent = {}, set()
     for net in sorted(patch):
         by_key = {e.key: e for e in patch[net]}
         keys = set(by_key)
@@ -3561,7 +3601,11 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
         idle = [] if js[net].fluid else sorted((k for k in keys - served
                                                 if not _is_stub(by_key[k])),
                                                key=fkpmod.natural_key)
-        if net in on_ground:
+        turns = _turns(patch[net]) if js[net].straight == STRAIGHT_NET else []
+        if turns:
+            bent.add(net)
+            faulty[net] = "its committed route: " + _bent_why(net, turns)[len("its route "):]
+        elif net in on_ground:
             off = on_ground[net]
             faulty[net] = (f"{len(off)} of its committed carriers stood on ground the terrain "
                            f"blocks ({off[0]}{' ...' if len(off) > 1 else ''}): taken up")
@@ -3636,7 +3680,10 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
         if net in keep_all and js[net].fluid and not js[net].skip:
             keep_standing(net, old, faulty[net])
             continue
-        if js[net].fluid or js[net].skip:
+        if net in bent and net in keep_all:
+            keep_standing(net, old, faulty[net])
+            continue
+        if js[net].fluid or js[net].skip or net in bent:
             again[net] = faulty[net]
             continue
         # the routes still waiting for their patch stand in the way, as their carriers may stay
@@ -4613,9 +4660,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     5.0 (PLAN-ROUTER step 6, one contract): a net whose carriers are in ``lay`` already (a held
     or manual net file's, a route outside ``route --area``) is not searched, and it is judged
     as a route laid this run is (``_judge``: it joins its placed ends, leaks into no other net,
-    its underground ends pair). One at fault fails with the judge's reason, its carriers
-    standing as they are. ``manual``: the nets whose net file leaves them to the player
-    (``status: manual``), reported as the ones ``skip`` names are.
+    its underground ends pair, it has no turn where the source says ``straight``). One at fault
+    fails with the judge's reason, its carriers standing as they are; a leak between it and a
+    committed route (``patch``) is its fault, and the committed route stands. ``manual``: the
+    nets whose net file leaves them to the player (``status: manual``, with carriers or none
+    yet), reported as the ones ``skip`` names are and never searched.
 
     The nets route per compile unit (PLAN-3.0 §4): each sealed module's own nets on their own,
     innermost first, then the rest. FK_NEGOTIATE=1 (3.0.1): a unit's nets are negotiated
@@ -4758,7 +4807,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         standing, patched, again, held = _standing(flat, base, cat, js, patch, frames, box, limit,
                                                    terrain, set().union(*claims.values()),
                                                    net_frames, hold=retry != "always",
-                                                   keep_all=keep, stale=stale)
+                                                   keep_all=keep, stale=stale,
+                                                   planted=frozenset(have))
         todo += [n for n in again if js[n].skip is None and not js[n].fluid]
     # 5.0 step 6: a net left to the player (route --skip, or its net file says manual) whose
     # carriers are on the layout is manual still, not kept: laid as they are and judged

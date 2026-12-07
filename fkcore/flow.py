@@ -1116,7 +1116,9 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=()):
             by_owner.setdefault(e.owner[1:], []).append(e)
     kept, routed = set(r.kept) | set(stood), set(r.routed)
     now = design.read_all(ctx.out, factory)
-    manual = {n for n, rec in now.items() if rec["status"] == "manual" and rec["ents"]}
+    # a manual file with no carriers yet is the player's too: the net is left to them, not routed
+    manual = {n for n, rec in now.items() if rec["status"] == "manual"
+              and (rec["ents"] or n not in by_owner)}
 
     def word_of(net):
         return any(m in said for m in fkp.net_names(net) or [net])
@@ -1563,8 +1565,11 @@ def s_route(ctx, args):
                 again[net] = "unrouted by you (fk unroute)"
         recs, said = _source_holds(flat, recs)
         lay, held, held_lines = _held_nets(ctx, flat, lay, recs)
-        yours = sorted(n for n in held if recs[n]["status"] == "manual")
-        for net in held:
+        # a manual file with no carriers leaves its net to the player as well: nothing of it is
+        # laid, searched or kept from the committed .fkp
+        yours = sorted(n for n, rec in recs.items() if rec["status"] == "manual"
+                       and all(m in flat.nets for m in fkp.net_names(n) or [n]))
+        for net in [*held, *yours]:
             pinned.pop(net, None)
             again.pop(net, None)
         lines += [f"{factory}: {line}" for line in held_lines]

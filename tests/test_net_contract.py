@@ -287,6 +287,137 @@ class PlantedManualWholeTest(_Planted):
                          ("manual", len(self.planted)))
 
 
+def _side_load(out, net, onto):
+    """One more belt for ``net`` on a free tile, pointing into the side of a belt of ``onto``'s
+    route: the leak a hand edit makes. -> the belt (key ``~net/zz9``)."""
+    import dataclasses
+    recs = design.read_all(out, "main")
+    taken = {t for e in design.layout(out, "main").entities.values()
+             for t in fkp.tiles_of(CAT, e)}
+    like = next(e for e in recs[net]["ents"] if e.name == "transport-belt")
+    step = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
+    for b in recs[onto]["ents"]:
+        if b.name != "transport-belt":
+            continue
+        fx, fy = step[b.dir]
+        for d, (dx, dy) in step.items():
+            tile = (int(b.x) - dx, int(b.y) - dy)
+            if (dx, dy) in ((fx, fy), (-fx, -fy)) or tile in taken:
+                continue
+            return dataclasses.replace(like, key=f"~{net}/zz9", x=tile[0] + 0.5,
+                                       y=tile[1] + 0.5, dir=d, attrs=dict(like.attrs))
+    raise AssertionError(f"no free tile beside a belt of {onto}")
+
+
+class PlantedHeldLeakTest(_Planted):
+    """A held route that is whole and has one belt more, side-loading net belt's route: the leak
+    is the held net's fault. Before the fix the route step failed net belt (its committed route
+    "would SPILL", routed again and refused, its file unrouted) and counted gear as standing."""
+    status = "held"
+
+    @classmethod
+    def plant(cls):
+        gear = design.read_all(cls.out, "main")["gear"]
+        cls.planted = list(gear["ents"]) + [_side_load(cls.out, "gear", "belt")]
+        design.write_net(cls.out, "main", "gear", cls.status, cls.planted)
+
+    def test_the_leak_is_the_planted_nets_fault(self):
+        self.assert_route_step_reports()
+        self.assertRegex(self.route_txt, r"FAILED\s+gear: its route would SPILL: ~gear/zz9")
+        self.assertIn("would SPILL", self.rec["why"])
+        self.assertEqual((self.rec["status"], len(self.rec["ents"])),
+                         (self.status, len(self.planted)))
+
+    def test_the_net_it_leaks_into_stands(self):
+        self.assertRegex(self.route_txt, r"kept\s+belt:")
+        self.assertNotRegex(self.route_txt, r"(FAILED|stale|standing)\s+belt:")
+        self.assertIn(" 11 kept", self.route_txt)
+        belt = design.read_all(self.out, "main")["belt"]
+        self.assertEqual((belt["status"], belt["why"]), ("kept", ""))
+
+    def test_report_checks_names_the_same_net(self):
+        self.assertRegex(self.checks_txt, r"SPILL main net gear: ~gear/zz9")
+
+
+class PlantedManualLeakTest(PlantedHeldLeakTest):
+    """The same leak from a manual net file (no ``--skip``): the net's one line says FAILED."""
+    status = "manual"
+
+    def test_the_leak_is_the_planted_nets_fault(self):
+        self.assertRegex(self.route_txt,
+                         r"manual    gear: its net file leaves it to you \(status: manual\); "
+                         r"FAILED: its route would SPILL: ~gear/zz9")
+        self.assertNotIn("your carriers stand and join its ends", self.route_txt)
+        self.assertRegex(self.route_txt, r"main: \d+ routed, \d+ kept .*, 1 failed")
+        self.assertIn("would SPILL", self.rec["why"])
+        self.assertEqual((self.rec["status"], len(self.rec["ents"])),
+                         (self.status, len(self.planted)))
+
+
+class ManualFileTest(_Game):
+    """A net file that says ``manual`` leaves its net to the player whether it has carriers yet
+    or not, with no ``route --skip`` in the build script: nothing is searched for the net, and
+    the file stays as it is (it was ignored, the net routed and the file rewritten ``routed``)."""
+
+    def test_a_manual_file_with_no_carriers_leaves_the_net_to_you(self):
+        self.build(to="write_layout")
+        self.edit("gear", "manual", [])
+        self.build(to="report_checks")
+        route_txt = self.read("out/route.txt")
+        self.assertIn("manual    gear: its net file leaves it to you (status: manual)", route_txt)
+        self.assertIn("0 routed, 11 kept", route_txt)
+        rec = design.read_all(self.out, "main").get("gear")
+        self.assertIsNotNone(rec, "gear's manual net file was deleted by the build")
+        self.assertEqual((rec["status"], rec["ents"]), ("manual", []))
+        self.assertRegex(self.read("out/report_checks.txt"), r"no-route main net gear:|"
+                         r"main: 12 nets: 11 connected, \d+ open, 1 unrouted")
+        # and the next build still leaves it
+        self.build(to="route")
+        self.assertEqual(design.read_all(self.out, "main")["gear"]["status"], "manual")
+
+
+class StraightStandingTest(_Game):
+    """``straight`` on the line of a net whose route already stands: the word is judged on the
+    carriers that stand, not only where the net is searched. It was reported kept, bent."""
+
+    def say(self, words):
+        path = os.path.join(self.dir, "main.fk")
+        text = self.read("main.fk")
+        self.assertIn("net gear:   gears", text)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text.replace("net gear:   gears", f"net gear {words}: gears"))
+
+    def bent(self):
+        return len({e.dir for e in design.read_all(self.out, "main")["gear"]["ents"]
+                    if e.name in ("transport-belt", "underground-belt", "splitter")}) > 1
+
+    def test_a_kept_route_with_a_turn_is_not_kept(self):
+        self.build(to="write_layout")
+        self.assertTrue(self.bent())
+        self.say("straight")
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        self.assertNotRegex(route_txt, r"\n\s*kept\s+gear:", route_txt)
+        self.assertRegex(route_txt, r"stale\s+gear: routed again: its committed route: has a "
+                         r"turn \(net gear straight\)", route_txt)
+        # gear's ends are not on one line here: no straight route, and the net fails
+        self.assertRegex(route_txt, r"FAILED\s+gear: .*no straight route \(net gear straight\)")
+        self.assertIn(" 11 kept", route_txt)
+
+    def test_a_held_route_with_a_turn_fails(self):
+        self.build(to="write_layout")
+        gear = design.read_all(self.out, "main")["gear"]
+        self.edit("gear", "held", gear["ents"])
+        self.say("straight")
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        self.assertRegex(route_txt, r"FAILED\s+gear: its route has a turn \(net gear straight\)")
+        self.assertIn(", 1 failed", route_txt)
+        after = design.read_all(self.out, "main")["gear"]
+        self.assertEqual((after["status"], len(after["ents"])), ("held", len(gear["ents"])))
+        self.assertIn("has a turn", after["why"])
+
+
 class HoldWordTest(_Game):
     """Decision D3: ``hold`` on the net's line in the .fk source. The word travels with the
     design; the carriers stay in the net file under out\\design."""
@@ -390,6 +521,21 @@ class PinWordsTest(unittest.TestCase):
         flat, lay = _placed(STRAIGHT.format(words="", x=14))
         r = route.route_layout(flat, lay, CAT)
         self.assertFalse(r.failed, r.lines)
+
+    def test_a_straight_net_whose_carriers_stand_bent_fails(self):
+        from fkcore import route
+        # carriers no straight search laid (here: on the layout before the route step, as a held
+        # or manual file's are): the judge reads the word, and a route with a turn is at fault
+        flat, lay = _placed(STRAIGHT.format(words="", x=14))
+        bent = [e for e in route.route_layout(flat, lay, CAT).layout.entities.values()
+                if e.key.startswith("~top/")]
+        self.assertGreater(len(route._turns(bent)), 1)
+        self.assertEqual(route._turns([e for e in bent if e.dir == bent[0].dir]), [])
+        flat, lay = _placed(STRAIGHT.format(words="straight", x=14))
+        for e in bent:
+            lay.add(e)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertIn("its route has a turn (net top straight)", r.failed.get("top", ""), r.lines)
 
 
 STRAIGHT = """

@@ -225,8 +225,12 @@ The route step writes one file per net, `out\design\<factory>\nets\<net>.net` (i
 carriers), and the next build starts from these, even when the last one stopped mid-route. `fk
 status`, `fk hold`, `fk seed` and `fk route NET` work on them (chapter 11). Whatever its status
 (routed, held, seeded, manual), a route is judged the same way, and one that does not join its
-net's ends is `FAILED` and counted; a held or manual file is never rewritten or deleted by a
-build. A file whose carriers you edit by hand is read on the next build (each file records a hash
+net's ends, or leaks into another net, is `FAILED` and counted (a leak between a held or manual
+route and a route the build kept is the held or manual one's fault). A held or manual file is
+never deleted by a build, and its status, carriers, seed and pin stay exactly as they are; each
+route step writes the file again with them (its `# sum:` and `# why:` lines are the build's, and
+a comment line of your own is not kept). A file that says `status: manual` leaves its net to
+you with no `--skip`, whether it has carriers yet or not. A file whose carriers you edit by hand is read on the next build (each file records a hash
 of its carriers, `# sum:`), and `hold` on a net's line in the source pins it from there
 (LANGUAGE.md). A net the router can't
 find a way for can be sent through a piece from `game\routing.fk` (LANGUAGE.md). `out\route.txt`
