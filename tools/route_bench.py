@@ -417,14 +417,22 @@ def run_job(job):
         bad = sorted({c.code for c in checks if c.code in ("too-thin", "WRONG-LANE")})
         thr = "ok" if not short and not bad else \
             "; ".join(([f"short {min(short)[1]}"] if short else []) + bad)
+        t_judged = time.perf_counter()      # the shortfall's own time is kept out of secs
+        try:                                # the shortfall report (--short): design or router
+            import shortfall
+            falls = shortfall.analyse(flat, r.layout, cat, rr=rr, checks=checks)
+        except Exception as exc:            # noqa: BLE001 - reported in its place
+            falls = [{"error": f"{type(exc).__name__}: {exc}"}]
     except Exception as exc:                # noqa: BLE001 - a judge error is the verdict
-        rows, thr = {}, f"error {type(exc).__name__}: {exc}"
+        rows, thr, falls = {}, f"error {type(exc).__name__}: {exc}", []
+        t_judged = time.perf_counter()
     return {"job": job.name, "shape": job.shape, "budget": job.budget,
             "outcome": "routed" if not r.failed else "failed",
             "failed": {n: str(w)[:160] for n, w in r.failed.items()},
-            "nets": len(r.routed) + len(r.failed), "secs": round(time.perf_counter() - t0, 3),
+            "nets": len(r.routed) + len(r.failed), "secs": round(t_judged - t0, 3),
+            "short_secs": round(time.perf_counter() - t_judged, 3),
             "route_secs": round(t_route, 3), "carriers": carriers, "engines": engines,
-            "connect": conn, "throughput": thr, "rates": rows}
+            "connect": conn, "throughput": thr, "rates": rows, "short": falls}
 
 
 def worker():
@@ -521,6 +529,41 @@ def run(jobs, log, echo=print):
     return out
 
 
+def _falls(res):
+    """A job's shortfall rows, without the judge's errors."""
+    return [r for r in res.get("short") or [] if "verdict" in r]
+
+
+def _fall_word(res):
+    rows = _falls(res)
+    return ", ".join(f"{r['net']}{':' + r['item'] if r['item'] else ''} {r['verdict']}/{r['by']}"
+                     for r in rows) or "none"
+
+
+def short_report(results, echo=print):
+    """--short: per job each shortfall, design- or router-bound; then the headline."""
+    sys.path.insert(0, HERE)
+    import shortfall
+    echo("\nshortfalls (design-bound: a bound under the ask; router-bound: the element at "
+         "capacity)")
+    groups = []
+    for res in results:
+        if res.get("outcome") not in ("routed", "failed"):
+            continue
+        rows = _falls(res)
+        errs = [r["error"] for r in res.get("short") or [] if "error" in r]
+        groups.append(rows)
+        echo(f"  {res['job']:<18} " + ("full rate" if not rows and not errs else
+                                     f"{len(rows)} short")
+             + (f"  (judge error: {errs[0][:100]})" if errs else ""))
+        for r in rows:
+            echo(f"    {shortfall.line(r)}")
+    full, n, design, router = shortfall.headline(groups)
+    echo(f"\n{full}/{n} jobs at full rate; {design} design-bound, {router} router-bound "
+         f"shortfalls")
+    return {"full": full, "jobs": n, "design": design, "router": router}
+
+
 def diff(a, b, echo=print):
     old, new = {r["job"]: r for r in a["jobs"]}, {r["job"]: r for r in b["jobs"]}
     changed = 0
@@ -534,6 +577,8 @@ def diff(a, b, echo=print):
         for k in ("outcome", "connect", "throughput"):
             if o.get(k) != n.get(k):
                 what.append(f"{k} {o.get(k)} -> {n.get(k)}")
+        if "short" in o and "short" in n and _fall_word(o) != _fall_word(n):
+            what.append(f"shortfalls {_fall_word(o)} -> {_fall_word(n)}")
         if o.get("carriers") != n.get("carriers"):
             what.append(f"carriers {_carry(o.get('carriers', {}))} -> {_carry(n.get('carriers', {}))}")
         if o.get("engines") != n.get("engines"):
@@ -556,6 +601,8 @@ def main(argv=None):
     ap.add_argument("--diff", nargs=2, metavar=("A", "B"))
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--log", help="the worker's stderr goes here (default: discarded)")
+    ap.add_argument("--short", action="store_true",
+                    help="each shortfall, design- or router-bound (always in --json)")
     ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.worker:
@@ -590,10 +637,11 @@ def main(argv=None):
     full = sum(1 for r in results if r.get("throughput") == "ok")
     print(f"\n{ok}/{len(results)} routed and connected, {full}/{len(results)} at full rate; "
           f"{total} s of a {budget:g} s budget")
+    head_short = short_report(results, echo=print if a.short else (lambda *_a: None))
     if a.json:
         data = {"tool": "route_bench", "version": 1, "head": head(),
                 "date": time.strftime("%Y-%m-%d %H:%M"), "secs": total, "budget": budget,
-                "jobs": results}
+                "shortfall": head_short, "jobs": results}
         with open(a.json, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(data, fh, indent=1, sort_keys=True)
             fh.write("\n")

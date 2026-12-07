@@ -466,3 +466,75 @@ reverted on the step-2 branch by `51fb219`).**
 
 **Not started:** 2.4 (drills as holds, the carry hop), 2.5 (`lane.rs`) and 2.6 (retiring
 `TapSink`, `DropSink`, `LeftTap`).
+
+## Shortfalls: design-bound or router-bound (bea9cf7)
+
+`--short` on both tools (`tools/shortfall.py`; also in their JSON, and `--diff` lists the rows whose
+verdict changed). It looks at every net the judge reports short (as routed, 1% slack) or too-thin,
+and every port a too-thin check names. Each gets three upper bounds:
+- **source:** the drivers at nominal, or what V1's rate model delivers with no carriers, whichever
+  is lower;
+- **sink:** the free tiles a hand could reach the short consumer from (or the drivers from) times
+  the fast or long hand, plus the design's own hands into it;
+- **corridor:** tile-disjoint belt paths between the drivers' and the short consumers' reach in the
+  router's box, times one belt of the net's tier.
+
+The row is **design-bound** when a bound is under the ask, when the connector at capacity is one
+the design laid, or when a port is asked past its width. Otherwise it is **router-bound**, named by
+the router's connector at capacity on the way in and its position. Where nothing on the way in is
+at capacity, it is the nearest connector running full of other items, or else "nothing at
+capacity".
+
+| | full rate | design-bound | router-bound | time |
+|---|---|---|---|---|
+| bench, 17 jobs | 10/17 | 20 (19 source, 1 designed hand) | 3 (all hand) | 2.7 s bench, judge in the worker |
+| tally, 82 builds | 47/82 | 115 (77 source, 38 port) | 21 | 54 s (judge 28 s of it) |
+
+- **The sink and corridor bounds never decided a row.** They are optimistic on purpose: a tile
+  counts for the one item alone, and each net is cut alone. So nothing in this set is starved of
+  hand room or corridor by design; every design bound is a supply rate or a declared port.
+- **Bench, design-bound:**
+  - `furnace_column`: its 7 far cells. The 8 drills make 4/s against 14 x 0.56; V1's model
+    starves the same cells.
+  - `mall_cell`: its 10 rows. The iron chest's 2/s.
+  - `smelter_cell`: `ore_`, 4 drills at 2/s.
+  - `module_8ports`: `m/k`, one cable assembler at 2/s.
+  - `green_cell`: `w`, the cell's own long-handed hand, 1.2/s of 3.
+- Baselines: `tools/baselines/route_bench-bea9cf7.{json,txt}` and
+  `route_engines-bea9cf7.{json,txt}`. Against step 1c: 0 jobs and 0 nets changed.
+
+### Router-bound shortfalls, and what a human would do
+
+**Bench:**
+- `alongside` `fe` and `cu` (2.5 of 5/s). One fast hand into each chest (`~fe/i2` @(15.5,0.5),
+  `~cu/i2` @(15.5,2.5)). A second hand on the chest: there is room for 6.2 and 9.9/s.
+- `crossing` `cu` (2.5 of 5/s). One hand into the sink, `~cu/i2` @(23.5,43.5). A second hand.
+
+**Tally:**
+- `example:beacon-cells` `g` (5.12 of 5.65). Hand `~g/i2` @(36.5,35.5). A second hand.
+- `example:belt-switch` `take` (1.25 of 4.72). Hand `~take/i0` @(60.5,43.5). Two more hands, or
+  a bulk hand.
+- `example:plastic-cell` `plastic` (4.8 of 8). Hand `~plastic/i3` @(18.5,25.5). Two more hands.
+- `example:gleba-iron` `sk/s` (1.25 of 5). Hand `~sk/s/i0` @(7.5,45.5). A second hand.
+- `example:bus4ribs` `rib3/fe` (1.5 of 2). Hand `~in1/i2` @(1.5,20.5), 2.5 of 2.67 asked of it. A
+  second hand.
+- `example:shape` (build 2) `m/fe` (0.86 of 4). A plain inserter, `~feed/i0` @(0.5,5.5): a hand
+  sizing miss. A fast hand plus a second one.
+- `example:red-chain` `chain/cua/2/o` (0.74 of 1.88). Lane `~cu_/b9.L` @(4.5,68.5) asked 12 of
+  7.5. Use the other lane (sideload half onto R), or a parallel belt.
+- `test_smelter_array` `test_a_25th_per_column_starves`. `ore_` 15.0 of 15.31, at lane
+  `~ore_/b9.R` @(1.5,12.5) (7.81 of 7.5). `plates`, at splitter `~plates/s0.R` @(9,93.5). A
+  second belt or a red one for the last cells. The test asserts the starving, so the fix is the
+  router's choice of tier, not the test's.
+- `example:gleba-iron` `f1/s` to `f6/s` (iron-ore 0 of 0.62 in each). Lane `~fN/s/b0.L` runs full
+  of iron-bacteria 7.5, nutrients 7.4 and spoilage 0.6, so the ore never gets on. Put the ore on
+  the other lane (R carries only bioflux), or split the stack's five items over two belts. This
+  one leans to the design (the stack declares five items on one belt), but no bound catches it.
+- `example:mall-loop` `m3/s` (0.5 of 1) and `m4/s` (0 of 1) iron. Lane `~m2/s/b0.L` @(6.5,13.5)
+  runs full of copper 5 and gears 2.5, and its R lane is empty. Iron on the other lane.
+- `test_route` `test_several_drivers_and_consumers_merge_then_split` (build 2). `steel_fuel`,
+  `copper_plate` and `stone_` have nothing at capacity; `iron_plate` is starved upstream through
+  `iron_fuel` and `iron/ore`. A contrived test layout: not looked into further.
+
+**By kind:** 9 want a second (or faster) hand, 2 a parallel belt or a red one, 9 the other lane
+(8 of them whose lane runs full of other items), 4 were not looked into (one test). 24 in all: 3 bench, 21 tally.

@@ -1,0 +1,267 @@
+route_engines: 39 sources
+  example:beacon-cells                        0.9 s  exit 0
+  example:belt-switch                         2.5 s  exit 0
+  example:beltless                            0.2 s  exit 0
+  example:blue6                               0.6 s  exit 0
+  example:bus4                                0.4 s  exit 0
+  example:bus4ribs                            0.6 s  exit 0
+  example:busbase                             4.9 s  exit 0
+  example:compact                             0.2 s  exit 0
+  example:compact-mall                        0.9 s  exit 0
+  example:early-mall                          1.0 s  exit 0
+  example:furnace-column                      0.4 s  exit 0
+  example:gears                               0.2 s  exit 0
+  example:gleba-flux                          1.0 s  exit 0
+  example:gleba-iron                          1.0 s  exit 0
+  example:layout                              1.0 s  exit 0
+  example:library-lines                       0.6 s  exit 0
+  example:mall                                0.7 s  exit 0
+  example:mall-loop                           0.3 s  exit 0
+  example:mate                                0.2 s  exit 0
+  example:mixed-patch                         0.1 s  exit 0
+  example:ore-patch                           0.1 s  exit 0
+  example:plastic-cell                        0.4 s  exit 0
+  example:power-shed                          0.5 s  exit 0
+  example:red                                 0.2 s  exit 0
+  example:red-chain                           9.3 s  exit 0
+  example:ribbon-bus                          1.2 s  exit 0
+  example:robot-feed                          0.2 s  exit 0
+  example:shape                               0.6 s  exit 0
+  example:shared-belt                         0.5 s  exit 0
+  example:sized                               0.5 s  exit 0
+  example:smelter-array                       0.8 s  exit 0
+  example:smelting                            0.4 s  exit 0
+  example:steam                               0.3 s  exit 0
+  example:territory                           0.3 s  exit 0
+  tests.test_route                           15.5 s  25 tests, 0 failed, 0 errors
+  tests.test_route_units                      0.1 s  3 tests, 0 failed, 0 errors
+  tests.test_stacks                           0.8 s  10 tests, 0 failed, 0 errors
+  tests.test_smelter_array                    2.8 s  10 tests, 0 failed, 0 errors
+  tests/data/line11.fk                        1.7 s  exit 0
+
+987 nets in 82 builds: 984 routed, 3 failed (bea9cf7)
+
+  engine             routed failed    n/a  later   (nets; a net counts once per engine and reason; later: offered after the old engine)
+  lane search           327     24      0     22
+  direct                159      0     43      0
+  pairs lanes            27      0      0      0
+  steiner reverse        10      0      0      0
+  steiner forward         6     10      0      0
+  ribbon                  4      0      0      0
+  lane search (fit)       3      0     17      0
+  seeded                  1      0      0      0
+  steiner hub             0      3      0      0
+  patch                   0      3      0      0
+    direct n/a x43: no machine pair a hand joins
+    lane search failed x4: line/N/c: nowhere to start from
+    lane search failed x3: blue/N/ts|blue/N/tp: blue/N/blueN/mN has no way out
+    lane search failed x3: blue/N/ts|blue/N/tp: nowhere to start from; blue/N/ts|blue/N/tp: blue/N/blueN/mN cannot reach the net; blue/N/
+    lane search failed x1: bf/s: bf/a/mN cannot reach the net
+    lane search failed x1: py/s: py/a/mN cannot reach the net
+    lane search failed x1: cN/s: cN/a/mN cannot reach the net
+    lane search failed: 11 more reasons
+    lane search later x22: k hands on a machine (step 2)
+    lane search (fit) n/a x17: fewer hands than one
+    patch failed x2: no branch from the standing route reaches aN.inN
+    patch failed x1: no branch from the standing route reaches b.inN
+    steiner forward failed x8: UNREACHED consumerN
+    steiner forward failed x1: UNREACHED consumerN; UNREACHED consumerN
+    steiner forward failed x1: UNREACHED consumerN; UNREACHED consumerN; UNREACHED consumerN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED bf/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED py/a/mN
+    steiner hub failed x1: none of N hubs routes; first: hub N,N: drivers: UNREACHED cN/a/mN
+
+  laid by (final)                               nets
+  lane search                                    307
+  no search (twin unit)                          228
+  passthrough                                    227
+  direct                                         139
+  pairs lanes                                     27
+  direct+lane search                              20
+  steiner reverse                                 10
+  no search (routed unit)                          7
+  steiner forward                                  6
+  no search (held, offered or direct claim)        5
+  ribbon                                           4
+  lane search (fit)                                3
+  FAILED                                           3
+  seeded                                           1
+
+shortfalls per build (design-bound: a bound under the ask; router-bound: the element at capacity); builds at full rate not listed
+  example:beacon-cells#1: 5 short
+    green/0/cu:copper-plate 2.50/5.40  design-bound: source 2.56/s (V1's rate model delivers it (no carriers)); bounds source 2.56, sink 29.70 (of 5.40), corridor >=15.0
+    green/0/k:copper-cable 6.20/14.05  design-bound: source 6.34/s (V1's rate model delivers it (no carriers)); bounds source 6.34, sink 29.70 (of 14.05), corridor adjacent
+    green/1/cu:copper-plate 2.50/4.68  design-bound: source 2.95/s (V1's rate model delivers it (no carriers)); bounds source 2.95, sink 40.80 (of 4.68), corridor >=15.0
+    green/1/k:copper-cable 6.20/16.19  design-bound: source 7.32/s (V1's rate model delivers it (no carriers)); bounds source 7.32, sink 29.70 (of 16.19), corridor adjacent
+    g:electronic-circuit 5.12/5.65 (nominal)  router-bound: hand ~g/i2 @(36.5,35.5) carries 2.50/s of 5.65 required; bounds source 5.65, sink 14.80 (of 5.65), corridor >=15.0
+  example:belt-switch#1: 35 short
+    take:steel-plate 1.25/4.72 (nominal)  router-bound: hand ~take/i0 @(60.5,43.5) carries 2.50/s of 4.72 required; bounds source 4.72, sink 14.80 (of 4.72), corridor >=15.0
+    port bay/c1/fe_in 15.00/18.81  design-bound: port width 15.00/s
+    port bay/c1/fea/0/ore_in 15.00/18.81  design-bound: port width 15.00/s
+    port bay/c1/fea/0/ore_out 15.00/17.51  design-bound: port width 15.00/s
+    port bay/c1/fea/0/pl_in 7.50/21.07  design-bound: port width 7.50/s
+    port bay/c1/fea/0/pl_out 7.50/21.07  design-bound: port width 7.50/s
+    port bay/c1/fea/1/ore_in 15.00/17.51  design-bound: port width 15.00/s
+    port bay/c1/fea/1/ore_out 15.00/16.04  design-bound: port width 15.00/s
+    port bay/c1/fea/1/pl_in 7.50/19.62  design-bound: port width 7.50/s
+    port bay/c1/fea/1/pl_out 7.50/19.62  design-bound: port width 7.50/s
+    port bay/c1/fea/2/ore_in 15.00/16.04  design-bound: port width 15.00/s
+    port bay/c1/fea/2/pl_in 7.50/17.96  design-bound: port width 7.50/s
+    port bay/c1/fea/2/pl_out 7.50/17.96  design-bound: port width 7.50/s
+    port bay/c1/fea/3/pl_in 7.50/16.31  design-bound: port width 7.50/s
+    port bay/c1/fea/3/pl_out 7.50/16.31  design-bound: port width 7.50/s
+    port bay/c1/fea/4/pl_in 7.50/14.66  design-bound: port width 7.50/s
+    port bay/c1/fea/4/pl_out 7.50/14.66  design-bound: port width 7.50/s
+    port bay/c1/fea/5/pl_in 7.50/13.01  design-bound: port width 7.50/s
+    port bay/c1/fea/5/pl_out 7.50/13.01  design-bound: port width 7.50/s
+    port bay/c1/fea/6/pl_in 7.50/11.36  design-bound: port width 7.50/s
+    port bay/c1/fea/6/pl_out 7.50/11.36  design-bound: port width 7.50/s
+    port bay/c1/fea/7/pl_in 7.50/9.71  design-bound: port width 7.50/s
+    port bay/c1/fea/7/pl_out 7.50/9.71  design-bound: port width 7.50/s
+    port bay/c1/fea/8/pl_in 7.50/8.06  design-bound: port width 7.50/s
+    port bay/c1/fea/8/pl_out 7.50/8.06  design-bound: port width 7.50/s
+    port bay/c1/sa/0/ore_in 15.00/21.07  design-bound: port width 15.00/s
+    port bay/c1/sa/0/ore_out 15.00/19.81  design-bound: port width 15.00/s
+    port bay/c1/sa/1/ore_in 15.00/19.81  design-bound: port width 15.00/s
+    port bay/c1/sa/1/ore_out 15.00/18.38  design-bound: port width 15.00/s
+    port bay/c1/sa/2/ore_in 15.00/18.38  design-bound: port width 15.00/s
+    port bay/c1/sa/2/ore_out 15.00/16.96  design-bound: port width 15.00/s
+    port bay/c1/sa/3/ore_in 15.00/16.96  design-bound: port width 15.00/s
+    port bay/c1/sa/3/ore_out 15.00/15.53  design-bound: port width 15.00/s
+    port bay/c1/sa/4/ore_in 15.00/15.53  design-bound: port width 15.00/s
+    port bay/ore 15.00/18.81  design-bound: port width 15.00/s
+  example:bus4ribs#1: 1 short
+    rib3/fe:iron-plate 1.50/2.00  router-bound: hand ~in1/i2 @(1.5,20.5) carries 2.50/s of 2.67 required; bounds source 2.00, sink 34.70 (of 2.00), corridor >=15.0
+  example:busbase#1: 1 short
+    mall/gr:iron-gear-wheel 0.10/0.82  design-bound: source 0.10/s (1 driver at nominal); bounds source 0.10, sink 44.40 (of 0.82), corridor >=15.0
+  example:compact#1: 1 short
+    s/a:iron-plate 0.00/0.00  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 33.30 (of 0.00), corridor >=15.0
+  example:compact-mall#1: 6 short
+    fe:iron-plate 2.50/27.50  design-bound: source 4.00/s (1 driver at nominal); bounds source 4.00, sink 13.60 (of 27.50), corridor >=30.0
+    gao:iron-gear-wheel 0.00/1.00  design-bound: source 0.14/s (1 driver at nominal); bounds source 0.14, sink 37.20 (of 1.00), corridor adjacent
+    ybo:transport-belt 0.00/2.50  design-bound: source 0.28/s (1 driver at nominal); bounds source 0.28, sink 29.70 (of 2.50), corridor adjacent
+    gxo:iron-gear-wheel 0.50/1.00  design-bound: source 0.14/s (1 driver at nominal); bounds source 0.14, sink 29.70 (of 1.00), corridor adjacent
+    gco:iron-gear-wheel 0.00/1.00  design-bound: source 0.14/s (1 driver at nominal); bounds source 0.14, sink 37.20 (of 1.00), corridor adjacent
+    cco:electronic-circuit 0.00/3.00  design-bound: source 0.08/s (V1's rate model delivers it (no carriers)); bounds source 0.08, sink 37.20 (of 3.00), corridor adjacent
+  example:early-mall#1: 10 short
+    few:iron-plate 2.00/12.06  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 12.06), corridor adjacent
+    fem:iron-plate 2.00/2.42  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 2.42), corridor adjacent
+    fee:iron-plate 2.00/3.05  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 3.05), corridor adjacent
+    gyo:iron-gear-wheel 0.40/1.00  design-bound: source 0.24/s (1 driver at nominal); bounds source 0.24, sink 42.00 (of 1.00), corridor adjacent
+    gr2o:iron-gear-wheel 0.79/5.00  design-bound: source 0.25/s (1 driver at nominal); bounds source 0.25, sink 43.20 (of 5.00), corridor adjacent
+    gio:iron-gear-wheel 0.47/7.25  design-bound: source 0.46/s (1 driver at nominal); bounds source 0.46, sink 42.00 (of 7.25), corridor adjacent
+    yuo:underground-belt 0.00/0.50  design-bound: source 0.09/s (1 driver at nominal); bounds source 0.09, sink 42.00 (of 0.50), corridor adjacent
+    yso:splitter 0.00/0.25  design-bound: source 0.05/s (1 driver at nominal); bounds source 0.05, sink 40.80 (of 0.25), corridor adjacent
+    inso:inserter 0.10/2.00  design-bound: source 0.06/s (1 driver at nominal); bounds source 0.06, sink 42.00 (of 2.00), corridor adjacent
+    pipeo:pipe 0.32/10.00  design-bound: source 0.24/s (1 driver at nominal); bounds source 0.24, sink 28.50 (of 10.00), corridor adjacent
+  example:furnace-column#1: 3 short
+    col/5/o:iron-ore 0.19/0.56  design-bound: source 0.19/s (V1's rate model delivers it (no carriers)); bounds source 0.19, sink 22.20 (of 0.56), corridor adjacent
+    col/6/o:iron-ore 0.00/0.56  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 22.20 (of 0.56), corridor adjacent
+    col/7/o:iron-ore 0.00/0.56  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 33.30 (of 0.56), corridor adjacent
+  example:gears#1: 1 short
+    plates_in:iron-plate 1.25/4.00  design-bound: source 1.25/s (1 driver at nominal); bounds source 1.25, sink 14.80 (of 4.00), corridor adjacent
+  example:gleba-flux#1: 2 short
+    ns/s:spoilage 0.00/1.00  design-bound: source 0.50/s (V1's rate model delivers it (no carriers)); bounds source 0.50, sink 43.20 (of 1.00), corridor adjacent
+    ns/sp:spoilage 0.00/1.00  design-bound: source 0.50/s (V1's rate model delivers it (no carriers)); bounds source 0.50, sink 43.20 (of 1.00), corridor adjacent
+  example:gleba-iron#1: 7 short
+    f1/s:iron-ore 0.00/0.62  router-bound: lane ~f1/s/b0.L @(6.5,23.5) full at 7.50/s of iron-bacteria 7.5, nutrients 7.37, spoilage 0.6; bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f2/s:iron-ore 0.00/0.62  router-bound: lane ~f2/s/b0.L @(6.5,20.5) full at 7.50/s of iron-bacteria 7.5, nutrients 7.37, spoilage 0.6; bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f3/s:iron-ore 0.00/0.62  router-bound: lane ~f3/s/b0.L @(6.5,17.5) full at 7.50/s of iron-bacteria 7.5, nutrients 7.37, spoilage 0.6; bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f4/s:iron-ore 0.00/0.62  router-bound: lane ~f4/s/b0.L @(6.5,14.5) full at 7.50/s of iron-bacteria 7.5, nutrients 7.37, spoilage 0.6; bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f5/s:iron-ore 0.00/0.62  router-bound: lane ~f5/s/b0.L @(6.5,11.5) full at 7.50/s of iron-bacteria 7.5, nutrients 7.37, spoilage 0.6; bounds source 0.62, sink 21.00 (of 0.62), corridor adjacent
+    f6/s:iron-ore 0.00/0.62  router-bound: lane ~f6/s/b0.L @(6.5,8.5) full at 7.50/s of iron-bacteria 7.5, nutrients 7.37, spoilage 0.6; bounds source 0.62, sink 32.10 (of 0.62), corridor adjacent
+    sk/s:iron-bacteria 1.25/5.00 (nominal)  router-bound: hand ~sk/s/i0 @(7.5,45.5) carries 2.50/s of 5.00 required; bounds source inf, sink 14.80 (of 5.00), corridor adjacent
+  example:layout#1: 2 short
+    fe:iron-plate 2.00/4.86  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 14.80 (of 4.86), corridor adjacent
+    gears:iron-gear-wheel 0.57/2.00  design-bound: source 0.36/s (1 driver at nominal); bounds source 0.36, sink 40.70 (of 2.00), corridor adjacent
+  example:library-lines#1: 1 short
+    smelt/4/o:copper-ore 0.56/0.62  design-bound: source 0.56/s (V1's rate model delivers it (no carriers)); bounds source 0.56, sink 22.20 (of 0.31), corridor adjacent
+  example:mall#1: 1 short
+    fe:iron-plate 2.00/4.67  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 11.10 (of 4.67), corridor >=15.0
+  example:mall-loop#1: 2 short
+    m3/s:iron-plate 0.50/1.00  router-bound: lane ~m2/s/b0.L @(6.5,13.5) full at 7.50/s of copper-plate 5, iron-gear-wheel 2.5; bounds source 1.00, sink 21.00 (of 1.00), corridor adjacent
+    m4/s:iron-plate 0.00/1.00  router-bound: lane ~m2/s/b0.L @(6.5,13.5) full at 7.50/s of copper-plate 5, iron-gear-wheel 2.5; bounds source 1.00, sink 32.10 (of 1.00), corridor adjacent
+  example:mate#1: 1 short
+    fe:iron-plate 1.00/2.00  design-bound: source 1.00/s (1 driver at nominal); bounds source 1.00, sink 14.80 (of 2.00), corridor adjacent
+  example:plastic-cell#1: 2 short
+    plastic:plastic-bar 4.80/8.00 (nominal)  router-bound: hand ~plastic/i3 @(18.5,25.5) carries 2.50/s of 8.00 required; bounds source 8.00, sink 14.80 (of 8.00), corridor >=15.0
+    port line/0/p_out 7.50/8.00  design-bound: port width 7.50/s
+  example:red-chain#1: 13 short
+    chain/cua/2/o:copper-ore 0.74/1.88  router-bound: lane ~cu_/b9.L @(4.5,68.5) carries 7.50/s of 12.00 required; bounds source 1.88, sink 22.20 (of 1.88), corridor adjacent
+    chain/cua/3/o:copper-ore 0.00/1.76  design-bound: source 1.19/s (V1's rate model delivers it (no carriers)); bounds source 1.19, sink 22.20 (of 1.76), corridor adjacent
+    chain/cua/4/o:copper-ore 0.00/1.47  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 33.30 (of 1.47), corridor adjacent
+    chain/ga/0/cu:copper-plate 2.50/7.01  design-bound: source 4.16/s (V1's rate model delivers it (no carriers)); bounds source 4.16, sink 29.70 (of 7.01), corridor >=15.0
+    chain/ga/0/k:copper-cable 6.20/18.00  design-bound: source 10.31/s (1 driver at nominal); bounds source 10.31, sink 29.70 (of 18.00), corridor adjacent
+    chain/ga/1/cu:copper-plate 2.25/5.40  design-bound: source 3.20/s (V1's rate model delivers it (no carriers)); bounds source 3.20, sink 40.80 (of 5.40), corridor >=15.0
+    chain/ga/1/k:copper-cable 5.55/19.59  design-bound: source 7.94/s (1 driver at nominal); bounds source 7.94, sink 29.70 (of 19.59), corridor adjacent
+    chain/rp/red/1/g:electronic-circuit 0.69/1.80  design-bound: source 1.59/s (V1's rate model delivers it (no carriers)); bounds source 1.59, sink 29.70 (of 0.90), corridor adjacent
+    chain/rp/red/2/g:electronic-circuit 0.00/1.68  design-bound: source 1.49/s (V1's rate model delivers it (no carriers)); bounds source 1.49, sink 29.70 (of 0.90), corridor adjacent
+    chain/rp/red2/1/g:electronic-circuit 0.69/1.68  design-bound: source 1.49/s (V1's rate model delivers it (no carriers)); bounds source 1.49, sink 29.70 (of 0.90), corridor adjacent
+    port chain/ga/0/g_out 7.50/7.54  design-bound: port width 7.50/s
+    port chain/rp/gp_in 7.50/7.54  design-bound: port width 7.50/s
+    port chain/rp/gp_in 7.50/7.54  design-bound: port width 7.50/s
+  example:shape#2: 1 short
+    m/fe:iron-plate 0.86/4.00  router-bound: hand ~feed/i0 @(0.5,5.5) carries 0.86/s of 4.00 required; bounds source 4.00, sink 40.70 (of 2.00), corridor adjacent
+  example:shared-belt#1: 1 short
+    ore_:iron-ore 2.00/2.50  design-bound: source 2.00/s (4 drivers at nominal); bounds source 2.00, sink 7.50 (of 0.31), corridor adjacent
+  example:smelting#1: 1 short
+    ore_:iron-ore 2.00/2.50  design-bound: source 2.00/s (4 drivers at nominal); bounds source 2.00, sink 6.20 (of 0.31), corridor adjacent
+  test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again#1: 1 short
+    p:iron-plate 1.00/2.00  design-bound: source 1.00/s (1 driver at nominal); bounds source 1.00, sink 8.70 (of 2.00), corridor adjacent
+  test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again#2: 1 short
+    p:iron-plate 1.00/2.00  design-bound: source 1.00/s (1 driver at nominal); bounds source 1.00, sink 8.70 (of 2.00), corridor adjacent
+  test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again#4: 1 short
+    plates:iron-plate 0.00/0.00  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 24.80 (of 0.00), corridor >=15.0
+  test_route.PatchTest.test_an_assembler_added_keeps_every_carrier#3: 1 short
+    cable:copper-cable 1.50/3.30  design-bound: source 1.50/s (V1's rate model delivers it (no carriers)); bounds source 1.50, sink 22.30 (of 3.00), corridor >=15.0
+  test_route.SeveralDriversTest.test_a_machine_hands_to_every_neighbour_by_an_inserter#1: 1 short
+    ybo:transport-belt 0.00/0.00  design-bound: source 0.00/s (1 driver at nominal); bounds source 0.00, sink 32.40 (of 0.00), corridor adjacent
+  test_route.SeveralDriversTest.test_a_machine_hands_to_every_neighbour_by_an_inserter#2: 1 short
+    ybo:transport-belt 0.00/0.00  design-bound: source 0.00/s (1 driver at nominal); bounds source 0.00, sink 40.80 (of 0.00), corridor adjacent
+  test_route.SeveralDriversTest.test_direct_insertion_never_costs_a_net#2: 1 short
+    x:transport-belt 0.00/0.00  design-bound: source 0.00/s (1 driver at nominal); bounds source 0.00, sink 40.80 (of 0.00), corridor adjacent
+  test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows#1: 6 short
+    fe:iron-plate 2.50/27.50  design-bound: source 4.00/s (1 driver at nominal); bounds source 4.00, sink 13.60 (of 27.50), corridor >=30.0
+    gao:iron-gear-wheel 0.00/1.00  design-bound: source 0.14/s (1 driver at nominal); bounds source 0.14, sink 37.20 (of 1.00), corridor adjacent
+    ybo:transport-belt 0.00/2.50  design-bound: source 0.28/s (1 driver at nominal); bounds source 0.28, sink 29.70 (of 2.50), corridor adjacent
+    gxo:iron-gear-wheel 0.50/1.00  design-bound: source 0.14/s (1 driver at nominal); bounds source 0.14, sink 29.70 (of 1.00), corridor adjacent
+    gco:iron-gear-wheel 0.00/1.00  design-bound: source 0.14/s (1 driver at nominal); bounds source 0.14, sink 37.20 (of 1.00), corridor adjacent
+    cco:electronic-circuit 0.00/3.00  design-bound: source 0.08/s (V1's rate model delivers it (no carriers)); bounds source 0.08, sink 37.20 (of 3.00), corridor adjacent
+  test_route.SeveralDriversTest.test_the_early_mall_links_its_products_by_inserters#1: 10 short
+    few:iron-plate 2.00/12.06  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 12.06), corridor adjacent
+    fem:iron-plate 2.00/2.42  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 2.42), corridor adjacent
+    fee:iron-plate 2.00/3.05  design-bound: source 2.00/s (1 driver at nominal); bounds source 2.00, sink 12.40 (of 3.05), corridor adjacent
+    gyo:iron-gear-wheel 0.40/1.00  design-bound: source 0.24/s (1 driver at nominal); bounds source 0.24, sink 42.00 (of 1.00), corridor adjacent
+    gr2o:iron-gear-wheel 0.79/5.00  design-bound: source 0.25/s (1 driver at nominal); bounds source 0.25, sink 43.20 (of 5.00), corridor adjacent
+    gio:iron-gear-wheel 0.47/7.25  design-bound: source 0.46/s (1 driver at nominal); bounds source 0.46, sink 42.00 (of 7.25), corridor adjacent
+    yuo:underground-belt 0.00/0.50  design-bound: source 0.09/s (1 driver at nominal); bounds source 0.09, sink 42.00 (of 0.50), corridor adjacent
+    yso:splitter 0.00/0.25  design-bound: source 0.05/s (1 driver at nominal); bounds source 0.05, sink 40.80 (of 0.25), corridor adjacent
+    inso:inserter 0.10/2.00  design-bound: source 0.06/s (1 driver at nominal); bounds source 0.06, sink 42.00 (of 2.00), corridor adjacent
+    pipeo:pipe 0.32/10.00  design-bound: source 0.24/s (1 driver at nominal); bounds source 0.24, sink 28.50 (of 10.00), corridor adjacent
+  test_route.SmallTest.test_an_unreachable_net_fails_with_a_reason#1: 1 short
+    plate:iron-plate 0.00/0.00  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 2.50 (of 0.00), corridor >=15.0
+  test_route.SmallTest.test_several_drivers_and_consumers_merge_then_split#2: 10 short
+    mall/m_cable:copper-cable 0.00/0.04  design-bound: source 0.01/s (V1's rate model delivers it (no carriers)); bounds source 0.01, sink 44.40 (of 0.04), corridor n/a
+    mall/m_ins:inserter 0.00/0.02  design-bound: source 0.01/s (1 driver at nominal); bounds source 0.01, sink 44.40 (of 0.02), corridor adjacent
+    steel_fuel:coal 0.00/0.04  router-bound: nothing at capacity; bounds source 0.06, sink 6.20 (of 0.02), corridor n/a
+    iron_plate:iron-plate 0.00/3.32  router-bound: upstream (iron_fuel:coal, iron/ore:iron-ore); bounds source 5.00, sink 34.70 (of 2.00), corridor >=15.0
+    copper_plate:copper-plate 0.00/0.01  router-bound: nothing at capacity; bounds source 1.34, sink 44.40 (of 0.01), corridor n/a
+    steel_plate:steel-plate 0.00/0.16  design-bound: source 0.16/s (8 drivers at nominal); bounds source 0.16, sink 44.40 (of 0.16), corridor >=15.0
+    stone_:stone 0.00/0.10  router-bound: nothing at capacity; bounds source 2.00, sink 44.40 (of 0.10), corridor n/a
+    advc:advanced-circuit 0.00/0.09  design-bound: source 0.09/s (3 drivers at nominal); bounds source 0.09, sink 44.40 (of 0.09), corridor n/a
+    mall_gear:iron-gear-wheel 0.00/0.14  design-bound: source 0.13/s (V1's rate model delivers it (no carriers)); bounds source 0.13, sink 34.70 (of 0.14), corridor >=15.0
+    mall_circ:electronic-circuit 0.00/0.18  design-bound: source 0.10/s (V1's rate model delivers it (no carriers)); bounds source 0.10, sink 44.40 (of 0.05), corridor n/a
+  test_stacks.RoutingTest.test_a_line_routes_straight_and_its_joins_lay_nothing#1: 2 short
+    line/2/f:iron-plate 0.00/2.00  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 22.20 (of 2.00), corridor adjacent
+    line/3/f:iron-plate 0.00/2.00  design-bound: source 0.00/s (V1's rate model delivers it (no carriers)); bounds source 0.00, sink 33.30 (of 2.00), corridor adjacent
+  test_smelter_array.RatesTest.test_a_25th_per_column_starves#1: 2 short
+    ore_:iron-ore 15.00/15.31  router-bound: lane ~ore_/b9.R @(1.5,12.5) carries 7.50/s of 7.81 required; bounds source 15.62, sink 13.26 (of 0.31), corridor >=30.0
+    plates:iron-plate 15.00/15.62 (nominal)  router-bound: splitter ~plates/s0.R @(9,93.5) carries 7.50/s of 7.81 required; bounds source 15.62, sink 14.80 (of 2.23), corridor >=30.0
+  fk:tests\data\line11.fk#1: 1 short
+    fe_:iron-plate 2.50/17.40  design-bound: source 4.00/s (1 driver at nominal); bounds source 4.00, sink 11.10 (of 17.40), corridor >=30.0
+
+47/82 builds at full rate; 115 design-bound, 21 router-bound shortfalls
+(the judge took 28.4 s of it)
+
+53.9 s
+wrote tools/baselines/route_engines-bea9cf7.json

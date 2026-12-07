@@ -1,6 +1,6 @@
 """route_engines: which router engine laid each net, over a fixed set of builds (5.0 step 0).
 
-    python tools/route_engines.py [SOURCE ...] [--nets] [--json PATH] [--quiet]
+    python tools/route_engines.py [SOURCE ...] [--nets] [--short] [--json PATH] [--quiet]
     python tools/route_engines.py --diff A.json B.json
 
 A SOURCE is ``examples`` (every agent/docs/examples/*.fk, built on paper as
@@ -24,7 +24,9 @@ store, a twin, a held net file or a pass-through, and says so.
 Prints per engine: nets routed, nets searched and failed (by reason), nets not applicable (by
 reason); then the nets per final engine. ``--nets`` adds a line per net. ``--json`` writes it all
 (one record per (source, build, net)) for ``--diff``, which lists the nets whose engine or
-outcome changed between two runs, and the counts that moved.
+outcome changed between two runs, and the counts that moved. ``--short`` judges every build too
+(``tools/shortfall.py``: each net the judge reports short or too-thin, design- or router-bound)
+and puts that in the JSON, where ``--diff`` lists the shortfalls whose verdict changed.
 """
 from __future__ import annotations
 
@@ -69,6 +71,9 @@ class Recorder:
         self.window = None                    # the records of the build in progress
         self.stack = []                       # open tries (records)
         self.wall = collections.Counter()     # source -> seconds
+        self.short = False                    # --short: judge each build's shortfalls
+        self.falls = []                       # one dict per judged build: its shortfall rows
+        self.judge_secs = 0.0
 
     # -- records --------------------------------------------------------------------------------
     def event(self, net, engine, outcome, why=""):
@@ -146,6 +151,29 @@ class Recorder:
             self.nets.append({"source": self.source, "build": build, "net": net,
                               "outcome": outcome, "engine": final, "why": why,
                               "secs": round(secs, 3), "tried": tried})
+
+
+def _judge(self, a, k, r):
+    """--short: the build's shortfalls (``shortfall.analyse``), after the build and outside its
+    wall time; a judge error is recorded in the rows' place."""
+    t0 = time.perf_counter()
+    entry = {"source": self.source, "build": self.builds[self.source]}
+    try:
+        sys.path.insert(0, HERE)
+        import shortfall
+        flat = a[0] if a else k["flat"]
+        cat = a[2] if len(a) > 2 else k["cat"]
+        bounds = k.get("bounds", a[3] if len(a) > 3 else None)
+        margin = k.get("margin", a[4] if len(a) > 4 else 4)
+        entry["rows"] = shortfall.analyse(flat, r.layout, cat, bounds=bounds, margin=margin)
+    except Exception as exc:                  # noqa: BLE001 - one build's judge error is reported
+        entry["rows"], entry["error"] = [], f"{type(exc).__name__}: {str(exc)[:160]}"
+    entry["secs"] = round(time.perf_counter() - t0, 3)
+    self.judge_secs += entry["secs"]
+    self.falls.append(entry)
+
+
+Recorder.judge = _judge
 
 
 def _covers(rec, net):
@@ -326,6 +354,8 @@ def hooked(rec):
                     rec.wall[rec.source] += time.perf_counter() - t0
             if outer:
                 rec.build_done(r)
+                if rec.short:
+                    rec.judge(a, k, r)
             return r
         return f
 
@@ -418,8 +448,9 @@ def expand_sources(args):
     return out
 
 
-def run(sources, echo=print):
+def run(sources, echo=print, short=False):
     rec = Recorder()
+    rec.short = short
     done = []
     with hooked(rec):
         for s in sources:
@@ -499,6 +530,50 @@ def report(data, nets_too=False, top=6, echo=print):
                  f"({n['secs']:.2f} s) [{tried}]" + (f" -- {n['why'][:100]}" if n["why"] else ""))
 
 
+def short_report(data, echo=print):
+    """--short: every build's shortfalls, design- or router-bound; then the headline."""
+    sys.path.insert(0, HERE)
+    import shortfall
+    falls = data.get("short") or []
+    echo("\nshortfalls per build (design-bound: a bound under the ask; router-bound: the element "
+         "at capacity); builds at full rate not listed")
+    for f in falls:
+        if f.get("error"):
+            echo(f"  {f['source']}#{f['build']}: judge error {f['error'][:110]}")
+        elif f["rows"]:
+            echo(f"  {f['source']}#{f['build']}: {len(f['rows'])} short")
+            for r in f["rows"]:
+                echo(f"    {shortfall.line(r)}")
+    judged = [f["rows"] for f in falls if not f.get("error")]
+    full, n, design, router = shortfall.headline(judged)
+    errors = sum(1 for f in falls if f.get("error"))
+    echo(f"\n{full}/{n} builds at full rate; {design} design-bound, {router} router-bound "
+         f"shortfalls" + (f"; {errors} builds the judge could not read" if errors else ""))
+    return {"full": full, "builds": n, "design": design, "router": router, "errors": errors}
+
+
+def _fall_key(r):
+    return f"{r['net']}{':' + r['item'] if r['item'] else ''}"
+
+
+def diff_short(a, b, echo=print):
+    """The shortfalls whose verdict changed between two --short runs."""
+    def rows(d):
+        return {(f["source"], f["build"], _fall_key(r)): r for f in d.get("short") or []
+                for r in f["rows"]}
+    old, new = rows(a), rows(b)
+    changed = 0
+    for k in sorted(set(old) | set(new)):
+        o, n = old.get(k), new.get(k)
+        ov = f"{o['verdict']}/{o['by']}" if o else "full rate"
+        nv = f"{n['verdict']}/{n['by']}" if n else "full rate"
+        if ov != nv:
+            echo(f"  ~ {k[0]}#{k[1]} {k[2]}: {ov} -> {nv}")
+            changed += 1
+    echo(f"{changed} shortfalls changed")
+    return changed
+
+
 def diff(a, b, echo=print):
     def key(n):
         return (n["source"], n["build"], n["net"])
@@ -520,6 +595,8 @@ def diff(a, b, echo=print):
     _pa, fa = tally(a["nets"])
     _pb, fb = tally(b["nets"])
     echo(f"\n{changed} nets changed ({a.get('head', '?')} -> {b.get('head', '?')})")
+    if a.get("short") is not None and b.get("short") is not None:
+        diff_short(a, b, echo)
     for eng in sorted(set(fa) | set(fb), key=lambda e: -(fb.get(e, 0))):
         if fa.get(eng, 0) != fb.get(eng, 0):
             echo(f"  {eng:<44} {fa.get(eng, 0):>5} -> {fb.get(eng, 0):>5}")
@@ -544,6 +621,8 @@ def main(argv=None):
     ap.add_argument("--json", help="write the records here")
     ap.add_argument("--diff", nargs=2, metavar=("A", "B"))
     ap.add_argument("--top", type=int, default=6, help="reasons shown per engine and outcome")
+    ap.add_argument("--short", action="store_true",
+                    help="judge every build's shortfalls: design- or router-bound (in --json too)")
     a = ap.parse_args(argv)
     if a.diff:
         with open(a.diff[0], encoding="utf-8") as fa, open(a.diff[1], encoding="utf-8") as fb:
@@ -553,11 +632,15 @@ def main(argv=None):
     sources = expand_sources(a.sources)
     print(f"route_engines: {len(sources)} sources")
     t0 = time.perf_counter()
-    rec, done = run(sources)
+    rec, done = run(sources, short=a.short)
     data = {"tool": "route_engines", "version": 1, "head": head(),
             "date": time.strftime("%Y-%m-%d %H:%M"), "secs": round(time.perf_counter() - t0, 1),
             "builds": sum(rec.builds.values()), "sources": done, "nets": rec.nets}
     report(data, a.nets, a.top)
+    if a.short:
+        data["short"] = rec.falls
+        data["shortfall"] = short_report(data)
+        print(f"(the judge took {rec.judge_secs:.1f} s of it)")
     print(f"\n{data['secs']} s")
     if a.json:
         with open(a.json, "w", encoding="utf-8", newline="\n") as fh:
