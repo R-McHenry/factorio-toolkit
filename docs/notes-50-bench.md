@@ -542,8 +542,9 @@ capacity".
 
 ## 5.0 step 3: what stands is a host (branch `claude/router50-step3`, 12-06)
 
-Cut from main 5d9bf03, kernel fkroute 0.5.3 (no kernel change was needed). Code commit ba55c3a;
-this section is the commit after it. Not merged, not pushed.
+Cut from main 5d9bf03, kernel fkroute 0.5.3 (no kernel change was needed). Code commits ba55c3a
+and, after an independent check, c5757e5 ("After the check" at the end of this section); this
+section is the commit after each. Not merged, not pushed.
 
 **Done (part 1 of the step).** A net whose ends changed is routed by its own lane job over what
 stands of it, in place of the patcher:
@@ -556,7 +557,9 @@ stands of it, in place of the patcher:
 - The normal consumer legs and driver joins then run over the seeded tree. Three moves exist only
   for a seeded tree: `split_end` (the splitter's other half lands on the goal tile, for an end
   whose tile the trunk holds), `out` (the free output of a standing one-output splitter) and a
-  hand-only tap beside a trunk belt (`_tap_standing`).
+  hand-only tap off a trunk belt or underground end within a hand's reach (`_tap_standing`: the
+  short hands first, then the job's long one, before any belt leg). A start whose cheapest leg
+  does not attach is set aside and the leg searched again (at most 16 starts a goal).
 - `route._grow_net` does what `_patch_net` did around the search: the same judge prelude
   (`_serving`, `_trunk`, leak and apart checks), then the lane job, then the plan mapped back onto
   the standing entities by kind and tile so their keys are kept. `_standing` calls it first; only a
@@ -601,7 +604,10 @@ stands of it, in place of the patcher:
 | example compact-mall | 20 nets routed; 152 belts, 22 underground ends, 3 splitters, 35 inserters | the same, net by net |
 
 The tally's `patch`/`grow` rows count only failures: a net that is patched or grown is reported as
-`patched`, not as a routed row. Every net that routed before routes and passes the judge.
+`patched`, not as a routed row. On the tally and the bench every net that routed before routes and
+passes the judge; outside that fixed set one fuzz case did not at ba55c3a (fixed in c5757e5, see
+"After the check"). The tally at ba55c3a totals 986 nets, 983 routed against the baseline's 987 and
+984: the one changed net is patched now, so it is no routed row.
 
 **Tests changed.**
 
@@ -623,10 +629,13 @@ The tally's `patch`/`grow` rows count only failures: a net that is patched or gr
 - `tests/test_compile_once.py` reads `out/frames.json` beside its design `t.fk`, which is the
   working directory. A full router-suite run leaves a file there that fails two of its tests
   (`test_a_twin_takes_the_first_ones_routes`, `..._turned_180_...`: "crosses-frame") on the next
-  run, with `FK_GROW=0` as well. Deleting `out/frames.json` first gives the 446 green. This is on
-  main too.
-- `tests/test_flow.py` has 4 failures with and without growth (a moved row's poles, two resumes,
-  the diff replay); not router modules.
+  run, with `FK_GROW=0` as well. A worktree with no `out/` is green as it is; the run itself
+  leaves `out/frames.json` behind, so it is deleted before the next one. This is on main too.
+- `tests/test_flow.py` has 4 failures (a moved row's poles, two resumes, the diff replay) and
+  `tests/test_examples_docs.py` 13 (the examples and two `TwoRoundsTest` tests), the same 17 with
+  and without growth and at 21720d7 with the later change stashed; not router modules.
+- `tests/test_net_contract.py` under `FK_NATIVE=check` or `FK_NATIVE=0` fails 7 (8 on the base
+  commit, the checker's run): not from this branch.
 - `test_route_cost.test_redgreen_dear_belts` failed once in a loaded run (299 against a bound of
   293.6 placements) and passes alone and in the final run: a time budget under load.
 
@@ -635,3 +644,52 @@ It does not: the lane pair and the other non-lane jobs are the patcher's only ca
 they are outside "the net's own lane job" until those nets are lane jobs. And part 2 is mostly
 work in the unit pass and the net file (who rides whom), not in the Host code of the search, which
 already rides.
+
+**After the check (c5757e5).** An independent check of ba55c3a found two defects in the growth and
+two tests that had lost a case. Both defects were real and are fixed in `lanesearch.py`
+(`_route_net`'s seeded loop and `_tap_standing`); nothing native changed.
+
+- *A net the patcher could grow was held as failed.* PLATES (test_route) with
+  `a4 @(2, 18)` added: the cheapest leg cut a splitter beside the trunk whose other half took the
+  tile a4's hand needed, `_attach` refused it, and the seeded loop stopped at "the lanes break at
+  a4/m0" (6 of 8 pairs). The loop now sets that start aside and searches the leg again; the net
+  grows with a splitter in place of `~plates/b6`, 5 belts, 2 underground ends and 1 inserter, 18
+  of 19 kept (the patcher: `b5`, 4 belts). The goal test still accepts such a leg (`_tap_goal`
+  does not see the splitter's half); that is the other track's code and also costs a rung on a
+  first route.
+- *The hand-only tap was offered too narrowly.* The cause was not quite as reported: the three
+  fuzz cases needed a long hand (the goal's first rung has short hands only, and the belt leg
+  succeeded on that rung), one of them off an underground exit, and `TapSink.h` is 1, not 0, for
+  a long hand's belt, so the old `h > 0` filter skipped it. `_tap_standing` now tries every trunk
+  belt and underground end, the short hands first and then the job's long hand, for a goal of one
+  hand. The three cases lay one inserter, 34 of 34 kept, 35 carriers, the patcher's answer exactly.
+- No fall back to `_patch_net` after a growth failure was added: the search was mended instead,
+  and the patcher stays the path of nets that are no lane job only.
+
+| | ba55c3a | c5757e5 |
+|---|---|---|
+| router modules, one process (37 modules, kernel) | 446 green, 4 expected failures | 451 green, 4 expected failures, 167 s |
+| fuzz, 112 builds (a consumer, a driver or both added to PLATES and to a chest net), growth against `FK_GROW=0` | 1 growth fails where the patcher lays; 5 growths keep fewer standing carriers; growth dearer in 14, cheaper in 10 | 0; 0 (more kept in 32); dearer in 10 (1 to 5 carriers), cheaper in 10; 5063 carriers against the patcher's 5074 over the 112 |
+| fuzz, judged (connect and `fkp.invariants`) | 109 clean both ways; 1 growth fails, 1 patcher fails, 1 both | growth 111 clean and the patcher 110: `a4 @(10, 2)` is judged bad under the patcher only, `a4 @(2, 2)` both ways (the machine stands on `ore_`'s route) |
+| probe, 19 modules with a changed net (233 tests) | 34 grown, 15 failed, 6 no lane job | 26 grown, 12 failed, 6 no lane job, 0 exceptions (fewer rows: the module list differs); the patcher lays none of the 12 but the two mocked ones |
+| chains (4 consumers added in turn, then an unchanged rebuild) | every step patched and connected | the same |
+| `FK_NATIVE=check`: PatchTest, test_lane_growth, test_router_keep, test_route_keep_2074 | no parity error | no parity error, 23 green |
+| tally `--diff` against bea9cf7 | 1 net changed | 17 rows changed, all in `PatchTest` (the split test and the new ones); 990 nets in 88 builds, 987 routed, 3 failed; `grow` 0 routed, 2 failed (the mocked test) |
+| bench `--short --diff` against bea9cf7 | 0 jobs changed | 0 jobs changed, 10 of 17 at full rate, 20 design-bound and 3 router-bound; 3.9 s beside other jobs |
+
+Tests, after the check:
+
+- `test_route.PatchTest.test_a_patch_that_cannot_be_laid_routes_the_net_again` is again only what
+  its name says (a growth that fails holds the belt net; `retry="always"` routes it again). Its
+  first half is `test_a_lone_hand_grows_a_belt_to_a_far_consumer`, with the exact line
+  (`1 -> 2, b.in1: 16 belts, 2 inserters; 1 of 1 carriers kept`, 19 carriers) in place of a regex.
+- New: `test_a_start_whose_leg_does_not_attach_is_not_the_last_word` (the first defect) and
+  `test_a_hand_alone_off_what_stands` (the second, three positions).
+- `test_net_contract.PlantedKeptUnmendedTest`: a kept route with a hole that the lane job cannot
+  mend (mocked, as in PatchTest) is reported FAILED with a reason, 11 of 12 connected: the case
+  `PlantedKeptTest` covered before growth mended its hole. `_Planted` got a `rebuild` hook for it.
+
+Still open from the check: the mend of a one-belt hole takes up 61 of 68 carriers under the status
+`patched` (detached fragments are not hosts yet); growth is dearer than the patcher by 1 to 5
+carriers in 10 of the 112 fuzz builds (a different splitter or path, not a missing move that was
+looked into). Parts 2 and 3 are as above: not built, no flag.
