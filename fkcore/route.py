@@ -152,8 +152,6 @@ FLUID_BUDGET = 3.0
 #: stand as they did (``route --again NET`` tries it); the 20261030-2352 world's six nets that
 #: never route cost 5-10 s each in every build. Bump it when the router can find more.
 MEMO_VERSION = 1
-#: 2.1 ``route --m2m``: many-to-many nets above one lane go to ``fkcore.m2m`` (``route_layout``);
-#: True on both lanes (2.1.21), "left" on the left lane only (version 1): ``RouteCtx.m2m``
 #: 4.0.17 ``route --cost belt=2,ug=8,split=5``: the prices the search weighs a route by, laid over
 #: ``steiner.COSTS`` (and the lane search's copy) for one ``route_layout``. belt is a belt tile's
 #: price, turn a turn's on top, ug an underground pair's (whatever its span), split a splitter's.
@@ -231,7 +229,6 @@ class NetJob:
     drv: list = field(default_factory=list)        # [(start or source, instance path)]
     rates: dict = field(default_factory=dict)      # 4.0: {source key | start tile: items/s} a wide net's drivers put on
     alone: dict = field(default_factory=dict)      # 4.0.5: a pair's {(goal tile, heading): "l" | "r"}: an end that takes one net's item alone
-    m2m: dict | None = None                        # 2.1 route --m2m: fkcore.m2m.spec_of
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
     direct: list = field(default_factory=list)     # 3.0: [(driver, consumer)] dropped straight in
     # PLAN-LANES phase 2: {tile: (need, feeds)}, a tile other carriers feed (a pair's join):
@@ -308,7 +305,7 @@ class Routed:
     passes: int = 1
     patched: dict = field(default_factory=dict)    # net -> what its patch laid and kept
     again: dict = field(default_factory=dict)      # net -> why its committed route was not kept
-    maxflow: dict = field(default_factory=dict)    # 2.1 --m2m: net -> why its max-flow is short
+    maxflow: dict = field(default_factory=dict)    # a net the width rung widened -> why its max-flow is short
     memo: dict = field(default_factory=dict)       # 3.0: net -> {key, why} of a net that failed
     #: 3.1, the compile store: sealed unit -> {module, key, nets (its own, in order), from
     #: ("routed", "twin <unit>", "store", or None: not keyed), stored (1 when this run wrote it),
@@ -508,8 +505,6 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
     if getattr(flat, "pairs", None):
         from . import pairs
         pairs.merge(flat, out)
-    if ctx.m2m:
-        _mark_m2m(flat, cat, out, ctx=ctx)
     _lane_asks(flat, cat, out)
     for net, job in out.items():
         if job.skip is not None or job.fluid or _abuts(job):
@@ -2267,23 +2262,6 @@ def _driver_rate(flat, fn, entry, path):
     return total / piece[0] if piece else total
 
 
-def _mark_m2m(flat, cat, js, *, ctx):
-    """2.1 ``route --m2m``: a net with two or more drivers and two or more consumers whose flow
-    is above one lane, or whose ``width`` above 2 asks for that many lanes, is laid by
-    ``fkcore.m2m`` (its job's ``m2m``: what each end puts on and takes). Not a lane pair, a
-    pinned lane or a fluid."""
-    from . import m2m as m2mmod
-    cap = _lane_cap(cat)
-    for net, job in js.items():
-        fn = flat.nets.get(net)
-        if fn is None or job.parts or job.fluid or job.skip or net in getattr(flat, "lane_of", {}) \
-                or fn.lane is not None or job.drivers() < 2 or job.consumers() < 2:
-            continue
-        if fn.width > 2 or _flow(flat, fn) > cap + 1e-9:
-            job.m2m = m2mmod.spec_of(flat, cat, fn, job, cap)
-            job.m2m["both"] = ctx.m2m != "left"
-
-
 def _lane_asks(flat, cat, js):
     """A net on both lanes of its belt (``width 2``, or a flow above one lane with two or more
     drivers) is ``NetJob.wide``, and one the source pins to a lane (``lane L``) is
@@ -2296,8 +2274,7 @@ def _lane_asks(flat, cat, js):
     for net, job in list(js.items()):
         fn = flat.nets.get(net)
         if fn is None or job.parts or job.fluid or job.skip or not job.drivers() or \
-                not job.consumers() or net in getattr(flat, "lane_of", {}) or fn.width > 2 \
-                or job.m2m is not None:
+                not job.consumers() or net in getattr(flat, "lane_of", {}) or fn.width > 2:
             continue          # 2.1: a wide net (width above 2) is a ribbon (fkcore.ribbons)
         pin = fn.lane if fn.width < 2 else None
         if pin is None and (job.drivers() < 2 or
@@ -2475,8 +2452,8 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
     seed is a belt of both). Where the seed is no tree the search can go on from (two runs
     apart, a hand that joins no end yet), a net on one belt is laid piece by piece as before:
     each driver to the seed's nearest way in, each consumer from its nearest way out."""
-    if job.m2m is not None or job.fluid:
-        return None, "a seed takes a belt net (not a many-to-many net or a pipe)"
+    if job.fluid:
+        return None, "a seed takes a belt net (not a pipe)"
     grown = why_not = None
     if flat is not None:
         pinned = []
@@ -2653,9 +2630,6 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
     soft_blocked = blocked
 
     def search(ctx):
-        if job.m2m is not None:
-            from . import m2m as m2mmod
-            return m2mmod.route(cat, job, blocked, spans, clear, box, limit, ents, ctx=ctx)
         sctx = ctx.softened(soft)
         if job.mode == "hub":
             return _hub_job(cat, job, soft_blocked, spans, clear, box, limit, ctx=sctx)
@@ -3406,8 +3380,6 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     from . import lanesearch as ls
     net = job.net
     members = fkpmod.net_names(net) or [net]
-    if job.m2m is not None:
-        return None, "a many-to-many net is not grown over what stands", None
     if not job.drivers() or not job.consumers():
         return None, "no driver or no consumer of it is placed", None
     kind = lanejob.kind(job)
@@ -4213,7 +4185,7 @@ def parts_differ(mine, theirs):
 
 #: what a net's part of ``unit_parts`` holds, in order (``part_shas`` names them)
 _NET_PART_NAMES = ("name", "items", "starts", "goals", "taps", "sources", "reserved", "lanes",
-                   "skip", "fluid", "straight", "wide", "pin", "m2m", "parts", "seed")
+                   "skip", "fluid", "straight", "wide", "pin", "parts", "seed")
 
 
 def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=(), seeds=None,
@@ -4310,7 +4282,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
                               sorted((tf.h4(h), sorted((ln, sorted(v)) for ln, v in held.items()))
                                      for h, held in feeds))
                              for t, (need, feeds) in j.lanes.items()),
-                      j.skip, j.fluid, j.straight, j.wide, j.pin, j.m2m is not None,
+                      j.skip, j.fluid, j.straight, j.wide, j.pin,
                       len(j.parts),
                       # 3.1: a seed (fk seed) is an input of the net: it is in the key
                       sorted((key_of(e.key), e.name) + tf.point(e.x, e.y) + (tf.d16(e.dir)
@@ -4536,7 +4508,7 @@ def _module_of(flat, lay, u):
 
 
 def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=60000,
-                 blocked=(), hand=None, patch=None, ug=None, m2m=False, group_budget=None,
+                 blocked=(), hand=None, patch=None, ug=None, group_budget=None,
                  first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
@@ -4550,10 +4522,9 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     (3.9.6): the force's (hand, bulk hand) the links are counted at; default (1, 1). ``ug``: the fastest belt tier a
     ribbon's tunnels may have (yellow, red, blue, turbo; default yellow): a ribbon reaches as far
     as it, and lays each tunnel with the slowest tier that reaches it (2.1 ribbon tunnels).
-    ``m2m`` (2.1, ``route --m2m``): a net with two or more drivers and two or more consumers
-    whose flow is above one lane (or whose ``width`` above 2 asks for that many lanes) is laid by
-    ``fkcore.m2m`` and gets a ``MAXFLOW`` line; without it nothing changes. ``m2m="left"``: on
-    the left lane only (version 1); otherwise on both lanes (2.1.21).
+    (The finish, W14: ``m2m`` is gone. A net whose flow is above what its belt carries is
+    widened by the ladder's width rung where the designer turns it on, ``ladders``, and gets a
+    ``MAXFLOW`` line; ``fkcore.m2m``.)
 
     3.0, the build script's routing policy: ``group_budget`` (FLUID_BUDGET: the seconds a
     failed fluid net's passes in other orders get; the finish, W10: the belts have no group
@@ -4600,7 +4571,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
                   keep=frozenset(keep or ()), stale=dict(stale or {}),
                   regions=tuple(regions or ()), manual=tuple(manual or ()))
-    ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug, m2m=m2m,
+    ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
                     costs=over, ladders=ladders, pipe=pipe, standing=standing)
     res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
                         store=store, **policy, ctx=ctx)
@@ -4608,10 +4579,10 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     return res
 
 
-def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, m2m=False, costs=None,
+def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=None,
               ladders=None, pipe=None, standing=None) -> RouteCtx:
     """The settings one ``route_layout`` runs with (``fkcore.ladder.RouteCtx``), from its
-    arguments: ``hand``, ``pinned_hand``, ``hand_size``, ``ug``, ``m2m`` and ``costs`` as
+    arguments: ``hand``, ``pinned_hand``, ``hand_size``, ``ug`` and ``costs`` as
     ``route_layout`` documents them; ``ladders``: {"" | module path | net: Ladder} over the
     defaults; ``pipe`` and ``standing``: the fluid router's (the names it lays, the standing
     carriers that are no entity). The sizing (``taps``, ``need``, ``hand_rate``) and the inserter vectors
@@ -4625,7 +4596,6 @@ def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, m2m=Fal
             raise ValueError(f"hand is a short inserter ({short}), got {hand!r}")
         ctx.hands = ((hand,), (hand, "long-handed-inserter"))
     ctx.ug_tiers = ribmod.ug_tiers(cat, ug or "yellow")
-    ctx.m2m = "left" if m2m == "left" else bool(m2m)
     ctx.hand_size = tuple(int(v) for v in hand_size) if hand_size else (1, 1)
     if pinned_hand is None:
         pinned_hand = bool(hand) and hand != "fast-inserter"
@@ -4933,7 +4903,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     from . import ribbons as ribmod
     pending = set(todo) | {n for n in js if n not in have and n not in patch and n not in abut
                            and not js[n].fluid}
-    pending = {n for n in pending if js[n].m2m is None}     # 2.1 --m2m: lanes, not a ribbon
     ribs = ribmod.plan(flat, cat, js, pending)
     ribs = {k: r for k, r in ribs.items() if any(n in todo for n in r.nets)}
     rib_of = {n: k for k, r in ribs.items() for n in r.nets}
@@ -5154,12 +5123,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     def ridable(net, on):
         """``unitroute.hands_of`` over the nets of ``net``'s unit with carriers on the ground
         ``on`` that share a driver machine with it (Rory 11-11): a hand of theirs into a
-        consumer of ``net`` carries ``net`` too. A wide net, a pin or an m2m net lays hands of
+        consumer of ``net`` carries ``net`` too. A wide net or a pin lays hands of
         its own; a lane pair rides by its machine drivers and consumers
         (``lanejob.links``)."""
         job = js[net]
-        if not job.sources or not job.taps or job.wide or job.pin \
-                or job.m2m is not None or job.straight:
+        if not job.sources or not job.taps or job.wide or job.pin or job.straight:
             return {}
         u = _unit(net, sealed)
         others = {o for sk, _r in job.sources for o in by_source.get(sk, ())
@@ -5183,11 +5151,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
     def rider(net):
         """A net whose search takes hosts: sharing on, a plain belt net (a pair, a wide net,
-        a pin, a many-to-many net and a pipe ride nothing yet)."""
+        a pin and a pipe ride nothing yet)."""
         from . import lanejob
         job = js[net]
-        return shares(net) and not job.fluid and job.m2m is None \
-            and lanejob.kind(job) == "plain"
+        return shares(net) and not job.fluid and lanejob.kind(job) == "plain"
 
     def unit_view(net, on):
         """The ``unitroute.HostView`` of the ground ``on`` in ``net``'s unit, or None (nothing
@@ -5280,9 +5247,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if k not in link_cache:
             from . import lanesearch as ls
             out, job = {}, js[k]
-            # (a lane pair's hands are ``lanejob.links``' and a wide net, a pin or an m2m net
+            # (a lane pair's hands are ``lanejob.links``' and a wide net or a pin
             # lays hands of its own: no link is pre-priced for them)
-            if not (job.wide or job.pin or job.m2m is not None or job.straight or _pair(k)):
+            if not (job.wide or job.pin or job.straight or _pair(k)):
                 for sk, srect in job.sources:
                     if not _hand_from(job, sk):
                         continue
@@ -5548,8 +5515,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             if net is None or net not in added or net not in mine_set:
                 return f"{net or 'the carrier'} was not laid in this unit this run"
             job = js[net]
-            if net in rib_of or net in seeds or job.m2m is not None:
-                return f"{net} is a ribbon, a seeded or a many-to-many net"
+            if net in rib_of or net in seeds:
+                return f"{net} is a ribbon or a seeded net"
             if str(how.get(net, "")).startswith(("held", "laid as ")):
                 return f"{net} stands as it was laid before"
             if net in riders.rides and not rides:
@@ -5708,6 +5675,84 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 return bad
             return lambda: restore(was)
 
+        widened = {}
+
+        def widen(net, mode, told):
+            """Rung 5 (the finish, W14): ``net`` widened where it stands: runs added by the
+            lane search from the source side of what binds to its sink side while its own
+            measure rises (``fkcore.m2m.augment``). ``mode``: the width choice's (a number:
+            the most belts across its narrowest cut). ``told``: a dict for what was laid.
+            -> the undo, or why nothing was laid."""
+            from . import m2m as m2mmod
+            job, fn = js[net], flat.nets.get(net)
+            if fn is None or not job.drivers() or not job.consumers():
+                return f"{net} has no driver or no consumer placed"
+            old = added[net]
+            if widened.get(net) == sig(old):
+                # the loop ran until no run raised its measure: the same carriers again
+                # would be searched the same way
+                return "it was widened as far as its runs raise its flow"
+            spec = m2mmod.spec_of(flat, cat, fn, job, _lane_cap(cat))
+            was = snap()
+            keys = {e.key for e in old}
+            ground = [e for e in ents if e.key not in keys]
+            fnet, bnet = net_frames(net)
+            g_ents, g_frames = _clipped(ground, fnet, bnet)
+            g_terrain = _clipped((), terrain, bnet)[1] if terrain else ()
+            blocked_ = _ground(cat, g_ents, g_frames, js, net, g_terrain, bnet) \
+                | (set(avoid(net)) - set(job.ends()))
+            spans0 = _ug_spans(cat, g_ents)
+
+            def grid_of(mine_):
+                tiles = {t for e in mine_ for t in fkpmod.tiles_of(cat, e)}
+                own_spans = _ug_spans(cat, mine_)
+                return _Bounded(blocked_ | tiles | set(_belt_fronts(cat, mine_)), bnet,
+                                {a: set(spans0[a]) | own_spans[a] for a in (0, 1)}, ctx=ctx)
+
+            mkeys = {k for k, _r in list(job.sources) + list(job.taps)}
+            measure = m2mmod.Measure(cat, spec, [e for e in ground if e.key in mkeys],
+                                     [k for k, _r in job.sources], [k for k, _r in job.taps])
+            got, text, info = m2mmod.augment(
+                cat, net, old, measure, grid_of, dict(job.sources), dict(job.taps),
+                tuple(ctx.hands[0]), ctx.lane_costs, limit,
+                belts=mode if isinstance(mode, int) and not isinstance(mode, bool) else None,
+                clear=_belt_tiles(cat, g_ents))
+            told.update(info)
+            if not info["runs"]:
+                widened[net] = sig(old)
+                return f"no run added ({text})"
+            widened[net] = sig(got)
+            lay(net, got, f"{str(was[2].get(net, '')).split('; ladder', 1)[0]}; ladder: "
+                f"{text}", ground)
+            return lambda: restore(was)
+
+        def faster(J, net, mode, told):
+            """Rung 6 (the finish, W14): the belts, undergrounds and splitters of ``net`` the
+            design asks more of than their tier carries get the slowest tier that carries it
+            (``fkcore.tiers.ask``, the tiers step's own rule, from the judge's required
+            flows). ``mode``: the tier choice's (a tier name: the fastest allowed).
+            -> the undo, or why nothing changed."""
+            nonlocal ents
+            from . import tiers as tiersmod
+            allow = tiersmod.TIERS
+            if mode in tiersmod.TIERS:
+                allow = tiersmod.TIERS[:tiersmod.TIERS.index(mode) + 1]
+            mine_ = {e.key: e for e in added[net]}
+            names = tiersmod.ask(J.rr.lg, J.rr.need or {}, cat, mine_, allow, J.rr.need_edge)
+            if not names:
+                return (f"no carrier of {net} is asked more than its tier carries, or no "
+                        "faster tier is allowed")
+            was = snap()
+            swap = {k: fkpmod.Entity(e.key, names[k], e.x, e.y, e.dir, dict(e.attrs))
+                    for k, e in mine_.items() if k in names}
+            told["tier"] = max(tiersmod.tier_of(n)[1] for n in names.values())
+            told["n"] = len(swap)
+            added[net] = riders.swap(added[net], swap)
+            ents = riders.swap(ents, swap)
+            how[net] = (f"{str(how.get(net, '')).split('; ladder: tier', 1)[0]}; ladder: tier "
+                        f"{tiersmod.TIERS[told['tier']]} on {len(swap)} carriers")
+            return lambda: restore(was)
+
         def held(J, el):
             """The hold a hand element stands for and what its hands lack: the hold the hand
             is at where that one is short of hands, else the first hold of its net that is
@@ -5841,6 +5886,24 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 return [Try(owner, f"{key}'s ring tiles priced for {', '.join(holders)}; they "
                             f"and {owner} negotiate again",
                             lambda: renegotiate(owner, holders, ring, cx, check))]
+            if rung in (5, 6):
+                bad = fixed(owner)
+                if not bad and (owner not in flat.nets
+                                or len(fkpmod.net_names(owner) or [owner]) > 1):
+                    bad = f"{owner} is a lane pair (not widened)"
+                if bad:
+                    return bad
+                lad = ctx.ladder_of(owner)
+                told = {}
+                if rung == 5:
+                    return [Try(owner, "a second belt: runs added from the source side of "
+                                "what binds to its sink side",
+                                lambda: widen(owner, lad.width.mode, told),
+                                lambda: f"width {max(2, math.ceil(told.get('belts', 0) - 1e-6))}")]
+                from . import tiers as tiersmod
+                return [Try(owner, "a faster tier on the carriers the design asks more of "
+                            "than they carry", lambda: faster(J, owner, lad.tier.mode, told),
+                            lambda: f"tier {tiersmod.TIERS[told.get('tier', 0)]}")]
             return f"no move for rung {rung}"
 
         def keep(net, rung, what):
@@ -5944,8 +6007,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     if isinstance(store, str):
         store = compiledmod.Store(store)
     from . import fluid_route as fluidmod
-    settings = (tuple(ctx.hands), tuple(ctx.ug_tiers or ()), tuple(ctx.pipe),
-                ctx.m2m) + ((price_part(ctx=ctx),) if price_part(ctx=ctx) else ())
+    settings = (tuple(ctx.hands), tuple(ctx.ug_tiers or ()), tuple(ctx.pipe)) \
+        + ((price_part(ctx=ctx),) if price_part(ctx=ctx) else ())
     twins, compiled, reused, keys_of, cinfo = {}, {}, {}, {}, {}
     pressure = {}                # R2: unit -> the negotiation's history (the units that negotiated)
     fpass = None                 # 3.1.4: the fluid world, built at the first unit with pipes
@@ -6378,9 +6441,13 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             lines.append(rib_lines[key])
     short = {}
     for net in sorted(js, key=fkpmod.natural_key):
-        if js[net].m2m is not None and net in added and net in todo:
+        # the finish, W14: a net the width rung widened (``climb_unit``) gets its MAXFLOW line
+        if net in added and net in todo and net in flat.nets \
+                and "; ladder rung 5" in str(how.get(net, "")):
             from . import m2m as m2mmod
-            text, why = m2mmod.report(cat, js[net], added[net], list(new.entities.values()))
+            spec = m2mmod.spec_of(flat, cat, flat.nets[net], js[net], _lane_cap(cat))
+            text, why = m2mmod.report(cat, js[net], spec, added[net],
+                                      list(new.entities.values()))
             lines.append(text)
             if why:
                 short[net] = why

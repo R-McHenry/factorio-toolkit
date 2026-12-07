@@ -34,7 +34,7 @@ from dataclasses import replace
 
 from . import fkp as fkpmod
 
-__all__ = ["TIERS", "FAMILY", "assign", "choose", "tier_of"]
+__all__ = ["TIERS", "FAMILY", "assign", "ask", "choose", "tier_of"]
 
 TIERS = ("yellow", "red", "blue", "turbo")
 FAMILY = {
@@ -174,6 +174,26 @@ def choose(lg, required, cat, entities, mode="minimize", allow=TIERS, budgets=No
         notes.append(f"reverted {_many(len(back), 'underground pair')} whose pairing a tier "
                      f"change would alter: {_keys({k for p in back for k in p})}")
     return out, notes
+
+
+def ask(lg, required, cat, entities, allow=TIERS, required_edge=None):
+    """A per-carrier tier ask (the finish, W14: the ladder's tier rung, ``route.climb_unit``):
+    of ``entities`` ({key: entity}, one net's carriers), the belts, undergrounds and splitters
+    that are asked more than their tier carries -> {key: the name of the slowest allowed tier
+    that carries it}; nothing goes down a tier. ``lg``, ``required`` and ``required_edge``:
+    the unit judge's lane graph and what the design asks of each node and edge
+    (``routed.Routed.lg``, ``need``, ``need_edge``); ``allow``: the tiers it may take, of those
+    the catalog has."""
+    allow = [t for t in allow if t == "yellow" or all(
+        cat.has_entity(names[TIERS.index(t)]) for names in FAMILY.values())]
+    tiers, _notes = choose(lg, required, cat, entities, "minimize", allow, None, (),
+                           required_edge)
+    out = {}
+    for key, t in tiers.items():
+        family, now = tier_of(entities[key].name)
+        if t > now:
+            out[key] = FAMILY[family][t]
+    return out
 
 
 def _keep_pairing(entities, out, cat):

@@ -4216,6 +4216,250 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     return tree, problems
 
 
+# -- the augmenting run (the finish, W14: width) --------------------------------------------------
+#: searches a run gets when what the leg found overlaps its own start or end
+AUG_TRIES = 6
+
+
+class Cut:
+    """Where a net that carries less than it is asked could take one more run, on one lane
+    (the finish, W14; from the judge: ``fkcore.m2m.Measure``). ``up`` {(carrier id, lane)}: the
+    lanes upstream of what binds (items wait there); ``down``: the lanes downstream of it with
+    room that reach a consumer short; ``side``: the lanes a side-load may fill (downstream, room
+    at their head); ``fed``: the lanes anything feeds; ``spare``: the driver machines with
+    items left; ``want``: the consumer machines that take more."""
+
+    def __init__(self, up=(), down=(), side=(), fed=(), spare=(), want=()):
+        self.up, self.down, self.side = frozenset(up), frozenset(down), frozenset(side)
+        self.fed, self.spare, self.want = frozenset(fed), frozenset(spare), frozenset(want)
+
+
+def _straights(at, ends=False):
+    """[(id, tile, heading)] of a net's belts a splitter may replace (``at`` {tile: (id,
+    heading, kind)}): a plain belt fed from behind by a carrier heading the same way, running
+    on into one that takes from behind, and side-loaded by none (a splitter there would cut the
+    side-load off). ``ends``: the belts a run may end at where the net winds
+    (``_augment``'s ``winding``), which also run on into a belt that turns or that they
+    side-load (a splitter's half feeds it as the belt did). A run starts only at a belt that
+    runs straight on."""
+    out = []
+    for n in sorted(at):
+        i, d, kind = at[n]
+        if kind != "belt":
+            continue
+        fed = False
+        for side in (1, 3):
+            sh = (d + side) % 4
+            q = at.get(_step(n, sh))
+            if q is not None and q[2] in ("belt", "tier", "ug_out") and q[1] == (sh + 2) % 4:
+                fed = True
+        b, a = at.get(_step(n, d, -1)), at.get(_step(n, d))
+        if fed or a is None or b is None or b[1] != d or b[2] == "ug_in" \
+                or a[2] == "ug_out" or a[1] == (d + 2) % 4 \
+                or (a[1] != d and (not ends or a[2] not in ("belt", "tier"))):
+            continue
+        out.append((i, n, d))
+    return out
+
+
+def _split_plan(n, m, d, first=None):
+    """A splitter over tiles ``n`` and ``m`` heading ``d``; ``first``: its output priority (the
+    half looking along it, "left" or "right")."""
+    p = {"name": "splitter", "x": (n[0] + m[0]) / 2 + 0.5, "y": (n[1] + m[1]) / 2 + 0.5,
+         "direction": _fdir(d), "role": "spine", "net": "net"}
+    if first:
+        import json
+        p["config"] = json.dumps({"output_priority": first}, sort_keys=True)
+    return p
+
+
+def _run_plan(path, last_head):
+    """Plan entities of a run's states (4-tuples, in order), its last belt heading
+    ``last_head``."""
+    out = []
+    for j, (x, y, d, ex) in enumerate(path):
+        nxt = path[j + 1] if j + 1 < len(path) else None
+        if nxt is not None and nxt[3]:
+            out.append(_ent("underground-belt", x, y, d, "net", "input"))
+        elif ex:
+            out.append(_ent("underground-belt", x, y, d, "net", "output"))
+        else:
+            out.append(_ent("transport-belt", x, y, nxt[2] if nxt is not None else last_head,
+                            "net"))
+    return out
+
+
+def _augment(grid, belts, cut, lane, sources=None, taps=None, hands=("inserter",), costs=None,
+             table=None, limit=60000, banned=(), clear=(), winding=False):
+    """One more run for a net that stands (the finish, W14: flow above one belt by augmenting
+    legs; before it ``fkcore.m2m`` searched these with the tree search): one leg of the lane
+    search from every start at once to the nearest end, on ``lane`` ("L" | "R").
+
+    ``grid``: the ground with the net's own carriers on it. ``belts`` [(id, tile, heading 0-3,
+    kind belt | tier | ug_in | ug_out | splitter)] the net's belts as laid (a splitter: a row a
+    half; tier: a belt faster than the router lays, no start and no end of a run).
+    ``cut`` (``Cut``): where the run may start and end.
+
+    - A start is a split of a straight belt upstream of the cut (the belt becomes a splitter,
+      the run leaves by its new half and comes first: output priority on the run's side, for
+      the game splits evenly where the run is there to take what the belt on cannot), or a new
+      drop from a driver of ``cut.spare`` (``sources`` {key: rect}; the hand ``hands[0]`` on
+      the side of the run's first belt that fills ``lane``).
+    - An end is a merge splitter into a straight belt downstream of the cut (the lanes kept),
+      a side-load onto a lane of a belt downstream that nothing feeds, or a new tap into a
+      consumer of ``cut.want`` (``taps`` {key: rect}; one hand of ``hands``; the run's last
+      belt points into no belt: ``clear``, the tiles other belts stand on).
+
+    ``winding``: a run may also end at a belt that runs on into a turn or a side-load. A
+    column of consumers with hands on both sides is served by a belt that winds, no three
+    belts of it in a row (the hourglass's 32 to 16: no run reached its sink side, 17.5 of
+    64/s); but such an end is the cheaper one wherever both are there and the max-flow counts
+    it whole where the game's rules get less from it (the hourglass's 16 to 16: 15.9 of
+    22.4/s with them, 22.4 without), so the caller asks for them only once the ends on
+    straight belts raise nothing more.
+
+    -> ((adds: plan entities, swaps [(belt id, the splitter's plan entity)], cost, the start,
+    the end), None), or (None, why). ``banned``: the starts to leave out (a run from there
+    raised nothing). Whether the run helps is the judge's to say: the caller keeps it only
+    when the rate rises."""
+    k = dict(COSTS, **(costs or {}))
+    sources, taps = dict(sources or {}), dict(taps or {})
+    at, tile_of = {}, {}
+    for i, t, h, kind in belts:
+        at[tuple(t)] = (i, int(h), kind)
+        if kind == "belt":
+            tile_of[i] = (tuple(t), int(h))
+    tree = LaneTree(grid, 1, costs, table)
+    free = tree.free
+    straights = _straights(at)
+    enders = _straights(at, ends=True) if winding else straights
+    starts = {}
+
+    def start(st, g0, how):
+        if how not in banned and (st not in starts or g0 < starts[st][0]):
+            starts[st] = (g0, how)
+
+    for i, n, d in straights:
+        if (i, lane) not in cut.up:
+            continue
+        for side in (1, 3):
+            m = _step(n, (d + side) % 4)
+            o2 = _step(m, d)
+            if free(m) and free(o2):
+                start((o2[0], o2[1], d, 0, 1, 1), k["split"] - k["belt"], ("split", i, side, lane))
+    for key in sorted(cut.spare, key=str):
+        if key not in sources:
+            continue
+        for q, g in _ring(sources[key], 1):
+            r = (g + 2) % 4                      # from the machine out to the hand's tile
+            b = _step(q, r)
+            for h in ((r + 1) % 4, (r + 3) % 4):
+                if phys.drop_lane(r * 4, h * 4) != lane:
+                    continue
+                c = _step(b, h)
+                if free(q) and free(b) and free(c):
+                    start((c[0], c[1], h, 0, 1, 1), k["hand"] + k["belt"],
+                          ("src", key, q, b, h, r))
+    goals, ends = [], []
+    for i, n, d in enders:
+        if (i, lane) not in cut.down:
+            continue
+        for side in (1, 3):
+            m = _step(n, (d + side) % 4)
+            a, spare = _step(m, d, -1), _step(m, d)
+            if free(m) and free(a) and spare not in at and spare not in clear:
+                goals.append(Fixed(f"merge{i}.{side}", a, d, (ANY, ANY), nets=(1,)))
+                ends.append(("merge", i, side, m))
+    for i, n, d in enders:
+        for side in (1, 3):
+            near = "R" if side == 1 else "L"
+            if (i, near) in cut.fed or (i, near) not in cut.side:
+                continue
+            sh = (d + side) % 4
+            m = _step(n, sh)
+            if free(m):
+                goals.append(Fixed(f"side{i}.{side}", m, (sh + 2) % 4, (ANY, ANY), nets=(1,)))
+                ends.append(("side", i, side, m))
+    for key in sorted(cut.want, key=str):
+        if key in taps:
+            goals.append(Tap(key, taps[key], (1,), 1, tuple(hands)))
+            ends.append(("tap", key))
+    if not starts or not goals:
+        return None, "no start or no target"
+    hosts = dict.fromkeys(set(at) | {tuple(t) for t in clear})
+    sp = _Spec(tree, hosts, goals, {}, {}, {}, table, False)
+    sp.no_stub = True
+    # an end's front is a splitter's new half or the belt it side-loads: no ground of the leg
+    # (two ends may share it), checked on the run that is found
+    sp.extra -= sp.fronts
+    targets = list(range(len(goals)))
+    for _try in range(AUG_TRIES):
+        rows = [(st, g0) for st, (g0, _how) in sorted(starts.items())]
+        got = _leg(sp, rows, targets, limit) if rows and targets else None
+        if got is None:
+            return None, "no run reaches the sink side"
+        path, gi, gcost = got
+        how = starts[path[0][0]][1]
+        run, bad = _aug_run(tree, tile_of, [p[:4] for p, _m in path], how, ends[gi], goals[gi],
+                            gcost, k, hands)
+        if run is not None:
+            return run, None
+        if bad == "end":
+            targets.remove(gi)
+        else:
+            del starts[path[0][0]]
+    return None, "every run found overlaps its own ends"
+
+
+def _aug_run(tree, tile_of, path, how, end, goal, gcost, k, hands):
+    """The plan of a run ``_augment`` found, checked: -> ((adds, swaps, cost, start, end),
+    None), or (None, "start" | "end": which of the two it overlaps)."""
+    adds, swaps, taken = [], [], set()
+    tiles = [(s[0], s[1]) for s in path]
+    if how[0] == "split":
+        _k, i, side = how[:3]
+        n, d = tile_of[i]
+        m = _step(n, (d + side) % 4)
+        # the run first: a splitter splits evenly, and the run is there to take what the belt
+        # on cannot; it passes on only what the run cannot take
+        swaps.append((i, _split_plan(n, m, d, "right" if side == 1 else "left")))
+        taken.add(m)
+    else:
+        _k, key, q, b, h, r = how
+        adds.append(_tap_ent(hands[0], q, _fdir((r + 2) % 4), None, f"{key}->net"))
+        adds.append(_ent("transport-belt", b[0], b[1], h, "net"))
+        taken |= {q, b}
+    if set(tiles) & taken:
+        return None, "start"
+    cost = gcost
+    if end[0] == "merge":
+        _k, i, side, m = end
+        if any(sw[0] == i for sw in swaps):
+            return None, "end"
+        n, d = tile_of[i]
+        swaps.append((i, _split_plan(n, m, d)))
+        adds += _run_plan(path, d)
+        taken |= {m, _step(m, d)}                  # its spare output points there
+        cost += k["split"] - k["belt"]
+    elif end[0] == "side":
+        _k, i, side, m = end
+        if any(sw[0] == i for sw in swaps):
+            return None, "end"
+        adds += _run_plan(path, (tile_of[i][1] + side + 2) % 4)
+    else:
+        got = goal.pick(path, tree, taken=taken)
+        if not got or not got[0]:
+            return None, "end"
+        adds += _run_plan(path, path[-1][2])
+        for q, name, direction, sink, arm in got[0]:
+            adds.append(_tap_ent(name, q, direction, arm, f"net~{sink}"))
+            taken.add(q)
+            cost += k["tap"]
+    if len(set(tiles)) != len(tiles) or set(tiles) & taken:
+        return None, "end"
+    return (adds, swaps, round(cost, 3), how, end), None
+
+
 def route(grid, job, hosts=(), costs=None, limit=60000, orders=None):
     """Route ``job`` on ``grid`` (a steiner Grid: the ground; the hosts' tiles blocked in it or
     not), ``hosts`` [(tile, heading, kind, (L, R))] the standing carriers (their lanes as ids:

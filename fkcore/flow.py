@@ -1497,7 +1497,7 @@ def s_route(ctx, args):
     # net that failed last build), --failed keep|drop (a net that fails now keeps the route that
     # stands, or loses it), --area X0,Y0,X1,Y1 (only the nets there are routed; the rest stand)
     o = _opts(args, only="all", effort="normal", hand="any", module="", again="", ug="any",
-              m2m=False, group_budget=route.FLUID_BUDGET, group_max=8, first="",
+              group_budget=route.FLUID_BUDGET, group_max=8, first="",
               skip="", retry_failed="changed", failed="keep", area="", compiled="yes",
               reuse_lab=False, compile="", pipe="", store="", keep="", avoid="", within="",
               cost="", **{"try": "", "for": ""})
@@ -1688,8 +1688,6 @@ def s_route(ctx, args):
                                    standing=_frame_standing(ctx, factory, lay.size),
                                    pinned_hand=not availmod.is_any(ctx.hand_requested),
                                    hand_size=_hands(ctx, {})[:2],
-                                   m2m="left" if o["m2m"] == "left"
-                                   else o["m2m"] not in (False, "no"),
                                    group_budget=float(o["group_budget"]),
                                    first=[p for p in str(o["first"]).split(",") if p],
                                    skip=[p for p in str(o["skip"]).split(",") if p],
