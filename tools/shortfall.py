@@ -421,7 +421,6 @@ def _upstream(ctx, row):
 
 def classify(ctx, row, lane_nets):
     """Fill in a row's bounds and verdict."""
-    rr = ctx.rr
     asked = row["asked"]
     if row["basis"] == "port":
         row.update(bounds={"port": row["got"]}, verdict="design", by="port",
