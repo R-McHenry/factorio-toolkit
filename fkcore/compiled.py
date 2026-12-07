@@ -126,8 +126,13 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.13: host and rider change places where the unit gets cheaper
 #: (``unitroute.swap``), and a ride remembered from an earlier search is judged on the lane
 #: trace of the ground it is taken on (``UnitState.sound``: line11's gears and circuits no
-#: longer end on one lane in some orders)
-ROUTER = "5.0-w16.13"
+#: longer end on one lane in some orders);
+#: 5.0-w16.14 (review, sink-driver): a start two rows give (two hands on one state) is laid
+#: as the row the leg was priced at; no new belt on the tile ahead of an open end of the
+#: net's own tree but that end's own next belt, and no leg ends pointing into the tree
+#: (``LaneTree.fronts``, kernel 0.5.9); under ``carry`` a hop's room is asked of the goal a
+#: leg ends at (``_leg_room``), not of the least of its targets
+ROUTER = "5.0-w16.14"
 
 
 def store_dir(out):

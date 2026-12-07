@@ -349,5 +349,321 @@ class TunnelUnderASourceTest(unittest.TestCase):
         self.assertEqual((rep.nets["cu"].status, rep.leaks), ("connected", []))
 
 
+class HandLaidAtItsPriceTest(unittest.TestCase):
+    """Review, sink-driver 1: two hands of one reach give one start state (the state names the
+    tile, the heading and the lanes, not the hand). The leg is searched at the cheaper hand's
+    price, and that hand is the one laid, whatever the names sort as."""
+
+    def job(self, cheap, dear, under=()):
+        from fkcore.handopts import Option
+        # 2/s out of a chest: one ``cheap`` hand (price 3), or three ``dear`` ones (price 6)
+        opts = [Option(((cheap, 1),), 2.31, 3.0), Option(((dear, 3),), 2.49, 6.0)]
+        put = ls.Put(opts, {cheap: 3.0, dear: 2.0}, {cheap: 2.31, dear: 0.83}, 2.0)
+        goal = ls.Fixed("g", (0, 8), 2, (ls.ANY, ls.ANY), nets={1})
+        return ls.LaneJob(["n"], {}, {1: [("s", (0, 0, 1, 1))]}, [goal], no_stub=True,
+                          puts={"s": put}, cap=7.5, under=under)
+
+    def laid(self, cheap, dear, under=()):
+        res = ls.route(_grid({(0, 0)}), self.job(cheap, dear, under))
+        self.assertEqual(res.problems, [])
+        tree = res.trees[1]
+        self.assertEqual(tree.short, {})
+        return sorted(d[1] for d in tree.drops), res.log
+
+    def test_the_cheaper_option_s_hand_whichever_name_sorts_last(self):
+        for cheap, dear in (("fast-inserter", "inserter"), ("inserter", "fast-inserter")):
+            with self.subTest(cheap=cheap):
+                hands, log = self.laid(cheap, dear)
+                self.assertEqual(hands, [cheap])
+                # the leg's price in the log is that hand's: 3.0 and seven belts
+                self.assertIn("(10.00)", log[0])
+
+    def test_the_same_onto_a_tunnel_under_the_machine(self):
+        for cheap, dear in (("fast-inserter", "inserter"), ("inserter", "fast-inserter")):
+            with self.subTest(cheap=cheap):
+                self.assertEqual(self.laid(cheap, dear, under={"s"})[0], [cheap])
+
+    def test_the_row_kept_for_a_state_is_the_one_the_leg_is_priced_at(self):
+        st = (0, 2, 2, 0, 1, 0)
+        a, b, c = ("drop", "a"), ("drop", "b"), ("drop", "c")
+        self.assertEqual(ls._hows([(st, 4.0, a), (st, 6.0, b)]), {st: a})
+        self.assertEqual(ls._hows([(st, 6.0, b), (st, 4.0, a)]), {st: a})
+        # of equals the last, as the rows come
+        self.assertEqual(ls._hows([(st, 4.0, a), (st, 6.0, b), (st, 4.0, c)]), {st: c})
+
+
+def _below_hops(tree):
+    """[(the hop's root, the goal indices met below it)] for every carry hop of ``tree``."""
+    carried = tree.carried()
+    met = list(tree.sink_at.items()) + [(s, i) for i, s in tree.also.items()]
+    out = []
+    for roots in carried.values():
+        for r in roots:
+            seen, todo = set(), [r]
+            while todo:
+                s = todo.pop()
+                if s in seen:
+                    continue
+                seen.add(s)
+                mv = tree.succ.get(s)
+                todo += [c for c in (ls._children(mv) if mv else ()) if c is not None]
+                todo += carried.get(s, [])
+            out.append((r, sorted(i for s, i in met if s in seen)))
+    return out
+
+
+class CarryRoomPerGoalTest(unittest.TestCase):
+    """Review, sink-driver 2: a carry hop is one hand, and the goals below it take no more
+    than it passes, whichever other goals the leg could have ended at."""
+
+    COSTS = CarryHopTest.COSTS
+
+    def job(self, flow, chest):
+        from fkcore.handopts import Option
+        a = ls.Fixed("a", (12, 5), 1, (ls.ANY, ls.ANY), nets={1})
+        b = ls.Fixed("b", (6, 10), 2, (ls.ANY, ls.ANY), nets={1})
+        goals = [a, b]
+        if chest:
+            goals.append(ls.Tap("c", (30, 5, 31, 6), {1},
+                                options=[Option((("inserter", 1),), 0.83, 2.0)],
+                                prices={"inserter": 2.0}, rates={"inserter": 0.83}, flow=0.5))
+        return ls.LaneJob(["n"], {1: [((0, 5), 1, (1, 1))]}, {}, goals, no_stub=True, flow=flow,
+                          cap=7.5)
+
+    def test_a_small_machine_in_the_net_opens_no_hop_to_a_belt_end(self):
+        # CarryHopTest's job that takes 4/s at each belt end (or an unknown flow: a belt's),
+        # and one chest that takes 0.5/s: the chest may hang on a hop, a belt end may not
+        for flow in (4.0, None):
+            with self.subTest(flow=flow):
+                job = self.job(flow, True)
+                res = ls.route(_grid({(30, 5)}), job, costs=self.COSTS)
+                self.assertEqual(res.problems, [])
+                tree = res.trees[1]
+                self.assertEqual(tree.met(), {0, 1, 2})
+                rate = self.COSTS["carry_rate"]
+                for root, below in _below_hops(tree):
+                    self.assertLessEqual(sum(ls._goal_need(job, i) for i in below), rate,
+                                         (root, [job.goals[i].name for i in below]))
+                # the two belt ends share the flow by a splitter, as without the chest
+                self.assertEqual(tree.counts()["splitters"], 1)
+
+    def test_the_room_is_asked_of_the_goal_the_leg_ends_at(self):
+        # a start with room for 1/s reaches goal 1 (0.5/s) and not goal 0 (4/s), one with no
+        # limit reaches both; the cheapest of the legs is kept
+        job = self.job(4.0, True)
+        lim, free = (1, 0, 1, 0, 1, 1), (2, 0, 1, 0, 1, 1)
+        hows = {lim: ("carry", "x"), free: ("leaf", "y")}
+        sp = mock.Mock(room={("carry", "x"): 1.0})
+        asked = []
+
+        def clear(_sp, starts, _hows, targets, _limit):
+            asked.append(([s for s, _g in starts], list(targets)))
+            return ([(starts[0][0], -1)], targets[0], 5.0 if starts[0][0] == lim else 7.0)
+        with mock.patch.object(ls, "_leg_clear", clear):
+            got = ls._leg_room(sp, [(lim, 0.0), (free, 0.0)], hows, [0, 2], 10, job)
+        self.assertEqual(asked, [([lim], [2]), ([free], [0, 2])])
+        self.assertEqual((got[0][0][0], got[1]), (lim, 2))
+
+    def test_a_hop_s_branch_gets_one_hand_s_worth_in_the_flow_count(self):
+        # a belt 0,0 -> 2,0 to a belt end, and a hop off 1,0 onto a branch two fast hands of
+        # one machine pick from (5/s asked): the branch gets the hop's 2.5/s, not a
+        # splitter's half of the belt
+        from fkcore.handopts import Option
+        end = ls.Fixed("a", (2, 0), 1, (ls.ANY, ls.ANY), nets={1})
+        m = ls.Tap("m", (3, 3, 4, 5), {1}, options=[Option((("fast-inserter", 2),), 5.0, 4.0)],
+                   prices={"fast-inserter": 2.0}, rates={"fast-inserter": 2.5}, flow=5.0)
+        job = ls.LaneJob(["n"], {1: [((0, 0), 1, (1, 1))]}, {}, [end, m], no_stub=True, cap=7.5)
+        tree = ls.LaneTree(_grid(), 1, self.COSTS)
+        tree.roots[(0, 0, 1, 0)] = ((1, 1), ("start", 1))
+        tree.succ[(0, 0, 1, 0)] = ("step", (1, 0, 1, 0))
+        tree.succ[(1, 0, 1, 0)] = ("step", (2, 0, 1, 0))
+        tree.sink_at[(2, 0, 1, 0)], tree.terminal[(2, 0, 1, 0)] = 0, True
+        tree.drops.append(((1, 1), "fast-inserter", 0, ("carry", (1, 0)), (1, 2)))
+        tree.roots[(1, 2, 2, 0)] = ((0, 1), ("carry", (1, 1)))
+        tree.succ[(1, 2, 2, 0)] = ("step", (1, 3, 2, 0))
+        tree.succ[(1, 3, 2, 0)] = ("step", (1, 4, 2, 0))
+        tree.sink_at[(1, 4, 2, 0)], tree.terminal[(1, 4, 2, 0)] = 1, False
+        tree.taps += [((2, 3), "fast-inserter", 12, "m", None),
+                      ((2, 4), "fast-inserter", 12, "m", None)]
+        self.assertEqual([ls._tap_tile(t) for t in tree.taps], [(1, 3), (1, 4)])
+        self.assertEqual(tree.carried(), {(1, 0, 1, 0): [(1, 2, 2, 0)]})
+        got, want = ls._hand_flows(tree, job)
+        self.assertAlmostEqual(want["m"], 5.0)
+        self.assertAlmostEqual(got["m"], 2.5)
+
+
+def _fed_unseen(tree):
+    """The belts of ``tree`` that point into a carrier of its own with no move of the tree
+    between them (the game feeds that carrier all the same): [(the belt, what it runs into)].
+    Not a belt that faces the other head on, nor one behind an underground exit."""
+    DX, DY = steiner.DX, steiner.DY
+    own_at, split_at = {}, {}
+    for s in tree.own():
+        if s in tree.under:
+            continue
+        own_at[(s[0], s[1])] = s
+        mv = tree.succ.get(s)
+        if mv and mv[0] == "split":
+            for t in steiner.split_tiles(s, mv[1]):
+                split_at[t] = s
+    out = []
+    for s in tree.own():
+        mv = tree.succ.get(s)
+        if s in tree.under or (mv and mv[0] in ("jump", "split")):
+            continue
+        hd = tree.out_heading(s)
+        f = (s[0] + DX[hd], s[1] + DY[hd])
+        if f in split_at and split_at[f][2] == hd:
+            out.append((s, ("splitter", split_at[f])))
+        c = own_at.get(f)
+        if c is None or (mv and c in ls._children(mv)):
+            continue
+        chd = tree.out_heading(c) if tree.carrier(c) == "belt" else c[2]
+        if chd == (hd + 2) % 4 or (tree.carrier(c) == "ug_out" and chd == hd):
+            continue
+        out.append((s, c))
+    return out
+
+
+def _wall(w, h):
+    return {(x, y) for x in range(-2, w + 2) for y in (-2, h + 1)} | \
+        {(x, y) for x in (-2, w + 1) for y in range(-2, h + 2)}
+
+
+class OwnFrontTest(unittest.TestCase):
+    """Review, sink-driver 3: the tile ahead of an open end of the net's own tree (a tap's
+    belt beside its machine) takes a new belt only as that end's own next belt, and no leg
+    ends pointing into a belt of the tree: the game would feed it, and the tree's lanes and
+    loads would be those of another build than the judge sees."""
+
+    def opt(self, name, n):
+        from fkcore.handopts import Option
+        r = {"inserter": 0.83, "fast-inserter": 2.3}[name]
+        return dict(options=[Option(((name, n),), r * n, 2.0 * n)], prices={name: 2.0},
+                    rates={name: r}, flow=r * n * 0.95)
+
+    def put(self, name, n):
+        o = self.opt(name, n)
+        return ls.Put(o["options"], o["prices"], o["rates"], o["flow"])
+
+    def routed(self, blocked, job, costs=None):
+        res = ls.route(_grid(blocked), job, costs=costs, limit=20000)
+        self.assertEqual(res.problems, [])
+        tree = res.trees[1]
+        self.assertEqual(tree.met(), set(range(len(job.goals))))
+        self.assertEqual(_fed_unseen(tree), [])
+        return tree
+
+    def test_a_driver_s_join_is_not_laid_in_front_of_a_tap_s_leaf(self):
+        # the review's fuzz seed 93: a chest tapped from a leaf heading east, and a second
+        # driver's join that ran down the tile ahead of it and side-loaded the belt behind:
+        # a loop of four belts in the game, a tree with no such move
+        blocked = _wall(14, 11) | {(0, -1), (1, 5), (2, 10), (9, 8), (13, -1)} | \
+            {(x, y) for x in (7, 8, 9) for y in (1, 2, 3)}
+        goal = ls.Tap("g0", (2, 10, 3, 11), {1}, **self.opt("fast-inserter", 1))
+        job = ls.LaneJob(
+            ["n"], {}, {1: [("s0", (1, 5, 2, 6)), ("s1", (9, 8, 10, 9)), ("s2", (7, 1, 10, 4))]},
+            [goal], no_stub=True, cap=7.5, under={"s0", "s1"}, mines={"s2": ((8, 0), 0, True)},
+            rounds=0, puts={"s0": self.put("inserter", 2), "s1": self.put("fast-inserter", 1),
+                            "s2": ls.Put(self.opt("inserter", 1)["options"], {"inserter": 2.0},
+                                         {"inserter": 0.83}, 0.8)})
+        tree = self.routed(blocked, job)
+        # every driver is in the tree
+        self.assertEqual({d[3] for d in tree.drops} | {m[0] for m in tree.mines},
+                         {"s0", "s1", "s2"})
+
+    def test_a_leg_does_not_end_pointing_into_the_tree(self):
+        # the review's fuzz seed 3133: the last hand's belt round a chest ended heading into
+        # the belt the ring began with
+        blocked = {(0, 2), (0, 5), (0, 9)} | {(x, y) for x in (5, 6, 7) for y in (4, 5, 6)}
+        g0 = ls.Fixed("g0", (5, 9), 3, (ls.ANY, ls.ANY), nets={1})
+        g1 = ls.Tap("g1", (0, 9, 1, 10), {1}, **self.opt("fast-inserter", 4))
+        job = ls.LaneJob(["n"], {}, {1: [("s0", (5, 4, 8, 7)), ("s1", (0, 2, 1, 3))]}, [g0, g1],
+                         no_stub=True, cap=7.5, mines={"s0": ((8, 5), 1, False)}, rounds=0,
+                         puts={"s1": self.put("inserter", 1)})
+        self.routed(blocked, job)
+
+    def test_nor_into_the_back_of_a_splitter_of_the_tree(self):
+        # the review's fuzz seed 3316: the fourth hand's belt ran round the chest into the
+        # free input of the splitter its own branch leaves by
+        blocked = {(3, 0), (3, 2), (3, 6), (8, 6), (11, 0), (13, 5)}
+        goals = [ls.Tap("g0", (3, 6, 4, 7), {1}, **self.opt("fast-inserter", 4)),
+                 ls.Tap("g1", (8, 6, 9, 7), {1}, **self.opt("fast-inserter", 4))]
+        job = ls.LaneJob(["n"], {}, {1: [("s0", (13, 5, 14, 6))]}, goals, no_stub=True, cap=7.5,
+                         rounds=0, puts={"s0": self.put("inserter", 1)})
+        tree = self.routed(blocked, job)
+        self.assertEqual(tree.short, {})
+
+    def test_a_carry_root_is_not_laid_in_front_of_a_leaf(self):
+        # the review's fuzz seed 710, ``carry`` priced: a hop's root on the tile ahead of a
+        # leaf made the root a curve in the game and its hand's drop lane the other one
+        blocked = {(0, 1), (0, 10), (5, 12), (7, 4), (10, 12)}
+        goals = [ls.Tap("g0", (0, 1, 1, 2), {1}, **self.opt("fast-inserter", 1)),
+                 ls.Tap("g1", (5, 12, 6, 13), {1}, **self.opt("inserter", 4))]
+        job = ls.LaneJob(
+            ["n"], {}, {1: [("s0", (7, 4, 8, 5)), ("s1", (10, 12, 11, 13)),
+                            ("s2", (0, 10, 1, 11))]},
+            goals, no_stub=True, cap=7.5, under={"s0"}, rounds=2, flow=None,
+            puts={"s0": self.put("fast-inserter", 1), "s1": self.put("inserter", 4),
+                  "s2": self.put("inserter", 4)})
+        self.routed(blocked, job, costs={"carry": 1.0, "carry_rate": 2.5,
+                                         "carry_name": "fast-inserter", "split": 50.0})
+
+    def tapped(self):
+        """A belt 0,0 -> 3,0 heading east whose last tile a chest's hand picks from."""
+        tree = ls.LaneTree(_grid(), 1)
+        tree.roots[(0, 0, 1, 0)] = ((1, 1), ("start", 1))
+        for x in range(3):
+            tree.succ[(x, 0, 1, 0)] = ("step", (x + 1, 0, 1, 0))
+        tree.sink_at[(3, 0, 1, 0)], tree.terminal[(3, 0, 1, 0)] = 0, False
+        tree.taps.append(((3, 1), "inserter", 8, "c", None))
+        self.assertTrue(tree.propagate())
+        return tree
+
+    def test_the_fronts_of_a_tree(self):
+        tree = self.tapped()
+        self.assertEqual(tree.fronts(), {(4, 0): (3, 0)})
+        # a Fixed end's front is its consumer's belt, no tile of the tree's to keep
+        tree.terminal[(3, 0, 1, 0)] = True
+        self.assertEqual(tree.fronts(), {})
+
+    def leg(self, tree, start, goal):
+        goals = [ls.Tap("c", (3, 2, 4, 3), {1}), goal]
+        sp = ls._spec(tree, ls.build_hosts([], set()), goals, None, False, set())
+        sp.no_stub = True
+        return sp, [ls._leg_py(sp, [(start, 0.0)], [1], 5000)] + \
+            ([ls._leg_native(sp, [(start, 0.0)], [1], 5000)] if ls.native_on() else [])
+
+    def test_the_leaf_itself_goes_on_through_its_front(self):
+        tree = self.tapped()
+        end = ls.Fixed("e", (6, 0), 1, (ls.ANY, ls.ANY), nets={1})
+        _sp, legs = self.leg(tree, (3, 0, 1, 0, 1, 1), end)
+        for got in legs:
+            self.assertEqual([p[:2] for p, _m in got[0]], [(3, 0), (4, 0), (5, 0), (6, 0)])
+            self.assertEqual(got[2], 3.0)
+
+    def test_another_start_goes_round_it(self):
+        # a belt of the net's that starts south of the leaf's front, to an end north of it:
+        # straight over the front is three belts; the leg goes round, in the kernel as in
+        # Python
+        tree = self.tapped()
+        tree.taps[:] = [((3, -1), "inserter", 0, "c", None)]     # (the hand north of the leaf)
+        tree.touch()
+        tree.roots[(4, 2, 0, 0)] = ((1, 1), ("start", 0))
+        self.assertTrue(tree.propagate())
+        end = ls.Fixed("e", (4, -2), 0, (ls.ANY, ls.ANY), nets={1})
+        sp, legs = self.leg(tree, (4, 2, 0, 0, 1, 1), end)
+        self.assertEqual(sp.own_fronts.get((4, 0)), (3, 0))
+        for got in legs:
+            tiles = [p[:2] for p, _m in got[0]]
+            self.assertNotIn((4, 0), tiles)
+            self.assertEqual(tiles[-1], (4, -2))
+        self.assertEqual(len({repr(g) for g in legs}), 1)
+        # without the rule the same search runs straight over it
+        sp.own_fronts = {}
+        self.assertIn((4, 0), [p[:2] for p, _m in ls._leg_py(sp, [((4, 2, 0, 0, 1, 1), 0.0)],
+                                                             [1], 5000)[0]])
+
+
 if __name__ == "__main__":
     unittest.main()
