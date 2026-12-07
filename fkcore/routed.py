@@ -9,7 +9,11 @@ netlist machine whose entity the layout holds on it (``fkcore.throughput``):
 - a requester chest puts its items on at its rate, each on its own (no recipe ties them); one
   without a rate puts on as much as the carriers take (the solver's ``BIG``: "unbounded");
 - a sink (a provider or storage chest, a lab, a turret) takes what reaches it of the items of the
-  nets that feed it, up to its rate split over them, without end when it has none.
+  nets that feed it, up to its rate split over them, without end when it has none. Two kinds
+  of those are held (5.0): sinks without a rate that share an item (a field of labs) take
+  each its share of what their nets leave for sinks (``_sink_asks``: the first lab on a belt
+  would take every lab's packs), and an overflow chest (``overflow``) takes what the others
+  leave: the ways into it are served last (``throughput.solve``'s ``last``).
 
 ``report(routed)`` -> (lines, checks). The lines: per instance its nominal utilization (V1) and
 its routed one (mean, and the lowest machine), and what limits it; per net and item what its
@@ -411,12 +415,15 @@ def solve(flat, lay, cat, model=None, hand=1, bulk_hand=1, unit=None, ents=None,
                         hand=hand, bulk_hand=bulk_hand)
     asks, outer = port_asks(flat, model, unit, cat, skip) if (unit or skip) else ({}, set())
     machines, supply, demand, base = _ends(flat, lay, cat, model, lg, nominal=bool(asks))
+    _sink_asks(flat, model, demand, flows=True)
     edge = None
     if asks:
         edge = _boundary(flat, lay, lg, asks, outer)
         supply.update(edge[0])
         demand.update(edge[1])
-    res = tp.solve(lg, supply=supply, demand=demand, machines=machines)
+    last = {((k, ""), item) for net, fn in flat.nets.items() for item in fn.items
+            for k in overflow(flat, net, item)}
+    res = tp.solve(lg, supply=supply, demand=demand, machines=machines, last=last)
     _lg, need = required(flat, lay, cat, model, lg=lg, boundary=edge, lean=True)
     return Routed(flat, lay, lg, res, model, machines, base, lane_nets(lay, lg), need.required,
                   need.required_edge, unit, asks or None, skip)
@@ -494,6 +501,64 @@ def sizing_model(flat, model=None):
     return got
 
 
+def _open_sinks(flat, net, item):
+    """A net's sinks without a rate that are no overflow chest: where its item goes."""
+    over = overflow(flat, net, item)
+    return [k for k, i in flat.nets[net].consumers
+            if i == item and k not in over and flat.machines[k].sink
+            and flat.machines[k].drain is None and not flat.machines[k].extra.get("port")]
+
+
+def _sink_asks(flat, model, demand, flows=False):
+    """What the sinks without a rate ask, written into ``demand`` ({node: {item: items/s}}, INF
+    where ``_ends`` found no rate): an overflow chest (``overflow``) nothing, any other one (a
+    lab, a turret) its share of what its nets leave for sinks at V1's nominal rates. A net
+    whose model has no figure for its sinks (an unbounded source) leaves them without end. A
+    net that stands for a pool (``rates``: the nets a module's ports join are one pool, its
+    figures kept under one of them) shares the pool's figure among all the pool's sinks
+    without a rate, as the model does for the nets it absorbed (power-shed's first lab asked
+    the whole field's red packs).
+
+    ``flows``: for the flows as laid, not the design's ask. An overflow chest is left as it
+    is (it takes what the others leave: ``solve``'s ``last``), and so is a sink that shares its
+    item with no other (it takes what comes: with an end to it, machines that run above
+    nominal would stop one another at their outputs). Sinks that share are held to their
+    shares: the first lab on a belt would take every lab's packs."""
+    pools = getattr(model, "pools", None) or {}
+    count = {}                                   # pool -> its sinks without a rate
+    for ni, pk in pools.items():
+        if pk != ni and ni[0] in flat.nets and pk[0] in flat.nets:
+            if pk not in count:
+                count[pk] = len(_open_sinks(flat, *pk))
+            count[pk] += len(_open_sinks(flat, *ni))
+    for (net, item), st in model.nets.items():
+        if net not in flat.nets:
+            continue
+        over = overflow(flat, net, item)
+        sinks = [k for k, i in flat.nets[net].consumers
+                 if i == item and demand.get((k, ""), {}).get(item) == INF]
+        if not flows:
+            for k in sinks:
+                if k in over:
+                    demand[(k, "")][item] = 0.0
+        sinks = [k for k in sinks if k not in over]
+        if not sinks or st.to_sinks == INF:
+            continue
+        pk = pools.get((net, item), (net, item))
+        own = len(_open_sinks(flat, net, item))
+        shared = count.get(pk, own)
+        if flows and shared < 2:
+            continue
+        finite = sum(demand.get((k, ""), {}).get(item, 0.0) for k, i in flat.nets[net].consumers
+                     if i == item and flat.machines[k].sink and k not in sinks
+                     and k not in over)
+        each = max(0.0, st.to_sinks - finite) / len(sinks)
+        if pk == (net, item) and shared > own:
+            each = st.to_sinks / shared
+        for k in sinks:
+            demand[(k, "")][item] = each
+
+
 def required(flat, lay, cat, model=None, hand=1, bulk_hand=1, lg=None, boundary=None,
              lean=False):
     """What the design asks of every connector: the flows with every machine at V1's nominal rate
@@ -511,21 +576,7 @@ def required(flat, lay, cat, model=None, hand=1, bulk_hand=1, lg=None, boundary=
     if boundary:
         port_supply = {nid: dict(t) for nid, t in boundary[0].items()}
         demand.update({nid: dict(t) for nid, t in boundary[1].items()})
-    for (net, item), st in model.nets.items():
-        spill = overflow(flat, net, item)
-        sinks = [k for k, i in flat.nets[net].consumers
-                 if i == item and demand.get((k, ""), {}).get(item) == INF]
-        for k in sinks:
-            if k in spill:
-                demand[(k, "")][item] = 0.0
-        sinks = [k for k in sinks if k not in spill]
-        if not sinks or st.to_sinks == INF:
-            continue
-        finite = sum(demand.get((k, ""), {}).get(item, 0.0) for k, i in flat.nets[net].consumers
-                     if i == item and flat.machines[k].sink and k not in sinks)
-        each = max(0.0, st.to_sinks - finite) / len(sinks)
-        for k in sinks:
-            demand[(k, "")][item] = each
+    _sink_asks(flat, model, demand)
     for nid, items in supply.items():
         if nid[0] in _base and nid not in machines:      # a requester: at its nominal rate
             u = model.util.get(nid[0], 1.0)

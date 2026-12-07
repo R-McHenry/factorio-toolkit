@@ -2279,3 +2279,98 @@ Measured by running the same three builds on main (971f768) and here.
   unit judge inside its time.
 - What the test stage should show: `shortfall.py` with no limit breach (mall_cell about
   230-380 ms by load), 0 rows differ; no test or tally figure moves.
+
+## Target 2: 1. A sink or consumer ahead takes more than its ask (16)
+
+The diagnosis held, with one more cause under kind (a) and one correction to the plan's
+"cap a rate-less sink at its share". Three changes: two in the flow judge (`fkcore\routed.py`,
+`fkcore\throughput.py`), one in the classifier (`fkcore\flowcut.py`). No router search change,
+no kernel change (fkroute stays 0.5.8). `compiled.ROUTER` 5.0-w16.4 -> 5.0-w16.5: the ladder
+climbs by this judge and `routed.required` asks less of a pooled lab's hands, so a build may
+lay differently.
+
+- **Result, the 16 roots.** All 16 are no longer router-bound roots; nothing went into
+  `tools\baselines\route_done-named.json` (the file still does not exist).
+  - power-shed: 21 short (11 design, 10 router roots) -> **0 short, 1/1 at full rate**. The
+    10 logistic roots of the group and the 11 automation rows (design-bound by the ladder
+    before) were the same fault.
+  - early-mall, `test_route...early_mall_links_its_products_by_inserters`, bench mall_cell
+    (one build): 15 short with 1 router root (`pipeo:pipe`) and 1 router row behind it (`ptgo`)
+    -> 13 short, 0 router, all 13 following from design rows. `pipeo` and `ptgo` are at full
+    rate (the rows are gone, not relabelled).
+  - beacon-cells: 2 router roots + 2 router rows behind them -> 0 router; 4 design rows that
+    follow ("upstream share"). The flows are unchanged (cu/0/o 0.67/1.15, green/1/fe 2.05/2.44).
+  - red-chain `chain/rp/red2/1/g`: design-bound "upstream share" (hand takes 0.90 of 0.80
+    asked into r2/m0, the row lacks 0.055); its 3 rows behind follow it as design. red-chain
+    is 12 router roots (was 13), 11 router rows behind (was 14); the rest are group 3's.
+  - Bench `--short`: 14/20 at full rate, roots 6 design-bound and **0 router-bound** (was 1),
+    15 design rows behind, 0 router (was 1). Bench 20/20 routed and connected, 6.7 s.
+- **Kind (a), labs: two faults in the judge, both fixed in the flow solve.**
+  1. `routed.solve` gave every sink without a rate an endless ask, so lab 0 of a column took
+     0.50/s of each pack. Now `_sink_asks(..., flows=True)` holds sinks without a rate **that
+     share an item with another such sink** (in their net or pool) to the share
+     `routed.required` gives them.
+  2. `routed.required` itself asked lab 0 the whole field's red packs (1.00/s, where every
+     other lab asked 0.083): V1's rate model keeps a pool's figures (the nets a module's ports
+     join) under one of its nets, and `required` divided that net's `to_sinks` by that net's
+     own sinks alone. Red's pool head is `field/0/labs/0/r` (12 labs, 1 of them its own);
+     green's head is `field/0/g`, with no lab of its own, which is why only red showed it.
+     `_sink_asks` now divides a pool head's figure by the pool's count of such sinks (as
+     `rates._absorbed` does for the nets the pool took in). This changes the design's ask
+     (`Routed.need`) for labs in stacked cells, hence the ROUTER bump.
+  - **Not done, on purpose: a sink alone on its item is not capped.** Tried first as the plan
+    wrote it (every rate-less sink at its share): bench furnace_column went from full rate to
+    4 short. With the one chest at the end held to the nominal total, 14 furnaces at duty
+    offer twice what it takes and stop one another at their outputs; the coupling settles on
+    the furnaces that win the plate belt, not the ones V1's model runs. beacon-cells and
+    red-chain grew such rows too. A lone sink still takes what comes.
+- **Kind (b), the `limit=2` chest: served last in the flow solve.** `throughput.solve` has a
+  new `last=` ({(sink node, item)}): where a belt or a machine's output parts, a way that
+  leads only into such a sink (the chest's hand) is offered what the other ways did not
+  accept. `routed.solve` passes every overflow chest (`routed.overflow`). The chest keeps its
+  endless ask, so a driver never backs up for it, and `required` still asks nothing of it.
+  The pipe assembler's pipes go to the pipe-to-ground assembler first and the chest gets the
+  rest. Over the 29 examples with labs or chests without a rate, only the four members'
+  headlines moved (before/after of `route_engines.py example:X --short`, each alone).
+- **Kind (c), twins above nominal: the classifier.** `flowcut._share`, called from `_bind`:
+  - a "taken" stop reads design-bound "upstream share" when the taker's hand is not at
+    capacity, drops into a machine or sink (not a belt), and that machine takes more than the
+    design asks of it by at least what the row lacks. A taker that explains only part of the
+    lack leaves the row router-bound as before.
+  - an "output stops" stop at a connector at capacity reads the same when its required ratio
+    is 1 or under **and** every machine the item reaches past it gets all it asks (`_fed`).
+  - The row keeps no binding; `via` names the taker with its rates, so `line` prints
+    `design-bound: upstream share, via hand ~green/0/k/i0 @(31.5,20.5) is at capacity, yet
+    carries all the design asks of it (2.11/s of 2.50) and what takes copper-cable past it
+    gets all it asks (green/0/g/m0): ...`. "upstream share" is in `FOLLOW`, so these count as
+    rows that follow, like busbase's.
+  - **Narrowed after a first cut that reached too far.** Required ratio alone (the plan's
+    wording) also turned plastic-cell `line/0/c`, mall-loop `m3/s`, `m4/s`, gleba-flux `out/s`
+    and 14 gleba-iron rows design-bound. plastic-cell's hand is full because plastic backs up
+    from `plastic`'s own router-bound hand further on; the others are lanes of a sushi ring,
+    where the required flows do not go round and the ratio reads 0. The `_fed` condition and
+    leaving "full of other items" alone put all of those back exactly as they were.
+- **Tests** (all run, OK): `tests.test_throughput` 23 (one new: a sink served last takes what
+  the others leave, 4/s into a 2/s chest, a 1/s belt end and the overflow chest: 2, 1, 1, and
+  2.5 for the overflow chest without `last`); `tests.test_shortfall_rows` 8 (four new: four
+  labs on one belt get 0.25/s each and ask 0.25; furnace_column's lone chest stays endless and
+  the job at full rate; mall_cell's `pipeo` consumers all served and no router row; `_share`
+  on the mall's own flows, both ways of the lack condition, and never on a connector asked
+  more than it carries). 6 s and 0.6 s.
+- Ran besides: import check; `route_bench.py --short` and plain; the 29 examples one by one.
+  Not run: the suite, `router_tests.py`, the tally.
+- **What the test stage may find.** Tests that pin flows of a build with an overflow chest
+  beside another consumer, or with several labs on one item, read different numbers now
+  (the chest gets less, the others more; labs get equal shares). None of the 29 example
+  headlines moved outside the group, but I looked at headlines, not every rate.
+  `tests.test_routed` and `tests.test_flow` are the likeliest.
+- **Left open.**
+  - early-mall's 13 and beacon-cells' 4 rows are still short as judged: machines at duty take
+    more than nominal ahead of their twins. They are labelled, not removed. Running the whole
+    layout's machines at nominal (as the unit judge does behind a boundary) would remove them
+    and is a change to what the top-level judge means; not made here.
+  - `required` puts a net's whole ask on the first of several parallel hands (beacon-cells
+    `~g/i0` asked 5.65 of 2.50, `i1` and `i2` asked nothing). It did not bind here; it would
+    read router-bound "hand" on a build where that first hand runs full.
+  - red-chain's `red2/1/g` is design-bound by the share rule, but its net is also short in
+    total because of group 3; when that is fixed the row should go.

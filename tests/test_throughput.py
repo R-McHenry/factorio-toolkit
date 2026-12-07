@@ -164,6 +164,31 @@ class SolverTest(unittest.TestCase):
         self.assertEqual([round(got(r, f"c{k}/c0"), 6) for k in range(3)], [2.0, 2.0, 1.0])
         self.assertEqual(set(r.starved()), {("c2/c0", "")})
 
+    def test_a_sink_served_last_takes_what_the_others_leave(self):
+        # 5.0: an overflow chest (``last``) stands first on the belt, a chest that asks 2/s and
+        # a belt end that takes 1/s after it. In belt order the first hand would take its fill
+        rows = belt_row("a/b", 0, 0, 8)
+        for k, x in enumerate((1, 5)):
+            rows += [f"e a/i{k} fast-inserter {x}.5,-0.5 S net=a", f"e c{k}/c0 wooden-chest {x}.5,-1.5"]
+        lg = lanes.build(L(rows), CAT)
+        supply = {("a/b0", "L"): {PLATE: 4}}
+        demand = {("c0/c0", ""): {PLATE: INF}, ("c1/c0", ""): {PLATE: 2},
+                  ("a/b7", "L"): {PLATE: 1}}
+        first = tp.solve(lg, supply=supply, demand=demand)
+        self.assertAlmostEqual(got(first, "c0/c0"), 2.5)          # belt order: its hand's fill
+        self.assertLess(got(first, "c1/c0"), 2.0 - 1e-6)
+        r = tp.solve(lg, supply=supply, demand=demand, last={(("c0/c0", ""), PLATE)})
+        self.assertAlmostEqual(got(r, "c1/c0"), 2.0)
+        self.assertAlmostEqual(got(r, "a/b7"), 1.0)
+        self.assertAlmostEqual(got(r, "c0/c0"), 1.0)              # what the two left of 4
+        self.assertAlmostEqual(got(r, "a/b0", table="supplied"), 4.0)   # and nothing backs up
+        # with no capacities too: only what the others do not ask goes the way served last
+        self.assertAlmostEqual(r.required.get(("a/i0", ""), {}).get(PLATE, 0.0), 1.0)
+        # with nothing else to take it, the sink served last takes it all
+        alone = tp.solve(lg, supply={("a/b0", "L"): {PLATE: 2}},
+                         demand={("c0/c0", ""): {PLATE: INF}}, last={(("c0/c0", ""), PLATE)})
+        self.assertAlmostEqual(got(alone, "c0/c0"), 2.0)
+
     def test_inserter_rate_binds(self):
         # one fast inserter (2.5/s) feeds a chest that would take 4/s
         rows = belt_row("a/b", 0, 0, 3) + ["e a/i0 fast-inserter 1.5,-0.5 S net=a",

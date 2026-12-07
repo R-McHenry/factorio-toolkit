@@ -100,8 +100,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.3: a first leg that closes with nothing to go on from is searched again with that
 #: end later (burner_row's fuel), and a ribbon's loose belt ends pointing into no belt of the ribbon;
 #: 5.0-w16.4: route --cost's second search (tunnels under what stands only) is gone, a net with
-#: open-ground tunnels is the one lane search
-ROUTER = "5.0-w16.4"
+#: open-ground tunnels is the one lane search; 5.0-w16.5: the judge the ladder climbs by holds
+#: sinks without a rate that share an item to their shares (a pool's figure over all the
+#: pool's sinks: a field's first lab asked every lab's packs) and serves an overflow chest last
+ROUTER = "5.0-w16.5"
 
 
 def store_dir(out):

@@ -49,7 +49,12 @@ or the row is a sealed module's port asked past its declared width; otherwise **
 with the binding element the judge's flows name: the router's connector at capacity on the way
 into the short consumer (lane, splitter half, hand) and its position, or the upstream net whose
 shortfall starves the driver, or "nothing at capacity" (the flow goes elsewhere: a split, a lane
-the item is not on). Pure, stdlib only, read-only on what it is given.
+the item is not on). One more design reason, **upstream share** (``_share``): the supply is the
+design's nominal total, so where a consumer ahead on the way takes more than the design asks of
+it (the whole layout's judge runs a machine flat out) through a hand that is not at capacity, or
+a machine's output stops at a connector that carries all the design asks of it while what it
+feeds gets all it asks, the items went to a machine running above nominal and no route brings
+them back. Pure, stdlib only, read-only on what it is given.
 """
 from __future__ import annotations
 
@@ -840,6 +845,76 @@ def _named(ctx, stop, item=None, why=""):
     return out
 
 
+def _fed(ctx, nid, item, limit=6000):
+    """The machines ``item`` reaches on from connector ``nid`` (the lane graph, as far as the
+    first machine on each way), when each takes all the design asks of it there: [node], else
+    [] (one of them is short of it, or the item reaches none)."""
+    rr = ctx.rr
+    lg, res, need = rr.lg, rr.res, rr.need or {}
+    seen, q, out = {nid}, deque([nid]), []
+    while q and len(seen) < limit:
+        v = q.popleft()
+        for e in lg.out.get(v, ()):
+            u = e.dst
+            if u in seen or not _accepts(ctx, u, item):
+                continue
+            seen.add(u)
+            if lg.nodes[u].kind in _CARRIERS:
+                q.append(u)
+                continue
+            ask = need.get(u, {}).get(item, 0.0)
+            if is_short(ask, res.delivered.get(u, {}).get(item, 0.0)):
+                return []
+            out.append(u)
+    return sorted(out, key=str)
+
+
+def _share(ctx, row, stop, item):
+    """A stop that no route changes, in words (else None): the supply is the design's nominal
+    total, and what stands ahead of the row's consumers runs above nominal and takes their
+    share (the whole layout's judge runs a machine flat out; a chest without a rate takes all
+    that comes).
+
+    - "taken": the hand that picks the items ahead is not at capacity and drops them into a
+      machine or sink that takes more than the design asks of it, by at least what the row
+      lacks (a taker that explains only a part of it leaves the row as it was);
+    - "full" (where a machine's output stops): the connector at capacity carries all the
+      design asks of it (its required ratio is 1 or under) and every machine the item
+      reaches past it takes all the design asks of it there (``_fed``), so it is full only
+      of what was made above nominal. One that is full because the item backs up from
+      further on (a consumer past it is short) is no such stop."""
+    kind, nid, info = (tuple(stop) + (None,))[:3]
+    rr = ctx.rr
+    if nid is None or nid not in rr.lg.nodes:
+        return None
+    where = _el_text(_element(ctx, nid))
+    if kind == "full":
+        if rr.ratio(nid) > 1 + 1e-6:
+            return None
+        fed = _fed(ctx, nid, item)
+        if not fed:
+            return None
+        req, cap = rr.at(nid)
+        names = ", ".join(n[0] for n in fed[:3]) + (" ..." if len(fed) > 3 else "")
+        return (f"{where} is at capacity, yet carries all the design asks of it ({req:.2f}/s "
+                f"of {cap:.2f}) and what takes {item} past it gets all it asks ({names}): "
+                "what feeds it runs above nominal and takes this net's share")
+    if kind != "taken" or rr.lg.nodes[nid].kind != "inserter" or _full(ctx, nid) \
+            or not (info or {}).get("into"):
+        return None
+    m = (info["into"], "")
+    if m not in rr.lg.nodes or rr.lg.nodes[m].kind in _CARRIERS:
+        return None
+    took = rr.res.delivered.get(m, {}).get(item, 0.0)
+    ask = (rr.need or {}).get(m, {}).get(item, 0.0)
+    lack = _fin(row["asked"]) * SLACK - row["got"]
+    if took - ask <= 1e-6 or took - ask < lack - 1e-6:
+        return None
+    return (f"{where} takes {info['rate']:.2f}/s of {item} where {info['asked']:.2f} is asked, "
+            f"into {info['into']} ({took:.2f}/s of {ask:.2f} asked): it is ahead on the way, "
+            "runs above nominal and takes this net's share")
+
+
 def _unplaced(ctx, row):
     """The ends of a row the layout does not hold: (drivers, short consumers). No route feeds a
     machine that is not placed, or carries from one."""
@@ -1018,6 +1093,11 @@ def _bind(ctx, row, lane_nets):
         # the chain ends where the output stops, not at a machine short of an input: that
         # place is the root (an element with its tile, or the design's reason)
         last = chain[-1].split(" (")[0]
+        via = _share(ctx, row, stop, out_item) if stop and stop[0] == "full" else None
+        if via:
+            row.update(verdict="design", by="upstream share", number=None, binding=None,
+                       via=via, chain=chain, stop=stop[0])
+            return row
         named = _named(ctx, stop or ("none", (last, "")), out_item)
         row.update(verdict=named["verdict"], by="output stops", number=None,
                    binding=named["binding"], stop=named["stop"], reason=named["reason"],
@@ -1043,6 +1123,11 @@ def _bind(ctx, row, lane_nets):
     if stop[1] is None or stop[1] not in ctx.rr.lg.nodes:
         row.update(verdict="router", by="nothing at capacity", number=None, binding=None,
                    note="no connector into it is full and the lane graph holds no end of it")
+        return row
+    via = _share(ctx, row, stop, item) if stop[0] == "taken" else None
+    if via:
+        row.update(verdict="design", by="upstream share", number=None, binding=None, via=via,
+                   stop=stop[0])
         return row
     named = _named(ctx, stop, item)
     by = {"full": "full of other items", "taken": "taken upstream", "start": "no feed",

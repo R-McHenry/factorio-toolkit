@@ -280,10 +280,12 @@ def _usable(lg, item, takes, gives):
     return out
 
 
-def _prepare(lg, order, item, takes, gives, sources, sinks):
+def _prepare(lg, order, item, takes, gives, sources, sinks, last=()):
     """An item's part of the graph, once per solve: its nodes in topological order (only what
     lies between its sources and the sinks that take it), and per node its inputs and its outputs
-    (the inserters picking from it first, then a splitter's preferred output, then the rest)."""
+    (the inserters picking from it first, then a splitter's preferred output, then the rest,
+    then the ways that lead only into a sink of ``last``: an overflow chest takes what the
+    others leave)."""
     usable = _usable(lg, item, takes, gives)
     keep = _reach(usable, sources) & _reach(usable, sinks, forward=False) | set(sources) | \
         set(sinks)
@@ -292,11 +294,19 @@ def _prepare(lg, order, item, takes, gives, sources, sinks):
         if (e.src, e.dst) in usable and e.src in keep and e.dst in keep:
             outs.setdefault(e.src, []).append(e)
             ins.setdefault(e.dst, []).append(e)
+    late = set(last)
+    if late:                                    # and the hands that drop into nothing else
+        late |= {v for v, rows in outs.items() if lg.nodes[v].kind == "inserter"
+                 and all(e.dst in late for e in rows)}
     split = {}
     for v, rows in outs.items():
+        spill = [e for e in rows if e.dst in late]
+        if len(spill) == len(rows):             # nothing else takes it here: no order to keep
+            spill = []
+        rows = [e for e in rows if e not in spill]
         taps = [e for e in rows if e.via == "pickup" and lg.nodes[v].kind != "machine"]
         first = [e for e in rows if e.first and e not in taps]
-        split[v] = (taps, first, [e for e in rows if e not in taps and e not in first])
+        split[v] = (taps, first, [e for e in rows if e not in taps and e not in first], spill)
     mine = [v for v in order if v in keep]
     pos = {v: i for i, v in enumerate(mine)}
     back = {(e.src, e.dst) for rows in outs.values() for e in rows if pos[e.dst] <= pos[e.src]}
@@ -313,7 +323,7 @@ def _plan(prep, prio):
     -> (nodes, edge keys, rows)."""
     order, ins, outs, split, back = prep[:5]
     if not prio:
-        split = {v: (g[0], list(g[1]) + list(g[2])) for v, g in split.items()}
+        split = {v: (g[0], list(g[1]) + list(g[2]), g[3]) for v, g in split.items()}
         if back:
             ins = {v: [e for e in rows if (e.src, e.dst) not in back] for v, rows in ins.items()}
             outs = {v: [e for e in rows if (e.src, e.dst) not in back]
@@ -538,13 +548,17 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
 
 
 def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, outer=80,
-          outer_tol=1e-4, budget=None, required_only=False):
+          outer_tol=1e-4, budget=None, required_only=False, last=None):
     """Flows over ``lg`` (``fkcore.lanes.LaneGraph``). ``supply`` / ``demand``: {node id: {item:
     items/s}} (a demand of INF takes everything); ``machines``: {node id: Machine}, whose needs
     and products join the demand and supply at their utilization. -> Result.
     ``required_only`` (5.0, no machines): only ``required`` and ``required_edge`` are wanted
     (the flows with no capacities), so the solve with capacities is not made; the Result's
-    other flows are then the required ones."""
+    other flows are then the required ones.
+    ``last``: {(sink node id, item)} that take what the others leave (an overflow chest:
+    ``routed.overflow``): where a belt or a machine's output parts, the way that leads only
+    into such a sink is offered what the other ways did not accept. In the game the hand into
+    the chest picks first, until the chest is full; over time it holds what the others left."""
     supply = {v: dict(t) for v, t in (supply or {}).items()}
     demand = {v: dict(t) for v, t in (demand or {}).items()}
     machines = dict(machines or {})
@@ -561,7 +575,8 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
     for v, items in takes.items():
         for item in items:
             sinks.setdefault(item, []).append(v)
-    preps = {item: _prepare(lg, order, item, takes, gives, sources[item], sinks.get(item, []))
+    preps = {item: _prepare(lg, order, item, takes, gives, sources[item], sinks.get(item, []),
+                            [v for v, i in last or () if i == item])
              for item in sorted(sources)}
     # One grant per endpoint of a machine, as in V1's rate model: it asks for an input as fast as
     # everything else (its other inputs, its outputs) lets it run, and offers a product as fast
