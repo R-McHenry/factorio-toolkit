@@ -104,8 +104,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: sinks without a rate that share an item to their shares (a pool's figure over all the
 #: pool's sinks: a field's first lab asked every lab's packs) and serves an overflow chest last;
 #: 5.0-w16.6: a short row of a net the source writes `limited` is the design's, so the ladder
-#: climbs no rung for it (belt-switch's `take` kept a second hand that brought less steel)
-ROUTER = "5.0-w16.6"
+#: climbs no rung for it (belt-switch's `take` kept a second hand that brought less steel);
+#: 5.0-w16.7: the ladder lays a link too short for its flow again with a belt leg beside the
+#: link's hands (rung 1 alone, rung 4 with the nets around both machines), kept when the judge's
+#: rate rises
+ROUTER = "5.0-w16.7"
 
 
 def store_dir(out):

@@ -402,11 +402,17 @@ def limited_by(flat, net, item=None, _seen=()):
     driver of ``item`` (of any item when None) is a port that only ``limited`` nets feed (a
     spoilage belt's end behind the loop's cells). The flow judge has no gate model (the rate
     model takes a gated net as always open), so what it reads on such a net is not what the
-    design runs at: the source's word stands in for a bound."""
+    design runs at: the source's word stands in for a bound.
+
+    Not a ``Stack``'s own joints: the toolkit writes the net between two cells' paired ports
+    ``limited`` to quiet CLOG (``elaborate``, 2.0.55: two items a lane each cannot clog), which
+    is no word of the source and no gate: what a cell's nets get through one is judged as any
+    flow (red-chain's `ga/1/cu` read "limited: it gives no reason" behind a hand at
+    capacity)."""
     n = flat.nets.get(net)
     if n is None or net in _seen:
         return None
-    if n.limited:
+    if n.limited and getattr(flat.insts.get(n.scope), "kind", None) != "Stack":
         return net, n.why
     drivers = {k for k, i in n.drivers if item is None or i == item}
     if not drivers:
@@ -1195,6 +1201,7 @@ def _resolve(rows, among=None):
     by = {(r["net"], r["item"]): r for r in (rows if among is None else among)}
     for _ in range(4):
         for r in rows:
+            _same_element(r, by)
             if r.get("by") not in ("upstream", "output backs up", "held by another input") or \
                     r.get("via"):
                 continue
@@ -1214,6 +1221,40 @@ def _resolve(rows, among=None):
                 if up.get("binding"):
                     r["binding"] = up["binding"]
                 break
+
+
+#: what a row bound by one of the route's own elements is ``by``
+_ELEMENT = ("hand", "lane", "splitter", "belt")
+
+
+def _same_element(r, by):
+    """A row that stops at a connector at capacity which is another row's own binding follows
+    that row (the finish, target 2). "output stops" (its consumers' output has nowhere to go
+    past the connector) becomes "output backs up", and "full of other items" (the first full
+    connector upstream of a consumer short of this item holds another net's) "upstream": both
+    name the row whose net laid the connector and whose item it holds, where that row is bound
+    by an element of its own. One hand at capacity is then one root, not one for every net
+    that waits behind it (red-chain: the three hands between a cable and a circuit assembler
+    were the root of five rows)."""
+    if r.get("by") not in ("output stops", "full of other items") or r.get("stop") != "full" \
+            or r.get("verdict") != "router":
+        return
+    b = r.get("binding") or {}
+    key = str(b.get("key") or "")
+    if not key.startswith("~") or "/" not in key:
+        return
+    owner = key[1:].rsplit("/", 1)[0].split("|")
+    for item in b.get("holds") or ():
+        for n in owner:
+            up = by.get((n, item))
+            if up is None or up is r or up.get("by") not in _ELEMENT or not up.get("binding"):
+                continue
+            r["was"] = r["by"]
+            r["by"] = "output backs up" if r["by"] == "output stops" else "upstream"
+            r["verdict"], r["binding"], r["number"] = up["verdict"], up["binding"], None
+            r["via"] = f"{n}:{item} ({up['verdict']}-bound by {up['by']})"
+            r.pop("reason", None)
+            return
 
 
 # -- the unit judge -------------------------------------------------------------------------------

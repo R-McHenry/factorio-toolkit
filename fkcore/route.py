@@ -4812,7 +4812,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             _progress(rnd, k, todo, net, which=which)
         state = unitroute.negotiate(
             unitroute.UnitState(cat, hard), plain, route, lambda n: js[n].ends(),
-            lambda n: ctx.ladder_of(n).ground.weight, progress, prior=prior, stuck=stuck,
+            lambda n: ctx.ladder_of(n).ground.weight, progress, prior=prior,
+            # (a net searched with belt legs beside its hands, ``Delta.legs``, can move)
+            stuck=lambda n: stuck(n) and not (n in cxs and cxs[n].delta is not None
+                                              and cxs[n].delta.legs),
             short_of=lambda n: len(js[n].short),
             can_ride=can_ride if not alone and any(shares(n) for n in plain) else None)
         for n, laid in state.routes.items():
@@ -5054,7 +5057,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             ents = riders.swap(ents, {key: e2})
             return lambda: restore(was)
 
-        def renegotiate(owner, holders, tiles, cx, check):
+        def renegotiate(owner, holders, tiles, cx, check, legs=False):
             """Rung 4: ``owner`` and the nets that stand on its hold's ring tiles
             (``holders``) taken up and negotiated again, those tiles priced for the holders:
             -> the undo, or why nothing came of it."""
@@ -5067,7 +5070,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             price = {t: CLIMB_RING_PRICE for t in tiles}
             state = negotiate_unit(nets, ground,
                                    extra=lambda n: {} if n == owner else price,
-                                   cxs={owner: cx.climbing(lanejob.Delta(far_last=False))},
+                                   cxs={owner: cx.climbing(lanejob.Delta(far_last=False,
+                                                                         legs=legs))},
                                    alone=True)
             lost = [n for n in nets if n not in state.routes]
             if lost:
@@ -5231,6 +5235,16 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                              lambda: again(owner, Delta(far_last=False), cx, check=check)),
                          Try(owner, what + "grown over what stands",
                              lambda: grow(owner, Delta(far_last=False), cx, check))]
+                if len(hold) == 2:
+                    # a hand between two machines: no more fit on the face they share; the
+                    # rest goes by a belt leg between their other sides (``LaneJob.legs``)
+                    def with_leg():
+                        got = again(owner, Delta(far_last=False, legs=True), cx, check=check)
+                        return ("no belt leg routes beside them on the ground as it stands"
+                                if got == "the search lays the same route" else got)
+                    tries.insert(1, Try(owner, f"laid again with a belt leg from "
+                                        f"{hold[0][0]} to {key} beside the hands between them",
+                                        with_leg))
                 if len(hold) == 1:
                     opts = _end_options(cat, owner, key, side, rect_of[key], ctx=cx)[0]
                     for o in opts[:CLIMB_FORCED]:
@@ -5292,6 +5306,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 if owner not in neg_set:
                     return f"{owner} did not negotiate (ground off, or laid first)"
                 ring = {q for r_ in (1, 2) for q, _g in ls._ring(rect_of[key], r_)}
+                linked = len(hold) == 2
+                if linked:
+                    # a hand between two machines: the belt leg for the rest runs along both
+                    ring |= {q for k_, _sd in hold for r_ in (1, 2)
+                             for q, _g in ls._ring(rect_of[k_], r_)}
                 holders = sorted({unitroute.route_net_of(e.key) for e in ents
                                   if e.key.startswith("~") and fkpmod.tiles_of(cat, e) & ring}
                                  - {owner, None})
@@ -5300,8 +5319,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                     return (f"no other net of the unit that negotiated stands on {key}'s "
                             "ring tiles")
                 return [Try(owner, f"{key}'s ring tiles priced for {', '.join(holders)}; they "
-                            f"and {owner} negotiate again",
-                            lambda: renegotiate(owner, holders, ring, cx, check))]
+                            f"and {owner} negotiate again"
+                            + (f", {owner} with a belt leg from {hold[0][0]} beside the hands "
+                               "between the two" if linked else ""),
+                            lambda: renegotiate(owner, holders, ring, cx, check, legs=linked))]
             if rung in (5, 6):
                 bad = fixed(owner)
                 if not bad and (owner not in flat.nets

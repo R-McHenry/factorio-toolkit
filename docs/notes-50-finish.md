@@ -2451,3 +2451,72 @@ build lays differently (belt-switch, below).
     both are on the limited net, so each says "limited" on its own. Root counts of design rows
     rise by such rows (mall-loop +1, gleba-iron +7 that the ladder's line called design
     before); the gate counts router roots only.
+
+## Target 2: 3. Direct link capped by the 3-tile face, no belt leg for the rest (7)
+
+Router 5.0-w16.7. Kernel unchanged (0.5.8).
+
+- **The diagnosis, checked.** Right about the cap: a GreenB cell's cable and circuit
+  assemblers stand one gap row apart, three hands fit on that face, 7.50/s at a hand of 1, and
+  `_direct_links` took the pair off the tree, so nothing else ever carried cable. Not right
+  about the room: the columns beside the machines (x4 and x8 of the 10x7 cell) are one tile
+  wide and hold the plate hands and the circuits' output hands. A leg has to go along the
+  circuits belt (east) or the plate pair (west) and make them tunnel.
+- **The move, as built.** `lanejob.Delta.legs` (off in a first lay): `_direct_links(...,
+  extend=True)` keeps a link whose hands do not make a hand option whole both as a link and on
+  the tree (`LaneTree.partial`), so the lane search routes a belt leg from the source's other
+  faces to the consumer's and counts the link's hands toward both ends (`Tap.have`,
+  `_puts_of`). `_route_net` lays with the leg and falls back to the link alone when the leg
+  leaves more problems. The ladder has it twice: rung 1 "laid again with a belt leg from A to
+  B beside the hands between them" (the net alone), and rung 4, where the ring priced is both
+  machines' and the net negotiates again with the leg.
+- **Where ground is free the rate is met.** `tests\data\link-legs.fk` (the same two beaconed
+  machines, open ground east): first lay k 7.50/10.32, router-bound by hand; after rung 1 no
+  row is short: 3 link hands plus a belt at x14 with 2 drops and 2 taps.
+- **In the sealed cell it is laid and the judge turns it down.** red-chain `chain/ga/0/k`
+  7.50/10.31: rung 1 "no belt leg routes beside them on the ground as it stands"; rung 4 lays
+  it and "the judge's rate did not rise (7.50 -> 7.50/s)". `chain/ga/1/k` 7.50/7.94: rung 4
+  "(7.50 -> 6.05/s)". Read on the pictures at each judge: k's leg ends at a belt heading
+  south whose front tile `_ground`/`_belt_fronts` block for every other net, so the circuits
+  belt `o` can surface its tunnel only one tile later and keeps one output hand (2.50 of
+  3.28/s). The lane physics knows a head-on carrier and an exit's back take nothing; the
+  ground rule, `unitroute`'s forbid set, `_settle_leaves` and the kernel's jump landing do not
+  read headings. Both roots stay router-bound, with that ladder line, and have a reason in
+  `tools\baselines\route_done-named.json` (the file is new; two entries).
+- **Classifier.**
+  - A Stack's own port joints (`chain/ga/in_out_1`; `elaborate` writes them `limited` only to
+    quiet CLOG) are no word of the source's: `flowcut.limited_by` skips a limited net whose
+    scope is a Stack. Group 2's rule had read `chain/ga/1/cu`, `chain/rp/red/1/g`,
+    `chain/rp/red/2/g` (and beacon-cells' `green/1/cu`, `green/1/fe`) as "design-bound:
+    limited ... it gives no reason".
+  - `_resolve` (`_same_element`): a router row bound by "output stops" or "full of other
+    items" on a carrier of another net follows that net's row when that row is bound by an
+    element of its own ("output backs up" / "upstream", via "net:item (router-bound by hand)").
+- **Numbers.** red-chain, 30 short before and after: roots 11 design + 9 router -> 3 design +
+  7 router; behind them 7 design + 3 router -> 4 design + 16 router. All five follower members
+  (`ga/0/cu`, `ga/1/cu`, `rp/red/1/g`, `rp/red/2/g`, `red_a`) follow a `k` root. The 7 router
+  roots left: the two `k` (named) and five `~cu_/i3` hand rows (another group). beacon-cells:
+  2 design roots + 2 behind -> 0 roots + 4 behind ("upstream share", as `cu/0/o` already
+  read). blue6, library-lines, power-shed, early-mall, mall-loop, gleba-iron, gleba-flux,
+  belt-switch, compact-mall, plastic-cell: summary lines identical before and after.
+  `route_bench.py --short`: identical but for times (14/20 at full rate, 6 design roots, 0
+  router).
+- **Tests** (`tests.test_link_legs`, 4, 1.4 s): the link alone is short at three hands; the
+  ladder's leg is kept and nothing is short, all nets connected; a first lay is the link
+  alone; in `tests\data\greenb-stack.fk` k stays the root with the leg tried and not kept, the
+  plates follow it, and no Stack joint reads "limited". Ran besides: import check,
+  `tests.test_shortfall_rows`, `tests.test_ladder`, `tests.test_ladder_words` (50, OK). Not
+  run: the suite, `router_tests.py`, the tally.
+- **What the test stage may find.** A test that pins a "limited" verdict on a Stack-fed row
+  (beacon-cells, red-chain), or red-chain's root counts; ladder lines of a short
+  machine-to-machine link are longer by the two leg tries, and a unit with such a link spends
+  up to two more climbs on it. A link whose leg is kept gains belts and hands (carriers rise
+  where the rate rises); none of the twelve examples built here did.
+- **Left open.**
+  - Belt fronts by heading (a belt end's front tile free for a carrier that takes nothing from
+    it): `route._ground`/`_belt_fronts`, `unitroute.holds`, `_settle_leaves`, `lanesearch._leg`
+    and native `lane.rs` together, with a kernel bump. With it `ga/1/k` (7.94) should meet on
+    the east leg; `ga/0/k` (10.31) needs a leg on both sides (12.5/s of hands).
+  - The leg is a ladder move only. Tried in the first lay it took the plate pair's hand tiles
+    in the negotiation (iron down to one hand), so the unit judge decides instead.
+  - Rung 4 prices the ring for the holders, so they lay one hand each in the priced rounds.

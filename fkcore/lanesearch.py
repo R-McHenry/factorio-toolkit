@@ -183,12 +183,18 @@ class Tap:
         return float(self.prices.get(name, 1.0))
 
     def have(self, tree):
-        """{hand name: count} this machine's hands in ``tree``: its own, and the hands of
-        other nets that pick where the tree rides (``lent``: the shared hand)."""
+        """{hand name: count} this machine's hands in ``tree``: its own, the hands of a
+        machine-to-machine link too short for its flow (``LaneTree.partial``: the belt legs
+        bring the rest, so the link's hands are part of the option), and the hands of other
+        nets that pick where the tree rides (``lent``: the shared hand)."""
         out = {}
         for _q, name, _d, sink, _arm in tree.taps:
             if sink == self.name:
                 out[name] = out.get(name, 0) + 1
+        if tree.partial:
+            for _q, name, _g, _arm, sk, tk in tree.links:
+                if tk == self.name and (sk, tk) in tree.partial:
+                    out[name] = out.get(name, 0) + 1
         if self.lent and tree.rides:
             on = tree.ride_tiles()
             for t, (name, _key) in self.lent.items():
@@ -467,8 +473,14 @@ class LaneJob:
     #: carries its hands' share, ``_thin``); True: a thin branch is laid too and the unit
     #: judge says whether it helped; False: no leg starts at a splitter (the consumers in a
     #: row on one belt, nothing halved)
+    #: ``legs`` (rung 1, the finish's target 2): a machine-to-machine link with fewer hands
+    #: than its flow asks also gets belt legs for the rest, from another side of the driver
+    #: to another side of the consumer (``_direct_links``). Off in a first search: the legs
+    #: stand where the unit's other nets have their belts and hands, and what they cost
+    #: those is the unit judge's to weigh (the climb keeps them where the rate rises).
     spread = False
     branch = None
+    legs = False
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
@@ -543,7 +555,7 @@ class LaneJob:
                       self.rates, self.cap, self.no_stub, self.straight, self.rounds, self.arms,
                       self.link_k, self.shared, self.direct, self.standing, self.puts,
                       self.far_last, self.mines, self.flow, self.under)
-        new.spread, new.branch = self.spread, self.branch
+        new.spread, new.branch, new.legs = self.spread, self.branch, self.legs
         return new
 
     def rungs(self, key=None):
@@ -748,7 +760,7 @@ def hand_plan(mv, link=None):
     return e
 
 
-def _direct_links(grid, job, me, drivers, blocked=(), have=()):
+def _direct_links(grid, job, me, drivers, blocked=(), have=(), extend=False):
     """The machine-to-machine links of net ``me`` (5.0 step 2: the inserter move from a driver
     hold straight into a consumer hold, zero belts). A link costs only its hands, and every belt
     leg costs a hand, a belt and a tap more, so it is the cheapest leg wherever it fits: every
@@ -760,7 +772,15 @@ def _direct_links(grid, job, me, drivers, blocked=(), have=()):
     key)], ridden [(driver key, consumer key)], linked goal indexes, the drivers left for the
     tree) or None where no link is laid or ridden. ``have``: the (driver key, consumer key)
     pairs a hand of the net's own standing route joins (5.0 step 3): they count as joined and
-    lay nothing, like a ridden pair."""
+    lay nothing, like a ridden pair.
+
+    A link too short for its flow (the finish, target 2): where fewer hands fit between the two
+    machines than the pair asks (``link_k``) and they leave the consumer short of every hand
+    option, the link is laid as it fits **and** both machines stay on the tree: a belt leg
+    from another side of the driver to another side of the consumer brings the rest, sized by
+    the consumer's and the driver's own options with the link's hands counted in
+    (``LaneTree.partial``, ``Tap.have``, ``_puts_of``). Such pairs are the fifth value,
+    {(driver key, consumer key)}; ``extend`` False: none (the link alone, as it fits)."""
     goals = job.goals
     srcs, seen = [], set()
     # a machine no inserter takes from (a drill: ``LaneJob.mines``) links to nothing
@@ -790,7 +810,22 @@ def _direct_links(grid, job, me, drivers, blocked=(), have=()):
                 held |= {mv[0] for mv in got}
     if not hands and not ridden:
         return None
-    joined = set(hands) | {p for p in ridden}
+    short = set()
+    if extend and not job.rates:
+        for i in taps:
+            g = goals[i]
+            if g.options is None or not g.flow or any(p[1] == i for p in ridden):
+                continue
+            mine = {}
+            for (sk, j), got in hands.items():
+                if j == i:
+                    for mv in got:
+                        mine[mv[1]] = mine.get(mv[1], 0) + 1
+            if g.done(mine):
+                continue
+            short |= {(sk, j) for (sk, j), got in hands.items() if j == i and sk in job.puts
+                      and len(got) < job.link_k.get((sk, g.name), 1)}
+    joined = (set(hands) | {p for p in ridden}) - short
     keys = [s[1] for s in srcs]
     # a belt driver, or a machine no inserter may take from (a drill dropping onto a belt): it
     # reaches every consumer by the belt, so every consumer stays on the tree
@@ -800,14 +835,14 @@ def _direct_links(grid, job, me, drivers, blocked=(), have=()):
     rest_s = {sk for sk in keys if belt_ends or any((sk, i) not in joined for i in taps)}
 
     def keep(p):
-        return not (p[0] in rest_s and p[1] in rest_t)
+        return p in short or not (p[0] in rest_s and p[1] in rest_t)
     links = [mv + (sk, goals[i].name) for (sk, i), got in hands.items() if keep((sk, i))
              for mv in got]
     ridden = [(sk, goals[i].name) for sk, i in ridden if keep((sk, i))]
     if not links and not ridden:
         return None
     left = [d for d in drivers if d[0] != "source" or d[1] in rest_s or d[1] in mined]
-    return links, ridden, set(taps) - rest_t, left
+    return links, ridden, set(taps) - rest_t, left, {(sk, goals[i].name) for sk, i in short}
 
 
 # -- the tree -------------------------------------------------------------------------------------
@@ -845,6 +880,10 @@ class LaneTree:
         self.links = []
         self.ridden = []
         self.linked = set()
+        # the finish, target 2: the (driver key, consumer key) pairs whose link carries less
+        # than the pair asks: their hands count towards both machines' hand options, and the
+        # tree's belt legs bring the rest (``_direct_links``)
+        self.partial = set()
         self.reserved = set()
         self.blocked_extra = set()   # the job's other trees' inserters: no tile of ours there
         self.feeds_in = {}    # state -> [(heading, (L, R))] another net's belt feeding it (a joint)
@@ -889,6 +928,7 @@ class LaneTree:
         t.taps, t.drops, t.reserved = list(self.taps), list(self.drops), set(self.reserved)
         t.mines = list(self.mines)
         t.links, t.ridden, t.linked = list(self.links), list(self.ridden), set(self.linked)
+        t.partial = set(self.partial)
         t.legs = list(self.legs)
         t.under = set(self.under)
         t.also_on = self.also_on
@@ -3026,6 +3066,17 @@ def _drops_of(tree, key):
     return out
 
 
+def _puts_of(tree, key):
+    """{hand name: count} the hands source ``key`` puts its output on the net by in ``tree``:
+    its drops, and the hands of its links too short for their flow (``LaneTree.partial``)."""
+    out = _drops_of(tree, key)
+    if tree.partial:
+        for _q, name, _g, _arm, sk, tk in tree.links:
+            if sk == key and (sk, tk) in tree.partial:
+                out[name] = out.get(name, 0) + 1
+    return out
+
+
 def _rate_of(job, drv, tree=None):
     if not job.rates and drv[0] == "source" and drv[1] in job.puts:
         # 5.0 step 2.3: a plain net's machine: one drop's share of what it puts out
@@ -3600,7 +3651,7 @@ def _offers(tree, job, drv):
     by its hand options (``LaneJob.puts``); (None, None) for a driver with none."""
     if drv[0] != "source" or drv[1] not in job.puts:
         return None, None
-    offers = job.puts[drv[1]].offers(_drops_of(tree, drv[1]))
+    offers = job.puts[drv[1]].offers(_puts_of(tree, drv[1]))
     if not offers:
         return None, None
     hands = tuple(sorted(offers, key=lambda n: (armsmod.REACH.get(n, 1), n)))
@@ -4053,7 +4104,64 @@ def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log, far=True)
 
 
 def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), tapped=None,
-               no_stub=False, later=frozenset()):
+               no_stub=False, later=frozenset(), extend=None):
+    """``_route_tree``; and where a link too short for its flow kept its machines on the tree
+    (``_direct_links``; ``extend``: ``LaneJob.legs`` where None) and the belt legs for the
+    rest did not route, the net with the link alone, the two machines' lines saying what its
+    hands carry (``LaneTree.short``)."""
+    extend = job.legs if extend is None else extend
+    log1 = []
+    tree, problems = _route_tree(grid, job, me, hosts, met, costs, limit, log1, table, blocked,
+                                 tapped, no_stub, later, extend)
+    if not (tree.partial and problems):
+        log.extend(log1)
+        return tree, problems
+    log2 = []
+    tree2, problems2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2, table,
+                                   blocked, tapped, no_stub, later, False)
+    if len(problems2) >= len(problems):
+        log.extend(log1)
+        return tree, problems
+    name = job.nets[me - 1]
+    log.extend(log2)
+    for sk, tk in sorted(tree.partial):
+        log.append(f"{name}: no belt leg from {sk} to {tk} beside their hands "
+                   f"({'; '.join(problems[:2])})")
+    return tree2, problems2
+
+
+def _link_short(tree, job, me):
+    """The consumers of ``me`` joined by machine-to-machine hands alone that carry less than
+    any of their hand options (the face between the two machines is too short for the flow,
+    and no belt leg brings the rest) go into ``tree.short``, like any machine left short."""
+    goals = job.goals
+    for i in sorted(tree.linked):
+        g = goals[i]
+        if not isinstance(g, Tap) or g.options is None or not g.flow or i in tree.short:
+            continue
+        have = {}
+        for _q, name, _g, _arm, _sk, tk in tree.links:
+            if tk == g.name:
+                have[name] = have.get(name, 0) + 1
+        if not have or len({sk for *_r, sk, tk in tree.links if tk == g.name}) != 1:
+            continue
+        (sk,) = {sk for *_r, sk, tk in tree.links if tk == g.name}
+        if g.done(have) or sum(have.values()) >= job.link_k.get((sk, g.name), 1):
+            continue
+        why = f"has no tile left between {sk} and {g.name}, and no belt leg routes beside them"
+        tree.short[i] = {"have": have, "carried": g.carried(have), "rings": _ring_state(tree, g),
+                         "why": why}
+        put = job.puts.get(sk)
+        out = {}
+        for _q, name, _g, _arm, sk2, _tk in tree.links:
+            if sk2 == sk:
+                out[name] = out.get(name, 0) + 1
+        if put is not None and put.options and not put.done(out) and sk not in tree.short:
+            tree.short[sk] = {"have": out, "carried": put.carried(out), "why": why}
+
+
+def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), tapped=None,
+                no_stub=False, later=frozenset(), extend=False):
     """One net's tree over ``hosts``: consumers first (forward legs from the first driver), then
     every other driver attached; ``blocked`` the job's other inserters, ``tapped`` {goal: tiles}
     where they pick; ``no_stub``: no leg squeezes the net onto one lane (a stub), for a net
@@ -4085,9 +4193,10 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     seeded = bool(tree.own())
     # 5.0 step 2: the inserter move from a driver machine straight into a consumer machine, the
     # cheapest leg there is, first; the tree is searched for the ends it leaves apart
-    direct = _direct_links(grid, job, me, drivers, set(blocked) | set(tree.tiles()), have)
+    direct = _direct_links(grid, job, me, drivers, set(blocked) | set(tree.tiles()), have,
+                           extend)
     if direct is not None:
-        links, ridden, linked, drivers = direct
+        links, ridden, linked, drivers, tree.partial = direct
         tree.links += links
         tree.ridden = [p for p in ridden if p not in have]
         tree.linked |= linked
@@ -4100,6 +4209,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     # the net's own later drivers' belt ends: theirs until they attach
     tree.blocked_extra |= {d[1] for d in rest if d[0] == "start"}
     if not left and (direct is not None or seeded) and not (seeded and rest):
+        if not extend:
+            _link_short(tree, job, me)
         return tree, problems
     if not drivers:
         return tree, [f"{name}: no driver"]
@@ -4268,7 +4379,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         # first leg's, so it is branched to off the belt to another; kept where it reaches all
         log2 = []
         tree2, probs2 = _route_net(grid, job, me, hosts, met, costs, limit, log2, table,
-                                   blocked, tapped, no_stub, later | {order[0]})
+                                   blocked, tapped, no_stub, later | {order[0]}, extend)
         if not probs2:
             log.append(f"{name}: {goals[order[0]].name} not first (nothing to go on from "
                        f"after it)")
@@ -4309,8 +4420,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     for drv in ([] if first else list(dict.fromkeys(d for d in drivers if d[0] == "source"))):
         put = job.puts.get(drv[1])
         while put is not None:
-            have = _drops_of(tree, drv[1])
-            if not have or put.done(have) or not put.offers(have):
+            have = _puts_of(tree, drv[1])
+            if not _drops_of(tree, drv[1]) or put.done(have) or not put.offers(have):
                 break
             tree.pending = True
             why, new, gcost = _join(tree, drv, job, me, hosts, met, tapped, table, limit,

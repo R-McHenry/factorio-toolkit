@@ -105,16 +105,20 @@ class Delta:
     no other net's carrier: the lane it rode is full of that net's items); rung 3 ``branch``
     (``LaneJob.branch``: True a splitter's thin branch is laid and judged by the unit, False no
     splitter). A raised ask is no field here: the climb hands the search a context whose
-    ``need`` holds it (``RouteCtx.asking``), so the options come from it as any do."""
+    ``need`` holds it (``RouteCtx.asking``), so the options come from it as any do.
+
+    The finish, target 2: ``legs`` (rung 1, ``LaneJob.legs``): a machine-to-machine link too
+    short for its flow gets belt legs for the rest beside its hands."""
     forced: dict = field(default_factory=dict)
     far_last: object = None
     spread: bool = False
     alone: bool = False
     branch: object = None
+    legs: bool = False
 
     def __bool__(self):
         return bool(self.forced or self.far_last is not None or self.spread or self.alone
-                    or self.branch is not None)
+                    or self.branch is not None or self.legs)
 
 
 class Variant:
@@ -467,6 +471,7 @@ def build(cat, job, ctx, standing=None, hosts=(), delta=None, straight=False, gr
     for v in out:
         if v.job is not None:
             v.job.spread, v.job.branch = bool(delta.spread), delta.branch
+            v.job.legs = bool(delta.legs)
     return out
 
 
