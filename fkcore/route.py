@@ -451,8 +451,10 @@ def _drop_tile(cat, e):
 
 
 class _Drop(tuple):
-    """A drop tile; ``hand``: an inserter may take the output instead (a recycler)."""
+    """A drop tile; ``hand``: an inserter may take the output instead (a recycler); ``m``: the
+    heading (0-3) the machine drops towards, or None (read off the tile's place beside it)."""
     hand = False
+    m = None
 
 
 def _drill_drops(lay, cat, out):
@@ -479,6 +481,7 @@ def _drill_drops(lay, cat, out):
                     continue
             job.drops[key] = _Drop(t)
             job.drops[key].hand = hand
+            job.drops[key].m = _heading(e)
         if not job.direct:
             continue
         gone = {d for d, _c in job.direct}
@@ -1893,8 +1896,6 @@ def _no_tails(tree, net, used=()):
 
 def _lane_na(job, *, ctx):
     """Why a plain net is not a lane-state job yet (step 2 of PLAN-ROUTER's 5.0), or ""."""
-    if job.drops:
-        return "drills (job.drops)"
     if steinermod.carry_on(ctx.costs):
         return "carry prices on"
     if not job.drivers():
@@ -2678,10 +2679,9 @@ def _route_in(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), span
         if na:
             return _paired_old(cat, job, lanejob.flat(job), ents, frames, js, box, limit,
                                terrain, avoid, spans, allow, promoted, soft, blocked, na, ctx=ctx)
-    if kind != "plain" and not (kind in ("wide", "pin") and job.drops):
+    if kind != "plain":
         # lanes asked (a pair, a pair that comes in paired, a wide net, a pin): the lane job
-        # and nothing else. A wide net or a pin of drills is laid as the drills' plain net is
-        # until drills are lane jobs (``_lane_na``)
+        # and nothing else, drills among its drivers or not (the finish, W6)
         return _lanes_asked(cat, job, kind, ents, blocked, spans, box, limit, allow, soft,
                             relax, ctx=ctx)
     clear = _belt_tiles(cat, ents)

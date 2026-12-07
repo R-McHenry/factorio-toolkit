@@ -165,6 +165,24 @@ def _put(cat, net, key, rect, ctx, delta, kept):
     return ls.Put(opts, prices, rates, flow, dict(kept.get(key) or {}) if delta.leave else {})
 
 
+def mines(job):
+    """``LaneJob.mines`` of a NetJob: {machine key: (drop tile, the heading 0-3 from the machine
+    to it, a hand may empty it instead)} for the drivers that put their output down on a tile
+    themselves (``NetJob.drops``: a drill, a recycler). The heading is the entity's own
+    (``route._Drop.m``), or read off where the tile lies beside the machine."""
+    rects = dict(job.sources)
+    out = {}
+    for key, t in job.drops.items():
+        if key not in rects:
+            continue
+        m = getattr(t, "m", None)
+        if m is None:
+            x0, y0, x1, y1 = rects[key]
+            m = 0 if t[1] < y0 else 2 if t[1] >= y1 else 1 if t[0] >= x1 else 3
+        out[key] = ((t[0], t[1]), int(m), bool(getattr(t, "hand", False)))
+    return out
+
+
 def _hands(job, ctx):
     """The hands the net's settings allow (a type or the far row turned off is not laid)."""
     hset = ctx.ladder_of(job.net).hands
@@ -185,7 +203,10 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
     need = (me, me) if both else (ls.ANY, ls.ANY)
     kept = _kept(cat, job, ctx)
     options = {}
-    puts = {key: _put(cat, net, key, rect, ctx, delta, kept) for key, rect in sources}
+    mined = mines(job)
+    # a drill has no hand to choose; a recycler has (where no belt can lie on its tile)
+    puts = {key: _put(cat, net, key, rect, ctx, delta, kept) for key, rect in sources
+            if key not in mined or mined[key][2]}
     goals = [ls.Fixed(f"g{i}", t, h, need, nets={me}) for i, (t, h) in enumerate(job.goals)]
     goals += [_tap(cat, net, key, rect, {me}, None, ctx, delta, kept, hands, options)
               for key, rect in job.taps]
@@ -194,7 +215,8 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     rounds=steinermod.IMPROVE, arms=ctx.arms,
                     link_k=routemod._link_ks(job, ctx=ctx), shared=set(job.shared),
                     direct=not both, standing={me: standing} if standing else None,
-                    puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta))
+                    puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta),
+                    mines=mined)
     return [Variant(lj, None, tier, sub or job, note=note, options=options,
                     leave=delta.leave and any(kept.values()))]
 
@@ -224,6 +246,8 @@ def links(cat, job, grid, ctx):
     members, cons = _members(job)
     if any(p.starts for _i, p in members) or cons.goals or not cons.taps:
         return None
+    if any(p.drops for _i, p in members):
+        return None                # a drill hands to nothing: its belt is the search's
     shared = getattr(job, "shared", None) or {}
     sources = list({k: (k, r) for _i, p in members for k, r in p.sources}.values())
     hands, ridden, apart, taken = [], [], set(), set(job.ends())
@@ -270,6 +294,9 @@ def _asked(cat, job, ctx, delta, flip):
         for key, _rect in part.sources:
             drives.setdefault(key, set()).add(i)
     starts, sources, puts, hands_of = {}, {}, {}, {}
+    mined = {}
+    for _i, part in members:
+        mined.update(mines(part))
     from . import lanes as lanesmod
     long_rate = lanesmod.inserter_rate("long-handed-inserter", onto_belt=True, cat=cat) or 0.0
     for i, part in members:
@@ -277,6 +304,9 @@ def _asked(cat, job, ctx, delta, flip):
         starts[i] = [(t, h, (i, i)) for t, h in part.starts]
         rows = []
         for key, rect in part.sources:
+            if key in mined and not mined[key][2]:
+                rows.append((key, rect))       # a drill: its drop tile, no hand
+                continue
             # a source whose flow a long hand carries too may use one at once, at its price
             # (else the short hands first: a long hand moves less than the flow asks)
             flow = ctx.need.get((net, key, "out"))
@@ -318,7 +348,7 @@ def _asked(cat, job, ctx, delta, flip):
     rates = dict(job.rates)
     lj = ls.LaneJob(nets, starts, sources, goals, hands=hands, hands_of=hands_of, rates=rates,
                     cap=routemod._lane_cap(cat) if rates else None, arms=ctx.arms, puts=puts,
-                    far_last=_far_last(job, ctx, delta))
+                    far_last=_far_last(job, ctx, delta), mines=mined)
     return lj, options, kept
 
 
@@ -328,8 +358,6 @@ def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=()):
     ``pairs.joins``' best. -> (variants, why)."""
     members, cons = _members(job)
     k = kind(job)
-    if any(p.drops for _i, p in members):
-        return [], "its drivers are drills (DropSink): not a lane-state job yet"
     one = k != "pair"
     meets = [None]
     if grid is not None and not one and all(p.drivers() for _i, p in members):

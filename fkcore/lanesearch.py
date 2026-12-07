@@ -16,6 +16,9 @@ what the belt's two lanes hold, as small ids: ``EMPTY`` (0), one of the job's ne
   itself is aboard;
 - **drop** from a driver machine: an inserter onto a new belt or onto a belt of the tree or a
   host, filling the lane ``drop_lane`` names, ``turn_drop_lane`` onto a turn;
+- **mine** (the finish, W6): a driver that puts its output down on a tile itself (a drill, a
+  recycler; ``LaneJob.mines``) starts as a belt on that tile, any heading but into the machine,
+  or joins where that tile lies on the tree or a host; no inserter, the lane ``mine_lane`` names;
 - **tap** into a consumer: an inserter picking from both lanes, so the net's item must be on one.
 
 Goals are stated in lanes: a ``Fixed`` goal (a belt end) wants ``need`` per lane (an id, EMPTY,
@@ -356,8 +359,14 @@ class LaneJob:
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
                  link_k=None, shared=(), direct=False, standing=None, puts=None,
-                 far_last=True):
+                 far_last=True, mines=None):
         self.nets = list(nets)
+        #: the finish, W6: {source key: (drop tile, heading 0-3 from the machine to it, a hand
+        #: may empty it instead)} the driver machines that put their output down on a tile
+        #: themselves (a drill; a recycler, which an inserter empties where no belt can lie on
+        #: its tile): a belt of the net on that tile takes it, on the lane ``mine_lane`` names
+        self.mines = {k: (tuple(v[0]), int(v[1]), bool(v[2]) if len(v) > 2 else False)
+                      for k, v in (mines or {}).items()}
         #: 5.0 step 3: {id: Standing} what stands of a net: its tree is seeded with it and only
         #: the ends that do not stand in it are searched (a rebuild that grows the net)
         self.standing = dict(standing or {})
@@ -411,7 +420,7 @@ class LaneJob:
         return LaneJob(self.nets, self.starts, self.sources, goals, self.hands, self.hands_of,
                        self.rates, self.cap, self.no_stub, self.straight, self.rounds, self.arms,
                        self.link_k, self.shared, self.direct, self.standing, self.puts,
-                       self.far_last)
+                       self.far_last, self.mines)
 
     def rungs(self, key=None):
         """[hands] to try in turn for a driver: the short ones, then all of them; a source in
@@ -623,8 +632,10 @@ def _direct_links(grid, job, me, drivers, blocked=(), have=()):
     lay nothing, like a ridden pair."""
     goals = job.goals
     srcs, seen = [], set()
+    # a machine no inserter takes from (a drill: ``LaneJob.mines``) links to nothing
+    mined = {k for k, mn in job.mines.items() if not mn[2]}
     for d in drivers:
-        if d[0] == "source" and d[1] not in seen:
+        if d[0] == "source" and d[1] not in seen and d[1] not in mined:
             seen.add(d[1])
             srcs.append(d)
     taps = [i for i in job.goals_of(me) if isinstance(goals[i], Tap)]
@@ -651,7 +662,7 @@ def _direct_links(grid, job, me, drivers, blocked=(), have=()):
     keys = [s[1] for s in srcs]
     # a belt driver, or a machine no inserter may take from (a drill dropping onto a belt): it
     # reaches every consumer by the belt, so every consumer stays on the tree
-    belt_drivers = any(d[0] != "source" for d in drivers)
+    belt_drivers = any(d[0] != "source" or d[1] in mined for d in drivers)
     belt_ends = any(isinstance(goals[j], Fixed) for j in job.goals_of(me))
     rest_t = {i for i in taps if belt_drivers or any((sk, i) not in joined for sk in keys)}
     rest_s = {sk for sk in keys if belt_ends or any((sk, i) not in joined for i in taps)}
@@ -663,7 +674,7 @@ def _direct_links(grid, job, me, drivers, blocked=(), have=()):
     ridden = [(sk, goals[i].name) for sk, i in ridden if keep((sk, i))]
     if not links and not ridden:
         return None
-    left = [d for d in drivers if d[0] != "source" or d[1] in rest_s]
+    left = [d for d in drivers if d[0] != "source" or d[1] in rest_s or d[1] in mined]
     return links, ridden, set(taps) - rest_t, left
 
 
@@ -694,6 +705,9 @@ class LaneTree:
         self.edir_at = {}     # state -> the heading a Fixed end leaves with
         self.taps = []        # (q, name, direction, goal name, arm)
         self.drops = []       # (q, name, facing 0-3, source key, tile)
+        # the finish, W6: (source key, tile, the heading 0-3 from the machine to the tile): the
+        # machines that drop onto a belt of the tree themselves (a drill), no inserter
+        self.mines = []
         # 5.0 step 2: machine-to-machine links (``_direct_links``): (q, name, facing 0-3, arm,
         # driver key, consumer key); the pairs another net's hand carries; the goals they serve
         self.links = []
@@ -734,6 +748,7 @@ class LaneTree:
         t.joined = dict(self.joined)
         t.terminal, t.edir_at = dict(self.terminal), dict(self.edir_at)
         t.taps, t.drops, t.reserved = list(self.taps), list(self.drops), set(self.reserved)
+        t.mines = list(self.mines)
         t.links, t.ridden, t.linked = list(self.links), list(self.ridden), set(self.linked)
         t.legs = list(self.legs)
         t.under = set(self.under)
@@ -851,6 +866,29 @@ class LaneTree:
             return phys.turn_drop_lane(come * 4, hd * 4, ((ddir + 2) % 4) * 4)
         return phys.drop_lane(ddir * 4, hd * 4)
 
+    def mine_lane_at(self, s, m):
+        """The lane a machine dropping towards ``m`` (0-3) fills on own carrier ``s`` (the
+        table's ``mine_lane``, by the carrier's heading: the judge's row, a turn like a
+        straight belt)."""
+        hd = self.out_heading(s) if self.carrier(s) == "belt" else s[2]
+        return phys.mine_lane(m * 4, hd * 4)
+
+    def _mined(self):
+        """{own or ride state: [m]} the machines that drop onto each (``mines``), and whether
+        one drops onto no belt of the tree."""
+        out, orphan = {}, False
+        if not self.mines:
+            return out, orphan
+        at = {}
+        for s in self.states():
+            at.setdefault((s[0], s[1]), []).append(s)
+        for key, tile, m in self.mines:
+            held = at.get(tile, ())
+            for s in held:
+                out.setdefault(s, []).append((m, key))
+            orphan = orphan or not held
+        return out, orphan
+
     def propagate(self, extra=()):
         """``lanes`` of every state from the roots by the table: own belts by ``lanephys.fed``,
         ride states by the move that entered them (``ride_edges``); ``extra`` [(state, heading,
@@ -868,6 +906,8 @@ class LaneTree:
                 drops.setdefault(s, []).append(q)
             if tile not in ride_tiles and not any(s[0] != "ins" for s in held):
                 orphan = True              # a hand dropping onto no belt of the tree
+        mined, lone = self._mined()
+        orphan = orphan or lone
         ok = True
         every = self.states()
         for _round in range(len(every) + 3):
@@ -913,6 +953,8 @@ class LaneTree:
                     ok = False
                 for q in drops.get(s, ()):
                     sets.setdefault(self.drop_lane_at(s, q, preds), set()).add(me)
+                for m, _key in mined.get(s, ()):
+                    sets.setdefault(self.mine_lane_at(s, m), set()).add(me)
                 ids = _ids({ln: frozenset(v) for ln, v in sets.items()})
                 if ids is None:
                     ok = False
@@ -940,6 +982,7 @@ class LaneTree:
             for s in self.tiles().get(tile, ()):
                 if isinstance(s, tuple):
                     drops.setdefault(s, []).append((q, key))
+        mined, _lone = self._mined()
         content = {}
         every = self.states()
         for _round in range(len(every) + 3):
@@ -956,6 +999,8 @@ class LaneTree:
                             got[phys.LANES[b]] |= held[phys.LANES[a]]
                     for q, key in drops.get(s, ()):
                         got[self.drop_lane_at(s, q, preds)].add(key)
+                    for m, key in mined.get(s, ()):
+                        got[phys.mine_lane(m * 4, s[2] * 4)].add(key)
                 else:
                     kind = self.carrier(s)
                     hd = self.out_heading(s) if kind == "belt" else s[2]
@@ -978,6 +1023,8 @@ class LaneTree:
                             got[ln] |= set(v)
                     for q, key in drops.get(s, ()):
                         got[self.drop_lane_at(s, q, preds)].add(key)
+                    for m, key in mined.get(s, ()):
+                        got[self.mine_lane_at(s, m)].add(key)
                 frozen = {ln: frozenset(v) for ln, v in got.items()}
                 if content.get(s) != frozen:
                     content[s] = frozen
@@ -1160,8 +1207,9 @@ class LaneTree:
         off a tree that stands): downstream of every root that puts items on and of every belt
         a hand drops onto. All of them where nothing feeds the tree yet."""
         tiles = self.tiles()
-        srcs = {s for s, (_init, how) in self.roots.items() if how[0] in ("start", "drop")}
-        for _q, _n, _g, _key, tile in self.drops:
+        srcs = {s for s, (_init, how) in self.roots.items()
+                if how[0] in ("start", "drop", "mine")}
+        for tile in [d[4] for d in self.drops] + [mn[1] for mn in self.mines]:
             srcs |= {s for s in tiles.get(tile, ()) if len(s) == 4 and not isinstance(s[0], str)}
         out = None
         for r in srcs:
@@ -1278,7 +1326,8 @@ class LaneTree:
         """Everything that makes this tree, for a parity check."""
         return (sorted(self.succ.items()), sorted(self.roots.items()), sorted(self.rides),
                 sorted(self.lanes.items()), sorted(self.sink_at.items()), sorted(self.taps),
-                sorted(self.drops), sorted(self.reserved), sorted(map(repr, self.links)))
+                sorted(self.drops), sorted(self.reserved), sorted(map(repr, self.links)),
+                sorted(self.mines))
 
 
 # -- hosts ----------------------------------------------------------------------------------------
@@ -1992,8 +2041,60 @@ def _ring(rect, r):
     return out
 
 
+def _mine_starts(tree, sp, key, rect, mine):
+    """The start states of a driver machine that drops on a tile itself (``LaneJob.mines``:
+    a drill): a new belt on its drop tile, any heading but into the machine (``mine``); the
+    tile on the tree's stem (``mine_attach``) or on a host (``mine_host``), at once an
+    attachment; the lane the table's ``mine_lane`` gives. No inserter and no choice of tile.
+    -> [(state6, g0, how)], how = (kind, None, None, m, key, tile[, lane])."""
+    k, me = tree.costs, tree.me
+    t, m = mine[0], mine[1]
+    own = [s for s in tree.tiles().get(t, ()) if len(s) == 4 and not isinstance(s[0], str)]
+    if own:
+        s = own[0]
+        stem = (set(tree.own()) if sp.straight else tree.stem(sp.skip)) if sp.attach_tiles \
+            else set()
+        if s not in stem:
+            return []
+        li = _LI[tree.mine_lane_at(s, m)]
+        if tree.lanes.get(s, (EMPTY, EMPTY))[li] not in (EMPTY, me):
+            return []
+        trial = tree.copy()
+        trial.mines.append((key, t, m))
+        if not (trial.propagate() and trial.goals_ok(sp.goals)):
+            return []
+        new = trial.lanes[s]
+        return [((s[0], s[1], s[2], s[3], new[0], new[1]), 0.0,
+                 ("mine_attach", None, None, m, key, t, li))]
+    if any(o[0] in ("ins", "splitter") for o in tree.tiles().get(t, ())):
+        return []
+    host = sp.hosts.get(t)
+    if host is not None:
+        if host.kind == "splitter" or t not in sp.host_ok:
+            return []
+        li = _LI[phys.mine_lane(m * 4, host.heading * 4)]
+        if host.lanes[li] not in (EMPTY, me) or not sp.host_ok[t] >> li & 1:
+            return []
+        new = list(host.lanes)
+        new[li] = me
+        ex = 1 if host.kind == "ug_out" else 0
+        return [((t[0], t[1], host.heading, ex, new[0], new[1]), k["ride"],
+                 ("mine_host", None, None, m, key, t, li))]
+    if tree.grid.blocked(t) or t in sp.extra:
+        return []
+    out = []
+    for h in range(4):
+        if _inside((t[0] + DX[h], t[1] + DY[h]), rect):
+            continue                       # a belt does not run into the machine
+        lanes = [EMPTY, EMPTY]
+        lanes[_LI[phys.mine_lane(m * 4, h * 4)]] = me
+        out.append(((t[0], t[1], h, 0, lanes[0], lanes[1]), k["belt"],
+                    ("mine", None, None, m, key, t)))
+    return out
+
+
 def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserter"),
-                   prices=None, leave=None):
+                   prices=None, leave=None, mine=None):
     """The start states of a driver not yet in the tree: a belt end ``("start", tile, h, (L,
     R))`` as it stands, or a machine ``("source", key, rect)``: an inserter on a free tile beside
     it dropping onto a new belt (any heading, the lane the table gives) or onto a belt of the tree
@@ -2001,6 +2102,8 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
     {hand name: price} a machine's hand options price each hand (``Put.offers``); else the
     table's ``hand`` and ``long_tap``. ``leave`` {1: n, 2: n}: no hand on a tile that leaves the
     machine's near or far ring fewer free tiles than that (``Put.leave``).
+    ``mine`` (``LaneJob.mines``' row): the machine drops on a tile itself (``_mine_starts``);
+    one a hand may empty instead (a recycler) gets the hands' starts where its tile gives none.
     -> [(state6, g0, how)]."""
     k, me = tree.costs, tree.me
     out = []
@@ -2009,6 +2112,13 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
         out.append(((tile[0], tile[1], h, 0, lanes[0], lanes[1]), 0.0, ("start", tile, h, lanes)))
         return out
     _k, key, rect = driver
+    if mine is not None:
+        if any(mn[0] == key for mn in tree.mines):
+            return []                      # it drops on its one tile already
+        if not (mine[2] and _drops_of(tree, key)):
+            out = _mine_starts(tree, sp, key, rect, mine)
+            if out or not mine[2]:
+                return out
     preds = tree.preds()
     # a straight net's machines hand onto its one belt wherever it passes them (a stack cell's
     # through belt: 2.0.48's straight belt, which the judge takes as it stands)
@@ -2148,6 +2258,19 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
         t.roots[first] = (tuple(init), ("drop", q))
         t.drops.append((q, name, g, key, tile))
         t.reserved.add(q)
+    elif kind == "mine":
+        m, key, tile = how[3:6]
+        init = [EMPTY, EMPTY]
+        init[_LI[phys.mine_lane(m * 4, first[2] * 4)]] = t.me
+        t.roots[first] = (tuple(init), ("mine", key))
+        t.mines.append((key, tile, m))
+    elif kind in ("mine_attach", "mine_host"):
+        m, key, tile = how[3:6]
+        t.mines.append((key, tile, m))
+        if kind == "mine_host":            # a ride that begins under a drill: a root of its own
+            t.rides.add(first)
+            t.lanes[first] = path[0][0][4:]
+            t.roots[first] = (path[0][0][4:], ("mine_host", key))
     elif kind in ("drop_attach", "drop_host"):
         q, name, g, key, tile = how[1:6]
         t.drops.append((q, name, g, key, tile))
@@ -2371,9 +2494,9 @@ def _spec(tree, hosts, goals, table, attach, met, tapped=None, full=0, driver=No
 def _drop_masked(tree, sp, how, full):
     """Is a drop start ``how`` onto a tree belt (by its goal lanes, ``sp.lmap``) or a host (by
     its lane) onto a lane of ``full``?"""
-    if how[0] == "drop_host":
+    if how[0] in ("drop_host", "mine_host"):
         return bool(full >> how[6] & 1)
-    if how[0] != "drop_attach":
+    if how[0] not in ("drop_attach", "mine_attach"):
         return False
     s = next((o for o in tree.tiles().get(how[5], ()) if isinstance(o, tuple)), None)
     return bool((sp.lmap or {}).get(s, (0, 0))[how[6]] & full)
@@ -2426,7 +2549,7 @@ def _filled(tree, path, how, sp):
     an entry the lanes the move lands the items on (the table); else the lanes it holds at the
     path's end (a belt end carrying both: half on each)."""
     me = tree.me
-    if how[0] in ("drop_attach", "drop_host"):
+    if how[0] in ("drop_attach", "drop_host", "mine_attach", "mine_host"):
         return [how[6]]
     if len(path) > 1 and path[-1][1] in (ATTACH, ENTER):
         a6, b6 = path[-2][0], path[-1][0]
@@ -2697,6 +2820,8 @@ def _hand_flows(tree, job):
     drops = {}
     for _q, _name, _g, key, tile in tree.drops:
         drops.setdefault(key, []).append(tile)
+    for key, tile, _m in tree.mines:
+        drops.setdefault(key, []).append(tile)
     for key, _rect in dict.fromkeys(job.sources.get(tree.me, ())):
         put = job.puts.get(key)
         flow = (put.flow if put is not None else None) or job.rates.get(key) or belt
@@ -2845,6 +2970,37 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
         log.append(f"{name}: +{goal.name}, more hands ({got[2]:.2f})")
 
 
+def _mine_of(job, drv):
+    """``LaneJob.mines``' row of a driver machine that drops on a tile itself, or None."""
+    return job.mines.get(drv[1]) if drv[0] == "source" else None
+
+
+def _mine_order(drivers, job, me):
+    """``drivers`` with the machines that drop on a tile themselves (drills) nearest the tree
+    first (the finish, W6): the belt ends and the machines a hand empties as they come, then
+    the drills, each the one whose drop tile lies nearest what is chosen so far (the goals,
+    the belt ends, the drop tiles before it). A row of drills then joins tile by tile, each
+    straight into the back of the one before: one belt through their drop tiles."""
+    mines = [d for d in drivers if _mine_of(job, d) is not None]
+    if not mines:
+        return drivers
+    out = [d for d in drivers if _mine_of(job, d) is None]
+    goals = [job.goals[i] for i in job.goals_of(me)]
+    near = [tuple(d[1]) for d in out if d[0] == "start"]
+
+    def dist(d):
+        t = job.mines[d[1]][0]
+        return min([g.h(t[0], t[1]) for g in goals]
+                   + [abs(t[0] - u[0]) + abs(t[1] - u[1]) for u in near] + [INF])
+    left = list(mines)
+    while left:
+        d = min(left, key=dist)            # the first of equals, in the job's order
+        left.remove(d)
+        out.append(d)
+        near.append(job.mines[d[1]][0])
+    return out
+
+
 def _put_leave(job, drv):
     put = job.puts.get(drv[1]) if drv[0] == "source" else None
     return put.leave if put is not None else None
@@ -2888,14 +3044,15 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub):
         sp.straight = job.straight
         rows_of = {}
         for hands in (offered or job.rungs(drv[1] if drv[0] == "source" else None)):
-            rows = _driver_starts(tree, sp, drv, hands, prices, _put_leave(job, drv))
+            rows = _driver_starts(tree, sp, drv, hands, prices, _put_leave(job, drv),
+                                  _mine_of(job, drv))
             if job.straight:  # a straight net's later drivers hand onto its one belt
-                rows = [r for r in rows if r[2][0] == "drop_attach"]
+                rows = [r for r in rows if r[2][0] in ("drop_attach", "mine_attach")]
             if full:          # a drop straight onto a masked lane is no start either
                 rows = [r for r in rows if not _drop_masked(tree, sp, r[2], full)]
             starts = [(st, g0) for st, g0, _how in rows]
             hows = hows or {st: how for st, g0, how in rows}
-            sp.no_turn = {st for st, _g0, how in rows if how[0] == "drop"}
+            sp.no_turn = {st for st, _g0, how in rows if how[0] in ("drop", "mine")}
             if not starts:
                 continue
             # into the tree, or a goal not met yet: a machine the tree taps already gets no
@@ -2949,7 +3106,7 @@ def _joined_part(before, after):
     states = frozenset(s for s in after.states() if s not in old)
     drops = tuple(d for d in after.drops if d not in before.drops)
     at_goal = len(after.met()) > len(before.met())
-    return states, drops, at_goal
+    return states, drops, at_goal, tuple(m for m in after.mines if m not in before.mines)
 
 
 def _detach_driver(tree, n, goals):
@@ -2958,20 +3115,22 @@ def _detach_driver(tree, n, goals):
     part = tree.joined.get(n)
     if part is None:
         return None
-    states, drops, at_goal = part
+    states, drops, at_goal, mines = part
     if at_goal or states & tree.rides:
         return None
     for s, mv in tree.succ.items():
         if s not in states and any(c in states for c in _children(mv)):
             return None                    # another driver's belt runs into this one's
     tiles = {(s[0], s[1]) for s in states}
-    if any(d_[4] in tiles for d_ in tree.drops if d_ not in drops):
+    if any(d_[4] in tiles for d_ in tree.drops if d_ not in drops) or \
+            any(m[1] in tiles for m in tree.mines if m not in mines):
         return None                        # another driver's hand drops onto this one's belt
     t = tree.copy()
     for c in states:
         for d_ in (t.succ, t.lanes, t.roots, t.sink_at, t.edir_at, t.terminal, t.feeds_in):
             d_.pop(c, None)
     t.drops = [d_ for d_ in t.drops if d_ not in drops]
+    t.mines = [m for m in t.mines if m not in mines]
     t.reserved = {g[0] for g in t.taps} | {d_[0] for d_ in t.drops}
     del t.joined[n]
     t.touch()
@@ -3144,6 +3303,12 @@ def _seed(tree, st, job, me):
         else:
             return f"a hand at {q[0]},{q[1]} that joins no end of it", set(), set()
         tree.reserved.add(q)
+    mined = {}
+    for key, (tile, m, _hand) in job.mines.items():
+        if key in srcs and tile in state and key not in stood:
+            tree.mines.append((key, tile, m))      # a drill whose drop tile a belt stands on
+            mined.setdefault(tile, key)
+            stood.add(key)
     for t, s in state.items():
         h, kind = at[t]
         if kind == "belt" and s not in tree.succ and s not in tree.edir_at and h != s[2]:
@@ -3159,6 +3324,10 @@ def _seed(tree, st, job, me):
                 init = [EMPTY, EMPTY]
                 init[_LI[phys.drop_lane(_towards(q, t) * 4, h * 4)]] = me
                 tree.roots[s] = (tuple(init), ("drop", q))
+            elif t in mined:
+                init = [EMPTY, EMPTY]
+                init[_LI[phys.mine_lane(job.mines[mined[t]][1] * 4, h * 4)]] = me
+                tree.roots[s] = (tuple(init), ("mine", mined[t]))
             else:
                 tree.roots[s] = ((EMPTY, EMPTY), ("stub",))
     tree.touch()
@@ -3239,6 +3408,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
     name = job.nets[me - 1]
     drivers = [("start", t, h, ln) for t, h, ln in job.starts.get(me, ())] + \
         [("source", key, rect) for key, rect in job.sources.get(me, ())]
+    drivers = _mine_order(drivers, job, me)
     goals = job.goals
     left = job.goals_of(me)
     problems = []
@@ -3296,7 +3466,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             ends = {goals[i].tile: goals[i].edir for i in left
                     if isinstance(goals[i], Fixed)} if seeded and not no_end else None
             rows = _driver_starts(tree, sp, drivers[0], hands, prices,
-                                  _put_leave(job, drivers[0])) if first else \
+                                  _put_leave(job, drivers[0]),
+                                  _mine_of(job, drivers[0])) if first else \
                 _tree_starts(tree, splits=not job.rates and not job.straight, ends=ends)
             if seeded:
                 # off a tree that stands, only where every driver's items pass, and no
@@ -3313,7 +3484,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             hows = {st: how for st, g0, how in rows}
             stubbed = tree.stub_targets()
             sp.no_jump = {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in stubbed}
-            sp.no_turn = {st for st, _g0, how in rows if how[0] == "drop"} | sp.no_jump
+            sp.no_turn = {st for st, _g0, how in rows if how[0] in ("drop", "mine")} | sp.no_jump
             if not starts:
                 continue
             # a tap before a belt end where both are met on one state: the end closes the
