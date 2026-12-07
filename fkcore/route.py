@@ -1631,10 +1631,10 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     # pass as ``ctx.hosts``): a plain net's search may enter, ride and pick off other nets'
     # belts. A pair, a wide net, a pin and a growth get none yet
     # the finish, W13: a climb's search is the same job with the rung's delta
-    # (``RouteCtx.climbing``; ``Delta.alone``: it rides nothing)
+    # (``RouteCtx.climbing``)
     base = ctx.delta or lanejob.Delta()
     hosts = ctx.hosts(net) if ctx.hosts is not None and not asked and member is None \
-        and standing is None and lanejob.kind(job) == "plain" and not base.alone else None
+        and standing is None and lanejob.kind(job) == "plain" else None
 
     def accept(v, res):
         if lanejob.kind(v.sub) in ("pair", "wide", "pin"):
@@ -4928,8 +4928,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         left short are ``unit_shorts[u]`` (``flowcut.Short`` with the ladder's reason).
 
         What a try may touch: a net searched this run in this unit that rides nothing and
-        that nothing rides (a rider is laid again only by rung 2's "riding nothing"); never a
-        ribbon, a seeded net, a held net or a many-to-many net. A unit over ``CLIMB_MAX``
+        that nothing rides; never a ribbon, a seeded net, a held net or a many-to-many net. A
+        row whose net rides or is ridden, or is kept as laid, is not climbed (``frozen``), and
+        its line says so. A unit over ``CLIMB_MAX``
         entities is not judged (its level is a ``flat`` finding), nor one where a net
         promoted another's belt."""
         import json
@@ -5013,7 +5014,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         def ridden(net):
             return any(k.startswith(f"~{net}/") for k in riders.by)
 
-        def fixed(net, rides=False):
+        def fixed(net):
             """Why a climb leaves ``net`` as it is, or ""."""
             if net is None or net not in added or net not in mine_set:
                 return f"{net or 'the carrier'} was not laid in this unit this run"
@@ -5022,9 +5023,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 return f"{net} is a ribbon or a seeded net"
             if str(how.get(net, "")).startswith(("held", "laid as ")):
                 return f"{net} stands as it was laid before"
-            if net in riders.rides and not rides:
-                return (f"{net} rides {', '.join(sorted(riders.rides[net].hosts))}: it is laid "
-                        "again only riding nothing")
+            if net in riders.rides:
+                return f"{net} rides {', '.join(sorted(riders.rides[net].hosts))}"
             if ridden(net):
                 return f"other nets ride {net}'s carriers"
             return ""
@@ -5071,7 +5071,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 ents = dressed(riders.put(net, ride, {e.key: e for e in ents}.get), ents)
             ents = ents + got
 
-        def again(net, delta, cx=None, alone=False, check=None):
+        def again(net, delta, cx=None, check=None):
             """``net`` taken up and searched again on the ground as it stands, with ``delta``:
             -> the undo, or why nothing new was laid."""
             was = snap()
@@ -5081,7 +5081,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 ground = dressed(riders.take(net), ground)
             old = added.pop(net)
             got, why, ride = search(net, ground, None, laying=True,
-                                    cx=(cx or ctx).climbing(delta), alone=alone)
+                                    cx=(cx or ctx).climbing(delta))
             if got is not None and (js[net].wide or js[net].pin or _pair(net)):
                 got = _serving_only(flat, cat, js[net], ground, got)
             if got is None:
@@ -5345,18 +5345,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                                                            cx, check=check)))
                 return tries
             if rung == 2:
-                if s.by == "full of other items" or "full" in str(el.why):
-                    r = s.net
-                    ride = riders.rides.get(r)
-                    bad = fixed(r, rides=True)
-                    if ride is None or owner not in ride.hosts:
-                        return f"{r} does not ride {owner}'s belt there"
-                    if bad or any(h not in added for h in ride.hosts) \
-                            or lanejob.kind(js[r]) != "plain":
-                        return bad or f"{r} rides a route that stands from before"
-                    return [Try(r, f"laid again riding nothing ({owner}'s lane is full of "
-                                f"{owner}'s own items)",
-                                lambda: again(r, Delta(alone=True), alone=True))]
                 bad = fixed(owner)
                 if bad:
                     return bad
@@ -5439,10 +5427,29 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             how[net] = (f"{str(how.get(net, '')).split('; ladder rung', 1)[0]}; ladder rung "
                         f"{rung}: {what}")
 
+        def frozen(s, el):
+            """(reason, why) for a row the climb leaves as it stands (Rory 12-07: caveats
+            stated, not built): the net of the element that binds (the one a climb would lay
+            again) rides another net's belt or is ridden; or it is kept as laid (pinned, held:
+            the designer's to lay again). None: climb it."""
+            n = unitroute.route_net_of(el.node[0])
+            if n is not None:
+                if n in riders.rides:
+                    return "router", (f"{n} rides {', '.join(sorted(riders.rides[n].hosts))}'s "
+                                      "belt: a net that rides another net's belt is not "
+                                      "climbed")
+                if ridden(n):
+                    return "router", (f"other nets ride {n}'s belt: a net that is ridden is not "
+                                      "climbed")
+                if n in kept or str(how.get(n, "")).startswith(("held", "laid as ")):
+                    return "design", (f"{n} is kept as laid: not re-sized in place (fk build "
+                                      f"--reroute {n} lays it again)")
+            return None
+
         start = snap()
         try:
             _j, shorts, _kept = laddermod.climb(judge, acts, ctx.ladder_of, lad_u.effort, keep,
-                                                climb_log)
+                                                climb_log, would=lad_u.would, frozen=frozen)
         except Exception as exc:            # noqa: BLE001 - the unit stands as it was routed
             restore(start)
             climb_notes.append(f"ladder    {u or 'the top level'}: not climbed "

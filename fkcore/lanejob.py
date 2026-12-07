@@ -101,8 +101,7 @@ class Delta:
 
     The finish, W13: the ladder's rungs are deltas (``fkcore.ladder``). Rung 1 is ``forced``
     (a consumer's or a driver's one option) and ``far_last``; rung 2 ``spread`` (the drops of
-    every driver kept off a lane with no room, ``LaneJob.spread``) and ``alone`` (the net rides
-    no other net's carrier: the lane it rode is full of that net's items); rung 3 ``branch``
+    every driver kept off a lane with no room, ``LaneJob.spread``); rung 3 ``branch``
     (``LaneJob.branch``: True a splitter's thin branch is laid and judged by the unit, False no
     splitter). A raised ask is no field here: the climb hands the search a context whose
     ``need`` holds it (``RouteCtx.asking``), so the options come from it as any do.
@@ -112,12 +111,11 @@ class Delta:
     forced: dict = field(default_factory=dict)
     far_last: object = None
     spread: bool = False
-    alone: bool = False
     branch: object = None
     legs: bool = False
 
     def __bool__(self):
-        return bool(self.forced or self.far_last is not None or self.spread or self.alone
+        return bool(self.forced or self.far_last is not None or self.spread
                     or self.branch is not None or self.legs)
 
 
