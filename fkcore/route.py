@@ -224,6 +224,12 @@ class NetJob:
     # standing) already joins (``unitroute.hands_of``): the net rides on it instead of laying its own; not
     # part of the signature
     shared: dict = field(default_factory=dict)
+    # what the search of the net said of the route it laid (``_route_one`` sets both anew): the
+    # consumers the route leaves short, and its notes. Empty on a net no search of this run
+    # touched (kept, skipped, left to the player, failed before a search): the ladder's
+    # snapshot reads them for every net of the unit. Not part of the signature
+    short: list = field(default_factory=list, compare=False)
+    notes: list = field(default_factory=list, compare=False)
 
     def ends(self):
         return [t for t, _h in self.starts] + [t for t, _h in self.goals] + list(self.reserved) \

@@ -1902,3 +1902,21 @@ Not a router defect; three things in the test runner, and one router fact it sho
   `PatchTest.test_a_hand_alone_off_what_stands`.
 - Bench `--short` before and after: 14/20 at full rate, 6 design-bound and 1 router-bound
   roots; unchanged (no router code touched, `compiled.ROUTER` and the kernel as they were).
+
+### Group 2: `NetJob.short` and `.notes` read before any search set them (`fkcore/route.py`)
+
+- **Cause (confirmed).** `_route_one` attaches `job.short` and `job.notes` to the job it
+  searches (they were never dataclass fields), and `search` copies them onto `js[net]`. W13's
+  ladder (`climb_unit` -> `snap()`) reads both for every net of the unit, so a net that no
+  search of this run touched had neither. `tests.test_route_policy` shows it because it
+  replaces `_route_one` with a stand-in, but it is not only the mock: a net with a kept route,
+  a `skip` reason, one left to the player (`route --skip`) or a fluid net sits in the unit's
+  `mine` without a search too, so a real `fk route` of such a unit would have raised the same
+  `AttributeError`. The bench has no such net, which is why it stayed quiet.
+- **Fix.** `NetJob` declares `short: list` and `notes: list` (empty by default,
+  `compare=False`, not in the signature). `_route_one` still sets both anew on each search.
+  No test was rewritten; nothing the router lays changed (`compiled.ROUTER` unchanged).
+- Ran: `tests.test_route_policy` 9 tests OK (0.14 s); `route_bench.py --short` the same line
+  before and after (14/20 at full rate, roots 6 design-bound, 1 router-bound).
+- What the test stage should show: the six `test_route_policy` errors gone; no
+  `'NetJob' object has no attribute 'short'` anywhere else in the suite.
