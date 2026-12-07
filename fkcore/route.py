@@ -1124,6 +1124,10 @@ def _end_options(cat, net, key, side, rect=None):
     prices = {n: p for n, p in _hand_prices(drop=side == "out").items() if n in rates}
     room = handoptsmod.room_of(rect[2] - rect[0], rect[3] - rect[1]) if rect else None
     opts = handoptsmod.options(flow, rates, prices, room, SETTINGS)
+    if any(o.count == 0 for o in opts):
+        # a flow too small to count (a machine nothing takes from yet): one hand of any kind
+        flow = None
+        opts = handoptsmod.options(None, rates, prices, room, SETTINGS)
     if not opts and SETTINGS.count.mode not in ("auto", "off"):
         opts = handoptsmod.options(None, rates, prices, room, SETTINGS)
     weighted = {n: p * SETTINGS.weight(n) for n, p in prices.items()}

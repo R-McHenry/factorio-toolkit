@@ -2682,8 +2682,16 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             # tries the targets in this order too
             targets = ways or sorted(left, key=lambda i: not isinstance(goals[i], Tap))
             for sp.far in _far_rungs(job, goals, targets):
-                got = _leg_clear(sp, starts, hows, targets, limit)
-                if got is not None:
+                was, got = got, _leg_clear(sp, starts, hows, targets, limit)
+                if was is not None:
+                    # the short rung ran past a machine to a belt end: the long rung's tap on
+                    # the way (no dearer a path) is taken first, or the belt would close with
+                    # nothing left to start from (a straight pair two tiles off its machines)
+                    if got is None or not isinstance(goals[got[1]], Tap) or got[2] > was[2]:
+                        got, sp.far = was, False
+                    break
+                if got is not None and (isinstance(goals[got[1]], Tap) or not any(
+                        isinstance(goals[j], Tap) for j in targets)):
                     break
             if got is not None:
                 break
