@@ -159,7 +159,7 @@ class BigTest(unittest.TestCase):
 
 
 class DefaultTest(unittest.TestCase):
-    """At the defaults width is off: one trunk, and a line that says what width would do."""
+    """At the defaults width is off: one trunk, and a line that says which rung is off."""
 
     def test_above_a_belt_the_default_stays_one_trunk_and_says_what_width_would_do(self):
         m = hourglass.measure("16to16", CAT, router="today")
@@ -168,8 +168,10 @@ class DefaultTest(unittest.TestCase):
         self.assertLess(m["played"], 15.0 + 1e-6)
         self.assertFalse(any(ln.startswith("MAXFLOW") for ln in m["lines"]))
         short = next(ln for ln in m["lines"] if ln.startswith("short "))
-        self.assertIn("ladder: design at rung 5; width is off (a second belt is the next rung): "
-                      "width 4 fits and would meet it", short)
+        # Rory 12-07: rung 1 alone climbs by default; the lane that binds is the lanes rung's,
+        # off, and what width would buy is not worked out unasked
+        self.assertIn("ladder: design: rung 2 (lanes) is off: lane ~plates/", short)
+        self.assertNotIn("would meet it", short)
         # above one lane the lane search puts the net on both lanes by itself
         lg = lanes.build(m["layout"], CAT)
         onto = {e.dst[1] for e in lg.edges() if e.via == "drop"

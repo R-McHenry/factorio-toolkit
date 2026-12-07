@@ -1437,10 +1437,11 @@ class Short:
         if self.why is None and self.rung is None and self.would is None:
             return ""
         head = {"design": "design", "accepted": "accepted", "router": "router"}[self.reason]
-        if self.rung is not None:
-            head += (" at" if self.reason != "router" else ": gave up at") + f" rung {self.rung}"
         if self.would:
-            head += f"; {self.would}"
+            # the ladder's words name the rung: "design: rung 5 (width) is off"
+            head += f": {self.would}"
+        elif self.rung is not None:
+            head += (" at" if self.reason != "router" else ": gave up at") + f" rung {self.rung}"
         return head + (f": {self.why}" if self.why else "")
 
     def stopped(self):

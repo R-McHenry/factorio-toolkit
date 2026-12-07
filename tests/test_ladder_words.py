@@ -98,16 +98,39 @@ class GrammarTest(unittest.TestCase):
                          ("off", 3, "L"))
         self.assertEqual(lad.hands.types["fast-inserter"].mode, "only")
         self.assertFalse(lad.hands.allowed("inserter"))          # handopts: one type is fixed
-        self.assertEqual((lad.ground.mode, lad.ground.weight), ("auto", 2.0))
+        self.assertEqual((lad.ground.mode, lad.ground.weight), ("negotiate", 2.0))
         self.assertEqual((lad.width.mode, lad.tier.mode, lad.tier.accept, lad.effort),
                          ("auto", "fast-transport-belt", True, 5))
         # a weight alone keeps the mode, an accept alone keeps both
         again = rungs.laid(lad, rungs.parse("tier weight 3, ground accept"))
         self.assertEqual(again.tier, ladder.Choice("fast-transport-belt", 3.0, True))
-        self.assertEqual(again.ground, ladder.Choice("auto", 2.0, True))
+        self.assertEqual(again.ground, ladder.Choice("negotiate", 2.0, True))
         # the words that make a ladder from the default read back to it
         self.assertEqual(rungs.laid(base, rungs.parse(said(again))), again)
         self.assertEqual(said(base), "")
+
+    def test_rungs_two_to_six_are_off_until_a_word_turns_them_on(self):
+        # Rory 12-07: rung 1 is the only automatic rung; the ground rung negotiates and does
+        # not climb; "would" asks for what an off rung would buy (never by default)
+        base = ladder.Ladder()
+        self.assertEqual([base.lanes.mode, base.branch.mode, base.ground.mode, base.width.mode,
+                          base.tier.mode], ["off", "off", "negotiate", "off", "off"])
+        self.assertFalse(base.would)
+        on = rungs.laid(base, rungs.parse("lanes auto, branch auto, ground auto, width auto, "
+                                          "tier red, would"))
+        self.assertEqual([on.lanes.mode, on.branch.mode, on.ground.mode, on.width.mode,
+                          on.tier.mode, on.would], ["auto", "auto", "auto", "auto", "red", True])
+        self.assertEqual(rungs.parse("ground negotiate, would"),
+                         (("ground", "negotiate", None, None), ("would", True, None, None)))
+        self.assertEqual(said(rungs.laid(base, rungs.parse("would"))), "would")
+        self.assertEqual(rungs.laid(base, rungs.parse(said(on))), on)
+        # "would" changes only what a line says: no route is laid again for it
+        self.assertEqual(rungs.routing(rungs.laid(base, rungs.parse("would"))), base)
+        for bad, says in (("would yes", "would is one word"),
+                          ("ground maybe", "negotiate (the default")):
+            with self.assertRaises(ValueError, msg=bad) as e:
+                rungs.parse(bad)
+            self.assertIn(says, str(e.exception), bad)
 
     def test_the_tier_rung_takes_the_tier_words_the_climb_names(self):
         # the join: the climb's line says "tier red fits and would meet it"; those words read
