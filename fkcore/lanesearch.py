@@ -2095,6 +2095,14 @@ def _tap_goal(sp, i, path6):
     return None if got is None else float(got[2])
 
 
+def _picks_at(q, name, tile):
+    """Does the hand ``name`` on ``q`` (``Tap.hands_at``: its reach off, in a line) pick off
+    ``tile``?"""
+    r = armsmod.REACH.get(name, 1)
+    dx, dy = q[0] - tile[0], q[1] - tile[1]
+    return (dx == 0) != (dy == 0) and abs(dx + dy) == r
+
+
 def _feeds_own(sp, path6, front):
     """Would a belt the leg ends with, at a tap, feed a carrier of the net's own that has no
     such move (review, sink-driver 3, the end's side of ``LaneTree.fronts``)? ``front`` is
@@ -3100,6 +3108,18 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
             t.touch()
             t.taps += got[0]
             t.reserved |= {g[0] for g in got[0]}
+            # the machine is met where its last hand picks: a hand may pick a tile before the
+            # leg's end (a long hand reaches one further than the ring ``Tap.h`` asks), and the
+            # belt past it is a tail (``route._no_tails`` takes it up). With the sink at the end,
+            # the tail was stem and a driver's hand dropped onto it, past the pickup (review,
+            # rides after a re-lay: mall-shared's ins never reached box)
+            picked = [s for s in (p[0][:4] for p in path)
+                      if any(_picks_at(q, name, (s[0], s[1])) for q, name, *_r in got[0])]
+            if picked and picked[-1] != end and t.sink_at.get(end) == goal_i \
+                    and picked[-1] not in t.sink_at:
+                del t.sink_at[end]
+                t.terminal.pop(end, None)
+                t.sink_at[picked[-1]], t.terminal[picked[-1]] = goal_i, False
     t.touch()
     if t.overlaps() or not t.propagate() or not t.goals_ok(goals):
         return None                        # (a tree lays nothing over itself: ``overlaps``)

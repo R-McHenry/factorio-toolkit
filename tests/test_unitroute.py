@@ -546,6 +546,31 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("cu", orders[0])
         self.assertEqual(sorted(orders[0]), ["co", "fe"])
 
+    def test_a_leg_to_a_machine_ends_where_its_hand_picks(self):
+        """Review (negotiation[1]'s fix exposed it): a leg met a tap where the machine's hand
+        picks off a tile behind the leg's end (box's long hand on 4,6, the belt on to 3,6); the
+        tree's sink was the end, so ins's hand dropped onto the dead tail and its items never
+        reached box. Every route the unit lays for ``products`` that rides nothing joins its
+        drivers to box on its own."""
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data",
+                               "mall-shared.fk"), encoding="utf-8") as fh:
+            flat, lay = placed(fh.read())
+        ends = connect.endpoints(flat)
+        landed = []
+        real = unitroute.UnitState.land
+
+        def land(state, net, got, *a, **kw):
+            ride = a[1] if len(a) > 1 else kw.get("ride")
+            if net == "products" and not ride:
+                rep = connect.connect(connect.graph(list(state.hard) + list(got), CAT), CAT, ends)
+                landed.append((len(got), rep.nets["products"].unreached))
+            return real(state, net, got, *a, **kw)
+        with mock.patch.object(unitroute.UnitState, "land", land):
+            r = route.route_layout(flat, lay, CAT)
+        self.assertTrue(landed)
+        self.assertEqual([u for _n, u in landed if u], [], landed)
+        self.assertNotIn("products", r.failed)
+
     def test_two_runs_lay_the_same_entities(self):
         a = carriers(route.route_layout(*placed(CROSSING), CAT))
         b = carriers(route.route_layout(*placed(CROSSING), CAT))
