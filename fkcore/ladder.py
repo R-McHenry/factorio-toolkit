@@ -362,12 +362,12 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
 
     def would_do(J, s, el, rung):
         """What ``rung``, which is off, would do for row ``s``: its tries laid, judged and
-        undone -> (words, would it meet the ask)."""
+        undone -> (words, would it meet the ask, would it raise the rate)."""
         key = (s.net, s.item)
         tries = acts(J, s, el, rung)
         if isinstance(tries, str) or not tries:
-            return f"it has no move here ({tries or 'nothing to try'})", False
-        words = "it lays nothing"
+            return f"it has no move here ({tries or 'nothing to try'})", False, False
+        words, helps = "it lays nothing", False
         for t in tries:
             undo = t.do()
             if not callable(undo):
@@ -380,10 +380,11 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
             was, now = J.got.get(key, 0.0), J2.got.get(key, 0.0)
             ask = J2.asks.get(key, s.asked)
             if ok and not _short(ask, now):
-                return f"{label} fits and would meet it ({was:.2f} -> {now:.2f}/s)", True
+                return f"{label} fits and would meet it ({was:.2f} -> {now:.2f}/s)", True, True
+            helps = helps or ok
             words = (f"{label} fits and would carry {now:.2f} of {ask:.2f}/s" if ok
                      else f"{label} fits and would not help ({why})")
-        return words, False
+        return words, False, helps
 
     def stop(s, reason, rung=None, would=None, why=None, el=None):
         key = (s.net, s.item)
@@ -427,19 +428,26 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
         if word == "off":
             # the next rung is off: the designer's choice, and the row says what it would be;
             # width and tier are tried, judged and undone, so it says what they would do (as
-            # many such tries a unit as it has climbs)
+            # many such tries a unit as it has climbs). Where every rung left was dry-run and
+            # none raised the rate, turning them on buys nothing: the row stays the router's
             text = f"{RUNGS[rung][0]} is off ({RUNGS[rung][1]} is the next rung)"
-            offs = [r for r in PATH.get(el.kind, ()) if r >= rung and r not in done
-                    and r in WOULD and choice_of(lad, r).mode == "off"]
+            left = [r for r in PATH.get(el.kind, ()) if r >= rung and r not in done]
+            offs = [r for r in left if r in WOULD and choice_of(lad, r).mode == "off"]
+            asked, helps = 0, False
             for i, r in enumerate(offs):
                 if dry >= effort:
                     break
                 dry += 1
-                words, meets = would_do(J, s, el, r)
+                asked += 1
+                words, meets, raised = would_do(J, s, el, r)
+                helps = helps or raised
                 text += (": " if i == 0 and r == rung else f"; {RUNGS[r][0]} is off: ") + words
                 if meets:
                     break
-            stop(s, "design", rung, would=text, el=el)
+            if not helps and asked == len(offs) == len(left):
+                stop(s, "router", rung, why=f"no rung left would raise it ({text})", el=el)
+            else:
+                stop(s, "design", rung, would=text, el=el)
             continue
         if word == "fixed":
             stop(s, "design", rung, would=f"the hand count is fixed at "

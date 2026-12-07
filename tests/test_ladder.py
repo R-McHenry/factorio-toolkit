@@ -120,10 +120,30 @@ class ClimbTest(unittest.TestCase):
         self.assertEqual(kept, [])
         self.assertIn("rung 2: spread: the judge's rate did not rise (2.50 -> 2.50/s)",
                       shorts[0].why)
-        # past rungs 2 and 3 a lane's next rung is a second belt, off by default: the row is
-        # the designer's, and says what the setting would do
-        self.assertEqual((shorts[0].reason, shorts[0].rung), ("design", 5))
-        self.assertIn("width is off", shorts[0].would)
+        # past rungs 2 and 3 a lane's next rung is a second belt, off by default; here neither
+        # it nor tier has a move (the review's ladder-judge[3]): turning them on buys nothing,
+        # so the row stays the router's and says what was asked
+        self.assertEqual((shorts[0].reason, shorts[0].rung), ("router", 5))
+        self.assertIsNone(shorts[0].would)
+        self.assertIn("no rung left would raise it (width is off", shorts[0].why)
+
+    def test_off_rungs_that_lay_nothing_or_do_not_help_leave_the_row_the_routers(self):
+        # the review's ladder-judge[3]: every off rung left dry-run and none raised the rate
+        none = climb([SHORT, SAME], "belt", moves={5: [("a second belt", 0)],
+                                                   6: [("a faster belt", 1)]})[0]
+        self.assertEqual((none[0].reason, none[0].rung), ("router", 5))
+        self.assertTrue(none[0].stop.startswith("router: gave up at rung 5: "), none[0].stop)
+        self.assertIn("next rung): it lays nothing (nothing to lay)", none[0].why)
+        self.assertIn("tier fits and would not help", none[0].why)
+        # one off rung that would raise it: the designer's
+        part = {("a", "x"): (5.0, 4.0, "lane"), ("b", "y"): (1.0, 1.0, "")}
+        some = climb([SHORT, SAME, part], "belt", moves={5: [("a second belt", 1)],
+                                                         6: [("a faster belt", 2)]})[0]
+        self.assertEqual(some[0].reason, "design")
+        # the dry budget ran out before every off rung was asked: the designer's, untried
+        short = climb([SHORT, SAME], "belt", effort=1, moves={5: [("a second belt", 1)],
+                                                             6: [("a faster belt", 1)]})[0]
+        self.assertEqual(short[0].reason, "design")
 
     def test_effort_bounds_the_tries_that_lay_something(self):
         shorts, _kept, _asked, _log = climb([SHORT, SAME, SAME], "hand", effort=1,
@@ -319,6 +339,25 @@ class ModesTest(_Fresh):
         line = next(l for l in r.lines if l.startswith("routed") and " plates: " in l)
         self.assertRegex(line, r"; ladder: tier red on \d+ carriers; ladder rung 6: a faster tier")
         self.assertEqual(flowcut.analyse(flat, r.layout, CAT, bounds=self.BOX), [])
+
+    def test_a_fixed_count_lays_that_many_hands_an_end(self):
+        # the review's ladder-judge[4]: chest to chest, 2.50/s a hand. A count no minimal set
+        # has laid one hand an end (2.50/s) and called it the designer's
+        src = ("q = Chest<requester, item=stone, rate=RATE/s> @(2, 11)\n"
+               "b = Chest<provider, rate=RATE/s> @(27, 11)\nnet st: q -> b\n")
+        for rate, count, hands, got in ((9, 2, 2, 5.0), (9, 3, 3, 7.5), (5, 3, 3, 5.0)):
+            lad = Ladder(hands=handopts.Settings(far=Choice("last"), count=Choice(count)))
+            flat, r = routed(src.replace("RATE", str(rate)), lad)
+            ends = [e.x < 14 for e in r.layout.entities.values() if "inserter" in e.name]
+            self.assertEqual((ends.count(True), ends.count(False)), (hands, hands),
+                             (rate, count))
+            j = flowcut.judge_unit(flat, r.layout, CAT, None, None)
+            self.assertAlmostEqual(j.got[("st", "stone")], got, places=2)
+            if got < rate:                       # short with the designer's N hands standing
+                (s,) = [s for s in r.shorts if not s.follows and not s.via]
+                self.assertEqual((s.reason, s.rung), ("design", 1))
+            else:
+                self.assertEqual(r.shorts, [])
 
     def test_effort_zero_climbs_nothing(self):
         _flat, r = routed(GLASS, Ladder(effort=0), bounds=self.BOX)
