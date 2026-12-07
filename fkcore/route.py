@@ -3193,8 +3193,19 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         alone = [k for k in (r.unpaired if r else ()) if k in rkeys]
         if alone:
             return None, f"the game would pair no exit with {', '.join(alone[:4])}", kept
-        if trunked:
+        if trunked or seed:
             serving |= _serving(g2, m, drivers, consumers, rkeys)
+    # the review of 5.0 (dispatch-store[1]): a seed steers the route, so the route passes
+    # through it. A growth that joins the ends past it (the seed a stub nothing feeds) is none
+    # for a net on one belt, which is laid through the seed piece by piece (``_route_seeded``);
+    # a net of another kind has no such way, and its line says the seed is fed by nothing (a
+    # lane pair's trunk seeded at its first belt: the drivers side-load onto the next). A
+    # seed's first belts may stand upstream of where the drivers join it (seeded from its
+    # third belt): that is a route through it
+    unfed = seed and not any(e.key in serving for e in old if _is_belt(cat, e))
+    if unfed and not (job.parts or job.wide or job.pin):
+        return None, "the lane search would join the ends past the seed, on no driver's way", \
+            kept
     if trunked:         # the trunk's tail past the new branches went to where the ends stood
         tail += sum(e.key not in serving and not _is_stub(e) for e in out)
         out = [e for e in out if e.key in serving or _is_stub(e)]
@@ -3206,6 +3217,8 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     if gone:
         words.append(f"{gone} carrier{'s' if gone != 1 else ''} taken up (no end of the net "
                      f"needs {'them' if gone != 1 else 'it'} now)")
+    if unfed:
+        words.append("the seed is on no driver's way: they join the route past it")
     if seed:
         return route, (f"through your seed, {len(old)} carriers; {len(laid)} carriers by the "
                        f"lane search over it" + "".join(f"; {w}" for w in words)), None

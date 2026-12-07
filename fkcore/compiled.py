@@ -143,8 +143,11 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: carrier holds is entered from a clear side, that tile kept blocked (``route._grow_net``);
 #: 5.0-w16.18 (review, growth over what stands): an end that stands with fewer hands than one
 #: of its options is filled as a first route fills it, a consumer's and a driver's alike
-#: (``lanesearch._route_tree``)
-ROUTER = "5.0-w16.18"
+#: (``lanesearch._route_tree``);
+#: 5.0-w16.19 (review, growth over what stands): a seed's growth that joins the ends past the
+#: seed (fed by nothing) is none for a net on one belt, laid through it piece by piece; other
+#: kinds say so on their line (``route._grow_net``)
+ROUTER = "5.0-w16.19"
 
 
 def store_dir(out):

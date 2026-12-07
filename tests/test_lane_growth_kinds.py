@@ -133,6 +133,25 @@ class SeedTest(Base):
             self.assertRegex(line, r"ore\.out: .* side-loaded onto the left lane of ")
             self.assertRegex(line, r"coal\.out: .* side-loaded onto the right lane of ")
 
+    def test_a_seed_off_the_straight_line_is_fed_not_left_a_stub(self):
+        # the review of 5.0 (dispatch-store[1]): the growth joined s straight down to t and
+        # "extended" the seed (heading west, off the line) into that belt, fed by nothing
+        text = """
+s = Chest<requester, item=copper-plate, rate=1> @(1, 0)
+t = Chest<provider> @(1, 9)
+net top: s -> t
+"""
+        for x, y, d in ((3.5, 3.5, 12), (4.5, 4.5, 8)):
+            seed = [fkp.Entity("~top/seed0", "transport-belt", x, y, d, {})]
+            flat, r = routed(text, seeds={"top": seed})
+            self.sound(flat, r)
+            self.stands(r, seed)
+            step = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
+            into = [k for k, e in r.layout.entities.items()
+                    if k.startswith("~top/") and e.name == "transport-belt" and k != "~top/seed0"
+                    and (int(e.x) + step[e.dir][0], int(e.y) + step[e.dir][1]) == (int(x), int(y))]
+            self.assertTrue(into, (x, y, r.lines))
+
     def test_a_seed_for_a_wide_net(self):
         r, line = self.seeded(WIDE, "a", lambda t: [t[len(t) // 2]])
         self.assertIn("s1.out:", line)
