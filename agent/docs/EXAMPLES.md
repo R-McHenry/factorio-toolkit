@@ -575,7 +575,7 @@ then records what it actually covers, its **hull**: its machines and belts, one 
 clipped to the frame. `out\route.txt`'s compile lines end with:
 
 ```
-  hull      m: 102 of the 408 tiles of its declared frame (25 %), 306 left free
+  hull      m: 101 of the 408 tiles of its declared frame (24 %), 307 left free
   hull      1 sealed module in out/frames.json: 1 new or changed
 ```
 

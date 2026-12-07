@@ -2912,3 +2912,72 @@ retry lays the fast hand, carried >= flow, the log says so).
   carriers, and route_done prints inserters apart with the rates.
 - Consumers with an all-long option of several hands (red_a's `3 long`) are not offered it at
   once; that would need the same whole-or-not-started retry in `_fill`.
+
+## Target 3: Greedy tree: the first driver's leg is the trunk
+
+**The diagnosis, checked.** It holds. shape's `m/g` (gear machines a at 4..6,4..6 and b at
+7..9,6..8, the port's belt end at 25,6 flowing east) was laid from a, the first driver the job
+names: a's hand at 7,5, the trunk east along row 5 to x=24, a jog south at 25,5 into the end
+(19 belts), then b joined by one belt at 11,6 turned north to side-load the trunk: 20 belts.
+`_reroute` looks at consumer branches again and `_reroute_drivers` takes up and re-joins the
+drivers after the first; neither asks which driver the trunk starts from. With b first the
+trunk lies on the end's own row (11,6 .. 25,6, 15 belts) and a's four belts turn into its
+first tile: 19.
+
+**The change (fkcore\lanesearch.py, ROUTER 5.0-w16.12, kernel untouched at 0.5.8).**
+
+- `_leads(job, me, drivers)`: the machine drivers that may lead in place of the first, nearest
+  the net's belt ends first. Offered for a net with two or more machines a hand empties and a
+  belt end (`Fixed`) to reach, with the reroute rounds on (`LaneJob.rounds`), no lane balance
+  (`rates`), not a straight net, no through belt, no tree that stands. Drills keep
+  `_mine_order`.
+- `_route_tree(..., lead=n)`: driver `n` goes first, the rest join in the job's order. The try
+  with no lead records who may lead on its tree (`LaneTree.leads`).
+- `_route_net`: after a first tree with no problems, each lead once (`LEAD_TRIES` = 3 at
+  most); a tree is taken where it has no problems, costs less (`LaneTree.cost`, the same
+  price the reroute rounds compare) and leaves no machine with less (`_less_than`: no new
+  entry in `short`, none carrying less, no new `starved`, no link lost). The log line:
+  `m/g: m/b leads (the tree ... -> ...)`.
+- No switch: it is part of how such a net is searched. It is 1 to 3 more tree searches of the
+  one net, only for nets of that kind.
+
+**Numbers.**
+
+| | 4.3.0 | before (w16.11) | now |
+|---|---|---|---|
+| shape `m/g`, build 1 and 2 | 18 belts + 1 splitter (19) | 20 belts | 19 belts |
+| shape, the example | 81 (79/0/2) | 83 (83/0/0) | 81 (81/0/0) |
+| shape hands | 11 | 11 | 11 |
+
+- All 32 examples built once before and once after (`route_engines.py examples`, 39 s and
+  41 s): shape 83 -> 81, the other 31 identical in belts, underground ends, splitters and
+  hands. Against tools\baselines\route_engines-4.3.0-carriers.json: 0 of 32 examples above the
+  baseline (inserters up in 3 as before: beacon-cells, plastic-cell, red-chain).
+- `route_bench.py --short`: 20/20 routed, 14/20 at full rate, 6 design-bound roots, 0
+  router-bound, as before; 5.8 s of the 105 s budget.
+- No exception recorded: nothing rose. `m/g` carries both machines' gears on one belt as it
+  did (two hands, one tree, the end met with both lanes).
+- The sealed module's hull follows the route: `hull m: 101 of the 408 tiles (24 %), 307 left
+  free` (it was 103 before this, 102 in 4.3.0); agent\docs\EXAMPLES.md and the Expect line of
+  agent\docs\examples\shape.fk say 101 now.
+
+**Tests.** tests\test_lane_lead.py (5 tests, 0.14 s, green): on m/g's geometry the tree the
+search returns costs no more than the tree with any one driver forced first; the trunk past
+the drivers lies on the end's row; the same cost whichever order the job names the drivers in;
+three drivers; a first driver that is already cheapest stays first (no "leads" line); no
+rounds, no other lead.
+
+**Left open / to know.**
+
+- The suite and router_tests were not run (the rule of this stage). Tests that may pin the old
+  tree: any that count shape's belts or its hull tiles (102/103), and lane tests of several
+  machine drivers onto a belt end with rounds on whose expected tree starts at the first
+  driver. A result that changes there should be the cheaper tree; the property to assert is in
+  test_lane_lead.
+- Only the lead is searched over, not the order the other drivers join in, and at most three
+  other leads (nearest the belt ends). A net of more than four machine drivers has its far ones
+  never tried as the lead.
+- Nets whose ends are all machines (taps) keep the first driver as the lead: the plan named a
+  fixed belt end, and none of the 32 examples moved, so whether taps-only nets have the same
+  waste was not measured.
+- The "all rows priced" variant of m/g (18, the hand one tile over) was not built here.
