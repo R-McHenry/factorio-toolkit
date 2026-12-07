@@ -216,8 +216,9 @@ serves both nets. The search offers this as a tap met where another net of the j
 picks (`Spec.tapped`, which exists today). It is the same move as the pair's `A+B` tap. Pricing
 decides: the second net's tap costs nothing there. Across jobs it waits for step 3's hosts.
 
-**Retired by this step.** `_direct_plan`, `_direct_pair`, `_direct_link`, `_direct_claims` and
-`_direct_pairs_of` go into `hand_moves` and the direct leg. `_lane_later` goes with the per-goal
+**Retired by this step.** `_direct_plan`, `_direct_pair` and `_direct_link` go into `hand_moves`
+and the direct leg. `_direct_claims` stays: it is a cross-net order question (steps 3 and 4).
+Without it, 14 nets of the mall tests lose their hands to belts that earlier nets laid first. `_lane_later` goes with the per-goal
 ladder. `_tap_counts` as a pre-pass, `TAPS_MAX`, `_grow_attempts`' ladder and the mall special
 case go into the count from flow (a mall chest's flow is one hand's worth by `_flow`, so the same
 arithmetic gives one hand). `_lane_na`'s drill and carry refusals go into drill holds and the
