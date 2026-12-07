@@ -36,5 +36,95 @@ class DrillsAreNeverLinked(unittest.TestCase):
         self.assertLessEqual({(1, 3), (7, 3)}, tiles, how)
 
 
+def _pair_job():
+    """A pair that comes in paired at one start, no belt end: left net a's driver S feeds T1,
+    right net b's consumer T2 takes b only; S stands one inserter from both."""
+    S, T1, T2 = (5, 5, 8, 8), (9, 5, 12, 8), (5, 9, 8, 12)
+    start = [((0, 2), 0)]
+    left = route.NetJob("a", starts=start, sources=[("S", S)], taps=[("T1", T1)])
+    right = route.NetJob("b", starts=start, taps=[("T2", T2)])
+    job = route.NetJob("a|b", parts=(left, right, route.NetJob("a|b")))
+    held = {(x, y) for r in (S, T1, T2) for x in range(r[0], r[2]) for y in range(r[1], r[3])}
+    return job, S, T2, held
+
+
+class PairedPairs(unittest.TestCase):
+    def test_carry_prices_lose_no_paired_pair(self):
+        """Review 2: with carry prices on, a pair that comes in paired was refused ("not a lane
+        job yet"); 4.3.0 laid it by a straight belt or as a plain net, and so does this."""
+        from fkcore import expand
+        from tests.test_pair_ports import PAIR
+        from tests.test_stacks import flat_of
+        flat = flat_of(PAIR)
+        lay, _ = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT, costs={"carry": 3.0})
+        self.assertEqual(r.failed, {})
+
+    def test_no_link_carries_the_wrong_net(self):
+        """Review 9: the pair's two nets went to the links as one, so left driver S got a hand
+        into T2, which takes the right net's item only."""
+        job, S, T2, held = _pair_job()
+        got, how = route._paired(CAT, job, {}, [], {"a|b": job}, (-10, -10, 30, 30), 60000,
+                                 (), held, None, frozenset())
+        self.assertIsNotNone(got, how)
+        for e in got:
+            if "inserter" not in e.name:
+                continue
+            pd = armsmod.tiles(e.name, e.dir, e.attrs, (math.floor(e.x), math.floor(e.y)))
+            self.assertFalse(_in(pd[0], S) and _in(pd[1], T2), f"{how}: {e} links S into T2")
+
+    def test_promoted_and_soft_ground_reach_the_search(self):
+        """Review 8: ``_paired`` dropped ``promoted`` and ``soft``."""
+        from fkcore import steiner
+        job, _S, _T2, held = _pair_job()
+        seen = []
+        real = route._lane_job
+
+        def spy(cat, j, blocked, *a, **k):
+            seen.append(((20, 20) in blocked, dict(steiner._SOFT or {})))
+            return real(cat, j, blocked, *a, **k)
+        route._lane_job = spy
+        try:
+            route._paired(CAT, job, {}, [], {"a|b": job}, (-10, -10, 30, 30), 60000, (),
+                          held | {(20, 20)}, None, frozenset(), promoted={(20, 20)},
+                          soft={(21, 21): 2.0})
+        finally:
+            route._lane_job = real
+        self.assertTrue(seen)
+        self.assertEqual(seen[0], (False, {(21, 21): 2.0}))
+
+
+class StraightNetsOffTheLanePath(unittest.TestCase):
+    def test_a_straight_net_stays_straight_with_the_lane_hub_off(self):
+        """Review 5: a straight net the lane job does not take (FK_LANE_HUB=0, or ``_lane_na``)
+        got the old engines with no straight at all; 4.3.0's straight belt goes first again."""
+        from fkcore import expand
+        from tests.test_stacks import flat_of, LINE
+        flat = flat_of(LINE)
+        lay, _ = expand.expand_factory(flat, CAT)
+        old = route.LANE_HUB
+        route.LANE_HUB = False
+        try:
+            r = route.route_layout(flat, lay, CAT)
+        finally:
+            route.LANE_HUB = old
+        self.assertEqual(r.failed, {})
+        line = next(ln for ln in r.lines if ln.startswith("routed    line/0/f"))
+        self.assertIn("a straight belt", line)
+
+    def test_the_last_resort_straight_belt(self):
+        """Review 5: ``_route_in``'s last resort for a one-start one-goal net, a straight belt
+        where every search fails, is back (here the old engine is made to find nothing)."""
+        job = route.NetJob("s", starts=[((0, 0), 1)], goals=[((6, 0), 1)])
+        real = route._tree_lanes
+        route._tree_lanes = lambda *a, **k: (None, "no way")
+        try:
+            got, how = route._route_in(CAT, job, {}, [], {"s": job}, (-5, -5, 12, 5), 60000)
+        finally:
+            route._tree_lanes = real
+        self.assertIsNotNone(got, how)
+        self.assertIn("a straight belt", how)
+
+
 if __name__ == "__main__":
     unittest.main()
