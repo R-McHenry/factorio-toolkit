@@ -110,12 +110,13 @@ class RouteCtx:
     - ``hands``: the hand passes a link is laid with (``HANDS``; ``route --hand`` names another
       short hand); ``pinned``: the hand the design pinned, or None; ``hand_size``: the force's
       (hand, bulk hand) sizes; ``arms``: Bob's adjustable-inserter vectors, or None.
-    - the sizing, from the design's model (``route._sizing``): ``taps`` {(net, machine): the
-      inserters a link wants}, ``need`` {(net, machine, "in" | "out"): items/s}, ``hand_rate``
-      what one sizing hand carries.
-    - ``costs``: the tree search's prices (``steiner.COSTS`` with ``route --cost`` laid over,
-      ``ug_open``, the carry hand); ``lane_costs``: the lane search's copy (plus ``ride`` and
-      ``hand``).
+    - the sizing, from the design's model (``route._sizing``): ``need`` {(net, machine, "in" |
+      "out"): items/s}, ``hand_rate`` what one sizing hand carries. (The finish, W16: ``taps``,
+      the old engines' hand count per machine, is gone; a machine end's hands are its options,
+      ``route._end_options``.)
+    - ``costs``: the prices as ``route --cost`` names them (``steiner.COSTS`` with the flag
+      laid over, ``ug_open``, the carry hand): the hand options, the ribbons and the keys read
+      them; ``lane_costs``: the lane search's copy (plus ``ride`` and ``hand``).
     - ``ug_tiers``: the underground tiers a ribbon may lay, slowest first.
     - ``soft``: {tile: extra cost} the ground other nets hold this negotiation round, or None.
     - ``pipe``: the (pipe, pipe-to-ground) names the fluid router lays (``route --pipe``);
@@ -127,7 +128,6 @@ class RouteCtx:
     pinned: object = None
     hand_size: tuple = (1, 1)
     arms: object = None
-    taps: dict = field(default_factory=dict)
     need: dict = field(default_factory=dict)
     hand_rate: float = 0.0
     costs: dict = field(default_factory=lambda: dict(_steiner.COSTS))
@@ -215,9 +215,9 @@ class RouteCtx:
         both.update(need)
         return replace(self, need=both)
 
-    def sized(self, taps, need, hand_rate, arms) -> "RouteCtx":
+    def sized(self, need, hand_rate, arms) -> "RouteCtx":
         """This context with the build's sizing and inserter vectors."""
-        return replace(self, taps=taps, need=need, hand_rate=hand_rate, arms=arms)
+        return replace(self, need=need, hand_rate=hand_rate, arms=arms)
 
     def with_ladder(self, ladder, scope="") -> "RouteCtx":
         """This context with ``ladder`` for ``scope`` (the build's by default)."""
