@@ -54,7 +54,7 @@ class SizingTest(_Fresh):
         flat, lay = placed(CAB)
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
-        self.assertEqual(route._TAPS.get(("h/k", "h/b/c0")), 2)
+        self.assertEqual(r.sizing["taps"].get(("h/k", "h/b/c0")), 2)
         self.assertGreaterEqual(len(hands_of(r.layout, "h/k")), 4)   # 1+ out of each, 2 in
 
     def test_a_unit_stored_at_one_hand_a_link_is_laid_again(self):
@@ -95,11 +95,12 @@ class BulkTest(_Fresh):
         # lay16's grove cable->circuit link, 9.61/s: four fast hands (2.5/s each), where three
         # was the cap; past six it is the cap and too-thin says the rest
         flat, lay = placed(CAB)
-        route.route_layout(flat, lay, CAT)
-        self.assertEqual(route._HAND, 2.5)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(r.sizing["hand"], 2.5)
         self.assertEqual(route.TAPS_MAX, 6)
-        self.assertEqual(route._link_k("x", need=9.61), 4)
-        self.assertEqual(route._link_k("x", need=40.0), 6)
+        with mock.patch.object(route, "_HAND", r.sizing["hand"]):     # the build's hand
+            self.assertEqual(route._link_k("x", need=9.61), 4)
+            self.assertEqual(route._link_k("x", need=40.0), 6)
 
     def test_a_bulk_hand_of_one_counts_in_the_fast_inserter(self):
         # at a bulk hand of 1 a bulk inserter moves what a fast one does: no reason to lay it
@@ -108,10 +109,10 @@ class BulkTest(_Fresh):
 
     def test_the_bulk_inserter_counts_where_the_force_gives_it_a_bigger_hand(self):
         flat, lay = placed(CAB.replace("rate=2", "rate=9"))
-        route.route_layout(flat, lay, CAT, hand_size=(3, 4))
+        r = route.route_layout(flat, lay, CAT, hand_size=(3, 4))
         # fast at hand 3: 7.5/s; bulk at bulk hand 4: 10/s, so 9/s is one bulk hand
-        self.assertEqual(route._HAND, 10.0)
-        self.assertNotIn(("h/cu", "h/q/c0"), route._TAPS)
+        self.assertEqual(r.sizing["hand"], 10.0)
+        self.assertNotIn(("h/cu", "h/q/c0"), r.sizing["taps"])
         self.assertEqual(route._HAND_SIZE, (1, 1))          # put back after the route
 
     def test_hands_takes_bulk_only_where_it_is_faster(self):
@@ -186,9 +187,9 @@ class MallTest(_Fresh):
         flat = elaborate_file(path, CAT)
         mall = route._mall_makers(flat, CAT)
         lay = expand.expand_factory(flat, CAT)[0]
-        route.route_layout(flat, lay, CAT)
+        r = route.route_layout(flat, lay, CAT)
         self.assertGreater(len(mall), 20)
-        self.assertEqual({k: n for k, n in route._TAPS.items() if k[1] in mall}, {})
+        self.assertEqual({k: n for k, n in r.sizing["taps"].items() if k[1] in mall}, {})
 
     def test_a_line_into_a_chest_of_one_item_is_no_mall(self):
         flat, _lay = placed(CAB)

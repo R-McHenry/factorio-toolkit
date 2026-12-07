@@ -8,6 +8,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 from fkcore import avail, flow, route
 from fkcore.catalog import Catalog
@@ -29,6 +30,20 @@ h = Cab @(2, 2)
 def _row(name, stock, enabled):
     return {"entity": name, "item": name, "stock": stock, "known": True, "enabled": enabled}
 
+
+
+def _run_keeping_sizing(path, sizing, **kw):
+    """flow.run(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
+    build's _TAPS/_NEED/_HAND, which route_layout puts back on return (5.0)."""
+    real = route.route_layout
+
+    def spy(*a, **k):
+        r = real(*a, **k)
+        sizing.clear()
+        sizing.update(r.sizing)
+        return r
+    with mock.patch.object(route, "route_layout", spy):
+        return flow.run(path, **kw)
 
 class TapsTest(unittest.TestCase):
     def setUp(self):
@@ -55,8 +70,9 @@ class TapsTest(unittest.TestCase):
                            "entities": [_row("inserter", 50, True),
                                         _row("fast-inserter", 50 if fast else 0, fast)],
                            "recipes": [], "research": {}}, fh)
-        code, ctx = flow.run(os.path.join(self.dir, "nauvis.build.fkb"), cat=CAT,
-                             echo=lambda _l: None)
+        self.sizing = {}
+        code, ctx = _run_keeping_sizing(os.path.join(self.dir, "nauvis.build.fkb"), self.sizing,
+                                        cat=CAT, echo=lambda _l: None)
         self.assertEqual(code, 0, ctx.log)
         lay = ctx.layouts["t"]
         out = {}
@@ -68,7 +84,7 @@ class TapsTest(unittest.TestCase):
     def test_plain_inserters_double_up_on_two_cable_a_second(self):
         # an assembler makes 2-3 cable/s; a plain inserter puts 1.2/s on a belt: 2-3 out of each
         n = self.route(fast=False)
-        k = route._TAPS[("h/k", "h/a1/m0")]
+        k = self.sizing["taps"][("h/k", "h/a1/m0")]
         self.assertIn(k, (2, 3))
         self.assertGreaterEqual(n["h/k"], 2 * k + 1)   # k out of each assembler, 1+ into the chest
 
@@ -76,20 +92,20 @@ class TapsTest(unittest.TestCase):
         # Rory, 11-01: "one chest can definately fill one belt from multiple sides": the belt
         # wraps the 1x1 requester and takes a plain inserter on each side it passes
         n = self.route(fast=False)
-        self.assertGreaterEqual(route._TAPS[("h/cu", "h/q/c0")], 2)
+        self.assertGreaterEqual(self.sizing["taps"][("h/cu", "h/q/c0")], 2)
         self.assertGreaterEqual(n["h/cu"], 4)     # 2+ loaders, 1 into each assembler
 
     def test_one_fast_inserter_is_enough(self):
         self.route(fast=True)
-        self.assertNotIn(("h/k", "h/a1/m0"), route._TAPS)
+        self.assertNotIn(("h/k", "h/a1/m0"), self.sizing["taps"])
 
     def test_nothing_read_sizes_in_the_fast_inserter(self):
         # 3.9.5 (Rory 11-14): with no stock read every link got one hand, whatever it carried;
         # now they are counted in the best rung the catalog has (the fast inserter, 2.5/s), as a
         # build with a stock read always did: the provider chest takes 4 cable/s, so two hands
         n = self.route(fast=None)
-        self.assertEqual(route._HAND, 2.5)
-        self.assertEqual(route._TAPS, {("h/k", "h/b/c0"): 2})
+        self.assertEqual(self.sizing["hand"], 2.5)
+        self.assertEqual(self.sizing["taps"], {("h/k", "h/b/c0"): 2})
         self.assertGreaterEqual(n["h/k"], 4)
 
     def test_a_pinned_hand_is_sized_in_itself(self):
@@ -100,7 +116,7 @@ class TapsTest(unittest.TestCase):
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text.replace("--hand any", "--hand inserter"))
         self.route(fast=None)
-        self.assertEqual(route._TAPS.get(("h/k", "h/a1/m0")), 3)     # 2/s over 0.86/s
+        self.assertEqual(self.sizing["taps"].get(("h/k", "h/a1/m0")), 3)     # 2/s over 0.86/s
 
     def test_two_machines_side_by_side_take_two_hands(self):
         # Rory, 11-02: "two machines next to eachother that need more than 1 inserter? Like a ore
@@ -109,7 +125,8 @@ class TapsTest(unittest.TestCase):
             fh.write(PAIR)
         n = self.route(fast=False)
         self.assertGreaterEqual(n["h/k"], 2)
-        self.assertEqual(route._link_k("h/k", "h/a/m0", "h/c/m0"), n["h/k"])
+        with mock.patch.multiple(route, _NEED=self.sizing["need"], _HAND=self.sizing["hand"]):
+            self.assertEqual(route._link_k("h/k", "h/a/m0", "h/c/m0"), n["h/k"])
 
     def test_two_machines_side_by_side_one_fast_hand(self):
         with open(os.path.join(self.dir, "t.fk"), "w", encoding="utf-8", newline="\n") as fh:
