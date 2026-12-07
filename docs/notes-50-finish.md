@@ -2452,6 +2452,25 @@ build lays differently (belt-switch, below).
     rise by such rows (mall-loop +1, gleba-iron +7 that the ladder's line called design
     before); the gate counts router roots only.
 
+**Checked again at d9408ad (ROUTER 5.0-w16.14, kernel 0.5.9), 12-07.** The group was handed out
+a second time; the work above (09b60ff) was already on the branch, so no code changed. The 13
+roots, each example alone with `route_engines.py example:X --short --report-only`:
+
+- mall-loop: 5 short, 3 design roots ("limited"), 2 design behind, 0 router (0.9 s).
+- gleba-iron: 21 short, 15 design roots, 6 design behind, 0 router; no `sk/s:iron-ore` inf
+  row; `sk/s:iron-bacteria 1.25/5.00` reads design-bound by the sink, 2.50/s (one hand an edge
+  tile, group 4's rule) (1.4 s).
+- gleba-flux: 3 short, all design roots, 0 router; no inf row (1.9 s).
+- belt-switch: 56 design roots, 0 router; `take:steel-plate 1.25/4.72` design-bound "limited".
+- `tests.test_shortfall_rows`: 13 run, OK, 12 s. `route_bench.py --short`: 14/20 at full
+  rate, 6 design roots, 0 router, 15 design behind. Import check passes.
+- `tools\baselines\route_done-named.json` exists now (other groups'); it has no entry for
+  these four examples and needs none.
+- These builds ran on the working tree, which holds uncommitted changes in
+  fkcore\lanesearch.py and fkcore\route.py that are not this group's: the builder-growth
+  review fix (`_as_option`, `lacking`/`owing` in `_route_tree`, `held`/`regoal` in
+  `_grow_net`). Left as found, not committed, not tested here.
+
 ## Target 2: 3. Direct link capped by the 3-tile face, no belt leg for the rest (7)
 
 Router 5.0-w16.7. Kernel unchanged (0.5.8).
