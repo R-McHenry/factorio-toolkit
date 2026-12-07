@@ -78,7 +78,7 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_native", "test_compile_once", "test_direct_share", "test_burner_row",
                 "test_routed", "test_carry", "test_hand*", "test_steiner*", "test_port_pairs",
                 "test_stack*", "test_split_lanes", "test_bob_inserters", "test_circuit_stack",
-                "test_template_frames", "test_state_leaks", "test_patch_ends"]
+                "test_template_frames", "test_state_leaks", "test_patch_ends", "test_flowcut"]
 
 # Modules with a test that races the router's wall-clock budgets (``GROUP_BUDGET``). They start
 # early beside at most QUIET_COMPANY other jobs, and nothing else starts until they finish:
@@ -120,6 +120,7 @@ FILE_AREAS = {
     "fkcore/arms.py": ["handopts", "lanesearch"],
     "fkcore/route.py": ["route"],
     "fkcore/routed.py": ["judge"],
+    "fkcore/flowcut.py": ["judge"],
     "fkcore/throughput.py": ["judge"],
     "fkcore/connect.py": ["judge"],
     "fkcore/flow.py": ["flow"],
@@ -149,7 +150,8 @@ AREA_MODULES = {
     "handopts": ["test_handopts"],
     "ground": ["test_route_ground", "test_route_guard", "test_route_cost"],
     "promote": ["test_route_promote", "test_route_guard"],
-    "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace"],
+    "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace",
+              "test_flowcut"],
     "flow": ["test_router_keep", "test_route_keep_2074", "test_lane_growth", "test_pair_leak",
              "test_net_contract", "test_direct_share", "test_burner_row"],
 }

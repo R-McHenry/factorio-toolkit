@@ -3,8 +3,11 @@ short one binds, and whether that is the design's or the router's.
 
 - ``judge_unit(flat, lay, cat, ents, unit, ctx)`` -> ``UnitJudge``: the flow judge
   (``fkcore.routed``: ``lanes.build`` + ``throughput.solve``, the one judge there is) over one
-  sealed unit's entities, its ports the boundary (an in-port a source of what the design asks
-  through it, an out-port a sink of it); unit "" is the top level with every entity. Its
+  unit's own entities, its ports the boundary (an in-port a source of what the design asks
+  through it, an out-port a sink of it; the ports of the units sealed inside it the other way
+  round, their insides left out); unit "" is the top level. Behind a boundary the machines
+  run at V1's nominal utilization at most; with no boundary (a top level with nothing sealed
+  in it, or ``inner=True``) the judge is the whole layout's, machines at their duty. Its
   ``asks`` and ``got`` per (net, item), its ``rows`` (the classified shortfalls, as
   ``analyse`` always gave them) and its ``shorts`` (the same as ``Short``).
 - ``cut(judge, net)`` -> the elements that bind a short net, worst ratio first: the judge's
@@ -1286,7 +1289,8 @@ def cut(judge, net, item=None, flow=True):
     """The elements that bind short net ``net`` -> [CutEl], the first the one to act on.
 
     1. The judge's connectors at capacity on the way into the net's short consumers while the
-       design asks more of them, worst ratio (asked over carries) first; both lanes of one belt
+       design asks more of them, worst ratio (asked over carries) first, and of several as bad
+       (every lane tile of one full run) the one the net's row names; both lanes of one belt
        binding are one ``belt`` element.
     2. Where the classifier found the net's items stop (a row's ``binding``: a lane full of
        another net's items, a hand that takes them upstream, a carrier nothing feeds), when no
@@ -1325,7 +1329,9 @@ def cut(judge, net, item=None, flow=True):
             els[(nid[0], "")] = CutEl((nid[0], ""), "belt", a.tile, a.asked + b.asked,
                                       a.carries + b.carries, "at capacity", a.own)
             seen |= {nid, other}
-    for el in sorted(els.values(), key=lambda e: (-e.ratio, str(e.node))):
+    # of several as bad (every lane tile of one full run), the one the row itself names first
+    named_ = {(r["binding"]["key"], r["binding"]["lane"]) for r in rows if r.get("binding")}
+    for el in sorted(els.values(), key=lambda e: (-e.ratio, e.node not in named_, str(e.node))):
         add(el)
     for row in rows:
         b = row.get("binding")

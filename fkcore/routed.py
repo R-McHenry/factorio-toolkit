@@ -276,10 +276,8 @@ def port_flows(flat, model):
             return True
         if len(ui) + len(uo) > 1 and not force:
             return False
-        fin = [val[v] for v in eq["vin"] + eq["vout"] if v in val]
         total_in = eq["in"] + sum(val[v] for v in eq["vin"] if v in val)
         total_out = eq["out"] + sum(val[v] for v in eq["vout"] if v in val)
-        del fin
         rest = (total_in - total_out) if uo else (total_out - total_in)
         for v in ui or uo:
             val[v] = max(0.0, rest) / len(ui or uo)

@@ -22,7 +22,9 @@ sealed inside it as the boundary) and compares the rows:
   layout's rows of that unit's nets by net, item, asked, got, verdict and what binds (its
   bounds are cut in its own frame, so their numbers may differ; ``-v`` prints them).
 
-It prints each judge's time (the best of ``--repeat`` runs) and exits 1 when any row differs.
+It prints each judge's time (the best of ``--repeat`` runs; the design's rate model is solved
+once per job and handed to every judge, so the times are the judge's own) and exits 1 when any
+row differs.
 """
 from __future__ import annotations
 
@@ -67,16 +69,17 @@ def _best(fn, repeat):
 def check_job(job, cat, repeat=3, verbose=False, echo=print):
     """Route one bench job and compare its judges -> {job, whole_ms, units: [{unit, ms,
     classify_ms, rows, same}], differs: [text]}."""
-    from fkcore import expand, lang, route, routed
+    from fkcore import expand, lang, rates, route, routed
     from fkcore.elaborate import elaborate
     f = lang.parse(job.text, f"{job.name}.fk")
     flat = elaborate(f, dict(f.modules), cat, job.name)
     lay, _notes = expand.expand_factory(flat, cat)
     r = route.route_layout(flat, lay, cat, bounds=job.bounds)
     lay = r.layout
+    model = rates.solve(flat)       # the design's rates: one per netlist, as a caller has it
 
     def whole():
-        rr = routed.solve(flat, lay, cat)
+        rr = routed.solve(flat, lay, cat, model)
         _lines, checks = routed.report(rr, job.name)
         return analyse(flat, lay, cat, rr=rr, checks=checks, bounds=job.bounds,
                        failed=r.failed)
@@ -93,7 +96,7 @@ def check_job(job, cat, repeat=3, verbose=False, echo=print):
     for unit in [""] + sorted(flat.sealed):
         def one(unit=unit):
             return judge_unit(flat, lay, cat, None, unit, name=job.name, failed=r.failed,
-                              bounds=job.bounds if not unit else None)
+                              bounds=job.bounds if not unit else None, model=model)
         t_unit, judge = _best(one, repeat)
         t0 = time.perf_counter()
         mine = judge.rows
