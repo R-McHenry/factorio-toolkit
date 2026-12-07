@@ -443,6 +443,17 @@ class LaneJob:
     [(tile, heading, (L, R))]} the driver belt ends with what they carry, ``sources`` {id:
     [(key, rect)]} the driver machines (drops), ``goals`` [Fixed | Tap]."""
 
+    #: the finish, W13 (the ladder's deltas, ``lanejob.Delta``; set by the builder, kept by
+    #: ``with_goals``). ``spread`` (rung 2, a lane at capacity with the net's own items): a
+    #: plain net's drops are kept off the lane that has no room for one more, counted over
+    #: every driver of the net and not only over one machine's own hands (``_full_lanes``).
+    #: ``branch`` (rung 3): None the search's own rule (a splitter's branch is laid where it
+    #: carries its hands' share, ``_thin``); True: a thin branch is laid too and the unit
+    #: judge says whether it helped; False: no leg starts at a splitter (the consumers in a
+    #: row on one belt, nothing halved)
+    spread = False
+    branch = None
+
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
                  link_k=None, shared=(), direct=False, standing=None, puts=None,
@@ -512,10 +523,12 @@ class LaneJob:
         self.hands = tuple(hands) if hands else ("inserter", "long-handed-inserter")
 
     def with_goals(self, goals):
-        return LaneJob(self.nets, self.starts, self.sources, goals, self.hands, self.hands_of,
-                       self.rates, self.cap, self.no_stub, self.straight, self.rounds, self.arms,
-                       self.link_k, self.shared, self.direct, self.standing, self.puts,
-                       self.far_last, self.mines, self.flow, self.under)
+        new = LaneJob(self.nets, self.starts, self.sources, goals, self.hands, self.hands_of,
+                      self.rates, self.cap, self.no_stub, self.straight, self.rounds, self.arms,
+                      self.link_k, self.shared, self.direct, self.standing, self.puts,
+                      self.far_last, self.mines, self.flow, self.under)
+        new.spread, new.branch = self.spread, self.branch
+        return new
 
     def rungs(self, key=None):
         """[hands] to try in turn for a driver: the short ones, then all of them; a source in
@@ -2613,6 +2626,8 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, need=0.0):
     hop for more than one hand passes."""
     k = tree.costs
     out = []
+    if job is not None and job.branch is False:
+        splits = False                # the ladder's rung 3: no leg starts at a splitter
     if sp is not None:
         sp.carry = set()
         if carry_on(k) and not sp.straight and job is not None and \
@@ -2984,10 +2999,11 @@ def _full_lanes(tree, job, drv):
     if not rate:
         return 0
     loads = tree.loads
-    if not job.rates:
+    if not job.rates and not job.spread:
         # 5.0 step 2.3: a plain net: only a machine's own drops count, from its second on (its
         # hands side by side fill one lane; CircuitRowTest's chest, four hands on one yellow
-        # lane)
+        # lane). (The finish, W13, ``LaneJob.spread``: every driver's drops counted, the
+        # ladder's rung 2 where the judge found a lane of the net at capacity)
         if drv[0] != "source" or drv[1] not in tree.src_loads:
             return 0
         loads = tree.src_loads[drv[1]]
@@ -3440,7 +3456,7 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
                         break
                 if new is None or how[0] not in ("split", "split_end", "out"):
                     break
-                bad = _thin(tree, new, goal.name, job)
+                bad = None if job.branch else _thin(tree, new, goal.name, job)
                 if bad is None:
                     break
                 # the branch does not carry its hands' share: not laid, the next splitter
@@ -4111,7 +4127,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             # hands less than they had is not laid while another start reaches the goal, and
             # where none does the tree says who lost (``starved``)
             lost = _starves(tree, new, job)
-            if lost and not thin_ok and len(thin_ban) < SPLIT_TRIES:
+            if lost and not thin_ok and not job.branch and len(thin_ban) < SPLIT_TRIES:
                 thin_ban.add(hows[path[0][0]])
                 continue
             new.starved = sorted(set(new.starved) | set(lost))

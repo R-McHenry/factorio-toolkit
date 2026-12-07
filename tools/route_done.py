@@ -189,10 +189,11 @@ def roots_distance(tally, bench, named):
     roots = []
 
     def take(rid, r, where):
-        if r.get("verdict") != "router" or shortfall.follows(r):
-            return
+        if shortfall.reason_of(r) != "router" or shortfall.follows(r):
+            return                        # design or accepted by the ladder: no router root
         roots.append({"id": rid, "where": where, "text": shortfall.line(r),
                       "element": bool(shortfall.named(r)), "named": named.get(rid),
+                      "ladder": (r.get("ladder") or {}).get("text"),
                       "at": (rid.rsplit(" ", 1)[0], (r.get("binding") or {}).get("key") or rid)})
 
     for f in tally.get("short") or []:

@@ -40,7 +40,8 @@ if ROOT not in sys.path:
 from fkcore import flowcut                                          # noqa: E402
 from fkcore.flowcut import (FOLLOW, INF, SLACK, Short, bounds, cut,  # noqa: E402,F401
                             design_asks, follows, headline, headline_text, is_short,
-                            judge_unit, line, named, short_of, short_rows)
+                            judge_unit, laddered, line, named, reason_of, short_of,
+                            short_rows)
 
 
 def analyse(flat, lay, cat, rr=None, checks=None, bounds=None, name=None, margin=4, failed=None):

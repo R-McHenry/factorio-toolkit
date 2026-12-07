@@ -88,7 +88,7 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: other nets' routes as hosts, remembered), a tunnel pays under another net's tunnel, only
 #: the nets that still clash are laid again on hard ground, a net takes back a route known
 #: for it with the nets in its way laid again where the unit gets cheaper
-ROUTER = "5.0-w12"
+ROUTER = "5.0-w13"
 
 
 def store_dir(out):

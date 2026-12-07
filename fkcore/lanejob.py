@@ -97,9 +97,24 @@ class Delta:
     one option (the others are still named in the report); ``far_last``: None the net's
     setting, False both rows of hands priced in one search. (The finish, W10: ``leave``, the
     ring tiles kept for the nets laid later on the same machine, is gone with the reserve: a
-    ring tile is ground the negotiation prices.)"""
+    ring tile is ground the negotiation prices.)
+
+    The finish, W13: the ladder's rungs are deltas (``fkcore.ladder``). Rung 1 is ``forced``
+    (a consumer's or a driver's one option) and ``far_last``; rung 2 ``spread`` (the drops of
+    every driver kept off a lane with no room, ``LaneJob.spread``) and ``alone`` (the net rides
+    no other net's carrier: the lane it rode is full of that net's items); rung 3 ``branch``
+    (``LaneJob.branch``: True a splitter's thin branch is laid and judged by the unit, False no
+    splitter). A raised ask is no field here: the climb hands the search a context whose
+    ``need`` holds it (``RouteCtx.asking``), so the options come from it as any do."""
     forced: dict = field(default_factory=dict)
     far_last: object = None
+    spread: bool = False
+    alone: bool = False
+    branch: object = None
+
+    def __bool__(self):
+        return bool(self.forced or self.far_last is not None or self.spread or self.alone
+                    or self.branch is not None)
 
 
 class Variant:
@@ -153,6 +168,8 @@ def _tap(cat, net, key, rect, ids, need, ctx, delta, hands, options):
 
 def _put(cat, net, key, rect, ctx, delta):
     opts, rates, prices, flow = routemod._end_options(cat, net, key, "out", rect, ctx=ctx)
+    if key in delta.forced:
+        opts = [delta.forced[key]]
     return ls.Put(opts, prices, rates, flow)
 
 
@@ -446,6 +463,14 @@ def build(cat, job, ctx, standing=None, hosts=(), delta=None, straight=False, gr
     pair is grown a net at a time (``member`` 0 or 1: that net's variant over what stands of
     the pair, ``_member``), the other net's items a passenger on the belts they share."""
     delta = delta or Delta()
+    out = _build(cat, job, ctx, standing, delta, straight, grid, relax, member)
+    for v in out:
+        if v.job is not None:
+            v.job.spread, v.job.branch = bool(delta.spread), delta.branch
+    return out
+
+
+def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
     out = Variants()
     k = kind(job)
     if member is not None:

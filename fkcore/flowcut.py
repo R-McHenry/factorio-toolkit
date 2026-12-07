@@ -128,9 +128,29 @@ class _Ctx:
         return r1, r2
 
     # -- the sink bound ---------------------------------------------------------------------------
-    def hands(self, key, side):
+    def _lands(self, t, peers):
+        """May the far end of a hand rest on tile ``t``: a free tile (a belt can be laid
+        there), a belt that stands, or a machine of ``peers`` (the net's other ends: a hand
+        straight from one machine into the other)."""
+        if self.free(t):
+            return True
+        k = self.g.at.get(t)
+        n = self.g.nodes.get(k) if k is not None else None
+        return n is not None and (n.kind in _BELT_KINDS or k in peers)
+
+    def hands(self, key, side, net=None):
         """(items/s every hand that could reach ``key`` could move, why): ``side`` "in" for a
-        consumer, "out" for a driver."""
+        consumer, "out" for a driver.
+
+        The finish, W13: a tile counts only where a hand on it has somewhere to put down or
+        pick up. A short hand on a near tile needs the tile behind it for its belt; where that
+        holds another machine or lies outside the box, the tile takes a long hand at most (and
+        that only where the machine is two tiles deep there, its belt three out), or none. A
+        long hand on a far tile needs the tile two further out. Until this a chest whose free
+        side faced another net's chest one tile away was bounded as if a hand could stand
+        between them (the bench's ``alongside``: 6.20/s where 3.70 can stand), and the row
+        read router-bound with no route that could meet it. ``net``: the net asked about (a
+        hand between two machines of it rests on the other machine)."""
         g = self.g
         n = g.nodes.get(key)
         if n is None or not n.tiles:
@@ -152,9 +172,27 @@ class _Ctx:
                 cap = self.rr.lg.nodes.get((k, ""))
                 designed += cap.cap if cap is not None and cap.cap != INF else self.fast
                 own += 1
-        r1, r2 = self.rings(fp)
-        f1 = sum(1 for t in r1 if self.free(t))
-        f2 = sum(1 for t in r2 if self.free(t))
+        peers = set()
+        if net is not None and net in self.flat.nets:
+            fn = self.flat.nets[net]
+            peers = {k for k, _i in (fn.consumers if side == "out" else fn.drivers)}
+        xs, ys = [t[0] for t in fp], [t[1] for t in fp]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        edge = [((x, y0), (0, -1), y1 - y0) for x in range(x0, x1 + 1)] \
+            + [((x, y1), (0, 1), y1 - y0) for x in range(x0, x1 + 1)] \
+            + [((x0, y), (-1, 0), x1 - x0) for y in range(y0, y1 + 1)] \
+            + [((x1, y), (1, 0), x1 - x0) for y in range(y0, y1 + 1)]
+        f1 = f2 = 0
+        for (ex, ey), (dx, dy), deep in edge:
+            def at(n, ex=ex, ey=ey, dx=dx, dy=dy):
+                return (ex + n * dx, ey + n * dy)
+            if self.free(at(1)):
+                if self._lands(at(2), peers):
+                    f1 += 1
+                elif deep >= 1 and self._lands(at(3), peers):
+                    f2 += 1                 # a long hand on the near tile, two tiles in
+            if self.free(at(2)) and self._lands(at(4), peers):
+                f2 += 1
         total = designed + f1 * self.fast + f2 * self.long
         why = f"{f1} tiles x {self.fast:.2f} + {f2} long x {self.long:.2f}" + (
             f" + {own} designed hands {designed:.2f}" if own else "")
@@ -890,7 +928,7 @@ def _bounds(ctx, row):
     for k, a, _g in cons:
         if k not in row["short"] or a <= 1e-9:
             continue
-        h, why = ctx.hands(k, "in")
+        h, why = ctx.hands(k, "in", net)
         if h / a < worst:                    # the tightest short consumer, against its own ask
             worst, sink, sink_of = h / a, h, a
             sink_why = f"consumer {k} asks {a:.2f}: {why}"
@@ -898,7 +936,7 @@ def _bounds(ctx, row):
     for k, i in ctx.flat.nets[net].drivers:
         if i != item:
             continue
-        h, _why = ctx.hands(k, "out")
+        h, _why = ctx.hands(k, "out", net)
         drv += h
     if drv / max(asked, 1e-9) < worst:
         worst, sink, sink_of = drv / max(asked, 1e-9), drv, asked
@@ -1085,10 +1123,35 @@ class Short:
     unit: str = ""                # the innermost sealed unit of the net
     port: str = None              # a boundary row: the unit's out-port that gets too little
     row: dict = None              # the row as ``analyse`` gives it (``line(row)`` is its text)
+    #: the finish, W13 (``fkcore.ladder.climb``): why the climb stopped at this row, in words
+    #: (what each rung tried and what the judge said of it); None: no climb looked at it
+    why: str = None
 
     @property
     def text(self):
         return line(self.row)
+
+    @property
+    def stop(self):
+        """The ladder's words for the row (``reason``, ``rung``, ``would``, ``why``), or ""
+        where no climb looked at it."""
+        if self.why is None and self.rung is None and self.would is None:
+            return ""
+        head = {"design": "design", "accepted": "accepted", "router": "router"}[self.reason]
+        if self.rung is not None:
+            head += (" at" if self.reason != "router" else ": gave up at") + f" rung {self.rung}"
+        if self.would:
+            head += f"; {self.would}"
+        return head + (f": {self.why}" if self.why else "")
+
+    def stopped(self):
+        """The row with the ladder's fields (``ladder``: reason, rung, would, why; the verdict
+        the reason where the climb changed it): what the bench and the tally count."""
+        row = dict(self.row or {})
+        if self.stop:
+            row["ladder"] = {"reason": self.reason, "rung": self.rung, "would": self.would,
+                             "why": self.why, "text": self.stop}
+        return row
 
 
 class Bounds(dict):
@@ -1508,7 +1571,31 @@ def line(row):
                  f"sink {_fmt(bd['sink'] if bd['sink'] is not None else INF)}"
                  + (f" (of {row['sink_of']:.2f})" if bd["sink"] is not None else "")
                  + f", corridor {cor}")
+    if row.get("ladder"):
+        tail += f"; ladder: {row['ladder']['text']}"
     return f"{head}  {tail}"
+
+
+def laddered(rows, shorts):
+    """``rows`` (``analyse``'s) with the ladder's words on each row a climb stopped at
+    (``shorts``: ``route.Routed.shorts``, by net and item): ``row["ladder"]`` = {reason, rung,
+    would, why, text}. The verdict stays the judge's; ``headline`` counts a root by the
+    ladder's reason where there is one."""
+    by = {(s.net, s.item): s for s in shorts or () if s.stop}
+    out = []
+    for r in rows:
+        s = by.get((r.get("net"), r.get("item"))) if "error" not in r else None
+        if s is not None and not follows(r):
+            r = dict(r, ladder={"reason": s.reason, "rung": s.rung, "would": s.would,
+                                "why": s.why, "text": s.stop})
+        out.append(r)
+    return out
+
+
+def reason_of(row):
+    """A row's reason: the ladder's where a climb stopped at it (design, accepted, router),
+    else the judge's verdict."""
+    return (row.get("ladder") or {}).get("reason") or row["verdict"]
 
 
 #: a row that follows from another row (a chain behind a root shortfall), counted apart
@@ -1524,11 +1611,18 @@ def headline(groups):
     at full rate, and the root shortfalls (a bound, or the element at capacity) apart from the
     rows that only follow from another (a chain starved or backed up behind a root)."""
     out = {"full": sum(1 for rows in groups if not rows), "of": len(groups), "design": 0,
-           "router": 0, "design_follow": 0, "router_follow": 0, "unnamed": 0}
+           "router": 0, "design_follow": 0, "router_follow": 0, "unnamed": 0, "accepted": 0,
+           "stopped": 0}
     for rows in groups:
         for r in rows:
-            out[r["verdict"] + ("_follow" if follows(r) else "")] += 1
-            if r["verdict"] == "router" and not follows(r) and not named(r):
+            if follows(r):
+                out[r["verdict"] + "_follow"] += 1
+                continue
+            why = reason_of(r)                    # the ladder's reason where a climb stopped
+            out[why] += 1
+            if why == "router" and r.get("ladder"):
+                out["stopped"] += 1               # a router root with the ladder's line
+            if why == "router" and not named(r):
                 out["unnamed"] += 1               # a router-bound root that names nothing
     return out
 
@@ -1537,4 +1631,7 @@ def headline_text(h, what="jobs"):
     return (f"{h['full']}/{h['of']} {what} at full rate; root shortfalls: {h['design']} "
             f"design-bound, {h['router']} router-bound; following from them: "
             f"{h['design_follow']} design, {h['router_follow']} router; router-bound roots "
-            f"that name no element: {h.get('unnamed', 0)}")
+            f"that name no element: {h.get('unnamed', 0)}"
+            + (f"; accepted: {h['accepted']}" if h.get("accepted") else "")
+            + (f"; router-bound roots with the ladder's line: {h['stopped']}"
+               if h.get("stopped") else ""))

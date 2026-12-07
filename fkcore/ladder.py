@@ -12,12 +12,43 @@ search, the soft ground of one round, one net's sizing taken out) is a copy made
 ``handopts.Settings``: each inserter type, the far row, the count), and one ``Choice`` each for
 ``lanes``, ``branch``, ``ground``, ``width``, ``tier`` and ``share``, plus ``effort`` (climbs
 per unit). ``RouteCtx.ladders`` keys them by scope: ``""`` the build, a module path, or a net
-name; ``ladder_of(net)`` resolves build < module < net. Only the defaults exist: nothing
-climbs yet. ``hands`` is read by the search, and ``ground`` by the unit loop ("off": the unit,
-or the one net, does not negotiate; its ``weight`` scales what the net pays for ground another
-net holds, ``fkcore.unitroute``).
+name; ``ladder_of(net)`` resolves build < module < net. ``hands`` is read by the search, and
+``ground`` by the unit loop ("off": the unit, or the one net, does not negotiate; its
+``weight`` scales what the net pays for ground another net holds, ``fkcore.unitroute``).
 
-Pure, stdlib only.
+The climb (the finish, W13; design section 2.3). After a unit's nets are laid, ``climb`` asks
+the unit judge (``fkcore.flowcut.judge_unit``) what is short. A root shortfall the judge calls
+router-bound names an element (``flowcut.cut``: a hand, a lane, a splitter, a belt); the
+element's kind picks the rungs that could widen it (``PATH``), and the net's ladder says which
+of them may be tried (``next_rung``):
+
+==== ========== ===================================================================
+rung the choice what one try is (``route._route_layout``'s ``acts``)
+==== ========== ===================================================================
+1    hands      the hold's ask raised to what the judge requires of its hands: the net
+                grown over what stands with both rows of hands priced, then laid again
+                with one option forced (``lanejob.Delta.forced``)
+2    lanes      the net laid again with every driver's drops kept off a lane that has
+                no room (``Delta.spread``); a lane full of another net's items: the
+                rider laid again riding nothing (``Delta.alone``)
+3    branch     a splitter's thin branch to more hands laid and judged
+                (``Delta.branch`` True); an output priority on the net's splitter; the
+                net laid again with no splitter (``Delta.branch`` False)
+4    ground     the ring tiles of the hold priced for the nets that stand on them;
+                they and the net negotiate again (``unitroute.negotiate``)
+5    width      a second belt (W14; off by default)
+6    tier       a faster belt (W14; off by default)
+==== ========== ===================================================================
+
+A try is kept only when the judge's rate for the net rises and no other net of the unit falls
+below its ask (``better``); else it is undone. A unit gets ``Ladder.effort`` tries that lay
+something. Every row left short gets a reason: ``design`` (a bound under the ask, an element
+the design laid, or the next rung is off: the designer's choice, with ``would``), ``accepted``
+(the next rung's choice says ``accept``), or ``router`` (gave up at rung N, with what each
+rung tried). A choice whose mode is "off" stops its rung; a fixed hand count is kept by the
+options (``handopts.options``), so rung 1 finds no larger set there.
+
+Pure, stdlib only (``flowcut`` is imported where the climb runs).
 """
 from __future__ import annotations
 
@@ -27,7 +58,8 @@ from . import lanesearch as _ls
 from . import steiner as _steiner
 from .handopts import Choice, Settings
 
-__all__ = ["Choice", "Settings", "Ladder", "RouteCtx", "HANDS", "UG_TIERS"]
+__all__ = ["Choice", "Settings", "Ladder", "RouteCtx", "HANDS", "UG_TIERS", "RUNGS", "PATH",
+           "BUILT", "choice_of", "next_rung", "better", "climb", "Try"]
 
 #: direct insertion: fast inserters (Rory's rule) unless only a long-handed one can reach; the
 #: route step's ``--hand`` picks another short hand (1.1, from the 0534 player's own patch: plain
@@ -105,6 +137,10 @@ class RouteCtx:
     #: nets' carriers and the unit's standing belts on the ground it is searched on), or None:
     #: a net alone. Set for one search by ``hosted``; no part of a key
     hosts: object = None
+    #: the finish, W13: what a climb's search changes (``lanejob.Delta``), or None. Set for
+    #: one search by ``climbing``; no part of a key (a climb is a function of the unit's
+    #: inputs and its ladders, which are)
+    delta: object = None
 
     # -- the ladder of a net or a unit ---------------------------------------------------------
     def ladder_of(self, net=None) -> Ladder:
@@ -159,6 +195,19 @@ class RouteCtx:
         """This context for one search over ``hosts`` (a ``unitroute.HostView``, or None)."""
         return replace(self, hosts=hosts)
 
+    def climbing(self, delta) -> "RouteCtx":
+        """This context for one search of a climb: ``delta`` (``lanejob.Delta``) is what the
+        lane job is built with (``route._lane_job``)."""
+        return replace(self, delta=delta)
+
+    def asking(self, need) -> "RouteCtx":
+        """This context with the asks of ``need`` ({(net, machine, "in" | "out"): items/s})
+        laid over the sizing's: a hold's ask raised to what the judge requires of it (the
+        ladder's rung 1). The options, a link's count and the report read it as they read
+        the sizing."""
+        return replace(self, need=dict(self.need, **{k: v for k, v in need.items()})) \
+            if need else self
+
     def without_taps(self, net) -> "RouteCtx":
         """This context with no inserter counts for ``net`` (``m2m``'s hub search sizes its
         own)."""
@@ -174,3 +223,216 @@ class RouteCtx:
 
 
 _DEFAULT = Ladder()
+
+
+# -- the climb (the finish, W13) ------------------------------------------------------------------
+#: rung -> (the ``Ladder`` choice that governs it, what it is in a report line)
+RUNGS = {1: ("hands", "more hands at the hold"), 2: ("lanes", "both lanes"),
+         3: ("branch", "a parallel branch"), 4: ("ground", "other nets' ground"),
+         5: ("width", "a second belt"), 6: ("tier", "a faster belt")}
+#: the kind of element a cut names (``flowcut.CutEl.kind``) -> the rungs that could widen it,
+#: lowest first (design section 2.3's table)
+PATH = {"hand": (1, 3, 4), "lane": (2, 3, 5, 6), "splitter": (3, 5, 6), "belt": (5, 6)}
+#: the highest rung this build has a move for (5 and 6 are W14's: until then a rung above this
+#: that is not off stops the climb as "router: no move yet")
+BUILT = 4
+_EPS = 1e-6
+
+
+def choice_of(ladder, rung) -> Choice:
+    """The ``Choice`` that governs ``rung`` under ``ladder``: rung 1 is the hands' count (a
+    fixed count is the designer's: no climb adds a hand; "off": the climb adds none either)."""
+    name = RUNGS[rung][0]
+    return ladder.hands.count if name == "hands" else getattr(ladder, name)
+
+
+def next_rung(kind, ladder, tried=()):
+    """The next rung for an element of ``kind`` under ``ladder``, the rungs of ``tried`` left
+    out: -> (rung, word). word "go": try it; "accept": the rung's choice is ``accept``, the
+    shortfall is the designer's; "off": every rung left is off, ``rung`` the lowest of them
+    (what would be next); "fixed": the hand count is fixed (rung 1 is the designer's);
+    "unbuilt": the rung is allowed and this build has no move for it; (None, "none"): no rung
+    is left."""
+    off = []
+    for rung in PATH.get(kind, ()):
+        if rung in tried:
+            continue
+        ch = choice_of(ladder, rung)
+        if ch.accept:
+            return rung, "accept"
+        if ch.mode == "off":
+            off.append(rung)
+            continue
+        if rung == 1 and ch.mode != "auto":
+            return rung, "fixed"
+        if rung > BUILT:
+            return rung, "unbuilt"
+        return rung, "go"
+    return (off[0], "off") if off else (None, "none")
+
+
+def _short(asked, got):
+    from . import flowcut
+    return flowcut.is_short(asked, got)
+
+
+def better(before, after, key):
+    """Is the unit as ``after`` judges it (``flowcut.UnitJudge``) a climb to keep over
+    ``before``, for the row ``key`` (net, item): -> (kept, why not). The row's rate rises, and
+    no other net of the unit, and no port out of it, that met its ask falls below it."""
+    was, now = before.got.get(key, 0.0), after.got.get(key, 0.0)
+    if now <= was + _EPS * max(1.0, was):
+        return False, f"the judge's rate did not rise ({was:.2f} -> {now:.2f}/s)"
+    for k, ask in before.asks.items():
+        if k == key or k not in after.got:
+            continue
+        if not _short(ask, before.got[k]) and _short(after.asks.get(k, ask), after.got[k]):
+            return False, (f"{k[0]} fell below its ask ({before.got[k]:.2f} -> "
+                           f"{after.got[k]:.2f} of {ask:.2f}/s)")
+        if _short(ask, before.got[k]) and after.got[k] < before.got[k] - _EPS \
+                and now - was < before.got[k] - after.got[k]:
+            return False, (f"{k[0]}, short already, lost more than this net gained "
+                           f"({before.got[k]:.2f} -> {after.got[k]:.2f}/s)")
+    for port, items in before.ports.items():
+        for item, (way, ask, got) in items.items():
+            now_p = after.ports.get(port, {}).get(item)
+            if way == "out" and now_p is not None and not _short(ask, got) \
+                    and _short(now_p[1], now_p[2]):
+                return False, f"port {port} fell below its ask"
+    return True, ""
+
+
+@dataclass
+class Try:
+    """One try of a rung: ``net`` the net it lays again or grows, ``what`` it is in words,
+    ``do()`` lays it and answers a callable that undoes it, or a str: why it laid nothing."""
+    net: str
+    what: str
+    do: object
+
+
+def _el_text(el):
+    at = f" @({el.tile[0]},{el.tile[1]})" if el.tile else ""
+    lane = f".{el.node[1]}" if el.node[1] else ""
+    return f"{el.kind} {el.node[0]}{lane}{at}"
+
+
+def climb(judge, acts, ladder_of, effort=3, keep=None, log=None):
+    """Climb one unit (the module's doc): -> (the last ``flowcut.UnitJudge``, its ``Short``
+    rows with the ladder's reason, ``rung``, ``would`` and ``why`` filled in, the tries kept
+    [(net, rung, what)]).
+
+    ``judge() -> UnitJudge`` of the unit as it is laid now. ``acts(J, short, el, rung) ->
+    [Try] | str``: the tries of ``rung`` for the element ``el`` (``flowcut.CutEl``) that binds
+    ``short``, or why the rung has nothing to do there. ``ladder_of(net) -> Ladder``.
+    ``effort``: the tries that lay something this unit gets. ``keep(net, rung, what)``: told
+    of every try kept. ``log``: a list for one line a decision.
+
+    One judge a unit that is not short or only design-bound; one more for every try that lays
+    something. No clock: the same unit climbs the same way every run."""
+    from . import flowcut
+    log = [] if log is None else log
+    J = judge()
+    stops, tried, said, kept = {}, {}, {}, []
+    used = 0
+
+    def stop(s, reason, rung=None, would=None, why=None, el=None):
+        key = (s.net, s.item)
+        notes = "; ".join(said.get(key, []))
+        words = "; ".join(w for w in (why, notes) if w)
+        if el is not None:
+            words = f"{_el_text(el)}" + (f": {words}" if words else "")
+        stops[key] = (reason, rung, would, words or None, el)
+        log.append(f"climb: {s.net}:{s.item} {s.got:.2f}/{s.asked:.2f} stops: {reason}"
+                   + (f", rung {rung}" if rung is not None else "")
+                   + (f"; {words}" if words else ""))
+
+    while True:
+        roots = [s for s in J.roots() if s.reason == "router" and (s.net, s.item) not in stops]
+        if not roots:
+            break
+        s = roots[0]
+        key = (s.net, s.item)
+        lad = ladder_of(s.net)
+        els = flowcut.cut(J, s.net, s.item)
+        el = next((e for e in els if e.own == "router" and e.kind in PATH), None)
+        if el is None:
+            if els and all(e.own == "design" for e in els):
+                stop(s, "design", why="the element that binds is the design's own", el=els[0])
+            else:
+                stop(s, "router", why="the judge names no carrier of the route that binds "
+                     "(the items stop upstream of what the router laid)",
+                     el=els[0] if els else None)
+            continue
+        if s.by == "taken upstream":
+            # a hand under its capacity that takes what its machine holds: nothing a rung
+            # widens (the items are short before the route)
+            stop(s, "router", why="it is not at capacity: the items are short upstream of the "
+                 "route, no rung widens that (none tried)", el=el)
+            continue
+        done = tried.setdefault((key, el.node), set())
+        rung, word = next_rung(el.kind, lad, done)
+        if word == "accept":
+            stop(s, "accepted", rung, why=f"{RUNGS[rung][0]} is accept", el=el)
+            continue
+        if word == "off":
+            # the next rung is off: the designer's choice, and the row says what it would be
+            stop(s, "design", rung, would=f"{RUNGS[rung][0]} is off ({RUNGS[rung][1]} is the "
+                 "next rung)", el=el)
+            continue
+        if word == "fixed":
+            stop(s, "design", rung, would=f"the hand count is fixed at "
+                 f"{choice_of(lad, rung).mode} (more hands at the hold is the next rung)", el=el)
+            continue
+        if word == "unbuilt":
+            stop(s, "router", rung, why=f"{RUNGS[rung][0]} is on and this build has no move "
+                 "for it yet", el=el)
+            continue
+        if word == "none":
+            stop(s, "router", max(done) if done else None, el=el)
+            continue
+        if used >= effort:
+            stop(s, "router", max(done) if done else None,
+                 why=f"the unit's {effort} climbs are used (rung {rung} not tried)", el=el)
+            continue
+        done.add(rung)
+        tries = acts(J, s, el, rung)
+        if isinstance(tries, str) or not tries:
+            said.setdefault(key, []).append(f"rung {rung}: {tries or 'nothing to try'}")
+            continue
+        won = False
+        for t in tries:
+            if used >= effort:
+                said.setdefault(key, []).append(
+                    f"rung {rung}: {t.what}: not tried (the unit's {effort} climbs are used)")
+                break
+            undo = t.do()
+            if not callable(undo):
+                said.setdefault(key, []).append(f"rung {rung}: {t.what}: {undo}")
+                continue
+            used += 1
+            J2 = judge()
+            ok, why = better(J, J2, key)
+            if ok:
+                log.append(f"climb: {s.net}:{s.item} rung {rung}: {t.what}: kept "
+                           f"({J.got.get(key, 0.0):.2f} -> {J2.got.get(key, 0.0):.2f}/s)")
+                kept.append((t.net, rung, t.what))
+                if keep is not None:
+                    keep(t.net, rung, t.what)
+                J, won = J2, True
+                said.pop(key, None)
+                break
+            undo()
+            said.setdefault(key, []).append(f"rung {rung}: {t.what}: {why}")
+        if won:
+            done.discard(rung)        # the same rung again where the same element still binds
+            # (bounded by ``effort``)
+    shorts = []
+    for s in J.shorts:
+        got = stops.get((s.net, s.item))
+        if got is not None and not s.follows and not s.via:
+            s.reason, s.rung, s.would, s.why, el = got
+            if el is not None and s.element is None:
+                s.element, s.at = el, el.tile
+        shorts.append(s)
+    return J, shorts, kept
