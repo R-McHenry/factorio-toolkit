@@ -203,6 +203,19 @@ def fam_prices(rnd):
     return c
 
 
+def fam_soft(rnd):
+    """``fam_way`` or ``fam_ends`` on soft ground almost everywhere, at prices that are not
+    binary fractions (a ring's ``NEG_PRES * asked / len(tiles)``): a sum taken in another order
+    is another float, and a tie goes another way."""
+    c = (fam_way if rnd.random() < 0.6 else fam_ends)(rnd)
+    if c is None:
+        return None
+    w, h = c.size
+    c.soft = {(x, y): rnd.choice([0.1, 0.2, 0.3, 1 / 3, 1 / 7, 0.7])
+              for x in range(w) for y in range(h) if rnd.random() < 0.8}
+    return c
+
+
 def fam_taps(rnd):
     """Machines fed by inserters: chests and belt ends into taps, a count or a lane need,
     reroute rounds."""
@@ -344,7 +357,8 @@ def fam_way(rnd):
 #: (family, its maker, the seeds asked): a seed whose maker finds no room is no job
 FAMILIES = (("ends", fam_ends, 30), ("prices", fam_prices, 18), ("taps", fam_taps, 36),
             ("options", fam_options, 24), ("straight", fam_straight, 14),
-            ("links", fam_links, 16), ("standing", fam_standing, 16), ("way", fam_way, 10))
+            ("links", fam_links, 16), ("standing", fam_standing, 16), ("way", fam_way, 10),
+            ("soft", fam_soft, 16))
 _CORPUS = []
 
 
@@ -559,8 +573,11 @@ PLANTS = (
     ("half the heuristic", "return float(best) * hscale if best < INF else 0.0",
      "return float(best) * hscale * 0.5 if best < INF else 0.0", "ends"),
     ("a tunnel under nothing", "if (seen_block or ug_open) and", "if True and", "prices"),
-    ("a stub's soft price halved", "cost += soft.get(n, 0.0) + soft.get(b, 0.0)",
-     "cost += soft.get(n, 0.0)", "prices"),
+    ("a stub's soft price halved", "cost += soft.get(b, 0.0)", "cost += 0.0", "prices"),
+    ("a stub's two soft prices summed first",
+     "cost += soft.get(n, 0.0)   # them: (n + b) first is another float\n"
+     "                        cost += soft.get(b, 0.0)",
+     "cost += soft.get(n, 0.0) + soft.get(b, 0.0)", "soft"),
     ("a tap's price not weighed", "if hit and price > 0.0:", "if hit and price > 1.0:",
      "options"),
 )

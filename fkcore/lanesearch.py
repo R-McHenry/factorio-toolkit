@@ -2303,8 +2303,9 @@ def _leg_py(sp, starts, targets, limit):
                     if lanes is None:
                         continue
                     cost = gs + 2 * k["belt"]
-                    if soft:
-                        cost += soft.get(n, 0.0) + soft.get(b, 0.0)
+                    if soft:                   # one tile's price at a time, as the kernel adds
+                        cost += soft.get(n, 0.0)   # them: (n + b) first is another float
+                        cost += soft.get(b, 0.0)
                     _push(heap, g, parent, (nx, ny, hn, 0, lanes[0], lanes[1]), st, STUB, cost, hh)
             # a belt a stub side-loads stays a plain belt: an entrance side-loaded passes only
             # its open side's lane (the table), which is not what the stub was for
