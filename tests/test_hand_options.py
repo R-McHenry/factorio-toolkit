@@ -398,5 +398,48 @@ class HoweverWrittenTest(_Fresh):
         self.assertGreaterEqual(len(feeders), 4 + 1)     # four fast hands in, one out
 
 
+#: ONE with a second landfill assembler on both nets
+TWO = (ONE.replace("net st: q -> a", "a2 = Assembler<recipe=landfill> @(14, 20)\nnet st: q -> a, a2")
+       .replace("net lf: a -> b", "net lf: a, a2 -> b"))
+
+
+class GrownTest(_Fresh):
+    """5.0 step 3 with step 2.3 (the integration): a net grown over what stands lays a new
+    machine's hands from its options like a net routed whole, and its report says the same: every
+    hand laid on the new end, and the ends the lane job left short."""
+
+    def grown(self, rate, **kw):
+        _flat, r = routed(ONE, rate, **kw)
+        old = {}
+        for e in r.layout.entities.values():
+            if e.owner.startswith("~"):
+                old.setdefault(e.owner[1:], []).append(e)
+        _flat, r2 = routed(TWO, rate, patch=old, **kw)
+        self.assertEqual(r2.failed, {})
+        self.assertIn("st", r2.patched)
+        return r2
+
+    def test_the_report_counts_every_hand_laid_on_the_new_end(self):
+        for rate, kw in ((0.2, {}), (0.4, {"hand": "inserter"})):
+            r = self.grown(rate, **kw)
+            n = sum(hands_on(r, "a2/m0", "~st").values())
+            self.assertGreater(n, 1)
+            said = line(r, "st")
+            self.assertTrue(said.startswith("patched"), said)
+            self.assertIn(f", {n} inserters", said.split(";")[0])
+
+    def test_the_report_says_what_the_lane_job_left_short(self):
+        # 20/s off one chest with plain and long hands: the chest's perimeter does not carry it,
+        # routed whole or grown, and both reports say so in the same words
+        r = self.grown(0.4, hand="inserter")
+        _flat, whole = routed(TWO, 0.4, hand="inserter")
+        short = [p for p in line(whole, "st").split("; short: ")[1:] if p.startswith("q/c0")]
+        self.assertEqual(len(short), 1)
+        said = line(r, "st")
+        self.assertIn("; short: q/c0 puts on ", said)
+        self.assertIn(" of 20.00/s by ", said)
+        self.assertIn("carriers kept", said.rsplit(";", 1)[-1])
+
+
 if __name__ == "__main__":
     unittest.main()

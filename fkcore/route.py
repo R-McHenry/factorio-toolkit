@@ -2127,6 +2127,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
     if _lane_na(job):
         return None, ""
     job.short = []
+    job.notes = []
     if fit:
         return None, ""
     net, me = job.net, 1
@@ -2237,10 +2238,11 @@ def _lane_job(cat, job, blocked, spans, box, limit, fit=False, straight=False, b
             + (f", {ins} inserters" if ins else "")
             + f", lane search ({job.drivers()} drivers on one tree" + (f": {said}" if said else "")
             + (", straight" if straight else "") + ")")
-    for line in _short_lines(job, lj, tree, box):
-        text += f"; short: {line}"
+    # what the report says past the counts; a growth's report says the same (``_grow_net``)
+    job.notes = [f"short: {line}" for line in _short_lines(job, lj, tree, box)]
     if took:
-        text += f"; took the tiles kept for {', '.join(took)}"
+        job.notes.append(f"took the tiles kept for {', '.join(took)}")
+    text += "".join(f"; {n}" for n in job.notes)
     return tree.entities(net), (f"{direct}, then {text}" if direct else text)
 
 
@@ -4144,7 +4146,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         sides = _end_sides((t, h))
         there = [sd for sd in sides if occupied.get(sd[0]) == (sd[1], "splitter")]
         options.append(there[:1] or [sd for sd in sides if sd[0] not in occupied] or [(t, h)])
-    plan = how = gjob = None
+    plan = how = None
     nb = _near_box(job, box)
     for b in ([nb, box] if nb is not None and nb != box else [box]):
         gents, gframes = _clipped(ground, frames, b)
@@ -4163,15 +4165,14 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                 if got is None and "no tree to go on from" in why:
                     return None, f"the lane search does not grow it ({why})", kept
                 if got is not None and (best is None or j.grown.cost() < best[0]):
-                    best = (j.grown.cost(), got, why, j)
+                    best = (j.grown.cost(), got, why, j, j.grown, list(j.notes))
             if best is not None:
-                _cost, plan, how, gjob = best
+                _cost, plan, how, _j, tree, notes = best
                 break
         if plan is not None:
             break
     if plan is None:
         return None, f"the lane search does not join the new end to what stands ({how})", kept
-    tree = gjob.grown
     # the plan against what stood: a carrier in its place is kept under its key (a leaf the new
     # branch turns keeps its key and turns), the rest is new; a kept carrier the plan has not
     # is the belt a splitter was cut into
@@ -4226,6 +4227,9 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         out = [e for e in out if e.key in serving]
         route = out + laid
     words = _grow_words(flat, cat, job, tree, kept, route, laid)
+    # what the lane job said of the ends it left short of hands, and of the tiles it took
+    # (step 2.3, "lay what fits and say so": a growth says it as a net routed whole does)
+    words += notes
     gone = len(old) - len(kept) + tail
     if gone:
         words.append(f"{gone} carrier{'s' if gone != 1 else ''} taken up (no end of the net "
@@ -4259,9 +4263,16 @@ def _grow_words(flat, cat, job, tree, kept, route, laid):
     def goal_role(i):
         return role_of.get(lgoals[i], lgoals[i][1] if len(lgoals[i]) == 2 else "a belt end")
 
-    def laid_words(d, more=0):
+    def hands(key, side):
+        """The new hands at machine end ``key``: every one the fill laid there, not only the
+        leg's own first (the leg is counted before ``lanesearch._fill`` adds the rest)."""
+        rows = tree.taps if side == "in" else tree.drops
+        return sum(1 for t in rows if t[3] == key and tuple(t[0]) in new_at)
+
+    def laid_words(d, more=0, ins=None):
         belts = d.get("belts", 0) + more
-        ins = d.get("taps", 0) + d.get("drops", 0)
+        if ins is None:
+            ins = d.get("taps", 0) + d.get("drops", 0)
         words = [f"{belts} belt{'s' if belts != 1 else ''}"]
         if d.get("undergrounds"):
             words.append(f"{d['undergrounds']} underground ends")
@@ -4272,24 +4283,25 @@ def _grow_words(flat, cat, job, tree, kept, route, laid):
     for leg in tree.legs:
         if leg[0] == "goal":
             _k, i, how, d = leg
+            n = hands(lgoals[i][1], "in") if len(lgoals[i]) == 2 else None
             if how[0] in ("split", "split_end"):
                 c = how[3]
                 words.append(f"{goal_role(i)}: a splitter in place of {was.get((c[0], c[1]), '?')}"
-                             f", {laid_words(d, 1)}")
+                             f", {laid_words(d, 1, n)}")
             elif how[0] == "leaf":
                 s = how[1]
                 words.append(f"{goal_role(i)}: {was.get((s[0], s[1])) or now.get((s[0], s[1]), '?')} "
-                             f"extended, {laid_words(d)}")
+                             f"extended, {laid_words(d, 0, n)}")
             elif how[0] == "out":
                 o = steinermod.Tree.split_tiles(how[1], tree.succ[how[1]][1])[how[2]]
                 words.append(f"{goal_role(i)}: off {was.get(o, 'a splitter')}'s free output, "
-                             f"{laid_words(d)}")
+                             f"{laid_words(d, 0, n)}")
             else:
-                words.append(f"{goal_role(i)}: {laid_words(d)}")
+                words.append(f"{goal_role(i)}: {laid_words(d, 0, n)}")
         elif leg[0] == "tap":
             _k, i, s, d = leg
             q = next((t[0] for t in tree.taps if t[3] == lgoals[i][1] and t[0] in new_at), None)
-            n = d.get("taps", 1)
+            n = hands(lgoals[i][1], "in") or d.get("taps", 1)
             words.append(f"{goal_role(i)}: {'an inserter' if n == 1 else f'{n} inserters'} from "
                          f"{now.get((s[0], s[1]), '?')}" + (f" ({new_at[q]})" if q in new_at else ""))
         elif leg[0] == "driver":
@@ -4298,16 +4310,18 @@ def _grow_words(flat, cat, job, tree, kept, route, laid):
                                else ("out", tuple(drv[1]), drv[2]), str(drv[1]))
             end = last[-1]
             onto = now.get((end[0], end[1]), "?")
+            n = hands(drv[1], "out") if drv[0] == "source" else None
             if how[0] == "drop_attach":
                 q = tuple(how[1])
-                words.append(f"{role}: an inserter onto {onto}"
+                words.append(f"{role}: {'an inserter' if (n or 1) == 1 else f'{n} inserters'} "
+                             f"onto {onto}"
                              + (f" ({new_at[q]})" if q in new_at else ""))
             elif i >= 0:
-                words.append(f"{role}: {laid_words(d)}, to {goal_role(i)}")
+                words.append(f"{role}: {laid_words(d, 0, n)}, to {goal_role(i)}")
             else:
                 mv = tree.succ.get(last[0]) if len(last) > 1 else None
                 way = "into the back of" if mv is not None and mv[0] == "step" else "side-loaded onto"
-                words.append(f"{role}: {laid_words(d)}, {way} {onto}")
+                words.append(f"{role}: {laid_words(d, 0, n)}, {way} {onto}")
     fresh = [mv for mv in tree.links if tuple(mv[0]) in new_at]
     by = {}
     for mv in fresh:
