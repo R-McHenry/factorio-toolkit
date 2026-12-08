@@ -53,7 +53,8 @@ def order_of(flat, seed):
 
 
 def routed(flat, lay, cat, seed):
-    """One order -> {carriers, belts, inserters, by net, failed, open, leaks, rounds, secs}."""
+    """One order -> {carriers, belts, inserters, by net, failed, open, leaks, zero (the nets
+    with an end at 0.00 of its ask), rounds, secs}."""
     from fkcore import connect, route
     t0 = time.perf_counter()
     r = route.route_layout(flat, lay, cat, first=order_of(flat, seed))
@@ -64,7 +65,10 @@ def routed(flat, lay, cat, seed):
             by[key[1:].rsplit("/", 1)[0]] += 1
             hands += "inserter" in e.name
     rep = connect.connect(r.layout, cat, connect.endpoints(flat), route._ports(flat))
-    return {"seed": seed, "carriers": sum(by.values()), "inserters": hands,
+    # the nets the judge reads at nothing of what an end asks ("short  net:item 0.00/x")
+    zero = sorted({ln.split()[1].split(":")[0] for ln in r.lines
+                   if ln.startswith("short") and ln.split()[2].startswith("0.00/")})
+    return {"seed": seed, "carriers": sum(by.values()), "inserters": hands, "zero": zero,
             "belts": sum(by.values()) - hands, "nets": dict(by), "failed": sorted(r.failed),
             "open": sorted(n for n, x in rep.nets.items() if x.status != "connected"),
             "leaks": len(rep.leaks), "secs": secs,

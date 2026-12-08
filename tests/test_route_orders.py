@@ -53,8 +53,17 @@ class OrdersTest(unittest.TestCase):
     def test_the_spread_is_no_wider_than_when_w12_landed(self):
         got = rows("early-mall")
         self.assertLessEqual(route_orders.spread(got), 6.0, [x["carriers"] for x in got])
-        # no order lays more than the worst order did before W12 (162)
-        self.assertLessEqual(max(x["carriers"] for x in got), 160)
+        # no order lays more than the worst order did before W12, less the same 2 the bar
+        # kept under it (160 against 162 on the file before c4a4218), on the design as it is
+        # now: 166 (27e6d5e, the router before W12, on early-mall.fk with the chests'
+        # rate=0.05/s of the no mall rule, c4a4218; 151 to 166), so 164. Since 12b8eb9 (the
+        # review's empirical[6]: the machines that take least above their asks are tapped
+        # first) every order lays 158 to 161 here, and no
+        # order leaves a net at nothing; the router just before it laid 151 with linso and rso
+        # at 0.00 in every order (rate before carriers, PLAN-ROUTER step 5)
+        self.assertLessEqual(max(x["carriers"] for x in got), 164)
+        for x in got:
+            self.assertEqual(x["zero"], [], x["seed"])
 
     def test_the_spread_is_inside_the_bar_of_the_design(self):
         got = rows("early-mall")
