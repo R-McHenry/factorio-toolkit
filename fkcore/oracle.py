@@ -572,6 +572,30 @@ rcon.print(helpers.table_to_json(out))
                     e.roles.add(role)
                     e.nets |= nets
                     held |= {(role, n) for n in nets}
+        # machines joined by pipes: an input fluid box with a neighbour makes the machine a
+        # consumer of the neighbours' net, an output one a driver
+        fluid = json.loads(self._lua(_LUA_FLUIDS.replace("__AREA__", (
+            f"{{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}")))) or {}
+        net_fluid = {}                    # net -> fluid, from the machines' boxes
+        for m in fluid.get("machines") or []:
+            r = at_tile.get((math.floor(m["x"]), math.floor(m["y"])))
+            e = holder_end(r) if r else None
+            if e is None:
+                continue
+            for box in m.get("boxes") or []:
+                role = {"input": "consumer", "output": "driver"}.get(box.get("type"))
+                nets = set()
+                for x, y in box.get("nb") or []:
+                    nr = at_tile.get((math.floor(x), math.floor(y)))
+                    if nr:
+                        nets |= _nets(nr["attrs"].get("net"))
+                if role and box.get("nb"):
+                    e.roles.add(role)
+                    e.nets |= nets
+                    held |= {(role, n) for n in nets}
+                    for n in nets:
+                        if box.get("fluid"):
+                            net_fluid[n] = box["fluid"]
         # holders nothing reaches are not ends
         ends = {k: e for k, e in ends.items() if e.roles}
         for e in ends.values():
@@ -588,6 +612,34 @@ rcon.print(helpers.table_to_json(out))
                 e.why = f"its net has a holder {role} end"
             elif any(t in at_tile for t in e.feed_tiles):
                 e.why = "the tiles its feed needs are taken"
+            e.open = not e.why
+            ends[e.name] = e
+        # open pipe ends: a pipe's connection with nothing on its far tile
+        for k, c in enumerate(fluid.get("open") or []):
+            r = at_tile.get((math.floor(c["x"]), math.floor(c["y"])))
+            far = (math.floor(c["tx"]), math.floor(c["ty"]))
+            if r is None or far in at_tile:
+                continue
+            nets = _nets(r["attrs"].get("net"))
+            here = (math.floor(c["x"]), math.floor(c["y"]))
+            u = (far[0] - here[0], far[1] - here[1])
+            side = {(0, -1): "n", (1, 0): "e", (0, 1): "s", (-1, 0): "w"}.get(u, str(k))
+            has_c = any(("consumer", n) in held for n in nets)
+            has_d = any(("driver", n) in held for n in nets)
+            role = "driver" if has_c and not has_d else ("consumer" if has_d and not has_c
+                                                          else None)
+            fl = next((net_fluid[n] for n in sorted(nets) if n in net_fluid), None)
+            e = End(name=f"{r['src']}.{side}", kind="fluid", roles={role or "driver"},
+                    key=r["src"], entity=r["name"], stand="", nets=nets,
+                    items=[fl] if fl else [], tile=far, d=u)
+            room = [(far[0] + dx, far[1] + dy) for dx in range(-3, 4) for dy in range(-3, 4)
+                    if dx * u[0] + dy * u[1] >= 0]
+            e.feed_tiles = [far] + [t for t in room if t != far and t not in at_tile]
+            if role is None:
+                e.why = ("its net has machines on both sides" if has_c else
+                         "its net has no machine to say which way it runs")
+            elif not fl:
+                e.why = "no fluid known for its net"
             e.open = not e.why
             ends[e.name] = e
         p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
@@ -624,6 +676,10 @@ rcon.print(helpers.table_to_json(out))
             if kinds == ["pipe"]:
                 fe = self._fluid_end(p, key, xs[0])
                 if fe is not None:
+                    for k2 in [k2 for k2, e2 in ends.items()
+                               if e2.kind == "fluid" and e2.tile == fe.tile and k2 != key]:
+                        p.alias[k2] = key
+                        ends.pop(k2)
                     ends[key] = fe
                 continue
             if kinds == ["belt", "chest", "chest", "loader", "loader"]:
@@ -651,6 +707,8 @@ rcon.print(helpers.table_to_json(out))
         for e in ends.values():
             if e.kind == "belt" and e.open:
                 e.open, e.why = False, "a belt end inside the layout, at no port of the Flat"
+            if e.kind == "fluid" and e.open and e.name not in p.flat.ports:
+                e.open, e.why = False, "a pipe end inside the layout, at no port of the Flat"
         p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
 
     def _pair_ends(self, p, key, xs, byfirst, ends):
@@ -1745,6 +1803,65 @@ else
   out.bonus_progress = try(function() return e.bonus_progress end)
   local r = try(function() return e.get_recipe() end)
   out.recipe = r and r.name or nil
+end
+rcon.print(helpers.table_to_json(out))
+"""
+
+#: the placement's machines' fluid boxes (production type, filter fluid, neighbours' positions)
+#: and its pipes' connections with no target -> JSON {machines: [...], open: [...]}
+_LUA_FLUIDS = """
+local s = game.get_surface('oracle')
+local out = {machines = {}, open = {}}
+for _, e in pairs(s.find_entities_filtered{area = __AREA__, force = 'oracle'}) do
+  local ok, n = pcall(function() return e.fluids_count end)
+  if ok and n and n > 0 then
+    if e.type == 'assembling-machine' or e.type == 'furnace' then
+      local m = {x = e.position.x, y = e.position.y, boxes = {}}
+      for i = 1, n do
+        local okp, pr = pcall(function() return e.get_fluid_box_prototype(i) end)
+        if okp and pr and pr[1] then pr = pr[1] end
+        local box = {type = okp and pr and pr.production_type or nil, nb = {}}
+        local okf, f = pcall(function() return e.get_fluid_filter(i) end)
+        box.fluid = okf and f and f.name or nil
+        local okn, nbs = pcall(function() return e.get_fluid_box_neighbours(i) end)
+        for _, r in pairs(okn and nbs or {}) do
+          local t = r.entity or r.target or r[1]
+          if t and t.valid then box.nb[#box.nb + 1] = {t.position.x, t.position.y} end
+        end
+        m.boxes[#m.boxes + 1] = box
+      end
+      out.machines[#out.machines + 1] = m
+    elseif e.type == 'pipe' or e.type == 'pipe-to-ground' then
+      -- a pipe joined on exactly one side ends on the opposite side; a pipe-to-ground ends
+      -- where its one normal connection has nothing
+      for i = 1, n do
+        local okc, cs = pcall(function() return e.get_fluid_box_pipe_connections(i) end)
+        local free, joined = {}, 0
+        for _, c in pairs(okc and cs or {}) do
+          if c.connection_type == 'normal' then
+            if c.target then joined = joined + 1 else free[#free + 1] = c end
+          end
+        end
+        local ends = {}
+        if e.type == 'pipe-to-ground' then ends = free
+        elseif joined == 1 and #free == 3 then
+          for _, c in pairs(free) do
+            local dx, dy = c.target_position.x - e.position.x, c.target_position.y - e.position.y
+            local back = nil
+            for _, d in pairs(cs) do if d.target then back = d end end
+            if back and math.abs((back.target_position.x - e.position.x) + dx) < 0.01
+                and math.abs((back.target_position.y - e.position.y) + dy) < 0.01 then
+              ends[#ends + 1] = c
+            end
+          end
+        end
+        for _, c in pairs(ends) do
+          out.open[#out.open + 1] = {x = e.position.x, y = e.position.y,
+                                     tx = c.target_position.x, ty = c.target_position.y}
+        end
+      end
+    end
+  end
 end
 rcon.print(helpers.table_to_json(out))
 """

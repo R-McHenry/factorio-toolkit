@@ -12,7 +12,7 @@ Written 2026-12-07 while building it. Facts and measurements; nothing here is a 
   tiles, nothing autoplaced, seed 1, always day) and the force `oracle` (every recipe enabled, no
   research), and turns pollution, evolution and expansion off. Nauvis is cut to 64 x 64 tiles,
   seed 1, no enemies by the oracle's `--map-gen-settings`.
-- `tests/test_oracle.py`: 20 tests, about 60 s (boot is the cost; one oracle is shared by the
+- `tests/test_oracle.py`: 21 tests, about 70 s (boot is the cost; one oracle is shared by the
   layout tests, O1 and O4 start their own).
 - `tools/hourglass_oracle.py`: the hourglass bench on the oracle (all nine cases with `--big`,
   three routers), no Lua of its own, no sleeps. `tools/hourglass_live.py` is left as it was.
@@ -169,8 +169,8 @@ the settle rule (window, tolerance, limit) is part of the test and is recorded.
   lane r/2; rows are under the port's name, one per item. PairT (circuits from plates and
   cables): 0.650 plates and 1.900 cables a second in (3:1). An out port with a pair is sunk by
   one loader across both lanes and counted per item, as before.
-- **Several items on one lane** (`in iron-plate, copper-cable`): a free top-up, or a rate split
-  evenly, filled MultiT's lane with whichever item the loader took first and the cell stopped:
+- **Several items on one lane** (`in iron-plate, copper-cable`): a free top-up filled MultiT's
+  lane with whichever item the loader took first and the cell stopped:
   every row 0. Metering per item (`supply(rate={item: r})`, or `feed` when `asks` has
   `(end, item)` for every item of the end) gives 0.5 plates and 1.5 cables a second through and
   0.5 circuits out. A free mixed lane has no right answer in a bare world; the ratio is a design
@@ -181,6 +181,34 @@ the settle rule (window, tolerance, limit) is part of the test and is recorded.
   p0-p2 drop on a lane whose only exits are c0-c2's inserters (p1's hand reads
   `waiting_for_space_in_destination`). Metering is what exposes a real reach fault that free
   supply hides.
+
+## Pipe ends and pipe-fed machines; balance dropped (seventh round, 12-07)
+
+- **Balance is not measured in the oracle** (Rory 12-07, relayed by the lead: "I think we can
+  trust that our connectivity model knows that a balancer connects every input to every output.
+  For now I dont want to rely on full balancer tests on each of the catalog designs."). The
+  one-input-at-a-time routine was started and dropped before it was committed; nothing of it is
+  on the branch. Admission at the asks with every input full does not show a balancer
+  balances, and the oracle does not try to.
+- **Drivers** (Rory 12-07): a driver with a written rate is metered at it, free otherwise:
+  `feed`'s `supply="asks"` default is the spec's O2.
+- **Machines joined by pipes** are holder ends: each fluid box with a neighbour makes the
+  machine a consumer (an input box) or a driver (an output box) of the neighbours' nets. Read
+  from the game (`get_fluid_box_prototype(i).production_type`, `get_fluid_box_neighbours`,
+  `get_fluid_filter`).
+- **Open pipe ends** outside sealed modules: a pipe joined on exactly one side ends on the
+  opposite side, named `<key>.<side>` (n, e, s, w); a pipe-to-ground ends where its one normal
+  connection has nothing. Its role comes from its net like a belt end's: a driver when the net
+  has a machine consumer and no machine driver, a consumer the other way round; its fluid is the
+  machines' box filter on that net. Stood in and counted like a fluid port (pipe + storage
+  tank). With the Flat a pipe end on a port's outside tile becomes the port (`p.alias`), and the
+  others are not fed ("a pipe end inside the layout, at no port of the Flat").
+- LubeT placed without its Flat: ends `~lubet/h/p4.s` (driver, heavy oil) and `~lubet/l/p0.e`
+  (consumer, lubricant), the plant `lubet/c/m0` both; at a rate of 8 on the lubricant end:
+  8.000 (to 1e-7: fluid amounts are floats) through the plant and the end, settled in 4
+  windows. The heavy-oil end's side is a guess (a pipe has no direction): the module's port is
+  west of `p4`, the oracle fed it from the south; it works either way because a pipe joins on
+  any side.
 
 ## End names (B18)
 
@@ -349,8 +377,8 @@ what it can put on; with free supply another producer can make up for one the ro
 
 ## What is not done
 
-- **Fluids**: ports only (see above); open pipe ends outside sealed modules and machines fed
-  only by pipes are not ends.
+- **Fluids**: an open pipe end's side is the one opposite its only neighbour, not the side a
+  designer meant (a pipe has no direction).
 - Intermittent sinks prove connection with one item, the end's first expected item only.
 - **Per-lane rows.** Rows are per end and item, not per lane.
 - Splitter belt ends and ports on rotated instances have no test.

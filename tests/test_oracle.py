@@ -374,6 +374,25 @@ class Layouts(unittest.TestCase):
         self.assertEqual((got[("multit/pin", "iron-plate")], got[("multit/pin", "copper-cable")],
                           got[("multit/cout", "electronic-circuit")]), (0.5, 1.5, 0.5))
 
+    def test_pipe_ends_and_pipe_fed_machine(self):
+        """Without the Flat: a pipe joined on one side only ends on the other (``<key>.<side>``),
+        and a machine joined to pipes is a holder end by its fluid boxes (input: consumer,
+        output: driver). LubeT's pipe ends are found and fed, its plant measured: 8/s through at
+        a rate of 8. With the Flat the out port's pipe end is the port (``p.alias``)."""
+        o = self.o
+        flat, lay = sealed_build("lubet", LUBET)
+        p = o.place(lay, at=(384, 0))
+        self.assertEqual(p.ends["lubet/c/m0"].roles, {"driver", "consumer"})
+        opened = {k: e.role for k, e in p.ends.items() if e.open}
+        self.assertEqual(opened, {"~lubet/h/p4.s": "driver", "~lubet/l/p0.e": "consumer"})
+        o.feed(p, asks={"~lubet/l/p0.e": 8})
+        rows = o.measure(p, 3600, warm="settle")
+        got = {(r.end, r.item): r.got for r in rows}
+        self.assertAlmostEqual(got[("~lubet/l/p0.e", "lubricant")], 8.0, places=4)
+        self.assertAlmostEqual(got[("lubet/c/m0", "lubricant")], 8.0, places=4)
+        q = o.place(lay, at=(384, 64), flat=flat)
+        self.assertEqual(q.alias.get("~lubet/l/p0.e"), "lubet/lout")
+
     def test_sealed_module_ports(self):
         """Port ends: with the Flat, a sealed module's open ports are named by their port key
         (``geart/pin``, ``geart/gout``) and fed at the edge (standin.feeds' tiles). GearT's
