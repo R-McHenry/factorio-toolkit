@@ -170,6 +170,24 @@ class SupplyTest(unittest.TestCase):
         self.assertIn("automation-science-pack", av[1])     # a trigger first: nothing to wait for
         self.assertIn("trigger: craft lab", av[1])
 
+    def test_packs_filter_and_unlocks(self):
+        def t(name, packs, unl=()):
+            return {"name": name, "count": 50, "unlocks": list(unl),
+                    "ingredients": [{"name": p, "amount": 1} for p in packs]}
+        data = {"techs": [t("gates", ["automation-science-pack", "logistic-science-pack"],
+                            ["gate"]),
+                          t("land-mine", ["automation-science-pack", "logistic-science-pack",
+                                          "military-science-pack"], ["land-mine"]),
+                          t("lamp", ["automation-science-pack"], ["small-lamp"])]}
+        packs = supply.pack_names(["red", "green"])
+        self.assertEqual(packs, {"automation-science-pack", "logistic-science-pack"})
+        self.assertEqual(supply.pack_names(["military"]), {"military-science-pack"})
+        out = supply.available_lines(data, packs)
+        self.assertIn("2 taking only automation-science-pack, logistic-science-pack", out[0])
+        self.assertEqual([l.split()[0] for l in out[1:]], ["gates", "lamp"])
+        self.assertTrue(out[1].endswith("-> gate"))
+        self.assertEqual(len(supply.available_lines(data)), 4)
+
     def test_the_lua_is_safe(self):
         for lua in (supply.lua_read("player", "nauvis", ["transport-belt"], ["lab"], "t"),
                     supply.lua_tech("player", ["automation"], "t"),

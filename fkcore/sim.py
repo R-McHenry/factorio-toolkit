@@ -167,6 +167,22 @@ def _alive(pid):
     if not pid:
         return False
     if os.name == "nt":
+        # exp10 (12-05): tasklist cost ~1 s a call on a loaded laptop and left plays idle;
+        # ask the process handle directly (STILL_ACTIVE = 259), tasklist as the fallback
+        try:
+            import ctypes
+            k32 = ctypes.windll.kernel32
+            h = k32.OpenProcess(0x1000, False, int(pid))
+            if h:
+                code = ctypes.c_ulong()
+                ok = k32.GetExitCodeProcess(h, ctypes.byref(code))
+                k32.CloseHandle(h)
+                if ok:
+                    return code.value == 259
+            else:
+                return False
+        except Exception:
+            pass
         out = subprocess.run(["tasklist", "/FI", f"PID eq {int(pid)}", "/NH"],
                              capture_output=True, text=True, creationflags=_NO_WINDOW).stdout
         return str(int(pid)) in out
@@ -248,6 +264,11 @@ class Sim:
         name = _pack.name()
         mods_dir = os.path.join(self.write, "mods")
         shutil.rmtree(mods_dir, ignore_errors=True)        # links only: rmtree leaves their mods
+        for _try in range(20):                             # exp10: a dying server still holds it
+            if not os.path.exists(mods_dir):
+                break
+            time.sleep(0.5)
+            shutil.rmtree(mods_dir, ignore_errors=True)
         portal = portal_mods(self.root)
         if not name:
             # 3.4: a replica runs the shared save's built-in mods (sim\mods.json, written by
@@ -260,7 +281,7 @@ class Sim:
                 if not portal:
                     return []
                 on = set(BUILT_IN + BUNDLED_21)    # the headless default: every bundled mod on
-            os.makedirs(mods_dir)
+            os.makedirs(mods_dir, exist_ok=True)
             names = self._link_portal_mods(mods_dir, portal)
             with open(os.path.join(mods_dir, "mod-list.json"), "w", encoding="utf-8") as fh:
                 json.dump({"mods": [{"name": n, "enabled": n == "base" or n in on}
@@ -270,7 +291,7 @@ class Sim:
         with open(_pack.path("catalog.json"), encoding="utf-8") as fh:
             want = [m.rsplit(" ", 1) for m in json.load(fh).get("mods") or ()]
         src = os.environ.get("FK_SIM_MODS") or _pack.facts().get("mods_dir")
-        os.makedirs(mods_dir)
+        os.makedirs(mods_dir, exist_ok=True)
         have = sorted(os.listdir(src)) if src and os.path.isdir(src) else []
         # 3.0 (11-02): the live game's own versions (``fk sim fetch`` lists them), else the
         # catalog's, else the newest there
@@ -462,7 +483,8 @@ class Sim:
             raise SimError("the planner is not running (fk sim start)")
         return {"FK_RCON_HOST": "127.0.0.1", "FK_RCON_PORT": str(st["rcon_port"]),
                 "FK_RCON_PW_FILE": self.pw_file,
-                "FK_SCRIPT_OUTPUT": os.path.join(self.write, "script-output")}
+                "FK_SCRIPT_OUTPUT": os.path.join(self.write, "script-output"), "FK_PLANNER": "1",
+                "FK_RECORDS": self.root}
 
     # -- save states ------------------------------------------------------------------------------
     def save(self, name, records=False):
@@ -726,12 +748,19 @@ class Sim:
         surface = surface or SURFACE
         rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1])
                 for r in self._rows(path, cat)]
-        if not rows:
-            raise SimError(f"{path}: no entities in it")
-        x0, y0, x1, y1 = applymod.scope_area(rows, cat, margin=0)
-        area = (x0 - 1, y0 - 1, x1 + 1, y1 + 1)
         stem = name or re.sub(r"\.(fkp|json|bp|txt)$", "", os.path.basename(path), flags=re.I)
         pid = re.sub(r"[^A-Za-z0-9_.-]+", "-", stem).strip("-") or "paste"
+        if not rows:
+            # exp10 (12-05): toolkit 4.0.22 took a placement up when an empty layout was
+            # pasted under its name (v16's *-off.fkp steps); keep that, refuse otherwise
+            recs0 = placemod.load(self.root, surface or SURFACE)
+            if pid in recs0 and getattr(recs0[pid], "area", None):
+                area = tuple(recs0[pid].area)
+            else:
+                raise SimError(f"{path}: no entities in it")
+        else:
+            x0, y0, x1, y1 = applymod.scope_area(rows, cat, margin=0)
+            area = (x0 - 1, y0 - 1, x1 + 1, y1 + 1)
         # paste_surface keys a row by its src without the first part: keep the whole src (a
         # layout's keys, `lk1/m0`), so rows stay apart and one design's rows keep their keys from
         # one stage's file to the next
@@ -1644,7 +1673,7 @@ def ticks_of(word):
 #: CMD` runs these while a play is running too; `lua` as well, with a line saying so
 GAME_READS = ("tech", "recipes", "stock", "stats", "look", "robots", "chart", "capital",
               "material", "alerts", "chat", "poll", "measure", "wait", "sense", "status",
-              "placements", "diff", "hand")
+              "placements", "diff", "hand", "walk", "inspect")   # walk, inspect: exp10 (12-06)
 #: game commands that take no GAME_DIR
 _NO_GAME_DIR = ("say",)
 
@@ -1659,7 +1688,11 @@ def game_reads(args):
     if args[0] in GAME_READS:
         return True
     if args[0] == "research":
-        return not [w for w in args[1:] if not w.startswith("--")]
+        rest = list(args[1:])
+        for flag in ("--packs",):                   # exp10: an option's value is no tech
+            if flag in rest and rest.index(flag) + 1 < len(rest):
+                del rest[rest.index(flag) + 1]
+        return not [w for w in rest if not w.startswith("--")]
     if args[0] in ("lab", "alone"):
         return "--measure" in args or "--list" in args
     if args[0] == "spider":                         # 4.0.39: the spider's reads
@@ -1834,6 +1867,57 @@ def minute_line(p, last):
             f"cbots={cb[0]}/{cb[1]} lbots={lb[0]}/{lb[1]} "
             f"research={p.get('research') or ''} {float(p.get('progress') or 0):.0%} "
             f"techs={p.get('techs', 0)}")
+
+
+_MINUTE = re.compile(r"^(\d+h\d+m) tick (\d+) made\[([^\]]*)\] ghosts=(\d+)\(([^)]*)\) "
+                     r"cbots=(\S+) lbots=(\S+) research=(.*?) ?(\d+%) techs=(\d+)\s*$")
+
+
+def parse_minute(line):
+    """exp10: a ``minute_line`` back into its parts -> {time, tick, made {k: n}, ghosts,
+    gh {k: n} (the five most), cbots, lbots, research, progress, techs}, or None."""
+    m = _MINUTE.match(line.strip())
+    if not m:
+        return None
+
+    def kv(text):
+        out = {}
+        for w in text.split():
+            k, _, v = w.partition("=")
+            if v.lstrip("-").isdigit():
+                out[k] = int(v)
+        return out
+    return {"time": m.group(1), "tick": int(m.group(2)), "made": kv(m.group(3)),
+            "ghosts": int(m.group(4)), "gh": kv(m.group(5)), "cbots": m.group(6),
+            "lbots": m.group(7), "research": m.group(8).strip() or "-",
+            "progress": m.group(9), "techs": int(m.group(10))}
+
+
+#: exp10: the fields ``fk sim read --table`` knows beside a made item's short name
+TABLE_FIELDS = ("research", "ghosts", "ghosts:KIND", "cbots", "lbots", "techs", "ITEM")
+
+
+def table_cell(rec, field):
+    """One ``--table`` field of a parsed minute: research (name and %), ghosts (all),
+    ghosts:KIND (of the five most, else -), cbots, lbots, techs, else what the minute made of
+    that item (its short name as the line has it: red, green, circ, fe; 0 when none)."""
+    if field == "research":
+        return f"{rec['research']} {rec['progress']}"
+    if field in ("ghosts", "cbots", "lbots", "techs"):
+        return str(rec[field])
+    if field.startswith("ghosts:"):
+        k = field.split(":", 1)[1]
+        k = SHORT.get(k, k)
+        return str(rec["gh"][k]) if k in rec["gh"] else "-"
+    return str(rec["made"].get(SHORT.get(field, field), 0))
+
+
+def table_lines(fields, recs):
+    """The ``--table`` header and one row a parsed minute, columns as wide as they need."""
+    rows = [["time"] + list(fields)] + [[r["time"]] + [table_cell(r, f) for f in fields]
+                                         for r in recs]
+    w = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]
+    return ["  ".join(c.ljust(w[i]) for i, c in enumerate(row)).rstrip() for row in rows]
 
 
 # -- checkpoints (3.8, from timeline\tools\tl.py) ------------------------------------------------
@@ -2655,16 +2739,42 @@ class Playback:
                 "lines since, fk sim stop ends it")
 
     # -- following it -----------------------------------------------------------------------------
-    def follow(self, out, wait=WAIT_S, to_end=False, every=False, proc=None):
+    def follow(self, out, wait=WAIT_S, to_end=False, every=False, proc=None, until=None,
+               grep=None, stop=False, table=None, step=None):
         """Print (``out``) the lines of the play since the last read, while it runs, for ``wait``
         wall seconds at most (``to_end``: to its end), then its status line. ``every``: from its
-        first line. -> the health word."""
+        first line. -> the health word.
+
+        exp10: ``until`` (a tick): hold until the play has reached it (or ended), ``wait`` still
+        bounding it; ``grep`` (a compiled pattern): print only the lines it finds (the rest are
+        read past all the same); ``stop``: end the play once it has reached ``until``. The
+        player waited on a replay with shell loops over ``fk sim status`` (24 in one session).
+        ``table`` (fields, ``table_cell``): the minute lines as one table, printed after the
+        other lines (those ``grep`` keeps), a row every ``step`` ticks (default every minute);
+        the player cut these series out of run.log with grep -oE 32 times."""
         info = self.info()
         if not info:
             out(self.status_line("none", None))
             return "none"
         cursor = int(info.get("log_start") or 0) if every else self._cursor(info)
         deadline = time.time() + max(0.0, float(wait))
+
+        recs = []
+
+        def show(lines):
+            for ln in lines:
+                if table:
+                    rec = parse_minute(ln)
+                    if rec is not None:
+                        if not step or rec["tick"] % step == 0:
+                            recs.append(rec)
+                        continue
+                    if grep is not None and grep.search(ln):
+                        out(ln)
+                    continue
+                if grep is None or grep.search(ln):
+                    out(ln)
+        reached = False
         while True:
             word, info = self.health()
             if proc is not None and word == "starting" and proc.poll() is not None:
@@ -2673,14 +2783,29 @@ class Playback:
                 self.write(info)
                 word = "failed"
             lines, cursor = self.lines_from(info.get("log"), cursor)
-            for ln in lines:
-                out(ln)
+            show(lines)
             self._set_cursor(info, cursor)
             if word not in LIVE:
+                break
+            if until is not None and info.get("tick") is not None and int(info["tick"]) >= until:
+                # the minute line of that tick may follow the heartbeat by a moment
+                time.sleep(1.0)
+                lines, cursor = self.lines_from(info.get("log"), cursor)
+                show(lines)
+                self._set_cursor(info, cursor)
+                reached = True
                 break
             if not to_end and time.time() >= deadline:
                 break
             time.sleep(0.5)
+        if table:
+            for ln in table_lines(table, recs) if recs else ["table: no minute lines read"]:
+                out(ln)
+        if until is not None and not reached and word in LIVE:
+            out(f"play: not yet at tick {until} ({hm(until)}) after {float(wait):.0f} s")
+        if stop and reached and word in LIVE:
+            self.stop(lambda ln: None)
+            word, info = self.health()
         out(self.status_line(word, info))
         return word
 

@@ -178,6 +178,21 @@ def _bound_outside(flat, key):
                for n in flat.nets.values())
 
 
+def _driven_inside(flat, key):
+    """exp10: in-port ``key`` is a pass-through its own module drives: a net inside names it
+    beside machines of its own as drivers (a stacked cell's ``pk_in``: the next cell's packs come
+    in there, and this cell's own makers put theirs on toward ``pk_out``). Alone in the lab the
+    cell is the line's last: nothing comes in there."""
+    scope = flat.ports[key].scope
+    for n in flat.nets.values():
+        if n.scope != scope:
+            continue
+        drivers = [k for k, _it in n.drivers]
+        if key in drivers and any(k not in flat.ports for k in drivers):
+            return True
+    return False
+
+
 def feeds(flat, lay, cat, ox=0, oy=0):
     """What stands at each open port of a top-level sealed instance: (entities, skipped). An
     entity is a dict ``{k: chest|loader|belt|pipe, at: [x, y] (a tile centre, world), port,
@@ -194,6 +209,10 @@ def feeds(flat, lay, cat, ox=0, oy=0):
     for key in sorted(edges):
         port = flat.ports[key]
         if port.scope not in tops or _bound_outside(flat, key):
+            continue
+        if port.dir == "in" and not edges[key].fluid and _driven_inside(flat, key):
+            skipped.append((key, "a pass-through the module drives itself (its own makers put "
+                                 "those items on): fed by nothing, as a line's last cell"))
             continue
         pe = edges[key]
         d = (pe.dst[0] - pe.src[0], pe.dst[1] - pe.src[1])

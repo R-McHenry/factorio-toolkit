@@ -463,3 +463,28 @@ class MapLookTest(_OnLabSense):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TerrainPanelTest(unittest.TestCase):
+    """exp10: --layers terrain is one panel: water, cliffs and each ore by its own mark."""
+
+    def test_one_panel_a_mark_an_ore(self):
+        from types import SimpleNamespace
+        t = SimpleNamespace(water=[(0, 0), (1, 0)], cliff_tiles=[(4, 0)],
+                            resources={"iron-ore": {(0, 4): 10, (1, 4): 10},
+                                       "copper-ore": {(4, 4): 5}, "zinc": {(6, 6): 1}})
+        parts = vision.terrain_parts(t)
+        self.assertEqual([(p[0], p[1]) for p in parts],
+                         [("water", "~"), ("cliffs", "#"), ("copper-ore", "c"), ("iron-ore", "i"),
+                          ("zinc", "o")])
+        frame = vision.Frame((0, 0, 8, 8), 1)
+        grid = {frame.cell(1, 4): "A"}
+        lay = vision.terrain_layer(parts, frame, grid)
+        g = vision.overlay(frame, grid, lay)
+        self.assertEqual((g[frame.cell(0, 0)], g[frame.cell(4, 0)], g[frame.cell(0, 4)],
+                          g[frame.cell(4, 4)], g[frame.cell(6, 6)]), ("~", "#", "i", "c", "o"))
+        self.assertEqual(g[frame.cell(1, 4)], "@")          # ore under something that stands
+        self.assertEqual(lay.legend, ["terrain (cells): ~ water 2, # cliffs 1, c copper-ore 1, "
+                                      "i iron-ore 2, o zinc 1; @ where something stands on it"])
+        self.assertTrue(vision.View(1).plain)
+        self.assertFalse(vision.View(1, terrain=parts).plain)
