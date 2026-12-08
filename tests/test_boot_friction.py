@@ -87,8 +87,11 @@ class NoMakerBomTest(unittest.TestCase):
             bom = fh.read()
         self.assertRegex(bom, r"fast-inserter +\d+  have 1  no maker")
         self.assertIn("items come only from stock or the network", bom)
-        short = [str(c) for _s, c in ctx.checks if c.code == "short-stock" and c.where == "fast-inserter"]
-        self.assertTrue(short and "nothing built in the design makes it" in short[0])
+        # (which hands come short is the route's: 5.0 prices a long hand against a short one,
+        # f652a77, and lays one fast hand here, which the stock has; the long ones are short)
+        short = [str(c) for _s, c in ctx.checks if c.code == "short-stock" and "inserter" in c.where]
+        self.assertTrue(short and all("nothing built in the design makes it" in s for s in short),
+                        short)
 
 
 class FreshBuildTest(unittest.TestCase):

@@ -510,7 +510,9 @@ def build(cat, job, ctx, standing=None, hosts=(), delta=None, straight=False, gr
     out = _build(cat, job, ctx, standing, delta, straight, grid, relax, member)
     for v in out:
         if v.job is not None:
-            v.job.spread, v.job.branch = bool(delta.spread), delta.branch
+            # a balance net (NetJob.even) lays no splitter, whatever the rung asks
+            v.job.spread = bool(delta.spread)
+            v.job.branch = False if getattr(job, "even", False) else delta.branch
             v.job.legs = bool(delta.legs)
     return out
 

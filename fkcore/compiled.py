@@ -153,8 +153,12 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.21 (review, nets that fail where main routes): a tap's tail past its last pickup is
 #: taken up in the tree, and its end is asked what a leg's end is (``lanesearch._tail_from``);
 #: 5.0-w16.22: a driver that reaches no stem of the first driver's tree leads in its place
-#: (``lanesearch._route_net``, ``LaneTree.apart``)
-ROUTER = "5.0-w16.22"
+#: (``lanesearch._route_net``, ``LaneTree.apart``);
+#: 5.0-w16.23 (review, balancers; w16.15 on its side branch): a ``balance`` net lays no splitter
+#: (``NetJob.even``); a tail cut off a leaf never leaves it pointing into its own tree
+#: (``route._cut_feeds_own``); a refused leg is searched again from each start with its own tile
+#: shut (``_leg_clear``)
+ROUTER = "5.0-w16.23"
 
 
 def store_dir(out):

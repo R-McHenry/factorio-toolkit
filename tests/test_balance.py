@@ -1,5 +1,6 @@
 """4.0.35 (fkcore.balance): the net modes (reach / balance, belt / lane), their judge over the lane
 graph, and the Balancer piece (templates the router laid, a chain through one)."""
+import collections
 import os
 import sys
 import unittest
@@ -174,6 +175,19 @@ class PieceTest(unittest.TestCase):
         ends = flat.literal_names["bal"]
         for k in range(4):
             self.assertAlmostEqual(flat.machines[ends[f"o{k}"]].makes["iron-plate"], 6.0)
+
+    def test_an_output_net_is_one_belt_past_its_consumers(self):
+        # review 12-07: an output net of two consumers was laid with a splitter after the
+        # first consumer's hand (1/8 against 3/8), and with no splitter, its last belt cut back
+        # to point into its own trunk (a ring the judge counted 4003/8 round)
+        flat, r, rep = routed(chests(8, 8, "balance", "Balancer<belts=4>"))
+        outs = [ln for ln in r.lines if ln.startswith("routed") and "@bal.o" in ln]
+        self.assertEqual(len(outs), 4)
+        self.assertTrue(all(" 0 splitters" in ln for ln in outs), outs)
+        lg = lanes.build(r.layout, CAT)
+        _rank, comp = balance._order(lg)
+        sizes = collections.Counter(comp.values())
+        self.assertEqual(max(sizes.values()), 1, "a loop in the lane graph")
 
     def test_a_ribbon_alone_neither_reaches_nor_balances(self):
         _flat, r, rep = routed(chests(4, 4, "balance"))
