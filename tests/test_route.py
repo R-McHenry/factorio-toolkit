@@ -497,7 +497,10 @@ class PatchTest(unittest.TestCase):
         # one inserter from the chest into a stands; b is far off. 5.0 step 3: the net grows by
         # its own lane job over what stands, so the hand into a is kept and the chest gets a
         # belt to b (the patcher had no branch to take from a lone hand: the net was laid again
-        # whole, with the same carriers)
+        # whole, with the same carriers). Since target 3 (PLAN-ROUTER step 2, inserter options
+        # searched; "Changed 12-06 evening", carriers): the chest's new hand is a long one, priced
+        # against a short one and the belts, so the belt starts a tile further on (16 -> 14
+        # belts)
         src = ("src = Chest<requester, item=iron-plate, rate=1/s> @(0, 1)\n"
                "a   = Assembler<recipe=iron-gear-wheel>         @(2, 0)\n"
                "b   = Assembler<recipe=iron-gear-wheel>         @(14, 6)\n"
@@ -510,9 +513,12 @@ class PatchTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT, patch=old)
         connected(self, flat, r)
         self.assertEqual((r.routed, r.kept, r.again), ([], ["ga"], {}))
-        self.assertEqual(r.patched["p"], "1 -> 2, b.in1: 16 belts, 2 inserters; 1 of 1 "
+        self.assertEqual(r.patched["p"], "1 -> 2, b.in1: 14 belts, 2 inserters; 1 of 1 "
                                          "carriers kept")
-        self.assertEqual(len(carriers(r, "p")), 19)
+        self.assertEqual(len(carriers(r, "p")), 17)
+        # the kept hand into a, b's hand off the belt, and the chest's long hand onto it
+        self.assertEqual(sorted(e.name for e in carriers(r, "p") if "inserter" in e.name),
+                         ["fast-inserter", "fast-inserter", "long-handed-inserter"])
         self.assertEqual([e.name for e in r.layout.entities.values() if e.key == old["p"][0].key],
                          ["fast-inserter"])
 
