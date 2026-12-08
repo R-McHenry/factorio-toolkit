@@ -376,12 +376,17 @@ def print_rows(entry, rows, label="judged", tol=MET, drivers=False):
     for net, n in (entry.asks.get("nets") or {}).items():
         ends = [r for r in rows if r[1] == "consumer"
                 and entry.ends.get(r[0], {}).get("net") == net]
+        side = "total"
+        if not ends:                      # its consumers are machines inside: what the drivers
+            side = "put on"               # put on is what the net carried
+            ends = [r for r in rows if r[1] == "driver"
+                    and entry.ends.get(r[0], {}).get("net") == net]
         total = n.get("total")
         got = sum(r[4] or 0.0 for r in ends)
         m = met(total, got, tol)
         if m is False:
             ok = False
-        print(f"  {'net ' + net:<16} {'total':<8} {str(n.get('item')):<18} {_fmt(total):>8} "
+        print(f"  {'net ' + net:<16} {side:<8} {str(n.get('item')):<18} {_fmt(total):>8} "
               f"{_fmt(got):>8} {'' if not total else f'{got / total:.3f}':>6}  "
               f"{'yes' if m else 'NO' if m is False else 'no ask'}")
     return ok
@@ -435,6 +440,10 @@ def route_one(e, cat, write=False, ladder=None):
           f"{'; failed: ' + ', '.join(sorted(r.failed)) if r.failed else ''}")
     if write:
         from fkcore import fkp
+        power = add_power(r.layout, cat) if build.get("power", True) else None
+        if power:
+            print(f"  power: {power['poles']} poles, {power['covered']} of {power['total']} "
+                  f"electric entities covered, {power['components']} network(s)")
         grown = grow_frame(r.layout, cat)
         try:
             fkp.save(r.layout, e.path("layout.fkp"), cat)
@@ -445,13 +454,27 @@ def route_one(e, cat, write=False, ladder=None):
         meta = {"toolkit": toolkit_id(), "settings": build,
                 "settings_dropped": dropped, "seconds": round(secs, 1),
                 "laid": datetime.date.today().isoformat(),
-                "met_offline": ok, "frame_grown": grown,
+                "met_offline": ok, "frame_grown": grown, "power": power,
                 "made_by": "tools/corpus.py route --write"}
         with open(e.path("layout.meta.json"), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(meta, fh, indent=1)
             fh.write("\n")
         print(f"  wrote {e.path('layout.fkp')}")
     return ok, secs, r
+
+
+def add_power(lay, cat):
+    """Medium poles over every electric entity (``fkcore.cover.cover_power``, the build's own
+    power step), added to ``lay``: the oracle powers a layout through its poles. -> summary."""
+    from fkcore import cover
+    poles, rep = cover.cover_power(lay, cat)
+    from fkcore import fkp
+    if poles:
+        lay.covers["power"] = fkp.Cover("power", "power", {"pole": "medium-electric-pole"})
+    for p in poles:
+        lay.add(p)
+    return {"poles": len(poles), "total": rep.total, "covered": rep.covered,
+            "components": rep.components, "uncovered": [list(u) for u in rep.uncovered][:10]}
 
 
 def grow_frame(lay, cat):
@@ -757,8 +780,8 @@ def check_entry(e, cat=None, flat=None, lay=None):
             out.append(f"{end}: no item")
     for net, n in (e.asks.get("nets") or {}).items():
         cons = [a for a in ends.values() if a.get("net") == net and a.get("role") == "consumer"]
-        if not cons:
-            out.append(f"net {net}: no consumer end")
+        if not cons and not any(a.get("net") == net for a in ends.values()):
+            out.append(f"net {net}: no end in asks.json")
         rated = [a["rate"] for a in cons if a.get("rate") is not None]
         if n.get("total") is not None and rated and len(rated) == len(cons) \
                 and abs(sum(rated) - n["total"]) > 1e-3 * max(1.0, n["total"]):

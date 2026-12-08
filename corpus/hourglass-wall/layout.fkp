@@ -24,6 +24,7 @@ inst p8 Chest item=iron-plate rate=1 requester=true at 8,24 rot 0 sig 61565a40ca
 inst p9 Chest item=iron-plate rate=1 requester=true at 8,26 rot 0 sig 61565a40ca
 inst p10 Chest item=iron-plate rate=1 requester=true at 8,28 rot 0 sig 61565a40ca
 inst p11 Chest item=iron-plate rate=1 requester=true at 8,30 rot 0 sig 61565a40ca
+cover power power pole=medium-electric-pole
 e c0/c0 passive-provider-chest 28.5,8.5 rate=1 role=provider
 e c1/c0 passive-provider-chest 28.5,10.5 rate=1 role=provider
 e c2/c0 passive-provider-chest 28.5,12.5 rate=1 role=provider
@@ -48,6 +49,13 @@ e p8/c0 requester-chest 8.5,24.5 config='{"request_filters":{"sections":[{"filte
 e p9/c0 requester-chest 8.5,26.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=1 role=requester
 e p10/c0 requester-chest 8.5,28.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=1 role=requester
 e p11/c0 requester-chest 8.5,30.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=1 role=requester
+e power/p0 medium-electric-pole 6.5,11.5
+e power/p1 medium-electric-pole 15.5,11.5
+e power/p2 medium-electric-pole 24.5,11.5
+e power/p3 medium-electric-pole 6.5,19.5
+e power/p4 medium-electric-pole 24.5,19.5
+e power/p5 medium-electric-pole 6.5,27.5
+e power/p6 medium-electric-pole 24.5,27.5
 e ~plates/b0 transport-belt 12.5,18.5 E net=plates
 e ~plates/b1 transport-belt 10.5,19.5 E net=plates
 e ~plates/b2 transport-belt 10.5,20.5 N net=plates

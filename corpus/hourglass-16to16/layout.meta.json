@@ -23,9 +23,16 @@
  "settings_dropped": [
   "m2m"
  ],
- "seconds": 0.5,
+ "seconds": 0.4,
  "laid": "2026-12-07",
  "met_offline": true,
  "frame_grown": null,
+ "power": {
+  "poles": 10,
+  "total": 38,
+  "covered": 38,
+  "components": 1,
+  "uncovered": []
+ },
  "made_by": "tools/corpus.py route --write"
 }

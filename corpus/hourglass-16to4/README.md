@@ -30,3 +30,5 @@ keys it knows and `corpus.py route` names the ones it dropped.
 
 `layout.meta.json` says which toolkit laid `layout.fkp`, and with what. See the corpus notes
 (`docs/notes-corpus.md`) for the judged figures on main and on the router branch.
+
+The written layout has medium poles from the toolkit's power cover (`cover.cover_power`, see `layout.meta.json`): the oracle powers the inserters through them.
