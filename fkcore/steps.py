@@ -58,9 +58,10 @@ __all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "A
            "Bom", "DEFAULT_CHECKS", "read_surface", "read_terrain", "report_rates", "report_bom",
            "Placement", "Laid", "Floorplan",
            "Checked", "Written", "elaborate",
-           "size", "asks", "need_of", "judge", "search", "Judged", "JudgeRow", "JudgeNet", "Verdict",
+           "size", "asks", "need_of", "judge", "Judged", "JudgeRow", "JudgeNet", "Verdict",
            "JUDGE_CLASSES", "place", "route", "hands", "tier", "cover_power", "cover_robots",
-           "floorplan", "checks", "write_layout", "STEPS"]
+           "floorplan", "checks", "write_layout", "STEPS",
+           "search", "SEARCH_ROLES"]
 
 #: the steps of this module, in the order a default build runs them
 STEPS = ("read_surface", "read_terrain", "elaborate", "size", "asks", "report_rates", "place",

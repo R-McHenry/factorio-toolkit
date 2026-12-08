@@ -306,6 +306,14 @@
    "lines",
    "checks"
   ],
+  "SEARCH_ROLES": [
+   "value",
+   [
+    "driver",
+    "consumer",
+    "carrier"
+   ]
+  ],
   "STEPS": [
    "value",
    [
