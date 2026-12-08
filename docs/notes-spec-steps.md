@@ -170,3 +170,90 @@ identical on 36 cases (the examples, `bench:sealed_module`, `games/nauvis`).
 - A fluid end: a figure like any other end.
 - A `rate=` chest whose figure is lost because a machine upstream is unfed: a bug against A5
   (the stated figure stands whatever the supply is).
+
+**Input for A6, the judge** (2026-12-08, from the corpus track; nothing changed here yet). Six
+judge-against-oracle faults are written up with element, both figures and code site in
+`docs/notes-corpus.md` on `claude/corpus` (93a31e6), "Judge against oracle (C5)". The three with
+a known code site:
+
+- `throughput._solve_item` splits an inserter's pick evenly over both lanes; in the game it takes
+  from the full lane (16to16). Goes with A5/A6: `intermittent` and per-end figures touch the
+  same edges.
+- A splitter's `output_priority`: the half without priority carries 0 for 10 to 15 game minutes;
+  the judge assumes the steady state from the start (the true steady state agrees).
+- `routed._ends` models a Buffer as an unlimited sink and source on one node, so PU reads 0.00
+  offline against 2.25 in the oracle. Small and self-contained.
+
+On main's own layouts the judge and the oracle agree on all 7 that pass.
+
+## B6, B2, B3, B4 (12-08)
+
+**What was built.** `fkcore/background.py` (the build's watch, the background start, wait, stop,
+status), `fkcore/togame.py` (`fk diff LAYOUT`, `fk apply LAYOUT`), `stage.staged` and
+`fk stage build`. `fk build` runs a `.py` script or a `.fkb` through `script.run_fkb` (with
+`--from`/`--to`, through `flow.run`), always with `game=False`; a `.fkb`'s game lines then run
+on the written layout when a link is on. `docs/STEP-DATA.md` has the data.
+
+**Measured.**
+
+- `games/nauvis` built fresh: 17 step lines and 26 net lines for 15 nets (a net is said once
+  for each pass or group that reaches it). The whole build with the watch: 0.6 s; started as a
+  process of its own and waited for: 3.0 s.
+- A stop asked for while the route step ran was taken at the next net line; the
+  three nets of `boot` and the nets of `main` routed until then kept their files under
+  `out/design`, and no `.fkp` was written.
+- The build after a stop keeps those nets and routes the rest, with no net unrouted, but
+  `main`'s layout is not the one an unbroken build lays (the same source, no layout committed).
+  Why was not looked into (the second build keeps three of `main`'s nets and routes nine); no
+  test holds it either way.
+- A build after a stop against a committed layout laid from another placement left `cable`
+  unrouted (51 of its 62 standing carriers fitted): the stopped build was `--fresh`, the next
+  one was not, and it read both the committed `.fkp` and the fresh nets' files. A stopped
+  `--fresh` build is followed by `--fresh` again, or its net files mix with the older layout.
+- The route step's throttle (`route.PROGRESS_EVERY`, 30 s) is set to 0 while a watch is on and
+  put back; a build with no watch says its nets every 30 s as before.
+
+**What changed in behaviour.**
+
+- `fk build` (the toolkit's command) never opens the game link inside the build. A `.fkb`'s
+  `diff`, `report_bom --stock live` and `apply` say `not part of the build` at their place and
+  run after the last step, in the script's order, on the layout written. Before, `diff` ran
+  before `write_layout`, so a hand edit under `stop_on by-hand` stopped the build with the
+  layout unwritten; now the layout is written and the paste alone is held.
+- The force's hands are no longer read live inside a build (`out/force.json`, which `fk diff`
+  writes, or 1).
+- `fk build --to diff` where the script writes its layout after the diff compares the floorplan
+  step's checkpoint (`out/floorplan`); nothing is written or pasted, as before.
+- A run's `fk build` (`agent/fk.py`): one build here (`fkcore build --no-game`, `later:` lines
+  included, which used to run after the paste), then `fkcore apply . --script NAME` on the
+  host. `fk build --stop` is new.
+- `flow.run`, `script.run_fkb` and `script.run` are unchanged by default (`game=True`): the
+  golden check and the paths comparison run them that way, and `fk alone`, `fk lab` lend their
+  link as before.
+
+**Not tested against a live game** (none was available): everything in `togame` beyond what the
+fakes hold. Held offline: that the design composed from the written files equals the one the
+build held (entities and net items, `games/nauvis`); that the diff runs against a fake empty
+world and finds every entity not placed; that `apply` hands that design, the link and the
+options to `fkcore.apply.apply`; the order of a script's game lines and that a `by-hand`
+finding holds the paste. Not held: a real paste from `togame.read`'s design; `net_items` from
+`look.net_items` where a module's counts were sized (`n=auto`) by the build; the own-record and
+the placements written under the label `fk build <script>` from the new command; a run with its
+game on another host (`agent/fk.py`'s host call is held as an argument list only); `fk apply`
+of a stage folder's `out/floorplan` (its own-record would be the stage folder's, not game\'s).
+
+**B4.** `stage.staged(plan)` returns `[StageLayout]` in the plan's order; each is the build
+`fk stage check N` runs, now through `script.run_fkb(game=False, to=...)`. On the two-stage
+example of `tests/test_stage.py` (more smelting, gears) the layouts and the step reports equal
+`flow.run`'s for the same folders. A stage's build does not start from the stage before it: each
+routes on what its own folder holds, as `check` always did.
+
+**Checked after B6, B2, B3, B4** (12-08, on main 0373725 merged in). The golden check: 54 of 54
+identical (kernel 0.5.5, and `FK_NATIVE=0`). The script paths: identical as before (210 s). The
+suite (`fullsuite.py`, 8 processes, kernel): 229 modules, 2851 tests; red are the 14 known ones
+(7 quotes of router output, 7 the router branch mends), and
+`test_fluid_standing.test_a_literal_s_pipes_group_as_the_game_joins_them` once more under the
+suite's load (green alone). `test_fixes_213.DryRunTest.test_the_players_fk_writes_no_fkp` went
+red in that run and was mended before the commit: with `--script`, a game line with no link says
+it was skipped and exits 0, as the build did. `tools/spec_status.py`: 80 promises, 20 tested
+(the oracle's five, and B2, B3, B4, B6 new here), 0 red.

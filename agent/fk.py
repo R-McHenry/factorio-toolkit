@@ -17,8 +17,10 @@ toolkit (also pinned: files a running session uses never change under it). Each 
 3. ends with the footer, ``fkcore poll``: chat lines that are new since the last command, and the
    game's new alerts and reminders.
 
-``fk build`` splits the flow at its first game step: design here, then on the host the steps from
-``diff`` on (``--from diff``: the floorplan is replayed on the checkpoints). One build at a time
+``fk build`` is the build here, then the script's game lines on the host (4.5): every step that
+reads no game runs here and writes the layout (``fkcore build --no-game``), and the host pastes
+that written layout (``fkcore apply . --script``: the script's diff, live stock and apply lines
+in its order). ``fk build --stop`` asks the build to stop. One build at a time
 in a run (2.0: a lead player's workers may build at once, and two builds would paste over each
 other's design): a second ``fk build`` waits for the first. Stdlib only. ``FK_RUN`` names the run
 folder (default: the folder above this file's).
@@ -513,41 +515,45 @@ def _spec(names, i):
 
 
 def build(cfg, args):
-    """Design here up to write_layout, then the game steps (diff, apply) on the host."""
+    """4.5: the build here (every step that reads no game, write_layout included: ``fkcore build
+    --no-game``), then the script's game lines on the host, on the layout the build wrote
+    (``fkcore apply . --script``; ``fkcore diff`` when the steps asked for stop before apply)."""
     script = _script()
     names = _steps(script)
     i = _at(names, args[args.index("--from") + 1]) if "--from" in args else 0
     j = _at(names, args[args.index("--to") + 1]) if "--to" in args else len(names) - 1
+    span = []
+    for flag in ("--from", "--to"):
+        if flag in args:
+            span += [flag, args[args.index(flag) + 1]]
     # this build's own options (2.0.62): --with 'STEP OPTS' (repeatable) and --reroute NET[,NET]
     extra = ["--confirm"] if "--confirm" in args else []      # 2.0.63: take up DNP pieces
+    game = list(extra)
     if "--yes" in args:            # 3.0: the OK to paste over the hand edits the diff listed
-        extra += ["--with", "diff --yes"]
+        game.append("--yes")
     for k, a in enumerate(args[:-1]):
         if a in ("--with", "--reroute"):
             extra += [a, args[k + 1]]
-    link_at = [k for k, n in enumerate(names) if n in LINK_STEPS]
-    split = link_at[0] if link_at else len(names)
-    # 3.0: what comes after the last game step (a `later:` section's reports) runs here again,
-    # once the paste is done: heavy compute stays off the host the server shares
-    after = link_at[-1] + 1 if link_at else len(names)
+        if a == "--with" and args[k + 1].split()[:1] in (["diff"], ["apply"], ["report_bom"]):
+            game += [a, args[k + 1]]
+    link_at = [k for k in range(i, j + 1) if names[k] in LINK_STEPS]
     code = 0
-    if i < split:
+    if len(link_at) < j - i + 1:
         _avail_first(cfg)
         # Rory 11-11: --fresh, the design from a clean slate (only the design steps read the
         # builds before; the game steps compare with what stands, as ever)
         fresh = ["--fresh"] if "--fresh" in args else []
-        code = local(cfg, ["build", script, "--from", _spec(names, i),
-                           "--to", _spec(names, min(j, split - 1))] + extra + fresh)
-    if code == 0 and j >= split and i < after:
-        push(cfg)
-        code = remote(cfg, ["build", script, "--from", _spec(names, max(i, split)),
-                            "--to", _spec(names, min(j, after - 1))] + extra, footer=False)
+        code = local(cfg, ["build", script, "--no-game"] + span + extra + fresh)
+    push(cfg)
+    if code == 0 and link_at:
+        # a build that did not reach write_layout (--to diff: a dry run) is compared as its
+        # floorplan step left it
+        what = "apply" if any(names[k] == "apply" for k in link_at) else "diff"
+        wrote = what == "apply" or "write_layout" in names[i:j + 1] or not os.path.isdir(
+            os.path.join(GAME, "out", "floorplan"))
+        code = remote(cfg, [what, "." if wrote else "out/floorplan", "--script", script]
+                      + span + game, footer=False)
         pull(cfg)
-    else:
-        push(cfg)
-    if code == 0 and j >= after:
-        code = local(cfg, ["build", script, "--from", _spec(names, max(i, after)),
-                           "--to", _spec(names, j)] + extra)
     return code
 
 
@@ -589,20 +595,24 @@ def main(argv):
         if "-h" in rest or "--help" in rest:
             # the help, not a build (the first lead run's worker, 2026-10-21: `fk build --help`
             # ran all 19 steps, the paste included)
-            print("fk build [--wait] [--from STEP] [--to STEP] [--with 'STEP OPTS'] "
+            print("fk build [--wait] [--stop] [--from STEP] [--to STEP] [--with 'STEP OPTS'] "
                   "[--reroute NET[,NET]] [--fresh] [--confirm] [--yes]: "
                   "runs in the background (its lines in game\\out\\build.log, fk status for "
-                  "progress) unless --wait; "
+                  "progress) unless --wait; --stop asks the running build to stop (it does "
+                  "before its next step, or its next net in the route step); "
                   "--confirm takes up what stands built on DNP pieces; "
                   "--yes pastes over the hand edits the last build listed and held; "
-                  "the steps of game\\<surface>.build.fkb in order, design here and the game "
-                  "steps on the host; STEP is a step's name, or NAME:K for its K-th time. --with "
+                  "the steps of game\\<surface>.build.fkb in order: the build here, then its "
+                  "diff, live stock and apply lines on the host, on the layout it wrote; STEP is a step's name, or NAME:K for its K-th time. --with "
                   "adds options to a step for this build only (--with 'cover robots --fresh'); "
                   "--reroute lays these nets (or every net inside an instance) again; "
                   "--fresh designs from a clean slate (no committed .fkp, last routes or "
                   "compiled modules read: a module's test) "
                   "(docs\\TOOLKIT.md, \"The build script\")")
             return 0
+        if "--stop" in rest:
+            # 4.5: the build takes it before its next step, or its next net in the route step
+            return local(cfg, ["build", _script(), "--stop"])
         if "--wait" not in rest:
             return background(rest)
         rest = [a for a in rest if a != "--wait"]

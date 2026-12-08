@@ -2600,6 +2600,130 @@ def _glue(argv):
     return out
 
 
+def _build_extra(a):
+    """``fk build``'s options as ``--with`` specs for the script's lines."""
+    extra = list(a.extra) + ([f"route --again {a.reroute}"] if a.reroute else [])
+    if (a.confirm or a.over_foreign or a.hold) and not a.script.endswith(".py"):
+        with open(a.script, encoding="utf-8") as fh:
+            have = {ln.cmd for ln in flow.parse(fh.read(), a.script)}
+        if a.confirm:
+            extra += [f"{s} --confirm" for s in ("diff", "apply") if s in have]
+        # 68-paste P4: fk own for this build's foreign things; make-before-break
+        if a.over_foreign:
+            extra += [f"{s} --over-foreign" for s in ("diff", "apply") if s in have]
+        if a.hold and "apply" in have:
+            extra.append("apply --hold")
+    return extra
+
+
+def _load_build(path):
+    """A ``.py`` build script's module: its ``build(b)`` function, and ``STOP_ON`` and
+    ``SIZED`` where it has them (``script.to_python`` writes both)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "fk_build_" + os.path.splitext(os.path.basename(path))[0].replace(".", "_"), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    if not callable(getattr(mod, "build", None)):
+        raise flow.FlowError(f"{path}: a build script defines build(b)")
+    return mod
+
+
+def _build(a, cat):
+    """``fk build SCRIPT`` (SPEC B6, B2, B3): the script run as a build here, or started on its
+    own (``--background``), waited for (``--wait``) or asked to stop (``--stop``). A ``.py``
+    script is ``fkcore.script``'s; a ``.fkb`` is read into the same calls, and its game lines
+    run after the build, on the layout it wrote (``fkcore.togame``)."""
+    from . import background, script as scriptmod, togame
+    root = os.path.dirname(os.path.abspath(a.script))
+    if a.stop:
+        return background.request_stop(root)
+    argv = []
+    for flag, val in (("--from", a.frm), ("--to", a.to), ("--reroute", a.reroute)):
+        argv += [flag, val] if val else []
+    for e in a.extra:
+        argv += ["--with", e]
+    argv += [f for f, on in (("--confirm", a.confirm), ("--over-foreign", a.over_foreign),
+                             ("--hold", a.hold), ("--fresh", a.fresh),
+                             ("--no-game", a.no_game)) if on]
+    if a.background:
+        code, _pid = background.start(a.script, argv)
+        return background.wait(root, a.max) if a.wait and code == 0 else code
+    if a.wait:
+        return background.wait(root, a.max)
+    label = " ".join([os.path.basename(a.script)] + argv)
+    try:
+        with background.Watch(root, label=label) as w:
+            try:
+                extra = _build_extra(a)
+                if a.script.endswith(".py"):
+                    if a.frm or a.to or extra:
+                        raise flow.FlowError("a .py build takes no --from, --to, --with or "
+                                             "--reroute: it is its own script, change it there")
+                    mod = _load_build(a.script)
+                    code, _ctx = scriptmod.run(
+                        mod.build, root, name=os.path.basename(a.script), cat=cat, echo=w.echo,
+                        stop_on=getattr(mod, "STOP_ON", ()), sized=getattr(mod, "SIZED", True),
+                        fresh=a.fresh, watch=w, game=False)
+                else:
+                    if a.frm or a.to:
+                        code, _ctx = flow.run(a.script, a.frm, a.to, cat, echo=w.echo,
+                                              extra=extra, fresh=a.fresh, watch=w, game=False)
+                    else:
+                        code, _ctx = scriptmod.run_fkb(a.script, cat, echo=w.echo, extra=extra,
+                                                       fresh=a.fresh, watch=w, game=False)
+                    if code == 0 and not a.no_game:
+                        code = togame.after_build(a.script, cat, extra, a.frm, a.to, echo=w.echo)
+            except (flow.FlowError, surfacemod.SurfaceError, OSError) as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                code = 2
+                w.done(code, str(exc))
+            else:
+                w.done(code)
+    except OSError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return code
+
+
+def _to_game(a, cat):
+    """``fk diff LAYOUT`` and ``fk apply LAYOUT`` (SPEC B3, ``fkcore.togame``): a written
+    layout against the game. 2 when there is no layout, or no game link (with ``--script`` a
+    line with no link says it was skipped and the exit is 0, as in a build before 4.5)."""
+    from . import togame
+    layout = a.layout if a.cmd == "apply" else a.game
+    how = {"cat": cat}
+    try:
+        togame.folder(layout)
+    except togame.GameError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if a.script:
+        extra = list(a.extra)
+        with open(os.path.join(togame.folder(layout), a.script) if not os.path.isabs(a.script)
+                  else a.script, encoding="utf-8") as fh:
+            have = {ln.cmd for ln in flow.parse(fh.read(), a.script)}
+        for s in ("diff", "apply"):
+            if s in have:
+                extra += [f"{s} --confirm"] if a.confirm else []
+                extra += [f"{s} --over-foreign"] if a.over_foreign else []
+        if a.yes and "diff" in have:
+            extra.append("diff --yes")
+        if a.cmd == "apply" and a.hold and "apply" in have:
+            extra.append("apply --hold")
+        code, ctx = togame.run(a.cmd, layout, script=a.script, extra=extra, frm=a.frm, to=a.to,
+                               **how)
+    elif a.cmd == "apply":
+        code, ctx = togame.apply(layout, confirm=a.confirm, over_foreign=a.over_foreign,
+                                 hold=a.hold, area=a.area, plot=a.plot, **how)
+    else:
+        code, ctx = togame.diff(layout, stock=a.stock, confirm=a.confirm, yes=a.yes,
+                                over_foreign=a.over_foreign, area=a.area, plot=a.plot, **how)
+    if ctx is not None and ctx.link_error and not a.script:
+        return 2                               # nothing was read or written: no game
+    return code                                # a script's lines say they were skipped, as ever
+
+
 def _design(a):
     """3.0 ``fk status|hold|unhold|unroute|seed``: the design database's net files
     (``fkcore.design``), read even while a build runs; a hold written now is taken when the router
@@ -2608,6 +2732,14 @@ def _design(a):
     from . import design
     out = os.path.join(a.game, "out")
     factories = design.factories(out)
+    built = []
+    if a.cmd == "status" and a.net is None:
+        from . import background
+        built = background.status_lines(a.game)          # 4.5: the build that runs or ran here
+        if built:
+            print("\n".join(built))
+    if not factories and built:
+        return 0
     if not factories:
         print(f"error: no net files under {os.path.join(out, 'design')}: no route step has run "
               "since 3.0", file=sys.stderr)
@@ -2801,6 +2933,36 @@ def main(argv=None):
     b.add_argument("--fresh", action="store_true",
                    help="read nothing of the builds before (committed .fkp, last routes, failure "
                         "memo, compiled store): a module's test from a clean slate")
+    b.add_argument("--background", action="store_true",
+                   help="4.5: start the build as a process of its own and return (its lines in "
+                        "out/build.log, a line a step and a net in out/build.progress)")
+    b.add_argument("--wait", action="store_true",
+                   help="4.5: wait for the build that runs here (with --background: the one "
+                        "just started) and give its exit code")
+    b.add_argument("--max", type=float, metavar="SECONDS", help="--wait: no longer than this")
+    b.add_argument("--stop", action="store_true",
+                   help="4.5: ask the build that runs here to stop: it does before its next "
+                        "step, or its next net in the route step (exit 3)")
+    b.add_argument("--no-game", action="store_true",
+                   help="4.5: the build only; the script's diff, apply and live stock lines are "
+                        "left to fk diff / fk apply")
+    apl = sub.add_parser("apply", description="4.5: paste a written layout into the game (the "
+                        "link, FK_LINK=on). LAYOUT is what a build wrote: the game folder or a "
+                        "file in it")
+    apl.add_argument("layout")
+    apl.add_argument("--script", metavar="NAME.build.fkb",
+                    help="run that script's game lines (diff, report_bom --stock live, apply) "
+                         "in its order, with its options and its stop_on")
+    apl.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'")
+    apl.add_argument("--from", dest="frm", help="--script: only its game lines from this step")
+    apl.add_argument("--to", help="--script: only its game lines up to this step")
+    apl.add_argument("--area", metavar="X0,Y0,X1,Y1")
+    apl.add_argument("--plot", metavar="NAME[,NAME]")
+    apl.add_argument("--confirm", action="store_true")
+    apl.add_argument("--over-foreign", action="store_true")
+    apl.add_argument("--hold", action="store_true")
+    apl.add_argument("--yes", action="store_true", help="--script: the OK to paste over the hand "
+                    "edits the diff lists")
     sp = sub.add_parser("step", help="3.0: one step of the build script alone, on what the steps "
                                        "before it left (fk route NET, fk place)")
     sp.add_argument("script")
@@ -3117,7 +3279,21 @@ def main(argv=None):
     df = sub.add_parser("diff", description="3.1: the diff over a placement's area (or an area), "
                         "headed by the placement")
     df.add_argument("game")
-    df.add_argument("what", help="PLACEMENT_ID or X0,Y0,X1,Y1")
+    df.add_argument("what", nargs="?", help="PLACEMENT_ID or X0,Y0,X1,Y1; left out (4.5): the "
+                    "whole written layout against the game, as a build's diff step did, and "
+                    "GAME may be any file of the layout")
+    df.add_argument("--stock", action="store_true", help="4.5, the layout's diff: also what is "
+                    "still to build against the network's stock and research")
+    df.add_argument("--script", metavar="NAME.build.fkb", help="4.5, the layout's diff: that "
+                    "script's diff and live stock lines, with its options and its stop_on")
+    df.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'")
+    df.add_argument("--from", dest="frm", help="--script: only its game lines from this step")
+    df.add_argument("--to", help="--script: only its game lines up to this step")
+    df.add_argument("--area", metavar="X0,Y0,X1,Y1")
+    df.add_argument("--plot", metavar="NAME[,NAME]")
+    df.add_argument("--confirm", action="store_true")
+    df.add_argument("--over-foreign", action="store_true")
+    df.add_argument("--yes", action="store_true")
     df.add_argument("--surface", help="for an area: another surface than the game's own (a "
                     "placement id brings its own)")
     pls = sub.add_parser("placements", description="3.1: the registry of what was pasted")
@@ -3321,7 +3497,7 @@ def main(argv=None):
         return _own(a, cat)
     if a.cmd == "register":
         return _register(a, cat)
-    if a.cmd == "diff":
+    if a.cmd == "diff" and a.what:
         return _diff_cmd(a, cat)
     if a.cmd == "placements":
         return _placements_cmd(a)
@@ -3334,23 +3510,9 @@ def main(argv=None):
         print(_render(fkp.load(a.file), cat))
         return 0
     if a.cmd == "build":
-        try:
-            extra = list(a.extra) + ([f"route --again {a.reroute}"] if a.reroute else [])
-            if a.confirm or a.over_foreign or a.hold:
-                with open(a.script, encoding="utf-8") as fh:
-                    have = {ln.cmd for ln in flow.parse(fh.read(), a.script)}
-                if a.confirm:
-                    extra += [f"{s} --confirm" for s in ("diff", "apply") if s in have]
-                # 68-paste P4: fk own for this build's foreign things; make-before-break
-                if a.over_foreign:
-                    extra += [f"{s} --over-foreign" for s in ("diff", "apply") if s in have]
-                if a.hold and "apply" in have:
-                    extra.append("apply --hold")
-            code, _ctx = flow.run(a.script, a.frm, a.to, cat, extra=extra, fresh=a.fresh)
-        except (flow.FlowError, surfacemod.SurfaceError, OSError) as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 2
-        return code
+        return _build(a, cat)
+    if a.cmd == "apply" or (a.cmd == "diff" and not a.what):
+        return _to_game(a, cat)
     if a.cmd in ("status", "hold", "unhold", "unroute", "seed"):
         return _design(a)
     if a.cmd == "compile":

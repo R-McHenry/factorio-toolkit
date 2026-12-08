@@ -482,5 +482,88 @@ class CommandTest(unittest.TestCase):
         self.assertIn("no plan yet", r.stdout)
 
 
+class StagedBuildTest(StageTest):
+    """SPEC B4: a staged build is a script that produces an ordered series of stage layouts.
+
+    The plan here: stage 1, more smelting (8 furnaces); stage 2, gears beside it. The golden
+    half: each stage's layout and reports are what the build before 4.5 gave (``flow.run`` up
+    to report_checks, silenced), on a copy of the same folder."""
+
+    def plan_two(self):
+        self.fk("insert", "more smelting")
+        self.more_smelting(1)
+        self.fk("edit", "1")
+        self.fk("insert", "gears")
+        self.add_gears(2)
+        self.fk("edit", "2")
+
+    def old_build(self, n):
+        """The build as ``fk stage check`` ran it before: -> ({factory: .fkp text}, reports)."""
+        from fkcore import fkp
+        copy = os.path.join(self.dir, f"old-{n}")
+        shutil.copytree(os.path.join(self.dir, "stages", str(n)), copy,
+                        ignore=shutil.ignore_patterns("out"))
+        script = os.path.join(copy, "nauvis.build.fkb")
+        with stage._no_link():
+            code, ctx = flow.run(script, None, "report_checks", Catalog.load(),
+                                 echo=lambda _line: None)
+        return code, {f: fkp.dumps(lay) for f, lay in ctx.layouts.items()}, self.reports(copy)
+
+    def reports(self, folder):
+        got = {}
+        for name in sorted(os.listdir(os.path.join(folder, "out"))):
+            if name.endswith(".txt") and name != "timings.txt":
+                with open(os.path.join(folder, "out", name), encoding="utf-8") as fh:
+                    got[name] = re.sub(r"\d+(\.\d+)? s\b", "N s", fh.read()).replace(folder, "<G>")
+        return got
+
+    def test_the_stages_come_in_the_plans_order_each_with_its_layout(self):
+        from fkcore import fkp
+        self.plan_two()
+        got = stage.staged(self.plan)
+        # (both stop at report_checks on the example's malformed findings, as their checks do)
+        self.assertEqual([(g.n, g.title, g.code) for g in got],
+                         [(1, "more smelting", 1), (2, "gears", 1)])
+        self.assertEqual([sorted(g.layouts) for g in got], [["iron"], ["gears", "iron"]])
+        counts = [sum(1 for e in g.layouts["iron"].entities.values()
+                      if e.name == "stone-furnace") for g in got]
+        self.assertEqual(counts, [8, 8])
+        for g in got:
+            # the layout stands written where fk apply takes it, and it is the one returned
+            self.assertEqual(g.layout, os.path.join(g.folder, "out", "floorplan"))
+            for f, lay in g.layouts.items():
+                with open(os.path.join(g.layout, f"{f}.fkp"), encoding="utf-8") as fh:
+                    self.assertEqual(fh.read(), fkp.dumps(lay))
+            # golden: what the build before 4.5 laid and reported for the same folder
+            code, lays, reports = self.old_build(g.n)
+            self.assertEqual(code, g.code)
+            self.assertEqual({f: fkp.dumps(lay) for f, lay in g.layouts.items()}, lays)
+            self.assertEqual(self.reports(g.folder), reports)
+        self.assertFalse([f for f in os.listdir(self.game) if f.endswith(".fkp")])  # no world
+        self.assertEqual([g.n for g in stage.staged(self.plan, only={2})], [2])
+
+    def test_fk_stage_build_says_them_and_a_broken_stage_is_its_own(self):
+        self.plan_two()
+        out = self.fk("build")
+        lines = [ln for ln in out.splitlines() if ln.startswith("stage ")]
+        self.assertEqual(len(lines), 2)
+        self.assertIn("stage 1 more smelting: ", lines[0])
+        self.assertIn("its layout: stages\\1\\out\\floorplan", lines[0])
+        self.assertIn("stage 2 gears: ", lines[1])
+        self.assertIn("in 2 factories", lines[1])
+        # a stage whose source does not read is that stage's finding; the others still come
+        self.write("stages/1/iron.fk", "this is no module\n")
+        got = stage.staged(self.plan)
+        self.assertEqual([g.n for g in got], [1, 2])
+        self.assertEqual((got[0].code, got[0].layout, got[0].layouts), (1, None, {}))
+        self.assertTrue(any(c.code == "malformed" for _s, c in got[0].checks))
+        self.assertEqual(sorted(got[1].layouts), ["gears", "iron"])
+
+
+for _name in dir(StageTest):                 # the class above is here for its fixture alone
+    if _name.startswith("test_"):
+        setattr(StagedBuildTest, _name, None)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -280,6 +280,43 @@ With `resume=True` (off by default) a step's result is saved as the step returns
 `run_models`, `stop_on`, `diff`, `apply` and the live `report_bom` stay in `fkcore.flow`: the
 first two do nothing to the design, the others need a game (B2, B3).
 
+## The game side (B2, B3), since 12-08
+
+`diff`, `apply` and `report_bom --stock live` are the game lines (`flow.game_line`). A build run
+with `game=False` (`fk build` always; `script.run_fkb`, `script.run`, `flow.run` when asked)
+says of each that it is left to `fk diff` / `fk apply`, and opens no link for them.
+
+- **A written layout** is the game folder after `write_layout` (each module's `.fkp`, the
+  surface's `.fkp`, and `out/layout.json`: the script's name, the terrain file it read, the
+  files written), or a checkpoint folder `out/floorplan` (the same files as the floorplan step
+  left them, not committed).
+- `togame.read(LAYOUT)` makes the design from those files alone: `look.composed` for the surface
+  file and the composed surface, `look.net_items` for each net's items (the modules' source,
+  elaborated), the terrain named in `out/layout.json`. It returns a `flow.Ctx` with `surface`,
+  `surface_lay`, `composed`, `net_items`, `ground` set and no netlists (`flats` is empty).
+- `togame.diff(LAYOUT, stock=, confirm=, yes=, over_foreign=, area=, plot=)`,
+  `togame.apply(LAYOUT, confirm=, over_foreign=, hold=, area=, plot=)` -> (exit code, Ctx):
+  `ctx.last_diff` (the `sense` report), `ctx.last_plan` (`paste.Plan`), `ctx.checks`. They run
+  `flow.s_diff`, `flow._bom_live`, `flow.s_apply` unchanged; reports go to `out/diff.txt`,
+  `out/report_bom.txt`, `out/apply.txt`.
+- `togame.run("apply", LAYOUT, script=NAME.build.fkb, frm=, to=)` runs a script's game lines in
+  its order with its options and its `stop_on` codes; `togame.after_build` is what `fk build`
+  does with them after a `.fkb` build.
+- With `game=False` no step is given the link (`flow._link` returns None): the force's hands,
+  which a `.fkb` build used to read live, come from `out/force.json` (the last `fk diff` wrote
+  it) or are 1, unless a `Force` is given. `fk alone`, `fk lab` and `fk stage` builds that lend
+  a link to `flow.run` are as before (`game=True`).
+
+## A build's own files (B6)
+
+`out/build.log` (a background build's lines), `out/build.progress` (a line a step and a net),
+`out/build.json` (`state` starting, running or done; `pid`, `label`, `began`, `step`, `at`,
+`net`, `steps`, `nets`, `exit`, `ended`, `error`), `out/build.stop` (a stop request).
+`fkcore.background.Watch` writes them; a build is given one as `watch` and its `echo` as the
+build's echo. A stop is a `flow.StopRequest` (a `BaseException`) raised from `Watch.before`
+(between steps) or from `Watch.echo` on a route progress line (between nets), and the build
+returns `flow.STOPPED` (3).
+
 ## Where a step still raises or exits on a design problem (against B16)
 
 - `flow._source_keep_out` (route's wrapper): a `keep-out` that reads a live atom, or whose
