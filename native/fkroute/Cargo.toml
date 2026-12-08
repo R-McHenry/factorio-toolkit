@@ -1,8 +1,8 @@
 [package]
 name = "fkroute"
-version = "0.5.5"
+version = "0.5.10"
 edition = "2021"
-description = "Native kernels for fkcore's router (steiner._astar); fkcore falls back to pure Python without it."
+description = "Native kernels for fkcore's router (the lane leg, walks, layout); fkcore falls back to pure Python without it."
 
 [lib]
 name = "fkroute"

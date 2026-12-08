@@ -1,7 +1,7 @@
 """hourglass_live: the hourglass bench in a real game, on a laptop server's lab surface
 (DESIGN-M2M.md, release 3: "the lab"; 3.1: was hourglass_lab).
 
-    python tools/hourglass_live.py [--only NAME[,NAME]] [--routers m2m,today,balancer] [--big]
+    python tools/hourglass_live.py [--only NAME[,NAME]] [--routers width,today] [--big]
                                   [--warm 120] [--secs 180] [--step 2]
 
 Each case's layout (``tools/hourglass.py``) is pasted on a laptop server's lab surface
@@ -260,7 +260,7 @@ def table(stats):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--only")
-    ap.add_argument("--routers", default="m2m,today,balancer")
+    ap.add_argument("--routers", default="width,today")
     ap.add_argument("--big", action="store_true")
     ap.add_argument("--warm", type=int, default=120)
     ap.add_argument("--secs", type=int, default=180)

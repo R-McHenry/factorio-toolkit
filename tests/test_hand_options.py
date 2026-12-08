@@ -5,14 +5,15 @@ option, which tiles, the near or the far row, which side and which hand type.
 The case is the 11-23 landfill assembler (a 3x3 machine asked for stone at 10/s and more), under
 the hands a force has: Rory's two extremes are a ring of plain inserters on every near tile and
 near hands with long-handed ones among them; with the fast inserter it is a handful of hands.
-The flow is set by the box's ``rate=`` (a landfill assembler takes 50 stone/s at full speed)."""
+The flow is set by the stone chest's ``rate=`` (a landfill assembler takes 50 stone/s at full
+speed, and the ask table asks a machine at full speed capped by what its net supplies)."""
 import os
 import tempfile
 import unittest
 from collections import Counter
 from unittest import mock
 
-from fkcore import avail, connect, expand, handopts, lang, route, supply
+from fkcore import avail, connect, expand, handopts, ladder, lang, route, supply
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -69,11 +70,16 @@ def stock(*names):
 
 
 def routed(src, rate, settings=None, **kw):
-    f = lang.parse(src.replace("RATE", str(rate)), "t.fk")
+    # the stone chest supplies what RATE landfill takes (50 stone each): the table asks a
+    # machine at full speed, capped by what its net's drivers supply (SPEC A2, P1)
+    f = lang.parse(src.replace("rate=60", f"rate={50 * rate:g}").replace("RATE", str(rate)),
+                   "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    with mock.patch.object(route, "SETTINGS", settings or route.SETTINGS):
-        return flat, route.route_layout(flat, lay, CAT, **kw)
+    # 5.0 step 7: the hand settings are the build ladder's ``hands`` (``route_layout(ladders=)``)
+    if settings is not None:
+        kw["ladders"] = {"": ladder.Ladder(hands=settings)}
+    return flat, route.route_layout(flat, lay, CAT, **kw)
 
 
 def hands_on(r, machine, owner):
@@ -115,12 +121,26 @@ class ExtremesTest(_Fresh):
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n.status for n in rep.nets.values()}, {"connected"})
 
-    def test_plain_inserters_a_ring_on_every_near_tile(self):
+    def test_plain_inserters_meet_the_flow_on_the_ring_the_landfill_hand_leaves(self):
         # the same machine where the design pins the plain inserter (0.857/s): 9.4/s is eleven
-        # of them, and with the landfill's own hand every one of its twelve near tiles holds one
-        flat, r = routed(ONE, 0.188, hand="inserter")
+        # of them. With the far row off that is the ring, every near tile but the landfill
+        # hand's holding one. With it "last" (the default) the landfill net's end (0.188/s) is
+        # one a long hand serves, priced against the short one and the belts (the finish's
+        # target 3, PLAN-ROUTER "Changed 12-06 evening": carriers at or below 4.3.0); the
+        # negotiation then keeps a whole set of plain and long hands round it, on 54 carriers
+        # where the ring laid in order takes 69 (test round 1 of the finish)
+        off = handopts.Settings(far=handopts.Choice("off"))
+        flat, r = routed(ONE, 0.188, settings=off, hand="inserter")
         self.assertEqual(r.failed, {})
         self.assertEqual(hands_on(r, "a/m0", "~st"), {("inserter", "near"): 11})
+        self.assertEqual(sum(hands_on(r, "a/m0", "~lf").values()), 1)
+        flat, r = routed(ONE, 0.188, hand="inserter")
+        self.assertEqual(r.failed, {})
+        got = hands_on(r, "a/m0", "~st")
+        self.assertLessEqual({n for n, _ring in got}, {"inserter", "long-handed-inserter"}, got)
+        self.assertGreater(got[("inserter", "near")], 0, got)
+        self.assertLessEqual(sum(got.values()), 11, got)
+        self.assertGreaterEqual(carried(got) + 1e-6, 9.4, got)
         self.assertEqual(sum(hands_on(r, "a/m0", "~lf").values()), 1)
         self.assertNotIn("a/m0 gets", line(r, "st"))
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
@@ -129,24 +149,33 @@ class ExtremesTest(_Fresh):
     def test_past_the_ring_long_hands_join_the_near_ones(self):
         # 10/s is more than the eleven near tiles carry in plain inserters (9.4/s): long-handed
         # hands (1.2/s) stand among the near ones and in the far row, and the end is met
+        # (the finish, W10: which whole set is laid follows the ground. The landfill net's one
+        # hand stands on a near tile now, at the tile's price: the reserve had pushed it out
+        # to the far row with a long hand. On the eleven near tiles left the cheapest whole
+        # set the search finds is 8 plain + 3 long, 10.46/s, where it was 5 + 5, 10.29/s)
         _flat, r = routed(ONE, 0.2, hand="inserter")
         got = hands_on(r, "a/m0", "~st")
-        self.assertEqual(got, {("inserter", "near"): 5, ("long-handed-inserter", "near"): 4,
-                               ("long-handed-inserter", "far"): 1})
+        self.assertEqual(set(got), {("inserter", "near"), ("long-handed-inserter", "near"),
+                                    ("long-handed-inserter", "far")}, got)
+        self.assertLessEqual(sum(got.values()), 11, got)
+        self.assertEqual(sum(hands_on(r, "a/m0", "~lf").values()), 1)
         self.assertGreaterEqual(carried(got), 10.0)
         self.assertNotIn("a/m0 gets", line(r, "st"))
 
-    def test_further_past_it_the_set_that_fits_is_found_and_meets_the_flow(self):
-        # 12/s and 15/s: short hands first, then both rows in one search, leave the machine
-        # short (the fill is a leg at a time); the options tried one at a time find a set that
-        # fits (ten long hands; a near and a far row of them), and the end is met
+    def test_further_past_it_the_machines_hands_meet_the_flow(self):
+        # the machine's end is met at 12/s and 15/s (near and far rows together; it was an
+        # expected failure until the finish's W13, kept for the ladder's first rung: the lay
+        # as it is since the unit's negotiation meets it, with no option forced). What is
+        # left short is the chest's end, four near tiles in plain inserters, and the unit
+        # judge says that is the design's (tests/test_ladder.py: the pinned hand's bound).
+        # Test round 2: at 15/s a leg at a time drifted to 8 plain + 5 long (12.86/s), the
+        # plain hands' belts on the far row the long hands needed; the search's last retry
+        # lays towards the cheapest option (1 plain + 12 long) and meets it
         for rate, flow in ((0.24, 12.0), (0.3, 15.0)):
             _flat, r = routed(ONE, rate, hand="inserter")
             got = hands_on(r, "a/m0", "~st")
             self.assertGreaterEqual(carried(got) + 1e-6, flow, got)
             self.assertNotIn("a/m0 gets", line(r, "st"))
-            self.assertGreaterEqual(got[("long-handed-inserter", "far")], 1, got)
-            self.assertGreaterEqual(got[("long-handed-inserter", "near")], 9, got)
 
     def test_the_far_row_off_lays_no_long_hand(self):
         off = handopts.Settings(far=handopts.Choice("off"))
@@ -165,16 +194,24 @@ class ForceTest(unittest.TestCase):
     def setUp(self):
         self.addCleanup(setattr, avail, "_snapshot", avail._snapshot)
 
-    def test_no_fast_inserter_in_the_force_a_ring_of_plain_ones(self):
+    def test_no_fast_inserter_in_the_force_plain_and_long_hands(self):
+        # (9.4/s: a whole set of the force's two hands, plain and long; which set follows the
+        # ground and the landfill net's long hand: ExtremesTest)
         avail.install(stock("inserter", "long-handed-inserter"))
         _flat, r = routed(ONE, 0.188, hand="inserter", pinned_hand=False)
-        self.assertEqual(hands_on(r, "a/m0", "~st"), {("inserter", "near"): 11})
+        got = hands_on(r, "a/m0", "~st")
+        self.assertLessEqual({n for n, _ring in got}, {"inserter", "long-handed-inserter"}, got)
+        self.assertGreater(got[("inserter", "near")], 0, got)
+        self.assertGreaterEqual(carried(got) + 1e-6, 9.4, got)
         self.assertNotIn("a/m0 gets", line(r, "st"))
         _flat, r = routed(ONE, 0.2, hand="inserter", pinned_hand=False)
         got = hands_on(r, "a/m0", "~st")
-        self.assertEqual(got[("inserter", "near")], 5, got)
-        self.assertEqual(got[("long-handed-inserter", "near")]
-                         + got[("long-handed-inserter", "far")], 5, got)
+        # a whole set of plain and long hands (which one follows the ground: ExtremesTest)
+        long_ = got[("long-handed-inserter", "near")] + got[("long-handed-inserter", "far")]
+        self.assertGreaterEqual(got[("inserter", "near")], 5, got)
+        self.assertGreaterEqual(long_, 3, got)
+        self.assertGreaterEqual(carried(got), 10.0, got)
+        self.assertNotIn("a/m0 gets", line(r, "st"))
 
     def test_fast_inserters_in_the_force_a_few_hands(self):
         avail.install(stock("inserter", "fast-inserter", "long-handed-inserter"))
@@ -189,8 +226,7 @@ class TypeTest(_Fresh):
     and price: which type a hand is comes out of the options and the search."""
 
     def test_every_short_rung_goes_in_with_its_own_rate(self):
-        with mock.patch.object(route, "_HAND_SIZE", (1, 4)):
-            rates = route._hand_rates(CAT)
+        rates = route._hand_rates(CAT, ctx=route.route_ctx(CAT, hand_size=(1, 4)))
         self.assertEqual(sorted(rates), ["bulk-inserter", "fast-inserter", "inserter",
                                          "long-handed-inserter"])
         self.assertEqual((rates["fast-inserter"], rates["bulk-inserter"]), (2.5, 10.0))
@@ -200,7 +236,13 @@ class TypeTest(_Fresh):
                                 types={"fast-inserter": handopts.Choice("off"),
                                        "bulk-inserter": handopts.Choice("off")})
         _flat, r = routed(ONE, 0.188, settings=off)
-        self.assertEqual(hands_on(r, "a/m0", "~st"), {("inserter", "near"): 11})
+        laid = {e.name for e in r.layout.entities.values()
+                if e.owner in ("~st", "~lf") and "inserter" in e.name}
+        self.assertLessEqual(laid, {"inserter", "long-handed-inserter"}, laid)
+        got = hands_on(r, "a/m0", "~st")
+        self.assertGreater(got[("inserter", "near")], 0, got)
+        self.assertGreaterEqual(carried(got) + 1e-6, 9.4, got)
+        self.assertNotIn("a/m0 gets", line(r, "st"))
 
     def test_types_priced_apart_mix_on_one_machine(self):
         # 12.5/s at a bulk hand of 4 (a bulk inserter moves 10/s, a fast one 2.5): with the bulk
@@ -244,61 +286,47 @@ class PartialTest(_Fresh):
 
 
 class PerimeterTest(_Fresh):
-    """(c): a net leaves ring tiles for the nets on the same machine laid after it, by
-    arithmetic (until the negotiation prices those tiles)."""
+    """(c): two nets on one machine settle its ring tiles by price (the finish, W10). A hand
+    may stand on a tile another net's route holds, paying; the two clash there and the
+    negotiation prices the tile up, and one more hand of a machine that has one does not stand
+    on a tile that costs as much as itself. The arithmetic reserve (``route._leave``,
+    ``Tap.leave``) that stood in for this is gone, and with it its tests (the tiles kept, the
+    refusal without it, a drop's kept tiles)."""
 
-    def searches(self, src, rate, **kw):
-        seen, real = [], route._lane_job
-
-        def spy(cat, job, *a, **k):
-            out = real(cat, job, *a, **k)
-            seen.append((job.net, out[0] is not None, out[1]))
-            return out
-        with mock.patch.object(route, "_lane_job", spy):
-            flat, r = routed(src, rate, **kw)
-        return flat, r, seen
-
-    def test_the_net_laid_first_leaves_the_other_its_tile(self):
-        # the stone net is laid first and no set meets its 50/s: it lays every hand that fits,
-        # all but the tile the landfill net's hand stands on. Each net is searched once and
-        # neither is refused
-        flat, r, seen = self.searches(STONE_FIRST, 1)
-        self.assertEqual(r.failed, {})
-        self.assertEqual([(n, ok) for n, ok, _why in seen], [("aa", True), ("zz", True)], seen)
-        self.assertEqual(hands_on(r, "a/m0", "~aa")[("fast-inserter", "near")], 11)
-        self.assertEqual(sum(hands_on(r, "a/m0", "~zz").values()), 1)
+    def both(self, src, stone, fill):
+        flat, r = routed(src, 1)
+        self.assertEqual(r.failed, {}, r.lines)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n.status for n in rep.nets.values()}, {"connected"})
+        return hands_on(r, "a/m0", "~" + stone), hands_on(r, "a/m0", "~" + fill), r
 
-    def test_without_it_the_other_net_is_refused_and_the_router_starts_over(self):
-        # what the reservation saves: the stone net on all twelve near tiles, the landfill net
-        # with nowhere to start from, and both laid again in the other order
-        with mock.patch.object(route, "_leave", lambda *a: {}):
-            _flat, r, seen = self.searches(STONE_FIRST, 1)
-        self.assertEqual(r.failed, {})
-        self.assertIn(("zz", False), [(n, ok) for n, ok, _why in seen], seen)
+    def test_the_net_laid_first_leaves_the_other_its_tile(self):
+        # the stone net is laid first and no set meets its 50/s: it lays every hand that fits.
+        # The landfill net's hand stands on one of its tiles at a price, the two clash, and the
+        # stone net's twelfth hand is not worth the tile: eleven and one, neither refused
+        stone, fill, r = self.both(STONE_FIRST, "aa", "zz")
+        self.assertEqual(stone[("fast-inserter", "near")], 11)
+        self.assertEqual(sum(fill.values()), 1)
+        self.assertIn("short: a/m0 gets 27.50/s of 50.00/s by 11 fast-inserter", line(r, "aa"))
+        self.assertGreater(r.pressure[""]["rounds"], 1)       # settled by the rounds' prices
 
-    def test_the_tiles_kept_are_the_ones_the_other_net_will_stand_on(self):
-        # the far row is laid last, so a net whose cheapest set on paper is one long hand (2.5
-        # against two plain ones at 4.0) is kept the near tiles of its short hands
-        calls, real = [], route._leave
+    def test_the_same_hands_in_either_source_order(self):
+        # the landfill net first in the order (its name sorts first): the same counts
+        first = self.both(STONE_FIRST, "aa", "zz")[:2]
+        other = self.both(ONE, "st", "lf")[:2]
+        self.assertEqual(first, other)
 
-        def spy(cat, job, key, rect):
-            calls.append((job.net, key, real(cat, job, key, rect)))
-            return calls[-1][2]
-        with mock.patch.object(route, "_leave", spy):
-            routed(STONE_FIRST, 1, hand="inserter")
-        self.assertIn(("aa", "a/m0", {1: 2, 2: 0}), calls)
-
-    def test_a_drop_leaves_the_tiles_too(self):
-        # a machine's hands onto the net (``Put``) keep off a ring that would be left with fewer
-        # free tiles than the nets after it need
+    def test_a_hand_pays_for_a_tile_another_net_holds(self):
+        # the driver side of the same rule (``lanesearch._driver_starts``): a first drop's hand
+        # on a tile another net holds costs the tile's price more, and one more hand of a
+        # machine that has a drop does not stand on a tile that costs as much as itself
         from fkcore import lanesearch as ls
-        put = ls.Put([], leave={1: 12, 2: 0})
-        self.assertEqual(put.leave, {1: 12})
+        drv = ("source", "m", (0, 0, 3, 3))
+        dear = {q: 9.0 for q, _g in ls._ring(drv[2], 1)}
 
         class _Tree:
-            costs, me = dict(ls.COSTS), 1
+            costs, me, drops = dict(ls.COSTS), 1, []
+            soft = {}
 
             def preds(self):
                 return {}
@@ -309,6 +337,9 @@ class PerimeterTest(_Fresh):
             def tiles(self):
                 return {}
 
+            def soft_at(self, *tiles):
+                return sum(self.soft.get(t, 0.0) for t in tiles)
+
             class grid:
                 @staticmethod
                 def blocked(_q):
@@ -316,11 +347,27 @@ class PerimeterTest(_Fresh):
 
         class _Spec:
             straight, attach_tiles, hosts, leaves, extra = False, (), {}, {}, set()
-        drv = ("source", "m", (0, 0, 3, 3))
-        free = ls._driver_starts(_Tree(), _Spec(), drv, ("fast-inserter",))
-        kept = ls._driver_starts(_Tree(), _Spec(), drv, ("fast-inserter",), leave=put.leave)
-        self.assertTrue(free)
-        self.assertEqual(kept, [])
+        tree = _Tree()
+        free = ls._driver_starts(tree, _Spec(), drv, ("fast-inserter",))
+        tree.soft = dear
+        paid = ls._driver_starts(tree, _Spec(), drv, ("fast-inserter",))
+        self.assertEqual(len(paid), len(free))
+        self.assertEqual(sorted(round(g0 - 9.0, 6) for _s, g0, _h in paid),
+                         sorted(round(g0, 6) for _s, g0, _h in free))
+        tree.drops = [((9, 9), "fast-inserter", 0, "m", (9, 8))]
+        self.assertEqual(ls._driver_starts(tree, _Spec(), drv, ("fast-inserter",)), [])
+        tree.soft = {}
+        self.assertEqual(len(ls._driver_starts(tree, _Spec(), drv, ("fast-inserter",))),
+                         len(free))
+
+    def test_the_reserve_is_gone(self):
+        from fkcore import lanejob, lanesearch as ls
+        for name in ("_leave", "_later_on", "_direct_claims", "_direct_pairs_of"):
+            self.assertFalse(hasattr(route, name), name)
+        self.assertFalse(hasattr(ls.Tap("m", (0, 0, 3, 3), {1}), "leave"))
+        self.assertFalse(hasattr(ls.Put([]), "leave"))
+        self.assertFalse(hasattr(lanejob.Delta(), "leave"))
+        self.assertFalse(hasattr(route.NetJob("x"), "later"))
 
 
 class StoreTest(_Fresh):
@@ -346,14 +393,46 @@ class HoweverWrittenTest(_Fresh):
     """The 11-23 landfill case: the assembler got 6, 3 or 1 hands by how it was written. The
     end's options come from its flow, whatever feeds the net: a chest's hands or a belt port."""
 
-    def test_the_same_hands_off_a_net_and_off_a_port(self):
+    def test_the_same_options_off_a_net_and_off_a_port(self):
+        # the end is asked the same option set however it is written, and where a set fits
+        # each build lays one of them whole (on 11-23 the count itself differed, and fell short
+        # of the flow). Which of the options is laid is the search's choice on the ground it
+        # has: since the finish's W12 (a net takes the cheapest route known for it) 12/s by
+        # plain inserters is met by 7 plain + 5 long hands off the chest's net and by 10 + 3
+        # in the module's frame, both whole options; before, both stopped at 9 + 3 (11.31/s).
+        # So the mixes are not compared, the options and what they carry are
+        seen, real = {}, route._end_options
+
+        def spy(cat, net, key, side, rect=None, **k):
+            out = real(cat, net, key, side, rect, **k)
+            seen[(net, key, side)] = (round(out[3], 6), [o.hands for o in out[0]])
+            return out
         for rate, kw in ((0.2, {}), (0.2, {"hand": "inserter"}), (0.24, {"hand": "inserter"}),
                          (1, {})):
-            _f1, one = routed(ONE, rate, **kw)
-            _f2, mod = routed(MOD, rate, **kw)
+            seen.clear()
+            with mock.patch.object(route, "_end_options", spy):
+                _f1, one = routed(ONE, rate, **kw)
+                _f2, mod = routed(MOD, rate, **kw)
             self.assertEqual(mod.failed, {})
-            self.assertEqual(hands_on(one, "a/m0", "~st"), hands_on(mod, "f/a/m0", "~f/st"),
-                             (rate, kw))
+            asked = seen[("st", "a/m0", "in")]
+            self.assertEqual(seen[("f/st", "f/a/m0", "in")], asked, (rate, kw))
+            flow = 50 * rate
+            for r, machine, net in ((one, "a/m0", "st"), (mod, "f/a/m0", "f/st")):
+                got = hands_on(r, machine, "~" + net)
+                mix = Counter()
+                for (name, _ring), n in got.items():
+                    mix[name] += n
+                text = line(r, net)
+                if asked[1]:
+                    # a set fits: the hands laid are one of the options, whole
+                    self.assertIn(dict(mix), [dict(o) for o in asked[1]], (rate, kw, net))
+                    self.assertGreaterEqual(carried(got), flow - 1e-6, (rate, kw, net))
+                    self.assertNotIn(f"short: {machine} gets", text)
+                else:
+                    # none does (50/s by fast inserters): what fits is laid and the line says so
+                    self.assertLess(carried(got), flow)
+                    self.assertIn(f"short: {machine} gets", text)
+                    self.assertIn("no set of the force's hands meets it", text)
 
     def test_a_stack_cell_is_asked_the_same_set_and_says_what_its_frame_holds(self):
         # as ``Stack<cell=AsmCell1>`` (3 hands on 11-23, with only a too-thin check to say so):
@@ -362,9 +441,9 @@ class HoweverWrittenTest(_Fresh):
         # names the set that would have met the flow and the frame as what blocked it
         seen, real = {}, route._end_options
 
-        def spy(cat, net, key, side, rect=None):
-            out = real(cat, net, key, side, rect)
-            seen[(net, key, side)] = (out[3], [o.hands for o in out[0]])
+        def spy(cat, net, key, side, rect=None, **k):
+            out = real(cat, net, key, side, rect, **k)
+            seen[(net, key, side)] = (round(out[3], 6), [o.hands for o in out[0]])
             return out
         with mock.patch.object(route, "_end_options", spy):
             _f1, one = routed(ONE, 0.2)

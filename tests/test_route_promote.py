@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 from fkcore import connect, expand, fkp, lang, route
 from fkcore.catalog import Catalog
@@ -63,26 +64,37 @@ class PromoteTest(unittest.TestCase):
 
     def test_the_promoting_pass_takes_the_last_pass_answers(self):
         # 2.1.30: the promoting search doesn't run a net's plain search again, only the promoted
-        # one (3.0: each net is searched once; with no group budget nothing else re-searches x)
-        flat, lay = walled()
-        orig, calls, depth = route._route_one, [], [0]
+        # one. The plain searches of x are the negotiation's and the laying pass's (the finish,
+        # W10 and W12: how many is theirs to say), so the measure is that the build runs as
+        # many of them with the promoting search taken out as with it (and one more, after
+        # the passes, for the report line of the net then left unrouted: ``_guarded``)
+        def plain(promote):
+            flat, lay = walled()
+            orig, calls, depth = route._route_one, [], [0]
 
-        def counted(cat, job, *a, **k):
-            if depth[0] == 0 and not k.get("promoted"):
-                calls.append(job.net)
-            depth[0] += 1
-            try:
-                return orig(cat, job, *a, **k)
-            finally:
-                depth[0] -= 1
-        route._route_one = counted
-        try:
-            r = route.route_layout(flat, lay, CAT, bounds=(0, 0, 30, H), group_budget=0)
-        finally:
-            route._route_one = orig
-        self.assertEqual(calls, ["x"])
+            def counted(cat, job, *a, **k):
+                if depth[0] == 0 and not k.get("promoted"):
+                    calls.append(job.net)
+                depth[0] += 1
+                try:
+                    return orig(cat, job, *a, **k)
+                finally:
+                    depth[0] -= 1
+            with mock.patch.object(route, "_route_one", counted):
+                if promote:
+                    r = route.route_layout(flat, lay, CAT, bounds=(0, 0, 30, H))
+                else:
+                    with mock.patch.object(route, "_route_promoted", lambda *a, **k: None):
+                        r = route.route_layout(flat, lay, CAT, bounds=(0, 0, 30, H))
+            return calls, r
+        calls, r = plain(True)
         self.assertEqual(r.failed, {}, r.lines)
         self.assertEqual(sum(l.startswith("promoted  w") for l in r.lines), 6, r.lines)
+        without, r0 = plain(False)
+        self.assertEqual(sorted(r0.failed), ["x"])
+        self.assertTrue(calls)
+        self.assertEqual(set(calls), {"x"})
+        self.assertEqual(calls, without[:-1])
 
     def test_a_belt_an_inserter_touches_is_not_promoted(self):
         flat, lay = walled()

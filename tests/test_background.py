@@ -122,12 +122,12 @@ class StopTest(unittest.TestCase):
 
     def test_a_stop_is_taken_between_two_nets(self):
         root, fkb = game(self, first=True)
-        w = StopAt(root, net=6)
+        w = StopAt(root, net=11)            # boot's three nets say eight lines (two passes)
         code, ctx = build(fkb, w)
         self.assertEqual(code, flow.STOPPED)
         self.assertIn("stopped on request at line 10 (route): between nets (main: route:",
                       w.said[-1])
-        self.assertEqual(background.state(root)["nets"], 6)
+        self.assertEqual(background.state(root)["nets"], 11)
         # the nets routed before the stop keep their files; the layout was not written
         self.assertEqual(len(os.listdir(os.path.join(root, "out", "design", "boot", "nets"))), 3)
         self.assertIn("not run: the build stopped on request", read(root, "write_layout.txt"))

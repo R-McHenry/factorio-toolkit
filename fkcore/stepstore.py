@@ -18,8 +18,8 @@ What is hashed, value by value:
 - what the game can build (``out/avail.json``) and the learned-machines overlay, by their bytes;
 - the force's hands (the ``Force`` the script gave, or ``out/force.json`` when the reader is
   left to find them);
-- the environment switches that change a result (``FK_PACK``, ``FK_LEARNED``, ``FK_NEGOTIATE``,
-  ``FK_LANE_HUB``, ``FK_LANE_LATER``); ``FK_NATIVE`` is not one: the kernel and the Python search
+- the environment switches that change a result (``FK_PACK``, ``FK_LEARNED``; the router's
+  own three went with router 5.0); ``FK_NATIVE`` is not one: the kernel and the Python search
   give the same result by contract;
 - whether the build is fresh, its ``stop_on`` set and the compiled store it names.
 
@@ -45,7 +45,7 @@ import zlib
 KEEP = 4
 FOLDER = "steps"
 #: environment switches that change what a build lays
-ENV = ("FK_PACK", "FK_LEARNED", "FK_NEGOTIATE", "FK_LANE_HUB", "FK_LANE_LATER")
+ENV = ("FK_PACK", "FK_LEARNED")
 SOURCE_EXT = (".fk", ".surface", ".json", ".model.py")
 #: never part of a record: the store itself, and the timings (a clock's)
 _NOT_KEPT = (FOLDER + os.sep, "timings.txt")

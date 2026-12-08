@@ -313,7 +313,8 @@ class ScriptTest(unittest.TestCase):
         hands = {e.name for e in lay.entities.values()
                  if e.owner.startswith("~") and CAT.kind(e.name) == "inserter"}
         self.assertNotIn("fast-inserter", hands)                 # not researched: not laid
-        self.assertEqual(hands - {"long-handed-inserter"}, {"inserter"})   # 2 tiles reach: long
+        # plain inserters and long ones (2 tiles reach), which of them is the search's price
+        self.assertTrue(hands and hands <= {"inserter", "long-handed-inserter"}, hands)
         self.assertIn("hand=any: inserter", route_txt)
         poles = {e.name for e in lay.entities.values() if CAT.kind(e.name) == "electric-pole"}
         self.assertEqual(poles, {"medium-electric-pole"})         # in the kit
@@ -346,6 +347,10 @@ class ScriptTest(unittest.TestCase):
         built = {e.name for e in ctx.layouts["gear"].entities.values()
                  if e.owner.startswith("~") and CAT.kind(e.name) == "inserter"}
         self.assertEqual(built - {"long-handed-inserter"}, {"fast-inserter"})   # long: 2 tiles
+        # (how many of the hands are short is the search's: 5.0 prices a long one against a
+        # short one, f652a77; every short one is rehanded)
+        fast = sum(1 for e in ctx.layouts["gear"].entities.values()
+                   if e.owner.startswith("~") and e.name == "fast-inserter")
         with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(default)
         ctx, route_txt, _cover = self.run_build(list(KIT.values()))
@@ -353,7 +358,8 @@ class ScriptTest(unittest.TestCase):
                  if e.owner.startswith("~") and CAT.kind(e.name) == "inserter"}
         self.assertNotIn("fast-inserter", hands)
         self.assertIn("2 kept (2 pinned from the committed .fkp)", route_txt)   # it stands
-        self.assertIn("rehanded  2 standing inserters robots cannot build, to inserter", route_txt)
+        self.assertIn(f"rehanded  {fast} standing inserter{'s' if fast > 1 else ''} robots "
+                      "cannot build, to inserter", route_txt)
 
     def test_a_pole_typo_is_an_error_line_not_a_traceback(self):
         path = os.path.join(self.dir, "mall.build.fkb")

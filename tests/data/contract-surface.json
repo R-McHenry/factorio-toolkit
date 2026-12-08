@@ -539,9 +539,7 @@
    "hand",
    "patch",
    "ug",
-   "m2m",
    "group_budget",
-   "group_max",
    "first",
    "skip",
    "memo",
@@ -559,7 +557,26 @@
    "hand_size",
    "costs",
    "standing",
-   "manual"
+   "manual",
+   "ladders",
+   "asks",
+   "only"
+  ],
+  "route_net": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "net",
+   "settings"
+  ],
+  "route_unit": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "unit",
+   "settings"
   ],
   "search": [
    "args",

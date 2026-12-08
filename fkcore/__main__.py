@@ -2833,7 +2833,7 @@ def main(argv=None):
     ly.add_argument("--from", dest="from_out", nargs="?", const="out", default=None, metavar="OUT",
                     help="a round of the loop from the last build's OUT (default: out beside the "
                          "file): its real carriers per net stand for the estimate in the report "
-                         "(real -> estimated), its negotiation history (FK_NEGOTIATE=1 builds) "
+                         "(real -> estimated), its negotiation history (pressure.json) "
                          "seeds the price field, and the placed instances move (--all); then "
                          "fk build again")
     cm = sub.add_parser("compact", description="52-compact: squeeze sealed modules round what "

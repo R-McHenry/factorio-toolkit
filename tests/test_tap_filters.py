@@ -51,15 +51,44 @@ class TapFilterTest(unittest.TestCase):
         self.assertEqual(self.r.failed, {})
 
     def test_each_chest_takes_only_its_lane(self):
-        a, b = into(self.r.layout, "t/ca/c0"), into(self.r.layout, "t/cb/c0")
-        self.assertTrue(a and b, (a, b))
-        self.assertEqual(set(a.values()), {"electronic-circuit"})
-        self.assertEqual(set(b.values()), {"advanced-circuit"})
+        # SPEC J1 (nothing leaks): a hand into a chest is filtered to the chest's item, or the
+        # belt it picks from brings nothing else. Router 5.0 gives each lane of this pair its
+        # own belt to its chest (the ends are apart), so no hand here needs a filter.
+        from fkcore import connect, fkp
+        lay = self.r.layout
+        g = connect.graph(lay, CAT)
+        for chest, item in (("t/ca/c0", "electronic-circuit"), ("t/cb/c0", "advanced-circuit")):
+            hands = into(lay, chest)
+            self.assertTrue(hands, chest)
+            for key, filt in hands.items():
+                carried = {i for a, via in g.pred.get(key, ()) if via == "pickup"
+                           for n in fkp.net_names(lay.entities[a].attrs.get("net"))
+                           for i in self.flat.nets[n].items}
+                self.assertTrue(filt == item or carried == {item}, (key, filt, carried))
+
+    def _on_a_shared_belt(self):
+        """The routed layout with the belt ``ca``'s hand picks from made the pair's belt (both
+        nets on it, as the TapArm's is), the filter pass run again. -> (layout, the hand)."""
+        import copy
+        from fkcore import connect
+        lay = copy.deepcopy(self.r.layout)
+        (key, filt), = into(lay, "t/ca/c0").items()
+        self.assertIsNone(filt)
+        g = connect.graph(lay, CAT)
+        for a, via in g.pred.get(key, ()):
+            if via == "pickup":
+                lay.entities[a].attrs["net"] = "t/na|t/nb"
+        self.assertEqual(route._filter_chest_taps(self.flat, lay, CAT, g), [])
+        return lay, key
+
+    def test_a_hand_off_a_belt_that_brings_more_is_filtered(self):
+        lay, key = self._on_a_shared_belt()
+        self.assertEqual(lay.entities[key].attrs.get("filter"), "electronic-circuit")
 
     def test_the_filter_reaches_the_blueprint(self):
         from fkcore import codec
-        (key, _f), = list(into(self.r.layout, "t/ca/c0").items())[:1]
-        fields = codec.control_behavior(self.r.layout.entities[key].attrs)
+        lay, key = self._on_a_shared_belt()
+        fields = codec.control_behavior(lay.entities[key].attrs)
         self.assertEqual([f["name"] for f in fields["filters"]], ["electronic-circuit"])
 
     def test_a_belt_of_only_the_chests_item_is_left_alone(self):

@@ -4,6 +4,7 @@
 # Expect: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open, 0
 # unrouted`; `bootstrap net mall/fe: its route needs 68 transport-belt and 5 inserter ...` (the
 # mall's route needs items only the mall makes: stock them first).
+# each product chest asks 6 a minute (rate=0.1/s); the router sizes the makers' hands from it
 fein  = Chest<requester, item=iron-plate, rate=2/s>   @(0, 11)
 cuin  = Chest<requester, item=copper-plate, rate=1/s> @(0, 26)
 gear  = Assembler<recipe=iron-gear-wheel>             @(6, 2)
@@ -12,9 +13,9 @@ ins   = Assembler<recipe=inserter>                    @(20, 10)
 cable = Assembler<recipe=copper-cable>                @(6, 25)
 circ  = Assembler<recipe=electronic-circuit>          @(13, 18)
 pipe  = AsmRow<n=2, recipe=pipe>                      @(6, 33)
-bbox  = Chest<provider, limit=4>                      @(18, 3)
-ibox  = Chest<provider, limit=4>                      @(25, 11)
-pbox  = Chest<provider, limit=4>                      @(14, 34)
+bbox  = Chest<provider, limit=4, rate=0.1/s>          @(18, 3)
+ibox  = Chest<provider, limit=4, rate=0.1/s>          @(25, 11)
+pbox  = Chest<provider, limit=4, rate=0.1/s>          @(14, 34)
 
 net fe:    fein -> gear, circ, belt, ins, pipe
 net cu:    cuin -> cable

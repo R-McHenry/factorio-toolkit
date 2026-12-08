@@ -137,6 +137,7 @@ struct Lane<'a> {
     no_turn: FxHashSet<St>,
     no_jump: FxHashSet<St>, // start states that stay plain belts (a stub's target)
     taken: FxHashSet<T>, // tiles the net rides already: a forward leg does not ride into them
+    fronts: FxHashMap<T, T>, // 0.5.9: the tile ahead of an open end of the tree -> that end's tile
     me: i64,
     phys: &'static Physics,
     belt: f64,
@@ -290,6 +291,15 @@ fn push(
 /// router 5.0): the net is straight, so no state turns and a belt end is met only heading the
 /// way it leaves. The moves are `physics::table()`'s: `fkroute.physics` must have run.
 ///
+/// 0.5.9 (`fronts`, lanesearch's `LaneTree.fronts`): (the tile ahead of an open end of the
+/// tree, that end's tile). The game feeds a belt laid there from that end, so a step lays one
+/// only from the end's own tile (its continuation), and no stub's empty belt and no tunnel's
+/// exit stands there.
+///
+/// 0.5.10 (`alias`, lanesearch's `Hosts.alias`): (goal index, host tiles) the net's own belts
+/// that stand behind a Fixed belt end; a state that entered or rode a host onto one of them
+/// meets that end with its lanes as they are (the net aboard there runs into it).
+///
 /// 0.5.5: where no leg is found and a hit was refused on the way because its path ran over
 /// itself (`tiles_apart`), the answer is an empty path with goal -2 in place of None: the
 /// states that path went through are closed, so another start may still have a leg
@@ -297,7 +307,7 @@ fn push(
 #[pyfunction]
 #[pyo3(signature = (grid, extra, tspan0, tspan1, starts, entries, host_tiles, hops, leaves, goals,
                     targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal,
-                    straight=false))]
+                    straight=false, fronts=Vec::new(), alias=Vec::new()))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn lane_astar<'py>(
     grid: &Bound<'py, NativeGrid>,
@@ -321,6 +331,8 @@ pub fn lane_astar<'py>(
     no_stub: bool,
     tap_goal: &Bound<'py, PyAny>,
     straight: bool,
+    fronts: Vec<(T, T)>,
+    alias: Vec<(usize, Vec<T>)>,
 ) -> PyResult<Option<(Vec<(St, i64)>, i64, f64)>> {
     let goals: Vec<Goal> = goals
         .into_iter()
@@ -334,6 +346,8 @@ pub fn lane_astar<'py>(
             }
         })
         .collect();
+    let alias: FxHashMap<usize, FxHashSet<T>> =
+        alias.into_iter().map(|(i, ts)| (i, ts.into_iter().collect())).collect();
     if targets.iter().any(|&i| i >= goals.len()) {
         return Err(pyo3::exceptions::PyValueError::new_err("targets: out of range"));
     }
@@ -362,6 +376,7 @@ pub fn lane_astar<'py>(
         no_turn: no_turn.into_iter().collect(),
         no_jump: no_jump.into_iter().collect(),
         taken: taken.into_iter().collect(),
+        fronts: fronts.into_iter().collect(),
         me,
         phys,
         belt,
@@ -374,6 +389,12 @@ pub fn lane_astar<'py>(
     let mut entry_tiles: Vec<T> = s.entries.iter().filter(|(_, e)| e.kind == 0).map(|((t, _), _)| *t).collect();
     entry_tiles.sort();
     entry_tiles.dedup();
+    // 0.5.6 (the finish, W11): a host tile is somewhere a leg may be heading too. The
+    // heuristic keeps the belt price per tile (hscale) and takes the nearest of the goals,
+    // the tree's entries and the tiles beside a host, where it took the ride price for every
+    // tile once any host stood (a search with hosts was near enough a flood)
+    let mut host_h: Vec<T> = s.hops.keys().copied().collect();
+    host_h.sort();
     let fixed_tiles: FxHashSet<T> = s
         .goals
         .iter()
@@ -389,6 +410,9 @@ pub fn lane_astar<'py>(
         }
         for t in &entry_tiles {
             best = best.min((x - t.0).abs() + (y - t.1).abs());
+        }
+        for t in &host_h {
+            best = best.min(((x - t.0).abs() + (y - t.1).abs() - 1).max(0));
         }
         if best == i64::MAX { 0.0 } else { best as f64 * s.hscale }
     };
@@ -440,12 +464,17 @@ pub fn lane_astar<'py>(
         for &i in &targets {
             let hit = match s.goals[i] {
                 Goal::Fixed { x: tx, y: ty, edir, need } => {
-                    (x, y) == (tx, ty)
+                    let hit = (x, y) == (tx, ty)
                         && d != (edir + 2).rem_euclid(4)
                         && (ex == 0 || d == edir)
                         && (came != STUB || d == edir)
                         && (!straight || d == edir)
-                        && (lanes_ok(need, l, r, me) || s.meet_hit(need, st, edir, came))
+                        && (lanes_ok(need, l, r, me) || s.meet_hit(need, st, edir, came));
+                    if !hit && (came == ENTER || came == RIDE) && alias.get(&i).is_some_and(|a| a.contains(&(x, y))) {
+                        lanes_ok(need, l, r, me)
+                    } else {
+                        hit
+                    }
                 }
                 Goal::Way { x: tx, y: ty, edir, need } => {
                     (x, y) == (tx, ty) && (edir < 0 || d == edir) && lanes_ok(need, l, r, me)
@@ -542,7 +571,7 @@ pub fn lane_astar<'py>(
                         push(&mut heap, &mut g, &mut parent, ns, st, if e.kind == 0 { ATTACH } else { ENTER }, cost, h);
                     }
                 }
-            } else if !s.blocked(n) {
+            } else if !s.blocked(n) && s.fronts.get(&n).map_or(true, |t| *t == (x, y)) {
                 let step = s.belt + if nd != d { s.turn } else { 0.0 };
                 let cost = gs + step + soft_at(n);
                 let ns = (n.0, n.1, nd, 0, l, r);
@@ -552,7 +581,7 @@ pub fn lane_astar<'py>(
                 for &hn in stubs {
                     let hu = hn as usize;
                     let b = (n.0 - DX[hu], n.1 - DY[hu]);
-                    if s.blocked(b) || fixed_tiles.contains(&b) {
+                    if s.blocked(b) || fixed_tiles.contains(&b) || s.fronts.contains_key(&b) {
                         continue;
                     }
                     if let Some(lanes) = s.merge(VIA_SIDE, nd, hn, 1, (l, r), (EMPTY, EMPTY)) {
@@ -594,9 +623,21 @@ pub fn lane_astar<'py>(
                 // a straight net's tunnel goes down on the tile before what it passes under and
                 // comes up on the tile after, so every tile it can surface on stays for a hand
                 if (seen_block || s.grid.ug_open) && !s.blocked(t)
+                    && !s.fronts.contains_key(&t)
                     && (!straight || (m_blocked && first_blocked))
                 {
-                    let cost = gs + s.ug + soft_at(t);
+                    let mut cost = gs + s.ug + soft_at(t);
+                    // 0.5.7: a tunnel pays for every tile it covers that another net's tunnel
+                    // of its axis covers this round (the tiles in ascending order, as Python
+                    // sums them)
+                    let ss = &s.grid.soft_spans[ax];
+                    if !ss.is_empty() {
+                        let mut span: Vec<T> = (0..=j).map(|q| (x + DX[du] * q, y + DY[du] * q)).collect();
+                        span.sort();
+                        for u in span {
+                            cost += ss.get(&u).copied().unwrap_or(0.0);
+                        }
+                    }
                     let ns = (t.0, t.1, d, 1, l, r);
                     let h = hh(ns.0, ns.1);
                     push(&mut heap, &mut g, &mut parent, ns, st, JUMP, cost, h);

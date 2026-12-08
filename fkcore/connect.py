@@ -925,9 +925,36 @@ def _one_literal(na, nb):
     return len(insts) == 1
 
 
-def _leak(g, a, b, via, table, cat=None):
+def _hand_leaves(g, b, out, table, items, cat):
+    """True where the hand ``b`` leaves the items of every net of ``out`` on the belt it picks
+    from (router 5.0, the finish's W11: a net rides another net's free lane, and that net's
+    hands pick beside it). A hand takes off a belt only what the machine it drops into takes:
+    a net's items stay where that machine has a recipe none of them is an ingredient of. A
+    machine with no recipe (a chest) takes anything; a furnace takes what the game lets a hand
+    put in it whatever its recipe, and a burner any fuel (``Catalog.hand_takes``, the review
+    of 5.0: never-mix); a net whose items the netlist does not name is not judged this way."""
+    if cat is None or g.nodes[b].kind != "inserter":
+        return False
+    into = [k for k, _via in g.succ.get(b, ()) if not g.nodes[k].carrier]
+    if len(into) != 1:
+        return False
+    recipe = g.nodes[into[0]].recipe
+    if not recipe or not cat.has_recipe(recipe):
+        return False
+    takes = cat.hand_takes(g.nodes[into[0]].name, cat.recipe_rates(recipe, 1)[0])
+    for x in out:
+        if x not in table or x not in items:
+            return False
+        mine = {i for ends in items[x] for _k, i in ends if i}
+        if not mine or mine & takes:
+            return False
+    return True
+
+
+def _leak(g, a, b, via, table, cat=None, items=None):
     """The Leak an edge makes, or None. Between two carriers, the items of a net the second one
-    does not carry escape (``ore|fuel`` into a belt of ``ore``: the fuel)."""
+    does not carry escape (``ore|fuel`` into a belt of ``ore``: the fuel); a hand that picks
+    from a belt of two nets takes only what its machine takes (``_hand_leaves``)."""
     na, nb = g.nodes[a], g.nodes[b]
     if na.carrier and nb.carrier and _one_literal(na, nb):
         return None
@@ -944,6 +971,8 @@ def _leak(g, a, b, via, table, cat=None):
             return None     # 2.1.19: into the belt its net ends at, or out of the one it starts
                             # at (a Literal's named belt)
         if via == "pickup":
+            if table is not None and items and _hand_leaves(g, b, out, table, items, cat):
+                return None
             return Leak(out[0], a, b, via, f"{b} ({_net_word(nb)}) picks from {a}")
         return Leak(out[0], a, b, via, f"{a} {_VERB[via]} {b} ({_net_word(nb)})")
     if table is None:
@@ -1176,7 +1205,8 @@ def connect(ents, cat, nets=None, ports=None, modes=True) -> Report:
     if nets is None:
         table.update({n: ends for n, ends in _inferred_fluid(g, fluid, owners).items()})
     leaks = [lk for a, b, via in g.edges()
-             if (lk := _leak(g, a, b, via, None if nets is None else table, cat)) is not None]
+             if (lk := _leak(g, a, b, via, None if nets is None else table, cat, items))
+             is not None]
     leaks += _fluid_leaks(g, owners, None if nets is None else table)
     ug_sides = [(a, b) for a, b, via in g.edges() if via == "ug_sideload"]
     mine_boxes = _boxes_by_key(g)

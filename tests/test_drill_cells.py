@@ -1,5 +1,5 @@
 """3.0, drills in cells: a drill drops its ore on a fixed tile, so the router reaches it by a belt
-over that tile (``steiner.DropSink``), never an inserter, and a cell's through-belt passes it. A
+over that tile (``lanesearch.LaneJob.mines``), never an inserter, and a cell's through-belt passes it. A
 MinerRow whose own belt would leave its cell's frame lays no belt; a row anywhere else keeps it."""
 import os
 import shutil
@@ -82,9 +82,10 @@ class DropsTest(unittest.TestCase):
             rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
             self.assertEqual(rep.nets["o"].status, "connected", wall)
             g = rep.graph
-            # with its drop tile free, no inserter picks from the recycler; taken, one does
-            self.assertEqual(len([a for a, b, via in g.edges()
-                                  if a == "r/m0" and via == "pickup"]), picks, wall)
+            # with its drop tile free, no inserter picks from the recycler; taken, hands do
+            # (as many as its flow asks: the hand options, 5.0 step 2.3; this held "one")
+            self.assertEqual(bool([a for a, b, via in g.edges()
+                                   if a == "r/m0" and via == "pickup"]), bool(picks), wall)
 
     def test_a_drill_s_lane_is_measured(self):
         from fkcore import fkp, lanes

@@ -4,7 +4,7 @@ previous overlapping parts pinned" are valid ways to build a staged base).
 
 One net over three stages, ``a -> b``, then ``a -> b, c``, then ``a, x -> b, c``, two ways:
 
-- **grown**: each build routes what is new into what stands (``route._patch_net``): ``c`` forks
+- **grown**: each build routes what is new into what stands (``route._grow_net``, the lane search over the standing tree): ``c`` forks
   or taps off the standing belt, ``x`` side-loads onto it;
 - **routed once**: the last net routed whole with the later ends ``dnp``: a net of several
   drivers is one lane-state job (``route._lane_job``, was ``_lane_hub``), ``x`` attaches to ``a``'s tree by the lane

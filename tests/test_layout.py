@@ -404,8 +404,10 @@ class CommandTest(unittest.TestCase):
                                         from_out=os.path.join(d, "out"))
         text = "\n".join(lines3)
         self.assertIn("0 fixed", lines3[0], "--from moves the placed instances (as --all)")
-        self.assertIn("  from out/design/layout/nets: 8 of 8 nets routed by the last build; no "
-                      "negotiation record", text)
+        # every build negotiates (router 5.0, W8), so the record is there to seed from
+        self.assertRegex(text, r"  from out/design/layout/nets: 8 of 8 nets routed by the last "
+                               r"build; (\d+ tiles fought over in \d+ negotiation rounds? seed "
+                               r"the price field|no tile fought over)")
         m = re.search(r"real belts (\d+) -> estimated \d+ over 8 nets", text)
         self.assertIsNotNone(m, text)
         real = net_carriers(d, "layout")
@@ -486,15 +488,13 @@ class GroveTest(unittest.TestCase):
 class LoopTest(unittest.TestCase):
     """PLAN-ORGANIC R3, the loop by hand on the mall: round 1 `fk layout --write`, `fk build`;
     round 2 `fk layout --from out --write`, `fk build`. The tool never runs the build. The
-    builds negotiate (FK_NEGOTIATE=1), so the route step writes the pressure record
+    builds negotiate (every build does: router 5.0, W8), so the route step writes the pressure record
     (``out/design/<factory>/pressure.json``) round 2 seeds its price field from; the second build
     has no more carriers than the first."""
 
     def test_two_rounds_do_not_get_worse(self):
         d = tempfile.mkdtemp(prefix="fkloop-")
         self.addCleanup(shutil.rmtree, d, True)
-        os.environ["FK_NEGOTIATE"] = "1"
-        self.addCleanup(os.environ.pop, "FK_NEGOTIATE", None)
         path = stripped_mall(d)
         out = os.path.join(d, "out")
         flat = elaborate_file(path, CAT)

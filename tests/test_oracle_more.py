@@ -197,7 +197,7 @@ class More(unittest.TestCase):
         self.assertAlmostEqual(m["productivity_bonus"], 0.4)
         self.assertEqual(o.inspect(p, "prodt/b/m0")["modules"], {"speed-module-3": 2})
         o.feed(p, asks={"prodt/gout": 10})
-        rows = o.measure(p, 3600, warm=600)
+        rows = o.measure(p, 3600, warm="settle")
         print("\n" + rows.table())
         got = {(r.end, r.item): r.got for r in rows}
         plates, gears = got[("prodt/a/m0", "iron-plate")], got[("prodt/a/m0", "iron-gear-wheel")]

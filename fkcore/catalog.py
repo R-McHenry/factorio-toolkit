@@ -109,6 +109,7 @@ class Catalog:
         self._fluids = None
         self._fluid = fluid or {}
         self._items = None
+        self._hand_extra = {}
 
     # -- construction ---------------------------------------------------------------------
     @classmethod
@@ -316,6 +317,36 @@ class Catalog:
                     free.remove(b)
                 out.append((r["name"], [[b["index"], j + 1] for j in range(len(b["connections"]))]))
         return out
+
+    def hand_takes(self, name, takes):
+        """What a hand puts into a machine of entity ``name`` whose model takes ``takes`` (None:
+        anything), as the game lets it: a furnace has no fixed recipe and takes any item an
+        ingredient of a recipe it crafts (copper ore into the iron furnace, plates into steel),
+        and a burner's fuel slot takes any fuel of its categories (wood into a stone furnace
+        fed coal), each at any quality. The review of 5.0 (never-mix): the router and the leak
+        check judged a furnace by its modelled recipe, and let a rider of another ore past its
+        hand."""
+        if takes is None:
+            return None
+        base = _quality.base(name or "")
+        extra = self._hand_extra.get(base)
+        if extra is None:
+            row = _facts.entity(base)
+            got = set()
+            if row.get("type") == "furnace" or (self._entities.get(base) or {}).get(
+                    "type") == "furnace":
+                cats = set(row.get("crafting_categories") or ("smelting",))
+                for rec in self._recipes.values():
+                    if rec.get("category", "crafting") in cats:
+                        got |= {ing["name"] for ing in rec.get("ingredients") or ()
+                                if ing.get("type") != "fluid"}
+            fuel = row.get("fuel_categories") or (("chemical",) if base in FUEL_USE_W else ())
+            if row.get("burner") or base in FUEL_USE_W:
+                for c in fuel:
+                    got |= set(_facts.fuels(c))
+            extra = frozenset(k for i in got for k in _quality.every(i))
+            self._hand_extra[base] = extra
+        return frozenset(takes) | extra
 
     def is_fluid(self, name) -> bool:
         """A fluid: a recipe names it with ``type: fluid``; water, steam and crude oil also come

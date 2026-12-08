@@ -1,0 +1,18 @@
+# link-legs.fk: a beaconed cable assembler one gap row above the circuit assembler it feeds,
+# open ground east of both. The circuits ask 10.3 cable/s; the three hands that fit between the
+# two machines carry 7.50/s at a hand of 1, so the rest goes by a belt leg beside them (12-07).
+kind Asm3   = Machine<entity=assembling-machine-3, modules=productivity-module-2>
+kind Beacon = Entity<name=beacon, modules=speed-module-2>
+
+b1  = Beacon @(5, 10)
+b2  = Beacon @(5, 13)
+c   = Asm3<recipe=copper-cable> @(10, 10)
+g   = Asm3<recipe=electronic-circuit> @(10, 14)
+cu  = Chest<requester, item=copper-plate, rate=4.16/s> @(9, 6)
+fe  = Chest<requester, item=iron-plate, rate=3.44/s>   @(9, 20)
+box = Chest<provider, limit=8>                         @(13, 20)
+
+net cup: cu -> c
+net fep: fe -> g
+net k:   c -> g
+net out: g -> box

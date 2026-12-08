@@ -35,12 +35,12 @@ class FreshVsNormalTest(unittest.TestCase):
             self.assertGreater(j["entities"], 0, case)
             self.assertEqual(j["cold_vs_warm"], [], case)
 
-    @unittest.expectedFailure
     def test_shape_routes_its_gears_with_the_stores_empty(self):
-        """SPEC U1, a known gap (docs/notes-spec-steps.md): example shape's second step routes
-        net gears only when ``out/frames.json`` holds module m's hull from the build before;
-        with ``out/`` empty the net fails (UNREACHED) against the module's whole frame. The
-        hull store changes the route: the router's (fkcore.hull, the route step)."""
+        """SPEC U1: example shape's second step routes net gears through what module m left
+        free with ``out/`` empty as with it warm. The hull a parent's nets keep out of is the
+        one this build's route laid (``route.settle_hull``), not ``out/frames.json`` from the
+        build before (with the file read, the net failed UNREACHED against m's whole frame
+        on an empty ``out/``)."""
         j = self.run_cases(["example:shape"], "stores")["example:shape"]
         self.assertEqual(j["cold_vs_warm"], [])
 

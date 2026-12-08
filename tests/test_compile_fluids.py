@@ -101,15 +101,28 @@ class FluidUnitsTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         self.assertIn("4 sealed modules", line_of(r, "compile"))
-        self.assertIn("3 laid as a twin", line_of(r, "compile"))
         self.assertTrue(pipes(r.layout, "line/0/g"))
-        # the twins' pipes are the first cell's, moved up a cell each
-        for k in (1, 2, 3):
-            self.assertEqual(carriers(r.layout, "line/0/"), carriers(r.layout, f"line/{k}/", 0, -3 * k))
+        # the cells keyed alike are laid once: the first of a key is routed, every other one
+        # takes its routes, pipes included, moved up a cell each. (The cell the plastic
+        # leaves by is keyed by what comes in on its through belt, 6/s to its own 2: the
+        # finish's target 2, ``lanejob.thru_of``; the three above it are one key.)
+        first = {}
+        for k in range(4):
+            first.setdefault(r.compiled[f"line/{k}"]["key"], k)
+        twins = [k for k in range(4) if first[r.compiled[f"line/{k}"]["key"]] != k]
+        self.assertGreaterEqual(len(twins), 2)
+        self.assertIn(f"{len(twins)} laid as a twin", line_of(r, "compile"))
+        for k in range(4):
+            k0 = first[r.compiled[f"line/{k}"]["key"]]
+            if k == k0:
+                self.assertEqual(r.compiled[f"line/{k}"]["from"], "routed")
+                continue
+            self.assertEqual(r.compiled[f"line/{k}"]["from"], f"twin line/{k0}")
+            self.assertEqual(carriers(r.layout, f"line/{k0}/"),
+                             carriers(r.layout, f"line/{k}/", 0, -3 * (k - k0)))
+            self.assertTrue(pipes(r.layout, f"line/{k}/g"))
             self.assertIn("compiled once", line_of(r, f"routed    line/{k}/g"))
         self.assertEqual(sorted(r.compiled["line/0"]["nets"]), ["line/0/c", "line/0/g", "line/0/p"])
-        self.assertEqual(r.compiled["line/0"]["from"], "routed")
-        self.assertEqual(r.compiled["line/1"]["from"], "twin line/0")
         statuses, checks = connected(flat, r.layout)
         self.assertEqual(set(statuses.values()), {"connected"})
         self.assertEqual(checks, [])
@@ -176,8 +189,14 @@ class FluidUnitsTest(unittest.TestCase):
             self.assertEqual(again.compiled["line/0"]["from"], "standing")
             self.assertEqual(again.compiled["line/0"]["key"], key)   # the key is what it is laid to
             self.assertEqual(again.compiled["line/0"]["stored"], 1)
-            self.assertEqual(again.compiled["line/1"]["stored"], 0)  # the same key, once
-            self.assertIn("1 stored", line_of(again, "compile"))
+            # every key once: the first cell of a key is written, a later one of it is not
+            seen = set()
+            for k in range(4):
+                c = again.compiled[f"line/{k}"]
+                self.assertEqual(c["stored"], 0 if c["key"] in seen else 1, k)
+                seen.add(c["key"])
+            self.assertLess(len(seen), 4)
+            self.assertIn(f"{len(seen)} stored", line_of(again, "compile"))
 
     def test_a_unit_half_standing_takes_the_rest_from_the_store(self):
         with tempfile.TemporaryDirectory() as store:

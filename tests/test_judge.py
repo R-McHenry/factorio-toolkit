@@ -109,19 +109,21 @@ class OneJudge(_Case):
 class Classes(_Case):
     """SPEC J3: a shortfall is reported in one of three classes."""
 
-    #: the chest takes a quarter gear a second, and main's router sizes the plates' hands by
-    #: what the machines then run at, not by what they take at full speed (2/s each)
+    #: nine plates a second on offer, asked of a layout routed for one a second: its hands
+    #: carry less than the machines take at full speed (2/s each). (The router sizes from the
+    #: table, so the layout of SLOW itself carries its asks.)
     SLOW = BASE % ("9", "0.25")
+    THIN = BASE % ("1", "0.25")
 
     def test_unresolved_when_nothing_stated_proves_it(self):
-        _t, j = self.judged(self.SLOW)
+        _t, j = self.judged(self.THIN, self.SLOW)
         self.assertEqual((j.nets["fe"].status, j.nets["fe"].cls), ("short", "unresolved"))
         self.assertEqual([c.code for c in j.checks], ["unresolved"])
-        self.assertIn("g/m1 gets 0.5/s of 2/s iron-plate", j.nets["fe"].why)
+        self.assertRegex(j.nets["fe"].why, r"g/m1 gets [\d.]+/s of 2/s iron-plate")
         self.assertEqual(j.nets["gw"].status, "complete")
 
     def test_limited_by_setting_when_the_build_caps_effort(self):
-        _t, j = self.judged(self.SLOW, capped=["route --hand inserter"])
+        _t, j = self.judged(self.THIN, self.SLOW, capped=["route --hand inserter"])
         self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
         self.assertIn("route --hand inserter", j.nets["fe"].why)
 
@@ -135,7 +137,7 @@ class Classes(_Case):
             self.assertIn("drivers supply", j.nets["gw"].why)
         # and with no stated bound, a cap gives limited, never design-bound
         for capped in ((), ("x",)):
-            _t, j = self.judged(self.SLOW, capped=capped)
+            _t, j = self.judged(self.THIN, self.SLOW, capped=capped)
             self.assertNotEqual(j.nets["fe"].cls, "design-bound")
 
     def test_a_net_not_routed_has_its_reason_and_is_no_error(self):
@@ -159,7 +161,7 @@ class VerdictLine(_Case):
         _t, j = self.judged(FULL)
         self.assertEqual(j.verdict.line, "verdict: complete (2 nets: every net connected, "
                                          "nothing leaking, every ask met)")
-        _t, j = self.judged(BASE % ("9", "0.25"))
+        _t, j = self.judged(BASE % ("1", "0.25"), BASE % ("9", "0.25"))
         self.assertEqual(j.verdict.line, "verdict: short (2 nets: 0 not routed, 0 design-bound, "
                                          "0 limited by setting, 1 unresolved)")
         self.assertEqual((j.verdict.complete, j.verdict.unresolved, j.verdict.nets),

@@ -14,7 +14,7 @@ tiles from belt 0. Three things make one:
 moves as one footprint, straight, through bus turns (nested, the inner belt turning first) and
 over or under what it crosses: each belt goes under only what blocks its own line, with a tunnel
 of its own, and the rest stay on the surface (a crossing that blocks them all is every belt under
-together). A tunnel reaches as far as the fastest underground the ribbon may lay (``_UG``, set by
+together). A tunnel reaches as far as the fastest underground the ribbon may lay (``RouteCtx.ug_tiers``, from
 ``route.route_layout``'s ``ug``: yellow's 5 tiles unless a faster tier is allowed), and each one
 is laid with the slowest tier that reaches it, so the tier pass (``fkcore.tiers``) never gives it
 one that falls short. It starts
@@ -49,13 +49,11 @@ LOOSE = 2.0          # a loose belt's tile costs this much against a ribbon belt
 _HEADS = 4000        # head cross-sections a ribbon with no aligned end may start from, at most
 _LIMIT = 300000      # cross-sections the search looks at, at most
 _NESW = "NESW"
-#: the undergrounds a ribbon may lay, slowest first: [(name, reach)] (``ug_tiers``)
-_UG = (("underground-belt", 5),)
 
 
 def ug_tiers(cat, tier="yellow"):
     """[(underground name, reach)] for every tier up to ``tier`` (a tier name, yellow red blue
-    turbo, or an underground's name), slowest first: what ``_UG`` holds."""
+    turbo, or an underground's name), slowest first: what ``RouteCtx.ug_tiers`` holds."""
     from .tiers import FAMILY, TIERS
     names = FAMILY["underground-belt"]
     top = names.index(tier) if tier in names else TIERS.index(tier)
@@ -63,12 +61,13 @@ def ug_tiers(cat, tier="yellow"):
                  for name in names[:top + 1] if cat.has_entity(name))
 
 
-def _ug_name(dist):
-    """The slowest underground of ``_UG`` that reaches ``dist`` tiles."""
-    for name, reach in _UG:
+def _ug_name(dist, tiers):
+    """The slowest underground of ``tiers`` ([(name, reach)], slowest first) that reaches
+    ``dist`` tiles."""
+    for name, reach in tiers:
         if reach >= dist:
             return name
-    return _UG[-1][0]
+    return tiers[-1][0]
 
 
 @dataclass
@@ -354,9 +353,11 @@ def _flow_line(line, head, reverse):
     return out
 
 
-def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=frozenset()):
+def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=frozenset(), *,
+          ctx):
     """Lay ribbon ``rib``: -> ({net: [carriers]}, {net: report text}, summary) or
-    (None, reason, None)."""
+    (None, reason, None). ``ctx``: the route's settings (``ladder.RouteCtx``: the prices, the
+    underground tiers)."""
     from .route import _Bounded, _ug_spans, _walk
     if rib.skip:
         return None, rib.skip, None
@@ -369,7 +370,7 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
         for j in jobs:
             ends |= set(j.ends())
         base = _ground(cat, ents, frames, js, rib.nets, terrain, avoid) - ends
-        wgrid = _Bounded(base, box, spans)
+        wgrid = _Bounded(base, box, spans, ctx=ctx)
         dwalk = [_walk(wgrid, _seeds(wgrid, j, "in")) for j in jobs]
         cwalk = [_walk(wgrid, _seeds(wgrid, j, "out")) for j in jobs]
         heads, tails = _one(jobs, "in"), _one(jobs, "out")
@@ -402,7 +403,7 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
                         fixed[off[b]] = (tuple(j.starts[0][0]), (j.starts[0][1] + 2) % 4)
                     walks[off[b]] = dwalk[b]
             free = set(open_) | {f[0] for f in fixed if f is not None}
-            grid = _Bounded(base | (ends - free), box, spans)
+            grid = _Bounded(base | (ends - free), box, spans, ctx=ctx)
             if sources is None:
                 sources = _candidates(grid, n, inv, dwalk)
                 if not sources:
@@ -410,7 +411,7 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
                     continue
             own = {f[0]: (o, f[1]) for o, f in enumerate(fixed) if f is not None}
             got = _search(grid, n, sources, fixed, walks, loose=LOOSE, limit=_LIMIT, own=own,
-                          costs={"max_ug": max(r for _n, r in _UG)})
+                          costs=dict(ctx.costs, max_ug=max(r for _n, r in ctx.ug_tiers)))
             if "fail" in got:
                 why = why or got["fail"]
                 continue
@@ -420,7 +421,7 @@ def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=fr
     tries.sort(key=lambda t: (t[0], t[1]))
     for _cost, _i, mode, off, jobs, got in tries:
         laid = _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, avoid,
-                    allow)
+                    allow, ctx=ctx)
         if isinstance(laid, str):
             why = laid
             continue
@@ -452,17 +453,18 @@ def _candidates(grid, n, inv, dwalk):
     return [(s, g0) for g0, s in rows[:_HEADS]]
 
 
-def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, avoid, allow):
+def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, avoid, allow, *,
+         ctx):
     """The search's ribbon as belts, then its loose parts: -> (carriers, texts, summary) or a
     reason."""
-    from .route import NetJob, _route_one
+    from .route import NetJob, _route_one, _settle_leaves as settle
     n = rib.n
     reverse = mode == "reverse"
     body, tiles = {}, set()
     for b in range(n):
         o = off[b]
         flow = _tiered(_flow_line(got["lines"][o], got["start"][2] if reverse else
-                                  got["heads"][o], reverse))
+                                  got["heads"][o], reverse), ctx.ug_tiers)
         for t, _name, _h, _ug in flow:
             if t in tiles:
                 return f"ribbon {rib.name}: its path crosses itself at {t[0]},{t[1]}"
@@ -515,7 +517,21 @@ def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, 
                     sub[f"{q.net}#{m}"] = q
             sub[p.net] = p
             got_p, text = _route_one(cat, p, now2, frames, sub, box, limit, terrain, avoid,
-                                     None, allow)
+                                     None, allow, ctx=ctx)
+            if got_p is not None:
+                # a loose belt ends pointing into no belt of the ribbon: none of its other
+                # belts (the belts of a wide net are one net, so nothing else keeps the last
+                # tile of one belt's way on, beside its consumer, from side-loading what is
+                # left onto the next: the drivers are dealt out no more), and on from the tail
+                # not back into its own. Turned where a turn is clear (``_settle_leaves``);
+                # where none is the route stands and its line says so
+                rest = [e for b2 in range(n) if b2 != b or side == "out" for e in carriers[b2]] \
+                    + [e for m, got_m in laid.items() if order[m][0] != b for e in got_m]
+                turned = settle(cat, got_p, rest, also={e.key for e in rest})
+                if turned is None:
+                    text += "; its last belt runs into a belt of the ribbon (no turn is clear)"
+                else:
+                    got_p = turned
             if got_p is None:
                 why = f"belt {b} ({rib.nets[b]}), {'to the head' if side == 'in' else 'from the tail'}: {text}"
                 ok = False
@@ -555,16 +571,16 @@ def _lay(cat, rib, mode, off, jobs, got, ents, frames, js, box, limit, terrain, 
     return out, texts, _summary(rib, body, off, got, parts, reverse)
 
 
-def _tiered(flow):
-    """``flow`` with each tunnel's two ends named the slowest underground of ``_UG`` that reaches
-    it (a yellow one up to 5 tiles)."""
+def _tiered(flow, tiers):
+    """``flow`` with each tunnel's two ends named the slowest underground of ``tiers`` that
+    reaches it (a yellow one up to 5 tiles)."""
     out, at = list(flow), None
     for i, (t, name, h, ug) in enumerate(out):
         if ug == "in":
             at = i
         elif ug == "out" and at is not None:
             a = out[at][0]
-            pick = _ug_name(abs(t[0] - a[0]) + abs(t[1] - a[1]))
+            pick = _ug_name(abs(t[0] - a[0]) + abs(t[1] - a[1]), tiers)
             out[at] = (a, pick, out[at][2], "in")
             out[i] = (t, pick, h, "out")
             at = None

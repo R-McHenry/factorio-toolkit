@@ -32,7 +32,7 @@ are one group. The rules, from the game:
   nothing;
 - 4.0.33 (the swarm's oil join, heron: "heavy pipes full of water and gas"): what stands in the
   game and is no entity of the layout is on the ground as blocked tiles; the tiles where a pipe
-  would join one of those (``_STANDING``, from ``read-terrain --entities``) take no pipe. A
+  would join one of those (a ``Pass``'s ``standing``, from ``read-terrain --entities``) take no pipe. A
   pipe-to-ground joins only at its open side, so where no pipe may stand beside a foreign
   carrier (a standing one, or another net's) a pair's end may, its open side on its own net's
   tile: a net whose port tile is next to a foreign pipe starts or ends with one. Such ends are
@@ -60,13 +60,12 @@ __all__ = ["route", "reserved", "why_not", "PIPE", "PTG"]
 
 PIPE, PTG = "pipe", "pipe-to-ground"
 #: 3.0 (Rory, 11-02: "the ability to choose material for pipes"): the pipe and pipe-to-ground
-#: this router lays (``route --pipe``, else the pack's ``pipe``); PIPE and PTG stay the kinds
-_LAY = [PIPE, PTG]
-#: 4.0.33: what stands on the ground that is no entity of the layout (``terrain.frame_fluid``,
-#: set by ``route.route_layout`` for its call): (((tile, the standing tile a pipe on it would
-#: join), ...) of the standing pipes, pipe-to-ground and machines, ((tile, direction), ...) of
-#: each standing pipe-to-ground)
-_STANDING = [(), ()]
+#: this router lays are the ``pipe`` a ``Pass`` is made with (``route --pipe``, else the pack's
+#: ``pipe``; the route's settings, ``RouteCtx.pipe``); PIPE and PTG stay the kinds.
+#: 4.0.33: what stands on the ground that is no entity of the layout (``terrain.frame_fluid``)
+#: is a ``Pass``'s ``standing`` (``RouteCtx.standing_pipes``): (((tile, the standing tile a pipe
+#: on it would join), ...) of the standing pipes, pipe-to-ground and machines, ((tile,
+#: direction), ...) of each standing pipe-to-ground)
 
 
 def material(word, cat):
@@ -90,6 +89,9 @@ def material(word, cat):
     raise ValueError(f"route --pipe {word}: no pipe of that name or material in the catalog "
                      "(iron, copper, stone, or an entity such as bob-copper-pipe)")
 _CARRIERS = ("pipe", "pipe-to-ground", "pump")
+#: SPEC U4: what one unit of ``route --group-budget`` buys a failed fluid net in net searches (the
+#: word was seconds until router 5.0; a fluid net of a small unit searches in about 50 ms)
+SEARCHES_A_SECOND = 20
 _STEP = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 _DIR_OF = {v: k for k, v in _STEP.items()}
 _DIRS = (0, 4, 8, 12)
@@ -353,7 +355,7 @@ class _World:
         self.owner, self.ends, self.spans = snap[0], snap[1], snap[2]
 
 
-def _world(flat, lay, cat, nets_all, blocked, box, keep):
+def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
     """The world before any fluid net is routed: every entity, frame and kept tile is blocked;
     the layout's fluid carriers own their tiles; every machine connection tile is reserved for
     the net whose endpoint its box is (None for a box no net uses)."""
@@ -441,7 +443,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep):
     # 4.0.33: the standing carriers that are no entity of the layout: no pipe on a tile where it
     # would join one, and their pipe-to-ground pairs keep their pairing (an end pairs with the
     # nearest one facing it on its line, as in the game)
-    hot, ends = _STANDING
+    hot, ends = standing
     mine = set()                     # a standing carrier the layout holds (a Literal's) is its own
     for e in lay.entities.values():
         if cat.has_fluid_boxes(e.name):
@@ -581,8 +583,12 @@ def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None, heads=N
                         heapq.heappush(heap, (ng + _PER_TILE * hmap.get(n, 0), ng, ns))
             if ex or d != hd:
                 continue                          # a jump starts straight on
-            if (t in first or t in w.reserve) and not (entry and (t, hd) in began):
-                continue                          # and off a machine tile
+            # and off a machine tile; with pair ends, a start tile is a pair's entry, its open
+            # side on its machine (puchain's acid: a belt's undergrounds either side of the
+            # port tile and a belt under it left no pipe a way out)
+            if (t in first or t in w.reserve) and not (
+                    (t, hd) in began and (entry or (relaxed and g == 0.0))):
+                continue
             for k in range(2, reach + 1):
                 n = (t[0] + dx * k, t[1] + dy * k)
                 if not w.inside(n):
@@ -725,16 +731,16 @@ def _grow(w, net, groups, root, mode, reach, limit):
     return placed, None
 
 
-def _entities(net, placed):
+def _entities(net, placed, pipe=(PIPE, PTG)):
     out, count = [], {"p": 0, "g": 0}
     for tile, kind, d in placed:
         x, y = tile[0] + 0.5, tile[1] + 0.5
         if kind == PIPE:
-            out.append(fkpmod.Entity(f"~{net}/p{count['p']}", _LAY[0], x, y, None, {"net": net}))
+            out.append(fkpmod.Entity(f"~{net}/p{count['p']}", pipe[0], x, y, None, {"net": net}))
             count["p"] += 1
         else:
             facing = (d + 8) % 16 if kind == "ug_in" else d       # the open side
-            out.append(fkpmod.Entity(f"~{net}/g{count['g']}", _LAY[1], x, y, facing, {"net": net}))
+            out.append(fkpmod.Entity(f"~{net}/g{count['g']}", pipe[1], x, y, facing, {"net": net}))
             count["g"] += 1
     return out
 
@@ -776,7 +782,8 @@ def _judge(cat, base, extra, flat, net, new, edges=None):
                + (f" and {len(apart) - 1} more" if len(apart) > 1 else "") if apart else ""))
 
 
-def _route_net(w, owners, g, flat, cat, net, ends, base, extra, reach, limit, edges=None):
+def _route_net(w, owners, g, flat, cat, net, ends, base, extra, reach, limit, edges=None,
+               pipe=(PIPE, PTG)):
     """-> (entities, how) or (None, reason)."""
     groups, notes, direct = _groups(net, ends, g, w)
     ports = getattr(flat, "ports", {})
@@ -796,7 +803,7 @@ def _route_net(w, owners, g, flat, cat, net, ends, base, extra, reach, limit, ed
         snap = w.snapshot()
         placed, why = _grow(w, net, groups, root, mode, reach, limit)
         if placed is not None:
-            new = _entities(net, placed)
+            new = _entities(net, placed, pipe)
             why = _judge(cat, base, extra, flat, net, new, edges)
             if why is None:
                 pairs = sum(1 for _t, kind, _d in placed if kind == "ug_in")
@@ -821,7 +828,8 @@ class Pass:
     frame, and the rest in one pass after the belts, as before). ``lay`` holds the machines and
     what stands (kept routes); ``blocked``: terrain tiles; ``box``: the search bounds (default
     the layout); ``jobs``: the belt jobs (``route.jobs``), whose attach tiles stay free of pipes
-    (worked out here when not given).
+    (worked out here when not given). ``pipe``: the (pipe, pipe-to-ground) names laid (default
+    iron); ``standing``: the standing fluid carriers that are no entity of the layout (above).
 
     ``lay(order, ground, budget)`` routes ``order`` (fluid nets) in the world: each in its own
     frame (``net_frames``), once each, and, when one fails, in other orders up to the budget
@@ -832,7 +840,7 @@ class Pass:
     laid elsewhere (a twin's, the store's) in the world the same way."""
 
     def __init__(self, flat, lay, cat, blocked=(), box=None, limit=60000, jobs=None,
-                 region_of=None):
+                 region_of=None, pipe=None, standing=None):
         from . import route as routemod                 # the belt jobs: their attach tiles stay free
         from .expand import frame_shape_of
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
@@ -858,9 +866,11 @@ class Pass:
         self.sealed = set(getattr(flat, "sealed", ()) or ())
         fluid_all = sorted(routemod.fluid_nets(flat, cat))
         self.edges = port_edges(flat, lay, cat)
-        self.reach = int(cat.entity(_LAY[1]).get("max_distance") or 10)
+        self.pipe = tuple(pipe or (PIPE, PTG))
+        self.reach = int(cat.entity(self.pipe[1]).get("max_distance") or 10)
         self.base = list(lay.entities.values())
-        self.w, self.owners, self.g = _world(flat, lay, cat, fluid_all, blocked, self.box, keep)
+        self.w, self.owners, self.g = _world(flat, lay, cat, fluid_all, blocked, self.box, keep,
+                                             tuple(standing or ((), ())))
         self.occ0 = set(self.w.occ)
         self._ends, self._frames_of = {}, {}
 
@@ -937,10 +947,12 @@ class Pass:
 
     def lay(self, order, ground=None, budget=None, which="fluid pass"):
         """Route the fluid nets ``order`` in the world (see the class): -> (added {net: [Entity]},
-        how {net: text}, failed {net: reason}). ``budget``: seconds per net that failed the first
-        pass for passes in another order (3.0, the build script's ``--group-budget``; a pass that
-        would not fit in what is left is not started); None: as many as help."""
-        import time
+        how {net: text}, failed {net: reason}). ``budget``: what each net that failed the first
+        pass buys for passes in another order (3.0, the build script's ``--group-budget``; a pass
+        that would not fit in what is left is not started); None: as many as help. SPEC U4: it
+        is counted in net searches, ``SEARCHES_A_SECOND`` for each unit of it (the word was
+        seconds on a clock until router 5.0, and the same inputs gave another result on a
+        slower machine); a pass costs one search for each net of its order."""
         from . import route as routemod
         w, cat = self.w, self.cat
         ends, failed0 = {}, {}
@@ -963,7 +975,7 @@ class Pass:
         # 2.1.29: retries stop once one routes no more nets than the best before it; each laid
         # every fluid net again, len(order) + 1 times (12+ min on the 20261030-2352 world)
         last = 0
-        took = spent = 0.0
+        took = spent = 0
         left = None                    # 3.0: the retry budget, set by the first pass's failures
         for attempt in range(len(order) + 1):
             if attempt > 1 and best[0][0] <= last:
@@ -973,10 +985,10 @@ class Pass:
                 for net in best[3]:
                     if net in ends:
                         best[3][net] += (f"; not tried again in another order: a fluid pass "
-                                         f"takes {took:.0f} s, past the route's --group-budget")
+                                         f"searches {took} nets, past the route's --group-budget "
+                                         f"({left:.0f} searches)")
                 break
             last = best[0][0] if best else 0
-            t0 = time.monotonic()
             w.restore(_copy(snap0))
             added, how, failed = {}, {}, dict(failed0)
             extra = []
@@ -986,7 +998,8 @@ class Pass:
                 w.occ = self.occ0 | blocked | more | self.region(net)
                 w.box = box
                 got, why = _route_net(w, self.owners, self.g, self.flat, cat, net, ends[net],
-                                      ground, extra, self.reach, self.limit, self.edges)
+                                      ground, extra, self.reach, self.limit, self.edges,
+                                      self.pipe)
                 w.occ, w.box = self.occ0, self.box
                 if got is None:
                     failed[net] = why
@@ -996,11 +1009,11 @@ class Pass:
             score = (len(added), -attempt)
             if best is None or score > best[0]:
                 best = (score, added, how, failed, w.snapshot())
-            took = time.monotonic() - t0
+            took = len(order)
             if attempt:
                 spent += took
             elif budget is not None:
-                left = float(budget) * sum(1 for n in failed if n in ends)
+                left = float(budget) * SEARCHES_A_SECOND * sum(1 for n in failed if n in ends)
             if len(added) == len(order):
                 break
             order = [n for n in order if n in failed] + [n for n in order if n not in failed]
@@ -1019,13 +1032,14 @@ def _copy(snap):
 
 
 def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, jobs=None,
-          region_of=None):
+          region_of=None, pipe=None, standing=None):
     """Route the fluid nets ``nets`` of ``flat`` on ``lay`` (belts already laid). ``blocked``:
     terrain tiles in the factory frame; ``box`` (x0, y0, x1, y1): the search bounds (default:
-    the factory frame). ``budget``: seconds per net that failed the first pass for passes in
-    another order (3.0, the build script's ``--group-budget``; a pass that would not fit in what
+    the factory frame). ``budget``: what each net that failed the first pass buys for passes in
+    another order, in net searches (``Pass.lay``) (3.0, the build script's ``--group-budget``; a pass that would not fit in what
     is left is not started); None: as many as help. -> (added {net: [Entity]}, how {net: text},
     failed {net: reason}). One ``Pass`` over the layout; ``jobs``: the belt jobs when the caller
-    has them; ``region_of``: the footprints' keep-outs (``route._region_ground``)."""
-    return Pass(flat, lay, cat, blocked, box, limit, jobs, region_of).lay(list(nets), None,
-                                                                         budget)
+    has them; ``region_of``: the footprints' keep-outs (``route._region_ground``); ``pipe`` and
+    ``standing``: as ``Pass`` takes them."""
+    return Pass(flat, lay, cat, blocked, box, limit, jobs, region_of, pipe,
+                standing).lay(list(nets), None, budget)

@@ -340,9 +340,14 @@ class PatchPairTest(unittest.TestCase):
         r = self.patched(SMELT.replace("pipes = AsmRow", "ore2  = MinerRow<n=1, resource=iron-ore>"
                                                          "   @(35, 4, rot 2)\npipes = AsmRow")
                          .replace("net ore_:   ore -> smelt", "net ore_:   ore, ore2 -> smelt"))
-        # ore_ is the left lane: its new miner side-loads onto the pair's belt from the left
-        self.assertRegex(r.patched[PAIR], r"^3 -> 1, ore2\.out: \d+ belts.*, side-loaded onto the "
-                                          r"left lane of ~ore_\|fuel/b\d+; (\d+) of \1 carriers kept$")
+        # ore_ is the left lane: its new miner joins ore_'s own belt (before it comes onto the
+        # pair's), or side-loads onto the pair's belt from the left (the finish, W9: the join
+        # is the lane search's, the cheapest that keeps fuel's lane clear; the patcher laid
+        # the second)
+        self.assertRegex(r.patched[PAIR], r"^3 -> 1, ore2\.out: \d+ belts.*, (into the back of "
+                                          r"~ore_\|fuel/lb\d+|side-loaded onto ~ore_\|fuel/lb\d+|"
+                                          r"side-loaded onto the left lane of ~ore_\|fuel/b\d+); "
+                                          r"(\d+) of \2 carriers kept$")
         new = self.new_carriers(r)
         self.assertEqual({e.net for e in new}, {"ore_"})
         self.assertTrue(all(e.key.split("/")[-1].startswith("l") for e in new))
@@ -368,11 +373,16 @@ class PatchPairTest(unittest.TestCase):
                 .replace("coal -> smelt", "coal -> smelt, smelt2"))
         flat = flat_of(text)
         lay, _notes = expand.expand_factory(flat, CAT)
-        with mock.patch.object(route._Patch, "add_consumer", return_value=None):
+        real = route._lane_job
+
+        def no_growth(*a, **kw):          # the lane search finds no way from what stands
+            return (None, "no way") if kw.get("standing") is not None else real(*a, **kw)
+        with mock.patch.object(route, "_lane_job", no_growth):
             r = route.route_layout(flat, lay, CAT, patch=self.old)
         self.assertEqual((r.routed, r.patched, r.again), ([], {}, {}))
         self.assertIn("its standing route is kept as it is", r.failed[PAIR])
-        self.assertIn("no branch from the standing route reaches smelt2.in1", r.failed[PAIR])
+        self.assertIn("the lane search does not join the new end to what stands (no way)",
+                      r.failed[PAIR])
         self.assertEqual(list(self.new_carriers(r)), [])
 
 
