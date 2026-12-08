@@ -417,7 +417,7 @@ def traced(lay, cat, flat, ports=None, lg=None):
 
 
 def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
-    """{(net, end, role): (lane node, foreign items)}: each end of each net (``nets``: these only)
+    """{(net, end, role): (lane node, foreign items, the owners of the carriers they ride in on)}: each end of each net (``nets``: these only)
     where a lane the end uses carries an item its net does not (5.0.1, Rory 12-08: "put nets
     where they go"). Physics and the source only, never the ``net=`` labels a router wrote:
     - a port end: the lane the port declares for the end's item, at the belt on the net's side
@@ -496,9 +496,30 @@ def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
             for node, allowed in checks:
                 extra = frozenset(have.get(node, ())) - allowed
                 if extra:
-                    out[(name, end, role)] = (node, extra)
+                    out[(name, end, role)] = (node, extra, _came_from(lg, have, node, extra))
                     break
     return out
+
+
+def _came_from(lg, have, node, extra):
+    """The carriers the ``extra`` items ride on to reach ``node``: upstream along every lane
+    that holds them, back to where they are made or come in. -> (owner key prefix, lane) of
+    those carriers (each once, nearest first), so a caller can find the route that put them
+    there."""
+    owners, seen, todo = [], {node}, [node]
+    while todo:
+        n = todo.pop(0)
+        for ed in lg.inn.get(n, ()):
+            src = ed.src
+            if src in seen or not (extra & frozenset(have.get(src, ()))):
+                continue
+            seen.add(src)
+            todo.append(src)
+            if lg.nodes[src].kind in ("lane", "splitter"):
+                own = (src[0].rsplit("/", 1)[0] + "/", src[1])
+                if own not in owners:
+                    owners.append(own)
+    return tuple(owners)
 
 
 def foreign_text(name, end, role, node, extra):

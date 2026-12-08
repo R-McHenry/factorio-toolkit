@@ -1696,7 +1696,7 @@ def s_route(ctx, args):
         if r.kept:
             from . import lanes as lanesmod
             pe = expand.port_edges(flat, r.layout, ctx.cat) if flat.ports else None
-            for (n, end, role), (node, extra) in sorted(lanesmod.foreign_ends(
+            for (n, end, role), (node, extra, _via) in sorted(lanesmod.foreign_ends(
                     r.layout, ctx.cat, flat, pe).items()):
                 e = r.layout.entities.get(node[0])
                 own = e.owner[1:] if e is not None and e.owner.startswith("~") else None

@@ -2465,11 +2465,26 @@ def _judge(flat, lay, cat, mine, js):
         if "inserter" in e.name and e.owner.startswith("~"):
             seen.entities[k] = dataclasses.replace(e, attrs=dict(e.attrs))   # the copy's own
     _filter_loads(flat, seen, cat)
-    for (n, end, role), (node, extra) in sorted(lanesmod.foreign_ends(
+    for (n, end, role), (node, extra, via) in sorted(lanesmod.foreign_ends(
             seen, cat, flat, _ports(flat)).items()):
-        a = owner_net(node[0])
-        b = n if n in mine else None
-        blame = b if b is not None and (a is None or mine.index(b) > mine.index(a)) else a
+        # where the item crosses onto a lane it is foreign on: upstream (nearest first) past the
+        # carriers it is foreign on too, to the first whose own net carries it. The latest of
+        # the routes at that crossing (that one, the ones it is foreign on, the end's net) is at
+        # fault, as for a SPILL: a feed that lands its item on another net's lane of a port,
+        # or a net laid onto a belt that carries another's leftovers
+        foreign_on = [owner_net(node[0])]
+        for o, ln in via:
+            name = o[1:-1] if o.startswith("~") else None
+            lanes_ = fkpmod.net_lanes(name) if name else None
+            on = (lanes_[ln] if lanes_ and ln in lanes_ else fkpmod.net_names(name)) \
+                if name else []
+            carried = set().union(*[set(flat.nets[x].items) for x in on if x in flat.nets])
+            if name and extra <= carried:
+                foreign_on.append(name if name in mine else None)       # the crossing
+                break
+            foreign_on.append(name if name in mine else None)
+        found = [x for x in foreign_on + [n if n in mine else None] if x is not None]
+        blame = max(found, key=mine.index) if found else None
         if blame is None or blame in out:
             continue
         tiles = set(g.nodes[node[0]].tiles) if node[0] in g.nodes else set()

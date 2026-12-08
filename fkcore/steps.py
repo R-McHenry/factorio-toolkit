@@ -1866,7 +1866,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     # not carry is short for that net (a route the router did not lay: held, manual, seeded or
     # patched; the router lays none). The one report of it: report_checks' LANE-MIX is gone
     mixed = {}
-    for (n, end, role), (node, extra) in sorted(lanesmod.foreign_ends(
+    for (n, end, role), (node, extra, _via) in sorted(lanesmod.foreign_ends(
             layout, cat, flat, ports_at, nets=list(table.nets)).items()):
         mixed.setdefault(n, "a foreign item on its lane: "
                          + lanesmod.foreign_text(n, end, role, node, extra))

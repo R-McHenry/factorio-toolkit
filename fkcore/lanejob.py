@@ -443,6 +443,24 @@ def _asked(cat, job, ctx, delta, flip, standing=None, straight=False):
     elif paired:
         left, right = members[0][1], members[1][1]
         need, nets, ids = (A_, B_), [left.net, right.net], {A_, B_}
+        puts_on = [bool(p.sources or [s for s in p.starts if s not in together])
+                   for p in (left, right)]
+        if puts_on[0] and not puts_on[1]:
+            # the right net puts nothing on (only its consumers and the port): no tree of its
+            # own; it rides on the left net's tree from the paired start, its id the right
+            # lane's token there
+            nets, ids = [left.net], {A_}
+            starts.pop(B_, None)
+            sources.pop(B_, None)
+        elif puts_on[1] and not puts_on[0]:
+            # only the right net's makers put items on: its tree holds the paired start (id 1,
+            # the left net the token 2 on the left lane), so a maker's drop roots on it at the
+            # lane that holds its net, as one net's drivers join one tree
+            right_rows = sources.get(B_, [])
+            nets, ids, need = [right.net], {A_}, (B_, A_)
+            starts = {A_: [(t, h, (B_, A_)) for t, h in together]
+                      + [(t, h, (A_, A_)) for t, h in right.starts if (t, h) not in together]}
+            sources = {A_: right_rows}
         alone = getattr(job, "alone", None) or {}
         cons = routemod._replace(
             cons, goals=_once(list(cons.goals) + list(left.goals) + list(right.goals),
@@ -497,7 +515,8 @@ def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=(), 
             return [], "no belt goal or tap"
         # a paired pair's left net holds the port: it goes first, the right one's makers drop
         # onto its tree
-        for order in ([(A_,)] if one else [(A_, B_)] if k == "paired" else [(A_, B_), (B_, A_)]):
+        for order in ([(A_,)] if one or len(lj.nets) == 1 else [(A_, B_)] if k == "paired"
+                      else [(A_, B_), (B_, A_)]):
             for hub in meets:
                 goals = list(lj.goals)
                 if hub is not None:
