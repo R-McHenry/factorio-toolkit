@@ -144,9 +144,11 @@ With 60 s windows, `feed` defaults:
 | LubeT, lout at a rate of 8 | 4 | 180 s after ready | 2 s | 8.000 in and out |
 
 The smelter stack takes 34 minutes of game time to settle, which is why it failed at the
-default warm and passed at 2,400 s. Its settled window still shows box2 above its rate (2.583):
-the capped sink's buffer (7 items) is still filling at 5 items a window, within the 1% + one item
-test between windows. Settling is window-to-window; a slow drift under the tolerance passes it.
+default warm and passed at 2,400 s. Its settled window shows box2 at 2.583 and box3 at 2.417:
+a capped sink removes at most 2.5/s, so the difference is in what the chests hold (each can hold
+7 items above its pad), so box2's would have risen by 5 items in the window and box3's fallen by
+5; their sum is the stack's 7.5. (A reading of the rows, not checked with `inspect`.) Settling is window-to-window; a swing like this, or a slow drift under the
+tolerance, passes it.
 A 40-tile belt from empty (test) settles at its fifth 10 s window, 15/s.
 
 **For SPEC O4:** "tick count" alone does not fix a result when warm-up is chosen by settling;
