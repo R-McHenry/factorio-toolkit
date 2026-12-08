@@ -2075,6 +2075,8 @@ def _sim(a, cat):
             spectate = "--spectate" in rest
             names = [w for w in rest if w != "--spectate"]
             print(s.start(names[0] if names else "start", spectate=spectate))
+            for line in simmod.stock_for_design(s):
+                print(line)
         elif v == "stop":
             # 4.0.13: a running play is ended first, and the planner stays up where it stopped
             if not pb.stop(say):
