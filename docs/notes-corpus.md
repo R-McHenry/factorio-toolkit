@@ -227,16 +227,16 @@ written into the world by `standin.feed`). Rates: the plan's product rate, the i
 | bay_rfbay | bay-rfbay | 0.87 (0.39) | 0.87; lube fails | waits: fluids |
 | bay_pmbay | bay-pmbay | 1.51 (0.69) | 1.18 (0.54) | waits: fluid |
 | bay_efbay | bay-efbay | 0.73 (0.33) | 0.34 (0.15) | waits: fluid |
-| redchain | chain-redchain | 8.80 of 8.33: met | 5.77 (0.69) | tried: `feed` raised on `~redchain/fe/s0.in.right` |
-| grnchain | chain-grnchain | 7.51 (0.90) | 3.56 (0.43) | waits |
-| bluchain | chain-bluchain | 2.21 (0.53) | 2.21 | waits: fluid |
-| purchain | chain-purchain | 0.71 (0.34) | 0.71 | waits |
-| yelchain | chain-yelchain | 6.44 (0.77) | 6.44 | waits |
-| puchain | chain-puchain | 0.00 | 0.00; green3/plastic fail | waits: fluids |
-| rfchain | chain-rfchain | 0.87 (0.39) | 0.87; lube fails | waits: fluids |
-| pmchain | chain-pmchain | 0.76 (0.69) | 0.59 | waits: fluid |
-| engmod | mod-engmod | 0.89 each of 1.68 (0.53) | 0.89 | waits |
-| redmod | mod-redmod | r_a 3.20, r_b 2.08 of 2.52 | r_a 2.57, r_b 2.08 | waits: fluid |
+| redchain | chain-redchain | 8.80 of 8.33: met | 5.77 (0.69) | **8.333: met, but did not settle in 2 h** |
+| grnchain | chain-grnchain | 7.51 (0.90) | 3.56 (0.43) | 7.25 (0.87), not settled |
+| bluchain | chain-bluchain | 2.21 (0.53) | 2.21 | 0.00: port `sulfur_in` not fed (oracle: "no belt end of the layout at the port's edge (104, 64)"); census: 12 assemblers short of an ingredient, 34 full output |
+| purchain | chain-purchain | 0.71 (0.34) | 0.71 | 1.15 (0.55), not settled; hub items EF and PM taken at 0.20/s each |
+| yelchain | chain-yelchain | 6.44 (0.77) | 6.44 | 6.53 (0.78), not settled: judge and game agree |
+| puchain | chain-puchain | 0.00 (C5 fault 6) | 0.00; green3/plastic fail | **2.25: met, but did not settle in 2 h** (fluid ports fed) |
+| rfchain | chain-rfchain | 0.87 (0.39) | 0.87; lube fails | 0.87 (0.39), not settled: agree |
+| pmchain | chain-pmchain | 0.76 (0.69) | 0.59 | 0.74 (0.67), not settled: agree |
+| engmod | mod-engmod | 0.89 each of 1.68 (0.53) | 0.89 | eng_a 1.47, eng_b 1.22 (0.87, 0.72), not settled |
+| redmod | mod-redmod | r_a 3.20, r_b 2.08 of 2.52 | r_a 2.57, r_b 2.08 | r_a met, r_b 2.07 (0.82), not settled |
 | bay_acidbay, bay_grncbay, bay_oilbay, bay_plasbay, bay_redcbay, bay_steelbay, bay_sulfbay | none | - | - | rates not derivable: not in MEGABASE-PLAN's table; `bays/*.json` notes give only measured or "~" figures (acid 3.1 barrels/s measured, sulfur 14.4 measured, oil 5.1 + 0.47 measured, plastic "~12/s per chain", red circuits "~6.9/s each", steel "~5/s each", green circuits none) |
 | acidmod, grncmod, oilmod, plasmod, steelmod, sulfmod | none | - | - | the same: components of the key-material bays; oilmod also has no `lab_feed.fkp` |
 | efchain | none | - | - | no lab build alone (only inside bay_efbay) |
@@ -244,7 +244,8 @@ written into the world by `standin.feed`). Rates: the plan's product rate, the i
 The judged figures are of the lab's own layouts by today's judge; several are far under the
 plan (purple 0.34, EF 0.33, RF 0.39) and the lab measured some of these chains short too
 (MEGABASE-PLAN section 3: purple 0.9/s ramping, blue 3.0/s before fixes). PU at 0.00 offline
-(the lab measured 4.8/s) is a judge limit: its chain's fluid-fed machines, not checked further.
+(the lab measured 4.8/s) is a judge fault: the Buffer `puchain/pick` (C5 fault 6); the oracle measures
+the PU chain at its 2.25/s.
 
 Rates worth the lead's eye: LDS takes the plan's current 3.4/s (section 1: the built bay measured
 3.7/s against the 6.7/s first wanted, then the plan went to four bays at 3.4). The PU and LDS
@@ -253,13 +254,25 @@ copper need of the furnaces each port feeds (P1: a sole driver supplies its net'
 33.2 : 14.4, LDS 32.7 : 15.9. EF needs 100 iron ore/s a bay by the plan: more than its two
 express ore belts carry (90/s).
 
-**Oracle blockers for the bays (for the oracle agent, not patched here):**
-- `feed` treats an open belt end inside the layout as a driver end and raises: `chain-redchain`,
-  `~redchain/fe/s0.in.right: no item to supply; pass item=` (a splitter half inside the chain that
-  nothing feeds). It should not be an end at all when the design's ports are given (the Flat).
-- Two-item ports (`grncbay`, `oilbay`, `steelbay` outs) are not fed yet.
-- The force: these layouts were sized for hands 4/12 (recorded in `build.json`; `admit` passes
-  `hands=`); belt stacking of the lab force is not recorded anywhere (1 assumed).
+**Chains and mods in the oracle** (`7dd5607`, research all: hands 4/12, belt stack 4; derived
+drivers free, consumers capped, `warm="settle"` with 60 s windows up to 2 game hours): none
+admitted. Two meet their asks but never settle (redchain 8.333, puchain 2.25); the others are
+short where the judge already said so (yel, rf, pm agree within 5%), so for these chains the
+judge and the game agree except at PU (fault 6). Wall time 17 min for the ten.
+
+**Oracle findings for the oracle agent (not patched here):**
+- **`settle` never settles a machine design.** It compares every row, and a machine row
+  (crafts per window) jitters by more than 1% between 60 s windows: 8 of 10 chains ran the full 120
+  windows unsettled, including redchain whose one consumer end read 8.333 throughout. Settling on
+  the asked ends only (consumer and driver rows of the asks) would end it.
+- **`settle` can stop on a plateau** (32to32 c0, above).
+- **A port with no belt end at its edge is not fed**: bluchain's `sulfur_in`, `sulfur | sulfur`
+  at (104, 64). The lab fed it; the oracle lists it as "no belt end of the layout at the port's
+  edge". Needs a look at where the lab's layout puts that belt.
+- Fixed since: internal open belt ends (`7dd5607`); fluid ports (`42d4d2c`).
+- Two-item ports are not fed yet (none in the corpus's entries).
+- The force: layouts sized for hands 4/12 run at `research="all"` (hands 4/12, belt stack 4).
+  No corpus layout has a stack inserter, so belt stacking does not change any of them.
 
 ## SPEC ambiguities met
 
