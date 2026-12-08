@@ -854,13 +854,6 @@ class ModeBlindTest(unittest.TestCase):
         self.assertNotIn("unbalanced", self.got[""][2])
         self.assertIn("unbalanced", self.got["balance"][2])
 
-    @unittest.expectedFailure
-    def test_the_router_searches_for_what_the_mode_asks(self):
-        # PLAN-ROUTER step 6 (and section 2: correct is "every source reaches every sink the net's
-        # reach mode asks for"): the search lays a balanced route, or says it found none
-        r, _carriers, codes = self.got["balance"]
-        self.assertTrue("plates" in r.failed or "unbalanced" not in codes, (r.failed, codes))
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -258,5 +258,25 @@ class HoldAndSkipTest(Case):
         self.assertEqual(places(rec), before)
 
 
+class SeedNotCompletedTest(unittest.TestCase):
+    def test_a_seed_the_router_cannot_complete_is_reported_not_raised(self):
+        """SPEC S5, S3, R2: a held or seeded piece walled in where no belt can reach it: the
+        route step says why the net could not be laid through it, as a failed net, and raises
+        nothing."""
+        from fkcore import expand, lang, route
+        from fkcore.elaborate import elaborate
+        src = ("fe = Chest<requester, item=iron-plate, rate=2/s> @(0, 5)\n"
+               "g  = Assembler<recipe=iron-gear-wheel> @(26, 4)\n"
+               "net fe_: fe -> g\n")
+        f = lang.parse(src, "t.fk")
+        flat = elaborate(f, dict(f.modules), CAT, "t")
+        lay, _notes = expand.expand_factory(flat, CAT)
+        seed = fkp.Entity("~fe_/b0", "transport-belt", 15.5, 12.5, 4, {"net": "fe_"})
+        r = route.route_layout(flat, lay, CAT, seeds={"fe_": [seed]},
+                               blocked={(14, 12), (16, 12), (15, 11), (15, 13)})
+        self.assertIn("through your seed", r.failed["fe_"])
+        self.assertTrue(any(ln.startswith("FAILED    fe_: through your seed") for ln in r.lines))
+
+
 if __name__ == "__main__":
     unittest.main()
