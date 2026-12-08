@@ -195,8 +195,8 @@ class SmeltTest(unittest.TestCase):
         self.assertIn("0 changed", code.text("hands"))
 
     def test_a_named_hand_is_left_alone(self):
-        """SPEC R4: a hand the designer names on their own row is honoured (not a single machine's:
-        that half of R4 is a listed gap)."""
+        """SPEC R4: a hand the designer names on their own row is honoured (a single machine's:
+        ``SingleMachineTest``)."""
         code, ctx = Codebase(self, SMELT.format(extra=", inserter=fast-inserter"), KIT).run()
         self.assertEqual(code, 0)
         row_hands = {e.name for e in ctx.layouts["gear"].entities.values()
@@ -292,6 +292,44 @@ class LiteralTest(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertIn("fast-inserter", hands_in(ctx.layouts["gear"]))   # the Literal's own
         self.assertIn("0 changed", code.text("hands"))
+
+
+class SingleMachineTest(unittest.TestCase):
+    """SPEC R4: ``inserter=`` on a single machine names the hand at each of its ends."""
+    SRC = ("src = Chest<requester, item=iron-plate, rate=1/s> @(0, 0)\n"
+           "gm  = Assembler<recipe=iron-gear-wheel{x}> @(20, 6)\n"
+           "box = Chest<provider> @(40, 0)\n"
+           "net a: src -> gm\nnet b: gm -> box\n")
+
+    def build(self, extra):
+        from fkcore import expand, lang, lanes, route, steps
+        from fkcore.elaborate import elaborate
+        f = lang.parse(self.SRC.format(x=extra), "t.fk")
+        flat = elaborate(f, dict(f.modules), CAT, "t")
+        lay, _notes = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT)
+        got = steps.hands({"t": r.layout}, {"t": flat}, CAT, mode="minimize")
+        lay = got.layouts["t"]
+        g = lanes.build(lay, CAT).graph
+        own = {k for k, e in lay.entities.items() if e.owner == "gm"}
+        at = {k for k, n in g.nodes.items() if n.kind == "inserter" and own & (
+            {d for d, _v in g.succ.get(k, ())} | {a for a, o in g.succ.items()
+                                                 for b, _v in o if b == k})}
+        return lay, at, got
+
+    def test_its_short_hands_are_the_named_one_and_its_long_ones_are_said(self):
+        lay, at, got = self.build(", inserter=bulk-inserter")
+        short = {k for k in at if REACH.get(lay.entities[k].name, 1) == 1}
+        longs = at - short
+        self.assertTrue(short, "no short hand at the machine to name")
+        self.assertEqual({lay.entities[k].name for k in short}, {"bulk-inserter"})
+        said = [c.msg for c in got.checks if c.code == "named-hand"]
+        self.assertEqual(len(said), len(longs), said)
+        for k in longs:
+            self.assertTrue(any(k in m for m in said), (k, said))
+        # minimize alone lays the lowest rung that carries 1/s there: the name is what moved it
+        plain, at0, _g = self.build("")
+        self.assertNotIn("bulk-inserter", {plain.entities[k].name for k in at0})
 
 
 if __name__ == "__main__":

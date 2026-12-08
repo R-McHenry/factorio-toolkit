@@ -2145,6 +2145,9 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
     for factory, lay in list(layouts.items()):
         flat = flats[factory]
         table = (tables or {}).get(factory) or asks(flat, cat)
+        lay, named, nlines, nchecks = _named_machine_hands(factory, flat, lay, cat)
+        fixed |= set(named)
+        checks += nchecks
         new, hlines, ch = handsmod.assign(lay, flat, cat, previous.get(factory), mode,
                                           allow, hand, bulk_hand, downgrade, fixed, buildable,
                                           model=_model(models, factory, flat),
@@ -2152,10 +2155,65 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
                                           required=table_required(flat, lay, cat, table, hand=hand,
                                                                   bulk_hand=bulk_hand))
         out[factory] = new
-        changed[factory] = ch
-        lines += [f"{factory}: {hlines[0]}"] + hlines[1:]
+        changed[factory] = {**named, **ch}
+        lines += [f"{factory}: {hlines[0]}"] + hlines[1:] + nlines
         checks += _invariant_checks(factory, fkp.invariants(new, cat))
     return Laid(out, lines + ([note] if note is not None else []), checks, changed)
+
+
+def _named_machine_hands(factory, flat, lay, cat):
+    """SPEC R4 for a single machine: ``inserter=`` on a machine that is not a row names the
+    hand at each of its ends. Its hands are taps the router lays; each short one becomes the
+    named inserter and is the design's from then on (the ``hands`` step leaves it). A long-handed
+    one is the router's geometry (it reaches two tiles; renamed, it would reach nothing) and stays,
+    with a ``named-hand`` finding. -> (layout, {key: (old, new)}, report lines, checks)."""
+    from . import lanes as lanesmod
+    want = {}
+    for path, inst in flat.insts.items():
+        name = (getattr(inst, "kparams", None) or inst.params).get("inserter")
+        if name is None or availmod.is_any(name) or inst.kind == "Literal" \
+                or path not in lay.insts and not any(e.owner == path for e in lay.entities.values()):
+            continue
+        own = {k for k, e in lay.entities.items() if e.owner == path}
+        if any(cat.kind(lay.entities[k].name) == "inserter" for k in own if cat.has_entity(
+                lay.entities[k].name)):
+            continue                    # a row lays its own hands (``_fixed_hands`` keeps them)
+        want[path] = (name, own)
+    if not want:
+        return lay, {}, [], []
+    g = lanesmod.build(lay, cat).graph
+    near = {}
+    for k, node in g.nodes.items():
+        if node.kind != "inserter" or not k.startswith("~"):
+            continue
+        ends = {d for d, _v in g.succ.get(k, ())} | {a for a, outs in g.succ.items()
+                                                     for b, _v in outs if b == k}
+        for path, (name, own) in want.items():
+            if ends & own:
+                near[k] = (path, name)
+    new, named, lines, checks = lay.copy(), {}, [], []
+    for k, (path, name) in sorted(near.items()):
+        e = lay.entities[k]
+        if e.name == name:
+            named[k] = (e.name, e.name)
+            continue
+        if _reach_of(e.name) != _reach_of(name):
+            checks.append(Check("named-hand", f"{factory} {path}",
+                                f"{path} names {name}; its hand {k} is a {e.name}, the router's "
+                                f"geometry (it reaches {_reach_of(e.name)} tiles), and "
+                                "stays"))
+            continue
+        new.entities[k] = dataclasses.replace(e, name=name)
+        named[k] = (e.name, name)
+    if named:
+        lines.append(f"  {len(named)} hands at machines that name theirs (inserter=): "
+                     + ", ".join(f"{k} {v[1]}" for k, v in sorted(named.items())))
+    return new, named, lines, checks
+
+
+def _reach_of(name):
+    """The tiles an inserter reaches: 2 for a long-handed one, else 1."""
+    return 2 if "long-handed" in name else 1
 
 
 def tier(layouts, flats, cat, *, mode="minimize", allow=("yellow",), budgets=None, hand=1,
