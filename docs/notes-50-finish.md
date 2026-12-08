@@ -4443,3 +4443,25 @@ The stone net stays design-bound by its 1x1 requester chest (3.77/s of 15) befor
 no judged rate moves. The cost is one more search for a net whose machine both searches left
 short with long hands among its options; whether a bench job reaches it was not
 counted (its carriers and results are the same on every job).
+
+## Fixes after test round 2: Bench jobs not routed (none)
+
+No code changed. The group names no failing job, and none reproduces on f926fa2 (ROUTER
+5.0-w16.25, fkroute 0.5.10): `route_bench --short` routes and connects 20/20, 14/20 at full
+rate, 3.8 s of a 105 s budget. The 6 jobs short of full rate (alongside, green_cell,
+mall_cell, sink_bound, corridor_bound, hourglass) are throughput shortfalls with 6
+design-bound roots and 0 router-bound roots, as at dffb322; the bench does not count them as
+failures. hourglass's line reads "router-bound: lane ~plates/b9.L carries 7.50/s of 14.00"
+with "ladder: design: rung 2 (lanes) is off", and the summary counts it design-bound; that
+is the same as in round 1 and is not this job.
+
+No review finding is about bench jobs not routed (the bench-related ones are the ladder
+judge, test_balance outside ROUTER_GLOBS, the kernel version pin and routing time, each
+another job's).
+
+| | before (f926fa2) | after |
+|---|---|---|
+| route_bench --short routed and connected | 20/20 | the same, no change made |
+| at full rate | 14/20 | the same |
+| root shortfalls | 6 design-bound, 0 router-bound | the same |
+| carriers per job | 21 37 37 27 18 14 49 4 15 42 33 43 159 191 194 188 185 23 128 76 | the same |
