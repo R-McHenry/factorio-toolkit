@@ -826,7 +826,7 @@ main moves the plan replays stage by stage, and a conflict comes back with marke
 
 Every designed entity in the area gets a verdict: `ok`; `ghost` (robots on their way); `ghost
 SHORT` (the network holds none of the item); `ghost needs-research` (`fk tech ITEM` says which);
-`not-placed`; `dnp`, `dnp-standing`; `other-entity`; `settings-changed` (`re-laid` for a belt,
+`not-placed`; `dnp` (a built thing on a DNP piece is `unowned`: the apply takes it up); `other-entity`; `settings-changed` (`re-laid` for a belt,
 underground, splitter, inserter, pipe-to-ground, pump or drill standing turned: the next build
 lays it again); `UNPAIRED` (an underground with no partner); `other-item` (a belt or pipe holds an
 item its net doesn't; `fk fresh AREA` takes those up). Anything the design doesn't explain is
