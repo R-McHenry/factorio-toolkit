@@ -311,6 +311,19 @@ class Layouts(unittest.TestCase):
         m = o.measure(p, 600, warm="settle", settle_max=600)
         self.assertEqual((m.windows, m.settled), (1, False))
 
+    def test_feed_skips_ends_it_cannot_feed(self):
+        """An end with no item to know is not fed and does not stop feed: a belt line with no
+        item named leaves its tail ``open=False`` with a reason. asks rows may be dicts with a
+        ``rate`` key, and None means intermittent at a consumer."""
+        o = self.o
+        p = o.place(belt_line(), at=(256, 64))
+        self.assertEqual(o.feed(p, asks={"~iron/b9.out": {"rate": None}}), {})
+        tail = p.ends["~iron/b0.in"]
+        self.assertEqual((tail.open, tail.why[:15]), (False, "no item known t"))
+        q = o.place(belt_line(), at=(256, 72))
+        modes = o.feed(q, items="iron-plate", asks={"~iron/b9.out": {"rate": 6}})
+        self.assertEqual(modes["~iron/b9.out"], "cap 6/s")
+
     def test_sealed_module_ports(self):
         """Port ends: with the Flat, a sealed module's open ports are named by their port key
         (``geart/pin``, ``geart/gout``) and fed at the edge (standin.feeds' tiles). GearT's
