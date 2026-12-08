@@ -3741,3 +3741,100 @@ d14133c as well.
 - Main still routes these designs about 10 to 25 times faster: the f4 set takes 80 s against
   7 s. That is empirical[5].
 - The stem of one belt can still happen on a seeded tree, where no lead is tried.
+
+## Review job: taps ahead of the machine that needs the item
+
+Finding empirical[6]: at 617c0c7 more nets ended at zero rate than on main, because an open chest
+or a hungrier machine was tapped ahead of the machine that needed the item. The review counted
+19 designs with a zero main did not have, against 8 the other way (184 fuzz designs, f1 to f4).
+
+**Does it still reproduce at d8cfa88?** The count does not. The cause does.
+
+- Over the same four fuzz sets (186 designs both routed), d8cfa88 has 108 nets at zero; main
+  971f768 has 161. Designs with a zero only here: 7. Designs with a zero only on main: 27. The
+  review's headline, more zeros than main, no longer holds. Earlier jobs on this branch moved it.
+- z1_14, the review's example, no longer leaves the circuit assembler at zero (m5 gets 0.97 of
+  0.89 circuits). It is still short of main elsewhere (a too-thin iron hand).
+- z4_0 still reproduces the mechanism. m6 (inserters into an open chest) sits ahead of m8 (belts
+  into an open chest) on the gear net. m6 takes 0.8 gears where 0.5 is asked, m8 gets 0.1 of
+  0.5, and x_transp gets 0.2 of 1.0. The route reads "design: upstream share".
+- The judge has an open chest take its ask, not all that passes (a chest tapped ahead of a gear
+  assembler left the assembler full). The machines that take more than they are asked are the
+  ones whose output drains to an open chest.
+
+**What the order should be.** The plan says each end asks what the design's rates give it.
+On one belt, a machine upstream takes what it can: its ask, plus whatever its output lets it
+take beyond that. Take A ahead of B, with the drivers bringing both asks. B is short by exactly
+what A can take above its ask. So the tree meets a net's machines in rising "over", the amount
+each can take above its ask: one that takes only its ask first, an open chest last. Equal overs
+cannot be helped by the order. Whichever is ahead leaves the others short (z2_29: three iron
+users, each able to take 0.67/s more, from a 1/s source).
+
+**What was built.**
+
+- Part 1 (cb6590c):
+  - `route._over_asks` gives each consumer end's over: need times (the rate with every net's
+    supply unlimited, `routed.sizing_model`, minus the design model's rate). An open chest's
+    over is INF; a rate= chest's is 0.
+  - It is kept on `RouteCtx.over` and on each lane-search `Tap.over`.
+  - It is in the compile key as "takes more", relative to the unit, only where nonzero. Units
+    with none key as before.
+- Part 2 (12b8eb9):
+  - `lanesearch._first_ends`: a leg's targets, and the hand-off-what-stands taps, are the
+    machines with the least over plus every goal that is no machine.
+  - `_ahead`: a hand off what stands is laid no further up than a machine already met that
+    takes less.
+  - A tree that this order narrowed and that did not route is searched once more in the
+    ground's order (`ranked=False`), and kept where it has fewer problems (`_route_net`,
+    `LaneTree.ordered`). Without that, z1_26's iron net walked into a dead end and failed.
+  - This is a new condition, the order. Nothing was removed.
+- Tried and dropped, measured on the same fuzz sets:
+  - Only "takes its ask" before "takes more": neutral (zeros 108 -> 112, 7 designs better and
+    7 worse), because nearly every fuzz end takes more.
+  - Leg starts kept off the states ahead of met ends: leaf starts never mattered; keeping
+    splitters off bought +5 full designs for +2% more carriers. Dropped.
+  - The hand-off-what-stands filter alone: no effect (zeros 108 -> 113).
+  - The target order alone: fails the test, because a hand off the trunk still tapped the pipe
+    maker ahead.
+- Tests: `tests/test_tap_order.py`. On d8cfa88 it fails with an error and a failure; with
+  part 1 only, the order test fails.
+
+**Numbers (d8cfa88 -> 12b8eb9).**
+
+- Fuzz f1 to f4, 186 designs routed on both and on main, judged by `routed.solve`, compared
+  against the review's main runs:
+  - nets at zero: 108 -> 93 (main 161);
+  - designs at full rate: 76 -> 80;
+  - mean fraction of asks delivered: 0.823 -> 0.834 (main 0.797);
+  - designs better by more than 1 point: 33; worse: 30;
+  - designs full here and short on main: 14 -> 20. The reverse: 11 -> 13;
+  - designs with a zero only here: 7 -> 8. With a zero only on main: 27 -> 34;
+  - carriers 26742 -> 27596 (+3.2%);
+  - failed designs 1 -> 1 (z3_43, which main fails too).
+- `route_bench --short`, the 20 jobs: still 14 at full rate, with 6 design-bound roots, and
+  routed and connected unchanged. Short rows at 0.00: 11 -> 4, all in mall_cell. (12b8eb9's
+  message says 12 -> 5: that count took in mall_cell's summary line.) mall_cell has
+  13 -> 14 nets short. Carriers: mall_cell 145 -> 171 (66 -> 85 belts, 0 -> 4 splitters),
+  module_8ports 187 -> 188 (one splitter: m/fb's open-chest maker now behind sa).
+  `tools/shortfall.py`: 0 rows differ between the judges.
+- Examples:
+  - early-mall 145 -> 171 carriers, with its five nets at zero (cu, caby, cabr, cyo, cro) now
+    fed in part;
+  - compact-mall 202 -> 220.
+- `tests/test_route_orders.test_the_spread_is_no_wider_than_when_w12_landed` now fails. It
+  takes early-mall's worst order at 172 carriers, against its bar of 160. The spread test
+  passes. I left the bar as it is: whether a mall pays ~18% more belt for its makers' rates is
+  Rory's and the lead's call. Reverting 12b8eb9 alone restores the old order and keeps part 1,
+  which changes no layout.
+- `tests/test_tap_filters` fails two tests at d8cfa88 already (a chest hand's filter); it is
+  unchanged by this job.
+- Fuzz seconds are not comparable: the baseline ran alone and the others ran beside other runs.
+
+**Left.**
+
+- The second half of the review's hint, `flowcut.classify`: "design: upstream share" is still
+  given where the order on the routed tree chose who is ahead. Not touched: this job is the tree
+  builder.
+- Equal overs, such as several mall makers into open chests, are not ordered. Whichever is
+  ahead takes its fill, and no order fixes that. A splitter or a filter would.
+- The compile key's "takes more" part has no test of its own.
