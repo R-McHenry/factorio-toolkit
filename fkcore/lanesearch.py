@@ -2092,7 +2092,33 @@ def _tap_goal(sp, i, path6):
         return None
     path4 = [p[:4] for p in path6]
     got = g.pick(path4, sp.tree, sp.have.get(i), far=sp.far or g.far_now())
-    return None if got is None else float(got[2])
+    if got is None:
+        return None
+    k = _tail_from(path4, got[0])
+    if k is not None:
+        # the belt past the last pickup is a tail ``_attach`` takes up: the leg ends where that
+        # hand picks, and that end is asked what the leg's own end is (the review of 5.0,
+        # empirical[3]: laid without the tail, an end pointed into the tree's own belt)
+        x, y, d, ex = path6[k][:4]
+        front = (x + DX[d], y + DY[d])
+        if (front in sp.hosts and (x, y) not in sp.hosts) or \
+                (ex and sp.tree.grid.blocked(front)) or _feeds_own(sp, path6[:k + 1], front):
+            return None
+    return float(got[2])
+
+
+def _tail_from(path4, hands):
+    """The index in ``path4`` (a tap leg's states) of the state where the last of ``hands``
+    (``Tap.pick``'s) picks, where the states after it are a tail of plain steps the hands do not
+    use (a long hand reaches one further than the ring ``Tap.h`` asks); else None."""
+    picked = [k for k, s in enumerate(path4)
+              if any(_picks_at(q, name, (s[0], s[1])) for q, name, *_r in hands)]
+    if not picked or picked[-1] == len(path4) - 1:
+        return None
+    k = picked[-1]
+    if any(abs(a[0] - b[0]) + abs(a[1] - b[1]) != 1 for a, b in zip(path4[k:], path4[k + 1:])):
+        return None
+    return k
 
 
 def _picks_at(q, name, tile):
@@ -3110,9 +3136,9 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
             t.reserved |= {g[0] for g in got[0]}
             # the machine is met where its last hand picks: a hand may pick a tile before the
             # leg's end (a long hand reaches one further than the ring ``Tap.h`` asks), and the
-            # belt past it is a tail (``route._no_tails`` takes it up). With the sink at the end,
-            # the tail was stem and a driver's hand dropped onto it, past the pickup (review,
-            # rides after a re-lay: mall-shared's ins never reached box)
+            # belt past it is a tail. With the sink at the end, the tail was stem and a driver's
+            # hand dropped onto it, past the pickup (review, rides after a re-lay: mall-shared's
+            # ins never reached box)
             picked = [s for s in (p[0][:4] for p in path)
                       if any(_picks_at(q, name, (s[0], s[1])) for q, name, *_r in got[0])]
             if picked and picked[-1] != end and t.sink_at.get(end) == goal_i \
@@ -3120,6 +3146,20 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
                 del t.sink_at[end]
                 t.terminal.pop(end, None)
                 t.sink_at[picked[-1]], t.terminal[picked[-1]] = goal_i, False
+                # the tail is taken up here, as ``route._no_tails`` takes it up when the tree
+                # is laid: the review of 5.0 (empirical[3], z4_3): left in the tree, the belt
+                # at the pickup ran on into the tail (``out_heading``), so a driver side-loaded
+                # onto it from ahead; laid without the tail that belt pointed head-on into the
+                # driver's, and the net did not connect
+                # (``_tap_goal`` asked that end what it asks a leg's end)
+                states = [p[0][:4] for p in path]
+                at = states.index(picked[-1])
+                if all(mv == STEP for _s, mv in path[at + 1:]) and \
+                        _tail_from(states, got[0]) == at:
+                    for s in states[at:-1]:
+                        t.succ.pop(s, None)
+                    for s in states[at + 1:]:
+                        t.lanes.pop(s, None)
     t.touch()
     if t.overlaps() or not t.propagate() or not t.goals_ok(goals):
         return None                        # (a tree lays nothing over itself: ``overlaps``)

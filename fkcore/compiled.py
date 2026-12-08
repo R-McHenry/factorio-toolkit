@@ -149,8 +149,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: kinds say so on their line (``route._grow_net``)
 #: 5.0-w16.20 (review, store and keys): the key holds the rate model's asks of the unit's
 #: machines and the force's hand sizes, which the climb reads (``route._asks_part``); an entry
-#: keeps what the unit's climb left short and the ladder's words on each net's line
-ROUTER = "5.0-w16.20"
+#: keeps what the unit's climb left short and the ladder's words on each net's line;
+#: 5.0-w16.21 (review, nets that fail where main routes): a tap's tail past its last pickup is
+#: taken up in the tree, and its end is asked what a leg's end is (``lanesearch._tail_from``)
+ROUTER = "5.0-w16.21"
 
 
 def store_dir(out):
