@@ -21,10 +21,10 @@ items reach every consumer).
 
 ## Route settings (`build.json`)
 
-The bench's own call: `bounds` [0, 0, 37, 48] (the two columns and a 8-tile margin), `m2m`
-on (main's many-to-many router); on a toolkit whose `route_layout` takes `ladders` (the 5.0
-branch), the width rung on at effort 8, the branch bench's own setting. Each toolkit takes the
-keys it knows and `corpus.py route` names the ones it dropped.
+The bench's routing box: `bounds` [0, 0, 37, 48] (the two columns and a 8-tile margin). The
+effort is not the entry's: `corpus.py route` runs the rounds of `corpus/ROUNDS.json` (SPEC C6)
+and the entry passes at the first round that meets its asks. The bench's own setting (`m2m` on
+main, the width rung on the branch) is round 2 on main and round 3 on the branch.
 
 ## Layout
 

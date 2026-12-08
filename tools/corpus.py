@@ -431,20 +431,55 @@ def cmd_list(es):
     return 0
 
 
-def route_one(e, cat, write=False, ladder=None, out=None, quiet=False):
-    """Build the design with this toolkit, judge it. ``ladder``: a dict over build.json's ladder,
-    or "off" for the toolkit's defaults (no ladder, no m2m). ``out``: write the layout there (no
-    meta) instead of the entry's own layout.fkp. -> (all met, seconds, routed layout, rows)."""
+#: the rounds of increasing effort (SPEC C6, Rory 12-07), defined in corpus/ROUNDS.json
+ROUNDS_FILE = os.path.join(CORPUS, "ROUNDS.json")
+
+
+def load_rounds(root=None):
+    path = os.path.join(root, "ROUNDS.json") if root else ROUNDS_FILE
+    if not os.path.exists(path):
+        path = ROUNDS_FILE
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)["rounds"]
+
+
+def round_build(e, rnd=None, ladder=None):
+    """The build settings of one round for entry ``e``: the entry keeps its bounds, keep-outs,
+    force and warm; the round brings the route keywords (``m2m``) and the ladder. ``ladder``: a
+    dict over the round's ladder (``--ladder``), or "off"."""
+    build = {k: v for k, v in e.build.items() if k not in ("ladder",)}
+    route_kw = {k: v for k, v in (build.get("route") or {}).items() if k != "m2m"}
+    if rnd:
+        route_kw.update(rnd.get("route") or {})
+    build["route"] = route_kw
+    lad = dict(rnd.get("ladder") or {}) if rnd else {}
+    if ladder == "off":
+        lad = {}
+        build["route"] = {k: v for k, v in route_kw.items() if k != "m2m"}
+    elif ladder:
+        lad.update(ladder)
+    if lad:
+        build["ladder"] = lad
+    return build
+
+
+def effective(route_layout, build):
+    """What a toolkit takes of ``build``: (kwargs, dropped, a key that tells two rounds apart)."""
+    kw, dropped = route_kwargs(route_layout, build)
+    taken = {k: v for k, v in (build.get("route") or {}).items() if k not in dropped}
+    lad = build.get("ladder") if "ladders" in kw else None
+    return kw, dropped, json.dumps([taken, lad], sort_keys=True)
+
+
+def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None):
+    """Build the design with this toolkit at round ``rnd`` (a ROUNDS.json row; None: the
+    toolkit's defaults), judge it. ``out``: write the layout there (no meta) instead of the
+    entry's own layout.fkp. -> (all met, seconds, routed layout, rows)."""
     from fkcore import expand, route
     flat = elaborate(e, cat)
     lay, _notes = expand.expand_factory(flat, cat)
-    build = dict(e.build)
-    if ladder == "off":
-        build.pop("ladder", None)
-        build["route"] = {k: v for k, v in (build.get("route") or {}).items() if k != "m2m"}
-    elif ladder:
-        build["ladder"] = {**(build.get("ladder") or {}), **ladder}
-    kw, dropped = route_kwargs(route.route_layout, build)
+    build = round_build(e, rnd, ladder)
+    kw, dropped, _key = effective(route.route_layout, build)
     if build.get("force") and "hand_size" in inspect.signature(route.route_layout).parameters:
         kw["hand_size"] = force_hands(e)
     blocked = keep_out_tiles(flat, cat)
@@ -522,25 +557,133 @@ def grow_frame(lay, cat):
     return [old, [w, h]]
 
 
-def cmd_route(es, write=False, ladder=None):
+def run_rounds(e, cat, rounds, only=None, all_rounds=False, ladder=None, out_dir=None,
+               quiet=True):
+    """Route ``e`` round by round (C6): stop at the first round whose every consumer end the
+    judge meets at 99%, unless ``all_rounds``. A round this toolkit cannot tell from an earlier
+    one (same effective settings) is not run again: it is reported as the same. -> [row]: {round,
+    same_as, met, secs, short, failed, dropped, layout}."""
+    from fkcore import route
+    out, seen = [], {}
+    for rnd in rounds:
+        n = rnd["n"]
+        if only is not None and n != only:
+            continue
+        build = round_build(e, rnd, ladder)
+        _kw, dropped, key = effective(route.route_layout, build)
+        if key in seen:
+            first = seen[key]
+            out.append(dict(first, round=n, same_as=first["round"], secs=0.0))
+            if first["met"] and not all_rounds:
+                break
+            continue
+        lay = os.path.join(out_dir, f"{e.name}-r{n}.fkp") if out_dir else None
+        ok, secs, r, rows = route_one(e, cat, ladder=ladder, out=lay, quiet=quiet, rnd=rnd)
+        short = [[end, round(g or 0.0, 3), a] for end, role, _i, a, g in rows
+                 if role == "consumer" and met(a, g) is False]
+        row = {"round": n, "same_as": None, "met": ok, "secs": round(secs, 1),
+               "short": sorted(short, key=lambda x: _nat(x[0])), "failed": sorted(r.failed),
+               "dropped": dropped, "layout": lay}
+        seen[key] = row
+        out.append(row)
+        if ok and not all_rounds:
+            break
+    return out
+
+
+def oracle_verdict(e, layout_path, oracle=None):
+    """The oracle's C2 verdict on ``layout_path`` as a layout of entry ``e`` (a temporary copy of
+    the entry; nothing recorded). -> (short text or "met", windows/settled text)."""
+    import contextlib
+    import io
+    import shutil
+    import tempfile
+    oracle = oracle or load_oracle()
+    if oracle is None:
+        return "no oracle", "-"
+    d = tempfile.mkdtemp(prefix="corpus-oracle-")
+    try:
+        te_dir = os.path.join(d, e.name)
+        shutil.copytree(e.folder, te_dir)
+        shutil.copy(layout_path, os.path.join(te_dir, "layout.fkp"))
+        for f in ("admitted.json", "oracle-last.json", "oracle-try.json"):
+            if os.path.exists(os.path.join(te_dir, f)):
+                os.remove(os.path.join(te_dir, f))
+        te = Entry(te_dir)
+        with contextlib.redirect_stdout(io.StringIO()):
+            admit_one(te, oracle, record=False)
+        tr = te.json("oracle-try.json")
+        table, _ok = compare(tr["rows"], te.ends)
+        text = ", ".join(f"{end} {got:.2f}/{ask:g}" for end, _it, ask, got, _r, v in table
+                         if v != "pass") or "met"
+        if tr.get("settled") is False:
+            text = "did not settle; " + text
+        return text, f"{tr.get('windows')} w, {'settled' if tr.get('settled') else 'NOT settled'}"
+    except Exception as exc:                  # noqa: BLE001
+        return f"error: {type(exc).__name__}: {str(exc)[:100]}", "-"
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def cmd_route(es, write=False, ladder=None, only=None, all_rounds=False, with_oracle=False,
+              root=None):
+    import shutil
+    import tempfile
     from fkcore.catalog import Catalog
     cat = Catalog.load()
     tid = toolkit_id()
-    print(f"toolkit {tid['version']} {tid['sha']} router {tid['router']} at {tid['root']}")
-    n_ok, table = 0, []
-    for e in es:
-        if not e.has("design.fk"):
-            print(f"-- {e.name}: no design.fk")
-            continue
-        try:
-            ok, secs, _r, _rows = route_one(e, cat, write, ladder)
-        except Exception as exc:             # noqa: BLE001 - a row, the run goes on
-            print(f"-- {e.name}: {type(exc).__name__}: {exc}")
-            ok, secs = False, 0.0
-        n_ok += bool(ok)
-        table.append((e.name, ok, secs))
-    print(f"{len(table)} entries, {n_ok} at their asks "
-          f"({', '.join(f'{n} {s:.1f}s' for n, _o, s in table)})")
+    rounds = load_rounds(root)
+    print(f"toolkit {tid['version']} {tid['sha']} router {tid['router']} at {tid['root']}; "
+          f"rounds from ROUNDS.json: {len(rounds)}")
+    tmp = tempfile.mkdtemp(prefix="corpus-route-")
+    n_ok, summary = 0, []
+    try:
+        for e in es:
+            if not e.has("design.fk"):
+                print(f"-- {e.name}: no design.fk")
+                continue
+            try:
+                rows = run_rounds(e, cat, rounds, only, all_rounds, ladder, tmp)
+            except Exception as exc:         # noqa: BLE001 - a row, the run goes on
+                print(f"-- {e.name}: {type(exc).__name__}: {exc}")
+                summary.append((e.name, None, 0.0))
+                continue
+            print(f"-- {e.name}")
+            passed = next((r["round"] for r in rows if r["met"]), None)
+            for r in rows:
+                words = "met" if r["met"] else "short: " + _short_text(r["short"])
+                if r["failed"]:
+                    words += "; failed " + ", ".join(r["failed"])
+                same = f" (as round {r['same_as']}: this toolkit takes nothing more)" \
+                    if r["same_as"] else ""
+                orc = ""
+                if with_oracle and r["layout"] and os.path.exists(r["layout"]):
+                    v, w = oracle_verdict(e, r["layout"])
+                    orc = f" | oracle: {v} ({w})"
+                print(f"  round {r['round']}: {words}{same}, {r['secs']:.1f} s{orc}")
+            print(f"  passes at round {passed}" if passed else "  passes at no round")
+            if write and rows:
+                pick = next((r for r in rows if r["met"]), rows[-1])
+                if pick["layout"] and os.path.exists(pick["layout"]):
+                    shutil.copy(pick["layout"], e.path("layout.fkp"))
+                    meta = {"toolkit": tid, "round": pick["round"],
+                            "rounds_file": "corpus/ROUNDS.json", "met_offline": pick["met"],
+                            "seconds": pick["secs"], "laid": datetime.date.today().isoformat(),
+                            "hands": list(force_hands(e)), "belt_stack": int(
+                                (e.build.get("force") or {}).get("belt_stack", 1)),
+                            "research": (e.build.get("force") or {}).get("research", "none"),
+                            "made_by": "tools/corpus.py route --write"}
+                    with open(e.path("layout.meta.json"), "w", encoding="utf-8",
+                              newline="\n") as fh:
+                        json.dump(meta, fh, indent=1)
+                        fh.write("\n")
+                    print(f"  wrote round {pick['round']}'s layout")
+            n_ok += passed is not None
+            summary.append((e.name, passed, sum(r["secs"] for r in rows)))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"{len(summary)} entries, {n_ok} pass at some round ("
+          + ", ".join(f"{n} r{p or '-'} {s:.1f}s" for n, p, s in summary) + ")")
     return 0
 
 
@@ -816,10 +959,10 @@ items reach every consumer).
 {wall}
 ## Route settings (`build.json`)
 
-The bench's own call: `bounds` {bounds} (the two columns and a {margin}-tile margin), `m2m`
-on (main's many-to-many router); on a toolkit whose `route_layout` takes `ladders` (the 5.0
-branch), the width rung on at effort 8, the branch bench's own setting. Each toolkit takes the
-keys it knows and `corpus.py route` names the ones it dropped.
+The bench's routing box: `bounds` {bounds} (the two columns and a {margin}-tile margin). The
+effort is not the entry's: `corpus.py route` runs the rounds of `corpus/ROUNDS.json` (SPEC C6)
+and the entry passes at the first round that meets its asks. The bench's own setting (`m2m` on
+main, the width rung on the branch) is round 2 on main and round 3 on the branch.
 
 ## Layout
 
@@ -881,8 +1024,7 @@ def make_hourglass(root=CORPUS, names=None):
                 "nets": {hg.NET: {"item": "iron-plate", "reach": "reach",
                                   "total": round(each * nc, 4)}},
                 "ends": ends}
-        build = {"route": {"bounds": bounds, "m2m": True},
-                 "ladder": {"width": "auto", "effort": 8}}
+        build = {"route": {"bounds": bounds}}
         files = {"design.fk": src, "asks.json": json.dumps(asks, indent=1) + "\n",
                  "build.json": json.dumps(build, indent=1) + "\n",
                  "README.md": HOURGLASS_README.format(
@@ -899,25 +1041,17 @@ def make_hourglass(root=CORPUS, names=None):
 BASELINE_FAMILIES = ("hourglass-", "balancer-", "smelter-")
 
 
-def cmd_route_json(e, out, ladder):
-    """Route one entry with this toolkit, write the layout to ``out``, print one JSON line."""
+def cmd_route_json(e, out_dir, root=None):
+    """Route one entry round by round with this toolkit (layouts into ``out_dir``), print one
+    JSON line: {entry, toolkit, rounds: [row]}."""
     from fkcore.catalog import Catalog
     cat = Catalog.load()
-    ok, secs, r, rows = route_one(e, cat, ladder=ladder, out=out, quiet=True)
-    short = [[end, round(g or 0.0, 3), a] for end, role, _i, a, g in rows
-             if role == "consumer" and met(a, g) is False]
-    print("JSON:" + json.dumps({"entry": e.name, "met": ok, "secs": round(secs, 1),
-                                "short": sorted(short, key=lambda x: _nat(x[0])),
-                                "failed": sorted(r.failed), "toolkit": toolkit_id()}))
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        rows = run_rounds(e, cat, load_rounds(root), out_dir=out_dir)
+    print("JSON:" + json.dumps({"entry": e.name, "toolkit": toolkit_id(), "rounds": rows}))
     return 0
-
-
-def _admitting_ladder(e):
-    meta = e.json("layout.meta.json", {}) or {}
-    tk = (meta.get("toolkit") or {}).get("router", "")
-    if tk.startswith("5.0-w") and (meta.get("settings") or {}).get("ladder"):
-        return meta["settings"]["ladder"]
-    return e.build.get("ladder")
 
 
 def _short_text(short):
@@ -925,83 +1059,67 @@ def _short_text(short):
 
 
 def cmd_baseline(es, root, branch, out_md=None):
-    """Every non-bay entry routed by main (this checkout, the entry's build.json) and by the
-    router branch (``branch``: its defaults, and its admitting setting), each layout judged
-    offline and measured in the oracle (stated drivers metered, sinks capped, warm settle)."""
-    import io
-    import contextlib
+    """Every non-bay entry routed round by round (ROUNDS.json, SPEC C6) by main (this checkout)
+    and by the router branch (``branch``), to the first round the offline judge meets; the
+    oracle's verdict on that round's layout (or the last round's); seconds per round."""
     import shutil
     import tempfile
     oracle = load_oracle()
     es = [e for e in es if e.name.startswith(BASELINE_FAMILIES)]
-    configs = [("main", None, None)]
-    if branch:
-        configs += [("branch default", branch, "off"), ("branch admitting", branch, "admit")]
+    routers = [("main", None)] + ([("branch", branch)] if branch else [])
     tmp = tempfile.mkdtemp(prefix="corpus-baseline-")
     ids, lines = {}, []
     try:
         for e in es:
-            for label, tk, lad in configs:
-                if lad == "admit":
-                    lad = _admitting_ladder(e)
-                    if not lad:
-                        continue
-                lay = os.path.join(tmp, f"{e.name}-{label.replace(' ', '-')}.fkp")
+            for label, tk in routers:
+                d = os.path.join(tmp, f"{e.name}-{label}")
+                os.makedirs(d, exist_ok=True)
                 cmd = [sys.executable, os.path.abspath(__file__), "--corpus", root]
                 if tk:
                     cmd += ["--toolkit", tk]
-                cmd += ["route-json", e.name, "--out", lay]
-                if lad:
-                    cmd += ["--ladder", lad if isinstance(lad, str) else json.dumps(lad)]
-                res = subprocess.run(cmd, capture_output=True, text=True, timeout=3600,
+                cmd += ["route-json", e.name, "--out", d]
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=7200,
                                      cwd=os.path.abspath(tk) if tk else REPO,
                                      creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
                 js = next((ln[5:] for ln in res.stdout.splitlines() if ln.startswith("JSON:")),
                           None)
                 if js is None:
-                    lines.append((e.name, label, "error: " + (res.stderr.strip().splitlines()
-                                                             or ["?"])[-1][:120], "-", "-", "-"))
+                    err = (res.stderr.strip().splitlines() or ["?"])[-1][:120]
+                    lines.append((e.name, label, "error", err, "-", "-", "-"))
                     continue
                 r = json.loads(js)
                 ids[label] = r["toolkit"]
-                judged = _short_text(r["short"]) + (f"; failed {', '.join(r['failed'])}"
-                                                    if r["failed"] else "")
-                measured, settled = "no oracle", "-"
-                if oracle is not None and os.path.exists(lay):
-                    d = os.path.join(tmp, e.name + "-" + label.replace(" ", "-"))
-                    shutil.copytree(e.folder, d)
-                    shutil.copy(lay, os.path.join(d, "layout.fkp"))
-                    for f in ("admitted.json", "oracle-last.json"):
-                        if os.path.exists(os.path.join(d, f)):
-                            os.remove(os.path.join(d, f))
-                    te = Entry(d)
-                    buf = io.StringIO()
-                    try:
-                        with contextlib.redirect_stdout(buf):
-                            admit_one(te, oracle, record=False)
-                        tr = te.json("oracle-try.json")
-                        table, _ok = compare(tr["rows"], te.ends)
-                        measured = ", ".join(f"{end} {got:.2f}/{ask:g}" for end, _it, ask, got,
-                                             _r, v in table if v != "pass") or "met"
-                        settled = f"{tr.get('windows')} w, {'settled' if tr.get('settled') else 'NOT settled'}"
-                    except Exception as exc:      # noqa: BLE001 - a row, the run goes on
-                        measured = f"error: {type(exc).__name__}: {str(exc)[:100]}"
-                lines.append((e.name, label, judged, measured, f"{r['secs']:.1f}", settled))
+                rows = r["rounds"]
+                passed = next((x["round"] for x in rows if x["met"]), None)
+                last = next((x for x in rows if x["met"]), rows[-1])
+                judged = _short_text(last["short"]) + (
+                    f"; failed {', '.join(last['failed'])}" if last["failed"] else "")
+                secs = ", ".join(f"r{x['round']} " + ("=" + f"r{x['same_as']}" if x["same_as"]
+                                                       else f"{x['secs']:.1f}") for x in rows)
+                lay = last["layout"] if not last["same_as"] else next(
+                    (x["layout"] for x in rows if x["round"] == last["same_as"]), None)
+                measured, windows = ("no layout", "-")
+                if lay and os.path.exists(lay):
+                    measured, windows = oracle_verdict(e, lay, oracle)
+                lines.append((e.name, label, f"r{passed}" if passed else "none",
+                              f"r{last['round']}: {judged}", measured, windows, secs))
                 print(" | ".join(lines[-1]), flush=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     head = ["# Router baseline (`tools/corpus.py baseline`)", "",
-            "Every non-bay corpus entry routed by each toolkit, judged offline (A7, 99%) and "
+            "Every non-bay corpus entry routed by each toolkit in the rounds of "
+            "`corpus/ROUNDS.json` (SPEC C6: a design passes at the first round whose every "
+            "consumer end the offline judge meets at 99%). The offline column is the passing "
+            "round, or the last round when none passes; the oracle column is that round's layout "
             "measured in the oracle (stated drivers metered, consumer sinks capped at their asks, "
-            "warm settle; an end is short under 95%, C2). Short ends as got/ask in items/s.", ""]
+            "warm settle; short under 95%, C2). Short ends as got/ask in items/s. Seconds per "
+            "round; `=rN` is a round this toolkit cannot tell from round N (it takes none of the "
+            "extra settings).", ""]
     for label, t in ids.items():
         head.append(f"- **{label}**: toolkit {t.get('version')} `{t.get('sha')}` router "
-                    f"{t.get('router')} ({t.get('root')})")
-    head += ["- main: the entry's own build.json (the hourglass bench: bounds, m2m); branch "
-             "default: no ladder (rung 1 only); branch admitting: the ladder the admitting "
-             "layout was laid with (width on, effort 8; 32to16 every rung)", "",
-             "| Entry | Router | Offline judge | Oracle | Route s | Oracle windows |",
-             "|---|---|---|---|---|---|"]
+                    f"{t.get('router')}")
+    head += ["", "| Entry | Router | Passes at | Offline judge | Oracle | Oracle windows | "
+             "Route s per round |", "|---|---|---|---|---|---|---|"]
     text = "\n".join(head + [f"| {' | '.join(x)} |" for x in lines]) + "\n"
     if out_md:
         with open(out_md, "w", encoding="utf-8", newline="\n") as fh:
@@ -1089,7 +1207,10 @@ def main(argv=None):
     p = sub.add_parser("route")
     p.add_argument("name", nargs="?", default="all")
     p.add_argument("--write", action="store_true", help="save the routed layout as layout.fkp")
-    p.add_argument("--ladder", default="", help="JSON over build.json's ladder, e.g. "
+    p.add_argument("--round", type=int, default=None, help="force one round of ROUNDS.json")
+    p.add_argument("--all-rounds", action="store_true", help="run every round")
+    p.add_argument("--oracle", action="store_true", help="also the oracle's verdict per round")
+    p.add_argument("--ladder", default="", help="JSON over the round's ladder, e.g. "
                    "'{\"lanes\": \"auto\"}' (where route_layout takes ladders)")
     p = sub.add_parser("judge")
     p.add_argument("name", nargs="?", default="all")
@@ -1099,10 +1220,9 @@ def main(argv=None):
     p.add_argument("--warm", type=int, default=None)
     p = sub.add_parser("check")
     p.add_argument("name", nargs="?", default="all")
-    p = sub.add_parser("route-json", help="route one entry, write its layout, print JSON")
+    p = sub.add_parser("route-json", help="route one entry round by round, print JSON")
     p.add_argument("name")
-    p.add_argument("--out", required=True)
-    p.add_argument("--ladder", default="")
+    p.add_argument("--out", required=True, help="a folder for the rounds' layouts")
     p = sub.add_parser("baseline", help="every non-bay entry by main and the router branch")
     p.add_argument("--branch", default="", help="the router branch's worktree")
     p.add_argument("--out", default="", help="write the table here (corpus/BASELINE.md)")
@@ -1117,14 +1237,14 @@ def main(argv=None):
         return 0
     es = entries(a.corpus, getattr(a, "name", "all"))
     if a.cmd == "route-json":
-        lad = "off" if a.ladder == "off" else (json.loads(a.ladder) if a.ladder else None)
-        return cmd_route_json(es[0], a.out, lad)
+        return cmd_route_json(es[0], a.out, a.corpus)
     if a.cmd == "baseline":
         return cmd_baseline(es, a.corpus, a.branch, a.out or None)
     if a.cmd == "list":
         return cmd_list(es)
     if a.cmd == "route":
-        return cmd_route(es, a.write, json.loads(a.ladder) if a.ladder else None)
+        return cmd_route(es, a.write, json.loads(a.ladder) if a.ladder else None, a.round,
+                         a.all_rounds, a.oracle, a.corpus)
     if a.cmd == "judge":
         return cmd_judge(es)
     if a.cmd == "admit":
