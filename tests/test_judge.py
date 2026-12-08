@@ -272,3 +272,52 @@ class AgainstTheOracle(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PortLanes(unittest.TestCase):
+    """SPEC J1 C5: a port's figure is offered on the lanes the belts before it carry it (the
+    furnaces of a chain drop their plates on one lane), and in equal parts only where nothing
+    in the layout feeds the port (its lane is free). Measured on chain-pmchain 12-08: with every
+    belt yellow the game carries 7.5/s of copper plate on lane L of cua/0/p where the table
+    asked 9.65/s; split in halves the judge read it met."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import corpus as C
+        from fkcore import lanes as lanesmod
+        e = next(x for x in C.entries() if x.name == "chain-pmchain")
+        cls.lay = fkp.load(e.path("layout.fkp"))
+        cls.flat = C.elaborate(e, CAT, layout=cls.lay)
+        cls.table = steps.asks(cls.flat, CAT)
+        cls.force = steps.Force(*C.force_hands(e))
+        lg = lanesmod.build(cls.lay, CAT, hand=cls.force.hand, bulk_hand=cls.force.bulk_hand)
+        nodes = steps._end_nodes(cls.flat, cls.lay, CAT, lg, cls.table)
+        live = [r for r in cls.table.rows if r.rate is not None and not CAT.is_fluid(r.item)
+                and (r.net, r.end, r.role, r.item) in nodes]
+        cls.lanes = steps._port_lanes(lg, nodes, live)
+
+    def share(self, net, end):
+        got = next(v for k, v in self.lanes.items() if k[0] == net and k[1] == end)
+        return {n[1]: round(s, 6) for n, s in got.items()}
+
+    def test_plates_cross_a_port_on_the_lane_they_were_dropped_on(self):
+        self.assertEqual(self.share("pmchain/cu1", "pmchain/cua/0/pl_out"), {"L": 1.0, "R": 0.0})
+        self.assertEqual(self.share("pmchain/cua/0/p", "pmchain/cua/0/pl_in"),
+                         {"L": 1.0, "R": 0.0})
+
+    def test_an_outer_port_keeps_the_equal_parts(self):
+        self.assertFalse([k for k in self.lanes if k[1] == "pmchain/cu_in"])
+
+    def test_a_yellow_belt_short_of_one_lane_reads_short(self):
+        lay = self.lay.copy()
+        for k, e in list(lay.entities.items()):
+            name = {"express-transport-belt": "transport-belt",
+                    "express-underground-belt": "underground-belt",
+                    "express-splitter": "splitter"}.get(e.name)
+            if name:
+                lay.entities[k] = e.__class__(**{**e.__dict__, "name": name})
+        j = steps.judge(self.flat, lay, CAT, self.table, force=self.force)
+        row = next(r for r in j.rows if r.net == "pmchain/cua/0/p" and r.role == "consumer")
+        self.assertAlmostEqual(row.got, 7.5, places=3)
+        self.assertFalse(row.met)
