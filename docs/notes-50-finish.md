@@ -4394,3 +4394,51 @@ fact the first search had as a host; the Standing has no word for a ride, so the
   14/20 at full rate, 6 design-bound roots, 0 router-bound (its sink_bound job names the same
   hands: "1 tiles x 2.50 + 0 long x 1.20").
 - **Left:** nothing for this job.
+
+## Fixes after test round 2: Hand options: carried flow short of the demanded flow (the only failing test)
+
+Commit dffb322 (ROUTER 5.0-w16.25, fkcore\route.py `_lane_job`; no kernel change; the test's
+comment only, its asserts unchanged).
+
+**Reproduced on 1c39dc4:** `ExtremesTest.test_further_past_it_the_machines_hands_meet_the_flow`,
+alone and in its module: 12.86/s of 15.0/s (8 plain + 4 long near + 1 long far). No review
+finding belongs to this job.
+
+**The cause.** Not the landfill net, as round 1 read it: with the stone net laid first
+(`STONE_FIRST`) the stone search alone gives the same 12.86 on the same 47 belts, and at
+d89ffea (f652a77's parent) stone first gave 11.66; the 15.26 there came only from the
+negotiation rerouting stone round a clash with the landfill net's short hand. The stone
+search itself drifts: `_fill` lays a leg at a time towards whichever option still gets a hand
+(`Tap.pick`: an option dearer than the cheapest costs only the difference, 0.5 to 1.5), so a
+leg along the machine's north and south edges, one belt from a plain hand's tile, wins over
+the two-belt legs long hands need. The plain hands' belts lie on the far row, the set ends at
+{8 plain, 5 long}, and the options it can still become (8 plain + 7 long) need two more far
+tiles the belt has closed. Forced one at a time (`Delta.forced`), the cheapest options lay
+whole: 1 plain + 12 long 15.26/s, 13 long 15.60, 5 + 9 15.09, 4 + 10 15.43; 8 + 7 forced
+gives the same 12.86. The far-row retry ("auto", both rows priced) drifts the same way.
+
+**Fix.** The retry in `_lane_job` for a machine left short with long hands among its options
+gets a second try: where the both-rows search too leaves such a machine short, the same delta
+with that machine's cheapest option forced (`options_all[0]`), kept where the ends lack less,
+as the first retry is. One loop over the two tries, no new condition on the search. This is a
+new step, not a removal: the forced try alone in place of the both-rows retry met 15/s but
+turned the three 9.4/s tests' sets to 7 + 1 long with no plain hand (the cheapest option there
+is 8 long, 20.0, against 3 plain + 6 long, 21.0); both meet the flow, and the tests assert a
+plain hand among them, so the both-rows retry stays first. W5 removed forcing the cheapest
+options one at a time after the search; this forces the one cheapest, once, and only where
+both searches left the machine short.
+
+**Numbers** (before = 1c39dc4, after = dffb322):
+
+| case | before | after |
+|---|---|---|
+| ONE rate 0.3 (15/s), stone hands at a/m0 | 8 plain + 4 long near + 1 far, 12.86/s, short | 1 plain + 11 long near + 1 far, 15.26/s, met |
+| ONE rate 0.3, stone net | 47 belts, 17 inserters | 52 belts, 17 inserters |
+| ONE rate 0.24 (12/s) | 7 + 4 + 1, 12.0/s, met | the same |
+| test_hand_options | 21 OK, 1 fail, 1 expected failure | 22 OK, 1 expected failure (8.0 s) |
+| test_hand_sizing + test_ladder | 42 OK | 42 OK (2.1 s) |
+| `route_bench --short` | 20/20 routed, 14/20 full rate, 6 design-bound, 0 router-bound | the same; every job's carriers the same (21 37 37 27 18 14 49 4 15 42 33 43 159 191 194 188 185 23 128 76); times within 0.03 s |
+
+The stone net stays design-bound by its 1x1 requester chest (3.77/s of 15) before and after:
+no judged rate moves. The cost is one more search for a net whose machine both searches left
+short with long hands among its options; none of the bench's jobs reaches it.
