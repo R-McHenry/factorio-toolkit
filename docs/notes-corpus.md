@@ -1,0 +1,278 @@
+# Notes: the corpus (branch `claude/corpus`, 2026-12-07)
+
+The corpus of SPEC part 12 (C1-C5): `corpus/<name>/` entries and `tools/corpus.py`. Built on
+`main` at `971f768` (toolkit 4.3.0, `ROUTER = "5.0-integ"`, native kernel 0.5.5) with
+`claude/oracle` merged (last at `85e5361`). Nothing in `fkcore/` was edited on this branch.
+
+## What an entry is
+
+`design.fk` (with its imports), `asks.json`, `layout.fkp` (+ `layout.meta.json`: which toolkit
+laid it, with what settings, and the force it was laid for), `build.json` (the route call's
+settings, the force, a warm found for the entry), `README.md`; `admitted.json` (written by
+`corpus.py admit` on a pass only); `oracle-last.json` (the last measurement, pass or fail, kept for
+C5); `candidates/` (other layouts of the design, with their oracle rows).
+
+`asks.json`: `{"design", "source", "nets": {NET: {item, reach, total}}, "ends": {END: {role,
+net, item, rate, stated}}}`. END is a chest's instance name (`p3`) or a sealed module port's
+`flat.ports` key (`b/o0`, `bay_redbay/out_a`). Every end has a rate; `"rate": null,
+"intermittent": true` is the only exception (none in the corpus). `stated`: true where the
+source writes the driver's rate (hourglass and smelter chests: the oracle meters them), false
+where it was derived (balancer and bay input ports: supplied freely). Machine ends inside an open
+design (the smelter's furnaces) are listed under `internal`. Two-item ports will be one row per
+port with `"items": {item: {"rate": ...}}` (the lead's ruling; no entry has one yet).
+
+## Entries and status
+
+| Family | Entries | Complete | Admitted |
+|---|---|---|---|
+| hourglass | 8to8, 16to16, 16to4, 4to16, uneven, wall, 24to24, 32to16, 32to32 | 9 | 5: 8to8, 16to4, 4to16, uneven, wall |
+| balancer | balancer-4x4 (the toolkit's `Balancer<belts=4>`), balancer-4x4-rory (Rory's ghosts) | 2 | 2 |
+| smelter stack | smelter-stack (SmelterArray of 24, chest ends) | 1 | 1 (warm 2400 s) |
+| bays | redbay, grnbay, blubay, purbay, yelbay, pubay, ldsbay, rfbay, pmbay, efbay | 10 | 0 (waits on the oracle, below) |
+| chains | redchain, grnchain, bluchain, purchain, yelchain, puchain, rfchain, pmchain | 8 | 0 |
+| sealed mods | engmod, redmod (the blue chain's two modules) | 2 | 0 |
+
+All admissions: Factorio 2.1.26, force with no research (hands 1/1, belt stack 1), stated drivers
+metered at their rates, consumer sinks capped at their asks, window by the smallest ask (180 s
+here), warm 120 s (smelter 2400 s).
+
+## The tool
+
+`python tools/corpus.py list | route NAME|all [--write] [--ladder JSON] | judge NAME|all |
+admit NAME|all [--ticks N] [--warm N] | check [NAME|all] | make hourglass`, and
+`--toolkit DIR` to import another checkout's `fkcore` (the router branch's worktree): nothing in
+the tool is branch-specific. `build.json`'s `route` keys go to `route.route_layout` only where its
+signature takes them (main takes `m2m`, the branch drops it); `ladder` becomes `ladders=` only
+where `route_layout` takes it; `force` becomes `hand_size=`. `--write` saves the routed layout
+after the toolkit's own power cover (`cover.cover_power`) and grows the frame to hold every tile
+the call's bounds let the router use. `corpus/_make/bays.py` writes the bay, chain and mod entries.
+
+The offline judge: `fkcore.routed.solve` for chest ends; for designs whose ends are sealed ports,
+the same flow solver (`fkcore.throughput`) on the lane graph, the rate model seeing the open
+ports as `fk lab` does (`rates.open_ports`), the machines set up as `routed` does
+(`routed._ends`, the one private helper the tool uses), free supply on the belt inside every `in`
+port, an unlimited sink inside every `out` port. Pipes are not judged. Hands from the entry's
+force.
+
+`admit`: `Oracle(name, research="none", hands=, belt_stack=)`, `place(layout, flat=)` (the Flat
+only for port ends), `feed(p, asks=, supply="asks")`, `measure(p, ticks, asks=, warm=)`. Passes
+a consumer at got >= 0.95 x ask, an intermittent one on `connected`; prints every driver row
+(rate, put on, stated or derived). `tests/test_corpus.py`: 14 tests, ~4 s, with a fake oracle.
+
+## Route table, main's router (C1, offline judge, A7 at 99%)
+
+`corpus.py route all` on main, native kernel 0.5.5. The hourglass and smelter at the bench's or
+the defaults; asked/judged are net totals; "short ends" are consumer ends under 99%.
+
+| Entry | Asked | Judged | Short ends (judged of asked) | s |
+|---|---|---|---|---|
+| hourglass-8to8 | 6.4 | 6.4 | - | 0.1 |
+| hourglass-16to16 | 22.4 | 21.5 | c0 0.50 of 1.4 | 1.4 |
+| hourglass-16to4 | 8.8 | 8.8 | - | 0.0 |
+| hourglass-4to16 | 8.8 | 8.8 | - | 0.2 |
+| hourglass-uneven | 9.2 | 9.2 | - | 0.1 |
+| hourglass-wall | 12.0 | 12.0 | - | 0.1 |
+| hourglass-24to24 | 48.0 | 44.5 | c15 1.5, c22 1.0, c23 0.0 of 2 | 8.0 |
+| hourglass-32to16 | 64.0 | 61.5 | c9 2.5, c14 3.0 of 4 | 14 to 30 |
+| hourglass-32to32 | 64.0 | 61.25 | c3 0.5, c12 0.75 of 2 | 6.5 to 14 |
+| balancer-4x4 | 60 | 60 | - | 0.1 |
+| balancer-4x4-rory | 60 | 60 | - | 0.1 |
+| smelter-stack | 7.5 | 7.5 | - | 0.1 |
+
+5 of 9 hourglass cases at their asks on main; 8 of 12 non-bay entries. The two times given for
+32to16 and 32to32 are two runs of the same call (the laptop was shared with other work).
+
+The same nine on the router branch (`claude/router50-finish` at `e71bf7c`, `--toolkit
+..\router50-finish`, width rung on, effort 8, kernel 0.5.10):
+
+| Case | Asked | Judged | Short ends | s |
+|---|---|---|---|---|
+| 8to8 | 6.4 | 6.4 | - | 0.0 |
+| 16to16 | 22.4 | 22.4 | - | 0.5 |
+| 16to4 | 8.8 | 8.8 | - | 0.1 |
+| 4to16 | 8.8 | 8.8 | - | 0.0 |
+| uneven | 9.2 | 9.2 | - | 0.0 |
+| wall | 12.0 | 12.0 | - | 0.1 |
+| 24to24 | 48.0 | 48.0 | - | 2.3 |
+| 32to16 | 64.0 | 63.0 | c15 3.00 of 4 | 5.4 |
+| 32to32 | 64.0 | 64.0 | - | 3.8 |
+
+32to16 with every rung on (lanes, branch, width, tier, share auto, effort 8): 63.75 of 64, c15
+3.75 of 4 (0.938). COMPARE.md's "inside 99%" holds for the net's total only; per end (A4) c15 is
+6% short. Where it binds (the offline judge): c15's two fast inserters, `~plates/i30` at its
+2.5/s and `~plates/i31` fed only 1.25/s by the right lane of `~plates/b79` (x 28.5).
+
+## Admission and C5: the four short hourglass cases
+
+Admitting layouts: 8to8, 16to4, 4to16, uneven, wall laid by main; 16to16, 24to24, 32to32 laid by
+the branch with width on, 32to16 by the branch with every rung on (all judged at asks offline but
+32to16). Main's m2m layouts of the four are kept in `candidates/main-m2m.*` with their oracle rows.
+
+| Case | Layout | Oracle, short ends (got of ask) | Offline judge there |
+|---|---|---|---|
+| 16to16 | branch | c14 1.29, c15 0.00 of 1.4; drivers p1 0.31, p2 1.02 of 1.4 | 1.4 each: C5 gap |
+| 24to24 | branch | c0 1.00, c23 1.18 of 2; p9, p10 1.54 of 2 | 2.0 each: C5 gap |
+| 32to16 | branch, every rung | c0 1.92 of 4 (c15 4.00) | c0 4.0, c15 3.75: C5 gaps both ways |
+| 32to32 | branch | c0 1.00, c12 1.84, c31 1.18 of 2 | 2.0 each: C5 gap |
+| 16to16 | main m2m | c0 0.49 of 1.4 | c0 0.50: agrees |
+| 24to24 | main m2m | c15 1.44, c23 0.42 of 2 | c15 1.5, c23 0.0 |
+| 32to16 | main m2m | c9 2.66, c13 3.42, c14 2.62 of 4 | c9 2.5, c14 3.0 |
+| 32to32 | main m2m | c3 0.00, c12 1.24, c24 1.09 of 2 | c3 0.5, c12 0.75 |
+
+On main's layouts the judge and the oracle mostly agree on which ends are short; on the branch's
+layouts the judge calls them met and the oracle does not.
+
+What each test showed (the lead's order):
+
+1. **Measurement.** Warm 4x longer (480 s): 16to16 identical (c15 0.00, c14 1.30), 24to24 c23
+   1.17, 32to32 c0 1.39 and c31 1.17, 32to16 c0 2.91. Not a start-up deficit for 16to16, 24to24
+   or c31; 32to32's c0 and 32to16's c0 still rise with warm, not settled. With `supply="free"`
+   (capped sinks) all four branch layouts pass. So the branch layouts carry the total but cannot
+   carry specific drivers' figures to specific consumers. The smelter stack was the one warm-up
+   case: short after 600 s (box2 0.82, box3 0.92), at its asks after 2400 s (now `warm_s` in its
+   `build.json`).
+2. **The layout as written.** The written layouts are the branch's routes plus poles and a grown
+   frame; `place` revived everything and `measure` ran (it refuses a placement with dark
+   entities). Not compared entity by entity against an unwritten branch run: not done.
+3. **The judge, 16to16 c15 (confirmed with `inspect`).** p0, p1, p2 drop on the right lane of a
+   short trunk (x 10 up to row 8, east to x 26, down to c2: belts `~plates/b6..b27`). The main
+   collector's items run on its left lane. That right lane's only exits are c0, c1, c2's
+   inserters (`~plates/i0..i2`); it ends at splitter `~plates/s2` into c2's hand. The judge splits
+   each of those inserters 0.7 from each lane, so the right lane drains at 4.2/s and p0..p2 put on
+   their 1.4 each. In the game the inserters take whatever passes, mostly from the full left lane:
+   `inspect` shows p1's hand `~plates/li1` "waiting_for_space_in_destination" on `~plates/b6`
+   (lanes 4 and 3 items), and c0..c2's hands "waiting_for_source_items". The right lane backs up,
+   p1 and p2 put on 0.31 and 1.02, and the 1.47/s they cannot place is missing at the far end of
+   the collector: c15 0.00, c14 1.29 (`~plates/b54` empty). Judge fault (C5): it assumes a
+   consumer's inserter drains the lanes in whatever split the solver needs. Also a reach finding:
+   p1's items reach only c0..c2 (the branch relaxes N3's reach for wide nets).
+   **24to24 and 32to32 c0 at exactly 1.00 (unverified, by the judge's flows):** c0 has one
+   inserter `~plates/i0` on `~plates/b16`; the judge feeds its right lane 1.0 from p0's hand
+   `~plates/li0` and 1.0 through splitter `~plates/s0`. The oracle's 1.00 matches p0's hand alone,
+   so the splitter half most likely sends nothing there in the game. Next check: `inspect`
+   `~plates/s0` and `~plates/b16`'s lanes.
+4. **32to16: which is right.** The oracle: c15 4.00 (both its hands deliver), c0 1.92 rising to
+   2.91 with a longer warm. The judge's c15 figure (i31 fed 1.25 by `b79`'s right lane) is wrong
+   in the game; its c0 (`i0` 2.5 + `i1` 1.5 via splitters `s3`, `s5`) is too high. The oracle is
+   the record; c0's figure needs a settled window (the oracle's `warm="settle"` when it lands).
+
+None of the four is admitted at any layout either toolkit lays. They stay as candidates; their
+asks are unchanged.
+
+## Bays, chains, mods: triage
+
+Lab builds 11-06..11-08 (toolkit 3.x, `lab.build.fkb`: hands maximize, tier maximize, express
+belts, bulk inserters) on a force with hands 4 and bulk 12 (`out/force.json`). Every one of the
+34 lab builds below elaborates on main with its own `lab_feed.fkp` (0.0 to 1.0 s). The admitting
+layout is the lab's `lab_feed.fkp`: the design's own entities and poles, no stand-ins (those were
+written into the world by `standin.feed`). Rates: the plan's product rate, the inputs by
+`fkcore.plan.plan` (asm 3, electric furnace, prod 2), science at 1000/60 a colour.
+
+| Lab build | Entry | Judged on the lab layout (of asked) | Route on main (of asked) | Oracle |
+|---|---|---|---|---|
+| bay_redbay | bay-redbay | 8.80 each of 8.33: met | 5.77 (0.69) | waits (as chain-redchain) |
+| bay_grnbay | bay-grnbay | 7.51 (0.90) | 3.56 (0.43) | waits |
+| bay_blubay | bay-blubay | 2.21 (0.53) | 2.21 (0.53) | waits: fluid gas, sulfur hub port |
+| bay_purbay | bay-purbay | 0.71 (0.34) | 0.71 (0.34) | waits |
+| bay_yelbay | bay-yelbay | 6.44 (0.77) | 6.44 (0.77) | waits |
+| bay_pubay | bay-pubay | 0.00 | 0.00; nets green3/plastic fail | waits: fluids |
+| bay_ldsbay | bay-ldsbay | 5.66 of 3.4: met | 2.08 (0.61) | waits: fluid |
+| bay_rfbay | bay-rfbay | 0.87 (0.39) | 0.87; lube fails | waits: fluids |
+| bay_pmbay | bay-pmbay | 1.51 (0.69) | 1.18 (0.54) | waits: fluid |
+| bay_efbay | bay-efbay | 0.73 (0.33) | 0.34 (0.15) | waits: fluid |
+| redchain | chain-redchain | 8.80 of 8.33: met | 5.77 (0.69) | tried: `feed` raised on `~redchain/fe/s0.in.right` |
+| grnchain | chain-grnchain | 7.51 (0.90) | 3.56 (0.43) | waits |
+| bluchain | chain-bluchain | 2.21 (0.53) | 2.21 | waits: fluid |
+| purchain | chain-purchain | 0.71 (0.34) | 0.71 | waits |
+| yelchain | chain-yelchain | 6.44 (0.77) | 6.44 | waits |
+| puchain | chain-puchain | 0.00 | 0.00; green3/plastic fail | waits: fluids |
+| rfchain | chain-rfchain | 0.87 (0.39) | 0.87; lube fails | waits: fluids |
+| pmchain | chain-pmchain | 0.76 (0.69) | 0.59 | waits: fluid |
+| engmod | mod-engmod | 0.89 each of 1.68 (0.53) | 0.89 | waits |
+| redmod | mod-redmod | r_a 3.20, r_b 2.08 of 2.52 | r_a 2.57, r_b 2.08 | waits: fluid |
+| bay_acidbay, bay_grncbay, bay_oilbay, bay_plasbay, bay_redcbay, bay_steelbay, bay_sulfbay | none | - | - | rates not derivable: not in MEGABASE-PLAN's table; `bays/*.json` notes give only measured or "~" figures (acid 3.1 barrels/s measured, sulfur 14.4 measured, oil 5.1 + 0.47 measured, plastic "~12/s per chain", red circuits "~6.9/s each", steel "~5/s each", green circuits none) |
+| acidmod, grncmod, oilmod, plasmod, steelmod, sulfmod | none | - | - | the same: components of the key-material bays; oilmod also has no `lab_feed.fkp` |
+| efchain | none | - | - | no lab build alone (only inside bay_efbay) |
+
+The judged figures are of the lab's own layouts by today's judge; several are far under the
+plan (purple 0.34, EF 0.33, RF 0.39) and the lab measured some of these chains short too
+(MEGABASE-PLAN section 3: purple 0.9/s ramping, blue 3.0/s before fixes). PU at 0.00 offline
+(the lab measured 4.8/s) is a judge limit: its chain's fluid-fed machines, not checked further.
+
+Rates worth the lead's eye: LDS takes the plan's current 3.4/s (section 1: the built bay measured
+3.7/s against the 6.7/s first wanted, then the plan went to four bays at 3.4). The PU and LDS
+chains each take copper on two ports; the plan gives the chain's total, split here by the nominal
+copper need of the furnaces each port feeds (P1: a sole driver supplies its net's need): PU
+33.2 : 14.4, LDS 32.7 : 15.9. EF needs 100 iron ore/s a bay by the plan: more than its two
+express ore belts carry (90/s).
+
+**Oracle blockers for the bays (for the oracle agent, not patched here):**
+- `feed` treats an open belt end inside the layout as a driver end and raises: `chain-redchain`,
+  `~redchain/fe/s0.in.right: no item to supply; pass item=` (a splitter half inside the chain that
+  nothing feeds). It should not be an end at all when the design's ports are given (the Flat).
+- Two-item ports (`grncbay`, `oilbay`, `steelbay` outs) are not fed yet.
+- The force: these layouts were sized for hands 4/12 (recorded in `build.json`; `admit` passes
+  `hands=`); belt stacking of the lab force is not recorded anywhere (1 assumed).
+
+## SPEC ambiguities met
+
+1. **What an end is, by kind.** A chest is one end named by its instance; its netlist key is
+   `p3/c0`, so the tool maps instance and key (`end_names`). A sealed port is one end per port,
+   both lanes together; a two-item port needs per-item rows (ruled: `"items"`). A Balancer piece's
+   `bal.i0..o3` are not design ends (inside the module). Machines are ends too (SPEC part 1), but
+   C2's "every consumer end" can only be measured on open ends; the smelter's 24 furnaces are
+   listed under `internal` and covered by the boxes' figures. Which ends C2 means should be
+   written. An open belt end inside a layout is an end to the oracle and not to the design.
+2. **In and out ports' roles.** An `in` port is a driver of the module's nets (the oracle supplies
+   it), an `out` port a consumer (the oracle sinks it): the inside view. Seen from outside they
+   are the opposite. N1 should say which.
+3. **A4 against a net total.** COMPARE.md and PLAN-SPEC-RELEASE section 5 read 32to16 as "inside
+   99%" on the total; A4 asks each end alone too (c15 0.938). The release gate needs one reading.
+   `tools/shortfall.short_rows` also only looks at single ends when the total is short, so it
+   names nothing on 32to16.
+4. **"Within 5%" (C2).** Read as got >= 0.95 x ask with the sink capped at the ask, so above the
+   ask cannot happen. Drivers are not judged; stated drivers are metered.
+5. **Metered or free drivers change the verdict.** Free supply with capped sinks admits all four
+   short hourglass cases (32to16 included); metered supply admits none of them. C2 does not say
+   which; the corpus meters what the source states.
+6. **Balance in C2.** A balanced net's consumer asks are rates; the balance itself is a property
+   of the carriers the judge checks (`balance.split_matrix`) but a run with every input full does
+   not show it. Measuring it means feeding one input at a time: not asked of the oracle yet.
+7. **N3 chain form with ports.** `net plates width 8 balance: i0..i3 -> bal -> o0..o3` with port
+   ends fails on main ("has 1 driver", ribbon `UNREACHED consumer0`; on the branch "cannot reach
+   ['g0']"), where the same chain with chest ends routes (`tests/test_balance.py`). The balancer
+   entries join the ports to the piece by eight plain nets, so neither writes `balance`.
+8. **A5 on ports.** Every bay, chain, mod and balancer figure lives only in asks.json; each bay
+   README writes the port lines as they would read with `rate=` (list below).
+9. **C4 and rounding.** Ruled: 1000/60 exactly (8.3333, 4.1667, 2.0833 a chain).
+10. **Bounds and keep-out are not design.** The hourglass bench routes inside a box and the wall
+   case blocks tiles: the wall is a `keep-out` (language), the box a route setting in
+   `build.json`. The bench's positions are moved by its margin so the frame has no negative tiles.
+11. **Power is not in "layout".** A routed layout has no poles; the tool adds the toolkit's power
+   cover before writing. The oracle also adds its own interfaces. C2 does not say whose power is
+   tested.
+12. **The force is part of the test.** The bays were sized for hands 4/12; the same layout at 1/1
+   is a different result. C2/C3 name the Factorio version but not the force; the corpus records
+   it per entry and in `admitted.json`.
+13. **Warm.** A fixed warm admits or fails the smelter stack (600 s fails, 2400 s passes). C2 needs
+   a settling rule; the oracle's `warm="settle"` is coming.
+
+## A5 cases (figures the language cannot carry today)
+
+Every port end of: balancer-4x4 (8), balancer-4x4-rory (8), bay-redbay (6), bay-grnbay (6),
+bay-blubay (10), bay-purbay (8), bay-yelbay (5), bay-pubay (11), bay-ldsbay (10), bay-rfbay (8),
+bay-pmbay (8), bay-efbay (10), chain-redchain (3), chain-grnchain (3), chain-bluchain (6),
+chain-purchain (5), chain-yelchain (4), chain-puchain (6), chain-rfchain (5), chain-pmchain (5),
+mod-engmod (3), mod-redmod (6): 150 port ends. Each bay, chain and mod README has its
+`port NAME : DIR ITEM rate=R/s @EDGE` lines for when the language takes them, e.g.
+`port out_a : out automation-science-pack rate=8.3333/s @s61`. The hourglass and smelter
+figures are all on chests and in `design.fk`.
+
+## What is not done
+
+- Bays, chains and mods are not admitted: the oracle raises on internal open belt ends, has no
+  two-item ports, and fluids landed only at `42d4d2c` (not merged here yet).
+- 24to24, 32to32 and 32to16's c0 are diagnosed from the judge's flows only; `inspect` of
+  `~plates/s0` and `~plates/b16` is the next step.
+- The written branch layouts were not compared entity by entity with a fresh branch run.
+- Seven key-material bays and six mods have no entry: no plan rate.

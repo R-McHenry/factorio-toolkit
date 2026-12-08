@@ -650,6 +650,8 @@ def window(e, ticks=None, warm=None):
     (at least 180 s); warm 120 s for chests and belts, 2400 s where machines must fill (the smelter stack measured short after 600 s and at its asks after 2400 s)."""
     asks = [a["rate"] for a in e.consumers().values() if a.get("rate")]
     secs = max(180, math.ceil(100 / min(asks))) if asks else 180
+    if warm is None and e.build.get("warm_s"):
+        warm = int(e.build["warm_s"] * 60)            # the warm found for this entry
     machines = bool(e.build.get("force")) or bool(e.asks.get("internal"))
     return (ticks or secs * 60), (warm if warm is not None else (2400 if machines else 120) * 60)
 
