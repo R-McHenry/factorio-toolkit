@@ -329,6 +329,58 @@ Not done: ends of port designs (bays, chains) are not judged here (the judge's p
   judge_end, game_end, element, kind (arm | lane), judge, game, why, ...}]}` (16to16: 4 ends
   differ, 42 elements).
 
+## The judge for port designs; settling over spans (eleventh round, 12-08)
+
+- **judge_vs_oracle uses the corpus's judge** (`tools/corpus.py` `judge_rows`): `routed.solve`
+  for chest designs, `port_rows` for port designs. Ends are named as asks.json names them
+  (`ct._named`). A consumer port's judged figure is its capacity with an open sink, compared up
+  to its ask. Fluid ports have no judged figure (`port_rows` skips them): shown as `-`, never
+  as 0. The walk for a port end starts at the port's own lanes (`port_solve`, the same calls
+  as `port_rows`, kept to read the lane flows) and reports the lanes and the arms on them.
+- **Settling over spans** (corpus: yelchain ran 60 windows unsettled: a few packs a window
+  jitter over 1%): with `settle_n=k` (default 3) the mean of the last k windows is compared
+  with the mean of the k before (tolerance 1% or one item over k windows), and the returned
+  Measurement is the mean of the last k (`ticks` = k windows, `start` = their first tick).
+  `settle_n=1` is window against window. A 40-tile belt: 5 windows (n=1), 9 (n=3).
+- A crafting machine's merged fluid-box prototypes come back as a Lua table, a single one as a
+  LuaObject; indexing the object by number failed on rfchain and puchain, fixed.
+
+The chains (60 s windows, hands 4/12):
+
+| Chain | Windows | Wall | Ends differing (judge, game) |
+|---|---|---|---|
+| yelchain | 7 | 11 s | none: `all ends agree` |
+| pmchain | 18 | 31 s | coal_in (driver, free) 2.586 against 2.733 (5.7%); pm 0.757 against 0.761 agrees |
+| rfchain | 15 | 36 s | frames 0.866 against 0.750 (ask 2.25: both short); the drivers follow (cu 4.043/4.344, fe 9.699/10.939) |
+| puchain | 9 | 22 s | **chips: judge 0.000, game 2.250**: the out lane `~puchain/out/b0` gets nothing in the judge while its arm `~puchain/out/i0` (from `puchain/pick/c0`) feeds the ask in the game; coal 2.441/2.861, cu 40.271/45.000, fe 29.862/31.828 |
+
+(The fluid drivers' `judge 0.000` in the first runs of rf, pm and pu were the missing fluid
+figure, now shown as `-`.)
+
+- **Per-lane flow** in `o.flow`: not done. The game's pulse reading has no lane, and a belt's
+  transport lines give contents, not a count of what passed; a lane's flow could only be
+  estimated from its occupancy and the belt speed, which is not exact on a belt that stops.
+  `inspect`'s lanes stay the per-lane evidence (a snapshot).
+
+### judge_vs_oracle `--json`: the format (stable; the spine takes it at A6)
+
+```
+{"entry": str, "layout": str (relative to the entry), "factorio": str (mods and versions),
+ "hands": {hand, bulk_hand, belt_stack}, "settled": bool, "windows": int,
+ "ends": [{"end": str (asks.json's name), "role": "driver" | "consumer", "item": str,
+           "asked": float | null, "judge": float | null (null: the judge has no figure),
+           "game": float, "differs": bool}],
+ "elements": [{"end", "role", "judge_end", "game_end",
+               "element": str (an arm's key, or "<L|R> lane of <first>..<last> (n tiles)"),
+               "kind": "arm" | "lane", "judge": float (items/s the judge moves or admits),
+               "game": {"status", "held"} for an arm | {"held", "fullest"} for a lane,
+               "why": str, and for a lane "tiles": [keys], "lane": "L" | "R",
+               "dead_end": bool (a driver's lane that leaves only by arms)}]}
+```
+
+Elements appear only for ends that differ, nearest first. Differs: beyond 5% (`--tol`) and one
+item over the window.
+
 ## End names (B18)
 
 | End | Name | Role |
