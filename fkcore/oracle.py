@@ -1364,11 +1364,13 @@ rcon.print(helpers.table_to_json(out))
         arrived in the window, None for a driver. An intermittent sink gets its room for one item
         back at the window's first tick.
 
-        ``warm="settle"``: no guessed warm-up. Windows of ``ticks`` run back to back until
-        ``settle_n`` window-to-window steps in a row (default 3: one equal pair can be a plateau
-        while a buffer upstream still fills) find every **settling row** within ``settle_tol``
-        (relative) or one item over the window of the window before; that last window is
-        returned with ``settled=True``. Settling rows are the rows with an ask (consumers and
+        ``warm="settle"``: no guessed warm-up. Windows of ``ticks`` run back to back until the
+        mean of the last ``settle_n`` windows (default 3) has every **settling row** within
+        ``settle_tol`` (relative) or one item over those windows of the mean of the ``settle_n``
+        before (so a row with few events a window, a machine making a few packs, is judged over
+        a longer span, and one equal pair on a plateau is not enough); the mean of the last
+        ``settle_n`` windows is returned with ``settled=True`` (its ``start`` their first tick,
+        its ``ticks`` their length). ``settle_n=1``: window against window. Settling rows are the rows with an ask (consumers and
         stated drivers), else every chest, belt, port and fluid end's rows; a machine's own rows
         (crafts a window, which step by whole crafts) never hold it back. At ``settle_max`` ticks
         (default ten windows, at least an hour of game time) the last window is returned with
@@ -1382,25 +1384,22 @@ rcon.print(helpers.table_to_json(out))
             raise OracleError("ticks must be > 0")
         if warm == "settle":
             limit = int(settle_max) if settle_max else max(10 * ticks, 216000)
-            floor = 60.0 / ticks                       # one item over the window, in items/s
-            prev, ran, t0, streak = None, 0, self.tick(), 0
+            k = max(1, int(settle_n))
+            floor = 60.0 / (k * ticks)                 # one item over k windows, in items/s
+            wins, t0 = [], self.tick()
             keep = _settling(p)
             while True:
-                m = self._window(p, ticks, asks)
-                ran += 1
-                if prev is not None and _settled(prev, m, settle_tol, floor, keep):
-                    streak += 1
-                else:
-                    streak = 0
-                if streak >= max(1, int(settle_n)):
-                    m.settled = True
+                wins.append(self._window(p, ticks, asks))
+                last = _mean(wins[-k:])
+                if len(wins) >= 2 * k and _settled(_mean(wins[-2 * k:-k]), last, settle_tol,
+                                                   floor, keep):
+                    last.settled = True
                     break
                 if self.tick() - t0 + ticks > limit:
-                    m.settled = False
+                    last.settled = False
                     break
-                prev = m
-            m.windows = ran
-            return m
+            last.windows = len(wins)
+            return last
         if warm:
             self.advance(warm)
         m = self._window(p, ticks, asks)
@@ -1450,6 +1449,31 @@ rcon.print(helpers.table_to_json(out))
 # -- helpers --------------------------------------------------------------------------------------
 def _lua_items(items):
     return "{" + ", ".join(_lua_q(i) for i in items) + "}"
+
+
+def _mean(ms):
+    """The Measurement over consecutive windows ``ms``: each row's got the mean (the counts over
+    their whole span), connected if any window saw an item."""
+    if len(ms) == 1:
+        return ms[0]
+    first, n = ms[-1], len(ms)
+    order, by = [], {}
+    for m in ms:
+        for r in m:
+            k = (r.end, r.item)
+            if k not in by:
+                order.append(k)
+                by[k] = []
+            by[k].append(r)
+    rows = []
+    for k in order:
+        rs = by[k]
+        gots = [r.got for r in rs]
+        got = None if any(g is None for g in gots) else sum(gots) / n   # a window without the
+        conn = None if rs[-1].connected is None else any(r.connected for r in rs)   # row: 0
+        rows.append(rs[-1]._replace(got=got, connected=conn))
+    return Measurement(rows, first.version, first.game, ms[0].start,
+                       sum(m.ticks for m in ms), first.ends, first.hands)
 
 
 def _settling(p):
@@ -1905,8 +1929,9 @@ for _, e in pairs(s.find_entities_filtered{area = __AREA__, force = 'oracle'}) d
       local m = {x = e.position.x, y = e.position.y, boxes = {}}
       for i = 1, n do
         local okp, pr = pcall(function() return e.get_fluid_box_prototype(i) end)
-        if okp and pr and pr[1] then pr = pr[1] end
-        local box = {type = okp and pr and pr.production_type or nil, nb = {}}
+        if okp and type(pr) == 'table' and pr[1] then pr = pr[1] end
+        local okt, pt = pcall(function() return pr.production_type end)
+        local box = {type = okp and okt and pt or nil, nb = {}}
         local okf, f = pcall(function() return e.get_fluid_filter(i) end)
         box.fluid = okf and f and f.name or nil
         local okn, nbs = pcall(function() return e.get_fluid_box_neighbours(i) end)

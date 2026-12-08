@@ -7,8 +7,11 @@ ENTRY is a corpus entry folder (``design.fk``, ``layout.fkp``, ``asks.json``, ``
 feed: drivers with a stated rate metered at it (free otherwise), consumers capped at their rate
 (intermittent with none), the force's hands from build.json.
 
-- **The judge**: ``fkcore.routed.solve`` on the layout, the throughput model's lane graph: the
-  flow it admits into each lane node of every belt tile (``res.flow``).
+- **The judge**: ``tools/corpus.py``'s (the corpus's own offline judge, ``judge_rows``): for a
+  design whose ends are chests or machines ``fkcore.routed.solve``; for one whose ends are
+  sealed ports ``port_rows`` (the throughput model with free supply inside every in port and an
+  open sink inside every out port, so a consumer port's judged figure is its capacity, compared
+  here up to its ask). The walk below rebuilds the same lane graph to read its flows.
 - **The game**: ``fkcore.oracle``: the entry placed and fed, settled (windows until two agree),
   then ``o.flow`` counts the items that enter every transport-belt tile over ``--ticks``,
   exactly (a pulse-reading belt into a counting combinator).
@@ -35,6 +38,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
 from fkcore import fkp, oracle, routed  # noqa: E402
+sys.path.insert(0, HERE)
+import corpus as ct  # noqa: E402  (tools/corpus.py: the corpus's judge)
 from fkcore import throughput as tp  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
@@ -87,6 +92,72 @@ def judge(flat, lay, cat, hands):
     for key in order:
         lanes[key] = tuple(sum(rr.res.flow.get((key, ln), {}).values()) for ln in ("L", "R"))
     return lanes, order, rr
+
+
+def port_solve(entry, flat, lay, cat):
+    """``tools/corpus.py`` ``port_rows``' solve, kept to read its lane flows: (lane graph,
+    result, {port: {lane node: items}}). The same calls in the same order; port_rows returns
+    only the end rows."""
+    from fkcore import expand, lanes, rates
+    edges = expand.port_edges(flat, lay, cat)
+    hand, bulk = ct.force_hands(entry)
+    lg = lanes.build(lay, cat, hand=hand, bulk_hand=bulk)
+    view, _ins, _outs = rates.open_ports(flat)
+    model = rates.solve(view)
+    flat._port_edges = edges
+    machines, supply, demand, _base = routed._ends(view, lay, cat, model, lg)
+    at = {}
+    for e in lay.entities.values():
+        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+    lanes_of = {}
+    for key, pe in edges.items():
+        if key not in entry.ends:
+            continue
+        port = flat.ports[key]
+        ent = at.get(tuple(pe.inside))
+        if ent is None or pe.fluid:
+            continue
+        lanes_of[key] = ct._port_lanes(port, lg, ent)
+        for nid, items in lanes_of[key].items():
+            table = supply if port.dir == "in" else demand
+            table[nid] = {i: ct.INF for i in items}
+    res = tp.solve(lg, supply=supply, demand=demand, machines=machines)
+    return lg, res, lanes_of
+
+
+def walk_port(o, p, lg, res, end, role, lane_nodes, records):
+    """A port end's determined elements: the lane(s) just inside it, as far as each runs without
+    a branch, and the arms on them."""
+    out = []
+    if not lane_nodes:
+        return ["    the judge has no lane at this port (a fluid port, or no belt inside it)"]
+    for ln in lane_nodes:
+        chain = _lane_chain(lg, ln, down=(role == "driver"))
+        jin = sum(res.flow.get(ln, {}).values())
+        held = []
+        for n in chain:
+            lanes_held = o.inspect(p, n[0]).get("lanes") or []
+            idx = 0 if n[1] == "L" else 1
+            held.append(sum(lanes_held[idx].values()) if len(lanes_held) > idx else 0)
+        peers = _arms(lg, chain, "pickup" if role == "driver" else "drop")
+        out.append(f"    the {_span(chain)} inside the port: judge {jin:.3f}/s; game holds "
+                   f"{sum(held)} items ({max(held) if held else 0} on its fullest tile)")
+        records.append({"element": _span(chain), "kind": "lane", "tiles": [n[0] for n in chain],
+                        "lane": ln[1], "judge": jin,
+                        "game": {"held": sum(held), "fullest": max(held) if held else 0},
+                        "why": "the port's own lane, as far as it runs without a branch"})
+        for k, ns in sorted(peers.items()):
+            f = sum(sum(res.edge_flow.get((n, (k, "")) if role == "driver" else ((k, ""), n),
+                                          {}).values()) for n in ns)
+            st = o.inspect(p, k)
+            verb = "takes from it" if role == "driver" else "puts on it"
+            out.append(f"      arm {k} ({verb}): judge {f:.3f}/s; game {st.get('status')} "
+                       f"(picks from {st.get('pickup')}, drops on {st.get('drop')})")
+            records.append({"element": k, "kind": "arm", "judge": f,
+                            "game": {"status": st.get("status"), "pickup": st.get("pickup"),
+                                     "drop": st.get("drop")},
+                            "why": f"an arm that {verb.split()[0]} that lane"})
+    return out
 
 
 def _close(a, b, tol, floor):
@@ -206,7 +277,14 @@ def compare(entry, layout=None, ticks=3600, tol=0.05, tiles=False):
     "settled", "windows", "ends": [{end, role, item, asked, judge, game, differs}], "elements":
     [{end, role, judge_end, game_end, element, kind, judge, game, why, ...}]}."""
     flat, lay, lay_path, asks, hands, stack, cat = load(entry, layout)
-    jl, order, rr = judge(flat, lay, cat, hands)
+    E = ct.Entry(os.path.normpath(entry))
+    ports = any(end in (getattr(flat, "ports", {}) or {}) for end in E.ends)
+    judged = {r[0]: r for r in ct.judge_rows(E, flat, lay, cat)}
+    if ports:
+        plg, pres, lanes_of = port_solve(E, flat, lay, cat)
+        jl, order, rr = {}, [], None
+    else:
+        jl, order, rr = judge(flat, lay, cat, hands)
     lines = [f"{os.path.basename(entry)}: {os.path.relpath(lay_path, entry)}, hands {hands}"]
     floor = 60.0 / ticks
     with oracle.Oracle(name="jvo", hands=hands, belt_stack=stack) as o:
@@ -215,15 +293,21 @@ def compare(entry, layout=None, ticks=3600, tol=0.05, tiles=False):
         m = o.measure(p, ticks, asks=asks, warm="settle")
         lines.append(f"game: Factorio {m.version}, settled {m.settled} after {m.windows} windows "
                      f"of {ticks} ticks")
-        rows = []
-        for r in m:
-            if r.asked is None and r.connected is None:
-                continue                      # a machine row with no ask: not an end of asks
-            nid = (r.end, "")
-            role = "consumer" if r.connected is not None else "driver"
-            table = rr.res.delivered if role == "consumer" else rr.res.supplied
-            jv = sum(table.get(nid, {}).values()) if nid in rr.lg.nodes else None
-            rows.append((r.end, role, r.item, r.asked, jv, r.got))
+        rows, oracle_end = [], {}
+        for d in ct._named(list(m), m):
+            if d["end"] not in E.ends:
+                continue                      # not an end of asks.json (a machine's own rows)
+            a = E.ends[d["end"]]
+            if d.get("item") not in (None, a.get("item")):
+                continue
+            role = a.get("role")
+            jv = judged.get(d["end"], (None,) * 5)[4]
+            if a.get("item") and cat.is_fluid(a["item"]):
+                jv = None                     # port_rows skips fluid ports: no figure, not 0
+            if jv is not None and role == "consumer" and a.get("rate") is not None:
+                jv = min(jv, float(a["rate"]))      # an open sink's capacity, up to the ask
+            oracle_end[d["end"]] = d["oracle_end"]
+            rows.append((d["end"], role, a.get("item"), a.get("rate"), jv, d["got"]))
         off = [x for x in rows if x[4] is not None and not _close(x[4], x[5], tol, floor)]
         none = [x for x in rows if x[4] is None]
         elements = []
@@ -249,11 +333,16 @@ def compare(entry, layout=None, ticks=3600, tol=0.05, tiles=False):
             for end, role, item, asked, jv, got in off:
                 lines.append(f"  {end} ({role}, judge {jv:.3f}, game {got:.3f}):")
                 recs = []
-                lines += walk(o, p, rr, end, role, ticks, recs)
+                if ports and end in lanes_of:
+                    lines += walk_port(o, p, plg, pres, end, role, list(lanes_of[end]), recs)
+                elif rr is not None:
+                    lines += walk(o, p, rr, oracle_end.get(end, end), role, ticks, recs)
+                else:
+                    lines.append("    not walked: a port design's own machine end")
                 for rec in recs:
                     elements.append(dict({"end": end, "role": role, "judge_end": jv,
                                           "game_end": got}, **rec))
-        if tiles:
+        if tiles and order:
             flows = o.flow(p, order, ticks, strict=False)
             lines.append("per tile (not determined for a net with many paths: judge and game may "
                          "route the same ends differently):")

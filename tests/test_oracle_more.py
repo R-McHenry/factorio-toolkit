@@ -78,11 +78,12 @@ class More(unittest.TestCase):
         self.assertLessEqual(lout.got, 1 / 60 + 1e-9)
 
     def test_settle(self):
-        """warm="settle": windows back to back until ``settle_n`` steps in a row agree within 1%
-        (or one item). A 40-tile belt line from empty (21 s for an item to cross at 1.875
-        tiles/s): the first 10 s windows see nothing or part of the flow; with one agreeing step
-        (``settle_n=1``) 2.1.26 returns the fifth window, with the default three the seventh,
-        both at 15/s (two more equal windows: a plateau is not taken for settled)."""
+        """warm="settle": windows back to back until the mean of the last ``settle_n`` agrees
+        with the mean of the ``settle_n`` before within 1% (or one item). A 40-tile belt line
+        from empty (21 s for an item to cross at 1.875 tiles/s): the first 10 s windows see
+        nothing or part of the flow; window against window (``settle_n=1``) 2.1.26 settles at
+        the fifth window, with the default three after nine (the last three against the three
+        before), at 15/s."""
         o = self.o
         p = o.place(belt_line(n=40), at=(256, 0))
         o.supply(p, "~iron/b0.in", item="iron-plate")
@@ -94,7 +95,8 @@ class More(unittest.TestCase):
         o.supply(q, "~iron/b0.in", item="iron-plate")
         o.sink(q, "~iron/b39.out", cap=math.inf)
         m = o.measure(q, 600, warm="settle")
-        self.assertEqual((m.settled, m.windows), (True, 7))
+        self.assertEqual((m.settled, m.windows, m.ticks), (True, 9, 1800))
+        self.assertEqual([r.got for r in m if r.end == "~iron/b39.out"], [15.0])
         m = o.measure(p, 600, warm="settle", settle_max=600)
         self.assertEqual((m.windows, m.settled), (1, False))
 
