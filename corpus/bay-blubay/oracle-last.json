@@ -3763,7 +3763,7 @@
   {
    "end": "bay_blubay/out_a",
    "item": "chemical-science-pack",
-   "asked": 4.1666,
+   "asked": 3.1985,
    "got": 2.983333333333333,
    "connected": true,
    "oracle_end": "bay_blubay/out_a"
@@ -3771,8 +3771,8 @@
   {
    "end": "bay_blubay/out_b",
    "item": "chemical-science-pack",
-   "asked": 4.1666,
-   "got": 3.0,
+   "asked": 3.1985,
+   "got": 3.011111111111111,
    "connected": true,
    "oracle_end": "bay_blubay/out_b"
   },
@@ -3835,5 +3835,5 @@
  "metered_drivers": [],
  "passed": false,
  "layout_sha256": "9afb96f4ae94a8236b629bed91ad6679eee777807798ce6076ee31220fc80695",
- "date": "2026-12-08T00:33:27"
+ "date": "2026-12-08T01:04:52"
 }

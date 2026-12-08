@@ -4,34 +4,34 @@ A megabase chain from lab-session, copied as the lab built it: `lab-session/fk-r
 
 ## Rates
 
-Product: productivity-module, 1.1/s. half of bay-pmbay's 2.2/s: MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub).
+Product: productivity-module, 1.019/s. **Lowered from the plan's 1.1/s (Rory 12-08).** The plan's figure: half of bay-pmbay's 2.2/s: MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub). This design's 5 last machines make 1.019/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.60) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 3.72 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('productivity-module', 1.1/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: petroleum-gas. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('productivity-module', 1.019/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: petroleum-gas. Raw inputs:
 
-- coal: 3.7589/s
-- copper-ore: 18.9050/s
-- iron-ore: 10.3478/s
-- petroleum-gas: 75.1777/s
+- coal: 3.4821/s
+- copper-ore: 17.5129/s
+- iron-ore: 9.5858/s
+- petroleum-gas: 69.6419/s
 
 - plan note: productivity-module: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 - plan note: oil: petroleum-gas is a raw input here, its refineries and crude oil not planned
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| pmchain/pm | consumer | productivity-module | 1.1 | 1.1 |
-| pmchain/cu_in | driver | copper-ore | 18.905 | the plan's 18.9050/s |
-| pmchain/fe_in | driver | iron-ore | 10.3478 | the plan's 10.3478/s |
-| pmchain/gas_in | driver | petroleum-gas | 75.1777 | the plan's 75.1777/s |
-| pmchain/coal_in | driver | coal | 3.7589 | the plan's 3.7589/s |
+| pmchain/pm | consumer | productivity-module | 1.019 | 1.019 |
+| pmchain/cu_in | driver | copper-ore | 17.5129 | the plan's 17.5129/s |
+| pmchain/fe_in | driver | iron-ore | 9.5858 | the plan's 9.5858/s |
+| pmchain/gas_in | driver | petroleum-gas | 69.6419 | the plan's 69.6419/s |
+| pmchain/coal_in | driver | coal | 3.4821 | the plan's 3.4821/s |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port pm      : out productivity-module rate=1.1/s @n83
-port cu_in   : in  copper-ore | copper-ore rate=18.905/s @s3
-port fe_in   : in  iron-ore | iron-ore rate=10.3478/s @s13
-port gas_in  : in  petroleum-gas rate=75.1777/s @s53
-port coal_in : in  coal rate=3.7589/s @s59
+port pm      : out productivity-module rate=1.019/s @n83
+port cu_in   : in  copper-ore | copper-ore rate=17.5129/s @s3
+port fe_in   : in  iron-ore | iron-ore rate=9.5858/s @s13
+port gas_in  : in  petroleum-gas rate=69.6419/s @s53
+port coal_in : in  coal rate=3.4821/s @s59
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

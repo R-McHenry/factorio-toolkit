@@ -1843,7 +1843,7 @@
   {
    "end": "bay_grnbay/out_a",
    "item": "logistic-science-pack",
-   "asked": 8.3333,
+   "asked": 7.5125,
    "got": 7.333333333333333,
    "connected": true,
    "oracle_end": "bay_grnbay/out_a"
@@ -1851,7 +1851,7 @@
   {
    "end": "bay_grnbay/out_b",
    "item": "logistic-science-pack",
-   "asked": 8.3333,
+   "asked": 7.5125,
    "got": 7.3500000000000005,
    "connected": true,
    "oracle_end": "bay_grnbay/out_b"
@@ -1897,7 +1897,7 @@
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
- "passed": false,
+ "passed": true,
  "layout_sha256": "fda148e359be7a442fba6f05567ab1c735842ce7dc1f779569e219e49b930829",
- "date": "2026-12-08T00:33:55"
+ "date": "2026-12-08T01:04:42"
 }

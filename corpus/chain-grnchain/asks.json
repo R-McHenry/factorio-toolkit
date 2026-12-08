@@ -1,12 +1,12 @@
 {
  "design": "chain-grnchain",
  "source": "lab-session/fk-run/lab/grnchain (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: half of bay-grnbay's 16.6667/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 GREEN bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 measured 4.4 then 5.4/s a chain before its fixes, no target written: the table's rule; inputs by fkcore.plan.plan('logistic-science-pack', 8.3333, asm3, electric furnace, prod2, raw=[])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: half of bay-grnbay's 16.6667/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 GREEN bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 measured 4.4 then 5.4/s a chain before its fixes, no target written: the table's rule; inputs by fkcore.plan.plan('logistic-science-pack', 7.513, asm3, electric furnace, prod2, raw=[])",
  "nets": {
   "product": {
    "item": "logistic-science-pack",
    "reach": "reach",
-   "total": 8.3333
+   "total": 7.513
   }
  },
  "ends": {
@@ -14,20 +14,20 @@
    "role": "consumer",
    "net": "product",
    "item": "logistic-science-pack",
-   "rate": 8.3333
+   "rate": 7.513
   },
   "grnchain/fe_in": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 28.3565,
+   "rate": 25.5652,
    "stated": false
   },
   "grnchain/cu_in": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 5.8536,
+   "rate": 5.2774,
    "stated": false
   }
  }

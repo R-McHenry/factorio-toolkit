@@ -4,37 +4,37 @@ A megabase chain from lab-session, copied as the lab built it: `lab-session/fk-r
 
 ## Rates
 
-Product: chemical-science-pack, 4.1666/s. half of bay-blubay's 8.3333/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 2 BLUE bay(s): 8.3333/s a bay, 4.1666/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.1667 rounded).
+Product: chemical-science-pack, 3.199/s. **Lowered from the plan's 4.1666/s (Rory 12-08).** The plan's figure: half of bay-blubay's 8.3333/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 2 BLUE bay(s): 8.3333/s a bay, 4.1666/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.1667 rounded). This design's 12 last machines make 3.199/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 10.25 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('chemical-science-pack', 4.1666/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: sulfur, petroleum-gas. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('chemical-science-pack', 3.199/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: sulfur, petroleum-gas. Raw inputs:
 
-- coal: 3.4447/s
-- copper-ore: 12.9345/s
-- iron-ore: 25.3961/s
-- petroleum-gas: 68.8934/s
-- sulfur: 1.6801/s
+- coal: 2.6447/s
+- copper-ore: 9.9307/s
+- iron-ore: 19.4984/s
+- petroleum-gas: 52.8945/s
+- sulfur: 1.2899/s
 
 - plan note: pipe: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 - plan note: oil: petroleum-gas is a raw input here, its refineries and crude oil not planned
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| bluchain/blu | consumer | chemical-science-pack | 4.1666 | 4.1666 |
-| bluchain/fe_in | driver | iron-ore | 25.3961 | the plan's 25.3961/s |
-| bluchain/cu_in | driver | copper-ore | 12.9345 | the plan's 12.9345/s |
-| bluchain/coal_in | driver | coal | 3.4447 | the plan's 3.4447/s |
-| bluchain/gas_in | driver | petroleum-gas | 68.8934 | the plan's 68.8934/s |
-| bluchain/sulfur_in | driver | sulfur | 1.6801 | the plan's 1.6801/s |
+| bluchain/blu | consumer | chemical-science-pack | 3.199 | 3.199 |
+| bluchain/fe_in | driver | iron-ore | 19.4984 | the plan's 19.4984/s |
+| bluchain/cu_in | driver | copper-ore | 9.9307 | the plan's 9.9307/s |
+| bluchain/coal_in | driver | coal | 2.6447 | the plan's 2.6447/s |
+| bluchain/gas_in | driver | petroleum-gas | 52.8945 | the plan's 52.8945/s |
+| bluchain/sulfur_in | driver | sulfur | 1.2899 | the plan's 1.2899/s |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port blu       : out chemical-science-pack rate=4.1666/s @s78
-port fe_in     : in  iron-ore | iron-ore rate=25.3961/s @s13
-port cu_in     : in  copper-ore | copper-ore rate=12.9345/s @s3
-port coal_in   : in  coal rate=3.4447/s @s35
-port gas_in    : in  petroleum-gas rate=68.8934/s @s29
-port sulfur_in : in  sulfur | sulfur rate=1.6801/s @s100
+port blu       : out chemical-science-pack rate=3.199/s @s78
+port fe_in     : in  iron-ore | iron-ore rate=19.4984/s @s13
+port cu_in     : in  copper-ore | copper-ore rate=9.9307/s @s3
+port coal_in   : in  coal rate=2.6447/s @s35
+port gas_in    : in  petroleum-gas rate=52.8945/s @s29
+port sulfur_in : in  sulfur | sulfur rate=1.2899/s @s100
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

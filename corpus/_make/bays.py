@@ -281,6 +281,127 @@ def with_rate(line, rate):
         f"{line} rate={rate:g}/s"
 
 
+#: Rory 12-08 ("is it missing upgrades or modules maybe?" ... "otherwise lower the ask is the
+#: solution I think"): the design-bound entries ask what their last machines make at full speed
+#: (the rate model, modules and beacons as the source writes them; every module and beacon is in
+#: the layout and active in the oracle). name -> {rate, outs (shares, or None: as the plan's),
+#: beacons in reach of a last machine, last machines, machines prod2b would need for the plan's rate}.
+#: mod-redmod: only r_b is short (RedPair's 2 of 5 stacks make 2.1128/s); r_a keeps the plan's 2.52
+LOWERED = {
+ "chain-yelchain": {
+  "rate": 6.439,
+  "outs": None,
+  "beacons": "2..3 (mean 2.71)",
+  "final": 14,
+  "prod2b": 11.96
+ },
+ "chain-rfchain": {
+  "rate": 0.96,
+  "outs": None,
+  "beacons": "2..3 (mean 2.67)",
+  "final": 6,
+  "prod2b": 9.23
+ },
+ "chain-grnchain": {
+  "rate": 7.513,
+  "outs": None,
+  "beacons": "2..3 (mean 2.71)",
+  "final": 14,
+  "prod2b": 10.25
+ },
+ "chain-pmchain": {
+  "rate": 1.019,
+  "outs": None,
+  "beacons": "2..3 (mean 2.60)",
+  "final": 5,
+  "prod2b": 3.72
+ },
+ "chain-purchain": {
+  "rate": 1.785,
+  "outs": None,
+  "beacons": "2..3 (mean 2.50)",
+  "final": 4,
+  "prod2b": 2.99
+ },
+ "chain-bluchain": {
+  "rate": 3.199,
+  "outs": None,
+  "beacons": "2..3 (mean 2.67)",
+  "final": 12,
+  "prod2b": 10.25
+ },
+ "mod-engmod": {
+  "rate": 2.834,
+  "outs": {
+   "eng_a": 0.5555555555555556,
+   "eng_b": 0.4444444444444444
+  },
+  "beacons": "2..3 (mean 2.56)",
+  "final": 9,
+  "prod2b": 6.89
+ },
+ "mod-redmod": {
+  "rate": 4.6328,
+  "outs": {
+   "r_a": 0.54395,
+   "r_b": 0.45605
+  },
+  "beacons": "2..3 (mean 2.60)",
+  "final": 10,
+  "prod2b": 6.2
+ },
+ "bay-yelbay": {
+  "rate": 12.879,
+  "outs": None,
+  "beacons": "2..3 (mean 2.71)",
+  "final": 28,
+  "prod2b": 23.93
+ },
+ "bay-rfbay": {
+  "rate": 1.919,
+  "outs": None,
+  "beacons": "2..3 (mean 2.67)",
+  "final": 12,
+  "prod2b": 18.46
+ },
+ "bay-grnbay": {
+  "rate": 15.025,
+  "outs": None,
+  "beacons": "2..3 (mean 2.71)",
+  "final": 28,
+  "prod2b": 20.51
+ },
+ "bay-pmbay": {
+  "rate": 2.037,
+  "outs": None,
+  "beacons": "2..3 (mean 2.60)",
+  "final": 10,
+  "prod2b": 7.45
+ },
+ "bay-purbay": {
+  "rate": 3.571,
+  "outs": None,
+  "beacons": "2..3 (mean 2.50)",
+  "final": 8,
+  "prod2b": 5.98
+ },
+ "bay-blubay": {
+  "rate": 6.397,
+  "outs": None,
+  "beacons": "2..3 (mean 2.67)",
+  "final": 24,
+  "prod2b": 20.51
+ },
+ "bay-efbay": {
+  "rate": 0.95,
+  "outs": None,
+  "beacons": "1..1 (mean 1.00)",
+  "final": 2,
+  "prod2b": 2.48
+ }
+}
+
+
 def make(name, spec):
     lab = os.path.join(LAB, spec["lab"])
     d = os.path.join(CORPUS, name)
@@ -292,6 +413,10 @@ def make(name, spec):
     shutil.copy(os.path.join(lab, "lab_feed.fkp"), os.path.join(d, "layout.fkp"))
     feed = open(os.path.join(lab, "lab_feed.fk"), encoding="utf-8").read()
     inst = re.search(r"^(\w+)\s*=\s*(\w+)\s*@", feed, re.M).group(1)
+    low = LOWERED.get(name)
+    plan_rate = spec["rate"]
+    if low:
+        spec = dict(spec, rate=low["rate"], outs=low["outs"] or spec["outs"])
     raws, notes = plan_raw(spec["product"], spec["rate"], spec["raw"])
     ends, rows = {}, []
     for port, share in spec["outs"].items():
@@ -375,7 +500,16 @@ def make(name, spec):
               f"were written into the world by `standin.feed` and are not in it, so the "
               f"oracle's own feed stands on free tiles.", "",
               "## Rates", "",
-              f"Product: {spec['product']}, {spec['rate']:g}/s. {spec['why']}.", "",
+              f"Product: {spec['product']}, {spec['rate']:g}/s. " + (
+                  f"**Lowered from the plan's {plan_rate:g}/s (Rory 12-08).** The plan's figure: "
+                  f"{spec['why']}. This design's {low['final']} last machines make "
+                  f"{low['rate']:g}/s at full speed: each holds every module the source writes "
+                  f"(productivity module 2 in every slot that takes it) and has {low['beacons']} "
+                  f"beacons of two speed module 2 in reach, where the plan's setup (mega_calc "
+                  f"prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take "
+                  f"{low['prod2b']} of these machines. The oracle shows every module and beacon "
+                  f"in place. So the ask is what the design makes at full speed, and the inputs "
+                  f"follow from it." if low else f"{spec['why']}."), "",
               "Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan("
               f"{spec['product']!r}, {spec['rate']:g}/s)` with assembling machine 3, electric "
               "furnaces and productivity module 2 in every crafter that takes it (the kinds in "

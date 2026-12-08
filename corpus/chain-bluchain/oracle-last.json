@@ -387,7 +387,7 @@
   {
    "end": "bluchain/blu",
    "item": "chemical-science-pack",
-   "asked": 4.1666,
+   "asked": 3.199,
    "got": 3.0,
    "connected": true,
    "oracle_end": "bluchain/blu"
@@ -1931,5 +1931,5 @@
  "metered_drivers": [],
  "passed": false,
  "layout_sha256": "2286d3295c906034c270d5b6523bbe66a36fde77c23863a07ae5aad5cd6c134d",
- "date": "2026-12-08T00:37:21"
+ "date": "2026-12-08T01:05:09"
 }

@@ -475,8 +475,8 @@
   {
    "end": "yelchain/yel",
    "item": "utility-science-pack",
-   "asked": 8.3333,
-   "got": 6.433333333333334,
+   "asked": 6.439,
+   "got": 6.438888888888889,
    "connected": true,
    "oracle_end": "yelchain/yel"
   }
@@ -489,7 +489,7 @@
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
- "passed": false,
+ "passed": true,
  "layout_sha256": "305bc5691857ffdf649dd03d1c69bfd4a02b90b54a98c016163ba9a9e7b7ed72",
- "date": "2026-12-08T00:39:06"
+ "date": "2026-12-08T01:05:34"
 }

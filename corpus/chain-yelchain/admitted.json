@@ -1,0 +1,508 @@
+{
+ "rows": [
+  {
+   "end": "yelchain/low_density_structure_in",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 5.266666666666667,
+   "connected": null,
+   "oracle_end": "yelchain/low_density_structure_in"
+  },
+  {
+   "end": "yelchain/processing_unit_in",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 3.4666666666666663,
+   "connected": null,
+   "oracle_end": "yelchain/processing_unit_in"
+  },
+  {
+   "end": "yelchain/rf_in",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 1.7333333333333334,
+   "connected": null,
+   "oracle_end": "yelchain/rf_in"
+  },
+  {
+   "end": "yelchain/y1/0/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.22236354326677002,
+   "connected": true,
+   "oracle_end": "yelchain/y1/0/u/m0"
+  },
+  {
+   "end": "yelchain/y1/0/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.11118177163338501,
+   "connected": true,
+   "oracle_end": "yelchain/y1/0/u/m0"
+  },
+  {
+   "end": "yelchain/y1/0/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.33354531490015504,
+   "connected": true,
+   "oracle_end": "yelchain/y1/0/u/m0"
+  },
+  {
+   "end": "yelchain/y1/0/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4166666666666667,
+   "connected": null,
+   "oracle_end": "yelchain/y1/0/u/m0"
+  },
+  {
+   "end": "yelchain/y1/1/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.25583282130056195,
+   "connected": true,
+   "oracle_end": "yelchain/y1/1/u/m0"
+  },
+  {
+   "end": "yelchain/y1/1/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.12791641065028098,
+   "connected": true,
+   "oracle_end": "yelchain/y1/1/u/m0"
+  },
+  {
+   "end": "yelchain/y1/1/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.3837492319508429,
+   "connected": true,
+   "oracle_end": "yelchain/y1/1/u/m0"
+  },
+  {
+   "end": "yelchain/y1/1/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y1/1/u/m0"
+  },
+  {
+   "end": "yelchain/y1/2/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.26479339477726443,
+   "connected": true,
+   "oracle_end": "yelchain/y1/2/u/m0"
+  },
+  {
+   "end": "yelchain/y1/2/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.13239669738863222,
+   "connected": true,
+   "oracle_end": "yelchain/y1/2/u/m0"
+  },
+  {
+   "end": "yelchain/y1/2/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.3971900921658966,
+   "connected": true,
+   "oracle_end": "yelchain/y1/2/u/m0"
+  },
+  {
+   "end": "yelchain/y1/2/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.48333333333333334,
+   "connected": null,
+   "oracle_end": "yelchain/y1/2/u/m0"
+  },
+  {
+   "end": "yelchain/y1/3/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.2558328213005619,
+   "connected": true,
+   "oracle_end": "yelchain/y1/3/u/m0"
+  },
+  {
+   "end": "yelchain/y1/3/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.12791641065028095,
+   "connected": true,
+   "oracle_end": "yelchain/y1/3/u/m0"
+  },
+  {
+   "end": "yelchain/y1/3/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.3837492319508429,
+   "connected": true,
+   "oracle_end": "yelchain/y1/3/u/m0"
+  },
+  {
+   "end": "yelchain/y1/3/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y1/3/u/m0"
+  },
+  {
+   "end": "yelchain/y1/4/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.255832821300562,
+   "connected": true,
+   "oracle_end": "yelchain/y1/4/u/m0"
+  },
+  {
+   "end": "yelchain/y1/4/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.127916410650281,
+   "connected": true,
+   "oracle_end": "yelchain/y1/4/u/m0"
+  },
+  {
+   "end": "yelchain/y1/4/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.38374923195084304,
+   "connected": true,
+   "oracle_end": "yelchain/y1/4/u/m0"
+  },
+  {
+   "end": "yelchain/y1/4/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y1/4/u/m0"
+  },
+  {
+   "end": "yelchain/y1/5/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.255832821300562,
+   "connected": true,
+   "oracle_end": "yelchain/y1/5/u/m0"
+  },
+  {
+   "end": "yelchain/y1/5/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.127916410650281,
+   "connected": true,
+   "oracle_end": "yelchain/y1/5/u/m0"
+  },
+  {
+   "end": "yelchain/y1/5/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.38374923195084304,
+   "connected": true,
+   "oracle_end": "yelchain/y1/5/u/m0"
+  },
+  {
+   "end": "yelchain/y1/5/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y1/5/u/m0"
+  },
+  {
+   "end": "yelchain/y1/6/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.2223635432667698,
+   "connected": true,
+   "oracle_end": "yelchain/y1/6/u/m0"
+  },
+  {
+   "end": "yelchain/y1/6/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.1111817716333849,
+   "connected": true,
+   "oracle_end": "yelchain/y1/6/u/m0"
+  },
+  {
+   "end": "yelchain/y1/6/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.33354531490015465,
+   "connected": true,
+   "oracle_end": "yelchain/y1/6/u/m0"
+  },
+  {
+   "end": "yelchain/y1/6/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.39999999999999997,
+   "connected": null,
+   "oracle_end": "yelchain/y1/6/u/m0"
+  },
+  {
+   "end": "yelchain/y2/0/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.22236354326676996,
+   "connected": true,
+   "oracle_end": "yelchain/y2/0/u/m0"
+  },
+  {
+   "end": "yelchain/y2/0/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.11118177163338498,
+   "connected": true,
+   "oracle_end": "yelchain/y2/0/u/m0"
+  },
+  {
+   "end": "yelchain/y2/0/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.333545314900155,
+   "connected": true,
+   "oracle_end": "yelchain/y2/0/u/m0"
+  },
+  {
+   "end": "yelchain/y2/0/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4166666666666667,
+   "connected": null,
+   "oracle_end": "yelchain/y2/0/u/m0"
+  },
+  {
+   "end": "yelchain/y2/1/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.255832821300562,
+   "connected": true,
+   "oracle_end": "yelchain/y2/1/u/m0"
+  },
+  {
+   "end": "yelchain/y2/1/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.127916410650281,
+   "connected": true,
+   "oracle_end": "yelchain/y2/1/u/m0"
+  },
+  {
+   "end": "yelchain/y2/1/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.38374923195084304,
+   "connected": true,
+   "oracle_end": "yelchain/y2/1/u/m0"
+  },
+  {
+   "end": "yelchain/y2/1/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y2/1/u/m0"
+  },
+  {
+   "end": "yelchain/y2/2/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.255832821300562,
+   "connected": true,
+   "oracle_end": "yelchain/y2/2/u/m0"
+  },
+  {
+   "end": "yelchain/y2/2/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.127916410650281,
+   "connected": true,
+   "oracle_end": "yelchain/y2/2/u/m0"
+  },
+  {
+   "end": "yelchain/y2/2/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.38374923195084304,
+   "connected": true,
+   "oracle_end": "yelchain/y2/2/u/m0"
+  },
+  {
+   "end": "yelchain/y2/2/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y2/2/u/m0"
+  },
+  {
+   "end": "yelchain/y2/3/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.255832821300562,
+   "connected": true,
+   "oracle_end": "yelchain/y2/3/u/m0"
+  },
+  {
+   "end": "yelchain/y2/3/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.127916410650281,
+   "connected": true,
+   "oracle_end": "yelchain/y2/3/u/m0"
+  },
+  {
+   "end": "yelchain/y2/3/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.38374923195084304,
+   "connected": true,
+   "oracle_end": "yelchain/y2/3/u/m0"
+  },
+  {
+   "end": "yelchain/y2/3/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y2/3/u/m0"
+  },
+  {
+   "end": "yelchain/y2/4/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.25583282130056195,
+   "connected": true,
+   "oracle_end": "yelchain/y2/4/u/m0"
+  },
+  {
+   "end": "yelchain/y2/4/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.12791641065028098,
+   "connected": true,
+   "oracle_end": "yelchain/y2/4/u/m0"
+  },
+  {
+   "end": "yelchain/y2/4/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.3837492319508429,
+   "connected": true,
+   "oracle_end": "yelchain/y2/4/u/m0"
+  },
+  {
+   "end": "yelchain/y2/4/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y2/4/u/m0"
+  },
+  {
+   "end": "yelchain/y2/5/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.255832821300562,
+   "connected": true,
+   "oracle_end": "yelchain/y2/5/u/m0"
+  },
+  {
+   "end": "yelchain/y2/5/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.127916410650281,
+   "connected": true,
+   "oracle_end": "yelchain/y2/5/u/m0"
+  },
+  {
+   "end": "yelchain/y2/5/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.38374923195084304,
+   "connected": true,
+   "oracle_end": "yelchain/y2/5/u/m0"
+  },
+  {
+   "end": "yelchain/y2/5/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "yelchain/y2/5/u/m0"
+  },
+  {
+   "end": "yelchain/y2/6/u/m0",
+   "item": "processing-unit",
+   "asked": null,
+   "got": 0.2313241167434723,
+   "connected": true,
+   "oracle_end": "yelchain/y2/6/u/m0"
+  },
+  {
+   "end": "yelchain/y2/6/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.11566205837173615,
+   "connected": true,
+   "oracle_end": "yelchain/y2/6/u/m0"
+  },
+  {
+   "end": "yelchain/y2/6/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.3469861751152084,
+   "connected": true,
+   "oracle_end": "yelchain/y2/6/u/m0"
+  },
+  {
+   "end": "yelchain/y2/6/u/m0",
+   "item": "utility-science-pack",
+   "asked": null,
+   "got": 0.43333333333333335,
+   "connected": null,
+   "oracle_end": "yelchain/y2/6/u/m0"
+  },
+  {
+   "end": "yelchain/yel",
+   "item": "utility-science-pack",
+   "asked": 6.439,
+   "got": 6.438888888888889,
+   "connected": true,
+   "oracle_end": "yelchain/yel"
+  }
+ ],
+ "ticks": 3600,
+ "warm": "settle",
+ "window_s": 60.0,
+ "windows": 7,
+ "settled": true,
+ "start": 15000,
+ "factorio": "2.1.26",
+ "research": "all",
+ "metered_drivers": [],
+ "capped_sinks": true,
+ "hands": {
+  "hand": 4,
+  "bulk_hand": 12,
+  "belt_stack": 4
+ },
+ "layout_sha256": "305bc5691857ffdf649dd03d1c69bfd4a02b90b54a98c016163ba9a9e7b7ed72",
+ "asks_sha256": "00de50ecc38111cd6f8682e9fafec6e4eee5910be8fee9c330540e81525b8452",
+ "date": "2026-12-08T01:05:34",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\corpus",
+  "sha": "dfb9436",
+  "version": "4.4.0",
+  "router": "5.0-integ"
+ }
+}

@@ -431,6 +431,57 @@ and the game (r_a met, r_b 2.07) agree. My asks give each port half (2.52), from
 module output feeds one stack"; RedPair's stacks are not equal, so `r_b` is design-bound at
 2.11 and `r_a` has room. The README says so; the asks are unchanged.
 
+## Design-bound entries: modules, beacons, and the lowered asks (Rory 12-08)
+
+Rory: "is it missing upgrades or modules maybe?" and "otherwise lower the ask is the solution I
+think". The plan's setup (`lab-session\mega_calc.py`, prod2b) is productivity module 2 in every
+machine that takes it and 8 speed-2 beacons each. Per entry: (a) the source writes `Asm3` /
+`EFurn` / `Chem` with `modules=productivity-module-2` and `Beacon` with `modules=speed-module-2`
+(`pucells.fk`), one to three Beacons a cell; (b) the layout holds exactly that (counted from the
+`.fkp` configs: 4 prod2 in every last machine that takes them, every beacon 2 speed2; beacons in
+reach counted by each beacon's 3-tile supply area over the machine's tiles); (c) the oracle at
+`research="all"` (`inspect` on a sample last machine and a beacon): the modules present and the
+game's own speed and productivity bonus. Inspected at placement, before any tick, so the status
+reads "no_power" there (the measurements run them).
+
+| Entry | Last machines | Source and layout: modules a machine | Beacons in reach (layout) | Oracle, a sample last machine | Plan prod2b: machines for the plan rate | Full speed = new ask | Oracle at the new ask |
+|---|---|---|---|---|---|---|---|
+| chain-yelchain | 14 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.71), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 11.96 for 8.333/s | 6.439/s | **admitted** |
+| chain-rfchain | 6 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.67), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 9.23 for 2.25/s | 0.96/s | 0.86 (0.90) |
+| chain-grnchain | 14 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.71), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 10.25 for 8.333/s | 7.513/s | **admitted** |
+| chain-pmchain | 5 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.60), 2 speed2 each | none (the recipe takes none), speed +127% | 3.72 for 1.1/s | 1.019/s | 0.75 (0.74) |
+| chain-purchain | 4 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.50), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 2.99 for 2.083/s | 1.785/s | 1.13 (0.64) |
+| chain-bluchain | 12 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.67), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 10.25 for 4.167/s | 3.199/s | 3.00 (0.94) |
+| mod-engmod | 9 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.56), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 6.89 for 3.36/s | 2.834/s | eng_a 1.22 (0.78), eng_b met |
+| mod-redmod | 10 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.60), 2 speed2 each | 4 prod2, speed +116%, prod +24% | 6.2 for 5.04/s | 4.633/s | **admitted** |
+| bay-yelbay | 28 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.71), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 23.93 for 16.667/s | 12.88/s | **admitted** |
+| bay-rfbay | 12 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.67), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 18.46 for 4.5/s | 1.919/s | 0.86, 0.86 (0.90) |
+| bay-grnbay | 28 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.71), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 20.51 for 16.667/s | 15.03/s | **admitted** |
+| bay-pmbay | 10 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.60), 2 speed2 each | none (the recipe takes none), speed +127% | 7.45 for 2.2/s | 2.037/s | 1.51 (0.74) |
+| bay-purbay | 8 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.50), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 5.98 for 4.167/s | 3.571/s | 1.12, 1.12 (0.63) |
+| bay-blubay | 24 assembling-machine-3 | 4 prod2 | 2..3 (mean 2.67), 2 speed2 each | 4 prod2, speed +87%, prod +24% | 20.51 for 8.333/s | 6.397/s | 2.98, 3.01 (0.93, 0.94) |
+| bay-efbay | 2 assembling-machine-3 | 4 prod2 | 1..1 (mean 1.00), 2 speed2 each | none (the recipe takes none), speed +90% | 2.48 for 2.2/s | 0.95/s | 0.73 (0.77) |
+
+**Answer to Rory's question:** no module is missing. Every last machine holds every productivity
+module its recipe takes (modules and electric furnaces take none, which the game confirms), every
+beacon holds its two speed modules, and the game's bonuses match. What differs from the plan is
+the beacons: these cells put 2 to 3 beacons in reach of a machine (efbay's 1), where prod2b counts
+8; at prod2b the plan's rates would take the machine counts in the table. That is how the designs
+were drawn, not a layout or oracle fault, and research adds nothing on these recipes (the game's
+productivity bonus is the modules' 24% exactly). So each ask is lowered to what its design makes
+at full speed; the inputs are scaled by `fkcore.plan.plan` at the new rate; each README states
+the plan's figure and why the entry's differs (`corpus/_make/bays.py` `LOWERED`). mod-redmod:
+only `r_b` is lowered (RedPair's 2 of 5 stacks, 2.1128/s); `r_a` keeps the plan's 2.52. mod-engmod
+splits 5:4 by its stacks (`e1` 5 cells on `eng_a`, `e2` 4 on `eng_b`).
+
+**Re-admitted at the lowered asks** (`--jobs 4`, 88 s, oracle on main `ed49d04` via this branch):
+5 more admitted (chain-yelchain, chain-grnchain, bay-yelbay, bay-grnbay, mod-redmod), **18 of 32
+in all**. The other ten lose more than 5% on the way and stay as router cases: pmchain/pmbay 26%,
+purchain/purbay 37% (the starving nets above), efbay 23%, engmod's `eng_a` 22%, rfchain/rfbay 10%,
+bluchain/blubay 6 to 7%. C4 says asks are never lowered to make a release pass; these were lowered
+by Rory's decision because the designs cannot make the plan's figure at full speed, which is a
+different reason, and the READMEs keep the plan's figure.
+
 ## The 13 bay-family designs with no stated rate
 
 What each would need written, and where the plan has a figure. None is derived here (the lead,
