@@ -1,12 +1,12 @@
 {
  "design": "bay-rfbay",
  "source": "lab-session/fk-run/lab/bay_rfbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md section 1's table: RF 4.5/s a bay (to the hub); a belt bay since 11-07 (section 2): out_a and out_b, a chain each, 2.25/s; inputs by fkcore.plan.plan('flying-robot-frame', 1.919, asm3, electric furnace, prod2, raw=['sulfuric-acid', 'lubricant'])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md section 1's table: RF 4.5/s a bay (to the hub); a belt bay since 11-07 (section 2): out_a and out_b, a chain each, 2.25/s; inputs by fkcore.plan.plan('flying-robot-frame', 1.74, asm3, electric furnace, prod2, raw=['sulfuric-acid', 'lubricant'])",
  "nets": {
   "product": {
    "item": "flying-robot-frame",
    "reach": "reach",
-   "total": 1.919
+   "total": 1.74
   }
  },
  "ends": {
@@ -14,54 +14,54 @@
    "role": "consumer",
    "net": "product",
    "item": "flying-robot-frame",
-   "rate": 0.9595
+   "rate": 0.87
   },
   "bay_rfbay/out_b": {
    "role": "consumer",
    "net": "product",
    "item": "flying-robot-frame",
-   "rate": 0.9595
+   "rate": 0.87
   },
   "bay_rfbay/s0n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 4.28,
+   "rate": 3.8808,
    "stated": false
   },
   "bay_rfbay/s0s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 4.28,
+   "rate": 3.8808,
    "stated": false
   },
   "bay_rfbay/s1n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 10.4547,
+   "rate": 9.4795,
    "stated": false
   },
   "bay_rfbay/s1s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 10.4547,
+   "rate": 9.4795,
    "stated": false
   },
   "bay_rfbay/f_acid_in": {
    "role": "driver",
    "net": "sulfuric-acid",
    "item": "sulfuric-acid",
-   "rate": 52.4604,
+   "rate": 47.567,
    "stated": false
   },
   "bay_rfbay/f_lube_in": {
    "role": "driver",
    "net": "lubricant",
    "item": "lubricant",
-   "rate": 18.7207,
+   "rate": 16.9745,
    "stated": false
   }
  }

@@ -332,7 +332,12 @@ LOWERED = {
   "outs": None,
   "beacons": "2..3 (mean 2.67)",
   "final": 6,
-  "prod2b": 9.23
+  "prod2b": 9.23,
+  "measured": {
+   "rate": 0.85,
+   "outs": None,
+   "note": "frames 0.85/s of 0.96 on round 1 (rounds 1 to 3 the same)"
+  }
  },
  "chain-grnchain": {
   "rate": 7.513,
@@ -346,7 +351,12 @@ LOWERED = {
   "outs": None,
   "beacons": "2..3 (mean 2.60)",
   "final": 5,
-  "prod2b": 3.72
+  "prod2b": 3.72,
+  "measured": {
+   "rate": 0.75,
+   "outs": None,
+   "note": "pm 0.75/s of 1.019 on round 2 (rounds 2 to 4 the same)"
+  }
  },
  "chain-purchain": {
   "rate": 1.785,
@@ -360,7 +370,12 @@ LOWERED = {
   "outs": None,
   "beacons": "2..3 (mean 2.67)",
   "final": 12,
-  "prod2b": 10.25
+  "prod2b": 10.25,
+  "measured": {
+   "rate": 2.99,
+   "outs": None,
+   "note": "blu 2.99/s of 3.199 on round 3"
+  }
  },
  "mod-engmod": {
   "rate": 2.834,
@@ -370,7 +385,12 @@ LOWERED = {
   },
   "beacons": "2..3 (mean 2.56)",
   "final": 9,
-  "prod2b": 6.89
+  "prod2b": 6.89,
+  "measured": {
+   "rate": 2.4696,
+   "outs": {"eng_a": 0.4899578879170716, "eng_b": 0.5100421120829285},
+   "note": "eng_a 1.21/s of 1.5744 on round 2; eng_b met there and keeps 1.2596"
+  }
  },
  "mod-redmod": {
   "rate": 4.6328,
@@ -394,7 +414,12 @@ LOWERED = {
   "outs": None,
   "beacons": "2..3 (mean 2.67)",
   "final": 12,
-  "prod2b": 18.46
+  "prod2b": 18.46,
+  "measured": {
+   "rate": 1.74,
+   "outs": None,
+   "note": "out_a and out_b 0.87/s each of 0.9595 on round 1 (every round the same)"
+  }
  },
  "bay-grnbay": {
   "rate": 15.025,
@@ -408,7 +433,12 @@ LOWERED = {
   "outs": None,
   "beacons": "2..3 (mean 2.60)",
   "final": 10,
-  "prod2b": 7.45
+  "prod2b": 7.45,
+  "measured": {
+   "rate": 1.51,
+   "outs": None,
+   "note": "out 1.51/s of 2.037 on round 2"
+  }
  },
  "bay-purbay": {
   "rate": 3.571,
@@ -429,9 +459,23 @@ LOWERED = {
   "outs": None,
   "beacons": "1..1 (mean 1.00)",
   "final": 2,
-  "prod2b": 2.48
+  "prod2b": 2.48,
+  "measured": {
+   "rate": 0.73,
+   "outs": None,
+   "note": "out 0.73/s of 0.95 on round 4"
+  }
  }
 }
+
+
+#: Rory 12-08 ("lower the asks", the lab tests too strict): the entries whose layout is the
+#: toolkit's own build of a round (``corpus.py route NAME --round N --write``, the round the
+#: oracle measured best), not the lab's: name -> round. This generator leaves their layout.fkp and
+#: layout.meta.json alone; their asks, where still short there, are in LOWERED's ``measured``.
+ROUTED = {"bay-blubay": 3, "bay-efbay": 4, "bay-pmbay": 2, "bay-purbay": 4, "bay-rfbay": 1,
+          "chain-bluchain": 3, "chain-pmchain": 2, "chain-purchain": 4, "chain-rfchain": 1,
+          "mod-engmod": 2}
 
 
 def make(name, spec):
@@ -442,7 +486,9 @@ def make(name, spec):
     for f in files:
         dst = "design.fk" if f == "lab_feed.fk" else f
         shutil.copy(os.path.join(lab, f), os.path.join(d, dst))
-    shutil.copy(os.path.join(lab, "lab_feed.fkp"), os.path.join(d, "layout.fkp"))
+    routed_round = ROUTED.get(name)
+    if routed_round is None:
+        shutil.copy(os.path.join(lab, "lab_feed.fkp"), os.path.join(d, "layout.fkp"))
     feed = open(os.path.join(lab, "lab_feed.fk"), encoding="utf-8").read()
     m_inst = re.search(r"^(\w+)\s*=\s*(\w+)\s*@", feed, re.M)
     inst, top = m_inst.group(1), m_inst.group(2)
@@ -450,6 +496,9 @@ def make(name, spec):
     plan_rate = spec["rate"]
     if low:
         spec = dict(spec, rate=low["rate"], outs=low["outs"] or spec["outs"])
+    measured = (low or {}).get("measured")
+    if measured:                    # Rory 12-08: lowered again, to what the oracle measured
+        spec = dict(spec, rate=measured["rate"], outs=measured["outs"] or spec["outs"])
     raws, notes = plan_raw(spec["product"], spec["rate"], spec["raw"])
     ends, rows = {}, []
     for port, share in spec["outs"].items():
@@ -511,7 +560,8 @@ def make(name, spec):
         fh.write("\n")
     import datetime
     stamp = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(lab, "lab_feed.fkp")))
-    with open(os.path.join(d, "layout.meta.json"), "w", encoding="utf-8", newline="\n") as fh:
+    with open(os.path.join(d, "layout.meta.json" if routed_round is None else os.devnull), "w",
+              encoding="utf-8", newline="\n") as fh:
         json.dump({"laid_by": f"fk lab on lab-session/fk-run (lab/{spec['lab']}/lab_feed.fkp), "
                    "toolkit 3.x of its day, lab.build.fkb", "laid": stamp.isoformat(),
                    "hands": [force["hand"], force["bulk_hand"]], "belt_stack": 4,
@@ -544,7 +594,16 @@ def make(name, spec):
                   f"prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take "
                   f"{low['prod2b']} of these machines. The oracle shows every module and beacon "
                   f"in place. So the ask is what the design makes at full speed, and the inputs "
-                  f"follow from it." if low else f"{spec['why']}."), "",
+                  f"follow from it." + (
+                      f" **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle "
+                      f"measured** on round {routed_round} of `corpus/ROUNDS.json`: "
+                      f"{measured['note']}; the ask is {spec['rate']:g}/s." if measured else "")
+                  if low else
+                  f"{spec['why']}."), "",
+              *([f"**Layout:** the toolkit's own build of round {routed_round} "
+                 "(`corpus.py route --round N --write`, `layout.meta.json`), the round the "
+                 "oracle measured best; the lab's layout is no longer the entry's.", ""]
+                if routed_round is not None else []),
               "Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan("
               f"{spec['product']!r}, {spec['rate']:g}/s)` with assembling machine 3, electric "
               "furnaces and productivity module 2 in every crafter that takes it (the kinds in "

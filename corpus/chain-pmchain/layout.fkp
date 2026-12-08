@@ -1,4 +1,4 @@
-fkp 1 factory pmchain
+fkp 1 factory design
 size 88x60
 inst pmchain PMChain at 4,4 rot 0 sig 4796126c88
 inst pmchain/cua/0 FurnB ore=copper-ore plate=copper-plate at 4,35 rot 0 sig 337a56a7ba
@@ -289,15 +289,15 @@ e pmchain/pl/p2/b2/m0 beacon 67.5,51.5 config='{"items":[{"id":{"name":"speed-mo
 e pmchain/pl/p2/m1/m0 chemical-plant 72.5,47.5 W recipe=plastic-bar config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
 e pmchain/pl/p2/m2/m0 chemical-plant 72.5,51.5 W recipe=plastic-bar config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2}]}}]}'
 e pmchain/prod/0/b/m0 beacon 78.5,35.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e pmchain/prod/0/u/m0 assembling-machine-3 83.5,35.5 recipe=productivity-module config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e pmchain/prod/0/u/m0 assembling-machine-3 83.5,35.5 recipe=productivity-module
 e pmchain/prod/1/b/m0 beacon 78.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e pmchain/prod/1/u/m0 assembling-machine-3 83.5,31.5 recipe=productivity-module config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e pmchain/prod/1/u/m0 assembling-machine-3 83.5,31.5 recipe=productivity-module
 e pmchain/prod/2/b/m0 beacon 78.5,27.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e pmchain/prod/2/u/m0 assembling-machine-3 83.5,27.5 recipe=productivity-module config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e pmchain/prod/2/u/m0 assembling-machine-3 83.5,27.5 recipe=productivity-module
 e pmchain/prod/3/b/m0 beacon 78.5,23.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e pmchain/prod/3/u/m0 assembling-machine-3 83.5,23.5 recipe=productivity-module config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e pmchain/prod/3/u/m0 assembling-machine-3 83.5,23.5 recipe=productivity-module
 e pmchain/prod/4/b/m0 beacon 78.5,19.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e pmchain/prod/4/u/m0 assembling-machine-3 83.5,19.5 recipe=productivity-module config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e pmchain/prod/4/u/m0 assembling-machine-3 83.5,19.5 recipe=productivity-module
 e pmchain/rp/red2/0/b1/m0 beacon 67.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
 e pmchain/rp/red2/0/b2/m0 beacon 67.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
 e pmchain/rp/red2/0/b3/m0 beacon 67.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
@@ -328,523 +328,427 @@ e pmchain/rp/red/2/b3/m0 beacon 55.5,12.5 config='{"items":[{"id":{"name":"speed
 e pmchain/rp/red/2/c/m0 assembling-machine-3 60.5,10.5 recipe=copper-cable config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
 e pmchain/rp/red/2/r1/m0 assembling-machine-3 60.5,6.5 recipe=advanced-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
 e pmchain/rp/red/2/r2/m0 assembling-machine-3 60.5,14.5 recipe=advanced-circuit config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
-e power/p0 medium-electric-pole 60.5,8.5
+e power/p0 medium-electric-pole 59.5,2.5
 e power/p1 medium-electric-pole 58.5,10.5
-e power/p2 medium-electric-pole 58.5,12.5
-e power/p3 medium-electric-pole 62.5,14.5
-e power/p4 medium-electric-pole 81.5,18.5
-e power/p5 medium-electric-pole 72.5,19.5
+e power/p2 medium-electric-pole 60.5,12.5
+e power/p3 medium-electric-pole 65.5,13.5
+e power/p4 medium-electric-pole 71.5,13.5
+e power/p5 medium-electric-pole 52.5,21.5
 e power/p6 medium-electric-pole 58.5,21.5
 e power/p7 medium-electric-pole 70.5,21.5
 e power/p8 medium-electric-pole 82.5,21.5
-e power/p9 medium-electric-pole 81.5,22.5
-e power/p10 medium-electric-pole 8.5,23.5
-e power/p11 medium-electric-pole 58.5,23.5
-e power/p12 medium-electric-pole 60.5,23.5
-e power/p13 medium-electric-pole 34.5,24.5
-e power/p14 medium-electric-pole 15.5,25.5
-e power/p15 medium-electric-pole 23.5,25.5
-e power/p16 medium-electric-pole 28.5,25.5
-e power/p17 medium-electric-pole 53.5,25.5
-e power/p18 medium-electric-pole 74.5,25.5
-e power/p19 medium-electric-pole 8.5,26.5
-e power/p20 medium-electric-pole 18.5,26.5
-e power/p21 medium-electric-pole 67.5,26.5
-e power/p22 medium-electric-pole 81.5,26.5
-e power/p23 medium-electric-pole 44.5,27.5
-e power/p24 medium-electric-pole 65.5,27.5
-e power/p25 medium-electric-pole 8.5,29.5
-e power/p26 medium-electric-pole 18.5,29.5
-e power/p27 medium-electric-pole 35.5,29.5
-e power/p28 medium-electric-pole 48.5,29.5
-e power/p29 medium-electric-pole 82.5,29.5
-e power/p30 medium-electric-pole 12.5,30.5
-e power/p31 medium-electric-pole 25.5,30.5
-e power/p32 medium-electric-pole 52.5,30.5
-e power/p33 medium-electric-pole 60.5,30.5
-e power/p34 medium-electric-pole 81.5,30.5
-e power/p35 medium-electric-pole 8.5,32.5
-e power/p36 medium-electric-pole 18.5,32.5
-e power/p37 medium-electric-pole 28.5,32.5
-e power/p38 medium-electric-pole 38.5,32.5
-e power/p39 medium-electric-pole 48.5,32.5
-e power/p40 medium-electric-pole 58.5,32.5
-e power/p41 medium-electric-pole 70.5,32.5
-e power/p42 medium-electric-pole 82.5,33.5
-e power/p43 medium-electric-pole 31.5,34.5
-e power/p44 medium-electric-pole 41.5,34.5
-e power/p45 medium-electric-pole 72.5,34.5
-e power/p46 medium-electric-pole 81.5,34.5
-e power/p47 medium-electric-pole 8.5,35.5
-e power/p48 medium-electric-pole 18.5,35.5
-e power/p49 medium-electric-pole 48.5,35.5
-e power/p50 medium-electric-pole 55.5,36.5
-e power/p51 medium-electric-pole 25.5,37.5
-e power/p52 medium-electric-pole 62.5,37.5
-e power/p53 medium-electric-pole 14.5,38.5
-e power/p54 medium-electric-pole 62.5,46.5
-e power/p55 medium-electric-pole 57.5,47.5
-e power/p56 medium-electric-pole 69.5,47.5
-e power/p57 medium-electric-pole 59.5,49.5
-e power/p58 medium-electric-pole 71.5,49.5
-e ~pmchain/coal_/b0 express-transport-belt 63.5,59.5 N net=pmchain/coal_
-e ~pmchain/cu1|pmchain/fe1/b0 express-transport-belt 22.5,39.5 N net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b1 express-transport-belt 22.5,38.5 W net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b2 express-transport-belt 11.5,38.5 S net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b3 express-transport-belt 11.5,39.5 S net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b4 express-transport-belt 11.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b5 express-transport-belt 12.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b6 express-transport-belt 13.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b7 express-transport-belt 14.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b8 express-transport-belt 15.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b9 express-transport-belt 16.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b10 express-transport-belt 17.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b11 express-transport-belt 18.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b12 express-transport-belt 19.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b13 express-transport-belt 20.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b14 express-transport-belt 21.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b15 express-transport-belt 22.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b16 express-transport-belt 23.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b17 express-transport-belt 24.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b18 express-transport-belt 32.5,39.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b19 express-transport-belt 33.5,39.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b20 express-transport-belt 34.5,39.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b21 express-transport-belt 35.5,39.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b22 express-transport-belt 36.5,39.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b23 express-transport-belt 37.5,39.5 N net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b24 express-transport-belt 37.5,38.5 N net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b25 express-transport-belt 26.5,40.5 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b26 express-transport-belt 27.5,40.5 N net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b27 express-transport-belt 27.5,39.5 N net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/b28 express-transport-belt 27.5,38.5 N net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/lb0 express-transport-belt 13.5,38.5 S net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb1 express-transport-belt 13.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb2 express-transport-belt 14.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb3 express-transport-belt 15.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb4 express-transport-belt 16.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb5 express-transport-belt 17.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb6 express-transport-belt 18.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb7 express-transport-belt 19.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb8 express-transport-belt 20.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/lb9 express-transport-belt 21.5,39.5 E net=pmchain/cu1
-e ~pmchain/cu1|pmchain/fe1/rb0 express-transport-belt 23.5,38.5 S net=pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/rb1 express-transport-belt 23.5,39.5 W net=pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/s0 express-splitter 25.5,40 E net=pmchain/cu1|pmchain/fe1
-e ~pmchain/cu1|pmchain/fe1/u0 express-underground-belt 21.5,38.5 W net=pmchain/cu1|pmchain/fe1 ug=in
-e ~pmchain/cu1|pmchain/fe1/u1 express-underground-belt 16.5,38.5 W net=pmchain/cu1|pmchain/fe1 ug=out
-e ~pmchain/cu1|pmchain/fe1/u2 express-underground-belt 15.5,38.5 W net=pmchain/cu1|pmchain/fe1 ug=in
-e ~pmchain/cu1|pmchain/fe1/u3 express-underground-belt 12.5,38.5 W net=pmchain/cu1|pmchain/fe1 ug=out
-e ~pmchain/cu1|pmchain/fe1/u4 express-underground-belt 26.5,39.5 E net=pmchain/cu1|pmchain/fe1 ug=in
-e ~pmchain/cu1|pmchain/fe1/u5 express-underground-belt 31.5,39.5 E net=pmchain/cu1|pmchain/fe1 ug=out
-e ~pmchain/cu5/b0 express-transport-belt 53.5,38.5 W net=pmchain/cu5
-e ~pmchain/cu5/b1 express-transport-belt 52.5,38.5 W net=pmchain/cu5
-e ~pmchain/cu5/b2 express-transport-belt 51.5,38.5 S net=pmchain/cu5
-e ~pmchain/cu5/b3 express-transport-belt 51.5,42.5 E net=pmchain/cu5
-e ~pmchain/cu5/b4 express-transport-belt 52.5,42.5 E net=pmchain/cu5
-e ~pmchain/cu5/b5 express-transport-belt 53.5,42.5 E net=pmchain/cu5
-e ~pmchain/cu5/u0 express-underground-belt 51.5,39.5 S net=pmchain/cu5 ug=in
-e ~pmchain/cu5/u1 express-underground-belt 51.5,41.5 S net=pmchain/cu5 ug=out
-e ~pmchain/cu/b0 express-transport-belt 7.5,59.5 N net=pmchain/cu
-e ~pmchain/cu/b1 express-transport-belt 7.5,58.5 N net=pmchain/cu
-e ~pmchain/cu/b2 express-transport-belt 7.5,57.5 N net=pmchain/cu
-e ~pmchain/cu/b3 express-transport-belt 7.5,56.5 N net=pmchain/cu
-e ~pmchain/cu/b4 express-transport-belt 7.5,55.5 N net=pmchain/cu
-e ~pmchain/cu/b5 express-transport-belt 7.5,54.5 N net=pmchain/cu
-e ~pmchain/cu/b6 express-transport-belt 7.5,53.5 N net=pmchain/cu
-e ~pmchain/cu/b7 express-transport-belt 7.5,52.5 N net=pmchain/cu
-e ~pmchain/cu/b8 express-transport-belt 7.5,51.5 N net=pmchain/cu
-e ~pmchain/cu/b9 express-transport-belt 7.5,50.5 N net=pmchain/cu
-e ~pmchain/cu/b10 express-transport-belt 7.5,49.5 N net=pmchain/cu
-e ~pmchain/cu/b11 express-transport-belt 7.5,48.5 N net=pmchain/cu
-e ~pmchain/cu/b12 express-transport-belt 7.5,47.5 N net=pmchain/cu
-e ~pmchain/cu/b13 express-transport-belt 7.5,46.5 N net=pmchain/cu
-e ~pmchain/cu/b14 express-transport-belt 7.5,45.5 N net=pmchain/cu
-e ~pmchain/cu/b15 express-transport-belt 7.5,44.5 N net=pmchain/cu
-e ~pmchain/cu/b16 express-transport-belt 7.5,43.5 N net=pmchain/cu
-e ~pmchain/cu/b17 express-transport-belt 8.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b18 express-transport-belt 9.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b19 express-transport-belt 10.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b20 express-transport-belt 11.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b21 express-transport-belt 12.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b22 express-transport-belt 13.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b23 express-transport-belt 14.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b24 express-transport-belt 15.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b25 express-transport-belt 16.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b26 express-transport-belt 17.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b27 express-transport-belt 18.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b28 express-transport-belt 19.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b29 express-transport-belt 20.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b30 express-transport-belt 21.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b31 express-transport-belt 22.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b32 express-transport-belt 23.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b33 express-transport-belt 24.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b34 express-transport-belt 25.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b35 express-transport-belt 26.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b36 express-transport-belt 27.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b37 express-transport-belt 28.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b38 express-transport-belt 29.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b39 express-transport-belt 30.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b40 express-transport-belt 31.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b41 express-transport-belt 32.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b42 express-transport-belt 33.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b43 express-transport-belt 34.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b44 express-transport-belt 35.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b45 express-transport-belt 36.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b46 express-transport-belt 37.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b47 express-transport-belt 38.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b48 express-transport-belt 39.5,41.5 E net=pmchain/cu
-e ~pmchain/cu/b49 express-transport-belt 40.5,41.5 N net=pmchain/cu
-e ~pmchain/cu/b50 express-transport-belt 40.5,40.5 N net=pmchain/cu
-e ~pmchain/cu/b51 express-transport-belt 40.5,39.5 E net=pmchain/cu
-e ~pmchain/cu/b52 express-transport-belt 47.5,39.5 N net=pmchain/cu
-e ~pmchain/cu/b53 express-transport-belt 47.5,38.5 N net=pmchain/cu
-e ~pmchain/cu/b54 express-transport-belt 7.5,41.5 N net=pmchain/cu
-e ~pmchain/cu/b55 express-transport-belt 7.5,40.5 N net=pmchain/cu
-e ~pmchain/cu/b56 express-transport-belt 7.5,39.5 N net=pmchain/cu
-e ~pmchain/cu/b57 express-transport-belt 7.5,38.5 N net=pmchain/cu
-e ~pmchain/cu/s0 express-splitter 8,42.5 N net=pmchain/cu
-e ~pmchain/cu/u0 express-underground-belt 41.5,39.5 E net=pmchain/cu ug=in
-e ~pmchain/cu/u1 express-underground-belt 46.5,39.5 E net=pmchain/cu ug=out
-e ~pmchain/cua/0/o/b0 express-transport-belt 7.5,37.5 N net=pmchain/cua/0/o
-e ~pmchain/cua/0/o/b1 express-transport-belt 7.5,36.5 N net=pmchain/cua/0/o
-e ~pmchain/cua/0/o/b2 express-transport-belt 7.5,35.5 N net=pmchain/cua/0/o
-e ~pmchain/cua/0/o/i0 bulk-inserter 8.5,37.5 W net=pmchain/cua/0/o
-e ~pmchain/cua/0/p/b0 express-transport-belt 13.5,35.5 S net=pmchain/cua/0/p
-e ~pmchain/cua/0/p/b1 express-transport-belt 13.5,36.5 S net=pmchain/cua/0/p
-e ~pmchain/cua/0/p/b2 express-transport-belt 13.5,37.5 S net=pmchain/cua/0/p
-e ~pmchain/cua/0/p/i0 bulk-inserter 12.5,35.5 W net=pmchain/cua/0/p
-e ~pmchain/cua/1/o/b0 express-transport-belt 7.5,34.5 N net=pmchain/cua/1/o
-e ~pmchain/cua/1/o/b1 express-transport-belt 7.5,33.5 N net=pmchain/cua/1/o
-e ~pmchain/cua/1/o/b2 express-transport-belt 7.5,32.5 N net=pmchain/cua/1/o
-e ~pmchain/cua/1/o/i0 bulk-inserter 8.5,34.5 W net=pmchain/cua/1/o
-e ~pmchain/cua/1/p/b0 express-transport-belt 13.5,32.5 S net=pmchain/cua/1/p
-e ~pmchain/cua/1/p/b1 express-transport-belt 13.5,33.5 S net=pmchain/cua/1/p
-e ~pmchain/cua/1/p/b2 express-transport-belt 13.5,34.5 S net=pmchain/cua/1/p
-e ~pmchain/cua/1/p/i0 bulk-inserter 12.5,32.5 W net=pmchain/cua/1/p
-e ~pmchain/cua/2/o/b0 express-transport-belt 7.5,31.5 N net=pmchain/cua/2/o
-e ~pmchain/cua/2/o/b1 express-transport-belt 7.5,30.5 N net=pmchain/cua/2/o
-e ~pmchain/cua/2/o/b2 express-transport-belt 7.5,29.5 N net=pmchain/cua/2/o
-e ~pmchain/cua/2/o/i0 bulk-inserter 8.5,31.5 W net=pmchain/cua/2/o
-e ~pmchain/cua/2/p/b0 express-transport-belt 13.5,29.5 S net=pmchain/cua/2/p
-e ~pmchain/cua/2/p/b1 express-transport-belt 13.5,30.5 S net=pmchain/cua/2/p
-e ~pmchain/cua/2/p/b2 express-transport-belt 13.5,31.5 S net=pmchain/cua/2/p
-e ~pmchain/cua/2/p/i0 bulk-inserter 12.5,29.5 W net=pmchain/cua/2/p
-e ~pmchain/cua/3/o/b0 express-transport-belt 7.5,28.5 N net=pmchain/cua/3/o
-e ~pmchain/cua/3/o/b1 express-transport-belt 7.5,27.5 N net=pmchain/cua/3/o
-e ~pmchain/cua/3/o/b2 express-transport-belt 7.5,26.5 N net=pmchain/cua/3/o
-e ~pmchain/cua/3/o/i0 bulk-inserter 8.5,28.5 W net=pmchain/cua/3/o
-e ~pmchain/cua/3/p/b0 express-transport-belt 13.5,26.5 S net=pmchain/cua/3/p
-e ~pmchain/cua/3/p/b1 express-transport-belt 13.5,27.5 S net=pmchain/cua/3/p
-e ~pmchain/cua/3/p/b2 express-transport-belt 13.5,28.5 S net=pmchain/cua/3/p
-e ~pmchain/cua/3/p/i0 bulk-inserter 12.5,26.5 W net=pmchain/cua/3/p
-e ~pmchain/cua/4/o/b0 express-transport-belt 7.5,25.5 N net=pmchain/cua/4/o
-e ~pmchain/cua/4/o/b1 express-transport-belt 7.5,24.5 N net=pmchain/cua/4/o
-e ~pmchain/cua/4/o/b2 express-transport-belt 7.5,23.5 N net=pmchain/cua/4/o
-e ~pmchain/cua/4/o/i0 bulk-inserter 8.5,25.5 W net=pmchain/cua/4/o
-e ~pmchain/cua/4/p/b0 express-transport-belt 13.5,23.5 S net=pmchain/cua/4/p
-e ~pmchain/cua/4/p/b1 express-transport-belt 13.5,24.5 S net=pmchain/cua/4/p
-e ~pmchain/cua/4/p/b2 express-transport-belt 13.5,25.5 S net=pmchain/cua/4/p
-e ~pmchain/cua/4/p/i0 bulk-inserter 12.5,23.5 W net=pmchain/cua/4/p
-e ~pmchain/cur/0/o/b0 express-transport-belt 47.5,37.5 N net=pmchain/cur/0/o
-e ~pmchain/cur/0/o/b1 express-transport-belt 47.5,36.5 N net=pmchain/cur/0/o
-e ~pmchain/cur/0/o/b2 express-transport-belt 47.5,35.5 N net=pmchain/cur/0/o
-e ~pmchain/cur/0/o/i0 bulk-inserter 48.5,37.5 W net=pmchain/cur/0/o
-e ~pmchain/cur/0/p/b0 express-transport-belt 53.5,35.5 S net=pmchain/cur/0/p
-e ~pmchain/cur/0/p/b1 express-transport-belt 53.5,36.5 S net=pmchain/cur/0/p
-e ~pmchain/cur/0/p/b2 express-transport-belt 53.5,37.5 S net=pmchain/cur/0/p
-e ~pmchain/cur/0/p/i0 bulk-inserter 52.5,35.5 W net=pmchain/cur/0/p
-e ~pmchain/cur/1/o/b0 express-transport-belt 47.5,34.5 N net=pmchain/cur/1/o
-e ~pmchain/cur/1/o/b1 express-transport-belt 47.5,33.5 N net=pmchain/cur/1/o
-e ~pmchain/cur/1/o/b2 express-transport-belt 47.5,32.5 N net=pmchain/cur/1/o
-e ~pmchain/cur/1/o/i0 bulk-inserter 48.5,34.5 W net=pmchain/cur/1/o
-e ~pmchain/cur/1/p/b0 express-transport-belt 53.5,32.5 S net=pmchain/cur/1/p
-e ~pmchain/cur/1/p/b1 express-transport-belt 53.5,33.5 S net=pmchain/cur/1/p
-e ~pmchain/cur/1/p/b2 express-transport-belt 53.5,34.5 S net=pmchain/cur/1/p
-e ~pmchain/cur/1/p/i0 bulk-inserter 52.5,32.5 W net=pmchain/cur/1/p
-e ~pmchain/cur/2/o/b0 express-transport-belt 47.5,31.5 N net=pmchain/cur/2/o
-e ~pmchain/cur/2/o/b1 express-transport-belt 47.5,30.5 N net=pmchain/cur/2/o
-e ~pmchain/cur/2/o/b2 express-transport-belt 47.5,29.5 N net=pmchain/cur/2/o
-e ~pmchain/cur/2/o/i0 bulk-inserter 48.5,31.5 W net=pmchain/cur/2/o
-e ~pmchain/cur/2/p/b0 express-transport-belt 53.5,29.5 S net=pmchain/cur/2/p
-e ~pmchain/cur/2/p/b1 express-transport-belt 53.5,30.5 S net=pmchain/cur/2/p
-e ~pmchain/cur/2/p/b2 express-transport-belt 53.5,31.5 S net=pmchain/cur/2/p
-e ~pmchain/cur/2/p/i0 bulk-inserter 52.5,29.5 W net=pmchain/cur/2/p
-e ~pmchain/fe/b0 express-transport-belt 17.5,59.5 N net=pmchain/fe
-e ~pmchain/fe/b1 express-transport-belt 17.5,58.5 N net=pmchain/fe
-e ~pmchain/fe/b2 express-transport-belt 17.5,57.5 N net=pmchain/fe
-e ~pmchain/fe/b3 express-transport-belt 17.5,56.5 N net=pmchain/fe
-e ~pmchain/fe/b4 express-transport-belt 17.5,55.5 N net=pmchain/fe
-e ~pmchain/fe/b5 express-transport-belt 17.5,54.5 N net=pmchain/fe
-e ~pmchain/fe/b6 express-transport-belt 17.5,53.5 N net=pmchain/fe
-e ~pmchain/fe/b7 express-transport-belt 17.5,52.5 N net=pmchain/fe
-e ~pmchain/fe/b8 express-transport-belt 17.5,51.5 N net=pmchain/fe
-e ~pmchain/fe/b9 express-transport-belt 17.5,50.5 N net=pmchain/fe
-e ~pmchain/fe/b10 express-transport-belt 17.5,49.5 N net=pmchain/fe
-e ~pmchain/fe/b11 express-transport-belt 17.5,48.5 N net=pmchain/fe
-e ~pmchain/fe/b12 express-transport-belt 17.5,47.5 N net=pmchain/fe
-e ~pmchain/fe/b13 express-transport-belt 17.5,46.5 N net=pmchain/fe
-e ~pmchain/fe/b14 express-transport-belt 17.5,45.5 N net=pmchain/fe
-e ~pmchain/fe/b15 express-transport-belt 17.5,44.5 N net=pmchain/fe
-e ~pmchain/fe/u0 express-underground-belt 17.5,43.5 N net=pmchain/fe ug=in
-e ~pmchain/fe/u1 express-underground-belt 17.5,38.5 N net=pmchain/fe ug=out
-e ~pmchain/fea/0/o/b0 express-transport-belt 17.5,37.5 N net=pmchain/fea/0/o
-e ~pmchain/fea/0/o/b1 express-transport-belt 17.5,36.5 N net=pmchain/fea/0/o
-e ~pmchain/fea/0/o/b2 express-transport-belt 17.5,35.5 N net=pmchain/fea/0/o
-e ~pmchain/fea/0/o/i0 bulk-inserter 18.5,37.5 W net=pmchain/fea/0/o
-e ~pmchain/fea/0/p/b0 express-transport-belt 23.5,35.5 S net=pmchain/fea/0/p
-e ~pmchain/fea/0/p/b1 express-transport-belt 23.5,36.5 S net=pmchain/fea/0/p
-e ~pmchain/fea/0/p/b2 express-transport-belt 23.5,37.5 S net=pmchain/fea/0/p
-e ~pmchain/fea/0/p/i0 bulk-inserter 22.5,35.5 W net=pmchain/fea/0/p
-e ~pmchain/fea/1/o/b0 express-transport-belt 17.5,34.5 N net=pmchain/fea/1/o
-e ~pmchain/fea/1/o/b1 express-transport-belt 17.5,33.5 N net=pmchain/fea/1/o
-e ~pmchain/fea/1/o/b2 express-transport-belt 17.5,32.5 N net=pmchain/fea/1/o
-e ~pmchain/fea/1/o/i0 bulk-inserter 18.5,34.5 W net=pmchain/fea/1/o
-e ~pmchain/fea/1/p/b0 express-transport-belt 23.5,32.5 S net=pmchain/fea/1/p
-e ~pmchain/fea/1/p/b1 express-transport-belt 23.5,33.5 S net=pmchain/fea/1/p
-e ~pmchain/fea/1/p/b2 express-transport-belt 23.5,34.5 S net=pmchain/fea/1/p
-e ~pmchain/fea/1/p/i0 bulk-inserter 22.5,32.5 W net=pmchain/fea/1/p
-e ~pmchain/fea/2/o/b0 express-transport-belt 17.5,31.5 N net=pmchain/fea/2/o
-e ~pmchain/fea/2/o/b1 express-transport-belt 17.5,30.5 N net=pmchain/fea/2/o
-e ~pmchain/fea/2/o/b2 express-transport-belt 17.5,29.5 N net=pmchain/fea/2/o
-e ~pmchain/fea/2/o/i0 bulk-inserter 18.5,31.5 W net=pmchain/fea/2/o
-e ~pmchain/fea/2/p/b0 express-transport-belt 23.5,29.5 S net=pmchain/fea/2/p
-e ~pmchain/fea/2/p/b1 express-transport-belt 23.5,30.5 S net=pmchain/fea/2/p
-e ~pmchain/fea/2/p/b2 express-transport-belt 23.5,31.5 S net=pmchain/fea/2/p
-e ~pmchain/fea/2/p/i0 bulk-inserter 22.5,29.5 W net=pmchain/fea/2/p
-e ~pmchain/fea/3/o/b0 express-transport-belt 17.5,28.5 N net=pmchain/fea/3/o
-e ~pmchain/fea/3/o/b1 express-transport-belt 17.5,27.5 N net=pmchain/fea/3/o
-e ~pmchain/fea/3/o/b2 express-transport-belt 17.5,26.5 N net=pmchain/fea/3/o
-e ~pmchain/fea/3/o/i0 bulk-inserter 18.5,28.5 W net=pmchain/fea/3/o
-e ~pmchain/fea/3/p/b0 express-transport-belt 23.5,26.5 S net=pmchain/fea/3/p
-e ~pmchain/fea/3/p/b1 express-transport-belt 23.5,27.5 S net=pmchain/fea/3/p
-e ~pmchain/fea/3/p/b2 express-transport-belt 23.5,28.5 S net=pmchain/fea/3/p
-e ~pmchain/fea/3/p/i0 bulk-inserter 22.5,26.5 W net=pmchain/fea/3/p
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b0 express-transport-belt 27.5,37.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b1 express-transport-belt 27.5,36.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b2 express-transport-belt 27.5,35.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b3 express-transport-belt 27.5,34.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b4 express-transport-belt 27.5,33.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b5 express-transport-belt 27.5,32.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b6 express-transport-belt 27.5,31.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/i0 bulk-inserter 28.5,33.5 W net=pmchain/ga/0/cu+pmchain/ga/0/fe
-e ~pmchain/ga/0/cu|pmchain/ga/0/fe/i1 bulk-inserter 28.5,37.5 W net=pmchain/ga/0/cu+pmchain/ga/0/fe
+e power/p9 medium-electric-pole 14.5,23.5
+e power/p10 medium-electric-pole 60.5,23.5
+e power/p11 medium-electric-pole 72.5,23.5
+e power/p12 medium-electric-pole 65.5,24.5
+e power/p13 medium-electric-pole 32.5,25.5
+e power/p14 medium-electric-pole 41.5,25.5
+e power/p15 medium-electric-pole 74.5,25.5
+e power/p16 medium-electric-pole 8.5,26.5
+e power/p17 medium-electric-pole 12.5,27.5
+e power/p18 medium-electric-pole 22.5,27.5
+e power/p19 medium-electric-pole 28.5,28.5
+e power/p20 medium-electric-pole 18.5,29.5
+e power/p21 medium-electric-pole 82.5,29.5
+e power/p22 medium-electric-pole 52.5,30.5
+e power/p23 medium-electric-pole 8.5,32.5
+e power/p24 medium-electric-pole 48.5,32.5
+e power/p25 medium-electric-pole 58.5,32.5
+e power/p26 medium-electric-pole 70.5,32.5
+e power/p27 medium-electric-pole 12.5,33.5
+e power/p28 medium-electric-pole 22.5,33.5
+e power/p29 medium-electric-pole 82.5,33.5
+e power/p30 medium-electric-pole 31.5,34.5
+e power/p31 medium-electric-pole 41.5,34.5
+e power/p32 medium-electric-pole 60.5,34.5
+e power/p33 medium-electric-pole 72.5,34.5
+e power/p34 medium-electric-pole 8.5,35.5
+e power/p35 medium-electric-pole 18.5,35.5
+e power/p36 medium-electric-pole 49.5,38.5
+e power/p37 medium-electric-pole 71.5,40.5
+e power/p38 medium-electric-pole 58.5,41.5
+e power/p39 medium-electric-pole 59.5,49.5
+e power/p40 medium-electric-pole 71.5,49.5
+e ~pmchain/coal_/b0 transport-belt 63.5,59.5 N net=pmchain/coal_
+e ~pmchain/cu1|pmchain/fe1/b0 fast-transport-belt 24.5,39.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b1 fast-transport-belt 25.5,39.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b2 fast-transport-belt 27.5,39.5 N net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b3 fast-transport-belt 27.5,38.5 N net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b4 transport-belt 27.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b5 transport-belt 28.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b6 transport-belt 29.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b7 transport-belt 30.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b8 transport-belt 31.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b9 transport-belt 32.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b10 transport-belt 33.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b11 transport-belt 34.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b12 transport-belt 35.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b13 transport-belt 36.5,40.5 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b14 transport-belt 37.5,40.5 N net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b15 transport-belt 37.5,39.5 N net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/b16 transport-belt 37.5,38.5 N net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/lb0 fast-transport-belt 13.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb1 fast-transport-belt 14.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb2 fast-transport-belt 15.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb3 fast-transport-belt 16.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb4 fast-transport-belt 17.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb5 fast-transport-belt 18.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb6 fast-transport-belt 19.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb7 fast-transport-belt 20.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb8 fast-transport-belt 21.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb9 fast-transport-belt 22.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb10 fast-transport-belt 23.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/lb11 fast-transport-belt 13.5,38.5 S net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/rb0 fast-transport-belt 23.5,41.5 E net=pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/rb1 fast-transport-belt 24.5,41.5 N net=pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/rb2 fast-transport-belt 24.5,40.5 N net=pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/ru0 fast-underground-belt 23.5,38.5 S net=pmchain/fe1 ug=in
+e ~pmchain/cu1|pmchain/fe1/ru1 fast-underground-belt 23.5,40.5 S net=pmchain/fe1 ug=out
+e ~pmchain/cu1|pmchain/fe1/s0 fast-splitter 26.5,40 E net=pmchain/cu1|pmchain/fe1
+e ~pmchain/cu1|pmchain/fe1/z0 transport-belt 12.5,39.5 E net=pmchain/cu1
+e ~pmchain/cu1|pmchain/fe1/z1 transport-belt 24.5,42.5 N net=pmchain/fe1
+e ~pmchain/cu5/b0 transport-belt 53.5,42.5 E net=pmchain/cu5
+e ~pmchain/cu5/u0 underground-belt 53.5,38.5 S net=pmchain/cu5 ug=in
+e ~pmchain/cu5/u1 underground-belt 53.5,41.5 S net=pmchain/cu5 ug=out
+e ~pmchain/cu/b0 transport-belt 7.5,59.5 N net=pmchain/cu
+e ~pmchain/cu/b1 transport-belt 7.5,58.5 N net=pmchain/cu
+e ~pmchain/cu/b2 transport-belt 7.5,57.5 N net=pmchain/cu
+e ~pmchain/cu/b3 transport-belt 7.5,56.5 N net=pmchain/cu
+e ~pmchain/cu/b4 transport-belt 7.5,55.5 N net=pmchain/cu
+e ~pmchain/cu/b5 transport-belt 7.5,54.5 N net=pmchain/cu
+e ~pmchain/cu/b6 transport-belt 7.5,53.5 N net=pmchain/cu
+e ~pmchain/cu/b7 transport-belt 7.5,52.5 N net=pmchain/cu
+e ~pmchain/cu/b8 transport-belt 7.5,51.5 N net=pmchain/cu
+e ~pmchain/cu/b9 transport-belt 7.5,50.5 N net=pmchain/cu
+e ~pmchain/cu/b10 transport-belt 7.5,49.5 N net=pmchain/cu
+e ~pmchain/cu/b11 transport-belt 7.5,48.5 N net=pmchain/cu
+e ~pmchain/cu/b12 transport-belt 7.5,47.5 N net=pmchain/cu
+e ~pmchain/cu/b13 transport-belt 7.5,46.5 N net=pmchain/cu
+e ~pmchain/cu/b14 transport-belt 7.5,45.5 N net=pmchain/cu
+e ~pmchain/cu/b15 transport-belt 7.5,44.5 N net=pmchain/cu
+e ~pmchain/cu/b16 transport-belt 7.5,43.5 N net=pmchain/cu
+e ~pmchain/cu/b17 transport-belt 7.5,42.5 N net=pmchain/cu
+e ~pmchain/cu/b18 transport-belt 7.5,41.5 N net=pmchain/cu
+e ~pmchain/cu/b19 transport-belt 7.5,40.5 N net=pmchain/cu
+e ~pmchain/cu/b20 transport-belt 7.5,38.5 N net=pmchain/cu
+e ~pmchain/cu/b21 transport-belt 8.5,38.5 E net=pmchain/cu
+e ~pmchain/cu/b22 transport-belt 47.5,38.5 N net=pmchain/cu
+e ~pmchain/cu/s0 splitter 8,39.5 N net=pmchain/cu
+e ~pmchain/cu/u0 underground-belt 9.5,38.5 E net=pmchain/cu ug=in
+e ~pmchain/cu/u1 underground-belt 14.5,38.5 E net=pmchain/cu ug=out
+e ~pmchain/cu/u2 underground-belt 15.5,38.5 E net=pmchain/cu ug=in
+e ~pmchain/cu/u3 underground-belt 20.5,38.5 E net=pmchain/cu ug=out
+e ~pmchain/cu/u4 underground-belt 21.5,38.5 E net=pmchain/cu ug=in
+e ~pmchain/cu/u5 underground-belt 24.5,38.5 E net=pmchain/cu ug=out
+e ~pmchain/cu/u6 underground-belt 25.5,38.5 E net=pmchain/cu ug=in
+e ~pmchain/cu/u7 underground-belt 30.5,38.5 E net=pmchain/cu ug=out
+e ~pmchain/cu/u8 underground-belt 31.5,38.5 E net=pmchain/cu ug=in
+e ~pmchain/cu/u9 underground-belt 35.5,38.5 E net=pmchain/cu ug=out
+e ~pmchain/cu/u10 underground-belt 36.5,38.5 E net=pmchain/cu ug=in
+e ~pmchain/cu/u11 underground-belt 41.5,38.5 E net=pmchain/cu ug=out
+e ~pmchain/cu/u12 underground-belt 42.5,38.5 E net=pmchain/cu ug=in
+e ~pmchain/cu/u13 underground-belt 46.5,38.5 E net=pmchain/cu ug=out
+e ~pmchain/cua/0/o/b0 transport-belt 7.5,37.5 N net=pmchain/cua/0/o
+e ~pmchain/cua/0/o/b1 transport-belt 7.5,36.5 N net=pmchain/cua/0/o
+e ~pmchain/cua/0/o/b2 transport-belt 7.5,35.5 N net=pmchain/cua/0/o
+e ~pmchain/cua/0/o/i0 inserter 8.5,37.5 W net=pmchain/cua/0/o
+e ~pmchain/cua/0/p/b0 fast-transport-belt 13.5,35.5 S net=pmchain/cua/0/p
+e ~pmchain/cua/0/p/b1 fast-transport-belt 13.5,36.5 S net=pmchain/cua/0/p
+e ~pmchain/cua/0/p/b2 fast-transport-belt 13.5,37.5 S net=pmchain/cua/0/p
+e ~pmchain/cua/0/p/i0 inserter 12.5,35.5 W net=pmchain/cua/0/p
+e ~pmchain/cua/1/o/b0 transport-belt 7.5,34.5 N net=pmchain/cua/1/o
+e ~pmchain/cua/1/o/b1 transport-belt 7.5,33.5 N net=pmchain/cua/1/o
+e ~pmchain/cua/1/o/b2 transport-belt 7.5,32.5 N net=pmchain/cua/1/o
+e ~pmchain/cua/1/o/i0 inserter 8.5,34.5 W net=pmchain/cua/1/o
+e ~pmchain/cua/1/p/b0 fast-transport-belt 13.5,32.5 S net=pmchain/cua/1/p
+e ~pmchain/cua/1/p/b1 fast-transport-belt 13.5,33.5 S net=pmchain/cua/1/p
+e ~pmchain/cua/1/p/b2 fast-transport-belt 13.5,34.5 S net=pmchain/cua/1/p
+e ~pmchain/cua/1/p/i0 fast-inserter 12.5,32.5 W net=pmchain/cua/1/p
+e ~pmchain/cua/2/o/b0 transport-belt 7.5,31.5 N net=pmchain/cua/2/o
+e ~pmchain/cua/2/o/b1 transport-belt 7.5,30.5 N net=pmchain/cua/2/o
+e ~pmchain/cua/2/o/b2 transport-belt 7.5,29.5 N net=pmchain/cua/2/o
+e ~pmchain/cua/2/o/i0 inserter 8.5,31.5 W net=pmchain/cua/2/o
+e ~pmchain/cua/2/p/b0 transport-belt 13.5,29.5 S net=pmchain/cua/2/p
+e ~pmchain/cua/2/p/b1 transport-belt 13.5,30.5 S net=pmchain/cua/2/p
+e ~pmchain/cua/2/p/b2 transport-belt 13.5,31.5 S net=pmchain/cua/2/p
+e ~pmchain/cua/2/p/i0 fast-inserter 12.5,29.5 W net=pmchain/cua/2/p
+e ~pmchain/cua/3/o/b0 transport-belt 7.5,28.5 N net=pmchain/cua/3/o
+e ~pmchain/cua/3/o/b1 transport-belt 7.5,27.5 N net=pmchain/cua/3/o
+e ~pmchain/cua/3/o/b2 transport-belt 7.5,26.5 N net=pmchain/cua/3/o
+e ~pmchain/cua/3/o/i0 inserter 8.5,28.5 W net=pmchain/cua/3/o
+e ~pmchain/cua/3/p/b0 transport-belt 13.5,26.5 S net=pmchain/cua/3/p
+e ~pmchain/cua/3/p/b1 transport-belt 13.5,27.5 S net=pmchain/cua/3/p
+e ~pmchain/cua/3/p/b2 transport-belt 13.5,28.5 S net=pmchain/cua/3/p
+e ~pmchain/cua/3/p/i0 inserter 12.5,26.5 W net=pmchain/cua/3/p
+e ~pmchain/cua/4/o/b0 transport-belt 7.5,25.5 N net=pmchain/cua/4/o
+e ~pmchain/cua/4/o/b1 transport-belt 7.5,24.5 N net=pmchain/cua/4/o
+e ~pmchain/cua/4/o/b2 transport-belt 7.5,23.5 N net=pmchain/cua/4/o
+e ~pmchain/cua/4/o/i0 inserter 8.5,25.5 W net=pmchain/cua/4/o
+e ~pmchain/cua/4/p/b0 transport-belt 13.5,23.5 S net=pmchain/cua/4/p
+e ~pmchain/cua/4/p/b1 transport-belt 13.5,24.5 S net=pmchain/cua/4/p
+e ~pmchain/cua/4/p/b2 transport-belt 13.5,25.5 S net=pmchain/cua/4/p
+e ~pmchain/cua/4/p/i0 inserter 12.5,23.5 W net=pmchain/cua/4/p
+e ~pmchain/cur/0/o/b0 transport-belt 47.5,37.5 N net=pmchain/cur/0/o
+e ~pmchain/cur/0/o/b1 transport-belt 47.5,36.5 N net=pmchain/cur/0/o
+e ~pmchain/cur/0/o/b2 transport-belt 47.5,35.5 N net=pmchain/cur/0/o
+e ~pmchain/cur/0/o/i0 inserter 48.5,37.5 W net=pmchain/cur/0/o
+e ~pmchain/cur/0/p/b0 transport-belt 53.5,35.5 S net=pmchain/cur/0/p
+e ~pmchain/cur/0/p/b1 transport-belt 53.5,36.5 S net=pmchain/cur/0/p
+e ~pmchain/cur/0/p/b2 transport-belt 53.5,37.5 S net=pmchain/cur/0/p
+e ~pmchain/cur/0/p/i0 inserter 52.5,35.5 W net=pmchain/cur/0/p
+e ~pmchain/cur/1/o/b0 transport-belt 47.5,34.5 N net=pmchain/cur/1/o
+e ~pmchain/cur/1/o/b1 transport-belt 47.5,33.5 N net=pmchain/cur/1/o
+e ~pmchain/cur/1/o/b2 transport-belt 47.5,32.5 N net=pmchain/cur/1/o
+e ~pmchain/cur/1/o/i0 inserter 48.5,34.5 W net=pmchain/cur/1/o
+e ~pmchain/cur/1/p/b0 transport-belt 53.5,32.5 S net=pmchain/cur/1/p
+e ~pmchain/cur/1/p/b1 transport-belt 53.5,33.5 S net=pmchain/cur/1/p
+e ~pmchain/cur/1/p/b2 transport-belt 53.5,34.5 S net=pmchain/cur/1/p
+e ~pmchain/cur/1/p/i0 fast-inserter 52.5,32.5 W net=pmchain/cur/1/p
+e ~pmchain/cur/2/o/b0 transport-belt 47.5,31.5 N net=pmchain/cur/2/o
+e ~pmchain/cur/2/o/b1 transport-belt 47.5,30.5 N net=pmchain/cur/2/o
+e ~pmchain/cur/2/o/b2 transport-belt 47.5,29.5 N net=pmchain/cur/2/o
+e ~pmchain/cur/2/o/i0 inserter 48.5,31.5 W net=pmchain/cur/2/o
+e ~pmchain/cur/2/p/b0 transport-belt 53.5,29.5 S net=pmchain/cur/2/p
+e ~pmchain/cur/2/p/b1 transport-belt 53.5,30.5 S net=pmchain/cur/2/p
+e ~pmchain/cur/2/p/b2 transport-belt 53.5,31.5 S net=pmchain/cur/2/p
+e ~pmchain/cur/2/p/i0 inserter 52.5,29.5 W net=pmchain/cur/2/p
+e ~pmchain/fe/b0 transport-belt 17.5,59.5 N net=pmchain/fe
+e ~pmchain/fe/b1 transport-belt 17.5,58.5 N net=pmchain/fe
+e ~pmchain/fe/b2 transport-belt 17.5,57.5 N net=pmchain/fe
+e ~pmchain/fe/b3 transport-belt 17.5,56.5 N net=pmchain/fe
+e ~pmchain/fe/b4 transport-belt 17.5,55.5 N net=pmchain/fe
+e ~pmchain/fe/b5 transport-belt 17.5,54.5 N net=pmchain/fe
+e ~pmchain/fe/b6 transport-belt 17.5,53.5 N net=pmchain/fe
+e ~pmchain/fe/b7 transport-belt 17.5,52.5 N net=pmchain/fe
+e ~pmchain/fe/b8 transport-belt 17.5,51.5 N net=pmchain/fe
+e ~pmchain/fe/b9 transport-belt 17.5,50.5 N net=pmchain/fe
+e ~pmchain/fe/b10 transport-belt 17.5,49.5 N net=pmchain/fe
+e ~pmchain/fe/b11 transport-belt 17.5,48.5 N net=pmchain/fe
+e ~pmchain/fe/b12 transport-belt 17.5,47.5 N net=pmchain/fe
+e ~pmchain/fe/b13 transport-belt 17.5,46.5 N net=pmchain/fe
+e ~pmchain/fe/b14 transport-belt 17.5,45.5 N net=pmchain/fe
+e ~pmchain/fe/b15 transport-belt 17.5,44.5 N net=pmchain/fe
+e ~pmchain/fe/u0 underground-belt 17.5,43.5 N net=pmchain/fe ug=in
+e ~pmchain/fe/u1 underground-belt 17.5,38.5 N net=pmchain/fe ug=out
+e ~pmchain/fea/0/o/b0 transport-belt 17.5,37.5 N net=pmchain/fea/0/o
+e ~pmchain/fea/0/o/b1 transport-belt 17.5,36.5 N net=pmchain/fea/0/o
+e ~pmchain/fea/0/o/b2 transport-belt 17.5,35.5 N net=pmchain/fea/0/o
+e ~pmchain/fea/0/o/i0 inserter 18.5,37.5 W net=pmchain/fea/0/o
+e ~pmchain/fea/0/p/b0 fast-transport-belt 23.5,35.5 S net=pmchain/fea/0/p
+e ~pmchain/fea/0/p/b1 fast-transport-belt 23.5,36.5 S net=pmchain/fea/0/p
+e ~pmchain/fea/0/p/b2 fast-transport-belt 23.5,37.5 S net=pmchain/fea/0/p
+e ~pmchain/fea/0/p/i0 inserter 22.5,35.5 W net=pmchain/fea/0/p
+e ~pmchain/fea/1/o/b0 transport-belt 17.5,34.5 N net=pmchain/fea/1/o
+e ~pmchain/fea/1/o/b1 transport-belt 17.5,33.5 N net=pmchain/fea/1/o
+e ~pmchain/fea/1/o/b2 transport-belt 17.5,32.5 N net=pmchain/fea/1/o
+e ~pmchain/fea/1/o/i0 inserter 18.5,34.5 W net=pmchain/fea/1/o
+e ~pmchain/fea/1/p/b0 transport-belt 23.5,32.5 S net=pmchain/fea/1/p
+e ~pmchain/fea/1/p/b1 transport-belt 23.5,33.5 S net=pmchain/fea/1/p
+e ~pmchain/fea/1/p/b2 transport-belt 23.5,34.5 S net=pmchain/fea/1/p
+e ~pmchain/fea/1/p/i0 fast-inserter 22.5,32.5 W net=pmchain/fea/1/p
+e ~pmchain/fea/2/o/b0 transport-belt 17.5,31.5 N net=pmchain/fea/2/o
+e ~pmchain/fea/2/o/b1 transport-belt 17.5,30.5 N net=pmchain/fea/2/o
+e ~pmchain/fea/2/o/b2 transport-belt 17.5,29.5 N net=pmchain/fea/2/o
+e ~pmchain/fea/2/o/i0 inserter 18.5,31.5 W net=pmchain/fea/2/o
+e ~pmchain/fea/2/p/b0 transport-belt 23.5,29.5 S net=pmchain/fea/2/p
+e ~pmchain/fea/2/p/b1 transport-belt 23.5,30.5 S net=pmchain/fea/2/p
+e ~pmchain/fea/2/p/b2 transport-belt 23.5,31.5 S net=pmchain/fea/2/p
+e ~pmchain/fea/2/p/i0 fast-inserter 22.5,29.5 W net=pmchain/fea/2/p
+e ~pmchain/fea/3/o/b0 transport-belt 17.5,28.5 N net=pmchain/fea/3/o
+e ~pmchain/fea/3/o/b1 transport-belt 17.5,27.5 N net=pmchain/fea/3/o
+e ~pmchain/fea/3/o/b2 transport-belt 17.5,26.5 N net=pmchain/fea/3/o
+e ~pmchain/fea/3/o/i0 inserter 18.5,28.5 W net=pmchain/fea/3/o
+e ~pmchain/fea/3/p/b0 transport-belt 23.5,26.5 S net=pmchain/fea/3/p
+e ~pmchain/fea/3/p/b1 transport-belt 23.5,27.5 S net=pmchain/fea/3/p
+e ~pmchain/fea/3/p/b2 transport-belt 23.5,28.5 S net=pmchain/fea/3/p
+e ~pmchain/fea/3/p/i0 inserter 22.5,26.5 W net=pmchain/fea/3/p
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b0 fast-transport-belt 27.5,37.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b1 fast-transport-belt 27.5,36.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b2 fast-transport-belt 27.5,35.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b3 fast-transport-belt 27.5,34.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b4 fast-transport-belt 27.5,33.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b5 transport-belt 27.5,32.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/b6 transport-belt 27.5,31.5 N net=pmchain/ga/0/cu|pmchain/ga/0/fe
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/i0 fast-inserter 28.5,37.5 W net=pmchain/ga/0/cu+pmchain/ga/0/fe
+e ~pmchain/ga/0/cu|pmchain/ga/0/fe/i1 fast-inserter 28.5,33.5 W net=pmchain/ga/0/cu+pmchain/ga/0/fe
 e ~pmchain/ga/0/k/i0 bulk-inserter 29.5,34.5 N net=pmchain/ga/0/k
-e ~pmchain/ga/0/o/b0 express-transport-belt 33.5,31.5 S net=pmchain/ga/0/o
-e ~pmchain/ga/0/o/b1 express-transport-belt 33.5,32.5 S net=pmchain/ga/0/o
-e ~pmchain/ga/0/o/b2 express-transport-belt 33.5,33.5 S net=pmchain/ga/0/o
-e ~pmchain/ga/0/o/b3 express-transport-belt 33.5,34.5 S net=pmchain/ga/0/o
-e ~pmchain/ga/0/o/b4 express-transport-belt 33.5,35.5 S net=pmchain/ga/0/o
-e ~pmchain/ga/0/o/b5 express-transport-belt 33.5,36.5 S net=pmchain/ga/0/o
-e ~pmchain/ga/0/o/b6 express-transport-belt 33.5,37.5 S net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/b0 transport-belt 33.5,31.5 S net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/b1 transport-belt 33.5,32.5 S net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/b2 transport-belt 33.5,33.5 S net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/b3 transport-belt 33.5,34.5 S net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/b4 fast-transport-belt 33.5,35.5 S net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/b5 fast-transport-belt 33.5,36.5 S net=pmchain/ga/0/o
+e ~pmchain/ga/0/o/b6 fast-transport-belt 33.5,37.5 S net=pmchain/ga/0/o
 e ~pmchain/ga/0/o/i0 bulk-inserter 32.5,35.5 W net=pmchain/ga/0/o
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b0 express-transport-belt 27.5,30.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b1 express-transport-belt 27.5,29.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b2 express-transport-belt 27.5,28.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b3 express-transport-belt 27.5,27.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b4 express-transport-belt 27.5,26.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b5 express-transport-belt 27.5,25.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b6 express-transport-belt 27.5,24.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/i0 bulk-inserter 28.5,26.5 W net=pmchain/ga/1/cu+pmchain/ga/1/fe
-e ~pmchain/ga/1/cu|pmchain/ga/1/fe/i1 bulk-inserter 28.5,30.5 W net=pmchain/ga/1/cu+pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b0 transport-belt 27.5,30.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b1 transport-belt 27.5,29.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b2 transport-belt 27.5,28.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b3 transport-belt 27.5,27.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b4 transport-belt 27.5,26.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b5 transport-belt 27.5,25.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/b6 transport-belt 27.5,24.5 N net=pmchain/ga/1/cu|pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/i0 fast-inserter 28.5,30.5 W net=pmchain/ga/1/cu+pmchain/ga/1/fe
+e ~pmchain/ga/1/cu|pmchain/ga/1/fe/i1 fast-inserter 28.5,26.5 W net=pmchain/ga/1/cu+pmchain/ga/1/fe
 e ~pmchain/ga/1/k/i0 bulk-inserter 29.5,27.5 N net=pmchain/ga/1/k
-e ~pmchain/ga/1/o/b0 express-transport-belt 33.5,24.5 S net=pmchain/ga/1/o
-e ~pmchain/ga/1/o/b1 express-transport-belt 33.5,25.5 S net=pmchain/ga/1/o
-e ~pmchain/ga/1/o/b2 express-transport-belt 33.5,26.5 S net=pmchain/ga/1/o
-e ~pmchain/ga/1/o/b3 express-transport-belt 33.5,27.5 S net=pmchain/ga/1/o
-e ~pmchain/ga/1/o/b4 express-transport-belt 33.5,28.5 S net=pmchain/ga/1/o
-e ~pmchain/ga/1/o/b5 express-transport-belt 33.5,29.5 S net=pmchain/ga/1/o
-e ~pmchain/ga/1/o/b6 express-transport-belt 33.5,30.5 S net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/b0 transport-belt 33.5,24.5 S net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/b1 transport-belt 33.5,25.5 S net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/b2 transport-belt 33.5,26.5 S net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/b3 transport-belt 33.5,27.5 S net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/b4 transport-belt 33.5,28.5 S net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/b5 transport-belt 33.5,29.5 S net=pmchain/ga/1/o
+e ~pmchain/ga/1/o/b6 transport-belt 33.5,30.5 S net=pmchain/ga/1/o
 e ~pmchain/ga/1/o/i0 bulk-inserter 32.5,28.5 W net=pmchain/ga/1/o
 e ~pmchain/gas/p0 pipe 57.5,59.5 net=pmchain/gas
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b0 express-transport-belt 37.5,37.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b1 express-transport-belt 37.5,36.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b2 express-transport-belt 37.5,35.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b3 express-transport-belt 37.5,34.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b4 express-transport-belt 37.5,33.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b5 express-transport-belt 37.5,32.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b6 express-transport-belt 37.5,31.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/i0 bulk-inserter 38.5,33.5 W net=pmchain/gb/0/cu+pmchain/gb/0/fe
-e ~pmchain/gb/0/cu|pmchain/gb/0/fe/i1 bulk-inserter 38.5,37.5 W net=pmchain/gb/0/cu+pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b0 transport-belt 37.5,37.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b1 transport-belt 37.5,36.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b2 transport-belt 37.5,35.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b3 transport-belt 37.5,34.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b4 transport-belt 37.5,33.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b5 transport-belt 37.5,32.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/b6 transport-belt 37.5,31.5 N net=pmchain/gb/0/cu|pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/i0 fast-inserter 38.5,37.5 W net=pmchain/gb/0/cu+pmchain/gb/0/fe
+e ~pmchain/gb/0/cu|pmchain/gb/0/fe/i1 fast-inserter 38.5,33.5 W net=pmchain/gb/0/cu+pmchain/gb/0/fe
 e ~pmchain/gb/0/k/i0 bulk-inserter 39.5,34.5 N net=pmchain/gb/0/k
-e ~pmchain/gb/0/o/b0 express-transport-belt 43.5,31.5 S net=pmchain/gb/0/o
-e ~pmchain/gb/0/o/b1 express-transport-belt 43.5,32.5 S net=pmchain/gb/0/o
-e ~pmchain/gb/0/o/b2 express-transport-belt 43.5,33.5 S net=pmchain/gb/0/o
-e ~pmchain/gb/0/o/b3 express-transport-belt 43.5,34.5 S net=pmchain/gb/0/o
-e ~pmchain/gb/0/o/b4 express-transport-belt 43.5,35.5 S net=pmchain/gb/0/o
-e ~pmchain/gb/0/o/b5 express-transport-belt 43.5,36.5 S net=pmchain/gb/0/o
-e ~pmchain/gb/0/o/b6 express-transport-belt 43.5,37.5 S net=pmchain/gb/0/o
-e ~pmchain/gb/0/o/i0 bulk-inserter 42.5,35.5 W net=pmchain/gb/0/o
-e ~pmchain/green1|pmchain/plastic/b0 express-transport-belt 52.5,40.5 N net=pmchain/green1|pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/b1 express-transport-belt 52.5,39.5 E net=pmchain/green1|pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/b2 express-transport-belt 53.5,39.5 E net=pmchain/green1|pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/lb0 express-transport-belt 33.5,38.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb1 express-transport-belt 34.5,38.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb2 express-transport-belt 35.5,38.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb3 express-transport-belt 42.5,38.5 S net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb4 express-transport-belt 42.5,39.5 S net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb5 express-transport-belt 42.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb6 express-transport-belt 43.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb7 express-transport-belt 44.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb8 express-transport-belt 45.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb9 express-transport-belt 46.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb10 express-transport-belt 47.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb11 express-transport-belt 48.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb12 express-transport-belt 49.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb13 express-transport-belt 50.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lb14 express-transport-belt 51.5,40.5 E net=pmchain/green1
-e ~pmchain/green1|pmchain/plastic/lu0 express-underground-belt 36.5,38.5 E net=pmchain/green1 ug=in
-e ~pmchain/green1|pmchain/plastic/lu1 express-underground-belt 41.5,38.5 E net=pmchain/green1 ug=out
-e ~pmchain/green1|pmchain/plastic/rb0 express-transport-belt 53.5,40.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb1 express-transport-belt 53.5,45.5 N net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb2 express-transport-belt 54.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb3 express-transport-belt 55.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb4 express-transport-belt 56.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb5 express-transport-belt 57.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb6 express-transport-belt 58.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb7 express-transport-belt 59.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb8 express-transport-belt 60.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb9 express-transport-belt 61.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb10 express-transport-belt 62.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb11 express-transport-belt 63.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb12 express-transport-belt 71.5,44.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb13 express-transport-belt 72.5,44.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb14 express-transport-belt 73.5,44.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb15 express-transport-belt 74.5,44.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb16 express-transport-belt 75.5,44.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb17 express-transport-belt 76.5,44.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb18 express-transport-belt 77.5,44.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb19 express-transport-belt 77.5,45.5 N net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rb20 express-transport-belt 65.5,45.5 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/rs0 express-splitter 64.5,45 W net=pmchain/plastic
-e ~pmchain/green1|pmchain/plastic/ru0 express-underground-belt 53.5,41.5 N net=pmchain/plastic ug=out
-e ~pmchain/green1|pmchain/plastic/ru1 express-underground-belt 53.5,44.5 N net=pmchain/plastic ug=in
-e ~pmchain/green1|pmchain/plastic/ru2 express-underground-belt 65.5,44.5 W net=pmchain/plastic ug=out
-e ~pmchain/green1|pmchain/plastic/ru3 express-underground-belt 70.5,44.5 W net=pmchain/plastic ug=in
-e ~pmchain/green2|pmchain/redc/b0 express-transport-belt 79.5,43.5 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b1 express-transport-belt 79.5,38.5 E net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/b2 express-transport-belt 80.5,38.5 N net=pmchain/green2|pmchain/redc
-e ~pmchain/green2|pmchain/redc/lb0 express-transport-belt 43.5,44.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb1 express-transport-belt 43.5,45.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb2 express-transport-belt 43.5,46.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb3 express-transport-belt 43.5,47.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb4 express-transport-belt 43.5,48.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb5 express-transport-belt 43.5,49.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb6 express-transport-belt 43.5,50.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb7 express-transport-belt 43.5,51.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb8 express-transport-belt 43.5,52.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb9 express-transport-belt 43.5,53.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb10 express-transport-belt 43.5,54.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb11 express-transport-belt 43.5,55.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb12 express-transport-belt 43.5,56.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb13 express-transport-belt 43.5,57.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb14 express-transport-belt 43.5,58.5 S net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb15 express-transport-belt 43.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb16 express-transport-belt 44.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb17 express-transport-belt 45.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb18 express-transport-belt 46.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb19 express-transport-belt 47.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb20 express-transport-belt 48.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb21 express-transport-belt 49.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb22 express-transport-belt 50.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb23 express-transport-belt 51.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb24 express-transport-belt 52.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb25 express-transport-belt 53.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb26 express-transport-belt 54.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb27 express-transport-belt 55.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb28 express-transport-belt 68.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb29 express-transport-belt 69.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb30 express-transport-belt 70.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb31 express-transport-belt 71.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb32 express-transport-belt 72.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb33 express-transport-belt 73.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb34 express-transport-belt 74.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb35 express-transport-belt 75.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb36 express-transport-belt 76.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb37 express-transport-belt 77.5,59.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb38 express-transport-belt 78.5,59.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb39 express-transport-belt 78.5,58.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb40 express-transport-belt 78.5,57.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb41 express-transport-belt 78.5,56.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb42 express-transport-belt 78.5,55.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb43 express-transport-belt 78.5,54.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb44 express-transport-belt 78.5,53.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb45 express-transport-belt 78.5,52.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb46 express-transport-belt 78.5,51.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb47 express-transport-belt 78.5,50.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb48 express-transport-belt 78.5,49.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb49 express-transport-belt 78.5,48.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb50 express-transport-belt 78.5,47.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb51 express-transport-belt 78.5,46.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb52 express-transport-belt 78.5,45.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb53 express-transport-belt 78.5,44.5 N net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lb54 express-transport-belt 78.5,43.5 E net=pmchain/green2
-e ~pmchain/green2|pmchain/redc/lu0 express-underground-belt 43.5,38.5 S net=pmchain/green2 ug=in
-e ~pmchain/green2|pmchain/redc/lu1 express-underground-belt 43.5,43.5 S net=pmchain/green2 ug=out
-e ~pmchain/green2|pmchain/redc/lu2 express-underground-belt 56.5,59.5 E net=pmchain/green2 ug=in
-e ~pmchain/green2|pmchain/redc/lu3 express-underground-belt 61.5,59.5 E net=pmchain/green2 ug=out
-e ~pmchain/green2|pmchain/redc/lu4 express-underground-belt 62.5,59.5 E net=pmchain/green2 ug=in
-e ~pmchain/green2|pmchain/redc/lu5 express-underground-belt 67.5,59.5 E net=pmchain/green2 ug=out
-e ~pmchain/green2|pmchain/redc/rb0 express-transport-belt 80.5,43.5 W net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb1 express-transport-belt 80.5,42.5 S net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb2 express-transport-belt 81.5,40.5 S net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb3 express-transport-belt 82.5,40.5 W net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb4 express-transport-belt 82.5,41.5 N net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb5 express-transport-belt 82.5,42.5 N net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb6 express-transport-belt 82.5,43.5 N net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb7 express-transport-belt 82.5,44.5 N net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb8 express-transport-belt 82.5,45.5 N net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb9 express-transport-belt 81.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb10 express-transport-belt 80.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb11 express-transport-belt 73.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb12 express-transport-belt 72.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb13 express-transport-belt 71.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb14 express-transport-belt 70.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb15 express-transport-belt 69.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb16 express-transport-belt 68.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb17 express-transport-belt 67.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb18 express-transport-belt 66.5,45.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb19 express-transport-belt 66.5,44.5 S net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb20 express-transport-belt 80.5,40.5 S net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb21 express-transport-belt 79.5,40.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb22 express-transport-belt 78.5,40.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rb23 express-transport-belt 77.5,40.5 E net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/rs0 express-splitter 81,41.5 S net=pmchain/redc
-e ~pmchain/green2|pmchain/redc/ru0 express-underground-belt 79.5,45.5 E net=pmchain/redc ug=out
-e ~pmchain/green2|pmchain/redc/ru1 express-underground-belt 74.5,45.5 E net=pmchain/redc ug=in
-e ~pmchain/green2|pmchain/redc/u0 express-underground-belt 79.5,42.5 N net=pmchain/green2|pmchain/redc ug=in
-e ~pmchain/green2|pmchain/redc/u1 express-underground-belt 79.5,39.5 N net=pmchain/green2|pmchain/redc ug=out
-e ~pmchain/out/b0 express-transport-belt 87.5,17.5 N net=pmchain/out
-e ~pmchain/out/b1 express-transport-belt 87.5,16.5 N net=pmchain/out
-e ~pmchain/out/b2 express-transport-belt 87.5,15.5 N net=pmchain/out
-e ~pmchain/out/b3 express-transport-belt 87.5,14.5 N net=pmchain/out
-e ~pmchain/out/b4 express-transport-belt 87.5,13.5 N net=pmchain/out
-e ~pmchain/out/b5 express-transport-belt 87.5,12.5 N net=pmchain/out
-e ~pmchain/out/b6 express-transport-belt 87.5,11.5 N net=pmchain/out
-e ~pmchain/out/b7 express-transport-belt 87.5,10.5 N net=pmchain/out
-e ~pmchain/out/b8 express-transport-belt 87.5,9.5 N net=pmchain/out
-e ~pmchain/out/b9 express-transport-belt 87.5,8.5 N net=pmchain/out
-e ~pmchain/out/b10 express-transport-belt 87.5,7.5 N net=pmchain/out
-e ~pmchain/out/b11 express-transport-belt 87.5,6.5 N net=pmchain/out
-e ~pmchain/out/b12 express-transport-belt 87.5,5.5 N net=pmchain/out
-e ~pmchain/out/b13 express-transport-belt 87.5,4.5 N net=pmchain/out
-e ~pmchain/pl/coal_/b0 express-transport-belt 63.5,58.5 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b1 express-transport-belt 63.5,57.5 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b2 express-transport-belt 64.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b3 express-transport-belt 65.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b4 express-transport-belt 66.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b5 express-transport-belt 67.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b6 express-transport-belt 68.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b7 express-transport-belt 69.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b8 express-transport-belt 70.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b9 express-transport-belt 71.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b10 express-transport-belt 72.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b11 express-transport-belt 73.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b12 express-transport-belt 74.5,55.5 E net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b13 express-transport-belt 75.5,55.5 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b14 express-transport-belt 75.5,54.5 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b15 express-transport-belt 63.5,55.5 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/b16 express-transport-belt 63.5,54.5 N net=pmchain/pl/coal_
-e ~pmchain/pl/coal_/s0 express-splitter 64,56.5 N net=pmchain/pl/coal_
+e ~pmchain/gb/0/o/b0 transport-belt 43.5,31.5 S net=pmchain/gb/0/o
+e ~pmchain/gb/0/o/b1 transport-belt 43.5,32.5 S net=pmchain/gb/0/o
+e ~pmchain/gb/0/o/b2 transport-belt 43.5,33.5 S net=pmchain/gb/0/o
+e ~pmchain/gb/0/o/b3 transport-belt 43.5,34.5 S net=pmchain/gb/0/o
+e ~pmchain/gb/0/o/b4 transport-belt 43.5,35.5 S net=pmchain/gb/0/o
+e ~pmchain/gb/0/o/b5 transport-belt 43.5,36.5 S net=pmchain/gb/0/o
+e ~pmchain/gb/0/o/b6 transport-belt 43.5,37.5 S net=pmchain/gb/0/o
+e ~pmchain/gb/0/o/i0 fast-inserter 42.5,35.5 W net=pmchain/gb/0/o
+e ~pmchain/green1|pmchain/plastic/b0 fast-transport-belt 52.5,39.5 E net=pmchain/green1|pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/b1 fast-transport-belt 53.5,39.5 E net=pmchain/green1|pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/lb0 fast-transport-belt 33.5,39.5 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb1 fast-transport-belt 34.5,39.5 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb2 fast-transport-belt 35.5,39.5 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb3 fast-transport-belt 48.5,39.5 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb4 fast-transport-belt 49.5,39.5 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb5 fast-transport-belt 50.5,39.5 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb6 fast-transport-belt 51.5,39.5 E net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lb7 fast-transport-belt 33.5,38.5 S net=pmchain/green1
+e ~pmchain/green1|pmchain/plastic/lu0 fast-underground-belt 36.5,39.5 E net=pmchain/green1 ug=in
+e ~pmchain/green1|pmchain/plastic/lu1 fast-underground-belt 41.5,39.5 E net=pmchain/green1 ug=out
+e ~pmchain/green1|pmchain/plastic/lu2 fast-underground-belt 42.5,39.5 E net=pmchain/green1 ug=in
+e ~pmchain/green1|pmchain/plastic/lu3 fast-underground-belt 47.5,39.5 E net=pmchain/green1 ug=out
+e ~pmchain/green1|pmchain/plastic/rb0 fast-transport-belt 65.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb1 fast-transport-belt 64.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb2 fast-transport-belt 63.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb3 fast-transport-belt 62.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb4 fast-transport-belt 61.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb5 fast-transport-belt 60.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb6 fast-transport-belt 59.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb7 fast-transport-belt 58.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb8 fast-transport-belt 57.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb9 fast-transport-belt 56.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb10 fast-transport-belt 55.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb11 fast-transport-belt 54.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb12 fast-transport-belt 53.5,45.5 S net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb13 fast-transport-belt 53.5,46.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb14 fast-transport-belt 52.5,46.5 N net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb15 fast-transport-belt 77.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb16 fast-transport-belt 76.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb17 fast-transport-belt 75.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb18 fast-transport-belt 74.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb19 fast-transport-belt 73.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/rb20 fast-transport-belt 66.5,45.5 W net=pmchain/plastic
+e ~pmchain/green1|pmchain/plastic/ru0 fast-underground-belt 52.5,45.5 N net=pmchain/plastic ug=in
+e ~pmchain/green1|pmchain/plastic/ru1 fast-underground-belt 52.5,40.5 N net=pmchain/plastic ug=out
+e ~pmchain/green1|pmchain/plastic/ru2 fast-underground-belt 72.5,45.5 W net=pmchain/plastic ug=in
+e ~pmchain/green1|pmchain/plastic/ru3 fast-underground-belt 67.5,45.5 W net=pmchain/plastic ug=out
+e ~pmchain/green1|pmchain/plastic/z0 transport-belt 32.5,39.5 E net=pmchain/green1
+e ~pmchain/green2|pmchain/redc/b0 transport-belt 71.5,44.5 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b1 transport-belt 71.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b2 transport-belt 72.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b3 transport-belt 73.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b4 transport-belt 74.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b5 transport-belt 75.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b6 transport-belt 76.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b7 transport-belt 77.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b8 transport-belt 78.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b9 transport-belt 79.5,43.5 E net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b10 transport-belt 80.5,43.5 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b11 transport-belt 80.5,42.5 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b12 transport-belt 80.5,41.5 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b13 transport-belt 80.5,40.5 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b14 transport-belt 80.5,39.5 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/b15 transport-belt 80.5,38.5 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/lb0 transport-belt 43.5,38.5 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb1 transport-belt 43.5,39.5 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb2 transport-belt 43.5,40.5 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb3 transport-belt 43.5,41.5 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb4 transport-belt 43.5,42.5 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb5 transport-belt 43.5,43.5 S net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb6 transport-belt 43.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb7 transport-belt 44.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb8 transport-belt 45.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb9 transport-belt 46.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb10 transport-belt 47.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb11 transport-belt 48.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb12 transport-belt 49.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb13 transport-belt 50.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb14 transport-belt 51.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb15 transport-belt 52.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb16 transport-belt 53.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb17 transport-belt 54.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb18 transport-belt 55.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb19 transport-belt 56.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb20 transport-belt 57.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb21 transport-belt 58.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb22 transport-belt 59.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb23 transport-belt 60.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb24 transport-belt 61.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb25 transport-belt 62.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb26 transport-belt 63.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lb27 transport-belt 64.5,44.5 E net=pmchain/green2
+e ~pmchain/green2|pmchain/redc/lu0 underground-belt 65.5,44.5 E net=pmchain/green2 ug=in
+e ~pmchain/green2|pmchain/redc/lu1 underground-belt 70.5,44.5 E net=pmchain/green2 ug=out
+e ~pmchain/green2|pmchain/redc/rb0 transport-belt 66.5,44.5 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb1 transport-belt 67.5,44.5 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb2 transport-belt 68.5,44.5 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb3 transport-belt 69.5,44.5 S net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb4 transport-belt 69.5,45.5 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb5 transport-belt 70.5,45.5 E net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb6 transport-belt 82.5,40.5 N net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb7 transport-belt 82.5,39.5 W net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/rb8 transport-belt 81.5,39.5 W net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/ru0 underground-belt 77.5,40.5 E net=pmchain/redc ug=in
+e ~pmchain/green2|pmchain/redc/ru1 underground-belt 81.5,40.5 E net=pmchain/redc ug=out
+e ~pmchain/green2|pmchain/redc/z0 transport-belt 71.5,45.5 N net=pmchain/green2|pmchain/redc
+e ~pmchain/green2|pmchain/redc/z1 transport-belt 69.5,43.5 S net=pmchain/redc
+e ~pmchain/green2|pmchain/redc/z2 transport-belt 83.5,39.5 W net=pmchain/redc
+e ~pmchain/out/b0 transport-belt 87.5,17.5 N net=pmchain/out
+e ~pmchain/out/b1 transport-belt 87.5,16.5 N net=pmchain/out
+e ~pmchain/out/b2 transport-belt 87.5,15.5 N net=pmchain/out
+e ~pmchain/out/b3 transport-belt 87.5,14.5 N net=pmchain/out
+e ~pmchain/out/b4 transport-belt 87.5,13.5 N net=pmchain/out
+e ~pmchain/out/b5 transport-belt 87.5,12.5 N net=pmchain/out
+e ~pmchain/out/b6 transport-belt 87.5,11.5 N net=pmchain/out
+e ~pmchain/out/b7 transport-belt 87.5,10.5 N net=pmchain/out
+e ~pmchain/out/b8 transport-belt 87.5,9.5 N net=pmchain/out
+e ~pmchain/out/b9 transport-belt 87.5,8.5 N net=pmchain/out
+e ~pmchain/out/b10 transport-belt 87.5,7.5 N net=pmchain/out
+e ~pmchain/out/b11 transport-belt 87.5,6.5 N net=pmchain/out
+e ~pmchain/out/b12 transport-belt 87.5,5.5 N net=pmchain/out
+e ~pmchain/out/b13 transport-belt 87.5,4.5 N net=pmchain/out
+e ~pmchain/pl/coal_/b0 transport-belt 63.5,58.5 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b1 transport-belt 63.5,57.5 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b2 transport-belt 63.5,55.5 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b3 transport-belt 63.5,54.5 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b4 transport-belt 64.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b5 transport-belt 65.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b6 transport-belt 66.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b7 transport-belt 67.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b8 transport-belt 68.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b9 transport-belt 69.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b10 transport-belt 70.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b11 transport-belt 71.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b12 transport-belt 72.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b13 transport-belt 73.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b14 transport-belt 74.5,55.5 E net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b15 transport-belt 75.5,55.5 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/b16 transport-belt 75.5,54.5 N net=pmchain/pl/coal_
+e ~pmchain/pl/coal_/s0 splitter 64,56.5 N net=pmchain/pl/coal_
 e ~pmchain/pl/gas/g0 pipe-to-ground 68.5,54.5 E net=pmchain/pl/gas
 e ~pmchain/pl/gas/g1 pipe-to-ground 58.5,54.5 W net=pmchain/pl/gas
 e ~pmchain/pl/gas/p0 pipe 57.5,54.5 net=pmchain/pl/gas
@@ -853,14 +757,11 @@ e ~pmchain/pl/gas/p2 pipe 57.5,56.5 net=pmchain/pl/gas
 e ~pmchain/pl/gas/p3 pipe 57.5,57.5 net=pmchain/pl/gas
 e ~pmchain/pl/gas/p4 pipe 57.5,58.5 net=pmchain/pl/gas
 e ~pmchain/pl/gas/p5 pipe 69.5,54.5 net=pmchain/pl/gas
-e ~pmchain/pl/p1/c/b0 express-transport-belt 63.5,53.5 N net=pmchain/pl/p1/c
-e ~pmchain/pl/p1/c/b1 express-transport-belt 63.5,52.5 N net=pmchain/pl/p1/c
-e ~pmchain/pl/p1/c/b2 express-transport-belt 63.5,51.5 N net=pmchain/pl/p1/c
-e ~pmchain/pl/p1/c/b3 express-transport-belt 63.5,50.5 N net=pmchain/pl/p1/c
-e ~pmchain/pl/p1/c/b4 express-transport-belt 63.5,49.5 N net=pmchain/pl/p1/c
-e ~pmchain/pl/p1/c/b5 express-transport-belt 63.5,48.5 N net=pmchain/pl/p1/c
-e ~pmchain/pl/p1/c/i0 bulk-inserter 62.5,52.5 E net=pmchain/pl/p1/c
-e ~pmchain/pl/p1/c/i1 bulk-inserter 62.5,48.5 E net=pmchain/pl/p1/c
+e ~pmchain/pl/p1/c/b0 transport-belt 63.5,53.5 N net=pmchain/pl/p1/c
+e ~pmchain/pl/p1/c/i0 inserter 62.5,52.5 E net=pmchain/pl/p1/c
+e ~pmchain/pl/p1/c/i1 inserter 62.5,47.5 E net=pmchain/pl/p1/c
+e ~pmchain/pl/p1/c/u0 underground-belt 63.5,52.5 N net=pmchain/pl/p1/c ug=in
+e ~pmchain/pl/p1/c/u1 underground-belt 63.5,47.5 N net=pmchain/pl/p1/c ug=out
 e ~pmchain/pl/p1/g/p0 pipe 58.5,48.5 net=pmchain/pl/p1/g
 e ~pmchain/pl/p1/g/p1 pipe 57.5,48.5 net=pmchain/pl/p1/g
 e ~pmchain/pl/p1/g/p2 pipe 57.5,49.5 net=pmchain/pl/p1/g
@@ -869,23 +770,24 @@ e ~pmchain/pl/p1/g/p4 pipe 57.5,51.5 net=pmchain/pl/p1/g
 e ~pmchain/pl/p1/g/p5 pipe 57.5,52.5 net=pmchain/pl/p1/g
 e ~pmchain/pl/p1/g/p6 pipe 57.5,53.5 net=pmchain/pl/p1/g
 e ~pmchain/pl/p1/g/p7 pipe 58.5,50.5 net=pmchain/pl/p1/g
-e ~pmchain/pl/p1/p/b0 express-transport-belt 64.5,53.5 S net=pmchain/pl/p1/p
-e ~pmchain/pl/p1/p/b1 express-transport-belt 64.5,52.5 S net=pmchain/pl/p1/p
-e ~pmchain/pl/p1/p/b2 express-transport-belt 64.5,51.5 S net=pmchain/pl/p1/p
-e ~pmchain/pl/p1/p/b3 express-transport-belt 64.5,50.5 S net=pmchain/pl/p1/p
-e ~pmchain/pl/p1/p/b4 express-transport-belt 64.5,49.5 S net=pmchain/pl/p1/p
-e ~pmchain/pl/p1/p/b5 express-transport-belt 64.5,48.5 S net=pmchain/pl/p1/p
-e ~pmchain/pl/p1/p/b6 express-transport-belt 64.5,47.5 S net=pmchain/pl/p1/p
-e ~pmchain/pl/p1/p/i0 long-handed-inserter 62.5,51.5 W net=pmchain/pl/p1/p
-e ~pmchain/pl/p1/p/i1 long-handed-inserter 62.5,47.5 W net=pmchain/pl/p1/p
-e ~pmchain/pl/p2/c/b0 express-transport-belt 75.5,53.5 N net=pmchain/pl/p2/c
-e ~pmchain/pl/p2/c/b1 express-transport-belt 75.5,52.5 N net=pmchain/pl/p2/c
-e ~pmchain/pl/p2/c/b2 express-transport-belt 75.5,51.5 N net=pmchain/pl/p2/c
-e ~pmchain/pl/p2/c/b3 express-transport-belt 75.5,50.5 N net=pmchain/pl/p2/c
-e ~pmchain/pl/p2/c/b4 express-transport-belt 75.5,49.5 N net=pmchain/pl/p2/c
-e ~pmchain/pl/p2/c/b5 express-transport-belt 75.5,48.5 N net=pmchain/pl/p2/c
-e ~pmchain/pl/p2/c/i0 bulk-inserter 74.5,52.5 E net=pmchain/pl/p2/c
-e ~pmchain/pl/p2/c/i1 bulk-inserter 74.5,48.5 E net=pmchain/pl/p2/c
+e ~pmchain/pl/p1/p/b0 transport-belt 63.5,48.5 S net=pmchain/pl/p1/p|pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b1 transport-belt 63.5,49.5 S net=pmchain/pl/p1/p|pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b2 transport-belt 63.5,50.5 S net=pmchain/pl/p1/p|pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b3 transport-belt 63.5,51.5 E net=pmchain/pl/p1/p|pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b4 transport-belt 64.5,51.5 S net=pmchain/pl/p1/p|pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b5 transport-belt 64.5,52.5 S net=pmchain/pl/p1/p|pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b6 transport-belt 64.5,53.5 S net=pmchain/pl/p1/p|pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b7 transport-belt 64.5,50.5 N net=pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b8 transport-belt 64.5,49.5 N net=pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/b9 transport-belt 64.5,48.5 W net=pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/li0 fast-inserter 62.5,48.5 W net=pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/li1 long-handed-inserter 62.5,50.5 W net=pmchain/pl/p1/p
+e ~pmchain/pl/p1/p/li2 long-handed-inserter 62.5,51.5 W net=pmchain/pl/p1/p
+e ~pmchain/pl/p2/c/b0 transport-belt 75.5,53.5 N net=pmchain/pl/p2/c
+e ~pmchain/pl/p2/c/i0 inserter 74.5,52.5 E net=pmchain/pl/p2/c
+e ~pmchain/pl/p2/c/i1 inserter 74.5,47.5 E net=pmchain/pl/p2/c
+e ~pmchain/pl/p2/c/u0 underground-belt 75.5,52.5 N net=pmchain/pl/p2/c ug=in
+e ~pmchain/pl/p2/c/u1 underground-belt 75.5,47.5 N net=pmchain/pl/p2/c ug=out
 e ~pmchain/pl/p2/g/p0 pipe 70.5,48.5 net=pmchain/pl/p2/g
 e ~pmchain/pl/p2/g/p1 pipe 69.5,48.5 net=pmchain/pl/p2/g
 e ~pmchain/pl/p2/g/p2 pipe 69.5,49.5 net=pmchain/pl/p2/g
@@ -894,333 +796,338 @@ e ~pmchain/pl/p2/g/p4 pipe 69.5,51.5 net=pmchain/pl/p2/g
 e ~pmchain/pl/p2/g/p5 pipe 69.5,52.5 net=pmchain/pl/p2/g
 e ~pmchain/pl/p2/g/p6 pipe 69.5,53.5 net=pmchain/pl/p2/g
 e ~pmchain/pl/p2/g/p7 pipe 70.5,50.5 net=pmchain/pl/p2/g
-e ~pmchain/pl/p2/p/b0 express-transport-belt 76.5,53.5 S net=pmchain/pl/p2/p
-e ~pmchain/pl/p2/p/b1 express-transport-belt 76.5,52.5 S net=pmchain/pl/p2/p
-e ~pmchain/pl/p2/p/b2 express-transport-belt 76.5,51.5 S net=pmchain/pl/p2/p
-e ~pmchain/pl/p2/p/b3 express-transport-belt 76.5,50.5 S net=pmchain/pl/p2/p
-e ~pmchain/pl/p2/p/b4 express-transport-belt 76.5,49.5 S net=pmchain/pl/p2/p
-e ~pmchain/pl/p2/p/b5 express-transport-belt 76.5,48.5 S net=pmchain/pl/p2/p
-e ~pmchain/pl/p2/p/b6 express-transport-belt 76.5,47.5 S net=pmchain/pl/p2/p
-e ~pmchain/pl/p2/p/i0 long-handed-inserter 74.5,51.5 W net=pmchain/pl/p2/p
-e ~pmchain/pl/p2/p/i1 long-handed-inserter 74.5,47.5 W net=pmchain/pl/p2/p
-e ~pmchain/pl/plastic_a_/b0 express-transport-belt 64.5,54.5 E net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b1 express-transport-belt 65.5,54.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b2 express-transport-belt 65.5,53.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b3 express-transport-belt 65.5,52.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b4 express-transport-belt 65.5,51.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b5 express-transport-belt 65.5,50.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b6 express-transport-belt 65.5,49.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b7 express-transport-belt 65.5,48.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b8 express-transport-belt 65.5,47.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_a_/b9 express-transport-belt 65.5,46.5 N net=pmchain/pl/plastic_a_
-e ~pmchain/pl/plastic_b_/b0 express-transport-belt 76.5,54.5 E net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b1 express-transport-belt 77.5,54.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b2 express-transport-belt 77.5,53.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b3 express-transport-belt 77.5,52.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b4 express-transport-belt 77.5,51.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b5 express-transport-belt 77.5,50.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b6 express-transport-belt 77.5,49.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b7 express-transport-belt 77.5,48.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b8 express-transport-belt 77.5,47.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/pl/plastic_b_/b9 express-transport-belt 77.5,46.5 N net=pmchain/pl/plastic_b_
-e ~pmchain/prod/0/g|pmchain/prod/0/r/b0 express-transport-belt 80.5,37.5 N net=pmchain/prod/0/g|pmchain/prod/0/r
-e ~pmchain/prod/0/g|pmchain/prod/0/r/b1 express-transport-belt 80.5,36.5 N net=pmchain/prod/0/g|pmchain/prod/0/r
-e ~pmchain/prod/0/g|pmchain/prod/0/r/b2 express-transport-belt 80.5,35.5 N net=pmchain/prod/0/g|pmchain/prod/0/r
-e ~pmchain/prod/0/g|pmchain/prod/0/r/b3 express-transport-belt 80.5,34.5 N net=pmchain/prod/0/g|pmchain/prod/0/r
-e ~pmchain/prod/0/g|pmchain/prod/0/r/i0 bulk-inserter 81.5,36.5 W net=pmchain/prod/0/g+pmchain/prod/0/r
-e ~pmchain/prod/0/o/b0 express-transport-belt 87.5,37.5 N net=pmchain/prod/0/o
-e ~pmchain/prod/0/o/b1 express-transport-belt 87.5,36.5 N net=pmchain/prod/0/o
-e ~pmchain/prod/0/o/b2 express-transport-belt 87.5,35.5 N net=pmchain/prod/0/o
-e ~pmchain/prod/0/o/b3 express-transport-belt 87.5,34.5 N net=pmchain/prod/0/o
-e ~pmchain/prod/0/o/i0 long-handed-inserter 85.5,36.5 W net=pmchain/prod/0/o
-e ~pmchain/prod/1/g|pmchain/prod/1/r/b0 express-transport-belt 80.5,33.5 N net=pmchain/prod/1/g|pmchain/prod/1/r
-e ~pmchain/prod/1/g|pmchain/prod/1/r/b1 express-transport-belt 80.5,32.5 N net=pmchain/prod/1/g|pmchain/prod/1/r
-e ~pmchain/prod/1/g|pmchain/prod/1/r/b2 express-transport-belt 80.5,31.5 N net=pmchain/prod/1/g|pmchain/prod/1/r
-e ~pmchain/prod/1/g|pmchain/prod/1/r/b3 express-transport-belt 80.5,30.5 N net=pmchain/prod/1/g|pmchain/prod/1/r
-e ~pmchain/prod/1/g|pmchain/prod/1/r/i0 bulk-inserter 81.5,32.5 W net=pmchain/prod/1/g+pmchain/prod/1/r
-e ~pmchain/prod/1/o/b0 express-transport-belt 87.5,33.5 N net=pmchain/prod/1/o
-e ~pmchain/prod/1/o/b1 express-transport-belt 87.5,32.5 N net=pmchain/prod/1/o
-e ~pmchain/prod/1/o/b2 express-transport-belt 87.5,31.5 N net=pmchain/prod/1/o
-e ~pmchain/prod/1/o/b3 express-transport-belt 87.5,30.5 N net=pmchain/prod/1/o
-e ~pmchain/prod/1/o/i0 long-handed-inserter 85.5,32.5 W net=pmchain/prod/1/o
-e ~pmchain/prod/2/g|pmchain/prod/2/r/b0 express-transport-belt 80.5,29.5 N net=pmchain/prod/2/g|pmchain/prod/2/r
-e ~pmchain/prod/2/g|pmchain/prod/2/r/b1 express-transport-belt 80.5,28.5 N net=pmchain/prod/2/g|pmchain/prod/2/r
-e ~pmchain/prod/2/g|pmchain/prod/2/r/b2 express-transport-belt 80.5,27.5 N net=pmchain/prod/2/g|pmchain/prod/2/r
-e ~pmchain/prod/2/g|pmchain/prod/2/r/b3 express-transport-belt 80.5,26.5 N net=pmchain/prod/2/g|pmchain/prod/2/r
-e ~pmchain/prod/2/g|pmchain/prod/2/r/i0 bulk-inserter 81.5,28.5 W net=pmchain/prod/2/g+pmchain/prod/2/r
-e ~pmchain/prod/2/o/b0 express-transport-belt 87.5,29.5 N net=pmchain/prod/2/o
-e ~pmchain/prod/2/o/b1 express-transport-belt 87.5,28.5 N net=pmchain/prod/2/o
-e ~pmchain/prod/2/o/b2 express-transport-belt 87.5,27.5 N net=pmchain/prod/2/o
-e ~pmchain/prod/2/o/b3 express-transport-belt 87.5,26.5 N net=pmchain/prod/2/o
-e ~pmchain/prod/2/o/i0 long-handed-inserter 85.5,28.5 W net=pmchain/prod/2/o
-e ~pmchain/prod/3/g|pmchain/prod/3/r/b0 express-transport-belt 80.5,25.5 N net=pmchain/prod/3/g|pmchain/prod/3/r
-e ~pmchain/prod/3/g|pmchain/prod/3/r/b1 express-transport-belt 80.5,24.5 N net=pmchain/prod/3/g|pmchain/prod/3/r
-e ~pmchain/prod/3/g|pmchain/prod/3/r/b2 express-transport-belt 80.5,23.5 N net=pmchain/prod/3/g|pmchain/prod/3/r
-e ~pmchain/prod/3/g|pmchain/prod/3/r/b3 express-transport-belt 80.5,22.5 N net=pmchain/prod/3/g|pmchain/prod/3/r
-e ~pmchain/prod/3/g|pmchain/prod/3/r/i0 bulk-inserter 81.5,24.5 W net=pmchain/prod/3/g+pmchain/prod/3/r
-e ~pmchain/prod/3/o/b0 express-transport-belt 87.5,25.5 N net=pmchain/prod/3/o
-e ~pmchain/prod/3/o/b1 express-transport-belt 87.5,24.5 N net=pmchain/prod/3/o
-e ~pmchain/prod/3/o/b2 express-transport-belt 87.5,23.5 N net=pmchain/prod/3/o
-e ~pmchain/prod/3/o/b3 express-transport-belt 87.5,22.5 N net=pmchain/prod/3/o
-e ~pmchain/prod/3/o/i0 long-handed-inserter 85.5,24.5 W net=pmchain/prod/3/o
-e ~pmchain/prod/4/g|pmchain/prod/4/r/b0 express-transport-belt 80.5,21.5 N net=pmchain/prod/4/g|pmchain/prod/4/r
-e ~pmchain/prod/4/g|pmchain/prod/4/r/b1 express-transport-belt 80.5,20.5 N net=pmchain/prod/4/g|pmchain/prod/4/r
-e ~pmchain/prod/4/g|pmchain/prod/4/r/b2 express-transport-belt 80.5,19.5 N net=pmchain/prod/4/g|pmchain/prod/4/r
-e ~pmchain/prod/4/g|pmchain/prod/4/r/b3 express-transport-belt 80.5,18.5 N net=pmchain/prod/4/g|pmchain/prod/4/r
-e ~pmchain/prod/4/g|pmchain/prod/4/r/i0 bulk-inserter 81.5,20.5 W net=pmchain/prod/4/g+pmchain/prod/4/r
-e ~pmchain/prod/4/o/b0 express-transport-belt 87.5,21.5 N net=pmchain/prod/4/o
-e ~pmchain/prod/4/o/b1 express-transport-belt 87.5,20.5 N net=pmchain/prod/4/o
-e ~pmchain/prod/4/o/b2 express-transport-belt 87.5,19.5 N net=pmchain/prod/4/o
-e ~pmchain/prod/4/o/b3 express-transport-belt 87.5,18.5 N net=pmchain/prod/4/o
-e ~pmchain/prod/4/o/i0 long-handed-inserter 85.5,20.5 W net=pmchain/prod/4/o
-e ~pmchain/rp/cu/b0 express-transport-belt 54.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b1 express-transport-belt 55.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b2 express-transport-belt 56.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b3 express-transport-belt 57.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b4 express-transport-belt 58.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b5 express-transport-belt 59.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b6 express-transport-belt 60.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b7 express-transport-belt 61.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b8 express-transport-belt 62.5,42.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b9 express-transport-belt 63.5,42.5 N net=pmchain/rp/cu
-e ~pmchain/rp/cu/b10 express-transport-belt 63.5,41.5 N net=pmchain/rp/cu
-e ~pmchain/rp/cu/b11 express-transport-belt 64.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b12 express-transport-belt 65.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b13 express-transport-belt 66.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b14 express-transport-belt 67.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b15 express-transport-belt 68.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b16 express-transport-belt 69.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b17 express-transport-belt 70.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b18 express-transport-belt 71.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b19 express-transport-belt 72.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b20 express-transport-belt 73.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b21 express-transport-belt 74.5,39.5 E net=pmchain/rp/cu
-e ~pmchain/rp/cu/b22 express-transport-belt 75.5,39.5 N net=pmchain/rp/cu
-e ~pmchain/rp/cu/b23 express-transport-belt 75.5,38.5 N net=pmchain/rp/cu
-e ~pmchain/rp/cu/b24 express-transport-belt 63.5,39.5 N net=pmchain/rp/cu
-e ~pmchain/rp/cu/b25 express-transport-belt 63.5,38.5 N net=pmchain/rp/cu
-e ~pmchain/rp/cu/s0 express-splitter 64,40.5 N net=pmchain/rp/cu
-e ~pmchain/rp/gp/b0 express-transport-belt 54.5,39.5 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/b1 express-transport-belt 55.5,39.5 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/b2 express-transport-belt 57.5,40.5 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/b3 express-transport-belt 58.5,40.5 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/b4 express-transport-belt 59.5,40.5 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/b5 express-transport-belt 60.5,40.5 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/b6 express-transport-belt 61.5,40.5 N net=pmchain/rp/gp
-e ~pmchain/rp/gp/b7 express-transport-belt 61.5,39.5 N net=pmchain/rp/gp
-e ~pmchain/rp/gp/b8 express-transport-belt 61.5,38.5 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/b9 express-transport-belt 68.5,38.5 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/b10 express-transport-belt 69.5,38.5 N net=pmchain/rp/gp
-e ~pmchain/rp/gp/b11 express-transport-belt 57.5,39.5 N net=pmchain/rp/gp
-e ~pmchain/rp/gp/b12 express-transport-belt 57.5,38.5 N net=pmchain/rp/gp
-e ~pmchain/rp/gp/s0 express-splitter 56.5,40 E net=pmchain/rp/gp
-e ~pmchain/rp/gp/u0 express-underground-belt 62.5,38.5 E net=pmchain/rp/gp ug=in
-e ~pmchain/rp/gp/u1 express-underground-belt 67.5,38.5 E net=pmchain/rp/gp ug=out
-e ~pmchain/rp/ra/b0 express-transport-belt 64.5,43.5 E net=pmchain/rp/ra
-e ~pmchain/rp/ra/b1 express-transport-belt 65.5,43.5 E net=pmchain/rp/ra
-e ~pmchain/rp/ra/b2 express-transport-belt 66.5,43.5 S net=pmchain/rp/ra
-e ~pmchain/rp/ra/u0 express-underground-belt 64.5,38.5 S net=pmchain/rp/ra ug=in
-e ~pmchain/rp/ra/u1 express-underground-belt 64.5,42.5 S net=pmchain/rp/ra ug=out
-e ~pmchain/rp/rb/b0 express-transport-belt 76.5,38.5 S net=pmchain/rp/rb
-e ~pmchain/rp/rb/b1 express-transport-belt 76.5,39.5 S net=pmchain/rp/rb
-e ~pmchain/rp/rb/b2 express-transport-belt 76.5,40.5 E net=pmchain/rp/rb
-e ~pmchain/rp/red2/0/cu/b0 express-transport-belt 75.5,37.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b1 express-transport-belt 75.5,36.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b2 express-transport-belt 75.5,35.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b3 express-transport-belt 75.5,34.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b4 express-transport-belt 75.5,33.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b5 express-transport-belt 75.5,32.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b6 express-transport-belt 75.5,31.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b7 express-transport-belt 75.5,30.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b8 express-transport-belt 75.5,29.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b9 express-transport-belt 75.5,28.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/b10 express-transport-belt 75.5,27.5 N net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/cu/i0 bulk-inserter 74.5,33.5 E net=pmchain/rp/red2/0/cu
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b0 express-transport-belt 69.5,37.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b1 express-transport-belt 69.5,36.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b2 express-transport-belt 69.5,35.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b3 express-transport-belt 69.5,34.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b4 express-transport-belt 69.5,33.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b5 express-transport-belt 69.5,32.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b6 express-transport-belt 69.5,31.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b7 express-transport-belt 69.5,30.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b8 express-transport-belt 69.5,29.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b9 express-transport-belt 69.5,28.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b10 express-transport-belt 69.5,27.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/i0 bulk-inserter 70.5,29.5 W net=pmchain/rp/red2/0/g+pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/i1 bulk-inserter 70.5,37.5 W net=pmchain/rp/red2/0/g+pmchain/rp/red2/0/p
-e ~pmchain/rp/red2/0/k/i0 bulk-inserter 71.5,30.5 S net=pmchain/rp/red2/0/k
-e ~pmchain/rp/red2/0/k/i1 bulk-inserter 71.5,34.5 N net=pmchain/rp/red2/0/k
-e ~pmchain/rp/red2/0/r/b0 express-transport-belt 76.5,27.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b1 express-transport-belt 76.5,28.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b2 express-transport-belt 76.5,29.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b3 express-transport-belt 76.5,30.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b4 express-transport-belt 76.5,31.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b5 express-transport-belt 76.5,32.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b6 express-transport-belt 76.5,33.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b7 express-transport-belt 76.5,34.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b8 express-transport-belt 76.5,35.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b9 express-transport-belt 76.5,36.5 S net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/0/r/b10 express-transport-belt 76.5,37.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/pl/p2/p/b0 transport-belt 75.5,48.5 S net=pmchain/pl/p2/p|pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b1 transport-belt 75.5,49.5 S net=pmchain/pl/p2/p|pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b2 transport-belt 75.5,50.5 S net=pmchain/pl/p2/p|pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b3 transport-belt 75.5,51.5 E net=pmchain/pl/p2/p|pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b4 transport-belt 76.5,51.5 S net=pmchain/pl/p2/p|pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b5 transport-belt 76.5,52.5 S net=pmchain/pl/p2/p|pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b6 transport-belt 76.5,53.5 S net=pmchain/pl/p2/p|pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b7 transport-belt 76.5,50.5 N net=pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b8 transport-belt 76.5,49.5 N net=pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/b9 transport-belt 76.5,48.5 W net=pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/li0 fast-inserter 74.5,48.5 W net=pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/li1 long-handed-inserter 74.5,50.5 W net=pmchain/pl/p2/p
+e ~pmchain/pl/p2/p/li2 long-handed-inserter 74.5,51.5 W net=pmchain/pl/p2/p
+e ~pmchain/pl/plastic_a_/b0 transport-belt 64.5,54.5 E net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b1 transport-belt 65.5,54.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b2 transport-belt 65.5,53.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b3 transport-belt 65.5,52.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b4 transport-belt 65.5,51.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b5 transport-belt 65.5,50.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b6 transport-belt 65.5,49.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b7 transport-belt 65.5,48.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b8 transport-belt 65.5,47.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_a_/b9 transport-belt 65.5,46.5 N net=pmchain/pl/plastic_a_
+e ~pmchain/pl/plastic_b_/b0 fast-transport-belt 76.5,54.5 E net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b1 fast-transport-belt 77.5,54.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b2 fast-transport-belt 77.5,53.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b3 fast-transport-belt 77.5,52.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b4 fast-transport-belt 77.5,51.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b5 fast-transport-belt 77.5,50.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b6 fast-transport-belt 77.5,49.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b7 fast-transport-belt 77.5,48.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b8 fast-transport-belt 77.5,47.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/pl/plastic_b_/b9 fast-transport-belt 77.5,46.5 N net=pmchain/pl/plastic_b_
+e ~pmchain/prod/0/g|pmchain/prod/0/r/b0 transport-belt 80.5,37.5 N net=pmchain/prod/0/g|pmchain/prod/0/r
+e ~pmchain/prod/0/g|pmchain/prod/0/r/b1 transport-belt 80.5,36.5 N net=pmchain/prod/0/g|pmchain/prod/0/r
+e ~pmchain/prod/0/g|pmchain/prod/0/r/b2 transport-belt 80.5,35.5 N net=pmchain/prod/0/g|pmchain/prod/0/r
+e ~pmchain/prod/0/g|pmchain/prod/0/r/b3 transport-belt 80.5,34.5 N net=pmchain/prod/0/g|pmchain/prod/0/r
+e ~pmchain/prod/0/g|pmchain/prod/0/r/i0 inserter 81.5,36.5 W net=pmchain/prod/0/g+pmchain/prod/0/r
+e ~pmchain/prod/0/o/b0 transport-belt 87.5,37.5 N net=pmchain/prod/0/o
+e ~pmchain/prod/0/o/b1 transport-belt 87.5,36.5 N net=pmchain/prod/0/o
+e ~pmchain/prod/0/o/b2 transport-belt 87.5,35.5 N net=pmchain/prod/0/o
+e ~pmchain/prod/0/o/b3 transport-belt 87.5,34.5 N net=pmchain/prod/0/o
+e ~pmchain/prod/0/o/i0 long-handed-inserter 85.5,34.5 W net=pmchain/prod/0/o
+e ~pmchain/prod/1/g|pmchain/prod/1/r/b0 transport-belt 80.5,33.5 N net=pmchain/prod/1/g|pmchain/prod/1/r
+e ~pmchain/prod/1/g|pmchain/prod/1/r/b1 transport-belt 80.5,32.5 N net=pmchain/prod/1/g|pmchain/prod/1/r
+e ~pmchain/prod/1/g|pmchain/prod/1/r/b2 transport-belt 80.5,31.5 N net=pmchain/prod/1/g|pmchain/prod/1/r
+e ~pmchain/prod/1/g|pmchain/prod/1/r/b3 transport-belt 80.5,30.5 N net=pmchain/prod/1/g|pmchain/prod/1/r
+e ~pmchain/prod/1/g|pmchain/prod/1/r/i0 inserter 81.5,32.5 W net=pmchain/prod/1/g+pmchain/prod/1/r
+e ~pmchain/prod/1/o/b0 transport-belt 87.5,33.5 N net=pmchain/prod/1/o
+e ~pmchain/prod/1/o/b1 transport-belt 87.5,32.5 N net=pmchain/prod/1/o
+e ~pmchain/prod/1/o/b2 transport-belt 87.5,31.5 N net=pmchain/prod/1/o
+e ~pmchain/prod/1/o/b3 transport-belt 87.5,30.5 N net=pmchain/prod/1/o
+e ~pmchain/prod/1/o/i0 long-handed-inserter 85.5,30.5 W net=pmchain/prod/1/o
+e ~pmchain/prod/2/g|pmchain/prod/2/r/b0 transport-belt 80.5,29.5 N net=pmchain/prod/2/g|pmchain/prod/2/r
+e ~pmchain/prod/2/g|pmchain/prod/2/r/b1 transport-belt 80.5,28.5 N net=pmchain/prod/2/g|pmchain/prod/2/r
+e ~pmchain/prod/2/g|pmchain/prod/2/r/b2 transport-belt 80.5,27.5 N net=pmchain/prod/2/g|pmchain/prod/2/r
+e ~pmchain/prod/2/g|pmchain/prod/2/r/b3 transport-belt 80.5,26.5 N net=pmchain/prod/2/g|pmchain/prod/2/r
+e ~pmchain/prod/2/g|pmchain/prod/2/r/i0 inserter 81.5,28.5 W net=pmchain/prod/2/g+pmchain/prod/2/r
+e ~pmchain/prod/2/o/b0 transport-belt 87.5,29.5 N net=pmchain/prod/2/o
+e ~pmchain/prod/2/o/b1 transport-belt 87.5,28.5 N net=pmchain/prod/2/o
+e ~pmchain/prod/2/o/b2 transport-belt 87.5,27.5 N net=pmchain/prod/2/o
+e ~pmchain/prod/2/o/b3 transport-belt 87.5,26.5 N net=pmchain/prod/2/o
+e ~pmchain/prod/2/o/i0 long-handed-inserter 85.5,26.5 W net=pmchain/prod/2/o
+e ~pmchain/prod/3/g|pmchain/prod/3/r/b0 transport-belt 80.5,25.5 N net=pmchain/prod/3/g|pmchain/prod/3/r
+e ~pmchain/prod/3/g|pmchain/prod/3/r/b1 transport-belt 80.5,24.5 N net=pmchain/prod/3/g|pmchain/prod/3/r
+e ~pmchain/prod/3/g|pmchain/prod/3/r/b2 transport-belt 80.5,23.5 N net=pmchain/prod/3/g|pmchain/prod/3/r
+e ~pmchain/prod/3/g|pmchain/prod/3/r/b3 transport-belt 80.5,22.5 N net=pmchain/prod/3/g|pmchain/prod/3/r
+e ~pmchain/prod/3/g|pmchain/prod/3/r/i0 inserter 81.5,24.5 W net=pmchain/prod/3/g+pmchain/prod/3/r
+e ~pmchain/prod/3/o/b0 transport-belt 87.5,25.5 N net=pmchain/prod/3/o
+e ~pmchain/prod/3/o/b1 transport-belt 87.5,24.5 N net=pmchain/prod/3/o
+e ~pmchain/prod/3/o/b2 transport-belt 87.5,23.5 N net=pmchain/prod/3/o
+e ~pmchain/prod/3/o/b3 transport-belt 87.5,22.5 N net=pmchain/prod/3/o
+e ~pmchain/prod/3/o/i0 long-handed-inserter 85.5,22.5 W net=pmchain/prod/3/o
+e ~pmchain/prod/4/g|pmchain/prod/4/r/b0 transport-belt 80.5,21.5 N net=pmchain/prod/4/g|pmchain/prod/4/r
+e ~pmchain/prod/4/g|pmchain/prod/4/r/b1 transport-belt 80.5,20.5 N net=pmchain/prod/4/g|pmchain/prod/4/r
+e ~pmchain/prod/4/g|pmchain/prod/4/r/b2 transport-belt 80.5,19.5 N net=pmchain/prod/4/g|pmchain/prod/4/r
+e ~pmchain/prod/4/g|pmchain/prod/4/r/b3 transport-belt 80.5,18.5 N net=pmchain/prod/4/g|pmchain/prod/4/r
+e ~pmchain/prod/4/g|pmchain/prod/4/r/i0 inserter 81.5,20.5 W net=pmchain/prod/4/g+pmchain/prod/4/r
+e ~pmchain/prod/4/o/b0 transport-belt 87.5,21.5 N net=pmchain/prod/4/o
+e ~pmchain/prod/4/o/b1 transport-belt 87.5,20.5 N net=pmchain/prod/4/o
+e ~pmchain/prod/4/o/b2 transport-belt 87.5,19.5 N net=pmchain/prod/4/o
+e ~pmchain/prod/4/o/b3 transport-belt 87.5,18.5 N net=pmchain/prod/4/o
+e ~pmchain/prod/4/o/i0 long-handed-inserter 85.5,18.5 W net=pmchain/prod/4/o
+e ~pmchain/rp/cu/b0 transport-belt 54.5,42.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b1 transport-belt 55.5,42.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b2 transport-belt 56.5,42.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b3 transport-belt 57.5,42.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b4 transport-belt 58.5,42.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b5 transport-belt 59.5,42.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b6 transport-belt 60.5,42.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b7 transport-belt 62.5,42.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b8 transport-belt 63.5,42.5 N net=pmchain/rp/cu
+e ~pmchain/rp/cu/b9 transport-belt 68.5,41.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b10 transport-belt 69.5,41.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b11 transport-belt 70.5,41.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b12 transport-belt 71.5,41.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b13 transport-belt 72.5,41.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b14 transport-belt 73.5,41.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b15 transport-belt 74.5,41.5 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/b16 transport-belt 75.5,41.5 N net=pmchain/rp/cu
+e ~pmchain/rp/cu/b17 transport-belt 75.5,40.5 N net=pmchain/rp/cu
+e ~pmchain/rp/cu/b18 transport-belt 75.5,39.5 N net=pmchain/rp/cu
+e ~pmchain/rp/cu/b19 transport-belt 75.5,38.5 N net=pmchain/rp/cu
+e ~pmchain/rp/cu/s0 splitter 61.5,42 E net=pmchain/rp/cu
+e ~pmchain/rp/cu/u0 underground-belt 63.5,41.5 N net=pmchain/rp/cu ug=in
+e ~pmchain/rp/cu/u1 underground-belt 63.5,38.5 N net=pmchain/rp/cu ug=out
+e ~pmchain/rp/cu/u2 underground-belt 62.5,41.5 E net=pmchain/rp/cu ug=in
+e ~pmchain/rp/cu/u3 underground-belt 67.5,41.5 E net=pmchain/rp/cu ug=out
+e ~pmchain/rp/gp/b0 fast-transport-belt 54.5,39.5 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/b1 fast-transport-belt 55.5,39.5 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/b2 transport-belt 57.5,39.5 N net=pmchain/rp/gp
+e ~pmchain/rp/gp/b3 transport-belt 57.5,38.5 N net=pmchain/rp/gp
+e ~pmchain/rp/gp/b4 transport-belt 57.5,40.5 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/b5 transport-belt 58.5,40.5 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/b6 transport-belt 59.5,40.5 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/b7 transport-belt 60.5,40.5 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/b8 transport-belt 61.5,40.5 N net=pmchain/rp/gp
+e ~pmchain/rp/gp/b9 transport-belt 61.5,39.5 N net=pmchain/rp/gp
+e ~pmchain/rp/gp/b10 transport-belt 61.5,38.5 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/b11 transport-belt 68.5,38.5 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/b12 transport-belt 69.5,38.5 N net=pmchain/rp/gp
+e ~pmchain/rp/gp/s0 fast-splitter 56.5,40 E net=pmchain/rp/gp
+e ~pmchain/rp/gp/u0 underground-belt 62.5,38.5 E net=pmchain/rp/gp ug=in
+e ~pmchain/rp/gp/u1 underground-belt 67.5,38.5 E net=pmchain/rp/gp ug=out
+e ~pmchain/rp/ra/b0 transport-belt 64.5,38.5 S net=pmchain/rp/ra
+e ~pmchain/rp/ra/b1 transport-belt 64.5,39.5 S net=pmchain/rp/ra
+e ~pmchain/rp/ra/b2 transport-belt 64.5,40.5 S net=pmchain/rp/ra
+e ~pmchain/rp/ra/b3 transport-belt 64.5,41.5 S net=pmchain/rp/ra
+e ~pmchain/rp/ra/b4 transport-belt 64.5,42.5 S net=pmchain/rp/ra
+e ~pmchain/rp/ra/b5 transport-belt 64.5,43.5 E net=pmchain/rp/ra
+e ~pmchain/rp/ra/b6 transport-belt 65.5,43.5 E net=pmchain/rp/ra
+e ~pmchain/rp/ra/b7 transport-belt 66.5,43.5 S net=pmchain/rp/ra
+e ~pmchain/rp/rb/b0 transport-belt 76.5,38.5 S net=pmchain/rp/rb
+e ~pmchain/rp/rb/b1 transport-belt 76.5,39.5 S net=pmchain/rp/rb
+e ~pmchain/rp/rb/b2 transport-belt 76.5,40.5 E net=pmchain/rp/rb
+e ~pmchain/rp/red2/0/cu/b0 transport-belt 75.5,37.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b1 transport-belt 75.5,36.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b2 transport-belt 75.5,35.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b3 transport-belt 75.5,34.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b4 transport-belt 75.5,33.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b5 transport-belt 75.5,32.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b6 transport-belt 75.5,31.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b7 transport-belt 75.5,30.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b8 transport-belt 75.5,29.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b9 transport-belt 75.5,28.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/b10 transport-belt 75.5,27.5 N net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/cu/i0 fast-inserter 74.5,33.5 E net=pmchain/rp/red2/0/cu
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b0 transport-belt 69.5,37.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b1 transport-belt 69.5,36.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b2 transport-belt 69.5,35.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b3 transport-belt 69.5,34.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b4 transport-belt 69.5,33.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b5 transport-belt 69.5,32.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b6 transport-belt 69.5,31.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b7 transport-belt 69.5,30.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b8 transport-belt 69.5,29.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b9 transport-belt 69.5,28.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/b10 transport-belt 69.5,27.5 N net=pmchain/rp/red2/0/g|pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/i0 inserter 70.5,37.5 W net=pmchain/rp/red2/0/g+pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/g|pmchain/rp/red2/0/p/i1 inserter 70.5,29.5 W net=pmchain/rp/red2/0/g+pmchain/rp/red2/0/p
+e ~pmchain/rp/red2/0/k/i0 inserter 71.5,30.5 S net=pmchain/rp/red2/0/k
+e ~pmchain/rp/red2/0/k/i1 inserter 71.5,34.5 N net=pmchain/rp/red2/0/k
+e ~pmchain/rp/red2/0/r/b0 transport-belt 76.5,27.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b1 transport-belt 76.5,28.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b2 transport-belt 76.5,29.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b3 transport-belt 76.5,30.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b4 transport-belt 76.5,31.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b5 transport-belt 76.5,32.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b6 transport-belt 76.5,33.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b7 transport-belt 76.5,34.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b8 transport-belt 76.5,35.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b9 transport-belt 76.5,36.5 S net=pmchain/rp/red2/0/r
+e ~pmchain/rp/red2/0/r/b10 transport-belt 76.5,37.5 S net=pmchain/rp/red2/0/r
 e ~pmchain/rp/red2/0/r/i0 long-handed-inserter 74.5,27.5 W net=pmchain/rp/red2/0/r
 e ~pmchain/rp/red2/0/r/i1 long-handed-inserter 74.5,35.5 W net=pmchain/rp/red2/0/r
-e ~pmchain/rp/red2/1/cu/b0 express-transport-belt 75.5,26.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b1 express-transport-belt 75.5,25.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b2 express-transport-belt 75.5,24.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b3 express-transport-belt 75.5,23.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b4 express-transport-belt 75.5,22.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b5 express-transport-belt 75.5,21.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b6 express-transport-belt 75.5,20.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b7 express-transport-belt 75.5,19.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b8 express-transport-belt 75.5,18.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b9 express-transport-belt 75.5,17.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/b10 express-transport-belt 75.5,16.5 N net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/cu/i0 bulk-inserter 74.5,22.5 E net=pmchain/rp/red2/1/cu
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b0 express-transport-belt 69.5,26.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b1 express-transport-belt 69.5,25.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b2 express-transport-belt 69.5,24.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b3 express-transport-belt 69.5,23.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b4 express-transport-belt 69.5,22.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b5 express-transport-belt 69.5,21.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b6 express-transport-belt 69.5,20.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b7 express-transport-belt 69.5,19.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b8 express-transport-belt 69.5,18.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b9 express-transport-belt 69.5,17.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b10 express-transport-belt 69.5,16.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/i0 bulk-inserter 70.5,18.5 W net=pmchain/rp/red2/1/g+pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/i1 bulk-inserter 70.5,26.5 W net=pmchain/rp/red2/1/g+pmchain/rp/red2/1/p
-e ~pmchain/rp/red2/1/k/i0 bulk-inserter 71.5,19.5 S net=pmchain/rp/red2/1/k
-e ~pmchain/rp/red2/1/k/i1 bulk-inserter 71.5,23.5 N net=pmchain/rp/red2/1/k
-e ~pmchain/rp/red2/1/r/b0 express-transport-belt 76.5,16.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b1 express-transport-belt 76.5,17.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b2 express-transport-belt 76.5,18.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b3 express-transport-belt 76.5,19.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b4 express-transport-belt 76.5,20.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b5 express-transport-belt 76.5,21.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b6 express-transport-belt 76.5,22.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b7 express-transport-belt 76.5,23.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b8 express-transport-belt 76.5,24.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b9 express-transport-belt 76.5,25.5 S net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red2/1/r/b10 express-transport-belt 76.5,26.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/cu/b0 transport-belt 75.5,26.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b1 transport-belt 75.5,25.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b2 transport-belt 75.5,24.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b3 transport-belt 75.5,23.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b4 transport-belt 75.5,22.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b5 transport-belt 75.5,21.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b6 transport-belt 75.5,20.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b7 transport-belt 75.5,19.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b8 transport-belt 75.5,18.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b9 transport-belt 75.5,17.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/b10 transport-belt 75.5,16.5 N net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/cu/i0 fast-inserter 74.5,22.5 E net=pmchain/rp/red2/1/cu
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b0 transport-belt 69.5,26.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b1 transport-belt 69.5,25.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b2 transport-belt 69.5,24.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b3 transport-belt 69.5,23.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b4 transport-belt 69.5,22.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b5 transport-belt 69.5,21.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b6 transport-belt 69.5,20.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b7 transport-belt 69.5,19.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b8 transport-belt 69.5,18.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b9 transport-belt 69.5,17.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/b10 transport-belt 69.5,16.5 N net=pmchain/rp/red2/1/g|pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/i0 inserter 70.5,26.5 W net=pmchain/rp/red2/1/g+pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/g|pmchain/rp/red2/1/p/i1 inserter 70.5,18.5 W net=pmchain/rp/red2/1/g+pmchain/rp/red2/1/p
+e ~pmchain/rp/red2/1/k/i0 inserter 71.5,19.5 S net=pmchain/rp/red2/1/k
+e ~pmchain/rp/red2/1/k/i1 inserter 71.5,23.5 N net=pmchain/rp/red2/1/k
+e ~pmchain/rp/red2/1/r/b0 transport-belt 76.5,16.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b1 transport-belt 76.5,17.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b2 transport-belt 76.5,18.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b3 transport-belt 76.5,19.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b4 transport-belt 76.5,20.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b5 transport-belt 76.5,21.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b6 transport-belt 76.5,22.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b7 transport-belt 76.5,23.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b8 transport-belt 76.5,24.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b9 transport-belt 76.5,25.5 S net=pmchain/rp/red2/1/r
+e ~pmchain/rp/red2/1/r/b10 transport-belt 76.5,26.5 S net=pmchain/rp/red2/1/r
 e ~pmchain/rp/red2/1/r/i0 long-handed-inserter 74.5,16.5 W net=pmchain/rp/red2/1/r
 e ~pmchain/rp/red2/1/r/i1 long-handed-inserter 74.5,24.5 W net=pmchain/rp/red2/1/r
-e ~pmchain/rp/red/0/cu/b0 express-transport-belt 63.5,37.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b1 express-transport-belt 63.5,36.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b2 express-transport-belt 63.5,35.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b3 express-transport-belt 63.5,34.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b4 express-transport-belt 63.5,33.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b5 express-transport-belt 63.5,32.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b6 express-transport-belt 63.5,31.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b7 express-transport-belt 63.5,30.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b8 express-transport-belt 63.5,29.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b9 express-transport-belt 63.5,28.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/b10 express-transport-belt 63.5,27.5 N net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/cu/i0 bulk-inserter 62.5,33.5 E net=pmchain/rp/red/0/cu
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b0 express-transport-belt 57.5,37.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b1 express-transport-belt 57.5,36.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b2 express-transport-belt 57.5,35.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b3 express-transport-belt 57.5,34.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b4 express-transport-belt 57.5,33.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b5 express-transport-belt 57.5,32.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b6 express-transport-belt 57.5,31.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b7 express-transport-belt 57.5,30.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b8 express-transport-belt 57.5,29.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b9 express-transport-belt 57.5,28.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b10 express-transport-belt 57.5,27.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/i0 bulk-inserter 58.5,29.5 W net=pmchain/rp/red/0/g+pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/i1 bulk-inserter 58.5,37.5 W net=pmchain/rp/red/0/g+pmchain/rp/red/0/p
-e ~pmchain/rp/red/0/k/i0 bulk-inserter 59.5,30.5 S net=pmchain/rp/red/0/k
-e ~pmchain/rp/red/0/k/i1 bulk-inserter 59.5,34.5 N net=pmchain/rp/red/0/k
-e ~pmchain/rp/red/0/r/b0 express-transport-belt 64.5,27.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b1 express-transport-belt 64.5,28.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b2 express-transport-belt 64.5,29.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b3 express-transport-belt 64.5,30.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b4 express-transport-belt 64.5,31.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b5 express-transport-belt 64.5,32.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b6 express-transport-belt 64.5,33.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b7 express-transport-belt 64.5,34.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b8 express-transport-belt 64.5,35.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b9 express-transport-belt 64.5,36.5 S net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/0/r/b10 express-transport-belt 64.5,37.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/cu/b0 transport-belt 63.5,37.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b1 transport-belt 63.5,36.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b2 transport-belt 63.5,35.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b3 transport-belt 63.5,34.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b4 transport-belt 63.5,33.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b5 transport-belt 63.5,32.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b6 transport-belt 63.5,31.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b7 transport-belt 63.5,30.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b8 transport-belt 63.5,29.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b9 transport-belt 63.5,28.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/b10 transport-belt 63.5,27.5 N net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/cu/i0 fast-inserter 62.5,33.5 E net=pmchain/rp/red/0/cu
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b0 transport-belt 57.5,37.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b1 transport-belt 57.5,36.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b2 transport-belt 57.5,35.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b3 transport-belt 57.5,34.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b4 transport-belt 57.5,33.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b5 transport-belt 57.5,32.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b6 transport-belt 57.5,31.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b7 transport-belt 57.5,30.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b8 transport-belt 57.5,29.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b9 transport-belt 57.5,28.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/b10 transport-belt 57.5,27.5 N net=pmchain/rp/red/0/g|pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/i0 inserter 58.5,37.5 W net=pmchain/rp/red/0/g+pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/g|pmchain/rp/red/0/p/i1 inserter 58.5,29.5 W net=pmchain/rp/red/0/g+pmchain/rp/red/0/p
+e ~pmchain/rp/red/0/k/i0 inserter 59.5,30.5 S net=pmchain/rp/red/0/k
+e ~pmchain/rp/red/0/k/i1 inserter 59.5,34.5 N net=pmchain/rp/red/0/k
+e ~pmchain/rp/red/0/r/b0 transport-belt 64.5,27.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b1 transport-belt 64.5,28.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b2 transport-belt 64.5,29.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b3 transport-belt 64.5,30.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b4 transport-belt 64.5,31.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b5 transport-belt 64.5,32.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b6 transport-belt 64.5,33.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b7 transport-belt 64.5,34.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b8 transport-belt 64.5,35.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b9 transport-belt 64.5,36.5 S net=pmchain/rp/red/0/r
+e ~pmchain/rp/red/0/r/b10 transport-belt 64.5,37.5 S net=pmchain/rp/red/0/r
 e ~pmchain/rp/red/0/r/i0 long-handed-inserter 62.5,27.5 W net=pmchain/rp/red/0/r
 e ~pmchain/rp/red/0/r/i1 long-handed-inserter 62.5,35.5 W net=pmchain/rp/red/0/r
-e ~pmchain/rp/red/1/cu/b0 express-transport-belt 63.5,26.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b1 express-transport-belt 63.5,25.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b2 express-transport-belt 63.5,24.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b3 express-transport-belt 63.5,23.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b4 express-transport-belt 63.5,22.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b5 express-transport-belt 63.5,21.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b6 express-transport-belt 63.5,20.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b7 express-transport-belt 63.5,19.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b8 express-transport-belt 63.5,18.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b9 express-transport-belt 63.5,17.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/b10 express-transport-belt 63.5,16.5 N net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/cu/i0 bulk-inserter 62.5,22.5 E net=pmchain/rp/red/1/cu
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b0 express-transport-belt 57.5,26.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b1 express-transport-belt 57.5,25.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b2 express-transport-belt 57.5,24.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b3 express-transport-belt 57.5,23.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b4 express-transport-belt 57.5,22.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b5 express-transport-belt 57.5,21.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b6 express-transport-belt 57.5,20.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b7 express-transport-belt 57.5,19.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b8 express-transport-belt 57.5,18.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b9 express-transport-belt 57.5,17.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b10 express-transport-belt 57.5,16.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/i0 bulk-inserter 58.5,18.5 W net=pmchain/rp/red/1/g+pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/i1 bulk-inserter 58.5,26.5 W net=pmchain/rp/red/1/g+pmchain/rp/red/1/p
-e ~pmchain/rp/red/1/k/i0 bulk-inserter 59.5,19.5 S net=pmchain/rp/red/1/k
-e ~pmchain/rp/red/1/k/i1 bulk-inserter 59.5,23.5 N net=pmchain/rp/red/1/k
-e ~pmchain/rp/red/1/r/b0 express-transport-belt 64.5,16.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b1 express-transport-belt 64.5,17.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b2 express-transport-belt 64.5,18.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b3 express-transport-belt 64.5,19.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b4 express-transport-belt 64.5,20.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b5 express-transport-belt 64.5,21.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b6 express-transport-belt 64.5,22.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b7 express-transport-belt 64.5,23.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b8 express-transport-belt 64.5,24.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b9 express-transport-belt 64.5,25.5 S net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/1/r/b10 express-transport-belt 64.5,26.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/cu/b0 transport-belt 63.5,26.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b1 transport-belt 63.5,25.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b2 transport-belt 63.5,24.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b3 transport-belt 63.5,23.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b4 transport-belt 63.5,22.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b5 transport-belt 63.5,21.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b6 transport-belt 63.5,20.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b7 transport-belt 63.5,19.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b8 transport-belt 63.5,18.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b9 transport-belt 63.5,17.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/b10 transport-belt 63.5,16.5 N net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/cu/i0 fast-inserter 62.5,22.5 E net=pmchain/rp/red/1/cu
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b0 transport-belt 57.5,26.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b1 transport-belt 57.5,25.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b2 transport-belt 57.5,24.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b3 transport-belt 57.5,23.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b4 transport-belt 57.5,22.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b5 transport-belt 57.5,21.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b6 transport-belt 57.5,20.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b7 transport-belt 57.5,19.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b8 transport-belt 57.5,18.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b9 transport-belt 57.5,17.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/b10 transport-belt 57.5,16.5 N net=pmchain/rp/red/1/g|pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/i0 inserter 58.5,26.5 W net=pmchain/rp/red/1/g+pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/g|pmchain/rp/red/1/p/i1 inserter 58.5,18.5 W net=pmchain/rp/red/1/g+pmchain/rp/red/1/p
+e ~pmchain/rp/red/1/k/i0 inserter 59.5,19.5 S net=pmchain/rp/red/1/k
+e ~pmchain/rp/red/1/k/i1 inserter 59.5,23.5 N net=pmchain/rp/red/1/k
+e ~pmchain/rp/red/1/r/b0 transport-belt 64.5,16.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b1 transport-belt 64.5,17.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b2 transport-belt 64.5,18.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b3 transport-belt 64.5,19.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b4 transport-belt 64.5,20.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b5 transport-belt 64.5,21.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b6 transport-belt 64.5,22.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b7 transport-belt 64.5,23.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b8 transport-belt 64.5,24.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b9 transport-belt 64.5,25.5 S net=pmchain/rp/red/1/r
+e ~pmchain/rp/red/1/r/b10 transport-belt 64.5,26.5 S net=pmchain/rp/red/1/r
 e ~pmchain/rp/red/1/r/i0 long-handed-inserter 62.5,16.5 W net=pmchain/rp/red/1/r
 e ~pmchain/rp/red/1/r/i1 long-handed-inserter 62.5,24.5 W net=pmchain/rp/red/1/r
-e ~pmchain/rp/red/2/cu/b0 express-transport-belt 63.5,15.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b1 express-transport-belt 63.5,14.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b2 express-transport-belt 63.5,13.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b3 express-transport-belt 63.5,12.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b4 express-transport-belt 63.5,11.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b5 express-transport-belt 63.5,10.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b6 express-transport-belt 63.5,9.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b7 express-transport-belt 63.5,8.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b8 express-transport-belt 63.5,7.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b9 express-transport-belt 63.5,6.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/b10 express-transport-belt 63.5,5.5 N net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/cu/i0 bulk-inserter 62.5,11.5 E net=pmchain/rp/red/2/cu
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b0 express-transport-belt 57.5,15.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b1 express-transport-belt 57.5,14.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b2 express-transport-belt 57.5,13.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b3 express-transport-belt 57.5,12.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b4 express-transport-belt 57.5,11.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b5 express-transport-belt 57.5,10.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b6 express-transport-belt 57.5,9.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b7 express-transport-belt 57.5,8.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b8 express-transport-belt 57.5,7.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b9 express-transport-belt 57.5,6.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b10 express-transport-belt 57.5,5.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/i0 bulk-inserter 58.5,7.5 W net=pmchain/rp/red/2/g+pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/i1 bulk-inserter 58.5,15.5 W net=pmchain/rp/red/2/g+pmchain/rp/red/2/p
-e ~pmchain/rp/red/2/k/i0 bulk-inserter 59.5,8.5 S net=pmchain/rp/red/2/k
-e ~pmchain/rp/red/2/k/i1 bulk-inserter 59.5,12.5 N net=pmchain/rp/red/2/k
-e ~pmchain/rp/red/2/r/b0 express-transport-belt 64.5,5.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b1 express-transport-belt 64.5,6.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b2 express-transport-belt 64.5,7.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b3 express-transport-belt 64.5,8.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b4 express-transport-belt 64.5,9.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b5 express-transport-belt 64.5,10.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b6 express-transport-belt 64.5,11.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b7 express-transport-belt 64.5,12.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b8 express-transport-belt 64.5,13.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b9 express-transport-belt 64.5,14.5 S net=pmchain/rp/red/2/r
-e ~pmchain/rp/red/2/r/b10 express-transport-belt 64.5,15.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/cu/b0 transport-belt 63.5,15.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b1 transport-belt 63.5,14.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b2 transport-belt 63.5,13.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b3 transport-belt 63.5,12.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b4 transport-belt 63.5,11.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b5 transport-belt 63.5,10.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b6 transport-belt 63.5,9.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b7 transport-belt 63.5,8.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b8 transport-belt 63.5,7.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b9 transport-belt 63.5,6.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/b10 transport-belt 63.5,5.5 N net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/cu/i0 fast-inserter 62.5,11.5 E net=pmchain/rp/red/2/cu
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b0 transport-belt 57.5,15.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b1 transport-belt 57.5,14.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b2 transport-belt 57.5,13.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b3 transport-belt 57.5,12.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b4 transport-belt 57.5,11.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b5 transport-belt 57.5,10.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b6 transport-belt 57.5,9.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b7 transport-belt 57.5,8.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b8 transport-belt 57.5,7.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b9 transport-belt 57.5,6.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/b10 transport-belt 57.5,5.5 N net=pmchain/rp/red/2/g|pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/i0 inserter 58.5,15.5 W net=pmchain/rp/red/2/g+pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/g|pmchain/rp/red/2/p/i1 inserter 58.5,7.5 W net=pmchain/rp/red/2/g+pmchain/rp/red/2/p
+e ~pmchain/rp/red/2/k/i0 inserter 59.5,8.5 S net=pmchain/rp/red/2/k
+e ~pmchain/rp/red/2/k/i1 inserter 59.5,12.5 N net=pmchain/rp/red/2/k
+e ~pmchain/rp/red/2/r/b0 transport-belt 64.5,5.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b1 transport-belt 64.5,6.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b2 transport-belt 64.5,7.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b3 transport-belt 64.5,8.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b4 transport-belt 64.5,9.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b5 transport-belt 64.5,10.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b6 transport-belt 64.5,11.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b7 transport-belt 64.5,12.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b8 transport-belt 64.5,13.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b9 transport-belt 64.5,14.5 S net=pmchain/rp/red/2/r
+e ~pmchain/rp/red/2/r/b10 transport-belt 64.5,15.5 S net=pmchain/rp/red/2/r
 e ~pmchain/rp/red/2/r/i0 long-handed-inserter 62.5,5.5 W net=pmchain/rp/red/2/r
 e ~pmchain/rp/red/2/r/i1 long-handed-inserter 62.5,13.5 W net=pmchain/rp/red/2/r

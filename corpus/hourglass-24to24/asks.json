@@ -5,7 +5,7 @@
   "plates": {
    "item": "iron-plate",
    "reach": "reach",
-   "total": 48.0
+   "total": 47.63
   }
  },
  "ends": {
@@ -181,7 +181,7 @@
    "role": "consumer",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 1.63
   },
   "c1": {
    "role": "consumer",
@@ -321,5 +321,11 @@
    "item": "iron-plate",
    "rate": 2.0
   }
+ },
+ "lowered": {
+  "from": 2.0,
+  "round": 3,
+  "toolkit": "bae73eb",
+  "why": "Rory 12-08: lower the asks to what the oracle measures"
  }
 }

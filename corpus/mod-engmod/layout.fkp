@@ -1,4 +1,4 @@
-fkp 1 factory engmod
+fkp 1 factory design
 size 78x44
 inst engmod EngMod at 4,4 rot 0 sig 9ba0624d04
 inst engmod/e1/0 Asm3B a=steel-plate b=iron-gear-wheel c=pipe out=engine-unit recipe=engine-unit at 15,35 rot 0 sig 70998d9144
@@ -301,7 +301,7 @@ e engmod/fes/7/f/m0 electric-furnace 64.5,16.5 recipe=iron-plate config='{"items
 e engmod/gear/0/b/m0 beacon 38.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
 e engmod/gear/0/u/m0 assembling-machine-3 43.5,36.5 recipe=iron-gear-wheel config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
 e engmod/pipe/0/b/m0 beacon 27.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
-e engmod/pipe/0/u/m0 assembling-machine-3 32.5,36.5 recipe=pipe config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e engmod/pipe/0/u/m0 assembling-machine-3 32.5,36.5 recipe=pipe
 e engmod/st/0/b/m0 beacon 49.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
 e engmod/st/0/f/m0 electric-furnace 54.5,37.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
 e engmod/st/1/b/m0 beacon 49.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
@@ -320,552 +320,524 @@ e engmod/st/7/b/m0 beacon 49.5,16.5 config='{"items":[{"id":{"name":"speed-modul
 e engmod/st/7/f/m0 electric-furnace 54.5,16.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
 e engmod/st/8/b/m0 beacon 49.5,13.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
 e engmod/st/8/f/m0 electric-furnace 54.5,13.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
-e power/p0 medium-electric-pole 52.5,12.5
-e power/p1 medium-electric-pole 56.5,14.5
-e power/p2 medium-electric-pole 63.5,14.5
-e power/p3 medium-electric-pole 52.5,15.5
-e power/p4 medium-electric-pole 62.5,15.5
-e power/p5 medium-electric-pole 56.5,17.5
-e power/p6 medium-electric-pole 52.5,18.5
-e power/p7 medium-electric-pole 62.5,18.5
-e power/p8 medium-electric-pole 19.5,19.5
-e power/p9 medium-electric-pole 52.5,21.5
-e power/p10 medium-electric-pole 62.5,21.5
-e power/p11 medium-electric-pole 68.5,21.5
-e power/p12 medium-electric-pole 26.5,22.5
-e power/p13 medium-electric-pole 8.5,23.5
-e power/p14 medium-electric-pole 19.5,23.5
-e power/p15 medium-electric-pole 56.5,23.5
-e power/p16 medium-electric-pole 73.5,23.5
-e power/p17 medium-electric-pole 52.5,24.5
-e power/p18 medium-electric-pole 62.5,24.5
-e power/p19 medium-electric-pole 72.5,24.5
-e power/p20 medium-electric-pole 15.5,26.5
-e power/p21 medium-electric-pole 8.5,27.5
-e power/p22 medium-electric-pole 19.5,27.5
-e power/p23 medium-electric-pole 43.5,27.5
-e power/p24 medium-electric-pole 52.5,27.5
-e power/p25 medium-electric-pole 62.5,27.5
-e power/p26 medium-electric-pole 72.5,27.5
-e power/p27 medium-electric-pole 56.5,28.5
-e power/p28 medium-electric-pole 66.5,28.5
-e power/p29 medium-electric-pole 76.5,28.5
-e power/p30 medium-electric-pole 35.5,29.5
-e power/p31 medium-electric-pole 12.5,30.5
-e power/p32 medium-electric-pole 23.5,30.5
-e power/p33 medium-electric-pole 52.5,30.5
-e power/p34 medium-electric-pole 62.5,30.5
-e power/p35 medium-electric-pole 72.5,30.5
-e power/p36 medium-electric-pole 8.5,31.5
-e power/p37 medium-electric-pole 19.5,31.5
-e power/p38 medium-electric-pole 37.5,32.5
-e power/p39 medium-electric-pole 45.5,32.5
-e power/p40 medium-electric-pole 52.5,33.5
-e power/p41 medium-electric-pole 62.5,33.5
-e power/p42 medium-electric-pole 72.5,33.5
-e power/p43 medium-electric-pole 15.5,34.5
-e power/p44 medium-electric-pole 26.5,34.5
-e power/p45 medium-electric-pole 56.5,34.5
-e power/p46 medium-electric-pole 66.5,34.5
-e power/p47 medium-electric-pole 76.5,34.5
-e power/p48 medium-electric-pole 8.5,35.5
-e power/p49 medium-electric-pole 19.5,35.5
-e power/p50 medium-electric-pole 30.5,35.5
-e power/p51 medium-electric-pole 41.5,35.5
-e power/p52 medium-electric-pole 52.5,36.5
-e power/p53 medium-electric-pole 62.5,36.5
-e power/p54 medium-electric-pole 72.5,36.5
-e ~engmod/e1/0/o/b0 express-transport-belt 25.5,35.5 S net=engmod/e1/0/o
-e ~engmod/e1/0/o/b1 express-transport-belt 25.5,36.5 S net=engmod/e1/0/o
-e ~engmod/e1/0/o/b2 express-transport-belt 25.5,37.5 S net=engmod/e1/0/o
-e ~engmod/e1/0/o/b3 express-transport-belt 25.5,38.5 S net=engmod/e1/0/o
+e power/p0 medium-electric-pole 58.5,12.5
+e power/p1 medium-electric-pole 52.5,15.5
+e power/p2 medium-electric-pole 12.5,18.5
+e power/p3 medium-electric-pole 52.5,18.5
+e power/p4 medium-electric-pole 62.5,18.5
+e power/p5 medium-electric-pole 68.5,18.5
+e power/p6 medium-electric-pole 56.5,19.5
+e power/p7 medium-electric-pole 62.5,21.5
+e power/p8 medium-electric-pole 20.5,22.5
+e power/p9 medium-electric-pole 52.5,24.5
+e power/p10 medium-electric-pole 56.5,25.5
+e power/p11 medium-electric-pole 66.5,25.5
+e power/p12 medium-electric-pole 76.5,25.5
+e power/p13 medium-electric-pole 9.5,26.5
+e power/p14 medium-electric-pole 27.5,26.5
+e power/p15 medium-electric-pole 44.5,26.5
+e power/p16 medium-electric-pole 52.5,27.5
+e power/p17 medium-electric-pole 62.5,27.5
+e power/p18 medium-electric-pole 72.5,27.5
+e power/p19 medium-electric-pole 36.5,28.5
+e power/p20 medium-electric-pole 20.5,30.5
+e power/p21 medium-electric-pole 56.5,31.5
+e power/p22 medium-electric-pole 66.5,31.5
+e power/p23 medium-electric-pole 76.5,31.5
+e power/p24 medium-electric-pole 52.5,33.5
+e power/p25 medium-electric-pole 62.5,33.5
+e power/p26 medium-electric-pole 72.5,33.5
+e power/p27 medium-electric-pole 9.5,34.5
+e power/p28 medium-electric-pole 20.5,34.5
+e power/p29 medium-electric-pole 31.5,34.5
+e power/p30 medium-electric-pole 42.5,34.5
+e power/p31 medium-electric-pole 76.5,34.5
+e power/p32 medium-electric-pole 62.5,36.5
+e power/p33 medium-electric-pole 54.5,39.5
+e power/p34 medium-electric-pole 69.5,39.5
+e ~engmod/e1/0/o/b0 transport-belt 25.5,35.5 S net=engmod/e1/0/o
+e ~engmod/e1/0/o/b1 transport-belt 25.5,36.5 S net=engmod/e1/0/o
+e ~engmod/e1/0/o/b2 transport-belt 25.5,37.5 S net=engmod/e1/0/o
+e ~engmod/e1/0/o/b3 transport-belt 25.5,38.5 S net=engmod/e1/0/o
 e ~engmod/e1/0/o/i0 long-handed-inserter 23.5,35.5 W net=engmod/e1/0/o
-e ~engmod/e1/0/x|engmod/e1/0/y/b0 express-transport-belt 18.5,38.5 N net=engmod/e1/0/x|engmod/e1/0/y
-e ~engmod/e1/0/x|engmod/e1/0/y/b1 express-transport-belt 18.5,37.5 N net=engmod/e1/0/x|engmod/e1/0/y
-e ~engmod/e1/0/x|engmod/e1/0/y/b2 express-transport-belt 18.5,36.5 N net=engmod/e1/0/x|engmod/e1/0/y
-e ~engmod/e1/0/x|engmod/e1/0/y/b3 express-transport-belt 18.5,35.5 N net=engmod/e1/0/x|engmod/e1/0/y
-e ~engmod/e1/0/x|engmod/e1/0/y/i0 bulk-inserter 19.5,37.5 W net=engmod/e1/0/x+engmod/e1/0/y
-e ~engmod/e1/0/z/b0 express-transport-belt 24.5,38.5 N net=engmod/e1/0/z
-e ~engmod/e1/0/z/b1 express-transport-belt 24.5,37.5 N net=engmod/e1/0/z
-e ~engmod/e1/0/z/b2 express-transport-belt 24.5,36.5 N net=engmod/e1/0/z
-e ~engmod/e1/0/z/b3 express-transport-belt 24.5,35.5 N net=engmod/e1/0/z
-e ~engmod/e1/0/z/i0 bulk-inserter 23.5,37.5 E net=engmod/e1/0/z
-e ~engmod/e1/1/o/b0 express-transport-belt 25.5,31.5 S net=engmod/e1/1/o
-e ~engmod/e1/1/o/b1 express-transport-belt 25.5,32.5 S net=engmod/e1/1/o
-e ~engmod/e1/1/o/b2 express-transport-belt 25.5,33.5 S net=engmod/e1/1/o
-e ~engmod/e1/1/o/b3 express-transport-belt 25.5,34.5 S net=engmod/e1/1/o
+e ~engmod/e1/0/x|engmod/e1/0/y/b0 transport-belt 18.5,38.5 N net=engmod/e1/0/x|engmod/e1/0/y
+e ~engmod/e1/0/x|engmod/e1/0/y/b1 transport-belt 18.5,37.5 N net=engmod/e1/0/x|engmod/e1/0/y
+e ~engmod/e1/0/x|engmod/e1/0/y/b2 transport-belt 18.5,36.5 N net=engmod/e1/0/x|engmod/e1/0/y
+e ~engmod/e1/0/x|engmod/e1/0/y/b3 transport-belt 18.5,35.5 N net=engmod/e1/0/x|engmod/e1/0/y
+e ~engmod/e1/0/x|engmod/e1/0/y/i0 inserter 19.5,37.5 W net=engmod/e1/0/x+engmod/e1/0/y
+e ~engmod/e1/0/z/b0 transport-belt 24.5,38.5 N net=engmod/e1/0/z
+e ~engmod/e1/0/z/b1 transport-belt 24.5,37.5 N net=engmod/e1/0/z
+e ~engmod/e1/0/z/b2 transport-belt 24.5,36.5 N net=engmod/e1/0/z
+e ~engmod/e1/0/z/b3 transport-belt 24.5,35.5 N net=engmod/e1/0/z
+e ~engmod/e1/0/z/i0 inserter 23.5,37.5 E net=engmod/e1/0/z
+e ~engmod/e1/1/o/b0 transport-belt 25.5,31.5 S net=engmod/e1/1/o
+e ~engmod/e1/1/o/b1 transport-belt 25.5,32.5 S net=engmod/e1/1/o
+e ~engmod/e1/1/o/b2 transport-belt 25.5,33.5 S net=engmod/e1/1/o
+e ~engmod/e1/1/o/b3 transport-belt 25.5,34.5 S net=engmod/e1/1/o
 e ~engmod/e1/1/o/i0 long-handed-inserter 23.5,31.5 W net=engmod/e1/1/o
-e ~engmod/e1/1/x|engmod/e1/1/y/b0 express-transport-belt 18.5,34.5 N net=engmod/e1/1/x|engmod/e1/1/y
-e ~engmod/e1/1/x|engmod/e1/1/y/b1 express-transport-belt 18.5,33.5 N net=engmod/e1/1/x|engmod/e1/1/y
-e ~engmod/e1/1/x|engmod/e1/1/y/b2 express-transport-belt 18.5,32.5 N net=engmod/e1/1/x|engmod/e1/1/y
-e ~engmod/e1/1/x|engmod/e1/1/y/b3 express-transport-belt 18.5,31.5 N net=engmod/e1/1/x|engmod/e1/1/y
-e ~engmod/e1/1/x|engmod/e1/1/y/i0 bulk-inserter 19.5,33.5 W net=engmod/e1/1/x+engmod/e1/1/y
-e ~engmod/e1/1/z/b0 express-transport-belt 24.5,34.5 N net=engmod/e1/1/z
-e ~engmod/e1/1/z/b1 express-transport-belt 24.5,33.5 N net=engmod/e1/1/z
-e ~engmod/e1/1/z/b2 express-transport-belt 24.5,32.5 N net=engmod/e1/1/z
-e ~engmod/e1/1/z/b3 express-transport-belt 24.5,31.5 N net=engmod/e1/1/z
-e ~engmod/e1/1/z/i0 bulk-inserter 23.5,33.5 E net=engmod/e1/1/z
-e ~engmod/e1/2/o/b0 express-transport-belt 25.5,27.5 S net=engmod/e1/2/o
-e ~engmod/e1/2/o/b1 express-transport-belt 25.5,28.5 S net=engmod/e1/2/o
-e ~engmod/e1/2/o/b2 express-transport-belt 25.5,29.5 S net=engmod/e1/2/o
-e ~engmod/e1/2/o/b3 express-transport-belt 25.5,30.5 S net=engmod/e1/2/o
+e ~engmod/e1/1/x|engmod/e1/1/y/b0 transport-belt 18.5,34.5 N net=engmod/e1/1/x|engmod/e1/1/y
+e ~engmod/e1/1/x|engmod/e1/1/y/b1 transport-belt 18.5,33.5 N net=engmod/e1/1/x|engmod/e1/1/y
+e ~engmod/e1/1/x|engmod/e1/1/y/b2 transport-belt 18.5,32.5 N net=engmod/e1/1/x|engmod/e1/1/y
+e ~engmod/e1/1/x|engmod/e1/1/y/b3 transport-belt 18.5,31.5 N net=engmod/e1/1/x|engmod/e1/1/y
+e ~engmod/e1/1/x|engmod/e1/1/y/i0 inserter 19.5,33.5 W net=engmod/e1/1/x+engmod/e1/1/y
+e ~engmod/e1/1/z/b0 transport-belt 24.5,34.5 N net=engmod/e1/1/z
+e ~engmod/e1/1/z/b1 transport-belt 24.5,33.5 N net=engmod/e1/1/z
+e ~engmod/e1/1/z/b2 transport-belt 24.5,32.5 N net=engmod/e1/1/z
+e ~engmod/e1/1/z/b3 transport-belt 24.5,31.5 N net=engmod/e1/1/z
+e ~engmod/e1/1/z/i0 inserter 23.5,33.5 E net=engmod/e1/1/z
+e ~engmod/e1/2/o/b0 transport-belt 25.5,27.5 S net=engmod/e1/2/o
+e ~engmod/e1/2/o/b1 transport-belt 25.5,28.5 S net=engmod/e1/2/o
+e ~engmod/e1/2/o/b2 transport-belt 25.5,29.5 S net=engmod/e1/2/o
+e ~engmod/e1/2/o/b3 transport-belt 25.5,30.5 S net=engmod/e1/2/o
 e ~engmod/e1/2/o/i0 long-handed-inserter 23.5,27.5 W net=engmod/e1/2/o
-e ~engmod/e1/2/x|engmod/e1/2/y/b0 express-transport-belt 18.5,30.5 N net=engmod/e1/2/x|engmod/e1/2/y
-e ~engmod/e1/2/x|engmod/e1/2/y/b1 express-transport-belt 18.5,29.5 N net=engmod/e1/2/x|engmod/e1/2/y
-e ~engmod/e1/2/x|engmod/e1/2/y/b2 express-transport-belt 18.5,28.5 N net=engmod/e1/2/x|engmod/e1/2/y
-e ~engmod/e1/2/x|engmod/e1/2/y/b3 express-transport-belt 18.5,27.5 N net=engmod/e1/2/x|engmod/e1/2/y
-e ~engmod/e1/2/x|engmod/e1/2/y/i0 bulk-inserter 19.5,29.5 W net=engmod/e1/2/x+engmod/e1/2/y
-e ~engmod/e1/2/z/b0 express-transport-belt 24.5,30.5 N net=engmod/e1/2/z
-e ~engmod/e1/2/z/b1 express-transport-belt 24.5,29.5 N net=engmod/e1/2/z
-e ~engmod/e1/2/z/b2 express-transport-belt 24.5,28.5 N net=engmod/e1/2/z
-e ~engmod/e1/2/z/b3 express-transport-belt 24.5,27.5 N net=engmod/e1/2/z
-e ~engmod/e1/2/z/i0 bulk-inserter 23.5,29.5 E net=engmod/e1/2/z
-e ~engmod/e1/3/o/b0 express-transport-belt 25.5,23.5 S net=engmod/e1/3/o
-e ~engmod/e1/3/o/b1 express-transport-belt 25.5,24.5 S net=engmod/e1/3/o
-e ~engmod/e1/3/o/b2 express-transport-belt 25.5,25.5 S net=engmod/e1/3/o
-e ~engmod/e1/3/o/b3 express-transport-belt 25.5,26.5 S net=engmod/e1/3/o
+e ~engmod/e1/2/x|engmod/e1/2/y/b0 transport-belt 18.5,30.5 N net=engmod/e1/2/x|engmod/e1/2/y
+e ~engmod/e1/2/x|engmod/e1/2/y/b1 transport-belt 18.5,29.5 N net=engmod/e1/2/x|engmod/e1/2/y
+e ~engmod/e1/2/x|engmod/e1/2/y/b2 transport-belt 18.5,28.5 N net=engmod/e1/2/x|engmod/e1/2/y
+e ~engmod/e1/2/x|engmod/e1/2/y/b3 transport-belt 18.5,27.5 N net=engmod/e1/2/x|engmod/e1/2/y
+e ~engmod/e1/2/x|engmod/e1/2/y/i0 inserter 19.5,29.5 W net=engmod/e1/2/x+engmod/e1/2/y
+e ~engmod/e1/2/z/b0 transport-belt 24.5,30.5 N net=engmod/e1/2/z
+e ~engmod/e1/2/z/b1 transport-belt 24.5,29.5 N net=engmod/e1/2/z
+e ~engmod/e1/2/z/b2 transport-belt 24.5,28.5 N net=engmod/e1/2/z
+e ~engmod/e1/2/z/b3 transport-belt 24.5,27.5 N net=engmod/e1/2/z
+e ~engmod/e1/2/z/i0 inserter 23.5,29.5 E net=engmod/e1/2/z
+e ~engmod/e1/3/o/b0 transport-belt 25.5,23.5 S net=engmod/e1/3/o
+e ~engmod/e1/3/o/b1 transport-belt 25.5,24.5 S net=engmod/e1/3/o
+e ~engmod/e1/3/o/b2 transport-belt 25.5,25.5 S net=engmod/e1/3/o
+e ~engmod/e1/3/o/b3 transport-belt 25.5,26.5 S net=engmod/e1/3/o
 e ~engmod/e1/3/o/i0 long-handed-inserter 23.5,23.5 W net=engmod/e1/3/o
-e ~engmod/e1/3/x|engmod/e1/3/y/b0 express-transport-belt 18.5,26.5 N net=engmod/e1/3/x|engmod/e1/3/y
-e ~engmod/e1/3/x|engmod/e1/3/y/b1 express-transport-belt 18.5,25.5 N net=engmod/e1/3/x|engmod/e1/3/y
-e ~engmod/e1/3/x|engmod/e1/3/y/b2 express-transport-belt 18.5,24.5 N net=engmod/e1/3/x|engmod/e1/3/y
-e ~engmod/e1/3/x|engmod/e1/3/y/b3 express-transport-belt 18.5,23.5 N net=engmod/e1/3/x|engmod/e1/3/y
-e ~engmod/e1/3/x|engmod/e1/3/y/i0 bulk-inserter 19.5,25.5 W net=engmod/e1/3/x+engmod/e1/3/y
-e ~engmod/e1/3/z/b0 express-transport-belt 24.5,26.5 N net=engmod/e1/3/z
-e ~engmod/e1/3/z/b1 express-transport-belt 24.5,25.5 N net=engmod/e1/3/z
-e ~engmod/e1/3/z/b2 express-transport-belt 24.5,24.5 N net=engmod/e1/3/z
-e ~engmod/e1/3/z/b3 express-transport-belt 24.5,23.5 N net=engmod/e1/3/z
-e ~engmod/e1/3/z/i0 bulk-inserter 23.5,25.5 E net=engmod/e1/3/z
-e ~engmod/e1/4/o/b0 express-transport-belt 25.5,19.5 S net=engmod/e1/4/o
-e ~engmod/e1/4/o/b1 express-transport-belt 25.5,20.5 S net=engmod/e1/4/o
-e ~engmod/e1/4/o/b2 express-transport-belt 25.5,21.5 S net=engmod/e1/4/o
-e ~engmod/e1/4/o/b3 express-transport-belt 25.5,22.5 S net=engmod/e1/4/o
+e ~engmod/e1/3/x|engmod/e1/3/y/b0 transport-belt 18.5,26.5 N net=engmod/e1/3/x|engmod/e1/3/y
+e ~engmod/e1/3/x|engmod/e1/3/y/b1 transport-belt 18.5,25.5 N net=engmod/e1/3/x|engmod/e1/3/y
+e ~engmod/e1/3/x|engmod/e1/3/y/b2 transport-belt 18.5,24.5 N net=engmod/e1/3/x|engmod/e1/3/y
+e ~engmod/e1/3/x|engmod/e1/3/y/b3 transport-belt 18.5,23.5 N net=engmod/e1/3/x|engmod/e1/3/y
+e ~engmod/e1/3/x|engmod/e1/3/y/i0 inserter 19.5,25.5 W net=engmod/e1/3/x+engmod/e1/3/y
+e ~engmod/e1/3/z/b0 transport-belt 24.5,26.5 N net=engmod/e1/3/z
+e ~engmod/e1/3/z/b1 transport-belt 24.5,25.5 N net=engmod/e1/3/z
+e ~engmod/e1/3/z/b2 transport-belt 24.5,24.5 N net=engmod/e1/3/z
+e ~engmod/e1/3/z/b3 transport-belt 24.5,23.5 N net=engmod/e1/3/z
+e ~engmod/e1/3/z/i0 inserter 23.5,25.5 E net=engmod/e1/3/z
+e ~engmod/e1/4/o/b0 transport-belt 25.5,19.5 S net=engmod/e1/4/o
+e ~engmod/e1/4/o/b1 transport-belt 25.5,20.5 S net=engmod/e1/4/o
+e ~engmod/e1/4/o/b2 transport-belt 25.5,21.5 S net=engmod/e1/4/o
+e ~engmod/e1/4/o/b3 transport-belt 25.5,22.5 S net=engmod/e1/4/o
 e ~engmod/e1/4/o/i0 long-handed-inserter 23.5,19.5 W net=engmod/e1/4/o
-e ~engmod/e1/4/x|engmod/e1/4/y/b0 express-transport-belt 18.5,22.5 N net=engmod/e1/4/x|engmod/e1/4/y
-e ~engmod/e1/4/x|engmod/e1/4/y/b1 express-transport-belt 18.5,21.5 N net=engmod/e1/4/x|engmod/e1/4/y
-e ~engmod/e1/4/x|engmod/e1/4/y/b2 express-transport-belt 18.5,20.5 N net=engmod/e1/4/x|engmod/e1/4/y
-e ~engmod/e1/4/x|engmod/e1/4/y/b3 express-transport-belt 18.5,19.5 N net=engmod/e1/4/x|engmod/e1/4/y
-e ~engmod/e1/4/x|engmod/e1/4/y/i0 bulk-inserter 19.5,21.5 W net=engmod/e1/4/x+engmod/e1/4/y
-e ~engmod/e1/4/z/b0 express-transport-belt 24.5,22.5 N net=engmod/e1/4/z
-e ~engmod/e1/4/z/b1 express-transport-belt 24.5,21.5 N net=engmod/e1/4/z
-e ~engmod/e1/4/z/b2 express-transport-belt 24.5,20.5 N net=engmod/e1/4/z
-e ~engmod/e1/4/z/b3 express-transport-belt 24.5,19.5 N net=engmod/e1/4/z
-e ~engmod/e1/4/z/i0 bulk-inserter 23.5,21.5 E net=engmod/e1/4/z
-e ~engmod/e2/0/o/b0 express-transport-belt 14.5,35.5 S net=engmod/e2/0/o
-e ~engmod/e2/0/o/b1 express-transport-belt 14.5,36.5 S net=engmod/e2/0/o
-e ~engmod/e2/0/o/b2 express-transport-belt 14.5,37.5 S net=engmod/e2/0/o
-e ~engmod/e2/0/o/b3 express-transport-belt 14.5,38.5 S net=engmod/e2/0/o
+e ~engmod/e1/4/x|engmod/e1/4/y/b0 transport-belt 18.5,22.5 N net=engmod/e1/4/x|engmod/e1/4/y
+e ~engmod/e1/4/x|engmod/e1/4/y/b1 transport-belt 18.5,21.5 N net=engmod/e1/4/x|engmod/e1/4/y
+e ~engmod/e1/4/x|engmod/e1/4/y/b2 transport-belt 18.5,20.5 N net=engmod/e1/4/x|engmod/e1/4/y
+e ~engmod/e1/4/x|engmod/e1/4/y/b3 transport-belt 18.5,19.5 N net=engmod/e1/4/x|engmod/e1/4/y
+e ~engmod/e1/4/x|engmod/e1/4/y/i0 inserter 19.5,21.5 W net=engmod/e1/4/x+engmod/e1/4/y
+e ~engmod/e1/4/z/b0 transport-belt 24.5,22.5 N net=engmod/e1/4/z
+e ~engmod/e1/4/z/b1 transport-belt 24.5,21.5 N net=engmod/e1/4/z
+e ~engmod/e1/4/z/b2 transport-belt 24.5,20.5 N net=engmod/e1/4/z
+e ~engmod/e1/4/z/b3 transport-belt 24.5,19.5 N net=engmod/e1/4/z
+e ~engmod/e1/4/z/i0 inserter 23.5,21.5 E net=engmod/e1/4/z
+e ~engmod/e2/0/o/b0 transport-belt 14.5,35.5 S net=engmod/e2/0/o
+e ~engmod/e2/0/o/b1 transport-belt 14.5,36.5 S net=engmod/e2/0/o
+e ~engmod/e2/0/o/b2 transport-belt 14.5,37.5 S net=engmod/e2/0/o
+e ~engmod/e2/0/o/b3 transport-belt 14.5,38.5 S net=engmod/e2/0/o
 e ~engmod/e2/0/o/i0 long-handed-inserter 12.5,35.5 W net=engmod/e2/0/o
-e ~engmod/e2/0/x|engmod/e2/0/y/b0 express-transport-belt 7.5,38.5 N net=engmod/e2/0/x|engmod/e2/0/y
-e ~engmod/e2/0/x|engmod/e2/0/y/b1 express-transport-belt 7.5,37.5 N net=engmod/e2/0/x|engmod/e2/0/y
-e ~engmod/e2/0/x|engmod/e2/0/y/b2 express-transport-belt 7.5,36.5 N net=engmod/e2/0/x|engmod/e2/0/y
-e ~engmod/e2/0/x|engmod/e2/0/y/b3 express-transport-belt 7.5,35.5 N net=engmod/e2/0/x|engmod/e2/0/y
-e ~engmod/e2/0/x|engmod/e2/0/y/i0 bulk-inserter 8.5,37.5 W net=engmod/e2/0/x+engmod/e2/0/y
-e ~engmod/e2/0/z/b0 express-transport-belt 13.5,38.5 N net=engmod/e2/0/z
-e ~engmod/e2/0/z/b1 express-transport-belt 13.5,37.5 N net=engmod/e2/0/z
-e ~engmod/e2/0/z/b2 express-transport-belt 13.5,36.5 N net=engmod/e2/0/z
-e ~engmod/e2/0/z/b3 express-transport-belt 13.5,35.5 N net=engmod/e2/0/z
-e ~engmod/e2/0/z/i0 bulk-inserter 12.5,37.5 E net=engmod/e2/0/z
-e ~engmod/e2/1/o/b0 express-transport-belt 14.5,31.5 S net=engmod/e2/1/o
-e ~engmod/e2/1/o/b1 express-transport-belt 14.5,32.5 S net=engmod/e2/1/o
-e ~engmod/e2/1/o/b2 express-transport-belt 14.5,33.5 S net=engmod/e2/1/o
-e ~engmod/e2/1/o/b3 express-transport-belt 14.5,34.5 S net=engmod/e2/1/o
+e ~engmod/e2/0/x|engmod/e2/0/y/b0 transport-belt 7.5,38.5 N net=engmod/e2/0/x|engmod/e2/0/y
+e ~engmod/e2/0/x|engmod/e2/0/y/b1 transport-belt 7.5,37.5 N net=engmod/e2/0/x|engmod/e2/0/y
+e ~engmod/e2/0/x|engmod/e2/0/y/b2 transport-belt 7.5,36.5 N net=engmod/e2/0/x|engmod/e2/0/y
+e ~engmod/e2/0/x|engmod/e2/0/y/b3 transport-belt 7.5,35.5 N net=engmod/e2/0/x|engmod/e2/0/y
+e ~engmod/e2/0/x|engmod/e2/0/y/i0 inserter 8.5,37.5 W net=engmod/e2/0/x+engmod/e2/0/y
+e ~engmod/e2/0/z/b0 transport-belt 13.5,38.5 N net=engmod/e2/0/z
+e ~engmod/e2/0/z/b1 transport-belt 13.5,37.5 N net=engmod/e2/0/z
+e ~engmod/e2/0/z/b2 transport-belt 13.5,36.5 N net=engmod/e2/0/z
+e ~engmod/e2/0/z/b3 transport-belt 13.5,35.5 N net=engmod/e2/0/z
+e ~engmod/e2/0/z/i0 inserter 12.5,37.5 E net=engmod/e2/0/z
+e ~engmod/e2/1/o/b0 transport-belt 14.5,31.5 S net=engmod/e2/1/o
+e ~engmod/e2/1/o/b1 transport-belt 14.5,32.5 S net=engmod/e2/1/o
+e ~engmod/e2/1/o/b2 transport-belt 14.5,33.5 S net=engmod/e2/1/o
+e ~engmod/e2/1/o/b3 transport-belt 14.5,34.5 S net=engmod/e2/1/o
 e ~engmod/e2/1/o/i0 long-handed-inserter 12.5,31.5 W net=engmod/e2/1/o
-e ~engmod/e2/1/x|engmod/e2/1/y/b0 express-transport-belt 7.5,34.5 N net=engmod/e2/1/x|engmod/e2/1/y
-e ~engmod/e2/1/x|engmod/e2/1/y/b1 express-transport-belt 7.5,33.5 N net=engmod/e2/1/x|engmod/e2/1/y
-e ~engmod/e2/1/x|engmod/e2/1/y/b2 express-transport-belt 7.5,32.5 N net=engmod/e2/1/x|engmod/e2/1/y
-e ~engmod/e2/1/x|engmod/e2/1/y/b3 express-transport-belt 7.5,31.5 N net=engmod/e2/1/x|engmod/e2/1/y
-e ~engmod/e2/1/x|engmod/e2/1/y/i0 bulk-inserter 8.5,33.5 W net=engmod/e2/1/x+engmod/e2/1/y
-e ~engmod/e2/1/z/b0 express-transport-belt 13.5,34.5 N net=engmod/e2/1/z
-e ~engmod/e2/1/z/b1 express-transport-belt 13.5,33.5 N net=engmod/e2/1/z
-e ~engmod/e2/1/z/b2 express-transport-belt 13.5,32.5 N net=engmod/e2/1/z
-e ~engmod/e2/1/z/b3 express-transport-belt 13.5,31.5 N net=engmod/e2/1/z
-e ~engmod/e2/1/z/i0 bulk-inserter 12.5,33.5 E net=engmod/e2/1/z
-e ~engmod/e2/2/o/b0 express-transport-belt 14.5,27.5 S net=engmod/e2/2/o
-e ~engmod/e2/2/o/b1 express-transport-belt 14.5,28.5 S net=engmod/e2/2/o
-e ~engmod/e2/2/o/b2 express-transport-belt 14.5,29.5 S net=engmod/e2/2/o
-e ~engmod/e2/2/o/b3 express-transport-belt 14.5,30.5 S net=engmod/e2/2/o
+e ~engmod/e2/1/x|engmod/e2/1/y/b0 transport-belt 7.5,34.5 N net=engmod/e2/1/x|engmod/e2/1/y
+e ~engmod/e2/1/x|engmod/e2/1/y/b1 transport-belt 7.5,33.5 N net=engmod/e2/1/x|engmod/e2/1/y
+e ~engmod/e2/1/x|engmod/e2/1/y/b2 transport-belt 7.5,32.5 N net=engmod/e2/1/x|engmod/e2/1/y
+e ~engmod/e2/1/x|engmod/e2/1/y/b3 transport-belt 7.5,31.5 N net=engmod/e2/1/x|engmod/e2/1/y
+e ~engmod/e2/1/x|engmod/e2/1/y/i0 inserter 8.5,33.5 W net=engmod/e2/1/x+engmod/e2/1/y
+e ~engmod/e2/1/z/b0 transport-belt 13.5,34.5 N net=engmod/e2/1/z
+e ~engmod/e2/1/z/b1 transport-belt 13.5,33.5 N net=engmod/e2/1/z
+e ~engmod/e2/1/z/b2 transport-belt 13.5,32.5 N net=engmod/e2/1/z
+e ~engmod/e2/1/z/b3 transport-belt 13.5,31.5 N net=engmod/e2/1/z
+e ~engmod/e2/1/z/i0 inserter 12.5,33.5 E net=engmod/e2/1/z
+e ~engmod/e2/2/o/b0 transport-belt 14.5,27.5 S net=engmod/e2/2/o
+e ~engmod/e2/2/o/b1 transport-belt 14.5,28.5 S net=engmod/e2/2/o
+e ~engmod/e2/2/o/b2 transport-belt 14.5,29.5 S net=engmod/e2/2/o
+e ~engmod/e2/2/o/b3 transport-belt 14.5,30.5 S net=engmod/e2/2/o
 e ~engmod/e2/2/o/i0 long-handed-inserter 12.5,27.5 W net=engmod/e2/2/o
-e ~engmod/e2/2/x|engmod/e2/2/y/b0 express-transport-belt 7.5,30.5 N net=engmod/e2/2/x|engmod/e2/2/y
-e ~engmod/e2/2/x|engmod/e2/2/y/b1 express-transport-belt 7.5,29.5 N net=engmod/e2/2/x|engmod/e2/2/y
-e ~engmod/e2/2/x|engmod/e2/2/y/b2 express-transport-belt 7.5,28.5 N net=engmod/e2/2/x|engmod/e2/2/y
-e ~engmod/e2/2/x|engmod/e2/2/y/b3 express-transport-belt 7.5,27.5 N net=engmod/e2/2/x|engmod/e2/2/y
-e ~engmod/e2/2/x|engmod/e2/2/y/i0 bulk-inserter 8.5,29.5 W net=engmod/e2/2/x+engmod/e2/2/y
-e ~engmod/e2/2/z/b0 express-transport-belt 13.5,30.5 N net=engmod/e2/2/z
-e ~engmod/e2/2/z/b1 express-transport-belt 13.5,29.5 N net=engmod/e2/2/z
-e ~engmod/e2/2/z/b2 express-transport-belt 13.5,28.5 N net=engmod/e2/2/z
-e ~engmod/e2/2/z/b3 express-transport-belt 13.5,27.5 N net=engmod/e2/2/z
-e ~engmod/e2/2/z/i0 bulk-inserter 12.5,29.5 E net=engmod/e2/2/z
-e ~engmod/e2/3/o/b0 express-transport-belt 14.5,23.5 S net=engmod/e2/3/o
-e ~engmod/e2/3/o/b1 express-transport-belt 14.5,24.5 S net=engmod/e2/3/o
-e ~engmod/e2/3/o/b2 express-transport-belt 14.5,25.5 S net=engmod/e2/3/o
-e ~engmod/e2/3/o/b3 express-transport-belt 14.5,26.5 S net=engmod/e2/3/o
+e ~engmod/e2/2/x|engmod/e2/2/y/b0 transport-belt 7.5,30.5 N net=engmod/e2/2/x|engmod/e2/2/y
+e ~engmod/e2/2/x|engmod/e2/2/y/b1 transport-belt 7.5,29.5 N net=engmod/e2/2/x|engmod/e2/2/y
+e ~engmod/e2/2/x|engmod/e2/2/y/b2 transport-belt 7.5,28.5 N net=engmod/e2/2/x|engmod/e2/2/y
+e ~engmod/e2/2/x|engmod/e2/2/y/b3 transport-belt 7.5,27.5 N net=engmod/e2/2/x|engmod/e2/2/y
+e ~engmod/e2/2/x|engmod/e2/2/y/i0 inserter 8.5,29.5 W net=engmod/e2/2/x+engmod/e2/2/y
+e ~engmod/e2/2/z/b0 transport-belt 13.5,30.5 N net=engmod/e2/2/z
+e ~engmod/e2/2/z/b1 transport-belt 13.5,29.5 N net=engmod/e2/2/z
+e ~engmod/e2/2/z/b2 transport-belt 13.5,28.5 N net=engmod/e2/2/z
+e ~engmod/e2/2/z/b3 transport-belt 13.5,27.5 N net=engmod/e2/2/z
+e ~engmod/e2/2/z/i0 inserter 12.5,29.5 E net=engmod/e2/2/z
+e ~engmod/e2/3/o/b0 transport-belt 14.5,23.5 S net=engmod/e2/3/o
+e ~engmod/e2/3/o/b1 transport-belt 14.5,24.5 S net=engmod/e2/3/o
+e ~engmod/e2/3/o/b2 transport-belt 14.5,25.5 S net=engmod/e2/3/o
+e ~engmod/e2/3/o/b3 transport-belt 14.5,26.5 S net=engmod/e2/3/o
 e ~engmod/e2/3/o/i0 long-handed-inserter 12.5,23.5 W net=engmod/e2/3/o
-e ~engmod/e2/3/x|engmod/e2/3/y/b0 express-transport-belt 7.5,26.5 N net=engmod/e2/3/x|engmod/e2/3/y
-e ~engmod/e2/3/x|engmod/e2/3/y/b1 express-transport-belt 7.5,25.5 N net=engmod/e2/3/x|engmod/e2/3/y
-e ~engmod/e2/3/x|engmod/e2/3/y/b2 express-transport-belt 7.5,24.5 N net=engmod/e2/3/x|engmod/e2/3/y
-e ~engmod/e2/3/x|engmod/e2/3/y/b3 express-transport-belt 7.5,23.5 N net=engmod/e2/3/x|engmod/e2/3/y
-e ~engmod/e2/3/x|engmod/e2/3/y/i0 bulk-inserter 8.5,25.5 W net=engmod/e2/3/x+engmod/e2/3/y
-e ~engmod/e2/3/z/b0 express-transport-belt 13.5,26.5 N net=engmod/e2/3/z
-e ~engmod/e2/3/z/b1 express-transport-belt 13.5,25.5 N net=engmod/e2/3/z
-e ~engmod/e2/3/z/b2 express-transport-belt 13.5,24.5 N net=engmod/e2/3/z
-e ~engmod/e2/3/z/b3 express-transport-belt 13.5,23.5 N net=engmod/e2/3/z
-e ~engmod/e2/3/z/i0 bulk-inserter 12.5,25.5 E net=engmod/e2/3/z
-e ~engmod/ea/u0 express-underground-belt 25.5,39.5 S net=engmod/ea ug=in
-e ~engmod/ea/u1 express-underground-belt 25.5,43.5 S net=engmod/ea ug=out
-e ~engmod/eb/u0 express-underground-belt 14.5,39.5 S net=engmod/eb ug=in
-e ~engmod/eb/u1 express-underground-belt 14.5,43.5 S net=engmod/eb ug=out
-e ~engmod/fe/0/o/b0 express-transport-belt 71.5,38.5 N net=engmod/fe/0/o
-e ~engmod/fe/0/o/b1 express-transport-belt 71.5,37.5 N net=engmod/fe/0/o
-e ~engmod/fe/0/o/b2 express-transport-belt 71.5,36.5 N net=engmod/fe/0/o
-e ~engmod/fe/0/o/i0 bulk-inserter 72.5,38.5 W net=engmod/fe/0/o
-e ~engmod/fe/0/p/b0 express-transport-belt 77.5,36.5 S net=engmod/fe/0/p
-e ~engmod/fe/0/p/b1 express-transport-belt 77.5,37.5 S net=engmod/fe/0/p
-e ~engmod/fe/0/p/b2 express-transport-belt 77.5,38.5 S net=engmod/fe/0/p
-e ~engmod/fe/0/p/i0 bulk-inserter 76.5,36.5 W net=engmod/fe/0/p
-e ~engmod/fe/1/o/b0 express-transport-belt 71.5,35.5 N net=engmod/fe/1/o
-e ~engmod/fe/1/o/b1 express-transport-belt 71.5,34.5 N net=engmod/fe/1/o
-e ~engmod/fe/1/o/b2 express-transport-belt 71.5,33.5 N net=engmod/fe/1/o
-e ~engmod/fe/1/o/i0 bulk-inserter 72.5,35.5 W net=engmod/fe/1/o
-e ~engmod/fe/1/p/b0 express-transport-belt 77.5,33.5 S net=engmod/fe/1/p
-e ~engmod/fe/1/p/b1 express-transport-belt 77.5,34.5 S net=engmod/fe/1/p
-e ~engmod/fe/1/p/b2 express-transport-belt 77.5,35.5 S net=engmod/fe/1/p
-e ~engmod/fe/1/p/i0 bulk-inserter 76.5,33.5 W net=engmod/fe/1/p
-e ~engmod/fe/2/o/b0 express-transport-belt 71.5,32.5 N net=engmod/fe/2/o
-e ~engmod/fe/2/o/b1 express-transport-belt 71.5,31.5 N net=engmod/fe/2/o
-e ~engmod/fe/2/o/b2 express-transport-belt 71.5,30.5 N net=engmod/fe/2/o
-e ~engmod/fe/2/o/i0 bulk-inserter 72.5,32.5 W net=engmod/fe/2/o
-e ~engmod/fe/2/p/b0 express-transport-belt 77.5,30.5 S net=engmod/fe/2/p
-e ~engmod/fe/2/p/b1 express-transport-belt 77.5,31.5 S net=engmod/fe/2/p
-e ~engmod/fe/2/p/b2 express-transport-belt 77.5,32.5 S net=engmod/fe/2/p
-e ~engmod/fe/2/p/i0 bulk-inserter 76.5,30.5 W net=engmod/fe/2/p
-e ~engmod/fe/3/o/b0 express-transport-belt 71.5,29.5 N net=engmod/fe/3/o
-e ~engmod/fe/3/o/b1 express-transport-belt 71.5,28.5 N net=engmod/fe/3/o
-e ~engmod/fe/3/o/b2 express-transport-belt 71.5,27.5 N net=engmod/fe/3/o
-e ~engmod/fe/3/o/i0 bulk-inserter 72.5,29.5 W net=engmod/fe/3/o
-e ~engmod/fe/3/p/b0 express-transport-belt 77.5,27.5 S net=engmod/fe/3/p
-e ~engmod/fe/3/p/b1 express-transport-belt 77.5,28.5 S net=engmod/fe/3/p
-e ~engmod/fe/3/p/b2 express-transport-belt 77.5,29.5 S net=engmod/fe/3/p
-e ~engmod/fe/3/p/i0 bulk-inserter 76.5,27.5 W net=engmod/fe/3/p
-e ~engmod/fe/4/o/b0 express-transport-belt 71.5,26.5 N net=engmod/fe/4/o
-e ~engmod/fe/4/o/b1 express-transport-belt 71.5,25.5 N net=engmod/fe/4/o
-e ~engmod/fe/4/o/b2 express-transport-belt 71.5,24.5 N net=engmod/fe/4/o
-e ~engmod/fe/4/o/i0 bulk-inserter 72.5,26.5 W net=engmod/fe/4/o
-e ~engmod/fe/4/p/b0 express-transport-belt 77.5,24.5 S net=engmod/fe/4/p
-e ~engmod/fe/4/p/b1 express-transport-belt 77.5,25.5 S net=engmod/fe/4/p
-e ~engmod/fe/4/p/b2 express-transport-belt 77.5,26.5 S net=engmod/fe/4/p
-e ~engmod/fe/4/p/i0 bulk-inserter 76.5,24.5 W net=engmod/fe/4/p
-e ~engmod/fe_/b0 express-transport-belt 61.5,43.5 N net=engmod/fe_
-e ~engmod/fe_/b1 express-transport-belt 61.5,42.5 N net=engmod/fe_
-e ~engmod/fe_/b2 express-transport-belt 61.5,41.5 N net=engmod/fe_
-e ~engmod/fe_/b3 express-transport-belt 62.5,39.5 E net=engmod/fe_
-e ~engmod/fe_/b4 express-transport-belt 63.5,39.5 E net=engmod/fe_
-e ~engmod/fe_/b5 express-transport-belt 64.5,39.5 E net=engmod/fe_
-e ~engmod/fe_/b6 express-transport-belt 71.5,39.5 N net=engmod/fe_
-e ~engmod/fe_/b7 express-transport-belt 61.5,39.5 N net=engmod/fe_
-e ~engmod/fe_/s0 express-splitter 62,40.5 N net=engmod/fe_
-e ~engmod/fe_/u0 express-underground-belt 65.5,39.5 E net=engmod/fe_ ug=in
-e ~engmod/fe_/u1 express-underground-belt 70.5,39.5 E net=engmod/fe_ ug=out
-e ~engmod/fep/b0 express-transport-belt 77.5,39.5 S net=engmod/fep
-e ~engmod/fep/b1 express-transport-belt 77.5,40.5 W net=engmod/fep
-e ~engmod/fep/b2 express-transport-belt 76.5,40.5 W net=engmod/fep
-e ~engmod/fep/b3 express-transport-belt 75.5,40.5 W net=engmod/fep
-e ~engmod/fep/b4 express-transport-belt 74.5,40.5 W net=engmod/fep
-e ~engmod/fep/b5 express-transport-belt 73.5,40.5 W net=engmod/fep
-e ~engmod/fep/b6 express-transport-belt 72.5,40.5 W net=engmod/fep
-e ~engmod/fep/b7 express-transport-belt 71.5,40.5 W net=engmod/fep
-e ~engmod/fep/b8 express-transport-belt 70.5,40.5 W net=engmod/fep
-e ~engmod/fep/b9 express-transport-belt 69.5,40.5 W net=engmod/fep
-e ~engmod/fep/b10 express-transport-belt 68.5,40.5 W net=engmod/fep
-e ~engmod/fep/b11 express-transport-belt 67.5,40.5 W net=engmod/fep
-e ~engmod/fep/b12 express-transport-belt 66.5,40.5 W net=engmod/fep
-e ~engmod/fep/b13 express-transport-belt 65.5,40.5 W net=engmod/fep
-e ~engmod/fep/b14 express-transport-belt 52.5,40.5 W net=engmod/fep
-e ~engmod/fep/b15 express-transport-belt 51.5,40.5 W net=engmod/fep
-e ~engmod/fep/b16 express-transport-belt 49.5,41.5 W net=engmod/fep
-e ~engmod/fep/b17 express-transport-belt 48.5,41.5 W net=engmod/fep
-e ~engmod/fep/b18 express-transport-belt 47.5,41.5 W net=engmod/fep
-e ~engmod/fep/b19 express-transport-belt 46.5,41.5 W net=engmod/fep
-e ~engmod/fep/b20 express-transport-belt 45.5,41.5 W net=engmod/fep
-e ~engmod/fep/b21 express-transport-belt 44.5,41.5 W net=engmod/fep
-e ~engmod/fep/b22 express-transport-belt 43.5,41.5 W net=engmod/fep
-e ~engmod/fep/b23 express-transport-belt 42.5,41.5 W net=engmod/fep
-e ~engmod/fep/b24 express-transport-belt 41.5,41.5 W net=engmod/fep
-e ~engmod/fep/b25 express-transport-belt 40.5,41.5 W net=engmod/fep
-e ~engmod/fep/b26 express-transport-belt 39.5,41.5 W net=engmod/fep
-e ~engmod/fep/b27 express-transport-belt 32.5,41.5 W net=engmod/fep
-e ~engmod/fep/b28 express-transport-belt 31.5,41.5 W net=engmod/fep
-e ~engmod/fep/b29 express-transport-belt 30.5,41.5 S net=engmod/fep
-e ~engmod/fep/b30 express-transport-belt 30.5,42.5 W net=engmod/fep
-e ~engmod/fep/b31 express-transport-belt 29.5,42.5 N net=engmod/fep
-e ~engmod/fep/b32 express-transport-belt 49.5,40.5 N net=engmod/fep
-e ~engmod/fep/b33 express-transport-belt 49.5,39.5 W net=engmod/fep
-e ~engmod/fep/b34 express-transport-belt 42.5,39.5 W net=engmod/fep
-e ~engmod/fep/b35 express-transport-belt 41.5,39.5 W net=engmod/fep
-e ~engmod/fep/b36 express-transport-belt 40.5,39.5 N net=engmod/fep
-e ~engmod/fep/s0 express-splitter 50.5,41 W net=engmod/fep
-e ~engmod/fep/u0 express-underground-belt 64.5,40.5 W net=engmod/fep ug=in
-e ~engmod/fep/u1 express-underground-belt 59.5,40.5 W net=engmod/fep ug=out
-e ~engmod/fep/u2 express-underground-belt 58.5,40.5 W net=engmod/fep ug=in
-e ~engmod/fep/u3 express-underground-belt 53.5,40.5 W net=engmod/fep ug=out
-e ~engmod/fep/u4 express-underground-belt 38.5,41.5 W net=engmod/fep ug=in
-e ~engmod/fep/u5 express-underground-belt 33.5,41.5 W net=engmod/fep ug=out
-e ~engmod/fep/u6 express-underground-belt 29.5,41.5 N net=engmod/fep ug=in
-e ~engmod/fep/u7 express-underground-belt 29.5,39.5 N net=engmod/fep ug=out
-e ~engmod/fep/u8 express-underground-belt 48.5,39.5 W net=engmod/fep ug=in
-e ~engmod/fep/u9 express-underground-belt 43.5,39.5 W net=engmod/fep ug=out
-e ~engmod/fes/0/o/b0 express-transport-belt 61.5,38.5 N net=engmod/fes/0/o
-e ~engmod/fes/0/o/b1 express-transport-belt 61.5,37.5 N net=engmod/fes/0/o
-e ~engmod/fes/0/o/b2 express-transport-belt 61.5,36.5 N net=engmod/fes/0/o
-e ~engmod/fes/0/o/i0 bulk-inserter 62.5,38.5 W net=engmod/fes/0/o
-e ~engmod/fes/0/p/b0 express-transport-belt 67.5,36.5 S net=engmod/fes/0/p
-e ~engmod/fes/0/p/b1 express-transport-belt 67.5,37.5 S net=engmod/fes/0/p
-e ~engmod/fes/0/p/b2 express-transport-belt 67.5,38.5 S net=engmod/fes/0/p
-e ~engmod/fes/0/p/i0 bulk-inserter 66.5,36.5 W net=engmod/fes/0/p
-e ~engmod/fes/1/o/b0 express-transport-belt 61.5,35.5 N net=engmod/fes/1/o
-e ~engmod/fes/1/o/b1 express-transport-belt 61.5,34.5 N net=engmod/fes/1/o
-e ~engmod/fes/1/o/b2 express-transport-belt 61.5,33.5 N net=engmod/fes/1/o
-e ~engmod/fes/1/o/i0 bulk-inserter 62.5,35.5 W net=engmod/fes/1/o
-e ~engmod/fes/1/p/b0 express-transport-belt 67.5,33.5 S net=engmod/fes/1/p
-e ~engmod/fes/1/p/b1 express-transport-belt 67.5,34.5 S net=engmod/fes/1/p
-e ~engmod/fes/1/p/b2 express-transport-belt 67.5,35.5 S net=engmod/fes/1/p
-e ~engmod/fes/1/p/i0 bulk-inserter 66.5,33.5 W net=engmod/fes/1/p
-e ~engmod/fes/2/o/b0 express-transport-belt 61.5,32.5 N net=engmod/fes/2/o
-e ~engmod/fes/2/o/b1 express-transport-belt 61.5,31.5 N net=engmod/fes/2/o
-e ~engmod/fes/2/o/b2 express-transport-belt 61.5,30.5 N net=engmod/fes/2/o
-e ~engmod/fes/2/o/i0 bulk-inserter 62.5,32.5 W net=engmod/fes/2/o
-e ~engmod/fes/2/p/b0 express-transport-belt 67.5,30.5 S net=engmod/fes/2/p
-e ~engmod/fes/2/p/b1 express-transport-belt 67.5,31.5 S net=engmod/fes/2/p
-e ~engmod/fes/2/p/b2 express-transport-belt 67.5,32.5 S net=engmod/fes/2/p
-e ~engmod/fes/2/p/i0 bulk-inserter 66.5,30.5 W net=engmod/fes/2/p
-e ~engmod/fes/3/o/b0 express-transport-belt 61.5,29.5 N net=engmod/fes/3/o
-e ~engmod/fes/3/o/b1 express-transport-belt 61.5,28.5 N net=engmod/fes/3/o
-e ~engmod/fes/3/o/b2 express-transport-belt 61.5,27.5 N net=engmod/fes/3/o
-e ~engmod/fes/3/o/i0 bulk-inserter 62.5,29.5 W net=engmod/fes/3/o
-e ~engmod/fes/3/p/b0 express-transport-belt 67.5,27.5 S net=engmod/fes/3/p
-e ~engmod/fes/3/p/b1 express-transport-belt 67.5,28.5 S net=engmod/fes/3/p
-e ~engmod/fes/3/p/b2 express-transport-belt 67.5,29.5 S net=engmod/fes/3/p
-e ~engmod/fes/3/p/i0 bulk-inserter 66.5,27.5 W net=engmod/fes/3/p
-e ~engmod/fes/4/o/b0 express-transport-belt 61.5,26.5 N net=engmod/fes/4/o
-e ~engmod/fes/4/o/b1 express-transport-belt 61.5,25.5 N net=engmod/fes/4/o
-e ~engmod/fes/4/o/b2 express-transport-belt 61.5,24.5 N net=engmod/fes/4/o
-e ~engmod/fes/4/o/i0 bulk-inserter 62.5,26.5 W net=engmod/fes/4/o
-e ~engmod/fes/4/p/b0 express-transport-belt 67.5,24.5 S net=engmod/fes/4/p
-e ~engmod/fes/4/p/b1 express-transport-belt 67.5,25.5 S net=engmod/fes/4/p
-e ~engmod/fes/4/p/b2 express-transport-belt 67.5,26.5 S net=engmod/fes/4/p
-e ~engmod/fes/4/p/i0 bulk-inserter 66.5,24.5 W net=engmod/fes/4/p
-e ~engmod/fes/5/o/b0 express-transport-belt 61.5,23.5 N net=engmod/fes/5/o
-e ~engmod/fes/5/o/b1 express-transport-belt 61.5,22.5 N net=engmod/fes/5/o
-e ~engmod/fes/5/o/b2 express-transport-belt 61.5,21.5 N net=engmod/fes/5/o
-e ~engmod/fes/5/o/i0 bulk-inserter 62.5,23.5 W net=engmod/fes/5/o
-e ~engmod/fes/5/p/b0 express-transport-belt 67.5,21.5 S net=engmod/fes/5/p
-e ~engmod/fes/5/p/b1 express-transport-belt 67.5,22.5 S net=engmod/fes/5/p
-e ~engmod/fes/5/p/b2 express-transport-belt 67.5,23.5 S net=engmod/fes/5/p
-e ~engmod/fes/5/p/i0 bulk-inserter 66.5,21.5 W net=engmod/fes/5/p
-e ~engmod/fes/6/o/b0 express-transport-belt 61.5,20.5 N net=engmod/fes/6/o
-e ~engmod/fes/6/o/b1 express-transport-belt 61.5,19.5 N net=engmod/fes/6/o
-e ~engmod/fes/6/o/b2 express-transport-belt 61.5,18.5 N net=engmod/fes/6/o
-e ~engmod/fes/6/o/i0 bulk-inserter 62.5,20.5 W net=engmod/fes/6/o
-e ~engmod/fes/6/p/b0 express-transport-belt 67.5,18.5 S net=engmod/fes/6/p
-e ~engmod/fes/6/p/b1 express-transport-belt 67.5,19.5 S net=engmod/fes/6/p
-e ~engmod/fes/6/p/b2 express-transport-belt 67.5,20.5 S net=engmod/fes/6/p
-e ~engmod/fes/6/p/i0 bulk-inserter 66.5,18.5 W net=engmod/fes/6/p
-e ~engmod/fes/7/o/b0 express-transport-belt 61.5,17.5 N net=engmod/fes/7/o
-e ~engmod/fes/7/o/b1 express-transport-belt 61.5,16.5 N net=engmod/fes/7/o
-e ~engmod/fes/7/o/b2 express-transport-belt 61.5,15.5 N net=engmod/fes/7/o
-e ~engmod/fes/7/o/i0 bulk-inserter 62.5,17.5 W net=engmod/fes/7/o
-e ~engmod/fes/7/p/b0 express-transport-belt 67.5,15.5 S net=engmod/fes/7/p
-e ~engmod/fes/7/p/b1 express-transport-belt 67.5,16.5 S net=engmod/fes/7/p
-e ~engmod/fes/7/p/b2 express-transport-belt 67.5,17.5 S net=engmod/fes/7/p
-e ~engmod/fes/7/p/i0 bulk-inserter 66.5,15.5 W net=engmod/fes/7/p
-e ~engmod/fs/b0 express-transport-belt 67.5,42.5 W net=engmod/fs
-e ~engmod/fs/b1 express-transport-belt 66.5,42.5 N net=engmod/fs
-e ~engmod/fs/b2 express-transport-belt 66.5,41.5 W net=engmod/fs
-e ~engmod/fs/b3 express-transport-belt 54.5,41.5 N net=engmod/fs
-e ~engmod/fs/b4 express-transport-belt 54.5,40.5 N net=engmod/fs
-e ~engmod/fs/b5 express-transport-belt 54.5,39.5 W net=engmod/fs
-e ~engmod/fs/b6 express-transport-belt 53.5,39.5 W net=engmod/fs
-e ~engmod/fs/b7 express-transport-belt 52.5,39.5 W net=engmod/fs
-e ~engmod/fs/b8 express-transport-belt 51.5,39.5 N net=engmod/fs
-e ~engmod/fs/u0 express-underground-belt 67.5,39.5 S net=engmod/fs ug=in
-e ~engmod/fs/u1 express-underground-belt 67.5,41.5 S net=engmod/fs ug=out
-e ~engmod/fs/u2 express-underground-belt 65.5,41.5 W net=engmod/fs ug=in
-e ~engmod/fs/u3 express-underground-belt 60.5,41.5 W net=engmod/fs ug=out
-e ~engmod/fs/u4 express-underground-belt 59.5,41.5 W net=engmod/fs ug=in
-e ~engmod/fs/u5 express-underground-belt 55.5,41.5 W net=engmod/fs ug=out
-e ~engmod/gear/0/o/b0 express-transport-belt 47.5,35.5 S net=engmod/gear/0/o
-e ~engmod/gear/0/o/b1 express-transport-belt 47.5,36.5 S net=engmod/gear/0/o
-e ~engmod/gear/0/o/b2 express-transport-belt 47.5,37.5 S net=engmod/gear/0/o
-e ~engmod/gear/0/o/b3 express-transport-belt 47.5,38.5 S net=engmod/gear/0/o
+e ~engmod/e2/3/x|engmod/e2/3/y/b0 transport-belt 7.5,26.5 N net=engmod/e2/3/x|engmod/e2/3/y
+e ~engmod/e2/3/x|engmod/e2/3/y/b1 transport-belt 7.5,25.5 N net=engmod/e2/3/x|engmod/e2/3/y
+e ~engmod/e2/3/x|engmod/e2/3/y/b2 transport-belt 7.5,24.5 N net=engmod/e2/3/x|engmod/e2/3/y
+e ~engmod/e2/3/x|engmod/e2/3/y/b3 transport-belt 7.5,23.5 N net=engmod/e2/3/x|engmod/e2/3/y
+e ~engmod/e2/3/x|engmod/e2/3/y/i0 inserter 8.5,25.5 W net=engmod/e2/3/x+engmod/e2/3/y
+e ~engmod/e2/3/z/b0 transport-belt 13.5,26.5 N net=engmod/e2/3/z
+e ~engmod/e2/3/z/b1 transport-belt 13.5,25.5 N net=engmod/e2/3/z
+e ~engmod/e2/3/z/b2 transport-belt 13.5,24.5 N net=engmod/e2/3/z
+e ~engmod/e2/3/z/b3 transport-belt 13.5,23.5 N net=engmod/e2/3/z
+e ~engmod/e2/3/z/i0 inserter 12.5,25.5 E net=engmod/e2/3/z
+e ~engmod/ea/u0 underground-belt 25.5,39.5 S net=engmod/ea ug=in
+e ~engmod/ea/u1 underground-belt 25.5,43.5 S net=engmod/ea ug=out
+e ~engmod/eb/u0 underground-belt 14.5,39.5 S net=engmod/eb ug=in
+e ~engmod/eb/u1 underground-belt 14.5,43.5 S net=engmod/eb ug=out
+e ~engmod/fe/0/o/b0 transport-belt 71.5,38.5 N net=engmod/fe/0/o
+e ~engmod/fe/0/o/b1 transport-belt 71.5,37.5 N net=engmod/fe/0/o
+e ~engmod/fe/0/o/b2 transport-belt 71.5,36.5 N net=engmod/fe/0/o
+e ~engmod/fe/0/o/i0 inserter 72.5,38.5 W net=engmod/fe/0/o
+e ~engmod/fe/0/p/b0 fast-transport-belt 77.5,36.5 S net=engmod/fe/0/p
+e ~engmod/fe/0/p/b1 fast-transport-belt 77.5,37.5 S net=engmod/fe/0/p
+e ~engmod/fe/0/p/b2 fast-transport-belt 77.5,38.5 S net=engmod/fe/0/p
+e ~engmod/fe/0/p/i0 inserter 76.5,36.5 W net=engmod/fe/0/p
+e ~engmod/fe/1/o/b0 transport-belt 71.5,35.5 N net=engmod/fe/1/o
+e ~engmod/fe/1/o/b1 transport-belt 71.5,34.5 N net=engmod/fe/1/o
+e ~engmod/fe/1/o/b2 transport-belt 71.5,33.5 N net=engmod/fe/1/o
+e ~engmod/fe/1/o/i0 inserter 72.5,35.5 W net=engmod/fe/1/o
+e ~engmod/fe/1/p/b0 transport-belt 77.5,33.5 S net=engmod/fe/1/p
+e ~engmod/fe/1/p/b1 transport-belt 77.5,34.5 S net=engmod/fe/1/p
+e ~engmod/fe/1/p/b2 transport-belt 77.5,35.5 S net=engmod/fe/1/p
+e ~engmod/fe/1/p/i0 inserter 76.5,33.5 W net=engmod/fe/1/p
+e ~engmod/fe/2/o/b0 transport-belt 71.5,32.5 N net=engmod/fe/2/o
+e ~engmod/fe/2/o/b1 transport-belt 71.5,31.5 N net=engmod/fe/2/o
+e ~engmod/fe/2/o/b2 transport-belt 71.5,30.5 N net=engmod/fe/2/o
+e ~engmod/fe/2/o/i0 inserter 72.5,32.5 W net=engmod/fe/2/o
+e ~engmod/fe/2/p/b0 transport-belt 77.5,30.5 S net=engmod/fe/2/p
+e ~engmod/fe/2/p/b1 transport-belt 77.5,31.5 S net=engmod/fe/2/p
+e ~engmod/fe/2/p/b2 transport-belt 77.5,32.5 S net=engmod/fe/2/p
+e ~engmod/fe/2/p/i0 inserter 76.5,30.5 W net=engmod/fe/2/p
+e ~engmod/fe/3/o/b0 transport-belt 71.5,29.5 N net=engmod/fe/3/o
+e ~engmod/fe/3/o/b1 transport-belt 71.5,28.5 N net=engmod/fe/3/o
+e ~engmod/fe/3/o/b2 transport-belt 71.5,27.5 N net=engmod/fe/3/o
+e ~engmod/fe/3/o/i0 inserter 72.5,29.5 W net=engmod/fe/3/o
+e ~engmod/fe/3/p/b0 transport-belt 77.5,27.5 S net=engmod/fe/3/p
+e ~engmod/fe/3/p/b1 transport-belt 77.5,28.5 S net=engmod/fe/3/p
+e ~engmod/fe/3/p/b2 transport-belt 77.5,29.5 S net=engmod/fe/3/p
+e ~engmod/fe/3/p/i0 inserter 76.5,27.5 W net=engmod/fe/3/p
+e ~engmod/fe/4/o/b0 transport-belt 71.5,26.5 N net=engmod/fe/4/o
+e ~engmod/fe/4/o/b1 transport-belt 71.5,25.5 N net=engmod/fe/4/o
+e ~engmod/fe/4/o/b2 transport-belt 71.5,24.5 N net=engmod/fe/4/o
+e ~engmod/fe/4/o/i0 inserter 72.5,26.5 W net=engmod/fe/4/o
+e ~engmod/fe/4/p/b0 transport-belt 77.5,24.5 S net=engmod/fe/4/p
+e ~engmod/fe/4/p/b1 transport-belt 77.5,25.5 S net=engmod/fe/4/p
+e ~engmod/fe/4/p/b2 transport-belt 77.5,26.5 S net=engmod/fe/4/p
+e ~engmod/fe/4/p/i0 inserter 76.5,24.5 W net=engmod/fe/4/p
+e ~engmod/fe_/b0 transport-belt 61.5,43.5 N net=engmod/fe_
+e ~engmod/fe_/b1 transport-belt 61.5,42.5 N net=engmod/fe_
+e ~engmod/fe_/b2 transport-belt 61.5,41.5 N net=engmod/fe_
+e ~engmod/fe_/b3 transport-belt 61.5,39.5 N net=engmod/fe_
+e ~engmod/fe_/b4 transport-belt 62.5,39.5 E net=engmod/fe_
+e ~engmod/fe_/b5 transport-belt 63.5,39.5 E net=engmod/fe_
+e ~engmod/fe_/b6 transport-belt 64.5,39.5 E net=engmod/fe_
+e ~engmod/fe_/b7 transport-belt 71.5,39.5 N net=engmod/fe_
+e ~engmod/fe_/s0 splitter 62,40.5 N net=engmod/fe_
+e ~engmod/fe_/u0 underground-belt 65.5,39.5 E net=engmod/fe_ ug=in
+e ~engmod/fe_/u1 underground-belt 70.5,39.5 E net=engmod/fe_ ug=out
+e ~engmod/fep/b0 fast-transport-belt 77.5,39.5 S net=engmod/fep
+e ~engmod/fep/b1 fast-transport-belt 77.5,40.5 W net=engmod/fep
+e ~engmod/fep/b2 fast-transport-belt 76.5,40.5 W net=engmod/fep
+e ~engmod/fep/b3 fast-transport-belt 75.5,40.5 W net=engmod/fep
+e ~engmod/fep/b4 fast-transport-belt 74.5,40.5 W net=engmod/fep
+e ~engmod/fep/b5 fast-transport-belt 73.5,40.5 W net=engmod/fep
+e ~engmod/fep/b6 fast-transport-belt 72.5,40.5 W net=engmod/fep
+e ~engmod/fep/b7 fast-transport-belt 71.5,40.5 W net=engmod/fep
+e ~engmod/fep/b8 fast-transport-belt 70.5,40.5 W net=engmod/fep
+e ~engmod/fep/b9 fast-transport-belt 69.5,40.5 W net=engmod/fep
+e ~engmod/fep/b10 fast-transport-belt 68.5,40.5 W net=engmod/fep
+e ~engmod/fep/b11 fast-transport-belt 67.5,40.5 W net=engmod/fep
+e ~engmod/fep/b12 fast-transport-belt 66.5,40.5 W net=engmod/fep
+e ~engmod/fep/b13 fast-transport-belt 65.5,40.5 W net=engmod/fep
+e ~engmod/fep/b14 fast-transport-belt 64.5,40.5 W net=engmod/fep
+e ~engmod/fep/b15 fast-transport-belt 57.5,40.5 W net=engmod/fep
+e ~engmod/fep/b16 fast-transport-belt 56.5,40.5 W net=engmod/fep
+e ~engmod/fep/b17 fast-transport-belt 55.5,40.5 W net=engmod/fep
+e ~engmod/fep/b18 fast-transport-belt 54.5,40.5 W net=engmod/fep
+e ~engmod/fep/b19 fast-transport-belt 53.5,40.5 W net=engmod/fep
+e ~engmod/fep/b20 fast-transport-belt 52.5,40.5 W net=engmod/fep
+e ~engmod/fep/b21 fast-transport-belt 51.5,40.5 W net=engmod/fep
+e ~engmod/fep/b22 fast-transport-belt 50.5,40.5 W net=engmod/fep
+e ~engmod/fep/b23 fast-transport-belt 49.5,40.5 N net=engmod/fep
+e ~engmod/fep/b24 fast-transport-belt 49.5,39.5 W net=engmod/fep
+e ~engmod/fep/b25 fast-transport-belt 42.5,39.5 W net=engmod/fep
+e ~engmod/fep/b26 transport-belt 40.5,39.5 N net=engmod/fep
+e ~engmod/fep/b27 transport-belt 40.5,40.5 W net=engmod/fep
+e ~engmod/fep/b28 transport-belt 39.5,40.5 W net=engmod/fep
+e ~engmod/fep/b29 transport-belt 38.5,40.5 N net=engmod/fep
+e ~engmod/fep/b30 transport-belt 38.5,39.5 W net=engmod/fep
+e ~engmod/fep/b31 transport-belt 31.5,39.5 W net=engmod/fep
+e ~engmod/fep/b32 transport-belt 30.5,39.5 W net=engmod/fep
+e ~engmod/fep/b33 transport-belt 29.5,39.5 N net=engmod/fep
+e ~engmod/fep/s0 fast-splitter 41.5,40 W net=engmod/fep
+e ~engmod/fep/u0 fast-underground-belt 63.5,40.5 W net=engmod/fep ug=in
+e ~engmod/fep/u1 fast-underground-belt 58.5,40.5 W net=engmod/fep ug=out
+e ~engmod/fep/u2 fast-underground-belt 48.5,39.5 W net=engmod/fep ug=in
+e ~engmod/fep/u3 fast-underground-belt 43.5,39.5 W net=engmod/fep ug=out
+e ~engmod/fep/u4 underground-belt 37.5,39.5 W net=engmod/fep ug=in
+e ~engmod/fep/u5 underground-belt 32.5,39.5 W net=engmod/fep ug=out
+e ~engmod/fes/0/o/b0 transport-belt 61.5,38.5 N net=engmod/fes/0/o
+e ~engmod/fes/0/o/b1 transport-belt 61.5,37.5 N net=engmod/fes/0/o
+e ~engmod/fes/0/o/b2 transport-belt 61.5,36.5 N net=engmod/fes/0/o
+e ~engmod/fes/0/o/i0 inserter 62.5,38.5 W net=engmod/fes/0/o
+e ~engmod/fes/0/p/b0 fast-transport-belt 67.5,36.5 S net=engmod/fes/0/p
+e ~engmod/fes/0/p/b1 fast-transport-belt 67.5,37.5 S net=engmod/fes/0/p
+e ~engmod/fes/0/p/b2 fast-transport-belt 67.5,38.5 S net=engmod/fes/0/p
+e ~engmod/fes/0/p/i0 inserter 66.5,36.5 W net=engmod/fes/0/p
+e ~engmod/fes/1/o/b0 transport-belt 61.5,35.5 N net=engmod/fes/1/o
+e ~engmod/fes/1/o/b1 transport-belt 61.5,34.5 N net=engmod/fes/1/o
+e ~engmod/fes/1/o/b2 transport-belt 61.5,33.5 N net=engmod/fes/1/o
+e ~engmod/fes/1/o/i0 inserter 62.5,35.5 W net=engmod/fes/1/o
+e ~engmod/fes/1/p/b0 fast-transport-belt 67.5,33.5 S net=engmod/fes/1/p
+e ~engmod/fes/1/p/b1 fast-transport-belt 67.5,34.5 S net=engmod/fes/1/p
+e ~engmod/fes/1/p/b2 fast-transport-belt 67.5,35.5 S net=engmod/fes/1/p
+e ~engmod/fes/1/p/i0 fast-inserter 66.5,33.5 W net=engmod/fes/1/p
+e ~engmod/fes/2/o/b0 transport-belt 61.5,32.5 N net=engmod/fes/2/o
+e ~engmod/fes/2/o/b1 transport-belt 61.5,31.5 N net=engmod/fes/2/o
+e ~engmod/fes/2/o/b2 transport-belt 61.5,30.5 N net=engmod/fes/2/o
+e ~engmod/fes/2/o/i0 inserter 62.5,32.5 W net=engmod/fes/2/o
+e ~engmod/fes/2/p/b0 fast-transport-belt 67.5,30.5 S net=engmod/fes/2/p
+e ~engmod/fes/2/p/b1 fast-transport-belt 67.5,31.5 S net=engmod/fes/2/p
+e ~engmod/fes/2/p/b2 fast-transport-belt 67.5,32.5 S net=engmod/fes/2/p
+e ~engmod/fes/2/p/i0 fast-inserter 66.5,30.5 W net=engmod/fes/2/p
+e ~engmod/fes/3/o/b0 transport-belt 61.5,29.5 N net=engmod/fes/3/o
+e ~engmod/fes/3/o/b1 transport-belt 61.5,28.5 N net=engmod/fes/3/o
+e ~engmod/fes/3/o/b2 transport-belt 61.5,27.5 N net=engmod/fes/3/o
+e ~engmod/fes/3/o/i0 inserter 62.5,29.5 W net=engmod/fes/3/o
+e ~engmod/fes/3/p/b0 fast-transport-belt 67.5,27.5 S net=engmod/fes/3/p
+e ~engmod/fes/3/p/b1 fast-transport-belt 67.5,28.5 S net=engmod/fes/3/p
+e ~engmod/fes/3/p/b2 fast-transport-belt 67.5,29.5 S net=engmod/fes/3/p
+e ~engmod/fes/3/p/i0 fast-inserter 66.5,27.5 W net=engmod/fes/3/p
+e ~engmod/fes/4/o/b0 transport-belt 61.5,26.5 N net=engmod/fes/4/o
+e ~engmod/fes/4/o/b1 transport-belt 61.5,25.5 N net=engmod/fes/4/o
+e ~engmod/fes/4/o/b2 transport-belt 61.5,24.5 N net=engmod/fes/4/o
+e ~engmod/fes/4/o/i0 inserter 62.5,26.5 W net=engmod/fes/4/o
+e ~engmod/fes/4/p/b0 transport-belt 67.5,24.5 S net=engmod/fes/4/p
+e ~engmod/fes/4/p/b1 transport-belt 67.5,25.5 S net=engmod/fes/4/p
+e ~engmod/fes/4/p/b2 transport-belt 67.5,26.5 S net=engmod/fes/4/p
+e ~engmod/fes/4/p/i0 inserter 66.5,24.5 W net=engmod/fes/4/p
+e ~engmod/fes/5/o/b0 transport-belt 61.5,23.5 N net=engmod/fes/5/o
+e ~engmod/fes/5/o/b1 transport-belt 61.5,22.5 N net=engmod/fes/5/o
+e ~engmod/fes/5/o/b2 transport-belt 61.5,21.5 N net=engmod/fes/5/o
+e ~engmod/fes/5/o/i0 inserter 62.5,23.5 W net=engmod/fes/5/o
+e ~engmod/fes/5/p/b0 transport-belt 67.5,21.5 S net=engmod/fes/5/p
+e ~engmod/fes/5/p/b1 transport-belt 67.5,22.5 S net=engmod/fes/5/p
+e ~engmod/fes/5/p/b2 transport-belt 67.5,23.5 S net=engmod/fes/5/p
+e ~engmod/fes/5/p/i0 inserter 66.5,21.5 W net=engmod/fes/5/p
+e ~engmod/fes/6/o/b0 transport-belt 61.5,20.5 N net=engmod/fes/6/o
+e ~engmod/fes/6/o/b1 transport-belt 61.5,19.5 N net=engmod/fes/6/o
+e ~engmod/fes/6/o/b2 transport-belt 61.5,18.5 N net=engmod/fes/6/o
+e ~engmod/fes/6/o/i0 inserter 62.5,20.5 W net=engmod/fes/6/o
+e ~engmod/fes/6/p/b0 transport-belt 67.5,18.5 S net=engmod/fes/6/p
+e ~engmod/fes/6/p/b1 transport-belt 67.5,19.5 S net=engmod/fes/6/p
+e ~engmod/fes/6/p/b2 transport-belt 67.5,20.5 S net=engmod/fes/6/p
+e ~engmod/fes/6/p/i0 inserter 66.5,18.5 W net=engmod/fes/6/p
+e ~engmod/fes/7/o/b0 transport-belt 61.5,17.5 N net=engmod/fes/7/o
+e ~engmod/fes/7/o/b1 transport-belt 61.5,16.5 N net=engmod/fes/7/o
+e ~engmod/fes/7/o/b2 transport-belt 61.5,15.5 N net=engmod/fes/7/o
+e ~engmod/fes/7/o/i0 inserter 62.5,17.5 W net=engmod/fes/7/o
+e ~engmod/fes/7/p/b0 transport-belt 67.5,15.5 S net=engmod/fes/7/p
+e ~engmod/fes/7/p/b1 transport-belt 67.5,16.5 S net=engmod/fes/7/p
+e ~engmod/fes/7/p/b2 transport-belt 67.5,17.5 S net=engmod/fes/7/p
+e ~engmod/fes/7/p/i0 inserter 66.5,15.5 W net=engmod/fes/7/p
+e ~engmod/fs/b0 fast-transport-belt 67.5,42.5 W net=engmod/fs
+e ~engmod/fs/b1 fast-transport-belt 66.5,42.5 W net=engmod/fs
+e ~engmod/fs/b2 fast-transport-belt 59.5,42.5 N net=engmod/fs
+e ~engmod/fs/b3 fast-transport-belt 59.5,41.5 N net=engmod/fs
+e ~engmod/fs/b4 fast-transport-belt 59.5,40.5 N net=engmod/fs
+e ~engmod/fs/b5 fast-transport-belt 59.5,39.5 W net=engmod/fs
+e ~engmod/fs/b6 fast-transport-belt 52.5,39.5 W net=engmod/fs
+e ~engmod/fs/b7 fast-transport-belt 51.5,39.5 N net=engmod/fs
+e ~engmod/fs/u0 fast-underground-belt 67.5,39.5 S net=engmod/fs ug=in
+e ~engmod/fs/u1 fast-underground-belt 67.5,41.5 S net=engmod/fs ug=out
+e ~engmod/fs/u2 fast-underground-belt 65.5,42.5 W net=engmod/fs ug=in
+e ~engmod/fs/u3 fast-underground-belt 60.5,42.5 W net=engmod/fs ug=out
+e ~engmod/fs/u4 fast-underground-belt 58.5,39.5 W net=engmod/fs ug=in
+e ~engmod/fs/u5 fast-underground-belt 53.5,39.5 W net=engmod/fs ug=out
+e ~engmod/gear/0/o/b0 transport-belt 47.5,35.5 S net=engmod/gear/0/o
+e ~engmod/gear/0/o/b1 transport-belt 47.5,36.5 S net=engmod/gear/0/o
+e ~engmod/gear/0/o/b2 transport-belt 47.5,37.5 S net=engmod/gear/0/o
+e ~engmod/gear/0/o/b3 transport-belt 47.5,38.5 S net=engmod/gear/0/o
 e ~engmod/gear/0/o/i0 long-handed-inserter 45.5,35.5 W net=engmod/gear/0/o
-e ~engmod/gear/0/x/b0 express-transport-belt 40.5,38.5 N net=engmod/gear/0/x
-e ~engmod/gear/0/x/b1 express-transport-belt 40.5,37.5 N net=engmod/gear/0/x
-e ~engmod/gear/0/x/b2 express-transport-belt 40.5,36.5 N net=engmod/gear/0/x
-e ~engmod/gear/0/x/b3 express-transport-belt 40.5,35.5 N net=engmod/gear/0/x
-e ~engmod/gear/0/x/i0 bulk-inserter 41.5,37.5 W net=engmod/gear/0/x
-e ~engmod/pipe/0/o/b0 express-transport-belt 36.5,35.5 S net=engmod/pipe/0/o
-e ~engmod/pipe/0/o/b1 express-transport-belt 36.5,36.5 S net=engmod/pipe/0/o
-e ~engmod/pipe/0/o/b2 express-transport-belt 36.5,37.5 S net=engmod/pipe/0/o
-e ~engmod/pipe/0/o/b3 express-transport-belt 36.5,38.5 S net=engmod/pipe/0/o
+e ~engmod/gear/0/x/b0 transport-belt 40.5,38.5 N net=engmod/gear/0/x
+e ~engmod/gear/0/x/b1 transport-belt 40.5,37.5 N net=engmod/gear/0/x
+e ~engmod/gear/0/x/b2 transport-belt 40.5,36.5 N net=engmod/gear/0/x
+e ~engmod/gear/0/x/b3 transport-belt 40.5,35.5 N net=engmod/gear/0/x
+e ~engmod/gear/0/x/i0 fast-inserter 41.5,37.5 W net=engmod/gear/0/x
+e ~engmod/pipe/0/o/b0 transport-belt 36.5,35.5 S net=engmod/pipe/0/o
+e ~engmod/pipe/0/o/b1 transport-belt 36.5,36.5 S net=engmod/pipe/0/o
+e ~engmod/pipe/0/o/b2 transport-belt 36.5,37.5 S net=engmod/pipe/0/o
+e ~engmod/pipe/0/o/b3 transport-belt 36.5,38.5 S net=engmod/pipe/0/o
 e ~engmod/pipe/0/o/i0 long-handed-inserter 34.5,35.5 W net=engmod/pipe/0/o
-e ~engmod/pipe/0/x/b0 express-transport-belt 29.5,38.5 N net=engmod/pipe/0/x
-e ~engmod/pipe/0/x/b1 express-transport-belt 29.5,37.5 N net=engmod/pipe/0/x
-e ~engmod/pipe/0/x/b2 express-transport-belt 29.5,36.5 N net=engmod/pipe/0/x
-e ~engmod/pipe/0/x/b3 express-transport-belt 29.5,35.5 N net=engmod/pipe/0/x
-e ~engmod/pipe/0/x/i0 bulk-inserter 30.5,37.5 W net=engmod/pipe/0/x
-e ~engmod/pipes/b0 express-transport-belt 36.5,39.5 S net=engmod/pipes
-e ~engmod/pipes/b1 express-transport-belt 36.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b2 express-transport-belt 35.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b3 express-transport-belt 34.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b4 express-transport-belt 33.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b5 express-transport-belt 32.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b6 express-transport-belt 31.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b7 express-transport-belt 30.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b8 express-transport-belt 29.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b9 express-transport-belt 28.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b10 express-transport-belt 27.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b11 express-transport-belt 26.5,40.5 W net=engmod/pipes
-e ~engmod/pipes/b12 express-transport-belt 24.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b13 express-transport-belt 23.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b14 express-transport-belt 22.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b15 express-transport-belt 21.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b16 express-transport-belt 20.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b17 express-transport-belt 19.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b18 express-transport-belt 18.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b19 express-transport-belt 17.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b20 express-transport-belt 16.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b21 express-transport-belt 15.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b22 express-transport-belt 14.5,41.5 W net=engmod/pipes
-e ~engmod/pipes/b23 express-transport-belt 13.5,41.5 N net=engmod/pipes
-e ~engmod/pipes/b24 express-transport-belt 13.5,40.5 N net=engmod/pipes
-e ~engmod/pipes/b25 express-transport-belt 13.5,39.5 N net=engmod/pipes
-e ~engmod/pipes/b26 express-transport-belt 24.5,40.5 N net=engmod/pipes
-e ~engmod/pipes/b27 express-transport-belt 24.5,39.5 N net=engmod/pipes
-e ~engmod/pipes/s0 express-splitter 25.5,41 W net=engmod/pipes
-e ~engmod/st/0/o/b0 express-transport-belt 51.5,38.5 N net=engmod/st/0/o
-e ~engmod/st/0/o/b1 express-transport-belt 51.5,37.5 N net=engmod/st/0/o
-e ~engmod/st/0/o/b2 express-transport-belt 51.5,36.5 N net=engmod/st/0/o
-e ~engmod/st/0/o/i0 bulk-inserter 52.5,38.5 W net=engmod/st/0/o
-e ~engmod/st/0/p/b0 express-transport-belt 57.5,36.5 S net=engmod/st/0/p
-e ~engmod/st/0/p/b1 express-transport-belt 57.5,37.5 S net=engmod/st/0/p
-e ~engmod/st/0/p/b2 express-transport-belt 57.5,38.5 S net=engmod/st/0/p
-e ~engmod/st/0/p/i0 bulk-inserter 56.5,36.5 W net=engmod/st/0/p
-e ~engmod/st/1/o/b0 express-transport-belt 51.5,35.5 N net=engmod/st/1/o
-e ~engmod/st/1/o/b1 express-transport-belt 51.5,34.5 N net=engmod/st/1/o
-e ~engmod/st/1/o/b2 express-transport-belt 51.5,33.5 N net=engmod/st/1/o
-e ~engmod/st/1/o/i0 bulk-inserter 52.5,35.5 W net=engmod/st/1/o
-e ~engmod/st/1/p/b0 express-transport-belt 57.5,33.5 S net=engmod/st/1/p
-e ~engmod/st/1/p/b1 express-transport-belt 57.5,34.5 S net=engmod/st/1/p
-e ~engmod/st/1/p/b2 express-transport-belt 57.5,35.5 S net=engmod/st/1/p
-e ~engmod/st/1/p/i0 bulk-inserter 56.5,33.5 W net=engmod/st/1/p
-e ~engmod/st/2/o/b0 express-transport-belt 51.5,32.5 N net=engmod/st/2/o
-e ~engmod/st/2/o/b1 express-transport-belt 51.5,31.5 N net=engmod/st/2/o
-e ~engmod/st/2/o/b2 express-transport-belt 51.5,30.5 N net=engmod/st/2/o
-e ~engmod/st/2/o/i0 bulk-inserter 52.5,32.5 W net=engmod/st/2/o
-e ~engmod/st/2/p/b0 express-transport-belt 57.5,30.5 S net=engmod/st/2/p
-e ~engmod/st/2/p/b1 express-transport-belt 57.5,31.5 S net=engmod/st/2/p
-e ~engmod/st/2/p/b2 express-transport-belt 57.5,32.5 S net=engmod/st/2/p
-e ~engmod/st/2/p/i0 bulk-inserter 56.5,30.5 W net=engmod/st/2/p
-e ~engmod/st/3/o/b0 express-transport-belt 51.5,29.5 N net=engmod/st/3/o
-e ~engmod/st/3/o/b1 express-transport-belt 51.5,28.5 N net=engmod/st/3/o
-e ~engmod/st/3/o/b2 express-transport-belt 51.5,27.5 N net=engmod/st/3/o
-e ~engmod/st/3/o/i0 bulk-inserter 52.5,29.5 W net=engmod/st/3/o
-e ~engmod/st/3/p/b0 express-transport-belt 57.5,27.5 S net=engmod/st/3/p
-e ~engmod/st/3/p/b1 express-transport-belt 57.5,28.5 S net=engmod/st/3/p
-e ~engmod/st/3/p/b2 express-transport-belt 57.5,29.5 S net=engmod/st/3/p
-e ~engmod/st/3/p/i0 bulk-inserter 56.5,27.5 W net=engmod/st/3/p
-e ~engmod/st/4/o/b0 express-transport-belt 51.5,26.5 N net=engmod/st/4/o
-e ~engmod/st/4/o/b1 express-transport-belt 51.5,25.5 N net=engmod/st/4/o
-e ~engmod/st/4/o/b2 express-transport-belt 51.5,24.5 N net=engmod/st/4/o
-e ~engmod/st/4/o/i0 bulk-inserter 52.5,26.5 W net=engmod/st/4/o
-e ~engmod/st/4/p/b0 express-transport-belt 57.5,24.5 S net=engmod/st/4/p
-e ~engmod/st/4/p/b1 express-transport-belt 57.5,25.5 S net=engmod/st/4/p
-e ~engmod/st/4/p/b2 express-transport-belt 57.5,26.5 S net=engmod/st/4/p
-e ~engmod/st/4/p/i0 bulk-inserter 56.5,24.5 W net=engmod/st/4/p
-e ~engmod/st/5/o/b0 express-transport-belt 51.5,23.5 N net=engmod/st/5/o
-e ~engmod/st/5/o/b1 express-transport-belt 51.5,22.5 N net=engmod/st/5/o
-e ~engmod/st/5/o/b2 express-transport-belt 51.5,21.5 N net=engmod/st/5/o
-e ~engmod/st/5/o/i0 bulk-inserter 52.5,23.5 W net=engmod/st/5/o
-e ~engmod/st/5/p/b0 express-transport-belt 57.5,21.5 S net=engmod/st/5/p
-e ~engmod/st/5/p/b1 express-transport-belt 57.5,22.5 S net=engmod/st/5/p
-e ~engmod/st/5/p/b2 express-transport-belt 57.5,23.5 S net=engmod/st/5/p
-e ~engmod/st/5/p/i0 bulk-inserter 56.5,21.5 W net=engmod/st/5/p
-e ~engmod/st/6/o/b0 express-transport-belt 51.5,20.5 N net=engmod/st/6/o
-e ~engmod/st/6/o/b1 express-transport-belt 51.5,19.5 N net=engmod/st/6/o
-e ~engmod/st/6/o/b2 express-transport-belt 51.5,18.5 N net=engmod/st/6/o
-e ~engmod/st/6/o/i0 bulk-inserter 52.5,20.5 W net=engmod/st/6/o
-e ~engmod/st/6/p/b0 express-transport-belt 57.5,18.5 S net=engmod/st/6/p
-e ~engmod/st/6/p/b1 express-transport-belt 57.5,19.5 S net=engmod/st/6/p
-e ~engmod/st/6/p/b2 express-transport-belt 57.5,20.5 S net=engmod/st/6/p
-e ~engmod/st/6/p/i0 bulk-inserter 56.5,18.5 W net=engmod/st/6/p
-e ~engmod/st/7/o/b0 express-transport-belt 51.5,17.5 N net=engmod/st/7/o
-e ~engmod/st/7/o/b1 express-transport-belt 51.5,16.5 N net=engmod/st/7/o
-e ~engmod/st/7/o/b2 express-transport-belt 51.5,15.5 N net=engmod/st/7/o
-e ~engmod/st/7/o/i0 bulk-inserter 52.5,17.5 W net=engmod/st/7/o
-e ~engmod/st/7/p/b0 express-transport-belt 57.5,15.5 S net=engmod/st/7/p
-e ~engmod/st/7/p/b1 express-transport-belt 57.5,16.5 S net=engmod/st/7/p
-e ~engmod/st/7/p/b2 express-transport-belt 57.5,17.5 S net=engmod/st/7/p
-e ~engmod/st/7/p/i0 bulk-inserter 56.5,15.5 W net=engmod/st/7/p
-e ~engmod/st/8/o/b0 express-transport-belt 51.5,14.5 N net=engmod/st/8/o
-e ~engmod/st/8/o/b1 express-transport-belt 51.5,13.5 N net=engmod/st/8/o
-e ~engmod/st/8/o/b2 express-transport-belt 51.5,12.5 N net=engmod/st/8/o
-e ~engmod/st/8/o/i0 bulk-inserter 52.5,14.5 W net=engmod/st/8/o
-e ~engmod/st/8/p/b0 express-transport-belt 57.5,12.5 S net=engmod/st/8/p
-e ~engmod/st/8/p/b1 express-transport-belt 57.5,13.5 S net=engmod/st/8/p
-e ~engmod/st/8/p/b2 express-transport-belt 57.5,14.5 S net=engmod/st/8/p
-e ~engmod/st/8/p/i0 bulk-inserter 56.5,12.5 W net=engmod/st/8/p
-e ~engmod/steel|engmod/gears/b0 express-transport-belt 38.5,40.5 N net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b1 express-transport-belt 38.5,39.5 W net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b2 express-transport-belt 20.5,39.5 W net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b3 express-transport-belt 18.5,40.5 W net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b4 express-transport-belt 17.5,40.5 W net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b5 express-transport-belt 16.5,40.5 W net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b6 express-transport-belt 15.5,40.5 W net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b7 express-transport-belt 8.5,40.5 W net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b8 express-transport-belt 7.5,40.5 N net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b9 express-transport-belt 7.5,39.5 N net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/b10 express-transport-belt 18.5,39.5 N net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/lb0 express-transport-belt 57.5,39.5 S net=engmod/steel
-e ~engmod/steel|engmod/gears/lb1 express-transport-belt 57.5,40.5 S net=engmod/steel
-e ~engmod/steel|engmod/gears/lb2 express-transport-belt 57.5,41.5 S net=engmod/steel
-e ~engmod/steel|engmod/gears/lb3 express-transport-belt 57.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb4 express-transport-belt 56.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb5 express-transport-belt 55.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb6 express-transport-belt 54.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb7 express-transport-belt 53.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb8 express-transport-belt 52.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb9 express-transport-belt 51.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb10 express-transport-belt 50.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb11 express-transport-belt 49.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb12 express-transport-belt 48.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb13 express-transport-belt 47.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb14 express-transport-belt 46.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb15 express-transport-belt 45.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb16 express-transport-belt 44.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb17 express-transport-belt 43.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb18 express-transport-belt 42.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb19 express-transport-belt 41.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb20 express-transport-belt 40.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb21 express-transport-belt 39.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb22 express-transport-belt 38.5,42.5 W net=engmod/steel
-e ~engmod/steel|engmod/gears/lb23 express-transport-belt 37.5,42.5 N net=engmod/steel
-e ~engmod/steel|engmod/gears/lb24 express-transport-belt 37.5,41.5 N net=engmod/steel
-e ~engmod/steel|engmod/gears/lb25 express-transport-belt 37.5,40.5 E net=engmod/steel
-e ~engmod/steel|engmod/gears/rb0 express-transport-belt 47.5,39.5 S net=engmod/gears
-e ~engmod/steel|engmod/gears/rb1 express-transport-belt 47.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/rb2 express-transport-belt 46.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/rb3 express-transport-belt 45.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/rb4 express-transport-belt 44.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/rb5 express-transport-belt 43.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/rb6 express-transport-belt 42.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/rb7 express-transport-belt 41.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/rb8 express-transport-belt 40.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/rb9 express-transport-belt 39.5,40.5 W net=engmod/gears
-e ~engmod/steel|engmod/gears/s0 express-splitter 19.5,40 W net=engmod/steel|engmod/gears
-e ~engmod/steel|engmod/gears/u0 express-underground-belt 37.5,39.5 W net=engmod/steel|engmod/gears ug=in
-e ~engmod/steel|engmod/gears/u1 express-underground-belt 32.5,39.5 W net=engmod/steel|engmod/gears ug=out
-e ~engmod/steel|engmod/gears/u2 express-underground-belt 31.5,39.5 W net=engmod/steel|engmod/gears ug=in
-e ~engmod/steel|engmod/gears/u3 express-underground-belt 27.5,39.5 W net=engmod/steel|engmod/gears ug=out
-e ~engmod/steel|engmod/gears/u4 express-underground-belt 26.5,39.5 W net=engmod/steel|engmod/gears ug=in
-e ~engmod/steel|engmod/gears/u5 express-underground-belt 21.5,39.5 W net=engmod/steel|engmod/gears ug=out
-e ~engmod/steel|engmod/gears/u6 express-underground-belt 14.5,40.5 W net=engmod/steel|engmod/gears ug=in
-e ~engmod/steel|engmod/gears/u7 express-underground-belt 9.5,40.5 W net=engmod/steel|engmod/gears ug=out
+e ~engmod/pipe/0/o/i1 long-handed-inserter 34.5,36.5 W net=engmod/pipe/0/o
+e ~engmod/pipe/0/x/b0 transport-belt 29.5,38.5 N net=engmod/pipe/0/x
+e ~engmod/pipe/0/x/b1 transport-belt 29.5,37.5 N net=engmod/pipe/0/x
+e ~engmod/pipe/0/x/b2 transport-belt 29.5,36.5 N net=engmod/pipe/0/x
+e ~engmod/pipe/0/x/b3 transport-belt 29.5,35.5 N net=engmod/pipe/0/x
+e ~engmod/pipe/0/x/i0 fast-inserter 30.5,37.5 W net=engmod/pipe/0/x
+e ~engmod/pipes/b0 transport-belt 36.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b1 transport-belt 35.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b2 transport-belt 34.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b3 transport-belt 33.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b4 transport-belt 32.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b5 transport-belt 31.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b6 transport-belt 30.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b7 transport-belt 29.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b8 transport-belt 28.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b9 transport-belt 26.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b10 transport-belt 25.5,42.5 W net=engmod/pipes
+e ~engmod/pipes/b11 transport-belt 24.5,42.5 N net=engmod/pipes
+e ~engmod/pipes/b12 transport-belt 20.5,43.5 W net=engmod/pipes
+e ~engmod/pipes/b13 transport-belt 19.5,43.5 W net=engmod/pipes
+e ~engmod/pipes/b14 transport-belt 12.5,43.5 N net=engmod/pipes
+e ~engmod/pipes/b15 transport-belt 12.5,39.5 E net=engmod/pipes
+e ~engmod/pipes/b16 transport-belt 13.5,39.5 N net=engmod/pipes
+e ~engmod/pipes/s0 splitter 27.5,43 W net=engmod/pipes
+e ~engmod/pipes/u0 underground-belt 36.5,39.5 S net=engmod/pipes ug=in
+e ~engmod/pipes/u1 underground-belt 36.5,41.5 S net=engmod/pipes ug=out
+e ~engmod/pipes/u2 underground-belt 24.5,41.5 N net=engmod/pipes ug=in
+e ~engmod/pipes/u3 underground-belt 24.5,39.5 N net=engmod/pipes ug=out
+e ~engmod/pipes/u4 underground-belt 26.5,43.5 W net=engmod/pipes ug=in
+e ~engmod/pipes/u5 underground-belt 21.5,43.5 W net=engmod/pipes ug=out
+e ~engmod/pipes/u6 underground-belt 18.5,43.5 W net=engmod/pipes ug=in
+e ~engmod/pipes/u7 underground-belt 13.5,43.5 W net=engmod/pipes ug=out
+e ~engmod/pipes/u8 underground-belt 12.5,42.5 N net=engmod/pipes ug=in
+e ~engmod/pipes/u9 underground-belt 12.5,40.5 N net=engmod/pipes ug=out
+e ~engmod/st/0/o/b0 fast-transport-belt 51.5,38.5 N net=engmod/st/0/o
+e ~engmod/st/0/o/b1 fast-transport-belt 51.5,37.5 N net=engmod/st/0/o
+e ~engmod/st/0/o/b2 fast-transport-belt 51.5,36.5 N net=engmod/st/0/o
+e ~engmod/st/0/o/i0 inserter 52.5,38.5 W net=engmod/st/0/o
+e ~engmod/st/0/p/b0 transport-belt 57.5,36.5 S net=engmod/st/0/p
+e ~engmod/st/0/p/b1 transport-belt 57.5,37.5 S net=engmod/st/0/p
+e ~engmod/st/0/p/b2 transport-belt 57.5,38.5 S net=engmod/st/0/p
+e ~engmod/st/0/p/i0 inserter 56.5,36.5 W net=engmod/st/0/p
+e ~engmod/st/1/o/b0 fast-transport-belt 51.5,35.5 N net=engmod/st/1/o
+e ~engmod/st/1/o/b1 fast-transport-belt 51.5,34.5 N net=engmod/st/1/o
+e ~engmod/st/1/o/b2 fast-transport-belt 51.5,33.5 N net=engmod/st/1/o
+e ~engmod/st/1/o/i0 inserter 52.5,35.5 W net=engmod/st/1/o
+e ~engmod/st/1/p/b0 transport-belt 57.5,33.5 S net=engmod/st/1/p
+e ~engmod/st/1/p/b1 transport-belt 57.5,34.5 S net=engmod/st/1/p
+e ~engmod/st/1/p/b2 transport-belt 57.5,35.5 S net=engmod/st/1/p
+e ~engmod/st/1/p/i0 inserter 56.5,33.5 W net=engmod/st/1/p
+e ~engmod/st/2/o/b0 fast-transport-belt 51.5,32.5 N net=engmod/st/2/o
+e ~engmod/st/2/o/b1 fast-transport-belt 51.5,31.5 N net=engmod/st/2/o
+e ~engmod/st/2/o/b2 fast-transport-belt 51.5,30.5 N net=engmod/st/2/o
+e ~engmod/st/2/o/i0 inserter 52.5,32.5 W net=engmod/st/2/o
+e ~engmod/st/2/p/b0 transport-belt 57.5,30.5 S net=engmod/st/2/p
+e ~engmod/st/2/p/b1 transport-belt 57.5,31.5 S net=engmod/st/2/p
+e ~engmod/st/2/p/b2 transport-belt 57.5,32.5 S net=engmod/st/2/p
+e ~engmod/st/2/p/i0 inserter 56.5,30.5 W net=engmod/st/2/p
+e ~engmod/st/3/o/b0 fast-transport-belt 51.5,29.5 N net=engmod/st/3/o
+e ~engmod/st/3/o/b1 fast-transport-belt 51.5,28.5 N net=engmod/st/3/o
+e ~engmod/st/3/o/b2 fast-transport-belt 51.5,27.5 N net=engmod/st/3/o
+e ~engmod/st/3/o/i0 inserter 52.5,29.5 W net=engmod/st/3/o
+e ~engmod/st/3/p/b0 transport-belt 57.5,27.5 S net=engmod/st/3/p
+e ~engmod/st/3/p/b1 transport-belt 57.5,28.5 S net=engmod/st/3/p
+e ~engmod/st/3/p/b2 transport-belt 57.5,29.5 S net=engmod/st/3/p
+e ~engmod/st/3/p/i0 inserter 56.5,27.5 W net=engmod/st/3/p
+e ~engmod/st/4/o/b0 fast-transport-belt 51.5,26.5 N net=engmod/st/4/o
+e ~engmod/st/4/o/b1 transport-belt 51.5,25.5 N net=engmod/st/4/o
+e ~engmod/st/4/o/b2 transport-belt 51.5,24.5 N net=engmod/st/4/o
+e ~engmod/st/4/o/i0 inserter 52.5,26.5 W net=engmod/st/4/o
+e ~engmod/st/4/p/b0 transport-belt 57.5,24.5 S net=engmod/st/4/p
+e ~engmod/st/4/p/b1 transport-belt 57.5,25.5 S net=engmod/st/4/p
+e ~engmod/st/4/p/b2 transport-belt 57.5,26.5 S net=engmod/st/4/p
+e ~engmod/st/4/p/i0 inserter 56.5,24.5 W net=engmod/st/4/p
+e ~engmod/st/5/o/b0 transport-belt 51.5,23.5 N net=engmod/st/5/o
+e ~engmod/st/5/o/b1 transport-belt 51.5,22.5 N net=engmod/st/5/o
+e ~engmod/st/5/o/b2 transport-belt 51.5,21.5 N net=engmod/st/5/o
+e ~engmod/st/5/o/i0 inserter 52.5,23.5 W net=engmod/st/5/o
+e ~engmod/st/5/p/b0 transport-belt 57.5,21.5 S net=engmod/st/5/p
+e ~engmod/st/5/p/b1 transport-belt 57.5,22.5 S net=engmod/st/5/p
+e ~engmod/st/5/p/b2 transport-belt 57.5,23.5 S net=engmod/st/5/p
+e ~engmod/st/5/p/i0 inserter 56.5,21.5 W net=engmod/st/5/p
+e ~engmod/st/6/o/b0 transport-belt 51.5,20.5 N net=engmod/st/6/o
+e ~engmod/st/6/o/b1 transport-belt 51.5,19.5 N net=engmod/st/6/o
+e ~engmod/st/6/o/b2 transport-belt 51.5,18.5 N net=engmod/st/6/o
+e ~engmod/st/6/o/i0 inserter 52.5,20.5 W net=engmod/st/6/o
+e ~engmod/st/6/p/b0 transport-belt 57.5,18.5 S net=engmod/st/6/p
+e ~engmod/st/6/p/b1 transport-belt 57.5,19.5 S net=engmod/st/6/p
+e ~engmod/st/6/p/b2 transport-belt 57.5,20.5 S net=engmod/st/6/p
+e ~engmod/st/6/p/i0 inserter 56.5,18.5 W net=engmod/st/6/p
+e ~engmod/st/7/o/b0 transport-belt 51.5,17.5 N net=engmod/st/7/o
+e ~engmod/st/7/o/b1 transport-belt 51.5,16.5 N net=engmod/st/7/o
+e ~engmod/st/7/o/b2 transport-belt 51.5,15.5 N net=engmod/st/7/o
+e ~engmod/st/7/o/i0 inserter 52.5,17.5 W net=engmod/st/7/o
+e ~engmod/st/7/p/b0 transport-belt 57.5,15.5 S net=engmod/st/7/p
+e ~engmod/st/7/p/b1 transport-belt 57.5,16.5 S net=engmod/st/7/p
+e ~engmod/st/7/p/b2 transport-belt 57.5,17.5 S net=engmod/st/7/p
+e ~engmod/st/7/p/i0 inserter 56.5,15.5 W net=engmod/st/7/p
+e ~engmod/st/8/o/b0 transport-belt 51.5,14.5 N net=engmod/st/8/o
+e ~engmod/st/8/o/b1 transport-belt 51.5,13.5 N net=engmod/st/8/o
+e ~engmod/st/8/o/b2 transport-belt 51.5,12.5 N net=engmod/st/8/o
+e ~engmod/st/8/o/i0 inserter 52.5,14.5 W net=engmod/st/8/o
+e ~engmod/st/8/p/b0 transport-belt 57.5,12.5 S net=engmod/st/8/p
+e ~engmod/st/8/p/b1 transport-belt 57.5,13.5 S net=engmod/st/8/p
+e ~engmod/st/8/p/b2 transport-belt 57.5,14.5 S net=engmod/st/8/p
+e ~engmod/st/8/p/i0 inserter 56.5,12.5 W net=engmod/st/8/p
+e ~engmod/steel|engmod/gears/b0 transport-belt 47.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b1 transport-belt 46.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b2 transport-belt 45.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b3 transport-belt 44.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b4 transport-belt 43.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b5 transport-belt 36.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b6 transport-belt 35.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b7 transport-belt 34.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b8 transport-belt 33.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b9 transport-belt 32.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b10 transport-belt 31.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b11 transport-belt 30.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b12 transport-belt 29.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b13 transport-belt 28.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b14 transport-belt 27.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b15 transport-belt 26.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b16 transport-belt 25.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b17 transport-belt 24.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b18 transport-belt 23.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b19 transport-belt 22.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b20 transport-belt 21.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b21 transport-belt 20.5,40.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b22 transport-belt 18.5,40.5 N net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b23 transport-belt 18.5,39.5 N net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b24 transport-belt 18.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b25 transport-belt 17.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b26 transport-belt 16.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b27 transport-belt 15.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b28 transport-belt 14.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b29 transport-belt 13.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b30 transport-belt 12.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b31 transport-belt 11.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b32 transport-belt 10.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b33 transport-belt 9.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b34 transport-belt 8.5,41.5 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b35 transport-belt 7.5,41.5 N net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b36 transport-belt 7.5,40.5 N net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/b37 transport-belt 7.5,39.5 N net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/lb0 transport-belt 57.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb1 transport-belt 56.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb2 transport-belt 55.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb3 transport-belt 54.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb4 transport-belt 53.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb5 transport-belt 52.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb6 transport-belt 51.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb7 transport-belt 50.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb8 transport-belt 49.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb9 transport-belt 48.5,42.5 W net=engmod/steel
+e ~engmod/steel|engmod/gears/lb10 transport-belt 47.5,42.5 N net=engmod/steel
+e ~engmod/steel|engmod/gears/lb11 transport-belt 47.5,41.5 N net=engmod/steel
+e ~engmod/steel|engmod/gears/lu0 underground-belt 57.5,39.5 S net=engmod/steel ug=in
+e ~engmod/steel|engmod/gears/lu1 underground-belt 57.5,41.5 S net=engmod/steel ug=out
+e ~engmod/steel|engmod/gears/rb0 transport-belt 47.5,39.5 S net=engmod/gears
+e ~engmod/steel|engmod/gears/s0 splitter 19.5,41 W net=engmod/steel|engmod/gears
+e ~engmod/steel|engmod/gears/u0 underground-belt 42.5,40.5 W net=engmod/steel|engmod/gears ug=in
+e ~engmod/steel|engmod/gears/u1 underground-belt 37.5,40.5 W net=engmod/steel|engmod/gears ug=out

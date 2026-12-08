@@ -9,12 +9,12 @@ import RedMod from "redmod.fk"
 import EngMod from "engmod.fk"
 
 module BluChain size 170x60 {
-  port cu_in     : in  copper-ore | copper-ore @s3 rate=9.9307/s
-  port fe_in     : in  iron-ore | iron-ore     @s13 rate=19.4984/s
-  port gas_in    : in  petroleum-gas           @s29 rate=52.8945/s
-  port coal_in   : in  coal                    @s35 rate=2.6447/s
-  port blu       : out chemical-science-pack   @s78 rate=3.199/s
-  port sulfur_in : in  sulfur | sulfur         @s100 rate=1.2899/s
+  port cu_in     : in  copper-ore | copper-ore @s3 rate=9.2819/s
+  port fe_in     : in  iron-ore | iron-ore     @s13 rate=18.2245/s
+  port gas_in    : in  petroleum-gas           @s29 rate=49.4387/s
+  port coal_in   : in  coal                    @s35 rate=2.4719/s
+  port blu       : out chemical-science-pack   @s78 rate=2.99/s
+  port sulfur_in : in  sulfur | sulfur         @s100 rate=1.2056/s
 
   rm = RedMod @(0, 0)
   b1 = Stack<cell=Asm3B, n=6, recipe=chemical-science-pack, a=engine-unit, b=advanced-circuit, c=sulfur, out=chemical-science-pack> @(74, 12)

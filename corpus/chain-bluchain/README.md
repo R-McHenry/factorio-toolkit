@@ -4,37 +4,39 @@ A megabase chain from lab-session, copied as the lab built it: `lab-session/fk-r
 
 ## Rates
 
-Product: chemical-science-pack, 3.199/s. **Lowered from the plan's 4.1666/s (Rory 12-08).** The plan's figure: half of bay-blubay's 8.3333/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 2 BLUE bay(s): 8.3333/s a bay, 4.1666/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.1667 rounded). This design's 12 last machines make 3.199/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 10.25 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
+Product: chemical-science-pack, 2.99/s. **Lowered from the plan's 4.1666/s (Rory 12-08).** The plan's figure: half of bay-blubay's 8.3333/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 2 BLUE bay(s): 8.3333/s a bay, 4.1666/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.1667 rounded). This design's 12 last machines make 3.199/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 10.25 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle measured** on round 3 of `corpus/ROUNDS.json`: blu 2.99/s of 3.199 on round 3; the ask is 2.99/s.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('chemical-science-pack', 3.199/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: sulfur, petroleum-gas. Raw inputs:
+**Layout:** the toolkit's own build of round 3 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
 
-- coal: 2.6447/s
-- copper-ore: 9.9307/s
-- iron-ore: 19.4984/s
-- petroleum-gas: 52.8945/s
-- sulfur: 1.2899/s
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('chemical-science-pack', 2.99/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: sulfur, petroleum-gas. Raw inputs:
+
+- coal: 2.4719/s
+- copper-ore: 9.2819/s
+- iron-ore: 18.2245/s
+- petroleum-gas: 49.4387/s
+- sulfur: 1.2056/s
 
 - plan note: pipe: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 - plan note: oil: petroleum-gas is a raw input here, its refineries and crude oil not planned
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| bluchain/blu | consumer | chemical-science-pack | 3.199 | 3.199 |
-| bluchain/fe_in | driver | iron-ore | 19.4984 | the plan's 19.4984/s |
-| bluchain/cu_in | driver | copper-ore | 9.9307 | the plan's 9.9307/s |
-| bluchain/coal_in | driver | coal | 2.6447 | the plan's 2.6447/s |
-| bluchain/gas_in | driver | petroleum-gas | 52.8945 | the plan's 52.8945/s |
-| bluchain/sulfur_in | driver | sulfur | 1.2899 | the plan's 1.2899/s |
+| bluchain/blu | consumer | chemical-science-pack | 2.99 | 2.99 |
+| bluchain/fe_in | driver | iron-ore | 18.2245 | the plan's 18.2245/s |
+| bluchain/cu_in | driver | copper-ore | 9.2819 | the plan's 9.2819/s |
+| bluchain/coal_in | driver | coal | 2.4719 | the plan's 2.4719/s |
+| bluchain/gas_in | driver | petroleum-gas | 49.4387 | the plan's 49.4387/s |
+| bluchain/sulfur_in | driver | sulfur | 1.2056 | the plan's 1.2056/s |
 
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `BluChain` in this entry's copy of `bluchain.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port blu       : out chemical-science-pack   @s78 rate=3.199/s
-port fe_in     : in  iron-ore | iron-ore     @s13 rate=19.4984/s
-port cu_in     : in  copper-ore | copper-ore @s3 rate=9.9307/s
-port coal_in   : in  coal                    @s35 rate=2.6447/s
-port gas_in    : in  petroleum-gas           @s29 rate=52.8945/s
-port sulfur_in : in  sulfur | sulfur         @s100 rate=1.2899/s
+port blu       : out chemical-science-pack   @s78 rate=2.99/s
+port fe_in     : in  iron-ore | iron-ore     @s13 rate=18.2245/s
+port cu_in     : in  copper-ore | copper-ore @s3 rate=9.2819/s
+port coal_in   : in  coal                    @s35 rate=2.4719/s
+port gas_in    : in  petroleum-gas           @s29 rate=49.4387/s
+port sulfur_in : in  sulfur | sulfur         @s100 rate=1.2056/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

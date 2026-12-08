@@ -1,12 +1,12 @@
 {
  "design": "bay-efbay",
  "source": "lab-session/fk-run/lab/bay_efbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md section 1's table: EF 2.2/s a bay (to the hub); inputs by fkcore.plan.plan('electric-furnace', 0.95, asm3, electric furnace, prod2, raw=['petroleum-gas'])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md section 1's table: EF 2.2/s a bay (to the hub); inputs by fkcore.plan.plan('electric-furnace', 0.73, asm3, electric furnace, prod2, raw=['petroleum-gas'])",
  "nets": {
   "product": {
    "item": "electric-furnace",
    "reach": "reach",
-   "total": 0.95
+   "total": 0.73
   }
  },
  "ends": {
@@ -14,69 +14,69 @@
    "role": "consumer",
    "net": "product",
    "item": "electric-furnace",
-   "rate": 0.95
+   "rate": 0.73
   },
   "bay_efbay/s0n": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 1.6232,
+   "rate": 1.2473,
    "stated": false
   },
   "bay_efbay/s0s": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 1.6232,
+   "rate": 1.2473,
    "stated": false
   },
   "bay_efbay/s1n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 6.0948,
+   "rate": 4.6834,
    "stated": false
   },
   "bay_efbay/s1s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 6.0948,
+   "rate": 4.6834,
    "stated": false
   },
   "bay_efbay/s2n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 21.6916,
+   "rate": 16.6683,
    "stated": false
   },
   "bay_efbay/s2s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 21.6916,
+   "rate": 16.6683,
    "stated": false
   },
   "bay_efbay/s3n": {
    "role": "driver",
    "net": "stone",
    "item": "stone",
-   "rate": 8.4821,
+   "rate": 6.5179,
    "stated": false
   },
   "bay_efbay/s3s": {
    "role": "driver",
    "net": "stone",
    "item": "stone",
-   "rate": 8.4821,
+   "rate": 6.5179,
    "stated": false
   },
   "bay_efbay/f_gas_in": {
    "role": "driver",
    "net": "petroleum-gas",
    "item": "petroleum-gas",
-   "rate": 64.9262,
+   "rate": 49.8907,
    "stated": false
   }
  }

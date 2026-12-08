@@ -339,7 +339,8 @@ class _Asks(unittest.TestCase):
 
 
 class AskTable(_Asks):
-    """SPEC A3 (the table's shape: a figure for each end and a total for each net; that the
+    """SPEC A3, N1 (the table's shape, a row per end with its role, what it attaches to, its
+    item, its ask and its lane; a figure for each end and a total for each net; that the
     router builds to it and the judge grades against it is not held yet,
     docs/notes-spec-steps.md)."""
 

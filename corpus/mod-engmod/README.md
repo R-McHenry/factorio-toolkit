@@ -4,26 +4,28 @@ A megabase mod from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: engine-unit, 2.834/s. **Lowered from the plan's 3.3602/s (Rory 12-08).** The plan's figure: one blue chain's engine-unit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for engine-unit, 3.3602/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half. This design's 9 last machines make 2.834/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.56) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 6.89 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
+Product: engine-unit, 2.4696/s. **Lowered from the plan's 3.3602/s (Rory 12-08).** The plan's figure: one blue chain's engine-unit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for engine-unit, 3.3602/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half. This design's 9 last machines make 2.834/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.56) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 6.89 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle measured** on round 2 of `corpus/ROUNDS.json`: eng_a 1.21/s of 1.5744 on round 2; eng_b met there and keeps 1.2596; the ask is 2.4696/s.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('engine-unit', 2.834/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: ores only. Raw inputs:
+**Layout:** the toolkit's own build of round 2 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
 
-- iron-ore: 16.4824/s
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('engine-unit', 2.4696/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: ores only. Raw inputs:
+
+- iron-ore: 14.3631/s
 
 - plan note: pipe: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| engmod/eng_a | consumer | engine-unit | 1.5744 | 2.834 x 0.555556 |
-| engmod/eng_b | consumer | engine-unit | 1.2596 | 2.834 x 0.444444 |
-| engmod/fe_in | driver | iron-ore | 16.4824 | the plan's 16.4824/s |
+| engmod/eng_a | consumer | engine-unit | 1.21 | 2.4696 x 0.489958 |
+| engmod/eng_b | consumer | engine-unit | 1.2596 | 2.4696 x 0.510042 |
+| engmod/fe_in | driver | iron-ore | 14.3631 | the plan's 14.3631/s |
 
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `EngMod` in this entry's copy of `engmod.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port eng_a : out engine-unit         @s21 rate=1.5744/s
+port eng_a : out engine-unit         @s21 rate=1.21/s
 port eng_b : out engine-unit         @s10 rate=1.2596/s
-port fe_in : in  iron-ore | iron-ore @s57 rate=16.4824/s
+port fe_in : in  iron-ore | iron-ore @s57 rate=14.3631/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.
