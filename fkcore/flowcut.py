@@ -365,6 +365,25 @@ def design_asks(flat, rr, net, item, cat=None):
     left; the design asks nothing of the carriers into it)."""
     if cat is not None and cat.is_fluid(item):
         return []                            # pipes: the flow judge does not model them
+    rows = routed.table_rows(rr.model)
+    if rows is not None:
+        # SPEC A3: the table's row is the ask; an end with no figure is owed no rate. An end
+        # of several nets of one item is asked their rows together (the solve has one node)
+        out = []
+        for k, i in flat.nets[net].consumers:
+            if i != item or flat.machines[k].extra.get("port"):
+                continue
+            rate = rows.get((net, k, "consumer", item))
+            if rate is None:
+                continue
+            rate *= routed.table_scale(rr.model, net, item)
+            got = routed._took(rr, k, item, False)
+            mine = [v or 0.0 for (n, e, role, it), v in rows.items()
+                    if (e, role, it) == (k, "consumer", item)]
+            if len(mine) > 1 and sum(mine) > 0:
+                got *= rate / sum(mine)
+            out.append((k, rate, got))
+        return out
     spill = routed.overflow(flat, net, item)
     cons = [k for k, i in flat.nets[net].consumers if i == item
             and not flat.machines[k].extra.get("port") and k not in spill]
@@ -530,6 +549,13 @@ def short_rows(flat, rr, checks, cat=None, nets=None):
 # -- one row --------------------------------------------------------------------------------------
 def _source(ctx, net, item):
     flat, rr = ctx.flat, ctx.rr
+    if routed.table_rows(rr.model) is not None:
+        # SPEC A3: what the table's driver rows of the net supply together
+        tot = (getattr(rr.model, "_totals", None) or {}).get((net, item))
+        n = sum(1 for _k, i in flat.nets[net].drivers if i == item)
+        if tot is None or not n:
+            return INF, "no driver"
+        return tot[2], f"{n} driver{'s' if n != 1 else ''} by the ask table"
     total, parts = 0.0, []
     for k, i in flat.nets[net].drivers:
         if i != item:
@@ -1521,11 +1547,25 @@ class UnitJudge:
         """[(net, item)] that get under what they ask (``SLACK``), no classification."""
         return [k for k, a in self.asks.items() if is_short(a, self.got[k])]
 
+    def _port_short(self, key, item, asked, got):
+        """An out-port of the boundary that gets too little. Against the ask table
+        (``routed.table_rows``) a port is one consumer of its net, and the net is short only
+        when its consumers together carry less than its total (SPEC A4; P1 has no split, so
+        another consumer of the net may take what the port was owed)."""
+        if not is_short(asked, got):
+            return False
+        if routed.table_rows(self.rr.model) is None:
+            return True
+        mine = [n for n in (self.nets or self.flat.nets)
+                if (key, item) in self.flat.nets[n].consumers and (n, item) in self.asks]
+        return not mine or any(is_short(self.asks[(n, item)], self.got[(n, item)])
+                               for n in mine)
+
     @property
     def met(self):
         return not self.short_nets() and not any(
-            way == "out" and is_short(a, g) for items in self.ports.values()
-            for way, a, g in items.values())
+            way == "out" and self._port_short(key, item, a, g)
+            for key, items in self.ports.items() for item, (way, a, g) in items.items())
 
     # -- classified -----------------------------------------------------------------------------
     def _classify(self):
@@ -1545,7 +1585,7 @@ class UnitJudge:
         edge = []
         for key, items in self.ports.items():
             for item, (way, asked, got) in items.items():
-                if way != "out" or not is_short(asked, got):
+                if way != "out" or not self._port_short(key, item, asked, got):
                     continue
                 net = next((n for n in (self.nets or flat.nets)
                             if (key, item) in flat.nets[n].consumers), None)
@@ -1666,9 +1706,20 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
             # a port of the boundary that takes the net's items is one of its consumers here,
             # asked what the design asks through it (a module's output net, a feed into a nested
             # unit): the net's rate is the same row the climb and the boundary row read
-            per += [(k, a, g) for k, i in flat.nets[net].consumers if i == item
-                    for way, a, g in [j.ports.get(k, {}).get(item, (None, INF, 0.0))]
-                    if way == "out" and a != INF]
+            rows = routed.table_rows(rr.model)
+            if rows is None:
+                per += [(k, a, g) for k, i in flat.nets[net].consumers if i == item
+                        for way, a, g in [j.ports.get(k, {}).get(item, (None, INF, 0.0))]
+                        if way == "out" and a != INF]
+            else:
+                # the port's row on this net is its ask here (a pair port's two nets each
+                # have a row of their own for an item; one with no figure is owed no rate)
+                scale = routed.table_scale(rr.model, net, item)
+                for k, i in flat.nets[net].consumers:
+                    way, _a, g = j.ports.get(k, {}).get(item, (None, INF, 0.0))
+                    a = routed.table_port_ask(rr.model, flat, net, k, item)
+                    if i == item and way == "out" and a is not None:
+                        per.append((k, a * scale, min(g, a)))
             if per:
                 j.asks[(net, item)] = sum(a for _k, a, _g in per)
                 j.got[(net, item)] = sum(g for _k, _a, g in per)

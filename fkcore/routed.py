@@ -127,10 +127,73 @@ def _fluid_bound(model, key, cat):
     return b is not None and b[0] in ("in", "out") and b[1] is not None and cat.is_fluid(b[1])
 
 
+def table_rows(model):
+    """{(net, end, role, item): items/s | None} of the ask table a model stands for
+    (``route._table_model``: SPEC A3, the router's judge grades against the table), or None
+    for a rate model."""
+    return getattr(model, "_rows", None)
+
+
+def table_scale(model, net, item):
+    """The share of its figure each consumer end of ``net``'s ``item`` is asked when all of
+    them draw at once: 1.0, or the net's total over the sum of their figures where that sum is
+    more (SPEC P1 has no split: two consumers may each be owed the whole supply, and together
+    they are owed the net's total, A4). The one solve of the router's judge is the "together"
+    half of A4; an end alone against the whole net is not run here."""
+    tot = (getattr(model, "_totals", None) or {}).get((net, item))
+    if not tot or tot[0] is None or tot[1] <= tot[0] * (1 + 1e-9) or tot[1] <= 0:
+        return 1.0
+    return tot[0] / tot[1]
+
+
+def table_port_ask(model, flat, net, key, item):
+    """What port ``key`` is asked of ``item`` as a consumer of ``net`` in the one solve of the
+    router's judge: its row's figure, less what the holders of the other nets that the same
+    driving port feeds are asked of the item (a pair port's two nets both list the port's
+    items: ``ts: t_in -> machines, t_out`` and ``tp: t_in, machines -> t_out`` pass one flow of
+    sulfur, and the table grades each net by itself; here they draw from one belt at once).
+    None where the row has no figure."""
+    rows = table_rows(model)
+    a = rows.get((net, key, "consumer", item))
+    if a is None:
+        return None
+    ports = getattr(flat, "ports", None) or {}
+    mine = [k for k, i in flat.nets[net].drivers if i == item and k in ports]
+    taken = 0.0
+    for other, fn in flat.nets.items():
+        if other == net or not any((k, item) in fn.drivers for k in mine):
+            continue
+        taken += sum(rows.get((other, k, "consumer", item)) or 0.0
+                     for k, i in fn.consumers if i == item and k not in ports)
+    return max(0.0, a - taken)
+
+
+def _table_ends(flat, lay, cat, rows, lg):
+    """``_ends`` against the ask table (SPEC A1, A4): each net by itself. Every holder offers
+    the figure of its driver rows and takes up to the figure of its consumer rows; no machine
+    ties one net to another (a machine short of one input is still asked its figure of the
+    others, and what it makes is on offer whatever reaches it). An end with no figure offers
+    and takes nothing. -> (machines {}, supply, demand, base)."""
+    supply, demand, base = {}, {}, {}
+    for (_net, key, role, item), rate in rows.items():
+        nid = (key, "")
+        if key not in lay.entities or nid not in lg.nodes or cat.is_fluid(item):
+            continue
+        tab = supply if role == "driver" else demand
+        t = tab.setdefault(nid, {})
+        t[item] = t.get(item, 0.0) + (rate or 0.0)
+        base[key] = 1.0
+    return {}, supply, demand, base
+
+
 def _ends(flat, lay, cat, model, lg, nominal=False):
     """(machines, supply, demand, base) of the netlist's machines the layout holds. ``nominal``
     (a unit behind its ports): a machine runs at V1's nominal utilization at most, as the ports
-    bring and take the nominal flows; without it, at its duty (flat out)."""
+    bring and take the nominal flows; without it, at its duty (flat out). A model that stands
+    for the ask table (``table_rows``): ``_table_ends``."""
+    rows = table_rows(model)
+    if rows is not None:
+        return _table_ends(flat, lay, cat, rows, lg)
     machines, supply, demand, base = {}, {}, {}, {}
     fed = {}
     for (key, item), nets in flat._in_hold.items():
@@ -438,7 +501,8 @@ def solve(flat, lay, cat, model=None, hand=1, bulk_hand=1, unit=None, ents=None,
                         hand=hand, bulk_hand=bulk_hand)
     asks, outer = port_asks(flat, model, unit, cat, skip) if (unit or skip) else ({}, set())
     machines, supply, demand, base = _ends(flat, lay, cat, model, lg, nominal=bool(asks))
-    _sink_asks(flat, model, demand, flows=True)
+    if table_rows(model) is None:
+        _sink_asks(flat, model, demand, flows=True)
     edge = None
     if asks:
         edge = _boundary(flat, lay, lg, asks, outer)
@@ -599,6 +663,10 @@ def required(flat, lay, cat, model=None, hand=1, bulk_hand=1, lg=None, boundary=
     if boundary:
         port_supply = {nid: dict(t) for nid, t in boundary[0].items()}
         demand.update({nid: dict(t) for nid, t in boundary[1].items()})
+    if table_rows(model) is not None:
+        # the table's figures are the asks: every end at its row, no capacities
+        supply.update(port_supply)
+        return lg, tp.solve(lg, supply=supply, demand=demand, required_only=lean)
     _sink_asks(flat, model, demand)
     for nid, items in supply.items():
         if nid[0] in _base and nid not in machines:      # a requester: at its nominal rate

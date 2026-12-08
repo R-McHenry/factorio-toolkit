@@ -241,7 +241,9 @@ class RiderGrowthTest(Base):
         return r, old
 
     def test_a_new_consumer_of_a_net_a_rider_shares_is_patched_in(self):
-        for text in (Z2_10, Z2_8):
+        # (Z2_8's cables rode n2 while the rate model asked its makers less than full speed;
+        # at the table's figures the first build lays them a belt of their own)
+        for text in (Z2_10,):
             r, old = self.grown(text)
             self.assertEqual((r.routed, r.again), (["n99"], {}))       # n99 is new
             m = re.search(r"m99\.in1: .*; (\d+) of (\d+) carriers kept", r.patched.get("n2", ""))

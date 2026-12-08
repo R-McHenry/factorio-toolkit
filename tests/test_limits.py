@@ -166,8 +166,12 @@ class PlayerPatchesTest(unittest.TestCase):
                        "net plates: inbox -> gear\n")
         lay, _notes = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT, hand="inserter")
-        self.assertEqual([e.name for k, e in r.layout.entities.items() if k.startswith("~plates/")],
-                         ["inserter"])
+        # the plain hand stands between the two; the machine is asked its 2 plates/s at full
+        # speed (the ask table), so the ladder's first rung adds a belt leg beside it, and no
+        # hand of it is a fast one
+        names = [e.name for k, e in r.layout.entities.items() if k.startswith("~plates/")]
+        self.assertIn("inserter", names)
+        self.assertNotIn("fast-inserter", names)
         self.assertEqual(route.route_ctx(CAT).hands[0], ("fast-inserter",))   # that build's own
         with self.assertRaises(ValueError):
             route.route_layout(flat, lay, CAT, hand="long-handed-inserter")

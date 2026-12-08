@@ -1275,6 +1275,84 @@ def _sizing(flat, cat, *, ctx, asks=None):
     return need, take
 
 
+def _table_model(flat, cat, table, model):
+    """The ask table (``steps.asks``' result) in the shape of a rate model, for the parts of
+    the router that read their asks off one (the climb's judge ``flowcut.judge_unit``, the tap
+    order ``_over_asks``, the through belts ``_thru``): ``model`` (the design's own solve) with
+
+    - each machine's utilisation the highest share of its need the table asks at one of its
+      inputs (of its make at an output, for a machine with no input row): full speed times
+      ``duty=`` unless its nets supply less (SPEC A2, P1);
+    - each chest's share of a net the figure of its row, and a net's ``delivered`` and
+      ``to_sinks`` the net's total and what its chests are asked together;
+    - what crosses each sealed port the figure of the port's row (``routed.port_flows``), so a
+      module routed alone with open ports is asked what its ports state, where the rate model
+      sends nothing through a port nothing is wired to.
+
+    An end with no figure (intermittent, unrated on a shared net) asks nothing."""
+    from . import rates as ratesmod
+    ins, outs, sinks, port, shares = {}, {}, {}, {}, {}
+    ports = getattr(flat, "ports", None) or {}
+    for r in table.rows:
+        rate = r.rate
+        m = flat.machines.get(r.end)
+        if r.end in ports:
+            if rate is not None:
+                k = (r.end, r.item)
+                port[k] = max(port.get(k, 0.0), rate)
+            else:
+                port.setdefault((r.end, r.item), 0.0)
+            continue
+        if m is None:
+            continue
+        if m.sink:
+            if r.role == "consumer":
+                shares[(r.end, r.net, r.item)] = 0.0 if rate is None else rate
+                if rate is not None:
+                    sinks[(r.net, r.item)] = sinks.get((r.net, r.item), 0.0) + rate
+            continue
+        if rate is None:
+            continue
+        full = (m.needs if r.role == "consumer" else m.makes).get(r.item, 0.0)
+        if not full or full >= INF_RATE or rate >= INF_RATE:
+            continue
+        tab = ins if r.role == "consumer" else outs
+        tab[r.end] = max(tab.get(r.end, 0.0), rate / full)
+    util = dict(model.util)
+    for key in set(ins) | set(outs):
+        util[key] = ins[key] if key in ins else outs[key]
+    nets = dict(model.nets)
+    for (net, item), st in model.nets.items():
+        tot = table.nets.get(net)
+        total = getattr(tot, "total", None)
+        if total is None:
+            continue
+        nets[(net, item)] = _replace(
+            st, delivered=total, to_sinks=sinks.get((net, item), st.to_sinks
+                                                    if (net, item) not in sinks else 0.0))
+    share = dict(model.sink_share)
+    share.update(shares)
+    got = _replace(model, util=util, nets=nets, sink_share=share)
+    for k in ports:
+        for item in dict.fromkeys(ports[k].all_items):
+            port.setdefault((k, item), 0.0)
+    got._port_flows = (flat, port)
+    got._rows = {(r.net, r.end, r.role, r.item): r.rate for r in table.rows}
+    took, put = {}, {}
+    for r in table.rows:
+        if r.rate is not None:
+            tab = took if r.role == "consumer" else put
+            tab[(r.net, r.item)] = tab.get((r.net, r.item), 0.0) + r.rate
+    got._totals = {}
+    for ni, v in took.items():
+        net = flat.nets.get(ni[0])
+        total = getattr(table.nets.get(ni[0]), "total", None)
+        if net is not None and len(net.items) > 1:
+            total = min(v, put.get(ni, 0.0))        # a net of several items: each its own
+        got._totals[ni] = (total, v, put.get(ni, 0.0))
+    return got
+
+
 def _over_asks(flat, cat, model):
     """{(net, machine): items/s} what each consumer end can take of a net above what the
     design's rate model asks of it (``model``, ``RouteCtx.model``): a machine the rates of the
@@ -1317,7 +1395,8 @@ def _thru(flat, cat, model=None):
         if not keys or len(keys) == len(net.drivers):
             continue
         if flows is None:
-            flows = routedmod.port_flows(flat, routedmod.sizing_model(flat, model))
+            flows = routedmod.port_flows(flat, model if getattr(model, "_port_flows", None)
+                                         else routedmod.sizing_model(flat, model))
         total = sum(flows.get(ki, 0.0) for ki in keys)
         if 0 < total < INF_RATE:
             out[name] = total
@@ -4537,7 +4616,13 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # model's cache, keyed by the model, missed every time: six solves of the rate model a
     # build where two are its whole answer, 30 of z2_35's 34 s; review, empirical[5])
     ctx.model = ratesmod.solve(flat)
+    # SPEC A3: the one ask table. The sizing reads it, and so do the climb's judge, the tap
+    # order and the through belts, in the shape of a rate model (``_table_model``)
+    from . import steps as stepsmod
+    if asks is None:
+        asks = stepsmod.asks(flat, cat, ctx.model)
     ctx.need, ctx.hand_rate = _sizing(flat, cat, ctx=ctx, asks=asks)
+    ctx.model = _table_model(flat, cat, asks, ctx.model)
     ctx.over = _over_asks(flat, cat, ctx.model)
     ctx.thru = _thru(flat, cat, ctx.model)
     js = jobs(flat, lay, cat, ctx=ctx)
