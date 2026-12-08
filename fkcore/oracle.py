@@ -113,6 +113,8 @@ SPEED = 1000
 POWER = 100_000_000
 #: what a topped-up chest is filled back to, in stacks of its item
 TOP_STACKS = 20
+#: the tick every oracle stands at when it is ready (the boot runs a few ticks first)
+START_TICK = 600
 #: built-in mods besides base
 BUILTIN = ("elevated-rails", "quality", "space-age")
 _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -190,6 +192,8 @@ class End:
     seen: set = field(default_factory=set)
     pf: int | None = None
     attrs: dict = field(default_factory=dict)   # the layout entity's own attrs
+    ask: float | None = None          # the ask its sink was capped at (feed's asks or cap=)
+    pad: int = 0                      # a capped sink: items of its item that stay in its chest
 
     @property
     def role(self):
@@ -351,6 +355,12 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         self.game = " ".join(f"{m}={v}" for m, v in sorted(mods.items()))
         self.hands = {"hand": 1 + int(got["hand"]), "bulk_hand": 1 + int(got["bulk"]),
                       "belt_stack": 1 + int(got["belt"])}
+        # the game ran a few ticks before the first call paused it, as many as the boot took:
+        # every oracle starts its work at the same tick, so absolute ticks match between runs
+        now = self.tick()
+        if now > START_TICK:
+            raise OracleError(f"the game was at tick {now} before it was paused (> {START_TICK})")
+        self._run(START_TICK - now, now)
 
     def __exit__(self, *exc):
         if self.r is not None:
@@ -553,8 +563,12 @@ rcon.print(helpers.table_to_json(out))
             e.item = self._requested(e)
         if e.item is None:
             raise OracleError(f"{end}: no item to supply; pass item=")
-        if e.kind == "belt":
+        if e.kind == "belt" and e.unit is None:
             e.unit = self._stand_belt_end(p, e, sink=False)
+        # a supply starts from an empty chest: a metered one must not hand out old stock
+        self._lua(f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit[0])}, "
+                  f"{{{e.unit[1]}, {e.unit[2]}}}) e.get_inventory(defines.inventory.chest).clear() "
+                  "rcon.print(1)")
         e.mode = "top" if rate is None else "meter"
         e.figure = None if rate is None else float(rate)
         e.allow = 0.0
@@ -588,6 +602,7 @@ rcon.print(helpers.table_to_json(out))
         find = (f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit[0])}, "
                 f"{{{e.unit[1]}, {e.unit[2]}}}) local inv = e.get_inventory(defines.inventory.chest) ")
         e.allow = 0.0
+        e.ask = None if cap is None or math.isinf(cap) else float(cap)
         if cap is None:
             e.mode, e.figure = "proof", None
             n = int(self._lua(find + "inv.clear() inv.set_bar(2) local n = prototypes.item["
@@ -599,7 +614,16 @@ rcon.print(helpers.table_to_json(out))
             self._lua(find + "inv.set_bar() rcon.print(1)")
         else:
             e.mode, e.figure = "cap", float(cap)
-            self._lua(find + "inv.set_bar(2) rcon.print(1)")
+            e.item = item or (self._expected(p, e) or [None])[0]
+            # room for a few chunks' worth above a pad of the item, so a consumer the route
+            # over-serves fills its buffer within the warm-up, not within the window
+            room = math.ceil(e.figure * self.chunk / 60.0) + 2
+            e.pad = int(self._lua(find + "inv.clear() inv.set_bar(2) local n = 0 "
+                                  + (f"n = math.max(0, prototypes.item[{_lua_q(e.item)}].stack_size"
+                                     f" - {room}) if n > 0 then inv.insert{{name = "
+                                     f"{_lua_q(e.item)}, count = n}} end " if e.item else "")
+                                  + "rcon.print(n)"))
+            e.post = {e.item: e.pad} if e.pad else {}
         self._dirty = True
         return e
 
@@ -737,10 +761,11 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
                 e.allow += e.figure * secs
                 ops.append(f"{{'t', {_ref(e.unit)}, {_lua_q(e.item)}, {int(e.allow)}}}")
             elif e.mode == "drain":
-                ops.append(f"{{'d', {_ref(e.unit)}, -1}}")
+                ops.append(f"{{'d', {_ref(e.unit)}, -1, '', 0}}")
             elif e.mode == "cap":
                 e.allow += e.figure * secs
-                ops.append(f"{{'d', {_ref(e.unit)}, {int(e.allow)}}}")
+                ops.append(f"{{'d', {_ref(e.unit)}, {int(e.allow)}, {_lua_q(e.item or '')}, "
+                           f"{e.pad}}}")
             elif e.mode == "proof":
                 ops.append(f"{{'p', {_ref(e.unit)}, {_lua_q(e.item)}, {1 if reset else 0}}}")
         got = json.loads(self._lua(_LUA_SERVICE.replace("__OPS__", ", ".join(ops))
@@ -851,7 +876,7 @@ def _ask(asks, e, item):
         for k in ((e.name, item), e.name, (e.inst, item), e.inst):
             if k in asks and asks[k] is not None:
                 return float(asks[k])
-    return e.rate
+    return e.ask if e.ask is not None else e.rate
 
 
 def _counts(v):
@@ -1129,8 +1154,9 @@ for i, op in ipairs({__OPS__}) do
       for n, _ in pairs(have) do names[#names + 1] = n end
       table.sort(names)
       for _, n in ipairs(names) do
-        if left > 0 then
-          local k = inv.remove{name = n, count = math.min(left, have[n])}
+        local spare = have[n] - ((n == op[4]) and op[5] or 0)
+        if left > 0 and spare > 0 then
+          local k = inv.remove{name = n, count = math.min(left, spare)}
           took[n] = k
           left = left - k
         end
