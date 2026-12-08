@@ -115,25 +115,36 @@ class EveryStartAlone(unittest.TestCase):
     through are then closed to the other starts: the search from every start at once finding
     nothing does not say that no start has a leg. The search says that it refused one
     (``sp.refused``, kernel 0.5.5), and ``_leg_clear`` then asks each start alone (redgreen's
-    gear kept off a box: tests.test_footprint ``test_net_line_avoid``)."""
+    gear kept off a box: tests.test_footprint ``test_net_line_avoid``). Asked alone, a start's
+    own tile is shut (``sp.extra``) for that search only (review fixes, balancers, d5c372e: a
+    leg that steps back onto it is refused at its end anyway, and its loop closed the clean
+    way round), so one start is asked again too."""
 
     class Spec:
         refused = False
 
+        def __init__(self, extra=()):
+            self.extra = set(extra)
+
     def clear(self, alone, refused=True, n=4):
         calls = []
+        sp = self.Spec()
 
         def leg(sp, starts, _targets, _limit):
             calls.append([s[0] for s in starts])
+            tiles = {(s[0][0], s[0][1]) for s in starts}
             sp.refused = False
             if len(starts) > 1:
+                self.assertFalse(sp.extra & tiles)          # no start shut when asked together
                 sp.refused = refused
                 return None
+            self.assertEqual(sp.extra, tiles)               # alone: its own tile shut, no other
             cost = alone.get(starts[0][0])
             return None if cost is None else ([(starts[0][0], -1)], 0, cost)
         starts = [((x, 0, 1, 0, 1, 1), 2.0) for x in range(n)]
         with mock.patch.object(ls, "_leg", leg):
-            got = ls._leg_clear(self.Spec(), starts, {}, [0], 100)
+            got = ls._leg_clear(sp, starts, {}, [0], 100)
+        self.assertEqual(sp.extra, set())                   # every shut tile opened again
         return got, calls
 
     def test_the_cheapest_leg_of_the_starts_tried_alone(self):
@@ -154,17 +165,20 @@ class EveryStartAlone(unittest.TestCase):
         self.assertIsNone(got)
         self.assertEqual(len(calls), 5)
 
-    def test_one_start_is_not_asked_twice(self):
-        calls = []
+    def test_one_refused_start_is_asked_again_with_its_tile_shut(self):
+        # (it was asked once before d5c372e: alone again, the same search refused the same leg)
+        for extra, after in ((set(), set()), ({(0, 0)}, {(0, 0)})):
+            calls = []
+            sp = self.Spec(extra)
 
-        def leg(sp, starts, _targets, _limit):
-            calls.append(len(starts))
-            sp.refused = True
-            return None
-        with mock.patch.object(ls, "_leg", leg):
-            self.assertIsNone(ls._leg_clear(self.Spec(), [((0, 0, 1, 0, 1, 1), 0.0)], {}, [0],
-                                            100))
-        self.assertEqual(calls, [1])
+            def leg(sp, starts, _targets, _limit):
+                calls.append((len(starts), (0, 0) in sp.extra))
+                sp.refused = True
+                return None
+            with mock.patch.object(ls, "_leg", leg):
+                self.assertIsNone(ls._leg_clear(sp, [((0, 0, 1, 0, 1, 1), 0.0)], {}, [0], 100))
+            self.assertEqual(calls, [(1, bool(extra)), (1, True)])
+            self.assertEqual(sp.extra, after)             # a tile shut before stays shut
 
     def test_the_search_says_that_it_refused_a_leg(self):
         # seed 395: a search from several starts finds no leg after refusing one that ran over
