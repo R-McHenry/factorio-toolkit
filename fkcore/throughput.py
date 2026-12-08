@@ -61,6 +61,7 @@ STEP_GROW = 1.2
 MARGIN_GROW = 2.0
 #: seconds the machine coupling may take before it stops, unsettled
 BUDGET = 60.0
+_NONE = {}                         # an empty table to read from (never written)
 
 
 @dataclass
@@ -354,8 +355,24 @@ def _plan(prep, prio):
                        for group in split.get(v, ()) if group)
         out = tuple(index[(e.src, e.dst)] for e in outs.get(v, ()))
         by_rank = tuple(tuple(index[(e.src, v)] for e in ranks[rank]) for rank in sorted(ranks))
-        rows.append((j, flat, admit, groups, out, by_rank))
-    return order, keys, rows
+        # each group as the walk takes it, so it need not count the group every round:
+        # admit (i, late, group): (-1, False, None) its own supply, (i, late, None) one input,
+        # (-2, False, group) several; groups and by_rank (i, None) one, (-1, group) several
+        admit = tuple((-1, False, None) if g is None else
+                      (g[0][0], g[0][1], None) if len(g) == 1 else (-2, False, g)
+                      for g in admit)
+        groups = tuple((g[0], None) if len(g) == 1 else (-1, g) for g in groups)
+        by_rank = tuple((g[0], None) if len(g) == 1 else (-1, g) for g in by_rank)
+        # a link: one input that does not close a ring, its own supply, one output (most of a
+        # graph is lanes of these): (its input, its output), walked straight through
+        link = None
+        if len(flat) == 1 and not flat[0][1] and len(groups) == 1 and groups[0][1] is None:
+            i0, k = flat[0][0], groups[0][0]
+            if admit == ((-1, False, None), (i0, False, None)) and out == (k,) and \
+                    by_rank == ((i0, None),):
+                link = (i0, k)
+        rows.append((j, link, flat, admit, groups, out, by_rank))
+    return order, keys, rows, pos
 
 
 def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, state=None):
@@ -380,10 +397,15 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
     plans = prep[5]
     if prio not in plans:
         plans[prio] = _plan(prep, prio)
-    order, keys, rows = plans[prio]
+    order, keys, rows, pos = plans[prio]
     n, m = len(order), len(keys)
-    sups = [sup.get(v, 0.0) for v in order]
-    dems = [dem.get(v, 0.0) for v in order]
+    # the few sources and sinks put in by position (5.0: not every node looked up in them)
+    sups, dems = [0.0] * n, [0.0] * n
+    for table, into in ((sup, sups), (dem, dems)):
+        for v, x in table.items():
+            j = pos.get(v)
+            if j is not None:
+                into[j] = x
     caps = [cap.get(v, INF) for v in order] if cap else [INF] * n
     ecaps = [ecap.get(k, INF) for k in keys] if ecap else [INF] * m
     warm = start is not None
@@ -396,8 +418,51 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
     back_rows = rows[::-1]
     for done in range(1, rounds + 1):
         new, got, eat, left = [0.0] * m, [0.0] * n, [0.0] * n, [0.0] * n
-        for j, flat, admit, groups, _out, _by_rank in rows:
+        for j, link, flat, admit, groups, _out, _by_rank in rows:
             s = sups[j]
+            if link is not None:
+                # the general walk below for a link, step for step: the same operations in
+                # the same order (5.0: 85% of a bay's node-rounds are links)
+                i0, k = link
+                o = new[i0]
+                total = s + (0 + o)
+                room = caps[j]
+                a = accept[j]
+                if a < room:
+                    room = a
+                if not room < total:
+                    room = total
+                if s <= room + EPS:
+                    mine = s
+                    room = room - s
+                    if not room > 0.0:
+                        room = 0.0
+                else:
+                    mine = _fill(room, [s])[0]
+                    room = 0.0
+                g = 0 + mine
+                if o <= room + EPS:
+                    g += o
+                else:
+                    g += 0.0 if room <= EPS else (room if room < o else o)
+                got[j] = g
+                d = dems[j]
+                e_ = d if d < g else g
+                eat[j] = e_
+                amount = (g - e_) - 0.0
+                if amount <= EPS:
+                    a = 0.0
+                else:
+                    a = acc[k]
+                    c = ecaps[k]
+                    if c < a:
+                        a = c
+                    if amount < a:
+                        a = amount
+                new[k] = a
+                placed = 0.0 + a
+                left[j] = placed if placed < mine else mine
+                continue
             total = 0
             for i, late in flat:
                 total += offer[i] if late else new[i]
@@ -411,8 +476,8 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             if not room < total:
                 room = total
             g, mine = 0, 0.0
-            for group in admit:                 # by rank, evenly within one (``_admit``)
-                if group is None:
+            for i, late, group in admit:        # by rank, evenly within one (``_admit``)
+                if i == -1:
                     if s <= room + EPS:
                         mine = s
                         room = room - s
@@ -422,8 +487,7 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
                         mine = _fill(room, [s])[0]
                         room = 0.0
                     g += mine
-                elif len(group) == 1:
-                    i, late = group[0]
+                elif group is None:
                     o = offer[i] if late else new[i]
                     if o <= room + EPS:
                         g += o
@@ -452,9 +516,8 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             eat[j] = e_
             rest = g - e_
             placed = 0.0
-            for group in groups:
-                if len(group) == 1:
-                    i = group[0]
+            for i, group in groups:
+                if group is None:
                     amount = rest - placed
                     if amount <= EPS:
                         a = 0.0
@@ -475,7 +538,21 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
                         placed += a
             left[j] = placed if placed < mine else mine
         # backward: what each node accepts, and what it admits from each input
-        for j, _flat, _admit_, _groups, out, by_rank in back_rows:
+        for j, link, _flat, _admit_, _groups, out, by_rank in back_rows:
+            if link is not None:
+                i0, k = link
+                a = caps[j]
+                w = dems[j] + (0 + acc[k])
+                if w < a:
+                    a = w
+                accept[j] = a
+                avail = a - sups[j]
+                if not avail > 0.0:
+                    avail = 0.0
+                x = 0.0 if avail <= EPS else avail
+                c = ecaps[i0]
+                acc[i0] = c if c < x else x
+                continue
             out_acc = 0
             for i in out:
                 out_acc += acc[i]
@@ -487,9 +564,8 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             avail = a - sups[j]
             if not avail > 0.0:
                 avail = 0.0
-            for group in by_rank:
-                if len(group) == 1:
-                    i = group[0]
+            for i, group in by_rank:
+                if group is None:
                     x = 0.0 if avail <= EPS else avail
                     c = ecaps[i]
                     acc[i] = c if c < x else x
@@ -511,8 +587,8 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             break
     if state is not None:
         state["end"] = (offer, acc, accept)
-    return (dict(zip(order, got)), dict(zip(keys, offer)), dict(zip(order, eat)),
-            dict(zip(order, left)), done, residual)
+    # by node in ``order`` (lists: the caller reads them with it), by edge a dict
+    return order, got, dict(zip(keys, offer)), eat, left, done, residual
 
 
 # -- the solve ------------------------------------------------------------------------------------
@@ -549,33 +625,38 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
                and (v in fed or v in sup)}
         cap, ecap = {}, {}
         if caps_on:
-            cap = {v: lg.nodes[v].cap * shares.get(v, {}).get(item, 1.0) for v in prep[0]
-                   if lg.nodes[v].cap != INF}
-            for rows in prep[2].values():
-                for e in rows:
-                    if e.cap != INF:
-                        at = e.src if lg.nodes[e.src].kind == "splitter" else e.dst
-                        ecap[(e.src, e.dst)] = e.cap * shares.get(at, {}).get(item, 1.0)
+            # the item's nodes and edges that have a capacity, and where an edge's share is
+            # read: the same every outer round (5.0: listed once per item, in the prep)
+            capped = prep[5].get("capped")
+            if capped is None:
+                capped = prep[5]["capped"] = (
+                    [(v, lg.nodes[v].cap) for v in prep[0] if lg.nodes[v].cap != INF],
+                    [((e.src, e.dst), e.cap,
+                      e.src if lg.nodes[e.src].kind == "splitter" else e.dst)
+                     for rows in prep[2].values() for e in rows if e.cap != INF])
+            cap = {v: c * shares.get(v, _NONE).get(item, 1.0) for v, c in capped[0]}
+            for k, c, at in capped[1]:
+                ecap[k] = c * shares.get(at, _NONE).get(item, 1.0)
         key, inputs = (caps_on, item), (sup, dem, cap, ecap)
         if memo is not None and key in memo and memo[key][0] == inputs:
-            got, off, eat, lft, n, res = memo[key][1]
+            nodes, got, off, eat, lft, n, res = memo[key][1]
         else:
             state = {}
             start = memo[key][2] if memo is not None and key in memo else None
-            got, off, eat, lft, n, res = _solve_item(prep, sup, dem, cap, ecap, rounds, tol,
-                                                     prio=caps_on, start=start, state=state)
+            nodes, got, off, eat, lft, n, res = _solve_item(
+                prep, sup, dem, cap, ecap, rounds, tol, prio=caps_on, start=start, state=state)
             if memo is not None:
-                memo[key] = (inputs, (got, off, eat, lft, n, res), state["end"])
-        for v, x in got.items():
+                memo[key] = (inputs, (nodes, got, off, eat, lft, n, res), state["end"])
+        for v, x in zip(nodes, got):
             if x > EPS:
                 flow.setdefault(v, {})[item] = x
         for k, x in off.items():
             if x > EPS:
                 edge.setdefault(k, {})[item] = x
-        for v, x in eat.items():
+        for v, x in zip(nodes, eat):
             if x > EPS:
                 ate.setdefault(v, {})[item] = x
-        for v, x in lft.items():
+        for v, x in zip(nodes, lft):
             if x > EPS:
                 left.setdefault(v, {})[item] = x
         worst, most = max(worst, res), max(most, n)
@@ -639,6 +720,7 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
         return v
 
     done, settled, moved, most, memo = 0, not machines, 0.0, 0, {}
+    back_order = None
     until = time.monotonic() + (BUDGET if budget is None else budget)
     for done in range(1, outer + 1):
         sup = {v: dict(t) for v, t in supply.items()}
@@ -657,7 +739,10 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
             flow, edge, ate, left, n, res = req, req_edge, _a, _l, n0, _r
             most = n0
             break
-        shares = _shares(lg, order, req, req_edge, sup, dem)
+        if back_order is None:
+            back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
+                          for v in reversed(order)]
+        shares = _shares(lg, order, req, req_edge, sup, dem, back_order)
         flow, edge, ate, left, n, res = _solve_all(lg, preps, sup, dem, True, shares, rounds, tol,
                                                    memo)
         most = max(most, n0, n)
@@ -708,17 +793,24 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
                   done, settled, moved, dict(grant))
 
 
-def _shares(lg, order, req, req_edge, sup, dem):
+def _shares(lg, order, req, req_edge, sup, dem, back_order=None):
     """{node: {item: share of its capacity}} where several items cross a node. Where they meet (a
     node with several inputs, or a source of its own), each gets what the node would admit of the
     required flows by rank (a source first, what flows on, then side-loads in the order they enter,
     then drops; evenly within a rank) within what the node can pass on: its capacity, or less when
     what lies after it carries less. Down a lane, a node fed by one input keeps the shares of the
     node before it. A limit of this first version: the joint solve of several items is next."""
+    # ``back_order``: [(node, capacity, its outputs' nodes)] in reverse topological order, the
+    # same every outer round (5.0: made once per solve); min written out as a comparison
+    if back_order is None:
+        back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
+                      for v in reversed(order)]
     can = {}
-    for v in reversed(order):
-        d = sum(dem.get(v, {}).values())
-        can[v] = min(lg.nodes[v].cap, d + sum(can.get(e.dst, INF) for e in lg.out.get(v, ())))
+    get = can.get
+    for v, c, dsts in back_order:
+        dv = dem.get(v)
+        w = (sum(dv.values()) if dv else 0) + sum([get(x, INF) for x in dsts])
+        can[v] = w if w < c else c
     out = {}
     for v in order:
         items = req.get(v, {})
