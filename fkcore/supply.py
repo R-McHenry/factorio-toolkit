@@ -293,12 +293,15 @@ def lua_add_research(force, surface, names, first=False):
     as on their way, and the missing ones are queued with it, in order); ``first``: the named
     technologies and their prerequisites go to the front of the queue. The first lead run
     (2026-10-21): `fk research A B` refused B while A was only queued, and putting plastics
-    first took a Lua ``research_queue = {...}``."""
+    first took a Lua ``research_queue = {...}``. exp10 (12-05): with the queue full, ``first``
+    refused every new name before the reorder ran; now the front is laid down whole and what no
+    longer fits (the queue holds 7) falls off the end, reported as ``bumped``."""
     return f"""
 local f = game.forces[{_q(force)}]
 local s = game.get_surface({_q(surface)})
 if not f or not s then rcon.print('no force or surface') return end
 local added, failed, front, inq, taken = {{}}, {{}}, {{}}, {{}}, {{}}
+local FIRST = {"true" if first else "false"}
 for _, t in pairs(f.research_queue or {{}}) do inq[t.name] = true end
 local function what(v) if type(v) == 'table' then return v.name or '?' end return tostring(v or '') end
 local function trigger(tr)
@@ -334,7 +337,7 @@ for _, n in pairs(helpers.json_to_table({_J(_J(list(names)))})) do
       for _, m in pairs(order) do
         taken[m] = true
         front[#front + 1] = m
-        if not inq[m] then
+        if not inq[m] and not FIRST then
           local ok, res = pcall(function() return f.add_research(m) end)
           if ok and res then added[#added + 1] = m; inq[m] = true
           else failed[#failed + 1] = m .. ' (the game refused it: the queue is full)' end
@@ -343,16 +346,25 @@ for _, n in pairs(helpers.json_to_table({_J(_J(list(names)))})) do
     end
   end
 end
-local moved = 0
-if {"true" if first else "false"} and #front > 0 then
+local moved, bumped = 0, {{}}
+if FIRST and #front > 0 then
   local q = {{}}
-  for _, m in pairs(front) do if inq[m] then q[#q + 1] = m end end
+  for _, m in pairs(front) do q[#q + 1] = m end
   for _, t in pairs(f.research_queue or {{}}) do if not taken[t.name] then q[#q + 1] = t.name end end
-  local ok = pcall(function() f.research_queue = q end)
-  if ok then moved = #front else failed[#failed + 1] = 'the queue could not be reordered' end
+  local keep = {{}}
+  for i, m in ipairs(q) do if i <= 7 then keep[#keep + 1] = m elseif not taken[m] then bumped[#bumped + 1] = m end end
+  local ok = pcall(function() f.research_queue = keep end)
+  if ok then
+    local now = {{}}
+    for _, t in pairs(f.research_queue or {{}}) do now[t.name] = true end
+    for _, m in pairs(front) do
+      if now[m] then moved = moved + 1 if not inq[m] then added[#added + 1] = m end
+      else failed[#failed + 1] = m .. ' (no room: the queue holds 7 and the front alone is longer)' end
+    end
+  else failed[#failed + 1] = 'the queue could not be reordered' end
 end
 {_STATE_LUA}
-rcon.print(helpers.table_to_json({{added = added, failed = failed, moved = moved, front = front, research = research}}))
+rcon.print(helpers.table_to_json({{added = added, failed = failed, moved = moved, front = front, bumped = bumped, research = research}}))
 """
 
 
@@ -665,14 +677,43 @@ def tech_lines(data):
     return out or ["tech: nothing asked"]
 
 
-def available_lines(data):
+#: ``fk research --packs``: colour words for the science packs (exp10)
+PACK_WORDS = {"red": "automation-science-pack", "green": "logistic-science-pack",
+              "gray": "military-science-pack", "grey": "military-science-pack",
+              "black": "military-science-pack", "blue": "chemical-science-pack",
+              "purple": "production-science-pack", "yellow": "utility-science-pack",
+              "white": "space-science-pack"}
+
+
+def pack_names(words):
+    """``red,green`` / ``automation,logistic`` / item names -> the packs' item names."""
+    out = set()
+    for w in words:
+        w = w.strip()
+        if not w:
+            continue
+        out.add(PACK_WORDS.get(w) or (w if w.endswith("-science-pack") else f"{w}-science-pack"))
+    return out
+
+
+def available_lines(data, packs=None):
+    """``packs``: only technologies whose units take no pack outside it (triggers kept out).
+    exp10 (12-06): each line also names what it unlocks, the run hand-wrote rgtech.lua for
+    'open now, red and green only, and what it gives'."""
     techs = sorted(_list((data or {}).get("techs")),
                    key=lambda t: (0 if t.get("trigger") else 1, float(t.get("count") or 0),
                                   t.get("name") or ""))
-    out = [f"research available now: {len(techs)} (prerequisites done; a trigger first, then the "
+    if packs:
+        techs = [t for t in techs if not t.get("trigger") and _list(t.get("ingredients"))
+                 and all(i.get("name") in packs for i in _list(t.get("ingredients")))]
+    out = [f"research available now: {len(techs)}"
+           + (f" taking only {', '.join(sorted(packs))}" if packs else "")
+           + " (prerequisites done; a trigger first, then the "
            "cheapest; a trigger technology completes when you craft or build what it names)"]
     for t in techs[:40]:
-        out.append(f"  {t.get('name'):<36} {cost_text(t)}")
+        unl = _list(t.get("unlocks"))
+        tail = f"  -> {', '.join(unl[:4])}{' ...' if len(unl) > 4 else ''}" if unl else ""
+        out.append(f"  {t.get('name'):<36} {cost_text(t)}{tail}")
     if len(techs) > 40:
         out.append(f"  ... {len(techs) - 40} more")
     return out

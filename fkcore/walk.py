@@ -80,7 +80,10 @@ def _q(text):
 
 def lua_read(surface, area, tag):
     """Lua that reads ``area`` (x0, y0, x1, y1) on ``surface`` into ``fk5/<tag>.json``:
-    ``{tick, area, rows, protos, recipes}``, and replies with the row count. Reads only."""
+    ``{tick, area, rows, protos, recipes}``, and replies with the row count. Reads only.
+    exp10 (12-05): Factorio 2.1 has no ``LuaEntity.fluidbox`` (``get_fluid_contents``,
+    ``get_fluid_box_pipe_connections`` instead), and reading it stopped the whole walk
+    (``LuaEntity doesn't contain key fluidbox``); 2.1's call first, 2.0's under pcall."""
     x0, y0, x1, y1 = area
     skip = ", ".join(_q(t) for t in _SKIP)
     return f"""
@@ -150,10 +153,16 @@ for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1
   elseif t == 'lab' then
     row.inp = contents(e.get_inventory(defines.inventory.lab_input))
   end
-  if #e.fluidbox > 0 then
-    local f = {{}}
-    for i = 1, #e.fluidbox do local b = e.fluidbox[i] if b then f[b.name] = (f[b.name] or 0) + b.amount end end
-    if next(f) then row.fl_ = f end
+  local okc, fc = pcall(function() return e.get_fluid_contents() end)
+  if okc and fc then
+    if next(fc) then row.fl_ = fc end
+  else
+    local okf, fb = pcall(function() return e.fluidbox end)
+    if okf and fb and #fb > 0 then
+      local f = {{}}
+      for i = 1, #fb do local b = fb[i] if b then f[b.name] = (f[b.name] or 0) + b.amount end end
+      if next(f) then row.fl_ = f end
+    end
   end
   if not protos[e.name] then
     local p = e.prototype

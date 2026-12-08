@@ -286,7 +286,9 @@ def image_path(game, area, zoom):
 
 
 def _vision_facts(r, sf, s, area, view, plots, cells, timings):
-    play = not sf.free
+    # exp10: the planner (FK_PLANNER, set by fk sim) charts no chunks, and a play read skipped
+    # every uncharted one, so its layers came back empty over standing machines
+    play = not sf.free and not os.environ.get("FK_PLANNER")
     want = [n for n in view.layers if n != "tags"]
     if not want and not cells and not (play and view.zoom > 1):
         return None
@@ -338,7 +340,8 @@ def run(r, game, cat, area=None, notify=None, watch=None, write_marks=False, tag
         if area is None:
             raise LookError("nothing is designed on this surface")
     if view is not None and view.image == "":
-        view = vision.View(view.zoom, view.layers, image_path(game, area, view.zoom))
+        import dataclasses
+        view = dataclasses.replace(view, image=image_path(game, area, view.zoom))
     if view is not None and not view.plain:
         tags = vision.design_tags(game, sf, s)
         area = tuple(int(v) for v in area)

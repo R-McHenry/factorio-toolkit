@@ -400,7 +400,8 @@ for _, e in pairs(s.find_entities_filtered{{area = {_area(area)}, type = {_SKIP}
   if t == 'underground-belt' then
     row.ug = e.belt_to_ground_type
     if not g then
-      local ok, nb = pcall(function() return e.neighbours end)
+      local ok, nb = pcall(function() return e.underground_belt_neighbour end)
+      if not ok then ok, nb = pcall(function() return e.neighbours end) end
       if ok and nb then row.pair = {{nb.position.x, nb.position.y}} end
     end
   end
@@ -472,7 +473,20 @@ local function cls_of(t, n, d)
   if c == '' then return nil end
   return c or '?'
 end
+local function fluid21(e)
+  local ok, f = pcall(function() return e.get_fluid_box_pipe_connections end)
+  return ok and f ~= nil
+end
 local function fluidrow(e)
+  local okn, nf = pcall(function() return e.fluids_count end)
+  if okn and nf and fluid21(e) then
+    if nf < 1 then return nil end
+    local fl = e.get_fluid(1)
+    local okc, cap = pcall(function() return e.get_fluid_capacity(1) end)
+    local oks, seg = pcall(function() return e.get_fluid_segment_id(1) end)
+    return {{e.position.x, e.position.y, e.name, e.type, e.direction, oks and seg or -1,
+      fl and fl.name or '', fl and fl.amount or 0, okc and cap or 0}}
+  end
   local okb, fb = pcall(function() return e.fluidbox end)
   if not okb or not fb or #fb < 1 then return nil end
   local fl = fb[1]
@@ -482,6 +496,22 @@ local function fluidrow(e)
     fl and fl.name or '', fl and fl.amount or 0, okc and cap or 0}}
 end
 local function opens(e)
+  local okn, nf = pcall(function() return e.fluids_count end)
+  if okn and nf and fluid21(e) then
+    local n = 0
+    for i = 1, nf do
+      local okf, filt = pcall(function() return e.get_fluid_filter(i) end)
+      if e.get_fluid(i) or (okf and filt) then
+        local ok, conns = pcall(function() return e.get_fluid_box_pipe_connections(i) end)
+        if ok and conns then
+          for _, c in pairs(conns) do
+            if c.connection_type == 'normal' and not c.target then n = n + 1 end
+          end
+        end
+      end
+    end
+    return n
+  end
   local okb, fb = pcall(function() return e.fluidbox end)
   if not okb or not fb or #fb < 1 then return 0 end
   local n = 0
@@ -902,7 +932,13 @@ def lua_request(surface, force, pos, item, n, name=None, inventory=None):
     ``defines.inventory`` name). It only asks: the robots take the items from the network, and
     the proxy waits for what the network doesn't hold. The game's own mechanism, as a blueprint's
     item request is; nothing is created or moved. Replies JSON: {ok, name, x, y, inventory,
-    asked, room, stock, reach, had} or {ok = false, why}."""
+    asked, room, stock, reach, had, ghost} or {ok = false, why}.
+    exp10 (12-05): with nothing standing there but a ghost (of ``name``), the request goes on the
+    ghost's insert plan, as a blueprint's item request does: the robots bring the items once it
+    is built (measured: a ghost assembler built, then 80 steel came 10 at a time). Bills sent
+    while their maker was still a ghost failed (``nothing of the force stands at``), and the
+    play gated each one on ``built:X>=100%``. Into a crafter's input the plan takes one stack, at
+    the item's place among the recipe's ingredients."""
     x, y = float(pos[0]), float(pos[1])
     want = "nil" if not name else _q(name)
     inv = "nil" if not inventory else _q(inventory)
@@ -918,8 +954,15 @@ for _, c in pairs(s.find_entities_filtered{{position = {{{x}, {y}}}, force = f}}
   if c.type ~= 'entity-ghost' and c.type ~= 'item-request-proxy' and c.type ~= 'tile-ghost'
       and (not want or c.name == want) then e = c break end
 end
-if not e then out{{ok = false, why = 'nothing of the force stands at {x},{y}' .. (want and (' named ' .. want) or '')}} return end
-local I, t = defines.inventory, e.type
+local ghost
+if not e then
+  for _, c in pairs(s.find_entities_filtered{{position = {{{x}, {y}}}, force = f, type = 'entity-ghost'}}) do
+    if not want or c.ghost_name == want then ghost = c break end
+  end
+end
+if not e and not ghost then out{{ok = false, why = 'nothing of the force stands at {x},{y}' .. (want and (' named ' .. want) or '') .. ', not even a ghost'}} return end
+local t = e and e.type or ghost.ghost_type
+local I = defines.inventory
 local id
 if invname then id = I[invname]
 elseif t == 'roboport' then id = (ip.type == 'repair-tool') and I.roboport_material or I.roboport_robot
@@ -930,12 +973,60 @@ elseif ip.type == 'module' and t == 'furnace' then id = I.furnace_modules
 elseif ip.type == 'module' and t == 'mining-drill' then id = I.mining_drill_modules
 elseif ip.type == 'module' and t == 'lab' then id = I.lab_modules
 elseif ip.type == 'module' and t == 'beacon' then id = I.beacon_modules
-elseif (ip.fuel_value or 0) > 0 and e.get_inventory(I.fuel) then id = I.fuel
+elseif (ip.fuel_value or 0) > 0 and ((e and e.get_inventory(I.fuel)) or (ghost and ghost.ghost_prototype.burner_prototype)) then id = I.fuel
 elseif t == 'assembling-machine' or t == 'rocket-silo' then id = I.assembling_machine_input
 elseif t == 'furnace' then id = I.furnace_source
 elseif t == 'lab' then id = I.lab_input
 elseif t == 'reactor' or t == 'boiler' or t == 'burner-generator' then id = I.fuel
 else id = I.chest end
+local function stock_reach(pos)
+  local stock = 0
+  for _, net in pairs((f.logistic_networks or {{}})[s.name] or {{}}) do stock = stock + net.get_item_count(item) end
+  local reach = false
+  for _, r in pairs(s.find_entities_filtered{{type = 'roboport', force = f}}) do
+    local c = r.logistic_cell
+    if c and c.transmitting then
+      local d = c.construction_radius
+      if math.abs(pos.x - r.position.x) <= d and math.abs(pos.y - r.position.y) <= d then reach = true break end
+    end
+  end
+  return stock, reach
+end
+if ghost then
+  local size = ip.stack_size
+  local spots, left, slot = {{}}, n, 0
+  local okr, rc = pcall(function() return ghost.get_recipe() end)
+  local crafting = t == 'assembling-machine' or t == 'furnace' or t == 'rocket-silo'
+  if crafting and (id == I.crafter_input or id == I.assembling_machine_input or id == I.furnace_source) then
+    if okr and rc then
+      local k = 0
+      for _, ing in pairs(rc.ingredients) do
+        if ing.type == 'item' then
+          if ing.name == item then slot = k break end
+          k = k + 1
+        end
+      end
+    end
+    spots[1] = {{inventory = id, stack = slot, count = math.min(n, size)}}
+    left = n - math.min(n, size)
+  else
+    local i = 0
+    while left > 0 and i < 1000 do
+      local k = math.min(size, left)
+      spots[#spots + 1] = {{inventory = id, stack = i, count = k}}
+      left = left - k
+      i = i + 1
+    end
+  end
+  local plans = ghost.insert_plan or {{}}
+  local had = #plans
+  plans[#plans + 1] = {{id = {{name = item, quality = 'normal'}}, items = {{in_inventory = spots}}}}
+  local ok2, err = pcall(function() ghost.insert_plan = plans end)
+  if not ok2 then out{{ok = false, why = 'the ghost of ' .. ghost.ghost_name .. ' took no request: ' .. tostring(err)}} return end
+  local stock, reach = stock_reach(ghost.position)
+  out{{ok = true, ghost = true, name = ghost.ghost_name, x = ghost.position.x, y = ghost.position.y, inventory = id, asked = n - left, room = n - left, stock = stock, reach = reach, had = had}}
+  return
+end
 local inv = id and e.get_inventory(id)
 if not inv then out{{ok = false, why = e.name .. ' has no inventory for ' .. item .. (invname and (' (' .. invname .. ')') or '')}} return end
 local size = ip.stack_size
@@ -954,16 +1045,7 @@ for i = 1, #inv do
   end
 end
 local asked = n - left
-local stock = 0
-for _, net in pairs((f.logistic_networks or {{}})[s.name] or {{}}) do stock = stock + net.get_item_count(item) end
-local reach = false
-for _, r in pairs(s.find_entities_filtered{{type = 'roboport', force = f}}) do
-  local c = r.logistic_cell
-  if c and c.transmitting then
-    local d = c.construction_radius
-    if math.abs(e.position.x - r.position.x) <= d and math.abs(e.position.y - r.position.y) <= d then reach = true break end
-  end
-end
+local stock, reach = stock_reach(e.position)
 local had = 0
 if asked > 0 then
   local plan = {{id = {{name = item, quality = 'normal'}}, items = {{in_inventory = spots}}}}

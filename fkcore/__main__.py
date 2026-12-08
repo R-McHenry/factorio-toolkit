@@ -286,7 +286,7 @@ def _world(a, cat, what, body):
 
 
 #: PLAN-FOOTPRINT wave 2: look layers that are footprints: --layers terrain / frames
-_FP_LAYERS = {"terrain": ("water", "cliffs", "ore"), "frames": ("frame:*", "hull:*")}
+_FP_LAYERS = {"frames": ("frame:*", "hull:*")}     # exp10: terrain is one panel of its own
 
 
 def _view(a, cat=None):
@@ -297,7 +297,14 @@ def _view(a, cat=None):
     exprs = list(getattr(a, "fp", None) or [])
     for n in [n for n in names if n in _FP_LAYERS]:
         exprs += list(_FP_LAYERS[n])
-    names = [n for n in names if n not in _FP_LAYERS]
+    terrain = ()
+    if "terrain" in names:
+        from . import footprint as fpmod
+        try:
+            terrain = vision.terrain_parts(fpmod.Sources(a.game, cat).terrain)
+        except fpmod.FootprintError as exc:
+            raise SystemExit(f"error: look --layers terrain: {exc}") from None
+    names = [n for n in names if n not in _FP_LAYERS and n != "terrain"]
     try:
         layers = vision.parse_layers(",".join(names))
     except ValueError as exc:
@@ -315,7 +322,7 @@ def _view(a, cat=None):
             except fpmod.FootprintError as exc:
                 raise SystemExit(f"error: look --fp {expr}: {exc}") from None
             fps.append((expr, frozenset(f.tiles())))
-    return vision.View(a.zoom, layers, a.image, tuple(fps))
+    return vision.View(a.zoom, layers, a.image, tuple(fps), terrain)
 
 
 def _area_or_placement(game, text, surface=None):
@@ -591,7 +598,7 @@ def _diff_cmd(a, cat):
 def _placements_cmd(a):
     """fk placements (3.1): the registry, every surface of the game."""
     from . import placements
-    folder = os.path.join(a.game, "out", "placements")
+    folder = os.path.dirname(placements.path(a.game, "x"))      # FK_RECORDS on the planner
     names = sorted(f[:-5] for f in os.listdir(folder) if f.endswith(".json")) \
         if os.path.isdir(folder) else []
     if not names:
@@ -1285,6 +1292,48 @@ def _request_at(a, cat):
     return float(e.x), float(e.y), a.name or e.name
 
 
+def _inspect(a, cat):
+    """fk inspect [AREA|X,Y] (exp10): what stands there, one line per entity (fkcore.probe)."""
+    from . import probe
+    text = a.where or a.area
+    area = None
+    if text:
+        try:
+            v = [float(p) for p in text.split(",")]
+        except ValueError:
+            raise SystemExit(f"error: inspect: {text} is no X0,Y0,X1,Y1 or X,Y")
+        if len(v) == 2:
+            area = (v[0] - 0.49, v[1] - 0.49, v[0] + 0.49, v[1] + 0.49)
+        elif len(v) == 4 and v[2] > v[0] and v[3] > v[1]:
+            area = tuple(v)
+        else:
+            raise SystemExit(f"error: inspect: an area is X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, "
+                             f"or X,Y; got {text}")
+    # exp10: the surface's own force (the lab's is lab); --surface lab read 0 of its 261 entities
+    force, surface = _surface_force(a.game, a.surface)
+    names = [n for n in a.name.split(",") if n]
+    types = [t for t in a.type.split(",") if t]
+    carry = [c for c in a.carrying.split(",") if c]
+    if carry and not types:
+        types = list(probe.BELTS)
+    if a.room:
+        m = re.fullmatch(r"(\d+)x(\d+)", a.room)
+        if not m or area is None:
+            raise SystemExit("error: inspect --room takes WxH (18x14) and an area to look in")
+        w, h = int(m.group(1)), int(m.group(2))
+
+        def body(r):
+            return probe.room_lines(probe.room(r, surface, force, area, w, h, max(1, a.step)),
+                                    area, w, h, a.limit if a.limit != 150 else 12)
+        return _world(a, cat, "inspect", body)
+
+    def body(r):
+        dump = probe.read(r, surface, force, area, names, types,
+                          light=(a.count or a.ghosts) and not carry, taps=a.taps)
+        return probe.lines(dump, area, a.count, a.ghosts, a.limit, carry)
+    return _world(a, cat, "inspect", body)
+
+
 def _request(a, cat):
     """fk request ENTITY ITEM N (2.1.3): an item-request proxy, the game's own way to have robots
     bring items to an entity that stands (robots into a roboport, ammo into a turret, barrels into
@@ -1308,13 +1357,16 @@ def _request(a, cat):
             raise link.LinkError(got[:300]) from None
         if not d.get("ok"):
             raise link.LinkError(d.get("why") or got[:300])
-        where = f"{d['name']} at {_fmt_xy(d['x'], d['y'])}"
+        where = ("the ghost of " if d.get("ghost") else "") + f"{d['name']} at {_fmt_xy(d['x'], d['y'])}"
         asked, stock = int(d["asked"]), int(d["stock"])
         if not asked:
             return [f"request: nothing asked: {where} has no room for {a.item} "
                     f"(inventory {d['inventory']})"]
         out = [f"request: robots bring {asked} {a.item} to {where} (inventory {d['inventory']})"
                + (f", with the {d['had']} request(s) it had" if d.get("had") else "")]
+        if d.get("ghost"):
+            out.append("  it is still a ghost: the request rides on it, and the robots bring the "
+                       "items once it is built")
         if asked < a.count:
             out.append(f"  only {asked} of {a.count} fit (room for {d['room']})")
         if stock < asked:
@@ -1780,11 +1832,15 @@ def _research(a):
                      + (f" ({', '.join(pre)} first: prerequisites)" if pre else "")]
             if got.get("moved"):
                 lines.append(f"  at the front of the queue now: {', '.join(front)}")
+            bumped = supply._list(got.get("bumped"))
+            if bumped:
+                lines.append(f"  off the end of the queue (it holds 7): {', '.join(bumped)}")
             lines += [f"  not queued: {f}" for f in failed]
             if added or got.get("moved"):
                 lines.append(supply.research_line(got.get("research")))
         elif a.cmd == "research":
-            lines = supply.available_lines(supply.available(r, force, surface))
+            lines = supply.available_lines(supply.available(r, force, surface),
+                                           supply.pack_names(a.packs.split(",")))
         elif a.cmd == "tech":
             lines = supply.tech_lines(supply.tech(r, force, a.names))
         else:
@@ -2038,9 +2094,44 @@ def _sim(a, cat):
             print("save states: " + (", ".join(s.names()) or "none"))
         elif v == "read":
             # 4.0.13: the play's lines since the last read, then its status line
+            # exp10: --until T (hold until the play reaches game time T: 1h40m, a tick, or +10m
+            # from where it is; no --wait bound unless given), --grep RE, --stop (end it there)
+            waited = "--wait" in rest
+            opts = {}
+            for flag in ("--until", "--grep", "--table", "--every"):
+                if flag in rest:
+                    k = rest.index(flag)
+                    if k + 1 >= len(rest):
+                        raise simmod.SimError(f"fk sim read {flag} needs a value")
+                    opts[flag] = rest[k + 1]
+                    del rest[k:k + 2]
+            stop = "--stop" in rest
+            rest = [w for w in rest if w != "--stop"]
             wait, to_end = bound()
             every = "--all" in rest
-            pb.follow(say, wait=wait, to_end=to_end, every=every)
+            until = None
+            if "--until" in opts:
+                kind, n = simmod.ticks_of(opts["--until"])
+                if kind == "+":
+                    now = (pb.info() or {}).get("tick")
+                    n += int(now if now is not None else s.tick())
+                until = n
+                to_end = to_end or not waited
+            elif stop:
+                raise simmod.SimError("fk sim read --stop goes with --until T")
+            import re as _re
+            grep = _re.compile(opts["--grep"]) if "--grep" in opts else None
+            # exp10: --table FIELD,... (research, ghosts, ghosts:KIND, cbots, lbots, techs, or a
+            # made item: red, green, circ) a row a minute, --every 5m a row every 5 game minutes
+            table = [f for f in opts.get("--table", "").split(",") if f] or None
+            step = None
+            if "--every" in opts:
+                if not table:
+                    raise simmod.SimError("fk sim read --every goes with --table FIELDS")
+                step = simmod.ticks_of(opts["--every"].lstrip("+"))[1]
+            word = pb.follow(say, wait=wait, to_end=to_end, every=every, until=until, grep=grep,
+                             stop=stop, table=table, step=step)
+            return 2 if word in ("failed", "dead") else 0
         elif v == "_runner":
             # 4.0.13: the runner Playback.start spawns (fk sim play/run/until)
             fresh = "--fresh" in rest
@@ -2588,6 +2679,10 @@ def _glue(argv):
                 pos.append(argv[i])
                 i += 1
         return ["request"] + opts + (["--"] + pos if pos else [])
+    if argv and argv[0] == "inspect":
+        # ``inspect GAME -60,-100,20,20``: an area that starts with a minus is no option
+        return ["inspect"] + [f"--where={v}" if re.fullmatch(r"-[\d.]+(,-?[\d.]+)+", v) else v
+                               for v in argv[1:]]
     out, i = [], 0
     while i < len(argv):
         if argv[i] in ("--area", "--at") and i + 1 < len(argv) \
@@ -3332,6 +3427,29 @@ def main(argv=None):
     rq.add_argument("--name", default="", metavar="ENTITY", help="the entity's prototype there")
     rq.add_argument("--inventory", default="", metavar="NAME",
                     help="a defines.inventory name (default: the one its kind takes ITEM in)")
+    ins = sub.add_parser("inspect", description="exp10: what stands in an area, one line per "
+                         "entity as the game has it now (recipe, state, contents, lanes, hands, "
+                         "requests, ghosts and what they ask for); --count a census, --ghosts "
+                         "the ghosts against the network's stock. Reads only.")
+    ins.add_argument("game")
+    ins.add_argument("area", nargs="?", default=None, metavar="X0,Y0,X1,Y1|X,Y",
+                     help="an area, or X,Y (what stands on that tile); none: the whole surface")
+    ins.add_argument("--where", default=None, help=argparse.SUPPRESS)
+    ins.add_argument("--name", default="", metavar="A,B", help="only these (a ghost by what it "
+                     "will be)")
+    ins.add_argument("--type", default="", metavar="A,B", help="only these prototype types "
+                     "(assembling-machine, inserter, transport-belt, logistic-container ...)")
+    ins.add_argument("--count", action="store_true", help="a census: name, recipe or ore, state")
+    ins.add_argument("--ghosts", action="store_true", help="ghosts by name, with the stock")
+    ins.add_argument("--limit", type=int, default=150)
+    ins.add_argument("--surface", default=None)
+    ins.add_argument("--taps", action="store_true", help="free spots for a hand and a chest "
+                     "beside each machine, chest or belt listed (a belt: its two sides)")
+    ins.add_argument("--carrying", default="", metavar="ITEM[,ITEM]",
+                     help="only belts with one of these on a lane")
+    ins.add_argument("--room", default="", metavar="WxH", help="free WxH rectangles in the "
+                     "area: roboport reach and the nearest pole (needs an area)")
+    ins.add_argument("--step", type=int, default=2, help="--room's scan step in tiles")
     wk = sub.add_parser("walk", description="the net walker, world mode (fkcore.walk, PLAN-3.0 3f)")
     wk.add_argument("game")
     wk.add_argument("what", help="X,Y (a machine or belt there), an entity key, a net (n7), "
@@ -3369,6 +3487,9 @@ def main(argv=None):
     rs.add_argument("techs", nargs="*")
     rs.add_argument("--first", action="store_true",
                     help="put them (and their prerequisites) at the front of the queue")
+    rs.add_argument("--packs", default="", metavar="red,green",
+                    help="with no names: only what takes these packs (red green gray blue "
+                         "purple yellow white, or item names)")
     th = sub.add_parser("tech")
     th.add_argument("game")
     th.add_argument("names", nargs="+")
@@ -3492,6 +3613,8 @@ def main(argv=None):
         return _decon(a, cat)
     if a.cmd == "request":
         return _request(a, cat)
+    if a.cmd == "inspect":
+        return _inspect(a, cat)
     if a.cmd == "dnp":
         return _dnp(a, cat)
     if a.cmd == "adopt":

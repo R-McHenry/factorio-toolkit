@@ -366,6 +366,17 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
                                     f"inside placement {placed.id} ({placed.module}), not this "
                                     f"design's: fk look {placed.id}", t.get("last_user")))
             continue
+        pasted = _pasted_by(mine, placements, surface.name) if mine is not None and not user \
+            else None
+        if pasted is not None:
+            # exp10: the toolkit pasted it as placement ``pasted`` (fk paste ... as ID, a sim
+            # play's paste): as pasted, not dropped from the design (174 belts of the run's core
+            # read "the next apply removes it")
+            owners[i] = mine.key
+            verdicts.append(Verdict("ok", t["name"], t["x"], t["y"], mine.key,
+                                    f"as placement {pasted.id} pasted it", None, "own",
+                                    ghost=bool(t["ghost"])))
+            continue
         if mine is not None and not user:
             owners[i] = "unowned"
             why = ("ordered out: robots take it up" if t.get("decon") else
@@ -429,6 +440,20 @@ TAKEN_MARKS = (":owned/", "/owned/", "/registered/")
 def taken_row(mine):
     """True for an own-record row a player gave the toolkit (``TAKEN_MARKS`` in its key)."""
     return mine is not None and any(m in (mine.key or "") for m in TAKEN_MARKS)
+
+
+def _pasted_by(mine, placements, surface):
+    """The placement record whose paste wrote own-record row ``mine`` (its key
+    ``<surface>:paste/<id>/...``), or None."""
+    head = f"{surface}:paste/"
+    key = mine.key or ""
+    if not key.startswith(head):
+        return None
+    pid = key[len(head):].split("/", 1)[0]
+    for rec in placements or ():
+        if rec.id == pid:
+            return rec
+    return None
 
 
 def _placement_at(placements, x, y):

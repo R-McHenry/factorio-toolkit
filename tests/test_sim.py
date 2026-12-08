@@ -504,7 +504,9 @@ class GameVerbTest(unittest.TestCase):
         for args in (["tech", "oil-processing"], ["recipes", "requester-chest"], ["stock"],
                      ["stats", "--items", "iron-plate"], ["look", "--source", "world"],
                      ["robots"], ["measure", "--area", "0,0,9,9"], ["research"],
-                     ["lab", "mall", "--measure", "60"], ["alone", "--list"]):
+                     ["lab", "mall", "--measure", "60"], ["alone", "--list"],
+                     ["walk", "112,40"], ["inspect", "0,0,9,9", "--count"],
+                     ["research", "--packs", "red,green"], ["research", "--packs=red"]):
             self.assertTrue(sim.game_reads(args), args)
         for args in (["research", "logistics"], ["research", "--first", "logistics"],
                      ["lab", "mall"], ["alone", "mall", "--surface", "lab"],
@@ -907,6 +909,58 @@ class PlaybackStateTest(unittest.TestCase):
             self.pb.refuse_if_running("a play")
         self.assertIn("a play waits: a play is running (p.sim at tick 3600 (0h01m) of 36000",
                       str(cm.exception))
+
+    def test_read_until_grep_stop(self):
+        """exp10: read --until T holds to tick T, --grep keeps the lines it finds, --stop ends
+        the play there."""
+        import re
+        import time
+        from unittest import mock
+        info = self.record(pid=os.getpid(), status="playing", tick=7200, end=36000, began=time.time())
+        with open(info["log"], "w") as fh:
+            fh.write("0h01m tick 3600 made[]\n[ 3]  0h02m tick 7200 game capital: working 26%\n"
+                     "0h02m tick 7200 made[]\n")
+        word, out = self.lines(until=3600, grep=re.compile("game capital"))
+        self.assertEqual(word, "playing")
+        self.assertEqual(out[0], "[ 3]  0h02m tick 7200 game capital: working 26%")
+        self.assertEqual(len(out), 2)
+        self.assertTrue(out[1].startswith("play: still playing p.sim at tick 7200"), out[1])
+        # not there yet within the wait: said so
+        word, out = self.lines(until=36000)
+        self.assertEqual(out[0], "play: not yet at tick 36000 (0h10m) after 0 s")
+        # --stop: the play is ended once there
+        with mock.patch.object(self.pb, "stop", lambda o: self.record(
+                pid=os.getpid(), status="stopped", tick=7200, ended=time.time())) as _:
+            word, out = self.lines(until=7200, stop=True)
+        self.assertEqual(word, "stopped")
+        self.assertTrue(out[-1].startswith("play: stopped p.sim at tick 7200"), out[-1])
+
+    def test_read_table(self):
+        """exp10: read --table FIELDS: the minute lines as one table, --every a row every N
+        ticks, --grep lines printed before it."""
+        import re
+        import time
+        info = self.record(pid=os.getpid(), status="done", tick=10800, end=10800, began=time.time(),
+                           ended=time.time())
+        with open(info["log"], "w") as fh:
+            fh.write("0h01m tick 3600 made[fe=10 red=5] ghosts=7(belt=4 inserter=3) cbots=2/50 "
+                     "lbots=0/50 research=automation 40% techs=1\n"
+                     "[ 1]     0h01m tick     3600  game capital: working capital 20%\n"
+                     "0h02m tick 7200 made[red=6 green=2] ghosts=0() cbots=0/50 lbots=0/50 "
+                     "research= 0% techs=2\n"
+                     "0h03m tick 10800 made[] ghosts=3(inserter=3) cbots=1/50 lbots=0/50 "
+                     "research=logistics 5% techs=2\n")
+        word, out = self.lines(table=["red", "green", "research", "ghosts:belt", "ghosts"],
+                               grep=re.compile("game capital"))
+        self.assertEqual(out[:5], [
+            "[ 1]     0h01m tick     3600  game capital: working capital 20%",
+            "time   red  green  research        ghosts:belt  ghosts",
+            "0h01m  5    0      automation 40%  4            7",
+            "0h02m  6    2      - 0%            -            0",
+            "0h03m  0    0      logistics 5%    -            3"])
+        self.assertTrue(out[5].startswith("play: finished p.sim"), out[5])
+        word, out = self.lines(every=True, table=["red"], step=7200)
+        self.assertEqual(out[:2], ["time   red", "0h02m  6"])
 
     def test_a_dead_runner_says_so(self):
         info = self.record(pid=99999999, status="playing", tick=7200, end=36000,
