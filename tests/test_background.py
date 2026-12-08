@@ -132,13 +132,19 @@ class StopTest(unittest.TestCase):
         self.assertEqual(len(os.listdir(os.path.join(root, "out", "design", "boot", "nets"))), 3)
         self.assertIn("not run: the build stopped on request", read(root, "write_layout.txt"))
         self.assertFalse(os.path.exists(os.path.join(root, "main.fkp")))
-        # the build after it keeps those nets and routes the rest (that it lays what an unbroken
-        # build lays is not held: main's layout differs, docs/notes-spec-steps.md)
+        # the build after it keeps those nets and routes the rest, and lays what an unbroken
+        # build lays (SPEC B17, B9: since the 5.0 router; at 4.3 main's layout differed)
         code, ctx = build(fkb, background.Watch(root, echo=lambda s: None))
         self.assertEqual(code, 0)
         self.assertIn("boot: 0 routed, 3 kept", read(root, "route.txt"))
         self.assertEqual([str(c) for _s, c in ctx.checks if c.code == "no-route"], [])
-        self.assertTrue(os.path.exists(os.path.join(root, "main.fkp")))
+        whole, _fkb = game(self, first=True)
+        self.assertEqual(build(_fkb, background.Watch(whole, echo=lambda s: None))[0], 0)
+        for name in ("boot.fkp", "main.fkp", "plant.fkp"):
+            with open(os.path.join(root, name), encoding="utf-8") as a, \
+                    open(os.path.join(whole, name), encoding="utf-8") as b:
+                self.assertEqual(sorted(a.read().splitlines()), sorted(b.read().splitlines()),
+                                 name)
 
     def test_the_build_after_a_stopped_fresh_one_is_fresh_too(self):
         """A stopped ``--fresh`` build leaves its nets' files and the older committed layout
