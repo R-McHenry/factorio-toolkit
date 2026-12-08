@@ -5,7 +5,7 @@
   4,
   12
  ],
- "belt_stack": 1,
- "research": "all (the lab force; out/force.json gives the hand sizes)",
+ "belt_stack": 4,
+ "research": "all (the lab force had everything researched; out/force.json gives the hand sizes; belt stacking on, though no layout here has a stack inserter)",
  "modules": "as the source writes them (prod2 in crafters, speed2 beacons)"
 }

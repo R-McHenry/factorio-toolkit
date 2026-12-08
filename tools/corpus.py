@@ -644,16 +644,18 @@ def load_oracle():
     return oracle
 
 
+#: the longest an entry may take to settle before it is "did not settle" (2 game hours)
+SETTLE_MAX = 2 * 3600 * 60
+
+
 def window(e, ticks=None, warm=None):
-    """(ticks, warm) of an entry's measurement: counting whole items, a window of T s resolves
-    1/T items/s, so the window is long enough that 1% of the smallest consumer ask is one item
-    (at least 180 s); warm 120 s for chests and belts, 2400 s where machines must fill (the smelter stack measured short after 600 s and at its asks after 2400 s)."""
+    """(ticks, warm) of an entry's measurement. Counting whole items, a window of T s resolves
+    1/T items/s, so a window is long enough that 1% of the smallest consumer ask is one item (at
+    least 60 s). Warm: ``"settle"`` (the oracle runs windows back to back until two agree within
+    1%), unless the caller gives ticks."""
     asks = [a["rate"] for a in e.consumers().values() if a.get("rate")]
-    secs = max(180, math.ceil(100 / min(asks))) if asks else 180
-    if warm is None and e.build.get("warm_s"):
-        warm = int(e.build["warm_s"] * 60)            # the warm found for this entry
-    machines = bool(e.build.get("force")) or bool(e.asks.get("internal"))
-    return (ticks or secs * 60), (warm if warm is not None else (2400 if machines else 120) * 60)
+    secs = max(60, math.ceil(100 / min(asks))) if asks else 60
+    return (ticks or secs * 60), (warm if warm is not None else "settle")
 
 
 def oracle_asks(e):
@@ -702,12 +704,16 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
             flat = elaborate(e, cat or Catalog.load(), layout=fkp.load(lay_path))
         except Exception:            # noqa: BLE001 - chest ends need no Flat
             flat = None
-    research = "none"
+    force = e.build.get("force") or {}
+    research = force.get("research", "none")
     hands = force_hands(e)
-    stack = int((e.build.get("force") or {}).get("belt_stack", 1))
+    stack = int(force.get("belt_stack", 1))
     try:
-        o_ctx = oracle.Oracle(name=f"corpus-{e.name}", research=research, hands=hands,
-                              belt_stack=stack)
+        if research == "all":
+            o_ctx = oracle.Oracle(name=f"corpus-{e.name}", research="all")
+        else:
+            o_ctx = oracle.Oracle(name=f"corpus-{e.name}", research=research, hands=hands,
+                                  belt_stack=stack)
     except TypeError:
         o_ctx = oracle.Oracle(name=f"corpus-{e.name}")
     with o_ctx as o:
@@ -715,20 +721,30 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
         o.feed(p, asks=asks, supply=supply)
         metered = [] if supply != "asks" else \
             sorted(k for k, a in e.drivers().items() if a.get("stated"))
-        m = o.measure(p, ticks, asks=asks, warm=warm)
+        if warm == "settle":
+            m = o.measure(p, ticks, asks=asks, warm="settle", settle_max=SETTLE_MAX)
+        else:
+            m = o.measure(p, ticks, asks=asks, warm=warm)
         version = getattr(m, "version", None) or getattr(o, "version", "")
         hands = getattr(m, "hands", None) or getattr(o, "hands", None)
     rows = _named(list(m), m)
     table, passed = compare(rows, e.ends)
+    settled = getattr(m, "settled", None)
+    windows = getattr(m, "windows", 1)
+    if warm == "settle" and settled is False:
+        passed = False
+        print(f"-- {e.name}: did not settle in {SETTLE_MAX // 60} s ({windows} windows)")
     print_compare(e.name, table, passed)
     for d in rows:
         a = e.ends.get(d["end"], {})
         if a.get("role") == "driver":
             print(f"  {d['end']:<16} driver  {str(d.get('item')):<18} rate {_fmt(a.get('rate')):>7} "
                   f"put on {_fmt(d.get('got')):>7}  {'stated' if a.get('stated') else 'derived'}")
-    print(f"  window {ticks} ticks after {warm} warm, Factorio {version}, research {research}, "
+    print(f"  window {ticks} ticks, warm {warm} ({windows} windows, settled {settled}, "
+          f"start tick {getattr(m, 'start', None)}), Factorio {version}, research {research}, "
           f"{len(metered)} stated drivers metered")
-    last = {"rows": rows, "ticks": ticks, "warm": warm, "factorio": version,
+    last = {"rows": rows, "ticks": ticks, "warm": warm, "windows": windows, "settled": settled,
+            "start": getattr(m, "start", None), "factorio": version,
             "research": research, "metered_drivers": metered, "passed": passed,
             "layout_sha256": sha256(lay_path),
             "date": now or datetime.datetime.now().isoformat(timespec="seconds")}
@@ -737,6 +753,7 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
         json.dump(last, fh, indent=1, default=str)
     if passed and record:
         rec = {"rows": rows, "ticks": ticks, "warm": warm, "window_s": ticks / 60,
+               "windows": windows, "settled": settled, "start": getattr(m, "start", None),
                "factorio": version, "research": research, "metered_drivers": metered,
                "capped_sinks": True,
                "hands": list(hands) if isinstance(hands, (list, tuple)) else hands,

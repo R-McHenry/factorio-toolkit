@@ -12,7 +12,7 @@
    "end": "box2",
    "item": "iron-plate",
    "asked": 2.5,
-   "got": 2.3944444444444444,
+   "got": 2.5833333333333335,
    "connected": true,
    "oracle_end": "box2/c0"
   },
@@ -20,7 +20,7 @@
    "end": "box3",
    "item": "iron-plate",
    "asked": 2.5,
-   "got": 2.6055555555555556,
+   "got": 2.4166666666666665,
    "connected": true,
    "oracle_end": "box3/c0"
   },
@@ -28,7 +28,7 @@
    "end": "coal1",
    "item": "coal",
    "asked": 0.54,
-   "got": 0.5444444444444444,
+   "got": 0.5333333333333333,
    "connected": null,
    "oracle_end": "coal1/c0"
   },
@@ -60,7 +60,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m0"
   },
@@ -68,7 +68,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m0"
   },
@@ -76,7 +76,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.3,
    "connected": true,
    "oracle_end": "smelt/m1"
   },
@@ -84,7 +84,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.3,
    "connected": null,
    "oracle_end": "smelt/m1"
   },
@@ -108,7 +108,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m3"
   },
@@ -116,7 +116,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m3"
   },
@@ -124,7 +124,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m4"
   },
@@ -132,7 +132,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m4"
   },
@@ -140,7 +140,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m5"
   },
@@ -148,7 +148,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m5"
   },
@@ -156,7 +156,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m6"
   },
@@ -164,7 +164,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m6"
   },
@@ -204,7 +204,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m9"
   },
@@ -212,7 +212,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m9"
   },
@@ -220,7 +220,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m10"
   },
@@ -228,7 +228,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m10"
   },
@@ -236,7 +236,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m11"
   },
@@ -244,7 +244,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m11"
   },
@@ -252,7 +252,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m12"
   },
@@ -260,7 +260,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m12"
   },
@@ -300,7 +300,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m15"
   },
@@ -308,7 +308,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m15"
   },
@@ -316,7 +316,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m16"
   },
@@ -324,7 +324,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m16"
   },
@@ -332,7 +332,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m17"
   },
@@ -340,7 +340,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m17"
   },
@@ -348,7 +348,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m18"
   },
@@ -356,7 +356,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m18"
   },
@@ -396,7 +396,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m21"
   },
@@ -404,7 +404,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m21"
   },
@@ -412,7 +412,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": true,
    "oracle_end": "smelt/m22"
   },
@@ -420,7 +420,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "smelt/m22"
   },
@@ -428,7 +428,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.3,
    "connected": true,
    "oracle_end": "smelt/m23"
   },
@@ -436,14 +436,17 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.3,
    "connected": null,
    "oracle_end": "smelt/m23"
   }
  ],
- "ticks": 10800,
- "warm": 144000,
- "window_s": 180.0,
+ "ticks": 3600,
+ "warm": "settle",
+ "window_s": 60.0,
+ "windows": 35,
+ "settled": true,
+ "start": 123000,
  "factorio": "2.1.26",
  "research": "none",
  "metered_drivers": [
@@ -460,10 +463,10 @@
  },
  "layout_sha256": "d2f5d7b22a59f5552d99363ce5938b1e516be7458c7d6ef401889d8a5fc1a968",
  "asks_sha256": "11833338d7535546d363a2e8ed23ab573c489c2bc6775e04037a660433bddd52",
- "date": "2026-12-07T23:24:27",
+ "date": "2026-12-07T23:37:00",
  "toolkit": {
   "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\corpus",
-  "sha": "cf8f19e",
+  "sha": "e3c60a8",
   "version": "4.3.0",
   "router": "5.0-integ"
  }

@@ -1,5 +1,4 @@
 {
  "route": {},
- "warm_s": 2400,
- "warm_note": "measured short after 600 s warm (box2 0.824, box3 0.916) and at its asks after 2400 s"
+ "warm_note": "measured short after 600 s warm (box2 0.824, box3 0.916); at its asks after 2400 s; admit now uses warm=\"settle\""
 }

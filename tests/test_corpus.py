@@ -113,7 +113,7 @@ class _FakeOracle:
             def feed(self, p, asks=None, **kw):
                 fake.calls.append(("feed", p, sorted(asks or {})))
 
-            def measure(self, p, ticks, asks=None, warm=0):
+            def measure(self, p, ticks, asks=None, warm=0, **kw):
                 fake.calls.append(("measure", ticks, warm))
                 rows = []
                 for end in sorted(fake.got):

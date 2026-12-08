@@ -339,7 +339,8 @@ def make(name, spec):
         fh.write("\n")
     with open(os.path.join(d, "build.json"), "w", encoding="utf-8", newline="\n") as fh:
         force = json.load(open(os.path.join(lab, "out", "force.json"), encoding="utf-8"))
-        json.dump({"route": {}, "force": {"hand": force["hand"], "bulk_hand": force["bulk_hand"]},
+        json.dump({"route": {}, "force": {"hand": force["hand"], "bulk_hand": force["bulk_hand"],
+                                         "research": "all", "belt_stack": 4},
                    "note": "the lab built it with lab.build.fkb (hands maximize, tier "
                    "maximize, express belts, bulk inserters) on a force with inserter capacity "
                    "researched (force: the lab's out/force.json; the oracle's force needs the "
@@ -350,8 +351,10 @@ def make(name, spec):
     with open(os.path.join(d, "layout.meta.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"laid_by": f"fk lab on lab-session/fk-run (lab/{spec['lab']}/lab_feed.fkp), "
                    "toolkit 3.x of its day, lab.build.fkb", "laid": stamp.isoformat(),
-                   "hands": [force["hand"], force["bulk_hand"]], "belt_stack": 1,
-                   "research": "all (the lab force; out/force.json gives the hand sizes)",
+                   "hands": [force["hand"], force["bulk_hand"]], "belt_stack": 4,
+                   "research": "all (the lab force had everything researched; out/force.json "
+                   "gives the hand sizes; belt stacking on, though no layout here has a stack "
+                   "inserter)",
                    "modules": "as the source writes them (prod2 in crafters, speed2 beacons)"},
                   fh, indent=1)
         fh.write("\n")
