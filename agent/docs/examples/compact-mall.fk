@@ -1,7 +1,7 @@
 # compact-mall.fk: a mall laid out the way Rory prescribed (2026-10-21). Plot 50x16. Rows with no
 # gap between chains and a 1-tile gap inside a chain (that gap holds the one inserter linking a
 # maker to what takes its output); two rows face one 4-tile corridor (y 5..8) carrying the iron in
-# and the products out. One iron net, one copper net, one sushi products net into one unlimited
+# and the products out. One iron net, one copper net, one sushi products net into one
 # chest, the limit on each maker's output hand (`set yu.out: logistic=underground-belt<50`).
 # Run:  fk check compact-mall.fk    fk build --to report_checks
 # Expect: four `could-pair` lines, `advice limited-why net products`; `compact-mall: 20 nets: 20
@@ -36,8 +36,10 @@ drill  = Assembler<recipe=electric-mining-drill> @(36, 9)
 cd     = Assembler<recipe=electronic-circuit>     @(40, 9)
 kd     = Assembler<recipe=copper-cable>           @(44, 9)
 
-# the one chest every product goes into, at the corridor's west end
-box    = Chest<provider>                          @(0, 6)
+# the one chest every product goes into, at the corridor's west end. Its rate is what the mall is
+# for: 0.5 products/s in all, about what the 4/s of iron makes; the router sizes every maker's
+# hands from it (with no rate, from the makers' full speed: 9 iron/s into one assembler)
+box    = Chest<provider, rate=0.5/s>              @(0, 6)
 
 # the plates in (stand-ins for the belts from your smelting)
 fe     = Chest<requester, item=iron-plate, rate=4/s>     @(24, 6)
