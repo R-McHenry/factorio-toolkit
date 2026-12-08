@@ -228,36 +228,93 @@ class AskTable(unittest.TestCase):
 
     def test_a_row_for_each_end_and_a_total_for_each_net(self):
         t = steps.asks(self.flat, CAT)
-        ends = {(r.net, r.end, r.role) for r in t.rows}
+        ends = {(r.net, r.end, r.role, r.item) for r in t.rows}
         want = set()
         for name, net in self.flat.nets.items():
-            want |= {(name, k, "driver") for k, _i in net.drivers}
-            want |= {(name, k, "consumer") for k, _i in net.consumers}
+            want |= {(name, k, "driver", i) for k, i in net.drivers}
+            want |= {(name, k, "consumer", i) for k, i in net.consumers}
         self.assertEqual(ends, want)
         self.assertEqual(len(t.rows), len(ends))
         self.assertEqual(set(t.nets), set(self.flat.nets))
         for name, tot in t.nets.items():
-            put = [r.ask for r in t.of(name) if r.role == "driver" and r.ask is not None]
-            take = [r.ask for r in t.of(name) if r.role == "consumer" and r.ask is not None]
+            put = [r.rate for r in t.of(name) if r.role == "driver" and r.rate is not None]
+            take = [r.rate for r in t.of(name) if r.role == "consumer" and r.rate is not None]
             known = [sum(v) for v in (put, take) if v]
             self.assertEqual(tot.total, min(known) if known else None, name)
-        self.assertTrue(t.end("fe", "src/c0", "driver").stated)
-        self.assertIsNone(t.end("fe", "src", "driver"))
+        for r in t.rows:
+            self.assertIn(r.basis, steps.ASK_BASES)
+            self.assertEqual(r.rate is None, r.basis == "none", r)
+            self.assertEqual(r.stated, r.basis == "stated", r)
+            self.assertFalse(r.intermittent)
+        src = t.end("fe", "src/c0", "driver")
+        self.assertTrue(src.stated)
+        self.assertEqual((src.item, src.kind, src.lane), ("iron-plate", "holder", None))
+        self.assertIs(t.end("fe", "src", "driver"), src)      # by the instance: its one holder
         take = [r for r in t.of("fe") if r.role == "consumer"]
         self.assertEqual(len(take), 2)
-        self.assertFalse(any(r.stated for r in take))
-        self.assertAlmostEqual(sum(r.ask for r in take), t.nets["fe"].demand)
+        self.assertEqual({r.basis for r in take}, {"recipe"})
+        self.assertAlmostEqual(sum(r.rate for r in take), t.nets["fe"].demand)
         self.assertGreater(t.nets["fe"].demand, 0)
+        self.assertEqual(t.end("g", "out", "consumer").basis, "sole")
+        self.assertEqual(steps.ASK_TOLERANCE, 0.99)
+
+    def test_an_unrated_consumer_sharing_its_net_is_marked_and_found(self):
+        path = os.path.join(self.dir, "u.fk")
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"
+                     "g1 = AsmRow<n=2, recipe=iron-gear-wheel> @(8, 0)\n"
+                     "a = Chest<provider> @(18, 0)\nb = Chest<provider> @(18, 6)\n"
+                     "c = Chest<provider, rate=0.5/s> @(18, 12)\n"
+                     "net fe: src -> g1\nnet g: g1 -> a, b, c\n")
+        flat = steps.elaborate([steps.Module("u", "u", path)], CAT).flats["u"]
+        t = steps.asks(flat, CAT)
+        self.assertEqual({r.end.split("/")[0]: r.basis for r in t.of("g") if r.role == "consumer"},
+                         {"a": "share", "b": "share", "c": "stated"})
+        self.assertEqual(sorted(c.code for c in t.checks), ["unrated-end"] * 2)
+        self.assertIn("write rate= or intermittent", t.checks[0].msg)
 
     def test_the_figures_are_the_ones_the_router_routes_with(self):
         lay = steps.place({"t": self.flat}, self.mods, CAT).layouts["t"]
         r = steps.route(self.flat, lay, CAT)
         need = r.sizing["need"]
-        t = steps.asks(self.flat, CAT)
-        got = {(x.net, x.end, "out" if x.role == "driver" else "in"): x.ask
-               for x in t.rows if x.ask is not None}
-        self.assertEqual(got, dict(need))
         self.assertTrue(need)
+        self.assertEqual(_summed(steps.asks(self.flat, CAT)), _rounded(need))
+
+    def test_and_so_in_every_example(self):
+        # the table is worked an item at a time, the router's own an end at a time
+        # (route._tap_counts): the same figures, and ports are rows
+        from fkcore import route
+        here = os.path.join(ROOT, "agent", "docs", "examples")
+        seen = ports = 0
+        for f in sorted(os.listdir(here)):
+            if not f.endswith(".fk"):
+                continue
+            net = steps.elaborate([steps.Module(f[:-3], f[:-3], os.path.join(here, f))], CAT)
+            for flat in net.flats.values():
+                need = {}
+                route._tap_counts(flat, CAT, need, [0.0])
+                t = steps.asks(flat, CAT)
+                self.assertEqual(_summed(t), _rounded(need), f)
+                seen += len(t.rows)
+                ports += sum(1 for r in t.rows if r.kind == "port")
+                self.assertEqual({r.end for r in t.rows if r.kind == "port"},
+                                 {k for n in flat.nets.values()
+                                  for k, _i in n.drivers + n.consumers if k in flat.ports}, f)
+        self.assertGreater(seen, 200)
+        self.assertGreater(ports, 0)
+
+
+def _rounded(need):
+    return {k: round(v, 9) for k, v in need.items()}
+
+
+def _summed(table):
+    got = {}
+    for x in table.rows:
+        if x.rate is not None:
+            k = (x.net, x.end, "out" if x.role == "driver" else "in")
+            got[k] = got.get(k, 0.0) + x.rate
+    return _rounded(got)
 
 
 if __name__ == "__main__":

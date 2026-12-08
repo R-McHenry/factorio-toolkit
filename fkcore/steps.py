@@ -107,16 +107,63 @@ class Sized:
 
 
 @dataclass(frozen=True)
+class Force:
+    """The force's hands, as a value: an inserter's hand, a bulk inserter's, and how high a belt
+    stacks. They change the route and whether an ask can be met, so they are an input of the
+    build, not a file a step reads. ``hands`` and ``tier`` take ``hand`` and ``bulk_hand`` and
+    ``route`` takes ``hand_size`` (``sizes``): the caller gives each from one ``Force``.
+    ``fkcore.flow`` still finds the figures itself (``flow._hands``: the script's option, else a
+    live read over the game link, else ``out/force.json``, else 1), and nothing reads
+    ``belt_stack`` yet."""
+    hand: int = 1
+    bulk_hand: int = 1
+    belt_stack: int = 1
+    note: str = ""
+
+    @property
+    def sizes(self):
+        return (self.hand, self.bulk_hand)
+
+
+#: the one tolerance (SPEC A7): an end is met when it gets this share of its figure. It stands
+#: beside the table; a judge reads it from here and has none of its own.
+ASK_TOLERANCE = 0.99
+
+#: ``AskRow.basis``: where an end's figure comes from.
+#:   stated    the designer wrote ``rate=`` on the end
+#:   recipe    the machine's need or make at its utilisation in the sizing model
+#:   sole      an unrated consumer alone on its net: owed what the net supplies
+#:   share     an unrated consumer that shares its net with other consumers: today an equal
+#:             share by sink count; decided 2026-12-07 to become a finding ("write rate= or
+#:             intermittent") and to be treated as intermittent (A5 looks for these rows)
+#:   supply    an unrated driver: an equal share of what the net's consumers need
+#:   none      today's code has no figure (``why`` says which case); the decided shape has no
+#:             such state, so every row of this basis is work A5 owes
+ASK_BASES = ("stated", "recipe", "sole", "share", "supply", "none")
+
+
+@dataclass(frozen=True)
 class AskRow:
-    """One end of a net and what it must be able to carry. ``end`` is the machine's key in
-    ``Flat.machines``; ``role`` is ``driver`` or ``consumer``; ``ask`` is items per second, or
-    None when the end has no figure (``why`` says which case)."""
+    """One end of a net, one item, and what the end must be able to carry.
+
+    ``end`` is the netlist's end key: a chest's or machine's entity key (``c3/c0``), a port's
+    ``flat.ports`` key (``bay_redbay/out_a``); ``kind`` says which (``holder`` | ``port``).
+    ``role`` is ``driver`` or ``consumer``. ``rate`` is items per second; None only where
+    ``intermittent`` is set or ``basis`` is ``none``. ``stated`` is true where the designer wrote
+    the figure, false where it is derived. ``intermittent``: the designer marked the end as
+    connected and owed no rate, the other ends sized as if it does not draw (no source syntax
+    writes it yet: false in every row today). ``lane`` is the lane the end's net must arrive on
+    (``L`` | ``R``), None where either will do."""
     net: str
     end: str
     role: str
-    items: tuple
-    ask: float | None
+    item: str
+    rate: float | None
     stated: bool = False
+    intermittent: bool = False
+    lane: str | None = None
+    basis: str = "recipe"
+    kind: str = "holder"
     why: str = ""
 
 
@@ -141,12 +188,16 @@ class AskTable:
     lines: list = field(default_factory=list)
     checks: list = field(default_factory=list)
 
-    def end(self, net, end, role):
-        """The row of one end, or None."""
-        for r in self.rows:
-            if (r.net, r.end, r.role) == (net, end, role):
+    def end(self, net, end, role, item=None):
+        """The row of one end (its first item's, or ``item``'s), or None. ``end`` is the end
+        key, or the name of an instance that owns one holder on that net in that role."""
+        got = [r for r in self.rows if (r.net, r.role) == (net, role)
+               and (item is None or r.item == item)]
+        for r in got:
+            if r.end == end:
                 return r
-        return None
+        under = [r for r in got if r.kind == "holder" and r.end.startswith(end + "/")]
+        return under[0] if len({r.end for r in under}) == 1 else None
 
     def of(self, net):
         """A net's rows, drivers first."""
@@ -916,59 +967,102 @@ ASKS_BASIS = ("router sizing (route._tap_counts): a machine's need or make times
 
 
 def asks(flat, cat) -> AskTable:
-    """One factory's ask table: a figure for each end of each net and a total for each net.
+    """One factory's ask table: a row for each end of each net and each item it carries there,
+    and a total for each net. Port ends are rows like any other.
 
     For now (A1) the figures are the ones the router computes today for its inserter counts
-    (``route._tap_counts``, read after a route as ``Routed.sizing["need"]``), unchanged; SPEC
-    part 5's single table (nominal speed, ``rate=`` on any consumer, P1 as a policy) replaces
-    the computation, not this shape. An end the router has no figure for has ``ask`` None and a
-    ``why``: a fluid end, a mall's link (sized at one hand), an end whose machine has no rate
-    for the item, or a rate the model leaves unbounded. ``stated`` is true where the designer
-    wrote ``rate=`` on a chest at the end (a sink's drain, a requester's rate): the cases the
-    netlist marks today; ``rate=`` on a lab or a pump is not told apart from a recipe's rate.
+    (``route._tap_counts``, read after a route as ``Routed.sizing["need"]``, which sums an end's
+    items), unchanged, computed here an item at a time; a test holds the two equal. SPEC part
+    5's single table (nominal speed, ``rate=`` on any end, P1 as a policy) replaces the
+    computation, not this shape. ``AskRow.basis`` says where each figure comes from
+    (``ASK_BASES``). A row of basis ``none`` has no figure and a ``why``: a fluid end, a mall's
+    link (sized at one hand), a port (a conduit with no rate of its own), an end whose machine
+    has no rate for the item. ``stated`` is true where the designer wrote ``rate=`` on a chest
+    at the end (a sink's drain, a requester's rate): the cases the netlist marks today;
+    ``rate=`` on a lab or a pump is not told apart from a recipe's rate.
+
+    Findings: ``unrated-end``, a consumer of basis ``share``.
 
     A net's total is the lesser of what its drivers supply and what its consumers take, over
-    the ends that have figures (``route._net_flow``)."""
-    need = {}
-    routemod._tap_counts(flat, cat, need, [0.0])
+    the rows that have figures (``route._net_flow``)."""
+    from . import routed as routedmod
+    model = routedmod.sizing_model(flat)
     mall = routemod._mall_makers(flat, cat)
-    rows = []
+    inf = routemod.INF_RATE
+    rows, found = [], []
     for name, net in flat.nets.items():
         for role, ends in (("driver", net.drivers), ("consumer", net.consumers)):
-            by = {}
             for key, item in ends:
-                by.setdefault(key, []).append(item)
-            for key, items in by.items():
-                side = "out" if role == "driver" else "in"
-                ask = need.get((name, key, side))
                 m = flat.machines.get(key)
-                why = ""
-                if ask is None:
-                    why = ("no machine of that key" if m is None
-                           else "fluid" if all(cat.is_fluid(i) for i in items)
-                           else "mall link: one hand" if key in mall
-                           else "no rate known")
-                stated = bool(m is not None and (
-                    (role == "consumer" and m.drain is not None)
-                    or (role == "driver" and m.extra.get("role") and not m.source
-                        and any(m.makes.get(i, 0.0) not in (0.0, float("inf")) for i in items))))
-                rows.append(AskRow(name, key, role, tuple(items), ask, stated, why))
+                port = flat.ports.get(key)
+                kind = "port" if port is not None else "holder"
+                lane = net.lane or (port.lane if port is not None else None)
+                rate, basis, why, stated = None, "none", "", False
+                if m is None:
+                    why = "no machine of that key"
+                elif cat.is_fluid(item):
+                    why = "fluid"
+                elif key in mall:
+                    why = "mall link: one hand"
+                elif role == "consumer":
+                    r = m.needs.get(item, 0.0) * model.util.get(key, 1.0)
+                    basis = "recipe"
+                    if not r and m.sink:
+                        st = model.nets.get((name, item))
+                        n = sum(1 for k, i in net.consumers
+                                if i == item and flat.machines[k].sink)
+                        r = st.to_sinks / max(1, n) if st is not None and st.to_sinks < inf else 0.0
+                        others = sum(1 for k, i in net.consumers if i == item and k != key)
+                        basis = "share" if others else "sole"
+                        if m.drain is not None:
+                            r, basis, stated = min(r, m.drain), "stated", True
+                    if 0 < r < inf:
+                        rate = r
+                    else:
+                        basis, stated = "none", False
+                        why = "a port: no rate of its own" if port is not None else "no rate known"
+                else:
+                    r = m.makes.get(item, 0.0)
+                    if r >= inf:
+                        st = model.nets.get((name, item))
+                        n = sum(1 for _k, i in net.drivers if i == item)
+                        r = st.delivered / max(1, n) if st is not None and st.delivered < inf else 0.0
+                        basis = "supply"
+                    else:
+                        r *= model.util.get(key, 1.0)
+                        stated = bool(m.extra.get("role") and not m.source and r)
+                        basis = "stated" if stated else "recipe"
+                    if r > 0:
+                        rate = r
+                    else:
+                        basis, stated = "none", False
+                        why = "a port: no rate of its own" if port is not None else "no rate known"
+                rows.append(AskRow(name, key, role, item, rate, stated, False, lane, basis,
+                                   kind, why))
+                if basis == "share":
+                    found.append(Check("unrated-end", f"net {name}", f"{key} takes {item} with "
+                                       f"no rate and shares the net with other consumers: write "
+                                       f"rate= or intermittent (sized today at an equal share, "
+                                       f"{rate:g}/s)", net.line))
     nets = {}
     for name in flat.nets:
-        put = [r.ask for r in rows if r.net == name and r.role == "driver" and r.ask is not None]
-        take = [r.ask for r in rows if r.net == name and r.role == "consumer"
-                and r.ask is not None]
+        put = [r.rate for r in rows if r.net == name and r.role == "driver"
+               and r.rate is not None]
+        take = [r.rate for r in rows if r.net == name and r.role == "consumer"
+                and r.rate is not None]
         supply, demand = (sum(put) if put else None), (sum(take) if take else None)
         known = [v for v in (supply, demand) if v is not None]
         nets[name] = AskNet(name, supply, demand, min(known) if known else None)
     lines = [f"{len(rows)} ends on {len(nets)} nets; "
-             f"{sum(1 for r in rows if r.ask is None)} ends with no ask"]
+             f"{sum(1 for r in rows if r.rate is None)} with no figure"]
     for name, t in nets.items():
-        lines.append(f"  net {name}: total " + ("no ask" if t.total is None else f"{t.total:g}/s"))
-        lines += [f"    {r.role:<8} {r.end}: " + (f"no ask ({r.why})" if r.ask is None
-                                                  else f"{r.ask:g}/s")
-                  + (" (stated)" if r.stated else "") for r in rows if r.net == name]
-    return AskTable(rows, nets, ASKS_BASIS, lines, [])
+        lines.append(f"  net {name}: total "
+                     + ("no figure" if t.total is None else f"{t.total:g}/s"))
+        lines += [f"    {r.role:<8} {r.end} {r.item}: "
+                  + (f"no figure ({r.why})" if r.rate is None else f"{r.rate:g}/s")
+                  + f" ({r.basis})" + (f" lane {r.lane}" if r.lane else "")
+                  for r in rows if r.net == name]
+    return AskTable(rows, nets, ASKS_BASIS, lines, found)
 
 
 def place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement:
