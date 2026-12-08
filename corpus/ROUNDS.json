@@ -1,0 +1,54 @@
+{
+ "note": "SPEC C6 (Rory 12-07): the corpus is routed in rounds of increasing effort; a design passes at the first round that meets its asks. Each round's keys apply only where the checked-out toolkit takes them: route keywords by route_layout's signature (main: m2m), ladder by route_layout(ladders=) (the router branch). Proposed by the lead 12-07; change here, not in code.",
+ "rounds": [
+  {
+   "n": 1,
+   "name": "defaults",
+   "route": {},
+   "ladder": null
+  },
+  {
+   "n": 2,
+   "name": "lanes and branch",
+   "route": {
+    "m2m": true
+   },
+   "ladder": {
+    "lanes": "auto",
+    "branch": "auto",
+    "ground": "auto",
+    "effort": 5
+   }
+  },
+  {
+   "n": 3,
+   "name": "+ width",
+   "route": {
+    "m2m": true
+   },
+   "ladder": {
+    "lanes": "auto",
+    "branch": "auto",
+    "ground": "auto",
+    "width": "auto",
+    "effort": 8
+   }
+  },
+  {
+   "n": 4,
+   "name": "everything on",
+   "route": {
+    "m2m": true
+   },
+   "ladder": {
+    "lanes": "auto",
+    "branch": "auto",
+    "ground": "auto",
+    "width": "auto",
+    "tier": "auto",
+    "share": "auto",
+    "effort": 8
+   }
+  }
+ ]
+}

@@ -1,0 +1,1292 @@
+fkp 1 factory purchain
+size 100x56
+inst purchain PurChain at 4,4 rot 0 sig e78e12b2d5
+inst purchain/fes/0 FurnB ore=iron-ore plate=iron-plate at 68,36 rot 0 sig 857fb36f6b
+inst purchain/fes/0/b Beacon at 68,36 rot 0 sig 0ba690cc2a
+inst purchain/fes/0/f EFurn recipe=iron-plate at 73,36 rot 0 sig e4c86cf0dd
+inst purchain/fes/1 FurnB ore=iron-ore plate=iron-plate at 68,33 rot 0 sig 533b07fb1b
+inst purchain/fes/1/b Beacon at 68,33 rot 0 sig 0ba690cc2a
+inst purchain/fes/1/f EFurn recipe=iron-plate at 73,33 rot 0 sig e4c86cf0dd
+inst purchain/p/0 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack at 89,35 rot 0 sig 6caa7c887a
+inst purchain/p/0/b Beacon at 89,35 rot 0 sig 0ba690cc2a
+inst purchain/p/0/u Asm3 recipe=production-science-pack at 94,35 rot 3 sig 36d44730b6
+inst purchain/p/1 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack at 89,31 rot 0 sig a81199330a
+inst purchain/p/1/b Beacon at 89,31 rot 0 sig 0ba690cc2a
+inst purchain/p/1/u Asm3 recipe=production-science-pack at 94,31 rot 3 sig 36d44730b6
+inst purchain/p/2 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack at 89,27 rot 0 sig 6c5f2ceedf
+inst purchain/p/2/b Beacon at 89,27 rot 0 sig 0ba690cc2a
+inst purchain/p/2/u Asm3 recipe=production-science-pack at 94,27 rot 3 sig 36d44730b6
+inst purchain/p/3 Asm3B a=electric-furnace b=productivity-module c=rail out=production-science-pack recipe=production-science-pack at 89,23 rot 0 sig 77c6f264f1
+inst purchain/p/3/b Beacon at 89,23 rot 0 sig 0ba690cc2a
+inst purchain/p/3/u Asm3 recipe=production-science-pack at 94,23 rot 3 sig 36d44730b6
+inst purchain/r1 RailLine at 4,4 rot 0 sig a61ead56c1
+inst purchain/r1/fe/0 FurnB ore=iron-ore plate=iron-plate at 4,36 rot 0 sig 70ee12f3c9
+inst purchain/r1/fe/0/b Beacon at 4,36 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/0/f EFurn recipe=iron-plate at 9,36 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/1 FurnB ore=iron-ore plate=iron-plate at 4,33 rot 0 sig 95bca3d7ca
+inst purchain/r1/fe/1/b Beacon at 4,33 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/1/f EFurn recipe=iron-plate at 9,33 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/2 FurnB ore=iron-ore plate=iron-plate at 4,30 rot 0 sig 90ba208683
+inst purchain/r1/fe/2/b Beacon at 4,30 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/2/f EFurn recipe=iron-plate at 9,30 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/3 FurnB ore=iron-ore plate=iron-plate at 4,27 rot 0 sig 83c3c259c2
+inst purchain/r1/fe/3/b Beacon at 4,27 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/3/f EFurn recipe=iron-plate at 9,27 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/4 FurnB ore=iron-ore plate=iron-plate at 4,24 rot 0 sig 5ed568cf96
+inst purchain/r1/fe/4/b Beacon at 4,24 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/4/f EFurn recipe=iron-plate at 9,24 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/5 FurnB ore=iron-ore plate=iron-plate at 4,21 rot 0 sig 170060d818
+inst purchain/r1/fe/5/b Beacon at 4,21 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/5/f EFurn recipe=iron-plate at 9,21 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/6 FurnB ore=iron-ore plate=iron-plate at 4,18 rot 0 sig fb79ab4a43
+inst purchain/r1/fe/6/b Beacon at 4,18 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/6/f EFurn recipe=iron-plate at 9,18 rot 0 sig e4c86cf0dd
+inst purchain/r1/fe/7 FurnB ore=iron-ore plate=iron-plate at 4,15 rot 0 sig cfeeee910c
+inst purchain/r1/fe/7/b Beacon at 4,15 rot 0 sig 0ba690cc2a
+inst purchain/r1/fe/7/f EFurn recipe=iron-plate at 9,15 rot 0 sig e4c86cf0dd
+inst purchain/r1/rail/0 Asm3B a=stone b=steel-plate c=iron-stick out=rail recipe=rail at 24,35 rot 0 sig 02e72d9b0b
+inst purchain/r1/rail/0/b Beacon at 24,35 rot 0 sig 0ba690cc2a
+inst purchain/r1/rail/0/u Asm3 recipe=rail at 29,35 rot 3 sig 36d44730b6
+inst purchain/r1/st/0 FurnB ore=iron-plate plate=steel-plate at 14,36 rot 0 sig 787b8b4ce3
+inst purchain/r1/st/0/b Beacon at 14,36 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/0/f EFurn recipe=steel-plate at 19,36 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/1 FurnB ore=iron-plate plate=steel-plate at 14,33 rot 0 sig 13bb70724f
+inst purchain/r1/st/1/b Beacon at 14,33 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/1/f EFurn recipe=steel-plate at 19,33 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/2 FurnB ore=iron-plate plate=steel-plate at 14,30 rot 0 sig c0c0387570
+inst purchain/r1/st/2/b Beacon at 14,30 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/2/f EFurn recipe=steel-plate at 19,30 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/3 FurnB ore=iron-plate plate=steel-plate at 14,27 rot 0 sig bb1deb87aa
+inst purchain/r1/st/3/b Beacon at 14,27 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/3/f EFurn recipe=steel-plate at 19,27 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/4 FurnB ore=iron-plate plate=steel-plate at 14,24 rot 0 sig cab7eae7b9
+inst purchain/r1/st/4/b Beacon at 14,24 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/4/f EFurn recipe=steel-plate at 19,24 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/5 FurnB ore=iron-plate plate=steel-plate at 14,21 rot 0 sig c7dd602da5
+inst purchain/r1/st/5/b Beacon at 14,21 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/5/f EFurn recipe=steel-plate at 19,21 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/6 FurnB ore=iron-plate plate=steel-plate at 14,18 rot 0 sig 5dea908e3c
+inst purchain/r1/st/6/b Beacon at 14,18 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/6/f EFurn recipe=steel-plate at 19,18 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/7 FurnB ore=iron-plate plate=steel-plate at 14,15 rot 0 sig 2a036af610
+inst purchain/r1/st/7/b Beacon at 14,15 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/7/f EFurn recipe=steel-plate at 19,15 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/8 FurnB ore=iron-plate plate=steel-plate at 14,12 rot 0 sig b2bae2082a
+inst purchain/r1/st/8/b Beacon at 14,12 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/8/f EFurn recipe=steel-plate at 19,12 rot 0 sig e4c86cf0dd
+inst purchain/r1/st/9 FurnB ore=iron-plate plate=steel-plate at 14,9 rot 0 sig f3fb04155b
+inst purchain/r1/st/9/b Beacon at 14,9 rot 0 sig 0ba690cc2a
+inst purchain/r1/st/9/f EFurn recipe=steel-plate at 19,9 rot 0 sig e4c86cf0dd
+inst purchain/r2 RailLine at 36,4 rot 0 sig f5c360aad4
+inst purchain/r2/fe/0 FurnB ore=iron-ore plate=iron-plate at 36,36 rot 0 sig 8deae8f98a
+inst purchain/r2/fe/0/b Beacon at 36,36 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/0/f EFurn recipe=iron-plate at 41,36 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/1 FurnB ore=iron-ore plate=iron-plate at 36,33 rot 0 sig d0e0456cd1
+inst purchain/r2/fe/1/b Beacon at 36,33 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/1/f EFurn recipe=iron-plate at 41,33 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/2 FurnB ore=iron-ore plate=iron-plate at 36,30 rot 0 sig 8cad591467
+inst purchain/r2/fe/2/b Beacon at 36,30 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/2/f EFurn recipe=iron-plate at 41,30 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/3 FurnB ore=iron-ore plate=iron-plate at 36,27 rot 0 sig c0d7720958
+inst purchain/r2/fe/3/b Beacon at 36,27 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/3/f EFurn recipe=iron-plate at 41,27 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/4 FurnB ore=iron-ore plate=iron-plate at 36,24 rot 0 sig d9e6a79013
+inst purchain/r2/fe/4/b Beacon at 36,24 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/4/f EFurn recipe=iron-plate at 41,24 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/5 FurnB ore=iron-ore plate=iron-plate at 36,21 rot 0 sig 64a72aca82
+inst purchain/r2/fe/5/b Beacon at 36,21 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/5/f EFurn recipe=iron-plate at 41,21 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/6 FurnB ore=iron-ore plate=iron-plate at 36,18 rot 0 sig 5de594d3c9
+inst purchain/r2/fe/6/b Beacon at 36,18 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/6/f EFurn recipe=iron-plate at 41,18 rot 0 sig e4c86cf0dd
+inst purchain/r2/fe/7 FurnB ore=iron-ore plate=iron-plate at 36,15 rot 0 sig 232cec960e
+inst purchain/r2/fe/7/b Beacon at 36,15 rot 0 sig 0ba690cc2a
+inst purchain/r2/fe/7/f EFurn recipe=iron-plate at 41,15 rot 0 sig e4c86cf0dd
+inst purchain/r2/rail/0 Asm3B a=stone b=steel-plate c=iron-stick out=rail recipe=rail at 56,35 rot 0 sig 6b59bf03ce
+inst purchain/r2/rail/0/b Beacon at 56,35 rot 0 sig 0ba690cc2a
+inst purchain/r2/rail/0/u Asm3 recipe=rail at 61,35 rot 3 sig 36d44730b6
+inst purchain/r2/st/0 FurnB ore=iron-plate plate=steel-plate at 46,36 rot 0 sig 5884e4b5b3
+inst purchain/r2/st/0/b Beacon at 46,36 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/0/f EFurn recipe=steel-plate at 51,36 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/1 FurnB ore=iron-plate plate=steel-plate at 46,33 rot 0 sig 0fda623875
+inst purchain/r2/st/1/b Beacon at 46,33 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/1/f EFurn recipe=steel-plate at 51,33 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/2 FurnB ore=iron-plate plate=steel-plate at 46,30 rot 0 sig 2d9e9131e1
+inst purchain/r2/st/2/b Beacon at 46,30 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/2/f EFurn recipe=steel-plate at 51,30 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/3 FurnB ore=iron-plate plate=steel-plate at 46,27 rot 0 sig ed2abad86e
+inst purchain/r2/st/3/b Beacon at 46,27 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/3/f EFurn recipe=steel-plate at 51,27 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/4 FurnB ore=iron-plate plate=steel-plate at 46,24 rot 0 sig 1f5e95da5f
+inst purchain/r2/st/4/b Beacon at 46,24 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/4/f EFurn recipe=steel-plate at 51,24 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/5 FurnB ore=iron-plate plate=steel-plate at 46,21 rot 0 sig 18f46f52e5
+inst purchain/r2/st/5/b Beacon at 46,21 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/5/f EFurn recipe=steel-plate at 51,21 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/6 FurnB ore=iron-plate plate=steel-plate at 46,18 rot 0 sig a810b65340
+inst purchain/r2/st/6/b Beacon at 46,18 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/6/f EFurn recipe=steel-plate at 51,18 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/7 FurnB ore=iron-plate plate=steel-plate at 46,15 rot 0 sig 1a6fe15480
+inst purchain/r2/st/7/b Beacon at 46,15 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/7/f EFurn recipe=steel-plate at 51,15 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/8 FurnB ore=iron-plate plate=steel-plate at 46,12 rot 0 sig 644cd1728f
+inst purchain/r2/st/8/b Beacon at 46,12 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/8/f EFurn recipe=steel-plate at 51,12 rot 0 sig e4c86cf0dd
+inst purchain/r2/st/9 FurnB ore=iron-plate plate=steel-plate at 46,9 rot 0 sig 6f399e6323
+inst purchain/r2/st/9/b Beacon at 46,9 rot 0 sig 0ba690cc2a
+inst purchain/r2/st/9/f EFurn recipe=steel-plate at 51,9 rot 0 sig e4c86cf0dd
+inst purchain/stick/0 Asm1B a=iron-plate out=iron-stick recipe=iron-stick at 78,35 rot 0 sig addc12f054
+inst purchain/stick/0/b Beacon at 78,35 rot 0 sig 0ba690cc2a
+inst purchain/stick/0/u Asm3 recipe=iron-stick at 83,35 rot 3 sig 3bd947971b
+cover power power pole=medium-electric-pole
+port purchain.electric_furnace_in at 88,51 dir N lane R items electric-furnace
+port purchain.fe_in at 3,51 dir N lane LR items iron-ore|iron-ore
+port purchain.productivity_module_in at 90,51 dir N lane L items productivity-module
+port purchain.pur at 95,51 dir S lane R items production-science-pack
+port purchain.stone_in at 40,51 dir N lane LR items stone|stone
+port purchain/fes/0.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/fes/0.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/fes/0.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/fes/0.pl_out at 9,2 dir S lane L items iron-plate
+port purchain/fes/1.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/fes/1.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/fes/1.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/fes/1.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/p/0.ab_in at 3,3 dir N lane LR items electric-furnace|productivity-module
+port purchain/p/0.ab_out at 3,0 dir N lane LR items electric-furnace|productivity-module
+port purchain/p/0.c_in at 9,3 dir N lane LR items rail|rail
+port purchain/p/0.c_out at 9,0 dir N lane LR items rail|rail
+port purchain/p/0.o_in at 10,0 dir S lane R items production-science-pack
+port purchain/p/0.o_out at 10,3 dir S lane R items production-science-pack
+port purchain/p/1.ab_in at 3,3 dir N lane LR items electric-furnace|productivity-module
+port purchain/p/1.ab_out at 3,0 dir N lane LR items electric-furnace|productivity-module
+port purchain/p/1.c_in at 9,3 dir N lane LR items rail|rail
+port purchain/p/1.c_out at 9,0 dir N lane LR items rail|rail
+port purchain/p/1.o_in at 10,0 dir S lane R items production-science-pack
+port purchain/p/1.o_out at 10,3 dir S lane R items production-science-pack
+port purchain/p/2.ab_in at 3,3 dir N lane LR items electric-furnace|productivity-module
+port purchain/p/2.ab_out at 3,0 dir N lane LR items electric-furnace|productivity-module
+port purchain/p/2.c_in at 9,3 dir N lane LR items rail|rail
+port purchain/p/2.c_out at 9,0 dir N lane LR items rail|rail
+port purchain/p/2.o_in at 10,0 dir S lane R items production-science-pack
+port purchain/p/2.o_out at 10,3 dir S lane R items production-science-pack
+port purchain/p/3.ab_in at 3,3 dir N lane LR items electric-furnace|productivity-module
+port purchain/p/3.ab_out at 3,0 dir N lane LR items electric-furnace|productivity-module
+port purchain/p/3.c_in at 9,3 dir N lane LR items rail|rail
+port purchain/p/3.c_out at 9,0 dir N lane LR items rail|rail
+port purchain/p/3.o_in at 10,0 dir S lane R items production-science-pack
+port purchain/p/3.o_out at 10,3 dir S lane R items production-science-pack
+port purchain/r1.ore_in at 3,39 dir N lane LR items iron-ore|iron-ore
+port purchain/r1.rail_out at 31,39 dir S lane L items rail
+port purchain/r1.stick_in at 28,39 dir N lane R items iron-stick
+port purchain/r1.stone_in at 22,39 dir N lane R items stone
+port purchain/r1/fe/0.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/0.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/0.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r1/fe/0.pl_out at 9,2 dir S lane L items iron-plate
+port purchain/r1/fe/1.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/1.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/1.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r1/fe/1.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r1/fe/2.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/2.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/2.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r1/fe/2.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r1/fe/3.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/3.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/3.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r1/fe/3.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r1/fe/4.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/4.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/4.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r1/fe/4.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r1/fe/5.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/5.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/5.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r1/fe/5.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r1/fe/6.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/6.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/6.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r1/fe/6.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r1/fe/7.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/7.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r1/fe/7.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r1/fe/7.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r1/rail/0.ab_in at 3,3 dir N lane LR items stone|steel-plate
+port purchain/r1/rail/0.ab_out at 3,0 dir N lane LR items stone|steel-plate
+port purchain/r1/rail/0.c_in at 9,3 dir N lane LR items iron-stick|iron-stick
+port purchain/r1/rail/0.c_out at 9,0 dir N lane LR items iron-stick|iron-stick
+port purchain/r1/rail/0.o_in at 10,0 dir S lane R items rail
+port purchain/r1/rail/0.o_out at 10,3 dir S lane L items rail
+port purchain/r1/st/0.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/0.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/0.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/0.pl_out at 9,2 dir S lane L items steel-plate
+port purchain/r1/st/1.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/1.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/1.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/1.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r1/st/2.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/2.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/2.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/2.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r1/st/3.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/3.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/3.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/3.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r1/st/4.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/4.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/4.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/4.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r1/st/5.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/5.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/5.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/5.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r1/st/6.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/6.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/6.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/6.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r1/st/7.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/7.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/7.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/7.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r1/st/8.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/8.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/8.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/8.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r1/st/9.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/9.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r1/st/9.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r1/st/9.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2.ore_in at 3,39 dir N lane LR items iron-ore|iron-ore
+port purchain/r2.rail_out at 31,39 dir S lane R items rail
+port purchain/r2.stick_in at 28,39 dir N lane L items iron-stick
+port purchain/r2.stone_in at 22,39 dir N lane L items stone
+port purchain/r2/fe/0.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/0.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/0.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r2/fe/0.pl_out at 9,2 dir S lane L items iron-plate
+port purchain/r2/fe/1.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/1.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/1.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r2/fe/1.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r2/fe/2.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/2.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/2.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r2/fe/2.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r2/fe/3.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/3.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/3.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r2/fe/3.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r2/fe/4.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/4.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/4.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r2/fe/4.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r2/fe/5.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/5.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/5.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r2/fe/5.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r2/fe/6.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/6.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/6.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r2/fe/6.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r2/fe/7.ore_in at 3,2 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/7.ore_out at 3,0 dir N lane LR items iron-ore|iron-ore
+port purchain/r2/fe/7.pl_in at 9,0 dir S lane R items iron-plate
+port purchain/r2/fe/7.pl_out at 9,2 dir S lane R items iron-plate
+port purchain/r2/rail/0.ab_in at 3,3 dir N lane LR items stone|steel-plate
+port purchain/r2/rail/0.ab_out at 3,0 dir N lane LR items stone|steel-plate
+port purchain/r2/rail/0.c_in at 9,3 dir N lane LR items iron-stick|iron-stick
+port purchain/r2/rail/0.c_out at 9,0 dir N lane LR items iron-stick|iron-stick
+port purchain/r2/rail/0.o_in at 10,0 dir S lane R items rail
+port purchain/r2/rail/0.o_out at 10,3 dir S lane L items rail
+port purchain/r2/st/0.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/0.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/0.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/0.pl_out at 9,2 dir S lane L items steel-plate
+port purchain/r2/st/1.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/1.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/1.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/1.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2/st/2.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/2.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/2.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/2.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2/st/3.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/3.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/3.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/3.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2/st/4.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/4.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/4.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/4.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2/st/5.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/5.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/5.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/5.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2/st/6.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/6.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/6.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/6.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2/st/7.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/7.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/7.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/7.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2/st/8.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/8.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/8.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/8.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/r2/st/9.ore_in at 3,2 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/9.ore_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/r2/st/9.pl_in at 9,0 dir S lane R items steel-plate
+port purchain/r2/st/9.pl_out at 9,2 dir S lane R items steel-plate
+port purchain/stick/0.ab_in at 3,3 dir N lane LR items iron-plate|iron-plate
+port purchain/stick/0.ab_out at 3,0 dir N lane LR items iron-plate|iron-plate
+port purchain/stick/0.o_in at 10,0 dir S lane R items iron-stick
+port purchain/stick/0.o_out at 10,3 dir S lane R items iron-stick
+e power/p0 medium-electric-pole 18.5,9.5
+e power/p1 medium-electric-pole 50.5,9.5
+e power/p2 medium-electric-pole 18.5,12.5
+e power/p3 medium-electric-pole 25.5,12.5
+e power/p4 medium-electric-pole 50.5,12.5
+e power/p5 medium-electric-pole 56.5,12.5
+e power/p6 medium-electric-pole 8.5,15.5
+e power/p7 medium-electric-pole 18.5,15.5
+e power/p8 medium-electric-pole 40.5,15.5
+e power/p9 medium-electric-pole 50.5,15.5
+e power/p10 medium-electric-pole 12.5,17.5
+e power/p11 medium-electric-pole 44.5,17.5
+e power/p12 medium-electric-pole 8.5,18.5
+e power/p13 medium-electric-pole 18.5,18.5
+e power/p14 medium-electric-pole 40.5,18.5
+e power/p15 medium-electric-pole 50.5,18.5
+e power/p16 medium-electric-pole 8.5,21.5
+e power/p17 medium-electric-pole 18.5,21.5
+e power/p18 medium-electric-pole 25.5,21.5
+e power/p19 medium-electric-pole 40.5,21.5
+e power/p20 medium-electric-pole 50.5,21.5
+e power/p21 medium-electric-pole 56.5,21.5
+e power/p22 medium-electric-pole 12.5,23.5
+e power/p23 medium-electric-pole 44.5,23.5
+e power/p24 medium-electric-pole 93.5,23.5
+e power/p25 medium-electric-pole 8.5,24.5
+e power/p26 medium-electric-pole 18.5,24.5
+e power/p27 medium-electric-pole 40.5,24.5
+e power/p28 medium-electric-pole 50.5,24.5
+e power/p29 medium-electric-pole 94.5,26.5
+e power/p30 medium-electric-pole 8.5,27.5
+e power/p31 medium-electric-pole 18.5,27.5
+e power/p32 medium-electric-pole 31.5,27.5
+e power/p33 medium-electric-pole 40.5,27.5
+e power/p34 medium-electric-pole 50.5,27.5
+e power/p35 medium-electric-pole 84.5,27.5
+e power/p36 medium-electric-pole 93.5,27.5
+e power/p37 medium-electric-pole 12.5,28.5
+e power/p38 medium-electric-pole 44.5,28.5
+e power/p39 medium-electric-pole 65.5,28.5
+e power/p40 medium-electric-pole 22.5,29.5
+e power/p41 medium-electric-pole 54.5,29.5
+e power/p42 medium-electric-pole 76.5,29.5
+e power/p43 medium-electric-pole 8.5,30.5
+e power/p44 medium-electric-pole 18.5,30.5
+e power/p45 medium-electric-pole 40.5,30.5
+e power/p46 medium-electric-pole 50.5,30.5
+e power/p47 medium-electric-pole 93.5,31.5
+e power/p48 medium-electric-pole 83.5,32.5
+e power/p49 medium-electric-pole 8.5,33.5
+e power/p50 medium-electric-pole 18.5,33.5
+e power/p51 medium-electric-pole 25.5,33.5
+e power/p52 medium-electric-pole 40.5,33.5
+e power/p53 medium-electric-pole 50.5,33.5
+e power/p54 medium-electric-pole 72.5,33.5
+e power/p55 medium-electric-pole 12.5,34.5
+e power/p56 medium-electric-pole 35.5,34.5
+e power/p57 medium-electric-pole 44.5,34.5
+e power/p58 medium-electric-pole 54.5,34.5
+e power/p59 medium-electric-pole 61.5,34.5
+e power/p60 medium-electric-pole 76.5,34.5
+e power/p61 medium-electric-pole 94.5,34.5
+e power/p62 medium-electric-pole 28.5,35.5
+e power/p63 medium-electric-pole 60.5,35.5
+e power/p64 medium-electric-pole 82.5,35.5
+e power/p65 medium-electric-pole 93.5,35.5
+e power/p66 medium-electric-pole 8.5,36.5
+e power/p67 medium-electric-pole 18.5,36.5
+e power/p68 medium-electric-pole 40.5,36.5
+e power/p69 medium-electric-pole 50.5,36.5
+e power/p70 medium-electric-pole 72.5,36.5
+e purchain/fes/0/b/m0 beacon 69.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/fes/0/f/m0 electric-furnace 74.5,37.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/fes/1/b/m0 beacon 69.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/fes/1/f/m0 electric-furnace 74.5,34.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/p/0/b/m0 beacon 90.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/p/0/u/m0 assembling-machine-3 95.5,36.5 recipe=production-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e purchain/p/1/b/m0 beacon 90.5,32.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/p/1/u/m0 assembling-machine-3 95.5,32.5 recipe=production-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e purchain/p/2/b/m0 beacon 90.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/p/2/u/m0 assembling-machine-3 95.5,28.5 recipe=production-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e purchain/p/3/b/m0 beacon 90.5,24.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/p/3/u/m0 assembling-machine-3 95.5,24.5 recipe=production-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e purchain/r1/fe/0/b/m0 beacon 5.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/fe/0/f/m0 electric-furnace 10.5,37.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/fe/1/b/m0 beacon 5.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/fe/1/f/m0 electric-furnace 10.5,34.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/fe/2/b/m0 beacon 5.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/fe/2/f/m0 electric-furnace 10.5,31.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/fe/3/b/m0 beacon 5.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/fe/3/f/m0 electric-furnace 10.5,28.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/fe/4/b/m0 beacon 5.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/fe/4/f/m0 electric-furnace 10.5,25.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/fe/5/b/m0 beacon 5.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/fe/5/f/m0 electric-furnace 10.5,22.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/fe/6/b/m0 beacon 5.5,19.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/fe/6/f/m0 electric-furnace 10.5,19.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/fe/7/b/m0 beacon 5.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/fe/7/f/m0 electric-furnace 10.5,16.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/rail/0/b/m0 beacon 25.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/rail/0/u/m0 assembling-machine-3 30.5,36.5 recipe=rail config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e purchain/r1/st/0/b/m0 beacon 15.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/0/f/m0 electric-furnace 20.5,37.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/1/b/m0 beacon 15.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/1/f/m0 electric-furnace 20.5,34.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/2/b/m0 beacon 15.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/2/f/m0 electric-furnace 20.5,31.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/3/b/m0 beacon 15.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/3/f/m0 electric-furnace 20.5,28.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/4/b/m0 beacon 15.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/4/f/m0 electric-furnace 20.5,25.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/5/b/m0 beacon 15.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/5/f/m0 electric-furnace 20.5,22.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/6/b/m0 beacon 15.5,19.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/6/f/m0 electric-furnace 20.5,19.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/7/b/m0 beacon 15.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/7/f/m0 electric-furnace 20.5,16.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/8/b/m0 beacon 15.5,13.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/8/f/m0 electric-furnace 20.5,13.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r1/st/9/b/m0 beacon 15.5,10.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r1/st/9/f/m0 electric-furnace 20.5,10.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/fe/0/b/m0 beacon 37.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/fe/0/f/m0 electric-furnace 42.5,37.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/fe/1/b/m0 beacon 37.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/fe/1/f/m0 electric-furnace 42.5,34.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/fe/2/b/m0 beacon 37.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/fe/2/f/m0 electric-furnace 42.5,31.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/fe/3/b/m0 beacon 37.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/fe/3/f/m0 electric-furnace 42.5,28.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/fe/4/b/m0 beacon 37.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/fe/4/f/m0 electric-furnace 42.5,25.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/fe/5/b/m0 beacon 37.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/fe/5/f/m0 electric-furnace 42.5,22.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/fe/6/b/m0 beacon 37.5,19.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/fe/6/f/m0 electric-furnace 42.5,19.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/fe/7/b/m0 beacon 37.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/fe/7/f/m0 electric-furnace 42.5,16.5 recipe=iron-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/rail/0/b/m0 beacon 57.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/rail/0/u/m0 assembling-machine-3 62.5,36.5 recipe=rail config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e purchain/r2/st/0/b/m0 beacon 47.5,37.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/0/f/m0 electric-furnace 52.5,37.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/1/b/m0 beacon 47.5,34.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/1/f/m0 electric-furnace 52.5,34.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/2/b/m0 beacon 47.5,31.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/2/f/m0 electric-furnace 52.5,31.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/3/b/m0 beacon 47.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/3/f/m0 electric-furnace 52.5,28.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/4/b/m0 beacon 47.5,25.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/4/f/m0 electric-furnace 52.5,25.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/5/b/m0 beacon 47.5,22.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/5/f/m0 electric-furnace 52.5,22.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/6/b/m0 beacon 47.5,19.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/6/f/m0 electric-furnace 52.5,19.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/7/b/m0 beacon 47.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/7/f/m0 electric-furnace 52.5,16.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/8/b/m0 beacon 47.5,13.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/8/f/m0 electric-furnace 52.5,13.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/r2/st/9/b/m0 beacon 47.5,10.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/r2/st/9/f/m0 electric-furnace 52.5,10.5 recipe=steel-plate config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1}]}}]}'
+e purchain/stick/0/b/m0 beacon 79.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e purchain/stick/0/u/m0 assembling-machine-3 84.5,36.5 recipe=iron-stick config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e ~purchain/ef|purchain/pm/b0 express-transport-belt 93.5,54.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b1 express-transport-belt 93.5,53.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b2 express-transport-belt 93.5,52.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b3 express-transport-belt 93.5,51.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b4 express-transport-belt 93.5,50.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b5 express-transport-belt 93.5,49.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b6 express-transport-belt 93.5,48.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b7 express-transport-belt 93.5,47.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b8 express-transport-belt 93.5,46.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b9 express-transport-belt 93.5,45.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b10 express-transport-belt 93.5,44.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b11 express-transport-belt 93.5,43.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b12 express-transport-belt 93.5,42.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b13 express-transport-belt 93.5,41.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b14 express-transport-belt 93.5,40.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b15 express-transport-belt 93.5,39.5 W net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/b16 express-transport-belt 92.5,39.5 N net=purchain/ef|purchain/pm
+e ~purchain/ef|purchain/pm/lb0 express-transport-belt 92.5,55.5 N net=purchain/ef
+e ~purchain/ef|purchain/pm/lb1 express-transport-belt 92.5,54.5 E net=purchain/ef
+e ~purchain/ef|purchain/pm/rb0 express-transport-belt 94.5,55.5 N net=purchain/pm
+e ~purchain/ef|purchain/pm/rb1 express-transport-belt 94.5,54.5 W net=purchain/pm
+e ~purchain/fe_/b0 express-transport-belt 7.5,55.5 N net=purchain/fe_
+e ~purchain/fe_/b1 express-transport-belt 7.5,54.5 N net=purchain/fe_
+e ~purchain/fe_/b2 express-transport-belt 7.5,53.5 N net=purchain/fe_
+e ~purchain/fe_/b3 express-transport-belt 7.5,52.5 N net=purchain/fe_
+e ~purchain/fe_/b4 express-transport-belt 7.5,51.5 N net=purchain/fe_
+e ~purchain/fe_/b5 express-transport-belt 7.5,50.5 N net=purchain/fe_
+e ~purchain/fe_/b6 express-transport-belt 7.5,49.5 N net=purchain/fe_
+e ~purchain/fe_/b7 express-transport-belt 7.5,48.5 N net=purchain/fe_
+e ~purchain/fe_/b8 express-transport-belt 7.5,47.5 N net=purchain/fe_
+e ~purchain/fe_/b9 express-transport-belt 8.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b10 express-transport-belt 9.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b11 express-transport-belt 10.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b12 express-transport-belt 11.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b13 express-transport-belt 12.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b14 express-transport-belt 13.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b15 express-transport-belt 14.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b16 express-transport-belt 15.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b17 express-transport-belt 16.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b18 express-transport-belt 17.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b19 express-transport-belt 18.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b20 express-transport-belt 19.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b21 express-transport-belt 20.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b22 express-transport-belt 21.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b23 express-transport-belt 22.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b24 express-transport-belt 23.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b25 express-transport-belt 24.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b26 express-transport-belt 25.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b27 express-transport-belt 26.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b28 express-transport-belt 27.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b29 express-transport-belt 28.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b30 express-transport-belt 29.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b31 express-transport-belt 30.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b32 express-transport-belt 31.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b33 express-transport-belt 32.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b34 express-transport-belt 33.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b35 express-transport-belt 34.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b36 express-transport-belt 35.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b37 express-transport-belt 36.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b38 express-transport-belt 37.5,45.5 E net=purchain/fe_
+e ~purchain/fe_/b39 express-transport-belt 39.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b40 express-transport-belt 40.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b41 express-transport-belt 41.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b42 express-transport-belt 42.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b43 express-transport-belt 43.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b44 express-transport-belt 44.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b45 express-transport-belt 45.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b46 express-transport-belt 46.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b47 express-transport-belt 47.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b48 express-transport-belt 48.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b49 express-transport-belt 49.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b50 express-transport-belt 50.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b51 express-transport-belt 51.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b52 express-transport-belt 52.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b53 express-transport-belt 53.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b54 express-transport-belt 54.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b55 express-transport-belt 55.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b56 express-transport-belt 56.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b57 express-transport-belt 57.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b58 express-transport-belt 58.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b59 express-transport-belt 59.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b60 express-transport-belt 60.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b61 express-transport-belt 61.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b62 express-transport-belt 62.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b63 express-transport-belt 63.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b64 express-transport-belt 64.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b65 express-transport-belt 65.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b66 express-transport-belt 66.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b67 express-transport-belt 67.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b68 express-transport-belt 68.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b69 express-transport-belt 69.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b70 express-transport-belt 70.5,46.5 E net=purchain/fe_
+e ~purchain/fe_/b71 express-transport-belt 71.5,46.5 N net=purchain/fe_
+e ~purchain/fe_/b72 express-transport-belt 71.5,45.5 N net=purchain/fe_
+e ~purchain/fe_/b73 express-transport-belt 71.5,44.5 N net=purchain/fe_
+e ~purchain/fe_/b74 express-transport-belt 71.5,43.5 N net=purchain/fe_
+e ~purchain/fe_/b75 express-transport-belt 71.5,42.5 N net=purchain/fe_
+e ~purchain/fe_/b76 express-transport-belt 71.5,41.5 N net=purchain/fe_
+e ~purchain/fe_/b77 express-transport-belt 71.5,40.5 N net=purchain/fe_
+e ~purchain/fe_/b78 express-transport-belt 71.5,39.5 N net=purchain/fe_
+e ~purchain/fe_/b79 express-transport-belt 39.5,45.5 N net=purchain/fe_
+e ~purchain/fe_/b80 express-transport-belt 39.5,44.5 N net=purchain/fe_
+e ~purchain/fe_/b81 express-transport-belt 7.5,45.5 N net=purchain/fe_
+e ~purchain/fe_/b82 express-transport-belt 7.5,44.5 N net=purchain/fe_
+e ~purchain/fe_/s0 express-splitter 8,46.5 N net=purchain/fe_
+e ~purchain/fe_/s1 express-splitter 38.5,46 E net=purchain/fe_
+e ~purchain/fes/0/o/b0 express-transport-belt 71.5,38.5 N net=purchain/fes/0/o
+e ~purchain/fes/0/o/b1 express-transport-belt 71.5,37.5 N net=purchain/fes/0/o
+e ~purchain/fes/0/o/b2 express-transport-belt 71.5,36.5 N net=purchain/fes/0/o
+e ~purchain/fes/0/o/i0 bulk-inserter 72.5,38.5 W net=purchain/fes/0/o
+e ~purchain/fes/0/p/b0 express-transport-belt 77.5,36.5 S net=purchain/fes/0/p
+e ~purchain/fes/0/p/b1 express-transport-belt 77.5,37.5 S net=purchain/fes/0/p
+e ~purchain/fes/0/p/b2 express-transport-belt 77.5,38.5 S net=purchain/fes/0/p
+e ~purchain/fes/0/p/i0 bulk-inserter 76.5,36.5 W net=purchain/fes/0/p
+e ~purchain/fes/1/o/b0 express-transport-belt 71.5,35.5 N net=purchain/fes/1/o
+e ~purchain/fes/1/o/b1 express-transport-belt 71.5,34.5 N net=purchain/fes/1/o
+e ~purchain/fes/1/o/b2 express-transport-belt 71.5,33.5 N net=purchain/fes/1/o
+e ~purchain/fes/1/o/i0 bulk-inserter 72.5,35.5 W net=purchain/fes/1/o
+e ~purchain/fes/1/p/b0 express-transport-belt 77.5,33.5 S net=purchain/fes/1/p
+e ~purchain/fes/1/p/b1 express-transport-belt 77.5,34.5 S net=purchain/fes/1/p
+e ~purchain/fes/1/p/b2 express-transport-belt 77.5,35.5 S net=purchain/fes/1/p
+e ~purchain/fes/1/p/i0 bulk-inserter 76.5,33.5 W net=purchain/fes/1/p
+e ~purchain/fs/b0 express-transport-belt 77.5,39.5 E net=purchain/fs
+e ~purchain/fs/b1 express-transport-belt 78.5,39.5 E net=purchain/fs
+e ~purchain/fs/b2 express-transport-belt 79.5,39.5 E net=purchain/fs
+e ~purchain/fs/b3 express-transport-belt 80.5,39.5 E net=purchain/fs
+e ~purchain/fs/b4 express-transport-belt 81.5,39.5 N net=purchain/fs
+e ~purchain/out/b0 express-transport-belt 99.5,39.5 S net=purchain/out
+e ~purchain/out/b1 express-transport-belt 99.5,40.5 S net=purchain/out
+e ~purchain/out/b2 express-transport-belt 99.5,41.5 S net=purchain/out
+e ~purchain/out/b3 express-transport-belt 99.5,42.5 S net=purchain/out
+e ~purchain/out/b4 express-transport-belt 99.5,43.5 S net=purchain/out
+e ~purchain/out/b5 express-transport-belt 99.5,44.5 S net=purchain/out
+e ~purchain/out/b6 express-transport-belt 99.5,45.5 S net=purchain/out
+e ~purchain/out/b7 express-transport-belt 99.5,46.5 S net=purchain/out
+e ~purchain/out/b8 express-transport-belt 99.5,47.5 S net=purchain/out
+e ~purchain/out/b9 express-transport-belt 99.5,48.5 S net=purchain/out
+e ~purchain/out/b10 express-transport-belt 99.5,49.5 S net=purchain/out
+e ~purchain/out/b11 express-transport-belt 99.5,50.5 S net=purchain/out
+e ~purchain/out/b12 express-transport-belt 99.5,51.5 S net=purchain/out
+e ~purchain/out/b13 express-transport-belt 99.5,52.5 S net=purchain/out
+e ~purchain/out/b14 express-transport-belt 99.5,53.5 S net=purchain/out
+e ~purchain/out/b15 express-transport-belt 99.5,54.5 S net=purchain/out
+e ~purchain/out/b16 express-transport-belt 99.5,55.5 S net=purchain/out
+e ~purchain/p/0/o/b0 express-transport-belt 99.5,35.5 S net=purchain/p/0/o
+e ~purchain/p/0/o/b1 express-transport-belt 99.5,36.5 S net=purchain/p/0/o
+e ~purchain/p/0/o/b2 express-transport-belt 99.5,37.5 S net=purchain/p/0/o
+e ~purchain/p/0/o/b3 express-transport-belt 99.5,38.5 S net=purchain/p/0/o
+e ~purchain/p/0/o/i0 long-handed-inserter 97.5,35.5 W net=purchain/p/0/o
+e ~purchain/p/0/x|purchain/p/0/y/b0 express-transport-belt 92.5,38.5 N net=purchain/p/0/x|purchain/p/0/y
+e ~purchain/p/0/x|purchain/p/0/y/b1 express-transport-belt 92.5,37.5 N net=purchain/p/0/x|purchain/p/0/y
+e ~purchain/p/0/x|purchain/p/0/y/b2 express-transport-belt 92.5,36.5 N net=purchain/p/0/x|purchain/p/0/y
+e ~purchain/p/0/x|purchain/p/0/y/b3 express-transport-belt 92.5,35.5 N net=purchain/p/0/x|purchain/p/0/y
+e ~purchain/p/0/x|purchain/p/0/y/i0 bulk-inserter 93.5,37.5 W net=purchain/p/0/x+purchain/p/0/y
+e ~purchain/p/0/z/b0 express-transport-belt 98.5,38.5 N net=purchain/p/0/z
+e ~purchain/p/0/z/b1 express-transport-belt 98.5,37.5 N net=purchain/p/0/z
+e ~purchain/p/0/z/b2 express-transport-belt 98.5,36.5 N net=purchain/p/0/z
+e ~purchain/p/0/z/b3 express-transport-belt 98.5,35.5 N net=purchain/p/0/z
+e ~purchain/p/0/z/i0 bulk-inserter 97.5,37.5 E net=purchain/p/0/z
+e ~purchain/p/1/o/b0 express-transport-belt 99.5,31.5 S net=purchain/p/1/o
+e ~purchain/p/1/o/b1 express-transport-belt 99.5,32.5 S net=purchain/p/1/o
+e ~purchain/p/1/o/b2 express-transport-belt 99.5,33.5 S net=purchain/p/1/o
+e ~purchain/p/1/o/b3 express-transport-belt 99.5,34.5 S net=purchain/p/1/o
+e ~purchain/p/1/o/i0 long-handed-inserter 97.5,31.5 W net=purchain/p/1/o
+e ~purchain/p/1/x|purchain/p/1/y/b0 express-transport-belt 92.5,34.5 N net=purchain/p/1/x|purchain/p/1/y
+e ~purchain/p/1/x|purchain/p/1/y/b1 express-transport-belt 92.5,33.5 N net=purchain/p/1/x|purchain/p/1/y
+e ~purchain/p/1/x|purchain/p/1/y/b2 express-transport-belt 92.5,32.5 N net=purchain/p/1/x|purchain/p/1/y
+e ~purchain/p/1/x|purchain/p/1/y/b3 express-transport-belt 92.5,31.5 N net=purchain/p/1/x|purchain/p/1/y
+e ~purchain/p/1/x|purchain/p/1/y/i0 bulk-inserter 93.5,33.5 W net=purchain/p/1/x+purchain/p/1/y
+e ~purchain/p/1/z/b0 express-transport-belt 98.5,34.5 N net=purchain/p/1/z
+e ~purchain/p/1/z/b1 express-transport-belt 98.5,33.5 N net=purchain/p/1/z
+e ~purchain/p/1/z/b2 express-transport-belt 98.5,32.5 N net=purchain/p/1/z
+e ~purchain/p/1/z/b3 express-transport-belt 98.5,31.5 N net=purchain/p/1/z
+e ~purchain/p/1/z/i0 bulk-inserter 97.5,33.5 E net=purchain/p/1/z
+e ~purchain/p/2/o/b0 express-transport-belt 99.5,27.5 S net=purchain/p/2/o
+e ~purchain/p/2/o/b1 express-transport-belt 99.5,28.5 S net=purchain/p/2/o
+e ~purchain/p/2/o/b2 express-transport-belt 99.5,29.5 S net=purchain/p/2/o
+e ~purchain/p/2/o/b3 express-transport-belt 99.5,30.5 S net=purchain/p/2/o
+e ~purchain/p/2/o/i0 long-handed-inserter 97.5,27.5 W net=purchain/p/2/o
+e ~purchain/p/2/x|purchain/p/2/y/b0 express-transport-belt 92.5,30.5 N net=purchain/p/2/x|purchain/p/2/y
+e ~purchain/p/2/x|purchain/p/2/y/b1 express-transport-belt 92.5,29.5 N net=purchain/p/2/x|purchain/p/2/y
+e ~purchain/p/2/x|purchain/p/2/y/b2 express-transport-belt 92.5,28.5 N net=purchain/p/2/x|purchain/p/2/y
+e ~purchain/p/2/x|purchain/p/2/y/b3 express-transport-belt 92.5,27.5 N net=purchain/p/2/x|purchain/p/2/y
+e ~purchain/p/2/x|purchain/p/2/y/i0 bulk-inserter 93.5,29.5 W net=purchain/p/2/x+purchain/p/2/y
+e ~purchain/p/2/z/b0 express-transport-belt 98.5,30.5 N net=purchain/p/2/z
+e ~purchain/p/2/z/b1 express-transport-belt 98.5,29.5 N net=purchain/p/2/z
+e ~purchain/p/2/z/b2 express-transport-belt 98.5,28.5 N net=purchain/p/2/z
+e ~purchain/p/2/z/b3 express-transport-belt 98.5,27.5 N net=purchain/p/2/z
+e ~purchain/p/2/z/i0 bulk-inserter 97.5,29.5 E net=purchain/p/2/z
+e ~purchain/p/3/o/b0 express-transport-belt 99.5,23.5 S net=purchain/p/3/o
+e ~purchain/p/3/o/b1 express-transport-belt 99.5,24.5 S net=purchain/p/3/o
+e ~purchain/p/3/o/b2 express-transport-belt 99.5,25.5 S net=purchain/p/3/o
+e ~purchain/p/3/o/b3 express-transport-belt 99.5,26.5 S net=purchain/p/3/o
+e ~purchain/p/3/o/i0 long-handed-inserter 97.5,23.5 W net=purchain/p/3/o
+e ~purchain/p/3/x|purchain/p/3/y/b0 express-transport-belt 92.5,26.5 N net=purchain/p/3/x|purchain/p/3/y
+e ~purchain/p/3/x|purchain/p/3/y/b1 express-transport-belt 92.5,25.5 N net=purchain/p/3/x|purchain/p/3/y
+e ~purchain/p/3/x|purchain/p/3/y/b2 express-transport-belt 92.5,24.5 N net=purchain/p/3/x|purchain/p/3/y
+e ~purchain/p/3/x|purchain/p/3/y/b3 express-transport-belt 92.5,23.5 N net=purchain/p/3/x|purchain/p/3/y
+e ~purchain/p/3/x|purchain/p/3/y/i0 bulk-inserter 93.5,25.5 W net=purchain/p/3/x+purchain/p/3/y
+e ~purchain/p/3/z/b0 express-transport-belt 98.5,26.5 N net=purchain/p/3/z
+e ~purchain/p/3/z/b1 express-transport-belt 98.5,25.5 N net=purchain/p/3/z
+e ~purchain/p/3/z/b2 express-transport-belt 98.5,24.5 N net=purchain/p/3/z
+e ~purchain/p/3/z/b3 express-transport-belt 98.5,23.5 N net=purchain/p/3/z
+e ~purchain/p/3/z/i0 bulk-inserter 97.5,25.5 E net=purchain/p/3/z
+e ~purchain/r1/fe/0/o/b0 express-transport-belt 7.5,38.5 N net=purchain/r1/fe/0/o
+e ~purchain/r1/fe/0/o/b1 express-transport-belt 7.5,37.5 N net=purchain/r1/fe/0/o
+e ~purchain/r1/fe/0/o/b2 express-transport-belt 7.5,36.5 N net=purchain/r1/fe/0/o
+e ~purchain/r1/fe/0/o/i0 bulk-inserter 8.5,38.5 W net=purchain/r1/fe/0/o
+e ~purchain/r1/fe/0/p/b0 express-transport-belt 13.5,36.5 S net=purchain/r1/fe/0/p
+e ~purchain/r1/fe/0/p/b1 express-transport-belt 13.5,37.5 S net=purchain/r1/fe/0/p
+e ~purchain/r1/fe/0/p/b2 express-transport-belt 13.5,38.5 S net=purchain/r1/fe/0/p
+e ~purchain/r1/fe/0/p/i0 bulk-inserter 12.5,36.5 W net=purchain/r1/fe/0/p
+e ~purchain/r1/fe/1/o/b0 express-transport-belt 7.5,35.5 N net=purchain/r1/fe/1/o
+e ~purchain/r1/fe/1/o/b1 express-transport-belt 7.5,34.5 N net=purchain/r1/fe/1/o
+e ~purchain/r1/fe/1/o/b2 express-transport-belt 7.5,33.5 N net=purchain/r1/fe/1/o
+e ~purchain/r1/fe/1/o/i0 bulk-inserter 8.5,35.5 W net=purchain/r1/fe/1/o
+e ~purchain/r1/fe/1/p/b0 express-transport-belt 13.5,33.5 S net=purchain/r1/fe/1/p
+e ~purchain/r1/fe/1/p/b1 express-transport-belt 13.5,34.5 S net=purchain/r1/fe/1/p
+e ~purchain/r1/fe/1/p/b2 express-transport-belt 13.5,35.5 S net=purchain/r1/fe/1/p
+e ~purchain/r1/fe/1/p/i0 bulk-inserter 12.5,33.5 W net=purchain/r1/fe/1/p
+e ~purchain/r1/fe/2/o/b0 express-transport-belt 7.5,32.5 N net=purchain/r1/fe/2/o
+e ~purchain/r1/fe/2/o/b1 express-transport-belt 7.5,31.5 N net=purchain/r1/fe/2/o
+e ~purchain/r1/fe/2/o/b2 express-transport-belt 7.5,30.5 N net=purchain/r1/fe/2/o
+e ~purchain/r1/fe/2/o/i0 bulk-inserter 8.5,32.5 W net=purchain/r1/fe/2/o
+e ~purchain/r1/fe/2/p/b0 express-transport-belt 13.5,30.5 S net=purchain/r1/fe/2/p
+e ~purchain/r1/fe/2/p/b1 express-transport-belt 13.5,31.5 S net=purchain/r1/fe/2/p
+e ~purchain/r1/fe/2/p/b2 express-transport-belt 13.5,32.5 S net=purchain/r1/fe/2/p
+e ~purchain/r1/fe/2/p/i0 bulk-inserter 12.5,30.5 W net=purchain/r1/fe/2/p
+e ~purchain/r1/fe/3/o/b0 express-transport-belt 7.5,29.5 N net=purchain/r1/fe/3/o
+e ~purchain/r1/fe/3/o/b1 express-transport-belt 7.5,28.5 N net=purchain/r1/fe/3/o
+e ~purchain/r1/fe/3/o/b2 express-transport-belt 7.5,27.5 N net=purchain/r1/fe/3/o
+e ~purchain/r1/fe/3/o/i0 bulk-inserter 8.5,29.5 W net=purchain/r1/fe/3/o
+e ~purchain/r1/fe/3/p/b0 express-transport-belt 13.5,27.5 S net=purchain/r1/fe/3/p
+e ~purchain/r1/fe/3/p/b1 express-transport-belt 13.5,28.5 S net=purchain/r1/fe/3/p
+e ~purchain/r1/fe/3/p/b2 express-transport-belt 13.5,29.5 S net=purchain/r1/fe/3/p
+e ~purchain/r1/fe/3/p/i0 bulk-inserter 12.5,27.5 W net=purchain/r1/fe/3/p
+e ~purchain/r1/fe/4/o/b0 express-transport-belt 7.5,26.5 N net=purchain/r1/fe/4/o
+e ~purchain/r1/fe/4/o/b1 express-transport-belt 7.5,25.5 N net=purchain/r1/fe/4/o
+e ~purchain/r1/fe/4/o/b2 express-transport-belt 7.5,24.5 N net=purchain/r1/fe/4/o
+e ~purchain/r1/fe/4/o/i0 bulk-inserter 8.5,26.5 W net=purchain/r1/fe/4/o
+e ~purchain/r1/fe/4/p/b0 express-transport-belt 13.5,24.5 S net=purchain/r1/fe/4/p
+e ~purchain/r1/fe/4/p/b1 express-transport-belt 13.5,25.5 S net=purchain/r1/fe/4/p
+e ~purchain/r1/fe/4/p/b2 express-transport-belt 13.5,26.5 S net=purchain/r1/fe/4/p
+e ~purchain/r1/fe/4/p/i0 bulk-inserter 12.5,24.5 W net=purchain/r1/fe/4/p
+e ~purchain/r1/fe/5/o/b0 express-transport-belt 7.5,23.5 N net=purchain/r1/fe/5/o
+e ~purchain/r1/fe/5/o/b1 express-transport-belt 7.5,22.5 N net=purchain/r1/fe/5/o
+e ~purchain/r1/fe/5/o/b2 express-transport-belt 7.5,21.5 N net=purchain/r1/fe/5/o
+e ~purchain/r1/fe/5/o/i0 bulk-inserter 8.5,23.5 W net=purchain/r1/fe/5/o
+e ~purchain/r1/fe/5/p/b0 express-transport-belt 13.5,21.5 S net=purchain/r1/fe/5/p
+e ~purchain/r1/fe/5/p/b1 express-transport-belt 13.5,22.5 S net=purchain/r1/fe/5/p
+e ~purchain/r1/fe/5/p/b2 express-transport-belt 13.5,23.5 S net=purchain/r1/fe/5/p
+e ~purchain/r1/fe/5/p/i0 bulk-inserter 12.5,21.5 W net=purchain/r1/fe/5/p
+e ~purchain/r1/fe/6/o/b0 express-transport-belt 7.5,20.5 N net=purchain/r1/fe/6/o
+e ~purchain/r1/fe/6/o/b1 express-transport-belt 7.5,19.5 N net=purchain/r1/fe/6/o
+e ~purchain/r1/fe/6/o/b2 express-transport-belt 7.5,18.5 N net=purchain/r1/fe/6/o
+e ~purchain/r1/fe/6/o/i0 bulk-inserter 8.5,20.5 W net=purchain/r1/fe/6/o
+e ~purchain/r1/fe/6/p/b0 express-transport-belt 13.5,18.5 S net=purchain/r1/fe/6/p
+e ~purchain/r1/fe/6/p/b1 express-transport-belt 13.5,19.5 S net=purchain/r1/fe/6/p
+e ~purchain/r1/fe/6/p/b2 express-transport-belt 13.5,20.5 S net=purchain/r1/fe/6/p
+e ~purchain/r1/fe/6/p/i0 bulk-inserter 12.5,18.5 W net=purchain/r1/fe/6/p
+e ~purchain/r1/fe/7/o/b0 express-transport-belt 7.5,17.5 N net=purchain/r1/fe/7/o
+e ~purchain/r1/fe/7/o/b1 express-transport-belt 7.5,16.5 N net=purchain/r1/fe/7/o
+e ~purchain/r1/fe/7/o/b2 express-transport-belt 7.5,15.5 N net=purchain/r1/fe/7/o
+e ~purchain/r1/fe/7/o/i0 bulk-inserter 8.5,17.5 W net=purchain/r1/fe/7/o
+e ~purchain/r1/fe/7/p/b0 express-transport-belt 13.5,15.5 S net=purchain/r1/fe/7/p
+e ~purchain/r1/fe/7/p/b1 express-transport-belt 13.5,16.5 S net=purchain/r1/fe/7/p
+e ~purchain/r1/fe/7/p/b2 express-transport-belt 13.5,17.5 S net=purchain/r1/fe/7/p
+e ~purchain/r1/fe/7/p/i0 bulk-inserter 12.5,15.5 W net=purchain/r1/fe/7/p
+e ~purchain/r1/fe_/b0 express-transport-belt 7.5,43.5 N net=purchain/r1/fe_
+e ~purchain/r1/fe_/b1 express-transport-belt 7.5,42.5 N net=purchain/r1/fe_
+e ~purchain/r1/fe_/b2 express-transport-belt 7.5,41.5 N net=purchain/r1/fe_
+e ~purchain/r1/fe_/b3 express-transport-belt 7.5,40.5 N net=purchain/r1/fe_
+e ~purchain/r1/fe_/b4 express-transport-belt 7.5,39.5 N net=purchain/r1/fe_
+e ~purchain/r1/fs/b0 express-transport-belt 13.5,39.5 E net=purchain/r1/fs
+e ~purchain/r1/fs/b1 express-transport-belt 14.5,39.5 E net=purchain/r1/fs
+e ~purchain/r1/fs/b2 express-transport-belt 15.5,39.5 E net=purchain/r1/fs
+e ~purchain/r1/fs/b3 express-transport-belt 16.5,39.5 E net=purchain/r1/fs
+e ~purchain/r1/fs/b4 express-transport-belt 17.5,39.5 N net=purchain/r1/fs
+e ~purchain/r1/out/b0 express-transport-belt 34.5,39.5 S net=purchain/r1/out
+e ~purchain/r1/out/b1 express-transport-belt 34.5,40.5 S net=purchain/r1/out
+e ~purchain/r1/out/b2 express-transport-belt 34.5,41.5 S net=purchain/r1/out
+e ~purchain/r1/out/b3 express-transport-belt 34.5,42.5 S net=purchain/r1/out
+e ~purchain/r1/out/b4 express-transport-belt 34.5,43.5 E net=purchain/r1/out
+e ~purchain/r1/out/b5 express-transport-belt 35.5,43.5 S net=purchain/r1/out
+e ~purchain/r1/rail/0/o/b0 express-transport-belt 34.5,35.5 S net=purchain/r1/rail/0/o
+e ~purchain/r1/rail/0/o/b1 express-transport-belt 34.5,36.5 S net=purchain/r1/rail/0/o
+e ~purchain/r1/rail/0/o/b2 express-transport-belt 34.5,37.5 S net=purchain/r1/rail/0/o
+e ~purchain/r1/rail/0/o/b3 express-transport-belt 34.5,38.5 S net=purchain/r1/rail/0/o
+e ~purchain/r1/rail/0/o/i0 long-handed-inserter 32.5,35.5 W net=purchain/r1/rail/0/o
+e ~purchain/r1/rail/0/x|purchain/r1/rail/0/y/b0 express-transport-belt 27.5,38.5 N net=purchain/r1/rail/0/x|purchain/r1/rail/0/y
+e ~purchain/r1/rail/0/x|purchain/r1/rail/0/y/b1 express-transport-belt 27.5,37.5 N net=purchain/r1/rail/0/x|purchain/r1/rail/0/y
+e ~purchain/r1/rail/0/x|purchain/r1/rail/0/y/b2 express-transport-belt 27.5,36.5 N net=purchain/r1/rail/0/x|purchain/r1/rail/0/y
+e ~purchain/r1/rail/0/x|purchain/r1/rail/0/y/b3 express-transport-belt 27.5,35.5 N net=purchain/r1/rail/0/x|purchain/r1/rail/0/y
+e ~purchain/r1/rail/0/x|purchain/r1/rail/0/y/i0 bulk-inserter 28.5,37.5 W net=purchain/r1/rail/0/x+purchain/r1/rail/0/y
+e ~purchain/r1/rail/0/z/b0 express-transport-belt 33.5,38.5 N net=purchain/r1/rail/0/z
+e ~purchain/r1/rail/0/z/b1 express-transport-belt 33.5,37.5 N net=purchain/r1/rail/0/z
+e ~purchain/r1/rail/0/z/b2 express-transport-belt 33.5,36.5 N net=purchain/r1/rail/0/z
+e ~purchain/r1/rail/0/z/b3 express-transport-belt 33.5,35.5 N net=purchain/r1/rail/0/z
+e ~purchain/r1/rail/0/z/i0 bulk-inserter 32.5,37.5 E net=purchain/r1/rail/0/z
+e ~purchain/r1/st/0/o/b0 express-transport-belt 17.5,38.5 N net=purchain/r1/st/0/o
+e ~purchain/r1/st/0/o/b1 express-transport-belt 17.5,37.5 N net=purchain/r1/st/0/o
+e ~purchain/r1/st/0/o/b2 express-transport-belt 17.5,36.5 N net=purchain/r1/st/0/o
+e ~purchain/r1/st/0/o/i0 bulk-inserter 18.5,38.5 W net=purchain/r1/st/0/o
+e ~purchain/r1/st/0/p/b0 express-transport-belt 23.5,36.5 S net=purchain/r1/st/0/p
+e ~purchain/r1/st/0/p/b1 express-transport-belt 23.5,37.5 S net=purchain/r1/st/0/p
+e ~purchain/r1/st/0/p/b2 express-transport-belt 23.5,38.5 S net=purchain/r1/st/0/p
+e ~purchain/r1/st/0/p/i0 bulk-inserter 22.5,36.5 W net=purchain/r1/st/0/p
+e ~purchain/r1/st/1/o/b0 express-transport-belt 17.5,35.5 N net=purchain/r1/st/1/o
+e ~purchain/r1/st/1/o/b1 express-transport-belt 17.5,34.5 N net=purchain/r1/st/1/o
+e ~purchain/r1/st/1/o/b2 express-transport-belt 17.5,33.5 N net=purchain/r1/st/1/o
+e ~purchain/r1/st/1/o/i0 bulk-inserter 18.5,35.5 W net=purchain/r1/st/1/o
+e ~purchain/r1/st/1/p/b0 express-transport-belt 23.5,33.5 S net=purchain/r1/st/1/p
+e ~purchain/r1/st/1/p/b1 express-transport-belt 23.5,34.5 S net=purchain/r1/st/1/p
+e ~purchain/r1/st/1/p/b2 express-transport-belt 23.5,35.5 S net=purchain/r1/st/1/p
+e ~purchain/r1/st/1/p/i0 bulk-inserter 22.5,33.5 W net=purchain/r1/st/1/p
+e ~purchain/r1/st/2/o/b0 express-transport-belt 17.5,32.5 N net=purchain/r1/st/2/o
+e ~purchain/r1/st/2/o/b1 express-transport-belt 17.5,31.5 N net=purchain/r1/st/2/o
+e ~purchain/r1/st/2/o/b2 express-transport-belt 17.5,30.5 N net=purchain/r1/st/2/o
+e ~purchain/r1/st/2/o/i0 bulk-inserter 18.5,32.5 W net=purchain/r1/st/2/o
+e ~purchain/r1/st/2/p/b0 express-transport-belt 23.5,30.5 S net=purchain/r1/st/2/p
+e ~purchain/r1/st/2/p/b1 express-transport-belt 23.5,31.5 S net=purchain/r1/st/2/p
+e ~purchain/r1/st/2/p/b2 express-transport-belt 23.5,32.5 S net=purchain/r1/st/2/p
+e ~purchain/r1/st/2/p/i0 bulk-inserter 22.5,30.5 W net=purchain/r1/st/2/p
+e ~purchain/r1/st/3/o/b0 express-transport-belt 17.5,29.5 N net=purchain/r1/st/3/o
+e ~purchain/r1/st/3/o/b1 express-transport-belt 17.5,28.5 N net=purchain/r1/st/3/o
+e ~purchain/r1/st/3/o/b2 express-transport-belt 17.5,27.5 N net=purchain/r1/st/3/o
+e ~purchain/r1/st/3/o/i0 bulk-inserter 18.5,29.5 W net=purchain/r1/st/3/o
+e ~purchain/r1/st/3/p/b0 express-transport-belt 23.5,27.5 S net=purchain/r1/st/3/p
+e ~purchain/r1/st/3/p/b1 express-transport-belt 23.5,28.5 S net=purchain/r1/st/3/p
+e ~purchain/r1/st/3/p/b2 express-transport-belt 23.5,29.5 S net=purchain/r1/st/3/p
+e ~purchain/r1/st/3/p/i0 bulk-inserter 22.5,27.5 W net=purchain/r1/st/3/p
+e ~purchain/r1/st/4/o/b0 express-transport-belt 17.5,26.5 N net=purchain/r1/st/4/o
+e ~purchain/r1/st/4/o/b1 express-transport-belt 17.5,25.5 N net=purchain/r1/st/4/o
+e ~purchain/r1/st/4/o/b2 express-transport-belt 17.5,24.5 N net=purchain/r1/st/4/o
+e ~purchain/r1/st/4/o/i0 bulk-inserter 18.5,26.5 W net=purchain/r1/st/4/o
+e ~purchain/r1/st/4/p/b0 express-transport-belt 23.5,24.5 S net=purchain/r1/st/4/p
+e ~purchain/r1/st/4/p/b1 express-transport-belt 23.5,25.5 S net=purchain/r1/st/4/p
+e ~purchain/r1/st/4/p/b2 express-transport-belt 23.5,26.5 S net=purchain/r1/st/4/p
+e ~purchain/r1/st/4/p/i0 bulk-inserter 22.5,24.5 W net=purchain/r1/st/4/p
+e ~purchain/r1/st/5/o/b0 express-transport-belt 17.5,23.5 N net=purchain/r1/st/5/o
+e ~purchain/r1/st/5/o/b1 express-transport-belt 17.5,22.5 N net=purchain/r1/st/5/o
+e ~purchain/r1/st/5/o/b2 express-transport-belt 17.5,21.5 N net=purchain/r1/st/5/o
+e ~purchain/r1/st/5/o/i0 bulk-inserter 18.5,23.5 W net=purchain/r1/st/5/o
+e ~purchain/r1/st/5/p/b0 express-transport-belt 23.5,21.5 S net=purchain/r1/st/5/p
+e ~purchain/r1/st/5/p/b1 express-transport-belt 23.5,22.5 S net=purchain/r1/st/5/p
+e ~purchain/r1/st/5/p/b2 express-transport-belt 23.5,23.5 S net=purchain/r1/st/5/p
+e ~purchain/r1/st/5/p/i0 bulk-inserter 22.5,21.5 W net=purchain/r1/st/5/p
+e ~purchain/r1/st/6/o/b0 express-transport-belt 17.5,20.5 N net=purchain/r1/st/6/o
+e ~purchain/r1/st/6/o/b1 express-transport-belt 17.5,19.5 N net=purchain/r1/st/6/o
+e ~purchain/r1/st/6/o/b2 express-transport-belt 17.5,18.5 N net=purchain/r1/st/6/o
+e ~purchain/r1/st/6/o/i0 bulk-inserter 18.5,20.5 W net=purchain/r1/st/6/o
+e ~purchain/r1/st/6/p/b0 express-transport-belt 23.5,18.5 S net=purchain/r1/st/6/p
+e ~purchain/r1/st/6/p/b1 express-transport-belt 23.5,19.5 S net=purchain/r1/st/6/p
+e ~purchain/r1/st/6/p/b2 express-transport-belt 23.5,20.5 S net=purchain/r1/st/6/p
+e ~purchain/r1/st/6/p/i0 bulk-inserter 22.5,18.5 W net=purchain/r1/st/6/p
+e ~purchain/r1/st/7/o/b0 express-transport-belt 17.5,17.5 N net=purchain/r1/st/7/o
+e ~purchain/r1/st/7/o/b1 express-transport-belt 17.5,16.5 N net=purchain/r1/st/7/o
+e ~purchain/r1/st/7/o/b2 express-transport-belt 17.5,15.5 N net=purchain/r1/st/7/o
+e ~purchain/r1/st/7/o/i0 bulk-inserter 18.5,17.5 W net=purchain/r1/st/7/o
+e ~purchain/r1/st/7/p/b0 express-transport-belt 23.5,15.5 S net=purchain/r1/st/7/p
+e ~purchain/r1/st/7/p/b1 express-transport-belt 23.5,16.5 S net=purchain/r1/st/7/p
+e ~purchain/r1/st/7/p/b2 express-transport-belt 23.5,17.5 S net=purchain/r1/st/7/p
+e ~purchain/r1/st/7/p/i0 bulk-inserter 22.5,15.5 W net=purchain/r1/st/7/p
+e ~purchain/r1/st/8/o/b0 express-transport-belt 17.5,14.5 N net=purchain/r1/st/8/o
+e ~purchain/r1/st/8/o/b1 express-transport-belt 17.5,13.5 N net=purchain/r1/st/8/o
+e ~purchain/r1/st/8/o/b2 express-transport-belt 17.5,12.5 N net=purchain/r1/st/8/o
+e ~purchain/r1/st/8/o/i0 bulk-inserter 18.5,14.5 W net=purchain/r1/st/8/o
+e ~purchain/r1/st/8/p/b0 express-transport-belt 23.5,12.5 S net=purchain/r1/st/8/p
+e ~purchain/r1/st/8/p/b1 express-transport-belt 23.5,13.5 S net=purchain/r1/st/8/p
+e ~purchain/r1/st/8/p/b2 express-transport-belt 23.5,14.5 S net=purchain/r1/st/8/p
+e ~purchain/r1/st/8/p/i0 bulk-inserter 22.5,12.5 W net=purchain/r1/st/8/p
+e ~purchain/r1/st/9/o/b0 express-transport-belt 17.5,11.5 N net=purchain/r1/st/9/o
+e ~purchain/r1/st/9/o/b1 express-transport-belt 17.5,10.5 N net=purchain/r1/st/9/o
+e ~purchain/r1/st/9/o/b2 express-transport-belt 17.5,9.5 N net=purchain/r1/st/9/o
+e ~purchain/r1/st/9/o/i0 bulk-inserter 18.5,11.5 W net=purchain/r1/st/9/o
+e ~purchain/r1/st/9/p/b0 express-transport-belt 23.5,9.5 S net=purchain/r1/st/9/p
+e ~purchain/r1/st/9/p/b1 express-transport-belt 23.5,10.5 S net=purchain/r1/st/9/p
+e ~purchain/r1/st/9/p/b2 express-transport-belt 23.5,11.5 S net=purchain/r1/st/9/p
+e ~purchain/r1/st/9/p/i0 bulk-inserter 22.5,9.5 W net=purchain/r1/st/9/p
+e ~purchain/r1/sticks/b0 express-transport-belt 32.5,43.5 N net=purchain/r1/sticks
+e ~purchain/r1/sticks/b1 express-transport-belt 32.5,42.5 N net=purchain/r1/sticks
+e ~purchain/r1/sticks/b2 express-transport-belt 32.5,41.5 N net=purchain/r1/sticks
+e ~purchain/r1/sticks/b3 express-transport-belt 32.5,40.5 N net=purchain/r1/sticks
+e ~purchain/r1/sticks/b4 express-transport-belt 32.5,39.5 E net=purchain/r1/sticks
+e ~purchain/r1/sticks/b5 express-transport-belt 33.5,39.5 N net=purchain/r1/sticks
+e ~purchain/r1/stone|purchain/r1/steel/b0 express-transport-belt 26.5,40.5 W net=purchain/r1/stone|purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/b1 express-transport-belt 25.5,40.5 W net=purchain/r1/stone|purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/b2 express-transport-belt 24.5,40.5 S net=purchain/r1/stone|purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/b3 express-transport-belt 24.5,41.5 E net=purchain/r1/stone|purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/b4 express-transport-belt 28.5,41.5 N net=purchain/r1/stone|purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/b5 express-transport-belt 28.5,40.5 N net=purchain/r1/stone|purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/b6 express-transport-belt 28.5,39.5 W net=purchain/r1/stone|purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/b7 express-transport-belt 27.5,39.5 N net=purchain/r1/stone|purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/lb0 express-transport-belt 26.5,43.5 N net=purchain/r1/stone
+e ~purchain/r1/stone|purchain/r1/steel/lb1 express-transport-belt 26.5,42.5 N net=purchain/r1/stone
+e ~purchain/r1/stone|purchain/r1/steel/lb2 express-transport-belt 26.5,41.5 N net=purchain/r1/stone
+e ~purchain/r1/stone|purchain/r1/steel/rb0 express-transport-belt 23.5,39.5 E net=purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/rb1 express-transport-belt 24.5,39.5 E net=purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/rb2 express-transport-belt 25.5,39.5 E net=purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/rb3 express-transport-belt 26.5,39.5 S net=purchain/r1/steel
+e ~purchain/r1/stone|purchain/r1/steel/u0 express-underground-belt 25.5,41.5 E net=purchain/r1/stone|purchain/r1/steel ug=in
+e ~purchain/r1/stone|purchain/r1/steel/u1 express-underground-belt 27.5,41.5 E net=purchain/r1/stone|purchain/r1/steel ug=out
+e ~purchain/r2/fe/0/o/b0 express-transport-belt 39.5,38.5 N net=purchain/r2/fe/0/o
+e ~purchain/r2/fe/0/o/b1 express-transport-belt 39.5,37.5 N net=purchain/r2/fe/0/o
+e ~purchain/r2/fe/0/o/b2 express-transport-belt 39.5,36.5 N net=purchain/r2/fe/0/o
+e ~purchain/r2/fe/0/o/i0 bulk-inserter 40.5,38.5 W net=purchain/r2/fe/0/o
+e ~purchain/r2/fe/0/p/b0 express-transport-belt 45.5,36.5 S net=purchain/r2/fe/0/p
+e ~purchain/r2/fe/0/p/b1 express-transport-belt 45.5,37.5 S net=purchain/r2/fe/0/p
+e ~purchain/r2/fe/0/p/b2 express-transport-belt 45.5,38.5 S net=purchain/r2/fe/0/p
+e ~purchain/r2/fe/0/p/i0 bulk-inserter 44.5,36.5 W net=purchain/r2/fe/0/p
+e ~purchain/r2/fe/1/o/b0 express-transport-belt 39.5,35.5 N net=purchain/r2/fe/1/o
+e ~purchain/r2/fe/1/o/b1 express-transport-belt 39.5,34.5 N net=purchain/r2/fe/1/o
+e ~purchain/r2/fe/1/o/b2 express-transport-belt 39.5,33.5 N net=purchain/r2/fe/1/o
+e ~purchain/r2/fe/1/o/i0 bulk-inserter 40.5,35.5 W net=purchain/r2/fe/1/o
+e ~purchain/r2/fe/1/p/b0 express-transport-belt 45.5,33.5 S net=purchain/r2/fe/1/p
+e ~purchain/r2/fe/1/p/b1 express-transport-belt 45.5,34.5 S net=purchain/r2/fe/1/p
+e ~purchain/r2/fe/1/p/b2 express-transport-belt 45.5,35.5 S net=purchain/r2/fe/1/p
+e ~purchain/r2/fe/1/p/i0 bulk-inserter 44.5,33.5 W net=purchain/r2/fe/1/p
+e ~purchain/r2/fe/2/o/b0 express-transport-belt 39.5,32.5 N net=purchain/r2/fe/2/o
+e ~purchain/r2/fe/2/o/b1 express-transport-belt 39.5,31.5 N net=purchain/r2/fe/2/o
+e ~purchain/r2/fe/2/o/b2 express-transport-belt 39.5,30.5 N net=purchain/r2/fe/2/o
+e ~purchain/r2/fe/2/o/i0 bulk-inserter 40.5,32.5 W net=purchain/r2/fe/2/o
+e ~purchain/r2/fe/2/p/b0 express-transport-belt 45.5,30.5 S net=purchain/r2/fe/2/p
+e ~purchain/r2/fe/2/p/b1 express-transport-belt 45.5,31.5 S net=purchain/r2/fe/2/p
+e ~purchain/r2/fe/2/p/b2 express-transport-belt 45.5,32.5 S net=purchain/r2/fe/2/p
+e ~purchain/r2/fe/2/p/i0 bulk-inserter 44.5,30.5 W net=purchain/r2/fe/2/p
+e ~purchain/r2/fe/3/o/b0 express-transport-belt 39.5,29.5 N net=purchain/r2/fe/3/o
+e ~purchain/r2/fe/3/o/b1 express-transport-belt 39.5,28.5 N net=purchain/r2/fe/3/o
+e ~purchain/r2/fe/3/o/b2 express-transport-belt 39.5,27.5 N net=purchain/r2/fe/3/o
+e ~purchain/r2/fe/3/o/i0 bulk-inserter 40.5,29.5 W net=purchain/r2/fe/3/o
+e ~purchain/r2/fe/3/p/b0 express-transport-belt 45.5,27.5 S net=purchain/r2/fe/3/p
+e ~purchain/r2/fe/3/p/b1 express-transport-belt 45.5,28.5 S net=purchain/r2/fe/3/p
+e ~purchain/r2/fe/3/p/b2 express-transport-belt 45.5,29.5 S net=purchain/r2/fe/3/p
+e ~purchain/r2/fe/3/p/i0 bulk-inserter 44.5,27.5 W net=purchain/r2/fe/3/p
+e ~purchain/r2/fe/4/o/b0 express-transport-belt 39.5,26.5 N net=purchain/r2/fe/4/o
+e ~purchain/r2/fe/4/o/b1 express-transport-belt 39.5,25.5 N net=purchain/r2/fe/4/o
+e ~purchain/r2/fe/4/o/b2 express-transport-belt 39.5,24.5 N net=purchain/r2/fe/4/o
+e ~purchain/r2/fe/4/o/i0 bulk-inserter 40.5,26.5 W net=purchain/r2/fe/4/o
+e ~purchain/r2/fe/4/p/b0 express-transport-belt 45.5,24.5 S net=purchain/r2/fe/4/p
+e ~purchain/r2/fe/4/p/b1 express-transport-belt 45.5,25.5 S net=purchain/r2/fe/4/p
+e ~purchain/r2/fe/4/p/b2 express-transport-belt 45.5,26.5 S net=purchain/r2/fe/4/p
+e ~purchain/r2/fe/4/p/i0 bulk-inserter 44.5,24.5 W net=purchain/r2/fe/4/p
+e ~purchain/r2/fe/5/o/b0 express-transport-belt 39.5,23.5 N net=purchain/r2/fe/5/o
+e ~purchain/r2/fe/5/o/b1 express-transport-belt 39.5,22.5 N net=purchain/r2/fe/5/o
+e ~purchain/r2/fe/5/o/b2 express-transport-belt 39.5,21.5 N net=purchain/r2/fe/5/o
+e ~purchain/r2/fe/5/o/i0 bulk-inserter 40.5,23.5 W net=purchain/r2/fe/5/o
+e ~purchain/r2/fe/5/p/b0 express-transport-belt 45.5,21.5 S net=purchain/r2/fe/5/p
+e ~purchain/r2/fe/5/p/b1 express-transport-belt 45.5,22.5 S net=purchain/r2/fe/5/p
+e ~purchain/r2/fe/5/p/b2 express-transport-belt 45.5,23.5 S net=purchain/r2/fe/5/p
+e ~purchain/r2/fe/5/p/i0 bulk-inserter 44.5,21.5 W net=purchain/r2/fe/5/p
+e ~purchain/r2/fe/6/o/b0 express-transport-belt 39.5,20.5 N net=purchain/r2/fe/6/o
+e ~purchain/r2/fe/6/o/b1 express-transport-belt 39.5,19.5 N net=purchain/r2/fe/6/o
+e ~purchain/r2/fe/6/o/b2 express-transport-belt 39.5,18.5 N net=purchain/r2/fe/6/o
+e ~purchain/r2/fe/6/o/i0 bulk-inserter 40.5,20.5 W net=purchain/r2/fe/6/o
+e ~purchain/r2/fe/6/p/b0 express-transport-belt 45.5,18.5 S net=purchain/r2/fe/6/p
+e ~purchain/r2/fe/6/p/b1 express-transport-belt 45.5,19.5 S net=purchain/r2/fe/6/p
+e ~purchain/r2/fe/6/p/b2 express-transport-belt 45.5,20.5 S net=purchain/r2/fe/6/p
+e ~purchain/r2/fe/6/p/i0 bulk-inserter 44.5,18.5 W net=purchain/r2/fe/6/p
+e ~purchain/r2/fe/7/o/b0 express-transport-belt 39.5,17.5 N net=purchain/r2/fe/7/o
+e ~purchain/r2/fe/7/o/b1 express-transport-belt 39.5,16.5 N net=purchain/r2/fe/7/o
+e ~purchain/r2/fe/7/o/b2 express-transport-belt 39.5,15.5 N net=purchain/r2/fe/7/o
+e ~purchain/r2/fe/7/o/i0 bulk-inserter 40.5,17.5 W net=purchain/r2/fe/7/o
+e ~purchain/r2/fe/7/p/b0 express-transport-belt 45.5,15.5 S net=purchain/r2/fe/7/p
+e ~purchain/r2/fe/7/p/b1 express-transport-belt 45.5,16.5 S net=purchain/r2/fe/7/p
+e ~purchain/r2/fe/7/p/b2 express-transport-belt 45.5,17.5 S net=purchain/r2/fe/7/p
+e ~purchain/r2/fe/7/p/i0 bulk-inserter 44.5,15.5 W net=purchain/r2/fe/7/p
+e ~purchain/r2/fe_/b0 express-transport-belt 39.5,43.5 N net=purchain/r2/fe_
+e ~purchain/r2/fe_/b1 express-transport-belt 39.5,42.5 N net=purchain/r2/fe_
+e ~purchain/r2/fe_/b2 express-transport-belt 39.5,41.5 N net=purchain/r2/fe_
+e ~purchain/r2/fe_/b3 express-transport-belt 39.5,40.5 N net=purchain/r2/fe_
+e ~purchain/r2/fe_/b4 express-transport-belt 39.5,39.5 N net=purchain/r2/fe_
+e ~purchain/r2/fs/b0 express-transport-belt 45.5,39.5 E net=purchain/r2/fs
+e ~purchain/r2/fs/b1 express-transport-belt 46.5,39.5 E net=purchain/r2/fs
+e ~purchain/r2/fs/b2 express-transport-belt 47.5,39.5 E net=purchain/r2/fs
+e ~purchain/r2/fs/b3 express-transport-belt 48.5,39.5 E net=purchain/r2/fs
+e ~purchain/r2/fs/b4 express-transport-belt 49.5,39.5 N net=purchain/r2/fs
+e ~purchain/r2/out/b0 express-transport-belt 66.5,39.5 S net=purchain/r2/out
+e ~purchain/r2/out/b1 express-transport-belt 66.5,40.5 S net=purchain/r2/out
+e ~purchain/r2/out/b2 express-transport-belt 66.5,41.5 S net=purchain/r2/out
+e ~purchain/r2/out/b3 express-transport-belt 66.5,42.5 S net=purchain/r2/out
+e ~purchain/r2/out/b4 express-transport-belt 66.5,43.5 E net=purchain/r2/out
+e ~purchain/r2/out/b5 express-transport-belt 67.5,43.5 S net=purchain/r2/out
+e ~purchain/r2/rail/0/o/b0 express-transport-belt 66.5,35.5 S net=purchain/r2/rail/0/o
+e ~purchain/r2/rail/0/o/b1 express-transport-belt 66.5,36.5 S net=purchain/r2/rail/0/o
+e ~purchain/r2/rail/0/o/b2 express-transport-belt 66.5,37.5 S net=purchain/r2/rail/0/o
+e ~purchain/r2/rail/0/o/b3 express-transport-belt 66.5,38.5 S net=purchain/r2/rail/0/o
+e ~purchain/r2/rail/0/o/i0 long-handed-inserter 64.5,35.5 W net=purchain/r2/rail/0/o
+e ~purchain/r2/rail/0/x|purchain/r2/rail/0/y/b0 express-transport-belt 59.5,38.5 N net=purchain/r2/rail/0/x|purchain/r2/rail/0/y
+e ~purchain/r2/rail/0/x|purchain/r2/rail/0/y/b1 express-transport-belt 59.5,37.5 N net=purchain/r2/rail/0/x|purchain/r2/rail/0/y
+e ~purchain/r2/rail/0/x|purchain/r2/rail/0/y/b2 express-transport-belt 59.5,36.5 N net=purchain/r2/rail/0/x|purchain/r2/rail/0/y
+e ~purchain/r2/rail/0/x|purchain/r2/rail/0/y/b3 express-transport-belt 59.5,35.5 N net=purchain/r2/rail/0/x|purchain/r2/rail/0/y
+e ~purchain/r2/rail/0/x|purchain/r2/rail/0/y/i0 bulk-inserter 60.5,37.5 W net=purchain/r2/rail/0/x+purchain/r2/rail/0/y
+e ~purchain/r2/rail/0/z/b0 express-transport-belt 65.5,38.5 N net=purchain/r2/rail/0/z
+e ~purchain/r2/rail/0/z/b1 express-transport-belt 65.5,37.5 N net=purchain/r2/rail/0/z
+e ~purchain/r2/rail/0/z/b2 express-transport-belt 65.5,36.5 N net=purchain/r2/rail/0/z
+e ~purchain/r2/rail/0/z/b3 express-transport-belt 65.5,35.5 N net=purchain/r2/rail/0/z
+e ~purchain/r2/rail/0/z/i0 bulk-inserter 64.5,37.5 E net=purchain/r2/rail/0/z
+e ~purchain/r2/st/0/o/b0 express-transport-belt 49.5,38.5 N net=purchain/r2/st/0/o
+e ~purchain/r2/st/0/o/b1 express-transport-belt 49.5,37.5 N net=purchain/r2/st/0/o
+e ~purchain/r2/st/0/o/b2 express-transport-belt 49.5,36.5 N net=purchain/r2/st/0/o
+e ~purchain/r2/st/0/o/i0 bulk-inserter 50.5,38.5 W net=purchain/r2/st/0/o
+e ~purchain/r2/st/0/p/b0 express-transport-belt 55.5,36.5 S net=purchain/r2/st/0/p
+e ~purchain/r2/st/0/p/b1 express-transport-belt 55.5,37.5 S net=purchain/r2/st/0/p
+e ~purchain/r2/st/0/p/b2 express-transport-belt 55.5,38.5 S net=purchain/r2/st/0/p
+e ~purchain/r2/st/0/p/i0 bulk-inserter 54.5,36.5 W net=purchain/r2/st/0/p
+e ~purchain/r2/st/1/o/b0 express-transport-belt 49.5,35.5 N net=purchain/r2/st/1/o
+e ~purchain/r2/st/1/o/b1 express-transport-belt 49.5,34.5 N net=purchain/r2/st/1/o
+e ~purchain/r2/st/1/o/b2 express-transport-belt 49.5,33.5 N net=purchain/r2/st/1/o
+e ~purchain/r2/st/1/o/i0 bulk-inserter 50.5,35.5 W net=purchain/r2/st/1/o
+e ~purchain/r2/st/1/p/b0 express-transport-belt 55.5,33.5 S net=purchain/r2/st/1/p
+e ~purchain/r2/st/1/p/b1 express-transport-belt 55.5,34.5 S net=purchain/r2/st/1/p
+e ~purchain/r2/st/1/p/b2 express-transport-belt 55.5,35.5 S net=purchain/r2/st/1/p
+e ~purchain/r2/st/1/p/i0 bulk-inserter 54.5,33.5 W net=purchain/r2/st/1/p
+e ~purchain/r2/st/2/o/b0 express-transport-belt 49.5,32.5 N net=purchain/r2/st/2/o
+e ~purchain/r2/st/2/o/b1 express-transport-belt 49.5,31.5 N net=purchain/r2/st/2/o
+e ~purchain/r2/st/2/o/b2 express-transport-belt 49.5,30.5 N net=purchain/r2/st/2/o
+e ~purchain/r2/st/2/o/i0 bulk-inserter 50.5,32.5 W net=purchain/r2/st/2/o
+e ~purchain/r2/st/2/p/b0 express-transport-belt 55.5,30.5 S net=purchain/r2/st/2/p
+e ~purchain/r2/st/2/p/b1 express-transport-belt 55.5,31.5 S net=purchain/r2/st/2/p
+e ~purchain/r2/st/2/p/b2 express-transport-belt 55.5,32.5 S net=purchain/r2/st/2/p
+e ~purchain/r2/st/2/p/i0 bulk-inserter 54.5,30.5 W net=purchain/r2/st/2/p
+e ~purchain/r2/st/3/o/b0 express-transport-belt 49.5,29.5 N net=purchain/r2/st/3/o
+e ~purchain/r2/st/3/o/b1 express-transport-belt 49.5,28.5 N net=purchain/r2/st/3/o
+e ~purchain/r2/st/3/o/b2 express-transport-belt 49.5,27.5 N net=purchain/r2/st/3/o
+e ~purchain/r2/st/3/o/i0 bulk-inserter 50.5,29.5 W net=purchain/r2/st/3/o
+e ~purchain/r2/st/3/p/b0 express-transport-belt 55.5,27.5 S net=purchain/r2/st/3/p
+e ~purchain/r2/st/3/p/b1 express-transport-belt 55.5,28.5 S net=purchain/r2/st/3/p
+e ~purchain/r2/st/3/p/b2 express-transport-belt 55.5,29.5 S net=purchain/r2/st/3/p
+e ~purchain/r2/st/3/p/i0 bulk-inserter 54.5,27.5 W net=purchain/r2/st/3/p
+e ~purchain/r2/st/4/o/b0 express-transport-belt 49.5,26.5 N net=purchain/r2/st/4/o
+e ~purchain/r2/st/4/o/b1 express-transport-belt 49.5,25.5 N net=purchain/r2/st/4/o
+e ~purchain/r2/st/4/o/b2 express-transport-belt 49.5,24.5 N net=purchain/r2/st/4/o
+e ~purchain/r2/st/4/o/i0 bulk-inserter 50.5,26.5 W net=purchain/r2/st/4/o
+e ~purchain/r2/st/4/p/b0 express-transport-belt 55.5,24.5 S net=purchain/r2/st/4/p
+e ~purchain/r2/st/4/p/b1 express-transport-belt 55.5,25.5 S net=purchain/r2/st/4/p
+e ~purchain/r2/st/4/p/b2 express-transport-belt 55.5,26.5 S net=purchain/r2/st/4/p
+e ~purchain/r2/st/4/p/i0 bulk-inserter 54.5,24.5 W net=purchain/r2/st/4/p
+e ~purchain/r2/st/5/o/b0 express-transport-belt 49.5,23.5 N net=purchain/r2/st/5/o
+e ~purchain/r2/st/5/o/b1 express-transport-belt 49.5,22.5 N net=purchain/r2/st/5/o
+e ~purchain/r2/st/5/o/b2 express-transport-belt 49.5,21.5 N net=purchain/r2/st/5/o
+e ~purchain/r2/st/5/o/i0 bulk-inserter 50.5,23.5 W net=purchain/r2/st/5/o
+e ~purchain/r2/st/5/p/b0 express-transport-belt 55.5,21.5 S net=purchain/r2/st/5/p
+e ~purchain/r2/st/5/p/b1 express-transport-belt 55.5,22.5 S net=purchain/r2/st/5/p
+e ~purchain/r2/st/5/p/b2 express-transport-belt 55.5,23.5 S net=purchain/r2/st/5/p
+e ~purchain/r2/st/5/p/i0 bulk-inserter 54.5,21.5 W net=purchain/r2/st/5/p
+e ~purchain/r2/st/6/o/b0 express-transport-belt 49.5,20.5 N net=purchain/r2/st/6/o
+e ~purchain/r2/st/6/o/b1 express-transport-belt 49.5,19.5 N net=purchain/r2/st/6/o
+e ~purchain/r2/st/6/o/b2 express-transport-belt 49.5,18.5 N net=purchain/r2/st/6/o
+e ~purchain/r2/st/6/o/i0 bulk-inserter 50.5,20.5 W net=purchain/r2/st/6/o
+e ~purchain/r2/st/6/p/b0 express-transport-belt 55.5,18.5 S net=purchain/r2/st/6/p
+e ~purchain/r2/st/6/p/b1 express-transport-belt 55.5,19.5 S net=purchain/r2/st/6/p
+e ~purchain/r2/st/6/p/b2 express-transport-belt 55.5,20.5 S net=purchain/r2/st/6/p
+e ~purchain/r2/st/6/p/i0 bulk-inserter 54.5,18.5 W net=purchain/r2/st/6/p
+e ~purchain/r2/st/7/o/b0 express-transport-belt 49.5,17.5 N net=purchain/r2/st/7/o
+e ~purchain/r2/st/7/o/b1 express-transport-belt 49.5,16.5 N net=purchain/r2/st/7/o
+e ~purchain/r2/st/7/o/b2 express-transport-belt 49.5,15.5 N net=purchain/r2/st/7/o
+e ~purchain/r2/st/7/o/i0 bulk-inserter 50.5,17.5 W net=purchain/r2/st/7/o
+e ~purchain/r2/st/7/p/b0 express-transport-belt 55.5,15.5 S net=purchain/r2/st/7/p
+e ~purchain/r2/st/7/p/b1 express-transport-belt 55.5,16.5 S net=purchain/r2/st/7/p
+e ~purchain/r2/st/7/p/b2 express-transport-belt 55.5,17.5 S net=purchain/r2/st/7/p
+e ~purchain/r2/st/7/p/i0 bulk-inserter 54.5,15.5 W net=purchain/r2/st/7/p
+e ~purchain/r2/st/8/o/b0 express-transport-belt 49.5,14.5 N net=purchain/r2/st/8/o
+e ~purchain/r2/st/8/o/b1 express-transport-belt 49.5,13.5 N net=purchain/r2/st/8/o
+e ~purchain/r2/st/8/o/b2 express-transport-belt 49.5,12.5 N net=purchain/r2/st/8/o
+e ~purchain/r2/st/8/o/i0 bulk-inserter 50.5,14.5 W net=purchain/r2/st/8/o
+e ~purchain/r2/st/8/p/b0 express-transport-belt 55.5,12.5 S net=purchain/r2/st/8/p
+e ~purchain/r2/st/8/p/b1 express-transport-belt 55.5,13.5 S net=purchain/r2/st/8/p
+e ~purchain/r2/st/8/p/b2 express-transport-belt 55.5,14.5 S net=purchain/r2/st/8/p
+e ~purchain/r2/st/8/p/i0 bulk-inserter 54.5,12.5 W net=purchain/r2/st/8/p
+e ~purchain/r2/st/9/o/b0 express-transport-belt 49.5,11.5 N net=purchain/r2/st/9/o
+e ~purchain/r2/st/9/o/b1 express-transport-belt 49.5,10.5 N net=purchain/r2/st/9/o
+e ~purchain/r2/st/9/o/b2 express-transport-belt 49.5,9.5 N net=purchain/r2/st/9/o
+e ~purchain/r2/st/9/o/i0 bulk-inserter 50.5,11.5 W net=purchain/r2/st/9/o
+e ~purchain/r2/st/9/p/b0 express-transport-belt 55.5,9.5 S net=purchain/r2/st/9/p
+e ~purchain/r2/st/9/p/b1 express-transport-belt 55.5,10.5 S net=purchain/r2/st/9/p
+e ~purchain/r2/st/9/p/b2 express-transport-belt 55.5,11.5 S net=purchain/r2/st/9/p
+e ~purchain/r2/st/9/p/i0 bulk-inserter 54.5,9.5 W net=purchain/r2/st/9/p
+e ~purchain/r2/sticks/b0 express-transport-belt 64.5,43.5 N net=purchain/r2/sticks
+e ~purchain/r2/sticks/b1 express-transport-belt 64.5,42.5 N net=purchain/r2/sticks
+e ~purchain/r2/sticks/b2 express-transport-belt 64.5,41.5 N net=purchain/r2/sticks
+e ~purchain/r2/sticks/b3 express-transport-belt 64.5,40.5 N net=purchain/r2/sticks
+e ~purchain/r2/sticks/b4 express-transport-belt 64.5,39.5 E net=purchain/r2/sticks
+e ~purchain/r2/sticks/b5 express-transport-belt 65.5,39.5 N net=purchain/r2/sticks
+e ~purchain/r2/stone|purchain/r2/steel/b0 express-transport-belt 58.5,40.5 W net=purchain/r2/stone|purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/b1 express-transport-belt 57.5,40.5 W net=purchain/r2/stone|purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/b2 express-transport-belt 56.5,40.5 S net=purchain/r2/stone|purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/b3 express-transport-belt 56.5,41.5 E net=purchain/r2/stone|purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/b4 express-transport-belt 60.5,41.5 N net=purchain/r2/stone|purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/b5 express-transport-belt 60.5,40.5 N net=purchain/r2/stone|purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/b6 express-transport-belt 60.5,39.5 W net=purchain/r2/stone|purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/b7 express-transport-belt 59.5,39.5 N net=purchain/r2/stone|purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/lb0 express-transport-belt 58.5,43.5 N net=purchain/r2/stone
+e ~purchain/r2/stone|purchain/r2/steel/lb1 express-transport-belt 58.5,42.5 N net=purchain/r2/stone
+e ~purchain/r2/stone|purchain/r2/steel/lb2 express-transport-belt 58.5,41.5 N net=purchain/r2/stone
+e ~purchain/r2/stone|purchain/r2/steel/rb0 express-transport-belt 55.5,39.5 E net=purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/rb1 express-transport-belt 56.5,39.5 E net=purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/rb2 express-transport-belt 57.5,39.5 E net=purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/rb3 express-transport-belt 58.5,39.5 S net=purchain/r2/steel
+e ~purchain/r2/stone|purchain/r2/steel/u0 express-underground-belt 57.5,41.5 E net=purchain/r2/stone|purchain/r2/steel ug=in
+e ~purchain/r2/stone|purchain/r2/steel/u1 express-underground-belt 59.5,41.5 E net=purchain/r2/stone|purchain/r2/steel ug=out
+e ~purchain/rails/b0 express-transport-belt 98.5,39.5 N net=purchain/rails
+e ~purchain/rails/b1 express-transport-belt 98.5,40.5 N net=purchain/rails
+e ~purchain/rails/b2 express-transport-belt 98.5,41.5 N net=purchain/rails
+e ~purchain/rails/b3 express-transport-belt 98.5,42.5 N net=purchain/rails
+e ~purchain/rails/b4 express-transport-belt 98.5,43.5 N net=purchain/rails
+e ~purchain/rails/b5 express-transport-belt 98.5,44.5 N net=purchain/rails
+e ~purchain/rails/b6 express-transport-belt 97.5,44.5 E net=purchain/rails
+e ~purchain/rails/b7 express-transport-belt 96.5,44.5 E net=purchain/rails
+e ~purchain/rails/b8 express-transport-belt 95.5,44.5 E net=purchain/rails
+e ~purchain/rails/b9 express-transport-belt 88.5,44.5 E net=purchain/rails
+e ~purchain/rails/b10 express-transport-belt 87.5,44.5 E net=purchain/rails
+e ~purchain/rails/b11 express-transport-belt 86.5,44.5 E net=purchain/rails
+e ~purchain/rails/b12 express-transport-belt 85.5,44.5 E net=purchain/rails
+e ~purchain/rails/b13 express-transport-belt 84.5,44.5 E net=purchain/rails
+e ~purchain/rails/b14 express-transport-belt 83.5,44.5 E net=purchain/rails
+e ~purchain/rails/b15 express-transport-belt 82.5,44.5 E net=purchain/rails
+e ~purchain/rails/b16 express-transport-belt 81.5,44.5 E net=purchain/rails
+e ~purchain/rails/b17 express-transport-belt 80.5,44.5 E net=purchain/rails
+e ~purchain/rails/b18 express-transport-belt 79.5,44.5 E net=purchain/rails
+e ~purchain/rails/b19 express-transport-belt 78.5,44.5 E net=purchain/rails
+e ~purchain/rails/b20 express-transport-belt 77.5,44.5 E net=purchain/rails
+e ~purchain/rails/b21 express-transport-belt 76.5,44.5 E net=purchain/rails
+e ~purchain/rails/b22 express-transport-belt 75.5,44.5 E net=purchain/rails
+e ~purchain/rails/b23 express-transport-belt 73.5,45.5 E net=purchain/rails
+e ~purchain/rails/b24 express-transport-belt 66.5,45.5 E net=purchain/rails
+e ~purchain/rails/b25 express-transport-belt 65.5,45.5 E net=purchain/rails
+e ~purchain/rails/b26 express-transport-belt 64.5,45.5 E net=purchain/rails
+e ~purchain/rails/b27 express-transport-belt 63.5,45.5 E net=purchain/rails
+e ~purchain/rails/b28 express-transport-belt 62.5,45.5 E net=purchain/rails
+e ~purchain/rails/b29 express-transport-belt 61.5,45.5 E net=purchain/rails
+e ~purchain/rails/b30 express-transport-belt 60.5,45.5 E net=purchain/rails
+e ~purchain/rails/b31 express-transport-belt 59.5,45.5 E net=purchain/rails
+e ~purchain/rails/b32 express-transport-belt 58.5,45.5 E net=purchain/rails
+e ~purchain/rails/b33 express-transport-belt 57.5,45.5 E net=purchain/rails
+e ~purchain/rails/b34 express-transport-belt 56.5,45.5 E net=purchain/rails
+e ~purchain/rails/b35 express-transport-belt 55.5,45.5 E net=purchain/rails
+e ~purchain/rails/b36 express-transport-belt 54.5,45.5 E net=purchain/rails
+e ~purchain/rails/b37 express-transport-belt 53.5,45.5 E net=purchain/rails
+e ~purchain/rails/b38 express-transport-belt 52.5,45.5 E net=purchain/rails
+e ~purchain/rails/b39 express-transport-belt 51.5,45.5 E net=purchain/rails
+e ~purchain/rails/b40 express-transport-belt 50.5,45.5 E net=purchain/rails
+e ~purchain/rails/b41 express-transport-belt 49.5,45.5 E net=purchain/rails
+e ~purchain/rails/b42 express-transport-belt 48.5,45.5 E net=purchain/rails
+e ~purchain/rails/b43 express-transport-belt 47.5,45.5 E net=purchain/rails
+e ~purchain/rails/b44 express-transport-belt 46.5,45.5 E net=purchain/rails
+e ~purchain/rails/b45 express-transport-belt 45.5,45.5 E net=purchain/rails
+e ~purchain/rails/b46 express-transport-belt 44.5,45.5 E net=purchain/rails
+e ~purchain/rails/b47 express-transport-belt 43.5,45.5 E net=purchain/rails
+e ~purchain/rails/b48 express-transport-belt 42.5,45.5 E net=purchain/rails
+e ~purchain/rails/b49 express-transport-belt 42.5,44.5 S net=purchain/rails
+e ~purchain/rails/b50 express-transport-belt 35.5,44.5 E net=purchain/rails
+e ~purchain/rails/b51 express-transport-belt 67.5,44.5 E net=purchain/rails
+e ~purchain/rails/s0 express-splitter 74.5,45 E net=purchain/rails
+e ~purchain/rails/u0 express-underground-belt 94.5,44.5 E net=purchain/rails ug=out
+e ~purchain/rails/u1 express-underground-belt 89.5,44.5 E net=purchain/rails ug=in
+e ~purchain/rails/u2 express-underground-belt 72.5,45.5 E net=purchain/rails ug=out
+e ~purchain/rails/u3 express-underground-belt 67.5,45.5 E net=purchain/rails ug=in
+e ~purchain/rails/u4 express-underground-belt 41.5,44.5 E net=purchain/rails ug=out
+e ~purchain/rails/u5 express-underground-belt 36.5,44.5 E net=purchain/rails ug=in
+e ~purchain/rails/u6 express-underground-belt 73.5,44.5 E net=purchain/rails ug=out
+e ~purchain/rails/u7 express-underground-belt 68.5,44.5 E net=purchain/rails ug=in
+e ~purchain/stick/0/o/b0 express-transport-belt 88.5,35.5 S net=purchain/stick/0/o
+e ~purchain/stick/0/o/b1 express-transport-belt 88.5,36.5 S net=purchain/stick/0/o
+e ~purchain/stick/0/o/b2 express-transport-belt 88.5,37.5 S net=purchain/stick/0/o
+e ~purchain/stick/0/o/b3 express-transport-belt 88.5,38.5 S net=purchain/stick/0/o
+e ~purchain/stick/0/o/i0 long-handed-inserter 86.5,35.5 W net=purchain/stick/0/o
+e ~purchain/stick/0/x/b0 express-transport-belt 81.5,38.5 N net=purchain/stick/0/x
+e ~purchain/stick/0/x/b1 express-transport-belt 81.5,37.5 N net=purchain/stick/0/x
+e ~purchain/stick/0/x/b2 express-transport-belt 81.5,36.5 N net=purchain/stick/0/x
+e ~purchain/stick/0/x/b3 express-transport-belt 81.5,35.5 N net=purchain/stick/0/x
+e ~purchain/stick/0/x/i0 bulk-inserter 82.5,37.5 W net=purchain/stick/0/x
+e ~purchain/sticks/b0 express-transport-belt 88.5,39.5 S net=purchain/sticks
+e ~purchain/sticks/b1 express-transport-belt 88.5,46.5 S net=purchain/sticks
+e ~purchain/sticks/b2 express-transport-belt 88.5,47.5 S net=purchain/sticks
+e ~purchain/sticks/b3 express-transport-belt 88.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b4 express-transport-belt 87.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b5 express-transport-belt 86.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b6 express-transport-belt 85.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b7 express-transport-belt 84.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b8 express-transport-belt 83.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b9 express-transport-belt 82.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b10 express-transport-belt 81.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b11 express-transport-belt 80.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b12 express-transport-belt 79.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b13 express-transport-belt 78.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b14 express-transport-belt 77.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b15 express-transport-belt 76.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b16 express-transport-belt 75.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b17 express-transport-belt 74.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b18 express-transport-belt 73.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b19 express-transport-belt 72.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b20 express-transport-belt 71.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b21 express-transport-belt 70.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b22 express-transport-belt 69.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b23 express-transport-belt 68.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b24 express-transport-belt 67.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b25 express-transport-belt 66.5,48.5 W net=purchain/sticks
+e ~purchain/sticks/b26 express-transport-belt 64.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b27 express-transport-belt 63.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b28 express-transport-belt 62.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b29 express-transport-belt 61.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b30 express-transport-belt 60.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b31 express-transport-belt 59.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b32 express-transport-belt 58.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b33 express-transport-belt 57.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b34 express-transport-belt 56.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b35 express-transport-belt 55.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b36 express-transport-belt 54.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b37 express-transport-belt 53.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b38 express-transport-belt 52.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b39 express-transport-belt 51.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b40 express-transport-belt 50.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b41 express-transport-belt 49.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b42 express-transport-belt 48.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b43 express-transport-belt 47.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b44 express-transport-belt 46.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b45 express-transport-belt 45.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b46 express-transport-belt 44.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b47 express-transport-belt 43.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b48 express-transport-belt 42.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b49 express-transport-belt 41.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b50 express-transport-belt 40.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b51 express-transport-belt 39.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b52 express-transport-belt 38.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b53 express-transport-belt 37.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b54 express-transport-belt 36.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b55 express-transport-belt 35.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b56 express-transport-belt 34.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b57 express-transport-belt 33.5,49.5 W net=purchain/sticks
+e ~purchain/sticks/b58 express-transport-belt 32.5,49.5 N net=purchain/sticks
+e ~purchain/sticks/b59 express-transport-belt 64.5,48.5 N net=purchain/sticks
+e ~purchain/sticks/s0 express-splitter 65.5,49 W net=purchain/sticks
+e ~purchain/sticks/u0 express-underground-belt 88.5,40.5 S net=purchain/sticks ug=in
+e ~purchain/sticks/u1 express-underground-belt 88.5,45.5 S net=purchain/sticks ug=out
+e ~purchain/sticks/u2 express-underground-belt 32.5,48.5 N net=purchain/sticks ug=in
+e ~purchain/sticks/u3 express-underground-belt 32.5,44.5 N net=purchain/sticks ug=out
+e ~purchain/sticks/u4 express-underground-belt 64.5,47.5 N net=purchain/sticks ug=in
+e ~purchain/sticks/u5 express-underground-belt 64.5,44.5 N net=purchain/sticks ug=out
+e ~purchain/stone/b0 express-transport-belt 44.5,55.5 N net=purchain/stone
+e ~purchain/stone/b1 express-transport-belt 44.5,54.5 E net=purchain/stone
+e ~purchain/stone/b2 express-transport-belt 45.5,54.5 E net=purchain/stone
+e ~purchain/stone/b3 express-transport-belt 47.5,53.5 N net=purchain/stone
+e ~purchain/stone/b4 express-transport-belt 47.5,52.5 N net=purchain/stone
+e ~purchain/stone/b5 express-transport-belt 47.5,51.5 N net=purchain/stone
+e ~purchain/stone/b6 express-transport-belt 47.5,50.5 W net=purchain/stone
+e ~purchain/stone/b7 express-transport-belt 46.5,50.5 W net=purchain/stone
+e ~purchain/stone/b8 express-transport-belt 45.5,50.5 W net=purchain/stone
+e ~purchain/stone/b9 express-transport-belt 44.5,50.5 W net=purchain/stone
+e ~purchain/stone/b10 express-transport-belt 43.5,50.5 W net=purchain/stone
+e ~purchain/stone/b11 express-transport-belt 42.5,50.5 W net=purchain/stone
+e ~purchain/stone/b12 express-transport-belt 41.5,50.5 W net=purchain/stone
+e ~purchain/stone/b13 express-transport-belt 40.5,50.5 W net=purchain/stone
+e ~purchain/stone/b14 express-transport-belt 39.5,50.5 W net=purchain/stone
+e ~purchain/stone/b15 express-transport-belt 38.5,50.5 W net=purchain/stone
+e ~purchain/stone/b16 express-transport-belt 37.5,50.5 W net=purchain/stone
+e ~purchain/stone/b17 express-transport-belt 36.5,50.5 W net=purchain/stone
+e ~purchain/stone/b18 express-transport-belt 35.5,50.5 W net=purchain/stone
+e ~purchain/stone/b19 express-transport-belt 34.5,50.5 W net=purchain/stone
+e ~purchain/stone/b20 express-transport-belt 33.5,50.5 W net=purchain/stone
+e ~purchain/stone/b21 express-transport-belt 32.5,50.5 W net=purchain/stone
+e ~purchain/stone/b22 express-transport-belt 31.5,50.5 W net=purchain/stone
+e ~purchain/stone/b23 express-transport-belt 30.5,50.5 W net=purchain/stone
+e ~purchain/stone/b24 express-transport-belt 29.5,50.5 W net=purchain/stone
+e ~purchain/stone/b25 express-transport-belt 28.5,50.5 W net=purchain/stone
+e ~purchain/stone/b26 express-transport-belt 27.5,50.5 W net=purchain/stone
+e ~purchain/stone/b27 express-transport-belt 26.5,50.5 N net=purchain/stone
+e ~purchain/stone/b28 express-transport-belt 47.5,54.5 E net=purchain/stone
+e ~purchain/stone/b29 express-transport-belt 48.5,54.5 E net=purchain/stone
+e ~purchain/stone/b30 express-transport-belt 49.5,54.5 E net=purchain/stone
+e ~purchain/stone/b31 express-transport-belt 50.5,54.5 E net=purchain/stone
+e ~purchain/stone/b32 express-transport-belt 51.5,54.5 E net=purchain/stone
+e ~purchain/stone/b33 express-transport-belt 52.5,54.5 E net=purchain/stone
+e ~purchain/stone/b34 express-transport-belt 53.5,54.5 E net=purchain/stone
+e ~purchain/stone/b35 express-transport-belt 54.5,54.5 E net=purchain/stone
+e ~purchain/stone/b36 express-transport-belt 55.5,54.5 E net=purchain/stone
+e ~purchain/stone/b37 express-transport-belt 56.5,54.5 E net=purchain/stone
+e ~purchain/stone/b38 express-transport-belt 57.5,54.5 E net=purchain/stone
+e ~purchain/stone/b39 express-transport-belt 58.5,54.5 N net=purchain/stone
+e ~purchain/stone/s0 express-splitter 46.5,54 E net=purchain/stone
+e ~purchain/stone/u0 express-underground-belt 26.5,49.5 N net=purchain/stone ug=in
+e ~purchain/stone/u1 express-underground-belt 26.5,44.5 N net=purchain/stone ug=out
+e ~purchain/stone/u2 express-underground-belt 58.5,53.5 N net=purchain/stone ug=in
+e ~purchain/stone/u3 express-underground-belt 58.5,48.5 N net=purchain/stone ug=out
+e ~purchain/stone/u4 express-underground-belt 58.5,47.5 N net=purchain/stone ug=in
+e ~purchain/stone/u5 express-underground-belt 58.5,44.5 N net=purchain/stone ug=out

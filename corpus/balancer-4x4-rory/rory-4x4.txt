@@ -1,0 +1,56 @@
+# Rory's 4-to-4 balancer, from games/v2-bench/balancer-4x4-ghosts.json (his ghosts on the
+# lab, tick 188999), moved so its top-left tile is (0, 0). Flows north: inputs i0..i3 on the
+# south row (west to east), outputs o0..o3 on the north row.
+positions centre
+transport-belt 0.5 0.5 N as=o0
+transport-belt 1.5 0.5 N as=o1
+transport-belt 2.5 0.5 N as=o2
+transport-belt 3.5 0.5 N as=o3
+transport-belt 0.5 1.5 N
+transport-belt 1.5 1.5 N
+transport-belt 2.5 1.5 N
+transport-belt 3.5 1.5 N
+transport-belt 0.5 2.5 N
+transport-belt 1.5 2.5 N
+transport-belt 2.5 2.5 N
+transport-belt 3.5 2.5 N
+splitter 1 3.5 N
+splitter 3 3.5 N
+transport-belt 0.5 4.5 N
+underground-belt 1.5 4.5 N ug=out
+underground-belt 2.5 4.5 N ug=out
+transport-belt 3.5 4.5 N
+transport-belt 0.5 5.5 N
+transport-belt 1.5 5.5 W
+transport-belt 2.5 5.5 E
+transport-belt 3.5 5.5 N
+splitter 2 6.5 N
+transport-belt 0.5 7.5 E
+transport-belt 1.5 7.5 N
+transport-belt 2.5 7.5 N
+transport-belt 3.5 7.5 W
+transport-belt 0.5 8.5 N
+underground-belt 1.5 8.5 N ug=in
+underground-belt 2.5 8.5 N ug=in
+transport-belt 3.5 8.5 N
+transport-belt 0.5 9.5 N
+splitter 2 9.5 N
+transport-belt 3.5 9.5 N
+splitter 1 10.5 N
+splitter 3 10.5 N
+transport-belt 0.5 11.5 N
+transport-belt 1.5 11.5 N
+transport-belt 2.5 11.5 N
+transport-belt 3.5 11.5 N
+transport-belt 0.5 12.5 N
+transport-belt 1.5 12.5 N
+transport-belt 2.5 12.5 N
+transport-belt 3.5 12.5 N
+transport-belt 0.5 13.5 N
+transport-belt 1.5 13.5 N
+transport-belt 2.5 13.5 N
+transport-belt 3.5 13.5 N
+transport-belt 0.5 14.5 N as=i0
+transport-belt 1.5 14.5 N as=i1
+transport-belt 2.5 14.5 N as=i2
+transport-belt 3.5 14.5 N as=i3

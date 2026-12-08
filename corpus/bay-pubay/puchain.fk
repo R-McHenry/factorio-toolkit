@@ -1,0 +1,63 @@
+# puchain.fk: one chain of the processing-unit bay
+import FurnB, GreenB, PUB, RedB, Plas2, Asm3, EFurn, Chem, Beacon from "pucells.fk"
+
+# one chain: ore, coal, acid and petroleum in at the south edge, processing units out at the north
+# Lines (west to east, x of each band): CuA 0, G1 10, FeA 20, FeB 30, G2 40, CuB 50, CuC 60,
+# G3 70, FeC 80, CuE 90, RED 100, RED2 111, PU 122; plastic under RED. Heads on y 33-34.
+# Measured 11-05 (lab slot 100,-300): a PU assembler makes 0.33/s and a red one ~0.5/s on these
+# beacons, so 8 PU cells and 10 red assemblers for ~2.6 units/s. The PU line stands beside the reds
+# (red circuits from x 111 to a PU line at x 40 found no way through the heads' band), so only
+# the green belt crosses the chain. Acid, petroleum and coal come in under their users (a coal
+# belt from the west edge found no way across).
+# 52 tall: the heads' band under the lines carries the green belt across the chain, green|plastic
+# to the reds and the ores; with 48 the petroleum pipe had no rows left to tunnel under them
+module PUChain size 140x52 {
+  port cu_in   : in  copper-ore | copper-ore @s2
+  port fe_in   : in  iron-ore | iron-ore     @s6
+  port cu_in2  : in  copper-ore | copper-ore @s58
+  port coal_in : in  coal                    @s109
+  port gas_in  : in  petroleum-gas           @s103
+  port acid_in : in  sulfuric-acid           @s125
+  port chips   : out processing-unit         @n136
+
+  cua = Stack<cell=FurnB, n=10, plate=copper-plate, ore=copper-ore> @(0, 3)
+  g1  = Stack<cell=GreenB, n=3>                                     @(10, 12)
+  fea = Stack<cell=FurnB, n=9,  plate=iron-plate, ore=iron-ore>     @(20, 6)
+  feb = Stack<cell=FurnB, n=9,  plate=iron-plate, ore=iron-ore>     @(30, 6)
+  g2  = Stack<cell=GreenB, n=3>                                     @(40, 12)
+  cub = Stack<cell=FurnB, n=10, plate=copper-plate, ore=copper-ore> @(50, 3)
+  cuc = Stack<cell=FurnB, n=4,  plate=copper-plate, ore=copper-ore> @(60, 21)
+  g3  = Stack<cell=GreenB, n=2>                                     @(70, 19)
+  fec = Stack<cell=FurnB, n=3,  plate=iron-plate, ore=iron-ore>     @(80, 24)
+  cue = Stack<cell=FurnB, n=4,  plate=copper-plate, ore=copper-ore> @(90, 21)
+  red = Stack<cell=RedB, n=3>                                       @(100, 1)
+  red2 = Stack<cell=RedB, n=2>                                      @(111, 12)
+  pu  = Stack<cell=PUB, n=8>                                        @(122, 1)
+  plas = Plas2                                                      @(100, 37)
+  pick = Buffer @(136, 2)
+
+  # a copper belt is 45 ore/s and the chain wants ~50: two copper ports, a station each
+  net cu: cu_in -> cua.ore_in, cub.ore_in
+  net cub_: cu_in2 -> cuc.ore_in, cue.ore_in
+  net fe: fe_in -> fea.ore_in, feb.ore_in, fec.ore_in
+  net coal_: coal_in -> plas.c_in
+  net gas: gas_in -> plas.gas_in
+  net acid: acid_in -> pu.a_in
+  net cu1: cua.pl_out -> g1.in_in
+  net fe1: fea.pl_out -> g1.in_in
+  net fe2: feb.pl_out -> g2.in_in
+  net cu2: cub.pl_out -> g2.in_in
+  net cu3: cuc.pl_out -> g3.in_in
+  net fe3: fec.pl_out -> g3.in_in
+  # a lane each: on one belt the two lines' circuits shared a lane, 22.5/s for ~38/s of units
+  net green1 items electronic-circuit: g1.g_out -> pu.g_in
+  net green2 items electronic-circuit: g2.g_out -> pu.g_in
+  lanes green1 | green2
+  net green3: g3.g_out -> red.gp_in, red2.gp_in
+  net plastic: plas.p_out -> red.gp_in, red2.gp_in
+  net cu5: cue.pl_out -> red.cu_in, red2.cu_in
+  net redc: red.r_out, red2.r_out -> pu.rp_in
+  net done items processing-unit: pu.rp_out -> pick
+  set pick.in: filter=processing-unit
+  net out items processing-unit: pick -> chips
+}

@@ -1,0 +1,29 @@
+# bay_pubay.fk: written by lab-session/gridgen.py: pubay to the slot contract
+import PUChain from "puchain.fk"
+
+module Bay_pubay size 150x128 {
+  port s0n : in coal @w4
+  port s0s : in coal @w68
+  port s1n : in copper-ore @w6
+  port s1s : in copper-ore @w70
+  port s2n : in copper-ore @w8
+  port s2s : in copper-ore @w72
+  port s3n : in iron-ore @w10
+  port s3s : in iron-ore @w74
+  port f_acid_in : in sulfuric-acid @e102
+  port f_gas_in : in petroleum-gas @e96
+  port out : out processing-unit @e40
+  c1 = PUChain @(4, 1)
+  c2 = PUChain @(4, 65)
+  net s0n_ items coal: s0n -> c1.coal_in
+  net s0s_ items coal: s0s -> c2.coal_in
+  net s1n_ items copper-ore: s1n -> c1.cu_in
+  net s1s_ items copper-ore: s1s -> c2.cu_in
+  net s2n_ items copper-ore: s2n -> c1.cu_in2
+  net s2s_ items copper-ore: s2s -> c2.cu_in2
+  net s3n_ items iron-ore: s3n -> c1.fe_in
+  net s3s_ items iron-ore: s3s -> c2.fe_in
+  net f_acid_in_ items sulfuric-acid: f_acid_in -> c1.acid_in, c2.acid_in
+  net f_gas_in_ items petroleum-gas: f_gas_in -> c1.gas_in, c2.gas_in
+  net out_ items processing-unit: c1.chips, c2.chips -> out
+}

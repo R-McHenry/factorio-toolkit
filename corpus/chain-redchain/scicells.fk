@@ -1,0 +1,25 @@
+# scicells.fk: the cells of the science bays (MEGABASE-PLAN.md, 11-07): beaconed lines as in
+# pucells.fk (a line runs north-south, head at the south, beacons on its west). Packs leave the
+# bay by belt to the lab campus on the base's edge, never by train.
+import Asm3, Beacon from "pucells.fk"
+
+# red science: a gear assembler hands straight to the pack assemblers above and below it; iron |
+# copper up the west belt, a lane each, packs back down the east belt (~1.5/s a cell)
+module RedSciB size 10x11 {
+  port in_in  : in  iron-plate | copper-plate @s3
+  port in_out : out iron-plate | copper-plate @n3
+  port r_in   : in  automation-science-pack @n9
+  port r_out  : out automation-science-pack @s9
+  stack in_in -> in_out, r_out -> r_in
+  b1 = Beacon @(0, 0)
+  b2 = Beacon @(0, 4)
+  b3 = Beacon @(0, 8)
+  p1 = Asm3<recipe=automation-science-pack> @(5, 0)
+  g  = Asm3<recipe=iron-gear-wheel>         @(5, 4)
+  p2 = Asm3<recipe=automation-science-pack> @(5, 8)
+  net fe items iron-plate:   in_in -> g, in_out
+  net cu items copper-plate: in_in -> p1, p2, in_out
+  lanes fe | cu
+  net k: g -> p1, p2
+  net r: r_in, p1, p2 -> r_out
+}

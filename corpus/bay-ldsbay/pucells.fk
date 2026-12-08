@@ -1,0 +1,122 @@
+# pucells.fk: the cells of the processing-unit bay (MEGABASE.md): beaconed lines.
+# Lines run north-south, heads at the south; bands stand side by side west to east. A band is
+# beacons | belt | inserters | machine | inserters | belt [| belt], so each machine gets the beacons
+# of its own band on the west and of the next band on the east (2 tiles reach), as in the old bay.
+# Machines: prod2 in every slot, speed2 in every beacon (MEGABASE "prod2b").
+
+kind Asm3  = Machine<entity=assembling-machine-3, modules=productivity-module-2>
+kind EFurn = Machine<entity=electric-furnace, modules=productivity-module-2>
+kind Chem  = Machine<entity=chemical-plant, modules=productivity-module-2>
+kind Beacon = Entity<name=beacon, modules=speed-module-2>
+
+# one furnace: ore north up the west belt, plates back south on the east belt
+module FurnB<plate, ore> size 10x3 {
+  port ore_in  : in  $ore | $ore @s3
+  port ore_out : out $ore | $ore @n3
+  port pl_in   : in  $plate @n9
+  port pl_out  : out $plate @s9
+  stack ore_in -> ore_out, pl_out -> pl_in
+  b = Beacon @(0, 0)
+  f = EFurn<recipe=$plate> @(5, 0)
+  net o: ore_in -> f, ore_out
+  net p: pl_in, f -> pl_out
+}
+
+# green circuits: a cable assembler hands straight to the circuit assembler below it; copper and
+# iron up the west belt, a lane each, circuits back down the east one
+module GreenB size 10x7 {
+  port in_in  : in  copper-plate | iron-plate @s3
+  port in_out : out copper-plate | iron-plate @n3
+  port g_in   : in  electronic-circuit @n9
+  port g_out  : out electronic-circuit @s9
+  stack in_in -> in_out, g_out -> g_in
+  b1 = Beacon @(0, 0)
+  b2 = Beacon @(0, 3)
+  c = Asm3<recipe=copper-cable> @(5, 0)
+  g = Asm3<recipe=electronic-circuit> @(5, 4)
+  net cu items copper-plate: in_in -> c, in_out
+  net fe items iron-plate:   in_in -> g, in_out
+  lanes cu | fe
+  net k: c -> g
+  net o: g_in, g -> g_out
+}
+
+# processing units: acid up a pipe on the west, green circuits up the east belt, red circuits
+# up the outer belt's left lane and the units out on its right lane, at the line's far (north) end.
+# 4 tiles a machine: the inserter column east of it holds three hands, and the fourth tile a pole
+module PUB size 11x4 {
+  port a_in   : in  sulfuric-acid @s3
+  port a_out  : out sulfuric-acid @n3
+  port g_in   : in  electronic-circuit | electronic-circuit @s9
+  port g_out  : out electronic-circuit | electronic-circuit @n9
+  port rp_in  : in  advanced-circuit | processing-unit @s10
+  port rp_out : out advanced-circuit | processing-unit @n10
+  stack a_in -> a_out, g_in -> g_out, rp_in -> rp_out
+  b = Beacon @(0, 0)
+  u = Asm3<recipe=processing-unit> @(5, 0, rot 3)
+  net a: a_in -> u, a_out
+  net g: g_in -> u, g_out
+  net r items advanced-circuit: rp_in -> u, rp_out
+  net p items processing-unit:  rp_in, u -> rp_out
+  lanes r | p
+}
+
+# low density structures (the LDS bay): copper on both lanes of the west belt, steel | plastic
+# up the inner east belt, the structures out north on the outer one (PUB's three hands)
+module LdsB size 11x4 {
+  port cu_in  : in  copper-plate | copper-plate @s3
+  port cu_out : out copper-plate | copper-plate @n3
+  port sp_in  : in  steel-plate | plastic-bar @s9
+  port sp_out : out steel-plate | plastic-bar @n9
+  port l_in   : in  low-density-structure @s10
+  port l_out  : out low-density-structure @n10
+  stack cu_in -> cu_out, sp_in -> sp_out, l_in -> l_out
+  b = Beacon @(0, 0)
+  u = Asm3<recipe=low-density-structure> @(5, 0, rot 3)
+  net cu: cu_in -> u, cu_out
+  net s items steel-plate: sp_in -> u, sp_out
+  net p items plastic-bar: sp_in -> u, sp_out
+  lanes s | p
+  net l: l_in, u -> l_out
+}
+
+# plastic: two beaconed chem plants, all ports on the south edge. A lone unbeaconed chem plant
+# made 1.8/s; the six red assemblers of a chain eat ~6.5/s. Not a Stack: a stack's far end keeps
+# open ports, and a route laid past them spills into them
+module Plas2 size 11x8 {
+  port gas_in : in  petroleum-gas @s3
+  port c_in   : in  coal @s9
+  port p_out  : out plastic-bar @s10
+  b1 = Beacon @(0, 0)
+  b2 = Beacon @(0, 4)
+  m1 = Chem<recipe=plastic-bar> @(5, 0, rot 3)
+  m2 = Chem<recipe=plastic-bar> @(5, 4, rot 3)
+  net g: gas_in -> m1, m2
+  net c: c_in -> m1, m2
+  net p: m1, m2 -> p_out
+}
+
+# red circuits: two red assemblers either side of a cable assembler that hands to both;
+# green | plastic up the west belt, copper up the inner east belt, red back down the outer one
+module RedB size 11x11 {
+  port gp_in  : in  electronic-circuit | plastic-bar @s3
+  port gp_out : out electronic-circuit | plastic-bar @n3
+  port cu_in  : in  copper-plate @s9
+  port cu_out : out copper-plate @n9
+  port r_in   : in  advanced-circuit @n10
+  port r_out  : out advanced-circuit @s10
+  stack gp_in -> gp_out, cu_in -> cu_out, r_out -> r_in
+  b1 = Beacon @(0, 0)
+  b2 = Beacon @(0, 3)
+  b3 = Beacon @(0, 6)
+  r1 = Asm3<recipe=advanced-circuit> @(5, 0)
+  c  = Asm3<recipe=copper-cable>     @(5, 4)
+  r2 = Asm3<recipe=advanced-circuit> @(5, 8)
+  net g items electronic-circuit: gp_in -> r1, r2, gp_out
+  net p items plastic-bar:        gp_in -> r1, r2, gp_out
+  lanes g | p
+  net cu: cu_in -> c, cu_out
+  net k: c -> r1, r2
+  net r: r_in, r1, r2 -> r_out
+}
+

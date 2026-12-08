@@ -1,0 +1,90 @@
+{
+ "design": "bay-pubay",
+ "source": "lab-session/fk-run/lab/bay_pubay (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md section 1's table: PU 4.5/s a bay (to the hub); measured 4.8/s (section 1); inputs by fkcore.plan.plan('processing-unit', 4.5, asm3, electric furnace, prod2, raw=['sulfuric-acid', 'petroleum-gas'])",
+ "nets": {
+  "product": {
+   "item": "processing-unit",
+   "reach": "reach",
+   "total": 4.5
+  }
+ },
+ "ends": {
+  "bay_pubay/out": {
+   "role": "consumer",
+   "net": "product",
+   "item": "processing-unit",
+   "rate": 4.5
+  },
+  "bay_pubay/s0n": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 2.4802,
+   "stated": false
+  },
+  "bay_pubay/s0s": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 2.4802,
+   "stated": false
+  },
+  "bay_pubay/s3n": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 30.3453,
+   "stated": false
+  },
+  "bay_pubay/s3s": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 30.3453,
+   "stated": false
+  },
+  "bay_pubay/s1n": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 28.5591,
+   "stated": false
+  },
+  "bay_pubay/s1s": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 28.5591,
+   "stated": false
+  },
+  "bay_pubay/s2n": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 12.3636,
+   "stated": false
+  },
+  "bay_pubay/s2s": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 12.3636,
+   "stated": false
+  },
+  "bay_pubay/f_acid_in": {
+   "role": "driver",
+   "net": "sulfuric-acid",
+   "item": "sulfuric-acid",
+   "rate": 18.1452,
+   "stated": false
+  },
+  "bay_pubay/f_gas_in": {
+   "role": "driver",
+   "net": "petroleum-gas",
+   "item": "petroleum-gas",
+   "rate": 99.2081,
+   "stated": false
+  }
+ }
+}

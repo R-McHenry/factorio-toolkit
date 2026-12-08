@@ -1,0 +1,27 @@
+# bay_blubay.fk: written by lab-session/gridgen.py: blubay to the slot contract
+import BluChain from "bluchain.fk"
+
+module Bay_blubay size 180x128 {
+  port s0n : in coal @w4
+  port s0s : in coal @w68
+  port s1n : in copper-ore @w6
+  port s1s : in copper-ore @w70
+  port s2n : in iron-ore @w8
+  port s2s : in iron-ore @w72
+  port f_gas_in : in petroleum-gas @e96
+  port h_sulfur : in sulfur @e84
+  port out_a : out chemical-science-pack @s177
+  port out_b : out chemical-science-pack @s82
+  c1 = BluChain @(4, 0)
+  c2 = BluChain @(4, 64)
+  net s0n_ items coal: s0n -> c1.coal_in
+  net s0s_ items coal: s0s -> c2.coal_in
+  net s1n_ items copper-ore: s1n -> c1.cu_in
+  net s1s_ items copper-ore: s1s -> c2.cu_in
+  net s2n_ items iron-ore: s2n -> c1.fe_in
+  net s2s_ items iron-ore: s2s -> c2.fe_in
+  net f_gas_in_ items petroleum-gas: f_gas_in -> c1.gas_in, c2.gas_in
+  net h_sulfur_ items sulfur: h_sulfur -> c1.sulfur_in, c2.sulfur_in
+  net out_a_ items chemical-science-pack: c1.blu -> out_a
+  net out_b_ items chemical-science-pack: c2.blu -> out_b
+}

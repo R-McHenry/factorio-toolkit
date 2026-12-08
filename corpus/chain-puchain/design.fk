@@ -1,0 +1,3 @@
+# lab_feed.fk (fkcore.lab): PUChain from puchain.fk alone, its open ports fed by the lab
+import PUChain from "puchain.fk"
+puchain = PUChain @(4, 4)

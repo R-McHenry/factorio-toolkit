@@ -1,0 +1,47 @@
+{
+ "design": "bay-yelbay",
+ "source": "lab-session/fk-run/lab/bay_yelbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 YELLOW bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.3333 rounded); inputs by fkcore.plan.plan('utility-science-pack', 16.6667, asm3, electric furnace, prod2, raw=['low-density-structure', 'processing-unit', 'flying-robot-frame'])",
+ "nets": {
+  "product": {
+   "item": "utility-science-pack",
+   "reach": "reach",
+   "total": 16.6667
+  }
+ },
+ "ends": {
+  "bay_yelbay/out_a": {
+   "role": "consumer",
+   "net": "product",
+   "item": "utility-science-pack",
+   "rate": 8.3333
+  },
+  "bay_yelbay/out_b": {
+   "role": "consumer",
+   "net": "product",
+   "item": "utility-science-pack",
+   "rate": 8.3333
+  },
+  "bay_yelbay/h_low_density_structure": {
+   "role": "driver",
+   "net": "low-density-structure",
+   "item": "low-density-structure",
+   "rate": 13.4409,
+   "stated": false
+  },
+  "bay_yelbay/h_processing_unit": {
+   "role": "driver",
+   "net": "processing-unit",
+   "item": "processing-unit",
+   "rate": 8.9606,
+   "stated": false
+  },
+  "bay_yelbay/b_rf_in": {
+   "role": "driver",
+   "net": "flying-robot-frame",
+   "item": "flying-robot-frame",
+   "rate": 4.4803,
+   "stated": false
+  }
+ }
+}
