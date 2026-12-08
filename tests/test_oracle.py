@@ -88,6 +88,20 @@ def sealed_build(name, text):
         shutil.rmtree(run, True)
 
 
+def two_arms(ins="fast-inserter", rate="4"):
+    """One chest between two belt lines heading east (net a, tails open), an inserter from each
+    line into it; the chest's rate is ``rate``."""
+    lay = fkp.Layout(level="factory", name="twoarms", size=(6, 5))
+    for y in (0, 4):
+        for i in range(6):
+            lay.add(fkp.Entity(f"~a/b{y}_{i}", "transport-belt", i + 0.5, y + 0.5, 4,
+                               {"net": "a"}))
+    lay.add(fkp.Entity("dst/c0", "steel-chest", 3.5, 2.5, None, {"rate": rate}))
+    lay.add(fkp.Entity("~a/i0", ins, 3.5, 1.5, 0, {"net": "a"}))
+    lay.add(fkp.Entity("~a/i1", ins, 3.5, 3.5, 8, {"net": "a"}))
+    return lay
+
+
 @unittest.skipUnless(HAVE_GAME, "no Factorio binary")
 class O1StartStop(unittest.TestCase):
     def test_teardown_leaves_nothing(self):
@@ -211,6 +225,39 @@ class Layouts(unittest.TestCase):
         self.assertAlmostEqual(got[("cell/m0", "copper-cable")], 2.0, delta=2 * one)
         both = got[("dst/c0", "copper-cable")] + got[("dst/c1", "copper-cable")]
         self.assertAlmostEqual(both, 2.0, delta=3 * one)
+
+    def test_cap_holds_its_rate_with_two_arms(self):
+        """The cap mechanism itself does not hold a consumer under its rate: one chest fed by two
+        fast inserters from two full belts, capped at 4/s (10 items of room, drained every 120
+        ticks), gets 4.000; take-all reads what the two arms can do (5.450)."""
+        o = self.o
+        p = o.place(two_arms(), at=(128, 0))
+        o.feed(p, items="iron-plate")
+        rows = o.measure(p, 3600, warm=600)
+        self.assertEqual([r.got for r in rows if r.end == "dst/c0"], [4.0])
+        census = o.census(p)
+        self.assertEqual(sum(census["inserter"].values()), 2)
+        chest = o.inspect(p, "dst/c0")
+        self.assertEqual(chest["bar"], 1)
+        arm = o.inspect(p, "~a/i0")
+        self.assertEqual((arm["pickup"], arm["drop"]), ("~a/b0_3", "dst/c0"))
+        self.assertEqual(len(o.inspect(p, "~a/b0_3")["lanes"]), 2)
+
+    def test_metered_driver_is_not_starved_by_its_meter(self):
+        """A driver metered at 2/s (4 items every 120 ticks) with one fast inserter out of it puts
+        2.000/s on the belt; flow() counts the items entering two of its belt tiles exactly
+        (pulse-reading belts into counting combinators), 2/s give or take the items in transit."""
+        o = self.o
+        lay = inserter_line("fast-inserter")
+        lay.entities["src/c0"].attrs["rate"] = "2"
+        p = o.place(lay, at=(128, 16))
+        self.assertEqual(o.feed(p)["src/c0"], "meter 2/s")
+        o.sink(p, "~iron/b9.out", cap=math.inf)
+        rows = o.measure(p, 3600, warm=600)
+        self.assertEqual({r.end: r.got for r in rows}, {"src/c0": 2.0, "~iron/b9.out": 2.0})
+        flow = o.flow(p, ["~iron/b5", "~iron/b9"], 3600)
+        for k in flow:
+            self.assertAlmostEqual(flow[k]["iron-plate"], 2.0, delta=3 / 60)
 
     def test_sealed_module_ports(self):
         """Port ends: with the Flat, a sealed module's open ports are named by their port key

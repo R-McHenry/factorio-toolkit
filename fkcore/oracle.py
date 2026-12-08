@@ -804,38 +804,123 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
         return ("steel-chest", chest[0], chest[1])
 
     # -- readings (O3: a reading a test needs is a call, not Lua) ---------------------------------
-    def inspect(self, p, key):
-        """What stands for the layout entity ``key`` (an end name or any .fkp entity key) of
-        ``p``: {name, status, modules {item: n}, speed_bonus, productivity_bonus,
-        consumption_bonus, recipe, products_finished}; a field the entity lacks is None."""
+    # All read-only, at the tick the game stands at (a chunk boundary), nothing registered.
+    def _row(self, p, key):
         key = p.alias.get(key, key)
         e = p.ends.get(key)
         row = next((r for r in p.rows if r["src"] == (e.key if e else key)), None)
         if row is None:
             raise OracleError(f"{p.name}: no entity {key!r}")
-        got = json.loads(self._lua(f"""
-local e = game.get_surface('{SURFACE}').find_entity({_lua_q(row['name'])}, {{{row['x']}, {row['y']}}})
-if not e then rcon.print('{{}}') return end
-local function try(f) local ok, v = pcall(f) if ok then return v end return nil end
-local out = {{name = e.name}}
-out.status = try(function() for k, v in pairs(defines.entity_status) do
-  if v == e.status then return k end end end)
-local inv = try(function() return e.get_module_inventory() end)
-if inv then out.modules = {{}} for _, x in pairs(inv.get_contents()) do
-  out.modules[x.name] = (out.modules[x.name] or 0) + x.count end end
-out.speed_bonus = try(function() return e.speed_bonus end)
-out.productivity_bonus = try(function() return e.productivity_bonus end)
-out.consumption_bonus = try(function() return e.consumption_bonus end)
-out.products_finished = try(function() return e.products_finished end)
-local r = try(function() return e.get_recipe() end)
-out.recipe = r and r.name or nil
-rcon.print(helpers.table_to_json(out))
-""") or "{}")
+        return row
+
+    def _key_at(self, p, x, y):
+        """The .fkp key (or the stand-in's end name) of what stands on world point x, y."""
+        if not hasattr(p, "_tiles"):
+            tiles = {}
+            for r in p.rows:
+                for t in self.cat.tiles(r["name"], r["x"], r["y"], r["direction"] or 0):
+                    tiles[t] = r["src"]
+            for e in p.ends.values():
+                if e.unit and e.kind in ("belt", "port"):
+                    tiles[(math.floor(e.unit[1]), math.floor(e.unit[2]))] = e.name + " (stand-in)"
+            p._tiles = tiles
+        return p._tiles.get((math.floor(x), math.floor(y)))
+
+    def inspect(self, p, key):
+        """What stands for the layout entity ``key`` (an end name or any .fkp entity key) of
+        ``p``, as a dict; fields an entity lacks are left out:
+
+        - every entity: name, position, status (``defines.entity_status`` name);
+        - a machine or beacon: modules {item: n}, speed_bonus, productivity_bonus,
+          consumption_bonus, recipe, products_finished, bonus_progress;
+        - a belt, underground or splitter: lanes, one {item: n} per transport line (a belt's
+          line 1 is its left lane looking downstream, 2 its right; an underground and a splitter
+          have more lines, in the game's order);
+        - an inserter: held {item, count} (None when empty), pickup and drop: the .fkp key of
+          the entity there (or None), with pickup_position and drop_position;
+        - a container: contents {item: n} and bar (usable slots)."""
+        row = self._row(p, key)
+        got = json.loads(self._lua(_LUA_INSPECT.replace("__NAME__", _lua_q(row["name"]))
+                                   .replace("__X__", str(row["x"])).replace("__Y__", str(row["y"])))
+                         or "{}")
         if not got:
             raise OracleError(f"{p.name}: {key} does not stand in the game")
-        if isinstance(got.get("modules"), list):
-            got["modules"] = {}
+        for k in ("modules", "contents"):
+            if isinstance(got.get(k), list):
+                got[k] = _counts(got[k]) if got[k] else {}
+        if "lanes" in got:
+            got["lanes"] = [_counts(x) if isinstance(x, list) else dict(x) for x in got["lanes"]]
+        for k in ("pickup", "drop"):
+            if f"{k}_target" in got:
+                t = got.pop(f"{k}_target")
+                got[k] = self._key_at(p, t[1], t[2]) or t[0] if t else None
         return got
+
+    def census(self, p):
+        """{entity type: {status: n}} over the placement's box (the layout and the oracle's
+        stand-ins in it): how many inserters wait for source items, for space, work, have no
+        power; machines by status. Entities without a status count as ``-``."""
+        x0, y0, x1, y1 = p.box
+        got = json.loads(self._lua(f"""
+local s = game.get_surface('{SURFACE}')
+local names = {{}}
+for k, v in pairs(defines.entity_status) do names[v] = k end
+local out = {{}}
+for _, e in pairs(s.find_entities_filtered{{area = {{{{{x0}, {y0}}}, {{{x1}, {y1}}}}}, force = '{FORCE}'}}) do
+  local ok, st = pcall(function() return e.status end)
+  local k = (ok and st and names[st]) or '-'
+  out[e.type] = out[e.type] or {{}}
+  out[e.type][k] = (out[e.type][k] or 0) + 1
+end
+rcon.print(helpers.table_to_json(out))
+""") or "{}")
+        return {t: dict(v) for t, v in sorted(got.items())} if isinstance(got, dict) else {}
+
+    def flow(self, p, keys, ticks):
+        """Items that entered each belt tile of ``keys`` (.fkp keys of transport belts) over the
+        next ``ticks`` ticks, counted exactly: the belt reads its contents in pulse mode (the
+        items entering it each tick) into an arithmetic combinator that adds its own output back
+        (a counter), stood beside it with its power; the counters are read at the window's two
+        ends. -> {key: {item: items/s}}. Per tile, not per lane (the game's pulse has no lane).
+        The combinator's one-tick delay shifts the window one tick earlier, the same at both
+        ends. The counters stay for later calls; the game advances (``advance``) meanwhile."""
+        ticks = int(ticks)
+        if ticks <= 0:
+            raise OracleError("ticks must be > 0")
+        counters = p.__dict__.setdefault("_counters", {})
+        new = [k for k in keys if k not in counters]
+        for k in new:
+            row = self._row(p, k)
+            if row["name"] not in ("transport-belt", "fast-transport-belt",
+                                   "express-transport-belt", "turbo-transport-belt"):
+                raise OracleError(f"{k}: flow counts transport belts only ({row['name']})")
+            pos = self._lua(_LUA_COUNTER.replace("__NAME__", _lua_q(row["name"]))
+                            .replace("__X__", str(row["x"])).replace("__Y__", str(row["y"])))
+            if not pos or pos.startswith("no"):
+                raise OracleError(f"{k}: no room for its counter within 3 tiles ({pos})")
+            cx, cy = (float(v) for v in pos.split(","))
+            counters[k] = (cx, cy)
+        if new:
+            x0, y0, x1, y1 = p.box
+            got = json.loads(self._lua(_lua_power((x0 - 4, y0 - 4, x1 + 4, y1 + 4), [])))
+            if int(got.get("dark", 0)):
+                raise OracleError(f"{p.name}: counters without power: {got.get('darks')}")
+            if hasattr(p, "_tiles"):
+                del p._tiles
+
+        def read():
+            spots = ", ".join(f"{{{x}, {y}}}" for x, y in (counters[k] for k in keys))
+            return json.loads(self._lua(_LUA_READ_COUNTERS.replace("__SPOTS__", spots)) or "[]")
+
+        a = read()
+        self.advance(ticks)
+        b = read()
+        secs = ticks / 60.0
+        out = {}
+        for k, x, y in zip(keys, a, b):
+            x, y = _counts(x), _counts(y)
+            out[k] = {it: (y.get(it, 0) - x.get(it, 0)) / secs for it in sorted(set(x) | set(y))}
+        return out
 
     # -- O4: time ---------------------------------------------------------------------------------
     def advance(self, ticks):
@@ -1301,6 +1386,97 @@ for i, op in ipairs({__OPS__}) do
     end
     out[i] = {have = have, took = took, free = free, half = half}
   end
+end
+rcon.print(helpers.table_to_json(out))
+"""
+
+
+_LUA_INSPECT = """
+local s = game.get_surface('oracle')
+local e = s.find_entity(__NAME__, {__X__, __Y__})
+if not e then rcon.print('{}') return end
+local function try(f) local ok, v = pcall(f) if ok then return v end return nil end
+local function list(inv) local c = {} for _, x in pairs(inv.get_contents()) do
+  c[#c + 1] = {name = x.name, count = x.count} end return c end
+local out = {name = e.name, position = {e.position.x, e.position.y}}
+out.status = try(function() for k, v in pairs(defines.entity_status) do
+  if v == e.status then return k end end end)
+if e.type == 'transport-belt' or e.type == 'underground-belt' or e.type == 'splitter' then
+  out.lanes = {}
+  for i = 1, e.get_max_transport_line_index() do
+    out.lanes[i] = list(e.get_transport_line(i))
+  end
+elseif e.type == 'inserter' then
+  local h = e.held_stack
+  out.held = h.valid_for_read and {item = h.name, count = h.count} or nil
+  local function at(t, pos) if t then return {t.name, t.position.x, t.position.y} end
+    return nil end
+  out.pickup_target = at(e.pickup_target) or at(s.find_entities_filtered{position = e.pickup_position,
+    limit = 1}[1])
+  out.drop_target = at(e.drop_target) or at(s.find_entities_filtered{position = e.drop_position,
+    limit = 1}[1])
+  out.pickup_position = {e.pickup_position.x, e.pickup_position.y}
+  out.drop_position = {e.drop_position.x, e.drop_position.y}
+elseif e.type == 'container' or e.type == 'logistic-container' or e.type == 'infinity-container' then
+  local inv = e.get_inventory(defines.inventory.chest)
+  out.contents = list(inv)
+  out.bar = inv.get_bar() - 1
+else
+  local inv = try(function() return e.get_module_inventory() end)
+  if inv then out.modules = list(inv) end
+  out.speed_bonus = try(function() return e.speed_bonus end)
+  out.productivity_bonus = try(function() return e.productivity_bonus end)
+  out.consumption_bonus = try(function() return e.consumption_bonus end)
+  out.products_finished = try(function() return e.products_finished end)
+  out.bonus_progress = try(function() return e.bonus_progress end)
+  local r = try(function() return e.get_recipe() end)
+  out.recipe = r and r.name or nil
+end
+rcon.print(helpers.table_to_json(out))
+"""
+
+#: a pulse-reading belt into a self-adding arithmetic combinator, on the first free spot within
+#: 3 tiles -> "x,y" of the combinator
+_LUA_COUNTER = """
+local s, f = game.get_surface('oracle'), 'oracle'
+local b = s.find_entity(__NAME__, {__X__, __Y__})
+if not b then rcon.print('no belt') return end
+local spot = nil
+for r = 1, 3 do for dy = -r, r do for dx = -r, r do
+  if not spot and math.max(math.abs(dx), math.abs(dy)) == r then
+    local pos = {math.floor(__X__) + dx + 0.5, math.floor(__Y__) + dy + 1}
+    if s.can_place_entity{name = 'arithmetic-combinator', position = pos, force = f,
+                          direction = defines.direction.south} then spot = pos end
+  end
+end end end
+if not spot then rcon.print('no room') return end
+local c = s.create_entity{name = 'arithmetic-combinator', position = spot, force = f,
+                          direction = defines.direction.south}
+local cb = b.get_or_create_control_behavior()
+cb.read_contents = true
+cb.read_contents_mode = defines.control_behavior.transport_belt.content_read_mode.pulse
+c.get_control_behavior().parameters = {first_signal = {type = 'virtual', name = 'signal-each'},
+  second_constant = 1, operation = '*', output_signal = {type = 'virtual', name = 'signal-each'}}
+local W = defines.wire_connector_id
+b.get_wire_connector(W.circuit_red, true).connect_to(c.get_wire_connector(W.combinator_input_red, true))
+c.get_wire_connector(W.combinator_output_red, true).connect_to(c.get_wire_connector(W.combinator_input_red, true))
+rcon.print(c.position.x .. ',' .. c.position.y)
+"""
+
+#: each counter's output signals -> [[{name, count}], ...]
+_LUA_READ_COUNTERS = """
+local s = game.get_surface('oracle')
+local out = {}
+for i, p in ipairs({__SPOTS__}) do
+  local c = s.find_entity('arithmetic-combinator', p)
+  local n = c and c.get_circuit_network(defines.wire_connector_id.combinator_output_red)
+  local row = {}
+  for _, sig in pairs((n and n.signals) or {}) do
+    if sig.signal.type == nil or sig.signal.type == 'item' then
+      row[#row + 1] = {name = sig.signal.name, count = sig.count}
+    end
+  end
+  out[i] = row
 end
 rcon.print(helpers.table_to_json(out))
 """
