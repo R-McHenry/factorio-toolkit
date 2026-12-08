@@ -207,6 +207,38 @@ class VerdictLine(_Case):
         self.assertEqual(code, 1)
 
 
+class EveryBuildIsJudged(unittest.TestCase):
+    """SPEC J5: the shipped build scripts call ``asks`` and ``judge``, so a build ends with
+    ``out/judge.txt`` and its verdict line."""
+
+    def test_the_default_build_and_the_template_call_both(self):
+        from fkcore import default_build
+        path = os.path.join(ROOT, "kickoff", "template", "game", "nauvis.build.fkb")
+        with open(path, encoding="utf-8") as fh:
+            words = [(ln.split("#", 1)[0].split() or [""])[0] for ln in fh]
+        with open(default_build.__file__, encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertLess(words.index("asks"), words.index("route"))
+        self.assertLess(words.index("tier"), words.index("judge"))
+        self.assertLess(words.index("judge"), words.index("apply"))
+        self.assertLess(src.index("b.asks("), src.index("b.route("))
+        self.assertLess(src.index("b.tier("), src.index("b.judge("))
+        self.assertLess(src.index("b.judge("), src.index("b.apply("))
+
+    def test_a_paper_build_of_an_example_ends_with_its_verdict(self):
+        from tests.test_examples_docs import paper_build
+        code, _summary, _checks, folder = paper_build("gears")
+        self.addCleanup(shutil.rmtree, folder, True)
+        self.assertEqual(code, 0)
+        with open(os.path.join(folder, "out", "judge.txt"), encoding="utf-8") as fh:
+            lines = [ln.rstrip() for ln in fh if ln.strip()]
+        verdict = [ln for ln in lines if ln.startswith("verdict: ")]
+        self.assertEqual(len(verdict), 1)
+        self.assertLess(lines.index(verdict[0]), lines.index("checks:")
+                        if "checks:" in lines else len(lines))
+        self.assertTrue(os.path.exists(os.path.join(folder, "out", "asks.txt")))
+
+
 class AgainstTheOracle(unittest.TestCase):
     """The judge against the game's own measurement, on corpus layouts the oracle admitted."""
 

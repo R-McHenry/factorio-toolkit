@@ -21,7 +21,8 @@ history, ``fresh``), ``snapshot`` records:
 ``--dump DIR`` also writes the texts themselves (``DIR/<case>/<build>/...``) so a difference can
 be read with a diff tool. ``compare`` names every case, build and file whose record differs and
 exits 1 on any. ``check`` snapshots now and compares with the committed golden file
-(``tests/golden/steps.json``, taken on main 971f768 before the change).
+(``tests/golden/steps.json``, taken on main 971f768 before the change; taken again 12-08 when the cases' script gained the
+``asks`` and ``judge`` steps: reports and echo moved, no ``.fkp`` did).
 
 The golden file is this tree's routes as its router lays them: a router change that moves a
 belt changes it, and it is taken again then (``snapshot tests/golden/steps.json``). Stdlib only.
