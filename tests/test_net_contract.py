@@ -790,9 +790,12 @@ class RepairFrameTest(unittest.TestCase):
         def judge(flat_, new, cat, mine, js):
             got = real(flat_, new, cat, mine, js)
             if "m/e" in mine and not made:
-                made.append(1)            # once: the judge sends m/e back, a tile at fault
-                got = dict(got)
-                got["m/e"] = ("leaks (made by the test)", {sorted(_net_tiles(new, "m/e"))[4]})
+                made.append(1)            # once: the judge sends m/e back, a tile at fault: its
+                got = dict(got)           # middle belt's (the route is long hands and a few
+                belts = sorted((e.x, e.y) for e in new.entities.values()   # belts since f652a77)
+                               if e.key.startswith("~m/e/") and e.name == "transport-belt")
+                x, y = belts[len(belts) // 2]
+                got["m/e"] = ("leaks (made by the test)", {(int(x), int(y))})
             return got
         with mock.patch.object(route, "_judge", judge):
             r = route.route_layout(flat, lay, CAT)

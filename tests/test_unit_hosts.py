@@ -27,7 +27,7 @@ _BELTS = ("transport-belt", "underground-belt", "splitter")
 
 # an iron belt along y 5 from a chest to a gear maker; a copper chest beside its start and a
 # copper consumer beside it 14 tiles on. Riding the iron belt's free lane is two belts and two
-# hands; a belt of its own is twelve
+# hands; a belt of its own is eight between two long hands (twelve between short ones)
 RIDE = """
 fe   = Chest<requester, item=iron-plate, rate=2/s> @(0, 5)
 g    = Assembler<recipe=iron-gear-wheel> @(26, 4)
@@ -174,7 +174,18 @@ class RideTest(Judged):
         self.assert_sound(flat, r)
         self.assertEqual(shared(r), [], r.lines)
         self.assertEqual(r.rides, {})
-        self.assertGreater(len([e for e in carriers(r, "cu_") if e.name == "transport-belt"]), 8)
+        # a belt of its own the whole way from where its first hand drops to where its last
+        # hand picks (since f652a77 the hands may be long ones, priced against short ones and
+        # the belts: 8 belts and two long hands, where short hands took 12 belts)
+        mine = carriers(r, "cu_")
+        self.assertEqual({e.attrs["net"] for e in mine}, {"cu_"})
+        belts = {(int(e.x), int(e.y)) for e in mine if e.name == "transport-belt"}
+        g = connect.graph(list(r.layout.entities.values()), CAT)
+        arms = [g.inserter_tiles(e.key) for e in mine if "inserter" in e.name]
+        (a,) = {tuple(pd[1]) for pd in arms} & belts
+        (b,) = {tuple(pd[0]) for pd in arms} & belts
+        self.assertEqual(len(belts), abs(a[0] - b[0]) + abs(a[1] - b[1]) + 1, sorted(belts))
+        self.assertGreater(len(belts), 2)               # a ride is two (the first test's)
         self.assertEqual({e.attrs["net"] for e in carriers(r, "fe_")}, {"fe_"})
 
     def test_a_hand_on_the_host_that_would_take_the_riders_item_refuses_the_ride(self):
@@ -430,11 +441,19 @@ class BuildTest(unittest.TestCase):
         """Review (never-mix[2], empirical[0]): the host is pinned when the route step starts and
         found stale inside it (a new consumer its growth can't join without a SPILL): it is laid
         again, on other tiles. Its rider was reported ``kept`` with ``0 failed`` while its belt
-        pointed into bare ground and its hand picked from an empty tile."""
+        pointed into bare ground and its hand picked from an empty tile.
+
+        Test round 1 (12-07): the copper chest stands by the iron belt's first tiles, so copper
+        boards where iron does and no branch point of the host is free of its rider. With the
+        chest at 4,3 (the class's RIDE) the growth branches the host off upstream of where copper
+        boards since 12b8eb9 (``test_a_host_grown_ahead_of_its_rider_keeps_it``)."""
+        text = RIDE.format(consumer=CABLE).replace("@(4, 3)", "@(1, 3)")
+        with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
+            fh.write(text)
         said = self.build()
         self.assertIn("shared    cu_: rides fe_'s belt", said)
         with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
-            fh.write(RIDE.format(consumer=CABLE).replace(
+            fh.write(text.replace(
                 "net fe_: fe -> g", "box  = Chest<provider> @(12, 7)\nnet fe_: fe -> g, box"))
         checks = self.build(to="report_checks")       # one build: a third would mend it
         with open(os.path.join(self.out, "route.txt"), encoding="utf-8") as fh:
@@ -443,6 +462,24 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("kept      cu_", said)
         self.assertIn("0 failed", said.splitlines()[1])
         self.assertIn("2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL", checks)
+
+    def test_a_host_grown_ahead_of_its_rider_keeps_it(self):
+        """PLAN-ROUTER step 3 (what stands is a host; a new end grows from the standing route):
+        the new box branches off the iron belt upstream of where copper boards, so the host is
+        patched, not laid again, and its rider stands as it was, with nothing mixed."""
+        said = self.build()
+        self.assertIn("shared    cu_: rides fe_'s belt", said)
+        with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
+            fh.write(RIDE.format(consumer=CABLE).replace(
+                "net fe_: fe -> g", "box  = Chest<provider> @(12, 7)\nnet fe_: fe -> g, box"))
+        checks = self.build(to="report_checks")
+        with open(os.path.join(self.out, "route.txt"), encoding="utf-8") as fh:
+            said = fh.read()
+        self.assertRegex(said, r"patched\s+fe_: 1 -> 2, box\.in1: a splitter in place of ~fe_/b")
+        self.assertIn("kept      cu_", said)
+        self.assertIn("0 failed", said.splitlines()[1])
+        self.assertIn("2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL", checks)
+        self.assertEqual(self.recs(), {"cu_": ("kept", ["fe_"]), "fe_": ("patched", [])})
 
 
 if __name__ == "__main__":
