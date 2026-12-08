@@ -176,7 +176,8 @@ class Tap:
         self.no_pick = frozenset()
         #: items/s the machine can take of the net above what the design's rate model asks of
         #: it (``route._over_asks``: its output drains faster than the model runs it; INF: a
-        #: chest with no rate=)
+        #: chest with no rate=). The net's ends that take least above their asks are tapped
+        #: first along its belt (``_first_ends``, ``_ahead``)
         self.over = 0.0
 
     def h(self, x, y):
@@ -922,6 +923,10 @@ class LaneTree:
     ``propagate`` (own states, by the table) or the search (rides). A belt's real heading is its
     ``out_heading``: where its move goes (a step may turn it; a Fixed end turns into its
     consumer)."""
+
+    #: the review of 5.0, empirical[6]: whether ``_first_ends`` narrowed a leg of the tree
+    #: (``_route_tree``; ``_route_net`` searches a tree that did not route again without)
+    ordered = False
 
     def __init__(self, grid, me, costs=None, table=None):
         self.grid, self.me, self.costs = grid, me, dict(COSTS, **(costs or {}))
@@ -4365,7 +4370,44 @@ def _seed(tree, st, job, me):
     return "", stood, pairs
 
 
-def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log, far=True):
+def _first_ends(left, goals):
+    """The goals of ``left`` the next leg may go to: the machines that take least above their
+    asks (``Tap.over``) and every goal that is no machine. A machine upstream on a belt takes
+    what it can, and the ones behind it lose what it takes above its ask: where A is ahead of B
+    and the drivers bring both asks, B is short by A's ``over``. So the tree meets the machines
+    in rising ``over`` (one that takes its ask first, an open chest last), and a hand off what
+    stands is laid no further up than the ends met before it (``_ahead``). The review of 5.0,
+    empirical[6]: a pipe maker into an open chest tapped ahead of the assembler that needed
+    the iron left that assembler, and the line behind it, at zero."""
+    taps = [i for i in left if isinstance(goals[i], Tap)]
+    if not taps:
+        return list(left)
+    lo = min(goals[i].over for i in taps)
+    return [i for i in left if not isinstance(goals[i], Tap) or goals[i].over <= lo + 1e-9]
+
+
+def _ahead(tree, goals, over):
+    """Where a hand for a machine that takes ``over`` above its ask would stand ahead of a
+    machine met already that takes less (``_first_ends``): (the own states upstream of such an
+    end, the states those ends are met on)."""
+    met = list(tree.sink_at.items()) + [(s, j) for j, s in tree.also.items()]
+    ends = {s for s, j in met if isinstance(goals[j], Tap) and goals[j].over < over - 1e-9}
+    if not ends:
+        return set(), set()
+    desc, carried = {}, tree.carried()
+
+    def below(s):
+        if s in desc:
+            return desc[s]
+        got, mv = set(), tree.succ.get(s)
+        for c in list(_children(mv) if mv is not None else ()) + list(carried.get(s, ())):
+            got |= {c} | below(c)
+        desc[s] = got
+        return got
+    return {s for s in tree.own() if below(s) & ends}, ends
+
+
+def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log, far=True, only=None):
     """5.0 step 3: a consumer machine within a hand's reach of a tree that stands is fed by the
     inserter move alone, off a belt or an underground end every driver's items pass
     (``LaneTree.trunk``): one hand and no belt, the cheapest leg there is, so it goes before any
@@ -4379,7 +4421,7 @@ def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log, far=True)
     goals = job.goals
     name = job.nets[me - 1]
     own = trunk = sp0 = room = None
-    for i in [i for i in left if isinstance(goals[i], Tap)]:
+    for i in [i for i in left if isinstance(goals[i], Tap) and (only is None or i in only)]:
         g = goals[i]
         if g.options is not None and not any(o.count == 1 for o in g.options):
             continue                    # no option of its is one hand: the belt legs'
@@ -4410,8 +4452,11 @@ def _tap_standing(tree, job, me, hosts, met, tapped, table, left, log, far=True)
             # (a belt below a carry hop feeds one hand's worth: ``_carry_room``)
             room = _carry_room(tree, job) if room is None else room
             new = None
+            # (no hand ahead of an end that takes no more than its ask: ``_first_ends``)
+            up, at = _ahead(tree, goals, g.over) if g.over > 0 else (set(), set())
             for s in near:
-                if s not in trunk or (tree.succ.get(s) or ("",))[0] == "split":
+                if s not in trunk or (tree.succ.get(s) or ("",))[0] == "split" or s in up \
+                        or s in at:
                     continue
                 if room.get(s, INF) < _goal_need(job, i) - 1e-9:
                     continue
@@ -4472,15 +4517,25 @@ def _less_than(new, old):
 
 
 def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), tapped=None,
-               no_stub=False, later=frozenset(), extend=None):
+               no_stub=False, later=frozenset(), extend=None, ranked=True):
     """``_route_tree``; and where a link too short for its flow kept its machines on the tree
     (``_direct_links``; ``extend``: ``LaneJob.legs`` where None) and the belt legs for the
     rest did not route, the net with the link alone, the two machines' lines saying what its
-    hands carry (``LaneTree.short``)."""
+    hands carry (``LaneTree.short``). A tree whose legs went in the order of ``_first_ends``
+    and did not route is searched again in the ground's order (``ranked`` False), kept where it
+    has fewer problems."""
     extend = job.legs if extend is None else extend
     log1 = []
     tree, problems = _route_tree(grid, job, me, hosts, met, costs, limit, log1, table, blocked,
-                                 tapped, no_stub, later, extend)
+                                 tapped, no_stub, later, extend, ranked=ranked)
+    if problems and tree.ordered:
+        log2 = []
+        tree2, probs2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2, table,
+                                    blocked, tapped, no_stub, later, extend, ranked=False)
+        if len(probs2) < len(problems):
+            log1 = log2 + [f"{job.nets[me - 1]}: its ends in the ground's order "
+                           f"({'; '.join(problems[:1])} in the order of their asks)"]
+            tree, problems, ranked = tree2, probs2, False
     if not problems:
         # (target 3) the trunk is the first driver's leg: each other machine driver leads once
         # (``_leads``), and the cheapest tree that leaves no machine with less is the net's
@@ -4488,7 +4543,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         for n, label in tree.leads[:LEAD_TRIES]:
             log2 = []
             tree2, probs2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2, table,
-                                        blocked, tapped, no_stub, later, extend, lead=n)
+                                        blocked, tapped, no_stub, later, extend, lead=n,
+                                        ranked=ranked)
             if probs2 or tree2.cost() >= tree.cost() - 1e-9 or _less_than(tree2, tree):
                 continue
             log1 = log2 + [f"{name}: {label} leads (the tree {tree.cost():.1f} -> "
@@ -4503,7 +4559,8 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         for n, label in tree.apart[:LEAD_TRIES]:
             log2 = []
             tree2, probs2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2, table,
-                                        blocked, tapped, no_stub, later, extend, lead=n)
+                                        blocked, tapped, no_stub, later, extend, lead=n,
+                                        ranked=ranked)
             if len(probs2) >= len(problems):
                 continue
             log1 = log2 + [f"{name}: {label} leads ({label} reached no stem of the first "
@@ -4516,7 +4573,7 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
         return tree, problems
     log2 = []
     tree2, problems2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2, table,
-                                   blocked, tapped, no_stub, later, False)
+                                   blocked, tapped, no_stub, later, False, ranked=ranked)
     if len(problems2) >= len(problems):
         log.extend(log1)
         return tree, problems
@@ -4559,7 +4616,8 @@ def _link_short(tree, job, me):
 
 
 def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), tapped=None,
-                no_stub=False, later=frozenset(), extend=False, short=frozenset(), lead=0):
+                no_stub=False, later=frozenset(), extend=False, short=frozenset(), lead=0,
+                ranked=True):
     """One net's tree over ``hosts``: consumers first (forward legs from the first driver), then
     every other driver attached; ``blocked`` the job's other inserters, ``tapped`` {goal: tiles}
     where they pick; ``no_stub``: no leg squeezes the net onto one lane (a stub), for a net
@@ -4568,7 +4626,9 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
     from); ``short``: the driver machines whose set of long hands did not fit whole on the
     try before (below, the drivers' other drops): their short hands first; ``lead``: the
     driver that goes first in place of the first (``_leads``; the tree of a try with none says
-    which may, ``LaneTree.leads``). -> (tree, problems)."""
+    which may, ``LaneTree.leads``); ``ranked``: the legs go to the machines that take least
+    above their asks first (``_first_ends``; ``LaneTree.ordered`` says whether that narrowed
+    any leg). -> (tree, problems)."""
     tree = LaneTree(grid, me, costs, table)
     # the job's other inserters, the tile ahead of every belt end (its consumer's own belt), the
     # other nets' belt ends and the ends of the goals this net has no part in
@@ -4653,14 +4713,20 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
     if seeded and left:
         tree = _tap_standing(tree, job, me, hosts, met, tapped, table, left, log)
     order = []
+    # the review of 5.0, empirical[6]: the machines that take least above their asks first
+    # (``_first_ends``)
+    ordered = False
     while left:
+        pool = _first_ends(left, goals) if ranked else list(left)
         if not first and not seeded and not job.rates and not job.straight:
             # the finish, W9: the hand-only tap on a first route too: a machine a hand reaches
             # from a belt the legs before it laid gets that hand and no belt
             tree = _tap_standing(tree, job, me, hosts, met, tapped, table, left, log,
-                                 far=not job.far_last)
+                                 far=not job.far_last, only=set(pool))
             if not left:
                 break
+            pool = _first_ends(left, goals) if ranked else list(left)
+        ordered = ordered or len(pool) < len(left)
         sp = _spec(tree, hosts, goals, table, False, met, tapped)
         # a net balancing its drivers' flow over its lanes (``rates``) lays no stub on its stem:
         # a stub there squeezes everything attached upstream onto one lane, which the loads
@@ -4682,7 +4748,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
                                   _mine_of(job, drivers[0]),
                                   under=_under_of(job, drivers[0])) if first else \
                 _tree_starts(tree, splits=not job.rates and not job.straight, ends=ends, sp=sp,
-                             job=job, targets=ways or left)
+                             job=job, targets=ways or pool)
             if seeded:
                 # off a tree that stands, only where every driver's items pass, and no
                 # splitter in place of a belt a hand drops onto
@@ -4717,7 +4783,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
             # a tap before a belt end where both are met on one state: the end closes the
             # branch, the tap does not (5.0: a chest tapped from the end's own tile); the kernel
             # tries the targets in this order too
-            targets = ways or sorted(left, key=lambda i: not isinstance(goals[i], Tap))
+            targets = ways or sorted(pool, key=lambda i: not isinstance(goals[i], Tap))
             if first and later:
                 targets = [i for i in targets if i not in later] or targets
             for sp.far in _far_rungs(job, goals, targets):
@@ -4814,7 +4880,8 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
         # first leg's, so it is branched to off the belt to another; kept where it reaches all
         log2 = []
         tree2, probs2 = _route_net(grid, job, me, hosts, met, costs, limit, log2, table,
-                                   blocked, tapped, no_stub, later | {order[0]}, extend)
+                                   blocked, tapped, no_stub, later | {order[0]}, extend,
+                                   ranked=ranked)
         if not probs2:
             log.append(f"{name}: {goals[order[0]].name} not first (nothing to go on from "
                        f"after it)")
@@ -4872,7 +4939,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
                 log2 = []
                 tree2, probs2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2,
                                             table, blocked, tapped, no_stub, later, extend,
-                                            frozenset(short) | {drv[1]}, lead)
+                                            frozenset(short) | {drv[1]}, lead, ranked)
                 if len(probs2) <= len(problems) and \
                         put.carried(_puts_of(tree2, drv[1])) > put.carried(have) + 1e-9:
                     log.append(f"{name}: {drv[1]} short hands first (its "
@@ -4897,6 +4964,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
         problems.append(f"{name}: two of its carriers share {ov[0][0]},{ov[0][1]}")
     tree.leads = leads
     tree.apart = apart if not seeded else []
+    tree.ordered = ordered
     return tree, problems
 
 

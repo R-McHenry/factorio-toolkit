@@ -46,6 +46,18 @@ class TapOrder(unittest.TestCase):
         self.assertEqual(over[("pp", "x_pipe/c0")], float("inf"))
         self.assertNotIn(("g", "x_gear/c0"), over)       # a rate= chest
 
+    def test_the_end_that_takes_its_ask_is_tapped_first(self):
+        flat = flat_of(AHEAD, "ahead")
+        lay, _n = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(dict(r.failed), {})
+        rr = routed.solve(flat, r.layout, CAT)
+        got = {k: (a, g) for k, a, g in shortfall.design_asks(flat, rr, "fe", "iron-plate", CAT)}
+        a, g = got["m/m0"]
+        self.assertFalse(shortfall.is_short(a, g), got)
+        a, g = got["p/m0"]
+        self.assertFalse(shortfall.is_short(a, g), got)
+
 
 if __name__ == "__main__":
     unittest.main()
