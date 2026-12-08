@@ -34,13 +34,15 @@ Two more that showed up on the way:
 
 - `test_oracle` O4 (`test_same_layout_twice`): this router's 8to8 is still filling c7's belt at
   60 s of warm-up (95 of 96 plates in the first 120 s window after it, 96 in every later one), so
-  the test's "every row 0.8" failed while its determinism held. The test warms 180 s now.
+  the test's "every row 0.8" failed while its determinism held. The test measures from
+  `warm="settle"` now, so it holds no router's fill time.
 - `test_steps_golden` failed only under the full suite's load: `game:nauvis`'s fresh build ran
   past 30 s of routing and the router's progress line (one every 30 s by the clock) entered the
   build's echo. `tools/steps_golden.py` leaves those lines out of the echo's hash.
 
 **The suite at `a0ab555`** (main `dfb9436` merged, clean): `fullsuite.py`, 8 processes: 251
-modules, 3,152 tests, 7 red, 322 s wall (2,159 s over the processes). The seven are the quotes of
+modules, 3,152 tests, 7 red, 322 s wall (2,159 s over the processes). Beside it, the lead's run
+of 12-07 (`assessment-20261206\COMPARE.md`, 10 processes): main 101 s, this branch 247 s. The seven are the quotes of
 router output in `agent\docs\EXAMPLES.md` and committed layouts, red on main too
 (`test_examples_docs` 3, `test_nauvis_terrain` 2, `test_hull` 1, `test_design` 1); they are left
 to be re-quoted once, after the routes stop moving (the solids' one search will move them again).

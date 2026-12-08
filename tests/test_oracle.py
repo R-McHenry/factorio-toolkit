@@ -337,15 +337,13 @@ class O4Determinism(unittest.TestCase):
             with oracle.Oracle(name=f"o4-{k}") as o:
                 p = o.place(m["layout"], flat=m["flat"])
                 o.feed(p)
-                # three minutes of warm-up: the 5.0 router's 8to8 is still filling c7's belt at 60 s
-                # (95 of 96 plates in the first window after it)
-                rows = o.measure(p, 120 * 60, warm=180 * 60)
+                rows = o.measure(p, 120 * 60, warm="settle")
                 runs.append((list(rows), rows.start, rows.version))
         print("\n" + "\n".join(f"{r.end} {r.item} {r.asked} {r.got}" for r in runs[0][0]))
         self.assertEqual(runs[0], runs[1])
         # feed's default meters a driver with a stated rate at it: every requester puts 0.8/s
         for r in runs[0][0]:
-            self.assertEqual(r.got, 0.8, r)
+            self.assertAlmostEqual(r.got, 0.8, places=9, msg=r)
 
 
 class O3OnlyTheOracleWritesLua(unittest.TestCase):
