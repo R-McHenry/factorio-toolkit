@@ -1791,8 +1791,9 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
 
     **Classes** (SPEC J3, J4) of a net that is short: ``design-bound`` only on a stated bound,
     which is here: a consumer asked more than the net's drivers supply by their own figures, or
-    a port whose lanes as laid carry less than its figure. A seed in the way and a missing
-    pump are not looked for yet. Else ``limited-by-setting`` when ``capped`` names any, else
+    a port whose lanes as laid carry less than its figure, or a fluid net with a pipe segment
+    too long to move fluid without a pump ("needs a pump", SPEC N5). A seed in the way is not
+    looked for yet. Else ``limited-by-setting`` when ``capped`` names any, else
     ``unresolved``. ``capped`` is read only after the stated bounds, so no setting makes a
     shortfall design-bound.
 
@@ -1847,6 +1848,17 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     leaks = {}
     for lk in rep.leaks:
         leaks.setdefault(lk.net, []).append(lk.text)
+    # SPEC N5: a pipe segment past the game's 320-tile extent moves no fluid; the designer places
+    # pumps, so the net is design-bound, "needs a pump"
+    pump = {}
+    for _keys, (x0, y0, x1, y1), on in connect.pipe_runs(rep.graph):
+        span = max(x1 - x0, y1 - y0) + 1
+        if span > connect.PIPE_EXTENT:
+            need = -(-span // connect.PIPE_EXTENT) - 1
+            for n in on:
+                pump.setdefault(n, (f"needs a pump: one pipe segment spans {span} tiles, past "
+                                    f"the game's {connect.PIPE_EXTENT}; at least {need} pump"
+                                    f"{'s' if need != 1 else ''} in it"))
     for name, tot in table.nets.items():
         mine = [x for x in rows if x.net == name]
         cons = [r for r in live if r.net == name and r.role == "consumer"]
@@ -1861,6 +1873,8 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                                        "connected")
         elif leaks.get(name):
             status, why = "leaking", leaks[name][0]
+        elif name in pump:
+            status, cls, why = "short", "design-bound", pump[name]
         else:
             short = [x for x in mine if x.met is False]
             total_short = (tot.total is not None and got is not None
