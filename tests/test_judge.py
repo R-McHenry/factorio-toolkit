@@ -237,10 +237,11 @@ class EveryBuildIsJudged(unittest.TestCase):
         self.assertLess(lines.index(verdict[0]), lines.index("checks:")
                         if "checks:" in lines else len(lines))
         self.assertTrue(os.path.exists(os.path.join(folder, "out", "asks.txt")))
-        # SPEC J3: `route --hand any` is where the route starts, not a cap: gears/m1 short of
-        # its figure after the hands step is unresolved, never limited by a setting
-        self.assertIn("gears net plates_in: gears/m1 gets", " ".join(lines))
-        self.assertIn("0 limited by setting, 1 unresolved", verdict[0])
+        # SPEC A5 P2: `hands minimize` sizes each hand to the ask table's figure, each end
+        # alone included (A4): gears/m1's hand carries its 1.25/s and the build is complete.
+        # Before 12-08 it was sized to the rate model's shared flow and read 0.857/s, unresolved
+        self.assertNotIn("gears net plates_in: gears/m1 gets", " ".join(lines))
+        self.assertTrue(verdict[0].startswith("verdict: complete"), verdict[0])
         self.assertFalse([ln for ln in lines if "caps effort" in ln])
 
 
