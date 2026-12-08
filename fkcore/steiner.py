@@ -11,7 +11,7 @@ tree search any more. What is left is what the lane search, the ribbons and the 
   undergrounds per axis, and the soft prices of a negotiation round (``route._Bounded`` is the
   subclass every search gets).
 - ``COSTS``: the default prices (``route --cost`` lays its own over a copy,
-  ``ladder.RouteCtx.costs``); ``carry_on``; ``IMPROVE``, the reroute rounds of a tree.
+  ``routesettings.RouteCtx.costs``); ``carry_on``; ``IMPROVE``, the reroute rounds of a tree.
 - ``split_tiles`` and the plan entities ``_ent`` and ``_tap_ent``.
 - the native kernel's door (``fkroute``): ``native_on``, ``_native_grid``, ``_kernel_version``,
   ``_UNSUPPORTED``. The kernel's lane leg is driven from ``lanesearch._leg``.
@@ -72,7 +72,7 @@ class Grid:
     tiles other nets hold this round; a belt, a hand or a splitter's half may stand on one,
     paying). ``ug_open``: the searches over this ground tunnel over open ground too
     (``route --cost``; the kernel's copy of the grid is told so). Both come from the route's
-    settings (``ladder.RouteCtx``, through ``route._Bounded``)."""
+    settings (``routesettings.RouteCtx``, through ``route._Bounded``)."""
 
     soft = {}
     ug_open = False

@@ -28,7 +28,7 @@ wide net's or a pin's lanes before the same net on any lane (``build``'s ``relax
 
 ``delta`` (``Delta``) is what a second search of the same job changes: an end's one option
 forced, the far row priced with the near one. The
-ladder's rungs (W13) are more of the same.
+the first lay's far-row retries are more of the same.
 
 Pure, stdlib only.
 """
@@ -99,24 +99,15 @@ class Delta:
     ring tiles kept for the nets laid later on the same machine, is gone with the reserve: a
     ring tile is ground the negotiation prices.)
 
-    The finish, W13: the ladder's rungs are deltas (``fkcore.ladder``). Rung 1 is ``forced``
-    (a consumer's or a driver's one option) and ``far_last``; rung 2 ``spread`` (the drops of
-    every driver kept off a lane with no room, ``LaneJob.spread``); rung 3 ``branch``
-    (``LaneJob.branch``: True a splitter's thin branch is laid and judged by the unit, False no
-    splitter). A raised ask is no field here: the climb hands the search a context whose
-    ``need`` holds it (``RouteCtx.asking``), so the options come from it as any do.
-
-    The finish, target 2: ``legs`` (rung 1, ``LaneJob.legs``): a machine-to-machine link too
-    short for its flow gets belt legs for the rest beside its hands."""
+    What one search of a job changes (the first lay's retries in ``route._route_one``): ``forced``
+    (a consumer's or a driver's one option) and ``far_last``. (12-08: ``spread``, ``branch`` and
+    ``legs``, which only the router's climb set, went with it; ``LaneJob`` keeps them at their
+    defaults.)"""
     forced: dict = field(default_factory=dict)
     far_last: object = None
-    spread: bool = False
-    branch: object = None
-    legs: bool = False
 
     def __bool__(self):
-        return bool(self.forced or self.far_last is not None or self.spread
-                    or self.branch is not None or self.legs)
+        return bool(self.forced or self.far_last is not None)
 
 
 class Variant:
@@ -220,14 +211,14 @@ def mines(job):
 
 def _hands(job, ctx):
     """The hands the net's settings allow (a type or the far row turned off is not laid)."""
-    hset = ctx.ladder_of(job.net).hands
+    hset = ctx.settings_of(job.net).hands
     return tuple(h for h in ctx.hands[-1] if hset.allowed(h)) or ctx.hands[-1]
 
 
 def _far_last(job, ctx, delta):
     if delta.far_last is not None:
         return bool(delta.far_last)
-    return ctx.ladder_of(job.net).hands.far.mode == "last"
+    return ctx.settings_of(job.net).hands.far.mode == "last"
 
 
 # -- one id on any lane, or a paired pair on both -------------------------------------------------
@@ -522,7 +513,7 @@ def build(cat, job, ctx, standing=None, hosts=(), delta=None, straight=False, gr
     """The LaneJob variants of ``job`` (``route.NetJob``), in tiers: -> ``Variants`` (a list
     of ``Variant``; empty, with ``why``, for a net that is no lane job).
 
-    ``ctx``: the route's settings (``ladder.RouteCtx``); ``standing`` (``lanesearch.Standing``):
+    ``ctx``: the route's settings (``routesettings.RouteCtx``); ``standing`` (``lanesearch.Standing``):
     what stands of a plain net, its tree's seed (5.0 step 3); ``hosts``: not read here, ``run``
     is handed them; ``delta`` (``Delta``): what this search changes; ``straight``: no turn
     (``LaneJob.straight``); ``grid``: the ground, for a pair's meet points and the
@@ -538,10 +529,9 @@ def build(cat, job, ctx, standing=None, hosts=(), delta=None, straight=False, gr
     out = _build(cat, job, ctx, standing, delta, straight, grid, relax, member)
     for v in out:
         if v.job is not None:
-            # a balance net (NetJob.even) lays no splitter, whatever the rung asks
-            v.job.spread = bool(delta.spread)
-            v.job.branch = False if getattr(job, "even", False) else delta.branch
-            v.job.legs = bool(delta.legs)
+            # a balance net (NetJob.even) lays no splitter
+            if getattr(job, "even", False):
+                v.job.branch = False
     return out
 
 

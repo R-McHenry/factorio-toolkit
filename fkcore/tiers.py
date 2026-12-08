@@ -177,7 +177,7 @@ def choose(lg, required, cat, entities, mode="minimize", allow=TIERS, budgets=No
 
 
 def ask(lg, required, cat, entities, allow=TIERS, required_edge=None):
-    """A per-carrier tier ask (the finish, W14: the ladder's tier rung, ``route.climb_unit``):
+    """A per-carrier tier ask (the finish, W14; its caller, the router's tier rung, went with the climb on 12-08):
     of ``entities`` ({key: entity}, one net's carriers), the belts, undergrounds and splitters
     that are asked more than their tier carries -> {key: the name of the slowest allowed tier
     that carries it}; nothing goes down a tier. ``lg``, ``required`` and ``required_edge``:

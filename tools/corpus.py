@@ -257,10 +257,11 @@ def route_kwargs(route_layout, build):
             dropped.append(k)
     lad = build.get("ladder")
     if lad:
-        if "ladders" in params:
-            from fkcore.ladder import Choice, Ladder
-            kw["ladders"] = {"": Ladder(**{k: (v if k in ("effort", "would") else Choice(v))
-                                           for k, v in lad.items()})}
+        # 12-08: the router no longer climbs, and takes settings (``net_settings``) as words;
+        # a round's settings are the words of ``route --settings``
+        if "net_settings" in params and isinstance(lad, str):
+            from fkcore import settingwords
+            kw["net_settings"] = settingwords.resolve(build=settingwords.parse(lad))
         else:
             dropped.append("ladder")
     return kw, dropped
@@ -473,7 +474,7 @@ def effective(route_layout, build):
     """What a toolkit takes of ``build``: (kwargs, dropped, a key that tells two rounds apart)."""
     kw, dropped = route_kwargs(route_layout, build)
     taken = {k: v for k, v in (build.get("route") or {}).items() if k not in dropped}
-    lad = build.get("ladder") if "ladders" in kw else None
+    lad = build.get("ladder") if "net_settings" in kw else None
     after = [build.get("hands"), build.get("tier")] if _has_steps() else None
     return kw, dropped, json.dumps([taken, lad, after], sort_keys=True)
 

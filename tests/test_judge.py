@@ -127,6 +127,17 @@ class Classes(_Case):
         self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
         self.assertIn("route --hand inserter", j.nets["fe"].why)
 
+    def test_a_nets_own_setting_off_or_accepted_is_limited_by_setting_not_design(self):
+        """SPEC J3, P2 (12-08): nothing climbs, so a shortfall behind a setting the designer
+        turned off, fixed or accepted is the setting's: limited by setting, naming it, for that
+        net only; never design-bound."""
+        for words, says in ((("far off",), "far off"), (("accepted: count",), "accepted: count")):
+            _t, j = self.judged(self.THIN, self.SLOW, settings={"fe": words})
+            self.assertEqual(j.nets["fe"].cls, "limited-by-setting", words)
+            self.assertIn(says, j.nets["fe"].why)
+            _t, j = self.judged(self.THIN, self.SLOW, settings={"gw": words})
+            self.assertEqual(j.nets["fe"].cls, "unresolved", words)
+
     def test_design_bound_on_a_stated_bound_whatever_the_settings(self):
         """SPEC J4: a setting never turns a shortfall into design-bound, nor out of it."""
         # the chest asks 5 gears/s of two machines that make 2 between them

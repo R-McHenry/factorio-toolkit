@@ -304,9 +304,8 @@ def _judge(self, a, k, r):
         more = {}
         if "failed" in shortfall.analyse.__code__.co_varnames:
             more["failed"] = dict(getattr(r, "failed", None) or {})
-        entry["rows"] = shortfall.laddered(
-            shortfall.analyse(flat, r.layout, cat, bounds=bounds, margin=margin, **more),
-            getattr(r, "shorts", None))           # the router's own reasons (the climb's)
+        entry["rows"] = shortfall.analyse(flat, r.layout, cat, bounds=bounds, margin=margin,
+                                          **more)
     except Exception as exc:                  # noqa: BLE001 - one build's judge error is reported
         entry["rows"], entry["error"] = [], f"{type(exc).__name__}: {str(exc)[:160]}"
     entry["secs"] = round(time.perf_counter() - t0, 3)

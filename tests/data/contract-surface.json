@@ -25,9 +25,6 @@
    "extra",
    "o"
   ],
-  "climb": [
-   "o"
-  ],
   "cover_power": [
    "o"
   ],
@@ -475,7 +472,8 @@
    "force",
    "failed",
    "capped",
-   "only"
+   "only",
+   "settings"
   ],
   "modules_of": [
    "args",
@@ -561,7 +559,7 @@
    "costs",
    "standing",
    "manual",
-   "ladders",
+   "net_settings",
    "asks",
    "only"
   ],

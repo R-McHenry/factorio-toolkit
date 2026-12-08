@@ -1,21 +1,13 @@
-"""PLAN-ROUTER, "Added 12-07 (Rory): concessions to finish sooner": rung 1 (the inserter set at
-each machine) is the only rung the climb takes by default, and the caveats are stated, not
-built.
-
-- a net short where an off rung is next reads "design: rung N (name) is off" with the element
-  that binds (``tests/test_ladder.py`` has those lines, and the "would" text on request);
-- a net that is ridden (or rides) is not climbed, and its line says so;
-- a kept net's file keeps the ask its route was laid for (``design``'s ``asked`` line); a
-  kept net whose ask rose is judged against it (SPEC S2, ``AskRoseBuildTest``)."""
+"""A kept net's file keeps the ask its route was laid for (``design``'s ``asked`` line); a
+kept net whose ask rose is judged against it (SPEC S2, ``AskRoseBuildTest``)."""
 import os
 import shutil
 import tempfile
 import unittest
 from types import SimpleNamespace
-from unittest import mock
 
-from fkcore import design, flow, fkp, route
-from tests.test_unit_hosts import CABLE, CAT, RIDE, routed
+from fkcore import design, flow, fkp
+from tests.test_unit_hosts import CABLE, CAT, RIDE
 
 # the host fe_ (iron into a gear maker) carries cu_ (copper into a cable maker) on its free
 # lane; both makers put out into chests, so the judge asks a rate of both nets
@@ -25,27 +17,6 @@ kb = Chest<provider, rate=2/s> @(18, -2)
 net go: g -> gb
 net ko: k -> kb
 """
-
-
-class RiddenTest(unittest.TestCase):
-    def test_a_net_that_is_ridden_is_not_climbed_and_says_so(self):
-        # the sizing made to ask too little (as tests/test_ladder.py's KeptTest): fe_'s hands
-        # are short, and rung 1 (on by default) would lay fe_ again; fe_ is ridden by cu_
-        real = route._sizing
-
-        def low(flat, cat, *, ctx, **kw):
-            need, hand = real(flat, cat, ctx=ctx, **kw)
-            return {k: v * 0.3 for k, v in need.items()}, hand
-        with mock.patch.object(route, "_sizing", low):
-            _flat, r = routed(RIDDEN)
-        self.assertEqual(r.rides, {"cu_": ["fe_"]})
-        (s,) = [s for s in r.shorts if s.net == "fe_"]
-        self.assertEqual((s.reason, s.rung), ("router", None))
-        self.assertRegex(s.stop, r"^router: hand ~fe_/i\d+ @\(\d+,\d+\): other nets ride fe_'s "
-                         r"belt: a net that is ridden is not climbed$")
-        self.assertFalse([c for c in r.climbs if "fe_:" in c and "kept" in c])
-        line = next(ln for ln in r.lines if ln.startswith("short ") and " fe_:" in ln)
-        self.assertIn("a net that is ridden is not climbed", line)
 
 
 class KeptAskTest(unittest.TestCase):

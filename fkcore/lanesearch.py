@@ -586,7 +586,7 @@ class LaneJob:
     [(tile, heading, (L, R))]} the driver belt ends with what they carry, ``sources`` {id:
     [(key, rect)]} the driver machines (drops), ``goals`` [Fixed | Tap]."""
 
-    #: the finish, W13 (the ladder's deltas, ``lanejob.Delta``; set by the builder, kept by
+    #: the search's deltas (``lanejob.Delta``; set by the builder, kept by
     #: ``with_goals``). ``spread`` (rung 2, a lane at capacity with the net's own items): a
     #: plain net's drops are kept off the lane that has no room for one more, counted over
     #: every driver of the net and not only over one machine's own hands (``_full_lanes``).
@@ -598,7 +598,8 @@ class LaneJob:
     #: than its flow asks also gets belt legs for the rest, from another side of the driver
     #: to another side of the consumer (``_direct_links``). Off in a first search: the legs
     #: stand where the unit's other nets have their belts and hands, and what they cost
-    #: those is the unit judge's to weigh (the climb keeps them where the rate rises).
+    #: those is the unit judge's to weigh. (12-08: only the router's climb set ``spread``,
+    #: ``branch`` True and ``legs``; they stay at their defaults, a balance net's branch False.)
     #: ``thru`` (the finish's target 2): items/s the net's one belt end brings in from outside
     #: the unit (a stack cell's through belt), on lanes the unit cannot know, where that and
     #: what its machines put on are more than one lane carries and each alone is not: None
@@ -3256,7 +3257,7 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fi
     k = tree.costs
     out = []
     if job is not None and job.branch is False:
-        splits = False                # the ladder's rung 3: no leg starts at a splitter
+        splits = False                # no leg starts at a splitter
     if sp is not None:
         sp.carry, sp.room = set(), {}
     if sp is not None and job is not None:
@@ -3683,7 +3684,7 @@ def _full_lanes(tree, job, drv):
         # 5.0 step 2.3: a plain net: only a machine's own drops count, from its second on (its
         # hands side by side fill one lane; CircuitRowTest's chest, four hands on one yellow
         # lane). (The finish, W13, ``LaneJob.spread``: every driver's drops counted, the
-        # ladder's rung 2 where the judge found a lane of the net at capacity)
+        # where a lane of the net is at capacity)
         # (``LaneJob.thru``: the through belt's end against every drop laid, and a later drop
         # against the through flow too)
         if job.thru:

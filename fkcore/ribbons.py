@@ -356,7 +356,7 @@ def _flow_line(line, head, reverse):
 def route(cat, rib, ents, frames, js, box, limit, terrain=(), avoid=(), allow=frozenset(), *,
           ctx):
     """Lay ribbon ``rib``: -> ({net: [carriers]}, {net: report text}, summary) or
-    (None, reason, None). ``ctx``: the route's settings (``ladder.RouteCtx``: the prices, the
+    (None, reason, None). ``ctx``: the route's settings (``routesettings.RouteCtx``: the prices, the
     underground tiers)."""
     from .route import _Bounded, _ug_spans, _walk
     if rib.skip:

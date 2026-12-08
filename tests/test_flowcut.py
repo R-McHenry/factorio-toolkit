@@ -307,8 +307,6 @@ class ShortTest(unittest.TestCase):
         self.assertEqual((s.asked, s.got), (5.0, 2.5))
         self.assertEqual(s.element.node, ("~fe/i2", ""))
         self.assertEqual(s.at, (1, 0))
-        self.assertIsNone(s.rung)
-        self.assertIsNone(s.would)
         self.assertFalse(s.follows)
         self.assertEqual(s.text, shortfall.line(s.row))
         self.assertEqual(j.roots(), [s])

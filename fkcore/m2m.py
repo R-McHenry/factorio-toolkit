@@ -5,7 +5,8 @@ producer reaches every consumer), capacity and the ground; the objective is belt
 finish this module was a router of its own (``route --m2m``: a hub without side-loads by the
 tree search, then augmenting runs by steiner's A*). Its search is gone. A net is laid by the lane
 search like any other, and where the unit judge finds it short at a lane, a belt or a splitter
-half, the ladder's width rung (``fkcore.ladder`` rung 5, off unless the designer turns it on)
+half, a library function since 12-08 (the router's width rung, which called it, went with the
+climb; a script may call it)
 widens it here:
 
 1. **Measure** (``Measure``): the max-flow over the net's carriers on the lane graph
@@ -23,7 +24,7 @@ widens it here:
    once that is met, what the consumers get by the game's rules); one that raises nothing is
    taken up and its start banned. Adding runs never removes a path, so reach still holds.
 
-Whether the widened net is kept is the unit judge's to say (``ladder.better``: the net's rate
+Whether the widened net is kept is its caller's to say (the net's rate
 rises and no other net falls below its ask). ``report`` is the ``MAXFLOW`` line of a net that
 was widened. Out: an exact balance (a real network can deliver a few percent less than its
 max-flow; the line says both). Pure, stdlib only, deterministic.
@@ -297,7 +298,7 @@ def _reach(lg, start, back=False, room=None):
 # -- the augment loop -----------------------------------------------------------------------------
 def augment(cat, name, laid, measure, grid_of, sources, taps, hands, costs=None, limit=60000,
             belts=None, clear=()):
-    """Widen net ``name`` (the ladder's width rung): runs added to its carriers ``laid`` while
+    """Widen net ``name``: runs added to its carriers ``laid`` while
     its measure rises (the module's doc). ``measure``: its ``Measure``; ``grid_of(entities)``:
     the ground a run is searched on, the net's carriers as given on it; ``sources`` and
     ``taps`` {machine key: rect}; ``hands``: the inserters a run's drop (the first) and tap

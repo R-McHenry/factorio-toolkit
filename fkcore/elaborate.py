@@ -282,10 +282,10 @@ class Flat:
     #: `net ... within "EXPR"` / `avoid "EXPR"`, and the top level's `keep-out "EXPR"` lines
     regions: dict = field(default_factory=dict)
     keep_outs: list = field(default_factory=list)
-    #: 5.0 (PLAN-ROUTER step 5), the ladder settings the source writes (``fkcore.rungs``):
-    #: ``ladders`` {"" (the file's body) | instance path: settings} from the bodies' `ladder:`
-    #: lines; ``net_ladders`` {net: settings} from a net line's own words (`width auto`,
-    #: `accept tier`) and the `ladder NET: ...` lines, in that order. ``rungs.resolve`` lays
+    #: 5.0, the settings the source writes (``fkcore.settingwords``; the fields keep the older
+    #: name): ``ladders`` {"" (the file's body) | instance path: settings} from the bodies'
+    #: `settings:` lines; ``net_ladders`` {net: settings} from a net line's own words (`accept
+    #: far`) and the `settings NET: ...` lines, in that order. ``settingwords.resolve`` lays
     #: them over the build's
     ladders: dict = field(default_factory=dict)
     net_ladders: dict = field(default_factory=dict)
@@ -2840,13 +2840,11 @@ def _resolve_lanes(flat, cat):
 
 
 def _resolve_ladders(flat, cat):
-    """The ladder settings of the source (5.0, ``fkcore.rungs``) -> ``flat.ladders`` (a body's
-    `ladder:` line, by its instance path) and ``flat.net_ladders`` (a net line's `width auto` and
-    `accept RUNG`, then the `ladder NET: ...` lines that name it). A name of a `ladder` line is a
+    """The settings of the source (5.0, ``fkcore.settingwords``) -> ``flat.ladders`` (a body's
+    `settings:` line, by its instance path) and ``flat.net_ladders`` (a net line's `accept
+    SETTING`, then the `settings NET: ...` lines that name it). A name of a `settings` line is a
     net of its body (a `net each`, a chain, a split net or a bundle: every net of it) or an
-    instance of it. Refused: a name that is neither, an inserter or a belt the game does not
-    have, and a width or a lane other than the one the net's own line fixes."""
-    from . import rungs as rungsmod
+    instance of it. Refused: a name that is neither, and an inserter the game does not have."""
 
     def members(full):
         got = [full] if full in flat.nets else []
@@ -2859,21 +2857,9 @@ def _resolve_ladders(flat, cat):
         for rung, mode, _w, _a in settings:
             if rung.endswith("inserter") and not cat.has_entity(rung):
                 raise ElabError(src, line, f"{what}: {rung} is no inserter of this game")
-            if rung == "tier" and mode not in (None, "auto", "off", *rungsmod.TIER_WORDS) \
-                    and not cat.has_entity(mode):
-                raise ElabError(src, line, f"{what}: tier {mode}: no such belt in this game")
 
     def to_nets(nets, settings, src, line, what):
         for name in nets:
-            net = flat.nets[name]
-            for rung, mode, _w, _a in settings:
-                if rung == "width" and mode is not None and net.width > 1 and mode != net.width:
-                    raise ElabError(src, line, f"{what}: net {name} is width {net.width} on "
-                                    f"its own line, and this says width {mode}: write one "
-                                    "(a weight or accept may stand beside the line's width)")
-                if rung == "lanes" and mode is not None and net.lane and mode != net.lane:
-                    raise ElabError(src, line, f"{what}: net {name} is lane {net.lane} on its "
-                                    f"own line, and this says lanes {mode}: write one")
             flat.net_ladders[name] = flat.net_ladders.get(name, ()) + tuple(settings)
 
     for full, settings, line, src in flat._net_rungs:
@@ -2881,7 +2867,7 @@ def _resolve_ladders(flat, cat):
         known(settings, src, line, what)
         to_nets(members(full), settings, src, line, what)
     for ln, prefix, src in flat._ladder_lines:
-        what = "ladder" + (f" {', '.join(ln.names)}" if ln.names else "")
+        what = "settings" + (f" {', '.join(ln.names)}" if ln.names else "")
         known(ln.settings, src, ln.line, what)
         if not ln.names:
             flat.ladders[prefix] = flat.ladders.get(prefix, ()) + tuple(ln.settings)
@@ -2895,8 +2881,8 @@ def _resolve_ladders(flat, cat):
                 flat.ladders[full] = flat.ladders.get(full, ()) + tuple(ln.settings)
             else:
                 raise ElabError(src, ln.line, f"{what}: {short} is no net and no instance of "
-                                "this body (a ladder line names its own body's, or none: "
-                                "`ladder: ...` is the body's own)")
+                                "this body (a settings line names its own body's, or none: "
+                                "`settings: ...` is the body's own)")
 
 
 def _resolve_bundles(flat, cat):

@@ -12,7 +12,7 @@ from unittest import mock
 from fkcore import expand, fkp, fluid_route, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
-from fkcore.ladder import Choice, Ladder
+from fkcore.routesettings import Choice, NetSettings
 
 CAT = Catalog.load()
 
@@ -62,7 +62,7 @@ class PolicyTest(unittest.TestCase):
                 mock.patch.object(route, "_repair", lambda *a, **k: None), \
                 mock.patch.object(route, "_guarded", lambda *a, **k: None):   # its own search
             r = route.route_layout(flat, lay, CAT, bounds=(0, 0, 30, 14),
-                                   ladders={"": Ladder(ground=Choice("off"))}, **policy)
+                                   net_settings={"": NetSettings(ground=Choice("off"))}, **policy)
         return r, fake
 
     def test_first_sets_the_order(self):

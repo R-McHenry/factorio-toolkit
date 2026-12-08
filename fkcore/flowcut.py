@@ -1443,11 +1443,9 @@ class CutEl(NamedTuple):
 @dataclass
 class Short:
     """One shortfall of a unit: a net's item that gets less than the design asks.
-    ``reason``: design (a bound under the ask, or an element the design laid), router (an
-    element the router laid, or nothing it laid at all), accepted (the ladder's: the setting
-    that would fix it is ``accept``). ``by``: the bound or the kind of element. ``element``: the
-    ``CutEl`` that binds, ``at`` its tile. ``rung`` and ``would`` are the ladder's to fill (the
-    rung it gave up at; what a setting that is off would do)."""
+    ``reason``: design (a bound under the ask, or an element the design laid) or router (an
+    element the router laid, or nothing it laid at all). ``by``: the bound or the kind of
+    element. ``element``: the ``CutEl`` that binds, ``at`` its tile."""
     net: str
     item: str
     asked: float
@@ -1456,43 +1454,15 @@ class Short:
     by: str
     element: CutEl = None
     at: tuple = None
-    rung: int = None
-    would: str = None
     follows: bool = False         # it follows from another row (``via``): no root of its own
     via: str = None
     unit: str = ""                # the innermost sealed unit of the net
     port: str = None              # a boundary row: the unit's out-port that gets too little
     row: dict = None              # the row as ``analyse`` gives it (``line(row)`` is its text)
-    #: the finish, W13 (``fkcore.ladder.climb``): why the climb stopped at this row, in words
-    #: (what each rung tried and what the judge said of it); None: no climb looked at it
-    why: str = None
 
     @property
     def text(self):
         return line(self.row)
-
-    @property
-    def stop(self):
-        """The ladder's words for the row (``reason``, ``rung``, ``would``, ``why``), or ""
-        where no climb looked at it."""
-        if self.why is None and self.rung is None and self.would is None:
-            return ""
-        head = {"design": "design", "accepted": "accepted", "router": "router"}[self.reason]
-        if self.would:
-            # the ladder's words name the rung: "design: rung 5 (width) is off"
-            head += f": {self.would}"
-        elif self.rung is not None:
-            head += (" at" if self.reason != "router" else ": gave up at") + f" rung {self.rung}"
-        return head + (f": {self.why}" if self.why else "")
-
-    def stopped(self):
-        """The row with the ladder's fields (``ladder``: reason, rung, would, why; the verdict
-        the reason where the climb changed it): what the bench and the tally count."""
-        row = dict(self.row or {})
-        if self.stop:
-            row["ladder"] = {"reason": self.reason, "rung": self.rung, "would": self.would,
-                             "why": self.why, "text": self.stop}
-        return row
 
 
 class Bounds(dict):
@@ -1636,7 +1606,7 @@ class UnitJudge:
                        row.get("reason") or row.get("by") or "",
                        "router" if b["key"].startswith("~") else "design")
         return Short(row["net"], row["item"], row["asked"], row["got"], row["verdict"],
-                     row["by"], el, el.tile if el else None, None, None,
+                     row["by"], el, el.tile if el else None,
                      follows(row), row.get("via"),
                      unit_of(self.flat, row["net"]) if row["net"] in self.flat.nets else "",
                      row.get("port") if row["basis"] == "boundary" else None, _public(row))
@@ -1654,7 +1624,7 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
     what the unit itself holds. ``inner=True`` judges it with everything sealed inside it (unit
     "" is then every entity and no boundary: the whole layout's flows). ``ents``: entities
     laid over the layout's by key (the carriers of a route not written to ``lay`` yet).
-    ``ctx``: the build's ``RouteCtx`` (kept on the judge for the ladder; the judge reads no
+    ``ctx``: the build's ``RouteCtx`` (kept on the judge; the judge reads no
     setting from it: one judge for every setting). ``bounds``: the box the corridor bound cuts
     in (x0, y0, x1, y1); default the unit's frame, or the layout's frame and ``margin`` (4).
     ``failed``: {net: why} the router failed. ``rr`` / ``checks``: a solve and its report
@@ -1676,13 +1646,13 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
             bounds = None
     cx = _Ctx(flat, rr.lay, cat, rr, bounds, 4 if margin is None else margin)
     cx.failed = dict(failed or {})
-    if ctx is not None and hasattr(ctx, "ladder_of"):
-        # the finish, W13: the hands bound counts the hands this build may lay (the router's
-        # context: the hand the design pinned, the types its ladder turns off, the far row
+    if ctx is not None and hasattr(ctx, "settings_of"):
+        # the hands bound counts the hands this build may lay (the router's
+        # context: the hand the design pinned, the types its settings turn off, the far row
         # off), not the catalog's best: a chest asked for more than its four tiles carry in
         # plain inserters is the design's row, not the router's
         from . import route
-        allowed = ctx.ladder_of(unit or None).hands.allowed
+        allowed = ctx.settings_of(unit or None).hands.allowed
         near, far = [0.0], [0.0]
         for n, r in route._hand_rates(cat, ctx=ctx).items():
             if allowed(n):
@@ -1705,7 +1675,7 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
             per = design_asks(flat, rr, net, item, cat)
             # a port of the boundary that takes the net's items is one of its consumers here,
             # asked what the design asks through it (a module's output net, a feed into a nested
-            # unit): the net's rate is the same row the climb and the boundary row read
+            # unit): the net's rate is the same row the boundary row reads
             rows = routed.table_rows(rr.model)
             if rows is None:
                 per += [(k, a, g) for k, i in flat.nets[net].consumers if i == item
@@ -1956,35 +1926,12 @@ def line(row):
                  f"sink {_fmt(bd['sink'] if bd['sink'] is not None else INF)}"
                  + (f" (of {row['sink_of']:.2f})" if bd["sink"] is not None else "")
                  + f", corridor {cor}")
-    if row.get("ladder"):
-        tail += f"; ladder: {row['ladder']['text']}"
     return f"{head}  {tail}"
 
 
-def laddered(rows, shorts):
-    """``rows`` (``analyse``'s) with the ladder's words on each row a climb stopped at
-    (``shorts``: ``route.Routed.shorts``, by net and item): ``row["ladder"]`` = {reason, rung,
-    would, why, text}. The verdict stays the judge's; ``headline`` counts a root by the
-    ladder's reason where there is one."""
-    by = {(s.net, s.item): s for s in shorts or ()}
-    out = []
-    for r in rows:
-        s = by.get((r.get("net"), r.get("item"))) if "error" not in r else None
-        if s is not None and not follows(r) and not s.follows and not s.via \
-                and (s.stop or s.reason != r["verdict"]):
-            # no climb, and the router's judge (under the build's settings: a pinned hand)
-            # read the row otherwise than this one: the router's reason, with its row
-            text = s.stop or f"{s.reason}: {line(s.row).split('  ', 1)[-1].split('; bounds')[0]}"
-            r = dict(r, ladder={"reason": s.reason, "rung": s.rung, "would": s.would,
-                                "why": s.why, "text": text})
-        out.append(r)
-    return out
-
-
 def reason_of(row):
-    """A row's reason: the ladder's where a climb stopped at it (design, accepted, router),
-    else the judge's verdict."""
-    return (row.get("ladder") or {}).get("reason") or row.get("verdict")
+    """A row's reason: the judge's verdict (design or router)."""
+    return row.get("verdict")
 
 
 #: a row that follows from another row (a chain behind a root shortfall), counted apart
@@ -2000,17 +1947,14 @@ def headline(groups):
     at full rate, and the root shortfalls (a bound, or the element at capacity) apart from the
     rows that only follow from another (a chain starved or backed up behind a root)."""
     out = {"full": sum(1 for rows in groups if not rows), "of": len(groups), "design": 0,
-           "router": 0, "design_follow": 0, "router_follow": 0, "unnamed": 0, "accepted": 0,
-           "stopped": 0}
+           "router": 0, "design_follow": 0, "router_follow": 0, "unnamed": 0}
     for rows in groups:
         for r in rows:
             if follows(r):
                 out[r["verdict"] + "_follow"] += 1
                 continue
-            why = reason_of(r)                    # the ladder's reason where a climb stopped
+            why = reason_of(r)
             out[why] += 1
-            if why == "router" and r.get("ladder"):
-                out["stopped"] += 1               # a router root with the ladder's line
             if why == "router" and not named(r):
                 out["unnamed"] += 1               # a router-bound root that names nothing
     return out
@@ -2020,7 +1964,4 @@ def headline_text(h, what="jobs"):
     return (f"{h['full']}/{h['of']} {what} at full rate; root shortfalls: {h['design']} "
             f"design-bound, {h['router']} router-bound; following from them: "
             f"{h['design_follow']} design, {h['router_follow']} router; router-bound roots "
-            f"that name no element: {h.get('unnamed', 0)}"
-            + (f"; accepted: {h['accepted']}" if h.get("accepted") else "")
-            + (f"; router-bound roots with the ladder's line: {h['stopped']}"
-               if h.get("stopped") else ""))
+            f"that name no element: {h.get('unnamed', 0)}")

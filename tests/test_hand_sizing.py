@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from fkcore import avail, expand, handopts, hands, ladder, lanes, lang, route
+from fkcore import avail, expand, handopts, hands, routesettings, lanes, lang, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -119,9 +119,9 @@ class SizingTest(_Fresh):
             seen.append(dict(parts or ()))
             return parts
         # at a hand of 2 every inserter type alone carries the cable (2/s): one hand, whichever
-        off = {"": ladder.Ladder(hands=handopts.Settings(far=handopts.Choice("off")))}
+        off = {"": routesettings.NetSettings(hands=handopts.Settings(far=handopts.Choice("off")))}
         with mock.patch.object(route, "unit_parts", spy):
-            route.route_layout(flat, lay, CAT, hand_size=(2, 2), ladders=off)
+            route.route_layout(flat, lay, CAT, hand_size=(2, 2), net_settings=off)
         self.assertTrue(seen)
         self.assertTrue(all("sizing" not in p and "hand options" not in p for p in seen), seen)
         del seen[:]
@@ -262,7 +262,7 @@ class ThinCheckTest(_Fresh):
         # chest and the check names those, ``test_a_long_handed_hand_is_judged``)
         plain = handopts.Settings(far=handopts.Choice("off"))
         r = route.route_layout(flat, lay, CAT, hand="inserter",
-                               ladders={"": ladder.Ladder(hands=plain)})
+                               net_settings={"": routesettings.NetSettings(hands=plain)})
         cks = []
         _new, lines, _changed = hands.assign(r.layout, flat, CAT, allow=("inserter",),
                                              checks=cks, where="t")
