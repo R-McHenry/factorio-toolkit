@@ -119,6 +119,24 @@ def _crossing(g, nodes, x):
     return n
 
 
+def _band(g, nodes, mid, gap):
+    """(first, last + 1) of the lines across the gap clear of the two columns: past the
+    belt tiles the producers' hands drop on, short of the tile before the ones the consumers'
+    hands pick from. Where every hand is a short one (belts at x=2 and x=gap-2) this is
+    ``range(3, gap - 3)``; a long hand (target 3: priced against the short one and the
+    belts) lays its column's belt two tiles out. Never wider than that range."""
+    west, east = [2], [gap - 2]
+    for a in nodes:
+        hand = min(t[0] for t in g.nodes[a].tiles)
+        for b, via in g.succ.get(a, ()):
+            if via == "drop" and b in nodes and hand < mid:
+                west.append(max(t[0] for t in g.nodes[b].tiles))
+        for b, via in g.pred.get(a, ()):
+            if via == "pickup" and b in nodes and hand > mid:
+                east.append(min(t[0] for t in g.nodes[b].tiles))
+    return max(west) + 1, min(east) - 1
+
+
 #: the ladder of the ``width`` router: the width rung on, and climbs enough that the rungs
 #: below it (which a lane or a splitter half asks first) do not use them up
 WIDTH = {"": Ladder(width=Choice("auto"), effort=8)}
@@ -144,7 +162,7 @@ def measure(name, cat, gap=GAP, router="width"):
     g = rep.graph
     waist = _crossing(g, keys, mid)
     # the fewest runs across any line of the gap, clear of the two columns' inserters and belts
-    narrow = min(_crossing(g, keys, x) for x in range(3, gap - 3))
+    narrow = min(_crossing(g, keys, x) for x in range(*_band(g, keys, mid, gap)))
     count = {"transport-belt": 0, "underground-belt": 0, "splitter": 0, "inserter": 0}
     for e in mine:
         count[e.name if e.name in count else "inserter"] += 1

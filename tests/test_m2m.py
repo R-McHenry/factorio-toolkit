@@ -85,7 +85,9 @@ class HourglassTest(unittest.TestCase):
                 self.assertFalse([ln for ln in m["lines"] if ln.startswith("MAXFLOW")])
 
     def test_the_waist_is_a_band_of_belts(self):
-        # two lanes a run: the waist is the flow in belts, rounded up
+        # two lanes a run: the waist is the flow in belts, rounded up, on every line of the gap
+        # between the belts the two columns' hands drop on and pick from (``hourglass._band``:
+        # since target 3 a long hand can stand there, its belt two tiles further in)
         for name, m in self.rows.items():
             with self.subTest(case=name):
                 need = -(-m["demand"] // 15.0)
