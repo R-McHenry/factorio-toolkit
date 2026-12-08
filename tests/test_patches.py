@@ -204,8 +204,8 @@ class MissedPatchTest(Case):
 
 
 class DesignersPieceTest(Case):
-    """Promise S7 (not kept yet, so not named as tested): patching a piece the toolkit laid seeds that piece. Built here: the mark. Not
-    built: the router reading it (the last test, an expected failure, says what it must do)."""
+    """SPEC S7: patching a piece the toolkit laid seeds that piece: the mark in the layout, and
+    the route step reading a marked row as a seed of its net."""
 
     def test_the_patched_row_is_marked_in_the_layout(self):
         code, _b = self.build([(slow, HAND, "slow hand"), (fast_belt, BELT, "fast start")])
@@ -241,12 +241,10 @@ class DesignersPieceTest(Case):
         code, b = self.build([(fn, dict(BELT, kind="splitter"), "other")])
         self.assertEqual((code, b.patches[0].found), (0, False))
 
-    @unittest.expectedFailure
     def test_a_net_routed_again_goes_through_the_patched_piece(self):
-        # S7's other half, the router's: a row of the committed layout marked patch= is a seed
-        # of its net, so a route of that net lays the rest through it and it comes out of the
-        # route step as the designer left it. Today the route lays the net anew and the patch
-        # sets its piece again afterwards (or misses, where the new route goes another way).
+        """SPEC S7: a row of the committed layout marked patch= is a seed of its net (the route
+        step's seeds, as ``fk seed``'s carriers are), so a route of that net again lays the rest
+        through it and it comes out of the route step as the designer's patch left it."""
         self.build([(fast_belt, BELT, "fast start")])
         seen = []
 

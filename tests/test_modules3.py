@@ -222,11 +222,13 @@ class FixesTest(unittest.TestCase):
     """2.0.40: the quick fixes of the plan review (assessment-20261025\\PLAN-GLOBAL.md)."""
 
     def test_a_parent_net_routes_around_a_sealed_child(self):
+        # SPEC U1: the child's frame a parent net keeps out of is the hull the child laid in this
+        # build (route.settle_hull), on a first build as on any other; its tiles, not its box
         flat, r = routed(NESTED)
         self.assertEqual(r.failed, {})
-        x0, y0, x1, y1 = expand.frame_of(flat, r.layout, "o/rib", CAT)
+        hull = expand.frame_shape_of(flat, r.layout, "o/rib", CAT)
         across = [k for k, e in r.layout.entities.items() if e.attrs.get("net") == "o/through"
-                  and x0 <= e.x < x1 and y0 <= e.y < y1]
+                  and any(t in hull for t in fkpmod.tiles_of(CAT, e))]
         self.assertEqual(across, [])
         self.assertEqual([ln for ln in r.lines if ln.startswith(("crosses-frame", "FRAME"))], [])
 
