@@ -1369,9 +1369,25 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
                                   entities={e.key: e for e in rows})
             only = own_keys | {p.key for p in kids}
             asleep = {p.key: p for p in kids if p.attrs.get("dnp")}
-            poles, urep = cover_power(sub, cat, pole=pole, owner=f"pw{i}", keep_out=ko,
-                                      only=only, attrs=attrs, frame=box, more=more,
-                                      lend=asleep, pinned=pins, trim=trim)
+            poles = None
+            if pins:
+                # SPEC U1 (example compact, 12-07): the last pass lays poles inside a unit's
+                # frame too (for what stands there and is not the unit's), and the next build
+                # offered them to the unit as its own committed poles: it kept two of the last
+                # pass's, had no use left for one of its own, and the layout lost a pole with
+                # nothing changed. So where everything the unit would lay with nothing committed
+                # already stands, that is what it keeps, and the other committed poles in its
+                # frame stay the passes' above it
+                stood = {(p.name, p.x, p.y) for p in pins}
+                poles, urep = cover_power(sub, cat, pole=pole, owner=f"pw{i}", keep_out=ko,
+                                          only=only, attrs=attrs, frame=box, more=more,
+                                          lend=asleep, trim=trim)
+                if not all((p.name, p.x, p.y) in stood for p in poles):
+                    poles = None
+            if poles is None:
+                poles, urep = cover_power(sub, cat, pole=pole, owner=f"pw{i}", keep_out=ko,
+                                          only=only, attrs=attrs, frame=box, more=more,
+                                          lend=asleep, pinned=pins, trim=trim)
             for k in urep.woken:
                 asleep[k].attrs.pop("dnp", None)
             got = [Entity(f"{owner}~{i}/p{k}", p.name, p.x, p.y, None, dict(p.attrs))

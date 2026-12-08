@@ -1,9 +1,10 @@
-"""fkcore.oracle in a real game (SPEC.md O1-O5). Needs the laptop's Factorio (FK_LAPTOP_FACTORIO,
-default the Steam install); skipped without it.
+"""fkcore.oracle in a real game: the core contract (SPEC.md O1-O5, C3). Needs the laptop's
+Factorio (FK_LAPTOP_FACTORIO, default the Steam install); skipped without it. The rest (fluids,
+pairs, pipes, modules, hands, settling) is in tests/test_oracle_more.py.
 
     python -m unittest tests.test_oracle -v
 
-Budget: about 30 s. One oracle is shared by the layout tests (boot is the cost, game time is
+Budget: 40 s. One oracle is shared by the layout tests (boot is the cost, game time is
 cheap); O1 and O4 start their own.
 """
 import math
@@ -68,6 +69,25 @@ module LubeT size 10x8 {
 }
 """
 
+PAIRT = """
+module PairT size 8x6 {
+  port pin  : in iron-plate | copper-cable @w2
+  port cout : out electronic-circuit @e2
+  a = Assembler<recipe=electronic-circuit> @(3, 1)
+  net p: pin -> a
+  net c: a -> cout
+}
+"""
+MULTIT = """
+module MultiT size 8x6 {
+  port pin  : in iron-plate, copper-cable @w2
+  port cout : out electronic-circuit @e2
+  a = Assembler<recipe=electronic-circuit> @(3, 1)
+  net p: pin -> a
+  net c: a -> cout
+}
+"""
+
 def sealed_gear():
     """GearT built alone (fkcore.alone, offline): (flat, layout) of its lab wrap."""
     return sealed_build("geart", GEART)
@@ -115,7 +135,8 @@ def two_arms(ins="fast-inserter", rate="4"):
 @unittest.skipUnless(HAVE_GAME, "no Factorio binary")
 class O1StartStop(unittest.TestCase):
     def test_teardown_leaves_nothing(self):
-        """O1: the game's folder is deleted and its process has exited when the block ends."""
+        """SPEC O1: the game's folder is deleted and its process has exited when the block
+        ends."""
         with oracle.Oracle(name="o1") as o:
             folder, proc = o.dir, o.proc
             self.assertTrue(os.path.isdir(folder))
@@ -126,7 +147,7 @@ class O1StartStop(unittest.TestCase):
         self.assertFalse(os.path.exists(folder), "the oracle's folder outlived it")
 
     def test_error_inside_still_tears_down(self):
-        """O1: an error inside the block still kills and deletes."""
+        """SPEC O1: an error inside the block still kills and deletes."""
         box = {}
         with self.assertRaises(oracle.OracleError):
             with oracle.Oracle(name="o1err") as o:
@@ -157,8 +178,10 @@ class Layouts(unittest.TestCase):
         self.assertTrue(all(e.open for e in p.ends.values()))
 
     def test_yellow_belt_carries_15(self):
-        """O2/O5: a free supply into one yellow belt and a take-everything diagnostic sink at its
-        head measure the belt's 15/s (2 lanes x 7.5), exactly, over 60 s."""
+        """SPEC O5 C3: a free supply into one yellow belt and a take-everything diagnostic sink
+        at its head measure the belt's 15/s (2 lanes x 7.5), exactly, over 60 s; the rows are
+        (end, item, asked, got, connected, intermittent) and the Measurement records the game's
+        version, mods and the force's hands."""
         o = self.o
         p = o.place(belt_line(), at=(0, 0))
         o.feed(p, items="iron-plate")
@@ -169,20 +192,15 @@ class Layouts(unittest.TestCase):
         self.assertEqual(got[("~iron/b9.out", "iron-plate")], 15.0)
         self.assertEqual(got[("~iron/b0.in", "iron-plate")], 15.0)
         self.assertEqual(rows.version, o.version)
-
-    def test_fast_belt_carries_30(self):
-        """The same on a fast belt: 30/s."""
-        o = self.o
-        p = o.place(belt_line(name="fast-transport-belt"), at=(0, 128))
-        o.feed(p, items="iron-plate")
-        o.sink(p, "~iron/b9.out", cap=math.inf)
-        rows = o.measure(p, 3600, warm=600)
-        got = {r.end: r.got for r in rows}
-        self.assertEqual(got["~iron/b9.out"], 30.0)
+        self.assertEqual(rows.version, "2.1.26" if "2.1.26" in o.game else rows.version)
+        self.assertTrue(rows.game.startswith("base="))
+        self.assertEqual(set(rows.hands), {"hand", "bulk_hand", "belt_stack"})
+        self.assertEqual(rows[0]._fields,
+                         ("end", "item", "asked", "got", "connected", "intermittent"))
 
     def test_intermittent_end_proves_connection_only(self):
-        """Rory 12-07: an intermittent end (no rate; feed treats a None ask so) takes one item a
-        window, draws nothing from the others, and reports connected."""
+        """SPEC O2: an intermittent end (no rate; feed treats a None ask so) takes one item a
+        window, draws nothing from the others, and reports connected (Rory 12-07)."""
         o = self.o
         p = o.place(belt_line(), at=(0, 192))
         modes = o.feed(p, items="iron-plate")
@@ -221,21 +239,6 @@ class Layouts(unittest.TestCase):
         both = got[("dst/c0", "iron-gear-wheel")] + got[("dst/c1", "iron-gear-wheel")]
         self.assertAlmostEqual(both, 1.5, delta=2 * one)
 
-    def test_machine_end_two_products(self):
-        """products_finished counts crafts, not items: copper cable (1 plate -> 2 cables) on an
-        assembler 1 (speed 0.5) reads 2 cables/s from 1 plate/s."""
-        o = self.o
-        p = o.place(gear_cell("copper-cable", "assembling-machine-1", "copper-plate"),
-                    at=(0, 384))
-        o.feed(p)
-        rows = o.measure(p, 3600, warm=600)
-        got = {(r.end, r.item): r.got for r in rows}
-        one = 1 / 60
-        self.assertAlmostEqual(got[("cell/m0", "copper-plate")], 1.0, delta=one)
-        self.assertAlmostEqual(got[("cell/m0", "copper-cable")], 2.0, delta=2 * one)
-        both = got[("dst/c0", "copper-cable")] + got[("dst/c1", "copper-cable")]
-        self.assertAlmostEqual(both, 2.0, delta=3 * one)
-
     def test_cap_holds_its_rate_with_two_arms(self):
         """The cap mechanism itself does not hold a consumer under its rate: one chest fed by two
         fast inserters from two full belts, capped at 4/s (10 items of room, drained every 120
@@ -254,7 +257,7 @@ class Layouts(unittest.TestCase):
         self.assertEqual(len(o.inspect(p, "~a/b0_3")["lanes"]), 2)
 
     def test_metered_driver_is_not_starved_by_its_meter(self):
-        """A driver metered at 2/s (4 items every 120 ticks) with one fast inserter out of it puts
+        """SPEC O2: a driver metered at 2/s (4 items every 120 ticks) with one fast inserter out of it puts
         2.000/s on the belt; flow() counts the items entering two of its belt tiles exactly
         (pulse-reading belts into counting combinators), 2/s give or take the items in transit."""
         o = self.o
@@ -268,61 +271,6 @@ class Layouts(unittest.TestCase):
         flow = o.flow(p, ["~iron/b5", "~iron/b9"], 3600)
         for k in flow:
             self.assertAlmostEqual(flow[k]["iron-plate"], 2.0, delta=3 / 60)
-
-    def test_fluid_ports(self):
-        """Fluid ports: a pipe and a storage tank stand outside each port and the fluid segment
-        is counted. LubeT's chemical plant makes 10 lubricant/s from 10 heavy oil/s: a rate of 8
-        at lout gets 8, take-all 10, metered supply of 5 gives 5 through, intermittent lout
-        proves connection with one unit's room a window."""
-        o = self.o
-        flat, lay = sealed_build("lubet", LUBET)
-        p = o.place(lay, at=(192, 0), flat=flat)
-        self.assertEqual({k: (e.kind, e.role) for k, e in p.ends.items() if e.open},
-                         {"lubet/hin": ("fluid", "driver"), "lubet/lout": ("fluid", "consumer")})
-        o.feed(p, asks={"lubet/lout": 8})
-        rows = o.measure(p, 3600, warm=1800)
-        got = {r.end: r.got for r in rows}
-        print("\n" + rows.table())
-        self.assertAlmostEqual(got["lubet/lout"], 8.0, delta=0.05)
-        o.sink(p, "lubet/lout", cap=math.inf)
-        got = {r.end: r.got for r in o.measure(p, 3600, warm=600)}
-        self.assertEqual((got["lubet/hin"], got["lubet/lout"]), (10.0, 10.0))
-        o.supply(p, "lubet/hin", rate=5)
-        got = {r.end: r.got for r in o.measure(p, 3600, warm=600)}
-        self.assertEqual((got["lubet/hin"], got["lubet/lout"]), (5.0, 5.0))
-        o.sink(p, "lubet/lout", intermittent=True)
-        lout = [r for r in o.measure(p, 3600, warm=600) if r.end == "lubet/lout"][0]
-        self.assertEqual((lout.asked, lout.connected, lout.intermittent), (None, True, True))
-        self.assertLessEqual(lout.got, 1 / 60 + 1e-9)
-
-    def test_settle(self):
-        """warm="settle": windows back to back until one is within 1% (or one item) of the one
-        before. A 40-tile belt line from empty (21 s for an item to cross at 1.875 tiles/s): the
-        first 10 s windows see nothing or part of the flow; 2.1.26 returns the fifth, settled,
-        at 15/s."""
-        o = self.o
-        p = o.place(belt_line(n=40), at=(256, 0))
-        o.feed(p, items="iron-plate")
-        o.sink(p, "~iron/b39.out", cap=math.inf)
-        m = o.measure(p, 600, warm="settle")
-        self.assertTrue(m.settled)
-        self.assertEqual(m.windows, 5)
-        self.assertEqual([r.got for r in m if r.end == "~iron/b39.out"], [15.0])
-        m = o.measure(p, 600, warm="settle", settle_max=600)
-        self.assertEqual((m.windows, m.settled), (1, False))
-
-    def test_feed_skips_ends_it_cannot_feed(self):
-        """An end with no item to know is not fed and does not stop feed: a belt line with no
-        item named leaves its tail ``open=False`` with a reason. asks rows may be dicts with a
-        ``rate`` key, and None means intermittent at a consumer."""
-        o = self.o
-        p = o.place(belt_line(), at=(256, 64))
-        self.assertEqual(o.feed(p, asks={"~iron/b9.out": {"rate": None}}), {})
-        tail = p.ends["~iron/b0.in"]
-        self.assertEqual((tail.open, tail.why[:15]), (False, "no item known t"))
-        q = o.place(belt_line(), at=(256, 72))
-        modes = o.feed(q, items="iron-plate", asks={"~iron/b9.out": {"rate": 6}})
-        self.assertEqual(modes["~iron/b9.out"], "cap 6/s")
 
     def test_sealed_module_ports(self):
         """Port ends: with the Flat, a sealed module's open ports are named by their port key
@@ -371,57 +319,10 @@ def inserter_line(ins):
 
 
 @unittest.skipUnless(HAVE_GAME, "no Factorio binary")
-class HandsAndModules(unittest.TestCase):
-    def onto_belt(self, **kw):
-        """{inserter: (belt-out rate, Measurement.hands)} for a bulk and a stack inserter."""
-        out = {}
-        with oracle.Oracle(name="hands", **kw) as o:
-            for k, ins in enumerate(("bulk-inserter", "stack-inserter")):
-                p = o.place(inserter_line(ins), at=(0, 8 * k))
-                o.feed(p)
-                o.sink(p, "~iron/b9.out", cap=math.inf)
-                rows = o.measure(p, 3600, warm=600)
-                out[ins] = ([r.got for r in rows if r.end == "~iron/b9.out"][0], rows.hands)
-        return out
-
-    def test_set_hands_measure_as_research(self):
-        """Hands set directly on the force (``hands=``, ``belt_stack=``) measure the same as the
-        research that gives them (2.1.26: all research gives hand 4, bulk 12, belt stack 4): a
-        bulk inserter onto a yellow belt 6.917/s, a stack inserter 24/s (2.5 and 6.25 at hands
-        1)."""
-        researched = self.onto_belt(research="all")
-        h = researched["bulk-inserter"][1]
-        self.assertEqual(h, {"hand": 4, "bulk_hand": 12, "belt_stack": 4})
-        direct = self.onto_belt(hands=(h["hand"], h["bulk_hand"]), belt_stack=h["belt_stack"])
-        print(f"\nresearched {researched}\ndirect {direct}")
-        self.assertEqual(researched, direct)
-
-    def test_modules_and_beacons_are_put_in(self):
-        """The paste's module requests are put in (no robots here): 4 productivity modules in an
-        assembler 3, 2 speed modules in its beacon; the machine's rows count the productivity:
-        products from products_finished (every set, bonus too), ingredients from the cycles."""
-        flat, lay = sealed_build("prodt", PRODT)
-        with oracle.Oracle(name="modules") as o:
-            p = o.place(lay, flat=flat)
-            m = o.inspect(p, "prodt/a/m0")
-            self.assertEqual(m["modules"], {"productivity-module-3": 4})
-            self.assertAlmostEqual(m["productivity_bonus"], 0.4)
-            self.assertEqual(o.inspect(p, "prodt/b/m0")["modules"], {"speed-module-3": 2})
-            o.feed(p, asks={"prodt/gout": 10})
-            rows = o.measure(p, 3600, warm=600)
-            print("\n" + rows.table())
-            got = {(r.end, r.item): r.got for r in rows}
-            plates, gears = got[("prodt/a/m0", "iron-plate")], got[("prodt/a/m0", "iron-gear-wheel")]
-            self.assertAlmostEqual(gears / (plates / 2), 1.4, delta=0.02)
-            self.assertAlmostEqual(plates, got[("prodt/pin", "iron-plate")], delta=0.05)
-            self.assertAlmostEqual(gears, got[("prodt/gout", "iron-gear-wheel")], delta=0.05)
-
-
-@unittest.skipUnless(HAVE_GAME, "no Factorio binary")
 class O4Determinism(unittest.TestCase):
     def test_same_layout_twice(self):
-        """O4: the hourglass 8to8, fed and measured the same way in two separate oracles, gives
-        identical rows."""
+        """SPEC O4: the hourglass 8to8, fed and measured the same way in two separate oracles,
+        gives identical rows."""
         import hourglass
         m = hourglass.measure("8to8", CAT)
         runs = []
@@ -436,6 +337,20 @@ class O4Determinism(unittest.TestCase):
         # feed's default meters a driver with a stated rate at it: every requester puts 0.8/s
         for r in runs[0][0]:
             self.assertEqual(r.got, 0.8, r)
+
+
+class O3OnlyTheOracleWritesLua(unittest.TestCase):
+    def test_scripts_send_no_lua(self):
+        """SPEC O3: a script using the oracle sends no Lua: the oracle's tools and its tests
+        outside this one call no ``.lua(`` and name no RCON; all of it is in fkcore/oracle.py."""
+        root = os.path.dirname(HERE)
+        for rel in ("tools/hourglass_oracle.py", "tools/hourglass_live_oracle.py",
+                    "tools/measure_lanes_oracle.py", "tests/test_oracle_more.py"):
+            with open(os.path.join(root, rel), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertNotIn(".lua(", text, rel)
+            self.assertNotIn("_lua(", text, rel)
+            self.assertNotIn("rcon", text.lower(), rel)
 
 
 if __name__ == "__main__":
