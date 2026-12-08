@@ -4222,10 +4222,13 @@ def _offers(tree, job, drv, short=()):
     # the short hands first, the long ones too where no short one routes (``far_last``); a
     # driver in ``hands_of`` is offered every hand at once, each at its price (as ``rungs``),
     # and so is one a set of long hands alone serves (``Put.far_now``)
+    # (not on a through belt, ``LaneJob.thru``: a long set's drops all land on the one lane a
+    # long hand reaches, the lane the belt end then has to stay off; short first, as before
+    # the set was priced, lets a stub take the drop and the belt end side-load onto it)
     near = tuple(n for n in hands if armsmod.REACH.get(n, 1) == 1)
     return ([near, hands] if job.far_last and near and near != hands
             and drv[1] not in job.hands_of
-            and (drv[1] in short or not job.puts[drv[1]].far_now())
+            and (drv[1] in short or job.thru or not job.puts[drv[1]].far_now())
             else [hands]), offers
 
 

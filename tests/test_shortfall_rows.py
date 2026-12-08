@@ -4,6 +4,7 @@ import os
 import re
 import sys
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -45,6 +46,19 @@ module LabCell size 5x3 {
 red  = Chest<requester, item=automation-science-pack, rate=1/s> @(2, 20)
 labs = Stack<cell=LabCell, n=4> @(8, 4)
 net r: red -> labs.p_in
+"""
+
+
+#: mall_cell's pipe corner alone, with iron for both makers: 1 pipe/s, all of it asked by ptg
+PIPES = """
+fe     = Chest<requester, item=iron-plate, rate=2/s> @(8, 9)
+pipe   = Assembler<recipe=pipe>           @(0, 3)
+ptg    = Assembler<recipe=pipe-to-ground> @(4, 3)
+pipe_c = Chest<provider, limit=2>         @(1, 1)
+ptg_c  = Chest<provider, limit=2>         @(5, 1)
+net fe: fe -> pipe, ptg
+net pipeo: pipe -> ptg, pipe_c
+net ptgo: ptg -> ptg_c
 """
 
 
@@ -105,18 +119,24 @@ class ShareTest(unittest.TestCase):
         self.assertEqual(j.rows, [])
 
     def test_an_overflow_chest_takes_what_the_other_consumers_leave(self):
-        # the mall's pipe assembler feeds the pipe-to-ground assembler and a chest (limit=2):
-        # the chest's hand took half of the pipes, and the row read router-bound by it
-        flat, j = judged(JOBS["mall_cell"].text, "mall_cell", JOBS["mall_cell"].bounds)
+        # a pipe assembler feeds the pipe-to-ground assembler and a chest (limit=2): the
+        # chest's hand took half of the pipes, and the row read router-bound by it. (The
+        # mall_cell bench job this read first has its pipe maker starved of iron since every
+        # maker is sized at full speed, 12-07 "no mall rule": a design row, and no pipes to
+        # share. The same three machines with iron enough stand here.)
+        flat, j = judged(PIPES, "pipes")
         rr = j.rr
         self.assertEqual(routed.overflow(flat, "pipeo", "pipe"), {"pipe_c/c0"})
         per = shortfall.design_asks(flat, rr, "pipeo", "pipe", CAT)
         self.assertTrue(per)
         for k, asked, got in per:
+            self.assertGreater(asked, 0.9, k)
             self.assertFalse(shortfall.is_short(asked, got), (k, asked, got))
-        rows = j.rows
-        self.assertNotIn("pipeo", [r["net"] for r in rows])
-        self.assertEqual([shortfall.line(r) for r in rows if r["verdict"] == "router"], [])
+        self.assertEqual([shortfall.line(r) for r in j.rows], [])
+        # and without the rule the chest's hand takes its half
+        with mock.patch.object(routed, "overflow", lambda *a, **k: set()):
+            _flat, j2 = judged(PIPES, "pipes")
+            self.assertIn("pipeo", [r["net"] for r in j2.rows])
 
     def test_a_consumer_ahead_that_takes_more_than_its_ask_is_the_designs(self):
         # _share on a judge's own flows: a hand under capacity into a machine that takes more
@@ -224,15 +244,20 @@ class LimitedTest(unittest.TestCase):
         for n in plain:
             self.assertIsNone(flowcut.limited_by(flat, n))
 
-    def test_a_row_behind_a_net_the_source_does_not_limit_still_follows_it(self):
-        # compact-mall's `products` is written limited, and gets nothing because its makers
-        # are starved of iron by a hand of the router's: those rows follow the iron's
+    def test_a_row_behind_a_net_the_source_does_not_limit_is_not_read_limited(self):
+        # compact-mall's `products` is written limited, and gets less than its chests ask
+        # because its makers are short of iron: the rows are the iron's (the design's: the
+        # machines ahead on the iron belt run above nominal), never "limited", whose reason
+        # is the source's word for the net's own gate. (Before 12-07's tap order the iron
+        # was short by a hand of the router's and these rows followed that row.)
         flat, j = example("compact-mall")
         rows = [r for r in j.rows if r["net"] == "products"]
+        self.assertTrue(rows)
         self.assertTrue(flat.nets["products"].limited)
         for r in rows:
             self.assertNotEqual(r["by"], "limited", shortfall.line(r))
-            self.assertTrue(shortfall.follows(r), shortfall.line(r))
+            self.assertEqual(r["verdict"], "design", shortfall.line(r))
+        self.assertEqual([shortfall.line(r) for r in j.rows if r["verdict"] == "router"], [])
 
 
 if __name__ == "__main__":

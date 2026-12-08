@@ -603,6 +603,21 @@ def _hand_row_binds(rr, u):
     after it binds as any connector does."""
     lg, res = rr.lg, rr.res
     nets = set(rr.net_of.get(u, ()))
+    # the same on the side it picks from: the hands of its net out of one machine or chest
+    # share what it puts out by what each carries, and ``required`` asks an equal share of
+    # each (greenb-stack's copper chest: a long hand and a fast one, 1.60/s required of the
+    # long hand's 1.20 while the fast one has room). That set binds where every hand of it is
+    # at capacity and together they are asked more than they carry.
+    froms = {e.src for e in lg.inn.get(u, ()) if lg.nodes[e.src].kind in ("machine", "hold")}
+    beside = {u} | {e.dst for h in froms for e in lg.out.get(h, ())
+                    if lg.nodes[e.dst].kind == "inserter"
+                    and nets & set(rr.net_of.get(e.dst, ()))}
+    if len(beside) > 1:
+        if any(res.load(s) < 1 - 1e-6 for s in beside):
+            return False
+        cap = sum(res.cap.get(s, INF) for s in beside)
+        if cap == INF or sum(rr.asked(s) for s in beside) <= cap * (1 + 1e-6):
+            return False
     holds = {e.dst for e in lg.out.get(u, ()) if lg.nodes[e.dst].kind in ("machine", "hold")}
     after = {s for h in holds for e in lg.inn.get(h, ())
              for s in [e.src] if s != u and lg.nodes[s].kind == "inserter"
