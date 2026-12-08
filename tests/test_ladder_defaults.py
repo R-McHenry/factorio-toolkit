@@ -5,8 +5,8 @@ built.
 - a net short where an off rung is next reads "design: rung N (name) is off" with the element
   that binds (``tests/test_ladder.py`` has those lines, and the "would" text on request);
 - a net that is ridden (or rides) is not climbed, and its line says so;
-- a kept net whose ask rose reads "kept as laid; its ask rose from X to Y", and its file keeps
-  the ask its route was laid for (``design``'s ``asked`` line)."""
+- a kept net's file keeps the ask its route was laid for (``design``'s ``asked`` line); a
+  kept net whose ask rose is judged against it (SPEC S2, ``AskRoseBuildTest``)."""
 import os
 import shutil
 import tempfile
@@ -15,7 +15,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from fkcore import design, flow, fkp, route
-from tests.test_unit_hosts import CABLE, RIDE, routed
+from tests.test_unit_hosts import CABLE, CAT, RIDE, routed
 
 # the host fe_ (iron into a gear maker) carries cu_ (copper into a cable maker) on its free
 # lane; both makers put out into chests, so the judge asks a rate of both nets
@@ -100,6 +100,41 @@ class KeptAskTest(unittest.TestCase):
         self.assertEqual(design.read_net(design.net_path(self.out, "f", "a"))["asked"], 2.5)
         flow._write_nets(ctx, "f", r(False), ())             # laid again: today's ask
         self.assertEqual(design.read_net(design.net_path(self.out, "f", "a"))["asked"], 5.0)
+
+
+class AskRoseBuildTest(unittest.TestCase):
+    """SPEC S2: a kept route is judged on every build against its net's ask as it is now. The
+    chest's rate rises from 1/s to 12/s: the route laid for 1/s carries less, so it is laid
+    again; a rise its route still carries keeps it."""
+
+    def setUp(self):
+        game = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "games",
+                            "redgreen")
+        self.dir = tempfile.mkdtemp(prefix="fks2-")
+        self.addCleanup(shutil.rmtree, self.dir, True)
+        for name in ("nauvis.surface", "nauvis.build.fkb"):
+            shutil.copy(os.path.join(game, name), self.dir)
+        self.script = os.path.join(self.dir, "nauvis.build.fkb")
+
+    def build(self, rate):
+        with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
+            fh.write("q = Chest<requester, item=iron-plate, rate=20/s> @(0, 5)\n"
+                     f"b = Chest<provider, rate={rate}/s> @(20, 5)\n"
+                     "net fe: q -> b\n")
+        flow.run(self.script, cat=CAT, echo=lambda _line: None, to="route")
+        with open(os.path.join(self.dir, "out", "route.txt"), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_a_kept_route_that_no_longer_carries_its_ask_is_laid_again(self):
+        self.build(1)
+        said = self.build(1.05)
+        self.assertRegex(said, r"kept\s+fe: its ask rose from 1\.00 to 1\.05/s; its route "
+                               r"carries it")
+        said = self.build(12)
+        self.assertRegex(said, r"routed\s+fe: its ask rose from 1\.00 to 12\.00/s and its "
+                               r"kept route carries less: laid again")
+        out = os.path.join(self.dir, "out")
+        self.assertEqual(design.read_net(design.net_path(out, "main", "fe"))["asked"], 12.0)
 
 
 if __name__ == "__main__":
