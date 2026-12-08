@@ -200,7 +200,8 @@ class HoldAndSkipTest(Case):
         before = places(self.recs(d)["gear"])
         self.script(d, ["hold gear"], route="--again gear")
         txt = self.build(d)
-        self.assertIn("main: held gear: 69 carriers stand as you hold them", txt)
+        # the count is the router's own (main's 69, the router branch's 53)
+        self.assertIn(f"main: held gear: {len(before)} carriers stand as you hold them", txt)
         rec = self.recs(d)["gear"]
         self.assertEqual((places(rec), rec["status"]), (before, "held"))
         self.assertEqual(set(design.owners(rec).values()), {"designer"})
@@ -218,15 +219,18 @@ class HoldAndSkipTest(Case):
                          [])
         self.assertTrue([e.key for e in lay.entities.values() if e.key.startswith("~iron/")])
 
-    @unittest.expectedFailure
     def test_a_net_seeded_with_its_whole_route_routes(self):
-        # what S5 needs of the router: a seed of every piece is a route with nothing to add.
-        # Today: "through your seed: no way out of the seed at 16,34 to its consumers"
+        """SPEC S5: a net seeded with every piece of its route is a route with nothing to add,
+        and routes as itself. (Main's router: "through your seed: no way out of the seed at
+        16,34 to its consumers".)"""
         d = self.game()
         self.build(d)
+        before = places(self.recs(d)["gear"])
         design.seed(os.path.join(d, "out"), "main", "gear")
         self.build(d)
-        self.assertEqual(self.recs(d)["gear"]["status"], "routed")
+        rec = self.recs(d)["gear"]
+        self.assertEqual(rec["status"], "routed")
+        self.assertEqual(places(rec), before)
 
 
 if __name__ == "__main__":
