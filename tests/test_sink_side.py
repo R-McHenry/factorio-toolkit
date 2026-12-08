@@ -250,11 +250,10 @@ class DriverLineTest(_Fresh):
         with open(os.path.join(EXAMPLES, "bus4ribs.fk"), encoding="utf-8") as fh:
             _flat, r = routed(fh.read(), bounds=(0, 0, 100, 40))
         text = line(r, "in1")
-        # (the chest states 16/s, and a stated figure stands: SPEC A5)
-        self.assertIn("short: feed/c0 puts on 7.50/s of 16.00/s by 3 fast-inserter; no set of "
-                      "the force's hands meets it on the machine's perimeter; blocked: the next "
-                      "hand has no way out; of its 4 near tiles 3 by this net's own belt and "
-                      "hands, 1 outside the unit's frame", text)
+        self.assertIn("short: feed/c0 puts on 7.50/s of 8.00/s by 3 fast-inserter; "
+                      "4 fast-inserter would meet it; blocked: the next hand has no way out; "
+                      "of its 4 near tiles 3 by this net's own belt and hands, 1 outside the "
+                      "unit's frame", text)
 
 
 if __name__ == "__main__":

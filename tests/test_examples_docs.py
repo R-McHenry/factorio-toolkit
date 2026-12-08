@@ -24,10 +24,12 @@ read_terrain    none
 elaborate
 size
 report_rates
+asks
 place           --keep pinned
 route           --only stale --retry-failed changed --failed keep --effort normal --hand any
 hands           minimize
 tier            minimize --allow yellow
+judge
 cover robots
 cover power     --pole any
 floorplan

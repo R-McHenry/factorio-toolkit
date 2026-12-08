@@ -355,3 +355,18 @@ B14 and B15 are in `fkcore/script.py` (`Build.after`, `Target`, `Patch`, `Piece`
 is marked `patch=<name>` in the `.fkp`. S7 is half there: the mark is written, the router does
 not read it; one expected failure holds the other half and names `flow.s_route`, which is the
 router branch's region. See `docs/STEP-DATA.md`, "Patches".
+
+## asks and judge in the shipped scripts (12-08)
+
+`fkcore/default_build.py`, `kickoff/template/game/nauvis.build.fkb` and the paper-build recipe
+(`tools/build_cases.SCRIPT`, `tests/test_examples_docs.SCRIPT`) call `asks` after `report_rates`
+and `judge` after `tier`. The golden file was taken again: of 54 cases, 51 moved (all but
+`game:nauvis` and the two patch examples, which run their own scripts), each in all three
+builds. What moved: `out/asks.txt` and `out/judge.txt` are new; every later step's report
+header (`line N of`) and the echo (`[k/16]`, two more lines); `out/report_checks.txt` where the
+judge has findings. No `.fkp` moved. The games' own `.fkb` files were left as they are.
+
+With `route --hand any` in the script the judge reads the hand rung as a cap, so an example
+whose hands carry less than nominal reads `limited-by-setting` (gears: `gears/m1 gets 0.857/s
+of 1.25/s iron-plate run alone; the build caps effort: route --hand any`). The suite took no
+longer (937 s of module time against 993 s before, within noise).

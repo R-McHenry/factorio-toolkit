@@ -21,6 +21,7 @@ def build(b):
     b.elaborate()                         # the source -> netlists and their checks
     b.size()                              # n=auto rows: the fewest machines for the targets
     b.report_rates()                      # the nominal rate model, asserts, targets
+    b.asks()                              # the ask table: a figure for each end of each net
     b.place(keep="pinned")                # every instance by its @(x, y) hint
     b.stock("before_route")
     # keep every route that still fits and route the rest; a net that fails keeps the route
@@ -28,6 +29,7 @@ def build(b):
     b.route(only="stale", retry_failed="changed", failed="keep", effort="normal", hand="any")
     b.hands("minimize")                   # each short hand raised only where the flow needs it
     b.tier("minimize", allow="yellow")    # the belt tier of each lane
+    b.judge()                             # the routes against the table; the verdict line
     b.cover_robots()                      # roboports over the logistic chests (before power)
     b.cover_power(pole="any")             # poles the network can build
     b.stock("after_cover")
