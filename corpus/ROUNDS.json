@@ -1,11 +1,20 @@
 {
- "note": "SPEC C6 (Rory 12-07): the corpus is routed in rounds of increasing effort; a design passes at the first round that meets its asks. Each round's keys apply only where the checked-out toolkit takes them: route keywords by route_layout's signature (main: m2m), ladder by route_layout(ladders=) (the router branch). Proposed by the lead 12-07; change here, not in code.",
+ "note": "SPEC C6 (Rory 12-07): the corpus is routed in rounds of increasing effort; a design passes at the first round that meets its asks. Each round's keys apply only where the checked-out toolkit takes them: route keywords by route_layout's signature (main: m2m), ladder by route_layout(ladders=) (the router branch). Proposed by the lead 12-07; change here, not in code. 12-08: each round is a whole build as fkcore/default_build.py runs it (route, hands, tier, power, then the judge), not the route step alone; hands and tier per round below.",
  "rounds": [
   {
    "n": 1,
    "name": "defaults",
    "route": {},
-   "ladder": null
+   "ladder": null,
+   "hands": {
+    "mode": "minimize"
+   },
+   "tier": {
+    "mode": "minimize",
+    "allow": [
+     "yellow"
+    ]
+   }
   },
   {
    "n": 2,
@@ -18,6 +27,21 @@
     "branch": "auto",
     "ground": "auto",
     "effort": 5
+   },
+   "hands": {
+    "mode": "minimize",
+    "allow": [
+     "inserter",
+     "fast-inserter",
+     "bulk-inserter"
+    ]
+   },
+   "tier": {
+    "mode": "minimize",
+    "allow": [
+     "yellow",
+     "red"
+    ]
    }
   },
   {
@@ -32,6 +56,22 @@
     "ground": "auto",
     "width": "auto",
     "effort": 8
+   },
+   "hands": {
+    "mode": "minimize",
+    "allow": [
+     "inserter",
+     "fast-inserter",
+     "bulk-inserter"
+    ]
+   },
+   "tier": {
+    "mode": "minimize",
+    "allow": [
+     "yellow",
+     "red",
+     "blue"
+    ]
    }
   },
   {
@@ -48,6 +88,23 @@
     "tier": "auto",
     "share": "auto",
     "effort": 8
+   },
+   "hands": {
+    "mode": "maximize",
+    "allow": [
+     "inserter",
+     "fast-inserter",
+     "bulk-inserter"
+    ]
+   },
+   "tier": {
+    "mode": "maximize",
+    "allow": [
+     "yellow",
+     "red",
+     "blue"
+    ],
+    "every": true
    }
   }
  ]

@@ -454,6 +454,9 @@ def round_build(e, rnd=None, ladder=None):
     if rnd:
         route_kw.update(rnd.get("route") or {})
     build["route"] = route_kw
+    for k in ("hands", "tier"):
+        if rnd and k in rnd:
+            build[k] = rnd[k]
     lad = dict(rnd.get("ladder") or {}) if rnd else {}
     if ladder == "off":
         lad = {}
@@ -470,7 +473,39 @@ def effective(route_layout, build):
     kw, dropped = route_kwargs(route_layout, build)
     taken = {k: v for k, v in (build.get("route") or {}).items() if k not in dropped}
     lad = build.get("ladder") if "ladders" in kw else None
-    return kw, dropped, json.dumps([taken, lad], sort_keys=True)
+    after = [build.get("hands"), build.get("tier")] if _has_steps() else None
+    return kw, dropped, json.dumps([taken, lad, after], sort_keys=True)
+
+
+def _has_steps():
+    try:
+        from fkcore import steps
+    except ImportError:
+        return False
+    return hasattr(steps, "hands") and hasattr(steps, "tier")
+
+
+def after_route(e, flat, lay, cat, build):
+    """The default build's steps after the route (``fkcore/default_build.py``: hands, tier;
+    power is added when the layout is written), with the round's settings. -> (layout, lines)."""
+    if not _has_steps():
+        return lay, ["hands/tier: not in this toolkit (route step alone)"]
+    from fkcore import steps
+    hand, bulk = force_hands(e)
+    lines = []
+    h = build.get("hands") or {}
+    if h is not False:
+        kw = {k: v for k, v in h.items() if k in ("mode", "allow")}
+        got = steps.hands({"t": lay}, {"t": flat}, cat, hand=hand, bulk_hand=bulk, **kw)
+        lay = got.layouts["t"]
+        lines += got.lines[:1]
+    t = build.get("tier") or {}
+    if t is not False:
+        kw = {k: v for k, v in t.items() if k in ("mode", "allow", "every")}
+        got = steps.tier({"t": lay}, {"t": flat}, cat, hand=hand, bulk_hand=bulk, **kw)
+        lay = got.layouts["t"]
+        lines += got.lines[:1]
+    return lay, lines
 
 
 def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None):
@@ -489,13 +524,17 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
         kw["blocked"] = sorted(set(kw.get("blocked", ())) | set(map(tuple, blocked)))
     t0 = time.time()
     r = route.route_layout(flat, lay, cat, **kw)
+    built, steps_lines = after_route(e, flat, r.layout, cat, build)
+    r.layout = built
     secs = time.time() - t0
     rows = judge_rows(e, flat, r.layout, cat)
     if quiet:
         ok = all(met(a, g) is not False for _e, role, _i, a, g in rows if role == "consumer")
     else:
         ok = print_rows(e, rows)
-    print(f"  routed in {secs:.1f} s{'; settings not taken here: ' + ', '.join(dropped) if dropped else ''}"
+    for ln in steps_lines:
+        print("  " + ln[:160])
+    print(f"  built in {secs:.1f} s{'; settings not taken here: ' + ', '.join(dropped) if dropped else ''}"
           f"{'; failed: ' + ', '.join(sorted(r.failed)) if r.failed else ''}")
     if write or out:
         from fkcore import fkp
@@ -1096,7 +1135,7 @@ def make_hourglass(root=CORPUS, names=None):
 
 
 # -- the router baseline ---------------------------------------------------------------------------
-BASELINE_FAMILIES = ("hourglass-", "balancer-", "smelter-")
+BASELINE_FAMILIES = ("hourglass-", "balancer-", "smelter-", "bay-", "chain-", "mod-")
 
 
 def cmd_route_json(e, out_dir, root=None):
@@ -1170,6 +1209,14 @@ def cmd_baseline(es, root, branch, out_md=None, jobs=1):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     head = ["# Router baseline (`tools/corpus.py baseline`)", "",
+            "**Changed 12-08:** each round is now a whole build as `fkcore/default_build.py` runs "
+            "it (route, then the hands and tier steps with the round's settings, then power), and "
+            "the judge and the oracle grade that build, not the route step's raw output (yellow "
+            "belts, the route's own hands). Round 1 is the default build's own policy (hands and "
+            "tier minimize, yellow); rounds 2 and 3 widen the tiers (red, then blue) and allow bulk "
+            "hands; round 4 is the lab's policy (hands and tier maximize, every belt). The bays, "
+            "chains and mods are in the table now too. Earlier tables judged the route step alone.",
+            "",
             "Every non-bay corpus entry routed by each toolkit in the rounds of "
             "`corpus/ROUNDS.json` (SPEC C6: a design passes at the first round whose every "
             "consumer end the offline judge meets at 99%). The offline column is the passing "
