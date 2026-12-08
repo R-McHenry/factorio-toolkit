@@ -1,5 +1,10 @@
 {
  "Build": {
+  "add": [
+   "factory",
+   "text",
+   "name"
+  ],
   "after": [
    "step",
    "fn",
@@ -108,7 +113,9 @@
   ],
   "take": [
    "layouts",
-   "flats"
+   "flats",
+   "name",
+   "own"
   ],
   "tier": [
    "mode",

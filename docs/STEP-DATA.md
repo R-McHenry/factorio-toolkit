@@ -305,7 +305,7 @@ It returns the step's result.
 - **Not a pure dataflow yet.** The Build's values live in a `flow.Ctx`, because the route step's
   wrapper (`flow.s_route`, the router branch's region) reads and writes one. `b.route` returns
   the layouts as routed, not a `Routed` per factory. A script that wants candidates calls
-  `fkcore.steps` itself on `b.flats` and `b.layouts` and puts its choice back with `b.take`.
+  `fkcore.steps` itself on `b.flats` and `b.layouts` and puts its choice back with `b.take(..., own=False)`.
 - **Options** are keywords and become the `.fkb` words (`retry_failed="changed"` is
   `--retry-failed changed`).
 - **Stock lines** are calls (`b.stock("before_route")`, `b.stock("after_cover")`): a `.fkb` build
@@ -379,6 +379,29 @@ list of rows). `role`: `driver` | `consumer` (an end; of entities, with the fact
 `area`: (x0, y0, x1, y1) on an entity's centre, edges included; rows have no place.
 `b.search(factory, **by)` is the same over the Build's layout. `steps.judge(..., only=)` gives
 the judgement of some nets or units (`unit/...` nets) of a whole layout.
+
+### What a script changes is the designer's (SPEC B12), since 12-08
+
+- **The mark is a row field**, the one a patch writes: `patch=<name>` in the `.fkp` row. It is
+  in the row because the committed layout travels and `out/` is scratch, and because a script
+  changes machines, hands and poles too, which no net file holds. `design.owners` reads a marked
+  carrier as the designer's; nothing else carries ownership.
+- **`b.take(layouts=..., name=None, own=True)`** marks every row of a taken layout that is new
+  or differs from the row the steps left (`name` defaults to the script's name). The layouts
+  handed in are not changed. A removed row leaves no mark. `own=False` is for a toolkit step's
+  own result the script only chose between (a candidate of `steps.route`): nothing is marked.
+- **The steps after leave a marked row as it is** (S3): after `hands`, `tier`, `cover_power`
+  and `cover_robots` (`script.GUARDED`) a marked row the step re-set under its key is put back,
+  said in the step's report ("the designer's pieces:") and kept in `b.kept`. The route step is
+  not guarded: a net routed again is laid anew (S7, the router's).
+- **`b.add(factory, text, name=None)`** adds `.fk` lines (instances, nets, asserts, the
+  designer's words) to the end of the factory's source as this build reads it
+  (`snapshot.add`); the file on disk is not touched and the build does not report it as moved.
+  Every step from there on reads it as source. After `elaborate` the factory is elaborated
+  again in the call; the steps already run since are the script's to call again. The netlist
+  says what was added: `Flat.by_script` = `{"insts": {name: by}, "nets": {name: by}}`.
+- Altering an instance or a net that the source already has is still `b.take(flats=...)` on a
+  netlist the script changed (nothing after it is saved); `add` only adds.
 
 ### Saved steps (SPEC B17, `fkcore/stepstore.py`)
 
