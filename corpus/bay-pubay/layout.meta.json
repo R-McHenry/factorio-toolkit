@@ -1,0 +1,11 @@
+{
+ "laid_by": "fk lab on lab-session/fk-run (lab/bay_pubay/lab_feed.fkp), toolkit 3.x of its day, lab.build.fkb",
+ "laid": "2026-11-07",
+ "hands": [
+  4,
+  12
+ ],
+ "belt_stack": 1,
+ "research": "all (the lab force; out/force.json gives the hand sizes)",
+ "modules": "as the source writes them (prod2 in crafters, speed2 beacons)"
+}

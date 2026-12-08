@@ -347,16 +347,14 @@ def make(name, spec):
         fh.write("\n")
     import datetime
     stamp = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(lab, "lab_feed.fkp")))
-    with open(os.path.join(d, "layout.meta.json"), "w", encoding="utf-8", newline="
-") as fh:
+    with open(os.path.join(d, "layout.meta.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"laid_by": f"fk lab on lab-session/fk-run (lab/{spec['lab']}/lab_feed.fkp), "
                    "toolkit 3.x of its day, lab.build.fkb", "laid": stamp.isoformat(),
                    "hands": [force["hand"], force["bulk_hand"]], "belt_stack": 1,
                    "research": "all (the lab force; out/force.json gives the hand sizes)",
                    "modules": "as the source writes them (prod2 in crafters, speed2 beacons)"},
                   fh, indent=1)
-        fh.write("
-")
+        fh.write("\n")
     decl = port_lines(lab, files, {p for p in list(spec["outs"]) + list(spec["ins"])})
     readme = [f"# {name}", "",
               f"A megabase {name.split('-')[0]} from lab-session, "
