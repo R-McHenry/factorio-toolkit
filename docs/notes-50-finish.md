@@ -4187,3 +4187,28 @@ tiles"): today a hand does not stand on a tile that costs as much as itself, so 
 never clashes and nothing moves the landfill hand. That is a negotiation feature, not one fix;
 the net is design-bound by its 1x1 requester chest (3.77/s of 15) either way, so no judged rate
 moves. Not weakened: the test is left red for the lead.
+
+## Fixes after test round 1: Spec has no attribute 'extra' (test_lane_overlap setup errors)
+
+- **Cause: the test's stand-in, not the router.** `d5c372e` (review fixes, balancers) made
+  `_leg_clear` shut each start's own tile in `sp.extra` while that start is asked alone, and ask
+  one refused start again too (a ribbon's loose belt that looped back over its first tile closed
+  the clean way round; `test_lanes_need_the_mixer`). `EveryStartAlone.Spec` in
+  `tests/test_lane_overlap.py` is a bare stand-in with only `refused`, so the three tests that
+  reach the alone loop raised `AttributeError` there. The real `LaneSpec` sets `extra` in its
+  constructor (`fkcore/lanesearch.py`); no code changed.
+- **Fix (035e7ab).** The stand-in gets an `extra` set. The stand-in leg now asserts that the start's
+  own tile, and no other, is shut when a start is asked alone, that no start's tile is shut when
+  they are asked together, and that `extra` is empty again afterwards. Those asserts are new, and
+  none was weakened.
+- **Rewritten:** `test_one_start_is_not_asked_twice` asserted the old "one start, no second
+  search" rule (`len(starts) < 2` returned None), which `d5c372e` replaced. That change came from
+  the review's balancer fixes, not from a PLAN-ROUTER section. It is now
+  `test_one_refused_start_is_asked_again_with_its_tile_shut`: calls are `[(1, False), (1, True)]`
+  (together, then alone with the tile shut). A tile that was already in `extra` stays shut
+  afterwards.
+- **The tests fail without `d5c372e`.** With that commit's `_leg_clear` change reverted, 3 of the 5
+  `EveryStartAlone` tests fail. The new asserts catch the missing shut and the missing second ask.
+- **Numbers.** `tests.test_lane_overlap`: before, 3 errors in 5 `EveryStartAlone` tests; after, all
+  9 pass in 3.8 s. Import check ok. `route_bench --short`: 14/20 full rate, 6 design-bound
+  roots and 0 router-bound, the same as the head. No code changed.
