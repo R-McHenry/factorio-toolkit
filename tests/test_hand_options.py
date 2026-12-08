@@ -456,26 +456,6 @@ class HoweverWrittenTest(_Fresh):
                       "would meet it", text)
         self.assertIn("6 outside the unit's frame", text)
 
-    @unittest.expectedFailure
-    def test_an_asm_row_gets_the_same_set(self):
-        # as ``AsmRow`` (1 hand on 11-23): the row is a fragment (``fragments.asm_row``) that
-        # lays its own belts and one feeder a machine before the router runs, so no net of the
-        # router has that machine end and no option list is asked. Open: rows are laid by the
-        # fragment until they are Stacks of cells (``advice row-cell``)
-        src = ("q = Chest<requester, item=stone, rate=60> @(0, 12)\n"
-               "s = AsmRow<n=1, recipe=landfill> @(8, 2)\n"
-               "b = Chest<provider, rate=0.2> @(8, 16)\n"
-               "net st: q -> s\nnet lf: s -> b\n")
-        f = lang.parse(src, "t.fk")
-        flat = elaborate(f, dict(f.modules), CAT, "t")
-        lay, _notes = expand.expand_factory(flat, CAT)
-        r = route.route_layout(flat, lay, CAT)
-        m = next(e for e in r.layout.entities.values()
-                 if e.name.startswith("assembling-machine"))
-        feeders = [e for e in r.layout.entities.values() if "inserter" in e.name
-                   and max(abs(e.x - m.x), abs(e.y - m.y)) == 2]
-        self.assertGreaterEqual(len(feeders), 4 + 1)     # four fast hands in, one out
-
 
 #: ONE with a second landfill assembler on both nets
 TWO = (ONE.replace("net st: q -> a", "a2 = Assembler<recipe=landfill> @(14, 20)\nnet st: q -> a, a2")

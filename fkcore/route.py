@@ -3248,6 +3248,21 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         frags = _fragments(cat, job, [e for e in old if e not in kept],
                            {t for e in kept for t in fkpmod.tiles_of(cat, e)}, runs) \
             if kind == "plain" else []
+        if seed and kind == "plain" and not frags:
+            # SPEC S5: a seed with a hole in it (a held route the designer cut): what the
+            # drivers feed is the tree, and each piece past the hole that leads to an end is
+            # joined again, as a holed route of the router's own is (every piece of the seed
+            # stays where it is; where some piece is no such fragment, as before)
+            fwd0, _bwd0 = _flows(g, net, *_ends_of(flat, table, job, g, routed=False))
+            fed0 = set().union(*fwd0.values()) if fwd0 else set()
+            near_ = [e for e in old if e.key in fed0]
+            rest = [e for e in old if e.key not in fed0]
+            if near_ and rest:
+                fr = _fragments(cat, job, rest,
+                                {t for e in near_ for t in fkpmod.tiles_of(cat, e)}, runs)
+                if {id(e) for f in fr for e in f[0]} == {id(e) for e in rest}:
+                    kept, frags = near_, fr
+                    stay = len(kept)
         off = terrain if isinstance(terrain, (set, frozenset)) else set(terrain or ())
         frags = [f for f in frags if f[1][0] not in on_ground and f[1][0] not in frames
                  and f[1][0] not in off and not (f[3] and f[3] <= served)]

@@ -254,6 +254,24 @@ class RideTest(Judged):
         self.assertEqual(graded["shared"][1], graded["apart"][1])
         self.assertEqual(graded["shared"][2:], ([], True))
 
+    def test_a_seeded_piece_on_a_shared_belt_stands_for_both(self):
+        """SPEC H4: iron's belt seeded with one fast belt on the stretch copper rides: iron is
+        laid through it, copper rides over it, and it stands where and as the seed put it
+        (tagged with both nets), every ask met."""
+        from fkcore import steps
+        text = RIDE.format(consumer=CABLE)
+        _flat, r = routed(text)
+        b = r.layout.entities["~fe_/b10"]
+        self.assertEqual(b.attrs["net"], "cu_|fe_")
+        seed = fkp.Entity(b.key, "fast-transport-belt", b.x, b.y, b.dir, {"net": "fe_"})
+        flat, r = routed(text, seeds={"fe_": [seed]})
+        self.assert_sound(flat, r)
+        self.assertEqual((r.failed, r.rides), ({}, {"cu_": ["fe_"]}))
+        e = r.layout.entities[b.key]
+        self.assertEqual((e.name, e.x, e.y, e.dir, e.attrs["net"]),
+                         ("fast-transport-belt", b.x, b.y, b.dir, "cu_|fe_"))
+        self.assertTrue(steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT)).verdict.complete)
+
     def test_sharing_off_for_a_net_a_module_or_a_build(self):
         """SPEC H3: ``Ladder.share`` off on a net (the rider's or the host's: neither rides nor
         is ridden), on a module (every net in it) or on the build lays the two nets on

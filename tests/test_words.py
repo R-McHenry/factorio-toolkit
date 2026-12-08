@@ -191,8 +191,7 @@ class UnrouteTest(Case):
 
 
 class HoldAndSkipTest(Case):
-    """``hold`` and SPEC S6. Promise S5 (hold as a seed of the whole route) is not kept, so it
-    is not named as tested: the hold is its own status and the last test says why."""
+    """``hold`` (SPEC S5: it seeds the net's whole current route) and SPEC S6."""
 
     def test_a_held_route_stands_piece_for_piece(self):
         d = self.game()
@@ -205,6 +204,31 @@ class HoldAndSkipTest(Case):
         rec = self.recs(d)["gear"]
         self.assertEqual((places(rec), rec["status"]), (before, "held"))
         self.assertEqual(set(design.owners(rec).values()), {"designer"})
+
+    def test_a_held_route_that_does_not_connect_is_completed_around_its_pieces(self):
+        """SPEC S5, S3: ``hold`` seeds the whole current route. The designer cuts one belt out
+        of gear's route and holds what is left: the route no longer connects, and the router
+        lays the rest through the held pieces, which stand exactly as held; the net file keeps
+        the held pieces (the designer's), the layout the completed route."""
+        d = self.game()
+        self.build(d)
+        rec = self.recs(d)["gear"]
+        belts = sorted((e for e in rec["ents"] if e.name == "transport-belt"),
+                       key=lambda e: fkp.natural_key(e.key))
+        cut = belts[len(belts) // 2]
+        kept = [e for e in rec["ents"] if e.key != cut.key]
+        design.write_net(os.path.join(d, "out"), "main", "gear", "held", kept)
+        txt = self.build(d)
+        self.assertRegex(txt, r"held\s+gear: its route does not connect .*: the router "
+                              r"completed it around your \d+ pieces with \d+ of its own")
+        self.assertNotRegex(txt, r"FAILED\s+gear")
+        rec = self.recs(d)["gear"]
+        self.assertEqual((places(rec), rec["status"]),
+                         (sorted((e.name, e.x, e.y, e.dir) for e in kept), "held"))
+        lay = fkp.load(os.path.join(d, "out", "route", "main.fkp"))
+        laid = {(e.name, e.x, e.y, e.dir) for e in lay.entities.values() if e.owner == "~gear"}
+        self.assertTrue(set(places(rec)) <= laid)
+        self.assertGreater(len(laid), len(kept))
 
     def test_a_net_the_script_skips_is_left_entirely_alone(self):
         # SPEC S6: the designer skips it in the build script
@@ -232,6 +256,26 @@ class HoldAndSkipTest(Case):
         rec = self.recs(d)["gear"]
         self.assertEqual(rec["status"], "routed")
         self.assertEqual(places(rec), before)
+
+
+class SeedNotCompletedTest(unittest.TestCase):
+    def test_a_seed_the_router_cannot_complete_is_reported_not_raised(self):
+        """SPEC S5, S3, R2: a held or seeded piece walled in where no belt can reach it: the
+        route step says why the net could not be laid through it, as a failed net, and raises
+        nothing."""
+        from fkcore import expand, lang, route
+        from fkcore.elaborate import elaborate
+        src = ("fe = Chest<requester, item=iron-plate, rate=2/s> @(0, 5)\n"
+               "g  = Assembler<recipe=iron-gear-wheel> @(26, 4)\n"
+               "net fe_: fe -> g\n")
+        f = lang.parse(src, "t.fk")
+        flat = elaborate(f, dict(f.modules), CAT, "t")
+        lay, _notes = expand.expand_factory(flat, CAT)
+        seed = fkp.Entity("~fe_/b0", "transport-belt", 15.5, 12.5, 4, {"net": "fe_"})
+        r = route.route_layout(flat, lay, CAT, seeds={"fe_": [seed]},
+                               blocked={(14, 12), (16, 12), (15, 11), (15, 13)})
+        self.assertIn("through your seed", r.failed["fe_"])
+        self.assertTrue(any(ln.startswith("FAILED    fe_: through your seed") for ln in r.lines))
 
 
 if __name__ == "__main__":
