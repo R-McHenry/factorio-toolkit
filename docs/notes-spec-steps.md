@@ -653,3 +653,40 @@ picks where the game is short, while each entry's admitted layout is another rou
 the game 0.67/0.73; round 4, its layout, 0.73), hourglass-16to16 (round 3: c14 0.79, c15 0.12 of
 1.4; round 4 met), hourglass-uneven (round 1: c7 0.98/1.15; its admitted layout meets). purbay,
 purchain and redmod pass no round offline and are met in the game.
+
+## The last five on the branch, merged into main at 7670f1b (12-08)
+
+- `a21483e` U5: the machine coupling's budget is work units (node visits of the item solves),
+  45,000,000, not 60 seconds of the clock. At the merge, main's judge speed-ups (router-tune:
+  `want=`, `keep=` on the item solves) kept their calls and the counting went round them. Measured
+  then on the corpus: the largest solve runs 940k units a second and the others over 20k units
+  180k-350k, so the budget is about a minute on the largest graphs and up to four on mid-sized
+  ones; the largest corpus solve spends 167k units.
+- `ef10b26` R4: `inserter=` on a single machine names the hand at each of its ends.
+- `4113765` N5: a fluid net with a pipe segment too long to move fluid without a pump is
+  design-bound, "needs a pump".
+- `5cd72e9` steps_golden compares exit codes, layout files, entity counts and verdicts, not
+  the step reports or what the build said (those move with load).
+- `39d8f59` the 7 quote tests and `test_background` green on the 5.0 router.
+
+Of the gaps listed under "Promises named", R4, N5 and U5 are closed by these. N4 for bus
+joints was closed after the merge (`edeb189`, notes-router "Bus check"), and so was the ribbon
+side of S7 (`bb19317`). The full suite after all of them: 260 modules, 3266 tests, 0 red.
+
+## The 5.0 doc pass (12-08)
+
+Written to main: LANGUAGE.md has the `seed` and `unroute` source lines and the end words
+`rate=` and `intermittent`. TOOLKIT.md (title 5.0) has the `asks` and `judge` steps, the verdict
+and its classes, the judge's finding codes for `stop_on`, and that `hands` and `tier` size to
+the ask table. START.md quotes the 16-step paper build as it prints today, `out\judge.txt` and
+the classes. BUILDING.md has a line on reading the verdict on paper.
+
+Left out of the player docs, as the player's `fk` cannot reach them yet:
+
+- A build written in Python (`fkcore.script`, `fkcore/default_build.py`). `fk build` (agent/fk.py)
+  always runs `game\<surface>.build.fkb`, and `fkcore build X.py` is not a player command.
+- `fk apply`. It is a `fkcore` command but not in agent/fk.py's command sets, so the player's
+  `fk apply` says "unknown command". The build's own `apply` line is how a player pastes.
+- `patch=` rows. They come from a Python script's `b.after` patches.
+- `fkcore.climb` (19b3b5a), the ladder past rung 1 for one unit, is a library function for a
+  Python script.

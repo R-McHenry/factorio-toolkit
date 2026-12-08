@@ -117,15 +117,19 @@ step to `game\out\build.log`; `--to report_checks` stops before anything touches
 log, as the steps land (the right-hand part of each line is cut to the width here):
 
 ```
-[ 1/14] read_surface    nauvis                       surface nauvis: force player, terrain none, catalog base, notify nearb
-[ 3/14] elaborate                                    gears: 3 instances, 4 machines, 2 nets (0 sushi), 0 check lines
-[ 4/14] size                                         no n=auto rows: every count is as written
-[ 5/14] report_rates                                 rates gears (nominal V1 model: logical nets, no capacity)  (1 check lines)
-[ 6/14] place           --keep pinned                gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
-[ 7/14] route           --only stale --retry-failed changed --failed keep --effort normal --hand any gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed,
-[10/14] cover robots                                 gears: cover robots robots: 1 roboports; 2/2 logistic chests inside a
-[11/14] cover power     --pole any                   gears: cover power power pole=medium-electric-pole: 3 poles (0 bridgin
-[13/14] report_checks                                gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities,
+[ 1/16] read_surface    nauvis                       surface nauvis: force player, terrain none, catalog base, notify nearb
+[ 3/16] elaborate                                    gears: 3 instances, 4 machines, 2 nets (0 sushi), 0 check lines
+[ 4/16] size                                         no n=auto rows: every count is as written
+[ 5/16] report_rates                                 rates gears (nominal V1 model: logical nets, no capacity)  (1 check lines)
+[ 6/16] asks                                         gears: 6 ends on 2 nets; 0 owed connection only
+[ 7/16] place           --keep pinned                gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
+[ 8/16] route           --only stale --retry-failed changed --failed keep --effort normal --hand any gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed,
+[ 9/16] hands           minimize                     gears: hand minimize (allowed: inserter, fast-inserter, bulk-inserter)
+[10/16] tier            minimize --allow yellow      gears: tier minimize (allowed: yellow): 20 belts, undergrounds and spl
+[11/16] judge                                        gears: verdict: complete (2 nets: every net connected, nothing leaking
+[12/16] cover robots                                 gears: cover robots robots: 1 roboports; 2/2 logistic chests inside a
+[13/16] cover power     --pole any                   gears: cover power power pole=medium-electric-pole: 3 poles (0 bridgin
+[15/16] report_checks                                gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities,
 ```
 
 Each step writes `game\out\<step>.txt` with its whole report. The ones to read:
@@ -145,7 +149,19 @@ build (the top of the file, or one sealed module, chapter 11): its nets, how man
 seconds and the frame. A level past 60 nets or 60 s is the check `flat`: the hierarchy is missing
 there.
 
-`out\report_checks.txt`, the verdict:
+`out\judge.txt`, every route graded against the ask table (`out\asks.txt`: what each end is owed,
+here 1.25 iron plates a second into the row and 2 gears a second out of it):
+
+```
+gears: verdict: complete (2 nets: every net connected, nothing leaking, every ask met)
+verdict: complete (2 nets: every net connected, nothing leaking, every ask met)
+```
+
+A short net gets a line with its reason, and the verdict counts it as `design-bound` (the design
+itself caps it: a supply too small for what is asked), `limited by setting` (a setting of the
+build script capped it) or `unresolved` (anything else: a hand, a belt or a route to raise).
+
+`out\report_checks.txt`, the connections and the checks:
 
 ```
 gears: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 34 entities, 30 edges, 0 underground pairs

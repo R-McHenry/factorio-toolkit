@@ -95,6 +95,10 @@ with the starter base still running beside it until the new one carries the load
 - **Leave room for the next size.** Frame each line for its next doubling (a Stack's `built=K`)
   without moving its ports, so growing it re-routes nothing outside.
 - **Paste one region at a time.** Change a module, build, look, then the next one.
+- **Read the verdict on paper.** `fk build --to report_checks` runs the `judge` step:
+  `out\judge.txt` grades every route against what its ends are owed (`out\asks.txt`) and says
+  `complete` or `short`, with a reason for each short net. A short net found there costs no
+  game time; the same net found by `fk measure` after the paste costs the robots' work.
 - **A hand-built area becomes a module** by drawing its frame: `fk walk X,Y --frame
   X0,Y0,X1,Y1` lists every belt over the edge as a ready `port` line and says when the frame
   seals (only belts cross it).

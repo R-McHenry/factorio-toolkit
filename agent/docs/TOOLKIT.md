@@ -1,4 +1,4 @@
-# The toolkit (3.1): reference
+# The toolkit (5.0): reference
 
 `bin\` is on your PATH: `fk` is the one command, and it reaches the game for you. Your world is
 `game\`: the factories (`.fk`, your base's plot `world.fk` among them), the world design
@@ -408,6 +408,12 @@ tweak it; leave `apply` out while you design.
   ghosts no robot reaches, `stop_on no-power`, `stop_on short-stock`.
 - `size` counts the `n=auto` lines (`fk build --to size`; `size --payback 2h` also counts what
   the design draws over two hours).
+- `asks` writes the ask table, `out\asks.txt`: a figure for each end of each net, items a
+  second, and each net's total, with where each figure comes from (`recipe`: the machine at
+  full speed; `stated`: your `rate=`; `net`: what the rest of the net makes or needs;
+  `intermittent`: owed connection only). It is worked once, before the route, and the route,
+  `hands`, `tier` and `judge` all size to it: a hand or a lane is raised until it carries the
+  figure of the end it serves, and no further.
 - `route --only stale --retry-failed changed --failed keep --effort normal --hand any` is the
   template's line (above).
 - `hands minimize` raises only the hands whose flow needs more (`out\hands.txt`); `hands
@@ -423,6 +429,20 @@ tweak it; leave `apply` out while you design.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
   `--downgrade`).
+- `judge` grades every route against the ask table and gives the build one verdict line, in
+  `out\judge.txt` after a line for each factory, before the checks it raised:
+  `verdict: complete (15 nets: every net connected, nothing leaking, every ask met)`, or
+  `verdict: short (15 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)`.
+  Each net that is short has a line saying why, in one of three classes. `design-bound` is said
+  only when a stated bound proves it: the net's drivers supply less than a consumer asks, a
+  port is narrower than its figure, or a pipe run needs a pump. `limited by setting` is said
+  when the build capped the toolkit's effort (`route --hand inserter` names one hand).
+  `unresolved` is every other shortfall, and blames neither side: `net cable: unresolved:
+  circ/m0 gets 1.2/s of 3/s copper-cable` is a hand or lane you can raise, a faster belt
+  (`tier --allow yellow,red`: the judge is not told the tier setting, so a yellow lane that
+  is too thin reads `unresolved`), a route you can lay again, or a design to change. `not routed` and `leak` are the
+  route's. The judge stops nothing: `stop_on design-bound`, `stop_on unresolved` and the rest
+  hold the paste on that class if you want them to.
 - `cover robots` lays roboports where the design's logistic chests and its `logistic=` hands
   need them (none on a free surface, where a `Roboport` goes in the design; it places no storage chest, so put one in your hub); `cover power --pole any` the
   poles, medium where the network can build them, else small (`floorplan --bridge-power any` the
