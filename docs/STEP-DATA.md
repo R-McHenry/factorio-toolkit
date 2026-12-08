@@ -188,8 +188,8 @@ terrain) and reports. `diff` and `apply` need a game (B2, B3).
 
 **Uncomparable or uncopyable.**
 
-- `Flat` has no equality and carries caches as attributes hung on it: `_sizing` (the sizing
-  model), `_lit_*`. Two elaborations of one source are compared by their fields, not `==`.
+- `Flat` has no equality and carries working state as private attributes hung on it: `_sizing` (the sizing
+  model's cache), `_layout`, `_sizes`, `_kinds`, `_tiers`, `_lanes`, `_auto_n` and more (`elaborate.py:640`). Two elaborations of one source are compared by their fields, not `==`.
 - `Routed`, `connect.Report`, `compose.Surface`, `size.Sizing` are plain objects with no equality.
 - The flow hands `models` and `blocked` as lazy dict-likes; an empty one is falsy, so the steps
   test `is None`.
@@ -213,7 +213,7 @@ The same arguments give another result under another environment (U2).
 
 **Clocks** (U4).
 
-- `route.GROUP_BUDGET` (route.py:151): a failed net's group retry runs in new orders until
+- `route.GROUP_BUDGET` (3.0 s, route.py:151): a failed net's group retry runs in new orders until
   `time.monotonic()` passes the budget.
 - `fluid_route.py` (967-1003): its own per-net retry budget, and a pass that takes longer than the
   budget is not repeated.
