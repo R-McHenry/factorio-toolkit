@@ -561,5 +561,22 @@ class RoutedTest(unittest.TestCase):
                                    for lane in ("L", "R")), 8.125)
 
 
+class JudgedBusTest(unittest.TestCase):
+    """SPEC J1, N4 for the bus joint: a bus's loads and taps are belts, so the judge grades
+    their rows on the belt's lanes. 5.0 placed a holder row only on a node of its own, so every
+    bus end offered and took nothing: bus4 was judged short with ``gears/m0 gets 0/s``."""
+
+    def test_bus4_is_judged_complete(self):
+        from fkcore import steps
+        from tests.test_power_domains import Build
+        with open(os.path.join(EXAMPLES, "bus4.fk"), encoding="utf-8") as fh:
+            b = Build(fh.read(), size="200x200")
+        self.addCleanup(b.close)
+        flat, lay = b.ctx.flats["t"], b.ctx.layouts["t"]
+        j = steps.judge(flat, lay, CAT, steps.asks(flat, CAT))
+        self.assertTrue(j.verdict.complete, [n for n in j.nets.values() if n.status != "complete"])
+        self.assertEqual(j.nets["fe"].got, 2.0)
+
+
 if __name__ == "__main__":
     unittest.main()

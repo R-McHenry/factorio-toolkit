@@ -1602,7 +1602,7 @@ def _end_nodes(flat, lay, cat, lg, table):
     at = {}
     for e in lay.entities.values():
         at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
-    carried = routedmod.lane_nets(lay, lg) if edges else {}
+    carried = routedmod.lane_nets(lay, lg) if edges else None
     crossing = {}
     for r in table.rows:
         pe = edges.get(r.end) if r.kind == "port" else None
@@ -1614,6 +1614,14 @@ def _end_nodes(flat, lay, cat, lg, table):
         if r.kind != "port":
             if (r.end, "") in lg.nodes:
                 out[k] = [(r.end, "")]
+            else:
+                # a holder that is a belt (a bus's load or tap): its lanes, those that carry
+                # the net if any do (5.0 found bus ends had no node and were graded 0/s)
+                nodes = [(r.end, ln) for ln in ("L", "R") if (r.end, ln) in lg.nodes]
+                if nodes:
+                    if carried is None:
+                        carried = routedmod.lane_nets(lay, lg)
+                    out[k] = [n for n in nodes if r.net in carried.get(n, ())] or nodes
             continue
         pe = edges.get(r.end)
         if pe is None or pe.fluid:
