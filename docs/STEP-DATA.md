@@ -217,9 +217,9 @@ The same arguments give another result under another environment (U2).
   `time.monotonic()` passes the budget.
 - `fluid_route.py` (967-1003): its own per-net retry budget, and a pass that takes longer than the
   budget is not repeated.
-- The route report's `level` lines are sorted slowest first, and a level over
-  `route.LEVEL_SECONDS` is a `flat` finding: the report's order and one finding follow the clock.
-  The golden comparison sorts those lines for that reason.
+- A level over `route.LEVEL_SECONDS` is a `flat` finding: one finding follows the clock. The
+  route report's `level` lines were ordered slowest first until 12-07; they are ordered by nets
+  searched, then name, and still carry seconds.
 - `keep_prior` reads a stamp file's source hashes (not a clock), and step reports carry seconds.
 
 ## The force's hands

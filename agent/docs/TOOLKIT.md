@@ -237,7 +237,7 @@ find a way for can be sent through a piece from `game\routing.fk` (LANGUAGE.md).
 has a `group` line for each net that got a group try, a `ribbon` line per ribbon (chapter 8),
 `compiled` lines for the store, and a `level` line per level that searched this build (the top
 level, or one sealed module; a twin or a stored unit searched nothing): its nets, how many failed,
-the seconds and the frame, slowest first, the twelve slowest shown. A level past 60 nets or 60 s
+the seconds and the frame, the one with the most nets first, twelve shown. A level past 60 nets or 60 s
 is the check `flat` (chapter 11). Its summary counts what was searched: `5 routed, 737 kept, 584
 pass-through` means five nets were laid, 737 stand as they were, and 584 lay nothing (two ports
 that meet on one edge, a drill dropping straight in); a rebuild with no change searches nothing.

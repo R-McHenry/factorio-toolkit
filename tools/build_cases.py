@@ -202,9 +202,10 @@ def reports(folder):
 
 
 def _levels(text):
-    """The route report's ``level`` lines in name order: the build writes them slowest first
-    (and only the slowest twelve, then ``... K more levels``), so their order, and past twelve
-    which ones are written, follows the clock. Past twelve they are left out."""
+    """The route report's ``level`` lines in name order. Until 12-07 the build wrote them
+    slowest first (and only the slowest twelve, then ``... K more levels``), so their order
+    followed the clock; the golden file was taken then, and the mask keeps the two comparable.
+    Past twelve they are left out."""
     lines = text.split("\n")
     mine = [i for i, ln in enumerate(lines) if ln.startswith("  level     ")]
     if not mine:

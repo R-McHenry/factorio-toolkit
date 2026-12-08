@@ -1602,7 +1602,8 @@ _LEVELS_SHOWN = 12
 
 def _level_lines(factory, flat, lay, r, cat):
     """The route step's `level` lines (PLAN-ORGANIC D5): one per level that searched this build
-    (the top level, or one sealed unit; a twin or a stored unit searched nothing), slowest first,
+    (the top level, or one sealed unit; a twin or a stored unit searched nothing), the most nets
+    first,
     with the nets it searched (pass-through nets apart), how many failed, the seconds and the
     frame. A level past ``route.LEVEL_SECONDS`` or ``elaborate.LEVEL_NETS`` is a `flat` check:
     the hierarchy is missing there (the megabelt flower's eight levels of 67 to 118 nets took 35
@@ -1627,7 +1628,9 @@ def _level_lines(factory, flat, lay, r, cat):
             w, h = lay.size or (0, 0)
             name, frame, where = factory, f"{w}x{h}", "the top level"
         rows.append((float(lv["took"]), len(searched), bad, where, frame, u, name))
-    rows.sort(key=lambda t: (-t[0], -t[1], t[3]))
+    # by what the level searched, then its name: the seconds differ run to run, and a report
+    # ordered by them was another report each build (SPEC U4)
+    rows.sort(key=lambda t: (-t[1], t[3]))
     lines, checks = [], []
     for took, n, bad, where, frame, u, name in rows[:_LEVELS_SHOWN]:
         # ``>=`` so a level at the limit is flat too; with the kernel a two-net level can take
