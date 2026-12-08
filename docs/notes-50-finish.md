@@ -3645,3 +3645,99 @@ changes stashed:
 - `test_hand_sizing.test_a_unit_with_one_hand_a_link_keys_as_before`: its unit keys a "hand
   options" part.
 - 3 tests in `test_through_belt` (the stack's last cell).
+
+## Review job: nets that fail where main routes
+
+Finding empirical[3]: on mid-size designs this branch left nets unrouted that main routes whole.
+The review counted 2 of 40 on the f4 fuzz set (seed 4, 8 to 14 machines each), z4_29 and z4_34,
+at 617c0c7.
+
+**Does it still reproduce at d14133c?** Yes, but on two other designs.
+
+- z4_29 and z4_34 route whole at d14133c, through fuzz_worker and through the paper build (7 of 7
+  and 8 of 8). Something between 617c0c7 and d14133c closed them; I did not look for which commit.
+- z4_3 and z4_5 fail at d14133c. They routed at 617c0c7.
+- I bisected with the Python legs on `git archive` copies. Both designs route at d89ffea and
+  fail from f652a77 on ("short hands first": a machine one long hand serves gets the long hand
+  priced in one search, `Tap.far_now`). With `Tap.far_now` patched to False at d14133c, both route.
+- far_now itself is sound. It changed which legs are cheapest, and that exposed the two causes
+  below. The two causes are separate.
+
+**1. z4_3, n7: a tail left in the tree (3bed859).**
+
+- What went wrong:
+  - x_pipe was met by a long hand at (10,19), which picks (10,17).
+  - The leg ran one belt further, to (10,18). `Tap.h` lets a leg end one tile short of a long
+    hand's ring.
+  - 0af08e3 moved the sink back to the pickup, but the tail state stayed in the tree. So in the
+    tree the belt at (10,17) turned south (`out_heading`).
+  - m11's leg side-loaded onto it from the east, a legal entry for a south-going belt.
+  - `route._no_tails` took the tail up when the tree was laid. The belt at (10,17) then faced
+    east, head-on into m11's underground exit, and connect said "its route does not connect 1
+    driver->consumer pairs".
+- The fix has two parts:
+  - `_attach` takes the tail up in the tree itself. `_no_tails` already does this at lay time,
+    so the tree and the laid layout now agree. It applies only where every move past the pickup
+    is a plain step (`_tail_from`).
+  - `_tap_goal` asks the new end what it asks any leg's end: no host ahead, nothing blocked ahead
+    of an exit, and no own carrier fed (`_feeds_own`).
+- The second part was found by test_driver_side's
+  `test_a_leg_does_not_end_pointing_into_the_tree`. With the cut alone, it failed. Its tree's
+  tap end at (2,9) faced north into the tree's own curve at (2,8). At d14133c the test passed
+  only because the tail (3,9) still turned that belt east in the tree. The laid layout had the
+  same fault there, since `_no_tails` cut (3,9).
+- No new path or special case: `_tail_from` is the condition 0af08e3 already used, and the goal
+  test runs the checks a leg's end already gets.
+
+**2. z4_5, n4: a stem of one belt (aa09eb9).**
+
+- What went wrong:
+  - m3's first leg met m7 at m3's own drop, the root (10,0).
+  - The leg to m6 went on from that leaf, so the stem (states upstream of every consumer, where a
+    driver joins) was the one belt at the root.
+  - That belt is walled in by m3's and m7's hands. `_join` found 3 entries, all out of reach, so
+    m4 and m5 both said "cannot reach the net".
+  - All 18 tries the negotiation made laid the same trunk.
+- The fix: `_route_tree` records those drivers (`LaneTree.apart`). `_route_net` then lets each of
+  them lead in place of the first (`lead=`, at most `LEAD_TRIES`) and keeps the first tree with
+  fewer problems. With m4 leading, m3 and m5 join.
+- This is a new condition, but no new mechanism. The lead tries of target 3 ran only when a net
+  had a belt end and no problems, and this is a second use of them, on failure. It is not tried
+  on a seeded tree.
+
+**Numbers (d14133c -> aa09eb9).**
+
+- f4, 40 mid-size designs, fuzz_worker, native kernel:
+  - routed 38 -> 40 (main 971f768: 40; 617c0c7: 38);
+  - nets left open 2 -> 0;
+  - layouts changed: 13 of 40;
+  - carriers 12751 -> 12702 (main 14753);
+  - sum of routed rates (judge "got") 341.09 -> 339.52 (main 303.25);
+  - TILE_SHARED, WRONG-LANE, LANE-MIX, MIXED, leak and SPILL checks 0 -> 0;
+  - seconds for the 40: 89.4 -> 80.2 (main 7.3).
+- The rates move between products of one iron budget. For example, z4_11 goes 7.20 -> 6.00 and
+  z4_25 goes 7.80 -> 8.60. Which consumer is tapped first is empirical[6]'s ground, not this
+  job's.
+- z4_3: failed (2.8 s, 226 carriers) -> routed (3.8 s, 264). Main: 0.08 s, 336.
+- z4_5: failed (1.5 s, 329) -> routed (2.5 s, 348). Main: 0.16 s, 497.
+- The other fuzz sets, d14133c (Python legs) against aa09eb9 (native):
+  - f1, 40 designs: 40 -> 40 routed, 6 layouts changed;
+  - f2, 60 designs: 60 -> 60 routed, 5 layouts changed;
+  - f3, 50 designs: 49 -> 49 routed, 2 layouts changed.
+  - No outcome changed. f3's z3_43 fails both before and after ("n2: cannot reach ['m6/m0']";
+    m6 has no way out), and main fails it too.
+- route_bench --short: 0 jobs changed.
+- Tests: `tests/test_main_routes.py`, 2 tests, about 6 s. Both fail at d14133c. Each fails with
+  only its own fix taken out (checked on `git archive` copies).
+- Also run, all passing: test_far_priced, test_lane_lead, test_driver_side,
+  test_route_review50, test_lane_parity.
+
+**Failing before this job, not touched.** `test_unit_hosts.RideTest.
+test_a_chest_that_would_take_the_hosts_item_refuses_the_ride` ("8 not greater than 8") fails at
+d14133c as well.
+
+**Left open.**
+
+- Main still routes these designs about 10 to 25 times faster: the f4 set takes 80 s against
+  7 s. That is empirical[5].
+- The stem of one belt can still happen on a seeded tree, where no lead is tried.
