@@ -220,9 +220,10 @@ class HoldAndSkipTest(Case):
         self.assertTrue([e.key for e in lay.entities.values() if e.key.startswith("~iron/")])
 
     def test_a_net_seeded_with_its_whole_route_routes(self):
-        """SPEC S5: a net seeded with every piece of its route is a route with nothing to add,
-        and routes as itself. (Main's router: "through your seed: no way out of the seed at
-        16,34 to its consumers".)"""
+        """SPEC S4 (seed): a net seeded with every piece of its route is a route with nothing to
+        add, and routes as itself: what S5's ``hold`` needs of the router once it is a seed of
+        the whole route (the router before 5.0: "through your seed: no way out of the seed at
+        16,34 to its consumers")."""
         d = self.game()
         self.build(d)
         before = places(self.recs(d)["gear"])
