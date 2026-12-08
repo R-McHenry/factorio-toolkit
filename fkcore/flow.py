@@ -2490,7 +2490,8 @@ _REACH_SHOWN = 40
 
 def _reach(ctx):
     """``REACH`` (2.1.3): the ghosts the paste lays outside every construction area that stands
-    with power, or that its own roboports give it (``robots.reach``): robots never build them.
+    with power, or that its own roboports give it (``robots.paste_reach``): robots never build
+    them.
     -> (report lines, Check), or None when every ghost is in reach or the diff read nothing. The
     runs: a cover-robots roboport out of every area stood a ghost with the 47 entities it was to
     cover, and 26 ghosts of a big paste waited out of reach until the player found them."""
@@ -2499,7 +2500,7 @@ def _reach(ctx):
         return None
     rows = [(v.key, v.name, v.x, v.y) for v in ctx.last_diff.verdicts
             if v.verdict.split()[0] in _TO_LAY]
-    far = robots.reach(rows, ctx.roboports, ctx.cat)
+    far = robots.paste_reach(rows, ctx.roboports, ctx.cat)
     if not far:
         return None
 

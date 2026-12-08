@@ -45,7 +45,10 @@ where, msg)`` adds a finding of the script's, which the next ``b.checks`` report
 
 **Candidates** (B13). A step's result is a value. A script may call ``fkcore.steps`` itself on
 ``b.flats`` and ``b.layouts`` as often as it likes, compare what comes back, and put the one it
-chose in place with ``b.take(layouts=...)``.
+chose in place with ``b.take(layouts=...)``. The placing tools work the same way: ``power.poles``
+and ``robots.ports`` return what a layout needs (``layout.with_(result)`` takes it in), ``stock``
+weighs their bill, ``b.say`` reports and ``b.stop(reason)`` ends the build
+(``agent/docs/examples/build-power.py``).
 
 **Saved steps** (B17). With ``resume=True`` each step's result is saved as the step returns,
 keyed by the content of its inputs (``fkcore.stepstore``); a build run again takes every step
@@ -742,6 +745,21 @@ class Build:
         """A finding of the script's own: the next ``checks`` reports it with the rest, and a
         ``stop_on`` code stops the build there."""
         self._own.append(Check(code, where, msg))
+
+    def say(self, line):
+        """One line of the script's own in the build's output (``fk build`` shows it, and a
+        background build's log keeps it)."""
+        self.ctx.echo(str(line))
+
+    def stop(self, msg, code="script-stop"):
+        """End the build here, for the script's own reason: a ``code`` finding with ``msg`` is
+        said and kept with the build's findings, nothing after this line runs (no layout is
+        written unless the script wrote one before), and ``run`` returns 1."""
+        c = Check(code, self.name, str(msg))
+        self.ctx.checks.append(("stop", c))
+        self.ctx.echo(f"stopped by {self.name}: {msg}")
+        self.code = 1
+        raise Stopped(f"{self.name}: {msg}")
 
     def stock(self, when):
         """The build's stock and material lines, said (``before_route`` or ``after_cover``)."""

@@ -45,18 +45,20 @@ or without a main network, so a free surface, where the cover step places nothin
 from __future__ import annotations
 
 import copy
+import math
 import re
 from collections import namedtuple
 from dataclasses import dataclass
 
 from . import fkp
 from .compose import turn
-from .cover import _Ground
+from .spots import Placed, Spots as _Ground
 from .elaborate import Check
 from .fkp import Entity, natural_key
 
-__all__ = ["LOGISTIC_CHESTS", "RobotReport", "cover_robots", "apply_robots", "networks",
-           "served", "check_surface", "check_gates", "is_gate", "OUT_OF_RANGE", "LOUD", "reach",
+__all__ = ["ports", "reach", "Ports", "LOGISTIC_CHESTS", "RobotReport", "cover_robots",
+           "apply_robots", "networks", "served", "check_surface", "check_gates", "is_gate",
+           "OUT_OF_RANGE", "LOUD", "paste_reach",
            "lua_roboports",
            "lua_standing", "Standing", "StandingReport", "report", "minimal"]
 
@@ -300,13 +302,139 @@ def _lay(ground, left, r, w, h, placed):
     return left
 
 
-def reach(rows, standing, cat):
-    """REACH (2.1.3): of ``rows`` [(key, name, x, y)], what the paste lays, the ones outside every
-    construction area that stands or that the paste's own roboports give it. ``standing``: [(x, y,
-    logistic radius, construction radius)] of the roboports that stand with power. A roboport of
-    the paste gives its construction area once it is inside one that stands (robots build it) and
-    its logistic square meets that network's (it joins it, and its robots work from it), and so on
-    outward. -> the rows out of reach, the paste's roboports among them first."""
+# -- roboports as a tool (12-08) ------------------------------------------------------------------
+@dataclass
+class Ports(Placed):
+    """What :func:`ports` returns (``spots.Placed``): ``ports`` (its ``new``), the roboports to
+    add, keys ``<owner>/port<k>``; ``uncovered`` (its ``missed``), [(chest key, reason)] for each
+    chest no roboport's logistic area reaches; ``bill``, {item: count} of the new roboports.
+    ``set_aside``: the keys of the layout's roboports outside ``keep``, laid without. ``cover``:
+    the ``cover <owner> robots`` record. ``layout.with_(result)`` takes all of it in."""
+    @property
+    def ports(self):
+        return self.new
+
+    @property
+    def uncovered(self):
+        return self.missed
+
+
+def _is_port(cat, name):
+    return cat.has_entity(name) and cat.kind(name) == "roboport"
+
+
+def ports(layout, cat, *, kinds=("roboport",), chests=None, keep=None, network=None,
+          owner="robots", keep_out=()):
+    """The roboports ``layout`` needs so every chest is inside some roboport's logistic area,
+    as a :class:`Ports` result; ``layout`` is not changed.
+
+    ``chests``: the keys (or entities) of the layout to cover; None: every logistic chest and
+    every entity with a logistic condition (``logistic=``). ``keep``: the layout's roboports that
+    stand (keys or entities; None: every one); one outside it is laid without (``set_aside``).
+    ``network``: [(x, y, logistic radius)] squares of a network outside the layout (the
+    surface's, in this frame: ``served``) that reach chests already. ``kinds``: the roboport
+    kinds allowed, first preferred; a later kind only for the chests no free spot of the first
+    reaches. ``owner``: the new keys, ``<owner>/port<k>`` after the layout's own (a build carries
+    them over from the committed layout; the old step's ``r<k>`` it lays again). ``keep_out``:
+    tiles no roboport may use. The search is :func:`cover_robots`' greedy one (the spot reaching
+    the most chests left, ties nearest their centre, then north, then west) inside the layout's
+    frame, on ``spots.Spots``.
+
+    Pure geometry: no game, stock or avail read, nothing written, no storage chest, nothing
+    marked or read DNP. Raises ValueError on a kind that is not a roboport or a key that is not
+    the layout's."""
+    from . import material
+    kinds = tuple(dict.fromkeys((kinds,) if isinstance(kinds, str) else kinds))
+    if not kinds:
+        raise ValueError("ports: name a roboport kind")
+    for k in kinds:
+        if not _is_port(cat, k):
+            raise ValueError(f"ports: {k} is not a roboport")
+    if not owner or "/" in owner or " " in owner or owner.startswith("~"):
+        raise ValueError(f"ports: owner {owner!r} is one word")
+    rec = layout.covers.get(owner)
+    if owner in layout.insts or (rec is not None and rec.kind != "robots"):
+        raise ValueError(f"ports: owner {owner} is an instance or another cover of "
+                         f"{layout.name}")
+    ents = layout.entities
+    have = {k for k, e in ents.items() if _is_port(cat, e.name)}
+    kept = set(have) if keep is None else {getattr(k, "key", k) for k in keep}
+    if kept - have:
+        bad = sorted(kept - have, key=natural_key)
+        raise ValueError(f"ports: keep names {', '.join(bad[:4])}, not a roboport of "
+                         f"{layout.name}")
+    if chests is None:
+        todo = [e for e in ents.values() if e.name in LOGISTIC_CHESTS or (
+            e.attrs.get("logistic") and not _is_port(cat, e.name))]
+    else:
+        keys = [getattr(c, "key", c) for c in chests]
+        bad = [k for k in keys if k not in ents]
+        if bad:
+            raise ValueError(f"ports: chests names {', '.join(bad[:4])}, not in {layout.name}")
+        todo = [ents[k] for k in dict.fromkeys(keys)]
+    todo.sort(key=lambda e: natural_key(e.key))
+    aside = sorted(have - kept, key=natural_key)
+    taken = {}
+    for k, e in ents.items():
+        if k in have and k not in kept:
+            continue
+        try:
+            for t in fkp.tiles_of(cat, e):
+                taken[t] = k
+        except (KeyError, ValueError):
+            continue
+    squares = [(float(ents[k].x), float(ents[k].y),
+                _radius(cat, ents[k].name, "logistic_radius"))
+               for k in sorted(kept, key=natural_key)]
+    squares += [tuple(map(float, s)) for s in network or ()]
+    left = [c for c in todo if not any(_inside(float(c.x), float(c.y), sx, sy, sr)
+                                       for sx, sy, sr in squares)]
+    placed, tiles = [], set()
+    keep_out = {(math.floor(float(x)), math.floor(float(y))) for x, y in keep_out}
+    for kind in kinds:
+        if not left:
+            break
+        w, h = cat.size(kind)
+        ground = _Ground(taken, keep_out, layout.size, (w, h))
+        ground.placed = tiles                    # one set of tiles the roboports stand on
+        got = []
+        left = _lay(ground, left, _radius(cat, kind, "logistic_radius"), w, h, got)
+        placed += [(x, y, kind) for _spot, x, y in got]
+    used = [int(m.group(1)) for k in ents
+            if (m := re.fullmatch(re.escape(owner) + r"/port(\d+)", k))]
+    first = max(used, default=-1) + 1
+    placed.sort(key=lambda p: (p[1], p[0], p[2]))
+    new = [Entity(f"{owner}/port{first + i}", kind, _clean(x), _clean(y), None, {})
+           for i, (x, y, kind) in enumerate(placed)]
+    why = (f"no free spot of {', '.join(kinds)} inside the frame reaches it with its logistic "
+           "area")
+    return Ports(new=new, missed=[(c.key, why) for c in left], bill=material.bill_of(cat, new),
+                 counts={"chests": len(todo), "covered": len(todo) - len(left),
+                         "networks": len(networks([ents[k] for k in kept] + new, cat))},
+                 set_aside=aside, cover=fkp.Cover(owner, "robots", {"roboport": kinds[0]}))
+
+
+def reach(layout, cat, roboports=None):
+    """The entities of ``layout`` no roboport's construction area reaches (their centre outside
+    every construction square), in key order: what robots of these roboports never build.
+    ``roboports``: entities (the layout's own and :func:`ports`' new ones, say); None: the
+    layout's roboports. Pure geometry: whether a roboport is powered or joined is not asked."""
+    if roboports is None:
+        roboports = [e for e in layout.entities.values() if _is_port(cat, e.name)]
+    sq = [(float(p.x), float(p.y), _radius(cat, p.name, "construction_radius"))
+          for p in roboports]
+    return [e for e in sorted(layout.entities.values(), key=lambda e: natural_key(e.key))
+            if not any(_inside(float(e.x), float(e.y), x, y, r) for x, y, r in sq)]
+
+
+def paste_reach(rows, standing, cat):
+    """REACH (2.1.3; ``reach`` until 12-08): of ``rows`` [(key, name, x, y)], what the paste
+    lays, the ones outside every construction area that stands or that the paste's own
+    roboports give it. ``standing``: [(x, y, logistic radius, construction radius)] of the
+    roboports that stand with power. A roboport of the paste gives its construction area once it
+    is inside one that stands (robots build it) and its logistic square meets that network's (it
+    joins it, and its robots work from it), and so on outward. -> the rows out of reach, the
+    paste's roboports among them first."""
     ports, todo = _grow(rows, standing, cat)
     out = [row for row in rows if not _built(ports, float(row[2]), float(row[3]))]
     return sorted(out, key=lambda row: (row not in todo, natural_key(row[0] or "")))
@@ -318,8 +446,8 @@ def _built(ports, x, y):
 
 def _grow(rows, standing, cat):
     """The areas ``standing`` [(x, y, lr, cr)] gives, grown by the roboports among ``rows`` that
-    join it (:func:`reach`): -> ([(x, y, lr, cr)] every roboport that works, [the roboport rows
-    that never join]))."""
+    join it (:func:`paste_reach`): -> ([(x, y, lr, cr)] every roboport that works, [the
+    roboport rows that never join]))."""
     ports = [(float(x), float(y), float(lr), float(cr)) for x, y, lr, cr in standing]
 
     def radii(name):
