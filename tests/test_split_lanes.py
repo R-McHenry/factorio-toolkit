@@ -80,8 +80,10 @@ net fe: fe -> gear
         new, lines, _changed = hands.assign(r.layout, flat, CAT, allow=("inserter",))
         got = {e.attrs["net"]: (e.name, e.attrs.get("filter")) for e in new.entities.values()
                if "inserter" in e.name and e.attrs.get("filter")}
+        # (the sulfur loader is a long hand: a chemical science assembler takes 0.03 sulfur/s,
+        # which a long hand carries, and it stays one: no plain inserter reaches from its tile)
         self.assertEqual(got, {"eng": ("inserter", "engine-unit"),
-                               "sul": ("inserter", "sulfur")})
+                               "sul": ("long-handed-inserter", "sulfur")})
         self.assertNotIn("raised for their filter", lines[0])
 
 
@@ -131,13 +133,17 @@ net fe split: fe -> gear
 
 
 class LongHandTest(unittest.TestCase):
-    def test_a_filtered_load_tries_fast_inserters_first(self):
-        # the chest's west and north sides are free: a fast inserter loads it, never a long one
+    def test_a_filtered_load_is_one_hand_that_carries_the_flow(self):
+        # the chest's west and north sides are free: one hand loads it. The two assemblers take
+        # 0.5 items/s of it together at full speed, which a long hand carries, so the search
+        # prices a long hand against a fast one and the belt between (it was a fast one while
+        # the design asked the end nothing)
         _flat, r = routed(BLUE.format(split=""))
-        names = {e.name for e in r.layout.entities.values()
+        names = [e.name for e in r.layout.entities.values()
                  if e.attrs.get("filter") or e.attrs.get("net") == "blue"
-                 and "inserter" in e.name and abs(e.x - 3.5) + abs(e.y - 3.5) <= 2}
-        self.assertEqual(names, {"fast-inserter"})
+                 and "inserter" in e.name and abs(e.x - 3.5) + abs(e.y - 3.5) <= 2]
+        self.assertEqual(len(names), 1)
+        self.assertIn(names[0], ("fast-inserter", "long-handed-inserter"))
 
     def test_a_plain_or_long_handed_loader_is_filtered(self):
         # every inserter filters (2.x, Rory 11-14), long-handed and plain ones too
@@ -146,7 +152,9 @@ class LongHandTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         ins = next(e for e in r.layout.entities.values() if e.attrs.get("filter"))
         want = ins.attrs["filter"]
-        for name in ("inserter", "burner-inserter"):     # reach 1: same tile, same chest
+        # (the names with the reach of the hand the router laid: same tile, same chest)
+        same = {1: ("inserter", "burner-inserter"), 2: ("long-handed-inserter",)}
+        for name in same[route._REACH.get(ins.name, 1)]:
             ins.name = name
             del ins.attrs["filter"]
             lines = route._filter_loads(flat, r.layout, CAT)

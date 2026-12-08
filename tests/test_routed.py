@@ -15,14 +15,15 @@ REDGREEN = os.path.join(os.path.dirname(__file__), "..", "games", "redgreen")
 #: router lays the chest's link as four fast inserters (3.9.5: links are sized with no stock read,
 #: 9 / 2.5 a hand), and the cables reach each assembler by the row's long-handed inserter (1.2/s),
 #: where an assembler-1 on green circuits at its nominal 0.75 wants 2.25/s
+#: (the ends say so: the ask table asks a machine at full speed unless the end has a rate)
 CIRCUITS = """
 cables = Chest<requester, item=copper-cable, rate=20/s> @(2, 2)
 plates = Chest<requester, item=iron-plate, rate=10/s>   @(2, 6)
 circ   = AsmRow<n=4, recipe=electronic-circuit>         @(8, 2)
 box    = Chest<provider, rate=3/s>                      @(2, 14)
-net cable_in: cables -> circ
-net plate_in: plates -> circ
-net circuits: circ -> box
+net cable_in: cables -> circ rate=2.25/s
+net plate_in: plates -> circ rate=0.75/s
+net circuits: circ rate=0.75/s -> box
 """
 
 

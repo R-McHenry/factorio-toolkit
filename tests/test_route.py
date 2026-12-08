@@ -205,9 +205,10 @@ class SeveralDriversTest(unittest.TestCase):
         self.assertTrue(line.startswith("routed    out: 3 -> 1,"), line)
         rep = connected(self, flat, r)
         self.assertEqual(rep.nets["out"].reached, 3)
-        # one inserter per machine; fast ones (Rory's rule)
-        hands = [e.name for e in carriers(r, "out") if CAT.kind(e.name) == "inserter"]
-        self.assertEqual(hands, ["fast-inserter"] * 4)
+        # fast hands (Rory's rule), one a machine and one into the chest; the stick assembler
+        # makes 4/s at full speed, more than one hand carries, and gets a long one beside it
+        hands = sorted(e.name for e in carriers(r, "out") if CAT.kind(e.name) == "inserter")
+        self.assertEqual(hands, ["fast-inserter"] * 4 + ["long-handed-inserter"])
 
     def test_machine_drivers(self):
         # a requester chest into two rows was a crash (one machine driver, several consumers);
@@ -493,12 +494,12 @@ class PatchTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT, patch=old)
         connected(self, flat, r)                        # every pair joined, no LEAK
         self.assertEqual((r.routed, r.kept, r.again), ([], ["fuel", "ore_"], {}))
-        # all 19 committed carriers of plates stand (100%); the belt's end runs on by 6 belts
-        # to an inserter into a4: 19 of the patched route's 26 carriers are the old ones
+        # all 18 committed carriers of plates stand (100%); the belt's end runs on by 6 belts
+        # to an inserter into a4: 18 of the patched route's 25 carriers are the old ones
         self.assertEqual(standing(r, "plates", old["plates"]), len(old["plates"]))
-        self.assertEqual(r.patched, {"plates": "1 -> 4, a4.in1: ~plates/b15 extended, 6 belts, "
-                                               "1 inserter; 19 of 19 carriers kept"})
-        self.assertEqual(len(carriers(r, "plates")), 26)
+        self.assertEqual(r.patched, {"plates": "1 -> 4, a4.in1: ~plates/b14 extended, 6 belts, "
+                                               "1 inserter; 18 of 18 carriers kept"})
+        self.assertEqual(len(carriers(r, "plates")), 25)
         self.assertIn("patched   plates: 1 -> 4, a4.in1:", r.lines[2])
 
     def test_a_dropped_end_takes_its_branch_up(self):
@@ -508,7 +509,7 @@ class PatchTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT, patch=old)
         connected(self, flat, r)
         self.assertEqual(r.patched["plates"], "1 -> 2, 1 carrier taken up (no end of the net "
-                                              "needs it now); 18 of 19 carriers kept")
+                                              "needs it now); 17 of 18 carriers kept")
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual([k for k, _v in rep.graph.pred.get("a2/m0", ())], [])  # nothing feeds a2
 
@@ -518,7 +519,7 @@ class PatchTest(unittest.TestCase):
         # belt to b (the patcher had no branch to take from a lone hand: the net was laid again
         # whole, with the same carriers). Since target 3 (PLAN-ROUTER step 2, inserter options
         # searched; "Changed 12-06 evening", carriers): the chest's new hand is a long one, priced
-        # against a short one and the belts, so the belt starts a tile further on (16 -> 14
+        # against a short one and the belts, so the belt starts a tile further on (16 -> 14;
         # belts)
         src = ("src = Chest<requester, item=iron-plate, rate=1/s> @(0, 1)\n"
                "a   = Assembler<recipe=iron-gear-wheel>         @(2, 0)\n"
@@ -532,12 +533,13 @@ class PatchTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT, patch=old)
         connected(self, flat, r)
         self.assertEqual((r.routed, r.kept, r.again), ([], ["ga"], {}))
-        self.assertEqual(r.patched["p"], "1 -> 2, b.in1: 14 belts, 2 inserters; 1 of 1 "
+        self.assertEqual(r.patched["p"], "1 -> 2, b.in1: 13 belts, 2 inserters; 1 of 1 "
                                          "carriers kept")
-        self.assertEqual(len(carriers(r, "p")), 17)
-        # the kept hand into a, b's hand off the belt, and the chest's long hand onto it
+        self.assertEqual(len(carriers(r, "p")), 16)
+        # the kept hand into a, b's long hand off the belt (b is asked the chest's 1/s), and the
+        # chest's long hand onto it
         self.assertEqual(sorted(e.name for e in carriers(r, "p") if "inserter" in e.name),
-                         ["fast-inserter", "fast-inserter", "long-handed-inserter"])
+                         ["fast-inserter", "long-handed-inserter", "long-handed-inserter"])
         self.assertEqual([e.name for e in r.layout.entities.values() if e.key == old["p"][0].key],
                          ["fast-inserter"])
 
@@ -555,14 +557,16 @@ class PatchTest(unittest.TestCase):
         connected(self, flat, r)
         self.assertEqual((r.routed, r.kept, r.again, r.failed), ([], ["fuel", "ore_"], {}, {}))
         self.assertRegex(r.patched["plates"], r"^1 -> 4, a4\.in1: a splitter in place of "
-                                              r"~plates/b\d+, \d+ belts, 2 underground ends, 1 "
-                                              r"inserter; 18 of 19 carriers kept$")
+                                              r"~plates/b\d+, \d+ belts, (2 underground ends, )?1 "
+                                              r"inserter; 17 of 18 carriers kept$")
 
     def test_a_hand_alone_off_what_stands(self):
         # 5.0 step 3: a new consumer within a hand's reach of the standing route gets one
         # inserter and no belt, before any splitter: a long hand off a belt three tiles away,
         # and a hand off an underground exit (growth cut a splitter and laid 2 to 8 belts for a
-        # short hand in these, and took a standing belt up)
+        # short hand in these, and took a standing belt up). The new end is asked 1/s, what a
+        # long hand carries (a gear assembler at full speed takes 2/s, and is then given a
+        # branch of its own)
         chest = ("src = Chest<requester, item=iron-plate, rate=2/s> @(0, 10)\n"
                  "a1 = Assembler<recipe=iron-gear-wheel>     @(4, 24)\n"
                  "a2 = Assembler<recipe=iron-gear-wheel>     @(10, 24)\n"
@@ -574,7 +578,7 @@ class PatchTest(unittest.TestCase):
             with self.subTest(at=at):
                 flat, lay = build(chest.replace("a3 = Assembler", "a4 = Assembler<recipe=iron-"
                                                 f"gear-wheel> @({at[0]}, {at[1]})\na3 = Assembler")
-                                  .replace("-> a1, a2, a3", "-> a1, a2, a3, a4"))
+                                  .replace("-> a1, a2, a3", "-> a1, a2, a3, a4 rate=1/s"))
                 r = route.route_layout(flat, lay, CAT, patch=old)
                 connected(self, flat, r)
                 n = len(old["plates"])

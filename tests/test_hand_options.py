@@ -5,7 +5,8 @@ option, which tiles, the near or the far row, which side and which hand type.
 The case is the 11-23 landfill assembler (a 3x3 machine asked for stone at 10/s and more), under
 the hands a force has: Rory's two extremes are a ring of plain inserters on every near tile and
 near hands with long-handed ones among them; with the fast inserter it is a handful of hands.
-The flow is set by the box's ``rate=`` (a landfill assembler takes 50 stone/s at full speed)."""
+The flow is set by the stone chest's ``rate=`` (a landfill assembler takes 50 stone/s at full
+speed, and the ask table asks a machine at full speed capped by what its net supplies)."""
 import os
 import tempfile
 import unittest
@@ -69,7 +70,10 @@ def stock(*names):
 
 
 def routed(src, rate, settings=None, **kw):
-    f = lang.parse(src.replace("RATE", str(rate)), "t.fk")
+    # the stone chest supplies what RATE landfill takes (50 stone each): the table asks a
+    # machine at full speed, capped by what its net's drivers supply (SPEC A2, P1)
+    f = lang.parse(src.replace("rate=60", f"rate={50 * rate:g}").replace("RATE", str(rate)),
+                   "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
     # 5.0 step 7: the hand settings are the build ladder's ``hands`` (``route_layout(ladders=)``)
@@ -401,7 +405,7 @@ class HoweverWrittenTest(_Fresh):
 
         def spy(cat, net, key, side, rect=None, **k):
             out = real(cat, net, key, side, rect, **k)
-            seen[(net, key, side)] = (out[3], [o.hands for o in out[0]])
+            seen[(net, key, side)] = (round(out[3], 6), [o.hands for o in out[0]])
             return out
         for rate, kw in ((0.2, {}), (0.2, {"hand": "inserter"}), (0.24, {"hand": "inserter"}),
                          (1, {})):
@@ -439,7 +443,7 @@ class HoweverWrittenTest(_Fresh):
 
         def spy(cat, net, key, side, rect=None, **k):
             out = real(cat, net, key, side, rect, **k)
-            seen[(net, key, side)] = (out[3], [o.hands for o in out[0]])
+            seen[(net, key, side)] = (round(out[3], 6), [o.hands for o in out[0]])
             return out
         with mock.patch.object(route, "_end_options", spy):
             _f1, one = routed(ONE, 0.2)

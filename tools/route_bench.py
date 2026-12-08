@@ -77,9 +77,9 @@ net a: src -> dst
 """),
     Job("fan_out", "fan-out 1->3", 3, """
 src = Chest<requester, item=iron-plate, rate=6/s> @(0, 6)
-b1  = Chest<provider> @(14, 0)
-b2  = Chest<provider> @(14, 6)
-b3  = Chest<provider> @(14, 12)
+b1  = Chest<provider, rate=2/s> @(14, 0)
+b2  = Chest<provider, rate=2/s> @(14, 6)
+b3  = Chest<provider, rate=2/s> @(14, 12)
 net a: src -> b1, b2, b3
 """),
     Job("many_to_one", "many-to-one 3->1", 3, """
@@ -363,7 +363,7 @@ net a: src -> dst
 """, bounds=(0, 0, 20, 12)),
     Job("corridor_bound", "32/s through a one-tile gap in a wall 8 thick (design: corridor)",
         5, "".join(f"s{i} = Chest<requester, item=iron-plate, rate=8/s> @(1, {y})\n"
-                   f"d{i} = Chest<provider> @(27, {y})\n" for i, y in enumerate((2, 5, 9, 12)))
+                   f"d{i} = Chest<provider, rate=8/s> @(27, {y})\n" for i, y in enumerate((2, 5, 9, 12)))
         + "".join(f"w{x}_{y} = Chest<storage> @({x}, {y})\n"
                   for x in range(11, 19) for y in range(16) if y != 7)
         + "net a: s0, s1, s2, s3 -> d0, d1, d2, d3\n", bounds=(0, 0, 30, 16)),

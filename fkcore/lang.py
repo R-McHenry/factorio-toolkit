@@ -263,6 +263,11 @@ class Ref:
     parts: list          # ["mall", "belts"]
     star: bool           # X.* : X's free endpoints
     line: int
+    #: SPEC A5, A6: what the designer wrote on this end of a net (`gears rate=2/s`,
+    #: `mall intermittent`): the figure of each end the ref names, items a second; or connected
+    #: and owed no rate
+    rate: float | None = None
+    intermittent: bool = False
 
     def __str__(self):
         out = ""
@@ -483,6 +488,7 @@ class Port:
     line: int
     lane: str | None = None    # "L" | "R" of a one-lane port, or None
     right: list | None = None  # the right lane's items: the port is the pair ``A | B``
+    rate: float | None = None  # SPEC A5, `rate=RATE`: what crosses the boundary, of each item
 
     @property
     def all_items(self):
@@ -835,7 +841,17 @@ class _P:
         if right is not None and lane is not None:
             self.err(f"port {name}: a pair is both lanes, so drop the {lane} and place it at "
                      f"{text[0]}{rest}", tok)
-        return Port(name, direction, left, text[0], int(rest) if rest else None, line, lane, right)
+        rate = None
+        if (self.peek().text == "rate" and self.peek().line == tok.line
+                and self.peek(1).text == "="):
+            # SPEC A5: what crosses the boundary here, of each item the port carries
+            at = self.next()
+            self.next()
+            rate = float(self.rate())
+            if rate <= 0:
+                self.err(f"port {name} rate={rate:g}: a port's rate is above zero", at)
+        return Port(name, direction, left, text[0], int(rest) if rest else None, line, lane, right,
+                    rate)
 
     def stack_pairs(self):
         """``stack NEAR -> FAR[, NEAR -> FAR ...]`` (2.0.48, Rory 2026-10-26): the module is a cell
@@ -1117,12 +1133,34 @@ class _P:
         self.expect("]")
         return f"[{k}]"
 
-    def refs(self):
-        out = [self.ref()]
+    def refs(self, ends=False):
+        """Refs with commas between. ``ends``: a net's ends, each with what the designer wrote on
+        it (SPEC A5, A6), on the ref's own line: ``rate=RATE`` or ``intermittent``."""
+        out = [self.end_words(self.ref()) if ends else self.ref()]
         while self.peek().text == "," and self.peek(1).kind == "word" and self.peek(2).text != "=":
             self.next()
-            out.append(self.ref())
+            out.append(self.end_words(self.ref()) if ends else self.ref())
         return out
+
+    def end_words(self, ref):
+        while self.peek().kind == "word" and self.peek().line == self.t[self.i - 1].line:
+            tok = self.peek()
+            if tok.text == "rate" and self.peek(1).text == "=":
+                self.next()
+                self.next()
+                ref.rate = float(self.rate())
+                if ref.rate <= 0:
+                    self.err(f"{ref} rate={ref.rate:g}: an end's rate is above zero; an end that "
+                             "is connected and owed no rate is `intermittent`", tok)
+            elif tok.text == "intermittent":
+                self.next()
+                ref.intermittent = True
+            else:
+                break
+        if ref.rate is not None and ref.intermittent:
+            self.err(f"{ref}: rate= says what the end is owed and intermittent that it is owed "
+                     "none: write one of them")
+        return ref
 
     def net(self):
         line = self.expect("net").line
@@ -1201,11 +1239,16 @@ class _P:
             if not why:
                 self.err("limited \"\": say what limits the net, or write a bare limited", tok)
         self.expect(":")
-        stages = [self.refs()]
+        stages = [self.refs(ends=True)]
         self.expect("->")
-        stages.append(self.refs())
+        stages.append(self.refs(ends=True))
         while self.accept("->"):
-            stages.append(self.refs())
+            stages.append(self.refs(ends=True))
+        for stage in stages[1:-1]:
+            for r in stage:
+                if r.rate is not None or r.intermittent:
+                    self.err(f"net {name}: {r} is a piece the net goes through, not an end: "
+                             "rate= and intermittent go on the net's drivers and consumers")
         when = self.cond() if self.accept("when") else None
         regions = []
         while self.peek().text in ("within", "avoid") and self.peek().kind == "word" \

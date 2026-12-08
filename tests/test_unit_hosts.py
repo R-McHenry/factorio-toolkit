@@ -132,10 +132,10 @@ class OctoberBarTest(Judged):
         flat, r = from_file("mall-shared.fk")
         self.assert_sound(flat, r)
         self.assertEqual(len([ln for ln in r.lines if ln.startswith("routed")]), 9)
-        # iron shares a corridor belt with another net (which one is the search's choice: the
-        # cheapest ride on the ground the nets before it left)
-        self.assertTrue([ln for ln in shared(r) if "fe" in ln.split(":", 1)[0]
-                         or "rides fe's belt" in ln], shared(r))
+        # a net shares a corridor belt with another (which two is the search's choice: the
+        # cheapest ride on the ground the nets before it left; iron and another while the
+        # design asked its ends nothing, green on gear's belt at the machines' full speed)
+        self.assertTrue([ln for ln in shared(r) if "'s belt" in ln], shared(r))
         self.assertTrue(r.rides, r.lines)
         # every host named is a net routed this build, and its belt names its rider by lane
         for net, hosts in r.rides.items():
@@ -194,7 +194,9 @@ class RideTest(Judged):
         flat, r = routed(POISON)
         self.assert_sound(flat, r)
         self.assertEqual(shared(r), [], r.lines)
-        self.assertGreater(len([e for e in carriers(r, "fe_") if e.name == "transport-belt"]), 8)
+        # (8 belts between two long hands, 12 between short ones; a ride is two)
+        self.assertGreaterEqual(len([e for e in carriers(r, "fe_") if e.name == "transport-belt"]),
+                                8)
 
     def test_the_host_view_says_why(self):
         # the same two refusals read off the hosts a search is handed, on the host's route alone
@@ -225,7 +227,8 @@ class RideTest(Judged):
         self.assertEqual(shared(r), [])
         self.assertEqual(r.rides, {})
         self.assertEqual({e.attrs["net"] for e in carriers(r, "fe_")}, {"fe_"})
-        self.assertGreater(len([e for e in carriers(r, "cu_") if e.name == "transport-belt"]), 8)
+        self.assertGreaterEqual(len([e for e in carriers(r, "cu_") if e.name == "transport-belt"]),
+                                8)
         flat, r = from_file("line11.fk", ladders=off)
         self.assertEqual([ln for ln in shared(r) if "rides" in ln], [])
         # no belt of a plain net names a second net

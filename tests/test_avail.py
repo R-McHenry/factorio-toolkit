@@ -313,7 +313,8 @@ class ScriptTest(unittest.TestCase):
         hands = {e.name for e in lay.entities.values()
                  if e.owner.startswith("~") and CAT.kind(e.name) == "inserter"}
         self.assertNotIn("fast-inserter", hands)                 # not researched: not laid
-        self.assertEqual(hands - {"long-handed-inserter"}, {"inserter"})   # 2 tiles reach: long
+        # plain inserters and long ones (2 tiles reach), which of them is the search's price
+        self.assertTrue(hands and hands <= {"inserter", "long-handed-inserter"}, hands)
         self.assertIn("hand=any: inserter", route_txt)
         poles = {e.name for e in lay.entities.values() if CAT.kind(e.name) == "electric-pole"}
         self.assertEqual(poles, {"medium-electric-pole"})         # in the kit

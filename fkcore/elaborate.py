@@ -114,6 +114,11 @@ class FlatNet:
     hold: bool = False
     #: 5.0 (PLAN-ROUTER D4), `net NAME straight:` its route has no turn (route.STRAIGHT_NET)
     straight: bool = False
+    #: SPEC A5, A6: what the designer wrote on the net's ends. ``stated`` {(role, key, item):
+    #: items a second} from `REF rate=RATE`; ``intermittent`` {(role, key, item)} from
+    #: `REF intermittent`. ``steps.asks`` reads them; nothing else does yet.
+    stated: dict = field(default_factory=dict)
+    intermittent: set = field(default_factory=set)
 
     @property
     def sushi(self):
@@ -202,6 +207,7 @@ class PortInst:
     right: list | None = None  # the right lane's items: the port is the pair `A | B`
     inout: bool = False  # 3.0: declared inout, ``dir`` the way its nets run (_settle_inout)
     shape: list | None = None  # 41-hull: the module's frame as a polygon, None for a box
+    rate: float | None = None  # SPEC A5: `rate=` on the port, what crosses the boundary
 
     @property
     def all_items(self):
@@ -830,7 +836,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
                                    side=p.side, pos=p.pos, scope=prefix, module=mod.name,
                                    size=mod.size, line=p.line, src=src, lane=p.lane,
                                    right=None if p.right is None else list(p.right),
-                                   shape=_module_shape(flat, mod, src))
+                                   shape=_module_shape(flat, mod, src),
+                                   rate=getattr(p, "rate", None))
         # a conduit: makes and takes every item on either lane at no rate of its own (rates._pools
         # joins the two nets that name it into one pool), so a crossing net meets itself here
         flat.machines[key] = Machine(key, prefix, "Port", "pipe" if fluid else "transport-belt",
@@ -1528,7 +1535,8 @@ def _stars(flat, ref, scope, src, what):
                                        "Stack: [*] names every cell of a Stack")
     out = []
     for k in range(flat.stacks[node.path][1]):
-        one = lang.Ref(ref.parts[:i] + [f"[{k}]"] + ref.parts[i + 1:], ref.star, ref.line)
+        one = lang.Ref(ref.parts[:i] + [f"[{k}]"] + ref.parts[i + 1:], ref.star, ref.line,
+                       getattr(ref, "rate", None), getattr(ref, "intermittent", False))
         out += [(k, r) for _k, r in (_stars(flat, one, scope, src, what) or [(k, one)])]
     return out
 
@@ -1790,6 +1798,8 @@ def _each_nets(flat, net, scope, src):
                                                "cell k with cell k, so each ref is X[*].P or names "
                                                "a list of ports (a sealed module's)")
             rows.append((side, ref, [_KeyRef(ref.parts + [flat.ports[k].name], False, ref.line,
+                                             getattr(ref, "rate", None),
+                                             getattr(ref, "intermittent", False),
                                              key=k) for k in keys]))
             counts.append((str(ref), len(keys), "ports"))
     if len({n for _r, n, _w in counts}) > 1:
@@ -2523,7 +2533,14 @@ def _resolve_nets(flat, cat):
 
     for name, p in pending:
         work[name] = {"items": list(p.net.items) if p.net.items else _fluids_taken(flat, p, cat),
-                      "drivers": [], "consumers": []}
+                      "drivers": [], "consumers": [], "stated": {}, "intermittent": set()}
+
+    def written(w, ref, role, key, item):
+        """What the designer wrote on the end ``ref`` (SPEC A5, A6), for each end it names."""
+        if getattr(ref, "rate", None) is not None:
+            w["stated"][(role, key, item)] = ref.rate
+        if getattr(ref, "intermittent", False):
+            w["intermittent"].add((role, key, item))
     _buffer_items(flat, pending, cat)
 
     def add_drivers(name, p, ref, free_only):
@@ -2550,6 +2567,7 @@ def _resolve_nets(flat, cat):
                 if (key, item) in w["drivers"]:
                     continue
                 w["drivers"].append((key, item))
+                written(w, ref, "driver", key, item)
                 out_hold.setdefault((key, item), []).append(name)
                 added += 1
         if not added:
@@ -2588,6 +2606,7 @@ def _resolve_nets(flat, cat):
                 if (key, item) in w["consumers"]:
                     continue
                 w["consumers"].append((key, item))
+                written(w, ref, "consumer", key, item)
                 in_hold.setdefault((key, item), []).append(name)
                 added += 1
         if not added:
@@ -2639,7 +2658,8 @@ def _resolve_nets(flat, cat):
                                   mode=getattr(p.net, "mode", None),
                                   level=getattr(p.net, "level", "belt"),
                                   hold=getattr(p.net, "hold", False),
-                                  straight=getattr(p.net, "straight", False))
+                                  straight=getattr(p.net, "straight", False),
+                                  stated=w["stated"], intermittent=w["intermittent"])
     flat._out_hold, flat._in_hold = out_hold, in_hold
     _settle_inout(flat)
 

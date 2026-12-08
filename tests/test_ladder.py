@@ -275,13 +275,23 @@ GLASS = "".join(f"p{i} = Chest<requester, item=iron-plate, rate=2/s> @(0, {2 * i
     + "net plates: " + ", ".join(f"p{i}" for i in range(10)) + " -> " \
     + ", ".join(f"c{i}" for i in range(10)) + "\n"
 #: the 11-23 landfill assembler (tests/test_hand_options.py): stone at 9.4/s into a 3x3 machine
-STONE = """
-q = Chest<requester, item=stone, rate=60> @(2, 11)
+_STONE = """
+q = Chest<requester, item=stone, rate=STONE> @(2, 11)
 a = Assembler<recipe=landfill> @(14, 10)
-b = Chest<provider, rate=0.188> @(27, 11)
+b = Chest<provider, rate=RATE> @(27, 11)
 net st: q -> a
 net lf: a -> b
 """
+
+
+def stone(rate):
+    """The landfill assembler asked for ``rate`` landfill a second, 50 stone each: the stone
+    chest supplies that much (the ask table asks a machine at full speed, 50 stone/s, capped
+    by what its net's drivers supply: SPEC A2, P1)."""
+    return _STONE.replace("STONE", f"{50 * float(rate):g}").replace("RATE", str(rate))
+
+
+STONE = stone("0.188")
 
 
 def routed(src, lad=None, **kw):
@@ -462,7 +472,7 @@ class ModesTest(_Fresh):
         # a chest asked for 12/s through plain inserters: four near tiles and the far row carry
         # 7/s at most, and the unit judge (which knows the hand the design pinned) says the
         # design binds; no rung is tried
-        _flat, r = routed(STONE.replace("0.188", "0.24"), hand="inserter")
+        _flat, r = routed(stone("0.24"), hand="inserter")
         s = self.root(r)
         self.assertEqual((s.net, s.reason, s.by), ("st", "design", "sink"))
         self.assertEqual(s.stop, "")
@@ -482,7 +492,7 @@ class KeptTest(_Fresh):
         return mock.patch.object(route, "_sizing", low)
 
     def test_rung_one_lays_the_hands_the_judge_asks_for(self):
-        src = STONE.replace("0.188", "0.1")          # 5/s of stone: two fast hands an end
+        src = stone("0.1")          # 5/s of stone: two fast hands an end
         with self.under():
             flat, r = routed(src)
             _f, r0 = routed(src, Ladder(effort=0))
@@ -500,7 +510,7 @@ class KeptTest(_Fresh):
         self.assertEqual(rep.leaks, [])
 
     def test_the_climb_is_the_same_every_run(self):
-        src = STONE.replace("0.188", "0.1")
+        src = stone("0.1")
         with self.under():
             _f, a = routed(src)
             _f, b = routed(src)

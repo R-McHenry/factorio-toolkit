@@ -25,7 +25,9 @@ def game(case, first=False):
     d = tempfile.mkdtemp(prefix="fk-bg-")
     case.addCleanup(shutil.rmtree, d, True)
     root = os.path.join(d, "nauvis")
-    shutil.copytree(os.path.join(ROOT, "games", "nauvis"), root)
+    # games/nauvis as committed: a build run there leaves out/, which is not the copy's
+    shutil.copytree(os.path.join(ROOT, "games", "nauvis"), root,
+                    ignore=shutil.ignore_patterns("out"))
     for name in os.listdir(root) if first else ():
         if name.endswith(".fkp"):
             os.remove(os.path.join(root, name))
@@ -120,12 +122,12 @@ class StopTest(unittest.TestCase):
 
     def test_a_stop_is_taken_between_two_nets(self):
         root, fkb = game(self, first=True)
-        w = StopAt(root, net=6)
+        w = StopAt(root, net=11)            # boot's three nets say eight lines (two passes)
         code, ctx = build(fkb, w)
         self.assertEqual(code, flow.STOPPED)
         self.assertIn("stopped on request at line 10 (route): between nets (main: route:",
                       w.said[-1])
-        self.assertEqual(background.state(root)["nets"], 6)
+        self.assertEqual(background.state(root)["nets"], 11)
         # the nets routed before the stop keep their files; the layout was not written
         self.assertEqual(len(os.listdir(os.path.join(root, "out", "design", "boot", "nets"))), 3)
         self.assertIn("not run: the build stopped on request", read(root, "write_layout.txt"))
@@ -175,6 +177,17 @@ class StopTest(unittest.TestCase):
 
 class ProcessTest(unittest.TestCase):
     """SPEC B6: ``fk build`` runs a script in the background."""
+
+    def tearDown(self):
+        # a build started here is ended and waited for before the test's folder goes
+        for p in background._started:
+            if isinstance(p, subprocess.Popen) and p.poll() is None:
+                try:
+                    p.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                    p.wait()
+        del background._started[:]
 
     def quiet(self, argv):
         out = io.StringIO()

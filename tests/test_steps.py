@@ -283,43 +283,66 @@ class FindingsAreData(unittest.TestCase):
         self.assertIs(flow.FlowError, steps.StepError)
 
 
-class AskTable(unittest.TestCase):
-    """SPEC A3 (the table's shape only, for now): a figure for each end and a total for each
-    net. The figures are the router's own of today (docs/STEP-DATA.md, asks)."""
-
+class _Asks(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="fksteps-")
         self.addCleanup(shutil.rmtree, self.dir, True)
-        path = os.path.join(self.dir, "t.fk")
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"
-                     "g1 = AsmRow<n=1, recipe=iron-gear-wheel> @(8, 0)\n"
-                     "g2 = AsmRow<n=1, recipe=iron-gear-wheel> @(8, 8)\n"
-                     "out = Chest<provider> @(18, 4)\n"
-                     "net fe: src -> g1, g2\nnet g: g1, g2 -> out\n")
-        self.mods = [steps.Module("t", "t", path)]
-        self.flat = steps.elaborate(self.mods, CAT).flats["t"]
+        self.flat = self.read(
+            "src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"
+            "g1 = AsmRow<n=1, recipe=iron-gear-wheel> @(8, 0)\n"
+            "g2 = AsmRow<n=1, recipe=iron-gear-wheel> @(8, 8)\n"
+            "out = Chest<provider> @(18, 4)\n"
+            "net fe: src -> g1, g2\nnet g: g1, g2 -> out\n")
 
-    def test_a_row_for_each_end_and_a_total_for_each_net(self):
-        t = steps.asks(self.flat, CAT)
+    def read(self, text, name="t"):
+        path = os.path.join(self.dir, f"{name}.fk")
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        return steps.elaborate([steps.Module(name, name, path)], CAT).flats[name]
+
+    def table(self, text):
+        return steps.asks(self.read(text), CAT)
+
+    def figures(self, t, net):
+        return {(r.end, r.role): (None if r.rate is None else round(r.rate, 6), r.basis)
+                for r in t.of(net)}
+
+    def shape(self, flat, t, where=""):
         ends = {(r.net, r.end, r.role, r.item) for r in t.rows}
         want = set()
-        for name, net in self.flat.nets.items():
+        for name, net in flat.nets.items():
             want |= {(name, k, "driver", i) for k, i in net.drivers}
             want |= {(name, k, "consumer", i) for k, i in net.consumers}
-        self.assertEqual(ends, want)
-        self.assertEqual(len(t.rows), len(ends))
-        self.assertEqual(set(t.nets), set(self.flat.nets))
+        self.assertEqual(ends, want, where)
+        self.assertEqual(len(t.rows), len(ends), where)
+        self.assertEqual(set(t.nets), set(flat.nets), where)
         for name, tot in t.nets.items():
             put = [r.rate for r in t.of(name) if r.role == "driver" and r.rate is not None]
             take = [r.rate for r in t.of(name) if r.role == "consumer" and r.rate is not None]
             known = [sum(v) for v in (put, take) if v]
-            self.assertEqual(tot.total, min(known) if known else None, name)
+            self.assertEqual(tot.total, min(known) if known else None, (where, name))
+            # an end is owed a rate only with an end across the net that is
+            self.assertEqual(bool(put), bool(take), (where, name))
         for r in t.rows:
-            self.assertIn(r.basis, steps.ASK_BASES)
-            self.assertEqual(r.rate is None, r.basis == "none", r)
-            self.assertEqual(r.stated, r.basis == "stated", r)
-            self.assertFalse(r.intermittent)
+            self.assertIn(r.basis, steps.ASK_BASES, where)
+            # SPEC A6: a figure above zero for every end, or the end is intermittent
+            self.assertEqual(r.rate is None, r.intermittent, (where, r))
+            self.assertEqual(r.intermittent, r.basis in steps.ASK_IDLE, (where, r))
+            if r.rate is not None:
+                self.assertGreater(r.rate, 0, (where, r))
+                self.assertLess(r.rate, 1e9, (where, r))
+                if r.own is not None:
+                    self.assertLessEqual(r.rate, r.own, (where, r))
+
+
+class AskTable(_Asks):
+    """SPEC A3 (the table's shape: a figure for each end and a total for each net; that the
+    router builds to it and the judge grades against it is not held yet,
+    docs/notes-spec-steps.md)."""
+
+    def test_a_row_for_each_end_and_a_total_for_each_net(self):
+        t = steps.asks(self.flat, CAT)
+        self.shape(self.flat, t)
         src = t.end("fe", "src/c0", "driver")
         self.assertTrue(src.stated)
         self.assertEqual((src.item, src.kind, src.lane), ("iron-plate", "holder", None))
@@ -328,67 +351,217 @@ class AskTable(unittest.TestCase):
         self.assertEqual(len(take), 2)
         self.assertEqual({r.basis for r in take}, {"recipe"})
         self.assertAlmostEqual(sum(r.rate for r in take), t.nets["fe"].demand)
-        self.assertGreater(t.nets["fe"].demand, 0)
-        self.assertEqual(t.end("g", "out", "consumer").basis, "sole")
         self.assertEqual(steps.ASK_TOLERANCE, 0.99)
-
-    def test_an_unrated_consumer_sharing_its_net_is_marked_and_found(self):
-        path = os.path.join(self.dir, "u.fk")
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"
-                     "g1 = AsmRow<n=2, recipe=iron-gear-wheel> @(8, 0)\n"
-                     "a = Chest<provider> @(18, 0)\nb = Chest<provider> @(18, 6)\n"
-                     "c = Chest<provider, rate=0.5/s> @(18, 12)\n"
-                     "net fe: src -> g1\nnet g: g1 -> a, b, c\n")
-        flat = steps.elaborate([steps.Module("u", "u", path)], CAT).flats["u"]
-        t = steps.asks(flat, CAT)
-        self.assertEqual({r.end.split("/")[0]: r.basis for r in t.of("g") if r.role == "consumer"},
-                         {"a": "share", "b": "share", "c": "stated"})
-        self.assertEqual(sorted(c.code for c in t.checks), ["unrated-end"] * 2)
-        self.assertIn("write rate= or intermittent", t.checks[0].msg)
-
-    def test_the_figures_are_the_ones_the_router_routes_with(self):
-        lay = steps.place({"t": self.flat}, self.mods, CAT).layouts["t"]
-        r = steps.route(self.flat, lay, CAT)
-        need = r.sizing["need"]
-        self.assertTrue(need)
-        self.assertEqual(_summed(steps.asks(self.flat, CAT)), _rounded(need))
+        # as a router's sizing reads it: an end's items summed, intermittent ends left out
+        need = steps.need_of(t)
+        self.assertEqual(need[("fe", "src/c0", "out")], src.rate)
+        self.assertEqual(len(need), sum(1 for r in t.rows if r.rate is not None))
 
     def test_and_so_in_every_example(self):
-        # SPEC A3: the router's sizing (route._sizing) is this table, an end's items summed
-        # (steps.need_of), and ports are rows
-        from fkcore import route
         here = os.path.join(ROOT, "agent", "docs", "examples")
-        seen = ports = 0
+        seen = ports = owed = 0
         for f in sorted(os.listdir(here)):
             if not f.endswith(".fk"):
                 continue
             net = steps.elaborate([steps.Module(f[:-3], f[:-3], os.path.join(here, f))], CAT)
             for flat in net.flats.values():
-                need, _hand = route._sizing(flat, CAT, ctx=route.RouteCtx())
                 t = steps.asks(flat, CAT)
-                self.assertEqual(steps.need_of(t), need, f)
-                self.assertEqual(_summed(t), _rounded(need), f)
+                self.shape(flat, t, f)
                 seen += len(t.rows)
+                owed += sum(1 for r in t.rows if r.rate is not None)
                 ports += sum(1 for r in t.rows if r.kind == "port")
-                self.assertEqual({r.end for r in t.rows if r.kind == "port"},
-                                 {k for n in flat.nets.values()
-                                  for k, _i in n.drivers + n.consumers if k in flat.ports}, f)
-        self.assertGreater(seen, 200)
-        self.assertGreater(ports, 0)
+                self.assertEqual({c.code for c in t.checks} - {"unrated-end", "unrated-net"},
+                                 set(), f)
+        self.assertGreater(seen, 3000)
+        self.assertGreater(owed, 2000)
+        self.assertGreater(ports, 500)
+
+    def test_a_build_works_it_before_it_routes_and_keeps_it(self):
+        """SPEC A3: computed once, before routing, and stored."""
+        d = game("smelting", "26x26")
+        self.addCleanup(shutil.rmtree, d, True)
+        fkb = os.path.join(d, "nauvis.build.fkb")
+        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(SCRIPT.replace("size\n", "size\nasks\n"))
+        code, ctx = flow.run(fkb, None, None, CAT, echo=lambda s: None)
+        self.assertEqual(code, 0)
+        t = ctx.asks["smelting"]
+        flat = ctx.flats["smelting"]
+        self.shape(flat, t)
+        self.assertEqual([(r.net, r.end, r.rate) for r in t.rows],
+                         [(r.net, r.end, r.rate) for r in steps.asks(flat, CAT).rows])
+        with open(os.path.join(d, "out", "asks.txt"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("smelting: ", text)
+        self.assertIn(t.lines[1], text)
+        # the same script as calls: b.asks() between size and place
+        from fkcore import script
+        with open(fkb, encoding="utf-8") as fh:
+            self.assertIn("b.asks()", script.to_python(fh.read(), fkb))
 
 
-def _rounded(need):
-    return {k: round(v, 9) for k, v in need.items()}
+class AsksAtNominalSpeed(_Asks):
+    """SPEC A2: asks are taken at nominal machine speed, times duty= where it is written."""
+
+    def test_a_machine_whose_supply_is_short_or_missing_is_asked_as_if_it_ran(self):
+        # the gear machine needs 2 plates/s and makes 1 gear/s; the chest brings a tenth of that
+        t = self.table("src = Chest<requester, item=iron-plate, rate=0.2/s> @(0, 0)\n"
+                       "g = AsmRow<n=1, recipe=iron-gear-wheel, machine=assembling-machine-2> "
+                       "@(8, 0)\n"
+                       "out = Chest<provider, rate=5/s> @(18, 4)\n"
+                       "net fe: src -> g\nnet gw: g -> out\n")
+        make = t.end("gw", "g", "driver")
+        # the gears' net is asked at what the machine makes at full speed, not at the tenth the
+        # plates allow (the rate model's utilisation)
+        self.assertEqual((make.basis, round(make.own, 6)), ("recipe", round(make.rate, 6)))
+        self.assertAlmostEqual(make.rate / t.end("fe", "g", "consumer").own, 0.5)
+        self.assertAlmostEqual(t.end("fe", "g", "consumer").rate, 0.2)     # P1: the supply
+        self.assertAlmostEqual(t.nets["gw"].total, make.rate)
+
+    def test_duty_scales_the_ask(self):
+        text = ("src = Chest<requester, item=iron-plate, rate=9/s> @(0, 0)\n"
+                "g = AsmRow<n=1, recipe=iron-gear-wheel%s> @(8, 0)\n"
+                "out = Chest<provider> @(18, 4)\nnet fe: src -> g\nnet gw: g -> out\n")
+        full, half = self.table(text % ""), self.table(text % ", duty=0.5")
+        for net in ("fe", "gw"):
+            role = "consumer" if net == "fe" else "driver"
+            self.assertAlmostEqual(half.end(net, "g", role).rate,
+                                   full.end(net, "g", role).rate / 2)
 
 
-def _summed(table):
-    got = {}
-    for x in table.rows:
-        if x.rate is not None:
-            k = (x.net, x.end, "out" if x.role == "driver" else "in")
-            got[k] = got.get(k, 0.0) + x.rate
-    return _rounded(got)
+class RateOnAnyEnd(_Asks):
+    """SPEC A5: a designer may write ``rate=`` on any end."""
+
+    BASE = ("src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"
+            "g = AsmRow<n=2, recipe=iron-gear-wheel> @(8, 0)\n"
+            "out = Chest<provider> @(18, 4)\n")
+
+    def test_on_a_consumer_it_is_the_ends_figure(self):
+        t = self.table(self.BASE + "net fe: src -> g rate=0.5/s\nnet gw: g -> out rate=30/min\n")
+        for r in t.of("fe"):
+            if r.role == "consumer":
+                self.assertEqual((r.rate, r.own, r.basis, r.stated), (0.5, 0.5, "stated", True))
+        self.assertEqual(t.nets["fe"].total, 1.0)
+        out = t.end("gw", "out", "consumer")
+        self.assertEqual((out.rate, out.basis), (0.5, "stated"))
+        self.assertEqual(t.nets["gw"].total, 0.5)
+        # the drivers: each can be asked the whole need, there is no split between them
+        self.assertEqual({r.rate for r in t.of("gw") if r.role == "driver"}, {0.5})
+
+    def test_on_a_driver_it_is_what_the_end_supplies(self):
+        t = self.table(self.BASE + "net fe: src rate=1/s -> g\nnet gw: g rate=0.25/s -> out\n")
+        src = t.end("fe", "src", "driver")
+        self.assertEqual((src.rate, src.own, src.basis), (1.0, 1.0, "stated"))  # over the chest's
+        self.assertEqual({r.rate for r in t.of("fe") if r.role == "consumer"}, {1.0})
+        self.assertEqual(t.nets["gw"].total, 0.5)
+        self.assertEqual(t.end("gw", "out", "consumer").rate, 0.5)       # the sole chest: supply
+
+    PORTS = ("module Cell size 12x6 {\n"
+             "  port i : in iron-plate @w2%s\n"
+             "  port o : out iron-gear-wheel @e2%s\n"
+             "  a = Assembler<recipe=iron-gear-wheel> @(4, 1)\n"
+             "  net p: i -> a\n  net q: a -> o\n}\n"
+             "src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"
+             "c = Cell<> @(6, 0)\n"
+             "out = Chest<provider> @(24, 2)\n"
+             "net fe: src -> c.i%s\nnet gw: c.o -> out\n")
+
+    def test_on_a_port_it_is_what_crosses_the_boundary(self):
+        t = self.table(self.PORTS % (" rate=0.6/s", " rate=0.2/s", ""))
+        for net, end, role in (("fe", "c/i", "consumer"), ("c/p", "c/i", "driver"),
+                               ("c/q", "c/o", "consumer"), ("gw", "c/o", "driver")):
+            r = t.end(net, end, role)
+            self.assertEqual((r.kind, r.basis, r.stated, r.own),
+                             ("port", "stated", True, 0.6 if end == "c/i" else 0.2), (net, end))
+        self.assertEqual(t.nets["fe"].total, 0.6)
+        self.assertEqual(t.nets["gw"].total, 0.2)
+        self.assertEqual(t.end("gw", "out", "consumer").rate, 0.2)
+        # the figure on the end, in the net's line, is that end's alone: the port's two sides
+        # may differ and nothing reconciles them
+        t = self.table(self.PORTS % (" rate=0.6/s", "", " rate=0.3/s"))
+        self.assertEqual(t.end("fe", "c/i", "consumer").rate, 0.3)
+        self.assertEqual(t.end("c/p", "c/i", "driver").own, 0.6)
+        self.assertEqual(t.checks, [])
+
+    def test_a_port_with_no_rate_takes_its_figure_from_the_net(self):
+        t = self.table(self.PORTS % ("", "", ""))
+        need = t.end("c/p", "c/a", "consumer")
+        self.assertEqual(need.basis, "recipe")
+        got = self.figures(t, "fe")
+        # outside, the port needs what the machine behind it needs; inside, it brings that
+        self.assertEqual(got[("c/i", "consumer")], (round(need.rate, 6), "net"))
+        self.assertEqual(self.figures(t, "c/p")[("c/i", "driver")], (round(need.rate, 6), "net"))
+        make = t.end("c/q", "c/a", "driver").rate
+        self.assertEqual(self.figures(t, "gw"),
+                         {("c/o", "driver"): (round(make, 6), "net"),
+                          ("out/c0", "consumer"): (round(make, 6), "net")})
+
+    def test_the_words_are_checked_where_they_are_written(self):
+        for line, want in (("net fe: src -> g rate=0/s", "above zero"),
+                           ("net fe: src -> g rate=1/s intermittent", "write one of them"),
+                           ("net fe: src rate=1/s intermittent -> g", "write one of them")):
+            path = os.path.join(self.dir, "bad.fk")
+            with open(path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(self.BASE + line + "\nnet gw: g -> out\n")
+            net = steps.elaborate([steps.Module("bad", "bad", path)], CAT)
+            self.assertIn(want, " ".join(str(c) for c in net.checks))
+
+
+class EveryEndHasAFigure(_Asks):
+    """SPEC A6: every end has a figure, written or derived by policy, unless the designer marks
+    it ``intermittent``; SPEC A9: an unrated consumer that shares its net is reported and
+    treated as intermittent."""
+
+    BASE = ("src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"
+            "g = AsmRow<n=1, recipe=iron-gear-wheel> @(8, 0)\n"
+            "a = Chest<provider> @(18, 0)\nb = Chest<provider> @(18, 6)\n"
+            "c = Chest<provider, rate=0.25/s> @(18, 12)\nnet fe: src -> g\n")
+
+    def test_an_intermittent_end_is_owed_connection_only(self):
+        t = self.table(self.BASE + "net gw: g -> a intermittent, c\n")
+        a = t.end("gw", "a", "consumer")
+        self.assertEqual((a.rate, a.intermittent, a.stated, a.basis),
+                         (None, True, True, "intermittent"))
+        # the other ends' figures are worked with it not drawing
+        self.assertEqual(t.end("gw", "c", "consumer").rate, 0.25)
+        self.assertEqual(t.end("gw", "g", "driver").rate, 0.25)
+        self.assertEqual(t.nets["gw"].total, 0.25)
+        self.assertEqual(t.checks, [])
+        self.shape(self.read(self.BASE + "net gw: g -> a intermittent, c\n", "s"), t)
+
+    def test_a_consumer_alone_on_its_net_is_owed_the_supply(self):
+        # SPEC P1
+        t = self.table(self.BASE + "net gw: g -> a\n")
+        make = t.end("gw", "g", "driver")
+        self.assertEqual((t.end("gw", "a", "consumer").rate, t.end("gw", "a", "consumer").basis),
+                         (make.rate, "net"))
+        self.assertEqual(t.checks, [])
+
+    def test_a_source_with_no_rate_supplies_the_need(self):
+        # SPEC P1
+        t = self.table("src = Chest<requester, item=iron-plate> @(0, 0)\n"
+                       "g = AsmRow<n=2, recipe=iron-gear-wheel> @(8, 0)\n"
+                       "out = Chest<provider> @(18, 4)\nnet fe: src -> g\nnet gw: g -> out\n")
+        src = t.end("fe", "src", "driver")
+        self.assertEqual((src.basis, src.own), ("net", None))
+        self.assertAlmostEqual(src.rate, sum(r.rate for r in t.of("fe") if r.role == "consumer"))
+
+    def test_an_unrated_consumer_sharing_its_net_is_found_and_intermittent(self):
+        # SPEC A9
+        t = self.table(self.BASE + "net gw: g -> a, b, c\n")
+        self.assertEqual({r.end.split("/")[0]: (r.basis, r.intermittent)
+                          for r in t.of("gw") if r.role == "consumer"},
+                         {"a": ("unrated", True), "b": ("unrated", True), "c": ("stated", False)})
+        self.assertEqual(sorted(c.code for c in t.checks), ["unrated-end"] * 2)
+        self.assertIn("write rate= or intermittent", t.checks[0].msg)
+        self.assertEqual(t.nets["gw"].total, 0.25)
+
+    def test_a_net_with_no_rate_on_either_side_is_found(self):
+        t = self.table("src = Chest<requester, item=iron-plate> @(0, 0)\n"
+                       "out = Chest<provider> @(18, 4)\nnet fe: src -> out\n")
+        self.assertEqual([c.code for c in t.checks], ["unrated-net"])
+        self.assertEqual({(r.basis, r.intermittent) for r in t.rows}, {("idle", True)})
+        self.assertIsNone(t.nets["fe"].total)
 
 
 if __name__ == "__main__":

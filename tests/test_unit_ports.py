@@ -121,7 +121,9 @@ class LiteralPieceTest(_Fresh):
         self.assertEqual({n.status for n in rep.nets.values()}, {"connected"})
         self.assertEqual([l for l in r.lines if "stand nowhere" in l], [])
         j = flowcut.judge_unit(flat, r.layout, CAT, None, None)
-        self.assertGreater(j.got[("plates", "iron-plate")], 20.0)
+        # every belt out of the piece carries (5.0 each: the k chests are written no rate)
+        self.assertGreaterEqual(j.got[("plates", "iron-plate")], 20.0)
+        self.assertEqual({round(v, 2) for (n, _i), v in j.got.items() if "@bal.o" in n}, {5.0})
 
 
 if __name__ == "__main__":

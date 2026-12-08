@@ -57,7 +57,8 @@ def game(case, lines=None):
     d = tempfile.mkdtemp(prefix="fk-game-")
     case.addCleanup(shutil.rmtree, d, True)
     root = os.path.join(d, "nauvis")
-    shutil.copytree(os.path.join(ROOT, "games", "nauvis"), root)
+    shutil.copytree(os.path.join(ROOT, "games", "nauvis"), root,
+                    ignore=shutil.ignore_patterns("out"))
     fkb = os.path.join(root, "nauvis.build.fkb")
     if lines:
         with open(fkb, encoding="utf-8") as fh:
