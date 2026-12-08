@@ -258,9 +258,33 @@ table, that net only): one that still carries the new ask stays kept and says so
 not is laid again; one that cannot be laid stands as laid with the reason. A rise is one above
 0.1% (red-chain printed "its ask rose from 7.89 to 7.89/s" from float noise in the table).
 
-**S5 as it stands.** A net seeded with its whole route routes as itself (`test_words`). `hold`
-itself is still its own status: its carriers go on the layout before the router and nothing is
-added to them, so a held net whose ends changed is judged short, not completed around its pieces.
+**S5.** A net seeded with its whole route routes as itself (`test_words`), and a held route is
+judged on every build: one that does not connect is completed around the held pieces, which
+stand as placed (`test_net_contract.PlantedHeldTest`); a held ribbon stands and is judged
+(`HeldRibbonTest`).
+
+**Seeds on a ribbon's net (12-08, `bb19317`).** The ribbon search lays its nets whole and takes
+no seed, so until now a seed or a patch (S7) on a wide net that became a ribbon was dropped
+silently and the ribbon laid over it. A seeded net is now kept out of `ribbons.plan` and grown
+from its seed like any seeded net (`_route_seeded`, which grows a wide net too). On
+`_chests("")`'s width-4 net, a seed on the ribbon's path or off it stands, the net is grown
+through it, and the judge calls it complete (`SeededRibbonTest`). The 12-08 attempt that only
+reported the seed (`assessment-20261208\wip\ribbon-seed-wip.diff`) put the pieces in the
+route's `added`. `_repair` then took them up with the ribbon, which broke S3, and replaced the
+reason with "does not connect 16 pairs". Not tested: a seed on one net of a bundle (several
+nets in one ribbon). That net leaves `ribbons.plan`'s pending set, and what the plan makes of
+the rest has not been read.
+
+**Bus check (12-08).** The four bus examples (bus4, bus4ribs, ribbon-bus, busbase) were built on
+paper and graded by the 5.0 judge. Every net connected, and report_checks raised one short-feed
+(busbase `mall/gr`, with its reason). But the judge graded every bus load and tap at 0/s: a
+holder row went only on a node `(end, "")`, and a bus end is a belt, whose nodes are
+`(end, "L"/"R")`. Fixed in `edeb189` (`test_bus.JudgedBusTest`): bus4 is now complete,
+bus4ribs goes from 8 unresolved to 3 and busbase from 6 to 3, and the corpus judge is unchanged.
+No promise in parts 5-8 was broken in its letter (J3 allows unresolved), but J1's grading was
+wrong at every bus joint. What is left unresolved on bus4ribs and busbase (`in1`
+7.5/8 by three fast hands, `rib0/fe` 1.5/2, `cbus` and `febus` shares, `sci/ci`) has not been
+read further.
 
 **Suite at `3f6aeea`** (main `9341a29` merged): 260 modules, 3,252 tests, 8 red: the 7 quotes and
 `test_background`'s build-of-its-own test, which passes alone (load). `router_tests.py --full`:
