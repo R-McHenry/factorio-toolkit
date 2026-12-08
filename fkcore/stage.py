@@ -4,7 +4,7 @@
                                     | done [N] | rebase | edit N | insert TITLE | drop N
                                     | reorder N
 
-4.5 (SPEC B4): the plan is also a staged build. ``staged(plan)`` builds every planned stage in
+SPEC B4: the plan is also a staged build. ``staged(plan)`` builds every planned stage in
 its folder, in order, and returns the ordered series of stage layouts (``StageLayout``); ``fk
 stage build`` says them. Each build is a script (``fkcore.script``, the stage's ``.fkb`` read
 into calls) that reads no game.
@@ -694,8 +694,9 @@ class StageLayout:
     exit code (0 ran to its end, 1 stopped by a finding, 2 the build could not run: ``error``
     says why). ``layouts``: {factory: ``fkp.Layout``}; ``surface_layout``: the surface's own.
     ``layout``: where the layout stands written, the floorplan step's checkpoint
-    (``<folder>/out/floorplan``), which ``fk apply`` takes; None when the build did not reach
-    its floorplan. ``checks``: the build's findings, [(step, Check)]."""
+    (``<folder>/out/floorplan``), to read; None when the build did not reach its floorplan.
+    ``fk apply`` refuses a stage's folder (the record of what was pasted is game\\'s): a stage
+    is applied by ``fk stage next --apply`` (its source into game\\), then ``fk build`` there. ``checks``: the build's findings, [(step, Check)]."""
     n: int
     title: str
     folder: str
@@ -714,8 +715,8 @@ def staged(p, only=None, out=None):
 
     Each stage is the build ``fk stage check N`` runs (``build_folder`` up to ``_design_end``):
     the stage's source as the plan has it, with any unsaved edits in its folder, routed on what
-    its folder holds. Nothing is pasted and no game is read; the player applies each stage's
-    layout in turn."""
+    its folder holds. Nothing is pasted and no game is read; the player applies each stage in
+    turn (``fk stage next --apply``, then ``fk build``)."""
     p.ensure()
     got = []
     for st in p.stages():
@@ -1457,7 +1458,7 @@ def main(game, argv):
     c.add_argument("n", type=int, nargs="?", help="the stage (default: the next one)")
     c.add_argument("--render", nargs="?", const="auto", metavar="X0,Y0,X1,Y1",
                    help="print the design as laid out: the area, else the plots it changes")
-    sub.add_parser("build", help="4.5: the staged build: every planned stage built in its "
+    sub.add_parser("build", help="the staged build: every planned stage built in its "
                    "folder, in order; one line a stage and where its layout stands")
     nx = sub.add_parser("next", help="the next stage's spec and the diff a worker builds")
     nx.add_argument("--apply", action="store_true", help="put its changes into game\\")

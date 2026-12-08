@@ -486,8 +486,8 @@ class StagedBuildTest(StageTest):
     """SPEC B4: a staged build is a script that produces an ordered series of stage layouts.
 
     The plan here: stage 1, more smelting (8 furnaces); stage 2, gears beside it. The golden
-    half: each stage's layout and reports are what the build before 4.5 gave (``flow.run`` up
-    to report_checks, silenced), on a copy of the same folder."""
+    half: each stage's layout and reports are what the build with its game lines inline gave
+    (``flow.run`` up to report_checks, silenced), on a copy of the same folder."""
 
     def plan_two(self):
         self.fk("insert", "more smelting")
@@ -534,13 +534,19 @@ class StagedBuildTest(StageTest):
             for f, lay in g.layouts.items():
                 with open(os.path.join(g.layout, f"{f}.fkp"), encoding="utf-8") as fh:
                     self.assertEqual(fh.read(), fkp.dumps(lay))
-            # golden: what the build before 4.5 laid and reported for the same folder
+            # golden: what the one-pass build laid and reported for the same folder
             code, lays, reports = self.old_build(g.n)
             self.assertEqual(code, g.code)
             self.assertEqual({f: fkp.dumps(lay) for f, lay in g.layouts.items()}, lays)
             self.assertEqual(self.reports(g.folder), reports)
         self.assertFalse([f for f in os.listdir(self.game) if f.endswith(".fkp")])  # no world
         self.assertEqual([g.n for g in stage.staged(self.plan, only={2})], [2])
+        # a stage's layout is for reading: fk apply refuses its folder (game\'s own-record)
+        from fkcore import togame
+        said = []
+        code, ctx = togame.apply(got[0].layout, echo=said.append)
+        self.assertEqual((code, ctx), (2, None))
+        self.assertIn("is a stage's folder", said[0])
 
     def test_fk_stage_build_says_them_and_a_broken_stage_is_its_own(self):
         self.plan_two()

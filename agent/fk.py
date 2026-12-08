@@ -17,7 +17,7 @@ toolkit (also pinned: files a running session uses never change under it). Each 
 3. ends with the footer, ``fkcore poll``: chat lines that are new since the last command, and the
    game's new alerts and reminders.
 
-``fk build`` is the build here, then the script's game lines on the host (4.5): every step that
+``fk build`` is the build here, then the script's game lines on the host: every step that
 reads no game runs here and writes the layout (``fkcore build --no-game``), and the host pastes
 that written layout (``fkcore apply . --script``: the script's diff, live stock and apply lines
 in its order). ``fk build --stop`` asks the build to stop. One build at a time
@@ -515,7 +515,7 @@ def _spec(names, i):
 
 
 def build(cfg, args):
-    """4.5: the build here (every step that reads no game, write_layout included: ``fkcore build
+    """The build here (every step that reads no game, write_layout included: ``fkcore build
     --no-game``), then the script's game lines on the host, on the layout the build wrote
     (``fkcore apply . --script``; ``fkcore diff`` when the steps asked for stop before apply)."""
     script = _script()
@@ -611,7 +611,7 @@ def main(argv):
                   "(docs\\TOOLKIT.md, \"The build script\")")
             return 0
         if "--stop" in rest:
-            # 4.5: the build takes it before its next step, or its next net in the route step
+            # the build takes it before its next step, or its next net in the route step
             return local(cfg, ["build", _script(), "--stop"])
         if "--wait" not in rest:
             return background(rest)

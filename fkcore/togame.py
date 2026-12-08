@@ -14,6 +14,8 @@ step's checkpoint folder in it (``out/floorplan``: the layout as that step left 
 design the commands judge is composed from the written files alone (``look.composed``: the
 surface's ``.fkp`` and each placed module's), with each net's items from the modules' source,
 and ``out/layout.json`` (written with the layout) says which terrain file the build read.
+A stage's folder (``<run>/stages/N``, ``fkcore.stage``) is refused: the record of what the
+toolkit pasted is game\\'s, and a stage is pasted by taking it into game\\ first.
 Nothing of a build's memory is needed: the commands run on another machine than the build did,
 on a copy of the folder.
 
@@ -90,6 +92,15 @@ def read(layout, cat=None, echo=print, link=None, label=None) -> flow.Ctx:
     file, the composed surface, the nets' items, the ground the build read. ``link``: an open
     game link the caller lends (it is not closed here)."""
     root, lays = where(layout)
+    run = os.path.dirname(os.path.dirname(root))
+    if os.path.basename(os.path.dirname(root)) == "stages" and os.path.isdir(
+            os.path.join(run, "game")):
+        # a stage's folder (fkcore.stage): what the toolkit pasted is recorded in game\out (the
+        # own-record, the placements, the held carriers), and a paste from here would keep
+        # records of its own and read everything standing as nobody's
+        raise GameError(f"{root} is a stage's folder: its layout is for reading. fk stage next "
+                        "--apply puts the stage's source into game\\, and fk build there "
+                        "builds and pastes it against game\\'s own record")
     cat = cat or Catalog.load()
     try:
         with open(os.path.join(root, "out", flow.LAYOUT_FILE), encoding="utf-8") as fh:

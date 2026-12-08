@@ -2144,7 +2144,7 @@ def s_write_layout(ctx, args):
     with open(os.path.join(ctx.out, _LAID_FILE), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"files": ctx.source}, fh, indent=0, sort_keys=True)
         fh.write("\n")
-    # 4.5 (SPEC B3): what fk diff and fk apply need to know of the build that wrote the layout
+    # SPEC B3: what fk diff and fk apply need to know of the build that wrote the layout
     with open(os.path.join(ctx.out, LAYOUT_FILE), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"script": os.path.basename(ctx.script), "terrain": ctx.terrain_name,
                    "surface": ctx.surface.name if ctx.surface is not None else None,
@@ -2157,7 +2157,7 @@ def s_write_layout(ctx, args):
 def _link(ctx):
     """The game link, opened on first use; None (``ctx.link_error`` says why) without one."""
     if ctx.game_off:
-        # 4.5 (SPEC B2): a build reads no game, whatever FK_LINK says and whatever link it was lent
+        # SPEC B2: a build reads no game, whatever FK_LINK says and whatever link it was lent
         ctx.link_error = ctx.link_error or "a build reads no game: fk diff and fk apply do"
         return None
     if ctx.link is None and ctx.link_error is None:
@@ -2749,7 +2749,7 @@ class StopRequest(BaseException):
     two nets of the route step. Not an ``Exception``: no step's own handler takes it."""
 
 
-#: 4.5 (SPEC B2, B3): the steps that read or write a game. ``fk diff`` and ``fk apply`` run them
+#: SPEC B2, B3: the steps that read or write a game. ``fk diff`` and ``fk apply`` run them
 GAME_STEPS = ("diff", "apply")
 
 

@@ -231,16 +231,48 @@ on the written layout when a link is on. `docs/STEP-DATA.md` has the data.
   golden check and the paths comparison run them that way, and `fk alone`, `fk lab` lend their
   link as before.
 
-**Not tested against a live game** (none was available): everything in `togame` beyond what the
-fakes hold. Held offline: that the design composed from the written files equals the one the
-build held (entities and net items, `games/nauvis`); that the diff runs against a fake empty
-world and finds every entity not placed; that `apply` hands that design, the link and the
-options to `fkcore.apply.apply`; the order of a script's game lines and that a `by-hand`
-finding holds the paste. Not held: a real paste from `togame.read`'s design; `net_items` from
-`look.net_items` where a module's counts were sized (`n=auto`) by the build; the own-record and
-the placements written under the label `fk build <script>` from the new command; a run with its
-game on another host (`agent/fk.py`'s host call is held as an argument list only); `fk apply`
-of a stage folder's `out/floorplan` (its own-record would be the stage folder's, not game\'s).
+**Against a live game (12-08).** `tools/togame_live.py` (as a test:
+`FK_LIVE_GAME=1 python -m unittest tests.test_togame_live`, skipped without the variable) starts
+the laptop's test server twice (2.1.26, scenario fk-play, the lab surface; about 8 s in all, no
+window) and builds `agent/docs/examples/sized.fk` on a 42x32 plot at 200,600. 9 of 9 hold:
+
+- the build with no game: 228 rows, and `togame.read`'s net items equal the build's (`n=auto`);
+- `fk apply LAYOUT --script` pastes 228 ghosts; revived, `fk diff LAYOUT` finds 228 `ok`;
+- the own-record (228 rows) and the placement (`sized`, 200,600..242,632, label
+  `fk build lab.build.fkb`) equal what `flow.run` with the link inline wrote on a second server;
+- a recipe set by hand is a `by-hand` finding: exit 1, only the diff ran, the hand's recipe
+  stands. With `diff --yes` the paste runs and the design's recipe is back; the exit is still 1,
+  since the apply reports what it replaced under the same stop code, as a build's apply step did;
+- the dry run, `fk diff out/floorplan` after a changed source built to report_checks: 228 `ok`,
+  1 `not-placed`, no `.fkp` and nothing in the game changed.
+
+Not held against a game: a run with its game on another host (`agent/fk.py`'s host call is held
+as an argument list only).
+
+**A stage's folder.** `fk diff` / `fk apply` of `<run>/stages/N` (or its `out/floorplan`)
+is refused with exit 2 and the line "is a stage's folder: its layout is for reading": its
+own-record and placements would be written in the stage folder, beside none of the game's, and
+the paste would then treat the game's standing entities as foreign. A stage reaches the game by
+`fk stage next --apply`, which copies its source into `game` where `fk build` runs
+(`tests/test_stage.py`).
+
+**After a stopped `--fresh` build.** The finding above (`cable` unrouted) is a matter of the
+stores, not of the search: the route step of a `--fresh` build writes its nets' files under
+`out/design` as it goes and the layout only at `write_layout`, so a stop leaves the fresh nets'
+files beside the older committed `.fkp`, and a build that reads history reads both. Since
+12-08 `fk build` looks at `out/build.json`: when the last build there was `--fresh` and did not
+reach its end (exit 3, or gone), this one runs `--fresh` too and says so
+(`background.stopped_fresh`, `tests/test_background.py`). The nets the stopped build laid are
+laid again. The other finding (a build resumed after a stop in a build that reads history lays
+another `main`) is the router's.
+
+**`test_fluid_standing` under load.** `test_a_literal_s_pipes_group_as_the_game_joins_them`
+was red in the suite with eight workers and green alone: `water` fails the first fluid pass and
+routes in the second order, and the time allowed for other orders is wall clock
+(`route.GROUP_BUDGET`, 3 s a failed net); one pass took 3 s under the suite's load (about 1 s
+alone), so the second was not tried. The test now passes `group_budget=60`. The same clock
+decides in any build on a busy machine: a fluid net can fail there that routes when the machine
+is idle.
 
 **B4.** `stage.staged(plan)` returns `[StageLayout]` in the plan's order; each is the build
 `fk stage check N` runs, now through `script.run_fkb(game=False, to=...)`. On the two-stage

@@ -2638,6 +2638,11 @@ def _build(a, cat):
     root = os.path.dirname(os.path.abspath(a.script))
     if a.stop:
         return background.request_stop(root)
+    if not a.fresh and not a.wait and background.stopped_fresh(root):
+        # the nets a stopped --fresh build laid are not the committed layout's: fresh again
+        print("fk build: the last build here was --fresh and did not reach its end; this one is "
+              "--fresh too (the nets it laid were not laid for the committed layout)")
+        a.fresh = True
     argv = []
     for flag, val in (("--from", a.frm), ("--to", a.to), ("--reroute", a.reroute)):
         argv += [flag, val] if val else []
@@ -2689,7 +2694,7 @@ def _build(a, cat):
 def _to_game(a, cat):
     """``fk diff LAYOUT`` and ``fk apply LAYOUT`` (SPEC B3, ``fkcore.togame``): a written
     layout against the game. 2 when there is no layout, or no game link (with ``--script`` a
-    line with no link says it was skipped and the exit is 0, as in a build before 4.5)."""
+    line with no link says it was skipped and the exit is 0, as a build's own game lines did)."""
     from . import togame
     layout = a.layout if a.cmd == "apply" else a.game
     how = {"cat": cat}
@@ -2735,7 +2740,7 @@ def _design(a):
     built = []
     if a.cmd == "status" and a.net is None:
         from . import background
-        built = background.status_lines(a.game)          # 4.5: the build that runs or ran here
+        built = background.status_lines(a.game)          # the build that runs or ran here
         if built:
             print("\n".join(built))
     if not factories and built:
@@ -2934,19 +2939,19 @@ def main(argv=None):
                    help="read nothing of the builds before (committed .fkp, last routes, failure "
                         "memo, compiled store): a module's test from a clean slate")
     b.add_argument("--background", action="store_true",
-                   help="4.5: start the build as a process of its own and return (its lines in "
+                   help="start the build as a process of its own and return (its lines in "
                         "out/build.log, a line a step and a net in out/build.progress)")
     b.add_argument("--wait", action="store_true",
-                   help="4.5: wait for the build that runs here (with --background: the one "
+                   help="wait for the build that runs here (with --background: the one "
                         "just started) and give its exit code")
     b.add_argument("--max", type=float, metavar="SECONDS", help="--wait: no longer than this")
     b.add_argument("--stop", action="store_true",
-                   help="4.5: ask the build that runs here to stop: it does before its next "
+                   help="ask the build that runs here to stop: it does before its next "
                         "step, or its next net in the route step (exit 3)")
     b.add_argument("--no-game", action="store_true",
-                   help="4.5: the build only; the script's diff, apply and live stock lines are "
+                   help="the build only; the script's diff, apply and live stock lines are "
                         "left to fk diff / fk apply")
-    apl = sub.add_parser("apply", description="4.5: paste a written layout into the game (the "
+    apl = sub.add_parser("apply", description="paste a written layout into the game (the "
                         "link, FK_LINK=on). LAYOUT is what a build wrote: the game folder or a "
                         "file in it")
     apl.add_argument("layout")
@@ -3279,12 +3284,12 @@ def main(argv=None):
     df = sub.add_parser("diff", description="3.1: the diff over a placement's area (or an area), "
                         "headed by the placement")
     df.add_argument("game")
-    df.add_argument("what", nargs="?", help="PLACEMENT_ID or X0,Y0,X1,Y1; left out (4.5): the "
+    df.add_argument("what", nargs="?", help="PLACEMENT_ID or X0,Y0,X1,Y1; left out: the "
                     "whole written layout against the game, as a build's diff step did, and "
                     "GAME may be any file of the layout")
-    df.add_argument("--stock", action="store_true", help="4.5, the layout's diff: also what is "
+    df.add_argument("--stock", action="store_true", help="the layout's diff: also what is "
                     "still to build against the network's stock and research")
-    df.add_argument("--script", metavar="NAME.build.fkb", help="4.5, the layout's diff: that "
+    df.add_argument("--script", metavar="NAME.build.fkb", help="the layout's diff: that "
                     "script's diff and live stock lines, with its options and its stop_on")
     df.add_argument("--with", dest="extra", action="append", default=[], metavar="'STEP OPTS'")
     df.add_argument("--from", dest="frm", help="--script: only its game lines from this step")

@@ -35,6 +35,7 @@ import time
 from . import flow, route
 
 __all__ = ["Watch", "start", "wait", "request_stop", "state", "status_lines", "running", "alive",
+           "stopped_fresh",
            "LOG", "PROGRESS", "STATE", "STOP"]
 
 LOG, PROGRESS, STATE, STOP = "build.log", "build.progress", "build.json", "build.stop"
@@ -203,6 +204,20 @@ class Watch:
 
 
 # -- the commands ---------------------------------------------------------------------------------
+def stopped_fresh(root):
+    """Whether the last build of the game folder ``root`` was a ``--fresh`` one that did not reach
+    its end (stopped on request, or gone without saying how it ended). Its route step wrote the
+    files of the nets it laid under ``out/design`` and no layout: a build that reads the committed
+    ``.fkp`` next would read those nets beside a layout they were not laid for (``cable`` of
+    games/nauvis lost its route that way, docs/notes-spec-steps.md)."""
+    st = state(root)
+    if not st or "--fresh" not in str(st.get("label", "")).split():
+        return False
+    if st.get("state") == "done":
+        return st.get("exit") == 3                       # flow.STOPPED
+    return not (st.get("pid") and alive(st["pid"]))
+
+
 def start(script, argv=(), echo=print, python=None):
     """Start ``fk build SCRIPT ARGV`` as a process of its own. -> (exit code, pid): (0, pid)
     started; (2, pid of the other) when a build already runs in that game folder."""

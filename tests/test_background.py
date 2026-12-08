@@ -138,6 +138,23 @@ class StopTest(unittest.TestCase):
         self.assertEqual([str(c) for _s, c in ctx.checks if c.code == "no-route"], [])
         self.assertTrue(os.path.exists(os.path.join(root, "main.fkp")))
 
+    def test_the_build_after_a_stopped_fresh_one_is_fresh_too(self):
+        """A stopped ``--fresh`` build leaves its nets' files and the older committed layout
+        side by side; the next build reads neither."""
+        root, fkb = game(self)
+        w = StopAt(root, net=6)
+        w.label = w.st["label"] = "nauvis.build.fkb --fresh"
+        code, _ctx = build(fkb, w, fresh=True)
+        self.assertEqual(code, flow.STOPPED)
+        self.assertTrue(background.stopped_fresh(root))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = main(["build", fkb, "--no-game"])
+        self.assertEqual(code, 0)
+        self.assertIn("this one is --fresh too", out.getvalue())
+        self.assertIn("fresh (fk build --fresh)", read(root, "route.txt"))
+        self.assertFalse(background.stopped_fresh(root))          # that build reached its end
+
     def test_the_old_reader_stops_too(self):
         root, fkb = game(self)
         w = StopAt(root, step="elaborate")
