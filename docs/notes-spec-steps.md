@@ -347,3 +347,11 @@ suite's load (green alone). `test_fixes_213.DryRunTest.test_the_players_fk_write
 red in that run and was mended before the commit: with `--script`, a game line with no link says
 it was skipped and exits 0, as the build did. `tools/spec_status.py`: 80 promises, 20 tested
 (the oracle's five, and B2, B3, B4, B6 new here), 0 red.
+
+## Patches (12-08)
+
+B14 and B15 are in `fkcore/script.py` (`Build.after`, `Target`, `Patch`, `Piece`) with
+`tests/test_patches.py` (13 tests, about a second a build on `games/nauvis`). The patched row
+is marked `patch=<name>` in the `.fkp`. S7 is half there: the mark is written, the router does
+not read it; one expected failure holds the other half and names `flow.s_route`, which is the
+router branch's region. See `docs/STEP-DATA.md`, "Patches".
