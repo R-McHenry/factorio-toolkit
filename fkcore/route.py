@@ -3177,23 +3177,29 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                 have = {id(e) for e in kept}
                 upto = [e for e in old if id(e) not in have and id(e) not in past
                         and e.key in fed and _is_belt(cat, e)]
-                # those a driver feeds through an end's own belt run (the route went on past a
-                # unit's port belt it joined, as the search laid it: ``_end_runs``) join the tree
-                # by that run: it stands in the tree for the search and is no carrier of the net
-                fronts = {t for e in upto for t in fkpmod.tiles_of(cat, e)}
-                # (the end that run is of is met where the tree stands: the search leaves it)
-                bridge, through = [], set()
-                for gl, run in runs.items():
-                    (x, y), h = list(run.items())[-1] if run else ((None, None), 0)
-                    if run and (x + _DX[h], y + _DY[h]) in fronts:
-                        bridge += [on_ground[t] for t in run]
-                        through.add(gl)
+            # the belts a driver feeds through an end's own belt run (the route went on past a
+            # unit's port belt it joined, as the search laid it: ``_end_runs``) join the tree
+            # by that run: it stands in the tree for the search and is no carrier of the net.
+            # So for a route with no hole (redgreen's gear net runs along the red row's feed
+            # belt and on to two more rows: without the run the belts past it were no part of
+            # the tree, and a new driver had the two rows laid a second branch each)
+            fronts = {t for e in upto + (kept if kind == "plain" else [])
+                      if _is_belt(cat, e) for t in fkpmod.tiles_of(cat, e)}
+            # (the end that run is of is met where the tree stands: the search leaves it)
+            for gl, run in runs.items():
+                (x, y), h = list(run.items())[-1] if run else ((None, None), 0)
+                if run and (x + _DX[h], y + _DY[h]) in fronts:
+                    bridge += [on_ground[t] for t in run]
+                    through.add(gl)
             st = _standing_of(cat, kept + upto + bridge, must_keep=seed, net=net)
             if st is None:
                 return None, "a carrier of its route is none the lane search knows", kept
-            if pieces:
+            st.behind = {gl: frozenset(run) for gl, run in runs.items()
+                         if run and gl not in through}
+            st.lent = frozenset(t for e in bridge for t in fkpmod.tiles_of(cat, e))
+            if pieces or through:
                 met = {gl for f in pieces for gl in f[2]} | through
-                fed_taps = set().union(*(f[3] for f in pieces))
+                fed_taps = set().union(*(f[3] for f in pieces)) if pieces else set()
                 sjob = _replace(job, goals=[gl for gl in job.goals
                                             if (tuple(gl[0]), gl[1]) not in met]
                                 + [f[1] for f in pieces],

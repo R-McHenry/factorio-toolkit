@@ -564,6 +564,14 @@ class Standing:
         #: other net of a lane pair coming onto the belt they share): how the tree's own feeds
         #: enter that belt hangs on them (a side-load, where alone it would be a turn)
         self.feeds = {tuple(t): [int(h) for h in hs] for t, hs in (feeds or {}).items()}
+        #: {(goal tile, heading 0-3): tiles} the belts of the net's own that stand on the
+        #: ground behind a belt end of it (a row's feed belt, no part of the tree): a leaf of
+        #: the tree that points onto one meets that end (``_seed``; ``route._end_runs``)
+        self.behind = {}
+        #: the tiles of ``belts`` that are no carriers of the net (such a feed belt the route
+        #: runs along and leaves again, stood in the tree so the tree is whole): the search
+        #: lays nothing in their place (``LaneTree.lent``)
+        self.lent = frozenset()
 
     def used(self):
         """The tiles its inserters pick from and drop onto; every belt tile of a seed."""
@@ -1026,6 +1034,10 @@ class LaneTree:
         self.roots = _Counted()  # state -> ((L, R) initial, ("start", h) | ("drop", q) | ("stub",))
         self._states = None
         self.rides = set()    # states on host tiles
+        #: the tiles of the tree whose belts are not the net's to change (``Standing.lent``:
+        #: a row's own feed belt the route runs along): no splitter is cut in there and no
+        #: driver turns one into a curve
+        self.lent = frozenset()
         self.ride_edges = {}  # ride state -> (via, src, dst, ug, the host's (L, R)) it is entered by
         self.lanes = {}       # state -> (L, R)
         self.sink_at = {}     # state -> goal index
@@ -1091,6 +1103,7 @@ class LaneTree:
         t.short = dict(self.short)
         t.starved = list(self.starved)
         t.ride_edges = dict(self.ride_edges)
+        t.lent = self.lent
         t.succ, t.roots, t.rides = _Counted(self.succ), _Counted(self.roots), set(self.rides)
         t._states = None
         t.lanes, t.sink_at = dict(self.lanes), dict(self.sink_at)
@@ -2185,7 +2198,7 @@ def _tree_entries(tree, goals, skip=()):
             if src == (hn + 2) % 4 or (src == hn and hn in heads):
                 continue
             via = _entry(kind, hn, src, heads + [src])
-            if via is None:
+            if via is None or (via == "turn" and t in tree.lent):
                 continue
             if via == "turn" and tree.lanes.get(s, (EMPTY, EMPTY)) != (EMPTY, EMPTY) and \
                     not (simple and s not in lossy):
@@ -3238,6 +3251,8 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fi
         if c[3] or cm is None or cm[0] != "step" or cm[1][2] != d or c in tree.sink_at or \
                 c in side_into or c in tree.roots or cm[1] in side_into or cm[1] in tree.rides:
             continue
+        if (c[0], c[1]) in tree.lent:
+            continue                  # not the net's belt to put a splitter on
         if s[2] != d:
             continue
         for side in (1, 3):
@@ -4270,6 +4285,10 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub, short=(
             # into the tree, or a goal not met yet: a machine the tree taps already gets no
             # second hand from this driver's own belt (the tap's ``k`` sized its hands)
             done_taps = {j for j in tree.met() if isinstance(goals[j], Tap)}
+            # (nor is a belt end the tree meets by the end's own belts behind it,
+            # ``Standing.behind``: its own tile is free, and no second belt goes there)
+            done_taps |= {j for st_, j in tree.sink_at.items() if isinstance(goals[j], Fixed)
+                          and (st_[0], st_[1]) != goals[j].tile}
             targets = [j for j in job.goals_of(me) if j not in done_taps]
             for sp.far in _far_rungs(job, goals, targets):
                 got = _leg_clear(sp, starts, _hows(rows), targets, limit)
@@ -4412,6 +4431,7 @@ def _seed(tree, st, job, me):
     at = {t: (h, kind) for t, h, kind in st.belts}
     if len(at) != len(st.belts):
         return "two of its carriers stand on one tile", set(), set()
+    tree.lent = frozenset(st.lent)
     half, feeds, out, exit_of, under = {}, {t: [] for t in at}, {}, {}, {}
     for t, (h, kind) in at.items():
         if kind == "splitter":
@@ -4532,6 +4552,27 @@ def _seed(tree, st, job, me):
     for c, i in under.items():
         tree.under.add(c)
         tree.sink_at[c], tree.terminal[c], tree.edir_at[c] = i, True, c[2]
+    # a belt end the route met by the end's own belts behind it (``Standing.behind``; the
+    # first search rode onto a row's feed belt past its first tile, ``Hosts.alias``: "joins
+    # X's own belt of it from the side"): the leaf that points onto one of them is that
+    # end's, as a leaf on the end's own tile is. Without it the end read as not met, and a
+    # growth laid it a second branch and took up the one that fed it (a driver added to
+    # redgreen's gear net: 73 belts laid to two rows that were fed, 11 taken up).
+    alias = st.behind
+    if alias:
+        done = set(tree.sink_at.values())
+        for i in job.goals_of(me):
+            g = goals[i]
+            behind = alias.get((g.tile, g.edir)) if isinstance(g, Fixed) else None
+            if not behind or i in done:
+                continue
+            for t in sorted(state):
+                s = state[t]
+                if s in tree.succ or s in tree.sink_at or at[t][1] in ("ug_in", "splitter"):
+                    continue
+                if _step(t, at[t][0]) in behind:
+                    tree.sink_at[s], tree.terminal[s], tree.edir_at[s] = i, True, at[t][0]
+                    break
     for q, name, direction, arm, pick, drop in st.hands:
         q, pick, drop = tuple(q), tuple(pick), tuple(drop)
         sk = next((k for k, r in srcs.items() if _inside(pick, r)), None)
