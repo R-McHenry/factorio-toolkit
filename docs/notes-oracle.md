@@ -12,7 +12,8 @@ Written 2026-12-07 while building it. Facts and measurements; nothing here is a 
   tiles, nothing autoplaced, seed 1, always day) and the force `oracle` (every recipe enabled, no
   research), and turns pollution, evolution and expansion off. Nauvis is cut to 64 x 64 tiles,
   seed 1, no enemies by the oracle's `--map-gen-settings`.
-- `tests/test_oracle.py`: 21 tests, about 70 s (boot is the cost; one oracle is shared by the
+- `tests/test_oracle.py`: the core contract, 12 tests, 24 s; `tests/test_oracle_more.py`: the rest,
+  10 tests, 30 s (boot is the cost; one oracle is shared by the
   layout tests, O1 and O4 start their own).
 - `tools/hourglass_oracle.py`: the hourglass bench on the oracle (all nine cases with `--big`,
   three routers), no Lua of its own, no sleeps. `tools/hourglass_live.py` is left as it was.
