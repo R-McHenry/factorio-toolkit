@@ -36,7 +36,7 @@
    "end": "c4",
    "item": "iron-plate",
    "asked": 0.55,
-   "got": 0.5494505494505495,
+   "got": 0.5512820512820513,
    "connected": true,
    "oracle_end": "c4/c0"
   },
@@ -52,7 +52,7 @@
    "end": "c6",
    "item": "iron-plate",
    "asked": 0.55,
-   "got": 0.5494505494505495,
+   "got": 0.5512820512820513,
    "connected": true,
    "oracle_end": "c6/c0"
   },
@@ -60,7 +60,7 @@
    "end": "c7",
    "item": "iron-plate",
    "asked": 0.55,
-   "got": 0.5494505494505495,
+   "got": 0.5512820512820513,
    "connected": true,
    "oracle_end": "c7/c0"
   },
@@ -68,7 +68,7 @@
    "end": "c8",
    "item": "iron-plate",
    "asked": 0.55,
-   "got": 0.5494505494505495,
+   "got": 0.5512820512820513,
    "connected": true,
    "oracle_end": "c8/c0"
   },
@@ -100,7 +100,7 @@
    "end": "c12",
    "item": "iron-plate",
    "asked": 0.55,
-   "got": 0.554945054945055,
+   "got": 0.5494505494505495,
    "connected": true,
    "oracle_end": "c12/c0"
   },
@@ -116,7 +116,7 @@
    "end": "c14",
    "item": "iron-plate",
    "asked": 0.55,
-   "got": 0.5494505494505495,
+   "got": 0.5512820512820513,
    "connected": true,
    "oracle_end": "c14/c0"
   },
@@ -124,7 +124,7 @@
    "end": "c15",
    "item": "iron-plate",
    "asked": 0.55,
-   "got": 0.5494505494505495,
+   "got": 0.5512820512820512,
    "connected": true,
    "oracle_end": "c15/c0"
   },
@@ -132,7 +132,7 @@
    "end": "p0",
    "item": "iron-plate",
    "asked": 2.2,
-   "got": 2.197802197802198,
+   "got": 2.1996336996337,
    "connected": null,
    "oracle_end": "p0/c0"
   },
@@ -140,7 +140,7 @@
    "end": "p1",
    "item": "iron-plate",
    "asked": 2.2,
-   "got": 2.197802197802198,
+   "got": 2.1996336996337,
    "connected": null,
    "oracle_end": "p1/c0"
   },
@@ -148,7 +148,7 @@
    "end": "p2",
    "item": "iron-plate",
    "asked": 2.2,
-   "got": 2.197802197802198,
+   "got": 2.1996336996337,
    "connected": null,
    "oracle_end": "p2/c0"
   },
@@ -156,16 +156,16 @@
    "end": "p3",
    "item": "iron-plate",
    "asked": 2.2,
-   "got": 2.197802197802198,
+   "got": 2.1996336996337,
    "connected": null,
    "oracle_end": "p3/c0"
   }
  ],
  "ticks": 10920,
  "warm": "settle",
- "windows": 3,
+ "windows": 7,
  "settled": true,
- "start": 22440,
+ "start": 44280,
  "factorio": "2.1.26",
  "research": "none",
  "metered_drivers": [
@@ -176,5 +176,5 @@
  ],
  "passed": true,
  "layout_sha256": "ede291c96b07fa5e5b154cc8ca475395748e7f456f986c03aab36d21890771c5",
- "date": "2026-12-07T23:36:12"
+ "date": "2026-12-08T00:49:29"
 }

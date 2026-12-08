@@ -1,0 +1,3135 @@
+{
+ "rows": [
+  {
+   "end": "bay_ldsbay/c1/cua/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/cua/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/cua/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/cua/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.05555555555555555,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cua/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.06666666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.9218640271577376,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cua/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.0333333333333334,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/5/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.87776810515873,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cua/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/5/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/6/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cua/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/6/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/7/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cua/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/7/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/8/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.622519841269842,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cua/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cua/8/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8166666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cua/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.6274801587301608,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.7607509920634918,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.972222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/5/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.7607509920634925,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/5/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.972222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/6/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/6/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/7/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/7/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/8/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.755790674603175,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cub/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cub/8/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cub/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.6274801587301588,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.755790674603176,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/5/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.7607509920634936,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/5/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9722222222222223,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/6/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/6/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/7/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.7607509920634936,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/7/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.972222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/8/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.4724327876984138,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/cuc/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/cuc/8/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.6499999999999997,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/cuc/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/fea/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.05555555555555555,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.06666666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4112912276785703,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.5833333333333333,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/5/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/6/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/7/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/8/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/8/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/9/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587283,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/9/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/9/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/9/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/10/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/10/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/10/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/10/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/11/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8728077876984122,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/11/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/11/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/11/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/12/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7557906746031764,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/fea/12/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/fea/12/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/fea/12/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/0/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.3648100358423068,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3364810035842307,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/0/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8412025089605767,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/0/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.20555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/la/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/1/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.9434919354838702,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/1/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3943491935483871,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/1/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9858729838709676,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/1/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/la/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/2/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.8538862007168455,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/2/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.38538862007168456,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/2/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9634715501792114,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/2/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/la/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/3/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.853886200716851,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/3/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3853886200716851,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/3/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9634715501792127,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/3/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/la/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/4/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.9434919354838676,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/4/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3943491935483867,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/4/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9858729838709669,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/4/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/la/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/5/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.8538862007168455,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/5/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.38538862007168456,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/5/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9634715501792114,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/5/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/la/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/6/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.943491935483874,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/6/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/6/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3943491935483874,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/6/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/6/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9858729838709684,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/6/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/6/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/la/6/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/7/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.3648100358423094,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/7/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/7/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3364810035842309,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/7/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/7/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8412025089605774,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/la/7/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/la/7/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.20555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/la/7/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/0/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.364810035842307,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.33648100358423066,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/0/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8412025089605768,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/0/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.20555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/lb/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/1/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.943491935483872,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/1/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3943491935483872,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/1/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.985872983870968,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/1/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/lb/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/2/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.853886200716848,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/2/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3853886200716848,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/2/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.963471550179212,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/2/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/lb/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/3/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.8538862007168446,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/3/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.38538862007168445,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/3/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9634715501792112,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/3/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/lb/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/4/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.7310824778474654,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/4/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.37310824778474655,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/4/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9327706194618663,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/4/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2333333333333333,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/lb/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/5/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.48028673835125657,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/5/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.04802867383512566,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/5/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.12007168458781414,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/lb/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/lb/5/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.027777777777777776,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/lb/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p1/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 1.8932413709981153,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p1/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p1/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 37.8648274199623,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p1/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p1/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 4.466666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/p1/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p1/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.5116580640301316,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p1/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p1/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 10.233161280602632,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p1/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p1/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 1.211111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/p1/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p2/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 1.210571435028249,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p2/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p2/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 24.211428700564984,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p2/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p2/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 2.8555555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/p2/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p2/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/p2/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p2/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/p2/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p2/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/p2/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p3/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.5838877589453861,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p3/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p3/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 11.677755178907724,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p3/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p3/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 1.388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/p3/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p3/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/p3/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p3/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/p3/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p3/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/p3/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p4/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.6399157815442557,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p4/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p4/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 12.798315630885112,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/p4/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p4/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 1.511111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/p4/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p4/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/p4/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p4/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c1/p4/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/p4/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/p4/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7824900793650824,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.4000000000000001,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.93257390873016,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.43333333333333335,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.907772321428574,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.4277777777777778,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7576884920634963,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/3/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.39444444444444443,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269782,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/4/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6288582589285638,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/5/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.36666666666666664,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269764,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/6/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269768,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/7/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/8/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626976,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/8/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/9/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269786,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/9/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/9/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/9/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/10/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269746,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/10/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/10/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/10/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/11/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269773,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/11/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/11/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/11/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/12/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269788,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/12/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/12/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/12/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/13/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6288582589285658,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/13/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/13/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.36666666666666664,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/13/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/14/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.1502964963624325,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c1/sa/14/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c1/sa/14/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.2611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c1/sa/14/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/cua/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/cua/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/cua/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.05555555555555555,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cua/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.06666666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.0716542857142841,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cua/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.2055555555555555,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/5/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.877768105158731,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cua/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/5/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/6/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587312,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cua/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/6/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/7/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cua/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/7/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/8/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.62748015873016,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cua/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cua/8/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cua/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.6225198412698438,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8166666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.7557906746031737,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/5/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.7607509920634932,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/5/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.972222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/6/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/6/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/7/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/7/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/8/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.7557906746031753,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cub/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cub/8/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cub/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.6274801587301588,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.755790674603176,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/5/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.7557906746031744,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/5/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666666,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/6/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/6/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/7/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.755790674603175,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/7/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.961111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/8/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.4724327876984125,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/cuc/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/cuc/8/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.6499999999999997,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/cuc/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/fea/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.05555555555555555,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.06666666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.3834290321180536,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.55,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/5/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/6/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/7/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/8/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/8/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/9/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/9/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/9/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/9/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/10/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/10/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/10/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/10/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/11/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/11/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/11/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/11/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/12/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7607509920634932,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/fea/12/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/fea/12/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.972222222222222,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/fea/12/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/0/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.3648100358423085,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3364810035842309,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/0/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8412025089605771,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/0/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.20555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/la/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/1/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.9434919354838693,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/1/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.39434919354838693,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/1/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9858729838709673,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/1/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/la/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/2/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.8538862007168473,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/2/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.38538862007168473,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/2/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9634715501792118,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/2/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/la/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/3/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.9434919354838733,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/3/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3943491935483874,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/3/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9858729838709683,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/3/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/la/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/4/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.943491935483873,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/4/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3943491935483873,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/4/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9858729838709682,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/4/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/la/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/5/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.8538862007168464,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/5/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3853886200716847,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/5/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9634715501792116,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/5/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/la/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/6/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.9434919354838702,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/6/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/6/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.394349193548387,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/6/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/6/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9858729838709676,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/6/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/6/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/la/6/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/7/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.454415770609335,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/7/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/7/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.34544157706093354,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/7/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/7/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8636039426523338,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/la/7/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/la/7/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.21666666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/la/7/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/0/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.3648100358423054,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3364810035842305,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/0/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8412025089605764,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/0/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.20555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/lb/0/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/1/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.8538862007168486,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/1/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3853886200716849,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/1/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9634715501792122,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/1/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/lb/1/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/2/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.9434919354838702,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/2/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3943491935483871,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/2/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9858729838709676,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/2/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.24444444444444446,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/lb/2/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/3/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.853886200716852,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/3/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3853886200716852,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/3/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.963471550179213,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/3/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2388888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/lb/3/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/4/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 3.7463325306152817,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/4/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.37463325306152817,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/4/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.9365831326538204,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/4/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.2333333333333333,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/lb/4/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/5/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.36021505376344165,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/5/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.036021505376344166,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/5/u/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.09005376344086041,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/lb/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/lb/5/u/m0",
+   "item": "low-density-structure",
+   "asked": null,
+   "got": 0.022222222222222223,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/lb/5/u/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p1/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 1.8632858757062134,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p1/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p1/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 37.26571751412427,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p1/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p1/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 4.3999999999999995,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/p1/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p1/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.5784877288135591,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p1/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p1/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 11.569754576271185,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p1/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p1/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 1.3666666666666665,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/p1/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p2/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 1.2114414915254226,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p2/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p2/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 24.22882983050845,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p2/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p2/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 2.8666666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/p2/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p2/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/p2/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p2/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/p2/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p2/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/p2/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p3/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.614103322033898,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p3/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p3/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 12.28206644067796,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p3/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p3/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 1.4555555555555555,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/p3/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p3/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/p3/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p3/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/p3/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p3/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/p3/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p4/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.6390488888888878,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p4/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p4/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 12.780977777777759,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/p4/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p4/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 1.511111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/p4/m1/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p4/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/p4/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p4/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_ldsbay/c2/p4/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/p4/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/p4/m2/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7576884920634972,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.39444444444444443,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/0/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9077723214285758,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.4277777777777778,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/1/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.907772321428574,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.4277777777777778,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/2/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.757688492063495,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/3/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3888888888888889,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/3/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269777,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/4/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/4/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269773,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/5/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/5/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269755,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/6/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/6/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626979,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/7/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/7/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/8/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269762,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/8/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/8/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/9/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269777,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/9/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/9/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/9/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/10/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269777,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/10/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/10/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/10/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/11/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269755,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/11/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/11/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/11/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/12/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626977,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/12/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/12/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/12/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/13/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.515148642526448,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/13/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/13/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.33888888888888885,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/13/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/14/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.1192979150132263,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/c2/sa/14/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/c2/sa/14/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.25,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/c2/sa/14/f/m0"
+  },
+  {
+   "end": "bay_ldsbay/f_gas_in",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 179.6887111239963,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/f_gas_in"
+  },
+  {
+   "end": "bay_ldsbay/out",
+   "item": "low-density-structure",
+   "asked": 3.4,
+   "got": 3.4,
+   "connected": true,
+   "oracle_end": "bay_ldsbay/out"
+  },
+  {
+   "end": "bay_ldsbay/s0n",
+   "item": "coal",
+   "asked": null,
+   "got": 4.466666666666667,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/s0n"
+  },
+  {
+   "end": "bay_ldsbay/s0s",
+   "item": "coal",
+   "asked": null,
+   "got": 4.544444444444444,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/s0s"
+  },
+  {
+   "end": "bay_ldsbay/s1n",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 24.472222222222218,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/s1n"
+  },
+  {
+   "end": "bay_ldsbay/s1s",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 24.54444444444444,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/s1s"
+  },
+  {
+   "end": "bay_ldsbay/s2n",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 15.933333333333332,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/s2n"
+  },
+  {
+   "end": "bay_ldsbay/s2s",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 15.927777777777777,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/s2s"
+  },
+  {
+   "end": "bay_ldsbay/s3n",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 20.127777777777776,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/s3n"
+  },
+  {
+   "end": "bay_ldsbay/s3s",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 20.116666666666664,
+   "connected": null,
+   "oracle_end": "bay_ldsbay/s3s"
+  }
+ ],
+ "ticks": 3600,
+ "warm": "settle",
+ "windows": 8,
+ "settled": true,
+ "start": 18600,
+ "factorio": "2.1.26",
+ "research": "all",
+ "metered_drivers": [],
+ "passed": true,
+ "layout_sha256": "faa9110ece90591aa3a83daf72d696f2069c0b30fe0031188382ac12c32bc1a7",
+ "date": "2026-12-08T00:34:14"
+}

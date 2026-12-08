@@ -36,7 +36,7 @@
    "end": "bay_grnbay/c1/cu/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.6484407142857285,
+   "got": 1.7613919841269843,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/cu/2/f/m0"
   },
@@ -44,7 +44,7 @@
    "end": "bay_grnbay/c1/cu/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.85,
+   "got": 1.9722222222222223,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/cu/2/f/m0"
   },
@@ -52,7 +52,7 @@
    "end": "bay_grnbay/c1/cu/3/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.8827284226190386,
+   "got": 1.877768105158731,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/cu/3/f/m0"
   },
@@ -60,7 +60,7 @@
    "end": "bay_grnbay/c1/cu/3/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/cu/3/f/m0"
   },
@@ -68,7 +68,7 @@
    "end": "bay_grnbay/c1/cu/4/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.617559523809541,
+   "got": 1.6274801587301593,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/cu/4/f/m0"
   },
@@ -76,7 +76,7 @@
    "end": "bay_grnbay/c1/cu/4/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.8166666666666667,
+   "got": 1.8222222222222222,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/cu/4/f/m0"
   },
@@ -100,7 +100,7 @@
    "end": "bay_grnbay/c1/fe1/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.6484531770833352,
+   "got": 0.633087047371031,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe1/1/f/m0"
   },
@@ -108,7 +108,7 @@
    "end": "bay_grnbay/c1/fe1/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.7333333333333333,
+   "got": 0.7055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe1/1/f/m0"
   },
@@ -116,7 +116,7 @@
    "end": "bay_grnbay/c1/fe1/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8827284226190386,
+   "got": 1.87776810515873,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe1/2/f/m0"
   },
@@ -124,7 +124,7 @@
    "end": "bay_grnbay/c1/fe1/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe1/2/f/m0"
   },
@@ -132,7 +132,7 @@
    "end": "bay_grnbay/c1/fe1/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.750830357142877,
+   "got": 1.7607509920634918,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe1/3/f/m0"
   },
@@ -140,7 +140,7 @@
    "end": "bay_grnbay/c1/fe1/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.95,
+   "got": 1.972222222222222,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe1/3/f/m0"
   },
@@ -148,7 +148,7 @@
    "end": "bay_grnbay/c1/fe2/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6175595238095108,
+   "got": 1.62748015873016,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe2/0/f/m0"
   },
@@ -156,7 +156,7 @@
    "end": "bay_grnbay/c1/fe2/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8166666666666667,
+   "got": 1.8222222222222222,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe2/0/f/m0"
   },
@@ -164,7 +164,7 @@
    "end": "bay_grnbay/c1/fe2/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.867847470238121,
+   "got": 1.8777681051587276,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe2/1/f/m0"
   },
@@ -172,7 +172,7 @@
    "end": "bay_grnbay/c1/fe2/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe2/1/f/m0"
   },
@@ -180,7 +180,7 @@
    "end": "bay_grnbay/c1/fe2/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8678474702380905,
+   "got": 1.8777611941964325,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe2/2/f/m0"
   },
@@ -188,7 +188,7 @@
    "end": "bay_grnbay/c1/fe2/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0833333333333335,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe2/2/f/m0"
   },
@@ -196,7 +196,7 @@
    "end": "bay_grnbay/c1/fe2/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.882728422619069,
+   "got": 1.8777681051587294,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe2/3/f/m0"
   },
@@ -204,7 +204,7 @@
    "end": "bay_grnbay/c1/fe2/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe2/3/f/m0"
   },
@@ -212,7 +212,7 @@
    "end": "bay_grnbay/c1/fe2/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8678474702380603,
+   "got": 1.8777681051587276,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe2/4/f/m0"
   },
@@ -220,7 +220,7 @@
    "end": "bay_grnbay/c1/fe2/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0833333333333335,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe2/4/f/m0"
   },
@@ -228,7 +228,7 @@
    "end": "bay_grnbay/c1/fe2/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7508303571428465,
+   "got": 1.7607509920634932,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe2/5/f/m0"
   },
@@ -236,7 +236,7 @@
    "end": "bay_grnbay/c1/fe2/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666666,
+   "got": 1.9722222222222223,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe2/5/f/m0"
   },
@@ -244,7 +244,7 @@
    "end": "bay_grnbay/c1/fe2/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6324404761904892,
+   "got": 1.6225198412698412,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe2/6/f/m0"
   },
@@ -260,7 +260,7 @@
    "end": "bay_grnbay/c1/fe2/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.2846369047618889,
+   "got": 1.2945575396825406,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe2/7/f/m0"
   },
@@ -292,7 +292,7 @@
    "end": "bay_grnbay/c1/fe3/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.18333333333333332,
+   "got": 0.1777777777777765,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe3/1/f/m0"
   },
@@ -300,7 +300,7 @@
    "end": "bay_grnbay/c1/fe3/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.2,
+   "got": 0.20000000000000004,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe3/1/f/m0"
   },
@@ -308,7 +308,7 @@
    "end": "bay_grnbay/c1/fe3/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8508800613839411,
+   "got": 1.8777681051587294,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe3/2/f/m0"
   },
@@ -316,7 +316,7 @@
    "end": "bay_grnbay/c1/fe3/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0833333333333335,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe3/2/f/m0"
   },
@@ -324,7 +324,7 @@
    "end": "bay_grnbay/c1/fe3/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8827284226190386,
+   "got": 1.877768105158731,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe3/3/f/m0"
   },
@@ -332,7 +332,7 @@
    "end": "bay_grnbay/c1/fe3/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe3/3/f/m0"
   },
@@ -340,7 +340,7 @@
    "end": "bay_grnbay/c1/fe3/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.765711309523825,
+   "got": 1.7557906746031746,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe3/4/f/m0"
   },
@@ -348,7 +348,7 @@
    "end": "bay_grnbay/c1/fe3/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9833333333333334,
+   "got": 1.9666666666666666,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe3/4/f/m0"
   },
@@ -356,7 +356,7 @@
    "end": "bay_grnbay/c1/fe3/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4823534226190531,
+   "got": 1.4773931051587315,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/fe3/5/f/m0"
   },
@@ -364,7 +364,7 @@
    "end": "bay_grnbay/c1/fe3/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.65,
+   "got": 1.6555555555555557,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/fe3/5/f/m0"
   },
@@ -412,7 +412,7 @@
    "end": "bay_grnbay/c1/gr/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 5.851612903225759,
+   "got": 5.7717921146953435,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/gr/1/c/m0"
   },
@@ -420,7 +420,7 @@
    "end": "bay_grnbay/c1/gr/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 14.533333333333333,
+   "got": 14.322222222222223,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/gr/1/c/m0"
   },
@@ -428,7 +428,7 @@
    "end": "bay_grnbay/c1/gr/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 4.835717419354841,
+   "got": 4.7722777195340464,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/gr/1/g/m0"
   },
@@ -436,7 +436,7 @@
    "end": "bay_grnbay/c1/gr/1/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 14.507152258064526,
+   "got": 14.316833158602138,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/gr/1/g/m0"
   },
@@ -444,7 +444,7 @@
    "end": "bay_grnbay/c1/gr/1/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 6.0,
+   "got": 5.916666666666667,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/gr/1/g/m0"
   },
@@ -452,7 +452,7 @@
    "end": "bay_grnbay/c1/ins/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 8.498858064516147,
+   "got": 8.421036523297486,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/ins/0/g/m0"
   },
@@ -460,7 +460,7 @@
    "end": "bay_grnbay/c1/ins/0/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 5.283333333333333,
+   "got": 5.216666666666667,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/ins/0/g/m0"
   },
@@ -468,7 +468,7 @@
    "end": "bay_grnbay/c1/ins/0/i/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 5.3,
+   "got": 5.216666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/ins/0/i/m0"
   },
@@ -476,7 +476,7 @@
    "end": "bay_grnbay/c1/ins/0/i/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 5.3,
+   "got": 5.216666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/ins/0/i/m0"
   },
@@ -484,7 +484,7 @@
    "end": "bay_grnbay/c1/ins/0/i/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 5.3,
+   "got": 5.216666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/ins/0/i/m0"
   },
@@ -492,7 +492,7 @@
    "end": "bay_grnbay/c1/ins/0/i/m0",
    "item": "inserter",
    "asked": null,
-   "got": 5.3,
+   "got": 5.216666666666667,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/ins/0/i/m0"
   },
@@ -500,7 +500,7 @@
    "end": "bay_grnbay/c1/ins/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.9333333333333181,
+   "got": 1.1222222222222216,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/ins/1/g/m0"
   },
@@ -508,7 +508,7 @@
    "end": "bay_grnbay/c1/ins/1/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.5833333333333334,
+   "got": 0.6944444444444445,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/ins/1/g/m0"
   },
@@ -516,7 +516,7 @@
    "end": "bay_grnbay/c1/ins/1/i/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.6,
+   "got": 0.6944444444444445,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/ins/1/i/m0"
   },
@@ -524,7 +524,7 @@
    "end": "bay_grnbay/c1/ins/1/i/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.6,
+   "got": 0.6944444444444445,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/ins/1/i/m0"
   },
@@ -532,7 +532,7 @@
    "end": "bay_grnbay/c1/ins/1/i/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.6,
+   "got": 0.6944444444444445,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/ins/1/i/m0"
   },
@@ -540,7 +540,7 @@
    "end": "bay_grnbay/c1/ins/1/i/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.6,
+   "got": 0.6944444444444445,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/ins/1/i/m0"
   },
@@ -548,7 +548,7 @@
    "end": "bay_grnbay/c1/s1/0/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.3846559139784934,
+   "got": 0.3936164874551966,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/0/u/m0"
   },
@@ -556,7 +556,7 @@
    "end": "bay_grnbay/c1/s1/0/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.3846559139784934,
+   "got": 0.3936164874551966,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/0/u/m0"
   },
@@ -564,7 +564,7 @@
    "end": "bay_grnbay/c1/s1/0/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.4666666666666667,
+   "got": 0.48888888888888893,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s1/0/u/m0"
   },
@@ -572,7 +572,7 @@
    "end": "bay_grnbay/c1/s1/1/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.449947580645162,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/1/u/m0"
   },
@@ -580,7 +580,7 @@
    "end": "bay_grnbay/c1/s1/1/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.449947580645162,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/1/u/m0"
   },
@@ -588,7 +588,7 @@
    "end": "bay_grnbay/c1/s1/1/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5555555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s1/1/u/m0"
   },
@@ -596,7 +596,7 @@
    "end": "bay_grnbay/c1/s1/2/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.449947580645162,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/2/u/m0"
   },
@@ -604,7 +604,7 @@
    "end": "bay_grnbay/c1/s1/2/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.449947580645162,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/2/u/m0"
   },
@@ -612,7 +612,7 @@
    "end": "bay_grnbay/c1/s1/2/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5666666666666667,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s1/2/u/m0"
   },
@@ -620,7 +620,7 @@
    "end": "bay_grnbay/c1/s1/3/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499475806451618,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/3/u/m0"
   },
@@ -628,7 +628,7 @@
    "end": "bay_grnbay/c1/s1/3/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499475806451618,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/3/u/m0"
   },
@@ -636,7 +636,7 @@
    "end": "bay_grnbay/c1/s1/3/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5666666666666667,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s1/3/u/m0"
   },
@@ -644,7 +644,7 @@
    "end": "bay_grnbay/c1/s1/4/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4451672849462372,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/4/u/m0"
   },
@@ -652,7 +652,7 @@
    "end": "bay_grnbay/c1/s1/4/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4451672849462372,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/4/u/m0"
   },
@@ -660,7 +660,7 @@
    "end": "bay_grnbay/c1/s1/4/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5666666666666667,
+   "got": 0.5555555555555555,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s1/4/u/m0"
   },
@@ -668,7 +668,7 @@
    "end": "bay_grnbay/c1/s1/5/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.44810403785842634,
+   "got": 0.41672392734468405,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/5/u/m0"
   },
@@ -676,7 +676,7 @@
    "end": "bay_grnbay/c1/s1/5/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.44810403785842634,
+   "got": 0.41672392734468405,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/5/u/m0"
   },
@@ -684,7 +684,7 @@
    "end": "bay_grnbay/c1/s1/5/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5166666666666667,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s1/5/u/m0"
   },
@@ -692,7 +692,7 @@
    "end": "bay_grnbay/c1/s1/6/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.34805172043011223,
+   "got": 0.35003274193548295,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/6/u/m0"
   },
@@ -700,7 +700,7 @@
    "end": "bay_grnbay/c1/s1/6/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.34805172043011223,
+   "got": 0.35003274193548295,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s1/6/u/m0"
   },
@@ -716,7 +716,7 @@
    "end": "bay_grnbay/c1/s2/0/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.384655913978501,
+   "got": 0.3936164874551966,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/0/u/m0"
   },
@@ -724,7 +724,7 @@
    "end": "bay_grnbay/c1/s2/0/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.384655913978501,
+   "got": 0.3936164874551966,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/0/u/m0"
   },
@@ -732,7 +732,7 @@
    "end": "bay_grnbay/c1/s2/0/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.48333333333333334,
+   "got": 0.48888888888888893,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s2/0/u/m0"
   },
@@ -740,7 +740,7 @@
    "end": "bay_grnbay/c1/s2/1/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499475806451618,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/1/u/m0"
   },
@@ -748,7 +748,7 @@
    "end": "bay_grnbay/c1/s2/1/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499475806451618,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/1/u/m0"
   },
@@ -756,7 +756,7 @@
    "end": "bay_grnbay/c1/s2/1/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5555555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s2/1/u/m0"
   },
@@ -764,7 +764,7 @@
    "end": "bay_grnbay/c1/s2/2/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.44994758064516166,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/2/u/m0"
   },
@@ -772,7 +772,7 @@
    "end": "bay_grnbay/c1/s2/2/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.44994758064516166,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/2/u/m0"
   },
@@ -780,7 +780,7 @@
    "end": "bay_grnbay/c1/s2/2/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5666666666666667,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s2/2/u/m0"
   },
@@ -788,7 +788,7 @@
    "end": "bay_grnbay/c1/s2/3/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.44546729390681067,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/3/u/m0"
   },
@@ -796,7 +796,7 @@
    "end": "bay_grnbay/c1/s2/3/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.44546729390681067,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/3/u/m0"
   },
@@ -804,7 +804,7 @@
    "end": "bay_grnbay/c1/s2/3/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5555555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s2/3/u/m0"
   },
@@ -812,7 +812,7 @@
    "end": "bay_grnbay/c1/s2/4/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499435823626052,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/4/u/m0"
   },
@@ -820,7 +820,7 @@
    "end": "bay_grnbay/c1/s2/4/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499435823626052,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/4/u/m0"
   },
@@ -828,7 +828,7 @@
    "end": "bay_grnbay/c1/s2/4/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s2/4/u/m0"
   },
@@ -836,7 +836,7 @@
    "end": "bay_grnbay/c1/s2/5/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.41771977486558476,
+   "got": 0.4388374910394271,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/5/u/m0"
   },
@@ -844,7 +844,7 @@
    "end": "bay_grnbay/c1/s2/5/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.41771977486558476,
+   "got": 0.4388374910394271,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/5/u/m0"
   },
@@ -852,7 +852,7 @@
    "end": "bay_grnbay/c1/s2/5/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5166666666666667,
+   "got": 0.5444444444444444,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s2/5/u/m0"
   },
@@ -860,7 +860,7 @@
    "end": "bay_grnbay/c1/s2/6/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.3826349462365594,
+   "got": 0.3336160931899635,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/6/u/m0"
   },
@@ -868,7 +868,7 @@
    "end": "bay_grnbay/c1/s2/6/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.3826349462365594,
+   "got": 0.3336160931899635,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/s2/6/u/m0"
   },
@@ -876,7 +876,7 @@
    "end": "bay_grnbay/c1/s2/6/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.4666666666666667,
+   "got": 0.41111111111111115,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/s2/6/u/m0"
   },
@@ -884,7 +884,7 @@
    "end": "bay_grnbay/c1/tb/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 4.72841752688158,
+   "got": 4.766666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/tb/0/g/m0"
   },
@@ -892,7 +892,7 @@
    "end": "bay_grnbay/c1/tb/0/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 2.933333333333333,
+   "got": 2.9555555555555557,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/tb/0/g/m0"
   },
@@ -900,7 +900,7 @@
    "end": "bay_grnbay/c1/tb/0/t/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 3.0,
+   "got": 2.966666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/tb/0/t/m0"
   },
@@ -908,7 +908,7 @@
    "end": "bay_grnbay/c1/tb/0/t/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 3.0,
+   "got": 2.966666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c1/tb/0/t/m0"
   },
@@ -916,7 +916,7 @@
    "end": "bay_grnbay/c1/tb/0/t/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 6.0,
+   "got": 5.933333333333334,
    "connected": null,
    "oracle_end": "bay_grnbay/c1/tb/0/t/m0"
   },
@@ -956,7 +956,7 @@
    "end": "bay_grnbay/c2/cu/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.6484407142857285,
+   "got": 1.7613919841269843,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/cu/2/f/m0"
   },
@@ -964,7 +964,7 @@
    "end": "bay_grnbay/c2/cu/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.85,
+   "got": 1.9722222222222223,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/cu/2/f/m0"
   },
@@ -972,7 +972,7 @@
    "end": "bay_grnbay/c2/cu/3/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.8827284226190386,
+   "got": 1.877768105158731,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/cu/3/f/m0"
   },
@@ -980,7 +980,7 @@
    "end": "bay_grnbay/c2/cu/3/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/cu/3/f/m0"
   },
@@ -988,7 +988,7 @@
    "end": "bay_grnbay/c2/cu/4/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.617559523809541,
+   "got": 1.6274801587301593,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/cu/4/f/m0"
   },
@@ -996,7 +996,7 @@
    "end": "bay_grnbay/c2/cu/4/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.8166666666666667,
+   "got": 1.8222222222222222,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/cu/4/f/m0"
   },
@@ -1020,7 +1020,7 @@
    "end": "bay_grnbay/c2/fe1/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.6484531770833352,
+   "got": 0.633087047371031,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe1/1/f/m0"
   },
@@ -1028,7 +1028,7 @@
    "end": "bay_grnbay/c2/fe1/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.7333333333333333,
+   "got": 0.7055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe1/1/f/m0"
   },
@@ -1036,7 +1036,7 @@
    "end": "bay_grnbay/c2/fe1/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8827284226190386,
+   "got": 1.87776810515873,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe1/2/f/m0"
   },
@@ -1044,7 +1044,7 @@
    "end": "bay_grnbay/c2/fe1/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe1/2/f/m0"
   },
@@ -1052,7 +1052,7 @@
    "end": "bay_grnbay/c2/fe1/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.750830357142877,
+   "got": 1.7607509920634918,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe1/3/f/m0"
   },
@@ -1060,7 +1060,7 @@
    "end": "bay_grnbay/c2/fe1/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.95,
+   "got": 1.972222222222222,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe1/3/f/m0"
   },
@@ -1068,7 +1068,7 @@
    "end": "bay_grnbay/c2/fe2/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6175595238095108,
+   "got": 1.62748015873016,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe2/0/f/m0"
   },
@@ -1076,7 +1076,7 @@
    "end": "bay_grnbay/c2/fe2/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8166666666666667,
+   "got": 1.8222222222222222,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe2/0/f/m0"
   },
@@ -1084,7 +1084,7 @@
    "end": "bay_grnbay/c2/fe2/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.867847470238121,
+   "got": 1.8777681051587276,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe2/1/f/m0"
   },
@@ -1092,7 +1092,7 @@
    "end": "bay_grnbay/c2/fe2/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe2/1/f/m0"
   },
@@ -1100,7 +1100,7 @@
    "end": "bay_grnbay/c2/fe2/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8678474702380905,
+   "got": 1.8777611941964325,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe2/2/f/m0"
   },
@@ -1108,7 +1108,7 @@
    "end": "bay_grnbay/c2/fe2/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0833333333333335,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe2/2/f/m0"
   },
@@ -1116,7 +1116,7 @@
    "end": "bay_grnbay/c2/fe2/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.882728422619069,
+   "got": 1.8777681051587294,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe2/3/f/m0"
   },
@@ -1124,7 +1124,7 @@
    "end": "bay_grnbay/c2/fe2/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe2/3/f/m0"
   },
@@ -1132,7 +1132,7 @@
    "end": "bay_grnbay/c2/fe2/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8678474702380603,
+   "got": 1.8777681051587276,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe2/4/f/m0"
   },
@@ -1140,7 +1140,7 @@
    "end": "bay_grnbay/c2/fe2/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0833333333333335,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe2/4/f/m0"
   },
@@ -1148,7 +1148,7 @@
    "end": "bay_grnbay/c2/fe2/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7508303571428465,
+   "got": 1.7607509920634932,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe2/5/f/m0"
   },
@@ -1156,7 +1156,7 @@
    "end": "bay_grnbay/c2/fe2/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666666,
+   "got": 1.9722222222222223,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe2/5/f/m0"
   },
@@ -1164,7 +1164,7 @@
    "end": "bay_grnbay/c2/fe2/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6324404761904892,
+   "got": 1.6225198412698412,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe2/6/f/m0"
   },
@@ -1180,7 +1180,7 @@
    "end": "bay_grnbay/c2/fe2/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.2846369047618889,
+   "got": 1.2945575396825406,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe2/7/f/m0"
   },
@@ -1212,7 +1212,7 @@
    "end": "bay_grnbay/c2/fe3/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.18333333333333332,
+   "got": 0.1777777777777765,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe3/1/f/m0"
   },
@@ -1220,7 +1220,7 @@
    "end": "bay_grnbay/c2/fe3/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.2,
+   "got": 0.20000000000000004,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe3/1/f/m0"
   },
@@ -1228,7 +1228,7 @@
    "end": "bay_grnbay/c2/fe3/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8508800613839411,
+   "got": 1.8777681051587294,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe3/2/f/m0"
   },
@@ -1236,7 +1236,7 @@
    "end": "bay_grnbay/c2/fe3/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0833333333333335,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe3/2/f/m0"
   },
@@ -1244,7 +1244,7 @@
    "end": "bay_grnbay/c2/fe3/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8827284226190386,
+   "got": 1.877768105158731,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe3/3/f/m0"
   },
@@ -1252,7 +1252,7 @@
    "end": "bay_grnbay/c2/fe3/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe3/3/f/m0"
   },
@@ -1260,7 +1260,7 @@
    "end": "bay_grnbay/c2/fe3/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.765711309523825,
+   "got": 1.7557906746031746,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe3/4/f/m0"
   },
@@ -1268,7 +1268,7 @@
    "end": "bay_grnbay/c2/fe3/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9833333333333334,
+   "got": 1.9666666666666666,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe3/4/f/m0"
   },
@@ -1276,7 +1276,7 @@
    "end": "bay_grnbay/c2/fe3/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4823534226190531,
+   "got": 1.4773931051587315,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/fe3/5/f/m0"
   },
@@ -1284,7 +1284,7 @@
    "end": "bay_grnbay/c2/fe3/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.65,
+   "got": 1.6555555555555557,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/fe3/5/f/m0"
   },
@@ -1332,7 +1332,7 @@
    "end": "bay_grnbay/c2/gr/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 5.851612903225759,
+   "got": 5.7717921146953435,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/gr/1/c/m0"
   },
@@ -1340,7 +1340,7 @@
    "end": "bay_grnbay/c2/gr/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 14.533333333333333,
+   "got": 14.322222222222223,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/gr/1/c/m0"
   },
@@ -1348,7 +1348,7 @@
    "end": "bay_grnbay/c2/gr/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 4.835717419354841,
+   "got": 4.7722777195340464,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/gr/1/g/m0"
   },
@@ -1356,7 +1356,7 @@
    "end": "bay_grnbay/c2/gr/1/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 14.507152258064526,
+   "got": 14.316833158602138,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/gr/1/g/m0"
   },
@@ -1364,7 +1364,7 @@
    "end": "bay_grnbay/c2/gr/1/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 6.0,
+   "got": 5.916666666666667,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/gr/1/g/m0"
   },
@@ -1372,7 +1372,7 @@
    "end": "bay_grnbay/c2/ins/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 8.498858064516147,
+   "got": 8.421036523297486,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/ins/0/g/m0"
   },
@@ -1380,7 +1380,7 @@
    "end": "bay_grnbay/c2/ins/0/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 5.283333333333333,
+   "got": 5.216666666666667,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/ins/0/g/m0"
   },
@@ -1388,7 +1388,7 @@
    "end": "bay_grnbay/c2/ins/0/i/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 5.3,
+   "got": 5.216666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/ins/0/i/m0"
   },
@@ -1396,7 +1396,7 @@
    "end": "bay_grnbay/c2/ins/0/i/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 5.3,
+   "got": 5.216666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/ins/0/i/m0"
   },
@@ -1404,7 +1404,7 @@
    "end": "bay_grnbay/c2/ins/0/i/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 5.3,
+   "got": 5.216666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/ins/0/i/m0"
   },
@@ -1412,7 +1412,7 @@
    "end": "bay_grnbay/c2/ins/0/i/m0",
    "item": "inserter",
    "asked": null,
-   "got": 5.3,
+   "got": 5.216666666666667,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/ins/0/i/m0"
   },
@@ -1420,7 +1420,7 @@
    "end": "bay_grnbay/c2/ins/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.9333333333333181,
+   "got": 1.1222222222222216,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/ins/1/g/m0"
   },
@@ -1428,7 +1428,7 @@
    "end": "bay_grnbay/c2/ins/1/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.5833333333333334,
+   "got": 0.6944444444444445,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/ins/1/g/m0"
   },
@@ -1436,7 +1436,7 @@
    "end": "bay_grnbay/c2/ins/1/i/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.6,
+   "got": 0.6944444444444445,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/ins/1/i/m0"
   },
@@ -1444,7 +1444,7 @@
    "end": "bay_grnbay/c2/ins/1/i/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.6,
+   "got": 0.6944444444444445,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/ins/1/i/m0"
   },
@@ -1452,7 +1452,7 @@
    "end": "bay_grnbay/c2/ins/1/i/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.6,
+   "got": 0.6944444444444445,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/ins/1/i/m0"
   },
@@ -1460,7 +1460,7 @@
    "end": "bay_grnbay/c2/ins/1/i/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.6,
+   "got": 0.6944444444444445,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/ins/1/i/m0"
   },
@@ -1468,7 +1468,7 @@
    "end": "bay_grnbay/c2/s1/0/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.3846559139784934,
+   "got": 0.3936164874551966,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/0/u/m0"
   },
@@ -1476,7 +1476,7 @@
    "end": "bay_grnbay/c2/s1/0/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.3846559139784934,
+   "got": 0.3936164874551966,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/0/u/m0"
   },
@@ -1484,7 +1484,7 @@
    "end": "bay_grnbay/c2/s1/0/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.4666666666666667,
+   "got": 0.48888888888888893,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s1/0/u/m0"
   },
@@ -1492,7 +1492,7 @@
    "end": "bay_grnbay/c2/s1/1/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.449947580645162,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/1/u/m0"
   },
@@ -1500,7 +1500,7 @@
    "end": "bay_grnbay/c2/s1/1/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.449947580645162,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/1/u/m0"
   },
@@ -1508,7 +1508,7 @@
    "end": "bay_grnbay/c2/s1/1/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5555555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s1/1/u/m0"
   },
@@ -1516,7 +1516,7 @@
    "end": "bay_grnbay/c2/s1/2/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.449947580645162,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/2/u/m0"
   },
@@ -1524,7 +1524,7 @@
    "end": "bay_grnbay/c2/s1/2/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.449947580645162,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/2/u/m0"
   },
@@ -1532,7 +1532,7 @@
    "end": "bay_grnbay/c2/s1/2/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5666666666666667,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s1/2/u/m0"
   },
@@ -1540,7 +1540,7 @@
    "end": "bay_grnbay/c2/s1/3/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499475806451618,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/3/u/m0"
   },
@@ -1548,7 +1548,7 @@
    "end": "bay_grnbay/c2/s1/3/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499475806451618,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/3/u/m0"
   },
@@ -1556,7 +1556,7 @@
    "end": "bay_grnbay/c2/s1/3/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5666666666666667,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s1/3/u/m0"
   },
@@ -1564,7 +1564,7 @@
    "end": "bay_grnbay/c2/s1/4/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4451672849462372,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/4/u/m0"
   },
@@ -1572,7 +1572,7 @@
    "end": "bay_grnbay/c2/s1/4/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4451672849462372,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/4/u/m0"
   },
@@ -1580,7 +1580,7 @@
    "end": "bay_grnbay/c2/s1/4/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5666666666666667,
+   "got": 0.5555555555555555,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s1/4/u/m0"
   },
@@ -1588,7 +1588,7 @@
    "end": "bay_grnbay/c2/s1/5/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.44810403785842634,
+   "got": 0.41672392734468405,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/5/u/m0"
   },
@@ -1596,7 +1596,7 @@
    "end": "bay_grnbay/c2/s1/5/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.44810403785842634,
+   "got": 0.41672392734468405,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/5/u/m0"
   },
@@ -1604,7 +1604,7 @@
    "end": "bay_grnbay/c2/s1/5/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5166666666666667,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s1/5/u/m0"
   },
@@ -1612,7 +1612,7 @@
    "end": "bay_grnbay/c2/s1/6/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.34805172043011223,
+   "got": 0.35003274193548295,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/6/u/m0"
   },
@@ -1620,7 +1620,7 @@
    "end": "bay_grnbay/c2/s1/6/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.34805172043011223,
+   "got": 0.35003274193548295,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s1/6/u/m0"
   },
@@ -1636,7 +1636,7 @@
    "end": "bay_grnbay/c2/s2/0/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.384655913978501,
+   "got": 0.3936164874551966,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/0/u/m0"
   },
@@ -1644,7 +1644,7 @@
    "end": "bay_grnbay/c2/s2/0/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.384655913978501,
+   "got": 0.3936164874551966,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/0/u/m0"
   },
@@ -1652,7 +1652,7 @@
    "end": "bay_grnbay/c2/s2/0/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.48333333333333334,
+   "got": 0.48888888888888893,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s2/0/u/m0"
   },
@@ -1660,7 +1660,7 @@
    "end": "bay_grnbay/c2/s2/1/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499475806451618,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/1/u/m0"
   },
@@ -1668,7 +1668,7 @@
    "end": "bay_grnbay/c2/s2/1/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499475806451618,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/1/u/m0"
   },
@@ -1676,7 +1676,7 @@
    "end": "bay_grnbay/c2/s2/1/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5555555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s2/1/u/m0"
   },
@@ -1684,7 +1684,7 @@
    "end": "bay_grnbay/c2/s2/2/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.44994758064516166,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/2/u/m0"
   },
@@ -1692,7 +1692,7 @@
    "end": "bay_grnbay/c2/s2/2/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.44994758064516166,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/2/u/m0"
   },
@@ -1700,7 +1700,7 @@
    "end": "bay_grnbay/c2/s2/2/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5666666666666667,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s2/2/u/m0"
   },
@@ -1708,7 +1708,7 @@
    "end": "bay_grnbay/c2/s2/3/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.44546729390681067,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/3/u/m0"
   },
@@ -1716,7 +1716,7 @@
    "end": "bay_grnbay/c2/s2/3/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.44546729390681067,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/3/u/m0"
   },
@@ -1724,7 +1724,7 @@
    "end": "bay_grnbay/c2/s2/3/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5555555555555556,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s2/3/u/m0"
   },
@@ -1732,7 +1732,7 @@
    "end": "bay_grnbay/c2/s2/4/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499435823626052,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/4/u/m0"
   },
@@ -1740,7 +1740,7 @@
    "end": "bay_grnbay/c2/s2/4/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.4499475806451604,
+   "got": 0.4499435823626052,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/4/u/m0"
   },
@@ -1748,7 +1748,7 @@
    "end": "bay_grnbay/c2/s2/4/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.55,
+   "got": 0.5611111111111111,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s2/4/u/m0"
   },
@@ -1756,7 +1756,7 @@
    "end": "bay_grnbay/c2/s2/5/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.41771977486558476,
+   "got": 0.4388374910394271,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/5/u/m0"
   },
@@ -1764,7 +1764,7 @@
    "end": "bay_grnbay/c2/s2/5/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.41771977486558476,
+   "got": 0.4388374910394271,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/5/u/m0"
   },
@@ -1772,7 +1772,7 @@
    "end": "bay_grnbay/c2/s2/5/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.5166666666666667,
+   "got": 0.5444444444444444,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s2/5/u/m0"
   },
@@ -1780,7 +1780,7 @@
    "end": "bay_grnbay/c2/s2/6/u/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 0.3826349462365594,
+   "got": 0.3336160931899635,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/6/u/m0"
   },
@@ -1788,7 +1788,7 @@
    "end": "bay_grnbay/c2/s2/6/u/m0",
    "item": "inserter",
    "asked": null,
-   "got": 0.3826349462365594,
+   "got": 0.3336160931899635,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/s2/6/u/m0"
   },
@@ -1796,7 +1796,7 @@
    "end": "bay_grnbay/c2/s2/6/u/m0",
    "item": "logistic-science-pack",
    "asked": null,
-   "got": 0.4666666666666667,
+   "got": 0.41111111111111115,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/s2/6/u/m0"
   },
@@ -1804,7 +1804,7 @@
    "end": "bay_grnbay/c2/tb/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 4.72841752688158,
+   "got": 4.766666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/tb/0/g/m0"
   },
@@ -1812,7 +1812,7 @@
    "end": "bay_grnbay/c2/tb/0/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 2.933333333333333,
+   "got": 2.9555555555555557,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/tb/0/g/m0"
   },
@@ -1820,7 +1820,7 @@
    "end": "bay_grnbay/c2/tb/0/t/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 3.0,
+   "got": 2.966666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/tb/0/t/m0"
   },
@@ -1828,7 +1828,7 @@
    "end": "bay_grnbay/c2/tb/0/t/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 3.0,
+   "got": 2.966666666666667,
    "connected": true,
    "oracle_end": "bay_grnbay/c2/tb/0/t/m0"
   },
@@ -1836,7 +1836,7 @@
    "end": "bay_grnbay/c2/tb/0/t/m0",
    "item": "transport-belt",
    "asked": null,
-   "got": 6.0,
+   "got": 5.933333333333334,
    "connected": null,
    "oracle_end": "bay_grnbay/c2/tb/0/t/m0"
   },
@@ -1844,7 +1844,7 @@
    "end": "bay_grnbay/out_a",
    "item": "logistic-science-pack",
    "asked": 8.3333,
-   "got": 7.366666666666666,
+   "got": 7.333333333333333,
    "connected": true,
    "oracle_end": "bay_grnbay/out_a"
   },
@@ -1852,7 +1852,7 @@
    "end": "bay_grnbay/out_b",
    "item": "logistic-science-pack",
    "asked": 8.3333,
-   "got": 7.35,
+   "got": 7.3500000000000005,
    "connected": true,
    "oracle_end": "bay_grnbay/out_b"
   },
@@ -1860,7 +1860,7 @@
    "end": "bay_grnbay/s0n",
    "item": "copper-ore",
    "asked": null,
-   "got": 5.116666666666666,
+   "got": 5.25,
    "connected": null,
    "oracle_end": "bay_grnbay/s0n"
   },
@@ -1868,7 +1868,7 @@
    "end": "bay_grnbay/s0s",
    "item": "copper-ore",
    "asked": null,
-   "got": 5.116666666666666,
+   "got": 5.25,
    "connected": null,
    "oracle_end": "bay_grnbay/s0s"
   },
@@ -1876,7 +1876,7 @@
    "end": "bay_grnbay/s1n",
    "item": "iron-ore",
    "asked": null,
-   "got": 25.383333333333333,
+   "got": 25.316666666666666,
    "connected": null,
    "oracle_end": "bay_grnbay/s1n"
   },
@@ -1884,20 +1884,20 @@
    "end": "bay_grnbay/s1s",
    "item": "iron-ore",
    "asked": null,
-   "got": 25.383333333333333,
+   "got": 25.316666666666666,
    "connected": null,
    "oracle_end": "bay_grnbay/s1s"
   }
  ],
  "ticks": 3600,
  "warm": "settle",
- "windows": 120,
- "settled": false,
- "start": 429000,
+ "windows": 9,
+ "settled": true,
+ "start": 22200,
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
  "passed": false,
  "layout_sha256": "fda148e359be7a442fba6f05567ab1c735842ce7dc1f779569e219e49b930829",
- "date": "2026-12-08T00:04:54"
+ "date": "2026-12-08T00:33:55"
 }

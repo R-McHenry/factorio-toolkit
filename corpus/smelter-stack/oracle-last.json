@@ -12,7 +12,7 @@
    "end": "box2",
    "item": "iron-plate",
    "asked": 2.5,
-   "got": 2.5833333333333335,
+   "got": 2.4555555555555557,
    "connected": true,
    "oracle_end": "box2/c0"
   },
@@ -20,7 +20,7 @@
    "end": "box3",
    "item": "iron-plate",
    "asked": 2.5,
-   "got": 2.4166666666666665,
+   "got": 2.5,
    "connected": true,
    "oracle_end": "box3/c0"
   },
@@ -28,7 +28,7 @@
    "end": "coal1",
    "item": "coal",
    "asked": 0.54,
-   "got": 0.5333333333333333,
+   "got": 0.5388888888888889,
    "connected": null,
    "oracle_end": "coal1/c0"
   },
@@ -52,7 +52,7 @@
    "end": "ore3",
    "item": "iron-ore",
    "asked": 2.5,
-   "got": 2.5,
+   "got": 2.488888888888889,
    "connected": null,
    "oracle_end": "ore3/c0"
   },
@@ -60,7 +60,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m0"
   },
@@ -68,7 +68,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m0"
   },
@@ -76,7 +76,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m1"
   },
@@ -84,7 +84,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m1"
   },
@@ -92,7 +92,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m2"
   },
@@ -100,7 +100,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m2"
   },
@@ -140,7 +140,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m5"
   },
@@ -148,7 +148,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m5"
   },
@@ -172,7 +172,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m7"
   },
@@ -180,7 +180,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m7"
   },
@@ -188,7 +188,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m8"
   },
@@ -196,7 +196,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m8"
   },
@@ -220,7 +220,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m10"
   },
@@ -228,7 +228,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m10"
   },
@@ -236,7 +236,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.2888888888888889,
    "connected": true,
    "oracle_end": "smelt/m11"
   },
@@ -244,7 +244,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.2888888888888889,
    "connected": null,
    "oracle_end": "smelt/m11"
   },
@@ -268,7 +268,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m13"
   },
@@ -276,7 +276,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m13"
   },
@@ -284,7 +284,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m14"
   },
@@ -292,7 +292,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m14"
   },
@@ -332,7 +332,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m17"
   },
@@ -340,7 +340,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m17"
   },
@@ -348,7 +348,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m18"
   },
@@ -356,7 +356,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m18"
   },
@@ -364,7 +364,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m19"
   },
@@ -372,7 +372,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m19"
   },
@@ -380,7 +380,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m20"
   },
@@ -388,7 +388,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m20"
   },
@@ -396,7 +396,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m21"
   },
@@ -404,7 +404,7 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m21"
   },
@@ -428,7 +428,7 @@
    "end": "smelt",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.3,
+   "got": 0.3111111111111111,
    "connected": true,
    "oracle_end": "smelt/m23"
   },
@@ -436,14 +436,14 @@
    "end": "smelt",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.3,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "smelt/m23"
   }
  ],
  "ticks": 3600,
  "warm": "settle",
- "windows": 35,
+ "windows": 37,
  "settled": true,
  "start": 123000,
  "factorio": "2.1.26",
@@ -456,5 +456,5 @@
  ],
  "passed": true,
  "layout_sha256": "d2f5d7b22a59f5552d99363ce5938b1e516be7458c7d6ef401889d8a5fc1a968",
- "date": "2026-12-07T23:37:00"
+ "date": "2026-12-08T00:49:58"
 }
