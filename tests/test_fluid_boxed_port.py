@@ -71,5 +71,24 @@ class BoxedPortTest(unittest.TestCase):
         self.assertEqual(rep.nets["g"].status, "connected")
 
 
+class FluidJudgeTest(unittest.TestCase):
+    def test_the_judge_grades_fluid_ends_by_their_pipes(self):
+        """SPEC N4 (part 6 for fluids): the gas ends of a routed chemical plant are graded like
+        any end: their figure carried where the pipes join them, nothing where no pipe does,
+        and the net not-routed then."""
+        from fkcore import route, steps
+        flat, lay = placed()
+        table = steps.asks(flat, CAT)
+        r = route.route_layout(flat, lay, CAT)
+        j = steps.judge(flat, r.layout, CAT, table)
+        gas = j.of("g")
+        self.assertEqual(len(gas), 2)
+        self.assertTrue(all(x.got == x.asked and x.met for x in gas), gas)
+        self.assertTrue(j.verdict.complete)
+        bare = steps.judge(flat, lay, CAT, table)
+        self.assertTrue(all(x.got == 0.0 and x.met is False for x in bare.of("g")))
+        self.assertEqual(bare.nets["g"].status, "not-routed")
+
+
 if __name__ == "__main__":
     unittest.main()
