@@ -760,6 +760,38 @@ def _lane_sets(lanes):
             "R": frozenset() if lanes[1] == EMPTY else frozenset((lanes[1],))}
 
 
+_FED, _TUNNEL = {}, {}
+
+
+def _fed_ids(kind, d, feeds):
+    """``lanephys.fed(kind, d, feeds)`` for feeds [(heading * 4, (L, R) ids)]: one answer a
+    carrier, heading and set of feeds (``propagate`` asks the same few again and again; the
+    review of 5.0, empirical[5]). -> ({lane: frozenset}, lost): the caller's to read, not to
+    change."""
+    key = (kind, d, feeds)
+    try:
+        got = _FED.get(key)
+    except TypeError:                       # (lanes not held as a tuple: asked, not kept)
+        return phys.fed(kind, d, [(h, _lane_sets(ln)) for h, ln in feeds])
+    if got is None:
+        if len(_FED) > 200000:
+            _FED.clear()
+        got = _FED[key] = phys.fed(kind, d, [(h, _lane_sets(ln)) for h, ln in feeds])
+    return got
+
+
+def _tunnel_ids(held):
+    """``lanephys.carry("tunnel", ...)`` of a feed holding ``held`` (L, R), kept as ``_fed_ids``
+    keeps its answers."""
+    try:
+        got = _TUNNEL.get(held)
+    except TypeError:
+        return phys.carry("tunnel", _lane_sets(held))
+    if got is None:
+        got = _TUNNEL[held] = phys.carry("tunnel", _lane_sets(held))
+    return got
+
+
 def _merge(moves, via, src, dst, ug, lanes, content, me):
     """(L, R) after a feed holding ``lanes`` enters a carrier holding ``content`` by move
     ``via`` (the table's codes; ``moves`` {(via, src, dst, ug): (edges, blocked)}): the edges
@@ -1327,68 +1359,90 @@ class LaneTree:
                 if pos[s] < early.get(p, len(every)):
                     early[p] = pos[s]
 
+        EE = (EMPTY, EMPTY)
+        lanes_get = self.lanes.get
+
         def _seen(s):
             # what a reader of ``s`` read of it before ``s`` was done this round
-            return content[s] if s in content else self.lanes.get(s, (EMPTY, EMPTY))
+            return content[s] if s in content else lanes_get(s, EE)
+        # what each state is fed by and adds, worked out once a call, not once a round:
+        # (state, True, the ride edge, its feeder) or (state, False, kind, heading * 4, [(feed
+        # heading * 4, feeder, is a tunnel)], [(heading * 4, (L, R))] the feeds that are no
+        # state, [(the carry's belt state or None, drop lane)], [mine lanes], [(lane, id)])
+        plan = []
+        pending = self.pending
+        for s in every:
+            if s in self.rides:
+                edge = self.ride_edges.get(s)
+                ps = preds.get(s, ())
+                if edge is not None and len(ps) == 1:
+                    plan.append((s, True, edge, ps[0][1]))
+                continue                      # a drop onto a host: its lanes are its own
+            kind = self.carrier(s)
+            hd = self.out_heading(s) if kind == "belt" else s[2]
+            pins = [(h * 4, p, self.succ.get(p, ("",))[0] == "jump")
+                    for h, p in preds.get(s, ())]
+            fixed = []
+            if s in self.roots and self.roots[s][1][0] == "start":
+                fixed.append((s[2] * 4, tuple(self.roots[s][0])))
+            for h, ln in self.feeds_in.get(s, ()):
+                fixed.append((h * 4, tuple(ln)))
+            for st, h, ln in extra:
+                if st == s:
+                    fixed.append((h * 4, tuple(ln)))
+            drs = [(picked[q] if q in picked and not pending else None,
+                    self.drop_lane_at(s, q, preds)) for q in drops.get(s, ())]
+            mls = [self.mine_lane_at(s, m) for m, _key in mined.get(s, ())]
+            also = [(ln, v) for ln, v in zip("LR", self.also_on[s]) if v != EMPTY] \
+                if s in self.also_on else []
+            plan.append((s, False, kind, hd * 4, pins, fixed, drs, mls, also))
         for _round in range(len(every) + 3):
             changed, ok = False, True      # judged at the fixpoint: a state fed before its
             stale = False                  # (a state changed after a reader read it)
-            for s in every:                # feeders have content looks lost for a round
-                if s in self.rides:
-                    edge = self.ride_edges.get(s)
-                    ps = preds.get(s, ())
-                    if edge is None or len(ps) != 1:
-                        continue                      # a drop onto a host: its lanes are its own
-                    via, src, dst, ug, host = edge
-                    held = content.get(ps[0][1], self.lanes.get(ps[0][1], (EMPTY, EMPTY)))
+            for row in plan:               # feeders have content looks lost for a round
+                s = row[0]
+                if row[1]:
+                    via, src, dst, ug, host = row[2]
+                    p = row[3]
+                    held = content[p] if p in content else lanes_get(p, EE)
                     got = _merge(self.moves, via, src, dst, ug, held, host, me)
                     if got is None:
                         ok = False
-                        got = content.get(s, self.lanes.get(s, (EMPTY, EMPTY)))
+                        got = content[s] if s in content else lanes_get(s, EE)
                     if content.get(s) != got:
                         stale = stale or (early.get(s, len(every)) <= pos[s]
                                           and got != _seen(s))
                         content[s] = got
                         changed = True
                     continue
-                kind = self.carrier(s)
-                hd = self.out_heading(s) if kind == "belt" else s[2]
+                _s, _r, kind, hd4, pins, fixed, drs, mls, also = row
                 feeds, tunnel = [], []
-                for h, p in preds.get(s, ()):
-                    held = content.get(p) if p in content else self.lanes.get(p, (EMPTY, EMPTY))
-                    if self.succ.get(p, ("",))[0] == "jump":
+                for h4, p, jump in pins:
+                    held = content[p] if p in content else lanes_get(p, EE)
+                    if jump:
                         tunnel.append(held)
                     else:
-                        feeds.append((h * 4, _lane_sets(held)))
-                if s in self.roots and self.roots[s][1][0] == "start":
-                    feeds.append((s[2] * 4, _lane_sets(self.roots[s][0])))
-                for h, ln in self.feeds_in.get(s, ()):
-                    feeds.append((h * 4, _lane_sets(ln)))
-                for st, h, ln in extra:
-                    if st == s:
-                        feeds.append((h * 4, _lane_sets(ln)))
-                out, lost = phys.fed(kind, hd * 4, feeds)
+                        feeds.append((h4, held))
+                out, lost = _fed_ids(kind, hd4, tuple(feeds) + tuple(fixed))
                 sets = {ln: set(v) for ln, v in out.items()}
                 for held in tunnel:
-                    for ln, v in phys.carry("tunnel", _lane_sets(held)).items():
+                    for ln, v in _tunnel_ids(held).items():
                         sets.setdefault(ln, set()).update(v)
                 if me in lost:
                     ok = False
-                for q in drops.get(s, ()):
-                    if q in picked and not self.pending and me not in content.get(
-                            picked[q], self.lanes.get(picked[q], (EMPTY, EMPTY))):
+                for p, lane in drs:
+                    if p is not None and me not in (content[p] if p in content
+                                                    else lanes_get(p, EE)):
                         continue           # a carry hand passes on only what its belt holds
-                    sets.setdefault(self.drop_lane_at(s, q, preds), set()).add(me)
-                for m, _key in mined.get(s, ()):
-                    sets.setdefault(self.mine_lane_at(s, m), set()).add(me)
-                if s in self.also_on:
-                    for ln, v in zip("LR", self.also_on[s]):
-                        if v != EMPTY:
-                            sets.setdefault(ln, set()).add(v)
+                    sets.setdefault(lane, set()).add(me)
+                for lane in mls:
+                    sets.setdefault(lane, set()).add(me)
+                for ln, v in also:
+                    sets.setdefault(ln, set()).add(v)
                 ids = _ids({ln: frozenset(v) for ln, v in sets.items()})
                 if ids is None:
                     ok = False
-                    ids = (EMPTY, EMPTY)
+                    ids = EE
                 if content.get(s) != ids:
                     stale = stale or (early.get(s, len(every)) <= pos[s] and ids != _seen(s))
                     content[s] = ids

@@ -91,15 +91,28 @@ class OneRoundWhenInOrder(unittest.TestCase):
         for a, b in zip(row, row[1:]):
             tree.succ[a] = ("step", b)
         tree.touch()
-        real, calls = lanephys.fed, [0]
+        real, calls = ls._ids, [0]
 
-        def fed(*a, **kw):
+        def ids(*a, **kw):                  # once a state a round
             calls[0] += 1
             return real(*a, **kw)
-        with mock.patch.object(ls.phys, "fed", fed):
+        with mock.patch.object(ls, "_ids", ids):
             self.assertTrue(tree.propagate())
         self.assertEqual(calls[0], len(row))            # was 2 * len(row)
         self.assertEqual({tree.lanes[s] for s in row}, {(A, A)})
+
+    def test_fed_kept(self):
+        """``_fed_ids`` is ``lanephys.fed`` over lane ids, one answer a carrier and feeds."""
+        r = random.Random(5)
+        for _k in range(500):
+            kind = r.choice(("belt", "ug_in", "ug_out", "splitter"))
+            d = r.choice((0, 4, 8, 12))
+            feeds = tuple((r.choice((0, 4, 8, 12)), (r.choice((ls.EMPTY, A, B)),
+                                                     r.choice((ls.EMPTY, A, B))))
+                          for _ in range(r.randint(0, 3)))
+            want = lanephys.fed(kind, d, [(h, ls._lane_sets(ln)) for h, ln in feeds])
+            self.assertEqual(ls._fed_ids(kind, d, feeds), want)
+            self.assertEqual(ls._fed_ids(kind, d, feeds), want)
 
 
 class HostWalkOnce(unittest.TestCase):
