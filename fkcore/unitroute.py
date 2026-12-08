@@ -426,11 +426,16 @@ class HostView:
 
     def __init__(self, world, ents, box, nets):
         self.world, self.nets = world, frozenset(nets)
-        x0, y0, x1, y1 = box
-        self.near = [e for e in ents if x0 - 1 <= e.x < x1 + 1 and y0 - 1 <= e.y < y1 + 1]
+        self.near = self.inside(ents, box)
         self.ok = len(self.near) <= HOST_MAX and any(
             e.name in _BELTS for e in self.near)
         self._trace, self._hosts = None, {}
+
+    @staticmethod
+    def inside(ents, box):
+        """The entities of ``ents`` a view of the frame ``box`` holds (one tile round it)."""
+        x0, y0, x1, y1 = box
+        return [e for e in ents if x0 - 1 <= e.x < x1 + 1 and y0 - 1 <= e.y < y1 + 1]
 
     def _traced(self, more=()):
         from . import connect as connectmod, lanes as lanesmod
@@ -652,6 +657,20 @@ class Found:
         if self._holds is None:
             self._holds = holds(cat, self.got, self.ride.tiles if self.ride else ())
         return self._holds
+
+
+class Ground(list):
+    """A ground ``UnitState.ground`` builds: the hard ground and the other nets' routes, with
+    ``parts`` ((net, its route), ...) in order. ``key`` names it by the routes it holds (the
+    route lists by identity, as the negotiation keeps them: a route is never changed in place),
+    so a cache over grounds (``route.negotiate_unit``: the lane traces and the searches) keys
+    on the few routes and holds them, not the whole layout (review, negotiation[2]: a tuple of
+    every entity's id, and the ground itself kept with it, for every ground of a unit)."""
+
+    def __init__(self, ents, parts):
+        super().__init__(ents)
+        self.parts = parts
+        self.key = tuple((n, id(laid)) for n, laid in parts)
 
 
 class UnitState:
@@ -951,7 +970,8 @@ class UnitState:
         """The hard ground ``net`` is laid on when it may not share: ``hard`` and every other
         net's route (in ``order``, where given, so the ground reads the same in every run)."""
         nets = [n for n in (order if order is not None else self.routes) if n in self.routes]
-        return self.hard + [e for n in nets if n != net for e in self.routes[n]]
+        parts = tuple((n, self.routes[n]) for n in nets if n != net)
+        return Ground(self.hard + [e for _n, laid in parts for e in laid], parts)
 
     def record(self):
         """(history, the last round's pres, rounds): what ``fk layout --from`` seeds its price

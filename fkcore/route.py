@@ -2509,6 +2509,27 @@ def _pair(net):
     return len(fkpmod.net_names(net) or [net]) > 1
 
 
+def _soft_key(soft):
+    """A negotiation search's prices (``unitroute.Soft``, a plain {tile: price} or None) as a
+    key: its tiles and, for a ``Soft``, its spans."""
+    if not soft:
+        return None
+    spans = getattr(soft, "spans", None)
+    return (tuple(sorted(soft.items())),
+            None if spans is None else tuple(tuple(sorted(s.items())) for s in spans))
+
+
+def _ride_copy(ride):
+    """A ``unitroute.Ride`` as its search found it, apart from the one a route landed with
+    (``UnitState.land`` writes ``seen`` on the one it lands)."""
+    if ride is None:
+        return None
+    import copy
+    out = copy.copy(ride)
+    out.seen = {}
+    return out
+
+
 def _serving_only(flat, cat, job, ents, laid):
     """``laid`` less what serves no end (a tail past its last pickup): the rule a rebuild keeps a
     committed route by (``_grow_net``), so the next build keeps this one as it stands. A lane
@@ -5098,8 +5119,18 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         ``extra(net) -> {tile: price}`` is laid over that pre-price in every round, ``cxs``
         {net: the context its searches run with}, ``alone``: no net rides."""
 
-        views, said = {}, {}
+        views, said, found, hard_near = {}, {}, {}, {}
         cxs = cxs or {}
+        # (the state's own copy of the hard ground is the one its searches are handed)
+        state0 = unitroute.UnitState(cat, hard)
+        hard = state0.hard
+
+        def ground_key(on):
+            """The ground ``on`` named for the caches: "hard", the routes of a
+            ``unitroute.Ground`` (``Ground.key``), or None (a ground no cache knows)."""
+            if on is hard:
+                return "hard"
+            return getattr(on, "key", None)
 
         def prior(net, routes):
             got = dict(ring_prior(net, routes) or {})
@@ -5114,23 +5145,44 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             ``unitroute.give_way``, and in the pass after a pass that moved nothing near)."""
             if not rider(net) or alone:
                 return None
-            if on is hard:
-                if "hard" not in views:
-                    views["hard"] = unit_view(net, on)
-                return views["hard"]
-            key = tuple(map(id, on))
+            key = ground_key(on)
+            if key is None:
+                return unit_view(net, on)
             if key not in views:
-                views[key] = (on, unit_view(net, on))      # (``on`` kept: its ids stay its)
+                parts = getattr(on, "parts", None)
+                if parts is not None:
+                    # the view holds only what stands on the frame: the hard ground's part
+                    # of it is read once a frame, not once a ground (negotiation[2])
+                    bnet = net_frames(net)[1]
+                    if bnet not in hard_near:
+                        hard_near[bnet] = unitroute.HostView.inside(hard, bnet)
+                    on = hard_near[bnet] + [e for _n, laid in parts for e in laid]
+                # (the routes the key names kept with it: their ids stay theirs)
+                views[key] = (parts, unit_view(net, on))
             return views[key][1]
 
         def route(net, on, soft):
             # (a search over soft ground rides only what no net of the unit can move, the
             # hard ground's belts and hands; a search on the other nets' routes rides those)
             job = js[net]
-            got, why, ride = search(net, on, soft, view_of(net, on), cx=cxs.get(net),
-                                    alone=alone)
-            if got is not None and (job.wide or job.pin or _pair(net)):
-                got = _serving_only(flat, cat, job, on, got)
+            gkey = ground_key(on)
+            key = None if gkey is None else (net, gkey, _soft_key(soft))
+            if key in found:
+                # the same net on the same ground at the same prices: the search's answer
+                # again (review, empirical[5]: the rounds, settle, tighten and the tries put
+                # back ask it again), as a new route of the same carriers
+                _parts, got, why, ride, job.short, job.notes = found[key]
+                job.short, job.notes = list(job.short), list(job.notes)
+                got = list(got) if got is not None else None
+                ride = _ride_copy(ride)
+            else:
+                got, why, ride = search(net, on, soft, view_of(net, on), cx=cxs.get(net),
+                                        alone=alone)
+                if got is not None and (job.wide or job.pin or _pair(net)):
+                    got = _serving_only(flat, cat, job, on, got)
+                if key is not None:
+                    found[key] = (getattr(on, "parts", None), got, why, _ride_copy(ride),
+                                  list(job.short), list(job.notes))
             if got is not None:
                 # what this search left the net short of, for the route that is kept: a
                 # later search of the net (one the negotiation does not keep) writes over it
@@ -5152,7 +5204,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         def progress(rnd, k, todo, net, which):
             _progress(rnd, k, todo, net, which=which)
         state = unitroute.negotiate(
-            unitroute.UnitState(cat, hard), plain, route, lambda n: js[n].ends(),
+            state0, plain, route, lambda n: js[n].ends(),
             lambda n: ctx.ladder_of(n).ground.weight, progress, prior=prior,
             # (a net searched with belt legs beside its hands, ``Delta.legs``, can move)
             stuck=lambda n: stuck(n) and not (n in cxs and cxs[n].delta is not None
