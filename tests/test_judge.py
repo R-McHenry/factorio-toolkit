@@ -270,10 +270,6 @@ class AgainstTheOracle(unittest.TestCase):
         self.assertEqual(seen, len(want))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class PortLanes(unittest.TestCase):
     """SPEC J1 C5: a port's figure is offered on the lanes the belts before it carry it (the
     furnaces of a chain drop their plates on one lane), and in equal parts only where nothing
@@ -321,3 +317,7 @@ class PortLanes(unittest.TestCase):
         row = next(r for r in j.rows if r.net == "pmchain/cua/0/p" and r.role == "consumer")
         self.assertAlmostEqual(row.got, 7.5, places=3)
         self.assertFalse(row.met)
+
+
+if __name__ == "__main__":
+    unittest.main()
