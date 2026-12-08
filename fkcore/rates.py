@@ -538,6 +538,18 @@ def solve(flat, passes=50000, tol=1e-12, share="appetite", unbounded=()) -> Mode
     belt = {}
     for g in grants:
         belt.setdefault((g[0], g[1], g[2]), set()).add(g)
+    # 5.0.3 (exp10's KitSmelter): a machine that needs nothing (a requester with item="a,b")
+    # supplies each item on its own. On a `split` net its items are nets of their own, so the
+    # grouping above missed them: the coal grant held the ore grant down and the ore grant the
+    # coal, and the pair decayed to 0 (report_rates: "drivers make 0.0/min" while the judge
+    # passed the net). Its out grants on every net are judged apart from one another.
+    for k, gs in mine.items():
+        if machines[k].needs:
+            continue
+        out = {g for g in gs if g[1] == "out"}
+        if len({g[2] for g in out}) > 1:
+            for g in out:
+                belt[(k, "out", g[2])] = out
 
     def potential(k, skip=None):
         """What everything but the grants ``skip`` (a set, or one grant) allows machine ``k``."""

@@ -182,3 +182,24 @@ class WaterfillTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SplitRequesterTest(unittest.TestCase):
+    """5.0.3 (exp10's KitSmelter): a requester asking for two items on a `split` net supplies each
+    on its own; its coal net, which the furnaces take little of, does not hold its ore net down
+    (report_rates gave the ore 0/min and the furnaces 0 while the judge passed the net)."""
+
+    def test_the_ore_net_feeds_the_furnaces(self):
+        m = model_of("""
+module KitSmelter size 18x8 {
+  req = Chest<requester, item="iron-ore,coal", rate=1/s, request=15> @(0, 3)
+  f1  = Furnace<recipe=iron-plate> @(5, 0)
+  f2  = Furnace<recipe=iron-plate> @(8, 0)
+  box = Chest<provider> @(16, 4)
+  net f items iron-ore, coal split: req -> f1, f2
+  net p: f1, f2 -> box
+}
+sm = KitSmelter @(0, 0)
+""")
+        self.assertGreater(util(m, "sm/f1"), 0.99)
+        self.assertGreater(util(m, "sm/f2"), 0.99)
