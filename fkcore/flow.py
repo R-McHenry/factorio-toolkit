@@ -1630,10 +1630,19 @@ def s_route(ctx, args):
         # SPEC S5: ``hold`` seeds the net's whole current route. A held route that is whole
         # stands as held (a seed of every piece lays nothing more); one that does not connect
         # is laid through its pieces by the router, which completes it around them
+        apart = None
         for net in sorted(held):
-            why = r.failed.get(net, "")
-            if recs.get(net, {}).get("status") != "held" or "does not connect" not in why \
-                    or not _seedable(flat, net, ctx.cat):
+            if recs.get(net, {}).get("status") != "held" or not _seedable(flat, net, ctx.cat):
+                continue
+            if apart is None:
+                # the whole layout's judge (a held net inside a sealed unit is counted kept by
+                # the unit's own pass whatever it joins)
+                rep = connect.connect(r.layout, ctx.cat, connect.endpoints(flat))
+                apart = {n for n, x in rep.nets.items() if x.status != "connected"}
+            if net not in apart:
+                continue
+            why = r.failed.get(net) or "its route does not connect"
+            if "does not connect" not in why:
                 continue
             mine = list(held[net])
             keys = {e.key for e in mine}
@@ -1648,7 +1657,8 @@ def s_route(ctx, args):
                                 regions=regions, costs=costs, ladders=lads,
                                 only=("net", [net]))
             line = next((k for k, ln in enumerate(r.lines)
-                         if ln.startswith("FAILED") and ln.split()[1] == f"{net}:"), None)
+                         if ln.startswith(("FAILED", "kept")) and ln.split()[1] == f"{net}:"),
+                        None)
             if net in r2.failed:
                 r.failed[net] = (f"{why}; the router could not complete it around your "
                                  f"{len(mine)} pieces ({r2.failed[net]})")
@@ -1658,7 +1668,7 @@ def s_route(ctx, args):
             more = [e for e in r2.layout.entities.values()
                     if e.owner == "~" + net and e.key not in keys]
             r.layout = r2.layout
-            r.failed.pop(net)
+            r.failed.pop(net, None)
             text = (f"held      {net}: {why}: the router completed it around your "
                     f"{len(mine)} pieces with {len(more)} of its own")
             if line is not None:

@@ -188,10 +188,14 @@ class CompiledTest(unittest.TestCase):
         self.assertEqual(len(entries), 2)
         (key2, entry2), = ((k, e) for k, e in entries.items() if k != key1)
         self.assertEqual(entry2["inputs"]["nets"], ["fe"])
+        # SPEC S5: the held route with a belt cut out does not connect, so the router completes
+        # it around the held pieces: every one stands as edited, and one belt of the router's
+        # stands where the cut one was
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))
-        mine = sorted(k for k, e in lay.entities.items() if e.owner == "~a/g")
-        self.assertEqual(mine, sorted(e.key for e in kept))
-        self.assertNotIn(belts[-1].key, lay.entities)
+        mine = {(e.name, e.x, e.y, e.dir) for e in lay.entities.values() if e.owner == "~a/g"}
+        self.assertTrue({(e.name, e.x, e.y, e.dir) for e in kept} < mine)
+        self.assertEqual(len(mine), len(kept) + 1)
+        self.assertIn("held      a/g: its route does not connect: the router completed it", text)
         self.assertEqual(design.read_net(net_file)["status"], "held")
         # the same edit again: the entry is found and laid, nothing stored
         again, _checks = self.build(["route --only stale --again a/fe"])
