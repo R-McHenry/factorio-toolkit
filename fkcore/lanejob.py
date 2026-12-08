@@ -223,7 +223,7 @@ def _far_last(job, ctx, delta):
 
 # -- one id on any lane, or a paired pair on both -------------------------------------------------
 def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note="", sub=None,
-           needs=None, tap_need=None, tap_net=None, direct=None, stubs=False):
+           needs=None, tap_need=None, tap_net=None, direct=None, stubs=False, start_lane=None):
     """``needs`` (tile, heading) -> a belt end's lanes, ``tap_need`` a machine consumer's,
     ``tap_net`` the net its hand options are sized by, ``direct`` False: no machine-to-machine
     hands (the finish, W9: one net of a lane pair grown over what stands, ``member``)."""
@@ -240,7 +240,14 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
              for i, (t, h) in enumerate(job.goals)]
     goals += [_tap(cat, tap_net or net, key, rect, {me}, tap_need, ctx, delta, hands, options)
               for key, rect in job.taps]
-    lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]}, {me: sources},
+    # 5.0.2: a start on a paired belt whose other lane is another net's: that lane goes no
+    # further than here (its own net's last end), so it is FOREIGN, and no end of this net
+    # takes a belt that still holds it (``PENDING``: the net or nothing)
+    start_lane = start_lane or {}
+    side_lanes = {"L": (me, ls.FOREIGN), "R": (ls.FOREIGN, me)}
+    lj = ls.LaneJob([net], {me: [(t, h, side_lanes[start_lane[(tuple(t), h)]]
+                                  if (tuple(t), h) in start_lane else (me, me))
+                                 for t, h in job.starts]}, {me: sources},
                     goals, hands=hands, no_stub=not stubs, straight=straight,
                     rounds=steinermod.IMPROVE, arms=ctx.arms,
                     link_k=routemod._link_ks(job, ctx=ctx), shared=set(job.shared),
@@ -249,6 +256,8 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     puts=puts, cap=routemod._lane_cap(cat), far_last=_far_last(job, ctx, delta),
                     mines=mined,
                     flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
+    if start_lane:
+        lj.ug_side = True            # the search may lay the connector that stops that lane
     if not both and standing is None and needs is None and tap_need is None \
             and (sub is None or sub is job):
         if straight:
@@ -562,6 +571,19 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
         return out
     if k == "plain":
         gl = getattr(job, "goal_lane", None) or {}
+        sl = getattr(job, "start_lane", None) or {}
+        if sl:
+            # 5.0.2 (Rory 12-08: a net's items go only from its own drivers to its own
+            # consumers): a start on a paired belt whose other lane belongs to another net;
+            # every end takes only the net's own lane (a connector, a side-load into an
+            # underground entrance, stops the other)
+            pend = (ls.PENDING, ls.PENDING)
+            asks = {"L": (1, ls.EMPTY), "R": (ls.EMPTY, 1)}
+            out += _plain(cat, job, ctx, standing, delta, straight,
+                          needs=lambda t, h: asks[gl[(tuple(t), h)]]
+                          if (tuple(t), h) in gl else pend,
+                          tap_need=pend, stubs=bool(gl), start_lane=sl)
+            return out
         if gl:
             # 5.0.2: an end at a paired port asks the lane the port declares its items on,
             # the other empty (a side-load, a drop or a belt laid along it puts them there)

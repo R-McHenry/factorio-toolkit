@@ -117,17 +117,17 @@ net cu_out: col.c_out -> out
 
 
 class LaneMix(unittest.TestCase):
-    def test_a_one_item_port_off_a_paired_belt_is_not_laid(self):
-        """SPEC J2: the copper net off the column's paired belt would carry its leftover iron;
-        it is not laid (5.0.0 laid it, and report_checks warned), and the reason names the item
-        and where it gets on."""
+    def test_a_one_item_port_off_a_paired_belt_takes_its_own_lane(self):
+        """SPEC J1, N4: the copper net off the column's paired belt (leftover iron on its other
+        lane) takes only its own lane: its belt side-loads into an underground entrance whose
+        closed side stops the iron, which backs up past its net's last end (5.0.2; 5.0.1 failed
+        the net, 5.0.0 laid it and report_checks warned)."""
         flat = elaborate(*_parsed(LEAK), CAT, "t")
         lay, _n = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT)
-        why = r.failed.get("col/cx", "")
-        self.assertIn("another net's lane", why)
-        self.assertIn("iron-plate", why)
-        self.assertIn("not col/cx's", why)
+        self.assertEqual(r.failed, {})
+        self.assertEqual(sum(1 for k, e in r.layout.entities.items()
+                             if k.startswith("~col/cx/") and e.name == "underground-belt"), 2)
         self.assertEqual(_mix(flat, r.layout), {})
 
 
@@ -141,13 +141,15 @@ lanes coal_in | cu_out
 
 
 class PairJudge(unittest.TestCase):
-    def test_a_pair_is_not_laid_on_a_feed_that_brings_another_item(self):
+    def test_a_pair_fed_by_the_column_gets_no_iron(self):
+        """SPEC J1: the copper the column hands out comes without its leftover iron (the
+        connector above), so the coal | copper pair it feeds routes with nothing foreign on any
+        lane (before 5.0.2 the iron rode on and the pair was refused)."""
         flat = elaborate(*_parsed(PAIRED_LEAK), CAT, "t")
         lay, _n = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT)
-        self.assertIn("coal_in|cu_out", r.failed)
-        self.assertIn("holds iron-plate, which cu_out does not carry", r.failed["coal_in|cu_out"])
-        self.assertNotIn("fe_in|cu_in", r.failed)
+        self.assertEqual(r.failed, {})
+        self.assertEqual(_mix(flat, r.layout), {})
 
     def test_a_pair_after_the_nets_that_feed_its_unit(self):
         flat = elaborate(*_parsed(PAIRED_LEAK), CAT, "t")

@@ -68,6 +68,11 @@ COSTS = dict(steiner.COSTS, ride=0.15, hand=steiner.COSTS["tap"])
 _VIA = {v: i for i, v in enumerate(phys.VIAS)}
 #: the path's move codes (the kernel's too): how a state was reached
 STEP, JUMP, STUB, ENTER, RIDE, LEAVE, ATTACH = range(7)
+#: 5.0.2: a side-load into an underground entrance (``LaneJob.ug_side``): the table's
+#: ``ug_side`` row passes only the lane on its open side, so a belt holding another net's items
+#: on one lane hands on only its own; the entrance then tunnels. Python legs only (the kernel
+#: has no such move yet: a job that offers it runs its legs in Python)
+UGSIDE = 7
 _LI = {"L": 0, "R": 1}
 
 
@@ -613,6 +618,9 @@ class LaneJob:
     legs = False
     thru = None
     mixed = None
+    #: 5.0.2: the leg may side-load into an underground entrance (``UGSIDE``): set for a net that
+    #: starts on a paired belt holding another net's items on one lane
+    ug_side = False
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
@@ -693,6 +701,7 @@ class LaneJob:
                       self.far_last, self.mines, self.flow, self.under)
         new.spread, new.branch, new.legs = self.spread, self.branch, self.legs
         new.thru, new.mixed = self.thru, self.mixed
+        new.ug_side = self.ug_side
         return new
 
     def rungs(self, key=None):
@@ -2272,6 +2281,7 @@ class _Spec:
         self.no_turn = set(no_turn)      # start states whose belt heading the lanes depend on
         self.no_jump = set()             # start states that must stay plain belts (a stub's target)
         self.no_stub = False             # no stub this leg (a net that must keep both lanes)
+        self.ug_side = False             # 5.0.2: side-loads into an underground entrance (UGSIDE)
         self.skip = frozenset()          # goals the driver attaching needs nothing at (_own_taps)
         self.straight = False            # a straight net (LaneJob.straight): no state turns
         # a forward leg never rides into a tile the net rides already (its items are there); a
@@ -2514,7 +2524,7 @@ def _leg_py(sp, starts, targets, limit):
             sp.refused = True
             continue
         came = parent[st][1] if parent[st] is not None else -1
-        for i in targets:
+        for i in (targets if came != UGSIDE else ()):
             goal = goals[i]
             if isinstance(goal, Fixed):
                 hit = (x, y) == goal.tile and d != (goal.edir + 2) % 4 and (not ex or d == goal.edir) \
@@ -2567,7 +2577,7 @@ def _leg_py(sp, starts, targets, limit):
             continue   # nothing continues through a port's link tile
         # an exit runs straight on; so does a drop root (its lane hangs on its heading) and a
         # belt a stub side-loads (the stub behind it fixes which way it runs)
-        fixed_heading = straight or ex or came == STUB or st in no_turn
+        fixed_heading = straight or ex or came in (STUB, UGSIDE) or st in no_turn
         for nd in range(4):
             if fixed_heading and nd != d:
                 continue
@@ -2576,7 +2586,9 @@ def _leg_py(sp, starts, targets, limit):
             nx, ny = x + DX[nd], y + DY[nd]
             n = (nx, ny)
             ent = entries.get((n, nd))
-            if ent is not None:
+            if came == UGSIDE:
+                pass                     # an entrance fed from its side only tunnels on
+            elif ent is not None:
                 hn, nex, via, ug, content, ok, kind = ent
                 lanes = sp.merge(via, nd, hn, ug, (L, R), content)
                 # the entry's lanes (its ``ok`` bits) must take every lane the move lands the
@@ -2608,9 +2620,29 @@ def _leg_py(sp, starts, targets, limit):
                         cost += soft.get(n, 0.0)   # them: (n + b) first is another float
                         cost += soft.get(b, 0.0)
                     _push(heap, g, parent, (nx, ny, hn, 0, lanes[0], lanes[1]), st, STUB, cost, hh)
+                # 5.0.2: the next tile across an underground entrance fed from its side: only
+                # the lane on its open side goes in (``ug_side``), so a lane of another net's
+                # items stops here; it tunnels on (``UGSIDE``)
+                for hn in (((nd + 1) % 4, (nd + 3) % 4) if sp.ug_side and not straight else ()):
+                    if n in fixed_tiles or n in fronts:
+                        continue
+                    # the closed side stops the lane that is not the net's (it backs up at its
+                    # own net's last end); the net's own lane must be the one that goes in
+                    _e, shut = sp.tree.moves[(_VIA["ug_side"], nd, hn, 0)]
+                    if shut < 0 or (L, R)[shut] != FOREIGN:
+                        continue
+                    feed = (EMPTY, R) if shut == 0 else (L, EMPTY)
+                    lanes = sp.merge(_VIA["ug_side"], nd, hn, 0, feed, (EMPTY, EMPTY))
+                    if lanes is None or FOREIGN in lanes:
+                        continue
+                    cost = gs + k["belt"] + k["ug"]
+                    if soft:
+                        cost += soft.get(n, 0.0)
+                    _push(heap, g, parent, (nx, ny, hn, 0, lanes[0], lanes[1]), st, UGSIDE, cost,
+                          hh)
             # a belt a stub side-loads stays a plain belt: an entrance side-loaded passes only
             # its open side's lane (the table), which is not what the stub was for
-            if ex or nd != d or came == STUB or st in no_jump:
+            if ex or nd != d or came == STUB or (st in no_jump and came != UGSIDE):
                 continue
             seen_block = False
             first_blocked = blocked((x + DX[d], y + DY[d]))
@@ -2629,7 +2661,7 @@ def _leg_py(sp, starts, targets, limit):
                 # comes up on the tile after, so every tile it can surface on stays for a hand
                 # (the blue stack: one tunnel past a pole onto the end tile left its machine no
                 # tile to pick from)
-                if (seen_block or ug_open) and not blocked((tx, ty)) and \
+                if (seen_block or ug_open or came == UGSIDE) and not blocked((tx, ty)) and \
                         (tx, ty) not in fronts and \
                         (not straight or (m_blocked and first_blocked)):
                     cost = gs + k["ug"]
@@ -2903,7 +2935,7 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
 
 def _leg(sp, starts, targets, limit=60000):
     mode = os.environ.get("FK_NATIVE", "1")
-    if native_on():
+    if native_on() and not sp.ug_side:
         try:
             got = _leg_native(sp, starts, targets, limit)
         except (TypeError, OverflowError):
@@ -3398,6 +3430,8 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
             t.roots[stub] = ((EMPTY, EMPTY), ("stub",))
             t.succ[stub] = ("step", b)
             t.succ[a] = ("side", b)
+        elif mv == UGSIDE:
+            t.succ[a] = ("side", b)          # into the side of an underground entrance
         elif mv == ENTER:
             t.succ[a] = ("enter", b)
             t.rides.add(b)
@@ -3874,6 +3908,7 @@ def _leg_on(tree, job, hosts, met, tapped, table, limit, no_stub, targets):
     goals = job.goals
     sp = _spec(tree, hosts, goals, table, False, met, tapped)
     sp.no_stub = no_stub or job.no_stub or job.straight
+    sp.ug_side = bool(getattr(job, "ug_side", False))
     sp.straight = job.straight
     rows = _tree_starts(tree, splits=not job.straight, sp=sp, job=job, targets=targets)
     hows = _hows(rows)
@@ -4193,6 +4228,7 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
             for _try in range(SPLIT_TRIES if splits else 1):
                 sp = _spec(tree, hosts, goals, table, False, met, tapped)
                 sp.no_stub = no_stub or bool(job.rates) or job.no_stub or job.straight
+                sp.ug_side = bool(getattr(job, "ug_side", False))
                 sp.straight = job.straight
                 rows = [r for r in _tree_starts(tree, splits=splits, sp=sp, job=job,
                                                 targets=[i], fill=i)
@@ -4317,6 +4353,7 @@ def _join(tree, drv, job, me, hosts, met, tapped, table, limit, no_stub, short=(
         got = None
         sp = _spec(tree, hosts, goals, table, True, met, tapped, full, drv)
         sp.no_stub = no_stub or job.no_stub or job.straight
+        sp.ug_side = bool(getattr(job, "ug_side", False))
         sp.straight = job.straight
         rows_of = {}
         for hands in (offered or job.rungs(drv[1] if drv[0] == "source" else None)):
@@ -5065,6 +5102,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
         # a stub there squeezes everything attached upstream onto one lane, which the loads
         # counted at the attachments would not see
         sp.no_stub = no_stub or bool(job.rates) or job.no_stub or job.straight
+        sp.ug_side = bool(getattr(job, "ug_side", False))
         sp.straight = job.straight
         # a waypoint first: everything downstream carries what it gathers there
         ways = [i for i in left if isinstance(goals[i], Way)]

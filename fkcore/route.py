@@ -215,6 +215,7 @@ class NetJob:
     pin: str | None = None                         # 2.0.54: the lane it ends on (L or R)
     drv: list = field(default_factory=list)        # [(start or source, instance path)]
     rates: dict = field(default_factory=dict)      # 4.0: {source key | start tile: items/s} a wide net's drivers put on
+    start_lane: dict = field(default_factory=dict)  # 5.0.2: {(start tile, heading): "L" | "R"}: a plain net's start at a paired port, its items on that lane alone (the other lane another net's, which goes no further)
     goal_lane: dict = field(default_factory=dict)  # 5.0.2: {(goal tile, heading): "L" | "R"}: a plain net's end at a paired port, on the lane the port declares its items on
     alone: dict = field(default_factory=dict)      # 4.0.5: a pair's {(goal tile, heading): "l" | "r"}: an end that takes one net's item alone
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
@@ -459,6 +460,9 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
                 job.starts.append(((tile[0] + _DX[h], tile[1] + _DY[h]), h))
                 job.drv.append((job.starts[-1], path))
                 mine.append((side, job.starts[-1]))
+                lane = _paired_port_lane(flat, f"{path}/{role.rstrip('!')}", net)
+                if lane:
+                    job.start_lane[job.starts[-1]] = lane
             else:
                 job.goals.append(((tile[0] - _DX[h], tile[1] - _DY[h]), h))
                 mine.append((side, job.goals[-1]))
@@ -571,7 +575,8 @@ def _literal_ends(flat, lay, cat, out, fluids):
 
 def _paired_port_lane(flat, key, net):
     """5.0.2 (Rory 12-08: "put nets where they go"): the lane a net that ends at port ``key``
-    must arrive on, "L" or "R", where the port is paired (``in A | B``) and every item of the
+    must arrive on (or, starting there, the one lane that is its own), "L" or "R", where the
+    port is paired (``in A | B``) and every item of the
     net is declared on that lane alone; else None (a port of one item on both lanes, a net of
     both lanes' items, or a pair: its ends ask lanes of their own)."""
     port = flat.ports.get(key)

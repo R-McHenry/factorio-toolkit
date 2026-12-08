@@ -453,7 +453,8 @@ def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
         """The items of the sushi nets that declare ``item``: a lane it may share with them."""
         return set().union(*[s for s in sushi if item in s]) if sushi else set()
     out = {}
-    for name in (nets if nets is not None else flat.nets):
+    wanted = set(nets) if nets is not None else None
+    for name in flat.nets:
         fn = flat.nets.get(name)
         if fn is None:
             continue
@@ -493,6 +494,8 @@ def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
             else:
                 checks = [((end, ln), own | shared(item)) for ln in ("L", "R")
                           if (end, ln) in lg.nodes and item in have.get((end, ln), ())]
+            if wanted is not None and name not in wanted:
+                continue
             for node, allowed in checks:
                 extra = frozenset(have.get(node, ())) - allowed
                 if extra:
