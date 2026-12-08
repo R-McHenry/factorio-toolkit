@@ -47,6 +47,42 @@ def gear_cell(recipe="iron-gear-wheel", machine="assembling-machine-2", item="ir
     return lay
 
 
+GEART = """
+module GearT size 8x6 {
+  port pin  : in iron-plate @w2
+  port gout : out iron-gear-wheel @e2
+  a = Assembler<recipe=iron-gear-wheel> @(3, 1)
+  net p: pin -> a
+  net g: a -> gout
+}
+"""
+
+
+def sealed_gear():
+    """GearT built alone (fkcore.alone, offline): (flat, layout) of its lab wrap."""
+    import shutil
+    import tempfile
+    from fkcore import alone, flow
+    run = tempfile.mkdtemp(prefix="fk-oracle-geart-")
+    try:
+        game = os.path.join(run, "game")
+        os.makedirs(game)
+        with open(os.path.join(game, "geart.fk"), "w", encoding="utf-8") as fh:
+            fh.write(GEART)
+        ws, _plot = alone.prepare(game, "geart")
+        script = os.path.join(ws, "lab.build.fkb")
+        with open(script, encoding="utf-8") as fh:
+            text = fh.read()
+        with open(script, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(ln for ln in text.splitlines()
+                               if not ln.startswith(("apply", "diff"))) + "\n")
+        code, ctx = flow.run(script, echo=lambda _l: None)
+        assert code == 0
+        return ctx.flats["geart"], ctx.layouts["geart"]
+    finally:
+        shutil.rmtree(run, True)
+
+
 @unittest.skipUnless(HAVE_GAME, "no Factorio binary")
 class O1StartStop(unittest.TestCase):
     def test_teardown_leaves_nothing(self):
@@ -115,16 +151,17 @@ class Layouts(unittest.TestCase):
         got = {r.end: r.got for r in rows}
         self.assertEqual(got["~iron/b9.out"], 30.0)
 
-    def test_no_ask_sink_is_a_connection_check(self):
-        """Rory 12-07: an end with no ask takes one item a window (exempt from rate, starves
-        nothing) and reports connected."""
+    def test_intermittent_end_proves_connection_only(self):
+        """Rory 12-07: an intermittent end (no rate; feed treats a None ask so) takes one item a
+        window, draws nothing from the others, and reports connected."""
         o = self.o
         p = o.place(belt_line(), at=(0, 192))
         modes = o.feed(p, items="iron-plate")
-        self.assertEqual(modes["~iron/b9.out"], "proof")
+        self.assertEqual(modes["~iron/b9.out"], "intermittent")
         rows = o.measure(p, 3600, warm=600)
         head = [r for r in rows if r.end == "~iron/b9.out"][0]
         self.assertIsNone(head.asked)
+        self.assertTrue(head.intermittent)
         self.assertTrue(head.connected)
         self.assertAlmostEqual(head.got, 1 / 60)
 
@@ -135,7 +172,8 @@ class Layouts(unittest.TestCase):
         o.feed(p, items="iron-plate", asks={"~iron/b9.out": 6})
         rows = o.measure(p, 3600, warm=600)
         head = [r for r in rows if r.end == "~iron/b9.out"][0]
-        self.assertEqual((head.asked, head.got, head.connected), (6.0, 6.0, True))
+        self.assertEqual((head.asked, head.got, head.connected, head.intermittent),
+                         (6.0, 6.0, True, False))
 
     def test_machine_end(self):
         """A machine end: crafts finished x the recipe's amounts. An assembler 2 (speed 0.75) on
@@ -168,6 +206,29 @@ class Layouts(unittest.TestCase):
         self.assertAlmostEqual(got[("cell/m0", "copper-cable")], 2.0, delta=2 * one)
         both = got[("dst/c0", "copper-cable")] + got[("dst/c1", "copper-cable")]
         self.assertAlmostEqual(both, 2.0, delta=3 * one)
+
+    def test_sealed_module_ports(self):
+        """Port ends: with the Flat, a sealed module's open ports are named by their port key
+        (``geart/pin``, ``geart/gout``) and fed at the edge (standin.feeds' tiles). GearT's
+        assembler 1 makes 1 gear/s from 2 plates/s; a rate of 1/s at gout gets it, and with
+        gout intermittent it proves connection with one gear a window (the machine then stops)."""
+        o = self.o
+        flat, lay = sealed_gear()
+        p = o.place(lay, at=(64, 0), flat=flat)
+        self.assertEqual(sorted(k for k, e in p.ends.items() if e.open),
+                         ["geart/gout", "geart/pin"])
+        self.assertEqual(p.end("~geart/p/b0.in").name, "geart/pin")
+        o.feed(p, asks={"geart/gout": 1.0})
+        rows = o.measure(p, 3600, warm=600)
+        print("\n" + rows.table())
+        got = {(r.end, r.item): r for r in rows}
+        self.assertEqual(got[("geart/gout", "iron-gear-wheel")].got, 1.0)
+        self.assertAlmostEqual(got[("geart/a/m0", "iron-plate")].got, 2.0, delta=2 / 60)
+        o.sink(p, "geart/gout", intermittent=True)
+        rows = o.measure(p, 3600, warm=600)
+        gout = [r for r in rows if r.end == "geart/gout"][0]
+        self.assertEqual((gout.asked, gout.connected, gout.intermittent), (None, True, True))
+        self.assertLessEqual(gout.got, 1 / 60)
 
 
 @unittest.skipUnless(HAVE_GAME, "no Factorio binary")
