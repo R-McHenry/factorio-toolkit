@@ -78,20 +78,36 @@ class More(unittest.TestCase):
         self.assertLessEqual(lout.got, 1 / 60 + 1e-9)
 
     def test_settle(self):
-        """warm="settle": windows back to back until one is within 1% (or one item) of the one
-        before. A 40-tile belt line from empty (21 s for an item to cross at 1.875 tiles/s): the
-        first 10 s windows see nothing or part of the flow; 2.1.26 returns the fifth, settled,
-        at 15/s."""
+        """warm="settle": windows back to back until ``settle_n`` steps in a row agree within 1%
+        (or one item). A 40-tile belt line from empty (21 s for an item to cross at 1.875
+        tiles/s): the first 10 s windows see nothing or part of the flow; with one agreeing step
+        (``settle_n=1``) 2.1.26 returns the fifth window, with the default three the seventh,
+        both at 15/s (two more equal windows: a plateau is not taken for settled)."""
         o = self.o
         p = o.place(belt_line(n=40), at=(256, 0))
         o.supply(p, "~iron/b0.in", item="iron-plate")
         o.sink(p, "~iron/b39.out", cap=math.inf)
-        m = o.measure(p, 600, warm="settle")
-        self.assertTrue(m.settled)
-        self.assertEqual(m.windows, 5)
+        m = o.measure(p, 600, warm="settle", settle_n=1)
+        self.assertEqual((m.settled, m.windows), (True, 5))
         self.assertEqual([r.got for r in m if r.end == "~iron/b39.out"], [15.0])
+        q = o.place(belt_line(n=40), at=(256, 8))
+        o.supply(q, "~iron/b0.in", item="iron-plate")
+        o.sink(q, "~iron/b39.out", cap=math.inf)
+        m = o.measure(q, 600, warm="settle")
+        self.assertEqual((m.settled, m.windows), (True, 7))
         m = o.measure(p, 600, warm="settle", settle_max=600)
         self.assertEqual((m.windows, m.settled), (1, False))
+
+    def test_settle_ignores_machine_rows(self):
+        """A machine's own rows (crafts a window) step by whole crafts and never hold settling
+        back: the gear cell (1.5 gears/s, 15 a 10 s window, so one craft is 7% of a window)
+        settles on its chest rows."""
+        o = self.o
+        p = o.place(gear_cell(), at=(256, 32))
+        o.feed(p)
+        m = o.measure(p, 600, warm="settle", settle_max=12000)
+        self.assertTrue(m.settled)
+        self.assertLess(m.windows, 20)
 
     def test_feed_skips_ends_it_cannot_feed(self):
         """An end with no item to know is not fed and does not stop feed: a chest an arm picks

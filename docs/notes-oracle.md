@@ -304,6 +304,31 @@ it at the consumers' columns.
 Not done: ends of port designs (bays, chains) are not judged here (the judge's port rows are
 `tools/corpus.py`'s `port_rows`; this tool uses `routed.solve` and finds no node for a port).
 
+## Settling machine designs; ports entered from the side (tenth round, 12-08)
+
+- **Settle on the asked rows, over three steps.** From the corpus run: `warm="settle"` never
+  settled a machine design (8 of 10 chains ran all 120 windows: machine rows step by whole
+  crafts, over 1% a window), and could stop on a plateau (hourglass-32to32 c0: two equal windows
+  while a buffer upstream still filled). Now the settling rows are the rows with an ask
+  (consumers and stated drivers), else every chest, belt, port and fluid end's rows; a machine's
+  own rows never hold it back. And `settle_n` (default 3) agreeing steps in a row are needed,
+  not one pair. A 40-tile belt from empty: 5 windows with `settle_n=1`, 7 with 3. The gear
+  cell (one craft is 7% of a 10 s window) now settles. With 60 s windows, hands 4/12:
+  chain-redchain 5 windows, 7.7 s wall (red 8.333 of 8.333); bay-efbay 6 windows, 7 to 13 s
+  wall (its out 0.75 of 2.2: the bay's matter).
+- **A port whose inside belt does not run straight out of the edge** is fed: chain-bluchain
+  `sulfur_in` enters from the south onto `~bluchain/sul/b0`, an express belt facing west (a
+  turn, nothing behind it), so b0's own tail is on its east side and no belt end sat at the
+  port's edge. Not a tile-rounding fault and not a stale layout: the belt is on the port's
+  inside tile (104, 63), the edge's outside tile is (104, 64). The oracle now stands the loader
+  on standin.feeds' tiles along the port's own direction whenever a belt stands on the inside
+  tile, which also covers a port that side-loads a belt running along the edge (bay-efbay's
+  s2n/s2s: fed now, 18.65 iron ore/s each).
+- **judge_vs_oracle as data**: `--json FILE` writes `{entry, layout, factorio, hands, settled,
+  windows, ends: [{end, role, item, asked, judge, game, differs}], elements: [{end, role,
+  judge_end, game_end, element, kind (arm | lane), judge, game, why, ...}]}` (16to16: 4 ends
+  differ, 42 elements).
+
 ## End names (B18)
 
 | End | Name | Role |
