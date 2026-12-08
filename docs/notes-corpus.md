@@ -309,6 +309,13 @@ asks are left as the plan states them (C4); whether such an entry stays a candid
 machines, or leaves the corpus, is the lead's and Rory's call. The same reading applies to their
 bays (two chains each).
 
+**Bays in the oracle (started, stopped by me after three, 12-08):** at research all, derived
+drivers free, `settle`: bay-blubay 0.00 on both outs (settled in 5 windows; its sulfur hub port
+is the likely cause, as bluchain's), bay-efbay 0.00 (settled in 5; not investigated: run
+`census` first), bay-grnbay 7.37 and 7.35 of 8.333 (not settled in 2 h; design-bound like
+grnchain). The other seven were not measured; they wait on `settle` settling machine designs,
+since each takes 2 game hours of windows otherwise.
+
 **Oracle findings for the oracle agent (not patched here):**
 - **`settle` never settles a machine design.** It compares every row, and a machine row
   (crafts per window) jitters by more than 1% between 60 s windows: 8 of 10 chains ran the full 120
