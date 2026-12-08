@@ -239,6 +239,21 @@ class JudgeTest(unittest.TestCase):
         for v in got.values():
             self.assertAlmostEqual(v, 15.0, places=3)
 
+    def test_the_judge_is_within_5_percent_of_the_oracle_on_admitted_layouts(self):
+        """SPEC C5 on the hourglass entries' admitted layouts (every entry's, bays included, was
+        checked 12-08: docs/notes-corpus.md): each consumer end's figure, up to its ask, is
+        within 5% of what admission measured."""
+        for e in ENTRIES:
+            if not e.name.startswith("hourglass-") or not e.admitted:
+                continue
+            with self.subTest(entry=e.name):
+                o = {d["end"]: d["got"] for d in map(corpus.oracle_row, e.admitted["rows"])}
+                for end, role, _i, asked, got in corpus.judge_stored(e, CAT):
+                    if role != "consumer" or got is None or o.get(end) is None:
+                        continue
+                    j = min(got, asked) if asked else got
+                    self.assertLessEqual(abs(j - o[end]), 0.05 * o[end] + 1e-9, end)
+
 
 class RoundsTest(unittest.TestCase):
     """SPEC C6: the corpus is routed in rounds of increasing effort; a design passes at the first
