@@ -415,7 +415,8 @@ item over the window.
     yellow plate belt carries 15);
   - 2 x 12, coal on a full belt: 15.0 and 15.0;
   - 3 x 12, coal from one fast inserter: 9.828, 9.817 and 15.0 (144 furnaces need 3.24 coal/s;
-    one fast inserter gives about 2.3; the unit nearest the coal is full).
+    one fast inserter puts 2.5 a second on a belt (rates above); the unit nearest the coal is
+    full).
 
 ## End names (B18)
 
