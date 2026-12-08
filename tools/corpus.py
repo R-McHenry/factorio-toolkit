@@ -4,7 +4,7 @@
     python tools/corpus.py route NAME|all [--write]         # C1: build with this toolkit, judge offline
     python tools/corpus.py judge NAME|all                   # the stored layout judged offline; with
                                                             # admitted.json, against the oracle (C5)
-    python tools/corpus.py admit NAME|all [--ticks N] [--warm N] [--uncapped]   # C2, needs the oracle
+    python tools/corpus.py admit NAME|all [--ticks N] [--warm N]   # C2, needs the oracle
     python tools/corpus.py check [NAME|all]                 # the entry format (what the tests check)
 
 Common options: ``--corpus DIR`` (default ``<repo>/corpus``), ``--toolkit DIR`` (put another
@@ -16,7 +16,7 @@ An entry is ``corpus/<name>/``:
 - ``design.fk``: the source; a rate at every open end where the language can carry one.
 - ``asks.json``: ``{"design", "ends": {END: {"role": "driver"|"consumer", "net", "item",
   "rate"}}, "nets": {NET: {"item", "reach", "total"}}}``. ``rate`` is items/s; ``null`` with
-  ``"no_ask": true`` is an end owed connection only (A6). END is a chest's instance name (``p3``) or
+  ``rate: null`` is an end owed connection only (A6), never omitted. END is a chest's instance name (``p3``) or
   a sealed module port's key as ``flat.ports`` holds it (``bay/out_a``). The figures are chosen
   once from the design's intent and never lowered (C4).
 - ``layout.fkp``: the admitting layout; ``layout.meta.json`` says which toolkit laid it and how.
@@ -29,7 +29,8 @@ An entry is ``corpus/<name>/``:
 ``route`` prints, per consumer end, asked (asks.json), judged (``fkcore.routed``: what the end
 gets as routed), the ratio and met at 99% (A7), then the net's total (A4); last one summary line.
 ``admit`` places ``layout.fkp`` in the oracle, feeds it (free supply at drivers, a counted sink at
-consumers, capped at the ask unless ``--uncapped``), measures, and passes when every consumer end
+consumers, capped at the ask; a no-ask end's sink only proves connection), measures, and passes
+when every consumer end
 gets at least 95% of its ask (C2).
 """
 from __future__ import annotations
@@ -194,12 +195,20 @@ def design_ends(flat):
     oracle supplies it; an ``out`` port a consumer: the oracle sinks it)."""
     names = end_names(flat)
     ports = getattr(flat, "ports", {}) or {}
+    sealed = set(getattr(flat, "sealed", ()) or ())
+    sealed |= {s + "/" for s in list(sealed)}
+    bound = {k for n in flat.nets.values() if getattr(n, "scope", "") not in sealed
+             for k, _i in list(n.drivers) + list(n.consumers) if k in ports}
     out = {}
     for key, p in ports.items():
+        if "/" in getattr(p, "scope", "") or key in bound:
+            continue                      # a nested module's port, or one the design wires
         role = {"in": "driver", "out": "consumer"}.get(str(getattr(p, "dir", "")), "port")
         items = list(getattr(p, "items", ()) or ())
         out[key] = (role, items[0] if items else None)
     for name, net in flat.nets.items():
+        if getattr(net, "scope", "") and getattr(net, "scope", "") in sealed:
+            continue                      # inside a sealed module: its ports are the ends
         for k, item in getattr(net, "drivers", ()):
             if k not in ports:
                 out.setdefault(names.get(k, k), ("driver", item))
@@ -256,6 +265,9 @@ def route_kwargs(route_layout, build):
 def judge_rows(entry, flat, lay, cat):
     """[(end, role, item, asked, judged)] for every end of asks.json, judged by fkcore.routed on
     ``lay``; ``judged`` None where the judge has no figure for the end."""
+    ports = getattr(flat, "ports", {}) or {}
+    if any(end in ports for end in entry.ends):
+        return port_rows(entry, flat, lay, cat)
     from fkcore import routed
     rr = routed.solve(flat, lay, cat)
     rows = []
@@ -272,6 +284,64 @@ def judge_rows(entry, flat, lay, cat):
         elif role == "driver":
             if nid in rr.res.supplied or key in flat.machines:
                 got = rr.res.supplied.get(nid, {}).get(item, 0.0)
+        rows.append((end, role, item, a.get("rate"), got))
+    return rows
+
+
+def _port_lanes(port, lg, ent):
+    """{lane node: [items]} of a port's belt end: a one-lane port its pinned lane, a pair each
+    lane its own items, else both lanes every item."""
+    out = {}
+    for ln in ("L", "R"):
+        nid = (ent, ln)
+        if nid not in lg.nodes or (port.lane and port.lane != ln):
+            continue
+        items = list(port.items) if ln == "L" or port.right is None else list(port.right)
+        out[nid] = items
+    return out
+
+
+def port_rows(entry, flat, lay, cat):
+    """The judge for a design whose ends are sealed ports (a bay, a module alone): the flow
+    solver (``fkcore.throughput``) over the layout's lane graph with the design's own machines
+    and chests as ``fkcore.routed`` sets them up, free supply on the belt just inside every
+    ``in`` port and an unlimited sink on the one inside every ``out`` port (what the oracle's
+    ``feed`` stands there). ``judged``: what crosses each port."""
+    from fkcore import expand, lanes, rates, routed
+    from fkcore import throughput as tp
+    edges = expand.port_edges(flat, lay, cat)
+    lg = lanes.build(lay, cat)
+    model = rates.solve(flat)
+    flat._port_edges = edges
+    machines, supply, demand, _base = routed._ends(flat, lay, cat, model, lg)
+    at = {}
+    for e in lay.entities.values():
+        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+    lanes_of = {}
+    for key, pe in edges.items():
+        if key not in entry.ends:
+            continue
+        port = flat.ports[key]
+        ent = at.get(tuple(pe.inside))
+        if ent is None or pe.fluid:
+            continue
+        lanes_of[key] = _port_lanes(port, lg, ent)
+        for nid, items in lanes_of[key].items():
+            table = supply if port.dir == "in" else demand
+            table[nid] = {i: INF for i in items}
+    res = tp.solve(lg, supply=supply, demand=demand, machines=machines)
+    rows = []
+    for end, a in entry.ends.items():
+        item, role = a.get("item"), a.get("role")
+        got = None
+        if end in lanes_of:
+            table = res.supplied if role == "driver" else res.delivered
+            got = sum(table.get(n, {}).get(item, 0.0) for n in lanes_of[end])
+        else:
+            key = end_key(flat, end) or end
+            table = res.supplied if role == "driver" else res.delivered
+            if key in flat.machines:
+                got = table.get((key, ""), {}).get(item, 0.0)
         rows.append((end, role, item, a.get("rate"), got))
     return rows
 
@@ -449,7 +519,7 @@ def cmd_judge(es):
         if not adm:
             n_ok += print_rows(e, rows, label="judged")
             continue
-        got = {r[0]: r[3] for r in adm.get("rows", [])}       # (end, item, asked, got)
+        got = {d["end"]: d["got"] for d in map(oracle_row, adm.get("rows", []))}
         print(f"-- {e.name}: judge against the oracle (C5, {ORACLE_TOL:.0%})")
         for end, role, item, asked, j in rows:
             o = got.get(end)
@@ -463,43 +533,63 @@ def cmd_judge(es):
 
 
 # -- admission -------------------------------------------------------------------------------------
+def oracle_row(r):
+    """One oracle row as {end, item, asked, got, connected}: a tuple (end, item, asked, got
+    [, connected]) or a mapping with those keys."""
+    if isinstance(r, dict):
+        d = dict(r)
+    else:
+        r = list(r)
+        d = {"end": r[0], "item": r[1], "asked": r[2], "got": r[3]}
+        if len(r) > 4:
+            d["connected"] = r[4]
+    d.setdefault("connected", None)
+    return d
+
+
 def compare(rows, ends, tol=ORACLE_TOL):
-    """C2 on the oracle's rows [(end, item, asked, got)] against asks.json's ends. -> (table,
-    passed): table rows (end, item, asked, got, ratio, verdict); a consumer with an ask passes at
-    got >= (1 - tol) x ask; a consumer the oracle did not measure fails; a no-ask end is shown and
-    never fails (A6)."""
-    by = {}
-    for r in rows:
-        end, item, _asked, got = r[0], r[1], r[2], r[3]
-        by[end] = (item, got)
+    """C2 on the oracle's rows against asks.json's ends. -> (table, passed): table rows (end, item,
+    asked, got, ratio, verdict). A consumer with an ask passes at got >= (1 - tol) x ask (the
+    oracle's sink there is capped at the ask); a no-ask consumer (rate null, A6; Rory 12-07: an
+    exemption and a connectivity check) passes when the oracle says it is connected; a consumer
+    the oracle did not measure fails. Drivers are free supply and are not judged."""
+    by = {d["end"]: d for d in map(oracle_row, rows)}
     table, passed = [], True
     for end, a in sorted(ends.items(), key=lambda kv: _nat(kv[0])):
         if a.get("role") != "consumer":
             continue
         ask = a.get("rate")
-        item, got = by.get(end, (a.get("item"), None))
+        d = by.get(end)
+        item = (d or {}).get("item") or a.get("item")
+        if d is None:
+            table.append((end, item, ask, None, None, "NOT MEASURED"))
+            passed = False
+            continue
+        got = d.get("got")
         if ask is None:
-            table.append((end, item, None, got, None, "no ask"))
+            con = d.get("connected")
+            if con is None and got is not None:
+                con = got > 0
+            table.append((end, item, None, got, None, "connected" if con else "NOT CONNECTED"))
+            passed &= bool(con)
             continue
         if got is None:
             table.append((end, item, ask, None, None, "NOT MEASURED"))
             passed = False
             continue
-        ratio = got / ask if ask else None
         ok = got >= ask * (1 - tol) - 1e-9
         passed &= ok
-        table.append((end, item, ask, got, ratio, "pass" if ok else "SHORT"))
+        table.append((end, item, ask, got, got / ask if ask else None, "pass" if ok else "SHORT"))
     if not table:
         passed = False                     # nothing to admit on
     return table, passed
 
 
-def print_compare(name, table, passed, extra=None):
+def print_compare(name, table, passed):
     print(f"-- {name}: {'ADMITTED' if passed else 'not admitted'}")
     for end, item, ask, got, ratio, v in table:
-        x = "" if extra is None else f" uncapped {_fmt(extra.get(end))}"
         print(f"  {end:<16} {str(item):<18} ask {_fmt(ask):>7} got {_fmt(got):>7} "
-              f"{'' if ratio is None else f'{ratio:.3f}':>6}  {v}{x}")
+              f"{'' if ratio is None else f'{ratio:.3f}':>6}  {v}")
 
 
 def load_oracle():
@@ -510,7 +600,7 @@ def load_oracle():
     return oracle
 
 
-def admit_one(e, oracle, ticks, warm, uncapped=False, now=None):
+def admit_one(e, oracle, ticks, warm, now=None):
     """Place, feed, measure, compare; write admitted.json on a pass. -> passed."""
     if not e.has("layout.fkp"):
         print(f"-- {e.name}: no layout.fkp")
@@ -520,18 +610,12 @@ def admit_one(e, oracle, ticks, warm, uncapped=False, now=None):
     with oracle.Oracle(name=f"corpus-{e.name}") as o:
         p = o.place(lay_path, at=(0, 0))
         o.feed(p, asks=ends)
-        rows = [tuple(r) for r in o.measure(p, ticks, asks=ends, warm=warm)]
+        rows = [oracle_row(r) for r in o.measure(p, ticks, asks=ends, warm=warm)]
         version = getattr(o, "version", "")
-    loose = None
-    if uncapped:
-        with oracle.Oracle(name=f"corpus-{e.name}-uncapped") as o:
-            p = o.place(lay_path, at=(0, 0))
-            o.feed(p, asks=ends, capped=False)
-            loose = {r[0]: r[3] for r in o.measure(p, ticks, asks=ends, warm=warm, capped=False)}
     table, passed = compare(rows, ends)
-    print_compare(e.name, table, passed, loose)
+    print_compare(e.name, table, passed)
     if passed:
-        rec = {"rows": [list(r) for r in rows], "ticks": ticks, "warm": warm,
+        rec = {"rows": rows, "ticks": ticks, "warm": warm,
                "factorio": version, "layout_sha256": sha256(lay_path),
                "asks_sha256": sha256(e.path("asks.json")),
                "date": now or datetime.datetime.now().isoformat(timespec="seconds"),
@@ -542,13 +626,13 @@ def admit_one(e, oracle, ticks, warm, uncapped=False, now=None):
     return passed
 
 
-def cmd_admit(es, ticks, warm, uncapped):
+def cmd_admit(es, ticks, warm):
     oracle = load_oracle()
     if oracle is None:
         print("oracle not on this branch: fkcore.oracle does not import (merge claude/oracle "
               "first); nothing measured")
         return 2
-    n = sum(bool(admit_one(e, oracle, ticks, warm, uncapped)) for e in es)
+    n = sum(bool(admit_one(e, oracle, ticks, warm)) for e in es)
     print(f"{len(es)} entries, {n} admitted")
     return 0
 
@@ -652,7 +736,7 @@ def make_hourglass(root=CORPUS, names=None):
 # -- the entry format ------------------------------------------------------------------------------
 def check_entry(e, cat=None, flat=None, lay=None):
     """Problems with an entry's format: files present, every asks.json end in the design and the
-    layout with the role the design gives it, every end with a rate or ``no_ask``, every design end
+    layout with the role the design gives it, every end with a rate or ``null`` (no ask), every design end
     in asks.json, the nets' totals the sum of their consumers' asks."""
     out = []
     for f in ("design.fk", "asks.json", "README.md"):
@@ -665,8 +749,8 @@ def check_entry(e, cat=None, flat=None, lay=None):
         if a.get("role") not in ("driver", "consumer"):
             out.append(f"{end}: role {a.get('role')!r}")
         r = a.get("rate")
-        if r is None and not a.get("no_ask"):
-            out.append(f"{end}: no rate and not marked no_ask")
+        if "rate" not in a:
+            out.append(f"{end}: no rate key (write null for an end with no ask)")
         if r is not None and (not isinstance(r, (int, float)) or r <= 0):
             out.append(f"{end}: rate {r!r}")
         if not a.get("item"):
@@ -735,7 +819,6 @@ def main(argv=None):
     p.add_argument("name", nargs="?", default="all")
     p.add_argument("--ticks", type=int, default=36000)
     p.add_argument("--warm", type=int, default=7200)
-    p.add_argument("--uncapped", action="store_true")
     p = sub.add_parser("check")
     p.add_argument("name", nargs="?", default="all")
     p = sub.add_parser("make", help="write generated entries (hourglass)")
@@ -754,7 +837,7 @@ def main(argv=None):
     if a.cmd == "judge":
         return cmd_judge(es)
     if a.cmd == "admit":
-        return cmd_admit(es, a.ticks, a.warm, a.uncapped)
+        return cmd_admit(es, a.ticks, a.warm)
     return cmd_check(es)
 
 

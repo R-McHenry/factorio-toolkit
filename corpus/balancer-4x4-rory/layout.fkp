@@ -1,0 +1,72 @@
+fkp 1 factory design
+size 4x17
+inst b Rory4 at 0,0 rot 0 sig dc5cddf08a
+inst b/bal Literal file=rory-4x4.txt at 0,1 rot 0 sig 2506d8f689
+port b.i0 at 0,16 dir N lane LR items iron-plate|iron-plate
+port b.i1 at 1,16 dir N lane LR items iron-plate|iron-plate
+port b.i2 at 2,16 dir N lane LR items iron-plate|iron-plate
+port b.i3 at 3,16 dir N lane LR items iron-plate|iron-plate
+port b.o0 at 0,0 dir N lane LR items iron-plate|iron-plate
+port b.o1 at 1,0 dir N lane LR items iron-plate|iron-plate
+port b.o2 at 2,0 dir N lane LR items iron-plate|iron-plate
+port b.o3 at 3,0 dir N lane LR items iron-plate|iron-plate
+e b/bal/splitter0 splitter 1,4.5 N net=b/bal/belt0
+e b/bal/splitter1 splitter 3,4.5 N net=b/bal/belt0
+e b/bal/splitter2 splitter 2,7.5 N net=b/bal/belt0
+e b/bal/splitter3 splitter 2,10.5 N net=b/bal/belt0
+e b/bal/splitter4 splitter 1,11.5 N net=b/bal/belt0
+e b/bal/splitter5 splitter 3,11.5 N net=b/bal/belt0
+e b/bal/transport-belt0 transport-belt 0.5,1.5 N net=b/bal/belt0
+e b/bal/transport-belt1 transport-belt 1.5,1.5 N net=b/bal/belt0
+e b/bal/transport-belt2 transport-belt 2.5,1.5 N net=b/bal/belt0
+e b/bal/transport-belt3 transport-belt 3.5,1.5 N net=b/bal/belt0
+e b/bal/transport-belt4 transport-belt 0.5,2.5 N net=b/bal/belt0
+e b/bal/transport-belt5 transport-belt 1.5,2.5 N net=b/bal/belt0
+e b/bal/transport-belt6 transport-belt 2.5,2.5 N net=b/bal/belt0
+e b/bal/transport-belt7 transport-belt 3.5,2.5 N net=b/bal/belt0
+e b/bal/transport-belt8 transport-belt 0.5,3.5 N net=b/bal/belt0
+e b/bal/transport-belt9 transport-belt 1.5,3.5 N net=b/bal/belt0
+e b/bal/transport-belt10 transport-belt 2.5,3.5 N net=b/bal/belt0
+e b/bal/transport-belt11 transport-belt 3.5,3.5 N net=b/bal/belt0
+e b/bal/transport-belt12 transport-belt 0.5,5.5 N net=b/bal/belt0
+e b/bal/transport-belt13 transport-belt 3.5,5.5 N net=b/bal/belt0
+e b/bal/transport-belt14 transport-belt 0.5,6.5 N net=b/bal/belt0
+e b/bal/transport-belt15 transport-belt 1.5,6.5 W net=b/bal/belt0
+e b/bal/transport-belt16 transport-belt 2.5,6.5 E net=b/bal/belt0
+e b/bal/transport-belt17 transport-belt 3.5,6.5 N net=b/bal/belt0
+e b/bal/transport-belt18 transport-belt 0.5,8.5 E net=b/bal/belt0
+e b/bal/transport-belt19 transport-belt 1.5,8.5 N net=b/bal/belt0
+e b/bal/transport-belt20 transport-belt 2.5,8.5 N net=b/bal/belt0
+e b/bal/transport-belt21 transport-belt 3.5,8.5 W net=b/bal/belt0
+e b/bal/transport-belt22 transport-belt 0.5,9.5 N net=b/bal/belt0
+e b/bal/transport-belt23 transport-belt 3.5,9.5 N net=b/bal/belt0
+e b/bal/transport-belt24 transport-belt 0.5,10.5 N net=b/bal/belt0
+e b/bal/transport-belt25 transport-belt 3.5,10.5 N net=b/bal/belt0
+e b/bal/transport-belt26 transport-belt 0.5,12.5 N net=b/bal/belt0
+e b/bal/transport-belt27 transport-belt 1.5,12.5 N net=b/bal/belt0
+e b/bal/transport-belt28 transport-belt 2.5,12.5 N net=b/bal/belt0
+e b/bal/transport-belt29 transport-belt 3.5,12.5 N net=b/bal/belt0
+e b/bal/transport-belt30 transport-belt 0.5,13.5 N net=b/bal/belt0
+e b/bal/transport-belt31 transport-belt 1.5,13.5 N net=b/bal/belt0
+e b/bal/transport-belt32 transport-belt 2.5,13.5 N net=b/bal/belt0
+e b/bal/transport-belt33 transport-belt 3.5,13.5 N net=b/bal/belt0
+e b/bal/transport-belt34 transport-belt 0.5,14.5 N net=b/bal/belt0
+e b/bal/transport-belt35 transport-belt 1.5,14.5 N net=b/bal/belt0
+e b/bal/transport-belt36 transport-belt 2.5,14.5 N net=b/bal/belt0
+e b/bal/transport-belt37 transport-belt 3.5,14.5 N net=b/bal/belt0
+e b/bal/transport-belt38 transport-belt 0.5,15.5 N net=b/bal/belt0
+e b/bal/transport-belt39 transport-belt 1.5,15.5 N net=b/bal/belt0
+e b/bal/transport-belt40 transport-belt 2.5,15.5 N net=b/bal/belt0
+e b/bal/transport-belt41 transport-belt 3.5,15.5 N net=b/bal/belt0
+e b/bal/underground-belt0 underground-belt 1.5,5.5 N net=b/bal/belt0 ug=out
+e b/bal/underground-belt1 underground-belt 2.5,5.5 N net=b/bal/belt0 ug=out
+e b/bal/underground-belt2 underground-belt 1.5,9.5 N net=b/bal/belt0 ug=in
+e b/bal/underground-belt3 underground-belt 2.5,9.5 N net=b/bal/belt0 ug=in
+e ~b/a0/b0 transport-belt 0.5,16.5 N net=b/a0
+e ~b/a1/b0 transport-belt 1.5,16.5 N net=b/a1
+e ~b/a2/b0 transport-belt 2.5,16.5 N net=b/a2
+e ~b/a3/b0 transport-belt 3.5,16.5 N net=b/a3
+e ~b/z0/b0 transport-belt 0.5,0.5 N net=b/z0
+e ~b/z1/b0 transport-belt 1.5,0.5 N net=b/z1
+e ~b/z2/b0 transport-belt 2.5,0.5 N net=b/z2
+e ~b/z3/b0 transport-belt 3.5,0.5 N net=b/z3
