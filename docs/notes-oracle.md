@@ -12,7 +12,7 @@ Written 2026-12-07 while building it. Facts and measurements; nothing here is a 
   tiles, nothing autoplaced, seed 1, always day) and the force `oracle` (every recipe enabled, no
   research), and turns pollution, evolution and expansion off. Nauvis is cut to 64 x 64 tiles,
   seed 1, no enemies by the oracle's `--map-gen-settings`.
-- `tests/test_oracle.py`: 15 tests, 31 s (boot is the cost; one oracle is shared by the
+- `tests/test_oracle.py`: 16 tests, about 40 s (boot is the cost; one oracle is shared by the
   layout tests, O1 and O4 start their own).
 - `tools/hourglass_oracle.py`: the hourglass bench on the oracle (all nine cases with `--big`,
   three routers), no Lua of its own, no sleeps. `tools/hourglass_live.py` is left as it was.
@@ -102,6 +102,29 @@ capped at 2.0), 120 s + 180 s: c0, c1, c2 all **2.000**; census: 46 inserters wa
 source items, 4 working, 3 waiting for space; c0's arm picks from `~plates/b97`, which held 4
 plates on its left lane and none on its right. If their layout differs (another router build,
 another feed set-up, free supply, or other hands), these readings are the place to start.
+
+## Fluids (fourth round, 12-07)
+
+- A fluid port of a top-level sealed module (given the Flat) is an end named by its port key, of
+  kind `fluid`. Its stand-in: a pipe on the tile just outside the port (standin.feeds' tile) and
+  a storage tank joined to it, on the first spot outward where the tank joins the pipe's fluid
+  segment and merges no other. The 2.1 API has no `fluidbox` on LuaEntity: the oracle uses
+  `get_fluid_segment_fluid(1)`, `get_fluid_segment_capacity(1)`,
+  `add_fluid_segment_fluid(1, fluid)` (index first) and `clear_fluid_segment_fluid(1)`.
+- The segment (the module's port pipes, the pipe and the tank: 25,600 units on LubeT's in port)
+  is the counted store, run as a chest is: topped up to capacity or metered for a driver; for a
+  consumer kept full but for `2 x rate x 2 s + 20` units (one chunk's room held a rate of 8 at
+  7.08: a machine pushes fluid in batches), take-all, or intermittent (room for 1 unit, given
+  back at each window's start).
+- LubeT (a chemical plant, 10 heavy oil -> 10 lubricant a second): free supply and take-all
+  10.000 in and out; metered at 5: 5.000 in and out; lout at a rate of 8: **8.000** after 30 s
+  warm. The in port then still reads 10.000 for a while: the plant runs at full speed (1.0 crafts/s)
+  until its own output box is full; after 180 s warm both read 8.000 and the plant reports
+  `full_output` at 0.8 crafts/s. A fluid end needs a warm-up long enough for the machines' own
+  boxes to fill. Intermittent lout: at most one unit a window, connected.
+- Machines joined to the route by pipes only (no inserter) are not holder ends: their rows come
+  only through their ports. Fluid ends inside a layout without a sealed module (a pipe end with
+  nothing on it) are not found.
 
 ## End names (B18)
 
@@ -270,8 +293,8 @@ what it can put on; with free supply another producer can make up for one the ro
 
 ## What is not done
 
-- **Fluids** (next on the list). No fluid supply or sink, no fluid end: a fluid port is listed in `p.ports` as "not
-  fed yet". A machine's fluid ingredients do show in its rows (crafts x amount).
+- **Fluids**: ports only (see above); open pipe ends outside sealed modules and machines fed
+  only by pipes are not ends.
 - **Pair ports** (one item per lane, two loaders side-loading) are listed as not fed. Multi-item
   ports and chests are topped up with their first item only.
 - **Per-lane rows.** Rows are per end and item, not per lane.
