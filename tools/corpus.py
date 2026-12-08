@@ -431,13 +431,18 @@ def cmd_list(es):
     return 0
 
 
-def route_one(e, cat, write=False, ladder=None):
-    """Build the design with this toolkit, judge it. -> (all met, seconds, routed layout)."""
+def route_one(e, cat, write=False, ladder=None, out=None, quiet=False):
+    """Build the design with this toolkit, judge it. ``ladder``: a dict over build.json's ladder,
+    or "off" for the toolkit's defaults (no ladder, no m2m). ``out``: write the layout there (no
+    meta) instead of the entry's own layout.fkp. -> (all met, seconds, routed layout, rows)."""
     from fkcore import expand, route
     flat = elaborate(e, cat)
     lay, _notes = expand.expand_factory(flat, cat)
     build = dict(e.build)
-    if ladder:
+    if ladder == "off":
+        build.pop("ladder", None)
+        build["route"] = {k: v for k, v in (build.get("route") or {}).items() if k != "m2m"}
+    elif ladder:
         build["ladder"] = {**(build.get("ladder") or {}), **ladder}
     kw, dropped = route_kwargs(route.route_layout, build)
     if build.get("force") and "hand_size" in inspect.signature(route.route_layout).parameters:
@@ -449,10 +454,13 @@ def route_one(e, cat, write=False, ladder=None):
     r = route.route_layout(flat, lay, cat, **kw)
     secs = time.time() - t0
     rows = judge_rows(e, flat, r.layout, cat)
-    ok = print_rows(e, rows)
+    if quiet:
+        ok = all(met(a, g) is not False for _e, role, _i, a, g in rows if role == "consumer")
+    else:
+        ok = print_rows(e, rows)
     print(f"  routed in {secs:.1f} s{'; settings not taken here: ' + ', '.join(dropped) if dropped else ''}"
           f"{'; failed: ' + ', '.join(sorted(r.failed)) if r.failed else ''}")
-    if write:
+    if write or out:
         from fkcore import fkp
         power = add_power(r.layout, cat) if build.get("power", True) else None
         if power:
@@ -460,11 +468,13 @@ def route_one(e, cat, write=False, ladder=None):
                   f"electric entities covered, {power['components']} network(s)")
         grown = grow_frame(r.layout, cat)
         try:
-            fkp.save(r.layout, e.path("layout.fkp"), cat)
+            fkp.save(r.layout, out or e.path("layout.fkp"), cat)
         except fkp.InvariantError as exc:
             print(f"  NOT written: {str(exc).splitlines()[0]} {len(exc.problems)} problems, "
                   f"first {exc.problems[:2]}")
-            return ok, secs, r
+            return ok, secs, r, rows
+        if out:
+            return ok, secs, r, rows
         meta = {"toolkit": toolkit_id(), "settings": build,
                 "settings_dropped": dropped, "seconds": round(secs, 1),
                 "laid": datetime.date.today().isoformat(),
@@ -476,7 +486,7 @@ def route_one(e, cat, write=False, ladder=None):
             json.dump(meta, fh, indent=1)
             fh.write("\n")
         print(f"  wrote {e.path('layout.fkp')}")
-    return ok, secs, r
+    return ok, secs, r, rows
 
 
 def add_power(lay, cat):
@@ -523,7 +533,7 @@ def cmd_route(es, write=False, ladder=None):
             print(f"-- {e.name}: no design.fk")
             continue
         try:
-            ok, secs, _r = route_one(e, cat, write, ladder)
+            ok, secs, _r, _rows = route_one(e, cat, write, ladder)
         except Exception as exc:             # noqa: BLE001 - a row, the run goes on
             print(f"-- {e.name}: {type(exc).__name__}: {exc}")
             ok, secs = False, 0.0
@@ -885,6 +895,121 @@ def make_hourglass(root=CORPUS, names=None):
         print(f"wrote {d}")
 
 
+# -- the router baseline ---------------------------------------------------------------------------
+BASELINE_FAMILIES = ("hourglass-", "balancer-", "smelter-")
+
+
+def cmd_route_json(e, out, ladder):
+    """Route one entry with this toolkit, write the layout to ``out``, print one JSON line."""
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+    ok, secs, r, rows = route_one(e, cat, ladder=ladder, out=out, quiet=True)
+    short = [[end, round(g or 0.0, 3), a] for end, role, _i, a, g in rows
+             if role == "consumer" and met(a, g) is False]
+    print("JSON:" + json.dumps({"entry": e.name, "met": ok, "secs": round(secs, 1),
+                                "short": sorted(short, key=lambda x: _nat(x[0])),
+                                "failed": sorted(r.failed), "toolkit": toolkit_id()}))
+    return 0
+
+
+def _admitting_ladder(e):
+    meta = e.json("layout.meta.json", {}) or {}
+    tk = (meta.get("toolkit") or {}).get("router", "")
+    if tk.startswith("5.0-w") and (meta.get("settings") or {}).get("ladder"):
+        return meta["settings"]["ladder"]
+    return e.build.get("ladder")
+
+
+def _short_text(short):
+    return ", ".join(f"{end} {got:.2f}/{ask:g}" for end, got, ask in short) or "met"
+
+
+def cmd_baseline(es, root, branch, out_md=None):
+    """Every non-bay entry routed by main (this checkout, the entry's build.json) and by the
+    router branch (``branch``: its defaults, and its admitting setting), each layout judged
+    offline and measured in the oracle (stated drivers metered, sinks capped, warm settle)."""
+    import io
+    import contextlib
+    import shutil
+    import tempfile
+    oracle = load_oracle()
+    es = [e for e in es if e.name.startswith(BASELINE_FAMILIES)]
+    configs = [("main", None, None)]
+    if branch:
+        configs += [("branch default", branch, "off"), ("branch admitting", branch, "admit")]
+    tmp = tempfile.mkdtemp(prefix="corpus-baseline-")
+    ids, lines = {}, []
+    try:
+        for e in es:
+            for label, tk, lad in configs:
+                if lad == "admit":
+                    lad = _admitting_ladder(e)
+                    if not lad:
+                        continue
+                lay = os.path.join(tmp, f"{e.name}-{label.replace(' ', '-')}.fkp")
+                cmd = [sys.executable, os.path.abspath(__file__), "--corpus", root]
+                if tk:
+                    cmd += ["--toolkit", tk]
+                cmd += ["route-json", e.name, "--out", lay]
+                if lad:
+                    cmd += ["--ladder", lad if isinstance(lad, str) else json.dumps(lad)]
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=3600,
+                                     cwd=os.path.abspath(tk) if tk else REPO,
+                                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                js = next((ln[5:] for ln in res.stdout.splitlines() if ln.startswith("JSON:")),
+                          None)
+                if js is None:
+                    lines.append((e.name, label, "error: " + (res.stderr.strip().splitlines()
+                                                             or ["?"])[-1][:120], "-", "-", "-"))
+                    continue
+                r = json.loads(js)
+                ids[label] = r["toolkit"]
+                judged = _short_text(r["short"]) + (f"; failed {', '.join(r['failed'])}"
+                                                    if r["failed"] else "")
+                measured, settled = "no oracle", "-"
+                if oracle is not None and os.path.exists(lay):
+                    d = os.path.join(tmp, e.name + "-" + label.replace(" ", "-"))
+                    shutil.copytree(e.folder, d)
+                    shutil.copy(lay, os.path.join(d, "layout.fkp"))
+                    for f in ("admitted.json", "oracle-last.json"):
+                        if os.path.exists(os.path.join(d, f)):
+                            os.remove(os.path.join(d, f))
+                    te = Entry(d)
+                    buf = io.StringIO()
+                    try:
+                        with contextlib.redirect_stdout(buf):
+                            admit_one(te, oracle, record=False)
+                        tr = te.json("oracle-try.json")
+                        table, _ok = compare(tr["rows"], te.ends)
+                        measured = ", ".join(f"{end} {got:.2f}/{ask:g}" for end, _it, ask, got,
+                                             _r, v in table if v != "pass") or "met"
+                        settled = f"{tr.get('windows')} w, {'settled' if tr.get('settled') else 'NOT settled'}"
+                    except Exception as exc:      # noqa: BLE001 - a row, the run goes on
+                        measured = f"error: {type(exc).__name__}: {str(exc)[:100]}"
+                lines.append((e.name, label, judged, measured, f"{r['secs']:.1f}", settled))
+                print(" | ".join(lines[-1]), flush=True)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    head = ["# Router baseline (`tools/corpus.py baseline`)", "",
+            "Every non-bay corpus entry routed by each toolkit, judged offline (A7, 99%) and "
+            "measured in the oracle (stated drivers metered, consumer sinks capped at their asks, "
+            "warm settle; an end is short under 95%, C2). Short ends as got/ask in items/s.", ""]
+    for label, t in ids.items():
+        head.append(f"- **{label}**: toolkit {t.get('version')} `{t.get('sha')}` router "
+                    f"{t.get('router')} ({t.get('root')})")
+    head += ["- main: the entry's own build.json (the hourglass bench: bounds, m2m); branch "
+             "default: no ladder (rung 1 only); branch admitting: the ladder the admitting "
+             "layout was laid with (width on, effort 8; 32to16 every rung)", "",
+             "| Entry | Router | Offline judge | Oracle | Route s | Oracle windows |",
+             "|---|---|---|---|---|---|"]
+    text = "\n".join(head + [f"| {' | '.join(x)} |" for x in lines]) + "\n"
+    if out_md:
+        with open(out_md, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+    print(text)
+    return 0
+
+
 # -- the entry format ------------------------------------------------------------------------------
 def check_entry(e, cat=None, flat=None, lay=None):
     """Problems with an entry's format: files present, every asks.json end in the design and the
@@ -974,6 +1099,14 @@ def main(argv=None):
     p.add_argument("--warm", type=int, default=None)
     p = sub.add_parser("check")
     p.add_argument("name", nargs="?", default="all")
+    p = sub.add_parser("route-json", help="route one entry, write its layout, print JSON")
+    p.add_argument("name")
+    p.add_argument("--out", required=True)
+    p.add_argument("--ladder", default="")
+    p = sub.add_parser("baseline", help="every non-bay entry by main and the router branch")
+    p.add_argument("--branch", default="", help="the router branch's worktree")
+    p.add_argument("--out", default="", help="write the table here (corpus/BASELINE.md)")
+    p.add_argument("name", nargs="?", default="all")
     p = sub.add_parser("make", help="write generated entries (hourglass)")
     p.add_argument("family", choices=["hourglass"])
     p.add_argument("--only", default="")
@@ -983,6 +1116,11 @@ def main(argv=None):
         make_hourglass(a.corpus, [n for n in a.only.split(",") if n] or None)
         return 0
     es = entries(a.corpus, getattr(a, "name", "all"))
+    if a.cmd == "route-json":
+        lad = "off" if a.ladder == "off" else (json.loads(a.ladder) if a.ladder else None)
+        return cmd_route_json(es[0], a.out, lad)
+    if a.cmd == "baseline":
+        return cmd_baseline(es, a.corpus, a.branch, a.out or None)
     if a.cmd == "list":
         return cmd_list(es)
     if a.cmd == "route":
