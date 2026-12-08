@@ -26,15 +26,15 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('chem
 | bluchain/gas_in | driver | petroleum-gas | 52.8945 | the plan's 52.8945/s |
 | bluchain/sulfur_in | driver | sulfur | 1.2899 | the plan's 1.2899/s |
 
-Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
+Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `BluChain` in this entry's copy of `bluchain.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port blu       : out chemical-science-pack rate=3.199/s @s78
-port fe_in     : in  iron-ore | iron-ore rate=19.4984/s @s13
-port cu_in     : in  copper-ore | copper-ore rate=9.9307/s @s3
-port coal_in   : in  coal rate=2.6447/s @s35
-port gas_in    : in  petroleum-gas rate=52.8945/s @s29
-port sulfur_in : in  sulfur | sulfur rate=1.2899/s @s100
+port blu       : out chemical-science-pack   @s78 rate=3.199/s
+port fe_in     : in  iron-ore | iron-ore     @s13 rate=19.4984/s
+port cu_in     : in  copper-ore | copper-ore @s3 rate=9.9307/s
+port coal_in   : in  coal                    @s35 rate=2.6447/s
+port gas_in    : in  petroleum-gas           @s29 rate=52.8945/s
+port sulfur_in : in  sulfur | sulfur         @s100 rate=1.2899/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

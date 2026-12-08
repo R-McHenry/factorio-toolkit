@@ -4,10 +4,10 @@
 import Asm3B from "scicells.fk"
 
 module YelChain size 24x44 {
-  port low_density_structure_in : in low-density-structure @s3
-  port processing_unit_in       : in processing-unit       @s5
-  port rf_in : in  flying-robot-frame | flying-robot-frame @s9
-  port yel   : out utility-science-pack                    @s22
+  port low_density_structure_in : in low-density-structure @s3 rate=5.1927/s
+  port processing_unit_in       : in processing-unit       @s5 rate=3.4618/s
+  port rf_in : in  flying-robot-frame | flying-robot-frame @s9 rate=1.7309/s
+  port yel   : out utility-science-pack                    @s22 rate=6.439/s
 
   y1 = Stack<cell=Asm3B, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack> @(0, 7)
   y2 = Stack<cell=Asm3B, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack> @(11, 7)

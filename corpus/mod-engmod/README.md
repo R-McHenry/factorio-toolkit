@@ -18,12 +18,12 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('engi
 | engmod/eng_b | consumer | engine-unit | 1.2596 | 2.834 x 0.444444 |
 | engmod/fe_in | driver | iron-ore | 16.4824 | the plan's 16.4824/s |
 
-Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
+Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `EngMod` in this entry's copy of `engmod.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port eng_a : out engine-unit rate=1.5744/s @s21
-port eng_b : out engine-unit rate=1.2596/s @s10
-port fe_in : in  iron-ore | iron-ore rate=16.4824/s @s57
+port eng_a : out engine-unit         @s21 rate=1.5744/s
+port eng_b : out engine-unit         @s10 rate=1.2596/s
+port fe_in : in  iron-ore | iron-ore @s57 rate=16.4824/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

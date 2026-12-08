@@ -24,14 +24,14 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('prod
 | pmchain/gas_in | driver | petroleum-gas | 69.6419 | the plan's 69.6419/s |
 | pmchain/coal_in | driver | coal | 3.4821 | the plan's 3.4821/s |
 
-Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
+Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `PMChain` in this entry's copy of `pmchain.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port pm      : out productivity-module rate=1.019/s @n83
-port cu_in   : in  copper-ore | copper-ore rate=17.5129/s @s3
-port fe_in   : in  iron-ore | iron-ore rate=9.5858/s @s13
-port gas_in  : in  petroleum-gas rate=69.6419/s @s53
-port coal_in : in  coal rate=3.4821/s @s59
+port pm      : out productivity-module     @n83 rate=1.019/s
+port cu_in   : in  copper-ore | copper-ore @s3 rate=17.5129/s
+port fe_in   : in  iron-ore | iron-ore     @s13 rate=9.5858/s
+port gas_in  : in  petroleum-gas           @s53 rate=69.6419/s
+port coal_in : in  coal                    @s59 rate=3.4821/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

@@ -1191,6 +1191,34 @@ def cmd_baseline(es, root, branch, out_md=None, jobs=1):
     return 0
 
 
+def table_against_asks(e, cat, flat=None):
+    """SPEC A3/A5: the design's own ask table (``steps.asks``) against asks.json, per end: ->
+    [(end, role, item, asks.json's rate, the table's rate)] for every end where they differ by
+    more than 0.1% (or one has a figure and the other none), and every asks.json end the table
+    has no row for (the table's rate None). asks.json is then a record of the source."""
+    from fkcore import steps
+    if flat is None:
+        from fkcore import fkp
+        lay = fkp.load(e.path("layout.fkp")) if e.has("layout.fkp") else None
+        flat = elaborate(e, cat, layout=lay)
+    table = steps.asks(flat, cat)
+    names = end_names(flat)
+    got = {}
+    for r in table.rows:
+        got.setdefault((names.get(r.end, r.end), r.role, r.item), r.rate)
+    out = []
+    for end, a in sorted(e.ends.items(), key=lambda kv: _nat(kv[0])):
+        want = None if a.get("intermittent") else a.get("rate")
+        have = got.get((end, a.get("role"), a.get("item")), "missing")
+        if have == "missing":
+            out.append((end, a.get("role"), a.get("item"), want, None))
+            continue
+        if (want is None) != (have is None) or (want is not None and
+                                                 abs(have - want) > 1e-3 * max(1.0, want)):
+            out.append((end, a.get("role"), a.get("item"), want, have))
+    return out
+
+
 # -- the entry format ------------------------------------------------------------------------------
 def check_entry(e, cat=None, flat=None, lay=None):
     """Problems with an entry's format: files present, every asks.json end in the design and the

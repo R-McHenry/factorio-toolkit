@@ -15,7 +15,7 @@ belt per port.
 | b/i0 .. b/i3 | driver | iron-plate, both lanes | 15/s each | the benchmark's "4 in, 4 out": a loader puts a full yellow belt on each input |
 | b/o0 .. b/o3 | consumer | iron-plate, both lanes | 15/s each | 60/s in, a quarter of each input on each output |
 
-Net total 60/s. `asks.json` is the record (ports take no `rate=`, SPEC A5).
+Net total 60/s, written as `rate=15/s` on each port in `design.fk` (SPEC A5, main `9828793`).
 
 ## What "balanced" asks
 

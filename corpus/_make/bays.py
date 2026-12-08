@@ -273,12 +273,44 @@ def port_lines(folder, files, ports):
 
 
 def with_rate(line, rate):
-    """``port out_a : out X @s61`` -> ``port out_a : out X rate=8.35/s @s61``."""
+    """``port out_a : out X @s61`` -> ``port out_a : out X @s61 rate=8.3333/s`` (SPEC A5: the
+    language takes a port's rate after its side, ``fkcore.lang``)."""
+    line = re.sub(r"\s+rate=\S+", "", line.rstrip())
     if rate is None:
-        return line + "        # no ask"
-    i = line.rfind(" @")
-    return f"{line[:i].rstrip()} rate={rate:g}/s {line[i + 1:]}" if i > 0 else \
-        f"{line} rate={rate:g}/s"
+        return line
+    m = re.search(r"(@\S+)", line)
+    if not m:
+        return f"{line} rate={rate:g}/s"
+    return f"{line[:m.end()]} rate={rate:g}/s{line[m.end():]}"
+
+
+def write_port_rates(d, top, rates):
+    """Write ``rate=`` on the top module's port lines (``top``: the module the design
+    instantiates), in the entry's copy of its file: the source then carries every figure
+    asks.json records (SPEC A5). -> the file changed."""
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".fk"):
+            continue
+        path = os.path.join(d, f)
+        text = open(path, encoding="utf-8").read()
+        m = re.search(r"^module\s+" + re.escape(top) + r"\b", text, re.M)
+        if not m:
+            continue
+        lines = text.split("\n")
+        start = text[:m.start()].count("\n")
+        depth, out = 0, list(lines)
+        for i in range(start, len(lines)):
+            ln = lines[i]
+            pm = re.match(r"(\s*)port\s+(\w+)\s*:", ln)
+            if pm and depth <= 1 and pm.group(2) in rates:
+                out[i] = pm.group(1) + with_rate(ln.strip(), rates[pm.group(2)])
+            depth += ln.count("{") - ln.count("}")
+            if depth <= 0 and i > start and "}" in ln:
+                break
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(out))
+        return f
+    raise SystemExit(f"{d}: no file declares module {top}")
 
 
 #: Rory 12-08 ("is it missing upgrades or modules maybe?" ... "otherwise lower the ask is the
@@ -412,7 +444,8 @@ def make(name, spec):
         shutil.copy(os.path.join(lab, f), os.path.join(d, dst))
     shutil.copy(os.path.join(lab, "lab_feed.fkp"), os.path.join(d, "layout.fkp"))
     feed = open(os.path.join(lab, "lab_feed.fk"), encoding="utf-8").read()
-    inst = re.search(r"^(\w+)\s*=\s*(\w+)\s*@", feed, re.M).group(1)
+    m_inst = re.search(r"^(\w+)\s*=\s*(\w+)\s*@", feed, re.M)
+    inst, top = m_inst.group(1), m_inst.group(2)
     low = LOWERED.get(name)
     plan_rate = spec["rate"]
     if low:
@@ -488,7 +521,9 @@ def make(name, spec):
                    "modules": "as the source writes them (prod2 in crafters, speed2 beacons)"},
                   fh, indent=1)
         fh.write("\n")
-    decl = port_lines(lab, files, {p for p in list(spec["outs"]) + list(spec["ins"])})
+    port_rates = {port: r for port, _role, _item, r, _w in rows}
+    patched = write_port_rates(d, top, port_rates)
+    decl = port_lines(d, [patched], set(port_rates))
     readme = [f"# {name}", "",
               f"A megabase {name.split('-')[0]} from lab-session, "
               f"copied as the lab built it: `lab-session/fk-run/lab/{spec['lab']}/`. "
@@ -522,11 +557,13 @@ def make(name, spec):
     for port, role, item, r, why in rows:
         readme.append(f"| {inst}/{port} | {role} | {item} | {'no ask' if r is None else f'{r:g}'}"
                       f" | {why} |")
-    readme += ["", "Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so "
-               "`asks.json` is the record. Written the way the source will carry them:", "", "```"]
+    readme += ["", f"Every figure is written in the source (SPEC A5, since main `9828793`): "
+               f"`rate=` on the port lines of `{top}` in this entry's copy of `{patched}`, so "
+               "`steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):", "",
+               "```"]
     for port, role, item, r, _w in rows:
         if port in decl:
-            readme.append(with_rate(decl[port], r))
+            readme.append(decl[port])
     readme += ["```", "",
                f"The lab's force had hand size {force['hand']} and bulk hand size "
                f"{force['bulk_hand']} (`out/force.json`, inserter capacity research); "

@@ -20,14 +20,14 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('util
 | bay_yelbay/h_processing_unit | driver | processing-unit | 6.9242 | the plan's 6.9242/s |
 | bay_yelbay/b_rf_in | driver | flying-robot-frame | 3.4621 | the plan's 3.4621/s |
 
-Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
+Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `Bay_yelbay` in this entry's copy of `bay_yelbay.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port out_a : out utility-science-pack rate=6.4395/s @s31
-port out_b : out utility-science-pack rate=6.4395/s @s26
-port h_low_density_structure : in low-density-structure rate=10.3863/s @e84
-port h_processing_unit : in processing-unit rate=6.9242/s @e88
-port b_rf_in : in flying-robot-frame rate=3.4621/s @s1
+port out_a : out utility-science-pack @s31 rate=6.4395/s
+port out_b : out utility-science-pack @s26 rate=6.4395/s
+port h_low_density_structure : in low-density-structure @e84 rate=10.3863/s
+port h_processing_unit : in processing-unit @e88 rate=6.9242/s
+port b_rf_in : in flying-robot-frame @s1 rate=3.4621/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

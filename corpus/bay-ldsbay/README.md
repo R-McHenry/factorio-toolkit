@@ -28,19 +28,19 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('low-
 | bay_ldsbay/s2s | driver | copper-ore | 8.007 | the plan's 48.9631/s x 1/2 (one chain) x 15.883 / 48.564 (the nominal copper need of the furnaces cu_in2 feeds, of both copper ports': P1, a sole driver supplies its net's need) |
 | bay_ldsbay/f_gas_in | driver | petroleum-gas | 116.184 | the plan's 116.1837/s |
 
-Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
+Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `Bay_ldsbay` in this entry's copy of `bay_ldsbay.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port out : out low-density-structure rate=3.4/s @e40
-port s0n : in coal rate=2.9046/s @w4
-port s0s : in coal rate=2.9046/s @w68
-port s3n : in iron-ore rate=10.9293/s @w10
-port s3s : in iron-ore rate=10.9293/s @w74
-port s1n : in copper-ore rate=16.4746/s @w6
-port s1s : in copper-ore rate=16.4746/s @w70
-port s2n : in copper-ore rate=8.007/s @w8
-port s2s : in copper-ore rate=8.007/s @w72
-port f_gas_in : in petroleum-gas rate=116.184/s @e96
+port out : out low-density-structure @e40 rate=3.4/s
+port s0n : in coal @w4 rate=2.9046/s
+port s0s : in coal @w68 rate=2.9046/s
+port s3n : in iron-ore @w10 rate=10.9293/s
+port s3s : in iron-ore @w74 rate=10.9293/s
+port s1n : in copper-ore @w6 rate=16.4746/s
+port s1s : in copper-ore @w70 rate=16.4746/s
+port s2n : in copper-ore @w8 rate=8.007/s
+port s2s : in copper-ore @w72 rate=8.007/s
+port f_gas_in : in petroleum-gas @e96 rate=116.184/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

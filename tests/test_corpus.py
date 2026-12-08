@@ -37,6 +37,13 @@ class FormatTest(unittest.TestCase):
             with self.subTest(entry=e.name):
                 self.assertEqual(corpus.check_entry(e, CAT), [])
 
+    def test_the_source_carries_every_figure(self):
+        """SPEC A3 and A5: the design's own ask table (steps.asks) gives asks.json's figure at
+        every end, so asks.json is a record of the source, not a second source."""
+        for e in ENTRIES:
+            with self.subTest(entry=e.name):
+                self.assertEqual(corpus.table_against_asks(e, CAT), [])
+
     def test_every_consumer_with_a_figure_is_positive(self):
         """SPEC A6: a figure is a rate above zero."""
         for e in ENTRIES:

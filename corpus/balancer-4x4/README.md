@@ -15,9 +15,8 @@ toolkit's template, which `tests/test_balance.py` checks for balance and through
 | b/i0 .. b/i3 | driver | iron-plate, both lanes | 15/s each | one full yellow belt per input: the benchmark's "4 in, 4 out" (`tools/measure_lanes.py` `BALANCER`, a loader putting a full belt on each input) |
 | b/o0 .. b/o3 | consumer | iron-plate, both lanes | 15/s each | 60/s in, a balanced 4-to-4 puts a quarter of every input on every output: 60 / 4 |
 
-Net total 60/s. The ends are sealed ports, which take no `rate=` in `.fk` today (SPEC A5 lists
-chests, labs and pumps), so `asks.json` is the record of every figure; the comment at the top of
-`design.fk` repeats them.
+Net total 60/s. Since main `9828793` (SPEC A5) every port carries `rate=15/s` in `design.fk`, so the design's
+own ask table gives asks.json's figures.
 
 ## What "balanced" asks
 

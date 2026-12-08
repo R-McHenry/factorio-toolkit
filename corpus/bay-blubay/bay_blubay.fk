@@ -2,16 +2,16 @@
 import BluChain from "bluchain.fk"
 
 module Bay_blubay size 180x128 {
-  port s0n : in coal @w4
-  port s0s : in coal @w68
-  port s1n : in copper-ore @w6
-  port s1s : in copper-ore @w70
-  port s2n : in iron-ore @w8
-  port s2s : in iron-ore @w72
-  port f_gas_in : in petroleum-gas @e96
-  port h_sulfur : in sulfur @e84
-  port out_a : out chemical-science-pack @s177
-  port out_b : out chemical-science-pack @s82
+  port s0n : in coal @w4 rate=2.6443/s
+  port s0s : in coal @w68 rate=2.6443/s
+  port s1n : in copper-ore @w6 rate=9.9292/s
+  port s1s : in copper-ore @w70 rate=9.9292/s
+  port s2n : in iron-ore @w8 rate=19.4954/s
+  port s2s : in iron-ore @w72 rate=19.4954/s
+  port f_gas_in : in petroleum-gas @e96 rate=105.772/s
+  port h_sulfur : in sulfur @e84 rate=2.5794/s
+  port out_a : out chemical-science-pack @s177 rate=3.1985/s
+  port out_b : out chemical-science-pack @s82 rate=3.1985/s
   c1 = BluChain @(4, 0)
   c2 = BluChain @(4, 64)
   net s0n_ items coal: s0n -> c1.coal_in
