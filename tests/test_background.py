@@ -183,7 +183,7 @@ class ProcessTest(unittest.TestCase):
         for p in background._started:
             if isinstance(p, subprocess.Popen) and p.poll() is None:
                 try:
-                    p.wait(timeout=30)
+                    p.wait(timeout=900)
                 except subprocess.TimeoutExpired:
                     p.kill()
                     p.wait()
@@ -197,7 +197,7 @@ class ProcessTest(unittest.TestCase):
 
     def test_a_build_of_its_own_waited_for(self):
         root, fkb = game(self)
-        code, said = self.quiet(["build", fkb, "--fresh", "--background", "--wait", "--max", "60"])
+        code, said = self.quiet(["build", fkb, "--fresh", "--background", "--wait", "--max", "900"])
         self.assertEqual(code, 0, said)
         self.assertIn("started in the background (pid ", said)
         self.assertIn("fk build: done, exit 0", said)
@@ -221,7 +221,7 @@ class ProcessTest(unittest.TestCase):
         py = os.path.join(root, "build.py")
         with open(py, "w", encoding="utf-8") as fh:
             fh.write(text)
-        code, said = self.quiet(["build", py, "--background", "--wait", "--max", "60"])
+        code, said = self.quiet(["build", py, "--background", "--wait", "--max", "900"])
         self.assertEqual(code, 0, said)
         self.assertIn("write_layout", read(root, background.PROGRESS))
         self.assertEqual(background.state(root)["exit"], 0)

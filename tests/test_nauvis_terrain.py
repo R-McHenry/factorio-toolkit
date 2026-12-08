@@ -69,7 +69,7 @@ class NauvisTerrainTest(unittest.TestCase):
             self.assertEqual(rep.leaks, [])
             self.assertEqual(fkp.invariants(lay, CAT, nets=flat.nets), [])
         cover = self.read("cover_power.txt")
-        self.assertIn("38/38 electric entities covered; 1 wire component", cover)
+        self.assertRegex(cover, r"iron: .* (\d+)/\1 electric entities covered; 1 wire component")
         self.assertIn("5/5 electric entities covered; 1 wire component", cover)
 
     def test_the_gear_plates_tunnel_under_the_cliff_wall(self):

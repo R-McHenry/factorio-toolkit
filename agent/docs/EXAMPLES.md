@@ -130,8 +130,7 @@ net load: botin -> port
 
 `fk check robot-feed.fk`: `check robot-feed: 2 machines, 1 nets, 0 check lines`. The route is
 `routed    load: 1 -> 1, 1 inserter (direct insertion)`: a roboport takes robots from an
-inserter; `robot-feed: 1 nets: 1 connected, 0 open, 0 unrouted; 0 SPILL; 4 entities, 2 edges, 0
-underground pairs`. A second chest with `item="construction-robot"` does the same for those.
+inserter; `robot-feed: 1 nets: 1 connected, 0 open, 0 unrouted; 0 SPILL; 4 entities, 2 edges, 0 underground pairs`. A second chest with `item="construction-robot"` does the same for those.
 
 ## 3. smelting.fk: a row, and the cell that replaces it
 
@@ -168,7 +167,7 @@ check smelting: 15 machines, 3 nets, 1 check lines
 ```
 
 ```
-smelting: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 138 entities, 143 edges, 0 underground pairs
+smelting: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 135 entities, 140 edges, 0 underground pairs
 ```
 
 **The idea.** A line of machines is a **Stack of cells**. `SmelterRow` is a row the toolkit lays
@@ -271,8 +270,7 @@ turned N-S (`4/4 drills on iron-ore`), and nothing is left out.
 **Aside: smelter-array.fk.** `SmelterArray<n=24, recipe=iron-plate>` is the older stack row,
 furnaces on both sides of each plate belt; the library's `SmelterPair` replaces it. On paper
 (`fk rates smelter-array.fk`) 24 furnaces make `iron-plate 450.00` a minute at full speed into
-three chests, since one chest's inserter takes 2.5/s (`smelter-array: 3 nets: 3 connected, 0
-open, 0 unrouted; 0 SPILL; 345 entities, 351 edges, 2 underground pairs`). At plot 33x50 the
+three chests, since one chest's inserter takes 2.5/s (`smelter-array: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 345 entities, 351 edges, 2 underground pairs`). At plot 33x50 the
 power cover has no spot for five of the sixteen drills: `NO_POWER smelter-array ore/m10: all 81 spots a
 medium-electric-pole could power it from are taken: 54 on entities (ore); 27 outside the 33x50
 frame`. A wider plot, or fewer drills in the row, is the answer.
@@ -369,7 +367,7 @@ fk rates red.fk
 ```
 
 ```
-red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 92 entities, 88 edges, 0 underground pairs
+red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 88 entities, 84 edges, 0 underground pairs
 ```
 
 `docs\examples\sized.fk`, plot 42x32, is the same file with `n=auto` on every row,
@@ -387,7 +385,7 @@ sized: gears n=1 (auto), red n=10 (auto), labs n=10 (auto)
 ```
 
 ```
-sized: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 228 entities, 228 edges, 0 underground pairs
+sized: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 226 entities, 226 edges, 0 underground pairs
 ```
 
 **The idea.** `assert INST.rate >= R` is a check on paper: `fk rates` prints `PASS` or a
@@ -484,7 +482,7 @@ plastic-cell: 24 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 
 ```
 
 ```
-plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 185 entities, 117 edges, 0 underground pairs; 76 fluid boxes, 71 fluid joins, 3 pipe-to-ground pairs
+plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 176 entities, 122 edges, 0 underground pairs; 65 fluid boxes, 58 fluid joins, 2 pipe-to-ground pairs; 76 fluid boxes, 71 fluid joins, 3 pipe-to-ground pairs
 ```
 
 **The idea.** When the library has no cell for a machine, write one. `Machine<entity, recipe>` is
@@ -538,7 +536,7 @@ middle furnace of three has two and the end ones one:
   fe/2/f             EFurn          1  1.000  iron-plate 87.06                       full speed
 ```
 
-A plain electric furnace makes 37.5 plates/min. Summary: `beacon-cells: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 266 entities, 255 edges, 2 underground pairs`. Where the layout can't
+A plain electric furnace makes 37.5 plates/min. Summary: `beacon-cells: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 291 entities, 288 edges, 2 underground pairs`. Where the layout can't
 place the beacons (a row), `beacons=8` on the instance counts them anyway (LANGUAGE.md, "Other
 kinds").
 
@@ -575,22 +573,22 @@ then records what it actually covers, its **hull**: its machines and belts, one 
 clipped to the frame. `out\route.txt`'s compile lines end with:
 
 ```
-  hull      m: 101 of the 408 tiles of its declared frame (24 %), 307 left free
+  hull      m: 103 of the 408 tiles of its declared frame (25 %), 305 left free
   hull      1 sealed module in out/frames.json: 1 new or changed
 ```
 
 ```
-shape: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 42 entities, 38 edges, 0 underground pairs
+shape: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 44 entities, 41 edges, 0 underground pairs
 ```
 
 `fk explain shape.fk m` prints the polygon as rows of `#` (the frame) and `.` (the box outside
 it), 408 of them `#`, and under it the hull over the same box:
 
 ```
-  hull      102 tiles of the 408 (built alone, out/frames.json; 306 left free):
+  hull      103 tiles of the 408 (built alone, out/frames.json; 305 left free):
             ........................
             .#####..................
-            .###########............
+            .############...........
             ########################
             ########################
             ########################
@@ -637,7 +635,7 @@ even when the hulls don't meet (a module placed by mistake on another's ground w
 ```
 
 ```
-shape: 5 nets: 5 connected, 0 open, 0 unrouted; 0 SPILL; 72 entities, 66 edges, 0 underground pairs
+shape: 5 nets: 5 connected, 0 open, 0 unrouted; 0 SPILL; 74 entities, 69 edges, 0 underground pairs
 ```
 
 **The idea.** A sealed module's frame has three sources, and each refines the last. The
@@ -698,7 +696,7 @@ check library-lines: 58 machines, 46 nets, 0 check lines
 ```
 
 ```
-library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 220 entities, 220 edges, 2 underground pairs
+library-lines: 46 nets: 46 connected, 0 open, 0 unrouted; 0 SPILL; 217 entities, 217 edges, 2 underground pairs
 ```
 
 **The idea.** The library's cells make iron unless you say. A Stack passes every parameter but
@@ -781,7 +779,7 @@ fk look --design --zoom 4
 ```
 
 ```
-ribbon-bus: 60 nets: 60 connected, 0 open, 0 unrouted; 0 SPILL; 509 entities, 491 edges, 4 underground pairs
+ribbon-bus: 60 nets: 60 connected, 0 open, 0 unrouted; 0 SPILL; 495 entities, 477 edges, 4 underground pairs
 ```
 
 ```
@@ -824,7 +822,7 @@ splitters, two taps pull out by staircases of their own. `fk rates bus4.fk` trea
 ```
 
 ```
-bus4: 7 nets: 7 connected, 0 open, 0 unrouted; 0 SPILL; 363 entities, 372 edges, 3 underground pairs
+bus4: 7 nets: 7 connected, 0 open, 0 unrouted; 0 SPILL; 366 entities, 375 edges, 3 underground pairs
 ```
 
 In the game the first tap along the bus takes its fill first. `bus4.json` beside it is Rory's
@@ -854,7 +852,7 @@ contract bus4ribs: 4 sealed instances
   rib3: out iron-gear-wheel 1.0/s via box3/c0 (got 1.0) | in iron-plate 2.0/s via bus tap n52 (got 2.0)
 ```
 
-`bus4ribs: 18 nets: 18 connected, 0 open, 0 unrouted; 0 SPILL; 469 entities, 462 edges, 1 underground pairs`.
+`bus4ribs: 18 nets: 18 connected, 0 open, 0 unrouted; 0 SPILL; 446 entities, 439 edges, 4 underground pairs`.
 
 ## 9. mall-loop.fk, mall.fk, belt-switch.fk: malls and circuits
 
@@ -913,7 +911,7 @@ says your design limits what goes on it, and quiets `CLOG` for that net. In the 
 
 **mall.fk** (plot 34x44) is a mall of single assemblers with no loop: `Assembler<recipe>` stands
 anywhere, rows and single machines mix, and the router lays the belts between them. `fk check
-mall.fk`: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 178 entities, 168 edges, 3 underground pairs`. A chest one tile from its
+mall.fk`: `check mall: 12 machines, 8 nets, 0 check lines`; `mall: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 138 entities, 128 edges, 4 underground pairs`. A chest one tile from its
 machine (`bbox`, `ibox`) gets a single inserter and no belt. The limit on a maker is a `set` line
 on the hand that has the job (`set ins.out -> ibox: logistic=inserter<50`: wait while the network
 holds 50), LANGUAGE.md "Properties on objects".
@@ -954,7 +952,7 @@ circuits belt-switch: gated net bay/tap_: 1 carrier if=iron-plate>0 on bay/sw
 ```
 
 ```
-belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 687 entities, 635 edges, 0 underground pairs
+belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 691 entities, 639 edges, 0 underground pairs
 ```
 
 A gated net whose route has no inserter or pump is switched at its trunk belt, the first belt
@@ -978,11 +976,10 @@ mall's own route needs items only the mall makes; stock them first, or build tho
 
 **Aside: early-mall.fk and compact-mall.fk.** Two malls laid for few belts. `early-mall.fk`
 (plot 49x24): every machine within 3 tiles of what it feeds, so 24 of its 30 nets are inserters
-only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 234 entities, 234 edges, 9 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
+only (`early-mall: 30 nets: 30 connected, 0 open, 0 unrouted; 0 SPILL; 218 entities, 219 edges, 5 underground pairs`). `compact-mall.fk` (plot 50x16): Rory's layout, rows with no gap between
 chains and a 1-tile gap inside a chain, two rows facing one corridor, one products net into one
 unlimited chest with the limit at each maker (`set yu.out: logistic=underground-belt<50`);
-`compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 247 entities, 254 edges, 8
-underground pairs`. Its `fk check` asks `advice limited-why net products: limited says something
+`compact-mall: 20 nets: 20 connected, 0 open, 0 unrouted; 0 SPILL; 290 entities, 299 edges, 9 underground pairs`. Its `fk check` asks `advice limited-why net products: limited says something
 limits what goes on it: say what, so a reader sees it where CLOG would be`.
 
 **layout.fk** (plot 34x44) is mall.fk with every `@(x, y)` taken off. An instance without a hint
@@ -1013,8 +1010,7 @@ layout layout: 11 instances, 11 placed now, 0 kept, 0 fixed; 8 nets; frame 34x44
 One source line per instance it placed, in the file's own syntax, ready to paste; `--write` puts
 them into the file by each instance's line (an existing hint is replaced, a trailing comment kept),
 and prints `wrote 11 hints into layout.fk`. Then the file builds like any other: `fk build --to
-report_checks` gives `layout: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 91 entities,
-87 edges, 2 underground pairs`, 52 belt pieces where the hand layout of mall.fk takes 132. The
+report_checks` gives `layout: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 65 entities, 62 edges, 1 underground pairs`, 52 belt pieces where the hand layout of mall.fk takes 132. The
 `--plot` is the frame the instances stay inside (the surface file's plot when one is beside the
 file); `--all` moves the placed instances too; `--sweeps N` caps the search (default 150; this
 file stops on its own after 13).
@@ -1041,8 +1037,8 @@ round starts from it. `fk layout layout.fk --from out --write` reads the last bu
 count stands for the relaxed `before`, and the build leaves the tiles its
 nets fought over in `out\design\layout\pressure.json`, which seeds the price field. The loop is by
 hand, each tool consuming the one before: round 1 is `fk layout layout.fk --write` (`estimated
-belts 62 -> 4 over 8 nets`) and `fk build --to report_checks` (52 belt pieces, 40 of them the
-nets' own; the other 12 are the AsmRow's belt); round 2:
+belts 62 -> 4 over 8 nets`) and `fk build --to report_checks` (15 belt pieces of the nets' own;
+the AsmRow lays its own belt besides); round 2:
 
 ```
 fk layout layout.fk --from out --write
@@ -1051,17 +1047,15 @@ fk layout layout.fk --from out --write
 ```
 layout layout: 11 instances, 0 placed now, 11 kept, 0 fixed; 8 nets; frame 34x44 (--plot)
   from out/design/layout/nets: 8 of 8 nets routed by the last build; no negotiation record (a build with FK_NEGOTIATE=1 writes design/layout/pressure.json): the price field starts at zero
-  per net, real -> estimated: belts 15 -> 0, cab 0 -> 0, circs 10 -> 0, cu 0 -> 0, fe 11 -> 3, gears 2 -> 0, inss 0 -> 0, pipes 2 -> 1
-  real belts 40 -> estimated 4 over 8 nets; every net reaches its consumers; 0 hot tiles; 4 sweeps
+  per net, real -> estimated: belts 4 -> 0, cab 0 -> 0, circs 1 -> 0, cu 0 -> 0, fe 7 -> 3, gears 1 -> 0, inss 0 -> 0, pipes 2 -> 1
+  real belts 15 -> estimated 4 over 8 nets; every net reaches its consumers; 0 hot tiles; 4 sweeps
   took 0.2 s (fkroute)
   nothing to write
 ```
 
 `0 placed now, 11 kept`: the real costs rank the layout as the estimate did, nothing moves, and
-the second build keeps every route (`layout: 0 routed, 7 kept, 1 patched (8 pinned from the
-committed .fkp), 0 failed, 1 pass`; `circs` is patched from 12 carriers to 11, one belt no end
-needed) at 51 belt pieces: `layout: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 90
-entities, 86 edges, 2 underground pairs`. A round pays where the real router disagrees with the
+the second build keeps every route (`layout: 0 routed, 8 kept (8 pinned from the committed
+.fkp), 0 failed, 1 pass`): `layout: 8 nets: 8 connected, 0 open, 0 unrouted; 0 SPILL; 65 entities, 62 edges, 1 underground pairs`. A round pays where the real router disagrees with the
 relaxation: on grove.fk the pairs cost 10 real belts against 12 to 14 estimated, and the `--from
 out` round reads `real 68 -> estimated 71` for Grove's 8 nets and nudges its four Stacks by a
 tile. A net the build did not route keeps its estimate and is named (`fe (unrouted) keeps its
@@ -1106,8 +1100,7 @@ pays a tile per tile inside a third's. A declared frame is the module's claim in
 the cell is the frame with room round it, so two neighbours' cells meet. The sweep refines its
 step (32 down to 1 tile) when nothing moves or the estimate has not fallen for five sweeps, and
 stops at the finest. `--write` puts the hints in, and `fk build --to report_checks` gives
-`territory: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 24 entities, 19 edges, 0
-underground pairs` (30 entities and 25 edges in wave 1, when the two frames stood apart).
+`territory: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 22 entities, 17 edges, 0 underground pairs` (30 entities and 25 edges in wave 1, when the two frames stood apart).
 
 **On a surface.** The same command on the top level of a surface's design, `fk layout
 nauvis.fk`, takes the surface file's plot as the box and its terrain (`terrain map`:
@@ -1156,9 +1149,7 @@ compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; pull 20
 (each `squeeze` line ends with its seconds). With `--write` it prints `wrote 7 lines into
 compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@n4`, `@s6`
 and `@e9`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
-loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 114 entities, 105
-edges, 0 underground pairs` (97 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0
-open, 0 unrouted; 0 SPILL; 24 entities, 20 edges, 3 underground pairs` (12).
+loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 113 entities, 105 edges, 0 underground pairs` (97 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 113 entities, 105 edges, 0 underground pairs` (12).
 
 **The idea.** The layout Lagrangian above, with one more term: a **pull** on every body toward the
 frame's centre, its footprint times its distance (`--pull`, milli-tiles per tile per 100 tiles of
@@ -1261,8 +1252,7 @@ the boilers run `steam 3600.00` a minute each at full speed and the pump at 10%.
   routed    water: 1 -> 2, 6 pipes, 1 pipe-to-ground pair
 ```
 
-`steam: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 43 entities, 17 edges, 0 underground
-pairs; 25 fluid boxes, 23 fluid joins, 2 pipe-to-ground pairs`, and it is the one example with no
+`steam: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 42 entities, 15 edges, 0 underground pairs; 26 fluid boxes, 24 fluid joins, 1 pipe-to-ground pairs; 25 fluid boxes, 23 fluid joins, 2 pipe-to-ground pairs`, and it is the one example with no
 check line at all: its engines are a generator, so `out\floorplan.txt` says `steam: 3 poles, on a
 grid with generation`. Place the plot so the pump stands on the shore with water west of it (`rot
 3` faces west).
@@ -1370,7 +1360,7 @@ net is connected and lays nothing, and a build that says `0 routed, 85 kept, 33 
 searched nothing.
 
 ```
-red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1038 entities, 949 edges, 10 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
+red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1071 entities, 1009 edges, 11 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs
 ```
 
 `fk rates red-chain.fk`: the two output nets carry `red_a ... 2.832` and `red_b ... 1.844` red
@@ -1402,8 +1392,8 @@ inside that routed whole.
 tile, `p1 = Plas2 @(0, 1)` in `PlasPair`, and build again:
 
 ```
-red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (6d304701) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
-red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 d7e79ef838625c16b6a2)
+red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (18847b5c) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
+red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 2dbaae781f1fe4d74f77)
 red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there wherever each stands next
 red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, 3 laid from the compiled store), 0 failed, 1 pass
 ```
@@ -1413,7 +1403,7 @@ three of its nets with them. It routes those three (`gas`, `coal_`, `plastic_a_`
 frame; `p1` did not change inside, so its three nets are laid from the store where it stands now;
 `PlasPair`'s fourth net and every other route stand (`79 kept`). `RedMod` and `PlasPair` get new
 store entries (a key holds its children's keys), and none of `RedMod`'s own eleven nets is
-touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1039 entities, 950 edges, 10 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
+touched. The build ends `red-chain: 127 nets: 127 connected, 0 open, 0 unrouted; 0 SPILL; 1072 entities, 1010 edges, 11 underground pairs; 42 fluid boxes, 37 fluid joins, 2 pipe-to-ground pairs`.
 That is the warning's claim, measured: the change reached exactly the module it was made in. Had
 the cell moved to where its plastic belt has no column left (`p2 = Plas2 @(13, 0)` does it), the
 failure would have been `PlasPair`'s too, a `no-route` line naming its net, and the fix inside
@@ -1452,8 +1442,7 @@ join, so leave a tile between them (two ports of one fluid may touch).
 **Aside: blue6.fk.** `docs\examples\blue6.fk` (plot 60x40) is an older sealed cell written before
 cells had parameters: `BlueCell6`, 18x6, two units of an engine assembler and an advanced circuit
 assembler handing into a blue science assembler, with a pinned `Pole` where no other tile reaches
-the inserters, and `Stack<cell=BlueCell6, n=2>`. It still builds (`blue6: 33 nets: 33 connected,
-0 open, 0 unrouted; 0 SPILL; 228 entities, 224 edges, 3 underground pairs`; the route lays
+the inserters, and `Stack<cell=BlueCell6, n=2>`. It still builds (`blue6: 33 nets: 33 connected, 0 open, 0 unrouted; 0 SPILL; 228 entities, 226 edges, 3 underground pairs`; the route lays
 `blue/1` as `blue/0` laid it), and its `fk check` prints 30 lines, which is why new cells are
 written as the library's are: `port-not-in-line` on each cell's `t_in` and `t_out` (the pinned
 pole at 11,2 stands in the line of the paired belt), `two-nets blue6 blue/0/t_in: sulfur (out) is on 2 nets: blue/0/ts,
@@ -1499,7 +1488,7 @@ busbase: 34 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
 ```
 
 ```
-busbase: 38 nets: 38 connected, 0 open, 0 unrouted; 0 SPILL; 1737 entities, 1741 edges, 21 underground pairs
+busbase: 38 nets: 38 connected, 0 open, 0 unrouted; 0 SPILL; 1674 entities, 1683 edges, 18 underground pairs
 ```
 
 ```
@@ -1642,7 +1631,7 @@ mate: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
 ```
 
 ```
-mate: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 17 entities, 12 edges, 0 underground pairs
+mate: 2 nets: 2 connected, 0 open, 0 unrouted; 0 SPILL; 13 entities, 8 edges, 0 underground pairs
 ```
 
 **The idea.** A **placement** is one paste: which module (or file) stands where. The registry is
@@ -1759,7 +1748,7 @@ red: 1 routed, 3 kept (3 pinned from the committed .fkp), 0 failed, 1 pass
 ```
 
 ```
-red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 98 entities, 94 edges, 2 underground pairs
+red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 88 entities, 84 edges, 0 underground pairs
 ```
 
 `fk look --fp` shows it over the design (`~` the footprint on free ground, `@` over something):
@@ -1852,7 +1841,7 @@ circuits gleba-flux: wire py/lw: net py/s's belt ~py/s/b1 reads hold-all
 ```
 
 ```
-gleba-flux: 43 nets: 43 connected, 0 open, 0 unrouted; 0 SPILL; 206 entities, 209 edges, 0 underground pairs
+gleba-flux: 43 nets: 43 connected, 0 open, 0 unrouted; 0 SPILL; 227 entities, 240 edges, 0 underground pairs
 ```
 
 A second belt, the spoilage belt, runs up beside the loop. It starts at the sink at the loop's
@@ -1889,7 +1878,7 @@ circuits gleba-iron: st/a: if=iron-bacteria<5 on st/lw
 ```
 
 ```
-gleba-iron: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 188 entities, 180 edges, 2 underground pairs
+gleba-iron: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 183 entities, 172 edges, 1 underground pairs
 ```
 
 On the lab (at Gleba's pressure: bacteria cultivation needs it, and elsewhere the game sets no
