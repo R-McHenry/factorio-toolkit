@@ -140,7 +140,11 @@ net gears items iron-gear-wheel: line.rp_out -> box
         self.assertEqual(binding["rp_out!"], "gears")
         lay, _notes = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT)
-        self.assertEqual(r.failed, {})
+        # SPEC J2 (5.0.1, Rory 12-08: "put nets where they go"): the cell's gear assembler stands
+        # where its hands reach only the plate lane; 5.0.0 laid it mixed, now the pair fails
+        why = r.failed.get("line/0/r|line/0/g", "")
+        self.assertIn("the lanes can't be kept", why)
+        self.assertIn("line/0/a/m0", why)
 
     def test_one_net_of_both_items_is_no_pair(self):
         path = os.path.join(self.dir, "one.fk")

@@ -1392,8 +1392,8 @@ inside that routed whole.
 tile, `p1 = Plas2 @(0, 1)` in `PlasPair`, and build again:
 
 ```
-red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (d7bbf7b8) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
-red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 61de2cd5f9f9bbec3c15)
+red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (c91610fa) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
+red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 8c5ae851234befd8bf0a)
 red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there wherever each stands next
 red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, 3 laid from the compiled store), 0 failed, 1 pass
 ```

@@ -1011,7 +1011,7 @@ def _carriers(job, tree_ents, net):
             letter = "c"
         key = f"~{net}/{letter}{count[letter]}"
         count[letter] += 1
-        attrs = {"net": p.get("owner_net") or net}
+        attrs = {"net": net}
         if p.get("belt_to_ground_type"):
             attrs["ug"] = "in" if p["belt_to_ground_type"] == "input" else "out"
         if p.get("config"):                        # 2.1.24: an m2m split's output priority
@@ -1775,36 +1775,11 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
             if me2 != me:
                 plan = plan + _no_tails(t2, net, ()).entities(net)
         left, right, _pair = job.parts
-        # a belt whose lanes hold one net alone (a maker's leg before it side-loads onto the
-        # trunk) is that net's: the paired name says which lane holds which, and a leg's
-        # items ride whichever lane its hand gives them
-        names, alone = {lanejob.A_: left.net, lanejob.B_: right.net}, {}
-        for t in res.trees.values():
-            held = {s: {x for x in t.lanes.get(s, ()) if x in names} for s in t.own()}
-            for s in held:
-                ids, at, seen = held[s], s, set()
-                # a tile that holds nothing yet (a leg's head, before its maker's drop) is
-                # what the belt it runs into holds
-                while not ids and at not in seen and at in t.succ:
-                    seen.add(at)
-                    kids = [c for c in ls._children(t.succ[at]) if c in held]
-                    if not kids:
-                        break
-                    at = kids[0]
-                    ids = held[at]
-                if len(ids) == 1:
-                    alone[(s[0], s[1])] = names[next(iter(ids))]
-        maker = {key: part.net for part in (left, right) for key, _r in part.sources}
-        for e in plan:
-            if e.get("name") in ("transport-belt", "underground-belt"):
-                at = alone.get((int(e["x"] // 1), int(e["y"] // 1)))
-                if at is not None:
-                    e["owner_net"] = at        # ``_carriers`` keeps it
-            elif "->" in str(e.get("link", "")):
-                # a maker's hand carries its own net only (onto its leg or the trunk)
-                at = maker.get(str(e["link"]).split("->", 1)[0])
-                if at is not None:
-                    e["owner_net"] = at
+        # the counts were the left net's tree alone: the hands of both
+        ins_all = sum(len(t.taps) + len(t.drops) - t.counts()["carries"]
+                      for t in res.trees.values())
+        text = re.sub(r", \d+ inserters", f", {ins_all} inserters", text, count=1) \
+            if re.search(r", \d+ inserters", text) else text
         text += f"; each net's makers onto its own lane ({left.net} on the left lane, " \
                 f"{right.net} on the right)"
     if not asked:
@@ -2335,31 +2310,33 @@ def _lanes_asked(cat, job, kind, ents, blocked, spans, box, limit, allow, soft, 
     soft = unitroute.unblocked(soft, blocked)
     sctx = ctx.softened(soft)
     got, how, why = None, "", ""
-    best = None
+    whys = []
     for straight in ((True, False) if kind == "paired" else (False,)):
         got, how = _lane_job(cat, job, blocked, spans, box, limit, straight=straight, ents=ents,
                              allow=allow, relax=relax, ctx=sctx)
-        if got is not None and "LANES MIXED" not in how:
-            best = (got, how, straight)
+        if got is not None:
             break
-        if got is not None and best is None:
-            # 5.0.1 (exp10): a straight run that mixes the lanes is kept only where no turning
-            # one keeps them
-            best = (got, how, straight)
         why = why or how
-    if best is not None:
-        got, how, straight = best
+        whys.append(how)
     if kind != "paired":
         return got, how
     if got is None:
+        left, right, _pair = job.parts
+        if left.sources or right.sources:
+            # the makers no layout gets onto their own lane, as the searches said (the right
+            # net's tree has no start of its own, so its "nowhere to start" is no reason)
+            said = [p.strip() for w in whys for p in str(w).split(";")]
+            stuck = list(dict.fromkeys(p for p in said if p and "nowhere to start" not in p))
+            return None, (f"the lanes can't be kept: no layout puts each net's makers on its "
+                          f"own lane ({left.net} left, {right.net} right): "
+                          + ("; ".join(stuck) or why))
         return None, f"its two lanes come in paired, and no belt runs on from there: {why}"
     laid = _settle_leaves(cat, _carriers(job, got, net), ents, allow=allow)
     if laid is None:
         return None, "a tapped belt's last tile points into another net's belt"
     for e in laid:
         if e.name not in _BELT_NAMES:
-            # (a maker's hand of a pair searched as two ids is its own net's, ``_lane_job``)
-            e.attrs["net"] = fkpmod.hand_net(e.attrs.get("net") or net)
+            e.attrs["net"] = fkpmod.hand_net(net)
     return laid, (f"{how}, both lanes (paired at its port)" if straight else
                   f"{how}; both lanes on one belt from its paired port")
 
@@ -2468,6 +2445,51 @@ def _judge(flat, lay, cat, mine, js):
     for name, (reason, tiles) in _overlaps(lay, cat, mine).items():
         if name not in out:
             out[name] = (reason, tiles)
+    # 5.0.1 (Rory 12-08: "put nets where they go"): a route never puts an item on a lane of a net
+    # that does not carry it. The lane trace (``lanes.foreign_ends``: physics, read at each net's
+    # ends, never the net= labels) names an end whose lane carries a foreign item; the later of
+    # the route that laid that lane and the end's own net is at fault, and is laid another way or
+    # fails with the reason. A net whose items are declared together (sushi, spoilage) carries
+    # them all
+    from . import lanes as lanesmod
+
+    def owner_net(key):
+        e = lay.entities.get(key)
+        own = e.owner if e is not None else ""
+        return own[1:] if own.startswith("~") and own[1:] in mine else None
+    # traced as it will be laid: the router filters its hands after routing (``_filter_loads``),
+    # so a hand that loads a net's items from a machine or a chest of more is filtered here too
+    import dataclasses
+    seen = lay.copy()
+    for k, e in list(seen.entities.items()):
+        if "inserter" in e.name and e.owner.startswith("~"):
+            seen.entities[k] = dataclasses.replace(e, attrs=dict(e.attrs))   # the copy's own
+    _filter_loads(flat, seen, cat)
+    for (n, end, role), (node, extra, via) in sorted(lanesmod.foreign_ends(
+            seen, cat, flat, _ports(flat)).items()):
+        # where the item crosses onto a lane it is foreign on: upstream (nearest first) past the
+        # carriers it is foreign on too, to the first whose own net carries it. The latest of
+        # the routes at that crossing (that one, the ones it is foreign on, the end's net) is at
+        # fault, as for a SPILL: a feed that lands its item on another net's lane of a port,
+        # or a net laid onto a belt that carries another's leftovers
+        foreign_on = [owner_net(node[0])]
+        for o, ln in via:
+            name = o[1:-1] if o.startswith("~") else None
+            lanes_ = fkpmod.net_lanes(name) if name else None
+            on = (lanes_[ln] if lanes_ and ln in lanes_ else fkpmod.net_names(name)) \
+                if name else []
+            carried = set().union(*[set(flat.nets[x].items) for x in on if x in flat.nets])
+            if name and extra <= carried:
+                foreign_on.append(name if name in mine else None)       # the crossing
+                break
+            foreign_on.append(name if name in mine else None)
+        found = [x for x in foreign_on + [n if n in mine else None] if x is not None]
+        blame = max(found, key=mine.index) if found else None
+        if blame is None or blame in out:
+            continue
+        tiles = set(g.nodes[node[0]].tiles) if node[0] in g.nodes else set()
+        out[blame] = ("its route would put items on another net's lane: "
+                      + lanesmod.foreign_text(n, end, role, node, extra), tiles)
     line = {name: [] for name in mine if js[name].straight == STRAIGHT_NET and name not in out}
     if line:
         for e in lay.entities.values():

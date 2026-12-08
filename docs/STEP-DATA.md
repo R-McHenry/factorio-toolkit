@@ -203,7 +203,8 @@ How it grades:
   net that is not complete. None is in a template's `stop_on`.
 
 Not graded or not looked for: fluid ends (the lane graph has no pipes; `got` None); a seed in the
-way and a missing pump as stated bounds; the lane-mix check (`report_checks` has it). An end's
+way and a missing pump as stated bounds. A lane holding an item its net does not carry (the lane
+trace, `lanes.foreign`) makes its net short, `unresolved`, naming where the item gets on. An end's
 `own` above its `rate` is not a shortfall: the judge's last line counts such ends.
 
 
@@ -276,7 +277,7 @@ As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (
 ### checks(layouts, flats, cat, *, composed, surface, prior, which, extra) -> Checked
 
 - `which`: names of `steps.DEFAULT_CHECKS` (`connect`, `long-pipes`, `sinks`, `invariants`,
-  `lane-mix`, `bootstrap`, `platform`); all by default; `connect` always runs. A name that is
+  `bootstrap`, `platform`); all by default; `connect` always runs. A name that is
   none raises `StepError`. `extra`: the script's own, each a `Check` or a function
   `(layouts, flats, cat) -> [Check]` (SPEC B10).
 - Out: `reports` {factory: `connect.Report`} (internal; each net's status, the leaks, the graph).

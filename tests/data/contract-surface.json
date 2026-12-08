@@ -210,7 +210,6 @@
     "long-pipes",
     "sinks",
     "invariants",
-    "lane-mix",
     "bootstrap",
     "platform"
    ]

@@ -338,7 +338,8 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
     (``NetJob.feeds``): a paired pass-through's leftovers ride on and the side-load puts them on
     its lane, and the layout fails. The pair's own loading inserters move only their part's items
     (the router filters them after routing). Only a part that starts at a port no unit traced is
-    taken at its net's items (report_checks' LANE-MIX judges the whole layout once it is laid)."""
+    taken at its net's items (the route judge, ``route._judge``, traces the whole layout once it is
+    laid and refuses a route that puts an item on another net's lane)."""
     from . import lanes as lanesmod
     near = _clip(ents, trunk + laid_a + laid_b, cat)
     lg = lanesmod.build(near, cat)

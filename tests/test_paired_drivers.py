@@ -5,7 +5,7 @@ with machines that take from it and machines that put A or B onto it. An inserte
 across from it, so a maker on the other net's side cannot hand straight on. Before exp10 such a
 pair took the stack cell's shortcut (2.0.48: one straight belt, every machine hands on or off it)
 whatever its makers' sides: the exp10 bus cell's red and green makers stood in one row, the router
-said "a straight belt of both lanes", and every pack landed on one lane (report_checks' LANE-MIX,
+said "a straight belt of both lanes", and every pack landed on one lane (the lane trace,
 the labs stood starved). Now the straight belt is traced and laid only when its lanes hold; else
 the lane search routes the pair from its paired port (the left net's tree starts there holding
 both lanes, the right net's makers attach to it), and a straight line only other nets' carriers
@@ -63,33 +63,9 @@ lanes rl | gl
 
 
 def lane_mix(flat, r):
-    """[(belt key, lane, items it should not hold)]: report_checks' LANE-MIX trace over the
-    layout (items from their makers and the in-ports nothing feeds, along the lane physics)."""
-    from fkcore import fkp
-    lay = r.layout
-    lg = lanesmod.build(list(lay.entities.values()), CAT)
-    g = lg.graph
-    makes = {k: [i for i in m.makes if not CAT.is_fluid(i)] for k, m in flat.machines.items()
-             if m.makes and not m.extra.get("port") and k in g.nodes}
-    have = lanesmod.contents(lg, CAT, makes=makes, seeds=[],
-                             filters=lanesmod.filters_of(lay.entities))
-    items_of = {n: set(net.items) for n, net in flat.nets.items()}
-    bad = []
-    for nid, node in lg.nodes.items():
-        if node.kind != "lane":
-            continue
-        e = lay.entities.get(nid[0])
-        net = e.attrs.get("net") if e is not None else None
-        lanes_ = fkp.net_lanes(net) if net else None
-        if not lanes_:
-            continue
-        nets = lanes_[nid[1]]
-        if not nets or any(n not in items_of for n in nets):
-            continue
-        extra = have.get(nid, frozenset()) - set().union(*(items_of[n] for n in nets))
-        if extra:
-            bad.append((nid[0], nid[1], sorted(extra)))
-    return bad
+    """{(net, end, role): (lane, foreign items)}: the lane trace (physics, not the net= labels)
+    at each end of each net (``lanes.foreign_ends``)."""
+    return lanesmod.foreign_ends(r.layout, CAT, flat, getattr(flat, "_port_edges", None))
 
 
 class PairedDriversTest(unittest.TestCase):
@@ -110,7 +86,7 @@ class PairedDriversTest(unittest.TestCase):
         self.assertTrue(all(n.connected for n in rep.nets.values()),
                         [k for k, n in rep.nets.items() if not n.connected])
         self.assertEqual(rep.leaks, [])
-        self.assertEqual(lane_mix(flat, r), [])
+        self.assertEqual(lane_mix(flat, r), {})
 
     def test_makers_on_both_sides_each_onto_its_own_lane(self):
         self.check(BOTH_SIDES, "th/0/g|th/0/c")

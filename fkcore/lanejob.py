@@ -443,6 +443,24 @@ def _asked(cat, job, ctx, delta, flip, standing=None, straight=False):
     elif paired:
         left, right = members[0][1], members[1][1]
         need, nets, ids = (A_, B_), [left.net, right.net], {A_, B_}
+        puts_on = [bool(p.sources or [s for s in p.starts if s not in together])
+                   for p in (left, right)]
+        if puts_on[0] and not puts_on[1]:
+            # the right net puts nothing on (only its consumers and the port): no tree of its
+            # own; it rides on the left net's tree from the paired start, its id the right
+            # lane's token there
+            nets, ids = [left.net], {A_}
+            starts.pop(B_, None)
+            sources.pop(B_, None)
+        elif puts_on[1] and not puts_on[0]:
+            # only the right net's makers put items on: its tree holds the paired start (id 1,
+            # the left net the token 2 on the left lane), so a maker's drop roots on it at the
+            # lane that holds its net, as one net's drivers join one tree
+            right_rows = sources.get(B_, [])
+            nets, ids, need = [right.net], {A_}, (B_, A_)
+            starts = {A_: [(t, h, (B_, A_)) for t, h in together]
+                      + [(t, h, (A_, A_)) for t, h in right.starts if (t, h) not in together]}
+            sources = {A_: right_rows}
         alone = getattr(job, "alone", None) or {}
         cons = routemod._replace(
             cons, goals=_once(list(cons.goals) + list(left.goals) + list(right.goals),
@@ -497,7 +515,8 @@ def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=(), 
             return [], "no belt goal or tap"
         # a paired pair's left net holds the port: it goes first, the right one's makers drop
         # onto its tree
-        for order in ([(A_,)] if one else [(A_, B_)] if k == "paired" else [(A_, B_), (B_, A_)]):
+        for order in ([(A_,)] if one or len(lj.nets) == 1 else [(A_, B_)] if k == "paired"
+                      else [(A_, B_), (B_, A_)]):
             for hub in meets:
                 goals = list(lj.goals)
                 if hub is not None:
@@ -548,17 +567,18 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
         # no machine-to-machine links: the job holds both nets' ends as one, and a link from a
         # left driver into a right-only consumer would carry the wrong item
         left, right, _pair = job.parts
-        tier = 0
-        if standing is None and (left.sources or right.sources):
-            # 5.0.1 (exp10): makers put each net onto its own lane (two ids, ``_asked``); the
-            # one-id job below only where no layout keeps them so, said LANES MIXED
-            vs, _why = _lanes(cat, job, ctx, grid, delta, 0, straight=straight)
+        if left.sources or right.sources:
+            # 5.0.1 (exp10; Rory 12-08: "put nets where they go"): makers put each net onto its
+            # own lane, two ids (``_asked``), and nothing else: one id for both would let a
+            # maker drop onto the other net's lane. Grown anew, never over what stands as one id
+            vs, why = _lanes(cat, job, ctx, grid, delta, 0, straight=straight)
             out += vs
-            tier = 1 + max([v.tier for v in vs] or [-1])
-        note = ("LANES MIXED: no layout found keeps each net's makers on its own lane"
-                if tier else "")
-        out += _plain(cat, flat(job), ctx, standing, delta, straight, both=True, tier=tier,
-                      note=note)
+            if not vs:
+                out.why = why
+            return out
+        # a pass-through (no maker): the port's two lanes as one id on both; every belt end
+        # asks both, and the route judge refuses a layout whose lane gets a foreign item
+        out += _plain(cat, flat(job), ctx, standing, delta, straight, both=True)
         return out
     tier = 0
     # (over what stands no hand is laid before the search: the tree has them)

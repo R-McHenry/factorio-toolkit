@@ -1,9 +1,9 @@
 """53-lanetrace (Rory, 2026-11-10: "the lane model should only have one way to know what nets are
 on lanes and it's by tracing all of it"): ``lanes.contents`` traces items from where they are
 made along the lane physics, wanted or not; the pair router judges a layout by it (no part's belt
-end stamped as its own net), and report_checks' ``LANE-MIX`` names a lane that holds an item none
-of its nets carries, at the belt it comes off. The T6 flower's case: a column's paired belt runs
-on out of a one-item port, its leftovers ride along, and a side-load stacks them onto one lane."""
+end stamped as its own net), and the route judge refuses any route that puts an item on a lane of
+a net that does not carry it (5.0.1, Rory 12-08: "put nets where they go"). The T6 flower's case:
+a column's paired belt runs on out of a one-item port, and its leftovers would ride along.""" 
 import types
 import unittest
 
@@ -71,7 +71,7 @@ class Contents(unittest.TestCase):
         for k in plates:
             for ln in "LR":
                 self.assertLessEqual(set(have.get((k, ln), ())), {"iron-plate"})
-        self.assertEqual(_mix(flat, r.layout), [])
+        self.assertEqual(_mix(flat, r.layout), {})
 
 
 def _parsed(text):
@@ -81,9 +81,7 @@ def _parsed(text):
 
 def _mix(flat, lay):
     ports = expand.port_edges(flat, lay, CAT) if flat.ports else None
-    rep = connect.connect(lay, CAT, connect.endpoints(flat), ports)
-    ctx = types.SimpleNamespace(cat=CAT)
-    return flow._lane_mix_checks(ctx, "t", flat, lay, rep, ports)
+    return lanes.foreign_ends(lay, CAT, flat, ports)
 
 
 #: The T6 Ridge shape, small: a column's cells pass iron | copper up a paired belt; the column
@@ -119,17 +117,18 @@ net cu_out: col.c_out -> out
 
 
 class LaneMix(unittest.TestCase):
-    def test_a_one_item_port_off_a_paired_belt_is_named(self):
+    def test_a_one_item_port_off_a_paired_belt_is_not_laid(self):
+        """SPEC J2: the copper net off the column's paired belt would carry its leftover iron;
+        it is not laid (5.0.0 laid it, and report_checks warned), and the reason names the item
+        and where it gets on."""
         flat = elaborate(*_parsed(LEAK), CAT, "t")
         lay, _n = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT)
-        self.assertEqual(r.failed, {})
-        got = _mix(flat, r.layout)
-        self.assertTrue(got, "no LANE-MIX")
-        first = got[0]
-        self.assertEqual(first.code, "LANE-MIX")
-        self.assertIn("iron-plate reaches", first.msg)
-        self.assertIn("does not carry: it comes off", first.msg)
+        why = r.failed.get("col/cx", "")
+        self.assertIn("another net's lane", why)
+        self.assertIn("iron-plate", why)
+        self.assertIn("not col/cx's", why)
+        self.assertEqual(_mix(flat, r.layout), {})
 
 
 #: LEAK's copper port paired with a coal feed: its belt end carries the iron on, so a side-load
