@@ -36,6 +36,7 @@ The steps that need a game (``diff``, ``apply``) are not here (SPEC B2, B3).
 from __future__ import annotations
 
 import copy
+import dataclasses
 import math
 import os
 import re
@@ -45,6 +46,7 @@ from dataclasses import dataclass, field
 from . import avail as availmod
 from . import compose, connect, expand, fkp, placer, rates, rekey
 from . import lanes as lanesmod
+from . import throughput as tp
 from . import pack as packmod
 from . import platform as platmod
 from . import route as routemod
@@ -1632,6 +1634,99 @@ def _end_nodes(flat, lay, cat, lg, table):
     return out
 
 
+def _ask_run(lg, nodes, rows):
+    """The lane graph solved with ``rows`` of an ask table at their figures -> ({row key: what
+    the end carries}, the ``throughput.Result``)."""
+    supply, demand = {}, {}
+    for r in rows:
+        at = nodes[(r.net, r.end, r.role, r.item)]
+        tab = supply if r.role == "driver" else demand
+        # a port offers its figure over its lanes in equal parts, and takes up to its
+        # figure on either (what it takes is capped at the figure below)
+        part = r.rate / len(at) if r.role == "driver" else r.rate
+        for nid in at:
+            t = tab.setdefault(nid, {})
+            t[r.item] = t.get(r.item, 0.0) + part
+    res = tp.solve(lg, supply=supply, demand=demand, machines={})
+    got = {}
+    for r in rows:
+        t = res.supplied if r.role == "driver" else res.delivered
+        at = nodes[(r.net, r.end, r.role, r.item)]
+        v = sum(t.get(n, {}).get(r.item, 0.0) for n in at)
+        if r.role == "driver":
+            # a net of one tile: what its consumer takes there never leaves the tile
+            v += sum(res.delivered.get(n, {}).get(r.item, 0.0) for n in at if n in demand)
+        got[(r.net, r.end, r.role, r.item)] = min(v, r.rate)
+    return got, res
+
+
+def _ask_plan(table, live):
+    """How the rows of a table are run (``judge``, and the sizing of ``hands`` and ``tier``):
+    -> (colour {net: k}, turns {net: [rows]}, apart [(rows of one run, the rows it tests)]).
+
+    Nets that share an end are run apart (a port's two nets meet on the same belt): the nets of
+    one colour run together. Where a side's figures sum to more than the net's total, each end
+    of that side is also run alone against the other side (``turns``, ``apart``)."""
+    colour, by_end = {}, {}
+    for r in live:
+        by_end.setdefault(r.end, set()).add(r.net)
+    for name in table.nets:
+        near = set()
+        for r in live:
+            if r.net == name:
+                near |= by_end[r.end]
+        used = {colour[n] for n in near if n in colour}
+        colour[name] = next(c for c in range(len(used) + 1) if c not in used)
+    turns = {}
+    for name, tot in table.nets.items():
+        if tot.total is None:
+            continue
+        for role in ("consumer", "driver"):
+            side = [r for r in live if r.net == name and r.role == role]
+            if len(side) > 1 and sum(r.rate for r in side) > tot.total * (1 + 1e-6):
+                turns.setdefault(name, []).extend(side)
+    apart = []
+    for c in sorted({colour[n] for n in turns}):
+        mine = {n: v for n, v in turns.items() if colour[n] == c}
+        for k in range(max(len(v) for v in mine.values())):
+            rows, tested = [], []
+            for name, side in mine.items():
+                if k >= len(side):
+                    continue
+                one = side[k]
+                tested.append(one)
+                rows += [one] + [r for r in live if r.net == name and r.role != one.role]
+            apart.append((rows, tested))
+    return colour, turns, apart
+
+
+def table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
+    """What an ask table asks of every connector of a layout: the flows with every end at its
+    figure and no capacities, the most any run of the table puts through each (the nets
+    together, and each end alone where the judge tests it alone). -> (lane graph, a
+    ``throughput.Result`` whose ``required`` and ``required_edge`` are those). It is what
+    ``hands`` and ``tier`` size by, so the least hand or belt is the least that carries the
+    figure the judge grades (SPEC A3, A8)."""
+    lg = lanesmod.build(layout, cat, hand=hand, bulk_hand=bulk_hand)
+    nodes = _end_nodes(flat, layout, cat, lg, table)
+    live = [r for r in table.rows if r.rate is not None and not cat.is_fluid(r.item)
+            and (r.net, r.end, r.role, r.item) in nodes]
+    colour, _turns, apart = _ask_plan(table, live)
+    runs = [[r for r in live if colour[r.net] == c] for c in sorted(set(colour.values()))]
+    runs += [rows for rows, _tested in apart]
+    first, need, edge = None, {}, {}
+    for rows in runs or [[]]:
+        _got, res = _ask_run(lg, nodes, rows)
+        first = first or res
+        for into, src in ((need, res.required), (edge, res.required_edge or {})):
+            for nid, items in src.items():
+                t = into.setdefault(nid, {})
+                for item, v in items.items():
+                    if v > t.get(item, 0.0):
+                        t[item] = v
+    return lg, dataclasses.replace(first, required=need, required_edge=edge)
+
+
 def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=None) -> Judged:
     """One factory's routes graded (SPEC part 6): the one judge.
 
@@ -1669,7 +1764,6 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
 
     Findings, one for each net not complete: ``not-routed``, ``leak``, ``design-bound``,
     ``limited-by-setting``, ``unresolved``."""
-    from . import throughput as tp
     hand, bulk = (force.hand, force.bulk_hand) if force is not None else (1, 1)
     failed = dict(failed or {})
     ports_at = expand.port_edges(flat, layout, cat) if flat.ports else None
@@ -1680,68 +1774,18 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     live = [r for r in table.rows if r.rate is not None and not cat.is_fluid(r.item)
             and (r.net, r.end, r.role, r.item) in nodes]
 
-    def run(rows):
-        supply, demand = {}, {}
-        for r in rows:
-            at = nodes[(r.net, r.end, r.role, r.item)]
-            tab = supply if r.role == "driver" else demand
-            # a port offers its figure over its lanes in equal parts, and takes up to its
-            # figure on either (what it takes is capped at the figure below)
-            part = r.rate / len(at) if r.role == "driver" else r.rate
-            for nid in at:
-                t = tab.setdefault(nid, {})
-                t[r.item] = t.get(r.item, 0.0) + part
-        res = tp.solve(lg, supply=supply, demand=demand, machines={})
-        got = {}
-        for r in rows:
-            t = res.supplied if r.role == "driver" else res.delivered
-            at = nodes[(r.net, r.end, r.role, r.item)]
-            v = sum(t.get(n, {}).get(r.item, 0.0) for n in at)
-            if r.role == "driver":
-                # a net of one tile: what its consumer takes there never leaves the tile
-                v += sum(res.delivered.get(n, {}).get(r.item, 0.0) for n in at if n in demand)
-            got[(r.net, r.end, r.role, r.item)] = min(v, r.rate)
-        return got, res
-
-    # nets that share an end are run apart: a port's two nets meet on the same belt
-    colour, by_end = {}, {}
-    for r in live:
-        by_end.setdefault(r.end, set()).add(r.net)
-    for name in table.nets:
-        near = set()
-        for r in live:
-            if r.net == name:
-                near |= by_end[r.end]
-        used = {colour[n] for n in near if n in colour}
-        colour[name] = next(c for c in range(len(used) + 1) if c not in used)
+    colour, turns, apart = _ask_plan(table, live)
     together, res = {}, None
     for c in sorted(set(colour.values())):
-        got, res_c = run([r for r in live if colour[r.net] == c])
+        got, res_c = _ask_run(lg, nodes, [r for r in live if colour[r.net] == c])
         together.update(got)
         res = res or res_c
-    # the sides whose figures sum to more than the net's total: each end alone
-    alone, turns = {}, {}
-    for name, tot in table.nets.items():
-        if tot.total is None:
-            continue
-        for role in ("consumer", "driver"):
-            side = [r for r in live if r.net == name and r.role == role]
-            if len(side) > 1 and sum(r.rate for r in side) > tot.total * (1 + 1e-6):
-                turns.setdefault(name, []).extend(side)
-    for c in sorted({colour[n] for n in turns}):
-        mine = {n: v for n, v in turns.items() if colour[n] == c}
-        for k in range(max(len(v) for v in mine.values())):
-            rows, tested = [], []
-            for name, side in mine.items():
-                if k >= len(side):
-                    continue
-                one = side[k]
-                tested.append(one)
-                rows += [one] + [r for r in live if r.net == name and r.role != one.role]
-            got, _res = run(rows)
-            for one in tested:
-                alone[(one.net, one.end, one.role, one.item)] = got[(one.net, one.end,
-                                                                    one.role, one.item)]
+    alone = {}
+    for some, tested in apart:
+        got, _res = _ask_run(lg, nodes, some)
+        for one in tested:
+            alone[(one.net, one.end, one.role, one.item)] = got[(one.net, one.end,
+                                                                one.role, one.item)]
     rows = []
     for r in table.rows:
         k = (r.net, r.end, r.role, r.item)
@@ -2040,9 +2084,9 @@ def route_net(flat, layout, cat, net, **settings):
 
 def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand=1,
           downgrade=False, previous=None, models=None, route_hand=None, buildable=None,
-          note=None) -> Laid:
+          note=None, tables=None) -> Laid:
     """Every short hand by what its connector carries (``hands.assign``): the lowest rung of
-    ``allow`` that passes the flow, raised only where the routed model says it must be.
+    ``allow`` that passes the flow, raised only where the ask table's figures need it (SPEC A5).
 
     ``mode``: ``minimize`` or ``maximize``. ``allow``: inserter prototypes, short hands only
     (default ``hands.HANDS``). ``hand`` / ``bulk_hand``: the force's hand sizes. ``downgrade``:
@@ -2051,6 +2095,9 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
     was given, as written; a concrete one pins every tap. ``buildable(name, n)``: whether the
     force can build ``n`` of a prototype now, or None when nothing was read (no rung skipped).
     ``note``: a last report line (where the hand sizes came from).
+    ``tables``: factory -> its ask table (``asks``; worked here when not given). The need of each
+    hand is what the table asks through it (``table_required``): ``minimize`` is the least hand
+    that carries the figure the judge grades.
 
     Findings: ``too-thin`` per net whose inserters top out below their link's need;
     ``malformed``."""
@@ -2061,10 +2108,14 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
     fixed = _fixed_hands(flats, layouts, route_hand)
     out, lines, checks, changed = dict(layouts), [], [], {}
     for factory, lay in list(layouts.items()):
-        new, hlines, ch = handsmod.assign(lay, flats[factory], cat, previous.get(factory), mode,
+        flat = flats[factory]
+        table = (tables or {}).get(factory) or asks(flat, cat)
+        new, hlines, ch = handsmod.assign(lay, flat, cat, previous.get(factory), mode,
                                           allow, hand, bulk_hand, downgrade, fixed, buildable,
-                                          model=_model(models, factory, flats[factory]),
-                                          checks=checks, where=factory)
+                                          model=_model(models, factory, flat),
+                                          checks=checks, where=factory,
+                                          required=table_required(flat, lay, cat, table, hand=hand,
+                                                                  bulk_hand=bulk_hand))
         out[factory] = new
         changed[factory] = ch
         lines += [f"{factory}: {hlines[0]}"] + hlines[1:]
@@ -2073,22 +2124,28 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
 
 
 def tier(layouts, flats, cat, *, mode="minimize", allow=("yellow",), budgets=None, hand=1,
-         bulk_hand=1, downgrade=False, every=False, models=None, note=None) -> Laid:
+         bulk_hand=1, downgrade=False, every=False, models=None, note=None,
+         tables=None) -> Laid:
     """Belt tiers per connector (``tiers.assign``).
 
     ``mode``: ``minimize``, ``maximize`` or ``yellow``. ``allow``: the tiers it may use
     (``tiers.TIERS``). ``budgets``: {tier: at most this many entities gain it}. ``downgrade``:
     a belt may go below the tier it has. ``every``: ``tier --all``. ``hand``, ``bulk_hand``,
-    ``models``, ``note``: as for ``hands``. Findings: ``malformed``."""
+    ``models``, ``note``, ``tables``: as for ``hands``; a lane's need is what the ask table puts
+    through it. Findings: ``malformed``."""
     from . import tiers
     allow = list(allow)
     check_tier(mode, allow)
     out, lines, checks, changed = dict(layouts), [], [], {}
     for factory, lay in list(layouts.items()):
-        new, tlines, ch = tiers.assign(flats[factory], lay, cat, mode, allow, budgets or {},
+        flat = flats[factory]
+        table = (tables or {}).get(factory) or asks(flat, cat)
+        new, tlines, ch = tiers.assign(flat, lay, cat, mode, allow, budgets or {},
                                        hand=hand, bulk_hand=bulk_hand, downgrade=downgrade,
-                                       model=_model(models, factory, flats[factory]),
-                                       every=every)
+                                       model=_model(models, factory, flat),
+                                       every=every,
+                                       required=table_required(flat, lay, cat, table, hand=hand,
+                                                               bulk_hand=bulk_hand))
         out[factory] = new
         changed[factory] = ch
         lines += [f"{factory}: {tlines[0]}"] + tlines[1:]

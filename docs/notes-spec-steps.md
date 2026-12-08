@@ -438,3 +438,75 @@ example: a hand the script laid as a bulk inserter after `route` was laid as the
 again by `hands minimize`; it is put back now (`b.kept`). A fast belt the script laid was left
 alone by `tier minimize --allow yellow`. Tests: `tests.test_contract.TheScriptsChanges` (4).
 Not built: a mark for a row the script removed; the route step keeping marked rows (S7).
+
+## hands and tier size to the ask table (12-08, e8e6c80)
+
+`steps.table_required(flat, layout, cat, table)` works the table the way the judge runs it (the
+nets of one colour together, and each end alone where a side's figures sum past the net's total)
+with no capacities, and keeps the most each connector carries over those runs. The `hands` and
+`tier` steps size by it (`tables=`: the asks step's table, else worked there), so `minimize` is
+the least hand or belt that carries the figure the judge grades. `judge` and `table_required`
+share `_ask_run` and `_ask_plan`. Before, both steps sized by `routed.required` on the rate
+model (`routed.sizing_model`), whose flows were often below the table's figure or zero (a chain
+of sealed modules: no supply inside the model, so every hand read 0/s).
+
+**chain-pmchain** (offline judge and the oracle, `corpus.py route chain-pmchain --all-rounds
+--oracle`):
+
+| Round | Before: hands | Before: pm | After: hands | After: pm |
+|---|---|---|---|---|
+| 1 (minimize, yellow) | 72 inserter | 0.28 (oracle 0.28) | 48 inserter, 19 fast, 5 bulk | 0.59 (oracle 0.59) |
+| 2, 3 (minimize, red / blue allowed) | 72 inserter, 705 yellow | 0.28 (0.28) | as round 1; 66 belts red | 0.59 (0.59) |
+| 4 (maximize, every belt) | 72 bulk, 705 blue | 0.76 (0.75) | the same | 0.76 (0.75) |
+
+With the force's hands, `steps.judge` on the table reads the round 1 hands the same as `hands
+maximize` (4 short rows each at red and blue allowed; 16 at yellow). The rest of the gap to
+round 4 is belts, and comes from the table, not the steps. A port row with no pinned lane is
+offered over both lanes in equal parts (`_ask_run`), so on `pmchain/cu1` and `cua/0/p`,
+`cua/1/p` the table puts 4.82 and 5.73 on lane L, while the build (the furnaces drop on one
+lane), the corpus judge's port model and the game carry it all on L: 9.65 of copper plate
+against a yellow lane's 7.5. The table therefore asks no red there, `tier minimize` lays none,
+and both judges read 0.59. Unchanged: 17 belts at capacity in the port model, every one on those
+three nets plus one long-handed hand (`pl/p1/p/i1`, 2.88 of 4.66).
+
+**Golden** (`tests/golden/steps.json` taken again): 28 of 54 cases moved, 25 with an `.fkp`
+moved (hands, and belts in `bench:corridor_bound`); the other three only in their reports
+(`bench:furnace_column`, `example:plastic-cell`, `example:shape`). Of the 18 whose
+`out/judge.txt` moved, 17 changed their verdict line, and every one fewer `unresolved`: complete
+now in `example:gears`, `red`, `beltless`, `blue6`, `layout`, `mall-loop`, `bench:direct`,
+`module_8ports`; fewer unresolved nets in `mall_cell` (10 -> 4), `early-mall` (10 -> 4),
+`busbase` (9 -> 6), `compact` (3 -> 1), `compact-mall` (3 -> 2), `mall` (3 -> 1), `belt-switch`
+(3 -> 2), `gleba-flux` (4 -> 0), `red-chain` (20 -> 18). Over the 17 cases, 81 unresolved nets
+became 38; no design-bound or limited count moved.
+
+**Corpus baseline** (`corpus.py baseline --jobs 4`, this tree against a clean copy of f16afbc
+as the second toolkit): 31 of 32 entries identical in passing round, offline judge and oracle.
+`bay-ldsbay` passes at round 2 (was round 4); oracle met at both. Oracle met: 17 of 32 before
+and after. The table reports the passing round or round 4, so pmchain's rounds 1 to 3 are in the
+table above, not there.
+
+**Suite** (`fullsuite.py`, 4 processes, before and after side by side): 234 modules, 2936 tests.
+After: the 14 known reds and nothing else, once two expectations were moved:
+`test_judge.EveryBuildIsJudged` (the gears paper build is complete now, the test names SPEC A5
+P2) and `test_flow.test_the_default_script_builds_redgreen` (a new `too-thin` on `main net
+cable`: each circuit machine's figure is 3.00/s of cable and its long-handed hand carries 1.20/s;
+the `bootstrap` line for `main/circ` is gone because its two hands are fast inserters now). The
+contract surface gained `tables` on `hands` and `tier`. Before-tree extras (`test_workers`,
+`test_cells`, two `test_contract.TheDocument`) were red only because the copy lies outside the
+repository.
+
+## What the 5.0 doc pass needs (12-08)
+
+The router branch (`claude/router50-finish`) is not on main, so A8 and the stop/resume test with
+`route_unit` stay where they are. The agent docs against what the spine built:
+
+- `agent/docs/LANGUAGE.md`: the source words `seed` and `unroute`; `rate=` on any end as the
+  end's figure (SPEC A5; the table at line 91 has it on chests, labs and pumps as the model's
+  bound only); `intermittent`; `patch=` rows in an `.fkp` (B12, B14).
+- `agent/docs/TOOLKIT.md`: the build as a Python script (`python my_build.py GAME`, `Build`,
+  `b.take`, `b.add`, `b.kept`, `b.search`, `Build.after` patches); the `asks` and `judge` steps,
+  `out/asks.txt`, `out/judge.txt`, the verdict line and its classes (`design-bound`,
+  `limited-by-setting`, `unresolved`, `not-routed`, `leak`) and `stop_on`; `fk apply` (absent;
+  `fk diff` is in the command table only); that `hands` and `tier` minimize size to the ask
+  table.
+- `agent/docs/START.md` and `BUILDING.md`: no mention of the judge or the ask table.
