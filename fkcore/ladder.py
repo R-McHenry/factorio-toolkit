@@ -29,30 +29,38 @@ rung the choice what one try is (``route._route_layout``'s ``acts``)
                 grown over what stands with both rows of hands priced, then laid again
                 with one option forced (``lanejob.Delta.forced``)
 2    lanes      the net laid again with every driver's drops kept off a lane that has
-                no room (``Delta.spread``); a lane full of another net's items: the
-                rider laid again riding nothing (``Delta.alone``)
+                no room (``Delta.spread``)
 3    branch     a splitter's thin branch to more hands laid and judged
                 (``Delta.branch`` True); an output priority on the net's splitter; the
                 net laid again with no splitter (``Delta.branch`` False)
 4    ground     the ring tiles of the hold priced for the nets that stand on them;
                 they and the net negotiate again (``unitroute.negotiate``)
-5    width      a second belt (off by default): runs added from the source side of what
+5    width      a second belt: runs added from the source side of what
                 binds to its sink side while the net's own measure rises
                 (``fkcore.m2m.augment``, the lane search's ``_augment``); a number is
                 the most belts across the net's narrowest cut
-6    tier       a faster belt (off by default): the slowest tier that carries what the
+6    tier       a faster belt: the slowest tier that carries what the
                 design asks, on the net's carriers that are asked more than theirs
                 carries (``fkcore.tiers.ask``); a tier name is the fastest allowed
 ==== ========== ===================================================================
 
+Rung 1 is the only rung climbed by default (PLAN-ROUTER, "Added 12-07 (Rory): concessions to
+finish sooner"): rungs 2 to 6 are off until the designer turns them on (``auto`` or a fixed
+value: ``route --ladder``, a ``.fk`` ``ladder`` line, a net file's ``# ladder:`` line;
+``fkcore.rungs``). The ground rung's default is ``negotiate``: the unit's nets negotiate for the
+ground as they are laid, and the climb does not negotiate them again ("off": no negotiation).
+
 A try is kept only when the judge's rate for the net rises and no other net of the unit falls
 below its ask (``better``); else it is undone. A unit gets ``Ladder.effort`` tries that lay
 something. Every row left short gets a reason: ``design`` (a bound under the ask, an element
-the design laid, or the next rung is off: the designer's choice, with ``would``: for width and
-tier the rung is tried, judged and undone, so the line says "width 4 fits and would meet it"), ``accepted``
-(the next rung's choice says ``accept``), or ``router`` (gave up at rung N, with what each
-rung tried). A choice whose mode is "off" stops its rung; a fixed hand count is kept by the
-options (``handopts.options``), so rung 1 finds no larger set there.
+the design laid, a net kept as laid, or the next rung is off: the designer's choice, with
+``would`` "rung 5 (width) is off" and the element that binds), ``accepted`` (the next rung's
+choice says ``accept``), or ``router`` (gave up at rung N, with what each rung tried; a net
+that rides another net's belt, or is ridden, is not climbed and says so). What an off rung
+would buy (the rung laid, judged and undone: "width 4 fits and would meet it") is worked out
+only on request (``Ladder.would``, the ladder word ``would``), never in an ordinary build. A
+fixed hand count is kept by the options (``handopts.options``), so rung 1 finds no larger set
+there.
 
 Pure, stdlib only (``flowcut`` is imported where the climb runs).
 """
@@ -76,6 +84,12 @@ HANDS = (("fast-inserter",), ("fast-inserter", "long-handed-inserter"))
 UG_TIERS = (("underground-belt", 5),)
 
 
+#: the ground rung's default mode: the nets negotiate as they are laid, and the climb (rung 4)
+#: does not negotiate them again (a new special case: the one rung whose mode also governs
+#: something besides the climb; "off" lays each net once, in order)
+NEGOTIATE = "negotiate"
+
+
 def _hands_default():
     # 5.0 step 2.3: the far row's mode is "last": a leg is searched with the short hands first
     # and takes a long one only where no short one routes (Rory's rule, "fast ones";
@@ -96,15 +110,20 @@ class Ladder:
     second splitter; ``ground``: other nets' ground asked for (the negotiation: "off" lays each
     net once, in order, on what the nets before it left); ``width``: a second belt (off:
     the designer's choice); ``tier``: a faster belt (off, the same); ``share``: riding other
-    nets' carriers. ``effort``: how many climbs a unit gets."""
+    nets' carriers. ``effort``: how many climbs a unit gets; ``would``: an off rung's row says
+    what the rung would buy (tried, judged, undone: as costly as a climb, so only on request).
+
+    Rungs 2 to 6 are off by default (Rory 12-07: rung 1 is the only automatic rung); ``ground``
+    is ``negotiate``: the nets negotiate as they are laid, the climb does not renegotiate."""
     hands: Settings = field(default_factory=_hands_default)
-    lanes: Choice = field(default_factory=Choice)
-    branch: Choice = field(default_factory=Choice)
-    ground: Choice = field(default_factory=Choice)
+    lanes: Choice = field(default_factory=lambda: Choice("off"))
+    branch: Choice = field(default_factory=lambda: Choice("off"))
+    ground: Choice = field(default_factory=lambda: Choice(NEGOTIATE))
     width: Choice = field(default_factory=lambda: Choice("off"))
     tier: Choice = field(default_factory=lambda: Choice("off"))
     share: Choice = field(default_factory=Choice)
     effort: int = 3
+    would: bool = False
 
 
 @dataclass
@@ -257,7 +276,8 @@ PATH = {"hand": (1, 3, 4), "lane": (2, 3, 5, 6), "splitter": (3, 5, 6), "belt": 
 #: the highest rung this build has a move for (a rung above it that is not off stops the
 #: climb as "router: no move yet"; every rung has one since the finish's W14)
 BUILT = 6
-#: the rungs whose "off" is answered with what they would do (tried, judged, undone)
+#: the rungs whose "off" is answered, on request (``Ladder.would``), with what they would do
+#: (tried, judged, undone)
 WOULD = (5, 6)
 _EPS = 1e-6
 
@@ -283,7 +303,7 @@ def next_rung(kind, ladder, tried=()):
         ch = choice_of(ladder, rung)
         if ch.accept:
             return rung, "accept"
-        if ch.mode == "off":
+        if ch.mode in ("off", NEGOTIATE):
             off.append(rung)
             continue
         if rung == 1 and ch.mode != "auto":
@@ -342,7 +362,12 @@ def _el_text(el):
     return f"{el.kind} {el.node[0]}{lane}{at}"
 
 
-def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
+def _off(rung):
+    return f"rung {rung} ({RUNGS[rung][0]}) is off"
+
+
+def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None, would=False,
+          frozen=None):
     """Climb one unit (the module's doc): -> (the last ``flowcut.UnitJudge``, its ``Short``
     rows with the ladder's reason, ``rung``, ``would`` and ``why`` filled in, the tries kept
     [(net, rung, what)]).
@@ -352,7 +377,11 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
     ``short``, or why the rung has nothing to do there. ``ladder_of(net) -> Ladder``.
     ``effort``: the tries that lay something this unit gets. ``keep(net, rung, what)``: told
     of every try kept. ``log``: a list for one line a decision. ``cut(judge, net, item) -> [CutEl]``: ``flowcut.cut``
-    (a test hands its own).
+    (a test hands its own). ``would`` (the unit's, or the row's net's ``Ladder.would``): a row
+    stopped by an off rung says what the off rungs left would buy (each laid, judged and
+    undone; at most ``effort`` such dry runs); else it says only which rung is off. ``frozen(short, el) -> (reason, why) | None``: a row whose net
+    the climb leaves as it is (it rides or is ridden, it is kept as laid), stopped with that
+    reason and why, nothing tried.
 
     One judge a unit that is not short or only design-bound; one more for every try that lays
     something. No clock: the same unit climbs the same way every run."""
@@ -365,12 +394,12 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
 
     def would_do(J, s, el, rung):
         """What ``rung``, which is off, would do for row ``s``: its tries laid, judged and
-        undone -> (words, would it meet the ask)."""
+        undone -> (words, would it meet the ask, would it raise the rate)."""
         key = (s.net, s.item)
         tries = acts(J, s, el, rung)
         if isinstance(tries, str) or not tries:
-            return f"it has no move here ({tries or 'nothing to try'})", False
-        words = "it lays nothing"
+            return f"it has no move here ({tries or 'nothing to try'})", False, False
+        words, helps = "it lays nothing", False
         for t in tries:
             undo = t.do()
             if not callable(undo):
@@ -383,10 +412,11 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
             was, now = J.got.get(key, 0.0), J2.got.get(key, 0.0)
             ask = J2.asks.get(key, s.asked)
             if ok and not _short(ask, now):
-                return f"{label} fits and would meet it ({was:.2f} -> {now:.2f}/s)", True
+                return f"{label} fits and would meet it ({was:.2f} -> {now:.2f}/s)", True, True
+            helps = helps or ok
             words = (f"{label} fits and would carry {now:.2f} of {ask:.2f}/s" if ok
                      else f"{label} fits and would not help ({why})")
-        return words, False
+        return words, False, helps
 
     def stop(s, reason, rung=None, would=None, why=None, el=None):
         key = (s.net, s.item)
@@ -416,6 +446,10 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
                      "(the items stop upstream of what the router laid)",
                      el=els[0] if els else None)
             continue
+        got = frozen(s, el) if frozen is not None else None
+        if got:
+            stop(s, got[0], why=got[1], el=el)
+            continue
         if s.by == "taken upstream":
             # a hand under its capacity that takes what its machine holds: nothing a rung
             # widens (the items are short before the route)
@@ -428,24 +462,34 @@ def climb(judge, acts, ladder_of, effort=3, keep=None, log=None, cut=None):
             stop(s, "accepted", rung, why=f"{RUNGS[rung][0]} is accept", el=el)
             continue
         if word == "off":
-            # the next rung is off: the designer's choice, and the row says what it would be;
-            # width and tier are tried, judged and undone, so it says what they would do (as
-            # many such tries a unit as it has climbs)
-            text = f"{RUNGS[rung][0]} is off ({RUNGS[rung][1]} is the next rung)"
-            offs = [r for r in PATH.get(el.kind, ()) if r >= rung and r not in done
-                    and r in WOULD and choice_of(lad, r).mode == "off"]
+            # the next rung is off: the designer's choice. On request (``would``) the off
+            # rungs left are tried, judged and undone, so the row says what they would buy
+            # (as many such tries a unit as it has climbs); where every rung left was dry-run
+            # and none raised the rate, turning them on buys nothing: the row stays the router's
+            if not (would or lad.would):
+                stop(s, "design", rung, would=_off(rung), el=el)
+                continue
+            text = _off(rung)
+            left = [r for r in PATH.get(el.kind, ()) if r >= rung and r not in done]
+            offs = [r for r in left if r in WOULD and choice_of(lad, r).mode == "off"]
+            asked, helps = 0, False
             for i, r in enumerate(offs):
                 if dry >= effort:
                     break
                 dry += 1
-                words, meets = would_do(J, s, el, r)
-                text += (": " if i == 0 and r == rung else f"; {RUNGS[r][0]} is off: ") + words
+                asked += 1
+                words, meets, raised = would_do(J, s, el, r)
+                helps = helps or raised
+                text += (": " if i == 0 and r == rung else f"; {_off(r)}: ") + words
                 if meets:
                     break
-            stop(s, "design", rung, would=text, el=el)
+            if not helps and asked == len(offs) == len(left):
+                stop(s, "router", rung, why=f"no rung left would raise it ({text})", el=el)
+            else:
+                stop(s, "design", rung, would=text, el=el)
             continue
         if word == "fixed":
-            stop(s, "design", rung, would=f"the hand count is fixed at "
+            stop(s, "design", rung, would=f"rung 1 (hands): the hand count is fixed at "
                  f"{choice_of(lad, rung).mode} (more hands at the hold is the next rung)", el=el)
             continue
         if word == "unbuilt":

@@ -20,7 +20,7 @@ the ``{scope: Ladder}`` that ``ladder.RouteCtx.ladder_of`` reads.
 The grammar, one setting per comma::
 
     settings := setting (',' setting)*
-    setting  := RUNG part+ | 'accept' RUNG+ | 'effort' N
+    setting  := RUNG part+ | 'accept' RUNG+ | 'effort' N | 'would'
     part     := MODE | 'weight' N | 'accept'
     RUNG     := far | count | lanes | branch | ground | width | tier | share | <an inserter>
     MODE     := auto | off | <the rung's own fixed value>
@@ -32,11 +32,20 @@ word); 3 ``branch``; 4 ``ground``; 5 ``width`` (a number of lanes as the ``width
 them: 2 both lanes of one belt, 4 two belts); 6 ``tier`` (the fastest allowed: a belt's name,
 or ``yellow``, ``red``, ``blue``, ``turbo`` as the tiers step and the ladder's lines name them);
 and ``share`` (riding
-other nets' carriers). ``=`` reads as a space, ``*N`` as ``weight N`` and ``+`` as a space, so a
+other nets' carriers).
+
+Rung 1 is the only rung the climb takes by default (Rory 12-07, "concessions to finish sooner"):
+``lanes``, ``branch``, ``width`` and ``tier`` are ``off`` until a setting turns them on
+(``auto`` or a fixed value: ``width auto``, ``lanes auto``, ``tier red``); ``ground`` is
+``negotiate`` (the nets negotiate as they are laid; ``ground auto`` lets the climb negotiate
+them again, ``ground off`` lays each net once, in order). ``would``: a row stopped by an off rung
+says what that rung would buy (it is laid, judged and undone, as costly as a climb), on request
+only. ``=`` reads as a space, ``*N`` as ``weight N`` and ``+`` as a space, so a
 build script line needs no quotes.
 
 A setting is a tuple ``(rung, mode, weight, accept)`` with None for a part not written;
-``("effort", N, None, None)`` is the climbs a unit gets. Pure, stdlib only (``ladder`` is
+``("effort", N, None, None)`` is the climbs a unit gets, ``("would", True, None, None)`` the
+request for what an off rung would buy. Pure, stdlib only (``ladder`` is
 imported where a default ``Ladder`` is made).
 """
 from __future__ import annotations
@@ -111,6 +120,11 @@ def _mode(rung, tok):
                                      or tok.endswith("belt") and not tok[:1].isdigit()):
             return tok
         takes = "auto, off, yellow, red, blue, turbo or a belt's name (fast-transport-belt)"
+    elif rung == "ground":
+        if tok == "negotiate":
+            return tok
+        takes = ("auto (the climb negotiates again), off (no negotiation) or negotiate (the "
+                 "default: the nets negotiate as they are laid)")
     elif _is_hand(rung):
         if tok == "only":
             return tok
@@ -156,10 +170,16 @@ def parse(text_):
                                  "a unit gets, 0 or more")
             out.append(("effort", n, None, None))
             continue
+        if head == "would":
+            if rest:
+                raise ValueError(f"would {' '.join(rest)}: would is one word (a row stopped by "
+                                 "an off rung says what that rung would buy)")
+            out.append(("would", True, None, None))
+            continue
         if not is_rung(head):
             raise ValueError(f"{raw.strip()}: {head} is no rung (one of "
-                             f"{', '.join(HAND_RUNGS + RUNGS)}, an inserter's name, accept "
-                             "or effort)")
+                             f"{', '.join(HAND_RUNGS + RUNGS)}, an inserter's name, accept, "
+                             "effort or would)")
         if not rest:
             raise ValueError(f"{head}: say what of it, like {head} off, {head} weight 2 or "
                              f"{head} accept")
@@ -191,6 +211,10 @@ def text(settings):
         if rung == "effort":
             out.append(f"effort {mode}")
             continue
+        if rung == "would":
+            if mode:
+                out.append("would")
+            continue
         parts = [rung]
         if mode is not None:
             parts.append(str(mode))
@@ -216,6 +240,8 @@ def laid(ladder, settings):
     for rung, mode, weight, accept in settings or ():
         if rung == "effort":
             lad = replace(lad, effort=int(mode))
+        elif rung == "would":
+            lad = replace(lad, would=bool(mode))
         elif rung in RUNGS:
             lad = replace(lad, **{rung: _choice(getattr(lad, rung), mode, weight, accept)})
         elif rung in HAND_RUNGS:
@@ -257,15 +283,18 @@ def diff(ladder, base=None):
             out.append((rung, "auto", 1.0, False))
     if ladder.effort != base.effort:
         out.append(("effort", ladder.effort, None, None))
+    if ladder.would and not base.would:
+        out.append(("would", True, None, None))
     # an accept taken back is not a word (accept is only ever set): written as the mode alone
     return tuple((r, m, w, a if a else None) for r, m, w, a in out
                  if not (m is None and w is None and not a))
 
 
 def routing(ladder):
-    """``ladder`` without its accepts: what the search and the climb lay by. Two ladders with
-    the same ``routing`` lay the same route; an ``accept`` only changes how a shortfall reads."""
-    lad = ladder
+    """``ladder`` without its accepts and its ``would``: what the search and the climb lay by.
+    Two ladders with the same ``routing`` lay the same route; an ``accept`` only changes how a
+    shortfall reads, ``would`` what its line says."""
+    lad = replace(ladder, would=False) if ladder.would else ladder
     for rung, c in _choices(ladder):
         if c.accept:
             lad = laid(lad, ((rung, None, None, False),))

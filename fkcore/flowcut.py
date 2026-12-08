@@ -1073,12 +1073,13 @@ def _share(ctx, row, stop, item):
 
 def _unplaced(ctx, row):
     """The ends of a row the layout does not hold: (drivers, short consumers). No route feeds a
-    machine that is not placed, or carries from one."""
-    flat, lg = ctx.flat, ctx.rr.lg
+    machine that is not placed, or carries from one. Placed is what the layout holds (the
+    graph's entities), whatever its lanes are: a literal piece's belt is a machine of the net."""
+    flat, g = ctx.flat, ctx.g
 
     def gone(k):
         m = flat.machines.get(k)
-        return m is not None and not m.extra.get("port") and (k, "") not in lg.nodes
+        return m is not None and not m.extra.get("port") and k not in g.nodes
     drv = [k for k, i in flat.nets[row["net"]].drivers if i == row["item"]]
     return ([k for k in drv if gone(k)] if drv and all(gone(k) for k in drv) else [],
             [k for k in row["short"] if gone(k)])
@@ -1436,10 +1437,11 @@ class Short:
         if self.why is None and self.rung is None and self.would is None:
             return ""
         head = {"design": "design", "accepted": "accepted", "router": "router"}[self.reason]
-        if self.rung is not None:
-            head += (" at" if self.reason != "router" else ": gave up at") + f" rung {self.rung}"
         if self.would:
-            head += f"; {self.would}"
+            # the ladder's words name the rung: "design: rung 5 (width) is off"
+            head += f": {self.would}"
+        elif self.rung is not None:
+            head += (" at" if self.reason != "router" else ": gave up at") + f" rung {self.rung}"
         return head + (f": {self.why}" if self.why else "")
 
     def stopped(self):
@@ -1637,18 +1639,24 @@ def judge_unit(flat, lay, cat, ents=None, unit="", ctx=None, *, inner=False, bou
                                       and not (pre and n.startswith(pre))]
     j = UnitJudge(flat, cat, rr, unit, nets, cx, checks)
     j.route_ctx = ctx
-    for net in (flat.nets if nets is None else nets):
-        for item in flat.nets[net].items:
-            per = design_asks(flat, rr, net, item, cat)
-            if per:
-                j.asks[(net, item)] = sum(a for _k, a, _g in per)
-                j.got[(net, item)] = sum(g for _k, _a, g in per)
     for key, items in (rr.ports or {}).items():
         nids = [(key, t) for t in ("", "L", "R") if (key, t) in rr.lg.nodes]
         for item, (way, asked) in items.items():
             table = rr.res.supplied if way == "in" else rr.res.delivered
             j.ports.setdefault(key, {})[item] = (
                 way, asked, sum(table.get(n, {}).get(item, 0.0) for n in nids))
+    for net in (flat.nets if nets is None else nets):
+        for item in flat.nets[net].items:
+            per = design_asks(flat, rr, net, item, cat)
+            # a port of the boundary that takes the net's items is one of its consumers here,
+            # asked what the design asks through it (a module's output net, a feed into a nested
+            # unit): the net's rate is the same row the climb and the boundary row read
+            per += [(k, a, g) for k, i in flat.nets[net].consumers if i == item
+                    for way, a, g in [j.ports.get(k, {}).get(item, (None, INF, 0.0))]
+                    if way == "out" and a != INF]
+            if per:
+                j.asks[(net, item)] = sum(a for _k, a, _g in per)
+                j.got[(net, item)] = sum(g for _k, _a, g in per)
     j.secs = time.perf_counter() - t0
     return j
 

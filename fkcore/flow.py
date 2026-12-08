@@ -1099,6 +1099,37 @@ def _held_nets(ctx, flat, lay, recs):
     return lay, out, lines
 
 
+def net_ask(need, net):
+    """What the design asks of ``net`` (a pair ``a|b``: of both), items/s into its consumers:
+    the sum of the route's sizing ``need`` {(net, machine, "in" | "out"): items/s} on its "in"
+    ends (finite ones). None where the sizing asks nothing of it."""
+    names = set(fkp.net_names(net) or [net])
+    got = [v for (n, _m, side), v in (need or {}).items()
+           if n in names and side == "in" and v == v and v < float("inf")]
+    return round(sum(got), 4) if got else None
+
+
+def ask_rose(r, recs):
+    """Rory 12-07 ("concessions to finish sooner"): a kept net is not re-sized in place. ->
+    {net: (the ask its route was laid for, the ask now)} of the kept nets whose ask rose since
+    (``asked`` of the net file against ``net_ask`` of this build's sizing); their ``kept``
+    line in ``r.lines`` reads "kept as laid; its ask rose from X to Y" from here on."""
+    need = (getattr(r, "sizing", None) or {}).get("need") or {}
+    out = {}
+    for net in r.kept:
+        was, now = (recs.get(net) or {}).get("asked"), net_ask(need, net)
+        if was is not None and now is not None and now > was + 1e-6 * max(1.0, was):
+            out[net] = (was, now)
+    head = {f"kept      {n}:": n for n in out}
+    for k, line in enumerate(r.lines):
+        n = head.get(line.split(":", 1)[0] + ":")
+        if n is not None:
+            was, now = out[n]
+            r.lines[k] = (f"kept      {n}: kept as laid; its ask rose from {was:.2f} to "
+                          f"{now:.2f}/s (fk build --reroute {n} lays it again)")
+    return out
+
+
 def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=(), used=None):
     """Every net's file (``fkcore.design``) as the route step left it; a net held while it ran
     stays held, a seed stays (``fk seed``), and the file of a net the design no longer has goes.
@@ -1114,8 +1145,11 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=(), used=None)
     (``rungs.used``), written as the file's ``used`` line; a held or manual file keeps the one
     it has (its route is the one laid then). ``Routed.accepted`` {net: text}, where the router
     has it (W13), is the file's ``accepted`` line. The designer's own ``ladder`` line stays
-    through every write (``design.write_net``)."""
+    through every write (``design.write_net``). ``asked``: what the design asks of the net
+    (``net_ask``) where its route was laid this build; a kept net keeps the ask its file
+    records (its route was laid for that one: ``ask_rose``), a file with none gets today's."""
     seeds = seeds or {}
+    need = (getattr(r, "sizing", None) or {}).get("need") or {}
     used = used or (lambda _net: "")
     accepted = getattr(r, "accepted", None) or {}
     said = {n for n in said}
@@ -1152,13 +1186,14 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=(), used=None)
                              rec["ents"] if mine else ents, r.failed.get(net, ""),
                              seed=rec["seed"] if mine else (), stamp=True, pin=pin,
                              used=rec["used"] if mine else used(net),
-                             accepted=accepted.get(net))
+                             accepted=accepted.get(net),
+                             asked=rec.get("asked") if mine else net_ask(need, net))
             continue
         if word and ents and net not in r.failed:
             # the source holds it (`net NAME hold:`): routed this build, held from now on
             design.write_net(ctx.out, factory, net, "held", ents, stamp=True,
                              pin=design.PIN_SOURCE, used=used(net),
-                             accepted=accepted.get(net))
+                             accepted=accepted.get(net), asked=net_ask(need, net))
             continue
         if net in r.failed:
             status, why = "unrouted", r.failed[net]
@@ -1186,7 +1221,10 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=(), used=None)
                          key=(r.memo.get(net) or {}).get("key") if status == "unrouted" else None,
                          seed=[e.key for e in sd], stamp=True,
                          rides=rides if status != "unrouted" else (), used=used(net),
-                         accepted=took)
+                         accepted=took,
+                         asked=None if status in ("unrouted", "skipped") else (
+                             (now.get(net) or {}).get("asked") if status == "kept" else None)
+                         or net_ask(need, net))
 
 
 def _module_pinned(flat, prev, cat, path):
@@ -1788,6 +1826,7 @@ def s_route(ctx, args):
             r.layout, standing = _keep_failed(ctx, r, old)
             lines += [f"  standing  {n}: unrouted; its last route ({k} carriers) stands until it "
                       f"routes (route --failed keep)" for n, k in sorted(standing.items())]
+        ask_rose(r, recs)
         _write_nets(ctx, factory, r, held, seeds, stood, said, used)
         lines += [f"{factory}: held {n}: the source holds it (net {n} hold): routed this build, "
                   "it stands as laid from now on" for n in sorted(said)

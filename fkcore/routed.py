@@ -220,15 +220,16 @@ def port_flows(flat, model):
     makes and takes at its nominal utilization, and a port is the one unknown two nets share,
     so the ports are found from the nets that have one unknown left. INF where no net pins a
     port (an unbounded source on one side and a sink without a rate on the other). A port with
-    a net on one side only passes nothing. Kept on the model."""
+    nets on one side only passes nothing (sides, not nets, are counted: a pair port's two nets
+    inside one cell are one side, and their balances one balance). Kept on the model."""
     got = getattr(model, "_port_flows", None)
     if got is not None and got[0] is flat:
         return got[1]
     val, eqs = {}, []
-    held = {}
+    group = {}                                   # (port, item, inside?) -> the eq that holds it
     for net, fn in flat.nets.items():
         for item in fn.items:
-            eq = {"in": 0.0, "out": 0.0, "vin": [], "vout": [], "free": False}
+            eq = {"in": 0.0, "out": 0.0, "vin": [], "vout": [], "free": False, "at": set()}
             for side, ends, hold in (("in", fn.drivers, flat._out_hold),
                                      ("out", fn.consumers, flat._in_hold)):
                 for k, i in ends:
@@ -236,16 +237,18 @@ def port_flows(flat, model):
                         continue
                     m = flat.machines[k]
                     if k in flat.ports:
-                        eq["v" + side].append((k, item))
-                        held[(k, item)] = held.get((k, item), 0) + 1
+                        if (k, item) not in eq["v" + side]:
+                            eq["v" + side].append((k, item))
+                        eq["at"].add((k, item, in_unit(net, flat.ports[k].scope)))
                     elif m.extra.get("port") or m.extra.get("buffer"):
                         eq["free"] = True                     # a bus port, a buffer: no rate here
                     elif side == "in":
                         if m.source:
                             eq["free"] = True
                         else:
-                            share = 1.0 if m.extra.get("role") == "requester" else \
-                                model.util.get(k, m.duty)
+                            # a requester too at what the design asks of it (V1's nominal): its
+                            # rate is what it could put on, not what a port past it is asked
+                            share = model.util.get(k, m.duty)
                             eq["in"] += m.makes.get(item, 0.0) * share / max(
                                 1, len(hold.get((k, item), ())))
                     elif m.sink:
@@ -258,10 +261,30 @@ def port_flows(flat, model):
                     else:
                         eq["out"] += m.needs.get(item, 0.0) * model.util.get(k, m.duty) / max(
                             1, len(hold.get((k, item), ())))
-            if eq["vin"] or eq["vout"]:
-                eqs.append(eq)
-    for v, n in held.items():
-        if n < 2:
+            if not (eq["vin"] or eq["vout"]):
+                continue
+            # nets on one side of a port share its flow between them (a pair port's two nets
+            # in one cell): their balances are one balance, the port in it once
+            for at in list(eq["at"]):
+                other = group.get(at)
+                if other is not None and other is not eq and not other.get("gone"):
+                    other["gone"] = True
+                    eq["in"] += other["in"]
+                    eq["out"] += other["out"]
+                    eq["free"] = eq["free"] or other["free"]
+                    for s in ("vin", "vout"):
+                        eq[s] += [v for v in other[s] if v not in eq[s]]
+                    eq["at"] |= other["at"]
+            for at in eq["at"]:
+                group[at] = eq
+            eqs.append(eq)
+    eqs = [eq for eq in eqs if not eq.get("gone")]
+    sides = {}
+    for eq in eqs:
+        for k, item, inside in eq["at"]:
+            sides.setdefault((k, item), set()).add(inside)
+    for v, s in sides.items():
+        if len(s) < 2:
             val[v] = 0.0                                      # nothing on its other side
 
     def settle(eq, force):
@@ -693,9 +716,10 @@ def report(r: Routed, factory=None):
 
 
 def _took(r, key, item, asked):
-    """What a consumer asked of an item (``asked``), or got, as routed. A bus port is no machine:
-    what crosses its belt, both lanes (what the design asks of it, or the flow)."""
-    if r.flat.machines[key].extra.get("port"):
+    """What a consumer asked of an item (``asked``), or got, as routed. A bus port, or a literal
+    piece's belt, is no machine (the graph holds it as lanes): what crosses its belt, both
+    lanes (what the design asks of it, or the flow)."""
+    if r.flat.machines[key].extra.get("port") or (key, "") not in r.lg.nodes:
         table = (r.need or {}) if asked else r.res.flow
         return sum(table.get((key, lane), {}).get(item, 0.0) for lane in ("L", "R"))
     table = r.res.demand if asked else r.res.delivered
