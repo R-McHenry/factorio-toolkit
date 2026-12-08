@@ -4855,8 +4855,12 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # 2.1: ribbons (a net each, a bundle, a wide net) are routed as one, first: they need the
     # widest ways. A ribbon is routed whole only when every net of it is laid this run.
     from . import ribbons as ribmod
+    seeds = seeds or {}
     pending = set(todo) | {n for n in js if n not in have and n not in patch and n not in abut
                            and not js[n].fluid and n not in left}
+    # SPEC S4: a seeded net is grown from its seed (``_route_seeded``, a wide net too), never
+    # laid whole as a ribbon over it
+    pending -= {n for n in pending if seeds.get(n)}
     ribs = ribmod.plan(flat, cat, js, pending)
     ribs = {k: r for k, r in ribs.items() if any(n in todo for n in r.nets)}
     rib_of = {n: k for k, r in ribs.items() for n in r.nets}
@@ -4865,7 +4869,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # ``group_budget`` is the fluid pass's seconds for a failed net's other orders
     budget = FLUID_BUDGET if group_budget is None else float(group_budget)
     memo = {} if retry == "always" else (memo or {})
-    seeds = seeds or {}
 
     def ranked(keys):
         """3.0: the build script's order (route --first): the nets it names, in its order, then

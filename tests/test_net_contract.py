@@ -855,5 +855,26 @@ class ModeBlindTest(unittest.TestCase):
         self.assertIn("unbalanced", self.got["balance"][2])
 
 
+class SeededRibbonTest(unittest.TestCase):
+    """SPEC S4, S7, N2 for a wide net: a seed on a net the ribbon search would lay whole (it takes
+    no seed) stands, and the net is grown from it as any seeded net is (``_route_seeded``). 5.0
+    laid the ribbon over the seed and said nothing of it."""
+
+    def test_a_seed_on_a_wide_net_stands_and_the_net_is_grown_from_it(self):
+        from fkcore import connect
+        flat, lay = _placed(_chests(""))
+        seed = fkp.Entity("~plates/s0", "transport-belt", 36.5, 20.5, 4, {"net": "plates"})
+        r = route.route_layout(flat, lay, CAT, bounds=(-4, -4, 80, 60),
+                               seeds={"plates": [seed]})
+        self.assertEqual(r.failed, {})
+        stands = r.layout.entities.get("~plates/s0")
+        self.assertEqual((stands.name, stands.x, stands.y, stands.dir),
+                         ("transport-belt", 36.5, 20.5, 4))
+        self.assertTrue(any("plates: 4 -> 4, through your seed" in ln for ln in r.lines),
+                        r.lines)
+        rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
+        self.assertEqual([c.code for c in rep.checks if c.where == "net plates"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
