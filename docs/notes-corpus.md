@@ -300,7 +300,7 @@ source writes them, unlimited inputs) against the ask:
 | chain-grnchain | 8.333 | 14, 7.513 | 7.25 | design-bound |
 | chain-bluchain | 4.167 | 12, 3.199 | 0.00 (port unfed) | design-bound, and waits on the sulfur port |
 | mod-engmod | 1.68 + 1.68 | 9, 2.834 for both ports | 1.47 + 1.22 | design-bound (2.83 of 3.36) |
-| mod-redmod | 2.52 + 2.52 | 10, 5.282 | r_a met, r_b 2.07 | not design-bound: the split between `r_a` and `r_b` is uneven (route) |
+| mod-redmod | 2.52 + 2.52 | 10, 5.282 | r_a met, r_b 2.07 | design-bound per end (corrected 12-08, below): RedPair puts 3 RedB cells on `r_a` and 2 on `r_b` |
 | chain-redchain, chain-puchain | 8.333, 2.25 | 8.804, 2.588 | met | admitted |
 
 The plan's rates come from the 1000 SPM target; these chains were built smaller (the lab measured
@@ -329,6 +329,44 @@ since each takes 2 game hours of windows otherwise.
 - Two-item ports are not fed yet (none in the corpus's entries).
 - The force: layouts sized for hands 4/12 run at `research="all"` (hands 4/12, belt stack 4).
   No corpus layout has a stack inserter, so belt stacking does not change any of them.
+
+## Open cases traced (12-08)
+
+**hourglass-32to16 c0 (judge 4.0, game 2.91).** c0 has two hands. `~plates/i0` picks from
+`~plates/b16` (x 26.5, y 8.5); `~plates/i1` picks from `~plates/b20` (x 28.5, y 6.5), which is fed
+from the rest of b16's flow through `~plates/b17`, `b18` and splitter `~plates/s3`. `flow` after
+960 s warm: b16 3.70/s (judge 3.75), b20 0.70/s (judge 1.5). So i0 takes about 2.2/s (2.91 less
+i1's 0.70), where the judge rates it 2.5/s; and `s3` sends b20 about half of what reaches it,
+where the judge sends it all of it. Two judge faults on one end: a fast hand at hand size 1
+picking from a moving belt is rated at its chest-to-chest 2.5/s, and the splitter's split. (Fault
+5 in the C5 list; 2.2 is by difference, not a direct reading of i0.)
+
+**bay-efbay 0.00.** `census` after 1800 s: 46 of 58 furnaces "no_ingredients", 16 assemblers
+short. The oracle did not feed the iron ports: `s2n` and `s2s` are "no belt end of the layout at
+the port's edge (3, 12)" and "(3, 76)". The lab layout's belt inside those ports
+(`~bay_efbay/s2n_/b0` at 4.5,12.5 and `s2s_/b0` at 4.5,76.5) runs south along the edge, so the
+port enters it from the side: a side-entered port belt. bluchain's `sulfur_in` is a different
+case of the same message: today's elaboration puts the port at (104, 64), and the lab's belt
+`~bluchain/sul/b0` is at (104.5, 63.5), one row off (the port moved between the 3.x lab build and
+today's toolkit). Both are for the oracle agent; neither is a design shortfall.
+
+**chain-pmchain's upstream loss (0.28).** Per recipe, one 60 s window after 1800 s (`inspect`
+per machine): plastic 4 of 4 "full_output", copper cable 3 of 8 full; red circuits 2 of 10 and
+productivity modules 1 of 5 "item_ingredient_shortage"; 0.72 modules/s. The intermediates are made
+in surplus and a consumer machine still starves: a route (distribution) cause, work for the
+rounds, on top of the 7% the last stage is short by design.
+
+**chain-purchain's upstream loss (0.64).** Iron plates: 8 of 18 furnaces "full_output"; the one
+iron-stick assembler "item_ingredient_shortage" (2.23 crafts/s); rails 1 of 2 short; steel 7 of 20
+full. Iron is there and does not reach the stick assembler: a route cause, on top of the
+last stage's 14% design shortfall.
+
+**mod-redmod's uneven split (corrected).** The element is the design, not a route: `RedPair`
+(`redpair.fk`) is `red = Stack<cell=RedB, n=3>` on `r_a` and `red2 = Stack<cell=RedB, n=2>` on
+`r_b`. The 5.28/s of its 10 assemblers splits 3:2, about 3.17 and 2.11, and the judge (3.20, 2.08)
+and the game (r_a met, r_b 2.07) agree. My asks give each port half (2.52), from bluchain's "each
+module output feeds one stack"; RedPair's stacks are not equal, so `r_b` is design-bound at
+2.11 and `r_a` has room. The README says so; the asks are unchanged.
 
 ## The 13 bay-family designs with no stated rate
 

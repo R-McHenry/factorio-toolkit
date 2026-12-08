@@ -42,3 +42,11 @@ Driver ends are free supply in the oracle (O2); their figures are what the route
 ## Status
 
 See `docs/notes-corpus.md` (the bay triage): elaboration on main, the offline judge's figure on this layout, and the route step's figure.
+
+## What the design can make
+
+Its 10 red-circuit assemblers make 5.282/s at full speed (the rate model), above the 5.04/s the two
+ports ask together. But `RedPair` feeds `r_a` from 3 RedB cells and `r_b` from 2, so the split is
+about 3.17 : 2.11, and `r_b`'s ask of 2.52 is design-bound at about 2.11 (oracle 2.07). The asks
+stay as written (C4); an even split was my reading of bluchain's "each module output feeds one
+stack". Rory's call whether to rewrite them 3:2.
