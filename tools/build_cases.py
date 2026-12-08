@@ -15,7 +15,8 @@ comparison of the build's steps). A case is one of:
 
 ``prepare(case, folder)`` writes the folder; ``build(folder, fresh)`` runs ``flow.run`` on it;
 ``entities(folder)`` reads every ``.fkp`` the build wrote as rows, one per entity; ``reports``
-reads the step reports with the run-to-run parts (seconds, the folder's path) masked.
+reads the step reports with the run-to-run parts (seconds, the folder's path, the order of the
+route report's ``level`` lines) masked.
 """
 from __future__ import annotations
 
@@ -196,8 +197,25 @@ def reports(folder):
         text = _read(os.path.join(od, f))
         for form in forms:
             text = text.replace(form, "<GAME>")
-        out[f] = _SECONDS.sub("N s", text)
+        out[f] = _levels(_SECONDS.sub("N s", text))
     return out
+
+
+def _levels(text):
+    """The route report's ``level`` lines in name order: the build writes them slowest first
+    (and only the slowest twelve, then ``... K more levels``), so their order, and past twelve
+    which ones are written, follows the clock. Past twelve they are left out."""
+    lines = text.split("\n")
+    mine = [i for i, ln in enumerate(lines) if ln.startswith("  level     ")]
+    if not mine:
+        return text
+    if any(" more levels, " in lines[i] for i in mine):
+        keep = [ln for i, ln in enumerate(lines) if i not in set(mine)]
+        keep.insert(mine[0], "  level     (more than twelve: not compared)")
+        return "\n".join(keep)
+    for i, ln in zip(mine, sorted(lines[i] for i in mine)):
+        lines[i] = ln
+    return "\n".join(lines)
 
 
 def files(folder):

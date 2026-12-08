@@ -1,0 +1,1557 @@
+"""fkcore.steps: each step of a build as a function from named data to named data (SPEC B7, B8,
+B16). ``docs/STEP-DATA.md`` writes every shape down, field by field.
+
+    netlist   = steps.elaborate(modules, cat, previous)
+    sizing    = steps.size(netlist.flats, modules, cat, previous, surface=surface)
+    table     = steps.asks(flat, cat)                       # one factory's ask table
+    placement = steps.place(sizing.flats, modules, cat, previous)
+    routed    = steps.route(flat, layout, cat, hand="inserter")     # one factory
+    laid      = steps.hands(layouts, flats, cat) ; steps.tier(...)
+    laid      = steps.cover_robots(...) ; steps.cover_power(...)
+    plan      = steps.floorplan(surface, layouts, flats, cat)
+    found     = steps.checks(layouts, flats, cat, composed=plan.composed)
+    written   = steps.write_layout(layouts, modules, cat, root=folder)
+
+The rules every function here keeps:
+
+- **Data in, data out.** A step reads only its arguments and returns a result object. It holds no
+  build context, prints nothing, and writes no file, with two exceptions that are the step
+  itself or are written down as known side effects: ``write_layout`` writes the ``.fkp`` files
+  it is asked to, and ``route`` hands ``route.route_layout`` whatever store and callbacks the
+  caller passes (the router's own writes, see ``route``).
+- **Arguments are not changed**, with one exception written down at ``place`` (a renamed
+  instance moves its port records inside the ``Flat`` it was given). A step that lays something
+  returns new layouts; the dicts it was handed are as they were.
+- **Findings are data** (SPEC B16). What a step finds wrong with the design is a row of
+  ``result.checks`` (``fkcore.elaborate.Check``: code, where, msg, line). A step raises
+  ``StepError`` only for a misuse of the call (an option it does not have, a pole kind that is
+  no pole), and whatever a broken invariant inside the toolkit raises.
+- **The report is data too.** ``result.lines`` is the step's report as the build has always
+  written it to ``out/<step>.txt``; nothing reads it back. ``fkcore.flow``'s ``s_<step>``
+  wrappers are the printers: they gather a step's inputs from the build so far, call it, keep
+  what it returned and write ``lines`` and ``checks``.
+
+The steps that need a game (``diff``, ``apply``) are not here (SPEC B2, B3).
+"""
+from __future__ import annotations
+
+import os
+import re
+import time
+from dataclasses import dataclass, field
+
+from . import avail as availmod
+from . import compose, connect, expand, fkp, placer, rates, rekey
+from . import lanes as lanesmod
+from . import pack as packmod
+from . import platform as platmod
+from . import route as routemod
+from . import surface as surfacemod
+from . import terrain as terrainmod
+from .elaborate import Check, ElabError, elaborate_file
+from .lang import FkSyntaxError
+
+__all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "AskNet",
+           "AskTable", "Placement", "Laid", "Floorplan", "Checked", "Written", "elaborate",
+           "size", "asks", "place", "route", "hands", "tier", "cover_power", "cover_robots",
+           "floorplan", "checks", "write_layout", "STEPS"]
+
+#: the steps of this module, in the order a default build runs them
+STEPS = ("elaborate", "size", "asks", "place", "route", "hands", "tier", "cover_robots",
+         "cover_power", "floorplan", "checks", "write_layout")
+
+
+class StepError(ValueError):
+    """A step was called wrongly: an option it does not have, a value out of range. Never a
+    finding about the design (those are ``result.checks``). ``fkcore.flow.FlowError`` is this
+    class."""
+
+
+# -- the data ----------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Module:
+    """One factory of a build: the name it is placed under, its module (the ``.fk`` file's
+    name), the file, and its plot (a ``surface.Place``) when a surface file places it."""
+    factory: str
+    module: str
+    path: str
+    place: object = None
+
+
+def modules_of(surface, root):
+    """The ``Module`` of every plot of a surface file that is not retired, in its order."""
+    return [Module(p.factory, p.module, os.path.join(root, f"{p.module}.fk"), p)
+            for p in surface.places.values() if p.lifecycle != "retired"]
+
+
+@dataclass
+class Netlist:
+    """``elaborate``'s result. ``flats``: factory -> ``elaborate.Flat`` (the netlist: instances,
+    machines, nets, ports). ``failed``: the factory whose source did not elaborate, or None; the
+    factories after it were not read."""
+    flats: dict
+    lines: list
+    checks: list
+    failed: str | None = None
+
+
+@dataclass
+class Sized:
+    """``size``'s result. ``flats``: every factory's netlist at the counts (the ones given, with
+    the sized ones replaced). ``sizing``: the ``size.Sizing`` (rows, wants, picks), or None when
+    the design has no ``n=auto`` row and no choice."""
+    flats: dict
+    sizing: object
+    lines: list
+    checks: list
+
+
+@dataclass(frozen=True)
+class AskRow:
+    """One end of a net and what it must be able to carry. ``end`` is the machine's key in
+    ``Flat.machines``; ``role`` is ``driver`` or ``consumer``; ``ask`` is items per second, or
+    None when the end has no figure (``why`` says which case)."""
+    net: str
+    end: str
+    role: str
+    items: tuple
+    ask: float | None
+    stated: bool = False
+    why: str = ""
+
+
+@dataclass(frozen=True)
+class AskNet:
+    """A net's total: what its drivers put on it (``supply``), what its consumers take
+    (``demand``), each the sum of its ends' figures or None with none known, and ``total``, the
+    lesser of the known ones (None with neither)."""
+    net: str
+    supply: float | None
+    demand: float | None
+    total: float | None
+
+
+@dataclass
+class AskTable:
+    """``asks``' result: a row for each end and a total for each net (SPEC A3's shape).
+    ``basis`` names the computation the figures come from."""
+    rows: list
+    nets: dict
+    basis: str
+    lines: list = field(default_factory=list)
+    checks: list = field(default_factory=list)
+
+    def end(self, net, end, role):
+        """The row of one end, or None."""
+        for r in self.rows:
+            if (r.net, r.end, r.role) == (net, end, role):
+                return r
+        return None
+
+    def of(self, net):
+        """A net's rows, drivers first."""
+        return [r for r in self.rows if r.net == net]
+
+
+@dataclass
+class Placement:
+    """``place``'s result. ``layouts``: factory -> ``fkp.Layout`` with every instance placed and
+    no route. ``previous``: the committed layouts as this build reads them from here on (a
+    renamed instance's are re-keyed); ``renames``: factory -> {old path: new path}."""
+    layouts: dict
+    previous: dict
+    renames: dict
+    lines: list
+    checks: list
+
+
+@dataclass
+class Laid:
+    """The result of a step that changes layouts (``hands``, ``tier``, ``cover_power``,
+    ``cover_robots``): ``layouts`` holds every factory's layout after the step, changed or
+    not. ``changed``: factory -> {entity key: (old prototype, new prototype)} where the step
+    says (hands, tier)."""
+    layouts: dict
+    lines: list
+    checks: list
+    changed: dict = field(default_factory=dict)
+
+
+@dataclass
+class Floorplan:
+    """``floorplan``'s result. ``layouts``: the factory layouts with their circuits laid.
+    ``surface_layout``: the surface's own ``fkp.Layout`` (plots, claims, shared infrastructure:
+    the pole bridge). ``composed``: the ``compose.Surface`` (every entity in surface tiles).
+    ``domains``: power domain -> [[x, y]] of its poles on the surface ({} with none)."""
+    layouts: dict
+    surface_layout: object
+    composed: object
+    domains: dict
+    lines: list
+    checks: list
+
+
+@dataclass
+class Checked:
+    """``checks``' result. ``reports``: factory -> ``connect.Report`` (each net's status, the
+    leaks, the graph). ``checks`` holds only this step's findings; ``lines`` also lists the
+    ``prior`` ones it was given."""
+    reports: dict
+    lines: list
+    checks: list
+
+
+@dataclass
+class Written:
+    """``write_layout``'s result. ``files``: [(path, "factory" | "surface", entity or plot
+    count)] of the files written, in order."""
+    files: list
+    lines: list
+    checks: list
+
+
+def _trim(o, step):
+    """``--trim on|off`` of a cover step (91-stage-cover) -> bool; on when not given."""
+    v = o.get("trim", True) if isinstance(o, dict) else o
+    if v is None or v is True or str(v).lower() in ("on", "yes", "true", "1"):
+        return True
+    if v is False or str(v).lower() in ("off", "no", "false", "0"):
+        return False
+    raise StepError(f"{step} --trim {v}: on (the default: what only DNP pieces need is laid out "
+                    "with dnp=1, not built) or off (everything laid is built)")
+
+
+def _model(models, factory, flat):
+    """The factory's nominal rate model: the caller's, else solved here."""
+    got = models.get(factory) if models is not None else None
+    return got if got is not None else rates.solve(flat)
+
+
+# -- helpers (moved from fkcore.flow as they were; their build context is now an argument) ------
+def _invariant_checks(where, problems):
+    return [Check("malformed", where, p) for p in problems]
+
+
+def _classify(new, prev):
+    """unchanged | trivial | stale | new per instance, plus orphans, against the committed .fkp."""
+    out = {}
+    for path, r in new.insts.items():
+        p = prev.insts.get(path) if prev is not None else None
+        if p is None:
+            out[path] = "new"
+        elif (p.kind, p.sig, p.x, p.y, p.rot) != (r.kind, r.sig, r.x, r.y, r.rot):
+            out[path] = "stale"
+        elif p.params != r.params:
+            out[path] = "trivial"
+        else:
+            out[path] = "unchanged"
+    for path in (prev.insts if prev is not None else {}):
+        if path not in new.insts:
+            out[path] = "orphan"
+    return out
+
+
+_OWN_POLE = re.compile(r"[prs]\d+")   # a cover's own: poles p<k>, roboports r<k>, storage s<k>
+
+
+def _pinned_covers(new, prev, cat):
+    """Carry over a cover's pinned entities (a merged factory's poles, hand-placed ones: every
+    entity under a cover that is not the cover's own ``p<k>``) from the committed .fkp."""
+    if prev is None:
+        return 0
+    taken = set()
+    for e in new.entities.values():
+        taken |= fkp.tiles_of(cat, e)
+    kept = 0
+    for name, c in prev.covers.items():
+        new.covers.setdefault(name, fkp.Cover(c.name, c.kind, dict(c.params)))
+        for e in prev.entities.values():
+            local = e.key[len(name) + 1:]
+            if e.owner != name or _OWN_POLE.fullmatch(local):
+                continue
+            tiles = fkp.tiles_of(cat, e)
+            if tiles & taken or e.key in new.entities:
+                continue
+            taken |= tiles
+            new.add(fkp.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
+            kept += 1
+    return kept
+
+
+def _shared_text(box, n):
+    x0, y0, x1, y1 = box
+    # 41-hull: the shared tiles' count and box; a box overlap reads as before
+    what = f"{x1 - x0}x{y1 - y0} tiles" if n == (x1 - x0) * (y1 - y0) else \
+        f"{n} tiles in {x1 - x0}x{y1 - y0}"
+    return f"{what} at {x0},{y0}..{x1 - 1},{y1 - 1}"
+
+
+def _clashes(flat, lay, cat, a, b):
+    """[(tile, a's key, b's key)]: the tiles where an entity of sealed module ``a`` and one of
+    ``b`` both stand."""
+    at = {}
+    for k, e in lay.entities.items():
+        if k.startswith(a + "/") and cat.has_entity(e.name):
+            for t in fkp.tiles_of(cat, e):
+                at[t] = k
+    out = []
+    for k, e in sorted(lay.entities.items(), key=lambda kv: fkp.natural_key(kv[0])):
+        if k.startswith(b + "/") and cat.has_entity(e.name):
+            for t in sorted(fkp.tiles_of(cat, e)):
+                if t in at:
+                    out.append((t, at[t], k))
+    return out
+
+
+#: how many tiles of an allowed overlap's clash the checks name one by one
+_SHOW_CLASH = 6
+
+
+def _overlap_report(factory, flat, lay, cat, allowed=()):
+    """(lines, checks). ``overlap`` (2.0.75, warn): two sealed modules whose frames share tiles.
+    Both route there, the first laid in the way of the next; only two entities on one tile stop
+    the build. 3.4 (Rory 11-11: "Overlapping frames should be a warning, and placement in modules
+    needs a way to be aware of overlapped stuff ... best for the build script to define it case by
+    case"): two declared frames that share tiles warn too while their hulls don't yet (Blue1 on
+    Sci's top rows, FRICTION 11-11); a pair the script names (``place --overlap a+b``) overlaps on
+    purpose, for compaction: a line in place of the warning, and ``overlap-clash`` names each
+    tile where both modules' entities stand."""
+    out, lines = [], []
+    pairs = expand.frame_overlaps(flat, lay, cat)
+    hull = {frozenset((a, b)) for a, b, _box, _n in pairs}
+    declared = [q for q in expand.frame_overlaps(flat, lay, cat, claims=True)
+                if frozenset(q[:2]) not in hull]
+    named = {frozenset(q[:2]) for q in pairs + declared}
+    for pair in sorted(allowed, key=sorted):
+        if pair not in named:
+            lines.append(f"  place --overlap {'+'.join(sorted(pair))}: "
+                         + ("no such pair of placed sealed modules"
+                            if not pair <= set(flat.sealed) else "their frames do not overlap"))
+    if not pairs and not declared:
+        return lines, out
+    try:
+        edges = expand.port_edges(flat, lay, cat)
+    except Exception:                           # the router reports a port it can't place
+        edges = {}
+    for a, b, box, n in declared:
+        if frozenset((a, b)) in allowed:
+            lines.append(f"  {a} and {b} overlap by the script's leave (place --overlap): their "
+                         f"declared frames share {_shared_text(box, n)}")
+            continue
+        out.append(Check("overlap", f"{factory} {a}",
+                         f"its declared frame and {b}'s share {_shared_text(box, n)}; their "
+                         "built hulls don't yet, so what either grows there meets the other "
+                         f"(`place --overlap {a}+{b}` when it is meant)"))
+    for a, b, box, n in pairs:
+        if frozenset((a, b)) in allowed:
+            clash = _clashes(flat, lay, cat, a, b)
+            lines.append(f"  {a} and {b} overlap by the script's leave (place --overlap): "
+                         f"{_shared_text(box, n)}, routed by both, each in the other's way; "
+                         f"{len(clash)} tiles where both lay an entity")
+            for t, ka, kb in clash[:_SHOW_CLASH]:
+                out.append(Check("overlap-clash", f"{factory} {t[0]},{t[1]}",
+                                 f"{ka} and {kb} both stand on it: move one module, or its "
+                                 "entity inside its source"))
+            if len(clash) > _SHOW_CLASH:
+                out.append(Check("overlap-clash", f"{factory} {a}+{b}",
+                                 f"... and {len(clash) - _SHOW_CLASH} more tiles"))
+        else:
+            out.append(Check("overlap", f"{factory} {a}",
+                             f"its frame and {b}'s share {_shared_text(box, n)}: both modules' "
+                             "routes may use them, and each is in the way of the other's "
+                             f"(`place --overlap {a}+{b}` when it is meant)"))
+        for mine, other in ((a, b), (b, a)):
+            ob = expand.frame_shape_of(flat, lay, other, cat)
+            for key, pe in sorted(edges.items()):
+                tx, ty = pe.outside
+                if key.rsplit("/", 1)[0] == mine and (tx, ty) in ob:
+                    out.append(Check("overlap", f"{factory} {mine}",
+                                     f"port {key.rsplit('/', 1)[-1]} opens at {tx},{ty}, inside "
+                                     f"{other}'s frame: a net from outside both can't reach it"))
+    return lines, out
+
+
+def _overlap_checks(factory, flat, lay, cat, allowed=()):
+    """The checks of :func:`_overlap_report` alone."""
+    return _overlap_report(factory, flat, lay, cat, allowed)[1]
+
+
+def _power_units(flat, lay, cat):
+    """2.1.35: the sealed modules of ``factory`` as cover units, innermost first:
+    [(path, frame, (kind, rot))]; [] for a layout without them."""
+    if flat is None or not getattr(flat, "sealed", None):
+        return []
+    from .expand import frame_of
+    out = []
+    for path in flat.sealed:
+        rec = lay.insts.get(path)
+        if rec is None or path not in flat.insts:
+            continue
+        try:
+            box = tuple(int(v) for v in frame_of(flat, lay, path, cat))
+        except Exception:            # a frame the fragment can't size: the last pass covers it
+            continue
+        out.append((path, box, (rec.kind, int(rec.rot or 0) % 4)))
+    out.sort(key=lambda u: (-u[0].count("/"), u[0]))
+    return out
+
+
+def _empty_slots(flat, lay, cat):
+    """2.1.34: the tiles of every sealed module that holds nothing (a slot a paste will fill, as
+    the megabase grid's bay slots are): cover power keeps its poles out of them, so the paste
+    finds its frame empty. -> frozenset of tiles."""
+    if flat is None or not getattr(flat, "sealed", None):
+        return frozenset()
+    from .expand import frame_shape_of
+    full = {e.key.split("/")[:-1] and "/".join(e.key.split("/")[:-1]) for e in lay.entities.values()}
+    tiles = set()
+    for path in flat.sealed:
+        if path not in lay.insts or path not in flat.insts:
+            continue
+        if any(o == path or o.startswith(path + "/") for o in full if o):
+            continue
+        try:
+            tiles |= frame_shape_of(flat, lay, path, cat).tiles()     # 41-hull: its tiles
+        except Exception:            # a frame the fragment can't size: leave it to the poles
+            continue
+    return frozenset(tiles)
+
+
+def _need(layouts, previous, cat, kind):
+    """How many entities of ``kind`` the design holds (its committed layout when this build has
+    none yet): what a family choice must be able to build, at least. A tier the network holds one
+    or two of is no better than none for forty, and this keeps ``any`` from choosing it."""
+    lays = list(layouts.values()) or list(previous.values())
+    n = sum(1 for lay in lays for e in lay.entities.values()
+            if cat.has_entity(e.name) and cat.kind(e.name) == kind)
+    return max(n, 1)
+
+
+def _fixed_hands(flats, layouts, hand_requested):
+    """The keys of the inserters the design names itself: a row whose ``inserter=`` is a prototype
+    (not a family word), every tap when the route step was given a concrete hand, and every
+    ``Literal``'s entities (a Literal is pinned as it is: ``fkcore.tiers`` pins them too). The
+    ``hands`` step leaves them alone."""
+    fixed = set()
+    for factory, flat in flats.items():
+        lay = layouts.get(factory)
+        if lay is None:
+            continue
+        for path, inst in flat.insts.items():
+            if inst.kind == "Literal":
+                fixed |= {k for k, e in lay.entities.items() if e.owner == path}
+                continue
+            want = (getattr(inst, "kparams", None) or inst.params).get("inserter")
+            if want is None or availmod.is_any(want):
+                continue
+            fixed |= {k for k, e in lay.entities.items() if e.owner == path}
+    if hand_requested and not availmod.is_any(hand_requested):
+        for lay in layouts.values():
+            fixed |= {k for k, e in lay.entities.items() if e.owner.startswith("~")}
+    return fixed
+
+
+def _own(prev, owner, prefix):
+    """The committed .fkp's own entities of cover ``owner`` keyed ``<owner>/<prefix><k>``."""
+    if prev is None:
+        return []
+    pat = re.compile(re.escape(prefix) + r"\d+")
+    return [e for e in prev.entities.values()
+            if e.owner == owner and pat.fullmatch(e.key[len(owner) + 1:])]
+
+
+_BRIDGE_POLE = re.compile(r"bridge/p\d+")      # the bridge's own poles (cover bridge power)
+
+
+def _bridge_in_plots(ents, sf, cat):
+    """The bridge's own poles that stand in a plot of the surface file: -> (the entities without
+    them, their keys). A plot laid over an old bridge takes its poles, and ``--bridge-power``
+    lays the bridge again around the plots (1.2: the 0534 run's new plot stopped the build with
+    malformed shared infrastructure)."""
+    boxes = [(p.x, p.y, p.x + p.w, p.y + p.h) for p in sf.places.values()
+             if p.lifecycle != "retired"]
+    keep, gone = {}, []
+    for key, e in ents.items():
+        if _BRIDGE_POLE.fullmatch(key) and cat.has_entity(e.name) \
+                and cat.kind(e.name) == "electric-pole" \
+                and any(b[0] <= x < b[2] and b[1] <= y < b[3] for b in boxes
+                        for x, y in fkp.tiles_of(cat, e)):
+            gone.append(key)
+            continue
+        keep[key] = e
+    return keep, sorted(gone, key=fkp.natural_key)
+
+
+def landfill_tiles(entities, t, cat):
+    """The water tiles under ``entities`` that take landfill: each entity's own tiles, except an
+    offshore pump's water side (the tiles it pumps from stay water)."""
+    out = set()
+    for e in entities:
+        tiles = set(e.tiles) & t.water
+        if tiles and cat.has_entity(e.name):
+            tiles -= cat.water_tiles(e.name, e.x, e.y, e.dir)
+        out |= tiles
+    return out
+
+
+def _on_terrain(t, s, cat):
+    """``on-water-or-cliff``: a composed entity on blocked ground (water, cliff); ``no-ore``: a drill
+    with no ore of its resource in its mining area (the game would not place it); ``no-water``
+    (1.4.2): an offshore pump whose water tiles are dry ground (the lead world's kickoff plant
+    stood where world 3 had a lake: no water, no power, and every look said ok). -> (report
+    lines, checks); checks, never gates."""
+    lines, checks, hits = [], [], 0
+    # a pack with landfill (Sea Block): water is ground that costs landfill, so it is no check
+    wet = frozenset() if packmod.landfill() else t.water
+    for key in sorted(s.entities, key=fkp.natural_key):
+        e = s.entities[key]
+        tiles = set(e.tiles)
+        if (e.attrs or {}).get("role") == "void":
+            # 4.2.0: a Void belongs on lava (the terrain's other blocked ground), never built
+            if not tiles <= t.other:
+                checks.append(Check("void-ground", key, (
+                    f"a Void at {fkp.fmt(e.x)},{fkp.fmt(e.y)} stands on "
+                    + ("water or a cliff" if tiles & (wet | t.cliff_tiles) else "plain ground")
+                    + ": its hand drops items there and stops, as on any ground. A Void is "
+                    "for lava, or empty space off a platform's edge")))
+            continue
+        parts = [(len(tiles & wet), "water"), (len(tiles & t.cliff_tiles), "cliff"),
+                 (len(tiles & t.other), "other blocked")]
+        if not any(n for n, _k in parts):
+            continue
+        hits += 1
+        first = min(tiles & t.blocked, key=lambda q: (q[1], q[0]))
+        what = ", ".join(f"{n} {k}" for n, k in parts if n)
+        checks.append(Check("on-water-or-cliff", key,
+                            f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)} stands on {what} "
+                            f"tile{'s' if sum(n for n, _k in parts) != 1 else ''} (first "
+                            f"{first[0]},{first[1]})"))
+    if packmod.landfill():
+        n = len(landfill_tiles(s.entities.values(), t, cat))
+        if n:
+            lines.append(f"  landfill: {n} entity tiles stand on water; the paste lays "
+                         f"{packmod.landfill()} under them")
+    x0, y0, x1, y1 = t.area
+    unknown = {tuple(c) for c in t.ungenerated}
+    # 2.1.19 (the live run, ~4245k): the terrain stopped at x480 and cu2p was routed on to x498,
+    # over cliffs it had never read, and nothing said so. An entity on ground the terrain does not
+    # hold is a no-terrain line, with the area to read
+    def unread(q):
+        return not (x0 <= q[0] < x1 and y0 <= q[1] < y1) or (q[0] // 32, q[1] // 32) in unknown
+    blind = sorted((k for k, e in s.entities.items() if any(unread(q) for q in e.tiles)),
+                   key=fkp.natural_key)
+    if blind:
+        qs = [q for k in blind for q in s.entities[k].tiles if unread(q)]
+        bx0, by0 = min(q[0] for q in qs), min(q[1] for q in qs)
+        bx1, by1 = max(q[0] for q in qs) + 1, max(q[1] for q in qs) + 1
+        checks.append(Check("no-terrain", f"{len(blind)} entities",
+                            f"stand on ground the terrain has not read ({bx0},{by0} to {bx1},{by1}; "
+                            f"first {', '.join(blind[:4])}): cliffs and water there are not "
+                            f"checked. fk read-terrain --area {bx0 - 8},{by0 - 8},{bx1 + 8},"
+                            f"{by1 + 8}, then build again"))
+    for key in sorted(s.entities, key=fkp.natural_key):
+        e = s.entities[key]
+        wet = cat.water_tiles(e.name, e.x, e.y, e.dir) if cat.has_entity(e.name) else set()
+        seen = {q for q in wet if x0 <= q[0] < x1 and y0 <= q[1] < y1
+                and (q[0] // 32, q[1] // 32) not in unknown}
+        dry = sorted(seen - t.water, key=lambda q: (q[1], q[0]))
+        if dry:
+            checks.append(Check("no-water", key,
+                                f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)}: {len(dry)} of the "
+                                f"{len(wet)} tiles it pumps from are not water (first "
+                                f"{dry[0][0]},{dry[0][1]}): it gives no water"))
+    drills = sorted((e for e in s.entities.values() if e.attrs.get("resource")
+                     and cat.has_entity(e.name) and cat.kind(e.name) == "mining-drill"),
+                    key=lambda e: fkp.natural_key(e.key))
+    full = under = amount = 0
+    for e in drills:
+        ore = t.resources.get(e.attrs["resource"], {})
+        body = [ore[q] for q in e.tiles if q in ore]
+        full += len(body) == len(e.tiles)
+        under += len(body)
+        amount += sum(body)
+        # 3.0 (U11): a pumpjack stands on its well, so its own tiles are where the crude is (its
+        # mining area is not; every pumpjack on a field read no-ore)
+        area = e.tiles if e.name == "pumpjack" else \
+            placer.mining_area(e.name, float(e.x), float(e.y))
+        if not any(q in ore for q in area):
+            checks.append(Check("no-ore", e.key,
+                                f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)}: no "
+                                f"{e.attrs['resource']} in its mining area"))
+    lines.append(f"terrain: {hits} of {len(s.entities)} entities on blocked ground; "
+                 + (f"{full}/{len(drills)} drills with ore under every tile, {under} ore tiles "
+                    f"under them ({terrainmod.fmt_amount(amount)})" if drills else "no drills"))
+    return lines, checks
+
+
+def _bootstrap_checks(cat, factory, flat, lay):
+    """bootstrap (2.0.4, the live run's mall): a net whose own route needs a building item (a
+    belt, an underground, a splitter, an inserter ...: a carrier whose name is also an item) that
+    only makers fed from that same net make. Then the route cannot be built before its makers,
+    and its makers cannot run before the route is built.
+
+    For each net: the items of the carriers on it (``e.attrs["net"]``, lanes included), the
+    machines that make each item, and whether every one of them takes an item from this net. One
+    line per net, and none when there is no maker in the factory (the item comes from outside, a
+    raw resource or stock) or a maker independent of the net (a second row, a requester chest)."""
+    on_net = {}
+    for e in lay.entities.values():
+        for name in fkp.net_names(e.attrs.get("net")):
+            on_net.setdefault(name, []).append(e)
+    out = []
+    for net in flat.nets.values():
+        ents = on_net.get(net.name)
+        if not ents:
+            continue
+        counts = {}
+        for e in ents:
+            counts[e.name] = counts.get(e.name, 0) + 1
+        fed_by = {key for key, _item in net.consumers}
+        rows = []
+        for item in sorted(counts, key=lambda i: (-counts[i], i)):
+            if not cat.is_item(item):
+                continue                    # not a building item (a carrier that is no item)
+            makers = [m for m in flat.machines.values() if item in m.makes]
+            if not makers:                  # it comes from outside: stock, a raw resource
+                continue
+            if not all(m.key in fed_by for m in makers):
+                continue                    # a maker that does not depend on this net
+            keys = {m.key for m in makers}
+            takes = sorted({i for key, i in net.consumers if key in keys})
+            rows.append((item, counts[item], makers, takes))
+        if not rows:
+            continue
+        clauses = []
+        for item, _count, makers, takes in rows:
+            insts = sorted({f"{factory}/{m.inst}" for m in makers})
+            only = f"the only maker ({insts[0]})" if len(insts) == 1 \
+                else f"the only makers ({', '.join(insts)})"
+            clauses.append(f"{only} {'takes' if len(insts) == 1 else 'take'} "
+                           f"{', '.join(takes)} from this same net")
+        if len(rows) == 1:
+            msg = (f"its route needs {rows[0][1]} {rows[0][0]}, and {clauses[0]}: stock the "
+                   f"{rows[0][0]} first, or build that maker first")
+        else:
+            needs = " and ".join(f"{count} {item}" for item, count, _m, _t in rows)
+            detail = "; ".join(f"{item}: {clause}" for (item, _n, _m, _t), clause
+                               in zip(rows, clauses))
+            msg = (f"its route needs {needs}: {detail}: stock what the route needs first, or "
+                   "build those makers first")
+        if getattr(net, "chain", None):
+            msg += f" ({net.name} is a stretch of chain {net.chain})"
+        out.append(Check("bootstrap", f"net {factory}/{net.name}", msg))
+    return out
+
+
+def _lane_mix_checks(cat, factory, flat, lay, rep, ports):
+    """``LANE-MIX`` (53-lanetrace, Rory 11-10: "the lane model should only have one way to know
+    what nets are on lanes and it's by tracing all of it"): the lane trace of the whole layout
+    (``lanes.contents``: items from where they are made, along the lane physics, wanted or not)
+    against what each lane's nets carry. One line per net and lane where a foreign item first
+    gets on, naming the belt it comes off; the nets it rides on into after that are listed on
+    the same line, not as lines of their own. Items enter only at machines (the netlist's
+    ``makes``) and at an ``in`` port nothing laid feeds (its declared lanes)."""
+    # the layout's own carriers, port to port (connect's graph puts a node at every sealed port,
+    # which no lane edge crosses)
+    lg = lanesmod.build(list(lay.entities.values()), cat)
+    g = lg.graph
+    makes = {k: [i for i in m.makes if not cat.is_fluid(i)] for k, m in flat.machines.items()
+             if m.makes and not m.extra.get("port") and k in g.nodes}
+    seeds = []
+    for key, pe in (ports or {}).items():
+        port = flat.ports.get(key)
+        if port is None or port.dir != "in" or pe.fluid or g.at.get(tuple(pe.outside)):
+            continue
+        inside = g.at.get(tuple(pe.inside))
+        if inside is None:
+            continue
+        left = list(port.items)
+        right = list(port.right) if port.right else left
+        seeds += [((inside, "L"), left), ((inside, "R"), right)]
+    have = lanesmod.contents(lg, cat, makes=makes, seeds=seeds,
+                             filters=lanesmod.filters_of(lay.entities))
+    items_of = {n: set(net.items) for n, net in flat.nets.items()}
+    bad = {}                      # (lane node) -> (net label, lane, extra items)
+    for nid, node in lg.nodes.items():
+        if node.kind not in ("lane", "splitter"):
+            continue
+        e = lay.entities.get(nid[0])
+        net = e.attrs.get("net") if e is not None else None
+        if not net:
+            continue
+        lanes_ = fkp.net_lanes(net)
+        nets = lanes_[nid[1]] if lanes_ else fkp.net_names(net)
+        if not nets or any(n not in items_of for n in nets):
+            continue
+        extra = have.get(nid, frozenset()) - set().union(*(items_of[n] for n in nets))
+        if extra:
+            bad[nid] = ("|".join(nets), nid[1] if lanes_ else "", extra)
+    groups = {}
+    for nid, (label, lane, extra) in bad.items():
+        for item in extra:
+            grp = groups.setdefault((label, lane, item), {"n": 0, "from": []})
+            grp["n"] += 1
+            for ed in lg.inn.get(nid, ()):
+                src = ed.src
+                if item in have.get(src, ()) and item not in bad.get(src, ("", "", ()))[2]:
+                    srcnet = None
+                    if src[0] in lay.entities:
+                        srcnet = lay.entities[src[0]].attrs.get("net")
+                    grp["from"].append((nid[0], src[0], srcnet))
+    out = []
+    rides = {}
+    for (label, lane, item), grp in sorted(groups.items()):
+        if not grp["from"]:
+            rides.setdefault(item, []).append(f"{label} ({grp['n']})")
+    for (label, lane, item), grp in sorted(groups.items()):
+        if not grp["from"]:
+            continue
+        at, src, srcnet = sorted(grp["from"])[0]
+        side = {"L": "its left lane", "R": "its right lane"}.get(lane, "its belt")
+        whose = f"{srcnet}'s carrier {src}" if srcnet else src
+        msg = (f"{item} reaches {side} ({grp['n']} carrier lanes, first at {at}), which {label} "
+               f"does not carry: it comes off {whose}. A belt carries on whatever nothing picks "
+               "up, and a side-load puts both lanes of a belt onto one: end that item's lane "
+               "where it is used, or give the belt end a paired port")
+        more = [r for r in rides.get(item, ()) if not r.startswith(label + " ")]
+        if more:
+            msg += (f"; it rides on into {len(more)} more nets' lanes: {', '.join(more[:6])}"
+                    + (" ..." if len(more) > 6 else ""))
+        out.append(Check("LANE-MIX", f"{factory} net {label}", msg))
+    return out
+
+
+#: the machines that make something for a net (2.0.12, NO_SINK)
+_MAKERS = ("assembling-machine", "furnace", "mining-drill")
+
+
+def _sinks(cat, factory, flat, rep):
+    """2.0.12: does each maker's product reach a sink? One report line, and ``no-destination`` for a
+    maker whose product reaches none of the consumers of a net it drives while the net's other
+    pairs connect (a net none of whose pairs connect has its no-route line). The solo run's Mall4
+    went out with its products belt unrouted and its makers had no output (2026-10-23 23:23)."""
+    def maker(m):
+        try:
+            return bool(m.makes) and not m.source and cat.kind(m.prototype) in _MAKERS
+        except KeyError:
+            return False
+    makers = {k for k, m in flat.machines.items() if maker(m)}
+    feeding = {d for r in rep.nets.values() if r.consumers for d in r.drivers if d in makers}
+    if not feeding:
+        return [], []
+    cut = connect.cut_off(rep, makers)
+    keys = sorted({k for k, _n, _c in cut}, key=fkp.natural_key)
+    line = (f"  sinks     {len(feeding) - len(keys)} of {len(feeding)} makers on a net reach a sink "
+            "with what they make")
+    if cut:
+        line += ("; none reached: " + ", ".join(f"{k} (net {n})" for k, n, _c in cut[:4])
+                 + (f" ... {len(cut) - 4} more" if len(cut) > 4 else ""))
+    checks = [Check("no-destination", f"{factory} {k}",
+                    f"what it makes reaches none of the {c} consumer{'s' if c != 1 else ''} of net "
+                    f"{n}: it has nowhere to go")
+              for k, n, c in cut if rep.nets[n].reached]
+    return [line], checks
+
+
+def _domains(layouts, flats, s, cat):
+    """2.1: each power domain's poles where they stand on the composed surface ``s``:
+    {domain: [[x, y], ...]} ({} when no factory has domains)."""
+    from . import domains as dommod
+    got = {}
+    for factory in sorted(layouts):
+        doms = dommod.active(flats.get(factory))
+        if not doms:
+            continue
+        owners = {d.owner: d.name for d in doms}
+        for k in sorted(s.entities, key=fkp.natural_key):
+            head = f"{s.name}:{factory}/"
+            if not k.startswith(head):
+                continue
+            e = s.entities[k]
+            owner = k[len(head):].rsplit("/", 1)[0]
+            name = owners.get(owner) or e.attrs.get("domain")
+            if name and cat.has_entity(e.name) and cat.kind(e.name) == "electric-pole":
+                got.setdefault(name, []).append([float(e.x), float(e.y)])
+    return got
+
+
+#: how many earlier copies of a .fkp ``write_layout`` keeps in its history folder
+KEEP_PRIOR = 8
+
+
+def keep_prior(path, text, folder, keep=None):
+    """Before ``path`` is written with ``text``: its current content, when different, copied to
+    ``folder``/<name>.<stamp>.fkp, the newest ``keep`` (``KEEP_PRIOR``) kept (2.0.73, live 10-30:
+    a paste that tore the mains up had overwritten world.fkp, with no way back). The stamp is the
+    file's own modification time."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            old = fh.read()
+    except OSError:
+        return
+    if old == text:
+        return
+    os.makedirs(folder, exist_ok=True)
+    base = os.path.basename(path)[:-len(".fkp")]
+    stamp = time.strftime("%Y%m%d-%H%M%S", time.localtime(os.path.getmtime(path)))
+    with open(os.path.join(folder, f"{base}.{stamp}.fkp"), "w", encoding="utf-8",
+              newline="\n") as fh:
+        fh.write(old)
+    mine = sorted(f for f in os.listdir(folder)
+                  if f.startswith(base + ".") and f.endswith(".fkp")
+                  and re.fullmatch(r"\d{8}-\d{6}", f[len(base) + 1:-4]))
+    for f in mine[:-(KEEP_PRIOR if keep is None else keep)]:
+        os.remove(os.path.join(folder, f))
+
+
+def check_hands(cat, mode, allow):
+    """``hands``' arguments, or StepError: ``allow`` names short-handed inserters, ``mode`` is
+    minimize or maximize."""
+    for name in allow:
+        if not cat.has_entity(name) or cat.kind(name) != "inserter":
+            raise StepError(f"hands --allow {name}: not an inserter prototype")
+        if connect.REACH.get(name, 1) != 1:
+            raise StepError(f"hands --allow {name}: not a short hand (a long-handed inserter "
+                            "reaches 2 tiles, which is the router's geometry, not a hand's speed)")
+    if mode not in ("minimize", "maximize") or not allow:
+        raise StepError("hands minimize|maximize [--allow inserter,fast-inserter] [--downgrade] "
+                        "[--hand N] [--bulk-hand N]")
+
+
+def check_tier(mode, allow):
+    """``tier``'s arguments, or StepError."""
+    from . import tiers
+    unknown = sorted(set(allow) - set(tiers.TIERS))
+    if unknown or not allow or mode not in ("minimize", "maximize", "yellow"):
+        raise StepError("tier minimize|maximize|yellow [--allow yellow,red,blue,turbo] "
+                        "[--red N] [--blue N] [--turbo N] [--downgrade]"
+                        + (f": unknown tier {', '.join(unknown)}" if unknown else ""))
+
+
+# -- the steps ---------------------------------------------------------------------------------
+def elaborate(modules, cat, previous=None, sized=True) -> Netlist:
+    """Each module's source as a netlist (``elaborate.elaborate_file``).
+
+    ``modules``: [Module]. ``previous``: factory -> the committed ``fkp.Layout``, which gives an
+    ``n=auto`` row its last count and a module its recorded port tiles. ``sized``: whether a
+    ``size`` step follows (without one, ``n=auto`` rows are a ``size`` finding).
+
+    A source that does not parse or elaborate is a ``malformed`` finding, the only one returned
+    then, and ``Netlist.failed`` names the factory; the ones before it are in ``flats``."""
+    previous = previous or {}
+    flats, lines, checks = {}, [], []
+    for m in modules:
+        try:
+            flat = elaborate_file(m.path, cat, name=m.module, layout=previous.get(m.factory))
+        except (FkSyntaxError, ElabError, OSError) as exc:
+            return Netlist(flats, lines, [Check("malformed", m.factory, f"no netlist: {exc}")],
+                           failed=m.factory)
+        flats[m.factory] = flat
+        sushi = sum(n.sushi for n in flat.nets.values())
+        autos = [path for path, inst in flat.insts.items() if inst.auto]
+        lines.append(f"{m.factory}: {len(flat.insts)} instances, {len(flat.machines)} machines, "
+                     f"{len(flat.nets)} nets ({sushi} sushi), {len(flat.checks)} check lines"
+                     + (f"; {len(autos)} n=auto rows (at the count their .fkp laid out, or their "
+                        "low bound, until the size step counts them)" if autos else ""))
+        checks += [Check(c.code, f"{m.factory} {c.where}", c.msg, c.line) for c in flat.checks]
+        if autos and not sized:
+            checks.append(Check("size", m.factory, f"n=auto rows ({', '.join(autos)}) and no size "
+                                "step in the build script: each keeps the count its .fkp laid "
+                                "out last, else its low bound"))
+    return Netlist(flats, lines, checks)
+
+
+def size(flats, modules, cat, previous=None, surface=None, ground=None, payback=0.0) -> Sized:
+    """The counts of the ``n=auto`` rows (``fkcore.size``): the fewest machines that meet the
+    surface's targets, the factories' asserts and what each row's consumers ask, every factory
+    together.
+
+    ``flats``: factory -> Flat, from ``elaborate`` (a module with no entry is left out).
+    ``surface``: the ``surface.SurfaceFile`` (its ``targets`` and plots), or None. ``ground``:
+    the ``terrain.Terrain``, or None on paper: an ``@patch`` row takes its count from its patch.
+    ``payback``: seconds of the design's draw counted into its cost.
+
+    A constraint no count can meet is a ``size`` finding; a sized row that runs past its plot or
+    into another instance is ``does-not-fit``."""
+    from . import size as sizemod
+    previous = previous or {}
+    makers, prev = {}, {}
+    for m in modules:
+        if m.factory not in flats:
+            continue
+        makers[m.factory] = sizemod.maker(m.path, cat, m.module, previous.get(m.factory))
+        if m.factory in previous:
+            prev[m.factory] = previous[m.factory]
+    # 3.1 (PLAN-ORGANIC M2): an n=auto row pinned by @patch takes its count from its patch, the
+    # terrain as the plot sees it (the same ground place reads)
+    grounds = {}
+    if ground is not None:
+        for m in modules:
+            if m.factory in makers:
+                grounds[m.factory] = terrainmod.frame_ground(ground, m.place,
+                                                             terrainmod.frame_size(m.place),
+                                                             patch=m.place.patch)
+    sz = sizemod.size(makers, surface.targets if surface is not None else None, prev,
+                      cat=cat, payback=payback, grounds=grounds or None)
+    lines, checks = sizemod.report(sz, cat)
+    if not sz.rows and not sz.picks:
+        return Sized(dict(flats), None, lines, checks)
+    out = dict(flats)
+    out.update(sz.flats)
+    patch = [r for r in sz.rows if "patch" in sz.flats[r.factory].insts[r.path].hints
+             and "at" not in sz.flats[r.factory].insts[r.path].hints]
+    if patch:
+        lines += ["", "  on their ore by place (@patch): " + ", ".join(
+            f"{r.path} n={r.n}" + (" (what the patch holds)" if r.covered else "")
+            for r in patch) + "; place says when that many drills don't fit"]
+    return Sized(out, sz, lines,
+                 checks + sizemod.fit(sz, surface.places if surface else {}, cat))
+
+
+#: what ``AskTable.basis`` says of the figures ``asks`` returns today
+ASKS_BASIS = ("router sizing (route._tap_counts): a machine's need or make times its utilisation "
+              "in routed.sizing_model; a sink with no need, an equal share of what reaches the "
+              "net's sinks (capped by its rate=); a driver with no rate, an equal share of what "
+              "the net delivers")
+
+
+def asks(flat, cat) -> AskTable:
+    """One factory's ask table: a figure for each end of each net and a total for each net.
+
+    For now (A1) the figures are the ones the router computes today for its inserter counts
+    (``route._tap_counts``, read after a route as ``Routed.sizing["need"]``), unchanged; SPEC
+    part 5's single table (nominal speed, ``rate=`` on any consumer, P1 as a policy) replaces
+    the computation, not this shape. An end the router has no figure for has ``ask`` None and a
+    ``why``: a fluid end, a mall's link (sized at one hand), an end whose machine has no rate
+    for the item, or a rate the model leaves unbounded. ``stated`` is true where the designer
+    wrote ``rate=`` on a chest at the end (a sink's drain, a requester's rate): the cases the
+    netlist marks today; ``rate=`` on a lab or a pump is not told apart from a recipe's rate.
+
+    A net's total is the lesser of what its drivers supply and what its consumers take, over
+    the ends that have figures (``route._net_flow``)."""
+    need = {}
+    routemod._tap_counts(flat, cat, need, [0.0])
+    mall = routemod._mall_makers(flat, cat)
+    rows = []
+    for name, net in flat.nets.items():
+        for role, ends in (("driver", net.drivers), ("consumer", net.consumers)):
+            by = {}
+            for key, item in ends:
+                by.setdefault(key, []).append(item)
+            for key, items in by.items():
+                side = "out" if role == "driver" else "in"
+                ask = need.get((name, key, side))
+                m = flat.machines.get(key)
+                why = ""
+                if ask is None:
+                    why = ("no machine of that key" if m is None
+                           else "fluid" if all(cat.is_fluid(i) for i in items)
+                           else "mall link: one hand" if key in mall
+                           else "no rate known")
+                stated = bool(m is not None and (
+                    (role == "consumer" and m.drain is not None)
+                    or (role == "driver" and m.extra.get("role") and not m.source
+                        and any(m.makes.get(i, 0.0) not in (0.0, float("inf")) for i in items))))
+                rows.append(AskRow(name, key, role, tuple(items), ask, stated, why))
+    nets = {}
+    for name in flat.nets:
+        put = [r.ask for r in rows if r.net == name and r.role == "driver" and r.ask is not None]
+        take = [r.ask for r in rows if r.net == name and r.role == "consumer"
+                and r.ask is not None]
+        supply, demand = (sum(put) if put else None), (sum(take) if take else None)
+        known = [v for v in (supply, demand) if v is not None]
+        nets[name] = AskNet(name, supply, demand, min(known) if known else None)
+    lines = [f"{len(rows)} ends on {len(nets)} nets; "
+             f"{sum(1 for r in rows if r.ask is None)} ends with no ask"]
+    for name, t in nets.items():
+        lines.append(f"  net {name}: total " + ("no ask" if t.total is None else f"{t.total:g}/s"))
+        lines += [f"    {r.role:<8} {r.end}: " + (f"no ask ({r.why})" if r.ask is None
+                                                  else f"{r.ask:g}/s")
+                  + (" (stated)" if r.stated else "") for r in rows if r.net == name]
+    return AskTable(rows, nets, ASKS_BASIS, lines, [])
+
+
+def place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement:
+    """Every instance placed by its hints (``expand.expand_factory``), no route laid.
+
+    ``flats``: factory -> Flat (``size``'s, or ``elaborate``'s). ``previous``: factory -> the
+    committed layout (it gives unhinted instances their place, pins Literals, and carries a
+    cover's pinned entities over). ``ground``: the ``terrain.Terrain`` or None; each ``@patch``
+    row goes on its ore inside its plot. ``allowed``: {frozenset({a, b})}, the pairs of sealed
+    modules the build lets overlap.
+
+    Findings: ``no-position``, the placer's mixed-patch codes, ``overlap``, ``malformed``.
+
+    **Changes an argument:** when an instance was renamed in the source (``rekey.find``), the
+    factory's ``Flat`` has its ``port_records`` and ``port_tiles`` re-keyed in place, so the
+    netlist handed in is the netlist under the new names afterwards. ``previous`` is not
+    changed; the re-keyed layouts are in the result."""
+    previous = dict(previous or {})
+    layouts, renames, lines, checks = {}, {}, [], []
+    for m in modules:
+        flat = flats[m.factory]
+        fground, placed, mixed = None, [], []
+        if ground is not None:
+            # a quarter-turned plot's frame depends on the factory's size, not known before it
+            # is laid out: the placer takes the frame to be the plot's own extent
+            fground = terrainmod.frame_ground(ground, m.place, terrainmod.frame_size(m.place),
+                                              patch=m.place.patch)
+        lay, notes = expand.expand_factory(flat, cat, previous.get(m.factory), fground,
+                                           placed, mixed)
+        # 67-router-keep R1: an instance renamed in the source is the same instance; the
+        # committed layout is read under the new names and the factory laid out again with its
+        # port tiles (rekey.find: same spot, parent, kind and insides, one candidate each)
+        ren = rekey.find(previous.get(m.factory), lay)
+        if ren:
+            prev = previous[m.factory] = rekey.layout(previous[m.factory], ren)
+            renames[m.factory] = ren
+            for k in [k for k in flat.port_records if rekey.path(k, ren) != k]:
+                del flat.port_records[k]
+            for rec in prev.ports.values():
+                flat.port_records[fkp.port_key(rec.key)] = rec
+            for k in [k for k in flat.port_tiles if any(
+                    k.startswith(q + "/") for q in ren.values())]:
+                del flat.port_tiles[k]
+            placed, mixed = [], []
+            lay, notes = expand.expand_factory(flat, cat, prev, fground, placed, mixed)
+            lines += [f"{m.factory}: renamed  {a} -> {b}: the same instance under a new name "
+                      "(its routes and port tiles carry over)" for a, b in sorted(ren.items())]
+        lay.name = m.factory
+        pinned = _pinned_covers(lay, previous.get(m.factory), cat)
+        if pinned:
+            notes = list(notes)
+            lines.append(f"{m.factory}: {pinned} pinned cover entities kept from the committed .fkp")
+        layouts[m.factory] = lay
+        cls = _classify(lay, previous.get(m.factory))
+        count = {}
+        for c in cls.values():
+            count[c] = count.get(c, 0) + 1
+        lines.append(f"{m.factory}: {len(lay.insts)} instances placed by their hints, "
+                     f"{len(lay.entities)} entities, {lay.size[0]}x{lay.size[1]}; "
+                     + ", ".join(f"{n} {c}" for c, n in sorted(count.items())))
+        lines += [f"  {path}: {c}" for path, c in sorted(cls.items()) if c != "unchanged"]
+        lines += [f"  placed {line}" for line in placed]
+        checks += [Check("no-position", m.factory, n) for n in notes]
+        checks += [Check(code, f"{m.factory} {path}", msg) for code, path, msg in mixed]
+        olines, ochecks = _overlap_report(m.factory, flat, lay, cat, allowed)
+        lines += olines
+        checks += ochecks
+        checks += _invariant_checks(m.factory, fkp.invariants(lay, cat))
+    return Placement(layouts, previous, renames, lines, checks)
+
+
+def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000, blocked=(),
+          hand=None, patch=None, ug=None, m2m=False, group_budget=None, group_max=None,
+          first=(), skip=(), memo=None, again=(), on_net=None, on_reach=None, seeds=None,
+          retry="changed", pipe=None, store=None, keep=(), stale=None, regions=(),
+          pinned_hand=None, hand_size=None, costs=None, standing=None, manual=()):
+    """One factory's nets routed: ``route.route_layout`` as it is, behind the step's name.
+    -> ``route.Routed`` (``layout`` with the carriers added, ``routed``, ``failed`` {net: why},
+    ``kept``, ``patched``, ``again``, ``maxflow``, ``memo``, ``compiled``, ``passthrough``,
+    ``levels``, ``sizing``, ``lines``). Every keyword is ``route_layout``'s, with its meaning.
+
+    A net that cannot be routed is a row of ``Routed.failed``, never an error (SPEC J2).
+
+    **Known side effects (against SPEC U2 and B17), all the router's own and left as they are
+    until the router lands behind this step:**
+
+    - ``store`` (a ``compiled.Store``): sealed units are read from and written to its folder
+      (``out/compiled``) during the call.
+    - ``on_net`` / ``on_reach``: the caller's callbacks, which ``fkcore.flow`` uses to write
+      each net's file under ``out/design`` the moment it lands and to read a hold the player
+      set while the build runs. The step itself writes nothing.
+    - Module globals of ``fkcore.route`` are set for the call and put back on return (``_HANDS``,
+      ``_M2M``, ``_PINNED``, ``_HAND_SIZE``, ``_TAPS``, ``_NEED``, ``_HAND``, ``_ARMS``), and
+      ``route.PROGRESS`` is read: two calls must not interleave.
+    - The process's availability snapshot (``fkcore.avail``) and the environment (``FK_NATIVE``,
+      ``FK_NEGOTIATE``) are read.
+    - A failed net's group retry stops on ``time.monotonic()`` (``group_budget`` seconds), and
+      ``fluid_route`` has budgets of its own: the same inputs can give another result on a
+      slower machine (SPEC U4)."""
+    return routemod.route_layout(
+        flat, layout, cat, bounds=bounds, margin=margin, retries=retries, limit=limit,
+        blocked=blocked, hand=hand, patch=patch, ug=ug, m2m=m2m, group_budget=group_budget,
+        group_max=group_max, first=first, skip=skip, memo=memo, again=again, on_net=on_net,
+        on_reach=on_reach, seeds=seeds, retry=retry, pipe=pipe, store=store, keep=keep,
+        stale=stale, regions=regions, pinned_hand=pinned_hand, hand_size=hand_size, costs=costs,
+        standing=standing, manual=manual)
+
+
+def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand=1,
+          downgrade=False, previous=None, models=None, route_hand=None, buildable=None,
+          note=None) -> Laid:
+    """Every short hand by what its connector carries (``hands.assign``): the lowest rung of
+    ``allow`` that passes the flow, raised only where the routed model says it must be.
+
+    ``mode``: ``minimize`` or ``maximize``. ``allow``: inserter prototypes, short hands only
+    (default ``hands.HANDS``). ``hand`` / ``bulk_hand``: the force's hand sizes. ``downgrade``:
+    a hand may go below the one in ``previous`` (the committed layouts). ``models``: factory ->
+    its ``rates.solve`` (solved here when not given). ``route_hand``: the hand the route step
+    was given, as written; a concrete one pins every tap. ``buildable(name, n)``: whether the
+    force can build ``n`` of a prototype now, or None when nothing was read (no rung skipped).
+    ``note``: a last report line (where the hand sizes came from).
+
+    Findings: ``too-thin`` per net whose inserters top out below their link's need;
+    ``malformed``."""
+    from . import hands as handsmod
+    allow = list(handsmod.HANDS if allow is None else allow)
+    check_hands(cat, mode, allow)
+    previous = previous or {}
+    fixed = _fixed_hands(flats, layouts, route_hand)
+    out, lines, checks, changed = dict(layouts), [], [], {}
+    for factory, lay in list(layouts.items()):
+        new, hlines, ch = handsmod.assign(lay, flats[factory], cat, previous.get(factory), mode,
+                                          allow, hand, bulk_hand, downgrade, fixed, buildable,
+                                          model=_model(models, factory, flats[factory]),
+                                          checks=checks, where=factory)
+        out[factory] = new
+        changed[factory] = ch
+        lines += [f"{factory}: {hlines[0]}"] + hlines[1:]
+        checks += _invariant_checks(factory, fkp.invariants(new, cat))
+    return Laid(out, lines + ([note] if note is not None else []), checks, changed)
+
+
+def tier(layouts, flats, cat, *, mode="minimize", allow=("yellow",), budgets=None, hand=1,
+         bulk_hand=1, downgrade=False, every=False, models=None, note=None) -> Laid:
+    """Belt tiers per connector (``tiers.assign``).
+
+    ``mode``: ``minimize``, ``maximize`` or ``yellow``. ``allow``: the tiers it may use
+    (``tiers.TIERS``). ``budgets``: {tier: at most this many entities gain it}. ``downgrade``:
+    a belt may go below the tier it has. ``every``: ``tier --all``. ``hand``, ``bulk_hand``,
+    ``models``, ``note``: as for ``hands``. Findings: ``malformed``."""
+    from . import tiers
+    allow = list(allow)
+    check_tier(mode, allow)
+    out, lines, checks, changed = dict(layouts), [], [], {}
+    for factory, lay in list(layouts.items()):
+        new, tlines, ch = tiers.assign(flats[factory], lay, cat, mode, allow, budgets or {},
+                                       hand=hand, bulk_hand=bulk_hand, downgrade=downgrade,
+                                       model=_model(models, factory, flats[factory]),
+                                       every=every)
+        out[factory] = new
+        changed[factory] = ch
+        lines += [f"{factory}: {tlines[0]}"] + tlines[1:]
+        checks += _invariant_checks(factory, fkp.invariants(new, cat))
+    return Laid(out, lines + ([note] if note is not None else []), checks, changed)
+
+
+def cover_power(layouts, flats, cat, *, pole="medium-electric-pole", robust=None, seed=None,
+                area=None, trim=True, fresh=False, flat=False, check=False, surface=None,
+                ground=None, previous=None, blocked=None) -> Laid:
+    """Poles for every electric entity (``fkcore.cover``, ``fkcore.domains``).
+
+    ``pole``: a comma list of the pole kinds allowed, first preferred (``any``: the
+    availability snapshot's pick). ``robust`` / ``seed`` / ``area``: ``robust.parse``'s words
+    (``1``, ``2``, ``x%``; ``X,Y`` or True for the ``power grid`` pole). ``trim``: poles that
+    power nothing built are laid ``dnp=1`` (a bool, or the option's word). ``fresh``: no
+    committed pole is kept. ``flat``: one pass, not unit by unit. ``check``: lay nothing and
+    judge the design's own poles. ``surface``: the ``surface.SurfaceFile`` (plots, for the
+    world grid's roots). ``ground``: the ``terrain.Terrain`` (its grid read) or None.
+    ``previous``: factory -> the committed layout, whose own poles stay where they fit.
+    ``blocked``: factory -> tiles in its frame nothing may be laid on (terrain, keep-outs).
+
+    Findings: ``NO_POWER``, ``power-split``, ``power-fragile``, the wire cap's, ``malformed``."""
+    from . import cover, domains
+    from . import power as powermod
+    from . import robust as robustmod
+    previous = previous or {}
+    blocked = {} if blocked is None else blocked
+    try:
+        kinds = powermod.parse_kinds(pole, cat, need=_need(layouts, previous, cat,
+                                                           "electric-pole"))
+        spec = robustmod.parse(robust, seed, area)
+    except ValueError as exc:
+        raise StepError(str(exc)) from None
+    pole = kinds[0]
+    trim = _trim(trim, "cover power")
+    out, lines, checks = dict(layouts), [], []
+    grid = terrainmod.grid(ground)
+    for factory, lay in list(layouts.items()):
+        keep_out = blocked.get(factory, frozenset()) | _empty_slots(flats.get(factory), lay, cat)
+        roots = ()
+        if grid is not None and surface is not None and factory in surface.places:
+            p = surface.places[factory]
+            roots = powermod.grid_roots(grid, p, lay.size or terrainmod.frame_size(p), cat,
+                                        kinds)
+        prob = powermod.PowerProblem(kinds, roots, frozenset(keep_out), grid)
+        if platmod.is_platform(lay.entities.values()):
+            # 4.0.26: a space platform is one grid with no poles: none laid, the cover's own out
+            new = cover.apply_cover(lay, cat, pole=pole, poles=[], more=prob.more)
+            out[factory] = new
+            lines.append(f"{factory}: a space platform (it has a {platmod.HUB}) is one grid "
+                         "with no poles: none laid")
+            continue
+        fspec = spec
+        if spec.seed == "grid":
+            # the ``power grid X,Y`` pole, in this factory's frame
+            at = (grid or {}).get("at")
+            if not at or surface is None or factory not in surface.places:
+                raise StepError("cover power --seed without X,Y takes the `power grid X,Y` pole "
+                                "of a grid read (read-terrain --entities); give --seed X,Y")
+            p = surface.places[factory]
+            fspec = robustmod.Spec(spec.tier, spec.budget, powermod.point_to_frame(
+                at[0], at[1], p, lay.size or terrainmod.frame_size(p)), spec.area)
+        if grid is not None:
+            lines.append(f"{factory}: {powermod.grid_text(grid)}: {len(roots)} of its poles "
+                         "in reach of the plot, the cover's roots")
+        doms = domains.active(flats.get(factory))
+        if doms is not None:
+            # 2.1: two power lines or more are domains, each its own network (fkcore.domains)
+            prev = previous.get(factory)
+            new, dlines, dchecks = domains.cover_domains(
+                flats[factory], lay, cat, doms, pole, keep_out=keep_out,
+                pinned_of=lambda owner: [] if fresh else _own(prev, owner, "p"),
+                more=prob.more, roots=prob.roots)
+            out[factory] = new
+            lines += [f"{factory}: {ln}" for ln in dlines]
+            if fspec:
+                lines.append(f"{factory}: --robust/--seed: power domains are not judged yet")
+            checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in dchecks]
+            checks += _invariant_checks(factory, fkp.invariants(new, cat))
+            continue
+        if check:
+            # 91: the design plans its own power; the step only judges it and lays nothing
+            new = cover.apply_cover(lay, cat, pole=pole, poles=[], more=prob.more)
+            out[factory] = new
+            clines, cchecks = cover.check_power(new, cat, roots=prob.roots)
+            lines += [f"{factory}: {ln}" for ln in clines]
+            checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in cchecks]
+            checks += _invariant_checks(factory, fkp.invariants(new, cat))
+            continue
+        pinned = [] if fresh else _own(previous.get(factory), "power", "p")
+        units = [] if flat else _power_units(flats.get(factory), lay, cat)
+        if units:
+            # 2.1.35 (Rory 11-07): poles in the hierarchy, as the routes are: each sealed module
+            # its own, alike modules alike, then one pass joins them. Laid fresh each build (a
+            # unit's poles depend only on what stands in it); ``--flat`` for the one-pass cover
+            top, pinned = pinned, []
+            poles, rep = cover.cover_power_units(lay, cat, units, pole=pole,
+                                                 keep_out=keep_out, more=prob.more,
+                                                 roots=prob.roots, pinned=top, robust=fspec or None,
+                                                 trim=trim)
+        else:
+            poles, rep = cover.cover_power(lay, cat, pole=pole, keep_out=keep_out,
+                                           pinned=pinned, more=prob.more, roots=prob.roots,
+                                           robust=fspec or None, trim=trim)
+        # 2.1.26: the poles just laid, not a second cover_power (the live world's took ~30 s each)
+        new = cover.apply_cover(lay, cat, pole=pole, keep_out=keep_out, pinned=pinned,
+                                poles=poles, more=prob.more)
+        out[factory] = new
+        # (the summary first: a build's step line shows the first line only)
+        summary = (f"{factory}: {rep.summary()}"
+                   + (f"; {len(keep_out)} terrain tiles kept out" if ground is not None else ""))
+        by_unit = (f"{factory}: by unit: {rep.units[0]} sealed modules laid, "
+                   f"{rep.units[1]} took a twin's poles") if units else None
+        # the report has carried the summary and the by-unit line twice each since the 2.1.35
+        # merge; kept as written, the reports are compared line for line
+        lines.append(summary)
+        lines += [by_unit, by_unit] if units else []
+        lines.append(summary)
+        lines += [f"{factory}: {ln}" for ln in rep.robust_lines]
+        # P7 (Rory 11-12): the one place wires touch the layout, a pole's copper wire cap
+        wlines, wchecks = cover.wire_cap(new, cat)
+        lines += [f"{factory}: {ln}" for ln in wlines]
+        checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in wchecks]
+        checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in rep.checks]
+        checks += _invariant_checks(factory, fkp.invariants(new, cat))
+    return Laid(out, lines, checks)
+
+
+def _gates(flat, lay, cat, keep_out):
+    """The keys of a factory's entities that will carry a logistic condition (``set ...:
+    logistic=``): its circuits laid on a copy of the layout as it stands, since the floorplan
+    lays them for good after the cover steps (90-keep). None without a source."""
+    from . import circuits
+    if flat is None:
+        return None
+    probe, _lines, _checks = circuits.lay(flat, lay, cat, keep_out=keep_out)
+    return {k for k, e in probe.entities.items() if e.attrs.get("logistic")}
+
+
+def cover_robots(layouts, flats, cat, *, roboport="roboport", storage=None, trim=True,
+                 fresh=False, surface=None, infra=(), previous=None, blocked=None) -> Laid:
+    """Roboports so every logistic chest of a factory is in a logistic area
+    (``robots.apply_robots``).
+
+    ``roboport``: the prototype laid. ``storage``: gone in 3.0; a value is one report line.
+    ``trim``: a roboport only DNP chests need is laid ``dnp=1``. ``fresh``: no committed
+    roboport is kept. ``surface``: the ``surface.SurfaceFile`` (a free surface gets none; its
+    plots say which factories a roboport elsewhere already serves). ``infra``: the entities of
+    the surface's own layout as last written (the kit's roboport). ``previous``, ``blocked``:
+    as for ``cover_power``.
+
+    Findings: the cover's own (``no-robots`` and the like), ``malformed``."""
+    from . import robots
+    previous = previous or {}
+    blocked = {} if blocked is None else blocked
+    if surface is not None and surface.free:
+        return Laid(dict(layouts), [
+            "cover robots: a free surface revives its ghosts, no robots build here; nothing "
+            "placed (a logistic chest or a logistic= gate needs a Roboport of the design: "
+            "floorplan's logistic-out-of-range lines name the gates outside every one)"], [])
+    places = surface.places if surface is not None else {}
+    out, lines, checks = dict(layouts), [], []
+    if storage not in (None, "none", "off"):
+        lines.append("cover robots: --storage is gone in 3.0 (no chest beside a roboport); ignored")
+    for factory, lay in list(layouts.items()):
+        near = robots.served(places, infra, out, factory, cat)
+        keep_out = blocked.get(factory, frozenset())        # no roboport or chest on water
+        pinned = [] if fresh else _own(previous.get(factory), "robots", "r")
+        new, rep = robots.apply_robots(lay, cat, keep_out=keep_out, roboport=roboport,
+                                       served=near, storage=None, pinned=pinned,
+                                       trim=_trim(trim, "cover robots"),
+                                       gates=_gates(flats.get(factory), lay, cat, keep_out))
+        out[factory] = new
+        lines.append(f"{factory}: {rep.summary()}")
+        checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in rep.checks]
+        checks += _invariant_checks(factory, fkp.invariants(new, cat))
+    return Laid(out, lines, checks)
+
+
+def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, ground=None,
+              previous=None, blocked=None) -> Floorplan:
+    """The factories composed on the surface: each factory's circuits laid from its source
+    (``circuits.lay``), the surface's own layout (``surface.floorplan``: plots, claims, marks,
+    shared infrastructure), the pole bridge, and the composed surface (``compose.compose``)
+    with its power and robot checks.
+
+    ``surface``: the ``surface.SurfaceFile``. ``bridge_power``: None, True (medium poles) or a
+    pole word: the networks are joined by a pole bridge. ``infra``: the surface's own
+    ``fkp.Layout`` as last written (its covers, marks and entities are kept), or None.
+    ``ground``: the ``terrain.Terrain`` or None. ``previous``: the committed layouts (only to
+    count poles for ``any``). ``blocked``: factory -> tiles kept clear in its frame.
+
+    Findings: the circuits', ``on-water-or-cliff``, ``no-ore``, ``NO_POWER``, the grid's
+    ``power-short``, the robots' reach checks, ``malformed`` (two entities on a tile)."""
+    from . import circuits, cover, robots
+    from . import power as powermod
+    sf = surface
+    blocked = {} if blocked is None else blocked
+    out, lines, checks = dict(layouts), [], []
+    # 2.0 (circuits in the source): each factory's circuit settings and wires, laid again from
+    # its source on the layout as it stands, before the surface is composed
+    for factory, lay in list(layouts.items()):
+        flat = flats.get(factory)
+        if flat is None:
+            continue
+        new, clines, cchecks = circuits.lay(flat, lay, cat,
+                                            keep_out=blocked.get(factory, frozenset()))
+        out[factory] = new
+        lines += [f"circuits {factory}: {line}" for line in clines]
+        checks += [Check(c.code, f"{factory} {c.where}", c.msg) for c in cchecks]
+        checks += _invariant_checks(factory, fkp.invariants(new, cat))
+    infra_lay = None
+    if infra is not None:
+        ents = infra.entities
+        if bridge_power:
+            ents, gone = _bridge_in_plots(infra.entities, sf, cat)
+            if gone:
+                lines.append(f"bridge power: {len(gone)} of its poles stand in a plot now "
+                             f"({', '.join(gone)}): taken out, the bridge is laid again around "
+                             "the plots")
+        infra_lay = fkp.Layout("surface", sf.name, covers=infra.covers, marks=infra.marks,
+                               entities=ents)
+    surface_lay = surfacemod.floorplan(sf, infra_lay)
+    composed = compose.compose(surface_lay, out, cat)
+    grid = terrainmod.grid(ground)
+    # 3.5 (P1, Rory 11-11): the world grid's poles, for the wire networks below (never laid)
+    grid_rows = powermod.grid_rows(grid, cat) if grid is not None else []
+    if bridge_power:
+        pole = bridge_power if isinstance(bridge_power, str) else "medium-electric-pole"
+        try:
+            kinds = powermod.parse_kinds(pole, cat, need=_need(out, previous or {}, cat,
+                                                               "electric-pole"),
+                                         flag="--bridge-power")
+        except ValueError as exc:
+            raise StepError(str(exc)) from None
+        pole = kinds[0]
+        s = composed
+        keep = set()
+        for p in s.plots.values():
+            keep |= {(x, y) for x in range(p.x, p.x + p.w) for y in range(p.y, p.y + p.h)}
+        for c in s.claims.values():
+            keep |= {(x, y) for x in range(c.x0, c.x1) for y in range(c.y0, c.y1)}
+        for m in s.marks.values():
+            keep |= {(int(x), int(y)) for x, y in m.tiles}
+        if ground is not None:
+            keep |= set(ground.blocked)              # no bridge pole on water or a cliff
+        poles, blines = cover.bridge(list(s.entities.values()) + grid_rows, cat, keep, pole,
+                                     more=kinds[1:], grid={e.key for e in grid_rows})
+        if poles and "bridge" not in surface_lay.covers:
+            surface_lay.covers["bridge"] = fkp.Cover("bridge", "power", {"pole": pole})
+        for e in poles:
+            surface_lay.add(e)
+        lines += [f"bridge power: {l}" for l in blines] or ["bridge power: every network is "
+                                                             "already joined"]
+        composed = compose.compose(surface_lay, out, cat)
+    s = composed
+    lines.insert(0, f"surface {sf.name}: {len(s.plots)} plots, {len(s.claims)} claims, "
+                    f"{len(s.marks)} marks, {len(s.entities)} entities composed, {len(s.tiles)} tiles")
+    if ground is not None:
+        tlines, tchecks = _on_terrain(ground, s, cat)
+        lines += tlines
+        checks += tchecks
+    for name, p in sorted(s.plots.items()):
+        lay = out.get(name)
+        size_ = f"{lay.size[0]}x{lay.size[1]}" if lay is not None and lay.size else "?"
+        lines.append(f"  plot {name} at {p.x},{p.y} rot {p.rot} {p.w}x{p.h} (factory {size_})")
+    if grid is None:
+        nets = cover.networks(list(s.entities.values()), cat)
+        lines.append(f"power: {len(nets)} wire network{'s' if len(nets) != 1 else ''}, "
+                     f"{sum(1 for n in nets if n['sources'])} with generation")
+        for name in sorted(s.plots):
+            mine = {k for k in s.entities if k.startswith(f"{sf.name}:{name}/")
+                    and cat.kind(s.entities[k].name) == "electric-pole"}
+            powered = any(n["sources"] for n in nets if mine & set(n["poles"]))
+            lines.append(f"  {name}: {len(mine)} poles, "
+                         + ("on a grid with generation" if powered else "NOT on a grid with "
+                                                                         "generation"))
+            if mine and not powered:
+                checks.append(Check("NO_POWER", f"{sf.name} {name}",
+                                    "its grid reaches no generator (bridge it: floorplan "
+                                    "--bridge-power)"))
+    else:
+        # 3.5 (P1, Rory 11-11: "look at that grid as the global power stat"): a plot whose poles
+        # wire to a pole of the world grid is on it, whatever generator the design holds
+        gkeys = {e.key for e in grid_rows}
+        nets = cover.networks(list(s.entities.values()) + grid_rows, cat)
+        named = powermod.grid_text(grid)
+        lines.append(f"power: {len(nets)} wire network{'s' if len(nets) != 1 else ''}, "
+                     f"{sum(1 for n in nets if n['sources'])} with generation; {named}")
+        for name in sorted(s.plots):
+            mine = {k for k in s.entities if k.startswith(f"{sf.name}:{name}/")
+                    and cat.kind(s.entities[k].name) == "electric-pole"}
+            on_grid = any(gkeys & set(n["poles"]) for n in nets if mine & set(n["poles"]))
+            powered = any(n["sources"] for n in nets if mine & set(n["poles"]))
+            lines.append(f"  {name}: {len(mine)} poles, "
+                         + (f"on {named}" if on_grid else
+                            "on a grid with generation, not the world grid's" if powered else
+                            f"NOT on the world grid #{grid.get('id')} or a grid with generation"))
+            if mine and not (on_grid or powered):
+                checks.append(Check("NO_POWER", f"{sf.name} {name}",
+                                    f"its poles reach neither a generator nor {named} (cover "
+                                    "power bridges to the grid's poles in reach of the plot; "
+                                    "else bridge it: floorplan --bridge-power)"))
+        if (grid.get("stats") or {}):
+            slines, schecks = powermod.short(
+                {n: out[n] for n in sorted(s.plots) if n in out}, cat, grid, sf.name)
+            lines += slines
+            checks += schecks
+    doms = _domains(out, flats, s, cat)
+    ports = terrainmod.roboports(ground)
+    if ports is not None:
+        # 3.4 (Rory 11-11): reach from every roboport the terrain read found, no game needed
+        er = ground.entities_read
+        rlines, rchecks = robots.check_reach(
+            s, robots.standing_rows(ports, cat), cat,
+            read=f"read-terrain --entities found at tick {er.get('tick')}")
+    else:
+        rlines, rchecks = robots.check_surface(s, cat, free=sf.free)
+    return Floorplan(out, surface_lay, composed, doms, lines + rlines,
+                     checks + rchecks + _invariant_checks(sf.name, s.problems))
+
+
+def checks(layouts, flats, cat, *, composed=None, surface=None, prior=()) -> Checked:
+    """Connectivity of every net and the invariants, as the layouts stand
+    (``connect.connect``), with the lane trace (``LANE-MIX``), the makers that reach no sink
+    (``no-destination``), long pipes, ``bootstrap``, and a platform's foundation.
+
+    ``composed``: ``floorplan``'s ``compose.Surface`` (its two-on-a-tile problems are
+    ``malformed``), or None. ``surface``: the ``surface.SurfaceFile`` (for its name), with
+    ``composed``. ``prior``: [(step, Check)] the build found before this step: they are listed
+    in ``lines`` after this step's own, they decide the loud ``LOGISTIC OUT OF RANGE`` line, and
+    a ``bootstrap`` finding already in them is not found twice. They are not in ``checks``."""
+    from . import circuits
+    prior = list(prior)
+    reports, lines, found = {}, [], []
+    for factory, lay in layouts.items():
+        flat = flats[factory]
+        ports = expand.port_edges(flat, lay, cat) if flat.ports else None   # 2.0.48
+        rep = connect.connect(lay, cat, connect.endpoints(flat), ports)
+        reports[factory] = rep
+        lines.append(f"{factory}: {rep.summary()}")
+        found += [Check(c.code, f"{factory} {c.where}", c.msg) for c in rep.checks]
+        found += [Check(c.code, f"{factory} {c.where}", c.msg)
+                  for c in connect.long_pipes(rep.graph)]          # 3.0
+        sink_lines, sink_checks = _sinks(cat, factory, flat, rep)
+        lines += sink_lines
+        found += sink_checks
+        found += _invariant_checks(factory, fkp.invariants(lay, cat, nets=flat.nets))
+        found += _lane_mix_checks(cat, factory, flat, lay, rep, ports)      # 53-lanetrace
+        seen = {c.where for _step, c in prior if c.code == "bootstrap"}
+        found += [c for c in _bootstrap_checks(cat, factory, flat, lay) if c.where not in seen]
+    if composed is not None:
+        found += _invariant_checks(surface.name, composed.problems)
+    # 4.0.26: a layout with a platform hub: its foundation, a collector's mouth, holes, islands
+    loud = []
+    for factory, lay in layouts.items():
+        f = platmod.foundation(lay.entities.values(), cat)
+        if f is None:
+            continue
+        lines.append(f"  platform  {factory}: {f.summary()}")
+        found += [Check(code, f"{factory} {where}", msg) for code, where, msg in f.problems]
+        if f.islands:
+            loud.append(f"!! PLATFORM ISLAND: {len(f.islands)} entit"
+                        f"{'ies' if len(f.islands) != 1 else 'y'} of {factory} on foundation "
+                        "joined to the hub's by no tile; the platform never builds: "
+                        + ", ".join(i[0] for i in f.islands[:6])
+                        + (" ..." if len(f.islands) > 6 else ""))
+        n = sum(1 for code, _w, _m in f.problems if code == "platform-mouth")
+        if n:
+            loud.append(f"!! PLATFORM MOUTH: {n} collector{'s' if n != 1 else ''} of {factory} "
+                        "with foundation where empty space must be: "
+                        + ", ".join(w for code, w, _m in f.problems if code == "platform-mouth"))
+    lines[1:1] = loud
+    run = [(step, c) for step, c in prior] + [("report_checks", c) for c in found]
+    # 90-keep: every limited hand and what it feeds, so a review sees the stock path has the
+    # limit and the path to another maker has none
+    for factory, lay in layouts.items():
+        for k, cond, feeds in circuits.limited_hands(flats[factory], lay, cat):
+            lines.append(f"  limit     {factory} {k}: {cond} -> {feeds}")
+    dead = [c for _step, c in run if c.code == "logistic-out-of-range"]
+    if dead:
+        # Rory 2026-11-22: "logistic logic out of logistic range should be a loud problem"
+        lines.insert(1, f"!! LOGISTIC OUT OF RANGE: {len(dead)} logistic condition"
+                        f"{'s' if len(dead) != 1 else ''} outside every logistic area never "
+                        "fire: " + ", ".join(c.where.split(" ")[-1] for c in dead[:6])
+                        + (" ..." if len(dead) > 6 else ""))
+    codes = {}
+    for _step, c in run:
+        codes[c.code] = codes.get(c.code, 0) + 1
+    lines.append("check lines this run: " + (", ".join(f"{k} {v}" for k, v in sorted(codes.items()))
+                                             or "none"))
+    lines += [f"  {step:<13} {c}" for step, c in run]
+    return Checked(reports, lines, found)
+
+
+def write_layout(layouts, modules, cat, *, root, surface=None, surface_layout=None,
+                 history=None) -> Written:
+    """The layouts written: ``<root>/<module>.fkp`` for each module that has a layout, then
+    ``<root>/<surface>.fkp`` for the surface's own. This is the step whose output is files.
+
+    ``history``: a folder; a file about to change is copied there first (``keep_prior``), or
+    None for no copies. A layout that breaks an invariant is not written: ``fkp.save`` refuses
+    it and its problems are ``malformed`` findings."""
+    files, lines, found = [], [], []
+
+    def write(lay, path, where, kind, count, word):
+        try:
+            if history is not None:
+                keep_prior(path, fkp.dumps(lay, cat), history)
+            fkp.save(lay, path, cat)
+        except fkp.InvariantError as exc:
+            found.extend(_invariant_checks(where, exc.problems))
+            return
+        files.append((path, kind, count))
+        lines.append(f"wrote {os.path.basename(path)}: {count} {word}")
+
+    for m in modules:
+        lay = layouts.get(m.factory)
+        if lay is None:
+            continue
+        write(lay, os.path.join(root, f"{m.module}.fkp"), m.factory, "factory",
+              len(lay.entities), "entities")
+    if surface_layout is not None:
+        write(surface_layout, os.path.join(root, f"{surface.name}.fkp"), surface.name, "surface",
+              len(surface_layout.plots), "plots")
+    return Written(files, lines, found)
