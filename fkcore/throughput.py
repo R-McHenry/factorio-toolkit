@@ -364,7 +364,7 @@ def _plan(prep, prio):
         groups = tuple((g[0], None) if len(g) == 1 else (-1, g) for g in groups)
         by_rank = tuple((g[0], None) if len(g) == 1 else (-1, g) for g in by_rank)
         rows.append((j, flat, admit, groups, out, by_rank))
-    return order, keys, rows
+    return order, keys, rows, pos
 
 
 def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, state=None):
@@ -389,10 +389,15 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
     plans = prep[5]
     if prio not in plans:
         plans[prio] = _plan(prep, prio)
-    order, keys, rows = plans[prio]
+    order, keys, rows, pos = plans[prio]
     n, m = len(order), len(keys)
-    sups = [sup.get(v, 0.0) for v in order]
-    dems = [dem.get(v, 0.0) for v in order]
+    # the few sources and sinks put in by position (5.0: not every node looked up in them)
+    sups, dems = [0.0] * n, [0.0] * n
+    for table, into in ((sup, sups), (dem, dems)):
+        for v, x in table.items():
+            j = pos.get(v)
+            if j is not None:
+                into[j] = x
     caps = [cap.get(v, INF) for v in order] if cap else [INF] * n
     ecaps = [ecap.get(k, INF) for k in keys] if ecap else [INF] * m
     warm = start is not None
@@ -517,8 +522,8 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             break
     if state is not None:
         state["end"] = (offer, acc, accept)
-    return (dict(zip(order, got)), dict(zip(keys, offer)), dict(zip(order, eat)),
-            dict(zip(order, left)), done, residual)
+    # by node in ``order`` (lists: the caller reads them with it), by edge a dict
+    return order, got, dict(zip(keys, offer)), eat, left, done, residual
 
 
 # -- the solve ------------------------------------------------------------------------------------
@@ -569,24 +574,24 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
                 ecap[k] = c * shares.get(at, _NONE).get(item, 1.0)
         key, inputs = (caps_on, item), (sup, dem, cap, ecap)
         if memo is not None and key in memo and memo[key][0] == inputs:
-            got, off, eat, lft, n, res = memo[key][1]
+            nodes, got, off, eat, lft, n, res = memo[key][1]
         else:
             state = {}
             start = memo[key][2] if memo is not None and key in memo else None
-            got, off, eat, lft, n, res = _solve_item(prep, sup, dem, cap, ecap, rounds, tol,
-                                                     prio=caps_on, start=start, state=state)
+            nodes, got, off, eat, lft, n, res = _solve_item(
+                prep, sup, dem, cap, ecap, rounds, tol, prio=caps_on, start=start, state=state)
             if memo is not None:
-                memo[key] = (inputs, (got, off, eat, lft, n, res), state["end"])
-        for v, x in got.items():
+                memo[key] = (inputs, (nodes, got, off, eat, lft, n, res), state["end"])
+        for v, x in zip(nodes, got):
             if x > EPS:
                 flow.setdefault(v, {})[item] = x
         for k, x in off.items():
             if x > EPS:
                 edge.setdefault(k, {})[item] = x
-        for v, x in eat.items():
+        for v, x in zip(nodes, eat):
             if x > EPS:
                 ate.setdefault(v, {})[item] = x
-        for v, x in lft.items():
+        for v, x in zip(nodes, lft):
             if x > EPS:
                 left.setdefault(v, {})[item] = x
         worst, most = max(worst, res), max(most, n)
