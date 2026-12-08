@@ -808,6 +808,9 @@ def window(e, ticks=None, warm=None):
     1%), unless the caller gives ticks."""
     asks = [a["rate"] for a in e.consumers().values() if a.get("rate")]
     secs = max(60, math.ceil(100 / min(asks))) if asks else 60
+    if warm is None and e.build.get("warm_s"):
+        warm = int(e.build["warm_s"] * 60)    # a fixed warm found for the entry (until settle
+                                              # settles machine designs)
     return (ticks or secs * 60), (warm if warm is not None else "settle")
 
 

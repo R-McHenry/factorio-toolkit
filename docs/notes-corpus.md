@@ -109,7 +109,8 @@ The same nine on the router branch (`claude/router50-finish` at `e71bf7c`, `--to
 first round the judge meets (`--round N`, `--all-rounds`, `--oracle`); an entry's `build.json`
 keeps only bounds, keep-outs, force and warm. Main takes only `m2m`, so its rounds 3 and 4 are its
 round 2 (`=r2` in the table). `corpus/BASELINE.md` (`corpus.py baseline --branch
-..outer50-finish --out corpus/BASELINE.md`, 6 min 21 s) has every non-bay entry by both
+..
+outer50-finish --out corpus/BASELINE.md`, 6 min 21 s) has every non-bay entry by both
 routers. Main's row reads toolkit `b7ab586`: this branch's checkout, whose `fkcore` is main's
 `971f768` plus `oracle.py` only.
 
@@ -279,6 +280,34 @@ drivers free, consumers capped, `warm="settle"` with 60 s windows up to 2 game h
 admitted. Two meet their asks but never settle (redchain 8.333, puchain 2.25); the others are
 short where the judge already said so (yel, rf, pm agree within 5%), so for these chains the
 judge and the game agree except at PU (fault 6). Wall time 17 min for the ten.
+
+**Fixed warm until `settle` settles machine designs:** 60 s windows read one after another at
+research all: redchain's `red` reads 8.333 from window 2 to window 40, puchain's `chips` 2.25 from
+window 3 to window 45. Warm 5x that (600 s, 900 s) is `warm_s` in their `build.json`; both are
+**admitted** at it (`admitted.json`: warm 36,000 and 54,000 ticks, research all). Re-admit on
+`settle` when it settles them.
+
+**Short chains: design or route (the lead's question).** The rate model's full-speed output of
+each chain's last machines (`rates.solve` on `rates.open_ports(flat)`: modules and beacons as the
+source writes them, unlimited inputs) against the ask:
+
+| Entry | Ask | Last machines at full speed | Oracle | Reading |
+|---|---|---|---|---|
+| chain-yelchain | 8.333 | 14 assemblers, 6.439 | 6.53 | design-bound: the machines cannot make the ask |
+| chain-rfchain | 2.25 | 6, 0.960 | 0.87 | design-bound |
+| chain-pmchain | 1.10 | 5, 1.019 | 0.74 | design-bound at the last stage (7% short); a further 0.28 lost below it, not classified |
+| chain-purchain | 2.083 | 4, 1.785 | 1.15 | design-bound at the last stage; a further 0.64 lost below it, not classified |
+| chain-grnchain | 8.333 | 14, 7.513 | 7.25 | design-bound |
+| chain-bluchain | 4.167 | 12, 3.199 | 0.00 (port unfed) | design-bound, and waits on the sulfur port |
+| mod-engmod | 1.68 + 1.68 | 9, 2.834 for both ports | 1.47 + 1.22 | design-bound (2.83 of 3.36) |
+| mod-redmod | 2.52 + 2.52 | 10, 5.282 | r_a met, r_b 2.07 | not design-bound: the split between `r_a` and `r_b` is uneven (route) |
+| chain-redchain, chain-puchain | 8.333, 2.25 | 8.804, 2.588 | met | admitted |
+
+The plan's rates come from the 1000 SPM target; these chains were built smaller (the lab measured
+several of them short, MEGABASE-PLAN section 3). A design-bound entry fails C2 at any routing. The
+asks are left as the plan states them (C4); whether such an entry stays a candidate with more
+machines, or leaves the corpus, is the lead's and Rory's call. The same reading applies to their
+bays (two chains each).
 
 **Oracle findings for the oracle agent (not patched here):**
 - **`settle` never settles a machine design.** It compares every row, and a machine row

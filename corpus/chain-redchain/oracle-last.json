@@ -36,7 +36,7 @@
    "end": "redchain/cu/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.18214285714286121,
    "connected": true,
    "oracle_end": "redchain/cu/2/f/m0"
   },
@@ -44,7 +44,7 @@
    "end": "redchain/cu/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.4,
+   "got": 0.2,
    "connected": null,
    "oracle_end": "redchain/cu/2/f/m0"
   },
@@ -52,7 +52,7 @@
    "end": "redchain/cu/3/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.8827284226190386,
+   "got": 1.88272842261905,
    "connected": true,
    "oracle_end": "redchain/cu/3/f/m0"
   },
@@ -60,7 +60,7 @@
    "end": "redchain/cu/3/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "redchain/cu/3/f/m0"
   },
@@ -68,7 +68,7 @@
    "end": "redchain/cu/4/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.882728422619069,
+   "got": 1.8827284226190462,
    "connected": true,
    "oracle_end": "redchain/cu/4/f/m0"
   },
@@ -84,7 +84,7 @@
    "end": "redchain/cu/5/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.750830357142877,
+   "got": 1.7657113095238097,
    "connected": true,
    "oracle_end": "redchain/cu/5/f/m0"
   },
@@ -100,7 +100,7 @@
    "end": "redchain/cu_in",
    "item": "copper-ore",
    "asked": null,
-   "got": 6.066666666666666,
+   "got": 5.6,
    "connected": null,
    "oracle_end": "redchain/cu_in"
   },
@@ -108,7 +108,7 @@
    "end": "redchain/fe_in",
    "item": "iron-ore",
    "asked": null,
-   "got": 9.366666666666667,
+   "got": 9.55,
    "connected": null,
    "oracle_end": "redchain/fe_in"
   },
@@ -148,7 +148,7 @@
    "end": "redchain/fea/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.2346139620535723,
+   "got": 1.234923668154757,
    "connected": true,
    "oracle_end": "redchain/fea/2/f/m0"
   },
@@ -164,7 +164,7 @@
    "end": "redchain/fea/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.867847470238121,
+   "got": 1.8678474702380943,
    "connected": true,
    "oracle_end": "redchain/fea/3/f/m0"
   },
@@ -180,7 +180,7 @@
    "end": "redchain/fea/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6324404761905802,
+   "got": 1.617559523809526,
    "connected": true,
    "oracle_end": "redchain/fea/4/f/m0"
   },
@@ -188,7 +188,7 @@
    "end": "redchain/fea/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8333333333333333,
+   "got": 1.8166666666666667,
    "connected": null,
    "oracle_end": "redchain/fea/4/f/m0"
   },
@@ -228,7 +228,7 @@
    "end": "redchain/feb/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.1325590680803543,
+   "got": 1.2167455859375045,
    "connected": true,
    "oracle_end": "redchain/feb/2/f/m0"
   },
@@ -236,7 +236,7 @@
    "end": "redchain/feb/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.2666666666666666,
+   "got": 1.3666666666666667,
    "connected": null,
    "oracle_end": "redchain/feb/2/f/m0"
   },
@@ -244,7 +244,7 @@
    "end": "redchain/feb/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.882728422619069,
+   "got": 1.8678474702380943,
    "connected": true,
    "oracle_end": "redchain/feb/3/f/m0"
   },
@@ -260,7 +260,7 @@
    "end": "redchain/feb/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7508303571428465,
+   "got": 1.7508303571428618,
    "connected": true,
    "oracle_end": "redchain/feb/4/f/m0"
   },
@@ -268,7 +268,7 @@
    "end": "redchain/feb/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.95,
+   "got": 1.9666666666666666,
    "connected": null,
    "oracle_end": "redchain/feb/4/f/m0"
   },
@@ -284,7 +284,7 @@
    "end": "redchain/s1/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.3698924731182462,
+   "got": 1.1361729569892456,
    "connected": true,
    "oracle_end": "redchain/s1/0/g/m0"
   },
@@ -292,7 +292,7 @@
    "end": "redchain/s1/0/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.8333333333333334,
+   "got": 0.7,
    "connected": null,
    "oracle_end": "redchain/s1/0/g/m0"
   },
@@ -300,7 +300,7 @@
    "end": "redchain/s1/0/p1/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.7002080645161338,
+   "got": 0.700208064516129,
    "connected": true,
    "oracle_end": "redchain/s1/0/p1/m0"
   },
@@ -308,7 +308,7 @@
    "end": "redchain/s1/0/p1/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.7002080645161338,
+   "got": 0.700208064516129,
    "connected": true,
    "oracle_end": "redchain/s1/0/p1/m0"
   },
@@ -324,7 +324,7 @@
    "end": "redchain/s1/0/p2/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.2653763440860227,
+   "got": 0.001870967741935677,
    "connected": true,
    "oracle_end": "redchain/s1/0/p2/m0"
   },
@@ -332,7 +332,7 @@
    "end": "redchain/s1/0/p2/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.2653763440860227,
+   "got": 0.001870967741935677,
    "connected": true,
    "oracle_end": "redchain/s1/0/p2/m0"
   },
@@ -340,7 +340,7 @@
    "end": "redchain/s1/0/p2/m0",
    "item": "automation-science-pack",
    "asked": null,
-   "got": 0.3333333333333333,
+   "got": 0.0,
    "connected": null,
    "oracle_end": "redchain/s1/0/p2/m0"
   },
@@ -354,81 +354,81 @@
   },
   {
    "end": "redchain/s1/1/g/m0",
-   "item": "iron-gear-wheel",
-   "asked": null,
-   "got": 1.35,
-   "connected": null,
-   "oracle_end": "redchain/s1/1/g/m0"
-  },
-  {
-   "end": "redchain/s1/1/p1/m0",
-   "item": "copper-plate",
-   "asked": null,
-   "got": 0.7002080645161338,
-   "connected": true,
-   "oracle_end": "redchain/s1/1/p1/m0"
-  },
-  {
-   "end": "redchain/s1/1/p1/m0",
-   "item": "iron-gear-wheel",
-   "asked": null,
-   "got": 0.7002080645161338,
-   "connected": true,
-   "oracle_end": "redchain/s1/1/p1/m0"
-  },
-  {
-   "end": "redchain/s1/1/p1/m0",
-   "item": "automation-science-pack",
-   "asked": null,
-   "got": 0.8666666666666667,
-   "connected": null,
-   "oracle_end": "redchain/s1/1/p1/m0"
-  },
-  {
-   "end": "redchain/s1/1/p2/m0",
-   "item": "copper-plate",
-   "asked": null,
-   "got": 0.7002080645161186,
-   "connected": true,
-   "oracle_end": "redchain/s1/1/p2/m0"
-  },
-  {
-   "end": "redchain/s1/1/p2/m0",
-   "item": "iron-gear-wheel",
-   "asked": null,
-   "got": 0.7002080645161186,
-   "connected": true,
-   "oracle_end": "redchain/s1/1/p2/m0"
-  },
-  {
-   "end": "redchain/s1/1/p2/m0",
-   "item": "automation-science-pack",
-   "asked": null,
-   "got": 0.8666666666666667,
-   "connected": null,
-   "oracle_end": "redchain/s1/1/p2/m0"
-  },
-  {
-   "end": "redchain/s1/2/g/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 2.2,
-   "connected": true,
-   "oracle_end": "redchain/s1/2/g/m0"
-  },
-  {
-   "end": "redchain/s1/2/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
    "got": 1.3666666666666667,
    "connected": null,
+   "oracle_end": "redchain/s1/1/g/m0"
+  },
+  {
+   "end": "redchain/s1/1/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.7002080645161299,
+   "connected": true,
+   "oracle_end": "redchain/s1/1/p1/m0"
+  },
+  {
+   "end": "redchain/s1/1/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.7002080645161299,
+   "connected": true,
+   "oracle_end": "redchain/s1/1/p1/m0"
+  },
+  {
+   "end": "redchain/s1/1/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8833333333333333,
+   "connected": null,
+   "oracle_end": "redchain/s1/1/p1/m0"
+  },
+  {
+   "end": "redchain/s1/1/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.7002080645161299,
+   "connected": true,
+   "oracle_end": "redchain/s1/1/p2/m0"
+  },
+  {
+   "end": "redchain/s1/1/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.7002080645161299,
+   "connected": true,
+   "oracle_end": "redchain/s1/1/p2/m0"
+  },
+  {
+   "end": "redchain/s1/1/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8666666666666667,
+   "connected": null,
+   "oracle_end": "redchain/s1/1/p2/m0"
+  },
+  {
+   "end": "redchain/s1/2/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9999999999999962,
+   "connected": true,
+   "oracle_end": "redchain/s1/2/g/m0"
+  },
+  {
+   "end": "redchain/s1/2/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.25,
+   "connected": null,
    "oracle_end": "redchain/s1/2/g/m0"
   },
   {
    "end": "redchain/s1/2/p1/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.5999999999999849,
+   "got": 0.5999999999999991,
    "connected": true,
    "oracle_end": "redchain/s1/2/p1/m0"
   },
@@ -436,7 +436,7 @@
    "end": "redchain/s1/2/p1/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.5999999999999849,
+   "got": 0.5999999999999991,
    "connected": true,
    "oracle_end": "redchain/s1/2/p1/m0"
   },
@@ -444,7 +444,7 @@
    "end": "redchain/s1/2/p1/m0",
    "item": "automation-science-pack",
    "asked": null,
-   "got": 0.7333333333333333,
+   "got": 0.75,
    "connected": null,
    "oracle_end": "redchain/s1/2/p1/m0"
   },
@@ -452,7 +452,7 @@
    "end": "redchain/s1/2/p2/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.7002080645161186,
+   "got": 0.700208064516129,
    "connected": true,
    "oracle_end": "redchain/s1/2/p2/m0"
   },
@@ -460,7 +460,7 @@
    "end": "redchain/s1/2/p2/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.7002080645161186,
+   "got": 0.700208064516129,
    "connected": true,
    "oracle_end": "redchain/s1/2/p2/m0"
   },
@@ -484,7 +484,7 @@
    "end": "redchain/s2/0/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 1.0,
+   "got": 0.9833333333333333,
    "connected": null,
    "oracle_end": "redchain/s2/0/g/m0"
   },
@@ -492,7 +492,7 @@
    "end": "redchain/s2/0/p1/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.5480016129032265,
+   "got": 0.5345607526881726,
    "connected": true,
    "oracle_end": "redchain/s2/0/p1/m0"
   },
@@ -500,7 +500,7 @@
    "end": "redchain/s2/0/p1/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.5480016129032265,
+   "got": 0.5345607526881726,
    "connected": true,
    "oracle_end": "redchain/s2/0/p1/m0"
   },
@@ -508,7 +508,7 @@
    "end": "redchain/s2/0/p1/m0",
    "item": "automation-science-pack",
    "asked": null,
-   "got": 0.6833333333333333,
+   "got": 0.65,
    "connected": null,
    "oracle_end": "redchain/s2/0/p1/m0"
   },
@@ -516,7 +516,7 @@
    "end": "redchain/s2/0/p2/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.4669634408602178,
+   "got": 0.4669634408602159,
    "connected": true,
    "oracle_end": "redchain/s2/0/p2/m0"
   },
@@ -524,7 +524,7 @@
    "end": "redchain/s2/0/p2/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.4669634408602178,
+   "got": 0.4669634408602159,
    "connected": true,
    "oracle_end": "redchain/s2/0/p2/m0"
   },
@@ -540,7 +540,7 @@
    "end": "redchain/s2/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8,
+   "got": 1.7999999999999963,
    "connected": true,
    "oracle_end": "redchain/s2/1/g/m0"
   },
@@ -556,7 +556,7 @@
    "end": "redchain/s2/1/p1/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.5345607526881698,
+   "got": 0.5345607526881726,
    "connected": true,
    "oracle_end": "redchain/s2/1/p1/m0"
   },
@@ -564,7 +564,7 @@
    "end": "redchain/s2/1/p1/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.5345607526881698,
+   "got": 0.5345607526881726,
    "connected": true,
    "oracle_end": "redchain/s2/1/p1/m0"
   },
@@ -580,7 +580,7 @@
    "end": "redchain/s2/1/p2/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.5480016129032265,
+   "got": 0.5345607526881726,
    "connected": true,
    "oracle_end": "redchain/s2/1/p2/m0"
   },
@@ -588,7 +588,7 @@
    "end": "redchain/s2/1/p2/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.5480016129032265,
+   "got": 0.5345607526881726,
    "connected": true,
    "oracle_end": "redchain/s2/1/p2/m0"
   },
@@ -596,7 +596,7 @@
    "end": "redchain/s2/1/p2/m0",
    "item": "automation-science-pack",
    "asked": null,
-   "got": 0.6833333333333333,
+   "got": 0.6666666666666666,
    "connected": null,
    "oracle_end": "redchain/s2/1/p2/m0"
   },
@@ -604,7 +604,7 @@
    "end": "redchain/s2/2/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.3963480913978552,
+   "got": 1.6,
    "connected": true,
    "oracle_end": "redchain/s2/2/g/m0"
   },
@@ -612,7 +612,7 @@
    "end": "redchain/s2/2/g/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.8666666666666667,
+   "got": 0.9833333333333333,
    "connected": null,
    "oracle_end": "redchain/s2/2/g/m0"
   },
@@ -620,7 +620,7 @@
    "end": "redchain/s2/2/p1/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.46696344086021024,
+   "got": 0.46696344086021496,
    "connected": true,
    "oracle_end": "redchain/s2/2/p1/m0"
   },
@@ -628,7 +628,7 @@
    "end": "redchain/s2/2/p1/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.46696344086021024,
+   "got": 0.46696344086021496,
    "connected": true,
    "oracle_end": "redchain/s2/2/p1/m0"
   },
@@ -644,7 +644,7 @@
    "end": "redchain/s2/2/p2/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.5480016129032189,
+   "got": 0.5345607526881726,
    "connected": true,
    "oracle_end": "redchain/s2/2/p2/m0"
   },
@@ -652,7 +652,7 @@
    "end": "redchain/s2/2/p2/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.5480016129032189,
+   "got": 0.5345607526881726,
    "connected": true,
    "oracle_end": "redchain/s2/2/p2/m0"
   },
@@ -660,20 +660,20 @@
    "end": "redchain/s2/2/p2/m0",
    "item": "automation-science-pack",
    "asked": null,
-   "got": 0.6833333333333333,
+   "got": 0.6666666666666666,
    "connected": null,
    "oracle_end": "redchain/s2/2/p2/m0"
   }
  ],
  "ticks": 3600,
- "warm": "settle",
- "windows": 120,
- "settled": false,
- "start": 429000,
+ "warm": 36000,
+ "windows": 1,
+ "settled": null,
+ "start": 36600,
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
- "passed": false,
+ "passed": true,
  "layout_sha256": "390dd46ded18dddfb5007fbded78137744cfdaa02e1efde509fe0c2d54d6a533",
- "date": "2026-12-07T23:48:05"
+ "date": "2026-12-08T00:06:00"
 }

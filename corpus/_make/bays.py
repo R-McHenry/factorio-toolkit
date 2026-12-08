@@ -337,6 +337,10 @@ def make(name, spec):
     with open(os.path.join(d, "asks.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(asks, fh, indent=1)
         fh.write("\n")
+    kept = {}
+    if os.path.exists(os.path.join(d, "build.json")):          # a warm found for the entry stays
+        old = json.load(open(os.path.join(d, "build.json"), encoding="utf-8"))
+        kept = {k: old[k] for k in ("warm_s", "warm_note") if k in old}
     with open(os.path.join(d, "build.json"), "w", encoding="utf-8", newline="\n") as fh:
         force = json.load(open(os.path.join(lab, "out", "force.json"), encoding="utf-8"))
         json.dump({"route": {}, "force": {"hand": force["hand"], "bulk_hand": force["bulk_hand"],
@@ -344,7 +348,8 @@ def make(name, spec):
                    "note": "the lab built it with lab.build.fkb (hands maximize, tier "
                    "maximize, express belts, bulk inserters) on a force with inserter capacity "
                    "researched (force: the lab's out/force.json; the oracle's force needs the "
-                   "same hand sizes); corpus.py route runs only the route step at its defaults"}, fh, indent=1)
+                   "same hand sizes); the effort is the round's (corpus/ROUNDS.json)", **kept},
+                  fh, indent=1)
         fh.write("\n")
     import datetime
     stamp = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(lab, "lab_feed.fkp")))
