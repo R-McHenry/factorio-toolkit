@@ -35,10 +35,10 @@ def opts(flow):
     return handopts.options(flow, RATES, PRICES, room={1: 6, 2: 6})
 
 
-def tapped(flow, far_last=True, ask=None):
+def tapped(flow, far_last=True):
     job = ls.LaneJob(["a"], starts={A: [((8, ROW), E, (A, A))]},
                      goals=[ls.Tap("m", MACHINE, {A}, options=opts(flow), prices=PRICES,
-                                   rates=RATES, flow=flow, ask=ask)],
+                                   rates=RATES, flow=flow)],
                      far_last=far_last, no_stub=True)
     res = ls.route(grid(WALL | machine_tiles()), job)
     return job, res
@@ -59,18 +59,6 @@ class TapTest(unittest.TestCase):
         self.assertTrue(all(s[1] == ROW for s in t.own()), t.own())
         # and it carries what the machine asks
         self.assertGreaterEqual(job.goals[0].carried(job.goals[0].have(t)), 0.9)
-
-    def test_a_makers_ask_decides_where_its_hands_are_not_sized(self):
-        # a mall's maker: one hand of any kind (no flow), and the rate model's figure says
-        # whether a long one carries it
-        job, res = tapped(None, ask=0.3)
-        self.assertEqual(res.problems, [])
-        self.assertTrue(job.goals[0].far_now())
-        self.assertEqual(names(res.trees[A]), ["long-handed-inserter"])
-        job, res = tapped(None, ask=2.0)
-        self.assertEqual(res.problems, [])
-        self.assertFalse(job.goals[0].far_now())
-        self.assertEqual(names(res.trees[A]), ["fast-inserter"])
 
     def test_an_ask_nobody_knows_keeps_the_short_hands_first(self):
         job, res = tapped(None)
@@ -103,8 +91,8 @@ class TapTest(unittest.TestCase):
 
 
 class PutTest(unittest.TestCase):
-    def offers(self, flow, ask=None, more=()):
-        put = ls.Put(opts(flow), PRICES, RATES, flow, ask=ask)
+    def offers(self, flow, more=()):
+        put = ls.Put(opts(flow), PRICES, RATES, flow)
         job = ls.LaneJob(["a"], sources={A: [("s", MACHINE)]},
                          goals=[ls.Fixed("g0", (19, ROW), E, (ls.ANY, ls.ANY), nets={A})],
                          puts={"s": put}, no_stub=True)
@@ -152,16 +140,9 @@ class PutTest(unittest.TestCase):
         self.assertEqual(t.short, {})
         self.assertTrue(put.done(ls._puts_of(t, "s")))
 
-    def test_a_source_that_puts_out_more_than_a_long_hand_carries(self):
-        # mall's iron chest: no flow its hands are sized by, 2/s by the model
-        job, put, res = self.offers(None, ask=2.0)
-        self.assertFalse(put.far_now())
-        self.assertEqual(res.problems, [])
-        self.assertEqual([d[1] for d in res.trees[A].drops], ["fast-inserter"])
-
 
 class AskTest(unittest.TestCase):
-    """``route._end_ask`` and the mall rows of ``route._sizing`` on the mall example."""
+    """The mall example's iron chest, sized by the rate model like any end (no mall rule)."""
 
     def test_the_mall_example_serves_its_source_with_a_hand_that_carries_it(self):
         import contextlib

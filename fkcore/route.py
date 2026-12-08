@@ -1147,7 +1147,7 @@ def _own_names(net=None, *, ctx):
 def _end_options(cat, net, key, side, rect=None, *, ctx):
     """The hand options of machine ``key``'s end of ``net`` (``side`` "in": it takes from the
     net, "out": it puts onto it): ``handopts.options`` of the flow the design asks there
-    (``ctx.need``; a mall machine has none and gets one hand of any kind), the rates and prices of
+    (``ctx.need``; an end with none gets one hand of any kind), the rates and prices of
     every inserter type the force has (``_hand_rates``), and the room of the machine's two
     rings (``rect``). -> ([Option] cheapest first, rates, prices, flow), the rates and prices of
     the types no other type beats (``handopts``: of two of one reach, the one that moves as
@@ -1186,19 +1186,6 @@ def _end_options(cat, net, key, side, rect=None, *, ctx):
     return opts, rates, weighted, flow
 
 
-def _end_ask(net, key, side, flow=None, *, ctx):
-    """What machine ``key``'s end of ``net`` is asked for the one question a hand's reach
-    turns on (the finish's target 3): ``flow`` where the design sizes the end (``ctx.need``),
-    else the rate model's figure for a mall's maker (``ctx.ask``: its hands are not sized by
-    it, one hand each, but a long hand that carries less than it leaves the machine short);
-    None where the model has no figure."""
-    if flow is not None:
-        return flow
-    rows = [ctx.ask[(n, key, side)] for n in fkpmod.net_names(net) or [net]
-            if (n, key, side) in ctx.ask]
-    return sum(rows) if rows else None
-
-
 def _far_now(opts, rates, ask):
     """Is the machine end one a long hand alone serves (``lanesearch.Tap.far_now``): one long
     hand is an option of its, and it carries the ask."""
@@ -1219,7 +1206,7 @@ def _options_part(cat, net, key, side, rect, *, ctx):
     if flow is None or (opts and all(o.count == 1 for o in opts)
                         and {n for o in opts for n, _c in o.hands} == set(rates)):
         # (target 3) one hand whatever it is: named only where a long hand is priced at once
-        far = _far_now(opts, rates, _end_ask(net, key, side, flow, ctx=ctx))
+        far = _far_now(opts, rates, flow)
         return (side, "far") if far else None
     read = not opts or (side == "out" and flow > _lane_cap(cat) + 1e-9)
     return (side, [o.hands for o in opts], round(flow, 6) if read else None)
@@ -1246,15 +1233,15 @@ def _sizing_hand(cat, *, ctx):
     return max(rungs, key=lambda h: (rate[h], -rungs.index(h)))
 
 
-def _sizing(flat, cat, *, ctx, of_mall=False):
+def _sizing(flat, cat, *, ctx):
     """What flows through every machine's side of a belt net as the design asks, and what one
     hand carries: ({(net, machine, "in" | "out"): items/s}, the sizing hand's take in items/s)
     for ``ctx.need`` and ``ctx.hand_rate``. A consumer's take is its need at the utilisation the
     rate model solves (``routed.sizing_model``); a chest at a net's end takes its share of what
-    reaches the sinks; a driver puts on what it makes. A mall's makers (``_mall_makers``) and
-    fluids are left out: one hand each. ({}, 0.0) where the force has no hand to size by.
-    ``of_mall``: the rows of the mall's makers alone, at the utilisation of the design's own
-    model (``RouteCtx.ask``)."""
+    reaches the sinks; a driver puts on what it makes. Every machine alike (12-07, Rory: no
+    mall rule; a designer who wants a slow mall writes rate= on its chests, and the model
+    carries it back to the makers); fluids are left out. ({}, 0.0) where the force has no hand
+    to size by."""
     from . import lanes as lanesmod
     from . import routed as routedmod
     best = _sizing_hand(cat, ctx=ctx)
@@ -1264,19 +1251,12 @@ def _sizing(flat, cat, *, ctx, of_mall=False):
     if not take or not put:
         return {}, 0.0
     model = routedmod.sizing_model(flat, ctx.model)
-    if of_mall:
-        # what the design's own model runs a mall's makers at (the judge's asks,
-        # ``routed.required``), not the unbounded solve hands are sized by: sized at full
-        # speed the compact mall's assembler-maker asks 9 iron/s (``_mall_makers``)
-        from . import rates as ratesmod
-        model = ctx.model if ctx.model is not None else ratesmod.solve(flat)
-    mall = _mall_makers(flat, cat)
     need = {}
     for name, net in flat.nets.items():
         want = {}
         for key, item in net.consumers:
             m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item) or (key in mall) != of_mall:
+            if m is None or cat.is_fluid(item):
                 continue
             r = m.needs.get(item, 0.0) * model.util.get(key, 1.0)
             if not r and m.sink:         # a chest at a net's end: its share of what reaches sinks
@@ -1289,7 +1269,7 @@ def _sizing(flat, cat, *, ctx, of_mall=False):
                 want[(key, "in")] = want.get((key, "in"), 0.0) + r
         for key, item in net.drivers:
             m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item) or (key in mall) != of_mall:
+            if m is None or cat.is_fluid(item):
                 continue
             r = m.makes.get(item, 0.0)
             if r >= INF_RATE:
@@ -1331,51 +1311,6 @@ def _over_asks(flat, cat, model):
             if r > 1e-9:
                 out[(name, key)] = out.get((name, key), 0.0) + r
     return out
-
-
-def _mall_makers(flat, cat=None):
-    """A mall's chests and machines (3.9.5): a mall chest (no rate=, holding several products, or
-    3.9.6 only things you build with: items the catalog places as an entity, a belt, an inserter,
-    a machine, a pipe), and the machines whose every product goes only to one or to other such
-    machines. A mall runs as fast as its chests empty, one hand's worth (``_flow``), not at its
-    makers' nominal rates, and Rory's malls have one inserter on every link between makers
-    (compact 2026-10-21, early 2026-10-20): their links keep one hand. Sized at full speed, the
-    compact mall's assembler-maker asked for 9 iron/s and the layout grew a third. A line into a
-    chest of one intermediate (cable, plates) is no mall, and is sized."""
-    takes = {}
-    for net in flat.nets.values():
-        for c, item in net.consumers:
-            takes.setdefault(c, set()).add(item)
-    drives = {}
-    for name, net in flat.nets.items():
-        for k, _i in net.drivers:
-            drives.setdefault(k, set()).add(name)
-
-    def stored(c, mall):
-        cm = flat.machines.get(c)
-        if cm is None or cm.extra.get("port"):
-            return False                  # a port or a bus: a whole belt end
-        if c in mall:
-            return True
-        got = takes.get(c, ())
-        if not cm.sink or cm.drain is not None or cm.needs or not got:
-            return False
-        return len(got) > 1 or (cat is not None and all(cat.has_entity(i) for i in got))
-
-    # the mall chests themselves: one hand's worth goes in (``_flow``)
-    mall = {c for c in takes if stored(c, set())}
-    changed = True
-    while changed:
-        changed = False
-        for k, names in drives.items():
-            if k in mall or k not in flat.machines:
-                continue
-            if all(flat.nets[n].consumers and all(stored(c, mall)
-                                                  for c, _i in flat.nets[n].consumers)
-                   for n in names):
-                mall.add(k)
-                changed = True
-    return mall
 
 
 def _thru(flat, cat, model=None):
@@ -4494,7 +4429,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # build where two are its whole answer, 30 of z2_35's 34 s; review, empirical[5])
     ctx.model = ratesmod.solve(flat)
     ctx.need, ctx.hand_rate = _sizing(flat, cat, ctx=ctx)
-    ctx.ask = _sizing(flat, cat, ctx=ctx, of_mall=True)[0]
     ctx.over = _over_asks(flat, cat, ctx.model)
     ctx.thru = _thru(flat, cat, ctx.model)
     js = jobs(flat, lay, cat, ctx=ctx)

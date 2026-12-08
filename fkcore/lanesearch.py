@@ -193,8 +193,7 @@ class Tap:
     the machine's perimeter, so every hand that fits is laid."""
 
     def __init__(self, name, rect, nets, k=1, inserters=("inserter", "long-handed-inserter"),
-                 reject=(), need=None, options=None, prices=None, rates=None, flow=None,
-                 ask=None):
+                 reject=(), need=None, options=None, prices=None, rates=None, flow=None):
         self.name, self.rect, self.nets, self.k = name, tuple(rect), frozenset(nets), int(k)
         self.inserters, self.reject = tuple(inserters), frozenset(reject)
         #: lanes the tapped tile must hold, as a Fixed goal's (a wide net's taps want it on
@@ -202,9 +201,6 @@ class Tap:
         self.need = None if need is None else tuple(need)
         self.options = None if options is None else list(options)
         self.prices, self.rates, self.flow = dict(prices or {}), dict(rates or {}), flow
-        #: what the machine asks where the options are not sized by it (a mall's maker: one
-        #: hand of any kind, ``route._end_ask``); the flow where they are
-        self.ask = flow if ask is None else ask
         if self.options is not None:
             names = [n for o in self.options for n, _c in o.hands] or list(self.inserters)
             # the short hands first: a tile that takes either gets the short one
@@ -309,14 +305,14 @@ class Tap:
             armsmod.REACH.get(t, 1) == 2 for t in self.inserters)
 
     def far_now(self):
-        """Is one long hand alone an option, and does it carry what the machine asks (``ask``:
-        its flow, or the rate model's figure for a mall's maker)? Then the long hand is priced
+        """Is one long hand alone an option, and does it carry what the machine asks (its
+        flow)? Then the long hand is priced
         against the short one and the belts a short one would cost in one search, whatever
         ``LaneJob.far_last`` says: short hands first is for the machine a long hand would
         leave short, and for one whose ask is not known."""
         if self._far_now is None:
             self._far_now = self.options is not None and _one_long(
-                self.options, self.rates, self.ask)
+                self.options, self.rates, self.flow)
         return self._far_now
 
     def want(self, have, far=True):
@@ -427,10 +423,9 @@ class Put:
     more are laid, one a join, until an option is whole, and one that does not fit is a
     shortfall of the route, not a failure."""
 
-    def __init__(self, options, prices=None, rates=None, flow=None, ask=None):
+    def __init__(self, options, prices=None, rates=None, flow=None):
         self.options = list(options)
         self.prices, self.rates, self.flow = dict(prices or {}), dict(rates or {}), flow
-        self.ask = flow if ask is None else ask       # as ``Tap.ask``
 
     def price(self, name):
         return float(self.prices.get(name, 1.0))
@@ -449,7 +444,7 @@ class Put:
         the belts that one would need. A set is taken whole: where its other hands do not
         fit, the net is routed again with this machine's short hands first
         (``_route_tree``'s ``short``)."""
-        return _long_set(self.options, self.rates, self.ask)
+        return _long_set(self.options, self.rates, self.flow)
 
     def long_part(self, have):
         """Is ``have`` {hand: count} a set of long hands that is not yet a whole option: the

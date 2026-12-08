@@ -222,24 +222,24 @@ net fe: q -> c
         self.assertEqual(thin2, [])
 
 
-class MallTest(_Fresh):
-    def test_a_malls_links_keep_one_hand(self):
-        # Rory's compact mall (2026-10-21): one inserter on every link between makers. Its makers
-        # feed only the mall chest (no rate=, several products), so nothing in it is sized
+class NoMallRuleTest(_Fresh):
+    def test_a_malls_makers_are_sized_like_any_machine(self):
+        # 12-07 (Rory): no mall rule. The compact mall's makers feed one chest of several
+        # products; 3.9.5 left them out of the sizing (one hand each) while the judge asked the
+        # feed chest's rate= of them. Every end is sized by the rate model now
         import os
         from fkcore.elaborate import elaborate_file
         path = os.path.join(os.path.dirname(__file__), "..", "agent", "docs", "examples",
                             "compact-mall.fk")
         flat = elaborate_file(path, CAT)
-        mall = route._mall_makers(flat, CAT)
-        lay = expand.expand_factory(flat, CAT)[0]
-        r = route.route_layout(flat, lay, CAT)
-        self.assertGreater(len(mall), 20)
-        self.assertEqual({k: v for k, v in r.sizing["need"].items() if k[1] in mall}, {})
-
-    def test_a_line_into_a_chest_of_one_item_is_no_mall(self):
-        flat, _lay = placed(CAB)
-        self.assertEqual(route._mall_makers(flat, CAT), set())
+        ctx = route.route_ctx(CAT)
+        need, _hand = route._sizing(flat, CAT, ctx=ctx)
+        makers = {k for n in flat.nets.values() for k, _i in n.drivers
+                  if k in flat.machines and not flat.machines[k].source}
+        sized = {k for (_n, k, _s) in need}
+        self.assertGreater(len(makers), 20)
+        self.assertEqual(makers - sized, set())
+        self.assertFalse(hasattr(route, "_mall_makers"))
 
 
 class ThinCheckTest(_Fresh):

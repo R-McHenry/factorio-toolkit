@@ -135,10 +135,6 @@ class RouteCtx:
     arms: object = None
     need: dict = field(default_factory=dict)
     hand_rate: float = 0.0
-    #: the finish's target 3: ``need``'s rows for a mall's makers and chests (which ``need``
-    #: leaves out: one hand each), from the same rate model. Read for one thing: whether a
-    #: long hand carries what the machine's end asks (``route._end_ask``)
-    ask: dict = field(default_factory=dict)
     #: the design's own rate model (``rates.solve``): what the climb's judge asks of every
     #: machine (``flowcut.judge_unit``), and so a part of the compile key (``route._asks_part``)
     model: object = None
