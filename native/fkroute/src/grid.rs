@@ -16,6 +16,7 @@ pub struct NativeGrid {
     pub(crate) spans: [FxHashSet<T>; 2],
     pub(crate) bbox: Option<(i64, i64, i64, i64)>,
     dense: OnceLock<Vec<bool>>, // a bounded grid's blocked tiles as a bitmap over its box
+    soft_dense: OnceLock<Vec<f64>>, // 0.5.13: a bounded grid's ``soft`` over its box (0.0 elsewhere in it)
     pub(crate) soft: FxHashMap<T, f64>,    // negotiated: the extra cost of a step onto a tile another net holds
     // 0.5.7 (the finish, W12): per axis, what a tunnel of that axis pays for each tile it covers
     // that another net's tunnel of the same axis covers this round (unitroute.Soft.spans)
@@ -39,6 +40,7 @@ impl NativeGrid {
             spans: [span0.into_iter().collect(), span1.into_iter().collect()],
             bbox,
             dense: OnceLock::new(),
+            soft_dense: OnceLock::new(),
             soft: soft.unwrap_or_default().into_iter().collect(),
             soft_spans: [soft_span0.unwrap_or_default().into_iter().collect(),
                          soft_span1.unwrap_or_default().into_iter().collect()],
@@ -54,8 +56,32 @@ impl NativeGrid {
             if !(x0 <= t.0 && t.0 < x1 && y0 <= t.1 && t.1 < y1) {
                 return true;
             }
+            // 0.5.13: the box's bitmap (the same tiles as ``occ`` inside the box)
+            return self.dense()[((t.1 - y0) * (x1 - x0) + (t.0 - x0)) as usize];
         }
         self.occ.contains(&t)
+    }
+
+    /// 0.5.13: the extra cost of a step onto ``t`` (``soft``), read from the box's array
+    #[inline]
+    pub(crate) fn soft_at(&self, t: T) -> f64 {
+        if let Some((x0, y0, x1, y1)) = self.bbox {
+            if x0 <= t.0 && t.0 < x1 && y0 <= t.1 && t.1 < y1 {
+                let w = x1 - x0;
+                let d = self.soft_dense.get_or_init(|| {
+                    let h = (y1 - y0).max(0);
+                    let mut out = vec![0.0f64; (w.max(0) * h) as usize];
+                    for (&(x, y), &v) in &self.soft {
+                        if x0 <= x && x < x1 && y0 <= y && y < y1 {
+                            out[((y - y0) * w + (x - x0)) as usize] = v;
+                        }
+                    }
+                    out
+                });
+                return d[((t.1 - y0) * w + (t.0 - x0)) as usize];
+            }
+        }
+        self.soft.get(&t).copied().unwrap_or(0.0)
     }
 
     pub(crate) fn dense(&self) -> &Vec<bool> {

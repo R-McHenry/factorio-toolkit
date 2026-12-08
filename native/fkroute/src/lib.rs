@@ -27,6 +27,7 @@ fn fkroute(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<grid::NativeGrid>()?;
     m.add_function(wrap_pyfunction!(grid::walk, m)?)?;
     m.add_function(wrap_pyfunction!(lane::lane_astar, m)?)?;
+    m.add_function(wrap_pyfunction!(lane::lane_stats, m)?)?;
     m.add_function(wrap_pyfunction!(physics::physics, m)?)?;
     m.add_function(wrap_pyfunction!(physics::physics_ready, m)?)?;
     m.add_function(wrap_pyfunction!(physics::physics_lookup, m)?)?;

@@ -9,6 +9,19 @@ use pyo3::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
+use std::sync::atomic::{AtomicU64, Ordering as AO};
+
+/// 0.5.13: counters for profiling (``fkroute.lane_stats()``: legs, states closed, entries
+/// pushed, legs that ran to the limit or the cut); they change nothing a leg does
+static LEGS: AtomicU64 = AtomicU64::new(0);
+static POPS: AtomicU64 = AtomicU64::new(0);
+static PUSHES: AtomicU64 = AtomicU64::new(0);
+static LIMITED: AtomicU64 = AtomicU64::new(0);
+
+#[pyfunction]
+pub fn lane_stats() -> (u64, u64, u64, u64) {
+    (LEGS.load(AO::Relaxed), POPS.load(AO::Relaxed), PUSHES.load(AO::Relaxed), LIMITED.load(AO::Relaxed))
+}
 
 use crate::grid::NativeGrid;
 use crate::physics::{self, Physics};
@@ -146,7 +159,19 @@ struct Lane<'a> {
     ride: f64,
     max_ug: i64,
     hscale: f64,
+    /// 0.5.11: the grid's box (x0, y0, x1, y1), or None (an unbounded grid), and per tile of the
+    /// box what this leg asks of it (the ``F_`` bits): one array read where every pop and push
+    /// asked several hash sets the same questions
+    bx: Option<(i64, i64, i64, i64)>,
+    flags: Vec<u8>,
 }
+
+const F_BLOCKED: u8 = 1; // the grid's or ``extra``'s
+const F_ENTRY: u8 = 2; // an entry (of any heading) is there
+const F_HOP: u8 = 4; // a host's tile
+const F_FIXED: u8 = 8; // a Fixed goal's tile
+const F_ATTACH: u8 = 16;
+const F_FRONT: u8 = 32; // a key of ``fronts``
 
 impl Lane<'_> {
     /// _Spec.merge: (L, R) after a feed holding `lanes` enters a carrier holding `content` by
@@ -194,8 +219,83 @@ impl Lane<'_> {
     }
 
     #[inline]
+    fn idx(&self, t: T) -> Option<usize> {
+        match self.bx {
+            Some((x0, y0, x1, y1)) if x0 <= t.0 && t.0 < x1 && y0 <= t.1 && t.1 < y1 => {
+                Some(((t.1 - y0) * (x1 - x0) + (t.0 - x0)) as usize)
+            }
+            _ => None,
+        }
+    }
+
+    /// The ``F_`` bits of tile ``t``: from the array inside the box, else asked of the sets
+    #[inline]
+    fn flag(&self, t: T) -> u8 {
+        if let Some(i) = self.idx(t) {
+            return self.flags[i];
+        }
+        self.flag_slow(t)
+    }
+
+    fn flag_slow(&self, t: T) -> u8 {
+        let mut f = 0u8;
+        if self.grid.blocked(t) || self.extra.contains(&t) {
+            f |= F_BLOCKED;
+        }
+        if (0..4).any(|d| self.entries.contains_key(&(t, d))) {
+            f |= F_ENTRY;
+        }
+        if self.hops.contains_key(&t) {
+            f |= F_HOP;
+        }
+        if self.goals.iter().any(|g| matches!(*g, Goal::Fixed { x, y, .. } if (x, y) == t)) {
+            f |= F_FIXED;
+        }
+        if self.attach.contains(&t) {
+            f |= F_ATTACH;
+        }
+        if self.fronts.contains_key(&t) {
+            f |= F_FRONT;
+        }
+        f
+    }
+
+    fn fill_flags(&mut self) {
+        let Some((x0, y0, x1, y1)) = self.grid.bbox else { return };
+        let mut flags: Vec<u8> = self.grid.dense().iter().map(|&b| if b { F_BLOCKED } else { 0 }).collect();
+        self.bx = Some((x0, y0, x1, y1));
+        let w = x1 - x0;
+        let mut set = |t: T, f: u8| {
+            if x0 <= t.0 && t.0 < x1 && y0 <= t.1 && t.1 < y1 {
+                flags[((t.1 - y0) * w + (t.0 - x0)) as usize] |= f;
+            }
+        };
+        for &t in &self.extra {
+            set(t, F_BLOCKED);
+        }
+        for &(t, _d) in self.entries.keys() {
+            set(t, F_ENTRY);
+        }
+        for &t in self.hops.keys() {
+            set(t, F_HOP);
+        }
+        for g in &self.goals {
+            if let Goal::Fixed { x, y, .. } = *g {
+                set((x, y), F_FIXED);
+            }
+        }
+        for &t in &self.attach {
+            set(t, F_ATTACH);
+        }
+        for &t in self.fronts.keys() {
+            set(t, F_FRONT);
+        }
+        self.flags = flags;
+    }
+
+    #[inline]
     fn blocked(&self, t: T) -> bool {
-        self.grid.blocked(t) || self.extra.contains(&t)
+        self.flag(t) & F_BLOCKED != 0
     }
 
     /// lanesearch._meet_hit: a state turning into a Fixed end with the net on both lanes, where
@@ -223,15 +323,25 @@ impl Lane<'_> {
     }
 }
 
-fn trace(parent: &FxHashMap<St, Option<(St, i64)>>, mut st: St) -> Vec<(St, i64)> {
+/// 0.5.13: one record a state (it was three maps: g, parent and done), updated exactly as
+/// the three were, so the same states pop and the same parents are traced
+struct Node {
+    g: f64,
+    parent: Option<(St, i64)>,
+    done: bool,
+}
+
+type Nodes = FxHashMap<St, Node>;
+
+fn trace(nodes: &Nodes, mut st: St) -> Vec<(St, i64)> {
     let mut out = Vec::new();
     loop {
-        match parent.get(&st) {
-            Some(Some((p, how))) => {
-                out.push((st, *how));
-                st = *p;
+        match nodes.get(&st).and_then(|n| n.parent) {
+            Some((p, how)) => {
+                out.push((st, how));
+                st = p;
             }
-            _ => {
+            None => {
                 out.push((st, -1));
                 break;
             }
@@ -259,18 +369,19 @@ fn tiles_apart(p: &[(St, i64)]) -> bool {
 #[inline]
 fn push(
     heap: &mut BinaryHeap<HeapEntry>,
-    g: &mut FxHashMap<St, f64>,
-    parent: &mut FxHashMap<St, Option<(St, i64)>>,
+    nodes: &mut Nodes,
     st: St,
     prev: St,
     how: i64,
     cost: f64,
     h: f64,
 ) {
-    if cost < *g.get(&st).unwrap_or(&f64::INFINITY) {
-        g.insert(st, cost);
-        parent.insert(st, Some((prev, how)));
+    let n = nodes.entry(st).or_insert(Node { g: f64::INFINITY, parent: None, done: false });
+    if cost < n.g {
+        n.g = cost;
+        n.parent = Some((prev, how));
         heap.push(HeapEntry { f: cost + h, ng: -cost, st, term: -1 });
+        PUSHES.fetch_add(1, AO::Relaxed);
     }
 }
 
@@ -338,6 +449,7 @@ pub fn lane_astar<'py>(
     alias: Vec<(usize, Vec<T>)>,
     cut: usize,
 ) -> PyResult<Option<(Vec<(St, i64)>, i64, f64)>> {
+    LEGS.fetch_add(1, AO::Relaxed);
     let goals: Vec<Goal> = goals
         .into_iter()
         .map(|(k, a, b, c, d, e)| {
@@ -365,7 +477,7 @@ pub fn lane_astar<'py>(
         hop_map.entry(t).or_default().push(Hop { next, via, hn, ug, ex, content: (l, r) });
     }
     let (belt, turn, ug, ride, max_ug, hscale) = costs;
-    let s = Lane {
+    let mut s = Lane {
         grid: grid.get(),
         extra: extra.into_iter().collect(),
         tspans: [tspan0.into_iter().collect(), tspan1.into_iter().collect()],
@@ -389,7 +501,11 @@ pub fn lane_astar<'py>(
         ride,
         max_ug,
         hscale,
+        bx: None,
+        flags: Vec::new(),
     };
+    s.fill_flags();
+    let s = s;
     let mut entry_tiles: Vec<T> = s.entries.iter().filter(|(_, e)| e.kind == 0).map(|((t, _), _)| *t).collect();
     entry_tiles.sort();
     entry_tiles.dedup();
@@ -399,14 +515,6 @@ pub fn lane_astar<'py>(
     // tile once any host stood (a search with hosts was near enough a flood)
     let mut host_h: Vec<T> = s.hops.keys().copied().collect();
     host_h.sort();
-    let fixed_tiles: FxHashSet<T> = s
-        .goals
-        .iter()
-        .filter_map(|g| match *g {
-            Goal::Fixed { x, y, .. } => Some((x, y)),
-            _ => None,
-        })
-        .collect();
     // the heuristic is a function of the tile alone, and a tile is pushed as many states
     // (headings, lanes, an exit) many times over: each tile's value is worked out once
     // (0.5.11; it scans every target, entry and host tile)
@@ -424,7 +532,17 @@ pub fn lane_astar<'py>(
         if best == i64::MAX { 0.0 } else { best as f64 * s.hscale }
     };
     let hmemo: std::cell::RefCell<FxHashMap<T, f64>> = std::cell::RefCell::new(FxHashMap::default());
+    let hdense: std::cell::RefCell<Vec<f64>> = std::cell::RefCell::new(vec![f64::NAN; s.flags.len()]);
     let hh = |x: i64, y: i64| -> f64 {
+        if let Some(i) = s.idx((x, y)) {
+            let v = hdense.borrow()[i];
+            if !v.is_nan() {
+                return v;
+            }
+            let v = hh_raw(x, y);
+            hdense.borrow_mut()[i] = v;
+            return v;
+        }
         if let Some(&v) = hmemo.borrow().get(&(x, y)) {
             return v;
         }
@@ -433,19 +551,19 @@ pub fn lane_astar<'py>(
         v
     };
     let soft = !s.grid.soft.is_empty();
-    let soft_at = |t: T| -> f64 { if soft { s.grid.soft.get(&t).copied().unwrap_or(0.0) } else { 0.0 } };
+    let soft_at = |t: T| -> f64 { if soft { s.grid.soft_at(t) } else { 0.0 } };
 
     let mut heap: BinaryHeap<HeapEntry> = BinaryHeap::new();
-    let mut g: FxHashMap<St, f64> = FxHashMap::default();
-    let mut parent: FxHashMap<St, Option<(St, i64)>> = FxHashMap::default();
+    let mut nodes: Nodes = FxHashMap::default();
     for &(st, g0) in &starts {
-        if g0 < *g.get(&st).unwrap_or(&f64::INFINITY) {
-            g.insert(st, g0);
-            parent.insert(st, None);
+        let n = nodes.entry(st).or_insert(Node { g: f64::INFINITY, parent: None, done: false });
+        if g0 < n.g {
+            n.g = g0;
+            n.parent = None;
             heap.push(HeapEntry { f: g0 + hh(st.0, st.1), ng: -g0, st, term: -1 });
         }
     }
-    let mut done: FxHashSet<St> = FxHashSet::default();
+    let mut ndone: usize = 0;
     let mut refused = false;
     // 0.5.12 (`cut`): the states a leg closes after its first refused hit before it gives up
     // (0: on to the limit)
@@ -455,33 +573,42 @@ pub fn lane_astar<'py>(
         let gs = -ng;
         if term >= 0 {
             // a tap met at a price: the leg ends when its terminal entry is popped
-            return Ok(Some((trace(&parent, st), term, gs)));
+            return Ok(Some((trace(&nodes, st), term, gs)));
         }
-        if done.contains(&st) || gs > *g.get(&st).unwrap_or(&f64::INFINITY) {
-            continue;
-        }
-        done.insert(st);
+        // (a popped entry's state always has its record: it was pushed)
+        let came = {
+            let n = nodes.get_mut(&st).unwrap();
+            if n.done || gs > n.g {
+                continue;
+            }
+            n.done = true;
+            match n.parent {
+                Some((_, how)) => how,
+                None => -1,
+            }
+        };
+        let has_parent = came != -1;
+        ndone += 1;
+        POPS.fetch_add(1, AO::Relaxed);
         if refused && refused_at == usize::MAX {
-            refused_at = done.len();
+            refused_at = ndone;
         }
-        if done.len() > limit || (cut > 0 && done.len() > refused_at.saturating_add(cut)) {
+        if ndone > limit || (cut > 0 && ndone > refused_at.saturating_add(cut)) {
+            LIMITED.fetch_add(1, AO::Relaxed);
             return Ok(none(refused));
         }
         let (x, y, d, ex, l, r) = st;
-        if s.attach.contains(&(x, y)) {
+        let fl = s.flag((x, y));
+        if fl & F_ATTACH != 0 {
             // an attachment, as a goal: no two pieces of the leg on one tile (a drop root's leg
             // that loops back over its own first tile would lay two belts there)
-            let p = trace(&parent, st);
+            let p = trace(&nodes, st);
             if tiles_apart(&p) {
                 return Ok(Some((p, -1, gs)));
             }
             refused = true;
             continue;
         }
-        let came = match parent.get(&st) {
-            Some(Some((_, how))) => *how,
-            _ => -1,
-        };
         let mut path: Option<Vec<(St, i64)>> = None;
         for &i in &targets {
             let hit = match s.goals[i] {
@@ -505,7 +632,7 @@ pub fn lane_astar<'py>(
                     if s.goals[i].h(x, y) > 0 {
                         false
                     } else {
-                        let p = path.get_or_insert_with(|| trace(&parent, st));
+                        let p = path.get_or_insert_with(|| trace(&nodes, st));
                         let states: Vec<St> = p.iter().map(|(q, _)| *q).collect();
                         // 0.5.4: the tap goal's price, or None; at no price the leg ends here
                         // like a belt end, at a price the hit waits on the heap
@@ -530,14 +657,14 @@ pub fn lane_astar<'py>(
                 }
             };
             if hit {
-                let p = path.get_or_insert_with(|| trace(&parent, st));
+                let p = path.get_or_insert_with(|| trace(&nodes, st));
                 if tiles_apart(p) {
                     return Ok(Some((p.clone(), i as i64, gs)));
                 }
                 refused = true;
             }
         }
-        let riding = s.hops.contains_key(&(x, y));
+        let riding = fl & F_HOP != 0;
         if riding && !s.hops[&(x, y)].is_empty() {
             for hop in &s.hops[&(x, y)] {
                 if s.taken.contains(&hop.next) {
@@ -546,7 +673,7 @@ pub fn lane_astar<'py>(
                 if let Some(lanes) = s.merge(hop.via, d, hop.hn, hop.ug, (l, r), hop.content) {
                     let ns = (hop.next.0, hop.next.1, hop.hn, hop.ex, lanes.0, lanes.1);
                     let h = hh(ns.0, ns.1);
-                    push(&mut heap, &mut g, &mut parent, ns, st, RIDE, gs + s.ride, h);
+                    push(&mut heap, &mut nodes, ns, st, RIDE, gs + s.ride, h);
                 }
             }
             continue;
@@ -561,11 +688,11 @@ pub fn lane_astar<'py>(
                 let cost = gs + s.belt + soft_at(n);
                 let ns = (n.0, n.1, d, 0, l, r);
                 let h = hh(ns.0, ns.1);
-                push(&mut heap, &mut g, &mut parent, ns, st, LEAVE, cost, h);
+                push(&mut heap, &mut nodes, ns, st, LEAVE, cost, h);
             }
             continue;
         }
-        if fixed_tiles.contains(&(x, y)) && matches!(parent.get(&st), Some(Some(_))) {
+        if has_parent && fl & F_FIXED != 0 {
             continue; // nothing continues through a port's link tile
         }
         let du = d as usize;
@@ -580,7 +707,8 @@ pub fn lane_astar<'py>(
             }
             let ndu = nd as usize;
             let n = (x + DX[ndu], y + DY[ndu]);
-            if let Some(e) = s.entries.get(&(n, nd)) {
+            let nf = s.flag(n);
+            if let Some(e) = if nf & F_ENTRY != 0 { s.entries.get(&(n, nd)) } else { None } {
                 if let Some(lanes) = s.merge(e.via, nd, e.hn, e.ug, (l, r), e.content) {
                     // the entry's lanes (its ok bits) must take every lane the move lands the
                     // net's items on
@@ -590,20 +718,20 @@ pub fn lane_astar<'py>(
                         let cost = gs + if e.kind == 0 { 0.0 } else { s.ride };
                         let ns = (n.0, n.1, e.hn, e.ex, lanes.0, lanes.1);
                         let h = hh(ns.0, ns.1);
-                        push(&mut heap, &mut g, &mut parent, ns, st, if e.kind == 0 { ATTACH } else { ENTER }, cost, h);
+                        push(&mut heap, &mut nodes, ns, st, if e.kind == 0 { ATTACH } else { ENTER }, cost, h);
                     }
                 }
-            } else if !s.blocked(n) && s.fronts.get(&n).map_or(true, |t| *t == (x, y)) {
+            } else if nf & F_BLOCKED == 0 && (nf & F_FRONT == 0 || s.fronts.get(&n).map_or(true, |t| *t == (x, y))) {
                 let step = s.belt + if nd != d { s.turn } else { 0.0 };
                 let cost = gs + step + soft_at(n);
                 let ns = (n.0, n.1, nd, 0, l, r);
                 let h = hh(ns.0, ns.1);
-                push(&mut heap, &mut g, &mut parent, ns, st, STEP, cost, h);
+                push(&mut heap, &mut nodes, ns, st, STEP, cost, h);
                 let stubs: &[i64] = if no_stub { &[] } else { &[(nd + 1) % 4, (nd + 3) % 4] };
                 for &hn in stubs {
                     let hu = hn as usize;
                     let b = (n.0 - DX[hu], n.1 - DY[hu]);
-                    if s.blocked(b) || fixed_tiles.contains(&b) || s.fronts.contains_key(&b) {
+                    if s.flag(b) & (F_BLOCKED | F_FIXED | F_FRONT) != 0 {
                         continue;
                     }
                     if let Some(lanes) = s.merge(VIA_SIDE, nd, hn, 1, (l, r), (EMPTY, EMPTY)) {
@@ -614,7 +742,7 @@ pub fn lane_astar<'py>(
                         }
                         let ns = (n.0, n.1, hn, 0, lanes.0, lanes.1);
                         let h = hh(ns.0, ns.1);
-                        push(&mut heap, &mut g, &mut parent, ns, st, STUB, cost, h);
+                        push(&mut heap, &mut nodes, ns, st, STUB, cost, h);
                     }
                 }
             }
@@ -625,27 +753,31 @@ pub fn lane_astar<'py>(
             let ax = (d % 2) as usize;
             let mut seen_block = false;
             let first_blocked = s.blocked((x + DX[du], y + DY[du]));
+            // (0.5.13: whether a tile 0..=j crosses a span, kept as j grows: it asked every tile
+            // again for every j)
+            let span_at = |q: i64| {
+                let u = (x + DX[du] * q, y + DY[du] * q);
+                s.grid.spans[ax].contains(&u) || s.tspans[ax].contains(&u)
+            };
+            let mut crossed = span_at(0) || span_at(1);
             for j in 2..=s.max_ug {
                 let m = (x + DX[du] * (j - 1), y + DY[du] * (j - 1));
-                if fixed_tiles.contains(&m) {
+                let mf = s.flag(m);
+                if mf & F_FIXED != 0 {
                     break;
                 }
-                let m_blocked = s.blocked(m);
+                let m_blocked = mf & F_BLOCKED != 0;
                 if m_blocked {
                     seen_block = true;
                 }
                 let t = (x + DX[du] * j, y + DY[du] * j);
-                let crosses = (0..=j).any(|q| {
-                    let u = (x + DX[du] * q, y + DY[du] * q);
-                    s.grid.spans[ax].contains(&u) || s.tspans[ax].contains(&u)
-                });
-                if crosses {
+                crossed = crossed || span_at(j);
+                if crossed {
                     break;
                 }
                 // a straight net's tunnel goes down on the tile before what it passes under and
                 // comes up on the tile after, so every tile it can surface on stays for a hand
-                if (seen_block || s.grid.ug_open) && !s.blocked(t)
-                    && !s.fronts.contains_key(&t)
+                if (seen_block || s.grid.ug_open) && s.flag(t) & (F_BLOCKED | F_FRONT) == 0
                     && (!straight || (m_blocked && first_blocked))
                 {
                     let mut cost = gs + s.ug + soft_at(t);
@@ -662,7 +794,7 @@ pub fn lane_astar<'py>(
                     }
                     let ns = (t.0, t.1, d, 1, l, r);
                     let h = hh(ns.0, ns.1);
-                    push(&mut heap, &mut g, &mut parent, ns, st, JUMP, cost, h);
+                    push(&mut heap, &mut nodes, ns, st, JUMP, cost, h);
                 }
             }
         }
