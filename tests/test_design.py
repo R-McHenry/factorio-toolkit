@@ -122,7 +122,8 @@ class DesignFlowTest(unittest.TestCase):
         self.build(to="report_checks")
         route_txt = self.read("out/route.txt")
         self.assertRegex(route_txt, r"routed    wp/p: 1 -> 1, 3 belts")
-        self.assertRegex(route_txt, r"routed    mg/p: 2 -> 1, .*1 merges")
+        # 5.0's lane search joins the second driver by a side-load (it said "1 merges" before)
+        self.assertRegex(route_txt, r"routed    mg/p: 2 -> 1, .*1 side-loads")
         self.assertRegex(route_txt, r"routed    sp/p: 1 -> 2, .*1 splitters")
         self.assertIn("main: 20 nets: 20 connected", self.read("out/report_checks.txt"))
 

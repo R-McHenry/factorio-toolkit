@@ -23,16 +23,16 @@ e ore/outb6 transport-belt 20.5,16.5 E net=ore_
 e ore/outb7 transport-belt 21.5,16.5 E net=ore_
 e out/c0 passive-provider-chest 102.5,130.5 role=provider
 e power/p0 medium-electric-pole 16.5,8.5
-e power/p1 medium-electric-pole 28.5,9.5
+e power/p1 medium-electric-pole 30.5,11.5
 e power/p2 medium-electric-pole 22.5,14.5
 e power/p3 medium-electric-pole 13.5,16.5
-e power/p4 medium-electric-pole 32.5,17.5
-e power/p5 medium-electric-pole 36.5,25.5
-e power/p6 medium-electric-pole 41.5,32.5
-e power/p7 medium-electric-pole 47.5,38.5
-e power/p8 medium-electric-pole 53.5,44.5
-e power/p9 medium-electric-pole 59.5,50.5
-e power/p10 medium-electric-pole 67.5,54.5
+e power/p4 medium-electric-pole 35.5,18.5
+e power/p5 medium-electric-pole 35.5,27.5
+e power/p6 medium-electric-pole 41.5,33.5
+e power/p7 medium-electric-pole 47.5,39.5
+e power/p8 medium-electric-pole 53.5,45.5
+e power/p9 medium-electric-pole 59.5,51.5
+e power/p10 medium-electric-pole 67.5,55.5
 e power/p11 medium-electric-pole 74.5,57.5
 e power/p12 medium-electric-pole 79.5,59.5
 e power/p13 medium-electric-pole 78.5,65.5
@@ -43,9 +43,9 @@ e power/p17 medium-electric-pole 92.5,83.5
 e power/p18 medium-electric-pole 92.5,92.5
 e power/p19 medium-electric-pole 90.5,100.5
 e power/p20 medium-electric-pole 90.5,109.5
-e power/p21 medium-electric-pole 89.5,112.5
-e power/p22 medium-electric-pole 93.5,120.5
-e power/p23 medium-electric-pole 98.5,127.5
+e power/p21 medium-electric-pole 89.5,113.5
+e power/p22 medium-electric-pole 93.5,121.5
+e power/p23 medium-electric-pole 99.5,127.5
 e robots/r0 roboport 86,81
 e robots/r1 roboport 86,106
 e smelt/f0 fast-inserter 75.5,62.5 N net=ore_
@@ -149,11 +149,11 @@ e smelt/outb17 transport-belt 92.5,66.5 W net=plates
 e smelt/outb18 transport-belt 93.5,66.5 W net=plates
 e smelt/outb19 transport-belt 94.5,66.5 W net=plates
 e ~fuel/b0 transport-belt 70.5,60.5 E net=fuel
-e ~fuel/b1 transport-belt 70.5,59.5 S net=fuel
-e ~fuel/b2 transport-belt 70.5,58.5 S net=fuel
-e ~fuel/i0 fast-inserter 70.5,57.5 N net=fuel
-e ~fuel/u0 underground-belt 74.5,60.5 E net=fuel ug=out
-e ~fuel/u1 underground-belt 71.5,60.5 E net=fuel ug=in
+e ~fuel/b1 transport-belt 71.5,60.5 E net=fuel
+e ~fuel/b2 transport-belt 72.5,60.5 E net=fuel
+e ~fuel/b3 transport-belt 73.5,60.5 E net=fuel
+e ~fuel/b4 transport-belt 74.5,60.5 E net=fuel
+e ~fuel/i0 long-handed-inserter 70.5,58.5 N net=fuel
 e ~ore_/b0 transport-belt 22.5,16.5 E net=ore_
 e ~ore_/b1 transport-belt 23.5,16.5 E net=ore_
 e ~ore_/b2 transport-belt 24.5,16.5 E net=ore_
@@ -201,55 +201,55 @@ e ~ore_/b43 transport-belt 65.5,16.5 E net=ore_
 e ~ore_/b44 transport-belt 66.5,16.5 E net=ore_
 e ~ore_/b45 transport-belt 67.5,16.5 E net=ore_
 e ~ore_/b46 transport-belt 68.5,16.5 E net=ore_
-e ~ore_/b47 transport-belt 69.5,16.5 E net=ore_
-e ~ore_/b48 transport-belt 70.5,16.5 E net=ore_
-e ~ore_/b49 transport-belt 71.5,16.5 E net=ore_
-e ~ore_/b50 transport-belt 72.5,16.5 E net=ore_
-e ~ore_/b51 transport-belt 73.5,16.5 S net=ore_
-e ~ore_/b52 transport-belt 73.5,17.5 S net=ore_
-e ~ore_/b53 transport-belt 73.5,18.5 S net=ore_
-e ~ore_/b54 transport-belt 73.5,19.5 S net=ore_
-e ~ore_/b55 transport-belt 73.5,20.5 S net=ore_
-e ~ore_/b56 transport-belt 73.5,21.5 S net=ore_
-e ~ore_/b57 transport-belt 73.5,22.5 S net=ore_
-e ~ore_/b58 transport-belt 73.5,23.5 S net=ore_
-e ~ore_/b59 transport-belt 73.5,24.5 S net=ore_
-e ~ore_/b60 transport-belt 73.5,25.5 S net=ore_
-e ~ore_/b61 transport-belt 73.5,26.5 S net=ore_
-e ~ore_/b62 transport-belt 73.5,27.5 S net=ore_
-e ~ore_/b63 transport-belt 73.5,28.5 S net=ore_
-e ~ore_/b64 transport-belt 73.5,29.5 S net=ore_
-e ~ore_/b65 transport-belt 73.5,30.5 S net=ore_
-e ~ore_/b66 transport-belt 73.5,31.5 S net=ore_
-e ~ore_/b67 transport-belt 73.5,32.5 S net=ore_
-e ~ore_/b68 transport-belt 73.5,33.5 S net=ore_
-e ~ore_/b69 transport-belt 73.5,34.5 S net=ore_
-e ~ore_/b70 transport-belt 73.5,35.5 S net=ore_
-e ~ore_/b71 transport-belt 73.5,36.5 S net=ore_
-e ~ore_/b72 transport-belt 73.5,37.5 S net=ore_
-e ~ore_/b73 transport-belt 73.5,38.5 S net=ore_
-e ~ore_/b74 transport-belt 73.5,39.5 S net=ore_
-e ~ore_/b75 transport-belt 73.5,40.5 S net=ore_
-e ~ore_/b76 transport-belt 73.5,41.5 S net=ore_
-e ~ore_/b77 transport-belt 73.5,42.5 S net=ore_
-e ~ore_/b78 transport-belt 73.5,43.5 S net=ore_
-e ~ore_/b79 transport-belt 73.5,44.5 S net=ore_
-e ~ore_/b80 transport-belt 73.5,45.5 S net=ore_
-e ~ore_/b81 transport-belt 73.5,46.5 S net=ore_
-e ~ore_/b82 transport-belt 73.5,47.5 S net=ore_
-e ~ore_/b83 transport-belt 73.5,48.5 S net=ore_
-e ~ore_/b84 transport-belt 73.5,49.5 S net=ore_
-e ~ore_/b85 transport-belt 73.5,50.5 S net=ore_
-e ~ore_/b86 transport-belt 73.5,51.5 S net=ore_
-e ~ore_/b87 transport-belt 73.5,52.5 S net=ore_
-e ~ore_/b88 transport-belt 73.5,53.5 S net=ore_
-e ~ore_/b89 transport-belt 73.5,54.5 S net=ore_
-e ~ore_/b90 transport-belt 73.5,55.5 S net=ore_
-e ~ore_/b91 transport-belt 73.5,56.5 S net=ore_
-e ~ore_/b92 transport-belt 73.5,57.5 S net=ore_
-e ~ore_/b93 transport-belt 73.5,58.5 S net=ore_
-e ~ore_/b94 transport-belt 73.5,59.5 S net=ore_
-e ~ore_/b95 transport-belt 73.5,60.5 S net=ore_
+e ~ore_/b47 transport-belt 69.5,16.5 S net=ore_
+e ~ore_/b48 transport-belt 69.5,17.5 S net=ore_
+e ~ore_/b49 transport-belt 69.5,18.5 S net=ore_
+e ~ore_/b50 transport-belt 69.5,19.5 S net=ore_
+e ~ore_/b51 transport-belt 69.5,20.5 S net=ore_
+e ~ore_/b52 transport-belt 69.5,21.5 S net=ore_
+e ~ore_/b53 transport-belt 69.5,22.5 S net=ore_
+e ~ore_/b54 transport-belt 69.5,23.5 S net=ore_
+e ~ore_/b55 transport-belt 69.5,24.5 S net=ore_
+e ~ore_/b56 transport-belt 69.5,25.5 S net=ore_
+e ~ore_/b57 transport-belt 69.5,26.5 S net=ore_
+e ~ore_/b58 transport-belt 69.5,27.5 S net=ore_
+e ~ore_/b59 transport-belt 69.5,28.5 S net=ore_
+e ~ore_/b60 transport-belt 69.5,29.5 S net=ore_
+e ~ore_/b61 transport-belt 69.5,30.5 S net=ore_
+e ~ore_/b62 transport-belt 69.5,31.5 S net=ore_
+e ~ore_/b63 transport-belt 69.5,32.5 S net=ore_
+e ~ore_/b64 transport-belt 69.5,33.5 S net=ore_
+e ~ore_/b65 transport-belt 69.5,34.5 S net=ore_
+e ~ore_/b66 transport-belt 69.5,35.5 S net=ore_
+e ~ore_/b67 transport-belt 69.5,36.5 S net=ore_
+e ~ore_/b68 transport-belt 69.5,37.5 S net=ore_
+e ~ore_/b69 transport-belt 69.5,38.5 S net=ore_
+e ~ore_/b70 transport-belt 69.5,39.5 S net=ore_
+e ~ore_/b71 transport-belt 69.5,40.5 S net=ore_
+e ~ore_/b72 transport-belt 69.5,41.5 S net=ore_
+e ~ore_/b73 transport-belt 69.5,42.5 S net=ore_
+e ~ore_/b74 transport-belt 69.5,43.5 S net=ore_
+e ~ore_/b75 transport-belt 69.5,44.5 S net=ore_
+e ~ore_/b76 transport-belt 69.5,45.5 S net=ore_
+e ~ore_/b77 transport-belt 69.5,46.5 S net=ore_
+e ~ore_/b78 transport-belt 69.5,47.5 S net=ore_
+e ~ore_/b79 transport-belt 69.5,48.5 S net=ore_
+e ~ore_/b80 transport-belt 69.5,49.5 S net=ore_
+e ~ore_/b81 transport-belt 69.5,50.5 S net=ore_
+e ~ore_/b82 transport-belt 69.5,51.5 S net=ore_
+e ~ore_/b83 transport-belt 69.5,52.5 S net=ore_
+e ~ore_/b84 transport-belt 69.5,53.5 S net=ore_
+e ~ore_/b85 transport-belt 69.5,54.5 S net=ore_
+e ~ore_/b86 transport-belt 69.5,55.5 S net=ore_
+e ~ore_/b87 transport-belt 69.5,56.5 S net=ore_
+e ~ore_/b88 transport-belt 69.5,57.5 S net=ore_
+e ~ore_/b89 transport-belt 69.5,58.5 S net=ore_
+e ~ore_/b90 transport-belt 69.5,59.5 S net=ore_
+e ~ore_/b91 transport-belt 69.5,60.5 S net=ore_
+e ~ore_/b92 transport-belt 69.5,61.5 E net=ore_
+e ~ore_/b93 transport-belt 70.5,61.5 E net=ore_
+e ~ore_/b94 transport-belt 71.5,61.5 E net=ore_
+e ~ore_/b95 transport-belt 72.5,61.5 E net=ore_
 e ~ore_/b96 transport-belt 73.5,61.5 E net=ore_
 e ~ore_/b97 transport-belt 74.5,61.5 E net=ore_
 e ~plates/b0 transport-belt 74.5,66.5 W net=plates
@@ -342,7 +342,12 @@ e ~plates/b86 transport-belt 96.5,130.5 E net=plates
 e ~plates/b87 transport-belt 97.5,130.5 E net=plates
 e ~plates/b88 transport-belt 98.5,130.5 E net=plates
 e ~plates/b89 transport-belt 99.5,130.5 E net=plates
-e ~plates/b90 transport-belt 100.5,130.5 E net=plates
+e ~plates/b90 transport-belt 100.5,130.5 N net=plates
+e ~plates/b91 transport-belt 100.5,129.5 N net=plates
+e ~plates/b92 transport-belt 100.5,128.5 E net=plates
+e ~plates/b93 transport-belt 101.5,128.5 E net=plates
+e ~plates/b94 transport-belt 102.5,128.5 E net=plates
 e ~plates/i0 fast-inserter 101.5,130.5 W net=plates
+e ~plates/i1 fast-inserter 102.5,129.5 N net=plates
 e ~plates/u0 underground-belt 71.5,91.5 S net=plates ug=in
 e ~plates/u1 underground-belt 71.5,96.5 S net=plates ug=out

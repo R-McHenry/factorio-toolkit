@@ -38,12 +38,13 @@ the coupling did within ``outer`` rounds. Pure, stdlib only.
 A belt ring (a net's belts that loop back on themselves) is entered where it is fed, and the
 required flows don't go round it: with no capacity, what goes round came back as more every round
 (2.0.73, live 10-30: a coal ring made each coal solve take all 400 rounds, and ``fk build`` sat 10+
-minutes in report_rates). The coupling also stops after ``BUDGET`` seconds, unsettled, which the
-report says (``settled``).
+minutes in report_rates). The coupling also stops after ``BUDGET`` work units, unsettled, which
+the report says (``settled``). A work unit is one node of one item's part of the graph visited in
+one round of an item solve (the solves count their rounds); no clock is read, so the same inputs
+give the same result however fast the machine is (SPEC U4, U5).
 """
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass, field
 from operator import sub as _sub
 
@@ -59,8 +60,13 @@ BIG = 1e6
 #: turns); a served endpoint's margin grows by this while it stays served (halves when that changes)
 STEP_GROW = 1.2
 MARGIN_GROW = 2.0
-#: seconds the machine coupling may take before it stops, unsettled
-BUDGET = 60.0
+#: the work units (node visits of the item solves) the machine coupling may spend before it
+#: stops, unsettled; it was 60 seconds of the clock until then. Measured on the laptop at the
+#: spec-steps merge (12-08, after router-tune): the corpus's largest solve runs 940k units a
+#: second, its other solves over 20k units 180k-350k, so the budget is about a minute on the
+#: largest graphs and up to four on mid-sized ones. No corpus solve comes near it (the largest
+#: spends 167k units).
+BUDGET = 45_000_000
 _NONE = {}                         # an empty table to read from (never written)
 
 
@@ -745,7 +751,9 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
 
     done, settled, moved, most, memo = 0, not machines, 0.0, 0, {}
     back_order = kept = None
-    until = time.monotonic() + (BUDGET if budget is None else budget)
+    limit = BUDGET if budget is None else budget
+    size = sum(len(p[0]) for p in preps.values())
+    work = 0
     for done in range(1, outer + 1):
         sup = {v: dict(t) for v, t in supply.items()}
         dem = {v: dict(t) for v, t in demand.items()}
@@ -763,6 +771,7 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
         alone = required_only and not machines
         req, req_edge, _a, _l, n0, _r = _solve_all(lg, preps, sup, dem, False, {}, rounds, tol,
                                                    memo, want=(True, True, alone, alone))
+        work += n0 * size
         if alone:
             flow, edge, ate, left, n, res = req, req_edge, _a, _l, n0, _r
             most = n0
@@ -774,6 +783,7 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
         flow, edge, ate, left, n, res = _solve_all(lg, preps, sup, dem, True, shares, rounds, tol,
                                                    memo, want=(False, False, True, True),
                                                    keep=kept)
+        work += n * size
         most = max(most, n0, n)
         if not machines:
             break
@@ -811,7 +821,7 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
         if moved < outer_tol:
             settled = True
             break
-        if time.monotonic() > until:
+        if work > limit:
             break
     if kept is not None:
         flow, edge = _flow_tables(kept)

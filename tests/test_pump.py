@@ -76,8 +76,6 @@ class LongPipeTest(unittest.TestCase):
         return connect.graph(ents, CAT)
 
     def test_a_segment_past_320_tiles_is_named(self):
-        """SPEC N5: a run too long without a pump is reported, saying a pump is needed (as the
-        `pipe-too-long` check, not yet as the judge's design-bound class)."""
         checks = connect.long_pipes(self.pipes(330))
         self.assertEqual([(c.code, c.where) for c in checks], [("pipe-too-long", "net w")])
         self.assertIn("spans 330x1 tiles", checks[0].msg)
@@ -89,6 +87,25 @@ class LongPipeTest(unittest.TestCase):
         self.assertEqual(connect.long_pipes(g), [])
         self.assertEqual(sorted(len(keys) for keys, _box, _nets in connect.pipe_runs(g)),
                          [160, 168])
+
+
+class JudgedPumpTest(unittest.TestCase):
+    def judged(self, x):
+        from fkcore import steps
+        f = lang.parse("src = InfinityPipe<fluid=water, rate=10/s> @(0, 0)\n"
+                       f"boil = Boiler @({x}, 0)\nnet w: src -> boil\n", "t.fk")
+        flat = elaborate(f, dict(f.modules), CAT, "t")
+        lay, _notes = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT, bounds=(-2, -6, x + 6, 6))
+        return steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT)).nets["w"]
+
+    def test_a_run_too_long_for_one_segment_is_design_bound(self):
+        """SPEC N5: the designer places pumps; a fluid run too long to join without one is
+        design-bound, "needs a pump"."""
+        far = self.judged(340)
+        self.assertEqual((far.status, far.cls), ("short", "design-bound"))
+        self.assertIn("needs a pump", far.why)
+        self.assertEqual(self.judged(40).status, "complete")
 
 
 if __name__ == "__main__":
