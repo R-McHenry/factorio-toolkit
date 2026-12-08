@@ -60,8 +60,7 @@ __all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "A
            "Checked", "Written", "elaborate",
            "size", "asks", "need_of", "judge", "Judged", "JudgeRow", "JudgeNet", "Verdict",
            "JUDGE_CLASSES", "place", "route", "hands", "tier", "cover_power", "cover_robots",
-           "floorplan", "checks", "write_layout", "STEPS",
-           "search", "SEARCH_ROLES"]
+           "floorplan", "checks", "write_layout", "STEPS"]
 
 #: the steps of this module, in the order a default build runs them
 STEPS = ("read_surface", "read_terrain", "elaborate", "size", "asks", "report_rates", "place",
@@ -1824,6 +1823,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
 
 #: what a layout's entity is to a net (``search``'s ``role``)
 SEARCH_ROLES = ("driver", "consumer", "carrier")
+__all__ += ["search", "SEARCH_ROLES"]      # said here: the list above is the router branch's too
 
 
 def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=None):
