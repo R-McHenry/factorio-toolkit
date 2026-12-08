@@ -37,6 +37,7 @@ gets at least 95% of its ask (C2).
 from __future__ import annotations
 
 import argparse
+import builtins
 import datetime
 import hashlib
 import inspect
@@ -47,6 +48,7 @@ import subprocess
 import sys
 import time
 
+_print = builtins.print
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 CORPUS = os.path.join(REPO, "corpus")
@@ -610,8 +612,7 @@ def oracle_verdict(e, layout_path, oracle=None):
             if os.path.exists(os.path.join(te_dir, f)):
                 os.remove(os.path.join(te_dir, f))
         te = Entry(te_dir)
-        with contextlib.redirect_stdout(io.StringIO()):
-            admit_one(te, oracle, record=False)
+        admit_one(te, oracle, record=False, quiet=True)
         tr = te.json("oracle-try.json")
         table, _ok = compare(tr["rows"], te.ends)
         text = ", ".join(f"{end} {got:.2f}/{ask:g}" for end, _it, ask, got, _r, v in table
@@ -844,8 +845,9 @@ def _named(rows, m):
 
 
 def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks",
-              record=True):
+              record=True, quiet=False):
     """Place, feed, measure, compare; write admitted.json on a pass. -> passed."""
+    print = _print if not quiet else (lambda *a, **k: None)      # noqa: A001
     if not e.has("layout.fkp"):
         print(f"-- {e.name}: no layout.fkp")
         return False
@@ -853,8 +855,8 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
     lay_path = e.path("layout.fkp")
     asks = oracle_asks(e)
     flat = None
-    if any("/" in end for end in asks):          # port ends: the oracle names them with the Flat
-        try:
+    if True:            # always the Flat: it names port ends, and it gives a sink its item where
+        try:            # the oracle cannot tell it from the drivers (furnaces before they run)
             from fkcore import fkp
             from fkcore.catalog import Catalog
             flat = elaborate(e, cat or Catalog.load(), layout=fkp.load(lay_path))
@@ -890,7 +892,8 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
     if warm == "settle" and settled is False:
         passed = False
         print(f"-- {e.name}: did not settle in {SETTLE_MAX // 60} s ({windows} windows)")
-    print_compare(e.name, table, passed)
+    if not quiet:
+        print_compare(e.name, table, passed)
     for d in rows:
         a = e.ends.get(d["end"], {})
         if a.get("role") == "driver":
@@ -922,18 +925,70 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks
     return passed
 
 
-def cmd_admit(es, ticks, warm):
+class _ThreadOut:
+    """sys.stdout while oracles run in threads: each thread writes to its own buffer when it has
+    one (``begin``), else to the real stdout."""
+
+    def __init__(self, real):
+        import threading
+        self.real, self.local = real, threading.local()
+
+    def begin(self):
+        import io
+        self.local.buf = io.StringIO()
+
+    def end(self):
+        buf = getattr(self.local, "buf", None)
+        self.local.buf = None
+        return buf.getvalue() if buf else ""
+
+    def write(self, text):
+        buf = getattr(self.local, "buf", None)
+        return (buf or self.real).write(text)
+
+    def flush(self):
+        self.real.flush()
+
+
+def pooled(fn, items, jobs):
+    """``fn(item)`` for every item, ``jobs`` oracles at once (``oracle.pool``) when the oracle
+    has it, else one after another; each call's printing is collected and returned with its
+    result. -> [(result or exception, text)] in ``items``' order."""
+    oracle = load_oracle()
+    real = sys.stdout
+    out = _ThreadOut(real)
+
+    def one(item):
+        out.begin()
+        try:
+            res = fn(item)
+        except Exception as exc:          # noqa: BLE001 - a row, the run goes on
+            res = exc
+        return res, out.end()
+    sys.stdout = out
+    try:
+        if jobs > 1 and oracle is not None and hasattr(oracle, "pool"):
+            got = oracle.pool(one, items, n=jobs)
+        else:
+            got = [one(x) for x in items]
+    finally:
+        sys.stdout = real
+    return [g if isinstance(g, tuple) else (g, "") for g in got]
+
+
+def cmd_admit(es, ticks, warm, jobs=1):
     oracle = load_oracle()
     if oracle is None:
         print("oracle not on this branch: fkcore.oracle does not import (merge claude/oracle "
               "first); nothing measured")
         return 2
     n = 0
-    for e in es:
-        try:
-            n += bool(admit_one(e, oracle, ticks, warm))
-        except Exception as exc:          # noqa: BLE001 - a row, the run goes on
-            print(f"-- {e.name}: not measured: {type(exc).__name__}: {str(exc)[:300]}")
+    for e, (res, text) in zip(es, pooled(lambda e: admit_one(e, oracle, ticks, warm), es, jobs)):
+        sys.stdout.write(text)
+        if isinstance(res, Exception):
+            print(f"-- {e.name}: not measured: {type(res).__name__}: {str(res)[:300]}")
+        else:
+            n += bool(res)
     print(f"{len(es)} entries, {n} admitted")
     return 0
 
@@ -1061,7 +1116,7 @@ def _short_text(short):
     return ", ".join(f"{end} {got:.2f}/{ask:g}" for end, got, ask in short) or "met"
 
 
-def cmd_baseline(es, root, branch, out_md=None):
+def cmd_baseline(es, root, branch, out_md=None, jobs=1):
     """Every non-bay entry routed round by round (ROUNDS.json, SPEC C6) by main (this checkout)
     and by the router branch (``branch``), to the first round the offline judge meets; the
     oracle's verdict on that round's layout (or the last round's); seconds per round."""
@@ -1071,7 +1126,7 @@ def cmd_baseline(es, root, branch, out_md=None):
     es = [e for e in es if e.name.startswith(BASELINE_FAMILIES)]
     routers = [("main", None)] + ([("branch", branch)] if branch else [])
     tmp = tempfile.mkdtemp(prefix="corpus-baseline-")
-    ids, lines = {}, []
+    ids, lines, todo = {}, [], []
     try:
         for e in es:
             for label, tk in routers:
@@ -1101,12 +1156,17 @@ def cmd_baseline(es, root, branch, out_md=None):
                                                        else f"{x['secs']:.1f}") for x in rows)
                 lay = last["layout"] if not last["same_as"] else next(
                     (x["layout"] for x in rows if x["round"] == last["same_as"]), None)
-                measured, windows = ("no layout", "-")
+                lines.append([e.name, label, f"r{passed}" if passed else "none",
+                              f"r{last['round']}: {judged}", "no layout", "-", secs])
                 if lay and os.path.exists(lay):
-                    measured, windows = oracle_verdict(e, lay, oracle)
-                lines.append((e.name, label, f"r{passed}" if passed else "none",
-                              f"r{last['round']}: {judged}", measured, windows, secs))
-                print(" | ".join(lines[-1]), flush=True)
+                    todo.append((len(lines) - 1, e, lay))
+                print(" | ".join(lines[-1][:4]), flush=True)
+        # the oracle's verdicts, ``jobs`` at once (oracle.pool)
+        got = pooled(lambda t: oracle_verdict(t[1], t[2], oracle), todo, jobs)
+        for (i, _e, _lay), (res, _text) in zip(todo, got):
+            if isinstance(res, Exception):
+                res = (f"error: {type(res).__name__}: {str(res)[:100]}", "-")
+            lines[i][4], lines[i][5] = res
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     head = ["# Router baseline (`tools/corpus.py baseline`)", "",
@@ -1221,6 +1281,7 @@ def main(argv=None):
     p.add_argument("name", nargs="?", default="all")
     p.add_argument("--ticks", type=int, default=None, help="default: by the smallest ask")
     p.add_argument("--warm", type=int, default=None)
+    p.add_argument("--jobs", type=int, default=1, help="oracles at once (oracle.pool)")
     p = sub.add_parser("check")
     p.add_argument("name", nargs="?", default="all")
     p = sub.add_parser("route-json", help="route one entry round by round, print JSON")
@@ -1229,6 +1290,7 @@ def main(argv=None):
     p = sub.add_parser("baseline", help="every non-bay entry by main and the router branch")
     p.add_argument("--branch", default="", help="the router branch's worktree")
     p.add_argument("--out", default="", help="write the table here (corpus/BASELINE.md)")
+    p.add_argument("--jobs", type=int, default=1, help="oracles at once (oracle.pool)")
     p.add_argument("name", nargs="?", default="all")
     p = sub.add_parser("make", help="write generated entries (hourglass)")
     p.add_argument("family", choices=["hourglass"])
@@ -1242,7 +1304,7 @@ def main(argv=None):
     if a.cmd == "route-json":
         return cmd_route_json(es[0], a.out, a.corpus)
     if a.cmd == "baseline":
-        return cmd_baseline(es, a.corpus, a.branch, a.out or None)
+        return cmd_baseline(es, a.corpus, a.branch, a.out or None, a.jobs)
     if a.cmd == "list":
         return cmd_list(es)
     if a.cmd == "route":
@@ -1251,7 +1313,7 @@ def main(argv=None):
     if a.cmd == "judge":
         return cmd_judge(es)
     if a.cmd == "admit":
-        return cmd_admit(es, a.ticks, a.warm)
+        return cmd_admit(es, a.ticks, a.warm, a.jobs)
     return cmd_check(es)
 
 

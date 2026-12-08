@@ -59,6 +59,28 @@ only for port ends), `feed(p, asks=, supply="asks")`, `measure(p, ticks, asks=, 
 a consumer at got >= 0.95 x ask, an intermittent one on `connected`; prints every driver row
 (rate, put on, stated or derived). `tests/test_corpus.py`: 14 tests, ~4 s, with a fake oracle.
 
+
+**12-08 additions.** `admit --jobs N` and `baseline --jobs N` run N oracles at once through
+`oracle.pool` (main `ed49d04`); each oracle's printing is collected per thread and printed in
+entry order. The 12 non-bay entries admit in 73 s at 4 at once. `admit` now always gives the
+oracle the Flat: besides naming port ends, it is how the oracle knows a sink's item when the
+sink's drivers are machines that have not run yet.
+
+**The smelter-stack 0/0 in `tools/oracle_pool_bench.py` (the lead's loose end):** neither the
+bench's naming nor the entry. The bench copies `corpus.py`'s earlier rule of passing the Flat
+only for designs with port ends. Without the Flat, the oracle (since `7c1a410`) leaves the three
+box sinks unfed: `End.why` "no item known for its sink ... supply its drivers first, or sink it by
+name with item=". A provider chest has no item of its own, and its drivers are the 24 furnaces,
+whose recipe is unset until ore reaches them. With the Flat, `feed` caps all three at 2.5/s and
+the entry is admitted. The fix is on the caller's side, as `corpus.py` now does: always pass the
+Flat (or the oracle could take the sink's item from the asks row).
+
+**Which oracle each admission comes from:** every `admitted.json` records the toolkit sha of the
+checkout that measured it (`toolkit.sha`). The 8 non-bay admissions read `4bfb508`: this branch's merge of main
+`ed49d04` (its oracle: settle over three-window means), measured 4 at once; the 5 bay-family
+admissions read `10ea3d4` (main, the same settle rule), one at a time. 32to32's c0 is met on that settle (the plateau is gone); c31 1.18
+stays.
+
 ## Route table, main's router (C1, offline judge, A7 at 99%)
 
 `corpus.py route all` on main, native kernel 0.5.5. The hourglass and smelter at the bench's or
@@ -116,12 +138,14 @@ routers. Main's row reads toolkit `b7ab586`: this branch's checkout, whose `fkco
 
 | | main: judge passes | of those, oracle met | branch: judge passes | of those, oracle met |
 |---|---|---|---|---|
-| 12 non-bay entries | 7 (balancers, 8to8, 16to4 at r2, 4to16, uneven, wall, smelter) | 7 | 11 (all but 32to16; 16to16, 24to24, 32to32 at r3) | 6 |
+| 12 non-bay entries | 7 (balancers, 8to8, 16to4 at r2, 4to16, uneven, wall, smelter) | 7 | 11 (all but 32to16; 16to16, 24to24, 32to32 at r3) | 7 |
 
-On the branch the oracle refutes the judge's pass on five: 16to16 (c15 0.00), 24to24 (c23 1.17),
-32to32 (c0 1.00, c12 1.73, c31 1.18; the c0 plateau, fault 2), uneven at round 1 (c6 1.07, c7 1.05
-of 1.15: a layout the admitted main one does not have) and the smelter stack at round 1 (box3
-2.37 of 2.5, 0.948). 32to16 passes at no round on either router.
+Re-run 12-08 on the oracle's three-window settle, 4 oracles at once (`--jobs 4`); the branch
+worktree is now at `c371555` (it was `e71bf7c`). On the branch the oracle refutes the judge's
+pass on four: 16to16 (c14 1.30, c15 0.00), 24to24 (c23 1.17), 32to32 (c31 1.18; c0 is met once
+settled) and uneven at round 1 (c6, c7 1.05 of 1.15, a layout the admitted main one does not
+have). The smelter stack, short on the first settle rule, is met on both routers now.
+32to16 passes at no round on either router.
 
 ## Admission and C5: the four short hourglass cases
 
