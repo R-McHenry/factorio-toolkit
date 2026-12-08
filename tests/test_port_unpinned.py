@@ -7,7 +7,7 @@ import shutil
 import tempfile
 import unittest
 
-from fkcore import flow, lab
+from fkcore import alone, flow
 
 GAME = {
     "two.fk": """
@@ -45,7 +45,7 @@ class UnpinnedPortsTest(unittest.TestCase):
         for name, text in GAME.items():
             with open(os.path.join(game, name), "w", encoding="utf-8") as fh:
                 fh.write(text)
-        ws, _plot = lab.prepare(game, "twolab")
+        ws, _plot = alone.prepare(game, "twolab")
         script = os.path.join(ws, "lab.build.fkb")
         with open(script, encoding="utf-8") as fh:
             text = fh.read()
