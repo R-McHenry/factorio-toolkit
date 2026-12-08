@@ -205,6 +205,11 @@ class End:
     feed_tiles: list = field(default_factory=list)
     open: bool = False                # feed() stands something here
     why: str = ""                     # why an end is not open (not fed), when it is not
+    parent: str = ""                  # a pair port's lane: the port's key (its rows' end name)
+    spec: list = field(default_factory=list)    # a pair lane's stand-in: standin.feeds' entities
+    supply_items: list = field(default_factory=list)   # what a supply puts in (several: a share each)
+    item_rates: dict = field(default_factory=dict)      # a metered supply's rate per item, if given
+    item_allow: dict = field(default_factory=dict)
     # set by supply/sink
     mode: str | None = None           # "top" | "meter" | "drain" | "cap" | "machine-in" | "machine-out"
     figure: float | None = None       # the meter rate or the cap
@@ -244,6 +249,7 @@ class Placement:
     flat: object = None
     layout: object = None
     alias: dict = field(default_factory=dict)    # a belt end's own name -> its port's key
+    groups: dict = field(default_factory=dict)   # a pair port's key -> its lane ends' names
     ports: dict = field(default_factory=dict)    # a port not fed (fluid, pair) -> why
 
     def end(self, name):
@@ -620,8 +626,11 @@ rcon.print(helpers.table_to_json(out))
                 if fe is not None:
                     ends[key] = fe
                 continue
+            if kinds == ["belt", "chest", "chest", "loader", "loader"]:
+                self._pair_ends(p, key, xs, byfirst, ends)
+                continue
             if kinds != ["chest", "loader"]:
-                p.ports[key] = "a pair port: not fed yet"
+                p.ports[key] = f"an unknown stand-in ({', '.join(kinds)}): not fed"
                 continue
             ld = next(x for x in xs if x["k"] == "loader")
             d = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}[ld["dir"]]
@@ -643,6 +652,57 @@ rcon.print(helpers.table_to_json(out))
             if e.kind == "belt" and e.open:
                 e.open, e.why = False, "a belt end inside the layout, at no port of the Flat"
         p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
+
+    def _pair_ends(self, p, key, xs, byfirst, ends):
+        """An in port with an item per lane: one driver end per lane (``<port>.left`` /
+        ``<port>.right``, rows under ``<port>``), each a chest and a loader side-loading
+        standin.feeds' belt on the port's outside tile."""
+        belt = next(x for x in xs if x["k"] == "belt")
+        o = (math.floor(belt["at"][0]), math.floor(belt["at"][1]))
+        old = byfirst.get(o)
+        if old is not None:
+            ends.pop(old.name, None)
+            p.alias[old.name] = key
+        chests = [x for x in xs if x["k"] == "chest"]
+        loaders = [x for x in xs if x["k"] == "loader"]
+        names = []
+        for side, c, ld in zip(("left", "right"), chests, loaders):
+            name = f"{key}.{side}"
+            tiles = {(math.floor(c["at"][0]), math.floor(c["at"][1])), o,
+                     (math.floor(ld["at"][0] - 0.25), math.floor(ld["at"][1] - 0.25)),
+                     (math.floor(ld["at"][0] + 0.25), math.floor(ld["at"][1] + 0.25))}
+            ends[name] = End(name=name, kind="lane", roles={"driver"}, key=key, entity="",
+                             stand="", items=list(c.get("items") or []), tile=o, open=True,
+                             parent=key, spec=[belt, c, ld], feed_tiles=sorted(tiles))
+            names.append(name)
+        p.groups[key] = names
+
+    def _stand_lane_end(self, p, e):
+        """A pair lane's stand-in (the port's belt once, a steel chest and its loader). -> the
+        chest's (name, x, y)."""
+        belt, c, ld = e.spec
+        got = self._lua(f"""
+local s, f = game.get_surface('{SURFACE}'), '{FORCE}'
+local function top(names) for _, n in ipairs(names) do if prototypes.entity[n] then return n end end end
+local bn = top{{'turbo-transport-belt', 'express-transport-belt', 'fast-transport-belt', 'transport-belt'}}
+local ln = top{{'turbo-loader', 'express-loader', 'fast-loader', 'loader'}}
+local b = s.find_entities_filtered{{position = {{{belt['at'][0]}, {belt['at'][1]}}}, type = 'transport-belt'}}[1]
+if not b then
+  b = s.create_entity{{name = bn, position = {{{belt['at'][0]}, {belt['at'][1]}}}, force = f,
+                      direction = defines.direction.{belt['dir']}}}
+end
+local c = s.create_entity{{name = 'steel-chest', position = {{{c['at'][0]}, {c['at'][1]}}}, force = f}}
+local l = c and s.create_entity{{name = ln, position = {{{ld['at'][0]}, {ld['at'][1]}}}, force = f,
+                                direction = defines.direction.{ld['dir']}, type = '{ld['type']}'}}
+if not (b and c and l) then rcon.print('blocked') return end
+l.update_connections()
+rcon.print(l.loader_container == c and 'ok' or 'loose')
+""")
+        if got != "ok":
+            raise OracleError(f"{e.name}: could not stand its lane feed: {got}")
+        e.stand = "loader + steel-chest, side-loading the port's belt"
+        p.__dict__.pop("_tiles", None)
+        return ("steel-chest", c["at"][0], c["at"][1])
 
     def _fluid_end(self, p, key, x):
         """A fluid port's end: standin.feeds' pipe tile just outside the port, the module's own
@@ -689,7 +749,14 @@ rcon.print(helpers.table_to_json(out))
     # -- O2: supply and sink ----------------------------------------------------------------------
     def supply(self, p, end, rate=None, item=None):
         """Free supply at the driver end ``end`` of ``p``: topped up at every boundary, or
-        ``rate`` items/s metered in. ``item`` names what to supply where the layout does not."""
+        ``rate`` items/s metered in (a dict {item: items/s} meters each item of an end that
+        carries several on one lane: free or evenly split, such a lane fills with whichever
+        item its loader takes first). ``item`` names what to supply where the layout does not."""
+        if end in p.groups:                          # a pair port: each lane, half the rate
+            for sub in p.groups[end]:
+                self.supply(p, sub, rate=None if rate is None else rate / len(p.groups[end]),
+                            item=item)
+            return p.ends[p.groups[end][0]]
         e = p.end(end)
         if "driver" not in e.roles:
             raise OracleError(f"{end} is not a driver end (it is a {e.role} end)")
@@ -698,13 +765,16 @@ rcon.print(helpers.table_to_json(out))
                 raise OracleError(f"{end}: the machine is fed by its own route; nothing to supply")
             e.mode = "machine-in"
             return e
-        e.item = item or (e.items[0] if e.items else None)
-        if e.kind == "chest" and e.item is None:
-            e.item = self._requested(e)
-        if e.item is None:
+        e.supply_items = [item] if item else list(e.items)
+        if e.kind == "chest" and not e.supply_items and self._requested(e):
+            e.supply_items = [self._requested(e)]
+        if not e.supply_items:
             raise OracleError(f"{end}: no item to supply; pass item=")
+        e.item = e.supply_items[0]
         if e.kind in ("belt", "port") and e.unit is None:
             e.unit = self._stand_belt_end(p, e, sink=False)
+        if e.kind == "lane" and e.unit is None:
+            e.unit = self._stand_lane_end(p, e)
         if e.kind == "fluid" and e.unit is None:
             e.unit = self._stand_fluid_end(p, e)
         # a supply starts empty: a metered one must not hand out old stock
@@ -713,7 +783,15 @@ rcon.print(helpers.table_to_json(out))
                   + ("e.clear_fluid_segment_fluid(1) " if e.kind == "fluid" else
                      "e.get_inventory(defines.inventory.chest).clear() ") + "rcon.print(1)")
         e.mode = "top" if rate is None else "meter"
-        e.figure = None if rate is None else float(rate)
+        if isinstance(rate, dict):
+            e.item_rates = {it: float(r) for it, r in rate.items()}
+            e.supply_items = sorted(e.item_rates)
+            e.item = e.supply_items[0]
+            e.figure = sum(e.item_rates.values())
+        else:
+            e.item_rates = {}
+            e.figure = None if rate is None else float(rate)
+        e.item_allow = {}
         e.allow = 0.0
         e.post = {}
         self._dirty = True
@@ -846,6 +924,11 @@ rcon.print(helpers.table_to_json(out))
                     e.open, e.why = False, "no item known to supply (feed's items= names one)"
                     continue
                 rate = _ask(asks, e, None) if supply == "asks" and e.kind != "machine" else None
+                if (supply == "asks" and not it and len(e.items) > 1 and asks
+                        and all((e.name, x) in asks for x in e.items)):
+                    rate = {x: _ask(asks, e, x) for x in e.items}
+                    if any(v is None for v in rate.values()):
+                        rate = None
                 self.supply(p, e.name, rate=rate, item=it)
         for e in p.ends.values():
             if e.open and "consumer" in e.roles:
@@ -1076,10 +1159,16 @@ rcon.print(helpers.table_to_json(out))
                 ops.append(f"{{'f', {_ref(e.unit)}, {_lua_q(e.item)}, {_lua_q(e.mode)}, "
                            f"{e.allow!r}, {e.pad!r}, {1 if reset else 0}}}")
             elif e.mode == "top":
-                ops.append(f"{{'t', {_ref(e.unit)}, {_lua_q(e.item)}, -1}}")
+                ops.append(f"{{'t', {_ref(e.unit)}, {_lua_items(e.supply_items)}, -1}}")
+            elif e.mode == "meter" and e.item_rates:
+                for it, r in e.item_rates.items():
+                    e.item_allow[it] = e.item_allow.get(it, 0.0) + r * secs
+                ns = "{" + ", ".join(str(int(e.item_allow[it])) for it in e.supply_items) + "}"
+                ops.append(f"{{'t', {_ref(e.unit)}, {_lua_items(e.supply_items)}, {ns}}}")
             elif e.mode == "meter":
                 e.allow += e.figure * secs
-                ops.append(f"{{'t', {_ref(e.unit)}, {_lua_q(e.item)}, {int(e.allow)}}}")
+                ops.append(f"{{'t', {_ref(e.unit)}, {_lua_items(e.supply_items)}, "
+                           f"{int(e.allow)}}}")
             elif e.mode == "drain":
                 ops.append(f"{{'d', {_ref(e.unit)}, -1, '', 0}}")
             elif e.mode == "cap":
@@ -1110,7 +1199,11 @@ rcon.print(helpers.table_to_json(out))
                     e.acc["recipe"] = g["recipe"]
                 continue
             if "driver" in e.roles:
-                put = g.get("put", 0) if e.kind == "fluid" else int(g.get("put", 0))
+                if e.kind == "fluid":
+                    puts = {e.item: g.get("put", 0)}
+                else:
+                    puts = _counts(g.get("put")) if isinstance(g.get("put"), (dict, list)) else {}
+                put = sum(puts.values())
                 # what left between the last service and this one
                 if e.post:
                     for it in set(e.post) | set(have):
@@ -1118,13 +1211,18 @@ rcon.print(helpers.table_to_json(out))
                         if out:
                             e.acc[it] = e.acc.get(it, 0) + out
                             e.seen.add(it)
-                if e.mode == "top" and e.post and have.get(e.item, 0) == 0:
+                if e.mode == "top" and e.post and any(have.get(it, 0) == 0
+                                                      for it in (e.supply_items or [e.item])):
                     raise OracleError(f"{e.name}: its supply ran dry within a chunk "
                                       f"({self.chunk} ticks): shorten the chunk")
-                if e.mode == "meter":
+                if e.mode == "meter" and e.item_rates:
+                    for it in e.item_allow:
+                        e.item_allow[it] = min(e.item_allow[it] - puts.get(it, 0), 1.0)
+                elif e.mode == "meter":
                     e.allow = min(e.allow - put, 1.0)
                 post = dict(have)
-                post[e.item] = post.get(e.item, 0) + put
+                for it, k in puts.items():
+                    post[it] = post.get(it, 0) + k
                 e.post = post
             else:
                 removed = _counts(g.get("took"))
@@ -1222,13 +1320,17 @@ rcon.print(helpers.table_to_json(out))
             cons = "consumer" in e.roles
             for it in items:
                 asked = None if e.intermittent else _ask(asks, e, it)
-                rows.append(Row(e.name, it, asked, e.acc.get(it, 0) / secs,
+                rows.append(Row(e.parent or e.name, it, asked, e.acc.get(it, 0) / secs,
                                 e.acc.get(it, 0) > 0 if cons else None, e.intermittent))
         return Measurement(rows, self.version, self.game, start, ticks,
                            {n: e for n, e in p.ends.items()}, self.hands)
 
 
 # -- helpers --------------------------------------------------------------------------------------
+def _lua_items(items):
+    return "{" + ", ".join(_lua_q(i) for i in items) + "}"
+
+
 def _settled(a, b, tol, floor):
     """Every row of window ``b`` within ``tol`` (relative) or ``floor`` (items/s) of ``a``'s."""
     was = {(r.end, r.item): r.got for r in a}
@@ -1248,7 +1350,18 @@ def _settled(a, b, tol, floor):
 
 def _ask(asks, e, item):
     """The ask of end ``e`` (for ``item``): asks[(end, item)], asks[end], asks[inst], else the
-    entity's rate=."""
+    entity's rate=. A pair port's lane: asks[(port, item)], else its own, else the port's
+    figure over its two lanes."""
+    if e.parent and asks:
+        for k in ((e.parent, item), e.name):
+            if k in asks:
+                v = asks[k]
+                v = v.get("rate") if isinstance(v, dict) else v
+                return None if v is None else float(v)
+        if e.parent in asks:
+            v = asks[e.parent]
+            v = v.get("rate") if isinstance(v, dict) else v
+            return None if v is None else float(v) / 2
     if asks:
         for k in ((e.name, item), e.name, (e.inst, item), e.inst):
             if k in asks:
@@ -1543,12 +1656,24 @@ for i, op in ipairs({__OPS__}) do
     end
     out[i] = {have = have, reset = op[4] == 1, room = room}
   elseif op[1] == 't' then
+    -- op = {'t', ref, {items}, n}: n < 0 tops each item up to its share of __TOP__ stacks; else
+    -- n items in all, shared out in order (the first ones get the remainder)
     local inv = e.get_inventory(defines.inventory.chest)
     local have = contents(inv)
-    local n = op[4]
-    if n < 0 then n = __TOP__ * prototypes.item[op[3]].stack_size - (have[op[3]] or 0) end
-    local put = 0
-    if n > 0 then put = inv.insert{name = op[3], count = n} end
+    local k = #op[3]
+    local put = {}
+    for j, it in ipairs(op[3]) do
+      local n = op[4]
+      if type(n) == 'table' then
+        n = n[j]
+      elseif n < 0 then
+        n = math.max(1, math.floor(__TOP__ / k)) * prototypes.item[it].stack_size - (have[it] or 0)
+      else
+        n = math.floor(op[4] / k) + ((j <= op[4] % k) and 1 or 0)
+      end
+      put[it] = 0
+      if n > 0 then put[it] = inv.insert{name = it, count = n} end
+    end
     out[i] = {have = have, put = put}
   else
     local inv = e.get_inventory(defines.inventory.chest)

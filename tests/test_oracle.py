@@ -68,6 +68,25 @@ module LubeT size 10x8 {
 }
 """
 
+PAIRT = """
+module PairT size 8x6 {
+  port pin  : in iron-plate | copper-cable @w2
+  port cout : out electronic-circuit @e2
+  a = Assembler<recipe=electronic-circuit> @(3, 1)
+  net p: pin -> a
+  net c: a -> cout
+}
+"""
+MULTIT = """
+module MultiT size 8x6 {
+  port pin  : in iron-plate, copper-cable @w2
+  port cout : out electronic-circuit @e2
+  a = Assembler<recipe=electronic-circuit> @(3, 1)
+  net p: pin -> a
+  net c: a -> cout
+}
+"""
+
 def sealed_gear():
     """GearT built alone (fkcore.alone, offline): (flat, layout) of its lab wrap."""
     return sealed_build("geart", GEART)
@@ -323,6 +342,37 @@ class Layouts(unittest.TestCase):
         q = o.place(belt_line(), at=(256, 72))
         modes = o.feed(q, items="iron-plate", asks={"~iron/b9.out": {"rate": 6}})
         self.assertEqual(modes["~iron/b9.out"], "cap 6/s")
+
+    def test_pair_port(self):
+        """A pair port (an item per lane): a lane end each (``pairt/pin.left``, ``.right``), a
+        chest and loader side-loading the port's belt; rows under ``pairt/pin`` per item. The
+        circuit assembler takes plates and cables 1:3 (0.650 and 1.900 a second here: the
+        cable lane keeps the arm busy)."""
+        o = self.o
+        flat, lay = sealed_build("pairt", PAIRT)
+        p = o.place(lay, at=(320, 0), flat=flat)
+        self.assertEqual(p.groups, {"pairt/pin": ["pairt/pin.left", "pairt/pin.right"]})
+        o.feed(p, asks={"pairt/cout": 10})
+        rows = o.measure(p, 3600, warm="settle")
+        got = {(r.end, r.item): r.got for r in rows}
+        plates, cables = got[("pairt/pin", "iron-plate")], got[("pairt/pin", "copper-cable")]
+        self.assertGreater(plates, 0.3)
+        self.assertAlmostEqual(cables / plates, 3.0, delta=0.15)
+
+    def test_multi_item_port(self):
+        """Two items on one lane: free supply fills the lane with whichever item the loader
+        takes first (the cell stops); metered per item from asks[(end, item)], 0.5 plates and
+        1.5 cables a second go through and make 0.5 circuits a second."""
+        o = self.o
+        flat, lay = sealed_build("multit", MULTIT)
+        p = o.place(lay, at=(320, 32), flat=flat)
+        asks = {"multit/cout": 10, ("multit/pin", "iron-plate"): 0.5,
+                ("multit/pin", "copper-cable"): 1.5}
+        self.assertEqual(o.feed(p, asks=asks)["multit/pin"], "meter 2/s")
+        rows = o.measure(p, 3600, asks=asks, warm="settle")
+        got = {(r.end, r.item): r.got for r in rows}
+        self.assertEqual((got[("multit/pin", "iron-plate")], got[("multit/pin", "copper-cable")],
+                          got[("multit/cout", "electronic-circuit")]), (0.5, 1.5, 0.5))
 
     def test_sealed_module_ports(self):
         """Port ends: with the Flat, a sealed module's open ports are named by their port key

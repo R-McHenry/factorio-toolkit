@@ -12,7 +12,7 @@ Written 2026-12-07 while building it. Facts and measurements; nothing here is a 
   tiles, nothing autoplaced, seed 1, always day) and the force `oracle` (every recipe enabled, no
   research), and turns pollution, evolution and expansion off. Nauvis is cut to 64 x 64 tiles,
   seed 1, no enemies by the oracle's `--map-gen-settings`.
-- `tests/test_oracle.py`: 17 tests, about 40 s (boot is the cost; one oracle is shared by the
+- `tests/test_oracle.py`: 20 tests, about 60 s (boot is the cost; one oracle is shared by the
   layout tests, O1 and O4 start their own).
 - `tools/hourglass_oracle.py`: the hourglass bench on the oracle (all nine cases with `--big`,
   three routers), no Lua of its own, no sleeps. `tools/hourglass_live.py` is left as it was.
@@ -153,6 +153,34 @@ A 40-tile belt from empty (test) settles at its fifth 10 s window, 15/s.
 
 **For SPEC O4:** "tick count" alone does not fix a result when warm-up is chosen by settling;
 the settle rule (window, tolerance, limit) is part of the test and is recorded.
+
+## Feed never raises; pair and multi-item ports (sixth round, 12-07)
+
+- **feed skips what it cannot feed** (blocking finding from the corpus, chain-redchain:
+  `~redchain/fe/s0.in.right: no item to supply`). With the Flat, a belt end inside the layout at
+  no port (an unused splitter half, a stub) is listed with `open=False` and is never fed. Without
+  it, an end with no item to know is skipped. Every end not fed says why (`End.why`: an arm
+  already picks from the head or drops on the tail, its net has a holder end of that role, its
+  feed tiles are taken, no port, no item). `asks` values may be figures, `{"rate": x}` rows, or
+  None (free supply at a driver, intermittent at a consumer).
+- **Pair ports** (an item per lane, an in port): one driver end per lane, `<port>.left` and
+  `<port>.right`, each a steel chest and a loader side-loading the belt standin.feeds stands on
+  the port's outside tile; `p.groups[port]` lists them; `supply(p, port, rate=r)` gives each
+  lane r/2; rows are under the port's name, one per item. PairT (circuits from plates and
+  cables): 0.650 plates and 1.900 cables a second in (3:1). An out port with a pair is sunk by
+  one loader across both lanes and counted per item, as before.
+- **Several items on one lane** (`in iron-plate, copper-cable`): a free top-up, or a rate split
+  evenly, filled MultiT's lane with whichever item the loader took first and the cell stopped:
+  every row 0. Metering per item (`supply(rate={item: r})`, or `feed` when `asks` has
+  `(end, item)` for every item of the end) gives 0.5 plates and 1.5 cables a second through and
+  0.5 circuits out. A free mixed lane has no right answer in a bare world; the ratio is a design
+  input. **For SPEC O2/A5:** an end that carries several items on one lane needs a figure per
+  item for its supply to mean anything.
+- From the corpus agent, for the record: with `supply="free"` all four short hourglass layouts
+  pass; with stated drivers metered none do. In 16to16 the cause is confirmed with `inspect`:
+  p0-p2 drop on a lane whose only exits are c0-c2's inserters (p1's hand reads
+  `waiting_for_space_in_destination`). Metering is what exposes a real reach fault that free
+  supply hides.
 
 ## End names (B18)
 
@@ -323,8 +351,7 @@ what it can put on; with free supply another producer can make up for one the ro
 
 - **Fluids**: ports only (see above); open pipe ends outside sealed modules and machines fed
   only by pipes are not ends.
-- **Pair ports** (one item per lane, two loaders side-loading) are listed as not fed. Multi-item
-  ports and chests are topped up with their first item only.
+- Intermittent sinks prove connection with one item, the end's first expected item only.
 - **Per-lane rows.** Rows are per end and item, not per lane.
 - Splitter belt ends and ports on rotated instances have no test.
 - `tools/measure_lanes.py` and `tools/balancer_game.py` are not ported; `hourglass_live.py` is
