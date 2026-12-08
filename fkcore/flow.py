@@ -61,7 +61,7 @@ from dataclasses import dataclass, field
 from . import arms as armsmod
 from . import avail as availmod
 from . import compiled as compiledmod
-from . import compose, connect, design, expand, fkp, rates, rekey, route, snapshot
+from . import compose, connect, design, expand, fkp, placer, rates, rekey, route, snapshot
 from . import own as ownmod
 from . import placements as placementsmod
 from . import steps as stepsmod
