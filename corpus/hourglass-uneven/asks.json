@@ -1,0 +1,109 @@
+{
+ "design": "hourglass-uneven",
+ "source": "tools/hourglass.py spec('uneven')",
+ "nets": {
+  "plates": {
+   "item": "iron-plate",
+   "reach": "reach",
+   "total": 9.2
+  }
+ },
+ "ends": {
+  "p0": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.4
+  },
+  "p1": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p2": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.6
+  },
+  "p3": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.2
+  },
+  "p4": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.8
+  },
+  "p5": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.4
+  },
+  "p6": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.4
+  },
+  "p7": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.4
+  },
+  "c0": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.15
+  },
+  "c1": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.15
+  },
+  "c2": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.15
+  },
+  "c3": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.15
+  },
+  "c4": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.15
+  },
+  "c5": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.15
+  },
+  "c6": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.15
+  },
+  "c7": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 1.15
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "route": {
+  "bounds": [
+   0,
+   0,
+   37,
+   48
+  ],
+  "m2m": true
+ },
+ "ladder": {
+  "width": "auto",
+  "effort": 8
+ }
+}

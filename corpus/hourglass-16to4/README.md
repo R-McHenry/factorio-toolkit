@@ -1,0 +1,32 @@
+# hourglass 16to4
+
+From `tools/hourglass.py` (the many-to-many router's bench, DESIGN-M2M.md "The main test
+case"), case `16to4` of `CASES`: 16 producers down x=0, 4 consumers down x=20, 2
+tiles apart, one net `plates` (iron-plate) from every producer to every consumer. Every position
+is the bench's moved by its margin (8, 8), so the bench's routing box starts at
+(0, 0): a `.fkp` frame has no negative tiles.
+
+## Asks
+
+Straight from `hourglass.spec("16to4")` and `hourglass.source()`: each producer is a requester
+chest at its listed rate, each consumer a provider chest at `round(total / consumers, 4)`.
+
+- producers: 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55
+- total: 8.8/s
+- each consumer: 8.8 / 4 = 2.2/s
+
+The rates are written in `design.fk` (`rate=` on every chest), so the language carries every
+figure (A5 holds for chests). The net's reach mode is the default (`reach`: every producer's
+items reach every consumer).
+
+## Route settings (`build.json`)
+
+The bench's own call: `bounds` [0, 0, 37, 48] (the two columns and a 8-tile margin), `m2m`
+on (main's many-to-many router); on a toolkit whose `route_layout` takes `ladders` (the 5.0
+branch), the width rung on at effort 8, the branch bench's own setting. Each toolkit takes the
+keys it knows and `corpus.py route` names the ones it dropped.
+
+## Layout
+
+`layout.meta.json` says which toolkit laid `layout.fkp`, and with what. See the corpus notes
+(`docs/notes-corpus.md`) for the judged figures on main and on the router branch.

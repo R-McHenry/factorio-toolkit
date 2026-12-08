@@ -1,0 +1,397 @@
+{
+ "design": "hourglass-32to32",
+ "source": "tools/hourglass.py spec('32to32')",
+ "nets": {
+  "plates": {
+   "item": "iron-plate",
+   "reach": "reach",
+   "total": 64.0
+  }
+ },
+ "ends": {
+  "p0": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p1": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p2": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p3": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p4": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p5": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p6": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p7": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p8": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p9": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p10": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p11": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p12": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p13": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p14": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p15": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p16": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p17": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p18": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p19": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p20": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p21": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p22": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p23": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p24": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p25": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p26": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p27": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p28": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p29": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p30": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "p31": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c0": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c1": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c2": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c3": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c4": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c5": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c6": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c7": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c8": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c9": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c10": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c11": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c12": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c13": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c14": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c15": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c16": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c17": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c18": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c19": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c20": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c21": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c22": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c23": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c24": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c25": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c26": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c27": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c28": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c29": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c30": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  },
+  "c31": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.0
+  }
+ }
+}
