@@ -2603,9 +2603,9 @@ def _glue(argv):
 def _build_extra(a):
     """``fk build``'s options as ``--with`` specs for the script's lines."""
     extra = list(a.extra) + ([f"route --again {a.reroute}"] if a.reroute else [])
-    if (a.confirm or a.over_foreign or a.hold) and not a.script.endswith(".py"):
-        with open(a.script, encoding="utf-8") as fh:
-            have = {ln.cmd for ln in flow.parse(fh.read(), a.script)}
+    if a.confirm or a.over_foreign or a.hold:
+        from . import togame
+        have = {ln.cmd for ln in flow.parse(togame.script_text(a.script), a.script)}
         if a.confirm:
             extra += [f"{s} --confirm" for s in ("diff", "apply") if s in have]
         # 68-paste P4: fk own for this build's foreign things; make-before-break
@@ -2662,7 +2662,7 @@ def _build(a, cat):
             try:
                 extra = _build_extra(a)
                 if a.script.endswith(".py"):
-                    if a.frm or a.to or extra:
+                    if a.frm or a.to or a.extra or a.reroute:
                         raise flow.FlowError("a .py build takes no --from, --to, --with or "
                                              "--reroute: it is its own script, change it there")
                     mod = _load_build(a.script)
@@ -2670,6 +2670,9 @@ def _build(a, cat):
                         mod.build, root, name=os.path.basename(a.script), cat=cat, echo=w.echo,
                         stop_on=getattr(mod, "STOP_ON", ()), sized=getattr(mod, "SIZED", True),
                         fresh=a.fresh, watch=w, game=False)
+                    # 5.0.1: its GAME lines (none unless it names them) on the layout it wrote
+                    if code == 0 and not a.no_game:
+                        code = togame.after_build(a.script, cat, extra, echo=w.echo)
                 else:
                     if a.frm or a.to:
                         code, _ctx = flow.run(a.script, a.frm, a.to, cat, echo=w.echo,
@@ -2705,9 +2708,13 @@ def _to_game(a, cat):
         return 2
     if a.script:
         extra = list(a.extra)
-        with open(os.path.join(togame.folder(layout), a.script) if not os.path.isabs(a.script)
-                  else a.script, encoding="utf-8") as fh:
-            have = {ln.cmd for ln in flow.parse(fh.read(), a.script)}
+        path = os.path.join(togame.folder(layout), a.script) if not os.path.isabs(a.script) \
+            else a.script
+        try:
+            have = {ln.cmd for ln in flow.parse(togame.script_text(path), a.script)}
+        except (OSError, flow.FlowError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
         for s in ("diff", "apply"):
             if s in have:
                 extra += [f"{s} --confirm"] if a.confirm else []
@@ -2968,6 +2975,11 @@ def main(argv=None):
     apl.add_argument("--hold", action="store_true")
     apl.add_argument("--yes", action="store_true", help="--script: the OK to paste over the hand "
                     "edits the diff lists")
+    tp = sub.add_parser("to-python", help="5.0.1: a .fkb build script written out as a Python "
+                                           "build script (fkcore.script), its game lines as GAME")
+    tp.add_argument("script", help="the .fkb")
+    tp.add_argument("--out", help="where to write it (default: SCRIPT with .py for .fkb)")
+    tp.add_argument("--force", action="store_true", help="write over a .py that is there")
     sp = sub.add_parser("step", help="3.0: one step of the build script alone, on what the steps "
                                        "before it left (fk route NET, fk place)")
     sp.add_argument("script")
@@ -3516,6 +3528,23 @@ def main(argv=None):
         return 0
     if a.cmd == "build":
         return _build(a, cat)
+    if a.cmd == "to-python":
+        from . import script as scriptmod
+        out = a.out or (a.script[:-len(".fkb")] if a.script.endswith(".fkb") else a.script) + ".py"
+        if os.path.exists(out) and not a.force:
+            print(f"error: {out} is there: --force writes over it", file=sys.stderr)
+            return 2
+        try:
+            with open(a.script, encoding="utf-8") as fh:
+                text = scriptmod.to_python(fh.read(), a.script)
+        except (OSError, flow.FlowError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        with open(out, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        print(f"to-python: {out}, the same steps as {os.path.basename(a.script)} in build(b), its "
+              f"game lines as GAME and its stop_on as STOP_ON")
+        return 0
     if a.cmd == "apply" or (a.cmd == "diff" and not a.what):
         return _to_game(a, cat)
     if a.cmd in ("status", "hold", "unhold", "unroute", "seed"):

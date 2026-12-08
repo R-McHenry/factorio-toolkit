@@ -31,6 +31,7 @@ The build and its steps:
 |---|---|---|
 | `fk build [--to STEP] [--from STEP] [--with 'STEP OPTS'] [--reroute NET] [--fresh] [--confirm] [--yes] [--wait] [--stop]` | `fk build --to report_checks`: the build script in the background (`game\out\build.log`), design only up to that step; `fk build` pastes; `fk build --stop` asks the running build to stop | 1 |
 | `fk apply [--from STEP] [--to STEP] [--area X0,Y0,X1,Y1] [--plot NAME] [--yes]` | `fk build --to write_layout`, look at the layout, then `fk apply`: the build script's game lines alone (diff, live stock, apply and its `stop_on`) on the layout the last build wrote; it waits for a running build | 1 |
+| `fk script [--force]` | writes `game\<surface>.build.py`, the run's `.fkb` as a Python build script (`fkcore.script`): the same steps in `build(b)`, the game lines as `GAME`, the `stop_on` codes as `STOP_ON`. From then on `fk build` runs the `.py`: `build(b)` here, then its `GAME` lines in the game. It runs whole (no `--from`, `--to`, `--with`); `fk build --no-game` stops before the game. Delete the `.py` to go back to the `.fkb` | |
 | `fk status [NET]` | `fk status`: the nets as the router left them, the unrouted with reasons, the compiled store, the log's last lines | 11 |
 | `fk route NET[,NET] [--with ...]` | `fk route coal`: lay those nets again now, every other route kept; nothing pasted. `fk route --try X,Y X,Y`: how a belt would go from tile A to B | 11 |
 | `fk place`, `fk report KIND` | `fk report checks`: one step of the script alone | |

@@ -128,13 +128,46 @@ def read(layout, cat=None, echo=print, link=None, label=None) -> flow.Ctx:
     return ctx
 
 
-def script_lines(script, extra=None, only=None, frm=None, to=None):
-    """The game lines of a ``.fkb`` script, in its order, and its ``stop_on`` codes.
-    ``only``: the steps wanted (``("diff", "report_bom")`` for ``fk diff``). ``frm``, ``to``:
-    steps of the script as ``fk build --from/--to`` names them; only the game lines between
-    them. -> ([flow.Line], {codes}, whether a write_layout line stands in that range)"""
+#: 5.0.1: the game lines of the default build, for a ``.py`` build script to name as its own
+#: (``GAME = togame.DEFAULT_GAME``); a script without ``GAME`` has none, as before
+DEFAULT_GAME = ("diff --scope stale", "report_bom --stock live", "apply --scope stale")
+
+
+def load_py(path):
+    """A ``.py`` build script's module (its top level run, not its ``build``)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "fk_game_" + os.path.splitext(os.path.basename(path))[0].replace(".", "_"), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def script_text(script):
+    """A build script's lines as ``.fkb`` text: a ``.fkb`` as it is; a ``.py`` as its game lines
+    (``GAME``, each a ``.fkb`` line such as ``"apply --scope stale"``) and its ``STOP_ON`` as
+    ``stop_on`` lines (5.0.1: a Python build pastes as a ``.fkb`` does)."""
+    if script.endswith(".py"):
+        mod = load_py(script)
+        game = getattr(mod, "GAME", ())
+        if isinstance(game, str):
+            game = (game,)
+        return "\n".join(list(game) + [f"stop_on {c}" for c in getattr(mod, "STOP_ON", ())]) + "\n"
     with open(script, encoding="utf-8") as fh:
-        every = flow.with_options(flow.parse(fh.read(), script), extra)
+        return fh.read()
+
+
+def script_lines(script, extra=None, only=None, frm=None, to=None):
+    """The game lines of a build script (``.fkb``, or a ``.py``'s ``GAME``), in its order, and
+    its ``stop_on`` codes. ``only``: the steps wanted (``("diff", "report_bom")`` for ``fk
+    diff``). ``frm``, ``to``: steps of the script as ``fk build --from/--to`` names them; only
+    the game lines between them. -> ([flow.Line], {codes}, whether a write_layout line stands in
+    that range; a ``.py`` writes its layout in ``build``, so True)"""
+    every = flow.with_options(flow.parse(script_text(script), script), extra)
+    for ln in every:
+        if script.endswith(".py") and ln.cmd != "stop_on" and not flow.game_line(ln):
+            raise flow.FlowError(f"{script}: GAME names game lines only (diff, report_bom, "
+                                 f"apply), not {ln.cmd!r}: the design steps go in build(b)")
     names = [ln.cmd for ln in every]
     first = flow._at(names, frm) if frm else 0
     last = flow._at(names, to) if to else len(every) - 1
@@ -142,7 +175,8 @@ def script_lines(script, extra=None, only=None, frm=None, to=None):
                              for a in ln.args}
     todo = [ln for ln in every[first:last + 1]
             if flow.game_line(ln) and (only is None or ln.cmd in only)]
-    return todo, stops, any(ln.cmd == "write_layout" for ln in every[first:last + 1])
+    wrote = script.endswith(".py") or any(ln.cmd == "write_layout" for ln in every[first:last + 1])
+    return todo, stops, wrote
 
 
 def line(cmd, *args):
@@ -220,6 +254,11 @@ def run(what, layout, *, script=None, extra=None, frm=None, to=None, **how):
             path, extra, ("diff", "report_bom") if what == "diff" else None, frm, to)
     except (GameError, OSError, flow.FlowError) as exc:
         echo(f"error: {exc}")
+        return 2, None
+    if not todo and path.endswith(".py"):
+        echo(f"error: {os.path.basename(path)} names no game lines: give it GAME (GAME = "
+             f"togame.DEFAULT_GAME is the default build's diff, live stock and apply), or run "
+             f"fk {what} without --script")
         return 2, None
     how = {k: v for k, v in how.items() if k in ("cat", "echo", "link", "ctx")}
     return lines(layout, todo, stop_on=stops, label=os.path.basename(path), **how)

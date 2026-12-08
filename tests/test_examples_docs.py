@@ -57,7 +57,7 @@ STEPS = {"shape": "# -- step 2"}
 TERRAIN = {"ore-patch": "0,0 60x40", "mixed-patch": "0,40 60x40"}
 #: the fk wrapper's own commands (agent/fk.py) besides fkcore's subcommands
 WRAPPER = {"build", "look", "wait", "stage", "lab", "alone", "sim", "map", "capture", "catalog",
-           "route", "place", "report", "compile", "lua", "stats"}
+           "route", "place", "report", "compile", "lua", "stats", "script"}
 #: words after `fk` in the docs that are not commands (a sentence goes on)
 NOT_COMMANDS = {"X", "commands", "command", "run", "is", "the", "and", "or", "a", "in", "to", "of",
                 "lines", "build:", "lab:", "look:", "alone:", "wait:", "on", "build's", "look's",

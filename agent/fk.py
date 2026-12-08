@@ -466,10 +466,16 @@ def _script():
     """The run's build script: ``<surface>.build.fkb`` of the first surface file in game\\ that
     is not ``free`` (3.1; was: in play mode), else the first. 2.0.3: the first alone let a
     ``lab.build.fkb`` copied into game\\ take every ``fk build`` of nauvis (it comes first
-    alphabetically)."""
+    alphabetically). 5.0.1: a ``<surface>.build.py`` beside it is the script instead (a build
+    in Python, ``fk script`` writes one from the .fkb)."""
     found = sorted(f for f in os.listdir(GAME) if f.endswith(".build.fkb"))
+    py = {f[:-len(".py")] + ".fkb" for f in os.listdir(GAME) if f.endswith(".build.py")}
+    found = sorted(set(found) | py)
     if not found:
-        sys.exit("fk: no <surface>.build.fkb in game\\")
+        sys.exit("fk: no <surface>.build.fkb (or .build.py) in game\\")
+
+    def _which(fkb):
+        return fkb[:-len(".fkb")] + ".py" if fkb in py else fkb
     for f in sorted(os.listdir(GAME)):
         if not f.endswith(".surface") or f[:-len(".surface")] + ".build.fkb" not in found:
             continue
@@ -481,11 +487,13 @@ def _script():
         free = re.search(r"^\s*free\s*(?:yes|on|true)?\s*(?:#|$)", text, re.M | re.I) \
             or re.search(r"^\s*mode\s+lab\b", text, re.M)
         if not free:
-            return f[:-len(".surface")] + ".build.fkb"
-    return found[0]
+            return _which(f[:-len(".surface")] + ".build.fkb")
+    return _which(found[0])
 
 
 def _steps(script):
+    if script.endswith(".py"):
+        return []          # a Python build is one call: no steps to name with --from/--to
     names = []
     with open(os.path.join(GAME, script), encoding="utf-8") as fh:
         for raw in fh:
@@ -519,6 +527,8 @@ def build(cfg, args):
     --no-game``), then the script's game lines on the host, on the layout the build wrote
     (``fkcore apply . --script``; ``fkcore diff`` when the steps asked for stop before apply)."""
     script = _script()
+    if script.endswith(".py"):
+        return _build_py(cfg, script, args)
     names = _steps(script)
     i = _at(names, args[args.index("--from") + 1]) if "--from" in args else 0
     j = _at(names, args[args.index("--to") + 1]) if "--to" in args else len(names) - 1
@@ -553,6 +563,27 @@ def build(cfg, args):
             os.path.join(GAME, "out", "floorplan"))
         code = remote(cfg, [what, "." if wrote else "out/floorplan", "--script", script]
                       + span + game, footer=False)
+        pull(cfg)
+    return code
+
+
+def _build_py(cfg, script, args):
+    """5.0.1: a build in Python (``game\\<surface>.build.py``, ``fkcore.script``): its
+    ``build(b)`` here, then its ``GAME`` lines on the host, on the layout it wrote, with its
+    ``STOP_ON`` (``fkcore apply . --script``). It runs whole: change the script, not the
+    command. ``--no-game``: the design only."""
+    for flag in ("--from", "--to", "--with", "--reroute"):
+        if flag in args:
+            sys.exit(f"fk build: {script} is a Python build, and it runs whole: {flag} is for a "
+                     ".fkb. Change the script (its build(b) and GAME), or use --no-game to stop "
+                     "before the game lines")
+    _avail_first(cfg)
+    fresh = ["--fresh"] if "--fresh" in args else []
+    code = local(cfg, ["build", script, "--no-game"] + fresh)
+    push(cfg)
+    if code == 0 and "--no-game" not in args:
+        game = [f for f in ("--confirm", "--yes") if f in args]
+        code = remote(cfg, ["apply", ".", "--script", script] + game, footer=False)
         pull(cfg)
     return code
 
@@ -607,7 +638,9 @@ def main(argv):
                   "adds options to a step for this build only (--with 'cover robots --fresh'); "
                   "--reroute lays these nets (or every net inside an instance) again; "
                   "--fresh designs from a clean slate (no committed .fkp, last routes or "
-                  "compiled modules read: a module's test) "
+                  "compiled modules read: a module's test); "
+                  "with game\\<surface>.build.py (fk script writes it) the build is that script, "
+                  "whole: build(b) here, its GAME lines in the game, --no-game to stop before them "
                   "(docs\\TOOLKIT.md, \"The build script\")")
             return 0
         if "--stop" in rest:
@@ -782,6 +815,16 @@ def main(argv):
         code = local(cfg, ["material", "."] + rest)
         footer(cfg)
         return code
+    if cmd == "script":
+        # 5.0.1: the run's .fkb written out as game\<surface>.build.py, which fk build then runs
+        found = sorted(f for f in os.listdir(GAME) if f.endswith(".build.fkb"))
+        fkb = rest[0] if rest and not rest[0].startswith("-") else None
+        if fkb is None:
+            cur = _script()
+            fkb = cur[:-len(".py")] + ".fkb" if cur.endswith(".py") else cur
+        if fkb not in found:
+            sys.exit(f"fk script: no {fkb} in game\\ ({', '.join(found) or 'none there'})")
+        return local(cfg, ["to-python", fkb] + [f for f in rest if f == "--force"])
     if cmd == "apply":
         # 5.0.1: the game half of a build alone, on the layout the last build wrote: the script's
         # diff, live stock and apply lines, with its options and its stop_on (fk build --to

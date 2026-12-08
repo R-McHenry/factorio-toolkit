@@ -254,6 +254,44 @@ class WrittenLayoutTest(unittest.TestCase):
         self.assertIn("no layout", err.getvalue())
 
 
+class PythonBuildGameTest(unittest.TestCase):
+    """SPEC B1, B3 (5.0.1): a Python build script pastes as a .fkb does: its GAME lines, with its
+    STOP_ON, run after build(b) on the layout it wrote; without GAME it has none, as before."""
+
+    def setUp(self):
+        self.root, self.fkb = game(self)
+
+    def write(self, name, text):
+        path = os.path.join(self.root, name)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        return path
+
+    def test_to_python_carries_the_game_lines_and_stops(self):
+        with open(self.fkb, encoding="utf-8") as fh:
+            text = script.to_python(fh.read(), self.fkb)
+        py = self.write("nauvis.build.py", text)
+        want, wstops, _ = togame.script_lines(self.fkb)
+        got, stops, wrote = togame.script_lines(py)
+        self.assertEqual([(ln.cmd, ln.args) for ln in got], [(ln.cmd, ln.args) for ln in want])
+        self.assertEqual(stops, wstops)
+        self.assertTrue(wrote)
+
+    def test_a_script_without_game_pastes_nothing_and_says_so_when_asked(self):
+        py = self.write("b.py", "STOP_ON = ('by-hand',)\n\ndef build(b):\n    pass\n")
+        todo, stops, _ = togame.script_lines(py)
+        self.assertEqual((todo, stops), ([], {"malformed", "by-hand"}))
+        said = []
+        code, _ctx = togame.run("apply", self.root, script="b.py", echo=said.append)
+        self.assertEqual(code, 2)
+        self.assertIn("names no game lines", said[0])
+
+    def test_game_names_game_lines_only(self):
+        py = self.write("c.py", "GAME = ('route --only all',)\n\ndef build(b):\n    pass\n")
+        with self.assertRaises(flow.FlowError):
+            togame.script_lines(py)
+
+
 class AgentTest(unittest.TestCase):
     """SPEC B3: a run's ``fk build`` is the build here and the paste where the game is."""
 
@@ -284,6 +322,33 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(self.calls, [
             ("here", ["build", "nauvis.build.fkb", "--no-game"]), "push",
             ("host", ["apply", ".", "--script", "nauvis.build.fkb", "--yes"]), "pull"])
+
+    def test_a_python_build_runs_here_and_its_game_lines_there(self):
+        """5.0.1: game\\<surface>.build.py is the run's script when it is there (fk script
+        writes it); fk build runs build(b) here and its GAME lines on the host."""
+        with open(os.path.join(self.root, "nauvis.build.py"), "w", encoding="utf-8") as fh:
+            fh.write("GAME = ('apply --scope stale',)\n\ndef build(b):\n    pass\n")
+        fk = self.fk
+        log = self.calls
+        with mock.patch.object(fk, "GAME", self.root), \
+                mock.patch.object(fk, "_avail_first", lambda cfg: None), \
+                mock.patch.object(fk, "push", lambda cfg: log.append("push")), \
+                mock.patch.object(fk, "pull", lambda cfg, stats=False: log.append("pull")), \
+                mock.patch.object(fk, "local", lambda cfg, a, link=False:
+                                  log.append(("here", a)) or 0), \
+                mock.patch.object(fk, "remote", lambda cfg, a, footer=True, data=None:
+                                  log.append(("host", a)) or 0):
+            self.assertEqual(fk._script(), "nauvis.build.py")
+            self.assertEqual(fk.build({"host": "x"}, ["--yes"]), 0)
+            self.assertEqual(self.calls, [
+                ("here", ["build", "nauvis.build.py", "--no-game"]), "push",
+                ("host", ["apply", ".", "--script", "nauvis.build.py", "--yes"]), "pull"])
+            del self.calls[:]
+            self.assertEqual(fk.build({"host": "x"}, ["--no-game"]), 0)
+            self.assertEqual(self.calls, [("here", ["build", "nauvis.build.py", "--no-game"]),
+                                          "push"])
+            with self.assertRaises(SystemExit):              # it runs whole: no --to
+                fk.build({"host": "x"}, ["--to", "route"])
 
     def test_fk_apply_is_the_scripts_game_lines_alone(self):
         """5.0.1: ``fk apply`` (absent in 5.0.0: "unknown command") pastes the layout the last

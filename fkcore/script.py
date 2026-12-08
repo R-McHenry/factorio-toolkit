@@ -858,9 +858,14 @@ def to_python(text, path="<fkb>", name="build"):
     cs, stops, lines = calls(text, path)
     before, after = _stock_calls(lines)
     sized = any(c.step == "size" for c in cs)
+    # 5.0.1: its game lines, which run after build(b) on the layout it wrote
+    game = tuple(" ".join([ln.cmd] + list(ln.args)) for ln in flow.parse(text, path)
+                 if flow.game_line(ln))
     out = [f'"""{os.path.basename(path)} as a build script (fkcore.script.to_python)."""',
            "from fkcore import script", "", "",
-           f"STOP_ON = {tuple(stops)!r}", f"SIZED = {sized!r}", "", "",
+           f"STOP_ON = {tuple(stops)!r}", f"SIZED = {sized!r}",
+           "#: the game lines, run after build(b) on the layout it wrote (fk build, fk apply)",
+           f"GAME = {game!r}", "", "",
            f"def {name}(b):"]
     for i, c in enumerate(cs):
         if i in before:
