@@ -231,6 +231,8 @@ class StepsAreSaved(unittest.TestCase):
                          read(other, "out", "report_checks.txt"))
 
     def test_a_changed_input_is_run_again_from_where_it_is_read(self):
+        """SPEC U3: a change re-runs only the steps whose inputs changed (the units inside the
+        route step are the compile store's, tested with it)."""
         b1, _ = self.run_it(lambda b: offline(b, write=False))
         self.assertEqual(b1.taken, [])
         # another option on the route step: the steps before it stand, it and the rest run

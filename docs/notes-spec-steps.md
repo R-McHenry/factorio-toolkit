@@ -401,3 +401,31 @@ Measured on the way:
 Left for the router side: S2 (a kept route whose ask rose is grown or laid again), S5 as
 above, S7 (`patch=` rows as seeds), H3 and H4 (sharing off; a seeded piece on a shared belt).
 The agent docs (`agent/docs/LANGUAGE.md`) do not have the two source words yet.
+
+## The promises that need no router (12-08)
+
+`tests/test_contract.py` (11 tests, about 2 s) and one docstring in `tests/test_script.py`.
+
+Kept already, now with a test that names them: B1 (a script of its own shape, run by `python
+my_build.py GAME`), U3 (step level: `StepsAreSaved`), U6 (`out/timings.txt`), P2 (the default
+build asks for the `hands` step and no other rung; tier may lay yellow only), T2 and D4 (read
+from SPEC.md's text), U2 (for the steps up to `place`, `asks` and `judge`: the same game in two
+folders gives the same results and the same store keys).
+
+Built: `steps.search` and `Build.search` (B11: a layout's entities by net, role, kind and area;
+a table's rows by net, role and kind), `steps.judge(only=)` (the judge's half of B9), and
+`tests/data/contract-surface.json` (B18: the names of `steps.__all__`, each function's
+arguments, each data shape's fields and `Build`'s methods; a change shows in the test, and
+`python tests/test_contract.py --write-surface` writes it again).
+
+Not kept, or not testable:
+
+- U2, U4, U5 for the route step: it reads its net files under `out/design`, and a failed net's
+  group retry stops on `time.monotonic()` (`group_budget` seconds), so a slow machine can store
+  another result. Router side.
+- B9: the router for one unit and one net is the router branch's (`route_unit`, `route_net`).
+- B12: a script reads and changes layouts between steps (`b.layouts`, `b.take`, patches) and
+  may put netlists back (`b.take(flats=)`, after which nothing is saved); nothing marks what it
+  changed as the designer's except a patch's `patch=` row, and creating an instance or a net
+  from a script is untested.
+- T1, T3, D1, D3 are about how the document is written and kept; no test here names them.

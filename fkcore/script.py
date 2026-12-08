@@ -661,6 +661,12 @@ class Build:
         if self.ctx.layouts:
             flow._stock_say(self.ctx, when)
 
+    def search(self, factory, **by):
+        """``steps.search`` over ``factory``'s layout as the steps left it (SPEC B11): ``net=``,
+        ``role=``, ``kind=``, ``area=``. -> [fkp.Entity]"""
+        return stepsmod.search(self.ctx.layouts[factory], self.ctx.cat,
+                               flat=self.ctx.flats.get(factory), **by)
+
     def take(self, *, layouts=None, flats=None):
         """Put a candidate in place: the layouts (and netlists) the steps after this read. A
         saved step is keyed by what was taken (the layouts' ``.fkp`` text)."""

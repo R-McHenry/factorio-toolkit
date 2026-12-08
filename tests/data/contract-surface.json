@@ -1,0 +1,594 @@
+{
+ "Build": {
+  "after": [
+   "step",
+   "fn",
+   "target",
+   "module",
+   "at",
+   "kind",
+   "name"
+  ],
+  "apply": [
+   "o"
+  ],
+  "asks": [
+   "o"
+  ],
+  "checks": [
+   "which",
+   "extra",
+   "o"
+  ],
+  "cover_power": [
+   "o"
+  ],
+  "cover_robots": [
+   "o"
+  ],
+  "diff": [
+   "o"
+  ],
+  "elaborate": [
+   "o"
+  ],
+  "find": [
+   "code",
+   "where",
+   "msg"
+  ],
+  "floorplan": [
+   "o"
+  ],
+  "hands": [
+   "mode",
+   "o"
+  ],
+  "hold": [
+   "net",
+   "o"
+  ],
+  "judge": [
+   "o"
+  ],
+  "place": [
+   "o"
+  ],
+  "read_surface": [
+   "name",
+   "o"
+  ],
+  "read_terrain": [
+   "name",
+   "o"
+  ],
+  "report_bom": [
+   "o"
+  ],
+  "report_checks": [
+   "which",
+   "extra",
+   "o"
+  ],
+  "report_rates": [
+   "o"
+  ],
+  "route": [
+   "o"
+  ],
+  "run_models": [
+   "o"
+  ],
+  "search": [
+   "factory",
+   "by"
+  ],
+  "seed": [
+   "net",
+   "pieces",
+   "o"
+  ],
+  "size": [
+   "o"
+  ],
+  "step": [
+   "cmd",
+   "words",
+   "later",
+   "line",
+   "text",
+   "options"
+  ],
+  "stock": [
+   "when"
+  ],
+  "stop_on": [
+   "codes",
+   "o"
+  ],
+  "take": [
+   "layouts",
+   "flats"
+  ],
+  "tier": [
+   "mode",
+   "o"
+  ],
+  "unroute": [
+   "net",
+   "o"
+  ],
+  "write_layout": [
+   "o"
+  ]
+ },
+ "script": [
+  "Build",
+  "Call",
+  "PATCH_AFTER",
+  "PATCH_ATTR",
+  "Patch",
+  "Piece",
+  "Stopped",
+  "Target",
+  "calls",
+  "read_force",
+  "run",
+  "run_fkb",
+  "to_python"
+ ],
+ "steps": {
+  "ASK_BASES": [
+   "value",
+   [
+    "stated",
+    "recipe",
+    "net",
+    "intermittent",
+    "unrated",
+    "idle"
+   ]
+  ],
+  "ASK_TOLERANCE": [
+   "value",
+   0.99
+  ],
+  "AskNet": [
+   "fields",
+   "net",
+   "supply",
+   "demand",
+   "total"
+  ],
+  "AskRow": [
+   "fields",
+   "net",
+   "end",
+   "role",
+   "item",
+   "rate",
+   "stated",
+   "intermittent",
+   "lane",
+   "basis",
+   "kind",
+   "why",
+   "own"
+  ],
+  "AskTable": [
+   "fields",
+   "rows",
+   "nets",
+   "basis",
+   "lines",
+   "checks"
+  ],
+  "Bom": [
+   "fields",
+   "need",
+   "unmade",
+   "lines",
+   "checks"
+  ],
+  "Checked": [
+   "fields",
+   "reports",
+   "lines",
+   "checks"
+  ],
+  "DEFAULT_CHECKS": [
+   "value",
+   [
+    "connect",
+    "long-pipes",
+    "sinks",
+    "invariants",
+    "lane-mix",
+    "bootstrap",
+    "platform"
+   ]
+  ],
+  "Floorplan": [
+   "fields",
+   "layouts",
+   "surface_layout",
+   "composed",
+   "domains",
+   "lines",
+   "checks"
+  ],
+  "Force": [
+   "fields",
+   "hand",
+   "bulk_hand",
+   "belt_stack",
+   "note"
+  ],
+  "Ground": [
+   "fields",
+   "terrain",
+   "blocked",
+   "lines",
+   "checks"
+  ],
+  "JUDGE_CLASSES": [
+   "value",
+   [
+    "design-bound",
+    "limited-by-setting",
+    "unresolved"
+   ]
+  ],
+  "JudgeNet": [
+   "fields",
+   "net",
+   "status",
+   "cls",
+   "why",
+   "asked",
+   "got"
+  ],
+  "JudgeRow": [
+   "fields",
+   "net",
+   "end",
+   "role",
+   "item",
+   "asked",
+   "got",
+   "met",
+   "why"
+  ],
+  "Judged": [
+   "fields",
+   "rows",
+   "nets",
+   "verdict",
+   "lines",
+   "checks"
+  ],
+  "Laid": [
+   "fields",
+   "layouts",
+   "lines",
+   "checks",
+   "changed"
+  ],
+  "Module": [
+   "fields",
+   "factory",
+   "module",
+   "path",
+   "place"
+  ],
+  "Netlist": [
+   "fields",
+   "flats",
+   "lines",
+   "checks",
+   "failed"
+  ],
+  "Placement": [
+   "fields",
+   "layouts",
+   "previous",
+   "renames",
+   "lines",
+   "checks",
+   "flats"
+  ],
+  "Rates": [
+   "fields",
+   "models",
+   "routed",
+   "made",
+   "routed_made",
+   "lines",
+   "checks"
+  ],
+  "STEPS": [
+   "value",
+   [
+    "read_surface",
+    "read_terrain",
+    "elaborate",
+    "size",
+    "asks",
+    "report_rates",
+    "place",
+    "route",
+    "hands",
+    "tier",
+    "judge",
+    "cover_robots",
+    "cover_power",
+    "floorplan",
+    "checks",
+    "report_bom",
+    "write_layout"
+   ]
+  ],
+  "Sized": [
+   "fields",
+   "flats",
+   "sizing",
+   "lines",
+   "checks"
+  ],
+  "StepError": [
+   "class"
+  ],
+  "SurfaceRead": [
+   "fields",
+   "surface",
+   "modules",
+   "previous",
+   "lines",
+   "checks"
+  ],
+  "Verdict": [
+   "fields",
+   "complete",
+   "nets",
+   "not_routed",
+   "design_bound",
+   "limited",
+   "unresolved",
+   "leaking",
+   "line"
+  ],
+  "Written": [
+   "fields",
+   "files",
+   "lines",
+   "checks"
+  ],
+  "asks": [
+   "args",
+   "flat",
+   "cat",
+   "model"
+  ],
+  "checks": [
+   "args",
+   "layouts",
+   "flats",
+   "cat",
+   "composed",
+   "surface",
+   "prior",
+   "which",
+   "extra"
+  ],
+  "cover_power": [
+   "args",
+   "layouts",
+   "flats",
+   "cat",
+   "pole",
+   "robust",
+   "seed",
+   "area",
+   "trim",
+   "fresh",
+   "flat",
+   "check",
+   "surface",
+   "ground",
+   "previous",
+   "blocked"
+  ],
+  "cover_robots": [
+   "args",
+   "layouts",
+   "flats",
+   "cat",
+   "roboport",
+   "storage",
+   "trim",
+   "fresh",
+   "surface",
+   "infra",
+   "previous",
+   "blocked"
+  ],
+  "elaborate": [
+   "args",
+   "modules",
+   "cat",
+   "previous",
+   "sized"
+  ],
+  "floorplan": [
+   "args",
+   "surface",
+   "layouts",
+   "flats",
+   "cat",
+   "bridge_power",
+   "infra",
+   "ground",
+   "previous",
+   "blocked"
+  ],
+  "hands": [
+   "args",
+   "layouts",
+   "flats",
+   "cat",
+   "mode",
+   "allow",
+   "hand",
+   "bulk_hand",
+   "downgrade",
+   "previous",
+   "models",
+   "route_hand",
+   "buildable",
+   "note"
+  ],
+  "judge": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "table",
+   "force",
+   "failed",
+   "capped",
+   "only"
+  ],
+  "modules_of": [
+   "args",
+   "surface",
+   "root"
+  ],
+  "need_of": [
+   "args",
+   "table"
+  ],
+  "place": [
+   "args",
+   "flats",
+   "modules",
+   "cat",
+   "previous",
+   "ground",
+   "allowed"
+  ],
+  "read_surface": [
+   "args",
+   "root",
+   "name",
+   "fresh"
+  ],
+  "read_terrain": [
+   "args",
+   "root",
+   "name",
+   "cat",
+   "reach",
+   "surface"
+  ],
+  "report_bom": [
+   "args",
+   "layouts",
+   "flats",
+   "cat",
+   "composed",
+   "stock",
+   "stock_name"
+  ],
+  "report_rates": [
+   "args",
+   "flats",
+   "cat",
+   "models",
+   "layouts",
+   "surface",
+   "sizing",
+   "force",
+   "again"
+  ],
+  "route": [
+   "args",
+   "flat",
+   "layout",
+   "cat",
+   "bounds",
+   "margin",
+   "retries",
+   "limit",
+   "blocked",
+   "hand",
+   "patch",
+   "ug",
+   "m2m",
+   "group_budget",
+   "group_max",
+   "first",
+   "skip",
+   "memo",
+   "again",
+   "on_net",
+   "on_reach",
+   "seeds",
+   "retry",
+   "pipe",
+   "store",
+   "keep",
+   "stale",
+   "regions",
+   "pinned_hand",
+   "hand_size",
+   "costs",
+   "standing",
+   "manual"
+  ],
+  "search": [
+   "args",
+   "data",
+   "cat",
+   "flat",
+   "net",
+   "role",
+   "kind",
+   "area"
+  ],
+  "size": [
+   "args",
+   "flats",
+   "modules",
+   "cat",
+   "previous",
+   "surface",
+   "ground",
+   "payback"
+  ],
+  "tier": [
+   "args",
+   "layouts",
+   "flats",
+   "cat",
+   "mode",
+   "allow",
+   "budgets",
+   "hand",
+   "bulk_hand",
+   "downgrade",
+   "every",
+   "models",
+   "note"
+  ],
+  "write_layout": [
+   "args",
+   "layouts",
+   "modules",
+   "cat",
+   "root",
+   "surface",
+   "surface_layout",
+   "history"
+  ]
+ }
+}

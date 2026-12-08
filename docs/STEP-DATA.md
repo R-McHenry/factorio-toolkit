@@ -370,6 +370,16 @@ cover_robots), on every build, a saved step included.
   (owner of the route, state): state is `routed`, `waiting`, `failed` or `skipped`. The net
   files still write the eight statuses; nothing prints the pair yet.
 
+### Searching step data (SPEC B11), since 12-08
+
+`steps.search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=None)` -> a
+list in the data's order. `data` is a layout (its entities) or a table (`AskTable`, `Judged`, a
+list of rows). `role`: `driver` | `consumer` (an end; of entities, with the factory's `flat`) |
+`carrier` (an entity laid for a net). `kind`: an entity's name or catalog kind; a row's `kind`.
+`area`: (x0, y0, x1, y1) on an entity's centre, edges included; rows have no place.
+`b.search(factory, **by)` is the same over the Build's layout. `steps.judge(..., only=)` gives
+the judgement of some nets or units (`unit/...` nets) of a whole layout.
+
 ### Saved steps (SPEC B17, `fkcore/stepstore.py`)
 
 With `resume=True` (off by default) a step's result is saved as the step returns, under
