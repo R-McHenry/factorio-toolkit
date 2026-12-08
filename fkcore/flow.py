@@ -1627,6 +1627,44 @@ def s_route(ctx, args):
         finally:
             route.PROGRESS = saved
             design.clear_now(ctx.out, factory)
+        # SPEC S5: ``hold`` seeds the net's whole current route. A held route that is whole
+        # stands as held (a seed of every piece lays nothing more); one that does not connect
+        # is laid through its pieces by the router, which completes it around them
+        for net in sorted(held):
+            why = r.failed.get(net, "")
+            if recs.get(net, {}).get("status") != "held" or "does not connect" not in why \
+                    or not _seedable(flat, net, ctx.cat):
+                continue
+            mine = list(held[net])
+            keys = {e.key for e in mine}
+            lay2 = r.layout.copy()
+            for k in keys:
+                lay2.entities.pop(k, None)
+            r2 = stepsmod.route(flat, lay2, ctx.cat, limit=limit, blocked=blocked, hand=hand,
+                                ug=ug, pipe=pipe,
+                                standing=_frame_standing(ctx, factory, lay.size),
+                                pinned_hand=not availmod.is_any(ctx.hand_requested),
+                                hand_size=_hands(ctx, {})[:2], seeds={net: mine},
+                                regions=regions, costs=costs, ladders=lads,
+                                only=("net", [net]))
+            line = next((k for k, ln in enumerate(r.lines)
+                         if ln.startswith("FAILED") and ln.split()[1] == f"{net}:"), None)
+            if net in r2.failed:
+                r.failed[net] = (f"{why}; the router could not complete it around your "
+                                 f"{len(mine)} pieces ({r2.failed[net]})")
+                if line is not None:
+                    r.lines[line] = f"FAILED    {net}: {r.failed[net]}"
+                continue
+            more = [e for e in r2.layout.entities.values()
+                    if e.owner == "~" + net and e.key not in keys]
+            r.layout = r2.layout
+            r.failed.pop(net)
+            text = (f"held      {net}: {why}: the router completed it around your "
+                    f"{len(mine)} pieces with {len(more)} of its own")
+            if line is not None:
+                r.lines[line] = text
+            else:
+                r.lines.append(text)
         # every net as this step left it, the nets that failed with the ground they failed on: the
         # next build does not search them again while it stands (route --again NET does)
         standing = {}
@@ -1946,6 +1984,15 @@ def _keep_standing(ctx, factory, lay, old, pinned, again, held, changed=(), stal
             f"net{'s' if len(kept) != 1 else ''} the build would lay again stand instead "
             "(kept, patched, or held with the net failing; fk build --reroute NET lays one anew)"
             ] + [f"  standing  {n}: was {w}" for n, w in sorted(kept.items())]
+
+
+def _seedable(flat, net, cat):
+    """SPEC S5: a held net whose route the router completes through its pieces: a net of one
+    belt (a lane pair, a ribbon of several belts and a fluid net stand as held)."""
+    fn = flat.nets.get(net)
+    if fn is None or getattr(fn, "width", 1) > 2:
+        return False
+    return not fn.items or not all(cat.is_fluid(i) for i in fn.items)
 
 
 def script_patch_attr():

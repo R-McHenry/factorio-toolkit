@@ -256,23 +256,28 @@ class PlantedSeededTest(_Planted):
 
 
 class PlantedHeldTest(_Planted):
-    """4.3.0: the route step stood a held route unjudged and counted it kept (route.txt: "12
-    kept ... 0 failed", "kept gear"); only report_checks' connect found it partly connected.
-    5.0 step 6: the route step judges it as it judges a route it laid; the net fails, and the
-    file stays held with every carrier the player planted."""
+    """SPEC S5, S3: ``hold`` seeds the net's whole current route. 4.3.0 stood a held route
+    unjudged and counted it kept; 5.0 step 6 judged it and failed the net. Now the route step
+    judges it, finds it does not connect, and completes it around the planted pieces, which
+    stand as planted; the file stays held with every carrier the player planted (the
+    designer's), and the whole layout's judge counts the net connected."""
     status = "held"
 
     def test_a_held_route_stands_as_held(self):
         self.assertEqual((self.rec["status"], len(self.rec["ents"])), ("held", len(self.planted)))
 
     def test_report_checks_judges_a_held_route(self):
-        self.assert_report_checks_reports()
+        self.assertIn("main: 12 nets: 12 connected", self.checks_txt)
 
     def test_the_route_step_judges_a_held_route(self):
-        # PLAN-ROUTER step 6, "every status is judged"
-        self.assert_route_step_reports()
-        self.assertIn("does not connect", self.rec["why"])
-        self.assertIn(" 11 kept", self.route_txt)       # gear is failed, not kept
+        # PLAN-ROUTER step 6, "every status is judged": and a held route that does not connect
+        # is completed around its pieces
+        self.assertRegex(self.route_txt, r"held\s+gear: its route does not connect .*: the "
+                                         r"router completed it around your \d+ pieces")
+        self.assertRegex(self.route_txt, r"main: \d+ routed, 11 kept .*, 0 failed")
+        lay = fkp.load(os.path.join(self.out, "route", "main.fkp"))
+        laid = {(e.name, e.x, e.y, e.dir) for e in lay.entities.values() if e.owner == "~gear"}
+        self.assertTrue({(e.name, e.x, e.y, e.dir) for e in self.planted} < laid)
 
 
 class PlantedManualTest(_Planted):
@@ -492,7 +497,8 @@ class HoldWordTest(_Game):
         self.assertEqual((first["status"], first["pin"]), ("held", "source"))
         self.assertTrue(first["ents"])
         self.assertIn("main: held gear: the source holds it", self.read("out/route.txt"))
-        # the player takes a belt out of the held route: it stands as edited, judged, failed
+        # the player takes a belt out of the held route: its pieces stand as edited, it is
+        # judged, and (SPEC S5: the hold seeds the whole route) completed around them
         belts = [e for e in first["ents"] if e.name == "transport-belt"]
         gone = belts[len(belts) // 2].key
         planted = [e for e in first["ents"] if e.key != gone]
@@ -500,7 +506,8 @@ class HoldWordTest(_Game):
         self.build(to="route")
         route_txt = self.read("out/route.txt")
         again = self.gear()
-        self.assertRegex(route_txt, r"FAILED\s+gear:.*does not connect", route_txt)
+        self.assertRegex(route_txt, r"held\s+gear: its route does not connect .*: the router "
+                                    r"completed it around your", route_txt)
         self.assertEqual((again["status"], again["pin"], len(again["ents"])),
                          ("held", "source", len(planted)))
         # the player mends it, and the word comes off the line: the route is the router's
