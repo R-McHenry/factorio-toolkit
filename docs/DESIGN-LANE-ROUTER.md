@@ -1,241 +1,275 @@
-# The lane router (PLAN-4.0 part N): lanes as the search's resource
+# The lane router, as built (router 5.0)
 
-Written 2026-11-08 on `claude/40-lanes`. DESIGN-LANES-2.1.md (the October branch, Rory's
-decisions A1-A7 of 2026-10-24/25) restated for today's toolkit: units routed once with a store,
-`NetJob`, the design database, patching by branch, one physics table (`fkcore/lanephys.py`) and
-one judge (`lanes.reach`). This is the spec the kernel port follows; `fkcore/lanesearch.py` is the
-Python reference, `native/fkroute/src/lane.rs` the same search step for step.
+Rewritten 2026-12-07 on `claude/router50-finish` at `87a2e2b` (`compiled.ROUTER` 5.0-w16.25,
+kernel 0.5.10), for a developer who has to change the router. It says what the code does today.
+Where a statement rests on a note and not on code I read, it says so. The earlier text of this
+page (the PLAN-4.0 part N spec of 2026-11-08, with the October decisions A1 to A7 and the 4.0
+waves) is in git history; much of it still holds and is summarised in section 1.
 
-## 1. The model (what October decided, what stands)
+Plan and history: `..\assessment-20261206\PLAN-ROUTER.md`; the builders' handovers
+`docs\notes-50-finish.md` (W3 to W16, the targets, the review jobs) and
+`docs\notes-50-fix-{judge,kernel,tests}.md`; the release draft `docs\RELEASE-5.0.md`.
 
-- **The lane is the unit.** A belt tile has one heading and two lane slots, L and R looking
-  along the flow. A net does not own a belt: a belt tile is two lane slots any nets may hold,
-  one item per lane; a net alone on a belt holds one lane and the other is free for the search
-  (A6d, "one net per belt is retired"). Two nets on one belt are two lane facts, not a pair job.
-- **One physics table.** Everything that happens to lanes is a row of `lanephys` (CORE-V2's
-  measured table): keep moves (straight, turn, tunnel, splitter), `side` (both incoming lanes
-  onto the near lane), `ug_side` (only the open side's lane goes through, the other is blocked),
-  `drop_lane`, `turn_drop_lane`, `mine_lane`, `entry` (how a feed enters: a belt fed from one
-  side with nothing behind turns, with something behind or from both sides it side-loads). The
-  search, the kernel (`lanephys.table()` as data; nothing in Rust states a rule) and the judge
-  read the same rows. A rule anywhere else is a bug.
-- **One judge.** What a laid layout's lanes hold is `lanes.reach` over the lane graph
-  (`lanes.build` over `connect`), labels carried along every edge by the table. The search
-  predicts lanes with the same rows, so it cannot disagree with the judge where the moves are
-  the table's; `routed`'s WRONG-LANE stays the audit after the fact.
-- **No join by accident** (A6b). A connector next to another net's joins it without anyone
-  meaning to: a belt pointing into a belt side-loads or runs on into it; an inserter beside a
-  belt picks from or drops onto it; an entrance pairs with the first end ahead. So every move
-  checks what it would feed and what would feed it. A join the search chose is a move it priced
-  (an entry, a ride, a drop onto a host) and is reported `shared`; anything else is prevented
-  (the tile a host's chain ends into is entered only from that chain; a leaf's front is never a
-  host; the tile ahead of a belt end is the consumer's own belt) or, where it still happens, a
-  check line (`unchosen`: a pair of nets whose items meet on a belt no `shared` line reports).
-- **Sharing costs.** A tile ridden on a host costs `ride` (0.15) against 1 for a belt of one's
-  own, so nets share where the search finds that cheaper. Negotiation over lane slots (N4): a
-  belt lane is a resource `(tile, lane)`, everything else `(tile)`; pres and hist as today.
+## 1. The model
 
-## 2. The state
+- **Lanes are the resource.** A belt tile has one heading and two lane slots, L and R looking
+  along the flow. A search state is `(x, y, h, ex, L, R)`: the tile, the heading it arrived with,
+  whether it just left an underground, and what each lane holds as a small id: `EMPTY` (0), one of
+  the job's nets (1..k), or `FOREIGN` (255, a standing carrier's passenger from outside the job).
+  Goals use two more values: `ANY` (-1) and `PENDING` (-2, "the net itself or nothing yet", while
+  a net still has drivers to attach). `lanesearch.lanes_ok(need, L, R, me)` is the one test.
+- **One physics table.** Everything that happens to lanes is a row of `fkcore.lanephys`
+  (`table()`, `fed`, `drop_lane`, `turn_drop_lane`, `mine_lane`, the side-load and underground
+  rows). The Python search, the kernel (it takes the table as data, `physics`) and the judge read
+  the same rows; no lane rule is written in `lanesearch.py` or in Rust.
+- **Holds and moves.** Items are on a belt lane, in a machine or chest, or on a drill's drop tile.
+  A move takes them from one hold to the next: step, turn, underground jump, splitter, side-load,
+  stub, ride along a host, leave a host, drop, tap, mine, carry, drop under (the moves are listed
+  in `lanesearch.py`'s module docstring). **A hand is a move**: `lanesearch.hand_moves(src, dst,
+  free, hands, arms)` lists the inserters that can stand between two holds (machine to belt, belt
+  to machine, machine to machine); a machine end is met when one of its hand options is laid
+  whole. There is no `Hold` class: a consumer machine is a `Tap`, a driver machine is a `Put`
+  (with its options) or a `(key, rect)` source, a drill is an entry of `LaneJob.mines`.
+- **Nets never mix.** A route is correct when every driver reaches every consumer at the rate
+  asked and no item of one net reaches another net's sink. Every entry onto a belt checks what it
+  would feed downstream (`_down_ok`, `_down_bad`: no lane two ids would share, no other net's met
+  goal broken, no foreign belt end, no "poison" pick into a machine that is no consumer of the
+  item). A join the search chose is a priced move (an entry, a ride, a drop onto a host) and is
+  reported `shared`. `connect` judges the laid layout afterwards (SPILL, open nets), and a hand
+  that picks from a belt of two nets is no SPILL where the machine takes none of the other net's
+  items (`connect._hand_leaves`).
+- **Sharing costs.** A tile ridden on a host costs `ride` (0.15) against `belt` (1) for a belt of
+  one's own (`lanesearch.COSTS`, `steiner.COSTS` plus `ride` and `hand`).
 
-`(x, y, h, ex, L, R)`: steiner's belt state (the tile, the heading it arrived with, just exited
-an underground) and what the belt's two lanes hold, as small ids: `EMPTY` 0, the job's nets
-1..k, `FOREIGN` (a standing carrier's passenger from outside the job). A state on a host's tile
-is a **ride**: the net's own belt is not there; its items are on the host's lane it entered on.
-A belt's real heading is where its move goes (a step may turn it; a Fixed end turns into its
-consumer); a state reached by a stub side-load, a drop root and an exit keep their heading.
+## 2. One net: from `NetJob` to the lane search and back
 
-## 3. The moves and their lane effects
+`route.jobs(flat, lay, cat, ctx=)` makes one `route.NetJob` per net: `starts` and `goals` (belt
+ends as `(tile, heading)`), `taps` and `sources` (machines as `(key, rect)`), `drops` (drills),
+`parts` (a lane pair), `wide`, `pin`, `straight`, `rates`, `alone`, `direct`, `shared`, `even` (a
+`balance` net), `fluid`.
 
-| move | lanes (the table) | cost |
+The path of a plain net, fresh in a unit:
+
+1. `route._route_one` tries the net's neighbourhood box (`_near_box`), then wider boxes up to
+   `WALK_BUDGET` (3,000,000 ends x area), calling `_route_in` for each.
+2. `route._route_in` clips the ground to the box, builds the blocked set (`_ground`) and the
+   underground spans (`_ug_spans`), and dispatches on `lanejob.kind(job)`: anything but "plain"
+   goes to `_lanes_asked`; a plain net goes to `_lane_job` (a `straight` net first straight, and
+   `STRAIGHT_NET` fails with "no straight route" where none exists). The result passes
+   `_settle_leaves` (a tapped belt's last tile is turned off another net's belt).
+3. `route._lane_job` builds `_Bounded(blocked, box, spans, ctx=)` (a `steiner.Grid` with the soft
+   ground of the round), takes `ctx.hosts(net)` for a fresh plain net only, and calls
+   `lanejob.build` then `lanejob.run`. Where the hands' far row is "last" and a machine with long
+   hands among its options is left short, it searches again with both rows priced
+   (`Delta(far_last=False)`), and once more with that machine's cheapest option forced
+   (`Delta.forced`, `options_all[0]`); each retry is kept where the ends lack less
+   (`lanejob.lacks`). It then cuts tails (`_no_tails`), records `job.short`, `job.notes`,
+   `job.ride` (`unitroute.Ride`), `job.grown`, and writes the report line.
+4. `lanejob.build(cat, job, ctx, standing, hosts, delta, straight, grid, relax, member)` returns
+   `Variants` in tiers. Every machine end goes in with its options (`_tap`, `_put` ->
+   `route._end_options` -> `handopts.options`). A plain net gives one variant, plus one with
+   `LaneJob.under` (the tunnel under a source) where a source's cheapest option has two or more
+   hands. A pair gives both flips, the orders, and meet points (`pairs.joins`, `MEETS` 4), after a
+   tier of the machine-to-machine links (`lanejob.links`). A wide net or a pin gets, in the widest
+   box only (`relax`), a last tier on any lane with a note. `build` sets `LaneJob.spread`,
+   `branch` (False for a `balance` net) and `legs` from the delta.
+5. `lanejob.run(grid, variants, ctx, limit, hosts, accept)` searches a tier at a time with
+   `lanesearch.route`, keeps variants that route whole (`whole`), and returns the cheapest one the
+   caller's `accept` takes (for a pair, wide net or pin: `pairs.write`, the lane judge and writer).
+6. `lanesearch.route(grid, job, hosts, costs, limit, orders)` tries up to 6 orders of the job's ids
+   (`itertools.permutations`). Per id it builds the hosts (`build_hosts`, filtered by `_usable`
+   when they come from a `Hosts` view), routes the net's tree with `_route_net`, then makes that
+   tree a host for the ids after it. A net whose stub squeezed it onto one lane is tried once
+   more with `no_stub`. The result with the fewest problems, then the lowest cost, is kept.
+7. `_route_net` runs `_route_tree`; where the ends were ranked (`_first_ends`) and the tree has
+   problems, again in the ground's order; where it has none, each other machine driver may lead
+   (`_leads`, `LEAD_TRIES` 3), kept where cheaper and no machine gets less. A driver left apart
+   from a stem of one belt (`LaneTree.apart`) also gets the lead tries.
+8. `_route_tree` builds the `LaneTree`: a standing tree first (`_seed`, for growth and seeds);
+   the machine-to-machine links (`_direct_links`, `hand_link`, the cheapest leg there is); the
+   consumer legs from the first driver (`_leg_on`, one leg = one A* by `_leg`, to the nearest
+   target, the targets ranked by `_first_ends`), each `_attach`ed and followed by `_fill` (more
+   hands at a machine until an option is whole; a splitter's branch judged by `_thin`); `_unstick`
+   where goals are left; `_reroute` (each consumer branch searched again); every other driver by
+   `_join` (`_tree_entries`: side-load, back of an unfed root, drop onto a tree belt, mine, carry);
+   `_reroute_drivers`; a driver's other drops until its option is whole. After every leg
+   `propagate` gives the tree's lanes again from its roots by the table, and every goal met must
+   still hold.
+9. Back in `route`, the tree's `entities(net)` are the carriers (`~net/b<k>`, `u<k>`, `s<k>`,
+   `i<k>`).
+
+Machine ends: `lanesearch.Tap` (a consumer: `options`, `flow`, `far_now`, `over`, `lent`,
+`no_pick`, `pick`, `hands_at`) and `lanesearch.Put` (a driver's options). The count of hands comes
+from the end's flow and the option, not from a pre-pass. A link's count is `route._link_k`.
+
+## 3. The unit and its negotiation
+
+`route._route_layout` routes a build unit by unit (sealed modules inside out, then the top level).
+Per unit, in order (`fkcore/route.py`, the loop after `stuck`):
+
+1. The order: nets that cannot move (`stuck`: machine-to-machine hands only) first, then
+   `_feed_order`; ribbons and seeded nets lead and are laid first on hard ground (`lay_lead`).
+2. `negotiate_unit(plain, hard)` over the other nets, unless the unit's or the net's
+   `ground.mode` is "off". It wraps `_route_one` as the search callback (with `ctx.hosted(view)`
+   when sharing is on, the ring pre-price `ring_prior` as `prior`, `stuck`, and a search memo
+   keyed on `(net, ground, prices)`) and calls `unitroute.negotiate`.
+3. `unitroute.negotiate`: round 1 searches every net alone on hard ground. Rounds 2 to
+   `NEG_ROUNDS` (8): a clashing, failed or stale net searches over the soft ground (others' tiles
+   priced, `Soft` with per-axis tunnel spans) and, where that pays or it has something to ride,
+   on the others' routes as hosts; it takes the cheapest known route at the round's prices whose
+   hosts still stand (`UnitState.best`, `KNOWN_MAX` 6). `pres` doubles (`NEG_GROW` 2.0) and
+   `hist` grows on contested tiles. Then `settle` (only the clashing nets, most-ridden first, then
+   stuck ones), and where more than one round ran `tighten` (`TIGHTEN_PASSES` 4), `give_way`
+   (`YIELD_PASSES` 3, `YIELD_GROUP` 4), `ordered` (the unit once in order, kept where cheaper);
+   with sharing on, `swap` (a host and its riders laid again with a rider first, `SWAP_PASSES` 3,
+   `SWAP_GROUP` 5). No clock is read: a unit's result is a function of its jobs, ground and order.
+4. A net the negotiation found no route for moves to the end of the order; a host is laid
+   before its riders. `route_once` lays the proposed routes in order (a proposal is checked
+   against what was laid after the negotiation, `unitroute.fits`) and searches the rest.
+   `_Dressing` writes riders into host carriers' `net=` (`A|B`).
+5. `climb_unit(u, ...)` (section 4), skipped where a promotion swapped another net's belts in
+   the unit.
+6. The unit's fluid nets (`fluid_unit`, `fkcore.fluid_route`), then the store and twins.
+
+Resources (`unitroute.holds`): a belt lane is `(x, y, lane)`, anything else `(x, y)`. A hand's
+tile is a resource, so two nets on one machine settle by price; `LaneTree.soft_at` makes a hand,
+a link's gap tile and a splitter half pay the soft price.
+
+Hosts (`unitroute.World`, `HostView`): one lane trace of the unit's ground (`connect.graph`,
+`lanes.build`, `lanes.contents`), never a carrier's `net=` label. `view(net)` gives a
+`lanesearch.Hosts` (rows plus `ends`, `poison`, `lent`, `no_pick`, `owner`, `spare`, `alias`);
+`mixes(net, laid)` judges a ride again on the trace with the route on it. No hosts for a frame
+over `HOST_MAX` (1500) entities. Only a fresh plain net gets hosts (`_lane_job`: not a pair, wide
+net, pin, growth or seed). A ride ends only at a hand or an alias tile (`_usable`).
+
+## 4. The ladder and the judge
+
+**The unit judge** (`fkcore.flowcut.judge_unit`): the flow judge (`fkcore.routed`:
+`lanes.build` and `throughput.solve`) over one unit's own entities, its ports as the boundary (an
+in-port a source at the design's ask, an out-port a sink; `routed.port_flows` counts a port's
+sides, not its nets). Behind a boundary machines run at V1's nominal utilisation. Each short row
+is classified: three bounds (source, sink, corridor) give `design` where one is under the ask;
+an element the design laid, a sealed port asked past its width, an "upstream share" or a
+`limited` net give `design` too; otherwise `router`, with the binding element (`cut`: the
+connector at capacity, where the items stop, or the max-flow cut).
+
+**The climb** (`ladder.climb`, called from `route.climb_unit`): for each router-bound root, the
+first router-owned element of `flowcut.cut`; its kind picks the rungs (`ladder.PATH`: hand 1, 3,
+4; lane 2, 3, 5, 6; splitter 3, 5, 6; belt 5, 6) and `next_rung` the next one under the net's
+ladder. A try comes from `acts(J, short, el, rung)` in `climb_unit`:
+
+| rung | choice | the try (`climb_unit.acts`) |
 |---|---|---|
-| step, turn | kept | belt (+ turn) |
-| jump (an underground pair) | kept (tunnel) | ug |
-| split (a splitter cut into a straight own belt, steiner's start) | kept (splitter) | split - belt |
-| **side-load** into a belt of the own tree or a host | both lanes onto the near lane; onto an underground end only the lane on the open side, the other blocked (lost); a turn where nothing feeds the target | ride (a host), 0 (the tree: an attachment) |
-| **stub**: a new belt across the way with an empty belt behind it | a side-load onto an empty belt, the near lane | 2 belt |
-| **ride** a host's chain | the hop's move as the table says (straight, turn, tunnel, side, ug_side), merged with the host's content | ride a tile |
-| **leave** a host's chain end (only the net itself aboard) | kept | belt |
-| **drop** from a driver machine onto a new belt, a tree belt or a host | `drop_lane` (across: the far lane; in line: the right lane); onto a turn `turn_drop_lane` | hand (+ belt / ride) |
-| **tap** into a consumer | picks both lanes: the net's item must be on one; nothing rejected on the other | tap / long_tap |
+| 1 | `hands.count` | the hold asked what the judge requires (`RouteCtx.asking`): the net laid again with both rows priced (`Delta(far_last=False)`); for a hand between two machines, laid again with a belt leg beside it (`Delta.legs`); grown over what stands; then, for one hold, laid with each of its first `CLIMB_FORCED` (2) options forced (`Delta.forced`) |
+| 2 | `lanes` | laid again with drops kept off a full lane (`Delta.spread`) |
+| 3 | `branch` | a splitter's thin branch (`Delta.branch` True), an output priority, or no splitter (False) |
+| 4 | `ground` | the hold's ring tiles priced (`CLIMB_RING_PRICE` 4.0) and its nets negotiated again |
+| 5 | `width` | `widen`: `m2m.Measure` and `m2m.augment` add runs by `lanesearch._augment` legs |
+| 6 | `tier` | `faster`: `tiers.ask`, the carriers renamed in place |
 
-Every merge is generic: the table's edges move the feed's lanes onto the target's; a lane that
-would hold two ids, or a move that leaves the net's own items nowhere, is no move. Hosts are
-given as data (`Host`: tile, heading, kind, lanes, its chain `next`, its `feeds`, the free
-`leave` tile); the entries into them and the hops along them are precomputed with the table
-(`_host_entries`, `_hops`) and checked downstream (`_down_ok`: no lane two ids would share, no
-met goal of another net broken), so the kernel only merges. A curve is never entered (a second
-feed would turn it into a side-load and move the host's own items); an unfed empty belt is
-(a turn). A side-loaded tile keeps the heading the stub gave it.
+A try is kept only where `ladder.better` holds (the net's rate rises, no net that met its ask
+falls below it); else it is undone. `Ladder.effort` (3) tries that lay something per unit.
+Rungs 1 to 3 above are read from `acts`; rungs 4 to 6 from `ladder.py`'s docstring, the names
+`widen` and `faster` in `climb_unit`, and the W13 and W14 notes.
 
-## 4. Goals, in lanes
+**Defaults** (`ladder.Ladder`): `hands` far row "last", `lanes`, `branch`, `width`, `tier` "off",
+`ground` "negotiate", `share` "auto", `effort` 3, `would` False. So only rung 1 climbs by default. A
+row whose next rung is off stops `design: rung N (name) is off` with the element. With `would`
+(a ladder word), rungs 5 and 6 (`ladder.WOULD`) are laid, judged and undone to say what they
+would buy, at most `effort` such dry runs a unit; where every rung left on the path was dry-run
+and none raised the rate, the row reads `router`. A net that rides or is ridden, or is kept as
+laid, is `frozen`: stopped before any rung, with its sentence. `s.by == "taken upstream"` stops
+as `router` with nothing tried. A unit over `CLIMB_MAX` (1500) entities is not judged.
 
-A goal is a condition on the lanes at a tile, never a construct:
+**Settings** (`fkcore.rungs`): one grammar in three places (`route --ladder`, a `.fk` `ladder`
+line and net-line words, a net file's `# ladder:` line), laid over each other build < module <
+net < file by `rungs.resolve` into `RouteCtx.ladders`; `RouteCtx.ladder_of(net)` walks up the
+module path.
 
-- a **pair's consumer** (`lanes A | B`, a Fixed belt end): `need = (A, B)`; a belt end of the
-  pair that takes one net's item alone (a column's pass-through, `NetJob.alone`, 4.0.5): that
-  net only, `(A, A)` where it comes in on a belt, else the lane its drops give it;
-- a **wide net** (`width 2`, two driver groups): `(X, X)`; a **lane pin**: `(X, EMPTY)` or
-  `(EMPTY, X)`;
-- a **port**: what its declaration says (`ANY` where it does not care);
-- a **tap** (a machine): the net's item on some lane of the tapped tile; `reject` ids whose items
-  the machine would take but must not get.
+The route report gets one `short` line a root (`flowcut.line`); a kept try shows as `; ladder
+rung N: ...` on the net's `routed` line; `Routed.shorts`, `Routed.climbs`, `Routed.accepted`.
 
-`lanes_ok(need, L, R, me)`: an id must be there, EMPTY empty, ANY anything, another job net
-there or not yet (its lane EMPTY until it is routed), and while the net still has drivers to
-attach its own lanes are PENDING (itself or nothing yet); at the end the goal is checked as
-declared. A Fixed end reached by a stub must already run the way it leaves.
+## 5. Store keys and memo
 
-## 5. A job
+- **Compile key** (`route.unit_parts`, hashed by `route.key_of_parts`): `router`
+  (`compiled.ROUTER`), frame size, kind, rotation, children's keys, `settings` (hand, ribbon
+  tiers, pipe; hand sizes and the pinned hand only where not the default), frame tiles for a
+  polygon, `instances`, `standing`, `catalog`, `terrain`, one `net <name>` part per net (ends,
+  items, lanes, seed), and where not empty: `sizing` (links above one hand), `hand options`,
+  `through`, `ladders` (`RouteCtx.key_part`: () at the defaults), `asks` (`_asks_part`: the rate
+  model's utilisation of each machine and share of each sink, 3 places; port flows left out so
+  unevenly fed twins stay twins), `takes more` (the ends' over). Any change to what is laid bumps
+  `compiled.ROUTER`, so every stored unit is laid again once.
+- **Store entry**: the unit's routes, plus `climb` = {"shorts", "how"} with names relative to the
+  unit (`_REL` "@"), read back by a store hit or a twin through `_shorts_moved` and
+  `_ladder_tail`. A unit compiled "from standing" is stored with no climb.
+- **Failure memo** (`route._ground_key`, `MEMO_VERSION` 2): a net that failed is not searched
+  again while its ends and ground stand; the key holds `_search_part` (the ladder without its
+  accepts, `rungs.routing`; hand sizes; pinned hand).
+- **Net files** (`fkcore.design`, written by `flow._write_nets`): `rides:`, `# ladder:`, `used`,
+  `accepted`, `# asked:` (`flow.net_ask`; `flow.ask_rose` writes the "its ask rose" line for a kept
+  net).
 
-A job is k nets (a pair: 2; a wide net: 1 with two driver groups), routed in every order (the
-cheapest kept, as October's `best_of` over net order). Per net, a `LaneTree`: consumers first
-(forward legs from the first driver: a belt end with the lanes it carries, or a machine's drops
-onto a new belt), then every other driver attached to the **stem** (the belts upstream of every
-consumer met: a side-load, straight into an unfed root's back, a drop onto a tree belt) or to a
-goal by riding a host. After every leg the tree's lanes are propagated again from its roots by
-the table (`propagate`: own belts by `fed`, ride states by the move that entered them) and every
-goal met so far must still hold, else the leg is refused. Each tree then becomes a host for the
-nets after it (its lanes as labels, its riders' items carried on along its chain), the job's
-inserters are blocked for them, and a tap another net laid is met by riding to the tile it
-picks from (one inserter picks both lanes: a pair's `A+B` tap).
+## 6. The kernel boundary
 
-Today's join is one layout of this: A side-loads an empty stub, B side-loads the same tile from
-the other side (or rides A's belt); both come out of the search, with no join tile, `reserved`
-behind, stub belt or `no_bend` named anywhere.
+- **In Rust** (`native\fkroute`, crate 0.5.10, built beside `fkcore` by
+  `python tools\native_build.py`): `lane_astar` (`lane.rs`, one leg), `walk` (`grid.rs`), the
+  physics table (`physics.rs`), `place` and `place_seeds` (`place.rs`), and territory
+  (`territory.rs`). The grid is made by `steiner._native_grid`; the soft ground and per-axis
+  tunnel spans go in with it (since 0.5.7).
+- **Data handed in per leg** (`lanesearch._leg_native`): the starts with their `g0` (soft price
+  included), the goals with their lane needs, the host entries and hops (computed in Python by
+  `_host_entries`, `_hops`), `sp.extra` (tiles shut for this leg), and `alias` (goal index, host
+  tiles; since 0.5.10).
+- **Callback into Python**: a tap goal's test and price (`_tap_goal`, passed as `tap_goal`).
+- **Python around the leg**: `LaneTree` and everything in it (`propagate`, `_attach`, `_join`,
+  `_fill`, `_reroute`, `_seed`), the start rows, `_augment`'s set-up, the negotiation, the climb,
+  the judge.
+- **Version gate**: `lanesearch.KERNEL = "0.5.10"`. `native_on()` returns False for `FK_NATIVE=0`
+  or when no fkroute is importable (legs in Python, silently in the second case), and raises
+  `KernelMismatch` for any other version or a kernel without `lane_astar`. `_leg` falls back to
+  `_leg_py` only on `_UNSUPPORTED` (a grid the kernel cannot take) or a TypeError/OverflowError.
+  `FK_NATIVE=check` runs both and raises on any difference. `tests\test_lane_parity.py` holds the
+  two legs together (families including `soft` and `alias`, and planted faults).
+- Raising the kernel means raising `Cargo.toml`'s version and `KERNEL` together, and rebuilding.
 
-**As built in N3 (wave 2).** Routing A's whole tree first and B against it is myopic where
-B's drivers are far from A's natural path (the old join placed its root by the summed walking
-distances of both nets and the consumers, a three-terminal shortcut). So a job may carry a
-**waypoint** (`Way`: a tile, a heading, a need in lanes, non-terminal): the first net's stem
-must pass it holding its lane alone, and the tree goes on from there; `pairs.route_lanes` tries
-no waypoint and `joins()`' best four candidates, both net orders, and keeps the cheapest by the
-search's own prices. Two more moves fell out of the physics: the **meet at the end** (a Fixed
-end reached by a turn holding the net on both lanes is provisionally met when the goal names the
-other net on the other lane and that flank is free; the other net's entry there, allowed at a
-chain's end, makes the turn a two-sided side-load and the table puts each net on its lane), and
-**stub pruning** (where both nets side-load one belt, `lanephys.fed` says the empty root behind
-it changes nothing, so it is taken out and the belt roots the tree as a `joint`). A stub's target
-stays a plain belt (an entrance side-loaded loses a lane, so it never starts a tunnel), a move
-that blocks a lane carrying items is no move, drops use the short hands first (a long hand
-only where no short one routes, or where the driver's flow fits one), a source gets as many
-drops as `route._link_k` sizes, a tap of a wide net or a pair wants the lanes its belt ends want
-(`Tap.need`), and a wide net's drivers fill one lane up to its capacity and then the other
-(`LaneJob.rates`, `cap`), which replaces 2.0.54's two groups by rate.
+## 7. Who owns what
 
-**As built in 4.0 (wave 3).** A wide net's lane loads are counted where the items reach the
-goals, not where a driver attaches: `LaneTree.tokens` traces each driver's items by the same rows
-as `propagate` (each driver a label of its own), `end_loads` sums their rates per lane at the goals
-met, and `lane_map` gives, for each lane of each tree belt, the goal lanes its items end on (edge
-by edge, `lanephys.fed` with every feed of the child as it stands). A driver's entries and drops
-are masked by the goal lanes they lead to (a branch that side-loads downstream moves its lanes),
-first the full lane's, then the other's, then none; where its items still reach the full lane the
-next mask is tried. A leg never lays two pieces on one tile, an attachment included (`_tiles_apart`
-on the attach path, the kernel too: a drop root's leg looped back over its own first tile, two
-belts on one tile, which the judge then saw as a broken route). **A plain net of several drivers**
-(the old hub: every driver merged by splitters into one trunk) is one lane-state job
-(`route._lane_hub`; 5.0 step 1: `route._lane_job`, for every plain belt net, one driver or many, see
-`notes-50-bench.md`): its first driver's tree to every consumer, every other driver attached by the
-table's moves, its belt ends' goals `Fixed(need=(ANY, ANY), nets={1})`; a machine the tree taps is
-tapped once (an attaching driver's leg goes into the tree or a goal not met yet); the hub search is
-the fallback where the lane search finds no route (and stays for drills and ports with lane
-needs). A later build that adds a driver to a route that stands is the lane search over
-the standing route as its seeded tree (`route._grow_net`, 5.0; the 2.0 patcher `_patch_net` is
-gone), judged by `connect`; `tests/test_lane_growth.py` shows the
-grown and the routed-once forms end alike.
+| file | owns |
+|---|---|
+| `fkcore\route.py` (6,795 lines) | `NetJob`, `jobs`, `route_layout` / `_route_layout` (units, ribbons, negotiation call, laying, climb, fluids, store, twins), the five entry paths (`_route_in`, `_lanes_asked`, `_route_seeded`, `_route_promoted` with `_promotable` / `_promote`, `_grow_net` from `_standing`), `_lane_job`, sizing (`_sizing`, `_end_options`, `_link_k`, `_over_asks`, `_thru`), keys (`unit_parts`, `_asks_part`, `_ground_key`, `_search_part`), `_no_tails`, `_settle_leaves`, `_repair`, `_Dressing` |
+| `fkcore\lanejob.py` | `kind`, `flat`, `Delta`, `Variant(s)`, `build`, `run`, `whole`, `lacks`, `links` (a pair's hands), `member_job` (a pair grown a net at a time), `thru_of` |
+| `fkcore\lanesearch.py` | states and moves, `Fixed`, `Way`, `Tap`, `Put`, `Host`, `Hosts`, `Standing`, `LaneJob`, `LaneTree`, `Result`, `route`, `_route_net`, `_route_tree`, `hand_moves`, `hand_link`, `_direct_links`, `_leg` / `_leg_py` / `_leg_native`, `KERNEL`, `KernelMismatch`, `_augment` and `Cut` (width legs) |
+| `fkcore\unitroute.py` | `UnitState`, `negotiate`, `settle`, `tighten`, `give_way`, `ordered`, `swap`, `fits`, `ring_price`, `Soft`, `Ground`, `World`, `HostView`, `Ride`, `hands_of`, `with_rider` |
+| `fkcore\ladder.py` | `Ladder`, `RouteCtx`, `RUNGS`, `PATH`, `WOULD`, `next_rung`, `better`, `climb` |
+| `fkcore\rungs.py` | the ladder's words: `parse`, `text`, `resolve`, `routing`, `accepted` |
+| `fkcore\flowcut.py` | the unit judge: `judge_unit`, `UnitJudge`, `Short`, `cut`, `bounds`, the classifier, `analyse`, `line` |
+| `fkcore\handopts.py` | hand options: `options`, `room_of`, `fits`, `Settings`, `Choice` |
+| `fkcore\pairs.py` | a pair's meet points (`joins`), judge and writer (`write`), `merge` |
+| `fkcore\m2m.py` | width: `spec_of`, `Net`, `Measure` (max-flow on lanes), `augment`, `report` |
+| `fkcore\tiers.py` | `ask`: the slowest belt tier per carrier |
+| `fkcore\steiner.py` | what the searches share: `Grid`, `COSTS`, `split_tiles`, the kernel's door (`_native`, `_found`, `_native_grid`), `ribbon` |
+| `fkcore\lanephys.py`, `lanes.py`, `connect.py`, `routed.py`, `throughput.py`, `maxflow.py` | the table, the lane graph, the connection judge, the flow judge |
+| `fkcore\ribbons.py`, `fluid_route.py` | ribbons (their own bundle search) and fluids: outside the lane search |
+| `tools\route_bench.py`, `route_engines.py`, `route_done.py`, `route_orders.py`, `router_tests.py`, `hourglass.py` | the bench, the tally, the gate, the order spread, the suite runner (`ROUTER_GLOBS`), the width bench |
 
-## 6. Where it lives in 3.x
+## 8. What is not built, or not confirmed
 
-- A unit routes its nets once with a store; a job is one `NetJob` (a pair's `parts`, a wide
-  net's halves) turned into a `LaneJob` (ids, starts with their lanes, sources, goals in lanes).
-  N2: after each net lands in a unit, `lanes.reach` labels its carriers incrementally and the
-  unit's carriers with a free lane are the next nets' hosts; the design database keeps the
-  labels. N3: `pairs.route_lanes` stops enumerating (48 part routes) and runs one job; `_widen`
-  is the same job with two driver groups. N4: `_negotiate`'s resource becomes `(tile, lane)`.
-  N5: m2m's `LeftTap` is the drop rule's lane choice; ribbons keep their bundle search.
-- Patching by branch: a net's route is the connectors its items flow through (the labels), so
-  what still serves is lane reach, and a net whose items ride a belt goes stale when that belt
-  moves (the dependency follows the flow).
-- The record: a belt's `net=` is written by lane from the labels (`A|`, `|B`, `A|B`), never as a
-  claim; ownership (`~A/b3`) still says who laid it. Every belt two nets share gets one `shared`
-  line in the route report.
-
-## 7. Step 2 of 5.0: holds, and the inserter as a move (PLAN-ROUTER step 2)
-
-**Holds.** A hold is where a net's items can be. A belt lane is a hold already: the search state
-`(x, y, h, ex, L, R)`. A machine or chest is a `Hold` (`lanesearch.Hold`, which replaces `Tap` and
-the `("source", key, rect)` driver tuple). It has a rect, the nets it gives or takes, and `flow`,
-the items/s that pass through it for this net (`route._NEED`, the same flows the rate model
-uses). A drill is a hold too, with the tile it drops on and the lane `mine_lane` gives there. A
-belt reaches it by standing on that tile, with no inserter.
-
-**The inserter move.** One function (`lanesearch.hand_moves`) lists the inserters that can stand
-between two holds. Each one is a tile, a hand name and a facing. The holds can be a machine's
-rect or a 1x1 belt tile; the reach comes from the hand (1 short, 2 long) or from the force's arm
-vectors. Every inserter link the search lays goes through this function:
-
-| link | where the search offers it | was |
-|---|---|---|
-| machine -> belt | a driver's start: a drop onto a new belt, a tree belt or a host | `_driver_starts`' ring |
-| belt -> machine | a tap goal met at the path's end | `TapSink.pick` |
-| machine -> machine | a start that is already the goal: zero belts, the hand's price | `_direct_plan`, `_direct_pair` |
-| chest -> belt, belt -> belt | the drop start and the carry hop (step 2.4) | steiner's 4.1 carry |
-
-A move costs the price of its hand, per inserter, from one table: `inserter` (the short hands)
-2.0 and `long-handed-inserter` 2.5. These were `tap`, `hand` and `long_tap`, and they are still
-read under those names. `carry` is the price of a hop between belts. It stays off (None) by
-default.
-
-**Machine to machine.** A link between two machines with no belt costs exactly one hand per
-inserter. Any belt leg costs a hand, at least one belt and a tap. So the direct link is the
-cheapest leg wherever it fits, and the search takes it first: for every pair of a driver hold
-and a consumer hold of the net, before any belt leg. A net is served when every driver reaches
-every consumer. A driver with links into every consumer needs no belt. A consumer that every
-driver links into needs none either. The belt tree is searched for the rest, from the drivers
-and to the consumers that some pair still leaves apart. A link between two ends that the tree
-joins anyway is not laid (that was `_direct_plan`'s `keep`). A pair whose hand another net laid
-(`NetJob.shared`, `unitroute.hands_of`) counts as linked and lays nothing. It is step 3's host in
-miniature (the finish's W11: the same record as a ridden belt, `unitroute.Ride.hands`).
-
-**How many.** The count of a link comes from its flow: `ceil(flow / rate)`, where `rate` is what
-one hand of that name carries at the force's hand sizes (`lanes.inserter_rate`, taking off a belt
-or putting onto one). The search computes it when it lays the link, from the hold's `flow` less
-what the hold's other links already carry. That covers a machine fed by a direct hand and a belt
-tap, and a source with two drops. Nothing counts it beforehand, and there is no cap. Where k do not fit, the
-leg is searched again for what fits round that hold, then one fewer at a time. That is a ladder
-per goal, inside the search, not a whole-job retry. The rate check reports the shortfall.
-
-**Lanes of several hands.** Each drop of a driver hold onto one belt fills the lane its tile
-gives (`drop_lane`). When a hold's k drops would fill one lane past its capacity, each next drop
-is first offered onto the other lane (`_full_lanes` with the job's lane cap and per-drop loads).
-Wide nets already did this. Plain nets now do it too, without the wide net's other rules (no stub,
-no splits).
-
-**Shared inserter.** A hand into a machine takes every item the machine takes. So a hand of one
-net that picks from a belt also carrying a second net's items, into a machine taking both,
-serves both nets. The search offers this as a tap met where another net of the job already
-picks (`Spec.tapped`, which exists today). It is the same move as the pair's `A+B` tap. Pricing
-decides: the second net's tap costs nothing there. Across jobs it waits for step 3's hosts.
-
-**Retired by this step.** `_direct_plan`, `_direct_pair` and `_direct_link` go into `hand_moves`
-and the direct leg. `_direct_claims` stays: it is a cross-net order question (steps 3 and 4).
-Without it, 14 nets of the mall tests lose their hands to belts that earlier nets laid first. `_lane_later` goes with the per-goal
-ladder. `_tap_counts` as a pre-pass, `TAPS_MAX`, `_grow_attempts`' ladder and the mall special
-case go into the count from flow (a mall chest's flow is one hand's worth by `_flow`, so the same
-arithmetic gives one hand). `_lane_na`'s drill and carry refusals go into drill holds and the
-carry hop. `TapSink`, `DropSink` and `LeftTap` go once nothing calls them. The tile-state tree
-and hub stay only as the fallback that `_lanes_first` names, until step 3.
-
-## 8. Open, and answered
-
-- *May a net ride another net's belt that carries one lane?* Yes, priced, reported `shared`; a
-  rebuild of the host re-lays the rider (Rory, 2026-10-24).
-- *The state cap:* one job per search (a pair or a wide net); m2m and ribbons keep their lane
-  handling until N5.
-- *Templates' lane goals at their ports:* not in this release.
-- *Not yet in the search (after wave 2):* a splitter branch off a host's belt and the splitter
-  merge (October A6e), riding through a splitter as a chosen move, a drop onto a host whose
-  chain the kernel then follows, FOREIGN passengers carried off a host (a ride leaves only when
-  the net is alone aboard), rip-up and re-route (steiner's improve rounds), hosts from other
-  nets' standing carriers (N2's labels per unit; today a job's hosts are its own trees), and
-  with them the `(tile, lane)` holds of a ride in negotiation (N4 keyed the resources; nothing
-  rides across nets yet, so no two nets hold one tile).
+- **Not built.** Hosts for pairs, wide nets, pins, seeds and growth; a ride that leaves a host
+  and walks on (it ends only at a hand or an alias); growth of a widened net (it is laid again);
+  the augmenting run as a move inside `LaneTree` (it is a leg on a run-tree of its own); corner
+  taps off a belt (`hand_moves` offers corners for machine-to-machine links only); group carry
+  (two hands as one carrier); a carry hop inside a leg, by a long hand, or round a corner; the
+  tap goal as kernel data and the tree bookkeeping in Rust (W17's other parts).
+- **Kept, with reasons in the notes.** `_route_seeded`'s piece-by-piece body (a seed that is no
+  tree), `_promotable` / `_promote` / `_route_promoted` (belts of nets not laid this run, which no
+  round can price), `ordered` (still wins in some orders), `_Cells` / `_Near` (growth judged on a
+  local window), two price dicts (`ctx.costs` for ribbons and the walk, `ctx.lane_costs` for the
+  lane search).
+- **Read from notes, not confirmed from code here.** Whether `ribbons._walk` runs on the
+  kernel's `walk`; what rungs 4 to 6 lay in detail (section 4). The judge's drop onto an
+  underground entrance in line from ahead is the table's rule, not a lab line (W6).
+- **Stale text in the code.** `lanesearch.py`'s module docstring calls the Python leg "the
+  fallback"; since 0.5.10 a wrong kernel raises instead. `route.py`'s header still describes a
+  rebuild in the 2.0 patcher's words ("one branch per new end"); growth is `_grow_net` over
+  `lanesearch.Standing`. `LaneJob.hands`'s comment names `route._passes`, which W16 deleted.
