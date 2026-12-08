@@ -1003,9 +1003,9 @@ layout layout: 11 instances, 11 placed now, 0 kept, 0 fixed; 8 nets; frame 34x44
   cable = Assembler<recipe=copper-cable> @(17, 15)
   circ  = Assembler<recipe=electronic-circuit> @(15, 11)
   pipe  = AsmRow<n=2, recipe=pipe> @(10, 8, rot 2)
-  bbox  = Chest<provider, limit=4> @(10, 5)
-  ibox  = Chest<provider, limit=4> @(13, 3)
-  pbox  = Chest<provider, limit=4> @(8, 0)
+  bbox  = Chest<provider, limit=4, rate=0.1/s> @(10, 5)
+  ibox  = Chest<provider, limit=4, rate=0.1/s> @(13, 3)
+  pbox  = Chest<provider, limit=4, rate=0.1/s> @(8, 0)
   estimated belts 62 -> 4 over 8 nets; every net reaches its consumers; 0 hot tiles; 13 sweeps
   took 1.0 s (fkroute)
 ```

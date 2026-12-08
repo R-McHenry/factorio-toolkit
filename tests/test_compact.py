@@ -128,7 +128,7 @@ class ExampleBuildTest(unittest.TestCase):
                 got.append(carriers)
             finally:
                 shutil.rmtree(d, ignore_errors=True)
-        self.assertEqual(got, [97, 12])
+        self.assertEqual(got, [97, 9])
 
 
 class AloneTest(unittest.TestCase):

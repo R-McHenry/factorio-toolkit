@@ -330,7 +330,9 @@ class O4Determinism(unittest.TestCase):
             with oracle.Oracle(name=f"o4-{k}") as o:
                 p = o.place(m["layout"], flat=m["flat"])
                 o.feed(p)
-                rows = o.measure(p, 120 * 60, warm=60 * 60)
+                # three minutes of warm-up: the 5.0 router's 8to8 is still filling c7's belt at 60 s
+                # (95 of 96 plates in the first window after it)
+                rows = o.measure(p, 120 * 60, warm=180 * 60)
                 runs.append((list(rows), rows.start, rows.version))
         print("\n" + "\n".join(f"{r.end} {r.item} {r.asked} {r.got}" for r in runs[0][0]))
         self.assertEqual(runs[0], runs[1])
