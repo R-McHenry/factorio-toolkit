@@ -14,6 +14,21 @@ from fkcore.catalog import Catalog
 from tests.test_fkp import MINI
 from tests.test_sense import AREA, NETS, SURFACE, WATCH, find, live_as_designed, surface
 
+
+def setUpModule():
+    # no game answers a read here: a settings read (apply's diff) fails at once instead of
+    # waiting link.FILE_WAIT (180 s since 3.2.1), which made every apply test take minutes
+    from unittest import mock as _mock
+    from fkcore import link as _link
+    global _no_wait
+    _no_wait = _mock.patch.object(_link, "FILE_WAIT", 0.2)
+    _no_wait.start()
+
+
+def tearDownModule():
+    _no_wait.stop()
+
+
 CAT = Catalog.load()
 OLD_BELT = own.Row("nauvis:mini/~old/b0", "transport-belt", 16.5, 1.5, 4, "mini/old")
 OLD_GHOST = own.Row("nauvis:mini/old/m0", "assembling-machine-1", 25.5, 3.5, None, None)
