@@ -655,8 +655,16 @@ def window(e, ticks=None, warm=None):
 
 
 def oracle_asks(e):
-    """asks.json's ends as the oracle takes them: {end: items/s} (None: intermittent)."""
-    return {end: (None if a.get("intermittent") else a.get("rate")) for end, a in e.ends.items()}
+    """asks.json's ends as the oracle takes them: {end: items/s}. A consumer's ask caps its sink
+    (None: intermittent); a driver whose rate the source states is metered at it, a derived one
+    (``"stated": false``) gets None: supplied freely."""
+    out = {}
+    for end, a in e.ends.items():
+        if a.get("role") == "driver" and not a.get("stated"):
+            out[end] = None
+        else:
+            out[end] = None if a.get("intermittent") else a.get("rate")
+    return out
 
 
 def _named(rows, m):
@@ -675,22 +683,8 @@ def _named(rows, m):
     return out
 
 
-def meter_stated(o, p, e):
-    """A driver whose rate the source states (``"stated": true``) is metered in at that rate
-    (``supply(p, end, rate=)``); a derived one keeps ``feed``'s free supply. -> [ends metered]."""
-    ends = getattr(p, "ends", {}) or {}
-    done = []
-    for end, a in e.drivers().items():
-        if not a.get("stated") or a.get("rate") is None or not hasattr(o, "supply"):
-            continue
-        name = end if end in ends else next(
-            (n for n, x in ends.items() if getattr(x, "inst", "") == end), end)
-        o.supply(p, name, rate=a["rate"])
-        done.append(end)
-    return done
-
-
-def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None):
+def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks",
+              record=True):
     """Place, feed, measure, compare; write admitted.json on a pass. -> passed."""
     if not e.has("layout.fkp"):
         print(f"-- {e.name}: no layout.fkp")
@@ -706,18 +700,22 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None):
             flat = elaborate(e, cat or Catalog.load(), layout=fkp.load(lay_path))
         except Exception:            # noqa: BLE001 - chest ends need no Flat
             flat = None
-    research = "all" if e.build.get("force") else "none"
+    research = "none"
+    hands = force_hands(e)
+    stack = int((e.build.get("force") or {}).get("belt_stack", 1))
     try:
-        o_ctx = oracle.Oracle(name=f"corpus-{e.name}", research=research)
+        o_ctx = oracle.Oracle(name=f"corpus-{e.name}", research=research, hands=hands,
+                              belt_stack=stack)
     except TypeError:
         o_ctx = oracle.Oracle(name=f"corpus-{e.name}")
     with o_ctx as o:
         p = o.place(lay_path, at=(0, 0), flat=flat)
-        o.feed(p, asks=asks)
-        metered = meter_stated(o, p, e)
+        o.feed(p, asks=asks, supply=supply)
+        metered = [] if supply != "asks" else \
+            sorted(k for k, a in e.drivers().items() if a.get("stated"))
         m = o.measure(p, ticks, asks=asks, warm=warm)
         version = getattr(m, "version", None) or getattr(o, "version", "")
-        hands = getattr(o, "hands", None)
+        hands = getattr(m, "hands", None) or getattr(o, "hands", None)
     rows = _named(list(m), m)
     table, passed = compare(rows, e.ends)
     print_compare(e.name, table, passed)
@@ -732,9 +730,10 @@ def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None):
             "research": research, "metered_drivers": metered, "passed": passed,
             "layout_sha256": sha256(lay_path),
             "date": now or datetime.datetime.now().isoformat(timespec="seconds")}
-    with open(e.path("oracle-last.json"), "w", encoding="utf-8") as fh:
+    with open(e.path("oracle-last.json" if record else "oracle-try.json"), "w",
+              encoding="utf-8") as fh:
         json.dump(last, fh, indent=1, default=str)
-    if passed:
+    if passed and record:
         rec = {"rows": rows, "ticks": ticks, "warm": warm, "window_s": ticks / 60,
                "factorio": version, "research": research, "metered_drivers": metered,
                "capped_sinks": True,
