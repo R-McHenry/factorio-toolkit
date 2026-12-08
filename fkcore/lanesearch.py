@@ -2457,6 +2457,7 @@ def _leg_py(sp, starts, targets, limit):
             parent[st] = None
             heapq.heappush(heap, (g0 + hh(st[0], st[1]), -g0, st, -1))
     done = set()
+    refused_at = None
     jumps = range(2, int(k["max_ug"]) + 1)
     ug_open = bool(k.get("ug_open"))         # 4.0.17 route --cost: tunnels over open ground too
     while heap:
@@ -2467,7 +2468,10 @@ def _leg_py(sp, starts, targets, limit):
         if st in done or gs > g.get(st, INF):
             continue
         done.add(st)
-        if len(done) > limit:
+        if sp.refused and refused_at is None:
+            refused_at = len(done)
+        if len(done) > limit or (LEG_CUT and refused_at is not None
+                                 and len(done) > refused_at + LEG_CUT):
             return None
         x, y, d, ex, L, R = st
         path = None
@@ -2689,11 +2693,22 @@ def native_on():
 #: refused a hit whose path ran over itself (``_leg_clear``), 0.5.7 makes a jump pay the price
 #: of a tunnel under another net's tunnel on its axis (the finish's W12: ``unitroute.Soft.spans``),
 #: 0.5.8 (the finish's W16) is the same leg in the kernel that lost the tile-state searches,
-#: 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``), and
+#: 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``),
 #: 0.5.10 meets a belt end on a host tile of its ``alias`` (the finish's W17: no leg is left to
-#: Python). tests/test_lane_parity.py holds the two legs together; any other version found is
-#: an error (``native_on``)
-KERNEL = "0.5.10"
+#: Python), 0.5.11 works the heuristic out once a tile (the same legs, faster), and 0.5.12
+#: gives up a leg ``LEG_CUT`` states after its first refused hit.
+#: tests/test_lane_parity.py holds the two legs together; any other version found is an error
+#: (``native_on``)
+KERNEL = "0.5.12"
+
+#: The states a leg closes after its first refused hit (a path that ran over itself,
+#: ``_tiles_apart``) before it gives up with the refusal (kernel 0.5.12; 0: on to the limit).
+#: A refused hit closes the states its path went through, and the search went on to the limit
+#: (60,000 states) where another path rarely came: on the corpus's chain-puchain those legs were
+#: 1,135 of 4,903 and two thirds of the time in legs. ``_leg_clear`` then asks each start alone.
+#: Swept on the corpus (route-only, 32 entries, paired): 300, 1000 and 2000 leave every entry's
+#: result as it was and save 10-13% of its seconds
+LEG_CUT = 1000
 
 
 def _leg_native(sp, starts, targets, limit):
@@ -2731,7 +2746,7 @@ def _leg_native(sp, starts, targets, limit):
         (float(k["belt"]), float(k["turn"]), float(k["ug"]), float(k["ride"]), int(k["max_ug"]),
          float(sp.hscale)), int(limit), bool(sp.no_stub), tap_goal,
         fronts=sorted(sp.own_fronts.items()),
-        alias=sorted((i, sorted(ts)) for i, ts in sp.alias.items() if ts), **more)
+        alias=sorted((i, sorted(ts)) for i, ts in sp.alias.items() if ts), cut=LEG_CUT, **more)
     # 0.5.5: no leg, with a hit refused on the way, is an empty path with goal -2
     sp.refused = False
     if got is None:

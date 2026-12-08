@@ -300,6 +300,9 @@ fn push(
 /// that stand behind a Fixed belt end; a state that entered or rode a host onto one of them
 /// meets that end with its lanes as they are (the net aboard there runs into it).
 ///
+/// 0.5.12 (`cut`): the states a leg closes after its first refused hit (a path that ran over
+/// itself) before it gives up, with the answer 0.5.5 gives (0: on to `limit`).
+///
 /// 0.5.5: where no leg is found and a hit was refused on the way because its path ran over
 /// itself (`tiles_apart`), the answer is an empty path with goal -2 in place of None: the
 /// states that path went through are closed, so another start may still have a leg
@@ -307,7 +310,7 @@ fn push(
 #[pyfunction]
 #[pyo3(signature = (grid, extra, tspan0, tspan1, starts, entries, host_tiles, hops, leaves, goals,
                     targets, attach, no_turn, no_jump, taken, me, costs, limit, no_stub, tap_goal,
-                    straight=false, fronts=Vec::new(), alias=Vec::new()))]
+                    straight=false, fronts=Vec::new(), alias=Vec::new(), cut=0))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn lane_astar<'py>(
     grid: &Bound<'py, NativeGrid>,
@@ -333,6 +336,7 @@ pub fn lane_astar<'py>(
     straight: bool,
     fronts: Vec<(T, T)>,
     alias: Vec<(usize, Vec<T>)>,
+    cut: usize,
 ) -> PyResult<Option<(Vec<(St, i64)>, i64, f64)>> {
     let goals: Vec<Goal> = goals
         .into_iter()
@@ -403,7 +407,10 @@ pub fn lane_astar<'py>(
             _ => None,
         })
         .collect();
-    let hh = |x: i64, y: i64| -> f64 {
+    // the heuristic is a function of the tile alone, and a tile is pushed as many states
+    // (headings, lanes, an exit) many times over: each tile's value is worked out once
+    // (0.5.11; it scans every target, entry and host tile)
+    let hh_raw = |x: i64, y: i64| -> f64 {
         let mut best = i64::MAX;
         for &i in &targets {
             best = best.min(s.goals[i].h(x, y));
@@ -415,6 +422,15 @@ pub fn lane_astar<'py>(
             best = best.min(((x - t.0).abs() + (y - t.1).abs() - 1).max(0));
         }
         if best == i64::MAX { 0.0 } else { best as f64 * s.hscale }
+    };
+    let hmemo: std::cell::RefCell<FxHashMap<T, f64>> = std::cell::RefCell::new(FxHashMap::default());
+    let hh = |x: i64, y: i64| -> f64 {
+        if let Some(&v) = hmemo.borrow().get(&(x, y)) {
+            return v;
+        }
+        let v = hh_raw(x, y);
+        hmemo.borrow_mut().insert((x, y), v);
+        v
     };
     let soft = !s.grid.soft.is_empty();
     let soft_at = |t: T| -> f64 { if soft { s.grid.soft.get(&t).copied().unwrap_or(0.0) } else { 0.0 } };
@@ -431,6 +447,9 @@ pub fn lane_astar<'py>(
     }
     let mut done: FxHashSet<St> = FxHashSet::default();
     let mut refused = false;
+    // 0.5.12 (`cut`): the states a leg closes after its first refused hit before it gives up
+    // (0: on to the limit)
+    let mut refused_at = usize::MAX;
     let none = |refused: bool| if refused { Some((Vec::new(), -2i64, 0.0f64)) } else { None };
     while let Some(HeapEntry { ng, st, term, .. }) = heap.pop() {
         let gs = -ng;
@@ -442,7 +461,10 @@ pub fn lane_astar<'py>(
             continue;
         }
         done.insert(st);
-        if done.len() > limit {
+        if refused && refused_at == usize::MAX {
+            refused_at = done.len();
+        }
+        if done.len() > limit || (cut > 0 && done.len() > refused_at.saturating_add(cut)) {
             return Ok(none(refused));
         }
         let (x, y, d, ex, l, r) = st;

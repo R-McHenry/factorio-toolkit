@@ -6,6 +6,7 @@ one tile (redgreen's ``iron`` once template frames were ground). ``_leg_clear`` 
 start as it refuses a drop's hand tile, and every step that accepts a tree refuses one whose
 carriers share a tile (``LaneTree.overlaps``). Random one-net jobs from a belt start, several
 taps and machine drivers, rounds on."""
+import os
 import random
 import time
 import unittest
@@ -197,6 +198,30 @@ class EveryStartAlone(unittest.TestCase):
         with mock.patch.object(ls, "_leg", leg):
             ls.route(_grid(occ), job, limit=20000)
         self.assertIn(True, seen)
+
+    def test_a_refused_leg_cut_short_in_both(self):
+        # kernel 0.5.12: a leg gives up ``LEG_CUT`` states after its first refused hit; the
+        # kernel gives up at the state Python does (FK_NATIVE=check compares every leg and its
+        # word that it refused one). Seed 599 at a cut of 5 has legs the cut ends with no leg
+        # where the search on to the limit finds one
+        if not ls.native_on():
+            self.skipTest("no kernel")
+        occ, job = _case(599)
+        real, cut = ls._leg_py, []
+
+        def leg_py(sp, starts, targets, limit):
+            got = real(sp, starts, targets, limit)
+            said = sp.refused
+            if got is None and said:
+                with mock.patch.object(ls, "LEG_CUT", 0):
+                    if real(sp, starts, targets, limit) is not None:
+                        cut.append(len(starts))
+                sp.refused = said
+            return got
+        with mock.patch.object(ls, "LEG_CUT", 5), mock.patch.object(ls, "_leg_py", leg_py), \
+                mock.patch.dict(os.environ, {"FK_NATIVE": "check"}):
+            ls.route(_grid(occ), job, limit=20000)
+        self.assertTrue(cut)
 
 
 if __name__ == "__main__":
