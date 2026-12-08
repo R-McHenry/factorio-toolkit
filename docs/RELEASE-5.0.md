@@ -202,14 +202,18 @@ which. A many-to-many (widened) net is not grown; it is laid again.
   into underground pairs), and a grown net (`_grow_net`, from `_standing`). Only a fresh plain net
   is offered hosts; pairs, wide nets, pins, seeded and grown nets are not.
 
-**Tests left red outside the suite** (run one module at a time in the tests job,
-`notes-50-fix-tests.md`): `test_examples_docs` (24 failures here, 17 on main: the summary lines
-quoted in `agent\docs\EXAMPLES.md` have drifted, and that file is the players'), `test_compact`
-(pins EXAMPLES.md's count: [97, 9] here, [97, 12] on main), `test_link_legs` (1) and
-`test_through_belt` (3), red since `c1b2ba5` (a set of long hands priced and laid whole). Ten more
-modules are red on main and here alike (`test_cut_wires`, `test_design`, `test_hull`,
-`test_learn`, `test_link`, `test_nauvis_terrain`, `test_plan`, `test_port_unpinned`,
-`test_ports`, `test_turned`).
+**Tests left red outside the suite** (the lead's run of every module at `87a2e2b` beside main
+`971f768`, 2026-12-07; `assessment-20261206\COMPARE.md`): 28 tests red here of 3,071, 24 red on
+main of 2,763. Eleven are red here and not on main, none in `tools\router_tests.py`'s globs:
+`test_through_belt` (3: the plastic-cell stack, one lane asked 8.0/s of 7.5, the gate's two
+plastic-cell roots), `test_shortfall_rows` (2), `test_link_legs` (1), `test_tap_filters` (2: a
+chest hand's filter is missing), `test_flow` (1: a row added is not patched into the routes that
+stand), `test_compact` (1: pins EXAMPLES.md's count, [97, 9] here, [97, 12] on main) and
+`test_layout` (1: a docs quote). Seventeen are red on main and here alike (`test_cut_wires`,
+`test_design`, `test_examples_docs`, `test_hull`, `test_learn`, `test_link`,
+`test_nauvis_terrain`, `test_plan`, `test_port_unpinned`, `test_ports`, `test_turned`); the
+summary lines quoted in `agent\docs\EXAMPLES.md` have drifted, and that file is the players'.
+Seven are red on main only (`test_drill_cells`, `test_lanes_pairs`, `test_flow` 4, `test_layout`).
 
 **Merging needs a kernel build.** Main's `fkroute.pyd` is 0.5.5. A merge needs
 `python tools\native_build.py` on main and the same build of the `.so` on the host; without it the
