@@ -1312,94 +1312,32 @@ class LaneTree:
             orphan = orphan or not held
         return out, orphan
 
-    def propagate(self, extra=()):
+    def propagate(self, extra=(), plan=None):
         """``lanes`` of every state from the roots by the table: own belts by ``lanephys.fed``,
         ride states by the move that entered them (``ride_edges``); ``extra`` [(state, heading,
         (L, R))] phantom feeds for a trial. -> False when a lane would hold two ids or a feed of
-        the net's own items is lost."""
+        the net's own items is lost. ``plan``: ``_prop_plan`` of a tree this one is an unchanged
+        copy of (a trial's: ``_tree_entries``), else worked out here; kept as ``last_plan``."""
         me = self.me
-        preds = self.preds()
+        if plan is None:
+            plan = self._prop_plan()
+        self.last_plan = plan
+        every, pos, early, rows, orphan = plan
         content = {s: self.lanes[s] for s in self.rides if s in self.lanes}
-        drops = {}
-        ride_tiles = {(s[0], s[1]) for s in self.rides}
-        orphan = False
-        picked = {}                        # a carry hand's tile -> the own state it picks from
-        for q, _n, _d, _k, tile in self.drops:
-            held = [s for s in self.tiles().get(tile, ()) if isinstance(s, tuple)]
-            for s in held:
-                drops.setdefault(s, []).append(q)
-            if tile not in ride_tiles and not any(s[0] != "ins" for s in held):
-                orphan = True              # a hand dropping onto no belt of the tree
-            if isinstance(_k, tuple):
-                src = [s for s in self.tiles().get(_k[1], ())
-                       if len(s) == 4 and not isinstance(s[0], str)]
-                if not src:
-                    orphan = True          # a carry hand picking from no belt of the tree
-                else:
-                    picked[q] = src[0]
-        mined, lone = self._mined()
-        orphan = orphan or lone
+        extra_at = {}
+        for st, h, ln in extra:
+            extra_at.setdefault(st, []).append((h * 4, tuple(ln)))
         ok = True
-        every = self.states()
-        # who reads each state's content: its children, a carry hand's drop from it. A round
-        # in which no state changed after one of its readers read it is the fixpoint already:
-        # the round after it would read and write the same, so it is not run (review,
-        # empirical[5]: the round that only confirmed was half of every propagation)
-        pos = {s: k for k, s in enumerate(every)}
-        early = {}                         # state -> the earliest place a reader of it holds
-        for s in every:
-            if s in self.rides:
-                ps = preds.get(s, ())
-                deps = [ps[0][1]] if self.ride_edges.get(s) is not None and len(ps) == 1 \
-                    else []
-            else:
-                deps = [p for _h, p in preds.get(s, ())] + [
-                    picked[q] for q in drops.get(s, ()) if q in picked]
-            for p in deps:
-                if pos[s] < early.get(p, len(every)):
-                    early[p] = pos[s]
-
         EE = (EMPTY, EMPTY)
         lanes_get = self.lanes.get
 
         def _seen(s):
             # what a reader of ``s`` read of it before ``s`` was done this round
             return content[s] if s in content else lanes_get(s, EE)
-        # what each state is fed by and adds, worked out once a call, not once a round:
-        # (state, True, the ride edge, its feeder) or (state, False, kind, heading * 4, [(feed
-        # heading * 4, feeder, is a tunnel)], [(heading * 4, (L, R))] the feeds that are no
-        # state, [(the carry's belt state or None, drop lane)], [mine lanes], [(lane, id)])
-        plan = []
-        pending = self.pending
-        for s in every:
-            if s in self.rides:
-                edge = self.ride_edges.get(s)
-                ps = preds.get(s, ())
-                if edge is not None and len(ps) == 1:
-                    plan.append((s, True, edge, ps[0][1]))
-                continue                      # a drop onto a host: its lanes are its own
-            kind = self.carrier(s)
-            hd = self.out_heading(s) if kind == "belt" else s[2]
-            pins = [(h * 4, p, self.succ.get(p, ("",))[0] == "jump")
-                    for h, p in preds.get(s, ())]
-            fixed = []
-            if s in self.roots and self.roots[s][1][0] == "start":
-                fixed.append((s[2] * 4, tuple(self.roots[s][0])))
-            for h, ln in self.feeds_in.get(s, ()):
-                fixed.append((h * 4, tuple(ln)))
-            for st, h, ln in extra:
-                if st == s:
-                    fixed.append((h * 4, tuple(ln)))
-            drs = [(picked[q] if q in picked and not pending else None,
-                    self.drop_lane_at(s, q, preds)) for q in drops.get(s, ())]
-            mls = [self.mine_lane_at(s, m) for m, _key in mined.get(s, ())]
-            also = [(ln, v) for ln, v in zip("LR", self.also_on[s]) if v != EMPTY] \
-                if s in self.also_on else []
-            plan.append((s, False, kind, hd * 4, pins, fixed, drs, mls, also))
         for _round in range(len(every) + 3):
             changed, ok = False, True      # judged at the fixpoint: a state fed before its
             stale = False                  # (a state changed after a reader read it)
-            for row in plan:               # feeders have content looks lost for a round
+            for row in rows:               # feeders have content looks lost for a round
                 s = row[0]
                 if row[1]:
                     via, src, dst, ug, host = row[2]
@@ -1423,7 +1361,9 @@ class LaneTree:
                         tunnel.append(held)
                     else:
                         feeds.append((h4, held))
-                out, lost = _fed_ids(kind, hd4, tuple(feeds) + tuple(fixed))
+                if s in extra_at:
+                    fixed = fixed + tuple(extra_at[s])
+                out, lost = _fed_ids(kind, hd4, tuple(feeds) + fixed)
                 sets = {ln: set(v) for ln, v in out.items()}
                 for held in tunnel:
                     for ln, v in _tunnel_ids(held).items():
@@ -1454,6 +1394,77 @@ class LaneTree:
         ok = ok and not orphan
         self.lost = not ok
         return ok
+
+    def _prop_plan(self):
+        """What ``propagate`` reads of the tree's shape, worked out once a call, not once a
+        round (review, empirical[5]): (every state, its place, the earliest place a reader of
+        each holds, the rows, a hand drops or picks off no belt of the tree). A row: (state,
+        True, the ride edge, its feeder) or (state, False, kind, heading * 4, [(feed heading *
+        4, feeder, is a tunnel)], ((heading * 4, (L, R)), ...) the feeds that are no state,
+        [(the carry's belt state or None, drop lane)], [mine lanes], [(lane, id)])."""
+        preds = self.preds()
+        drops = {}
+        ride_tiles = {(s[0], s[1]) for s in self.rides}
+        orphan = False
+        picked = {}                        # a carry hand's tile -> the own state it picks from
+        for q, _n, _d, _k, tile in self.drops:
+            held = [s for s in self.tiles().get(tile, ()) if isinstance(s, tuple)]
+            for s in held:
+                drops.setdefault(s, []).append(q)
+            if tile not in ride_tiles and not any(s[0] != "ins" for s in held):
+                orphan = True              # a hand dropping onto no belt of the tree
+            if isinstance(_k, tuple):
+                src = [s for s in self.tiles().get(_k[1], ())
+                       if len(s) == 4 and not isinstance(s[0], str)]
+                if not src:
+                    orphan = True          # a carry hand picking from no belt of the tree
+                else:
+                    picked[q] = src[0]
+        mined, lone = self._mined()
+        orphan = orphan or lone
+        every = self.states()
+        # who reads each state's content: its children, a carry hand's drop from it. A round
+        # in which no state changed after one of its readers read it is the fixpoint already:
+        # the round after it would read and write the same, so it is not run (review,
+        # empirical[5]: the round that only confirmed was half of every propagation)
+        pos = {s: k for k, s in enumerate(every)}
+        early = {}                         # state -> the earliest place a reader of it holds
+        for s in every:
+            if s in self.rides:
+                ps = preds.get(s, ())
+                deps = [ps[0][1]] if self.ride_edges.get(s) is not None and len(ps) == 1 \
+                    else []
+            else:
+                deps = [p for _h, p in preds.get(s, ())] + [
+                    picked[q] for q in drops.get(s, ()) if q in picked]
+            for p in deps:
+                if pos[s] < early.get(p, len(every)):
+                    early[p] = pos[s]
+        rows = []
+        pending = self.pending
+        for s in every:
+            if s in self.rides:
+                edge = self.ride_edges.get(s)
+                ps = preds.get(s, ())
+                if edge is not None and len(ps) == 1:
+                    rows.append((s, True, edge, ps[0][1]))
+                continue                      # a drop onto a host: its lanes are its own
+            kind = self.carrier(s)
+            hd = self.out_heading(s) if kind == "belt" else s[2]
+            pins = [(h * 4, p, self.succ.get(p, ("",))[0] == "jump")
+                    for h, p in preds.get(s, ())]
+            fixed = []
+            if s in self.roots and self.roots[s][1][0] == "start":
+                fixed.append((s[2] * 4, tuple(self.roots[s][0])))
+            for h, ln in self.feeds_in.get(s, ()):
+                fixed.append((h * 4, tuple(ln)))
+            drs = [(picked[q] if q in picked and not pending else None,
+                    self.drop_lane_at(s, q, preds)) for q in drops.get(s, ())]
+            mls = [self.mine_lane_at(s, m) for m, _key in mined.get(s, ())]
+            also = [(ln, v) for ln, v in zip("LR", self.also_on[s]) if v != EMPTY] \
+                if s in self.also_on else []
+            rows.append((s, False, kind, hd * 4, pins, tuple(fixed), drs, mls, also))
+        return every, pos, early, rows, orphan
 
     def tokens(self):
         """{state: {lane: frozenset(driver tokens)}}: where each driver's items run, by the same
@@ -2154,6 +2165,7 @@ def _tree_entries(tree, goals, skip=()):
                 todo += [p for _h, p in preds.get(s, ())]
     trials = {}
     lost = None
+    shape = [None]
 
     def ok_on(s, src, ln):
         # 5.0: per feed side too (keyed by state and lane only, a safe entry from one side
@@ -2163,7 +2175,11 @@ def _tree_entries(tree, goals, skip=()):
             ln_in = [EMPTY, EMPTY]
             ln_in[ln] = me
             trial = tree.copy()
-            trials[key] = trial.propagate([(s, src, tuple(ln_in))]) and trial.goals_ok(goals)
+            # (every trial is a copy of the one tree, unchanged here: the shape the first
+            # one's propagation read is every other one's, review, empirical[5])
+            trials[key] = trial.propagate([(s, src, tuple(ln_in))], plan=shape[0]) \
+                and trial.goals_ok(goals)
+            shape[0] = trial.last_plan
         return trials[key]
     for s in tree.stem(skip):
         t = (s[0], s[1])

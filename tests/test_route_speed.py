@@ -101,6 +101,30 @@ class OneRoundWhenInOrder(unittest.TestCase):
         self.assertEqual(calls[0], len(row))            # was 2 * len(row)
         self.assertEqual({tree.lanes[s] for s in row}, {(A, A)})
 
+    def test_trial_takes_the_shape_once(self):
+        """A trial (a copy with a phantom feed, ``_tree_entries``) propagated on the shape the
+        first trial read ends as one that reads the shape itself."""
+        tree = ls.LaneTree(_grid(), A)
+        row = [(x, 2, 1, 0) for x in range(6)]
+        side = [(3, y, 2, 0) for y in range(0, 2)]          # a branch side-loading row[3]
+        tree.roots[row[0]] = ((A, A), ("start", 1))
+        tree.roots[side[0]] = ((A, ls.EMPTY), ("start", 2))
+        for a, b in zip(row, row[1:]):
+            tree.succ[a] = ("step", b)
+        tree.succ[side[0]] = ("step", side[1])
+        tree.succ[side[1]] = ("side", row[3])
+        tree.touch()
+        tree.propagate()
+        shape = None
+        for s in tree.states():
+            for src in range(4):
+                for ln in ((A, ls.EMPTY), (ls.EMPTY, A), (B, ls.EMPTY)):
+                    t1, t2 = tree.copy(), tree.copy()
+                    ok1 = t1.propagate([(s, src, ln)])
+                    ok2 = t2.propagate([(s, src, ln)], plan=shape)
+                    shape = t2.last_plan
+                    self.assertEqual((ok1, t1.lanes), (ok2, t2.lanes), (s, src, ln))
+
     def test_fed_kept(self):
         """``_fed_ids`` is ``lanephys.fed`` over lane ids, one answer a carrier and feeds."""
         r = random.Random(5)
