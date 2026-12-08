@@ -204,6 +204,7 @@ class End:
     d: tuple = (0, 0)                 # a belt end: the belt's direction
     feed_tiles: list = field(default_factory=list)
     open: bool = False                # feed() stands something here
+    why: str = ""                     # why an end is not open (not fed), when it is not
     # set by supply/sink
     mode: str | None = None           # "top" | "meter" | "drain" | "cap" | "machine-in" | "machine-out"
     figure: float | None = None       # the meter rate or the cap
@@ -574,8 +575,14 @@ rcon.print(helpers.table_to_json(out))
             # mid-net, not an end
             touched = e.tile in (picks if "consumer" in e.roles else drops)
             role = next(iter(e.roles))
-            e.open = not touched and not any((role, n) in held for n in e.nets) and \
-                not any(t in at_tile for t in e.feed_tiles)
+            if touched:
+                e.why = ("an arm already picks from this head" if role == "consumer"
+                         else "an arm already drops on this tail")
+            elif any((role, n) in held for n in e.nets):
+                e.why = f"its net has a holder {role} end"
+            elif any(t in at_tile for t in e.feed_tiles):
+                e.why = "the tiles its feed needs are taken"
+            e.open = not e.why
             ends[e.name] = e
         p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
         if p.flat is not None:
@@ -630,6 +637,11 @@ rcon.print(helpers.table_to_json(out))
             e.name, e.kind = key, "port"
             e.items = sorted(set(p.flat.ports[key].all_items)) if key in p.flat.ports else e.items
             ends[key] = e
+        # with the Flat the design's ends are its ports and its holders: a belt end inside the
+        # layout that is no port (an unused splitter half, a stub) is listed, never fed
+        for e in ends.values():
+            if e.kind == "belt" and e.open:
+                e.open, e.why = False, "a belt end inside the layout, at no port of the Flat"
         p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
 
     def _fluid_end(self, p, key, x):
@@ -816,7 +828,10 @@ rcon.print(helpers.table_to_json(out))
         ``rate=``) is metered in at that rate with ``supply="asks"`` (the default) and supplied
         freely with ``supply="free"``; a driver with no rate is supplied freely either way.
         ``items``: the item for driver ends whose item the layout does not say (one name, or
-        end -> name). -> {end: mode}."""
+        end -> name). An end whose item cannot be known is not fed: it is left
+        ``open=False`` with ``why`` saying so, and feed goes on. ``asks`` values may be figures,
+        dicts with a ``rate`` key (the corpus's asks.json rows), or None: no rate, so free
+        supply at a driver and intermittent at a consumer. -> {end: mode}."""
         if supply not in ("asks", "free"):
             raise OracleError(f"supply={supply!r}: 'asks' or 'free'")
         if flat is not None and p.flat is None:
@@ -826,11 +841,19 @@ rcon.print(helpers.table_to_json(out))
         for e in p.ends.values():
             if e.open and "driver" in e.roles:
                 it = items.get(e.name) if isinstance(items, dict) else items
+                if e.kind != "machine" and not (it or e.items or e.item or
+                                                (e.kind == "chest" and self._requested(e))):
+                    e.open, e.why = False, "no item known to supply (feed's items= names one)"
+                    continue
                 rate = _ask(asks, e, None) if supply == "asks" and e.kind != "machine" else None
                 self.supply(p, e.name, rate=rate, item=it)
         for e in p.ends.values():
             if e.open and "consumer" in e.roles:
                 ask = _ask(asks, e, None)
+                if ask is None and e.kind != "machine" and not (e.item or self._expected(p, e)):
+                    e.open, e.why = False, ("intermittent, and no item known to prove its "
+                                            "connection with")
+                    continue
                 self.sink(p, e.name, cap=ask, intermittent=ask is None)
         for e in p.ends.values():
             if e.open:
@@ -1228,8 +1251,11 @@ def _ask(asks, e, item):
     entity's rate=."""
     if asks:
         for k in ((e.name, item), e.name, (e.inst, item), e.inst):
-            if k in asks and asks[k] is not None:
-                return float(asks[k])
+            if k in asks:
+                v = asks[k]
+                if isinstance(v, dict):
+                    v = v.get("rate")
+                return None if v is None else float(v)
     return e.ask if e.ask is not None else e.rate
 
 
