@@ -5,7 +5,6 @@ import math
 import os
 import sys
 import unittest
-from unittest import mock
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
@@ -13,7 +12,6 @@ sys.path.insert(0, HERE)
 from fkcore import avail, expand, flowcut, lang, rates, route, routed as routedmod  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 from fkcore.elaborate import elaborate  # noqa: E402
-from fkcore.ladder import Ladder  # noqa: E402
 
 CAT = Catalog.load()
 
@@ -22,19 +20,8 @@ def build(src, lad=None, name="t"):
     f = lang.parse(src, name + ".fk")
     flat = elaborate(f, dict(f.modules), CAT, name)
     lay, _ = expand.expand_factory(flat, CAT)
-    kw = {"ladders": {"": lad}} if lad is not None else {}
+    kw = {"net_settings": {"": lad}} if lad is not None else {}
     return flat, route.route_layout(flat, lay, CAT, **kw)
-
-
-def under():
-    """The sizing asks 40% of the flow (``test_ladder.KeptTest``): the first lay is short at
-    the router's own hands, so the climb has a row to mend."""
-    real = route._sizing
-
-    def low(flat, cat, *, ctx, **kw):
-        need, hand = real(flat, cat, ctx=ctx, **kw)
-        return {k: v * 0.4 for k, v in need.items()}, hand
-    return mock.patch.object(route, "_sizing", low)
 
 
 class _Fresh(unittest.TestCase):
@@ -69,45 +56,6 @@ class StackTest(_Fresh):
 
     def test_the_report_has_no_short_line(self):
         self.assertEqual([l for l in self.r.lines if l.startswith("short")], [])
-        self.assertEqual(self.r.shorts, [])
-
-
-class PortNetTest(_Fresh):
-    """A net whose only consumer is a port is climbed like any other: its rate is the port's."""
-
-    def test_a_module_output_net(self):
-        src = """
-module M size 14x8 {
-  port st_out : out stone @e4
-  q = Chest<requester, item=stone, rate=5/s> @(2, 4)
-  net st: q -> st_out
-}
-m = M @(2, 2)
-box = Chest<provider, rate=5/s> @(26, 6)
-net so: m.st_out -> box
-"""
-        with under():
-            _f, r = build(src)
-        self.assertEqual([s.net for s in r.shorts], [])
-        self.assertTrue(any(c.startswith("climb: m/st:stone rung 1: ") and
-                            "kept (2.50 -> 5.00/s)" in c for c in r.climbs), r.climbs)
-
-    def test_a_feed_into_a_module(self):
-        src = """
-module M size 14x8 {
-  port st_in : in stone @w4
-  box = Chest<provider, rate=5/s> @(10, 4)
-  net st: st_in -> box
-}
-q = Chest<requester, item=stone, rate=5/s> @(2, 6)
-m = M @(12, 2)
-net si: q -> m.st_in
-"""
-        with under():
-            _f, r = build(src)
-        self.assertEqual([s.net for s in r.shorts], [])
-        self.assertTrue(any(c.startswith("climb: si:stone rung 1: ") and
-                            "kept (2.50 -> 5.00/s)" in c for c in r.climbs), r.climbs)
 
 
 class LiteralPieceTest(_Fresh):

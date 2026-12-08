@@ -471,9 +471,8 @@ def run_job(job):
                        if short else []) + bad)
         t_judged = time.perf_counter()      # the shortfall's own time is kept out of secs
         try:                                # the shortfall report (--short): design or router
-            falls = shortfall.laddered(
-                shortfall.analyse(flat, r.layout, cat, rr=rr, checks=checks, bounds=job.bounds),
-                getattr(r, "shorts", None))       # the router's own reasons (the climb's)
+            falls = shortfall.analyse(flat, r.layout, cat, rr=rr, checks=checks,
+                                      bounds=job.bounds)
         except Exception as exc:            # noqa: BLE001 - reported in its place
             falls = [{"error": f"{type(exc).__name__}: {exc}"}]
     except Exception as exc:                # noqa: BLE001 - a judge error is the verdict

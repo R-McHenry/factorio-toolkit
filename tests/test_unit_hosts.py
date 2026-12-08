@@ -19,7 +19,7 @@ import unittest
 from fkcore import connect, expand, fkp, lang, lanes, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
-from fkcore.ladder import Choice, Ladder
+from fkcore.routesettings import Choice, NetSettings
 
 CAT = Catalog.load()
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -222,15 +222,15 @@ class RideTest(Judged):
 
     def test_share_off_lays_every_net_on_its_own_carriers(self):
         """SPEC H3: sharing turned off for the build (for one net or one module: untested)."""
-        off = {"": Ladder(share=Choice("off"))}
-        flat, r = routed(RIDE.format(consumer=CABLE), ladders=off)
+        off = {"": NetSettings(share=Choice("off"))}
+        flat, r = routed(RIDE.format(consumer=CABLE), net_settings=off)
         self.assert_sound(flat, r)
         self.assertEqual(shared(r), [])
         self.assertEqual(r.rides, {})
         self.assertEqual({e.attrs["net"] for e in carriers(r, "fe_")}, {"fe_"})
         self.assertGreaterEqual(len([e for e in carriers(r, "cu_") if e.name == "transport-belt"]),
                                 8)
-        flat, r = from_file("line11.fk", ladders=off)
+        flat, r = from_file("line11.fk", net_settings=off)
         self.assertEqual([ln for ln in shared(r) if "rides" in ln], [])
         # no belt of a plain net names a second net
         self.assertEqual({k: e.attrs.get("net") for k, e in r.layout.entities.items()
@@ -244,8 +244,8 @@ class RideTest(Judged):
         from fkcore import steps
         text = RIDE.format(consumer=CABLE)
         graded = {}
-        for word, ladders in (("shared", None), ("apart", {"": Ladder(share=Choice("off"))})):
-            flat, r = routed(text, ladders=ladders)
+        for word, ladders in (("shared", None), ("apart", {"": NetSettings(share=Choice("off"))})):
+            flat, r = routed(text, net_settings=ladders)
             j = steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT))
             graded[word] = (bool(r.rides), {(x.net, x.end, x.role): x.asked for x in j.rows},
                             [(x.net, x.end) for x in j.rows if not x.met], j.verdict.complete)
@@ -276,20 +276,20 @@ class RideTest(Judged):
         """SPEC H3: ``Ladder.share`` off on a net (the rider's or the host's: neither rides nor
         is ridden), on a module (every net in it) or on the build lays the two nets on
         carriers of their own, where with sharing on copper rides iron's belt."""
-        off = Ladder(share=Choice("off"))
+        off = NetSettings(share=Choice("off"))
         text = RIDE.format(consumer=CABLE)
         _flat, r = routed(text)
         self.assertEqual(r.rides, {"cu_": ["fe_"]})
         for scope in ("cu_", "fe_", ""):
             with self.subTest(scope=scope or "the build"):
-                flat, r = routed(text, ladders={scope: off})
+                flat, r = routed(text, net_settings={scope: off})
                 self.assert_sound(flat, r)
                 self.assertEqual((r.rides, shared(r), r.failed), ({}, [], {}))
         body = "\n".join("  " + ln for ln in text.strip().splitlines())
         mod = "module Mod {\n" + body + "\n}\nm = Mod @(0, 0)\n"
         _flat, r = routed(mod)
         self.assertEqual(r.rides, {"m/cu_": ["m/fe_"]})
-        flat, r = routed(mod, ladders={"m": off})
+        flat, r = routed(mod, net_settings={"m": off})
         self.assert_sound(flat, r)
         self.assertEqual((r.rides, shared(r), r.failed), ({}, [], {}))
 

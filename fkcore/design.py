@@ -39,16 +39,19 @@ does not join the net's ends is reported and counted failed.
 - ``pin: source``: the hold comes from the net's ``hold`` word in the ``.fk`` source, so it goes
   when the word does.
 
-The ladder (5.0, PLAN-ROUTER step 5; ``fkcore.rungs`` has the words):
+Settings (5.0; ``fkcore.settingwords`` has the words; the file's line keeps the older name
+``ladder``):
 
 - ``ladder``: the designer's own settings for this net, written by hand (``# ladder: accept
-  tier`` or ``# ladder: far off, width auto``). They are laid over the net's words in the source,
+  far`` or ``# ladder: far off, share off``). They are laid over the net's words in the source,
   which are laid over its module's and the build's. Every write of the file keeps the line; only
   the designer changes it.
-- ``used``: the ladder the route in the file was laid under, as far as it is not the default,
-  written by the route step. A net whose ladder now lays differently (``rungs.routing``) is
+- ``used``: the settings the route in the file was laid under, as far as they are not the
+  defaults, written by the route step. A net whose settings now lay differently
+  (``settingwords.routing``) is
   routed again.
-- ``accepted``: what the router left short on a rung the ladder accepts, in the route step's
+- ``accepted``: (written by builds before 12-08, when the router climbed) what the router left
+  short on a setting set to accept, in the route step's
   words.
 - ``asked``: what the design asked of the net (items/s into its consumers) when its route was
   laid, written by the route step. A kept net whose ask has risen since is not re-sized in
@@ -403,7 +406,7 @@ def status_lines(out, factory, net=None):
         if rec["why"]:
             out_.append(f"  why: {rec['why']}")
         for name, what in (("ladder", "ladder, yours (its file's line)"),
-                           ("used", "ladder its route was laid under"),
+                           ("used", "settings its route was laid under"),
                            ("accepted", "accepted")):
             if rec.get(name):
                 out_.append(f"  {what}: {rec[name]}")

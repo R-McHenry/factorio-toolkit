@@ -148,8 +148,8 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: seed (fed by nothing) is none for a net on one belt, laid through it piece by piece; other
 #: kinds say so on their line (``route._grow_net``)
 #: 5.0-w16.20 (review, store and keys): the key holds the rate model's asks of the unit's
-#: machines and the force's hand sizes, which the climb reads (``route._asks_part``); an entry
-#: keeps what the unit's climb left short and the ladder's words on each net's line;
+#: machines and the force's hand sizes (``route._asks_part``); 12-08: an entry keeps no climb
+#: (the router's climb is gone);
 #: 5.0-w16.21 (review, nets that fail where main routes): a tap's tail past its last pickup is
 #: taken up in the tree, and its end is asked what a leg's end is (``lanesearch._tail_from``);
 #: 5.0-w16.22: a driver that reaches no stem of the first driver's tree leads in its place
@@ -262,18 +262,9 @@ class Store:
         self._point(module, key)
         return nets
 
-    def climb(self, module, key):
-        """The stored ``climb`` of ``module`` under ``key``: what the unit's climb left short and
-        the ladder's words on each net's line (``route._shorts_moved``, ``route._ladder_tail``), {}
-        when none."""
-        path = self.find(module, key)
-        data = self._read(path) if path is not None else None
-        return (data or {}).get("climb") or {}
-
-    def save(self, module, key, unit, nets, inputs=None, climb=None):
-        """Write ``module``'s entry under ``key`` (``nets`` in the unit's frame terms; ``climb``
-        what its climb found: {"shorts": [...], "how": {net: ladder words}}). -> 1 when written, 0 when the store has it,
-        is read only or can't be written."""
+    def save(self, module, key, unit, nets, inputs=None):
+        """Write ``module``'s entry under ``key`` (``nets`` in the unit's frame terms). -> 1 when
+        written, 0 when the store has it, is read only or can't be written."""
         if self.dir is None or self.find(module, key) is not None:
             return 0
         path = entry_path(self.dir, module, key)
@@ -282,8 +273,7 @@ class Store:
             tmp = f"{path}.{os.getpid()}.tmp"
             with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
                 json.dump({"router": ROUTER, "module": module, "key": key, "unit": unit,
-                           "inputs": inputs or {}, "nets": nets,
-                           **({"climb": climb} if climb else {})}, fh)
+                           "inputs": inputs or {}, "nets": nets}, fh)
             os.replace(tmp, path)
         except OSError:
             return 0

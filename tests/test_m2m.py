@@ -1,199 +1,36 @@
-"""Flow above one belt (DESIGN-M2M.md; the finish, W14): the ladder's width rung on the hourglass
-bench (``tools/hourglass.py``: a column of producers, a column of consumers, one net between
-them), the augmenting run of the lane search (``lanesearch._augment``), the measure and the
-loop (``fkcore.m2m``), and the max-flow of a laid net (``fkcore.maxflow``, the ``MAXFLOW``
-line). Until the finish this was a router of its own behind ``route --m2m`` (a hub by the tree
-search, then runs by steiner's A*); that search and the flag are gone, and these tests hold the
-figures it reached (2.1.25, by the game's rules) on the one router with ``width`` on."""
+"""Flow above one belt (DESIGN-M2M.md; the finish, W14): the augmenting run of the lane search
+(``lanesearch._augment``), the measure and the loop (``fkcore.m2m``, a library function since
+12-08: the router's width rung, which called it, went with the router's climb), and the max-flow
+of a laid net (``fkcore.maxflow``). A wide net (``width 4``) is a ribbon."""
 import inspect
 import os
 import sys
 import unittest
 
-from fkcore import expand, fkp, flow, lanephys, lanes, lanesearch, lang, m2m, maxflow, route
+from fkcore import expand, fkp, flow, lanephys, lanesearch, lang, m2m, maxflow, route
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
-from fkcore.ladder import Choice, Ladder
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
 import hourglass  # noqa: E402
 
 CAT = Catalog.load()
-#: what the consumers get by the game's rules, 2.1.25's table (docs/RELEASE-2.1.25.md): a case
-#: not named got its demand
-HELD = {"16to16": 21.5, "24to24": 44.5, "32to16": 61.5}
-
-
 def flat_of(text):
     f = lang.parse(text, "t.fk")
     return elaborate(f, dict(f.modules), CAT, "t")
 
 
-def side_loads(layout):
-    """[(side-loading belt, belt)] of a layout's side-loads (2.1.24: m2m side-loads to fill a lane)."""
-    lg = lanes.build(layout, CAT)
-    return sorted({(e.src[0], e.dst[0]) for e in lg.edges() if e.via in ("side", "ug_side")})
-
-
-def into_splitter_sides(layout):
-    """[belt key] of the belts that point into a splitter from its side (a dead end)."""
-    at = {}
-    for e in layout.entities.values():
-        for t in fkp.tiles_of(CAT, e):
-            at[t] = e
-    out = []
-    for e in layout.entities.values():
-        if e.name != "transport-belt" and e.attrs.get("ug") != "out":
-            continue
-        d = e.dir // 4 % 4
-        t = (int(e.x // 1) + (0, 1, 0, -1)[d], int(e.y // 1) + (-1, 0, 1, 0)[d])
-        o = at.get(t)
-        if o is not None and o.name == "splitter" and o.dir != e.dir:
-            out.append(e.key)
-    return out
-
-
-class HourglassTest(unittest.TestCase):
-    """Every case of the bench with the width rung on: reach, the max-flow against the demand,
-    the waist, what the game's rules deliver."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.rows = {name: hourglass.measure(name, CAT) for name in hourglass.CASES}
-
-    def test_reach_on_every_case(self):
-        for name, m in self.rows.items():
-            with self.subTest(case=name):
-                self.assertFalse(m["failed"], m["line"])
-                self.assertTrue(m["reach"], m["line"])
-
-    def test_maxflow_meets_demand(self):
-        for name, m in self.rows.items():
-            with self.subTest(case=name):
-                self.assertGreaterEqual(m["maxflow"], m["demand"] - 1e-6, m["line"])
-
-    def test_a_net_one_belt_carries_gets_no_run(self):
-        # 6.4/s fits a lane, and 8.8, 9.2 and 12/s fit the two lanes of one belt, which the
-        # lane search fills by itself (every driver onto both lanes): nothing is short, so no
-        # rung is asked and no splitter is laid
-        for name in ("8to8", "16to4", "4to16", "uneven", "wall"):
-            m = self.rows[name]
-            with self.subTest(case=name):
-                self.assertEqual((m["waist"], m["runs"], m["splitters"]), (1, 0, 0))
-                self.assertNotIn("ladder", m["line"])
-                self.assertFalse([ln for ln in m["lines"] if ln.startswith("MAXFLOW")])
-
-    def test_the_waist_is_a_band_of_belts(self):
-        # two lanes a run: the waist is the flow in belts, rounded up, on every line of the gap
-        # between the belts the two columns' hands drop on and pick from (``hourglass._band``:
-        # since target 3 a long hand can stand there, its belt two tiles further in)
-        for name, m in self.rows.items():
-            with self.subTest(case=name):
-                need = -(-m["demand"] // 15.0)
-                self.assertGreaterEqual(m["narrow"], need)
-        self.assertEqual(self.rows["16to16"]["narrow"], 2)
-
-    def test_drivers_drop_on_both_lanes(self):
-        lg = lanes.build(self.rows["16to16"]["layout"], CAT)
-        onto = {e.dst[1] for e in lg.edges() if e.via == "drop"
-                and e.src[0].startswith("~plates/") and e.dst[1]}
-        self.assertEqual(onto, {"L", "R"})
-
-    def test_no_belt_points_into_a_splitters_side(self):
-        for name, m in self.rows.items():
-            with self.subTest(case=name):
-                self.assertEqual(into_splitter_sides(m["layout"]), [])
-
-    def test_under_the_games_rules(self):
-        # what the consumers get as the game splits (fkcore.routed; the lab agreed, 2.1.24):
-        # no case under what the m2m router reached
-        for name, m in self.rows.items():
-            with self.subTest(case=name):
-                self.assertGreaterEqual(m["played"], HELD.get(name, m["demand"]) - 1e-6,
-                                        m["line"])
-
-    def test_a_run_comes_first_out_of_its_split(self):
-        # a run that leaves a belt by a splitter gets its output priority: the splitter passes on
-        # what the run can't take (an even split starves the run, 2.1.24's lab)
-        ents = self.rows["16to16"]["layout"].entities.values()
-        firsts = [e for e in ents if e.name == "splitter" and "output_priority" in
-                  (e.attrs.get("config") or "")]
-        self.assertTrue(firsts)
-
-    def test_the_lines_of_a_widened_net(self):
-        m = self.rows["16to16"]
-        line = next(ln for ln in m["lines"] if ln.startswith("MAXFLOW"))
-        self.assertIn("22.4 of 22.4/s", line)
-        self.assertRegex(m["line"], r"; ladder: \d+ runs added, max-flow 14\.5 -> 22\.4 of "
-                         r"22\.4/s, by the game's rules \d+\.\d -> \d+\.\d; ladder rung 5: ")
-        self.assertGreater(m["runs"], 0)
-
-    def test_table(self):
-        text = hourglass.table(list(self.rows.values()))
-        self.assertIn("waist", text.splitlines()[0])
-        self.assertEqual(len(text.splitlines()), 2 + len(hourglass.CASES))
-        with self.assertRaises(ValueError):
-            hourglass.measure("8to8", CAT, router="m2m")
-
-
-class BigTest(unittest.TestCase):
-    """The higher-throughput cases (2.1.23): several belts' worth."""
-
-    def test_twenty_four_to_twenty_four(self):
-        m = hourglass.measure("24to24", CAT)
-        self.assertTrue(m["reach"], m["line"])
-        self.assertGreaterEqual(m["maxflow"], m["demand"] - 1e-6, m["line"])
-        self.assertGreaterEqual(m["narrow"], 4)          # 48/s over 15 a belt, rounded up
-        self.assertEqual(into_splitter_sides(m["layout"]), [])
-        self.assertGreaterEqual(m["played"], HELD["24to24"], m["line"])
-
-    def test_thirty_two_to_sixteen(self):
-        # sixteen consumers at 4/s, two hands each on both sides: the belt that serves them
-        # winds through the column with no three belts in a row, and a run ends at a belt
-        # that runs on into a turn (``_augment``'s ``winding``); without those ends no run
-        # reached the sink side (17.5 of 64/s)
-        m = hourglass.measure("32to16", CAT)
-        self.assertTrue(m["reach"], m["line"])
-        self.assertGreaterEqual(m["maxflow"], m["demand"] - 1e-6, m["line"])
-        self.assertGreaterEqual(m["played"], HELD["32to16"], m["line"])
-        self.assertEqual(into_splitter_sides(m["layout"]), [])
-
-
 class DefaultTest(unittest.TestCase):
-    """At the defaults width is off: one trunk, and a line that says which rung is off."""
-
-    def test_above_a_belt_the_default_stays_one_trunk_and_says_what_width_would_do(self):
-        m = hourglass.measure("16to16", CAT, router="today")
-        self.assertTrue(m["reach"], m["line"])
-        self.assertEqual((m["narrow"], m["splitters"], m["runs"]), (1, 0, 0))
-        self.assertLess(m["played"], 15.0 + 1e-6)
-        self.assertFalse(any(ln.startswith("MAXFLOW") for ln in m["lines"]))
-        short = next(ln for ln in m["lines"] if ln.startswith("short "))
-        # Rory 12-07: rung 1 alone climbs by default; the lane that binds is the lanes rung's,
-        # off, and what width would buy is not worked out unasked
-        self.assertIn("ladder: design: rung 2 (lanes) is off: lane ~plates/", short)
-        self.assertNotIn("would meet it", short)
-        # above one lane the lane search puts the net on both lanes by itself
-        lg = lanes.build(m["layout"], CAT)
-        onto = {e.dst[1] for e in lg.edges() if e.via == "drop"
-                and e.src[0].startswith("~plates/") and e.dst[1]}
-        self.assertEqual(onto, {"L", "R"})
-
-    def test_one_belts_worth_lays_the_same_with_width_on(self):
-        a = hourglass.measure("uneven", CAT, router="today")
-        b = hourglass.measure("uneven", CAT)
-        self.assertEqual(sorted(map(repr, a["layout"].entities.values())),
-                         sorted(map(repr, b["layout"].entities.values())))
+    """A net's own ``width 4`` is a ribbon."""
 
     def test_a_width_above_two_is_a_ribbon(self):
         src = hourglass.source([0.8] * 8, 8).replace("net plates:", "net plates width 4:")
         flat = flat_of(src)
         lay, _notes = expand.expand_factory(flat, CAT)
-        for ladders in (None, {"": Ladder(width=Choice("auto"))}):
-            r = route.route_layout(flat, lay, CAT, bounds=(-8, -8, 29, 24), ladders=ladders)
-            self.assertTrue(any(ln.startswith("ribbon") for ln in r.lines))
-            self.assertFalse(any(ln.startswith("MAXFLOW") for ln in r.lines))
+        r = route.route_layout(flat, lay, CAT, bounds=(-8, -8, 29, 24))
+        self.assertTrue(any(ln.startswith("ribbon") for ln in r.lines))
+        self.assertFalse(any(ln.startswith("MAXFLOW") for ln in r.lines))
 
 
 class GoneTest(unittest.TestCase):

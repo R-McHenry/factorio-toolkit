@@ -306,3 +306,55 @@ figures. Raw lines are in `assessment-20261208\fuzz\`, and the table is in RELEA
   disagree on at least one layout: on `z1_23` the judge says every ask is met, while
   `routed.solve` gives two nets 0/s. Which is right is open; an oracle run of `z1_23` would
   settle it.
+
+## 2026-12-08: the ladder taken out of the router core (settings under plain names)
+
+**Why it was there.** On 12-06 Rory asked that a shortfall point at the router unless the design
+bounds the rate ("more routing effort eventually finds a high cost solution at full
+throughput"), and for "flags that the designer can use to decide them for themselves, as well
+as set weighting, and accepting bottlenecks on any of them". PLAN-ROUTER step 5 made that a
+ladder: lay the cheapest route, let the unit judge name what binds, climb to the next rung
+(hands, lanes, branch, ground, width, tier) and search again; each rung a setting with a mode, a
+weight and accept. On 12-07 ("concessions to finish sooner") rungs 2 to 6 were turned off by
+default, leaving rung 1 (the hands) automatic, and `fkcore.climb` (A8) moved a script-level
+search over the steps out of the router.
+
+**What it bought.** Over the whole tally before the concession one climb was kept, and the unit
+judge had misread it. No kept climb of rungs 2, 3 or 4 was ever seen on a real layout (notes-50-finish:
+"There is no test of a kept rung 2, 3 or 4"). Rung 1's one recorded kept climb, belt-switch's
+`take`, laid a second hand and 4 belts and brought less steel (0.84/s against 1.25/s without
+it). The script's route rung moved none of the 15 short examples; only faster belts did, which
+the build's `tier --allow` sets.
+
+**Rory, 12-08:** "We really dont need the ladder at all, just a router that accepts settings
+under plain names", and the ladder "should not continue to exist in a deep core part".
+
+**What was taken out.**
+- `route._route_layout`'s `climb_unit` (the unit judge per unit, the rungs' tries, the "would"
+  dry runs, `CLIMB_MAX`), the climb's lines (`short ...` with a rung, `ladder ...` notes), and
+  `Routed.shorts`, `climbs`, `accepted`, `climb_secs`, `judge_secs`; the store's `climb` entry.
+- `fkcore/ladder.py` (`Ladder`, `climb`, `PATH`, `next_rung`, `better`, `Try`, `RUNGS`), now
+  `fkcore/routesettings.py` (`RouteCtx`, `NetSettings`); `fkcore/rungs.py`, now
+  `fkcore/settingwords.py`; `fkcore/climb.py` and the `climb` build step.
+- `lanejob.Delta`'s `spread`, `branch` and `legs` (only the climb set them; `LaneJob` keeps
+  them at their defaults, a balance net's branch False). `RouteCtx.delta`, `climbing`, `asking`.
+- `fkcore.m2m.augment` stays a library function; the router no longer calls it. A net above one
+  belt is laid as wide as its own `width N` says (a ribbon above 2).
+
+**What a designer writes now.** `settings` lines (`ladder` the older word), `route --settings`
+(`--ladder` the older name) and a net file's `# ladder:` line, with plain names: `far`,
+`count`, an inserter's name, `ground`, `share`, each with a mode, a weight and `accept`. The
+climb's words (`lanes`, `branch`, `width`, `tier`, `effort`, `would`) are refused with what to
+write instead; in a net file written before 12-08 they are passed over. The judge reads a net's
+settings: a shortfall behind a setting turned off or fixed is `limited by setting` naming it, one
+behind an `accept` reads `limited by setting; accepted: NAME`, and `design-bound` stays for proven
+bounds (supply, port, pump, placement).
+
+**Draft for SPEC.md (Rory's file; not edited here).**
+- P2. *Effort.* The router lays each net under the settings written for it (the build script, its
+  module, the net) and nothing escalates on its own. The settings have plain names: the hands
+  (`far`, `count`, an inserter type), `ground`, `share`; each has a mode, a weight and
+  `accept`. A search over settings, if a designer wants one, is a library script.
+- J3 status line: *The classes are design-bound, limited by setting and unresolved. A shortfall
+  behind a setting the designer turned off, fixed or accepted is limited by setting, naming it;
+  design-bound is only a proven bound.*

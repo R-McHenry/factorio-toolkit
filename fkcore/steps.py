@@ -1838,7 +1838,8 @@ def _boxed_in(flat, layout, cat, name):
             f"so nothing joins {what}")
 
 
-def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=None) -> Judged:
+def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=None,
+          settings=None) -> Judged:
     """One factory's routes graded (SPEC part 6): the one judge.
 
     ``table``: the factory's ask table (``asks``). ``force``: the hands (``Force``; None: 1, 1).
@@ -1848,6 +1849,10 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     ``failed``: {net: why} the route step could not route (``Routed.failed``). ``capped``: the
     settings that cap the toolkit's effort in this build, as words for the report (``"route
     --hand inserter"``); with any, a shortfall no stated bound proves is ``limited-by-setting``.
+    ``settings``: {net: words} what the designer's settings cap for that net (a setting turned
+    off or fixed, ``accepted: NAME`` for one set to accept: ``settingwords.limits``); read as
+    ``capped`` is, for that net only (SPEC P2, J3: 12-08, nothing climbs, so a shortfall behind
+    a setting is the setting's, never the design's).
 
     **Connected and leaking** are ``connect.connect``'s: every driver reaches every consumer as
     the net's reach mode asks, and no item of one net reaches another's end.
@@ -1983,7 +1988,8 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                         + (f" ({len(short)} ends short)" if len(short) > 1 else "")
                         if worst else
                         f"its consumers carry {got:.3g}/s of {tot.total:.3g}/s together")
-                cls, why = _shortfall_class(tot, short, nodes, res, capped, what)
+                cls, why = _shortfall_class(tot, short, nodes, res, tuple(capped) + tuple(
+                    (settings or {}).get(name, ())), what)
         nets[name] = JudgeNet(name, status, cls, why, tot.total, got)
         if status != "complete":
             code = {"not-routed": "not-routed", "leaking": "leak"}.get(status, cls)
@@ -2084,7 +2090,9 @@ def _shortfall_class(tot, short, nodes, res, capped, what):
                                         f"({len(at)} lane{'s' if len(at) != 1 else ''}) and is "
                                         f"asked {x.asked:.3g}/s")
     if capped:
-        return "limited-by-setting", f"{what}; the build caps effort: {', '.join(capped)}"
+        if all(c.startswith("accepted: ") for c in capped):
+            return "limited-by-setting", f"{what}; {', '.join(capped)}"
+        return "limited-by-setting", f"{what}; the settings cap it: {', '.join(capped)}"
     return "unresolved", what
 
 
@@ -2167,7 +2175,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
           first=(), skip=(), memo=None, again=(), on_net=None, on_reach=None, seeds=None,
           retry="changed", pipe=None, store=None, keep=(), stale=None, regions=(),
           pinned_hand=None, hand_size=None, costs=None, standing=None, manual=(),
-          ladders=None, asks=None, only=None):
+          net_settings=None, asks=None, only=None):
     """One factory's nets routed: ``route.route_layout`` as it is, behind the step's name.
     -> ``route.Routed`` (``layout`` with the carriers added, ``routed``, ``failed`` {net: why},
     ``kept``, ``patched``, ``again``, ``maxflow``, ``memo``, ``compiled``, ``passthrough``,
@@ -2196,16 +2204,16 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
     every end to; None: the router makes it with the same function. ``only`` (SPEC B9):
     ``("unit", path)`` or ``("net", names)``, as ``route_unit`` and ``route_net`` pass it.
 
-    ``ladders`` {scope: ``rungs.Ladder``}: the effort ladder each net is routed under
-    (``rungs.resolve``); None is the default ladder (rung 1 only, SPEC P2). ``m2m`` and
-    ``group_max`` went with router 5.0 (the width rung; no group retry)."""
+    ``net_settings`` {scope: ``routesettings.NetSettings``}: the settings each net is routed
+    under (``settingwords.resolve``); None: the ones the source writes (SPEC P2: nothing
+    escalates on its own). ``m2m`` and ``group_max`` went with router 5.0."""
     return routemod.route_layout(
         flat, layout, cat, bounds=bounds, margin=margin, retries=retries, limit=limit,
         blocked=blocked, hand=hand, patch=patch, ug=ug, group_budget=group_budget,
         first=first, skip=skip, memo=memo, again=again, on_net=on_net,
         on_reach=on_reach, seeds=seeds, retry=retry, pipe=pipe, store=store, keep=keep,
         stale=stale, regions=regions, pinned_hand=pinned_hand, hand_size=hand_size, costs=costs,
-        standing=standing, manual=manual, ladders=ladders, asks=asks, only=only)
+        standing=standing, manual=manual, net_settings=net_settings, asks=asks, only=only)
 
 
 def route_unit(flat, layout, cat, unit, **settings):

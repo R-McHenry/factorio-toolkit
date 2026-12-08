@@ -28,7 +28,7 @@ import os
 import tempfile
 import unittest
 
-from fkcore import avail, expand, fluid_route, hull, ladder, lanesearch, lang, ribbons, route
+from fkcore import avail, expand, fluid_route, hull, routesettings, lanesearch, lang, ribbons, route
 from fkcore import steiner
 from fkcore.elaborate import elaborate
 from tests.test_compile_once import CAT, THREE, carriers, placed
@@ -59,10 +59,10 @@ class RouteSettingsTest(unittest.TestCase):
         before = dict(steiner.COSTS), dict(lanesearch.COSTS)
         key, laid, _checks = twin_build()
         flat, lay = placed(THREE)
-        hands = ladder.Settings(far=ladder.Choice("off"))
+        hands = routesettings.Settings(far=routesettings.Choice("off"))
         r = route.route_layout(flat, lay, CAT, hand="inserter", hand_size=(2, 3),
                                costs={"belt": 2, "tap": 3}, ug="red",
-                               ladders={"": ladder.Ladder(hands=hands)})
+                               net_settings={"": routesettings.NetSettings(hands=hands)})
         self.assertNotEqual(r.compiled["ga"]["key"], key)       # the settings are in the key
         self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)
         self.assertEqual(twin_build()[:2], (key, laid))         # and the next build has none
@@ -83,21 +83,21 @@ class RouteSettingsTest(unittest.TestCase):
         a, b = route.route_ctx(CAT, costs={"belt": 2}), route.route_ctx(CAT)
         self.assertEqual((a.costs["belt"], b.costs["belt"]), (2.0, steiner.COSTS["belt"]))
         a.need[("n", "m", "in")] = 3.0
-        a.ladders["n"] = ladder.Ladder(effort=9)
-        self.assertEqual((b.need, sorted(b.ladders)), ({}, [""]))
+        a.net_settings["n"] = routesettings.NetSettings(share=routesettings.Choice("off"))
+        self.assertEqual((b.need, sorted(b.net_settings)), ({}, [""]))
         # a derived context is a copy: the caller's own is untouched
         soft = a.softened({(1, 1): 2.0})
         self.assertEqual((a.soft, soft.soft, a.need, soft.need),
                          (None, {(1, 1): 2.0}, {("n", "m", "in"): 3.0}, {("n", "m", "in"): 3.0}))
 
-    def test_the_ladder_of_a_net_is_its_own_then_its_modules_then_the_builds(self):
-        build_, mod, net = ladder.Ladder(), ladder.Ladder(effort=5), ladder.Ladder(effort=7)
-        ctx = route.RouteCtx(ladders={"": build_, "a/b": mod, "a/b/n": net})
-        self.assertIs(ctx.ladder_of("a/b/n"), net)
-        self.assertIs(ctx.ladder_of("a/b/m"), mod)
-        self.assertIs(ctx.ladder_of("a/bc/m"), build_)
-        self.assertIs(ctx.ladder_of(), build_)
-        # the store key names the unit's own ladder (".") when it is not the default, and the
+    def test_the_settings_of_a_net_are_its_own_then_its_modules_then_the_builds(self):
+        build_, mod, net = routesettings.NetSettings(), routesettings.NetSettings(share=routesettings.Choice("off")), routesettings.NetSettings(ground=routesettings.Choice("off"))
+        ctx = route.RouteCtx(net_settings={"": build_, "a/b": mod, "a/b/n": net})
+        self.assertIs(ctx.settings_of("a/b/n"), net)
+        self.assertIs(ctx.settings_of("a/b/m"), mod)
+        self.assertIs(ctx.settings_of("a/bc/m"), build_)
+        self.assertIs(ctx.settings_of(), build_)
+        # the store key names the unit's own settings (".") when it is not the default, and the
         # scopes inside the unit by their names from it (W15: so twins key alike)
         self.assertEqual(route.RouteCtx().key_part("a"), ())
         self.assertEqual([s for s, _t in ctx.key_part("a/b")], [".", "n"])

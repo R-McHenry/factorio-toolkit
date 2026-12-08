@@ -29,8 +29,8 @@ heading and no inserter (``NetJob.drops``; ``lanesearch.LaneJob.mines``, a start
 the tile is its net's end, so the through-belt of a cell may pass it. A recycler no belt reaches
 that way is emptied by an inserter. One whose drop tile lies in a consumer of its net (a drill
 into a furnace or a chest) feeds it straight: nothing to lay (``NetJob.direct``). Two machines
-an inserter apart are linked by hands alone (``lanesearch.hand_link``), and a net asked more
-than its belt carries gets more runs from the ladder's width rung (``fkcore.m2m.augment``).
+an inserter apart are linked by hands alone (``lanesearch.hand_link``). A net is laid as wide as
+its own line's ``width N`` says.
 
 Two nets that share a belt (``lanes A | B``, 2.0) are one job, ``A|B`` (``NetJob.parts``): the
 lane search carries each net on its own lane, and ``fkcore.pairs`` joins two nets that arrive
@@ -67,8 +67,8 @@ The nets of a unit are negotiated (``fkcore.unitroute``): each is laid seeing th
 at a price, and the ones that still clash are laid again. ``fkcore.connect`` is the judge: a
 routed layout is done when every net is connected with no SPILL. The router runs it on its own
 result: a net whose route leaks or does not connect is re-routed around the tiles at fault, else
-refused with the judge's line. What a unit carries is judged by ``fkcore.flowcut``, and a unit
-that is short climbs its ladder (``fkcore.ladder``).
+refused with the judge's line. A route is laid under the designer's settings as written
+(``fkcore.routesettings``); nothing escalates on its own (12-08).
 
 **A rebuild patches what stands** (2.0, Rory 2026-10-21: "Pin what stands and make patch changes
 rather than regenerating the base"). ``route --only stale`` hands the router, as ``patch``, the
@@ -110,7 +110,7 @@ from . import hull as hullmod
 from . import steiner as steinermod
 from .expand import attach_points, claim_shape_of, frame_of, frame_shape_of, port_edges, record_misfit
 from .steiner import Grid
-from .ladder import RouteCtx
+from .routesettings import RouteCtx
 from . import unitroute
 from . import handopts as handoptsmod
 
@@ -233,8 +233,8 @@ class NetJob:
     shared: dict = field(default_factory=dict)
     # what the search of the net said of the route it laid (``_route_one`` sets both anew): the
     # consumers the route leaves short, and its notes. Empty on a net no search of this run
-    # touched (kept, skipped, left to the player, failed before a search): the ladder's
-    # snapshot reads them for every net of the unit. Not part of the signature
+    # touched (kept, skipped, left to the player, failed before a search). Not part of the
+    # signature
     short: list = field(default_factory=list, compare=False)
     notes: list = field(default_factory=list, compare=False)
 
@@ -289,7 +289,7 @@ class Routed:
     passes: int = 1
     patched: dict = field(default_factory=dict)    # net -> what its patch laid and kept
     again: dict = field(default_factory=dict)      # net -> why its committed route was not kept
-    maxflow: dict = field(default_factory=dict)    # a net the width rung widened -> why its max-flow is short
+    maxflow: dict = field(default_factory=dict)    # a widened net -> why its max-flow is short
     memo: dict = field(default_factory=dict)       # 3.0: net -> {key, why} of a net that failed
     #: 3.1, the compile store: sealed unit -> {module, key, nets (its own, in order), from
     #: ("routed", "twin <unit>", "store", or None: not keyed), stored (1 when this run wrote it),
@@ -313,19 +313,6 @@ class Routed:
     #: the finish, W11: net -> the nets whose carriers its route rides (a belt's free lane, a
     #: shared hand), sorted; the net file's ``rides:`` and ``fk status``'s dependency line
     rides: dict = field(default_factory=dict)
-    #: the finish, W13: the rows the unit judges left short after the climbs
-    #: (``fkcore.flowcut.Short``, every unit climbed this build: ``reason`` design, accepted or
-    #: router, ``rung``, ``would``, ``why``, the element and its tile), and ``climbs``: one
-    #: line a decision of the climbs (a try kept, a row stopped)
-    shorts: list = field(default_factory=list)
-    climbs: list = field(default_factory=list)
-    #: the join of W13 and W15: {net: text} for the rows the climbs stopped at a rung the
-    #: net's ladder accepts (``Short.reason`` accepted), the net file's ``accepted`` line
-    accepted: dict = field(default_factory=dict)
-    #: seconds the build's climbs took, and of them the unit judges' own (``judge_unit`` and
-    #: the classification of its rows)
-    climb_secs: float = 0.0
-    judge_secs: float = 0.0
     #: SPEC B9: the nets a call for one unit or one net (``only``) left as they were, sorted
     left: list = field(default_factory=list)
 
@@ -396,13 +383,6 @@ class _Dressing:
 #: PLAN-ORGANIC D5: the seconds one level (the top, or one sealed unit) may search before the
 #: build's `level` line calls it `flat`; elaborate.LEVEL_NETS is the count on paper
 LEVEL_SECONDS = 60.0
-#: the finish, W13: the most entities a unit is judged and climbed at (``climb_unit``; a larger
-#: level is not judged: the unit judge is one flow solve over the unit, and a level that size
-#: is a ``flat`` finding); the options forced one at a time by rung 1; what a ring tile of the
-#: hold costs the nets that stand on it when rung 4 negotiates them again
-CLIMB_MAX = 1500
-CLIMB_FORCED = 2
-CLIMB_RING_PRICE = 4.0
 
 
 class _Bounded(Grid):
@@ -1090,20 +1070,20 @@ def _link_k(net, src=None, dst=None, need=None, *, ctx):
 
 #: 5.0 step 2.3 (PLAN-ROUTER "inserter options, searched"): the choices the options stage reads
 #: (``handopts.Settings``: each inserter type, the far row, the count; a mode, a weight and
-#: ``accept`` each). Only the defaults exist; step 5's ladder and the build script set them
+#: ``accept`` each), set by the source's and the build script's settings words
 #: The far row's mode is "last": a leg is searched with the short hands first and takes a long
 #: one only where no short one routes (Rory's rule, "fast ones"; ``LaneJob.far_last``). "auto"
 #: prices both in one search (``long_tap`` against ``tap``), "off" lays no long hand.
 #: The finish, target 3: in "last" a machine one long hand serves has both priced in one
 #: search as well (``lanesearch.Tap.far_now``, ``Put.far_now``), and so has a driver machine a
 #: set of long hands side by side serves (two carry 2.4/s), the set laid whole or not started.
-#: 5.0 step 7: they are the ``hands`` of the net's ladder (``RouteCtx.ladder_of(net).hands``)
+#: 5.0 step 7: they are the ``hands`` of the net's settings (``RouteCtx.settings_of(net).hands``)
 
 
 def _count_settings(net=None, *, ctx):
     """``net``'s hand settings (the build's with no net) with only their count (a link between
     two machines has one hand type)."""
-    return handoptsmod.Settings(count=ctx.ladder_of(net).hands.count)
+    return handoptsmod.Settings(count=ctx.settings_of(net).hands.count)
 
 
 def _short_rungs(cat, *, ctx):
@@ -1149,7 +1129,7 @@ def _own_names(net=None, *, ctx):
     the same, the options keep the one fastest short rung, and its hands are laid as the
     route's hand (``ctx.hands``: the fast inserter, or the lowest rung of ``--hand any``), which
     the ``hands`` step then sets by what flows through each."""
-    return bool(ctx.pinned or ctx.ladder_of(net).hands.types)
+    return bool(ctx.pinned or ctx.settings_of(net).hands.types)
 
 
 def _end_options(cat, net, key, side, rect=None, *, ctx):
@@ -1168,7 +1148,7 @@ def _end_options(cat, net, key, side, rect=None, *, ctx):
     flow = sum(flows) if flows else None
     if flow is not None and not 0 < flow < INF_RATE:
         flow = None
-    hset = ctx.ladder_of(net).hands
+    hset = ctx.settings_of(net).hands
     rates = {n: r for n, r in _hand_rates(cat, onto_belt=side == "out", ctx=ctx).items()
              if hset.allowed(n)}
     prices = _hand_prices(rates, drop=side == "out", ctx=ctx)
@@ -1277,7 +1257,7 @@ def _sizing(flat, cat, *, ctx, asks=None):
 
 def _table_model(flat, cat, table, model):
     """The ask table (``steps.asks``' result) in the shape of a rate model, for the parts of
-    the router that read their asks off one (the climb's judge ``flowcut.judge_unit``, the tap
+    the router that read their asks off one (the unit judge ``flowcut.judge_unit``, the tap
     order ``_over_asks``, the through belts ``_thru``): ``model`` (the design's own solve) with
 
     - each machine's utilisation the highest share of its need the table asks at one of its
@@ -1654,7 +1634,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     (The finish, W5: the machine's
     cheapest options forced one at a time after that are gone: an option's hands are counted
     against the edge tiles they share, ``handopts.room_of``, so the list holds no set the
-    perimeter cannot take; one option forced is the ladder's rung, ``lanejob.Delta.forced``.)
+    perimeter cannot take; one option forced is ``lanejob.Delta.forced``.)
 
     ``straight``: no turn (``LaneJob.straight``). ``standing`` (5.0 step 3,
     ``lanesearch.Standing``): what stands of the net; the job's tree is seeded with it and
@@ -1675,15 +1655,13 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     job.ride = None
     job.apart = None        # ``lanejob.thru_of``: the through belt kept on a lane of its own
     net = job.net
-    hset = ctx.ladder_of(net).hands
+    hset = ctx.settings_of(net).hands
     grid = _Bounded(blocked, box, spans, ctx=ctx)
     asked = member is None and lanejob.kind(job) in ("pair", "wide", "pin")
     # the finish, W11: what stands is a host (``unitroute.HostView``, handed in by the unit
     # pass as ``ctx.hosts``): a plain net's search may enter, ride and pick off other nets'
     # belts. A pair, a wide net, a pin and a growth get none yet
-    # the finish, W13: a climb's search is the same job with the rung's delta
-    # (``RouteCtx.climbing``)
-    base = ctx.delta or lanejob.Delta()
+    base = lanejob.Delta()
     hosts = ctx.hosts(net) if ctx.hosts is not None and not asked and member is None \
         and standing is None and lanejob.kind(job) == "plain" else None
 
@@ -2003,7 +1981,7 @@ def _area(b):
     return max(b[2] - b[0], 0) * max(b[3] - b[1], 0)
 
 
-def _ladder(near, box):
+def _boxes_out(near, box):
     """The boxes after ``near``: each twice as wide and tall about the same middle, inside
     ``box``, the last ``box`` itself."""
     out, b = [], near
@@ -2022,7 +2000,7 @@ def _search_box(job, box):
     if near is None or seeds * _area(box) <= WALK_BUDGET:
         return tuple(box)
     last = near
-    for b in _ladder(near, box):
+    for b in _boxes_out(near, box):
         if seeds * _area(b) > WALK_BUDGET:
             break
         last = b
@@ -2053,14 +2031,14 @@ def _ground_key(cat, job, ents, box, terrain, avoid, extra, whole=False, *, ctx)
 
 def _search_part(net, *, ctx):
     """What the failure memo's key (``_ground_key``) says of the settings ``net`` is searched
-    under, beyond its ground: the ladder that reaches it without its accepts
-    (``rungs.routing``), the force's hand sizes and the pinned hand, each only where it is not
-    the default. A net that failed under a ladder that took a way away is searched again when
-    the ladder gives it back."""
-    from . import rungs as rungsmod
-    from .ladder import Ladder
-    lad = rungsmod.routing(ctx.ladder_of(net))
-    return (((("ladder", repr(lad)),) if lad != Ladder() else ())
+    under, beyond its ground: the settings that reach it without their accepts
+    (``settingwords.routing``), the force's hand sizes and the pinned hand, each only where it
+    is not the default. A net that failed under settings that took a way away is searched
+    again when they give it back."""
+    from . import settingwords as wordsmod
+    from .routesettings import NetSettings
+    lad = wordsmod.routing(ctx.settings_of(net))
+    return (((("settings", repr(lad)),) if lad != NetSettings() else ())
             + ((("hand size",) + tuple(ctx.hand_size),) if tuple(ctx.hand_size) != (1, 1) else ())
             + ((("pinned", ctx.pinned),) if ctx.pinned else ()))
 
@@ -2080,7 +2058,7 @@ def _route_one(cat, job, ents, frames, js, box, limit, terrain=(), avoid=(), spa
     elif seeds * _area(box) <= WALK_BUDGET:
         boxes = [near, box]                       # as before 2.1.26: the same routes
     else:
-        boxes = [near] + _ladder(near, box)
+        boxes = [near] + _boxes_out(near, box)
     got = how = None
     for k, b in enumerate(boxes):
         if k and seeds * _area(b) > WALK_BUDGET:
@@ -4131,12 +4109,12 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     if through:
         parts.append(("through", through))
     # 5.0 step 2.3: the options stage's settings are an input of every hand laid; the defaults
-    # are not named, so a unit routed under them keys as before. Step 7: they are the ladders
-    # that reach the unit (``RouteCtx.key_part``)
-    ladders = ctx.key_part(u)
-    if ladders:
-        parts.append(("ladders", ladders))
-    # review (store and keys): the climb's judge reads the rate model's asks of the unit's
+    # are not named, so a unit routed under them keys as before. Step 7: they are the
+    # settings that reach the unit (``RouteCtx.key_part``)
+    scoped = ctx.key_part(u)
+    if scoped:
+        parts.append(("settings", scoped))
+    # review (store and keys): the unit judge reads the rate model's asks of the unit's
     # machines (``flowcut.judge_unit``), which the parts above leave out where an end takes
     # one hand: two units asked differently are laid differently
     asks = _asks_part(u, ctx=ctx, cat=cat)
@@ -4156,7 +4134,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
 
 def _asks_part(u, *, ctx, cat=None):
     """What the compile key says of the rate model's asks (``RouteCtx.model``) of unit ``u``:
-    the utilisation of each machine in it (what the climb's judge asks of a machine is its
+    the utilisation of each machine in it (what the unit judge asks of a machine is its
     need or make at it, ``flowcut.design_asks``) and the share of each sink in it, to 3 places.
     What the model sends through the unit's ports is left out: it is decided outside the unit,
     and twins fed unevenly by one outer net stay twins. () with no model."""
@@ -4172,7 +4150,7 @@ def _asks_part(u, *, ctx, cat=None):
     # the ask table's figure through each of the unit's own ports, in lanes of the slowest
     # belt (a stack's cells pass one belt through each other: the cell at the foot is asked
     # every cell's flow on it and the one at the head its own, and the cell whose lane is
-    # asked more than it carries is climbed where its twin at the head is not). Counted in
+    # asked more than it carries is laid differently from its twin at the head). Counted in
     # lanes, so twins fed unevenly by one outer net stay twins while one lane carries each
     flows = getattr(model, "_port_flows", None)
     through = ()
@@ -4346,74 +4324,14 @@ def _store_differs(store, module, ckey, parts):
     return cur, parts_differ(parts or {}, theirs)
 
 
-def _store_save(store, ckey, module, u, frame, routes, rot=0, inputs=None, climb=None):
+def _store_save(store, ckey, module, u, frame, routes, rot=0, inputs=None):
     """Write sealed unit ``u``'s routes ({net: carriers}) to the compile store
-    (``compiled.Store``), relative to its frame (unturned), under ``module`` and its key, with
-    ``climb`` ({"shorts": ``_shorts_moved``'s rows, "how": {net: ``_ladder_tail``}}). -> 1 when written, 0 when the key was there already or the store
-    can't be written."""
+    (``compiled.Store``), relative to its frame (unturned), under ``module`` and its key. -> 1
+    when written, 0 when the key was there already or the store can't be written."""
     nets = _unit_rel(routes, u, frame, rot)
     if nets is None:
         return 0
-    return store.save(module, ckey, u, nets, inputs, climb)
-
-
-def _moved_name(name, src, dst):
-    """A name of unit ``src``'s (a net, a lane pair, a carrier's key ``~net/b3``) as the same
-    of unit ``dst`` (either may be ``_REL``, the store's name for the unit it is read into).
-    Any other text is left as it is."""
-    if not isinstance(name, str):
-        return name
-
-    def one(part):
-        tilde = "~" if part.startswith("~") else ""
-        bare = part[len(tilde):]
-        if not bare.startswith(src + "/"):
-            return part
-        return tilde + dst + "/" + bare[len(src) + 1:]
-    return re.sub(r"[^|+]+", lambda m: one(m.group(0)), name)
-
-
-#: the unit a compile store entry's climb names its nets and carriers under (``_shorts_moved``)
-_REL = "@"
-
-
-def _moved_row(row, src, dst):
-    """A short row (``flowcut.Short.row``) of unit ``src``'s as unit ``dst``'s: every name in
-    it moved (``_moved_name``); a position stays as the unit it came from laid it."""
-    if isinstance(row, dict):
-        return {k: _moved_row(v, src, dst) for k, v in row.items()}
-    if isinstance(row, (list, tuple)):
-        return [_moved_row(v, src, dst) for v in row]
-    return _moved_name(row, src, dst)
-
-
-#: the fields of a ``flowcut.Short`` a unit's climb leaves that the compile store keeps
-_SHORT_KEPT = ("net", "item", "asked", "got", "reason", "by", "rung", "would", "follows",
-               "via", "port", "row", "why")
-
-
-def _shorts_moved(shorts, src, dst):
-    """Unit ``src``'s short rows (``flowcut.Short``, or the store's dicts of them) as unit
-    ``dst``'s (``_REL`` for either: the store's dicts): what a twin or a store entry takes over
-    with the routes. The element that binds (``CutEl``) is the source's own and is not
-    moved."""
-    from . import flowcut as flowcutmod
-    out = []
-    for s in shorts:
-        d = s if isinstance(s, dict) else {k: getattr(s, k) for k in _SHORT_KEPT}
-        d = {k: d.get(k) for k in _SHORT_KEPT}
-        for k in ("net", "via", "port"):
-            d[k] = _moved_name(d[k], src, dst)
-        d["row"] = _moved_row(d["row"], src, dst) if d["row"] is not None else None
-        d["follows"] = bool(d["follows"])
-        out.append(d if dst == _REL else flowcutmod.Short(**d, unit=dst))
-    return out
-
-
-def _ladder_tail(how):
-    """The ladder's words on a net's line (``how``): from "; ladder " on, or ""."""
-    at = str(how or "").find("; ladder ")
-    return str(how)[at:] if at >= 0 else ""
+    return store.save(module, ckey, u, nets, inputs)
 
 
 def _store_load(store, ckey, module, u, frame, rot=0):
@@ -4438,7 +4356,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
-                 costs=None, standing=None, manual=(), ladders=None, asks=None,
+                 costs=None, standing=None, manual=(), net_settings=None, asks=None,
                  only=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
@@ -4449,9 +4367,8 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     (3.9.6): the force's (hand, bulk hand) the links are counted at; default (1, 1). ``ug``: the fastest belt tier a
     ribbon's tunnels may have (yellow, red, blue, turbo; default yellow): a ribbon reaches as far
     as it, and lays each tunnel with the slowest tier that reaches it (2.1 ribbon tunnels).
-    (The finish, W14: ``m2m`` is gone. A net whose flow is above what its belt carries is
-    widened by the ladder's width rung where the designer turns it on, ``ladders``, and gets a
-    ``MAXFLOW`` line; ``fkcore.m2m``.)
+    (The finish, W14: ``m2m`` is gone. A net whose flow is above what its belt carries is laid
+    as wide as its own line's ``width N`` says.)
 
     3.0, the build script's routing policy: ``group_budget`` (FLUID_BUDGET: the seconds a
     failed fluid net's passes in other orders get; the finish, W10: the belts have no group
@@ -4486,9 +4403,10 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     entry is searched again (``price_part``). ``standing`` (4.0.33, ``terrain.frame_fluid``):
     (tiles, pipe-to-ground ends) of the standing fluid carriers that are no entity of ``lay``
     (they are tiles of ``blocked``): the fluid nets lay no pipe where it would join one
-    (``RouteCtx.standing_pipes``). ``ladders`` (5.0 step 7): {"" | module path | net:
-    ``ladder.Ladder``}, the choices of the build, a module or a net over the defaults
-    (``RouteCtx.ladder_of``); None: the ones ``flat``'s source writes (``rungs.resolve``).
+    (``RouteCtx.standing_pipes``). ``net_settings`` (5.0 step 7): {"" | module path | net:
+    ``routesettings.NetSettings``}, the settings of the build, a module or a net over the
+    defaults (``RouteCtx.settings_of``); None: the ones ``flat``'s source writes
+    (``settingwords.resolve``).
 
     ``asks`` (SPEC A3): the factory's ask table (``steps.asks``' result) the nets are sized to;
     None: made here from ``flat`` (the same function, so the same table). ``only`` (SPEC B9):
@@ -4497,15 +4415,15 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     other net with no carriers is left as it is (``Routed.left``, a ``left`` line, no
     failure). ``route_unit`` and ``route_net`` are this call with ``only`` set.
 
-    The settings of the call are one ``ladder.RouteCtx`` (``route_ctx``), made here and handed
+    The settings of the call are one ``routesettings.RouteCtx`` (``route_ctx``), made here and handed
     down to every search; no module global is set, so nothing is put back on return."""
     over = parse_costs(costs)
-    if ladders is None:
-        # W15: the ladders the source writes (a net's width, lane and accept words, the
-        # `ladder` lines); a caller with a build script or net files resolves its own
-        # (``rungs.resolve``, as ``flow`` does)
-        from . import rungs as rungsmod
-        ladders = rungsmod.resolve(flat)
+    if net_settings is None:
+        # W15: the settings the source writes (a net's accept words, the `settings` lines); a
+        # caller with a build script or net files resolves its own (``settingwords.resolve``,
+        # as ``flow`` does)
+        from . import settingwords as wordsmod
+        net_settings = wordsmod.resolve(flat)
     policy = dict(group_budget=group_budget, first=tuple(first or ()),
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
@@ -4513,7 +4431,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                   regions=tuple(regions or ()), manual=tuple(manual or ()), asks=asks,
                   only=only)
     ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
-                    costs=over, ladders=ladders, pipe=pipe, standing=standing)
+                    costs=over, net_settings=net_settings, pipe=pipe, standing=standing)
     res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
                         store=store, **policy, ctx=ctx)
     res.sizing = {"need": dict(ctx.need), "hand": ctx.hand_rate}
@@ -4524,7 +4442,7 @@ def route_unit(flat, lay, cat, unit, **settings) -> Routed:
     """SPEC B9: the router called for one unit. ``unit``: a sealed module's path, or "" for
     the nets outside every sealed module. Its nets with no carriers in ``lay`` are routed as
     ``route_layout`` routes them in a whole build (its ribbons and seeds first, its other
-    belt nets negotiated together, the climb, then its pipes; for "" the fluid nets outside
+    belt nets negotiated together, then its pipes; for "" the fluid nets outside
     every unit last); every route that stands in ``lay`` is ground, and a host where the
     whole build would offer it; every other net with nothing laid is left
     (``Routed.left``). ``settings``: ``route_layout``'s keywords (``asks``: the ask table).
@@ -4549,10 +4467,10 @@ def unit_order(flat, lay):
 
 
 def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=None,
-              ladders=None, pipe=None, standing=None) -> RouteCtx:
-    """The settings one ``route_layout`` runs with (``fkcore.ladder.RouteCtx``), from its
+              net_settings=None, pipe=None, standing=None) -> RouteCtx:
+    """The settings one ``route_layout`` runs with (``fkcore.routesettings.RouteCtx``), from its
     arguments: ``hand``, ``pinned_hand``, ``hand_size``, ``ug`` and ``costs`` as
-    ``route_layout`` documents them; ``ladders``: {"" | module path | net: Ladder} over the
+    ``route_layout`` documents them; ``net_settings``: {"" | module path | net: NetSettings} over the
     defaults; ``pipe`` and ``standing``: the fluid router's (the names it lays, the standing
     carriers that are no entity). The sizing (``need``, ``hand_rate``) and the inserter vectors
     (``arms``) are the design's: ``_route_layout`` fills them in before it searches."""
@@ -4582,8 +4500,8 @@ def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=N
                                       cat=cat)
         ctx.costs.update(carry_name=name, carry_rate=rate or ctx.costs["carry_rate"])
         ctx.lane_costs.update(carry_name=name, carry_rate=ctx.costs["carry_rate"])
-    if ladders:
-        ctx.ladders.update(ladders)
+    if net_settings:
+        ctx.net_settings.update(net_settings)
     if pipe:
         ctx.pipe = tuple(pipe)
     if standing:
@@ -4679,7 +4597,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
     The nets route per compile unit (PLAN-3.0 §4): each sealed module's own nets on their own,
     innermost first, then the rest. A unit's ribbons and seeded nets are laid first; its other
-    nets are negotiated (``fkcore.unitroute``; ``Ladder.ground`` "off": not), and each
+    nets are negotiated (``fkcore.unitroute``; the ``ground`` setting "off": not), and each
     negotiated route is laid when its net comes up, if it still fits. A sealed
     module routed whole is compiled: a twin of it later in the build, or in a later build
     through ``store`` (a folder), takes its routes moved to the twin's frame.
@@ -4702,7 +4620,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # model's cache, keyed by the model, missed every time: six solves of the rate model a
     # build where two are its whole answer, 30 of z2_35's 34 s; review, empirical[5])
     ctx.model = ratesmod.solve(flat)
-    # SPEC A3: the one ask table. The sizing reads it, and so do the climb's judge, the tap
+    # SPEC A3: the one ask table. The sizing reads it, and so do the unit judge, the tap
     # order and the through belts, in the shape of a rate model (``_table_model``)
     from . import steps as stepsmod
     if asks is None:
@@ -5059,7 +4977,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         offer = None if promo else proposed.pop(net, None)
         job, ride = js[net], None
         if offer is not None and not shares(net) and ridable(net, ents):
-            # sharing off (``Ladder.share``): as before the finish's W11, the negotiation
+            # sharing off (the ``share`` setting): as before the finish's W11, the negotiation
             # knows no shared hand, and a net with one to ride (Rory 11-11: one hand per
             # machine pair, whatever the setting) is searched at its turn with it offered
             offer = None
@@ -5157,9 +5075,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             if laid_by else {}
 
     def shares(net):
-        """Whether ``net`` may ride what stands (``Ladder.share``; "off": every net lays
+        """Whether ``net`` may ride what stands (the ``share`` setting; "off": every net lays
         carriers of its own, as before the finish's W11)."""
-        return ctx.ladder_of(net).share.mode != "off" and net not in ribs \
+        return ctx.settings_of(net).share.mode != "off" and net not in ribs \
             and net not in seeds
 
     def rider(net):
@@ -5177,7 +5095,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         _fnet, bnet = net_frames(net)
         # SPEC H3: a net with sharing off is ridden by none either (its carriers are its own)
         hosts = [n for n in unit_nets.get(_unit(net, sealed), ())
-                 if ctx.ladder_of(n).share.mode != "off"]
+                 if ctx.settings_of(n).share.mode != "off"]
         view = unitroute.HostView(world_box[0], on, bnet, hosts)
         return view if view.ok else None
 
@@ -5195,9 +5113,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         where the net is laid, ``laying``). A route that rode is
         judged on the lane trace before it is kept (``HostView.mixes``); one that would mix,
         and a search that found no route with hosts, is searched again with none.
-        ``cx`` (the finish, W13): the context of a climb's search (``RouteCtx.climbing``,
-        ``asking``) in place of the build's; ``alone``: it rides nothing and shares no
-        hand."""
+        ``cx``: another context for this search in place of the build's; ``alone``: it rides
+        nothing and shares no hand."""
         fnet, bnet = net_frames(net)
         job, av = js[net], avoid(net)
         hands = ridable(net, on) if (shares(net) or laying) and not alone else {}
@@ -5310,7 +5227,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         ``key`` (one near hand where no set meets its flow)."""
         if (other, key, side) not in ask_cache:
             opts = _end_options(cat, other, key, side, rect_of[key], ctx=ctx)[0]
-            if ctx.ladder_of(other).hands.far.mode == "last":
+            if ctx.settings_of(other).hands.far.mode == "last":
                 # that net's search lays short hands first: its cheapest set of short hands
                 opts = [o for o in opts if not o.far()] or opts
             ask_cache[(other, key, side)] = (opts[0].near(), opts[0].far()) if opts else (1, 0)
@@ -5366,8 +5283,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         """``plain`` (the unit's nets that negotiate, in their fixed order) negotiated on
         ``hard``: -> the ``unitroute.UnitState``. Each is searched as ``lay_net`` searches it,
         but for the shared hand; the ring tiles the nets with no route yet ask for are
-        pre-priced (``ring_prior``). The finish, W13 (the ladder's rung 4, ``climb_unit``):
-        ``extra(net) -> {tile: price}`` is laid over that pre-price in every round, ``cxs``
+        pre-priced (``ring_prior``). ``extra(net) -> {tile: price}`` is laid over that
+        pre-price in every round, ``cxs``
         {net: the context its searches run with}, ``alone``: no net rides."""
 
         views, said, found, hard_near = {}, {}, {}, {}
@@ -5466,10 +5383,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             _progress(rnd, k, todo, net, which=which)
         state = unitroute.negotiate(
             state0, plain, route, lambda n: js[n].ends(),
-            lambda n: ctx.ladder_of(n).ground.weight, progress, prior=prior,
-            # (a net searched with belt legs beside its hands, ``Delta.legs``, can move)
-            stuck=lambda n: stuck(n) and not (n in cxs and cxs[n].delta is not None
-                                              and cxs[n].delta.legs),
+            lambda n: ctx.settings_of(n).ground.weight, progress, prior=prior,
+            stuck=stuck,
             short_of=lambda n: _lack(js[n]),
             can_ride=can_ride if not alone and any(shares(n) for n in plain) else None,
             clean=clean if not alone else None)
@@ -5477,548 +5392,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             if id(laid) in said:
                 _got, js[n].short, js[n].notes, js[n].gap = said[id(laid)]
         return state
-
-    # -- the finish, W13: the ladder (``fkcore.ladder.climb``), per unit, after its nets are laid --
-    unit_shorts, climb_log, climb_notes = {}, [], []
-    climb_time = [0.0, 0.0]                 # the climbs' seconds, the judges' among them
-    table_box = []
-
-    def climb_unit(u, laid_now, negotiated):
-        """Climb unit ``u`` (design section 2.3): the unit judge says which of its nets are
-        short and what binds each (``flowcut.judge_unit``, ``cut``); the rung that could widen
-        that element lays the net again, or grows it, with the rung's delta
-        (``lanejob.Delta``), and the try is kept only where the judge's rate for the net rises
-        and no other net falls below its ask. ``laid_now``: the unit's belt nets laid this run;
-        ``negotiated``: the ones that negotiated (rung 4 may negotiate them again). The rows
-        left short are ``unit_shorts[u]`` (``flowcut.Short`` with the ladder's reason).
-
-        What a try may touch: a net searched this run in this unit that rides nothing and
-        that nothing rides; never a ribbon, a seeded net, a held net or a many-to-many net. A
-        row whose net rides or is ridden, or is kept as laid, is not climbed (``frozen``), and
-        its line says so. A unit over ``CLIMB_MAX``
-        entities is not judged (its level is a ``flat`` finding), nor one where a net
-        promoted another's belt."""
-        import json
-        from . import flowcut, lanejob
-        from . import ladder as laddermod
-        from . import lanes as lanesmod
-        from . import lanesearch as ls
-        from . import rates as ratesmod
-        lad_u = ctx.ladder_of(u or None)
-        mine = [n for n in laid_now if n in added and not js[n].fluid]
-        if lad_u.effort <= 0 or not mine:
-            return
-        mine_set, neg_set = set(mine), set(negotiated)
-        if u:
-            size = len(near_ground(u)) + sum(len(added[n]) for n in mine)
-        else:
-            pre = tuple(p + "/" for p in sealed)
-            size = sum(1 for e in ents if not e.key.lstrip("~").startswith(pre))
-        if size > CLIMB_MAX:
-            climb_notes.append(f"ladder    {u or 'the top level'}: not judged ({size} entities, "
-                               f"over the {CLIMB_MAX} a unit is climbed at: a level to split)")
-            return
-        hsize, bsize = ctx.hand_size
-        own = [n for n in js if _unit(n, sealed) == u]
-
-        # where the options chose no hand names (no pinned hand, no type setting), a short
-        # hand of a route is laid under the route's own name for the hands step to set
-        # (``_own_names``): the judge reads it as the hand that step sets, the sizing's
-        set_as = None if _own_names(u or None, ctx=ctx) else _sizing_hand(cat, ctx=ctx)
-
-        def as_set(e):
-            if set_as and e.name != set_as and cat.has_entity(e.name) \
-                    and cat.kind(e.name) == "inserter" and _REACH.get(e.name, 1) == 1:
-                return fkpmod.Entity(e.key, set_as, e.x, e.y, e.dir, e.attrs)
-            return e
-
-        def judge():
-            t0 = time.perf_counter()
-            try:
-                j = judge_()
-                j.roots()                   # classified here: the judge's whole cost
-                return j
-            finally:
-                climb_time[1] += time.perf_counter() - t0
-
-        def judge_():
-            over = [as_set(e) for n in own for e in added.get(n, ())]
-            return flowcut.judge_unit(flat, base, cat, over, u, ctx, model=ctx.model,
-                                      failed={n: w for n, w in failed.items() if n in own},
-                                      bounds=None if u else bounds, margin=margin,
-                                      hand=hsize, bulk_hand=bsize)
-
-        def table():
-            if not table_box:
-                table_box.append(connectmod.endpoints(flat))
-            return table_box[0]
-
-        def snap():
-            return (ents, dict(added), dict(how), dict(failed),
-                    {n: (js[n].short, js[n].notes, getattr(js[n], "gap", 0.0)) for n in mine},
-                    (dict(riders.rides), dict(riders.orig),
-                     {k: dict(v) for k, v in riders.by.items()}))
-
-        def restore(was):
-            nonlocal ents
-            ents = was[0]
-            for d, old in ((added, was[1]), (how, was[2]), (failed, was[3])):
-                d.clear()
-                d.update(old)
-            for n, (short_, notes_, gap_) in was[4].items():
-                js[n].short, js[n].notes, js[n].gap = short_, notes_, gap_
-            riders.rides, riders.orig = dict(was[5][0]), dict(was[5][1])
-            riders.by = {k: dict(v) for k, v in was[5][2].items()}
-
-        def sig(carriers):
-            return sorted((e.name, e.x, e.y, e.dir, str(e.attrs.get("config", "")))
-                          for e in carriers)
-
-        def ridden(net):
-            return any(k.startswith(f"~{net}/") for k in riders.by)
-
-        def fixed(net):
-            """Why a climb leaves ``net`` as it is, or ""."""
-            if net is None or net not in added or net not in mine_set:
-                return f"{net or 'the carrier'} was not laid in this unit this run"
-            job = js[net]
-            if net in rib_of or net in seeds:
-                return f"{net} is a ribbon or a seeded net"
-            if str(how.get(net, "")).startswith(("held", "laid as ")):
-                return f"{net} stands as it was laid before"
-            if net in riders.rides:
-                return f"{net} rides {', '.join(sorted(riders.rides[net].hosts))}"
-            if ridden(net):
-                return f"other nets ride {net}'s carriers"
-            return ""
-
-        def hand_ends(e):
-            if not cat.has_entity(e.name) or cat.kind(e.name) != "inserter":
-                return None
-            return armsmod.tiles(e.name, e.dir, e.attrs, sorted(fkpmod.tiles_of(cat, e))[0])
-
-        def inside(t, rect):
-            return rect[0] <= t[0] < rect[2] and rect[1] <= t[1] < rect[3]
-
-        def hold_of(net, e):
-            """[(machine key, side)] the hand ``e`` of ``net`` serves: a consumer it drops
-            into ("in"), a driver it picks from ("out"); both for a hand between two."""
-            got = hand_ends(e)
-            if got is None:
-                return []
-            pick, drop = got
-            job = js[net]
-            return [(k, "out") for k, r in job.sources if inside(pick, r)] + \
-                [(k, "in") for k, r in job.taps if inside(drop, r)]
-
-        def hands_at(net, key, side):
-            """The hands of ``net`` at machine ``key``'s ``side``, as laid now."""
-            rect, out = rect_of[key], []
-            for e in added.get(net, ()):
-                got = hand_ends(e)
-                if got is not None and inside(got[1] if side == "in" else got[0], rect):
-                    out.append(e)
-            return out
-
-        def cap_at(net, key, side):
-            return sum(lanesmod.inserter_rate(as_set(e).name, hsize, bsize,
-                                              onto_belt=side == "out", cat=cat) or 0.0
-                       for e in hands_at(net, key, side))
-
-        def lay(net, got, why, ground, ride=None):
-            nonlocal ents
-            added[net], how[net] = got, why
-            failed.pop(net, None)
-            ents = ground
-            if ride:
-                ents = dressed(riders.put(net, ride, {e.key: e for e in ents}.get), ents)
-            ents = ents + got
-
-        def again(net, delta, cx=None, check=None):
-            """``net`` taken up and searched again on the ground as it stands, with ``delta``:
-            -> the undo, or why nothing new was laid."""
-            was = snap()
-            keys = {e.key for e in added[net]}
-            ground = [e for e in ents if e.key not in keys]
-            if net in riders.rides:
-                ground = dressed(riders.take(net), ground)
-            old = added.pop(net)
-            got, why, ride = search(net, ground, None, laying=True,
-                                    cx=(cx or ctx).climbing(delta))
-            if got is not None and (js[net].wide or js[net].pin or _pair(net)):
-                got = _serving_only(flat, cat, js[net], ground, got)
-            if got is None:
-                restore(was)
-                return f"no route ({str(why)[:160]})"
-            if sig(got) == sig(old):
-                restore(was)
-                return "the search lays the same route"
-            lay(net, got, why, ground, ride)
-            bad = check() if check is not None else None
-            if bad:
-                restore(was)
-                return bad
-            return lambda: restore(was)
-
-        def grow(net, delta, cx=None, check=None):
-            """``net`` grown over its own route as it stands (``_grow_net``) with ``delta``:
-            -> the undo, or why nothing new was laid."""
-            was = snap()
-            old = added[net]
-            keys = {e.key for e in old}
-            ground = [e for e in ents if e.key not in keys]
-            fnet, bnet = net_frames(net)
-            try:
-                got, why, _held = _grow_net(flat, cat, table(), js[net], old, ground, fnet, js,
-                                            bnet, limit, terrain, avoid(net), None,
-                                            ctx=(cx or ctx).climbing(delta))
-            except Exception as exc:        # noqa: BLE001 - a growth that breaks is no growth
-                got, why = None, f"{type(exc).__name__}: {exc}"
-            if got is None:
-                restore(was)
-                return f"not grown ({str(why)[:160]})"
-            if sig(got) == sig(old):
-                restore(was)
-                return "the growth lays nothing new"
-            words = str(why).split(", ", 1)[-1]
-            lay(net, got, f"{str(was[2].get(net, '')).split('; ladder', 1)[0]}; ladder: grown, "
-                f"{words}", ground)
-            bad = check() if check is not None else None
-            if bad:
-                restore(was)
-                return bad
-            return lambda: restore(was)
-
-        def prio(net, key, side):
-            """Output priority ``side`` on splitter ``key`` of ``net``: -> the undo, or why
-            not."""
-            nonlocal ents
-            e = next((x for x in added.get(net, ()) if x.key == key), None)
-            if e is None or key in riders.orig:
-                return "the splitter carries a rider, or is gone"
-            try:
-                cfg = json.loads(e.attrs.get("config") or "{}")
-            except ValueError:
-                cfg = {}
-            if not isinstance(cfg, dict) or cfg.get("output_priority") == side:
-                return "it has that priority"
-            was = snap()
-            e2 = fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir,
-                               dict(e.attrs, config=json.dumps(dict(cfg, output_priority=side),
-                                                               sort_keys=True)))
-            added[net] = riders.swap(added[net], {key: e2})
-            ents = riders.swap(ents, {key: e2})
-            return lambda: restore(was)
-
-        def renegotiate(owner, holders, tiles, cx, check, legs=False):
-            """Rung 4: ``owner`` and the nets that stand on its hold's ring tiles
-            (``holders``) taken up and negotiated again, those tiles priced for the holders:
-            -> the undo, or why nothing came of it."""
-            nonlocal ents
-            was = snap()
-            nets = [owner] + list(holders)
-            keys = {e.key for n in nets for e in added[n]}
-            ground = [e for e in ents if e.key not in keys]
-            old = {n: added.pop(n) for n in nets}
-            price = {t: CLIMB_RING_PRICE for t in tiles}
-            state = negotiate_unit(nets, ground,
-                                   extra=lambda n: {} if n == owner else price,
-                                   cxs={owner: cx.climbing(lanejob.Delta(far_last=False,
-                                                                         legs=legs))},
-                                   alone=True)
-            lost = [n for n in nets if n not in state.routes]
-            if lost:
-                restore(was)
-                return f"{', '.join(lost)} found no route in the negotiation"
-            if all(sig(state.routes[n]) == sig(old[n]) for n in nets):
-                restore(was)
-                return "the negotiation lays the same routes"
-            ents = ground
-            for n in nets:
-                lay(n, state.routes[n], state.how.get(n, ""), ents)
-            bad = check() if check is not None else None
-            if bad:
-                restore(was)
-                return bad
-            return lambda: restore(was)
-
-        widened = {}
-
-        def widen(net, mode, told):
-            """Rung 5 (the finish, W14): ``net`` widened where it stands: runs added by the
-            lane search from the source side of what binds to its sink side while its own
-            measure rises (``fkcore.m2m.augment``). ``mode``: the width choice's (a number:
-            the most lanes across its narrowest cut, as the ``width`` word counts them: 1 or 2
-            is one belt, 4 two belts; ``m2m.augment`` takes belts). ``told``: a dict for what
-            was laid.
-            -> the undo, or why nothing was laid."""
-            from . import m2m as m2mmod
-            job, fn = js[net], flat.nets.get(net)
-            if fn is None or not job.drivers() or not job.consumers():
-                return f"{net} has no driver or no consumer placed"
-            old = added[net]
-            if widened.get(net) == sig(old):
-                # the loop ran until no run raised its measure: the same carriers again
-                # would be searched the same way
-                return "it was widened as far as its runs raise its flow"
-            spec = m2mmod.spec_of(flat, cat, fn, job, _lane_cap(cat))
-            was = snap()
-            keys = {e.key for e in old}
-            ground = [e for e in ents if e.key not in keys]
-            fnet, bnet = net_frames(net)
-            g_ents, g_frames = _clipped(ground, fnet, bnet)
-            g_terrain = _clipped((), terrain, bnet)[1] if terrain else ()
-            blocked_ = _ground(cat, g_ents, g_frames, js, net, g_terrain, bnet) \
-                | (set(avoid(net)) - set(job.ends()))
-            spans0 = _ug_spans(cat, g_ents)
-
-            def grid_of(mine_):
-                tiles = {t for e in mine_ for t in fkpmod.tiles_of(cat, e)}
-                own_spans = _ug_spans(cat, mine_)
-                return _Bounded(blocked_ | tiles | set(_belt_fronts(cat, mine_)), bnet,
-                                {a: set(spans0[a]) | own_spans[a] for a in (0, 1)}, ctx=ctx)
-
-            mkeys = {k for k, _r in list(job.sources) + list(job.taps)}
-            measure = m2mmod.Measure(cat, spec, [e for e in ground if e.key in mkeys],
-                                     [k for k, _r in job.sources], [k for k, _r in job.taps])
-            got, text, info = m2mmod.augment(
-                cat, net, old, measure, grid_of, dict(job.sources), dict(job.taps),
-                tuple(ctx.hands[0]), ctx.lane_costs, limit,
-                belts=(max(1, (mode + 1) // 2) if isinstance(mode, int)
-                       and not isinstance(mode, bool) else None),
-                clear=_belt_tiles(cat, g_ents))
-            told.update(info)
-            if not info["runs"]:
-                widened[net] = sig(old)
-                return f"no run added ({text})"
-            widened[net] = sig(got)
-            lay(net, got, f"{str(was[2].get(net, '')).split('; ladder', 1)[0]}; ladder: "
-                f"{text}", ground)
-            return lambda: restore(was)
-
-        def faster(J, net, mode, told):
-            """Rung 6 (the finish, W14): the belts, undergrounds and splitters of ``net`` the
-            design asks more of than their tier carries get the slowest tier that carries it
-            (``fkcore.tiers.ask``, the tiers step's own rule, from the judge's required
-            flows). ``mode``: the tier choice's (a tier name: the fastest allowed).
-            -> the undo, or why nothing changed."""
-            nonlocal ents
-            from . import tiers as tiersmod
-            allow = tiersmod.TIERS
-            if mode in tiersmod.TIERS:
-                allow = tiersmod.TIERS[:tiersmod.TIERS.index(mode) + 1]
-            elif isinstance(mode, str) and tiersmod.tier_of(mode):
-                # a belt's name (the ``.fk`` words, W15): its tier is the fastest allowed
-                allow = tiersmod.TIERS[:tiersmod.tier_of(mode)[1] + 1]
-            mine_ = {e.key: e for e in added[net]}
-            names = tiersmod.ask(J.rr.lg, J.rr.need or {}, cat, mine_, allow, J.rr.need_edge)
-            if not names:
-                return (f"no carrier of {net} is asked more than its tier carries, or no "
-                        "faster tier is allowed")
-            was = snap()
-            swap = {k: fkpmod.Entity(e.key, names[k], e.x, e.y, e.dir, dict(e.attrs))
-                    for k, e in mine_.items() if k in names}
-            told["tier"] = max(tiersmod.tier_of(n)[1] for n in names.values())
-            told["n"] = len(swap)
-            added[net] = riders.swap(added[net], swap)
-            ents = riders.swap(ents, swap)
-            how[net] = (f"{str(how.get(net, '')).split('; ladder: tier', 1)[0]}; ladder: tier "
-                        f"{tiersmod.TIERS[told['tier']]} on {len(swap)} carriers")
-            return lambda: restore(was)
-
-        def held(J, el):
-            """The hold a hand element stands for and what its hands lack: the hold the hand
-            is at where that one is short of hands, else the first hold of its net that is
-            (the cut names the first hand at capacity on the way; the hold that starves it
-            may be the net's other end): -> (owner, hold, key, side, asked, laid, the context
-            with the ask raised, check), or a str: why no rung acts there."""
-            owner = unitroute.route_net_of(el.node[0])
-            bad = fixed(owner)
-            if bad:
-                return bad
-            if len(fkpmod.net_names(owner) or [owner]) > 1:
-                return f"{owner} is a lane pair: its hands are sized by both nets (not climbed)"
-            e = next((x for x in added[owner] if x.key == el.node[0]), None)
-            first = hold_of(owner, e) if e is not None else []
-            if not first:
-                return f"{el.node[0]} stands at no machine of {owner}"
-            job = js[owner]
-            holds = [first] + [[h] for h in [(k, "out") for k, _r in job.sources]
-                               + [(k, "in") for k, _r in job.taps] if h not in first]
-            said, short, need = [], [], {}
-            for hold in holds:
-                key, side = hold[-1]
-                hs = hands_at(owner, key, side)
-                asked = sum(J.rr.asked((h.key, "")) for h in hs)
-                if not hs or not asked < INF_RATE:
-                    asked = ctx.need.get((owner, key, side), 0.0)
-                laid = cap_at(owner, key, side)
-                if not asked < INF_RATE or asked <= laid * (1 + 1e-6) + 1e-9:
-                    said.append(f"{key}'s {len(hs)} hands of {owner} carry {laid:.2f}/s and "
-                                f"the design asks {asked:.2f}/s of them")
-                    continue
-                short.append((hold, key, side, asked, laid))
-                need.update({(owner, k, sd): asked for k, sd in hold})
-            if not short:
-                return "; ".join(said[:3]) + ": one more hand would carry nothing more"
-            # every hold of the net that is short of hands is asked at once (a net with one
-            # hand too few at each end gains nothing from the one end alone)
-            hold, key, side, asked, laid = short[0]
-
-            def check():
-                for _h, k, sd, ask, was in short:
-                    if cap_at(owner, k, sd) > was + 1e-6:
-                        return None
-                return "no more hands fit at " + ", ".join(
-                    f"{k} ({cap_at(owner, k, sd):.2f}/s laid, {ask:.2f} asked)"
-                    for _h, k, sd, ask, _w in short)
-            return owner, hold, key, side, asked, laid, ctx.asking(need), check
-
-        def acts(J, s, el, rung):
-            Try, Delta = laddermod.Try, lanejob.Delta
-            owner = unitroute.route_net_of(el.node[0])
-            if rung == 1:
-                got = held(J, el)
-                if isinstance(got, str):
-                    return got
-                owner, hold, key, side, asked, laid, cx, check = got
-                what = f"{key} asks {asked:.2f}/s of its hands ({laid:.2f} laid): "
-                tries = [Try(owner, what + "laid again for what the judge asks of every hold, "
-                             "both rows of hands priced",
-                             lambda: again(owner, Delta(far_last=False), cx, check=check)),
-                         Try(owner, what + "grown over what stands",
-                             lambda: grow(owner, Delta(far_last=False), cx, check))]
-                if len(hold) == 2:
-                    # a hand between two machines: no more fit on the face they share; the
-                    # rest goes by a belt leg between their other sides (``LaneJob.legs``)
-                    def with_leg():
-                        got = again(owner, Delta(far_last=False, legs=True), cx, check=check)
-                        return ("no belt leg routes beside them on the ground as it stands"
-                                if got == "the search lays the same route" else got)
-                    tries.insert(1, Try(owner, f"laid again with a belt leg from "
-                                        f"{hold[0][0]} to {key} beside the hands between them",
-                                        with_leg))
-                if len(hold) == 1:
-                    opts = _end_options(cat, owner, key, side, rect_of[key], ctx=cx)[0]
-                    for o in opts[:CLIMB_FORCED]:
-                        tries.append(Try(owner, f"laid again with {_hands_text(o.hands)} forced "
-                                         f"at {key}",
-                                         lambda o=o: again(owner, Delta(forced={key: o},
-                                                                        far_last=False),
-                                                           cx, check=check)))
-                return tries
-            if rung == 2:
-                bad = fixed(owner)
-                if bad:
-                    return bad
-                return [Try(owner, "laid again with every driver's drops kept off a lane "
-                            "with no room", lambda: again(owner, Delta(spread=True)))]
-            if rung == 3:
-                tries = []
-                bad = fixed(owner)
-                if el.kind == "hand" and not bad:
-                    got = held(J, el)
-                    if not isinstance(got, str) and len(got[1]) == 1:
-                        owner, hold, key, side, asked, laid, cx, check = got
-                        tries.append(Try(owner, f"a splitter's branch to more hands at {key}, "
-                                         "judged by the unit",
-                                         lambda: grow(owner, Delta(branch=True, far_last=False),
-                                                      cx, check)))
-                spl = [e for e in added.get(owner, ()) if cat.has_entity(e.name)
-                       and cat.kind(e.name) == "splitter" and e.key not in riders.orig]
-                if el.kind == "splitter":
-                    spl = [e for e in spl if e.key == el.node[0]]
-                elif el.tile:
-                    spl.sort(key=lambda e: (abs(e.x - el.tile[0]) + abs(e.y - el.tile[1]), e.key))
-                for e in spl[:1]:
-                    for side_ in ("left", "right"):
-                        tries.append(Try(owner, f"output priority {side_} on {e.key}",
-                                         lambda k=e.key, sd=side_: prio(owner, k, sd)))
-                if el.kind == "splitter" and not bad:
-                    tries.append(Try(owner, "laid again with no splitter (its consumers in a "
-                                     "row)", lambda: again(owner, Delta(branch=False))))
-                return tries or (bad or f"{owner} has no splitter and no hold short of hands "
-                                 "to branch to")
-            if rung == 4:
-                got = held(J, el)
-                if isinstance(got, str):
-                    return got
-                owner, hold, key, side, asked, laid, cx, check = got
-                if owner not in neg_set:
-                    return f"{owner} did not negotiate (ground off, or laid first)"
-                ring = {q for r_ in (1, 2) for q, _g in ls._ring(rect_of[key], r_)}
-                linked = len(hold) == 2
-                if linked:
-                    # a hand between two machines: the belt leg for the rest runs along both
-                    ring |= {q for k_, _sd in hold for r_ in (1, 2)
-                             for q, _g in ls._ring(rect_of[k_], r_)}
-                holders = sorted({unitroute.route_net_of(e.key) for e in ents
-                                  if e.key.startswith("~") and fkpmod.tiles_of(cat, e) & ring}
-                                 - {owner, None})
-                holders = [h for h in holders if h in neg_set and not fixed(h)]
-                if not holders:
-                    return (f"no other net of the unit that negotiated stands on {key}'s "
-                            "ring tiles")
-                return [Try(owner, f"{key}'s ring tiles priced for {', '.join(holders)}; they "
-                            f"and {owner} negotiate again"
-                            + (f", {owner} with a belt leg from {hold[0][0]} beside the hands "
-                               "between the two" if linked else ""),
-                            lambda: renegotiate(owner, holders, ring, cx, check, legs=linked))]
-            if rung in (5, 6):
-                bad = fixed(owner)
-                if not bad and (owner not in flat.nets
-                                or len(fkpmod.net_names(owner) or [owner]) > 1):
-                    bad = f"{owner} is a lane pair (not widened)"
-                if bad:
-                    return bad
-                lad = ctx.ladder_of(owner)
-                told = {}
-                if rung == 5:
-                    return [Try(owner, "a second belt: runs added from the source side of "
-                                "what binds to its sink side",
-                                lambda: widen(owner, lad.width.mode, told),
-                                # in lanes, as the ``width`` word counts them (4: two belts)
-                                lambda: "width "
-                                f"{2 * max(2, math.ceil(told.get('belts', 0) - 1e-6))}")]
-                from . import tiers as tiersmod
-                return [Try(owner, "a faster tier on the carriers the design asks more of "
-                            "than they carry", lambda: faster(J, owner, lad.tier.mode, told),
-                            lambda: f"tier {tiersmod.TIERS[told.get('tier', 0)]}")]
-            return f"no move for rung {rung}"
-
-        def keep(net, rung, what):
-            how[net] = (f"{str(how.get(net, '')).split('; ladder rung', 1)[0]}; ladder rung "
-                        f"{rung}: {what}")
-
-        def frozen(s, el):
-            """(reason, why) for a row the climb leaves as it stands (Rory 12-07: caveats
-            stated, not built): the net of the element that binds (the one a climb would lay
-            again) rides another net's belt or is ridden; or it is kept as laid (pinned, held:
-            the designer's to lay again). None: climb it."""
-            n = unitroute.route_net_of(el.node[0])
-            if n is not None:
-                if n in riders.rides:
-                    return "router", (f"{n} rides {', '.join(sorted(riders.rides[n].hosts))}'s "
-                                      "belt: a net that rides another net's belt is not "
-                                      "climbed")
-                if ridden(n):
-                    return "router", (f"other nets ride {n}'s belt: a net that is ridden is not "
-                                      "climbed")
-                if n in kept or str(how.get(n, "")).startswith(("held", "laid as ")):
-                    return "design", (f"{n} is kept as laid: not re-sized in place (fk build "
-                                      f"--reroute {n} lays it again)")
-            return None
-
-        start = snap()
-        try:
-            _j, shorts, _kept = laddermod.climb(judge, acts, ctx.ladder_of, lad_u.effort, keep,
-                                                climb_log, would=lad_u.would, frozen=frozen)
-        except Exception as exc:            # noqa: BLE001 - the unit stands as it was routed
-            restore(start)
-            climb_notes.append(f"ladder    {u or 'the top level'}: not climbed "
-                               f"({type(exc).__name__}: {str(exc)[:160]})")
-            return
-        unit_shorts[u] = shorts
 
     def route_once(order, unit, done=()):
         """3.0: lay compile unit ``unit``'s ``order`` (net names and ribbon keys) once each, in
@@ -6111,8 +5484,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         + ((price_part(ctx=ctx),) if price_part(ctx=ctx) else ()) \
         + ((("hand size",) + tuple(ctx.hand_size),) if tuple(ctx.hand_size) != (1, 1) else ()) \
         + ((("pinned", ctx.pinned),) if ctx.pinned else ())
-    # (review, store and keys: the force's hand sizes and the pinned hand are what the
-    # climb's judge counts a hand at, ``climb_unit``; the defaults are not named)
+    # (review, store and keys: the force's hand sizes and the pinned hand are what a hand is
+    # counted at; the defaults are not named)
     twins, compiled, reused, keys_of, cinfo = {}, {}, {}, {}, {}
     pressure = {}                # R2: unit -> the negotiation's history (the units that negotiated)
     fpass = None                 # 3.1.4: the fluid world, built at the first unit with pipes
@@ -6363,23 +5736,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                             ok = False
                             break
                 if ok:
-                    # review (store and keys): what the climb found comes with the routes,
-                    # from the twin's build or the store's entry
-                    if src == "the compiled store":
-                        took = store.climb(cinfo[u]["module"], ckey)
-                        tails = {_moved_name(n, _REL, u): t
-                                 for n, t in (took.get("how") or {}).items()}
-                        took = _shorts_moved(took.get("shorts") or (), _REL, u)
-                    else:
-                        tails = {n: _ladder_tail(how.get(_moved_name(n, u, src)))
-                                 for n in lay_now}
-                        took = _shorts_moved(unit_shorts.get(src, ()), src, u)
-                    if took:
-                        unit_shorts[u] = took
                     for net in lay_now:
                         added[net] = take[net]
-                        how[net] = (f"laid as {src} laid it (compiled once, PLAN-3.0 §4)"
-                                    + tails.get(net, ""))
+                        how[net] = f"laid as {src} laid it (compiled once, PLAN-3.0 §4)"
                         failed.pop(net, None)
                         ents = ents + take[net]
                         gidx.extend(take[net])
@@ -6416,7 +5775,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if feed_at:
             mark_feeds(u, keys)
         # the unit's ribbons and seeded nets first, on hard ground; then its other nets
-        # negotiate for the ground that is left (``Ladder.ground``; "off": each net once, in
+        # negotiate for the ground that is left (the ``ground`` setting; "off": each net once, in
         # order, on what the nets before it left), and each negotiated route is laid when its
         # net comes up
         lead = [n for n in keys if n in ribs or n in seeds]
@@ -6425,8 +5784,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                      (ribs[n].nets if n in ribs else fkpmod.net_names(n))]
         lay_lead(lead)
         plain = [n for n in keys[len(lead):] if not (memo.get(n) and not _named(n, fresh))
-                 and ctx.ladder_of(n).ground.mode != "off"] \
-            if ctx.ladder_of(u or None).ground.mode != "off" else []
+                 and ctx.settings_of(n).ground.mode != "off"] \
+            if ctx.settings_of(u or None).ground.mode != "off" else []
         swaps_before = len(swaps)
         if plain:
             state = negotiate_unit(plain, list(ents))
@@ -6458,12 +5817,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         u_order, u_passes = keys, route_once(keys, u, set(lead))
         proposed.clear()
         del strangers[:]
-        # the finish, W13: the climb, on the unit as it is laid (before its pipes: a net laid
-        # again must not meet them); a twin and the store take the routes it leaves
-        if len(swaps) == swaps_before:
-            t_climb = time.perf_counter()
-            climb_unit(u, [n for n in mine if n not in rib_of], plain)
-            climb_time[0] += time.perf_counter() - t_climb
         gidx = _Buckets(ents)
         order += [m for n in u_order for m in (dict.fromkeys(ribs[n].nets) if n in ribs else [n])]
         passes = max(passes, u_passes)
@@ -6615,17 +5968,6 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if all(n in added for n in ribs[key].nets):
             lines.append(rib_lines[key])
     short = {}
-    for net in sorted(js, key=fkpmod.natural_key):
-        # the finish, W14: a net the width rung widened (``climb_unit``) gets its MAXFLOW line
-        if net in added and net in todo and net in flat.nets \
-                and "; ladder rung 5" in str(how.get(net, "")):
-            from . import m2m as m2mmod
-            spec = m2mmod.spec_of(flat, cat, flat.nets[net], js[net], _lane_cap(cat))
-            text, why = m2mmod.report(cat, js[net], spec, added[net],
-                                      list(new.entities.values()))
-            lines.append(text)
-            if why:
-                short[net] = why
     sealed_units = [u for u in units if u]
     if sealed_units:
         # 43-hull (H5): every sealed unit's achieved hull (its entities and carriers, the 1-tile
@@ -6650,10 +5992,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 cinfo[u]["stored"] = _store_save(
                     store, ckey, cinfo[u]["module"], u, sealed[u],
                     {n: [new.entities.get(e.key, e) for e in routes[n]] for n in own_all[u]},
-                    lay.insts[u].rot, inputs,
-                    {"shorts": _shorts_moved(unit_shorts.get(u, ()), u, _REL),
-                     "how": {_moved_name(n, u, _REL): t for n in own_all[u]
-                             for t in [_ladder_tail(how.get(n))] if t}})
+                    lay.insts[u].rot, inputs)
                 stored += cinfo[u]["stored"]
         twin = sum(1 for s in reused.values() if s != "the compiled store")
         lines.append(f"compile   {len(sealed_units)} sealed module{'s' if len(sealed_units) != 1 else ''}"
@@ -6694,24 +6033,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                           key=fkpmod.natural_key):
             lines.append(f"shared    {net}: {key} carries it too (one hand, "
                          f"{unitroute.route_net_of(key) or 'the layout'}'s)")
-    # the finish, W13: what the climbs left short, a line a root (the rows that only follow
-    # from another are in ``Routed.shorts``), and why a unit was not climbed
-    from . import flowcut as flowcutmod
-    shorts = [s_ for u_ in units for s_ in unit_shorts.get(u_, ())]
-    for s_ in shorts:
-        if not s_.follows and not s_.via and s_.net not in failed:
-            lines.append(f"short     {flowcutmod.line(s_.stopped())}")
-    lines += climb_notes
-    accepted = {}
-    for s_ in shorts:
-        if s_.reason == "accepted" and s_.net not in failed:
-            accepted.setdefault(s_.net, []).append(
-                f"{s_.item} {s_.got:.2f}/{s_.asked:.2f}: {s_.stop}")
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
                   short, known, cinfo, sorted(through), pressure, levels, rides=rides,
-                  shorts=shorts, climbs=list(climb_log), climb_secs=climb_time[0],
-                  judge_secs=climb_time[1],
-                  accepted={n: "; ".join(t) for n, t in accepted.items()},
                   left=sorted(left, key=fkpmod.natural_key))
 
 

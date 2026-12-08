@@ -15,10 +15,9 @@ producer reaches every consumer, no SPILL), the waist (the runs crossing the ver
 across any vertical line of the gap), belts, underground ends, splitters, inserters, the runs the
 width rung added, the net's belt cost (steiner's costs) and the route time.
 
-The router is the one router with the ladder's width rung on (``width``: ``ladders={"":
-Ladder(width=Choice("auto"))}``; the finish, W14: until then ``route --m2m``, a router of its
-own). ``--today`` adds a row per case routed at the defaults (width off: one trunk, both lanes,
-and a ``short`` line that says what width would do). ``--big`` adds the higher-throughput cases
+The router lays each case at its settings (12-08: the width rung, which widened a net by
+``fkcore.m2m.augment`` inside the router, went with the router's climb; ``m2m.augment`` stays a
+library function a script may call). ``--today`` is the same router. ``--big`` adds the higher-throughput cases
 (``BIG``: 48 and 64/s, several belts). The balancer comparison (2.1.18: a balancer at the waist
 fed by merge trees) went with the tree search that laid it; ``balancer_plan``,
 ``balancer_reach`` and ``balancer_layers`` stay as the plan of one.
@@ -38,7 +37,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
 from fkcore import connect, expand, lang, maxflow, route        # noqa: E402
-from fkcore.ladder import Choice, Ladder                         # noqa: E402
 from fkcore.catalog import Catalog                               # noqa: E402
 from fkcore.elaborate import elaborate                           # noqa: E402
 from fkcore.steiner import COSTS                                 # noqa: E402
@@ -137,20 +135,14 @@ def _band(g, nodes, mid, gap):
     return max(west) + 1, min(east) - 1
 
 
-#: the ladder of the ``width`` router: the width rung on, and climbs enough that the rungs
-#: below it (which a lane or a splitter half asks first) do not use them up
-WIDTH = {"": Ladder(width=Choice("auto"), effort=8)}
-
-
 def measure(name, cat, gap=GAP, router="width"):
-    """One row of the table, as a dict. ``router``: "width" (the width rung on) or "today"
-    (the defaults: width off)."""
+    """One row of the table, as a dict. ``router``: "width" or "today", one router since 12-08
+    (the names are kept for the table's columns)."""
     if router not in ("width", "today"):
         raise ValueError(f"router is width or today, got {router!r}")
     flat, lay, bounds, blocked, mid = build(name, cat, gap)
     t0 = time.time()
-    r = route.route_layout(flat, lay, cat, bounds=bounds, blocked=sorted(blocked),
-                           ladders=WIDTH if router == "width" else None)
+    r = route.route_layout(flat, lay, cat, bounds=bounds, blocked=sorted(blocked))
     secs = time.time() - t0
     ends = {n: tuple(v) for n, v in connect.endpoints(flat).items()}      # every pair, not dealt
     rep = connect.connect(r.layout, cat, ends)

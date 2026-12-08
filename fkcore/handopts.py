@@ -14,10 +14,10 @@ edge cells the two rows share (``room_of``, ``fits``), so a 3x3 assembler can co
 near hands in a ring, or as near plus long-handed rows on each side, whichever the rates call
 for, and a 1x1 chest as four hands in all.
 
-The settings (``Settings``) hold one ``Choice`` per decision the step 5 ladder will climb: each
+The settings (``Settings``) hold one ``Choice`` per decision the designer may set: each
 inserter type, the far row, and the count. Each has a mode (``auto``: the router may use it;
 ``off``; or a fixed value), a weight (its price in the search) and ``accept`` (a shortfall there
-is the designer's choice). Only the defaults exist now; nothing here climbs.
+is the designer's choice). Nothing here escalates on its own.
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ RUNGS = ("burner-inserter", "inserter", "fast-inserter", "bulk-inserter", "stack
 class Choice:
     """One setting: ``mode`` "auto" | "off" | a fixed value; ``weight`` multiplies the price of
     what it governs; ``accept``: a bottleneck here is the designer's choice. The far row also
-    takes "last" (the router's default, ``ladder.Ladder.hands``): the options list long hands as
+    takes "last" (the router's default, ``routesettings.NetSettings.hands``): the options list long hands as
     under "auto", and the search lays one only where no short hand routes."""
     mode: object = "auto"
     weight: float = 1.0

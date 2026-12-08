@@ -62,7 +62,7 @@ from . import arms as armsmod
 from . import avail as availmod
 from . import compiled as compiledmod
 from . import compose, connect, design, expand, fkp, placer, rates, rekey, route, snapshot
-from . import rungs as rungsmod
+from . import settingwords as wordsmod
 from . import own as ownmod
 from . import placements as placementsmod
 from . import steps as stepsmod
@@ -120,6 +120,8 @@ class Ctx:
     last: object = None                              # the last step's result (fkcore.steps), where it has one
     check_extra: tuple = ()                          # a script's own findings for the next report_checks
     hand_requested: str | None = None                # route's --hand, as written (2.0.15)
+    #: 12-08: {factory: {scope: NetSettings}} the route step routed under (the judge's limits)
+    net_settings: dict = field(default_factory=dict)
     rates_runs: int = 0                              # report_rates steps run so far
     asks: dict = field(default_factory=dict)         # factory -> steps.AskTable (the asks step)
     judged: dict = field(default_factory=dict)       # factory -> steps.Judged (the judge step)
@@ -543,9 +545,13 @@ def s_judge(ctx, args):
         lead = f"{factory} net "
         failed = {c.where[len(lead):]: c.msg for step, c in ctx.checks
                   if step == "route" and c.code == "no-route" and c.where.startswith(lead)}
+        lads = ctx.net_settings.get(factory) or wordsmod.resolve(flat)
+        sctx = route.RouteCtx(net_settings=dict(lads))
+        limits = {n: lim for n in flat.nets
+                  for lim in [wordsmod.limits(sctx.settings_of(n))] if lim}
         j = ctx.judged[factory] = stepsmod.judge(
             flat, lay, ctx.cat, table, force=stepsmod.Force(hand, bulk, note=note),
-            failed=failed, capped=capped)
+            failed=failed, capped=capped, settings=limits)
         nets += j.nets.values()
         lines.append(f"{factory}: {j.lines[0]}")
         lines += j.lines[1:]
@@ -988,10 +994,9 @@ def _write_nets(ctx, factory, r, held, seeds=None, stood=(), said=(), used=None)
     this build is held from now on, ``pin: source``. Every file gets the hash of its carriers
     (``stamp``).
 
-    W15: ``used(net)`` -> text, the ladder each net was routed under where it is not the default
-    (``rungs.used``), written as the file's ``used`` line; a held or manual file keeps the one
-    it has (its route is the one laid then). ``Routed.accepted`` {net: text}, where the router
-    has it (W13), is the file's ``accepted`` line. The designer's own ``ladder`` line stays
+    W15: ``used(net)`` -> text, the settings each net was routed under where they are not the
+    defaults (``settingwords.used``), written as the file's ``used`` line; a held or manual file
+    keeps the one it has (its route is the one laid then). The designer's own ``ladder`` line stays
     through every write (``design.write_net``). ``asked``: what the design asks of the net
     (``net_ask``) where its route was laid this build; a kept net keeps the ask its file
     records (its route was laid for that one: ``ask_rose``), a file with none gets today's."""
@@ -1342,12 +1347,13 @@ def _factory_regions(ctx, factory, lay, flat, fps, lines):
     return tuple(out)
 
 
-def _ladders(flat, recs, build, factory, lines):
-    """W15, the ladders one factory is routed under (``rungs.resolve``): the build script's
-    (``route --ladder``, ``build``), the source's (``flat``: the `ladder` lines, a net's width,
-    lane and accept words) and each net file's ``# ladder:`` line (``recs``), the later laid
-    over the earlier. -> {scope: Ladder} for ``route.route_layout``; ``lines`` gets what was
-    read from where, and a net file's line that does not read (it is left out, and said)."""
+def _net_settings(flat, recs, build, factory, lines):
+    """W15, the settings one factory is routed under (``settingwords.resolve``): the build
+    script's (``route --settings``, ``build``), the source's (``flat``: the `settings` lines and
+    a net's accept words) and each net file's ``# ladder:`` line (``recs``; the words the climb
+    read, written before 12-08, are passed over), the later laid over the earlier. -> {scope:
+    NetSettings} for ``route.route_layout``; ``lines`` gets what was read from where, and a net
+    file's line that does not read (it is left out, and said)."""
     files = {}
     for net, rec in sorted(recs.items()):
         if not rec.get("ladder"):
@@ -1355,22 +1361,22 @@ def _ladders(flat, recs, build, factory, lines):
         if not all(m in flat.nets for m in fkp.net_names(net) or [net]):
             continue
         try:
-            files[net] = rungsmod.parse(rec["ladder"])
+            files[net] = wordsmod.parse(rec["ladder"], lenient=True)
         except ValueError as e:
-            lines.append(f"{factory}: ladder {net}: its net file's ladder line is not read: {e}")
-    lads = rungsmod.resolve(flat, build, files)
-    modules, nets = rungsmod.of_flat(flat)
+            lines.append(f"{factory}: settings {net}: its net file's ladder line is not read: {e}")
+    lads = wordsmod.resolve(flat, build, files)
+    modules, nets = wordsmod.of_flat(flat)
     if build:
-        lines.append(f"{factory}: ladder: {rungsmod.text(build)} (route --ladder)")
+        lines.append(f"{factory}: settings: {wordsmod.text(build)} (route --settings)")
     for scope in sorted(modules):
-        lines.append(f"{factory}: ladder{' ' + scope if scope else ''}: "
-                     f"{rungsmod.text(modules[scope])} (the source"
+        lines.append(f"{factory}: settings{' ' + scope if scope else ''}: "
+                     f"{wordsmod.text(modules[scope])} (the source"
                      + ("" if scope else ", the file's own body") + ")")
     said = getattr(flat, "net_ladders", None) or {}
     for net in sorted(set(said) | set(files)):
-        parts = [f"{rungsmod.text(v)} ({where})" for v, where in
+        parts = [f"{wordsmod.text(v)} ({where})" for v, where in
                  ((said.get(net), "the source"), (files.get(net), "its net file")) if v]
-        lines.append(f"{factory}: ladder {net}: {'; '.join(parts)}")
+        lines.append(f"{factory}: settings {net}: {'; '.join(parts)}")
     return lads
 
 
@@ -1385,7 +1391,7 @@ def s_route(ctx, args):
               group_budget=route.FLUID_BUDGET, group_max=8, first="",
               skip="", retry_failed="changed", failed="keep", area="", compiled="yes",
               reuse_lab=False, compile="", pipe="", store="", keep="", avoid="", within="",
-              cost="", ladder="", **{"try": "", "for": ""})
+              cost="", ladder="", settings="", **{"try": "", "for": ""})
     # 4.0.17: --cost belt=2,ug=8,split=5 (route.PRICE_KEYS): the prices the search weighs by
     if o["cost"] is True:
         raise FlowError("route --cost KEY=PRICE,... (belt, turn, ug, split, tap, long_tap, carry, "
@@ -1394,15 +1400,17 @@ def s_route(ctx, args):
         costs = route.parse_costs(str(o["cost"] or ""))
     except ValueError as e:
         raise FlowError(str(e)) from None
-    # W15: --ladder "far off, ground weight 2, accept tier, effort 5" (fkcore.rungs; without
-    # spaces far=off,ground=*2,tier=accept,effort=5): the build's rungs, under the source's
-    if o["ladder"] is True:
-        raise FlowError("route --ladder SETTING,... (fkcore.rungs: far off, width auto, "
-                        "ground weight 2, accept tier, effort 5)")
+    # W15: --settings "far off, ground weight 2, share off" (fkcore.settingwords; without
+    # spaces far=off,ground=*2,share=off): the build's settings, under the source's.
+    # --ladder is the older name of the same option
+    words = o["settings"] or o["ladder"]
+    if words is True:
+        raise FlowError("route --settings SETTING,... (fkcore.settingwords: far off, count 2, "
+                        "ground weight 2, share off, accept far)")
     try:
-        build_rungs = rungsmod.parse(str(o["ladder"] or ""))
+        build_rungs = wordsmod.parse(str(words or ""))
     except ValueError as e:
-        raise FlowError(f"route --ladder: {e}") from None
+        raise FlowError(f"route --settings: {e}") from None
     if o["try"]:
         return _route_try(ctx, str(o["try"]))
     if o["compile"]:
@@ -1463,19 +1471,20 @@ def s_route(ctx, args):
                 pinned.pop(net, None)
                 again[net] = "unrouted by you (fk unroute)"
         recs, said = _source_holds(flat, recs)
-        # W15: the ladders of this factory, and the nets whose route was laid under another
-        # (a fresh build reads no earlier route, and still the designer's own ladder lines)
-        lads = _ladders(flat, recs if not ctx.fresh else rekey.records(
+        # W15: the settings of this factory, and the nets whose route was laid under others
+        # (a fresh build reads no earlier route, and still the designer's own lines)
+        lads = _net_settings(flat, recs if not ctx.fresh else rekey.records(
             design.read_all(ctx.out, factory), ctx.renames.get(factory)), build_rungs, factory,
             lines)
-        ladctx = route.RouteCtx(ladders=dict(lads))
+        ctx.net_settings[factory] = lads
+        ladctx = route.RouteCtx(net_settings=dict(lads))
         def used(net, flat=flat, ladctx=ladctx):
-            return rungsmod.used(flat, net, ladctx.ladder_of(net))
+            return wordsmod.used(flat, net, ladctx.settings_of(net))
         for net in sorted(pinned):
             rec = recs.get(net)
-            if rungsmod.relaid(flat, net, ladctx.ladder_of(net), rec["used"] if rec else ""):
+            if wordsmod.relaid(flat, net, ladctx.settings_of(net), rec["used"] if rec else ""):
                 pinned.pop(net)
-                again[net] = ("its ladder changed (laid under: "
+                again[net] = ("its settings changed (laid under: "
                               f"{(rec['used'] if rec else '') or 'the default'}; now: "
                               f"{used(net) or 'the default'})")
         lay, held, held_lines = _held_nets(ctx, flat, lay, recs)
@@ -1623,7 +1632,7 @@ def s_route(ctx, args):
                                    keep={n for n in pinned if not _inside(n, changed)}
                                    if keep else (),
                                    stale={n: w for n, w in stale_kept.items() if n in pinned},
-                                   regions=regions, costs=costs, manual=yours, ladders=lads)
+                                   regions=regions, costs=costs, manual=yours, net_settings=lads)
         finally:
             route.PROGRESS = saved
             design.clear_now(ctx.out, factory)
@@ -1654,7 +1663,7 @@ def s_route(ctx, args):
                                 standing=_frame_standing(ctx, factory, lay.size),
                                 pinned_hand=not availmod.is_any(ctx.hand_requested),
                                 hand_size=_hands(ctx, {})[:2], seeds={net: mine},
-                                regions=regions, costs=costs, ladders=lads,
+                                regions=regions, costs=costs, net_settings=lads,
                                 only=("net", [net]))
             line = next((k for k, ln in enumerate(r.lines)
                          if ln.startswith(("FAILED", "kept")) and ln.split()[1] == f"{net}:"),
@@ -1706,7 +1715,7 @@ def s_route(ctx, args):
                                     standing=_frame_standing(ctx, factory, lay.size),
                                     pinned_hand=not availmod.is_any(ctx.hand_requested),
                                     hand_size=_hands(ctx, {})[:2], regions=regions,
-                                    costs=costs, ladders=lads, only=("net", [net]))
+                                    costs=costs, net_settings=lads, only=("net", [net]))
                 if net in r2.failed:
                     if at is not None:
                         r.lines[at] = (f"{head} its ask rose from {was:.2f} to {now:.2f}/s and "
@@ -1802,7 +1811,7 @@ def _route_compile(ctx, module, hand_word, costs=None, ladder=()):
                                blocked=_frame_blocked(ctx, factory, lay.size),
                                standing=_frame_standing(ctx, factory, lay.size),
                                skip=[n for n in flat.nets if n not in inside], store=store,
-                               costs=costs, ladders=rungsmod.resolve(flat, ladder))
+                               costs=costs, net_settings=wordsmod.resolve(flat, ladder))
         took = time.time() - began
         for path in mine:
             c = r.compiled.get(path)
@@ -2237,52 +2246,6 @@ def s_tier(ctx, args):
                         models=_models(ctx), note=note, tables=ctx.asks)
     ctx.layouts.update(got.layouts)
     return got.lines, got.checks
-
-
-def s_climb(ctx, args):
-    """5.0.2 (Rory 12-08: settings first, the climb a thing the designer turns on): the belts and
-    hands a build may use are its settings (``route --hand``, ``hands --allow``, ``tier
-    --allow``, a net's ``ladder`` words); this step is the optional search on top of them. For
-    every unit of every factory with nets the judge calls short, ``fkcore.climb`` tries each of
-    ``--rungs`` (default ``tier``: the unit's belts chosen again with ``--allow`` belts, default
-    ``yellow,red,blue``; ``route``: its short nets laid again under ``--ladder`` words, default
-    ``climb.LADDER``) and keeps a try only where fewer of the unit's nets are short. Held,
-    manual and seeded nets are never laid again. Without this line nothing is climbed past the
-    router's own rung 1 (the hands)."""
-    from . import climb as climbmod
-    o = _opts(args, allow=",".join(climbmod.TIERS), rungs="tier", ladder=climbmod.LADDER,
-              hand="auto", bulk_hand="auto")
-    allow = tuple(t.strip() for t in str(o["allow"]).split(",") if t.strip())
-    stepsmod.check_tier("minimize", allow)
-    rungs_ = tuple(r.strip() for r in str(o["rungs"]).split(",") if r.strip())
-    bad = [r for r in rungs_ if r not in climbmod.RUNGS]
-    if bad:
-        raise FlowError(f"climb --rungs: no rung {', '.join(bad)} (the rungs are "
-                        f"{', '.join(climbmod.RUNGS)})")
-    hand, bulk, note = _hands(ctx, o)
-    force = stepsmod.Force(hand, bulk, note=note)
-    lines, before, after = [], 0, 0
-    for factory, flat in ctx.flats.items():
-        lay = ctx.layouts.get(factory)
-        if lay is None:
-            continue
-        table = ctx.asks.get(factory) or stepsmod.asks(flat, ctx.cat)
-        keep = {n for n, r in design.read_all(ctx.out, factory).items()
-                if r.get("status") in ("held", "manual", "seeded")}
-        units = [""] + [u for u in route.unit_order(flat, lay) if u]
-        for unit in units:
-            if not climbmod.unit_nets(flat, lay, unit):
-                continue
-            c = climbmod.climb(flat, lay, ctx.cat, unit, table=table, force=force, rungs_=rungs_,
-                               ladder=o["ladder"], tier_allow=allow, keep=keep)
-            before += len(c.before)
-            after += len(c.after)
-            lay = c.layout
-            lines += [f"{factory}: {ln}" for ln in c.lines]
-        ctx.layouts[factory] = lay
-    lines.insert(0, f"climb {','.join(rungs_)} (belts {','.join(allow)}): {before} short nets "
-                    f"-> {after}")
-    return lines, []
 
 
 def _trim(o, step):
@@ -2946,13 +2909,13 @@ STEPS = {
     "read_surface": s_read_surface, "read_terrain": s_read_terrain, "run_models": s_run_models,
     "elaborate": s_elaborate, "size": s_size, "asks": s_asks, "report_rates": s_report_rates,
     "place": s_place, "judge": s_judge, "seed": s_seed, "unroute": s_unroute, "hold": s_hold,
-    "route": s_route, "hands": s_hands, "tier": s_tier, "climb": s_climb,
+    "route": s_route, "hands": s_hands, "tier": s_tier,
     "cover_power": s_cover_power, "cover_robots": s_cover_robots, "floorplan": s_floorplan,
     "report_checks": s_report_checks, "report_bom": s_report_bom, "write_layout": s_write_layout,
     "diff": s_diff, "apply": s_apply, "stop_on": s_stop_on,
 }
 _SOURCE = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "stop_on")
-_LAYOUT = ("place", "route", "hands", "tier", "climb", "cover_power", "cover_robots")
+_LAYOUT = ("place", "route", "hands", "tier", "cover_power", "cover_robots")
 #: the steps a `later:` section may not hold: they lay out, write or paste
 _NOT_LATER = tuple(s for s in _SOURCE if s != "stop_on") + _LAYOUT + (
     "floorplan", "write_layout", "diff", "apply")

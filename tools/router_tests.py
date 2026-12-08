@@ -93,8 +93,7 @@ ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_
                 "test_stack*", "test_split_lanes", "test_bob_inserters", "test_circuit_stack",
                 "test_template_frames", "test_state_leaks", "test_patch_ends",
                 "test_sink_side", "test_driver_side", "test_drill_cells", "test_unitroute",
-                "test_unit_hosts", "test_flowcut", "test_ladder",
-                "test_ladder_words",
+                "test_unit_hosts", "test_flowcut", "test_settings_words",
                 # (review 12-07: modules that route and judge, which went red with the 5.0
                 # branch while the suite was green: balancer nets, circuits on routed hands)
                 "test_balance", "test_circuits"]
@@ -180,9 +179,9 @@ AREA_MODULES = {
     "ground": ["test_route_guard", "test_route_cost"],
     "promote": ["test_route_promote", "test_route_guard"],
     "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace",
-              "test_flowcut", "test_ladder"],
+              "test_flowcut"],
     "flow": ["test_router_keep", "test_route_keep_2074", "test_lane_growth", "test_pair_leak",
-             "test_net_contract", "test_direct_share", "test_burner_row", "test_ladder_words"],
+             "test_net_contract", "test_direct_share", "test_burner_row", "test_settings_words"],
 }
 
 

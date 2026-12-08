@@ -1,5 +1,5 @@
 {
- "note": "SPEC C6 (Rory 12-07): the corpus is routed in rounds of increasing effort; a design passes at the first round that meets its asks. Each round's keys apply only where the checked-out toolkit takes them: route keywords by route_layout's signature (main: m2m), ladder by route_layout(ladders=) (the router branch). Proposed by the lead 12-07; change here, not in code. 12-08: each round is a whole build as fkcore/default_build.py runs it (route, hands, tier, power, then the judge), not the route step alone; hands and tier per round below.",
+ "note": "SPEC C6 (Rory 12-07): the corpus is routed in rounds of increasing effort; a design passes at the first round that meets its asks. Each round's keys apply only where the checked-out toolkit takes them: route keywords by route_layout's signature (main: m2m), ladder by route_layout(ladders=) (the router branch). Proposed by the lead 12-07; change here, not in code. 12-08: each round is a whole build as fkcore/default_build.py runs it (route, hands, tier, power, then the judge), not the route step alone; hands and tier per round below. 12-08 (Rory): the router no longer climbs, so a round is its settings: the hands and belts it allows. The ladder keys (lanes, branch, ground auto, width, tier, effort) went with the climb; a round's `ladder` may be the words of route --settings.",
  "rounds": [
   {
    "n": 1,
@@ -18,16 +18,9 @@
   },
   {
    "n": 2,
-   "name": "lanes and branch",
-   "route": {
-    "m2m": true
-   },
-   "ladder": {
-    "lanes": "auto",
-    "branch": "auto",
-    "ground": "auto",
-    "effort": 5
-   },
+   "name": "red belts, every hand",
+   "route": {},
+   "ladder": null,
    "hands": {
     "mode": "minimize",
     "allow": [
@@ -46,17 +39,9 @@
   },
   {
    "n": 3,
-   "name": "+ width",
-   "route": {
-    "m2m": true
-   },
-   "ladder": {
-    "lanes": "auto",
-    "branch": "auto",
-    "ground": "auto",
-    "width": "auto",
-    "effort": 8
-   },
+   "name": "+ blue belts",
+   "route": {},
+   "ladder": null,
    "hands": {
     "mode": "minimize",
     "allow": [
@@ -76,19 +61,9 @@
   },
   {
    "n": 4,
-   "name": "everything on",
-   "route": {
-    "m2m": true
-   },
-   "ladder": {
-    "lanes": "auto",
-    "branch": "auto",
-    "ground": "auto",
-    "width": "auto",
-    "tier": "auto",
-    "share": "auto",
-    "effort": 8
-   },
+   "name": "everything at its best",
+   "route": {},
+   "ladder": null,
    "hands": {
     "mode": "maximize",
     "allow": [

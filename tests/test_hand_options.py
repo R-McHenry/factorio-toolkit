@@ -13,7 +13,7 @@ import unittest
 from collections import Counter
 from unittest import mock
 
-from fkcore import avail, connect, expand, handopts, ladder, lang, route, supply
+from fkcore import avail, connect, expand, handopts, routesettings, lang, route, supply
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
 
@@ -76,9 +76,9 @@ def routed(src, rate, settings=None, **kw):
                    "t.fk")
     flat = elaborate(f, dict(f.modules), CAT, "t")
     lay, _notes = expand.expand_factory(flat, CAT)
-    # 5.0 step 7: the hand settings are the build ladder's ``hands`` (``route_layout(ladders=)``)
+    # 5.0 step 7: the hand settings are the build ladder's ``hands`` (``route_layout(net_settings=)``)
     if settings is not None:
-        kw["ladders"] = {"": ladder.Ladder(hands=settings)}
+        kw["net_settings"] = {"": routesettings.NetSettings(hands=settings)}
     return flat, route.route_layout(flat, lay, CAT, **kw)
 
 
@@ -167,7 +167,7 @@ class ExtremesTest(_Fresh):
         # expected failure until the finish's W13, kept for the ladder's first rung: the lay
         # as it is since the unit's negotiation meets it, with no option forced). What is
         # left short is the chest's end, four near tiles in plain inserters, and the unit
-        # judge says that is the design's (tests/test_ladder.py: the pinned hand's bound).
+        # judge says that is the design's (the pinned hand's bound).
         # Test round 2: at 15/s a leg at a time drifted to 8 plain + 5 long (12.86/s), the
         # plain hands' belts on the far row the long hands needed; the search's last retry
         # lays towards the cheapest option (1 plain + 12 long) and meets it

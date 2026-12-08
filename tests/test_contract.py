@@ -194,9 +194,10 @@ class EachStepReportsItsTime(unittest.TestCase):
         self.assertGreaterEqual(len(timed), len(ran))
 
 
-class OnlyTheFirstRungByDefault(unittest.TestCase):
-    """SPEC P2: only the first rung, the inserters at an end, is tried automatically. On this
-    router the rungs are build steps: the default build runs ``hands`` and asks for no other."""
+class NothingEscalatesByDefault(unittest.TestCase):
+    """SPEC P2 (12-08): the router lays under the settings written and nothing escalates on its
+    own; the hands and belt tiers a build may use are its steps' settings. The default build
+    sizes its hands (``hands minimize``) and allows yellow belts, and writes no other setting."""
 
     def test_the_default_build_raises_hands_and_nothing_else(self):
         rec = Recorder()
@@ -205,10 +206,10 @@ class OnlyTheFirstRungByDefault(unittest.TestCase):
         text = json.dumps(rec.calls, default=str)
         self.assertIn("hands", calls)
         self.assertIn("minimize", json.dumps(calls["hands"], default=str))
-        # the route starts at the lowest hand and no rung is asked of it
+        # the route starts at the lowest hand and no other setting is written
         route = json.dumps(calls["route"], default=str)
         self.assertIn("any", route)
-        for word in ("width", "branch", "ground", "lanes", "accept", "ladder"):
+        for word in ("width", "branch", "ground", "lanes", "accept", "ladder", "settings"):
             self.assertNotIn(word, route)
         # the belt tier is not raised: yellow is all the tier step may lay
         self.assertIn("yellow", json.dumps(calls["tier"], default=str))

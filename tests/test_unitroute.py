@@ -14,7 +14,7 @@ from unittest import mock
 from fkcore import connect, expand, fkp as fkpmod, lang, route, unitroute
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
-from fkcore.ladder import Choice, Ladder
+from fkcore.routesettings import Choice, NetSettings
 
 CAT = Catalog.load()
 
@@ -538,13 +538,13 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(rec["key"])
 
     def test_ground_off_negotiates_nothing_and_keys_apart(self):
-        off = {"": Ladder(ground=Choice("off"))}
+        off = {"": NetSettings(ground=Choice("off"))}
         with mock.patch.object(unitroute, "negotiate", side_effect=AssertionError("negotiated")):
-            r = route.route_layout(*placed(CROSSING), CAT, ladders=off)
+            r = route.route_layout(*placed(CROSSING), CAT, net_settings=off)
         self.assertFalse(r.failed, r.lines)
         self.assertEqual(r.pressure, {})
         self.assertEqual(route.route_ctx(CAT).key_part(""), ())
-        self.assertTrue(route.route_ctx(CAT, ladders=off).key_part(""))
+        self.assertTrue(route.route_ctx(CAT, net_settings=off).key_part(""))
 
     def test_one_net_with_ground_off_is_left_out_of_the_negotiation(self):
         orders = []
@@ -555,7 +555,7 @@ class BuildTest(unittest.TestCase):
             return real(state, order, *a, **kw)
         with mock.patch.object(unitroute, "negotiate", spy):
             r = route.route_layout(*placed(CROSSING), CAT,
-                                   ladders={"": Ladder(), "cu": Ladder(ground=Choice("off"))})
+                                   net_settings={"": NetSettings(), "cu": NetSettings(ground=Choice("off"))})
         self.assertFalse(r.failed, r.lines)
         self.assertEqual(len(orders), 1)
         self.assertNotIn("cu", orders[0])
@@ -594,9 +594,9 @@ class BuildTest(unittest.TestCase):
 
     def test_both_ways_route_and_connect_every_net(self):
         from fkcore import connect
-        for ladders in (None, {"": Ladder(ground=Choice("off"))}):
+        for ladders in (None, {"": NetSettings(ground=Choice("off"))}):
             flat, lay = placed(CROSSING)
-            r = route.route_layout(flat, lay, CAT, ladders=ladders)
+            r = route.route_layout(flat, lay, CAT, net_settings=ladders)
             self.assertFalse(r.failed, r.lines)
             rep = connect.connect(r.layout, CAT, connect.endpoints(flat), route._ports(flat))
             self.assertEqual({n: x.status for n, x in rep.nets.items()},

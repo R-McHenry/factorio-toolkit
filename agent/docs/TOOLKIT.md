@@ -432,22 +432,21 @@ tweak it; leave `apply` out while you design.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
   `--downgrade`).
-- **Belts and inserters are settings you choose for each build.** Say what this build may use,
-  from what you have researched and in stock:
+- **Belts and inserters are settings you choose for each build.** The router lays every net
+  under exactly what is set; nothing upgrades on its own. Say what this build may use, from what
+  you have researched and in stock:
   - `route --hand fast-inserter` (or `any`) sets the hand the router lays;
   - `hands minimize --allow inserter,fast-inserter` sets the types the hands step may raise to;
   - `tier minimize --allow yellow,red` sets the belts.
 
-  `minimize` still takes the cheapest of what you allow that carries each figure. One net or
-  module can be allowed more: a `ladder` line in its source (`ladder fe: tier red` lets the
-  router take that net up to red belts where it is short) or the net's own words (`width 2`). The template allows yellow belts only. Allow more when the verdict says
-  `short` and you have them.
-- `climb` (optional, after `tier`): a search past those settings for the units the judge would
-  call short. It chooses their belts again from `--allow yellow,red,blue` (the default), and
-  with `--rungs tier,route` lays their short nets again under wider router settings. It keeps a
-  try only where fewer of the unit's nets are short, and never relays a held, manual or seeded
-  net. It costs a judge per unit. Use it when you don't know what a build needs; when you do,
-  set it above instead. In a `.py` build it is `b.climb(allow="yellow,red")`.
+  `minimize` still takes the cheapest of what you allow that carries each figure. The template
+  allows yellow belts only: allow more when the verdict says `short` and you have them. A net's
+  width is its own line's `width N`. For one net or module, a `settings` line in its source sets
+  the router's hand choices: `settings fe: far off` (no long-handed inserters), `count 2` (that
+  many hands at an end), `fast-inserter only`, `ground off` (laid once, without negotiating
+  ground with the unit's other nets), `share off` (never rides another net's belt). `accept
+  NAME` says a shortfall there is your choice: the judge reads it as `limited by setting`, not
+  as the router's. `route --settings "..."` sets the same for the whole build.
 - `judge` grades every route against the ask table and gives the build one verdict line, in
   `out\judge.txt` after a line for each factory, before the checks it raised:
   `verdict: complete (15 nets: every net connected, nothing leaking, every ask met)`, or
@@ -455,7 +454,8 @@ tweak it; leave `apply` out while you design.
   Each net that is short has a line saying why, in one of three classes. `design-bound` is said
   only when a stated bound proves it: the net's drivers supply less than a consumer asks, a
   port is narrower than its figure, or a pipe run needs a pump. `limited by setting` is said
-  when the build capped the toolkit's effort (`route --hand inserter` names one hand).
+  when the build capped the toolkit's effort (`route --hand inserter` names one hand), or a
+  net's own settings turned something off or accepted it (`far off`, `accepted: count`).
   `unresolved` is every other shortfall, and blames neither side: `net cable: unresolved:
   circ/m0 gets 1.2/s of 3/s copper-cable` is a hand or lane you can raise, a faster belt
   (`tier --allow yellow,red`: the judge is not told the tier setting, so a yellow lane that
