@@ -583,8 +583,12 @@ def _search(w, net, starts, pipes, ports, reach, limit, bans, hmap=None, heads=N
                         heapq.heappush(heap, (ng + _PER_TILE * hmap.get(n, 0), ng, ns))
             if ex or d != hd:
                 continue                          # a jump starts straight on
-            if (t in first or t in w.reserve) and not (entry and (t, hd) in began):
-                continue                          # and off a machine tile
+            # and off a machine tile; with pair ends, a start tile is a pair's entry, its open
+            # side on its machine (puchain's acid: a belt's undergrounds either side of the
+            # port tile and a belt under it left no pipe a way out)
+            if (t in first or t in w.reserve) and not (
+                    (t, hd) in began and (entry or (relaxed and g == 0.0))):
+                continue
             for k in range(2, reach + 1):
                 n = (t[0] + dx * k, t[1] + dy * k)
                 if not w.inside(n):
