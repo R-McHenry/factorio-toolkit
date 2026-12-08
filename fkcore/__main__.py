@@ -2571,6 +2571,21 @@ def _render(lay, cat):
     return compose.render(compose.compose(surface, {lay.name: lay}, cat), cat, (0, 0, w, h))
 
 
+#: 5.0.1 (exp10): what argparse takes for a negative number, not an option: a coordinate list too
+#: (``fk inspect -19,4,-3,14``, ``fk own . -40,-12,-20,0``), as well as -3 and -.5
+_NEGATIVE = re.compile(r"^-\d+(\.\d+)?(,-?\d+(\.\d+)?)*$|^-\d*\.\d+$")
+
+
+def _coords_not_options(parser):
+    """Every parser and subparser reads a word like ``-19,4,-3,14`` as a value (argparse's own
+    rule knows only ``-3`` and ``-.5``; no option of fkcore looks like a number)."""
+    parser._negative_number_matcher = _NEGATIVE
+    for act in parser._actions:
+        if isinstance(act, argparse._SubParsersAction):
+            for p in set(act.choices.values()):
+                _coords_not_options(p)
+
+
 def _glue(argv):
     """argparse reads ``--area -320,-288,256,288`` as two options: glue a coordinate list that
     starts with a minus to its flag (``--area=-320,...``)."""
@@ -3444,6 +3459,7 @@ def main(argv=None):
     cl.add_argument("--all-mods", action="store_true",
                     help="learn: every building a mod adds (not base)")
     cl.add_argument("--dry", action="store_true", help="learn: say what it read, write nothing")
+    _coords_not_options(ap)
     a = ap.parse_args(_glue(sys.argv[1:] if argv is None else list(argv)))
     if a.cmd == "stage":
         from . import stage
