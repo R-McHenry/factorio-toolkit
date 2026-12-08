@@ -313,7 +313,26 @@ class SeveralDriversTest(unittest.TestCase):
         r = route.route_layout(flat, lay, CAT)
         self.assertEqual(r.failed, {})
         direct = {l.split()[1].rstrip(":") for l in r.lines if l.endswith("(direct insertion)")}
-        self.assertEqual(set(flat.nets) - direct, {"fe", "cu", "products"})
+        # PLAN-ROUTER "Added 12-07 (Rory): no mall rule": the makers are sized from the chest's
+        # rate like any machine, so fe feeds row B from both faces, and its branch to the south
+        # face takes the one-tile gap between cb and kb (fe 94 + kbo 6 carriers, where fe with
+        # kbo's hand in the gap is 115 + 1: step 4, the unit's negotiation keeps the cheaper).
+        # A link between makers is one inserter unless another net's belt holds the gap between
+        # its two machines, and then it is still met
+        belted = set(flat.nets) - direct - {"fe", "cu", "products"}
+        self.assertLessEqual(len(belted), 1, belted)
+        short = {l.split()[1].split(":")[0] for l in r.lines if l.startswith("short")}
+        for n in belted:
+            (drv, _i), = flat.nets[n].drivers
+            (con, _j), = flat.nets[n].consumers
+            a, b = (fkp.tiles_of(CAT, lay.entities[k]) for k in (drv, con))
+            near = {(x + dx, y + dy) for x, y in a for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+            gap = {(x + dx, y + dy) for x, y in b for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+            gap &= near
+            held = {e.owner for e in r.layout.entities.values() if e.owner.startswith("~")
+                    and e.owner != f"~{n}" and "belt" in e.name and fkp.tiles_of(CAT, e) & gap}
+            self.assertTrue(held, n)
+            self.assertNotIn(n, short)
         chests = [e for e in lay.entities.values() if e.name.endswith("-chest")]
         self.assertEqual(sorted(e.name for e in chests),
                          ["passive-provider-chest", "requester-chest", "requester-chest"])
