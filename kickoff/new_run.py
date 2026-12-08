@@ -53,6 +53,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -68,6 +69,61 @@ def _archive(sha, dest, paths=("fkcore",)):
                          stdout=subprocess.PIPE, check=True).stdout
     with tarfile.open(fileobj=io.BytesIO(tar)) as t:
         t.extractall(dest, filter="data")
+
+
+#: this platform's build of the Rust router kernel, at this tree's root (tools/native_build.py)
+KERNEL_FILE = "fkroute.pyd" if os.name == "nt" else "fkroute.so"
+
+
+def kernel_wanted(sha):
+    """The fkroute version the toolkit at SHA's lane search is written for (``KERNEL`` in its
+    fkcore/lanesearch.py), or None for a toolkit that names none."""
+    got = subprocess.run(["git", "-C", ROOT, "show", f"{sha}:fkcore/lanesearch.py"],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                         encoding="utf-8")
+    m = re.search(r'^KERNEL = "([^"]+)"', got.stdout, re.M) if got.returncode == 0 else None
+    return m.group(1) if m else None
+
+
+def kernel_version(path):
+    """The ``__version__`` of the fkroute built at PATH, read in a child Python that sees only
+    PATH's folder (not a stale fkroute pip left in site-packages); None if it does not load."""
+    code = ("import sys; sys.path.insert(0, sys.argv[1]); import fkroute; "
+            "print(fkroute.__file__); print(fkroute.__version__)")
+    got = subprocess.run([sys.executable, "-I", "-c", code, os.path.dirname(os.path.abspath(path))],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    lines = got.stdout.splitlines()
+    if got.returncode or len(lines) != 2 or os.path.normcase(os.path.abspath(lines[0])) != \
+            os.path.normcase(os.path.abspath(path)):
+        return None
+    return lines[1]
+
+
+def kernel_for(sha, kernel=True):
+    """The kernel file a run at SHA takes into its .toolkit, checked before anything is written.
+    5.0's lane search raises KernelMismatch on any fkroute but the one it names, and a run's
+    .toolkit is a git archive with no kernel (it is built, not tracked), so without one here the
+    run's first route finds pip's old fkroute and stops. -> the path, or None when SHA names no
+    kernel or ``kernel`` is False (the legs then run in Python only with FK_NATIVE=0)."""
+    want = kernel_wanted(sha)
+    if not want or not kernel:
+        return None
+    path = os.path.join(ROOT, KERNEL_FILE)
+    have = kernel_version(path) if os.path.exists(path) else None
+    if have != want:
+        raise SystemExit(
+            f"kickoff: the toolkit at {sha} routes with fkroute {want}, and {path} is "
+            f"{'missing' if not os.path.exists(path) else have or 'not loadable'}. Check out {sha}, "
+            f"run 'python tools/native_build.py' and try again (or pass --no-kernel: the run's "
+            f"routes then stop on KernelMismatch unless FK_NATIVE=0 runs them in Python)")
+    return path
+
+
+def ship_kernel(path, toolkit):
+    """Copy the kernel ``kernel_for`` found into a run's .toolkit, beside fkcore (fk puts
+    .toolkit first on PYTHONPATH, ahead of site-packages)."""
+    if path:
+        shutil.copy(path, os.path.join(toolkit, os.path.basename(path)))
 
 
 #: what launch.ps1 sends: a preflight that reaches the game (stats: a free read) and the first turn
@@ -142,7 +198,7 @@ Git Bash.
 
 def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
          host_root="/home/computah/factorio/v1-runs", local=None, player="deepseek", notes=None,
-         workers=None, worker_model="inherit", effort="", pack=None, instance="live"):
+         workers=None, worker_model="inherit", effort="", pack=None, instance="live", kernel=True):
     if os.path.exists(run) and os.listdir(run):
         raise SystemExit(f"new_run: {run} exists and is not empty")
     if workers not in (None, "claude"):
@@ -151,6 +207,7 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
         raise SystemExit("new_run: workers are Claude Code subagents: they need --player claude")
     sha = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", sha], stdout=subprocess.PIPE,
                          check=True, text=True).stdout.strip()
+    kernel_path = kernel_for(sha, kernel)
     src = os.path.join(run, ".kit")
     _archive(sha, src, ("agent", "kickoff/template")
              + ((f"kickoff/template-{pack}",) if pack else ())
@@ -179,6 +236,7 @@ def make(run, prompt="core-v1", sha="HEAD", host="computah-ct",
     shutil.copy(os.path.join(agent, "fk.py"), os.path.join(run, "bin", "fk.py"))
     shutil.copy(os.path.join(agent, "bin", "fk.cmd"), os.path.join(run, "bin", "fk.cmd"))
     _archive(sha, os.path.join(run, ".toolkit"))
+    ship_kernel(kernel_path, os.path.join(run, ".toolkit"))
     shutil.copytree(os.path.join(src, "kickoff", "template", "game"), os.path.join(run, "game"),
                     ignore=shutil.ignore_patterns("out"))
     if pack:   # the pack's overlay (kickoff/template-PACK): its game files over the template's
@@ -251,6 +309,8 @@ def main(argv=None):
                     help="the workers' model: inherit (the lead's), sonnet, opus or a model id")
     ap.add_argument("--effort", default="", help="the Claude player's --effort (low, medium, high, ...)")
     ap.add_argument("--pack", help="a mod pack: kickoff/template-PACK over the template (seablock)")
+    ap.add_argument("--no-kernel", action="store_true",
+                    help="make the run without the built router kernel (its routes then need FK_NATIVE=0)")
     ap.add_argument("--instance", default="live", choices=("live", "sb"),
                     help="the server: factorio.service (live) or the Sea Block test server (sb)")
     a = ap.parse_args(argv)
@@ -262,7 +322,8 @@ def main(argv=None):
                  "FK_SCRIPT_OUTPUT": a.script_output}
     cfg = make(a.run, prompt, a.sha, a.host, a.host_root, local, a.player, a.notes, workers,
                a.worker_model, a.effort, **({"pack": a.pack} if a.pack else {}),
-               **({"instance": a.instance} if a.instance != "live" else {}))
+               **({"instance": a.instance} if a.instance != "live" else {}),
+               **({"kernel": False} if a.no_kernel else {}))
     print(json.dumps(cfg, indent=1))
     return 0
 

@@ -28,7 +28,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -114,7 +113,10 @@ def join(url, name, run, contact="", key_file=None, area=None, sha="HEAD", log=p
         if not key_file:
             log(f"join: your key is {key} (keep it: the gateway shows it once)")
         raise
+    # the kernel is optional here (building it needs cargo); one that is built must be the one
+    # the toolkit names, or the run's routes stop on KernelMismatch
     cfg = new_run.make(run, prompt="commons-v1", sha=sha,
+                       kernel=os.path.exists(os.path.join(new_run.ROOT, new_run.KERNEL_FILE)),
                        local={"FK_LINK": "gateway", "FK_GATEWAY": url,
                               "FK_GATEWAY_KEY_FILE": KEY_FILE})
     path = os.path.join(run, KEY_FILE)
@@ -125,11 +127,6 @@ def join(url, name, run, contact="", key_file=None, area=None, sha="HEAD", log=p
     except OSError:
         pass
     shape_game(os.path.join(run, "game"), area)
-    for kernel in ("fkroute.so", "fkroute.pyd"):         # this clone's own router kernel, if built
-        src = os.path.join(new_run.ROOT, kernel)
-        if os.path.exists(src):
-            shutil.copy(src, os.path.join(run, ".toolkit", kernel))
-            log(f"join: the native router kernel ({kernel}) goes with the run")
     if area is not None:
         commons.claim("main", list(area), url=url, key=key)
         log(f"join: plot main claimed at {area[0]},{area[1]},{area[2]},{area[3]}")

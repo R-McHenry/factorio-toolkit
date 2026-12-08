@@ -57,7 +57,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-from new_run import CLAUDE, LAUNCH, LEAD_FIRST, LOOP, write_worker  # noqa: E402
+from new_run import CLAUDE, LAUNCH, LEAD_FIRST, LOOP, kernel_for, ship_kernel, write_worker  # noqa: E402
 
 REPLACED = (".toolkit", "bin", "docs", "AGENTS.md", "CLAUDE.md", "launch.json")
 
@@ -207,7 +207,7 @@ def _pole(text):
     return "".join(lines) if changed else None
 
 
-def upgrade(run, sha, dry=False):
+def upgrade(run, sha, dry=False, kernel=True):
     cfg_path = os.path.join(run, "run.json")
     with open(cfg_path, encoding="utf-8") as fh:
         cfg = json.load(fh)
@@ -268,6 +268,9 @@ def upgrade(run, sha, dry=False):
     routing = not os.path.exists(os.path.join(run, "game", "routing.fk"))
     if routing:
         plan.append("  game/routing.fk: the template's routing pieces (the run has none)")
+    kernel_path = kernel_for(sha, kernel)   # before anything moves: a stale kernel stops here
+    if kernel_path:
+        plan.append(f"  .toolkit/{os.path.basename(kernel_path)}: the router kernel this toolkit names")
     plan.append(f"  run.json: toolkit_sha {sha}, host_toolkit /home/computah/factorio/fk-v5-{sha}")
     if dry:
         return plan
@@ -290,6 +293,7 @@ def upgrade(run, sha, dry=False):
     agent = os.path.join(src, "agent")
     os.makedirs(os.path.join(run, ".toolkit"))
     shutil.copytree(os.path.join(src, "fkcore"), os.path.join(run, ".toolkit", "fkcore"))
+    ship_kernel(kernel_path, os.path.join(run, ".toolkit"))
     if claude:
         for name in LOOP:
             shutil.copy(os.path.join(src, "kickoff", name), os.path.join(run, ".toolkit", name))
@@ -384,8 +388,10 @@ def main(argv=None):
     ap.add_argument("run")
     ap.add_argument("--sha", required=True)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--no-kernel", action="store_true",
+                    help="upgrade without the built router kernel (the run's routes then need FK_NATIVE=0)")
     a = ap.parse_args(argv)
-    print("\n".join(upgrade(a.run, a.sha, a.dry)))
+    print("\n".join(upgrade(a.run, a.sha, a.dry, kernel=not a.no_kernel)))
     if not a.dry:
         print(TELL)
     return 0
