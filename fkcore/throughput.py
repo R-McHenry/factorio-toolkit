@@ -608,9 +608,14 @@ def _reach(edges, starts, forward=True):
     return seen
 
 
-def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=None):
+def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=None,
+               want=(True, True, True, True), keep=None):
     """Every item's flows. ``memo``: {(caps_on, item): (inputs, outcome)} from the rounds
-    before; an item whose sources, sinks and capacities did not change is not solved again."""
+    before; an item whose sources, sinks and capacities did not change is not solved again.
+    ``want``: which of the tables (flow, edge, ate, left) to make, the rest come back empty;
+    ``keep``: a list that gets each item's (item, nodes, admitted, edge flows), to make the
+    flow tables from later (``_flow_tables``) the same as here."""
+    w_flow, w_edge, w_ate, w_left = want
     flow, edge, ate, left = {}, {}, {}, {}
     worst, most = 0.0, 0
     for item, prep in preps.items():
@@ -647,20 +652,39 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
                 prep, sup, dem, cap, ecap, rounds, tol, prio=caps_on, start=start, state=state)
             if memo is not None:
                 memo[key] = (inputs, (nodes, got, off, eat, lft, n, res), state["end"])
+        if keep is not None:
+            keep.append((item, nodes, got, off))
+        if w_flow:
+            for v, x in zip(nodes, got):
+                if x > EPS:
+                    flow.setdefault(v, {})[item] = x
+        if w_edge:
+            for k, x in off.items():
+                if x > EPS:
+                    edge.setdefault(k, {})[item] = x
+        if w_ate:
+            for v, x in zip(nodes, eat):
+                if x > EPS:
+                    ate.setdefault(v, {})[item] = x
+        if w_left:
+            for v, x in zip(nodes, lft):
+                if x > EPS:
+                    left.setdefault(v, {})[item] = x
+        worst, most = max(worst, res), max(most, n)
+    return flow, edge, ate, left, most, worst
+
+
+def _flow_tables(kept):
+    """The flow and edge tables of a ``_solve_all`` from its ``keep`` list, made as it would."""
+    flow, edge = {}, {}
+    for item, nodes, got, off in kept:
         for v, x in zip(nodes, got):
             if x > EPS:
                 flow.setdefault(v, {})[item] = x
         for k, x in off.items():
             if x > EPS:
                 edge.setdefault(k, {})[item] = x
-        for v, x in zip(nodes, eat):
-            if x > EPS:
-                ate.setdefault(v, {})[item] = x
-        for v, x in zip(nodes, lft):
-            if x > EPS:
-                left.setdefault(v, {})[item] = x
-        worst, most = max(worst, res), max(most, n)
-    return flow, edge, ate, left, most, worst
+    return flow, edge
 
 
 def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, outer=80,
@@ -720,7 +744,7 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
         return v
 
     done, settled, moved, most, memo = 0, not machines, 0.0, 0, {}
-    back_order = None
+    back_order = kept = None
     until = time.monotonic() + (BUDGET if budget is None else budget)
     for done in range(1, outer + 1):
         sup = {v: dict(t) for v, t in supply.items()}
@@ -733,9 +757,13 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
             for item, r in mach.makes.items():
                 offered[(m, item)] = r * potential(m, (m, "out", item))
                 sup.setdefault(m, {})[item] = sup.get(m, {}).get(item, 0.0) + offered[(m, item)]
+        # what each round reads: the required flows (for the shares), and with capacities what
+        # the machines took and left; the flows with capacities only once, from the last round
+        # (5.0: each round made all eight tables)
+        alone = required_only and not machines
         req, req_edge, _a, _l, n0, _r = _solve_all(lg, preps, sup, dem, False, {}, rounds, tol,
-                                                   memo)
-        if required_only and not machines:
+                                                   memo, want=(True, True, alone, alone))
+        if alone:
             flow, edge, ate, left, n, res = req, req_edge, _a, _l, n0, _r
             most = n0
             break
@@ -743,8 +771,10 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
             back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
                           for v in reversed(order)]
         shares = _shares(lg, order, req, req_edge, sup, dem, back_order)
+        kept = []
         flow, edge, ate, left, n, res = _solve_all(lg, preps, sup, dem, True, shares, rounds, tol,
-                                                   memo)
+                                                   memo, want=(False, False, True, True),
+                                                   keep=kept)
         most = max(most, n0, n)
         if not machines:
             break
@@ -784,6 +814,8 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
             break
         if time.monotonic() > until:
             break
+    if kept is not None:
+        flow, edge = _flow_tables(kept)
     util = {m: max(0.0, min([1.0] + [grant[(m, s, i)] for s, rows in
                                      (("in", mach.needs), ("out", mach.makes)) for i in rows]))
             for m, mach in machines.items()}
