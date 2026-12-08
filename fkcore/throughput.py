@@ -608,9 +608,14 @@ def _reach(edges, starts, forward=True):
     return seen
 
 
-def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=None):
+def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=None,
+               want=(True, True, True, True), keep=None):
     """Every item's flows. ``memo``: {(caps_on, item): (inputs, outcome)} from the rounds
-    before; an item whose sources, sinks and capacities did not change is not solved again."""
+    before; an item whose sources, sinks and capacities did not change is not solved again.
+    ``want``: which of the tables (flow, edge, ate, left) to make, the rest come back empty;
+    ``keep``: a list that gets each item's (item, nodes, admitted, edge flows), to make the
+    flow tables from later (``_flow_tables``) the same as here."""
+    w_flow, w_edge, w_ate, w_left = want
     flow, edge, ate, left = {}, {}, {}, {}
     worst, most = 0.0, 0
     for item, prep in preps.items():
@@ -647,20 +652,39 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
                 prep, sup, dem, cap, ecap, rounds, tol, prio=caps_on, start=start, state=state)
             if memo is not None:
                 memo[key] = (inputs, (nodes, got, off, eat, lft, n, res), state["end"])
+        if keep is not None:
+            keep.append((item, nodes, got, off))
+        if w_flow:
+            for v, x in zip(nodes, got):
+                if x > EPS:
+                    flow.setdefault(v, {})[item] = x
+        if w_edge:
+            for k, x in off.items():
+                if x > EPS:
+                    edge.setdefault(k, {})[item] = x
+        if w_ate:
+            for v, x in zip(nodes, eat):
+                if x > EPS:
+                    ate.setdefault(v, {})[item] = x
+        if w_left:
+            for v, x in zip(nodes, lft):
+                if x > EPS:
+                    left.setdefault(v, {})[item] = x
+        worst, most = max(worst, res), max(most, n)
+    return flow, edge, ate, left, most, worst
+
+
+def _flow_tables(kept):
+    """The flow and edge tables of a ``_solve_all`` from its ``keep`` list, made as it would."""
+    flow, edge = {}, {}
+    for item, nodes, got, off in kept:
         for v, x in zip(nodes, got):
             if x > EPS:
                 flow.setdefault(v, {})[item] = x
         for k, x in off.items():
             if x > EPS:
                 edge.setdefault(k, {})[item] = x
-        for v, x in zip(nodes, eat):
-            if x > EPS:
-                ate.setdefault(v, {})[item] = x
-        for v, x in zip(nodes, lft):
-            if x > EPS:
-                left.setdefault(v, {})[item] = x
-        worst, most = max(worst, res), max(most, n)
-    return flow, edge, ate, left, most, worst
+    return flow, edge
 
 
 def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, outer=80,
@@ -720,7 +744,7 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
         return v
 
     done, settled, moved, most, memo = 0, not machines, 0.0, 0, {}
-    back_order = None
+    back_order = kept = None
     until = time.monotonic() + (BUDGET if budget is None else budget)
     for done in range(1, outer + 1):
         sup = {v: dict(t) for v, t in supply.items()}
@@ -733,18 +757,23 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
             for item, r in mach.makes.items():
                 offered[(m, item)] = r * potential(m, (m, "out", item))
                 sup.setdefault(m, {})[item] = sup.get(m, {}).get(item, 0.0) + offered[(m, item)]
+        # what each round reads: the required flows (for the shares), and with capacities what
+        # the machines took and left; the flows with capacities only once, from the last round
+        # (5.0: each round made all eight tables)
+        alone = required_only and not machines
         req, req_edge, _a, _l, n0, _r = _solve_all(lg, preps, sup, dem, False, {}, rounds, tol,
-                                                   memo)
-        if required_only and not machines:
+                                                   memo, want=(True, True, alone, alone))
+        if alone:
             flow, edge, ate, left, n, res = req, req_edge, _a, _l, n0, _r
             most = n0
             break
         if back_order is None:
-            back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
-                          for v in reversed(order)]
+            back_order = _shares_static(lg, order)
         shares = _shares(lg, order, req, req_edge, sup, dem, back_order)
+        kept = []
         flow, edge, ate, left, n, res = _solve_all(lg, preps, sup, dem, True, shares, rounds, tol,
-                                                   memo)
+                                                   memo, want=(False, False, True, True),
+                                                   keep=kept)
         most = max(most, n0, n)
         if not machines:
             break
@@ -784,6 +813,8 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
             break
         if time.monotonic() > until:
             break
+    if kept is not None:
+        flow, edge = _flow_tables(kept)
     util = {m: max(0.0, min([1.0] + [grant[(m, s, i)] for s, rows in
                                      (("in", mach.needs), ("out", mach.makes)) for i in rows]))
             for m, mach in machines.items()}
@@ -793,6 +824,17 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
                   done, settled, moved, dict(grant))
 
 
+def _shares_static(lg, order):
+    """What ``_shares`` reads of the graph, the same every outer round: [(node, capacity, its one
+    output's node or None, its outputs' nodes)] in reverse topological order, and each node's
+    place in ``order``."""
+    rows = []
+    for v in reversed(order):
+        dsts = tuple(e.dst for e in lg.out.get(v, ()))
+        rows.append((v, lg.nodes[v].cap, dsts[0] if len(dsts) == 1 else None, dsts))
+    return rows, {v: i for i, v in enumerate(order)}
+
+
 def _shares(lg, order, req, req_edge, sup, dem, back_order=None):
     """{node: {item: share of its capacity}} where several items cross a node. Where they meet (a
     node with several inputs, or a source of its own), each gets what the node would admit of the
@@ -800,21 +842,30 @@ def _shares(lg, order, req, req_edge, sup, dem, back_order=None):
     then drops; evenly within a rank) within what the node can pass on: its capacity, or less when
     what lies after it carries less. Down a lane, a node fed by one input keeps the shares of the
     node before it. A limit of this first version: the joint solve of several items is next."""
-    # ``back_order``: [(node, capacity, its outputs' nodes)] in reverse topological order, the
-    # same every outer round (5.0: made once per solve); min written out as a comparison
+    # ``back_order``: ``_shares_static``, the same every outer round (5.0: made once per
+    # solve); min written out as a comparison, and a sum of one output as 0 + it (which
+    # sum([it]) is, to the bit)
     if back_order is None:
-        back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
-                      for v in reversed(order)]
+        back_order = _shares_static(lg, order)
+    rows, at = back_order
     can = {}
     get = can.get
-    for v, c, dsts in back_order:
-        dv = dem.get(v)
-        w = (sum(dv.values()) if dv else 0) + sum([get(x, INF) for x in dsts])
+    dget = dem.get
+    for v, c, one, dsts in rows:
+        dv = dget(v)
+        if one is not None:
+            t = 0 + get(one, INF)
+        elif dsts:
+            t = sum([get(x, INF) for x in dsts])
+        else:
+            t = 0
+        w = (sum(dv.values()) if dv else 0) + t
         can[v] = w if w < c else c
     out = {}
-    for v in order:
-        items = req.get(v, {})
-        if len(items) < 2 or lg.nodes[v].cap == INF:    # a machine: its items don't share
+    # the nodes where several items meet, in topological order (the others are passed over)
+    for v in sorted([v for v, items in req.items() if len(items) >= 2], key=at.__getitem__):
+        items = req[v]
+        if lg.nodes[v].cap == INF:                      # a machine: its items don't share
             continue
         ins = [e for e in lg.inn.get(v, ()) if req_edge.get((e.src, v))]
         up = out.get(ins[0].src) if len(ins) == 1 and not sup.get(v) else None
