@@ -4296,3 +4296,81 @@ early-mall or hourglass are negotiation[1], closed in aee63d2, and empirical[5],
   holds the router to what it does today.
 - The module times went over the 60 s guide: test_route_orders alone is 41 s, and it is the
   failing test's module.
+
+## Fixes after test round 1: Route step, unit hosts and unit legs: reports and results not as expected
+
+Commits 18a3819 (router: growth over a holed route), 0168993 (tests). ROUTER and KERNEL as they
+were (the change is in the growth of a committed route, which no compiled store entry holds).
+
+**Reproduced on 0074b82:** four of six, alone and in their modules, native and `FK_NATIVE=0`.
+Bisected over a detached worktree copy, `FK_NATIVE=0`:
+
+| test | on 0074b82 | red since | what moved it |
+|---|---|---|---|
+| unit_hosts BuildTest host laid again | fails | d8c9fee range (12b8eb9) | taps in rising over: the growth branches the host off upstream of where copper boards |
+| unit_hosts RideTest chest refuses the ride | fails (8 not > 8) | f652a77 | target 3: long hands at both of copper's ends, 8 belts between them |
+| net_contract RepairFrameTest | errors (IndexError) | f652a77 | the same: m/e is two long hands and two belts, the test took the 5th tile |
+| net_contract PlantedKeptTest route step | fails | 2cbbc24 | no mall rule: gear's route now runs through red's port belt and enters ins.in2's from a side |
+| unit_hosts OctoberBarTest mall-shared | passes | - | not reproduced |
+| unitroute BuildTest leg ends where its hand picks | passes | - | not reproduced |
+
+The last two pass on 0074b82 alone, in their modules (test_unit_hosts 18 OK 46 s, test_unitroute
+36 OK 28 s) and with `FK_NATIVE=0`. Both fail at 4e48419 (before the kernel merge), where the
+`fkroute` that loads in a tree with no `fkroute.pyd` of its own is site-packages' 0.2.0; ccc7773
+refuses that one now (KernelMismatch). The round's run of them was on an older commit or kernel;
+nothing in the code to fix. No review_findings.json finding is about these six tests.
+
+**PlantedKeptTest: the router was wrong (fixed).** gear (redgreen) goes driver -> red's port belt
+(16..29,34, joined from the side) -> on from its end -> undergrounds -> u5 -> b21 -> ... -> the
+port belts of belts.in2 and ins.in2, each joined from a side (52,21 S onto 52,22; 59,21 S onto
+59,22). The test takes out b21. Two things kept the growth from mending one belt:
+
+- `_fragments` met a goal only where the piece's last belt is the goal tile, heading in. The
+  piece past the hole ends by side-loading the ends' own port belts, so no goal: no piece. Now a
+  piece also meets a goal whose own belt run, as it stands on the ground (`_end_runs`: from the
+  tile past the goal, transport belts of the net), its last belt feeds, not head-on.
+- With the piece found, the search still said "cannot reach": the belts the driver feeds up to
+  the hole (b7..u5) are fed through red's port belt, which is not in the standing tree, so they
+  stood apart from it. The run they hang off joins the standing tree (lent: lifted from the
+  search's ground, and taken back out of what the growth returns), and the end that run is of is
+  met where the tree stands, so the search leaves it.
+
+Both halves are needed (the first alone: still 80 belts). **New special case:** the lent run (a
+run of another unit's belt standing in a net's tree for the growth's search). It is the same
+fact the first search had as a host; the Standing has no word for a ride, so the run stands in.
+
+**The other three: tests re-based (the router is right).**
+
+- RideTest (PLAN-ROUTER step 2, the inserter as a priced move; target 3): copper still lays its
+  own belt and rides nothing (`shared` none, `rides` {}). The `> 8` counted short hands' 12
+  belts. It now asserts the belt of its own runs the whole way from the first hand's drop to the
+  last hand's pickup (as many belts as tiles), more than a ride's two, all `cu_`.
+- RepairFrameTest: the faulted tile is the middle belt of m/e, not `sorted(tiles)[4]`.
+- BuildTest host laid again (PLAN-ROUTER step 3): with the chest at 4,3 the box's branch is a
+  splitter at ~fe_/b3, upstream of where copper boards (6,5): fe_ is patched, cu_ kept, 2 of 2
+  connected, 0 SPILL, for box at 12,7, 16,7, 20,7, 22,7 and 14,3. That is now its own test
+  (`test_a_host_grown_ahead_of_its_rider_keeps_it`). The host-laid-again test puts the copper
+  chest at 1,3: copper boards at fe_'s first belts, no branch point is free of it, fe_ is laid
+  again ("stale fe_: routed again ... a new branch off it would carry cu_") and cu_ follows
+  ("routed again ... once fe_ is laid again"). With the rider-follow loop in `_standing` cut
+  (`gone = {}`) it fails ("kept cu_" while fe_ moved), so it still tests what it was for.
+
+**Numbers** (before = 0074b82, after = 0168993):
+
+| | before | after |
+|---|---|---|
+| the six tests | 4 failing (3 F, 1 E), 2 passing | 0 failing |
+| PlantedKeptTest gear | 80 belts + 8 ug laid, 44 taken up, 7 of 52 kept | 1 belt laid, 52 of 52 kept |
+| tests.test_net_contract | 1 failing, 1 error | 43 OK (1 expected failure), 136 s |
+| tests.test_unit_hosts | 2 failing | 19 OK (one new), 46 s |
+| tests.test_unitroute | OK | OK, 28 s |
+| route_bench --short | 20/20, 14/20 full rate, 6 design-bound roots, 0 router-bound | the same |
+
+**Left, and why.**
+
+- The module runs went over the 60 s guide (test_net_contract alone is 136 s); only the failing
+  tests' modules were run, as asked. Other growth tests (test_lane_growth, the inc batch) were
+  not run here: the test stage runs them.
+- A growth whose standing tree went through another unit's belt and on (the lent run) is handled
+  for a piece past a hole; a new end grown from a tree like that (no hole) still sees the part
+  past the unit's belt as apart from its tree. Not measured; the same lent run would serve it.
