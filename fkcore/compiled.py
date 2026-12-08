@@ -159,8 +159,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: (``route._cut_feeds_own``); a refused leg is searched again from each start with its own tile
 #: shut (``_leg_clear``); 5.0-w16.24 (test round 1, hand options): the negotiation compares what
 #: a net leaves short by the machines short and then what they lack in items/s (``route._lack``),
-#: not the count alone
-ROUTER = "5.0-w16.24"
+#: not the count alone; 5.0-w16.25 (test round 2, hand options): a machine the both-rows retry
+#: still leaves short is searched once more laid towards its cheapest option
+#: (``route._lane_job``)
+ROUTER = "5.0-w16.25"
 
 
 def store_dir(out):

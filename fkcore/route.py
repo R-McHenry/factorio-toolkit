@@ -1595,7 +1595,9 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     The search runs once in the common case. More searches are the same job with a
     ``lanejob.Delta``: for a machine left short by short
     hands first (the hand settings' far row "last") whose options hold long hands, both rows
-    priced in one search; each is kept where the ends lack less. (The finish, W5: the machine's
+    priced in one search, and where that too leaves it short, the same laid towards its
+    cheapest option (``Delta.forced``; test round 2); each is kept where the ends lack less.
+    (The finish, W5: the machine's
     cheapest options forced one at a time after that are gone: an option's hands are counted
     against the edge tiles they share, ``handopts.room_of``, so the list holds no set the
     perimeter cannot take; one option forced is the ladder's rung, ``lanejob.Delta.forced``.)
@@ -1642,18 +1644,28 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
         return lanejob.run(grid, vs, ctx, limit, hosts=hosts or (), accept=accept)
 
     def far_short(v, res):
-        return res is not None and any(isinstance(k, int) and v.job.goals[k].far_types()
-                                       for t in res.trees.values() for k in t.short)
+        return [v.job.goals[k] for t in (res.trees.values() if res is not None else ())
+                for k in t.short if isinstance(k, int) and v.job.goals[k].far_types()]
     v, res, got = once(base)
-    if v is not None and hset.far.mode == "last" and base.far_last is None \
-            and far_short(v, res):
+    if hset.far.mode == "last" and base.far_last is None:
         # short hands first left a machine short where a set with long hands is among its
         # options: once more with both rows priced in one search ("auto"), kept where the
-        # ends lack less
-        d2 = _replace(base, far_last=False)
-        v2, res2, got2 = once(d2)
-        if v2 is not None and lanejob.lacks(v2, res2) < lanejob.lacks(v, res):
-            v, res, got = v2, res2, got2
+        # ends lack less. Where that too leaves such a machine short, once more laid
+        # towards its cheapest option from its first hand (test round 2: a leg at a time
+        # towards whichever option gets a hand drifted to a set of short hands whose belts
+        # took the far row the rest's long hands needed, 12.86 of 15/s on a 3x3 where the
+        # cheapest option, 1 plain + 12 long, fits)
+        for cheapest in (False, True):
+            short = far_short(v, res) if v is not None else []
+            if not short:
+                break
+            forced = dict(base.forced)
+            if cheapest:
+                forced.update((g.name, g.options_all[0]) for g in short
+                              if g.name not in forced and getattr(g, "options_all", None))
+            v2, res2, got2 = once(_replace(base, far_last=False, forced=forced))
+            if v2 is not None and lanejob.lacks(v2, res2) < lanejob.lacks(v, res):
+                v, res, got = v2, res2, got2
     if v is None:
         return None, got
     lj = v.job

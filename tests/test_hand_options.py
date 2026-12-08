@@ -163,7 +163,10 @@ class ExtremesTest(_Fresh):
         # expected failure until the finish's W13, kept for the ladder's first rung: the lay
         # as it is since the unit's negotiation meets it, with no option forced). What is
         # left short is the chest's end, four near tiles in plain inserters, and the unit
-        # judge says that is the design's (tests/test_ladder.py: the pinned hand's bound)
+        # judge says that is the design's (tests/test_ladder.py: the pinned hand's bound).
+        # Test round 2: at 15/s a leg at a time drifted to 8 plain + 5 long (12.86/s), the
+        # plain hands' belts on the far row the long hands needed; the search's last retry
+        # lays towards the cheapest option (1 plain + 12 long) and meets it
         for rate, flow in ((0.24, 12.0), (0.3, 15.0)):
             _flat, r = routed(ONE, rate, hand="inserter")
             got = hands_on(r, "a/m0", "~st")
