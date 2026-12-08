@@ -1867,7 +1867,7 @@
   {
    "end": "bay_pmbay/out",
    "item": "productivity-module",
-   "asked": 2.2,
+   "asked": 2.037,
    "got": 1.511111111111111,
    "connected": true,
    "oracle_end": "bay_pmbay/out"
@@ -1931,5 +1931,5 @@
  "metered_drivers": [],
  "passed": false,
  "layout_sha256": "cf08fbb877cb25ad6ccc0d6b73de3f20abea9e92cc804b9d40388cb64a791bac",
- "date": "2026-12-08T00:34:35"
+ "date": "2026-12-08T01:04:44"
 }

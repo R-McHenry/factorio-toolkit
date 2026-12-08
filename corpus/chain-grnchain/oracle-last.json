@@ -467,7 +467,7 @@
   {
    "end": "grnchain/grn",
    "item": "logistic-science-pack",
-   "asked": 8.3333,
+   "asked": 7.513,
    "got": 7.338888888888889,
    "connected": true,
    "oracle_end": "grnchain/grn"
@@ -953,7 +953,7 @@
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
- "passed": false,
+ "passed": true,
  "layout_sha256": "2685ea5739c6a937e1ceeafc056026807ab4007507996e96632b219368796acc",
- "date": "2026-12-08T00:37:36"
+ "date": "2026-12-08T01:05:22"
 }

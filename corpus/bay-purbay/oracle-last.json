@@ -1651,7 +1651,7 @@
   {
    "end": "bay_purbay/out_a",
    "item": "production-science-pack",
-   "asked": 2.0833,
+   "asked": 1.7855,
    "got": 1.1166666666666665,
    "connected": true,
    "oracle_end": "bay_purbay/out_a"
@@ -1659,7 +1659,7 @@
   {
    "end": "bay_purbay/out_b",
    "item": "production-science-pack",
-   "asked": 2.0833,
+   "asked": 1.7855,
    "got": 1.1166666666666665,
    "connected": true,
    "oracle_end": "bay_purbay/out_b"
@@ -1707,5 +1707,5 @@
  "metered_drivers": [],
  "passed": false,
  "layout_sha256": "6f8750c1ab84cb25be3e27d50cec447ce2067359e25538091a11b1e48758bf5c",
- "date": "2026-12-08T00:35:31"
+ "date": "2026-12-08T01:05:23"
 }

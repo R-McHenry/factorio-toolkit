@@ -4,30 +4,30 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: utility-science-pack, 16.6667/s. MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 YELLOW bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.3333 rounded).
+Product: utility-science-pack, 12.879/s. **Lowered from the plan's 16.6667/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 YELLOW bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.3333 rounded). This design's 28 last machines make 12.879/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.71) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 23.93 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('utility-science-pack', 16.6667/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: low-density-structure, processing-unit, flying-robot-frame. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('utility-science-pack', 12.879/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: low-density-structure, processing-unit, flying-robot-frame. Raw inputs:
 
-- flying-robot-frame: 4.4803/s
-- low-density-structure: 13.4409/s
-- processing-unit: 8.9606/s
+- flying-robot-frame: 3.4621/s
+- low-density-structure: 10.3863/s
+- processing-unit: 6.9242/s
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| bay_yelbay/out_a | consumer | utility-science-pack | 8.3333 | 16.6667 x 0.5 |
-| bay_yelbay/out_b | consumer | utility-science-pack | 8.3333 | 16.6667 x 0.5 |
-| bay_yelbay/h_low_density_structure | driver | low-density-structure | 13.4409 | the plan's 13.4409/s |
-| bay_yelbay/h_processing_unit | driver | processing-unit | 8.9606 | the plan's 8.9606/s |
-| bay_yelbay/b_rf_in | driver | flying-robot-frame | 4.4803 | the plan's 4.4803/s |
+| bay_yelbay/out_a | consumer | utility-science-pack | 6.4395 | 12.879 x 0.5 |
+| bay_yelbay/out_b | consumer | utility-science-pack | 6.4395 | 12.879 x 0.5 |
+| bay_yelbay/h_low_density_structure | driver | low-density-structure | 10.3863 | the plan's 10.3863/s |
+| bay_yelbay/h_processing_unit | driver | processing-unit | 6.9242 | the plan's 6.9242/s |
+| bay_yelbay/b_rf_in | driver | flying-robot-frame | 3.4621 | the plan's 3.4621/s |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port out_a : out utility-science-pack rate=8.3333/s @s31
-port out_b : out utility-science-pack rate=8.3333/s @s26
-port h_low_density_structure : in low-density-structure rate=13.4409/s @e84
-port h_processing_unit : in processing-unit rate=8.9606/s @e88
-port b_rf_in : in flying-robot-frame rate=4.4803/s @s1
+port out_a : out utility-science-pack rate=6.4395/s @s31
+port out_b : out utility-science-pack rate=6.4395/s @s26
+port h_low_density_structure : in low-density-structure rate=10.3863/s @e84
+port h_processing_unit : in processing-unit rate=6.9242/s @e88
+port b_rf_in : in flying-robot-frame rate=3.4621/s @s1
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

@@ -451,7 +451,7 @@
   {
    "end": "redmod/r_a",
    "item": "advanced-circuit",
-   "asked": 2.5201,
+   "asked": 2.52,
    "got": 2.522222222222222,
    "connected": true,
    "oracle_end": "redmod/r_a"
@@ -459,7 +459,7 @@
   {
    "end": "redmod/r_b",
    "item": "advanced-circuit",
-   "asked": 2.5201,
+   "asked": 2.1128,
    "got": 2.077777777777778,
    "connected": true,
    "oracle_end": "redmod/r_b"
@@ -873,7 +873,7 @@
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
- "passed": false,
+ "passed": true,
  "layout_sha256": "2f0b38ee00268d546e1644b6806e3ecaa2ee2ac450a2cfc6600cd70eb829323a",
- "date": "2026-12-08T00:39:32"
+ "date": "2026-12-08T01:05:47"
 }

@@ -4,39 +4,39 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: production-science-pack, 4.1667/s. MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 4 PURPLE bay(s): 4.1667/s a bay, 2.0833/s on each of its two chain belts (out_a, out_b); section 3 has no pack target for a purple chain.
+Product: production-science-pack, 3.571/s. **Lowered from the plan's 4.1667/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 4 PURPLE bay(s): 4.1667/s a bay, 2.0833/s on each of its two chain belts (out_a, out_b); section 3 has no pack target for a purple chain. This design's 8 last machines make 3.571/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.50) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 5.98 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('production-science-pack', 4.1667/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: electric-furnace, productivity-module. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('production-science-pack', 3.571/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: electric-furnace, productivity-module. Raw inputs:
 
-- electric-furnace: 1.1201/s
-- iron-ore: 73.0179/s
-- productivity-module: 1.1201/s
-- stone: 16.8012/s
+- electric-furnace: 0.9599/s
+- iron-ore: 62.5788/s
+- productivity-module: 0.9599/s
+- stone: 14.3992/s
 
 - plan note: rail: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| bay_purbay/out_a | consumer | production-science-pack | 2.0833 | 4.1667 x 0.5 |
-| bay_purbay/out_b | consumer | production-science-pack | 2.0833 | 4.1667 x 0.5 |
-| bay_purbay/s0n | driver | iron-ore | 36.509 | the plan's 73.0179/s x 0.5 |
-| bay_purbay/s0s | driver | iron-ore | 36.509 | the plan's 73.0179/s x 0.5 |
-| bay_purbay/s1n | driver | stone | 8.4006 | the plan's 16.8012/s x 0.5 |
-| bay_purbay/s1s | driver | stone | 8.4006 | the plan's 16.8012/s x 0.5 |
-| bay_purbay/h_electric_furnace | driver | electric-furnace | 1.1201 | the plan's 1.1201/s |
-| bay_purbay/h_productivity_module | driver | productivity-module | 1.1201 | the plan's 1.1201/s |
+| bay_purbay/out_a | consumer | production-science-pack | 1.7855 | 3.571 x 0.5 |
+| bay_purbay/out_b | consumer | production-science-pack | 1.7855 | 3.571 x 0.5 |
+| bay_purbay/s0n | driver | iron-ore | 31.2894 | the plan's 62.5788/s x 0.5 |
+| bay_purbay/s0s | driver | iron-ore | 31.2894 | the plan's 62.5788/s x 0.5 |
+| bay_purbay/s1n | driver | stone | 7.1996 | the plan's 14.3992/s x 0.5 |
+| bay_purbay/s1s | driver | stone | 7.1996 | the plan's 14.3992/s x 0.5 |
+| bay_purbay/h_electric_furnace | driver | electric-furnace | 0.9599 | the plan's 0.9599/s |
+| bay_purbay/h_productivity_module | driver | productivity-module | 0.9599 | the plan's 0.9599/s |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port out_a : out production-science-pack rate=2.0833/s @s103
-port out_b : out production-science-pack rate=2.0833/s @s99
-port s0n : in iron-ore rate=36.509/s @w4
-port s0s : in iron-ore rate=36.509/s @w68
-port s1n : in stone rate=8.4006/s @w6
-port s1s : in stone rate=8.4006/s @w70
-port h_electric_furnace : in electric-furnace rate=1.1201/s @e84
-port h_productivity_module : in productivity-module rate=1.1201/s @e88
+port out_a : out production-science-pack rate=1.7855/s @s103
+port out_b : out production-science-pack rate=1.7855/s @s99
+port s0n : in iron-ore rate=31.2894/s @w4
+port s0s : in iron-ore rate=31.2894/s @w68
+port s1n : in stone rate=7.1996/s @w6
+port s1s : in stone rate=7.1996/s @w70
+port h_electric_furnace : in electric-furnace rate=0.9599/s @e84
+port h_productivity_module : in productivity-module rate=0.9599/s @e88
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

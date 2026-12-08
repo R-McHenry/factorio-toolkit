@@ -4,45 +4,45 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: electric-furnace, 2.2/s. MEGABASE-PLAN.md section 1's table: EF 2.2/s a bay (to the hub).
+Product: electric-furnace, 0.95/s. **Lowered from the plan's 2.2/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md section 1's table: EF 2.2/s a bay (to the hub). This design's 2 last machines make 0.95/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 1..1 (mean 1.00) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 2.48 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('electric-furnace', 2.2/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: petroleum-gas. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('electric-furnace', 0.95/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: petroleum-gas. Raw inputs:
 
-- coal: 7.5178/s
-- copper-ore: 28.2287/s
-- iron-ore: 100.4663/s
-- petroleum-gas: 150.3554/s
-- stone: 39.2857/s
+- coal: 3.2463/s
+- copper-ore: 12.1896/s
+- iron-ore: 43.3832/s
+- petroleum-gas: 64.9262/s
+- stone: 16.9643/s
 
 - plan note: electric-furnace: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 - plan note: oil: petroleum-gas is a raw input here, its refineries and crude oil not planned
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| bay_efbay/out | consumer | electric-furnace | 2.2 | 2.2 |
-| bay_efbay/s0n | driver | coal | 3.7589 | the plan's 7.5178/s x 0.5 |
-| bay_efbay/s0s | driver | coal | 3.7589 | the plan's 7.5178/s x 0.5 |
-| bay_efbay/s1n | driver | copper-ore | 14.1143 | the plan's 28.2287/s x 0.5 |
-| bay_efbay/s1s | driver | copper-ore | 14.1143 | the plan's 28.2287/s x 0.5 |
-| bay_efbay/s2n | driver | iron-ore | 50.2332 | the plan's 100.4663/s x 0.5 |
-| bay_efbay/s2s | driver | iron-ore | 50.2332 | the plan's 100.4663/s x 0.5 |
-| bay_efbay/s3n | driver | stone | 19.6429 | the plan's 39.2857/s x 0.5 |
-| bay_efbay/s3s | driver | stone | 19.6429 | the plan's 39.2857/s x 0.5 |
-| bay_efbay/f_gas_in | driver | petroleum-gas | 150.355 | the plan's 150.3554/s |
+| bay_efbay/out | consumer | electric-furnace | 0.95 | 0.95 |
+| bay_efbay/s0n | driver | coal | 1.6232 | the plan's 3.2463/s x 0.5 |
+| bay_efbay/s0s | driver | coal | 1.6232 | the plan's 3.2463/s x 0.5 |
+| bay_efbay/s1n | driver | copper-ore | 6.0948 | the plan's 12.1896/s x 0.5 |
+| bay_efbay/s1s | driver | copper-ore | 6.0948 | the plan's 12.1896/s x 0.5 |
+| bay_efbay/s2n | driver | iron-ore | 21.6916 | the plan's 43.3832/s x 0.5 |
+| bay_efbay/s2s | driver | iron-ore | 21.6916 | the plan's 43.3832/s x 0.5 |
+| bay_efbay/s3n | driver | stone | 8.4821 | the plan's 16.9643/s x 0.5 |
+| bay_efbay/s3s | driver | stone | 8.4821 | the plan's 16.9643/s x 0.5 |
+| bay_efbay/f_gas_in | driver | petroleum-gas | 64.9262 | the plan's 64.9262/s |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port out : out electric-furnace rate=2.2/s @e40
-port s0n : in coal rate=3.7589/s @w4
-port s0s : in coal rate=3.7589/s @w68
-port s1n : in copper-ore rate=14.1143/s @w6
-port s1s : in copper-ore rate=14.1143/s @w70
-port s2n : in iron-ore rate=50.2332/s @w8
-port s2s : in iron-ore rate=50.2332/s @w72
-port s3n : in stone rate=19.6429/s @w10
-port s3s : in stone rate=19.6429/s @w74
-port f_gas_in : in petroleum-gas rate=150.355/s @e96
+port out : out electric-furnace rate=0.95/s @e40
+port s0n : in coal rate=1.6232/s @w4
+port s0s : in coal rate=1.6232/s @w68
+port s1n : in copper-ore rate=6.0948/s @w6
+port s1s : in copper-ore rate=6.0948/s @w70
+port s2n : in iron-ore rate=21.6916/s @w8
+port s2s : in iron-ore rate=21.6916/s @w72
+port s3n : in stone rate=8.4821/s @w10
+port s3s : in stone rate=8.4821/s @w74
+port f_gas_in : in petroleum-gas rate=64.9262/s @e96
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.
