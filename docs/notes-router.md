@@ -198,3 +198,40 @@ So the table changed the figures of supply-bound designs and left the corpus whe
 committed layouts of these entries (main's router) stand at 0.63-0.94 of the same asks; this
 router is under them on every one, and fails a fluid net (lube) on the two rf entries, which is
 where its seconds go (25-69 s a round against 1-12 for the rest).
+
+## 2026-12-08: a stack's through lanes, the walled-in fluid port, main to 9341a29
+
+**The stack cell's through port (`f59940c`).** The previous session left `routed._through_lanes`
+(a stack cell's through in-port is a node on the one lane the cells before it drop on) and the
+lanes asked through each own port in the compile key (`route._asks_part`, in lanes of the
+slowest belt), uncommitted. Kept: route step alone (the corpus tool before main's whole-build
+rounds), bay-efbay round 4 went judge 0.34 -> 0.66, oracle 0.36 -> 0.71 of 0.95; neither half
+alone moved it. No layout of the 55 golden cases moved; stack twins split into more searched
+cells (belt-switch: 5 stored keys -> 14). As a whole build (hands and tier maximize after the
+route) efbay reads 0.73 judge, 0.72 oracle, as at `9f3d61e`: the hands step already made up what
+the route step's own hands lacked.
+
+**The walled-in fluid port (`2a17685`).** chain-puchain's `acid` failed here and not on main:
+pu/0's `a_in` connection tile (129, 37) was free, with `redc`'s underground pair (127 -> 130) on
+its row either side and `redc`'s belt on the row under it. No pipe-to-ground jump started on a
+connection tile (`fluid_route._search`), so no pipe left it. In the pass with pair ends (tried
+only when the plain search finds nothing) a start tile may now begin a jump straight away from
+its machine: a pipe-to-ground there, its open side on the machine. That also routes `lube` on
+chain-rfchain and bay-rfbay. Round 1 of puchain: 78.6 s -> 35.9 s (the fluid pass stopped
+retrying).
+
+**puchain is met in the game once its filter is set.** With acid routed, the judge and the
+oracle still read `chips` 0.00 of 2.25. The judge's 0 is its known gap through a chest (the
+admitted lab layout reads 0.00 judge, 2.25 oracle). The oracle's: `set pick.in:
+filter=processing-unit` is applied by the circuit step, which the corpus round (route, hands,
+tier, power) does not run, so `~puchain/done/i0` has no filter (the lab layout has it). The
+round-4 layout with that one attribute added: oracle met (8 windows, settled). Every router's
+corpus round loses a design's `set` lines this way.
+
+**S5's whole-route seed** (`tests.test_words`) passes here: a net seeded with every piece of its
+route routes and lays the same places. The held-route quote reads the net's own count (this
+router lays `gear` in 53 carriers, main's 69).
+
+**Suite at `3f6aeea`** (main `9341a29` merged): 260 modules, 3,252 tests, 8 red: the 7 quotes and
+`test_background`'s build-of-its-own test, which passes alone (load). `router_tests.py --full`:
+890 of 890, 79 s.

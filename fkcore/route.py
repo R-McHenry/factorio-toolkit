@@ -4658,6 +4658,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     patch = {n: ents for n, ents in (patch or {}).items() if n in js and n not in have}
     todo = [n for n in js if n not in have and n not in patch and js[n].skip is None
             and not js[n].fluid]
+    # SPEC U1: a sealed unit's hull is what this route lays of it (``settle_hull``, as each unit
+    # lands), read by every frame reader of this Flat from here on; until a unit lands, its
+    # claim. out/frames.json is written afterwards as a record and not read
+    hres = hullmod.bind(flat)
+    hres.built = {}
     frames = set()
     owned = {}                                   # instance path -> its frame's tiles
     owned_rect = {}                              # instance path -> its frame (x0, y0, x1, y1)
@@ -6161,6 +6166,32 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                     if v is not None and v != u and v in sealed:
                         part.feeds[back] = feeds_of(v).get(back, {})
 
+    def settle_hull(u):
+        """SPEC U1: unit ``u`` has landed: its hull is what stands of it now
+        (``hull.laid_hull``), and the nets after it (its parent's) keep out of that, not of its
+        claim. A unit with a failed net keeps its claim."""
+        if not u or u not in sealed or u not in owned \
+                or any(n in failed for n in own_all.get(u, ())):
+            return
+        own = hullmod.laid_hull(flat, lay, cat, u, ents, sealed)
+        if own is None or not own:
+            return
+        hres.built[u] = own
+        shape = frame_shape_of(flat, lay, u, cat)
+        old, mine = owned[u], shape.tiles()
+        owned[u] = mine
+        owned_rect[u] = shape.box
+        if shape.is_box:
+            owned_shape.pop(u, None)
+        else:
+            owned_shape[u] = shape
+        frames.update(mine)
+        for t in old - mine:
+            bx, by = t[0] // 64, t[1] // 64
+            if not any(t in owned[p] for p in rect_at.get((bx, by), ()) if p != u):
+                frames.discard(t)
+        frames_of_unit.clear()
+
     levels = {}                                      # PLAN-ORGANIC D5: unit -> what it searched
     for u in units:
         mine = list(nets_of.get(u, ()))              # the belt nets laid this run
@@ -6284,6 +6315,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                     cinfo[u]["from"] = "store" if src == "the compiled store" else f"twin {src}"
                     for net in lay_now:
                         landed(net, 0.0)
+                    settle_hull(u)
                     continue
         if ckey is not None and not lay_now:
             # 3.1.4: nothing of it is laid this run: its routes stand, and it is compiled as it
@@ -6291,6 +6323,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             twins.setdefault(ckey, u)
             compiled[u] = ckey
             cinfo[u]["from"] = "standing"
+            settle_hull(u)
             continue
         t_level = time.monotonic()
         ring_cache.clear()
@@ -6366,6 +6399,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             twins.setdefault(ckey, u)
             compiled[u] = ckey
             cinfo[u]["from"] = "routed"
+        settle_hull(u)
     added, failed, how, rib_lines = dict(added), dict(failed), dict(how), dict(rlines)
     new = base.copy()
     for gone, _new, _text in swaps:
