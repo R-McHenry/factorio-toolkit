@@ -20,7 +20,7 @@
    "end": "c2",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.3981481481481481,
+   "got": 1.3935185185185184,
    "connected": true,
    "oracle_end": "c2/c0"
   },
@@ -44,7 +44,7 @@
    "end": "c5",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.3981481481481481,
+   "got": 1.4027777777777777,
    "connected": true,
    "oracle_end": "c5/c0"
   },
@@ -52,7 +52,7 @@
    "end": "c6",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.3981481481481481,
+   "got": 1.4027777777777777,
    "connected": true,
    "oracle_end": "c6/c0"
   },
@@ -76,7 +76,7 @@
    "end": "c9",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": true,
    "oracle_end": "c9/c0"
   },
@@ -84,7 +84,7 @@
    "end": "c10",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": true,
    "oracle_end": "c10/c0"
   },
@@ -92,7 +92,7 @@
    "end": "c11",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.3981481481481481,
+   "got": 1.4027777777777777,
    "connected": true,
    "oracle_end": "c11/c0"
   },
@@ -100,7 +100,7 @@
    "end": "c12",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.3981481481481481,
+   "got": 1.4027777777777777,
    "connected": true,
    "oracle_end": "c12/c0"
   },
@@ -116,7 +116,7 @@
    "end": "c14",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.3009259259259258,
+   "got": 1.4027777777777777,
    "connected": true,
    "oracle_end": "c14/c0"
   },
@@ -124,15 +124,15 @@
    "end": "c15",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.4027777777777777,
+   "connected": true,
    "oracle_end": "c15/c0"
   },
   {
    "end": "p0",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p0/c0"
   },
@@ -140,7 +140,7 @@
    "end": "p1",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 0.300925925925926,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p1/c0"
   },
@@ -148,7 +148,7 @@
    "end": "p2",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 0.9953703703703703,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p2/c0"
   },
@@ -156,7 +156,7 @@
    "end": "p3",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p3/c0"
   },
@@ -164,7 +164,7 @@
    "end": "p4",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p4/c0"
   },
@@ -172,7 +172,7 @@
    "end": "p5",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p5/c0"
   },
@@ -180,7 +180,7 @@
    "end": "p6",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p6/c0"
   },
@@ -188,7 +188,7 @@
    "end": "p7",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p7/c0"
   },
@@ -196,7 +196,7 @@
    "end": "p8",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p8/c0"
   },
@@ -204,7 +204,7 @@
    "end": "p9",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p9/c0"
   },
@@ -212,7 +212,7 @@
    "end": "p10",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p10/c0"
   },
@@ -220,7 +220,7 @@
    "end": "p11",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p11/c0"
   },
@@ -228,7 +228,7 @@
    "end": "p12",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p12/c0"
   },
@@ -236,7 +236,7 @@
    "end": "p13",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p13/c0"
   },
@@ -244,7 +244,7 @@
    "end": "p14",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p14/c0"
   },
@@ -252,17 +252,17 @@
    "end": "p15",
    "item": "iron-plate",
    "asked": 1.4,
-   "got": 1.4027777777777777,
+   "got": 1.3981481481481481,
    "connected": null,
    "oracle_end": "p15/c0"
   }
  ],
  "ticks": 4320,
  "warm": "settle",
- "windows": 15,
+ "windows": 13,
  "settled": true,
- "start": 52440,
- "factorio": "2.1.26",
+ "start": 43800,
+ "factorio": "2.1.27",
  "research": "none",
  "metered_drivers": [
   "p0",
@@ -282,7 +282,7 @@
   "p8",
   "p9"
  ],
- "passed": false,
- "layout_sha256": "85740f32a4d533f91940f35fde4a51bc377adf9212b92fc6d6a0c2aaee85d070",
- "date": "2026-12-08T00:49:05"
+ "passed": true,
+ "layout_sha256": "c4ed0ac49b5d3d19575d769ea322e23e8f582d32854dc59a28a4cdf6e5cf08af",
+ "date": "2026-12-08T08:40:57"
 }

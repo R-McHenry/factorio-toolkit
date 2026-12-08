@@ -1,0 +1,1948 @@
+{
+ "rows": [
+  {
+   "end": "bluchain/b1/0/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.09504390681003651,
+   "connected": true,
+   "oracle_end": "bluchain/b1/0/u/m0"
+  },
+  {
+   "end": "bluchain/b1/0/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.28513172043010954,
+   "connected": true,
+   "oracle_end": "bluchain/b1/0/u/m0"
+  },
+  {
+   "end": "bluchain/b1/0/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.19008781362007302,
+   "connected": true,
+   "oracle_end": "bluchain/b1/0/u/m0"
+  },
+  {
+   "end": "bluchain/b1/0/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.2333333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/b1/0/u/m0"
+  },
+  {
+   "end": "bluchain/b1/1/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.1158471102150529,
+   "connected": true,
+   "oracle_end": "bluchain/b1/1/u/m0"
+  },
+  {
+   "end": "bluchain/b1/1/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.3475413306451587,
+   "connected": true,
+   "oracle_end": "bluchain/b1/1/u/m0"
+  },
+  {
+   "end": "bluchain/b1/1/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.2316942204301058,
+   "connected": true,
+   "oracle_end": "bluchain/b1/1/u/m0"
+  },
+  {
+   "end": "bluchain/b1/1/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.2888888888888889,
+   "connected": null,
+   "oracle_end": "bluchain/b1/1/u/m0"
+  },
+  {
+   "end": "bluchain/b1/2/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.11136682347670147,
+   "connected": true,
+   "oracle_end": "bluchain/b1/2/u/m0"
+  },
+  {
+   "end": "bluchain/b1/2/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.3341004704301045,
+   "connected": true,
+   "oracle_end": "bluchain/b1/2/u/m0"
+  },
+  {
+   "end": "bluchain/b1/2/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.22273364695340295,
+   "connected": true,
+   "oracle_end": "bluchain/b1/2/u/m0"
+  },
+  {
+   "end": "bluchain/b1/2/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.27777777777777773,
+   "connected": null,
+   "oracle_end": "bluchain/b1/2/u/m0"
+  },
+  {
+   "end": "bluchain/b1/3/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.11136682347670161,
+   "connected": true,
+   "oracle_end": "bluchain/b1/3/u/m0"
+  },
+  {
+   "end": "bluchain/b1/3/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.33410047043010477,
+   "connected": true,
+   "oracle_end": "bluchain/b1/3/u/m0"
+  },
+  {
+   "end": "bluchain/b1/3/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.22273364695340322,
+   "connected": true,
+   "oracle_end": "bluchain/b1/3/u/m0"
+  },
+  {
+   "end": "bluchain/b1/3/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.26666666666666666,
+   "connected": null,
+   "oracle_end": "bluchain/b1/3/u/m0"
+  },
+  {
+   "end": "bluchain/b1/4/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.11073109664351759,
+   "connected": true,
+   "oracle_end": "bluchain/b1/4/u/m0"
+  },
+  {
+   "end": "bluchain/b1/4/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.3321932899305528,
+   "connected": true,
+   "oracle_end": "bluchain/b1/4/u/m0"
+  },
+  {
+   "end": "bluchain/b1/4/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.22146219328703518,
+   "connected": true,
+   "oracle_end": "bluchain/b1/4/u/m0"
+  },
+  {
+   "end": "bluchain/b1/4/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.27777777777777773,
+   "connected": null,
+   "oracle_end": "bluchain/b1/4/u/m0"
+  },
+  {
+   "end": "bluchain/b1/5/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.061182355884110355,
+   "connected": true,
+   "oracle_end": "bluchain/b1/5/u/m0"
+  },
+  {
+   "end": "bluchain/b1/5/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.18354706765233106,
+   "connected": true,
+   "oracle_end": "bluchain/b1/5/u/m0"
+  },
+  {
+   "end": "bluchain/b1/5/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.12236471176822071,
+   "connected": true,
+   "oracle_end": "bluchain/b1/5/u/m0"
+  },
+  {
+   "end": "bluchain/b1/5/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.14444444444444446,
+   "connected": null,
+   "oracle_end": "bluchain/b1/5/u/m0"
+  },
+  {
+   "end": "bluchain/b2/0/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.09504390681003648,
+   "connected": true,
+   "oracle_end": "bluchain/b2/0/u/m0"
+  },
+  {
+   "end": "bluchain/b2/0/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.2851317204301094,
+   "connected": true,
+   "oracle_end": "bluchain/b2/0/u/m0"
+  },
+  {
+   "end": "bluchain/b2/0/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.19008781362007296,
+   "connected": true,
+   "oracle_end": "bluchain/b2/0/u/m0"
+  },
+  {
+   "end": "bluchain/b2/0/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.2333333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/b2/0/u/m0"
+  },
+  {
+   "end": "bluchain/b2/1/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.11584711021505277,
+   "connected": true,
+   "oracle_end": "bluchain/b2/1/u/m0"
+  },
+  {
+   "end": "bluchain/b2/1/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.3475413306451583,
+   "connected": true,
+   "oracle_end": "bluchain/b2/1/u/m0"
+  },
+  {
+   "end": "bluchain/b2/1/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.23169422043010554,
+   "connected": true,
+   "oracle_end": "bluchain/b2/1/u/m0"
+  },
+  {
+   "end": "bluchain/b2/1/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.27777777777777773,
+   "connected": null,
+   "oracle_end": "bluchain/b2/1/u/m0"
+  },
+  {
+   "end": "bluchain/b2/2/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.11136682347670145,
+   "connected": true,
+   "oracle_end": "bluchain/b2/2/u/m0"
+  },
+  {
+   "end": "bluchain/b2/2/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.3341004704301043,
+   "connected": true,
+   "oracle_end": "bluchain/b2/2/u/m0"
+  },
+  {
+   "end": "bluchain/b2/2/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.2227336469534029,
+   "connected": true,
+   "oracle_end": "bluchain/b2/2/u/m0"
+  },
+  {
+   "end": "bluchain/b2/2/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.27777777777777773,
+   "connected": null,
+   "oracle_end": "bluchain/b2/2/u/m0"
+  },
+  {
+   "end": "bluchain/b2/3/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.11584711021505273,
+   "connected": true,
+   "oracle_end": "bluchain/b2/3/u/m0"
+  },
+  {
+   "end": "bluchain/b2/3/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.3475413306451582,
+   "connected": true,
+   "oracle_end": "bluchain/b2/3/u/m0"
+  },
+  {
+   "end": "bluchain/b2/3/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.23169422043010546,
+   "connected": true,
+   "oracle_end": "bluchain/b2/3/u/m0"
+  },
+  {
+   "end": "bluchain/b2/3/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.2888888888888889,
+   "connected": null,
+   "oracle_end": "bluchain/b2/3/u/m0"
+  },
+  {
+   "end": "bluchain/b2/4/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.111233618671594,
+   "connected": true,
+   "oracle_end": "bluchain/b2/4/u/m0"
+  },
+  {
+   "end": "bluchain/b2/4/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.333700856014782,
+   "connected": true,
+   "oracle_end": "bluchain/b2/4/u/m0"
+  },
+  {
+   "end": "bluchain/b2/4/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.222467237343188,
+   "connected": true,
+   "oracle_end": "bluchain/b2/4/u/m0"
+  },
+  {
+   "end": "bluchain/b2/4/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.27777777777777773,
+   "connected": null,
+   "oracle_end": "bluchain/b2/4/u/m0"
+  },
+  {
+   "end": "bluchain/b2/5/u/m0",
+   "item": "sulfur",
+   "asked": null,
+   "got": 0.05538795474910463,
+   "connected": true,
+   "oracle_end": "bluchain/b2/5/u/m0"
+  },
+  {
+   "end": "bluchain/b2/5/u/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.16616386424731389,
+   "connected": true,
+   "oracle_end": "bluchain/b2/5/u/m0"
+  },
+  {
+   "end": "bluchain/b2/5/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.11077590949820926,
+   "connected": true,
+   "oracle_end": "bluchain/b2/5/u/m0"
+  },
+  {
+   "end": "bluchain/b2/5/u/m0",
+   "item": "chemical-science-pack",
+   "asked": null,
+   "got": 0.14444444444444446,
+   "connected": null,
+   "oracle_end": "bluchain/b2/5/u/m0"
+  },
+  {
+   "end": "bluchain/blu",
+   "item": "chemical-science-pack",
+   "asked": 2.99,
+   "got": 2.983333333333333,
+   "connected": true,
+   "oracle_end": "bluchain/blu"
+  },
+  {
+   "end": "bluchain/coal_in",
+   "item": "coal",
+   "asked": null,
+   "got": 2.272222222222222,
+   "connected": null,
+   "oracle_end": "bluchain/coal_in"
+  },
+  {
+   "end": "bluchain/cu_in",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 10.033333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/cu_in"
+  },
+  {
+   "end": "bluchain/em/e1/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.23796200716845806,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/0/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.23796200716845806,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/0/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.4759240143369161,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/0/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.29444444444444445,
+   "connected": null,
+   "oracle_end": "bluchain/em/e1/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/1/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.2672803763440866,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/1/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/1/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.2672803763440866,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/1/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/1/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.5345607526881732,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/1/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/1/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/em/e1/1/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/2/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.27176066308243785,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/2/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/2/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.27176066308243785,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/2/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/2/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.5435213261648757,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/2/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/2/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/em/e1/2/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/3/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.1824000244175629,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/3/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/3/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.1824000244175629,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/3/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/3/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.3648000488351258,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/3/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/3/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.22222222222222224,
+   "connected": null,
+   "oracle_end": "bluchain/em/e1/3/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/4/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.033333333333333236,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/4/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/4/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.033333333333333236,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/4/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/4/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.06666666666666647,
+   "connected": true,
+   "oracle_end": "bluchain/em/e1/4/u/m0"
+  },
+  {
+   "end": "bluchain/em/e1/4/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.03888888888888889,
+   "connected": null,
+   "oracle_end": "bluchain/em/e1/4/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.23796200716845828,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/0/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.23796200716845828,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/0/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.47592401433691656,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/0/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.29444444444444445,
+   "connected": null,
+   "oracle_end": "bluchain/em/e2/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/1/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.26728037634408647,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/1/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/1/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.26728037634408647,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/1/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/1/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.5345607526881729,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/1/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/1/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/em/e2/1/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/2/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.2672803763440866,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/2/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/2/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.2672803763440866,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/2/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/2/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.5345607526881732,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/2/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/2/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/em/e2/2/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/3/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.20556855197132543,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/3/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/3/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.20556855197132543,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/3/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/3/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.41113710394265085,
+   "connected": true,
+   "oracle_end": "bluchain/em/e2/3/u/m0"
+  },
+  {
+   "end": "bluchain/em/e2/3/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.25555555555555554,
+   "connected": null,
+   "oracle_end": "bluchain/em/e2/3/u/m0"
+  },
+  {
+   "end": "bluchain/em/fe/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.2945575396825386,
+   "connected": true,
+   "oracle_end": "bluchain/em/fe/0/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.45,
+   "connected": null,
+   "oracle_end": "bluchain/em/fe/0/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.472432787698413,
+   "connected": true,
+   "oracle_end": "bluchain/em/fe/1/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6500000000000001,
+   "connected": null,
+   "oracle_end": "bluchain/em/fe/1/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.472432787698413,
+   "connected": true,
+   "oracle_end": "bluchain/em/fe/2/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6444444444444446,
+   "connected": null,
+   "oracle_end": "bluchain/em/fe/2/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4773931051587308,
+   "connected": true,
+   "oracle_end": "bluchain/em/fe/3/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6555555555555557,
+   "connected": null,
+   "oracle_end": "bluchain/em/fe/3/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.2995178571428563,
+   "connected": true,
+   "oracle_end": "bluchain/em/fe/4/f/m0"
+  },
+  {
+   "end": "bluchain/em/fe/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.4555555555555555,
+   "connected": null,
+   "oracle_end": "bluchain/em/fe/4/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.62748015873016,
+   "connected": true,
+   "oracle_end": "bluchain/em/fes/0/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "bluchain/em/fes/0/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.877768105158731,
+   "connected": true,
+   "oracle_end": "bluchain/em/fes/1/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bluchain/em/fes/1/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.877768105158727,
+   "connected": true,
+   "oracle_end": "bluchain/em/fes/2/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bluchain/em/fes/2/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587283,
+   "connected": true,
+   "oracle_end": "bluchain/em/fes/3/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bluchain/em/fes/3/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7557906746031733,
+   "connected": true,
+   "oracle_end": "bluchain/em/fes/4/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9666666666666666,
+   "connected": null,
+   "oracle_end": "bluchain/em/fes/4/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/5/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.6166195436507944,
+   "connected": true,
+   "oracle_end": "bluchain/em/fes/5/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.8111111111111111,
+   "connected": null,
+   "oracle_end": "bluchain/em/fes/5/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/6/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.3611257924107154,
+   "connected": true,
+   "oracle_end": "bluchain/em/fes/6/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.5222222222222221,
+   "connected": null,
+   "oracle_end": "bluchain/em/fes/6/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/7/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.9056671874999993,
+   "connected": true,
+   "oracle_end": "bluchain/em/fes/7/f/m0"
+  },
+  {
+   "end": "bluchain/em/fes/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.011111111111111,
+   "connected": null,
+   "oracle_end": "bluchain/em/fes/7/f/m0"
+  },
+  {
+   "end": "bluchain/em/gear/0/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 3.923835125448028,
+   "connected": true,
+   "oracle_end": "bluchain/em/gear/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/gear/0/u/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 2.433333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/em/gear/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/pipe/0/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 3.922222222222222,
+   "connected": true,
+   "oracle_end": "bluchain/em/pipe/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/pipe/0/u/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 3.922222222222222,
+   "connected": null,
+   "oracle_end": "bluchain/em/pipe/0/u/m0"
+  },
+  {
+   "end": "bluchain/em/st/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7243134093915267,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/0/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3833333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/0/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6946352870783699,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/1/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.37777777777777777,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/1/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9669382061218552,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/2/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.4444444444444445,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/2/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.0553394097222206,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/3/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/3/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.4611111111111111,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/3/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.030537822420634,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/4/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/4/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.45555555555555555,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/4/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.05533940972222,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/5/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/5/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.4611111111111111,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/5/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.000278584346063,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/6/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/6/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.45,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/6/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.2142061321924629,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/7/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/7/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.2722222222222222,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/7/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/8/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.5152562677744693,
+   "connected": true,
+   "oracle_end": "bluchain/em/st/8/f/m0"
+  },
+  {
+   "end": "bluchain/em/st/8/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.11666666666666665,
+   "connected": null,
+   "oracle_end": "bluchain/em/st/8/f/m0"
+  },
+  {
+   "end": "bluchain/fe_in",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 24.07777777777778,
+   "connected": null,
+   "oracle_end": "bluchain/fe_in"
+  },
+  {
+   "end": "bluchain/gas_in",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 45.66222222646078,
+   "connected": null,
+   "oracle_end": "bluchain/gas_in"
+  },
+  {
+   "end": "bluchain/rm/cu2/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.016666666666666666,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cu2/0/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cu2/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.022222222222222223,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cu2/0/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cu2/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.6170109281994034,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cu2/1/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cu2/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8111111111111111,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cu2/1/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cu2/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.6274801587301606,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cu2/2/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cu2/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cu2/2/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.022222222222222855,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cua/0/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.022222222222222223,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cua/0/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.18293650793650992,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cua/1/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.20000000000000004,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cua/1/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587283,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cua/2/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cua/2/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.755790674603172,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cua/3/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cua/3/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.4724327876984138,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cua/4/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cua/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.6499999999999997,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cua/4/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cur/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/cur/0/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cur/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cur/0/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cur/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.016666666666666666,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cur/1/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cur/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.022222222222222223,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cur/1/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cur/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.183246460813493,
+   "connected": true,
+   "oracle_end": "bluchain/rm/cur/2/f/m0"
+  },
+  {
+   "end": "bluchain/rm/cur/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.3277777777777777,
+   "connected": null,
+   "oracle_end": "bluchain/rm/cur/2/f/m0"
+  },
+  {
+   "end": "bluchain/rm/fea/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.10000000000000063,
+   "connected": true,
+   "oracle_end": "bluchain/rm/fea/0/f/m0"
+  },
+  {
+   "end": "bluchain/rm/fea/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.11111111111111112,
+   "connected": null,
+   "oracle_end": "bluchain/rm/fea/0/f/m0"
+  },
+  {
+   "end": "bluchain/rm/fea/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.35555555555555524,
+   "connected": true,
+   "oracle_end": "bluchain/rm/fea/1/f/m0"
+  },
+  {
+   "end": "bluchain/rm/fea/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.39999999999999997,
+   "connected": null,
+   "oracle_end": "bluchain/rm/fea/1/f/m0"
+  },
+  {
+   "end": "bluchain/rm/fea/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.9887936507936528,
+   "connected": true,
+   "oracle_end": "bluchain/rm/fea/2/f/m0"
+  },
+  {
+   "end": "bluchain/rm/fea/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.227777777777778,
+   "connected": null,
+   "oracle_end": "bluchain/rm/fea/2/f/m0"
+  },
+  {
+   "end": "bluchain/rm/fea/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7557906746031744,
+   "connected": true,
+   "oracle_end": "bluchain/rm/fea/3/f/m0"
+  },
+  {
+   "end": "bluchain/rm/fea/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "bluchain/rm/fea/3/f/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": true,
+   "oracle_end": "bluchain/rm/ga/0/c/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.8222222222222223,
+   "connected": null,
+   "oracle_end": "bluchain/rm/ga/0/c/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.26666666666666666,
+   "connected": true,
+   "oracle_end": "bluchain/rm/ga/0/g/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/0/g/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.7999999999999999,
+   "connected": true,
+   "oracle_end": "bluchain/rm/ga/0/g/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/0/g/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/rm/ga/0/g/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/1/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 5.394890681003585,
+   "connected": true,
+   "oracle_end": "bluchain/rm/ga/1/c/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/1/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 13.377777777777778,
+   "connected": null,
+   "oracle_end": "bluchain/rm/ga/1/c/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/1/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 4.455555555555555,
+   "connected": true,
+   "oracle_end": "bluchain/rm/ga/1/g/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/1/g/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 13.366666666666662,
+   "connected": true,
+   "oracle_end": "bluchain/rm/ga/1/g/m0"
+  },
+  {
+   "end": "bluchain/rm/ga/1/g/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 5.522222222222222,
+   "connected": null,
+   "oracle_end": "bluchain/rm/ga/1/g/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p1/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 2.144204896421843,
+   "connected": true,
+   "oracle_end": "bluchain/rm/pl/p1/m1/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p1/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 42.88409792843686,
+   "connected": true,
+   "oracle_end": "bluchain/rm/pl/p1/m1/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p1/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 5.055555555555555,
+   "connected": null,
+   "oracle_end": "bluchain/rm/pl/p1/m1/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p1/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.336204489642184,
+   "connected": true,
+   "oracle_end": "bluchain/rm/pl/p1/m2/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p1/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 6.724089792843681,
+   "connected": true,
+   "oracle_end": "bluchain/rm/pl/p1/m2/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p1/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.7999999999999999,
+   "connected": null,
+   "oracle_end": "bluchain/rm/pl/p1/m2/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p2/m1/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/pl/p2/m1/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p2/m1/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/pl/p2/m1/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p2/m1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bluchain/rm/pl/p2/m1/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p2/m2/m0",
+   "item": "coal",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/pl/p2/m2/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p2/m2/m0",
+   "item": "petroleum-gas",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/pl/p2/m2/m0"
+  },
+  {
+   "end": "bluchain/rm/pl/p2/m2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bluchain/rm/pl/p2/m2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.022222222222221,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/0/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 2.533333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red2/0/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/r1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8998951612903249,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/0/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/r1/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.7997903225806497,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/0/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/r1/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.8998951612903249,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/0/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/r1/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.5555555555555556,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red2/0/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/r2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.36762375149342813,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/0/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/r2/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.7352475029868563,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/0/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/r2/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.36762375149342813,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/0/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/0/r2/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.23333333333333336,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red2/0/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.355555555555556,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/1/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 3.3555555555555556,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red2/1/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/r1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.778272401433691,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/1/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/r1/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.556544802867382,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/1/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/r1/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.778272401433691,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/1/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/r1/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.48333333333333334,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red2/1/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/r2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.899895161290324,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/1/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/r2/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.799790322580648,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/1/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/r2/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.899895161290324,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red2/1/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red2/1/r2/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.5611111111111111,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red2/1/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/rp/red/0/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/0/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/r1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/rp/red/0/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/r1/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/rp/red/0/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/r1/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/rp/red/0/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/r1/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/0/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/r2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/rp/red/0/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/r2/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/rp/red/0/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/r2/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bluchain/rm/rp/red/0/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/0/r2/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/0/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.9777777777777779,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/1/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 2.433333333333333,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/1/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/r1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8998951612903242,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/1/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/r1/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.7997903225806484,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/1/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/r1/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.8998951612903242,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/1/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/r1/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.5611111111111111,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/1/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/r2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.3201950701911591,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/1/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/r2/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.6403901403823182,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/1/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/r2/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.3201950701911591,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/1/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/1/r2/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.19999999999999998,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/1/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.3333333333333333,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/2/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 3.3111111111111113,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/2/c/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/r1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.778272401433691,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/2/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/r1/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.556544802867382,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/2/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/r1/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.778272401433691,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/2/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/r1/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.4777777777777778,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/2/r1/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/r2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8998951612903227,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/2/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/r2/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.7997903225806453,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/2/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/r2/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.8998951612903227,
+   "connected": true,
+   "oracle_end": "bluchain/rm/rp/red/2/r2/m0"
+  },
+  {
+   "end": "bluchain/rm/rp/red/2/r2/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.5555555555555556,
+   "connected": null,
+   "oracle_end": "bluchain/rm/rp/red/2/r2/m0"
+  },
+  {
+   "end": "bluchain/sulfur_in",
+   "item": "sulfur",
+   "asked": null,
+   "got": 1.222222222222222,
+   "connected": null,
+   "oracle_end": "bluchain/sulfur_in"
+  }
+ ],
+ "ticks": 3600,
+ "warm": "settle",
+ "window_s": 60.0,
+ "windows": 11,
+ "settled": true,
+ "start": 29400,
+ "factorio": "2.1.27",
+ "research": "all",
+ "metered_drivers": [],
+ "capped_sinks": true,
+ "hands": {
+  "hand": 4,
+  "bulk_hand": 12,
+  "belt_stack": 4
+ },
+ "layout_sha256": "9c71f77c3bb99ba53becd42adc001fb0c72c2e946ae04ba516552e03e2cf2b70",
+ "asks_sha256": "be9b663c7969fb61040bb2376d974aba29b41a1c3bff9d61a296c20d236bb6b6",
+ "date": "2026-12-08T08:40:29",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\spec-steps",
+  "sha": "9ad7600",
+  "version": "4.4.0",
+  "router": "5.0-w16.25"
+ }
+}

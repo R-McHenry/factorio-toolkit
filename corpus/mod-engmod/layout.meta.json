@@ -1,11 +1,20 @@
 {
- "laid_by": "fk lab on lab-session/fk-run (lab/engmod/lab_feed.fkp), toolkit 3.x of its day, lab.build.fkb",
- "laid": "2026-11-07",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\spec-steps",
+  "sha": "9ad7600",
+  "version": "4.4.0",
+  "router": "5.0-w16.25"
+ },
+ "round": 2,
+ "rounds_file": "corpus/ROUNDS.json",
+ "met_offline": true,
+ "seconds": 3.4,
+ "laid": "2026-12-08",
  "hands": [
   4,
   12
  ],
  "belt_stack": 4,
- "research": "all (the lab force had everything researched; out/force.json gives the hand sizes; belt stacking on, though no layout here has a stack inserter)",
- "modules": "as the source writes them (prod2 in crafters, speed2 beacons)"
+ "research": "all",
+ "made_by": "tools/corpus.py route --write"
 }

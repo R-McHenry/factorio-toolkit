@@ -311,9 +311,10 @@ class PortLanes(unittest.TestCase):
     def test_a_yellow_belt_short_of_one_lane_reads_short(self):
         lay = self.lay.copy()
         for k, e in list(lay.entities.items()):
-            name = {"express-transport-belt": "transport-belt",
-                    "express-underground-belt": "underground-belt",
-                    "express-splitter": "splitter"}.get(e.name)
+            name = {f"{t}transport-belt": "transport-belt" for t in ("fast-", "express-")}.get(
+                e.name) or {f"{t}underground-belt": "underground-belt"
+                            for t in ("fast-", "express-")}.get(e.name) or {
+                f"{t}splitter": "splitter" for t in ("fast-", "express-")}.get(e.name)
             if name:
                 lay.entities[k] = e.__class__(**{**e.__dict__, "name": name})
         j = steps.judge(self.flat, lay, CAT, self.table, force=self.force)

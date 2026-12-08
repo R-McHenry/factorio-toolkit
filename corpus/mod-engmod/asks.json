@@ -1,12 +1,12 @@
 {
  "design": "mod-engmod",
  "source": "lab-session/fk-run/lab/engmod (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: one blue chain's engine-unit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for engine-unit, 3.3602/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half; inputs by fkcore.plan.plan('engine-unit', 2.834, asm3, electric furnace, prod2, raw=[])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: one blue chain's engine-unit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for engine-unit, 3.3602/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half; inputs by fkcore.plan.plan('engine-unit', 2.4696, asm3, electric furnace, prod2, raw=[])",
  "nets": {
   "product": {
    "item": "engine-unit",
    "reach": "reach",
-   "total": 2.834
+   "total": 2.4696
   }
  },
  "ends": {
@@ -14,7 +14,7 @@
    "role": "consumer",
    "net": "product",
    "item": "engine-unit",
-   "rate": 1.5744
+   "rate": 1.21
   },
   "engmod/eng_b": {
    "role": "consumer",
@@ -26,7 +26,7 @@
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 16.4824,
+   "rate": 14.3631,
    "stated": false
   }
  }

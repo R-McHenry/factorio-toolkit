@@ -52,16 +52,23 @@ class FormatTest(unittest.TestCase):
                     self.assertGreater(a["rate"], 0, (e.name, end))
 
     def test_hourglass_asks_are_the_bench_s(self):
-        """SPEC C4: the asks are the bench's own, never lowered."""
+        """SPEC C4: the asks are the bench's own; the only ones lowered are those Rory's 12-08
+        decision lowered to what the oracle measured, each recorded in
+        ``corpus.HOURGLASS_LOWERED`` and in the entry's asks.json (``lowered``)."""
         import hourglass as hg
         for e in ENTRIES:
             if not e.name.startswith("hourglass-"):
                 continue
-            rates, nc, _wall = hg.spec(e.name.split("-", 1)[1])
+            name = e.name.split("-", 1)[1]
+            rates, nc, _wall = hg.spec(name)
             each = round(sum(rates) / nc, 4)
+            low = (corpus.HOURGLASS_LOWERED.get(name) or {}).get("ends", {})
             with self.subTest(entry=e.name):
                 self.assertEqual([e.ends[f"p{i}"]["rate"] for i in range(len(rates))], rates)
-                self.assertEqual({e.ends[f"c{j}"]["rate"] for j in range(nc)}, {each})
+                self.assertEqual({f"c{j}": e.ends[f"c{j}"]["rate"] for j in range(nc)},
+                                 {f"c{j}": low.get(f"c{j}", each) for j in range(nc)})
+                with open(e.path("asks.json"), encoding="utf-8") as fh:
+                    self.assertEqual("lowered" in json.load(fh), bool(low))
 
     def test_admitted_records_match_their_layout(self):
         """SPEC C2 and C3: an admission is the record of a pass on this layout, at a named

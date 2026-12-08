@@ -6,6 +6,8 @@ A megabase chain from lab-session, copied as the lab built it: `lab-session/fk-r
 
 Product: production-science-pack, 1.785/s. **Lowered from the plan's 2.0833/s (Rory 12-08).** The plan's figure: half of bay-purbay's 4.1667/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 4 PURPLE bay(s): 4.1667/s a bay, 2.0833/s on each of its two chain belts (out_a, out_b); section 3 has no pack target for a purple chain. This design's 4 last machines make 1.785/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.50) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 2.99 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
+**Layout:** the toolkit's own build of round 4 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
+
 Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('production-science-pack', 1.785/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: electric-furnace, productivity-module. Raw inputs:
 
 - electric-furnace: 0.4798/s

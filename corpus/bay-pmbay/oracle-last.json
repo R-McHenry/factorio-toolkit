@@ -4,7 +4,7 @@
    "end": "bay_pmbay/c1/cua/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.6274801587301566,
+   "got": 1.6222237029140023,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/cua/0/f/m0"
   },
@@ -12,7 +12,7 @@
    "end": "bay_pmbay/c1/cua/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.8222222222222222,
+   "got": 1.8159203980099503,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/cua/0/f/m0"
   },
@@ -20,7 +20,7 @@
    "end": "bay_pmbay/c1/cua/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.8777681051587314,
+   "got": 1.8758432058457695,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/cua/1/f/m0"
   },
@@ -28,7 +28,7 @@
    "end": "bay_pmbay/c1/cua/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.099502487562189,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/cua/1/f/m0"
   },
@@ -36,7 +36,7 @@
    "end": "bay_pmbay/c1/cua/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.877768105158731,
+   "got": 1.8758432058457706,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/cua/2/f/m0"
   },
@@ -44,7 +44,7 @@
    "end": "bay_pmbay/c1/cua/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.099502487562189,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/cua/2/f/m0"
   },
@@ -52,7 +52,7 @@
    "end": "bay_pmbay/c1/cua/3/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.7607509920634918,
+   "got": 1.7563829513148554,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/cua/3/f/m0"
   },
@@ -60,7 +60,7 @@
    "end": "bay_pmbay/c1/cua/3/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.972222222222222,
+   "got": 1.9701492537313434,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/cua/3/f/m0"
   },
@@ -68,7 +68,7 @@
    "end": "bay_pmbay/c1/cua/4/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.472432787698413,
+   "got": 1.4772450359808105,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/cua/4/f/m0"
   },
@@ -76,7 +76,7 @@
    "end": "bay_pmbay/c1/cua/4/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.6499999999999997,
+   "got": 1.6567164179104477,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/cua/4/f/m0"
   },
@@ -84,7 +84,7 @@
    "end": "bay_pmbay/c1/cur/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 0.8003794642857144,
+   "got": 0.7462686567164184,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/cur/0/f/m0"
   },
@@ -92,7 +92,7 @@
    "end": "bay_pmbay/c1/cur/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.8944444444444444,
+   "got": 0.8358208955223881,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/cur/0/f/m0"
   },
@@ -100,7 +100,7 @@
    "end": "bay_pmbay/c1/cur/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.8777681051587287,
+   "got": 1.8802852811833712,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/cur/1/f/m0"
   },
@@ -108,7 +108,7 @@
    "end": "bay_pmbay/c1/cur/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1055555555555556,
+   "got": 2.109452736318408,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/cur/1/f/m0"
   },
@@ -116,7 +116,7 @@
    "end": "bay_pmbay/c1/cur/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.7607509920634918,
+   "got": 1.7563829513148541,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/cur/2/f/m0"
   },
@@ -124,7 +124,7 @@
    "end": "bay_pmbay/c1/cur/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.972222222222222,
+   "got": 1.9701492537313434,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/cur/2/f/m0"
   },
@@ -132,7 +132,7 @@
    "end": "bay_pmbay/c1/fea/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6225198412698427,
+   "got": 1.6222237029140005,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/fea/0/f/m0"
   },
@@ -140,7 +140,7 @@
    "end": "bay_pmbay/c1/fea/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8166666666666667,
+   "got": 1.8208955223880599,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/fea/0/f/m0"
   },
@@ -148,7 +148,7 @@
    "end": "bay_pmbay/c1/fea/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8777681051587314,
+   "got": 1.8211679121135393,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/fea/1/f/m0"
   },
@@ -156,7 +156,7 @@
    "end": "bay_pmbay/c1/fea/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1055555555555556,
+   "got": 2.039800995024876,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/fea/1/f/m0"
   },
@@ -164,7 +164,7 @@
    "end": "bay_pmbay/c1/fea/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.9887936507936514,
+   "got": 1.985388059701493,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/fea/2/f/m0"
   },
@@ -172,7 +172,7 @@
    "end": "bay_pmbay/c1/fea/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.227777777777778,
+   "got": 2.2238805970149254,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/fea/2/f/m0"
   },
@@ -180,7 +180,7 @@
    "end": "bay_pmbay/c1/fea/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7557906746031726,
+   "got": 1.7608250266524512,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/fea/3/f/m0"
   },
@@ -188,7 +188,7 @@
    "end": "bay_pmbay/c1/fea/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.961111111111111,
+   "got": 1.9701492537313434,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/fea/3/f/m0"
   },
@@ -196,7 +196,7 @@
    "end": "bay_pmbay/c1/ga/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 4.705211039426523,
+   "got": 5.000019595570533,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/ga/0/c/m0"
   },
@@ -204,7 +204,7 @@
    "end": "bay_pmbay/c1/ga/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 11.666666666666666,
+   "got": 12.398009950248756,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/ga/0/c/m0"
   },
@@ -212,7 +212,7 @@
    "end": "bay_pmbay/c1/ga/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 3.893691756272396,
+   "got": 4.13872572620767,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/ga/0/g/m0"
   },
@@ -220,7 +220,7 @@
    "end": "bay_pmbay/c1/ga/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 11.681075268817187,
+   "got": 12.416177178623009,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/ga/0/g/m0"
   },
@@ -228,7 +228,7 @@
    "end": "bay_pmbay/c1/ga/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 4.827777777777778,
+   "got": 5.129353233830845,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/ga/0/g/m0"
   },
@@ -236,7 +236,7 @@
    "end": "bay_pmbay/c1/ga/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.4221383154121863,
+   "got": 0.9900497512437828,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/ga/1/c/m0"
   },
@@ -244,7 +244,7 @@
    "end": "bay_pmbay/c1/ga/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.522222222222222,
+   "got": 2.4577114427860693,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/ga/1/c/m0"
   },
@@ -252,7 +252,7 @@
    "end": "bay_pmbay/c1/ga/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.1777777777777796,
+   "got": 0.8159203980099509,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/ga/1/g/m0"
   },
@@ -260,7 +260,7 @@
    "end": "bay_pmbay/c1/ga/1/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.533333333333339,
+   "got": 2.4477611940298525,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/ga/1/g/m0"
   },
@@ -268,7 +268,7 @@
    "end": "bay_pmbay/c1/ga/1/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.461111111111111,
+   "got": 1.0099502487562189,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/ga/1/g/m0"
   },
@@ -276,7 +276,7 @@
    "end": "bay_pmbay/c1/gb/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 3.5731824910394305,
+   "got": 3.635891269459162,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/gb/0/c/m0"
   },
@@ -284,7 +284,7 @@
    "end": "bay_pmbay/c1/gb/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 8.866666666666667,
+   "got": 9.014925373134329,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/gb/0/c/m0"
   },
@@ -292,7 +292,7 @@
    "end": "bay_pmbay/c1/gb/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.933225806451608,
+   "got": 3.013962445835339,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/gb/0/g/m0"
   },
@@ -300,7 +300,7 @@
    "end": "bay_pmbay/c1/gb/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 8.799677419354824,
+   "got": 9.041887337506017,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/gb/0/g/m0"
   },
@@ -308,7 +308,7 @@
    "end": "bay_pmbay/c1/gb/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 3.6388888888888893,
+   "got": 3.736318407960199,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/gb/0/g/m0"
   },
@@ -316,23 +316,23 @@
    "end": "bay_pmbay/c1/pl/p1/m1/m0",
    "item": "coal",
    "asked": null,
-   "got": 1.2788779811676079,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c1/pl/p1/m1/m0"
   },
   {
    "end": "bay_pmbay/c1/pl/p1/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 25.57755962335216,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c1/pl/p1/m1/m0"
   },
   {
    "end": "bay_pmbay/c1/pl/p1/m1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 3.022222222222222,
+   "got": 0.0,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/pl/p1/m1/m0"
   },
@@ -340,23 +340,23 @@
    "end": "bay_pmbay/c1/pl/p1/m2/m0",
    "item": "coal",
    "asked": null,
-   "got": 0.07231638418079092,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c1/pl/p1/m2/m0"
   },
   {
    "end": "bay_pmbay/c1/pl/p1/m2/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 1.4463276836158185,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c1/pl/p1/m2/m0"
   },
   {
    "end": "bay_pmbay/c1/pl/p1/m2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.16666666666666666,
+   "got": 0.0,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/pl/p1/m2/m0"
   },
@@ -364,7 +364,7 @@
    "end": "bay_pmbay/c1/pl/p2/m1/m0",
    "item": "coal",
    "asked": null,
-   "got": 1.2780544331450094,
+   "got": 2.1317274373893227,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/pl/p2/m1/m0"
   },
@@ -372,7 +372,7 @@
    "end": "bay_pmbay/c1/pl/p2/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 25.561088662900186,
+   "got": 42.634548747786454,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/pl/p2/m1/m0"
   },
@@ -380,7 +380,7 @@
    "end": "bay_pmbay/c1/pl/p2/m1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 3.011111111111111,
+   "got": 5.024875621890547,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/pl/p2/m1/m0"
   },
@@ -388,7 +388,7 @@
    "end": "bay_pmbay/c1/pl/p2/m2/m0",
    "item": "coal",
    "asked": null,
-   "got": 0.07231638418079092,
+   "got": 0.4382071473142757,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/pl/p2/m2/m0"
   },
@@ -396,7 +396,7 @@
    "end": "bay_pmbay/c1/pl/p2/m2/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 1.4463276836158185,
+   "got": 8.764142946285514,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/pl/p2/m2/m0"
   },
@@ -404,7 +404,7 @@
    "end": "bay_pmbay/c1/pl/p2/m2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.17777777777777778,
+   "got": 1.0348258706467661,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/pl/p2/m2/m0"
   },
@@ -412,7 +412,7 @@
    "end": "bay_pmbay/c1/prod/0/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.9444444444444443,
+   "got": 0.945273631840796,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/0/u/m0"
   },
@@ -420,7 +420,7 @@
    "end": "bay_pmbay/c1/prod/0/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.9444444444444443,
+   "got": 0.945273631840796,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/0/u/m0"
   },
@@ -428,7 +428,7 @@
    "end": "bay_pmbay/c1/prod/0/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.18888888888888888,
+   "got": 0.1890547263681592,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/prod/0/u/m0"
   },
@@ -436,7 +436,7 @@
    "end": "bay_pmbay/c1/prod/1/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.0555555555555556,
+   "got": 1.044776119402985,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/1/u/m0"
   },
@@ -444,7 +444,7 @@
    "end": "bay_pmbay/c1/prod/1/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 1.0555555555555556,
+   "got": 1.044776119402985,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/1/u/m0"
   },
@@ -452,7 +452,7 @@
    "end": "bay_pmbay/c1/prod/1/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.2111111111111111,
+   "got": 0.20895522388059704,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/prod/1/u/m0"
   },
@@ -460,7 +460,7 @@
    "end": "bay_pmbay/c1/prod/2/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.0833333333333333,
+   "got": 0.945273631840796,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/2/u/m0"
   },
@@ -468,7 +468,7 @@
    "end": "bay_pmbay/c1/prod/2/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 1.0833333333333333,
+   "got": 0.945273631840796,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/2/u/m0"
   },
@@ -476,7 +476,7 @@
    "end": "bay_pmbay/c1/prod/2/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.21666666666666667,
+   "got": 0.1890547263681592,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/prod/2/u/m0"
   },
@@ -484,7 +484,7 @@
    "end": "bay_pmbay/c1/prod/3/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.611111111111111,
+   "got": 0.572139303482587,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/3/u/m0"
   },
@@ -492,7 +492,7 @@
    "end": "bay_pmbay/c1/prod/3/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.611111111111111,
+   "got": 0.572139303482587,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/3/u/m0"
   },
@@ -500,7 +500,7 @@
    "end": "bay_pmbay/c1/prod/3/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.12222222222222222,
+   "got": 0.1144278606965174,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/prod/3/u/m0"
   },
@@ -508,7 +508,7 @@
    "end": "bay_pmbay/c1/prod/4/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.05555555555555555,
+   "got": 0.22388059701492535,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/4/u/m0"
   },
@@ -516,7 +516,7 @@
    "end": "bay_pmbay/c1/prod/4/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.05555555555555555,
+   "got": 0.22388059701492535,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/prod/4/u/m0"
   },
@@ -524,183 +524,183 @@
    "end": "bay_pmbay/c1/prod/4/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.011111111111111112,
+   "got": 0.04477611940298507,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/prod/4/u/m0"
   },
   {
    "end": "bay_pmbay/c1/rp/red2/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.3624249839512117,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/c/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 3.373134328358209,
+   "connected": null,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/c/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/r1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.8859031656234957,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/r1/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/r1/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.7718063312469914,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/r1/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/r1/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.8859031656234957,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/r1/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/r1/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.5472636815920398,
+   "connected": null,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/r1/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/r2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.7769350024073175,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/r2/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/r2/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.553870004814635,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/r2/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/r2/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.7769350024073175,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/r2/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/0/r2/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.4825870646766169,
+   "connected": null,
+   "oracle_end": "bay_pmbay/c1/rp/red2/0/r2/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.14482366795057,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/c/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 2.8457711442786073,
+   "connected": null,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/c/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/r1/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.6179478414379704,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/r1/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/r1/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.2358956828759409,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/r1/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/r1/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.6179478414379704,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/r1/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/r1/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.38308457711442784,
+   "connected": null,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/r1/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/r2/m0",
+   "item": "plastic-bar",
+   "asked": null,
+   "got": 0.7578839425185917,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/r2/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/r2/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 1.5157678850371834,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/r2/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/r2/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.7578839425185917,
+   "connected": true,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/r2/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red2/1/r2/m0",
+   "item": "advanced-circuit",
+   "asked": null,
+   "got": 0.47263681592039797,
+   "connected": null,
+   "oracle_end": "bay_pmbay/c1/rp/red2/1/r2/m0"
+  },
+  {
+   "end": "bay_pmbay/c1/rp/red/0/c/m0",
    "item": "copper-plate",
    "asked": null,
    "got": 1.3333333333333333,
    "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/c/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/c/m0",
-   "item": "copper-cable",
-   "asked": null,
-   "got": 3.3000000000000003,
-   "connected": null,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/c/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/r1/m0",
-   "item": "plastic-bar",
-   "asked": null,
-   "got": 0.899895161290324,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/r1/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/r1/m0",
-   "item": "copper-cable",
-   "asked": null,
-   "got": 1.799790322580648,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/r1/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/r1/m0",
-   "item": "electronic-circuit",
-   "asked": null,
-   "got": 0.899895161290324,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/r1/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/r1/m0",
-   "item": "advanced-circuit",
-   "asked": null,
-   "got": 0.5611111111111111,
-   "connected": null,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/r1/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/r2/m0",
-   "item": "plastic-bar",
-   "asked": null,
-   "got": 0.7872329749103929,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/r2/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/r2/m0",
-   "item": "copper-cable",
-   "asked": null,
-   "got": 1.5744659498207858,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/r2/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/r2/m0",
-   "item": "electronic-circuit",
-   "asked": null,
-   "got": 0.7872329749103929,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/r2/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/0/r2/m0",
-   "item": "advanced-circuit",
-   "asked": null,
-   "got": 0.48888888888888893,
-   "connected": null,
-   "oracle_end": "bay_pmbay/c1/rp/red2/0/r2/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/c/m0",
-   "item": "copper-plate",
-   "asked": null,
-   "got": 1.1333333333333344,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/c/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/c/m0",
-   "item": "copper-cable",
-   "asked": null,
-   "got": 2.8111111111111113,
-   "connected": null,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/c/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/r1/m0",
-   "item": "plastic-bar",
-   "asked": null,
-   "got": 0.5667086200716837,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/r1/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/r1/m0",
-   "item": "copper-cable",
-   "asked": null,
-   "got": 1.1334172401433673,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/r1/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/r1/m0",
-   "item": "electronic-circuit",
-   "asked": null,
-   "got": 0.5667086200716837,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/r1/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/r1/m0",
-   "item": "advanced-circuit",
-   "asked": null,
-   "got": 0.35555555555555557,
-   "connected": null,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/r1/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/r2/m0",
-   "item": "plastic-bar",
-   "asked": null,
-   "got": 0.8555661827956994,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/r2/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/r2/m0",
-   "item": "copper-cable",
-   "asked": null,
-   "got": 1.7111323655913988,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/r2/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/r2/m0",
-   "item": "electronic-circuit",
-   "asked": null,
-   "got": 0.8555661827956994,
-   "connected": true,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/r2/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red2/1/r2/m0",
-   "item": "advanced-circuit",
-   "asked": null,
-   "got": 0.5277777777777778,
-   "connected": null,
-   "oracle_end": "bay_pmbay/c1/rp/red2/1/r2/m0"
-  },
-  {
-   "end": "bay_pmbay/c1/rp/red/0/c/m0",
-   "item": "copper-plate",
-   "asked": null,
-   "got": 1.2674403942652335,
-   "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/0/c/m0"
   },
   {
    "end": "bay_pmbay/c1/rp/red/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.1444444444444444,
+   "got": 3.3034825870646767,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/0/c/m0"
   },
@@ -708,7 +708,7 @@
    "end": "bay_pmbay/c1/rp/red/0/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8997426015531662,
+   "got": 0.8955650985663087,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/0/r1/m0"
   },
@@ -716,7 +716,7 @@
    "end": "bay_pmbay/c1/rp/red/0/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7994852031063324,
+   "got": 1.7911301971326175,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/0/r1/m0"
   },
@@ -724,7 +724,7 @@
    "end": "bay_pmbay/c1/rp/red/0/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8997426015531662,
+   "got": 0.8955650985663087,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/0/r1/m0"
   },
@@ -732,7 +732,7 @@
    "end": "bay_pmbay/c1/rp/red/0/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5611111111111111,
+   "got": 0.5572139303482587,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/0/r1/m0"
   },
@@ -740,7 +740,7 @@
    "end": "bay_pmbay/c1/rp/red/0/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.7872329749103923,
+   "got": 0.7849593965655579,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/0/r2/m0"
   },
@@ -748,7 +748,7 @@
    "end": "bay_pmbay/c1/rp/red/0/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.5744659498207847,
+   "got": 1.5699187931311158,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/0/r2/m0"
   },
@@ -756,7 +756,7 @@
    "end": "bay_pmbay/c1/rp/red/0/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.7872329749103923,
+   "got": 0.7849593965655579,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/0/r2/m0"
   },
@@ -764,7 +764,7 @@
    "end": "bay_pmbay/c1/rp/red/0/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.48888888888888893,
+   "got": 0.48756218905472637,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/0/r2/m0"
   },
@@ -772,7 +772,7 @@
    "end": "bay_pmbay/c1/rp/red/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.066666666666667,
+   "got": 0.9552238805970149,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/1/c/m0"
   },
@@ -780,7 +780,7 @@
    "end": "bay_pmbay/c1/rp/red/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.6444444444444444,
+   "got": 2.3681592039800994,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/1/c/m0"
   },
@@ -788,7 +788,7 @@
    "end": "bay_pmbay/c1/rp/red/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.5000000000000011,
+   "got": 0.43779651005724163,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/1/r1/m0"
   },
@@ -796,7 +796,7 @@
    "end": "bay_pmbay/c1/rp/red/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.0000000000000022,
+   "got": 0.8755930201144833,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/1/r1/m0"
   },
@@ -804,7 +804,7 @@
    "end": "bay_pmbay/c1/rp/red/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.5000000000000011,
+   "got": 0.43779651005724163,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/1/r1/m0"
   },
@@ -812,7 +812,7 @@
    "end": "bay_pmbay/c1/rp/red/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.3111111111111111,
+   "got": 0.2736318407960199,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/1/r1/m0"
   },
@@ -820,7 +820,7 @@
    "end": "bay_pmbay/c1/rp/red/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8454027396953414,
+   "got": 0.7644777403306066,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/1/r2/m0"
   },
@@ -828,7 +828,7 @@
    "end": "bay_pmbay/c1/rp/red/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.6908054793906828,
+   "got": 1.5289554806612131,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/1/r2/m0"
   },
@@ -836,7 +836,7 @@
    "end": "bay_pmbay/c1/rp/red/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8454027396953414,
+   "got": 0.7644777403306066,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/1/r2/m0"
   },
@@ -844,7 +844,7 @@
    "end": "bay_pmbay/c1/rp/red/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5222222222222223,
+   "got": 0.47263681592039797,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/1/r2/m0"
   },
@@ -852,7 +852,7 @@
    "end": "bay_pmbay/c1/rp/red/2/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.06666666666666667,
+   "got": 0.13930348258706468,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/2/c/m0"
   },
@@ -860,7 +860,7 @@
    "end": "bay_pmbay/c1/rp/red/2/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.16666666666666666,
+   "got": 0.3383084577114428,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/2/c/m0"
   },
@@ -868,7 +868,7 @@
    "end": "bay_pmbay/c1/rp/red/2/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.01111111111111112,
+   "got": 0.009950248756218888,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/2/r1/m0"
   },
@@ -876,7 +876,7 @@
    "end": "bay_pmbay/c1/rp/red/2/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.02222222222222224,
+   "got": 0.019900497512437776,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/2/r1/m0"
   },
@@ -884,7 +884,7 @@
    "end": "bay_pmbay/c1/rp/red/2/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.01111111111111112,
+   "got": 0.009950248756218888,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/2/r1/m0"
   },
@@ -892,7 +892,7 @@
    "end": "bay_pmbay/c1/rp/red/2/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.005555555555555556,
+   "got": 0.009950248756218905,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/2/r1/m0"
   },
@@ -900,7 +900,7 @@
    "end": "bay_pmbay/c1/rp/red/2/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.06666666666666678,
+   "got": 0.1791044776119404,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/2/r2/m0"
   },
@@ -908,7 +908,7 @@
    "end": "bay_pmbay/c1/rp/red/2/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.13333333333333355,
+   "got": 0.3582089552238808,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/2/r2/m0"
   },
@@ -916,7 +916,7 @@
    "end": "bay_pmbay/c1/rp/red/2/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.06666666666666678,
+   "got": 0.1791044776119404,
    "connected": true,
    "oracle_end": "bay_pmbay/c1/rp/red/2/r2/m0"
   },
@@ -924,7 +924,7 @@
    "end": "bay_pmbay/c1/rp/red/2/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.03888888888888889,
+   "got": 0.10945273631840796,
    "connected": null,
    "oracle_end": "bay_pmbay/c1/rp/red/2/r2/m0"
   },
@@ -932,7 +932,7 @@
    "end": "bay_pmbay/c2/cua/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.627480158730161,
+   "got": 1.6222237029140023,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/cua/0/f/m0"
   },
@@ -940,7 +940,7 @@
    "end": "bay_pmbay/c2/cua/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.8222222222222222,
+   "got": 1.8208955223880599,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/cua/0/f/m0"
   },
@@ -948,7 +948,7 @@
    "end": "bay_pmbay/c2/cua/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.8777681051587258,
+   "got": 1.875843205845772,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/cua/1/f/m0"
   },
@@ -956,7 +956,7 @@
    "end": "bay_pmbay/c2/cua/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.099502487562189,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/cua/1/f/m0"
   },
@@ -964,7 +964,7 @@
    "end": "bay_pmbay/c2/cua/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.87776810515873,
+   "got": 1.8758432058457706,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/cua/2/f/m0"
   },
@@ -972,7 +972,7 @@
    "end": "bay_pmbay/c2/cua/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.099502487562189,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/cua/2/f/m0"
   },
@@ -980,7 +980,7 @@
    "end": "bay_pmbay/c2/cua/3/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.7557906746031715,
+   "got": 1.7563829513148548,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/cua/3/f/m0"
   },
@@ -988,7 +988,7 @@
    "end": "bay_pmbay/c2/cua/3/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.9666666666666666,
+   "got": 1.9701492537313434,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/cua/3/f/m0"
   },
@@ -996,7 +996,7 @@
    "end": "bay_pmbay/c2/cua/4/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.472432787698413,
+   "got": 1.4772450359808118,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/cua/4/f/m0"
   },
@@ -1004,7 +1004,7 @@
    "end": "bay_pmbay/c2/cua/4/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.6500000000000001,
+   "got": 1.6567164179104477,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/cua/4/f/m0"
   },
@@ -1012,7 +1012,7 @@
    "end": "bay_pmbay/c2/cur/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 0.6943439980158739,
+   "got": 0.7611940298507468,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/cur/0/f/m0"
   },
@@ -1020,7 +1020,7 @@
    "end": "bay_pmbay/c2/cur/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.7777777777777778,
+   "got": 0.855721393034826,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/cur/0/f/m0"
   },
@@ -1028,7 +1028,7 @@
    "end": "bay_pmbay/c2/cur/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.8777681051587294,
+   "got": 1.8802852811833695,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/cur/1/f/m0"
   },
@@ -1036,7 +1036,7 @@
    "end": "bay_pmbay/c2/cur/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.1055555555555556,
+   "got": 2.1044776119402986,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/cur/1/f/m0"
   },
@@ -1044,7 +1044,7 @@
    "end": "bay_pmbay/c2/cur/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.755790674603176,
+   "got": 1.7563829513148548,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/cur/2/f/m0"
   },
@@ -1052,7 +1052,7 @@
    "end": "bay_pmbay/c2/cur/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.9666666666666668,
+   "got": 1.9651741293532339,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/cur/2/f/m0"
   },
@@ -1060,7 +1060,7 @@
    "end": "bay_pmbay/c2/fea/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6274801587301593,
+   "got": 1.6222237029140023,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/fea/0/f/m0"
   },
@@ -1068,7 +1068,7 @@
    "end": "bay_pmbay/c2/fea/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8222222222222222,
+   "got": 1.8208955223880599,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/fea/0/f/m0"
   },
@@ -1076,7 +1076,7 @@
    "end": "bay_pmbay/c2/fea/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8777681051587332,
+   "got": 1.8060848908359972,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/fea/1/f/m0"
   },
@@ -1084,7 +1084,7 @@
    "end": "bay_pmbay/c2/fea/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1055555555555556,
+   "got": 2.0199004975124377,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/fea/1/f/m0"
   },
@@ -1092,7 +1092,7 @@
    "end": "bay_pmbay/c2/fea/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.9887936507936528,
+   "got": 1.9898301350390881,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/fea/2/f/m0"
   },
@@ -1100,7 +1100,7 @@
    "end": "bay_pmbay/c2/fea/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.227777777777778,
+   "got": 2.228855721393035,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/fea/2/f/m0"
   },
@@ -1108,7 +1108,7 @@
    "end": "bay_pmbay/c2/fea/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7557906746031737,
+   "got": 1.7608250266524506,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/fea/3/f/m0"
   },
@@ -1116,7 +1116,7 @@
    "end": "bay_pmbay/c2/fea/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666666,
+   "got": 1.9701492537313434,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/fea/3/f/m0"
   },
@@ -1124,7 +1124,7 @@
    "end": "bay_pmbay/c2/ga/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 4.466666666666667,
+   "got": 5.0390016690739845,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/ga/0/c/m0"
   },
@@ -1132,7 +1132,7 @@
    "end": "bay_pmbay/c2/ga/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 11.077777777777778,
+   "got": 12.497512437810945,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/ga/0/c/m0"
   },
@@ -1140,7 +1140,7 @@
    "end": "bay_pmbay/c2/ga/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 3.7000000000000006,
+   "got": 4.160166907398493,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/ga/0/g/m0"
   },
@@ -1148,7 +1148,7 @@
    "end": "bay_pmbay/c2/ga/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 11.1,
+   "got": 12.48050072219548,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/ga/0/g/m0"
   },
@@ -1156,7 +1156,7 @@
    "end": "bay_pmbay/c2/ga/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 4.588888888888889,
+   "got": 5.159203980099503,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/ga/0/g/m0"
   },
@@ -1164,7 +1164,7 @@
    "end": "bay_pmbay/c2/ga/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.3950317921146957,
+   "got": 0.9253731343283592,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/ga/1/c/m0"
   },
@@ -1172,7 +1172,7 @@
    "end": "bay_pmbay/c2/ga/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.466666666666667,
+   "got": 2.2885572139303485,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/ga/1/c/m0"
   },
@@ -1180,7 +1180,7 @@
    "end": "bay_pmbay/c2/ga/1/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.155555555555555,
+   "got": 0.7661691542288551,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/ga/1/g/m0"
   },
@@ -1188,7 +1188,7 @@
    "end": "bay_pmbay/c2/ga/1/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.466666666666665,
+   "got": 2.2985074626865654,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/ga/1/g/m0"
   },
@@ -1196,7 +1196,7 @@
    "end": "bay_pmbay/c2/ga/1/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.4333333333333333,
+   "got": 0.9502487562189055,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/ga/1/g/m0"
   },
@@ -1204,7 +1204,7 @@
    "end": "bay_pmbay/c2/gb/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 3.8666666666666667,
+   "got": 3.677501460439735,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/gb/0/c/m0"
   },
@@ -1212,7 +1212,7 @@
    "end": "bay_pmbay/c2/gb/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 9.588888888888889,
+   "got": 9.124378109452737,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/gb/0/c/m0"
   },
@@ -1220,7 +1220,7 @@
    "end": "bay_pmbay/c2/gb/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 3.1773476702508963,
+   "got": 3.04975124378109,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/gb/0/g/m0"
   },
@@ -1228,7 +1228,7 @@
    "end": "bay_pmbay/c2/gb/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 9.53204301075269,
+   "got": 9.14925373134327,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/gb/0/g/m0"
   },
@@ -1236,7 +1236,7 @@
    "end": "bay_pmbay/c2/gb/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 3.9388888888888887,
+   "got": 3.7860696517412933,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/gb/0/g/m0"
   },
@@ -1244,23 +1244,23 @@
    "end": "bay_pmbay/c2/pl/p1/m1/m0",
    "item": "coal",
    "asked": null,
-   "got": 1.2238453032015064,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c2/pl/p1/m1/m0"
   },
   {
    "end": "bay_pmbay/c2/pl/p1/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 24.476906064030132,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c2/pl/p1/m1/m0"
   },
   {
    "end": "bay_pmbay/c2/pl/p1/m1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 2.888888888888889,
+   "got": 0.0,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/pl/p1/m1/m0"
   },
@@ -1292,7 +1292,7 @@
    "end": "bay_pmbay/c2/pl/p2/m1/m0",
    "item": "coal",
    "asked": null,
-   "got": 1.2238886478342736,
+   "got": 2.141956252635128,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/pl/p2/m1/m0"
   },
@@ -1300,7 +1300,7 @@
    "end": "bay_pmbay/c2/pl/p2/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 24.477772956685474,
+   "got": 42.83912505270256,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/pl/p2/m1/m0"
   },
@@ -1308,7 +1308,7 @@
    "end": "bay_pmbay/c2/pl/p2/m1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 2.888888888888889,
+   "got": 5.054726368159204,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/pl/p2/m1/m0"
   },
@@ -1316,23 +1316,23 @@
    "end": "bay_pmbay/c2/pl/p2/m2/m0",
    "item": "coal",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.4533265874019728,
+   "connected": true,
    "oracle_end": "bay_pmbay/c2/pl/p2/m2/m0"
   },
   {
    "end": "bay_pmbay/c2/pl/p2/m2/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 9.066531748039457,
+   "connected": true,
    "oracle_end": "bay_pmbay/c2/pl/p2/m2/m0"
   },
   {
    "end": "bay_pmbay/c2/pl/p2/m2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.0,
+   "got": 1.064676616915423,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/pl/p2/m2/m0"
   },
@@ -1340,7 +1340,7 @@
    "end": "bay_pmbay/c2/prod/0/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.9444444444444443,
+   "got": 0.945273631840796,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/0/u/m0"
   },
@@ -1348,7 +1348,7 @@
    "end": "bay_pmbay/c2/prod/0/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.9444444444444443,
+   "got": 0.945273631840796,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/0/u/m0"
   },
@@ -1356,7 +1356,7 @@
    "end": "bay_pmbay/c2/prod/0/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.18888888888888888,
+   "got": 0.1890547263681592,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/prod/0/u/m0"
   },
@@ -1364,7 +1364,7 @@
    "end": "bay_pmbay/c2/prod/1/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.0833333333333333,
+   "got": 1.0696517412935322,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/1/u/m0"
   },
@@ -1372,7 +1372,7 @@
    "end": "bay_pmbay/c2/prod/1/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 1.0833333333333333,
+   "got": 1.0696517412935322,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/1/u/m0"
   },
@@ -1380,7 +1380,7 @@
    "end": "bay_pmbay/c2/prod/1/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.21666666666666667,
+   "got": 0.21393034825870647,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/prod/1/u/m0"
   },
@@ -1388,7 +1388,7 @@
    "end": "bay_pmbay/c2/prod/2/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.0555555555555556,
+   "got": 0.9203980099502488,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/2/u/m0"
   },
@@ -1396,7 +1396,7 @@
    "end": "bay_pmbay/c2/prod/2/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 1.0555555555555556,
+   "got": 0.9203980099502488,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/2/u/m0"
   },
@@ -1404,7 +1404,7 @@
    "end": "bay_pmbay/c2/prod/2/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.2111111111111111,
+   "got": 0.18407960199004977,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/prod/2/u/m0"
   },
@@ -1412,7 +1412,7 @@
    "end": "bay_pmbay/c2/prod/3/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.6111111111111112,
+   "got": 0.5970149253731343,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/3/u/m0"
   },
@@ -1420,7 +1420,7 @@
    "end": "bay_pmbay/c2/prod/3/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.6111111111111112,
+   "got": 0.5970149253731343,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/3/u/m0"
   },
@@ -1428,7 +1428,7 @@
    "end": "bay_pmbay/c2/prod/3/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.12222222222222223,
+   "got": 0.11940298507462686,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/prod/3/u/m0"
   },
@@ -1436,7 +1436,7 @@
    "end": "bay_pmbay/c2/prod/4/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.08333333333333333,
+   "got": 0.24875621890547261,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/4/u/m0"
   },
@@ -1444,7 +1444,7 @@
    "end": "bay_pmbay/c2/prod/4/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.08333333333333333,
+   "got": 0.24875621890547261,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/prod/4/u/m0"
   },
@@ -1452,7 +1452,7 @@
    "end": "bay_pmbay/c2/prod/4/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.016666666666666666,
+   "got": 0.04975124378109452,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/prod/4/u/m0"
   },
@@ -1460,7 +1460,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.3333333333333328,
+   "got": 1.3528007743540365,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/c/m0"
   },
@@ -1468,7 +1468,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.3000000000000003,
+   "got": 3.36318407960199,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/c/m0"
   },
@@ -1476,7 +1476,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8998951612903223,
+   "got": 0.8769772909645323,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/r1/m0"
   },
@@ -1484,7 +1484,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7997903225806446,
+   "got": 1.7539545819290645,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/r1/m0"
   },
@@ -1492,7 +1492,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8998951612903223,
+   "got": 0.8769772909645323,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/r1/m0"
   },
@@ -1500,7 +1500,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5555555555555556,
+   "got": 0.5472636815920399,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/r1/m0"
   },
@@ -1508,7 +1508,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.7872329749103927,
+   "got": 0.7849593965655584,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/r2/m0"
   },
@@ -1516,7 +1516,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.5744659498207854,
+   "got": 1.5699187931311167,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/r2/m0"
   },
@@ -1524,7 +1524,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.7872329749103927,
+   "got": 0.7849593965655584,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/r2/m0"
   },
@@ -1532,7 +1532,7 @@
    "end": "bay_pmbay/c2/rp/red2/0/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.48888888888888893,
+   "got": 0.48756218905472637,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red2/0/r2/m0"
   },
@@ -1540,7 +1540,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.1333333333333335,
+   "got": 1.134328358208957,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/c/m0"
   },
@@ -1548,7 +1548,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.8111111111111113,
+   "got": 2.8159203980099505,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/c/m0"
   },
@@ -1556,7 +1556,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.5101042293906803,
+   "got": 0.5870646766169146,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/r1/m0"
   },
@@ -1564,7 +1564,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.0202084587813607,
+   "got": 1.1741293532338293,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/r1/m0"
   },
@@ -1572,7 +1572,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.5101042293906803,
+   "got": 0.5870646766169146,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/r1/m0"
   },
@@ -1580,7 +1580,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.36318407960199006,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/r1/m0"
   },
@@ -1588,7 +1588,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8325273670848278,
+   "got": 0.815220026881721,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/r2/m0"
   },
@@ -1596,7 +1596,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.6650547341696555,
+   "got": 1.630440053763442,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/r2/m0"
   },
@@ -1604,7 +1604,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8325273670848278,
+   "got": 0.815220026881721,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/r2/m0"
   },
@@ -1612,7 +1612,7 @@
    "end": "bay_pmbay/c2/rp/red2/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5166666666666667,
+   "got": 0.5074626865671642,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red2/1/r2/m0"
   },
@@ -1620,7 +1620,7 @@
    "end": "bay_pmbay/c2/rp/red/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.371602177419355,
+   "got": 1.3377327876745309,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/0/c/m0"
   },
@@ -1628,7 +1628,7 @@
    "end": "bay_pmbay/c2/rp/red/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.4,
+   "got": 3.3233830845771144,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/0/c/m0"
   },
@@ -1636,7 +1636,7 @@
    "end": "bay_pmbay/c2/rp/red/0/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8998760267323768,
+   "got": 0.8954870894185004,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/0/r1/m0"
   },
@@ -1644,7 +1644,7 @@
    "end": "bay_pmbay/c2/rp/red/0/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7997520534647535,
+   "got": 1.7909741788370008,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/0/r1/m0"
   },
@@ -1652,7 +1652,7 @@
    "end": "bay_pmbay/c2/rp/red/0/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8998760267323768,
+   "got": 0.8954870894185004,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/0/r1/m0"
   },
@@ -1660,7 +1660,7 @@
    "end": "bay_pmbay/c2/rp/red/0/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5555555555555556,
+   "got": 0.5522388059701493,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/0/r1/m0"
   },
@@ -1668,7 +1668,7 @@
    "end": "bay_pmbay/c2/rp/red/0/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.7872329749103932,
+   "got": 0.7769350024073173,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/0/r2/m0"
   },
@@ -1676,7 +1676,7 @@
    "end": "bay_pmbay/c2/rp/red/0/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.5744659498207865,
+   "got": 1.5538700048146346,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/0/r2/m0"
   },
@@ -1684,7 +1684,7 @@
    "end": "bay_pmbay/c2/rp/red/0/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.7872329749103932,
+   "got": 0.7769350024073173,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/0/r2/m0"
   },
@@ -1692,7 +1692,7 @@
    "end": "bay_pmbay/c2/rp/red/0/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.48888888888888893,
+   "got": 0.4825870646766169,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/0/r2/m0"
   },
@@ -1700,7 +1700,7 @@
    "end": "bay_pmbay/c2/rp/red/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.0,
+   "got": 0.9947650417268474,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/1/c/m0"
   },
@@ -1708,7 +1708,7 @@
    "end": "bay_pmbay/c2/rp/red/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.477777777777778,
+   "got": 2.4676616915422884,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/1/c/m0"
   },
@@ -1716,7 +1716,7 @@
    "end": "bay_pmbay/c2/rp/red/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.3888888888888895,
+   "got": 0.4676124150751623,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/1/r1/m0"
   },
@@ -1724,7 +1724,7 @@
    "end": "bay_pmbay/c2/rp/red/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.777777777777779,
+   "got": 0.9352248301503246,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/1/r1/m0"
   },
@@ -1732,7 +1732,7 @@
    "end": "bay_pmbay/c2/rp/red/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.3888888888888895,
+   "got": 0.4676124150751623,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/1/r1/m0"
   },
@@ -1740,7 +1740,7 @@
    "end": "bay_pmbay/c2/rp/red/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.2388888888888889,
+   "got": 0.2885572139303482,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/1/r1/m0"
   },
@@ -1748,7 +1748,7 @@
    "end": "bay_pmbay/c2/rp/red/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8336396005077672,
+   "got": 0.7654115685015785,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/1/r2/m0"
   },
@@ -1756,7 +1756,7 @@
    "end": "bay_pmbay/c2/rp/red/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.6672792010155344,
+   "got": 1.530823137003157,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/1/r2/m0"
   },
@@ -1764,7 +1764,7 @@
    "end": "bay_pmbay/c2/rp/red/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8336396005077672,
+   "got": 0.7654115685015785,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/1/r2/m0"
   },
@@ -1772,7 +1772,7 @@
    "end": "bay_pmbay/c2/rp/red/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5166666666666667,
+   "got": 0.47263681592039797,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/1/r2/m0"
   },
@@ -1780,7 +1780,7 @@
    "end": "bay_pmbay/c2/rp/red/2/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.06666666666666667,
+   "got": 0.11940298507462693,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/2/c/m0"
   },
@@ -1788,7 +1788,7 @@
    "end": "bay_pmbay/c2/rp/red/2/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.16666666666666666,
+   "got": 0.29850746268656714,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/2/c/m0"
   },
@@ -1796,31 +1796,31 @@
    "end": "bay_pmbay/c2/rp/red/2/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.011111111111111101,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c2/rp/red/2/r1/m0"
   },
   {
    "end": "bay_pmbay/c2/rp/red/2/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.022222222222222202,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c2/rp/red/2/r1/m0"
   },
   {
    "end": "bay_pmbay/c2/rp/red/2/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.011111111111111101,
-   "connected": true,
+   "got": 0.0,
+   "connected": false,
    "oracle_end": "bay_pmbay/c2/rp/red/2/r1/m0"
   },
   {
    "end": "bay_pmbay/c2/rp/red/2/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.011111111111111112,
+   "got": 0.0,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/2/r1/m0"
   },
@@ -1828,7 +1828,7 @@
    "end": "bay_pmbay/c2/rp/red/2/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.10000000000000014,
+   "got": 0.13930348258706485,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/2/r2/m0"
   },
@@ -1836,7 +1836,7 @@
    "end": "bay_pmbay/c2/rp/red/2/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.2000000000000003,
+   "got": 0.2786069651741297,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/2/r2/m0"
   },
@@ -1844,7 +1844,7 @@
    "end": "bay_pmbay/c2/rp/red/2/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.10000000000000014,
+   "got": 0.13930348258706485,
    "connected": true,
    "oracle_end": "bay_pmbay/c2/rp/red/2/r2/m0"
   },
@@ -1852,7 +1852,7 @@
    "end": "bay_pmbay/c2/rp/red/2/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.06666666666666667,
+   "got": 0.08457711442786069,
    "connected": null,
    "oracle_end": "bay_pmbay/c2/rp/red/2/r2/m0"
   },
@@ -1860,15 +1860,15 @@
    "end": "bay_pmbay/f_gas_in",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 95.1111111111111,
+   "got": 95.32338308457712,
    "connected": null,
    "oracle_end": "bay_pmbay/f_gas_in"
   },
   {
    "end": "bay_pmbay/out",
    "item": "productivity-module",
-   "asked": 2.037,
-   "got": 1.511111111111111,
+   "asked": 1.51,
+   "got": 1.5124378109452736,
    "connected": true,
    "oracle_end": "bay_pmbay/out"
   },
@@ -1876,7 +1876,7 @@
    "end": "bay_pmbay/s0n",
    "item": "coal",
    "asked": null,
-   "got": 2.533333333333333,
+   "got": 2.388059701492537,
    "connected": null,
    "oracle_end": "bay_pmbay/s0n"
   },
@@ -1884,7 +1884,7 @@
    "end": "bay_pmbay/s0s",
    "item": "coal",
    "asked": null,
-   "got": 2.3777777777777778,
+   "got": 2.383084577114428,
    "connected": null,
    "oracle_end": "bay_pmbay/s0s"
   },
@@ -1892,7 +1892,7 @@
    "end": "bay_pmbay/s1n",
    "item": "copper-ore",
    "asked": null,
-   "got": 13.072222222222223,
+   "got": 12.985074626865673,
    "connected": null,
    "oracle_end": "bay_pmbay/s1n"
   },
@@ -1900,7 +1900,7 @@
    "end": "bay_pmbay/s1s",
    "item": "copper-ore",
    "asked": null,
-   "got": 13.0,
+   "got": 12.985074626865673,
    "connected": null,
    "oracle_end": "bay_pmbay/s1s"
   },
@@ -1908,7 +1908,7 @@
    "end": "bay_pmbay/s2n",
    "item": "iron-ore",
    "asked": null,
-   "got": 7.322222222222223,
+   "got": 7.1940298507462686,
    "connected": null,
    "oracle_end": "bay_pmbay/s2n"
   },
@@ -1916,20 +1916,20 @@
    "end": "bay_pmbay/s2s",
    "item": "iron-ore",
    "asked": null,
-   "got": 7.3,
+   "got": 7.1840796019900495,
    "connected": null,
    "oracle_end": "bay_pmbay/s2s"
   }
  ],
- "ticks": 3600,
+ "ticks": 4020,
  "warm": "settle",
  "windows": 11,
  "settled": true,
- "start": 29400,
- "factorio": "2.1.26",
+ "start": 32760,
+ "factorio": "2.1.27",
  "research": "all",
  "metered_drivers": [],
- "passed": false,
- "layout_sha256": "cf08fbb877cb25ad6ccc0d6b73de3f20abea9e92cc804b9d40388cb64a791bac",
- "date": "2026-12-08T01:04:44"
+ "passed": true,
+ "layout_sha256": "721786d525fc019dd21d22ae4cbffaa76cc08459cae0d1c8953ce04ef42985bc",
+ "date": "2026-12-08T08:39:59"
 }
