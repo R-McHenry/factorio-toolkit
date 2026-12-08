@@ -662,8 +662,9 @@ def problems(results):
 def engine():
     """What runs the lane search's legs here, for the header: ``fkroute <version>`` when the
     kernel found is the one ``lanesearch.KERNEL`` names, else ``python`` with why (no fkroute,
-    another version found first on the path, FK_NATIVE=0). The worker imports the same tree
-    with the same environment, so this is its answer too."""
+    FK_NATIVE=0); another version found first on the path is ``lanesearch.KernelMismatch``,
+    raised here before any job runs. The worker imports the same tree with the same
+    environment, so this is its answer too."""
     if ROOT not in sys.path:
         sys.path.insert(0, ROOT)
     from fkcore import lanesearch
@@ -671,12 +672,7 @@ def engine():
         return f"fkroute {lanesearch.KERNEL}"
     if os.environ.get("FK_NATIVE", "1") == "0":
         return "python (FK_NATIVE=0)"
-    try:
-        import fkroute
-        found = getattr(fkroute, "__version__", "?")
-    except ImportError:
-        return f"python (no fkroute; lanesearch wants {lanesearch.KERNEL})"
-    return f"python (fkroute {found} found, lanesearch wants {lanesearch.KERNEL})"
+    return f"python (no fkroute; lanesearch wants {lanesearch.KERNEL})"
 
 
 def diff(a, b, echo=print):

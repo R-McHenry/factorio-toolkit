@@ -11,9 +11,10 @@ machine-to-machine links, a standing tree grown, waypoints, soft prices and othe
 so a move the kernel mirrors is on some job's path. ``CoverageTest`` holds that: the legs the
 kernel ran, the moves on the paths, the tree's hops.
 
-When the kernel is not the one ``lanesearch.KERNEL`` names (none built, or a stale one found
-first on the path), ``native_on()`` is False, every leg runs in Python and there is nothing to
-compare: the comparing tests are *skipped*, never passed. ``PlantedTest`` plants one-line
+With no fkroute at all (or FK_NATIVE=0) ``native_on()`` is False, every leg runs in Python and
+there is nothing to compare: the comparing tests are *skipped*, never passed. A kernel that is
+not the one ``lanesearch.KERNEL`` names (a stale one found first on the path) is an error:
+``native_on()`` raises ``KernelMismatch`` naming tools/native_build.py. ``PlantedTest`` plants one-line
 changes in ``_leg_py``'s own source and holds that the corpus catches each.
 
     python -m unittest tests.test_lane_parity            (inside 30 s)
@@ -22,6 +23,7 @@ changes in ``_leg_py``'s own source and holds that the corpus catches each.
 import inspect
 import os
 import random
+import re
 import sys
 import time
 import unittest
@@ -56,8 +58,8 @@ def why_python():
         found = f"fkroute {getattr(fkroute, '__version__', '?')} ({fkroute.__file__})"
     except ImportError:
         found = "no fkroute"
-    return (f"{found} is not the kernel lanesearch.KERNEL names ({ls.KERNEL}): the legs run in "
-            f"Python, nothing to compare (python tools/native_build.py)")
+    return (f"{found}: the legs run in Python, nothing to compare (python tools/native_build.py "
+            f"builds {ls.KERNEL})")
 
 
 # -- the corpus -------------------------------------------------------------------------------------
@@ -66,7 +68,8 @@ class Case:
 
     def __init__(self, name, occ, job, hosts=(), size=(22, 16), soft=None, costs=None,
                  orders=None, ug_open=False):
-        self.name, self.occ, self.job, self.hosts = name, set(occ), job, list(hosts)
+        self.name, self.occ, self.job = name, set(occ), job
+        self.hosts = hosts if isinstance(hosts, ls.Hosts) else list(hosts)   # (its alias kept)
         self.size, self.soft, self.costs, self.orders = size, soft, costs, orders
         self.ug_open = ug_open
 
@@ -200,6 +203,19 @@ def fam_prices(rnd):
         c.costs = dict(ls.COSTS, ug=3.0, turn=0.2, max_ug=7)
     else:
         c.ug_open = True
+    return c
+
+
+def fam_soft(rnd):
+    """``fam_way`` or ``fam_ends`` on soft ground almost everywhere, at prices that are not
+    binary fractions (a ring's ``NEG_PRES * asked / len(tiles)``): a sum taken in another order
+    is another float, and a tie goes another way."""
+    c = (fam_way if rnd.random() < 0.6 else fam_ends)(rnd)
+    if c is None:
+        return None
+    w, h = c.size
+    c.soft = {(x, y): rnd.choice([0.1, 0.2, 0.3, 1 / 3, 1 / 7, 0.7])
+              for x in range(w) for y in range(h) if rnd.random() < 0.8}
     return c
 
 
@@ -341,10 +357,45 @@ def fam_way(rnd):
     return Case("", occ, job, size=(w, h))
 
 
+def fam_alias(rnd):
+    """A belt end with belts of the net's own standing on behind it (the finish's W11,
+    ``Hosts.alias``: a template's feed belt): a leg that enters or rides onto one of them meets
+    the end there (kernel 0.5.10, the finish's W17). The end's own tile is walled in on some
+    seeds, so the row is the only way in."""
+    w, h = 22, 16
+    occ = {(rnd.randrange(w), rnd.randrange(h)) for _ in range(rnd.randrange(10, 40))}
+    y, gx = rnd.randrange(2, h - 2), rnd.randrange(8, 13)
+    x1 = min(w - 1, gx + 1 + rnd.randrange(3, 8))
+    lanes_ = rnd.choice([(0, 0), (0, 0), (0, F), (F, 0)])
+    row = [((x, y), E, "belt", lanes_) for x in range(gx + 1, x1)]
+    tiles = {t for t, *_r in row}
+    occ -= {(gx, y)}
+    occ |= tiles
+    if rnd.random() < 0.75:
+        occ |= {(gx - 1, y), (gx, y - 1), (gx, y + 1)}          # the end only by its row
+    starts, used = {}, {(gx, y)} | tiles
+    for _ in range(rnd.randint(1, 2)):
+        sy = rnd.randrange(0, h)
+        if (0, sy) in used:
+            continue
+        starts.setdefault(A, []).append(((0, sy), E, rnd.choice([(A, A), (A, 0), (0, A)])))
+        occ.discard((0, sy))
+        used.add((0, sy))
+    if not starts:
+        return None
+    # (a side-load onto the row puts the net on one lane: (A, A) is met only at the end's tile)
+    need = rnd.choice([(A, 0), (0, A), (A, ls.ANY), (ls.ANY, A), (A, A)])
+    goals = [ls.Fixed("c", (gx, y), E, need)]
+    hosts = ls.Hosts(row, alias={((gx, y), E): tiles})
+    job = ls.LaneJob(["a"], starts, None, goals, no_stub=rnd.random() < 0.3)
+    return Case("", occ, job, hosts, (w, h))
+
+
 #: (family, its maker, the seeds asked): a seed whose maker finds no room is no job
 FAMILIES = (("ends", fam_ends, 30), ("prices", fam_prices, 18), ("taps", fam_taps, 36),
             ("options", fam_options, 24), ("straight", fam_straight, 14),
-            ("links", fam_links, 16), ("standing", fam_standing, 16), ("way", fam_way, 10))
+            ("links", fam_links, 16), ("standing", fam_standing, 16), ("way", fam_way, 10),
+            ("soft", fam_soft, 16), ("alias", fam_alias, 24))
 _CORPUS = []
 
 
@@ -377,7 +428,7 @@ def same(a, b):
 
 # -- the tests ----------------------------------------------------------------------------------------
 class GateTest(unittest.TestCase):
-    """``native_on`` takes the kernel ``KERNEL`` names and no other."""
+    """``native_on`` takes the kernel ``KERNEL`` names; any other found is an error."""
 
     def test_the_kernel_is_named_exactly(self):
         self.assertRegex(ls.KERNEL, r"^\d+\.\d+\.\d+$")
@@ -386,11 +437,10 @@ class GateTest(unittest.TestCase):
             crate = next(l.split('"')[1] for l in fh if l.startswith("version"))
         self.assertEqual(ls.KERNEL, crate, "lanesearch.KERNEL is not the crate's version")
 
-    def test_any_other_version_runs_python(self):
+    def test_any_other_version_is_an_error(self):
         n = steiner._native
         if n is None or not hasattr(n, "lane_astar"):
-            self.assertFalse(ls.native_on())
-            self.skipTest("no fkroute: nothing to refuse")
+            self.skipTest("no fkroute of this tree to dress as another")
 
         class Other:
             def __init__(self, v):
@@ -403,16 +453,25 @@ class GateTest(unittest.TestCase):
             for v in (f"{major}.{minor}.{patch - 1}", f"{major}.{minor}.{patch + 1}",
                       f"{major}.{minor + 1}.0", f"{major}.{minor}", "0", "?"):
                 with mock.patch.object(steiner, "_native", Other(v)):
-                    self.assertFalse(ls.native_on(), v)
+                    with self.assertRaisesRegex(ls.KernelMismatch, "tools/native_build.py"):
+                        ls.native_on()
+                # an fkroute too old for steiner to drive (site-packages' 0.2.0) is named too
+                with mock.patch.object(steiner, "_native", None), \
+                        mock.patch.object(steiner, "_found", Other(v)):
+                    with self.assertRaisesRegex(ls.KernelMismatch, re.escape(f"fkroute {v} found")):
+                        ls.native_on()
             with mock.patch.object(steiner, "_native", Other(ls.KERNEL)):
                 self.assertTrue(ls.native_on())
-            with mock.patch.object(steiner, "_native", None):
+            with mock.patch.object(steiner, "_native", None), \
+                    mock.patch.object(steiner, "_found", None):
                 self.assertFalse(ls.native_on())
-        with mock.patch.dict(os.environ, {"FK_NATIVE": "0"}):
+        with mock.patch.dict(os.environ, {"FK_NATIVE": "0"}), \
+                mock.patch.object(steiner, "_native", Other("0.0.1")):
             self.assertFalse(ls.native_on())
 
-    def test_a_stale_kernel_runs_no_native_leg(self):
-        """With another version on the path every leg is Python's, check mode included."""
+    def test_a_stale_kernel_routes_nothing(self):
+        """With another version on the path a route stops on the error, in check mode too; it
+        lays no tree of Python legs in silence."""
         n = steiner._native
         if n is None or not hasattr(n, "lane_astar"):
             self.skipTest("no fkroute")
@@ -425,8 +484,10 @@ class GateTest(unittest.TestCase):
         case = corpus()[0]
         with mock.patch.object(steiner, "_native", Stale()), \
                 mock.patch.object(ls, "_leg_native", side_effect=AssertionError("native leg")):
-            case.route("check")
-            case.route("1")
+            for mode in ("check", "1"):
+                with self.assertRaises(ls.KernelMismatch):
+                    case.route(mode)
+            case.route("0")
 
 
 class CorpusTest(unittest.TestCase):
@@ -497,7 +558,7 @@ class CoverageTest(unittest.TestCase):
 
     def test_the_kernel_runs_the_legs_and_every_move_is_on_some_path(self):
         real = ls._leg_native
-        legs = {"asked": 0, "native": 0, "found": 0}
+        legs = {"asked": 0, "native": 0, "found": 0, "alias": 0}
         hows, fams = set(), {}
 
         def count(sp, starts, targets, limit):
@@ -510,6 +571,8 @@ class CoverageTest(unittest.TestCase):
                     hows.update(how for _p, how in got[0])
                     hows.update({"exit"} if any(p[3] for p, _h in got[0]) else ())
                     fams[self.fam] = fams.get(self.fam, 0) + 1
+                    end = got[0][-1][0]
+                    legs["alias"] += got[1] >= 0 and (end[0], end[1]) in sp.alias.get(got[1], ())
             return got
         moves, kinds = set(), set()
         with mock.patch.object(ls, "_leg_native", count), \
@@ -525,6 +588,8 @@ class CoverageTest(unittest.TestCase):
                     kinds.update(("ride",) if tree.rides else ())
         self.assertEqual(legs["asked"], legs["native"])       # no leg fell back
         self.assertGreater(legs["found"], 300)
+        # (kernel 0.5.10) a belt end met on its alias: the net's own belt behind it
+        self.assertGreater(legs["alias"], 0)
         # the path's move codes: every one the kernel lays is on some path
         self.assertEqual({ls.STEP, ls.JUMP, ls.STUB, ls.ENTER, ls.RIDE, ls.LEAVE, ls.ATTACH}
                          - hows, set())
@@ -559,10 +624,16 @@ PLANTS = (
     ("half the heuristic", "return float(best) * hscale if best < INF else 0.0",
      "return float(best) * hscale * 0.5 if best < INF else 0.0", "ends"),
     ("a tunnel under nothing", "if (seen_block or ug_open) and", "if True and", "prices"),
-    ("a stub's soft price halved", "cost += soft.get(n, 0.0) + soft.get(b, 0.0)",
-     "cost += soft.get(n, 0.0)", "prices"),
+    ("a stub's soft price halved", "cost += soft.get(b, 0.0)", "cost += 0.0", "prices"),
+    ("a stub's two soft prices summed first",
+     "cost += soft.get(n, 0.0)   # them: (n + b) first is another float\n"
+     "                        cost += soft.get(b, 0.0)",
+     "cost += soft.get(n, 0.0) + soft.get(b, 0.0)", "soft"),
     ("a tap's price not weighed", "if hit and price > 0.0:", "if hit and price > 1.0:",
      "options"),
+    ("an end's alias not met",
+     "if not hit and came in (ENTER, RIDE) and (x, y) in sp.alias.get(i, ()):", "if False:",
+     "alias"),
 )
 
 

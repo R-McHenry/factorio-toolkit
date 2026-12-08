@@ -126,6 +126,9 @@ try:
     import fkroute as _native
 except ImportError:          # stdlib only: the native kernel is a speed-up, never a dependency
     _native = None
+#: the fkroute the import found, whatever its version (``_native`` drops one too old to drive):
+#: lanesearch names it when it is not the kernel its leg is written for
+_found = _native
 
 #: the kernel this module drives: an older fkroute (no physics table) is left alone and the
 #: Python search runs, as without one

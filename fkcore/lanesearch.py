@@ -58,7 +58,7 @@ from .steiner import DX, DY, INF, _ent, _fdir, _tap_ent
 
 __all__ = ["EMPTY", "FOREIGN", "ANY", "COSTS", "Fixed", "Way", "Tap", "Host", "Hosts",
            "LaneJob", "LaneTree", "Result", "Standing", "route", "build_hosts", "lanes_ok",
-           "native_on"]
+           "native_on", "KernelMismatch"]
 
 EMPTY, FOREIGN, ANY = 0, 255, -1
 #: in a goal's need while a net still has drivers to attach: the net itself, or nothing yet
@@ -2272,8 +2272,8 @@ class _Spec:
         self.moves = tree.moves
         self.host_ok = {t: e[5] for (t, _s), e in entries.items() if e[6] == 1}
         #: the finish, W11: {goal index: host tiles} this net's own belts that stand behind a
-        #: belt end of it (``Hosts.alias``): the net aboard there meets the end. A Python-only
-        #: move: a leg with one runs in Python (``_leg``)
+        #: belt end of it (``Hosts.alias``): the net aboard there meets the end (kernel 0.5.10
+        #: takes it too)
         self.alias = {}
 
     def merge(self, via, src, dst, ug, lanes, content):
@@ -2557,8 +2557,9 @@ def _leg_py(sp, starts, targets, limit):
                     if lanes is None:
                         continue
                     cost = gs + 2 * k["belt"]
-                    if soft:
-                        cost += soft.get(n, 0.0) + soft.get(b, 0.0)
+                    if soft:                   # one tile's price at a time, as the kernel adds
+                        cost += soft.get(n, 0.0)   # them: (n + b) first is another float
+                        cost += soft.get(b, 0.0)
                     _push(heap, g, parent, (nx, ny, hn, 0, lanes[0], lanes[1]), st, STUB, cost, hh)
             # a belt a stub side-loads stays a plain belt: an entrance side-loaded passes only
             # its open side's lane (the table), which is not what the stub was for
@@ -2644,15 +2645,29 @@ def _trace(parent, st):
 
 
 # -- the native kernel (optional) -------------------------------------------------------------------
+class KernelMismatch(RuntimeError):
+    """The fkroute found is not the kernel ``KERNEL`` names."""
+
+
 def native_on():
-    """True when the leg runs in fkroute: its ``lane_astar`` with the physics taken, FK_NATIVE
-    not 0, and its version ``KERNEL`` exactly. Any other fkroute (an older one pip left on the
-    path, a newer one from another tree) and the legs run in Python: the leg is mirrored step
-    for step, so a kernel is right for one ``_leg_py`` only."""
-    n = steiner._native
-    return n is not None and hasattr(n, "lane_astar") \
-        and str(getattr(n, "__version__", "")) == KERNEL and n.physics_ready() \
-        and os.environ.get("FK_NATIVE", "1") != "0"
+    """True when the leg runs in fkroute: its ``lane_astar`` with the physics taken and its
+    version ``KERNEL`` exactly; False with FK_NATIVE=0 or no fkroute at all (the legs run in
+    Python). Any other fkroute (an older one pip left on the path, one not rebuilt, a newer one
+    from another tree) raises ``KernelMismatch`` naming the rebuild: the leg is mirrored step
+    for step, so a kernel is right for one ``_leg_py`` only, and a quiet fall back to Python
+    legs is a route ~3x slower that nothing reports."""
+    if os.environ.get("FK_NATIVE", "1") == "0":
+        return False
+    n = steiner._native if steiner._native is not None else steiner._found
+    if n is None:
+        return False
+    v = str(getattr(n, "__version__", "?"))
+    if v != KERNEL or not hasattr(n, "lane_astar"):
+        raise KernelMismatch(
+            f"fkroute {v} found ({getattr(n, '__file__', '?')}), the lane search is written for "
+            f"{KERNEL}: rebuild it with 'python tools/native_build.py' in this tree (or set "
+            f"FK_NATIVE=0 to run every leg in Python)")
+    return n.physics_ready()
 
 
 #: the one fkroute version whose ``lane_astar`` mirrors ``_leg_py`` as it stands here (the
@@ -2661,10 +2676,11 @@ def native_on():
 #: refused a hit whose path ran over itself (``_leg_clear``), 0.5.7 makes a jump pay the price
 #: of a tunnel under another net's tunnel on its axis (the finish's W12: ``unitroute.Soft.spans``),
 #: 0.5.8 (the finish's W16) is the same leg in the kernel that lost the tile-state searches,
-#: and 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``).
-#: tests/test_lane_parity.py holds the two legs together and is skipped, not passed, where the
-#: kernel found is another; any other version and the legs run in Python
-KERNEL = "0.5.9"
+#: 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``), and
+#: 0.5.10 meets a belt end on a host tile of its ``alias`` (the finish's W17: no leg is left to
+#: Python). tests/test_lane_parity.py holds the two legs together; any other version found is
+#: an error (``native_on``)
+KERNEL = "0.5.10"
 
 
 def _leg_native(sp, starts, targets, limit):
@@ -2701,7 +2717,8 @@ def _leg_native(sp, starts, targets, limit):
         sorted(sp.no_turn), sorted(sp.no_jump), sorted(sp.taken), int(sp.me),
         (float(k["belt"]), float(k["turn"]), float(k["ug"]), float(k["ride"]), int(k["max_ug"]),
          float(sp.hscale)), int(limit), bool(sp.no_stub), tap_goal,
-        fronts=sorted(sp.own_fronts.items()), **more)
+        fronts=sorted(sp.own_fronts.items()),
+        alias=sorted((i, sorted(ts)) for i, ts in sp.alias.items() if ts), **more)
     # 0.5.5: no leg, with a hit refused on the way, is an empty path with goal -2
     sp.refused = False
     if got is None:
@@ -2825,7 +2842,7 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
 
 def _leg(sp, starts, targets, limit=60000):
     mode = os.environ.get("FK_NATIVE", "1")
-    if native_on() and not any(sp.alias.get(i) for i in targets):
+    if native_on():
         try:
             got = _leg_native(sp, starts, targets, limit)
         except (TypeError, OverflowError):
