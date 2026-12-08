@@ -1,6 +1,7 @@
 """A factory's netlist on its routed layout, through the V2 flow solver (fkcore.routed, CORE-V2.md):
 the routed rates and the too-thin lines that report_rates adds once a factory is laid out."""
 import os
+import re
 import unittest
 
 from fkcore import avail, connect, expand, fkp, lang, route, routed
@@ -193,7 +194,15 @@ net plastic: plast -> box
         lines, checks = routed.report(r, "t")
         self.assertEqual(checks, [])
         coal = next(l for l in lines if l.strip().startswith("coaln "))
-        self.assertIn("0.250/s required of 2.500/s", coal)          # not "unbounded"
+        # the requester is asked 0.25/s, not "unbounded", and the hand the search laid carries it.
+        # Which hand is the search's (PLAN-ROUTER step 2, "Added 12-06: inserter options,
+        # searched"; f652a77 prices a long hand against a short one): before, a 2.5/s hand; now
+        # one long-handed inserter (1.2/s), enough for 0.25/s
+        self.assertNotIn("unbounded", coal)
+        m = re.search(r"\((\S+)\): 0\.250/s required of ([0-9.]+)/s, ratio ([0-9.]+)", coal)
+        self.assertIsNotNone(m, coal)
+        self.assertGreaterEqual(float(m.group(2)), 0.25)
+        self.assertLess(float(m.group(3)), 1.0)
 
     def test_not_settled_says_so(self):
         r = _routed(CIRCUITS)
