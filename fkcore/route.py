@@ -114,7 +114,8 @@ from .ladder import RouteCtx
 from . import unitroute
 from . import handopts as handoptsmod
 
-__all__ = ["NetJob", "Routed", "jobs", "route_layout", "fluid_nets"]
+__all__ = ["NetJob", "Routed", "jobs", "route_layout", "route_unit", "route_net", "unit_order",
+           "fluid_nets"]
 
 _H = {0: 0, 4: 1, 8: 2, 12: 3}
 _DX = (0, 1, 0, -1)
@@ -324,6 +325,8 @@ class Routed:
     #: the classification of its rows)
     climb_secs: float = 0.0
     judge_secs: float = 0.0
+    #: SPEC B9: the nets a call for one unit or one net (``only``) left as they were, sorted
+    left: list = field(default_factory=list)
 
 
 class _Dressing:
@@ -1248,10 +1251,11 @@ def _sizing_hand(cat, *, ctx):
     return max(rungs, key=lambda h: (rate[h], -rungs.index(h)))
 
 
-def _sizing(flat, cat, *, ctx):
+def _sizing(flat, cat, *, ctx, asks=None):
     """What flows through every machine's side of a belt net as the design asks, and what one
     hand carries: ({(net, machine, "in" | "out"): items/s}, the sizing hand's take in items/s)
-    for ``ctx.need`` and ``ctx.hand_rate``. A consumer's take is its need at the utilisation the
+    for ``ctx.need`` and ``ctx.hand_rate``, read from the ask table (``asks``, ``steps.asks``'
+    result; made here when None). A consumer's take is its need at the utilisation the
     rate model solves (``routed.sizing_model``); a chest at a net's end takes its share of what
     reaches the sinks; a driver puts on what it makes. Every machine alike (12-07, Rory: no
     mall rule; a designer who wants a slow mall writes rate= on its chests, and the model
@@ -1266,7 +1270,7 @@ def _sizing(flat, cat, *, ctx):
         return {}, 0.0
     # SPEC A3: the one ask table (``steps.asks``); the router builds to its figures
     from . import steps as stepsmod
-    need = stepsmod.need_of(stepsmod.asks(flat, cat, ctx.model))
+    need = stepsmod.need_of(asks if asks is not None else stepsmod.asks(flat, cat, ctx.model))
     return need, take
 
 
@@ -4268,7 +4272,8 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  first=(), skip=(), memo=None, again=(), on_net=None,
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
-                 costs=None, standing=None, manual=(), ladders=None) -> Routed:
+                 costs=None, standing=None, manual=(), ladders=None, asks=None,
+                 only=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -4319,6 +4324,13 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
     ``ladder.Ladder``}, the choices of the build, a module or a net over the defaults
     (``RouteCtx.ladder_of``); None: the ones ``flat``'s source writes (``rungs.resolve``).
 
+    ``asks`` (SPEC A3): the factory's ask table (``steps.asks``' result) the nets are sized to;
+    None: made here from ``flat`` (the same function, so the same table). ``only`` (SPEC B9):
+    None, every net with no carriers in ``lay`` is routed; ``("net", names or patterns)`` or
+    ``("unit", path)`` ("" the nets outside every sealed module): only those are, and every
+    other net with no carriers is left as it is (``Routed.left``, a ``left`` line, no
+    failure). ``route_unit`` and ``route_net`` are this call with ``only`` set.
+
     The settings of the call are one ``ladder.RouteCtx`` (``route_ctx``), made here and handed
     down to every search; no module global is set, so nothing is put back on return."""
     over = parse_costs(costs)
@@ -4332,13 +4344,42 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                   skip=tuple(skip or ()), memo=memo or {}, fresh=tuple(again or ()),
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
                   keep=frozenset(keep or ()), stale=dict(stale or {}),
-                  regions=tuple(regions or ()), manual=tuple(manual or ()))
+                  regions=tuple(regions or ()), manual=tuple(manual or ()), asks=asks,
+                  only=only)
     ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
                     costs=over, ladders=ladders, pipe=pipe, standing=standing)
     res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
                         store=store, **policy, ctx=ctx)
     res.sizing = {"need": dict(ctx.need), "hand": ctx.hand_rate}
     return res
+
+
+def route_unit(flat, lay, cat, unit, **settings) -> Routed:
+    """SPEC B9: the router called for one unit. ``unit``: a sealed module's path, or "" for
+    the nets outside every sealed module. Its nets with no carriers in ``lay`` are routed as
+    ``route_layout`` routes them in a whole build (its ribbons and seeds first, its other
+    belt nets negotiated together, the climb, then its pipes; for "" the fluid nets outside
+    every unit last); every route that stands in ``lay`` is ground, and a host where the
+    whole build would offer it; every other net with nothing laid is left
+    (``Routed.left``). ``settings``: ``route_layout``'s keywords (``asks``: the ask table).
+    A whole build is this call for each unit in turn, innermost first, each on the layout
+    the one before returned (``unit_order``)."""
+    return route_layout(flat, lay, cat, only=("unit", unit), **settings)
+
+
+def route_net(flat, lay, cat, net, **settings) -> Routed:
+    """SPEC B9: the router called for one net (a name, or names and patterns), on the
+    ground as it stands in ``lay``: no other net with nothing laid is searched with it, so it
+    negotiates with none. ``settings``: ``route_layout``'s keywords."""
+    return route_layout(flat, lay, cat, only=("net", net), **settings)
+
+
+def unit_order(flat, lay):
+    """The compile units of a factory in the order a whole build routes them: the sealed
+    modules placed in ``lay`` innermost first, then "" (the nets outside every one)."""
+    units = [p for p, rec in lay.insts.items()
+             if rec.kind not in ("Literal", "Bus") and p in flat.insts and p in flat.sealed]
+    return sorted(units, key=lambda u: (-(u.count("/") + 1), u)) + [""]
 
 
 def route_ctx(cat, hand=None, pinned_hand=None, hand_size=None, ug=None, costs=None,
@@ -4458,7 +4499,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                   blocked=(), patch=None, group_budget=None, first=(),
                   skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
                   seeds=None, retry="changed", store=None, keep=frozenset(),
-                  stale=None, regions=(), manual=(), *, ctx) -> Routed:
+                  stale=None, regions=(), manual=(), asks=None, only=None, *, ctx) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
 
     5.0 (PLAN-ROUTER step 6, one contract): a net whose carriers are in ``lay`` already (a held
@@ -4495,7 +4536,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # model's cache, keyed by the model, missed every time: six solves of the rate model a
     # build where two are its whole answer, 30 of z2_35's 34 s; review, empirical[5])
     ctx.model = ratesmod.solve(flat)
-    ctx.need, ctx.hand_rate = _sizing(flat, cat, ctx=ctx)
+    ctx.need, ctx.hand_rate = _sizing(flat, cat, ctx=ctx, asks=asks)
     ctx.over = _over_asks(flat, cat, ctx.model)
     ctx.thru = _thru(flat, cat, ctx.model)
     js = jobs(flat, lay, cat, ctx=ctx)
@@ -4638,6 +4679,24 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # 3.0: the nets the build script leaves to the player (route --skip)
     manual = sorted({n for n in todo if _named(n, skip) or n in by_file} | yours)
     todo = [n for n in todo if n not in manual]
+    # SPEC B9: a call for one unit or one net (``only``) leaves every other net with nothing
+    # laid as it is: not searched, not failed. A unit with a net left is not compiled (its
+    # key and its store entry are the whole unit's)
+    left = set()
+    if only is not None:
+        how_only, which = only
+        if how_only == "unit":
+            def asked(n):
+                return _unit(n, sealed) == which
+        else:
+            which = (which,) if isinstance(which, str) else tuple(which)
+
+            def asked(n):
+                return _named(n, which) or any(_named(m, which) for m in fkpmod.net_names(n))
+        left = {n for n in js if n not in have and n not in abut and js[n].skip is None
+                and n not in manual and not asked(n)}
+        todo = [n for n in todo if n not in left]
+    partial = {_unit(n, sealed) for n in left}
     # 3.1.4: a sealed unit's fluid nets are laid with the unit, in its frame, as its belts are
     # (PLAN-3.0 §4's "not done": every fluid net went to one whole-world pass after the belts,
     # keyed and stored by no unit, so a module of pipes never compiled and the pass took the
@@ -4646,7 +4705,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     direct_fluid = set()             # the fluid pass-throughs whose boxes join directly
     fluid_abut = _fluid_plugin()
     for n in sorted(js, key=fkpmod.natural_key):
-        if js[n].fluid and n not in have and n not in kept and js[n].skip is None:
+        if js[n].fluid and n not in have and n not in kept and js[n].skip is None \
+                and n not in left:
             if _named(n, skip) or n in by_file:
                 manual.append(n)              # the build script leaves it (route --skip)
                 continue
@@ -4674,7 +4734,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # widest ways. A ribbon is routed whole only when every net of it is laid this run.
     from . import ribbons as ribmod
     pending = set(todo) | {n for n in js if n not in have and n not in patch and n not in abut
-                           and not js[n].fluid}
+                           and not js[n].fluid and n not in left}
     ribs = ribmod.plan(flat, cat, js, pending)
     ribs = {k: r for k, r in ribs.items() if any(n in todo for n in r.nets)}
     rib_of = {n: k for k, r in ribs.items() for n in r.nets}
@@ -5843,7 +5903,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # again after the store was lost.
     own_all = {u: [] for u in nets_of if u}
     for n in sorted(js, key=fkpmod.natural_key):
-        if js[n].skip is not None or n in have or n in manual or n in abut:
+        if js[n].skip is not None or n in have or n in manual or n in abut or n in left:
             continue
         u = _unit(n, sealed)
         if u:
@@ -5855,8 +5915,9 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     for e in base.entities.values():
         if e.owner.startswith("~"):
             standing_of.setdefault(e.owner[1:], []).append(e)
-    units = sorted(set(unit_keys) | set(own_all),
-                   key=lambda u: (-(u.count("/") + 1) if u else 1, u))
+    def unit_rank(u):
+        return (-(u.count("/") + 1) if u else 1, u)
+    units = sorted(set(unit_keys) | set(own_all), key=unit_rank)
     gidx = _Buckets(ents)            # 2.1.33: the ground by place, for the per-unit reads
     order, passes = [], 1
     # 3.1: the one compile store (fkcore.compiled); a path names the game folder's
@@ -6008,10 +6069,41 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if u:
             child_keys = [(c[len(u) + 1:], k) for c, k in keys_of.items()
                           if c.startswith(u + "/")]
-            kparts = unit_parts(flat, lay, cat, js, u, sealed, allmine, gidx, terrain,
-                                child_keys, seeds, settings, ctx=ctx)
+            kparts = None if u in partial else \
+                unit_parts(flat, lay, cat, js, u, sealed, allmine, gidx, terrain,
+                           child_keys, seeds, settings, ctx=ctx)
             rpart = _region_part(region_of, allmine, sealed[u], lay.insts[u].rot) \
                 if kparts is not None else []
+            if kparts is not None and any(js[n].fluid for n in allmine):
+                # SPEC U1: a unit's pipes are searched in its frame, but what stands past the
+                # frame's edge decides where they may go: no pipe beside another net's pipe,
+                # and a pipe-to-ground pairs with the first one facing it on its line. Until
+                # now that was no part of the key, and a twin took routes a search of its own
+                # would not have laid (plastic-cell: line/2 laid as line/1, 12 pipes where its
+                # own search lays 9). The fluid carriers that touch the frame from outside,
+                # and the pipe-to-ground ends within reach on a line through it, are in the key.
+                # The carriers of the units routed after it are left out: they were not there
+                # when it was routed, and a unit whose routes stand keys as a fresh one does
+                fx0, fy0, fx1, fy1, _t = sealed[u]
+                tf_u = _UnitTurn(sealed[u], lay.insts[u].rot)
+                ring = []
+                for e in gidx.near(fx0 - 11, fy0 - 11, fx1 + 11, fy1 + 11):
+                    if fx0 <= e.x < fx1 and fy0 <= e.y < fy1 or not e.owner.startswith("~") \
+                            or cat.kind(e.name) not in fluidmod._CARRIERS \
+                            or unit_rank(_unit(e.owner[1:], sealed)) > unit_rank(u):
+                        continue
+                    inx, iny = fx0 <= e.x < fx1, fy0 <= e.y < fy1
+                    if cat.kind(e.name) == "pipe-to-ground":
+                        near = (inx and fy0 - 11 <= e.y < fy1 + 11) \
+                            or (iny and fx0 - 11 <= e.x < fx1 + 11)
+                    else:
+                        near = fx0 - 1 <= e.x < fx1 + 1 and fy0 - 1 <= e.y < fy1 + 1 \
+                            and (inx or iny)
+                    if near:
+                        ring.append((e.name,) + tf_u.point(e.x, e.y)
+                                    + (tf_u.d16(e.dir) if e.dir is not None else -1,))
+                if ring:
+                    kparts = kparts + [("fluid ring", sorted(ring))]
             if rpart:
                 kparts = kparts + [("regions", rpart)]   # PLAN-FOOTPRINT wave 2
             ckey = None if kparts is None else key_of_parts(kparts)
@@ -6232,7 +6324,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # the fluid nets outside every sealed unit (3.1.4: a unit's own are laid with the unit)
     fluid_todo = sorted(n for n in js if js[n].fluid and n not in have and n not in kept
                         and js[n].skip is None and n not in manual and n not in abut
-                        and n not in added and n not in failed)
+                        and n not in added and n not in failed and n not in left)
 
     # a fluid net is searched in the whole box: its key is the ground as the fluid router finds it
     # (the fluid nets it lays this run are not in it), one hash for all of them
@@ -6288,6 +6380,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             lines.append(f"patched   {net}: {patched[net]}")
         elif job.skip:
             lines.append(f"skipped   {net}: {job.skip}")
+        elif net in left:
+            lines.append(f"left      {net}: not asked of this call (route_unit, route_net)")
         elif net in manual:
             who = ("the build script leaves it to you (route --skip)" if _named(net, skip)
                    else "its net file leaves it to you (status: manual)")
@@ -6405,7 +6499,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                   short, known, cinfo, sorted(through), pressure, levels, rides=rides,
                   shorts=shorts, climbs=list(climb_log), climb_secs=climb_time[0],
                   judge_secs=climb_time[1],
-                  accepted={n: "; ".join(t) for n, t in accepted.items()})
+                  accepted={n: "; ".join(t) for n, t in accepted.items()},
+                  left=sorted(left, key=fkpmod.natural_key))
 
 
 def seal_checks(flat, lay, cat):
