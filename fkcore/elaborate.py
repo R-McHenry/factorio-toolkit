@@ -269,6 +269,9 @@ class Flat:
     each: dict = field(default_factory=dict)
     #: 2.1, `bundle NAME: a, b`: bundle name -> its nets in ribbon order (belt k carries the k-th)
     bundles: dict = field(default_factory=dict)
+    #: SPEC S4, the designer's words in the source: [(net, [piece text], line)], [(net, line)]
+    seeds: list = field(default_factory=list)
+    unroutes: list = field(default_factory=list)
     #: 2.1: the port keys of every Stack cell's (and head's) `stack` pairs, where a belt runs on
     #: from one cell to the next (the rate model serves a short line's cells in that order)
     chain: set = field(default_factory=set)
@@ -276,9 +279,6 @@ class Flat:
     #: `net ... within "EXPR"` / `avoid "EXPR"`, and the top level's `keep-out "EXPR"` lines
     regions: dict = field(default_factory=dict)
     keep_outs: list = field(default_factory=list)
-    #: SPEC S4, the designer's words in the source: [(net, [piece text], line)], [(net, line)]
-    seeds: list = field(default_factory=list)
-    unroutes: list = field(default_factory=list)
 
     def is_dnp(self, key):
         """A machine key or instance path inside a DNP instance (2.0.63)."""
