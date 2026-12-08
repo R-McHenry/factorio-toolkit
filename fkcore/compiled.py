@@ -161,8 +161,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: a net leaves short by the machines short and then what they lack in items/s (``route._lack``),
 #: not the count alone; 5.0-w16.25 (test round 2, hand options): a machine the both-rows retry
 #: still leaves short is searched once more laid towards its cheapest option
-#: (``route._lane_job``)
-ROUTER = "5.0-w16.25"
+#: (``route._lane_job``); 5.0 (the release, 12-08): a seeded net is grown from its seed, never
+#: planned into a ribbon (``route._route_layout``), so a stored unit with a seeded wide net is
+#: laid again once
+ROUTER = "5.0"
 
 
 def store_dir(out):
