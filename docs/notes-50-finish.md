@@ -4101,7 +4101,7 @@ From 38f8e5a, `git merge --no-ff`, one at a time:
 | ROUTER / KERNEL | 5.0-w16.22 / 0.5.9 | 5.0-w16.23 / 0.5.10 |
 | route_bench --short | 20/20 routed, 14/20 full rate, 6 design-bound roots, 0 router-bound; 6.9 s (Python legs: the archive found only site-packages' fkroute 0.2.0) | the same 20/20 and 14/20, 6 design-bound, 0 router-bound; 4.5 s on fkroute 0.5.10 |
 | carriers a bench job | 21 37 37 27 18 14 49 4 15 42 33 43 159 191 194 188 185 23 128 76 | the same, every job |
-| hourglass line | (at 38f8e5a, the ladder climbed width) | "ladder: design: rung 2 (lanes) is off" (the judge side's defaults) |
+| hourglass line | "ladder: design at rung 5; width is off ...: width 4 fits and would meet it (13.50 -> 20.00/s)", with rungs 2 and 3 dry-run | "ladder: design: rung 2 (lanes) is off" (the judge side's defaults) |
 | test_m2m.HourglassTest waist | 4 failures | 4 failures (unchanged) |
 | test_hand_sizing `..._keys_as_before` | red ("hand options" in the key) | red, the same |
 
