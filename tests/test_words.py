@@ -1,0 +1,233 @@
+"""The designer's words and who owns a route piece (SPEC part 7): ``seed`` and ``unroute`` in
+the ``.fk`` source and as script calls, ``hold``, ``route --skip``, and ``design.owners``.
+
+Offline on ``games/redgreen`` built to its route step (about a second a build); sized at about
+fifteen seconds.
+"""
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from fkcore import design, fkp, flow, script  # noqa: E402
+from fkcore.catalog import Catalog  # noqa: E402
+
+CAT = Catalog.load()
+GAME = os.path.join(ROOT, "games", "redgreen")
+PIECE = "splitter 9,30.5 S"
+
+
+def places(rec):
+    return sorted((e.name, e.x, e.y, e.dir) for e in rec["ents"])
+
+
+class Case(unittest.TestCase):
+    def game(self):
+        d = tempfile.mkdtemp(prefix="fkwords-")
+        self.addCleanup(shutil.rmtree, d, True)
+        for n in ("main.fk", "nauvis.surface", "nauvis.build.fkb"):
+            shutil.copy(os.path.join(GAME, n), d)
+        return d
+
+    def script(self, d, before_route=(), route=""):
+        """The game's script with lines before its route step and words on it."""
+        with open(os.path.join(GAME, "nauvis.build.fkb"), encoding="utf-8") as fh:
+            out = []
+            for ln in fh.read().split("\n"):
+                if ln.startswith("route "):
+                    out += list(before_route)
+                    ln = ln.split("#")[0].rstrip() + " " + route
+                out.append(ln)
+        with open(os.path.join(d, "nauvis.build.fkb"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(out))
+
+    def build(self, d, runner=flow.run):
+        code, _ctx = runner(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
+                            echo=lambda _line: None, to="route")
+        self.assertEqual(code, 0)
+        with open(os.path.join(d, "out", "route.txt"), encoding="utf-8") as fh:
+            return fh.read()
+
+    def recs(self, d):
+        return design.read_all(os.path.join(d, "out"), "main")
+
+    def source(self, d, text):
+        with open(os.path.join(d, "main.fk"), "a", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n" + text + "\n")
+
+
+class OwnersTest(Case):
+    """SPEC S1: every route piece has exactly one owner, the toolkit or the designer."""
+
+    def test_every_status_is_an_owner_and_a_state(self):
+        e = fkp.Entity("~n/b0", "transport-belt", 0.5, 0.5, 4, {"net": "n"})
+        for status in design.STATUSES:
+            rec = {"status": status, "why": "", "ents": [e], "seed": []}
+            owner, state = design.owner_state(rec)
+            self.assertIn(owner, design.OWNERS, status)
+            self.assertIn(state, design.STATES, status)
+        by_you = {"status": "unrouted", "why": design.UNROUTED_BY_YOU + " (fk unroute)",
+                  "ents": [], "seed": []}
+        self.assertEqual(design.owner_state(by_you), ("toolkit", "waiting"))
+        self.assertEqual(design.owner_state(dict(by_you, why="no way")), ("toolkit", "failed"))
+
+    def test_each_piece_of_a_built_factory_has_one_owner(self):
+        d = self.game()
+        self.script(d, [f"seed gear '{PIECE}'", "hold cable"])
+        self.build(d)                      # cable has no route yet: held from the next build
+        self.build(d)
+        recs = self.recs(d)
+        seen = 0
+        for net, rec in recs.items():
+            own = design.owners(rec)
+            self.assertEqual(sorted(own), sorted(e.key for e in rec["ents"]), net)
+            self.assertLessEqual(set(own.values()), set(design.OWNERS), net)
+            seen += len(own)
+        self.assertGreater(seen, 300)
+        gear = design.owners(recs["gear"])
+        self.assertEqual([k for k, o in gear.items() if o == "designer"], ["~gear/p0"])
+        self.assertEqual(set(design.owners(recs["cable"]).values()), {"designer"})
+        self.assertEqual(set(design.owners(recs["iron"]).values()), {"toolkit"})
+        self.assertEqual(design.owner_state(recs["cable"]), ("designer", "routed"))
+        # a piece a patch set is the designer's too
+        e = recs["iron"]["ents"][0]
+        e.attrs["patch"] = "p"
+        self.assertEqual(design.owners(recs["iron"])[e.key], "designer")
+
+
+class SeedTest(Case):
+    """SPEC S4, S3: ``seed`` in the source and as a script call mean the same; the designer's
+    piece stands and the toolkit completes the route around it."""
+
+    def test_the_source_word_and_the_script_call_lay_the_same_route(self):
+        a, b = self.game(), self.game()
+        self.script(a, [f"seed gear '{PIECE}'"])
+        self.source(b, f'seed gear "{PIECE}"')
+        ta, tb = self.build(a), self.build(b)
+        for txt in (ta, tb):
+            self.assertIn("gear: 1 -> 3, through your seed, 1 carriers", txt)
+        self.assertIn("source    main net gear: seeded with 1 pieces", tb)
+        ra, rb = self.recs(a)["gear"], self.recs(b)["gear"]
+        self.assertEqual(places(ra), places(rb))
+        self.assertEqual((ra["seed"], rb["seed"]), (["~gear/p0"], ["~gear/p0"]))
+        self.assertIn(("splitter", 9, 30.5, 8), places(ra))
+
+    def test_the_seed_stands_in_every_later_build(self):
+        d = self.game()
+        self.source(d, f'seed gear "{PIECE}"')
+        self.build(d)
+        first = places(self.recs(d)["gear"])
+        for runner in (flow.run, script.run_fkb):
+            txt = self.build(d, runner)
+            self.assertIn("gear: its seed stands (1 pieces)", txt)
+            self.assertNotIn("gear: routed again", txt)
+            rec = self.recs(d)["gear"]
+            self.assertEqual((places(rec), rec["seed"]), (first, ["~gear/p0"]))
+        # and when the net is routed again, it is routed through the piece (S3)
+        self.script(d, route="--again gear")
+        self.build(d)
+        rec = self.recs(d)["gear"]
+        self.assertIn(("splitter", 9, 30.5, 8), places(rec))
+        self.assertEqual(design.owners(rec)["~gear/p0"], "designer")
+
+    def test_a_seed_that_names_no_net_or_no_piece_is_a_finding(self):
+        d = self.game()
+        self.source(d, 'seed nonet "splitter 9,30.5 S"\nseed gear "splitter nowhere"\n'
+                       "unroute nonet")
+        code, ctx = flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT,
+                             echo=lambda _line: None, to="route")
+        self.assertEqual(code, 0)
+        got = sorted((c.code, c.where) for step, c in ctx.checks
+                     if step == "route" and c.code in ("seed", "unroute"))
+        self.assertEqual(got, [("seed", "main net gear"), ("seed", "main net nonet"),
+                               ("unroute", "main net nonet")])
+        self.script(d, ["seed gear"])
+        with self.assertRaises(flow.FlowError):
+            flow.run(os.path.join(d, "nauvis.build.fkb"), cat=CAT, echo=lambda _line: None,
+                     to="route")
+
+    def test_seed_is_a_word_only_at_the_files_top_level(self):
+        from fkcore import lang
+        f = lang.parse('seed a "transport-belt 1,2 E", "splitter 3,4.5 S"\nunroute "m/b"\n',
+                       "t.fk")
+        self.assertEqual([(n, p) for n, p, _l in f.body.seeds],
+                         [("a", ["transport-belt 1,2 E", "splitter 3,4.5 S"])])
+        self.assertEqual([n for n, _l in f.body.unroutes], ["m/b"])
+        with self.assertRaises(lang.FkSyntaxError):
+            lang.parse('module M {\n  seed a "transport-belt 1,2 E"\n}\n', "t.fk")
+        with self.assertRaises(lang.FkSyntaxError):
+            lang.parse("seed a\n", "t.fk")
+
+
+class UnrouteTest(Case):
+    """SPEC S4: ``unroute`` discards the route, in the source and as a script call."""
+
+    def test_both_discard_the_route_and_the_net_is_laid_again(self):
+        for how in ("script", "source"):
+            with self.subTest(how=how):
+                d = self.game()
+                self.build(d)
+                self.assertNotIn("gear: routed again", self.build(d))
+                if how == "script":
+                    self.script(d, ["unroute gear"])
+                else:
+                    self.source(d, "unroute gear")
+                txt = self.build(d, script.run_fkb if how == "script" else flow.run)
+                self.assertIn("gear: routed again: unrouted by you", txt)
+                rec = self.recs(d)["gear"]
+                self.assertEqual((rec["status"], rec["seed"]), ("routed", []))
+                self.assertGreater(len(rec["ents"]), 10)
+
+    def test_unroute_drops_a_seed_too(self):
+        d = self.game()
+        self.script(d, [f"seed gear '{PIECE}'"])
+        self.build(d)
+        self.script(d, ["unroute gear"])
+        self.build(d)
+        self.assertEqual(self.recs(d)["gear"]["seed"], [])
+
+
+class HoldAndSkipTest(Case):
+    """``hold`` and SPEC S6. Promise S5 (hold as a seed of the whole route) is not kept, so it
+    is not named as tested: the hold is its own status and the last test says why."""
+
+    def test_a_held_route_stands_piece_for_piece(self):
+        d = self.game()
+        self.build(d)
+        before = places(self.recs(d)["gear"])
+        self.script(d, ["hold gear"], route="--again gear")
+        txt = self.build(d)
+        self.assertIn("main: held gear: 69 carriers stand as you hold them", txt)
+        rec = self.recs(d)["gear"]
+        self.assertEqual((places(rec), rec["status"]), (before, "held"))
+        self.assertEqual(set(design.owners(rec).values()), {"designer"})
+
+    def test_a_net_the_script_skips_is_left_entirely_alone(self):
+        # SPEC S6: the designer skips it in the build script
+        d = self.game()
+        self.script(d, route="--skip gear")
+        txt = self.build(d)
+        self.assertIn("manual    gear: the build script leaves it to you (route --skip)", txt)
+        rec = self.recs(d).get("gear")
+        self.assertTrue(rec is None or not rec["ents"])
+        lay = fkp.load(os.path.join(d, "out", "route", "main.fkp"))
+        self.assertEqual([e.key for e in lay.entities.values() if e.key.startswith("~gear/")],
+                         [])
+        self.assertTrue([e.key for e in lay.entities.values() if e.key.startswith("~iron/")])
+
+    @unittest.expectedFailure
+    def test_a_net_seeded_with_its_whole_route_routes(self):
+        # what S5 needs of the router: a seed of every piece is a route with nothing to add.
+        # Today: "through your seed: no way out of the seed at 16,34 to its consumers"
+        d = self.game()
+        self.build(d)
+        design.seed(os.path.join(d, "out"), "main", "gear")
+        self.build(d)
+        self.assertEqual(self.recs(d)["gear"]["status"], "routed")
+
+
+if __name__ == "__main__":
+    unittest.main()

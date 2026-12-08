@@ -182,6 +182,8 @@ class Force:
 #: the one tolerance (SPEC A7): an end is met when it gets this share of its figure. It stands
 #: beside the table; a judge reads it from here and has none of its own.
 ASK_TOLERANCE = 0.99
+#: decimals a figure of the table is rounded to (items a second)
+ASK_DIGITS = 9
 
 #: ``AskRow.basis``: where an end's figure comes from.
 #:   stated    the designer wrote ``rate=``: on the end in the net's line, on the port, or on
@@ -1464,15 +1466,19 @@ def asks(flat, cat, model=None) -> AskTable:
                     continue
                 # P1 is the policy for an end with no stated rate; a stated figure stands
                 rate = own if stated else min(own, supply if role == "consumer" else need)
-                rows.append(AskRow(name, key, role, item, rate, stated, False, lane, basis,
-                                   kind, w, None if own >= inf else own))
+                # figures are rounded at the table's edge: a conduit's is a sum of float shares
+                # (10.00000000003638), and reports, hashes and comparisons read the table
+                rows.append(AskRow(name, key, role, item, round(rate, ASK_DIGITS), stated, False,
+                                   lane, basis, kind, w,
+                                   None if own >= inf else round(own, ASK_DIGITS)))
     nets = {}
     for name in flat.nets:
         put = [r.rate for r in rows if r.net == name and r.role == "driver"
                and r.rate is not None]
         take = [r.rate for r in rows if r.net == name and r.role == "consumer"
                 and r.rate is not None]
-        supply, demand = (sum(put) if put else None), (sum(take) if take else None)
+        supply = round(sum(put), ASK_DIGITS) if put else None
+        demand = round(sum(take), ASK_DIGITS) if take else None
         known = [v for v in (supply, demand) if v is not None]
         nets[name] = AskNet(name, supply, demand, min(known) if known else None)
     lines = [f"{len(rows)} ends on {len(nets)} nets; "
@@ -1495,7 +1501,7 @@ def need_of(table):
         if r.rate is not None:
             k = (r.net, r.end, "out" if r.role == "driver" else "in")
             need[k] = need.get(k, 0.0) + r.rate
-    return need
+    return {k: round(v, ASK_DIGITS) for k, v in need.items()}
 
 
 #: the classes of a shortfall (SPEC J3), and of a net the judge has nothing against

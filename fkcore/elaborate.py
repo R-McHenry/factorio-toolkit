@@ -269,6 +269,9 @@ class Flat:
     each: dict = field(default_factory=dict)
     #: 2.1, `bundle NAME: a, b`: bundle name -> its nets in ribbon order (belt k carries the k-th)
     bundles: dict = field(default_factory=dict)
+    #: SPEC S4, the designer's words in the source: [(net, [piece text], line)], [(net, line)]
+    seeds: list = field(default_factory=list)
+    unroutes: list = field(default_factory=list)
     #: 2.1: the port keys of every Stack cell's (and head's) `stack` pairs, where a belt runs on
     #: from one cell to the next (the rate model serves a short line's cells in that order)
     chain: set = field(default_factory=set)
@@ -976,6 +979,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
         flat.insts[path] = node
     if not prefix:
         flat.keep_outs += list(getattr(mod, "keep_outs", ()) or ())
+        flat.seeds += list(getattr(mod, "seeds", ()) or ())
+        flat.unroutes += list(getattr(mod, "unroutes", ()) or ())
     for net in mod.nets:
         full = _join(prefix, net.name)
         if full in flat.nets or full in flat.each:
@@ -2777,7 +2782,9 @@ def _split_nets(flat, cat):
                 for end in ends:
                     hold[end] = [sub if n == name else n for n in hold.get(end, [])]
             flat.nets[sub] = FlatNet(sub, [item], drivers, consumers, True, net.line, net.limited,
-                                     net.when, net.scope, why=net.why, hold=net.hold)
+                                     net.when, net.scope, why=net.why, hold=net.hold,
+                                     stated={k: v for k, v in net.stated.items() if k[2] == item},
+                                     intermittent={k for k in net.intermittent if k[2] == item})
             subs.append(sub)
         del flat.nets[name]
         flat.split[name] = subs
