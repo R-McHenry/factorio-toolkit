@@ -1,0 +1,34 @@
+{
+ "design": "chain-redchain",
+ "source": "lab-session/fk-run/lab/redchain (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: half of bay-redbay's 16.6667/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 RED bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.3333 rounded); inputs by fkcore.plan.plan('automation-science-pack', 8.3333, asm3, electric furnace, prod2, raw=[])",
+ "nets": {
+  "product": {
+   "item": "automation-science-pack",
+   "reach": "reach",
+   "total": 8.3333
+  }
+ },
+ "ends": {
+  "redchain/red": {
+   "role": "consumer",
+   "net": "product",
+   "item": "automation-science-pack",
+   "rate": 8.3333
+  },
+  "redchain/fe_in": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 9.678,
+   "stated": false
+  },
+  "redchain/cu_in": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 6.0004,
+   "stated": false
+  }
+ }
+}

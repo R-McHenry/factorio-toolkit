@@ -1,0 +1,17 @@
+# bay_yelbay.fk: written by lab-session/gridgen.py: yelbay to the slot contract
+import YelChain from "yelchain.fk"
+
+module Bay_yelbay size 34x128 {
+  port h_low_density_structure : in low-density-structure @e84
+  port h_processing_unit : in processing-unit @e88
+  port out_a : out utility-science-pack @s31
+  port out_b : out utility-science-pack @s26
+  port b_rf_in : in flying-robot-frame @s1
+  c1 = YelChain @(4, 1)
+  c2 = YelChain @(4, 65)
+  net h_low_density_structure_ items low-density-structure: h_low_density_structure -> c1.low_density_structure_in, c2.low_density_structure_in
+  net h_processing_unit_ items processing-unit: h_processing_unit -> c1.processing_unit_in, c2.processing_unit_in
+  net b_rf_in_ items flying-robot-frame: b_rf_in -> c1.rf_in, c2.rf_in
+  net out_a_ items utility-science-pack: c1.yel -> out_a
+  net out_b_ items utility-science-pack: c2.yel -> out_b
+}

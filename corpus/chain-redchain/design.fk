@@ -1,0 +1,3 @@
+# lab_feed.fk (fkcore.lab): RedChain from redchain.fk alone, its open ports fed by the lab
+import RedChain from "redchain.fk"
+redchain = RedChain @(4, 4)

@@ -1,0 +1,18 @@
+# Rory's smelter stack (games/v2-bench/smelter-stack-ghosts.json, template SmelterArray,
+# fkcore/fragments.py): 24 stone furnaces in one unit, two columns of 12 around a plate belt, ore
+# and coal side-loaded onto the two feed belts. agent/docs/examples/smelter-array.fk with its
+# miner rows replaced by requester chests (the oracle is a bare world: no ore) and a rate at every
+# end. Rates (README): 24 stone furnaces at full speed make 7.5 iron plates/s from 7.5 ore/s and
+# burn 0.54 coal/s.
+smelt = SmelterArray<n=24, recipe=iron-plate> @(6, 12)
+ore1  = Chest<requester, item=iron-ore, rate=2.5/s> @(4, 48)
+ore2  = Chest<requester, item=iron-ore, rate=2.5/s> @(6, 48)
+ore3  = Chest<requester, item=iron-ore, rate=2.5/s> @(8, 48)
+coal1 = Chest<requester, item=coal, rate=0.54/s>    @(26, 40)
+box1  = Chest<provider, rate=2.5/s>                 @(12, 48)
+box2  = Chest<provider, rate=2.5/s>                 @(14, 48)
+box3  = Chest<provider, rate=2.5/s>                 @(16, 48)
+
+net ore_:   ore1, ore2, ore3 -> smelt
+net fuel:   coal1 -> smelt
+net plates: smelt -> box1, box2, box3

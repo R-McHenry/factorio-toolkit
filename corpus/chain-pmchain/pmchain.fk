@@ -1,0 +1,39 @@
+# pmchain.fk: one chain of the productivity module bay (MEGABASE.md's purple parts, the modules
+# half: 2.2/s a bay; this chain aims at ~1.1/s, two a bay). Estimates: a module cell ~0.25/s, a red
+# cell ~1/s (two assemblers), a green cell ~5/s, a Plas2 ~4.2 plastic/s.
+# Lines (x of each band): CuA 0, FeA 10, GA 20, GB 30, CuR 40, RED 50, RED2 61, modules 72;
+# plastic under the reds. Heads on y 34.
+import FurnB, GreenB, RedB, Plas2, Asm3, EFurn, Chem, Beacon from "pucells.fk"
+import ProdB from "megacells.fk"
+import PlasPair from "plaspair.fk"
+import RedPair from "redpair.fk"
+
+module PMChain size 84x56 {
+  port cu_in   : in  copper-ore | copper-ore @s3
+  port fe_in   : in  iron-ore | iron-ore     @s13
+  port gas_in  : in  petroleum-gas           @s53
+  port coal_in : in  coal                    @s59
+  port pm      : out productivity-module     @n83
+
+  cua  = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(0, 19)
+  fea  = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(10, 22)
+  ga   = Stack<cell=GreenB, n=2>                                    @(20, 20)
+  gb   = Stack<cell=GreenB, n=1>                                    @(30, 27)
+  cur  = Stack<cell=FurnB, n=3, plate=copper-plate, ore=copper-ore> @(40, 25)
+  rp   = RedPair                                                    @(50, 1)
+  prod = Stack<cell=ProdB, n=5>                                     @(73, 14)
+  pl = PlasPair @(50, 42)
+
+  net cu: cu_in -> cua.ore_in, cur.ore_in
+  net fe: fe_in -> fea.ore_in
+  net cu1: cua.pl_out -> ga.in_in, gb.in_in
+  net fe1: fea.pl_out -> ga.in_in, gb.in_in
+  net gas: gas_in -> pl.gas_in
+  net coal_: coal_in -> pl.coal_in
+  net green1: ga.g_out -> rp.gp_in
+  net plastic: pl.plastic_a, pl.plastic_b -> rp.gp_in
+  net cu5: cur.pl_out -> rp.cu_in
+  net redc: rp.r_a, rp.r_b -> prod.gr_in
+  net green2: gb.g_out -> prod.gr_in
+  net out items productivity-module: prod.m_out -> pm
+}

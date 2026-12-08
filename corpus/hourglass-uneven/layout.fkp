@@ -1,0 +1,101 @@
+fkp 1 factory design
+size 29x23
+inst c0 Chest provider=true rate=1.15 at 28,8 rot 0 sig c724e6c441
+inst c1 Chest provider=true rate=1.15 at 28,10 rot 0 sig c724e6c441
+inst c2 Chest provider=true rate=1.15 at 28,12 rot 0 sig c724e6c441
+inst c3 Chest provider=true rate=1.15 at 28,14 rot 0 sig c724e6c441
+inst c4 Chest provider=true rate=1.15 at 28,16 rot 0 sig c724e6c441
+inst c5 Chest provider=true rate=1.15 at 28,18 rot 0 sig c724e6c441
+inst c6 Chest provider=true rate=1.15 at 28,20 rot 0 sig c724e6c441
+inst c7 Chest provider=true rate=1.15 at 28,22 rot 0 sig c724e6c441
+inst p0 Chest item=iron-plate rate=2.4 requester=true at 8,8 rot 0 sig 61565a40ca
+inst p1 Chest item=iron-plate rate=2 requester=true at 8,10 rot 0 sig 61565a40ca
+inst p2 Chest item=iron-plate rate=1.6 requester=true at 8,12 rot 0 sig 61565a40ca
+inst p3 Chest item=iron-plate rate=1.2 requester=true at 8,14 rot 0 sig 61565a40ca
+inst p4 Chest item=iron-plate rate=0.8 requester=true at 8,16 rot 0 sig 61565a40ca
+inst p5 Chest item=iron-plate rate=0.4 requester=true at 8,18 rot 0 sig 61565a40ca
+inst p6 Chest item=iron-plate rate=0.4 requester=true at 8,20 rot 0 sig 61565a40ca
+inst p7 Chest item=iron-plate rate=0.4 requester=true at 8,22 rot 0 sig 61565a40ca
+cover power power pole=medium-electric-pole
+e c0/c0 passive-provider-chest 28.5,8.5 rate=1.15 role=provider
+e c1/c0 passive-provider-chest 28.5,10.5 rate=1.15 role=provider
+e c2/c0 passive-provider-chest 28.5,12.5 rate=1.15 role=provider
+e c3/c0 passive-provider-chest 28.5,14.5 rate=1.15 role=provider
+e c4/c0 passive-provider-chest 28.5,16.5 rate=1.15 role=provider
+e c5/c0 passive-provider-chest 28.5,18.5 rate=1.15 role=provider
+e c6/c0 passive-provider-chest 28.5,20.5 rate=1.15 role=provider
+e c7/c0 passive-provider-chest 28.5,22.5 rate=1.15 role=provider
+e p0/c0 requester-chest 8.5,8.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":144,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2.4 role=requester
+e p1/c0 requester-chest 8.5,10.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=2 role=requester
+e p2/c0 requester-chest 8.5,12.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":96,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=1.6 role=requester
+e p3/c0 requester-chest 8.5,14.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":72,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=1.2 role=requester
+e p4/c0 requester-chest 8.5,16.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":48,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=0.8 role=requester
+e p5/c0 requester-chest 8.5,18.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":24,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=0.4 role=requester
+e p6/c0 requester-chest 8.5,20.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":24,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=0.4 role=requester
+e p7/c0 requester-chest 8.5,22.5 config='{"request_filters":{"sections":[{"filters":[{"comparator":"=","count":24,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}}' item=iron-plate rate=0.4 role=requester
+e power/p0 medium-electric-pole 6.5,11.5
+e power/p1 medium-electric-pole 15.5,11.5
+e power/p2 medium-electric-pole 24.5,11.5
+e power/p3 medium-electric-pole 6.5,19.5
+e power/p4 medium-electric-pole 24.5,19.5
+e ~plates/b0 transport-belt 12.5,14.5 E net=plates
+e ~plates/b1 transport-belt 10.5,15.5 E net=plates
+e ~plates/b2 transport-belt 10.5,16.5 N net=plates
+e ~plates/b3 transport-belt 10.5,17.5 N net=plates
+e ~plates/b4 transport-belt 10.5,18.5 N net=plates
+e ~plates/b5 transport-belt 10.5,19.5 N net=plates
+e ~plates/b6 transport-belt 10.5,20.5 N net=plates
+e ~plates/b7 transport-belt 10.5,21.5 N net=plates
+e ~plates/b8 transport-belt 10.5,22.5 N net=plates
+e ~plates/b9 transport-belt 10.5,14.5 E net=plates
+e ~plates/b10 transport-belt 10.5,13.5 S net=plates
+e ~plates/b11 transport-belt 10.5,12.5 S net=plates
+e ~plates/b12 transport-belt 10.5,11.5 S net=plates
+e ~plates/b13 transport-belt 10.5,10.5 S net=plates
+e ~plates/b14 transport-belt 10.5,9.5 S net=plates
+e ~plates/b15 transport-belt 10.5,8.5 S net=plates
+e ~plates/b16 transport-belt 13.5,14.5 E net=plates
+e ~plates/b17 transport-belt 14.5,14.5 E net=plates
+e ~plates/b18 transport-belt 15.5,14.5 E net=plates
+e ~plates/b19 transport-belt 16.5,14.5 E net=plates
+e ~plates/b20 transport-belt 17.5,14.5 E net=plates
+e ~plates/b21 transport-belt 18.5,14.5 E net=plates
+e ~plates/b22 transport-belt 19.5,14.5 E net=plates
+e ~plates/b23 transport-belt 20.5,14.5 E net=plates
+e ~plates/b24 transport-belt 21.5,14.5 E net=plates
+e ~plates/b25 transport-belt 22.5,14.5 E net=plates
+e ~plates/b26 transport-belt 23.5,14.5 E net=plates
+e ~plates/b27 transport-belt 24.5,14.5 E net=plates
+e ~plates/b28 transport-belt 26.5,15.5 S net=plates
+e ~plates/b29 transport-belt 26.5,16.5 S net=plates
+e ~plates/b30 transport-belt 26.5,17.5 S net=plates
+e ~plates/b31 transport-belt 26.5,18.5 S net=plates
+e ~plates/b32 transport-belt 26.5,19.5 S net=plates
+e ~plates/b33 transport-belt 26.5,20.5 S net=plates
+e ~plates/b34 transport-belt 26.5,21.5 S net=plates
+e ~plates/b35 transport-belt 26.5,22.5 S net=plates
+e ~plates/b36 transport-belt 26.5,14.5 N net=plates
+e ~plates/b37 transport-belt 26.5,13.5 N net=plates
+e ~plates/b38 transport-belt 26.5,12.5 N net=plates
+e ~plates/b39 transport-belt 26.5,11.5 N net=plates
+e ~plates/b40 transport-belt 26.5,10.5 N net=plates
+e ~plates/b41 transport-belt 26.5,9.5 N net=plates
+e ~plates/b42 transport-belt 26.5,8.5 N net=plates
+e ~plates/i0 fast-inserter 9.5,14.5 W net=plates
+e ~plates/i1 fast-inserter 9.5,12.5 W net=plates
+e ~plates/i2 fast-inserter 9.5,10.5 W net=plates
+e ~plates/i3 fast-inserter 9.5,8.5 W net=plates
+e ~plates/i4 fast-inserter 9.5,16.5 W net=plates
+e ~plates/i5 fast-inserter 9.5,18.5 W net=plates
+e ~plates/i6 fast-inserter 9.5,20.5 W net=plates
+e ~plates/i7 fast-inserter 9.5,22.5 W net=plates
+e ~plates/i8 fast-inserter 27.5,14.5 W net=plates
+e ~plates/i9 fast-inserter 27.5,12.5 W net=plates
+e ~plates/i10 fast-inserter 27.5,10.5 W net=plates
+e ~plates/i11 fast-inserter 27.5,8.5 W net=plates
+e ~plates/i12 fast-inserter 27.5,16.5 W net=plates
+e ~plates/i13 fast-inserter 27.5,18.5 W net=plates
+e ~plates/i14 fast-inserter 27.5,20.5 W net=plates
+e ~plates/i15 fast-inserter 27.5,22.5 W net=plates
+e ~plates/s0 splitter 11.5,15 E net=plates
+e ~plates/s1 splitter 25.5,15 E net=plates

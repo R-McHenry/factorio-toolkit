@@ -1,0 +1,23 @@
+# bay_rfbay.fk: written by lab-session/gridgen.py: rfbay to the slot contract
+import RFChain from "rfchain.fk"
+
+module Bay_rfbay size 160x128 {
+  port s0n : in copper-ore @w4
+  port s0s : in copper-ore @w68
+  port s1n : in iron-ore @w6
+  port s1s : in iron-ore @w70
+  port f_acid_in : in sulfuric-acid @e102
+  port f_lube_in : in lubricant @e96
+  port out_a : out flying-robot-frame @s157
+  port out_b : out flying-robot-frame @s153
+  c1 = RFChain @(4, 1)
+  c2 = RFChain @(4, 65)
+  net s0n_ items copper-ore: s0n -> c1.cu_in
+  net s0s_ items copper-ore: s0s -> c2.cu_in
+  net s1n_ items iron-ore: s1n -> c1.fe_in
+  net s1s_ items iron-ore: s1s -> c2.fe_in
+  net f_acid_in_ items sulfuric-acid: f_acid_in -> c1.acid_in, c2.acid_in
+  net f_lube_in_ items lubricant: f_lube_in -> c1.lube_in, c2.lube_in
+  net out_a_ items flying-robot-frame: c1.frames -> out_a
+  net out_b_ items flying-robot-frame: c2.frames -> out_b
+}

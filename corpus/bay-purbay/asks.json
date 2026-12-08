@@ -1,0 +1,68 @@
+{
+ "design": "bay-purbay",
+ "source": "lab-session/fk-run/lab/bay_purbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 4 PURPLE bay(s): 4.1667/s a bay, 2.0833/s on each of its two chain belts (out_a, out_b); section 3 has no pack target for a purple chain; inputs by fkcore.plan.plan('production-science-pack', 4.1667, asm3, electric furnace, prod2, raw=['electric-furnace', 'productivity-module'])",
+ "nets": {
+  "product": {
+   "item": "production-science-pack",
+   "reach": "reach",
+   "total": 4.1667
+  }
+ },
+ "ends": {
+  "bay_purbay/out_a": {
+   "role": "consumer",
+   "net": "product",
+   "item": "production-science-pack",
+   "rate": 2.0833
+  },
+  "bay_purbay/out_b": {
+   "role": "consumer",
+   "net": "product",
+   "item": "production-science-pack",
+   "rate": 2.0833
+  },
+  "bay_purbay/s0n": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 36.509,
+   "stated": false
+  },
+  "bay_purbay/s0s": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 36.509,
+   "stated": false
+  },
+  "bay_purbay/s1n": {
+   "role": "driver",
+   "net": "stone",
+   "item": "stone",
+   "rate": 8.4006,
+   "stated": false
+  },
+  "bay_purbay/s1s": {
+   "role": "driver",
+   "net": "stone",
+   "item": "stone",
+   "rate": 8.4006,
+   "stated": false
+  },
+  "bay_purbay/h_electric_furnace": {
+   "role": "driver",
+   "net": "electric-furnace",
+   "item": "electric-furnace",
+   "rate": 1.1201,
+   "stated": false
+  },
+  "bay_purbay/h_productivity_module": {
+   "role": "driver",
+   "net": "productivity-module",
+   "item": "productivity-module",
+   "rate": 1.1201,
+   "stated": false
+  }
+ }
+}
