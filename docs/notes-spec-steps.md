@@ -135,7 +135,8 @@ searched, then name. The `flat` finding still follows `route.LEVEL_SECONDS`.
   is the router's (`fkcore.hull`, the route step); held as an expected failure in
   `tests/test_fresh_vs_normal.py`.
 - `game:nauvis` and `example:shape` under `--no-history` differ as before: other committed
-  layouts are other inputs.
+  layouts are other inputs. That mode is not U1: fresh means empty stores with the same inputs,
+  and by that reading nauvis is identical (the stores mode above).
 - `example:compact` is identical in both since the pole was mended.
 
 **The script paths** (`python tools/steps_golden.py paths`, 146 s for four runs of the 54 cases):
@@ -159,3 +160,13 @@ the run before and is green run alone four times (red once, under the suite's lo
 `tools/spec_status.py`: 80 promises, 11 tested (A3, B5, B7, B8, B10, B13, B16, B17, J2, U1, D2),
 0 red, 69 untested. With `FK_NATIVE=0`: the golden check 54 of 54 identical; the script paths
 identical on 36 cases (the examples, `bench:sealed_module`, `games/nauvis`).
+
+**The A5 work list** (2026-12-08; `steps.asks` is unchanged, these are the rows it gives
+`basis="none"` today and what SPEC says each should be):
+
+- A mall's link: `intermittent`.
+- A port with no rate: its figure comes from the net (P1).
+- A machine at utilisation 0: asked at nominal speed (A2).
+- A fluid end: a figure like any other end.
+- A `rate=` chest whose figure is lost because a machine upstream is unfed: a bug against A5
+  (the stated figure stands whatever the supply is).

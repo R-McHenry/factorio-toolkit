@@ -20,7 +20,7 @@ object is passed through as the toolkit made it and its fields are not promised.
 | catalog | `catalog.Catalog` | internal | prototypes, recipes, the force's availability overlay |
 | netlist | `elaborate.Flat` | internal object, stable names | `machines` {key: FlatMachine}, `nets` {name: FlatNet with `drivers`/`consumers` [(end key, item)]}, `ports` {`<inst>/<port>`: PortInst}. The keys are the ends' names |
 | layout | `fkp.Layout` | yes: it is the `.fkp` file | `entities` {key: Entity}; a step returns new layouts and leaves the ones given as they were |
-| committed layouts | {factory: `fkp.Layout`} (`previous`) | yes | what the last build wrote; None or {} is a fresh build (U1) |
+| committed layouts | {factory: `fkp.Layout`} (`previous`) | yes | what the last build wrote, an input like the source; None or {} is a build with no committed layout (another input, not U1's fresh: U1 compares empty stores against warm ones on the same inputs) |
 | terrain | `terrain.Terrain` or None (`ground`) | internal | water, cliffs, ore |
 | surface | `surface.SurfaceFile` | internal | plots, claims, power grid, domains |
 | force | `steps.Force(hand, bulk_hand, belt_stack, note)` | yes, not yet wired | see "The force's hands" |
@@ -106,6 +106,8 @@ an instance's name where the instance owns one holder on that net in that role (
 They cannot agree for the oracle's belt ends (`<key>.in`, `<key>.out`, a splitter's halves): those
 are found in a laid-out `.fkp`, and the netlist the table is made from has no such ends. A net whose
 end is an open belt that is not a port has no row for it; a port's row is the only belt end here.
+Decided 2026-12-08: that is as intended. An end is where a net meets a machine, a chest or a module
+port; belt ends are dropped for now.
 
 **Where the figures come from today.** The router's sizing (`route._tap_counts`, read after a route
 as `Routed.sizing["need"]`), worked here an item at a time; `tests/test_steps.py` holds the two
@@ -126,7 +128,10 @@ equal over every example. That is not yet SPEC part 5:
   writable yet.
 - The figures depend on `routed.sizing_model`, a solve cached on the Flat (`flat._sizing`).
 - The table is per factory. A net that crosses plots through the surface has rows in each factory
-  at its port and no row that joins them.
+  at its port and no row that joins them. Decided 2026-12-08: that stands. Each side's port has
+  its own figure and the designer matches them or not.
+- The force is outside the contract (decided 2026-12-08): the player gives the numbers, and
+  `Force` as a value the caller gives is the whole answer.
 
 ### place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement
 
