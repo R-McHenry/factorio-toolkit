@@ -1,0 +1,1935 @@
+{
+ "rows": [
+  {
+   "end": "bay_rfbay/c1/bat/0/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.49492719935431895,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/0/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.49492719935431895,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/0/u/m0",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 9.898543987086379,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/0/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.5841269841269842,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/bat/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/1/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.5106975439198288,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/1/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5106975439198288,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/1/u/m0",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 10.213950878396576,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/1/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.6031746031746031,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/bat/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/2/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.20000000000000018,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/2/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.20000000000000018,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/2/u/m0",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 4.0000000000000036,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/2/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.23492063492063495,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/bat/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/3/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.012698412698412744,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/3/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.012698412698412744,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/3/u/m0",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 0.2539682539682549,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/bat/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/bat/3/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.0126984126984127,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/bat/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/cua/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.31440263605442226,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/cua/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/cua/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.3523809523809524,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/cua/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/cua/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.758625141723357,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/cua/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/cua/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9714285714285715,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/cua/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/cua/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.4759758715986389,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/cua/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/cua/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.653968253968254,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/cua/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/cub/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.2952661564625816,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/cub/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/cub/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.4507936507936507,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/cub/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/0/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.46440327700972706,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/0/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.23220163850486353,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/0/u/m0",
+   "item": "lubricant",
+   "asked": null,
+   "got": 3.483024577572953,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/0/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.2888888888888889,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/ee/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/1/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.5012638668714802,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/1/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.2506319334357401,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/1/u/m0",
+   "item": "lubricant",
+   "asked": null,
+   "got": 3.7594790015361017,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/1/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/ee/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/2/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.14603174603174549,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/2/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.07301587301587274,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/2/u/m0",
+   "item": "lubricant",
+   "asked": null,
+   "got": 1.0952380952380911,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/ee/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/ee/2/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.09206349206349207,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/ee/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/0/eng/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.269840540194573,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/0/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/0/eng/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.269840540194573,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/0/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/0/eng/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.539681080389146,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/0/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/0/eng/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/eng/0/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/0/gear/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.41904761904761906,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/0/gear/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/0/gear/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.26031746031746034,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/eng/0/gear/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/0/pipe/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.546031746031746,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/0/pipe/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/0/pipe/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.546031746031746,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/eng/0/pipe/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/1/eng/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.18436088184843866,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/1/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/1/eng/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.18436088184843866,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/1/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/1/eng/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.3687217636968773,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/1/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/1/eng/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.22857142857142856,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/eng/1/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/1/gear/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.31111111111111117,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/1/gear/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/1/gear/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.19365079365079363,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/eng/1/gear/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/1/pipe/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3746031746031746,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/eng/1/pipe/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/eng/1/pipe/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.3746031746031746,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/eng/1/pipe/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fea/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.622519841269842,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fea/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fea/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.819047619047619,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fea/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fea/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.6253543083900226,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fea/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fea/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.819047619047619,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fea/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/feb/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.2952661564625825,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/feb/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/feb/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.4507936507936507,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/feb/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fec/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4731414044784596,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fec/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fec/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.650793650793651,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fec/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fed/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.625354308390025,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fed/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fed/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.819047619047619,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fed/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fed/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7557906746031755,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fed/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fed/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9650793650793652,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fed/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fed/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4731414044784596,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fed/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fed/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.650793650793651,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fed/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.1173809011776757,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/0/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.2347618023553514,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/0/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.3521427035330271,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/0/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.1173809011776757,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/0/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.14603174603174604,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/1/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.13620035202252886,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/1/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.27240070404505773,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/1/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.40860105606758657,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/1/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.13620035202252886,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/1/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.16825396825396824,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/2/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.1362003520225288,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/2/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.2724007040450576,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/2/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.4086010560675864,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/2/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.1362003520225288,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/2/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.1714285714285714,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/3/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.1336401881720424,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/3/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.2672803763440848,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/3/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.4009205645161272,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/3/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.1336401881720424,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/3/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.16507936507936508,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/4/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.11730615802611309,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/4/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.23461231605222618,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/4/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.3519184740783392,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/4/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.11730615802611309,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/4/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.14603174603174604,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/5/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.057472968766001165,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/5/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.11494593753200233,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/5/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.1724189062980035,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/5/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.057472968766001165,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/fr/5/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.06984126984126984,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g1/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.066666666666666,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/g1/0/c/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g1/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 2.641269841269841,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/g1/0/c/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g1/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.882539682539683,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/g1/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g1/0/g/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 2.647619047619049,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/g1/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g1/0/g/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 1.0952380952380951,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/g1/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g2/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.5588276702508996,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/g2/0/c/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g2/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 6.3428571428571425,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/g2/0/c/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g2/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.15254993343574,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/g2/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g2/0/g/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 6.45764980030722,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/g2/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/g2/0/g/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 2.6698412698412697,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/g2/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sa/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7642822893046137,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/sa/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sa/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3968253968253968,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/sa/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sa/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.1919676450302361,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/sa/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sa/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.26666666666666666,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/sa/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sb/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7647123015873085,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/sb/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sb/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.39365079365079364,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/sb/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sb/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.1584467120181392,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/sb/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sb/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.2603174603174603,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/sb/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sb/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.034580498866213165,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c1/sb/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c1/sb/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.00634920634920635,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c1/sb/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/0/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.49492719935431895,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/0/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.49492719935431895,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/0/u/m0",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 9.898543987086379,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/0/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.5841269841269842,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/bat/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/1/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.5106975439198288,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/1/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5106975439198288,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/1/u/m0",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 10.213950878396576,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/1/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.6031746031746031,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/bat/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/2/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.20000000000000018,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/2/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.20000000000000018,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/2/u/m0",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 4.0000000000000036,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/2/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.23492063492063495,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/bat/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/3/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.012698412698412744,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/3/u/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.012698412698412744,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/3/u/m0",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 0.2539682539682549,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/bat/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/bat/3/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.0126984126984127,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/bat/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/cua/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.31440263605442226,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/cua/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/cua/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.3523809523809524,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/cua/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/cua/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.758625141723357,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/cua/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/cua/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9714285714285715,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/cua/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/cua/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.4759758715986389,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/cua/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/cua/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.653968253968254,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/cua/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/cub/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.2952661564625816,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/cub/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/cub/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.4507936507936507,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/cub/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/0/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.46440327700972706,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/0/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.23220163850486353,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/0/u/m0",
+   "item": "lubricant",
+   "asked": null,
+   "got": 3.483024577572953,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/0/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.2888888888888889,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/ee/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/1/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.5012638668714802,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/1/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.2506319334357401,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/1/u/m0",
+   "item": "lubricant",
+   "asked": null,
+   "got": 3.7594790015361017,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/1/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/ee/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/2/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.14603174603174549,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/2/u/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.07301587301587274,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/2/u/m0",
+   "item": "lubricant",
+   "asked": null,
+   "got": 1.0952380952380911,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/ee/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/ee/2/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.09206349206349207,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/ee/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/0/eng/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.269840540194573,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/0/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/0/eng/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.269840540194573,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/0/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/0/eng/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.539681080389146,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/0/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/0/eng/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/eng/0/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/0/gear/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.41904761904761906,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/0/gear/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/0/gear/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.26031746031746034,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/eng/0/gear/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/0/pipe/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.546031746031746,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/0/pipe/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/0/pipe/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.546031746031746,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/eng/0/pipe/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/1/eng/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.18436088184843866,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/1/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/1/eng/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.18436088184843866,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/1/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/1/eng/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.3687217636968773,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/1/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/1/eng/m0",
+   "item": "engine-unit",
+   "asked": null,
+   "got": 0.22857142857142856,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/eng/1/eng/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/1/gear/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.31111111111111117,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/1/gear/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/1/gear/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.19365079365079363,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/eng/1/gear/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/1/pipe/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.3746031746031746,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/eng/1/pipe/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/eng/1/pipe/m0",
+   "item": "pipe",
+   "asked": null,
+   "got": 0.3746031746031746,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/eng/1/pipe/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fea/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.622519841269842,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fea/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fea/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.819047619047619,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fea/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fea/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.6253543083900226,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fea/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fea/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.819047619047619,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fea/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/feb/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.2952661564625825,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/feb/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/feb/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.4507936507936507,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/feb/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fec/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4731414044784596,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fec/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fec/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.650793650793651,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fec/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fed/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.625354308390025,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fed/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fed/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.819047619047619,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fed/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fed/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7557906746031755,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fed/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fed/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9650793650793652,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fed/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fed/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4731414044784596,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fed/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fed/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.650793650793651,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fed/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.1173809011776757,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/0/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.2347618023553514,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/0/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.3521427035330271,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/0/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.1173809011776757,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/0/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.14603174603174604,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fr/0/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/1/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.13620035202252886,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/1/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.27240070404505773,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/1/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.40860105606758657,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/1/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.13620035202252886,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/1/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.16825396825396824,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fr/1/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/2/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.1362003520225288,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/2/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.2724007040450576,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/2/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.4086010560675864,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/2/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.1362003520225288,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/2/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.1714285714285714,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fr/2/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/3/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.1336401881720424,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/3/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.2672803763440848,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/3/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.4009205645161272,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/3/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.1336401881720424,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/3/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.16507936507936508,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fr/3/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/4/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.11730615802611309,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/4/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.23461231605222618,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/4/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.3519184740783392,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/4/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.11730615802611309,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/4/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.14603174603174604,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fr/4/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/5/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.057472968766001165,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/5/u/m0",
+   "item": "battery",
+   "asked": null,
+   "got": 0.11494593753200233,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/5/u/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.1724189062980035,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/5/u/m0",
+   "item": "electric-engine-unit",
+   "asked": null,
+   "got": 0.057472968766001165,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/fr/5/u/m0",
+   "item": "flying-robot-frame",
+   "asked": null,
+   "got": 0.06984126984126984,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/fr/5/u/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g1/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.066666666666666,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/g1/0/c/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g1/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 2.641269841269841,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/g1/0/c/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g1/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.882539682539683,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/g1/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g1/0/g/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 2.647619047619049,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/g1/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g1/0/g/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 1.0952380952380951,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/g1/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g2/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.5588276702508996,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/g2/0/c/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g2/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 6.3428571428571425,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/g2/0/c/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g2/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.15254993343574,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/g2/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g2/0/g/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 6.45764980030722,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/g2/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/g2/0/g/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 2.6698412698412697,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/g2/0/g/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sa/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7642822893046137,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/sa/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sa/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3968253968253968,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/sa/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sa/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.1919676450302361,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/sa/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sa/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.26666666666666666,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/sa/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sb/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7647123015873085,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/sb/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sb/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.39365079365079364,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/sb/0/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sb/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.1584467120181392,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/sb/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sb/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.2603174603174603,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/sb/1/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sb/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.034580498866213165,
+   "connected": true,
+   "oracle_end": "bay_rfbay/c2/sb/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/c2/sb/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.00634920634920635,
+   "connected": null,
+   "oracle_end": "bay_rfbay/c2/sb/2/f/m0"
+  },
+  {
+   "end": "bay_rfbay/f_acid_in",
+   "item": "sulfuric-acid",
+   "asked": null,
+   "got": 48.63492063492063,
+   "connected": null,
+   "oracle_end": "bay_rfbay/f_acid_in"
+  },
+  {
+   "end": "bay_rfbay/f_lube_in",
+   "item": "lubricant",
+   "asked": null,
+   "got": 16.571428571428573,
+   "connected": null,
+   "oracle_end": "bay_rfbay/f_lube_in"
+  },
+  {
+   "end": "bay_rfbay/out_a",
+   "item": "flying-robot-frame",
+   "asked": 0.9595,
+   "got": 0.8634920634920635,
+   "connected": true,
+   "oracle_end": "bay_rfbay/out_a"
+  },
+  {
+   "end": "bay_rfbay/out_b",
+   "item": "flying-robot-frame",
+   "asked": 0.9595,
+   "got": 0.8603174603174604,
+   "connected": true,
+   "oracle_end": "bay_rfbay/out_b"
+  },
+  {
+   "end": "bay_rfbay/s0n",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 4.841269841269841,
+   "connected": null,
+   "oracle_end": "bay_rfbay/s0n"
+  },
+  {
+   "end": "bay_rfbay/s0s",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 4.841269841269841,
+   "connected": null,
+   "oracle_end": "bay_rfbay/s0s"
+  },
+  {
+   "end": "bay_rfbay/s1n",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 10.895238095238094,
+   "connected": null,
+   "oracle_end": "bay_rfbay/s1n"
+  },
+  {
+   "end": "bay_rfbay/s1s",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 10.895238095238094,
+   "connected": null,
+   "oracle_end": "bay_rfbay/s1s"
+  }
+ ],
+ "ticks": 6300,
+ "warm": "settle",
+ "windows": 9,
+ "settled": true,
+ "start": 38400,
+ "factorio": "2.1.26",
+ "research": "all",
+ "metered_drivers": [],
+ "passed": false,
+ "layout_sha256": "da3e3799cf85bbad57a2c6dff60b4a87ee0c2e8d7cf6c67daba72f54ad45be54",
+ "date": "2026-12-08T01:05:13"
+}

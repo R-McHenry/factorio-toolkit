@@ -1,0 +1,1343 @@
+{
+ "rows": [
+  {
+   "end": "bay_redbay/c1/cu/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c1/cu/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/cu/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.06111111111111111,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/cu/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.06666666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/cu/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.788630658482142,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/cu/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.8833333333333333,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/cu/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/cu/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/cu/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/cu/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/cu/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/5/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.755790674603176,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/cu/5/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/cu/5/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/cu/5/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c1/fea/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/fea/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c1/fea/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/fea/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8002479972718246,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/fea/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.016666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/fea/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/fea/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/fea/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.6274801587301606,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/fea/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/fea/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/fea/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c1/feb/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/feb/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c1/feb/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/feb/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.5445646062748006,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/feb/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7277777777777779,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/feb/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/feb/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/feb/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7607509920634925,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/feb/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/feb/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.972222222222222,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/feb/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.0666666666666673,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/0/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/0/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.2833333333333334,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/0/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/0/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.7046883512544807,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/0/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.7046883512544807,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/0/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8777777777777778,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/0/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5999999999999995,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/0/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5999999999999995,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/0/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.7444444444444445,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/1/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.2997548924731213,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/1/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/1/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.4277777777777778,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/1/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/1/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.7002080645161296,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/1/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.7002080645161296,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/1/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8666666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/1/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.70020806451613,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/1/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.70020806451613,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/1/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8666666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/2/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.0338297222222206,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/2/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/2/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.261111111111111,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/2/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/2/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5999999999999993,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/2/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5999999999999993,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/2/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.7444444444444445,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/2/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.70020806451613,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/2/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.70020806451613,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s1/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s1/2/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8666666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s1/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6000000000000005,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/0/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/0/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.9888888888888889,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/0/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/0/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5390410394265244,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/0/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5390410394265244,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/0/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/0/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.46696344086021496,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/0/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.46696344086021496,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/0/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.5777777777777778,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/1/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6666666666666667,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/1/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/1/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.0333333333333334,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/1/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/1/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5390410394265238,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/1/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5390410394265238,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/1/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/1/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5390410394265238,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/1/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5390410394265238,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/1/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/2/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6352560035842298,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/2/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/2/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.0166666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/2/g/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/2/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.4669634408602151,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/2/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.4669634408602151,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/2/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.5777777777777778,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/2/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.539041039426524,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/2/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.539041039426524,
+   "connected": true,
+   "oracle_end": "bay_redbay/c1/s2/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c1/s2/2/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c1/s2/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c2/cu/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/cu/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.06111111111111111,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/cu/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.06666666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/cu/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.5944444444444444,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/cu/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/cu/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/cu/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/cu/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/cu/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/cu/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/5/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.755790674603176,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/cu/5/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/cu/5/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.9666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/cu/5/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c2/fea/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/fea/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c2/fea/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/fea/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.6832461712549591,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/fea/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.8833333333333335,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/fea/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/fea/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/fea/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.6274801587301606,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/fea/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/fea/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/fea/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c2/feb/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/feb/0/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "bay_redbay/c2/feb/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/feb/1/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4222671614583324,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/feb/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.5944444444444443,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/feb/2/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/feb/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/feb/3/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7607509920634925,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/feb/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/feb/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.972222222222222,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/feb/4/f/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6666666666666667,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/0/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/0/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.0333333333333334,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/0/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/0/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.7046883512544807,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/0/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.7046883512544807,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/0/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8777777777777778,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/0/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.382301075268817,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/0/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.382301075268817,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/0/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.47222222222222215,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/1/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.2997548924731213,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/1/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/1/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.4277777777777778,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/1/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/1/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.7002080645161296,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/1/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.7002080645161296,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/1/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8666666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/1/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.70020806451613,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/1/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.70020806451613,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/1/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8666666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/2/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.0338297222222206,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/2/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/2/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.261111111111111,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/2/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/2/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5999999999999993,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/2/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5999999999999993,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/2/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.7444444444444445,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/2/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.70020806451613,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/2/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.70020806451613,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s1/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s1/2/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.8666666666666667,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s1/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6000000000000005,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/0/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/0/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.9888888888888889,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/0/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/0/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5390410394265244,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/0/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5390410394265244,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/0/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/0/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/0/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.46696344086021496,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/0/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.46696344086021496,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/0/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.5777777777777778,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/0/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/1/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6666666666666667,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/1/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/1/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.0333333333333334,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/1/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/1/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5390410394265238,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/1/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5390410394265238,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/1/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/1/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/1/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.5390410394265238,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/1/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.5390410394265238,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/1/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/1/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/2/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6352560035842298,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/2/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/2/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 1.0166666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/2/g/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/2/p1/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.4669634408602151,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/2/p1/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.4669634408602151,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/2/p1/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.5777777777777778,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/2/p1/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/2/p2/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.539041039426524,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/2/p2/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.539041039426524,
+   "connected": true,
+   "oracle_end": "bay_redbay/c2/s2/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/c2/s2/2/p2/m0",
+   "item": "automation-science-pack",
+   "asked": null,
+   "got": 0.6666666666666666,
+   "connected": null,
+   "oracle_end": "bay_redbay/c2/s2/2/p2/m0"
+  },
+  {
+   "end": "bay_redbay/out_a",
+   "item": "automation-science-pack",
+   "asked": 8.3333,
+   "got": 8.333333333333334,
+   "connected": true,
+   "oracle_end": "bay_redbay/out_a"
+  },
+  {
+   "end": "bay_redbay/out_b",
+   "item": "automation-science-pack",
+   "asked": 8.3333,
+   "got": 8.333333333333334,
+   "connected": true,
+   "oracle_end": "bay_redbay/out_b"
+  },
+  {
+   "end": "bay_redbay/s0n",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 6.333333333333333,
+   "connected": null,
+   "oracle_end": "bay_redbay/s0n"
+  },
+  {
+   "end": "bay_redbay/s0s",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 6.133333333333333,
+   "connected": null,
+   "oracle_end": "bay_redbay/s0s"
+  },
+  {
+   "end": "bay_redbay/s1n",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 10.53888888888889,
+   "connected": null,
+   "oracle_end": "bay_redbay/s1n"
+  },
+  {
+   "end": "bay_redbay/s1s",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 10.272222222222222,
+   "connected": null,
+   "oracle_end": "bay_redbay/s1s"
+  }
+ ],
+ "ticks": 3600,
+ "warm": "settle",
+ "windows": 8,
+ "settled": true,
+ "start": 18600,
+ "factorio": "2.1.26",
+ "research": "all",
+ "metered_drivers": [],
+ "passed": true,
+ "layout_sha256": "afd68b70a8231fc254c155a9356d851955cab837f6a5949e7c1fcdca0423c681",
+ "date": "2026-12-08T00:35:47"
+}

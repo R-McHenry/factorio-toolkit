@@ -4,7 +4,7 @@
    "end": "engmod/e1/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.23348172043010512,
+   "got": 0.23348172043010673,
    "connected": true,
    "oracle_end": "engmod/e1/0/u/m0"
   },
@@ -12,7 +12,7 @@
    "end": "engmod/e1/0/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.23348172043010512,
+   "got": 0.23348172043010673,
    "connected": true,
    "oracle_end": "engmod/e1/0/u/m0"
   },
@@ -20,7 +20,7 @@
    "end": "engmod/e1/0/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.46696344086021024,
+   "got": 0.46696344086021346,
    "connected": true,
    "oracle_end": "engmod/e1/0/u/m0"
   },
@@ -28,7 +28,7 @@
    "end": "engmod/e1/0/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.3,
+   "got": 0.2916666666666667,
    "connected": null,
    "oracle_end": "engmod/e1/0/u/m0"
   },
@@ -36,7 +36,7 @@
    "end": "engmod/e1/1/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.2807212365591454,
+   "got": 0.2706405913978501,
    "connected": true,
    "oracle_end": "engmod/e1/1/u/m0"
   },
@@ -44,7 +44,7 @@
    "end": "engmod/e1/1/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.2807212365591454,
+   "got": 0.2706405913978501,
    "connected": true,
    "oracle_end": "engmod/e1/1/u/m0"
   },
@@ -52,7 +52,7 @@
    "end": "engmod/e1/1/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.5614424731182908,
+   "got": 0.5412811827957003,
    "connected": true,
    "oracle_end": "engmod/e1/1/u/m0"
   },
@@ -60,7 +60,7 @@
    "end": "engmod/e1/1/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.35,
+   "got": 0.33749999999999997,
    "connected": null,
    "oracle_end": "engmod/e1/1/u/m0"
   },
@@ -68,7 +68,7 @@
    "end": "engmod/e1/2/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.2807212365591378,
+   "got": 0.27064059139784985,
    "connected": true,
    "oracle_end": "engmod/e1/2/u/m0"
   },
@@ -76,7 +76,7 @@
    "end": "engmod/e1/2/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.2807212365591378,
+   "got": 0.27064059139784985,
    "connected": true,
    "oracle_end": "engmod/e1/2/u/m0"
   },
@@ -84,7 +84,7 @@
    "end": "engmod/e1/2/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.5614424731182756,
+   "got": 0.5412811827956997,
    "connected": true,
    "oracle_end": "engmod/e1/2/u/m0"
   },
@@ -92,7 +92,7 @@
    "end": "engmod/e1/2/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.35,
+   "got": 0.3333333333333333,
    "connected": null,
    "oracle_end": "engmod/e1/2/u/m0"
   },
@@ -100,7 +100,7 @@
    "end": "engmod/e1/3/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.26711518481182944,
+   "got": 0.2042974803427421,
    "connected": true,
    "oracle_end": "engmod/e1/3/u/m0"
   },
@@ -108,7 +108,7 @@
    "end": "engmod/e1/3/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.26711518481182944,
+   "got": 0.2042974803427421,
    "connected": true,
    "oracle_end": "engmod/e1/3/u/m0"
   },
@@ -116,7 +116,7 @@
    "end": "engmod/e1/3/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.5342303696236589,
+   "got": 0.4085949606854842,
    "connected": true,
    "oracle_end": "engmod/e1/3/u/m0"
   },
@@ -124,7 +124,7 @@
    "end": "engmod/e1/3/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.3333333333333333,
+   "got": 0.25416666666666665,
    "connected": null,
    "oracle_end": "engmod/e1/3/u/m0"
   },
@@ -132,7 +132,7 @@
    "end": "engmod/e1/4/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.15176952150537393,
+   "got": 0.004166666666666665,
    "connected": true,
    "oracle_end": "engmod/e1/4/u/m0"
   },
@@ -140,7 +140,7 @@
    "end": "engmod/e1/4/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.15176952150537393,
+   "got": 0.004166666666666665,
    "connected": true,
    "oracle_end": "engmod/e1/4/u/m0"
   },
@@ -148,7 +148,7 @@
    "end": "engmod/e1/4/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.30353904301074786,
+   "got": 0.00833333333333333,
    "connected": true,
    "oracle_end": "engmod/e1/4/u/m0"
   },
@@ -156,7 +156,7 @@
    "end": "engmod/e1/4/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.18333333333333332,
+   "got": 0.004166666666666667,
    "connected": null,
    "oracle_end": "engmod/e1/4/u/m0"
   },
@@ -164,7 +164,7 @@
    "end": "engmod/e2/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.2334817204301089,
+   "got": 0.23348172043010718,
    "connected": true,
    "oracle_end": "engmod/e2/0/u/m0"
   },
@@ -172,7 +172,7 @@
    "end": "engmod/e2/0/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.2334817204301089,
+   "got": 0.23348172043010718,
    "connected": true,
    "oracle_end": "engmod/e2/0/u/m0"
   },
@@ -180,7 +180,7 @@
    "end": "engmod/e2/0/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.4669634408602178,
+   "got": 0.46696344086021435,
    "connected": true,
    "oracle_end": "engmod/e2/0/u/m0"
   },
@@ -188,7 +188,7 @@
    "end": "engmod/e2/0/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.3,
+   "got": 0.28750000000000003,
    "connected": null,
    "oracle_end": "engmod/e2/0/u/m0"
   },
@@ -196,7 +196,7 @@
    "end": "engmod/e2/1/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.2672803763440849,
+   "got": 0.26728037634408675,
    "connected": true,
    "oracle_end": "engmod/e2/1/u/m0"
   },
@@ -204,7 +204,7 @@
    "end": "engmod/e2/1/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.2672803763440849,
+   "got": 0.26728037634408675,
    "connected": true,
    "oracle_end": "engmod/e2/1/u/m0"
   },
@@ -212,7 +212,7 @@
    "end": "engmod/e2/1/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.5345607526881698,
+   "got": 0.5345607526881735,
    "connected": true,
    "oracle_end": "engmod/e2/1/u/m0"
   },
@@ -228,7 +228,7 @@
    "end": "engmod/e2/2/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.2672803763440849,
+   "got": 0.2706405913978504,
    "connected": true,
    "oracle_end": "engmod/e2/2/u/m0"
   },
@@ -236,7 +236,7 @@
    "end": "engmod/e2/2/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.2672803763440849,
+   "got": 0.2706405913978504,
    "connected": true,
    "oracle_end": "engmod/e2/2/u/m0"
   },
@@ -244,7 +244,7 @@
    "end": "engmod/e2/2/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.5345607526881698,
+   "got": 0.5412811827957008,
    "connected": true,
    "oracle_end": "engmod/e2/2/u/m0"
   },
@@ -252,7 +252,7 @@
    "end": "engmod/e2/2/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.3333333333333333,
+   "got": 0.33749999999999997,
    "connected": null,
    "oracle_end": "engmod/e2/2/u/m0"
   },
@@ -260,7 +260,7 @@
    "end": "engmod/e2/3/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.23348172043010512,
+   "got": 0.20787803629032206,
    "connected": true,
    "oracle_end": "engmod/e2/3/u/m0"
   },
@@ -268,7 +268,7 @@
    "end": "engmod/e2/3/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.23348172043010512,
+   "got": 0.20787803629032206,
    "connected": true,
    "oracle_end": "engmod/e2/3/u/m0"
   },
@@ -276,7 +276,7 @@
    "end": "engmod/e2/3/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.46696344086021024,
+   "got": 0.4157560725806441,
    "connected": true,
    "oracle_end": "engmod/e2/3/u/m0"
   },
@@ -284,22 +284,22 @@
    "end": "engmod/e2/3/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.2833333333333333,
+   "got": 0.25833333333333336,
    "connected": null,
    "oracle_end": "engmod/e2/3/u/m0"
   },
   {
    "end": "engmod/eng_a",
    "item": "engine-unit",
-   "asked": 1.6801,
-   "got": 1.4666666666666666,
+   "asked": 1.5744,
+   "got": 1.2208333333333334,
    "connected": true,
    "oracle_end": "engmod/eng_a"
   },
   {
    "end": "engmod/eng_b",
    "item": "engine-unit",
-   "asked": 1.6801,
+   "asked": 1.2596,
    "got": 1.2166666666666666,
    "connected": true,
    "oracle_end": "engmod/eng_b"
@@ -308,7 +308,7 @@
    "end": "engmod/fe/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.2995178571428672,
+   "got": 1.295797619047619,
    "connected": true,
    "oracle_end": "engmod/fe/0/f/m0"
   },
@@ -324,7 +324,7 @@
    "end": "engmod/fe/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4674724702381354,
+   "got": 1.4749129464285726,
    "connected": true,
    "oracle_end": "engmod/fe/1/f/m0"
   },
@@ -332,7 +332,7 @@
    "end": "engmod/fe/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6333333333333333,
+   "got": 1.6541666666666668,
    "connected": null,
    "oracle_end": "engmod/fe/1/f/m0"
   },
@@ -340,7 +340,7 @@
    "end": "engmod/fe/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4823534226190531,
+   "got": 1.4749129464285726,
    "connected": true,
    "oracle_end": "engmod/fe/2/f/m0"
   },
@@ -348,7 +348,7 @@
    "end": "engmod/fe/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.65,
+   "got": 1.6541666666666668,
    "connected": null,
    "oracle_end": "engmod/fe/2/f/m0"
   },
@@ -356,7 +356,7 @@
    "end": "engmod/fe/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4674724702380748,
+   "got": 1.4749129464285726,
    "connected": true,
    "oracle_end": "engmod/fe/3/f/m0"
   },
@@ -364,7 +364,7 @@
    "end": "engmod/fe/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.65,
+   "got": 1.6499999999999997,
    "connected": null,
    "oracle_end": "engmod/fe/3/f/m0"
   },
@@ -372,7 +372,7 @@
    "end": "engmod/fe/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.284636904761919,
+   "got": 1.2957976190476181,
    "connected": true,
    "oracle_end": "engmod/fe/4/f/m0"
   },
@@ -388,7 +388,7 @@
    "end": "engmod/fe_in",
    "item": "iron-ore",
    "asked": null,
-   "got": 14.65,
+   "got": 20.45,
    "connected": null,
    "oracle_end": "engmod/fe_in"
   },
@@ -396,15 +396,15 @@
    "end": "engmod/fes/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.625000000000001,
+   "connected": true,
    "oracle_end": "engmod/fes/0/f/m0"
   },
   {
    "end": "engmod/fes/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 1.8166666666666667,
    "connected": null,
    "oracle_end": "engmod/fes/0/f/m0"
   },
@@ -412,15 +412,15 @@
    "end": "engmod/fes/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.8790081845238082,
+   "connected": true,
    "oracle_end": "engmod/fes/1/f/m0"
   },
   {
    "end": "engmod/fes/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 2.1041666666666665,
    "connected": null,
    "oracle_end": "engmod/fes/1/f/m0"
   },
@@ -428,15 +428,15 @@
    "end": "engmod/fes/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.8790081845238087,
+   "connected": true,
    "oracle_end": "engmod/fes/2/f/m0"
   },
   {
    "end": "engmod/fes/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 2.1041666666666665,
    "connected": null,
    "oracle_end": "engmod/fes/2/f/m0"
   },
@@ -444,7 +444,7 @@
    "end": "engmod/fes/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6998728757440404,
+   "got": 1.8790188806733592,
    "connected": true,
    "oracle_end": "engmod/fes/3/f/m0"
   },
@@ -452,7 +452,7 @@
    "end": "engmod/fes/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9,
+   "got": 2.108333333333333,
    "connected": null,
    "oracle_end": "engmod/fes/3/f/m0"
   },
@@ -460,7 +460,7 @@
    "end": "engmod/fes/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.765711309523825,
+   "got": 1.7545505952380953,
    "connected": true,
    "oracle_end": "engmod/fes/4/f/m0"
   },
@@ -468,7 +468,7 @@
    "end": "engmod/fes/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9833333333333334,
+   "got": 1.9624999999999997,
    "connected": null,
    "oracle_end": "engmod/fes/4/f/m0"
   },
@@ -476,7 +476,7 @@
    "end": "engmod/fes/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6175595238095108,
+   "got": 1.6250000000000007,
    "connected": true,
    "oracle_end": "engmod/fes/5/f/m0"
   },
@@ -492,7 +492,7 @@
    "end": "engmod/fes/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4823534226190531,
+   "got": 1.474912946428572,
    "connected": true,
    "oracle_end": "engmod/fes/6/f/m0"
   },
@@ -500,7 +500,7 @@
    "end": "engmod/fes/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6666666666666667,
+   "got": 1.6499999999999997,
    "connected": null,
    "oracle_end": "engmod/fes/6/f/m0"
   },
@@ -508,7 +508,7 @@
    "end": "engmod/fes/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.2846369047618889,
+   "got": 1.2957976190476186,
    "connected": true,
    "oracle_end": "engmod/fes/7/f/m0"
   },
@@ -516,7 +516,7 @@
    "end": "engmod/fes/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4333333333333333,
+   "got": 1.45,
    "connected": null,
    "oracle_end": "engmod/fes/7/f/m0"
   },
@@ -524,7 +524,7 @@
    "end": "engmod/gear/0/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 3.2,
+   "got": 3.9405577956989304,
    "connected": true,
    "oracle_end": "engmod/gear/0/u/m0"
   },
@@ -532,7 +532,7 @@
    "end": "engmod/gear/0/u/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 1.9833333333333334,
+   "got": 2.4416666666666664,
    "connected": null,
    "oracle_end": "engmod/gear/0/u/m0"
   },
@@ -540,7 +540,7 @@
    "end": "engmod/pipe/0/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 4.55,
+   "got": 3.9250000000000003,
    "connected": true,
    "oracle_end": "engmod/pipe/0/u/m0"
   },
@@ -548,7 +548,7 @@
    "end": "engmod/pipe/0/u/m0",
    "item": "pipe",
    "asked": null,
-   "got": 4.55,
+   "got": 3.9250000000000003,
    "connected": null,
    "oracle_end": "engmod/pipe/0/u/m0"
   },
@@ -556,15 +556,15 @@
    "end": "engmod/st/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.7024335007440545,
+   "connected": true,
    "oracle_end": "engmod/st/0/f/m0"
   },
   {
    "end": "engmod/st/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.37916666666666665,
    "connected": null,
    "oracle_end": "engmod/st/0/f/m0"
   },
@@ -572,15 +572,15 @@
    "end": "engmod/st/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.9072344575427802,
+   "connected": true,
    "oracle_end": "engmod/st/1/f/m0"
   },
   {
    "end": "engmod/st/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.4291666666666667,
    "connected": null,
    "oracle_end": "engmod/st/1/f/m0"
   },
@@ -588,15 +588,15 @@
    "end": "engmod/st/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.9981736779978885,
+   "connected": true,
    "oracle_end": "engmod/st/2/f/m0"
   },
   {
    "end": "engmod/st/2/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.4458333333333333,
    "connected": null,
    "oracle_end": "engmod/st/2/f/m0"
   },
@@ -604,15 +604,15 @@
    "end": "engmod/st/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 2.0429386160714262,
+   "connected": true,
    "oracle_end": "engmod/st/3/f/m0"
   },
   {
    "end": "engmod/st/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.4583333333333333,
    "connected": null,
    "oracle_end": "engmod/st/3/f/m0"
   },
@@ -620,7 +620,7 @@
    "end": "engmod/st/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0057362351190022,
+   "got": 2.0429386160714276,
    "connected": true,
    "oracle_end": "engmod/st/4/f/m0"
   },
@@ -628,7 +628,7 @@
    "end": "engmod/st/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.45,
+   "got": 0.4583333333333333,
    "connected": null,
    "oracle_end": "engmod/st/4/f/m0"
   },
@@ -636,7 +636,7 @@
    "end": "engmod/st/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.00573623511904,
+   "got": 2.0615398065476165,
    "connected": true,
    "oracle_end": "engmod/st/5/f/m0"
   },
@@ -644,7 +644,7 @@
    "end": "engmod/st/5/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.45,
+   "got": 0.4625000000000001,
    "connected": null,
    "oracle_end": "engmod/st/5/f/m0"
   },
@@ -652,7 +652,7 @@
    "end": "engmod/st/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0801409970238183,
+   "got": 2.023069675254213,
    "connected": true,
    "oracle_end": "engmod/st/6/f/m0"
   },
@@ -660,7 +660,7 @@
    "end": "engmod/st/6/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.4666666666666667,
+   "got": 0.45,
    "connected": null,
    "oracle_end": "engmod/st/6/f/m0"
   },
@@ -668,7 +668,7 @@
    "end": "engmod/st/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9077723214286,
+   "got": 1.8160760580977204,
    "connected": true,
    "oracle_end": "engmod/st/7/f/m0"
   },
@@ -676,7 +676,7 @@
    "end": "engmod/st/7/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.4166666666666667,
+   "got": 0.4083333333333334,
    "connected": null,
    "oracle_end": "engmod/st/7/f/m0"
   },
@@ -684,7 +684,7 @@
    "end": "engmod/st/8/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6288582589285927,
+   "got": 0.5250662538752467,
    "connected": true,
    "oracle_end": "engmod/st/8/f/m0"
   },
@@ -692,20 +692,20 @@
    "end": "engmod/st/8/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.11666666666666665,
    "connected": null,
    "oracle_end": "engmod/st/8/f/m0"
   }
  ],
- "ticks": 3600,
+ "ticks": 4800,
  "warm": "settle",
- "windows": 120,
- "settled": false,
- "start": 429000,
+ "windows": 7,
+ "settled": true,
+ "start": 19800,
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
  "passed": false,
  "layout_sha256": "7802eb5b84a1a23326a0b63f66c3458031e6147dc2324ef7d4910979485363c8",
- "date": "2026-12-07T23:54:25"
+ "date": "2026-12-08T01:05:49"
 }

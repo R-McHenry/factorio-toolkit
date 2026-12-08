@@ -195,9 +195,9 @@
  ],
  "ticks": 6000,
  "warm": "settle",
- "windows": 3,
+ "windows": 7,
  "settled": true,
- "start": 12600,
+ "start": 24600,
  "factorio": "2.1.26",
  "research": "none",
  "metered_drivers": [
@@ -216,5 +216,5 @@
  ],
  "passed": true,
  "layout_sha256": "28cd7edce71866e1b55a10031e51ed727abbc1bb037a7e28b805ea3d47ccc8b1",
- "date": "2026-12-07T23:36:29"
+ "date": "2026-12-08T00:49:33"
 }

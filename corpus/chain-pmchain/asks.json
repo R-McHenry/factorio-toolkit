@@ -1,12 +1,12 @@
 {
  "design": "chain-pmchain",
  "source": "lab-session/fk-run/lab/pmchain (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: half of bay-pmbay's 2.2/s: MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub); inputs by fkcore.plan.plan('productivity-module', 1.1, asm3, electric furnace, prod2, raw=['petroleum-gas'])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: half of bay-pmbay's 2.2/s: MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub); inputs by fkcore.plan.plan('productivity-module', 1.019, asm3, electric furnace, prod2, raw=['petroleum-gas'])",
  "nets": {
   "product": {
    "item": "productivity-module",
    "reach": "reach",
-   "total": 1.1
+   "total": 1.019
   }
  },
  "ends": {
@@ -14,34 +14,34 @@
    "role": "consumer",
    "net": "product",
    "item": "productivity-module",
-   "rate": 1.1
+   "rate": 1.019
   },
   "pmchain/cu_in": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 18.905,
+   "rate": 17.5129,
    "stated": false
   },
   "pmchain/fe_in": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 10.3478,
+   "rate": 9.5858,
    "stated": false
   },
   "pmchain/gas_in": {
    "role": "driver",
    "net": "petroleum-gas",
    "item": "petroleum-gas",
-   "rate": 75.1777,
+   "rate": 69.6419,
    "stated": false
   },
   "pmchain/coal_in": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 3.7589,
+   "rate": 3.4821,
    "stated": false
   }
  }

@@ -1,12 +1,12 @@
 {
  "design": "bay-grnbay",
  "source": "lab-session/fk-run/lab/bay_grnbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 GREEN bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 measured 4.4 then 5.4/s a chain before its fixes, no target written: the table's rule; inputs by fkcore.plan.plan('logistic-science-pack', 16.6667, asm3, electric furnace, prod2, raw=[])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 GREEN bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 measured 4.4 then 5.4/s a chain before its fixes, no target written: the table's rule; inputs by fkcore.plan.plan('logistic-science-pack', 15.025, asm3, electric furnace, prod2, raw=[])",
  "nets": {
   "product": {
    "item": "logistic-science-pack",
    "reach": "reach",
-   "total": 16.6667
+   "total": 15.025
   }
  },
  "ends": {
@@ -14,40 +14,40 @@
    "role": "consumer",
    "net": "product",
    "item": "logistic-science-pack",
-   "rate": 8.3333
+   "rate": 7.5125
   },
   "bay_grnbay/out_b": {
    "role": "consumer",
    "net": "product",
    "item": "logistic-science-pack",
-   "rate": 8.3333
+   "rate": 7.5125
   },
   "bay_grnbay/s0n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 5.8537,
+   "rate": 5.2771,
    "stated": false
   },
   "bay_grnbay/s0s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 5.8537,
+   "rate": 5.2771,
    "stated": false
   },
   "bay_grnbay/s1n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 28.3567,
+   "rate": 25.5635,
    "stated": false
   },
   "bay_grnbay/s1s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 28.3567,
+   "rate": 25.5635,
    "stated": false
   }
  }

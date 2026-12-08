@@ -4,26 +4,26 @@ A megabase mod from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: engine-unit, 3.3602/s. one blue chain's engine-unit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for engine-unit, 3.3602/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half.
+Product: engine-unit, 2.834/s. **Lowered from the plan's 3.3602/s (Rory 12-08).** The plan's figure: one blue chain's engine-unit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for engine-unit, 3.3602/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half. This design's 9 last machines make 2.834/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.56) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 6.89 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('engine-unit', 3.3602/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: ores only. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('engine-unit', 2.834/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: ores only. Raw inputs:
 
-- iron-ore: 19.5427/s
+- iron-ore: 16.4824/s
 
 - plan note: pipe: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| engmod/eng_a | consumer | engine-unit | 1.6801 | 3.3602 x 0.5 |
-| engmod/eng_b | consumer | engine-unit | 1.6801 | 3.3602 x 0.5 |
-| engmod/fe_in | driver | iron-ore | 19.5427 | the plan's 19.5427/s |
+| engmod/eng_a | consumer | engine-unit | 1.5744 | 2.834 x 0.555556 |
+| engmod/eng_b | consumer | engine-unit | 1.2596 | 2.834 x 0.444444 |
+| engmod/fe_in | driver | iron-ore | 16.4824 | the plan's 16.4824/s |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port eng_a : out engine-unit rate=1.6801/s @s21
-port eng_b : out engine-unit rate=1.6801/s @s10
-port fe_in : in  iron-ore | iron-ore rate=19.5427/s @s57
+port eng_a : out engine-unit rate=1.5744/s @s21
+port eng_b : out engine-unit rate=1.2596/s @s10
+port fe_in : in  iron-ore | iron-ore rate=16.4824/s @s57
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

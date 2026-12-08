@@ -4,7 +4,7 @@
    "end": "purchain/electric_furnace_in",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.2,
+   "got": 0.26666666666666666,
    "connected": null,
    "oracle_end": "purchain/electric_furnace_in"
   },
@@ -12,7 +12,7 @@
    "end": "purchain/fe_in",
    "item": "iron-ore",
    "asked": null,
-   "got": 18.25,
+   "got": 20.333333333333332,
    "connected": null,
    "oracle_end": "purchain/fe_in"
   },
@@ -20,7 +20,7 @@
    "end": "purchain/fes/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.16785714285715586,
+   "got": 0.12222222222222222,
    "connected": true,
    "oracle_end": "purchain/fes/0/f/m0"
   },
@@ -28,7 +28,7 @@
    "end": "purchain/fes/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.2,
+   "got": 0.13333333333333333,
    "connected": null,
    "oracle_end": "purchain/fes/0/f/m0"
   },
@@ -36,7 +36,7 @@
    "end": "purchain/fes/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4674724702380748,
+   "got": 1.4724327876984125,
    "connected": true,
    "oracle_end": "purchain/fes/1/f/m0"
   },
@@ -44,7 +44,7 @@
    "end": "purchain/fes/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6333333333333333,
+   "got": 1.6500000000000001,
    "connected": null,
    "oracle_end": "purchain/fes/1/f/m0"
   },
@@ -52,7 +52,7 @@
    "end": "purchain/p/0/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 3.4698617511520524,
+   "got": 3.3354531490015504,
    "connected": true,
    "oracle_end": "purchain/p/0/u/m0"
   },
@@ -60,7 +60,7 @@
    "end": "purchain/p/0/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.11566205837173509,
+   "got": 0.11118177163338501,
    "connected": true,
    "oracle_end": "purchain/p/0/u/m0"
   },
@@ -68,7 +68,7 @@
    "end": "purchain/p/0/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.11566205837173509,
+   "got": 0.11118177163338501,
    "connected": true,
    "oracle_end": "purchain/p/0/u/m0"
   },
@@ -76,7 +76,7 @@
    "end": "purchain/p/0/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.45,
+   "got": 0.4166666666666667,
    "connected": null,
    "oracle_end": "purchain/p/0/u/m0"
   },
@@ -84,7 +84,7 @@
    "end": "purchain/p/1/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 3.9719009216589143,
+   "got": 3.9719009216589747,
    "connected": true,
    "oracle_end": "purchain/p/1/u/m0"
   },
@@ -92,7 +92,7 @@
    "end": "purchain/p/1/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.13239669738863047,
+   "got": 0.1323966973886325,
    "connected": true,
    "oracle_end": "purchain/p/1/u/m0"
   },
@@ -100,7 +100,7 @@
    "end": "purchain/p/1/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.13239669738863047,
+   "got": 0.1323966973886325,
    "connected": true,
    "oracle_end": "purchain/p/1/u/m0"
   },
@@ -108,7 +108,7 @@
    "end": "purchain/p/1/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.45,
+   "got": 0.5,
    "connected": null,
    "oracle_end": "purchain/p/1/u/m0"
   },
@@ -116,7 +116,7 @@
    "end": "purchain/p/2/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 1.9349239823348512,
+   "got": 1.9988946748591776,
    "connected": true,
    "oracle_end": "purchain/p/2/u/m0"
   },
@@ -124,7 +124,7 @@
    "end": "purchain/p/2/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.06449746607782837,
+   "got": 0.06662982249530593,
    "connected": true,
    "oracle_end": "purchain/p/2/u/m0"
   },
@@ -132,7 +132,7 @@
    "end": "purchain/p/2/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.06449746607782837,
+   "got": 0.06662982249530593,
    "connected": true,
    "oracle_end": "purchain/p/2/u/m0"
   },
@@ -180,15 +180,15 @@
    "end": "purchain/productivity_module_in",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.2,
+   "got": 0.26666666666666666,
    "connected": null,
    "oracle_end": "purchain/productivity_module_in"
   },
   {
    "end": "purchain/pur",
    "item": "production-science-pack",
-   "asked": 2.0833,
-   "got": 1.15,
+   "asked": 1.785,
+   "got": 1.1333333333333335,
    "connected": true,
    "oracle_end": "purchain/pur"
   },
@@ -228,15 +228,15 @@
    "end": "purchain/r1/fe/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.12222222222222286,
+   "connected": true,
    "oracle_end": "purchain/r1/fe/2/f/m0"
   },
   {
    "end": "purchain/r1/fe/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.13333333333333333,
    "connected": null,
    "oracle_end": "purchain/r1/fe/2/f/m0"
   },
@@ -244,7 +244,7 @@
    "end": "purchain/r1/fe/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.0666666666666516,
+   "got": 1.7783046273561514,
    "connected": true,
    "oracle_end": "purchain/r1/fe/3/f/m0"
   },
@@ -252,7 +252,7 @@
    "end": "purchain/r1/fe/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.2,
+   "got": 1.9944444444444445,
    "connected": null,
    "oracle_end": "purchain/r1/fe/3/f/m0"
   },
@@ -260,7 +260,7 @@
    "end": "purchain/r1/fe/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8827284226190082,
+   "got": 1.8777681051587314,
    "connected": true,
    "oracle_end": "purchain/r1/fe/4/f/m0"
   },
@@ -268,7 +268,7 @@
    "end": "purchain/r1/fe/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "purchain/r1/fe/4/f/m0"
   },
@@ -276,7 +276,7 @@
    "end": "purchain/r1/fe/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.882728422619069,
+   "got": 1.877768105158732,
    "connected": true,
    "oracle_end": "purchain/r1/fe/5/f/m0"
   },
@@ -284,7 +284,7 @@
    "end": "purchain/r1/fe/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "purchain/r1/fe/5/f/m0"
   },
@@ -292,7 +292,7 @@
    "end": "purchain/r1/fe/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.882728422619069,
+   "got": 1.8777681051587314,
    "connected": true,
    "oracle_end": "purchain/r1/fe/6/f/m0"
   },
@@ -300,7 +300,7 @@
    "end": "purchain/r1/fe/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "purchain/r1/fe/6/f/m0"
   },
@@ -308,7 +308,7 @@
    "end": "purchain/r1/fe/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7508303571428465,
+   "got": 1.7607509920634936,
    "connected": true,
    "oracle_end": "purchain/r1/fe/7/f/m0"
   },
@@ -316,7 +316,7 @@
    "end": "purchain/r1/fe/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666666,
+   "got": 1.972222222222222,
    "connected": null,
    "oracle_end": "purchain/r1/fe/7/f/m0"
   },
@@ -324,7 +324,7 @@
    "end": "purchain/r1/rail/0/u/m0",
    "item": "stone",
    "asked": null,
-   "got": 2.2666666666666666,
+   "got": 2.261111111111111,
    "connected": true,
    "oracle_end": "purchain/r1/rail/0/u/m0"
   },
@@ -332,7 +332,7 @@
    "end": "purchain/r1/rail/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 2.2666666666666666,
+   "got": 2.261111111111111,
    "connected": true,
    "oracle_end": "purchain/r1/rail/0/u/m0"
   },
@@ -340,7 +340,7 @@
    "end": "purchain/r1/rail/0/u/m0",
    "item": "iron-stick",
    "asked": null,
-   "got": 2.2666666666666666,
+   "got": 2.261111111111111,
    "connected": true,
    "oracle_end": "purchain/r1/rail/0/u/m0"
   },
@@ -348,7 +348,7 @@
    "end": "purchain/r1/rail/0/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 4.533333333333333,
+   "got": 4.522222222222222,
    "connected": null,
    "oracle_end": "purchain/r1/rail/0/u/m0"
   },
@@ -404,7 +404,7 @@
    "end": "purchain/r1/st/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.8199404761902352,
+   "got": 1.6040566716269795,
    "connected": true,
    "oracle_end": "purchain/r1/st/3/f/m0"
   },
@@ -412,7 +412,7 @@
    "end": "purchain/r1/st/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.2,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "purchain/r1/st/3/f/m0"
   },
@@ -420,7 +420,7 @@
    "end": "purchain/r1/st/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.628858258928555,
+   "got": 1.6040566716269786,
    "connected": true,
    "oracle_end": "purchain/r1/st/4/f/m0"
   },
@@ -428,7 +428,7 @@
    "end": "purchain/r1/st/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "purchain/r1/st/4/f/m0"
   },
@@ -436,7 +436,7 @@
    "end": "purchain/r1/st/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.5544534970237767,
+   "got": 1.6040566716269788,
    "connected": true,
    "oracle_end": "purchain/r1/st/5/f/m0"
   },
@@ -444,7 +444,7 @@
    "end": "purchain/r1/st/5/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.35,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "purchain/r1/st/5/f/m0"
   },
@@ -452,7 +452,7 @@
    "end": "purchain/r1/st/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6288582589285927,
+   "got": 1.6040566716269788,
    "connected": true,
    "oracle_end": "purchain/r1/st/6/f/m0"
   },
@@ -460,7 +460,7 @@
    "end": "purchain/r1/st/6/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "purchain/r1/st/6/f/m0"
   },
@@ -468,7 +468,7 @@
    "end": "purchain/r1/st/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.628858258928555,
+   "got": 1.6040566716269795,
    "connected": true,
    "oracle_end": "purchain/r1/st/7/f/m0"
   },
@@ -476,7 +476,7 @@
    "end": "purchain/r1/st/7/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "purchain/r1/st/7/f/m0"
   },
@@ -484,7 +484,7 @@
    "end": "purchain/r1/st/8/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6288582589285927,
+   "got": 1.6040566716269795,
    "connected": true,
    "oracle_end": "purchain/r1/st/8/f/m0"
   },
@@ -492,7 +492,7 @@
    "end": "purchain/r1/st/8/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.35,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "purchain/r1/st/8/f/m0"
   },
@@ -500,7 +500,7 @@
    "end": "purchain/r1/st/9/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4449494047619282,
+   "got": 1.395346230158727,
    "connected": true,
    "oracle_end": "purchain/r1/st/9/f/m0"
   },
@@ -508,7 +508,7 @@
    "end": "purchain/r1/st/9/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3333333333333333,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "purchain/r1/st/9/f/m0"
   },
@@ -548,15 +548,15 @@
    "end": "purchain/r2/fe/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.11140830357142843,
+   "connected": true,
    "oracle_end": "purchain/r2/fe/2/f/m0"
   },
   {
    "end": "purchain/r2/fe/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.12777777777777777,
    "connected": null,
    "oracle_end": "purchain/r2/fe/2/f/m0"
   },
@@ -564,7 +564,7 @@
    "end": "purchain/r2/fe/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.8655187072172794,
+   "got": 1.8777681051587327,
    "connected": true,
    "oracle_end": "purchain/r2/fe/3/f/m0"
   },
@@ -572,7 +572,7 @@
    "end": "purchain/r2/fe/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.9833333333333333,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "purchain/r2/fe/3/f/m0"
   },
@@ -580,7 +580,7 @@
    "end": "purchain/r2/fe/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8678474702380905,
+   "got": 1.877768105158731,
    "connected": true,
    "oracle_end": "purchain/r2/fe/4/f/m0"
   },
@@ -596,7 +596,7 @@
    "end": "purchain/r2/fe/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.882728422619069,
+   "got": 1.8777681051587314,
    "connected": true,
    "oracle_end": "purchain/r2/fe/5/f/m0"
   },
@@ -604,7 +604,7 @@
    "end": "purchain/r2/fe/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1166666666666667,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "purchain/r2/fe/5/f/m0"
   },
@@ -612,7 +612,7 @@
    "end": "purchain/r2/fe/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8678474702380905,
+   "got": 1.87776810515873,
    "connected": true,
    "oracle_end": "purchain/r2/fe/6/f/m0"
   },
@@ -620,7 +620,7 @@
    "end": "purchain/r2/fe/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0833333333333335,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "purchain/r2/fe/6/f/m0"
   },
@@ -628,7 +628,7 @@
    "end": "purchain/r2/fe/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7508303571428465,
+   "got": 1.7557906746031753,
    "connected": true,
    "oracle_end": "purchain/r2/fe/7/f/m0"
   },
@@ -636,7 +636,7 @@
    "end": "purchain/r2/fe/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666666,
+   "got": 1.9666666666666668,
    "connected": null,
    "oracle_end": "purchain/r2/fe/7/f/m0"
   },
@@ -644,7 +644,7 @@
    "end": "purchain/r2/rail/0/u/m0",
    "item": "stone",
    "asked": null,
-   "got": 2.283333333333333,
+   "got": 2.266666666666667,
    "connected": true,
    "oracle_end": "purchain/r2/rail/0/u/m0"
   },
@@ -652,7 +652,7 @@
    "end": "purchain/r2/rail/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 2.283333333333333,
+   "got": 2.266666666666667,
    "connected": true,
    "oracle_end": "purchain/r2/rail/0/u/m0"
   },
@@ -660,7 +660,7 @@
    "end": "purchain/r2/rail/0/u/m0",
    "item": "iron-stick",
    "asked": null,
-   "got": 2.283333333333333,
+   "got": 2.266666666666667,
    "connected": true,
    "oracle_end": "purchain/r2/rail/0/u/m0"
   },
@@ -668,7 +668,7 @@
    "end": "purchain/r2/rail/0/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 4.566666666666666,
+   "got": 4.533333333333334,
    "connected": null,
    "oracle_end": "purchain/r2/rail/0/u/m0"
   },
@@ -724,7 +724,7 @@
    "end": "purchain/r2/st/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.8273809523807358,
+   "got": 1.6040566716269788,
    "connected": true,
    "oracle_end": "purchain/r2/st/3/f/m0"
   },
@@ -732,7 +732,7 @@
    "end": "purchain/r2/st/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.2,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "purchain/r2/st/3/f/m0"
   },
@@ -740,7 +740,7 @@
    "end": "purchain/r2/st/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.5544534970238146,
+   "got": 1.6040566716269795,
    "connected": true,
    "oracle_end": "purchain/r2/st/4/f/m0"
   },
@@ -748,7 +748,7 @@
    "end": "purchain/r2/st/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.35,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "purchain/r2/st/4/f/m0"
   },
@@ -756,7 +756,7 @@
    "end": "purchain/r2/st/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.5544534970237767,
+   "got": 1.6040566716269788,
    "connected": true,
    "oracle_end": "purchain/r2/st/5/f/m0"
   },
@@ -764,7 +764,7 @@
    "end": "purchain/r2/st/5/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.35,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "purchain/r2/st/5/f/m0"
   },
@@ -772,7 +772,7 @@
    "end": "purchain/r2/st/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.5544534970238146,
+   "got": 1.6040566716269786,
    "connected": true,
    "oracle_end": "purchain/r2/st/6/f/m0"
   },
@@ -780,7 +780,7 @@
    "end": "purchain/r2/st/6/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.35,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "purchain/r2/st/6/f/m0"
   },
@@ -788,7 +788,7 @@
    "end": "purchain/r2/st/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6288582589285927,
+   "got": 1.6040566716269795,
    "connected": true,
    "oracle_end": "purchain/r2/st/7/f/m0"
   },
@@ -796,7 +796,7 @@
    "end": "purchain/r2/st/7/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "purchain/r2/st/7/f/m0"
   },
@@ -804,7 +804,7 @@
    "end": "purchain/r2/st/8/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6288582589285927,
+   "got": 1.6040566716269795,
    "connected": true,
    "oracle_end": "purchain/r2/st/8/f/m0"
   },
@@ -812,7 +812,7 @@
    "end": "purchain/r2/st/8/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "purchain/r2/st/8/f/m0"
   },
@@ -820,7 +820,7 @@
    "end": "purchain/r2/st/9/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4449494047618903,
+   "got": 1.4201478174603135,
    "connected": true,
    "oracle_end": "purchain/r2/st/9/f/m0"
   },
@@ -828,7 +828,7 @@
    "end": "purchain/r2/st/9/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3333333333333333,
+   "got": 0.3222222222222222,
    "connected": null,
    "oracle_end": "purchain/r2/st/9/f/m0"
   },
@@ -836,7 +836,7 @@
    "end": "purchain/stick/0/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8502016129032504,
+   "got": 1.8398297491039457,
    "connected": true,
    "oracle_end": "purchain/stick/0/u/m0"
   },
@@ -844,7 +844,7 @@
    "end": "purchain/stick/0/u/m0",
    "item": "iron-stick",
    "asked": null,
-   "got": 4.6,
+   "got": 4.566666666666666,
    "connected": null,
    "oracle_end": "purchain/stick/0/u/m0"
   },
@@ -852,20 +852,20 @@
    "end": "purchain/stone_in",
    "item": "stone",
    "asked": null,
-   "got": 4.6,
+   "got": 4.533333333333333,
    "connected": null,
    "oracle_end": "purchain/stone_in"
   }
  ],
  "ticks": 3600,
  "warm": "settle",
- "windows": 120,
- "settled": false,
- "start": 429000,
+ "windows": 11,
+ "settled": true,
+ "start": 29400,
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
  "passed": false,
  "layout_sha256": "6298b91ca2de2991a07a89944f3cf1a4f49e87a912fb7116351a7a63b9acdf12",
- "date": "2026-12-07T23:46:36"
+ "date": "2026-12-08T01:05:33"
 }
