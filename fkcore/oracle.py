@@ -45,8 +45,11 @@ placement whose ``dark`` is not 0.
   also fed at its tail.
 - ``<inst>/<port>``, a port end: given the Flat (``place(..., flat=)`` or ``feed(..., flat=)``),
   the belt end at an open port of a top-level sealed module is named by the port's key, the
-  netlist's end key (``p.alias`` maps its belt name to it). Fluid and pair ports are listed in
-  ``p.ports`` as not fed.
+  netlist's end key (``p.alias`` maps its belt name to it). A fluid port's end has the same
+  name; its stand-in is a pipe on the tile outside the port and a storage tank joined to it, and
+  the fluid segment they make with the module's pipe is counted (``get_fluid_segment_fluid``):
+  topped up, metered, capped (kept full but for a few chunks' worth) or intermittent (room for
+  one unit) as a chest is. Pair ports are listed in ``p.ports`` as not fed.
 - ``p.ends`` lists every end found, with its role(s), kind, items and the stand-in.
 
 **Stand-ins.** A logistic chest (requester, provider, buffer, storage, active) is pasted as a
@@ -169,6 +172,8 @@ class Measurement(list):
                                                                       ticks, ends)
         #: the force's hands when measured: {hand, bulk_hand, belt_stack}
         self.hands = dict(hands or {})
+        #: windows run (1 unless warm="settle"), and whether the returned one settled
+        self.windows, self.settled = 1, None
 
     def table(self):
         """The rows as aligned text, one per end and item."""
@@ -603,9 +608,13 @@ rcon.print(helpers.table_to_json(out))
         ends = dict(p.ends)
         for key, xs in sorted(by_port.items()):
             kinds = sorted(x["k"] for x in xs)
+            if kinds == ["pipe"]:
+                fe = self._fluid_end(p, key, xs[0])
+                if fe is not None:
+                    ends[key] = fe
+                continue
             if kinds != ["chest", "loader"]:
-                p.ports[key] = ("a fluid port: not fed yet" if "pipe" in kinds
-                                else "a pair port: not fed yet")
+                p.ports[key] = "a pair port: not fed yet"
                 continue
             ld = next(x for x in xs if x["k"] == "loader")
             d = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}[ld["dir"]]
@@ -622,6 +631,40 @@ rcon.print(helpers.table_to_json(out))
             e.items = sorted(set(p.flat.ports[key].all_items)) if key in p.flat.ports else e.items
             ends[key] = e
         p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
+
+    def _fluid_end(self, p, key, x):
+        """A fluid port's end: standin.feeds' pipe tile just outside the port, the module's own
+        pipe the tile next to it on the inside. -> End, or None (in p.ports) when that fails."""
+        o = (math.floor(x["at"][0]), math.floor(x["at"][1]))
+        inside = [t for t in ((o[0] + 1, o[1]), (o[0] - 1, o[1]), (o[0], o[1] + 1),
+                              (o[0], o[1] - 1)) if self._key_at(p, t[0] + 0.5, t[1] + 0.5)]
+        if self._key_at(p, o[0] + 0.5, o[1] + 0.5) or len(inside) != 1:
+            p.ports[key] = f"its outside tile {o} is taken or has {len(inside)} inside neighbours"
+            return None
+        u = (o[0] - inside[0][0], o[1] - inside[0][1])            # outward
+        room = [(o[0] + dx, o[1] + dy) for dx in range(-3, 4) for dy in range(-3, 4)
+                if (dx * u[0] + dy * u[1]) >= 0]
+        room = [t for t in room if not self._key_at(p, t[0] + 0.5, t[1] + 0.5)]
+        return End(name=key, kind="fluid", roles={"consumer" if x["out"] else "driver"}, key=key,
+                   entity="pipe", stand="", items=[x["fluid"]], tile=o, d=u, open=True,
+                   feed_tiles=[o] + [t for t in room if t != o])
+
+    def _stand_fluid_end(self, p, e):
+        """A pipe on the port's outside tile and a storage tank joined to it (the first spot near
+        it, outward, where the tank joins the pipe's fluid segment and merges no other): the
+        segment is the end's counted store. -> the pipe's (name, x, y)."""
+        ox, oy = e.tile
+        cands = sorted({(ox + dx + 0.5, oy + dy + 0.5) for dx in range(-3, 4) for dy in range(-3, 4)
+                        if (dx * e.d[0] + dy * e.d[1]) >= 2},
+                       key=lambda c: (abs(c[0] - ox - 0.5) + abs(c[1] - oy - 0.5), c))
+        spots = ", ".join(f"{{{x}, {y}}}" for x, y in cands)
+        got = self._lua(_LUA_FLUID_STAND.replace("__X__", str(ox + 0.5))
+                        .replace("__Y__", str(oy + 0.5)).replace("__SPOTS__", spots))
+        if not got.startswith("ok"):
+            raise OracleError(f"{e.name}: could not stand its fluid store: {got}")
+        e.stand = "pipe + storage-tank " + got.split()[1]
+        p.__dict__.pop("_tiles", None)
+        return ("pipe", ox + 0.5, oy + 0.5)
 
     def _power(self, p):
         reserved = sorted({t for e in p.ends.values() for t in e.feed_tiles})
@@ -650,10 +693,13 @@ rcon.print(helpers.table_to_json(out))
             raise OracleError(f"{end}: no item to supply; pass item=")
         if e.kind in ("belt", "port") and e.unit is None:
             e.unit = self._stand_belt_end(p, e, sink=False)
-        # a supply starts from an empty chest: a metered one must not hand out old stock
+        if e.kind == "fluid" and e.unit is None:
+            e.unit = self._stand_fluid_end(p, e)
+        # a supply starts empty: a metered one must not hand out old stock
         self._lua(f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit[0])}, "
-                  f"{{{e.unit[1]}, {e.unit[2]}}}) e.get_inventory(defines.inventory.chest).clear() "
-                  "rcon.print(1)")
+                  f"{{{e.unit[1]}, {e.unit[2]}}}) "
+                  + ("e.clear_fluid_segment_fluid(1) " if e.kind == "fluid" else
+                     "e.get_inventory(defines.inventory.chest).clear() ") + "rcon.print(1)")
         e.mode = "top" if rate is None else "meter"
         e.figure = None if rate is None else float(rate)
         e.allow = 0.0
@@ -686,6 +732,8 @@ rcon.print(helpers.table_to_json(out))
                                   "connection with; pass item=")
         if e.kind in ("belt", "port") and e.unit is None:
             e.unit = self._stand_belt_end(p, e, sink=True)
+        if e.kind == "fluid":
+            return self._sink_fluid(p, e, cap, intermittent)
         find = (f"local e = game.get_surface('{SURFACE}').find_entity({_lua_q(e.unit[0])}, "
                 f"{{{e.unit[1]}, {e.unit[2]}}}) local inv = e.get_inventory(defines.inventory.chest) ")
         e.allow = 0.0
@@ -712,6 +760,37 @@ rcon.print(helpers.table_to_json(out))
                                      f"{_lua_q(e.item)}, count = n}} end " if e.item else "")
                                   + "rcon.print(n)"))
             e.post = {e.item: e.pad} if e.pad else {}
+        self._dirty = True
+        return e
+
+    def _sink_fluid(self, p, e, cap, intermittent):
+        """sink() at a fluid end: the segment of its pipe and tank is the counted store; a cap
+        keeps it full but for a few chunks' worth (as a chest's pad), intermittent but for one
+        unit, take-all empties it at every boundary."""
+        if e.unit is None:
+            e.unit = self._stand_fluid_end(p, e)
+        e.item = e.item or (e.items[0] if e.items else None)
+        e.allow = 0.0
+        e.ask = None if cap is None or math.isinf(cap) else float(cap)
+        e.intermittent = bool(intermittent)
+        if intermittent:
+            e.mode, e.figure, room = "intermittent", None, 1.0
+        elif math.isinf(cap):
+            e.mode, e.figure, room = "drain", None, None
+        else:
+            e.mode, e.figure = "cap", float(cap)
+            # two chunks' allowance and two batches: a machine pushes fluid in batches, and with
+            # one chunk's worth (2.1.26, lubricant at a rate of 8) the cap held it at 7.08
+            room = e.figure * self.chunk / 60.0 * 2 + 20
+        find = (f"local e = game.get_surface('{SURFACE}').find_entity('pipe', "
+                f"{{{e.unit[1]}, {e.unit[2]}}}) ")
+        pad = float(self._lua(
+            find + "e.clear_fluid_segment_fluid(1) local n = 0 "
+            + (f"n = math.max(0, e.get_fluid_segment_capacity(1) - {room}) if n > 0 then "
+               f"n = e.add_fluid_segment_fluid(1, {{name = {_lua_q(e.item)}, amount = n}}) end "
+               if room is not None else "") + "rcon.print(n)"))
+        e.pad = pad
+        e.post = {e.item: pad} if pad else {}
         self._dirty = True
         return e
 
@@ -968,6 +1047,11 @@ rcon.print(helpers.table_to_json(out))
         for e in ends:
             if e.kind == "machine":
                 ops.append(f"{{'k', {_ref(e.unit)}, {_lua_q(e.mode or '')}}}")
+            elif e.kind == "fluid":
+                if e.mode in ("meter", "cap"):
+                    e.allow += e.figure * secs
+                ops.append(f"{{'f', {_ref(e.unit)}, {_lua_q(e.item)}, {_lua_q(e.mode)}, "
+                           f"{e.allow!r}, {e.pad!r}, {1 if reset else 0}}}")
             elif e.mode == "top":
                 ops.append(f"{{'t', {_ref(e.unit)}, {_lua_q(e.item)}, -1}}")
             elif e.mode == "meter":
@@ -1003,7 +1087,7 @@ rcon.print(helpers.table_to_json(out))
                     e.acc["recipe"] = g["recipe"]
                 continue
             if "driver" in e.roles:
-                put = int(g.get("put", 0))
+                put = g.get("put", 0) if e.kind == "fluid" else int(g.get("put", 0))
                 # what left between the last service and this one
                 if e.post:
                     for it in set(e.post) | set(have):
@@ -1031,26 +1115,58 @@ rcon.print(helpers.table_to_json(out))
                         e.seen.add(it)
                 if e.mode == "cap":
                     e.allow = min(e.allow - sum(removed.values()), 1.0)
-                if e.mode == "intermittent":
+                if e.kind == "fluid" and e.mode == "intermittent":
+                    e.post = {e.item: float(g["room"])} if g.get("reset") else dict(have)
+                elif e.mode == "intermittent":
                     e.post = {e.item: int(g["room"])} if g.get("reset") else dict(have)
                 else:
                     e.post = {it: have.get(it, 0) - removed.get(it, 0) for it in have}
 
     # -- O5: measure ------------------------------------------------------------------------------
-    def measure(self, p, ticks, asks=None, warm=0):
+    def measure(self, p, ticks, asks=None, warm=0, settle_max=None, settle_tol=0.01):
         """Run ``warm`` ticks, then ``ticks`` ticks counted. -> Measurement of Row(end, item,
-        asked, got, connected) per measured end of ``p`` and item, got in items/s over the counted
-        ticks; ``connected`` (consumer ends) is whether an item of that kind arrived in the
-        window, None for a driver. A connection-check sink gets its room for one item back at the
-        window's first tick."""
+        asked, got, connected, intermittent) per measured end of ``p`` and item, got in items/s
+        over the counted ticks; ``connected`` (consumer ends) is whether an item of that kind
+        arrived in the window, None for a driver. An intermittent sink gets its room for one item
+        back at the window's first tick.
+
+        ``warm="settle"``: no guessed warm-up. Windows of ``ticks`` run back to back, and the
+        first window whose every row is within ``settle_tol`` (relative) of the window before it,
+        or within one item over the window, is returned with ``settled=True``; at ``settle_max``
+        ticks (default ten windows, at least an hour of game time) the last window is returned
+        with ``settled=False``. All in ticks, so deterministic. The Measurement records
+        ``windows`` (how many ran), ``start`` (the returned window's first tick) and
+        ``settled``."""
         if p.dark:
             raise OracleError(f"{p.name}: {p.dark} powered entities have no power "
                               f"({p.power.get('darks')})")
         ticks = int(ticks)
         if ticks <= 0:
             raise OracleError("ticks must be > 0")
+        if warm == "settle":
+            limit = int(settle_max) if settle_max else max(10 * ticks, 216000)
+            floor = 60.0 / ticks                       # one item over the window, in items/s
+            prev, ran, t0 = None, 0, self.tick()
+            while True:
+                m = self._window(p, ticks, asks)
+                ran += 1
+                if prev is not None and _settled(prev, m, settle_tol, floor):
+                    m.settled = True
+                    break
+                if self.tick() - t0 + ticks > limit:
+                    m.settled = False
+                    break
+                prev = m
+            m.windows = ran
+            return m
         if warm:
             self.advance(warm)
+        m = self._window(p, ticks, asks)
+        m.windows, m.settled = 1, None
+        return m
+
+    def _window(self, p, ticks, asks):
+        """One counted window of ``ticks`` from the tick the game stands at."""
         start = self.tick()
         self._service(0, start, reset=True)
         self._dirty = False
@@ -1090,6 +1206,23 @@ rcon.print(helpers.table_to_json(out))
 
 
 # -- helpers --------------------------------------------------------------------------------------
+def _settled(a, b, tol, floor):
+    """Every row of window ``b`` within ``tol`` (relative) or ``floor`` (items/s) of ``a``'s."""
+    was = {(r.end, r.item): r.got for r in a}
+    now = {(r.end, r.item): r.got for r in b}
+    if set(was) != set(now):
+        return False
+    for k, g in now.items():
+        w = was[k]
+        if g is None or w is None:
+            if g != w:
+                return False
+            continue
+        if abs(g - w) > max(tol * max(abs(g), abs(w)), floor + 1e-12):
+            return False
+    return True
+
+
 def _ask(asks, e, item):
     """The ask of end ``e`` (for ``item``): asks[(end, item)], asks[end], asks[inst], else the
     entity's rate=."""
@@ -1101,11 +1234,12 @@ def _ask(asks, e, item):
 
 
 def _counts(v):
-    """get_contents() as {item: count}: 2.x gives [{name, count, quality}]."""
+    """get_contents() as {item: count}: 2.x gives [{name, count, quality}]. A fluid's amount
+    (a float) stays a float."""
     out = {}
     if isinstance(v, dict):
         for k, n in v.items():
-            out[k] = out.get(k, 0) + int(n)
+            out[k] = out.get(k, 0) + (n if isinstance(n, float) and n != int(n) else int(n))
     elif isinstance(v, list):
         for x in v:
             out[x["name"]] = out.get(x["name"], 0) + int(x["count"])
@@ -1343,6 +1477,35 @@ for i, op in ipairs({__OPS__}) do
     end
     out[i] = {pf = e.products_finished, recipe = rn or '', bp = e.bonus_progress or 0,
               prod = e.productivity_bonus or 0}
+  elseif op[1] == 'f' then
+    -- a fluid end: op = {'f', ref, fluid, mode, allowance, pad, reset}
+    local f = e.get_fluid_segment_fluid(1)
+    local a = f and f.amount or 0
+    local nm = (f and f.name) or op[3]
+    local cap = e.get_fluid_segment_capacity(1)
+    local mode = op[4]
+    local put, took, room = 0, 0, nil
+    local function set(x) e.clear_fluid_segment_fluid(1)
+      if x > 0 then e.add_fluid_segment_fluid(1, {name = op[3], amount = x}) end end
+    if mode == 'top' then
+      if cap - a > 0 then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = cap - a}) end
+    elseif mode == 'meter' then
+      if op[5] > 0 then put = e.add_fluid_segment_fluid(1, {name = op[3], amount = op[5]}) end
+    elseif mode == 'drain' then
+      took = a
+      if a > 0 then e.clear_fluid_segment_fluid(1) end
+    elseif mode == 'cap' then
+      took = math.max(0, math.min(op[5], a - op[6]))
+      if took > 0 then set(a - took) end
+    elseif mode == 'intermittent' and op[7] == 1 then
+      room = math.max(0, cap - 1)
+      set(room)
+    end
+    local have = {}
+    if a > 0 then have[nm] = a end
+    local tk = {}
+    if took > 0 then tk[nm] = took end
+    out[i] = {have = have, put = put, took = tk, reset = room ~= nil, room = room, half = false}
   elseif op[1] == 'p' then
     local inv = e.get_inventory(defines.inventory.chest)
     local have = contents(inv)
@@ -1433,6 +1596,37 @@ else
   out.recipe = r and r.name or nil
 end
 rcon.print(helpers.table_to_json(out))
+"""
+
+#: a pipe at __X__, __Y__ and a storage tank at the first of __SPOTS__ (either facing) that joins
+#: the pipe's fluid segment and merges no other -> "ok x,y" | why
+_LUA_FLUID_STAND = """
+local s, f = game.get_surface('oracle'), 'oracle'
+local pipe = s.create_entity{name = 'pipe', position = {__X__, __Y__}, force = f}
+if not pipe then rcon.print('no room for the pipe') return end
+local function segs()
+  local ids = {}
+  for _, x in pairs(s.find_entities_filtered{position = {__X__, __Y__}, radius = 8}) do
+    local ok, id = pcall(function() return x.has_fluid_segment(1) and x.get_fluid_segment_id(1) end)
+    if ok and id then ids[id] = true end
+  end
+  local n = 0 for _ in pairs(ids) do n = n + 1 end
+  return n
+end
+local before = segs()
+for _, c in ipairs({__SPOTS__}) do
+  for _, d in ipairs({defines.direction.north, defines.direction.east}) do
+    if s.can_place_entity{name = 'storage-tank', position = c, force = f, direction = d} then
+      local t = s.create_entity{name = 'storage-tank', position = c, force = f, direction = d}
+      if t.get_fluid_segment_id(1) == pipe.get_fluid_segment_id(1) and segs() == before then
+        rcon.print('ok ' .. t.position.x .. ',' .. t.position.y) return
+      end
+      t.destroy()
+    end
+  end
+end
+pipe.destroy()
+rcon.print('no spot joins the pipe alone')
 """
 
 #: a pulse-reading belt into a self-adding arithmetic combinator, on the first free spot within

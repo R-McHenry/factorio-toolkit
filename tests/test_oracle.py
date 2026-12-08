@@ -58,6 +58,16 @@ module GearT size 8x6 {
 """
 
 
+LUBET = """
+module LubeT size 10x8 {
+  port hin  : in heavy-oil @w2
+  port lout : out lubricant @e2
+  c = ChemPlant<recipe=lubricant> @(3, 2)
+  net h: hin -> c
+  net l: c -> lout
+}
+"""
+
 def sealed_gear():
     """GearT built alone (fkcore.alone, offline): (flat, layout) of its lab wrap."""
     return sealed_build("geart", GEART)
@@ -258,6 +268,48 @@ class Layouts(unittest.TestCase):
         flow = o.flow(p, ["~iron/b5", "~iron/b9"], 3600)
         for k in flow:
             self.assertAlmostEqual(flow[k]["iron-plate"], 2.0, delta=3 / 60)
+
+    def test_fluid_ports(self):
+        """Fluid ports: a pipe and a storage tank stand outside each port and the fluid segment
+        is counted. LubeT's chemical plant makes 10 lubricant/s from 10 heavy oil/s: a rate of 8
+        at lout gets 8, take-all 10, metered supply of 5 gives 5 through, intermittent lout
+        proves connection with one unit's room a window."""
+        o = self.o
+        flat, lay = sealed_build("lubet", LUBET)
+        p = o.place(lay, at=(192, 0), flat=flat)
+        self.assertEqual({k: (e.kind, e.role) for k, e in p.ends.items() if e.open},
+                         {"lubet/hin": ("fluid", "driver"), "lubet/lout": ("fluid", "consumer")})
+        o.feed(p, asks={"lubet/lout": 8})
+        rows = o.measure(p, 3600, warm=1800)
+        got = {r.end: r.got for r in rows}
+        print("\n" + rows.table())
+        self.assertAlmostEqual(got["lubet/lout"], 8.0, delta=0.05)
+        o.sink(p, "lubet/lout", cap=math.inf)
+        got = {r.end: r.got for r in o.measure(p, 3600, warm=600)}
+        self.assertEqual((got["lubet/hin"], got["lubet/lout"]), (10.0, 10.0))
+        o.supply(p, "lubet/hin", rate=5)
+        got = {r.end: r.got for r in o.measure(p, 3600, warm=600)}
+        self.assertEqual((got["lubet/hin"], got["lubet/lout"]), (5.0, 5.0))
+        o.sink(p, "lubet/lout", intermittent=True)
+        lout = [r for r in o.measure(p, 3600, warm=600) if r.end == "lubet/lout"][0]
+        self.assertEqual((lout.asked, lout.connected, lout.intermittent), (None, True, True))
+        self.assertLessEqual(lout.got, 1 / 60 + 1e-9)
+
+    def test_settle(self):
+        """warm="settle": windows back to back until one is within 1% (or one item) of the one
+        before. A 40-tile belt line from empty (21 s for an item to cross at 1.875 tiles/s): the
+        first 10 s windows see nothing or part of the flow; 2.1.26 returns the fifth, settled,
+        at 15/s."""
+        o = self.o
+        p = o.place(belt_line(n=40), at=(256, 0))
+        o.feed(p, items="iron-plate")
+        o.sink(p, "~iron/b39.out", cap=math.inf)
+        m = o.measure(p, 600, warm="settle")
+        self.assertTrue(m.settled)
+        self.assertEqual(m.windows, 5)
+        self.assertEqual([r.got for r in m if r.end == "~iron/b39.out"], [15.0])
+        m = o.measure(p, 600, warm="settle", settle_max=600)
+        self.assertEqual((m.windows, m.settled), (1, False))
 
     def test_sealed_module_ports(self):
         """Port ends: with the Flat, a sealed module's open ports are named by their port key
