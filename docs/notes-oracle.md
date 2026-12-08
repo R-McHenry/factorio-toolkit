@@ -210,6 +210,37 @@ the settle rule (window, tolerance, limit) is part of the test and is recorded.
   west of `p4`, the oracle fed it from the south; it works either way because a pipe joins on
   any side.
 
+## The old tools on the oracle (eighth round, 12-07)
+
+- `tools/hourglass_live.py` is rewritten on the oracle: same CLI (`--step` gone), same table;
+  each case in its own oracle, producers metered at their rate, consumers capped at theirs (the
+  old tool's set-up), counted tick-exact. Its own Lua meter and its sleeps are gone. The last
+  column is now `unput` (plates the producers could not put on over the window) in place of the
+  plates waiting in their chests. 8to8 m2m and today 100%; 16to16 m2m 96% (low 0.35, unput
+  170), today 65% (low 0.00, unput 1,422).
+- `tools/measure_lanes_oracle.py` ports measure_lanes.py's lane and inserter facts: every fixture
+  a layout, fed through the oracle (a lane is filled the game's way: an arm on a belt's right
+  drops on its L lane), read with `inspect`. 16 s for all, 2.1.26, hands 1. **Every rule holds**
+  (0 cases off):
+  - drop: an arm on the right drops on L, on the left, behind or ahead on R (east and north);
+    the extras (turn, underground ends, splitter half) as read;
+  - side-load: from the left both lanes onto L, from the right onto R; a turn keeps lanes;
+  - underground side-load: entrance from its left: copper (the far lane) passes onto L; exit
+    from its left: iron onto L; entrance from its right: iron onto R;
+  - splitter: lanes kept on both outputs;
+  - pickup: a furnace took ore and coal, the gear assembler only iron, the chest 70 iron and 1
+    copper (the near lane first);
+  - rates (items/s, chest to chest): inserter 0.867, long-handed 1.25, fast 2.5, bulk 2.5, stack
+    12.5 (its own +4 hand); belt to chest from a full moving belt: inserter 0.933, fast 2.817, bulk
+    2.817; chest to belt onto an empty moving belt: 0.867, 2.5, 2.5; a yellow belt end to end
+    15.0.
+  - Not ported: `protos` (the catalog reads prototypes), `drill` (a bare world has no ore and
+    the oracle has no call to lay it: a toolkit call would be needed, SPEC O3), the burner
+    inserter's rate (its fuel needs a stand-in), Rory's smelter `stack` (the corpus entry
+    smelter-stack) and the `balancer` set-ups (not measured, Rory 12-07). `measure_lanes.py`
+    itself is left as it is; `balancer_game.py` untouched.
+- `inspect` now also gives a machine's `holds` (its inventories but the modules').
+
 ## End names (B18)
 
 | End | Name | Role |
@@ -382,8 +413,8 @@ what it can put on; with free supply another producer can make up for one the ro
 - Intermittent sinks prove connection with one item, the end's first expected item only.
 - **Per-lane rows.** Rows are per end and item, not per lane.
 - Splitter belt ends and ports on rotated instances have no test.
-- `tools/measure_lanes.py` and `tools/balancer_game.py` are not ported; `hourglass_live.py` is
-  not replaced (the oracle version is a new tool beside it).
+- `tools/measure_lanes.py`'s drill, protos, burner-rate and stack parts are not ported (above);
+  `tools/balancer_game.py` is left alone (balance is not measured).
 - The judge's table shape is not written down (B8), so O5's "same shape" is matched only in
   spirit: Row(end, item, asked, got, connected).
 

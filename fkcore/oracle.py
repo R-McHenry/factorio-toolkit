@@ -1075,7 +1075,8 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
 
         - every entity: name, position, status (``defines.entity_status`` name);
         - a machine or beacon: modules {item: n}, speed_bonus, productivity_bonus,
-          consumption_bonus, recipe, products_finished, bonus_progress;
+          consumption_bonus, recipe, products_finished, bonus_progress, and holds {item: n}
+          over its other inventories (fuel, input, output);
         - a belt, underground or splitter: lanes, one {item: n} per transport line (a belt's
           line 1 is its left lane looking downstream, 2 its right; an underground and a splitter
           have more lines, in the game's order);
@@ -1088,7 +1089,7 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
                          or "{}")
         if not got:
             raise OracleError(f"{p.name}: {key} does not stand in the game")
-        for k in ("modules", "contents"):
+        for k in ("modules", "contents", "holds"):
             if isinstance(got.get(k), list):
                 got[k] = _counts(got[k]) if got[k] else {}
         if "lanes" in got:
@@ -1796,6 +1797,13 @@ elseif e.type == 'container' or e.type == 'logistic-container' or e.type == 'inf
 else
   local inv = try(function() return e.get_module_inventory() end)
   if inv then out.modules = list(inv) end
+  -- every inventory but the modules': what the machine holds (fuel, input, output)
+  out.holds = {}
+  for i = 1, 10 do
+    local v = try(function() return e.get_inventory(i) end)
+    if v and v ~= inv then for _, x in pairs(v.get_contents()) do
+      out.holds[#out.holds + 1] = {name = x.name, count = x.count} end end
+  end
   out.speed_bonus = try(function() return e.speed_bonus end)
   out.productivity_bonus = try(function() return e.productivity_bonus end)
   out.consumption_bonus = try(function() return e.consumption_bonus end)
