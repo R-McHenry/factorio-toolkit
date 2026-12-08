@@ -3838,3 +3838,161 @@ users, each able to take 0.67/s more, from a 1/s source).
 - Equal overs, such as several mall makers into open chests, are not ordered. Whichever is
   ahead takes its fill, and no order fixes that. A splitter or a filter would.
 - The compile key's "takes more" part has no test of its own.
+
+## Review job: speed
+
+Findings empirical[5] (routing takes 6 to 11 times main's time on small designs, up to 68 times
+on one) and negotiation[2] (every hard-ground search of a unit costs time and memory in the size
+of the whole layout, and every ground is kept until the unit ends). The rule for the job: no
+change to what is routed.
+
+**Do they still reproduce at d8c9fee?** Both do.
+
+- empirical[5]: z4_34 7.4 s against main's 0.15 s (50x), z4_10 30x, z4_22 59x. The 190 review
+  fuzz designs (f1 to f4) take 475 s against main's 33 s. z4_34 no longer fails a net; an
+  earlier job closed that.
+- negotiation[2]: the review's `big_ground.py` (mall-shared.fk with 60000 chests 40 tiles off)
+  costs 5.7 s and +196 MB peak commit at d8c9fee. With no chests it costs 3.5 s.
+
+**Where the time went at d8c9fee** (cProfile; share of the routing):
+
+- z4_10 (9.8 s under the profiler): the negotiation 81%, 41 searches.
+  - `propagate` 22%.
+  - `_spec` 23%, half of it `_host_entries`, whose `_down_ok` walks were 11%.
+  - `LaneTree.states` 10%.
+  - The judge 7%.
+  - 5 of the 41 searches repeated an earlier one's inputs (same net, ground and prices): 28% of
+    the search time.
+- z4_11 (13.4 s): the negotiation 84%, 77 searches.
+  - The legs 28% (`lane_astar`), most of it the Python goal test it calls back. `_tap_goal` ->
+    `Tap.pick` 21%, with `hands_at` 13% and `LaneTree.free` 7%.
+  - `propagate` 19%.
+  - The climb's judge 14% (3 calls, none repeated).
+  - `states` 8%.
+- z4_27 (11.3 s): `propagate` 20%, `_down_ok` 15%, `states` 10%.
+- z4_34 (25.4 s):
+  - `propagate` 38%.
+  - `_tree_entries`' trial propagations 30% (2192 trials, each a full propagation of a copy of
+    the one tree).
+  - `states` 12%.
+- redgreen (5.9 s): the negotiation 76%, 75 searches.
+  - The lane traces of the host views (`HostView._build`, `_traced`) 40%.
+  - The lane search 22%.
+  - The judge 17%.
+- z2_35 (34 s): `rates.solve` 94%. It ran six times a build. `_sizing` and `_over_asks` each
+  called `routed.sizing_model` without the build's model, so they solved the design again, and
+  the model-keyed cache missed every time. cb6590c's `_over_asks` added two of the six.
+- `propagate`: 313 of z4_11's 1546 calls (2044 of z4_34's 3612) ran a second round. Every call
+  ran at least one round that only confirmed the fixpoint.
+- negotiation[2] as the review said. Each ground was `hard` plus routes, a full-layout list. The
+  views were keyed on `tuple(map(id, on))` and kept that list. `HostView` filtered the whole
+  ground. (`on is hard` never matched: `UnitState` keeps its own copy of `hard`.)
+
+**What was built** (each one lays the same entities):
+
+- 7777090, `route.negotiate_unit` and `unitroute`:
+  - `UnitState.ground` returns a `unitroute.Ground`, keyed by the other nets' route lists by
+    identity. A route is never changed in place.
+  - The views and a new search memo key on it ("hard" for the state's own copy).
+  - A view keeps its few route lists, not the ground, and is traced from the frame's part of
+    the hard ground, read once a frame (`HostView.inside`).
+  - The memo answers (net, ground, prices) with the carriers as a new list, the line, a copy of
+    the ride (`land` writes its `seen`), and the job's short and notes.
+- 2509e96, `lanesearch`:
+  - `propagate` stops after a round in which no state changed after a reader read it.
+  - `_down_bad`: one backward pass over the hosts in place of a `_down_ok` walk from every tile
+    and lane (`_down_ok` stays for the entry that moves the host's items).
+  - `Tap._reach`: a tile's hand rows, kept per tile. `pick` asks `tree.free` once a tile.
+  - `LaneTree.states` keeps its walk while `succ` and `roots` stand. They are `_Counted` dicts
+    that count their changes, and a caller gets its own list.
+- fa49b47: `propagate` works out what each state is fed by once a call, not once a round, and
+  asks `lanephys.fed` and the tunnel's carry once for each carrier, heading and set of feeds
+  (`_fed_ids`, `_tunnel_ids`; the table is static).
+- 1eda5b9: `LaneTree._prop_plan` is the tree's shape as `propagate` reads it. The trials of one
+  `_tree_entries` call (copies of one unchanged tree) take the first trial's shape.
+- e0c9a54: a unit's negotiation gets the hard ground only as far as its searches read it: the
+  nets' boxes plus twice `_CLIP` (`_route_in` clips to box + `_CLIP`; `_serving_only` to the laid
+  carriers + `_CLIP`, then + `_CLIP` again).
+- b5f6210: `_route_layout` solves `RouteCtx.model` first. `_sizing`, `_over_asks` and `_thru`
+  take it, so a build runs `rates.solve` twice (the model and the unbounded one), not six times.
+- New special cases, each a fallback that does what the code did before:
+  - `view_of` on a ground that is no `Ground` traces it uncached;
+  - `_fed_ids` and `_tunnel_ids` fall back to the plain call on lanes held as a list;
+  - `states` walks uncached where `succ` or `roots` is a plain dict.
+- No condition of the search was added or removed. No kernel change.
+
+**How "the same routes" was checked.** A sha1 of every entity of the routed layout (key, name,
+x, y, dir, attrs):
+
+- All 190 review fuzz designs: 190 of 190 equal to d8c9fee (a `git archive` copy).
+- The 20 `route_bench` jobs: equal at every commit.
+- The 8 profiled designs: equal at every commit.
+- With `FK_NATIVE=0`: the 20 bench jobs and 8 designs equal too.
+- `route_bench --diff` reports one change, mall_cell `linso: lane search -> direct`. The layout
+  is identical. `route_engines` names the engine of a net's last search that ran, and that
+  net's last search is now answered from the memo.
+
+**Numbers.**
+
+- Seconds per design, sequential in one process each, best of two, routing only. 12 designs:
+  the review's named slow ones, its two worst fuzz designs and the job's own.
+
+  | design | main 971f768 | d8c9fee | b5f6210 |
+  |---|---|---|---|
+  | z4_3 | 0.19 | 4.57 (24x) | 3.04 (16x) |
+  | z4_10 | 0.11 | 3.33 (30x) | 2.00 (18x) |
+  | z4_11 | 0.14 | 4.85 (35x) | 3.61 (26x) |
+  | z4_23 | 0.09 | 2.52 (28x) | 1.70 (19x) |
+  | z4_27 | 0.12 | 3.97 (33x) | 2.80 (23x) |
+  | z4_34 | 0.15 | 7.44 (50x) | 5.26 (35x) |
+  | z4_17 | 0.21 | 10.28 (49x) | 6.28 (30x) |
+  | z4_22 | 0.18 | 10.70 (59x) | 6.92 (38x) |
+  | z1_39 | 1.89 | 5.68 (3x) | 2.11 (1.1x) |
+  | z2_35 | 2.44 | 7.14 (3x) | 2.63 (1.1x) |
+  | redgreen | 0.25 | 2.18 (9x) | 1.97 (8x) |
+  | mall-shared | 0.39 | 3.68 (9x) | 2.47 (6x) |
+  | total | 6.16 | 66.3 (11x) | 40.8 (7x) |
+
+- The 190 fuzz designs, 10 processes, each tree run alone: main 32.8 s, d8c9fee 475.1 s,
+  b5f6210 342.8 s.
+  - f1: 56.1 -> 35.8 (main 9.8);
+  - f2: 79.8 -> 54.2 (7.6);
+  - f3: 45.0 -> 40.4 (4.1);
+  - f4: 294.2 -> 212.4 (11.4).
+  - Ten processes at once run each design 2 to 3.5 times slower than it runs alone (z4_34
+    12.3 against 5.3 s). The three trees ran under the same load, so their ratios compare.
+- `route_bench --short`: 6.1 -> 5.0 s (main 3.2 s on its 19 jobs). row12 0.96 -> 0.64,
+  mall_cell 1.73 -> 1.37.
+- Searches a build (`_route_one` calls):
+  - z4_10: main 6, here 41 -> 37;
+  - z4_34: main 8, here 101 -> 97;
+  - z4_22: main 8, here 120 -> 114;
+  - redgreen: main 23, here 75 -> 70;
+  - green_cell 18 -> 14, mall_cell 144 -> 136.
+- `propagate` calls with a second round: z4_11 313 -> 154 of 1546; z4_34 2044 -> 401 of 3612.
+- negotiation[2], `big_ground.py`: K=0 3.5 -> 2.3 s. K=60000 5.7 s and +196 MB -> 3.8 s and
+  +72 MB; same 77 searches and 145 carriers. What K still costs (+1.5 s) is all in the build's
+  whole-layout passes: `connect.connect`'s report 2.0 s and `_filter_loads` 0.9 s under the
+  profiler. It is also in `catalog.drop_tile` -> `facts.load` -> `learned.path`, an OS path
+  lookup on every call (248k calls, 1.6 s). None of it is in the negotiation.
+- Tests: `tests/test_route_speed.py`, 10 tests, 0.5 s. Each fails without its fix: the memo
+  (searches 18 -> 14), `Ground`'s key, the far ground, two solves a build, one round, the
+  trial's shared shape, `_fed_ids` against `lanephys.fed`, `_down_bad` against `_down_ok`, the
+  hand rows, and the walk kept and renewed.
+
+**Left, and why.**
+
+- Most of the gap to main is the number of searches. z4_34 makes 97 against main's 8: the
+  negotiation's rounds, settle, tighten, give_way, ordered and swap, and the lead and order
+  retries inside `_route_net`. Each search also costs 3 to 4 times main's (joins with trial
+  propagations, more legs). Making fewer searches changes what is routed, which this job may not
+  do. It is the next lever, for whoever owns the negotiation. One input: in z4_34 `give_way`
+  alone is 6.8 of 17.5 s under the profiler (whether its try is kept, I did not check).
+- The host views' lane traces (redgreen: about 40%). Each ground is traced whole (`connect.graph`,
+  `lanes.build`, `contents`). An incremental trace is a larger job.
+- The climb's judge (`throughput._solve_item`: z4_11 2 s over 3 calls, none repeated): not
+  touched.
+- `FK_NATIVE=0` is still slow (z4_34 82 s): the Python leg dominates, and the fixes above do
+  not reach it.
+- The K-dependent whole-layout passes outside the negotiation (above), and `learned.path`
+  computed per call: outside the router's search, not touched.
