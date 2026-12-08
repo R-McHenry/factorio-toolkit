@@ -757,84 +757,6 @@ def _bootstrap_checks(cat, factory, flat, lay):
     return out
 
 
-def _lane_mix_checks(cat, factory, flat, lay, rep, ports):
-    """``LANE-MIX`` (53-lanetrace, Rory 11-10: "the lane model should only have one way to know
-    what nets are on lanes and it's by tracing all of it"): the lane trace of the whole layout
-    (``lanes.contents``: items from where they are made, along the lane physics, wanted or not)
-    against what each lane's nets carry. One line per net and lane where a foreign item first
-    gets on, naming the belt it comes off; the nets it rides on into after that are listed on
-    the same line, not as lines of their own. Items enter only at machines (the netlist's
-    ``makes``) and at an ``in`` port nothing laid feeds (its declared lanes)."""
-    # the layout's own carriers, port to port (connect's graph puts a node at every sealed port,
-    # which no lane edge crosses)
-    lg = lanesmod.build(list(lay.entities.values()), cat)
-    g = lg.graph
-    makes = {k: [i for i in m.makes if not cat.is_fluid(i)] for k, m in flat.machines.items()
-             if m.makes and not m.extra.get("port") and k in g.nodes}
-    seeds = []
-    for key, pe in (ports or {}).items():
-        port = flat.ports.get(key)
-        if port is None or port.dir != "in" or pe.fluid or g.at.get(tuple(pe.outside)):
-            continue
-        inside = g.at.get(tuple(pe.inside))
-        if inside is None:
-            continue
-        left = list(port.items)
-        right = list(port.right) if port.right else left
-        seeds += [((inside, "L"), left), ((inside, "R"), right)]
-    have = lanesmod.contents(lg, cat, makes=makes, seeds=seeds,
-                             filters=lanesmod.filters_of(lay.entities))
-    items_of = {n: set(net.items) for n, net in flat.nets.items()}
-    bad = {}                      # (lane node) -> (net label, lane, extra items)
-    for nid, node in lg.nodes.items():
-        if node.kind not in ("lane", "splitter"):
-            continue
-        e = lay.entities.get(nid[0])
-        net = e.attrs.get("net") if e is not None else None
-        if not net:
-            continue
-        lanes_ = fkp.net_lanes(net)
-        nets = lanes_[nid[1]] if lanes_ else fkp.net_names(net)
-        if not nets or any(n not in items_of for n in nets):
-            continue
-        extra = have.get(nid, frozenset()) - set().union(*(items_of[n] for n in nets))
-        if extra:
-            bad[nid] = ("|".join(nets), nid[1] if lanes_ else "", extra)
-    groups = {}
-    for nid, (label, lane, extra) in bad.items():
-        for item in extra:
-            grp = groups.setdefault((label, lane, item), {"n": 0, "from": []})
-            grp["n"] += 1
-            for ed in lg.inn.get(nid, ()):
-                src = ed.src
-                if item in have.get(src, ()) and item not in bad.get(src, ("", "", ()))[2]:
-                    srcnet = None
-                    if src[0] in lay.entities:
-                        srcnet = lay.entities[src[0]].attrs.get("net")
-                    grp["from"].append((nid[0], src[0], srcnet))
-    out = []
-    rides = {}
-    for (label, lane, item), grp in sorted(groups.items()):
-        if not grp["from"]:
-            rides.setdefault(item, []).append(f"{label} ({grp['n']})")
-    for (label, lane, item), grp in sorted(groups.items()):
-        if not grp["from"]:
-            continue
-        at, src, srcnet = sorted(grp["from"])[0]
-        side = {"L": "its left lane", "R": "its right lane"}.get(lane, "its belt")
-        whose = f"{srcnet}'s carrier {src}" if srcnet else src
-        msg = (f"{item} reaches {side} ({grp['n']} carrier lanes, first at {at}), which {label} "
-               f"does not carry: it comes off {whose}. A belt carries on whatever nothing picks "
-               "up, and a side-load puts both lanes of a belt onto one: end that item's lane "
-               "where it is used, or give the belt end a paired port")
-        more = [r for r in rides.get(item, ()) if not r.startswith(label + " ")]
-        if more:
-            msg += (f"; it rides on into {len(more)} more nets' lanes: {', '.join(more[:6])}"
-                    + (" ..." if len(more) > 6 else ""))
-        out.append(Check("LANE-MIX", f"{factory} net {label}", msg))
-    return out
-
-
 #: the machines that make something for a net (2.0.12, NO_SINK)
 _MAKERS = ("assembling-machine", "furnace", "mining-drill")
 
@@ -1939,6 +1861,15 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
     leaks = {}
     for lk in rep.leaks:
         leaks.setdefault(lk.net, []).append(lk.text)
+    # 5.0.1 (Rory 12-08: "put nets where they go"): each end graded on what the lane trace (the
+    # physics, never a net= label) puts on the lanes it uses: a lane holding an item its net does
+    # not carry is short for that net (a route the router did not lay: held, manual, seeded or
+    # patched; the router lays none). The one report of it: report_checks' LANE-MIX is gone
+    mixed = {}
+    for (n, end, role), (node, extra) in sorted(lanesmod.foreign_ends(
+            layout, cat, flat, ports_at, nets=list(table.nets)).items()):
+        mixed.setdefault(n, "a foreign item on its lane: "
+                         + lanesmod.foreign_text(n, end, role, node, extra))
     # SPEC N5: a pipe segment past the game's 320-tile extent moves no fluid; the designer places
     # pumps, so the net is design-bound, "needs a pump"
     pump = {}
@@ -1969,6 +1900,8 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
                                        "connected")
         elif leaks.get(name):
             status, why = "leaking", leaks[name][0]
+        elif name in mixed:
+            status, cls, why = "short", "unresolved", mixed[name]
         elif name in pump:
             status, cls, why = "short", "design-bound", pump[name]
         else:
@@ -2686,11 +2619,9 @@ def floorplan(surface, layouts, flats, cat, *, bridge_power=None, infra=None, gr
 #:   sinks        the makers that reach no sink (``no-destination``)
 #:   invariants   the layout's own (two on a tile, a key twice: ``malformed``), and with
 #:                ``composed`` the surface's
-#:   lane-mix     the lane trace (``LANE-MIX``)
 #:   bootstrap    a net that starts only when something it feeds runs
 #:   platform     a platform's foundation, its collectors' mouths, islands
-DEFAULT_CHECKS = ("connect", "long-pipes", "sinks", "invariants", "lane-mix", "bootstrap",
-                  "platform")
+DEFAULT_CHECKS = ("connect", "long-pipes", "sinks", "invariants", "bootstrap", "platform")
 
 
 def checks(layouts, flats, cat, *, composed=None, surface=None, prior=(),
@@ -2729,8 +2660,6 @@ def checks(layouts, flats, cat, *, composed=None, surface=None, prior=(),
             found += sink_checks
         if "invariants" in which:
             found += _invariant_checks(factory, fkp.invariants(lay, cat, nets=flat.nets))
-        if "lane-mix" in which:
-            found += _lane_mix_checks(cat, factory, flat, lay, rep, ports)      # 53-lanetrace
         if "bootstrap" in which:
             seen = {c.where for _step, c in prior if c.code == "bootstrap"}
             found += [c for c in _bootstrap_checks(cat, factory, flat, lay)

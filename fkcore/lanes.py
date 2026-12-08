@@ -394,6 +394,120 @@ def contents(lg, cat, makes=None, seeds=(), filters=None):
     return {k: frozenset(v) for k, v in have.items()}
 
 
+def traced(lay, cat, flat, ports=None, lg=None):
+    """(lane graph, {node: items}): the whole layout's lane trace from where items are made (the
+    netlist's ``makes``) and from the ``in`` ports nothing laid feeds, at their declared lanes.
+    Physics only: no ``net=`` label enters."""
+    lg = lg or build(list(lay.entities.values()), cat)
+    g = lg.graph
+    makes = {k: [i for i in m.makes if not cat.is_fluid(i)] for k, m in flat.machines.items()
+             if m.makes and not m.extra.get("port") and k in g.nodes}
+    seeds = []
+    for key, pe in (ports or {}).items():
+        port = flat.ports.get(key)
+        if port is None or port.dir != "in" or pe.fluid or g.at.get(tuple(pe.outside)):
+            continue
+        inside = g.at.get(tuple(pe.inside))
+        if inside is None:
+            continue
+        left = list(port.items)
+        right = list(port.right) if port.right else left
+        seeds += [((inside, "L"), left), ((inside, "R"), right)]
+    return lg, contents(lg, cat, makes=makes, seeds=seeds, filters=filters_of(lay.entities))
+
+
+def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
+    """{(net, end, role): (lane node, foreign items)}: each end of each net (``nets``: these only)
+    where a lane the end uses carries an item its net does not (5.0.1, Rory 12-08: "put nets
+    where they go"). Physics and the source only, never the ``net=`` labels a router wrote:
+    - a port end: the lane the port declares for the end's item, at the belt on the net's side
+      of the edge, against the items the port declares on that lane;
+    - a machine that takes: the lanes its hands pick from that carry its item, against the net's
+      items; a machine that puts on: the lanes its hands drop onto, likewise;
+    - a holder that is a belt (a bus load or tap): its lanes that carry the item.
+    A net whose items are declared together (sushi, spoilage) carries them all, and an end whose
+    item a sushi net declares may share that net's lane: its items are allowed there too."""
+    if have is None:
+        lg, have = traced(lay, cat, flat, ports, lg)
+    g = lg.graph
+    at = {}
+    for e in lay.entities.values():
+        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+    ports = ports or {}
+    lane_kinds = ("lane", "splitter")
+
+    def hands(node, inward):
+        out = []
+        for e1 in (lg.inn if inward else lg.out).get(node, ()):
+            ins = e1.src if inward else e1.dst
+            if lg.nodes[ins].kind != "inserter":
+                continue
+            for e2 in (lg.inn if inward else lg.out).get(ins, ()):
+                lane = e2.src if inward else e2.dst
+                if e2.via == ("pickup" if inward else "drop") and lg.nodes[lane].kind in lane_kinds:
+                    out.append(lane)
+        return out
+    sushi = [set(n.items) for n in flat.nets.values() if getattr(n, "sushi", False)]
+
+    def shared(item):
+        """The items of the sushi nets that declare ``item``: a lane it may share with them."""
+        return set().union(*[s for s in sushi if item in s]) if sushi else set()
+    out = {}
+    for name in (nets if nets is not None else flat.nets):
+        fn = flat.nets.get(name)
+        if fn is None:
+            continue
+        own = set(fn.items)
+        rows = [(e, i, "driver") for e, i in fn.drivers] + \
+               [(e, i, "consumer") for e, i in fn.consumers]
+        roles = {}
+        for end, _i, role in rows:
+            pe = ports.get(end)
+            if pe is not None:
+                roles.setdefault((tuple(pe.src), tuple(pe.dst)), set()).add(role)
+        for end, item, role in rows:
+            if not item or cat.is_fluid(item):
+                continue
+            checks = []
+            pe = ports.get(end)
+            if pe is not None:
+                if pe.fluid or end not in flat.ports:
+                    continue
+                port = flat.ports[end]
+                if port.right is not None:
+                    lanes_ = [(ln, set(its)) for ln, its in (("L", port.items), ("R", port.right))
+                              if item in its]
+                else:
+                    lanes_ = [(ln, set(port.items) | own) for ln in ("L", "R")
+                              if not port.lane or port.lane == ln]
+                tile = pe.src if role == "consumer" else pe.dst
+                if len(roles.get((tuple(pe.src), tuple(pe.dst)), ())) == 2:
+                    tile = pe.dst if role == "consumer" else pe.src      # the net is the crossing
+                key = at.get(tuple(tile))
+                checks = [((key, ln), allowed) for ln, allowed in lanes_ if (key, ln) in lg.nodes]
+            elif (end, "") in lg.nodes:
+                # the lanes its hands use that carry its item (a machine that drives two nets,
+                # a product and its spoilage, has a hand for each, onto a lane of each)
+                lanes_ = hands((end, ""), inward=(role == "consumer"))
+                checks = [(ln, own | shared(item)) for ln in lanes_ if item in have.get(ln, ())]
+            else:
+                checks = [((end, ln), own | shared(item)) for ln in ("L", "R")
+                          if (end, ln) in lg.nodes and item in have.get((end, ln), ())]
+            for node, allowed in checks:
+                extra = frozenset(have.get(node, ())) - allowed
+                if extra:
+                    out[(name, end, role)] = (node, extra)
+                    break
+    return out
+
+
+def foreign_text(name, end, role, node, extra):
+    side = {"L": "left", "R": "right"}.get(node[1], "")
+    what = "takes from" if role == "consumer" else ("puts on" if node[1] else "is")
+    return (f"{end} {what} {'the ' + side + ' lane of ' if side else ''}{node[0]}, which carries "
+            f"{', '.join(sorted(extra))}: not {name}'s")
+
+
 def filters_of(ents, items_of=None):
     """{inserter key: items} for ``contents``: an inserter's own ``filter=``, and with
     ``items_of`` {net: items}, a route inserter that has none yet gets its net's items (the

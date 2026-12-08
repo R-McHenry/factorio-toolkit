@@ -412,10 +412,6 @@ def _bootstrap_checks(ctx, factory, flat, lay):
     return stepsmod._bootstrap_checks(ctx.cat, factory, flat, lay)
 
 
-def _lane_mix_checks(ctx, factory, flat, lay, rep, ports):
-    return stepsmod._lane_mix_checks(ctx.cat, factory, flat, lay, rep, ports)
-
-
 def _sinks(ctx, factory, flat, rep):
     return stepsmod._sinks(ctx.cat, factory, flat, rep)
 
@@ -1692,16 +1688,32 @@ def s_route(ctx, args):
             lines += [f"  standing  {n}: unrouted; its last route ({k} carriers) stands until it "
                       f"routes (route --failed keep)" for n, k in sorted(standing.items())]
         rose = ask_rose(r, recs)
-        if rose:
+        # 5.0.1 (Rory 12-08: "put nets where they go"): a toolkit route kept from an earlier
+        # build whose ends' lanes carry an item not of their net (the lane trace, never the
+        # net= labels) is laid again; where nothing legal is left it fails and is not kept. A
+        # route the designer holds is theirs: the judge grades it (a foreign item reads short)
+        mixed = {}
+        if r.kept:
+            from . import lanes as lanesmod
+            pe = expand.port_edges(flat, r.layout, ctx.cat) if flat.ports else None
+            for (n, end, role), (node, extra) in sorted(lanesmod.foreign_ends(
+                    r.layout, ctx.cat, flat, pe).items()):
+                e = r.layout.entities.get(node[0])
+                own = e.owner[1:] if e is not None and e.owner.startswith("~") else None
+                for k in (own, n):
+                    if k in r.kept and k not in held and k not in mixed:
+                        mixed[k] = lanesmod.foreign_text(n, end, role, node, extra)
+        if rose or mixed:
             # SPEC S2: a kept route is judged against the net's ask as it is now; one that no
             # longer carries it is laid again
             table = stepsmod.asks(flat, ctx.cat)
-            for net in sorted(rose):
-                was, now = rose[net]
-                j = stepsmod.judge(flat, r.layout, ctx.cat, table, only=[net])
+            for net in sorted(set(rose) | set(mixed)):
+                was, now = rose.get(net, (0.0, 0.0))
                 head = f"kept      {net}:"
                 at = next((k for k, ln in enumerate(r.lines) if ln.startswith(head)), None)
-                if all(x.met for x in j.of(net)):
+                if net not in mixed and all(
+                        x.met for x in stepsmod.judge(flat, r.layout, ctx.cat, table,
+                                                      only=[net]).of(net)):
                     if at is not None:
                         r.lines[at] = (f"{head} its ask rose from {was:.2f} to {now:.2f}/s; "
                                        "its route carries it")
@@ -1716,6 +1728,19 @@ def s_route(ctx, args):
                                     pinned_hand=not availmod.is_any(ctx.hand_requested),
                                     hand_size=_hands(ctx, {})[:2], regions=regions,
                                     costs=costs, net_settings=lads, only=("net", [net]))
+                if net in r2.failed and net in mixed:
+                    # never a mix: the route goes, and the net fails with both reasons
+                    r.layout = lay2
+                    r.kept = [n for n in r.kept if n != net]
+                    r.failed[net] = (f"its kept route puts items on another net's lane "
+                                     f"({mixed[net]}), and laid again it does not route "
+                                     f"({r2.failed[net]})")
+                    text = f"FAILED    {net}: {r.failed[net]}"
+                    if at is not None:
+                        r.lines[at] = text
+                    else:
+                        r.lines.append(text)
+                    continue
                 if net in r2.failed:
                     if at is not None:
                         r.lines[at] = (f"{head} its ask rose from {was:.2f} to {now:.2f}/s and "
@@ -1727,7 +1752,9 @@ def s_route(ctx, args):
                 r.routed = sorted(set(r.routed) | {net})
                 how = next((ln.split(":", 1)[1].strip() for ln in r2.lines
                             if ln.startswith("routed") and ln.split()[1] == f"{net}:"), "")
-                text = (f"routed    {net}: its ask rose from {was:.2f} to {now:.2f}/s and its "
+                text = (f"routed    {net}: its kept route put items on another net's lane "
+                        f"({mixed[net]}): laid again: {how}" if net in mixed else
+                        f"routed    {net}: its ask rose from {was:.2f} to {now:.2f}/s and its "
                         f"kept route carries less: laid again: {how}")
                 if at is not None:
                     r.lines[at] = text

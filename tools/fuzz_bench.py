@@ -186,7 +186,7 @@ def measures(rows):
     """COMPARE.md's measures over ``rows`` (lines of one or more sets)."""
     m = {"designs": len(rows), "routed whole": 0, "nets failed": 0, "asked": 0.0, "got": 0.0,
          "full": 0, "full 99%": 0, "nets": 0, "zeros": 0, "carriers": 0, "inserters": 0,
-         "WRONG-LANE": 0, "LANE-MIX": 0, "leaks": 0, "too-thin": 0, "seconds": 0.0,
+         "WRONG-LANE": 0, "leaks": 0, "too-thin": 0, "seconds": 0.0,
          "errors": 0, "timeouts": 0}
     for r in rows:
         m["routed whole"] += r.get("outcome") == "routed"
@@ -199,7 +199,7 @@ def measures(rows):
         m["inserters"] += n.get("ins", 0)
         m["leaks"] += len(r.get("leaks") or [])
         for c in r.get("checks") or ():
-            for code in ("WRONG-LANE", "LANE-MIX", "too-thin"):
+            for code in ("WRONG-LANE", "too-thin"):
                 m[code] += c.startswith(code + " ")
         rates = [(a, g) for a, g in (r.get("rates") or {}).values() if a != "inf"]
         for a, g in rates:
@@ -223,7 +223,7 @@ ROWS = (("Designs routed whole", lambda m: f"{m['routed whole']} of {m['designs'
         ("Belts, underground ends, splitters", lambda m: f"{m['carriers']:,}"),
         ("Inserters", lambda m: f"{m['inserters']:,}"),
         ("WRONG-LANE checks", lambda m: m["WRONG-LANE"]),
-        ("LANE-MIX, leaks", lambda m: m["LANE-MIX"] + m["leaks"]),
+        ("Leaks", lambda m: m["leaks"]),
         ("too-thin checks", lambda m: m["too-thin"]),
         ("Errors, timeouts", lambda m: f"{m['errors']}, {m['timeouts']}"),
         ("Seconds, all designs", lambda m: f"{m['seconds']:.1f}"))

@@ -44,7 +44,6 @@ class LabFieldTest(unittest.TestCase):
 
     def test_no_pack_reaches_the_other_packs_pass_through(self):
         codes = sorted({c.code for _s, c in self.ctx.checks})
-        self.assertNotIn("LANE-MIX", codes)
         self.assertNotIn("pair-leak", codes)
         # the trace over the laid field: each one-item pass-through carries its own pack only
         lay = fkp.load(os.path.join(self.dir, "t.fkp"))

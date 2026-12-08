@@ -106,30 +106,20 @@ class RoutingTest(unittest.TestCase):
         self.assertEqual(rep.leaks, [])
         self.assertTrue(all(n.connected for n in rep.nets.values()))
 
-    def test_the_blue_stack_routes_straight_under_its_poles(self):
+    def test_the_blue_stacks_pair_is_not_laid_mixed(self):
+        """SPEC J2 (5.0.1, Rory 12-08: "put nets where they go"): each blue cell's makers stand
+        where their hands reach only the sulfur lane of the paired belt t. 5.0.0 laid the pair
+        straight anyway and mixed the lanes; now it fails, naming the maker, and every other net
+        of the stack routes."""
         f, m = load(os.path.join(DATA, "blue6.fk"))
         flat = elaborate(f, m, CAT, "blue6")
         r = routed(flat)
-        self.assertEqual(r.failed, {})
-        self.assertEqual([ln for ln in r.lines if ln.startswith(("crosses-frame", "FRAME", "port"))], [])
+        self.assertEqual(sorted(r.failed), ["blue/0/ts|blue/0/tp", "blue/1/ts|blue/1/tp"])
+        why = r.failed["blue/0/ts|blue/0/tp"]
+        self.assertIn("the lanes can't be kept", why)
+        self.assertIn("blue/0/blue1/m0", why)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
         self.assertEqual(rep.leaks, [])
-        for key, e in r.layout.entities.items():
-            net = e.attrs.get("net") or ""
-            if key.startswith("~blue/") and e.name in ("transport-belt", "underground-belt"):
-                self.assertEqual(e.dir, 0, key)           # every cell belt heads north
-        ugs = [e for k, e in r.layout.entities.items()
-               if k.startswith("~blue/") and e.name == "underground-belt"]
-        self.assertEqual(len(ugs), 4)                     # one tunnel under each cell's pole
-        poles = [e for k, e in r.layout.entities.items() if k.endswith("/pole/m0")]
-        self.assertEqual(len(poles), 2)
-
-    def test_a_paired_port_runs_its_pair_straight_on(self):
-        f, m = load(os.path.join(DATA, "blue6.fk"))
-        flat = elaborate(f, m, CAT, "blue6")
-        r = routed(flat)
-        line = next(ln for ln in r.lines if ln.startswith("routed    blue/0/ts|blue/0/tp"))
-        self.assertIn("paired at its port", line)
 
 
 class CarryoverTest(unittest.TestCase):

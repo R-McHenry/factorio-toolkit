@@ -80,6 +80,10 @@ def examples():
     return sorted(f[:-3] for f in os.listdir(EX) if f.endswith(".fk") and f != "cells.fk")
 
 
+#: the examples whose paper build leaves nets unrouted on purpose, and how many
+UNROUTED = {"blue6": " 4 unrouted"}
+
+
 def paper_build(name):
     """A paper build of EX/<name>.fk in a scratch game folder with every example file beside it.
     -> (exit code, the report_checks summary line, the check lines, the folder)."""
@@ -142,9 +146,12 @@ class ExamplesBuildTest(unittest.TestCase):
                 self.addCleanup(shutil.rmtree, d, True)
                 self.assertEqual(code, 0, f"{name}: the paper build stopped")
                 self.assertTrue(summary, f"{name}: no summary line in report_checks.txt")
-                self.assertIn(" 0 unrouted", summary)
+                # 5.0.1: blue6's makers reach only the other net's lane of their paired belt,
+                # and no route mixes lanes: its pair fails, as EXAMPLES.md says
+                self.assertIn(UNROUTED.get(name, " 0 unrouted"), summary)
                 self.assertEqual([c for c in checks if c[0] in ("SPILL", "no-route", "malformed",
-                                                                "cannot-carry")], [])
+                                                                "cannot-carry")
+                                  and not (c[0] == "no-route" and name in UNROUTED)], [])
                 self.assertIn(squash(summary), docs,
                               f"{name}: EXAMPLES.md does not quote the build's summary line:\n"
                               f"  {summary}")

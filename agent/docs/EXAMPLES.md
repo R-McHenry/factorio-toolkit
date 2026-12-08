@@ -1392,8 +1392,8 @@ inside that routed whole.
 tile, `p1 = Plas2 @(0, 1)` in `PlasPair`, and build again:
 
 ```
-red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (d7bbf7b8) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
-red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 61de2cd5f9f9bbec3c15)
+red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (c91610fa) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
+red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 8c5ae851234befd8bf0a)
 red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there wherever each stands next
 red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, 3 laid from the compiled store), 0 failed, 1 pass
 ```
@@ -1442,8 +1442,12 @@ join, so leave a tile between them (two ports of one fluid may touch).
 **Aside: blue6.fk.** `docs\examples\blue6.fk` (plot 60x40) is an older sealed cell written before
 cells had parameters: `BlueCell6`, 18x6, two units of an engine assembler and an advanced circuit
 assembler handing into a blue science assembler, with a pinned `Pole` where no other tile reaches
-the inserters, and `Stack<cell=BlueCell6, n=2>`. It still builds (`blue6: 33 nets: 33 connected, 0 open, 0 unrouted; 0 SPILL; 228 entities, 226 edges, 3 underground pairs`; the route lays
-`blue/1` as `blue/0` laid it), and its `fk check` prints 30 lines, which is why new cells are
+the inserters, and `Stack<cell=BlueCell6, n=2>`. It no longer builds whole (`blue6: 33 nets: 29 connected, 0 open, 4 unrouted; 0 SPILL; 210 entities, 198 edges, 1 underground pairs`): its
+blue assemblers put their packs on the paired belt `t` from the side whose hands reach only the
+sulfur lane, and the router never puts a net's items on another net's lane (`FAILED
+blue/0/ts|blue/0/tp: the lanes can't be kept: no layout puts each net's makers on its own lane
+(blue/0/ts left, blue/0/tp right): blue/0/tp: blue/0/blue1/m0 has no way out`). Its `fk check`
+prints 30 lines, which is why new cells are
 written as the library's are: `port-not-in-line` on each cell's `t_in` and `t_out` (the pinned
 pole at 11,2 stands in the line of the paired belt), `two-nets blue6 blue/0/t_in: sulfur (out) is on 2 nets: blue/0/ts,
 blue/0/tp. Name each net's items (`net blue/0/ts items sulfur: ...`) so one carries it`,

@@ -460,7 +460,10 @@ tweak it; leave `apply` out while you design.
   circ/m0 gets 1.2/s of 3/s copper-cable` is a hand or lane you can raise, a faster belt
   (`tier --allow yellow,red`: the judge is not told the tier setting, so a yellow lane that
   is too thin reads `unresolved`), a route you can lay again, or a design to change. `not routed` and `leak` are the
-  route's. The judge stops nothing: `stop_on design-bound`, `stop_on unresolved` and the rest
+  route's. Each lane is graded on what really rides it: a lane holding an item its net does not
+  carry reads `unresolved`, naming where the item gets on (a held or hand-laid route; the router
+  never lays one). The router fails a net it can only lay that way, with the reason
+  (`the lanes can't be kept: ...`, `its route would put items on another net's lane: ...`). The judge stops nothing: `stop_on design-bound`, `stop_on unresolved` and the rest
   hold the paste on that class if you want them to.
 - `cover robots` lays roboports where the design's logistic chests and its `logistic=` hands
   need them (none on a free surface, where a `Roboport` goes in the design; it places no storage chest, so put one in your hub); `cover power --pole any` the
@@ -883,8 +886,7 @@ will stop working. The chapters quote each where it first appears; this is the l
 chapter 9), `SHARED_SINK` (a chest on a net with machines: whoever stands first gets its fill),
 `SUSHI_SINK` (a sushi net reaches a machine that doesn't take every item), `SUSHI_LIMIT` (a
 `limit=` on a mixed belt's chest), `SPILL` (a net's route touches another net), `WRONG-LANE`
-(chapter 4), `LANE-MIX` (an item no net of a lane carries reaches it; names the belt it comes
-off), `NO_POWER` (chapter 1), `no-source` / `power-short` / `switch-never` / `domain-overlap`
+(chapter 4), `NO_POWER` (chapter 1), `no-source` / `power-short` / `switch-never` / `domain-overlap`
 / `copper` (chapter 10), `TILE_SHARED` (two pieces of one net on one tile), `UNREACHED` (diff:
 ghosts no powered roboport's construction area reaches), `REACH` (report_bom: the same per item;
 `stop_on reach`), `out-of-reach` (floorplan: the same offline, from the roboports

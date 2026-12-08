@@ -548,17 +548,18 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
         # no machine-to-machine links: the job holds both nets' ends as one, and a link from a
         # left driver into a right-only consumer would carry the wrong item
         left, right, _pair = job.parts
-        tier = 0
-        if standing is None and (left.sources or right.sources):
-            # 5.0.1 (exp10): makers put each net onto its own lane (two ids, ``_asked``); the
-            # one-id job below only where no layout keeps them so, said LANES MIXED
-            vs, _why = _lanes(cat, job, ctx, grid, delta, 0, straight=straight)
+        if left.sources or right.sources:
+            # 5.0.1 (exp10; Rory 12-08: "put nets where they go"): makers put each net onto its
+            # own lane, two ids (``_asked``), and nothing else: one id for both would let a
+            # maker drop onto the other net's lane. Grown anew, never over what stands as one id
+            vs, why = _lanes(cat, job, ctx, grid, delta, 0, straight=straight)
             out += vs
-            tier = 1 + max([v.tier for v in vs] or [-1])
-        note = ("LANES MIXED: no layout found keeps each net's makers on its own lane"
-                if tier else "")
-        out += _plain(cat, flat(job), ctx, standing, delta, straight, both=True, tier=tier,
-                      note=note)
+            if not vs:
+                out.why = why
+            return out
+        # a pass-through (no maker): the port's two lanes as one id on both; every belt end
+        # asks both, and the route judge refuses a layout whose lane gets a foreign item
+        out += _plain(cat, flat(job), ctx, standing, delta, straight, both=True)
         return out
     tier = 0
     # (over what stands no hand is laid before the search: the tree has them)

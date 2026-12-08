@@ -1,0 +1,55 @@
+fkp 1 factory t
+size 36x18
+inst lab1 Chest hold=true plain=true at 1,8 rot 0 sig c583941b9f
+inst pk/0 Packs at 6,6 rot 0 sig 195b8e77eb
+inst pk/0/g1 Chest infinity=true item=logistic-science-pack rate=0.5 at 10,8 rot 0 sig ac4b6b0f98
+inst pk/0/g2 Chest infinity=true item=logistic-science-pack rate=0.5 at 14,8 rot 0 sig ac4b6b0f98
+inst pk/0/r1 Chest infinity=true item=automation-science-pack rate=0.5 at 22,8 rot 0 sig ac4b6b0f98
+inst pk/0/r2 Chest infinity=true item=automation-science-pack rate=0.5 at 26,8 rot 0 sig ac4b6b0f98
+port pk/0.pk_in at 29,0 dir W lane LR items automation-science-pack|logistic-science-pack
+port pk/0.pk_out at 0,0 dir W lane LR items automation-science-pack|logistic-science-pack
+e lab1/c0 iron-chest 1.5,8.5 role=plain
+e pk/0/g1/c0 infinity-chest 10.5,8.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"logistic-science-pack","quality":"normal"}],"remove_unfiltered_items":true}}' item=logistic-science-pack rate=0.5 role=infinity
+e pk/0/g2/c0 infinity-chest 14.5,8.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"logistic-science-pack","quality":"normal"}],"remove_unfiltered_items":true}}' item=logistic-science-pack rate=0.5 role=infinity
+e pk/0/r1/c0 infinity-chest 22.5,8.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"automation-science-pack","quality":"normal"}],"remove_unfiltered_items":true}}' item=automation-science-pack rate=0.5 role=infinity
+e pk/0/r2/c0 infinity-chest 26.5,8.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"automation-science-pack","quality":"normal"}],"remove_unfiltered_items":true}}' item=automation-science-pack rate=0.5 role=infinity
+e ~pk/0/red|pk/0/grn/b0 transport-belt 35.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b1 transport-belt 34.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b2 transport-belt 33.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b3 transport-belt 32.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b4 transport-belt 31.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b5 transport-belt 30.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b6 transport-belt 29.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b7 transport-belt 28.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b8 transport-belt 27.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b9 transport-belt 26.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b10 transport-belt 25.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b11 transport-belt 24.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b12 transport-belt 23.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b13 transport-belt 22.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b14 transport-belt 21.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b15 transport-belt 20.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b16 transport-belt 19.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b17 transport-belt 18.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b18 transport-belt 17.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b19 transport-belt 16.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b20 transport-belt 15.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b21 transport-belt 14.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b22 transport-belt 13.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b23 transport-belt 12.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b24 transport-belt 11.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b25 transport-belt 10.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b26 transport-belt 9.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b27 transport-belt 8.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b28 transport-belt 7.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/b29 transport-belt 6.5,6.5 W net=pk/0/red|pk/0/grn
+e ~pk/0/red|pk/0/grn/i0 fast-inserter 22.5,7.5 S net=pk/0/red+pk/0/grn
+e ~pk/0/red|pk/0/grn/i1 fast-inserter 26.5,7.5 S net=pk/0/red+pk/0/grn
+e ~pk/0/red|pk/0/grn/i2 fast-inserter 10.5,7.5 S net=pk/0/red+pk/0/grn
+e ~pk/0/red|pk/0/grn/i3 fast-inserter 14.5,7.5 S net=pk/0/red+pk/0/grn
+e ~rl|gl/b0 transport-belt 5.5,6.5 W net=rl|gl
+e ~rl|gl/b1 transport-belt 4.5,6.5 W net=rl|gl
+e ~rl|gl/b2 transport-belt 3.5,6.5 W net=rl|gl
+e ~rl|gl/b3 transport-belt 2.5,6.5 W net=rl|gl
+e ~rl|gl/b4 transport-belt 1.5,6.5 W net=rl|gl
+e ~rl|gl/i0 fast-inserter 1.5,7.5 N net=rl+gl

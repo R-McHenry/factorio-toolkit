@@ -163,8 +163,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: still leaves short is searched once more laid towards its cheapest option
 #: (``route._lane_job``); 5.0 (the release, 12-08): a seeded net is grown from its seed, never
 #: planned into a ribbon (``route._route_layout``), so a stored unit with a seeded wide net is
-#: laid again once
-ROUTER = "5.0"
+#: laid again once; 5.0.1 (Rory 12-08: "put nets where they go"): a paired pair's makers each onto
+#: their own lane, and no route puts an item on another net's lane (``route._judge``), so a unit
+#: stored by an earlier 5.0 router, which may mix lanes, is laid again once
+ROUTER = "5.0.1"
 
 
 def store_dir(out):

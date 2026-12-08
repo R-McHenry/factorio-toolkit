@@ -1,0 +1,73 @@
+fkp 1 factory t
+size 34x17
+inst fc Chest infinity=true item=copper-cable rate=2 at 2,14 rot 0 sig ac4b6b0f98
+inst fg Chest infinity=true item=iron-gear-wheel rate=2 at 2,10 rot 0 sig ac4b6b0f98
+inst th/0 Through at 10,4 rot 0 sig f3ab828db8
+inst th/0/c_dn Chest infinity=true item=copper-cable rate=1 at 18,13 rot 0 sig ac4b6b0f98
+inst th/0/c_up Chest infinity=true item=copper-cable rate=1 at 18,7 rot 0 sig ac4b6b0f98
+inst th/0/g_dn Chest infinity=true item=iron-gear-wheel rate=1 at 14,13 rot 0 sig ac4b6b0f98
+inst th/0/g_up Chest infinity=true item=iron-gear-wheel rate=1 at 14,7 rot 0 sig ac4b6b0f98
+inst th/0/t_c Chest hold=true plain=true at 24,13 rot 0 sig c583941b9f
+inst th/0/t_g Chest hold=true plain=true at 24,7 rot 0 sig c583941b9f
+port th/0.p_in at 0,6 dir E lane LR items iron-gear-wheel|copper-cable
+port th/0.p_out at 23,6 dir E lane LR items iron-gear-wheel|copper-cable
+e fc/c0 infinity-chest 2.5,14.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"copper-cable","quality":"normal"}],"remove_unfiltered_items":true}}' item=copper-cable rate=2 role=infinity
+e fg/c0 infinity-chest 2.5,10.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"iron-gear-wheel","quality":"normal"}],"remove_unfiltered_items":true}}' item=iron-gear-wheel rate=2 role=infinity
+e th/0/c_dn/c0 infinity-chest 18.5,13.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"copper-cable","quality":"normal"}],"remove_unfiltered_items":true}}' item=copper-cable rate=1 role=infinity
+e th/0/c_up/c0 infinity-chest 18.5,7.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"copper-cable","quality":"normal"}],"remove_unfiltered_items":true}}' item=copper-cable rate=1 role=infinity
+e th/0/g_dn/c0 infinity-chest 14.5,13.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"iron-gear-wheel","quality":"normal"}],"remove_unfiltered_items":true}}' item=iron-gear-wheel rate=1 role=infinity
+e th/0/g_up/c0 infinity-chest 14.5,7.5 config='{"infinity_settings":{"filters":[{"count":1000,"index":1,"mode":"exactly","name":"iron-gear-wheel","quality":"normal"}],"remove_unfiltered_items":true}}' item=iron-gear-wheel rate=1 role=infinity
+e th/0/t_c/c0 iron-chest 24.5,13.5 role=plain
+e th/0/t_g/c0 iron-chest 24.5,7.5 role=plain
+e ~bg|bc/b0 transport-belt 4.5,11.5 E net=bg|bc
+e ~bg|bc/b1 transport-belt 5.5,11.5 E net=bg|bc
+e ~bg|bc/b2 transport-belt 6.5,11.5 E net=bg|bc
+e ~bg|bc/b3 transport-belt 7.5,11.5 E net=bg|bc
+e ~bg|bc/b4 transport-belt 8.5,11.5 E net=bg|bc
+e ~bg|bc/b5 transport-belt 9.5,11.5 N net=bg|bc
+e ~bg|bc/b6 transport-belt 9.5,10.5 E net=bg|bc
+e ~bg|bc/lb0 transport-belt 4.5,10.5 S net=bg
+e ~bg|bc/li0 fast-inserter 3.5,10.5 W net=bg
+e ~bg|bc/rb0 transport-belt 2.5,12.5 N net=bc
+e ~bg|bc/rb1 transport-belt 2.5,11.5 E net=bc
+e ~bg|bc/rb2 transport-belt 3.5,11.5 E net=bc
+e ~bg|bc/ri0 fast-inserter 2.5,13.5 S net=bc
+e ~th/0/g|th/0/c/b0 transport-belt 10.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b1 transport-belt 11.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b2 transport-belt 12.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b3 transport-belt 13.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b4 transport-belt 14.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b5 transport-belt 15.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b6 transport-belt 16.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b7 transport-belt 17.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b8 transport-belt 18.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b9 transport-belt 19.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b10 transport-belt 20.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b11 transport-belt 22.5,10.5 N net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b12 transport-belt 22.5,9.5 N net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b13 transport-belt 22.5,8.5 N net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b14 transport-belt 22.5,7.5 N net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b15 transport-belt 22.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b16 transport-belt 23.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b17 transport-belt 24.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b18 transport-belt 25.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b19 transport-belt 26.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b20 transport-belt 27.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b21 transport-belt 28.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b22 transport-belt 29.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b23 transport-belt 30.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b24 transport-belt 31.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b25 transport-belt 32.5,11.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b26 transport-belt 33.5,11.5 N net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b27 transport-belt 33.5,10.5 E net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b28 transport-belt 14.5,9.5 S net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b29 transport-belt 14.5,11.5 N net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b30 transport-belt 18.5,9.5 S net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/b31 transport-belt 18.5,11.5 N net=th/0/g|th/0/c
+e ~th/0/g|th/0/c/i0 fast-inserter 23.5,7.5 W net=th/0/g+th/0/c filter=iron-gear-wheel
+e ~th/0/g|th/0/c/i1 fast-inserter 24.5,12.5 N net=th/0/g+th/0/c filter=copper-cable
+e ~th/0/g|th/0/c/i2 fast-inserter 14.5,12.5 S net=th/0/g+th/0/c
+e ~th/0/g|th/0/c/i3 fast-inserter 14.5,8.5 N net=th/0/g+th/0/c
+e ~th/0/g|th/0/c/i4 fast-inserter 18.5,12.5 S net=th/0/g+th/0/c
+e ~th/0/g|th/0/c/i5 fast-inserter 18.5,8.5 N net=th/0/g+th/0/c
+e ~th/0/g|th/0/c/s0 splitter 21.5,11 E net=th/0/g|th/0/c

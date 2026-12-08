@@ -334,5 +334,34 @@ class PortLanes(unittest.TestCase):
         self.assertFalse(row.met)
 
 
+class MixedLanes(unittest.TestCase):
+    """SPEC J1, J3 (5.0.1, Rory 12-08: "put nets where they go"): a lane graded on what the
+    lane trace puts on it, never on the net= labels. The two paired cells of
+    test_paired_drivers as f5656f8 laid them (a held or hand-laid route that mixes the lanes:
+    the case report_checks' LANE-MIX used to warn of); that judge called both complete or
+    mostly complete. Each now reads short, naming the end and the foreign item."""
+
+    def judged(self, name, src):
+        from tests.test_paired_drivers import flat_of
+        flat = flat_of(src)
+        lay = fkp.load(os.path.join(ROOT, "tests", "data", f"paired-mixed-f5656f8-{name}.fkp"))
+        return steps.judge(flat, lay, CAT, steps.asks(flat, CAT))
+
+    def test_makers_on_both_sides(self):
+        from tests.test_paired_drivers import BOTH_SIDES
+        j = self.judged("both", BOTH_SIDES)
+        self.assertFalse(j.verdict.complete)
+        for net, other in (("th/0/g", "copper-cable"), ("th/0/c", "iron-gear-wheel")):
+            self.assertEqual(j.nets[net].status, "short")
+            self.assertIn(f"carries {other}: not {net}'s", j.nets[net].why)
+
+    def test_makers_all_on_one_side(self):
+        from tests.test_paired_drivers import ONE_SIDE
+        j = self.judged("one", ONE_SIDE)
+        self.assertFalse(j.verdict.complete)
+        self.assertEqual({n.status for n in j.nets.values()}, {"short"})
+        self.assertIn("puts on the right lane", j.nets["pk/0/red"].why)
+
+
 if __name__ == "__main__":
     unittest.main()
