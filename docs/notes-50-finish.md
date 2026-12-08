@@ -4067,3 +4067,45 @@ fixture and was not edited); every other job the same carriers.
   `test_route.PatchTest.test_a_lone_hand_grows_a_belt_to_a_far_consumer`.
 - Test data with unrated "mall" chests (tests/data/line11.fk, mall-shared.fk, bad_sushi.fk,
   red_green.fk, the library rows) and power-shed's labs are sized at full speed now; not edited.
+
+## Merge job: the three side branches into the spine (12-07)
+
+From 38f8e5a, `git merge --no-ff`, one at a time:
+
+1. **claude/router50-fix-tests** -> 4e48419. One conflict, `ROUTER` in compiled.py. Both
+   sides had taken 5.0-w16.15 (the spine ran on to w16.22). Both stand: the balancer fixes
+   (`NetJob.even`, `route._cut_feeds_own`, `_leg_clear` with one start) are now 5.0-w16.23,
+   with their text kept. lanesearch, route and lanejob merged cleanly. Checks: import ok;
+   test_balance, test_circuits, test_avail, test_own, test_boot_friction 113 tests OK (24 s);
+   test_router_tests_tool OK.
+2. **claude/router50-fix-judge** -> f8a9fd6. One conflict, in `flow._write_nets`' write_net
+   call. Both stand: the spine's `accepted=took` (a kept net keeps its file's accepted line
+   and says it again) and the side's `asked=` (a kept net keeps the ask its route was laid
+   for). The side's notes mention a KeptTest sizing mock "taking the spine's of_mall". The
+   spine has since dropped of_mall (no mall rule), and nothing in tests or fkcore refers to it
+   any more. Checks: import ok; test_handopts, test_ladder, test_ladder_defaults,
+   test_ladder_words, test_unit_ports, test_m2m 105 tests, 4 failures, all
+   `HourglassTest.test_the_waist_is_a_band_of_belts` (narrow 0 on 8to8, 4to16, uneven, wall).
+   The same 4 fail on the spine before the merge (38f8e5a archive). The judge side alone
+   fails 1 (8to8). So the merge adds none.
+3. **claude/router50-fix-kernel** -> ccc7773. No conflicts. KERNEL and the crate are both
+   0.5.10. fkroute.pyd was rebuilt (`tools/native_build.py`, 0.5.10 loaded, native_on True).
+   Checks: test_lane_parity 9 OK (12 s); `FK_NATIVE=check` over test_balance.PieceTest 6 OK
+   (73 s). Those six tests are the fix-tests branch's `_leg_clear` one-start leg, whose shut
+   tile rides `sp.extra` into the kernel. The kernel agrees with `_leg_py` on them.
+
+### Numbers
+
+| | before (38f8e5a) | after (ccc7773) |
+|---|---|---|
+| ROUTER / KERNEL | 5.0-w16.22 / 0.5.9 | 5.0-w16.23 / 0.5.10 |
+| route_bench --short | 20/20 routed, 14/20 full rate, 6 design-bound roots, 0 router-bound; 6.9 s (Python legs: the archive found only site-packages' fkroute 0.2.0) | the same 20/20 and 14/20, 6 design-bound, 0 router-bound; 4.5 s on fkroute 0.5.10 |
+| carriers a bench job | 21 37 37 27 18 14 49 4 15 42 33 43 159 191 194 188 185 23 128 76 | the same, every job |
+| hourglass line | (at 38f8e5a, the ladder climbed width) | "ladder: design: rung 2 (lanes) is off" (the judge side's defaults) |
+| test_m2m.HourglassTest waist | 4 failures | 4 failures (unchanged) |
+| test_hand_sizing `..._keys_as_before` | red ("hand options" in the key) | red, the same |
+
+Left: HourglassTest's waist (narrow 0) and test_hand_sizing's key test, which were red on the
+spine before these merges. The judge side's list of modules red before it (test_flowcut.CutTest,
+test_unit_hosts, test_net_contract.RepairFrameTest, test_hand_options, test_link_legs) was not
+run again here: the test stage that follows runs the suite.
