@@ -215,6 +215,7 @@ class NetJob:
     pin: str | None = None                         # 2.0.54: the lane it ends on (L or R)
     drv: list = field(default_factory=list)        # [(start or source, instance path)]
     rates: dict = field(default_factory=dict)      # 4.0: {source key | start tile: items/s} a wide net's drivers put on
+    goal_lane: dict = field(default_factory=dict)  # 5.0.2: {(goal tile, heading): "L" | "R"}: a plain net's end at a paired port, on the lane the port declares its items on
     alone: dict = field(default_factory=dict)      # 4.0.5: a pair's {(goal tile, heading): "l" | "r"}: an end that takes one net's item alone
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
     # 5.0 review: a `balance` net (fkcore.balance): its consumers along one belt, no splitter.
@@ -461,6 +462,9 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
             else:
                 job.goals.append(((tile[0] - _DX[h], tile[1] - _DY[h]), h))
                 mine.append((side, job.goals[-1]))
+                lane = _paired_port_lane(flat, f"{path}/{role.rstrip('!')}", net)
+                if lane:
+                    job.goal_lane[job.goals[-1]] = lane
             job.owners.append(f"{path}.{role}")
     _literal_ends(flat, lay, cat, out, fluids)
     _drill_drops(lay, cat, out)
@@ -563,6 +567,24 @@ def _literal_ends(flat, lay, cat, out, fluids):
                     mine.append((side, key, rect))
                     if owner not in job.owners:
                         job.owners.append(owner)
+
+
+def _paired_port_lane(flat, key, net):
+    """5.0.2 (Rory 12-08: "put nets where they go"): the lane a net that ends at port ``key``
+    must arrive on, "L" or "R", where the port is paired (``in A | B``) and every item of the
+    net is declared on that lane alone; else None (a port of one item on both lanes, a net of
+    both lanes' items, or a pair: its ends ask lanes of their own)."""
+    port = flat.ports.get(key)
+    fn = flat.nets.get(net)
+    if port is None or port.right is None or fn is None or "|" in net or not fn.items:
+        return None
+    items = set(fn.items)
+    left, right = set(port.items), set(port.right)
+    if items <= left and not items & right:
+        return "L"
+    if items <= right and not items & left:
+        return "R"
+    return None
 
 
 def _belt_end(flat, lay, out, fluids, path, name, key):

@@ -223,7 +223,7 @@ def _far_last(job, ctx, delta):
 
 # -- one id on any lane, or a paired pair on both -------------------------------------------------
 def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note="", sub=None,
-           needs=None, tap_need=None, tap_net=None, direct=None):
+           needs=None, tap_need=None, tap_net=None, direct=None, stubs=False):
     """``needs`` (tile, heading) -> a belt end's lanes, ``tap_need`` a machine consumer's,
     ``tap_net`` the net its hand options are sized by, ``direct`` False: no machine-to-machine
     hands (the finish, W9: one net of a lane pair grown over what stands, ``member``)."""
@@ -241,7 +241,7 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
     goals += [_tap(cat, tap_net or net, key, rect, {me}, tap_need, ctx, delta, hands, options)
               for key, rect in job.taps]
     lj = ls.LaneJob([net], {me: [(t, h, (me, me)) for t, h in job.starts]}, {me: sources},
-                    goals, hands=hands, no_stub=True, straight=straight,
+                    goals, hands=hands, no_stub=not stubs, straight=straight,
                     rounds=steinermod.IMPROVE, arms=ctx.arms,
                     link_k=routemod._link_ks(job, ctx=ctx), shared=set(job.shared),
                     direct=not both if direct is None else direct,
@@ -561,6 +561,17 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
         out += _member(cat, job, member, ctx, standing, delta, straight)
         return out
     if k == "plain":
+        gl = getattr(job, "goal_lane", None) or {}
+        if gl:
+            # 5.0.2: an end at a paired port asks the lane the port declares its items on,
+            # the other empty (a side-load, a drop or a belt laid along it puts them there)
+            # (a stub, the search's side-load onto a belt nothing feeds from behind, squeezes a
+            # belt that holds the net on both lanes onto the near one)
+            asks = {"L": (1, ls.EMPTY), "R": (ls.EMPTY, 1)}
+            out += _plain(cat, job, ctx, standing, delta, straight,
+                          needs=lambda t, h: asks[gl[(tuple(t), h)]]
+                          if (tuple(t), h) in gl else (ls.ANY, ls.ANY), stubs=True)
+            return out
         out += _plain(cat, job, ctx, standing, delta, straight)
         return out
     if k == "paired":
