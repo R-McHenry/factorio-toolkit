@@ -314,6 +314,28 @@ class Layout:
         fields.update(changes)
         return Layout(**fields)
 
+    def with_(self, entities, without=()):
+        """A new Layout with ``entities`` added (and the keys in ``without`` taken out first),
+        every record travelling with it (:meth:`copy`); this one is not changed. ``entities``:
+        ``fkp.Entity`` rows, or a placing tool's result (``spots.Placed``: ``power.poles``,
+        ``robots.ports``), whose new rows go in, whose ``set_aside`` keys go out and whose
+        cover record owns the new keys. A key the layout has already raises ``FkpError``: a
+        tool's result goes in once."""
+        covers = None
+        if hasattr(entities, "new") and hasattr(entities, "set_aside"):
+            res = entities
+            entities, without = res.new, list(without) + list(res.set_aside)
+            if res.cover is not None and res.new and res.cover.name not in self.covers:
+                covers = dict(self.covers, **{res.cover.name: res.cover})
+        drop = {getattr(k, "key", k) for k in without}
+        ents = {k: e for k, e in self.entities.items() if k not in drop}
+        for e in entities:
+            if e.key in ents:
+                raise FkpError(e.key, "duplicate key")
+            ents[e.key] = e
+        return self.copy(entities=ents) if covers is None else self.copy(entities=ents,
+                                                                          covers=covers)
+
 
 # -- formatting -----------------------------------------------------------------------------------
 def fmt(v):

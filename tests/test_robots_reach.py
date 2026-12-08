@@ -44,20 +44,20 @@ class ReachTest(unittest.TestCase):
 
     def test_out_of_every_area(self):
         rows = [("a", "wooden-chest", 50.5, 0.5), ("b", "wooden-chest", 60.5, 0.5)]
-        self.assertEqual(robots.reach(rows, self.STANDING, CAT), [rows[1]])
+        self.assertEqual(robots.paste_reach(rows, self.STANDING, CAT), [rows[1]])
 
     def test_the_paste_roboport_gives_its_area_when_it_joins(self):
         rows = [("b", "wooden-chest", 90.5, 0.5), ("r", "roboport", 48, 0)]
-        self.assertEqual(robots.reach(rows, self.STANDING, CAT), [])
+        self.assertEqual(robots.paste_reach(rows, self.STANDING, CAT), [])
 
     def test_one_built_out_of_its_network_gives_nothing(self):
         # inside the construction area (robots build it) but 52 away: a network of its own
         rows = [("b", "wooden-chest", 90.5, 0.5), ("r", "roboport", 52, 0)]
-        self.assertEqual(robots.reach(rows, self.STANDING, CAT), [rows[0]])
+        self.assertEqual(robots.paste_reach(rows, self.STANDING, CAT), [rows[0]])
 
     def test_a_roboport_out_of_reach_comes_first(self):
         rows = [("a", "wooden-chest", 200.5, 0.5), ("z", "roboport", 200, 10)]
-        self.assertEqual([r[0] for r in robots.reach(rows, self.STANDING, CAT)], ["z", "a"])
+        self.assertEqual([r[0] for r in robots.paste_reach(rows, self.STANDING, CAT)], ["z", "a"])
 
 
 def _ctx(verdicts, roboports, free=False):

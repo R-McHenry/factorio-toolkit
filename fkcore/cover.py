@@ -60,9 +60,12 @@ from dataclasses import dataclass, field
 from . import fkp
 from .elaborate import Check
 from .fkp import Entity, natural_key
+# the placement ground and the supply-area fit live in fkcore.spots (roboports search it too);
+# the old names stay for circuits and domains
+from .spots import Spots as _Ground, overlap as _overlap, rect as _rect
 
-__all__ = ["CoverReport", "cover_power", "apply_cover", "check_power", "GRID_SOURCE_TYPES",
-           "BRIDGE_PAD"]
+__all__ = ["CoverReport", "cover_power", "apply_cover", "check_power", "power_state",
+           "GRID_SOURCE_TYPES", "BRIDGE_PAD"]
 
 _EPS = 1e-9
 #: Entity types that put power on the grid: they need a pole's supply area like a consumer does.
@@ -138,19 +141,6 @@ class _Node:
 
 
 # -- geometry -------------------------------------------------------------------------------------
-def _rect(tiles):
-    """Half-open tile rectangle ``(x0, x1, y0, y1)`` around a set of tiles."""
-    xs = [t[0] for t in tiles]
-    ys = [t[1] for t in tiles]
-    return (min(xs), max(xs) + 1, min(ys), max(ys) + 1)
-
-
-def _overlap(rect, px, py, s):
-    """True when the tile rectangle overlaps the supply square with positive area (v4)."""
-    x0, x1, y0, y1 = rect
-    return x0 < px + s and x1 > px - s and y0 < py + s and y1 > py - s
-
-
 def _wired(a, b, reach=None):
     """True when two poles are within wire reach of each other (the smaller of both)."""
     limit = min(a.reach, b.reach) if reach is None else reach
@@ -225,89 +215,6 @@ def _groups(nodes):
     for i in range(len(nodes)):
         grouped.setdefault(find(i), []).append(i)
     return [grouped[r] for r in sorted(grouped)]
-
-
-class _Ground:
-    """Where a new pole may stand: the frame, the entities' tiles, keep_out, poles placed so far.
-    2.1 (power domains): ``deny``, the tile rectangles of another domain's machines, which a new
-    pole's supply square (``supply``) may not reach."""
-
-    def __init__(self, taken, keep_out, size, pole_size, deny=(), supply=0.0):
-        self.taken = taken                       # tile -> entity key
-        self.keep_out = keep_out
-        self.size = size                         # (W, H) or None
-        # 2.1.35: the box new poles stand in, (x0, y0, x1, y1): the frame, or a sealed unit's
-        self.bounds = None if size is None else (0, 0, size[0], size[1])
-        self.pw, self.ph = pole_size
-        self.placed = set()
-        self.deny = list(deny)
-        self.supply = supply
-
-    def tiles(self, spot):
-        i, j = spot
-        return [(i + dx, j + dy) for dy in range(self.ph) for dx in range(self.pw)]
-
-    def centre(self, spot):
-        return spot[0] + self.pw / 2, spot[1] + self.ph / 2
-
-    def why(self, spot):
-        """None when a pole fits on ``spot``, else what stops it: frame, entity, keep_out, pole."""
-        if self.bounds is not None:
-            x0, y0, x1, y1 = self.bounds
-            if any(not (x0 <= x < x1 and y0 <= y < y1) for x, y in self.tiles(spot)):
-                return "frame"
-        for t in self.tiles(spot):
-            if t in self.taken:
-                return "entity"
-        for t in self.tiles(spot):
-            if t in self.keep_out:
-                return "keep_out"
-        for t in self.tiles(spot):
-            if t in self.placed:
-                return "pole"
-        if self.deny:
-            cx, cy = self.centre(spot)
-            if any(_overlap(r, cx, cy, self.supply) for r in self.deny):
-                return "domain"
-        return None
-
-    def free(self, spot):
-        """``why(spot) is None``, in one pass (2.1.26: the bridge search asks it of every spot
-        within wire reach of every pole it walks from, and ``why`` built the tiles four times)."""
-        i, j = spot
-        pw, ph = self.pw, self.ph
-        if self.bounds is not None:
-            x0, y0, x1, y1 = self.bounds
-            if i < x0 or j < y0 or i + pw > x1 or j + ph > y1:
-                return False
-        taken, keep_out, placed = self.taken, self.keep_out, self.placed
-        for y in range(j, j + ph):
-            for x in range(i, i + pw):
-                t = (x, y)
-                if t in taken or t in keep_out or t in placed:
-                    return False
-        if self.deny:
-            cx, cy = i + pw / 2, j + ph / 2
-            if any(_overlap(r, cx, cy, self.supply) for r in self.deny):
-                return False
-        return True
-
-    def place(self, spot):
-        self.placed.update(self.tiles(spot))
-
-    def lift(self, spot):
-        self.placed.difference_update(self.tiles(spot))
-
-    def spots_powering(self, rect, s):
-        """Every spot (free or not) from which a pole's supply square overlaps ``rect``."""
-        x0, x1, y0, y1 = rect
-        out = []
-        for j in range(math.floor(y0 - s - self.ph), math.ceil(y1 + s) + 1):
-            for i in range(math.floor(x0 - s - self.pw), math.ceil(x1 + s) + 1):
-                cx, cy = self.centre((i, j))
-                if _overlap(rect, cx, cy, s):
-                    out.append((i, j))
-        return out
 
 
 # -- bridging (v4 _search_links) ------------------------------------------------------------------
@@ -1449,16 +1356,17 @@ def cover_power_units(lay, cat, units, pole="medium-electric-pole", owner="power
     return poles, rep
 
 
-def check_power(lay, cat, owner="power", roots=()):
-    """``cover power --check`` (91, Rory 11-22: "the plan simply takes responsibility for
-    planning power"): the design's own poles judged, no pole laid. ``(lines, checks)``: the
-    built poles of ``lay`` that are not ``owner``'s (``Pole`` instances, a Literal's) and the
-    world grid's ``roots``; a ``NO_POWER`` check for each built electric entity outside every
-    supply area, with the nearest pole and how far it is, and a ``power-split`` check for each
-    wire network past the first. DNP rows are not built: neither judged nor counted."""
+def power_state(lay, cat, owner=None, roots=()):
+    """The design's own poles judged, as data (:func:`check_power`'s and ``power.check``'s):
+    ``(nodes, loads, dark, groups)``. ``nodes``: the wire nodes, the built poles of ``lay`` that
+    are not ``owner``'s ``p<k>`` (None: every pole) and then ``roots`` (``power.Root``);
+    ``loads``: [(entity, tile rect)] of the built electric entities; ``dark``: [(entity,
+    reason)] of those outside every supply area, the reason naming the nearest pole;
+    ``groups``: the wire networks, as lists of indices into ``nodes``. DNP rows are not built:
+    neither judged nor counted."""
     nodes, loads = [], []
     for e in sorted(lay.entities.values(), key=lambda e: natural_key(e.key)):
-        if _is_own_pole(e, owner, cat) or e.attrs.get("dnp"):
+        if (owner is not None and _is_own_pole(e, owner, cat)) or e.attrs.get("dnp"):
             continue
         if _kind(cat, e) == "electric-pole":
             nodes.append(_Node(float(e.x), float(e.y), cat.pole_supply(e.name),
@@ -1471,19 +1379,30 @@ def check_power(lay, cat, owner="power", roots=()):
     for r in roots:
         nodes.append(_Node(float(r.x), float(r.y), cat.pole_supply(r.name),
                            cat.pole_reach(r.name), key=r.key, grid=r.grid))
-    checks, dark = [], 0
+    dark = []
     for e, rect in loads:
         if any(_overlap(rect, n.x, n.y, n.supply) for n in nodes):
             continue
-        dark += 1
         near = min(nodes, key=lambda n: (n.x - e.x) ** 2 + (n.y - e.y) ** 2, default=None)
         where = "the design has no pole" if near is None else (
             f"the nearest is {near.key} at {fkp.fmt(near.x)},{fkp.fmt(near.y)}, "
             f"{fkp.fmt(round(math.hypot(near.x - e.x, near.y - e.y), 1))} tiles away")
-        checks.append(Check("NO_POWER", e.key,
-                            f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)} is in no pole's supply "
-                            f"area ({where}); --check lays no pole: pin one beside it"))
-    groups = _groups(nodes)
+        dark.append((e, f"{e.name} at {fkp.fmt(e.x)},{fkp.fmt(e.y)} is in no pole's supply "
+                        f"area ({where})"))
+    return nodes, loads, dark, _groups(nodes)
+
+
+def check_power(lay, cat, owner="power", roots=()):
+    """``cover power --check`` (91, Rory 11-22: "the plan simply takes responsibility for
+    planning power"): the design's own poles judged, no pole laid. ``(lines, checks)``: the
+    built poles of ``lay`` that are not ``owner``'s (``Pole`` instances, a Literal's) and the
+    world grid's ``roots``; a ``NO_POWER`` check for each built electric entity outside every
+    supply area, with the nearest pole and how far it is, and a ``power-split`` check for each
+    wire network past the first. DNP rows are not built: neither judged nor counted."""
+    nodes, loads, dark, groups = power_state(lay, cat, owner, roots)
+    checks = [Check("NO_POWER", e.key, f"{why}; --check lays no pole: pin one beside it")
+              for e, why in dark]
+    dark = len(dark)
     for g in groups[1:]:
         keys = [nodes[i].key for i in g]
         shown = ", ".join(keys[:_SHOW]) + (f" ... {len(keys) - _SHOW} more" if len(keys) > _SHOW

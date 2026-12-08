@@ -509,7 +509,8 @@ The build's `cover power` step lays the poles every factory needs and `floorplan
 joins factories to the plant's grid: put no poles in the source (`Pole` pins one where a cell
 needs it). `cover power --pole a,b` allows several kinds, mixed where the first has no spot, and
 the surface file's `power grid X,Y` names the world's grid, whose poles the cover wires to
-(TOOLKIT.md).
+(TOOLKIT.md). A `.py` build can lay them with its own calls instead (`power.poles`,
+`robots.ports`: TOOLKIT.md, "Power and roboports as tools").
 
 ```
 power main: cover all                 # everything no other domain names

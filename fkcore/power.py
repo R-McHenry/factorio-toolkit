@@ -17,6 +17,13 @@ factory, one solver, one report. This module holds only what P1 and P2 need, and
   lays (:func:`grid_roots`); floorplan's ``NO_POWER`` judges against them, and ``power-short``
   weighs a design's draw against the grid's spare capacity (:func:`short`).
 
+**Power as a tool** (12-08, agreed with Rory): :func:`poles` and :func:`check` are what a build
+script calls. ``poles`` returns the poles a layout needs and changes nothing; the script adds them
+(``layout.with_``) and puts the layout back (``Build.take``). It reads no game, stock, avail or
+settings file, keeps every pole it is told to keep where it stands and in its kind, and marks
+nothing DNP: what the old ``cover power`` step does on its own (pin, re-kind, trim, robustness)
+is the step's, and the script says its own policy in its own code.
+
 What the read cannot know offline is said where it is used: the statistics are the game's last
 minute, its capacity is the generators' rated output (solar at noon), and the grid's demand already
 holds whatever of the design stands. Stdlib only; the Lua is a one-shot read (CLAUDE.md: nothing is
@@ -24,12 +31,17 @@ registered over RCON).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import dataclasses
+import math
+import re
+from dataclasses import dataclass, field
 
 from . import fkp
 from .elaborate import Check
+from .spots import Placed
 
-__all__ = ["PowerProblem", "Root", "parse_kinds", "kinds_text", "point_to_frame", "grid_roots",
+__all__ = ["poles", "check", "units", "Poles", "PowerCheck", "PowerProblem", "Root",
+           "parse_kinds", "kinds_text", "point_to_frame", "grid_roots",
            "grid_rows", "grid_text", "lua_grid", "read_grid", "normalise", "short", "FLOW_W",
            "TICK_W", "CLEARLY", "POLE_WORDS"]
 
@@ -362,3 +374,193 @@ def short(layouts, cat, g, where):
                                 f"together they draw {_watts(total)} at full load, and the world "
                                 f"grid #{g.get('id')} has {_watts(spare)} spare"))
     return [head] + lines, checks
+
+
+# -- power as a tool (12-08) ----------------------------------------------------------------------
+@dataclass
+class Poles(Placed):
+    """What :func:`poles` returns (``spots.Placed``): ``poles`` (its ``new``), the poles to add,
+    keys ``<owner>/pole<k>``; ``unpowered`` (its ``missed``), [(entity key, reason)] for each
+    electric entity no allowed kind can power; ``networks``, how many wire networks the new
+    poles, the kept poles and the roots make; ``bill``, {pole item: count} of the new poles.
+    ``set_aside``: the keys of the layout's poles outside ``keep``, laid without. ``cover``: the
+    ``cover <owner> power`` record. ``layout.with_(result)`` takes all of it in."""
+    @property
+    def poles(self):
+        return self.new
+
+    @property
+    def unpowered(self):
+        return self.missed
+
+    @property
+    def networks(self):
+        return self.counts.get("networks", 0)
+
+
+@dataclass
+class PowerCheck(Placed):
+    """What :func:`check` returns: no poles (``new`` and ``bill`` empty); ``unpowered``, the
+    built electric entities no pole powers, with the nearest pole; ``networks``; ``splits``,
+    [[pole keys]] of each wire network past the first."""
+    splits: list = field(default_factory=list)
+
+    @property
+    def unpowered(self):
+        return self.missed
+
+    @property
+    def networks(self):
+        return self.counts.get("networks", 0)
+
+
+def _is_pole(cat, name):
+    return cat.has_entity(name) and cat.kind(name) == "electric-pole"
+
+
+def _roots(lay, cat, roots):
+    """``roots`` -> (keys of the layout's poles among them, [Root] of the poles outside it). A
+    root is a pole's key in ``lay``, a pole (``fkp.Entity``: the layout's when its key is there,
+    else one that stands outside it; a :class:`Root`), or a tile x,y a pole of ``lay`` stands on."""
+    have = {k: e for k, e in lay.entities.items() if _is_pole(cat, e.name)}
+    inner, outer = [], []
+    for r in roots:
+        if isinstance(r, Root):
+            outer.append(r)
+        elif isinstance(r, str):
+            if r not in have:
+                raise ValueError(f"root {r}: no pole of {lay.name} has that key")
+            inner.append(r)
+        elif isinstance(r, fkp.Entity):
+            if not _is_pole(cat, r.name):
+                raise ValueError(f"root {r.key}: {r.name} is not an electric pole")
+            if r.key in have:
+                inner.append(r.key)
+            else:
+                outer.append(Root(r.key, r.name, float(r.x), float(r.y)))
+        else:
+            try:
+                x, y = (float(v) for v in r)
+            except (TypeError, ValueError):
+                raise ValueError(f"root {r!r}: a pole's key, a pole (fkp.Entity or power.Root) "
+                                 "or a tile x,y") from None
+            t = (math.floor(x), math.floor(y))
+            hit = sorted((k for k, e in have.items() if t in fkp.tiles_of(cat, e)),
+                         key=fkp.natural_key)
+            if not hit:
+                raise ValueError(f"root tile {t[0]},{t[1]}: no pole of {lay.name} stands on it")
+            inner.append(hit[0])
+    return list(dict.fromkeys(inner)), outer
+
+
+def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, frame=None,
+          owner="power", keep_out=(), units=()):
+    """The poles ``layout`` needs, as a :class:`Poles` result; ``layout`` is not changed.
+
+    Every electric entity (and grid source: generator, solar panel, accumulator) gets a pole
+    whose supply area reaches it, and every pole, new, kept or root, is joined into one wire
+    network where a chain of free spots can do it (``fkcore.cover``'s greedy cover, bridge and
+    prune). ``kinds``: the pole kinds allowed, first preferred; a later kind only for what the
+    first has no free spot for, or a network no chain of it joins. ``roots``: what the network
+    must join (the plant): poles' keys, poles (``fkp.Entity``, ``Root``) or tiles a pole of the
+    layout stands on; a pole outside the layout is a wire node there, never laid or returned.
+    ``keep``: the layout's poles that stand (keys or entities; None: every one): never moved,
+    re-kinded or removed. A pole outside ``keep`` (and not a root) is laid without: its key is in
+    ``set_aside``. ``frame``: the box (x0, y0, x1, y1) new poles stand in, in place of the
+    layout's size. ``owner``: the new poles' keys, ``<owner>/pole<k>`` after the layout's own
+    (not the old step's ``p<k>``: a build carries ``pole<k>`` rows over from the committed
+    layout as it carries a pinned pole, where it lays the step's ``p<k>`` again). ``keep_out``:
+    tiles (x, y) no pole may use. ``units``: the sealed modules as :func:`units` gives them:
+    each powers its own frame first (``cover.cover_power_units``).
+
+    Pure geometry: no game, stock, avail or settings file is read, nothing is written, nothing
+    is marked DNP, and a DNP mark is not read (a kept pole powers what it reaches). The same
+    input gives the same poles. Raises ValueError on a kind that is not a pole, a ``keep`` key
+    that is not one of the layout's poles, or a root it cannot find."""
+    from types import SimpleNamespace
+
+    from . import cover, material
+    kinds = tuple(dict.fromkeys((kinds,) if isinstance(kinds, str) else kinds))
+    if not kinds:
+        raise ValueError(f"poles: name a pole kind ({POLE_WORDS})")
+    rec = layout.covers.get(owner)
+    if owner in layout.insts or (rec is not None and rec.kind != "power"):
+        raise ValueError(f"poles: owner {owner} is an instance or another cover of "
+                         f"{layout.name}")
+    for k in kinds:
+        if not _is_pole(cat, k):
+            raise ValueError(f"poles: {k} is not an electric pole ({POLE_WORDS})")
+    if not owner or "/" in owner or " " in owner or owner.startswith("~"):
+        raise ValueError(f"poles: owner {owner!r} is one word")
+    if units and frame is not None:
+        raise ValueError("poles: units power their own frames; give units or frame, not both")
+    have = {k for k, e in layout.entities.items() if _is_pole(cat, e.name)}
+    if keep is None:
+        kept = set(have)
+    else:
+        kept = {getattr(k, "key", k) for k in keep}
+        if kept - have:
+            bad = sorted(kept - have, key=fkp.natural_key)
+            raise ValueError(f"poles: keep names {', '.join(bad[:4])}, not a pole of "
+                             f"{layout.name}")
+    inner, outer = _roots(layout, cat, roots)
+    kept |= set(inner)
+    aside = sorted(have - kept, key=fkp.natural_key)
+    rows = {}
+    for k, e in layout.entities.items():
+        if k in have and k not in kept:
+            continue
+        if k in kept and e.attrs.get("dnp"):
+            # the old step's trim reads DNP poles as never built; the tool reads no DNP mark
+            e = dataclasses.replace(e, attrs={a: v for a, v in e.attrs.items() if a != "dnp"})
+        rows[k] = e
+    # the cover's own poles are <owner>/p<k>, and a previous run's are laid again: an owner no
+    # row of the layout has keeps every kept pole a pole that stands
+    owners = {e.owner for e in layout.entities.values()}
+    tmp = "fk-poles"
+    while tmp in owners or tmp in layout.insts:
+        tmp += "x"
+    sub = SimpleNamespace(name=layout.name, size=layout.size, insts={}, covers={}, entities=rows)
+    if units:
+        laid, rep = cover.cover_power_units(sub, cat, list(units), pole=kinds[0], owner=tmp,
+                                            keep_out=keep_out, more=kinds[1:], roots=outer,
+                                            trim=False)
+    else:
+        laid, rep = cover.cover_power(sub, cat, pole=kinds[0], owner=tmp, keep_out=keep_out,
+                                      frame=frame, more=kinds[1:], roots=outer, trim=False)
+    used = [int(m.group(1)) for k in layout.entities
+            if (m := re.fullmatch(re.escape(owner) + r"/pole(\d+)", k))]
+    first = max(used, default=-1) + 1
+    laid = sorted(laid, key=lambda p: (float(p.y), float(p.x), p.name))
+    new = [fkp.Entity(f"{owner}/pole{first + i}", p.name, p.x, p.y, None, {})
+           for i, p in enumerate(laid)]
+    wired = ([e for k, e in sorted(rows.items()) if k in kept] + new
+             + [fkp.Entity(r.key, r.name, r.x, r.y) for r in outer])
+    nets = cover.networks(wired, cat)
+    return Poles(new=new, missed=list(rep.uncovered), bill=material.bill_of(cat, new),
+                 counts={"networks": len(nets), "kept": len(kept), "loads": rep.total,
+                         "powered": rep.covered, "bridges": rep.bridges},
+                 set_aside=aside, cover=fkp.Cover(owner, "power", dict(
+                     {"pole": kinds[0]}, **({"poles": ",".join(kinds)} if len(kinds) > 1
+                                           else {}))))
+
+
+def check(layout, cat, roots=()):
+    """The layout's own poles judged, no pole laid (``cover power --check``'s judgement as data):
+    a :class:`PowerCheck` with ``unpowered``, ``networks`` and ``splits``. ``roots`` as for
+    :func:`poles`. As that check, a DNP row is not built, so it is neither judged nor a pole."""
+    from . import cover
+    _inner, outer = _roots(layout, cat, roots)
+    nodes, loads, dark, groups = cover.power_state(layout, cat, None, outer)
+    return PowerCheck(missed=[(e.key, why) for e, why in dark],
+                      counts={"networks": len(groups), "poles": len(nodes), "loads": len(loads),
+                              "powered": len(loads) - len(dark)},
+                      splits=[[nodes[i].key for i in g] for g in groups[1:]])
+
+
+def units(flat, layout, cat):
+    """The sealed modules of ``layout`` as :func:`poles` takes them (``units=``), innermost
+    first: [(path, frame, twin)]; [] without any. ``flat``: the factory's netlist
+    (``Build.flats[factory]``)."""
+    from . import steps
+    return steps._power_units(flat, layout, cat)
