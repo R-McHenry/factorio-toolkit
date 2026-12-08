@@ -402,8 +402,14 @@ def make(name, spec):
                "inside must carry, and only the consumer ends are admitted on (C2).", "",
                "## Status", "", "See `docs/notes-corpus.md` (the bay triage): elaboration on main, "
                "the offline judge's figure on this layout, and the route step's figure.", ""]
-    with open(os.path.join(d, "README.md"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(readme))
+    tail = ""
+    old_readme = os.path.join(d, "README.md")
+    if os.path.exists(old_readme):                # sections written later by hand stay
+        text = open(old_readme, encoding="utf-8").read()
+        if "\n## What the design can make" in text:
+            tail = text[text.index("\n## What the design can make"):]
+    with open(old_readme, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(readme) + tail)
     print(f"wrote {d} ({len(files)} source files)")
 
 

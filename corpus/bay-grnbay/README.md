@@ -41,3 +41,13 @@ Driver ends are free supply in the oracle (O2); their figures are what the route
 ## Status
 
 See `docs/notes-corpus.md` (the bay triage): elaboration on main, the offline judge's figure on this layout, and the route step's figure.
+
+## What the design can make
+
+Design-bound (12-08): its 28 last machines making logistic-science-pack at full speed (the rate model,
+`rates.solve` on `rates.open_ports(flat)`, with the modules and beacons the source writes and
+unlimited inputs) make 15.025/s, against the 16.6666/s the plan asks of it (90.2%).
+No routing meets the ask. The ask stays as the plan states it (C4); the figure this design could
+carry is 15.025/s over its consumer ends, split as the asks are split. Oracle so far:
+7.37 + 7.35. Whether to lower the ask, add machines or leave the entry out is
+Rory's call.

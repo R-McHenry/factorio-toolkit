@@ -330,6 +330,25 @@ since each takes 2 game hours of windows otherwise.
 - The force: layouts sized for hands 4/12 run at `research="all"` (hands 4/12, belt stack 4).
   No corpus layout has a stack inserter, so belt stacking does not change any of them.
 
+## The 13 bay-family designs with no stated rate
+
+What each would need written, and where the plan has a figure. None is derived here (the lead,
+12-08): they become entries once a rate can sit on any end (A5) and someone states it.
+
+| Design | End(s) that need a rate | Where the plan has a figure |
+|---|---|---|
+| bay_sulfbay, sulfmod | `out` (sulfur) | `mega_calc.py 1000 --plan`, hub traffic: sulfur 6.7/s (MEGABASE-PLAN section 1 rounds it to "sulfur 7"); `bays/sulfbay.json` note: 14.4/s measured alone |
+| bay_acidbay, acidmod | `out` (sulfuric-acid-barrel) | `mega_calc.py`, hub traffic: sulfuric-acid barrels 3.2/s; note: 3.1/s measured alone |
+| bay_oilbay, oilmod | `out`, a two-item port (petroleum-gas-barrel, lubricant-barrel) | `mega_calc.py`, hub traffic: petroleum-gas barrels 30.9/s, lubricant barrels 0.9/s (the plan's barrels "31 full"); note: 5.1 and 0.47/s measured for two OilMods. Needs the two-item end form; oilmod also has no lab layout |
+| bay_plasbay, plasmod | `plastic` (plastic-bar) | none: "kept in the hub's storage" for switching; note "~12 plastic/s per chain" |
+| bay_redcbay, (redmod is an entry) | `r_a`, `r_b` (advanced-circuit) | none: key material kept in storage; note "~6.9/s each" |
+| bay_steelbay, steelmod | `st_out`, a two-item port (steel-plate, iron-plate tap) | none; note "~5/s each" |
+| bay_grncbay, grncmod | `g_a`, `g_b` in the mod; the bay's `out` is a two-item port (electronic-circuit, copper-plate tap) | none; no figure in the note |
+
+The input ports of each follow from the output figure through `fkcore.plan.plan`, as for the other
+bays. Three outputs have a plan figure (sulfur, acid barrels, the two oil barrels); four have only
+a note's estimate or measurement, which C4 does not let the corpus use as an intent.
+
 ## SPEC ambiguities met
 
 1. **What an end is, by kind.** A chest is one end named by its instance; its netlist key is
