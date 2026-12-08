@@ -510,3 +510,56 @@ The router branch (`claude/router50-finish`) is not on main, so A8 and the stop/
   `fk diff` is in the command table only); that `hands` and `tier` minimize size to the ask
   table.
 - `agent/docs/START.md` and `BUILDING.md`: no mention of the judge or the ask table.
+
+## A port's figure on the lanes the belts carry it (12-08, 8a6143f)
+
+The ask table used to offer a port driver row with no pinned lane in equal parts over both lanes
+(`_ask_run`, `r.rate / len(at)`). Now `steps._port_lanes` runs the whole table once with no
+capacities and without the ports of a crossing (a port key that is one net's consumer row and the
+next net's driver row): the items cross those ports on the lanes the belts, side-loads and hands
+upstream put them on, and each such driver row on two lanes takes that share. A port the solve
+sends nothing over (an outer port, fed from outside the layout, `pmchain/cu_in`) keeps the equal
+parts. `judge` and `table_required` (so `hands` and `tier`) both use it.
+
+On chain-pmchain's round 1 route: 73 of 84 port driver rows on two lanes get a share from the
+belts; plates and circuits cross on L (1.0), modules on R, ore and coal from the outer ports stay
+0.5/0.5, plastic 0.55/0.45.
+
+**chain-pmchain** (`corpus.py route chain-pmchain --all-rounds --oracle`):
+
+| Round | Before (9341a29) | After |
+|---|---|---|
+| 1 (minimize, yellow) | 0.59 (oracle 0.59) | 0.59 (oracle 0.59); `cua/0/p`, `cua/1/p` now read short at 7.5/s, as the game carries |
+| 2 (red allowed) | 0.59 (0.59), 66 red | 0.76 (0.76), 96 red |
+| 3 (blue allowed) | 0.59 (0.59) | 0.76 (0.76), 96 red |
+| 4 (maximize) | 0.76 (0.75) | 0.76 (0.75) |
+
+`judge_vs_oracle.py --json` on the round 1 layout: every end within 5% (pm 0.587 against the
+game's 0.583); it grades with the corpus's port model, which already carried the plates on L, so
+it is the game's figures it gives here, not a check of the table. It reports no belt tiles for a
+design whose ends are ports.
+
+**Golden** (taken again): 6 of 54 cases moved, one `.fkp` (`example:gleba-flux`: hands and
+stock). Verdicts: `plastic-cell` complete -> 2 unresolved (`line/0/p_out` puts 7.5/s of 8/s on
+one yellow lane), `bench:furnace_column` 1 -> 4 unresolved, `belt-switch` 2 -> 21, `red-chain`
+18 -> 23 (the furnace columns of copper and iron on one yellow lane, as pmchain);
+`beacon-cells` and `gleba-flux` the same counts with lower figures in the reasons. Every case is
+built with `tier minimize --allow yellow`, so these are the single-lane overloads that setting
+leaves; the judge classes them `unresolved`, not `limited by setting` (it is not told the tier
+setting).
+
+**The stored corpus layouts** (`judge_corpus.py`, the table judge against the oracle's records):
+oracle gaps unchanged on all 32. Unresolved nets 71 -> 88: `bay-ldsbay` 8 -> 22 (furnace column
+lanes on express belts asked 22.8/s against a lane's 22.5/s), `chain-puchain` 4 -> 9, `bay-pubay`
+6 -> 8; fewer in `bay-blubay` 12 -> 10, `chain-bluchain` 6 -> 5, `mod-engmod` 3 -> 2.
+
+**Corpus baseline** (`corpus.py baseline --jobs 4`, this tree against a clean copy of main
+9341a29): 30 of 32 entries identical in passing round, offline judge and oracle; `bay-redbay` and
+`chain-redchain` pass at round 2 (were round 4), oracle met at both. Oracle met 17 of 32 before
+and after; 19 of 32 pass at some round before and after. pmchain passes at no round, so the table
+shows its round 4 (0.76, oracle 0.75) both times; its rounds 1 to 3 are above.
+
+**Suite** (`fullsuite.py`, 8 processes): 234 modules, 2939 tests, red exactly the 14 known ones.
+New: `tests.test_judge.PortLanes` (3 tests, SPEC J1 C5, on pmchain's stored layout: the plates'
+share is L, the outer ore port keeps halves, the layout with every belt yellow reads `cua/0/p` at
+7.5/s and short).
