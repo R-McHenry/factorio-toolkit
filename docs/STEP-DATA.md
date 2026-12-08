@@ -317,6 +317,31 @@ It returns the step's result.
 - **`fk build` still runs `flow.run`.** Nothing on the command line runs a `.py` build yet;
   `python -m fkcore.default_build GAME` does.
 
+### Patches (SPEC B14, B15), since 12-08
+
+`b.after(step, fn, target=None, *, module, at, kind, name)` registers a patch: `fn(piece)` runs
+after every run of `step` (one of `script.PATCH_AFTER`: place, route, hands, tier, cover_power,
+cover_robots), on every build, a saved step included.
+
+- **Target** (`script.Target(module, at, kind)`): the module (`main`, `main/belts`), the piece's
+  position less the module's origin, and the catalog kind or entity name expected there. The
+  target moves with its module.
+- **Piece**: `entity` (a copy of the row), `factory`, `layout`, `origin`, `step`, `result`,
+  `build`; `piece.set(**attrs)` re-sets the piece, `piece.replace(name=...)` puts another entity
+  on its tile; the function may return an `fkp.Entity` to stand there.
+- **A miss** (nothing at the target, another kind, no such module, a step that never ran) is a
+  `patch` finding by the patch's name on every build, in the step's report and the build's
+  findings; the function is not called. `stop_on=("patch",)` stops on it.
+- **The mark**: the row a patch set carries `patch=<name>` in the `.fkp` (`script.PATCH_ATTR`).
+  It is in the row because the committed layout travels and `out/` is scratch. The patch finds
+  its own piece again by the mark whatever kind it now is; another patch does not take it.
+- **Not built (S7):** the router does not read a marked row as a seed of its net. A net routed
+  again is laid anew and the patch sets its piece afterwards, or misses where the new route
+  goes another way. `tests.test_patches.DesignersPieceTest.
+  test_a_net_routed_again_goes_through_the_patched_piece` is the expected failure that says
+  what `flow.s_route` must do.
+- Patches are a script's; a `.fkb` has no word for one.
+
 ### Saved steps (SPEC B17, `fkcore/stepstore.py`)
 
 With `resume=True` (off by default) a step's result is saved as the step returns, under
