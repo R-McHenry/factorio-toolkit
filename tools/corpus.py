@@ -647,11 +647,11 @@ def load_oracle():
 def window(e, ticks=None, warm=None):
     """(ticks, warm) of an entry's measurement: counting whole items, a window of T s resolves
     1/T items/s, so the window is long enough that 1% of the smallest consumer ask is one item
-    (at least 180 s); warm 120 s for chests and belts, 600 s where machines must fill."""
+    (at least 180 s); warm 120 s for chests and belts, 2400 s where machines must fill (the smelter stack measured short after 600 s and at its asks after 2400 s)."""
     asks = [a["rate"] for a in e.consumers().values() if a.get("rate")]
     secs = max(180, math.ceil(100 / min(asks))) if asks else 180
     machines = bool(e.build.get("force")) or bool(e.asks.get("internal"))
-    return (ticks or secs * 60), (warm if warm is not None else (600 if machines else 120) * 60)
+    return (ticks or secs * 60), (warm if warm is not None else (2400 if machines else 120) * 60)
 
 
 def oracle_asks(e):
@@ -753,7 +753,12 @@ def cmd_admit(es, ticks, warm):
         print("oracle not on this branch: fkcore.oracle does not import (merge claude/oracle "
               "first); nothing measured")
         return 2
-    n = sum(bool(admit_one(e, oracle, ticks, warm)) for e in es)
+    n = 0
+    for e in es:
+        try:
+            n += bool(admit_one(e, oracle, ticks, warm))
+        except Exception as exc:          # noqa: BLE001 - a row, the run goes on
+            print(f"-- {e.name}: not measured: {type(exc).__name__}: {str(exc)[:300]}")
     print(f"{len(es)} entries, {n} admitted")
     return 0
 
