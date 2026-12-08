@@ -1769,6 +1769,75 @@ def table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
     return lg, dataclasses.replace(first, required=need, required_edge=edge)
 
 
+def _boxed_in(flat, layout, cat, name):
+    """SPEC J3 (5.0.1, fuzz z3_43): why net ``name`` cannot be routed by the design's own
+    placement, or "". A hand works a holder from a tile beside it (or one further, a long
+    hand) and puts on or takes from the tile across: a pair of the net's ends is joined only by
+    a hand from one into the other, or by a belt both reach from a tile no placed entity holds
+    and that lies in the factory's frame (nothing is built left of or above its corner, 0,0;
+    room is assumed past its other edges, so the claim never rests on the router's margin).
+    A pair the net owes (each driver every consumer; an ``any`` net, each end some end of the
+    other side) with neither proves the net design-bound. Ends inside a sealed unit are not
+    looked at."""
+    net = flat.nets.get(name)
+    if net is None or getattr(net, "mode", None) == "balance":
+        return ""
+    occ = {}
+    for k, e in layout.entities.items():
+        if not k.startswith("~"):
+            for t in fkp.tiles_of(cat, e):
+                occ[t] = k
+    seen = {}
+
+    def ways(k):
+        # (a free tile a hand can put on or take from, {holders a hand reaches straight})
+        if k not in seen:
+            e = layout.entities.get(k)
+            if e is None or any(k.startswith(p + "/") for p in flat.sealed):
+                seen[k] = None
+                return None
+            mine = set(fkp.tiles_of(cat, e))
+            free, direct = False, set()
+            for (x, y) in mine:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    for r in (1, 2):
+                        h = (x + dx * r, y + dy * r)
+                        f = (h[0] + dx * r, h[1] + dy * r)
+                        if h in mine or h in occ or min(h) < 0 or f in mine or min(f) < 0:
+                            continue
+                        if f in occ:
+                            direct.add(occ[f])
+                        else:
+                            free = True
+            seen[k] = (free, direct)
+        return seen[k]
+
+    drivers = list(dict.fromkeys(k for k, _i in net.drivers))
+    consumers = list(dict.fromkeys(k for k, _i in net.consumers))
+
+    def joined(d, c):
+        wd, wc = ways(d), ways(c)
+        if wd is None or wc is None:
+            return True
+        return (wd[0] and wc[0]) or c in wd[1]
+    if getattr(net, "any", False):
+        apart = [d for d in drivers if not any(joined(d, c) for c in consumers)] + \
+            [c for c in consumers if not any(joined(d, c) for d in drivers)]
+        pairs = [(k, None) for k in apart]
+    else:
+        pairs = [(d, c) for d in drivers for c in consumers if d != c and not joined(d, c)]
+    if not pairs:
+        return ""
+    shut = sorted({k for pr in pairs for k in pr if k is not None and not ways(k)[0]})
+    if not shut:
+        return ""
+    d, c = pairs[0]
+    what = f"{d} to {c}" if c is not None else d
+    return (f"boxed in by its placement: {', '.join(shut)} has no tile beside it from which a "
+            f"hand reaches a belt (the placed machines and the frame's edge at 0,0 close it in), "
+            f"so nothing joins {what}")
+
+
 def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=None) -> Judged:
     """One factory's routes graded (SPEC part 6): the one judge.
 
@@ -1883,7 +1952,12 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
         graded = sum(1 for r in table.of(name) if r.role == "consumer" and r.rate is not None)
         nr = rep.nets.get(name)
         status, cls, why = "complete", None, ""
-        if name in failed or nr is None or not nr.connected:
+        boxed = _boxed_in(flat, layout, cat, name) \
+            if name in failed or nr is None or not nr.connected else ""
+        if boxed:
+            # SPEC J3: the design's placement proves it (5.0.1, fuzz z3_43)
+            status, cls, why = "short", "design-bound", boxed
+        elif name in failed or nr is None or not nr.connected:
             status = "not-routed"
             why = failed.get(name) or ("no route" if nr is None or not nr.reached else
                                        f"{nr.reached} of {nr.pairs} driver-consumer pairs "
