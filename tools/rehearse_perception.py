@@ -47,13 +47,13 @@ def main():
         with srv.rcon() as r:
             setup_v1.run(r)
         new_run.make(RUN, local=env, player="claude")
-        fk("build")
+        fk("build", "--wait")
         game = os.path.join(RUN, "game")
         for name in ("smelting.fk", "red.fk"):
             shutil.copy(os.path.join(ROOT, "agent", "docs", "examples", name), os.path.join(game, name))
         with open(os.path.join(game, "nauvis.surface"), "a", encoding="utf-8") as fh:
             fh.write("\nplace smelting = smelting plot 30,-40 26x26\nplace red = red plot 60,-40 30x30\n")
-        text = fk("build")
+        text = fk("build", "--wait")
         with open(os.path.join(game, "out", "report_bom.txt"), encoding="utf-8") as fh:
             OUT.append("== out/report_bom.txt\n" + fh.read())
         time.sleep(20)                         # the robots take what the network holds

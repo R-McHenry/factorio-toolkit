@@ -94,7 +94,7 @@ def main(argv):
             REPORT["terrain_text"] = text
             note("terrain", exit=code, lines=[l for l in text.splitlines() if l.startswith(("terrain", "  "))][:6])
 
-            code, text, s = fk("build")
+            code, text, s = fk("build", "--wait")
             REPORT["build1_text"] = text
             apply_txt = open(os.path.join(RUN, "game", "out", "apply.txt"), encoding="utf-8").read()
             note("build plant", exit=code, seconds=round(s, 1), apply=apply_txt.splitlines()[1:3])
@@ -125,9 +125,13 @@ def main(argv):
                         os.path.join(RUN, "game", "gears.fk"))
             # inside the kit roboport's logistic square (8,8 +- 25: x and y from -17 to 33); at
             # 30,-20 (rehearsal 2) the requester stood outside every logistic network
-            with open(os.path.join(RUN, "game", "nauvis.surface"), "a", encoding="utf-8") as fh:
-                fh.write(f"\nplace gears = gears plot {GEARS_AT}\n")
-            code, text, s = fk("build")
+            # as START.md says (3.1: a surface's place lines are not read while a design is
+            # present): imported into the world plot, which starts at map -1000,-1000
+            (mx, my), size = (int(v) for v in GEARS_AT.split()[0].split(",")), GEARS_AT.split()[1]
+            with open(os.path.join(RUN, "game", "world.fk"), "a", encoding="utf-8") as fh:
+                fh.write(f'\nimport Gears from "gears.fk"\n'
+                         f"gears = Gears @({mx + 1000}, {my + 1000}) size {size}\n")
+            code, text, s = fk("build", "--wait")
             REPORT["build2_text"] = text
             apply_txt = open(os.path.join(RUN, "game", "out", "apply.txt"), encoding="utf-8").read()
             note("build gears", exit=code, seconds=round(s, 1), apply=apply_txt.splitlines()[1:3])
