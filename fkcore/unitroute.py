@@ -1274,8 +1274,12 @@ def tighten(state, order, route, progress=None, can_ride=None, ends_of=None):
             break
 
 
-#: ``give_way``: passes at most, and the most nets one try takes up
-YIELD_PASSES, YIELD_GROUP = 3, 4
+#: ``give_way``: passes at most, and the most nets one try takes up. Two (router-tune, 12-08,
+#: was four): a try lays its whole group again, and the tries of three and four nets were most
+#: of the pass's seconds and rarely kept. Measured: fuzz 190 designs 333 -> 287 s (2 worse, 2
+#: better, nets at zero 143 -> 137); corpus route-only 1,297 -> 1,211 s with every entry at the
+#: same round and shortfall (three: 6% and 2%)
+YIELD_PASSES, YIELD_GROUP = 3, 2
 
 
 def give_way(state, order, route, ends_of, progress=None):
