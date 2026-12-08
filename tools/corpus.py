@@ -41,6 +41,7 @@ import datetime
 import hashlib
 import inspect
 import json
+import math
 import os
 import subprocess
 import sys
@@ -553,13 +554,18 @@ def cmd_judge(es):
         except Exception as exc:             # noqa: BLE001
             print(f"-- {e.name}: {type(exc).__name__}: {exc}")
             continue
-        adm = e.admitted
+        adm = e.admitted or e.json("oracle-last.json")
+        if adm and adm.get("layout_sha256") != sha256(e.path("layout.fkp")):
+            adm = None                    # measured on another layout
         if not adm:
             n_ok += print_rows(e, rows, label="judged")
             continue
         got = {d["end"]: d["got"] for d in map(oracle_row, adm.get("rows", []))}
-        print(f"-- {e.name}: judge against the oracle (C5, {ORACLE_TOL:.0%})")
+        print(f"-- {e.name}: judge against the oracle (C5, {ORACLE_TOL:.0%}; "
+              f"{'admitted' if e.admitted else 'last measurement, not admitted'})")
         for end, role, item, asked, j in rows:
+            if role != "consumer":
+                continue
             o = got.get(end)
             gap = None if (o is None or j is None) else abs(j - o) / max(o, 1e-9)
             flag = "" if gap is None else ("GAP" if gap > ORACLE_TOL else "ok")
@@ -638,28 +644,106 @@ def load_oracle():
     return oracle
 
 
-def admit_one(e, oracle, ticks, warm, now=None):
+def window(e, ticks=None, warm=None):
+    """(ticks, warm) of an entry's measurement: counting whole items, a window of T s resolves
+    1/T items/s, so the window is long enough that 1% of the smallest consumer ask is one item
+    (at least 180 s); warm 120 s for chests and belts, 600 s where machines must fill."""
+    asks = [a["rate"] for a in e.consumers().values() if a.get("rate")]
+    secs = max(180, math.ceil(100 / min(asks))) if asks else 180
+    machines = bool(e.build.get("force")) or bool(e.asks.get("internal"))
+    return (ticks or secs * 60), (warm if warm is not None else (600 if machines else 120) * 60)
+
+
+def oracle_asks(e):
+    """asks.json's ends as the oracle takes them: {end: items/s} (None: intermittent)."""
+    return {end: (None if a.get("intermittent") else a.get("rate")) for end, a in e.ends.items()}
+
+
+def _named(rows, m):
+    """The oracle's rows with each end under the name asks.json uses: a chest end by its
+    instance when the oracle names it by its entity key."""
+    ends = getattr(m, "ends", {}) or {}
+    out = []
+    for r in rows:
+        d = oracle_row(r)
+        e = ends.get(d["end"])
+        inst = getattr(e, "inst", "") if e is not None else ""
+        d["oracle_end"] = d["end"]
+        if inst and "/" in d["end"] and d["end"].split("/", 1)[0] == inst:
+            d["end"] = inst
+        out.append(d)
+    return out
+
+
+def meter_stated(o, p, e):
+    """A driver whose rate the source states (``"stated": true``) is metered in at that rate
+    (``supply(p, end, rate=)``); a derived one keeps ``feed``'s free supply. -> [ends metered]."""
+    ends = getattr(p, "ends", {}) or {}
+    done = []
+    for end, a in e.drivers().items():
+        if not a.get("stated") or a.get("rate") is None or not hasattr(o, "supply"):
+            continue
+        name = end if end in ends else next(
+            (n for n, x in ends.items() if getattr(x, "inst", "") == end), end)
+        o.supply(p, name, rate=a["rate"])
+        done.append(end)
+    return done
+
+
+def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None):
     """Place, feed, measure, compare; write admitted.json on a pass. -> passed."""
     if not e.has("layout.fkp"):
         print(f"-- {e.name}: no layout.fkp")
         return False
-    ends = e.ends
+    ticks, warm = window(e, ticks, warm)
     lay_path = e.path("layout.fkp")
-    with oracle.Oracle(name=f"corpus-{e.name}") as o:
-        p = o.place(lay_path, at=(0, 0))
-        o.feed(p, asks=ends)
-        rows = [oracle_row(r) for r in o.measure(p, ticks, asks=ends, warm=warm)]
-        version = getattr(o, "version", "")
-    table, passed = compare(rows, ends)
+    asks = oracle_asks(e)
+    flat = None
+    if any("/" in end for end in asks):          # port ends: the oracle names them with the Flat
+        try:
+            from fkcore import fkp
+            from fkcore.catalog import Catalog
+            flat = elaborate(e, cat or Catalog.load(), layout=fkp.load(lay_path))
+        except Exception:            # noqa: BLE001 - chest ends need no Flat
+            flat = None
+    research = "all" if e.build.get("force") else "none"
+    try:
+        o_ctx = oracle.Oracle(name=f"corpus-{e.name}", research=research)
+    except TypeError:
+        o_ctx = oracle.Oracle(name=f"corpus-{e.name}")
+    with o_ctx as o:
+        p = o.place(lay_path, at=(0, 0), flat=flat)
+        o.feed(p, asks=asks)
+        metered = meter_stated(o, p, e)
+        m = o.measure(p, ticks, asks=asks, warm=warm)
+        version = getattr(m, "version", None) or getattr(o, "version", "")
+        hands = getattr(o, "hands", None)
+    rows = _named(list(m), m)
+    table, passed = compare(rows, e.ends)
     print_compare(e.name, table, passed)
+    for d in rows:
+        a = e.ends.get(d["end"], {})
+        if a.get("role") == "driver":
+            print(f"  {d['end']:<16} driver  {str(d.get('item')):<18} rate {_fmt(a.get('rate')):>7} "
+                  f"put on {_fmt(d.get('got')):>7}  {'stated' if a.get('stated') else 'derived'}")
+    print(f"  window {ticks} ticks after {warm} warm, Factorio {version}, research {research}, "
+          f"{len(metered)} stated drivers metered")
+    last = {"rows": rows, "ticks": ticks, "warm": warm, "factorio": version,
+            "research": research, "metered_drivers": metered, "passed": passed,
+            "layout_sha256": sha256(lay_path),
+            "date": now or datetime.datetime.now().isoformat(timespec="seconds")}
+    with open(e.path("oracle-last.json"), "w", encoding="utf-8") as fh:
+        json.dump(last, fh, indent=1, default=str)
     if passed:
-        rec = {"rows": rows, "ticks": ticks, "warm": warm,
-               "factorio": version, "layout_sha256": sha256(lay_path),
-               "asks_sha256": sha256(e.path("asks.json")),
+        rec = {"rows": rows, "ticks": ticks, "warm": warm, "window_s": ticks / 60,
+               "factorio": version, "research": research, "metered_drivers": metered,
+               "capped_sinks": True,
+               "hands": list(hands) if isinstance(hands, (list, tuple)) else hands,
+               "layout_sha256": sha256(lay_path), "asks_sha256": sha256(e.path("asks.json")),
                "date": now or datetime.datetime.now().isoformat(timespec="seconds"),
                "toolkit": toolkit_id()}
         with open(e.path("admitted.json"), "w", encoding="utf-8", newline="\n") as fh:
-            json.dump(rec, fh, indent=1)
+            json.dump(rec, fh, indent=1, default=str)
             fh.write("\n")
     return passed
 
@@ -863,8 +947,8 @@ def main(argv=None):
     p.add_argument("name", nargs="?", default="all")
     p = sub.add_parser("admit")
     p.add_argument("name", nargs="?", default="all")
-    p.add_argument("--ticks", type=int, default=36000)
-    p.add_argument("--warm", type=int, default=7200)
+    p.add_argument("--ticks", type=int, default=None, help="default: by the smallest ask")
+    p.add_argument("--warm", type=int, default=None)
     p = sub.add_parser("check")
     p.add_argument("name", nargs="?", default="all")
     p = sub.add_parser("make", help="write generated entries (hourglass)")

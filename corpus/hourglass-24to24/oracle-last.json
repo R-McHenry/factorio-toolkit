@@ -1,0 +1,421 @@
+{
+ "rows": [
+  {
+   "end": "c0",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 1.0,
+   "connected": true,
+   "oracle_end": "c0/c0"
+  },
+  {
+   "end": "c1",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c1/c0"
+  },
+  {
+   "end": "c2",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c2/c0"
+  },
+  {
+   "end": "c3",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c3/c0"
+  },
+  {
+   "end": "c4",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c4/c0"
+  },
+  {
+   "end": "c5",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0166666666666666,
+   "connected": true,
+   "oracle_end": "c5/c0"
+  },
+  {
+   "end": "c6",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c6/c0"
+  },
+  {
+   "end": "c7",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c7/c0"
+  },
+  {
+   "end": "c8",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c8/c0"
+  },
+  {
+   "end": "c9",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c9/c0"
+  },
+  {
+   "end": "c10",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c10/c0"
+  },
+  {
+   "end": "c11",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c11/c0"
+  },
+  {
+   "end": "c12",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0166666666666666,
+   "connected": true,
+   "oracle_end": "c12/c0"
+  },
+  {
+   "end": "c13",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c13/c0"
+  },
+  {
+   "end": "c14",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c14/c0"
+  },
+  {
+   "end": "c15",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c15/c0"
+  },
+  {
+   "end": "c16",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c16/c0"
+  },
+  {
+   "end": "c17",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c17/c0"
+  },
+  {
+   "end": "c18",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c18/c0"
+  },
+  {
+   "end": "c19",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c19/c0"
+  },
+  {
+   "end": "c20",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c20/c0"
+  },
+  {
+   "end": "c21",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c21/c0"
+  },
+  {
+   "end": "c22",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": true,
+   "oracle_end": "c22/c0"
+  },
+  {
+   "end": "c23",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 1.1777777777777778,
+   "connected": true,
+   "oracle_end": "c23/c0"
+  },
+  {
+   "end": "p0",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p0/c0"
+  },
+  {
+   "end": "p1",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p1/c0"
+  },
+  {
+   "end": "p2",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p2/c0"
+  },
+  {
+   "end": "p3",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p3/c0"
+  },
+  {
+   "end": "p4",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p4/c0"
+  },
+  {
+   "end": "p5",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p5/c0"
+  },
+  {
+   "end": "p6",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p6/c0"
+  },
+  {
+   "end": "p7",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p7/c0"
+  },
+  {
+   "end": "p8",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p8/c0"
+  },
+  {
+   "end": "p9",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 1.538888888888889,
+   "connected": null,
+   "oracle_end": "p9/c0"
+  },
+  {
+   "end": "p10",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 1.538888888888889,
+   "connected": null,
+   "oracle_end": "p10/c0"
+  },
+  {
+   "end": "p11",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p11/c0"
+  },
+  {
+   "end": "p12",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p12/c0"
+  },
+  {
+   "end": "p13",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p13/c0"
+  },
+  {
+   "end": "p14",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p14/c0"
+  },
+  {
+   "end": "p15",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p15/c0"
+  },
+  {
+   "end": "p16",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p16/c0"
+  },
+  {
+   "end": "p17",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p17/c0"
+  },
+  {
+   "end": "p18",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p18/c0"
+  },
+  {
+   "end": "p19",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p19/c0"
+  },
+  {
+   "end": "p20",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p20/c0"
+  },
+  {
+   "end": "p21",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p21/c0"
+  },
+  {
+   "end": "p22",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p22/c0"
+  },
+  {
+   "end": "p23",
+   "item": "iron-plate",
+   "asked": 2.0,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "p23/c0"
+  }
+ ],
+ "ticks": 10800,
+ "warm": 7200,
+ "factorio": "2.1.26",
+ "research": "none",
+ "metered_drivers": [
+  "p0",
+  "p1",
+  "p2",
+  "p3",
+  "p4",
+  "p5",
+  "p6",
+  "p7",
+  "p8",
+  "p9",
+  "p10",
+  "p11",
+  "p12",
+  "p13",
+  "p14",
+  "p15",
+  "p16",
+  "p17",
+  "p18",
+  "p19",
+  "p20",
+  "p21",
+  "p22",
+  "p23"
+ ],
+ "passed": false,
+ "layout_sha256": "72142729042c470020bb251c8918e9f94b8abb26576a40201601b014626e6495",
+ "date": "2026-12-07T23:16:26"
+}

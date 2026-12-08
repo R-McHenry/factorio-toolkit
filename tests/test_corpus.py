@@ -97,8 +97,8 @@ class _FakeOracle:
         class Oracle:
             version = "2.1.99-fake"
 
-            def __init__(self, name):
-                self.name = name
+            def __init__(self, name, research="none"):
+                self.name, self.research = name, research
 
             def __enter__(self):
                 return self
@@ -106,7 +106,7 @@ class _FakeOracle:
             def __exit__(self, *exc):
                 return False
 
-            def place(self, layout, at=(0, 0)):
+            def place(self, layout, at=(0, 0), flat=None):
                 fake.calls.append(("place", os.path.basename(str(layout)), at))
                 return "p"
 
@@ -116,14 +116,10 @@ class _FakeOracle:
             def measure(self, p, ticks, asks=None, warm=0):
                 fake.calls.append(("measure", ticks, warm))
                 rows = []
-                for end, a in sorted(asks.items()):
-                    if a["role"] != "consumer" or end not in fake.got:
-                        continue
-                    if a.get("intermittent"):
-                        rows.append((end, a["item"], None, fake.got[end],
-                                     fake.connected.get(end, True)))
-                    else:
-                        rows.append((end, a["item"], a["rate"], fake.got[end]))
+                for end in sorted(fake.got):
+                    rate = (asks or {}).get(end)
+                    rows.append((end, "iron-plate", rate, fake.got[end],
+                                 fake.connected.get(end, fake.got[end] > 0), rate is None))
                 return rows
 
         return type("oracle", (), {"Oracle": Oracle})
