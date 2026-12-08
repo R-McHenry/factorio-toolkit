@@ -1,6 +1,10 @@
 """2.1.33 (lab FRICTION 20): a captured wire between two Literals cut from one file is laid again
 when both stand as the capture did. The demo's green wire from the petroleum chest to the hub
-sorter's combinator crossed the E1/E2 cut, and the hub train made 141 visits without unloading."""
+sorter's combinator crossed the E1/E2 cut, and the hub train made 141 visits without unloading.
+
+Since 3.0.1 (origins, not edges: ``fkcore.literal``) ``@(x, y)`` puts the file's own (0, 0) at
+(x, y), whatever the box: two Literals cut from one capture stand as captured at the same
+``@(x, y)``, not with the second moved by its box's corner as 2.1.33 placed them."""
 import os
 import shutil
 import tempfile
@@ -38,7 +42,7 @@ class CutWireTest(unittest.TestCase):
         return circuits.lay(flat, lay, CAT)
 
     def test_lined_up_the_wire_comes_back(self):
-        out, lines, checks = self.lay("(13, 10)")
+        out, lines, checks = self.lay("(10, 10)")
         cut = [(w.colour, w.a, w.b) for w in out.wires if w.net.startswith("cut/")]
         self.assertEqual(cut, [("green", "a/iron-chest0", "b/arithmetic-combinator0.in")])
         self.assertIn("wire cut/cap.txt: 1 captured wire across Literal cuts, laid as the capture "

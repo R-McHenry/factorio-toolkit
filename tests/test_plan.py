@@ -299,9 +299,13 @@ class CommandTest(unittest.TestCase):
 
     def test_the_player_hears_of_it(self):
         toolkit = read("agent", "docs", "TOOLKIT.md")
-        self.assertIn("## How many machines and drills for a rate", toolkit)
-        self.assertIn("fk plan chemical-science-pack --machines 15", toolkit)
+        # the 3.1 reference: the section became a row of the commands table, and the worked
+        # --machines line is the brief's
+        row = next(ln for ln in toolkit.splitlines() if ln.startswith("| `fk plan ITEM RATE"))
+        self.assertIn("--machines N", row)
+        self.assertIn("the machines, furnaces and drills a rate takes, down to the ore", row)
         brief = read("agent", "prompts", "core-v1.md")
+        self.assertIn("fk plan chemical-science-pack --machines 15", brief)
         unstuck = brief.split("## Ways to get unstuck", 1)[1].split("\n## ", 1)[0]
         self.assertTrue(re.search(r"`fk plan [^`]+`", unstuck), unstuck)
 

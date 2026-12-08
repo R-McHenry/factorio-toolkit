@@ -1,0 +1,345 @@
+# Step data: what each build step takes and gives
+
+`fkcore/steps.py` holds a build's steps as functions (SPEC B7, B8, B16). This page writes down each
+step's inputs and outputs field by field, says which are stable and which are internal, and lists
+the shapes that are awkward to hold as data. It describes the tree as it stands on
+`claude/spec-steps`; where the code falls short of SPEC.md the gap is named.
+
+Every result has `lines` (the step's report, as `out/<step>.txt` has always had it; a printer's
+input, read back by nothing) and `checks` (the findings: `elaborate.Check(code, where, msg, line)`).
+Neither is repeated below.
+
+**Stable** means a caller (a build script, a judge, a test) may depend on it. **Internal** means the
+object is passed through as the toolkit made it and its fields are not promised.
+
+## Values that go between steps
+
+| Value | Type | Stable | Notes |
+|---|---|---|---|
+| `Module` | `steps.Module(factory, module, path, place)` | yes | one factory of the build; `place` is its `surface.Place` or None |
+| catalog | `catalog.Catalog` | internal | prototypes, recipes, the force's availability overlay |
+| netlist | `elaborate.Flat` | internal object, stable names | `machines` {key: FlatMachine}, `nets` {name: FlatNet with `drivers`/`consumers` [(end key, item)]}, `ports` {`<inst>/<port>`: PortInst}. The keys are the ends' names |
+| layout | `fkp.Layout` | yes: it is the `.fkp` file | `entities` {key: Entity}; a step returns new layouts and leaves the ones given as they were |
+| committed layouts | {factory: `fkp.Layout`} (`previous`) | yes | what the last build wrote; None or {} is a fresh build (U1) |
+| terrain | `terrain.Terrain` or None (`ground`) | internal | water, cliffs, ore |
+| surface | `surface.SurfaceFile` | internal | plots, claims, power grid, domains |
+| force | `steps.Force(hand, bulk_hand, belt_stack, note)` | yes, not yet wired | see "The force's hands" |
+| ask table | `steps.AskTable` | yes | see `asks` |
+
+## The steps
+
+A build is a Python script that calls these in order through a `Build` (`fkcore/script.py`; the
+default one is `fkcore/default_build.py`). "A build as a script" below says what the runner adds.
+
+### read_surface(root, name, *, fresh=False) -> SurfaceRead
+
+- Reads `<root>/<name>.surface` and each placed module's committed `<module>.fkp`.
+- Out: `surface` (`surface.SurfaceFile`, internal); `modules` ([Module], the plots not retired);
+  `previous` {factory: Layout}, {} when `fresh`.
+- Findings: `design`. Raises what `surface.load` raises for a file that does not parse.
+
+### read_terrain(root, name="none", cat=None, *, reach=False, surface=None) -> Ground
+
+- Reads `<root>/<name>.terrain.json`; `none` is a paper surface.
+- Out: `terrain` (`terrain.Terrain` or None), `blocked` (its blocked tiles).
+- Findings: `no-terrain` (no file, another surface's terrain, a plot outside its area, `reach`
+  with no roboports read).
+
+### report_rates(flats, cat, *, models, layouts, surface, sizing, force, again) -> Rates
+
+- Out: `models` {factory: rates model}; `routed` {factory: routed rates} for each factory with a
+  layout; `made`, `routed_made` {item: items/s}.
+- `force` (`steps.Force`) is needed once a layout is given: a `StepError` without it.
+- `again`: a second report of one build finds only what is new.
+- Findings: `rate-not-met`, `short-feed`, `feed-rides-on`, `target-not-met`, `too-thin` and the
+  routed model's own.
+
+### report_bom(layouts, flats, cat, *, composed, stock, stock_name) -> Bom
+
+- Out: `need` {prototype: count}, `unmade` [items nothing built in the design makes].
+- Findings: `short-stock`. The live bill (`report_bom --stock live`) reads a game and stays in
+  `fkcore.flow`.
+
+
+### elaborate(modules, cat, previous=None, sized=True) -> Netlist
+
+- In: the modules; the catalog; the committed layouts (their `sized` header gives an `n=auto` row
+  the count it was last sized at when `sized`).
+- Out: `flats` {factory: Flat}; `failed`, the factory whose source did not elaborate, or None.
+- Findings: every check the netlist carries (`flat.checks`, prefixed with the factory), `size`
+  (an `n=auto` row and no size step), `malformed` (the source does not parse or elaborate).
+- A source that does not elaborate is a `malformed` finding and `failed`; the factories after it
+  are not read. Nothing is raised. `fkcore.flow` stops the build there because `malformed` is in
+  the default `stop_on`.
+
+### size(flats, modules, cat, previous=None, surface=None, ground=None, payback=0.0) -> Sized
+
+- Out: `flats` with the sized factories replaced; `sizing`, the `size.Sizing` (internal) or None.
+- Findings: the sizing's own (`size`, `choice`, ...).
+
+### asks(flat, cat) -> AskTable
+
+One factory's table (SPEC A3). Not a step of today's `.fkb` scripts: nothing in a build calls it yet.
+
+`AskRow`, one per end, net and item:
+
+| Field | Meaning |
+|---|---|
+| `net` | the net's name in the netlist |
+| `end` | the end's key: a chest's or machine's entity key (`c3/c0`), a port's `flat.ports` key (`bay_redbay/out_a`) |
+| `kind` | `holder` or `port` |
+| `role` | `driver` or `consumer` |
+| `item` | one item; an end that carries two items on a net has two rows |
+| `rate` | items per second, or None (only with `intermittent` or `basis == "none"`) |
+| `stated` | the designer wrote the figure; false: derived |
+| `intermittent` | the designer marked the end connected and owed no rate. No source syntax writes it yet: false in every row |
+| `lane` | `L`, `R`, or None for either: the net's `lane` (`net NAME lane L:`), else a one-lane port's pinned lane |
+| `basis` | where the figure comes from: `stated`, `recipe`, `sole`, `share`, `supply`, `none` (`steps.ASK_BASES`) |
+| `why` | for `basis == "none"`, which case |
+
+`AskNet(net, supply, demand, total)`: the sums of the driver and consumer rows that have figures and
+the lesser of the two. `AskTable.end(net, end, role, item=None)` finds a row by the end key, or by
+an instance's name where the instance owns one holder on that net in that role (`c3` for `c3/c0`).
+`steps.ASK_TOLERANCE` is 0.99 (SPEC A7): it stands beside the table and no judge has one of its own.
+
+**End names** agree with `fkcore/oracle.py`'s "Ends, and their names" for holder ends and port ends.
+They cannot agree for the oracle's belt ends (`<key>.in`, `<key>.out`, a splitter's halves): those
+are found in a laid-out `.fkp`, and the netlist the table is made from has no such ends. A net whose
+end is an open belt that is not a port has no row for it; a port's row is the only belt end here.
+
+**Where the figures come from today.** The router's sizing (`route._tap_counts`, read after a route
+as `Routed.sizing["need"]`), worked here an item at a time; `tests/test_steps.py` holds the two
+equal over every example. That is not yet SPEC part 5:
+
+- `share`: an unrated chest that shares its net with other consumers gets an equal share by sink
+  count of what reaches the net's sinks (`routed.sizing_model`, `to_sinks / n`). Decided 2026-12-07:
+  this becomes a finding and the end is treated as intermittent. The row is marked and
+  `unrated-end` is found; the figure is still the share.
+- `sole`: an unrated chest alone on its net is owed what reaches the net's sinks.
+- `supply`: a driver with no rate of its own (a source) gets an equal share of what the net
+  delivers.
+- `none`: a fluid end, a mall's link (sized at one hand), a port (a conduit: no rate of its own),
+  an end whose machine has no rate for the item in the model. The decided table has no such state;
+  each of these rows is work the ask track owes.
+- `stated` is known only where the netlist marks it: a chest's `rate=` (a sink's `drain`, a
+  requester's make). `rate=` on a lab or a pump reads as `recipe`. `rate=` on a port is not
+  writable yet.
+- The figures depend on `routed.sizing_model`, a solve cached on the Flat (`flat._sizing`).
+- The table is per factory. A net that crosses plots through the surface has rows in each factory
+  at its port and no row that joins them.
+
+### place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement
+
+- Out: `layouts` {factory: Layout} with every instance placed and no route; `previous` as the build
+  reads it from here on (re-keyed where an instance was renamed); `renames` {factory: {old: new}}.
+- Findings: `no-position`, the placer's mixed-patch codes, `overlap`, `overlap-clash`, `malformed`.
+- Out also: `flats`, each factory's netlist under port tables of this placement's own.
+  **A netlist is written to as it is laid out**: a port's tile is chosen the first time a step
+  asks for it and kept on the Flat (`expand.port_tile` writes `flat.port_tiles`), and a renamed
+  instance moves its port records. `place` copies the two port tables, so the Flat it was given
+  is as it was and two placements do not share them. The steps after `place` take
+  `Placement.flats`. The rest of the Flat (machines, nets, ports) is shared and is not written
+  to. Caches hung on a Flat by later steps (`_port_edges`, `_fluid_edges`, `_hull`, `_sizing`)
+  are overwritten per call or keyed by the layout they were made for.
+
+### route(flat, layout, cat, *, ...) -> route.Routed
+
+`route.route_layout` behind the step's name; every keyword is its own. One factory per call.
+
+- Out (`route.Routed`, internal but read widely): `layout`, `routed`, `failed` {net: why}, `kept`,
+  `patched`, `again`, `maxflow`, `memo`, `compiled`, `passthrough`, `pressure`, `levels`
+  {unit: {nets, took}}, `sizing` {taps, need, hand}.
+- A net that cannot be routed is a row of `failed`, never an error (SPEC J2).
+- `Routed.sizing["need"]` is keyed (net, end, `in`|`out`) and sums an end's items.
+- Known side effects, left as they are until the router lands behind this step (against U2, B17):
+  - `store`: sealed units are read from and written to `out/compiled` during the call;
+  - `on_net` / `on_reach`: the caller's callbacks. `fkcore.flow` uses them to write each net's file
+    under `out/design` as it lands and to read a hold set while the build runs;
+  - module globals of `fkcore.route` set for the call and put back on return (below);
+  - the availability snapshot and the environment are read (below);
+  - clocks (below).
+- `fkcore.flow`'s `s_route` is not thin: about 400 lines of option parsing, footprints, the net
+  files, stale and held nets, levels and the report stay in `flow.py`. Those regions are the
+  router branch's (`_held_nets`/`_write_nets`, `_factory_regions`, `s_route`, `_route_compile`);
+  only the call `route.route_layout(` became `steps.route(` there.
+
+### hands(layouts, flats, cat, *, mode, allow, hand, bulk_hand, downgrade, previous, models, route_hand, buildable, note) -> Laid
+
+- `models`: {factory: rates model} or anything with `get` (the flow passes a lazy one).
+- Out: `layouts`; `changed` {factory: {entity key: (old prototype, new prototype)}}.
+- Findings: `hands`, `too-thin`, `CLOG`. **In the flow** the wrapper deletes the earlier build's
+  `CLOG` checks before adding these (`_one_inserter`): a later step removing an earlier step's
+  findings, which a list of findings as data should not need.
+- Raises `StepError` for a mode or `--allow` name that is none (`check_hands`).
+
+### tier(layouts, flats, cat, *, mode, allow, budgets, hand, bulk_hand, downgrade, every, models, note) -> Laid
+
+As `hands`, for belt tiers. Raises `StepError` for a mode or tier that is none (`check_tier`).
+
+### cover_robots(layouts, flats, cat, *, roboport, storage, trim, fresh, surface, infra, previous, blocked) -> Laid
+
+### cover_power(layouts, flats, cat, *, pole, robust, seed, area, trim, fresh, flat, check, surface, ground, previous, blocked) -> Laid
+
+- `previous` pins the committed poles; `fresh` lays without them.
+- `blocked`: {factory: tiles} or anything with `get`.
+- The report has its summary line and its by-unit line twice, as the build has always written
+  them; kept so the golden comparison is exact.
+- Raises `StepError` for a pole kind that is no pole, a bad `--robust`/`--seed`/`--area`, `--seed`
+  without X,Y where the surface has no `power grid` pole, a `--trim` word that is none.
+
+### floorplan(surface, layouts, flats, cat, *, bridge_power, infra, ground, previous, blocked) -> Floorplan
+
+- Out: `layouts` with circuits laid; `surface_layout` (plots, claims, the pole bridge);
+  `composed` (`compose.Surface`, internal); `domains` {power domain: [[x, y]]}.
+- The flow's wrapper writes `domains` to `out/` (`_write_domains`); the step writes nothing.
+- Raises `StepError` for a `--bridge-power` kind that is no pole.
+
+### checks(layouts, flats, cat, *, composed, surface, prior, which, extra) -> Checked
+
+- `which`: names of `steps.DEFAULT_CHECKS` (`connect`, `long-pipes`, `sinks`, `invariants`,
+  `lane-mix`, `bootstrap`, `platform`); all by default; `connect` always runs. A name that is
+  none raises `StepError`. `extra`: the script's own, each a `Check` or a function
+  `(layouts, flats, cat) -> [Check]` (SPEC B10).
+- Out: `reports` {factory: `connect.Report`} (internal; each net's status, the leaks, the graph).
+- `checks` holds this step's findings only; `lines` also lists the `prior` ones it was given.
+
+### write_layout(layouts, modules, cat, *, root, surface, surface_layout, history) -> Written
+
+The one step that writes: each factory's `.fkp` and the surface's into `root`.
+`files` [(path, `factory`|`surface`, count)].
+
+## A build as a script (`fkcore/script.py`)
+
+`Build` holds the build's named values (`surface`, `ground`, `flats`, `previous`, `layouts`,
+`composed`, `surface_layout`, `findings`) and runs the steps: a method gathers a step's inputs
+from them, calls the step, keeps the result, writes `out/<step>.txt` and says the summary line.
+It returns the step's result.
+
+- **Two ways in, one runner.** `script.run(build, root, ...)` runs a Python build script.
+  `script.run_fkb(path)` reads a `.fkb` into the same calls (`script.calls`) and runs them;
+  `script.to_python(text)` writes them out as a script. `flow.run` (what `fk build` calls today)
+  is unchanged and runs the same step loop body (`flow._one`).
+- **Proved by** `python tools/steps_golden.py paths`: over the 54 cases and their three builds,
+  `flow.run` and `run_fkb` write the same layouts, reports and echo; the `to_python` script
+  writes the same layouts, and the same reports but for a report's `(line N of F)` and a
+  summary's `[k/n]`.
+- **Not a pure dataflow yet.** The Build's values live in a `flow.Ctx`, because the route step's
+  wrapper (`flow.s_route`, the router branch's region) reads and writes one. `b.route` returns
+  the layouts as routed, not a `Routed` per factory. A script that wants candidates calls
+  `fkcore.steps` itself on `b.flats` and `b.layouts` and puts its choice back with `b.take`.
+- **Options** are keywords and become the `.fkb` words (`retry_failed="changed"` is
+  `--retry-failed changed`).
+- **Stock lines** are calls (`b.stock("before_route")`, `b.stock("after_cover")`): a `.fkb` build
+  says them before the first route step and after the last layout step, which a script cannot
+  know ahead; the reader puts the calls where `flow` says them.
+- **`stop_on`** is the Build's argument (the codes hold from the first step, as in a `.fkb`);
+  `b.stop_on(...)` only reports them.
+- **Not in the script path:** `--from` and `--to`. A saved step is how a build resumes.
+- **`fk build` still runs `flow.run`.** Nothing on the command line runs a `.py` build yet;
+  `python -m fkcore.default_build GAME` does.
+
+### Saved steps (SPEC B17, `fkcore/stepstore.py`)
+
+With `resume=True` (off by default) a step's result is saved as the step returns, under
+`out/steps/`, and a later build takes it when the key is the same.
+
+- The key is a hash chain: a base key, then each step by name and arguments.
+- The base key hashes: every file under `fkcore/` (code and shipped data); every `.fk`,
+  `.surface`, `.json`, `.model.py` under the game folder; every `.fkp` beside the source (not
+  for a fresh build); `out/avail.json`; the learned overlay; the `Force` given (or
+  `out/force.json` when the reader finds the hands); `FK_PACK`, `FK_LEARNED`, `FK_NEGOTIATE`,
+  `FK_LANE_HUB`, `FK_LANE_LATER`; fresh or not; the `stop_on` set; the compiled store named.
+- **A Flat is not hashed.** It has no canonical text (it holds sets and objects). It is a
+  function of the source files, the catalog and the step arguments, which are hashed.
+- **A Layout is its `.fkp` text**: the committed ones in the base key, and after the route step
+  the chain is keyed by the routed layouts' text.
+- The route step's stores are not in the key: `out/compiled`, and the nets' files under
+  `out/design`. A saved route is taken only when `out/design` is as the route step found it or
+  as it left it; a net file changed by hand since (a hold, a seed) is a miss. `out/frames.json`
+  is not watched (see the U1 finding on example shape in the notes).
+- A record holds the summary line, every file the step wrote (under `out/`, and `.fkp` files
+  beside the source) and the build's state as the step left it (the `Ctx` fields, pickled).
+  Taking a record puts the files back.
+- Never saved: `diff`, `apply`, `report_bom`, and every step after the first of them; a step
+  that stopped the build; anything when the hands would be read over a live link.
+- The steps' own findings (`b.find`) are keyed by their text; a function passed as `extra` has
+  no content to key by, and nothing after it is saved.
+- A build that completes writes its `.fkp` files, which are inputs: the next build's base key
+  differs, it runs in full, and the one after that takes every step. Measured (first, second,
+  third build, seconds): busbase 2.2, 1.9, 0.29 against 2.0, 1.6, 1.7 without saving;
+  `games/nauvis` 0.81, 0.85, 0.23 against 0.55, 0.53, 0.50; red-chain 2.9, 2.3, 0.31 against
+  2.2, 1.7, 2.0. `out/steps` held 1.2 to 2.2 MB (the newest 4 records of each step are kept).
+
+## Steps of a `.fkb` script that are not in `fkcore.steps`
+
+`run_models`, `stop_on`, `diff`, `apply` and the live `report_bom` stay in `fkcore.flow`: the
+first two do nothing to the design, the others need a game (B2, B3).
+
+## Where a step still raises or exits on a design problem (against B16)
+
+- `flow._source_keep_out` (route's wrapper): a `keep-out` that reads a live atom, or whose
+  expression fails, raises `FlowError`. So do `route --avoid/--within` and a net's own
+  `avoid`/`within` footprint (`flow._net_footprints`: a live atom, an expression error, an empty
+  footprint). These are statements in the design's source, so they are design problems.
+- `cover power --seed` without X,Y on a surface with no `power grid` pole.
+- `elaborate`: not raised, but the build stops through `stop_on malformed` and the result has only
+  the one finding.
+- Everything else that raises `StepError` is a misuse of the call (an option that is none).
+- `flow.py` has 34 `raise FlowError` sites in all; the rest are script syntax, `--from`/`--to`
+  and checkpoints.
+
+## Awkward shapes
+
+**Uncomparable or uncopyable.**
+
+- `Flat` has no equality and carries working state as private attributes hung on it: `_sizing` (the sizing
+  model's cache), `_layout`, `_sizes`, `_kinds`, `_tiers`, `_lanes`, `_auto_n` and more (`elaborate.py:640`). Two elaborations of one source are compared by their fields, not `==`.
+- `Routed`, `connect.Report`, `compose.Surface`, `size.Sizing` are plain objects with no equality.
+- The flow hands `models` and `blocked` as lazy dict-likes; an empty one is falsy, so the steps
+  test `is None`.
+- `Laid.layouts` holds every factory's layout, changed or not; a caller cannot tell from the
+  dict alone which ones the step touched (`changed` says so for hands and tier only).
+
+**Hidden state in `fkcore/route.py`** (main, line numbers of 971f768): module globals set per call
+and put back on return: `PROGRESS` (183), `_ARMS` (1057), `_PINNED` (1205), `_HANDS`, `_M2M`,
+`_PINNED`, `_HAND_SIZE` (`global` at 5127), `_TAPS`, `_NEED`, `_HAND`, `_ARMS` (5197, 5521).
+`route_layout` is not re-entrant: two candidate routes can be held at once (B13, a test holds it)
+only because calls never interleave. The router branch's `notes-50-globals.md` plans one settings
+object.
+
+**Process state.** The availability snapshot (`fkcore.avail`) is a process global the catalog
+reads. `flow._hands` reads the game link or `out/force.json`.
+
+**Environment switches.** `FK_NATIVE` (`0` Python, `1` kernel, `check` both and compare:
+`lanesearch.py`, `layout.py`, `route.py`), `FK_NEGOTIATE`, `FK_LANE_HUB`, `FK_LANE_LATER` (route),
+`FK_LINK` (the game link), `FK_LEARNED` (the learned-machines overlay), `FK_PACK` (the mod pack).
+The same arguments give another result under another environment (U2).
+
+**Clocks** (U4).
+
+- `route.GROUP_BUDGET` (3.0 s, route.py:151): a failed net's group retry runs in new orders until
+  `time.monotonic()` passes the budget.
+- `fluid_route.py` (967-1003): its own per-net retry budget, and a pass that takes longer than the
+  budget is not repeated.
+- A level over `route.LEVEL_SECONDS` is a `flat` finding: one finding follows the clock. The
+  route report's `level` lines were ordered slowest first until 12-07; they are ordered by nets
+  searched, then name, and still carry seconds.
+- `keep_prior` reads a stamp file's source hashes (not a clock), and step reports carry seconds.
+
+## The force's hands
+
+An inserter's hand, a bulk inserter's hand and how high a belt stacks change the route and whether
+an ask can be met. As step data they are one value, `steps.Force`.
+
+- **In the script path** `Build(force=steps.Force(...))` is the input: the route, hands, tier
+  and rates steps use it and no file is read (a test holds it with a contradicting
+  `out/force.json` present). `script.read_force(root)` reads `out/force.json` into a Force for
+  a script that wants that.
+- **In the `.fkb` path** (`flow.run`, and `script.run_fkb` with no force given) the hands are
+  found as before, outside the steps (`flow._hands`): the script's `--hand`/`--bulk-hand`, else a
+  live read over the game link, else `out/force.json`, else 1.
+- Where it is not yet a `Force` all the way: `steps.hands` and `steps.tier` take `hand` and
+  `bulk_hand` as two keywords and `steps.route` takes `hand_size=(hand, bulk)`; the Build hands
+  them the Force's fields through `Ctx.hands`. `steps.report_rates` takes the `Force`. Inside the
+  router the sizing reads the module global `_HAND_SIZE`. Nothing reads `belt_stack`.
+- `asks` takes no force: its figures do not depend on the hands.

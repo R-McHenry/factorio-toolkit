@@ -4,7 +4,7 @@
    "checks": 2,
    "machines": 5,
    "nets": 4,
-   "sha256": "3dfe1858267fa5d7dd4e78ff8a526fe95e594cda29e472e1b9f2a076e3b2ff23"
+   "sha256": "971bc6ea52536f0c93260c11e4f9e45dac0411411f40dbbd2b41b8cf42e3c92e"
   },
   "agent/docs/examples/bus4.fk": {
    "checks": 1,
@@ -40,7 +40,7 @@
    "checks": 1,
    "machines": 9,
    "nets": 4,
-   "sha256": "4cfcfaed7c816be72067b413478298e228d370c5c010af01e700e26881eb36be"
+   "sha256": "e3bf3cc5f900e51f2561242f185343d71db1c452366aca5f376ed6cb123a7c7c"
   },
   "agent/docs/examples/robot-feed.fk": {
    "checks": 0,
@@ -58,7 +58,7 @@
    "checks": 1,
    "machines": 5,
    "nets": 4,
-   "sha256": "a1451876dc98a424aa1be86195e94a86ce8f42a87cbb97c7a9be2f331b17bebb"
+   "sha256": "22a69e6839b1c47ffaf4f8d34e8e0a363136fda934a615eea97f23cb7bb14b26"
   },
   "agent/docs/examples/smelter-array.fk": {
    "checks": 0,
@@ -118,13 +118,13 @@
    "checks": 1,
    "machines": 9,
    "nets": 4,
-   "sha256": "4cfcfaed7c816be72067b413478298e228d370c5c010af01e700e26881eb36be"
+   "sha256": "e3bf3cc5f900e51f2561242f185343d71db1c452366aca5f376ed6cb123a7c7c"
   },
   "games/lab-redgreen/main.fk": {
    "checks": 4,
    "machines": 71,
    "nets": 12,
-   "sha256": "3eeae50380903e20bbe8c02d7b7a62e5ae93107103103eebd520060741fc393e"
+   "sha256": "8f2f732e9c6982d31121564ced0d114aca96b8ff57bcab3b1a8b8a152b34ab29"
   },
   "games/lab-sense/gears.fk": {
    "checks": 1,
@@ -184,7 +184,7 @@
    "checks": 4,
    "machines": 71,
    "nets": 12,
-   "sha256": "3eeae50380903e20bbe8c02d7b7a62e5ae93107103103eebd520060741fc393e"
+   "sha256": "8f2f732e9c6982d31121564ced0d114aca96b8ff57bcab3b1a8b8a152b34ab29"
   },
   "games/nauvis/plant.fk": {
    "checks": 0,
@@ -196,19 +196,19 @@
    "checks": 0,
    "machines": 7,
    "nets": 5,
-   "sha256": "10b587f476ff7560ade51d4ca36c8943dca0b27b47c0db751d8a644657cac104"
+   "sha256": "19fdb7ad7417e7c58c0f52a7e4443bca00b79c6ef16be2022ce3efb5e1f59d5b"
   },
   "games/redgreen/main.fk": {
    "checks": 4,
    "machines": 71,
    "nets": 12,
-   "sha256": "3eeae50380903e20bbe8c02d7b7a62e5ae93107103103eebd520060741fc393e"
+   "sha256": "8f2f732e9c6982d31121564ced0d114aca96b8ff57bcab3b1a8b8a152b34ab29"
   },
   "games/spm10/main.fk": {
    "checks": 12,
    "machines": 142,
    "nets": 38,
-   "sha256": "80cf8d7c5fa03129f0c9da9b05993a575cee33ff0febf81bb119ba36ad0f5087"
+   "sha256": "2459be4b40eda1d397f409ebfe016c45f9ec526236678433aaf90802e466b7c2"
   },
   "games/spm10/mall.fk": {
    "checks": 0,
@@ -220,7 +220,7 @@
    "checks": 4,
    "machines": 71,
    "nets": 12,
-   "sha256": "3eeae50380903e20bbe8c02d7b7a62e5ae93107103103eebd520060741fc393e"
+   "sha256": "8f2f732e9c6982d31121564ced0d114aca96b8ff57bcab3b1a8b8a152b34ab29"
   },
   "games/v2-bench/join-big.fk": {
    "checks": 4,
@@ -250,9 +250,9 @@
    "checks": 4,
    "machines": 71,
    "nets": 12,
-   "sha256": "731794f6718e768058f9fd4ad3f533eafc9872c0a6d91e13c15db7f97ca0654c"
+   "sha256": "3326df5d32fc86a69a7bbf041caadbe32a120fb6ea404bb788e4b9c6ce635761"
   }
  },
- "note": "what 2.0.27's elaboration produces for every existing .fk: the ports release (2.0.28) must reproduce it exactly",
+ "note": "what 2.0.27's elaboration produces for every existing .fk: the ports release (2.0.28) must reproduce it exactly; 11 designs re-based 2026-12-07 on main 971f768: since 4.1.0 (quality is part of an item's identity) a lab's takes lists every science pack at every quality, and nothing else in them moved",
  "version": "2.0.27"
 }

@@ -49,7 +49,8 @@ class LinkLuaTest(unittest.TestCase):
     def test_the_link_is_on_only_with_fk_link_on(self):
         with mock.patch.dict(os.environ, {"FK_LINK": "off"}):
             self.assertEqual(link.open_from_env(),
-                             (None, "FK_LINK is not on (FK_LINK=on uses the game link)"))
+                             (None, "FK_LINK is not on (FK_LINK=on uses the game link, gateway a "
+                                    "shared save)"))
         with mock.patch.dict(os.environ, {"FK_LINK": "on"}), \
                 mock.patch.object(link, "Rcon", side_effect=OSError("connection refused")):
             self.assertEqual(link.open_from_env(), (None, "OSError: connection refused"))

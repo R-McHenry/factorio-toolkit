@@ -3,8 +3,12 @@ building from the game into the run's ``learned.json``, and every design step pl
 
 The fixture ``tests/data/learned/foundry.json`` is ``fk catalog learn foundry electromagnetic-plant
 recycler biochamber`` on a Space Age laptop server (2.0.77), its recipes cut to the two the tests
-use. The vanilla catalog has rows for these (sizes, speeds) but none of their fluid boxes or
-built-in effects, so a foundry can't cast without it."""
+use. When this was written the base catalog had rows for these (sizes, speeds) but none of their
+fluid boxes or built-in effects, so a foundry could not cast without it. Since ea40044 (11-14, the
+game facts for the Space Age machines) the base has the foundry's four fluid boxes and its +50%,
+and a foundry casts unlearned; what the overlay still adds over the base here is the fixture's
+own rows, told apart below by the foundry's crafting categories (the fixture was read on Space
+Age 2.0.77 and lists ``pressing``, the base facts do not)."""
 import json
 import os
 import shutil
@@ -66,7 +70,9 @@ class OverlayTest(unittest.TestCase):
     def test_off_by_default_here(self):
         with mock.patch.dict(os.environ, {"FK_LEARNED": ""}):
             self.assertIsNone(learned.path())
-            self.assertEqual(Catalog.load().fluid_boxes("foundry"), [])
+            self.assertNotIn("pressing", facts.entity("foundry")["crafting_categories"])
+            # the base's own game facts (ea40044): the foundry's boxes need no learning
+            self.assertEqual(len(Catalog.load().fluid_boxes("foundry")), 4)
             self.assertIs(facts.load(), facts.load())            # read once, as before
 
     def test_found_in_the_folder_fkcore_runs_in(self):
@@ -86,13 +92,15 @@ class OverlayTest(unittest.TestCase):
             self.assertEqual(len(cat.fluid_boxes("foundry")), 4)
             self.assertEqual(cat.entity("foundry")["module_slots"], 4)
             self.assertEqual(facts.entity("foundry")["base_effect"], {"productivity": 0.5})
+            self.assertIn("pressing", facts.entity("foundry")["crafting_categories"])
             self.assertEqual(facts.entity("biochamber")["fuel_categories"], ["nutrients"])
             # the base's other rows stay
             self.assertEqual(cat.size("assembling-machine-2"), (3, 3))
             self.assertIn("iron-ore", facts.load()["resources"])
             # a fixture loaded by path stays the fixture
-            self.assertEqual(Catalog.load(DEFAULT_PATH).fluid_boxes("foundry"), [])
-            self.assertNotIn("base_effect", facts.load(facts.PATH)["entities"]["foundry"])
+            self.assertEqual(len(Catalog.load(DEFAULT_PATH).fluid_boxes("foundry")), 4)
+            self.assertNotIn("pressing",
+                             facts.load(facts.PATH)["entities"]["foundry"]["crafting_categories"])
 
     def test_merge_new_wins_old_stays(self):
         old = {"learned": {"a": "x"}, "entities": [{"name": "a", "v": 1}, {"name": "b", "v": 1}],
@@ -143,11 +151,22 @@ class MachineTest(unittest.TestCase):
         cat = Catalog.load()
         return elaborate(f, dict(f.modules), cat), cat
 
-    def test_a_foundry_needs_its_fluid_boxes(self):
+    def test_a_machine_needs_its_fluid_boxes(self):
+        # a machine with no fluid box for its recipe's fluid would never run: refused
         with mock.patch.dict(os.environ, {"FK_LEARNED": ""}):
             with self.assertRaises(ElabError) as e:
-                self.elaborate("f = Machine<entity=foundry, recipe=casting-iron-gear-wheel> @(0, 0)\n")
+                self.elaborate("f = Machine<entity=assembling-machine-1, "
+                               "recipe=electric-engine-unit> @(0, 0)\n")
         self.assertIn("no-fluidbox", str(e.exception))
+
+    def test_a_foundry_casts_unlearned(self):
+        # ea40044: the base catalog has the foundry's fluid boxes and its built-in +50%
+        with mock.patch.dict(os.environ, {"FK_LEARNED": ""}):
+            flat, _cat = self.elaborate(
+                "f = Machine<entity=foundry, recipe=casting-iron-gear-wheel> @(0, 0)\n")
+        m = flat.machines["f/m0"]
+        self.assertAlmostEqual(m.makes["iron-gear-wheel"], 6.0)
+        self.assertAlmostEqual(m.needs["molten-iron"], 40.0)
 
     def test_a_learned_foundry_casts_with_its_bonus(self):
         with mock.patch.dict(os.environ, {"FK_LEARNED": FIXTURE}):
@@ -224,8 +243,11 @@ class ShowForgetTest(unittest.TestCase):
             self.assertIn("fluid boxes: 4", "\n".join(one))
             self.assertEqual(learn.forget("foundry", p)[0].split(":")[0], "foundry")
             self.assertNotIn("foundry", learned.load(p)["learned"])
-            self.assertIn("(the base catalog)", learn.show("foundry", p)[0])
-            self.assertIn("(its recipes use fluids: learn it)", "\n".join(learn.show("foundry", p)))
+            base = learn.show("foundry", p)
+            self.assertIn("(the base catalog)", base[0])
+            # the base has its boxes (ea40044), so nothing tells the player to learn it
+            self.assertIn("  fluid boxes: 4", base)
+            self.assertNotIn("learn it", "\n".join(base))
 
 
 if __name__ == "__main__":

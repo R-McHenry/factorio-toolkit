@@ -189,12 +189,19 @@ class TurnedTest(unittest.TestCase):
                 mock.patch.object(applymod, "_destroy", destroy):
             rep = applymod.apply(world, self.new, CAT, policy=WATCH, net_items=NEW_ITEMS,
                                  own=self.own, free=True, force="lab")
-        # all 43 at once: the robots' 1.2 step (the 17 with old items, ordered out before the
-        # paste) is the policy path's; here every turned one goes in the one batch
-        self.assertTrue(LIVE_TURNED <= {local(k) for k in rep.turned})
-        self.assertEqual(len(rep.turned), 43)
+        # since the paste plan (3.9) the 17 with old items are `replace` moves, each destroyed
+        # where it stands and laid new as the paste goes; the turned pass after it takes the 26
+        # the paste left turned in the one batch. All 43 are destroyed and laid fresh
+        self.assertEqual({local(k) for k in rep.turned}, LIVE_TURNED)
+        self.assertEqual(len(rep.turned), 26)
         turned = next(g for g in gone if ("transport-belt", 23.5, 104.5) in g)   # iore/outb0
-        self.assertEqual(len(turned), 43)
+        self.assertEqual(len(turned), 26)
+        both = {v.key for v in self.sense_old_block().verdicts
+                if v.turned and v.renet and v.wrong_items}
+        held = {k for k, why in rep.fresh if why.startswith("held ")}
+        self.assertEqual(len(both), 17)
+        self.assertTrue(both <= held, both - held)
+        self.assertFalse(both & set(rep.turned))
         alone = {(e["name"], e["position"]["x"], e["position"]["y"]) for e in world.alone}
         self.assertTrue(set(turned) <= alone)                  # each gets its single ghost
 
