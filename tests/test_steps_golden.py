@@ -9,7 +9,8 @@ sample chosen to fit ~10 s: the smallest example, sealed modules with a compile 
 fluid design, a terrain build, two bench jobs, and ``games/nauvis`` (three plots, committed
 layouts, a pole bridge). ``FK_GOLDEN=all`` runs every case.
 
-The golden file holds this tree's routes: a change that moves a belt on purpose takes it again
+(One case was taken again since: example compact's second build, when the cover's lost pole
+was mended, 12-07.) The golden file holds this tree's routes: a change that moves a belt on purpose takes it again
 (``python tools/steps_golden.py snapshot tests/golden/steps.json``)."""
 import importlib.util
 import os

@@ -34,13 +34,14 @@ class FreshVsNormalTest(unittest.TestCase):
             self.assertEqual(j["second_vs_fresh"], [], case)
             self.assertEqual(j["first_vs_fresh"], [], case)
 
-    @unittest.expectedFailure
     def test_compact_keeps_its_seventh_pole_on_a_rebuild(self):
-        """SPEC U1, a known gap (docs/notes-spec-steps.md): example compact's second build
-        keeps six of its seven poles (cover power, by unit, with the committed poles pinned)
-        where the first and a fresh build lay seven."""
+        """SPEC U1: example compact's second build laid six of its seven poles (the last cover
+        pass's two poles inside the sealed unit's frame were offered to the unit as its own
+        committed ones, and it dropped one of its own for them). A unit whose cover already
+        stands keeps exactly that (cover.cover_power_units)."""
         j = self.run_cases(["example:compact"])["example:compact"]
         self.assertEqual(j["second_vs_fresh"], [])
+        self.assertEqual(j["first_vs_fresh"], [])
 
     def test_differences_name_the_entity(self):
         a = {"t.fkp": {"m/a": "x 1,1 dir=0", "p/0": "pole 2,2 dir=None"}}
