@@ -4212,3 +4212,87 @@ moves. Not weakened: the test is left red for the lead.
 - **Numbers.** `tests.test_lane_overlap`: before, 3 errors in 5 `EveryStartAlone` tests; after, all
   9 pass in 3.8 s. Import check ok. `route_bench --short`: 14/20 full rate, 6 design-bound
   roots and 0 router-bound, the same as the head. No code changed.
+
+## Fixes after test round 1: Layout and lane-routing result shifted: mall rows, kxm flow, patch growth, hourglass waist, route-order spread (also fail only in the parallel run, passed in the timed one-process run at 01:25)
+
+Commits 44554f0 (hourglass), 5048c39 (kxm, patch growth), bb99c2d (compact mall), 6f219cf
+(route orders). No router code changed; ROUTER and KERNEL as they were.
+
+**Reproduced on 8e5b62f:** all five, and in one process too (`python -m unittest` of the five
+alone, 5.7 s; and with `FK_NATIVE=0`, so not the kernel). They are not parallel-only: each was red
+on the branch long before round 1. Whatever passed at 01:25 ran on an older commit. Bisected over
+`git archive` copies, `FK_NATIVE=0`:
+
+| test | red since | what moved it |
+|---|---|---|
+| LabKxmTest flow on paper | f652a77 | target 3: a one-hand end's long hand priced against the short one and the belts |
+| PatchTest lone hand | f652a77 (13 belts), 14 since c1b2ba5 | the same |
+| HourglassTest waist | f652a77 (8to8); 4to16, uneven, wall from the 8e3e871..d8cfa88 range | the same: long hands on the columns |
+| SeveralDriversTest compact mall | 2cbbc24 | no mall rule |
+| OrdersTest spread bar | 12b8eb9 (172), 161 since c4a4218 | taps in rising over; the examples' rates |
+
+None of review_findings.json's findings is about these tests (the two that name compact-mall,
+early-mall or hourglass are negotiation[1], closed in aee63d2, and empirical[5], speed).
+
+**Each, and why it is a test (or a measure) and not the router:**
+
+- **Hourglass waist.** `hourglass.measure`'s narrowest line was read at fixed x 3..16, "clear of
+  the two columns' inserters and belts", which assumed short hands (belts at x=2 and 18). With
+  target 3 the 0.8 and 0.55/s ends take long hands and the column belts stand at 4 and 16, so
+  lines 3 and 16 cross nothing: narrow 0. Every case still meets its demand (maxflow = played =
+  demand, 6.4 to 22.4/s). `hourglass._band` reads the lines between the belts the producers' hands
+  drop on and the consumers' hands pick from: the old range when every hand is short, never
+  wider. narrow: 8to8, 4to16, uneven, wall 0 -> 1; 16to16 2 and 16to4 1 as before.
+- **kxm flow on paper.** The committed games/lab-kxm/kxm.fkp is the flow's output from before
+  target 3. mix's hand into x is now a long one: 37 -> 35 belts and the poles round it. lab.fkp is
+  unchanged. mix still connects 6 of 6 with no leak. The file is the flow's output again.
+- **Patch growth, lone hand.** The chest's new hand onto b's belt is a long one: 16 -> 14 belts,
+  19 -> 17 carriers, and the hand into a is still kept. The test asserts the new string and count,
+  and now also which hands (fast into a, fast into b, long off the chest).
+- **Compact mall rows (kbo).** With the makers sized from the chest's rate (no mall rule), fe
+  feeds row B from its south face too. Its branch there runs down the one-tile gap between cb and
+  kb. Traced through `unitroute.negotiate`: fe over that gap is 94 carriers and kbo then 6 (4
+  belts, 2 long hands). fe searched with kbo's one hand standing in the gap is 115, so 116 against
+  100. The negotiation keeps the cheaper unit (step 4), and kbo is not short. Laid in order
+  (`ground` off) products fails, so that is no alternative. The test asserted the mall rule's one
+  hand a link. It now asserts at most one link off direct insertion, the gap between that link's
+  machines held by another net's belt, and the link not short. The chests and the 200-carrier bar
+  are as before (156 carriers).
+- **Route-order spread.** The 160 bar was "no order above the worst order before W12" (162),
+  measured on early-mall.fk before c4a4218 wrote rate=0.05/s on its chests. On the file as it is
+  now, here is the same tool on each router (shuffles None, 1, 2, 3):
+
+  | router | carriers | nets at 0.00 |
+  |---|---|---|
+  | 27e6d5e (before W12) | 166 151 166 151 | none |
+  | cbfa2b4 (W12) | 150 150 150 151 | not read |
+  | d8cfa88 / cb6590c (before the tap order) | 151 151 151 151 | linso, rso in every order |
+  | 12b8eb9 .. 8e5b62f | 158 161 158 158 (spread 1.9%) | none |
+
+  The 7 to 10 carriers buy the two nets at zero: the plan's step 5, rate before carriers. That is
+  the review's empirical[6] fix doing what it was for. The bar is now 164: the pre-W12 worst on
+  this file (166), less the same 2 the old bar kept under 162. `route_orders.routed` names the nets
+  with an end at 0.00 (`zero`), and the test asserts none in any order. This is new, and it is the
+  assert the carriers bar was missing.
+
+**Numbers** (before = 8e5b62f, after = 6f219cf):
+
+| | before | after |
+|---|---|---|
+| the five tests (8 failures counting the subtests) | 8 failing | 0 |
+| tests.test_route | 3 failing | OK, 24 s |
+| tests.test_m2m | 4 failing (waist) | 29 OK, 9 s |
+| tests.test_route_orders | 1 failing | 6 OK, 41 s |
+| route_bench --short | 20/20, 14/20 full rate, 6 design-bound roots, 0 router-bound | the same (no router change) |
+| hourglass narrow (8to8, 16to16, 16to4, 4to16, uneven, wall) | 0 2 1 0 0 0 | 1 2 1 1 1 1 |
+
+**Left, and why.**
+
+- None of the five needed a router change. No new special case: the band is a measure in a tool.
+- Two tests are now re-based. The compact mall gives up Rory's 10-21 "every link between makers one
+  inserter" where the unit is cheaper otherwise: one link, kbo. A designer who wants the gap kept
+  has no word for it short of a seed. The early-mall carriers bar now stands on the current file.
+  Whether a mall should pay +5% belts (151 -> 158) for its two zero nets is Rory's call. The test
+  holds the router to what it does today.
+- The module times went over the 60 s guide: test_route_orders alone is 41 s, and it is the
+  failing test's module.
