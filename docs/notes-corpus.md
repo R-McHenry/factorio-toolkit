@@ -28,9 +28,9 @@ port with `"items": {item: {"rate": ...}}` (the lead's ruling; no entry has one 
 | hourglass | 8to8, 16to16, 16to4, 4to16, uneven, wall, 24to24, 32to16, 32to32 | 9 | 5: 8to8, 16to4, 4to16, uneven, wall |
 | balancer | balancer-4x4 (the toolkit's `Balancer<belts=4>`), balancer-4x4-rory (Rory's ghosts) | 2 | 2 |
 | smelter stack | smelter-stack (SmelterArray of 24, chest ends) | 1 | 1 (warm 2400 s) |
-| bays | redbay, grnbay, blubay, purbay, yelbay, pubay, ldsbay, rfbay, pmbay, efbay | 10 | 0 (waits on the oracle, below) |
-| chains | redchain, grnchain, bluchain, purchain, yelchain, puchain, rfchain, pmchain | 8 | 0 |
-| sealed mods | engmod, redmod (the blue chain's two modules) | 2 | 0 |
+| bays | redbay, grnbay, blubay, purbay, yelbay, pubay, ldsbay, rfbay, pmbay, efbay | 10 | 3: redbay, pubay, ldsbay |
+| chains | redchain, grnchain, bluchain, purchain, yelchain, puchain, rfchain, pmchain | 8 | 2: redchain, puchain |
+| sealed mods | engmod, redmod (the blue chain's two modules) | 2 | 0 (both design-bound) |
 
 All admissions: Factorio 2.1.26, force with no research (hands 1/1, belt stack 1), stated drivers
 metered at their rates, consumer sinks capped at their asks, window by the smallest ask (180 s
@@ -236,6 +236,9 @@ layout is the lab's `lab_feed.fkp`: the design's own entities and poles, no stan
 written into the world by `standin.feed`). Rates: the plan's product rate, the inputs by
 `fkcore.plan.plan` (asm 3, electric furnace, prod 2), science at 1000/60 a colour.
 
+The Oracle column below is the first pass (12-07, oracle `7dd5607`, 2 h unsettled windows); the
+current figures, all settled, are in the bay-family table further down.
+
 | Lab build | Entry | Judged on the lab layout (of asked) | Route on main (of asked) | Oracle |
 |---|---|---|---|---|
 | bay_redbay | bay-redbay | 8.80 each of 8.33: met | 5.77 (0.69) | waits (as chain-redchain) |
@@ -275,17 +278,42 @@ copper need of the furnaces each port feeds (P1: a sole driver supplies its net'
 33.2 : 14.4, LDS 32.7 : 15.9. EF needs 100 iron ore/s a bay by the plan: more than its two
 express ore belts carry (90/s).
 
-**Chains and mods in the oracle** (`7dd5607`, research all: hands 4/12, belt stack 4; derived
-drivers free, consumers capped, `warm="settle"` with 60 s windows up to 2 game hours): none
-admitted. Two meet their asks but never settle (redchain 8.333, puchain 2.25); the others are
-short where the judge already said so (yel, rf, pm agree within 5%), so for these chains the
-judge and the game agree except at PU (fault 6). Wall time 17 min for the ten.
+**The bay family in the oracle (12-08, oracle on main `10ea3d4`: `settle` over three-window
+means, side-entered ports fed, the fluid-box fix).** Research all (hands 4/12, belt stack 4),
+derived drivers free, consumers capped, `warm="settle"`, 60 s windows. All 20 settled (7 to 46
+windows), 6 min 30 s of wall time together. Every `admitted.json` of this family comes from that
+run; the earlier ones (fixed warm, and a `7c1a410` run) were cleared first.
 
-**Fixed warm until `settle` settles machine designs:** 60 s windows read one after another at
-research all: redchain's `red` reads 8.333 from window 2 to window 40, puchain's `chips` 2.25 from
-window 3 to window 45. Warm 5x that (600 s, 900 s) is `warm_s` in their `build.json`; both are
-**admitted** at it (`admitted.json`: warm 36,000 and 54,000 ticks, research all). Re-admit on
-`settle` when it settles them.
+| Entry | Ask (each out) | Oracle (each out) | Full speed of the last machines | Reading |
+|---|---|---|---|---|
+| bay-redbay | 8.333 | met | 17.607 for two | **admitted** |
+| bay-pubay | 4.5 | met | 5.177 | **admitted** (the judge reads 0: fault 6) |
+| bay-ldsbay | 3.4 | met | 6.01 | **admitted** |
+| chain-redchain | 8.333 | met | 8.804 | **admitted** |
+| chain-puchain | 2.25 | met | 2.588 | **admitted** (the judge reads 0: fault 6) |
+| bay-grnbay | 8.333 | 7.33, 7.35 | 15.025 for two | design-bound |
+| chain-grnchain | 8.333 | 7.34 | 7.513 | design-bound |
+| bay-yelbay | 8.333 | 6.45, 6.47 | 12.879 for two | design-bound |
+| chain-yelchain | 8.333 | 6.43 | 6.439 | design-bound |
+| bay-rfbay | 2.25 | 0.87, 0.87 | 1.919 for two | design-bound, 9% lost |
+| chain-rfchain | 2.25 | 0.86 | 0.960 | design-bound, 10% lost |
+| bay-pmbay | 2.2 | 1.51 | 2.037 | design-bound, 26% lost (route, as pmchain) |
+| chain-pmchain | 1.10 | 0.75 | 1.019 | design-bound, 26% lost (route: the starving nets below) |
+| bay-purbay | 2.083 | 1.12, 1.12 | 3.571 for two | design-bound, 37% lost (route, as purchain) |
+| chain-purchain | 2.083 | 1.12 | 1.785 | design-bound, 37% lost (route) |
+| bay-blubay | 4.167 | 2.98, 3.00 | 6.397 for two | design-bound, 7% lost |
+| chain-bluchain | 4.167 | 3.00 | 3.199 | design-bound (fed now), 6% lost |
+| bay-efbay | 2.2 | 0.73 | 0.95 | design-bound (fed now), 23% lost |
+| mod-engmod | 1.68 | 1.21, 1.21 | 2.834 for two | design-bound, 15% lost |
+| mod-redmod | 2.52 | r_a met, r_b 2.08 | 5.282, split 3:2 | `r_b` design-bound per end |
+
+"Lost" is the oracle against the last machines' full speed: what the design could make and the
+layout does not deliver; over 5% it is route work (pm and pur traced below). **bluchain and efbay,
+now fed:** both design-bound (3.20 of 4.17, 0.95 of 2.2), with 6% and 23% lost on the way.
+
+**History:** redchain and puchain were first admitted at a fixed warm read from per-window data
+(600 s and 900 s; the asked end stopped moving after 120 s and 180 s). Since `10ea3d4` both are
+admitted on `settle`, and `warm_s` is gone from their `build.json`.
 
 **Short chains: design or route (the lead's question).** The rate model's full-speed output of
 each chain's last machines (`rates.solve` on `rates.open_ports(flat)`: modules and beacons as the
@@ -309,18 +337,11 @@ asks are left as the plan states them (C4); whether such an entry stays a candid
 machines, or leaves the corpus, is the lead's and Rory's call. The same reading applies to their
 bays (two chains each).
 
-**Bays in the oracle (started, stopped by me after three, 12-08):** at research all, derived
-drivers free, `settle`: bay-blubay 0.00 on both outs (settled in 5 windows; its sulfur hub port
-is the likely cause, as bluchain's), bay-efbay 0.00 (settled in 5; not investigated: run
-`census` first), bay-grnbay 7.37 and 7.35 of 8.333 (not settled in 2 h; design-bound like
-grnchain). The other seven were not measured; they wait on `settle` settling machine designs,
-since each takes 2 game hours of windows otherwise.
-
 **Oracle findings for the oracle agent (not patched here):**
-- **`settle` never settles a machine design.** It compares every row, and a machine row
-  (crafts per window) jitters by more than 1% between 60 s windows: 8 of 10 chains ran the full 120
-  windows unsettled, including redchain whose one consumer end read 8.333 throughout. Settling on
-  the asked ends only (consumer and driver rows of the asks) would end it.
+- Fixed on main (`7c1a410`, `10ea3d4`): `settle` on the asked rows over three-window means (it
+  had compared machine rows, which jitter, and 8 of 10 chains never settled); ports entered from a
+  belt's side or at a turn (efbay's iron, bluchain's sulfur); a fluid-box read that crashed pubay
+  and rfbay.
 - **`settle` can stop on a plateau** (32to32 c0, above).
 - **A port with no belt end at its edge is not fed**: bluchain's `sulfur_in`, `sulfur | sulfur`
   at (104, 64). The lab fed it; the oracle lists it as "no belt end of the layout at the port's
@@ -360,6 +381,24 @@ rounds, on top of the 7% the last stage is short by design.
 iron-stick assembler "item_ingredient_shortage" (2.23 crafts/s); rails 1 of 2 short; steel 7 of 20
 full. Iron is there and does not reach the stick assembler: a route cause, on top of the
 last stage's 14% design shortfall.
+
+**The starving nets, for the router agent (12-08, oracle `7c1a410`, `inspect` at three samples
+600 ticks apart after `settle`; a machine listed was short in 2 or 3 of them):**
+
+- chain-pmchain. Net `pmchain/cu1` (copper plates from the furnace stack `cua` to the
+  green-circuit stacks `ga` and `gb`, on one belt with `pmchain/fe1`, iron): the copper-cable
+  assemblers of `ga`'s cells 0 and 1 (`pmchain/ga/0/c/m0`, `pmchain/ga/1/c/m0`) starve on their
+  cells' copper (`pmchain/ga/0/cu`, `ga/1/cu`), and so do the circuit assemblers beside them
+  (`ga/0/g/m0`, `ga/1/g/m0`), while 5 cable assemblers elsewhere stand full. Downstream, net
+  `pmchain/green1` (`ga` to RedPair) runs short: red-circuit assemblers `rp/red/1/r1`, `rp/red/2/r1`,
+  `rp/red/2/r2` starve, and through net `pmchain/redc` the module assemblers at the far end of the
+  `prod` stack (`prod/3/u/m0`, `prod/4/u/m0`). Plastic (2 of 4) stands full.
+- chain-purchain. Net `purchain/sticks` (one stick assembler `stick/0` to the RailLines `r1`, `r2`)
+  and net `purchain/rails` (the RailLines to the pack stack): rail assembler
+  `r1/rail/0/u/m0` (stone, steel, sticks) and the last pack assembler `p/3/u/m0` starve, while 8
+  iron furnaces and 7 steel furnaces of the RailLines stand full. The stick assembler takes its
+  plates on net `purchain/fs` from the stack `fes`, the third consumer of the ore net
+  `purchain/fe_` after `r1` and `r2`; that `fes` is short of ore is likely and not read.
 
 **mod-redmod's uneven split (corrected).** The element is the design, not a route: `RedPair`
 (`redpair.fk`) is `red = Stack<cell=RedB, n=3>` on `r_a` and `red2 = Stack<cell=RedB, n=2>` on

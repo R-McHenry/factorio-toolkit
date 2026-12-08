@@ -4,7 +4,7 @@
    "end": "rfchain/acid_in",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 20.666666666666668,
+   "got": 28.333333333333332,
    "connected": null,
    "oracle_end": "rfchain/acid_in"
   },
@@ -12,7 +12,7 @@
    "end": "rfchain/bat/0/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.4989627118644042,
+   "got": 0.49425461393597075,
    "connected": true,
    "oracle_end": "rfchain/bat/0/u/m0"
   },
@@ -20,7 +20,7 @@
    "end": "rfchain/bat/0/u/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.4989627118644042,
+   "got": 0.49425461393597075,
    "connected": true,
    "oracle_end": "rfchain/bat/0/u/m0"
   },
@@ -28,7 +28,7 @@
    "end": "rfchain/bat/0/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 9.979254237288083,
+   "got": 9.885092278719414,
    "connected": true,
    "oracle_end": "rfchain/bat/0/u/m0"
   },
@@ -44,7 +44,7 @@
    "end": "rfchain/bat/1/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.5317007390536673,
+   "got": 0.5168760734463288,
    "connected": true,
    "oracle_end": "rfchain/bat/1/u/m0"
   },
@@ -52,7 +52,7 @@
    "end": "rfchain/bat/1/u/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.5317007390536673,
+   "got": 0.5168760734463288,
    "connected": true,
    "oracle_end": "rfchain/bat/1/u/m0"
   },
@@ -60,7 +60,7 @@
    "end": "rfchain/bat/1/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 10.634014781073347,
+   "got": 10.337521468926576,
    "connected": true,
    "oracle_end": "rfchain/bat/1/u/m0"
   },
@@ -68,7 +68,7 @@
    "end": "rfchain/bat/1/u/m0",
    "item": "battery",
    "asked": null,
-   "got": 0.6333333333333333,
+   "got": 0.611111111111111,
    "connected": null,
    "oracle_end": "rfchain/bat/1/u/m0"
   },
@@ -76,31 +76,31 @@
    "end": "rfchain/bat/2/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.34444444444444505,
+   "connected": true,
    "oracle_end": "rfchain/bat/2/u/m0"
   },
   {
    "end": "rfchain/bat/2/u/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.34444444444444505,
+   "connected": true,
    "oracle_end": "rfchain/bat/2/u/m0"
   },
   {
    "end": "rfchain/bat/2/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 6.888888888888901,
+   "connected": true,
    "oracle_end": "rfchain/bat/2/u/m0"
   },
   {
    "end": "rfchain/bat/2/u/m0",
    "item": "battery",
    "asked": null,
-   "got": 0.0,
+   "got": 0.4055555555555556,
    "connected": null,
    "oracle_end": "rfchain/bat/2/u/m0"
   },
@@ -108,31 +108,31 @@
    "end": "rfchain/bat/3/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.06111111111111126,
+   "connected": true,
    "oracle_end": "rfchain/bat/3/u/m0"
   },
   {
    "end": "rfchain/bat/3/u/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.06111111111111126,
+   "connected": true,
    "oracle_end": "rfchain/bat/3/u/m0"
   },
   {
    "end": "rfchain/bat/3/u/m0",
    "item": "sulfuric-acid",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.2222222222222254,
+   "connected": true,
    "oracle_end": "rfchain/bat/3/u/m0"
   },
   {
    "end": "rfchain/bat/3/u/m0",
    "item": "battery",
    "asked": null,
-   "got": 0.0,
+   "got": 0.07222222222222223,
    "connected": null,
    "oracle_end": "rfchain/bat/3/u/m0"
   },
@@ -140,7 +140,7 @@
    "end": "rfchain/cu_in",
    "item": "copper-ore",
    "asked": null,
-   "got": 3.5,
+   "got": 5.094444444444445,
    "connected": null,
    "oracle_end": "rfchain/cu_in"
   },
@@ -148,15 +148,15 @@
    "end": "rfchain/cua/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.5941195436507939,
+   "connected": true,
    "oracle_end": "rfchain/cua/0/f/m0"
   },
   {
    "end": "rfchain/cua/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.6666666666666666,
    "connected": null,
    "oracle_end": "rfchain/cua/0/f/m0"
   },
@@ -164,7 +164,7 @@
    "end": "rfchain/cua/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.2348030729166566,
+   "got": 1.7557906746031744,
    "connected": true,
    "oracle_end": "rfchain/cua/1/f/m0"
   },
@@ -172,7 +172,7 @@
    "end": "rfchain/cua/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.3833333333333333,
+   "got": 1.9666666666666666,
    "connected": null,
    "oracle_end": "rfchain/cua/1/f/m0"
   },
@@ -180,7 +180,7 @@
    "end": "rfchain/cua/2/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.4823534226190835,
+   "got": 1.4724327876984136,
    "connected": true,
    "oracle_end": "rfchain/cua/2/f/m0"
   },
@@ -188,7 +188,7 @@
    "end": "rfchain/cua/2/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.6666666666666667,
+   "got": 1.6500000000000001,
    "connected": null,
    "oracle_end": "rfchain/cua/2/f/m0"
   },
@@ -196,7 +196,7 @@
    "end": "rfchain/cub/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 0.9656367261904658,
+   "got": 1.2995178571428563,
    "connected": true,
    "oracle_end": "rfchain/cub/0/f/m0"
   },
@@ -204,7 +204,7 @@
    "end": "rfchain/cub/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.0666666666666667,
+   "got": 1.4555555555555555,
    "connected": null,
    "oracle_end": "rfchain/cub/0/f/m0"
   },
@@ -212,7 +212,7 @@
    "end": "rfchain/ee/0/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.4669634408602178,
+   "got": 0.4669634408602139,
    "connected": true,
    "oracle_end": "rfchain/ee/0/u/m0"
   },
@@ -220,7 +220,7 @@
    "end": "rfchain/ee/0/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.2334817204301089,
+   "got": 0.23348172043010695,
    "connected": true,
    "oracle_end": "rfchain/ee/0/u/m0"
   },
@@ -228,7 +228,7 @@
    "end": "rfchain/ee/0/u/m0",
    "item": "lubricant",
    "asked": null,
-   "got": 3.5022258064516336,
+   "got": 3.502225806451604,
    "connected": true,
    "oracle_end": "rfchain/ee/0/u/m0"
   },
@@ -236,7 +236,7 @@
    "end": "rfchain/ee/0/u/m0",
    "item": "electric-engine-unit",
    "asked": null,
-   "got": 0.2833333333333333,
+   "got": 0.2888888888888889,
    "connected": null,
    "oracle_end": "rfchain/ee/0/u/m0"
   },
@@ -244,7 +244,7 @@
    "end": "rfchain/ee/1/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.437687528225797,
+   "got": 0.5099788754480294,
    "connected": true,
    "oracle_end": "rfchain/ee/1/u/m0"
   },
@@ -252,7 +252,7 @@
    "end": "rfchain/ee/1/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.2188437641128985,
+   "got": 0.2549894377240147,
    "connected": true,
    "oracle_end": "rfchain/ee/1/u/m0"
   },
@@ -260,7 +260,7 @@
    "end": "rfchain/ee/1/u/m0",
    "item": "lubricant",
    "asked": null,
-   "got": 3.2826564616934775,
+   "got": 3.8248415658602206,
    "connected": true,
    "oracle_end": "rfchain/ee/1/u/m0"
   },
@@ -268,7 +268,7 @@
    "end": "rfchain/ee/1/u/m0",
    "item": "electric-engine-unit",
    "asked": null,
-   "got": 0.26666666666666666,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "rfchain/ee/1/u/m0"
   },
@@ -276,7 +276,7 @@
    "end": "rfchain/ee/2/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.16654080645161382,
+   "got": 0.17777777777777726,
    "connected": true,
    "oracle_end": "rfchain/ee/2/u/m0"
   },
@@ -284,7 +284,7 @@
    "end": "rfchain/ee/2/u/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.08327040322580691,
+   "got": 0.08888888888888863,
    "connected": true,
    "oracle_end": "rfchain/ee/2/u/m0"
   },
@@ -292,7 +292,7 @@
    "end": "rfchain/ee/2/u/m0",
    "item": "lubricant",
    "asked": null,
-   "got": 1.2490560483871036,
+   "got": 1.3333333333333295,
    "connected": true,
    "oracle_end": "rfchain/ee/2/u/m0"
   },
@@ -300,7 +300,7 @@
    "end": "rfchain/ee/2/u/m0",
    "item": "electric-engine-unit",
    "asked": null,
-   "got": 0.1,
+   "got": 0.11111111111111112,
    "connected": null,
    "oracle_end": "rfchain/ee/2/u/m0"
   },
@@ -308,7 +308,7 @@
    "end": "rfchain/eng/0/eng/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.2672803763440849,
+   "got": 0.2672803763440867,
    "connected": true,
    "oracle_end": "rfchain/eng/0/eng/m0"
   },
@@ -316,7 +316,7 @@
    "end": "rfchain/eng/0/eng/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.2672803763440849,
+   "got": 0.2672803763440867,
    "connected": true,
    "oracle_end": "rfchain/eng/0/eng/m0"
   },
@@ -324,7 +324,7 @@
    "end": "rfchain/eng/0/eng/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.5345607526881698,
+   "got": 0.5345607526881734,
    "connected": true,
    "oracle_end": "rfchain/eng/0/eng/m0"
   },
@@ -340,7 +340,7 @@
    "end": "rfchain/eng/0/gear/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.43333333333333335,
+   "got": 0.44444444444444425,
    "connected": true,
    "oracle_end": "rfchain/eng/0/gear/m0"
   },
@@ -348,7 +348,7 @@
    "end": "rfchain/eng/0/gear/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.2833333333333333,
+   "got": 0.2722222222222222,
    "connected": null,
    "oracle_end": "rfchain/eng/0/gear/m0"
   },
@@ -372,7 +372,7 @@
    "end": "rfchain/eng/1/eng/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.23295614112903423,
+   "got": 0.18811754211469553,
    "connected": true,
    "oracle_end": "rfchain/eng/1/eng/m0"
   },
@@ -380,7 +380,7 @@
    "end": "rfchain/eng/1/eng/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.23295614112903423,
+   "got": 0.18811754211469553,
    "connected": true,
    "oracle_end": "rfchain/eng/1/eng/m0"
   },
@@ -388,7 +388,7 @@
    "end": "rfchain/eng/1/eng/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.46591228225806847,
+   "got": 0.37623508422939106,
    "connected": true,
    "oracle_end": "rfchain/eng/1/eng/m0"
   },
@@ -396,7 +396,7 @@
    "end": "rfchain/eng/1/eng/m0",
    "item": "engine-unit",
    "asked": null,
-   "got": 0.2833333333333333,
+   "got": 0.2333333333333333,
    "connected": null,
    "oracle_end": "rfchain/eng/1/eng/m0"
   },
@@ -404,7 +404,7 @@
    "end": "rfchain/eng/1/gear/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.33131956989246497,
+   "got": 0.288888888888889,
    "connected": true,
    "oracle_end": "rfchain/eng/1/gear/m0"
   },
@@ -412,7 +412,7 @@
    "end": "rfchain/eng/1/gear/m0",
    "item": "iron-gear-wheel",
    "asked": null,
-   "got": 0.21666666666666667,
+   "got": 0.17777777777777778,
    "connected": null,
    "oracle_end": "rfchain/eng/1/gear/m0"
   },
@@ -420,7 +420,7 @@
    "end": "rfchain/eng/1/pipe/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.3833333333333333,
    "connected": true,
    "oracle_end": "rfchain/eng/1/pipe/m0"
   },
@@ -428,7 +428,7 @@
    "end": "rfchain/eng/1/pipe/m0",
    "item": "pipe",
    "asked": null,
-   "got": 0.36666666666666664,
+   "got": 0.3833333333333333,
    "connected": null,
    "oracle_end": "rfchain/eng/1/pipe/m0"
   },
@@ -436,7 +436,7 @@
    "end": "rfchain/fe_in",
    "item": "iron-ore",
    "asked": null,
-   "got": 8.566666666666666,
+   "got": 10.822222222222223,
    "connected": null,
    "oracle_end": "rfchain/fe_in"
   },
@@ -444,7 +444,7 @@
    "end": "rfchain/fea/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.7,
+   "got": 1.6225198412698407,
    "connected": true,
    "oracle_end": "rfchain/fea/0/f/m0"
   },
@@ -452,7 +452,7 @@
    "end": "rfchain/fea/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.8,
+   "got": 1.8166666666666667,
    "connected": null,
    "oracle_end": "rfchain/fea/0/f/m0"
   },
@@ -460,7 +460,7 @@
    "end": "rfchain/fea/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.617559523809541,
+   "got": 1.6225198412698412,
    "connected": true,
    "oracle_end": "rfchain/fea/1/f/m0"
   },
@@ -468,7 +468,7 @@
    "end": "rfchain/fea/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8166666666666667,
+   "got": 1.8222222222222222,
    "connected": null,
    "oracle_end": "rfchain/fea/1/f/m0"
   },
@@ -476,7 +476,7 @@
    "end": "rfchain/feb/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.9162304315476679,
+   "got": 1.2945575396825386,
    "connected": true,
    "oracle_end": "rfchain/feb/0/f/m0"
   },
@@ -484,7 +484,7 @@
    "end": "rfchain/feb/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.0166666666666666,
+   "got": 1.45,
    "connected": null,
    "oracle_end": "rfchain/feb/0/f/m0"
   },
@@ -492,7 +492,7 @@
    "end": "rfchain/fec/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4823534226190531,
+   "got": 1.4724327876984136,
    "connected": true,
    "oracle_end": "rfchain/fec/0/f/m0"
   },
@@ -500,7 +500,7 @@
    "end": "rfchain/fec/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6666666666666667,
+   "got": 1.6500000000000001,
    "connected": null,
    "oracle_end": "rfchain/fec/0/f/m0"
   },
@@ -508,7 +508,7 @@
    "end": "rfchain/fed/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.5674553571427775,
+   "got": 1.6274801587301593,
    "connected": true,
    "oracle_end": "rfchain/fed/0/f/m0"
   },
@@ -516,7 +516,7 @@
    "end": "rfchain/fed/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.6333333333333333,
+   "got": 1.8222222222222222,
    "connected": null,
    "oracle_end": "rfchain/fed/0/f/m0"
   },
@@ -524,7 +524,7 @@
    "end": "rfchain/fed/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7657113095237946,
+   "got": 1.7607509920634936,
    "connected": true,
    "oracle_end": "rfchain/fed/1/f/m0"
   },
@@ -532,7 +532,7 @@
    "end": "rfchain/fed/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666666,
+   "got": 1.9722222222222223,
    "connected": null,
    "oracle_end": "rfchain/fed/1/f/m0"
   },
@@ -540,7 +540,7 @@
    "end": "rfchain/fed/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4674724702380748,
+   "got": 1.4773931051587315,
    "connected": true,
    "oracle_end": "rfchain/fed/2/f/m0"
   },
@@ -548,7 +548,7 @@
    "end": "rfchain/fed/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.65,
+   "got": 1.6555555555555557,
    "connected": null,
    "oracle_end": "rfchain/fed/2/f/m0"
   },
@@ -556,7 +556,7 @@
    "end": "rfchain/fr/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.11674086021505445,
+   "got": 0.1167408602150541,
    "connected": true,
    "oracle_end": "rfchain/fr/0/u/m0"
   },
@@ -564,7 +564,7 @@
    "end": "rfchain/fr/0/u/m0",
    "item": "battery",
    "asked": null,
-   "got": 0.2334817204301089,
+   "got": 0.2334817204301082,
    "connected": true,
    "oracle_end": "rfchain/fr/0/u/m0"
   },
@@ -572,7 +572,7 @@
    "end": "rfchain/fr/0/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.3502225806451634,
+   "got": 0.35022258064516226,
    "connected": true,
    "oracle_end": "rfchain/fr/0/u/m0"
   },
@@ -580,7 +580,7 @@
    "end": "rfchain/fr/0/u/m0",
    "item": "electric-engine-unit",
    "asked": null,
-   "got": 0.11674086021505445,
+   "got": 0.1167408602150541,
    "connected": true,
    "oracle_end": "rfchain/fr/0/u/m0"
   },
@@ -636,7 +636,7 @@
    "end": "rfchain/fr/2/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.13364018817204246,
+   "got": 0.13812047491039378,
    "connected": true,
    "oracle_end": "rfchain/fr/2/u/m0"
   },
@@ -644,7 +644,7 @@
    "end": "rfchain/fr/2/u/m0",
    "item": "battery",
    "asked": null,
-   "got": 0.2672803763440849,
+   "got": 0.27624094982078756,
    "connected": true,
    "oracle_end": "rfchain/fr/2/u/m0"
   },
@@ -652,7 +652,7 @@
    "end": "rfchain/fr/2/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.40092056451612734,
+   "got": 0.4143614247311813,
    "connected": true,
    "oracle_end": "rfchain/fr/2/u/m0"
   },
@@ -660,7 +660,7 @@
    "end": "rfchain/fr/2/u/m0",
    "item": "electric-engine-unit",
    "asked": null,
-   "got": 0.13364018817204246,
+   "got": 0.13812047491039378,
    "connected": true,
    "oracle_end": "rfchain/fr/2/u/m0"
   },
@@ -668,7 +668,7 @@
    "end": "rfchain/fr/2/u/m0",
    "item": "flying-robot-frame",
    "asked": null,
-   "got": 0.16666666666666666,
+   "got": 0.1722222222222222,
    "connected": null,
    "oracle_end": "rfchain/fr/2/u/m0"
   },
@@ -708,7 +708,7 @@
    "end": "rfchain/fr/3/u/m0",
    "item": "flying-robot-frame",
    "asked": null,
-   "got": 0.15,
+   "got": 0.16666666666666666,
    "connected": null,
    "oracle_end": "rfchain/fr/3/u/m0"
   },
@@ -716,7 +716,7 @@
    "end": "rfchain/fr/4/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.13094587869623714,
+   "got": 0.11164264516128973,
    "connected": true,
    "oracle_end": "rfchain/fr/4/u/m0"
   },
@@ -724,7 +724,7 @@
    "end": "rfchain/fr/4/u/m0",
    "item": "battery",
    "asked": null,
-   "got": 0.2618917573924743,
+   "got": 0.22328529032257946,
    "connected": true,
    "oracle_end": "rfchain/fr/4/u/m0"
   },
@@ -732,7 +732,7 @@
    "end": "rfchain/fr/4/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.3928376360887114,
+   "got": 0.3349279354838692,
    "connected": true,
    "oracle_end": "rfchain/fr/4/u/m0"
   },
@@ -740,7 +740,7 @@
    "end": "rfchain/fr/4/u/m0",
    "item": "electric-engine-unit",
    "asked": null,
-   "got": 0.13094587869623714,
+   "got": 0.11164264516128973,
    "connected": true,
    "oracle_end": "rfchain/fr/4/u/m0"
   },
@@ -748,7 +748,7 @@
    "end": "rfchain/fr/4/u/m0",
    "item": "flying-robot-frame",
    "asked": null,
-   "got": 0.15,
+   "got": 0.13888888888888887,
    "connected": null,
    "oracle_end": "rfchain/fr/4/u/m0"
   },
@@ -756,7 +756,7 @@
    "end": "rfchain/fr/5/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.08333333333333333,
+   "got": 0.0444444444444446,
    "connected": true,
    "oracle_end": "rfchain/fr/5/u/m0"
   },
@@ -764,7 +764,7 @@
    "end": "rfchain/fr/5/u/m0",
    "item": "battery",
    "asked": null,
-   "got": 0.16666666666666666,
+   "got": 0.0888888888888892,
    "connected": true,
    "oracle_end": "rfchain/fr/5/u/m0"
   },
@@ -772,7 +772,7 @@
    "end": "rfchain/fr/5/u/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.25,
+   "got": 0.1333333333333338,
    "connected": true,
    "oracle_end": "rfchain/fr/5/u/m0"
   },
@@ -780,7 +780,7 @@
    "end": "rfchain/fr/5/u/m0",
    "item": "electric-engine-unit",
    "asked": null,
-   "got": 0.08333333333333333,
+   "got": 0.0444444444444446,
    "connected": true,
    "oracle_end": "rfchain/fr/5/u/m0"
   },
@@ -788,7 +788,7 @@
    "end": "rfchain/fr/5/u/m0",
    "item": "flying-robot-frame",
    "asked": null,
-   "got": 0.11666666666666667,
+   "got": 0.05555555555555556,
    "connected": null,
    "oracle_end": "rfchain/fr/5/u/m0"
   },
@@ -796,7 +796,7 @@
    "end": "rfchain/frames",
    "item": "flying-robot-frame",
    "asked": 2.25,
-   "got": 0.8666666666666667,
+   "got": 0.8555555555555555,
    "connected": true,
    "oracle_end": "rfchain/frames"
   },
@@ -804,7 +804,7 @@
    "end": "rfchain/g1/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.0474193548386816,
+   "got": 1.2000000000000026,
    "connected": true,
    "oracle_end": "rfchain/g1/0/c/m0"
   },
@@ -812,7 +812,7 @@
    "end": "rfchain/g1/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.566666666666667,
+   "got": 2.977777777777778,
    "connected": null,
    "oracle_end": "rfchain/g1/0/c/m0"
   },
@@ -820,7 +820,7 @@
    "end": "rfchain/g1/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.8166666666666819,
+   "got": 1.0055555555555555,
    "connected": true,
    "oracle_end": "rfchain/g1/0/g/m0"
   },
@@ -828,7 +828,7 @@
    "end": "rfchain/g1/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.4500000000000455,
+   "got": 3.016666666666667,
    "connected": true,
    "oracle_end": "rfchain/g1/0/g/m0"
   },
@@ -836,7 +836,7 @@
    "end": "rfchain/g1/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 1.0166666666666666,
+   "got": 1.2444444444444445,
    "connected": null,
    "oracle_end": "rfchain/g1/0/g/m0"
   },
@@ -844,7 +844,7 @@
    "end": "rfchain/g2/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 2.0,
+   "got": 3.199999999999999,
    "connected": true,
    "oracle_end": "rfchain/g2/0/c/m0"
   },
@@ -852,7 +852,7 @@
    "end": "rfchain/g2/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 4.966666666666667,
+   "got": 7.933333333333334,
    "connected": null,
    "oracle_end": "rfchain/g2/0/c/m0"
   },
@@ -860,7 +860,7 @@
    "end": "rfchain/g2/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8008020833333527,
+   "got": 2.6333333333333315,
    "connected": true,
    "oracle_end": "rfchain/g2/0/g/m0"
   },
@@ -868,7 +868,7 @@
    "end": "rfchain/g2/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 5.402406250000058,
+   "got": 7.899999999999994,
    "connected": true,
    "oracle_end": "rfchain/g2/0/g/m0"
   },
@@ -876,7 +876,7 @@
    "end": "rfchain/g2/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 2.2333333333333334,
+   "got": 3.266666666666667,
    "connected": null,
    "oracle_end": "rfchain/g2/0/g/m0"
   },
@@ -884,7 +884,7 @@
    "end": "rfchain/lube_in",
    "item": "lubricant",
    "asked": null,
-   "got": 8.05,
+   "got": 8.666666666666666,
    "connected": null,
    "oracle_end": "rfchain/lube_in"
   },
@@ -892,15 +892,15 @@
    "end": "rfchain/sa/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.7824900793650826,
+   "connected": true,
    "oracle_end": "rfchain/sa/0/f/m0"
   },
   {
    "end": "rfchain/sa/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.4000000000000001,
    "connected": null,
    "oracle_end": "rfchain/sa/0/f/m0"
   },
@@ -908,7 +908,7 @@
    "end": "rfchain/sa/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9077723214285622,
+   "got": 1.180091493468917,
    "connected": true,
    "oracle_end": "rfchain/sa/1/f/m0"
   },
@@ -916,7 +916,7 @@
    "end": "rfchain/sa/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.43333333333333335,
+   "got": 0.26666666666666666,
    "connected": null,
    "oracle_end": "rfchain/sa/1/f/m0"
   },
@@ -924,15 +924,15 @@
    "end": "rfchain/sb/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.7576884920634956,
+   "connected": true,
    "oracle_end": "rfchain/sb/0/f/m0"
   },
   {
    "end": "rfchain/sb/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.39444444444444443,
    "connected": null,
    "oracle_end": "rfchain/sb/0/f/m0"
   },
@@ -940,7 +940,7 @@
    "end": "rfchain/sb/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.5563014078000871,
+   "got": 1.0930423311425257,
    "connected": true,
    "oracle_end": "rfchain/sb/1/f/m0"
   },
@@ -948,7 +948,7 @@
    "end": "rfchain/sb/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.11666666666666667,
+   "got": 0.24444444444444446,
    "connected": null,
    "oracle_end": "rfchain/sb/1/f/m0"
   },
@@ -956,7 +956,7 @@
    "end": "rfchain/sb/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9077723214285622,
+   "got": 0.12103174603174627,
    "connected": true,
    "oracle_end": "rfchain/sb/2/f/m0"
   },
@@ -964,20 +964,20 @@
    "end": "rfchain/sb/2/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.4166666666666667,
+   "got": 0.027777777777777776,
    "connected": null,
    "oracle_end": "rfchain/sb/2/f/m0"
   }
  ],
  "ticks": 3600,
  "warm": "settle",
- "windows": 120,
- "settled": false,
- "start": 429000,
+ "windows": 10,
+ "settled": true,
+ "start": 25800,
  "factorio": "2.1.26",
  "research": "all",
  "metered_drivers": [],
  "passed": false,
  "layout_sha256": "e9b000d25f0e5a58faef0c517b0c7cd56826eb5f7a819dccaf866420f7127690",
- "date": "2026-12-07T23:50:32"
+ "date": "2026-12-08T00:38:54"
 }
