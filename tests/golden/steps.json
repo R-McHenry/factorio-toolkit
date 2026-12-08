@@ -1136,12 +1136,12 @@
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4.fkp": "c248777ea56e39de",
+     "bus4.fkp": "bd68e2ac4b997957",
      "nauvis.fkp": "d044c45aa566b941"
     },
     "verdicts": [
-     "bus4: verdict: short (7 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)",
-     "verdict: short (7 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)"
+     "bus4: verdict: complete (7 nets: every net connected, nothing leaking, every ask met)",
+     "verdict: complete (7 nets: every net connected, nothing leaking, every ask met)"
     ]
    },
    "fresh": {
@@ -1151,12 +1151,12 @@
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4.fkp": "c248777ea56e39de",
+     "bus4.fkp": "bd68e2ac4b997957",
      "nauvis.fkp": "d044c45aa566b941"
     },
     "verdicts": [
-     "bus4: verdict: short (7 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)",
-     "verdict: short (7 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)"
+     "bus4: verdict: complete (7 nets: every net connected, nothing leaking, every ask met)",
+     "verdict: complete (7 nets: every net connected, nothing leaking, every ask met)"
     ]
    },
    "second": {
@@ -1166,12 +1166,12 @@
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4.fkp": "c248777ea56e39de",
+     "bus4.fkp": "bd68e2ac4b997957",
      "nauvis.fkp": "d044c45aa566b941"
     },
     "verdicts": [
-     "bus4: verdict: short (7 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)",
-     "verdict: short (7 nets: 0 not routed, 0 design-bound, 0 limited by setting, 2 unresolved)"
+     "bus4: verdict: complete (7 nets: every net connected, nothing leaking, every ask met)",
+     "verdict: complete (7 nets: every net connected, nothing leaking, every ask met)"
     ]
    }
   },
@@ -1183,12 +1183,12 @@
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4ribs.fkp": "f6571f6ba725834e",
+     "bus4ribs.fkp": "b64fb54631af4c80",
      "nauvis.fkp": "9c214277a4459c97"
     },
     "verdicts": [
-     "bus4ribs: verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 7 unresolved)",
-     "verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 7 unresolved)"
+     "bus4ribs: verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
+     "verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
     ]
    },
    "fresh": {
@@ -1198,12 +1198,12 @@
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4ribs.fkp": "f6571f6ba725834e",
+     "bus4ribs.fkp": "b64fb54631af4c80",
      "nauvis.fkp": "9c214277a4459c97"
     },
     "verdicts": [
-     "bus4ribs: verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 7 unresolved)",
-     "verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 7 unresolved)"
+     "bus4ribs: verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
+     "verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
     ]
    },
    "second": {
@@ -1213,12 +1213,12 @@
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4ribs.fkp": "0c6f623b46cb6ae0",
+     "bus4ribs.fkp": "fbc4934061df6477",
      "nauvis.fkp": "9c214277a4459c97"
     },
     "verdicts": [
-     "bus4ribs: verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 7 unresolved)",
-     "verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 7 unresolved)"
+     "bus4ribs: verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
+     "verdict: short (18 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
     ]
    }
   },
@@ -1234,8 +1234,8 @@
      "nauvis.fkp": "5bd143cda8dc8e07"
     },
     "verdicts": [
-     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 6 unresolved)",
-     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 6 unresolved)"
+     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
+     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
     ]
    },
    "fresh": {
@@ -1249,8 +1249,8 @@
      "nauvis.fkp": "5bd143cda8dc8e07"
     },
     "verdicts": [
-     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 6 unresolved)",
-     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 6 unresolved)"
+     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
+     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
     ]
    },
    "second": {
@@ -1264,8 +1264,8 @@
      "nauvis.fkp": "5bd143cda8dc8e07"
     },
     "verdicts": [
-     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 6 unresolved)",
-     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 6 unresolved)"
+     "busbase: verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)",
+     "verdict: short (38 nets: 0 not routed, 0 design-bound, 0 limited by setting, 3 unresolved)"
     ]
    }
   },
