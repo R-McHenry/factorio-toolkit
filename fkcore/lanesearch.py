@@ -2689,11 +2689,12 @@ def native_on():
 #: refused a hit whose path ran over itself (``_leg_clear``), 0.5.7 makes a jump pay the price
 #: of a tunnel under another net's tunnel on its axis (the finish's W12: ``unitroute.Soft.spans``),
 #: 0.5.8 (the finish's W16) is the same leg in the kernel that lost the tile-state searches,
-#: 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``), and
+#: 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``),
 #: 0.5.10 meets a belt end on a host tile of its ``alias`` (the finish's W17: no leg is left to
-#: Python). tests/test_lane_parity.py holds the two legs together; any other version found is
-#: an error (``native_on``)
-KERNEL = "0.5.10"
+#: Python), and 0.5.11 works the heuristic out once a tile (the same legs, faster).
+#: tests/test_lane_parity.py holds the two legs together; any other version found is an error
+#: (``native_on``)
+KERNEL = "0.5.11"
 
 
 def _leg_native(sp, starts, targets, limit):

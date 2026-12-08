@@ -403,7 +403,10 @@ pub fn lane_astar<'py>(
             _ => None,
         })
         .collect();
-    let hh = |x: i64, y: i64| -> f64 {
+    // the heuristic is a function of the tile alone, and a tile is pushed as many states
+    // (headings, lanes, an exit) many times over: each tile's value is worked out once
+    // (0.5.11; it scans every target, entry and host tile)
+    let hh_raw = |x: i64, y: i64| -> f64 {
         let mut best = i64::MAX;
         for &i in &targets {
             best = best.min(s.goals[i].h(x, y));
@@ -415,6 +418,15 @@ pub fn lane_astar<'py>(
             best = best.min(((x - t.0).abs() + (y - t.1).abs() - 1).max(0));
         }
         if best == i64::MAX { 0.0 } else { best as f64 * s.hscale }
+    };
+    let hmemo: std::cell::RefCell<FxHashMap<T, f64>> = std::cell::RefCell::new(FxHashMap::default());
+    let hh = |x: i64, y: i64| -> f64 {
+        if let Some(&v) = hmemo.borrow().get(&(x, y)) {
+            return v;
+        }
+        let v = hh_raw(x, y);
+        hmemo.borrow_mut().insert((x, y), v);
+        v
     };
     let soft = !s.grid.soft.is_empty();
     let soft_at = |t: T| -> f64 { if soft { s.grid.soft.get(&t).copied().unwrap_or(0.0) } else { 0.0 } };
