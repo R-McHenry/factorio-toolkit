@@ -1,0 +1,202 @@
+[
+ {
+  "name": "z3_0",
+  "text": "m1 = Assembler<recipe=pipe> @(4, 8)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(4, 20)\nx_pipe = Chest<provider> @(4, 0)\nnet n1: s_iron -> m1\nnet n2: m1 -> x_pipe\n"
+ },
+ {
+  "name": "z3_1",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(8, 0)\nm2 = Assembler<recipe=transport-belt> @(16, 12)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(12, 12)\nx_transp = Chest<provider> @(0, 4)\nnet n1: s_iron -> m1, m2\nnet n2: m1 -> m2\nnet n3: m2 -> x_transp\n"
+ },
+ {
+  "name": "z3_2",
+  "text": "m1 = Assembler<recipe=copper-cable> @(0, 8)\nm2 = Assembler<recipe=electronic-circuit> @(8, 4)\nm3 = Assembler<recipe=electronic-circuit> @(4, 8)\nm4 = Assembler<recipe=iron-gear-wheel> @(8, 12)\nm5 = Assembler<recipe=iron-gear-wheel> @(8, 0)\ns_copper = Chest<requester, item=copper-plate, rate=1/s> @(4, 16)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(8, 16)\nx_electr = Chest<provider> @(4, 20)\nx_ironge = Chest<provider> @(0, 12)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5\nnet n3: m1 -> m2, m3\nnet n4: m2, m3 -> x_electr\nnet n5: m4, m5 -> x_ironge\n"
+ },
+ {
+  "name": "z3_3",
+  "text": "m1 = Assembler<recipe=copper-cable> @(0, 12)\nm2 = Assembler<recipe=iron-gear-wheel> @(4, 0)\nm3 = Assembler<recipe=iron-gear-wheel> @(8, 4)\nm4 = Assembler<recipe=transport-belt> @(0, 16)\nm5 = Assembler<recipe=transport-belt> @(0, 0)\ns_copper = Chest<requester, item=copper-plate, rate=8/s> @(8, 0)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(4, 8)\nx_transp = Chest<provider> @(8, 20)\nx_copper = Chest<provider> @(8, 16)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5\nnet n3: m1 -> x_copper\nnet n4: m2, m3 -> m4, m5\nnet n5: m4, m5 -> x_transp\n"
+ },
+ {
+  "name": "z3_4",
+  "text": "m1 = Assembler<recipe=copper-cable> @(16, 12)\nm2 = Assembler<recipe=electronic-circuit> @(12, 20)\nm3 = Assembler<recipe=inserter> @(12, 0)\nm4 = Assembler<recipe=iron-gear-wheel> @(0, 20)\nm5 = Assembler<recipe=iron-gear-wheel> @(16, 16)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(8, 4)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(16, 20)\nx_insert = Chest<provider> @(4, 4)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5\nnet n3: m1 -> m2\nnet n4: m2 -> m3\nnet n5: m3 -> x_insert\nnet n6: m4, m5 -> m3\n"
+ },
+ {
+  "name": "z3_5",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 12)\nm2 = Assembler<recipe=electronic-circuit> @(12, 12)\nm3 = Assembler<recipe=electronic-circuit> @(0, 20)\nm4 = Assembler<recipe=iron-gear-wheel> @(12, 16)\nm5 = Assembler<recipe=transport-belt> @(4, 16)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(4, 8)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(12, 8)\nx_transp = Chest<provider> @(0, 4)\nx_electr = Chest<provider> @(4, 20)\nx_copper = Chest<provider> @(8, 20)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5\nnet n3: m1 -> m2, m3, x_copper\nnet n4: m2, m3 -> x_electr\nnet n5: m4 -> m5\nnet n6: m5 -> x_transp\n"
+ },
+ {
+  "name": "z3_6",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(12, 16)\nm2 = Assembler<recipe=pipe> @(12, 0)\nm3 = Assembler<recipe=pipe> @(12, 20)\nm4 = Assembler<recipe=transport-belt> @(8, 0)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(16, 4)\nx_transp = Chest<provider> @(8, 16)\nx_pipe = Chest<provider> @(4, 16)\nnet n1: s_iron -> m1, m2, m3, m4\nnet n2: m1 -> m4\nnet n3: m2, m3 -> x_pipe\nnet n4: m4 -> x_transp\n"
+ },
+ {
+  "name": "z3_7",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(8, 12)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(4, 0)\nx_ironge = Chest<provider> @(8, 4)\nnet n1: s_iron -> m1\nnet n2: m1 -> x_ironge\n"
+ },
+ {
+  "name": "z3_8",
+  "text": "m1 = Assembler<recipe=copper-cable> @(0, 4)\nm2 = Assembler<recipe=electronic-circuit> @(8, 0)\nm3 = Assembler<recipe=inserter> @(12, 0)\nm4 = Assembler<recipe=iron-gear-wheel> @(12, 16)\nm5 = Assembler<recipe=transport-belt> @(4, 20)\ns_copper = Chest<requester, item=copper-plate, rate=2/s> @(8, 12)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(12, 8)\nx_insert = Chest<provider> @(8, 8)\nx_ironge = Chest<provider> @(4, 4)\nx_transp = Chest<provider> @(0, 16)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5\nnet n3: m1 -> m2\nnet n4: m2 -> m3\nnet n5: m3 -> x_insert\nnet n6: m4 -> m3, m5, x_ironge\nnet n7: m5 -> x_transp\n"
+ },
+ {
+  "name": "z3_9",
+  "text": "m1 = Assembler<recipe=copper-cable> @(8, 8)\nm2 = Assembler<recipe=electronic-circuit> @(8, 0)\nm3 = Assembler<recipe=inserter> @(8, 16)\nm4 = Assembler<recipe=inserter> @(4, 12)\nm5 = Assembler<recipe=iron-gear-wheel> @(0, 0)\ns_copper = Chest<requester, item=copper-plate, rate=2/s> @(8, 20)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(4, 8)\nx_insert = Chest<provider> @(4, 0)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5\nnet n3: m1 -> m2\nnet n4: m2 -> m3, m4\nnet n5: m3, m4 -> x_insert\nnet n6: m5 -> m3, m4\n"
+ },
+ {
+  "name": "z3_10",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(20, 4)\nm2 = Assembler<recipe=iron-gear-wheel> @(12, 8)\nm3 = Assembler<recipe=transport-belt> @(8, 20)\nm4 = Assembler<recipe=transport-belt> @(20, 20)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(16, 4)\nx_transp = Chest<provider> @(0, 8)\nnet n1: s_iron -> m1, m2, m3, m4\nnet n2: m1, m2 -> m3, m4\nnet n3: m3, m4 -> x_transp\n"
+ },
+ {
+  "name": "z3_11",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(16, 12)\nm2 = Assembler<recipe=pipe> @(20, 8)\nm3 = Assembler<recipe=pipe> @(20, 12)\nm4 = Assembler<recipe=transport-belt> @(4, 12)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(0, 8)\nx_transp = Chest<provider> @(16, 0)\nx_pipe = Chest<provider> @(8, 20)\nx_ironge = Chest<provider> @(0, 20)\nnet n1: s_iron -> m1, m2, m3, m4\nnet n2: m1 -> m4, x_ironge\nnet n3: m2, m3 -> x_pipe\nnet n4: m4 -> x_transp\n"
+ },
+ {
+  "name": "z3_12",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 16)\nm2 = Assembler<recipe=electronic-circuit> @(0, 0)\nm3 = Assembler<recipe=inserter> @(12, 0)\nm4 = Assembler<recipe=inserter> @(8, 4)\nm5 = Assembler<recipe=iron-gear-wheel> @(12, 8)\nm6 = Assembler<recipe=pipe> @(8, 20)\nm7 = Assembler<recipe=pipe> @(12, 16)\ns_copper = Chest<requester, item=copper-plate, rate=1/s> @(4, 8)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(0, 8)\nx_electr = Chest<provider> @(8, 8)\nx_insert = Chest<provider> @(12, 4)\nx_pipe = Chest<provider> @(4, 0)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5, m6, m7\nnet n3: m1 -> m2\nnet n4: m2 -> m3, m4, x_electr\nnet n5: m3, m4 -> x_insert\nnet n6: m5 -> m3, m4\nnet n7: m6, m7 -> x_pipe\n"
+ },
+ {
+  "name": "z3_13",
+  "text": "m1 = Assembler<recipe=pipe> @(12, 16)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(0, 20)\nx_pipe = Chest<provider> @(4, 20)\nnet n1: s_iron -> m1\nnet n2: m1 -> x_pipe\n"
+ },
+ {
+  "name": "z3_14",
+  "text": "m1 = Assembler<recipe=copper-cable> @(12, 12)\nm2 = Assembler<recipe=copper-cable> @(4, 4)\nm3 = Assembler<recipe=iron-gear-wheel> @(12, 0)\ns_copper = Chest<requester, item=copper-plate, rate=8/s> @(4, 0)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(4, 16)\nx_copper = Chest<provider> @(0, 12)\nx_ironge = Chest<provider> @(0, 16)\nnet n1: s_copper -> m1, m2\nnet n2: s_iron -> m3\nnet n3: m1, m2 -> x_copper\nnet n4: m3 -> x_ironge\n"
+ },
+ {
+  "name": "z3_15",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 8)\nm2 = Assembler<recipe=iron-gear-wheel> @(12, 0)\nm3 = Assembler<recipe=pipe> @(16, 4)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(0, 4)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(8, 16)\nx_ironge = Chest<provider> @(12, 4)\nx_copper = Chest<provider> @(12, 20)\nx_pipe = Chest<provider> @(0, 20)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3\nnet n3: m1 -> x_copper\nnet n4: m2 -> x_ironge\nnet n5: m3 -> x_pipe\n"
+ },
+ {
+  "name": "z3_16",
+  "text": "m1 = Assembler<recipe=copper-cable> @(8, 0)\nm2 = Assembler<recipe=iron-gear-wheel> @(0, 0)\nm3 = Assembler<recipe=transport-belt> @(12, 4)\nm4 = Assembler<recipe=transport-belt> @(8, 4)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(4, 12)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(4, 0)\nx_copper = Chest<provider> @(12, 8)\nx_transp = Chest<provider> @(0, 12)\nx_ironge = Chest<provider> @(4, 4)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4\nnet n3: m1 -> x_copper\nnet n4: m2 -> m3, m4, x_ironge\nnet n5: m3, m4 -> x_transp\n"
+ },
+ {
+  "name": "z3_17",
+  "text": "m1 = Assembler<recipe=copper-cable> @(20, 16)\nm2 = Assembler<recipe=copper-cable> @(0, 0)\nm3 = Assembler<recipe=electronic-circuit> @(16, 16)\nm4 = Assembler<recipe=iron-gear-wheel> @(20, 12)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(12, 16)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(8, 20)\nx_ironge = Chest<provider> @(20, 0)\nx_copper = Chest<provider> @(0, 4)\nx_electr = Chest<provider> @(4, 12)\nnet n1: s_copper -> m1, m2\nnet n2: s_iron -> m3, m4\nnet n3: m1, m2 -> m3, x_copper\nnet n4: m3 -> x_electr\nnet n5: m4 -> x_ironge\n"
+ },
+ {
+  "name": "z3_18",
+  "text": "m1 = Assembler<recipe=copper-cable> @(0, 4)\nm2 = Assembler<recipe=electronic-circuit> @(8, 0)\nm3 = Assembler<recipe=pipe> @(16, 16)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(4, 4)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(12, 4)\nx_electr = Chest<provider> @(16, 0)\nx_pipe = Chest<provider> @(12, 20)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3\nnet n3: m1 -> m2\nnet n4: m2 -> x_electr\nnet n5: m3 -> x_pipe\n"
+ },
+ {
+  "name": "z3_19",
+  "text": "m1 = Assembler<recipe=pipe> @(12, 0)\nm2 = Assembler<recipe=pipe> @(12, 12)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(0, 20)\nx_pipe = Chest<provider> @(16, 4)\nnet n1: s_iron -> m1, m2\nnet n2: m1, m2 -> x_pipe\n"
+ },
+ {
+  "name": "z3_20",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(0, 16)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(12, 20)\nx_ironge = Chest<provider> @(4, 8)\nnet n1: s_iron -> m1\nnet n2: m1 -> x_ironge\n"
+ },
+ {
+  "name": "z3_21",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 0)\nm2 = Assembler<recipe=electronic-circuit> @(4, 12)\nm3 = Assembler<recipe=inserter> @(12, 12)\nm4 = Assembler<recipe=iron-gear-wheel> @(8, 4)\ns_copper = Chest<requester, item=copper-plate, rate=8/s> @(20, 4)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(16, 4)\nx_electr = Chest<provider> @(12, 8)\nx_insert = Chest<provider> @(0, 16)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4\nnet n3: m1 -> m2\nnet n4: m2 -> m3, x_electr\nnet n5: m3 -> x_insert\nnet n6: m4 -> m3\n"
+ },
+ {
+  "name": "z3_22",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 8)\nm2 = Assembler<recipe=electronic-circuit> @(8, 20)\nm3 = Assembler<recipe=electronic-circuit> @(8, 8)\nm4 = Assembler<recipe=inserter> @(4, 12)\nm5 = Assembler<recipe=inserter> @(4, 20)\nm6 = Assembler<recipe=iron-gear-wheel> @(0, 4)\ns_copper = Chest<requester, item=copper-plate, rate=2/s> @(8, 16)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(4, 4)\nx_insert = Chest<provider> @(0, 0)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5, m6\nnet n3: m1 -> m2, m3\nnet n4: m2, m3 -> m4, m5\nnet n5: m4, m5 -> x_insert\nnet n6: m6 -> m4, m5\n"
+ },
+ {
+  "name": "z3_23",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(0, 8)\nm2 = Assembler<recipe=transport-belt> @(4, 4)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(8, 4)\nx_transp = Chest<provider> @(0, 12)\nnet n1: s_iron -> m1, m2\nnet n2: m1 -> m2\nnet n3: m2 -> x_transp\n"
+ },
+ {
+  "name": "z3_24",
+  "text": "m1 = Assembler<recipe=copper-cable> @(16, 12)\nm2 = Assembler<recipe=electronic-circuit> @(4, 20)\nm3 = Assembler<recipe=electronic-circuit> @(12, 20)\nm4 = Assembler<recipe=inserter> @(12, 0)\nm5 = Assembler<recipe=iron-gear-wheel> @(16, 8)\nm6 = Assembler<recipe=iron-gear-wheel> @(16, 4)\nm7 = Assembler<recipe=transport-belt> @(4, 0)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(0, 0)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(0, 12)\nx_insert = Chest<provider> @(0, 4)\nx_transp = Chest<provider> @(12, 4)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5, m6, m7\nnet n3: m1 -> m2, m3\nnet n4: m2, m3 -> m4\nnet n5: m4 -> x_insert\nnet n6: m5, m6 -> m4, m7\nnet n7: m7 -> x_transp\n"
+ },
+ {
+  "name": "z3_25",
+  "text": "m1 = Assembler<recipe=copper-cable> @(12, 8)\nm2 = Assembler<recipe=electronic-circuit> @(0, 4)\nm3 = Assembler<recipe=pipe> @(4, 20)\nm4 = Assembler<recipe=pipe> @(12, 4)\ns_copper = Chest<requester, item=copper-plate, rate=8/s> @(4, 12)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(8, 12)\nx_electr = Chest<provider> @(4, 8)\nx_pipe = Chest<provider> @(16, 0)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4\nnet n3: m1 -> m2\nnet n4: m2 -> x_electr\nnet n5: m3, m4 -> x_pipe\n"
+ },
+ {
+  "name": "z3_26",
+  "text": "m1 = Assembler<recipe=copper-cable> @(12, 16)\nm2 = Assembler<recipe=electronic-circuit> @(16, 0)\nm3 = Assembler<recipe=inserter> @(8, 12)\nm4 = Assembler<recipe=iron-gear-wheel> @(0, 4)\ns_copper = Chest<requester, item=copper-plate, rate=1/s> @(12, 12)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(16, 20)\nx_electr = Chest<provider> @(0, 8)\nx_insert = Chest<provider> @(0, 0)\nx_copper = Chest<provider> @(12, 4)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4\nnet n3: m1 -> m2, x_copper\nnet n4: m2 -> m3, x_electr\nnet n5: m3 -> x_insert\nnet n6: m4 -> m3\n"
+ },
+ {
+  "name": "z3_27",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(0, 0)\nm2 = Assembler<recipe=pipe> @(12, 12)\nm3 = Assembler<recipe=pipe> @(8, 16)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(4, 8)\nx_ironge = Chest<provider> @(0, 4)\nx_pipe = Chest<provider> @(4, 20)\nnet n1: s_iron -> m1, m2, m3\nnet n2: m1 -> x_ironge\nnet n3: m2, m3 -> x_pipe\n"
+ },
+ {
+  "name": "z3_28",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(4, 20)\nm2 = Assembler<recipe=pipe> @(0, 8)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(4, 0)\nx_pipe = Chest<provider> @(0, 20)\nx_ironge = Chest<provider> @(8, 4)\nnet n1: s_iron -> m1, m2\nnet n2: m1 -> x_ironge\nnet n3: m2 -> x_pipe\n"
+ },
+ {
+  "name": "z3_29",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 0)\nm2 = Assembler<recipe=electronic-circuit> @(8, 20)\nm3 = Assembler<recipe=electronic-circuit> @(8, 4)\nm4 = Assembler<recipe=iron-gear-wheel> @(0, 20)\nm5 = Assembler<recipe=transport-belt> @(8, 8)\nm6 = Assembler<recipe=transport-belt> @(8, 0)\ns_copper = Chest<requester, item=copper-plate, rate=8/s> @(12, 16)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(0, 0)\nx_electr = Chest<provider> @(0, 16)\nx_transp = Chest<provider> @(12, 20)\nx_copper = Chest<provider> @(8, 16)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5, m6\nnet n3: m1 -> m2, m3, x_copper\nnet n4: m2, m3 -> x_electr\nnet n5: m4 -> m5, m6\nnet n6: m5, m6 -> x_transp\n"
+ },
+ {
+  "name": "z3_30",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 20)\nm2 = Assembler<recipe=electronic-circuit> @(0, 12)\nm3 = Assembler<recipe=iron-gear-wheel> @(12, 20)\ns_copper = Chest<requester, item=copper-plate, rate=1/s> @(12, 0)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(8, 8)\nx_ironge = Chest<provider> @(4, 12)\nx_copper = Chest<provider> @(8, 0)\nx_electr = Chest<provider> @(0, 16)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3\nnet n3: m1 -> m2, x_copper\nnet n4: m2 -> x_electr\nnet n5: m3 -> x_ironge\n"
+ },
+ {
+  "name": "z3_31",
+  "text": "m1 = Assembler<recipe=copper-cable> @(12, 12)\nm2 = Assembler<recipe=copper-cable> @(12, 0)\nm3 = Assembler<recipe=iron-gear-wheel> @(12, 8)\ns_copper = Chest<requester, item=copper-plate, rate=2/s> @(12, 16)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(4, 0)\nx_ironge = Chest<provider> @(8, 16)\nx_copper = Chest<provider> @(8, 0)\nnet n1: s_copper -> m1, m2\nnet n2: s_iron -> m3\nnet n3: m1, m2 -> x_copper\nnet n4: m3 -> x_ironge\n"
+ },
+ {
+  "name": "z3_32",
+  "text": "m1 = Assembler<recipe=copper-cable> @(8, 0)\nm2 = Assembler<recipe=copper-cable> @(16, 12)\nm3 = Assembler<recipe=electronic-circuit> @(16, 20)\nm4 = Assembler<recipe=iron-gear-wheel> @(8, 16)\nm5 = Assembler<recipe=iron-gear-wheel> @(20, 12)\nm6 = Assembler<recipe=pipe> @(16, 16)\nm7 = Assembler<recipe=pipe> @(12, 12)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(20, 0)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(8, 20)\nx_electr = Chest<provider> @(0, 4)\nx_pipe = Chest<provider> @(20, 16)\nx_ironge = Chest<provider> @(4, 16)\nnet n1: s_copper -> m1, m2\nnet n2: s_iron -> m3, m4, m5, m6, m7\nnet n3: m1, m2 -> m3\nnet n4: m3 -> x_electr\nnet n5: m4, m5 -> x_ironge\nnet n6: m6, m7 -> x_pipe\n"
+ },
+ {
+  "name": "z3_33",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 12)\nm2 = Assembler<recipe=copper-cable> @(4, 20)\nm3 = Assembler<recipe=electronic-circuit> @(0, 20)\nm4 = Assembler<recipe=inserter> @(12, 12)\nm5 = Assembler<recipe=iron-gear-wheel> @(12, 0)\ns_copper = Chest<requester, item=copper-plate, rate=2/s> @(0, 16)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(0, 4)\nx_electr = Chest<provider> @(12, 16)\nx_insert = Chest<provider> @(0, 0)\nnet n1: s_copper -> m1, m2\nnet n2: s_iron -> m3, m4, m5\nnet n3: m1, m2 -> m3\nnet n4: m3 -> m4, x_electr\nnet n5: m4 -> x_insert\nnet n6: m5 -> m4\n"
+ },
+ {
+  "name": "z3_34",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(12, 4)\nm2 = Assembler<recipe=pipe> @(8, 4)\nm3 = Assembler<recipe=transport-belt> @(4, 8)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(4, 20)\nx_transp = Chest<provider> @(12, 12)\nx_pipe = Chest<provider> @(4, 12)\nnet n1: s_iron -> m1, m2, m3\nnet n2: m1 -> m3\nnet n3: m2 -> x_pipe\nnet n4: m3 -> x_transp\n"
+ },
+ {
+  "name": "z3_35",
+  "text": "m1 = Assembler<recipe=copper-cable> @(16, 16)\nm2 = Assembler<recipe=electronic-circuit> @(0, 8)\nm3 = Assembler<recipe=inserter> @(4, 0)\nm4 = Assembler<recipe=iron-gear-wheel> @(12, 12)\ns_copper = Chest<requester, item=copper-plate, rate=1/s> @(16, 4)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(4, 12)\nx_insert = Chest<provider> @(4, 16)\nx_electr = Chest<provider> @(16, 8)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4\nnet n3: m1 -> m2\nnet n4: m2 -> m3, x_electr\nnet n5: m3 -> x_insert\nnet n6: m4 -> m3\n"
+ },
+ {
+  "name": "z3_36",
+  "text": "m1 = Assembler<recipe=copper-cable> @(8, 0)\nm2 = Assembler<recipe=electronic-circuit> @(12, 8)\nm3 = Assembler<recipe=inserter> @(8, 12)\nm4 = Assembler<recipe=iron-gear-wheel> @(8, 8)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(12, 4)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(4, 16)\nx_insert = Chest<provider> @(0, 16)\nx_copper = Chest<provider> @(12, 20)\nx_electr = Chest<provider> @(0, 8)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4\nnet n3: m1 -> m2, x_copper\nnet n4: m2 -> m3, x_electr\nnet n5: m3 -> x_insert\nnet n6: m4 -> m3\n"
+ },
+ {
+  "name": "z3_37",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 4)\nm2 = Assembler<recipe=copper-cable> @(4, 8)\nm3 = Assembler<recipe=electronic-circuit> @(4, 0)\nm4 = Assembler<recipe=iron-gear-wheel> @(8, 20)\nm5 = Assembler<recipe=pipe> @(12, 12)\nm6 = Assembler<recipe=transport-belt> @(0, 0)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(0, 12)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(0, 20)\nx_pipe = Chest<provider> @(8, 16)\nx_electr = Chest<provider> @(8, 8)\nx_transp = Chest<provider> @(4, 20)\nnet n1: s_copper -> m1, m2\nnet n2: s_iron -> m3, m4, m5, m6\nnet n3: m1, m2 -> m3\nnet n4: m3 -> x_electr\nnet n5: m4 -> m6\nnet n6: m5 -> x_pipe\nnet n7: m6 -> x_transp\n"
+ },
+ {
+  "name": "z3_38",
+  "text": "m1 = Assembler<recipe=copper-cable> @(8, 16)\nm2 = Assembler<recipe=copper-cable> @(16, 16)\nm3 = Assembler<recipe=electronic-circuit> @(16, 0)\nm4 = Assembler<recipe=electronic-circuit> @(16, 8)\ns_copper = Chest<requester, item=copper-plate, rate=2/s> @(16, 12)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(12, 12)\nx_electr = Chest<provider> @(12, 4)\nnet n1: s_copper -> m1, m2\nnet n2: s_iron -> m3, m4\nnet n3: m1, m2 -> m3, m4\nnet n4: m3, m4 -> x_electr\n"
+ },
+ {
+  "name": "z3_39",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(0, 20)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(4, 20)\nx_ironge = Chest<provider> @(20, 0)\nnet n1: s_iron -> m1\nnet n2: m1 -> x_ironge\n"
+ },
+ {
+  "name": "z3_40",
+  "text": "m1 = Assembler<recipe=copper-cable> @(12, 20)\nm2 = Assembler<recipe=electronic-circuit> @(8, 16)\nm3 = Assembler<recipe=inserter> @(20, 8)\nm4 = Assembler<recipe=inserter> @(20, 20)\nm5 = Assembler<recipe=iron-gear-wheel> @(0, 8)\ns_copper = Chest<requester, item=copper-plate, rate=8/s> @(12, 4)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(8, 20)\nx_insert = Chest<provider> @(12, 12)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5\nnet n3: m1 -> m2\nnet n4: m2 -> m3, m4\nnet n5: m3, m4 -> x_insert\nnet n6: m5 -> m3, m4\n"
+ },
+ {
+  "name": "z3_41",
+  "text": "m1 = Assembler<recipe=copper-cable> @(16, 0)\nm2 = Assembler<recipe=electronic-circuit> @(16, 12)\nm3 = Assembler<recipe=inserter> @(8, 8)\nm4 = Assembler<recipe=iron-gear-wheel> @(0, 8)\nm5 = Assembler<recipe=transport-belt> @(8, 0)\ns_copper = Chest<requester, item=copper-plate, rate=4/s> @(0, 0)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(4, 8)\nx_transp = Chest<provider> @(8, 12)\nx_insert = Chest<provider> @(12, 0)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5\nnet n3: m1 -> m2\nnet n4: m2 -> m3\nnet n5: m3 -> x_insert\nnet n6: m4 -> m3, m5\nnet n7: m5 -> x_transp\n"
+ },
+ {
+  "name": "z3_42",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 20)\nm2 = Assembler<recipe=copper-cable> @(0, 0)\nm3 = Assembler<recipe=electronic-circuit> @(12, 12)\nm4 = Assembler<recipe=iron-gear-wheel> @(4, 16)\nm5 = Assembler<recipe=iron-gear-wheel> @(8, 20)\ns_copper = Chest<requester, item=copper-plate, rate=2/s> @(16, 0)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(16, 12)\nx_copper = Chest<provider> @(8, 0)\nx_ironge = Chest<provider> @(12, 8)\nx_electr = Chest<provider> @(4, 12)\nnet n1: s_copper -> m1, m2\nnet n2: s_iron -> m3, m4, m5\nnet n3: m1, m2 -> m3, x_copper\nnet n4: m3 -> x_electr\nnet n5: m4, m5 -> x_ironge\n"
+ },
+ {
+  "name": "z3_43",
+  "text": "m1 = Assembler<recipe=copper-cable> @(4, 0)\nm2 = Assembler<recipe=electronic-circuit> @(16, 8)\nm3 = Assembler<recipe=inserter> @(0, 4)\nm4 = Assembler<recipe=inserter> @(12, 4)\nm5 = Assembler<recipe=iron-gear-wheel> @(16, 20)\nm6 = Assembler<recipe=iron-gear-wheel> @(0, 0)\nm7 = Assembler<recipe=transport-belt> @(20, 8)\ns_copper = Chest<requester, item=copper-plate, rate=2/s> @(4, 16)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(20, 16)\nx_transp = Chest<provider> @(8, 0)\nx_insert = Chest<provider> @(8, 4)\nx_copper = Chest<provider> @(16, 16)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4, m5, m6, m7\nnet n3: m1 -> m2, x_copper\nnet n4: m2 -> m3, m4\nnet n5: m3, m4 -> x_insert\nnet n6: m5, m6 -> m3, m4, m7\nnet n7: m7 -> x_transp\n"
+ },
+ {
+  "name": "z3_44",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(8, 16)\nm2 = Assembler<recipe=pipe> @(0, 16)\nm3 = Assembler<recipe=transport-belt> @(8, 8)\nm4 = Assembler<recipe=transport-belt> @(4, 0)\ns_iron = Chest<requester, item=iron-plate, rate=4/s> @(4, 20)\nx_ironge = Chest<provider> @(0, 0)\nx_pipe = Chest<provider> @(0, 20)\nx_transp = Chest<provider> @(0, 8)\nnet n1: s_iron -> m1, m2, m3, m4\nnet n2: m1 -> m3, m4, x_ironge\nnet n3: m2 -> x_pipe\nnet n4: m3, m4 -> x_transp\n"
+ },
+ {
+  "name": "z3_45",
+  "text": "m1 = Assembler<recipe=pipe> @(0, 0)\nm2 = Assembler<recipe=pipe> @(0, 16)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(12, 4)\nx_pipe = Chest<provider> @(0, 12)\nnet n1: s_iron -> m1, m2\nnet n2: m1, m2 -> x_pipe\n"
+ },
+ {
+  "name": "z3_46",
+  "text": "m1 = Assembler<recipe=copper-cable> @(0, 0)\nm2 = Assembler<recipe=electronic-circuit> @(4, 8)\nm3 = Assembler<recipe=inserter> @(0, 12)\nm4 = Assembler<recipe=iron-gear-wheel> @(4, 20)\ns_copper = Chest<requester, item=copper-plate, rate=1/s> @(0, 8)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(4, 0)\nx_insert = Chest<provider> @(0, 16)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4\nnet n3: m1 -> m2\nnet n4: m2 -> m3\nnet n5: m3 -> x_insert\nnet n6: m4 -> m3\n"
+ },
+ {
+  "name": "z3_47",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(0, 0)\ns_iron = Chest<requester, item=iron-plate, rate=1/s> @(4, 16)\nx_ironge = Chest<provider> @(4, 20)\nnet n1: s_iron -> m1\nnet n2: m1 -> x_ironge\n"
+ },
+ {
+  "name": "z3_48",
+  "text": "m1 = Assembler<recipe=iron-gear-wheel> @(4, 20)\ns_iron = Chest<requester, item=iron-plate, rate=2/s> @(12, 12)\nx_ironge = Chest<provider> @(20, 20)\nnet n1: s_iron -> m1\nnet n2: m1 -> x_ironge\n"
+ },
+ {
+  "name": "z3_49",
+  "text": "m1 = Assembler<recipe=copper-cable> @(12, 4)\nm2 = Assembler<recipe=electronic-circuit> @(16, 0)\nm3 = Assembler<recipe=iron-gear-wheel> @(0, 12)\nm4 = Assembler<recipe=iron-gear-wheel> @(8, 8)\ns_copper = Chest<requester, item=copper-plate, rate=8/s> @(0, 20)\ns_iron = Chest<requester, item=iron-plate, rate=8/s> @(16, 16)\nx_ironge = Chest<provider> @(16, 8)\nx_electr = Chest<provider> @(8, 4)\nx_copper = Chest<provider> @(4, 8)\nnet n1: s_copper -> m1\nnet n2: s_iron -> m2, m3, m4\nnet n3: m1 -> m2, x_copper\nnet n4: m2 -> x_electr\nnet n5: m3, m4 -> x_ironge\n"
+ }
+]

@@ -123,12 +123,36 @@ names each short net's binding element. Rung 1 (the hands) is the only rung clim
 - `tools\spec_status.py`: 80 promises, 75 tested, 0 red, 5 untested.
   - T1, T3, R5, D1 and D3 are design rules and document rules; they are checked by reading, not
     by code.
-- Routing speed on the review's fuzz designs was last measured on the branch at `87a2e2b` (12-07):
-  - 159.7 s for the 190 designs against 4.3.0's 16.8 s, with 89.0% of asked rate delivered
-    against 81.4%.
-  - Kernels 0.5.11 to 0.5.13 and the give-way change have cut leg time since (corpus route-only
-    -10%, -7%; puchain legs -26%).
-  - The whole set has not been re-run.
+- **The 190 fuzz designs, re-measured on the release** (12-08, `tools\fuzz_bench.py`, one process,
+  one design at a time, on the laptop). 5.0.0 is main at `f757ccc` with kernel 0.5.13. The
+  before is `971f768`, COMPARE.md's main column (4.3.0 plus 93 commits, kernel 0.5.5), re-run on
+  the same machine. It reproduced COMPARE.md's figures (16.6 s now, 16.8 s then).
+  v4.3.0 itself has no `tools\shortfall.py`, which the grading reads. Raw lines are in
+  `assessment-20261208\fuzz\`.
+
+  | Measure | 971f768 | 5.0.0 | branch 87a2e2b (12-07) |
+  |---|---|---|---|
+  | Designs routed whole | 186 of 190 | 188 of 190 | 189 of 190 |
+  | Nets failed | 5 | 3 | 2 |
+  | Share of asked rate delivered | 81.4% | 86.7% | 89.0% |
+  | Designs at full rate | 70 | 76 | 80 |
+  | Nets at zero (of 1,008) | 174 | 136 | 104 |
+  | Belts, underground ends, splitters | 28,238 | 25,084 | 25,000 |
+  | Inserters | 3,492 | 3,613 | 3,483 |
+  | too-thin checks | 32 | 44 | 40 |
+  | Seconds, all 190 | 16.6 | 97.9 | 159.7 |
+
+  - **Time.** 5.0.0 takes 39% less than the branch did. Per design, 5.0.0 over `971f768`: median
+    6.8 times, 90th percentile 13.6, worst 41.7 (the branch's were 7.6, 20 and 106). f4 is most
+    of it: 56.2 s against 6.1.
+  - **The 5.0 judge** calls 145 of the 190 designs complete, with 47 nets unresolved and 3 not
+    routed.
+  - **The delivered share** uses the review's basis (`routed.solve` and
+    `shortfall.design_asks`), not the ask table. On it 5.0.0 is below the branch: 35 designs
+    lower, 22 higher, 133 the same.
+    - Some of that is the graders disagreeing, not the routes. On `z1_23` the 5.0 judge finds every
+      net connected and every ask met, while the old model gives its gear and belt nets 0/s.
+    - Which grader is right there has not been checked in the game.
 
 ## Known gaps
 
@@ -151,6 +175,11 @@ names each short net's binding element. Rung 1 (the hands) is the only rung clim
   or is ridden; the line says which.
 
 ## Upgrading
+
+- A run takes the router kernel its toolkit names: the kickoff scripts at `f757ccc` or later
+  (`kickoff\new_run.py`, `upgrade_run.py`, `join.py`) check the built `fkroute` against the
+  toolkit's `KERNEL` and copy it into the run's `.toolkit`, so run them from main. Earlier ones
+  left a run with pip's stale fkroute, and its first route raised `KernelMismatch`.
 
 - Build the kernel on each host: `python tools/native_build.py` on the laptop, and the same `.so`
   on the game host.

@@ -289,3 +289,20 @@ read further.
 **Suite at `3f6aeea`** (main `9341a29` merged): 260 modules, 3,252 tests, 8 red: the 7 quotes and
 `test_background`'s build-of-its-own test, which passes alone (load). `router_tests.py --full`:
 890 of 890, 79 s.
+
+**The fuzz designs on the release (12-08, `tools\fuzz_bench.py`).** The review's 190 designs
+(`tools\fuzz\f1.json` to `f4.json`, from the review's `fuzz_worker.py`, now the tool) were routed
+on main at `f757ccc` (5.0.0, kernel 0.5.13) and on `971f768` (COMPARE.md's main column, kernel
+0.5.5) on the same laptop, one process, one design at a time. `971f768` reproduced COMPARE.md's
+figures. Raw lines are in `assessment-20261208\fuzz\`, and the table is in RELEASE-5.0.md.
+
+- **Seconds:** 16.6 for `971f768`, 97.9 for 5.0.0. The branch at `87a2e2b` took 159.7, so the
+  kernel and tuning work cut 39%. Per design, 5.0.0 over 4.3-era: median 6.8 times, worst 41.7
+  (`z4_*`); f4 is 56 of the 98 s.
+- **Delivered on the review's basis:** 81.4% for `971f768`, 86.7% for 5.0.0, 89.0% for the
+  branch. Nets at zero: 174, 136 and 104.
+- **The 5.0 judge** calls 145 of 190 complete.
+- **Against the branch on the old basis:** 35 designs are lower and 22 higher. The two graders
+  disagree on at least one layout: on `z1_23` the judge says every ask is met, while
+  `routed.solve` gives two nets 0/s. Which is right is open; an oracle run of `z1_23` would
+  settle it.
