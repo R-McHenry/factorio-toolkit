@@ -90,6 +90,10 @@ def main(argv):
                  speed=got["rules"]["speed_bonus"], cargo=got["rules"]["cargo_bonus"])
             cfg = new_run.make(RUN, local=env)
             note("run", toolkit=cfg["toolkit_sha"], folder=RUN)
+            if os.environ.get("FK_REHEARSE_PY"):
+                # 5.0.1: the run's build as Python (fk script), which every fk build then runs
+                code, text, s = fk("script")
+                note("script", exit=code, lines=text.splitlines()[:1])
             code, text, s = fk("read-terrain", "--surface", "nauvis", "--area=-128,-128,128,128")
             REPORT["terrain_text"] = text
             note("terrain", exit=code, lines=[l for l in text.splitlines() if l.startswith(("terrain", "  "))][:6])
