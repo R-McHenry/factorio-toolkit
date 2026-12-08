@@ -59,6 +59,7 @@ def codes(rep, net="plates"):
 
 class WordsTest(unittest.TestCase):
     def test_the_four_modes_read(self):
+        """SPEC N3: the reach mode is a word the designer writes on the net; width does not change it."""
         f = lang.parse("net a reach: x -> y\nnet b reach lane: x -> y\nnet c balance: x -> y\n"
                        "net d width 8 balance lane: x -> y\nnet e: x -> y\n", "t.fk")
         got = {n.name: (n.width, n.mode, n.level) for n in f.body.nets}

@@ -141,7 +141,8 @@ class Classes(_Case):
             self.assertNotEqual(j.nets["fe"].cls, "design-bound")
 
     def test_a_net_not_routed_has_its_reason_and_is_no_error(self):
-        """SPEC J2: a net that cannot be routed is reported with a reason, never raised."""
+        """SPEC J2, R2: a net that cannot be routed is reported with a reason, never raised; the
+        build goes on with what fits."""
         mods, flat = self.read(FULL)
         bare = steps.place({"t": flat}, mods, CAT).layouts["t"]
         table = steps.asks(flat, CAT)
@@ -198,7 +199,7 @@ class VerdictLine(_Case):
             self.assertIn("b.judge(", script.to_python(fh.read(), fkb))
 
     def test_a_finding_of_the_judge_stops_no_build(self):
-        """SPEC J6 (for the judge's own findings): a short verdict is exit 0 unless the
+        """SPEC J6, R2 (for the judge's own findings): a short verdict is exit 0 unless the
         script's stop_on names a class."""
         d, _fkb, code, ctx, _said = self.build("5", self.SCRIPT)
         self.assertEqual(code, 0)
@@ -239,7 +240,7 @@ class EveryBuildIsJudged(unittest.TestCase):
         self.assertLess(lines.index(verdict[0]), lines.index("checks:")
                         if "checks:" in lines else len(lines))
         self.assertTrue(os.path.exists(os.path.join(folder, "out", "asks.txt")))
-        # SPEC A5 P2: `hands minimize` sizes each hand to the ask table's figure, each end
+        # SPEC A5, P2: `hands minimize` sizes each hand to the ask table's figure, each end
         # alone included (A4): gears/m1's hand carries its 1.25/s and the build is complete.
         # Before 12-08 it was sized to the rate model's shared flow and read 0.857/s, unresolved
         self.assertNotIn("gears net plates_in: gears/m1 gets", " ".join(lines))
@@ -273,7 +274,7 @@ class AgainstTheOracle(unittest.TestCase):
 
 
 class PortLanes(unittest.TestCase):
-    """SPEC J1 C5: a port's figure is offered on the lanes the belts before it carry it (the
+    """SPEC J1, C5: a port's figure is offered on the lanes the belts before it carry it (the
     furnaces of a chain drop their plates on one lane), and in equal parts only where nothing
     in the layout feeds the port (its lane is free). Measured on chain-pmchain 12-08: with every
     belt yellow the game carries 7.5/s of copper plate on lane L of cua/0/p where the table

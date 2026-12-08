@@ -221,6 +221,7 @@ class RideTest(Judged):
                 self.assertTrue(belts <= set(tiles), (machine, sorted(belts - set(tiles))))
 
     def test_share_off_lays_every_net_on_its_own_carriers(self):
+        """SPEC H3: sharing turned off for the build (for one net or one module: untested)."""
         off = {"": Ladder(share=Choice("off"))}
         flat, r = routed(RIDE.format(consumer=CABLE), ladders=off)
         self.assert_sound(flat, r)
@@ -353,6 +354,7 @@ class RecordTest(unittest.TestCase):
         self.assertEqual(unitroute.ride_tag("a|b", "c", False, True), "a|b+c")
 
     def test_a_host_laid_again_marks_its_riders_stale(self):
+        """SPEC H2: a rider records its host; the host laid again makes the rider stale."""
         state = unitroute.UnitState(CAT)
         belt = fkp.Entity("~a/b0", "transport-belt", 2.5, 2.5, 4, {"net": "a"})
         state.land("a", [belt], "")
@@ -419,6 +421,7 @@ class BuildTest(unittest.TestCase):
                 for n, r in design.read_all(self.out, "main").items()}
 
     def test_the_rider_follows_its_host(self):
+        """SPEC H2: the rider's net file names its host, and a host laid again lays the rider again."""
         from fkcore import design
         said = self.build()
         self.assertIn("shared    cu_: rides fe_'s belt", said)

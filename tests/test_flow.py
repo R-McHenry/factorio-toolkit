@@ -112,7 +112,7 @@ class FlowTest(unittest.TestCase):
         # this surface has no power plant (games/nauvis has one), and main makes the transport
         # belts its routes are built from: BOOTSTRAP names them, one line per net they feed
         self.assertEqual([(s, c.code, c.where) for s, c in ctx.checks if c.code not in ADVICE],
-                         # SPEC A5 P2: the hands step sizes to the ask table: each circuit
+                         # SPEC A5, P2: the hands step sizes to the ask table: each circuit
                          # machine's own figure is 3.00/s of cable, more than its long-handed
                          # inserter (the router's geometry, never renamed) carries at 1.20/s
                          [("hands", "too-thin", "main net cable"),

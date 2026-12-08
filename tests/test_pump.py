@@ -27,6 +27,7 @@ def routed(text):
 
 class PumpTest(unittest.TestCase):
     def test_a_pump_ends_two_nets(self):
+        """SPEC N5: the designer places the pump; it ends two nets."""
         for rot in (1, 2):
             with self.subTest(rot=rot):
                 flat, r, rep = routed(f"""
@@ -75,6 +76,8 @@ class LongPipeTest(unittest.TestCase):
         return connect.graph(ents, CAT)
 
     def test_a_segment_past_320_tiles_is_named(self):
+        """SPEC N5: a run too long without a pump is reported, saying a pump is needed (as the
+        `pipe-too-long` check, not yet as the judge's design-bound class)."""
         checks = connect.long_pipes(self.pipes(330))
         self.assertEqual([(c.code, c.where) for c in checks], [("pipe-too-long", "net w")])
         self.assertIn("spans 330x1 tiles", checks[0].msg)

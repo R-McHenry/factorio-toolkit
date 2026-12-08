@@ -149,6 +149,7 @@ class GearsTest(unittest.TestCase):
         avail._snapshot, avail._notes = avail.Snapshot(), []
 
     def test_a_gear_row_is_raised_to_fast_hands(self):
+        """SPEC R1: the design names no hand; the toolkit chooses the type at each end."""
         code, ctx = self.code.run()
         self.assertEqual(code, 0)
         self.assertIn("fast-inserter", hands_in(ctx.layouts["gear"]))
@@ -194,6 +195,8 @@ class SmeltTest(unittest.TestCase):
         self.assertIn("0 changed", code.text("hands"))
 
     def test_a_named_hand_is_left_alone(self):
+        """SPEC R4: a hand the designer names on their own row is honoured (not a single machine's:
+        that half of R4 is a listed gap)."""
         code, ctx = Codebase(self, SMELT.format(extra=", inserter=fast-inserter"), KIT).run()
         self.assertEqual(code, 0)
         row_hands = {e.name for e in ctx.layouts["gear"].entities.values()

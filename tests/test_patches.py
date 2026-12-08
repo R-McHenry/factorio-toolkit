@@ -70,6 +70,7 @@ class PatchTest(Case):
     build, its target named by position in the enclosing module and the kind expected there."""
 
     def test_a_patch_changes_the_piece_at_its_target(self):
+        """SPEC R3: what is aimed at a piece the toolkit laid is written in the build script."""
         seen = []
 
         def fn(piece):

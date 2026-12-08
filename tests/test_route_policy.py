@@ -135,7 +135,7 @@ class PolicyTest(unittest.TestCase):
 
 class FluidBudgetTest(unittest.TestCase):
     """3.0: the fluid nets get one pass, and passes in another order only while they fit in
-    the build script's budget. SPEC U4: the budget is counted in net searches
+    the build script's budget. SPEC U4, U5: the budget is counted in net searches
     (``fluid_route.SEARCHES_A_SECOND`` a unit), so a clock that runs fast or slow changes
     nothing."""
 
