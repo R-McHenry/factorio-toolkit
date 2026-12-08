@@ -1634,17 +1634,50 @@ def _end_nodes(flat, lay, cat, lg, table):
     return out
 
 
-def _ask_run(lg, nodes, rows):
+def _port_lanes(lg, nodes, live):
+    """{row key: {lane node: share}} of each port driver row on two lanes whose items come over
+    the edge from the layout's own belts: the share of its figure each lane gets as the build
+    carries it. Worked from one solve of the whole table with no capacities in which a port
+    that is both ends of a crossing (one net's consumer row, the next net's driver row) is no
+    end at all, so the items cross it on the lanes the belts, side-loads and hands upstream put
+    them on. A port the solve sends nothing over (an outer port, fed from outside the layout)
+    is absent: its lane is free and it keeps the equal parts."""
+    drives = {r.end for r in live if r.kind == "port" and r.role == "driver"}
+    takes = {r.end for r in live if r.kind == "port" and r.role == "consumer"}
+    crossing = drives & takes
+    asked = [r for r in live if r.kind == "port" and r.role == "driver" and r.end in crossing
+             and len(nodes[(r.net, r.end, r.role, r.item)]) > 1]
+    if not asked:
+        return {}
+    rows = [r for r in live if not (r.kind == "port" and r.end in crossing)]
+    _got, res = _ask_run(lg, nodes, rows)
+    out = {}
+    for r in asked:
+        k = (r.net, r.end, r.role, r.item)
+        on = {n: res.required.get(n, {}).get(r.item, 0.0) for n in nodes[k]}
+        tot = sum(on.values())
+        if tot > 1e-9:
+            out[k] = {n: v / tot for n, v in on.items()}
+    return out
+
+
+def _ask_run(lg, nodes, rows, lanes=None):
     """The lane graph solved with ``rows`` of an ask table at their figures -> ({row key: what
-    the end carries}, the ``throughput.Result``)."""
+    the end carries}, the ``throughput.Result``). ``lanes``: ``_port_lanes``."""
     supply, demand = {}, {}
     for r in rows:
-        at = nodes[(r.net, r.end, r.role, r.item)]
+        k = (r.net, r.end, r.role, r.item)
+        at = nodes[k]
         tab = supply if r.role == "driver" else demand
-        # a port offers its figure over its lanes in equal parts, and takes up to its
-        # figure on either (what it takes is capped at the figure below)
-        part = r.rate / len(at) if r.role == "driver" else r.rate
+        # a port offers its figure over its lanes as the belts before it carry it
+        # (``_port_lanes``), else in equal parts, and takes up to its figure on either (what
+        # it takes is capped at the figure below)
+        share = (lanes or {}).get(k) if r.role == "driver" else None
         for nid in at:
+            part = r.rate if r.role != "driver" else (
+                r.rate * share[nid] if share else r.rate / len(at))
+            if part <= 0.0 and share:
+                continue
             t = tab.setdefault(nid, {})
             t[r.item] = t.get(r.item, 0.0) + part
     res = tp.solve(lg, supply=supply, demand=demand, machines={})
@@ -1712,11 +1745,12 @@ def table_required(flat, layout, cat, table, *, hand=1, bulk_hand=1):
     live = [r for r in table.rows if r.rate is not None and not cat.is_fluid(r.item)
             and (r.net, r.end, r.role, r.item) in nodes]
     colour, _turns, apart = _ask_plan(table, live)
+    lanes = _port_lanes(lg, nodes, live)
     runs = [[r for r in live if colour[r.net] == c] for c in sorted(set(colour.values()))]
     runs += [rows for rows, _tested in apart]
     first, need, edge = None, {}, {}
     for rows in runs or [[]]:
-        _got, res = _ask_run(lg, nodes, rows)
+        _got, res = _ask_run(lg, nodes, rows, lanes)
         first = first or res
         for into, src in ((need, res.required), (edge, res.required_edge or {})):
             for nid, items in src.items():
@@ -1775,14 +1809,15 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
             and (r.net, r.end, r.role, r.item) in nodes]
 
     colour, turns, apart = _ask_plan(table, live)
+    lanes = _port_lanes(lg, nodes, live)
     together, res = {}, None
     for c in sorted(set(colour.values())):
-        got, res_c = _ask_run(lg, nodes, [r for r in live if colour[r.net] == c])
+        got, res_c = _ask_run(lg, nodes, [r for r in live if colour[r.net] == c], lanes)
         together.update(got)
         res = res or res_c
     alone = {}
     for some, tested in apart:
-        got, _res = _ask_run(lg, nodes, some)
+        got, _res = _ask_run(lg, nodes, some, lanes)
         for one in tested:
             alone[(one.net, one.end, one.role, one.item)] = got[(one.net, one.end,
                                                                 one.role, one.item)]
