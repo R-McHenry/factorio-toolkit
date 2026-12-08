@@ -957,15 +957,15 @@ def net_ask(need, net):
 
 
 def ask_rose(r, recs):
-    """Rory 12-07 ("concessions to finish sooner"): a kept net is not re-sized in place. ->
-    {net: (the ask its route was laid for, the ask now)} of the kept nets whose ask rose since
-    (``asked`` of the net file against ``net_ask`` of this build's sizing); their ``kept``
-    line in ``r.lines`` reads "kept as laid; its ask rose from X to Y" from here on."""
+    """-> {net: (the ask its route was laid for, the ask now)} of the kept nets whose ask rose
+    since (``asked`` of the net file against ``net_ask`` of this build's sizing, by more than
+    0.1%: float noise in the table is no rise); their ``kept`` line in ``r.lines`` reads "kept
+    as laid; its ask rose from X to Y" until the route step judges them (SPEC S2)."""
     need = (getattr(r, "sizing", None) or {}).get("need") or {}
     out = {}
     for net in r.kept:
         was, now = (recs.get(net) or {}).get("asked"), net_ask(need, net)
-        if was is not None and now is not None and now > was + 1e-6 * max(1.0, was):
+        if was is not None and now is not None and now > was + 1e-3 * max(1.0, was):
             out[net] = (was, now)
     head = {f"kept      {n}:": n for n in out}
     for k, line in enumerate(r.lines):
@@ -1682,7 +1682,48 @@ def s_route(ctx, args):
             r.layout, standing = _keep_failed(ctx, r, old)
             lines += [f"  standing  {n}: unrouted; its last route ({k} carriers) stands until it "
                       f"routes (route --failed keep)" for n, k in sorted(standing.items())]
-        ask_rose(r, recs)
+        rose = ask_rose(r, recs)
+        if rose:
+            # SPEC S2: a kept route is judged against the net's ask as it is now; one that no
+            # longer carries it is laid again
+            table = stepsmod.asks(flat, ctx.cat)
+            for net in sorted(rose):
+                was, now = rose[net]
+                j = stepsmod.judge(flat, r.layout, ctx.cat, table, only=[net])
+                head = f"kept      {net}:"
+                at = next((k for k, ln in enumerate(r.lines) if ln.startswith(head)), None)
+                if all(x.met for x in j.of(net)):
+                    if at is not None:
+                        r.lines[at] = (f"{head} its ask rose from {was:.2f} to {now:.2f}/s; "
+                                       "its route carries it")
+                    continue
+                mine = {k for k, e in r.layout.entities.items() if e.owner == "~" + net}
+                lay2 = r.layout.copy()
+                for k in mine:
+                    lay2.entities.pop(k, None)
+                r2 = stepsmod.route(flat, lay2, ctx.cat, limit=limit, blocked=blocked,
+                                    hand=hand, ug=ug, pipe=pipe,
+                                    standing=_frame_standing(ctx, factory, lay.size),
+                                    pinned_hand=not availmod.is_any(ctx.hand_requested),
+                                    hand_size=_hands(ctx, {})[:2], regions=regions,
+                                    costs=costs, ladders=lads, only=("net", [net]))
+                if net in r2.failed:
+                    if at is not None:
+                        r.lines[at] = (f"{head} its ask rose from {was:.2f} to {now:.2f}/s and "
+                                       "its route carries less; laid again it does not route "
+                                       f"({r2.failed[net]}), so it stands as laid")
+                    continue
+                r.layout = r2.layout
+                r.kept = [n for n in r.kept if n != net]
+                r.routed = sorted(set(r.routed) | {net})
+                how = next((ln.split(":", 1)[1].strip() for ln in r2.lines
+                            if ln.startswith("routed") and ln.split()[1] == f"{net}:"), "")
+                text = (f"routed    {net}: its ask rose from {was:.2f} to {now:.2f}/s and its "
+                        f"kept route carries less: laid again: {how}")
+                if at is not None:
+                    r.lines[at] = text
+                else:
+                    r.lines.append(text)
         _write_nets(ctx, factory, r, held, seeds, stood, said, used)
         lines += [f"{factory}: held {n}: the source holds it (net {n} hold): routed this build, "
                   "it stands as laid from now on" for n in sorted(said)

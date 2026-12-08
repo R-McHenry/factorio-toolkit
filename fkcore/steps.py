@@ -1821,12 +1821,21 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
         for one in tested:
             alone[(one.net, one.end, one.role, one.item)] = got[(one.net, one.end,
                                                                 one.role, one.item)]
+    # SPEC N4: a fluid end is graded by its pipes: a net whose pipes join its ends carries its
+    # figure (a 2.0 pipe segment moves far more than any machine asks), one with a segment past
+    # PIPE_EXTENT moves nothing (N5: it needs a pump), one not joined carries nothing
+    too_long = {n for _keys, (x0, y0, x1, y1), ns in connect.pipe_runs(rep.graph)
+                if max(x1 - x0 + 1, y1 - y0 + 1) > connect.PIPE_EXTENT for n in ns}
     rows = []
     for r in table.rows:
         k = (r.net, r.end, r.role, r.item)
         got, why = None, ""
         if cat.is_fluid(r.item):
-            why = "a fluid: pipes are not graded"
+            nr = rep.nets.get(r.net)
+            if r.rate is not None:
+                got = 0.0 if (nr is None or not nr.connected or r.net in too_long) \
+                    else float(r.rate)
+            why = "a fluid: needs a pump" if r.net in too_long else "a fluid: by its pipes"
         elif k not in nodes:
             why = ("the layout has no belt at the port" if r.kind == "port"
                    else "the layout does not hold it")
@@ -1865,7 +1874,11 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
             short = [x for x in mine if x.met is False]
             total_short = (tot.total is not None and got is not None
                            and len(cons) == graded and got < tot.total * tol - 1e-9)
-            if short or total_short:
+            if short and all(cat.is_fluid(x.item) for x in short):
+                status, cls = "short", "design-bound"
+                why = (f"needs a pump: a pipe segment of the net spans past "
+                       f"{connect.PIPE_EXTENT} tiles, and the game moves no fluid through it")
+            elif short or total_short:
                 status = "short"
                 worst = min(short, key=lambda x: x.got / x.asked) if short else None
                 what = (f"{worst.end} {'gets' if worst.role == 'consumer' else 'puts on'} "

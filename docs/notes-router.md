@@ -248,6 +248,16 @@ pinned, held or manual); the router grows the net through it (`_route_seeded`), 
 comes out of the route as the patch left it. The seed is not written into the net file: the
 mark in the layout is the record.
 
+**S2 against the 12-07 concession.** Rory's "concessions to finish sooner" (PLAN-ROUTER, 12-07)
+had a kept net whose ask rose read "kept as laid; its ask rose from X to Y" and left it to the
+designer to lay again; SPEC S2 says a toolkit route is judged on every build against the net as
+it is now, including its current ask, and one that no longer satisfies it is grown or laid
+again. The two conflict for every kept route whose ask rose past what it carries. The lead's
+call (12-08): SPEC's wording. The route step now judges such a route (`steps.judge` on today's
+table, that net only): one that still carries the new ask stays kept and says so; one that does
+not is laid again; one that cannot be laid stands as laid with the reason. A rise is one above
+0.1% (red-chain printed "its ask rose from 7.89 to 7.89/s" from float noise in the table).
+
 **S5 as it stands.** A net seeded with its whole route routes as itself (`test_words`). `hold`
 itself is still its own status: its carriers go on the layout before the router and nothing is
 added to them, so a held net whose ends changed is judged short, not completed around its pieces.
