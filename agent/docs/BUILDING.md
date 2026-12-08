@@ -80,7 +80,7 @@ with the starter base still running beside it until the new one carries the load
   file, or one sealed module) in its frame, and its time grows with the nets and the frame
   together, never with the base. `fk check` says `flat` for a level past 60 nets; the build's
   `level` lines in `out\route.txt` give every level that searched, its nets, seconds and frame,
-  slowest first, and one past 60 s is `flat` in the report (`stop_on flat` holds the paste on it).
+  the one with the most nets first, and one past 60 s is `flat` in the report (`stop_on flat` holds the paste on it).
   The megabelt's flower had ten levels of 62 to 118 nets and took 35 minutes a build while every
   report read "all connected"; a module whose own level routes that many is not yet a module of
   modules. Read the `level` lines before you look at anything else in a slow build.
