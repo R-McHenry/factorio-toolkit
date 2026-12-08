@@ -77,7 +77,8 @@ from .elaborate import Check
 __all__ = ["Build", "Stopped", "run", "run_fkb", "calls", "to_python", "read_force", "Call"]
 
 #: the steps whose result is saved (B17): the ones that read no game
-SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks", "report_rates",
+SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks", "judge",
+         "report_rates",
          "place", "route", "hands", "tier", "cover_power", "cover_robots", "floorplan",
          "report_checks", "write_layout", "stop_on")
 #: the build's state a saved step holds: every field of ``flow.Ctx`` but these
@@ -358,6 +359,11 @@ class Build:
     def asks(self, **o):
         """``steps.asks`` for each factory: the ask table (SPEC part 5). -> {factory: AskTable}"""
         return self.step("asks", **o)
+
+    def judge(self, **o):
+        """``steps.judge`` for each factory laid out, and the build's verdict (SPEC part 6).
+        ``capped=``. -> {factory: Judged}; the verdict is ``b.ctx.verdict``."""
+        return self.step("judge", **o)
 
     def report_rates(self, **o):
         """``steps.report_rates``: the nominal rates, and the routed ones once laid. -> Rates"""
