@@ -4441,4 +4441,5 @@ both searches left the machine short.
 
 The stone net stays design-bound by its 1x1 requester chest (3.77/s of 15) before and after:
 no judged rate moves. The cost is one more search for a net whose machine both searches left
-short with long hands among its options; none of the bench's jobs reaches it.
+short with long hands among its options; whether a bench job reaches it was not
+counted (its carriers and results are the same on every job).
