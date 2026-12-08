@@ -402,14 +402,22 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             for i, late in flat:
                 total += offer[i] if late else new[i]
             total = s + total
-            room = min(caps[j], accept[j])
-            room = min(total, room)
+            # min(x, y) and max(x, y) written out as ``y if y < x else x`` and ``y if y > x
+            # else x``: the same value, ties and all (5.0: half the walk's time was the calls)
+            room = caps[j]
+            a = accept[j]
+            if a < room:
+                room = a
+            if not room < total:
+                room = total
             g, mine = 0, 0.0
             for group in admit:                 # by rank, evenly within one (``_admit``)
                 if group is None:
                     if s <= room + EPS:
                         mine = s
-                        room = max(0.0, room - s)
+                        room = room - s
+                        if not room > 0.0:
+                            room = 0.0
                     else:
                         mine = _fill(room, [s])[0]
                         room = 0.0
@@ -419,9 +427,11 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
                     o = offer[i] if late else new[i]
                     if o <= room + EPS:
                         g += o
-                        room = max(0.0, room - o)
+                        room = room - o
+                        if not room > 0.0:
+                            room = 0.0
                     else:
-                        g += 0.0 if room <= EPS else min(o, room)
+                        g += 0.0 if room <= EPS else (room if room < o else o)
                         room = 0.0
                 else:
                     offers = [offer[i] if late else new[i] for i, late in group]
@@ -429,13 +439,16 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
                     if whole <= room + EPS:
                         for o in offers:
                             g += o
-                        room = max(0.0, room - whole)
+                        room = room - whole
+                        if not room > 0.0:
+                            room = 0.0
                     else:
                         for a in _fill(room, offers):
                             g += a
                         room = 0.0
             got[j] = g
-            e_ = min(g, dems[j])
+            d = dems[j]
+            e_ = d if d < g else g
             eat[j] = e_
             rest = g - e_
             placed = 0.0
@@ -443,33 +456,55 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
                 if len(group) == 1:
                     i = group[0]
                     amount = rest - placed
-                    a = 0.0 if amount <= EPS else min(min(acc[i], ecaps[i]), amount)
+                    if amount <= EPS:
+                        a = 0.0
+                    else:
+                        a = acc[i]
+                        c = ecaps[i]
+                        if c < a:
+                            a = c
+                        if amount < a:
+                            a = amount
                     new[i] = a
                     placed += a
                 else:
                     for i, a in zip(group, _fill(rest - placed,
-                                                 [min(acc[i], ecaps[i]) for i in group])):
+                                                 [ecaps[i] if ecaps[i] < acc[i] else acc[i]
+                                                  for i in group])):
                         new[i] = a
                         placed += a
-            left[j] = min(mine, placed)
+            left[j] = placed if placed < mine else mine
         # backward: what each node accepts, and what it admits from each input
         for j, _flat, _admit_, _groups, out, by_rank in back_rows:
             out_acc = 0
             for i in out:
                 out_acc += acc[i]
-            a = min(caps[j], dems[j] + out_acc)
+            a = caps[j]
+            w = dems[j] + out_acc
+            if w < a:
+                a = w
             accept[j] = a
-            avail = max(0.0, a - sups[j])
+            avail = a - sups[j]
+            if not avail > 0.0:
+                avail = 0.0
             for group in by_rank:
                 if len(group) == 1:
                     i = group[0]
-                    acc[i] = min(0.0 if avail <= EPS else avail, ecaps[i])
-                    avail = max(0.0, avail - new[i])
+                    x = 0.0 if avail <= EPS else avail
+                    c = ecaps[i]
+                    acc[i] = c if c < x else x
+                    avail = avail - new[i]
+                    if not avail > 0.0:
+                        avail = 0.0
                 else:
                     offers = [new[i] for i in group]
                     for at, i in enumerate(group):
-                        acc[i] = min(_share(avail, offers[:at] + offers[at + 1:]), ecaps[i])
-                    avail = max(0.0, avail - sum(offers))
+                        x = _share(avail, offers[:at] + offers[at + 1:])
+                        c = ecaps[i]
+                        acc[i] = c if c < x else x
+                    avail = avail - sum(offers)
+                    if not avail > 0.0:
+                        avail = 0.0
         residual = max(map(abs, map(_sub, new, offer)), default=0.0)
         offer = new
         if residual < tol and (done > 1 or not warm):
