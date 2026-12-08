@@ -14,9 +14,9 @@ and copper on R is a belt whose tail two such inserters feed from chests the ora
 
 Not ported: ``protos`` (prototype values: the catalog reads them, ``fk catalog learn``),
 ``drill`` (a bare world has no ore and the oracle has no call to lay it), the burner inserter's
-rate (its fuel would need a stand-in), Rory's smelter ``stack`` (it is the corpus entry
-``smelter-stack``) and the ``balancer`` set-ups (balance is not measured in the oracle: Rory
-12-07).
+rate (its fuel would need a stand-in) and the ``balancer`` set-ups (balance is not measured in
+the oracle: Rory 12-07). ``stack`` is Rory's smelter stack as measure_lanes builds it (his unit
+from ``games/v2-bench``, bands repeated); not in the default run (``python ...  stack``).
 """
 from __future__ import annotations
 
@@ -349,13 +349,97 @@ def t_rates(o, ticks=3600):
     return out
 
 
+# -- Rory's smelter stack ------------------------------------------------------------------------
+BENCH = os.path.join(ROOT, "games", "v2-bench")
+
+
+def _ghosts(name):
+    with open(os.path.join(BENCH, name), encoding="utf-8") as fh:
+        return json.load(fh)["ghosts"]
+
+
+def stack_layout(units, bands, coal="loader"):
+    """measure_lanes.py's ``t_stack`` as a layout: ``units`` of Rory's unit (x 86..96 of his
+    ghosts) side by side, each ``bands`` bands of 2 furnaces a column, its medium poles; ore in at
+    the bottom of each unit's ore belt, plates out at the bottom of its plate belt, coal in from
+    the east (a full belt, or ``coal="inserter"``: one fast inserter from a chest). -> (layout,
+    {"ore": [tiles], "plates": [tiles], "coal": tile, "coal_chest": key or None})."""
+    unit = [g for g in _ghosts("smelter-stack-ghosts.json") if 86 <= g["x"] < 97]
+    band = [g for g in unit if 108 <= g["y"] < 112 and g["n"] not in ("transport-belt",
+                                                                      "underground-belt")]
+    fx = Fixture(f"stack-{units}x{bands}-{coal}")
+    east = 11 * (units - 1)
+    ug = {"input": "in", "output": "out"}
+
+    def put(g, dx, dy):
+        attrs = {"ug": ug[g["ug"]]} if g.get("ug") else {}
+        fx.add(g["n"], g["x"] - 86 + dx, g["y"] - 100 + dy, g["d"], **attrs)
+
+    for u in range(units):
+        dx = 11 * u
+        for g in unit:
+            put(g, dx, 4 * (bands - 1))
+        for b in range(1, bands):
+            dy = 4 * (bands - 1) - 4 * b
+            for g in band:
+                put(g, dx, dy)
+            for y in range(108, 112):
+                for x, d in ((86, (0, -1)), (91, (0, 1)), (96, (0, -1))):
+                    fx.belt(x - 86 + dx, y - 100 + dy, d)
+        for b in range(bands):
+            for x in (90.5, 95.5):
+                fx.add("medium-electric-pole", x - 86 + dx, 108.5 - 100 + 4 * (bands - 1) - 4 * b)
+    yb = 4 * (bands - 1) - 100
+    fx.add("underground-belt", 98.5 - 86 + east, 113.5 + yb, 12, ug="in")
+    fx.belt(99 - 86 + east, 113 + yb, (-1, 0))
+    fx.add("medium-electric-pole", 85.5 - 86, 108.5 + yb)
+    chest = None
+    if coal == "inserter":
+        fx.add("fast-inserter", 100.5 - 86 + east, 113.5 + yb, 4)       # picks from the east
+        chest = fx.add("steel-chest", 101.5 - 86 + east, 113.5 + yb, item="coal", net="")
+        fx.supplied[chest] = "coal"
+        fx.add("medium-electric-pole", 100.5 - 86 + east, 112.5 + yb)
+    return fx, {"ore": [(89 - 86 + 11 * u, 117 + yb) for u in range(units)],
+                "plates": [(91 - 86 + 11 * u, 117 + yb) for u in range(units)],
+                "coal": (99 - 86 + east, 113 + yb), "coal_chest": chest}
+
+
+def t_stack(o, ticks=3600):
+    """Rory's smelter stacks (measure_lanes.py's set-ups): 1 unit of 13 bands and 2 of 12 with
+    coal on a full belt, 3 of 12 with coal from one fast inserter; ore free at every unit, the
+    plates taken (take-all); plates/s a unit, settled."""
+    out = []
+    for i, (units, bands, coal) in enumerate(((1, 13, "loader"), (2, 12, "loader"),
+                                               (3, 12, "inserter"))):
+        fx, at = stack_layout(units, bands, coal)
+        p = o.place(fx.lay, at=(i * 48, 200))
+        by_tile = {(e.tile[0] - p.at[0], e.tile[1] - p.at[1]): e for e in p.ends.values()
+                   if e.kind == "belt"}
+        for chest, item in fx.supplied.items():
+            o.supply(p, chest, item=item)
+        for t in at["ore"]:
+            o.supply(p, by_tile[t].name, item="iron-ore")
+        if coal == "loader":
+            o.supply(p, by_tile[at["coal"]].name, item="coal")
+        heads = [by_tile[t].name for t in at["plates"]]
+        for h in heads:
+            o.sink(p, h, cap=math.inf)
+        m = o.measure(p, ticks, warm="settle")
+        for u, h in enumerate(heads):
+            got = sum(r.got for r in m if r.end == h)
+            out.append({"case": f"stack {units}x{bands} bands, coal by {coal}: unit {u + 1} "
+                                f"plates", "got": round(got, 3), "settled": m.settled,
+                        "windows": m.windows, "dark": p.dark})
+    return out
+
+
 TESTS = {"drop": t_drop, "sideload": t_sideload, "ugside": t_ugside, "splitter": t_splitter,
-         "pickup": t_pickup, "rates": t_rates}
+         "pickup": t_pickup, "rates": t_rates, "stack": t_stack}
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    tests = argv or list(TESTS)
+    tests = argv or [t for t in TESTS if t != "stack"]
     results = {}
     with oracle.Oracle(name="lanes") as o:
         print(f"Factorio {o.version}, hands {o.hands}")
