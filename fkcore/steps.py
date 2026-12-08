@@ -52,7 +52,8 @@ from .elaborate import Check, ElabError, elaborate_file
 from .lang import FkSyntaxError
 
 __all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "AskNet",
-           "AskTable", "Placement", "Laid", "Floorplan", "Checked", "Written", "elaborate",
+           "AskTable", "ASK_TOLERANCE", "ASK_BASES", "Force", "Placement", "Laid", "Floorplan",
+           "Checked", "Written", "elaborate",
            "size", "asks", "place", "route", "hands", "tier", "cover_power", "cover_robots",
            "floorplan", "checks", "write_layout", "STEPS"]
 
