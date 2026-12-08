@@ -102,6 +102,26 @@ The same nine on the router branch (`claude/router50-finish` at `e71bf7c`, `--to
 6% short. Where it binds (the offline judge): c15's two fast inserters, `~plates/i30` at its
 2.5/s and `~plates/i31` fed only 1.25/s by the right lane of `~plates/b79` (x 28.5).
 
+## Rounds (SPEC C6) and the router baseline
+
+`corpus/ROUNDS.json` holds the four rounds (1 defaults; 2 lanes, branch, ground auto, effort 5,
+`m2m` on main; 3 + width, effort 8; 4 + tier and share, effort 8). `corpus.py route` stops at the
+first round the judge meets (`--round N`, `--all-rounds`, `--oracle`); an entry's `build.json`
+keeps only bounds, keep-outs, force and warm. Main takes only `m2m`, so its rounds 3 and 4 are its
+round 2 (`=r2` in the table). `corpus/BASELINE.md` (`corpus.py baseline --branch
+..outer50-finish --out corpus/BASELINE.md`, 6 min 21 s) has every non-bay entry by both
+routers. Main's row reads toolkit `b7ab586`: this branch's checkout, whose `fkcore` is main's
+`971f768` plus `oracle.py` only.
+
+| | main: judge passes | of those, oracle met | branch: judge passes | of those, oracle met |
+|---|---|---|---|---|
+| 12 non-bay entries | 7 (balancers, 8to8, 16to4 at r2, 4to16, uneven, wall, smelter) | 7 | 11 (all but 32to16; 16to16, 24to24, 32to32 at r3) | 6 |
+
+On the branch the oracle refutes the judge's pass on five: 16to16 (c15 0.00), 24to24 (c23 1.17),
+32to32 (c0 1.00, c12 1.73, c31 1.18; the c0 plateau, fault 2), uneven at round 1 (c6 1.07, c7 1.05
+of 1.15: a layout the admitted main one does not have) and the smelter stack at round 1 (box3
+2.37 of 2.5, 0.948). 32to16 passes at no round on either router.
+
 ## Admission and C5: the four short hourglass cases
 
 Admitting layouts: 8to8, 16to4, 4to16, uneven, wall laid by main; 16to16, 24to24, 32to32 laid by
