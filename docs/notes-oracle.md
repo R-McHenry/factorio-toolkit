@@ -244,6 +244,180 @@ the settle rule (window, tolerance, limit) is part of the test and is recorded.
     itself is left as it is; `balancer_game.py` untouched.
 - `inspect` now also gives a machine's `holds` (its inventories but the modules').
 
+## Contract changes and the judge against the game (ninth round, 12-08)
+
+- **Loose belt and pipe ends are not ends of the contract** (Rory 12-07: an end is where a net
+  meets a machine, a chest or a module port). `feed` never feeds them, with or without the
+  Flat; they are listed with `open=False`, `why = "not an end of the contract; name it to feed
+  it"` (`oracle.CONTRACT`), and `feedable` saying whether a stand-in could stand there; a test
+  feeds one by naming it (`supply(p, "<key>.in", item=...)`, `sink(p, "<key>.out", cap=...)`).
+  Ports (belt, pair, fluid) given the Flat are ends as before.
+- **The force is outside the contract** (Rory 12-07): the player gives the toolkit its hands;
+  every Measurement still records what the oracle ran with.
+- A capped sink pads its chest with its item; with no item known it now raises (by name) or is
+  skipped by `feed` with a reason, instead of padding nothing and so holding a whole stack (a
+  two-arm chest capped at 4/s read 5.35 that way). A machine driver's products count as the
+  item its consumers expect.
+- **Tests split** (fbdcb3c): `tests/test_oracle.py` the core contract, 12 tests, about 28 s,
+  marked `SPEC O1`..`O5` and `C3`, with an O3 test that the oracle's tools send no Lua;
+  `tests/test_oracle_more.py` the rest, 10 tests, about 30 s.
+- `tools/hourglass_live.py` is main's again (the router branch edits it); the oracle rewrite is
+  `tools/hourglass_live_oracle.py`.
+- `o.flow`: new counters run 2 ticks before the window (a counter wired to a full tile counted
+  its 8 items once: a 60 s window read 15.133 for 15); `strict=False` reads None where a counter
+  has no room.
+
+### tools/judge_vs_oracle.py (SPEC C5)
+
+The offline judge (`fkcore.routed.solve`, the throughput model on the lane graph) against the
+game, both fed the same way (stated drivers metered, consumers capped), the game settled.
+
+A per-tile comparison was tried first and dropped: on a many-to-many net many flow solutions give
+the same end figures, so the judge's and the game's per-tile flows may differ while every end
+agrees (the lead's point). Worse, on the 8to8 control the game's per-tile counts are not
+consistent along a plain chain (b17 5.58, b18 6.93, b19 4.78, while all 6.4/s enters the trunk):
+the belt's pulse reading there counts more than can pass (nothing joins between b17 and b18).
+The cause is not checked; stop-and-go movement where arms pick from a backed-up belt is the guess.
+On a free-flowing or steadily drained line it is exact: 15.000 and 6.000 on every tile. `flow` is documented as exact only where the
+belt does not stop; per-tile output stays behind `--tiles` as not determined.
+
+What the tool reports now: the ends first (judge against game, both roles); if they agree,
+`all ends agree` and nothing else. For each end that differs, only determined elements: its own
+arm(s) (the judge's moved rate, the game's status and hand), the lane each arm serves as far as
+it runs without a branch (the judge's flow into it; the game's items held on it at the window's
+end, a snapshot), whether it is a dead end, and the other arms on that lane (judge rate, game
+status, what they pick from and drop on). 60 s windows, settled:
+
+| Entry | Ends differing | What it points at |
+|---|---|---|
+| hourglass-8to8 (control) | 0 of 16 | `all ends agree` |
+| hourglass-16to16 (branch layout) | c14 1.300, c15 0.000, p1 0.300, p2 1.000 (judge 1.4 each) | p1's arm `~plates/li1` waits for space; its drop lane is the **R lane of `~plates/b6..b54`, a dead end that leaves only by arms**; the judge sends 1.4/s into it and credits every consumer arm 0.7/s from it; the game's lane holds 161 items (full, 4 a tile) while those arms wait for source items. p2's L lane, the same pattern from the other side. |
+| hourglass-16to16 (`candidates/main-m2m.fkp`) | p4 0.950, p9 0.900 (judge 1.4, 0.5) | both arms wait for space; p4's L lane of `b22..s1` (judge 7.0/s into 3 tiles, game full), p9's R lane of `b4..s2` (17 tiles, game full) |
+| hourglass-24to24 | c0 1.900, c23 1.167, p9 1.550, p10 1.533 (judge 2.0) | c0's arm takes only from the R lane of `b16..b64` (the judge credits L 0, R 2.0); p9's drop lane R of `s11..s8` full |
+| hourglass-32to16 | c0 2.900 (judge 4.0), c15 4.000 (judge 3.75), p6 1.717, p7 1.567, p9 2.000 (judge 1.75) | c0's two arms on lanes the judge fills at 3.75 and 1.5 that hold 4 and 0 items in the game |
+
+The 16to16 reading is the corpus agent's hand-found fault (p0-p2 drop on a lane whose only exits
+are consumer arms; p1 waiting for space), found mechanically. The chain the tool names runs
+past `b27` to `b54` because the lane runs on without a branch that far; the tool does not cut
+it at the consumers' columns.
+
+Not done: ends of port designs (bays, chains) are not judged here (the judge's port rows are
+`tools/corpus.py`'s `port_rows`; this tool uses `routed.solve` and finds no node for a port).
+
+## Settling machine designs; ports entered from the side (tenth round, 12-08)
+
+- **Settle on the asked rows, over three steps.** From the corpus run: `warm="settle"` never
+  settled a machine design (8 of 10 chains ran all 120 windows: machine rows step by whole
+  crafts, over 1% a window), and could stop on a plateau (hourglass-32to32 c0: two equal windows
+  while a buffer upstream still filled). Now the settling rows are the rows with an ask
+  (consumers and stated drivers), else every chest, belt, port and fluid end's rows; a machine's
+  own rows never hold it back. And `settle_n` (default 3) agreeing steps in a row are needed,
+  not one pair. A 40-tile belt from empty: 5 windows with `settle_n=1`, 7 with 3. The gear
+  cell (one craft is 7% of a 10 s window) now settles. With 60 s windows, hands 4/12:
+  chain-redchain 5 windows, 7.7 s wall (red 8.333 of 8.333); bay-efbay 6 windows, 7 to 13 s
+  wall (its out 0.75 of 2.2: the bay's matter).
+- **A port whose inside belt does not run straight out of the edge** is fed: chain-bluchain
+  `sulfur_in` enters from the south onto `~bluchain/sul/b0`, an express belt facing west (a
+  turn, nothing behind it), so b0's own tail is on its east side and no belt end sat at the
+  port's edge. Not a tile-rounding fault and not a stale layout: the belt is on the port's
+  inside tile (104, 63), the edge's outside tile is (104, 64). The oracle now stands the loader
+  on standin.feeds' tiles along the port's own direction whenever a belt stands on the inside
+  tile, which also covers a port that side-loads a belt running along the edge (bay-efbay's
+  s2n/s2s: fed now, 18.65 iron ore/s each).
+- **judge_vs_oracle as data**: `--json FILE` writes `{entry, layout, factorio, hands, settled,
+  windows, ends: [{end, role, item, asked, judge, game, differs}], elements: [{end, role,
+  judge_end, game_end, element, kind (arm | lane), judge, game, why, ...}]}` (16to16: 4 ends
+  differ, 42 elements).
+
+## The judge for port designs; settling over spans (eleventh round, 12-08)
+
+- **judge_vs_oracle uses the corpus's judge** (`tools/corpus.py` `judge_rows`): `routed.solve`
+  for chest designs, `port_rows` for port designs. Ends are named as asks.json names them
+  (`ct._named`). A consumer port's judged figure is its capacity with an open sink, compared up
+  to its ask. Fluid ports have no judged figure (`port_rows` skips them): shown as `-`, never
+  as 0. The walk for a port end starts at the port's own lanes (`port_solve`, the same calls
+  as `port_rows`, kept to read the lane flows) and reports the lanes and the arms on them.
+- **Settling over spans** (corpus: yelchain ran 60 windows unsettled: a few packs a window
+  jitter over 1%): with `settle_n=k` (default 3) the mean of the last k windows is compared
+  with the mean of the k before (tolerance 1% or one item over k windows), and the returned
+  Measurement is the mean of the last k (`ticks` = k windows, `start` = their first tick).
+  `settle_n=1` is window against window. A 40-tile belt: 5 windows (n=1), 9 (n=3).
+- A crafting machine's merged fluid-box prototypes come back as a Lua table, a single one as a
+  LuaObject; indexing the object by number failed on rfchain and puchain, fixed.
+
+The chains (60 s windows, hands 4/12):
+
+| Chain | Windows | Wall | Ends differing (judge, game) |
+|---|---|---|---|
+| yelchain | 7 | 11 s | none: `all ends agree` |
+| pmchain | 18 | 31 s | coal_in (driver, free) 2.586 against 2.733 (5.7%); pm 0.757 against 0.761 agrees |
+| rfchain | 15 | 36 s | frames 0.866 against 0.750 (ask 2.25: both short); the drivers follow (cu 4.043/4.344, fe 9.699/10.939) |
+| puchain | 9 | 22 s | **chips: judge 0.000, game 2.250**: the out lane `~puchain/out/b0` gets nothing in the judge while its arm `~puchain/out/i0` (from `puchain/pick/c0`) feeds the ask in the game; coal 2.441/2.861, cu 40.271/45.000, fe 29.862/31.828 |
+
+(The fluid drivers' `judge 0.000` in the first runs of rf, pm and pu were the missing fluid
+figure, now shown as `-`.)
+
+- **Per-lane flow** in `o.flow`: not done. The game's pulse reading has no lane, and a belt's
+  transport lines give contents, not a count of what passed; a lane's flow could only be
+  estimated from its occupancy and the belt speed, which is not exact on a belt that stops.
+  `inspect`'s lanes stay the per-lane evidence (a snapshot).
+
+### judge_vs_oracle `--json`: the format (stable; the spine takes it at A6)
+
+```
+{"entry": str, "layout": str (relative to the entry), "factorio": str (mods and versions),
+ "hands": {hand, bulk_hand, belt_stack}, "settled": bool, "windows": int,
+ "ends": [{"end": str (asks.json's name), "role": "driver" | "consumer", "item": str,
+           "asked": float | null, "judge": float | null (null: the judge has no figure),
+           "game": float, "differs": bool}],
+ "elements": [{"end", "role", "judge_end", "game_end",
+               "element": str (an arm's key, or "<L|R> lane of <first>..<last> (n tiles)"),
+               "kind": "arm" | "lane", "judge": float (items/s the judge moves or admits),
+               "game": {"status", "held"} for an arm | {"held", "fullest"} for a lane,
+               "why": str, and for a lane "tiles": [keys], "lane": "L" | "R",
+               "dead_end": bool (a driver's lane that leaves only by arms)}]}
+```
+
+Elements appear only for ends that differ, nearest first. Differs: beyond 5% (`--tol`) and one
+item over the window.
+
+## Oracles in parallel; the smelter stacks (twelfth round, 12-08)
+
+- **What could limit several oracles at once**, checked:
+  - folders: each oracle has its own `mkdtemp` folder (config, write-data, scenario copy,
+    mod-list, log), so there are no shared paths, no shared lock files and nothing written in
+    the install;
+  - ports: random free ports were picked by binding port 0 and letting go, so two oracles of
+    one process could in principle draw the same one. Now a process-wide registry never hands a
+    port out twice; a port another process takes between the pick and the game's bind makes
+    the game exit, and the boot is retried (3 times) with new ports;
+  - environment: nothing process-wide is set (`LaptopServer`'s `FK_SCRIPT_OUTPUT` is not used);
+  - CPU: one 2.1.26 headless game is one process, about one core while it runs ticks; this
+    laptop has 20 logical cores.
+- **`oracle.pool(fn, items, n=4)`**: runs `fn(item)` n at a time in threads, each `fn` opening
+  its own Oracle; results in order, an exception returned in place of a result. Threads, not
+  processes: an oracle mostly waits on its game, and no second Python (or console window) is
+  started. Every game is started with `CREATE_NO_WINDOW` and each oracle kills only its own.
+- `tools/oracle_pool_bench.py`: the twelve entries that are not bays, chains or mods (nine
+  hourglass cases, two balancers, smelter-stack), each as the corpus admits it, settled with
+  60 s windows: **serial 203 s, four at once 64 s** (3.2 times). Every entry gave the same
+  windows and the same consumer count at ask both ways (8to8 7 windows, 32to32 21,
+  smelter-stack 23; 16to16 14/16 at ask, 24to24 23/24, 32to16 15/16, 32to32 31/32). The bench's
+  smelter-stack line reads 0/0 consumers: its rows did not meet asks.json's names in the bench's
+  own count (not looked into).
+- Other processes' oracle folders were in `%TEMP%` while this ran (the corpus agent's
+  `fk-oracle-corpus-*`, and `fk-oracle-hands-*` / `-layouts-*` from a test run): left alone.
+- **The smelter stacks** (`tools/measure_lanes_oracle.py stack`): measure_lanes' `t_stack` as a
+  layout (Rory's unit from `games/v2-bench/smelter-stack-ghosts.json`, bands repeated, his
+  medium poles), ore supplied free at every unit's ore belt, plates taken at every plate belt,
+  coal from the east, settled; hands 1, 2 min 24 s for the three:
+  - 1 unit x 13 bands, coal on a full belt: 14.989 plates/s (52 furnaces could make 16.25; the
+    yellow plate belt carries 15);
+  - 2 x 12, coal on a full belt: 15.0 and 15.0;
+  - 3 x 12, coal from one fast inserter: 9.828, 9.817 and 15.0 (144 furnaces need 3.24 coal/s;
+    one fast inserter puts 2.5 a second on a belt (rates above); the unit nearest the coal is
+    full).
+
 ## End names (B18)
 
 | End | Name | Role |

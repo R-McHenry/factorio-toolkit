@@ -1,0 +1,149 @@
+{
+ "design": "hourglass-16to4",
+ "source": "tools/hourglass.py spec('16to4')",
+ "nets": {
+  "plates": {
+   "item": "iron-plate",
+   "reach": "reach",
+   "total": 8.8
+  }
+ },
+ "ends": {
+  "p0": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p1": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p2": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p3": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p4": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p5": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p6": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p7": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p8": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p9": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p10": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p11": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p12": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p13": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p14": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "p15": {
+   "role": "driver",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 0.55,
+   "stated": true
+  },
+  "c0": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.2
+  },
+  "c1": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.2
+  },
+  "c2": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.2
+  },
+  "c3": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.2
+  }
+ }
+}

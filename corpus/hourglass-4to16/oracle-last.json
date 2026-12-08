@@ -1,0 +1,180 @@
+{
+ "rows": [
+  {
+   "end": "c0",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c0/c0"
+  },
+  {
+   "end": "c1",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c1/c0"
+  },
+  {
+   "end": "c2",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c2/c0"
+  },
+  {
+   "end": "c3",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c3/c0"
+  },
+  {
+   "end": "c4",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5512820512820513,
+   "connected": true,
+   "oracle_end": "c4/c0"
+  },
+  {
+   "end": "c5",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c5/c0"
+  },
+  {
+   "end": "c6",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5512820512820513,
+   "connected": true,
+   "oracle_end": "c6/c0"
+  },
+  {
+   "end": "c7",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5512820512820513,
+   "connected": true,
+   "oracle_end": "c7/c0"
+  },
+  {
+   "end": "c8",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5512820512820513,
+   "connected": true,
+   "oracle_end": "c8/c0"
+  },
+  {
+   "end": "c9",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c9/c0"
+  },
+  {
+   "end": "c10",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c10/c0"
+  },
+  {
+   "end": "c11",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c11/c0"
+  },
+  {
+   "end": "c12",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c12/c0"
+  },
+  {
+   "end": "c13",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5494505494505495,
+   "connected": true,
+   "oracle_end": "c13/c0"
+  },
+  {
+   "end": "c14",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5512820512820513,
+   "connected": true,
+   "oracle_end": "c14/c0"
+  },
+  {
+   "end": "c15",
+   "item": "iron-plate",
+   "asked": 0.55,
+   "got": 0.5512820512820512,
+   "connected": true,
+   "oracle_end": "c15/c0"
+  },
+  {
+   "end": "p0",
+   "item": "iron-plate",
+   "asked": 2.2,
+   "got": 2.1996336996337,
+   "connected": null,
+   "oracle_end": "p0/c0"
+  },
+  {
+   "end": "p1",
+   "item": "iron-plate",
+   "asked": 2.2,
+   "got": 2.1996336996337,
+   "connected": null,
+   "oracle_end": "p1/c0"
+  },
+  {
+   "end": "p2",
+   "item": "iron-plate",
+   "asked": 2.2,
+   "got": 2.1996336996337,
+   "connected": null,
+   "oracle_end": "p2/c0"
+  },
+  {
+   "end": "p3",
+   "item": "iron-plate",
+   "asked": 2.2,
+   "got": 2.1996336996337,
+   "connected": null,
+   "oracle_end": "p3/c0"
+  }
+ ],
+ "ticks": 10920,
+ "warm": "settle",
+ "windows": 7,
+ "settled": true,
+ "start": 44280,
+ "factorio": "2.1.26",
+ "research": "none",
+ "metered_drivers": [
+  "p0",
+  "p1",
+  "p2",
+  "p3"
+ ],
+ "passed": true,
+ "layout_sha256": "ede291c96b07fa5e5b154cc8ca475395748e7f456f986c03aab36d21890771c5",
+ "date": "2026-12-08T00:49:29"
+}

@@ -1,0 +1,1321 @@
+"""corpus: the designs the router must route (SPEC part 12, C1-C5), and the tool that keeps them.
+
+    python tools/corpus.py list
+    python tools/corpus.py route NAME|all [--write]         # C1: build with this toolkit, judge offline
+    python tools/corpus.py judge NAME|all                   # the stored layout judged offline; with
+                                                            # admitted.json, against the oracle (C5)
+    python tools/corpus.py admit NAME|all [--ticks N] [--warm N]   # C2, needs the oracle
+    python tools/corpus.py check [NAME|all]                 # the entry format (what the tests check)
+
+Common options: ``--corpus DIR`` (default ``<repo>/corpus``), ``--toolkit DIR`` (put another
+checkout's ``fkcore`` first on the path, e.g. a router branch's worktree: the tool itself holds
+nothing branch-specific).
+
+An entry is ``corpus/<name>/``:
+
+- ``design.fk``: the source; a rate at every open end where the language can carry one.
+- ``asks.json``: ``{"design", "ends": {END: {"role": "driver"|"consumer", "net", "item",
+  "rate"}}, "nets": {NET: {"item", "reach", "total"}}}``. ``rate`` is items/s; ``null`` with
+  ``"rate": null, "intermittent": true`` is an end the designer marks intermittent: connected, owed
+  no rate, tested as not drawing (Rory 12-07); every other end has a rate, written or derived (P1). END is a chest's instance name (``p3``) or
+  a sealed module port's key as ``flat.ports`` holds it (``bay/out_a``). The figures are chosen
+  once from the design's intent and never lowered (C4).
+- ``layout.fkp``: the admitting layout; ``layout.meta.json`` says which toolkit laid it and how.
+- ``build.json`` (optional): the route call's settings (``route``: keyword arguments of
+  ``route.route_layout``, kept only where this toolkit's ``route_layout`` takes them; ``ladder``:
+  ``{"width": "auto", "effort": 8}``, used where ``route_layout`` takes ``ladders``).
+- ``README.md``: where it came from, what rates and why.
+- ``admitted.json``: the oracle's record, written by ``admit`` on a pass only.
+
+``route`` prints, per consumer end, asked (asks.json), judged (``fkcore.routed``: what the end
+gets as routed), the ratio and met at 99% (A7), then the net's total (A4); last one summary line.
+``admit`` places ``layout.fkp`` in the oracle, feeds it (free supply at drivers, a counted sink at
+consumers, capped at the ask; a no-ask end's sink only proves connection), measures, and passes
+when every consumer end
+gets at least 95% of its ask (C2).
+"""
+from __future__ import annotations
+
+import argparse
+import builtins
+import datetime
+import hashlib
+import inspect
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+
+_print = builtins.print
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+CORPUS = os.path.join(REPO, "corpus")
+
+#: A7: an ask is met at 99% of it, everywhere the offline judge compares
+MET = 0.99
+#: C2 / C5: the oracle's tolerance
+ORACLE_TOL = 0.05
+INF = float("inf")
+
+
+# -- entries ---------------------------------------------------------------------------------------
+class Entry:
+    def __init__(self, folder):
+        self.folder = folder
+        self.name = os.path.basename(folder.rstrip("/\\"))
+
+    def path(self, f):
+        return os.path.join(self.folder, f)
+
+    def has(self, f):
+        return os.path.exists(self.path(f))
+
+    def json(self, f, default=None):
+        if not self.has(f):
+            return default
+        with open(self.path(f), encoding="utf-8") as fh:
+            return json.load(fh)
+
+    @property
+    def asks(self):
+        return self.json("asks.json", {}) or {}
+
+    @property
+    def ends(self):
+        return self.asks.get("ends", {})
+
+    @property
+    def build(self):
+        return self.json("build.json", {}) or {}
+
+    @property
+    def admitted(self):
+        return self.json("admitted.json")
+
+    def consumers(self):
+        return {k: v for k, v in self.ends.items() if v.get("role") == "consumer"}
+
+    def drivers(self):
+        return {k: v for k, v in self.ends.items() if v.get("role") == "driver"}
+
+
+def entries(root=CORPUS, which="all"):
+    if not os.path.isdir(root):
+        return []
+    names = sorted(n for n in os.listdir(root)
+                   if os.path.isfile(os.path.join(root, n, "asks.json")))
+    if which not in ("all", "", None):
+        want = which.split(",")
+        missing = [w for w in want if w not in names]
+        if missing:
+            raise SystemExit(f"no corpus entry {', '.join(missing)} in {root}")
+        names = [n for n in names if n in want]
+    return [Entry(os.path.join(root, n)) for n in names]
+
+
+def use_toolkit(path):
+    """Put another checkout's fkcore first on the import path (before anything imports it)."""
+    if path:
+        sys.path.insert(0, os.path.abspath(path))
+    elif REPO not in sys.path:
+        sys.path.insert(0, REPO)
+
+
+def toolkit_root():
+    import fkcore
+    return os.path.dirname(os.path.dirname(os.path.abspath(fkcore.__file__)))
+
+
+def toolkit_id():
+    """{root, sha, version, router} of the fkcore in use."""
+    import fkcore
+    root = toolkit_root()
+    sha = ""
+    try:
+        sha = subprocess.run(["git", "-C", root, "rev-parse", "--short", "HEAD"],
+                             capture_output=True, text=True, timeout=20,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
+                             ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    router = ""
+    try:
+        from fkcore import compiled
+        router = getattr(compiled, "ROUTER", "")
+    except Exception:            # noqa: BLE001 - an id, never a failure
+        pass
+    return {"root": root, "sha": sha, "version": getattr(fkcore, "__version__", ""),
+            "router": router}
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        h.update(fh.read())
+    return h.hexdigest()
+
+
+# -- elaboration ----------------------------------------------------------------------------------
+def elaborate(entry, cat, layout=None):
+    """The design's Flat (sized where it has ``n=auto``)."""
+    from fkcore import elaborate as el
+    path = entry.path("design.fk")
+    try:
+        from fkcore import size as sizemod
+        flat, _sizing, _with = sizemod.size_file(path, cat, layout=layout)
+        return flat
+    except Exception:            # noqa: BLE001 - fall back to the plain elaboration
+        return el.elaborate_file(path, cat, name=entry.name, layout=layout)
+
+
+def end_names(flat):
+    """{machine key: end name}: a machine alone in its instance (a chest, a lab) is named by the
+    instance (``p3``), a sealed port by its ``flat.ports`` key, anything else by its key."""
+    per = {}
+    for k, m in flat.machines.items():
+        per.setdefault(getattr(m, "inst", k), []).append(k)
+    out = {}
+    for inst, keys in per.items():
+        for k in keys:
+            out[k] = inst if len(keys) == 1 and inst else k
+    for key in (getattr(flat, "ports", {}) or {}):
+        out[key] = key
+    return out
+
+
+def end_key(flat, end):
+    """The machine key of an end name (the inverse of ``end_names``), or None."""
+    if end in flat.machines:
+        return end
+    keys = [k for k, m in flat.machines.items() if getattr(m, "inst", None) == end]
+    return keys[0] if len(keys) == 1 else None
+
+
+def design_ends(flat):
+    """{end name: (role, item)} the design declares: every net's drivers and consumers named by
+    ``end_names``, and every sealed port (an ``in`` port is a driver of the module's nets: the
+    oracle supplies it; an ``out`` port a consumer: the oracle sinks it)."""
+    names = end_names(flat)
+    ports = getattr(flat, "ports", {}) or {}
+    sealed = set(getattr(flat, "sealed", ()) or ())
+    sealed |= {s + "/" for s in list(sealed)}
+    bound = {k for n in flat.nets.values() if getattr(n, "scope", "") not in sealed
+             for k, _i in list(n.drivers) + list(n.consumers) if k in ports}
+    out = {}
+    for key, p in ports.items():
+        if "/" in getattr(p, "scope", "") or key in bound:
+            continue                      # a nested module's port, or one the design wires
+        role = {"in": "driver", "out": "consumer"}.get(str(getattr(p, "dir", "")), "port")
+        items = list(getattr(p, "items", ()) or ())
+        out[key] = (role, items[0] if items else None)
+    for name, net in flat.nets.items():
+        if getattr(net, "scope", "") and getattr(net, "scope", "") in sealed:
+            continue                      # inside a sealed module: its ports are the ends
+        for k, item in getattr(net, "drivers", ()):
+            if k not in ports:
+                out.setdefault(names.get(k, k), ("driver", item))
+        for k, item in getattr(net, "consumers", ()):
+            if k not in ports:
+                out.setdefault(names.get(k, k), ("consumer", item))
+    return out
+
+
+def layout_ends(lay):
+    """Names a layout holds an end under: entity keys, instance paths, port records."""
+    names = set(lay.entities) | set(lay.insts)
+    for k in lay.ports:
+        names.add(k)
+        names.add(k.replace(".", "/"))
+    return names
+
+
+def keep_out_tiles(flat, cat):
+    """The design's top-level ``keep-out`` boxes as blocked tiles (``box:`` and other offline
+    atoms; a live atom is refused by the footprint module)."""
+    exprs = list(getattr(flat, "keep_outs", ()) or ())
+    if not exprs:
+        return []
+    from fkcore import footprint as fp
+    src = fp.Sources(None, cat)
+    tiles = set()
+    for expr, _line in exprs:
+        tiles |= set(fp.evaluate(expr, src).tiles())
+    return sorted(tiles)
+
+
+def route_kwargs(route_layout, build):
+    """build.json's settings, kept only where this toolkit's ``route_layout`` takes them."""
+    params = inspect.signature(route_layout).parameters
+    kw, dropped = {}, []
+    for k, v in (build.get("route") or {}).items():
+        if k in params:
+            kw[k] = tuple(v) if k == "bounds" else v
+        else:
+            dropped.append(k)
+    lad = build.get("ladder")
+    if lad:
+        if "ladders" in params:
+            from fkcore.ladder import Choice, Ladder
+            kw["ladders"] = {"": Ladder(**{k: (v if k in ("effort", "would") else Choice(v))
+                                           for k, v in lad.items()})}
+        else:
+            dropped.append("ladder")
+    return kw, dropped
+
+
+# -- the offline judge ----------------------------------------------------------------------------
+def force_hands(entry):
+    """(hand, bulk hand) of the force the entry is judged and measured with: build.json's
+    ``force`` (a lab build's ``out/force.json``), else (1, 1), no research."""
+    f = entry.build.get("force") or {}
+    return int(f.get("hand", 1)), int(f.get("bulk_hand", 1))
+
+
+def judge_rows(entry, flat, lay, cat):
+    """[(end, role, item, asked, judged)] for every end of asks.json, judged by fkcore.routed on
+    ``lay``; ``judged`` None where the judge has no figure for the end."""
+    ports = getattr(flat, "ports", {}) or {}
+    if any(end in ports for end in entry.ends):
+        return port_rows(entry, flat, lay, cat)
+    from fkcore import routed
+    hand, bulk = force_hands(entry)
+    rr = routed.solve(flat, lay, cat, hand=hand, bulk_hand=bulk)
+    rows = []
+    for end, a in entry.ends.items():
+        item, role = a.get("item"), a.get("role")
+        got = None
+        key = end_key(flat, end) or end
+        nid = (key, "")
+        if role == "consumer":
+            if key in flat.machines and flat.machines[key].extra.get("port"):
+                got = sum(rr.res.flow.get((key, ln), {}).get(item, 0.0) for ln in ("L", "R"))
+            elif nid in rr.res.delivered or key in flat.machines:
+                got = rr.res.delivered.get(nid, {}).get(item, 0.0)
+        elif role == "driver":
+            if nid in rr.res.supplied or key in flat.machines:
+                got = rr.res.supplied.get(nid, {}).get(item, 0.0)
+        rows.append((end, role, item, a.get("rate"), got))
+    return rows
+
+
+def _port_lanes(port, lg, ent):
+    """{lane node: [items]} of a port's belt end: a one-lane port its pinned lane, a pair each
+    lane its own items, else both lanes every item."""
+    out = {}
+    for ln in ("L", "R"):
+        nid = (ent, ln)
+        if nid not in lg.nodes or (port.lane and port.lane != ln):
+            continue
+        items = list(port.items) if ln == "L" or port.right is None else list(port.right)
+        out[nid] = items
+    return out
+
+
+def port_rows(entry, flat, lay, cat):
+    """The judge for a design whose ends are sealed ports (a bay, a module alone): the flow
+    solver (``fkcore.throughput``) over the layout's lane graph with the design's own machines
+    and chests as ``fkcore.routed`` sets them up, free supply on the belt just inside every
+    ``in`` port and an unlimited sink on the one inside every ``out`` port (what the oracle's
+    ``feed`` stands there). ``judged``: what crosses each port."""
+    from fkcore import expand, lanes, rates, routed
+    from fkcore import throughput as tp
+    edges = expand.port_edges(flat, lay, cat)
+    hand, bulk = force_hands(entry)
+    lg = lanes.build(lay, cat, hand=hand, bulk_hand=bulk)
+    view, _ins, _outs = rates.open_ports(flat)      # as fk lab's rate model sees a module alone
+    model = rates.solve(view)
+    flat._port_edges = edges
+    machines, supply, demand, _base = routed._ends(view, lay, cat, model, lg)
+    at = {}
+    for e in lay.entities.values():
+        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+    lanes_of = {}
+    for key, pe in edges.items():
+        if key not in entry.ends:
+            continue
+        port = flat.ports[key]
+        ent = at.get(tuple(pe.inside))
+        if ent is None or pe.fluid:
+            continue
+        lanes_of[key] = _port_lanes(port, lg, ent)
+        for nid, items in lanes_of[key].items():
+            table = supply if port.dir == "in" else demand
+            table[nid] = {i: INF for i in items}
+    res = tp.solve(lg, supply=supply, demand=demand, machines=machines)
+    rows = []
+    for end, a in entry.ends.items():
+        item, role = a.get("item"), a.get("role")
+        got = None
+        if end in lanes_of:
+            table = res.supplied if role == "driver" else res.delivered
+            got = sum(table.get(n, {}).get(item, 0.0) for n in lanes_of[end])
+        else:
+            key = end_key(flat, end) or end
+            table = res.supplied if role == "driver" else res.delivered
+            if key in flat.machines:
+                got = table.get((key, ""), {}).get(item, 0.0)
+        rows.append((end, role, item, a.get("rate"), got))
+    return rows
+
+
+def met(asked, got, tol=MET):
+    if asked is None:
+        return None
+    if got is None:
+        return False
+    return got >= asked * tol - 1e-9
+
+
+def _fmt(x):
+    return "-" if x is None else ("inf" if x == INF else f"{x:.2f}")
+
+
+def print_rows(entry, rows, label="judged", tol=MET, drivers=False):
+    """Consumers (and drivers when asked), then each net's total (A4). -> all consumer asks met."""
+    print(f"-- {entry.name}")
+    print(f"  {'end':<16} {'role':<8} {'item':<18} {'asked':>8} {label:>8} {'ratio':>6}  met")
+    ok = True
+    for end, role, item, asked, got in sorted(rows, key=lambda r: (r[1] != "consumer", _nat(r[0]))):
+        if role != "consumer" and not drivers:
+            continue
+        m = met(asked, got, tol) if role == "consumer" else None
+        if role == "consumer" and m is False:
+            ok = False
+        ratio = "" if not asked or got is None else f"{got / asked:.3f}"
+        word = "intermittent" if asked is None else ("yes" if m else "NO" if m is False else "")
+        print(f"  {end:<16} {role:<8} {str(item):<18} {_fmt(asked):>8} {_fmt(got):>8} "
+              f"{ratio:>6}  {word}")
+    for net, n in (entry.asks.get("nets") or {}).items():
+        ends = [r for r in rows if r[1] == "consumer"
+                and entry.ends.get(r[0], {}).get("net") == net]
+        side = "total"
+        if not ends:                      # its consumers are machines inside: what the drivers
+            side = "put on"               # put on is what the net carried
+            ends = [r for r in rows if r[1] == "driver"
+                    and entry.ends.get(r[0], {}).get("net") == net]
+        total = n.get("total")
+        got = sum(r[4] or 0.0 for r in ends)
+        m = met(total, got, tol)
+        if m is False:
+            ok = False
+        print(f"  {'net ' + net:<16} {side:<8} {str(n.get('item')):<18} {_fmt(total):>8} "
+              f"{_fmt(got):>8} {'' if not total else f'{got / total:.3f}':>6}  "
+              f"{'yes' if m else 'NO' if m is False else '-'}")
+    return ok
+
+
+def _nat(s):
+    import re
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
+
+
+# -- commands --------------------------------------------------------------------------------------
+def cmd_list(es):
+    print(f"{'entry':<22} {'drivers':>7} {'consumers':>9} {'interm.':>7} {'asked/s':>9} "
+          f"{'layout':<7} {'laid by':<26} admitted")
+    for e in es:
+        cons = e.consumers()
+        noask = sum(1 for v in e.ends.values() if v.get("rate") is None)
+        total = sum(v.get("rate") or 0 for v in cons.values())
+        meta = e.json("layout.meta.json", {}) or {}
+        by = meta.get("toolkit", {})
+        laid = f"{by.get('version', '')} {by.get('sha', '')}".strip() if by else ""
+        adm = e.admitted
+        print(f"{e.name:<22} {len(e.drivers()):>7} {len(cons):>9} {noask:>7} {total:>9.2f} "
+              f"{'yes' if e.has('layout.fkp') else 'no':<7} {laid:<26} "
+              f"{(adm or {}).get('date', 'no')}")
+        for end, v in sorted(e.ends.items(), key=lambda kv: _nat(kv[0])):
+            pass
+    print(f"{len(es)} entries, {sum(1 for e in es if e.has('layout.fkp'))} with a layout, "
+          f"{sum(1 for e in es if e.admitted)} admitted")
+    return 0
+
+
+#: the rounds of increasing effort (SPEC C6, Rory 12-07), defined in corpus/ROUNDS.json
+ROUNDS_FILE = os.path.join(CORPUS, "ROUNDS.json")
+
+
+def load_rounds(root=None):
+    path = os.path.join(root, "ROUNDS.json") if root else ROUNDS_FILE
+    if not os.path.exists(path):
+        path = ROUNDS_FILE
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)["rounds"]
+
+
+def round_build(e, rnd=None, ladder=None):
+    """The build settings of one round for entry ``e``: the entry keeps its bounds, keep-outs,
+    force and warm; the round brings the route keywords (``m2m``) and the ladder. ``ladder``: a
+    dict over the round's ladder (``--ladder``), or "off"."""
+    build = {k: v for k, v in e.build.items() if k not in ("ladder",)}
+    route_kw = {k: v for k, v in (build.get("route") or {}).items() if k != "m2m"}
+    if rnd:
+        route_kw.update(rnd.get("route") or {})
+    build["route"] = route_kw
+    lad = dict(rnd.get("ladder") or {}) if rnd else {}
+    if ladder == "off":
+        lad = {}
+        build["route"] = {k: v for k, v in route_kw.items() if k != "m2m"}
+    elif ladder:
+        lad.update(ladder)
+    if lad:
+        build["ladder"] = lad
+    return build
+
+
+def effective(route_layout, build):
+    """What a toolkit takes of ``build``: (kwargs, dropped, a key that tells two rounds apart)."""
+    kw, dropped = route_kwargs(route_layout, build)
+    taken = {k: v for k, v in (build.get("route") or {}).items() if k not in dropped}
+    lad = build.get("ladder") if "ladders" in kw else None
+    return kw, dropped, json.dumps([taken, lad], sort_keys=True)
+
+
+def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None):
+    """Build the design with this toolkit at round ``rnd`` (a ROUNDS.json row; None: the
+    toolkit's defaults), judge it. ``out``: write the layout there (no meta) instead of the
+    entry's own layout.fkp. -> (all met, seconds, routed layout, rows)."""
+    from fkcore import expand, route
+    flat = elaborate(e, cat)
+    lay, _notes = expand.expand_factory(flat, cat)
+    build = round_build(e, rnd, ladder)
+    kw, dropped, _key = effective(route.route_layout, build)
+    if build.get("force") and "hand_size" in inspect.signature(route.route_layout).parameters:
+        kw["hand_size"] = force_hands(e)
+    blocked = keep_out_tiles(flat, cat)
+    if blocked:
+        kw["blocked"] = sorted(set(kw.get("blocked", ())) | set(map(tuple, blocked)))
+    t0 = time.time()
+    r = route.route_layout(flat, lay, cat, **kw)
+    secs = time.time() - t0
+    rows = judge_rows(e, flat, r.layout, cat)
+    if quiet:
+        ok = all(met(a, g) is not False for _e, role, _i, a, g in rows if role == "consumer")
+    else:
+        ok = print_rows(e, rows)
+    print(f"  routed in {secs:.1f} s{'; settings not taken here: ' + ', '.join(dropped) if dropped else ''}"
+          f"{'; failed: ' + ', '.join(sorted(r.failed)) if r.failed else ''}")
+    if write or out:
+        from fkcore import fkp
+        power = add_power(r.layout, cat) if build.get("power", True) else None
+        if power:
+            print(f"  power: {power['poles']} poles, {power['covered']} of {power['total']} "
+                  f"electric entities covered, {power['components']} network(s)")
+        grown = grow_frame(r.layout, cat)
+        try:
+            fkp.save(r.layout, out or e.path("layout.fkp"), cat)
+        except fkp.InvariantError as exc:
+            print(f"  NOT written: {str(exc).splitlines()[0]} {len(exc.problems)} problems, "
+                  f"first {exc.problems[:2]}")
+            return ok, secs, r, rows
+        if out:
+            return ok, secs, r, rows
+        meta = {"toolkit": toolkit_id(), "settings": build,
+                "settings_dropped": dropped, "seconds": round(secs, 1),
+                "laid": datetime.date.today().isoformat(),
+                "met_offline": ok, "frame_grown": grown, "power": power,
+                "hands": list(force_hands(e)), "belt_stack": 1,
+                "research": "none" if not e.build.get("force") else "as build.json's force",
+                "made_by": "tools/corpus.py route --write"}
+        with open(e.path("layout.meta.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(meta, fh, indent=1)
+            fh.write("\n")
+        print(f"  wrote {e.path('layout.fkp')}")
+    return ok, secs, r, rows
+
+
+def add_power(lay, cat):
+    """Medium poles over every electric entity (``fkcore.cover.cover_power``, the build's own
+    power step), added to ``lay``: the oracle powers a layout through its poles. -> summary."""
+    from fkcore import cover
+    poles, rep = cover.cover_power(lay, cat)
+    from fkcore import fkp
+    if poles:
+        lay.covers["power"] = fkp.Cover("power", "power", {"pole": "medium-electric-pole"})
+    for p in poles:
+        lay.add(p)
+    return {"poles": len(poles), "total": rep.total, "covered": rep.covered,
+            "components": rep.components, "uncovered": [list(u) for u in rep.uncovered][:10]}
+
+
+def grow_frame(lay, cat):
+    """Grow a factory layout's frame to hold every tile laid (a route may leave the frame inside
+    the call's ``bounds``). -> [old, new] size, or None when it held them already."""
+    from fkcore import fkp
+    xs, ys = [], []
+    for e in lay.entities.values():
+        for x, y in fkp.tiles_of(cat, e):
+            xs.append(x)
+            ys.append(y)
+    if not xs or lay.size is None:
+        return None
+    w, h = max(lay.size[0], max(xs) + 1), max(lay.size[1], max(ys) + 1)
+    if (w, h) == tuple(lay.size):
+        return None
+    old = list(lay.size)
+    lay.size = (w, h)
+    return [old, [w, h]]
+
+
+def run_rounds(e, cat, rounds, only=None, all_rounds=False, ladder=None, out_dir=None,
+               quiet=True):
+    """Route ``e`` round by round (C6): stop at the first round whose every consumer end the
+    judge meets at 99%, unless ``all_rounds``. A round this toolkit cannot tell from an earlier
+    one (same effective settings) is not run again: it is reported as the same. -> [row]: {round,
+    same_as, met, secs, short, failed, dropped, layout}."""
+    from fkcore import route
+    out, seen = [], {}
+    for rnd in rounds:
+        n = rnd["n"]
+        if only is not None and n != only:
+            continue
+        build = round_build(e, rnd, ladder)
+        _kw, dropped, key = effective(route.route_layout, build)
+        if key in seen:
+            first = seen[key]
+            out.append(dict(first, round=n, same_as=first["round"], secs=0.0))
+            if first["met"] and not all_rounds:
+                break
+            continue
+        lay = os.path.join(out_dir, f"{e.name}-r{n}.fkp") if out_dir else None
+        ok, secs, r, rows = route_one(e, cat, ladder=ladder, out=lay, quiet=quiet, rnd=rnd)
+        short = [[end, round(g or 0.0, 3), a] for end, role, _i, a, g in rows
+                 if role == "consumer" and met(a, g) is False]
+        row = {"round": n, "same_as": None, "met": ok, "secs": round(secs, 1),
+               "short": sorted(short, key=lambda x: _nat(x[0])), "failed": sorted(r.failed),
+               "dropped": dropped, "layout": lay}
+        seen[key] = row
+        out.append(row)
+        if ok and not all_rounds:
+            break
+    return out
+
+
+def oracle_verdict(e, layout_path, oracle=None):
+    """The oracle's C2 verdict on ``layout_path`` as a layout of entry ``e`` (a temporary copy of
+    the entry; nothing recorded). -> (short text or "met", windows/settled text)."""
+    import contextlib
+    import io
+    import shutil
+    import tempfile
+    oracle = oracle or load_oracle()
+    if oracle is None:
+        return "no oracle", "-"
+    d = tempfile.mkdtemp(prefix="corpus-oracle-")
+    try:
+        te_dir = os.path.join(d, e.name)
+        shutil.copytree(e.folder, te_dir)
+        shutil.copy(layout_path, os.path.join(te_dir, "layout.fkp"))
+        for f in ("admitted.json", "oracle-last.json", "oracle-try.json"):
+            if os.path.exists(os.path.join(te_dir, f)):
+                os.remove(os.path.join(te_dir, f))
+        te = Entry(te_dir)
+        admit_one(te, oracle, record=False, quiet=True)
+        tr = te.json("oracle-try.json")
+        table, _ok = compare(tr["rows"], te.ends)
+        text = ", ".join(f"{end} {got:.2f}/{ask:g}" for end, _it, ask, got, _r, v in table
+                         if v != "pass") or "met"
+        if tr.get("settled") is False:
+            text = "did not settle; " + text
+        return text, f"{tr.get('windows')} w, {'settled' if tr.get('settled') else 'NOT settled'}"
+    except Exception as exc:                  # noqa: BLE001
+        return f"error: {type(exc).__name__}: {str(exc)[:100]}", "-"
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def cmd_route(es, write=False, ladder=None, only=None, all_rounds=False, with_oracle=False,
+              root=None):
+    import shutil
+    import tempfile
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+    tid = toolkit_id()
+    rounds = load_rounds(root)
+    print(f"toolkit {tid['version']} {tid['sha']} router {tid['router']} at {tid['root']}; "
+          f"rounds from ROUNDS.json: {len(rounds)}")
+    tmp = tempfile.mkdtemp(prefix="corpus-route-")
+    n_ok, summary = 0, []
+    try:
+        for e in es:
+            if not e.has("design.fk"):
+                print(f"-- {e.name}: no design.fk")
+                continue
+            try:
+                rows = run_rounds(e, cat, rounds, only, all_rounds, ladder, tmp)
+            except Exception as exc:         # noqa: BLE001 - a row, the run goes on
+                print(f"-- {e.name}: {type(exc).__name__}: {exc}")
+                summary.append((e.name, None, 0.0))
+                continue
+            print(f"-- {e.name}")
+            passed = next((r["round"] for r in rows if r["met"]), None)
+            for r in rows:
+                words = "met" if r["met"] else "short: " + _short_text(r["short"])
+                if r["failed"]:
+                    words += "; failed " + ", ".join(r["failed"])
+                same = f" (as round {r['same_as']}: this toolkit takes nothing more)" \
+                    if r["same_as"] else ""
+                orc = ""
+                if with_oracle and r["layout"] and os.path.exists(r["layout"]):
+                    v, w = oracle_verdict(e, r["layout"])
+                    orc = f" | oracle: {v} ({w})"
+                print(f"  round {r['round']}: {words}{same}, {r['secs']:.1f} s{orc}")
+            print(f"  passes at round {passed}" if passed else "  passes at no round")
+            if write and rows:
+                pick = next((r for r in rows if r["met"]), rows[-1])
+                if pick["layout"] and os.path.exists(pick["layout"]):
+                    shutil.copy(pick["layout"], e.path("layout.fkp"))
+                    meta = {"toolkit": tid, "round": pick["round"],
+                            "rounds_file": "corpus/ROUNDS.json", "met_offline": pick["met"],
+                            "seconds": pick["secs"], "laid": datetime.date.today().isoformat(),
+                            "hands": list(force_hands(e)), "belt_stack": int(
+                                (e.build.get("force") or {}).get("belt_stack", 1)),
+                            "research": (e.build.get("force") or {}).get("research", "none"),
+                            "made_by": "tools/corpus.py route --write"}
+                    with open(e.path("layout.meta.json"), "w", encoding="utf-8",
+                              newline="\n") as fh:
+                        json.dump(meta, fh, indent=1)
+                        fh.write("\n")
+                    print(f"  wrote round {pick['round']}'s layout")
+            n_ok += passed is not None
+            summary.append((e.name, passed, sum(r["secs"] for r in rows)))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"{len(summary)} entries, {n_ok} pass at some round ("
+          + ", ".join(f"{n} r{p or '-'} {s:.1f}s" for n, p, s in summary) + ")")
+    return 0
+
+
+def judge_stored(e, cat):
+    from fkcore import fkp
+    lay = fkp.load(e.path("layout.fkp"))
+    flat = elaborate(e, cat, layout=lay)
+    return judge_rows(e, flat, lay, cat)
+
+
+def cmd_judge(es):
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+    n_ok = n_gap = 0
+    for e in es:
+        if not e.has("layout.fkp"):
+            print(f"-- {e.name}: no layout.fkp")
+            continue
+        try:
+            rows = judge_stored(e, cat)
+        except Exception as exc:             # noqa: BLE001
+            print(f"-- {e.name}: {type(exc).__name__}: {exc}")
+            continue
+        adm = e.admitted or e.json("oracle-last.json")
+        if adm and adm.get("layout_sha256") != sha256(e.path("layout.fkp")):
+            adm = None                    # measured on another layout
+        if not adm:
+            n_ok += print_rows(e, rows, label="judged")
+            continue
+        got = {d["end"]: d["got"] for d in map(oracle_row, adm.get("rows", []))}
+        print(f"-- {e.name}: judge against the oracle (C5, {ORACLE_TOL:.0%}; "
+              f"{'admitted' if e.admitted else 'last measurement, not admitted'})")
+        for end, role, item, asked, j in rows:
+            if role != "consumer":
+                continue
+            o = got.get(end)
+            gap = None if (o is None or j is None) else abs(j - o) / max(o, 1e-9)
+            flag = "" if gap is None else ("GAP" if gap > ORACLE_TOL else "ok")
+            n_gap += flag == "GAP"
+            print(f"  {end:<16} {role:<8} {_fmt(asked):>8} judge {_fmt(j):>8} "
+                  f"oracle {_fmt(o):>8}  {flag}")
+    print(f"{len(es)} entries; offline met {n_ok}; judge gaps over {ORACLE_TOL:.0%}: {n_gap}")
+    return 0
+
+
+# -- admission -------------------------------------------------------------------------------------
+def oracle_row(r):
+    """One oracle row as {end, item, asked, got, connected}: a tuple (end, item, asked, got
+    [, connected]) or a mapping with those keys."""
+    if isinstance(r, dict):
+        d = dict(r)
+    else:
+        r = list(r)
+        d = {"end": r[0], "item": r[1], "asked": r[2], "got": r[3]}
+        if len(r) > 4:
+            d["connected"] = r[4]
+    d.setdefault("connected", None)
+    return d
+
+
+def compare(rows, ends, tol=ORACLE_TOL):
+    """C2 on the oracle's rows against asks.json's ends. -> (table, passed): table rows (end, item,
+    asked, got, ratio, verdict). A consumer with an ask passes at got >= (1 - tol) x ask (the
+    oracle's sink there is capped at the ask); an intermittent consumer (rate null; Rory 12-07: an
+    exemption and a connectivity check) passes when the oracle says it is connected; a consumer
+    the oracle did not measure fails. Drivers are free supply and are not judged."""
+    by = {d["end"]: d for d in map(oracle_row, rows)}
+    table, passed = [], True
+    for end, a in sorted(ends.items(), key=lambda kv: _nat(kv[0])):
+        if a.get("role") != "consumer":
+            continue
+        ask = a.get("rate")
+        d = by.get(end)
+        item = (d or {}).get("item") or a.get("item")
+        if d is None:
+            table.append((end, item, ask, None, None, "NOT MEASURED"))
+            passed = False
+            continue
+        got = d.get("got")
+        if ask is None:
+            con = d.get("connected")
+            if con is None and got is not None:
+                con = got > 0
+            table.append((end, item, None, got, None, "intermittent, connected" if con else "intermittent, NOT CONNECTED"))
+            passed &= bool(con)
+            continue
+        if got is None:
+            table.append((end, item, ask, None, None, "NOT MEASURED"))
+            passed = False
+            continue
+        ok = got >= ask * (1 - tol) - 1e-9
+        passed &= ok
+        table.append((end, item, ask, got, got / ask if ask else None, "pass" if ok else "SHORT"))
+    if not table:
+        passed = False                     # nothing to admit on
+    return table, passed
+
+
+def print_compare(name, table, passed):
+    print(f"-- {name}: {'ADMITTED' if passed else 'not admitted'}")
+    for end, item, ask, got, ratio, v in table:
+        print(f"  {end:<16} {str(item):<18} ask {_fmt(ask):>7} got {_fmt(got):>7} "
+              f"{'' if ratio is None else f'{ratio:.3f}':>6}  {v}")
+
+
+def load_oracle():
+    try:
+        from fkcore import oracle
+    except ImportError:
+        return None
+    return oracle
+
+
+#: the longest an entry may take to settle before it is "did not settle" (2 game hours)
+SETTLE_MAX = 2 * 3600 * 60
+
+
+def window(e, ticks=None, warm=None):
+    """(ticks, warm) of an entry's measurement. Counting whole items, a window of T s resolves
+    1/T items/s, so a window is long enough that 1% of the smallest consumer ask is one item (at
+    least 60 s). Warm: ``"settle"`` (the oracle runs windows back to back until two agree within
+    1%), unless the caller gives ticks."""
+    asks = [a["rate"] for a in e.consumers().values() if a.get("rate")]
+    secs = max(60, math.ceil(100 / min(asks))) if asks else 60
+    if warm is None and e.build.get("warm_s"):
+        warm = int(e.build["warm_s"] * 60)    # a fixed warm found for the entry (until settle
+                                              # settles machine designs)
+    return (ticks or secs * 60), (warm if warm is not None else "settle")
+
+
+def oracle_asks(e):
+    """asks.json's ends as the oracle takes them: {end: items/s}. A consumer's ask caps its sink
+    (None: intermittent); a driver whose rate the source states is metered at it, a derived one
+    (``"stated": false``) gets None: supplied freely."""
+    out = {}
+    for end, a in e.ends.items():
+        if a.get("role") == "driver" and not a.get("stated"):
+            out[end] = None
+        else:
+            out[end] = None if a.get("intermittent") else a.get("rate")
+    return out
+
+
+def _named(rows, m):
+    """The oracle's rows with each end under the name asks.json uses: a chest end by its
+    instance when the oracle names it by its entity key."""
+    ends = getattr(m, "ends", {}) or {}
+    out = []
+    for r in rows:
+        d = oracle_row(r)
+        e = ends.get(d["end"])
+        inst = getattr(e, "inst", "") if e is not None else ""
+        d["oracle_end"] = d["end"]
+        if inst and "/" in d["end"] and d["end"].split("/", 1)[0] == inst:
+            d["end"] = inst
+        out.append(d)
+    return out
+
+
+def admit_one(e, oracle, ticks=None, warm=None, now=None, cat=None, supply="asks",
+              record=True, quiet=False):
+    """Place, feed, measure, compare; write admitted.json on a pass. -> passed."""
+    print = _print if not quiet else (lambda *a, **k: None)      # noqa: A001
+    if not e.has("layout.fkp"):
+        print(f"-- {e.name}: no layout.fkp")
+        return False
+    ticks, warm = window(e, ticks, warm)
+    lay_path = e.path("layout.fkp")
+    asks = oracle_asks(e)
+    flat = None
+    if True:            # always the Flat: it names port ends, and it gives a sink its item where
+        try:            # the oracle cannot tell it from the drivers (furnaces before they run)
+            from fkcore import fkp
+            from fkcore.catalog import Catalog
+            flat = elaborate(e, cat or Catalog.load(), layout=fkp.load(lay_path))
+        except Exception:            # noqa: BLE001 - chest ends need no Flat
+            flat = None
+    force = e.build.get("force") or {}
+    research = force.get("research", "none")
+    hands = force_hands(e)
+    stack = int(force.get("belt_stack", 1))
+    try:
+        if research == "all":
+            o_ctx = oracle.Oracle(name=f"corpus-{e.name}", research="all")
+        else:
+            o_ctx = oracle.Oracle(name=f"corpus-{e.name}", research=research, hands=hands,
+                                  belt_stack=stack)
+    except TypeError:
+        o_ctx = oracle.Oracle(name=f"corpus-{e.name}")
+    with o_ctx as o:
+        p = o.place(lay_path, at=(0, 0), flat=flat)
+        o.feed(p, asks=asks, supply=supply)
+        metered = [] if supply != "asks" else \
+            sorted(k for k, a in e.drivers().items() if a.get("stated"))
+        if warm == "settle":
+            m = o.measure(p, ticks, asks=asks, warm="settle", settle_max=SETTLE_MAX)
+        else:
+            m = o.measure(p, ticks, asks=asks, warm=warm)
+        version = getattr(m, "version", None) or getattr(o, "version", "")
+        hands = getattr(m, "hands", None) or getattr(o, "hands", None)
+    rows = _named(list(m), m)
+    table, passed = compare(rows, e.ends)
+    settled = getattr(m, "settled", None)
+    windows = getattr(m, "windows", 1)
+    if warm == "settle" and settled is False:
+        passed = False
+        print(f"-- {e.name}: did not settle in {SETTLE_MAX // 60} s ({windows} windows)")
+    if not quiet:
+        print_compare(e.name, table, passed)
+    for d in rows:
+        a = e.ends.get(d["end"], {})
+        if a.get("role") == "driver":
+            print(f"  {d['end']:<16} driver  {str(d.get('item')):<18} rate {_fmt(a.get('rate')):>7} "
+                  f"put on {_fmt(d.get('got')):>7}  {'stated' if a.get('stated') else 'derived'}")
+    print(f"  window {ticks} ticks, warm {warm} ({windows} windows, settled {settled}, "
+          f"start tick {getattr(m, 'start', None)}), Factorio {version}, research {research}, "
+          f"{len(metered)} stated drivers metered")
+    last = {"rows": rows, "ticks": ticks, "warm": warm, "windows": windows, "settled": settled,
+            "start": getattr(m, "start", None), "factorio": version,
+            "research": research, "metered_drivers": metered, "passed": passed,
+            "layout_sha256": sha256(lay_path),
+            "date": now or datetime.datetime.now().isoformat(timespec="seconds")}
+    with open(e.path("oracle-last.json" if record else "oracle-try.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(last, fh, indent=1, default=str)
+    if passed and record:
+        rec = {"rows": rows, "ticks": ticks, "warm": warm, "window_s": ticks / 60,
+               "windows": windows, "settled": settled, "start": getattr(m, "start", None),
+               "factorio": version, "research": research, "metered_drivers": metered,
+               "capped_sinks": True,
+               "hands": list(hands) if isinstance(hands, (list, tuple)) else hands,
+               "layout_sha256": sha256(lay_path), "asks_sha256": sha256(e.path("asks.json")),
+               "date": now or datetime.datetime.now().isoformat(timespec="seconds"),
+               "toolkit": toolkit_id()}
+        with open(e.path("admitted.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(rec, fh, indent=1, default=str)
+            fh.write("\n")
+    return passed
+
+
+class _ThreadOut:
+    """sys.stdout while oracles run in threads: each thread writes to its own buffer when it has
+    one (``begin``), else to the real stdout."""
+
+    def __init__(self, real):
+        import threading
+        self.real, self.local = real, threading.local()
+
+    def begin(self):
+        import io
+        self.local.buf = io.StringIO()
+
+    def end(self):
+        buf = getattr(self.local, "buf", None)
+        self.local.buf = None
+        return buf.getvalue() if buf else ""
+
+    def write(self, text):
+        buf = getattr(self.local, "buf", None)
+        return (buf or self.real).write(text)
+
+    def flush(self):
+        self.real.flush()
+
+
+def pooled(fn, items, jobs):
+    """``fn(item)`` for every item, ``jobs`` oracles at once (``oracle.pool``) when the oracle
+    has it, else one after another; each call's printing is collected and returned with its
+    result. -> [(result or exception, text)] in ``items``' order."""
+    oracle = load_oracle()
+    real = sys.stdout
+    out = _ThreadOut(real)
+
+    def one(item):
+        out.begin()
+        try:
+            res = fn(item)
+        except Exception as exc:          # noqa: BLE001 - a row, the run goes on
+            res = exc
+        return res, out.end()
+    sys.stdout = out
+    try:
+        if jobs > 1 and oracle is not None and hasattr(oracle, "pool"):
+            got = oracle.pool(one, items, n=jobs)
+        else:
+            got = [one(x) for x in items]
+    finally:
+        sys.stdout = real
+    return [g if isinstance(g, tuple) else (g, "") for g in got]
+
+
+def cmd_admit(es, ticks, warm, jobs=1):
+    oracle = load_oracle()
+    if oracle is None:
+        print("oracle not on this branch: fkcore.oracle does not import (merge claude/oracle "
+              "first); nothing measured")
+        return 2
+    n = 0
+    for e, (res, text) in zip(es, pooled(lambda e: admit_one(e, oracle, ticks, warm), es, jobs)):
+        sys.stdout.write(text)
+        if isinstance(res, Exception):
+            print(f"-- {e.name}: not measured: {type(res).__name__}: {str(res)[:300]}")
+        else:
+            n += bool(res)
+    print(f"{len(es)} entries, {n} admitted")
+    return 0
+
+
+# -- making the hourglass entries -------------------------------------------------------------------
+HOURGLASS_README = """# hourglass {name}
+
+From `tools/hourglass.py` (the many-to-many router's bench, DESIGN-M2M.md "The main test
+case"), case `{name}` of `{table}`: {np} producers down x=0, {nc} consumers down x={gap}, {spacing}
+tiles apart, one net `plates` (iron-plate) from every producer to every consumer. Every position
+is the bench's moved by its margin ({margin}, {margin}), so the bench's routing box starts at
+(0, 0): a `.fkp` frame has no negative tiles.
+
+## Asks
+
+Straight from `hourglass.spec("{name}")` and `hourglass.source()`: each producer is a requester
+chest at its listed rate, each consumer a provider chest at `round(total / consumers, 4)`.
+
+- producers: {prates}
+- total: {total:g}/s
+- each consumer: {total:g} / {nc} = {each:g}/s
+
+The rates are written in `design.fk` (`rate=` on every chest), so the language carries every
+figure (A5 holds for chests). The net's reach mode is the default (`reach`: every producer's
+items reach every consumer).
+{wall}
+## Route settings (`build.json`)
+
+The bench's routing box: `bounds` {bounds} (the two columns and a {margin}-tile margin). The
+effort is not the entry's: `corpus.py route` runs the rounds of `corpus/ROUNDS.json` (SPEC C6)
+and the entry passes at the first round that meets its asks. The bench's own setting (`m2m` on
+main, the width rung on the branch) is round 2 on main and round 3 on the branch.
+
+## Layout
+
+`layout.meta.json` says which toolkit laid `layout.fkp`, and with what. The written layout has
+medium poles from the toolkit's power cover (`cover.cover_power`): the oracle powers the
+inserters through them. It was laid for a force with no research (hands 1 and 1, no belt
+stacking), the route step's default and the oracle's default force. See the corpus notes
+(`docs/notes-corpus.md`) for the judged figures on main and on the router branch.
+
+The producers' rates are written in the source (`"stated": true` in `asks.json`): the oracle
+meters each at its rate.
+"""
+
+
+def _shift(line, o):
+    """A source line with its ``@(x, y)`` moved by (o, o)."""
+    import re
+    return re.sub(r"@\((-?\d+), (-?\d+)\)",
+                  lambda m: f"@({int(m.group(1)) + o}, {int(m.group(2)) + o})", line)
+
+
+def make_hourglass(root=CORPUS, names=None):
+    """Write the nine hourglass entries (design.fk, asks.json, build.json, README.md) from
+    ``tools/hourglass.py``; the layout is laid separately (``route --write``)."""
+    sys.path.insert(0, HERE)
+    import hourglass as hg
+    allc = list(hg.CASES) + list(hg.BIG)
+    for name in names or allc:
+        rates, nc, wall = hg.spec(name)
+        gap = hg.GAP
+        total = sum(rates)
+        each = round(total / nc, 4)
+        # the bench's source moved by its margin, so its routing box starts at (0, 0) and every
+        # route tile is on the layout's frame (a .fkp frame has no negative tiles)
+        o = hg.MARGIN
+        src = "".join(_shift(ln, o) + "\n" for ln in hg.source(rates, nc, gap).splitlines())
+        height = max(len(rates), nc) * hg.SPACING
+        bounds = [0, 0, gap + 1 + 2 * o, height + 2 * o]
+        wall_txt = ""
+        if wall:
+            mid = gap // 2 + o
+            hole = height // 2 - 1 + o
+            x0, x1 = mid - 1, mid + 2
+            ko = f"box:{x0},{bounds[1]},{x1},{hole} + box:{x0},{hole + 1},{x1},{bounds[3]}"
+            src = f'keep-out "{ko}"\n' + src
+            wall_txt = (f"\n## The wall\n\nThe bench's `blocked` tiles, written as a keep-out: three "
+                        f"tiles thick (x {x0}..{x1 - 1}) across the whole routing box, one free "
+                        f"tile at y {hole}. `{ko}`. It is ground the router may not use; nothing "
+                        f"stands there in a game, so the oracle measures the layout without it.\n")
+        d = os.path.join(root, f"hourglass-{name}")
+        os.makedirs(d, exist_ok=True)
+        ends = {}
+        for i, r in enumerate(rates):
+            ends[f"p{i}"] = {"role": "driver", "net": hg.NET, "item": "iron-plate", "rate": r,
+                             "stated": True}
+        for j in range(nc):
+            ends[f"c{j}"] = {"role": "consumer", "net": hg.NET, "item": "iron-plate", "rate": each}
+        asks = {"design": f"hourglass-{name}", "source": f"tools/hourglass.py spec({name!r})",
+                "nets": {hg.NET: {"item": "iron-plate", "reach": "reach",
+                                  "total": round(each * nc, 4)}},
+                "ends": ends}
+        build = {"route": {"bounds": bounds}}
+        files = {"design.fk": src, "asks.json": json.dumps(asks, indent=1) + "\n",
+                 "build.json": json.dumps(build, indent=1) + "\n",
+                 "README.md": HOURGLASS_README.format(
+                     name=name, table="BIG" if name in hg.BIG else "CASES", np=len(rates), nc=nc,
+                     gap=gap, spacing=hg.SPACING, prates=", ".join(f"{r:g}" for r in rates),
+                     total=total, each=each, wall=wall_txt, bounds=bounds, margin=hg.MARGIN)}
+        for f, text in files.items():
+            with open(os.path.join(d, f), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+        print(f"wrote {d}")
+
+
+# -- the router baseline ---------------------------------------------------------------------------
+BASELINE_FAMILIES = ("hourglass-", "balancer-", "smelter-")
+
+
+def cmd_route_json(e, out_dir, root=None):
+    """Route one entry round by round with this toolkit (layouts into ``out_dir``), print one
+    JSON line: {entry, toolkit, rounds: [row]}."""
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        rows = run_rounds(e, cat, load_rounds(root), out_dir=out_dir)
+    print("JSON:" + json.dumps({"entry": e.name, "toolkit": toolkit_id(), "rounds": rows}))
+    return 0
+
+
+def _short_text(short):
+    return ", ".join(f"{end} {got:.2f}/{ask:g}" for end, got, ask in short) or "met"
+
+
+def cmd_baseline(es, root, branch, out_md=None, jobs=1):
+    """Every non-bay entry routed round by round (ROUNDS.json, SPEC C6) by main (this checkout)
+    and by the router branch (``branch``), to the first round the offline judge meets; the
+    oracle's verdict on that round's layout (or the last round's); seconds per round."""
+    import shutil
+    import tempfile
+    oracle = load_oracle()
+    es = [e for e in es if e.name.startswith(BASELINE_FAMILIES)]
+    routers = [("main", None)] + ([("branch", branch)] if branch else [])
+    tmp = tempfile.mkdtemp(prefix="corpus-baseline-")
+    ids, lines, todo = {}, [], []
+    try:
+        for e in es:
+            for label, tk in routers:
+                d = os.path.join(tmp, f"{e.name}-{label}")
+                os.makedirs(d, exist_ok=True)
+                cmd = [sys.executable, os.path.abspath(__file__), "--corpus", root]
+                if tk:
+                    cmd += ["--toolkit", tk]
+                cmd += ["route-json", e.name, "--out", d]
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=7200,
+                                     cwd=os.path.abspath(tk) if tk else REPO,
+                                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                js = next((ln[5:] for ln in res.stdout.splitlines() if ln.startswith("JSON:")),
+                          None)
+                if js is None:
+                    err = (res.stderr.strip().splitlines() or ["?"])[-1][:120]
+                    lines.append((e.name, label, "error", err, "-", "-", "-"))
+                    continue
+                r = json.loads(js)
+                ids[label] = r["toolkit"]
+                rows = r["rounds"]
+                passed = next((x["round"] for x in rows if x["met"]), None)
+                last = next((x for x in rows if x["met"]), rows[-1])
+                judged = _short_text(last["short"]) + (
+                    f"; failed {', '.join(last['failed'])}" if last["failed"] else "")
+                secs = ", ".join(f"r{x['round']} " + ("=" + f"r{x['same_as']}" if x["same_as"]
+                                                       else f"{x['secs']:.1f}") for x in rows)
+                lay = last["layout"] if not last["same_as"] else next(
+                    (x["layout"] for x in rows if x["round"] == last["same_as"]), None)
+                lines.append([e.name, label, f"r{passed}" if passed else "none",
+                              f"r{last['round']}: {judged}", "no layout", "-", secs])
+                if lay and os.path.exists(lay):
+                    todo.append((len(lines) - 1, e, lay))
+                print(" | ".join(lines[-1][:4]), flush=True)
+        # the oracle's verdicts, ``jobs`` at once (oracle.pool)
+        got = pooled(lambda t: oracle_verdict(t[1], t[2], oracle), todo, jobs)
+        for (i, _e, _lay), (res, _text) in zip(todo, got):
+            if isinstance(res, Exception):
+                res = (f"error: {type(res).__name__}: {str(res)[:100]}", "-")
+            lines[i][4], lines[i][5] = res
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    head = ["# Router baseline (`tools/corpus.py baseline`)", "",
+            "Every non-bay corpus entry routed by each toolkit in the rounds of "
+            "`corpus/ROUNDS.json` (SPEC C6: a design passes at the first round whose every "
+            "consumer end the offline judge meets at 99%). The offline column is the passing "
+            "round, or the last round when none passes; the oracle column is that round's layout "
+            "measured in the oracle (stated drivers metered, consumer sinks capped at their asks, "
+            "warm settle; short under 95%, C2). Short ends as got/ask in items/s. Seconds per "
+            "round; `=rN` is a round this toolkit cannot tell from round N (it takes none of the "
+            "extra settings).", ""]
+    for label, t in ids.items():
+        head.append(f"- **{label}**: toolkit {t.get('version')} `{t.get('sha')}` router "
+                    f"{t.get('router')}")
+    head += ["", "| Entry | Router | Passes at | Offline judge | Oracle | Oracle windows | "
+             "Route s per round |", "|---|---|---|---|---|---|---|"]
+    text = "\n".join(head + [f"| {' | '.join(x)} |" for x in lines]) + "\n"
+    if out_md:
+        with open(out_md, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+    print(text)
+    return 0
+
+
+# -- the entry format ------------------------------------------------------------------------------
+def check_entry(e, cat=None, flat=None, lay=None):
+    """Problems with an entry's format: files present, every asks.json end in the design and the
+    layout with the role the design gives it, every end with a rate (or ``null`` and ``intermittent``), every design end
+    in asks.json, the nets' totals the sum of their consumers' asks."""
+    out = []
+    for f in ("design.fk", "asks.json", "README.md"):
+        if not e.has(f):
+            out.append(f"{f} missing")
+    ends = e.ends
+    if not ends:
+        out.append("asks.json has no ends")
+    for end, a in ends.items():
+        if a.get("role") not in ("driver", "consumer"):
+            out.append(f"{end}: role {a.get('role')!r}")
+        r = a.get("rate")
+        if a.get("rate") is None and not a.get("intermittent"):
+            out.append(f"{end}: no rate (every end has one, written or derived; null only with "
+                       f"\"intermittent\": true)")
+        if r is not None and (not isinstance(r, (int, float)) or r <= 0):
+            out.append(f"{end}: rate {r!r}")
+        if not a.get("item"):
+            out.append(f"{end}: no item")
+    for net, n in (e.asks.get("nets") or {}).items():
+        cons = [a for a in ends.values() if a.get("net") == net and a.get("role") == "consumer"]
+        if not cons and not any(a.get("net") == net for a in ends.values()):
+            out.append(f"net {net}: no end in asks.json")
+        rated = [a["rate"] for a in cons if a.get("rate") is not None]
+        if n.get("total") is not None and rated and len(rated) == len(cons) \
+                and abs(sum(rated) - n["total"]) > 1e-3 * max(1.0, n["total"]):
+            out.append(f"net {net}: total {n['total']} but its consumers ask {sum(rated):.4f}")
+    if cat is not None and flat is None and e.has("design.fk"):
+        try:
+            flat = elaborate(e, cat, layout=lay)
+        except Exception as exc:                 # noqa: BLE001
+            out.append(f"design.fk does not elaborate: {type(exc).__name__}: {exc}")
+    if flat is not None:
+        dend = design_ends(flat)
+        for end, a in ends.items():
+            if end not in dend:
+                out.append(f"{end}: not an end of the design")
+            elif dend[end][0] in ("driver", "consumer") and dend[end][0] != a.get("role"):
+                out.append(f"{end}: the design has it a {dend[end][0]}, asks.json a {a.get('role')}")
+        for end, (role, _item) in dend.items():
+            if role in ("driver", "consumer") and end not in ends and end not in \
+                    (e.asks.get("internal") or ()):
+                out.append(f"{end}: a {role} of the design with no row in asks.json")
+    if lay is None and e.has("layout.fkp"):
+        from fkcore import fkp
+        lay = fkp.load(e.path("layout.fkp"))
+    if lay is not None:
+        names = layout_ends(lay)
+        for end in ends:
+            if end not in names and end.replace("/", ".") not in names:
+                out.append(f"{end}: not in layout.fkp")
+    return out
+
+
+def cmd_check(es):
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+    bad = 0
+    for e in es:
+        p = check_entry(e, cat)
+        bad += bool(p)
+        print(f"{e.name:<22} {'ok' if not p else '; '.join(p)}")
+    print(f"{len(es)} entries, {len(es) - bad} well formed")
+    return 1 if bad else 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--corpus", default=CORPUS)
+    ap.add_argument("--toolkit", default="", help="another checkout's root to import fkcore from")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list")
+    p = sub.add_parser("route")
+    p.add_argument("name", nargs="?", default="all")
+    p.add_argument("--write", action="store_true", help="save the routed layout as layout.fkp")
+    p.add_argument("--round", type=int, default=None, help="force one round of ROUNDS.json")
+    p.add_argument("--all-rounds", action="store_true", help="run every round")
+    p.add_argument("--oracle", action="store_true", help="also the oracle's verdict per round")
+    p.add_argument("--ladder", default="", help="JSON over the round's ladder, e.g. "
+                   "'{\"lanes\": \"auto\"}' (where route_layout takes ladders)")
+    p = sub.add_parser("judge")
+    p.add_argument("name", nargs="?", default="all")
+    p = sub.add_parser("admit")
+    p.add_argument("name", nargs="?", default="all")
+    p.add_argument("--ticks", type=int, default=None, help="default: by the smallest ask")
+    p.add_argument("--warm", type=int, default=None)
+    p.add_argument("--jobs", type=int, default=1, help="oracles at once (oracle.pool)")
+    p = sub.add_parser("check")
+    p.add_argument("name", nargs="?", default="all")
+    p = sub.add_parser("route-json", help="route one entry round by round, print JSON")
+    p.add_argument("name")
+    p.add_argument("--out", required=True, help="a folder for the rounds' layouts")
+    p = sub.add_parser("baseline", help="every non-bay entry by main and the router branch")
+    p.add_argument("--branch", default="", help="the router branch's worktree")
+    p.add_argument("--out", default="", help="write the table here (corpus/BASELINE.md)")
+    p.add_argument("--jobs", type=int, default=1, help="oracles at once (oracle.pool)")
+    p.add_argument("name", nargs="?", default="all")
+    p = sub.add_parser("make", help="write generated entries (hourglass)")
+    p.add_argument("family", choices=["hourglass"])
+    p.add_argument("--only", default="")
+    a = ap.parse_args(argv)
+    use_toolkit(a.toolkit)
+    if a.cmd == "make":
+        make_hourglass(a.corpus, [n for n in a.only.split(",") if n] or None)
+        return 0
+    es = entries(a.corpus, getattr(a, "name", "all"))
+    if a.cmd == "route-json":
+        return cmd_route_json(es[0], a.out, a.corpus)
+    if a.cmd == "baseline":
+        return cmd_baseline(es, a.corpus, a.branch, a.out or None, a.jobs)
+    if a.cmd == "list":
+        return cmd_list(es)
+    if a.cmd == "route":
+        return cmd_route(es, a.write, json.loads(a.ladder) if a.ladder else None, a.round,
+                         a.all_rounds, a.oracle, a.corpus)
+    if a.cmd == "judge":
+        return cmd_judge(es)
+    if a.cmd == "admit":
+        return cmd_admit(es, a.ticks, a.warm, a.jobs)
+    return cmd_check(es)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

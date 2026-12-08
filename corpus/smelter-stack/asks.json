@@ -1,0 +1,97 @@
+{
+ "design": "smelter-stack",
+ "source": "games/v2-bench/smelter-stack-ghosts.json; SmelterArray (fkcore/fragments.py); agent/docs/examples/smelter-array.fk",
+ "rates_from": "fkcore.rates.solve on design.fk: 24 stone furnaces at full speed, 0.3125 ore and 0.0225 coal in, 0.3125 plates out each",
+ "nets": {
+  "ore_": {
+   "item": "iron-ore",
+   "reach": "reach",
+   "total": 7.5
+  },
+  "fuel": {
+   "item": "coal",
+   "reach": "reach",
+   "total": 0.54
+  },
+  "plates": {
+   "item": "iron-plate",
+   "reach": "reach",
+   "total": 7.5
+  }
+ },
+ "ends": {
+  "ore1": {
+   "role": "driver",
+   "net": "ore_",
+   "item": "iron-ore",
+   "rate": 2.5,
+   "stated": true
+  },
+  "ore2": {
+   "role": "driver",
+   "net": "ore_",
+   "item": "iron-ore",
+   "rate": 2.5,
+   "stated": true
+  },
+  "ore3": {
+   "role": "driver",
+   "net": "ore_",
+   "item": "iron-ore",
+   "rate": 2.5,
+   "stated": true
+  },
+  "coal1": {
+   "role": "driver",
+   "net": "fuel",
+   "item": "coal",
+   "rate": 0.54,
+   "stated": true
+  },
+  "box1": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.5
+  },
+  "box2": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.5
+  },
+  "box3": {
+   "role": "consumer",
+   "net": "plates",
+   "item": "iron-plate",
+   "rate": 2.5
+  }
+ },
+ "internal": [
+  "smelt/m0",
+  "smelt/m1",
+  "smelt/m2",
+  "smelt/m3",
+  "smelt/m4",
+  "smelt/m5",
+  "smelt/m6",
+  "smelt/m7",
+  "smelt/m8",
+  "smelt/m9",
+  "smelt/m10",
+  "smelt/m11",
+  "smelt/m12",
+  "smelt/m13",
+  "smelt/m14",
+  "smelt/m15",
+  "smelt/m16",
+  "smelt/m17",
+  "smelt/m18",
+  "smelt/m19",
+  "smelt/m20",
+  "smelt/m21",
+  "smelt/m22",
+  "smelt/m23"
+ ],
+ "internal_note": "the 24 furnaces are ends of all three nets (consumers of ore_ and fuel at 0.3125 and 0.0225/s, drivers of plates at 0.3125/s); they are not open ends: the oracle measures them through the plates the boxes get, which reach 7.5/s only when every furnace is fed"
+}

@@ -1,0 +1,79 @@
+{
+ "rows": [
+  {
+   "end": "b/i0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 15.0,
+   "connected": null,
+   "oracle_end": "b/i0"
+  },
+  {
+   "end": "b/i1",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 15.0,
+   "connected": null,
+   "oracle_end": "b/i1"
+  },
+  {
+   "end": "b/i2",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 15.0,
+   "connected": null,
+   "oracle_end": "b/i2"
+  },
+  {
+   "end": "b/i3",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 15.0,
+   "connected": null,
+   "oracle_end": "b/i3"
+  },
+  {
+   "end": "b/o0",
+   "item": "iron-plate",
+   "asked": 15.0,
+   "got": 15.0,
+   "connected": true,
+   "oracle_end": "b/o0"
+  },
+  {
+   "end": "b/o1",
+   "item": "iron-plate",
+   "asked": 15.0,
+   "got": 15.0,
+   "connected": true,
+   "oracle_end": "b/o1"
+  },
+  {
+   "end": "b/o2",
+   "item": "iron-plate",
+   "asked": 15.0,
+   "got": 15.0,
+   "connected": true,
+   "oracle_end": "b/o2"
+  },
+  {
+   "end": "b/o3",
+   "item": "iron-plate",
+   "asked": 15.0,
+   "got": 15.0,
+   "connected": true,
+   "oracle_end": "b/o3"
+  }
+ ],
+ "ticks": 3600,
+ "warm": "settle",
+ "windows": 7,
+ "settled": true,
+ "start": 15000,
+ "factorio": "2.1.26",
+ "research": "none",
+ "metered_drivers": [],
+ "passed": true,
+ "layout_sha256": "ba84a8200c089181859e2892f8fcaa44c3d82afa6713910beda4ef4e84f9d448",
+ "date": "2026-12-08T00:48:54"
+}

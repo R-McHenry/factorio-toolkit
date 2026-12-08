@@ -1,0 +1,92 @@
+{
+ "rows": [
+  {
+   "end": "b/i0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 15.0,
+   "connected": null,
+   "oracle_end": "b/i0"
+  },
+  {
+   "end": "b/i1",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 15.0,
+   "connected": null,
+   "oracle_end": "b/i1"
+  },
+  {
+   "end": "b/i2",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 15.0,
+   "connected": null,
+   "oracle_end": "b/i2"
+  },
+  {
+   "end": "b/i3",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 15.0,
+   "connected": null,
+   "oracle_end": "b/i3"
+  },
+  {
+   "end": "b/o0",
+   "item": "iron-plate",
+   "asked": 15.0,
+   "got": 15.0,
+   "connected": true,
+   "oracle_end": "b/o0"
+  },
+  {
+   "end": "b/o1",
+   "item": "iron-plate",
+   "asked": 15.0,
+   "got": 15.0,
+   "connected": true,
+   "oracle_end": "b/o1"
+  },
+  {
+   "end": "b/o2",
+   "item": "iron-plate",
+   "asked": 15.0,
+   "got": 15.0,
+   "connected": true,
+   "oracle_end": "b/o2"
+  },
+  {
+   "end": "b/o3",
+   "item": "iron-plate",
+   "asked": 15.0,
+   "got": 15.0,
+   "connected": true,
+   "oracle_end": "b/o3"
+  }
+ ],
+ "ticks": 3600,
+ "warm": "settle",
+ "window_s": 60.0,
+ "windows": 7,
+ "settled": true,
+ "start": 15000,
+ "factorio": "2.1.26",
+ "research": "none",
+ "metered_drivers": [],
+ "capped_sinks": true,
+ "hands": {
+  "hand": 1,
+  "bulk_hand": 1,
+  "belt_stack": 1
+ },
+ "layout_sha256": "c8c25885b9a37b957c8d9f553e44ccf9aef4441584b6937828767072e7a7ad6f",
+ "asks_sha256": "f833ab594a3ad34bcab4a6ddfbda5ee11d07f847f75f941995a5e9c87fdceb21",
+ "date": "2026-12-08T00:48:54",
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\corpus",
+  "sha": "4bfb508",
+  "version": "4.4.0",
+  "router": "5.0-integ"
+ }
+}

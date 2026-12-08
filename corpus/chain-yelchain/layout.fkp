@@ -1,0 +1,462 @@
+fkp 1 factory yelchain
+size 28x48
+inst yelchain YelChain at 4,4 rot 0 sig 6f6c78f35f
+inst yelchain/y1/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 4,35 rot 0 sig 6f93122b19
+inst yelchain/y1/0/b Beacon at 4,35 rot 0 sig 0ba690cc2a
+inst yelchain/y1/0/u Asm3 recipe=utility-science-pack at 9,35 rot 3 sig 36d44730b6
+inst yelchain/y1/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 4,31 rot 0 sig fceb43a8c9
+inst yelchain/y1/1/b Beacon at 4,31 rot 0 sig 0ba690cc2a
+inst yelchain/y1/1/u Asm3 recipe=utility-science-pack at 9,31 rot 3 sig 36d44730b6
+inst yelchain/y1/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 4,27 rot 0 sig f274aec4d7
+inst yelchain/y1/2/b Beacon at 4,27 rot 0 sig 0ba690cc2a
+inst yelchain/y1/2/u Asm3 recipe=utility-science-pack at 9,27 rot 3 sig 36d44730b6
+inst yelchain/y1/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 4,23 rot 0 sig 1b8b17939e
+inst yelchain/y1/3/b Beacon at 4,23 rot 0 sig 0ba690cc2a
+inst yelchain/y1/3/u Asm3 recipe=utility-science-pack at 9,23 rot 3 sig 36d44730b6
+inst yelchain/y1/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 4,19 rot 0 sig d4ecc07575
+inst yelchain/y1/4/b Beacon at 4,19 rot 0 sig 0ba690cc2a
+inst yelchain/y1/4/u Asm3 recipe=utility-science-pack at 9,19 rot 3 sig 36d44730b6
+inst yelchain/y1/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 4,15 rot 0 sig 6bf264491c
+inst yelchain/y1/5/b Beacon at 4,15 rot 0 sig 0ba690cc2a
+inst yelchain/y1/5/u Asm3 recipe=utility-science-pack at 9,15 rot 3 sig 36d44730b6
+inst yelchain/y1/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 4,11 rot 0 sig 365ec60c36
+inst yelchain/y1/6/b Beacon at 4,11 rot 0 sig 0ba690cc2a
+inst yelchain/y1/6/u Asm3 recipe=utility-science-pack at 9,11 rot 3 sig 36d44730b6
+inst yelchain/y2/0 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 15,35 rot 0 sig 750f9d51a1
+inst yelchain/y2/0/b Beacon at 15,35 rot 0 sig 0ba690cc2a
+inst yelchain/y2/0/u Asm3 recipe=utility-science-pack at 20,35 rot 3 sig 36d44730b6
+inst yelchain/y2/1 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 15,31 rot 0 sig e9e9f7cb20
+inst yelchain/y2/1/b Beacon at 15,31 rot 0 sig 0ba690cc2a
+inst yelchain/y2/1/u Asm3 recipe=utility-science-pack at 20,31 rot 3 sig 36d44730b6
+inst yelchain/y2/2 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 15,27 rot 0 sig 2e6fd01395
+inst yelchain/y2/2/b Beacon at 15,27 rot 0 sig 0ba690cc2a
+inst yelchain/y2/2/u Asm3 recipe=utility-science-pack at 20,27 rot 3 sig 36d44730b6
+inst yelchain/y2/3 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 15,23 rot 0 sig 46cb1b4052
+inst yelchain/y2/3/b Beacon at 15,23 rot 0 sig 0ba690cc2a
+inst yelchain/y2/3/u Asm3 recipe=utility-science-pack at 20,23 rot 3 sig 36d44730b6
+inst yelchain/y2/4 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 15,19 rot 0 sig 27efc0bdb7
+inst yelchain/y2/4/b Beacon at 15,19 rot 0 sig 0ba690cc2a
+inst yelchain/y2/4/u Asm3 recipe=utility-science-pack at 20,19 rot 3 sig 36d44730b6
+inst yelchain/y2/5 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 15,15 rot 0 sig 8233fb4b8a
+inst yelchain/y2/5/b Beacon at 15,15 rot 0 sig 0ba690cc2a
+inst yelchain/y2/5/u Asm3 recipe=utility-science-pack at 20,15 rot 3 sig 36d44730b6
+inst yelchain/y2/6 Asm3B a=low-density-structure b=processing-unit c=flying-robot-frame out=utility-science-pack recipe=utility-science-pack at 15,11 rot 0 sig 45a537a0ba
+inst yelchain/y2/6/b Beacon at 15,11 rot 0 sig 0ba690cc2a
+inst yelchain/y2/6/u Asm3 recipe=utility-science-pack at 20,11 rot 3 sig 36d44730b6
+cover power power pole=medium-electric-pole
+port yelchain.low_density_structure_in at 3,43 dir N lane R items low-density-structure
+port yelchain.processing_unit_in at 5,43 dir N lane R items processing-unit
+port yelchain.rf_in at 9,43 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain.yel at 22,43 dir S lane R items utility-science-pack
+port yelchain/y1/0.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/0.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/0.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/0.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/0.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y1/0.o_out at 10,3 dir S lane L items utility-science-pack
+port yelchain/y1/1.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/1.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/1.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/1.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/1.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y1/1.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y1/2.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/2.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/2.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/2.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/2.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y1/2.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y1/3.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/3.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/3.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/3.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/3.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y1/3.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y1/4.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/4.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/4.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/4.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/4.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y1/4.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y1/5.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/5.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/5.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/5.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/5.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y1/5.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y1/6.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/6.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y1/6.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/6.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y1/6.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y1/6.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y2/0.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/0.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/0.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/0.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/0.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y2/0.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y2/1.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/1.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/1.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/1.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/1.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y2/1.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y2/2.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/2.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/2.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/2.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/2.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y2/2.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y2/3.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/3.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/3.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/3.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/3.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y2/3.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y2/4.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/4.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/4.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/4.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/4.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y2/4.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y2/5.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/5.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/5.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/5.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/5.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y2/5.o_out at 10,3 dir S lane R items utility-science-pack
+port yelchain/y2/6.ab_in at 3,3 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/6.ab_out at 3,0 dir N lane LR items low-density-structure|processing-unit
+port yelchain/y2/6.c_in at 9,3 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/6.c_out at 9,0 dir N lane LR items flying-robot-frame|flying-robot-frame
+port yelchain/y2/6.o_in at 10,0 dir S lane R items utility-science-pack
+port yelchain/y2/6.o_out at 10,3 dir S lane R items utility-science-pack
+e power/p0 medium-electric-pole 8.5,11.5
+e power/p1 medium-electric-pole 19.5,11.5
+e power/p2 medium-electric-pole 12.5,14.5
+e power/p3 medium-electric-pole 20.5,14.5
+e power/p4 medium-electric-pole 8.5,15.5
+e power/p5 medium-electric-pole 19.5,15.5
+e power/p6 medium-electric-pole 8.5,19.5
+e power/p7 medium-electric-pole 19.5,19.5
+e power/p8 medium-electric-pole 12.5,20.5
+e power/p9 medium-electric-pole 20.5,22.5
+e power/p10 medium-electric-pole 8.5,23.5
+e power/p11 medium-electric-pole 19.5,23.5
+e power/p12 medium-electric-pole 8.5,27.5
+e power/p13 medium-electric-pole 19.5,27.5
+e power/p14 medium-electric-pole 12.5,28.5
+e power/p15 medium-electric-pole 20.5,30.5
+e power/p16 medium-electric-pole 8.5,31.5
+e power/p17 medium-electric-pole 19.5,31.5
+e power/p18 medium-electric-pole 12.5,34.5
+e power/p19 medium-electric-pole 20.5,34.5
+e power/p20 medium-electric-pole 8.5,35.5
+e power/p21 medium-electric-pole 19.5,35.5
+e yelchain/y1/0/b/m0 beacon 5.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y1/0/u/m0 assembling-machine-3 10.5,36.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y1/1/b/m0 beacon 5.5,32.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y1/1/u/m0 assembling-machine-3 10.5,32.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y1/2/b/m0 beacon 5.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y1/2/u/m0 assembling-machine-3 10.5,28.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y1/3/b/m0 beacon 5.5,24.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y1/3/u/m0 assembling-machine-3 10.5,24.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y1/4/b/m0 beacon 5.5,20.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y1/4/u/m0 assembling-machine-3 10.5,20.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y1/5/b/m0 beacon 5.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y1/5/u/m0 assembling-machine-3 10.5,16.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y1/6/b/m0 beacon 5.5,12.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y1/6/u/m0 assembling-machine-3 10.5,12.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y2/0/b/m0 beacon 16.5,36.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y2/0/u/m0 assembling-machine-3 21.5,36.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y2/1/b/m0 beacon 16.5,32.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y2/1/u/m0 assembling-machine-3 21.5,32.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y2/2/b/m0 beacon 16.5,28.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y2/2/u/m0 assembling-machine-3 21.5,28.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y2/3/b/m0 beacon 16.5,24.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y2/3/u/m0 assembling-machine-3 21.5,24.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y2/4/b/m0 beacon 16.5,20.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y2/4/u/m0 assembling-machine-3 21.5,20.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y2/5/b/m0 beacon 16.5,16.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y2/5/u/m0 assembling-machine-3 21.5,16.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e yelchain/y2/6/b/m0 beacon 16.5,12.5 config='{"items":[{"id":{"name":"speed-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":1,"stack":0},{"count":1,"inventory":1,"stack":1}]}}]}'
+e yelchain/y2/6/u/m0 assembling-machine-3 21.5,12.5 recipe=utility-science-pack config='{"items":[{"id":{"name":"productivity-module-2","quality":"normal"},"items":{"in_inventory":[{"count":1,"inventory":4,"stack":0},{"count":1,"inventory":4,"stack":1},{"count":1,"inventory":4,"stack":2},{"count":1,"inventory":4,"stack":3}]}}]}'
+e ~yelchain/lds|yelchain/pu/b0 express-transport-belt 8.5,42.5 N net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/b1 express-transport-belt 8.5,41.5 N net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/b2 express-transport-belt 9.5,39.5 E net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/b3 express-transport-belt 10.5,39.5 E net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/b4 express-transport-belt 11.5,39.5 E net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/b5 express-transport-belt 18.5,39.5 N net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/b6 express-transport-belt 8.5,39.5 W net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/b7 express-transport-belt 7.5,39.5 N net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/lb0 express-transport-belt 7.5,47.5 N net=yelchain/lds
+e ~yelchain/lds|yelchain/pu/lb1 express-transport-belt 7.5,46.5 N net=yelchain/lds
+e ~yelchain/lds|yelchain/pu/lb2 express-transport-belt 7.5,45.5 N net=yelchain/lds
+e ~yelchain/lds|yelchain/pu/lb3 express-transport-belt 7.5,44.5 N net=yelchain/lds
+e ~yelchain/lds|yelchain/pu/lb4 express-transport-belt 7.5,43.5 N net=yelchain/lds
+e ~yelchain/lds|yelchain/pu/lb5 express-transport-belt 7.5,42.5 E net=yelchain/lds
+e ~yelchain/lds|yelchain/pu/rb0 express-transport-belt 9.5,47.5 N net=yelchain/pu
+e ~yelchain/lds|yelchain/pu/rb1 express-transport-belt 9.5,46.5 N net=yelchain/pu
+e ~yelchain/lds|yelchain/pu/rb2 express-transport-belt 9.5,45.5 N net=yelchain/pu
+e ~yelchain/lds|yelchain/pu/rb3 express-transport-belt 9.5,44.5 N net=yelchain/pu
+e ~yelchain/lds|yelchain/pu/rb4 express-transport-belt 9.5,43.5 N net=yelchain/pu
+e ~yelchain/lds|yelchain/pu/rb5 express-transport-belt 9.5,42.5 W net=yelchain/pu
+e ~yelchain/lds|yelchain/pu/s0 express-splitter 9,40.5 N net=yelchain/lds|yelchain/pu
+e ~yelchain/lds|yelchain/pu/u0 express-underground-belt 12.5,39.5 E net=yelchain/lds|yelchain/pu ug=in
+e ~yelchain/lds|yelchain/pu/u1 express-underground-belt 17.5,39.5 E net=yelchain/lds|yelchain/pu ug=out
+e ~yelchain/out/b0 express-transport-belt 26.5,47.5 S net=yelchain/out
+e ~yelchain/out/b1 express-transport-belt 26.5,46.5 S net=yelchain/out
+e ~yelchain/out/b2 express-transport-belt 26.5,45.5 S net=yelchain/out
+e ~yelchain/out/b3 express-transport-belt 26.5,44.5 S net=yelchain/out
+e ~yelchain/out/b4 express-transport-belt 26.5,43.5 S net=yelchain/out
+e ~yelchain/out/b5 express-transport-belt 26.5,42.5 S net=yelchain/out
+e ~yelchain/out/b6 express-transport-belt 25.5,40.5 S net=yelchain/out
+e ~yelchain/out/b7 express-transport-belt 24.5,40.5 E net=yelchain/out
+e ~yelchain/out/b8 express-transport-belt 23.5,40.5 E net=yelchain/out
+e ~yelchain/out/b9 express-transport-belt 22.5,40.5 E net=yelchain/out
+e ~yelchain/out/b10 express-transport-belt 21.5,40.5 E net=yelchain/out
+e ~yelchain/out/b11 express-transport-belt 20.5,40.5 E net=yelchain/out
+e ~yelchain/out/b12 express-transport-belt 19.5,40.5 E net=yelchain/out
+e ~yelchain/out/b13 express-transport-belt 18.5,40.5 E net=yelchain/out
+e ~yelchain/out/b14 express-transport-belt 17.5,40.5 E net=yelchain/out
+e ~yelchain/out/b15 express-transport-belt 16.5,40.5 E net=yelchain/out
+e ~yelchain/out/b16 express-transport-belt 15.5,40.5 E net=yelchain/out
+e ~yelchain/out/b17 express-transport-belt 14.5,40.5 E net=yelchain/out
+e ~yelchain/out/b18 express-transport-belt 14.5,39.5 S net=yelchain/out
+e ~yelchain/out/b19 express-transport-belt 26.5,40.5 S net=yelchain/out
+e ~yelchain/out/b20 express-transport-belt 26.5,39.5 S net=yelchain/out
+e ~yelchain/out/b21 express-transport-belt 25.5,39.5 E net=yelchain/out
+e ~yelchain/out/s0 express-splitter 26,41.5 S net=yelchain/out
+e ~yelchain/rf/b0 express-transport-belt 13.5,47.5 N net=yelchain/rf
+e ~yelchain/rf/b1 express-transport-belt 13.5,46.5 N net=yelchain/rf
+e ~yelchain/rf/b2 express-transport-belt 13.5,45.5 N net=yelchain/rf
+e ~yelchain/rf/b3 express-transport-belt 13.5,44.5 N net=yelchain/rf
+e ~yelchain/rf/b4 express-transport-belt 14.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b5 express-transport-belt 15.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b6 express-transport-belt 16.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b7 express-transport-belt 17.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b8 express-transport-belt 18.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b9 express-transport-belt 19.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b10 express-transport-belt 20.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b11 express-transport-belt 21.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b12 express-transport-belt 22.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b13 express-transport-belt 23.5,42.5 E net=yelchain/rf
+e ~yelchain/rf/b14 express-transport-belt 24.5,42.5 N net=yelchain/rf
+e ~yelchain/rf/b15 express-transport-belt 13.5,42.5 N net=yelchain/rf
+e ~yelchain/rf/b16 express-transport-belt 13.5,41.5 N net=yelchain/rf
+e ~yelchain/rf/b17 express-transport-belt 13.5,40.5 N net=yelchain/rf
+e ~yelchain/rf/b18 express-transport-belt 13.5,39.5 N net=yelchain/rf
+e ~yelchain/rf/s0 express-splitter 14,43.5 N net=yelchain/rf
+e ~yelchain/rf/u0 express-underground-belt 24.5,41.5 N net=yelchain/rf ug=in
+e ~yelchain/rf/u1 express-underground-belt 24.5,39.5 N net=yelchain/rf ug=out
+e ~yelchain/y1/0/o/b0 express-transport-belt 14.5,35.5 S net=yelchain/y1/0/o
+e ~yelchain/y1/0/o/b1 express-transport-belt 14.5,36.5 S net=yelchain/y1/0/o
+e ~yelchain/y1/0/o/b2 express-transport-belt 14.5,37.5 S net=yelchain/y1/0/o
+e ~yelchain/y1/0/o/b3 express-transport-belt 14.5,38.5 S net=yelchain/y1/0/o
+e ~yelchain/y1/0/o/i0 long-handed-inserter 12.5,35.5 W net=yelchain/y1/0/o
+e ~yelchain/y1/0/x|yelchain/y1/0/y/b0 express-transport-belt 7.5,38.5 N net=yelchain/y1/0/x|yelchain/y1/0/y
+e ~yelchain/y1/0/x|yelchain/y1/0/y/b1 express-transport-belt 7.5,37.5 N net=yelchain/y1/0/x|yelchain/y1/0/y
+e ~yelchain/y1/0/x|yelchain/y1/0/y/b2 express-transport-belt 7.5,36.5 N net=yelchain/y1/0/x|yelchain/y1/0/y
+e ~yelchain/y1/0/x|yelchain/y1/0/y/b3 express-transport-belt 7.5,35.5 N net=yelchain/y1/0/x|yelchain/y1/0/y
+e ~yelchain/y1/0/x|yelchain/y1/0/y/i0 bulk-inserter 8.5,37.5 W net=yelchain/y1/0/x+yelchain/y1/0/y
+e ~yelchain/y1/0/z/b0 express-transport-belt 13.5,38.5 N net=yelchain/y1/0/z
+e ~yelchain/y1/0/z/b1 express-transport-belt 13.5,37.5 N net=yelchain/y1/0/z
+e ~yelchain/y1/0/z/b2 express-transport-belt 13.5,36.5 N net=yelchain/y1/0/z
+e ~yelchain/y1/0/z/b3 express-transport-belt 13.5,35.5 N net=yelchain/y1/0/z
+e ~yelchain/y1/0/z/i0 bulk-inserter 12.5,37.5 E net=yelchain/y1/0/z
+e ~yelchain/y1/1/o/b0 express-transport-belt 14.5,31.5 S net=yelchain/y1/1/o
+e ~yelchain/y1/1/o/b1 express-transport-belt 14.5,32.5 S net=yelchain/y1/1/o
+e ~yelchain/y1/1/o/b2 express-transport-belt 14.5,33.5 S net=yelchain/y1/1/o
+e ~yelchain/y1/1/o/b3 express-transport-belt 14.5,34.5 S net=yelchain/y1/1/o
+e ~yelchain/y1/1/o/i0 long-handed-inserter 12.5,31.5 W net=yelchain/y1/1/o
+e ~yelchain/y1/1/x|yelchain/y1/1/y/b0 express-transport-belt 7.5,34.5 N net=yelchain/y1/1/x|yelchain/y1/1/y
+e ~yelchain/y1/1/x|yelchain/y1/1/y/b1 express-transport-belt 7.5,33.5 N net=yelchain/y1/1/x|yelchain/y1/1/y
+e ~yelchain/y1/1/x|yelchain/y1/1/y/b2 express-transport-belt 7.5,32.5 N net=yelchain/y1/1/x|yelchain/y1/1/y
+e ~yelchain/y1/1/x|yelchain/y1/1/y/b3 express-transport-belt 7.5,31.5 N net=yelchain/y1/1/x|yelchain/y1/1/y
+e ~yelchain/y1/1/x|yelchain/y1/1/y/i0 bulk-inserter 8.5,33.5 W net=yelchain/y1/1/x+yelchain/y1/1/y
+e ~yelchain/y1/1/z/b0 express-transport-belt 13.5,34.5 N net=yelchain/y1/1/z
+e ~yelchain/y1/1/z/b1 express-transport-belt 13.5,33.5 N net=yelchain/y1/1/z
+e ~yelchain/y1/1/z/b2 express-transport-belt 13.5,32.5 N net=yelchain/y1/1/z
+e ~yelchain/y1/1/z/b3 express-transport-belt 13.5,31.5 N net=yelchain/y1/1/z
+e ~yelchain/y1/1/z/i0 bulk-inserter 12.5,33.5 E net=yelchain/y1/1/z
+e ~yelchain/y1/2/o/b0 express-transport-belt 14.5,27.5 S net=yelchain/y1/2/o
+e ~yelchain/y1/2/o/b1 express-transport-belt 14.5,28.5 S net=yelchain/y1/2/o
+e ~yelchain/y1/2/o/b2 express-transport-belt 14.5,29.5 S net=yelchain/y1/2/o
+e ~yelchain/y1/2/o/b3 express-transport-belt 14.5,30.5 S net=yelchain/y1/2/o
+e ~yelchain/y1/2/o/i0 long-handed-inserter 12.5,27.5 W net=yelchain/y1/2/o
+e ~yelchain/y1/2/x|yelchain/y1/2/y/b0 express-transport-belt 7.5,30.5 N net=yelchain/y1/2/x|yelchain/y1/2/y
+e ~yelchain/y1/2/x|yelchain/y1/2/y/b1 express-transport-belt 7.5,29.5 N net=yelchain/y1/2/x|yelchain/y1/2/y
+e ~yelchain/y1/2/x|yelchain/y1/2/y/b2 express-transport-belt 7.5,28.5 N net=yelchain/y1/2/x|yelchain/y1/2/y
+e ~yelchain/y1/2/x|yelchain/y1/2/y/b3 express-transport-belt 7.5,27.5 N net=yelchain/y1/2/x|yelchain/y1/2/y
+e ~yelchain/y1/2/x|yelchain/y1/2/y/i0 bulk-inserter 8.5,29.5 W net=yelchain/y1/2/x+yelchain/y1/2/y
+e ~yelchain/y1/2/z/b0 express-transport-belt 13.5,30.5 N net=yelchain/y1/2/z
+e ~yelchain/y1/2/z/b1 express-transport-belt 13.5,29.5 N net=yelchain/y1/2/z
+e ~yelchain/y1/2/z/b2 express-transport-belt 13.5,28.5 N net=yelchain/y1/2/z
+e ~yelchain/y1/2/z/b3 express-transport-belt 13.5,27.5 N net=yelchain/y1/2/z
+e ~yelchain/y1/2/z/i0 bulk-inserter 12.5,29.5 E net=yelchain/y1/2/z
+e ~yelchain/y1/3/o/b0 express-transport-belt 14.5,23.5 S net=yelchain/y1/3/o
+e ~yelchain/y1/3/o/b1 express-transport-belt 14.5,24.5 S net=yelchain/y1/3/o
+e ~yelchain/y1/3/o/b2 express-transport-belt 14.5,25.5 S net=yelchain/y1/3/o
+e ~yelchain/y1/3/o/b3 express-transport-belt 14.5,26.5 S net=yelchain/y1/3/o
+e ~yelchain/y1/3/o/i0 long-handed-inserter 12.5,23.5 W net=yelchain/y1/3/o
+e ~yelchain/y1/3/x|yelchain/y1/3/y/b0 express-transport-belt 7.5,26.5 N net=yelchain/y1/3/x|yelchain/y1/3/y
+e ~yelchain/y1/3/x|yelchain/y1/3/y/b1 express-transport-belt 7.5,25.5 N net=yelchain/y1/3/x|yelchain/y1/3/y
+e ~yelchain/y1/3/x|yelchain/y1/3/y/b2 express-transport-belt 7.5,24.5 N net=yelchain/y1/3/x|yelchain/y1/3/y
+e ~yelchain/y1/3/x|yelchain/y1/3/y/b3 express-transport-belt 7.5,23.5 N net=yelchain/y1/3/x|yelchain/y1/3/y
+e ~yelchain/y1/3/x|yelchain/y1/3/y/i0 bulk-inserter 8.5,25.5 W net=yelchain/y1/3/x+yelchain/y1/3/y
+e ~yelchain/y1/3/z/b0 express-transport-belt 13.5,26.5 N net=yelchain/y1/3/z
+e ~yelchain/y1/3/z/b1 express-transport-belt 13.5,25.5 N net=yelchain/y1/3/z
+e ~yelchain/y1/3/z/b2 express-transport-belt 13.5,24.5 N net=yelchain/y1/3/z
+e ~yelchain/y1/3/z/b3 express-transport-belt 13.5,23.5 N net=yelchain/y1/3/z
+e ~yelchain/y1/3/z/i0 bulk-inserter 12.5,25.5 E net=yelchain/y1/3/z
+e ~yelchain/y1/4/o/b0 express-transport-belt 14.5,19.5 S net=yelchain/y1/4/o
+e ~yelchain/y1/4/o/b1 express-transport-belt 14.5,20.5 S net=yelchain/y1/4/o
+e ~yelchain/y1/4/o/b2 express-transport-belt 14.5,21.5 S net=yelchain/y1/4/o
+e ~yelchain/y1/4/o/b3 express-transport-belt 14.5,22.5 S net=yelchain/y1/4/o
+e ~yelchain/y1/4/o/i0 long-handed-inserter 12.5,19.5 W net=yelchain/y1/4/o
+e ~yelchain/y1/4/x|yelchain/y1/4/y/b0 express-transport-belt 7.5,22.5 N net=yelchain/y1/4/x|yelchain/y1/4/y
+e ~yelchain/y1/4/x|yelchain/y1/4/y/b1 express-transport-belt 7.5,21.5 N net=yelchain/y1/4/x|yelchain/y1/4/y
+e ~yelchain/y1/4/x|yelchain/y1/4/y/b2 express-transport-belt 7.5,20.5 N net=yelchain/y1/4/x|yelchain/y1/4/y
+e ~yelchain/y1/4/x|yelchain/y1/4/y/b3 express-transport-belt 7.5,19.5 N net=yelchain/y1/4/x|yelchain/y1/4/y
+e ~yelchain/y1/4/x|yelchain/y1/4/y/i0 bulk-inserter 8.5,21.5 W net=yelchain/y1/4/x+yelchain/y1/4/y
+e ~yelchain/y1/4/z/b0 express-transport-belt 13.5,22.5 N net=yelchain/y1/4/z
+e ~yelchain/y1/4/z/b1 express-transport-belt 13.5,21.5 N net=yelchain/y1/4/z
+e ~yelchain/y1/4/z/b2 express-transport-belt 13.5,20.5 N net=yelchain/y1/4/z
+e ~yelchain/y1/4/z/b3 express-transport-belt 13.5,19.5 N net=yelchain/y1/4/z
+e ~yelchain/y1/4/z/i0 bulk-inserter 12.5,21.5 E net=yelchain/y1/4/z
+e ~yelchain/y1/5/o/b0 express-transport-belt 14.5,15.5 S net=yelchain/y1/5/o
+e ~yelchain/y1/5/o/b1 express-transport-belt 14.5,16.5 S net=yelchain/y1/5/o
+e ~yelchain/y1/5/o/b2 express-transport-belt 14.5,17.5 S net=yelchain/y1/5/o
+e ~yelchain/y1/5/o/b3 express-transport-belt 14.5,18.5 S net=yelchain/y1/5/o
+e ~yelchain/y1/5/o/i0 long-handed-inserter 12.5,15.5 W net=yelchain/y1/5/o
+e ~yelchain/y1/5/x|yelchain/y1/5/y/b0 express-transport-belt 7.5,18.5 N net=yelchain/y1/5/x|yelchain/y1/5/y
+e ~yelchain/y1/5/x|yelchain/y1/5/y/b1 express-transport-belt 7.5,17.5 N net=yelchain/y1/5/x|yelchain/y1/5/y
+e ~yelchain/y1/5/x|yelchain/y1/5/y/b2 express-transport-belt 7.5,16.5 N net=yelchain/y1/5/x|yelchain/y1/5/y
+e ~yelchain/y1/5/x|yelchain/y1/5/y/b3 express-transport-belt 7.5,15.5 N net=yelchain/y1/5/x|yelchain/y1/5/y
+e ~yelchain/y1/5/x|yelchain/y1/5/y/i0 bulk-inserter 8.5,17.5 W net=yelchain/y1/5/x+yelchain/y1/5/y
+e ~yelchain/y1/5/z/b0 express-transport-belt 13.5,18.5 N net=yelchain/y1/5/z
+e ~yelchain/y1/5/z/b1 express-transport-belt 13.5,17.5 N net=yelchain/y1/5/z
+e ~yelchain/y1/5/z/b2 express-transport-belt 13.5,16.5 N net=yelchain/y1/5/z
+e ~yelchain/y1/5/z/b3 express-transport-belt 13.5,15.5 N net=yelchain/y1/5/z
+e ~yelchain/y1/5/z/i0 bulk-inserter 12.5,17.5 E net=yelchain/y1/5/z
+e ~yelchain/y1/6/o/b0 express-transport-belt 14.5,11.5 S net=yelchain/y1/6/o
+e ~yelchain/y1/6/o/b1 express-transport-belt 14.5,12.5 S net=yelchain/y1/6/o
+e ~yelchain/y1/6/o/b2 express-transport-belt 14.5,13.5 S net=yelchain/y1/6/o
+e ~yelchain/y1/6/o/b3 express-transport-belt 14.5,14.5 S net=yelchain/y1/6/o
+e ~yelchain/y1/6/o/i0 long-handed-inserter 12.5,11.5 W net=yelchain/y1/6/o
+e ~yelchain/y1/6/x|yelchain/y1/6/y/b0 express-transport-belt 7.5,14.5 N net=yelchain/y1/6/x|yelchain/y1/6/y
+e ~yelchain/y1/6/x|yelchain/y1/6/y/b1 express-transport-belt 7.5,13.5 N net=yelchain/y1/6/x|yelchain/y1/6/y
+e ~yelchain/y1/6/x|yelchain/y1/6/y/b2 express-transport-belt 7.5,12.5 N net=yelchain/y1/6/x|yelchain/y1/6/y
+e ~yelchain/y1/6/x|yelchain/y1/6/y/b3 express-transport-belt 7.5,11.5 N net=yelchain/y1/6/x|yelchain/y1/6/y
+e ~yelchain/y1/6/x|yelchain/y1/6/y/i0 bulk-inserter 8.5,13.5 W net=yelchain/y1/6/x+yelchain/y1/6/y
+e ~yelchain/y1/6/z/b0 express-transport-belt 13.5,14.5 N net=yelchain/y1/6/z
+e ~yelchain/y1/6/z/b1 express-transport-belt 13.5,13.5 N net=yelchain/y1/6/z
+e ~yelchain/y1/6/z/b2 express-transport-belt 13.5,12.5 N net=yelchain/y1/6/z
+e ~yelchain/y1/6/z/b3 express-transport-belt 13.5,11.5 N net=yelchain/y1/6/z
+e ~yelchain/y1/6/z/i0 bulk-inserter 12.5,13.5 E net=yelchain/y1/6/z
+e ~yelchain/y2/0/o/b0 express-transport-belt 25.5,35.5 S net=yelchain/y2/0/o
+e ~yelchain/y2/0/o/b1 express-transport-belt 25.5,36.5 S net=yelchain/y2/0/o
+e ~yelchain/y2/0/o/b2 express-transport-belt 25.5,37.5 S net=yelchain/y2/0/o
+e ~yelchain/y2/0/o/b3 express-transport-belt 25.5,38.5 S net=yelchain/y2/0/o
+e ~yelchain/y2/0/o/i0 long-handed-inserter 23.5,35.5 W net=yelchain/y2/0/o
+e ~yelchain/y2/0/x|yelchain/y2/0/y/b0 express-transport-belt 18.5,38.5 N net=yelchain/y2/0/x|yelchain/y2/0/y
+e ~yelchain/y2/0/x|yelchain/y2/0/y/b1 express-transport-belt 18.5,37.5 N net=yelchain/y2/0/x|yelchain/y2/0/y
+e ~yelchain/y2/0/x|yelchain/y2/0/y/b2 express-transport-belt 18.5,36.5 N net=yelchain/y2/0/x|yelchain/y2/0/y
+e ~yelchain/y2/0/x|yelchain/y2/0/y/b3 express-transport-belt 18.5,35.5 N net=yelchain/y2/0/x|yelchain/y2/0/y
+e ~yelchain/y2/0/x|yelchain/y2/0/y/i0 bulk-inserter 19.5,37.5 W net=yelchain/y2/0/x+yelchain/y2/0/y
+e ~yelchain/y2/0/z/b0 express-transport-belt 24.5,38.5 N net=yelchain/y2/0/z
+e ~yelchain/y2/0/z/b1 express-transport-belt 24.5,37.5 N net=yelchain/y2/0/z
+e ~yelchain/y2/0/z/b2 express-transport-belt 24.5,36.5 N net=yelchain/y2/0/z
+e ~yelchain/y2/0/z/b3 express-transport-belt 24.5,35.5 N net=yelchain/y2/0/z
+e ~yelchain/y2/0/z/i0 bulk-inserter 23.5,37.5 E net=yelchain/y2/0/z
+e ~yelchain/y2/1/o/b0 express-transport-belt 25.5,31.5 S net=yelchain/y2/1/o
+e ~yelchain/y2/1/o/b1 express-transport-belt 25.5,32.5 S net=yelchain/y2/1/o
+e ~yelchain/y2/1/o/b2 express-transport-belt 25.5,33.5 S net=yelchain/y2/1/o
+e ~yelchain/y2/1/o/b3 express-transport-belt 25.5,34.5 S net=yelchain/y2/1/o
+e ~yelchain/y2/1/o/i0 long-handed-inserter 23.5,31.5 W net=yelchain/y2/1/o
+e ~yelchain/y2/1/x|yelchain/y2/1/y/b0 express-transport-belt 18.5,34.5 N net=yelchain/y2/1/x|yelchain/y2/1/y
+e ~yelchain/y2/1/x|yelchain/y2/1/y/b1 express-transport-belt 18.5,33.5 N net=yelchain/y2/1/x|yelchain/y2/1/y
+e ~yelchain/y2/1/x|yelchain/y2/1/y/b2 express-transport-belt 18.5,32.5 N net=yelchain/y2/1/x|yelchain/y2/1/y
+e ~yelchain/y2/1/x|yelchain/y2/1/y/b3 express-transport-belt 18.5,31.5 N net=yelchain/y2/1/x|yelchain/y2/1/y
+e ~yelchain/y2/1/x|yelchain/y2/1/y/i0 bulk-inserter 19.5,33.5 W net=yelchain/y2/1/x+yelchain/y2/1/y
+e ~yelchain/y2/1/z/b0 express-transport-belt 24.5,34.5 N net=yelchain/y2/1/z
+e ~yelchain/y2/1/z/b1 express-transport-belt 24.5,33.5 N net=yelchain/y2/1/z
+e ~yelchain/y2/1/z/b2 express-transport-belt 24.5,32.5 N net=yelchain/y2/1/z
+e ~yelchain/y2/1/z/b3 express-transport-belt 24.5,31.5 N net=yelchain/y2/1/z
+e ~yelchain/y2/1/z/i0 bulk-inserter 23.5,33.5 E net=yelchain/y2/1/z
+e ~yelchain/y2/2/o/b0 express-transport-belt 25.5,27.5 S net=yelchain/y2/2/o
+e ~yelchain/y2/2/o/b1 express-transport-belt 25.5,28.5 S net=yelchain/y2/2/o
+e ~yelchain/y2/2/o/b2 express-transport-belt 25.5,29.5 S net=yelchain/y2/2/o
+e ~yelchain/y2/2/o/b3 express-transport-belt 25.5,30.5 S net=yelchain/y2/2/o
+e ~yelchain/y2/2/o/i0 long-handed-inserter 23.5,27.5 W net=yelchain/y2/2/o
+e ~yelchain/y2/2/x|yelchain/y2/2/y/b0 express-transport-belt 18.5,30.5 N net=yelchain/y2/2/x|yelchain/y2/2/y
+e ~yelchain/y2/2/x|yelchain/y2/2/y/b1 express-transport-belt 18.5,29.5 N net=yelchain/y2/2/x|yelchain/y2/2/y
+e ~yelchain/y2/2/x|yelchain/y2/2/y/b2 express-transport-belt 18.5,28.5 N net=yelchain/y2/2/x|yelchain/y2/2/y
+e ~yelchain/y2/2/x|yelchain/y2/2/y/b3 express-transport-belt 18.5,27.5 N net=yelchain/y2/2/x|yelchain/y2/2/y
+e ~yelchain/y2/2/x|yelchain/y2/2/y/i0 bulk-inserter 19.5,29.5 W net=yelchain/y2/2/x+yelchain/y2/2/y
+e ~yelchain/y2/2/z/b0 express-transport-belt 24.5,30.5 N net=yelchain/y2/2/z
+e ~yelchain/y2/2/z/b1 express-transport-belt 24.5,29.5 N net=yelchain/y2/2/z
+e ~yelchain/y2/2/z/b2 express-transport-belt 24.5,28.5 N net=yelchain/y2/2/z
+e ~yelchain/y2/2/z/b3 express-transport-belt 24.5,27.5 N net=yelchain/y2/2/z
+e ~yelchain/y2/2/z/i0 bulk-inserter 23.5,29.5 E net=yelchain/y2/2/z
+e ~yelchain/y2/3/o/b0 express-transport-belt 25.5,23.5 S net=yelchain/y2/3/o
+e ~yelchain/y2/3/o/b1 express-transport-belt 25.5,24.5 S net=yelchain/y2/3/o
+e ~yelchain/y2/3/o/b2 express-transport-belt 25.5,25.5 S net=yelchain/y2/3/o
+e ~yelchain/y2/3/o/b3 express-transport-belt 25.5,26.5 S net=yelchain/y2/3/o
+e ~yelchain/y2/3/o/i0 long-handed-inserter 23.5,23.5 W net=yelchain/y2/3/o
+e ~yelchain/y2/3/x|yelchain/y2/3/y/b0 express-transport-belt 18.5,26.5 N net=yelchain/y2/3/x|yelchain/y2/3/y
+e ~yelchain/y2/3/x|yelchain/y2/3/y/b1 express-transport-belt 18.5,25.5 N net=yelchain/y2/3/x|yelchain/y2/3/y
+e ~yelchain/y2/3/x|yelchain/y2/3/y/b2 express-transport-belt 18.5,24.5 N net=yelchain/y2/3/x|yelchain/y2/3/y
+e ~yelchain/y2/3/x|yelchain/y2/3/y/b3 express-transport-belt 18.5,23.5 N net=yelchain/y2/3/x|yelchain/y2/3/y
+e ~yelchain/y2/3/x|yelchain/y2/3/y/i0 bulk-inserter 19.5,25.5 W net=yelchain/y2/3/x+yelchain/y2/3/y
+e ~yelchain/y2/3/z/b0 express-transport-belt 24.5,26.5 N net=yelchain/y2/3/z
+e ~yelchain/y2/3/z/b1 express-transport-belt 24.5,25.5 N net=yelchain/y2/3/z
+e ~yelchain/y2/3/z/b2 express-transport-belt 24.5,24.5 N net=yelchain/y2/3/z
+e ~yelchain/y2/3/z/b3 express-transport-belt 24.5,23.5 N net=yelchain/y2/3/z
+e ~yelchain/y2/3/z/i0 bulk-inserter 23.5,25.5 E net=yelchain/y2/3/z
+e ~yelchain/y2/4/o/b0 express-transport-belt 25.5,19.5 S net=yelchain/y2/4/o
+e ~yelchain/y2/4/o/b1 express-transport-belt 25.5,20.5 S net=yelchain/y2/4/o
+e ~yelchain/y2/4/o/b2 express-transport-belt 25.5,21.5 S net=yelchain/y2/4/o
+e ~yelchain/y2/4/o/b3 express-transport-belt 25.5,22.5 S net=yelchain/y2/4/o
+e ~yelchain/y2/4/o/i0 long-handed-inserter 23.5,19.5 W net=yelchain/y2/4/o
+e ~yelchain/y2/4/x|yelchain/y2/4/y/b0 express-transport-belt 18.5,22.5 N net=yelchain/y2/4/x|yelchain/y2/4/y
+e ~yelchain/y2/4/x|yelchain/y2/4/y/b1 express-transport-belt 18.5,21.5 N net=yelchain/y2/4/x|yelchain/y2/4/y
+e ~yelchain/y2/4/x|yelchain/y2/4/y/b2 express-transport-belt 18.5,20.5 N net=yelchain/y2/4/x|yelchain/y2/4/y
+e ~yelchain/y2/4/x|yelchain/y2/4/y/b3 express-transport-belt 18.5,19.5 N net=yelchain/y2/4/x|yelchain/y2/4/y
+e ~yelchain/y2/4/x|yelchain/y2/4/y/i0 bulk-inserter 19.5,21.5 W net=yelchain/y2/4/x+yelchain/y2/4/y
+e ~yelchain/y2/4/z/b0 express-transport-belt 24.5,22.5 N net=yelchain/y2/4/z
+e ~yelchain/y2/4/z/b1 express-transport-belt 24.5,21.5 N net=yelchain/y2/4/z
+e ~yelchain/y2/4/z/b2 express-transport-belt 24.5,20.5 N net=yelchain/y2/4/z
+e ~yelchain/y2/4/z/b3 express-transport-belt 24.5,19.5 N net=yelchain/y2/4/z
+e ~yelchain/y2/4/z/i0 bulk-inserter 23.5,21.5 E net=yelchain/y2/4/z
+e ~yelchain/y2/5/o/b0 express-transport-belt 25.5,15.5 S net=yelchain/y2/5/o
+e ~yelchain/y2/5/o/b1 express-transport-belt 25.5,16.5 S net=yelchain/y2/5/o
+e ~yelchain/y2/5/o/b2 express-transport-belt 25.5,17.5 S net=yelchain/y2/5/o
+e ~yelchain/y2/5/o/b3 express-transport-belt 25.5,18.5 S net=yelchain/y2/5/o
+e ~yelchain/y2/5/o/i0 long-handed-inserter 23.5,15.5 W net=yelchain/y2/5/o
+e ~yelchain/y2/5/x|yelchain/y2/5/y/b0 express-transport-belt 18.5,18.5 N net=yelchain/y2/5/x|yelchain/y2/5/y
+e ~yelchain/y2/5/x|yelchain/y2/5/y/b1 express-transport-belt 18.5,17.5 N net=yelchain/y2/5/x|yelchain/y2/5/y
+e ~yelchain/y2/5/x|yelchain/y2/5/y/b2 express-transport-belt 18.5,16.5 N net=yelchain/y2/5/x|yelchain/y2/5/y
+e ~yelchain/y2/5/x|yelchain/y2/5/y/b3 express-transport-belt 18.5,15.5 N net=yelchain/y2/5/x|yelchain/y2/5/y
+e ~yelchain/y2/5/x|yelchain/y2/5/y/i0 bulk-inserter 19.5,17.5 W net=yelchain/y2/5/x+yelchain/y2/5/y
+e ~yelchain/y2/5/z/b0 express-transport-belt 24.5,18.5 N net=yelchain/y2/5/z
+e ~yelchain/y2/5/z/b1 express-transport-belt 24.5,17.5 N net=yelchain/y2/5/z
+e ~yelchain/y2/5/z/b2 express-transport-belt 24.5,16.5 N net=yelchain/y2/5/z
+e ~yelchain/y2/5/z/b3 express-transport-belt 24.5,15.5 N net=yelchain/y2/5/z
+e ~yelchain/y2/5/z/i0 bulk-inserter 23.5,17.5 E net=yelchain/y2/5/z
+e ~yelchain/y2/6/o/b0 express-transport-belt 25.5,11.5 S net=yelchain/y2/6/o
+e ~yelchain/y2/6/o/b1 express-transport-belt 25.5,12.5 S net=yelchain/y2/6/o
+e ~yelchain/y2/6/o/b2 express-transport-belt 25.5,13.5 S net=yelchain/y2/6/o
+e ~yelchain/y2/6/o/b3 express-transport-belt 25.5,14.5 S net=yelchain/y2/6/o
+e ~yelchain/y2/6/o/i0 long-handed-inserter 23.5,11.5 W net=yelchain/y2/6/o
+e ~yelchain/y2/6/x|yelchain/y2/6/y/b0 express-transport-belt 18.5,14.5 N net=yelchain/y2/6/x|yelchain/y2/6/y
+e ~yelchain/y2/6/x|yelchain/y2/6/y/b1 express-transport-belt 18.5,13.5 N net=yelchain/y2/6/x|yelchain/y2/6/y
+e ~yelchain/y2/6/x|yelchain/y2/6/y/b2 express-transport-belt 18.5,12.5 N net=yelchain/y2/6/x|yelchain/y2/6/y
+e ~yelchain/y2/6/x|yelchain/y2/6/y/b3 express-transport-belt 18.5,11.5 N net=yelchain/y2/6/x|yelchain/y2/6/y
+e ~yelchain/y2/6/x|yelchain/y2/6/y/i0 bulk-inserter 19.5,13.5 W net=yelchain/y2/6/x+yelchain/y2/6/y
+e ~yelchain/y2/6/z/b0 express-transport-belt 24.5,14.5 N net=yelchain/y2/6/z
+e ~yelchain/y2/6/z/b1 express-transport-belt 24.5,13.5 N net=yelchain/y2/6/z
+e ~yelchain/y2/6/z/b2 express-transport-belt 24.5,12.5 N net=yelchain/y2/6/z
+e ~yelchain/y2/6/z/b3 express-transport-belt 24.5,11.5 N net=yelchain/y2/6/z
+e ~yelchain/y2/6/z/i0 bulk-inserter 23.5,13.5 E net=yelchain/y2/6/z

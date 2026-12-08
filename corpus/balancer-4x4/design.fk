@@ -1,0 +1,28 @@
+# The 4-to-4 belt balancer (Rory's benchmark, tools/measure_lanes.py "4 in, 4 out"), as the
+# toolkit's Balancer piece (fkcore/data/balancers/b4.txt: 3 splitter columns, balanced and
+# throughput-unlimited) in a sealed module whose eight ports are the design's ends.
+#
+# Asks (asks.json; a port takes no rate= in .fk today, SPEC A5):
+#   i0..i3: drivers, one full yellow belt each, 15/s (both lanes)
+#   o0..o3: consumers, 15/s each: with all four inputs full, a balanced 4-to-4 puts a quarter of
+#           every input on every output, 4 x 15 / 4 = 15/s on each
+module Bal4 size 31x14 {
+  port i0 : in iron-plate | iron-plate @w5
+  port i1 : in iron-plate | iron-plate @w6
+  port i2 : in iron-plate | iron-plate @w9
+  port i3 : in iron-plate | iron-plate @w10
+  port o0 : out iron-plate | iron-plate @e5
+  port o1 : out iron-plate | iron-plate @e6
+  port o2 : out iron-plate | iron-plate @e9
+  port o3 : out iron-plate | iron-plate @e10
+  bal = Balancer<belts=4> @(7, 3)
+  net a0 width 2: i0 -> bal.i0
+  net a1 width 2: i1 -> bal.i1
+  net a2 width 2: i2 -> bal.i2
+  net a3 width 2: i3 -> bal.i3
+  net z0 items iron-plate width 2: bal.o0 -> o0
+  net z1 items iron-plate width 2: bal.o1 -> o1
+  net z2 items iron-plate width 2: bal.o2 -> o2
+  net z3 items iron-plate width 2: bal.o3 -> o3
+}
+b = Bal4 @(0, 0)

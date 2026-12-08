@@ -1,0 +1,19 @@
+# bay_redbay.fk: written by lab-session/gridgen.py: redbay to the slot contract
+import RedChain from "redchain.fk"
+
+module Bay_redbay size 64x128 {
+  port s0n : in copper-ore @w4
+  port s0s : in copper-ore @w68
+  port s1n : in iron-ore @w6
+  port s1s : in iron-ore @w70
+  port out_a : out automation-science-pack @s61
+  port out_b : out automation-science-pack @s56
+  c1 = RedChain @(4, 1)
+  c2 = RedChain @(4, 65)
+  net s0n_ items copper-ore: s0n -> c1.cu_in
+  net s0s_ items copper-ore: s0s -> c2.cu_in
+  net s1n_ items iron-ore: s1n -> c1.fe_in
+  net s1s_ items iron-ore: s1s -> c2.fe_in
+  net out_a_ items automation-science-pack: c1.red -> out_a
+  net out_b_ items automation-science-pack: c2.red -> out_b
+}

@@ -1,0 +1,34 @@
+# grnchain.fk: one chain of the green science bay (half the bay: ~8.3 packs/s at 1000 SPM).
+# Lines (x of each band): Fe 0 (circuits), 10 (inserters), 20 (belts): one iron stack per
+# shared belt (a net pairs its lanes on one belt only); Cu 30; green circuits 40; inserters 50 (InsB: gears
+# handed in); belts 60 (TbB, its own iron from Fe 20); packs 70 and 81. Heads on row 34; the
+# packs leave on the south edge's east end.
+import FurnB, GreenB from "pucells.fk"
+import Asm2B, InsB, TbB from "scicells.fk"
+
+module GrnChain size 94x44 {
+  port fe_in : in  iron-ore | iron-ore     @s3
+  port cu_in : in  copper-ore | copper-ore @s33
+  port grn   : out logistic-science-pack   @s92
+
+  fe1  = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(0, 23)
+  fe2  = Stack<cell=FurnB, n=8, plate=iron-plate, ore=iron-ore>     @(10, 11)
+  fe3  = Stack<cell=FurnB, n=6, plate=iron-plate, ore=iron-ore>     @(20, 17)
+  cu   = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(30, 20)
+  gr   = Stack<cell=GreenB, n=2>                                    @(40, 21)
+  ins  = Stack<cell=InsB, n=2>                                      @(50, 21)
+  tb   = Stack<cell=TbB, n=1>                                       @(60, 28)
+  s1   = Stack<cell=Asm2B, n=7, recipe=logistic-science-pack, a=inserter, b=transport-belt, out=logistic-science-pack> @(70, 7)
+  s2   = Stack<cell=Asm2B, n=7, recipe=logistic-science-pack, a=inserter, b=transport-belt, out=logistic-science-pack> @(81, 7)
+
+  net fe: fe_in -> fe1.ore_in, fe2.ore_in, fe3.ore_in
+  net cu_: cu_in -> cu.ore_in
+  net fep: fe1.pl_out -> gr.in_in
+  net fei: fe2.pl_out -> ins.in_in
+  net fet: fe3.pl_out -> tb.in_in
+  net cup: cu.pl_out -> gr.in_in
+  net circ: gr.g_out -> ins.in_in
+  net insr: ins.i_out -> s1.ab_in, s2.ab_in
+  net belts: tb.t_out -> s1.ab_in, s2.ab_in
+  net out items logistic-science-pack: s1.o_out, s2.o_out -> grn
+}

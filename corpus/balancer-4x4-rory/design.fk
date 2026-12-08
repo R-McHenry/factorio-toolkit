@@ -1,0 +1,26 @@
+# Rory's own 4-to-4 balancer (games/v2-bench/balancer-4x4-ghosts.json, benchmarked by
+# tools/measure_lanes.py t_balancer, "4 in, 4 out"), as a Literal in a sealed module whose eight
+# ports are the design's ends: i0..i3 in at the south edge, o0..o3 out at the north edge.
+#
+# Asks (asks.json; a port takes no rate= in .fk today, SPEC A5): every input one full yellow
+# belt, 15/s; every output 15/s (a balanced 4-to-4 with all four inputs full puts 60/4 on each).
+module Rory4 size 4x17 {
+  port i0 : in iron-plate | iron-plate @s0
+  port i1 : in iron-plate | iron-plate @s1
+  port i2 : in iron-plate | iron-plate @s2
+  port i3 : in iron-plate | iron-plate @s3
+  port o0 : out iron-plate | iron-plate @n0
+  port o1 : out iron-plate | iron-plate @n1
+  port o2 : out iron-plate | iron-plate @n2
+  port o3 : out iron-plate | iron-plate @n3
+  bal = Literal<file="rory-4x4.txt"> @(0, 1)
+  net a0 width 2: i0 -> bal.i0
+  net a1 width 2: i1 -> bal.i1
+  net a2 width 2: i2 -> bal.i2
+  net a3 width 2: i3 -> bal.i3
+  net z0 items iron-plate width 2: bal.o0 -> o0
+  net z1 items iron-plate width 2: bal.o1 -> o1
+  net z2 items iron-plate width 2: bal.o2 -> o2
+  net z3 items iron-plate width 2: bal.o3 -> o3
+}
+b = Rory4 @(0, 0)

@@ -1,0 +1,959 @@
+{
+ "rows": [
+  {
+   "end": "grnchain/cu/0/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "grnchain/cu/0/f/m0"
+  },
+  {
+   "end": "grnchain/cu/0/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "grnchain/cu/0/f/m0"
+  },
+  {
+   "end": "grnchain/cu/1/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "grnchain/cu/1/f/m0"
+  },
+  {
+   "end": "grnchain/cu/1/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "grnchain/cu/1/f/m0"
+  },
+  {
+   "end": "grnchain/cu/2/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.782948333333332,
+   "connected": true,
+   "oracle_end": "grnchain/cu/2/f/m0"
+  },
+  {
+   "end": "grnchain/cu/2/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.0,
+   "connected": null,
+   "oracle_end": "grnchain/cu/2/f/m0"
+  },
+  {
+   "end": "grnchain/cu/3/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "grnchain/cu/3/f/m0"
+  },
+  {
+   "end": "grnchain/cu/3/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "grnchain/cu/3/f/m0"
+  },
+  {
+   "end": "grnchain/cu/4/f/m0",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 1.62748015873016,
+   "connected": true,
+   "oracle_end": "grnchain/cu/4/f/m0"
+  },
+  {
+   "end": "grnchain/cu/4/f/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "grnchain/cu/4/f/m0"
+  },
+  {
+   "end": "grnchain/cu_in",
+   "item": "copper-ore",
+   "asked": null,
+   "got": 5.2555555555555555,
+   "connected": null,
+   "oracle_end": "grnchain/cu_in"
+  },
+  {
+   "end": "grnchain/fe1/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "grnchain/fe1/0/f/m0"
+  },
+  {
+   "end": "grnchain/fe1/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "grnchain/fe1/0/f/m0"
+  },
+  {
+   "end": "grnchain/fe1/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.6445015128968247,
+   "connected": true,
+   "oracle_end": "grnchain/fe1/1/f/m0"
+  },
+  {
+   "end": "grnchain/fe1/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.7222222222222223,
+   "connected": null,
+   "oracle_end": "grnchain/fe1/1/f/m0"
+  },
+  {
+   "end": "grnchain/fe1/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "grnchain/fe1/2/f/m0"
+  },
+  {
+   "end": "grnchain/fe1/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "grnchain/fe1/2/f/m0"
+  },
+  {
+   "end": "grnchain/fe1/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7557906746031753,
+   "connected": true,
+   "oracle_end": "grnchain/fe1/3/f/m0"
+  },
+  {
+   "end": "grnchain/fe1/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "grnchain/fe1/3/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.6225198412698407,
+   "connected": true,
+   "oracle_end": "grnchain/fe2/0/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.8166666666666667,
+   "connected": null,
+   "oracle_end": "grnchain/fe2/0/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587283,
+   "connected": true,
+   "oracle_end": "grnchain/fe2/1/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "grnchain/fe2/1/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "grnchain/fe2/2/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "grnchain/fe2/2/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "grnchain/fe2/3/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "grnchain/fe2/3/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "grnchain/fe2/4/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "grnchain/fe2/4/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/5/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.755790674603176,
+   "connected": true,
+   "oracle_end": "grnchain/fe2/5/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9666666666666666,
+   "connected": null,
+   "oracle_end": "grnchain/fe2/5/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/6/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.62748015873016,
+   "connected": true,
+   "oracle_end": "grnchain/fe2/6/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.8222222222222222,
+   "connected": null,
+   "oracle_end": "grnchain/fe2/6/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/7/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.2945575396825395,
+   "connected": true,
+   "oracle_end": "grnchain/fe2/7/f/m0"
+  },
+  {
+   "end": "grnchain/fe2/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.45,
+   "connected": null,
+   "oracle_end": "grnchain/fe2/7/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.06071428571428455,
+   "connected": true,
+   "oracle_end": "grnchain/fe3/0/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.06666666666666667,
+   "connected": null,
+   "oracle_end": "grnchain/fe3/0/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.17777777777777715,
+   "connected": true,
+   "oracle_end": "grnchain/fe3/1/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.20000000000000004,
+   "connected": null,
+   "oracle_end": "grnchain/fe3/1/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587283,
+   "connected": true,
+   "oracle_end": "grnchain/fe3/2/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "grnchain/fe3/2/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "grnchain/fe3/3/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "grnchain/fe3/3/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7607509920634936,
+   "connected": true,
+   "oracle_end": "grnchain/fe3/4/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9722222222222223,
+   "connected": null,
+   "oracle_end": "grnchain/fe3/4/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/5/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4724327876984138,
+   "connected": true,
+   "oracle_end": "grnchain/fe3/5/f/m0"
+  },
+  {
+   "end": "grnchain/fe3/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6500000000000001,
+   "connected": null,
+   "oracle_end": "grnchain/fe3/5/f/m0"
+  },
+  {
+   "end": "grnchain/fe_in",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 25.188888888888886,
+   "connected": null,
+   "oracle_end": "grnchain/fe_in"
+  },
+  {
+   "end": "grnchain/gr/0/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "grnchain/gr/0/c/m0"
+  },
+  {
+   "end": "grnchain/gr/0/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "grnchain/gr/0/c/m0"
+  },
+  {
+   "end": "grnchain/gr/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "grnchain/gr/0/g/m0"
+  },
+  {
+   "end": "grnchain/gr/0/g/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "grnchain/gr/0/g/m0"
+  },
+  {
+   "end": "grnchain/gr/0/g/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "grnchain/gr/0/g/m0"
+  },
+  {
+   "end": "grnchain/gr/1/c/m0",
+   "item": "copper-plate",
+   "asked": null,
+   "got": 5.7555555555555555,
+   "connected": true,
+   "oracle_end": "grnchain/gr/1/c/m0"
+  },
+  {
+   "end": "grnchain/gr/1/c/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 14.266666666666666,
+   "connected": null,
+   "oracle_end": "grnchain/gr/1/c/m0"
+  },
+  {
+   "end": "grnchain/gr/1/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 4.778595591397852,
+   "connected": true,
+   "oracle_end": "grnchain/gr/1/g/m0"
+  },
+  {
+   "end": "grnchain/gr/1/g/m0",
+   "item": "copper-cable",
+   "asked": null,
+   "got": 14.335786774193556,
+   "connected": true,
+   "oracle_end": "grnchain/gr/1/g/m0"
+  },
+  {
+   "end": "grnchain/gr/1/g/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 5.927777777777777,
+   "connected": null,
+   "oracle_end": "grnchain/gr/1/g/m0"
+  },
+  {
+   "end": "grnchain/grn",
+   "item": "logistic-science-pack",
+   "asked": 8.3333,
+   "got": 7.338888888888889,
+   "connected": true,
+   "oracle_end": "grnchain/grn"
+  },
+  {
+   "end": "grnchain/ins/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 8.431928817204293,
+   "connected": true,
+   "oracle_end": "grnchain/ins/0/g/m0"
+  },
+  {
+   "end": "grnchain/ins/0/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 5.227777777777778,
+   "connected": null,
+   "oracle_end": "grnchain/ins/0/g/m0"
+  },
+  {
+   "end": "grnchain/ins/0/i/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 5.233333333333333,
+   "connected": true,
+   "oracle_end": "grnchain/ins/0/i/m0"
+  },
+  {
+   "end": "grnchain/ins/0/i/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 5.233333333333333,
+   "connected": true,
+   "oracle_end": "grnchain/ins/0/i/m0"
+  },
+  {
+   "end": "grnchain/ins/0/i/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 5.233333333333333,
+   "connected": true,
+   "oracle_end": "grnchain/ins/0/i/m0"
+  },
+  {
+   "end": "grnchain/ins/0/i/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 5.233333333333333,
+   "connected": null,
+   "oracle_end": "grnchain/ins/0/i/m0"
+  },
+  {
+   "end": "grnchain/ins/1/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.1333333333333349,
+   "connected": true,
+   "oracle_end": "grnchain/ins/1/g/m0"
+  },
+  {
+   "end": "grnchain/ins/1/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.7000000000000001,
+   "connected": null,
+   "oracle_end": "grnchain/ins/1/g/m0"
+  },
+  {
+   "end": "grnchain/ins/1/i/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.7000000000000001,
+   "connected": true,
+   "oracle_end": "grnchain/ins/1/i/m0"
+  },
+  {
+   "end": "grnchain/ins/1/i/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 0.7000000000000001,
+   "connected": true,
+   "oracle_end": "grnchain/ins/1/i/m0"
+  },
+  {
+   "end": "grnchain/ins/1/i/m0",
+   "item": "electronic-circuit",
+   "asked": null,
+   "got": 0.7000000000000001,
+   "connected": true,
+   "oracle_end": "grnchain/ins/1/i/m0"
+  },
+  {
+   "end": "grnchain/ins/1/i/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.7000000000000001,
+   "connected": null,
+   "oracle_end": "grnchain/ins/1/i/m0"
+  },
+  {
+   "end": "grnchain/s1/0/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.38913620071684485,
+   "connected": true,
+   "oracle_end": "grnchain/s1/0/u/m0"
+  },
+  {
+   "end": "grnchain/s1/0/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.38913620071684485,
+   "connected": true,
+   "oracle_end": "grnchain/s1/0/u/m0"
+  },
+  {
+   "end": "grnchain/s1/0/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.48333333333333334,
+   "connected": null,
+   "oracle_end": "grnchain/s1/0/u/m0"
+  },
+  {
+   "end": "grnchain/s1/1/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.449947580645162,
+   "connected": true,
+   "oracle_end": "grnchain/s1/1/u/m0"
+  },
+  {
+   "end": "grnchain/s1/1/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.449947580645162,
+   "connected": true,
+   "oracle_end": "grnchain/s1/1/u/m0"
+  },
+  {
+   "end": "grnchain/s1/1/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5611111111111111,
+   "connected": null,
+   "oracle_end": "grnchain/s1/1/u/m0"
+  },
+  {
+   "end": "grnchain/s1/2/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.44994758064516227,
+   "connected": true,
+   "oracle_end": "grnchain/s1/2/u/m0"
+  },
+  {
+   "end": "grnchain/s1/2/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.44994758064516227,
+   "connected": true,
+   "oracle_end": "grnchain/s1/2/u/m0"
+  },
+  {
+   "end": "grnchain/s1/2/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5555555555555556,
+   "connected": null,
+   "oracle_end": "grnchain/s1/2/u/m0"
+  },
+  {
+   "end": "grnchain/s1/3/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.4499475806451621,
+   "connected": true,
+   "oracle_end": "grnchain/s1/3/u/m0"
+  },
+  {
+   "end": "grnchain/s1/3/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.4499475806451621,
+   "connected": true,
+   "oracle_end": "grnchain/s1/3/u/m0"
+  },
+  {
+   "end": "grnchain/s1/3/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5555555555555556,
+   "connected": null,
+   "oracle_end": "grnchain/s1/3/u/m0"
+  },
+  {
+   "end": "grnchain/s1/4/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.4492561988500607,
+   "connected": true,
+   "oracle_end": "grnchain/s1/4/u/m0"
+  },
+  {
+   "end": "grnchain/s1/4/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.4492561988500607,
+   "connected": true,
+   "oracle_end": "grnchain/s1/4/u/m0"
+  },
+  {
+   "end": "grnchain/s1/4/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5611111111111111,
+   "connected": null,
+   "oracle_end": "grnchain/s1/4/u/m0"
+  },
+  {
+   "end": "grnchain/s1/5/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.4170182134856639,
+   "connected": true,
+   "oracle_end": "grnchain/s1/5/u/m0"
+  },
+  {
+   "end": "grnchain/s1/5/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.4170182134856639,
+   "connected": true,
+   "oracle_end": "grnchain/s1/5/u/m0"
+  },
+  {
+   "end": "grnchain/s1/5/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5166666666666667,
+   "connected": null,
+   "oracle_end": "grnchain/s1/5/u/m0"
+  },
+  {
+   "end": "grnchain/s1/6/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.3453619623655905,
+   "connected": true,
+   "oracle_end": "grnchain/s1/6/u/m0"
+  },
+  {
+   "end": "grnchain/s1/6/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.3453619623655905,
+   "connected": true,
+   "oracle_end": "grnchain/s1/6/u/m0"
+  },
+  {
+   "end": "grnchain/s1/6/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.4277777777777778,
+   "connected": null,
+   "oracle_end": "grnchain/s1/6/u/m0"
+  },
+  {
+   "end": "grnchain/s2/0/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.38913620071684557,
+   "connected": true,
+   "oracle_end": "grnchain/s2/0/u/m0"
+  },
+  {
+   "end": "grnchain/s2/0/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.38913620071684557,
+   "connected": true,
+   "oracle_end": "grnchain/s2/0/u/m0"
+  },
+  {
+   "end": "grnchain/s2/0/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.4777777777777778,
+   "connected": null,
+   "oracle_end": "grnchain/s2/0/u/m0"
+  },
+  {
+   "end": "grnchain/s2/1/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.4499475806451618,
+   "connected": true,
+   "oracle_end": "grnchain/s2/1/u/m0"
+  },
+  {
+   "end": "grnchain/s2/1/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.4499475806451618,
+   "connected": true,
+   "oracle_end": "grnchain/s2/1/u/m0"
+  },
+  {
+   "end": "grnchain/s2/1/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5611111111111111,
+   "connected": null,
+   "oracle_end": "grnchain/s2/1/u/m0"
+  },
+  {
+   "end": "grnchain/s2/2/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.449947580645162,
+   "connected": true,
+   "oracle_end": "grnchain/s2/2/u/m0"
+  },
+  {
+   "end": "grnchain/s2/2/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.449947580645162,
+   "connected": true,
+   "oracle_end": "grnchain/s2/2/u/m0"
+  },
+  {
+   "end": "grnchain/s2/2/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5555555555555556,
+   "connected": null,
+   "oracle_end": "grnchain/s2/2/u/m0"
+  },
+  {
+   "end": "grnchain/s2/3/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.4499475806451618,
+   "connected": true,
+   "oracle_end": "grnchain/s2/3/u/m0"
+  },
+  {
+   "end": "grnchain/s2/3/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.4499475806451618,
+   "connected": true,
+   "oracle_end": "grnchain/s2/3/u/m0"
+  },
+  {
+   "end": "grnchain/s2/3/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5611111111111111,
+   "connected": null,
+   "oracle_end": "grnchain/s2/3/u/m0"
+  },
+  {
+   "end": "grnchain/s2/4/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.4394263956093198,
+   "connected": true,
+   "oracle_end": "grnchain/s2/4/u/m0"
+  },
+  {
+   "end": "grnchain/s2/4/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.4394263956093198,
+   "connected": true,
+   "oracle_end": "grnchain/s2/4/u/m0"
+  },
+  {
+   "end": "grnchain/s2/4/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5499999999999999,
+   "connected": null,
+   "oracle_end": "grnchain/s2/4/u/m0"
+  },
+  {
+   "end": "grnchain/s2/5/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.42154495519713353,
+   "connected": true,
+   "oracle_end": "grnchain/s2/5/u/m0"
+  },
+  {
+   "end": "grnchain/s2/5/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.42154495519713353,
+   "connected": true,
+   "oracle_end": "grnchain/s2/5/u/m0"
+  },
+  {
+   "end": "grnchain/s2/5/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.5222222222222223,
+   "connected": null,
+   "oracle_end": "grnchain/s2/5/u/m0"
+  },
+  {
+   "end": "grnchain/s2/6/u/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 0.3500893637992824,
+   "connected": true,
+   "oracle_end": "grnchain/s2/6/u/m0"
+  },
+  {
+   "end": "grnchain/s2/6/u/m0",
+   "item": "inserter",
+   "asked": null,
+   "got": 0.3500893637992824,
+   "connected": true,
+   "oracle_end": "grnchain/s2/6/u/m0"
+  },
+  {
+   "end": "grnchain/s2/6/u/m0",
+   "item": "logistic-science-pack",
+   "asked": null,
+   "got": 0.43333333333333335,
+   "connected": null,
+   "oracle_end": "grnchain/s2/6/u/m0"
+  },
+  {
+   "end": "grnchain/tb/0/g/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 4.755555555555556,
+   "connected": true,
+   "oracle_end": "grnchain/tb/0/g/m0"
+  },
+  {
+   "end": "grnchain/tb/0/g/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 2.944444444444444,
+   "connected": null,
+   "oracle_end": "grnchain/tb/0/g/m0"
+  },
+  {
+   "end": "grnchain/tb/0/t/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.994444444444445,
+   "connected": true,
+   "oracle_end": "grnchain/tb/0/t/m0"
+  },
+  {
+   "end": "grnchain/tb/0/t/m0",
+   "item": "iron-gear-wheel",
+   "asked": null,
+   "got": 2.994444444444445,
+   "connected": true,
+   "oracle_end": "grnchain/tb/0/t/m0"
+  },
+  {
+   "end": "grnchain/tb/0/t/m0",
+   "item": "transport-belt",
+   "asked": null,
+   "got": 5.98888888888889,
+   "connected": null,
+   "oracle_end": "grnchain/tb/0/t/m0"
+  }
+ ],
+ "ticks": 3600,
+ "warm": "settle",
+ "windows": 8,
+ "settled": true,
+ "start": 18600,
+ "factorio": "2.1.26",
+ "research": "all",
+ "metered_drivers": [],
+ "passed": false,
+ "layout_sha256": "2685ea5739c6a937e1ceeafc056026807ab4007507996e96632b219368796acc",
+ "date": "2026-12-08T00:37:36"
+}

@@ -1,0 +1,871 @@
+{
+ "rows": [
+  {
+   "end": "purchain/electric_furnace_in",
+   "item": "electric-furnace",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "purchain/electric_furnace_in"
+  },
+  {
+   "end": "purchain/fe_in",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 26.600000000000005,
+   "connected": null,
+   "oracle_end": "purchain/fe_in"
+  },
+  {
+   "end": "purchain/fes/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.17777777777777792,
+   "connected": true,
+   "oracle_end": "purchain/fes/0/f/m0"
+  },
+  {
+   "end": "purchain/fes/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.20000000000000004,
+   "connected": null,
+   "oracle_end": "purchain/fes/0/f/m0"
+  },
+  {
+   "end": "purchain/fes/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4773931051587326,
+   "connected": true,
+   "oracle_end": "purchain/fes/1/f/m0"
+  },
+  {
+   "end": "purchain/fes/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6499999999999997,
+   "connected": null,
+   "oracle_end": "purchain/fes/1/f/m0"
+  },
+  {
+   "end": "purchain/p/0/u/m0",
+   "item": "rail",
+   "asked": null,
+   "got": 3.3354531490015495,
+   "connected": true,
+   "oracle_end": "purchain/p/0/u/m0"
+  },
+  {
+   "end": "purchain/p/0/u/m0",
+   "item": "electric-furnace",
+   "asked": null,
+   "got": 0.11118177163338498,
+   "connected": true,
+   "oracle_end": "purchain/p/0/u/m0"
+  },
+  {
+   "end": "purchain/p/0/u/m0",
+   "item": "productivity-module",
+   "asked": null,
+   "got": 0.11118177163338498,
+   "connected": true,
+   "oracle_end": "purchain/p/0/u/m0"
+  },
+  {
+   "end": "purchain/p/0/u/m0",
+   "item": "production-science-pack",
+   "asked": null,
+   "got": 0.4166666666666667,
+   "connected": null,
+   "oracle_end": "purchain/p/0/u/m0"
+  },
+  {
+   "end": "purchain/p/1/u/m0",
+   "item": "rail",
+   "asked": null,
+   "got": 3.8374923195084314,
+   "connected": true,
+   "oracle_end": "purchain/p/1/u/m0"
+  },
+  {
+   "end": "purchain/p/1/u/m0",
+   "item": "electric-furnace",
+   "asked": null,
+   "got": 0.12791641065028106,
+   "connected": true,
+   "oracle_end": "purchain/p/1/u/m0"
+  },
+  {
+   "end": "purchain/p/1/u/m0",
+   "item": "productivity-module",
+   "asked": null,
+   "got": 0.12791641065028106,
+   "connected": true,
+   "oracle_end": "purchain/p/1/u/m0"
+  },
+  {
+   "end": "purchain/p/1/u/m0",
+   "item": "production-science-pack",
+   "asked": null,
+   "got": 0.4666666666666666,
+   "connected": null,
+   "oracle_end": "purchain/p/1/u/m0"
+  },
+  {
+   "end": "purchain/p/2/u/m0",
+   "item": "rail",
+   "asked": null,
+   "got": 1.8344386584741332,
+   "connected": true,
+   "oracle_end": "purchain/p/2/u/m0"
+  },
+  {
+   "end": "purchain/p/2/u/m0",
+   "item": "electric-furnace",
+   "asked": null,
+   "got": 0.061147955282471106,
+   "connected": true,
+   "oracle_end": "purchain/p/2/u/m0"
+  },
+  {
+   "end": "purchain/p/2/u/m0",
+   "item": "productivity-module",
+   "asked": null,
+   "got": 0.061147955282471106,
+   "connected": true,
+   "oracle_end": "purchain/p/2/u/m0"
+  },
+  {
+   "end": "purchain/p/2/u/m0",
+   "item": "production-science-pack",
+   "asked": null,
+   "got": 0.2333333333333333,
+   "connected": null,
+   "oracle_end": "purchain/p/2/u/m0"
+  },
+  {
+   "end": "purchain/p/3/u/m0",
+   "item": "rail",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "purchain/p/3/u/m0"
+  },
+  {
+   "end": "purchain/p/3/u/m0",
+   "item": "electric-furnace",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "purchain/p/3/u/m0"
+  },
+  {
+   "end": "purchain/p/3/u/m0",
+   "item": "productivity-module",
+   "asked": null,
+   "got": 0.0,
+   "connected": false,
+   "oracle_end": "purchain/p/3/u/m0"
+  },
+  {
+   "end": "purchain/p/3/u/m0",
+   "item": "production-science-pack",
+   "asked": null,
+   "got": 0.0,
+   "connected": null,
+   "oracle_end": "purchain/p/3/u/m0"
+  },
+  {
+   "end": "purchain/productivity_module_in",
+   "item": "productivity-module",
+   "asked": null,
+   "got": 0.3333333333333333,
+   "connected": null,
+   "oracle_end": "purchain/productivity_module_in"
+  },
+  {
+   "end": "purchain/pur",
+   "item": "production-science-pack",
+   "asked": 2.0833,
+   "got": 1.1166666666666667,
+   "connected": true,
+   "oracle_end": "purchain/pur"
+  },
+  {
+   "end": "purchain/r1/fe/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.05555555555555555,
+   "connected": true,
+   "oracle_end": "purchain/r1/fe/0/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.06666666666666667,
+   "connected": null,
+   "oracle_end": "purchain/r1/fe/0/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.0894026531498007,
+   "connected": true,
+   "oracle_end": "purchain/r1/fe/1/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.2222222222222223,
+   "connected": null,
+   "oracle_end": "purchain/r1/fe/1/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.37273769283234,
+   "connected": true,
+   "oracle_end": "purchain/r1/fe/2/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.538888888888889,
+   "connected": null,
+   "oracle_end": "purchain/r1/fe/2/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "purchain/r1/fe/3/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "purchain/r1/fe/3/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "purchain/r1/fe/4/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "purchain/r1/fe/4/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/5/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "purchain/r1/fe/5/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "purchain/r1/fe/5/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/6/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "purchain/r1/fe/6/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "purchain/r1/fe/6/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/7/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7557906746031753,
+   "connected": true,
+   "oracle_end": "purchain/r1/fe/7/f/m0"
+  },
+  {
+   "end": "purchain/r1/fe/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9666666666666668,
+   "connected": null,
+   "oracle_end": "purchain/r1/fe/7/f/m0"
+  },
+  {
+   "end": "purchain/r1/rail/0/u/m0",
+   "item": "stone",
+   "asked": null,
+   "got": 2.2666666666666666,
+   "connected": true,
+   "oracle_end": "purchain/r1/rail/0/u/m0"
+  },
+  {
+   "end": "purchain/r1/rail/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 2.2666666666666666,
+   "connected": true,
+   "oracle_end": "purchain/r1/rail/0/u/m0"
+  },
+  {
+   "end": "purchain/r1/rail/0/u/m0",
+   "item": "iron-stick",
+   "asked": null,
+   "got": 2.2666666666666666,
+   "connected": true,
+   "oracle_end": "purchain/r1/rail/0/u/m0"
+  },
+  {
+   "end": "purchain/r1/rail/0/u/m0",
+   "item": "rail",
+   "asked": null,
+   "got": 4.533333333333333,
+   "connected": null,
+   "oracle_end": "purchain/r1/rail/0/u/m0"
+  },
+  {
+   "end": "purchain/r1/st/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.6052436150380286,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/0/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.13888888888888887,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/0/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.5497399966931257,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/1/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.12222222222222222,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/1/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.6991017691798977,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/2/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.15555555555555556,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/2/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269777,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/3/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/3/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/3/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6288582589285643,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/4/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/4/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/4/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269755,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/5/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/5/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/5/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6288582589285656,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/6/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/6/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.36666666666666664,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/6/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.628858258928564,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/7/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/7/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.36666666666666664,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/7/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/8/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269777,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/8/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/8/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/8/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/9/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.4201478174603128,
+   "connected": true,
+   "oracle_end": "purchain/r1/st/9/f/m0"
+  },
+  {
+   "end": "purchain/r1/st/9/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3222222222222222,
+   "connected": null,
+   "oracle_end": "purchain/r1/st/9/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.11666666666666636,
+   "connected": true,
+   "oracle_end": "purchain/r2/fe/0/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.13333333333333333,
+   "connected": null,
+   "oracle_end": "purchain/r2/fe/0/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.4388921645585304,
+   "connected": true,
+   "oracle_end": "purchain/r2/fe/1/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6111111111111114,
+   "connected": null,
+   "oracle_end": "purchain/r2/fe/1/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.594298981274801,
+   "connected": true,
+   "oracle_end": "purchain/r2/fe/2/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7833333333333332,
+   "connected": null,
+   "oracle_end": "purchain/r2/fe/2/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "purchain/r2/fe/3/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "purchain/r2/fe/3/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "purchain/r2/fe/4/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1055555555555556,
+   "connected": null,
+   "oracle_end": "purchain/r2/fe/4/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/5/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587294,
+   "connected": true,
+   "oracle_end": "purchain/r2/fe/5/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "purchain/r2/fe/5/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/6/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587287,
+   "connected": true,
+   "oracle_end": "purchain/r2/fe/6/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "purchain/r2/fe/6/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/7/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.755790674603176,
+   "connected": true,
+   "oracle_end": "purchain/r2/fe/7/f/m0"
+  },
+  {
+   "end": "purchain/r2/fe/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.9666666666666666,
+   "connected": null,
+   "oracle_end": "purchain/r2/fe/7/f/m0"
+  },
+  {
+   "end": "purchain/r2/rail/0/u/m0",
+   "item": "stone",
+   "asked": null,
+   "got": 2.266666666666667,
+   "connected": true,
+   "oracle_end": "purchain/r2/rail/0/u/m0"
+  },
+  {
+   "end": "purchain/r2/rail/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 2.266666666666667,
+   "connected": true,
+   "oracle_end": "purchain/r2/rail/0/u/m0"
+  },
+  {
+   "end": "purchain/r2/rail/0/u/m0",
+   "item": "iron-stick",
+   "asked": null,
+   "got": 2.266666666666667,
+   "connected": true,
+   "oracle_end": "purchain/r2/rail/0/u/m0"
+  },
+  {
+   "end": "purchain/r2/rail/0/u/m0",
+   "item": "rail",
+   "asked": null,
+   "got": 4.533333333333334,
+   "connected": null,
+   "oracle_end": "purchain/r2/rail/0/u/m0"
+  },
+  {
+   "end": "purchain/r2/st/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.8779134997106475,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/0/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.19444444444444442,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/0/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.7872846395502586,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/1/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.17222222222222225,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/1/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.9985823826058248,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/2/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.22777777777777777,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/2/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269746,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/3/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/3/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/3/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626978,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/4/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/4/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/4/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626978,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/5/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/5/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/5/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626978,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/6/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/6/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/6/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269762,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/7/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/7/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/7/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/8/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269773,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/8/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/8/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/8/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/9/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.3953462301587265,
+   "connected": true,
+   "oracle_end": "purchain/r2/st/9/f/m0"
+  },
+  {
+   "end": "purchain/r2/st/9/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
+   "oracle_end": "purchain/r2/st/9/f/m0"
+  },
+  {
+   "end": "purchain/stick/0/u/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.8,
+   "connected": true,
+   "oracle_end": "purchain/stick/0/u/m0"
+  },
+  {
+   "end": "purchain/stick/0/u/m0",
+   "item": "iron-stick",
+   "asked": null,
+   "got": 4.466666666666667,
+   "connected": null,
+   "oracle_end": "purchain/stick/0/u/m0"
+  },
+  {
+   "end": "purchain/stone_in",
+   "item": "stone",
+   "asked": null,
+   "got": 4.533333333333333,
+   "connected": null,
+   "oracle_end": "purchain/stone_in"
+  }
+ ],
+ "ticks": 3600,
+ "warm": "settle",
+ "windows": 8,
+ "settled": true,
+ "start": 18600,
+ "factorio": "2.1.26",
+ "research": "all",
+ "metered_drivers": [],
+ "passed": false,
+ "layout_sha256": "6298b91ca2de2991a07a89944f3cf1a4f49e87a912fb7116351a7a63b9acdf12",
+ "date": "2026-12-08T00:38:24"
+}

@@ -1,0 +1,3 @@
+# lab_feed.fk (fkcore.lab): PurChain from purchain.fk alone, its open ports fed by the lab
+import PurChain from "purchain.fk"
+purchain = PurChain @(4, 4)
