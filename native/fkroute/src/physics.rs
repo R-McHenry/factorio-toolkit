@@ -41,6 +41,10 @@ pub(crate) fn table() -> Option<&'static Physics> {
 }
 
 impl Physics {
+    pub(crate) fn via_name(&self, i: usize) -> &str {
+        &self.vias[i]
+    }
+
     pub(crate) fn via(&self, name: &str) -> Option<usize> {
         self.vias.iter().position(|v| v == name)
     }
@@ -132,6 +136,52 @@ pub(crate) fn physics(table: &Bound<'_, PyDict>) -> PyResult<bool> {
 #[pyfunction]
 pub(crate) fn physics_ready() -> bool {
     PHYSICS.get().is_some()
+}
+
+/// 0.6 (the lane search in Rust, M1): `lanephys.entry` as data. Its answer hangs on the
+/// carrier, its heading, the feed's heading and the feeds' headings; the rows give it for every
+/// count 0, 1 or 2 of feeds per heading (`fkcore.lanenative.entry_rows`), and a count above 2
+/// is read as 2. `entry_code` -> the via's index in `vias`, or -1 where nothing goes in.
+static ENTRY: OnceLock<Vec<i8>> = OnceLock::new();
+
+fn entry_index(carrier: usize, d: u8, src: u8, counts: [u8; 4]) -> usize {
+    let c = counts.iter().fold(0usize, |a, &n| a * 3 + n.min(2) as usize);
+    ((carrier * 4 + d as usize) * 4 + src as usize) * 81 + c
+}
+
+/// `fkroute.physics_entry(rows)`: rows (carrier, heading 0-3, feed heading 0-3, [count of feeds
+/// heading 0, 1, 2, 3], via name or None), every combination once. Needs `physics` first (the
+/// via names are its `vias`).
+#[pyfunction]
+pub(crate) fn physics_entry(rows: Vec<(String, u8, u8, [u8; 4], Option<String>)>) -> PyResult<bool> {
+    let p = PHYSICS.get().ok_or_else(|| PyValueError::new_err("physics_entry: no table set"))?;
+    const CARRIERS: [&str; 4] = ["belt", "ug_in", "ug_out", "splitter"];
+    let mut out = vec![-2i8; 4 * 4 * 4 * 81];
+    for (carrier, d, src, counts, via) in rows {
+        let ci = CARRIERS.iter().position(|c| *c == carrier)
+            .ok_or_else(|| PyValueError::new_err(format!("physics_entry: carrier {carrier:?}")))?;
+        if d > 3 || src > 3 || counts.iter().any(|&n| n > 2) {
+            return Err(PyValueError::new_err("physics_entry: a row out of range"));
+        }
+        let code = match via {
+            Some(v) => p.via(&v).ok_or_else(|| PyValueError::new_err(format!("physics_entry: via {v:?}")))? as i8,
+            None => -1,
+        };
+        out[entry_index(ci, d, src, counts)] = code;
+    }
+    if out.iter().any(|&c| c == -2) {
+        return Err(PyValueError::new_err("physics_entry: rows missing"));
+    }
+    Ok(ENTRY.set(out).is_ok())
+}
+
+/// `lanephys.entry(carrier, d, src, feeds)` with the feeds' headings counted per heading: the
+/// via index, or None. None too where no entry table was given.
+#[inline]
+pub(crate) fn entry_code(carrier: usize, d: u8, src: u8, counts: [u8; 4]) -> Option<Option<usize>> {
+    let t = ENTRY.get()?;
+    let c = t[entry_index(carrier, d, src, counts)];
+    Some(if c < 0 { None } else { Some(c as usize) })
 }
 
 /// What the kernel holds, in lanephys's own shape: `physics_lookup("moves", via, src_dir,
