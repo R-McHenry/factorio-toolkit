@@ -276,9 +276,9 @@ A per-tile comparison was tried first and dropped: on a many-to-many net many fl
 the same end figures, so the judge's and the game's per-tile flows may differ while every end
 agrees (the lead's point). Worse, on the 8to8 control the game's per-tile counts are not
 consistent along a plain chain (b17 5.58, b18 6.93, b19 4.78, while all 6.4/s enters the trunk):
-the belt's pulse reading counts more than what passes once a belt backs up and resumes, so a
-pulse count on a stop-and-go belt is not a flow (on a free-flowing or steadily capped belt it is
-exact: 15.000 and 6.000 on every tile of a line). `flow` is documented as exact only where the
+the belt's pulse reading there counts more than can pass (nothing joins between b17 and b18).
+The cause is not checked; stop-and-go movement where arms pick from a backed-up belt is the guess.
+On a free-flowing or steadily drained line it is exact: 15.000 and 6.000 on every tile. `flow` is documented as exact only where the
 belt does not stop; per-tile output stays behind `--tiles` as not determined.
 
 What the tool reports now: the ends first (judge against game, both roles); if they agree,

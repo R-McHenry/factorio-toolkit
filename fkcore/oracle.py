@@ -1151,9 +1151,9 @@ rcon.print(helpers.table_to_json(out))
         (a counter), stood beside it with its power; the counters are read at the window's two
         ends. -> {key: {item: items/s}}. Per tile, not per lane (the game's pulse has no lane).
         Exact on a belt that does not stop (a free-flowing or steadily drained line: 15.000 and
-        6.000 on every tile); on a belt that backs up and resumes the pulse counts more than
-        passes (2.1.26, the 8to8 trunk: 6.93 on a tile after one reading 5.58), so there it is
-        not a flow.
+        6.000 on every tile); on the 8to8 trunk, where arms pick and the belt backs up, a tile
+        read 6.93 after one reading 5.58 with nothing joining between (2.1.26): there the pulse
+        is not a flow (the cause, stop-and-go movement, is a guess, not checked).
         The combinator's one-tick delay shifts the window one tick earlier, the same at both
         ends. New counters run 2 ticks before the window: wired to a belt that holds items, a
         counter counts them once at its first tick. The counters stay for later calls; the game advances (``advance``) meanwhile.
