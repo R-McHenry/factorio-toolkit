@@ -83,6 +83,9 @@ class MainRoutesThem(unittest.TestCase):
     def test_a_tap_met_before_the_legs_end_leaves_no_tail_in_the_tree(self):
         self.whole(Z4_3)
 
+    def test_a_driver_that_reaches_no_stem_leads(self):
+        self.whole(Z4_5)
+
 
 if __name__ == "__main__":
     unittest.main()

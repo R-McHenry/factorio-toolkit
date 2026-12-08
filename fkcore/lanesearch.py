@@ -933,6 +933,7 @@ class LaneTree:
         self.also = {}
         self.joined = {}      # 5.0 step 1c: driver index -> what its join laid (_joined_part)
         self.leads = ()       # target 3: the drivers that may lead in place of the first (_leads)
+        self.apart = ()       # the drivers that could not reach the tree (_route_net: they lead)
         self.terminal = {}    # state -> the goal there ends the belt (a Fixed end)
         self.edir_at = {}     # state -> the heading a Fixed end leaves with
         self.taps = []        # (q, name, direction, goal name, arm)
@@ -4489,6 +4490,23 @@ def _route_net(grid, job, me, hosts, met, costs, limit, log, table, blocked=(), 
             log1 = log2 + [f"{name}: {label} leads (the tree {tree.cost():.1f} -> "
                            f"{tree2.cost():.1f})"]
             tree = tree2
+    elif tree.apart:
+        # the review of 5.0 (empirical[3], z4_5): the first driver's leg met a consumer at its
+        # own drop, so the stem (upstream of every consumer) was that one belt, walled in by
+        # the two machines' hands, and no other driver reached it. A driver that reaches no
+        # stem leads in place of the first: its leg is the trunk the others join
+        name = job.nets[me - 1]
+        for n, label in tree.apart[:LEAD_TRIES]:
+            log2 = []
+            tree2, probs2 = _route_tree(grid, job, me, hosts, met, costs, limit, log2, table,
+                                        blocked, tapped, no_stub, later, extend, lead=n)
+            if len(probs2) >= len(problems):
+                continue
+            log1 = log2 + [f"{name}: {label} leads ({label} reached no stem of the first "
+                           f"driver's tree)"]
+            tree, problems = tree2, probs2
+            if not problems:
+                break
     if not (tree.partial and problems):
         log.extend(log1)
         return tree, problems
@@ -4804,6 +4822,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
         # (a branch moved after a driver joined could leave that driver upstream of fewer goals)
         # (not a tree that stands: its branches are built)
         tree = _reroute(tree, job, me, {}, met, tapped, table, limit, log, no_stub)
+    apart = []
     for n_drv, drv in enumerate(rest):
         if first:
             break
@@ -4819,6 +4838,8 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
             problems.append(f"{name}: {label} {why}")
             if why != "has no way out" and why != "breaks the lanes":
                 log.append(problems[-1])
+            if why == "cannot reach the net":
+                apart.append((n_drv + 1, label))
             continue
         new.joined[n_drv] = _joined_part(tree, new)
         new.legs.append(("driver", drv) + new.how_in[:1] + (_delta(tree, new),) + new.how_in[1:])
@@ -4871,6 +4892,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
     if ov:              # every step refuses such a tree; a net is never routed over itself
         problems.append(f"{name}: two of its carriers share {ov[0][0]},{ov[0][1]}")
     tree.leads = leads
+    tree.apart = apart if not seeded else []
     return tree, problems
 
 

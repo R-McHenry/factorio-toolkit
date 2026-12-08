@@ -151,8 +151,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: machines and the force's hand sizes, which the climb reads (``route._asks_part``); an entry
 #: keeps what the unit's climb left short and the ladder's words on each net's line;
 #: 5.0-w16.21 (review, nets that fail where main routes): a tap's tail past its last pickup is
-#: taken up in the tree, and its end is asked what a leg's end is (``lanesearch._tail_from``)
-ROUTER = "5.0-w16.21"
+#: taken up in the tree, and its end is asked what a leg's end is (``lanesearch._tail_from``);
+#: 5.0-w16.22: a driver that reaches no stem of the first driver's tree leads in its place
+#: (``lanesearch._route_net``, ``LaneTree.apart``)
+ROUTER = "5.0-w16.22"
 
 
 def store_dir(out):
