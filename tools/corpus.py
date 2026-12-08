@@ -542,6 +542,10 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
         if power:
             print(f"  power: {power['poles']} poles, {power['covered']} of {power['total']} "
                   f"electric entities covered, {power['components']} network(s)")
+        circ = add_circuits(flat, r.layout, cat)
+        if circ is not None:
+            r.layout = circ[0]
+            print(f"  circuits: {circ[1]}")
         grown = grow_frame(r.layout, cat)
         try:
             fkp.save(r.layout, out or e.path("layout.fkp"), cat)
@@ -563,6 +567,24 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
             fh.write("\n")
         print(f"  wrote {e.path('layout.fkp')}")
     return ok, secs, r, rows
+
+
+def add_circuits(flat, lay, cat):
+    """The circuit step as the default build runs it after power (``steps.floorplan``'s
+    ``circuits.lay``): the source's ``set`` lines, gates and wires laid on ``lay``, and the
+    netlist's filters again. -> (new layout, summary), or None where this toolkit has no such
+    step."""
+    try:
+        from fkcore import circuits
+    except ImportError:
+        return None
+    if not hasattr(circuits, "lay"):
+        return None
+    new, lines, checks = circuits.lay(flat, lay, cat)
+    sets = sum(1 for e in new.entities.values()
+               for a in e.attrs if a in getattr(circuits.codec, "CIRCUIT_ATTRS", ()))
+    return new, (f"{sets} settings on entities, {len(new.wires)} wires, "
+                 f"{len(checks)} checks" + (f" (first: {checks[0].code})" if checks else ""))
 
 
 def add_power(lay, cat):

@@ -131,12 +131,24 @@ def _ends(flat, lay, cat, model, lg):
         solid_makes = {i: r for i, r in m.makes.items() if not cat.is_fluid(i)}
         if m.sink:
             items = sorted(i for i in fed.get(key, ()) if not cat.is_fluid(i))
+            # an item a buffer is fed and passes on (a consumer of one net, a driver of the
+            # next): it carries what arrives, an end of neither (12-08: as an unlimited sink and
+            # source the chest took its own supply and puchain's chips read 0/s where the game
+            # carried 2.25/s through it)
+            # (the solver moves an item into a chest only where it takes it and out only where
+            # it gives it: a figure of 0 each way lets it through and keeps none)
+            through = set(items) & set(solid_makes) if m.source else set()
+            items = [i for i in items if i not in through]
             if items:
                 each = INF if m.drain is None else (
                     m.drain if m.extra.get("each") else m.drain / len(items))
                 demand[nid] = {i: each for i in items}
-            if m.source and solid_makes:            # 2.1: a buffer drains as it fills
-                supply[nid] = {i: INF for i in solid_makes}
+            made = {i for i in solid_makes if i not in through}
+            if m.source and made:                   # 2.1: a buffer drains as it fills
+                supply[nid] = {i: INF for i in made}
+            for i in sorted(through):
+                demand.setdefault(nid, {})[i] = 0.0
+                supply.setdefault(nid, {})[i] = 0.0
             continue
         if m.source:
             if solid_makes:
