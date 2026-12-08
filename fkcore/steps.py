@@ -1631,10 +1631,13 @@ def _end_nodes(flat, lay, cat, lg, table):
     return out
 
 
-def judge(flat, layout, cat, table, *, force=None, failed=None, capped=()) -> Judged:
+def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=None) -> Judged:
     """One factory's routes graded (SPEC part 6): the one judge.
 
     ``table``: the factory's ask table (``asks``). ``force``: the hands (``Force``; None: 1, 1).
+    ``only``: net names and unit (instance) paths; the result is of those nets alone (a unit's
+    are the nets inside it, ``unit/...``), judged as they stand in the whole layout (SPEC B9,
+    the judge's half).
     ``failed``: {net: why} the route step could not route (``Routed.failed``). ``capped``: the
     settings that cap the toolkit's effort in this build, as words for the report (``"route
     --hand inserter"``); with any, a shortfall no stated bound proves is ``limited-by-setting``.
@@ -1806,7 +1809,73 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=()) -> Ju
     if capped_by:
         lines.append(f"  {capped_by} end{'s are' if capped_by != 1 else ' is'} asked less than "
                      "its own figure: the other side of its net is the smaller (P1)")
+    if only is not None:
+        only = [only] if isinstance(only, str) else list(only)
+        keep = {n for n in nets if any(n == u or n.startswith(u + "/") for u in only)}
+        rows = [r for r in rows if r.net in keep]
+        nets = {n: v for n, v in nets.items() if n in keep}
+        found = [c for c in found if c.where[len("net "):] in keep]
+        verdict = Verdict.of(nets.values())
+        lines = [verdict.line] + [f"  net {name}: {n.cls or n.status}: {n.why}"
+                                  for name, n in nets.items() if n.status != "complete"]
     return Judged(rows, nets, verdict, lines, found)
+
+
+#: what a layout's entity is to a net (``search``'s ``role``)
+SEARCH_ROLES = ("driver", "consumer", "carrier")
+__all__ += ["search", "SEARCH_ROLES"]      # said here: the list above is the router branch's too
+
+
+def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=None):
+    """Step data searched by net, role, kind and area (SPEC B11). -> a list, in the data's order.
+
+    ``data`` is a layout (``fkp.Layout``: its entities are searched) or a table of rows (an
+    ``AskTable``, a ``Judged``, or a list of rows).
+
+    - ``net``: a net's name. An entity is on a net when it is a carrier of it (its ``net``
+      attribute) or, with ``flat`` (the factory's netlist), an end of it.
+    - ``role``: ``driver`` | ``consumer`` (an end; of entities, with ``flat``) | ``carrier`` (a
+      route piece: an entity laid for a net).
+    - ``kind``: of an entity, its name or its catalog kind (``inserter``, ``transport-belt``;
+      ``cat``); of a row, its ``kind`` (``holder`` | ``port``).
+    - ``area``: (x0, y0, x1, y1), an entity's centre inside it, edges included. Rows have no
+      place: ``area`` with a table is a ValueError."""
+    if role is not None and role not in SEARCH_ROLES:
+        raise ValueError(f"search: role is one of {', '.join(SEARCH_ROLES)}, not {role!r}")
+    ents = getattr(data, "entities", None)
+    if ents is None:
+        if area is not None:
+            raise ValueError("search: rows have no place; area searches a layout")
+        if role == "carrier":
+            return []
+        return [r for r in getattr(data, "rows", data)
+                if (net is None or r.net == net) and (role is None or r.role == role)
+                and (kind is None or getattr(r, "kind", None) == kind)]
+    ends = {}                                   # entity key -> {(net, role)}
+    if flat is not None:
+        for name, n in flat.nets.items():
+            for r, side in (("driver", n.drivers), ("consumer", n.consumers)):
+                for key, _item in side:
+                    ends.setdefault(key, set()).add((name, r))
+    out = []
+    for e in ents.values():
+        on = e.attrs.get("net")
+        mine = set(ends.get(e.key, ()))
+        if on is not None:
+            mine.add((on, "carrier"))
+        if net is not None or role is not None:
+            if not any((net is None or n == net) and (role is None or r == role)
+                       for n, r in mine):
+                continue
+        if kind is not None and kind != e.name and not (
+                cat is not None and cat.has_entity(e.name) and cat.kind(e.name) == kind):
+            continue
+        if area is not None:
+            x0, y0, x1, y1 = area
+            if not (min(x0, x1) <= e.x <= max(x0, x1) and min(y0, y1) <= e.y <= max(y0, y1)):
+                continue
+        out.append(e)
+    return out
 
 
 def _shortfall_class(tot, short, nodes, res, capped, what):
