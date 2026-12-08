@@ -264,6 +264,21 @@ class SetPropsTest(unittest.TestCase):
         gone, _l, _c = circuits.lay(flat_of(mall(belt="")), again, CAT)
         self.assertEqual(with_attr(gone, "logistic"), {})
 
+    def test_a_scripts_patch_keeps_its_setting_over_the_source(self):
+        """5.0.4 (exp10, P5-NOTES 8; SPEC S3): a row a script patched (patch=) keeps the setting
+        the patch gave it when the source's set line is laid again, and a line says so."""
+        import dataclasses
+        src = mall(belt="") + "set belt.out: logistic=transport-belt<200\n"
+        flat = flat_of(src)
+        lay, _n = expand.expand_factory(flat, CAT)
+        first, _l, _c = circuits.lay(flat, route.route_layout(flat, lay, CAT).layout, CAT)
+        e = first.entities["~belts/i0"]
+        first.entities["~belts/i0"] = dataclasses.replace(
+            e, attrs=dict(e.attrs, logistic="inserter<10", patch="cap"))
+        again, lines, _c = circuits.lay(flat, first, CAT)
+        self.assertEqual(with_attr(again, "logistic"), {"~belts/i0": "inserter<10"})
+        self.assertTrue(any("the script's patch keeps" in ln for ln in lines), lines)
+
     def test_fill_is_a_shorthand_that_lowers_to_the_same_properties(self):
         """fill= is the chest hand's if= plus the machine's input hands on the same wire, a
         shortening of `set` (keep= is retired: StockLimitTest)."""

@@ -1571,6 +1571,7 @@ def lay(flat, layout, cat, keep_out=()):
     import copy
     out = copy.deepcopy(layout)
     out.entities = {k: e for k, e in out.entities.items() if e.owner != POLE_OWNER}
+    patched = _patched_settings(out)
     out.covers.pop(POLE_OWNER, None)
     literal = {path for path, inst in flat.insts.items() if inst.kind == "Literal"}
     for e in out.entities.values():
@@ -1586,7 +1587,8 @@ def lay(flat, layout, cat, keep_out=()):
     cut_lines, cut_checks = cut_wires(flat, out, cat)
     c = getattr(flat, "circuit", None)
     if c is None or c.empty:
-        return out, cut_lines + _netlist_filters(flat, out, cat), cut_checks
+        lines = cut_lines + _netlist_filters(flat, out, cat)
+        return out, lines + _keep_patched(out, patched), cut_checks
     L = _Layer(flat, out, cat, keep_out)
     L.machine_settings()
     L.gates()
@@ -1598,8 +1600,42 @@ def lay(flat, layout, cat, keep_out=()):
     L.wire_up()
     L.unwired()
     L.leaks()
-    return (out, c.notes + cut_lines + L.lines + _netlist_filters(flat, out, cat),
-            cut_checks + L.checks)
+    lines = c.notes + cut_lines + L.lines + _netlist_filters(flat, out, cat)
+    return out, lines + _keep_patched(out, patched), cut_checks + L.checks
+
+
+def _patched_settings(lay):
+    """{key: {attr: value}} of the circuit settings on the rows a script's patch marked
+    (``patch=``, ``script.PATCH_ATTR``): the designer's (SPEC S3), which the source's ``set``
+    lines laid again here must not write over."""
+    from .script import PATCH_ATTR
+    attrs = codec.CIRCUIT_ATTRS + codec.RAW_ATTRS
+    return {k: {a: e.attrs[a] for a in attrs if a in e.attrs}
+            for k, e in lay.entities.items() if e.attrs.get(PATCH_ATTR)}
+
+
+def _keep_patched(out, patched):
+    """5.0.4 (exp10, P5-NOTES 8): put back each patched row's circuit settings as the patch
+    left them. The pass above clears every setting and writes the source's again, and a patch's
+    `logistic=inserter<10` came out as the source's `electric-mining-drill<4` while the row
+    kept its `patch=` mark. -> report lines, one per row whose settings the source differs on."""
+    attrs = codec.CIRCUIT_ATTRS + codec.RAW_ATTRS
+    lines = []
+    for key, had in sorted(patched.items()):
+        e = out.entities.get(key)
+        if e is None:
+            continue
+        now = {a: e.attrs[a] for a in attrs if a in e.attrs}
+        if now == had:
+            continue
+        for a in attrs:
+            e.attrs.pop(a, None)
+        e.attrs.update(had)
+        said = ", ".join(f"{a}={v}" for a, v in sorted(now.items())) or "none"
+        lines.append(f"{key}: the script's patch keeps its settings "
+                     f"({', '.join(f'{a}={v}' for a, v in sorted(had.items())) or 'none'}); the "
+                     f"source would have written {said}")
+    return lines
 
 
 def _netlist_filters(flat, out, cat):
