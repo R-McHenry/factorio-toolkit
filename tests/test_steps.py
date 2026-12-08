@@ -152,7 +152,7 @@ class StepsAreFunctions(unittest.TestCase):
         self.assertIsNot(a.layouts, routed)
         self.assertNotEqual(fkp.dumps(b.layouts["smelting"]), text["smelting"])
         self.assertEqual(set(steps.STEPS) - set(got), {
-            "asks", "write_layout", "read_surface", "read_terrain", "report_rates",
+            "judge", "asks", "write_layout", "read_surface", "read_terrain", "report_rates",
             "report_bom"})
 
 

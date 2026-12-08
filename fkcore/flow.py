@@ -121,6 +121,8 @@ class Ctx:
     hand_requested: str | None = None                # route's --hand, as written (2.0.15)
     rates_runs: int = 0                              # report_rates steps run so far
     asks: dict = field(default_factory=dict)         # factory -> steps.AskTable (the asks step)
+    judged: dict = field(default_factory=dict)       # factory -> steps.Judged (the judge step)
+    verdict: object = None                           # steps.Verdict over every factory
     sized: object = None                             # the size step's fkcore.size.Sizing
     steps: list = field(default_factory=list)        # the script's step names, in order
     source: dict = field(default_factory=dict)       # {source file: sha1} as the run began
@@ -509,6 +511,45 @@ def s_asks(ctx, args):
         lines += t.lines[1:]
         checks += [Check(c.code, f"{factory}: {c.where}", c.msg, c.line) for c in t.checks]
     ctx.last = ctx.asks
+    return lines, checks
+
+
+def s_judge(ctx, args):
+    """Every laid-out factory's routes graded against its ask table (SPEC part 6,
+    ``steps.judge``), and the build's verdict line. The table is the ``asks`` step's, worked
+    here where the script has no such step. ``--hand N`` / ``--bulk-hand N``: the hand sizes
+    (``auto``: the force's). ``--capped "A,B"``: settings that cap the toolkit's effort in this
+    build, beside the one read from the script (``route --hand X``): with any, a shortfall no
+    stated bound proves reads limited by setting. Kept as ``ctx.judged`` and ``ctx.verdict``.
+    What it finds is findings: it stops nothing unless the script's ``stop_on`` names a code."""
+    o = _opts(args, hand="auto", bulk_hand="auto", capped="")
+    for key in ("hand", "bulk_hand"):
+        if o[key] != "auto":
+            _count(o, key, lo=1)
+    hand, bulk, note = _hands(ctx, o)
+    capped = [w.strip() for w in str(o["capped"]).split(",") if w.strip()]
+    if ctx.hand_requested:
+        capped.insert(0, f"route --hand {ctx.hand_requested}")
+    lines, checks, nets = [], [], []
+    ctx.judged = {}
+    for factory, flat in ctx.flats.items():
+        lay = ctx.layouts.get(factory)
+        if lay is None:
+            continue
+        table = ctx.asks.get(factory) or stepsmod.asks(flat, ctx.cat)
+        lead = f"{factory} net "
+        failed = {c.where[len(lead):]: c.msg for step, c in ctx.checks
+                  if step == "route" and c.code == "no-route" and c.where.startswith(lead)}
+        j = ctx.judged[factory] = stepsmod.judge(
+            flat, lay, ctx.cat, table, force=stepsmod.Force(hand, bulk, note=note),
+            failed=failed, capped=capped)
+        nets += j.nets.values()
+        lines.append(f"{factory}: {j.lines[0]}")
+        lines += j.lines[1:]
+        checks += [Check(c.code, f"{factory} {c.where}", c.msg, c.line) for c in j.checks]
+    ctx.verdict = stepsmod.Verdict.of(nets)
+    ctx.last = ctx.judged
+    lines.append(ctx.verdict.line)
     return lines, checks
 
 
@@ -2488,7 +2529,7 @@ def s_stop_on(ctx, args):
 STEPS = {
     "read_surface": s_read_surface, "read_terrain": s_read_terrain, "run_models": s_run_models,
     "elaborate": s_elaborate, "size": s_size, "asks": s_asks, "report_rates": s_report_rates,
-    "place": s_place,
+    "place": s_place, "judge": s_judge,
     "route": s_route, "hands": s_hands, "tier": s_tier,
     "cover_power": s_cover_power, "cover_robots": s_cover_robots, "floorplan": s_floorplan,
     "report_checks": s_report_checks, "report_bom": s_report_bom, "write_layout": s_write_layout,
