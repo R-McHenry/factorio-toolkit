@@ -363,7 +363,15 @@ def _plan(prep, prio):
                       for g in admit)
         groups = tuple((g[0], None) if len(g) == 1 else (-1, g) for g in groups)
         by_rank = tuple((g[0], None) if len(g) == 1 else (-1, g) for g in by_rank)
-        rows.append((j, flat, admit, groups, out, by_rank))
+        # a link: one input that does not close a ring, its own supply, one output (most of a
+        # graph is lanes of these): (its input, its output), walked straight through
+        link = None
+        if len(flat) == 1 and not flat[0][1] and len(groups) == 1 and groups[0][1] is None:
+            i0, k = flat[0][0], groups[0][0]
+            if admit == ((-1, False, None), (i0, False, None)) and out == (k,) and \
+                    by_rank == ((i0, None),):
+                link = (i0, k)
+        rows.append((j, link, flat, admit, groups, out, by_rank))
     return order, keys, rows, pos
 
 
@@ -410,8 +418,51 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
     back_rows = rows[::-1]
     for done in range(1, rounds + 1):
         new, got, eat, left = [0.0] * m, [0.0] * n, [0.0] * n, [0.0] * n
-        for j, flat, admit, groups, _out, _by_rank in rows:
+        for j, link, flat, admit, groups, _out, _by_rank in rows:
             s = sups[j]
+            if link is not None:
+                # the general walk below for a link, step for step: the same operations in
+                # the same order (5.0: 85% of a bay's node-rounds are links)
+                i0, k = link
+                o = new[i0]
+                total = s + (0 + o)
+                room = caps[j]
+                a = accept[j]
+                if a < room:
+                    room = a
+                if not room < total:
+                    room = total
+                if s <= room + EPS:
+                    mine = s
+                    room = room - s
+                    if not room > 0.0:
+                        room = 0.0
+                else:
+                    mine = _fill(room, [s])[0]
+                    room = 0.0
+                g = 0 + mine
+                if o <= room + EPS:
+                    g += o
+                else:
+                    g += 0.0 if room <= EPS else (room if room < o else o)
+                got[j] = g
+                d = dems[j]
+                e_ = d if d < g else g
+                eat[j] = e_
+                amount = (g - e_) - 0.0
+                if amount <= EPS:
+                    a = 0.0
+                else:
+                    a = acc[k]
+                    c = ecaps[k]
+                    if c < a:
+                        a = c
+                    if amount < a:
+                        a = amount
+                new[k] = a
+                placed = 0.0 + a
+                left[j] = placed if placed < mine else mine
+                continue
             total = 0
             for i, late in flat:
                 total += offer[i] if late else new[i]
@@ -487,7 +538,21 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
                         placed += a
             left[j] = placed if placed < mine else mine
         # backward: what each node accepts, and what it admits from each input
-        for j, _flat, _admit_, _groups, out, by_rank in back_rows:
+        for j, link, _flat, _admit_, _groups, out, by_rank in back_rows:
+            if link is not None:
+                i0, k = link
+                a = caps[j]
+                w = dems[j] + (0 + acc[k])
+                if w < a:
+                    a = w
+                accept[j] = a
+                avail = a - sups[j]
+                if not avail > 0.0:
+                    avail = 0.0
+                x = 0.0 if avail <= EPS else avail
+                c = ecaps[i0]
+                acc[i0] = c if c < x else x
+                continue
             out_acc = 0
             for i in out:
                 out_acc += acc[i]
