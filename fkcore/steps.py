@@ -1496,9 +1496,9 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
       one ``RouteCtx`` since router 5.0, no module global is set).
     - The process's availability snapshot (``fkcore.avail``) and the environment (``FK_NATIVE``)
       are read.
-    - A failed fluid net's passes in other orders stop on a clock (``group_budget`` seconds,
-      ``route.FLUID_BUDGET``): the same inputs can give another result on a slower machine
-      (SPEC U4). The belt nets have no group retry and no clock since router 5.0.
+    - (No clock decides a route since router 5.0, SPEC U4: a failed fluid net's passes in other
+      orders are counted in net searches, ``group_budget`` x ``fluid_route.SEARCHES_A_SECOND``
+      a failed net; the belt nets have no group retry.)
 
     ``asks`` (SPEC A3): this factory's ask table (``asks``' result), which the router sizes
     every end to; None: the router makes it with the same function. ``only`` (SPEC B9):

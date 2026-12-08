@@ -135,7 +135,9 @@ class PolicyTest(unittest.TestCase):
 
 class FluidBudgetTest(unittest.TestCase):
     """3.0: the fluid nets get one pass, and passes in another order only while they fit in
-    the build script's budget."""
+    the build script's budget. SPEC U4: the budget is counted in net searches
+    (``fluid_route.SEARCHES_A_SECOND`` a unit), so a clock that runs fast or slow changes
+    nothing."""
 
     def run_fluid(self, budget, pass_s):
         flat, lay = two()
@@ -166,14 +168,18 @@ class FluidBudgetTest(unittest.TestCase):
         return added, failed, calls
 
     def test_a_second_pass_that_fits_the_budget(self):
-        added, failed, calls = self.run_fluid(budget=3, pass_s=1)
-        self.assertEqual(calls, ["a", "b", "b", "a"])
-        self.assertEqual((sorted(added), failed), (["a", "b"], {}))
+        for pass_s in (1, 10, 1000):                     # whatever the clock says
+            added, failed, calls = self.run_fluid(budget=3, pass_s=pass_s)
+            self.assertEqual(calls, ["a", "b", "b", "a"])
+            self.assertEqual((sorted(added), failed), (["a", "b"], {}))
 
     def test_one_pass_when_another_would_go_past_it(self):
-        added, failed, calls = self.run_fluid(budget=3, pass_s=10)
-        self.assertEqual(calls, ["a", "b"])
-        self.assertIn("not tried again in another order", failed["b"])
+        # a pass of two nets is two searches; one failed net at 0.05 buys one search
+        for pass_s in (0.001, 10):
+            added, failed, calls = self.run_fluid(budget=0.05, pass_s=pass_s)
+            self.assertEqual(calls, ["a", "b"])
+            self.assertIn("not tried again in another order", failed["b"])
+            self.assertIn("searches 2 nets", failed["b"])
         added, failed, calls = self.run_fluid(budget=None, pass_s=10)
         self.assertEqual(calls, ["a", "b", "b", "a"])           # no budget: as before
 

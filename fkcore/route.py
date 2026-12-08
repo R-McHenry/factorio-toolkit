@@ -127,8 +127,9 @@ _REACH = {"fast-inserter": 1, "inserter": 1, "burner-inserter": 1, "long-handed-
           **factsmod.inserter_reach()}
 _NEAR = 12         # tiles around a net's own ends it is searched in first (2.0.45)
 _REPAIRS = 2       # judge-and-reroute rounds before a leaking net is refused
-#: The seconds a fluid net that failed the first pass gets for passes in another order
-#: (``fluid_route.Pass.lay``; the build script's ``route --group-budget S``). The finish, W10:
+#: What a fluid net that failed the first pass gets for passes in another order
+#: (``fluid_route.Pass.lay``; the build script's ``route --group-budget S``): counted in net
+#: searches, ``fluid_route.SEARCHES_A_SECOND`` for each unit, never on a clock (SPEC U4). The finish, W10:
 #: the belts' group try (GROUP_BUDGET, GROUP_MAX, GROUP_MARGIN: a failed net laid again with the
 #: nets in its way, in new orders, on a clock) is gone; a unit's belt nets negotiate for the
 #: ground (``fkcore.unitroute``), and nothing in a unit's belt routing reads a clock

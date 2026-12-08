@@ -1190,7 +1190,7 @@ def _ladders(flat, recs, build, factory, lines):
 
 
 def s_route(ctx, args):
-    # 3.0: the routing policy is the build script's: --group-budget S (router 5.0: the seconds a
+    # 3.0: the routing policy is the build script's: --group-budget S (router 5.0: what a
     # failed fluid net's other orders get; the belt nets of a unit negotiate, with no group try),
     # --group-max N (read and not used since router 5.0), --first NET,... (patterns too: mall/*), and
     # --skip NET,... (left to the player, reported manual); --retry-failed changed|always|never (a

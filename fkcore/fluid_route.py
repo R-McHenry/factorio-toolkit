@@ -89,6 +89,9 @@ def material(word, cat):
     raise ValueError(f"route --pipe {word}: no pipe of that name or material in the catalog "
                      "(iron, copper, stone, or an entity such as bob-copper-pipe)")
 _CARRIERS = ("pipe", "pipe-to-ground", "pump")
+#: SPEC U4: what one unit of ``route --group-budget`` buys a failed fluid net in net searches (the
+#: word was seconds until router 5.0; a fluid net of a small unit searches in about 50 ms)
+SEARCHES_A_SECOND = 20
 _STEP = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 _DIR_OF = {v: k for k, v in _STEP.items()}
 _DIRS = (0, 4, 8, 12)
@@ -940,10 +943,12 @@ class Pass:
 
     def lay(self, order, ground=None, budget=None, which="fluid pass"):
         """Route the fluid nets ``order`` in the world (see the class): -> (added {net: [Entity]},
-        how {net: text}, failed {net: reason}). ``budget``: seconds per net that failed the first
-        pass for passes in another order (3.0, the build script's ``--group-budget``; a pass that
-        would not fit in what is left is not started); None: as many as help."""
-        import time
+        how {net: text}, failed {net: reason}). ``budget``: what each net that failed the first
+        pass buys for passes in another order (3.0, the build script's ``--group-budget``; a pass
+        that would not fit in what is left is not started); None: as many as help. SPEC U4: it
+        is counted in net searches, ``SEARCHES_A_SECOND`` for each unit of it (the word was
+        seconds on a clock until router 5.0, and the same inputs gave another result on a
+        slower machine); a pass costs one search for each net of its order."""
         from . import route as routemod
         w, cat = self.w, self.cat
         ends, failed0 = {}, {}
@@ -966,7 +971,7 @@ class Pass:
         # 2.1.29: retries stop once one routes no more nets than the best before it; each laid
         # every fluid net again, len(order) + 1 times (12+ min on the 20261030-2352 world)
         last = 0
-        took = spent = 0.0
+        took = spent = 0
         left = None                    # 3.0: the retry budget, set by the first pass's failures
         for attempt in range(len(order) + 1):
             if attempt > 1 and best[0][0] <= last:
@@ -976,10 +981,10 @@ class Pass:
                 for net in best[3]:
                     if net in ends:
                         best[3][net] += (f"; not tried again in another order: a fluid pass "
-                                         f"takes {took:.0f} s, past the route's --group-budget")
+                                         f"searches {took} nets, past the route's --group-budget "
+                                         f"({left:.0f} searches)")
                 break
             last = best[0][0] if best else 0
-            t0 = time.monotonic()
             w.restore(_copy(snap0))
             added, how, failed = {}, {}, dict(failed0)
             extra = []
@@ -1000,11 +1005,11 @@ class Pass:
             score = (len(added), -attempt)
             if best is None or score > best[0]:
                 best = (score, added, how, failed, w.snapshot())
-            took = time.monotonic() - t0
+            took = len(order)
             if attempt:
                 spent += took
             elif budget is not None:
-                left = float(budget) * sum(1 for n in failed if n in ends)
+                left = float(budget) * SEARCHES_A_SECOND * sum(1 for n in failed if n in ends)
             if len(added) == len(order):
                 break
             order = [n for n in order if n in failed] + [n for n in order if n not in failed]
@@ -1026,8 +1031,8 @@ def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, 
           region_of=None, pipe=None, standing=None):
     """Route the fluid nets ``nets`` of ``flat`` on ``lay`` (belts already laid). ``blocked``:
     terrain tiles in the factory frame; ``box`` (x0, y0, x1, y1): the search bounds (default:
-    the factory frame). ``budget``: seconds per net that failed the first pass for passes in
-    another order (3.0, the build script's ``--group-budget``; a pass that would not fit in what
+    the factory frame). ``budget``: what each net that failed the first pass buys for passes in
+    another order, in net searches (``Pass.lay``) (3.0, the build script's ``--group-budget``; a pass that would not fit in what
     is left is not started); None: as many as help. -> (added {net: [Entity]}, how {net: text},
     failed {net: reason}). One ``Pass`` over the layout; ``jobs``: the belt jobs when the caller
     has them; ``region_of``: the footprints' keep-outs (``route._region_ground``); ``pipe`` and
