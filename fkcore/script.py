@@ -52,6 +52,12 @@ keyed by the content of its inputs (``fkcore.stepstore``); a build run again tak
 whose inputs are as they were and runs from the first one that differs. A step taken says so on
 its summary line. The steps that talk to a game are never saved, and nothing after one is.
 
+**Patches** (B14, B15, S7). ``b.after("route", fn, module="main/belts", at=(0.5, 2.5),
+kind="inserter")`` registers script code that runs after that step on every build, on the one
+piece standing at that place of that module. It gets a ``Piece`` and may re-set or replace the
+entity. No piece there, or another kind: a ``patch`` finding by the patch's name, on every
+build. The row it set is marked ``patch=<name>`` in the ``.fkp``.
+
 **Stopping.** A finding of a ``stop_on`` code ends the build: ``Stopped`` is raised out of the
 step, ``run`` catches it and returns 1. A stop asked for from outside (``fk build --stop``, B6)
 is taken between two steps or between two nets of the route step, and ``run`` returns 3.
@@ -74,10 +80,12 @@ from . import steps as stepsmod
 from .catalog import Catalog
 from .elaborate import Check
 
-__all__ = ["Build", "Stopped", "run", "run_fkb", "calls", "to_python", "read_force", "Call"]
+__all__ = ["Build", "Stopped", "run", "run_fkb", "calls", "to_python", "read_force", "Call",
+           "Target", "Patch", "Piece", "PATCH_ATTR", "PATCH_AFTER"]
 
 #: the steps whose result is saved (B17): the ones that read no game
-SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks", "report_rates",
+SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "asks", "judge",
+         "report_rates",
          "place", "route", "hands", "tier", "cover_power", "cover_robots", "floorplan",
          "report_checks", "write_layout", "stop_on")
 #: the build's state a saved step holds: every field of ``flow.Ctx`` but these
@@ -89,6 +97,75 @@ _TEXT = {"cover_power": "cover power", "cover_robots": "cover robots"}
 
 class Stopped(Exception):
     """A finding of a ``stop_on`` code ended the build."""
+
+
+#: the ``.fkp`` row attribute of a piece a patch set: its value is the patch's name
+PATCH_ATTR = "patch"
+#: the steps a patch may follow: the ones that leave layouts (a patch changes a layout's row)
+PATCH_AFTER = ("place", "route", "hands", "tier", "cover_power", "cover_robots")
+
+
+@dataclasses.dataclass(frozen=True)
+class Target:
+    """What a patch changes (SPEC B14): one piece, named by where it stands in its module and
+    the kind expected there.
+
+    ``module``: ``<factory>`` or ``<factory>/<instance path>`` (``main/belts``). ``at``: (dx,
+    dy), the piece's position as its ``.fkp`` row gives it (an entity's centre) less the
+    module's origin (the instance's ``at`` in the factory's layout; a factory's is 0, 0), in the
+    factory's axes: the target moves with the module, and a module turned is another target.
+    ``kind``: the catalog kind expected (``inserter``, ``transport-belt``, ``splitter``), or an
+    entity's name."""
+    module: str
+    at: tuple
+    kind: str
+
+
+@dataclasses.dataclass
+class Patch:
+    """A patch as registered (``Build.after``) and what its last run found. ``found``: None
+    before its step ran, True when it was applied, False when it was not; ``finding``: the
+    ``patch`` finding of a run that was not applied; ``key``: the row it set."""
+    name: str
+    step: str
+    fn: object
+    target: Target
+    found: bool | None = None
+    finding: object = None
+    key: str | None = None
+
+
+class Piece:
+    """What a patch's function is given: the piece at its target and the step's data.
+
+    ``entity``: the row (an ``fkp.Entity``; a copy, the layout is changed only through this
+    object). ``factory``, ``layout``: where it stands (the layout as the step left it).
+    ``origin``: the module's origin there. ``step``, ``result``: the step the patch follows and
+    what it returned (``Build.step``'s value: for ``route`` the layouts). ``build``: the Build.
+    ``set`` re-sets attributes of the piece; ``replace`` puts another entity on its tile. The
+    function may also return an ``fkp.Entity`` to stand in its place (same key)."""
+
+    def __init__(self, build, patch, step, result, factory, layout, entity, origin):
+        self.build, self.patch, self.step, self.result = build, patch, step, result
+        self.factory, self.layout, self.entity, self.origin = factory, layout, entity, origin
+
+    def set(self, **attrs):
+        """Re-set row attributes (``recipe=``, ``filter=``, ...); None takes one away."""
+        for k, v in attrs.items():
+            if v is None:
+                self.entity.attrs.pop(k, None)
+            else:
+                self.entity.attrs[k] = v
+        return self.entity
+
+    def replace(self, name=None, dir=None, **attrs):          # noqa: A002 - the row's word
+        """Another entity on the piece's tile: its ``name`` and direction (``dir``, 0 to 12 as
+        the layout has it), attributes as ``set``. The key and the position stay."""
+        if name is not None:
+            self.entity.name = name
+        if dir is not None:
+            self.entity.dir = dir
+        return self.set(**attrs)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -175,6 +252,7 @@ class Build:
         self.lines = []              # the flow.Line of every step run so far
         self.written = set()
         self.taken = []              # the steps taken from the store this run
+        self.patches = []            # every Patch registered (``after``), in order
         self._own = []               # the script's findings the next checks reports
         self._began = time.monotonic()
         self._timings = self._held = self._avail = None
@@ -227,6 +305,13 @@ class Build:
             names = ", ".join(os.path.relpath(p, ctx.root) for p in moved)
             ctx.echo(f"changed while this build ran: {names}. It was laid from them as the "
                      "build began; build again to lay the new source")
+        if kind is None:
+            for p in self.patches:
+                if p.found is None:            # B15: never skipped silently
+                    p.finding = Check("patch", p.name, f"not applied: the build ran no "
+                                                       f"{p.step} step")
+                    ctx.checks.append((p.step, p.finding))
+                    ctx.echo(f"patch {p.name}: NOT APPLIED: the build ran no {p.step} step")
         return kind is not None and issubclass(kind, Stopped)
 
     # -- the runner ---------------------------------------------------------------------------
@@ -264,6 +349,7 @@ class Build:
             if ctx.watch is not None:
                 ctx.watch.after(ln, label, ctx.log[-1], 0.0)
             self._routed(cmd)
+            self._patch(ln, k, got)
             return got
         ctx.last = None
         before = stepstore.stat_tree(ctx.root) if self._key is not None else None
@@ -280,6 +366,8 @@ class Build:
         if before is not None:
             self._save(ln, before, pre)
         self._routed(cmd)
+        got = dict(ctx.layouts) if cmd == "route" else ctx.last
+        self._patch(ln, k, got)
         return dict(ctx.layouts) if cmd == "route" else ctx.last
 
     def _stop(self, ln, k, exc):
@@ -288,6 +376,110 @@ class Build:
         flow.stop_requested(self.ctx, self.ctx.script, ln, rest, self.written, str(exc))
         self.code = flow.STOPPED
         raise Stopped(f"{ln.cmd}: stopped on request") from None
+
+    # -- patches (SPEC B14, B15, S7) ----------------------------------------------------------
+    def after(self, step, fn, target=None, *, module=None, at=None, kind=None, name=None):
+        """Register a patch: ``fn`` runs after every run of the step ``step`` (one of
+        ``PATCH_AFTER``), on every build, on the piece at ``target`` (a ``Target``, or its
+        ``module``, ``at`` and ``kind`` as keywords). ``fn(piece)`` gets a ``Piece`` and may
+        re-set or replace the entity. ``name``: what the reports call the patch.
+
+        A patch that finds nothing at its target, or another kind, is a ``patch`` finding by
+        its name on every build (B15), in the step's report and with the build's findings; the
+        function is not called. The piece a patch set carries ``patch=<name>`` in its ``.fkp``
+        row: it is the designer's (S7), and the patch finds it again by that mark whatever
+        kind it now is. -> the ``Patch``."""
+        step = {"checks": "report_checks"}.get(step, step)
+        if step not in PATCH_AFTER:
+            raise flow.FlowError(f"a patch follows a step that leaves layouts "
+                                 f"({', '.join(PATCH_AFTER)}), not {step!r}")
+        if target is None:
+            if module is None or at is None or kind is None:
+                raise flow.FlowError("a patch names its target: the module, the position in it "
+                                     "and the kind expected there")
+            target = Target(module, (at[0], at[1]), kind)
+        name = name or (f"{getattr(fn, '__name__', 'patch')}@{target.module}:"
+                        f"{target.at[0]:g},{target.at[1]:g}")
+        if any(p.name == name for p in self.patches):
+            raise flow.FlowError(f"two patches are named {name!r}")
+        p = Patch(name, step, fn, target)
+        self.patches.append(p)
+        return p
+
+    def _find(self, target):
+        """(factory, layout, origin, entity) at ``target``, or (.., None) with why not."""
+        factory, _slash, path = target.module.partition("/")
+        lay = self.ctx.layouts.get(factory)
+        if lay is None:
+            return factory, None, None, None, f"no factory {factory!r} is laid out"
+        if path and path not in lay.insts:
+            return factory, lay, None, None, f"{factory} has no instance {path!r}"
+        ox, oy = (lay.insts[path].x, lay.insts[path].y) if path else (0.0, 0.0)
+        x, y = ox + target.at[0], oy + target.at[1]
+        for e in lay.entities.values():
+            if abs(e.x - x) < 1e-6 and abs(e.y - y) < 1e-6:
+                return factory, lay, (ox, oy), e, None
+        return (factory, lay, (ox, oy), None,
+                f"nothing stands at {target.at[0]:g},{target.at[1]:g} of {target.module} "
+                f"({x:g},{y:g} in {factory})")
+
+    def _patch(self, ln, k, result):
+        """Apply the patches registered after the step ``ln`` (run or taken): each on its
+        target, or a ``patch`` finding; the layouts changed are new layouts, the step's
+        checkpoint and report follow, and a saved step after it is keyed by them."""
+        todo = [p for p in self.patches if p.step == ln.cmd]
+        if not todo:
+            return
+        from . import fkp
+        ctx = self.ctx
+        lines, found = [], []
+        for p in todo:
+            factory, lay, origin, e, why = self._find(p.target)
+            if e is not None and e.attrs.get(PATCH_ATTR) != p.name:
+                kind = ctx.cat.kind(e.name) if ctx.cat.has_entity(e.name) else None
+                if p.target.kind not in (kind, e.name):
+                    why = (f"{e.name} ({kind or 'no catalog kind'}) stands at "
+                           f"{p.target.at[0]:g},{p.target.at[1]:g} of {p.target.module} "
+                           f"({e.key}), not a {p.target.kind}")
+                    e = None
+            if e is None:
+                p.found, p.key = False, None
+                p.finding = Check("patch", p.name, f"not applied after {ln.cmd}: {why}")
+                found.append(p.finding)
+                lines.append(f"patch {p.name}: NOT APPLIED: {why}")
+                continue
+            mine = dataclasses.replace(e, attrs=dict(e.attrs))
+            piece = Piece(self, p, ln.cmd, result, factory, lay, mine, origin)
+            got = p.fn(piece)
+            if isinstance(got, fkp.Entity):
+                mine = dataclasses.replace(got, key=e.key, attrs=dict(got.attrs))
+            else:
+                mine = piece.entity
+            mine.attrs[PATCH_ATTR] = p.name
+            ents = dict(lay.entities)
+            ents[e.key] = mine
+            ctx.layouts[factory] = lay.copy(entities=ents)
+            p.found, p.finding, p.key = True, None, e.key
+            was = f"{e.name}" + ("" if e.name == mine.name else f" -> {mine.name}")
+            lines.append(f"patch {p.name}: {factory} {e.key} ({was}) at "
+                         f"{p.target.at[0]:g},{p.target.at[1]:g} of {p.target.module}")
+        ctx.checks += [(ln.cmd, c) for c in found]
+        with open(os.path.join(ctx.out, f"{ln.cmd}.txt"), "a", encoding="utf-8",
+                  newline="\n") as fh:
+            fh.write("\n".join(["", "patches:"] + [f"  {line}" for line in lines]) + "\n")
+        for line in lines:
+            ctx.echo(f"      {line}")
+        flow._write_checkpoint(ctx, ln.cmd, list(self.lines))
+        if self._key is not None:
+            self._key = stepstore.step_key(self._key, "patch", [
+                p.name for p in todo] + [f + "\n" + fkp.dumps(lay)
+                                         for f, lay in sorted(ctx.layouts.items())])
+        stops = flow._stopping(ctx, found)
+        if stops:
+            rest = self.plan[k:self.upto] if self.plan is not None else []
+            flow._stopped(ctx, ctx.script, ln, stops, rest, self.written)
+            self.code = 1
+            raise Stopped(f"{ln.cmd}: {stops[0]}")
 
     def _routed(self, cmd):
         """After the route step the chain is keyed by what was routed (the layouts' text): the
@@ -358,6 +550,11 @@ class Build:
     def asks(self, **o):
         """``steps.asks`` for each factory: the ask table (SPEC part 5). -> {factory: AskTable}"""
         return self.step("asks", **o)
+
+    def judge(self, **o):
+        """``steps.judge`` for each factory laid out, and the build's verdict (SPEC part 6).
+        ``capped=``. -> {factory: Judged}; the verdict is ``b.ctx.verdict``."""
+        return self.step("judge", **o)
 
     def report_rates(self, **o):
         """``steps.report_rates``: the nominal rates, and the routed ones once laid. -> Rates"""

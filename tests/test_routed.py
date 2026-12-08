@@ -17,8 +17,8 @@ REDGREEN = os.path.join(os.path.dirname(__file__), "..", "games", "redgreen")
 #: where an assembler-1 on green circuits at its nominal 0.75 wants 2.25/s
 #: (the ends say so: the ask table asks a machine at full speed unless the end has a rate)
 CIRCUITS = """
-cables = Chest<requester, item=copper-cable, rate=20/s> @(2, 2)
-plates = Chest<requester, item=iron-plate, rate=10/s>   @(2, 6)
+cables = Chest<requester, item=copper-cable, rate=9/s>  @(2, 2)
+plates = Chest<requester, item=iron-plate, rate=3/s>    @(2, 6)
 circ   = AsmRow<n=4, recipe=electronic-circuit>         @(8, 2)
 box    = Chest<provider, rate=3/s>                      @(2, 14)
 net cable_in: cables -> circ rate=2.25/s

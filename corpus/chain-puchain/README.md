@@ -25,15 +25,15 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('proc
 | puchain/gas_in | driver | petroleum-gas | 49.604 | the plan's 49.6040/s |
 | puchain/acid_in | driver | sulfuric-acid | 9.0726 | the plan's 9.0726/s |
 
-Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
+Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `PUChain` in this entry's copy of `puchain.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port chips   : out processing-unit rate=2.25/s @n136
-port fe_in   : in  iron-ore | iron-ore rate=30.3453/s @s6
-port cu_in   : in  copper-ore | copper-ore rate=40.9227/s @s2
-port coal_in : in  coal rate=2.4802/s @s109
-port gas_in  : in  petroleum-gas rate=49.604/s @s103
-port acid_in : in  sulfuric-acid rate=9.0726/s @s125
+port chips   : out processing-unit         @n136 rate=2.25/s
+port fe_in   : in  iron-ore | iron-ore     @s6 rate=30.3453/s
+port cu_in   : in  copper-ore | copper-ore @s2 rate=40.9227/s
+port coal_in : in  coal                    @s109 rate=2.4802/s
+port gas_in  : in  petroleum-gas           @s103 rate=49.604/s
+port acid_in : in  sulfuric-acid           @s125 rate=9.0726/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

@@ -1,0 +1,238 @@
+"""The one judge and the verdict (SPEC part 6): ``steps.judge`` grades a layout against the ask
+table, classes a shortfall, and a build ends with one verdict line."""
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from fkcore import fkp, flow, script, steps  # noqa: E402
+from fkcore.catalog import Catalog  # noqa: E402
+
+CAT = Catalog.load()
+
+#: a chest of plates into two gear machines, their gears into a chest that asks OUT of them
+BASE = ("src = Chest<requester, item=iron-plate, rate=%s/s> @(0, 0)\n"
+        "g = AsmRow<n=2, recipe=iron-gear-wheel> @(8, 0)\n"
+        "out = Chest<provider, rate=%s/s> @(18, 4)\n"
+        "net fe: src -> g\nnet gw: g -> out\n")
+
+
+#: nine plates a second on offer and two gears a second asked: every machine at full speed
+FULL = BASE % ("9", "2")
+
+
+class _Case(unittest.TestCase):
+    routed = {}
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix="fkjudge-")
+        self.addCleanup(shutil.rmtree, self.dir, True)
+
+    def read(self, text, name="t"):
+        path = os.path.join(self.dir, f"{name}.fk")
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        mods = [steps.Module(name, name, path)]
+        return mods, steps.elaborate(mods, CAT).flats[name]
+
+    def laid(self, text):
+        """(flat, the routed layout, the route's failures), routed once for each text."""
+        mods, flat = self.read(text)
+        if text not in self.routed:
+            lay = steps.place({"t": flat}, mods, CAT).layouts["t"]
+            r = steps.route(flat, lay, CAT)
+            self.routed[text] = (r.layout, dict(r.failed))
+        return (flat,) + self.routed[text]
+
+    def judged(self, laid_as, asked_as=None, **how):
+        """The layout of ``laid_as`` graded against the table of ``asked_as`` (the same nets
+        and ends, other figures)."""
+        flat, lay, failed = self.laid(laid_as)
+        if asked_as is not None:
+            _mods, flat = self.read(asked_as, "asked")
+        table = steps.asks(flat, CAT)
+        return table, steps.judge(flat, lay, CAT, table, failed=failed, **how)
+
+
+class OneJudge(_Case):
+    """SPEC J1: one judge grades every route: connected, nothing leaking, the asks met."""
+
+    def test_a_route_that_carries_its_asks_is_complete(self):
+        table, j = self.judged(FULL)
+        self.assertEqual({n: x.status for n, x in j.nets.items()},
+                         {"fe": "complete", "gw": "complete"})
+        self.assertEqual(j.checks, [])
+        self.assertEqual(len(j.rows), len(table.rows))
+        for r in j.rows:
+            if r.role == "consumer":
+                # SPEC A7: met at 99% of the figure
+                self.assertTrue(r.met, r)
+                self.assertGreaterEqual(r.got, r.asked * steps.ASK_TOLERANCE - 1e-9)
+        self.assertTrue(j.verdict.complete)
+
+    def test_an_ask_is_a_capacity_not_a_flow(self):
+        """SPEC A1: the route must be able to carry the figure at the end, whatever flows."""
+        # 0.01 plates/s reach the machines; the gears' net is still graded at the 2/s its
+        # chest asks of machines that make it at full speed, and its route carries that
+        table, j = self.judged(FULL, BASE % ("0.01", "2"))
+        self.assertEqual(table.nets["fe"].total, 0.01)
+        self.assertEqual(table.nets["gw"].total, 2.0)
+        self.assertEqual(j.nets["gw"].status, "complete")
+        self.assertAlmostEqual(j.nets["gw"].got, 2.0)
+
+    def test_the_same_basis_alone_or_in_place(self):
+        """SPEC A8: a net is graded the same whatever stands beyond its ends."""
+        _t, fed = self.judged(FULL)
+        _t, starved = self.judged(FULL, BASE % ("0.01", "2"))
+        self.assertEqual([(r.asked, r.got, r.met) for r in fed.of("gw")],
+                         [(r.asked, r.got, r.met) for r in starved.of("gw")])
+        self.assertEqual(fed.nets["gw"], starved.nets["gw"])
+
+    def test_each_end_alone_and_all_together(self):
+        """SPEC A4: each end alone can carry its figure and all together the net's total."""
+        # one chest of 1/s, two machines that would each take more: each is owed the whole
+        # supply (P1 has no split), the net's total is the supply
+        table, j = self.judged(BASE % ("1", "0.25"))
+        take = [r for r in j.of("fe") if r.role == "consumer"]
+        self.assertEqual([r.asked for r in take], [1.0, 1.0])
+        self.assertEqual(table.nets["fe"].total, 1.0)
+        self.assertEqual({r.why for r in take}, {"alone"})
+        self.assertTrue(all(r.met for r in take))
+        self.assertAlmostEqual(j.nets["fe"].got, 1.0)          # together: the total
+
+
+class Classes(_Case):
+    """SPEC J3: a shortfall is reported in one of three classes."""
+
+    #: nine plates a second on offer, asked of a layout routed for one a second: its hands
+    #: carry less than the machines take at full speed (2/s each). (The router sizes from the
+    #: table, so the layout of SLOW itself carries its asks.)
+    SLOW = BASE % ("9", "0.25")
+    THIN = BASE % ("1", "0.25")
+
+    def test_unresolved_when_nothing_stated_proves_it(self):
+        _t, j = self.judged(self.THIN, self.SLOW)
+        self.assertEqual((j.nets["fe"].status, j.nets["fe"].cls), ("short", "unresolved"))
+        self.assertEqual([c.code for c in j.checks], ["unresolved"])
+        self.assertRegex(j.nets["fe"].why, r"g/m1 gets [\d.]+/s of 2/s iron-plate")
+        self.assertEqual(j.nets["gw"].status, "complete")
+
+    def test_limited_by_setting_when_the_build_caps_effort(self):
+        _t, j = self.judged(self.THIN, self.SLOW, capped=["route --hand inserter"])
+        self.assertEqual(j.nets["fe"].cls, "limited-by-setting")
+        self.assertIn("route --hand inserter", j.nets["fe"].why)
+
+    def test_design_bound_on_a_stated_bound_whatever_the_settings(self):
+        """SPEC J4: a setting never turns a shortfall into design-bound, nor out of it."""
+        # the chest asks 5 gears/s of two machines that make 2 between them
+        for capped in ((), ("route --hand inserter",)):
+            t, j = self.judged(FULL, BASE % ("9", "5"), capped=capped)
+            self.assertGreater(t.end("gw", "out", "consumer").rate, t.nets["gw"].supply)
+            self.assertEqual(j.nets["gw"].cls, "design-bound", capped)
+            self.assertIn("drivers supply", j.nets["gw"].why)
+        # and with no stated bound, a cap gives limited, never design-bound
+        for capped in ((), ("x",)):
+            _t, j = self.judged(self.THIN, self.SLOW, capped=capped)
+            self.assertNotEqual(j.nets["fe"].cls, "design-bound")
+
+    def test_a_net_not_routed_has_its_reason_and_is_no_error(self):
+        """SPEC J2: a net that cannot be routed is reported with a reason, never raised."""
+        mods, flat = self.read(FULL)
+        bare = steps.place({"t": flat}, mods, CAT).layouts["t"]
+        table = steps.asks(flat, CAT)
+        j = steps.judge(flat, bare, CAT, table, failed={"gw": "no way past the wall"})
+        self.assertEqual({n: (x.status, x.cls) for n, x in j.nets.items()},
+                         {"fe": ("not-routed", None), "gw": ("not-routed", None)})
+        self.assertEqual(j.nets["gw"].why, "no way past the wall")
+        self.assertEqual(j.nets["fe"].why, "no route")
+        self.assertEqual([c.code for c in j.checks], ["not-routed", "not-routed"])
+        self.assertEqual(j.verdict.not_routed, 2)
+
+
+class VerdictLine(_Case):
+    """SPEC J5: every build ends with one verdict line, complete or short with its counts."""
+
+    def test_the_line_counts_the_classes(self):
+        _t, j = self.judged(FULL)
+        self.assertEqual(j.verdict.line, "verdict: complete (2 nets: every net connected, "
+                                         "nothing leaking, every ask met)")
+        _t, j = self.judged(BASE % ("1", "0.25"), BASE % ("9", "0.25"))
+        self.assertEqual(j.verdict.line, "verdict: short (2 nets: 0 not routed, 0 design-bound, "
+                                         "0 limited by setting, 1 unresolved)")
+        self.assertEqual((j.verdict.complete, j.verdict.unresolved, j.verdict.nets),
+                         (False, 1, 2))
+        both = steps.Verdict.of(list(j.nets.values()) * 2)        # over two factories
+        self.assertEqual((both.nets, both.unresolved), (4, 2))
+
+    def build(self, out_rate, script_text):
+        d = os.path.join(self.dir, "game")
+        os.makedirs(d)
+        with open(os.path.join(d, "t.fk"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(BASE % ("9", out_rate))
+        with open(os.path.join(d, "nauvis.surface"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("surface nauvis\nterrain none\nplace t = t plot 0,0 30x20\n")
+        fkb = os.path.join(d, "nauvis.build.fkb")
+        with open(fkb, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(script_text)
+        said = []
+        code, ctx = flow.run(fkb, None, None, CAT, echo=said.append)
+        return d, fkb, code, ctx, said
+
+    SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nsize\nasks\nplace\n"
+              "route --store none\njudge --hand 1 --bulk-hand 1\n")
+
+    def test_a_build_ends_with_it(self):
+        d, fkb, code, ctx, said = self.build("2", self.SCRIPT)
+        self.assertEqual(code, 0)
+        self.assertTrue(ctx.verdict.complete)
+        with open(os.path.join(d, "out", "judge.txt"), encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+        self.assertEqual(lines[-1], ctx.verdict.line)
+        self.assertEqual(set(ctx.judged), {"t"})
+        with open(fkb, encoding="utf-8") as fh:
+            self.assertIn("b.judge(", script.to_python(fh.read(), fkb))
+
+    def test_a_finding_of_the_judge_stops_no_build(self):
+        """SPEC J6 (for the judge's own findings): a short verdict is exit 0 unless the
+        script's stop_on names a class."""
+        d, _fkb, code, ctx, _said = self.build("5", self.SCRIPT)
+        self.assertEqual(code, 0)
+        self.assertFalse(ctx.verdict.complete)
+        self.assertEqual(ctx.verdict.design_bound, 1)
+        shutil.rmtree(d)
+        _d, _fkb, code, ctx, _said = self.build("5", "stop_on design-bound\n" + self.SCRIPT)
+        self.assertEqual(code, 1)
+
+
+class AgainstTheOracle(unittest.TestCase):
+    """The judge against the game's own measurement, on corpus layouts the oracle admitted."""
+
+    def test_admitted_hourglasses_and_the_stack(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import judge_corpus
+        import corpus as C
+        want = ("hourglass-8to8", "hourglass-16to4", "hourglass-uneven", "smelter-stack")
+        seen = 0
+        for e in C.entries(which="all"):
+            if e.name not in want or not e.admitted:
+                continue
+            o = judge_corpus.one(e, CAT)
+            self.assertTrue(o["complete"], (e.name, o["verdict"]))
+            # the table worked from the design is the entry's asks.json
+            self.assertEqual(o["table_vs_asks_json"][0], 0, e.name)
+            # every consumer end within 5% of what the game measured
+            self.assertEqual(o["oracle"]["gaps"], 0, e.name)
+            self.assertGreater(o["oracle"]["ends"], 2, e.name)
+            json.dumps(o)
+            self.assertEqual(fkp.load(e.path("layout.fkp")).entities and True, True)
+            seen += 1
+        self.assertEqual(seen, len(want))
+
+
+if __name__ == "__main__":
+    unittest.main()

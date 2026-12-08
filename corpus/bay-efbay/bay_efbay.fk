@@ -2,16 +2,16 @@
 import EFChain from "efchain.fk"
 
 module Bay_efbay size 112x128 {
-  port s0n : in coal @w4
-  port s0s : in coal @w68
-  port s1n : in copper-ore @w6
-  port s1s : in copper-ore @w70
-  port s2n : in iron-ore @w8
-  port s2s : in iron-ore @w72
-  port s3n : in stone @w10
-  port s3s : in stone @w74
-  port f_gas_in : in petroleum-gas @e96
-  port out : out electric-furnace @e40
+  port s0n : in coal @w4 rate=1.6232/s
+  port s0s : in coal @w68 rate=1.6232/s
+  port s1n : in copper-ore @w6 rate=6.0948/s
+  port s1s : in copper-ore @w70 rate=6.0948/s
+  port s2n : in iron-ore @w8 rate=21.6916/s
+  port s2s : in iron-ore @w72 rate=21.6916/s
+  port s3n : in stone @w10 rate=8.4821/s
+  port s3s : in stone @w74 rate=8.4821/s
+  port f_gas_in : in petroleum-gas @e96 rate=64.9262/s
+  port out : out electric-furnace @e40 rate=0.95/s
   c1 = EFChain @(4, 1)
   c2 = EFChain @(4, 65)
   net s0n_ items coal: s0n -> c1.coal_in

@@ -166,7 +166,9 @@ class BulkTest(_Fresh):
         r = route.route_layout(flat, lay, CAT, hand_size=(3, 4))
         # fast at hand 3: 7.5/s; bulk at bulk hand 4: 10/s, so 9/s is one bulk hand
         self.assertEqual(r.sizing["hand"], 10.0)
-        self.assertEqual(hands_asked(r.sizing, "h/cu", "h/q/c0", "out", "bulk-inserter"), 1)
+        # (the chest's stated 9/s stands as its figure: SPEC A5)
+        self.assertEqual(r.sizing["need"][("h/cu", "h/q/c0", "out")], 9.0)
+        self.assertEqual(math.ceil(9.0 / r.sizing["hand"]), 1)
         # the hand sizes were that build's own (``RouteCtx.hand_size``): a later one starts at 1
         self.assertEqual(route.route_ctx(CAT).hand_size, (1, 1))
 

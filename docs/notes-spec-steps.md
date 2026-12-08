@@ -195,6 +195,40 @@ Not done, and what it needs:
   writes the new words yet.
 - The words are not in the player's documents.
 
+**The judge and the verdict (12-08).** `steps.judge` and the `judge` step
+(`docs/STEP-DATA.md`); `tests/test_judge.py`. Two changes to the table came with it: a stated
+figure is not capped by P1, and a nested instance's port with nothing outside it is `idle`
+rather than unbounded (examples: 2,650 of 3,173 rows owed a rate, `unrated-end` 103,
+`unrated-net` 109).
+
+The corpus's 32 stored layouts through it (`python tools/judge_corpus.py`, 17 s, no game):
+
+- 17 complete, 15 short. Of 6,095 nets: 6,007 complete, 81 unresolved, 7 design-bound, none not
+  routed, none leaking.
+- The 7 design-bound are ports asked more than their lanes carry as laid (bay-pubay 4,
+  chain-puchain 3).
+- Of the 88 short nets, 46 name a driver that puts on less than its figure and 42 a consumer
+  that gets less. The unresolved ones are nominal-speed asks on layouts routed by utilisation: the
+  router that laid them sized a hand by what the rate model said flows.
+- Hourglasses and the smelter stack: the table worked from `design.fk` equals `asks.json` on
+  every consumer end. The four admitted ones the test holds (8to8, 16to4, uneven, the stack)
+  are complete and within 5% of the oracle on every end. 32to16 is short (c15 3.75 of 4/s).
+  On the four that are not admitted the judge reads 1 or 2 ends higher than the oracle's last
+  measurement (16to16 2 of 16, 24to24 1 of 24, 32to16 2 of 16, 32to32 2 of 32): the corpus's
+  fault 1, an inserter's pick over two lanes, is in `throughput` and is not mended.
+- Bays, chains and modules: their `asks.json` rates ports that `design.fk` does not (the
+  language could not when they were written), so the table has no stated figure there and the
+  two differ on every such end. `rate=` on the ports would make them one.
+- Fault 6 (a Buffer as an unlimited sink and source on one node) does not arise here: the judge
+  does not use `routed._ends`, and a Buffer's two rows have the table's finite figures.
+  Fault 2 (a splitter's priority while it fills) is a transient the capacity test does not see.
+
+What the judge does not do yet: fluids; a seed in the way and a missing pump as stated bounds;
+J6 is held for the judge's own findings only (`docs/STEP-DATA.md` lists where other steps still
+stop a build); no template script calls `asks` or `judge`, so no build prints a verdict unless
+its script asks. On main the router sizes by utilisation, so a design whose chest asks less
+than its machines make reads `unresolved` upstream (test_judge's SLOW case: 0.5 of 2/s).
+
 **Input for A6, the judge** (2026-12-08, from the corpus track; nothing changed here yet). Six
 judge-against-oracle faults are written up with element, both figures and code site in
 `docs/notes-corpus.md` on `claude/corpus` (93a31e6), "Judge against oracle (C5)". The three with
@@ -313,3 +347,11 @@ suite's load (green alone). `test_fixes_213.DryRunTest.test_the_players_fk_write
 red in that run and was mended before the commit: with `--script`, a game line with no link says
 it was skipped and exits 0, as the build did. `tools/spec_status.py`: 80 promises, 20 tested
 (the oracle's five, and B2, B3, B4, B6 new here), 0 red.
+
+## Patches (12-08)
+
+B14 and B15 are in `fkcore/script.py` (`Build.after`, `Target`, `Patch`, `Piece`) with
+`tests/test_patches.py` (13 tests, about a second a build on `games/nauvis`). The patched row
+is marked `patch=<name>` in the `.fkp`. S7 is half there: the mark is written, the router does
+not read it; one expected failure holds the other half and names `flow.s_route`, which is the
+router branch's region. See `docs/STEP-DATA.md`, "Patches".

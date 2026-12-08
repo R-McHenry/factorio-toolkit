@@ -58,12 +58,14 @@ __all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "A
            "Bom", "DEFAULT_CHECKS", "read_surface", "read_terrain", "report_rates", "report_bom",
            "Placement", "Laid", "Floorplan",
            "Checked", "Written", "elaborate",
-           "size", "asks", "need_of", "place", "route", "route_unit", "route_net", "hands", "tier", "cover_power", "cover_robots",
+           "size", "asks", "need_of", "judge", "Judged", "JudgeRow", "JudgeNet", "Verdict",
+           "JUDGE_CLASSES", "place", "route", "route_unit", "route_net", "hands", "tier",
+           "cover_power", "cover_robots",
            "floorplan", "checks", "write_layout", "STEPS"]
 
 #: the steps of this module, in the order a default build runs them
 STEPS = ("read_surface", "read_terrain", "elaborate", "size", "asks", "report_rates", "place",
-         "route", "hands", "tier", "cover_robots", "cover_power", "floorplan", "checks",
+         "route", "hands", "tier", "judge", "cover_robots", "cover_power", "floorplan", "checks",
          "report_bom", "write_layout")
 
 
@@ -1293,7 +1295,7 @@ ASKS_BASIS = ("SPEC part 5: an end's own figure is its rate= (on the end, the po
               "shares its net are owed connection only")
 
 
-def _own_figure(flat, net, role, key, item):
+def _own_figure(flat, net, role, key, item, roles=None):
     """One end's own figure before the net caps it. -> (rate, basis, stated, why): ``rate`` a
     number, ``INF`` for an end with no bound of its own (an unrated source, port or chest), or
     None for an end owed connection only (``basis`` then says why: ``ASK_IDLE``)."""
@@ -1309,6 +1311,13 @@ def _own_figure(flat, net, role, key, item):
     if port is not None:
         if getattr(port, "rate", None) is not None:
             return port.rate, "stated", True, ""
+        # a port of an instance inside another with no net on its outer side joins nothing:
+        # nothing comes in by it and nothing is owed out of it. A top-level instance's is the
+        # factory's boundary, with no bound of its own.
+        outer = {"in": "consumer", "out": "driver"}.get(port.dir)
+        if (roles is not None and outer and "/" in port.scope
+                and outer not in roles.get(key, ())):
+            return 0.0, "net", False, ""
         return inf, "net", False, ""
     if role == "consumer":
         if m.drain is not None:
@@ -1359,11 +1368,16 @@ def asks(flat, cat, model=None) -> AskTable:
     Findings: ``unrated-end`` (A9), ``unrated-net``."""
     inf = routemod.INF_RATE
     ends, found = [], []                # an end: [net, role, key, item, own, basis, stated, why]
+    roles = {}
+    for net in flat.nets.values():
+        for role, keys in (("driver", net.drivers), ("consumer", net.consumers)):
+            for key, _item in keys:
+                roles.setdefault(key, set()).add(role)
     for name, net in flat.nets.items():
         for role, keys in (("driver", net.drivers), ("consumer", net.consumers)):
             for key, item in keys:
                 ends.append([name, role, key, item,
-                             *_own_figure(flat, net, role, key, item)])
+                             *_own_figure(flat, net, role, key, item, roles)])
     # a conduit: an end with no bound of its own whose holder takes the item on one net and
     # puts it on another (a port, a Buffer, a bus piece). What it can put on is what its other
     # net supplies it, and what it needs is what its other net needs of it.
@@ -1444,12 +1458,13 @@ def asks(flat, cat, model=None) -> AskTable:
                 if own is not None and (why or not own):
                     own, basis, stated = None, "idle", False
                     w = why or ("nothing reaches it" if role == "driver" else
-                                "nothing it feeds is owed a rate")
+                                "nothing beyond it is owed a rate")
                 if own is None:
                     rows.append(AskRow(name, key, role, item, None, stated, True, lane, basis,
                                        kind, w, None))
                     continue
-                rate = min(own, supply if role == "consumer" else need)
+                # P1 is the policy for an end with no stated rate; a stated figure stands
+                rate = own if stated else min(own, supply if role == "consumer" else need)
                 rows.append(AskRow(name, key, role, item, rate, stated, False, lane, basis,
                                    kind, w, None if own >= inf else own))
     nets = {}
@@ -1482,6 +1497,332 @@ def need_of(table):
             k = (r.net, r.end, "out" if r.role == "driver" else "in")
             need[k] = need.get(k, 0.0) + r.rate
     return need
+
+
+#: the classes of a shortfall (SPEC J3), and of a net the judge has nothing against
+JUDGE_CLASSES = ("design-bound", "limited-by-setting", "unresolved")
+
+
+@dataclass(frozen=True)
+class JudgeRow:
+    """One row of the ask table as the layout carries it. ``asked`` is the row's ``rate`` (None:
+    owed connection only), ``got`` what the end carries with every end of its net at its
+    figure (None: the judge has no figure for it, ``why`` says which case), ``met`` whether
+    ``got`` is ``ASK_TOLERANCE`` of ``asked`` (None where there is nothing to compare)."""
+    net: str
+    end: str
+    role: str
+    item: str
+    asked: float | None
+    got: float | None
+    met: bool | None
+    why: str = ""
+
+
+@dataclass(frozen=True)
+class JudgeNet:
+    """A net's grade. ``status``: ``complete`` | ``not-routed`` | ``short`` | ``leaking``.
+    ``cls``: for a short net one of ``JUDGE_CLASSES``, else None. ``why``: the reason, with its
+    figures. ``asked`` / ``got``: the net's total and what its consumers carry together."""
+    net: str
+    status: str
+    cls: str | None
+    why: str
+    asked: float | None
+    got: float | None
+
+
+@dataclass(frozen=True)
+class Verdict:
+    """A build's verdict (SPEC J5). ``complete``: every net connected, nothing leaking, every
+    ask met. The counts are nets. ``line`` is the one line."""
+    complete: bool
+    nets: int
+    not_routed: int
+    design_bound: int
+    limited: int
+    unresolved: int
+    leaking: int
+    line: str
+
+    @classmethod
+    def of(cls, nets):
+        """The verdict over ``nets`` [JudgeNet] (one factory's, or every factory's)."""
+        nets = list(nets)
+        n = {k: sum(1 for x in nets if x.status == k) for k in ("not-routed", "leaking")}
+        c = {k: sum(1 for x in nets if x.cls == k) for k in JUDGE_CLASSES}
+        complete = all(x.status == "complete" for x in nets)
+        if complete:
+            line = (f"verdict: complete ({len(nets)} nets: every net connected, nothing "
+                    "leaking, every ask met)")
+        else:
+            line = (f"verdict: short ({len(nets)} nets: {n['not-routed']} not routed, "
+                    f"{c['design-bound']} design-bound, {c['limited-by-setting']} limited by "
+                    f"setting, {c['unresolved']} unresolved"
+                    + (f"; {n['leaking']} leaking" if n["leaking"] else "") + ")")
+        return cls(complete, len(nets), n["not-routed"], c["design-bound"],
+                   c["limited-by-setting"], c["unresolved"], n["leaking"], line)
+
+
+@dataclass
+class Judged:
+    """``judge``'s result: a row for each row of the ask table, a grade for each net, the
+    verdict over them, and the findings (one for each net that is not complete)."""
+    rows: list
+    nets: dict
+    verdict: Verdict
+    lines: list = field(default_factory=list)
+    checks: list = field(default_factory=list)
+
+    def of(self, net):
+        return [r for r in self.rows if r.net == net]
+
+
+def _end_nodes(flat, lay, cat, lg, table):
+    """{(net, end, role, item): [lane-graph node]} where each row of the table meets the
+    layout: a holder its own node. A port is no entity: its row is put on the net's own belt
+    at the edge, the last tile before it for a consumer row (``PortEdge.src``) and the first
+    after it for a driver row (``PortEdge.dst``). A net between two ports whose frames touch
+    has no belt of its own, only the crossing: its driver row is on the tile before the edge
+    and its consumer row on the tile after. Of the belt, the port's pinned lane, the item's
+    lane of a pair ``A | B``, else the lanes that carry the net, else both. Absent: the layout
+    has nothing there (and a fluid port: pipes are not in the lane graph)."""
+    from . import routed as routedmod
+    edges = expand.port_edges(flat, lay, cat) if flat.ports else {}
+    if edges:
+        flat._port_edges = edges
+    at = {}
+    for e in lay.entities.values():
+        at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
+    carried = routedmod.lane_nets(lay, lg) if edges else {}
+    crossing = {}
+    for r in table.rows:
+        pe = edges.get(r.end) if r.kind == "port" else None
+        if pe is not None:
+            crossing.setdefault((r.net, tuple(pe.src), tuple(pe.dst)), set()).add(r.role)
+    out = {}
+    for r in table.rows:
+        k = (r.net, r.end, r.role, r.item)
+        if r.kind != "port":
+            if (r.end, "") in lg.nodes:
+                out[k] = [(r.end, "")]
+            continue
+        pe = edges.get(r.end)
+        if pe is None or pe.fluid:
+            continue
+        port = flat.ports[r.end]
+        lanes = [ln for ln in ("L", "R") if not port.lane or port.lane == ln]
+        if port.right is not None:
+            lanes = [ln for ln, items in (("L", port.items), ("R", port.right))
+                     if r.item in items]
+        own = pe.src if r.role == "consumer" else pe.dst
+        if len(crossing[(r.net, tuple(pe.src), tuple(pe.dst))]) == 2:
+            own = pe.dst if r.role == "consumer" else pe.src      # the net is the crossing
+        ent = at.get(tuple(own))
+        nodes = [(ent, ln) for ln in lanes if (ent, ln) in lg.nodes]
+        mine = [n for n in nodes if r.net in carried.get(n, ())]
+        if mine or nodes:
+            out[k] = mine or nodes
+    return out
+
+
+def judge(flat, layout, cat, table, *, force=None, failed=None, capped=()) -> Judged:
+    """One factory's routes graded (SPEC part 6): the one judge.
+
+    ``table``: the factory's ask table (``asks``). ``force``: the hands (``Force``; None: 1, 1).
+    ``failed``: {net: why} the route step could not route (``Routed.failed``). ``capped``: the
+    settings that cap the toolkit's effort in this build, as words for the report (``"route
+    --hand inserter"``); with any, a shortfall no stated bound proves is ``limited-by-setting``.
+
+    **Connected and leaking** are ``connect.connect``'s: every driver reaches every consumer as
+    the net's reach mode asks, and no item of one net reaches another's end.
+
+    **Asks** (SPEC A1, A4, A7, A8): a capacity test of each net by itself. The flow solver
+    (``fkcore.throughput``) runs over the layout's lane graph with every driver offering its
+    row's figure and every consumer taking up to its; no machine ties a net to another, and a
+    port is an end of the net on each of its sides (it takes on the tile the items leave by
+    and offers on the tile they arrive on), so a net is graded the same whatever stands beyond
+    its ends, alone or in place. An intermittent end offers and takes nothing.
+
+    A net's asks are met (A4) when its consumers together carry its total and each end carries
+    its figure. Where the consumers' figures sum to the total (and the drivers' likewise) one
+    run shows both. Where a side's figures sum to more (P1 has no split: two consumers may each
+    be owed the whole supply), each end of that side is run alone against the whole other side.
+    An end is met at ``ASK_TOLERANCE`` of its figure. Fluid ends are not graded (the lane graph
+    has no pipes): ``got`` None.
+
+    **Classes** (SPEC J3, J4) of a net that is short: ``design-bound`` only on a stated bound,
+    which is here: a consumer asked more than the net's drivers supply by their own figures, or
+    a port whose lanes as laid carry less than its figure. A seed in the way and a missing
+    pump are not looked for yet. Else ``limited-by-setting`` when ``capped`` names any, else
+    ``unresolved``. ``capped`` is read only after the stated bounds, so no setting makes a
+    shortfall design-bound.
+
+    Findings, one for each net not complete: ``not-routed``, ``leak``, ``design-bound``,
+    ``limited-by-setting``, ``unresolved``."""
+    from . import throughput as tp
+    hand, bulk = (force.hand, force.bulk_hand) if force is not None else (1, 1)
+    failed = dict(failed or {})
+    ports_at = expand.port_edges(flat, layout, cat) if flat.ports else None
+    rep = connect.connect(layout, cat, connect.endpoints(flat), ports_at)
+    lg = lanesmod.build(layout, cat, hand=hand, bulk_hand=bulk)
+    nodes = _end_nodes(flat, layout, cat, lg, table)
+    tol = ASK_TOLERANCE
+    live = [r for r in table.rows if r.rate is not None and not cat.is_fluid(r.item)
+            and (r.net, r.end, r.role, r.item) in nodes]
+
+    def run(rows):
+        supply, demand = {}, {}
+        for r in rows:
+            at = nodes[(r.net, r.end, r.role, r.item)]
+            tab = supply if r.role == "driver" else demand
+            # a port offers its figure over its lanes in equal parts, and takes up to its
+            # figure on either (what it takes is capped at the figure below)
+            part = r.rate / len(at) if r.role == "driver" else r.rate
+            for nid in at:
+                t = tab.setdefault(nid, {})
+                t[r.item] = t.get(r.item, 0.0) + part
+        res = tp.solve(lg, supply=supply, demand=demand, machines={})
+        got = {}
+        for r in rows:
+            t = res.supplied if r.role == "driver" else res.delivered
+            at = nodes[(r.net, r.end, r.role, r.item)]
+            v = sum(t.get(n, {}).get(r.item, 0.0) for n in at)
+            if r.role == "driver":
+                # a net of one tile: what its consumer takes there never leaves the tile
+                v += sum(res.delivered.get(n, {}).get(r.item, 0.0) for n in at if n in demand)
+            got[(r.net, r.end, r.role, r.item)] = min(v, r.rate)
+        return got, res
+
+    # nets that share an end are run apart: a port's two nets meet on the same belt
+    colour, by_end = {}, {}
+    for r in live:
+        by_end.setdefault(r.end, set()).add(r.net)
+    for name in table.nets:
+        near = set()
+        for r in live:
+            if r.net == name:
+                near |= by_end[r.end]
+        used = {colour[n] for n in near if n in colour}
+        colour[name] = next(c for c in range(len(used) + 1) if c not in used)
+    together, res = {}, None
+    for c in sorted(set(colour.values())):
+        got, res_c = run([r for r in live if colour[r.net] == c])
+        together.update(got)
+        res = res or res_c
+    # the sides whose figures sum to more than the net's total: each end alone
+    alone, turns = {}, {}
+    for name, tot in table.nets.items():
+        if tot.total is None:
+            continue
+        for role in ("consumer", "driver"):
+            side = [r for r in live if r.net == name and r.role == role]
+            if len(side) > 1 and sum(r.rate for r in side) > tot.total * (1 + 1e-6):
+                turns.setdefault(name, []).extend(side)
+    for c in sorted({colour[n] for n in turns}):
+        mine = {n: v for n, v in turns.items() if colour[n] == c}
+        for k in range(max(len(v) for v in mine.values())):
+            rows, tested = [], []
+            for name, side in mine.items():
+                if k >= len(side):
+                    continue
+                one = side[k]
+                tested.append(one)
+                rows += [one] + [r for r in live if r.net == name and r.role != one.role]
+            got, _res = run(rows)
+            for one in tested:
+                alone[(one.net, one.end, one.role, one.item)] = got[(one.net, one.end,
+                                                                    one.role, one.item)]
+    rows = []
+    for r in table.rows:
+        k = (r.net, r.end, r.role, r.item)
+        got, why = None, ""
+        if cat.is_fluid(r.item):
+            why = "a fluid: pipes are not graded"
+        elif k not in nodes:
+            why = ("the layout has no belt at the port" if r.kind == "port"
+                   else "the layout does not hold it")
+        elif r.rate is not None:
+            got = alone.get(k, together.get(k))
+        met = None
+        if r.rate is not None and got is not None:
+            bar = r.rate
+            if r.role == "driver" and table.nets[r.net].demand is not None:
+                # a driver shows no more than its net takes: a stated 9/s into 4/s of need
+                bar = min(bar, table.nets[r.net].demand)
+            met = got >= bar * tol - 1e-9
+            if not met and r.role == "driver" and k not in alone and r.net in turns:
+                met = None              # the consumers' side was run end by end, not this one
+        rows.append(JudgeRow(r.net, r.end, r.role, r.item, r.rate, got, met,
+                             why or ("alone" if k in alone else "")))
+    nets, found = {}, []
+    leaks = {}
+    for lk in rep.leaks:
+        leaks.setdefault(lk.net, []).append(lk.text)
+    for name, tot in table.nets.items():
+        mine = [x for x in rows if x.net == name]
+        cons = [r for r in live if r.net == name and r.role == "consumer"]
+        got = (sum(together[(r.net, r.end, r.role, r.item)] for r in cons) if cons else None)
+        graded = sum(1 for r in table.of(name) if r.role == "consumer" and r.rate is not None)
+        nr = rep.nets.get(name)
+        status, cls, why = "complete", None, ""
+        if name in failed or nr is None or not nr.connected:
+            status = "not-routed"
+            why = failed.get(name) or ("no route" if nr is None or not nr.reached else
+                                       f"{nr.reached} of {nr.pairs} driver-consumer pairs "
+                                       "connected")
+        elif leaks.get(name):
+            status, why = "leaking", leaks[name][0]
+        else:
+            short = [x for x in mine if x.met is False]
+            total_short = (tot.total is not None and got is not None
+                           and len(cons) == graded and got < tot.total * tol - 1e-9)
+            if short or total_short:
+                status = "short"
+                worst = min(short, key=lambda x: x.got / x.asked) if short else None
+                what = (f"{worst.end} {'gets' if worst.role == 'consumer' else 'puts on'} "
+                        f"{worst.got:.3g}/s of {worst.asked:.3g}/s {worst.item}"
+                        + (" run alone" if worst.why == "alone" else "")
+                        + (f" ({len(short)} ends short)" if len(short) > 1 else "")
+                        if worst else
+                        f"its consumers carry {got:.3g}/s of {tot.total:.3g}/s together")
+                cls, why = _shortfall_class(tot, short, nodes, res, capped, what)
+        nets[name] = JudgeNet(name, status, cls, why, tot.total, got)
+        if status != "complete":
+            code = {"not-routed": "not-routed", "leaking": "leak"}.get(status, cls)
+            found.append(Check(code, f"net {name}", why, flat.nets[name].line))
+    verdict = Verdict.of(nets.values())
+    lines = [verdict.line]
+    for name, n in nets.items():
+        if n.status != "complete":
+            lines.append(f"  net {name}: {n.cls or n.status}: {n.why}")
+    capped_by = sum(1 for r in table.rows if r.own is not None and r.rate is not None
+                    and r.rate < r.own * tol)
+    if capped_by:
+        lines.append(f"  {capped_by} end{'s are' if capped_by != 1 else ' is'} asked less than "
+                     "its own figure: the other side of its net is the smaller (P1)")
+    return Judged(rows, nets, verdict, lines, found)
+
+
+def _shortfall_class(tot, short, nodes, res, capped, what):
+    """(class, why) of a short net (SPEC J3): the stated bounds first, the settings after."""
+    tol = ASK_TOLERANCE
+    for x in short:
+        if (x.role == "consumer" and tot.supply is not None
+                and tot.supply < x.asked * tol - 1e-9):
+            return "design-bound", (f"{what}: the net's drivers supply {tot.supply:.3g}/s and "
+                                    f"{x.end} asks {x.asked:.3g}/s")
+    for x in short:
+        at = nodes.get((x.net, x.end, x.role, x.item), [])
+        if at and at[0][1] in ("L", "R"):
+            cap = sum(res.cap.get(n, float("inf")) for n in at)
+            if cap < x.asked * tol - 1e-9:
+                return "design-bound", (f"{what}: port {x.end} carries {cap:.3g}/s as laid "
+                                        f"({len(at)} lane{'s' if len(at) != 1 else ''}) and is "
+                                        f"asked {x.asked:.3g}/s")
+    if capped:
+        return "limited-by-setting", f"{what}; the build caps effort: {', '.join(capped)}"
+    return "unresolved", what
 
 
 def place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement:

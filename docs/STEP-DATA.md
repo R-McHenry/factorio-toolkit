@@ -131,9 +131,12 @@ an instance's name where the instance owns one holder on that net in that role (
   of its own (a port, a Buffer, a bus piece) is a conduit: what it can supply is what its other net
   supplies it, and what it needs is what its other net needs of it, worked to a fixed point. A port
   with a net on one side only is a boundary of the factory and has no bound.
-- P1 then caps every end: a consumer's `rate` is the lesser of `own` and the net's supply, a
-  driver's the lesser of `own` and the net's need. There is no split between consumers or between
-  drivers: with two drivers of 1/s and a need of 0.5/s each driver's figure is 0.5/s.
+- P1 then caps every end that has no stated rate: a consumer's `rate` is the lesser of `own` and
+  the net's supply, a driver's the lesser of `own` and the net's need. There is no split between
+  consumers or between drivers: with two drivers of 1/s and a need of 0.5/s each driver's figure is
+  0.5/s. A stated figure stands as written (P1 is the policy for an end with none).
+- A port of an instance inside another with no net on its outer side joins nothing: its row inside
+  is `idle`. A port of a top-level instance with no net outside is the factory's boundary.
 
 **Owed connection only** (`intermittent` true, `rate` None):
 
@@ -160,9 +163,49 @@ belt ends are dropped for now.
   its own figure and the designer matches them or not.
 - The force is outside the contract (decided 2026-12-08): the player gives the numbers, and
   `Force` as a value the caller gives is the whole answer.
-- Over the 35 examples (2026-12-08): 3,173 rows, 2,393 owed a rate; `unrated-end` 144 times and
-  `unrated-net` 221 times. Most are ports of stacked cells with nothing outside them and rows of
-  labs or chests with no rate. No example writes the new words yet.
+- Over the 35 examples (2026-12-08): 3,173 rows, 2,650 owed a rate; `unrated-end` 103 times and
+  `unrated-net` 109 times, mostly rows of labs or chests with no rate. No example writes the new
+  words yet.
+
+### judge(flat, layout, cat, table, *, force=None, failed=None, capped=()) -> Judged
+
+One factory's routes graded against its ask table (SPEC part 6). As a script step, `judge`
+(`b.judge()`, options `--hand`, `--bulk-hand`, `--capped "A,B"`) grades every factory that has a
+layout, keeps `ctx.judged` `{factory: Judged}` and `ctx.verdict`, and writes `out/judge.txt`, whose
+last line is the build's verdict. The template scripts do not call it yet. `report_rates` and
+`report_checks` are unchanged and still report by their own figures.
+
+| Value | Fields |
+|---|---|
+| `JudgeRow` | `net`, `end`, `role`, `item`, `asked` (the table's `rate`), `got`, `met`, `why` (`alone`: run alone; or why there is no `got`) |
+| `JudgeNet` | `net`, `status` (`complete`, `not-routed`, `short`, `leaking`), `cls` (of a short net: `design-bound`, `limited-by-setting`, `unresolved`), `why`, `asked` (the net's total), `got` (its consumers together) |
+| `Verdict` | `complete`, `nets`, `not_routed`, `design_bound`, `limited`, `unresolved`, `leaking`, `line`; `Verdict.of(nets)` works one over any nets (the step's is over every factory) |
+| `Judged` | `rows`, `nets` `{name: JudgeNet}`, `verdict`, `lines`, `checks` |
+
+How it grades:
+
+- Connected and leaking are `connect.connect`'s, as `report_checks` reads them. `failed` is the
+  route step's `{net: why}`; the script step reads it from the build's `no-route` findings.
+- The asks are a capacity test of each net by itself (A1, A8). `throughput.solve` runs over the
+  layout's lane graph with every driver offering its figure and every consumer taking up to its, and
+  no machine in it: a machine's output is not scaled by what it is fed. A port is an end of the net
+  on each of its sides, placed on that net's own belt at the edge. Nets that share an end are run
+  in separate passes (a greedy colouring of the nets).
+- A4: where one side's figures sum to more than the net's total (P1 has no split), each end of that
+  side is run alone against the whole other side (`why == "alone"`); the total is read from the
+  run with every end on. A driver is not asked to show more than its net takes.
+- A7: `met` is `got >= ASK_TOLERANCE * asked`.
+- Classes (J3): `design-bound` only when a consumer is asked more than the net's drivers supply by
+  their own figures, or a port's lanes as laid carry less than its figure. `limited-by-setting`
+  when `capped` names any setting (the step puts `route --hand X` there when the script pins the
+  hand). Otherwise `unresolved`. `capped` is read after the stated bounds (J4).
+- Findings: `not-routed`, `leak`, `design-bound`, `limited-by-setting`, `unresolved`, one for each
+  net that is not complete. None is in a template's `stop_on`.
+
+Not graded or not looked for: fluid ends (the lane graph has no pipes; `got` None); a seed in the
+way and a missing pump as stated bounds; the lane-mix check (`report_checks` has it). An end's
+`own` above its `rate` is not a shortfall: the judge's last line counts such ends.
+
 
 ### place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement
 
@@ -273,6 +316,31 @@ It returns the step's result.
 - **Not in the script path:** `--from` and `--to`. A saved step is how a build resumes.
 - **`fk build` still runs `flow.run`.** Nothing on the command line runs a `.py` build yet;
   `python -m fkcore.default_build GAME` does.
+
+### Patches (SPEC B14, B15), since 12-08
+
+`b.after(step, fn, target=None, *, module, at, kind, name)` registers a patch: `fn(piece)` runs
+after every run of `step` (one of `script.PATCH_AFTER`: place, route, hands, tier, cover_power,
+cover_robots), on every build, a saved step included.
+
+- **Target** (`script.Target(module, at, kind)`): the module (`main`, `main/belts`), the piece's
+  position less the module's origin, and the catalog kind or entity name expected there. The
+  target moves with its module.
+- **Piece**: `entity` (a copy of the row), `factory`, `layout`, `origin`, `step`, `result`,
+  `build`; `piece.set(**attrs)` re-sets the piece, `piece.replace(name=...)` puts another entity
+  on its tile; the function may return an `fkp.Entity` to stand there.
+- **A miss** (nothing at the target, another kind, no such module, a step that never ran) is a
+  `patch` finding by the patch's name on every build, in the step's report and the build's
+  findings; the function is not called. `stop_on=("patch",)` stops on it.
+- **The mark**: the row a patch set carries `patch=<name>` in the `.fkp` (`script.PATCH_ATTR`).
+  It is in the row because the committed layout travels and `out/` is scratch. The patch finds
+  its own piece again by the mark whatever kind it now is; another patch does not take it.
+- **Not built (S7):** the router does not read a marked row as a seed of its net. A net routed
+  again is laid anew and the patch sets its piece afterwards, or misses where the new route
+  goes another way. `tests.test_patches.DesignersPieceTest.
+  test_a_net_routed_again_goes_through_the_patched_piece` is the expected failure that says
+  what `flow.s_route` must do.
+- Patches are a script's; a `.fkb` has no word for one.
 
 ### Saved steps (SPEC B17, `fkcore/stepstore.py`)
 

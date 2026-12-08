@@ -2,12 +2,12 @@
 import RedChain from "redchain.fk"
 
 module Bay_redbay size 64x128 {
-  port s0n : in copper-ore @w4
-  port s0s : in copper-ore @w68
-  port s1n : in iron-ore @w6
-  port s1s : in iron-ore @w70
-  port out_a : out automation-science-pack @s61
-  port out_b : out automation-science-pack @s56
+  port s0n : in copper-ore @w4 rate=6.0004/s
+  port s0s : in copper-ore @w68 rate=6.0004/s
+  port s1n : in iron-ore @w6 rate=9.6781/s
+  port s1s : in iron-ore @w70 rate=9.6781/s
+  port out_a : out automation-science-pack @s61 rate=8.3333/s
+  port out_b : out automation-science-pack @s56 rate=8.3333/s
   c1 = RedChain @(4, 1)
   c2 = RedChain @(4, 65)
   net s0n_ items copper-ore: s0n -> c1.cu_in

@@ -2,11 +2,11 @@
 import YelChain from "yelchain.fk"
 
 module Bay_yelbay size 34x128 {
-  port h_low_density_structure : in low-density-structure @e84
-  port h_processing_unit : in processing-unit @e88
-  port out_a : out utility-science-pack @s31
-  port out_b : out utility-science-pack @s26
-  port b_rf_in : in flying-robot-frame @s1
+  port h_low_density_structure : in low-density-structure @e84 rate=10.3863/s
+  port h_processing_unit : in processing-unit @e88 rate=6.9242/s
+  port out_a : out utility-science-pack @s31 rate=6.4395/s
+  port out_b : out utility-science-pack @s26 rate=6.4395/s
+  port b_rf_in : in flying-robot-frame @s1 rate=3.4621/s
   c1 = YelChain @(4, 1)
   c2 = YelChain @(4, 65)
   net h_low_density_structure_ items low-density-structure: h_low_density_structure -> c1.low_density_structure_in, c2.low_density_structure_in

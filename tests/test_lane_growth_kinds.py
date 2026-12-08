@@ -185,7 +185,7 @@ m4 = Assembler<recipe=inserter> @(9, 3)
 m5 = Assembler<recipe=iron-gear-wheel> @(37, 3)
 m6 = Assembler<recipe=transport-belt> @(28, 0)
 s_copper = Chest<requester, item=copper-plate, rate=2/s> @(9, 36)
-s_iron = Chest<requester, item=iron-plate, rate=8/s> @(17, 16)
+s_iron = Chest<requester, item=iron-plate, rate=5/s> @(17, 16)
 x_transp = Chest<provider> @(22, 14)
 x_insert = Chest<provider> @(8, 17)
 net n1: s_copper -> m1, m2
