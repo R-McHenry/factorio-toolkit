@@ -573,7 +573,7 @@
   "bench:furnace_column": {
    "first": {
     "code": 0,
-    "echo": "13c8961b9d7766c4",
+    "echo": "f3bec6684813f8a6",
     "entities": {
      "furnace_column.fkp": 260,
      "nauvis.fkp": 0
@@ -595,7 +595,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "028a1b6aad2d36ea",
      "report_rates.txt": "2385dbf124df63d6",
-     "route.txt": "cf83c2f653ad84b9",
+     "route.txt": "aaddc80482be4e84",
      "size.txt": "4129caf0f0cf3af5",
      "stock.txt": "e0e16670522336fe",
      "tier.txt": "5a5cdd60f1acfe09",
@@ -626,7 +626,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "028a1b6aad2d36ea",
      "report_rates.txt": "2385dbf124df63d6",
-     "route.txt": "6b04069013001406",
+     "route.txt": "ff1b3a0e49535e0f",
      "size.txt": "4129caf0f0cf3af5",
      "stock.txt": "e0e16670522336fe",
      "tier.txt": "5a5cdd60f1acfe09",
@@ -1925,7 +1925,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "56a8fc0b7b5efe71",
      "report_rates.txt": "434dd9831609c3de",
-     "route.txt": "f991395e035a9bef",
+     "route.txt": "8e2bd4abc197e6a4",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "6cc25d13c20cb53c",
      "tier.txt": "59429f6163375802",
@@ -1956,7 +1956,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "56a8fc0b7b5efe71",
      "report_rates.txt": "434dd9831609c3de",
-     "route.txt": "dfb8b74033b02629",
+     "route.txt": "fb45173422be5510",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "6cc25d13c20cb53c",
      "tier.txt": "59429f6163375802",
@@ -1998,7 +1998,7 @@
   "example:belt-switch": {
    "first": {
     "code": 0,
-    "echo": "55ccd5cd6ac10258",
+    "echo": "b1d722b8a3a8d9ff",
     "entities": {
      "belt-switch.fkp": 574,
      "nauvis.fkp": 0
@@ -2020,7 +2020,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "f05c3be58b4dc0d3",
      "report_rates.txt": "931e5f283d319bb7",
-     "route.txt": "b2efde2c11357d06",
+     "route.txt": "a1fef7c4aaba4abf",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "b34b9b1fd4cd1a7e",
      "tier.txt": "0c6bee46376b5cb2",
@@ -2051,7 +2051,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "f05c3be58b4dc0d3",
      "report_rates.txt": "931e5f283d319bb7",
-     "route.txt": "6330e73b24b9993d",
+     "route.txt": "74bb1a81524d45e6",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "b34b9b1fd4cd1a7e",
      "tier.txt": "0c6bee46376b5cb2",
@@ -3065,7 +3065,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "7d106b9b7f0de383",
      "report_rates.txt": "b8b401f42e08c9a4",
-     "route.txt": "9d20f733cced2429",
+     "route.txt": "e49900aae23dfea3",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "f91658a0a72ae7fc",
      "tier.txt": "51dc3419b228721e",
@@ -3096,7 +3096,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "7d106b9b7f0de383",
      "report_rates.txt": "b8b401f42e08c9a4",
-     "route.txt": "72a21a5a7b523011",
+     "route.txt": "61effa8f0c1f58b9",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "f91658a0a72ae7fc",
      "tier.txt": "51dc3419b228721e",
@@ -4105,7 +4105,7 @@
   "example:red-chain": {
    "first": {
     "code": 0,
-    "echo": "4bb5cb30cff08ff1",
+    "echo": "7927430d10580e8a",
     "entities": {
      "nauvis.fkp": 0,
      "red-chain.fkp": 953
@@ -4127,7 +4127,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "74908e1362cd6228",
      "report_rates.txt": "6f537f033a938a23",
-     "route.txt": "806eea8c5f7af912",
+     "route.txt": "a651c1623e6bd5af",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "296c2a8cf3db4769",
      "tier.txt": "c65bd6f1888c4914",
@@ -4158,7 +4158,7 @@
      "read_terrain.txt": "8ba17dc4f078225a",
      "report_checks.txt": "74908e1362cd6228",
      "report_rates.txt": "6f537f033a938a23",
-     "route.txt": "d52cd1c77f852881",
+     "route.txt": "6e21c1971986e72e",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "296c2a8cf3db4769",
      "tier.txt": "c65bd6f1888c4914",

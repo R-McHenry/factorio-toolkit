@@ -419,7 +419,51 @@ def port_asks(flat, model, unit, cat=None, skip=()):
     return out, outer
 
 
-def _boundary(flat, lay, lg, asks, outer=()):
+def _through_lanes(flat, lay, lg, asks, outer, unit):
+    """{in-port key: (lane,)} for the own in-ports of ``unit`` whose belt runs through the unit
+    to an out-port of it and takes the unit's own machines' drops on the way (a stack cell's
+    through belt, ``net p: p_in, plant -> p_out``), where those drops reach the out-port on
+    one lane only. The cells of a stack are twins: the cell before this one drops on the same
+    lane, so what comes in by the port lies on that lane, not spread over both (eight furnace
+    cells put every plate on one lane of the belt they share, and the cell at the foot is
+    asked all of it on that lane)."""
+    edges = getattr(flat, "_port_edges", None) or {}
+    out = {}
+    for key, items in asks.items():
+        port = flat.ports[key]
+        if key in outer or port.lane or (port.right is not None and not port.both):
+            continue
+        if next(iter(items.values()))[0] != "in":
+            continue
+        for net, fn in flat.nets.items():
+            if not in_unit(net, unit):
+                continue
+            for item in items:
+                if (key, item) not in fn.drivers:
+                    continue
+                own = [k for k, i in fn.drivers if i == item and k not in flat.ports]
+                ends = [k for k, i in fn.consumers if i == item and k in asks
+                        and k not in outer and asks[k].get(item, ("",))[0] == "out"]
+                if not own or len(ends) != 1 or edges.get(ends[0]) is None:
+                    continue
+                last = lg.graph.at.get(tuple(edges[ends[0]].inside))
+                pre = f"~{net}/"
+                seen = {nid for nid, n in lg.nodes.items()
+                        if n.kind == "inserter" and nid[0].startswith(pre)}
+                todo = list(seen)
+                while todo:
+                    v = todo.pop()
+                    for e in lg.out.get(v, ()):
+                        if e.dst not in seen and e.dst[0].startswith(pre):
+                            seen.add(e.dst)
+                            todo.append(e.dst)
+                lanes_ = {lane for k, lane in seen if k == last and lane in ("L", "R")}
+                if len(lanes_) == 1:
+                    out[key] = tuple(lanes_)
+    return out
+
+
+def _boundary(flat, lay, lg, asks, outer=(), lanes_of=None):
     """A unit's ports as ends of its lane graph: per port a node ``(port key, "")`` joined to
     the lanes of the belt on the tile just inside its edge (a nested unit's port, ``outer``:
     the tile just outside it; a pinned port its one lane; a pair ``A | B`` each item its lane;
@@ -442,7 +486,8 @@ def _boundary(flat, lay, lg, asks, outer=()):
             groups = [("L", ("L",), [i for i in items if i in port.items]),
                       ("R", ("R",), [i for i in items if i in port.right])]
         else:
-            groups = [("", (port.lane,) if port.lane else ("L", "R"), list(items))]
+            groups = [("", (port.lane,) if port.lane else (lanes_of or {}).get(key, ("L", "R")),
+                       list(items))]
         for tag, lanes_, mine in groups:
             if not mine:
                 continue
@@ -505,7 +550,10 @@ def solve(flat, lay, cat, model=None, hand=1, bulk_hand=1, unit=None, ents=None,
         _sink_asks(flat, model, demand, flows=True)
     edge = None
     if asks:
-        edge = _boundary(flat, lay, lg, asks, outer)
+        through = None
+        if unit and table_rows(model) is not None:
+            through = _through_lanes(flat, lay, lg, asks, outer, unit)
+        edge = _boundary(flat, lay, lg, asks, outer, through)
         supply.update(edge[0])
         demand.update(edge[1])
     last = {((k, ""), item) for net, fn in flat.nets.items() for item in fn.items

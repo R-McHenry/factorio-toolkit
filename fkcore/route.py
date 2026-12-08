@@ -4069,7 +4069,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     # review (store and keys): the climb's judge reads the rate model's asks of the unit's
     # machines (``flowcut.judge_unit``), which the parts above leave out where an end takes
     # one hand: two units asked differently are laid differently
-    asks = _asks_part(u, ctx=ctx)
+    asks = _asks_part(u, ctx=ctx, cat=cat)
     if asks:
         parts.append(("asks", asks))
     # the review of 5.0, empirical[6]: what the unit's machines take above their asks orders
@@ -4084,7 +4084,7 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     return parts
 
 
-def _asks_part(u, *, ctx):
+def _asks_part(u, *, ctx, cat=None):
     """What the compile key says of the rate model's asks (``RouteCtx.model``) of unit ``u``:
     the utilisation of each machine in it (what the climb's judge asks of a machine is its
     need or make at it, ``flowcut.design_asks``) and the share of each sink in it, to 3 places.
@@ -4099,6 +4099,22 @@ def _asks_part(u, *, ctx):
     sinks = tuple(sorted((k[len(pre):], _renamed(n, u, "") or n, i, round(v, 3))
                          for (k, n, i), v in (model.sink_share or {}).items()
                          if k.startswith(pre)))
+    # the ask table's figure through each of the unit's own ports, in lanes of the slowest
+    # belt (a stack's cells pass one belt through each other: the cell at the foot is asked
+    # every cell's flow on it and the one at the head its own, and the cell whose lane is
+    # asked more than it carries is climbed where its twin at the head is not). Counted in
+    # lanes, so twins fed unevenly by one outer net stay twins while one lane carries each
+    flows = getattr(model, "_port_flows", None)
+    through = ()
+    if flows is not None and getattr(model, "_rows", None) is not None:
+        cap = getattr(ctx, "lane_cap", None) or 7.5
+        through = tuple(sorted(
+            (k[len(pre):], i, math.ceil(v / cap - 1e-9))
+            for (k, i), v in flows[1].items()
+            if k.startswith(pre) and "/" not in k[len(pre):] and v and v < INF_RATE
+            and v > cap * (1 + 1e-9) and not (cat is not None and cat.is_fluid(i))))
+    if through:
+        return (util, sinks, through)
     return (util, sinks) if util or sinks else ()
 
 
