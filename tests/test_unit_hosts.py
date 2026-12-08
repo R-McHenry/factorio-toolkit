@@ -237,6 +237,43 @@ class RideTest(Judged):
                           and "|" not in unitroute.route_net_of(k)
                           and len(fkp.net_names(e.attrs.get("net"))) > 1}, {})
 
+    def test_a_ride_changes_neither_net_s_asks(self):
+        """SPEC H1: copper rides iron's belt; the judge (``steps.judge`` on the ask table) owes
+        each net what it owes them laid apart, and both meet their asks on the shared belt."""
+        from fkcore import steps
+        text = RIDE.format(consumer=CABLE)
+        graded = {}
+        for word, ladders in (("shared", None), ("apart", {"": Ladder(share=Choice("off"))})):
+            flat, r = routed(text, ladders=ladders)
+            j = steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT))
+            graded[word] = (bool(r.rides), {(x.net, x.end, x.role): x.asked for x in j.rows},
+                            [(x.net, x.end) for x in j.rows if not x.met], j.verdict.complete)
+        self.assertEqual(graded["shared"][0], True)
+        self.assertEqual(graded["apart"][0], False)
+        self.assertEqual(graded["shared"][1], graded["apart"][1])
+        self.assertEqual(graded["shared"][2:], ([], True))
+
+    def test_sharing_off_for_a_net_a_module_or_a_build(self):
+        """SPEC H3: ``Ladder.share`` off on a net (the rider's or the host's: neither rides nor
+        is ridden), on a module (every net in it) or on the build lays the two nets on
+        carriers of their own, where with sharing on copper rides iron's belt."""
+        off = Ladder(share=Choice("off"))
+        text = RIDE.format(consumer=CABLE)
+        _flat, r = routed(text)
+        self.assertEqual(r.rides, {"cu_": ["fe_"]})
+        for scope in ("cu_", "fe_", ""):
+            with self.subTest(scope=scope or "the build"):
+                flat, r = routed(text, ladders={scope: off})
+                self.assert_sound(flat, r)
+                self.assertEqual((r.rides, shared(r), r.failed), ({}, [], {}))
+        body = "\n".join("  " + ln for ln in text.strip().splitlines())
+        mod = "module Mod {\n" + body + "\n}\nm = Mod @(0, 0)\n"
+        _flat, r = routed(mod)
+        self.assertEqual(r.rides, {"m/cu_": ["m/fe_"]})
+        flat, r = routed(mod, ladders={"m": off})
+        self.assert_sound(flat, r)
+        self.assertEqual((r.rides, shared(r), r.failed), ({}, [], {}))
+
 
 # an iron-ore belt into a stone furnace; beside its start a chest of RIDER, and that item's
 # consumer 14 tiles on (the review of 5.0, never-mix: a furnace takes any ore it smelts, plates
@@ -419,6 +456,9 @@ class BuildTest(unittest.TestCase):
                 for n, r in design.read_all(self.out, "main").items()}
 
     def test_the_rider_follows_its_host(self):
+        """SPEC H2: the rider's net file records its host (``rides``), and a build that lays
+        the host again lays the rider again (judged and routed anew), while one that lays the
+        rider alone keeps the host."""
         from fkcore import design
         said = self.build()
         self.assertIn("shared    cu_: rides fe_'s belt", said)
