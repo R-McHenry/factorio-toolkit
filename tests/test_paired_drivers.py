@@ -93,26 +93,31 @@ def lane_mix(flat, r):
 
 
 class PairedDriversTest(unittest.TestCase):
-    def test_makers_on_both_sides_each_onto_its_own_lane(self):
-        flat = flat_of(BOTH_SIDES)
+    """SPEC J1 (every driver reaches every consumer, nothing leaks) and N4 (for a paired belt
+    too): 5.0.1 searches a paired pair with makers as two ids, the left net's tree from the
+    paired port holding both lanes, so each maker's drop lands on its own net's lane."""
+
+    def check(self, src, net):
+        flat = flat_of(src)
         r = routed(flat)
         self.assertEqual(r.failed, {})
-        line = next(ln for ln in r.lines if ln.startswith("routed    th/0/g|th/0/c"))
-        self.assertIn("(th/0/g on the left lane, th/0/c on the right)", line)
-        self.assertIn("from its paired port by the lane search", line)
+        line = next(ln for ln in r.lines if ln.startswith(f"routed    {net}"))
+        left, right = net.split("|")
+        self.assertIn(f"each net's makers onto its own lane ({left} on the left lane, {right} "
+                      "on the right)", line)
+        self.assertNotIn("LANES MIXED", line)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat), flat._port_edges)
         self.assertTrue(all(n.connected for n in rep.nets.values()),
                         [k for k, n in rep.nets.items() if not n.connected])
+        self.assertEqual(rep.leaks, [])
         self.assertEqual(lane_mix(flat, r), [])
 
+    def test_makers_on_both_sides_each_onto_its_own_lane(self):
+        self.check(BOTH_SIDES, "th/0/g|th/0/c")
+
     def test_makers_all_on_one_side_are_not_laid_onto_one_lane(self):
-        flat = flat_of(ONE_SIDE)
-        r = routed(flat)
-        self.assertEqual(r.failed, {})
-        line = next(ln for ln in r.lines if ln.startswith("routed    pk/0/red|pk/0/grn"))
-        self.assertNotIn("a straight belt of both lanes", line)
-        self.assertIn("a straight belt would not keep the lanes", line)
-        self.assertEqual(lane_mix(flat, r), [])
+        # the exp10 bus cell's shape: a straight belt would mix them, so the belt turns
+        self.check(ONE_SIDE, "pk/0/red|pk/0/grn")
 
 
 class StandInTest(unittest.TestCase):

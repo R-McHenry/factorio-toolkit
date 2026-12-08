@@ -1031,7 +1031,7 @@ def _carriers(job, tree_ents, net):
             letter = "c"
         key = f"~{net}/{letter}{count[letter]}"
         count[letter] += 1
-        attrs = {"net": net}
+        attrs = {"net": p.get("owner_net") or net}
         if p.get("belt_to_ground_type"):
             attrs["ug"] = "in" if p["belt_to_ground_type"] == "input" else "out"
         if p.get("config"):                        # 2.1.24: an m2m split's output priority
@@ -1790,6 +1790,45 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
                 + (f": {said}" if said else "") + (", straight" if straight else "") + ")")
         text += "".join(f"; {n}" for n in notes)
         plan, text = tree.entities(net), (f"{direct}, then {text}" if direct else text)
+    if lanejob.kind(v.sub) == "paired" and res is not None and len(res.trees) > 1:
+        # 5.0.1 (exp10): a paired pair searched as two ids, the right net's makers onto the
+        # left net's tree where its right lane holds them: both trees are the paired net's
+        for me2, t2 in sorted(res.trees.items()):
+            if me2 != me:
+                plan = plan + _no_tails(t2, net, ()).entities(net)
+        left, right, _pair = job.parts
+        # a belt whose lanes hold one net alone (a maker's leg before it side-loads onto the
+        # trunk) is that net's: the paired name says which lane holds which, and a leg's
+        # items ride whichever lane its hand gives them
+        names, alone = {lanejob.A_: left.net, lanejob.B_: right.net}, {}
+        for t in res.trees.values():
+            held = {s: {x for x in t.lanes.get(s, ()) if x in names} for s in t.own()}
+            for s in held:
+                ids, at, seen = held[s], s, set()
+                # a tile that holds nothing yet (a leg's head, before its maker's drop) is
+                # what the belt it runs into holds
+                while not ids and at not in seen and at in t.succ:
+                    seen.add(at)
+                    kids = [c for c in ls._children(t.succ[at]) if c in held]
+                    if not kids:
+                        break
+                    at = kids[0]
+                    ids = held[at]
+                if len(ids) == 1:
+                    alone[(s[0], s[1])] = names[next(iter(ids))]
+        maker = {key: part.net for part in (left, right) for key, _r in part.sources}
+        for e in plan:
+            if e.get("name") in ("transport-belt", "underground-belt"):
+                at = alone.get((int(e["x"] // 1), int(e["y"] // 1)))
+                if at is not None:
+                    e["owner_net"] = at        # ``_carriers`` keeps it
+            elif "->" in str(e.get("link", "")):
+                # a maker's hand carries its own net only (onto its leg or the trunk)
+                at = maker.get(str(e["link"]).split("->", 1)[0])
+                if at is not None:
+                    e["owner_net"] = at
+        text += f"; each net's makers onto its own lane ({left.net} on the left lane, " \
+                f"{right.net} on the right)"
     if not asked:
         return plan, text
     # a wide net or a pin laid on any lane: its carriers, as a plain net's are written
@@ -2318,12 +2357,20 @@ def _lanes_asked(cat, job, kind, ents, blocked, spans, box, limit, allow, soft, 
     soft = unitroute.unblocked(soft, blocked)
     sctx = ctx.softened(soft)
     got, how, why = None, "", ""
+    best = None
     for straight in ((True, False) if kind == "paired" else (False,)):
         got, how = _lane_job(cat, job, blocked, spans, box, limit, straight=straight, ents=ents,
                              allow=allow, relax=relax, ctx=sctx)
-        if got is not None:
+        if got is not None and "LANES MIXED" not in how:
+            best = (got, how, straight)
             break
+        if got is not None and best is None:
+            # 5.0.1 (exp10): a straight run that mixes the lanes is kept only where no turning
+            # one keeps them
+            best = (got, how, straight)
         why = why or how
+    if best is not None:
+        got, how, straight = best
     if kind != "paired":
         return got, how
     if got is None:
@@ -2333,7 +2380,8 @@ def _lanes_asked(cat, job, kind, ents, blocked, spans, box, limit, allow, soft, 
         return None, "a tapped belt's last tile points into another net's belt"
     for e in laid:
         if e.name not in _BELT_NAMES:
-            e.attrs["net"] = fkpmod.hand_net(net)
+            # (a maker's hand of a pair searched as two ids is its own net's, ``_lane_job``)
+            e.attrs["net"] = fkpmod.hand_net(e.attrs.get("net") or net)
     return laid, (f"{how}, both lanes (paired at its port)" if straight else
                   f"{how}; both lanes on one belt from its paired port")
 
