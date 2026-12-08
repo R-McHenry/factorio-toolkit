@@ -82,6 +82,24 @@ class RingTest(unittest.TestCase):
         r = tp.solve(lg, supply={("s/b3", "L"): {PLATE: 10}}, machines=mach, budget=-1)
         self.assertEqual(r.outer, 1)
 
+    def test_the_budget_is_work_not_the_clock(self):
+        """SPEC U4, U5: the coupling's budget counts work units (node visits of the item
+        solves), never the clock: a clock that jumps an hour a read changes nothing, and a budget
+        of a few units stops it unsettled at the same round every time."""
+        from unittest import mock
+        lg = lanes.build(ring_layout(), CAT)
+        mach = {("c/c0", ""): tp.Machine({PLATE: 1.0}, {})}
+        sup = {("s/b3", "L"): {PLATE: 10}}
+        base = tp.solve(lg, supply=sup, machines=mach)
+        clock = iter(range(0, 10 ** 9, 3600))
+        with mock.patch("time.monotonic", lambda: next(clock)), \
+                mock.patch("time.time", lambda: next(clock)):
+            fast = tp.solve(lg, supply=sup, machines=mach)
+        self.assertEqual((fast.outer, fast.settled, fast.util), (base.outer, base.settled,
+                                                                 base.util))
+        cut = [tp.solve(lg, supply=sup, machines=mach, budget=1) for _ in range(3)]
+        self.assertEqual({(r.outer, r.settled) for r in cut}, {(1, cut[0].settled)})
+
 
 class LayoutHistoryTest(unittest.TestCase):
     def setUp(self):
