@@ -4174,7 +4174,7 @@ part (the key as before); far row "last", no "sizing" part and the only hand-opt
   3.8 s.
 
 **Left, and why.** `ExtremesTest.test_further_past_it_the_machines_hands_meet_the_flow` at 15/s
-(rate 0.3): 12.86/s where 261ae99's parent of f652a77 met it (15.26: 8 plain + 4 long near + 3
+(rate 0.3): 12.86/s where d89ffea (f652a77's parent) met it (15.26: 8 plain + 4 long near + 3
 long far). 12/s still passes. Laid in order or negotiated the result is the same 12.86, so this
 is not the negotiation's comparison. The landfill net's long hand (target 3) now stands on the
 east side, towards its chest, with its belt out along y=11; a set that carries 15/s needs long
