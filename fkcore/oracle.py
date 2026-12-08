@@ -111,6 +111,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import NamedTuple
@@ -118,7 +119,7 @@ from typing import NamedTuple
 from . import codec, link
 from . import fkp as fkpmod
 
-__all__ = ["Oracle", "Placement", "End", "Row", "Measurement", "OracleError", "EXE", "SURFACE",
+__all__ = ["pool", "Oracle", "Placement", "End", "Row", "Measurement", "OracleError", "EXE", "SURFACE",
            "FORCE", "CHUNK"]
 
 EXE = os.environ.get("FK_LAPTOP_FACTORIO",
@@ -267,10 +268,48 @@ class Placement:
         return self.ends[name]
 
 
+_PORTS_LOCK = threading.Lock()
+_PORTS_GIVEN = set()            # ports handed to oracles of this process (never twice)
+
+
 def _free_port(kind=socket.SOCK_STREAM):
-    with socket.socket(socket.AF_INET, kind) as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+    """A port the OS has free now and no other oracle of this process was given. (Another
+    process can still take it before the game binds it: the boot then fails and is retried.)"""
+    with _PORTS_LOCK:
+        for _ in range(50):
+            with socket.socket(socket.AF_INET, kind) as s:
+                s.bind(("127.0.0.1", 0))
+                port = s.getsockname()[1]
+            if port not in _PORTS_GIVEN:
+                _PORTS_GIVEN.add(port)
+                return port
+    raise OracleError("no free port")
+
+
+def pool(fn, items, n=4):
+    """Run ``fn(item)`` for every item, ``n`` at a time, each in its own thread; -> the results
+    in ``items``' order, an item whose call raised giving the exception instead (one failure
+    never stops the rest). ``fn`` opens its own ``Oracle`` (its own temp folder, ports, game
+    process, RCON connection): oracles share nothing but the read-only catalog, and each kills
+    only its own game. Threads, not processes: an oracle spends its time waiting on its game
+    (each 2.1.26 headless game is one process, about one core), so the GIL is no limit, and no
+    second Python process (or console window) is started.
+
+        def one(name):
+            with oracle.Oracle(name=name) as o:
+                p = o.place(layout_of(name)); o.feed(p)
+                return o.measure(p, 3600, warm="settle")
+        results = oracle.pool(one, names, n=4)
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    def safe(item):
+        try:
+            return fn(item)
+        except BaseException as exc:            # noqa: BLE001 - returned, not lost
+            return exc
+    with ThreadPoolExecutor(max_workers=max(1, int(n)), thread_name_prefix="oracle") as ex:
+        return list(ex.map(safe, items))
 
 
 def _install_dir(exe):
@@ -349,6 +388,16 @@ class Oracle:
             fh.write(secrets.token_hex(12))
 
     def __enter__(self):
+        for attempt in range(3):
+            try:
+                return self._enter()
+            except OracleError as exc:
+                # another process may have bound a port between our pick and the game's
+                if attempt == 2 or "exited" not in str(exc):
+                    raise
+        raise OracleError("unreachable")
+
+    def _enter(self):
         t0 = time.time()
         self._files()
         with open(self.pw_file, encoding="utf-8") as fh:

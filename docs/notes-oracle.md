@@ -381,6 +381,43 @@ figure, now shown as `-`.)
 Elements appear only for ends that differ, nearest first. Differs: beyond 5% (`--tol`) and one
 item over the window.
 
+## Oracles in parallel; the smelter stacks (twelfth round, 12-08)
+
+- **What could limit several oracles at once**, checked:
+  - folders: each oracle has its own `mkdtemp` folder (config, write-data, scenario copy,
+    mod-list, log), so there are no shared paths, no shared lock files and nothing written in
+    the install;
+  - ports: random free ports were picked by binding port 0 and letting go, so two oracles of
+    one process could in principle draw the same one. Now a process-wide registry never hands a
+    port out twice; a port another process takes between the pick and the game's bind makes
+    the game exit, and the boot is retried (3 times) with new ports;
+  - environment: nothing process-wide is set (`LaptopServer`'s `FK_SCRIPT_OUTPUT` is not used);
+  - CPU: one 2.1.26 headless game is one process, about one core while it runs ticks; this
+    laptop has 20 logical cores.
+- **`oracle.pool(fn, items, n=4)`**: runs `fn(item)` n at a time in threads, each `fn` opening
+  its own Oracle; results in order, an exception returned in place of a result. Threads, not
+  processes: an oracle mostly waits on its game, and no second Python (or console window) is
+  started. Every game is started with `CREATE_NO_WINDOW` and each oracle kills only its own.
+- `tools/oracle_pool_bench.py`: the twelve entries that are not bays, chains or mods (nine
+  hourglass cases, two balancers, smelter-stack), each as the corpus admits it, settled with
+  60 s windows: **serial 203 s, four at once 64 s** (3.2 times). Every entry gave the same
+  windows and the same consumer count at ask both ways (8to8 7 windows, 32to32 21,
+  smelter-stack 23; 16to16 14/16 at ask, 24to24 23/24, 32to16 15/16, 32to32 31/32). The bench's
+  smelter-stack line reads 0/0 consumers: its rows did not meet asks.json's names in the bench's
+  own count (not looked into).
+- Other processes' oracle folders were in `%TEMP%` while this ran (the corpus agent's
+  `fk-oracle-corpus-*`, and `fk-oracle-hands-*` / `-layouts-*` from a test run): left alone.
+- **The smelter stacks** (`tools/measure_lanes_oracle.py stack`): measure_lanes' `t_stack` as a
+  layout (Rory's unit from `games/v2-bench/smelter-stack-ghosts.json`, bands repeated, his
+  medium poles), ore supplied free at every unit's ore belt, plates taken at every plate belt,
+  coal from the east, settled; hands 1, 2 min 24 s for the three:
+  - 1 unit x 13 bands, coal on a full belt: 14.989 plates/s (52 furnaces could make 16.25; the
+    yellow plate belt carries 15);
+  - 2 x 12, coal on a full belt: 15.0 and 15.0;
+  - 3 x 12, coal from one fast inserter: 9.828, 9.817 and 15.0 (144 furnaces need 3.24 coal/s;
+    one fast inserter puts 2.5 a second on a belt (rates above); the unit nearest the coal is
+    full).
+
 ## End names (B18)
 
 | End | Name | Role |
