@@ -1263,7 +1263,7 @@ def _sizing(flat, cat, *, ctx, of_mall=False):
     put = lanesmod.inserter_rate(best, hsize, bsize, onto_belt=True, cat=cat)
     if not take or not put:
         return {}, 0.0
-    model = routedmod.sizing_model(flat)
+    model = routedmod.sizing_model(flat, ctx.model)
     if of_mall:
         # what the design's own model runs a mall's makers at (the judge's asks,
         # ``routed.required``), not the unbounded solve hands are sized by: sized at full
@@ -1378,7 +1378,7 @@ def _mall_makers(flat, cat=None):
     return mall
 
 
-def _thru(flat, cat):
+def _thru(flat, cat, model=None):
     """``RouteCtx.thru``: {net: items/s} what the sealed units' ports bring into a belt net
     as the design asks (``routed.port_flows``), for the nets a machine drives too (a stack
     cell's through belt: ``net p: p_in, plant -> p_out``). {} for a design with no such net."""
@@ -1392,7 +1392,7 @@ def _thru(flat, cat):
         if not keys or len(keys) == len(net.drivers):
             continue
         if flows is None:
-            flows = routedmod.port_flows(flat, routedmod.sizing_model(flat))
+            flows = routedmod.port_flows(flat, routedmod.sizing_model(flat, model))
         total = sum(flows.get(ki, 0.0) for ki in keys)
         if 0 < total < INF_RATE:
             out[name] = total
@@ -4487,12 +4487,16 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     # the design's sizing and the force's inserter vectors: set once, before any search (the
     # context is this build's own, made by ``route_layout``)
     ctx.arms = armsmod.of()
-    ctx.need, ctx.hand_rate = _sizing(flat, cat, ctx=ctx)
     from . import rates as ratesmod
+    # (the design's rate model first: the sizing's unbounded solve is laid over it, and kept
+    # with it, ``routed.sizing_model``. Each step solved the design again, and the sizing
+    # model's cache, keyed by the model, missed every time: six solves of the rate model a
+    # build where two are its whole answer, 30 of z2_35's 34 s; review, empirical[5])
     ctx.model = ratesmod.solve(flat)
+    ctx.need, ctx.hand_rate = _sizing(flat, cat, ctx=ctx)
     ctx.ask = _sizing(flat, cat, ctx=ctx, of_mall=True)[0]
     ctx.over = _over_asks(flat, cat, ctx.model)
-    ctx.thru = _thru(flat, cat)
+    ctx.thru = _thru(flat, cat, ctx.model)
     js = jobs(flat, lay, cat, ctx=ctx)
     flat._port_edges = port_edges(flat, lay, cat)   # 2.0.48: a port is an edge of its frame
     for name, job in js.items():                      # 2.0.49: a stack cell's nets go straight first

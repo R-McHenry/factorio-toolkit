@@ -106,6 +106,26 @@ class SameSearchOnce(unittest.TestCase):
         self.assertNotEqual(g.key, st.ground("b", ["a", "b", "c"]).key)
 
 
+class RateModelOnce(unittest.TestCase):
+    """A build solves the design's rate model once and the sizing's unbounded model once
+    (each step solved it again, six solves a build: 30 of z2_35's 34 s)."""
+
+    def test_two_solves(self):
+        from fkcore import rates
+        cat = Catalog.load()
+        f = lang.parse(GREEN_CELL, "g.fk")
+        flat = elaborate(f, dict(f.modules), cat, "g")
+        lay, _n = expand.expand_factory(flat, cat)
+        real, calls = rates.solve, []
+
+        def solve(flat_, *a, **kw):
+            calls.append(bool(kw.get("unbounded")))
+            return real(flat_, *a, **kw)
+        with mock.patch.object(rates, "solve", solve):
+            route.route_layout(flat, lay, cat)
+        self.assertEqual(sorted(calls), [False, True])
+
+
 class OneRoundWhenInOrder(unittest.TestCase):
     """A tree whose states are walked each after what feeds it propagates in one round: the
     round that only confirmed it is not run."""
