@@ -1,7 +1,13 @@
 """fkcore.stage: the lead's staged plan, ``fk stage`` (2.0).
 
-    python -m fkcore stage GAME_DIR list | horizon | check [N] | next [--apply] | done [N]
-                                    | rebase | edit N | insert TITLE | drop N | reorder N
+    python -m fkcore stage GAME_DIR list | horizon | check [N] | build | next [--apply]
+                                    | done [N] | rebase | edit N | insert TITLE | drop N
+                                    | reorder N
+
+SPEC B4: the plan is also a staged build. ``staged(plan)`` builds every planned stage in
+its folder, in order, and returns the ordered series of stage layouts (``StageLayout``); ``fk
+stage build`` says them. Each build is a script (``fkcore.script``, the stage's ``.fkb`` read
+into calls) that reads no game.
 
 Rory (2026-10-21/22, assessment-20261021/PLAN-AHEAD.md): the lead player should not stay in the
 present the way workers do. Rather than wait for a worker or a process to finish, it designs and
@@ -56,7 +62,8 @@ import tempfile
 import time
 from dataclasses import dataclass, field
 
-__all__ = ["Plan", "Stage", "StageError", "main", "measure_flats", "horizon_text"]
+__all__ = ["Plan", "Stage", "StageError", "StageLayout", "main", "measure_flats", "horizon_text",
+           "build_folder", "staged"]
 
 #: what a stage holds: the plan is source only (PLAN-AHEAD.md)
 SOURCE = (".fk", ".surface", ".fkb")
@@ -653,6 +660,110 @@ def _script(folder):
     return os.path.join(folder, found[0])
 
 
+def build_folder(folder, cat, to=None):
+    """One silent build of a game codebase in ``folder`` (a stage's folder), up to the step
+    ``to``: its ``.fkb`` read into calls and run as a script (``fkcore.script``), with no game
+    (the game lines say they are left out, and no link is opened). -> (exit code, Ctx)."""
+    from . import script as scriptmod
+    with _no_link():
+        return scriptmod.run_fkb(_script(folder), cat, echo=lambda _line: None, game=False,
+                                 to=to)
+
+
+def _design_end(folder):
+    """The last step a stage's check runs, as ``--to`` names it: ``report_checks``, else the
+    step before the first that reads a game or writes the layout."""
+    from . import flow
+    script = _script(folder)
+    with open(script, encoding="utf-8") as fh:
+        names = [ln.cmd for ln in flow.parse(fh.read(), script)]
+    game_steps = [i for i, n in enumerate(names) if n in ("diff", "apply", "write_layout")]
+    last = names.index("report_checks") if "report_checks" in names else \
+        (game_steps[0] - 1 if game_steps else len(names) - 1)
+    if last < 0:
+        raise StageError(f"{os.path.basename(script)} has no design step before the game's")
+    return names[last] + (f":{names[:last + 1].count(names[last])}"
+                          if names.count(names[last]) > 1 else "")
+
+
+@dataclass
+class StageLayout:
+    """One stage of a staged build (SPEC B4): the layout that stage's source lays.
+
+    ``n``, ``title``: the stage's. ``folder``: its folder (``stages\\N``). ``code``: its build's
+    exit code (0 ran to its end, 1 stopped by a finding, 2 the build could not run: ``error``
+    says why). ``layouts``: {factory: ``fkp.Layout``}; ``surface_layout``: the surface's own.
+    ``layout``: where the layout stands written, the floorplan step's checkpoint
+    (``<folder>/out/floorplan``), to read; None when the build did not reach its floorplan.
+    ``fk apply`` refuses a stage's folder (the record of what was pasted is game\\'s): a stage
+    is applied by ``fk stage next --apply`` (its source into game\\), then ``fk build`` there. ``checks``: the build's findings, [(step, Check)]."""
+    n: int
+    title: str
+    folder: str
+    code: int = 0
+    layouts: dict = field(default_factory=dict)
+    surface_layout: object = None
+    layout: str | None = None
+    checks: list = field(default_factory=list)
+    error: str | None = None
+
+
+def staged(p, only=None, out=None):
+    """The staged build (SPEC B4): every planned stage of ``p`` built in its folder, in the
+    plan's order. -> [StageLayout], the first stage first. ``only``: stage numbers, to build
+    those alone (still in the plan's order). ``out``: a callable told each folder's notes.
+
+    Each stage is the build ``fk stage check N`` runs (``build_folder`` up to ``_design_end``):
+    the stage's source as the plan has it, with any unsaved edits in its folder, routed on what
+    its folder holds. Nothing is pasted and no game is read; the player applies each stage in
+    turn (``fk stage next --apply``, then ``fk build``)."""
+    p.ensure()
+    got = []
+    for st in p.stages():
+        if only is not None and st.n not in only:
+            continue
+        with p.lock():
+            notes = p.sync_folder(st)
+        for note in notes if out else ():
+            out(note)
+        path = p.folder(st.n)
+        one = StageLayout(st.n, st.title, path)
+        try:
+            one.code, ctx = build_folder(path, p.cat(), _design_end(path))
+        except Exception as exc:          # noqa: BLE001 - one stage's failure is that stage's
+            one.code, one.error = 2, f"{type(exc).__name__}: {exc}"
+            got.append(one)
+            continue
+        one.layouts, one.surface_layout, one.checks = dict(ctx.layouts), ctx.surface_lay, ctx.checks
+        plan = os.path.join(path, OUT, "floorplan")
+        if ctx.composed is not None and os.path.isdir(plan):
+            one.layout = plan
+        got.append(one)
+    return got
+
+
+def cmd_build(p, a, out):
+    """``fk stage build``: the staged build, one line a stage."""
+    got = staged(p, out=out)
+    if not got:
+        out("nothing planned: fk stage insert TITLE starts the plan")
+        return 0
+    for one in got:
+        if one.error:
+            out(f"stage {one.n} {one.title}: the build stopped: {one.error}")
+            continue
+        n = sum(len(lay.entities) for lay in one.layouts.values())
+        codes = {}
+        for _step, c in one.checks:
+            codes[c.code] = codes.get(c.code, 0) + 1
+        out(f"stage {one.n} {one.title}: {n} entities in {len(one.layouts)} factories"
+            + (", stopped by a finding" if one.code else "") + "; check lines: "
+            + (", ".join(f"{k} {v}" for k, v in sorted(codes.items())) or "none")
+            + (f"; its layout: stages\\{one.n}\\{OUT}\\floorplan" if one.layout
+               else "; no layout (the build did not reach floorplan)"))
+    return 0            # checks warn, never gate: a stage's findings are its line
+
+
 def measure_folder(folder, cat):
     """measure_flats of a game codebase's source: its build script's source steps, up to size."""
     from . import flow
@@ -662,8 +773,7 @@ def measure_folder(folder, cat):
         with open(script, encoding="utf-8") as fh:
             names = [ln.cmd for ln in flow.parse(fh.read(), script)]
         to = "size" if "size" in names else "elaborate"
-        with _no_link():
-            _code, ctx = flow.run(script, None, to, cat, echo=lambda _line: None)
+        _code, ctx = build_folder(folder, cat, to)
     except (StageError, flow.FlowError, surfacemod.SurfaceError, OSError, ValueError) as exc:
         return {"plates": 0.0, "spm": {}, "made": {}, "errors": [str(exc)]}
     except Exception as exc:              # noqa: BLE001 - a measure is a report, never a crash
@@ -1130,7 +1240,6 @@ def merge_file(ours, base, theirs, label):
 def cmd_check(p, a, out):
     """Stage N built in its folder through report_checks, never touching the world: the check
     lines, its rates against what came before, and what it adds to build."""
-    from . import flow
     from .elaborate import ADVICE
     p.ensure()
     stages = p.stages()
@@ -1152,23 +1261,13 @@ def cmd_check(p, a, out):
     if os.path.exists(force):
         os.makedirs(os.path.join(path, OUT), exist_ok=True)
         shutil.copy(force, os.path.join(path, OUT, "force.json"))
-    script = _script(path)
-    with open(script, encoding="utf-8") as fh:
-        names = [ln.cmd for ln in flow.parse(fh.read(), script)]
-    game_steps = [i for i, n in enumerate(names) if n in ("diff", "apply", "write_layout")]
-    last = names.index("report_checks") if "report_checks" in names else \
-        (game_steps[0] - 1 if game_steps else len(names) - 1)
-    if last < 0:
-        raise StageError(f"{os.path.basename(script)} has no design step before the game's")
-    to = names[last] + (f":{names[:last + 1].count(names[last])}"
-                        if names.count(names[last]) > 1 else "")
+    to = _design_end(path)
     t0 = time.time()
-    with _no_link():
-        try:
-            code, ctx = flow.run(script, None, to, p.cat(), echo=lambda _line: None)
-        except Exception as exc:          # noqa: BLE001 - a report, not a crash
-            out(f"  the build stopped: {type(exc).__name__}: {exc}")
-            return 1
+    try:
+        code, ctx = build_folder(path, p.cat(), to)
+    except Exception as exc:          # noqa: BLE001 - a report, not a crash
+        out(f"  the build stopped: {type(exc).__name__}: {exc}")
+        return 1
     codes = {}
     for _step, c in ctx.checks:
         codes[c.code] = codes.get(c.code, 0) + 1
@@ -1359,6 +1458,8 @@ def main(game, argv):
     c.add_argument("n", type=int, nargs="?", help="the stage (default: the next one)")
     c.add_argument("--render", nargs="?", const="auto", metavar="X0,Y0,X1,Y1",
                    help="print the design as laid out: the area, else the plots it changes")
+    sub.add_parser("build", help="the staged build: every planned stage built in its "
+                   "folder, in order; one line a stage and where its layout stands")
     nx = sub.add_parser("next", help="the next stage's spec and the diff a worker builds")
     nx.add_argument("--apply", action="store_true", help="put its changes into game\\")
     d = sub.add_parser("done", help="game\\ as it stands becomes main, with stage N done; the "
@@ -1409,6 +1510,8 @@ def main(game, argv):
             return cmd_horizon(p, out)
         if a.verb == "check":
             return cmd_check(p, a, out)
+        if a.verb == "build":
+            return cmd_build(p, a, out)
         if a.verb == "next":
             return cmd_next(p, a, out)
         with p.lock():

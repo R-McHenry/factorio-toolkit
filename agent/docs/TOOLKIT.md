@@ -29,7 +29,7 @@ The build and its steps:
 
 | command | example | chapter |
 |---|---|---|
-| `fk build [--to STEP] [--from STEP] [--with 'STEP OPTS'] [--reroute NET] [--fresh] [--confirm] [--yes] [--wait]` | `fk build --to report_checks`: the build script in the background (`game\out\build.log`), design only up to that step; `fk build` pastes | 1 |
+| `fk build [--to STEP] [--from STEP] [--with 'STEP OPTS'] [--reroute NET] [--fresh] [--confirm] [--yes] [--wait] [--stop]` | `fk build --to report_checks`: the build script in the background (`game\out\build.log`), design only up to that step; `fk build` pastes; `fk build --stop` asks the running build to stop | 1 |
 | `fk status [NET]` | `fk status`: the nets as the router left them, the unrouted with reasons, the compiled store, the log's last lines | 11 |
 | `fk route NET[,NET] [--with ...]` | `fk route coal`: lay those nets again now, every other route kept; nothing pasted. `fk route --try X,Y X,Y`: how a belt would go from tile A to B | 11 |
 | `fk place`, `fk report KIND` | `fk report checks`: one step of the script alone | |
@@ -106,7 +106,12 @@ first: run it again, or add `--sure`. The run has 30 minutes of waiting in all
 
 `fk build` runs the steps of `game\nauvis.build.fkb` in order, in the background: it returns at
 once and writes one line per step to `game\out\build.log` (its last line `fk build: done, exit
-N`). One build at a time in a run: a second waits for the first. Each step writes
+N`), and one line per step and per net the router reaches to `game\out\build.progress`. `fk
+status` says where the build is, and `fk build --stop` asks it to stop: it does before its next
+step, or its next net in the route step (exit 3), and the nets routed until then are kept for the
+next build. The build itself reads no game: every step but `diff`, `apply` and the live
+`report_bom` runs first and writes the layout, and those three then run on the written layout,
+in the script's order. One build at a time in a run: a second waits for the first. Each step writes
 `game\out\<step>.txt`; the ones to read are `report_checks.txt`, `route.txt`, `size.txt`,
 `cover_power.txt`, `diff.txt`, `report_bom.txt` and `apply.txt`. `fk build --to report_checks` is
 design only (START.md walks it); `fk build --to diff` is a dry run against the world, nothing

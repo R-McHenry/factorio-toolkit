@@ -128,6 +128,10 @@ class Ctx:
     compiled: str | None = None                      # the compiled-module store (PLAN-3.0 §4)
     fresh: bool = False                              # fk build --fresh: nothing read of before
     renames: dict = field(default_factory=dict)      # factory -> {old path: new path} (R1)
+    watch: object = None                             # the build's watch (fkcore.background), or None
+    game_off: bool = False                           # the game steps are left to fk diff / fk apply
+    net_items: dict | None = None                    # {<factory>/<net>: items} given (fkcore.togame)
+    terrain_name: str | None = None                  # the terrain file read_terrain read, by name
 
     def model(self, factory):
         """The nominal rate model of ``flats[factory]``, solved once per flat (2.1.27: hands, tier
@@ -226,6 +230,7 @@ def _hands(ctx, o):
 
 _FORCE_FILE = "force.json"                           # in out/: the force's hands, by diff
 _STAMP_FILE = "source.json"             # in out/<step>/: the source its checkpoint was laid from
+LAYOUT_FILE = "layout.json"             # in out/: the build that wrote the layout (fkcore.togame)
 _LAID_FILE = "layout-source.json"       # in out/: the source write_layout's .fkp files came from
 #: the source files of a game codebase (beside the build script): what a layout is laid from.
 #: The build script itself counts by its lines up to each step; the .fkp files are its output.
@@ -427,6 +432,7 @@ def s_read_terrain(ctx, args):
     if got.terrain is not None:
         ctx.ground = got.terrain
         ctx.terrain = set(got.blocked)
+        ctx.terrain_name = (o.get("_") or ["none"])[0]
     return got.lines, got.checks
 
 
@@ -2138,11 +2144,22 @@ def s_write_layout(ctx, args):
     with open(os.path.join(ctx.out, _LAID_FILE), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"files": ctx.source}, fh, indent=0, sort_keys=True)
         fh.write("\n")
+    # SPEC B3: what fk diff and fk apply need to know of the build that wrote the layout
+    with open(os.path.join(ctx.out, LAYOUT_FILE), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"script": os.path.basename(ctx.script), "terrain": ctx.terrain_name,
+                   "surface": ctx.surface.name if ctx.surface is not None else None,
+                   "files": sorted(os.path.basename(f[0]) for f in got.files)}, fh,
+                  indent=0, sort_keys=True)
+        fh.write("\n")
     return lines + got.lines, got.checks
 
 
 def _link(ctx):
     """The game link, opened on first use; None (``ctx.link_error`` says why) without one."""
+    if ctx.game_off:
+        # SPEC B2: a build reads no game, whatever FK_LINK says and whatever link it was lent
+        ctx.link_error = ctx.link_error or "a build reads no game: fk diff and fk apply do"
+        return None
     if ctx.link is None and ctx.link_error is None:
         from . import link
         ctx.link, ctx.link_error = link.open_from_env()
@@ -2165,6 +2182,8 @@ def _scope(ctx, o):
 
 
 def _net_items(ctx):
+    if ctx.net_items is not None:
+        return ctx.net_items
     return {f"{factory}/{n}": list(net.items) for factory, flat in ctx.flats.items()
             for n, net in flat.nets.items()}
 
@@ -2534,7 +2553,7 @@ def with_options(lines, extra):
 
 
 def run(script, frm=None, to=None, cat=None, echo=print, link=None, extra=None,
-        compiled=None, fresh=False) -> tuple:
+        compiled=None, fresh=False, watch=None, game=True) -> tuple:
     """Run ``script`` (a .fkb path). -> (exit code, Ctx). 0 = ran to the end (or to ``to``), 1 =
     stopped by a stop_on check, 2 = malformed script or source. ``link``: an open game link the
     steps use instead of opening their own (``fkcore.lab``, 2.0.3), and the caller closes.
@@ -2544,6 +2563,10 @@ def run(script, frm=None, to=None, cat=None, echo=print, link=None, extra=None,
     (the committed .fkp, the last route step's nets, the failure memo, the compiled store), so a
     module is tested as if from a clean slate: the route is path-dependent, and a module that
     routed on top of its own last routes could fail built anew (the bootstrap's Oil2).
+
+    ``watch``: the build's watch (``fkcore.background.Watch``): told before and after every
+    step, and a stop it takes ends the build with ``STOPPED`` (3). ``game=False``: the steps
+    that read or write a game say they are left to ``fk diff`` and ``fk apply`` (SPEC B2).
 
     2.1.19: the whole build reads the source as it began (``fkcore.snapshot``). A file edited
     while it runs is left for the next build, and the build says which ones were."""
@@ -2555,7 +2578,7 @@ def run(script, frm=None, to=None, cat=None, echo=print, link=None, extra=None,
     saved_avail = availmod._snapshot
     with snapshot.held() as snap:
         try:
-            return _run(script, frm, to, cat, echo, link, extra, compiled, fresh)
+            return _run(script, frm, to, cat, echo, link, extra, compiled, fresh, watch, game)
         finally:
             availmod._snapshot = saved_avail
             moved = snapshot.changed(snap)
@@ -2566,7 +2589,8 @@ def run(script, frm=None, to=None, cat=None, echo=print, link=None, extra=None,
                      "build began; build again to lay the new source")
 
 
-def _run(script, frm, to, cat, echo, link, extra, compiled=None, fresh=False):
+def _run(script, frm, to, cat, echo, link, extra, compiled=None, fresh=False, watch=None,
+         game=True):
     root = os.path.dirname(os.path.abspath(script))
     with open(script, encoding="utf-8") as fh:
         lines = with_options(parse(fh.read(), script), extra)
@@ -2574,6 +2598,7 @@ def _run(script, frm, to, cat, echo, link, extra, compiled=None, fresh=False):
     ctx.compiled = compiled
     ctx.fresh = bool(fresh)
     ctx.echo = echo
+    ctx.watch, ctx.game_off = watch, not game
     availmod.use(root)          # what the game can build, as the host last read it (out/avail.json)
     if link is not None:
         ctx.link, ctx.link_lent = link, True
@@ -2634,6 +2659,10 @@ def _run(script, frm, to, cat, echo, link, extra, compiled=None, fresh=False):
         timings.close()
 
 
+#: the exit code of a build stopped on request (``StopRequest``): 0 ran, 1 a stop_on finding, 2 a
+#: malformed script or source
+STOPPED = 3
+
 #: a step this slow (s) says its time on its summary line
 SLOW_STEP = 10.0
 
@@ -2668,8 +2697,12 @@ def _one(ctx, script, ln, upto, label, written, timings, began, notes=(), where=
     what stands in the summary's brackets. ``where``: how the report's first line names the
     step's place (a script line by default). -> (the step's findings, the ones that stop the
     build). Shared by ``_steps`` and ``fkcore.script``."""
+    if ctx.watch is not None:
+        ctx.watch.before(ln, label)             # a stop asked for is taken here: StopRequest
     t0 = time.monotonic()
-    if ln.later:
+    if ctx.game_off and game_line(ln):
+        report, checks = [_left_to_game(ln)], []
+    elif ln.later:
         try:
             report, checks = STEPS[ln.cmd](ctx, ln.args)
         except FlowError:
@@ -2706,7 +2739,46 @@ def _one(ctx, script, ln, upto, label, written, timings, began, notes=(), where=
                + (f"  [{took:.0f} s]" if took >= SLOW_STEP else ""))
     ctx.log.append(summary)
     ctx.echo(summary)
+    if ctx.watch is not None:
+        ctx.watch.after(ln, label, summary, took)
     return checks, stops
+
+
+class StopRequest(BaseException):
+    """A stop asked for from outside (``fk build --stop``), taken between two steps or between
+    two nets of the route step. Not an ``Exception``: no step's own handler takes it."""
+
+
+#: SPEC B2, B3: the steps that read or write a game. ``fk diff`` and ``fk apply`` run them
+GAME_STEPS = ("diff", "apply")
+
+
+def game_line(ln):
+    """Whether a script line reads or writes a game: ``diff``, ``apply`` and the live
+    ``report_bom`` (``--stock live``)."""
+    return ln.cmd in GAME_STEPS or (ln.cmd == "report_bom"
+                                    and _opts(ln.args, stock="none")["stock"] == "live")
+
+
+def _left_to_game(ln):
+    cmd = "apply" if ln.cmd == "apply" else "diff"
+    return (f"{ln.text.split()[0]}: not part of the build (it reads no game and writes none); "
+            f"fk {cmd} runs it on the written layout")
+
+
+def stop_requested(ctx, script, ln, rest, written, why):
+    """A stop request taken at ``ln``: said; ``ln`` (when it wrote no report) and the steps of
+    ``rest`` say they did not run."""
+    said = f"stopped on request at line {ln.n} ({ln.cmd}): {why}"
+    ctx.echo(said)
+    for later in [ln] + list(rest):
+        if later.cmd in written:
+            continue
+        with open(os.path.join(ctx.out, f"{later.cmd}.txt"), "w", encoding="utf-8",
+                  newline="\n") as fh:
+            fh.write(f"# {later.text}   (line {later.n} of {os.path.basename(script)})\n"
+                     f"not run: the build {said}\n")
+        written.add(later.cmd)
 
 
 def _stopped(ctx, script, ln, stops, rest, written):
@@ -2743,8 +2815,13 @@ def _steps(ctx, script, lines, first, last, width, written, notes, timings):
         ln = lines[i]
         if i == pre and ctx.layouts:
             _stock_say(ctx, "before_route")
-        _checks, stops = _one(ctx, script, ln, lines[:i + 1], f"{i + 1:>2}/{width}", written,
-                              timings, began, notes if i == first else ())
+        try:
+            _checks, stops = _one(ctx, script, ln, lines[:i + 1], f"{i + 1:>2}/{width}", written,
+                                  timings, began, notes if i == first else ())
+        except StopRequest as exc:
+            stop_requested(ctx, script, ln, lines[i + 1:last + 1], written, str(exc))
+            _close(ctx)
+            return STOPPED, ctx
         if i == post and ctx.layouts and not stops:
             _stock_say(ctx, "after_cover")
         if stops:

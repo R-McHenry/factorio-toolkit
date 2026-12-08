@@ -161,8 +161,10 @@ class LaptopServer:
         if self.map_gen:
             args += ["--map-gen-settings", self.map_gen]
         self.log = open(os.path.join(self.dir, "server.log"), "w", encoding="utf-8")
+        # no console window: the laptop is a desktop someone works at (CREATE_NO_WINDOW)
+        flags = {"creationflags": 0x08000000} if os.name == "nt" else {}
         self.proc = subprocess.Popen(args, stdout=self.log, stderr=subprocess.STDOUT,
-                                     stdin=subprocess.DEVNULL)
+                                     stdin=subprocess.DEVNULL, **flags)
         os.environ["FK_SCRIPT_OUTPUT"] = os.path.join(self.write, "script-output")
         link.OUT_DIR = os.environ["FK_SCRIPT_OUTPUT"]
         t0 = time.time()
