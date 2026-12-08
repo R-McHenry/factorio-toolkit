@@ -182,8 +182,9 @@ Lines grow from their head, so leave them room. Counts sized to a rate balance a
 `gears = Assembler<recipe=iron-gear-wheel, dnp> @(24, 12)`, `dnp mall1, sci3.packs`, or
 `Stack<..., built=8>`. A DNP piece keeps its place and its routes, so nothing moves round it; it
 is not built and makes, takes and asks for nothing. `out\route.txt`: `dnp N entities laid but not
-built`. A built thing on a DNP piece stays until `fk build --confirm`; `fk look` says
-`dnp-standing`. `fk dnp FILE INST` writes the line (`--off` takes it off).
+built`. It is how a staged build takes something down too: a built thing on a DNP piece is
+ordered out by the next apply, and robots take it up. `fk dnp FILE INST` writes the line (`--off`
+takes it off).
 
 ## Modules
 

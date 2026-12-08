@@ -187,8 +187,8 @@ class ApplyReport:
                        + (f" ({self.dropped} of them the toolkit's own, dropped from the design)"
                           if self.dropped else "") + "; robots build the ghosts")
             if self.dnp_taken:
-                out.append(f"  dnp: {self.dnp_taken} on DNP entities ordered out (their ghosts, "
-                           "and with --confirm what stands)")
+                out.append(f"  dnp: {self.dnp_taken} on DNP entities ordered out (ghosts "
+                           "cancelled, what stands taken up by robots)")
             if self.dnp_kept:
                 out.append(f"  dnp: {self.dnp_kept} built on DNP entities kept standing; "
                            "fk build --confirm takes them up")

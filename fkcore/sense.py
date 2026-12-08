@@ -209,9 +209,11 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
     entities ({``own.at``: ``own.Row``}, ``fkcore.own.load``), or None.
 
     2.0.63, do not populate: a design entity with ``dnp`` is not built. Not there, it is ``dnp``
-    (as designed; counted, not listed). A ghost of it is ``unowned`` (the apply cancels it). Built,
-    it is ``dnp-standing``, kept as it stands; with ``confirm`` (``fk build --confirm``) it is
-    ``unowned`` instead, and the apply takes it up.
+    (as designed; counted, not listed). A ghost of it is ``unowned`` (the apply cancels it).
+    5.0.4 (Rory 12-08: dnp is the staged build's word, and a stage tears down what it doesn't
+    hold): built, it is ``unowned`` too, and the apply orders it out (robots take it up). Only the
+    design's own entity is judged so (its name at its position); ``confirm`` no longer changes it.
+    Before, it stood (``dnp-standing``) until ``fk build --confirm``.
 
     ``placements`` (3.1): the registry's records that are not this design's own
     (``placements.explaining``): what stands inside one is ``placed``; on a design tile it is a
@@ -254,14 +256,10 @@ def sense(surface, live, cat, area, policy, tick=None, net_items=None, own=None,
                     verdicts.append(Verdict("unowned", e.name, e.x, e.y, e.key,
                                             "a ghost of a DNP entity: the apply cancels it",
                                             None, "own", ghost=True))
-                elif confirm:
-                    verdicts.append(Verdict("unowned", e.name, e.x, e.y, e.key,
-                                            "DNP, and --confirm: the apply takes it up",
-                                            t.get("last_user"), "own"))
                 else:
-                    verdicts.append(Verdict("dnp-standing", e.name, e.x, e.y, e.key,
-                                            "DNP in the design, kept as it stands: fk build "
-                                            "--confirm takes it up"))
+                    verdicts.append(Verdict("unowned", e.name, e.x, e.y, e.key,
+                                            "DNP: not in this stage, the apply takes it up",
+                                            t.get("last_user"), "own"))
             if not built:
                 verdicts.append(Verdict("dnp", e.name, e.x, e.y, e.key, "not built, as designed"))
             continue

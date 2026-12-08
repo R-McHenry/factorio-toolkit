@@ -17,6 +17,21 @@ from fkcore import flow, fkp, link, own, rates, sense, size
 from fkcore.catalog import Catalog
 from fkcore.elaborate import ElabError, elaborate_file
 
+
+def setUpModule():
+    # no game answers a read here: a settings read (apply's diff) fails at once instead of
+    # waiting link.FILE_WAIT (180 s since 3.2.1), which made every apply test take minutes
+    from unittest import mock as _mock
+    from fkcore import link as _link
+    global _no_wait
+    _no_wait = _mock.patch.object(_link, "FILE_WAIT", 0.2)
+    _no_wait.start()
+
+
+def tearDownModule():
+    _no_wait.stop()
+
+
 CAT = Catalog.load()
 CELLS = os.path.join(os.path.dirname(__file__), "..", "kickoff", "template", "game", "cells.fk")
 
@@ -270,12 +285,12 @@ class DnpGameTest(unittest.TestCase):
     def verdict(self, rep):
         return next(v for v in rep.verdicts if v.key == self.key)
 
-    def test_standing_it_stays_until_confirm(self):
-        v = self.verdict(self.sense())
-        self.assertEqual(v.verdict, "dnp-standing")
-        self.assertIn("fk build --confirm takes it up", str(v))
-        v = self.verdict(self.sense(confirm=True))
-        self.assertEqual((v.verdict, v.action), ("unowned", "own"))
+    def test_standing_it_is_taken_up(self):
+        """5.0.4 (Rory 12-08): dnp is the staged build's word; what stands on it is torn down."""
+        for confirm in (False, True):
+            v = self.verdict(self.sense(confirm=confirm))
+            self.assertEqual((v.verdict, v.action), ("unowned", "own"))
+            self.assertIn("not in this stage", str(v))
 
     def test_a_ghost_of_it_is_cancelled(self):
         self.thing()["ghost"] = True
@@ -288,7 +303,7 @@ class DnpGameTest(unittest.TestCase):
         self.assertEqual(self.verdict(rep).verdict, "dnp")
         self.assertFalse([line for line in rep.lines()[1:] if self.key in line])
 
-    def test_the_apply_takes_it_up_only_with_confirm(self):
+    def test_the_apply_takes_it_up(self):
         from tests.test_own import FakeRcon, snapshot_of
         from tests.test_sense import NETS, WATCH
         for confirm in (False, True):
@@ -303,8 +318,8 @@ class DnpGameTest(unittest.TestCase):
             self.assertNotIn(self.key, [row["src"] for row in pasted])
             took = (self.e.name, float(self.e.x), float(self.e.y)) in \
                 {(n, float(x), float(y)) for n, x, y in r.ordered}
-            self.assertEqual(took, confirm)
-            self.assertEqual((rep.dnp_kept, rep.dnp_taken), (0, 1) if confirm else (1, 0))
+            self.assertTrue(took)
+            self.assertEqual((rep.dnp_kept, rep.dnp_taken), (0, 1))
 
 
 if __name__ == "__main__":
