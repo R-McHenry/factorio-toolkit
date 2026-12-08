@@ -79,7 +79,10 @@ default one is `fkcore/default_build.py`). "A build as a script" below says what
 
 ### asks(flat, cat) -> AskTable
 
-One factory's table (SPEC A3). Not a step of today's `.fkb` scripts: nothing in a build calls it yet.
+One factory's table (SPEC part 5), worked from the netlist alone. As a script step, `asks` (`b.asks()`)
+works it for every factory, keeps it as `ctx.asks` `{factory: AskTable}` and writes it as
+`out/asks.txt`. The template scripts do not call it yet, and the router and the judge do not read
+it yet: `route._tap_counts` and `routed.sizing_model` still work their own figures.
 
 `AskRow`, one per end, net and item:
 
@@ -90,48 +93,76 @@ One factory's table (SPEC A3). Not a step of today's `.fkb` scripts: nothing in 
 | `kind` | `holder` or `port` |
 | `role` | `driver` or `consumer` |
 | `item` | one item; an end that carries two items on a net has two rows |
-| `rate` | items per second, or None (only with `intermittent` or `basis == "none"`) |
-| `stated` | the designer wrote the figure; false: derived |
-| `intermittent` | the designer marked the end connected and owed no rate. No source syntax writes it yet: false in every row |
+| `rate` | items per second, what the end must be able to carry; None exactly where `intermittent` is true |
+| `own` | the end's own figure before the net capped it; None for an end with no bound of its own, and for an intermittent one. `rate < own` says the other side of the net is the smaller |
+| `stated` | the designer wrote the figure or the word; false: derived |
+| `intermittent` | the end is connected and owed no rate; `basis` says whether the designer wrote it or a policy did |
 | `lane` | `L`, `R`, or None for either: the net's `lane` (`net NAME lane L:`), else a one-lane port's pinned lane |
-| `basis` | where the figure comes from: `stated`, `recipe`, `sole`, `share`, `supply`, `none` (`steps.ASK_BASES`) |
-| `why` | for `basis == "none"`, which case |
+| `basis` | `stated`, `recipe`, `net`; for an intermittent end `intermittent`, `unrated`, `idle` (`steps.ASK_BASES`, `steps.ASK_IDLE`) |
+| `why` | for an intermittent end, which case |
 
 `AskNet(net, supply, demand, total)`: the sums of the driver and consumer rows that have figures and
 the lesser of the two. `AskTable.end(net, end, role, item=None)` finds a row by the end key, or by
 an instance's name where the instance owns one holder on that net in that role (`c3` for `c3/c0`).
 `steps.ASK_TOLERANCE` is 0.99 (SPEC A7): it stands beside the table and no judge has one of its own.
 
+**What the designer writes** (SPEC A5, A6):
+
+- On an end, in the net's line, after the reference and on its line: `net gw: g rate=0.25/s -> a
+  intermittent, c rate=30/min`. The figure is that of each end the reference names (a row of four
+  machines: four ends at that figure). `FlatNet.stated` and `FlatNet.intermittent` hold them, keyed
+  `(role, key, item)`. A rate is above zero; `rate=` and `intermittent` together, or either on a
+  chain's middle piece, is a syntax error.
+- On a port, after its side: `port o : out iron-gear-wheel @e2 rate=0.2/s`: what crosses the
+  boundary, of each item the port carries. It is the figure of both of the port's rows, the one on
+  the net inside the module and the one on the net outside. A figure on the end in the net's line
+  is that row's alone and takes the place of the port's there. Nothing reconciles the two sides.
+- On a chest, a lab or a pump, as before (`Chest<provider, rate=1/s>`).
+
+**Where a figure comes from.**
+
+- `stated`: one of the three above.
+- `recipe`: the machine's need or make of the item at full speed with its modules and beacons, times
+  `duty=` (SPEC A2). The rate model's utilisation is not used: a machine whose supply is short or
+  missing is asked as if it ran.
+- `net`: an end with no bound of its own (a chest or a source with no rate, a port with none). P1:
+  a consumer alone on its net is owed what the net's drivers supply; a source supplies what the
+  net's consumers need. A holder that takes an item on one net and puts it on another with no bound
+  of its own (a port, a Buffer, a bus piece) is a conduit: what it can supply is what its other net
+  supplies it, and what it needs is what its other net needs of it, worked to a fixed point. A port
+  with a net on one side only is a boundary of the factory and has no bound.
+- P1 then caps every end: a consumer's `rate` is the lesser of `own` and the net's supply, a
+  driver's the lesser of `own` and the net's need. There is no split between consumers or between
+  drivers: with two drivers of 1/s and a need of 0.5/s each driver's figure is 0.5/s.
+
+**Owed connection only** (`intermittent` true, `rate` None):
+
+- `intermittent`: the designer wrote the word.
+- `unrated`: a consumer with no figure that shares its net with other consumers (SPEC A9). Found
+  as `unrated-end`.
+- `idle`: nothing to be owed. `duty=0`; or no end across the net is owed a rate; or neither side
+  of the net has a bound (found as `unrated-net`: a source with no rate into a chest with none).
+
+The other ends' figures are worked with an intermittent end not drawing. There is no mall rule
+(Rory 12-07): a mall's chest is a chest, and its links are owed no rate where the designer writes
+`intermittent` on them.
+
 **End names** agree with `fkcore/oracle.py`'s "Ends, and their names" for holder ends and port ends.
 They cannot agree for the oracle's belt ends (`<key>.in`, `<key>.out`, a splitter's halves): those
-are found in a laid-out `.fkp`, and the netlist the table is made from has no such ends. A net whose
-end is an open belt that is not a port has no row for it; a port's row is the only belt end here.
-Decided 2026-12-08: that is as intended. An end is where a net meets a machine, a chest or a module
-port; belt ends are dropped for now.
+are found in a laid-out `.fkp`, and the netlist the table is made from has no such ends. Decided
+2026-12-08: that is as intended. An end is where a net meets a machine, a chest or a module port;
+belt ends are dropped for now.
 
-**Where the figures come from today.** The router's sizing (`route._tap_counts`, read after a route
-as `Routed.sizing["need"]`), worked here an item at a time; `tests/test_steps.py` holds the two
-equal over every example. That is not yet SPEC part 5:
+**Standing.**
 
-- `share`: an unrated chest that shares its net with other consumers gets an equal share by sink
-  count of what reaches the net's sinks (`routed.sizing_model`, `to_sinks / n`). Decided 2026-12-07:
-  this becomes a finding and the end is treated as intermittent. The row is marked and
-  `unrated-end` is found; the figure is still the share.
-- `sole`: an unrated chest alone on its net is owed what reaches the net's sinks.
-- `supply`: a driver with no rate of its own (a source) gets an equal share of what the net
-  delivers.
-- `none`: a fluid end, a mall's link (sized at one hand), a port (a conduit: no rate of its own),
-  an end whose machine has no rate for the item in the model. The decided table has no such state;
-  each of these rows is work the ask track owes.
-- `stated` is known only where the netlist marks it: a chest's `rate=` (a sink's `drain`, a
-  requester's make). `rate=` on a lab or a pump reads as `recipe`. `rate=` on a port is not
-  writable yet.
-- The figures depend on `routed.sizing_model`, a solve cached on the Flat (`flat._sizing`).
 - The table is per factory. A net that crosses plots through the surface has rows in each factory
   at its port and no row that joins them. Decided 2026-12-08: that stands. Each side's port has
   its own figure and the designer matches them or not.
 - The force is outside the contract (decided 2026-12-08): the player gives the numbers, and
   `Force` as a value the caller gives is the whole answer.
+- Over the 35 examples (2026-12-08): 3,173 rows, 2,393 owed a rate; `unrated-end` 144 times and
+  `unrated-net` 221 times. Most are ports of stacked cells with nothing outside them and rows of
+  labs or chests with no rate. No example writes the new words yet.
 
 ### place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement
 
