@@ -768,8 +768,7 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
             most = n0
             break
         if back_order is None:
-            back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
-                          for v in reversed(order)]
+            back_order = _shares_static(lg, order)
         shares = _shares(lg, order, req, req_edge, sup, dem, back_order)
         kept = []
         flow, edge, ate, left, n, res = _solve_all(lg, preps, sup, dem, True, shares, rounds, tol,
@@ -825,6 +824,17 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
                   done, settled, moved, dict(grant))
 
 
+def _shares_static(lg, order):
+    """What ``_shares`` reads of the graph, the same every outer round: [(node, capacity, its one
+    output's node or None, its outputs' nodes)] in reverse topological order, and each node's
+    place in ``order``."""
+    rows = []
+    for v in reversed(order):
+        dsts = tuple(e.dst for e in lg.out.get(v, ()))
+        rows.append((v, lg.nodes[v].cap, dsts[0] if len(dsts) == 1 else None, dsts))
+    return rows, {v: i for i, v in enumerate(order)}
+
+
 def _shares(lg, order, req, req_edge, sup, dem, back_order=None):
     """{node: {item: share of its capacity}} where several items cross a node. Where they meet (a
     node with several inputs, or a source of its own), each gets what the node would admit of the
@@ -832,21 +842,30 @@ def _shares(lg, order, req, req_edge, sup, dem, back_order=None):
     then drops; evenly within a rank) within what the node can pass on: its capacity, or less when
     what lies after it carries less. Down a lane, a node fed by one input keeps the shares of the
     node before it. A limit of this first version: the joint solve of several items is next."""
-    # ``back_order``: [(node, capacity, its outputs' nodes)] in reverse topological order, the
-    # same every outer round (5.0: made once per solve); min written out as a comparison
+    # ``back_order``: ``_shares_static``, the same every outer round (5.0: made once per
+    # solve); min written out as a comparison, and a sum of one output as 0 + it (which
+    # sum([it]) is, to the bit)
     if back_order is None:
-        back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
-                      for v in reversed(order)]
+        back_order = _shares_static(lg, order)
+    rows, at = back_order
     can = {}
     get = can.get
-    for v, c, dsts in back_order:
-        dv = dem.get(v)
-        w = (sum(dv.values()) if dv else 0) + sum([get(x, INF) for x in dsts])
+    dget = dem.get
+    for v, c, one, dsts in rows:
+        dv = dget(v)
+        if one is not None:
+            t = 0 + get(one, INF)
+        elif dsts:
+            t = sum([get(x, INF) for x in dsts])
+        else:
+            t = 0
+        w = (sum(dv.values()) if dv else 0) + t
         can[v] = w if w < c else c
     out = {}
-    for v in order:
-        items = req.get(v, {})
-        if len(items) < 2 or lg.nodes[v].cap == INF:    # a machine: its items don't share
+    # the nodes where several items meet, in topological order (the others are passed over)
+    for v in sorted([v for v, items in req.items() if len(items) >= 2], key=at.__getitem__):
+        items = req[v]
+        if lg.nodes[v].cap == INF:                      # a machine: its items don't share
             continue
         ins = [e for e in lg.inn.get(v, ()) if req_edge.get((e.src, v))]
         up = out.get(ins[0].src) if len(ins) == 1 and not sup.get(v) else None
