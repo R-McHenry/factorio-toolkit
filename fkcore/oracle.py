@@ -711,8 +711,22 @@ rcon.print(helpers.table_to_json(out))
                     math.floor(ld["at"][1] + sgn * d[1] * 0.5))
             e = byfirst.get(half)
             if e is None:
-                p.ports[key] = f"no belt end of the layout at the port's edge {half}"
-                continue
+                # the port's first belt does not run straight out of the edge (a turn: chain-
+                # bluchain's sulfur_in enters from the south onto a belt facing west): stand the
+                # feed on standin.feeds' tiles, the loader along the port's own direction
+                inside = (half[0] + sgn * d[0], half[1] + sgn * d[1])
+                found = self._key_at(p, inside[0] + 0.5, inside[1] + 0.5)
+                row = next((r for r in p.rows if r["src"] == found), None)
+                if row is None or self.cat.entity(row["name"])["type"] not in BELT_TYPES:
+                    what = f"{row['name']} {found}" if row else "nothing"
+                    p.ports[key] = (f"no belt at the port's inside tile {inside} ({what} there)")
+                    continue
+                role = "driver" if ld["type"] == "output" else "consumer"
+                step = (-d[0], -d[1]) if role == "driver" else d
+                e = End(name=key, kind="port", roles={role}, key=found, entity=row["name"],
+                        stand="", nets=_nets(row["attrs"].get("net")), tile=inside, d=d,
+                        feed_tiles=[half, (half[0] + step[0], half[1] + step[1]),
+                                    (half[0] + 2 * step[0], half[1] + 2 * step[1])])
             ends.pop(e.name, None)
             p.alias[e.name] = key
             e.name, e.kind = key, "port"
@@ -1342,20 +1356,24 @@ rcon.print(helpers.table_to_json(out))
                     e.post = {it: have.get(it, 0) - removed.get(it, 0) for it in have}
 
     # -- O5: measure ------------------------------------------------------------------------------
-    def measure(self, p, ticks, asks=None, warm=0, settle_max=None, settle_tol=0.01):
+    def measure(self, p, ticks, asks=None, warm=0, settle_max=None, settle_tol=0.01,
+                settle_n=3):
         """Run ``warm`` ticks, then ``ticks`` ticks counted. -> Measurement of Row(end, item,
         asked, got, connected, intermittent) per measured end of ``p`` and item, got in items/s
         over the counted ticks; ``connected`` (consumer ends) is whether an item of that kind
         arrived in the window, None for a driver. An intermittent sink gets its room for one item
         back at the window's first tick.
 
-        ``warm="settle"``: no guessed warm-up. Windows of ``ticks`` run back to back, and the
-        first window whose every row is within ``settle_tol`` (relative) of the window before it,
-        or within one item over the window, is returned with ``settled=True``; at ``settle_max``
-        ticks (default ten windows, at least an hour of game time) the last window is returned
-        with ``settled=False``. All in ticks, so deterministic. The Measurement records
-        ``windows`` (how many ran), ``start`` (the returned window's first tick) and
-        ``settled``."""
+        ``warm="settle"``: no guessed warm-up. Windows of ``ticks`` run back to back until
+        ``settle_n`` window-to-window steps in a row (default 3: one equal pair can be a plateau
+        while a buffer upstream still fills) find every **settling row** within ``settle_tol``
+        (relative) or one item over the window of the window before; that last window is
+        returned with ``settled=True``. Settling rows are the rows with an ask (consumers and
+        stated drivers), else every chest, belt, port and fluid end's rows; a machine's own rows
+        (crafts a window, which step by whole crafts) never hold it back. At ``settle_max`` ticks
+        (default ten windows, at least an hour of game time) the last window is returned with
+        ``settled=False``. All in ticks, so deterministic. The Measurement records ``windows``
+        (how many ran), ``start`` (the returned window's first tick) and ``settled``."""
         if p.dark:
             raise OracleError(f"{p.name}: {p.dark} powered entities have no power "
                               f"({p.power.get('darks')})")
@@ -1365,11 +1383,16 @@ rcon.print(helpers.table_to_json(out))
         if warm == "settle":
             limit = int(settle_max) if settle_max else max(10 * ticks, 216000)
             floor = 60.0 / ticks                       # one item over the window, in items/s
-            prev, ran, t0 = None, 0, self.tick()
+            prev, ran, t0, streak = None, 0, self.tick(), 0
+            keep = _settling(p)
             while True:
                 m = self._window(p, ticks, asks)
                 ran += 1
-                if prev is not None and _settled(prev, m, settle_tol, floor):
+                if prev is not None and _settled(prev, m, settle_tol, floor, keep):
+                    streak += 1
+                else:
+                    streak = 0
+                if streak >= max(1, int(settle_n)):
                     m.settled = True
                     break
                 if self.tick() - t0 + ticks > limit:
@@ -1429,10 +1452,26 @@ def _lua_items(items):
     return "{" + ", ".join(_lua_q(i) for i in items) + "}"
 
 
-def _settled(a, b, tol, floor):
-    """Every row of window ``b`` within ``tol`` (relative) or ``floor`` (items/s) of ``a``'s."""
-    was = {(r.end, r.item): r.got for r in a}
-    now = {(r.end, r.item): r.got for r in b}
+def _settling(p):
+    """A row filter: the rows that hold settling back (``measure``)."""
+    kinds = {n: e.kind for n, e in p.ends.items()}
+    for g, subs in p.groups.items():
+        kinds[g] = "lane"
+
+    def keep(rows):
+        asked = [r for r in rows if r.asked is not None]
+        if asked:
+            return asked
+        return [r for r in rows if kinds.get(r.end) != "machine"]
+    return keep
+
+
+def _settled(a, b, tol, floor, keep=None):
+    """Every settling row of window ``b`` within ``tol`` (relative) or ``floor`` (items/s) of
+    ``a``'s."""
+    keep = keep or (lambda rows: rows)
+    was = {(r.end, r.item): r.got for r in keep(a)}
+    now = {(r.end, r.item): r.got for r in keep(b)}
     if set(was) != set(now):
         return False
     for k, g in now.items():
