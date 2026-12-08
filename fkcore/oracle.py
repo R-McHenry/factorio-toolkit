@@ -87,8 +87,10 @@ and ``.ends``. Got is counted, tick-exact over the window, never read from produ
   what it holds);
 - a chest or belt-end driver: what left its chest (what it held plus what was put in, less what
   it holds);
-- a machine: crafts finished (``products_finished`` read at the window's two ends) times the
-  recipe's amount of the item: ingredients for its consumer role, products for its driver role.
+- a machine: ``products_finished`` read at the window's two ends, which counts every finished
+  set of products including the productivity bonus's: times the recipe's product amounts for
+  its driver role; for its consumer role the cycles that took ingredients, (products_finished +
+  bonus_progress) / (1 + productivity), times the ingredient amounts.
 
 ``asked`` is ``asks[end]`` (or ``asks[(end, item)]``, or the instance's name), else the entity's
 ``rate=``, else None.
@@ -161,10 +163,12 @@ class Row(NamedTuple):
 class Measurement(list):
     """[Row] plus what the measurement was taken on."""
 
-    def __init__(self, rows, version, game, start, ticks, ends):
+    def __init__(self, rows, version, game, start, ticks, ends, hands=None):
         super().__init__(rows)
         self.version, self.game, self.start, self.ticks, self.ends = (version, game, start,
                                                                       ticks, ends)
+        #: the force's hands when measured: {hand, bulk_hand, belt_stack}
+        self.hands = dict(hands or {})
 
     def table(self):
         """The rows as aligned text, one per end and item."""
@@ -206,6 +210,7 @@ class End:
     acc: dict = field(default_factory=dict)
     seen: set = field(default_factory=set)
     pf: int | None = None
+    cyc: float = 0.0                  # a machine: crafting cycles so far (ingredients taken)
     attrs: dict = field(default_factory=dict)   # the layout entity's own attrs
     ask: float | None = None          # the rate its sink was capped at (feed's asks or cap=)
     intermittent: bool = False        # its sink proves connection only
@@ -264,13 +269,24 @@ def _lua_q(s):
 
 class Oracle:
     """A private game for testing layouts (the module docstring). ``research``: "none" (every
-    recipe enabled, hands 1) or "all"; ``mods``: the built-in mods on besides base (None: every
-    one the install has); ``chunk``: ticks between the oracle's services."""
+    recipe enabled, hands 1) or "all"; ``hands=(hand, bulk_hand)`` and ``belt_stack=N`` set the
+    force's inserter hand (1 + ``inserter_stack_size_bonus``), bulk hand (1 +
+    ``bulk_inserter_capacity_bonus``) and belt stack (1 + ``belt_stack_size_bonus``) directly,
+    after any research, so a layout laid for given hands is measured at them; ``o.hands`` and
+    every Measurement's ``.hands`` say what the force has. ``mods``: the built-in mods on
+    besides base (None: every one the install has); ``chunk``: ticks between the oracle's
+    services."""
 
     def __init__(self, name="oracle", research="none", mods=None, chunk=CHUNK, boot_s=90,
-                 exe=None):
+                 exe=None, hands=None, belt_stack=None):
         if research not in ("none", "all"):
             raise OracleError(f"research={research!r}: 'none' or 'all'")
+        if hands is not None and (len(hands) != 2 or min(int(h) for h in hands) < 1):
+            raise OracleError(f"hands={hands!r}: (hand, bulk hand), each at least 1")
+        if belt_stack is not None and int(belt_stack) < 1:
+            raise OracleError(f"belt_stack={belt_stack!r}: at least 1")
+        self.set_hands = tuple(int(h) for h in hands) if hands is not None else None
+        self.set_belt_stack = int(belt_stack) if belt_stack is not None else None
         self.name, self.research, self.chunk, self.boot_s = name, research, int(chunk), boot_s
         self.exe = exe or EXE
         data = os.path.join(_install_dir(self.exe), "data")
@@ -365,6 +381,8 @@ class Oracle:
 game.tick_paused = true
 local f = game.forces['{FORCE}']
 if '{self.research}' == 'all' then f.research_all_technologies() end
+{f"f.inserter_stack_size_bonus = {self.set_hands[0] - 1} f.bulk_inserter_capacity_bonus = {self.set_hands[1] - 1}" if self.set_hands else ""}
+{f"f.belt_stack_size_bonus = {self.set_belt_stack - 1}" if self.set_belt_stack else ""}
 local s = game.get_surface('{SURFACE}')
 rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_stack_size_bonus,
   bulk = f.bulk_inserter_capacity_bonus, belt = f.belt_stack_size_bonus, surface = s ~= nil,
@@ -712,11 +730,16 @@ rcon.print(helpers.table_to_json(out))
                         got.add(it)
         return sorted(got)
 
-    def feed(self, p, flat=None, asks=None, items=None):
-        """Supply every open driver end of ``p`` and sink every open consumer end: a consumer with
-        an ask (``asks``, else its ``rate=``) takes at most its ask, one without is a connection
-        check (``sink``). ``items``: the item for driver ends whose item the layout does not say
-        (one name, or end -> name). -> {end: mode}."""
+    def feed(self, p, flat=None, asks=None, items=None, supply="asks"):
+        """Supply every open driver end of ``p`` and sink every open consumer end. A consumer
+        takes at most its rate (``asks``, else its ``rate=``); one whose rate is None is
+        intermittent (``sink``). A driver with a rate (stated supply: ``asks``, else its
+        ``rate=``) is metered in at that rate with ``supply="asks"`` (the default) and supplied
+        freely with ``supply="free"``; a driver with no rate is supplied freely either way.
+        ``items``: the item for driver ends whose item the layout does not say (one name, or
+        end -> name). -> {end: mode}."""
+        if supply not in ("asks", "free"):
+            raise OracleError(f"supply={supply!r}: 'asks' or 'free'")
         if flat is not None and p.flat is None:
             p.flat = flat
             self._apply_flat(p)
@@ -724,7 +747,8 @@ rcon.print(helpers.table_to_json(out))
         for e in p.ends.values():
             if e.open and "driver" in e.roles:
                 it = items.get(e.name) if isinstance(items, dict) else items
-                self.supply(p, e.name, item=it)
+                rate = _ask(asks, e, None) if supply == "asks" and e.kind != "machine" else None
+                self.supply(p, e.name, rate=rate, item=it)
         for e in p.ends.values():
             if e.open and "consumer" in e.roles:
                 ask = _ask(asks, e, None)
@@ -778,6 +802,40 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
                               f"(container {parts[2]}, chest {parts[0]})")
         e.stand = f"{parts[1]} + steel-chest"
         return ("steel-chest", chest[0], chest[1])
+
+    # -- readings (O3: a reading a test needs is a call, not Lua) ---------------------------------
+    def inspect(self, p, key):
+        """What stands for the layout entity ``key`` (an end name or any .fkp entity key) of
+        ``p``: {name, status, modules {item: n}, speed_bonus, productivity_bonus,
+        consumption_bonus, recipe, products_finished}; a field the entity lacks is None."""
+        key = p.alias.get(key, key)
+        e = p.ends.get(key)
+        row = next((r for r in p.rows if r["src"] == (e.key if e else key)), None)
+        if row is None:
+            raise OracleError(f"{p.name}: no entity {key!r}")
+        got = json.loads(self._lua(f"""
+local e = game.get_surface('{SURFACE}').find_entity({_lua_q(row['name'])}, {{{row['x']}, {row['y']}}})
+if not e then rcon.print('{{}}') return end
+local function try(f) local ok, v = pcall(f) if ok then return v end return nil end
+local out = {{name = e.name}}
+out.status = try(function() for k, v in pairs(defines.entity_status) do
+  if v == e.status then return k end end end)
+local inv = try(function() return e.get_module_inventory() end)
+if inv then out.modules = {{}} for _, x in pairs(inv.get_contents()) do
+  out.modules[x.name] = (out.modules[x.name] or 0) + x.count end end
+out.speed_bonus = try(function() return e.speed_bonus end)
+out.productivity_bonus = try(function() return e.productivity_bonus end)
+out.consumption_bonus = try(function() return e.consumption_bonus end)
+out.products_finished = try(function() return e.products_finished end)
+local r = try(function() return e.get_recipe() end)
+out.recipe = r and r.name or nil
+rcon.print(helpers.table_to_json(out))
+""") or "{}")
+        if not got:
+            raise OracleError(f"{p.name}: {key} does not stand in the game")
+        if isinstance(got.get("modules"), list):
+            got["modules"] = {}
+        return got
 
     # -- O4: time ---------------------------------------------------------------------------------
     def advance(self, ticks):
@@ -845,10 +903,17 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
                 raise OracleError(f"{e.name}: its entity is gone")
             have = _counts(g.get("have"))
             if e.kind == "machine":
+                # products_finished counts every finished set of products, the productivity
+                # bonus's extra sets too (2.1.26: 4 prod modules, +40%, read 1.4 sets a cycle);
+                # the cycles that took ingredients are (products_finished + bonus_progress) /
+                # (1 + productivity): the bonus fills by the productivity at each cycle
                 pf = int(g["pf"])
+                prod = float(g.get("prod") or 0.0)
+                cyc = (pf + float(g.get("bp") or 0.0)) / (1.0 + prod)
                 if e.pf is not None and e.acc is not None:
-                    e.acc["crafts"] = e.acc.get("crafts", 0) + pf - e.pf
-                e.pf = pf
+                    e.acc["sets"] = e.acc.get("sets", 0) + pf - e.pf
+                    e.acc["cycles"] = e.acc.get("cycles", 0.0) + cyc - e.cyc
+                e.pf, e.cyc = pf, cyc
                 if g.get("recipe"):
                     e.acc["recipe"] = g["recipe"]
                 continue
@@ -920,12 +985,12 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
                 if recipe not in recipes:
                     recipes[recipe] = json.loads(self._lua(_lua_recipe(recipe)))
                 rec = recipes[recipe]
-                crafts = e.acc.get("crafts", 0)
-                for role, side in (("consumer", "ingredients"), ("driver", "products")):
+                for role, side, n in (("consumer", "ingredients", e.acc.get("cycles", 0.0)),
+                                      ("driver", "products", e.acc.get("sets", 0))):
                     if role in e.roles:
                         for it, amount in rec[side]:
-                            rows.append(Row(e.name, it, _ask(asks, e, it), crafts * amount / secs,
-                                            crafts > 0 if role == "consumer" else None))
+                            rows.append(Row(e.name, it, _ask(asks, e, it), n * amount / secs,
+                                            n > 0 if role == "consumer" else None))
                 continue
             if not e.mode:
                 continue
@@ -936,7 +1001,7 @@ rcon.print(c.unit_number .. ' ' .. l.name .. ' ' .. (l.loader_container == c and
                 rows.append(Row(e.name, it, asked, e.acc.get(it, 0) / secs,
                                 e.acc.get(it, 0) > 0 if cons else None, e.intermittent))
         return Measurement(rows, self.version, self.game, start, ticks,
-                           {n: e for n, e in p.ends.items()})
+                           {n: e for n, e in p.ends.items()}, self.hands)
 
 
 # -- helpers --------------------------------------------------------------------------------------
@@ -1191,7 +1256,8 @@ for i, op in ipairs({__OPS__}) do
       local inv = e.get_output_inventory()
       if inv then inv.clear() end
     end
-    out[i] = {pf = e.products_finished, recipe = rn or ''}
+    out[i] = {pf = e.products_finished, recipe = rn or '', bp = e.bonus_progress or 0,
+              prod = e.productivity_bonus or 0}
   elseif op[1] == 'p' then
     local inv = e.get_inventory(defines.inventory.chest)
     local have = contents(inv)
