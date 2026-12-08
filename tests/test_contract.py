@@ -215,6 +215,110 @@ class OnlyTheFirstRungByDefault(unittest.TestCase):
         self.assertNotIn("red", text.replace("redgreen", ""))
 
 
+class TheScriptsChanges(unittest.TestCase):
+    """SPEC B12: a script may read and change the data between steps, and may create instances
+    and nets; anything it changes is the designer's."""
+
+    def setUp(self):
+        self.d = game()
+        self.addCleanup(shutil.rmtree, self.d, True)
+
+    def build(self, between=None, added=None, own=True, **kw):
+        said = []
+        with script.Build(self.d, cat=CAT, echo=said.append, force=steps.Force(), **kw) as b:
+            b.read_surface("nauvis")
+            b.read_terrain()
+            b.elaborate()
+            if added:
+                b.add("smelting", added, name="more plates")
+            b.size()
+            b.place(keep="pinned")
+            b.route(only="stale", hand="any")
+            if between:
+                lay = b.layouts["smelting"]
+                self.given = between(b, lay)
+                b.take(layouts={"smelting": self.given}, name="my hand", own=own)
+            b.hands("minimize")
+            b.tier("minimize", allow="yellow")
+            b.cover_power(pole="any")
+            b.floorplan()
+            b.checks()
+            b.write_layout()
+        return b, said
+
+    @staticmethod
+    def faster(b, lay):
+        """The layout with the smelters' first hand laid as a bulk inserter."""
+        e = lay.entities["smelt/f0"]
+        bulk = dataclasses.replace(e, name="bulk-inserter", attrs=dict(e.attrs))
+        return lay.copy(entities=dict(lay.entities, **{e.key: bulk}))
+
+    def test_a_row_the_script_changed_is_the_designers_and_stands(self):
+        from fkcore import design
+        b, _said = self.build(self.faster)
+        lay = b.layouts["smelting"]
+        mine = [e for e in lay.entities.values() if e.attrs.get("patch")]
+        self.assertEqual([(e.key, e.name, e.attrs["patch"]) for e in mine],
+                         [("smelt/f0", "bulk-inserter", "my hand")])
+        key = mine[0].key
+        # the hands step laid the lowest hand there again: it was put back, and said so
+        self.assertEqual(b.kept, [("hands", "smelting", key)])
+        with open(os.path.join(self.d, "out", "hands.txt"), encoding="utf-8") as fh:
+            self.assertIn(f"smelting {key}: bulk-inserter stands as 'my hand' left it (hands "
+                          "had laid ", fh.read())
+        # the layout handed in was not changed, and the written file carries the mark
+        self.assertNotIn("patch", self.given.entities[key].attrs)
+        written = fkp.load(os.path.join(self.d, "smelting.fkp")).entities[key]
+        self.assertEqual((written.name, written.attrs["patch"]),
+                         ("bulk-inserter", "my hand"))
+        other = b.search("smelting", net="plates", role="carrier")[0]
+        self.assertEqual(design.owners({"status": "routed", "seed": [], "ents": [mine[0], other]}),
+                         {key: "designer", other.key: "toolkit"})
+
+    def test_a_candidate_the_script_only_chose_stays_the_toolkits(self):
+        b, _said = self.build(self.faster, own=False)
+        lay = b.layouts["smelting"]
+        self.assertEqual([e for e in lay.entities.values() if e.attrs.get("patch")], [])
+        self.assertEqual(b.kept, [])
+        self.assertNotEqual(lay.entities["smelt/f0"].name, "bulk-inserter")   # hands' again
+
+    def test_an_instance_and_a_net_the_script_creates_are_source_to_the_steps_after(self):
+        more = ("src2 = Chest<requester, item=iron-gear-wheel, rate=1/s> @(1, 1)\n"
+                "box2 = Chest<provider> @(1, 6)\n"
+                "net plates2: src2 -> box2\n")
+        with open(os.path.join(self.d, "smelting.fk"), encoding="utf-8") as fh:
+            before = fh.read()
+        b, said = self.build(added=more)
+        self.assertEqual(b.code, 0)
+        flat, lay = b.ctx.flats["smelting"], b.layouts["smelting"]
+        self.assertIn("box2", flat.insts)
+        self.assertIn("plates2", flat.nets)
+        self.assertEqual(flat.by_script, {"insts": {"src2": "more plates", "box2": "more plates"},
+                                          "nets": {"plates2": "more plates"}})
+        self.assertIn("box2/c0", lay.entities)                       # placed
+        self.assertTrue(b.search("smelting", net="plates2", role="carrier"))   # and routed
+        self.assertIn("box2/c0", fkp.load(os.path.join(self.d, "smelting.fkp")).entities)
+        # the file on disk is the designer's own text, and the build does not say it moved
+        with open(os.path.join(self.d, "smelting.fk"), encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), before)
+        self.assertFalse([ln for ln in said if "smelting.fk" in ln and "changed" in ln])
+        # a build without the call has neither
+        b2, _ = self.build()
+        self.assertNotIn("box2", b2.ctx.flats["smelting"].insts)
+        self.assertEqual(b2.ctx.flats["smelting"].by_script, {})
+
+    def test_what_add_refuses(self):
+        from fkcore import flow
+        with script.Build(self.d, cat=CAT, echo=lambda _l: None, force=steps.Force()) as b:
+            with self.assertRaises(flow.FlowError):
+                b.add("smelting", "x = Chest<provider> @(1, 1)\n")      # before read_surface
+            b.read_surface("nauvis")
+            with self.assertRaises(flow.FlowError):
+                b.add("nowhere", "x = Chest<provider> @(1, 1)\n")
+            with self.assertRaises(flow.FlowError):
+                b.add("smelting", "net : ->\n")
+
+
 def _spec():
     with open(spec_status.default_spec(), encoding="utf-8") as fh:
         return fh.read()

@@ -429,3 +429,12 @@ Not kept, or not testable:
   changed as the designer's except a patch's `patch=` row, and creating an instance or a net
   from a script is untested.
 - T1, T3, D1, D3 are about how the document is written and kept; no test here names them.
+
+## B12: a script's changes are the designer's (12-08)
+
+The mark is the row field a patch writes (`patch=<name>`); `b.take` marks changed and new rows,
+`b.add` adds source for the build and records it in `Flat.by_script`. Measured on the smelting
+example: a hand the script laid as a bulk inserter after `route` was laid as the lowest hand
+again by `hands minimize`; it is put back now (`b.kept`). A fast belt the script laid was left
+alone by `tier minimize --allow yellow`. Tests: `tests.test_contract.TheScriptsChanges` (4).
+Not built: a mark for a row the script removed; the route step keeping marked rows (S7).

@@ -269,6 +269,9 @@ class Flat:
     each: dict = field(default_factory=dict)
     #: 2.1, `bundle NAME: a, b`: bundle name -> its nets in ribbon order (belt k carries the k-th)
     bundles: dict = field(default_factory=dict)
+    #: SPEC B12: what a build script added to this factory's source (``Build.add``):
+    #: {"insts": {instance: the script's name for the change}, "nets": {net: name}}
+    by_script: dict = field(default_factory=dict)
     #: SPEC S4, the designer's words in the source: [(net, [piece text], line)], [(net, line)]
     seeds: list = field(default_factory=list)
     unroutes: list = field(default_factory=list)

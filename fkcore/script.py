@@ -95,6 +95,8 @@ _NOT_STATE = ("cat", "echo", "link", "link_lent", "link_error", "root", "script"
 #: the designer's words (SPEC S4, S5): they write net files, so they run on every build and a
 #: saved step never stands in for one; the route step's key reads the files they wrote
 DESIGNER = ("seed", "unroute", "hold")
+#: the steps that may re-set a row under its key: a designer's row (``patch=``) is put back
+GUARDED = ("hands", "tier", "cover_power", "cover_robots")
 _TEXT = {"cover_power": "cover power", "cover_robots": "cover robots"}
 
 
@@ -256,6 +258,8 @@ class Build:
         self.written = set()
         self.taken = []              # the steps taken from the store this run
         self.patches = []            # every Patch registered (``after``), in order
+        self.created = {}            # factory -> {"insts": {name: by}, "nets": {name: by}} (add)
+        self.kept = []               # (step, factory, key): a designer's row a step reset
         self._own = []               # the script's findings the next checks reports
         self._began = time.monotonic()
         self._timings = self._held = self._avail = None
@@ -355,6 +359,7 @@ class Build:
             self._patch(ln, k, got)
             return got
         ctx.last = None
+        mine = self._marked() if cmd in GUARDED else {}
         before = (stepstore.stat_tree(ctx.root)
                   if self._key is not None and cmd not in DESIGNER else None)
         try:
@@ -367,6 +372,9 @@ class Build:
             flow._stopped(ctx, ctx.script, ln, stops, rest, self.written)
             self.code = 1
             raise Stopped(f"{cmd}: {stops[0]}")
+        self._created()
+        if mine:
+            self._keep(ln, mine)
         if before is not None:
             self._save(ln, before, pre)
         self._routed(cmd)
@@ -484,6 +492,85 @@ class Build:
             flow._stopped(ctx, ctx.script, ln, stops, rest, self.written)
             self.code = 1
             raise Stopped(f"{ln.cmd}: {stops[0]}")
+
+    # -- what the script changed is the designer's (SPEC B12, S3) --------------------------------
+    def _marked(self):
+        """{(factory, key): the row} of every row marked the designer's (``patch=``)."""
+        return {(f, e.key): e for f, lay in self.ctx.layouts.items()
+                for e in lay.entities.values() if e.attrs.get(PATCH_ATTR)}
+
+    def _keep(self, ln, mine):
+        """After the step ``ln``: a designer's row the step re-set (another kind, direction or
+        setting under the same key) is put back as it was (S3). A row the step removed is not
+        (the route step lays a net anew; SPEC S7 is the router's)."""
+        ctx = self.ctx
+        back = {}
+        for (f, key), was in mine.items():
+            now = ctx.layouts[f].entities.get(key) if f in ctx.layouts else None
+            if now is not None and now != was:
+                back.setdefault(f, {})[key] = was
+        if not back:
+            return
+        lines = []
+        for f, rows in back.items():
+            lay = ctx.layouts[f]
+            for key, was in rows.items():
+                now = lay.entities[key]
+                lines.append(f"{f} {key}: {was.name} stands as {was.attrs[PATCH_ATTR]!r} left "
+                             f"it ({ln.cmd} had " + (f"laid {now.name}" if now.name != was.name
+                                                     else "re-set it") + ")")
+                self.kept.append((ln.cmd, f, key))
+            ctx.layouts[f] = lay.copy(entities=dict(lay.entities, **rows))
+        with open(os.path.join(ctx.out, f"{ln.cmd}.txt"), "a", encoding="utf-8",
+                  newline="\n") as fh:
+            fh.write("\n".join(["", "the designer's pieces:"] + [f"  {x}" for x in lines]) + "\n")
+        for line in lines:
+            ctx.echo(f"      {line}")
+        flow._write_checkpoint(ctx, ln.cmd, list(self.lines))
+
+    def _created(self):
+        """Each netlist says what the script added to its source (``Flat.by_script``)."""
+        for f, made in self.created.items():
+            flat = self.ctx.flats.get(f)
+            if flat is not None:
+                flat.by_script = {"insts": dict(made["insts"]), "nets": dict(made["nets"])}
+
+    def add(self, factory, text, name=None):
+        """Source the script writes (SPEC B12): ``text`` (``.fk`` lines: instances, nets,
+        asserts, the designer's words) is added to the end of ``factory``'s source as this
+        build reads it, and every step from here on treats it as source; the file on disk is
+        not touched, and the script adds it again on every build. Called after ``elaborate``,
+        the factory's netlist is elaborated again here (and the steps since, ``size`` and
+        ``place`` among them, are the script's to call again). What was added is in the
+        netlist's ``by_script``, under ``name`` (default: the script's name).
+        -> the names added, {"insts": [...], "nets": [...]}."""
+        from . import lang, snapshot
+        ctx = self.ctx
+        mods = {m.factory: m for m in self.modules} if ctx.surface is not None else {}
+        if factory not in mods:
+            raise flow.FlowError(f"add: no factory {factory!r} (after read_surface: "
+                                 f"{', '.join(sorted(mods)) or 'none read yet'})")
+        name = name or self.name
+        try:
+            body = lang.parse(text, f"<{name}>").body
+        except lang.FkSyntaxError as exc:
+            raise flow.FlowError(f"add to {factory}: {exc}") from None
+        snapshot.add(mods[factory].path, "\n" + text.rstrip("\n") + "\n")
+        made = self.created.setdefault(factory, {"insts": {}, "nets": {}})
+        got = {"insts": [i.name for i in body.insts], "nets": [n.name for n in body.nets]}
+        made["insts"].update((n, name) for n in got["insts"])
+        made["nets"].update((n, name) for n in got["nets"])
+        if self._key is not None:
+            self._key = stepstore.step_key(self._key, "add", [factory, text])
+        if factory in ctx.flats:
+            net = stepsmod.elaborate([mods[factory]], ctx.cat, ctx.previous,
+                                     sized="size" in ctx.steps)
+            if net.failed:
+                raise flow.FlowError(f"add to {factory}: {net.checks[0].msg}")
+            ctx.flats.update(net.flats)
+            ctx.checks += [("add", c) for c in net.checks]
+        self._created()
+        return got
 
     def _routed(self, cmd):
         """After the route step the chain is keyed by what was routed (the layouts' text): the
@@ -667,12 +754,36 @@ class Build:
         return stepsmod.search(self.ctx.layouts[factory], self.ctx.cat,
                                flat=self.ctx.flats.get(factory), **by)
 
-    def take(self, *, layouts=None, flats=None):
+    def take(self, *, layouts=None, flats=None, name=None, own=True):
         """Put a candidate in place: the layouts (and netlists) the steps after this read. A
-        saved step is keyed by what was taken (the layouts' ``.fkp`` text)."""
+        saved step is keyed by what was taken (the layouts' ``.fkp`` text).
+
+        What the script changed is the designer's (SPEC B12): every row of a taken layout that
+        is new or differs from the row the steps left is marked ``patch=<name>`` (default: the
+        script's name) in the layout that goes on, as a patch's row is; ``design.owners`` reads
+        it as the designer's and the steps after leave it as it is (S3). The layouts handed in
+        are not changed. A row the script removed leaves no mark. ``own=False``: the layout is
+        a toolkit step's own result that the script only chose between (a candidate of
+        ``steps.route``): nothing is marked and it stays the toolkit's."""
         from . import fkp
         if flats:
             self.ctx.flats.update(flats)
+        if layouts and own:
+            marked = {}
+            for f, lay in layouts.items():
+                old = self.ctx.layouts.get(f)
+                was = old.entities if old is not None else {}
+                ents = {}
+                for key, e in lay.entities.items():
+                    if e.attrs.get(PATCH_ATTR) or (old is not None and was.get(key) == e):
+                        ents[key] = e
+                    elif old is None:
+                        ents[key] = e                  # a whole layout of the script's: no base
+                    else:
+                        ents[key] = dataclasses.replace(
+                            e, attrs=dict(e.attrs, **{PATCH_ATTR: name or self.name}))
+                marked[f] = lay.copy(entities=ents)
+            layouts = marked
         if layouts:
             self.ctx.layouts.update(layouts)
         if self._key is not None:
