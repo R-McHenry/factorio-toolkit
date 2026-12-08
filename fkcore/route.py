@@ -1258,45 +1258,15 @@ def _sizing(flat, cat, *, ctx):
     carries it back to the makers); fluids are left out. ({}, 0.0) where the force has no hand
     to size by."""
     from . import lanes as lanesmod
-    from . import routed as routedmod
     best = _sizing_hand(cat, ctx=ctx)
     hsize, bsize = ctx.hand_size
     take = lanesmod.inserter_rate(best, hsize, bsize, cat=cat)
     put = lanesmod.inserter_rate(best, hsize, bsize, onto_belt=True, cat=cat)
     if not take or not put:
         return {}, 0.0
-    model = routedmod.sizing_model(flat, ctx.model)
-    need = {}
-    for name, net in flat.nets.items():
-        want = {}
-        for key, item in net.consumers:
-            m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item):
-                continue
-            r = m.needs.get(item, 0.0) * model.util.get(key, 1.0)
-            if not r and m.sink:         # a chest at a net's end: its share of what reaches sinks
-                st = model.nets.get((name, item))
-                n = sum(1 for k, i in net.consumers if i == item and flat.machines[k].sink)
-                r = st.to_sinks / max(1, n) if st is not None and st.to_sinks < INF_RATE else 0.0
-                if m.drain is not None:
-                    r = min(r, m.drain)      # 3.9.5: never more than a rate= chest asks for
-            if 0 < r < INF_RATE:
-                want[(key, "in")] = want.get((key, "in"), 0.0) + r
-        for key, item in net.drivers:
-            m = flat.machines.get(key)
-            if m is None or cat.is_fluid(item):
-                continue
-            r = m.makes.get(item, 0.0)
-            if r >= INF_RATE:
-                st = model.nets.get((name, item))
-                n = sum(1 for _k, i in net.drivers if i == item)
-                r = st.delivered / max(1, n) if st is not None and st.delivered < INF_RATE else 0.0
-            else:
-                r *= model.util.get(key, 1.0)
-            if r > 0:
-                want[(key, "out")] = want.get((key, "out"), 0.0) + r
-        for (key, side), r in want.items():
-            need[(name, key, side)] = r
+    # SPEC A3: the one ask table (``steps.asks``); the router builds to its figures
+    from . import steps as stepsmod
+    need = stepsmod.need_of(stepsmod.asks(flat, cat, ctx.model))
     return need, take
 
 

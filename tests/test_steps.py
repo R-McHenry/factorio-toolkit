@@ -355,8 +355,8 @@ class AskTable(unittest.TestCase):
         self.assertEqual(_summed(steps.asks(self.flat, CAT)), _rounded(need))
 
     def test_and_so_in_every_example(self):
-        # the table is worked an item at a time, the router's own an end at a time
-        # (route._tap_counts): the same figures, and ports are rows
+        # SPEC A3: the router's sizing (route._sizing) is this table, an end's items summed
+        # (steps.need_of), and ports are rows
         from fkcore import route
         here = os.path.join(ROOT, "agent", "docs", "examples")
         seen = ports = 0
@@ -365,9 +365,9 @@ class AskTable(unittest.TestCase):
                 continue
             net = steps.elaborate([steps.Module(f[:-3], f[:-3], os.path.join(here, f))], CAT)
             for flat in net.flats.values():
-                need = {}
-                route._tap_counts(flat, CAT, need, [0.0])
+                need, _hand = route._sizing(flat, CAT, ctx=route.RouteCtx())
                 t = steps.asks(flat, CAT)
+                self.assertEqual(steps.need_of(t), need, f)
                 self.assertEqual(_summed(t), _rounded(need), f)
                 seen += len(t.rows)
                 ports += sum(1 for r in t.rows if r.kind == "port")

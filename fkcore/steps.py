@@ -58,7 +58,7 @@ __all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "A
            "Bom", "DEFAULT_CHECKS", "read_surface", "read_terrain", "report_rates", "report_bom",
            "Placement", "Laid", "Floorplan",
            "Checked", "Written", "elaborate",
-           "size", "asks", "place", "route", "hands", "tier", "cover_power", "cover_robots",
+           "size", "asks", "need_of", "place", "route", "hands", "tier", "cover_power", "cover_robots",
            "floorplan", "checks", "write_layout", "STEPS"]
 
 #: the steps of this module, in the order a default build runs them
@@ -1283,23 +1283,23 @@ def size(flats, modules, cat, previous=None, surface=None, ground=None, payback=
 
 
 #: what ``AskTable.basis`` says of the figures ``asks`` returns today
-ASKS_BASIS = ("router sizing (route._tap_counts): a machine's need or make times its utilisation "
+ASKS_BASIS = ("router sizing (route._sizing reads this table): a machine's need or make times its utilisation "
               "in routed.sizing_model; a sink with no need, an equal share of what reaches the "
               "net's sinks (capped by its rate=); a driver with no rate, an equal share of what "
               "the net delivers")
 
 
-def asks(flat, cat) -> AskTable:
+def asks(flat, cat, model=None) -> AskTable:
     """One factory's ask table: a row for each end of each net and each item it carries there,
     and a total for each net. Port ends are rows like any other.
 
-    For now (A1) the figures are the ones the router computes today for its inserter counts
-    (``route._tap_counts``, read after a route as ``Routed.sizing["need"]``, which sums an end's
-    items), unchanged, computed here an item at a time; a test holds the two equal. SPEC part
+    The router builds to this table: ``route._sizing`` calls this function and sums an end's
+    items (``need_of``), and what it routed with is read after a route as
+    ``Routed.sizing["need"]``; a test holds the two equal. ``model``: the design's solved rate
+    model (``routed.model``) where the caller has it, else it is solved here. SPEC part
     5's single table (nominal speed, ``rate=`` on any end, P1 as a policy) replaces the
     computation, not this shape. ``AskRow.basis`` says where each figure comes from
-    (``ASK_BASES``). A row of basis ``none`` has no figure and a ``why``: a fluid end, a mall's
-    link (sized at one hand), a port (a conduit with no rate of its own), an end whose machine
+    (``ASK_BASES``). A row of basis ``none`` has no figure and a ``why``: a fluid end, a port (a conduit with no rate of its own), an end whose machine
     has no rate for the item. ``stated`` is true where the designer wrote ``rate=`` on a chest
     at the end (a sink's drain, a requester's rate): the cases the netlist marks today;
     ``rate=`` on a lab or a pump is not told apart from a recipe's rate.
@@ -1309,8 +1309,7 @@ def asks(flat, cat) -> AskTable:
     A net's total is the lesser of what its drivers supply and what its consumers take, over
     the rows that have figures (``route._net_flow``)."""
     from . import routed as routedmod
-    model = routedmod.sizing_model(flat)
-    mall = routemod._mall_makers(flat, cat)
+    model = routedmod.sizing_model(flat, model)
     inf = routemod.INF_RATE
     rows, found = [], []
     for name, net in flat.nets.items():
@@ -1325,8 +1324,6 @@ def asks(flat, cat) -> AskTable:
                     why = "no machine of that key"
                 elif cat.is_fluid(item):
                     why = "fluid"
-                elif key in mall:
-                    why = "mall link: one hand"
                 elif role == "consumer":
                     r = m.needs.get(item, 0.0) * model.util.get(key, 1.0)
                     basis = "recipe"
@@ -1386,6 +1383,17 @@ def asks(flat, cat) -> AskTable:
                   + f" ({r.basis})" + (f" lane {r.lane}" if r.lane else "")
                   for r in rows if r.net == name]
     return AskTable(rows, nets, ASKS_BASIS, lines, found)
+
+
+def need_of(table):
+    """An ask table as the router's sizing reads it: {(net, end, "in" | "out"): items/s}, an
+    end's items summed, the rows with no figure left out."""
+    need = {}
+    for r in table.rows:
+        if r.rate is not None:
+            k = (r.net, r.end, "out" if r.role == "driver" else "in")
+            need[k] = need.get(k, 0.0) + r.rate
+    return need
 
 
 def place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placement:
@@ -1463,10 +1471,11 @@ def place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placem
 
 
 def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000, blocked=(),
-          hand=None, patch=None, ug=None, m2m=False, group_budget=None, group_max=None,
+          hand=None, patch=None, ug=None, group_budget=None,
           first=(), skip=(), memo=None, again=(), on_net=None, on_reach=None, seeds=None,
           retry="changed", pipe=None, store=None, keep=(), stale=None, regions=(),
-          pinned_hand=None, hand_size=None, costs=None, standing=None, manual=()):
+          pinned_hand=None, hand_size=None, costs=None, standing=None, manual=(),
+          ladders=None):
     """One factory's nets routed: ``route.route_layout`` as it is, behind the step's name.
     -> ``route.Routed`` (``layout`` with the carriers added, ``routed``, ``failed`` {net: why},
     ``kept``, ``patched``, ``again``, ``maxflow``, ``memo``, ``compiled``, ``passthrough``,
@@ -1485,18 +1494,22 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
     - Module globals of ``fkcore.route`` are set for the call and put back on return (``_HANDS``,
       ``_M2M``, ``_PINNED``, ``_HAND_SIZE``, ``_TAPS``, ``_NEED``, ``_HAND``, ``_ARMS``), and
       ``route.PROGRESS`` is read: two calls must not interleave.
-    - The process's availability snapshot (``fkcore.avail``) and the environment (``FK_NATIVE``,
-      ``FK_NEGOTIATE``) are read.
-    - A failed net's group retry stops on ``time.monotonic()`` (``group_budget`` seconds), and
-      ``fluid_route`` has budgets of its own: the same inputs can give another result on a
-      slower machine (SPEC U4)."""
+    - The process's availability snapshot (``fkcore.avail``) and the environment (``FK_NATIVE``)
+      are read.
+    - A failed fluid net's passes in other orders stop on a clock (``group_budget`` seconds,
+      ``route.FLUID_BUDGET``): the same inputs can give another result on a slower machine
+      (SPEC U4). The belt nets have no group retry and no clock since router 5.0.
+
+    ``ladders`` {scope: ``rungs.Ladder``}: the effort ladder each net is routed under
+    (``rungs.resolve``); None is the default ladder (rung 1 only, SPEC P2). ``m2m`` and
+    ``group_max`` went with router 5.0 (the width rung; no group retry)."""
     return routemod.route_layout(
         flat, layout, cat, bounds=bounds, margin=margin, retries=retries, limit=limit,
-        blocked=blocked, hand=hand, patch=patch, ug=ug, m2m=m2m, group_budget=group_budget,
-        group_max=group_max, first=first, skip=skip, memo=memo, again=again, on_net=on_net,
+        blocked=blocked, hand=hand, patch=patch, ug=ug, group_budget=group_budget,
+        first=first, skip=skip, memo=memo, again=again, on_net=on_net,
         on_reach=on_reach, seeds=seeds, retry=retry, pipe=pipe, store=store, keep=keep,
         stale=stale, regions=regions, pinned_hand=pinned_hand, hand_size=hand_size, costs=costs,
-        standing=standing, manual=manual)
+        standing=standing, manual=manual, ladders=ladders)
 
 
 def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand=1,
