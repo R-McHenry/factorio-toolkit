@@ -374,3 +374,11 @@ is therefore `unresolved`: `hands minimize` sized the hand for the two consumers
 The judge does not yet test whether any hand of the ladder could (that would make it
 design-bound). The suite took no
 longer (937 s of module time against 993 s before, within noise).
+
+## Two ask-table faults from the router's merge (12-08)
+
+- `rate=` and `intermittent` on the ends of a `split` net were dropped when the net became its
+  per-item nets (`elaborate`): each derived net now carries the words of its item.
+- Figures are rounded to `steps.ASK_DIGITS` (9) decimals at the table's edge (rows, `own`, net
+  totals, `need_of`): a conduit's figure is a sum of float shares (10.00000000003638). In the
+  golden only `example:red-chain`'s `out/asks.txt` moved.

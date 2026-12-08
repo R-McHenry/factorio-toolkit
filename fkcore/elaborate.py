@@ -2777,7 +2777,9 @@ def _split_nets(flat, cat):
                 for end in ends:
                     hold[end] = [sub if n == name else n for n in hold.get(end, [])]
             flat.nets[sub] = FlatNet(sub, [item], drivers, consumers, True, net.line, net.limited,
-                                     net.when, net.scope, why=net.why, hold=net.hold)
+                                     net.when, net.scope, why=net.why, hold=net.hold,
+                                     stated={k: v for k, v in net.stated.items() if k[2] == item},
+                                     intermittent={k for k in net.intermittent if k[2] == item})
             subs.append(sub)
         del flat.nets[name]
         flat.split[name] = subs
