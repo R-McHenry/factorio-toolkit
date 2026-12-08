@@ -528,6 +528,55 @@ tweak it; leave `apply` out while you design.
   one region. `write_layout` writes the `.fkp` files the next build keeps to (the one before is
   kept in `out\fkp-history\`, the last 8 of each).
 
+### Power and roboports as tools
+
+In a `.py` build the poles and roboports can be calls of your own instead of the `cover robots`
+and `cover power` steps. A tool returns what it would add and changes nothing: you see the
+bill, decide, and put the layout back yourself. It reads no game, stock or `avail.json`, keeps
+every standing pole and roboport where it is and in its kind, and marks nothing `dnp`. The `.fkb`
+template still runs the two steps; the tools are the way for a `.py` build.
+
+```
+from fkcore import power, robots, stock
+
+power.poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, frame=None)
+  .poles        new poles, keys power/pole<k>      .unpowered  [(key, reason)]
+  .networks     wire networks, roots included      .bill       {pole item: count}
+power.check(layout, cat, roots=())     # .unpowered, .networks, .splits; lays nothing
+robots.ports(layout, cat, *, kinds=("roboport",), chests=None, keep=None, network=None)
+  .ports  .uncovered  .bill
+robots.reach(layout, cat, roboports)   # the entities no construction area reaches
+stock.bill(layout, cat)                # {item: n} of the built rows
+stock.read(game_folder)                # the last saved stock (out\stock.json), or None
+stock.short(bill, stock)               # {item: missing}; {} when it fits
+layout.with_(result)                   # a new layout with the result in
+b.layouts  b.take(layouts=...)  b.say(text)  b.stop(reason)
+```
+
+`kinds` lists the kinds allowed, first preferred: a later one goes only where the first has no
+spot or cannot bridge a gap. `roots` are what the network must join (the plant's poles: keys,
+poles, or tiles a pole stands on). `keep` (default: every pole of the layout) stand; a pole
+outside it is laid without. Poles you took in once are rows of your layout from then on: the
+next build keeps them and the tool adds only what is missing.
+
+`docs\examples\build-power.py` is the default build with the two steps replaced:
+
+```
+        rp = robots.ports(lay, b.cat)                    # roboports for the chests
+        lay = lay.with_(rp)
+        got = power.poles(lay, b.cat, kinds=MEDIUM, roots=plant)
+        if got.unpowered:
+            b.stop(...)                                 # nothing half-powered is written
+        short = stock.short(got.bill, have)              # have = stock.read(b.root)
+        if short:                                        # the script's own policy
+            small = power.poles(lay, b.cat, kinds=SMALL, roots=plant)
+            ...
+        done[factory] = lay.with_(got)
+    b.take(layouts=done)
+```
+
+Copy it into `game\` and run `fk build build-power.py`.
+
 ## Surfaces
 
 A surface is a game surface with a surface file, `game\<surface>.surface`: what is true of the
