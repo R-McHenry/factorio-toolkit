@@ -14,9 +14,11 @@ history, ``fresh``), ``snapshot`` records:
 - ``code``: the build's exit code (or the exception it raised);
 - ``files``: a sha1 of every ``.fkp`` in the game folder as written (byte for byte);
 - ``entities``: the number of entity rows in each;
-- ``reports``: a sha1 of every step report ``out/<step>.txt`` with seconds masked (``N s``) and
-  the scratch folder's path written ``<GAME>`` (``out/timings.txt`` is left out);
-- ``echo``: a sha1 of the lines the build said, seconds masked.
+- ``verdicts``: the verdict lines of ``out/judge.txt`` (each factory's and the build's).
+
+Not compared (12-08, the lead): the step reports and what the build said. Their text moves with
+the machine's load (progress lines, the order of the slowest levels) and the golden kept being
+taken again for that; ``--dump`` still writes them for reading.
 
 ``--dump DIR`` also writes the texts themselves (``DIR/<case>/<build>/...``) so a difference can
 be read with a diff tool. ``compare`` names every case, build and file whose record differs and
@@ -84,10 +86,14 @@ def record(got, mask=None):
         out[b] = {"code": g["code"],
                   "files": {f: _sha(t) for f, t in sorted(g["files"].items())},
                   "entities": {f: len(e) for f, e in sorted(g["entities"].items())},
-                  "reports": {f: _sha(mask(t)) for f, t in sorted(g["reports"].items())},
-                  "echo": _sha(mask("\n".join(ln for ln in g["echo"]
-                                                 if not _PROGRESS.match(ln))))}
+                  "verdicts": _verdicts(g["reports"])}
     return out
+
+
+def _verdicts(reports):
+    """The verdict lines of the judge's report, in order (none where the build has no judge)."""
+    text = next((t for f, t in reports.items() if os.path.basename(f) == "judge.txt"), "")
+    return [ln.strip() for ln in text.splitlines() if "verdict: " in ln]
 
 
 def _dump(folder, case, got):
@@ -162,17 +168,17 @@ def differences(a, b):
             x, y = ra[bld], rb[bld]
             if x["code"] != y["code"]:
                 lines.append(f"{case} {bld}: exit {x['code']} | {y['code']}")
-            for part in ("files", "reports"):
+            for part in ("files",):
                 for f in sorted(set(x[part]) | set(y[part])):
                     if x[part].get(f) != y[part].get(f):
                         n = (f" ({x['entities'].get(f)} | {y['entities'].get(f)} entities)"
                              if part == "files" else "")
                         how = "differs" if f in x[part] and f in y[part] else \
                             "only in A" if f in x[part] else "only in B"
-                        lines.append(f"{case} {bld}: {'out/' if part == 'reports' else ''}{f} "
-                                     f"{how}{n}")
-            if x["echo"] != y["echo"]:
-                lines.append(f"{case} {bld}: what the build said differs")
+                        lines.append(f"{case} {bld}: {f} {how}{n}")
+            if x.get("verdicts") != y.get("verdicts"):
+                lines.append(f"{case} {bld}: the verdict differs: {x.get('verdicts')} | "
+                             f"{y.get('verdicts')}")
     return lines
 
 
