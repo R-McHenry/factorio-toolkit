@@ -128,6 +128,52 @@ def _long_set(options, rates, ask):
         and ask <= sum(rates.get(n, 0.0) * c for n, c in o.hands) + 1e-9 for o in options)
 
 
+class _Counted(dict):
+    """A dict that counts its changes (``n``): ``LaneTree.states`` keeps its walk while the
+    tree's moves and roots are as they were."""
+    __slots__ = ("n",)
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.n = 0
+
+    def __setitem__(self, k, v):
+        self.n += 1
+        dict.__setitem__(self, k, v)
+
+    def __delitem__(self, k):
+        self.n += 1
+        dict.__delitem__(self, k)
+
+    def pop(self, *a):
+        self.n += 1
+        return dict.pop(self, *a)
+
+    def popitem(self):
+        self.n += 1
+        return dict.popitem(self)
+
+    def setdefault(self, k, v=None):
+        self.n += 1
+        return dict.setdefault(self, k, v)
+
+    def update(self, *a, **kw):
+        self.n += 1
+        dict.update(self, *a, **kw)
+
+    def clear(self):
+        self.n += 1
+        dict.clear(self)
+
+    def __ior__(self, other):
+        self.n += 1
+        dict.update(self, other)
+        return self
+
+    def copy(self):
+        return _Counted(self)
+
+
 class Tap:
     """A machine (tile rect) fed by inserters of the nets in ``nets``, each picking off a belt
     of the job that holds its item on some lane. ``reject``: ids whose items the machine would
@@ -194,15 +240,27 @@ class Tap:
         tile, each name in order, on a ``free`` tile one (a long hand: two) away whose far side
         lies in the machine. (The finish, W16: the tile-state tree's ``steiner.TapSink`` did
         this for the lane search until it went.)"""
-        x0, y0, x1, y1 = self.rect
-        out = []
-        for h in range(4):
-            for name in (self.inserters if names is None else names):
-                r = 2 if name == "long-handed-inserter" else 1
-                q = (tile[0] + DX[h] * r, tile[1] + DY[h] * r)
-                p = (q[0] + DX[h] * r, q[1] + DY[h] * r)
-                if free(q) and x0 <= p[0] < x1 and y0 <= p[1] < y1:
-                    out.append((q, name, _fdir((h + 2) % 4), None))
+        return [row for row in self._reach(tile, names) if free(row[0])]
+
+    def _reach(self, tile, names=None):
+        """``hands_at``'s rows before ``free`` is asked: where they stand is the machine's
+        shape alone, so it is worked out once a tile (review, empirical[5]: a leg's goal test
+        asked it again for every path it tried)."""
+        geo = self.__dict__.setdefault("_geo", {})
+        names = tuple(self.inserters if names is None else names)
+        key = (tile, names, tuple(self.rect))
+        out = geo.get(key)
+        if out is None:
+            x0, y0, x1, y1 = self.rect
+            out = []
+            for h in range(4):
+                for name in names:
+                    r = 2 if name == "long-handed-inserter" else 1
+                    q = (tile[0] + DX[h] * r, tile[1] + DY[h] * r)
+                    p = (q[0] + DX[h] * r, q[1] + DY[h] * r)
+                    if x0 <= p[0] < x1 and y0 <= p[1] < y1:
+                        out.append((q, name, _fdir((h + 2) % 4), None))
+            geo[key] = out
         return out
 
     def price(self, name):
@@ -321,6 +379,13 @@ class Tap:
         # the price is what the option costs over the cheapest one this machine could still
         # get: nothing where the cheapest hand fits (the leg ends there, as at a belt end)
         base = min([rest for _l, _t, rest in rows] or [0.0])
+        clear = {}                     # tile -> may a hand stand there (but for ``used``)
+
+        def ok(q):
+            got_ = clear.get(q)
+            if got_ is None:
+                got_ = clear[q] = tree.free(q) and q not in on and q not in taken
+            return got_
         for lack, total, rest in rows:
             rest = round(rest - base, 6)
             names = tuple(t for t in self.inserters if lack.get(t, 0) > 0)
@@ -331,8 +396,7 @@ class Tap:
                 if (s[0], s[1]) in self.no_pick:
                     continue           # a host's tile whose other lane this machine would take
                 rows_at = self.hands_at(
-                    (s[0], s[1]), lambda q: tree.free(q) and q not in on and q not in used
-                    and q not in taken, names)
+                    (s[0], s[1]), lambda q: q not in used and ok(q), names)
                 if soft:
                     rows_at = sorted(rows_at, key=lambda row: soft.get(row[0], 0.0))
                 for q, name, direction, arm in rows_at:
@@ -931,8 +995,9 @@ class LaneTree:
     def __init__(self, grid, me, costs=None, table=None):
         self.grid, self.me, self.costs = grid, me, dict(COSTS, **(costs or {}))
         self.moves = _moves_of(table)
-        self.succ = {}        # state -> ("step"|"jump"|"side"|"enter"|"ride", child) | ("split", side, c1, c2)
-        self.roots = {}       # state -> ((L, R) initial, ("start", h) | ("drop", q) | ("stub",))
+        self.succ = _Counted()  # state -> ("step"|"jump"|"side"|"enter"|"ride", child) | ("split", side, c1, c2)
+        self.roots = _Counted()  # state -> ((L, R) initial, ("start", h) | ("drop", q) | ("stub",))
+        self._states = None
         self.rides = set()    # states on host tiles
         self.ride_edges = {}  # ride state -> (via, src, dst, ug, the host's (L, R)) it is entered by
         self.lanes = {}       # state -> (L, R)
@@ -999,7 +1064,8 @@ class LaneTree:
         t.short = dict(self.short)
         t.starved = list(self.starved)
         t.ride_edges = dict(self.ride_edges)
-        t.succ, t.roots, t.rides = dict(self.succ), dict(self.roots), set(self.rides)
+        t.succ, t.roots, t.rides = _Counted(self.succ), _Counted(self.roots), set(self.rides)
+        t._states = None
         t.lanes, t.sink_at = dict(self.lanes), dict(self.sink_at)
         t.also = dict(self.also)
         t.joined = dict(self.joined)
@@ -1014,7 +1080,19 @@ class LaneTree:
         return t
 
     def states(self):
-        """Every state, roots first (sorted), each before its children."""
+        """Every state, roots first (sorted), each before its children. Kept while no move and
+        no root changes (``_Counted``): a leg's set-up and every propagation asked for it
+        again (review, empirical[5])."""
+        succ, roots = self.succ, self.roots
+        if not (isinstance(succ, _Counted) and isinstance(roots, _Counted)):
+            return self._walk()
+        got = self.__dict__.get("_states")
+        if got is None or got[0] is not succ or got[1] is not roots \
+                or got[2] != (succ.n, roots.n):
+            got = self._states = (succ, roots, (succ.n, roots.n), self._walk())
+        return list(got[3])
+
+    def _walk(self):
         out, seen, stack = [], set(), sorted(self.roots, reverse=True)
         while stack:
             s = stack.pop()
@@ -1231,8 +1309,30 @@ class LaneTree:
         orphan = orphan or lone
         ok = True
         every = self.states()
+        # who reads each state's content: its children, a carry hand's drop from it. A round
+        # in which no state changed after one of its readers read it is the fixpoint already:
+        # the round after it would read and write the same, so it is not run (review,
+        # empirical[5]: the round that only confirmed was half of every propagation)
+        pos = {s: k for k, s in enumerate(every)}
+        early = {}                         # state -> the earliest place a reader of it holds
+        for s in every:
+            if s in self.rides:
+                ps = preds.get(s, ())
+                deps = [ps[0][1]] if self.ride_edges.get(s) is not None and len(ps) == 1 \
+                    else []
+            else:
+                deps = [p for _h, p in preds.get(s, ())] + [
+                    picked[q] for q in drops.get(s, ()) if q in picked]
+            for p in deps:
+                if pos[s] < early.get(p, len(every)):
+                    early[p] = pos[s]
+
+        def _seen(s):
+            # what a reader of ``s`` read of it before ``s`` was done this round
+            return content[s] if s in content else self.lanes.get(s, (EMPTY, EMPTY))
         for _round in range(len(every) + 3):
             changed, ok = False, True      # judged at the fixpoint: a state fed before its
+            stale = False                  # (a state changed after a reader read it)
             for s in every:                # feeders have content looks lost for a round
                 if s in self.rides:
                     edge = self.ride_edges.get(s)
@@ -1246,6 +1346,8 @@ class LaneTree:
                         ok = False
                         got = content.get(s, self.lanes.get(s, (EMPTY, EMPTY)))
                     if content.get(s) != got:
+                        stale = stale or (early.get(s, len(every)) <= pos[s]
+                                          and got != _seen(s))
                         content[s] = got
                         changed = True
                     continue
@@ -1288,9 +1390,10 @@ class LaneTree:
                     ok = False
                     ids = (EMPTY, EMPTY)
                 if content.get(s) != ids:
+                    stale = stale or (early.get(s, len(every)) <= pos[s] and ids != _seen(s))
                     content[s] = ids
                     changed = True
-            if not changed:
+            if not changed or not stale:
                 break
         for s in every:
             self.lanes[s] = content.get(s, self.lanes.get(s, (EMPTY, EMPTY)))
@@ -1741,8 +1844,9 @@ def _usable(hosts, info, me, goals, met):
             todo += hosts[u].next
         reach[t] = False
         return False
+    bad = _down_bad(hosts, me, goals, met) if use else ()
     todo = [t for t, h in sorted(hosts.items()) if h.kind != "splitter"
-            and any((h.lanes[ln] == EMPTY or t in own) and _down_ok(hosts, t, ln, me, goals, met)
+            and any((h.lanes[ln] == EMPTY or t in own) and (t, ln) not in bad
                     for ln in (0, 1)) and useful(t)] if use else []
     keep = set()
     while todo:
@@ -1850,12 +1954,53 @@ def _down_ok(hosts, tile, lane, me, goals, met, content=None):
     return True
 
 
+def _down_bad(hosts, me, goals, met):
+    """{(tile, lane)} of every host where ``_down_ok`` says no, in one pass over the hosts:
+    a place fails where the walk from it reaches a place that fails by itself (a lane another
+    id holds, another net's belt end or a poisoned pick, a met goal it would break, a step the
+    table has no move for). ``_down_ok`` walked the chain from every tile and lane again, which
+    on a long host was most of every leg's set-up (review, empirical[5])."""
+    bad, back = [], {}
+    for t, host in hosts.items():
+        for ln in (0, 1):
+            lanes = host.lanes
+            fail = lanes[ln] not in (EMPTY, me) or bool(host.ends or host.poison)
+            if not fail and t in met:
+                g = goals[met[t]]
+                have = list(lanes)
+                have[ln] = me
+                fail = (isinstance(g, Fixed) and not lanes_ok(g.need, have[0], have[1], me)) \
+                    or (isinstance(g, Tap) and me in g.reject)
+            if not fail:
+                for u in host.next:
+                    nh = hosts[u]
+                    via = _hop_via(host, nh)
+                    if via is None:
+                        fail = True
+                        break
+                    edges, _blocked = phys.moves(via, host.heading * 4, nh.heading * 4,
+                                                 "in" if nh.kind == "ug_in" else "out")
+                    for a, b, _r in edges:
+                        if _LI[a] == ln:
+                            back.setdefault((u, _LI[b]), []).append((t, ln))
+            if fail:
+                bad.append((t, ln))
+    out = set()
+    while bad:
+        x = bad.pop()
+        if x not in out:
+            out.add(x)
+            bad += back.get(x, ())
+    return out
+
+
 def _host_entries(hosts, me, goals, met, taken):
     """Entries into the hosts: {(tile, src heading): (hn, ex, via, ug, (L, R), down_ok bits,
     kind 1)} for every side of every host tile a belt may enter (an unfed empty belt turns; a
     curve is never entered: a second feed would turn it into a side-load and move the host's
     own items)."""
     out = {}
+    bad = _down_bad(hosts, me, goals, met)
     for t, host in hosts.items():
         if t in taken or host.kind == "splitter":
             continue
@@ -1885,7 +2030,7 @@ def _host_entries(hosts, me, goals, met, taken):
                 if ok:
                     out[(t, src)] = (host.heading, 0, _VIA[via], 1, content, ok, 1)
             continue
-        ok = sum(1 << ln for ln in (0, 1) if _down_ok(hosts, t, ln, me, goals, met))
+        ok = sum(1 << ln for ln in (0, 1) if (t, ln) not in bad)
         if not ok:
             continue
         for src in range(4):
