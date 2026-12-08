@@ -2771,13 +2771,16 @@ def _net_joints(flat, table, members):
     return frozenset(out)
 
 
-def _fragments(cat, job, loose, taken):
+def _fragments(cat, job, loose, taken, runs=None):
     """The finish, W9: the pieces of a holed route that still lead to an end. ``loose``: the
     carriers of a plain net's committed route that are on no path from a driver to a consumer
     now; ``taken``: the tiles of what is kept. A piece is a run of belts that nothing feeds any
     more (one first belt, the tile behind it free: the hole) and that still reaches a consumer
-    of the net by its own belts and hands. It stays as it stands, and the tile behind its first
-    belt becomes a belt end of the net: the growth then lays what the hole takes and no more.
+    of the net by its own belts and hands. ``runs``: {goal: {tile: heading}} the belts of the
+    net that stand from each goal's own belt on (a unit's port belt), which a piece may feed
+    from a side as the search may have laid it (``_end_runs``). A piece stays as it stands,
+    and the tile behind its first belt becomes a belt end of the net: the growth then lays what
+    the hole takes and no more.
     -> [(carriers, (tile, heading) the new belt end, the job's belt ends it meets, the machine
     keys its hands feed)]."""
     st = _standing_of(cat, loose)
@@ -2858,11 +2861,40 @@ def _fragments(cat, job, loose, taken):
             ents[id(ent_at[q])] = ent_at[q]
         if not ok:
             continue
+        # a goal the piece meets: its last belt is the goal's (the tile behind the end, heading
+        # in), or it feeds the end's own belt run as it stands from a side, as the search may
+        # lay it (a unit's port belt joined from the side: redgreen's gear into ins.in2)
+        fronts = {(t[0] + _DX[at[t][0]], t[1] + _DY[at[t][0]]): at[t][0] for t in tiles
+                  if not succ[t] and at[t][1] in ("belt", "ug_out")}
         goals = [(tuple(t), gh) for t, gh in job.goals
-                 if tuple(t) in tiles and at[tuple(t)][0] == gh and not succ[tuple(t)]]
+                 if (tuple(t) in tiles and at[tuple(t)][0] == gh and not succ[tuple(t)])
+                 or any(f in fronts and fronts[f] != (rh + 2) % 4
+                        for f, rh in (runs or {}).get((tuple(t), gh), {}).items())]
         if not goals and not keys:
             continue
         out.append((list(ents.values()), (behind, h), goals, keys))
+    return out
+
+
+def _end_runs(cat, job, members, on_ground):
+    """{goal: {tile: heading}}: from each belt goal's own belt (the tile past the goal) on, the
+    transport belts of the net that stand on ``on_ground`` ({tile: entity}), followed while
+    they carry one of ``members``."""
+    out = {}
+    for t, gh in job.goals:
+        t = tuple(t)
+        run, cur = {}, (t[0] + _DX[gh], t[1] + _DY[gh])
+        while cur not in run and len(run) < 64:
+            e = on_ground.get(cur)
+            if e is None or not cat.has_entity(e.name) or cat.kind(e.name) != "transport-belt" \
+                    or not set(members) & set(fkpmod.net_names(e.attrs.get("net")) or ()):
+                break
+            h = _heading(e)
+            if h is None:
+                break
+            run[cur] = h
+            cur = (cur[0] + _DX[h], cur[1] + _DY[h])
+        out[(t, gh)] = run
     return out
 
 
@@ -2987,7 +3019,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                             alone={to.get(k, k): v for k, v in (j.alone or {}).items()})
         return _replace(moved(sjob), parts=tuple(moved(p) for p in sjob.parts))
 
-    def search(sjob, st, extra=(), member=None, sides=True):
+    def search(sjob, st, extra=(), member=None, sides=True, lift=()):
         """One lane job over ``st`` on the ground and ``extra`` (carriers of the net that are
         no part of ``st``). -> (plan, report words, tree, notes, the job searched), or (None,
         why, ...)."""
@@ -3020,7 +3052,9 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         how = None
         nb = _near_box(sjob, box)
         for b in ([nb, box] if nb is not None and nb != box else [box]):
-            gents, gframes = _clipped(ground + list(extra), frames, b)
+            lifted = {id(e) for e in lift}
+            gents, gframes = _clipped([e for e in ground if id(e) not in lifted] + list(extra),
+                                      frames, b)
             gterrain = _clipped((), terrain, b)[1] if terrain else terrain
             blocked = (_ground(cat, gents, gframes, js, net, gterrain, b)
                        | (set(avoid) - set(job.ends())))
@@ -3143,16 +3177,17 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         out = [e for e in route if e.key in mine]
         laid = [e for e in route if e.key not in mine]
     else:
-        frags = _fragments(cat, job, [e for e in old if e not in kept],
-                           {t for e in kept for t in fkpmod.tiles_of(cat, e)}) \
-            if kind == "plain" else []
         on_ground = held()
+        runs = _end_runs(cat, job, members, on_ground)
+        frags = _fragments(cat, job, [e for e in old if e not in kept],
+                           {t for e in kept for t in fkpmod.tiles_of(cat, e)}, runs) \
+            if kind == "plain" else []
         off = terrain if isinstance(terrain, (set, frozenset)) else set(terrain or ())
         frags = [f for f in frags if f[1][0] not in on_ground and f[1][0] not in frames
                  and f[1][0] not in off and not (f[3] and f[3] <= served)]
         plan = None
         for pieces in ([frags, []] if frags else [[]]):
-            sjob, extra, upto = job, [], []
+            sjob, extra, upto, bridge, through = job, [], [], [], set()
             if pieces:
                 # the belts a driver still feeds up to the hole stand too: the tree's leaf
                 # there is where the mend starts (a tail no leg uses is taken up after)
@@ -3160,11 +3195,22 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                 have = {id(e) for e in kept}
                 upto = [e for e in old if id(e) not in have and id(e) not in past
                         and e.key in fed and _is_belt(cat, e)]
-            st = _standing_of(cat, kept + upto, must_keep=seed, net=net)
+                # those a driver feeds through an end's own belt run (the route went on past a
+                # unit's port belt it joined, as the search laid it: ``_end_runs``) join the tree
+                # by that run: it stands in the tree for the search and is no carrier of the net
+                fronts = {t for e in upto for t in fkpmod.tiles_of(cat, e)}
+                # (the end that run is of is met where the tree stands: the search leaves it)
+                bridge, through = [], set()
+                for gl, run in runs.items():
+                    (x, y), h = list(run.items())[-1] if run else ((None, None), 0)
+                    if run and (x + _DX[h], y + _DY[h]) in fronts:
+                        bridge += [on_ground[t] for t in run]
+                        through.add(gl)
+            st = _standing_of(cat, kept + upto + bridge, must_keep=seed, net=net)
             if st is None:
                 return None, "a carrier of its route is none the lane search knows", kept
             if pieces:
-                met = {gl for f in pieces for gl in f[2]}
+                met = {gl for f in pieces for gl in f[2]} | through
                 fed_taps = set().union(*(f[3] for f in pieces))
                 sjob = _replace(job, goals=[gl for gl in job.goals
                                             if (tuple(gl[0]), gl[1]) not in met]
@@ -3172,7 +3218,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                                 taps=[t for t in job.taps if t[0] not in fed_taps])
                 extra = [e for f in pieces for e in f[0]]
             wjob = sjob
-            plan, how, tree, more, sjob = search(sjob, st, extra)
+            plan, how, tree, more, sjob = search(sjob, st, extra, lift=bridge)
             if plan is not None:
                 break
         if plan is None:
@@ -3185,10 +3231,13 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
                               f"{', '.join(riders)}, which ride"
                               f"{'s' if len(riders) == 1 else ''} it"), None
             return None, how, kept
-        got = place(plan, kept + upto, plain_tag, lambda e: "")
+        got = place(plan, kept + upto + bridge, plain_tag, lambda e: "")
         if isinstance(got, str):
             return None, got, kept
         out, laid, turned, gone = got
+        lent = {e.key for e in bridge}
+        out = [e for e in out if e.key not in lent]
+        gone = [e for e in gone if e.key not in lent]
         out += extra
         stay += len(extra) + len(upto)
         # a kept carrier the plan has not: the belt a splitter was cut into, or a tail past
