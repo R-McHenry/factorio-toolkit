@@ -1039,6 +1039,10 @@ class LaneTree:
         #: driver turns one into a curve
         self.lent = frozenset()
         self.ride_edges = {}  # ride state -> (via, src, dst, ug, the host's (L, R)) it is entered by
+        #: (own state, ride state) -> the same, for each ``enter`` move: a ride state fed twice
+        #: (along its host, and from the side by the tree's own belt) has one ``ride_edges`` entry,
+        #: and the side-load's own move is what blocks a lane (an underground's closed side)
+        self.enter_edges = {}
         self.lanes = {}       # state -> (L, R)
         self.sink_at = {}     # state -> goal index
         # 5.0: goal index -> state, a tap met on a state that already meets another goal (two
@@ -1103,6 +1107,7 @@ class LaneTree:
         t.short = dict(self.short)
         t.starved = list(self.starved)
         t.ride_edges = dict(self.ride_edges)
+        t.enter_edges = dict(self.enter_edges)
         t.lent = self.lent
         t.succ, t.roots, t.rides = _Counted(self.succ), _Counted(self.roots), set(self.rides)
         t._states = None
@@ -1347,6 +1352,8 @@ class LaneTree:
             stale = False                  # (a state changed after a reader read it)
             for row in rows:               # feeders have content looks lost for a round
                 s = row[0]
+                if row[1] == "check":
+                    continue                   # read once at the fixpoint, below
                 if row[1]:
                     via, src, dst, ug, host = row[2]
                     p = row[3]
@@ -1397,6 +1404,14 @@ class LaneTree:
                     changed = True
             if not changed or not stale:
                 break
+        for row in rows:
+            if row[1] == "check":
+                # 5.0.1: an own belt's side-load onto a ride state fed along its host too, by
+                # its own move, on what its feeder holds at the fixpoint
+                via, src, dst, ug, host = row[2]
+                held = content[row[3]] if row[3] in content else lanes_get(row[3], EE)
+                if me in held and _merge(self.moves, via, src, dst, ug, held, host, me) is None:
+                    ok = False
         for s in every:
             self.lanes[s] = content.get(s, self.lanes.get(s, (EMPTY, EMPTY)))
         ok = ok and not orphan
@@ -1456,6 +1471,14 @@ class LaneTree:
                 ps = preds.get(s, ())
                 if edge is not None and len(ps) == 1:
                     rows.append((s, True, edge, ps[0][1]))
+                elif len(ps) > 1:
+                    # 5.0.1 (fuzz z1_26): a ride state fed along its host and from the side by
+                    # an own belt (``enter``): its lanes stay the host's, but the side-load is
+                    # checked by its own move, which blocks a lane onto an underground's closed
+                    # side (the game stops those items there)
+                    for _h, p in ps:
+                        if self.succ.get(p, ("",)) == ("enter", s) and (p, s) in self.enter_edges:
+                            rows.append((s, "check", self.enter_edges[(p, s)], p))
                 continue                      # a drop onto a host: its lanes are its own
             kind = self.carrier(s)
             hd = self.out_heading(s) if kind == "belt" else s[2]
@@ -1551,7 +1574,11 @@ class LaneTree:
         """The lanes (0, 1) of child ``c`` that items on lane ``ln`` of ``a`` move onto, by the
         table (``lanephys.fed`` with every feed of ``c`` as it stands, a ride's edge, a tunnel)."""
         if c in self.rides:
-            edge = self.ride_edges.get(c)
+            # 5.0.1 (fuzz z1_26): the move from ``a`` itself where ``a`` enters ``c`` from the
+            # side; the ride edge is the host's own feed (a tunnel, a step), whose lanes all pass
+            edge = self.enter_edges.get((a, c)) if self.succ.get(a, ("",)) == ("enter", c) \
+                else None
+            edge = edge or self.ride_edges.get(c)
             if edge is None:
                 return []
             via, src, dst, ug, _host = edge
@@ -2165,7 +2192,9 @@ def _tree_entries(tree, goals, skip=()):
     # the states upstream of such a side-load are tried like any other
     lossy = set()
     if simple:
-        todo = [a for a, mv in tree.succ.items() if mv[0] == "side" and tree.carrier(mv[1]) != "belt"]
+        todo = [a for a, mv in tree.succ.items() if mv[0] == "side" and tree.carrier(mv[1]) != "belt"
+                or mv[0] == "enter" and tree.moves[tree.enter_edges[(a, mv[1])][:4]][1] >= 0
+                if mv[0] != "enter" or (a, mv[1]) in tree.enter_edges]
         while todo:
             s = todo.pop()
             if s not in lossy:
@@ -3375,6 +3404,7 @@ def _attach(tree, path, how, goal_i, goals, entries, tapped=None, hops=None, far
             src = _towards(a, b)
             e = entries[((b[0], b[1]), src)]
             t.ride_edges[b] = (e[2], src, e[0], e[3], e[4])
+            t.enter_edges[(a, b)] = t.ride_edges[b]
         elif mv == RIDE:
             was = t.succ.get(a)
             t.succ[a] = ("ride2", was[1], b) if was is not None and was[0] == "ride" \
