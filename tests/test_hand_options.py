@@ -117,12 +117,26 @@ class ExtremesTest(_Fresh):
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n.status for n in rep.nets.values()}, {"connected"})
 
-    def test_plain_inserters_a_ring_on_every_near_tile(self):
+    def test_plain_inserters_meet_the_flow_on_the_ring_the_landfill_hand_leaves(self):
         # the same machine where the design pins the plain inserter (0.857/s): 9.4/s is eleven
-        # of them, and with the landfill's own hand every one of its twelve near tiles holds one
-        flat, r = routed(ONE, 0.188, hand="inserter")
+        # of them. With the far row off that is the ring, every near tile but the landfill
+        # hand's holding one. With it "last" (the default) the landfill net's end (0.188/s) is
+        # one a long hand serves, priced against the short one and the belts (the finish's
+        # target 3, PLAN-ROUTER "Changed 12-06 evening": carriers at or below 4.3.0); the
+        # negotiation then keeps a whole set of plain and long hands round it, on 54 carriers
+        # where the ring laid in order takes 69 (test round 1 of the finish)
+        off = handopts.Settings(far=handopts.Choice("off"))
+        flat, r = routed(ONE, 0.188, settings=off, hand="inserter")
         self.assertEqual(r.failed, {})
         self.assertEqual(hands_on(r, "a/m0", "~st"), {("inserter", "near"): 11})
+        self.assertEqual(sum(hands_on(r, "a/m0", "~lf").values()), 1)
+        flat, r = routed(ONE, 0.188, hand="inserter")
+        self.assertEqual(r.failed, {})
+        got = hands_on(r, "a/m0", "~st")
+        self.assertLessEqual({n for n, _ring in got}, {"inserter", "long-handed-inserter"}, got)
+        self.assertGreater(got[("inserter", "near")], 0, got)
+        self.assertLessEqual(sum(got.values()), 11, got)
+        self.assertGreaterEqual(carried(got) + 1e-6, 9.4, got)
         self.assertEqual(sum(hands_on(r, "a/m0", "~lf").values()), 1)
         self.assertNotIn("a/m0 gets", line(r, "st"))
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
@@ -173,10 +187,15 @@ class ForceTest(unittest.TestCase):
     def setUp(self):
         self.addCleanup(setattr, avail, "_snapshot", avail._snapshot)
 
-    def test_no_fast_inserter_in_the_force_a_ring_of_plain_ones(self):
+    def test_no_fast_inserter_in_the_force_plain_and_long_hands(self):
+        # (9.4/s: a whole set of the force's two hands, plain and long; which set follows the
+        # ground and the landfill net's long hand: ExtremesTest)
         avail.install(stock("inserter", "long-handed-inserter"))
         _flat, r = routed(ONE, 0.188, hand="inserter", pinned_hand=False)
-        self.assertEqual(hands_on(r, "a/m0", "~st"), {("inserter", "near"): 11})
+        got = hands_on(r, "a/m0", "~st")
+        self.assertLessEqual({n for n, _ring in got}, {"inserter", "long-handed-inserter"}, got)
+        self.assertGreater(got[("inserter", "near")], 0, got)
+        self.assertGreaterEqual(carried(got) + 1e-6, 9.4, got)
         self.assertNotIn("a/m0 gets", line(r, "st"))
         _flat, r = routed(ONE, 0.2, hand="inserter", pinned_hand=False)
         got = hands_on(r, "a/m0", "~st")
@@ -210,7 +229,13 @@ class TypeTest(_Fresh):
                                 types={"fast-inserter": handopts.Choice("off"),
                                        "bulk-inserter": handopts.Choice("off")})
         _flat, r = routed(ONE, 0.188, settings=off)
-        self.assertEqual(hands_on(r, "a/m0", "~st"), {("inserter", "near"): 11})
+        laid = {e.name for e in r.layout.entities.values()
+                if e.owner in ("~st", "~lf") and "inserter" in e.name}
+        self.assertLessEqual(laid, {"inserter", "long-handed-inserter"}, laid)
+        got = hands_on(r, "a/m0", "~st")
+        self.assertGreater(got[("inserter", "near")], 0, got)
+        self.assertGreaterEqual(carried(got) + 1e-6, 9.4, got)
+        self.assertNotIn("a/m0 gets", line(r, "st"))
 
     def test_types_priced_apart_mix_on_one_machine(self):
         # 12.5/s at a bulk hand of 4 (a bulk inserter moves 10/s, a fast one 2.5): with the bulk

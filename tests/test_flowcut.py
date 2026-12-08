@@ -202,7 +202,12 @@ class CutTest(unittest.TestCase):
     def test_a_router_hand_at_capacity_is_the_cut(self):
         j = unit("alongside", bounds=ROOMY)
         els = flowcut.cut(j, "fe")
-        self.assertEqual([e.kind for e in els[:2]], ["hand", "hand"])
+        # the chest's one hand at the source binds. The sink chest's first hand (``~fe/i0``)
+        # is at capacity too, but ``~fe/i1`` drops into the same chest from further down the
+        # belt with room: the row is not what binds, so it is no element of the cut (the
+        # finish's target 2, group 6, ``flowcut._hand_row_binds``; it was the cut's second)
+        self.assertEqual([e.kind for e in els[:1]], ["hand"])
+        self.assertNotIn(("~fe/i0", ""), [e.node for e in els])
         first = els[0]
         self.assertEqual(first.node, ("~fe/i2", ""))             # the one the row names
         self.assertEqual((first.asked, first.carries, first.own), (5.0, 2.5, "router"))

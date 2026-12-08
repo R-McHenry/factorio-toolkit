@@ -105,7 +105,10 @@ class SizingTest(_Fresh):
             self.assertEqual(hands_of(again.layout, "h/k"), hands_of(new.layout, "h/k"))
 
     def test_a_unit_with_one_hand_a_link_keys_as_before(self):
-        # no link above one hand: no sizing part, so a stored unit's key does not move
+        # no link above one hand: no sizing part and no option list. Where the far row is off
+        # the key does not move. With it "last" (the default) each of these ends is one a long
+        # hand alone serves, priced against the short one and the belts in one search (the
+        # finish's target 3), and the key names that and nothing more: ``(key, side, "far")``
         flat, lay = placed(CAB.replace("rate=2", "rate=0.5").replace(", rate=4", "").replace(
             "a2 = Assembler<recipe=copper-cable> @(7, 9)\n", "").replace("a1, a2", "a1"))
         seen = []
@@ -113,14 +116,22 @@ class SizingTest(_Fresh):
 
         def spy(*a, **k):
             parts = real(*a, **k)
-            seen.append([n for n, _v in parts or ()])
+            seen.append(dict(parts or ()))
             return parts
         # at a hand of 2 every inserter type alone carries the cable (2/s): one hand, whichever
+        off = {"": ladder.Ladder(hands=handopts.Settings(far=handopts.Choice("off")))}
+        with mock.patch.object(route, "unit_parts", spy):
+            route.route_layout(flat, lay, CAT, hand_size=(2, 2), ladders=off)
+        self.assertTrue(seen)
+        self.assertTrue(all("sizing" not in p and "hand options" not in p for p in seen), seen)
+        del seen[:]
         with mock.patch.object(route, "unit_parts", spy):
             route.route_layout(flat, lay, CAT, hand_size=(2, 2))
         self.assertTrue(seen)
-        self.assertTrue(all("sizing" not in names and "hand options" not in names
-                            for names in seen), seen)
+        self.assertTrue(all("sizing" not in p for p in seen), seen)
+        ends = [end for p in seen for _net, rows in p.get("hand options", ()) for end in rows]
+        self.assertTrue(ends, seen)
+        self.assertTrue(all(len(end) == 3 and end[2] == "far" for end in ends), ends)
 
 
 class BulkTest(_Fresh):
