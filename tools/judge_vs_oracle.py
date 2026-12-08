@@ -133,12 +133,13 @@ def _span(chain):
     return f"{'/'.join(lanes)} lane of {name} ({len(chain)} tiles)"
 
 
-def walk(o, p, rr, end, role, ticks):
+def walk(o, p, rr, end, role, ticks, records=None):
     """The determined elements on the path of a differing end, nearest first: its arm(s), the lane
     each one serves (as far as the lane runs without a branch), and that lane's other arms. ->
-    text lines."""
+    text lines; each element also appended to ``records`` as a dict (``compare``)."""
     lg, res = rr.lg, rr.res
     out = []
+    records = records if records is not None else []
     node = (end, "")
     if node not in lg.nodes:
         return [f"    the judge has no node for {end}"]
@@ -150,6 +151,10 @@ def walk(o, p, rr, end, role, ticks):
         got = o.inspect(p, a)
         out.append(f"    arm {a}: judge moves {jf:.3f}/s; game {got.get('status')}, holds "
                    f"{(got.get('held') or {}).get('count', 0)}")
+        records.append({"element": a, "kind": "arm", "judge": jf,
+                        "game": {"status": got.get("status"),
+                                 "held": (got.get("held") or {}).get("count", 0)},
+                        "why": "the end's own arm: its moved rate is the end's figure"})
         lanes_ = [e.dst for e in lg.out.get(arm, ())] if role == "driver" else \
             [e.src for e in lg.inn.get(arm, ())]
         lanes_ = [n for n in lanes_ if n[1] in ("L", "R")]
@@ -173,16 +178,33 @@ def walk(o, p, rr, end, role, ticks):
                        f"{_span(chain)}{'; ' + kind if kind else ''}")
             out.append(f"      judge: {jin:.3f}/s into it; game: holds {sum(held)} items "
                        f"({max(held) if held else 0} on its fullest tile; 4 is a full lane)")
+            records.append({"element": _span(chain), "kind": "lane",
+                            "tiles": [n[0] for n in chain], "lane": ln[1],
+                            "judge": jin, "game": {"held": sum(held),
+                                                   "fullest": max(held) if held else 0},
+                            "dead_end": bool(kind),
+                            "why": ("the lane the end's arm "
+                                    + ("drops on" if role == "driver" else "picks from")
+                                    + ", as far as it runs without a branch"
+                                    + ("; a dead end: it leaves only by arms" if kind else ""))})
             if peers:
                 verb = "take from it" if role == "driver" else "put on it"
                 for k, f in sorted(jpeer.items(), key=lambda kv: -kv[1]):
                     st = o.inspect(p, k)
                     out.append(f"      arm {k} ({verb}): judge {f:.3f}/s; game {st.get('status')}"
                                f" (picks from {st.get('pickup')}, drops on {st.get('drop')})")
+                    records.append({"element": k, "kind": "arm", "judge": f,
+                                    "game": {"status": st.get("status"),
+                                             "pickup": st.get("pickup"), "drop": st.get("drop")},
+                                    "why": f"another arm that {verb.split()[0]}s "
+                                           f"{'from' if role == 'driver' else 'onto'} that lane"})
     return out
 
 
 def compare(entry, layout=None, ticks=3600, tol=0.05, tiles=False):
+    """-> (text, number of ends that differ, data): data is {"entry", "layout", "factorio",
+    "settled", "windows", "ends": [{end, role, item, asked, judge, game, differs}], "elements":
+    [{end, role, judge_end, game_end, element, kind, judge, game, why, ...}]}."""
     flat, lay, lay_path, asks, hands, stack, cat = load(entry, layout)
     jl, order, rr = judge(flat, lay, cat, hands)
     lines = [f"{os.path.basename(entry)}: {os.path.relpath(lay_path, entry)}, hands {hands}"]
@@ -204,6 +226,13 @@ def compare(entry, layout=None, ticks=3600, tol=0.05, tiles=False):
             rows.append((r.end, role, r.item, r.asked, jv, r.got))
         off = [x for x in rows if x[4] is not None and not _close(x[4], x[5], tol, floor)]
         none = [x for x in rows if x[4] is None]
+        elements = []
+        data = {"entry": os.path.basename(os.path.normpath(entry)),
+                "layout": os.path.relpath(lay_path, entry), "factorio": m.game,
+                "hands": m.hands, "settled": m.settled, "windows": m.windows,
+                "ends": [{"end": x[0], "role": x[1], "item": x[2], "asked": x[3],
+                          "judge": x[4], "game": x[5], "differs": x in off} for x in rows],
+                "elements": elements}
         if not off:
             lines.append(f"all ends agree ({len(rows) - len(none)} ends within {tol:.0%} or one "
                          "item)" + (f"; the judge has no figure for {len(none)}" if none else ""))
@@ -219,7 +248,11 @@ def compare(entry, layout=None, ticks=3600, tol=0.05, tiles=False):
                          "are a snapshot at the window's end):")
             for end, role, item, asked, jv, got in off:
                 lines.append(f"  {end} ({role}, judge {jv:.3f}, game {got:.3f}):")
-                lines += walk(o, p, rr, end, role, ticks)
+                recs = []
+                lines += walk(o, p, rr, end, role, ticks, recs)
+                for rec in recs:
+                    elements.append(dict({"end": end, "role": role, "judge_end": jv,
+                                          "game_end": got}, **rec))
         if tiles:
             flows = o.flow(p, order, ticks, strict=False)
             lines.append("per tile (not determined for a net with many paths: judge and game may "
@@ -230,7 +263,7 @@ def compare(entry, layout=None, ticks=3600, tol=0.05, tiles=False):
                     g = sum(g.values())
                     lines.append(f"  {key:22} judge {sum(jl[key]):7.3f} ({jl[key][0]:.2f}/"
                                  f"{jl[key][1]:.2f})  game {g:7.3f}")
-    return "\n".join(lines), len(off)
+    return "\n".join(lines), len(off), data
 
 
 def _f(v):
@@ -245,9 +278,13 @@ def main(argv=None):
     ap.add_argument("--tol", type=float, default=0.05)
     ap.add_argument("--tiles", action="store_true",
                     help="also every belt tile's flow, judge and game (not determined)")
+    ap.add_argument("--json", help="also write the findings as data to this file")
     a = ap.parse_args(argv)
-    text, _n = compare(a.entry, a.layout, a.ticks, a.tol, a.tiles)
+    text, _n, data = compare(a.entry, a.layout, a.ticks, a.tol, a.tiles)
     print(text)
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=1, default=str)
     return 0
 
 
