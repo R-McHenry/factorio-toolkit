@@ -5121,7 +5121,17 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
         views, said, found, hard_near = {}, {}, {}, {}
         cxs = cxs or {}
-        # (the state's own copy of the hard ground is the one its searches are handed)
+        # the hard ground as far as a search of the unit reads it: its nets' boxes and twice
+        # the clip round them (``_route_in`` clips to its box and ``_CLIP``; ``_serving_only``
+        # to the laid carriers and ``_CLIP``, then ``_CLIP`` again). Every ground of the
+        # negotiation was the whole layout before, each search clipping it again
+        # (negotiation[2]). The state's own copy is the one its searches are handed
+        boxes = [net_frames(n)[1] for n in plain]
+        if boxes:
+            m = 2 * _CLIP + 2
+            a0, b0 = min(b[0] for b in boxes) - m, min(b[1] for b in boxes) - m
+            a1, b1 = max(b[2] for b in boxes) + m, max(b[3] for b in boxes) + m
+            hard = [e for e in hard if a0 <= e.x < a1 and b0 <= e.y < b1]
         state0 = unitroute.UnitState(cat, hard)
         hard = state0.hard
 

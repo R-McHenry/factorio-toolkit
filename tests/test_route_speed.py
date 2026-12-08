@@ -68,6 +68,32 @@ class SameSearchOnce(unittest.TestCase):
         self.assertEqual(sorted(r1.failed), sorted(r2.failed))
         self.assertLess(n2, n1)
 
+    def test_far_ground_not_handed_on(self):
+        """What stands far outside the unit's box is in no ground its searches are handed
+        (negotiation[2]: every ground was the whole layout), and the routes are the same."""
+        from fkcore import fkp
+        cat = Catalog.load()
+        f = lang.parse(GREEN_CELL, "g.fk")
+        flat = elaborate(f, dict(f.modules), cat, "g")
+        lay0, _n = expand.expand_factory(flat, cat)
+        lay1, _n = expand.expand_factory(flat, cat)
+        w, h = lay1.size
+        for i in range(300):
+            lay1.add(fkp.Entity(f"far/c{i}", "wooden-chest", w + 100 + (i % 30) + 0.5,
+                                h + 100 + i // 30 + 0.5, None, {}))
+        real, sizes = route._route_one, []
+
+        def seen(cat_, job, ents, *a, **kw):
+            sizes.append(sum(1 for e in ents if e.key.startswith("far/")))
+            return real(cat_, job, ents, *a, **kw)
+        r0 = route.route_layout(flat, lay0, cat)
+        with mock.patch.object(route, "_route_one", seen):
+            r1 = route.route_layout(flat, lay1, cat)
+        self.assertTrue(sizes)
+        self.assertEqual(max(sizes), 0)
+        self.assertEqual([x for x in _sig(r1.layout) if not x[0].startswith("far/")],
+                         _sig(r0.layout))
+
     def test_ground_named_by_its_routes(self):
         st = unitroute.UnitState(None, [object() for _ in range(5)])
         st.routes = {"a": [1, 2], "b": [3], "c": [4, 5, 6]}
