@@ -1,5 +1,6 @@
-"""The corpus (SPEC part 12): every entry's format, and admission's comparison (C2) against a fake
-oracle. Offline: nothing is routed and no game runs."""
+"""The corpus (SPEC part 12): every entry's format, admission's comparison against a fake oracle, the
+offline judge on stored layouts and the rounds. No game runs; two small hourglass cases are routed.
+Budget: 20 s."""
 from __future__ import annotations
 
 import json
@@ -29,19 +30,22 @@ class FormatTest(unittest.TestCase):
             self.assertIn(want, names)
 
     def test_every_entry_is_well_formed(self):
-        """C2/C4 record: every end in asks.json is an end of the design and stands in the layout,
-        with the design's role; every end has a rate, or null when marked intermittent; every design end is listed."""
+        """SPEC C2 and A6: an entry is the design and its layout; every end in asks.json is an end
+        of the design and stands in the layout, with the design's role; every end has a figure,
+        or null when marked intermittent; every design end is listed."""
         for e in ENTRIES:
             with self.subTest(entry=e.name):
                 self.assertEqual(corpus.check_entry(e, CAT), [])
 
     def test_every_consumer_with_a_figure_is_positive(self):
+        """SPEC A6: a figure is a rate above zero."""
         for e in ENTRIES:
             for end, a in e.ends.items():
                 if a.get("rate") is not None:
                     self.assertGreater(a["rate"], 0, (e.name, end))
 
     def test_hourglass_asks_are_the_bench_s(self):
+        """SPEC C4: the asks are the bench's own, never lowered."""
         import hourglass as hg
         for e in ENTRIES:
             if not e.name.startswith("hourglass-"):
@@ -53,10 +57,13 @@ class FormatTest(unittest.TestCase):
                 self.assertEqual({e.ends[f"c{j}"]["rate"] for j in range(nc)}, {each})
 
     def test_admitted_records_match_their_layout(self):
+        """SPEC C2 and C3: an admission is the record of a pass on this layout, at a named
+        Factorio version."""
         for e in ENTRIES:
             adm = e.admitted
             if adm:
                 self.assertEqual(adm["layout_sha256"], corpus.sha256(e.path("layout.fkp")), e.name)
+                self.assertTrue(str(adm.get("factorio", "")).startswith("2."), e.name)
 
     def test_a_missing_end_is_found(self):
         e = next(x for x in ENTRIES if x.name == "hourglass-8to8")
@@ -126,6 +133,7 @@ class _FakeOracle:
 
 
 class AdmitTest(unittest.TestCase):
+    """SPEC C2: admitted when every consumer end measures within 5% of its ask."""
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         src = next(x for x in ENTRIES if x.name == "hourglass-8to8")
@@ -203,6 +211,7 @@ class AdmitTest(unittest.TestCase):
 
 
 class JudgeTest(unittest.TestCase):
+    """SPEC C1, C5 and A7: the offline judge's figure per end, met at 99%."""
     def test_the_stored_hourglass_layout_meets_its_asks_offline(self):
         e = next(x for x in ENTRIES if x.name == "hourglass-8to8")
         rows = corpus.judge_stored(e, CAT)
@@ -215,6 +224,43 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(sorted(got), ["b/o0", "b/o1", "b/o2", "b/o3"])
         for v in got.values():
             self.assertAlmostEqual(v, 15.0, places=3)
+
+
+class RoundsTest(unittest.TestCase):
+    """SPEC C6: the corpus is routed in rounds of increasing effort; a design passes at the first
+    round that meets its asks, and the result records the round."""
+
+    def test_rounds_file(self):
+        rounds = corpus.load_rounds()
+        self.assertEqual([r["n"] for r in rounds], [1, 2, 3, 4])
+        efforts = [(r.get("ladder") or {}).get("effort", 0) for r in rounds]
+        self.assertEqual(efforts, sorted(efforts))
+
+    def test_stops_at_the_first_round_met(self):
+        e = next(x for x in ENTRIES if x.name == "hourglass-8to8")
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rows = corpus.run_rounds(e, CAT, corpus.load_rounds())
+        self.assertEqual([(r["round"], r["met"]) for r in rows], [(1, True)])
+
+    def test_a_round_the_toolkit_cannot_tell_apart_is_not_run_again(self):
+        e = next(x for x in ENTRIES if x.name == "hourglass-16to4")
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rows = corpus.run_rounds(e, CAT, corpus.load_rounds(), all_rounds=True)
+        self.assertEqual([r["round"] for r in rows], [1, 2, 3, 4])
+        from fkcore import route
+        import inspect
+        if "ladders" not in inspect.signature(route.route_layout).parameters:
+            self.assertEqual([r["same_as"] for r in rows], [None, None, 2, 2])
+
+    def test_an_entry_does_not_choose_its_effort(self):
+        """SPEC C6: build.json keeps bounds, keep-outs, force and warm; the round brings the rest."""
+        for e in ENTRIES:
+            self.assertNotIn("ladder", e.build, e.name)
+            self.assertNotIn("m2m", e.build.get("route") or {}, e.name)
 
 
 if __name__ == "__main__":
