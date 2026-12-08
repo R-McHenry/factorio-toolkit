@@ -60,16 +60,21 @@ module GearT size 8x6 {
 
 def sealed_gear():
     """GearT built alone (fkcore.alone, offline): (flat, layout) of its lab wrap."""
+    return sealed_build("geart", GEART)
+
+
+def sealed_build(name, text):
+    """A file defining one sealed module, built alone (fkcore.alone, offline): (flat, layout)."""
     import shutil
     import tempfile
     from fkcore import alone, flow
-    run = tempfile.mkdtemp(prefix="fk-oracle-geart-")
+    run = tempfile.mkdtemp(prefix=f"fk-oracle-{name}-")
     try:
         game = os.path.join(run, "game")
         os.makedirs(game)
-        with open(os.path.join(game, "geart.fk"), "w", encoding="utf-8") as fh:
-            fh.write(GEART)
-        ws, _plot = alone.prepare(game, "geart")
+        with open(os.path.join(game, f"{name}.fk"), "w", encoding="utf-8") as fh:
+            fh.write(text)
+        ws, _plot = alone.prepare(game, name)
         script = os.path.join(ws, "lab.build.fkb")
         with open(script, encoding="utf-8") as fh:
             text = fh.read()
@@ -78,7 +83,7 @@ def sealed_gear():
                                if not ln.startswith(("apply", "diff"))) + "\n")
         code, ctx = flow.run(script, echo=lambda _l: None)
         assert code == 0
-        return ctx.flats["geart"], ctx.layouts["geart"]
+        return ctx.flats[name], ctx.layouts[name]
     finally:
         shutil.rmtree(run, True)
 
@@ -231,6 +236,75 @@ class Layouts(unittest.TestCase):
         self.assertLessEqual(gout.got, 1 / 60)
 
 
+PRODT = """
+module ProdT size 10x8 {
+  port pin  : in iron-plate @w2
+  port gout : out iron-gear-wheel @e2
+  a = Assembler<recipe=iron-gear-wheel, entity=assembling-machine-3, modules=productivity-module-3> @(3, 1)
+  b = Entity<name=beacon, modules=speed-module-3> @(3, 5)
+  net p: pin -> a
+  net g: a -> gout
+}
+"""
+
+
+def inserter_line(ins):
+    """A chest of plates, one ``ins`` dropping onto a belt line heading east: head ``~iron/b9.out``."""
+    lay = fkp.Layout(level="factory", name=f"onto-{ins}", size=(10, 1))
+    lay.add(fkp.Entity("src/c0", "steel-chest", 0.5, 0.5, None, {"item": "iron-plate"}))
+    lay.add(fkp.Entity("~iron/i0", ins, 1.5, 0.5, 12, {"net": "iron"}))
+    for i in range(2, 10):
+        lay.add(fkp.Entity(f"~iron/b{i}", "transport-belt", i + 0.5, 0.5, 4, {"net": "iron"}))
+    return lay
+
+
+@unittest.skipUnless(HAVE_GAME, "no Factorio binary")
+class HandsAndModules(unittest.TestCase):
+    def onto_belt(self, **kw):
+        """{inserter: (belt-out rate, Measurement.hands)} for a bulk and a stack inserter."""
+        out = {}
+        with oracle.Oracle(name="hands", **kw) as o:
+            for k, ins in enumerate(("bulk-inserter", "stack-inserter")):
+                p = o.place(inserter_line(ins), at=(0, 8 * k))
+                o.feed(p)
+                o.sink(p, "~iron/b9.out", cap=math.inf)
+                rows = o.measure(p, 3600, warm=600)
+                out[ins] = ([r.got for r in rows if r.end == "~iron/b9.out"][0], rows.hands)
+        return out
+
+    def test_set_hands_measure_as_research(self):
+        """Hands set directly on the force (``hands=``, ``belt_stack=``) measure the same as the
+        research that gives them (2.1.26: all research gives hand 4, bulk 12, belt stack 4): a
+        bulk inserter onto a yellow belt 6.917/s, a stack inserter 24/s (2.5 and 6.25 at hands
+        1)."""
+        researched = self.onto_belt(research="all")
+        h = researched["bulk-inserter"][1]
+        self.assertEqual(h, {"hand": 4, "bulk_hand": 12, "belt_stack": 4})
+        direct = self.onto_belt(hands=(h["hand"], h["bulk_hand"]), belt_stack=h["belt_stack"])
+        print(f"\nresearched {researched}\ndirect {direct}")
+        self.assertEqual(researched, direct)
+
+    def test_modules_and_beacons_are_put_in(self):
+        """The paste's module requests are put in (no robots here): 4 productivity modules in an
+        assembler 3, 2 speed modules in its beacon; the machine's rows count the productivity:
+        products from products_finished (every set, bonus too), ingredients from the cycles."""
+        flat, lay = sealed_build("prodt", PRODT)
+        with oracle.Oracle(name="modules") as o:
+            p = o.place(lay, flat=flat)
+            m = o.inspect(p, "prodt/a/m0")
+            self.assertEqual(m["modules"], {"productivity-module-3": 4})
+            self.assertAlmostEqual(m["productivity_bonus"], 0.4)
+            self.assertEqual(o.inspect(p, "prodt/b/m0")["modules"], {"speed-module-3": 2})
+            o.feed(p, asks={"prodt/gout": 10})
+            rows = o.measure(p, 3600, warm=600)
+            print("\n" + rows.table())
+            got = {(r.end, r.item): r.got for r in rows}
+            plates, gears = got[("prodt/a/m0", "iron-plate")], got[("prodt/a/m0", "iron-gear-wheel")]
+            self.assertAlmostEqual(gears / (plates / 2), 1.4, delta=0.02)
+            self.assertAlmostEqual(plates, got[("prodt/pin", "iron-plate")], delta=0.05)
+            self.assertAlmostEqual(gears, got[("prodt/gout", "iron-gear-wheel")], delta=0.05)
+
+
 @unittest.skipUnless(HAVE_GAME, "no Factorio binary")
 class O4Determinism(unittest.TestCase):
     def test_same_layout_twice(self):
@@ -247,6 +321,9 @@ class O4Determinism(unittest.TestCase):
                 runs.append((list(rows), rows.start, rows.version))
         print("\n" + "\n".join(f"{r.end} {r.item} {r.asked} {r.got}" for r in runs[0][0]))
         self.assertEqual(runs[0], runs[1])
+        # feed's default meters a driver with a stated rate at it: every requester puts 0.8/s
+        for r in runs[0][0]:
+            self.assertEqual(r.got, 0.8, r)
 
 
 if __name__ == "__main__":

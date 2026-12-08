@@ -12,7 +12,7 @@ Written 2026-12-07 while building it. Facts and measurements; nothing here is a 
   tiles, nothing autoplaced, seed 1, always day) and the force `oracle` (every recipe enabled, no
   research), and turns pollution, evolution and expansion off. Nauvis is cut to 64 x 64 tiles,
   seed 1, no enemies by the oracle's `--map-gen-settings`.
-- `tests/test_oracle.py`: 11 tests, 21 s (boot is the cost; one oracle is shared by the
+- `tests/test_oracle.py`: 13 tests, 33 s (boot is the cost; one oracle is shared by the
   layout tests, O1 and O4 start their own).
 - `tools/hourglass_oracle.py`: the hourglass bench on the oracle (all nine cases with `--big`,
   three routers), no Lua of its own, no sleeps. `tools/hourglass_live.py` is left as it was.
@@ -46,6 +46,32 @@ for port tiles).
   every built-in one the install has (`base elevated-rails quality recycler space-age`, all
   2.1.26 here). `o.hands` is the force's inserter hand, bulk hand and belt stack (1, 1, 1 with
   no research).
+
+## Second round (lead review, 12-07)
+
+- **Drivers at their stated rate.** `feed(p, asks=None, supply="asks")`: a driver with a rate
+  (`asks`, else its `rate=`) is metered in at that rate; `supply="free"` tops every driver up
+  instead; a driver with no rate is free either way. Driver rows are in every Measurement:
+  asked = the stated supply, got = what left its chest. 8to8 with the default feed: all eight
+  producers 0.800 and all eight consumers 0.800 (the O4 test asserts it).
+- **Hands.** `Oracle(hands=(hand, bulk_hand), belt_stack=N)` sets the force's
+  `inserter_stack_size_bonus`, `bulk_inserter_capacity_bonus` and `belt_stack_size_bonus`
+  directly, after any research; `o.hands` and every `Measurement.hands` record all three.
+  `research="all"` on 2.1.26 (Space Age on) gives hand 4, bulk hand 12, belt stack 4. Set
+  directly to those, a bulk inserter from a chest onto a yellow belt measures 6.917/s and a stack
+  inserter 24.000/s, identical to researched (at hands 1: 2.5 and 6.25).
+- **Modules and beacons.** `place` puts a paste's module requests straight into their slots
+  (item-request proxies are fulfilled and removed; no robots). An assembler 3 with 4
+  productivity module 3 and a beacon with 2 speed module 3 (ProdT, built alone): the machine
+  holds 4 prod modules (`productivity_bonus` 0.4, `speed_bonus` 0.9), the beacon 2 speed modules.
+  `o.inspect(p, key)` is the reading call for this (modules, bonuses, status, recipe,
+  products_finished), so a test sends no Lua.
+- **`products_finished` counts productivity's extra sets** (2.1.26): ProdT read 1.833 gear
+  sets/s while its input port supplied 2.600 plates/s (1.3 cycles/s x 1.4 = 1.82). So a
+  machine's driver rows are products_finished x the product amounts (they agree with what
+  reached `prodt/gout`: 1.833), and its consumer rows use the cycles that took ingredients,
+  (products_finished + bonus_progress) / (1 + productivity), x the ingredient amounts: 2.600
+  plates/s, equal to what `prodt/pin` supplied.
 
 ## End names (B18)
 
@@ -214,12 +240,12 @@ what it can put on; with free supply another producer can make up for one the ro
 
 ## What is not done
 
-- **Fluids.** No fluid supply or sink, no fluid end: a fluid port is listed in `p.ports` as "not
+- **Fluids** (next on the list). No fluid supply or sink, no fluid end: a fluid port is listed in `p.ports` as "not
   fed yet". A machine's fluid ingredients do show in its rows (crafts x amount).
 - **Pair ports** (one item per lane, two loaders side-loading) are listed as not fed. Multi-item
   ports and chests are topped up with their first item only.
 - **Per-lane rows.** Rows are per end and item, not per lane.
-- Splitter belt ends, ports on rotated instances and `research="all"` have no test.
+- Splitter belt ends and ports on rotated instances have no test.
 - `tools/measure_lanes.py` and `tools/balancer_game.py` are not ported; `hourglass_live.py` is
   not replaced (the oracle version is a new tool beside it).
 - The judge's table shape is not written down (B8), so O5's "same shape" is matched only in
