@@ -53,7 +53,13 @@ whose inputs are as they were and runs from the first one that differs. A step t
 its summary line. The steps that talk to a game are never saved, and nothing after one is.
 
 **Stopping.** A finding of a ``stop_on`` code ends the build: ``Stopped`` is raised out of the
-step, ``run`` catches it and returns 1.
+step, ``run`` catches it and returns 1. A stop asked for from outside (``fk build --stop``, B6)
+is taken between two steps or between two nets of the route step, and ``run`` returns 3.
+
+**The game** (B2, B3). A build reads source files and writes layouts. ``b.diff`` and ``b.apply``
+are here for a ``.fkb`` that lists them, and ``fk build`` runs neither inside the build
+(``game=False``): ``fk diff LAYOUT`` and ``fk apply LAYOUT`` (``fkcore.togame``) are the
+commands, on the layout the build wrote.
 """
 from __future__ import annotations
 
@@ -76,7 +82,8 @@ SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "rep
          "report_checks", "write_layout", "stop_on")
 #: the build's state a saved step holds: every field of ``flow.Ctx`` but these
 _NOT_STATE = ("cat", "echo", "link", "link_lent", "link_error", "root", "script", "out",
-              "compiled", "fresh", "stop_on", "steps", "source", "check_extra")
+              "compiled", "fresh", "stop_on", "steps", "source", "check_extra", "watch",
+              "game_off", "net_items")
 _TEXT = {"cover_power": "cover power", "cover_robots": "cover robots"}
 
 
@@ -139,18 +146,23 @@ class Build:
     reader's way. ``stop_on``: the finding codes that end the build (``malformed`` always).
     ``sized``: whether the script has a size step (``elaborate`` then reads the counts the last
     build sized). ``fresh``: nothing of the builds before is read. ``resume``: save each step
-    and take the saved ones (B17). ``plan``: the script's lines when they are known ahead (a
+    and take the saved ones (B17). ``watch``: the build's watch (``fkcore.background.Watch``):
+    told before and after every step; a stop it takes ends the build with ``flow.STOPPED``.
+    ``game=False``: ``diff``, ``apply`` and the live ``report_bom`` say they are left to ``fk
+    diff`` and ``fk apply`` (B2, B3). ``plan``: the script's lines when they are known ahead (a
     ``.fkb``): the reports then count the steps and name the lines as ``fk build`` does."""
 
     def __init__(self, root, *, name="build.py", cat=None, echo=print, force=None, stop_on=(),
                  sized=True, fresh=False, resume=False, link=None, compiled=None, plan=None,
-                 script=None):
+                 script=None, watch=None, game=True):
         root = os.path.abspath(root)
         self.name = name
         self.plan = list(plan) if plan is not None else None
+        self.upto = None             # how many of the plan's lines this build runs (None: all)
         self.ctx = ctx = flow.Ctx(root, script or os.path.join(root, name), cat or Catalog.load(),
                                   os.path.join(root, "out"))
         ctx.compiled, ctx.fresh, ctx.echo = compiled, bool(fresh), echo
+        ctx.watch, ctx.game_off = watch, not game
         if link is not None:
             ctx.link, ctx.link_lent = link, True
         ctx.steps = [ln.cmd for ln in self.plan] if self.plan is not None else (
@@ -243,15 +255,25 @@ class Build:
                 if rec is not None and pre not in (rec["design"][0], rec["design"][1]):
                     rec = None
         if rec is not None:
+            try:
+                if ctx.watch is not None:
+                    ctx.watch.before(ln, label)
+            except flow.StopRequest as exc:
+                self._stop(ln, k, exc)
             got = self._take(ln, rec)
+            if ctx.watch is not None:
+                ctx.watch.after(ln, label, ctx.log[-1], 0.0)
             self._routed(cmd)
             return got
         ctx.last = None
         before = stepstore.stat_tree(ctx.root) if self._key is not None else None
-        _checks, stops = flow._one(ctx, ctx.script, ln, list(self.lines), label, self.written,
-                                   self._timings, self._began, where=where)
+        try:
+            _checks, stops = flow._one(ctx, ctx.script, ln, list(self.lines), label,
+                                       self.written, self._timings, self._began, where=where)
+        except flow.StopRequest as exc:
+            self._stop(ln, k, exc)
         if stops:
-            rest = self.plan[k:] if self.plan is not None else []
+            rest = self.plan[k:self.upto] if self.plan is not None else []
             flow._stopped(ctx, ctx.script, ln, stops, rest, self.written)
             self.code = 1
             raise Stopped(f"{cmd}: {stops[0]}")
@@ -259,6 +281,13 @@ class Build:
             self._save(ln, before, pre)
         self._routed(cmd)
         return dict(ctx.layouts) if cmd == "route" else ctx.last
+
+    def _stop(self, ln, k, exc):
+        """A stop request taken at step ``k``: said, the build ends with ``flow.STOPPED``."""
+        rest = self.plan[k:self.upto] if self.plan is not None else []
+        flow.stop_requested(self.ctx, self.ctx.script, ln, rest, self.written, str(exc))
+        self.code = flow.STOPPED
+        raise Stopped(f"{ln.cmd}: stopped on request") from None
 
     def _routed(self, cmd):
         """After the route step the chain is keyed by what was routed (the layouts' text): the
@@ -450,27 +479,32 @@ def calls(text, path="<fkb>", extra=None):
     return out, stops, lines
 
 
-def _stock_calls(lines):
+def _stock_calls(lines, last=None):
     """Where a ``.fkb`` build says its stock: before the route step, after the last layout
-    step. -> {index of a line: "before_route"}, {index: "after_cover"}"""
-    pre, post = flow._stock_points(lines, 0, len(lines) - 1)
+    step (of the lines up to index ``last``). -> {index of a line: "before_route"}, {index:
+    "after_cover"}"""
+    pre, post = flow._stock_points(lines, 0, len(lines) - 1 if last is None else last)
     return ({} if pre is None else {pre: "before_route"},
             {} if post is None else {post: "after_cover"})
 
 
 def run_fkb(script, cat=None, echo=print, link=None, extra=None, compiled=None, fresh=False,
-            resume=False, force=None):
+            resume=False, force=None, watch=None, game=True, to=None):
     """A ``.fkb`` build script read into calls and run on a ``Build``: what ``flow.run`` does
     with it, without ``--from`` and ``--to`` (a saved step is how a build resumes here).
-    ``force``: None finds the hands as ``fk build`` does. -> (exit code, Ctx)."""
+    ``force``: None finds the hands as ``fk build`` does. ``watch``, ``game``: ``Build``'s.
+    ``to``: the last step run, as ``fk build --to`` names it (NAME, or NAME:K for its K-th
+    time). -> (exit code, Ctx)."""
     root = os.path.dirname(os.path.abspath(script))
     with open(script, encoding="utf-8") as fh:
         cs, stops, lines = calls(fh.read(), script, extra)
-    before, after = _stock_calls(lines)
+    last = flow._at([ln.cmd for ln in lines], to) if to else len(lines) - 1
+    before, after = _stock_calls(lines, last)
     with Build(root, name=os.path.basename(script), cat=cat, echo=echo, force=force,
                stop_on=stops, fresh=fresh, resume=resume, link=link, compiled=compiled,
-               plan=lines, script=script) as b:
-        for i, c in enumerate(cs):
+               plan=lines, script=script, watch=watch, game=game) as b:
+        b.upto = last + 1
+        for i, c in enumerate(cs[:last + 1]):
             if i in before:
                 b.stock(before[i])
             b.step(c.step, *c.words, later=c.later, line=c.line, text=c.text,

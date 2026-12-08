@@ -4,40 +4,40 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: productivity-module, 2.2/s. MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub).
+Product: productivity-module, 2.037/s. **Lowered from the plan's 2.2/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub). This design's 10 last machines make 2.037/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.60) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 7.45 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('productivity-module', 2.2/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: petroleum-gas. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('productivity-module', 2.037/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: petroleum-gas. Raw inputs:
 
-- coal: 7.5178/s
-- copper-ore: 37.8099/s
-- iron-ore: 20.6955/s
-- petroleum-gas: 150.3554/s
+- coal: 6.9608/s
+- copper-ore: 35.0085/s
+- iron-ore: 19.1622/s
+- petroleum-gas: 139.2154/s
 
 - plan note: productivity-module: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 - plan note: oil: petroleum-gas is a raw input here, its refineries and crude oil not planned
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| bay_pmbay/out | consumer | productivity-module | 2.2 | 2.2 |
-| bay_pmbay/s0n | driver | coal | 3.7589 | the plan's 7.5178/s x 0.5 |
-| bay_pmbay/s0s | driver | coal | 3.7589 | the plan's 7.5178/s x 0.5 |
-| bay_pmbay/s1n | driver | copper-ore | 18.905 | the plan's 37.8099/s x 0.5 |
-| bay_pmbay/s1s | driver | copper-ore | 18.905 | the plan's 37.8099/s x 0.5 |
-| bay_pmbay/s2n | driver | iron-ore | 10.3478 | the plan's 20.6955/s x 0.5 |
-| bay_pmbay/s2s | driver | iron-ore | 10.3478 | the plan's 20.6955/s x 0.5 |
-| bay_pmbay/f_gas_in | driver | petroleum-gas | 150.355 | the plan's 150.3554/s |
+| bay_pmbay/out | consumer | productivity-module | 2.037 | 2.037 |
+| bay_pmbay/s0n | driver | coal | 3.4804 | the plan's 6.9608/s x 0.5 |
+| bay_pmbay/s0s | driver | coal | 3.4804 | the plan's 6.9608/s x 0.5 |
+| bay_pmbay/s1n | driver | copper-ore | 17.5043 | the plan's 35.0085/s x 0.5 |
+| bay_pmbay/s1s | driver | copper-ore | 17.5043 | the plan's 35.0085/s x 0.5 |
+| bay_pmbay/s2n | driver | iron-ore | 9.5811 | the plan's 19.1622/s x 0.5 |
+| bay_pmbay/s2s | driver | iron-ore | 9.5811 | the plan's 19.1622/s x 0.5 |
+| bay_pmbay/f_gas_in | driver | petroleum-gas | 139.215 | the plan's 139.2154/s |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port out : out productivity-module rate=2.2/s @e40
-port s0n : in coal rate=3.7589/s @w4
-port s0s : in coal rate=3.7589/s @w68
-port s1n : in copper-ore rate=18.905/s @w6
-port s1s : in copper-ore rate=18.905/s @w70
-port s2n : in iron-ore rate=10.3478/s @w8
-port s2s : in iron-ore rate=10.3478/s @w72
-port f_gas_in : in petroleum-gas rate=150.355/s @e96
+port out : out productivity-module rate=2.037/s @e40
+port s0n : in coal rate=3.4804/s @w4
+port s0s : in coal rate=3.4804/s @w68
+port s1n : in copper-ore rate=17.5043/s @w6
+port s1s : in copper-ore rate=17.5043/s @w70
+port s2n : in iron-ore rate=9.5811/s @w8
+port s2s : in iron-ore rate=9.5811/s @w72
+port f_gas_in : in petroleum-gas rate=139.215/s @e96
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

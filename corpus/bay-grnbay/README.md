@@ -4,34 +4,34 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: logistic-science-pack, 16.6667/s. MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 GREEN bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 measured 4.4 then 5.4/s a chain before its fixes, no target written: the table's rule.
+Product: logistic-science-pack, 15.025/s. **Lowered from the plan's 16.6667/s (Rory 12-08).** The plan's figure: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 GREEN bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 measured 4.4 then 5.4/s a chain before its fixes, no target written: the table's rule. This design's 28 last machines make 15.025/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.71) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 20.51 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('logistic-science-pack', 16.6667/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: ores only. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('logistic-science-pack', 15.025/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: ores only. Raw inputs:
 
-- copper-ore: 11.7073/s
-- iron-ore: 56.7134/s
+- copper-ore: 10.5541/s
+- iron-ore: 51.1270/s
 
 - plan note: transport-belt: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 - plan note: inserter: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| bay_grnbay/out_a | consumer | logistic-science-pack | 8.3333 | 16.6667 x 0.5 |
-| bay_grnbay/out_b | consumer | logistic-science-pack | 8.3333 | 16.6667 x 0.5 |
-| bay_grnbay/s0n | driver | copper-ore | 5.8537 | the plan's 11.7073/s x 0.5 |
-| bay_grnbay/s0s | driver | copper-ore | 5.8537 | the plan's 11.7073/s x 0.5 |
-| bay_grnbay/s1n | driver | iron-ore | 28.3567 | the plan's 56.7134/s x 0.5 |
-| bay_grnbay/s1s | driver | iron-ore | 28.3567 | the plan's 56.7134/s x 0.5 |
+| bay_grnbay/out_a | consumer | logistic-science-pack | 7.5125 | 15.025 x 0.5 |
+| bay_grnbay/out_b | consumer | logistic-science-pack | 7.5125 | 15.025 x 0.5 |
+| bay_grnbay/s0n | driver | copper-ore | 5.2771 | the plan's 10.5541/s x 0.5 |
+| bay_grnbay/s0s | driver | copper-ore | 5.2771 | the plan's 10.5541/s x 0.5 |
+| bay_grnbay/s1n | driver | iron-ore | 25.5635 | the plan's 51.1270/s x 0.5 |
+| bay_grnbay/s1s | driver | iron-ore | 25.5635 | the plan's 51.1270/s x 0.5 |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port out_a : out logistic-science-pack rate=8.3333/s @s101
-port out_b : out logistic-science-pack rate=8.3333/s @s96
-port s0n : in copper-ore rate=5.8537/s @w4
-port s0s : in copper-ore rate=5.8537/s @w68
-port s1n : in iron-ore rate=28.3567/s @w6
-port s1s : in iron-ore rate=28.3567/s @w70
+port out_a : out logistic-science-pack rate=7.5125/s @s101
+port out_b : out logistic-science-pack rate=7.5125/s @s96
+port s0n : in copper-ore rate=5.2771/s @w4
+port s0s : in copper-ore rate=5.2771/s @w68
+port s1n : in iron-ore rate=25.5635/s @w6
+port s1s : in iron-ore rate=25.5635/s @w70
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

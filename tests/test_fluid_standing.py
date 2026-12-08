@@ -119,7 +119,10 @@ class StandingPipesTest(unittest.TestCase):
             if e.key.startswith("std/") and e.net in ("crude", "water", "gas", "heavy"):
                 nets[e.net] = nets.get(e.net, 0) + 1
         self.assertEqual(nets, {"water": 81, "crude": 42, "gas": 26, "heavy": 5})
-        r = route.route_layout(flat, lay, CAT)
+        # water fails the first fluid pass and routes in the second order; the default 3 s for
+        # that (route.GROUP_BUDGET) is wall clock, and one pass took 3 s with the suite's eight
+        # workers running, so the second order was not tried: the budget here is not the test's
+        r = route.route_layout(flat, lay, CAT, group_budget=60)
         self.assertEqual(r.failed, {})
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual({n: x.status for n, x in rep.nets.items()},

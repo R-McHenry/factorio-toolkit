@@ -1,12 +1,12 @@
 {
  "design": "bay-blubay",
  "source": "lab-session/fk-run/lab/bay_blubay (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 2 BLUE bay(s): 8.3333/s a bay, 4.1666/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.1667 rounded); inputs by fkcore.plan.plan('chemical-science-pack', 8.3333, asm3, electric furnace, prod2, raw=['sulfur', 'petroleum-gas'])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 2 BLUE bay(s): 8.3333/s a bay, 4.1666/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.1667 rounded); inputs by fkcore.plan.plan('chemical-science-pack', 6.397, asm3, electric furnace, prod2, raw=['sulfur', 'petroleum-gas'])",
  "nets": {
   "product": {
    "item": "chemical-science-pack",
    "reach": "reach",
-   "total": 8.3333
+   "total": 6.397
   }
  },
  "ends": {
@@ -14,68 +14,68 @@
    "role": "consumer",
    "net": "product",
    "item": "chemical-science-pack",
-   "rate": 4.1666
+   "rate": 3.1985
   },
   "bay_blubay/out_b": {
    "role": "consumer",
    "net": "product",
    "item": "chemical-science-pack",
-   "rate": 4.1666
+   "rate": 3.1985
   },
   "bay_blubay/s0n": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 3.4447,
+   "rate": 2.6443,
    "stated": false
   },
   "bay_blubay/s0s": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 3.4447,
+   "rate": 2.6443,
    "stated": false
   },
   "bay_blubay/s1n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 12.9346,
+   "rate": 9.9292,
    "stated": false
   },
   "bay_blubay/s1s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 12.9346,
+   "rate": 9.9292,
    "stated": false
   },
   "bay_blubay/s2n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 25.3964,
+   "rate": 19.4954,
    "stated": false
   },
   "bay_blubay/s2s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 25.3964,
+   "rate": 19.4954,
    "stated": false
   },
   "bay_blubay/f_gas_in": {
    "role": "driver",
    "net": "petroleum-gas",
    "item": "petroleum-gas",
-   "rate": 137.7885,
+   "rate": 105.7724,
    "stated": false
   },
   "bay_blubay/h_sulfur": {
    "role": "driver",
    "net": "sulfur",
    "item": "sulfur",
-   "rate": 3.3602,
+   "rate": 2.5794,
    "stated": false
   }
  }
