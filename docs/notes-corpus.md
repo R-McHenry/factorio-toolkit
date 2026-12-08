@@ -637,3 +637,47 @@ test_nauvis_terrain 2, test_flow 4, test_drill_cells 1, test_lanes_pairs 1, test
   `~plates/s0` and `~plates/b16` is the next step.
 - The written branch layouts were not compared entity by entity with a fresh branch run.
 - Seven key-material bays and six mods have no entry: no plan rate.
+
+## C5 on the corpus: the admitted layouts, and the other rounds (12-08)
+
+**On the admitted (stored) layouts both judges are within 5% of the oracle on every consumer end**:
+`steps.judge` with the `steps.asks` table (`tools/judge_corpus.py`, 0 of every entry's ends over
+5%) and `tools/corpus.py`'s `judge_rows` (the figures `corpus.py judge` flags over the ask, for
+example ldsbay 5.66 against a sink capped at 3.40, are within 5% once capped at the ask as the
+oracle's sink is). That is C5 on the corpus. `tests.test_corpus.JudgeTest` checks it on the
+hourglass entries.
+
+**The other rounds: known differences, not defects.** Rory 12-08: perfect judging accuracy is
+not a requirement, because the judging procedure was set knowing it won't match the game for every
+combination of supplies and active consumers. All four rounds of all 32 entries were built (main
+ce9d341) and measured in the oracle once: 128 layouts. The layouts and oracle rows are kept in the
+session scratchpad `jc5\L` with `build.py`, `measure.py` and `compare.py`. Gaps over 5%:
+`steps.judge` 52 ends on 37 entry-rounds; `judge_rows`, capped at the ask, 33 ends on 23
+entry-rounds.
+
+- **G1, 29 entry-rounds (`steps.judge` only): the shortfall is upstream of the end's net.**
+  `steps.judge` grades each net alone with its drivers at their figures (A1, A4), so an out port
+  reads its full figure while the game is short because an upstream net is short. The verdict
+  names that upstream net short. Example: bay-grnbay r1, judge 7.51, oracle 3.55. The rounds:
+  - blubay r1, r2, r4; efbay r1-3; grnbay r1-3; ldsbay r1; pmbay r1; pubay r1-2; purbay r1-3;
+    redbay r1;
+  - bluchain r1; grnchain r1-3; pmchain r1; puchain r1-2; purchain r1-3; redchain r1;
+  - engmod r1.
+- **G1b, within G1: two rounds with the same net verdicts, one met in the game and one not.**
+  The coupled `judge_rows` misses these too:
+  - blubay: r3 met, r4 2.97 of 3.2, judge 3.15;
+  - efbay: r3 0.667 against judge 0.728, r4 met;
+  - grnbay and grnchain r2-r3: 6.8-6.9 against 7.1-7.35;
+  - pubay r3: 4.27 against 4.50;
+  - purbay and purchain r4: judge 1.652 against 1.78, the judge low.
+- **G2, 8 entry-rounds (both judges give the same figure): lane and hand physics on the
+  hourglasses.** These are faults 1, 2, 4 and 5 of "Judge against oracle (C5)" above:
+  - 16to16 r2-r3: c14 and c15, the pick split across lanes;
+  - 24to24 and 32to32 r2: c14 1.5 against 2.0 and c15 0.37 / 0.0 against 0.87 / 0.5 (the
+    priority splitter);
+  - 32to16 r3: c0 4.0 against 2.91 (a fast hand's rate and the split at s3), c15 3.75 against
+    4.0;
+  - uneven r1-3: c7 1.15 against 0.98.
+
+The baseline picks a round by the offline judge, so blubay, efbay, 16to16 and uneven are picked
+on a round the game finds short (G1b, G2). Each one's admitted layout is another round.
