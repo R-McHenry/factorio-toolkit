@@ -147,6 +147,32 @@ settled) and uneven at round 1 (c6, c7 1.05 of 1.15, a layout the admitted main 
 have). The smelter stack, short on the first settle rule, is met on both routers now.
 32to16 passes at no round on either router.
 
+## Rounds are whole builds (12-08, main `b9f39dd`)
+
+The router agent found that `corpus.py route` graded the route step's raw output (yellow belts,
+the route's own hands) where the committed layouts are lab builds after `hands maximize` and
+`tier maximize --all`. Now each round is a build as `fkcore/default_build.py` runs it: route,
+the hands step, the tier step (both `fkcore.steps`, with the round's settings from ROUNDS.json),
+power; the judge and the oracle grade that. Round 1 is the default build's own policy (hands
+and tier minimize, yellow); round 2 allows bulk hands and red, round 3 blue, round 4 the lab's
+policy (hands and tier maximize, every belt). A toolkit without `steps.hands`/`tier` runs the route
+step alone and says so. `corpus/BASELINE.md` now covers all 32 entries (`--jobs 4`).
+
+Oracle met on a whole build (the passing round's, else round 4's): **main 17 of 32, the branch
+(`912b6a3`) 19 of 32.** New against the earlier route-only tables: hourglass-32to16 is met in the
+game on both routers at round 4 (red and blue belts and bulk hands carry it), 32to32 on the
+branch; purchain and purbay are met on the branch's own build (1.65/1.79 offline, met in the
+game), where the lab layouts reach 1.12. Still short on both: 16to16, 24to24 (the far
+consumers), blubay/bluchain (about 2.95 to 3.00 of 3.20), efbay 0.73 of 0.95, pmbay/pmchain
+0.75 of 1.02, engmod's `eng_a` 1.22 of 1.57; 0 where a net fails to route: pubay, puchain
+(main: `green3|plastic`; branch: `acid`) and rfbay, rfchain (`lube`) on both.
+
+One finding in the default policy: at rounds 1 to 3 the hands step (minimize) lowers every
+short hand to the plain inserter wherever the rate model's flow lets it (pmchain: 72 of 72),
+and the judge then reads pmchain at 0.28 of 1.02. The hands step sizes to the rate model's flows
+and the judge asks at nominal speed (A2), so the default build's hands can fall short of its own
+ask table. Round 4 (maximize) gives 0.76.
+
 ## Admission and C5: the four short hourglass cases
 
 Admitting layouts: 8to8, 16to4, 4to16, uneven, wall laid by main; 16to16, 24to24, 32to32 laid by

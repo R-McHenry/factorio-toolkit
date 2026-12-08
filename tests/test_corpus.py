@@ -242,6 +242,9 @@ class RoundsTest(unittest.TestCase):
         self.assertEqual([r["n"] for r in rounds], [1, 2, 3, 4])
         efforts = [(r.get("ladder") or {}).get("effort", 0) for r in rounds]
         self.assertEqual(efforts, sorted(efforts))
+        for r in rounds:              # each round is a whole build: route, hands, tier
+            self.assertIn("hands", r)
+            self.assertIn("tier", r)
 
     def test_stops_at_the_first_round_met(self):
         e = next(x for x in ENTRIES if x.name == "hourglass-8to8")
@@ -260,8 +263,14 @@ class RoundsTest(unittest.TestCase):
         self.assertEqual([r["round"] for r in rows], [1, 2, 3, 4])
         from fkcore import route
         import inspect
-        if "ladders" not in inspect.signature(route.route_layout).parameters:
-            self.assertEqual([r["same_as"] for r in rows], [None, None, 2, 2])
+        # a round whose effective settings equal an earlier one's is reported as that round
+        keys = {}
+        for rnd in corpus.load_rounds():
+            build = corpus.round_build(e, rnd)
+            keys[rnd["n"]] = corpus.effective(route.route_layout, build)[2]
+        for r in rows:
+            first = next(n for n in sorted(keys) if keys[n] == keys[r["round"]])
+            self.assertEqual(r["same_as"], None if first == r["round"] else first)
 
     def test_an_entry_does_not_choose_its_effort(self):
         """SPEC C6: build.json keeps bounds, keep-outs, force and warm; the round brings the rest."""
