@@ -61,6 +61,7 @@ STEP_GROW = 1.2
 MARGIN_GROW = 2.0
 #: seconds the machine coupling may take before it stops, unsettled
 BUDGET = 60.0
+_NONE = {}                         # an empty table to read from (never written)
 
 
 @dataclass
@@ -554,13 +555,18 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
                and (v in fed or v in sup)}
         cap, ecap = {}, {}
         if caps_on:
-            cap = {v: lg.nodes[v].cap * shares.get(v, {}).get(item, 1.0) for v in prep[0]
-                   if lg.nodes[v].cap != INF}
-            for rows in prep[2].values():
-                for e in rows:
-                    if e.cap != INF:
-                        at = e.src if lg.nodes[e.src].kind == "splitter" else e.dst
-                        ecap[(e.src, e.dst)] = e.cap * shares.get(at, {}).get(item, 1.0)
+            # the item's nodes and edges that have a capacity, and where an edge's share is
+            # read: the same every outer round (5.0: listed once per item, in the prep)
+            capped = prep[5].get("capped")
+            if capped is None:
+                capped = prep[5]["capped"] = (
+                    [(v, lg.nodes[v].cap) for v in prep[0] if lg.nodes[v].cap != INF],
+                    [((e.src, e.dst), e.cap,
+                      e.src if lg.nodes[e.src].kind == "splitter" else e.dst)
+                     for rows in prep[2].values() for e in rows if e.cap != INF])
+            cap = {v: c * shares.get(v, _NONE).get(item, 1.0) for v, c in capped[0]}
+            for k, c, at in capped[1]:
+                ecap[k] = c * shares.get(at, _NONE).get(item, 1.0)
         key, inputs = (caps_on, item), (sup, dem, cap, ecap)
         if memo is not None and key in memo and memo[key][0] == inputs:
             got, off, eat, lft, n, res = memo[key][1]
