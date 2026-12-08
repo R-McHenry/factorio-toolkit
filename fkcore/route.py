@@ -1836,9 +1836,16 @@ def _settle_leaves(cat, laid, ents, also=frozenset(), allow=frozenset()):
             out.append(e)
             continue
         behind = (tx - _DX[h], ty - _DY[h])
-        turns = [d for d in ((h + 1) % 4, (h + 3) % 4) if not bad(d)
-                 and (tx + _DX[d], ty + _DY[d]) not in mine]
-        if behind not in mine or not turns:
+        # 5.0.1 (fuzz z3_5): a belt of one plain net that nothing of its own feeds from behind
+        # (a hand's drop onto a lone tile, tapped there) may face any way clear of other nets'
+        # belts, back included: its items are dropped and picked on the one tile
+        lone = behind not in mine and "|" not in str(e.net or "") and not any(
+            (bx, by) == behind and _heading(o) is not None
+            and (bx + _DX[_heading(o)], by + _DY[_heading(o)]) == (tx, ty)
+            for o in ents if _is_belt(cat, o) for (bx, by) in fkpmod.tiles_of(cat, o))
+        turns = [d for d in ((h + 1) % 4, (h + 3) % 4) + (((h + 2) % 4,) if lone else ())
+                 if not bad(d) and (tx + _DX[d], ty + _DY[d]) not in mine]
+        if (behind not in mine and not lone) or not turns:
             return None
         out.append(fkpmod.Entity(e.key, e.name, e.x, e.y, turns[0] * 4, dict(e.attrs)))
     return out
