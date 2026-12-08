@@ -1,0 +1,12 @@
+{
+ "route": {},
+ "force": {
+  "hand": 4,
+  "bulk_hand": 12,
+  "research": "all",
+  "belt_stack": 4
+ },
+ "note": "the lab built it with lab.build.fkb (hands maximize, tier maximize, express belts, bulk inserters) on a force with inserter capacity researched (force: the lab's out/force.json; the oracle's force needs the same hand sizes); corpus.py route runs only the route step at its defaults",
+ "warm_s": 900,
+ "warm_note": "fixed warm until settle settles machine designs: the asked end read 2.25 from the 3rd 60 s window to the 45th (research all); warm 5x that"
+}

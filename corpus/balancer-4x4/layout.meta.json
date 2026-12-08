@@ -1,0 +1,30 @@
+{
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\corpus",
+  "sha": "ef59615",
+  "version": "4.3.0",
+  "router": "5.0-integ"
+ },
+ "settings": {
+  "route": {}
+ },
+ "settings_dropped": [],
+ "seconds": 0.1,
+ "laid": "2026-12-07",
+ "met_offline": true,
+ "frame_grown": null,
+ "power": {
+  "poles": 0,
+  "total": 0,
+  "covered": 0,
+  "components": 0,
+  "uncovered": []
+ },
+ "made_by": "tools/corpus.py route --write",
+ "hands": [
+  1,
+  1
+ ],
+ "belt_stack": 1,
+ "research": "none"
+}

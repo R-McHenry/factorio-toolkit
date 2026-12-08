@@ -1,0 +1,19 @@
+# yelchain.fk: one chain of the yellow science bay (half the bay: ~8.3 packs/s at 1000 SPM).
+# LDS and processing units come off the hub train (the hub piece's two slots); robot frames come
+# by belt from the RF bay beside it in the science band, under the outer lane (11-07).
+import Asm3B from "scicells.fk"
+
+module YelChain size 24x44 {
+  port low_density_structure_in : in low-density-structure @s3
+  port processing_unit_in       : in processing-unit       @s5
+  port rf_in : in  flying-robot-frame | flying-robot-frame @s9
+  port yel   : out utility-science-pack                    @s22
+
+  y1 = Stack<cell=Asm3B, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack> @(0, 7)
+  y2 = Stack<cell=Asm3B, n=7, recipe=utility-science-pack, a=low-density-structure, b=processing-unit, c=flying-robot-frame, out=utility-science-pack> @(11, 7)
+
+  net lds: low_density_structure_in -> y1.ab_in, y2.ab_in
+  net pu: processing_unit_in -> y1.ab_in, y2.ab_in
+  net rf: rf_in -> y1.c_in, y2.c_in
+  net out items utility-science-pack: y1.o_out, y2.o_out -> yel
+}

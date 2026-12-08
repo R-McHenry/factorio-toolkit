@@ -1,0 +1,44 @@
+{
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\router50-finish",
+  "sha": "e71bf7c",
+  "version": "4.3.0",
+  "router": "5.0-w16.25"
+ },
+ "settings": {
+  "route": {
+   "bounds": [
+    0,
+    0,
+    37,
+    64
+   ],
+   "m2m": true
+  },
+  "ladder": {
+   "width": "auto",
+   "effort": 8
+  }
+ },
+ "settings_dropped": [
+  "m2m"
+ ],
+ "seconds": 2.4,
+ "laid": "2026-12-07",
+ "met_offline": true,
+ "frame_grown": null,
+ "power": {
+  "poles": 17,
+  "total": 57,
+  "covered": 57,
+  "components": 1,
+  "uncovered": []
+ },
+ "made_by": "tools/corpus.py route --write",
+ "hands": [
+  1,
+  1
+ ],
+ "belt_stack": 1,
+ "research": "none"
+}

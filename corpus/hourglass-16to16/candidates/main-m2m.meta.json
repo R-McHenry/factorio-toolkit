@@ -1,0 +1,44 @@
+{
+ "toolkit": {
+  "root": "C:\\Users\\Admin\\zybo\\factorio-design\\v5\\.claude\\worktrees\\corpus",
+  "sha": "08499ce",
+  "version": "4.3.0",
+  "router": "5.0-integ"
+ },
+ "settings": {
+  "route": {
+   "bounds": [
+    0,
+    0,
+    37,
+    48
+   ],
+   "m2m": true
+  },
+  "ladder": {
+   "width": "auto",
+   "effort": 8
+  }
+ },
+ "settings_dropped": [
+  "ladder"
+ ],
+ "seconds": 1.5,
+ "laid": "2026-12-07",
+ "met_offline": false,
+ "frame_grown": null,
+ "power": {
+  "poles": 10,
+  "total": 35,
+  "covered": 35,
+  "components": 1,
+  "uncovered": []
+ },
+ "hands": [
+  1,
+  1
+ ],
+ "belt_stack": 1,
+ "research": "none",
+ "made_by": "tools/corpus.py route --write"
+}

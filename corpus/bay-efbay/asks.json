@@ -1,0 +1,83 @@
+{
+ "design": "bay-efbay",
+ "source": "lab-session/fk-run/lab/bay_efbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md section 1's table: EF 2.2/s a bay (to the hub); inputs by fkcore.plan.plan('electric-furnace', 2.2, asm3, electric furnace, prod2, raw=['petroleum-gas'])",
+ "nets": {
+  "product": {
+   "item": "electric-furnace",
+   "reach": "reach",
+   "total": 2.2
+  }
+ },
+ "ends": {
+  "bay_efbay/out": {
+   "role": "consumer",
+   "net": "product",
+   "item": "electric-furnace",
+   "rate": 2.2
+  },
+  "bay_efbay/s0n": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 3.7589,
+   "stated": false
+  },
+  "bay_efbay/s0s": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 3.7589,
+   "stated": false
+  },
+  "bay_efbay/s1n": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 14.1143,
+   "stated": false
+  },
+  "bay_efbay/s1s": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 14.1143,
+   "stated": false
+  },
+  "bay_efbay/s2n": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 50.2332,
+   "stated": false
+  },
+  "bay_efbay/s2s": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 50.2332,
+   "stated": false
+  },
+  "bay_efbay/s3n": {
+   "role": "driver",
+   "net": "stone",
+   "item": "stone",
+   "rate": 19.6429,
+   "stated": false
+  },
+  "bay_efbay/s3s": {
+   "role": "driver",
+   "net": "stone",
+   "item": "stone",
+   "rate": 19.6429,
+   "stated": false
+  },
+  "bay_efbay/f_gas_in": {
+   "role": "driver",
+   "net": "petroleum-gas",
+   "item": "petroleum-gas",
+   "rate": 150.3554,
+   "stated": false
+  }
+ }
+}

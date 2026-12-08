@@ -1,0 +1,19 @@
+# bay_grnbay.fk: written by lab-session/gridgen.py: grnbay to the slot contract
+import GrnChain from "grnchain.fk"
+
+module Bay_grnbay size 104x128 {
+  port s0n : in copper-ore @w4
+  port s0s : in copper-ore @w68
+  port s1n : in iron-ore @w6
+  port s1s : in iron-ore @w70
+  port out_a : out logistic-science-pack @s101
+  port out_b : out logistic-science-pack @s96
+  c1 = GrnChain @(4, 1)
+  c2 = GrnChain @(4, 65)
+  net s0n_ items copper-ore: s0n -> c1.cu_in
+  net s0s_ items copper-ore: s0s -> c2.cu_in
+  net s1n_ items iron-ore: s1n -> c1.fe_in
+  net s1s_ items iron-ore: s1s -> c2.fe_in
+  net out_a_ items logistic-science-pack: c1.grn -> out_a
+  net out_b_ items logistic-science-pack: c2.grn -> out_b
+}

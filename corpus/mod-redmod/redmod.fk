@@ -1,0 +1,38 @@
+# redmod.fk: red circuits from ore, sealed (PMChain's circuit block without the modules, 11-07):
+# copper and iron smelted, green circuits, plastic (PlasPair), red circuits (RedPair). Two output
+# belts on the east edge (PlasPair under the copper stacks, 11-07, so the space under RedPair
+# carries them out), one for each of RedPair's stacks (~6.9 red circuits/s together). Six copper
+# furnaces for the cable in two stacks (11-07: three, ~6.3 copper/s, held the reds to the 3.9/s
+# measured; one stack of six crowded RedPair's west ports).
+import FurnB, GreenB from "pucells.fk"
+import PlasPair from "plaspair.fk"
+import RedPair from "redpair.fk"
+
+module RedMod size 74x56 {
+  port cu_in   : in  copper-ore | copper-ore @s3
+  port fe_in   : in  iron-ore | iron-ore     @s13
+  port gas_in  : in  petroleum-gas           @s29
+  port coal_in : in  coal                    @s35
+  port r_a     : out advanced-circuit        @e40
+  port r_b     : out advanced-circuit        @e36
+
+  cua = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(0, 19)
+  fea = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(10, 22)
+  ga  = Stack<cell=GreenB, n=2>                                    @(20, 20)
+  cur = Stack<cell=FurnB, n=3, plate=copper-plate, ore=copper-ore> @(40, 25)
+  cu2 = Stack<cell=FurnB, n=3, plate=copper-plate, ore=copper-ore> @(30, 25)
+  rp  = RedPair                                                    @(50, 1)
+  pl  = PlasPair                                                   @(26, 42)
+
+  net cu: cu_in -> cua.ore_in, cur.ore_in, cu2.ore_in
+  net fe: fe_in -> fea.ore_in
+  net cu1: cua.pl_out -> ga.in_in
+  net fe1: fea.pl_out -> ga.in_in
+  net gas: gas_in -> pl.gas_in
+  net coal_: coal_in -> pl.coal_in
+  net green1: ga.g_out -> rp.gp_in
+  net plastic: pl.plastic_a, pl.plastic_b -> rp.gp_in
+  net cu5: cur.pl_out, cu2.pl_out -> rp.cu_in
+  net ra: rp.r_a -> r_a
+  net rb: rp.r_b -> r_b
+}

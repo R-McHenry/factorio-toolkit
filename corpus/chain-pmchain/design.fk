@@ -1,0 +1,3 @@
+# lab_feed.fk (fkcore.lab): PMChain from pmchain.fk alone, its open ports fed by the lab
+import PMChain from "pmchain.fk"
+pmchain = PMChain @(4, 4)
