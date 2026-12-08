@@ -354,6 +354,14 @@ def _plan(prep, prio):
                        for group in split.get(v, ()) if group)
         out = tuple(index[(e.src, e.dst)] for e in outs.get(v, ()))
         by_rank = tuple(tuple(index[(e.src, v)] for e in ranks[rank]) for rank in sorted(ranks))
+        # each group as the walk takes it, so it need not count the group every round:
+        # admit (i, late, group): (-1, False, None) its own supply, (i, late, None) one input,
+        # (-2, False, group) several; groups and by_rank (i, None) one, (-1, group) several
+        admit = tuple((-1, False, None) if g is None else
+                      (g[0][0], g[0][1], None) if len(g) == 1 else (-2, False, g)
+                      for g in admit)
+        groups = tuple((g[0], None) if len(g) == 1 else (-1, g) for g in groups)
+        by_rank = tuple((g[0], None) if len(g) == 1 else (-1, g) for g in by_rank)
         rows.append((j, flat, admit, groups, out, by_rank))
     return order, keys, rows
 
@@ -411,8 +419,8 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             if not room < total:
                 room = total
             g, mine = 0, 0.0
-            for group in admit:                 # by rank, evenly within one (``_admit``)
-                if group is None:
+            for i, late, group in admit:        # by rank, evenly within one (``_admit``)
+                if i == -1:
                     if s <= room + EPS:
                         mine = s
                         room = room - s
@@ -422,8 +430,7 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
                         mine = _fill(room, [s])[0]
                         room = 0.0
                     g += mine
-                elif len(group) == 1:
-                    i, late = group[0]
+                elif group is None:
                     o = offer[i] if late else new[i]
                     if o <= room + EPS:
                         g += o
@@ -452,9 +459,8 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             eat[j] = e_
             rest = g - e_
             placed = 0.0
-            for group in groups:
-                if len(group) == 1:
-                    i = group[0]
+            for i, group in groups:
+                if group is None:
                     amount = rest - placed
                     if amount <= EPS:
                         a = 0.0
@@ -487,9 +493,8 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
             avail = a - sups[j]
             if not avail > 0.0:
                 avail = 0.0
-            for group in by_rank:
-                if len(group) == 1:
-                    i = group[0]
+            for i, group in by_rank:
+                if group is None:
                     x = 0.0 if avail <= EPS else avail
                     c = ecaps[i]
                     acc[i] = c if c < x else x
