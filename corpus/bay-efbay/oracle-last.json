@@ -4,7 +4,7 @@
    "end": "bay_efbay/c1/br/0/f/m0",
    "item": "stone",
    "asked": null,
-   "got": 3.2514038634321607,
+   "got": 3.246198296836982,
    "connected": true,
    "oracle_end": "bay_efbay/c1/br/0/f/m0"
   },
@@ -12,7 +12,7 @@
    "end": "bay_efbay/c1/br/0/f/m0",
    "item": "stone-brick",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8175182481751824,
    "connected": null,
    "oracle_end": "bay_efbay/c1/br/0/f/m0"
   },
@@ -20,7 +20,7 @@
    "end": "bay_efbay/c1/br/1/f/m0",
    "item": "stone",
    "asked": null,
-   "got": 3.2514038634321736,
+   "got": 3.250543100451866,
    "connected": true,
    "oracle_end": "bay_efbay/c1/br/1/f/m0"
   },
@@ -28,7 +28,7 @@
    "end": "bay_efbay/c1/br/1/f/m0",
    "item": "stone-brick",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8199513381995134,
    "connected": null,
    "oracle_end": "bay_efbay/c1/br/1/f/m0"
   },
@@ -36,7 +36,7 @@
    "end": "bay_efbay/c1/cua/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.6257019317160835,
+   "got": 1.5011209593326378,
    "connected": true,
    "oracle_end": "bay_efbay/c1/cua/0/f/m0"
   },
@@ -44,7 +44,7 @@
    "end": "bay_efbay/c1/cua/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.6812652068126521,
    "connected": null,
    "oracle_end": "bay_efbay/c1/cua/0/f/m0"
   },
@@ -52,7 +52,7 @@
    "end": "bay_efbay/c1/cua/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.6257019317160832,
+   "got": 1.6230991484184887,
    "connected": true,
    "oracle_end": "bay_efbay/c1/cua/1/f/m0"
   },
@@ -60,7 +60,7 @@
    "end": "bay_efbay/c1/cua/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8175182481751824,
    "connected": null,
    "oracle_end": "bay_efbay/c1/cua/1/f/m0"
   },
@@ -68,7 +68,7 @@
    "end": "bay_efbay/c1/cur/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 0.36814914645103425,
+   "got": 0.3381995133819951,
    "connected": true,
    "oracle_end": "bay_efbay/c1/cur/0/f/m0"
   },
@@ -76,7 +76,7 @@
    "end": "bay_efbay/c1/cur/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.4150943396226415,
+   "got": 0.3795620437956204,
    "connected": null,
    "oracle_end": "bay_efbay/c1/cur/0/f/m0"
   },
@@ -84,7 +84,7 @@
    "end": "bay_efbay/c1/cur/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.757849674303684,
+   "got": 1.7568044621133136,
    "connected": true,
    "oracle_end": "bay_efbay/c1/cur/1/f/m0"
   },
@@ -92,7 +92,7 @@
    "end": "bay_efbay/c1/cur/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.9685534591194969,
+   "got": 1.9683698296836984,
    "connected": null,
    "oracle_end": "bay_efbay/c1/cur/1/f/m0"
   },
@@ -100,7 +100,7 @@
    "end": "bay_efbay/c1/efb/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 3.6163522012578615,
+   "got": 3.625304136253041,
    "connected": true,
    "oracle_end": "bay_efbay/c1/efb/0/u/m0"
   },
@@ -108,7 +108,7 @@
    "end": "bay_efbay/c1/efb/0/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 1.8081761006289307,
+   "got": 1.8126520681265206,
    "connected": true,
    "oracle_end": "bay_efbay/c1/efb/0/u/m0"
   },
@@ -116,7 +116,7 @@
    "end": "bay_efbay/c1/efb/0/u/m0",
    "item": "stone-brick",
    "asked": null,
-   "got": 3.6163522012578615,
+   "got": 3.625304136253041,
    "connected": true,
    "oracle_end": "bay_efbay/c1/efb/0/u/m0"
   },
@@ -124,7 +124,7 @@
    "end": "bay_efbay/c1/efb/0/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.36163522012578614,
+   "got": 0.3625304136253041,
    "connected": null,
    "oracle_end": "bay_efbay/c1/efb/0/u/m0"
   },
@@ -132,7 +132,7 @@
    "end": "bay_efbay/c1/fea/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.7140309130727763,
+   "got": 0.6181124000695186,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fea/0/f/m0"
   },
@@ -140,7 +140,7 @@
    "end": "bay_efbay/c1/fea/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.7987421383647799,
+   "got": 0.6934306569343066,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fea/0/f/m0"
   },
@@ -148,7 +148,7 @@
    "end": "bay_efbay/c1/fea/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6257019317160804,
+   "got": 1.6252715502259278,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fea/1/f/m0"
   },
@@ -156,7 +156,7 @@
    "end": "bay_efbay/c1/fea/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8199513381995134,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fea/1/f/m0"
   },
@@ -164,7 +164,7 @@
    "end": "bay_efbay/c1/fes/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6257019317160804,
+   "got": 1.6230991484184905,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/0/f/m0"
   },
@@ -172,7 +172,7 @@
    "end": "bay_efbay/c1/fes/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8175182481751824,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/0/f/m0"
   },
@@ -180,7 +180,7 @@
    "end": "bay_efbay/c1/fes/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8773937415768185,
+   "got": 1.878274998913799,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/1/f/m0"
   },
@@ -188,7 +188,7 @@
    "end": "bay_efbay/c1/fes/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1037735849056602,
+   "got": 2.1046228710462285,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/1/f/m0"
   },
@@ -196,7 +196,7 @@
    "end": "bay_efbay/c1/fes/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.87739374157682,
+   "got": 1.878274998913798,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/2/f/m0"
   },
@@ -204,7 +204,7 @@
    "end": "bay_efbay/c1/fes/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1037735849056602,
+   "got": 2.1046228710462285,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/2/f/m0"
   },
@@ -212,7 +212,7 @@
    "end": "bay_efbay/c1/fes/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8773937415768174,
+   "got": 1.878274998913798,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/3/f/m0"
   },
@@ -220,7 +220,7 @@
    "end": "bay_efbay/c1/fes/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.10062893081761,
+   "got": 2.1046228710462285,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/3/f/m0"
   },
@@ -228,7 +228,7 @@
    "end": "bay_efbay/c1/fes/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8773937415768185,
+   "got": 1.878274998913798,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/4/f/m0"
   },
@@ -236,7 +236,7 @@
    "end": "bay_efbay/c1/fes/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.10062893081761,
+   "got": 2.102189781021898,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/4/f/m0"
   },
@@ -244,7 +244,7 @@
    "end": "bay_efbay/c1/fes/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7578496743036844,
+   "got": 1.7568044621133136,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/5/f/m0"
   },
@@ -252,7 +252,7 @@
    "end": "bay_efbay/c1/fes/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9685534591194969,
+   "got": 1.9683698296836984,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/5/f/m0"
   },
@@ -260,7 +260,7 @@
    "end": "bay_efbay/c1/fes/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.62570193171608,
+   "got": 1.625271550225931,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/6/f/m0"
   },
@@ -268,7 +268,7 @@
    "end": "bay_efbay/c1/fes/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8199513381995134,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/6/f/m0"
   },
@@ -276,7 +276,7 @@
    "end": "bay_efbay/c1/fes/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4719648332210251,
+   "got": 1.4744241560218996,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/7/f/m0"
   },
@@ -284,7 +284,7 @@
    "end": "bay_efbay/c1/fes/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.650943396226415,
+   "got": 1.6496350364963501,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/7/f/m0"
   },
@@ -292,7 +292,7 @@
    "end": "bay_efbay/c1/fes/8/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.2955870395327906,
+   "got": 1.2945213329857446,
    "connected": true,
    "oracle_end": "bay_efbay/c1/fes/8/f/m0"
   },
@@ -300,7 +300,7 @@
    "end": "bay_efbay/c1/fes/8/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4528301886792452,
+   "got": 1.4501216545012163,
    "connected": null,
    "oracle_end": "bay_efbay/c1/fes/8/f/m0"
   },
@@ -308,7 +308,7 @@
    "end": "bay_efbay/c1/ga/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 3.1854128626496263,
+   "got": 3.0829134290871996,
    "connected": true,
    "oracle_end": "bay_efbay/c1/ga/0/c/m0"
   },
@@ -316,7 +316,7 @@
    "end": "bay_efbay/c1/ga/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 7.89937106918239,
+   "got": 7.649635036496352,
    "connected": null,
    "oracle_end": "bay_efbay/c1/ga/0/c/m0"
   },
@@ -324,7 +324,7 @@
    "end": "bay_efbay/c1/ga/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.5971799553662005,
+   "got": 2.5133819951338183,
    "connected": true,
    "oracle_end": "bay_efbay/c1/ga/0/g/m0"
   },
@@ -332,7 +332,7 @@
    "end": "bay_efbay/c1/ga/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 7.791539866098602,
+   "got": 7.5401459854014545,
    "connected": true,
    "oracle_end": "bay_efbay/c1/ga/0/g/m0"
   },
@@ -340,7 +340,7 @@
    "end": "bay_efbay/c1/ga/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 3.2201257861635217,
+   "got": 3.116788321167883,
    "connected": null,
    "oracle_end": "bay_efbay/c1/ga/0/g/m0"
   },
@@ -348,7 +348,7 @@
    "end": "bay_efbay/c1/p1/m1/m0",
    "item": "coal",
    "asked": null,
-   "got": 1.2114524762818457,
+   "got": 1.1955433180749724,
    "connected": true,
    "oracle_end": "bay_efbay/c1/p1/m1/m0"
   },
@@ -356,7 +356,7 @@
    "end": "bay_efbay/c1/p1/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 24.229049525636913,
+   "got": 23.910866361499448,
    "connected": true,
    "oracle_end": "bay_efbay/c1/p1/m1/m0"
   },
@@ -364,7 +364,7 @@
    "end": "bay_efbay/c1/p1/m1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 2.8553459119496853,
+   "got": 2.822384428223844,
    "connected": null,
    "oracle_end": "bay_efbay/c1/p1/m1/m0"
   },
@@ -372,7 +372,7 @@
    "end": "bay_efbay/c1/p1/m2/m0",
    "item": "coal",
    "asked": null,
-   "got": 0.04093380236648543,
+   "got": 0.03167140913027346,
    "connected": true,
    "oracle_end": "bay_efbay/c1/p1/m2/m0"
   },
@@ -380,7 +380,7 @@
    "end": "bay_efbay/c1/p1/m2/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 0.8186760473297086,
+   "got": 0.6334281826054694,
    "connected": true,
    "oracle_end": "bay_efbay/c1/p1/m2/m0"
   },
@@ -388,7 +388,7 @@
    "end": "bay_efbay/c1/p1/m2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.10062893081761005,
+   "got": 0.07299270072992702,
    "connected": null,
    "oracle_end": "bay_efbay/c1/p1/m2/m0"
   },
@@ -476,7 +476,7 @@
    "end": "bay_efbay/c1/red/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.0188679245283019,
+   "got": 1.021897810218978,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/1/c/m0"
   },
@@ -484,7 +484,7 @@
    "end": "bay_efbay/c1/red/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.528301886792453,
+   "got": 2.5352798053527983,
    "connected": null,
    "oracle_end": "bay_efbay/c1/red/1/c/m0"
   },
@@ -492,7 +492,7 @@
    "end": "bay_efbay/c1/red/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8993879590180579,
+   "got": 0.9000913782277705,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/1/r1/m0"
   },
@@ -500,7 +500,7 @@
    "end": "bay_efbay/c1/red/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7987759180361158,
+   "got": 1.800182756455541,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/1/r1/m0"
   },
@@ -508,7 +508,7 @@
    "end": "bay_efbay/c1/red/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8993879590180579,
+   "got": 0.9000913782277705,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/1/r1/m0"
   },
@@ -516,7 +516,7 @@
    "end": "bay_efbay/c1/red/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5566037735849056,
+   "got": 0.559610705596107,
    "connected": null,
    "oracle_end": "bay_efbay/c1/red/1/r1/m0"
   },
@@ -524,7 +524,7 @@
    "end": "bay_efbay/c1/red/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.35849056603773694,
+   "got": 0.35551596486408754,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/1/r2/m0"
   },
@@ -532,7 +532,7 @@
    "end": "bay_efbay/c1/red/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.7169811320754739,
+   "got": 0.7110319297281751,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/1/r2/m0"
   },
@@ -540,7 +540,7 @@
    "end": "bay_efbay/c1/red/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.35849056603773694,
+   "got": 0.35551596486408754,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/1/r2/m0"
   },
@@ -548,7 +548,7 @@
    "end": "bay_efbay/c1/red/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.2232704402515723,
+   "got": 0.21897810218978106,
    "connected": null,
    "oracle_end": "bay_efbay/c1/red/1/r2/m0"
   },
@@ -556,7 +556,7 @@
    "end": "bay_efbay/c1/red/2/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.3584905660377355,
+   "got": 1.3455361510085544,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/2/c/m0"
   },
@@ -564,7 +564,7 @@
    "end": "bay_efbay/c1/red/2/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.371069182389937,
+   "got": 3.3381995133819955,
    "connected": null,
    "oracle_end": "bay_efbay/c1/red/2/c/m0"
   },
@@ -572,7 +572,7 @@
    "end": "bay_efbay/c1/red/2/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.7799630756745778,
+   "got": 0.7828507966407644,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/2/r1/m0"
   },
@@ -580,7 +580,7 @@
    "end": "bay_efbay/c1/red/2/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.5599261513491556,
+   "got": 1.5657015932815288,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/2/r1/m0"
   },
@@ -588,7 +588,7 @@
    "end": "bay_efbay/c1/red/2/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.7799630756745778,
+   "got": 0.7828507966407644,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/2/r1/m0"
   },
@@ -596,7 +596,7 @@
    "end": "bay_efbay/c1/red/2/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.4842767295597484,
+   "got": 0.48418491484184917,
    "connected": null,
    "oracle_end": "bay_efbay/c1/red/2/r1/m0"
   },
@@ -604,7 +604,7 @@
    "end": "bay_efbay/c1/red/2/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8993879590180591,
+   "got": 0.8961670394788475,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/2/r2/m0"
   },
@@ -612,7 +612,7 @@
    "end": "bay_efbay/c1/red/2/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7987759180361182,
+   "got": 1.792334078957695,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/2/r2/m0"
   },
@@ -620,7 +620,7 @@
    "end": "bay_efbay/c1/red/2/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8993879590180591,
+   "got": 0.8961670394788475,
    "connected": true,
    "oracle_end": "bay_efbay/c1/red/2/r2/m0"
   },
@@ -628,7 +628,7 @@
    "end": "bay_efbay/c1/red/2/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5566037735849056,
+   "got": 0.5547445255474452,
    "connected": null,
    "oracle_end": "bay_efbay/c1/red/2/r2/m0"
   },
@@ -636,7 +636,7 @@
    "end": "bay_efbay/c1/sa/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.7651757637017063,
+   "got": 1.7638436305179035,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sa/0/f/m0"
   },
@@ -644,7 +644,7 @@
    "end": "bay_efbay/c1/sa/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3962264150943396,
+   "got": 0.39659367396593675,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sa/0/f/m0"
   },
@@ -652,7 +652,7 @@
    "end": "bay_efbay/c1/sa/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0394289574910127,
+   "got": 2.0415808649417784,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sa/1/f/m0"
   },
@@ -660,7 +660,7 @@
    "end": "bay_efbay/c1/sa/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.4559748427672956,
+   "got": 0.4574209245742093,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sa/1/f/m0"
   },
@@ -668,7 +668,7 @@
    "end": "bay_efbay/c1/sa/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0534675918126664,
+   "got": 2.041580864941776,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sa/2/f/m0"
   },
@@ -676,7 +676,7 @@
    "end": "bay_efbay/c1/sa/2/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.45911949685534587,
+   "got": 0.4574209245742093,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sa/2/f/m0"
   },
@@ -684,7 +684,7 @@
    "end": "bay_efbay/c1/sa/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0233644302537175,
+   "got": 2.038598671395258,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sa/3/f/m0"
   },
@@ -692,7 +692,7 @@
    "end": "bay_efbay/c1/sa/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.45283018867924535,
+   "got": 0.45498783454987834,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sa/3/f/m0"
   },
@@ -700,7 +700,7 @@
    "end": "bay_efbay/c1/sa/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.404502300698186,
+   "got": 1.3118087548245392,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sa/4/f/m0"
   },
@@ -708,7 +708,7 @@
    "end": "bay_efbay/c1/sa/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.31446540880503143,
+   "got": 0.29197080291970806,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sa/4/f/m0"
   },
@@ -716,7 +716,7 @@
    "end": "bay_efbay/c1/sa/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.017127133872416992,
+   "got": 0.1192648592283632,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sa/5/f/m0"
   },
@@ -724,7 +724,7 @@
    "end": "bay_efbay/c1/sa/5/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.003144654088050314,
+   "got": 0.0267639902676399,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sa/5/f/m0"
   },
@@ -732,7 +732,7 @@
    "end": "bay_efbay/c1/sb/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.765175763701708,
+   "got": 1.564681543998384,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sb/0/f/m0"
   },
@@ -740,7 +740,7 @@
    "end": "bay_efbay/c1/sb/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.39308176100628933,
+   "got": 0.35036496350364965,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sb/0/f/m0"
   },
@@ -748,7 +748,7 @@
    "end": "bay_efbay/c1/sb/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9175993654537322,
+   "got": 1.909401622784154,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sb/1/f/m0"
   },
@@ -756,7 +756,7 @@
    "end": "bay_efbay/c1/sb/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.4308176100628931,
+   "got": 0.4257907542579075,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sb/1/f/m0"
   },
@@ -764,7 +764,7 @@
    "end": "bay_efbay/c1/sb/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.7651757637017085,
+   "got": 1.7747056395550922,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sb/2/f/m0"
   },
@@ -772,7 +772,7 @@
    "end": "bay_efbay/c1/sb/2/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3962264150943396,
+   "got": 0.39902676399026765,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sb/2/f/m0"
   },
@@ -780,7 +780,7 @@
    "end": "bay_efbay/c1/sb/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.595165536556599,
+   "got": 1.6038756381430233,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sb/3/f/m0"
   },
@@ -788,7 +788,7 @@
    "end": "bay_efbay/c1/sb/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3584905660377358,
+   "got": 0.3576642335766424,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sb/3/f/m0"
   },
@@ -796,7 +796,7 @@
    "end": "bay_efbay/c1/sb/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.5590543702268587,
+   "got": 1.5641351911894557,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sb/4/f/m0"
   },
@@ -804,7 +804,7 @@
    "end": "bay_efbay/c1/sb/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3490566037735849,
+   "got": 0.35036496350364965,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sb/4/f/m0"
   },
@@ -812,7 +812,7 @@
    "end": "bay_efbay/c1/sb/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.6850853548966747,
+   "got": 0.7932372516220568,
    "connected": true,
    "oracle_end": "bay_efbay/c1/sb/5/f/m0"
   },
@@ -820,7 +820,7 @@
    "end": "bay_efbay/c1/sb/5/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.1540880503144654,
+   "got": 0.17761557177615572,
    "connected": null,
    "oracle_end": "bay_efbay/c1/sb/5/f/m0"
   },
@@ -828,7 +828,7 @@
    "end": "bay_efbay/c2/br/0/f/m0",
    "item": "stone",
    "asked": null,
-   "got": 3.2514038634321607,
+   "got": 3.246198296836982,
    "connected": true,
    "oracle_end": "bay_efbay/c2/br/0/f/m0"
   },
@@ -836,7 +836,7 @@
    "end": "bay_efbay/c2/br/0/f/m0",
    "item": "stone-brick",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8175182481751824,
    "connected": null,
    "oracle_end": "bay_efbay/c2/br/0/f/m0"
   },
@@ -844,7 +844,7 @@
    "end": "bay_efbay/c2/br/1/f/m0",
    "item": "stone",
    "asked": null,
-   "got": 3.2514038634321736,
+   "got": 3.250543100451866,
    "connected": true,
    "oracle_end": "bay_efbay/c2/br/1/f/m0"
   },
@@ -852,7 +852,7 @@
    "end": "bay_efbay/c2/br/1/f/m0",
    "item": "stone-brick",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8199513381995134,
    "connected": null,
    "oracle_end": "bay_efbay/c2/br/1/f/m0"
   },
@@ -860,7 +860,7 @@
    "end": "bay_efbay/c2/cua/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.6257019317160835,
+   "got": 1.5011209593326378,
    "connected": true,
    "oracle_end": "bay_efbay/c2/cua/0/f/m0"
   },
@@ -868,7 +868,7 @@
    "end": "bay_efbay/c2/cua/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.6812652068126521,
    "connected": null,
    "oracle_end": "bay_efbay/c2/cua/0/f/m0"
   },
@@ -876,7 +876,7 @@
    "end": "bay_efbay/c2/cua/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.6257019317160832,
+   "got": 1.6230991484184887,
    "connected": true,
    "oracle_end": "bay_efbay/c2/cua/1/f/m0"
   },
@@ -884,7 +884,7 @@
    "end": "bay_efbay/c2/cua/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8175182481751824,
    "connected": null,
    "oracle_end": "bay_efbay/c2/cua/1/f/m0"
   },
@@ -892,7 +892,7 @@
    "end": "bay_efbay/c2/cur/0/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 0.36814914645103425,
+   "got": 0.3381995133819951,
    "connected": true,
    "oracle_end": "bay_efbay/c2/cur/0/f/m0"
   },
@@ -900,7 +900,7 @@
    "end": "bay_efbay/c2/cur/0/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 0.4150943396226415,
+   "got": 0.3795620437956204,
    "connected": null,
    "oracle_end": "bay_efbay/c2/cur/0/f/m0"
   },
@@ -908,7 +908,7 @@
    "end": "bay_efbay/c2/cur/1/f/m0",
    "item": "copper-ore",
    "asked": null,
-   "got": 1.757849674303684,
+   "got": 1.7568044621133136,
    "connected": true,
    "oracle_end": "bay_efbay/c2/cur/1/f/m0"
   },
@@ -916,7 +916,7 @@
    "end": "bay_efbay/c2/cur/1/f/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.9685534591194969,
+   "got": 1.9683698296836984,
    "connected": null,
    "oracle_end": "bay_efbay/c2/cur/1/f/m0"
   },
@@ -924,7 +924,7 @@
    "end": "bay_efbay/c2/efb/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 3.6163522012578615,
+   "got": 3.625304136253041,
    "connected": true,
    "oracle_end": "bay_efbay/c2/efb/0/u/m0"
   },
@@ -932,7 +932,7 @@
    "end": "bay_efbay/c2/efb/0/u/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 1.8081761006289307,
+   "got": 1.8126520681265206,
    "connected": true,
    "oracle_end": "bay_efbay/c2/efb/0/u/m0"
   },
@@ -940,7 +940,7 @@
    "end": "bay_efbay/c2/efb/0/u/m0",
    "item": "stone-brick",
    "asked": null,
-   "got": 3.6163522012578615,
+   "got": 3.625304136253041,
    "connected": true,
    "oracle_end": "bay_efbay/c2/efb/0/u/m0"
   },
@@ -948,7 +948,7 @@
    "end": "bay_efbay/c2/efb/0/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.36163522012578614,
+   "got": 0.3625304136253041,
    "connected": null,
    "oracle_end": "bay_efbay/c2/efb/0/u/m0"
   },
@@ -956,7 +956,7 @@
    "end": "bay_efbay/c2/fea/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.7140309130727763,
+   "got": 0.6181124000695186,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fea/0/f/m0"
   },
@@ -964,7 +964,7 @@
    "end": "bay_efbay/c2/fea/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.7987421383647799,
+   "got": 0.6934306569343066,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fea/0/f/m0"
   },
@@ -972,7 +972,7 @@
    "end": "bay_efbay/c2/fea/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6257019317160804,
+   "got": 1.6252715502259278,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fea/1/f/m0"
   },
@@ -980,7 +980,7 @@
    "end": "bay_efbay/c2/fea/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8199513381995134,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fea/1/f/m0"
   },
@@ -988,7 +988,7 @@
    "end": "bay_efbay/c2/fes/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.6257019317160804,
+   "got": 1.6230991484184905,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/0/f/m0"
   },
@@ -996,7 +996,7 @@
    "end": "bay_efbay/c2/fes/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8175182481751824,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/0/f/m0"
   },
@@ -1004,7 +1004,7 @@
    "end": "bay_efbay/c2/fes/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8773937415768185,
+   "got": 1.878274998913799,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/1/f/m0"
   },
@@ -1012,7 +1012,7 @@
    "end": "bay_efbay/c2/fes/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1037735849056602,
+   "got": 2.1046228710462285,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/1/f/m0"
   },
@@ -1020,7 +1020,7 @@
    "end": "bay_efbay/c2/fes/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.87739374157682,
+   "got": 1.878274998913798,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/2/f/m0"
   },
@@ -1028,7 +1028,7 @@
    "end": "bay_efbay/c2/fes/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1037735849056602,
+   "got": 2.1046228710462285,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/2/f/m0"
   },
@@ -1036,7 +1036,7 @@
    "end": "bay_efbay/c2/fes/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8773937415768174,
+   "got": 1.878274998913798,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/3/f/m0"
   },
@@ -1044,7 +1044,7 @@
    "end": "bay_efbay/c2/fes/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.10062893081761,
+   "got": 2.1046228710462285,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/3/f/m0"
   },
@@ -1052,7 +1052,7 @@
    "end": "bay_efbay/c2/fes/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8773937415768185,
+   "got": 1.878274998913798,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/4/f/m0"
   },
@@ -1060,7 +1060,7 @@
    "end": "bay_efbay/c2/fes/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.10062893081761,
+   "got": 2.102189781021898,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/4/f/m0"
   },
@@ -1068,7 +1068,7 @@
    "end": "bay_efbay/c2/fes/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7578496743036844,
+   "got": 1.7568044621133136,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/5/f/m0"
   },
@@ -1076,7 +1076,7 @@
    "end": "bay_efbay/c2/fes/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9685534591194969,
+   "got": 1.9683698296836984,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/5/f/m0"
   },
@@ -1084,7 +1084,7 @@
    "end": "bay_efbay/c2/fes/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.62570193171608,
+   "got": 1.625271550225931,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/6/f/m0"
   },
@@ -1092,7 +1092,7 @@
    "end": "bay_efbay/c2/fes/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.820754716981132,
+   "got": 1.8199513381995134,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/6/f/m0"
   },
@@ -1100,7 +1100,7 @@
    "end": "bay_efbay/c2/fes/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4719648332210251,
+   "got": 1.4744241560218996,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/7/f/m0"
   },
@@ -1108,7 +1108,7 @@
    "end": "bay_efbay/c2/fes/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.650943396226415,
+   "got": 1.6496350364963501,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/7/f/m0"
   },
@@ -1116,7 +1116,7 @@
    "end": "bay_efbay/c2/fes/8/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.2955870395327906,
+   "got": 1.2945213329857446,
    "connected": true,
    "oracle_end": "bay_efbay/c2/fes/8/f/m0"
   },
@@ -1124,7 +1124,7 @@
    "end": "bay_efbay/c2/fes/8/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4528301886792452,
+   "got": 1.4501216545012163,
    "connected": null,
    "oracle_end": "bay_efbay/c2/fes/8/f/m0"
   },
@@ -1132,7 +1132,7 @@
    "end": "bay_efbay/c2/ga/0/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 3.1854128626496263,
+   "got": 3.0829134290871996,
    "connected": true,
    "oracle_end": "bay_efbay/c2/ga/0/c/m0"
   },
@@ -1140,7 +1140,7 @@
    "end": "bay_efbay/c2/ga/0/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 7.89937106918239,
+   "got": 7.649635036496352,
    "connected": null,
    "oracle_end": "bay_efbay/c2/ga/0/c/m0"
   },
@@ -1148,7 +1148,7 @@
    "end": "bay_efbay/c2/ga/0/g/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.5971799553662005,
+   "got": 2.5133819951338183,
    "connected": true,
    "oracle_end": "bay_efbay/c2/ga/0/g/m0"
   },
@@ -1156,7 +1156,7 @@
    "end": "bay_efbay/c2/ga/0/g/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 7.791539866098602,
+   "got": 7.5401459854014545,
    "connected": true,
    "oracle_end": "bay_efbay/c2/ga/0/g/m0"
   },
@@ -1164,7 +1164,7 @@
    "end": "bay_efbay/c2/ga/0/g/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 3.2201257861635217,
+   "got": 3.116788321167883,
    "connected": null,
    "oracle_end": "bay_efbay/c2/ga/0/g/m0"
   },
@@ -1172,7 +1172,7 @@
    "end": "bay_efbay/c2/p1/m1/m0",
    "item": "coal",
    "asked": null,
-   "got": 1.2114524762818457,
+   "got": 1.1955433180749724,
    "connected": true,
    "oracle_end": "bay_efbay/c2/p1/m1/m0"
   },
@@ -1180,7 +1180,7 @@
    "end": "bay_efbay/c2/p1/m1/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 24.229049525636913,
+   "got": 23.910866361499448,
    "connected": true,
    "oracle_end": "bay_efbay/c2/p1/m1/m0"
   },
@@ -1188,7 +1188,7 @@
    "end": "bay_efbay/c2/p1/m1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 2.8553459119496853,
+   "got": 2.822384428223844,
    "connected": null,
    "oracle_end": "bay_efbay/c2/p1/m1/m0"
   },
@@ -1196,7 +1196,7 @@
    "end": "bay_efbay/c2/p1/m2/m0",
    "item": "coal",
    "asked": null,
-   "got": 0.04093380236648543,
+   "got": 0.03167140913027346,
    "connected": true,
    "oracle_end": "bay_efbay/c2/p1/m2/m0"
   },
@@ -1204,7 +1204,7 @@
    "end": "bay_efbay/c2/p1/m2/m0",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 0.8186760473297086,
+   "got": 0.6334281826054694,
    "connected": true,
    "oracle_end": "bay_efbay/c2/p1/m2/m0"
   },
@@ -1212,7 +1212,7 @@
    "end": "bay_efbay/c2/p1/m2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.10062893081761005,
+   "got": 0.07299270072992702,
    "connected": null,
    "oracle_end": "bay_efbay/c2/p1/m2/m0"
   },
@@ -1300,7 +1300,7 @@
    "end": "bay_efbay/c2/red/1/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.0188679245283019,
+   "got": 1.021897810218978,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/1/c/m0"
   },
@@ -1308,7 +1308,7 @@
    "end": "bay_efbay/c2/red/1/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 2.528301886792453,
+   "got": 2.5352798053527983,
    "connected": null,
    "oracle_end": "bay_efbay/c2/red/1/c/m0"
   },
@@ -1316,7 +1316,7 @@
    "end": "bay_efbay/c2/red/1/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8993879590180579,
+   "got": 0.9000913782277705,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/1/r1/m0"
   },
@@ -1324,7 +1324,7 @@
    "end": "bay_efbay/c2/red/1/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7987759180361158,
+   "got": 1.800182756455541,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/1/r1/m0"
   },
@@ -1332,7 +1332,7 @@
    "end": "bay_efbay/c2/red/1/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8993879590180579,
+   "got": 0.9000913782277705,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/1/r1/m0"
   },
@@ -1340,7 +1340,7 @@
    "end": "bay_efbay/c2/red/1/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5566037735849056,
+   "got": 0.559610705596107,
    "connected": null,
    "oracle_end": "bay_efbay/c2/red/1/r1/m0"
   },
@@ -1348,7 +1348,7 @@
    "end": "bay_efbay/c2/red/1/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.35849056603773694,
+   "got": 0.35551596486408754,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/1/r2/m0"
   },
@@ -1356,7 +1356,7 @@
    "end": "bay_efbay/c2/red/1/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 0.7169811320754739,
+   "got": 0.7110319297281751,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/1/r2/m0"
   },
@@ -1364,7 +1364,7 @@
    "end": "bay_efbay/c2/red/1/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.35849056603773694,
+   "got": 0.35551596486408754,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/1/r2/m0"
   },
@@ -1372,7 +1372,7 @@
    "end": "bay_efbay/c2/red/1/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.2232704402515723,
+   "got": 0.21897810218978106,
    "connected": null,
    "oracle_end": "bay_efbay/c2/red/1/r2/m0"
   },
@@ -1380,7 +1380,7 @@
    "end": "bay_efbay/c2/red/2/c/m0",
    "item": "copper-plate",
    "asked": null,
-   "got": 1.3584905660377355,
+   "got": 1.3455361510085544,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/2/c/m0"
   },
@@ -1388,7 +1388,7 @@
    "end": "bay_efbay/c2/red/2/c/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 3.371069182389937,
+   "got": 3.3381995133819955,
    "connected": null,
    "oracle_end": "bay_efbay/c2/red/2/c/m0"
   },
@@ -1396,7 +1396,7 @@
    "end": "bay_efbay/c2/red/2/r1/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.7799630756745778,
+   "got": 0.7828507966407644,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/2/r1/m0"
   },
@@ -1404,7 +1404,7 @@
    "end": "bay_efbay/c2/red/2/r1/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.5599261513491556,
+   "got": 1.5657015932815288,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/2/r1/m0"
   },
@@ -1412,7 +1412,7 @@
    "end": "bay_efbay/c2/red/2/r1/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.7799630756745778,
+   "got": 0.7828507966407644,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/2/r1/m0"
   },
@@ -1420,7 +1420,7 @@
    "end": "bay_efbay/c2/red/2/r1/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.4842767295597484,
+   "got": 0.48418491484184917,
    "connected": null,
    "oracle_end": "bay_efbay/c2/red/2/r1/m0"
   },
@@ -1428,7 +1428,7 @@
    "end": "bay_efbay/c2/red/2/r2/m0",
    "item": "plastic-bar",
    "asked": null,
-   "got": 0.8993879590180591,
+   "got": 0.8961670394788475,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/2/r2/m0"
   },
@@ -1436,7 +1436,7 @@
    "end": "bay_efbay/c2/red/2/r2/m0",
    "item": "copper-cable",
    "asked": null,
-   "got": 1.7987759180361182,
+   "got": 1.792334078957695,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/2/r2/m0"
   },
@@ -1444,7 +1444,7 @@
    "end": "bay_efbay/c2/red/2/r2/m0",
    "item": "electronic-circuit",
    "asked": null,
-   "got": 0.8993879590180591,
+   "got": 0.8961670394788475,
    "connected": true,
    "oracle_end": "bay_efbay/c2/red/2/r2/m0"
   },
@@ -1452,7 +1452,7 @@
    "end": "bay_efbay/c2/red/2/r2/m0",
    "item": "advanced-circuit",
    "asked": null,
-   "got": 0.5566037735849056,
+   "got": 0.5547445255474452,
    "connected": null,
    "oracle_end": "bay_efbay/c2/red/2/r2/m0"
   },
@@ -1460,7 +1460,7 @@
    "end": "bay_efbay/c2/sa/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.7651757637017063,
+   "got": 1.7638436305179035,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sa/0/f/m0"
   },
@@ -1468,7 +1468,7 @@
    "end": "bay_efbay/c2/sa/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3962264150943396,
+   "got": 0.39659367396593675,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sa/0/f/m0"
   },
@@ -1476,7 +1476,7 @@
    "end": "bay_efbay/c2/sa/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0394289574910127,
+   "got": 2.0415808649417784,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sa/1/f/m0"
   },
@@ -1484,7 +1484,7 @@
    "end": "bay_efbay/c2/sa/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.4559748427672956,
+   "got": 0.4574209245742093,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sa/1/f/m0"
   },
@@ -1492,7 +1492,7 @@
    "end": "bay_efbay/c2/sa/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0534675918126664,
+   "got": 2.041580864941776,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sa/2/f/m0"
   },
@@ -1500,7 +1500,7 @@
    "end": "bay_efbay/c2/sa/2/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.45911949685534587,
+   "got": 0.4574209245742093,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sa/2/f/m0"
   },
@@ -1508,7 +1508,7 @@
    "end": "bay_efbay/c2/sa/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.0233644302537175,
+   "got": 2.038598671395258,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sa/3/f/m0"
   },
@@ -1516,7 +1516,7 @@
    "end": "bay_efbay/c2/sa/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.45283018867924535,
+   "got": 0.45498783454987834,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sa/3/f/m0"
   },
@@ -1524,7 +1524,7 @@
    "end": "bay_efbay/c2/sa/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.404502300698186,
+   "got": 1.3118087548245392,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sa/4/f/m0"
   },
@@ -1532,7 +1532,7 @@
    "end": "bay_efbay/c2/sa/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.31446540880503143,
+   "got": 0.29197080291970806,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sa/4/f/m0"
   },
@@ -1540,7 +1540,7 @@
    "end": "bay_efbay/c2/sa/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.017127133872416992,
+   "got": 0.1192648592283632,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sa/5/f/m0"
   },
@@ -1548,7 +1548,7 @@
    "end": "bay_efbay/c2/sa/5/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.003144654088050314,
+   "got": 0.0267639902676399,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sa/5/f/m0"
   },
@@ -1556,7 +1556,7 @@
    "end": "bay_efbay/c2/sb/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.765175763701708,
+   "got": 1.564681543998384,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sb/0/f/m0"
   },
@@ -1564,7 +1564,7 @@
    "end": "bay_efbay/c2/sb/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.39308176100628933,
+   "got": 0.35036496350364965,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sb/0/f/m0"
   },
@@ -1572,7 +1572,7 @@
    "end": "bay_efbay/c2/sb/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9175993654537322,
+   "got": 1.909401622784154,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sb/1/f/m0"
   },
@@ -1580,7 +1580,7 @@
    "end": "bay_efbay/c2/sb/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.4308176100628931,
+   "got": 0.4257907542579075,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sb/1/f/m0"
   },
@@ -1588,7 +1588,7 @@
    "end": "bay_efbay/c2/sb/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.7651757637017085,
+   "got": 1.7747056395550922,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sb/2/f/m0"
   },
@@ -1596,7 +1596,7 @@
    "end": "bay_efbay/c2/sb/2/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3962264150943396,
+   "got": 0.39902676399026765,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sb/2/f/m0"
   },
@@ -1604,7 +1604,7 @@
    "end": "bay_efbay/c2/sb/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.595165536556599,
+   "got": 1.6038756381430233,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sb/3/f/m0"
   },
@@ -1612,7 +1612,7 @@
    "end": "bay_efbay/c2/sb/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3584905660377358,
+   "got": 0.3576642335766424,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sb/3/f/m0"
   },
@@ -1620,7 +1620,7 @@
    "end": "bay_efbay/c2/sb/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.5590543702268587,
+   "got": 1.5641351911894557,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sb/4/f/m0"
   },
@@ -1628,7 +1628,7 @@
    "end": "bay_efbay/c2/sb/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3490566037735849,
+   "got": 0.35036496350364965,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sb/4/f/m0"
   },
@@ -1636,7 +1636,7 @@
    "end": "bay_efbay/c2/sb/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.6850853548966747,
+   "got": 0.7932372516220568,
    "connected": true,
    "oracle_end": "bay_efbay/c2/sb/5/f/m0"
   },
@@ -1644,7 +1644,7 @@
    "end": "bay_efbay/c2/sb/5/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.1540880503144654,
+   "got": 0.17761557177615572,
    "connected": null,
    "oracle_end": "bay_efbay/c2/sb/5/f/m0"
   },
@@ -1652,15 +1652,15 @@
    "end": "bay_efbay/f_gas_in",
    "item": "petroleum-gas",
    "asked": null,
-   "got": 46.28930817610063,
+   "got": 45.25547445255474,
    "connected": null,
    "oracle_end": "bay_efbay/f_gas_in"
   },
   {
    "end": "bay_efbay/out",
    "item": "electric-furnace",
-   "asked": 0.95,
-   "got": 0.7295597484276729,
+   "asked": 0.73,
+   "got": 0.7299270072992701,
    "connected": true,
    "oracle_end": "bay_efbay/out"
   },
@@ -1668,7 +1668,7 @@
    "end": "bay_efbay/s0n",
    "item": "coal",
    "asked": null,
-   "got": 1.1572327044025157,
+   "got": 1.1386861313868613,
    "connected": null,
    "oracle_end": "bay_efbay/s0n"
   },
@@ -1676,7 +1676,7 @@
    "end": "bay_efbay/s0s",
    "item": "coal",
    "asked": null,
-   "got": 1.1572327044025157,
+   "got": 1.1386861313868613,
    "connected": null,
    "oracle_end": "bay_efbay/s0s"
   },
@@ -1684,7 +1684,7 @@
    "end": "bay_efbay/s1n",
    "item": "copper-ore",
    "asked": null,
-   "got": 5.367924528301887,
+   "got": 5.211678832116789,
    "connected": null,
    "oracle_end": "bay_efbay/s1n"
   },
@@ -1692,7 +1692,7 @@
    "end": "bay_efbay/s1s",
    "item": "copper-ore",
    "asked": null,
-   "got": 5.367924528301887,
+   "got": 5.211678832116789,
    "connected": null,
    "oracle_end": "bay_efbay/s1s"
   },
@@ -1700,7 +1700,7 @@
    "end": "bay_efbay/s2n",
    "item": "iron-ore",
    "asked": null,
-   "got": 17.69182389937107,
+   "got": 17.576642335766422,
    "connected": null,
    "oracle_end": "bay_efbay/s2n"
   },
@@ -1708,7 +1708,7 @@
    "end": "bay_efbay/s2s",
    "item": "iron-ore",
    "asked": null,
-   "got": 17.69182389937107,
+   "got": 17.576642335766422,
    "connected": null,
    "oracle_end": "bay_efbay/s2s"
   },
@@ -1716,7 +1716,7 @@
    "end": "bay_efbay/s3n",
    "item": "stone",
    "asked": null,
-   "got": 6.512578616352201,
+   "got": 6.535279805352798,
    "connected": null,
    "oracle_end": "bay_efbay/s3n"
   },
@@ -1724,20 +1724,20 @@
    "end": "bay_efbay/s3s",
    "item": "stone",
    "asked": null,
-   "got": 6.512578616352201,
+   "got": 6.535279805352798,
    "connected": null,
    "oracle_end": "bay_efbay/s3s"
   }
  ],
- "ticks": 6360,
+ "ticks": 8220,
  "warm": "settle",
- "windows": 8,
+ "windows": 7,
  "settled": true,
- "start": 32400,
- "factorio": "2.1.26",
+ "start": 33480,
+ "factorio": "2.1.27",
  "research": "all",
  "metered_drivers": [],
- "passed": false,
- "layout_sha256": "072ffa104379e705dbd53ed52c3fd6953d4dbdd08bf78e8e401aaf0c9efca229",
- "date": "2026-12-08T01:04:51"
+ "passed": true,
+ "layout_sha256": "4ec2cb13890ef8342b64dd9d26bb64545eea57b5f15bc956324cbea34d2dcee9",
+ "date": "2026-12-08T08:40:03"
 }

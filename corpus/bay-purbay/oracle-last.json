@@ -4,7 +4,7 @@
    "end": "bay_purbay/c1/fes/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.17777777777777778,
+   "got": 1.4724327876984136,
    "connected": true,
    "oracle_end": "bay_purbay/c1/fes/0/f/m0"
   },
@@ -12,7 +12,7 @@
    "end": "bay_purbay/c1/fes/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.20000000000000004,
+   "got": 1.6444444444444446,
    "connected": null,
    "oracle_end": "bay_purbay/c1/fes/0/f/m0"
   },
@@ -20,7 +20,7 @@
    "end": "bay_purbay/c1/fes/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4724327876984187,
+   "got": 1.4724327876984136,
    "connected": true,
    "oracle_end": "bay_purbay/c1/fes/1/f/m0"
   },
@@ -28,7 +28,7 @@
    "end": "bay_purbay/c1/fes/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6444444444444446,
+   "got": 1.6500000000000001,
    "connected": null,
    "oracle_end": "bay_purbay/c1/fes/1/f/m0"
   },
@@ -36,7 +36,7 @@
    "end": "bay_purbay/c1/p/0/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 3.335453149001547,
+   "got": 3.335453149001546,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/0/u/m0"
   },
@@ -44,7 +44,7 @@
    "end": "bay_purbay/c1/p/0/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.1111817716333849,
+   "got": 0.11118177163338487,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/0/u/m0"
   },
@@ -52,7 +52,7 @@
    "end": "bay_purbay/c1/p/0/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.1111817716333849,
+   "got": 0.11118177163338487,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/0/u/m0"
   },
@@ -60,7 +60,7 @@
    "end": "bay_purbay/c1/p/0/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.4000000000000001,
+   "got": 0.4166666666666667,
    "connected": null,
    "oracle_end": "bay_purbay/c1/p/0/u/m0"
   },
@@ -92,7 +92,7 @@
    "end": "bay_purbay/c1/p/1/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.4666666666666666,
+   "got": 0.48333333333333334,
    "connected": null,
    "oracle_end": "bay_purbay/c1/p/1/u/m0"
   },
@@ -100,7 +100,7 @@
    "end": "bay_purbay/c1/p/2/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 1.8217274193548245,
+   "got": 3.9719009216589654,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/2/u/m0"
   },
@@ -108,7 +108,7 @@
    "end": "bay_purbay/c1/p/2/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.06072424731182748,
+   "got": 0.13239669738863216,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/2/u/m0"
   },
@@ -116,7 +116,7 @@
    "end": "bay_purbay/c1/p/2/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.06072424731182748,
+   "got": 0.13239669738863216,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/2/u/m0"
   },
@@ -124,7 +124,7 @@
    "end": "bay_purbay/c1/p/2/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.2333333333333333,
+   "got": 0.48333333333333334,
    "connected": null,
    "oracle_end": "bay_purbay/c1/p/2/u/m0"
   },
@@ -132,7 +132,7 @@
    "end": "bay_purbay/c1/p/3/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 0.16666666666666585,
+   "got": 3.335453149001548,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/3/u/m0"
   },
@@ -140,7 +140,7 @@
    "end": "bay_purbay/c1/p/3/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.005555555555555529,
+   "got": 0.11118177163338494,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/3/u/m0"
   },
@@ -148,7 +148,7 @@
    "end": "bay_purbay/c1/p/3/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.005555555555555529,
+   "got": 0.11118177163338494,
    "connected": true,
    "oracle_end": "bay_purbay/c1/p/3/u/m0"
   },
@@ -156,7 +156,7 @@
    "end": "bay_purbay/c1/p/3/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.016666666666666666,
+   "got": 0.4166666666666667,
    "connected": null,
    "oracle_end": "bay_purbay/c1/p/3/u/m0"
   },
@@ -164,15 +164,15 @@
    "end": "bay_purbay/c1/r1/fe/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.17836061507936515,
+   "connected": true,
    "oracle_end": "bay_purbay/c1/r1/fe/0/f/m0"
   },
   {
    "end": "bay_purbay/c1/r1/fe/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.19999999999999998,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/fe/0/f/m0"
   },
@@ -180,15 +180,15 @@
    "end": "bay_purbay/c1/r1/fe/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.8777681051587287,
+   "connected": true,
    "oracle_end": "bay_purbay/c1/r1/fe/1/f/m0"
   },
   {
    "end": "bay_purbay/c1/r1/fe/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/fe/1/f/m0"
   },
@@ -196,15 +196,15 @@
    "end": "bay_purbay/c1/r1/fe/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.8777681051587303,
+   "connected": true,
    "oracle_end": "bay_purbay/c1/r1/fe/2/f/m0"
   },
   {
    "end": "bay_purbay/c1/r1/fe/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/fe/2/f/m0"
   },
@@ -212,7 +212,7 @@
    "end": "bay_purbay/c1/r1/fe/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.8554472011408721,
+   "got": 1.8777681051587287,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/fe/3/f/m0"
   },
@@ -220,7 +220,7 @@
    "end": "bay_purbay/c1/r1/fe/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.9611111111111111,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/fe/3/f/m0"
   },
@@ -228,7 +228,7 @@
    "end": "bay_purbay/c1/r1/fe/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.87776810515873,
+   "got": 1.8777681051587303,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/fe/4/f/m0"
   },
@@ -260,7 +260,7 @@
    "end": "bay_purbay/c1/r1/fe/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.87776810515873,
+   "got": 1.8777681051587314,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/fe/6/f/m0"
   },
@@ -268,7 +268,7 @@
    "end": "bay_purbay/c1/r1/fe/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/fe/6/f/m0"
   },
@@ -276,7 +276,7 @@
    "end": "bay_purbay/c1/r1/fe/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7557906746031726,
+   "got": 1.7607509920634925,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/fe/7/f/m0"
   },
@@ -284,7 +284,7 @@
    "end": "bay_purbay/c1/r1/fe/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666668,
+   "got": 1.9722222222222223,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/fe/7/f/m0"
   },
@@ -292,7 +292,7 @@
    "end": "bay_purbay/c1/r1/rail/0/u/m0",
    "item": "stone",
    "asked": null,
-   "got": 2.261111111111111,
+   "got": 3.6611111111111114,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/rail/0/u/m0"
   },
@@ -300,7 +300,7 @@
    "end": "bay_purbay/c1/r1/rail/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 2.261111111111111,
+   "got": 3.6611111111111114,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/rail/0/u/m0"
   },
@@ -308,7 +308,7 @@
    "end": "bay_purbay/c1/r1/rail/0/u/m0",
    "item": "iron-stick",
    "asked": null,
-   "got": 2.261111111111111,
+   "got": 3.6611111111111114,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/rail/0/u/m0"
   },
@@ -316,7 +316,7 @@
    "end": "bay_purbay/c1/r1/rail/0/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 4.522222222222222,
+   "got": 7.322222222222223,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/rail/0/u/m0"
   },
@@ -324,15 +324,15 @@
    "end": "bay_purbay/c1/r1/st/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.6040566716269762,
+   "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/0/f/m0"
   },
   {
    "end": "bay_purbay/c1/r1/st/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/st/0/f/m0"
   },
@@ -340,15 +340,15 @@
    "end": "bay_purbay/c1/r1/st/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.7576884920634954,
+   "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/1/f/m0"
   },
   {
    "end": "bay_purbay/c1/r1/st/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.39444444444444443,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/st/1/f/m0"
   },
@@ -356,15 +356,15 @@
    "end": "bay_purbay/c1/r1/st/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.7824900793650826,
+   "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/2/f/m0"
   },
   {
    "end": "bay_purbay/c1/r1/st/2/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.4000000000000001,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/st/2/f/m0"
   },
@@ -372,7 +372,7 @@
    "end": "bay_purbay/c1/r1/st/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.6605260261656712,
+   "got": 1.6040566716269755,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/3/f/m0"
   },
@@ -380,7 +380,7 @@
    "end": "bay_purbay/c1/r1/st/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.15,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/st/3/f/m0"
   },
@@ -388,7 +388,7 @@
    "end": "bay_purbay/c1/r1/st/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6040566716269795,
+   "got": 1.604056671626977,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/4/f/m0"
   },
@@ -396,7 +396,7 @@
    "end": "bay_purbay/c1/r1/st/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3611111111111111,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/st/4/f/m0"
   },
@@ -404,7 +404,7 @@
    "end": "bay_purbay/c1/r1/st/5/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6040566716269797,
+   "got": 1.6288582589285638,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/5/f/m0"
   },
@@ -420,7 +420,7 @@
    "end": "bay_purbay/c1/r1/st/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6040566716269795,
+   "got": 1.6040566716269773,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/6/f/m0"
   },
@@ -428,7 +428,7 @@
    "end": "bay_purbay/c1/r1/st/6/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3611111111111111,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/st/6/f/m0"
   },
@@ -436,7 +436,7 @@
    "end": "bay_purbay/c1/r1/st/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6040566716269795,
+   "got": 1.6040566716269786,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/7/f/m0"
   },
@@ -444,7 +444,7 @@
    "end": "bay_purbay/c1/r1/st/7/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.35555555555555557,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "bay_purbay/c1/r1/st/7/f/m0"
   },
@@ -452,7 +452,7 @@
    "end": "bay_purbay/c1/r1/st/8/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6040566716269797,
+   "got": 1.6040566716269786,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/8/f/m0"
   },
@@ -468,343 +468,343 @@
    "end": "bay_purbay/c1/r1/st/9/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4201478174603164,
+   "got": 1.4201478174603126,
    "connected": true,
    "oracle_end": "bay_purbay/c1/r1/st/9/f/m0"
   },
   {
    "end": "bay_purbay/c1/r1/st/9/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.3222222222222222,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r1/st/9/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/0/f/m0",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.0,
-   "connected": false,
-   "oracle_end": "bay_purbay/c1/r2/fe/0/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/0/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/fe/0/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/1/f/m0",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.0,
-   "connected": false,
-   "oracle_end": "bay_purbay/c1/r2/fe/1/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/1/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/fe/1/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/2/f/m0",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.0,
-   "connected": false,
-   "oracle_end": "bay_purbay/c1/r2/fe/2/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/2/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/fe/2/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/3/f/m0",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 0.9443031001984132,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/fe/3/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/3/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.0611111111111111,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/fe/3/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/4/f/m0",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 1.87776810515873,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/fe/4/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/4/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 2.1055555555555556,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/fe/4/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/5/f/m0",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 1.87776810515873,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/fe/5/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/5/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 2.1,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/fe/5/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/6/f/m0",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 1.8777681051587276,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/fe/6/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/6/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 2.1,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/fe/6/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/7/f/m0",
-   "item": "iron-ore",
-   "asked": null,
-   "got": 1.7557906746031726,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/fe/7/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/fe/7/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.9666666666666666,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/fe/7/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/rail/0/u/m0",
-   "item": "stone",
-   "asked": null,
-   "got": 2.2666666666666666,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/rail/0/u/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/rail/0/u/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 2.2666666666666666,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/rail/0/u/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/rail/0/u/m0",
-   "item": "iron-stick",
-   "asked": null,
-   "got": 2.2666666666666666,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/rail/0/u/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/rail/0/u/m0",
-   "item": "rail",
-   "asked": null,
-   "got": 4.533333333333333,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/rail/0/u/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/0/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": false,
-   "oracle_end": "bay_purbay/c1/r2/st/0/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/0/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/0/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/1/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": false,
-   "oracle_end": "bay_purbay/c1/r2/st/1/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/1/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/1/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/2/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": false,
-   "oracle_end": "bay_purbay/c1/r2/st/2/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/2/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/2/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/3/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.7283347338996341,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/st/3/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/3/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.16111111111111112,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/3/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/4/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.604056671626978,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/st/4/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/4/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.35555555555555557,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/4/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/5/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.604056671626978,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/st/5/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/5/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.3611111111111111,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/5/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/6/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.6040566716269797,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/st/6/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/6/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.3611111111111111,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/6/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/7/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.604056671626978,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/st/7/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/7/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.35555555555555557,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/7/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/8/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.604056671626978,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/st/8/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/8/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.3611111111111111,
-   "connected": null,
-   "oracle_end": "bay_purbay/c1/r2/st/8/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/9/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.4201478174603135,
-   "connected": true,
-   "oracle_end": "bay_purbay/c1/r2/st/9/f/m0"
-  },
-  {
-   "end": "bay_purbay/c1/r2/st/9/f/m0",
    "item": "steel-plate",
    "asked": null,
    "got": 0.31666666666666665,
    "connected": null,
+   "oracle_end": "bay_purbay/c1/r1/st/9/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/0/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 0.23888888888888918,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/fe/0/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 0.26666666666666666,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/fe/0/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/1/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587265,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/fe/1/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/fe/1/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/2/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.872807787698411,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/fe/2/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/fe/2/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/3/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.872807787698413,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/fe/3/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.0944444444444446,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/fe/3/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/4/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8728077876984122,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/fe/4/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/fe/4/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/5/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.872807787698413,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/fe/5/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/fe/5/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/6/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.8777681051587303,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/fe/6/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 2.1,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/fe/6/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/7/f/m0",
+   "item": "iron-ore",
+   "asked": null,
+   "got": 1.7607509920634932,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/fe/7/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/fe/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.972222222222222,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/fe/7/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/rail/0/u/m0",
+   "item": "stone",
+   "asked": null,
+   "got": 3.6444444444444444,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/rail/0/u/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/rail/0/u/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 3.6444444444444444,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/rail/0/u/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/rail/0/u/m0",
+   "item": "iron-stick",
+   "asked": null,
+   "got": 3.6444444444444444,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/rail/0/u/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/rail/0/u/m0",
+   "item": "rail",
+   "asked": null,
+   "got": 7.288888888888889,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/rail/0/u/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/0/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269764,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/0/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/0/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/0/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7576884920634948,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/1/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.39444444444444443,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/1/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7576884920634956,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/2/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.39444444444444443,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/2/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626978,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/3/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/3/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/3/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626976,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/4/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/4/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/4/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626978,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/5/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/5/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/5/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626978,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/6/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/6/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/6/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269762,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/7/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/7/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/7/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/8/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626977,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/8/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/8/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_purbay/c1/r2/st/8/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/9/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.3953462301587252,
+   "connected": true,
+   "oracle_end": "bay_purbay/c1/r2/st/9/f/m0"
+  },
+  {
+   "end": "bay_purbay/c1/r2/st/9/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3111111111111111,
+   "connected": null,
    "oracle_end": "bay_purbay/c1/r2/st/9/f/m0"
   },
   {
    "end": "bay_purbay/c1/stick/0/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8502016129032277,
+   "got": 2.939560931899642,
    "connected": true,
    "oracle_end": "bay_purbay/c1/stick/0/u/m0"
   },
@@ -812,7 +812,7 @@
    "end": "bay_purbay/c1/stick/0/u/m0",
    "item": "iron-stick",
    "asked": null,
-   "got": 4.588888888888889,
+   "got": 7.288888888888889,
    "connected": null,
    "oracle_end": "bay_purbay/c1/stick/0/u/m0"
   },
@@ -820,7 +820,7 @@
    "end": "bay_purbay/c2/fes/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.17777777777777778,
+   "got": 1.4724327876984136,
    "connected": true,
    "oracle_end": "bay_purbay/c2/fes/0/f/m0"
   },
@@ -828,7 +828,7 @@
    "end": "bay_purbay/c2/fes/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.20000000000000004,
+   "got": 1.6444444444444446,
    "connected": null,
    "oracle_end": "bay_purbay/c2/fes/0/f/m0"
   },
@@ -836,7 +836,7 @@
    "end": "bay_purbay/c2/fes/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.4724327876984187,
+   "got": 1.4724327876984136,
    "connected": true,
    "oracle_end": "bay_purbay/c2/fes/1/f/m0"
   },
@@ -844,7 +844,7 @@
    "end": "bay_purbay/c2/fes/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6444444444444446,
+   "got": 1.6500000000000001,
    "connected": null,
    "oracle_end": "bay_purbay/c2/fes/1/f/m0"
   },
@@ -852,7 +852,7 @@
    "end": "bay_purbay/c2/p/0/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 3.335453149001547,
+   "got": 3.335453149001546,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/0/u/m0"
   },
@@ -860,7 +860,7 @@
    "end": "bay_purbay/c2/p/0/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.1111817716333849,
+   "got": 0.11118177163338487,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/0/u/m0"
   },
@@ -868,7 +868,7 @@
    "end": "bay_purbay/c2/p/0/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.1111817716333849,
+   "got": 0.11118177163338487,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/0/u/m0"
   },
@@ -876,7 +876,7 @@
    "end": "bay_purbay/c2/p/0/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.4000000000000001,
+   "got": 0.4166666666666667,
    "connected": null,
    "oracle_end": "bay_purbay/c2/p/0/u/m0"
   },
@@ -908,7 +908,7 @@
    "end": "bay_purbay/c2/p/1/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.4666666666666666,
+   "got": 0.48333333333333334,
    "connected": null,
    "oracle_end": "bay_purbay/c2/p/1/u/m0"
   },
@@ -916,7 +916,7 @@
    "end": "bay_purbay/c2/p/2/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 1.8217274193548245,
+   "got": 3.9719009216589654,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/2/u/m0"
   },
@@ -924,7 +924,7 @@
    "end": "bay_purbay/c2/p/2/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.06072424731182748,
+   "got": 0.13239669738863216,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/2/u/m0"
   },
@@ -932,7 +932,7 @@
    "end": "bay_purbay/c2/p/2/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.06072424731182748,
+   "got": 0.13239669738863216,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/2/u/m0"
   },
@@ -940,7 +940,7 @@
    "end": "bay_purbay/c2/p/2/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.2333333333333333,
+   "got": 0.48333333333333334,
    "connected": null,
    "oracle_end": "bay_purbay/c2/p/2/u/m0"
   },
@@ -948,7 +948,7 @@
    "end": "bay_purbay/c2/p/3/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 0.16666666666666585,
+   "got": 3.335453149001548,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/3/u/m0"
   },
@@ -956,7 +956,7 @@
    "end": "bay_purbay/c2/p/3/u/m0",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.005555555555555529,
+   "got": 0.11118177163338494,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/3/u/m0"
   },
@@ -964,7 +964,7 @@
    "end": "bay_purbay/c2/p/3/u/m0",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.005555555555555529,
+   "got": 0.11118177163338494,
    "connected": true,
    "oracle_end": "bay_purbay/c2/p/3/u/m0"
   },
@@ -972,7 +972,7 @@
    "end": "bay_purbay/c2/p/3/u/m0",
    "item": "production-science-pack",
    "asked": null,
-   "got": 0.016666666666666666,
+   "got": 0.4166666666666667,
    "connected": null,
    "oracle_end": "bay_purbay/c2/p/3/u/m0"
   },
@@ -980,15 +980,15 @@
    "end": "bay_purbay/c2/r1/fe/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.17836061507936515,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r1/fe/0/f/m0"
   },
   {
    "end": "bay_purbay/c2/r1/fe/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.19999999999999998,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r1/fe/0/f/m0"
   },
@@ -996,15 +996,15 @@
    "end": "bay_purbay/c2/r1/fe/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.8777681051587287,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r1/fe/1/f/m0"
   },
   {
    "end": "bay_purbay/c2/r1/fe/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r1/fe/1/f/m0"
   },
@@ -1012,15 +1012,15 @@
    "end": "bay_purbay/c2/r1/fe/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.8777681051587303,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r1/fe/2/f/m0"
   },
   {
    "end": "bay_purbay/c2/r1/fe/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r1/fe/2/f/m0"
   },
@@ -1028,7 +1028,7 @@
    "end": "bay_purbay/c2/r1/fe/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.8554472011408721,
+   "got": 1.8777681051587287,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/fe/3/f/m0"
   },
@@ -1036,7 +1036,7 @@
    "end": "bay_purbay/c2/r1/fe/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.9611111111111111,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r1/fe/3/f/m0"
   },
@@ -1044,7 +1044,7 @@
    "end": "bay_purbay/c2/r1/fe/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.87776810515873,
+   "got": 1.8777681051587303,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/fe/4/f/m0"
   },
@@ -1076,7 +1076,7 @@
    "end": "bay_purbay/c2/r1/fe/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.87776810515873,
+   "got": 1.8777681051587314,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/fe/6/f/m0"
   },
@@ -1084,7 +1084,7 @@
    "end": "bay_purbay/c2/r1/fe/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1,
+   "got": 2.1055555555555556,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r1/fe/6/f/m0"
   },
@@ -1092,7 +1092,7 @@
    "end": "bay_purbay/c2/r1/fe/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7557906746031726,
+   "got": 1.7607509920634925,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/fe/7/f/m0"
   },
@@ -1100,7 +1100,7 @@
    "end": "bay_purbay/c2/r1/fe/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666668,
+   "got": 1.9722222222222223,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r1/fe/7/f/m0"
   },
@@ -1108,7 +1108,7 @@
    "end": "bay_purbay/c2/r1/rail/0/u/m0",
    "item": "stone",
    "asked": null,
-   "got": 2.261111111111111,
+   "got": 3.6611111111111114,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/rail/0/u/m0"
   },
@@ -1116,7 +1116,7 @@
    "end": "bay_purbay/c2/r1/rail/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 2.261111111111111,
+   "got": 3.6611111111111114,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/rail/0/u/m0"
   },
@@ -1124,7 +1124,7 @@
    "end": "bay_purbay/c2/r1/rail/0/u/m0",
    "item": "iron-stick",
    "asked": null,
-   "got": 2.261111111111111,
+   "got": 3.6611111111111114,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/rail/0/u/m0"
   },
@@ -1132,7 +1132,7 @@
    "end": "bay_purbay/c2/r1/rail/0/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 4.522222222222222,
+   "got": 7.322222222222223,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r1/rail/0/u/m0"
   },
@@ -1140,135 +1140,135 @@
    "end": "bay_purbay/c2/r1/st/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.6040566716269762,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r1/st/0/f/m0"
   },
   {
    "end": "bay_purbay/c2/r1/st/0/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c2/r1/st/0/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/1/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": false,
-   "oracle_end": "bay_purbay/c2/r1/st/1/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/1/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c2/r1/st/1/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/2/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": false,
-   "oracle_end": "bay_purbay/c2/r1/st/2/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/2/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.0,
-   "connected": null,
-   "oracle_end": "bay_purbay/c2/r1/st/2/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/3/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 0.6605260261656712,
-   "connected": true,
-   "oracle_end": "bay_purbay/c2/r1/st/3/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/3/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.15,
-   "connected": null,
-   "oracle_end": "bay_purbay/c2/r1/st/3/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/4/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.6040566716269795,
-   "connected": true,
-   "oracle_end": "bay_purbay/c2/r1/st/4/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/4/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.3611111111111111,
-   "connected": null,
-   "oracle_end": "bay_purbay/c2/r1/st/4/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/5/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.6040566716269797,
-   "connected": true,
-   "oracle_end": "bay_purbay/c2/r1/st/5/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/5/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.3611111111111111,
-   "connected": null,
-   "oracle_end": "bay_purbay/c2/r1/st/5/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/6/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.6040566716269795,
-   "connected": true,
-   "oracle_end": "bay_purbay/c2/r1/st/6/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/6/f/m0",
-   "item": "steel-plate",
-   "asked": null,
-   "got": 0.3611111111111111,
-   "connected": null,
-   "oracle_end": "bay_purbay/c2/r1/st/6/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/7/f/m0",
-   "item": "iron-plate",
-   "asked": null,
-   "got": 1.6040566716269795,
-   "connected": true,
-   "oracle_end": "bay_purbay/c2/r1/st/7/f/m0"
-  },
-  {
-   "end": "bay_purbay/c2/r1/st/7/f/m0",
    "item": "steel-plate",
    "asked": null,
    "got": 0.35555555555555557,
    "connected": null,
+   "oracle_end": "bay_purbay/c2/r1/st/0/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/1/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7576884920634954,
+   "connected": true,
+   "oracle_end": "bay_purbay/c2/r1/st/1/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/1/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.39444444444444443,
+   "connected": null,
+   "oracle_end": "bay_purbay/c2/r1/st/1/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/2/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.7824900793650826,
+   "connected": true,
+   "oracle_end": "bay_purbay/c2/r1/st/2/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/2/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.4000000000000001,
+   "connected": null,
+   "oracle_end": "bay_purbay/c2/r1/st/2/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/3/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269755,
+   "connected": true,
+   "oracle_end": "bay_purbay/c2/r1/st/3/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/3/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_purbay/c2/r1/st/3/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/4/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.604056671626977,
+   "connected": true,
+   "oracle_end": "bay_purbay/c2/r1/st/4/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/4/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_purbay/c2/r1/st/4/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/5/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6288582589285638,
+   "connected": true,
+   "oracle_end": "bay_purbay/c2/r1/st/5/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/5/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
+   "oracle_end": "bay_purbay/c2/r1/st/5/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/6/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269773,
+   "connected": true,
+   "oracle_end": "bay_purbay/c2/r1/st/6/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/6/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.35555555555555557,
+   "connected": null,
+   "oracle_end": "bay_purbay/c2/r1/st/6/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/7/f/m0",
+   "item": "iron-plate",
+   "asked": null,
+   "got": 1.6040566716269786,
+   "connected": true,
+   "oracle_end": "bay_purbay/c2/r1/st/7/f/m0"
+  },
+  {
+   "end": "bay_purbay/c2/r1/st/7/f/m0",
+   "item": "steel-plate",
+   "asked": null,
+   "got": 0.3611111111111111,
+   "connected": null,
    "oracle_end": "bay_purbay/c2/r1/st/7/f/m0"
   },
   {
    "end": "bay_purbay/c2/r1/st/8/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6040566716269797,
+   "got": 1.6040566716269786,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/st/8/f/m0"
   },
@@ -1284,7 +1284,7 @@
    "end": "bay_purbay/c2/r1/st/9/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4201478174603164,
+   "got": 1.4201478174603126,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r1/st/9/f/m0"
   },
@@ -1292,7 +1292,7 @@
    "end": "bay_purbay/c2/r1/st/9/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3222222222222222,
+   "got": 0.31666666666666665,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r1/st/9/f/m0"
   },
@@ -1300,15 +1300,15 @@
    "end": "bay_purbay/c2/r2/fe/0/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 0.23888888888888918,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r2/fe/0/f/m0"
   },
   {
    "end": "bay_purbay/c2/r2/fe/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.26666666666666666,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/fe/0/f/m0"
   },
@@ -1316,15 +1316,15 @@
    "end": "bay_purbay/c2/r2/fe/1/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.8777681051587265,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r2/fe/1/f/m0"
   },
   {
    "end": "bay_purbay/c2/r2/fe/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/fe/1/f/m0"
   },
@@ -1332,15 +1332,15 @@
    "end": "bay_purbay/c2/r2/fe/2/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.872807787698411,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r2/fe/2/f/m0"
   },
   {
    "end": "bay_purbay/c2/r2/fe/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/fe/2/f/m0"
   },
@@ -1348,7 +1348,7 @@
    "end": "bay_purbay/c2/r2/fe/3/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 0.9443031001984132,
+   "got": 1.872807787698413,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/fe/3/f/m0"
   },
@@ -1356,7 +1356,7 @@
    "end": "bay_purbay/c2/r2/fe/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.0611111111111111,
+   "got": 2.0944444444444446,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/fe/3/f/m0"
   },
@@ -1364,7 +1364,7 @@
    "end": "bay_purbay/c2/r2/fe/4/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.87776810515873,
+   "got": 1.8728077876984122,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/fe/4/f/m0"
   },
@@ -1372,7 +1372,7 @@
    "end": "bay_purbay/c2/r2/fe/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 2.1055555555555556,
+   "got": 2.1,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/fe/4/f/m0"
   },
@@ -1380,7 +1380,7 @@
    "end": "bay_purbay/c2/r2/fe/5/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.87776810515873,
+   "got": 1.872807787698413,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/fe/5/f/m0"
   },
@@ -1396,7 +1396,7 @@
    "end": "bay_purbay/c2/r2/fe/6/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.8777681051587276,
+   "got": 1.8777681051587303,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/fe/6/f/m0"
   },
@@ -1412,7 +1412,7 @@
    "end": "bay_purbay/c2/r2/fe/7/f/m0",
    "item": "iron-ore",
    "asked": null,
-   "got": 1.7557906746031726,
+   "got": 1.7607509920634932,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/fe/7/f/m0"
   },
@@ -1420,7 +1420,7 @@
    "end": "bay_purbay/c2/r2/fe/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.9666666666666666,
+   "got": 1.972222222222222,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/fe/7/f/m0"
   },
@@ -1428,7 +1428,7 @@
    "end": "bay_purbay/c2/r2/rail/0/u/m0",
    "item": "stone",
    "asked": null,
-   "got": 2.2666666666666666,
+   "got": 3.6444444444444444,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/rail/0/u/m0"
   },
@@ -1436,7 +1436,7 @@
    "end": "bay_purbay/c2/r2/rail/0/u/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 2.2666666666666666,
+   "got": 3.6444444444444444,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/rail/0/u/m0"
   },
@@ -1444,7 +1444,7 @@
    "end": "bay_purbay/c2/r2/rail/0/u/m0",
    "item": "iron-stick",
    "asked": null,
-   "got": 2.2666666666666666,
+   "got": 3.6444444444444444,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/rail/0/u/m0"
   },
@@ -1452,7 +1452,7 @@
    "end": "bay_purbay/c2/r2/rail/0/u/m0",
    "item": "rail",
    "asked": null,
-   "got": 4.533333333333333,
+   "got": 7.288888888888889,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/rail/0/u/m0"
   },
@@ -1460,15 +1460,15 @@
    "end": "bay_purbay/c2/r2/st/0/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.6040566716269764,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/0/f/m0"
   },
   {
    "end": "bay_purbay/c2/r2/st/0/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/0/f/m0"
   },
@@ -1476,15 +1476,15 @@
    "end": "bay_purbay/c2/r2/st/1/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.7576884920634948,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/1/f/m0"
   },
   {
    "end": "bay_purbay/c2/r2/st/1/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.39444444444444443,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/1/f/m0"
   },
@@ -1492,15 +1492,15 @@
    "end": "bay_purbay/c2/r2/st/2/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.0,
-   "connected": false,
+   "got": 1.7576884920634956,
+   "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/2/f/m0"
   },
   {
    "end": "bay_purbay/c2/r2/st/2/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.0,
+   "got": 0.39444444444444443,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/2/f/m0"
   },
@@ -1508,7 +1508,7 @@
    "end": "bay_purbay/c2/r2/st/3/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 0.7283347338996341,
+   "got": 1.604056671626978,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/3/f/m0"
   },
@@ -1516,7 +1516,7 @@
    "end": "bay_purbay/c2/r2/st/3/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.16111111111111112,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/3/f/m0"
   },
@@ -1524,7 +1524,7 @@
    "end": "bay_purbay/c2/r2/st/4/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.604056671626978,
+   "got": 1.604056671626976,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/4/f/m0"
   },
@@ -1532,7 +1532,7 @@
    "end": "bay_purbay/c2/r2/st/4/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.35555555555555557,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/4/f/m0"
   },
@@ -1556,7 +1556,7 @@
    "end": "bay_purbay/c2/r2/st/6/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.6040566716269797,
+   "got": 1.604056671626978,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/6/f/m0"
   },
@@ -1564,7 +1564,7 @@
    "end": "bay_purbay/c2/r2/st/6/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3611111111111111,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/6/f/m0"
   },
@@ -1572,7 +1572,7 @@
    "end": "bay_purbay/c2/r2/st/7/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.604056671626978,
+   "got": 1.6040566716269762,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/7/f/m0"
   },
@@ -1580,7 +1580,7 @@
    "end": "bay_purbay/c2/r2/st/7/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.35555555555555557,
+   "got": 0.3611111111111111,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/7/f/m0"
   },
@@ -1588,7 +1588,7 @@
    "end": "bay_purbay/c2/r2/st/8/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.604056671626978,
+   "got": 1.604056671626977,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/8/f/m0"
   },
@@ -1596,7 +1596,7 @@
    "end": "bay_purbay/c2/r2/st/8/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.3611111111111111,
+   "got": 0.35555555555555557,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/8/f/m0"
   },
@@ -1604,7 +1604,7 @@
    "end": "bay_purbay/c2/r2/st/9/f/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.4201478174603135,
+   "got": 1.3953462301587252,
    "connected": true,
    "oracle_end": "bay_purbay/c2/r2/st/9/f/m0"
   },
@@ -1612,7 +1612,7 @@
    "end": "bay_purbay/c2/r2/st/9/f/m0",
    "item": "steel-plate",
    "asked": null,
-   "got": 0.31666666666666665,
+   "got": 0.3111111111111111,
    "connected": null,
    "oracle_end": "bay_purbay/c2/r2/st/9/f/m0"
   },
@@ -1620,7 +1620,7 @@
    "end": "bay_purbay/c2/stick/0/u/m0",
    "item": "iron-plate",
    "asked": null,
-   "got": 1.8502016129032277,
+   "got": 2.939560931899642,
    "connected": true,
    "oracle_end": "bay_purbay/c2/stick/0/u/m0"
   },
@@ -1628,7 +1628,7 @@
    "end": "bay_purbay/c2/stick/0/u/m0",
    "item": "iron-stick",
    "asked": null,
-   "got": 4.588888888888889,
+   "got": 7.288888888888889,
    "connected": null,
    "oracle_end": "bay_purbay/c2/stick/0/u/m0"
   },
@@ -1636,7 +1636,7 @@
    "end": "bay_purbay/h_electric_furnace",
    "item": "electric-furnace",
    "asked": null,
-   "got": 0.5333333333333333,
+   "got": 1.0,
    "connected": null,
    "oracle_end": "bay_purbay/h_electric_furnace"
   },
@@ -1644,7 +1644,7 @@
    "end": "bay_purbay/h_productivity_module",
    "item": "productivity-module",
    "asked": null,
-   "got": 0.5333333333333333,
+   "got": 0.8944444444444444,
    "connected": null,
    "oracle_end": "bay_purbay/h_productivity_module"
   },
@@ -1652,7 +1652,7 @@
    "end": "bay_purbay/out_a",
    "item": "production-science-pack",
    "asked": 1.7855,
-   "got": 1.1166666666666665,
+   "got": 1.7833333333333334,
    "connected": true,
    "oracle_end": "bay_purbay/out_a"
   },
@@ -1660,7 +1660,7 @@
    "end": "bay_purbay/out_b",
    "item": "production-science-pack",
    "asked": 1.7855,
-   "got": 1.1166666666666665,
+   "got": 1.788888888888889,
    "connected": true,
    "oracle_end": "bay_purbay/out_b"
   },
@@ -1668,7 +1668,7 @@
    "end": "bay_purbay/s0n",
    "item": "iron-ore",
    "asked": null,
-   "got": 18.211111111111112,
+   "got": 29.477777777777778,
    "connected": null,
    "oracle_end": "bay_purbay/s0n"
   },
@@ -1676,7 +1676,7 @@
    "end": "bay_purbay/s0s",
    "item": "iron-ore",
    "asked": null,
-   "got": 18.211111111111112,
+   "got": 29.477777777777778,
    "connected": null,
    "oracle_end": "bay_purbay/s0s"
   },
@@ -1684,7 +1684,7 @@
    "end": "bay_purbay/s1n",
    "item": "stone",
    "asked": null,
-   "got": 4.533333333333333,
+   "got": 7.294444444444444,
    "connected": null,
    "oracle_end": "bay_purbay/s1n"
   },
@@ -1692,20 +1692,20 @@
    "end": "bay_purbay/s1s",
    "item": "stone",
    "asked": null,
-   "got": 4.533333333333333,
+   "got": 7.294444444444444,
    "connected": null,
    "oracle_end": "bay_purbay/s1s"
   }
  ],
  "ticks": 3600,
  "warm": "settle",
- "windows": 24,
+ "windows": 9,
  "settled": true,
- "start": 76200,
- "factorio": "2.1.26",
+ "start": 22200,
+ "factorio": "2.1.27",
  "research": "all",
  "metered_drivers": [],
- "passed": false,
- "layout_sha256": "6f8750c1ab84cb25be3e27d50cec447ce2067359e25538091a11b1e48758bf5c",
- "date": "2026-12-08T01:05:23"
+ "passed": true,
+ "layout_sha256": "b19ad0708819e20fe72dc2e7c25c04edf49f225ca3b7dd3cacda6437a97390d6",
+ "date": "2026-12-08T08:40:13"
 }

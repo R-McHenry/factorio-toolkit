@@ -2,14 +2,14 @@
 import RFChain from "rfchain.fk"
 
 module Bay_rfbay size 160x128 {
-  port s0n : in copper-ore @w4 rate=4.28/s
-  port s0s : in copper-ore @w68 rate=4.28/s
-  port s1n : in iron-ore @w6 rate=10.4547/s
-  port s1s : in iron-ore @w70 rate=10.4547/s
-  port f_acid_in : in sulfuric-acid @e102 rate=52.4604/s
-  port f_lube_in : in lubricant @e96 rate=18.7207/s
-  port out_a : out flying-robot-frame @s157 rate=0.9595/s
-  port out_b : out flying-robot-frame @s153 rate=0.9595/s
+  port s0n : in copper-ore @w4 rate=3.8808/s
+  port s0s : in copper-ore @w68 rate=3.8808/s
+  port s1n : in iron-ore @w6 rate=9.4795/s
+  port s1s : in iron-ore @w70 rate=9.4795/s
+  port f_acid_in : in sulfuric-acid @e102 rate=47.567/s
+  port f_lube_in : in lubricant @e96 rate=16.9745/s
+  port out_a : out flying-robot-frame @s157 rate=0.87/s
+  port out_b : out flying-robot-frame @s153 rate=0.87/s
   c1 = RFChain @(4, 1)
   c2 = RFChain @(4, 65)
   net s0n_ items copper-ore: s0n -> c1.cu_in

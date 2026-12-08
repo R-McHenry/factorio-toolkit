@@ -4,33 +4,35 @@ A megabase chain from lab-session, copied as the lab built it: `lab-session/fk-r
 
 ## Rates
 
-Product: flying-robot-frame, 0.96/s. **Lowered from the plan's 2.25/s (Rory 12-08).** The plan's figure: half of bay-rfbay's 4.5/s: MEGABASE-PLAN.md section 1's table: RF 4.5/s a bay (to the hub); a belt bay since 11-07 (section 2): out_a and out_b, a chain each, 2.25/s. This design's 6 last machines make 0.96/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 9.23 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it.
+Product: flying-robot-frame, 0.85/s. **Lowered from the plan's 2.25/s (Rory 12-08).** The plan's figure: half of bay-rfbay's 4.5/s: MEGABASE-PLAN.md section 1's table: RF 4.5/s a bay (to the hub); a belt bay since 11-07 (section 2): out_a and out_b, a chain each, 2.25/s. This design's 6 last machines make 0.96/s at full speed: each holds every module the source writes (productivity module 2 in every slot that takes it) and has 2..3 (mean 2.67) beacons of two speed module 2 in reach, where the plan's setup (mega_calc prod2b) counts 8 beacons a machine; at prod2b the plan's rate would take 9.23 of these machines. The oracle shows every module and beacon in place. So the ask is what the design makes at full speed, and the inputs follow from it. **Lowered again (Rory 12-08, the lab tests too strict) to what the oracle measured** on round 1 of `corpus/ROUNDS.json`: frames 0.85/s of 0.96 on round 1 (rounds 1 to 3 the same); the ask is 0.85/s.
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('flying-robot-frame', 0.96/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: sulfuric-acid, lubricant. Raw inputs:
+**Layout:** the toolkit's own build of round 1 (`corpus.py route --round N --write`, `layout.meta.json`), the round the oracle measured best; the lab's layout is no longer the entry's.
 
-- copper-ore: 4.2823/s
-- iron-ore: 10.4602/s
-- lubricant: 9.3652/s
-- sulfuric-acid: 26.2438/s
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('flying-robot-frame', 0.85/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: sulfuric-acid, lubricant. Raw inputs:
+
+- copper-ore: 3.7916/s
+- iron-ore: 9.2616/s
+- lubricant: 8.2921/s
+- sulfuric-acid: 23.2367/s
 
 - plan note: pipe: takes no productivity, so its assembling-machine-3s get no productivity-module-2
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| rfchain/frames | consumer | flying-robot-frame | 0.96 | 0.96 |
-| rfchain/cu_in | driver | copper-ore | 4.2823 | the plan's 4.2823/s |
-| rfchain/fe_in | driver | iron-ore | 10.4602 | the plan's 10.4602/s |
-| rfchain/lube_in | driver | lubricant | 9.3652 | the plan's 9.3652/s |
-| rfchain/acid_in | driver | sulfuric-acid | 26.2438 | the plan's 26.2438/s |
+| rfchain/frames | consumer | flying-robot-frame | 0.85 | 0.85 |
+| rfchain/cu_in | driver | copper-ore | 3.7916 | the plan's 3.7916/s |
+| rfchain/fe_in | driver | iron-ore | 9.2616 | the plan's 9.2616/s |
+| rfchain/lube_in | driver | lubricant | 8.2921 | the plan's 8.2921/s |
+| rfchain/acid_in | driver | sulfuric-acid | 23.2367 | the plan's 23.2367/s |
 
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `RFChain` in this entry's copy of `rfchain.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port frames  : out flying-robot-frame      @s149 rate=0.96/s
-port cu_in   : in  copper-ore | copper-ore @s3 rate=4.2823/s
-port fe_in   : in  iron-ore | iron-ore     @s13 rate=10.4602/s
-port lube_in : in  lubricant               @s114 rate=9.3652/s
-port acid_in : in  sulfuric-acid           @s125 rate=26.2438/s
+port frames  : out flying-robot-frame      @s149 rate=0.85/s
+port cu_in   : in  copper-ore | copper-ore @s3 rate=3.7916/s
+port fe_in   : in  iron-ore | iron-ore     @s13 rate=9.2616/s
+port lube_in : in  lubricant               @s114 rate=8.2921/s
+port acid_in : in  sulfuric-acid           @s125 rate=23.2367/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

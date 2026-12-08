@@ -19,6 +19,10 @@ The rates are written in `design.fk` (`rate=` on every chest), so the language c
 figure (A5 holds for chests). The net's reach mode is the default (`reach`: every producer's
 items reach every consumer).
 
+## Lowered asks (Rory 12-08)
+
+The lab tests were too strict: c0 1.63/s ask what the oracle measured on round 3 (main `bae73eb`), not the bench's 2/s; the other consumers keep it. The layout is that round's (`layout.meta.json`).
+
 ## Route settings (`build.json`)
 
 The bench's routing box: `bounds` [0, 0, 37, 64] (the two columns and a 8-tile margin). The

@@ -2695,11 +2695,14 @@ def native_on():
 #: 0.5.8 (the finish's W16) is the same leg in the kernel that lost the tile-state searches,
 #: 0.5.9 keeps a new belt off the tile ahead of the tree's own open ends (``fronts``),
 #: 0.5.10 meets a belt end on a host tile of its ``alias`` (the finish's W17: no leg is left to
-#: Python), 0.5.11 works the heuristic out once a tile (the same legs, faster), and 0.5.12
-#: gives up a leg ``LEG_CUT`` states after its first refused hit.
+#: Python), 0.5.11 works the heuristic out once a tile (the same legs, faster), 0.5.12
+#: gives up a leg ``LEG_CUT`` states after its first refused hit, and 0.5.13 keeps a state's
+#: cost, parent and closed mark in one record and asks the leg's tile questions (blocked, an
+#: entry, a host, a belt end, an attachment, a front) of one array over the grid's box (the
+#: same legs, faster).
 #: tests/test_lane_parity.py holds the two legs together; any other version found is an error
 #: (``native_on``)
-KERNEL = "0.5.12"
+KERNEL = "0.5.13"
 
 #: The states a leg closes after its first refused hit (a path that ran over itself,
 #: ``_tiles_apart``) before it gives up with the refusal (kernel 0.5.12; 0: on to the limit).

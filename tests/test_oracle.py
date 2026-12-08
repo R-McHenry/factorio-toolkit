@@ -182,7 +182,7 @@ class Layouts(unittest.TestCase):
         self.assertEqual(self.o.feed(p, items="iron-plate"), {})
 
     def test_yellow_belt_carries_15(self):
-        """SPEC O5 C3: a free supply into one yellow belt and a take-everything diagnostic sink
+        """SPEC O5, C3: a free supply into one yellow belt and a take-everything diagnostic sink
         at its head measure the belt's 15/s (2 lanes x 7.5), exactly, over 60 s; the rows are
         (end, item, asked, got, connected, intermittent) and the Measurement records the game's
         version, mods and the force's hands."""

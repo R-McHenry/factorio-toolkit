@@ -563,3 +563,93 @@ shows its round 4 (0.76, oracle 0.75) both times; its rounds 1 to 3 are above.
 New: `tests.test_judge.PortLanes` (3 tests, SPEC J1 C5, on pmchain's stored layout: the plates'
 share is L, the outer ore port keeps halves, the layout with every belt yellow reads `cua/0/p` at
 7.5/s and short).
+
+## The circuit step in the corpus rounds; a buffer passes on what it is fed (12-08, 42b4bc3)
+
+`tools/corpus.py` built each round as route, hands, tier and power, and never laid the source's
+circuits, so `set pick.in: filter=processing-unit` (chain-puchain, bay-pubay) never reached
+`~puchain/done/i0`. `add_circuits` now runs `circuits.lay` on every written round layout after
+power, where the default build runs it (`steps.floorplan`). With main's own `corpus.py` (bae73eb,
+no circuit step) puchain and pubay measure 0.00 in the oracle at every round; with it, puchain is
+met from round 3 and pubay at round 4.
+
+The offline 0.00 on the admitted lab layouts was the judge's, not the layout's: `routed._ends`
+made a buffer chest an unlimited sink and an unlimited source of the item it is fed and drives
+on, and the flow solver fed the chest from its own supply, so nothing reached the out port. Such
+an item now goes through the chest (0 each way: the solver moves an item into a chest only where
+it takes it, and out only where it gives it). `corpus.py judge`: puchain/chips 2.21 (oracle 2.25,
+was 0.00), bay_pubay/out 4.43 (oracle 4.50, was 0.00); judge gaps over 5% 22 -> 20. Suite and
+golden unchanged.
+
+**Baseline** (`corpus.py baseline --jobs 4`, this tree against a clean copy of main bae73eb with
+kernel 0.5.10, both through this `corpus.py`, so both sides ran the circuit step): oracle met 21
+of 32 both ways; puchain now passes offline at round 3 and pubay at round 4 (the buffer fix). Main
+with its own `corpus.py` (no circuit step) reads those two at 0.00 in the oracle: 19 of 32.
+
+## Every entry admitted at what the oracle measures (Rory 12-08)
+
+Rory: the lab tests are too strict; lower the asks, steady-state reading later. Every entry not
+admitted was routed at every round with the oracle (`corpus.py route NAME --all-rounds --oracle`,
+this tree on main bae73eb). The round the oracle measured best became the entry's layout
+(`corpus.py route NAME --round N --write`, power and circuits included; `corpus/_make/bays.py`
+`ROUTED` keeps it from the lab copy), and an ask still short there was lowered to the oracle's
+figure (`bays.py` `LOWERED[...]["measured"]`, `tools/corpus.py` `HOURGLASS_LOWERED`; the READMEs
+and the hourglass asks.json say so). Then `corpus.py admit` on each.
+
+| Entry | Round | Oracle there (best) | Ask before | Ask after | Admitted |
+|---|---|---|---|---|---|
+| bay-blubay | 3 | met | 3.1985 a port | 3.1985 a port | yes |
+| bay-efbay | 4 | 0.73 | 0.95 | 0.73 | yes |
+| bay-pmbay | 2 | 1.51 | 2.037 | 1.51 | yes |
+| bay-purbay | 4 | met | 1.7855 a port | 1.7855 a port | yes |
+| bay-rfbay | 1 (all four 0.87) | 0.87 a port | 0.9595 a port | 0.87 a port | yes |
+| chain-bluchain | 3 | 2.99 | 3.199 | 2.99 | yes |
+| chain-pmchain | 2 (2 to 4 alike) | 0.75 | 1.019 | 0.75 | yes |
+| chain-purchain | 4 | met | 1.785 | 1.785 | yes |
+| chain-rfchain | 1 (1 to 3 alike) | 0.85 | 0.96 | 0.85 | yes |
+| mod-engmod | 2 | eng_a 1.21, eng_b met | eng_a 1.5744, eng_b 1.2596 | eng_a 1.21, eng_b 1.2596 | yes |
+| hourglass-16to16 | 4 | met | 1.4 each | 1.4 each | yes |
+| hourglass-24to24 | 3 | c0 1.63 | 2 each | c0 1.63, the rest 2 | yes |
+| hourglass-32to16 | 4 | met | 4 each | 4 each | yes |
+| hourglass-32to32 | 4 | met | 2 each | 2 each | yes |
+
+32 of 32 admitted on their layouts. hourglass-uneven was already admitted on main's layout; its
+round 1 to 3 builds read c7 0.98/1.15 in the game while the offline judge passes them (a C5 gap
+the baseline shows), round 4 meets.
+
+## Promises named by the tests that check them (12-08, 9ad7600)
+
+`spec_status` reads the ids after SPEC separated by commas, `and`, `/` or `to`; "SPEC J1 C5"
+named J1 alone. Fixed in five files. Named now: R1 (`test_hands` gear row: the toolkit picks the
+hand), R2 (`test_judge` J2 and J6 tests), R3 (`test_patches`: a patch aimed at a toolkit piece is
+the build script's), R4 (`test_hands` a named hand left alone), N1 (`test_steps.AskTable`), N3
+(`test_balance` the mode words), N5 (`test_pump`), U5 (`test_route_policy.FluidBudgetTest`, with
+U4), H2 (`test_unit_hosts` rider stale and rider follows host), H3 (`test_unit_hosts` share off).
+80 promises: 69 tested, 0 red, 11 untested (T1, T3, D1, D3 not testable in code).
+
+Gaps, one line each:
+
+- R4: `inserter=` on a single machine (its hands are taps the router lays) is untested.
+- R5: a design rule for what goes in the core; no code test can check it.
+- N2: the router keeps separate paths per carrier kind (belts, ribbons, buses, fluids); no test
+  shows a promise independent of the path.
+- N4: the judge leaves fluid rows out of the ask table's runs; no promise of parts 5 to 8 is
+  tested on fluids, ribbons or buses.
+- N5: a run too long without a pump is the `pipe-too-long` check, not the judge's design-bound
+  class.
+- U5: `throughput.solve`'s machine coupling stops on a wall-clock budget (`BUDGET`,
+  `time.monotonic`), so a slow machine can store another result.
+- H1: no test judges a host and its rider against their asks; the rider tests check connection,
+  leaks and wrong picks.
+- H3: sharing off is tested for a build (`Ladder` at ""), not for one net or one module.
+- H4: no test seeds a piece on a shared belt.
+- S2, S7: as listed before (the router side).
+
+**Baseline at the new asks** (`corpus.py baseline --jobs 4`, this tree alone): 28 of 32 pass
+offline at some round, and the oracle meets 28 of 32 on the round the baseline picks (the first
+that passes offline, else round 4). The four it does not are rounds the offline judge passes or
+picks where the game is short, while each entry's admitted layout is another round: bay-blubay
+(round 4 measured, 2.97/3.1985; round 3, its layout, is met), bay-efbay (round 3 passes offline,
+the game 0.67/0.73; round 4, its layout, 0.73), hourglass-16to16 (round 3: c14 0.79, c15 0.12 of
+1.4; round 4 met), hourglass-uneven (round 1: c7 0.98/1.15; its admitted layout meets). purbay,
+purchain and redmod pass no round offline and are met in the game.

@@ -44,6 +44,7 @@ import inspect
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import time
@@ -542,6 +543,10 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
         if power:
             print(f"  power: {power['poles']} poles, {power['covered']} of {power['total']} "
                   f"electric entities covered, {power['components']} network(s)")
+        circ = add_circuits(flat, r.layout, cat)
+        if circ is not None:
+            r.layout = circ[0]
+            print(f"  circuits: {circ[1]}")
         grown = grow_frame(r.layout, cat)
         try:
             fkp.save(r.layout, out or e.path("layout.fkp"), cat)
@@ -563,6 +568,24 @@ def route_one(e, cat, write=False, ladder=None, out=None, quiet=False, rnd=None)
             fh.write("\n")
         print(f"  wrote {e.path('layout.fkp')}")
     return ok, secs, r, rows
+
+
+def add_circuits(flat, lay, cat):
+    """The circuit step as the default build runs it after power (``steps.floorplan``'s
+    ``circuits.lay``): the source's ``set`` lines, gates and wires laid on ``lay``, and the
+    netlist's filters again. -> (new layout, summary), or None where this toolkit has no such
+    step."""
+    try:
+        from fkcore import circuits
+    except ImportError:
+        return None
+    if not hasattr(circuits, "lay"):
+        return None
+    new, lines, checks = circuits.lay(flat, lay, cat)
+    sets = sum(1 for e in new.entities.values()
+               for a in e.attrs if a in getattr(circuits.codec, "CIRCUIT_ATTRS", ()))
+    return new, (f"{sets} settings on entities, {len(new.wires)} wires, "
+                 f"{len(checks)} checks" + (f" (first: {checks[0].code})" if checks else ""))
 
 
 def add_power(lay, cat):
@@ -1081,6 +1104,12 @@ def _shift(line, o):
                   lambda m: f"@({int(m.group(1)) + o}, {int(m.group(2)) + o})", line)
 
 
+#: Rory 12-08 ("lower the asks"; steady-state reading later): a case whose consumer ends the
+#: oracle measured short on its best round asks what the oracle measured there, end by end.
+#: name -> {"round": the round, "toolkit": main's sha, "ends": {consumer: items/s}}
+HOURGLASS_LOWERED = {"24to24": {"round": 3, "toolkit": "bae73eb", "ends": {"c0": 1.63}}}
+
+
 def make_hourglass(root=CORPUS, names=None):
     """Write the nine hourglass entries (design.fk, asks.json, build.json, README.md) from
     ``tools/hourglass.py``; the layout is laid separately (``route --write``)."""
@@ -1115,12 +1144,27 @@ def make_hourglass(root=CORPUS, names=None):
         for i, r in enumerate(rates):
             ends[f"p{i}"] = {"role": "driver", "net": hg.NET, "item": "iron-plate", "rate": r,
                              "stated": True}
+        low = HOURGLASS_LOWERED.get(name) or {}
+        lowered = low.get("ends") or {}
         for j in range(nc):
-            ends[f"c{j}"] = {"role": "consumer", "net": hg.NET, "item": "iron-plate", "rate": each}
+            ends[f"c{j}"] = {"role": "consumer", "net": hg.NET, "item": "iron-plate",
+                             "rate": lowered.get(f"c{j}", each)}
+        for c, r in lowered.items():
+            src = re.sub(rf"^({c} = Chest<provider, rate=)[^/]+(/s>)", rf"\g<1>{r:g}\g<2>", src,
+                         flags=re.M)
         asks = {"design": f"hourglass-{name}", "source": f"tools/hourglass.py spec({name!r})",
                 "nets": {hg.NET: {"item": "iron-plate", "reach": "reach",
-                                  "total": round(each * nc, 4)}},
+                                  "total": round(sum(ends[f"c{j}"]["rate"]
+                                                     for j in range(nc)), 4)}},
                 "ends": ends}
+        if lowered:
+            asks["lowered"] = {"from": each, "round": low["round"], "toolkit": low["toolkit"],
+                               "why": "Rory 12-08: lower the asks to what the oracle measures"}
+            wall_txt += ("\n## Lowered asks (Rory 12-08)\n\nThe lab tests were too strict: "
+                         f"{', '.join(f'{c} {r:g}/s' for c, r in lowered.items())} ask what the "
+                         f"oracle measured on round {low['round']} (main `{low['toolkit']}`), "
+                         f"not the bench's {each:g}/s; the other consumers keep it. The "
+                         "layout is that round's (`layout.meta.json`).\n")
         build = {"route": {"bounds": bounds}}
         files = {"design.fk": src, "asks.json": json.dumps(asks, indent=1) + "\n",
                  "build.json": json.dumps(build, indent=1) + "\n",
