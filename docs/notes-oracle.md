@@ -12,7 +12,7 @@ Written 2026-12-07 while building it. Facts and measurements; nothing here is a 
   tiles, nothing autoplaced, seed 1, always day) and the force `oracle` (every recipe enabled, no
   research), and turns pollution, evolution and expansion off. Nauvis is cut to 64 x 64 tiles,
   seed 1, no enemies by the oracle's `--map-gen-settings`.
-- `tests/test_oracle.py`: 13 tests, 33 s (boot is the cost; one oracle is shared by the
+- `tests/test_oracle.py`: 15 tests, 31 s (boot is the cost; one oracle is shared by the
   layout tests, O1 and O4 start their own).
 - `tools/hourglass_oracle.py`: the hourglass bench on the oracle (all nine cases with `--big`,
   three routers), no Lua of its own, no sleeps. `tools/hourglass_live.py` is left as it was.
@@ -72,6 +72,36 @@ for port tiles).
   reached `prodt/gout`: 1.833), and its consumer rows use the cycles that took ingredients,
   (products_finished + bonus_progress) / (1 + productivity), x the ingredient amounts: 2.600
   plates/s, equal to what `prodt/pin` supplied.
+
+## Readings for diagnosis (third round, 12-07)
+
+All read-only, at the tick the game stands at (a chunk boundary), nothing registered.
+
+- `o.inspect(p, key)` for any .fkp key or end name: name, position, status; a belt, underground
+  or splitter: `lanes`, {item: n} per transport line (a belt's line 1 is its left lane looking
+  downstream); an inserter: `held`, `pickup` and `drop` (the .fkp key of what stands there, or a
+  stand-in's end name), with the positions; a container: `contents` and `bar`; a machine or
+  beacon: modules, bonuses, recipe, products_finished, bonus_progress.
+- `o.census(p)`: {entity type: {status: n}} over the placement's box.
+- `o.flow(p, keys, ticks)`: items entering each given transport-belt tile over the next `ticks`,
+  **exact**: the belt reads its contents in pulse mode into an arithmetic combinator wired back
+  to itself (each x 1, a counter), stood within 3 tiles and powered; read at the window's two
+  ends. Per tile, not per lane: the game's pulse has no lane. The combinator's one-tick delay
+  shifts the window one tick, the same at both ends. There is no exact per-lane count without a
+  handler that I found; `inspect`'s `lanes` is a snapshot per lane.
+
+The cap and the meter checked on their own (tests): one chest fed by two fast inserters from
+two full belts, capped at 4/s (10 items of room, drained every 120 ticks), gets **4.000**
+(take-all: 5.450, what the two arms can do). A driver metered at 2/s (4 items every 120 ticks)
+with one fast inserter out of it puts **2.000/s** on the belt; `flow` counts 2.017 and 2.033 on
+two of its tiles over 60 s (the items in transit at the window's ends).
+
+The corpus agent's 24to24 c0 "exactly 0.500": not reproduced here. 24to24 laid by
+`tools/hourglass.py` (m2m) on this branch, `feed` default (drivers metered at 2.0, consumers
+capped at 2.0), 120 s + 180 s: c0, c1, c2 all **2.000**; census: 46 inserters waiting for
+source items, 4 working, 3 waiting for space; c0's arm picks from `~plates/b97`, which held 4
+plates on its left lane and none on its right. If their layout differs (another router build,
+another feed set-up, free supply, or other hands), these readings are the place to start.
 
 ## End names (B18)
 
