@@ -366,7 +366,11 @@ builds. What moved: `out/asks.txt` and `out/judge.txt` are new; every later step
 header (`line N of`) and the echo (`[k/16]`, two more lines); `out/report_checks.txt` where the
 judge has findings. No `.fkp` moved. The games' own `.fkb` files were left as they are.
 
-With `route --hand any` in the script the judge reads the hand rung as a cap, so an example
-whose hands carry less than nominal reads `limited-by-setting` (gears: `gears/m1 gets 0.857/s
-of 1.25/s iron-plate run alone; the build caps effort: route --hand any`). The suite took no
+`route --hand any` is not a cap (corrected the same day): `any` is where the route starts
+and the `hands` step raises it; only a named hand (`route --hand inserter`) is never raised and
+reads as a setting. The gears example's `gears/m1 gets 0.857/s of 1.25/s iron-plate run alone`
+is therefore `unresolved`: `hands minimize` sized the hand for the two consumers sharing the
+1.25/s, and the table asks each end alone (A4); a higher hand would carry it and was not taken.
+The judge does not yet test whether any hand of the ladder could (that would make it
+design-bound). The suite took no
 longer (937 s of module time against 993 s before, within noise).

@@ -519,7 +519,8 @@ def s_judge(ctx, args):
     ``steps.judge``), and the build's verdict line. The table is the ``asks`` step's, worked
     here where the script has no such step. ``--hand N`` / ``--bulk-hand N``: the hand sizes
     (``auto``: the force's). ``--capped "A,B"``: settings that cap the toolkit's effort in this
-    build, beside the one read from the script (``route --hand X``): with any, a shortfall no
+    build, beside the one read from the script (``route --hand X`` naming one hand; ``any`` is
+    where the route starts and the ``hands`` step raises it, so no cap): with any, a shortfall no
     stated bound proves reads limited by setting. Kept as ``ctx.judged`` and ``ctx.verdict``.
     What it finds is findings: it stops nothing unless the script's ``stop_on`` names a code."""
     o = _opts(args, hand="auto", bulk_hand="auto", capped="")
@@ -528,7 +529,8 @@ def s_judge(ctx, args):
             _count(o, key, lo=1)
     hand, bulk, note = _hands(ctx, o)
     capped = [w.strip() for w in str(o["capped"]).split(",") if w.strip()]
-    if ctx.hand_requested:
+    # a named hand is never raised; `any` starts low and the hands step raises it: no cap
+    if ctx.hand_requested and not availmod.is_any(ctx.hand_requested):
         capped.insert(0, f"route --hand {ctx.hand_requested}")
     lines, checks, nets = [], [], []
     ctx.judged = {}
