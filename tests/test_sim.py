@@ -1363,3 +1363,25 @@ class TriggerTest(unittest.TestCase):
         for word in ("create_entity", "insert(", "destroy", ".enabled =", "researched =",
                      "set_stack"):
             self.assertNotIn(word, lua)
+
+
+class StockForDesignTest(unittest.TestCase):
+    """5.0.1 (exp10): fk sim start reads what the planner holds into the game folder's out/, for
+    its builds' --hand any and --pole any, where no read is there; a read that is there stands."""
+
+    def test_reads_what_is_missing_and_keeps_what_is_there(self):
+        import shutil
+        from unittest import mock
+        d = tempfile.mkdtemp(prefix="fksimstock-")
+        self.addCleanup(shutil.rmtree, d, True)
+        game = os.path.join(d, "game")
+        os.makedirs(os.path.join(game, "out"))
+        with open(os.path.join(game, "out", "stock.json"), "w", encoding="utf-8") as fh:
+            fh.write("{}")
+        s = sim.Sim(d)
+        ran = []
+        with mock.patch.object(sim, "game_command", lambda _s, args: ran.append(args) or "ok"):
+            said = sim.stock_for_design(s)
+        self.assertEqual(ran, [["avail", "--save"]])
+        self.assertIn("out/avail.json read from the planner", said[0])
+        self.assertIn("out/stock.json kept", said[1])

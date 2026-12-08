@@ -1747,6 +1747,29 @@ def game_command(sim, args):
     return f"game {args[0]}: {out[:200]}"
 
 
+def stock_for_design(sim):
+    """5.0.1 (exp10): what the planner holds, for the builds of its game folder, when the folder
+    has no read yet: ``avail --save`` (out/avail.json: what the network can build, which
+    ``--hand any`` and ``--pole any`` choose from) and ``material --stock --live``
+    (out/stock.json). Without them a sim folder's build chose fast inserters the kit had too few
+    of. A read that is there is kept (the player may have taken it later on purpose).
+    -> report lines."""
+    game = _game_dir(sim)
+    if game is None:
+        return []
+    out = os.path.join(game, "out")
+    said = []
+    for name, args in (("avail.json", ["avail", "--save"]),
+                       ("stock.json", ["material", "--stock", "--live"])):
+        if os.path.exists(os.path.join(out, name)):
+            said.append(f"sim: out/{name} kept (its read stands; fk sim game game "
+                        f"{' '.join(args)} reads it again)")
+        else:
+            said.append(f"sim: out/{name} read from the planner for the builds here: "
+                        + game_command(sim, args))
+    return said
+
+
 def game_run(sim, args, cwd=None):
     """``fk sim GAME game CMD ARGS...``: game command ``args`` on the planner, with the
     planner's link and the folder's game dir; what it prints goes where this process prints.
