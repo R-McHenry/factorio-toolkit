@@ -151,3 +151,11 @@ searched, then name. The `flat` finding still follows `route.LEVEL_SECONDS`.
 - A `.fkb` build says its stock after the last layout step of the script, which needs the whole
   script ahead of time.
 - The state of a build after any step pickles: 0.1 to 0.6 MB for the largest cases here, 0.01 s.
+
+**The suite after A2** (83452af, `fullsuite.py`, 8 processes): 225 modules, 2802 tests, 15 red in
+9 modules: the 14 listed above (7 quotes of router output, 7 the router branch mends) and
+`test_fluid_standing.test_a_literal_s_pipes_group_as_the_game_joins_them`, which was green in
+the run before and is green run alone four times (red once, under the suite's load).
+`tools/spec_status.py`: 80 promises, 11 tested (A3, B5, B7, B8, B10, B13, B16, B17, J2, U1, D2),
+0 red, 69 untested. With `FK_NATIVE=0`: the golden check 54 of 54 identical; the script paths
+identical on 36 cases (the examples, `bench:sealed_module`, `games/nauvis`).
