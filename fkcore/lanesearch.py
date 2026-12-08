@@ -174,6 +174,10 @@ class Tap:
         #: the host tiles no hand of this machine may pick from: a lane there holds an item of
         #: another net that the machine would take and is no consumer of
         self.no_pick = frozenset()
+        #: items/s the machine can take of the net above what the design's rate model asks of
+        #: it (``route._over_asks``: its output drains faster than the model runs it; INF: a
+        #: chest with no rate=)
+        self.over = 0.0
 
     def h(self, x, y):
         """The ring distance: belt steps at least from (x, y) to a tile a hand of this machine

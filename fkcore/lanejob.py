@@ -167,6 +167,8 @@ def _tap(cat, net, key, rect, ids, need, ctx, delta, hands, options):
     tap = ls.Tap(key, rect, ids, inserters=names, need=need, options=opts, prices=prices,
                  rates=rates, flow=flow, ask=routemod._end_ask(net, key, "in", flow, ctx=ctx))
     tap.options_all = every
+    over = getattr(ctx, "over", None) or {}
+    tap.over = sum(over.get((n, key), 0.0) for n in routemod.fkpmod.net_names(net) or [net])
     return tap
 
 

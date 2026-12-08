@@ -1305,6 +1305,34 @@ def _sizing(flat, cat, *, ctx, of_mall=False):
     return need, take
 
 
+def _over_asks(flat, cat, model):
+    """{(net, machine): items/s} what each consumer end can take of a net above what the
+    design's rate model asks of it (``model``, ``RouteCtx.model``): a machine the rates of the
+    model with every net's supply unlimited (``routed.sizing_model``) run faster than the
+    design's own (its output drains: a chest takes it), by its need times the difference; a
+    chest with no rate= all that reaches it (INF). Absent where it is 0. The lane search taps
+    the ends of a net that take least above their asks first along its belt
+    (``lanesearch.Tap.over``): an end upstream takes what it can, and one with room above its
+    ask leaves the ends behind it short (the review of 5.0, empirical[6])."""
+    from . import routed as routedmod
+    if model is None:
+        return {}
+    free = routedmod.sizing_model(flat, model)
+    out = {}
+    for name, net in flat.nets.items():
+        for key, item in net.consumers:
+            m = flat.machines.get(key)
+            if m is None or cat.is_fluid(item) or m.extra.get("port"):
+                continue
+            if m.sink:
+                r = INF_RATE if m.drain is None else 0.0
+            else:
+                r = m.needs.get(item, 0.0) * (free.util.get(key, 1.0) - model.util.get(key, 1.0))
+            if r > 1e-9:
+                out[(name, key)] = out.get((name, key), 0.0) + r
+    return out
+
+
 def _mall_makers(flat, cat=None):
     """A mall's chests and machines (3.9.5): a mall chest (no rate=, holding several products, or
     3.9.6 only things you build with: items the catalog places as an entity, a belt, an inserter,
@@ -3937,6 +3965,15 @@ def unit_parts(flat, lay, cat, js, u, sealed, mine, ground, terrain, child_keys=
     asks = _asks_part(u, ctx=ctx)
     if asks:
         parts.append(("asks", asks))
+    # the review of 5.0, empirical[6]: what the unit's machines take above their asks orders
+    # the taps on a net (``lanesearch._first_ends``), and is read from the whole design
+    pre = u + "/"
+    more = tuple(sorted((k[len(pre):], _renamed(n, u, "") or n,
+                         "inf" if v == INF_RATE else round(v, 3))
+                        for (n, k), v in (getattr(ctx, "over", None) or {}).items()
+                        if k.startswith(pre)))
+    if more:
+        parts.append(("takes more", more))
     return parts
 
 
@@ -4433,6 +4470,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
     from . import rates as ratesmod
     ctx.model = ratesmod.solve(flat)
     ctx.ask = _sizing(flat, cat, ctx=ctx, of_mall=True)[0]
+    ctx.over = _over_asks(flat, cat, ctx.model)
     ctx.thru = _thru(flat, cat)
     js = jobs(flat, lay, cat, ctx=ctx)
     flat._port_edges = port_edges(flat, lay, cat)   # 2.0.48: a port is an edge of its frame

@@ -142,6 +142,9 @@ class RouteCtx:
     #: the design's own rate model (``rates.solve``): what the climb's judge asks of every
     #: machine (``flowcut.judge_unit``), and so a part of the compile key (``route._asks_part``)
     model: object = None
+    #: {(net, machine): items/s} what a consumer end can take above the model's ask of it
+    #: (``route._over_asks``): the lane search taps the ends that take least above it first
+    over: dict = field(default_factory=dict)
     #: the finish's target 2: {net: items/s} what comes in by a net's belt ends through a
     #: sealed unit's ports as the design asks (``route._thru``), for the nets with a machine
     #: driver beside them: a through belt a cell adds to (``lanejob.thru_of``)

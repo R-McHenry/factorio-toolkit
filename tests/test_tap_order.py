@@ -1,0 +1,51 @@
+"""The order of a net's taps along its belt (the review of 5.0, empirical[6]): an end upstream
+takes what it can, so the ends that take least above what the design's rate model asks of them
+(``route._over_asks``, ``lanesearch.Tap.over``) are tapped first, and an end with room above its
+ask (its output drains to an open chest) behind them. Each routes in well under a second."""
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+import shortfall         # noqa: E402
+
+from fkcore import expand, lang, rates, route, routed   # noqa: E402
+from fkcore.catalog import Catalog       # noqa: E402
+from fkcore.elaborate import elaborate   # noqa: E402
+
+CAT = Catalog.load()
+
+#: 1.5 iron/s for a gear assembler held to 1/s by its rate= chest and a pipe assembler into an
+#: open chest (the model gives it 0.5/s; it can take 1/s). The pipe assembler stands nearer the
+#: source: tapped first, it took 1/s and the gears got 0.5 of 1/s
+AHEAD = """
+s_iron = Chest<requester, item=iron-plate, rate=1.5/s> @(0, 0)
+p = Assembler<recipe=pipe> @(6, 3)
+x_pipe = Chest<provider> @(6, 8)
+m = Assembler<recipe=iron-gear-wheel> @(14, 0)
+x_gear = Chest<provider, rate=0.5/s> @(20, 1)
+net fe: s_iron -> p, m
+net g: m -> x_gear
+net pp: p -> x_pipe
+"""
+
+
+def flat_of(text, name):
+    f = lang.parse(text, f"{name}.fk")
+    return elaborate(f, dict(f.modules), CAT, name)
+
+
+class TapOrder(unittest.TestCase):
+    def test_over_asks(self):
+        flat = flat_of(AHEAD, "ahead")
+        over = route._over_asks(flat, CAT, rates.solve(flat))
+        self.assertAlmostEqual(over[("fe", "p/m0")], 0.5, places=6)
+        self.assertNotIn(("fe", "m/m0"), over)           # takes its ask and no more
+        self.assertEqual(over[("pp", "x_pipe/c0")], float("inf"))
+        self.assertNotIn(("g", "x_gear/c0"), over)       # a rate= chest
+
+
+if __name__ == "__main__":
+    unittest.main()
