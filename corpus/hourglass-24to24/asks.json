@@ -13,145 +13,169 @@
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p1": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p2": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p3": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p4": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p5": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p6": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p7": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p8": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p9": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p10": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p11": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p12": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p13": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p14": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p15": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p16": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p17": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p18": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p19": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p20": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p21": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p22": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "p23": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 2.0
+   "rate": 2.0,
+   "stated": true
   },
   "c0": {
    "role": "consumer",

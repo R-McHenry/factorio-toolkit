@@ -20,25 +20,29 @@
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 10.0366
+   "rate": 10.0366,
+   "stated": false
   },
   "rfchain/fe_in": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 24.5161
+   "rate": 24.5161,
+   "stated": false
   },
   "rfchain/lube_in": {
    "role": "driver",
    "net": "lubricant",
    "item": "lubricant",
-   "rate": 21.9498
+   "rate": 21.9498,
+   "stated": false
   },
   "rfchain/acid_in": {
    "role": "driver",
    "net": "sulfuric-acid",
    "item": "sulfuric-acid",
-   "rate": 61.509
+   "rate": 61.509,
+   "stated": false
   }
  }
 }

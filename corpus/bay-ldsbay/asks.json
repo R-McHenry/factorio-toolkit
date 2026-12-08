@@ -20,55 +20,64 @@
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 2.9046
+   "rate": 2.9046,
+   "stated": false
   },
   "bay_ldsbay/s0s": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 2.9046
+   "rate": 2.9046,
+   "stated": false
   },
   "bay_ldsbay/s3n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 10.9293
+   "rate": 10.9293,
+   "stated": false
   },
   "bay_ldsbay/s3s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 10.9293
+   "rate": 10.9293,
+   "stated": false
   },
   "bay_ldsbay/s1n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 16.4746
+   "rate": 16.4746,
+   "stated": false
   },
   "bay_ldsbay/s1s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 16.4746
+   "rate": 16.4746,
+   "stated": false
   },
   "bay_ldsbay/s2n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 8.007
+   "rate": 8.007,
+   "stated": false
   },
   "bay_ldsbay/s2s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 8.007
+   "rate": 8.007,
+   "stated": false
   },
   "bay_ldsbay/f_gas_in": {
    "role": "driver",
    "net": "petroleum-gas",
    "item": "petroleum-gas",
-   "rate": 116.1837
+   "rate": 116.1837,
+   "stated": false
   }
  }
 }

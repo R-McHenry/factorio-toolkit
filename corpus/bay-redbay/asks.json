@@ -1,12 +1,12 @@
 {
  "design": "bay-redbay",
  "source": "lab-session/fk-run/lab/bay_redbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 16.7/s, over 1 RED bay(s): 16.7/s a bay, 8.35/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.35 rounded); inputs by fkcore.plan.plan('automation-science-pack', 16.7, asm3, electric furnace, prod2, raw=[])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 RED bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.3333 rounded); inputs by fkcore.plan.plan('automation-science-pack', 16.6667, asm3, electric furnace, prod2, raw=[])",
  "nets": {
   "product": {
    "item": "automation-science-pack",
    "reach": "reach",
-   "total": 16.7
+   "total": 16.6667
   }
  },
  "ends": {
@@ -14,37 +14,41 @@
    "role": "consumer",
    "net": "product",
    "item": "automation-science-pack",
-   "rate": 8.35
+   "rate": 8.3333
   },
   "bay_redbay/out_b": {
    "role": "consumer",
    "net": "product",
    "item": "automation-science-pack",
-   "rate": 8.35
+   "rate": 8.3333
   },
   "bay_redbay/s0n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 6.0124
+   "rate": 6.0004,
+   "stated": false
   },
   "bay_redbay/s0s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 6.0124
+   "rate": 6.0004,
+   "stated": false
   },
   "bay_redbay/s1n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 9.6974
+   "rate": 9.6781,
+   "stated": false
   },
   "bay_redbay/s1s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 9.6974
+   "rate": 9.6781,
+   "stated": false
   }
  }
 }

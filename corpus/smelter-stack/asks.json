@@ -24,25 +24,29 @@
    "role": "driver",
    "net": "ore_",
    "item": "iron-ore",
-   "rate": 2.5
+   "rate": 2.5,
+   "stated": true
   },
   "ore2": {
    "role": "driver",
    "net": "ore_",
    "item": "iron-ore",
-   "rate": 2.5
+   "rate": 2.5,
+   "stated": true
   },
   "ore3": {
    "role": "driver",
    "net": "ore_",
    "item": "iron-ore",
-   "rate": 2.5
+   "rate": 2.5,
+   "stated": true
   },
   "coal1": {
    "role": "driver",
    "net": "fuel",
    "item": "coal",
-   "rate": 0.54
+   "rate": 0.54,
+   "stated": true
   },
   "box1": {
    "role": "consumer",

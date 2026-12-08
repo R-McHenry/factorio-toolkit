@@ -20,25 +20,29 @@
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 18.905
+   "rate": 18.905,
+   "stated": false
   },
   "pmchain/fe_in": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 10.3478
+   "rate": 10.3478,
+   "stated": false
   },
   "pmchain/gas_in": {
    "role": "driver",
    "net": "petroleum-gas",
    "item": "petroleum-gas",
-   "rate": 75.1777
+   "rate": 75.1777,
+   "stated": false
   },
   "pmchain/coal_in": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 3.7589
+   "rate": 3.7589,
+   "stated": false
   }
  }
 }

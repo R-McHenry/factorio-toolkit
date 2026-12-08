@@ -1,0 +1,54 @@
+{
+ "design": "mod-redmod",
+ "source": "lab-session/fk-run/lab/redmod (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: one blue chain's advanced-circuit at its 4.1666 packs/s (chain-bluchain): fkcore.plan's row for advanced-circuit, 5.0402/s; bluchain.fk: 'Each module output feeds one stack', two identical pack stacks, so each output port half; inputs by fkcore.plan.plan('advanced-circuit', 5.0402, asm3, electric furnace, prod2, raw=['petroleum-gas'])",
+ "nets": {
+  "product": {
+   "item": "advanced-circuit",
+   "reach": "reach",
+   "total": 5.0402
+  }
+ },
+ "ends": {
+  "redmod/r_a": {
+   "role": "consumer",
+   "net": "product",
+   "item": "advanced-circuit",
+   "rate": 2.5201
+  },
+  "redmod/r_b": {
+   "role": "consumer",
+   "net": "product",
+   "item": "advanced-circuit",
+   "rate": 2.5201
+  },
+  "redmod/cu_in": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 12.9344,
+   "stated": false
+  },
+  "redmod/fe_in": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 5.8535,
+   "stated": false
+  },
+  "redmod/gas_in": {
+   "role": "driver",
+   "net": "petroleum-gas",
+   "item": "petroleum-gas",
+   "rate": 68.8928,
+   "stated": false
+  },
+  "redmod/coal_in": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 3.4446,
+   "stated": false
+  }
+ }
+}

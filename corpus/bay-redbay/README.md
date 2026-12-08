@@ -4,32 +4,34 @@ A megabase bay from lab-session, copied as the lab built it: `lab-session/fk-run
 
 ## Rates
 
-Product: automation-science-pack, 16.7/s. MEGABASE-PLAN.md: 1000 SPM of each colour, 16.7/s, over 1 RED bay(s): 16.7/s a bay, 8.35/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.35 rounded).
+Product: automation-science-pack, 16.6667/s. MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 RED bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.3333 rounded).
 
-Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('automation-science-pack', 16.7/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: ores only. Raw inputs:
+Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('automation-science-pack', 16.6667/s)` with assembling machine 3, electric furnaces and productivity module 2 in every crafter that takes it (the kinds in `pucells.fk`), raw: ores only. Raw inputs:
 
-- copper-ore: 12.0248/s
-- iron-ore: 19.3948/s
+- copper-ore: 12.0008/s
+- iron-ore: 19.3561/s
 
 | End | Role | Item | Ask /s | From |
 |---|---|---|---|---|
-| bay_redbay/out_a | consumer | automation-science-pack | 8.35 | 16.7 x 0.5 |
-| bay_redbay/out_b | consumer | automation-science-pack | 8.35 | 16.7 x 0.5 |
-| bay_redbay/s0n | driver | copper-ore | 6.0124 | the plan's 12.0248/s x 0.5 |
-| bay_redbay/s0s | driver | copper-ore | 6.0124 | the plan's 12.0248/s x 0.5 |
-| bay_redbay/s1n | driver | iron-ore | 9.6974 | the plan's 19.3948/s x 0.5 |
-| bay_redbay/s1s | driver | iron-ore | 9.6974 | the plan's 19.3948/s x 0.5 |
+| bay_redbay/out_a | consumer | automation-science-pack | 8.3333 | 16.6667 x 0.5 |
+| bay_redbay/out_b | consumer | automation-science-pack | 8.3333 | 16.6667 x 0.5 |
+| bay_redbay/s0n | driver | copper-ore | 6.0004 | the plan's 12.0008/s x 0.5 |
+| bay_redbay/s0s | driver | copper-ore | 6.0004 | the plan's 12.0008/s x 0.5 |
+| bay_redbay/s1n | driver | iron-ore | 9.6781 | the plan's 19.3561/s x 0.5 |
+| bay_redbay/s1s | driver | iron-ore | 9.6781 | the plan's 19.3561/s x 0.5 |
 
 Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
 
 ```
-port out_a : out automation-science-pack rate=8.35/s @s61
-port out_b : out automation-science-pack rate=8.35/s @s56
-port s0n : in copper-ore rate=6.0124/s @w4
-port s0s : in copper-ore rate=6.0124/s @w68
-port s1n : in iron-ore rate=9.6974/s @w6
-port s1s : in iron-ore rate=9.6974/s @w70
+port out_a : out automation-science-pack rate=8.3333/s @s61
+port out_b : out automation-science-pack rate=8.3333/s @s56
+port s0n : in copper-ore rate=6.0004/s @w4
+port s0s : in copper-ore rate=6.0004/s @w68
+port s1n : in iron-ore rate=9.6781/s @w6
+port s1s : in iron-ore rate=9.6781/s @w70
 ```
+
+The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.
 
 Driver ends are free supply in the oracle (O2); their figures are what the routes inside must carry, and only the consumer ends are admitted on (C2).
 

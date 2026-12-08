@@ -9,7 +9,10 @@ belt) with two changes:
 
 - the ore and coal miner rows are replaced by requester chests (the oracle is a bare world with
   no ore; SPEC O2: free supply at the design's inputs);
-- every chest has a rate (the example's provider chests had `limit=8` and none).
+- every chest has a rate (the example's provider chests had `limit=8` and none). Three
+  consumers share the plates net, so an unrated one would be a finding (Rory 12-07: every end has
+  a rate, written or derived, unless marked intermittent); none is intermittent here: the three
+  boxes are the stack's only takers and are owed its whole output, an even third each.
 
 ## Rates
 

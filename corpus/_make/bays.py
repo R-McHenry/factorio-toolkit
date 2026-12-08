@@ -32,7 +32,8 @@ from fkcore.catalog import Catalog  # noqa: E402
 
 CAT = Catalog.load()
 #: the plan's target: 1000 SPM of each colour (MEGABASE-PLAN.md, top), written there as 16.7/s
-SCI = 16.7
+#: (its rounding); the lead's ruling 12-07: 1000/60 exactly
+SCI = 1000 / 60
 PLAN_KW = dict(asm="assembling-machine-3", furnace="electric-furnace",
                modules="productivity-module-2")
 
@@ -74,7 +75,8 @@ def chain(lab, product, rate, why, raw, outs, ins):
             "ins": {p: (i, s) for p, (i, s) in ins.items()}}
 
 
-SCI_WHY = ("MEGABASE-PLAN.md: 1000 SPM of each colour, {sci}/s, over {n} {colour} bay(s): "
+SCI_WHY = ("MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = {sci:.4f}/s (the plan writes "
+           "16.7), over {n} {colour} bay(s): "
            "{bay:g}/s a bay, {chain:g}/s on each of its two chain belts (out_a, out_b){extra}")
 
 
@@ -88,7 +90,7 @@ def two(a, b):
 
 
 SPECS = {}
-_r, _w = sci("RED", 1, "; section 3 writes the chain's target as 8.3 (8.35 rounded)")
+_r, _w = sci("RED", 1, "; section 3 writes the chain's target as 8.3 (8.3333 rounded)")
 SPECS["bay-redbay"] = bay("bay_redbay", "automation-science-pack", _r, _w, (), two(0, 0),
                           _ores([("s0n", "copper-ore", 0), ("s0s", "copper-ore", 0),
                                  ("s1n", "iron-ore", 0), ("s1s", "iron-ore", 0)], 2), {})
@@ -97,7 +99,7 @@ _r, _w = sci("GREEN", 1, "; section 3 measured 4.4 then 5.4/s a chain before its
 SPECS["bay-grnbay"] = bay("bay_grnbay", "logistic-science-pack", _r, _w, (), two(0, 0),
                           _ores([("s0n", "copper-ore", 0), ("s0s", "copper-ore", 0),
                                  ("s1n", "iron-ore", 0), ("s1s", "iron-ore", 0)], 2), {})
-_r, _w = sci("BLUE", 2, "; section 3 writes the chain's target as 4.2 (4.175 rounded)")
+_r, _w = sci("BLUE", 2, "; section 3 writes the chain's target as 4.2 (4.1667 rounded)")
 SPECS["bay-blubay"] = bay("bay_blubay", "chemical-science-pack", _r, _w,
                           ("sulfur", "petroleum-gas"), two(0, 0),
                           _ores([("s0n", "coal", 0), ("s0s", "coal", 0), ("s1n", "copper-ore", 0),
@@ -111,7 +113,7 @@ SPECS["bay-purbay"] = bay("bay_purbay", "production-science-pack", _r, _w,
                                  ("s1n", "stone", 0), ("s1s", "stone", 0)], 2),
                           {"h_electric_furnace": "electric-furnace",
                            "h_productivity_module": "productivity-module"})
-_r, _w = sci("YELLOW", 1, "; section 3 writes the chain's target as 8.3 (8.35 rounded)")
+_r, _w = sci("YELLOW", 1, "; section 3 writes the chain's target as 8.3 (8.3333 rounded)")
 SPECS["bay-yelbay"] = bay("bay_yelbay", "utility-science-pack", _r, _w,
                           ("low-density-structure", "processing-unit", "flying-robot-frame"),
                           two(0, 0), {},
@@ -216,9 +218,33 @@ def _nominal(flat, chain, port, item):
     return total
 
 
+def _blue_row(item):
+    """``item``/s one blue chain needs, from the plan's rows for its packs."""
+    b = SPECS["chain-bluchain"]
+    p = planmod.plan(CAT, b["product"], b["rate"], raw=b["raw"], **PLAN_KW)
+    return round(p.row(item).rate, 4)
+
+
 def plan_raw(product, rate, raw):
     p = planmod.plan(CAT, product, rate, raw=raw, **PLAN_KW)
     return {r.item: r.rate for r in p.rows if r.recipe is None}, p.notes
+
+
+BLUE_MOD = ("one blue chain's {item} at its {r:g} packs/s (chain-bluchain): fkcore.plan's row "
+            "for {item}, {need:g}/s; bluchain.fk: 'Each module output feeds one stack', two "
+            "identical pack stacks, so each output port half")
+_eng = _blue_row("engine-unit")
+SPECS["mod-engmod"] = chain("engmod", "engine-unit", _eng,
+                            BLUE_MOD.format(item="engine-unit", r=SPECS["chain-bluchain"]["rate"],
+                                            need=_eng), (), {"eng_a": 0.5, "eng_b": 0.5},
+                            {"fe_in": ("iron-ore", 1.0)})
+_adv = _blue_row("advanced-circuit")
+SPECS["mod-redmod"] = chain("redmod", "advanced-circuit", _adv,
+                            BLUE_MOD.format(item="advanced-circuit",
+                                            r=SPECS["chain-bluchain"]["rate"], need=_adv),
+                            ("petroleum-gas",), {"r_a": 0.5, "r_b": 0.5},
+                            {"cu_in": ("copper-ore", 1.0), "fe_in": ("iron-ore", 1.0),
+                             "gas_in": ("petroleum-gas", 1.0), "coal_in": ("coal", 1.0)})
 
 
 def closure(folder, first):
@@ -289,7 +315,8 @@ def make(name, spec):
         if total is None:
             raise SystemExit(f"{name}: the plan has no raw {item} ({sorted(raws)})")
         r = None if share is None else round(total * share, 4)
-        ends[f"{inst}/{port}"] = {"role": "driver", "net": item, "item": item, "rate": r}
+        ends[f"{inst}/{port}"] = {"role": "driver", "net": item, "item": item, "rate": r,
+                                  "stated": False}
         rows.append((port, "driver", item, r,
                      (f"the plan's {total:.4f}/s x 1/2 (one chain) x {split[1][split[0]]:.3f} / "
                       f"{sum(split[1].values()):.3f} (the nominal copper need of the furnaces "
@@ -311,13 +338,28 @@ def make(name, spec):
         json.dump(asks, fh, indent=1)
         fh.write("\n")
     with open(os.path.join(d, "build.json"), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"route": {}, "note": "the lab built it with lab.build.fkb (hands maximize, tier "
-                   "maximize, express belts, bulk inserters); corpus.py route runs only the "
-                   "route step at its defaults"}, fh, indent=1)
+        force = json.load(open(os.path.join(lab, "out", "force.json"), encoding="utf-8"))
+        json.dump({"route": {}, "force": {"hand": force["hand"], "bulk_hand": force["bulk_hand"]},
+                   "note": "the lab built it with lab.build.fkb (hands maximize, tier "
+                   "maximize, express belts, bulk inserters) on a force with inserter capacity "
+                   "researched (force: the lab's out/force.json; the oracle's force needs the "
+                   "same hand sizes); corpus.py route runs only the route step at its defaults"}, fh, indent=1)
         fh.write("\n")
+    import datetime
+    stamp = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(lab, "lab_feed.fkp")))
+    with open(os.path.join(d, "layout.meta.json"), "w", encoding="utf-8", newline="
+") as fh:
+        json.dump({"laid_by": f"fk lab on lab-session/fk-run (lab/{spec['lab']}/lab_feed.fkp), "
+                   "toolkit 3.x of its day, lab.build.fkb", "laid": stamp.isoformat(),
+                   "hands": [force["hand"], force["bulk_hand"]], "belt_stack": 1,
+                   "research": "all (the lab force; out/force.json gives the hand sizes)",
+                   "modules": "as the source writes them (prod2 in crafters, speed2 beacons)"},
+                  fh, indent=1)
+        fh.write("
+")
     decl = port_lines(lab, files, {p for p in list(spec["outs"]) + list(spec["ins"])})
     readme = [f"# {name}", "",
-              f"A megabase {'bay' if name.startswith('bay') else 'chain'} from lab-session, "
+              f"A megabase {name.split('-')[0]} from lab-session, "
               f"copied as the lab built it: `lab-session/fk-run/lab/{spec['lab']}/`. "
               f"`design.fk` is that folder's `lab_feed.fk` (`{inst}` alone at (4, 4)); the "
               f"other `.fk` and Literal files are the ones it imports, as they were in the lab "
@@ -346,6 +388,10 @@ def make(name, spec):
         if port in decl:
             readme.append(with_rate(decl[port], r))
     readme += ["```", "",
+               f"The lab's force had hand size {force['hand']} and bulk hand size "
+               f"{force['bulk_hand']} (`out/force.json`, inserter capacity research); "
+               "`build.json` records it, the offline judge uses it, and the oracle's force needs "
+               "it too.", "",
                "Driver ends are free supply in the oracle (O2); their figures are what the routes "
                "inside must carry, and only the consumer ends are admitted on (C2).", "",
                "## Status", "", "See `docs/notes-corpus.md` (the bay triage): elaboration on main, "

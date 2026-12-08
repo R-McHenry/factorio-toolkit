@@ -20,61 +20,71 @@
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 2.4802
+   "rate": 2.4802,
+   "stated": false
   },
   "bay_pubay/s0s": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 2.4802
+   "rate": 2.4802,
+   "stated": false
   },
   "bay_pubay/s3n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 30.3453
+   "rate": 30.3453,
+   "stated": false
   },
   "bay_pubay/s3s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 30.3453
+   "rate": 30.3453,
+   "stated": false
   },
   "bay_pubay/s1n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 28.5591
+   "rate": 28.5591,
+   "stated": false
   },
   "bay_pubay/s1s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 28.5591
+   "rate": 28.5591,
+   "stated": false
   },
   "bay_pubay/s2n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 12.3636
+   "rate": 12.3636,
+   "stated": false
   },
   "bay_pubay/s2s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 12.3636
+   "rate": 12.3636,
+   "stated": false
   },
   "bay_pubay/f_acid_in": {
    "role": "driver",
    "net": "sulfuric-acid",
    "item": "sulfuric-acid",
-   "rate": 18.1452
+   "rate": 18.1452,
+   "stated": false
   },
   "bay_pubay/f_gas_in": {
    "role": "driver",
    "net": "petroleum-gas",
    "item": "petroleum-gas",
-   "rate": 99.2081
+   "rate": 99.2081,
+   "stated": false
   }
  }
 }

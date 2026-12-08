@@ -1,12 +1,12 @@
 {
  "design": "chain-yelchain",
  "source": "lab-session/fk-run/lab/yelchain (lab_feed.fk, lab_feed.fkp, and the files they import)",
- "rates_from": "lab-session/MEGABASE-PLAN.md: half of bay-yelbay's 16.7/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 16.7/s, over 1 YELLOW bay(s): 16.7/s a bay, 8.35/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.35 rounded); inputs by fkcore.plan.plan('utility-science-pack', 8.35, asm3, electric furnace, prod2, raw=['low-density-structure', 'processing-unit', 'flying-robot-frame'])",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: half of bay-yelbay's 16.6667/s: MEGABASE-PLAN.md: 1000 SPM of each colour, 1000/60 = 16.6667/s (the plan writes 16.7), over 1 YELLOW bay(s): 16.6667/s a bay, 8.3333/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 8.3 (8.3333 rounded); inputs by fkcore.plan.plan('utility-science-pack', 8.3333, asm3, electric furnace, prod2, raw=['low-density-structure', 'processing-unit', 'flying-robot-frame'])",
  "nets": {
   "product": {
    "item": "utility-science-pack",
    "reach": "reach",
-   "total": 8.35
+   "total": 8.3333
   }
  },
  "ends": {
@@ -14,25 +14,28 @@
    "role": "consumer",
    "net": "product",
    "item": "utility-science-pack",
-   "rate": 8.35
+   "rate": 8.3333
   },
   "yelchain/low_density_structure_in": {
    "role": "driver",
    "net": "low-density-structure",
    "item": "low-density-structure",
-   "rate": 6.7339
+   "rate": 6.7204,
+   "stated": false
   },
   "yelchain/processing_unit_in": {
    "role": "driver",
    "net": "processing-unit",
    "item": "processing-unit",
-   "rate": 4.4892
+   "rate": 4.4803,
+   "stated": false
   },
   "yelchain/rf_in": {
    "role": "driver",
    "net": "flying-robot-frame",
    "item": "flying-robot-frame",
-   "rate": 2.2446
+   "rate": 2.2401,
+   "stated": false
   }
  }
 }

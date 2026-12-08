@@ -36,6 +36,8 @@ port gas_in  : in  petroleum-gas rate=49.604/s @s103
 port acid_in : in  sulfuric-acid rate=9.0726/s @s125
 ```
 
+The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.
+
 Driver ends are free supply in the oracle (O2); their figures are what the routes inside must carry, and only the consumer ends are admitted on (C2).
 
 ## Status

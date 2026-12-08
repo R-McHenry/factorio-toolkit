@@ -13,49 +13,57 @@
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 0.8
+   "rate": 0.8,
+   "stated": true
   },
   "p1": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 0.8
+   "rate": 0.8,
+   "stated": true
   },
   "p2": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 0.8
+   "rate": 0.8,
+   "stated": true
   },
   "p3": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 0.8
+   "rate": 0.8,
+   "stated": true
   },
   "p4": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 0.8
+   "rate": 0.8,
+   "stated": true
   },
   "p5": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 0.8
+   "rate": 0.8,
+   "stated": true
   },
   "p6": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 0.8
+   "rate": 0.8,
+   "stated": true
   },
   "p7": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 0.8
+   "rate": 0.8,
+   "stated": true
   },
   "c0": {
    "role": "consumer",

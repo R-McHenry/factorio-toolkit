@@ -20,5 +20,11 @@
   "components": 0,
   "uncovered": []
  },
- "made_by": "tools/corpus.py route --write"
+ "made_by": "tools/corpus.py route --write",
+ "hands": [
+  1,
+  1
+ ],
+ "belt_stack": 1,
+ "research": "none"
 }

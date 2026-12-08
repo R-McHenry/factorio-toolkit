@@ -40,6 +40,8 @@ port s2s : in iron-ore rate=10.3478/s @w72
 port f_gas_in : in petroleum-gas rate=150.355/s @e96
 ```
 
+The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.
+
 Driver ends are free supply in the oracle (O2); their figures are what the routes inside must carry, and only the consumer ends are admitted on (C2).
 
 ## Status

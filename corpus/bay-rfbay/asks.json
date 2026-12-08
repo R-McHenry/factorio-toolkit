@@ -26,37 +26,43 @@
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 10.0366
+   "rate": 10.0366,
+   "stated": false
   },
   "bay_rfbay/s0s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 10.0366
+   "rate": 10.0366,
+   "stated": false
   },
   "bay_rfbay/s1n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 24.5161
+   "rate": 24.5161,
+   "stated": false
   },
   "bay_rfbay/s1s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 24.5161
+   "rate": 24.5161,
+   "stated": false
   },
   "bay_rfbay/f_acid_in": {
    "role": "driver",
    "net": "sulfuric-acid",
    "item": "sulfuric-acid",
-   "rate": 123.018
+   "rate": 123.018,
+   "stated": false
   },
   "bay_rfbay/f_lube_in": {
    "role": "driver",
    "net": "lubricant",
    "item": "lubricant",
-   "rate": 43.8996
+   "rate": 43.8996,
+   "stated": false
   }
  }
 }

@@ -14,25 +14,29 @@
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 15.0
+   "rate": 15.0,
+   "stated": false
   },
   "b/i1": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 15.0
+   "rate": 15.0,
+   "stated": false
   },
   "b/i2": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 15.0
+   "rate": 15.0,
+   "stated": false
   },
   "b/i3": {
    "role": "driver",
    "net": "plates",
    "item": "iron-plate",
-   "rate": 15.0
+   "rate": 15.0,
+   "stated": false
   },
   "b/o0": {
    "role": "consumer",

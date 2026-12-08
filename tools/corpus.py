@@ -263,6 +263,13 @@ def route_kwargs(route_layout, build):
 
 
 # -- the offline judge ----------------------------------------------------------------------------
+def force_hands(entry):
+    """(hand, bulk hand) of the force the entry is judged and measured with: build.json's
+    ``force`` (a lab build's ``out/force.json``), else (1, 1), no research."""
+    f = entry.build.get("force") or {}
+    return int(f.get("hand", 1)), int(f.get("bulk_hand", 1))
+
+
 def judge_rows(entry, flat, lay, cat):
     """[(end, role, item, asked, judged)] for every end of asks.json, judged by fkcore.routed on
     ``lay``; ``judged`` None where the judge has no figure for the end."""
@@ -270,7 +277,8 @@ def judge_rows(entry, flat, lay, cat):
     if any(end in ports for end in entry.ends):
         return port_rows(entry, flat, lay, cat)
     from fkcore import routed
-    rr = routed.solve(flat, lay, cat)
+    hand, bulk = force_hands(entry)
+    rr = routed.solve(flat, lay, cat, hand=hand, bulk_hand=bulk)
     rows = []
     for end, a in entry.ends.items():
         item, role = a.get("item"), a.get("role")
@@ -311,10 +319,12 @@ def port_rows(entry, flat, lay, cat):
     from fkcore import expand, lanes, rates, routed
     from fkcore import throughput as tp
     edges = expand.port_edges(flat, lay, cat)
-    lg = lanes.build(lay, cat)
-    model = rates.solve(flat)
+    hand, bulk = force_hands(entry)
+    lg = lanes.build(lay, cat, hand=hand, bulk_hand=bulk)
+    view, _ins, _outs = rates.open_ports(flat)      # as fk lab's rate model sees a module alone
+    model = rates.solve(view)
     flat._port_edges = edges
-    machines, supply, demand, _base = routed._ends(flat, lay, cat, model, lg)
+    machines, supply, demand, _base = routed._ends(view, lay, cat, model, lg)
     at = {}
     for e in lay.entities.values():
         at.setdefault((int(float(e.x) // 1), int(float(e.y) // 1)), e.key)
@@ -429,6 +439,8 @@ def route_one(e, cat, write=False, ladder=None):
     if ladder:
         build["ladder"] = {**(build.get("ladder") or {}), **ladder}
     kw, dropped = route_kwargs(route.route_layout, build)
+    if build.get("force") and "hand_size" in inspect.signature(route.route_layout).parameters:
+        kw["hand_size"] = force_hands(e)
     blocked = keep_out_tiles(flat, cat)
     if blocked:
         kw["blocked"] = sorted(set(kw.get("blocked", ())) | set(map(tuple, blocked)))
@@ -456,6 +468,8 @@ def route_one(e, cat, write=False, ladder=None):
                 "settings_dropped": dropped, "seconds": round(secs, 1),
                 "laid": datetime.date.today().isoformat(),
                 "met_offline": ok, "frame_grown": grown, "power": power,
+                "hands": list(force_hands(e)), "belt_stack": 1,
+                "research": "none" if not e.build.get("force") else "as build.json's force",
                 "made_by": "tools/corpus.py route --write"}
         with open(e.path("layout.meta.json"), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(meta, fh, indent=1)
@@ -692,8 +706,14 @@ keys it knows and `corpus.py route` names the ones it dropped.
 
 ## Layout
 
-`layout.meta.json` says which toolkit laid `layout.fkp`, and with what. See the corpus notes
+`layout.meta.json` says which toolkit laid `layout.fkp`, and with what. The written layout has
+medium poles from the toolkit's power cover (`cover.cover_power`): the oracle powers the
+inserters through them. It was laid for a force with no research (hands 1 and 1, no belt
+stacking), the route step's default and the oracle's default force. See the corpus notes
 (`docs/notes-corpus.md`) for the judged figures on main and on the router branch.
+
+The producers' rates are written in the source (`"stated": true` in `asks.json`): the oracle
+meters each at its rate.
 """
 
 
@@ -736,7 +756,8 @@ def make_hourglass(root=CORPUS, names=None):
         os.makedirs(d, exist_ok=True)
         ends = {}
         for i, r in enumerate(rates):
-            ends[f"p{i}"] = {"role": "driver", "net": hg.NET, "item": "iron-plate", "rate": r}
+            ends[f"p{i}"] = {"role": "driver", "net": hg.NET, "item": "iron-plate", "rate": r,
+                             "stated": True}
         for j in range(nc):
             ends[f"c{j}"] = {"role": "consumer", "net": hg.NET, "item": "iron-plate", "rate": each}
         asks = {"design": f"hourglass-{name}", "source": f"tools/hourglass.py spec({name!r})",

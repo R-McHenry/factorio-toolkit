@@ -20,43 +20,50 @@
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 3.7589
+   "rate": 3.7589,
+   "stated": false
   },
   "bay_pmbay/s0s": {
    "role": "driver",
    "net": "coal",
    "item": "coal",
-   "rate": 3.7589
+   "rate": 3.7589,
+   "stated": false
   },
   "bay_pmbay/s1n": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 18.905
+   "rate": 18.905,
+   "stated": false
   },
   "bay_pmbay/s1s": {
    "role": "driver",
    "net": "copper-ore",
    "item": "copper-ore",
-   "rate": 18.905
+   "rate": 18.905,
+   "stated": false
   },
   "bay_pmbay/s2n": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 10.3478
+   "rate": 10.3478,
+   "stated": false
   },
   "bay_pmbay/s2s": {
    "role": "driver",
    "net": "iron-ore",
    "item": "iron-ore",
-   "rate": 10.3478
+   "rate": 10.3478,
+   "stated": false
   },
   "bay_pmbay/f_gas_in": {
    "role": "driver",
    "net": "petroleum-gas",
    "item": "petroleum-gas",
-   "rate": 150.3554
+   "rate": 150.3554,
+   "stated": false
   }
  }
 }
