@@ -3996,3 +3996,74 @@ x, y, dir, attrs):
   not reach it.
 - The K-dependent whole-layout passes outside the negotiation (above), and `learned.path`
   computed per call: outside the router's search, not touched.
+
+## Review job: no mall rule
+
+PLAN-ROUTER, "Added 12-07 (Rory): no mall rule". The worktree was clean at 6e4458d (no
+uncommitted work to take over).
+
+**What was removed** (2cbbc24): `route._mall_makers` (3.9.5: an unrated chest of several
+products or of buildable items, and every machine feeding only such chests); the skip in
+`route._sizing` and its `of_mall` rows; `RouteCtx.ask`, the mall makers' design-model figure;
+`route._end_ask`; the lane search's `Tap(ask=)` and `Put(ask=)`, which stood in for a flow where
+a mall maker had none. Every machine end is now sized like any other: its need at the sizing
+model's utilisation, a chest its share of what reaches the sinks (capped by its rate=). Nothing
+mall-shaped replaces it and no condition was added. `_flow` (whether a net needs both lanes)
+still counts an unrated chest as one fast inserter's worth; it does not ask "is this a mall", so
+it stays, but it is the last unrated-chest guess left in the router.
+
+**Examples** (c4a4218): the malls write what they want. compact-mall's product chest is
+rate=0.5/s (about what its 4/s of iron makes: the sizing then asks 3.86 iron/s); early-mall's 13
+chests are 0.05/s each (3 a minute: every link one hand); mall.fk and layout.fk 0.1/s each.
+
+**Tests**: `test_hand_sizing.NoMallRuleTest` (every maker of compact-mall is sized; it fails at
+6e4458d, where `_mall_makers` leaves 27 makers and the chest out). Removed: the far_priced tests of the
+`ask=` stand-in (`test_a_makers_ask_decides_where_its_hands_are_not_sized`,
+`test_a_source_that_puts_out_more_than_a_long_hand_carries`) and the two `_mall_makers` tests.
+
+**Numbers** (`route_done.py -v`; "after, no rate" is the code change before the examples got
+their rates; the tally ran past route_done's 112 s budget there, 141 s, so it was run apart and
+judged with `--tally/--bench`):
+
+| | before (6e4458d) | after, no rate | after (c4a4218) |
+|---|---|---|---|
+| router-bound (distance) | 8 (10 roots) | 7 (9 roots) | 5 (7 roots) |
+| nets (distance) | 1 (test_route 2 failed) | 2 (early-mall exit 1; test_route 4 failed) | 1 (test_route 3 failed) |
+| carriers (distance) | 1 (compact-mall) | 3 (belt-switch, compact-mall, early-mall) | 2 (belt-switch, compact-mall) |
+| tally time | 101 s | 141 s | 83 s |
+
+The mall roots against the judge's ask: `example:compact-mall fe` (hand ~fe/i20 2.50 of 3.86),
+`test_route...compact_mall_packs_its_rows fe` (the same build) and `line11 fe_` (2.50 of 4.00)
+are gone. Left: library-lines, plastic-cell x2, red-chain x2 (named), shape x2, none of them a
+mall.
+
+Carriers (belts + undergrounds + splitters, base 4.3.0) of the examples that moved:
+
+| example | base | before | no rate | after |
+|---|---|---|---|---|
+| compact-mall | 151 | 167 | 236 | 156 (hands 53 -> 55) |
+| early-mall | 104 | 103 | 120, plot 49x25 does not fit 49x24 | 91 (hands 68 -> 67) |
+| mall | 120 | 74 | 90 | 85 (at full rate now; was 0.33/1.55 short) |
+| layout | 40 | 23 | 19 | 20 |
+| busbase | 522 | 470 | 485 | 485 |
+| belt-switch | 398 | 396 | 400 | 400 (hands 61 -> 62) |
+
+Bench (`route_bench.py --short`): 20/20 routed, 14/20 at full rate, 0 router-bound roots before
+and after; mall_cell 171 -> 194 carriers, 1.2 -> 1.7 s (its chests have no rate: it is a bench
+fixture and was not edited); every other job the same carriers.
+
+**Left, and why**
+
+- `test_route.SeveralDriversTest.test_the_compact_mall_packs_its_rows` fails on `kbo` (cable to
+  cb, 0.17/s): with every fe end sized the fe tree goes behind row B down the one-tile gap at
+  x=13 that kb -> cb's direct link needs, and kbo is laid after with 4 belts and two long hands.
+  At 6e4458d fe went round the west side and the top row instead. The lane search does not keep a
+  later net's direct-link gap free; fixing that is a search change, not this job's.
+- belt-switch +2 carriers, one hand more: its box (two items, no rate) is a hub stand-in, not a
+  mall, now sized at what its take net carries (4.72/s). Left as the design says it.
+- busbase stays at 485 (below its base); its mall chests' ends were one hand either way.
+- Failing before this job and still failing: `test_hand_sizing...one_hand_a_link_keys_as_before`
+  (the unit's key holds "hand options" at 6e4458d too), `test_route.LabKxmTest.test_the_flow_on_paper`,
+  `test_route.PatchTest.test_a_lone_hand_grows_a_belt_to_a_far_consumer`.
+- Test data with unrated "mall" chests (tests/data/line11.fk, mall-shared.fk, bad_sushi.fk,
+  red_green.fk, the library rows) and power-shed's labs are sized at full speed now; not edited.
