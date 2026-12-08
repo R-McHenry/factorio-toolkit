@@ -4109,3 +4109,81 @@ Left: HourglassTest's waist (narrow 0) and test_hand_sizing's key test, which we
 spine before these merges. The judge side's list of modules red before it (test_flowcut.CutTest,
 test_unit_hosts, test_net_contract.RepairFrameTest, test_hand_options, test_link_legs) was not
 run again here: the test stage that follows runs the suite.
+
+## Fixes after test round 1: Hand options: inserter choice and ring (test_hand_options, test_hand_sizing, test_flowcut)
+
+Commits 2384175 (ROUTER 5.0-w16.24, fkcore\route.py; no kernel change), 3a8a130 (tests).
+
+**Reproduced on 261ae99:** all eight. Bisected on the spine (the three side branches' merges
+fail alike): `test_flowcut` CutTest from c79bfe9 (target 2, group 6: a hand ahead of a hand with
+room at the same hold does not bind); the five hand-option ring and rate tests from f652a77
+(target 3: a machine end one long hand serves has it priced against the short one and the
+belts); `test_hand_sizing` from 050225c (the unit key names such an end, `(key, side, "far")`).
+
+**The cause, hand options.** The landfill net's end on the assembler asks 0.19 to 1/s, so since
+target 3 its one hand is a long one where that saves belts (it stood short, on a near tile,
+before). The stone net shares the ring. On hard ground in order (`ground` off) the stone net
+still lays its ring round the long hand: 11 plain at 9.4/s, 11 fast at 30/s. Negotiated, it
+did not, for two reasons:
+
+- 30/s (PartialTest) and either source order (PerimeterTest): the negotiated stone route had 10
+  fast hands (25.0/s), the route in order 11 (27.5/s). Both leave the same two ends short (the
+  machine and the requester chest, which bounds the net anyway), so `ordered` and `tighten`,
+  which compared the count of machines short and then carriers, kept the one of fewer carriers.
+  **Fix:** the negotiation's `short_of` is `route._lack(job)`: the count, then what the ends
+  lack in items/s (`job.gap`, from `lanejob.lacks`, the measure the far-row retry already used),
+  as one number (count + gap/(1+gap)), so nothing in `unitroute` changed shape. The gap travels
+  with `job.short` through the search memo, `said` and the climb's snapshot. Rate before
+  carriers (PLAN-ROUTER step 5). No new condition.
+- 9.4/s (the ring tests, three of them): negotiated, the stone end is met by 3 plain + 5 long
+  near + 1 long far (9.77/s) on 54 carriers for both nets; the ring in order is 69. Both meet
+  the flow, so the negotiation keeps the cheaper: target 3's carriers (PLAN-ROUTER "Changed
+  12-06 evening", carriers at or below 4.3.0) and step 2's "inserter options, searched" (row
+  and type are the search's, priced). These tests asserted the ring itself: rewritten. The ring
+  extreme is asserted where long hands are off (far row "off": 11 plain near, as before); with
+  the far row "last" the test asserts the end met by a whole set of the hands allowed, plain
+  among them. ForceTest and TypeTest assert their own point (no fast inserter in the force, a
+  type turned off: not laid) and the end met.
+
+Tried and dropped: pricing the far ring in `ring_prior` for the short hands' belts too (a short
+hand's belt lies on the far tile, `handopts.room_of`). It moved nothing: a long hand saves two
+belts and the ring prices are at most 1.0 a tile.
+
+**test_flowcut** (CutTest): `alongside`'s sink chest has two hands, `~fe/i0` at capacity and
+`~fe/i1` further down the belt with room; since c79bfe9 the row does not bind, so the cut is the
+source hand `~fe/i2` alone. The test asserted the old two-hand cut; it now asserts `~fe/i2` first
+and `~fe/i0` in no element. **test_hand_sizing** (`..._keys_as_before`): at 0.5/s every end is
+one a long hand serves, and 050225c names that in the key on purpose (a unit laid under the
+other rule is not a twin). The test now asserts: far row off, no "hand options" and no "sizing"
+part (the key as before); far row "last", no "sizing" part and the only hand-option rows are
+`(key, side, "far")`.
+
+**Numbers** (before = 261ae99, after = 2384175):
+
+| case (test_hand_options ONE) | before | after |
+|---|---|---|
+| 0.188, plain pinned: stone hands at a/m0 | 3 plain + 6 long, 9.77/s, 54 carriers | same (test rewritten) |
+| 0.3, plain pinned (15/s): stone hands | 11.66/s (8 + 3 long near + 1 far) | 12.86/s (8 + 4 near + 1 far) |
+| 0.6, fast (30/s): stone hands | 10 fast, 25.0/s | 11 fast, 27.5/s |
+| rate 1, stone first / landfill first | 11 fast + long far / 11 fast + long near | 11 fast + long near, both |
+
+- The eight tests: 8 failing -> 1 failing (below). test_hand_options, test_flowcut,
+  test_hand_sizing and test_unitroute: 97 tests, 39 s.
+- `python tools\route_bench.py --short`: the same before and after: 20/20 routed and connected,
+  14/20 at full rate, 6 design-bound roots, 0 router-bound, every job's carriers the same; 3.9 ->
+  3.8 s.
+
+**Left, and why.** `ExtremesTest.test_further_past_it_the_machines_hands_meet_the_flow` at 15/s
+(rate 0.3): 12.86/s where 261ae99's parent of f652a77 met it (15.26: 8 plain + 4 long near + 3
+long far). 12/s still passes. Laid in order or negotiated the result is the same 12.86, so this
+is not the negotiation's comparison. The landfill net's long hand (target 3) now stands on the
+east side, towards its chest, with its belt out along y=11; a set that carries 15/s needs long
+hands on the far row of three sides, and the east side's far row and the tiles behind it are the
+landfill belt's. Before target 3 it came out at 15 only because the landfill net's short hand
+clashed with the stone ring and the negotiation pushed it round to the west on a 23-belt route.
+What would meet it is a machine end short of its options pricing the other nets' tiles on its
+ring (PLAN-ROUTER step 2, "a machine's perimeter is shared ground ... negotiation sees those
+tiles"): today a hand does not stand on a tile that costs as much as itself, so the short end
+never clashes and nothing moves the landfill hand. That is a negotiation feature, not one fix;
+the net is design-bound by its 1x1 requester chest (3.77/s of 15) either way, so no judged rate
+moves. Not weakened: the test is left red for the lead.
