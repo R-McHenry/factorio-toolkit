@@ -237,6 +237,60 @@ def seed(out, factory, net, ents=None):
     return text
 
 
+def pieces(texts, net="seed"):
+    """Pieces as a net file writes its carriers (``'splitter 11,30 S'``, ``'underground-belt 4,5
+    E ug=in'``) -> [Entity]. ValueError on one that does not read."""
+    lay = fkp.loads("fkp 1 factory x\n" + "\n".join(
+        f"e ~{net}/p{k} {p}" for k, p in enumerate(texts)) + "\n")
+    return [lay.entities[f"~{net}/p{k}"] for k in range(len(texts))]
+
+
+def _piece(e):
+    return (e.name, e.x, e.y, e.dir, e.attrs.get("ug"))
+
+
+def seeded_with(rec, ents):
+    """Whether the net file ``rec`` already has exactly ``ents`` as its seed (by kind, place and
+    direction), so writing the same seed again changes nothing."""
+    if rec is None or not rec.get("seed"):
+        return False
+    return sorted(map(_piece, seed_of(rec)), key=repr) == sorted(map(_piece, ents), key=repr)
+
+
+#: who owns a route piece (SPEC S1)
+OWNERS = ("toolkit", "designer")
+#: what a net file's status says, as an owner of the route and a state of it (SPEC part 7): the
+#: toolkit's route is judged every build and laid again when it no longer serves; the designer's
+#: stands. ``waiting``: the next route step lays it. ``failed``: the last one could not.
+_OWNER_STATE = {"routed": ("toolkit", "routed"), "kept": ("toolkit", "routed"),
+                "patched": ("toolkit", "routed"), "seeded": ("toolkit", "waiting"),
+                "unrouted": ("toolkit", "failed"), "skipped": ("toolkit", "skipped"),
+                "held": ("designer", "routed"), "manual": ("designer", "routed")}
+STATES = ("routed", "waiting", "failed", "skipped")
+
+
+def owner_state(rec):
+    """A net file's status as (owner of the route, state). A net unrouted by the designer's word
+    is ``waiting``, not ``failed``; a ``manual`` file with no carriers is ``skipped``."""
+    owner, state = _OWNER_STATE[rec["status"]]
+    if rec["status"] == "unrouted" and (rec.get("why") or "").startswith(UNROUTED_BY_YOU):
+        state = "waiting"
+    if rec["status"] == "manual" and not rec["ents"]:
+        state = "skipped"
+    return owner, state
+
+
+def owners(rec):
+    """{carrier key: owner} for a net file (SPEC S1): each piece has exactly one. The
+    designer's are every carrier of a ``held`` or ``manual`` file, a file's ``seed`` carriers,
+    and a piece a patch set (``patch=``); the rest are the toolkit's."""
+    if rec["status"] in YOURS:
+        return {e.key: "designer" for e in rec["ents"]}
+    mine = set(rec.get("seed") or ())
+    return {e.key: "designer" if e.key in mine or e.attrs.get("patch") else "toolkit"
+            for e in rec["ents"]}
+
+
 def read_all(out, factory):
     """{net: record} of every readable net file of ``factory``."""
     root = os.path.join(folder(out, factory), "nets")

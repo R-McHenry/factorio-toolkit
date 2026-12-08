@@ -239,6 +239,11 @@ class EveryBuildIsJudged(unittest.TestCase):
         self.assertLess(lines.index(verdict[0]), lines.index("checks:")
                         if "checks:" in lines else len(lines))
         self.assertTrue(os.path.exists(os.path.join(folder, "out", "asks.txt")))
+        # SPEC J3: `route --hand any` is where the route starts, not a cap: gears/m1 short of
+        # its figure after the hands step is unresolved, never limited by a setting
+        self.assertIn("gears net plates_in: gears/m1 gets", " ".join(lines))
+        self.assertIn("0 limited by setting, 1 unresolved", verdict[0])
+        self.assertFalse([ln for ln in lines if "caps effort" in ln])
 
 
 class AgainstTheOracle(unittest.TestCase):

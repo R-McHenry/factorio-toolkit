@@ -320,7 +320,10 @@ class _Asks(unittest.TestCase):
             put = [r.rate for r in t.of(name) if r.role == "driver" and r.rate is not None]
             take = [r.rate for r in t.of(name) if r.role == "consumer" and r.rate is not None]
             known = [sum(v) for v in (put, take) if v]
-            self.assertEqual(tot.total, min(known) if known else None, (where, name))
+            if known:
+                self.assertAlmostEqual(tot.total, min(known), 8, (where, name))
+            else:
+                self.assertIsNone(tot.total, (where, name))
             # an end is owed a rate only with an end across the net that is
             self.assertEqual(bool(put), bool(take), (where, name))
         for r in t.rows:
@@ -562,6 +565,47 @@ class EveryEndHasAFigure(_Asks):
         self.assertEqual([c.code for c in t.checks], ["unrated-net"])
         self.assertEqual({(r.basis, r.intermittent) for r in t.rows}, {("idle", True)})
         self.assertIsNone(t.nets["fe"].total)
+
+
+class SplitAndRounding(_Asks):
+    """SPEC A5: the words on the ends of a ``split`` net reach the nets it becomes; the table's
+    figures are rounded at its edge."""
+
+    def test_rate_and_intermittent_reach_a_split_nets_nets(self):
+        flat = self.read(
+            'q = Chest<requester, item="iron-plate,copper-plate", rate=9/s> @(5, 5)\n'
+            "n = Assembler<recipe=iron-gear-wheel> @(4, 1)\n"
+            "s = Assembler<recipe=copper-cable> @(4, 7)\n"
+            "net all items iron-plate, copper-plate split: q rate=0.5/s -> n, s intermittent\n")
+        self.assertEqual(sorted(flat.nets), ["all_copper_plate", "all_iron_plate"])
+        t = steps.asks(flat, CAT)
+        for net, item in (("all_iron_plate", "iron-plate"), ("all_copper_plate", "copper-plate")):
+            self.assertEqual({k[2] for k in flat.nets[net].stated}, {item})
+            self.assertEqual(list(flat.nets[net].stated.values()), [0.5])
+        q = t.end("all_iron_plate", "q", "driver")
+        self.assertEqual((q.rate, q.basis), (0.5, "stated"))
+        self.assertEqual({k[2] for k in flat.nets["all_copper_plate"].intermittent},
+                         {"copper-plate"})
+        self.assertEqual(flat.nets["all_iron_plate"].intermittent, set())
+        w = t.end("all_copper_plate", "s", "consumer")
+        self.assertEqual((w.rate, w.basis), (None, "intermittent"))
+        self.assertEqual(t.end("all_iron_plate", "n", "consumer").rate, 0.5)
+        self.assertEqual([c.code for c in t.checks], [])
+
+    def test_figures_are_rounded_at_the_tables_edge(self):
+        # thirds and sevenths through a conduit: the sums are float shares
+        t = self.table(
+            "src = Chest<requester, item=iron-plate> @(0, 0)\n"
+            "g = AsmRow<n=3, recipe=iron-gear-wheel> @(8, 0)\n"
+            "h = AsmRow<n=7, recipe=iron-gear-wheel, duty=0.3> @(8, 12)\n"
+            "out = Chest<provider> @(30, 4)\nnet fe: src -> g, h\nnet gw: g, h -> out\n")
+        figs = [v for r in t.rows for v in (r.rate, r.own) if v is not None]
+        figs += [v for n in t.nets.values() for v in (n.supply, n.demand, n.total)
+                 if v is not None]
+        self.assertTrue(figs)
+        self.assertEqual(figs, [round(v, steps.ASK_DIGITS) for v in figs])
+        self.assertEqual(steps.need_of(t), {k: round(v, steps.ASK_DIGITS)
+                                            for k, v in steps.need_of(t).items()})
 
 
 if __name__ == "__main__":

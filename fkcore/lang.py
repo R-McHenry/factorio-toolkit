@@ -460,6 +460,8 @@ class Module:
     #: PLAN-FOOTPRINT wave 2: `keep-out "EXPR"` at a file's top level: [(expression, line)], a
     #: footprint (surface tiles) nothing the build lays may stand on
     keep_outs: list = field(default_factory=list)
+    seeds: list = field(default_factory=list)        # [(net, [piece text], line)] (SPEC S4)
+    unroutes: list = field(default_factory=list)     # [(net, line)]
     params: list = field(default_factory=list)     # [MParam]: `module NAME<p, q=v>` (2.1)
     ladders: list = field(default_factory=list)    # [LadderLine]: the body's `ladder` lines (5.0)
     args: dict | None = None                       # the values a substituted copy was made with
@@ -913,6 +915,29 @@ class _P:
             mod.dnps += self.refs()
         elif tok.text == "expect" and self.peek(1).text != "=":
             mod.expects.append(self.expect_line())
+        elif tok.text in ("seed", "unroute") and self.peek(1).kind in ("word", "string") \
+                and self.peek(2).text != "=":
+            # SPEC S4: the designer's two words. `seed NET "PIECE", "PIECE"`: these pieces stand
+            # and the toolkit completes the route around them; `unroute NET`: discard the route
+            self.next()
+            n = self.next()
+            net = n.text[1:-1].strip() if n.kind == "string" else n.text
+            if mod.name != "<factory>":
+                self.err(f"{tok.text} in module {mod.name}: a route's pieces are in the "
+                         "factory's tiles; write it at the file's top level, the net by its "
+                         'full name ("mall/fe")', n)
+            if tok.text == "unroute":
+                mod.unroutes.append((net, n.line))
+            else:
+                got = []
+                while self.peek().kind == "string":
+                    got.append(self.next().text[1:-1].strip())
+                    if not self.accept(","):
+                        break
+                if not got:
+                    self.err(f'seed {net}: name its pieces as a net file writes them, like '
+                             f'seed {net} "splitter 11,30 S"', n)
+                mod.seeds.append((net, got, n.line))
         elif tok.text == "keep-out" and self.peek(1).kind == "string":
             # PLAN-FOOTPRINT wave 2: a footprint nothing the build lays stands on
             self.next()

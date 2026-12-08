@@ -305,7 +305,7 @@ It returns the step's result.
 - **Not a pure dataflow yet.** The Build's values live in a `flow.Ctx`, because the route step's
   wrapper (`flow.s_route`, the router branch's region) reads and writes one. `b.route` returns
   the layouts as routed, not a `Routed` per factory. A script that wants candidates calls
-  `fkcore.steps` itself on `b.flats` and `b.layouts` and puts its choice back with `b.take`.
+  `fkcore.steps` itself on `b.flats` and `b.layouts` and puts its choice back with `b.take(..., own=False)`.
 - **Options** are keywords and become the `.fkb` words (`retry_failed="changed"` is
   `--retry-failed changed`).
 - **Stock lines** are calls (`b.stock("before_route")`, `b.stock("after_cover")`): a `.fkb` build
@@ -341,6 +341,67 @@ cover_robots), on every build, a saved step included.
   test_a_net_routed_again_goes_through_the_patched_piece` is the expected failure that says
   what `flow.s_route` must do.
 - Patches are a script's; a `.fkb` has no word for one.
+
+### The designer's words (SPEC S1, S3, S4, S6), since 12-08
+
+- **`seed`**: these pieces stand and the route step completes the net around them. In the
+  source, at a file's top level: `seed gear "splitter 9,30.5 S", "transport-belt 9,29.5 S"`
+  (a piece as a net file writes its carriers; a net inside an instance by its full name in
+  quotes, `"mall/fe"`). In a script: `b.seed("gear", "splitter 9,30.5 S")`, or the `.fkb` line
+  `seed gear 'splitter 9,30.5 S'`, before `route`. Both write the net's file as `fk seed` does
+  (`design.seed`), unless it has exactly that seed already, so the word on every build routes
+  the net once and the piece stands after.
+- **`unroute`**: discard the route. Source `unroute gear`; script `b.unroute("gear")`; `.fkb`
+  `unroute gear`. The route step lays the net again, on each build the word is there.
+- **`hold`**: `b.hold("gear")` / `.fkb` `hold gear`: the whole current route stands
+  (`status: held`, as `fk hold`). S5 asks for this to be a seed of every piece; a net file
+  seeded with its whole route fails on main's router (`through your seed: no way out of the
+  seed`), so it is still its own status. `tests.test_words.HoldAndSkipTest.
+  test_a_net_seeded_with_its_whole_route_routes` is the expected failure.
+- **Skipping** (S6): `route --skip NET` leaves the net entirely alone.
+- **Source words are applied before each route step** (`flow.source_words`, called from
+  `flow._one`); a word naming no net, or a piece that does not read, is a `seed` / `unroute`
+  finding of the route step. The script steps are `flow.s_seed`, `s_unroute`, `s_hold`; they
+  run on every build (`script.DESIGNER`: never taken from the step store, and the saved chain
+  goes on past them; the route step's key reads the net files they wrote).
+- **Owners** (S1): `design.owners(rec)` -> {carrier key: `toolkit` | `designer`}: the
+  designer's are every carrier of a `held` or `manual` file, a file's `seed` carriers and a
+  piece marked `patch=`. `design.owner_state(rec)` reads a file's status (eight of them) as
+  (owner of the route, state): state is `routed`, `waiting`, `failed` or `skipped`. The net
+  files still write the eight statuses; nothing prints the pair yet.
+
+### Searching step data (SPEC B11), since 12-08
+
+`steps.search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=None)` -> a
+list in the data's order. `data` is a layout (its entities) or a table (`AskTable`, `Judged`, a
+list of rows). `role`: `driver` | `consumer` (an end; of entities, with the factory's `flat`) |
+`carrier` (an entity laid for a net). `kind`: an entity's name or catalog kind; a row's `kind`.
+`area`: (x0, y0, x1, y1) on an entity's centre, edges included; rows have no place.
+`b.search(factory, **by)` is the same over the Build's layout. `steps.judge(..., only=)` gives
+the judgement of some nets or units (`unit/...` nets) of a whole layout.
+
+### What a script changes is the designer's (SPEC B12), since 12-08
+
+- **The mark is a row field**, the one a patch writes: `patch=<name>` in the `.fkp` row. It is
+  in the row because the committed layout travels and `out/` is scratch, and because a script
+  changes machines, hands and poles too, which no net file holds. `design.owners` reads a marked
+  carrier as the designer's; nothing else carries ownership.
+- **`b.take(layouts=..., name=None, own=True)`** marks every row of a taken layout that is new
+  or differs from the row the steps left (`name` defaults to the script's name). The layouts
+  handed in are not changed. A removed row leaves no mark. `own=False` is for a toolkit step's
+  own result the script only chose between (a candidate of `steps.route`): nothing is marked.
+- **The steps after leave a marked row as it is** (S3): after `hands`, `tier`, `cover_power`
+  and `cover_robots` (`script.GUARDED`) a marked row the step re-set under its key is put back,
+  said in the step's report ("the designer's pieces:") and kept in `b.kept`. The route step is
+  not guarded: a net routed again is laid anew (S7, the router's).
+- **`b.add(factory, text, name=None)`** adds `.fk` lines (instances, nets, asserts, the
+  designer's words) to the end of the factory's source as this build reads it
+  (`snapshot.add`); the file on disk is not touched and the build does not report it as moved.
+  Every step from there on reads it as source. After `elaborate` the factory is elaborated
+  again in the call; the steps already run since are the script's to call again. The netlist
+  says what was added: `Flat.by_script` = `{"insts": {name: by}, "nets": {name: by}}`.
+- Altering an instance or a net that the source already has is still `b.take(flats=...)` on a
+  netlist the script changed (nothing after it is saved); `add` only adds.
 
 ### Saved steps (SPEC B17, `fkcore/stepstore.py`)
 

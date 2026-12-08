@@ -366,7 +366,75 @@ builds. What moved: `out/asks.txt` and `out/judge.txt` are new; every later step
 header (`line N of`) and the echo (`[k/16]`, two more lines); `out/report_checks.txt` where the
 judge has findings. No `.fkp` moved. The games' own `.fkb` files were left as they are.
 
-With `route --hand any` in the script the judge reads the hand rung as a cap, so an example
-whose hands carry less than nominal reads `limited-by-setting` (gears: `gears/m1 gets 0.857/s
-of 1.25/s iron-plate run alone; the build caps effort: route --hand any`). The suite took no
+`route --hand any` is not a cap (corrected the same day): `any` is where the route starts
+and the `hands` step raises it; only a named hand (`route --hand inserter`) is never raised and
+reads as a setting. The gears example's `gears/m1 gets 0.857/s of 1.25/s iron-plate run alone`
+is therefore `unresolved`: `hands minimize` sized the hand for the two consumers sharing the
+1.25/s, and the table asks each end alone (A4); a higher hand would carry it and was not taken.
+The judge does not yet test whether any hand of the ladder could (that would make it
+design-bound). The suite took no
 longer (937 s of module time against 993 s before, within noise).
+
+## Two ask-table faults from the router's merge (12-08)
+
+- `rate=` and `intermittent` on the ends of a `split` net were dropped when the net became its
+  per-item nets (`elaborate`): each derived net now carries the words of its item.
+- Figures are rounded to `steps.ASK_DIGITS` (9) decimals at the table's edge (rows, `own`, net
+  totals, `need_of`): a conduit's figure is a sum of float shares (10.00000000003638). In the
+  golden only `example:red-chain`'s `out/asks.txt` moved.
+
+## Words and ownership, the step side (12-08)
+
+Built without touching the route step's wrapper or `route.py`: `seed` and `unroute` as source
+statements and as script steps with one meaning (both write the net file the way `fk seed` and
+`fk unroute` do), `hold` as a script step, `design.owners` and `design.owner_state`. Tests:
+`tests/test_words.py` (11, about 7 s on `games/redgreen`), naming S1, S3, S4, S6.
+
+Measured on the way:
+
+- A seed of one splitter on `gear` (`splitter 9,30.5 S`) routes `1 -> 3, through your seed`;
+  the source word and the script call leave the same 77 carriers.
+- A net file seeded with its whole route (69 carriers of `gear`) does not route: `through your
+  seed: no way out of the seed at 16,34 to its consumers: its start tile 16,34 is taken`. That
+  is what S5 needs of the router; `hold` stays `status: held` meanwhile.
+
+Left for the router side: S2 (a kept route whose ask rose is grown or laid again), S5 as
+above, S7 (`patch=` rows as seeds), H3 and H4 (sharing off; a seeded piece on a shared belt).
+The agent docs (`agent/docs/LANGUAGE.md`) do not have the two source words yet.
+
+## The promises that need no router (12-08)
+
+`tests/test_contract.py` (11 tests, about 2 s) and one docstring in `tests/test_script.py`.
+
+Kept already, now with a test that names them: B1 (a script of its own shape, run by `python
+my_build.py GAME`), U3 (step level: `StepsAreSaved`), U6 (`out/timings.txt`), P2 (the default
+build asks for the `hands` step and no other rung; tier may lay yellow only), T2 and D4 (read
+from SPEC.md's text), U2 (for the steps up to `place`, `asks` and `judge`: the same game in two
+folders gives the same results and the same store keys).
+
+Built: `steps.search` and `Build.search` (B11: a layout's entities by net, role, kind and area;
+a table's rows by net, role and kind), `steps.judge(only=)` (the judge's half of B9), and
+`tests/data/contract-surface.json` (B18: the names of `steps.__all__`, each function's
+arguments, each data shape's fields and `Build`'s methods; a change shows in the test, and
+`python tests/test_contract.py --write-surface` writes it again).
+
+Not kept, or not testable:
+
+- U2, U4, U5 for the route step: it reads its net files under `out/design`, and a failed net's
+  group retry stops on `time.monotonic()` (`group_budget` seconds), so a slow machine can store
+  another result. Router side.
+- B9: the router for one unit and one net is the router branch's (`route_unit`, `route_net`).
+- B12: a script reads and changes layouts between steps (`b.layouts`, `b.take`, patches) and
+  may put netlists back (`b.take(flats=)`, after which nothing is saved); nothing marks what it
+  changed as the designer's except a patch's `patch=` row, and creating an instance or a net
+  from a script is untested.
+- T1, T3, D1, D3 are about how the document is written and kept; no test here names them.
+
+## B12: a script's changes are the designer's (12-08)
+
+The mark is the row field a patch writes (`patch=<name>`); `b.take` marks changed and new rows,
+`b.add` adds source for the build and records it in `Flat.by_script`. Measured on the smelting
+example: a hand the script laid as a bulk inserter after `route` was laid as the lowest hand
+again by `hands minimize`; it is put back now (`b.kept`). A fast belt the script laid was left
+alone by `tier minimize --allow yellow`. Tests: `tests.test_contract.TheScriptsChanges` (4).
+Not built: a mark for a row the script removed; the route step keeping marked rows (S7).
