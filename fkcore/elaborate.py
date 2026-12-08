@@ -276,6 +276,9 @@ class Flat:
     #: `net ... within "EXPR"` / `avoid "EXPR"`, and the top level's `keep-out "EXPR"` lines
     regions: dict = field(default_factory=dict)
     keep_outs: list = field(default_factory=list)
+    #: SPEC S4, the designer's words in the source: [(net, [piece text], line)], [(net, line)]
+    seeds: list = field(default_factory=list)
+    unroutes: list = field(default_factory=list)
 
     def is_dnp(self, key):
         """A machine key or instance path inside a DNP instance (2.0.63)."""
@@ -976,6 +979,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
         flat.insts[path] = node
     if not prefix:
         flat.keep_outs += list(getattr(mod, "keep_outs", ()) or ())
+        flat.seeds += list(getattr(mod, "seeds", ()) or ())
+        flat.unroutes += list(getattr(mod, "unroutes", ()) or ())
     for net in mod.nets:
         full = _join(prefix, net.name)
         if full in flat.nets or full in flat.each:

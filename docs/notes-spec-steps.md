@@ -382,3 +382,22 @@ longer (937 s of module time against 993 s before, within noise).
 - Figures are rounded to `steps.ASK_DIGITS` (9) decimals at the table's edge (rows, `own`, net
   totals, `need_of`): a conduit's figure is a sum of float shares (10.00000000003638). In the
   golden only `example:red-chain`'s `out/asks.txt` moved.
+
+## Words and ownership, the step side (12-08)
+
+Built without touching the route step's wrapper or `route.py`: `seed` and `unroute` as source
+statements and as script steps with one meaning (both write the net file the way `fk seed` and
+`fk unroute` do), `hold` as a script step, `design.owners` and `design.owner_state`. Tests:
+`tests/test_words.py` (11, about 7 s on `games/redgreen`), naming S1, S3, S4, S6.
+
+Measured on the way:
+
+- A seed of one splitter on `gear` (`splitter 9,30.5 S`) routes `1 -> 3, through your seed`;
+  the source word and the script call leave the same 77 carriers.
+- A net file seeded with its whole route (69 carriers of `gear`) does not route: `through your
+  seed: no way out of the seed at 16,34 to its consumers: its start tile 16,34 is taken`. That
+  is what S5 needs of the router; `hold` stays `status: held` meanwhile.
+
+Left for the router side: S2 (a kept route whose ask rose is grown or laid again), S5 as
+above, S7 (`patch=` rows as seeds), H3 and H4 (sharing off; a seeded piece on a shared belt).
+The agent docs (`agent/docs/LANGUAGE.md`) do not have the two source words yet.

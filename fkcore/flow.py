@@ -555,6 +555,125 @@ def s_judge(ctx, args):
     return lines, checks
 
 
+def _net_factories(ctx, net, factory=None):
+    """The factories whose netlist has ``net`` (all of them, or ``factory``)."""
+    return [f for f, flat in ctx.flats.items()
+            if net in flat.nets and factory in (None, "", f)]
+
+
+def _seed(ctx, factory, net, texts, said):
+    """The designer's ``seed`` (SPEC S4): these pieces stand and the toolkit completes the route
+    around them. The net's file becomes a seed of them (``design.seed``) unless it has exactly
+    that seed already, so the same word on every build routes the net once. -> report line."""
+    try:
+        ents = design.pieces(texts, net)
+    except ValueError as exc:
+        raise FlowError(f"{said} {net}: a piece is 'NAME X,Y DIR [ug=in|out]', as a net file "
+                        f"writes its carriers: {exc}") from None
+    rec = design.read_net(design.net_path(ctx.out, factory, net))
+    if design.seeded_with(rec, ents):
+        return f"{factory} net {net}: its seed stands ({len(ents)} pieces)"
+    design.seed(ctx.out, factory, net, ents)
+    return (f"{factory} net {net}: seeded with {len(ents)} pieces; the route step lays the "
+            "rest of it through them")
+
+
+def _unroute(ctx, factory, net, said):
+    """The designer's ``unroute`` (SPEC S4): discard the route. The route step lays the net
+    again. -> report line."""
+    path = design.net_path(ctx.out, factory, net)
+    why = f"{design.UNROUTED_BY_YOU} ({said})"
+    if design.set_status(ctx.out, factory, net, "unrouted", why) is None:
+        design.write_net(ctx.out, factory, net, "unrouted", [], why)
+        assert os.path.exists(path)
+    return f"{factory} net {net}: unrouted; the route step lays it again"
+
+
+def _hold(ctx, factory, net):
+    """``hold``: the net's whole current route is the designer's and stands (``status: held``,
+    as ``fk hold`` writes it). SPEC S5 wants this to be a seed of every piece; a net file seeded
+    with its whole route does not route on this router (``no way out of the seed``), so the
+    hold stays its own status and ``design.owners`` reads every piece of it as the designer's.
+    -> (report line, a finding or None)."""
+    rec = design.read_net(design.net_path(ctx.out, factory, net))
+    if rec is None or not rec["ents"]:
+        return (f"{factory} net {net}: no route to hold yet",
+                Check("hold", f"{factory} net {net}",
+                      "hold: the net has no route yet, so there is nothing to keep; it is "
+                      "routed as any other and held from the next build"))
+    if rec["status"] not in design.YOURS:
+        design.set_status(ctx.out, factory, net, "held")
+    return f"{factory} net {net}: held: its {len(rec['ents'])} pieces stand as they are", None
+
+
+def _designer_step(ctx, args, word):
+    o = _opts(args, factory="")
+    words = o.get("_", [])
+    if not words:
+        raise FlowError(f"{word}: name the net" + (" and its pieces" if word == "seed" else ""))
+    net, rest = words[0], words[1:]
+    if word == "seed" and not rest:
+        raise FlowError(f"seed {net}: name its pieces, like seed {net} 'splitter 11,30 S' "
+                        "(hold seeds the whole route)")
+    if word != "seed" and rest:
+        raise FlowError(f"{word} {net}: takes one net")
+    where = _net_factories(ctx, net, o["factory"])
+    if not where:
+        return [], [Check(word, f"net {net}", f"{word}: no factory's netlist has a net {net}")]
+    lines, checks = [], []
+    for f in where:
+        if word == "seed":
+            lines.append(_seed(ctx, f, net, rest, "seed, the build script"))
+        elif word == "unroute":
+            lines.append(_unroute(ctx, f, net, "unroute, the build script"))
+        else:
+            line, c = _hold(ctx, f, net)
+            lines.append(line)
+            checks += [c] if c else []
+    return lines, checks
+
+
+def s_seed(ctx, args):
+    """``seed NET 'PIECE' ['PIECE' ...]`` (SPEC S4): these pieces stand, and the route step
+    completes the net's route around them. Before ``route``. ``--factory F`` where two have the
+    net."""
+    return _designer_step(ctx, args, "seed")
+
+
+def s_unroute(ctx, args):
+    """``unroute NET`` (SPEC S4): discard the net's route; the route step lays it again."""
+    return _designer_step(ctx, args, "unroute")
+
+
+def s_hold(ctx, args):
+    """``hold NET`` (SPEC S5): seed the net's whole current route."""
+    return _designer_step(ctx, args, "hold")
+
+
+def source_words(ctx):
+    """The designer's ``seed`` and ``unroute`` lines of the ``.fk`` sources (SPEC S4), written
+    to the net files as the script calls of the same names write them. Run before each route
+    step. -> (report lines, findings)."""
+    lines, checks = [], []
+    for factory, flat in ctx.flats.items():
+        for net, line in getattr(flat, "unroutes", ()):
+            if net not in flat.nets:
+                checks.append(Check("unroute", f"{factory} net {net}",
+                                    f"unroute {net}: the design has no net {net}", line))
+            else:
+                lines.append("  source    " + _unroute(ctx, factory, net, "unroute, the source"))
+        for net, texts, line in getattr(flat, "seeds", ()):
+            if net not in flat.nets:
+                checks.append(Check("seed", f"{factory} net {net}",
+                                    f"seed {net}: the design has no net {net}", line))
+                continue
+            try:
+                lines.append("  source    " + _seed(ctx, factory, net, texts, "seed"))
+            except FlowError as exc:
+                checks.append(Check("seed", f"{factory} net {net}", str(exc), line))
+    return lines, checks
+
+
 def _overlap_pairs(o):
     """``place --overlap a+b,c+d``: the pairs of sealed modules the build script lets overlap
     -> {frozenset({a, b})}."""
@@ -2531,7 +2650,7 @@ def s_stop_on(ctx, args):
 STEPS = {
     "read_surface": s_read_surface, "read_terrain": s_read_terrain, "run_models": s_run_models,
     "elaborate": s_elaborate, "size": s_size, "asks": s_asks, "report_rates": s_report_rates,
-    "place": s_place, "judge": s_judge,
+    "place": s_place, "judge": s_judge, "seed": s_seed, "unroute": s_unroute, "hold": s_hold,
     "route": s_route, "hands": s_hands, "tier": s_tier,
     "cover_power": s_cover_power, "cover_robots": s_cover_robots, "floorplan": s_floorplan,
     "report_checks": s_report_checks, "report_bom": s_report_bom, "write_layout": s_write_layout,
@@ -2772,7 +2891,9 @@ def _one(ctx, script, ln, upto, label, written, timings, began, notes=(), where=
             report, checks = [f"failed (a later step; the build goes on): "
                               f"{type(exc).__name__}: {exc}"], []
     else:
+        pre = source_words(ctx) if ln.cmd == "route" else ([], [])
         report, checks = STEPS[ln.cmd](ctx, ln.args)
+        report, checks = report + pre[0], checks + pre[1]
     took = time.monotonic() - t0
     timings.write(f"{ln.cmd:<14} line {ln.n:>3}  {took:8.1f} s  (at {t0 - began:7.1f} s)\n")
     timings.flush()

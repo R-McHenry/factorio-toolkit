@@ -92,6 +92,9 @@ SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "ask
 _NOT_STATE = ("cat", "echo", "link", "link_lent", "link_error", "root", "script", "out",
               "compiled", "fresh", "stop_on", "steps", "source", "check_extra", "watch",
               "game_off", "net_items")
+#: the designer's words (SPEC S4, S5): they write net files, so they run on every build and a
+#: saved step never stands in for one; the route step's key reads the files they wrote
+DESIGNER = ("seed", "unroute", "hold")
 _TEXT = {"cover_power": "cover power", "cover_robots": "cover robots"}
 
 
@@ -329,12 +332,12 @@ class Build:
             label, where = f"{k:>2}/{len(self.plan)}", None
         else:
             label, where = f"{k:>2}", f"step {k} of {self.name}"
-        if self._key is not None and cmd not in SAVED:
+        if self._key is not None and cmd not in SAVED and cmd not in DESIGNER:
             self._key = None                    # a game step: nothing after it is saved
         rec = pre = None
         if self._key is not None:
             self._key = stepstore.step_key(self._key, cmd, args)
-            rec = self._store.get(cmd, self._key)
+            rec = self._store.get(cmd, self._key) if cmd not in DESIGNER else None
             if cmd == "route":
                 pre = None if ctx.fresh else stepstore.design_hash(ctx.root)
                 if rec is not None and pre not in (rec["design"][0], rec["design"][1]):
@@ -352,7 +355,8 @@ class Build:
             self._patch(ln, k, got)
             return got
         ctx.last = None
-        before = stepstore.stat_tree(ctx.root) if self._key is not None else None
+        before = (stepstore.stat_tree(ctx.root)
+                  if self._key is not None and cmd not in DESIGNER else None)
         try:
             _checks, stops = flow._one(ctx, ctx.script, ln, list(self.lines), label,
                                        self.written, self._timings, self._began, where=where)
@@ -550,6 +554,22 @@ class Build:
     def asks(self, **o):
         """``steps.asks`` for each factory: the ask table (SPEC part 5). -> {factory: AskTable}"""
         return self.step("asks", **o)
+
+    def seed(self, net, *pieces, **o):
+        """The designer's ``seed`` (SPEC S4): ``pieces`` (``"splitter 11,30 S"``, as a net file
+        writes its carriers) stand, and the route step completes ``net`` around them. Call it
+        before ``route``; the same as ``seed NET "PIECE"`` in the ``.fk`` source. ``factory=``."""
+        return self.step("seed", net, *pieces, **o)
+
+    def unroute(self, net, **o):
+        """The designer's ``unroute`` (SPEC S4): discard ``net``'s route; the route step lays it
+        again. The same as ``unroute NET`` in the source."""
+        return self.step("unroute", net, **o)
+
+    def hold(self, net, **o):
+        """Hold ``net``'s whole current route: every piece of it is the designer's and stands
+        (``fk hold``'s status; see ``flow._hold`` on SPEC S5)."""
+        return self.step("hold", net, **o)
 
     def judge(self, **o):
         """``steps.judge`` for each factory laid out, and the build's verdict (SPEC part 6).
