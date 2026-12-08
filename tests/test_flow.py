@@ -186,11 +186,19 @@ class FlowTest(unittest.TestCase):
             fh.write(src)
         code, ctx = self.build()
         self.assertEqual(code, 0, ctx.log)
-        # 3.0: the router lays each net once, so redgreen's layout is not the old 11th pass's
-        self.assertIn("40 poles (36 kept where they stand, 0 bridging, 0 existing); 185/185",
-                      self.read("out/cover_power.txt"))
-        self.assertEqual(len(first & poles()), 36)
+        # the counts are the layout's, which moves with the router (40 poles and 36 kept under
+        # 3.0's routes, 41 and 38 under 5.0's), so what is held is the property: the report's
+        # counts are the grid's, at least nine in ten of the first build's poles stand where
+        # they stood, and every electric entity is covered
         kept = poles()
+        said = re.search(r"(\d+) poles \((\d+) kept where they stand, 0 bridging, 0 existing\); "
+                         r"(\d+)/(\d+) electric", self.read("out/cover_power.txt"))
+        self.assertIsNotNone(said, self.read("out/cover_power.txt"))
+        n, stand, covered, electric = map(int, said.groups())
+        self.assertEqual((n, stand), (len(kept), len(first & kept)))
+        self.assertEqual(covered, electric)
+        self.assertGreaterEqual(stand * 10, len(first) * 9)
+        self.assertLess(stand, len(first))                    # the labs' poles moved with them
         script = self.read("nauvis.build.fkb").replace("cover power", "cover power --fresh")
         with open(self.script, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(script)
@@ -270,12 +278,21 @@ class FlowTest(unittest.TestCase):
 
     def test_from_diff_replays_the_floorplan(self):
         # the laptop lays out (--to write_layout); the game host applies (--from diff)
-        self.build(to="write_layout")
+        code, ctx = self.build(to="write_layout")
+        self.assertEqual(code, 0, ctx.log)
+        first = ctx.composed
         code, ctx = self.build(frm="diff")
         self.assertEqual(code, 0, ctx.log)
         self.assertIsNotNone(ctx.composed)
-        # 1011 + the 40 poles of cover power (3.0: each net laid once; the old passes laid 974)
-        self.assertEqual(len(ctx.composed.entities), 1051)
+        # the replay composes what the laptop wrote, entity for entity: the committed layout
+        # with its poles (the count itself is the router's: 1051 under 3.0, 941 under 5.0)
+        laid = fkp.load(os.path.join(self.dir, "main.fkp"))
+        self.assertEqual(len(ctx.composed.entities), len(first.entities))
+        self.assertEqual(sorted((e.name, e.x, e.y) for e in ctx.composed.entities.values()),
+                         sorted((e.name, e.x, e.y) for e in first.entities.values()))
+        self.assertEqual(len(laid.entities), len(first.entities))
+        self.assertEqual(sum(1 for e in laid.entities.values() if e.owner == "power"),
+                         int(re.search(r"(\d+) poles", self.read("out/cover_power.txt")).group(1)))
         self.assertIn("skipped, no game link", self.read("out/diff.txt"))
         self.assertIn("skipped, no game link", self.read("out/apply.txt"))
 
@@ -306,7 +323,10 @@ class FlowTest(unittest.TestCase):
         sf, _surface_lay, _path, new = look.composed(folder, CAT)
         area = look.default_area(new, CAT)
         lk = look.report(new, scene.design_scene(old, CAT, area), CAT, area, look.policy(sf))
-        self.assertEqual((lk.ok, lk.designed), (9, 10))
+        # every designed entity but the crafter is as the old build left it (the count is the
+        # router's: 10 under 3.0, 9 since the lane search laid in)
+        self.assertEqual(lk.designed, len(new.entities))
+        self.assertEqual(lk.ok, lk.designed - 1)
         self.assertEqual([(v.verdict, v.detail) for v in lk.rep.verdicts if v.verdict != "ok"],
                          [("settings-changed", "recipe iron-gear-wheel, designed iron-stick")])
         self.assertIn("settings-changed", "\n".join(lk.lines()))
@@ -343,7 +363,13 @@ class FlowTest(unittest.TestCase):
             lay = fkp.load(os.path.join(folder, *parts))
             attrs = {e.key: e.attrs for e in lay.entities.values()}
             self.assertEqual(attrs["gear/m0"].get("read"), "ingredients", parts)
-            self.assertEqual(attrs["~in/i1"].get("filter"), "circuit", parts)
+            # the guard's filter is on the hand that feeds the crafter and on no other carrier
+            # (which of in's two hands that is, i0 or i1, is the router's naming)
+            feeds = [k for k, _via in connect.graph(lay, CAT).pred.get("gear/m0", ())]
+            self.assertEqual(len(feeds), 1, parts)
+            self.assertTrue(feeds[0].startswith("~in/i"), feeds)
+            self.assertEqual({k: a["filter"] for k, a in attrs.items() if "filter" in a},
+                             {feeds[0]: "circuit"}, parts)
         self.assertEqual(flow.layout_source_changes(folder), [])
 
     def test_a_checkpoint_with_no_source_stamp_is_stale(self):
@@ -548,12 +574,16 @@ class FlowTest(unittest.TestCase):
         route_txt = self.read("out/route.txt")
         self.assertIn("main: 0 routed, 10 kept, 2 patched (12 pinned from the committed .fkp)",
                       route_txt)
-        # a new consumer: a splitter in place of one straight iron belt, a branch from it
+        # a new consumer: a splitter in place of one straight iron belt, a branch from it: all
+        # of what stood stays but that belt (the counts are the first build's own: W12's rounds
+        # lay iron and gear in 56 carriers each where 69 stood before, so no number is pinned)
+        n = len(first["iron"])
         self.assertRegex(route_txt, r"patched   iron: 1 -> 5, gears2\.in1: a splitter in place of "
-                                    r"~iron/b\d+, \d+ belts.*; 68 of 69 carriers kept\n")
+                                    rf"~iron/b\d+, \d+ belts.*; {n - 1} of {n} carriers kept\n")
         # a new driver: its belt side-loads onto the gear belt before its first split
+        n = len(first["gear"])
         self.assertRegex(route_txt, r"patched   gear: 2 -> 3, gears2\.out: \d+ belts.*, "
-                                    r"side-loaded onto ~gear/b\d+; 69 of 69 carriers kept\n")
+                                    rf"side-loaded onto ~gear/b\d+; {n} of {n} carriers kept\n")
         self.assertIn("12 nets: 12 connected, 0 open, 0 unrouted; 0 SPILL",
                       self.read("out/report_checks.txt"))
         now = routes()
@@ -608,21 +638,28 @@ class FlowTest(unittest.TestCase):
         self.assertEqual([k for k, _via in g.pred.get("px/c0", ())], ["~packs/i0"])
 
     def build_bootstrap_factory(self, extra=""):
-        """A small factory whose iron route tunnels under its fuel belt: every underground end
-        has one maker, and that maker eats iron plates from the same net. ``extra`` adds source
-        lines before the nets (a provider of the building item)."""
+        """A small factory whose iron route has to tunnel: a wall of chests the whole height of
+        the plot stands between the plates and their consumers. Every underground end has one
+        maker, and that maker eats iron plates from the same net. ``extra`` adds source lines
+        before the nets (a provider of the building item).
+
+        Until 5.0 the wall was a second net (a fuel belt from top to bottom) and the test leaned
+        on the router tunnelling iron under it. Which of two crossing nets tunnels is the
+        router's choice (5.0's rounds lay iron straight and tunnel the fuel, the same number of
+        entities), and then the undergrounds are on a net their maker does not eat from: no
+        bootstrap, rightly. The subject here is the check, so the crossing is one only iron
+        can make."""
         boot = os.path.join(self.dir, "boot")
         os.makedirs(boot, exist_ok=True)
         files = {
             "t.fk": "fe   = Chest<requester, item=iron-plate>            @(0, 10)\n"
                     "ug   = Assembler<recipe=underground-belt>           @(30, 10)\n"
                     "gear = Assembler<recipe=iron-gear-wheel>            @(30, 20)\n"
-                    "coal = Chest<requester, item=coal>                  @(15, 0)\n"
-                    "box  = Chest<provider>                              @(15, 30)\n"
+                    + "".join(f"w{y} = Chest<storage> @(15, {y})\n" for y in range(32))
                     + extra
-                    + "\nnet fuel: coal -> box\nnet iron: fe -> ug, gear\n",
+                    + "\nnet iron: fe -> ug, gear\n",
             "nauvis.surface": "surface nauvis\nterrain none\n"
-                              "place boot = t plot 0,0 50x40\n",
+                              "place boot = t plot 0,0 50x32\n",
             "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\nplace\n"
                                 "route\nreport_checks\nwrite_layout\n",
         }
@@ -646,7 +683,7 @@ class FlowTest(unittest.TestCase):
         boot = [c for _step, c in ctx.checks if c.code == "bootstrap"]
         self.assertEqual([c.where for c in boot], ["net boot/iron"])
         n = len(self.bootstrap_undergrounds())
-        self.assertGreaterEqual(n, 2)                # the route really tunnels under the fuel
+        self.assertGreaterEqual(n, 2)                # the route really tunnels under the wall
         self.assertIn(f"{n} underground-belt", boot[0].msg)
         self.assertIn("the only maker (boot/ug)", boot[0].msg)
         self.assertIn("takes iron-plate from this same net", boot[0].msg)

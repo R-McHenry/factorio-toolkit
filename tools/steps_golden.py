@@ -52,6 +52,9 @@ def _sha(text):
 
 _PLACE = re.compile(r"   \((?:line|step) \d+ of [^)]*\)$")
 _COUNT = re.compile(r"^\[\s*\d+(?:/\d+)?\] ")
+#: the router's progress lines come by the clock (one every 30 s of routing), so a build on a
+#: loaded machine says more of them: no part of what the build said
+_PROGRESS = re.compile(r"^\s*route: \d+s in, ")
 
 
 def loose(text):
@@ -82,7 +85,8 @@ def record(got, mask=None):
                   "files": {f: _sha(t) for f, t in sorted(g["files"].items())},
                   "entities": {f: len(e) for f, e in sorted(g["entities"].items())},
                   "reports": {f: _sha(mask(t)) for f, t in sorted(g["reports"].items())},
-                  "echo": _sha(mask("\n".join(g["echo"])))}
+                  "echo": _sha(mask("\n".join(ln for ln in g["echo"]
+                                                 if not _PROGRESS.match(ln))))}
     return out
 
 

@@ -254,7 +254,7 @@ def _laid(text):
 
 class Wave2RegionTest(unittest.TestCase):
     """PLAN-FOOTPRINT wave 2: nets inside sealed modules (their unit keys on the region), fluid
-    nets, and FK_NEGOTIATE are given the regions too."""
+    nets, and the negotiation are given the regions too."""
 
     def test_a_sealed_units_net_keeps_off_and_its_key_holds_the_region(self):
         plain = route.route_layout(*_laid(CELLS), CAT)
@@ -286,20 +286,22 @@ class Wave2RegionTest(unittest.TestCase):
         self.assertNotEqual(_tiles(r, "gas_"), was)
 
     def test_negotiate_keeps_off_too(self):
-        import os as _os
         flat, lay = _build()
         plain = route.route_layout(flat, lay, CAT)
         ends = {tuple(t) for t in route.jobs(flat, lay, CAT)["plate"].ends()}
         off = Frame.from_tiles(_tiles(plain, "plate") - ends)
-        saved = _os.environ.get("FK_NEGOTIATE")
-        _os.environ["FK_NEGOTIATE"] = "1"
+        from fkcore import unitroute
+        real, seen = unitroute.negotiate, []
+
+        def spy(state, order, *a, **kw):
+            seen.extend(order)
+            return real(state, order, *a, **kw)
+        unitroute.negotiate = spy
         try:
             r = route.route_layout(*_build(), CAT, regions=[("avoid", off, "t", ("plate",))])
         finally:
-            if saved is None:
-                _os.environ.pop("FK_NEGOTIATE", None)
-            else:
-                _os.environ["FK_NEGOTIATE"] = saved
+            unitroute.negotiate = real
+        self.assertIn("plate", seen)                  # every build negotiates (5.0, W8)
         self.assertNotIn("plate", r.failed, r.lines)
         self.assertFalse(_tiles(r, "plate") & set(off))
 

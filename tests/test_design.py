@@ -187,9 +187,10 @@ class DesignFlowTest(unittest.TestCase):
         self.assertEqual(main(["step", self.script, "route"]), 0)
         route_txt = self.read("out/route.txt")
         self.assertIn("stale     gear: routed again: seeded by you (fk seed)", route_txt)
+        # (5.0: the seed is the net's standing tree and the lane search grows the rest over it)
         self.assertRegex(route_txt, r"routed    gear: 1 -> 3, through your seed, 1 carriers; \d+ carriers "
-                                    r"into it at 9,29; \d+ carriers out of it at 8,31; \d+ "
-                                    r"carriers out of it at 9,31")
+                                    r"by the lane search over it; .*off ~gear/p0's free output.*"
+                                    r"gears\.out: .*into the back of ~gear/")
         rec = design.read_all(self.out, "main")["gear"]
         self.assertEqual((rec["status"], rec["seed"]), ("routed", ["~gear/p0"]))
         self.assertIn(("splitter", 9, 30.5), {(e.name, e.x, e.y) for e in rec["ents"]})

@@ -168,6 +168,10 @@ class Resolver:
         self._frames = None             # the files, read once per Flat: the overlay a build
         self._cells = None              # reads is fixed for its life (the hulls it records are
                                         # the next build's, never a later step's of this one)
+        # SPEC U1: once the route step runs on this Flat, a unit's hull is what that route laid
+        # ({path: Frame in its own frame}, set by ``route._route_layout`` as each unit lands),
+        # never out/frames.json: the file is a record of a build, not an input to the next one
+        self.built = None
 
     # -- the files
     def frames(self):
@@ -199,6 +203,8 @@ class Resolver:
     def achieved(self, path):
         """The achieved hull of module instance ``path`` in its own frame, or None (none recorded,
         or recorded for another inside)."""
+        if self.built is not None:
+            return self.built.get(path)
         if path in self._hull:
             return self._hull[path]
         got = None
@@ -332,6 +338,36 @@ def assigned(flat, path):
 def source(flat, path, hull=True):
     """"hull", "territory", "declared" or None for module instance ``path``."""
     return resolver(flat).source(path, hull)
+
+
+def laid_hull(flat, lay, cat, u, ents, sealed):
+    """SPEC U1: the hull unit ``u`` achieves with what stands of it in ``ents`` (its own machines
+    and the carriers of its nets and of every unsealed scope inside it, closed under the 1-tile
+    neighbourhood, grown by its ``gap``, clipped to its claim), in its own unturned frame; None
+    for a module that declares no frame. ``record`` writes the same figure."""
+    from . import fkp as fkpmod
+    from .expand import claim_shape_of
+    inst = flat.insts.get(u)
+    rec = lay.insts.get(u)
+    if inst is None or rec is None or inst.module is None or inst.size is None:
+        return None
+    tiles = set()
+    for e in ents:
+        owner = e.owner or ""
+        if owner.startswith("~"):
+            v = _unit_of(owner[1:], sealed)
+        else:
+            v = owner
+            while v and v not in sealed:
+                v = v.rsplit("/", 1)[0] if "/" in v else ""
+        if v == u or v.startswith(u + "/"):
+            for t in fkpmod.tiles_of(cat, e):
+                tiles.add((int(t[0]), int(t[1])))
+    ref = (int(inst.size[0]), int(inst.size[1]))
+    routed_in = claim_shape_of(flat, lay, u, cat)
+    gap = int((inst.hints or {}).get("gap", 0) or 0)
+    hull_abs = Frame.from_tiles(tiles).grow(1 + gap).overlap(routed_in)
+    return hull_abs.moved(-int(rec.x), -int(rec.y)).unturn(rec.rot, ref)
 
 
 # -- recording ------------------------------------------------------------------------------------

@@ -638,7 +638,7 @@ def _row_belt_leaves(flat, path, frag):
 
 def _drills_only(frag):
     """A MinerRow without its belt: its drills drive the out net by dropping on their drop tiles,
-    and the router lays the belt over them (``route.DropSink``)."""
+    and the router lays the belt over them (``lanesearch.LaneJob.mines``)."""
     ents = [e for e in frag.entities if e.role != "out"]
     out = frag.roles["out"]
     roles = dict(frag.roles, out=Role("out", "out", out.items, out.machines,

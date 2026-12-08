@@ -1222,8 +1222,8 @@ def pressure_seed(built, out, factory, alpha):
     rec = design.read_pressure(out, factory).get(built.scope)
     if rec is None:
         return [], ("no negotiation record" + (f" of {built.scope}" if built.scope else "")
-                    + " (a build with FK_NEGOTIATE=1 writes design/" + factory
-                    + "/pressure.json): the price field starts at zero")
+                    + " (the route step writes design/" + factory
+                    + "/pressure.json for the units it negotiates): the price field starts at zero")
     x0, y0 = built.spec.box[0], built.spec.box[1]
     seeds = [((int(x) + x0, int(y) + y0), int(round(float(v) * alpha)))
              for x, y, v in rec.get("tiles", ())]

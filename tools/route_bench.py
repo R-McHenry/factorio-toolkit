@@ -8,7 +8,8 @@ into a chest, drills, direct hands, a sealed module with ports, two nets side by
 mid-sized ones still one unit's worth (150 to 500 route carriers: a 12-machine row, a 14-cell
 furnace column, a 30-net mall cell, a module with eight ports, three nets crossing), and two
 in a fixed box that the design bounds on purpose (a chest walled in to one hand tile, a wall with
-a one-tile gap: the shortfall report must call them sink- and corridor-bound), routed by
+a one-tile gap: the shortfall report must call them sink- and corridor-bound), and an hourglass
+that asks more than one belt carries (10 producers to 10 consumers, 20/s), routed by
 ``route.route_layout`` as it stands and judged:
 
 - ``connect``: fkcore.connect on the routed layout: ``ok`` when every net is connected with no
@@ -20,6 +21,10 @@ a one-tile gap: the shortfall report must call them sink- and corridor-bound), r
   starved machine asks its nominal still): a machine its need at its nominal utilization, a sink
   with a rate that rate, and the sinks without one (provider chests) together what the model sends
   to sinks; where that is unbounded, getting nothing is short (``tools/shortfall.design_asks``).
+
+The header names what runs the lane search's legs: ``fkroute <version>`` (the kernel
+``fkcore.lanesearch.KERNEL`` names, found on the path) or ``python`` with the reason (no kernel,
+a stale one found first, FK_NATIVE=0); ``--json`` keeps it as ``engine``.
 
 Per job it prints routed or not, the seconds it took (routing and judging), the route carriers
 (belts, underground ends, splitters, inserters), the engine that laid each net (as
@@ -72,9 +77,9 @@ net a: src -> dst
 """),
     Job("fan_out", "fan-out 1->3", 3, """
 src = Chest<requester, item=iron-plate, rate=6/s> @(0, 6)
-b1  = Chest<provider> @(14, 0)
-b2  = Chest<provider> @(14, 6)
-b3  = Chest<provider> @(14, 12)
+b1  = Chest<provider, rate=2/s> @(14, 0)
+b2  = Chest<provider, rate=2/s> @(14, 6)
+b3  = Chest<provider, rate=2/s> @(14, 12)
 net a: src -> b1, b2, b3
 """),
     Job("many_to_one", "many-to-one 3->1", 3, """
@@ -358,10 +363,25 @@ net a: src -> dst
 """, bounds=(0, 0, 20, 12)),
     Job("corridor_bound", "32/s through a one-tile gap in a wall 8 thick (design: corridor)",
         5, "".join(f"s{i} = Chest<requester, item=iron-plate, rate=8/s> @(1, {y})\n"
-                   f"d{i} = Chest<provider> @(27, {y})\n" for i, y in enumerate((2, 5, 9, 12)))
+                   f"d{i} = Chest<provider, rate=8/s> @(27, {y})\n" for i, y in enumerate((2, 5, 9, 12)))
         + "".join(f"w{x}_{y} = Chest<storage> @({x}, {y})\n"
                   for x in range(11, 19) for y in range(16) if y != 7)
         + "net a: s0, s1, s2, s3 -> d0, d1, d2, d3\n", bounds=(0, 0, 30, 16)),
+    # -- 5.0 W1: the hourglass (tools/hourglass.py's shape: a column of producers, a column of
+    # consumers, one net from every producer to every consumer). The seconds were chosen first
+    # (8, the bench's dearest job), then the size to fit them: 10 producers at 2/s to 10
+    # consumers 20 tiles away is 20/s, more than one belt carries, so only a route two belts
+    # wide somewhere meets it. Routed as every other job is, with no word on the call: one
+    # trunk carries 13.5/s, and the short line names the lane and the rung that is off ("design:
+    # rung 2 (lanes) is off": since 12-07 only rung 1 climbs by default; the ladder word
+    # ``would`` has the line say what width would buy, "width 4 fits and would meet it", and
+    # with ``width auto`` and the rungs below it on it is laid, 20 of 20/s). The job for the
+    # width rung (the finish, W14).
+    Job("hourglass", "an hourglass: 10 producers to 10 consumers, 20/s (above one belt)", 8,
+        "".join(f"p{i} = Chest<requester, item=iron-plate, rate=2/s> @(0, {2 * i})\n"
+                f"c{i} = Chest<provider, rate=2/s> @(20, {2 * i})\n" for i in range(10))
+        + "net plates: " + ", ".join(f"p{i}" for i in range(10)) + " -> "
+        + ", ".join(f"c{i}" for i in range(10)) + "\n", bounds=(-8, -8, 29, 28)),
 ]
 #: seconds the worker may take to start (imports, the catalog): outside every job's budget
 START_BUDGET = 20.0
@@ -451,8 +471,9 @@ def run_job(job):
                        if short else []) + bad)
         t_judged = time.perf_counter()      # the shortfall's own time is kept out of secs
         try:                                # the shortfall report (--short): design or router
-            falls = shortfall.analyse(flat, r.layout, cat, rr=rr, checks=checks,
-                                      bounds=job.bounds)
+            falls = shortfall.laddered(
+                shortfall.analyse(flat, r.layout, cat, rr=rr, checks=checks, bounds=job.bounds),
+                getattr(r, "shorts", None))       # the router's own reasons (the climb's)
         except Exception as exc:            # noqa: BLE001 - reported in its place
             falls = [{"error": f"{type(exc).__name__}: {exc}"}]
     except Exception as exc:                # noqa: BLE001 - a judge error is the verdict
@@ -638,9 +659,27 @@ def problems(results):
     return out
 
 
+def engine():
+    """What runs the lane search's legs here, for the header: ``fkroute <version>`` when the
+    kernel found is the one ``lanesearch.KERNEL`` names, else ``python`` with why (no fkroute,
+    FK_NATIVE=0); another version found first on the path is ``lanesearch.KernelMismatch``,
+    raised here before any job runs. The worker imports the same tree with the same
+    environment, so this is its answer too."""
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    from fkcore import lanesearch
+    if lanesearch.native_on():
+        return f"fkroute {lanesearch.KERNEL}"
+    if os.environ.get("FK_NATIVE", "1") == "0":
+        return "python (FK_NATIVE=0)"
+    return f"python (no fkroute; lanesearch wants {lanesearch.KERNEL})"
+
+
 def diff(a, b, echo=print):
     old, new = {r["job"]: r for r in a["jobs"]}, {r["job"]: r for r in b["jobs"]}
     changed = 0
+    if a.get("engine") != b.get("engine") and (a.get("engine") or b.get("engine")):
+        echo(f"  legs by {a.get('engine') or '?'} -> {b.get('engine') or '?'}")
     for name in list(dict.fromkeys(list(old) + list(new))):
         o, n = old.get(name), new.get(name)
         if o is None or n is None:
@@ -705,7 +744,8 @@ def main(argv=None):
     sys.path.insert(0, HERE)
     from route_engines import head
     budget = START_BUDGET + sum(j.budget for j in jobs)
-    print(f"route_bench: {len(jobs)} jobs, budget {budget:g} s")
+    legs = engine()
+    print(f"route_bench: {len(jobs)} jobs, budget {budget:g} s, legs by {legs}")
     t0 = time.perf_counter()
     log = open(a.log, "w", encoding="utf-8") if a.log else subprocess.DEVNULL
     try:
@@ -722,6 +762,7 @@ def main(argv=None):
     if a.json:
         data = {"tool": "route_bench", "version": 1, "head": head(),
                 "date": time.strftime("%Y-%m-%d %H:%M"), "secs": total, "budget": budget,
+                "engine": legs,
                 "shortfall": head_short, "jobs": results}
         with open(a.json, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(data, fh, indent=1, sort_keys=True)

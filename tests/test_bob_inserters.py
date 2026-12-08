@@ -5,6 +5,7 @@ gives the techs, the router lays corner and range-2 hands where the force has th
 swings in half the ticks, the paste writes the vectors and reads them back unchanged, and a vector
 the force lacks is a needs-research line."""
 import json
+import math
 import os
 import shutil
 import tempfile
@@ -13,8 +14,8 @@ from unittest import mock
 
 from fkcore import arms, codec, connect, flow, lanes, route, settings, supply
 from fkcore import fkp as fkpmod
+from fkcore import lanesearch
 from fkcore.catalog import Catalog
-from fkcore.steiner import TapSink
 
 CAT = Catalog.load()
 
@@ -47,7 +48,7 @@ def _ins(key, x, y, d, **attrs):
 
 def _run_keeping_sizing(path, sizing, **kw):
     """flow.run(path) with ``sizing`` (a dict) given the last route's ``Routed.sizing``: the
-    build's _TAPS/_NEED/_HAND, which route_layout puts back on return (5.0)."""
+    build's own sizing (its ``RouteCtx``'s need and hand rate), gone on return (5.0)."""
     real = route.route_layout
 
     def spy(*a, **k):
@@ -197,21 +198,25 @@ class RouterTest(Paper):
         self.assertTrue(any("belt" in e.name for e in laid))
         self.assertEqual(connect.connect(lay, CAT).nets["h/x"].status, "connected")
 
-    def test_tap_sink_offers_corners_after_the_straight_ones(self):
-        sink = TapSink("m", (5, 0, 8, 3), 1, ("inserter",), arms=arms.Arms())
-        got = sink.taps_at((3, 1), lambda q: True)
-        self.assertEqual(got, [((4, 1), "inserter", 12, None)])      # straight, no vectors
+    def test_the_hand_move_offers_corners_after_the_straight_ones(self):
+        # the finish, W16: the tile-state ``TapSink`` is gone; the one inserter move
+        # (``lanesearch.hand_moves``) is what offers a hand between a belt tile and a machine
+        m, free, bob = (5, 0, 8, 3), (lambda q: True), arms.Arms()
+
+        def moves(tile, a):
+            x, y = tile
+            return list(lanesearch.hand_moves((x, y, x + 1, y + 1), m, free, ("inserter",), a))
+        self.assertEqual(moves((3, 1), bob), [((4, 1), "inserter", 3, None)])   # straight
         # a belt off the machine's corner: only a corner inserter reaches it
-        got = sink.taps_at((4, -1), lambda q: True)
+        got = moves((4, -1), bob)
         self.assertEqual(sorted(q for q, *_ in got), [(4, 0), (5, -1)])
         for q, _n, _d, (pick, drop) in got:
             self.assertEqual((q[0] + pick[0], q[1] + pick[1]), (4, -1))
-            self.assertTrue(sink.inside((q[0] + drop[0], q[1] + drop[1])))
-        self.assertEqual(TapSink("m", (5, 0, 8, 3), 1, ("inserter",)).taps_at((4, -1), lambda q: True),
-                         [])
+            dx, dy = q[0] + drop[0], q[1] + drop[1]
+            self.assertTrue(m[0] <= dx < m[2] and m[1] <= dy < m[3])
+        self.assertEqual(moves((4, -1), None), [])
         # the base game: as before
-        self.assertEqual(TapSink("m", (5, 0, 8, 3), 1, ("inserter",)).taps_at((3, 1), lambda q: True),
-                         [((4, 1), "inserter", 12, None)])
+        self.assertEqual(moves((3, 1), None), [((4, 1), "inserter", 3, None)])
 
     def test_k_taps_still_lay(self):
         # 3.0's k-inserter work keeps working with the extra spots (test_route_taps' cable)
@@ -226,7 +231,8 @@ class RouterTest(Paper):
 h = Cab @(2, 2)
 """
         lay = self.route(cable, techs={})
-        k = self.sizing["taps"].get(("h/k", "h/a1/m0"), 1)
+        rate = lanes.inserter_rate("inserter", 1, 1, onto_belt=True, cat=CAT)
+        k = max(1, math.ceil(self.sizing["need"].get(("h/k", "h/a1/m0", "out"), 0.0) / rate - 1e-9))
         out = sum(1 for e in self.laid(lay) if "inserter" in e.name and e.owner == "~h/k")
         self.assertGreaterEqual(out, 2 * k + 1)
         rep = connect.connect(lay, CAT)

@@ -7,7 +7,7 @@ from unittest import mock
 from fkcore import connect, expand, fkp, flow, lang, lanesearch, route, steiner
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate
-from fkcore.steiner import FixedSink, Grid
+from fkcore.steiner import Grid
 
 CAT = Catalog.load()
 
@@ -34,10 +34,16 @@ def count(r, name):
 
 
 def straight(mode, costs):
-    """A belt 16 tiles east over open ground, at ``costs`` laid over steiner.COSTS."""
-    with mock.patch.dict(steiner.COSTS, costs), mock.patch.dict(os.environ, {"FK_NATIVE": mode}):
-        out = steiner.grow(Grid(set()), (0, 0, 1, 0), [FixedSink("s", (16, 0), 1)], limit=20000)
-    return out["counts"], out["cost"], sorted(out["tree"].succ.items())
+    """A belt 16 tiles east over open ground by the lane search, at ``costs`` laid over its
+    prices. (The finish, W16: this was ``steiner.grow``'s tree until the tile-state tree went.)"""
+    k = dict(lanesearch.COSTS, **costs)
+    job = lanesearch.LaneJob(["a"], starts={1: [((0, 0), 1, (1, 1))]},
+                             goals=[lanesearch.Fixed("g", (16, 0), 1,
+                                                     (lanesearch.ANY, lanesearch.ANY), nets={1})])
+    with mock.patch.dict(os.environ, {"FK_NATIVE": mode}):
+        res = lanesearch.route(Grid(set(), ug_open=bool(k.get("ug_open"))), job, costs=k)
+    tree = res.trees[1]
+    return tree.counts(), res.problems, sorted(tree.succ.items())
 
 
 class Prices(unittest.TestCase):
@@ -54,7 +60,7 @@ class Prices(unittest.TestCase):
         self.assertFalse(route.ug_open(k))                       # 6 against 5 belts: never
         self.assertTrue(route.ug_open(dict(k, belt=2)))          # 6 against 10
         self.assertFalse(route.ug_open(dict(k, belt=2, ug=10)))  # 10 against 10: a tie, no
-        self.assertEqual(route.price_part(), ())                 # the defaults: the old keys
+        self.assertEqual(route.price_part(ctx=route.RouteCtx()), ())   # the defaults: the old keys
 
     def test_lines(self):
         self.assertEqual(route.price_lines({}), [])
@@ -67,17 +73,18 @@ class Prices(unittest.TestCase):
 
 class OpenGround(unittest.TestCase):
     def test_defaults_lay_belts(self):
-        counts, _cost, _succ = straight("0", {})
+        counts, problems, _succ = straight("0", {})
+        self.assertEqual(problems, [])
         self.assertEqual(counts["undergrounds"], 0)
 
     def test_dear_belts_tunnel(self):
-        counts, cost, _succ = straight("0", {"belt": 2.0, "ug_open": True})
+        counts, _problems, _succ = straight("0", {"belt": 2.0, "ug_open": True})
         self.assertGreaterEqual(counts["undergrounds"], 4, counts)  # two pairs or more
         self.assertLess(counts["belts"], 10, counts)
 
     def test_flag_off_no_tunnel(self):
         """A dear belt alone, without ug_open, still tunnels only under what stands."""
-        counts, _cost, _succ = straight("0", {"belt": 2.0})
+        counts, _problems, _succ = straight("0", {"belt": 2.0})
         self.assertEqual(counts["undergrounds"], 0)
 
     @unittest.skipUnless(steiner._native is not None, "fkroute not installed")
@@ -86,18 +93,6 @@ class OpenGround(unittest.TestCase):
             with self.subTest(costs=costs):
                 self.assertEqual(straight("1", costs), straight("0", costs))
 
-    @unittest.skipUnless(steiner._native is not None, "fkroute not installed")
-    def test_native_random_fields(self):
-        """test_native's random fields (obstacles, a foreign tunnel, taps) at belt=2 with open
-        tunnels: the native grow gives the Python tree."""
-        from tests.test_native import _case, _run
-        for seed in range(80):
-            grid, root, sinks = _case(seed)
-            if not sinks:
-                continue
-            with self.subTest(seed=seed), mock.patch.dict(steiner.COSTS, belt=2.0, ug_open=True):
-                self.assertEqual(_run("1", grid, root, sinks), _run("0", grid, root, sinks))
-
 
 class RouteLayout(unittest.TestCase):
     def test_dear_belts_more_tunnels(self):
@@ -105,7 +100,7 @@ class RouteLayout(unittest.TestCase):
         before = dict(steiner.COSTS), dict(lanesearch.COSTS)
         r0 = route.route_layout(flat, lay, CAT)
         r2 = route.route_layout(flat, lay, CAT, costs={"belt": 2})
-        self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)   # restored
+        self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)   # never written
         self.assertEqual(r2.failed, {}, r2.lines)
         rep = connect.connect(r2.layout, CAT, connect.endpoints(flat))
         self.assertEqual({x.status for x in rep.nets.values()}, {"connected"}, rep.lines())
@@ -124,7 +119,7 @@ class RouteLayout(unittest.TestCase):
 
     @unittest.skipUnless(steiner._native is not None, "fkroute not installed")
     def test_check_mode(self):
-        """FK_NATIVE=check: every kernel call (grow, lane search, hub) agrees with Python at
+        """FK_NATIVE=check: every kernel call (the lane leg, the walks) agrees with Python at
         belt=2 with open-ground tunnels."""
         flat, lay = build(BASE)
         with mock.patch.dict(os.environ, {"FK_NATIVE": "check"}):
@@ -133,8 +128,10 @@ class RouteLayout(unittest.TestCase):
 
     def test_redgreen_dear_belts(self):
         """games/redgreen at belt=2: every net routes and connects with fewer placements. Its
-        iron (one start, four ports in a row) is not reached over a trunk of open-ground tunnels
-        (no belt tile to split from), so it is laid again with tunnels under what stands only."""
+        iron (one start, four ports in a row) is one search like any net: a trunk of open-ground
+        tunnels, split to every port as at the default prices (4.0.17 laid it a second time with
+        tunnels under what stands only; that second search is gone)."""
+        import re
         from fkcore.elaborate import elaborate_file
         flat = elaborate_file(os.path.join(os.path.dirname(__file__), "..", "games", "redgreen",
                                            "main.fk"), CAT)
@@ -147,19 +144,39 @@ class RouteLayout(unittest.TestCase):
         placed = [sum(count(r, n) for n in ("transport-belt", "underground-belt", "splitter"))
                   for r in (r0, r2)]
         self.assertLess(placed[1], placed[0] * 0.8, placed)
-        self.assertTrue(any("tunnels under what stands only" in ln for ln in r2.lines), r2.lines)
+        self.assertFalse(any("under what stands only" in ln for ln in r2.lines), r2.lines)
 
-    def test_prices_block_restores(self):
+        def iron(r):
+            for ln in r.lines:
+                m = re.search(r"routed\s+iron: 1 -> 4, (\d+) belts, (\d+) underground ends, "
+                              r"(\d+) splitters", ln)
+                if m:
+                    return tuple(int(v) for v in m.groups())
+            self.fail(r.lines)
+        (b0, u0, s0), (b2, u2, s2) = iron(r0), iron(r2)
+        self.assertGreater(u2, u0)              # the trunk is tunnels over open ground
+        self.assertLess(b2 + u2, b0 + u0)       # and iron itself is fewer placements
+        self.assertEqual(s2, s0)                # branched to the same ports off that trunk
+        self.assertGreater(s2, 0)
+
+    def test_other_prices_are_a_copy(self):
+        # 5.0 step 7 (was ``_prices``, a with-block that set and restored the two COSTS dicts):
+        # ``RouteCtx.priced`` gives a context at other prices for both searches and leaves the
+        # caller's and the modules' defaults as they were
         before = dict(steiner.COSTS), dict(lanesearch.COSTS)
-        with route._prices(belt=5.0, ug_open=True):
-            self.assertEqual((steiner.COSTS["belt"], lanesearch.COSTS["ug_open"]), (5.0, True))
+        ctx = route.RouteCtx()
+        dear = ctx.priced(belt=5.0, ug_open=True, tap=3.0)
+        self.assertEqual((dear.costs["belt"], dear.lane_costs["ug_open"]), (5.0, True))
+        self.assertEqual(dear.lane_costs["hand"], 3.0)           # a driver's hand is a tap
+        self.assertEqual((ctx.costs, ctx.lane_costs), before)
         self.assertEqual((dict(steiner.COSTS), dict(lanesearch.COSTS)), before)
 
     def test_memo_key_has_prices(self):
         job = route.NetJob("n")
-        a = route._ground_key(CAT, job, [], (0, 0, 10, 10), set(), set(), (), whole=True)
-        with mock.patch.dict(steiner.COSTS, belt=2.0):
-            b = route._ground_key(CAT, job, [], (0, 0, 10, 10), set(), set(), (), whole=True)
+        ctx = route.RouteCtx()
+        a = route._ground_key(CAT, job, [], (0, 0, 10, 10), set(), set(), (), whole=True, ctx=ctx)
+        b = route._ground_key(CAT, job, [], (0, 0, 10, 10), set(), set(), (), whole=True,
+                              ctx=ctx.priced(belt=2.0))
         self.assertNotEqual(a, b)
 
     def test_step_option(self):

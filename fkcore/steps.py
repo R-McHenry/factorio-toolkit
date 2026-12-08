@@ -61,7 +61,8 @@ __all__ = ["StepError", "Module", "modules_of", "Netlist", "Sized", "AskRow", "A
            "Placement", "Laid", "Floorplan",
            "Checked", "Written", "elaborate",
            "size", "asks", "need_of", "judge", "Judged", "JudgeRow", "JudgeNet", "Verdict",
-           "JUDGE_CLASSES", "place", "route", "hands", "tier", "cover_power", "cover_robots",
+           "JUDGE_CLASSES", "place", "route", "route_unit", "route_net", "hands", "tier",
+           "cover_power", "cover_robots",
            "floorplan", "checks", "write_layout", "STEPS"]
 
 #: the steps of this module, in the order a default build runs them
@@ -2053,10 +2054,11 @@ def place(flats, modules, cat, previous=None, ground=None, allowed=()) -> Placem
 
 
 def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000, blocked=(),
-          hand=None, patch=None, ug=None, m2m=False, group_budget=None, group_max=None,
+          hand=None, patch=None, ug=None, group_budget=None,
           first=(), skip=(), memo=None, again=(), on_net=None, on_reach=None, seeds=None,
           retry="changed", pipe=None, store=None, keep=(), stale=None, regions=(),
-          pinned_hand=None, hand_size=None, costs=None, standing=None, manual=()):
+          pinned_hand=None, hand_size=None, costs=None, standing=None, manual=(),
+          ladders=None, asks=None, only=None):
     """One factory's nets routed: ``route.route_layout`` as it is, behind the step's name.
     -> ``route.Routed`` (``layout`` with the carriers added, ``routed``, ``failed`` {net: why},
     ``kept``, ``patched``, ``again``, ``maxflow``, ``memo``, ``compiled``, ``passthrough``,
@@ -2072,21 +2074,47 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
     - ``on_net`` / ``on_reach``: the caller's callbacks, which ``fkcore.flow`` uses to write
       each net's file under ``out/design`` the moment it lands and to read a hold the player
       set while the build runs. The step itself writes nothing.
-    - Module globals of ``fkcore.route`` are set for the call and put back on return (``_HANDS``,
-      ``_M2M``, ``_PINNED``, ``_HAND_SIZE``, ``_TAPS``, ``_NEED``, ``_HAND``, ``_ARMS``), and
-      ``route.PROGRESS`` is read: two calls must not interleave.
-    - The process's availability snapshot (``fkcore.avail``) and the environment (``FK_NATIVE``,
-      ``FK_NEGOTIATE``) are read.
-    - A failed net's group retry stops on ``time.monotonic()`` (``group_budget`` seconds), and
-      ``fluid_route`` has budgets of its own: the same inputs can give another result on a
-      slower machine (SPEC U4)."""
+    - ``route.PROGRESS`` (the progress line's callable) and its clock are module state: two
+      calls that interleave mix their progress lines, nothing else (the settings of a call are
+      one ``RouteCtx`` since router 5.0, no module global is set).
+    - The process's availability snapshot (``fkcore.avail``) and the environment (``FK_NATIVE``)
+      are read.
+    - (No clock decides a route since router 5.0, SPEC U4: a failed fluid net's passes in other
+      orders are counted in net searches, ``group_budget`` x ``fluid_route.SEARCHES_A_SECOND``
+      a failed net; the belt nets have no group retry.)
+
+    ``asks`` (SPEC A3): this factory's ask table (``asks``' result), which the router sizes
+    every end to; None: the router makes it with the same function. ``only`` (SPEC B9):
+    ``("unit", path)`` or ``("net", names)``, as ``route_unit`` and ``route_net`` pass it.
+
+    ``ladders`` {scope: ``rungs.Ladder``}: the effort ladder each net is routed under
+    (``rungs.resolve``); None is the default ladder (rung 1 only, SPEC P2). ``m2m`` and
+    ``group_max`` went with router 5.0 (the width rung; no group retry)."""
     return routemod.route_layout(
         flat, layout, cat, bounds=bounds, margin=margin, retries=retries, limit=limit,
-        blocked=blocked, hand=hand, patch=patch, ug=ug, m2m=m2m, group_budget=group_budget,
-        group_max=group_max, first=first, skip=skip, memo=memo, again=again, on_net=on_net,
+        blocked=blocked, hand=hand, patch=patch, ug=ug, group_budget=group_budget,
+        first=first, skip=skip, memo=memo, again=again, on_net=on_net,
         on_reach=on_reach, seeds=seeds, retry=retry, pipe=pipe, store=store, keep=keep,
         stale=stale, regions=regions, pinned_hand=pinned_hand, hand_size=hand_size, costs=costs,
-        standing=standing, manual=manual)
+        standing=standing, manual=manual, ladders=ladders, asks=asks, only=only)
+
+
+def route_unit(flat, layout, cat, unit, **settings):
+    """SPEC B9, the router for one unit: the nets of ``unit`` (a sealed module's path; "" the
+    nets outside every sealed module) that have no carriers in ``layout`` are routed as a whole
+    build routes them; every route that stands in ``layout`` is ground; every other net with
+    nothing laid is left (``Routed.left``). ``settings``: ``route``'s keywords. A whole
+    build's routes are this call for each unit of ``route.unit_order(flat, layout)`` in turn,
+    each on the layout the one before returned. -> ``route.Routed``."""
+    return route(flat, layout, cat, only=("unit", unit), **settings)
+
+
+def route_net(flat, layout, cat, net, **settings):
+    """SPEC B9, the router for one net (a name, or names and patterns) on the ground as it
+    stands in ``layout``. The nets of a unit routed together negotiate for their ground; a net
+    routed by this call takes the ground the others left, so a unit routed net by net is not
+    the unit routed whole. -> ``route.Routed``."""
+    return route(flat, layout, cat, only=("net", net), **settings)
 
 
 def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand=1,

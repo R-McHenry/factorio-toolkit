@@ -12,7 +12,7 @@ module GearRib size 16x10 {
   net g: g -> gear
 }
 
-feed = Chest<requester, item=iron-plate, rate=16> @(0, 20)
+feed = Chest<requester, item=iron-plate, rate=8> @(0, 20)
 bus  = Bus<belts=4, item=iron-plate>(in1: feed, r0: rib0.iron, r1: rib1.iron,
                                      r2: rib2.iron, r3: rib3.iron) @(10, 20)
 rib0 = GearRib @(2, 5)

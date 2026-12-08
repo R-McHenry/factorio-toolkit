@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
+from operator import sub as _sub
 
 from .lanes import INF
 
@@ -279,10 +280,12 @@ def _usable(lg, item, takes, gives):
     return out
 
 
-def _prepare(lg, order, item, takes, gives, sources, sinks):
+def _prepare(lg, order, item, takes, gives, sources, sinks, last=()):
     """An item's part of the graph, once per solve: its nodes in topological order (only what
     lies between its sources and the sinks that take it), and per node its inputs and its outputs
-    (the inserters picking from it first, then a splitter's preferred output, then the rest)."""
+    (the inserters picking from it first, then a splitter's preferred output, then the rest,
+    then the ways that lead only into a sink of ``last``: an overflow chest takes what the
+    others leave)."""
     usable = _usable(lg, item, takes, gives)
     keep = _reach(usable, sources) & _reach(usable, sinks, forward=False) | set(sources) | \
         set(sinks)
@@ -291,15 +294,68 @@ def _prepare(lg, order, item, takes, gives, sources, sinks):
         if (e.src, e.dst) in usable and e.src in keep and e.dst in keep:
             outs.setdefault(e.src, []).append(e)
             ins.setdefault(e.dst, []).append(e)
+    late = set(last)
+    if late:                                    # and the hands that drop into nothing else
+        late |= {v for v, rows in outs.items() if lg.nodes[v].kind == "inserter"
+                 and all(e.dst in late for e in rows)}
     split = {}
     for v, rows in outs.items():
+        spill = [e for e in rows if e.dst in late]
+        if len(spill) == len(rows):             # nothing else takes it here: no order to keep
+            spill = []
+        rows = [e for e in rows if e not in spill]
         taps = [e for e in rows if e.via == "pickup" and lg.nodes[v].kind != "machine"]
         first = [e for e in rows if e.first and e not in taps]
-        split[v] = (taps, first, [e for e in rows if e not in taps and e not in first])
+        split[v] = (taps, first, [e for e in rows if e not in taps and e not in first], spill)
     mine = [v for v in order if v in keep]
     pos = {v: i for i, v in enumerate(mine)}
     back = {(e.src, e.dst) for rows in outs.values() for e in rows if pos[e.dst] <= pos[e.src]}
-    return mine, ins, outs, split, back
+    return mine, ins, outs, split, back, {}             # {}: its walks (``_plan``), as asked
+
+
+def _plan(prep, prio):
+    """An item's part of the graph as one solve walks it (5.0: made once per item and ``prio``,
+    kept in the prep; the walk itself is ``_solve_item``'s): its edges numbered in the order a
+    forward pass offers on them, and per node, by those numbers, its inputs as the forward pass
+    adds them up (each with whether it offers last round's: below), the groups of them it
+    admits by rank (None: its own supply), its outputs group by group, its outputs as the
+    backward pass adds them up, and its inputs by rank.
+    -> (nodes, edge keys, rows)."""
+    order, ins, outs, split, back = prep[:5]
+    if not prio:
+        split = {v: (g[0], list(g[1]) + list(g[2]), g[3]) for v, g in split.items()}
+        if back:
+            ins = {v: [e for e in rows if (e.src, e.dst) not in back] for v, rows in ins.items()}
+            outs = {v: [e for e in rows if (e.src, e.dst) not in back]
+                    for v, rows in outs.items()}
+            split = {v: tuple([e for e in g if (e.src, e.dst) not in back] for g in groups)
+                     for v, groups in split.items()}
+    index, keys = {}, []
+    for v in order:
+        for group in split.get(v, ()):
+            for e in group:
+                index[(e.src, e.dst)] = len(keys)
+                keys.append((e.src, e.dst))
+    pos = {v: j for j, v in enumerate(order)}
+    rows = []
+    for j, v in enumerate(order):
+        ranks = {}
+        for e in ins.get(v, ()):
+            ranks.setdefault(e.rank, []).append(e)
+        # an input whose node comes later (the edge that closes a ring) offers what it did the
+        # round before
+        flat = tuple((index[(e.src, v)], pos[e.src] >= j) for r in ranks.values() for e in r)
+        late = dict(flat)
+        admit = tuple(None if rank is None else
+                      tuple((index[(e.src, v)], late[index[(e.src, v)]]) for e in ranks[rank])
+                      for _key, rank in sorted([(-1, None)] + [(rank, rank) for rank in ranks],
+                                               key=lambda g: g[0]))
+        groups = tuple(tuple(index[(e.src, e.dst)] for e in group)
+                       for group in split.get(v, ()) if group)
+        out = tuple(index[(e.src, e.dst)] for e in outs.get(v, ()))
+        by_rank = tuple(tuple(index[(e.src, v)] for e in ranks[rank]) for rank in sorted(ranks))
+        rows.append((j, flat, admit, groups, out, by_rank))
+    return order, keys, rows
 
 
 def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, state=None):
@@ -307,78 +363,121 @@ def _solve_item(prep, sup, dem, cap, ecap, rounds, tol, prio=True, start=None, s
     rounds, residual). ``start``: the (offers, acceptances) another solve of this item ended
     on, to begin from (2.1.27: the machine coupling solves every item again each outer round,
     from little changed); it runs two rounds at least, so a start that already fits the old
-    supply and demand cannot stop it at once. ``state``: a dict that gets the ones this ends on.
+    supply and demand cannot stop it at once. ``state``: a dict that gets the ones this ends on
+    (lists by ``_plan``'s numbers: only a solve of the same prep and ``prio`` can start from
+    them).
     Without ``prio`` a splitter's preferred output is one of its two again:
     the required flows (no capacities) spread evenly, since a priority only decides where items
     go when the preferred side is full (Rory's bus staircases would heap a whole load on its far
     belt, and that belt would read as binding while the others stand empty). Nor do the required
     flows go round a ring (``back``: the edges that close one): with no capacity, what goes round
-    would come back as more every round and never settle (2.0.73, live 10-30)."""
-    order, ins, outs, split, back = prep
-    if not prio:
-        split = {v: (g[0], list(g[1]) + list(g[2])) for v, g in split.items()}
-        if back:
-            ins = {v: [e for e in rows if (e.src, e.dst) not in back] for v, rows in ins.items()}
-            outs = {v: [e for e in rows if (e.src, e.dst) not in back]
-                    for v, rows in outs.items()}
-            split = {v: tuple([e for e in g if (e.src, e.dst) not in back] for g in groups)
-                     for v, groups in split.items()}
+    would come back as more every round and never settle (2.0.73, live 10-30).
+
+    5.0: the walk runs over ``_plan``'s rows (who feeds whom, by rank, is the same every round
+    and every solve of the item; the machine coupling solved a mall's 18 items 120 times and
+    built those groups anew for every node of every round). The sums are added in the order
+    they were, so the flows are the same to the last bit."""
+    plans = prep[5]
+    if prio not in plans:
+        plans[prio] = _plan(prep, prio)
+    order, keys, rows = plans[prio]
+    n, m = len(order), len(keys)
+    sups = [sup.get(v, 0.0) for v in order]
+    dems = [dem.get(v, 0.0) for v in order]
+    caps = [cap.get(v, INF) for v in order] if cap else [INF] * n
+    ecaps = [ecap.get(k, INF) for k in keys] if ecap else [INF] * m
     warm = start is not None
     if warm:
-        offer, acc, accept = dict(start[0]), dict(start[1]), dict(start[2])
+        offer, acc, accept = start[0], list(start[1]), list(start[2])
     else:
-        acc, accept, offer = {}, {}, {}
+        offer, acc, accept = [0.0] * m, [INF] * m, [INF] * n
     residual, done = INF, 0
-    got = eat = left = {}
+    got = eat = left = ()
+    back_rows = rows[::-1]
     for done in range(1, rounds + 1):
-        new, got, eat, left = {}, {}, {}, {}
-        for v in order:
-            mine_in = ins.get(v, ())
-            s = sup.get(v, 0.0)
-            rows = {}
-            for e in mine_in:
-                o = new.get((e.src, v), offer.get((e.src, v), 0.0))
-                rows.setdefault(e.rank, []).append(((e.src, v), o))
-            total = s + sum(o for r in rows.values() for _k, o in r)
-            limit = min(cap.get(v, INF), accept.get(v, INF))
-            take = min(total, limit)
-            adm = _admit(take, [(-1, [("supply", s)])] + list(rows.items()))
-            g = sum(adm.values())
-            got[v] = g
-            e_ = min(g, dem.get(v, 0.0))
-            eat[v] = e_
+        new, got, eat, left = [0.0] * m, [0.0] * n, [0.0] * n, [0.0] * n
+        for j, flat, admit, groups, _out, _by_rank in rows:
+            s = sups[j]
+            total = 0
+            for i, late in flat:
+                total += offer[i] if late else new[i]
+            total = s + total
+            room = min(caps[j], accept[j])
+            room = min(total, room)
+            g, mine = 0, 0.0
+            for group in admit:                 # by rank, evenly within one (``_admit``)
+                if group is None:
+                    if s <= room + EPS:
+                        mine = s
+                        room = max(0.0, room - s)
+                    else:
+                        mine = _fill(room, [s])[0]
+                        room = 0.0
+                    g += mine
+                elif len(group) == 1:
+                    i, late = group[0]
+                    o = offer[i] if late else new[i]
+                    if o <= room + EPS:
+                        g += o
+                        room = max(0.0, room - o)
+                    else:
+                        g += 0.0 if room <= EPS else min(o, room)
+                        room = 0.0
+                else:
+                    offers = [offer[i] if late else new[i] for i, late in group]
+                    whole = sum(offers)
+                    if whole <= room + EPS:
+                        for o in offers:
+                            g += o
+                        room = max(0.0, room - whole)
+                    else:
+                        for a in _fill(room, offers):
+                            g += a
+                        room = 0.0
+            got[j] = g
+            e_ = min(g, dems[j])
+            eat[j] = e_
             rest = g - e_
             placed = 0.0
-            for group in split.get(v, ((), ())):
-                caps_ = [min(acc.get((e.src, e.dst), INF), ecap.get((e.src, e.dst), INF))
-                         for e in group]
-                for e, a in zip(group, _fill(rest - placed, caps_)):
-                    new[(e.src, e.dst)] = a
+            for group in groups:
+                if len(group) == 1:
+                    i = group[0]
+                    amount = rest - placed
+                    a = 0.0 if amount <= EPS else min(min(acc[i], ecaps[i]), amount)
+                    new[i] = a
                     placed += a
-            left[v] = min(adm.get("supply", 0.0), placed)
+                else:
+                    for i, a in zip(group, _fill(rest - placed,
+                                                 [min(acc[i], ecaps[i]) for i in group])):
+                        new[i] = a
+                        placed += a
+            left[j] = min(mine, placed)
         # backward: what each node accepts, and what it admits from each input
-        for v in reversed(order):
-            out_acc = sum(acc.get((e.src, e.dst), INF) for e in outs.get(v, ()))
-            accept[v] = min(cap.get(v, INF), dem.get(v, 0.0) + out_acc)
-            rows = {}
-            for e in ins.get(v, ()):
-                rows.setdefault(e.rank, []).append(e)
-            avail = max(0.0, accept[v] - sup.get(v, 0.0))
-            for rank in sorted(rows):
-                group = rows[rank]
-                offers = [new.get((e.src, v), 0.0) for e in group]
-                for i, e in enumerate(group):
-                    acc[(e.src, v)] = min(_share(avail, offers[:i] + offers[i + 1:]),
-                                          ecap.get((e.src, v), INF))
-                avail = max(0.0, avail - sum(offers))
-        residual = max((abs(new.get(k, 0.0) - offer.get(k, 0.0)) for k in set(new) | set(offer)),
-                       default=0.0)
+        for j, _flat, _admit_, _groups, out, by_rank in back_rows:
+            out_acc = 0
+            for i in out:
+                out_acc += acc[i]
+            a = min(caps[j], dems[j] + out_acc)
+            accept[j] = a
+            avail = max(0.0, a - sups[j])
+            for group in by_rank:
+                if len(group) == 1:
+                    i = group[0]
+                    acc[i] = min(0.0 if avail <= EPS else avail, ecaps[i])
+                    avail = max(0.0, avail - new[i])
+                else:
+                    offers = [new[i] for i in group]
+                    for at, i in enumerate(group):
+                        acc[i] = min(_share(avail, offers[:at] + offers[at + 1:]), ecaps[i])
+                    avail = max(0.0, avail - sum(offers))
+        residual = max(map(abs, map(_sub, new, offer)), default=0.0)
         offer = new
         if residual < tol and (done > 1 or not warm):
             break
     if state is not None:
         state["end"] = (offer, acc, accept)
-    return got, offer, eat, left, done, residual
+    return (dict(zip(order, got)), dict(zip(keys, offer)), dict(zip(order, eat)),
+            dict(zip(order, left)), done, residual)
 
 
 # -- the solve ------------------------------------------------------------------------------------
@@ -405,9 +504,14 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
     worst, most = 0.0, 0
     for item, prep in preps.items():
         sup = {v: min(t[item], BIG) for v, t in supply.items() if item in t and t[item] > EPS}
-        dem = {v: t[item] for v, t in demand.items() if item in t and t[item] > EPS}
         if not sup:
             continue
+        # a sink nothing of the item can reach gets none of it whatever it asks, so its ask is
+        # no input of the solve (5.0: a machine no net feeds lowers its ask every outer round,
+        # and each round solved the item again for the same flows)
+        fed = prep[1]
+        dem = {v: t[item] for v, t in demand.items() if item in t and t[item] > EPS
+               and (v in fed or v in sup)}
         cap, ecap = {}, {}
         if caps_on:
             cap = {v: lg.nodes[v].cap * shares.get(v, {}).get(item, 1.0) for v in prep[0]
@@ -444,10 +548,17 @@ def _solve_all(lg, preps, supply, demand, caps_on, shares, rounds, tol, memo=Non
 
 
 def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, outer=80,
-          outer_tol=1e-4, budget=None):
+          outer_tol=1e-4, budget=None, required_only=False, last=None):
     """Flows over ``lg`` (``fkcore.lanes.LaneGraph``). ``supply`` / ``demand``: {node id: {item:
     items/s}} (a demand of INF takes everything); ``machines``: {node id: Machine}, whose needs
-    and products join the demand and supply at their utilization. -> Result."""
+    and products join the demand and supply at their utilization. -> Result.
+    ``required_only`` (5.0, no machines): only ``required`` and ``required_edge`` are wanted
+    (the flows with no capacities), so the solve with capacities is not made; the Result's
+    other flows are then the required ones.
+    ``last``: {(sink node id, item)} that take what the others leave (an overflow chest:
+    ``routed.overflow``): where a belt or a machine's output parts, the way that leads only
+    into such a sink is offered what the other ways did not accept. In the game the hand into
+    the chest picks first, until the chest is full; over time it holds what the others left."""
     supply = {v: dict(t) for v, t in (supply or {}).items()}
     demand = {v: dict(t) for v, t in (demand or {}).items()}
     machines = dict(machines or {})
@@ -464,7 +575,8 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
     for v, items in takes.items():
         for item in items:
             sinks.setdefault(item, []).append(v)
-    preps = {item: _prepare(lg, order, item, takes, gives, sources[item], sinks.get(item, []))
+    preps = {item: _prepare(lg, order, item, takes, gives, sources[item], sinks.get(item, []),
+                            [v for v, i in last or () if i == item])
              for item in sorted(sources)}
     # One grant per endpoint of a machine, as in V1's rate model: it asks for an input as fast as
     # everything else (its other inputs, its outputs) lets it run, and offers a product as fast
@@ -506,6 +618,10 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
                 sup.setdefault(m, {})[item] = sup.get(m, {}).get(item, 0.0) + offered[(m, item)]
         req, req_edge, _a, _l, n0, _r = _solve_all(lg, preps, sup, dem, False, {}, rounds, tol,
                                                    memo)
+        if required_only and not machines:
+            flow, edge, ate, left, n, res = req, req_edge, _a, _l, n0, _r
+            most = n0
+            break
         shares = _shares(lg, order, req, req_edge, sup, dem)
         flow, edge, ate, left, n, res = _solve_all(lg, preps, sup, dem, True, shares, rounds, tol,
                                                    memo)

@@ -5,6 +5,7 @@
     python tools/router_tests.py --full [--jobs N]       # a process per module, in parallel
     python tools/router_tests.py --one-process           # every module in one process (state leaks)
     python tools/router_tests.py --time                  # re-time every test; rewrite the table
+    python tools/router_tests.py --retime MODULE ...     # re-time these modules into the table
 
 Every mode takes ``--budget SECONDS``: a mode whose estimate (from the timing table) is over it
 is refused, with the modes that fit; a run that goes over is killed and what did not finish is
@@ -15,7 +16,16 @@ seconds and status from one one-process run, each class's set-up seconds, each m
 and the engine paths each test touched (``tools/route_engines.py``'s hooks: engine and outcome
 of every try, and the engine that laid each net). ``--time`` also picks the smoke set, runs it
 once cold, and runs ``--full`` once (``--calibrate`` alone) to measure how much slower a module
-runs beside the others.
+runs beside the others. ``--retime MODULE ...`` times only those modules (one process each,
+one at a time, the same hooks) and puts their rows in the table in place of the old ones: the
+seconds for a module whose tests moved, without the whole suite.
+
+**A table behind the tests.** The table is a measurement and the tests move on. A test the
+table names that is gone is left out and named in a note (``gone``), not failed. A test the
+module's file defines that the table has no seconds for (``untimed``, read from the source)
+runs in its module's job (the last chunk of a split module) and is estimated at its module's
+mean seconds a test, so the job's timeout has room for it. A job killed at its timeout says
+which tests it had finished.
 
 **Smoke** is fixed in the table: the cheapest tests that together touch every engine path the
 suite touches (greedy, seconds per new path), then the cheapest test of each module not yet in
@@ -53,8 +63,11 @@ module crashed or timed out, 2 refused by the budget, 3 killed over the budget, 
 from __future__ import annotations
 
 import argparse
+import ast
 import collections
 import fnmatch
+import functools
+import importlib
 import json
 import os
 import re
@@ -72,15 +85,22 @@ WIN = sys.platform == "win32"
 NO_WINDOW = 0x08000000 if WIN else 0          # CREATE_NO_WINDOW
 
 # The router test modules (notes-50-step2: the one-process set, plus the rest of test_route*,
-# test_lane* and test_steiner_split_tap).
+# test_lane*).
 ROUTER_GLOBS = ["test_route*", "test_router_*", "test_lane*", "test_m2m", "test_pair*",
                 "test_ribbons", "test_stacks", "test_smelter_array", "test_net_contract",
                 "test_native", "test_compile_once", "test_direct_share", "test_burner_row",
                 "test_routed", "test_carry", "test_hand*", "test_steiner*", "test_port_pairs",
                 "test_stack*", "test_split_lanes", "test_bob_inserters", "test_circuit_stack",
-                "test_template_frames", "test_state_leaks", "test_patch_ends"]
+                "test_template_frames", "test_state_leaks", "test_patch_ends",
+                "test_sink_side", "test_driver_side", "test_drill_cells", "test_unitroute",
+                "test_unit_hosts", "test_flowcut", "test_ladder",
+                "test_ladder_words",
+                # (review 12-07: modules that route and judge, which went red with the 5.0
+                # branch while the suite was green: balancer nets, circuits on routed hands)
+                "test_balance", "test_circuits"]
 
-# Modules with a test that races the router's wall-clock budgets (``GROUP_BUDGET``). They start
+# Modules with a test that raced the router's wall-clock budgets (``GROUP_BUDGET``, gone with
+# W10's group try; not measured again since). They start
 # early beside at most QUIET_COMPANY other jobs, and nothing else starts until they finish:
 # test_redgreen_dear_belts failed in 1 of 1 --full runs with 17 modules beside it, 1 of 4 with
 # 2, 1 of 2 alone; it costs nothing measurable, so it stays.
@@ -90,18 +110,20 @@ QUIET_COMPANY = 2
 # test_redgreen_dear_belts gave [367, 299] against < 293.6 in 1 of 4 one-process runs and in a
 # --full where it ran alone, under outside load on the laptop (2026-12-07).
 FLAKY = {"tests.test_route_cost.RouteLayout.test_redgreen_dear_belts":
-         "races GROUP_BUDGET; fails ~1 in 4 runs anywhere under load"}
+         "raced GROUP_BUDGET (gone in W10, not measured since); failed ~1 in 4 runs under load"}
 
 # --full and --changed: a module over SPLIT seconds runs as chunks of about CHUNK seconds (a
 # class, or a class's tests, each chunk paying its classes' set-up).
 SPLIT = 20.0
 CHUNK = 15.0
+# the child writes what it has so far at most this often (seconds), and after every module
+FLUSH_EVERY = 2.0
 # smoke: the cheapest test of a module joins only if it costs at most this (set-up included)
 MODULE_PICK = 1.0
 
 # Engine paths (route_engines' engine names) -> the area of the router that lays them.
 ENGINE_AREA = [("lane search", "lanesearch"), ("direct", "lanesearch"), ("steiner", "steiner"),
-               ("pairs lanes", "pairs"), ("m2m", "m2m"), ("ribbon", "ribbons"),
+               ("m2m", "m2m"), ("ribbon", "ribbons"),
                ("seeded", "compile"), ("no search", "compile"), ("patch", "patch")]
 
 # A changed file -> areas. "route" is every module that routes at all.
@@ -113,6 +135,8 @@ FILE_AREAS = {
     "fkcore/maxflow.py": ["m2m"],
     "native/*": ["lanesearch", "steiner"],
     "fkcore/pairs.py": ["pairs"],
+    "fkcore/lanejob.py": ["lanesearch", "pairs"],
+    "fkcore/unitroute.py": ["route", "compile"],
     "fkcore/m2m.py": ["m2m"],
     "fkcore/ribbons.py": ["ribbons"],
     "fkcore/compiled.py": ["compile"],
@@ -120,37 +144,45 @@ FILE_AREAS = {
     "fkcore/arms.py": ["handopts", "lanesearch"],
     "fkcore/route.py": ["route"],
     "fkcore/routed.py": ["judge"],
+    "fkcore/flowcut.py": ["judge"],
     "fkcore/throughput.py": ["judge"],
     "fkcore/connect.py": ["judge"],
     "fkcore/flow.py": ["flow"],
     "fkcore/design.py": ["flow"],
+    "fkcore/rungs.py": ["flow"],
     "tools/hourglass.py": ["m2m"],
     "tools/route_engines.py": [], "tools/route_bench.py": [], "tools/shortfall.py": [],
+    "tools/route_orders.py": ["compile"],
+    "tools/route_done.py": [],
     "tools/router_tests.py": [], "tools/router_test_times.json": [],
 }
 
 # route.py's sections (its ``# -- title --`` lines) -> areas; lines before the first and in a
 # section not named here map to "route". A change given by --files (no lines) is "route".
 ROUTE_SECTIONS = [("the ground", "ground"), ("promotion", "promote"), ("trees", "steiner"),
-                  ("the hub", "steiner"), ("one net on both lanes", "pairs"),
+                  ("one net on both lanes", "pairs"),
                   ("the judge", "judge"), ("patching", "patch")]
 
 # An area's own unit tests, run whatever the table says they touch.
 AREA_MODULES = {
     "lanesearch": ["test_lane_state", "test_lane_reroute", "test_lanephys", "test_native",
-                   "test_route_cost", "test_steiner_split_tap", "test_handopts"],
-    "steiner": ["test_native", "test_steiner_split_tap", "test_route_cost", "test_lane_state"],
-    "pairs": ["test_lanes_pairs", "test_pair_leak", "test_pair_ports"],
+                   "test_route_cost", "test_handopts",
+                   "test_sink_side", "test_driver_side", "test_drill_cells", "test_carry"],
+    "steiner": ["test_native", "test_route_cost", "test_lane_state"],
+    "pairs": ["test_lanes_pairs", "test_pair_leak", "test_pair_ports", "test_lanejob"],
     "m2m": ["test_m2m"],
     "ribbons": ["test_ribbons"],
-    "compile": ["test_compile_once", "test_route_units"],
-    "patch": ["test_route_guard", "test_router_keep", "test_route_keep_2074"],
-    "handopts": ["test_handopts"],
-    "ground": ["test_route_ground", "test_route_guard", "test_route_cost"],
+    "compile": ["test_compile_once", "test_route_units", "test_unitroute", "test_unit_hosts",
+                "test_route_orders"],
+    "patch": ["test_route_guard", "test_router_keep", "test_route_keep_2074",
+              "test_lane_growth_kinds", "test_lane_growth"],
+    "handopts": ["test_handopts", "test_sink_side"],
+    "ground": ["test_route_guard", "test_route_cost"],
     "promote": ["test_route_promote", "test_route_guard"],
-    "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace"],
+    "judge": ["test_routed", "test_carry", "test_lanes_check", "test_lane_trace",
+              "test_flowcut", "test_ladder"],
     "flow": ["test_router_keep", "test_route_keep_2074", "test_lane_growth", "test_pair_leak",
-             "test_net_contract", "test_direct_share", "test_burner_row"],
+             "test_net_contract", "test_direct_share", "test_burner_row", "test_ladder_words"],
 }
 
 
@@ -183,7 +215,7 @@ def child(a):
         hooks = route_engines.hooked(rec)
         hooks.__enter__()
 
-    state = {"last": time.perf_counter(), "cls": None, "t0": 0.0}
+    state = {"last": time.perf_counter(), "cls": None, "t0": 0.0, "flushed": t_start}
     tests = out["tests"]
 
     class Result(unittest.TestResult):
@@ -205,6 +237,9 @@ def child(a):
             if tid in tests:
                 tests[tid]["secs"] = round(now - state["t0"], 3)
             state["last"] = now
+            if now - state["flushed"] > FLUSH_EVERY:     # a job killed at its timeout still
+                state["flushed"] = now                   # says which tests it finished
+                _flush(a.out, out, t_start)
 
         def _put(self, test, status, err=None):
             tid = test.id()
@@ -254,12 +289,22 @@ def child(a):
             t0 = time.perf_counter()
             try:
                 if ids:
+                    # A test the table names may be gone since. The loader does not raise for
+                    # a name it cannot find: it hands back a _FailedTest that fails when run.
+                    # So the module is imported here (a module that does not import is the
+                    # <load> error below), and a name that then does not load is "gone".
+                    importlib.import_module("tests." + mod)
                     suite = unittest.TestSuite()
-                    for tid in ids:              # a test the table names may be gone since
+                    for tid in ids:
                         try:
-                            suite.addTest(loader.loadTestsFromName(tid))
+                            one = loader.loadTestsFromName(tid)
                         except AttributeError:
+                            one = None
+                        if one is None or any(isinstance(t, unittest.loader._FailedTest)
+                                              for t in _flat(one)):
                             out.setdefault("gone", []).append(tid)
+                        else:
+                            suite.addTest(one)
                 else:
                     suite = loader.loadTestsFromName("tests." + mod)
                     if a.skip:
@@ -459,8 +504,56 @@ def lpt(times, n):
     return max(loads) if times else 0.0
 
 
+@functools.lru_cache(maxsize=None)
+def file_tests(mod):
+    """The test ids a module's file defines, read from the source without importing it: the
+    classes at the top of the file, their ``test*`` methods and those of their bases in the
+    same file. (A class with no base, a mixin, is not a test class.) An estimate's input, not
+    the loader: what runs is what unittest loads."""
+    try:
+        with open(os.path.join(ROOT, "tests", mod + ".py"), encoding="utf-8") as f:
+            tree = ast.parse(f.read())
+    except (OSError, SyntaxError, ValueError):
+        return frozenset()
+    classes = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
+
+    def base_names(c):
+        return [b.id if isinstance(b, ast.Name) else getattr(b, "attr", "") for b in c.bases]
+
+    def methods(c, seen=()):
+        out = {n.name for n in c.body
+               if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+               and n.name.startswith("test")}
+        for b in base_names(c):
+            if b in classes and b not in seen:
+                out |= methods(classes[b], seen + (c.name,))
+        return out
+
+    def is_case(c, seen=()):
+        return any(b == "TestCase" or (b in classes and b not in seen
+                                       and is_case(classes[b], seen + (c.name,)))
+                   for b in base_names(c))
+
+    return frozenset(f"tests.{mod}.{c.name}.{m}" for c in classes.values() if is_case(c)
+                     for m in methods(c))
+
+
+def untimed(table, mod):
+    """The tests the module's file defines that the table has no seconds for."""
+    return sorted(t for t in file_tests(mod) if t not in table["tests"])
+
+
+def untimed_secs(table, mod):
+    """Seconds for a module's untimed tests: its mean seconds a test (set-up in), each. 0 for a
+    module the table does not know: that one is 30 s whole already."""
+    row = table["modules"].get(mod)
+    if not row:
+        return 0.0
+    return len(untimed(table, mod)) * row["secs"] / max(1, row.get("tests", 1))
+
+
 def module_secs(table, mod, parallel=True):
-    t = table["modules"].get(mod, {}).get("secs", 30.0)
+    t = table["modules"].get(mod, {}).get("secs", 30.0) + untimed_secs(table, mod)
     return t * (table.get("parallel_slowdown", 1.0) if parallel else 1.0) + table["startup"]
 
 
@@ -473,14 +566,15 @@ def est_full(table, mods, n):
         if m in QUIET:
             continue
         parts = chunks(table, m)
-        times += [cost_of(table, ids) for ids in parts] if parts else \
+        times += chunk_costs(table, m, parts) if parts else \
             [module_secs(table, m, parallel=False)]
     raw = lpt(times, n)
     return raw * table.get("full_factor", table.get("parallel_slowdown", 1.0)) + quiet
 
 
 def est_one(table, mods):
-    return table["startup"] + sum(table["modules"].get(m, {}).get("secs", 30.0) for m in mods)
+    return table["startup"] + sum(table["modules"].get(m, {}).get("secs", 30.0)
+                                  + untimed_secs(table, m) for m in mods)
 
 
 def pick_smoke(table, target=SMOKE_TARGET, echo=print):
@@ -733,9 +827,11 @@ def chunks(table, mod):
     for t in order:
         by_cls.setdefault(table["tests"][t]["cls"], []).append(t)
     units = []
-    for _c, ids in by_cls.items():
+    for c, ids in by_cls.items():
         whole = cost_of(table, ids) - table["startup"]
-        if whole <= CHUNK:
+        # a class that is mostly set-up stays whole: each chunk of it would pay the set-up
+        # again (test_route's Spm10Test: 39 s of set-up, 0.2 s of tests)
+        if whole <= CHUNK or 2 * table["classes"].get(c, 0.0) > whole:
             units.append((whole, ids))
         else:
             units += [(cost_of(table, [t]) - table["startup"], [t]) for t in ids]
@@ -755,7 +851,18 @@ def chunks(table, mod):
         bins[1][1] += bins[0][1]
         bins.pop(0)
     rank = {t: i for i, t in enumerate(order)}
-    return [sorted(b[1], key=rank.get) for b in bins if b[1]]
+    parts = [sorted(b[1], key=rank.get) for b in bins if b[1]]
+    parts.sort(key=lambda ids: -cost_of(table, ids))
+    return parts
+
+
+def chunk_costs(table, mod, parts):
+    """One-process seconds of each chunk. The last one is run as the module less the others,
+    so the module's untimed tests are its."""
+    costs = [cost_of(table, ids) for ids in parts]
+    if costs:
+        costs[-1] += untimed_secs(table, mod)
+    return costs
 
 
 def module_jobs(table, mods, slack=3.0):
@@ -766,9 +873,9 @@ def module_jobs(table, mods, slack=3.0):
             e = module_secs(table, m)
             jobs.append(Job(m, ["--modules", m], timeout=slack * e + 10, est=e))
             continue
-        parts.sort(key=lambda ids: -cost_of(table, ids))
+        costs = chunk_costs(table, m, parts)
         for i, ids in enumerate(parts, 1):
-            e = cost_of(table, ids) * table.get("parallel_slowdown", 1.0)
+            e = costs[i - 1] * table.get("parallel_slowdown", 1.0)
             if i < len(parts):
                 args = ["--tests", *ids]
             else:                     # the last chunk: the module less the other chunks' tests,
@@ -797,6 +904,12 @@ def summary(jobs, wall, est, killed, echo=print, table=None, compare=True):
     for j in jobs:
         if j.name in unfinished:
             echo(f"  NOT FINISHED {j.name}: {j.how}")
+    gone = sorted({t for j in jobs for t in (j.result or {}).get("gone", [])})
+    if gone:
+        echo(f"  note: {len(gone)} tests the table names are gone (left out; --time or"
+             f" --retime {' '.join(sorted({t.split('.')[1] for t in gone}))} drops them):")
+        for t in gone[:30]:
+            echo(f"    gone {t}")
     if compare and table:
         ref = {t: v["status"] for t, v in table["tests"].items()}
         diff = [t for t in st if t in ref and (st[t] in PASS) != (ref[t] in PASS)]
@@ -902,6 +1015,71 @@ def run_mode(mode, table, mods, a, echo=print):
     return summary(jobs, wall, est, killed, echo=echo, table=table)
 
 
+def table_rows(r):
+    """The table's test and module rows from a child's result (run with ``--paths``)."""
+    tests = {}
+    for t, v in r["tests"].items():
+        parts = t.split(".")
+        tests[t] = {"secs": v["secs"], "status": v["status"], "module": parts[1],
+                    "cls": ".".join(parts[:-1]) if len(parts) > 3 else ".".join(parts),
+                    "paths": sorted(r["paths"].get(t, []))}
+    modules = {}
+    for m, s in r["modules"].items():
+        mt = [v for v in tests.values() if v["module"] == m]
+        modules[m] = {"secs": s, "tests": len(mt), "load": r["loads"].get(m, 0.0),
+                      "routes": any(v["paths"] for v in mt)}
+    return tests, modules
+
+
+def do_retime(a, mods, table, echo=print):
+    """Re-time the named modules, a process each and one at a time (the table's seconds are
+    one-process seconds), and put their rows in the table in place of the old ones. The smoke
+    set loses the tests that are gone and is otherwise as it was; the calibration stays."""
+    unknown = [m for m in a.retime if m not in mods]
+    if unknown:
+        echo(f"not router test modules: {' '.join(unknown)}")
+        return 1
+    busy = others()
+    if busy:
+        echo("note: " + "; ".join(busy_text(d) for d in busy) + " (times will be longer)")
+    jobs = [Job(m, ["--paths", "--modules", m], timeout=None,
+                est=module_secs(table, m, parallel=False)) for m in a.retime]
+    t0 = time.perf_counter()
+    jobs, killed = run_jobs(jobs, 1, t0 + a.budget if a.budget else None, echo=echo)
+    done = []
+    for j in jobs:
+        m = j.name
+        r = j.result or {}
+        if j.how != "done" or m not in r.get("modules", {}):
+            echo(f"  {m}: not re-timed ({j.how}); its rows stay as they were")
+            continue
+        tests, modules = table_rows(r)
+        old = {t for t, v in table["tests"].items() if v["module"] == m}
+        for t in old:
+            del table["tests"][t]
+        for c in [c for c in table["classes"] if c.startswith(f"tests.{m}.")]:
+            del table["classes"][c]
+        table["tests"].update(tests)
+        table["classes"].update(r["classes"])
+        was = table["modules"].get(m, {}).get("secs")
+        table["modules"][m] = modules[m]
+        table.setdefault("retimed", {})[m] = time.strftime("%Y-%m-%d %H:%M")
+        gone = sorted(old - set(tests))
+        bad = sum(1 for v in tests.values() if v["status"] not in PASS)
+        echo(f"  {m}: {len(tests)} tests ({len(set(tests) - old)} new, {len(gone)} gone"
+             + (f", {bad} failing" if bad else "") + f"), {modules[m]['secs']:.1f}s"
+             + (f" (was {was:.1f}s)" if was is not None else " (not in the table before)"))
+        done.append(m)
+    if done:
+        for key in ("smoke", "full_differs"):
+            table[key] = [t for t in table.get(key, [])
+                          if t.split(".")[1] not in done or t in table["tests"]]
+        table["count"] = len(table["tests"])
+        write_table(table)
+        echo(f"wrote {TABLE}: {len(done)} modules re-timed, {table['count']} tests")
+    return 3 if killed else (0 if len(done) == len(jobs) else 1)
+
+
 def do_time(a, mods, echo=print):
     """Re-time every router test in one process (with the engine hooks), then --full once."""
     if not wait_turn(a.if_busy, echo):
@@ -918,17 +1096,7 @@ def do_time(a, mods, echo=print):
         if not r.get("tests"):
             echo(f"timing run failed: {job.how}; log {job.log}")
             return 1
-        tests = {}
-        for t, v in r["tests"].items():
-            parts = t.split(".")
-            tests[t] = {"secs": v["secs"], "status": v["status"], "module": parts[1],
-                        "cls": ".".join(parts[:-1]) if len(parts) > 3 else ".".join(parts),
-                        "paths": sorted(r["paths"].get(t, []))}
-        modules = {}
-        for m, s in r["modules"].items():
-            mt = [v for v in tests.values() if v["module"] == m]
-            modules[m] = {"secs": s, "tests": len(mt), "load": r["loads"].get(m, 0.0),
-                          "routes": any(v["paths"] for v in mt)}
+        tests, modules = table_rows(r)
         table = {"timed_at": time.strftime("%Y-%m-%d %H:%M"), "count": len(tests),
                  "startup": round(startup, 2), "one_process_secs": round(job.secs, 1),
                  "parallel_slowdown": 2.0, "jobs": a.jobs,
@@ -1000,6 +1168,8 @@ def main(argv=None):
     g.add_argument("--full", action="store_true")
     g.add_argument("--one-process", action="store_true")
     g.add_argument("--time", action="store_true")
+    g.add_argument("--retime", nargs="+", metavar="MODULE",
+                   help="re-time these modules (test_route ...) into the table")
     g.add_argument("--calibrate", action="store_true",
                    help="re-run only --time's --full calibration against the table")
     g.add_argument("--slowest", action="store_true", help="print the table's slowest tests")
@@ -1030,9 +1200,17 @@ def main(argv=None):
         if not wait_turn(a.if_busy):
             return 4
         return calibrate(a, mods, table)
+    if a.retime:
+        return do_retime(a, mods, table)
     new = [m for m in mods if m not in table["modules"]]
     if new:
         print(f"note: {len(new)} modules not in the table (est 30s each): {' '.join(new)}")
+    late = {m: len(untimed(table, m)) for m in mods if m in table["modules"]}
+    late = {m: k for m, k in late.items() if k}
+    if late:
+        print(f"note: {sum(late.values())} tests in {len(late)} modules have no seconds in the"
+              " table (est at their module's mean): "
+              + " ".join(f"{m}+{k}" for m, k in sorted(late.items())))
     if a.slowest:
         slowest(table)
         return 0

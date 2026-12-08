@@ -16,13 +16,13 @@
    "checks": 4,
    "machines": 28,
    "nets": 20,
-   "sha256": "6c0f1f36d363e36db5895ebb9e9b477d2fda6bb7165a172ae586db44cd726f4f"
+   "sha256": "31c9c41667a179b3cd79710efbd2416d93c448957e736960cdea2135816e8dc4"
   },
   "agent/docs/examples/early-mall.fk": {
    "checks": 1,
    "machines": 44,
    "nets": 30,
-   "sha256": "0dc62a346fb56b5e73979f1b969ee80d7058ac5a0152e9fe522e0cf214fe6159"
+   "sha256": "d626eeb863ab6c9ac54204c6deb32bf496f7d23312c820b8131c0dace0ec4a72"
   },
   "agent/docs/examples/gears.fk": {
    "checks": 0,
@@ -34,7 +34,7 @@
    "checks": 0,
    "machines": 12,
    "nets": 8,
-   "sha256": "51c92363f80b379777c833727fe397afe43269499a9246e7fcfa4e6c32994fef"
+   "sha256": "d6d5658e8ad8087e7ca45e5036c3d52e9cc9132d7f057a6f52ad38b21c970479"
   },
   "agent/docs/examples/red.fk": {
    "checks": 1,

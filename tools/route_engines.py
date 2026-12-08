@@ -10,13 +10,15 @@ tests/test_examples_docs.py builds it), ``example:NAME`` (one of them), a test m
 examples and ``DEFAULT_MODULES``: the set PLAN-ROUTER section 1 counted, and line11.fk.
 
 How it counts: the router's engine entry points are wrapped from outside (fkcore is not edited):
-the tile-state tree (``_tree_job``, forward or reverse), the tile-state hub (``_hub_search``), the
-lane search on plain nets (``_lane_job``, was ``_lane_hub``), direct hands (``_direct_plan``), the straight belt
-(``_straight``, retired in 5.0 step 1), the pair lane search (``pairs.route_lanes``), ``m2m.route``, ``ribbons.route``,
-a seed (``_route_seeded``) and a patch (``_patch_net``). Each call is an event: routed, failed
+the lane search (``_lane_job``: every lane job, built by ``fkcore.lanejob``; a plain net, a pair,
+a wide net and a pin, drills and carry prices; its machine-to-machine hands are counted
+"direct"), ``ribbons.route``, a seed (``_route_seeded``) and growth over what stands
+(``_grow_net``). The finish, W16: the tile-state tree, the hub, the old engines' direct links
+and 4.3.0's straight belt are gone, and their wrappers with them: a searched net is the lane
+search's or a ribbon's. Each call is an event: routed, failed
 (it searched and found nothing, with its reason) or not applicable (the net is not its shape,
 with the reason). A net's tries are grouped by the outermost ``_route_one`` (or a ribbon, seed or
-patch call) and each ``route_layout`` call is one build; for every net a build routed, the engine
+growth call) and each ``route_layout`` call is one build; for every net a build routed, the engine
 that laid it is the one whose result the last successful try returned ("direct+X" when direct
 hands took part of it and X the rest). A routed net with no try at all came from the compile
 store, a twin, a held net file or a pass-through, and says so.
@@ -27,6 +29,12 @@ reason); then the nets per final engine. ``--nets`` adds a line per net. ``--jso
 outcome changed between two runs, and the counts that moved. ``--short`` judges every build too
 (``tools/shortfall.py``: each net the judge reports short or too-thin, design- or router-bound)
 and puts that in the JSON, where ``--diff`` lists the shortfalls whose verdict changed.
+
+Carriers: every build's router-laid entities are counted from its layout by kind (belts,
+underground ends, splitters, inserters, pipes) and written per build in the JSON (version 2).
+``--carriers BASE.json`` (and ``--diff`` of two runs that have them) prints each example against
+the baseline: the target is belts + underground ends + splitters at or below it; inserters are
+printed apart, beside what the example is short of on each side (the rate a rise bought).
 
 Exit status: 1 when a source raised, a build did not exit 0, a test module had failures or
 errors, or the judge could not read a build; else 0. ``--report-only`` always exits 0. A failed
@@ -78,6 +86,7 @@ class Recorder:
         self.short = False                    # --short: judge each build's shortfalls
         self.falls = []                       # one dict per judged build: its shortfall rows
         self.judge_secs = 0.0
+        self.carriers = []                    # one dict per build: what the router laid, by kind
 
     # -- records --------------------------------------------------------------------------------
     def event(self, net, engine, outcome, why=""):
@@ -99,7 +108,7 @@ class Recorder:
         self.stack.remove(rec)
         rec["ok"], rec["why"] = ok, str(why or "")
         rec["secs"] = time.perf_counter() - rec["secs"]
-        if rec["kind"] in ("ribbon", "seeded", "patch", "grow"):
+        if rec["kind"] in ("ribbon", "seeded", "grow"):
             rec["label"] = rec["kind"]
         else:
             rec["label"] = _label(rec["events"]) if ok else None
@@ -117,11 +126,12 @@ class Recorder:
         recs, self.window = self.window, None
         self.builds[self.source] += 1
         build = self.builds[self.source]
+        self.carriers.append(dict(count_carriers(r), source=self.source, build=build))
         per = collections.defaultdict(list)
         for rec in recs:
             for ev in rec["events"]:
                 per[ev["net"]].append(ev)
-            if rec["kind"] in ("ribbon", "seeded", "patch", "grow"):
+            if rec["kind"] in ("ribbon", "seeded", "grow"):
                 for net in rec.get("nets") or [rec["net"]]:
                     per[net].append({"net": net, "engine": rec["kind"],
                                      "outcome": "routed" if rec["ok"] else "failed",
@@ -157,6 +167,128 @@ class Recorder:
                               "secs": round(secs, 3), "tried": tried})
 
 
+#: the kinds a build's route carriers are counted in. The carriers target (PLAN-ROUTER, 12-06
+#: evening; the lead's reading 12-07) is on ``TARGET_KINDS``; inserters are printed apart, since
+#: a route at full rate may need hands 4.3.0 left out; pipes are no part of it.
+KINDS = ("belts", "undergrounds", "splitters", "inserters", "pipes")
+TARGET_KINDS = ("belts", "undergrounds", "splitters")
+
+
+def _kind(name):
+    if name == "underground-belt" or name.endswith("underground-belt"):
+        return "undergrounds"
+    if name == "splitter" or name.endswith("splitter"):
+        return "splitters"
+    if "inserter" in name:
+        return "inserters"
+    if name.endswith("transport-belt"):
+        return "belts"
+    if "pipe" in name:
+        return "pipes"
+    return "other"
+
+
+def count_carriers(r):
+    """What the router laid in a build's layout (the ``~`` entities: twins, stored units and
+    pass-throughs are in it as they stand), by kind: {belts, undergrounds (ends), splitters,
+    inserters, pipes, other}."""
+    out = dict.fromkeys(KINDS + ("other",), 0)
+    lay = getattr(r, "layout", None)
+    for key, e in (getattr(lay, "entities", None) or {}).items():
+        if key.startswith("~"):
+            out[_kind(e.name)] += 1
+    return out
+
+
+def carriers_by_source(data):
+    """{source: {kind: n, builds: n}} summed over a source's builds; None when the run has no
+    carrier counts (a JSON older than version 2)."""
+    if data.get("carriers") is None:
+        return None
+    out = {}
+    for c in data["carriers"]:
+        row = out.setdefault(c["source"], dict.fromkeys(KINDS + ("other", "builds"), 0))
+        for k in KINDS + ("other",):
+            row[k] += c.get(k, 0)
+        row["builds"] += 1
+    return out
+
+
+def carriers_against(base, now, only="example:"):
+    """The sources of both runs (``only``: a prefix; the target is per example) -> [row]:
+    {source, base, now (TARGET_KINDS summed), more (now - base), kinds {kind: (base, now)},
+    hands (base, now), builds (base, now)}, by name; and the sources in one run only."""
+    a, b = carriers_by_source(base) or {}, carriers_by_source(now) or {}
+    rows, alone = [], []
+    for src in sorted(set(a) | set(b)):
+        if not src.startswith(only):
+            continue
+        if src not in a or src not in b:
+            alone.append((src, "base" if src in a else "now"))
+            continue
+        x, y = a[src], b[src]
+        bx, by = sum(x[k] for k in TARGET_KINDS), sum(y[k] for k in TARGET_KINDS)
+        rows.append({"source": src, "base": bx, "now": by, "more": by - bx,
+                     "kinds": {k: (x[k], y[k]) for k in TARGET_KINDS},
+                     "hands": (x["inserters"], y["inserters"]),
+                     "builds": (x["builds"], y["builds"])})
+    return rows, alone
+
+
+def _rates_by_source(data):
+    """{source: (got, asked)} summed over a --short run's shortfall rows with a finite ask."""
+    out = {}
+    for f in data.get("short") or []:
+        g, a = out.get(f["source"], (0.0, 0.0))
+        for r in f["rows"]:
+            if isinstance(r.get("asked"), (int, float)) and r["asked"] != float("inf"):
+                g, a = g + r["got"], a + r["asked"]
+        out[f["source"]] = (g, a)
+    return out
+
+
+def carriers_report(base, now, echo=print):
+    """Carriers per example against a baseline: belts, underground ends and splitters (the
+    target), inserters apart with the shortfall each side has (the rate a rise bought). ->
+    {over: [source], of: n, more: total over, hands_up: [source]}."""
+    rows, alone = carriers_against(base, now)
+    sa, sb = _rates_by_source(base), _rates_by_source(now)
+    echo(f"\ncarriers per example against {base.get('head', '?')}: belts, underground ends, "
+         "splitters (the target); inserters apart")
+    echo(f"  {'example':<26} {'base':>5} {'now':>5} {'':>5}   {'b/u/s base':>12} {'b/u/s now':>12}"
+         f"   {'hands':>9}  short of its asks (got/asked): base -> now")
+    over, hands_up = [], []
+    for r in rows:
+        k = r["kinds"]
+        name = r["source"].split(":", 1)[1]
+        word = f"+{r['more']}" if r["more"] > 0 else (str(r["more"]) if r["more"] else "")
+        hb, hn = r["hands"]
+        rate = ""
+        if hn != hb or r["more"] > 0:
+            def w(d, src=r["source"]):
+                if src not in d:
+                    return "?"
+                g, a = d[src]
+                return "full" if a <= 0 else f"{g:.2f}/{a:.2f}"
+            rate = f"{w(sa)} -> {w(sb)}"
+        echo(f"  {name:<26} {r['base']:>5} {r['now']:>5} {word:>5}   "
+             f"{'/'.join(str(k[x][0]) for x in TARGET_KINDS):>12} "
+             f"{'/'.join(str(k[x][1]) for x in TARGET_KINDS):>12}   {hb:>4}>{hn:<4}  {rate}"
+             + ("  (builds differ)" if r["builds"][0] != r["builds"][1] else ""))
+        if r["more"] > 0:
+            over.append(name)
+        if hn > hb:
+            hands_up.append(name)
+    for src, side in alone:
+        echo(f"  {src}: in the {side} run only")
+    echo(f"  {len(over)} of {len(rows)} examples above the baseline"
+         + (f" ({', '.join(over)})" if over else "")
+         + f"; inserters up in {len(hands_up)}"
+         + (f" ({', '.join(hands_up)})" if hands_up else ""))
+    return {"over": over, "of": len(rows), "more": sum(r["more"] for r in rows if r["more"] > 0),
+            "hands_up": hands_up}
+
+
 def _judge(self, a, k, r):
     """--short: the build's shortfalls (``shortfall.analyse``), after the build and outside its
     wall time; a judge error is recorded in the rows' place."""
@@ -169,7 +301,12 @@ def _judge(self, a, k, r):
         cat = a[2] if len(a) > 2 else k["cat"]
         bounds = k.get("bounds", a[3] if len(a) > 3 else None)
         margin = k.get("margin", a[4] if len(a) > 4 else 4)
-        entry["rows"] = shortfall.analyse(flat, r.layout, cat, bounds=bounds, margin=margin)
+        more = {}
+        if "failed" in shortfall.analyse.__code__.co_varnames:
+            more["failed"] = dict(getattr(r, "failed", None) or {})
+        entry["rows"] = shortfall.laddered(
+            shortfall.analyse(flat, r.layout, cat, bounds=bounds, margin=margin, **more),
+            getattr(r, "shorts", None))           # the router's own reasons (the climb's)
     except Exception as exc:                  # noqa: BLE001 - one build's judge error is reported
         entry["rows"], entry["error"] = [], f"{type(exc).__name__}: {str(exc)[:160]}"
     entry["secs"] = round(time.perf_counter() - t0, 3)
@@ -205,103 +342,38 @@ def _label(events):
 # -- the hooks ------------------------------------------------------------------------------------
 @contextlib.contextmanager
 def hooked(rec):
-    """Wrap the engine entry points of fkcore.route, pairs, m2m and ribbons; undo on exit."""
+    """Wrap the engine entry points of fkcore.route, pairs and ribbons; undo on exit."""
     sys.path.insert(0, ROOT)
-    from fkcore import m2m, pairs, ribbons, route
+    from fkcore import ribbons, route
     saved = []
 
     def wrap(mod, name, make):
-        real = getattr(mod, name, None)
-        if real is None:                     # an entry point a later router retired (5.0
-            return                           # step 1: ``_straight``, ``_lane_hub``)
+        real = getattr(mod, name)            # the finish, W16: every name wrapped here exists
         saved.append((mod, name, real))
         setattr(mod, name, make(real))
 
-    def tree(real):
-        def f(cat, job, *a, **k):
-            res = real(cat, job, *a, **k)
-            rec.event(job.net, f"steiner {job.mode}", "routed" if res[0] is not None else "failed",
-                      res[1])
-            return res
-        return f
-
-    def hub(real):
-        def f(cat, job, *a, **k):
-            res = real(cat, job, *a, **k)
-            rec.event(job.net, "steiner hub", "routed" if res[0] is not None else "failed", res[1])
-            return res
-        return f
-
     def lane_job(real):
-        # 5.0 step 1: ``_lane_job`` (was ``_lane_hub``) takes every plain belt net; a net it is
-        # not offered is counted n/a by ``_lanes_first``'s gate (``_lane_na``)
+        # 5.0 step 1: ``_lane_job`` (was ``_lane_hub``) takes every plain belt net. The finish,
+        # W4: a pair, a wide net and a pin are its too (one builder, ``fkcore.lanejob``); W6:
+        # drills and carry prices too (``_lane_na``, the gate that counted them n/a, is gone)
         def f(cat, job, *a, **k):
             res = real(cat, job, *a, **k)
-            eng = "lane search (fit)" if k.get("fit") else "lane search"
+            eng = "lane search"
             text = res[1] or ""
             # 5.0 step 2: the lane search lays machine-to-machine links itself (its inserter
-            # move); counted as "direct" as ``_direct_plan``'s hands were
+            # move); counted as "direct" as ``_direct_plan``'s hands were. Hands and nothing
+            # else: no ", then " (a plain net's links, a pair's "no belt")
             links = res[0] is not None and "(direct insertion)" in text
-            if links and "lane search (" not in text:
+            if links and ", then " not in text:
                 rec.event(job.net, "direct", "routed", text)
             elif res[0] is not None:
                 if links:
                     rec.event(job.net, "direct", "part", text.split(", then ")[0])
                 rec.event(job.net, eng, "routed", res[1])
-            elif res[1] == "":
-                rec.event(job.net, eng, "n/a", route._lane_na(job) or "fewer hands than one")
             else:
                 rec.event(job.net, eng, "failed", res[1])
             return res
         return f
-
-    def lanes_first(real):
-        def f(cat, job, *a, **k):
-            later = getattr(route, "_lane_later", None)
-            why = route._lane_na(job) or (later(job) if later else "")
-            if why:
-                rec.event(job.net, "lane search", "n/a" if route._lane_na(job) else "later", why)
-            res = real(cat, job, *a, **k)
-            if why and not route._lane_na(job) and res[0] is not None \
-                    and "lane search (" in (res[1] or ""):
-                # 5.0 step 2.3: both engines were asked and the lane search's plan was kept
-                # (the old engine's event is the last one otherwise)
-                rec.event(job.net, "lane search", "routed", res[1])
-            return res
-        return f
-
-    def direct(real):
-        def f(job, grid, ends=()):
-            res = real(job, grid, ends)
-            if res is None:
-                rec.event(job.net, "direct", "n/a", "no machine pair a hand joins")
-            elif res[2] is None:
-                rec.event(job.net, "direct", "routed", f"{len(res[0])} hands")
-            else:
-                rec.event(job.net, "direct", "part", f"{len(res[0])} hands, a belt for the rest")
-            return res
-        return f
-
-    def straight(real):
-        def f(job, grid):
-            res = real(job, grid)
-            if res is not None:
-                rec.event(job.net, "straight", "routed", f"{len(res)} carriers")
-            elif len(job.starts) != 1 or len(job.goals) != 1:
-                rec.event(job.net, "straight", "n/a", "not one start and one goal")
-            else:
-                rec.event(job.net, "straight", "failed", "no straight belt fits")
-            return res
-        return f
-
-    def plain(engine):
-        def make(real):
-            def f(cat, job, *a, **k):
-                res = real(cat, job, *a, **k)
-                rec.event(job.net, engine, "routed" if res[0] is not None else "failed", res[1])
-                return res
-            return f
-        return make
 
     def attempt(real):
         def f(cat, job, *a, **k):
@@ -325,30 +397,16 @@ def hooked(rec):
             return res
         return f
 
-    def patch(real):
-        def f(flat, cat, table, job, *a, **k):
-            r = rec.open(job.net, "patch")
-            res = (None, "raised", None)
-            try:
-                res = real(flat, cat, table, job, *a, **k)
-            finally:
-                rec.close(r, res[0] is not None, res[1])
-            return res
-        return f
-
     def grow(real):
-        # 5.0 step 3: growth by the lane job over what stands; a net that is no lane job is
-        # not its row (the patcher's, which the call falls back to)
+        # growth by the lane job over what stands (every lane job since the finish's W9, when
+        # the patcher went)
         def f(flat, cat, table, job, *a, **k):
             r = rec.open(job.net, "grow")
             res = (None, "raised", None)
             try:
                 res = real(flat, cat, table, job, *a, **k)
             finally:
-                if res[1] == getattr(route, "_NO_GROW", None):
-                    rec.stack.remove(r)
-                else:
-                    rec.close(r, res[0] is not None, res[1])
+                rec.close(r, res[0] is not None, res[1])
             return res
         return f
 
@@ -388,17 +446,8 @@ def hooked(rec):
     wrap(route, "route_layout", layout)
     wrap(route, "_route_one", attempt)
     wrap(route, "_route_seeded", seeded)
-    wrap(route, "_patch_net", patch)
     wrap(route, "_grow_net", grow)
-    wrap(route, "_tree_job", tree)
-    wrap(route, "_hub_search", hub)
     wrap(route, "_lane_job", lane_job)
-    wrap(route, "_lanes_first", lanes_first)
-    wrap(route, "_direct_plan", direct)
-    wrap(route, "_direct_rest", direct)       # 5.0 step 2: links for the old engines
-    wrap(route, "_straight", straight)
-    wrap(pairs, "route_lanes", plain("pairs lanes"))
-    wrap(m2m, "route", plain("m2m"))
     wrap(ribbons, "route", ribbon)
     try:
         yield rec
@@ -677,17 +726,23 @@ def main(argv=None):
                     help="exit 0 whatever failed (the report is the result)")
     ap.add_argument("--short", action="store_true",
                     help="judge every build's shortfalls: design- or router-bound (in --json too)")
+    ap.add_argument("--carriers", metavar="BASE.json",
+                    help="carriers per example against this run (belts, underground ends and "
+                         "splitters; inserters apart)")
     a = ap.parse_args(argv)
     if a.diff:
         with open(a.diff[0], encoding="utf-8") as fa, open(a.diff[1], encoding="utf-8") as fb:
-            diff(json.load(fa), json.load(fb))
+            da, db = json.load(fa), json.load(fb)
+        diff(da, db)
+        if da.get("carriers") is not None and db.get("carriers") is not None:
+            carriers_report(da, db)
         return 0
     os.chdir(ROOT)
     sources = expand_sources(a.sources)
     print(f"route_engines: {len(sources)} sources")
     t0 = time.perf_counter()
     rec, done = run(sources, short=a.short)
-    data = {"tool": "route_engines", "version": 1, "head": head(),
+    data = {"tool": "route_engines", "version": 2, "head": head(), "carriers": rec.carriers,
             "date": time.strftime("%Y-%m-%d %H:%M"), "secs": round(time.perf_counter() - t0, 1),
             "builds": sum(rec.builds.values()), "sources": done, "nets": rec.nets}
     report(data, a.nets, a.top)
@@ -695,6 +750,10 @@ def main(argv=None):
         data["short"] = rec.falls
         data["shortfall"] = short_report(data)
         print(f"(the judge took {rec.judge_secs:.1f} s of it)")
+    if a.carriers:
+        with open(a.carriers, encoding="utf-8") as fh:
+            data["carriers_against"] = dict(carriers_report(json.load(fh), data),
+                                            base=os.path.basename(a.carriers))
     print(f"\n{data['secs']} s")
     if a.json:
         with open(a.json, "w", encoding="utf-8", newline="\n") as fh:

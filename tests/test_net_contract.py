@@ -9,8 +9,14 @@ each settled by a test that runs in seconds.
 5.0 step 6 built 1 to 3 (finding 4 is step 5's and stays an expected failure), and added: the
 hand edit is found by the hash of the file's carriers (``# sum:``), not by file times; a manual
 net file's carriers are laid, judged and never deleted; ``hold`` and ``straight`` on a net line.
+
+W15 added the ladder's part of the file (``LadderFileTest``): a ``# ladder:`` line written by
+hand is read on the next build and kept by every write, the file records the ladder its route
+was laid under (``used``), and a net whose ladder lays differently is routed again. And a held
+ribbon (``HeldRibbonTest``): kept and judged like any net.
 """
 import os
+import re
 import shutil
 import tempfile
 import time
@@ -186,12 +192,21 @@ class PlantedKeptTest(_Planted):
     own lane job grows it again from what its driver still reaches (the patcher held those 7
     carriers and failed the net: ``no branch from the standing route reaches ins.in2``), so the
     route step says ``patched`` and the judge counts it connected. A kept route the router
-    can't mend is still reported failed (``PlantedKeptUnmendedTest``)."""
+    can't mend is still reported failed (``PlantedKeptUnmendedTest``).
+
+    The finish, W9: the piece of the route past the hole still leads to its ends, so it stays
+    and is joined again: the one-belt hole is mended by one belt (step 3 laid everything past
+    the hole again and took 61 of the 68 carriers up)."""
     status = "kept"
 
     def test_the_route_step_judges_a_kept_route(self):
         self.assertNotRegex(self.route_txt, r"\n\s*kept\s+gear:", self.route_txt)
-        self.assertRegex(self.route_txt, r"patched\s+gear: .* carriers taken up", self.route_txt)
+        m = re.search(r"patched\s+gear: .* extended, 1 belt; 1 piece of the route past a hole "
+                      r"joined again \(\d+ carriers\); (\d+) of (\d+) carriers kept",
+                      self.route_txt)
+        self.assertTrue(m, self.route_txt)
+        self.assertEqual(m.group(1), m.group(2))          # every carrier that stood stays:
+        self.assertEqual(int(m.group(1)), len(self.planted))    # all of gear but the hole
         self.assertIsNotNone(self.rec, "gear's net file is gone")
         self.assertEqual(self.rec["status"], "patched", self.rec)
 
@@ -509,6 +524,153 @@ class HoldWordTest(_Game):
         self.assertFalse(rec["edited"])
 
 
+def _ladder_line(path, text):
+    """A hand edit: ``# ladder: TEXT`` into the net file at ``path`` (taking out the one it
+    has), every other line as it is."""
+    with open(path, encoding="utf-8") as fh:
+        lines = [ln for ln in fh.read().splitlines() if not ln.startswith("# ladder:")]
+    if text:
+        lines.insert(2, f"# ladder: {text}")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+class LadderFileTest(_Game):
+    """W15: the per-net design file is the third place a rung is set (after the build script
+    and the source). The designer writes ``# ladder: accept tier`` into the file; the next
+    build routes the net under it, whatever the file times say."""
+
+    def build_ctx(self):
+        """A build to route -> (the RouteCtx the router ran with, route.txt)."""
+        got = []
+        real = route.route_ctx
+
+        def made(*a, **k):
+            got.append(real(*a, **k))
+            return got[-1]
+        with mock.patch.object(route, "route_ctx", made):
+            self.build(to="route")
+        return got[-1], self.read("out/route.txt")
+
+    def test_accept_tier_written_by_hand_is_the_nets_ladder_on_the_next_build(self):
+        self.build(to="write_layout")
+        path = design.net_path(self.out, "main", "gear")
+        before = design.read_net(path)
+        self.assertEqual((before["ladder"], before["used"]), ("", ""))
+        _ladder_line(path, "accept tier")
+        old = os.path.getmtime(os.path.join(self.dir, "main.fkp")) - 60
+        os.utime(path, (old, old))                # the file times say nothing was edited
+        ctx, route_txt = self.build_ctx()
+        self.assertTrue(ctx.ladder_of("gear").tier.accept)
+        self.assertFalse(ctx.ladder_of("iron").tier.accept)
+        self.assertIn("main: ladder gear: tier accept (its net file)", route_txt)
+        # an accept lays nothing otherwise: every route stands, gear's too
+        self.assertIn("0 routed, 12 kept", route_txt)
+        after = design.read_net(path)
+        # the build wrote the file again and the designer's line is still in it; the file says
+        # what its route was laid under
+        self.assertEqual((after["ladder"], after["used"], after["status"]),
+                         ("accept tier", "tier accept", "kept"))
+        self.assertEqual(design.read_all(self.out, "main")["iron"]["used"], "")
+        # W13 fills Routed.accepted ({net: what was left short on an accepted rung}); the file
+        # records it. Until then the hook is held by a result made here
+        real = route.route_layout
+
+        def routed(*a, **k):
+            r = real(*a, **k)
+            r.accepted = {"gear": "short 1.0 of 2.0/s at tier (accepted)"}
+            return r
+        with mock.patch.object(route, "route_layout", routed):
+            self.build(to="route")
+        self.assertEqual(design.read_net(path)["accepted"],
+                         "short 1.0 of 2.0/s at tier (accepted)")
+        self.assertIn("accepted: short 1.0 of 2.0/s at tier (accepted)",
+                      "\n".join(design.status_lines(self.out, "main", "gear")))
+
+    def test_a_ladder_that_lays_differently_routes_the_net_again(self):
+        self.build(to="route")
+        path = design.net_path(self.out, "main", "gear")
+        _ladder_line(path, "far off, accept tier")
+        ctx, route_txt = self.build_ctx()
+        self.assertEqual((ctx.ladder_of("gear").hands.far.mode, ctx.ladder_of("gear").tier.accept,
+                          ctx.ladder_of("iron").hands.far.mode), ("off", True, "last"))
+        self.assertRegex(route_txt, r"stale\s+gear: routed again: its ladder changed "
+                         r"\(laid under: the default; now: far off, tier accept\)", route_txt)
+        self.assertRegex(route_txt, r"main: 1 routed, 11 kept", route_txt)
+        rec = design.read_net(path)
+        self.assertEqual((rec["ladder"], rec["used"]), ("far off, accept tier",
+                                                        "far off, tier accept"))
+        self.assertNotIn("long-handed-inserter", {e.name for e in rec["ents"]})
+        # a fresh build (fk build --fresh) reads no earlier route, and still the designer's line
+        got = []
+        real = route.route_ctx
+        with mock.patch.object(route, "route_ctx",
+                               lambda *a, **k: got.append(real(*a, **k)) or got[-1]):
+            self.build(to="route", fresh=True)
+        self.assertEqual(got[-1].ladder_of("gear").hands.far.mode, "off")
+        self.assertEqual(design.read_net(path)["used"], "far off, tier accept")
+        # unchanged: it stands; fk hold and fk unroute keep the designer's line
+        _ctx, route_txt = self.build_ctx()
+        self.assertIn("0 routed, 12 kept", route_txt)
+        design.set_status(self.out, "main", "gear", "held")
+        self.assertEqual(design.read_net(path)["ladder"], "far off, accept tier")
+        design.set_status(self.out, "main", "gear", "unrouted", design.UNROUTED_BY_YOU)
+        self.assertEqual(design.read_net(path)["ladder"], "far off, accept tier")
+        # the line taken out again: the net's ladder is the build's, and it is routed again
+        self.build(to="route")
+        _ladder_line(path, "")
+        ctx, route_txt = self.build_ctx()
+        self.assertEqual(ctx.ladder_of("gear"), ctx.ladder_of("iron"))
+        self.assertRegex(route_txt, r"gear: routed again: its ladder changed \(laid under: "
+                         r"far off, tier accept; now: the default\)", route_txt)
+
+    def test_a_line_that_does_not_read_is_said_and_left_out(self):
+        self.build(to="route")
+        _ladder_line(design.net_path(self.out, "main", "gear"), "far maybe")
+        ctx, route_txt = self.build_ctx()
+        self.assertIn("main: ladder gear: its net file's ladder line is not read: far maybe: "
+                      "far takes auto, off or last", route_txt)
+        self.assertEqual(ctx.ladder_of("gear"), ctx.ladder_of("iron"))
+        self.assertIn("0 routed, 12 kept", route_txt)
+        # the line is the designer's: still there for them to mend
+        self.assertEqual(design.read_all(self.out, "main")["gear"]["ladder"], "far maybe")
+
+
+class HeldRibbonTest(_Game):
+    """W15: a held ribbon (a wide net, ``width 4``: two belts side by side) is kept and judged
+    like any net."""
+
+    def setUp(self):
+        super().setUp()
+        with open(os.path.join(self.dir, "main.fk"), "w", encoding="utf-8") as fh:
+            fh.write(_chests("hold"))
+
+    def test_a_held_ribbon_stands_and_is_judged(self):
+        self.build(to="route")
+        first = design.read_all(self.out, "main")["plates"]
+        self.assertEqual((first["status"], first["pin"]), ("held", "source"))
+        self.assertIn("ribbon    plates: 2 belts side by side", self.read("out/route.txt"))
+        # the next build searches nothing: the ribbon stands as held
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        self.assertRegex(route_txt, r"main: 0 routed, 1 kept .*, 0 failed", route_txt)
+        again = design.read_all(self.out, "main")["plates"]
+        self.assertEqual(sorted(e.key for e in again["ents"]),
+                         sorted(e.key for e in first["ents"]))
+        # a belt taken out of the held ribbon: it stands as edited, judged, and failed
+        belts = sorted((e for e in first["ents"] if e.name == "transport-belt"),
+                       key=lambda e: (e.y, e.x))
+        gone = belts[len(belts) // 4].key
+        planted = [e for e in first["ents"] if e.key != gone]
+        design.write_net(self.out, "main", "plates", "held", planted, pin="source")
+        self.build(to="route")
+        route_txt = self.read("out/route.txt")
+        self.assertRegex(route_txt, r"FAILED\s+plates:", route_txt)
+        cut = design.read_all(self.out, "main")["plates"]
+        self.assertEqual((cut["status"], cut["pin"], len(cut["ents"])),
+                         ("held", "source", len(planted)))
+
+
 class PinWordsTest(unittest.TestCase):
     """``hold`` and ``straight`` as words of the net line (fkcore.lang), and ``straight`` as a
     constraint the search honours (``route.NetJob.straight``)."""
@@ -628,9 +790,12 @@ class RepairFrameTest(unittest.TestCase):
         def judge(flat_, new, cat, mine, js):
             got = real(flat_, new, cat, mine, js)
             if "m/e" in mine and not made:
-                made.append(1)            # once: the judge sends m/e back, a tile at fault
-                got = dict(got)
-                got["m/e"] = ("leaks (made by the test)", {sorted(_net_tiles(new, "m/e"))[4]})
+                made.append(1)            # once: the judge sends m/e back, a tile at fault: its
+                got = dict(got)           # middle belt's (the route is long hands and a few
+                belts = sorted((e.x, e.y) for e in new.entities.values()   # belts since f652a77)
+                               if e.key.startswith("~m/e/") and e.name == "transport-belt")
+                x, y = belts[len(belts) // 2]
+                got["m/e"] = ("leaks (made by the test)", {(int(x), int(y))})
             return got
         with mock.patch.object(route, "_judge", judge):
             r = route.route_layout(flat, lay, CAT)

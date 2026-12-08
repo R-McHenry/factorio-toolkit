@@ -405,8 +405,9 @@ class FlowSeedTest(unittest.TestCase):
         self.assertIn(f"own: {len(rec)} entities of the last written .fkp files", text)
         keys = {r.key for r in rec.values()}
         self.assertTrue({"nauvis:t/mine/m0", "nauvis:t/dst/c0", "nauvis:t/~p/i0"} <= keys, keys)
-        self.assertEqual(rec[own.at("fast-inserter", *next(
-            (r.x, r.y) for r in rec.values() if r.key == "nauvis:t/~p/i0"))].net, "t/p")
+        # (whichever hand the route laid: 5.0 prices a long one against a short one, f652a77)
+        hand = next(r for r in rec.values() if r.key == "nauvis:t/~p/i0")
+        self.assertEqual(rec[own.at(hand.name, hand.x, hand.y)].net, "t/p")
 
 
 if __name__ == "__main__":

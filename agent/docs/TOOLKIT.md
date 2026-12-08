@@ -176,9 +176,9 @@ run of the other route becomes an underground pair; `promoted` in `out\route.txt
 > frame (a minute at one level is too long). The options below tune a search inside one module;
 > none of them fixes a design. The checks name the module and the cause.
 
-Each net is routed **once**, in order, and keeps what it laid. A net that fails is tried again with
-the nets laid near its ends (up to `--group-max 8`, for `--group-budget 3` seconds), and if they
-don't all fit the old routes stay and the net gets one last search of its own. On the `route` line
+The nets of a module negotiate for the ground (hands and splitter halves too: two nets on one
+machine settle by price), then each is laid **once** and keeps what it laid. A net that fails gets
+one last search of its own; no net laid before it is moved. On the `route` line
 of the build script, or in `--with 'route ...'`:
 
 - `--first coal,fe3p,mall/*`: those nets first, in that order.
@@ -222,7 +222,7 @@ of the build script, or in `--with 'route ...'`:
   belt runs on, where a splitter halves; `fk rates` shows both as laid. Nets searched with a
   `carry` price run in Python, not the kernel: slower on a large level.
 - `--ug red|blue|turbo` (default `any`, the fastest tier the network can build) for tunnels;
-  `--pipe copper`; `--m2m` (a many-to-many net as runs above one lane); `--hand any` (the lowest
+  `--pipe copper`; `--hand any` (the lowest
   hand the network can build; `hands minimize` raises only the connectors whose flow needs more).
 - `--compiled no`, `--store DIR`, `--reuse-lab`: the compile store (chapter 11).
 
@@ -246,7 +246,10 @@ the seconds and the frame, the one with the most nets first, twelve shown. A lev
 is the check `flat` (chapter 11). Its summary counts what was searched: `5 routed, 737 kept, 584
 pass-through` means five nets were laid, 737 stand as they were, and 584 lay nothing (two ports
 that meet on one edge, a drill dropping straight in); a rebuild with no change searches nothing.
-`FK_NEGOTIATE=1` turns on an opt-in negotiation pass; it is measured, not the default.
+A level's nets negotiate for ground before they are laid: each is searched as if alone, the
+ones that end up on one tile are searched again at a rising price (each takes the cheapest of
+the routes its searches have found: over the others' tiles at the price, or round them), and
+what still overlaps after eight rounds is taken up and laid again on what the others left.
 
 ### Sealed modules compile once
 

@@ -64,6 +64,17 @@ def tiles(r, owner):
     return out
 
 
+#: an AsmRow's feed belt runs east along the row's top, its first hand on its first tile; the
+#: iron chest stands above the row, east of the belt's west end
+FEED = """
+fe    = Chest<requester, item=iron-plate, rate=2/s> @(9, 0)
+gears = AsmRow<n=3, recipe=iron-gear-wheel> @(4, 4)
+box   = Chest<provider> @(22, 8)
+net fe_: fe -> gears
+net out: gears -> box
+"""
+
+
 class TemplateFrameTest(unittest.TestCase):
     def test_a_net_crosses_a_templates_free_tiles(self):
         flat, lay = build(ROW)
@@ -94,6 +105,35 @@ class TemplateFrameTest(unittest.TestCase):
         self.assertEqual(r.failed, {}, r.lines)
         self.assertTrue(tiles(r, "~works/p") & set(frame.tiles()))
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
+
+    def test_a_feed_belt_is_entered_upstream_of_its_hands(self):
+        # router 5.0, the finish's W11: a template's belt of the net's own is the net's (a
+        # host with nothing foreign on it), not only the tile behind its first belt: the net
+        # joins it from the side on the first tile a hand picks from, so every hand of the row
+        # is downstream of where it comes on, and it lays no belt round to the row's west end
+        flat, lay = build(FEED)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(r.failed, {}, r.lines)
+        rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
+        self.assertEqual({n: x.status for n, x in rep.nets.items()},
+                         {"fe_": "connected", "out": "connected"}, rep.lines())
+        self.assertEqual(rep.leaks, [])
+        feed = sorted((e.x, e.y) for e in lay.entities.values()
+                      if e.key.startswith("gears/in1b"))
+        first = (int(feed[0][0]), int(feed[0][1]))
+        picks = sorted(int(e.x) for e in lay.entities.values() if e.key.startswith("gears/f"))
+        self.assertEqual(first[0], picks[0])        # the row's first hand picks its first tile
+        mine = [e for e in r.layout.entities.values() if e.owner == "~fe_"
+                and e.name == "transport-belt"]
+        # its last belt stands above that tile and points down into it
+        into = [(int(e.x), int(e.y) + 1) for e in mine if e.dir == 8]
+        self.assertIn(first, into, [(e.x, e.y, e.dir) for e in mine])
+        self.assertFalse([e for e in mine if int(e.x) < first[0]], "no belt west of the row")
+        self.assertTrue([ln for ln in r.lines if ln.startswith("shared    fe_: joins gears's")],
+                        r.lines)
+        # the template's belts are the template's: nothing is written on them
+        self.assertEqual({e.attrs.get("net") for e in r.layout.entities.values()
+                          if e.key.startswith("gears/in1b")}, {"fe_"})
 
 
 if __name__ == "__main__":
