@@ -4374,3 +4374,23 @@ fact the first search had as a host; the Standing has no word for a ride, so the
 - A growth whose standing tree went through another unit's belt and on (the lent run) is handled
   for a piece past a hole; a new end grown from a tree like that (no hole) still sees the part
   past the unit's belt as apart from its tree. Not measured; the same lent run would serve it.
+
+## Fixes after test round 1: Fluid coupling report text (test_routed)
+
+- **Failing:** `tests.test_routed.CouplingTest.test_a_fluid_holds_a_machine_and_an_unbounded_requester_gives_what_it_needs`,
+  `'0.250/s required of 2.500/s' not found in '... ~coaln/i1 (long-handed-inserters): 0.250/s
+  required of 1.200/s, ratio 0.21'`.
+- **Cause (bisected on git archives of each commit):** passes at f652a77~1, fails from f652a77
+  (target 3, short hands first: a long hand priced against a short one and the belts in one
+  search). The coal requester's link was a 2.50/s hand; it is now one long-handed inserter,
+  1.20/s, which covers the 0.25/s the plastic plant takes at 0.25 utilisation. The 01:25 run
+  that passed predates f652a77 (14:12). No code is wrong: the report still says what the
+  test is about (the requester without a rate is asked 0.250/s, not "unbounded").
+- **Fix:** the test asserts the new behaviour's property (PLAN-ROUTER step 2, "Added 12-06:
+  inserter options, searched": which hand is the search's): the line is not "unbounded", reads
+  "0.250/s required of X/s" with X >= 0.25 and ratio < 1. The new assert passes at both
+  f652a77~1 (2.500/s) and the head (1.200/s); no code changed, no new special case.
+- **Numbers:** tests.test_routed 13/14 -> 14/14 (0.75 s). route_bench --short unchanged:
+  14/20 at full rate, 6 design-bound roots, 0 router-bound (its sink_bound job names the same
+  hands: "1 tiles x 2.50 + 0 long x 1.20").
+- **Left:** nothing for this job.
