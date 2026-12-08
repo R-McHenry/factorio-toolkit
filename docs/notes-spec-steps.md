@@ -105,3 +105,49 @@ out of date at its merge and conflict with it. The older four (gleba-iron, libra
   them unrated, give two `share` rows and two `unrated-end` findings.
 - Over the examples the ask table has more than 200 rows and its sums equal
   `route._tap_counts`' figures to nine places.
+
+## After A1: the pole, the level lines, A2 (12-07)
+
+**The compact pole.** The last `cover power` pass lays poles inside a sealed unit's frame too,
+for what stands there and is not the unit's (the route's inserters are keyed outside the unit).
+On the next build every committed pole in the frame was offered to the unit as its own; it kept
+two of the last pass's, found one of its own redundant beside them, and the last pass had no use
+for that one: 7 poles, then 6. Now a unit whose fresh cover already stands among the committed
+poles keeps exactly that (`cover.cover_power_units`), and the rest stay the passes' above it.
+One more unit pass runs where a unit has committed poles. In the golden only example compact's
+second build moved.
+
+**The `level` lines** were ordered in `flow._level_lines`, not in `route.py`: now by nets
+searched, then name. The `flat` finding still follows `route.LEVEL_SECONDS`.
+
+**SPEC U1, both readings**, 54 cases, kernel 0.5.5:
+
+| Mode | Identical | Differ |
+|---|---|---|
+| stores empty against stores warm, same sources and committed layouts (the default) | 53 | example:shape |
+| a build on its history against `--fresh` (`--no-history`) | 52 | example:shape, game:nauvis |
+
+- `example:shape`, stores mode: 26 entities. With `out/` empty its net `gears` fails (`UNREACHED
+  consumer0`); with `out/` from the chapter's first step it routes with 24 belts. The route
+  report says `hull ... out/frames.json: 2 new or changed` cold and `1 new or changed` warm: with
+  module `m`'s hull on file (103 of its frame's 408 tiles) the net may pass through the rest of
+  the frame; without it the whole declared frame is in the way. A store changes the result. It
+  is the router's (`fkcore.hull`, the route step); held as an expected failure in
+  `tests/test_fresh_vs_normal.py`.
+- `game:nauvis` and `example:shape` under `--no-history` differ as before: other committed
+  layouts are other inputs.
+- `example:compact` is identical in both since the pole was mended.
+
+**The script paths** (`python tools/steps_golden.py paths`, 146 s for four runs of the 54 cases):
+`flow.run` against `script.run_fkb` identical in every layout, report and echo line; against the
+`script.to_python` script identical in every layout, and in the reports but for the step's place.
+
+**Things found while building A2.**
+
+- A netlist is written to after elaboration: `expand.port_tile` keeps each port's chosen tile on
+  the Flat the first time a step asks. `place` now copies the port tables; two routes of one
+  placement leave them as they were (a test).
+- A `.fkb` build applies every `stop_on` line from its first step, wherever the line stands.
+- A `.fkb` build says its stock after the last layout step of the script, which needs the whole
+  script ahead of time.
+- The state of a build after any step pickles: 0.1 to 0.6 MB for the largest cases here, 0.01 s.

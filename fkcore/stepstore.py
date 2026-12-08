@@ -8,8 +8,8 @@ the second takes the first's saved result instead of running the step.
 
 What is hashed, value by value:
 
-- the toolkit's own code (every ``fkcore/*.py``), so a result is never taken across a change of
-  the toolkit;
+- the toolkit's own code and the data it ships (every file under ``fkcore/``), so a result is
+  never taken across a change of the toolkit;
 - the source: every ``.fk``, ``.surface``, ``.json`` and ``.model.py`` under the game folder
   (``out/`` apart), by its bytes. A netlist (``elaborate.Flat``) has no serialisation of its own;
   it is a function of these files, the catalog and the step's arguments, and is keyed by them;
@@ -70,12 +70,19 @@ def _file(path):
 
 
 def code_key():
-    """The toolkit's code, hashed once a process."""
+    """The toolkit's code and the data it ships (every file under ``fkcore/``, compiled Python
+    apart), hashed once a process."""
     global _code
     if _code is None:
         here = os.path.dirname(os.path.abspath(__file__))
-        _code = _sha(*[f + _file(os.path.join(here, f)) for f in sorted(os.listdir(here))
-                       if f.endswith(".py")])
+        rows = []
+        for base, dirs, files in os.walk(here):
+            dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+            for f in sorted(files):
+                if not f.endswith((".pyc", ".pyo")):
+                    p = os.path.join(base, f)
+                    rows.append(os.path.relpath(p, here).replace(os.sep, "/") + " " + _file(p))
+        _code = _sha(*rows)
     return _code
 
 

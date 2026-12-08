@@ -156,6 +156,78 @@ class StepsAreFunctions(unittest.TestCase):
             "report_bom"})
 
 
+class CandidatesAreValues(unittest.TestCase):
+    """SPEC B13: a step's result is a value a script may hold several of."""
+
+    def setUp(self):
+        self.d = game("smelting", "26x26")
+        self.addCleanup(shutil.rmtree, self.d, True)
+        sf = surfacemod.load(os.path.join(self.d, "nauvis.surface"))
+        self.mods = steps.modules_of(sf, self.d)
+        self.net = steps.elaborate(self.mods, CAT)
+
+    def test_two_routes_of_the_same_inputs_are_equal_and_leave_them_as_they_were(self):
+        placed = steps.place(self.net.flats, self.mods, CAT)
+        flat, lay = placed.flats["smelting"], placed.layouts["smelting"]
+        text = fkp.dumps(lay)
+        tiles, nets = dict(flat.port_tiles), {n: (list(x.drivers), list(x.consumers))
+                                              for n, x in flat.nets.items()}
+        a = steps.route(flat, lay, CAT, hand="inserter", pinned_hand=True, hand_size=(1, 1))
+        b = steps.route(flat, lay, CAT, hand="inserter", pinned_hand=True, hand_size=(1, 1))
+        self.assertTrue(a.routed)
+        self.assertEqual(fkp.dumps(a.layout), fkp.dumps(b.layout))
+        self.assertEqual((a.routed, a.failed, a.kept), (b.routed, b.failed, b.kept))
+        self.assertIsNot(a.layout, lay)
+        self.assertEqual(fkp.dumps(lay), text)                         # the layout given
+        self.assertEqual(dict(flat.port_tiles), tiles)                 # the netlist given
+        self.assertEqual({n: (list(x.drivers), list(x.consumers))
+                          for n, x in flat.nets.items()}, nets)
+
+    def test_a_placement_has_port_tables_of_its_own(self):
+        given = self.net.flats["smelting"]
+        tiles, recs = dict(given.port_tiles), dict(given.port_records)
+        a = steps.place(self.net.flats, self.mods, CAT)
+        b = steps.place(self.net.flats, self.mods, CAT)
+        self.assertIsNot(a.flats["smelting"], given)
+        self.assertIsNot(a.flats["smelting"].port_tiles, b.flats["smelting"].port_tiles)
+        self.assertEqual((dict(given.port_tiles), dict(given.port_records)), (tiles, recs))
+        self.assertEqual(fkp.dumps(a.layouts["smelting"]), fkp.dumps(b.layouts["smelting"]))
+
+
+class ReadsAndReportsAreSteps(unittest.TestCase):
+    """SPEC B8: each step is a function; the surface, the terrain, the rates and the bill too."""
+
+    def setUp(self):
+        self.d = game("smelting", "26x26")
+        self.addCleanup(shutil.rmtree, self.d, True)
+
+    def test_they_return_their_data(self):
+        sf = steps.read_surface(self.d, "nauvis")
+        self.assertEqual([m.factory for m in sf.modules], ["smelting"])
+        self.assertEqual((sf.surface.name, sf.previous), ("nauvis", {}))
+        self.assertTrue(sf.lines[0].startswith("surface nauvis:"))
+        paper = steps.read_terrain(self.d, "none")
+        self.assertEqual((paper.terrain, paper.blocked, paper.checks), (None, set(), []))
+        gone = steps.read_terrain(self.d, "map")
+        self.assertEqual([c.code for c in gone.checks], ["no-terrain"])
+        net = steps.elaborate(sf.modules, CAT)
+        rates_ = steps.report_rates(net.flats, CAT, surface=sf.surface)
+        self.assertEqual(set(rates_.models), {"smelting"})
+        self.assertEqual((rates_.routed, rates_.routed_made), ({}, None))
+        self.assertGreater(rates_.made["iron-plate"], 0)
+        placed = steps.place(net.flats, sf.modules, CAT)
+        with self.assertRaises(steps.StepError):                # routed rates need the hands
+            steps.report_rates(placed.flats, CAT, layouts=placed.layouts)
+        laid = steps.report_rates(placed.flats, CAT, layouts=placed.layouts,
+                                  force=steps.Force(2, 4, note="hands 2 and 4"))
+        self.assertEqual(set(laid.routed), {"smelting"})
+        self.assertEqual(laid.lines[-1], "hands 2 and 4")
+        bom = steps.report_bom(placed.layouts, placed.flats, CAT)
+        self.assertEqual(sum(bom.need.values()), len(placed.layouts["smelting"].entities))
+        short = steps.report_bom(placed.layouts, placed.flats, CAT, stock={}, stock_name="x")
+        self.assertEqual({c.code for c in short.checks}, {"short-stock"})
+
+
 class FindingsAreData(unittest.TestCase):
     """SPEC B16: toolkit calls report design problems as data; a call raises only for a broken
     invariant or a misuse of the call."""

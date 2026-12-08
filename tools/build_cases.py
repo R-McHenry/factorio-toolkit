@@ -265,10 +265,51 @@ def run_case(case, folder):
     return out
 
 
-def run_cases(names, jobs=4, echo=None):
+def run_case_stores(case, folder):
+    """The same sources and the same committed layouts, built with the stores empty and with
+    them warm (SPEC U1, read as: the committed layouts are an input like the source; reuse is
+    what ``out/`` holds: the compile store, the nets' files, the failure memo, the checkpoints).
+
+    - ``cold``: the case as it came, ``out/`` removed, built;
+    - ``warm``: the case built once to fill ``out/``, its ``.fkp`` files put back as the case
+      came with them (the ones the build added removed), built again.
+
+    -> {"cold": ..., "warm": ...}, each as ``run_case``'s builds."""
+    import time
+    sys.path.insert(0, ROOT)
+    from fkcore.catalog import Catalog
+    cat = Catalog.load()
+    script = prepare(case, folder)
+    cold = folder + "-cold"
+    shutil.copytree(folder, cold, ignore=shutil.ignore_patterns("out"))
+    came = files(folder)
+
+    def one(scr):
+        t0 = time.perf_counter()
+        code, said = build(scr, cat=cat)
+        d = os.path.dirname(scr)
+        return {"code": code, "secs": round(time.perf_counter() - t0, 1),
+                "entities": entities(d), "reports": reports(d), "files": files(d),
+                "echo": [_SECONDS.sub("N s", ln) for ln in said]}
+
+    out = {"cold": one(os.path.join(cold, os.path.basename(script)))}
+    build(script, cat=cat)                                  # the warming build
+    for f in os.listdir(folder):
+        if f.endswith(".fkp"):
+            os.remove(os.path.join(folder, f))
+    for f, text in came.items():
+        with open(os.path.join(folder, f), "w", encoding="utf-8", newline="") as fh:
+            fh.write(text)
+    out["warm"] = one(script)
+    shutil.rmtree(cold, True)
+    return out
+
+
+def run_cases(names, jobs=4, echo=None, mode="history"):
     """Each case in its own process (the router keeps per-call state in module globals, and a
-    case must not see another's), ``jobs`` at a time, no console window. -> {case: run_case's
-    result, or {"error": text}}."""
+    case must not see another's), ``jobs`` at a time, no console window. ``mode``: ``history``
+    is ``run_case``, ``stores`` is ``run_case_stores``. -> {case: that result, or {"error":
+    text}}."""
     import json
     import subprocess
     import tempfile
@@ -281,7 +322,8 @@ def run_cases(names, jobs=4, echo=None):
             os.makedirs(game)
             res = os.path.join(tmp, "result.json")
             p = subprocess.run([sys.executable, os.path.abspath(__file__), "--run", case,
-                                "--folder", game, "--out", res], cwd=ROOT, capture_output=True,
+                                "--folder", game, "--out", res, "--mode", mode], cwd=ROOT,
+                               capture_output=True,
                                text=True, encoding="utf-8", errors="replace",
                                creationflags=nowin)
             try:
@@ -321,9 +363,10 @@ if __name__ == "__main__":
     ap.add_argument("--run", metavar="CASE")
     ap.add_argument("--folder")
     ap.add_argument("--out")
+    ap.add_argument("--mode", default="history", choices=("history", "stores"))
     a = ap.parse_args()
     if a.run:
-        got = run_case(a.run, a.folder)
+        got = (run_case_stores if a.mode == "stores" else run_case)(a.run, a.folder)
         with open(a.out, "w", encoding="utf-8") as fh:
             json.dump(got, fh)
     else:

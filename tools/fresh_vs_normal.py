@@ -1,26 +1,35 @@
-"""fresh_vs_normal: a normal build against a fresh one, entity for entity (SPEC U1). Stdlib only.
+"""fresh_vs_normal: is reuse invisible (SPEC U1)? Builds compared entity for entity. Stdlib only.
 
     python tools/fresh_vs_normal.py [CASE ...] [--jobs N] [--json OUT] [--show N]
+    python tools/fresh_vs_normal.py --no-history [CASE ...]
 
 SPEC U1: "Reuse is invisible. A result taken from a store is identical to the result of computing
-it fresh now. Any difference between a normal build and a fresh build is a bug." For each case of
+it fresh now. Any difference between a normal build and a fresh build is a bug." Each case of
 ``tools/build_cases.py`` (the examples under ``agent/docs/examples``, the bench designs of
-``tools/route_bench.py``, ``games/nauvis``; a CASE is a full name, a bare name or a kind) this
-builds three times in one scratch folder, each case in its own process:
+``tools/route_bench.py``, ``games/nauvis``; a CASE is a full name, a bare name or a kind) is built
+in a process of its own, and every entity of every layout written is compared (key, prototype,
+position, direction, attrs).
 
-1. ``first``: a normal build on what the case came with (nothing, for an example or a bench job;
-   the committed ``.fkp`` files, for a game);
-2. ``second``: a normal build again, on the first's history (its ``.fkp`` files, the net files in
-   ``out/design``, the compile store in ``out/compiled``);
-3. ``fresh``: ``fk build --fresh``, which reads none of that.
+**The default mode: stores empty against stores warm.** The committed layouts (the ``.fkp``
+files beside the source) are an input of the build, like the source; what is reused is what
+``out/`` holds (the compile store, the nets' files, the failure memo). The same sources and the
+same committed layouts are built twice (``build_cases.run_case_stores``):
 
-and compares every entity of every layout written (key, prototype, position, direction, attrs):
-``second`` against ``fresh`` is U1 as written; ``first`` against ``fresh`` says whether a build
-with no history is a fresh build (for a game it is not expected to be: the committed layouts are
-history). One line per case, then the entities that differ, ``--show`` of them (default 6).
+1. ``cold``: with ``out/`` removed;
+2. ``warm``: after a build has filled ``out/`` and the ``.fkp`` files have been put back as the
+   case came with them.
 
-Exit status 0 when no case differs between ``second`` and ``fresh``, 1 otherwise; ``--json``
-writes every difference.
+Any entity that differs between the two is a U1 finding.
+
+**--no-history: a build on its history against ``fk build --fresh``.** Three builds in one
+folder: ``first`` (on what the case came with), ``second`` (again, on the first's ``.fkp``
+files and stores), ``fresh`` (``--fresh``: none of that is read). ``second`` against ``fresh``
+is U1 read as "the committed layouts are a store too"; a game with committed routes differs
+there by design (its routes are pinned).
+
+One line per case, then the entities that differ, ``--show`` of them (default 6). Exit status 0
+when no case differs (``cold``/``warm``, or ``second``/``fresh``), 1 otherwise; ``--json`` writes
+every difference.
 """
 from __future__ import annotations
 
@@ -48,10 +57,17 @@ def differences(a, b):
 
 
 def judge(got):
-    """One case's run -> {"codes", "secs", "entities", "second_vs_fresh", "first_vs_fresh",
-    "first_vs_second"} (each a ``differences`` list), or {"error"}."""
+    """One case's run -> a dict of ``differences`` lists by the pair compared, with "codes",
+    "secs", "entities"; or {"error"}. A ``run_case_stores`` result gives "cold_vs_warm"; a
+    ``run_case`` result "second_vs_fresh", "first_vs_fresh", "first_vs_second"."""
     if "error" in got:
         return {"error": got["error"]}
+    if "cold" in got:
+        ents = {b: got[b]["entities"] for b in ("cold", "warm")}
+        return {"codes": [got[b]["code"] for b in ("cold", "warm")],
+                "secs": [got[b]["secs"] for b in ("cold", "warm")],
+                "entities": sum(len(v) for v in ents["cold"].values()),
+                "cold_vs_warm": differences(ents["cold"], ents["warm"])}
     ents = {b: got[b]["entities"] for b in ("first", "second", "fresh")}
     return {"codes": [got[b]["code"] for b in ("first", "second", "fresh")],
             "secs": [got[b]["secs"] for b in ("first", "second", "fresh")],
@@ -78,8 +94,13 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--json")
     ap.add_argument("--show", type=int, default=6)
+    ap.add_argument("--no-history", action="store_true",
+                    help="a build on its history against fk build --fresh")
     a = ap.parse_args(argv)
     names = build_cases.pick(a.cases)
+    main_pair = "second_vs_fresh" if a.no_history else "cold_vs_warm"
+    pairs = (("second_vs_fresh", "first_vs_fresh", "first_vs_second") if a.no_history
+             else ("cold_vs_warm",))
     t0 = time.time()
     res = {}
 
@@ -88,20 +109,20 @@ def main(argv=None):
         if "error" in j:
             print(f"ERROR      {case}: {j['error'].strip().splitlines()[-1][:200]}", flush=True)
             return
-        d = j["second_vs_fresh"]
-        word = "identical" if not d else "DIFFERENT"
+        word = "identical" if not j[main_pair] else "DIFFERENT"
         print(f"{word:<10} {case}: {j['entities']} entities, codes {j['codes']}, "
-              f"{j['secs']} s; second/fresh {len(d)}, first/fresh {len(j['first_vs_fresh'])}, "
-              f"first/second {len(j['first_vs_second'])} differ", flush=True)
+              f"{j['secs']} s; " + ", ".join(f"{p.replace('_vs_', '/')} {len(j[p])}"
+                                             for p in pairs) + " differ", flush=True)
 
-    build_cases.run_cases(names, a.jobs, echo=said)
-    bad = [c for c in names if res[c].get("second_vs_fresh")]
+    build_cases.run_cases(names, a.jobs, echo=said,
+                          mode="history" if a.no_history else "stores")
+    bad = [c for c in names if res[c].get(main_pair)]
     errs = [c for c in names if "error" in res[c]]
     first = [c for c in names if res[c].get("first_vs_fresh") and c not in bad]
     print()
     for c in names:
         j = res[c]
-        for label in ("second_vs_fresh", "first_vs_fresh", "first_vs_second"):
+        for label in pairs:
             d = j.get(label) or []
             if not d:
                 continue
@@ -110,10 +131,11 @@ def main(argv=None):
                 print(f"    {f} {k}\n        {label.split('_')[0]:<6} {x}\n        "
                       f"{label.split('_')[-1]:<6} {y}")
     print(f"\n{len(names)} cases in {time.time() - t0:.0f} s: "
-          f"{len(names) - len(bad) - len(errs)} identical second/fresh, {len(bad)} different"
-          + (f" ({', '.join(bad)})" if bad else "")
-          + f", {len(errs)} errors; {len(first)} more differ first/fresh"
-          + (f" ({', '.join(first)})" if first else ""))
+          f"{len(names) - len(bad) - len(errs)} identical {main_pair.replace('_vs_', '/')}, "
+          f"{len(bad)} different" + (f" ({', '.join(bad)})" if bad else "")
+          + f", {len(errs)} errors"
+          + (f"; {len(first)} more differ first/fresh"
+             + (f" ({', '.join(first)})" if first else "") if a.no_history else ""))
     if a.json:
         with open(a.json, "w", encoding="utf-8") as fh:
             json.dump(res, fh, indent=1)

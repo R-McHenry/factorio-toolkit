@@ -1,7 +1,7 @@
-"""tools/fresh_vs_normal.py (SPEC U1): a build on its own history lays what a fresh build lays,
-entity for entity, on a sample of the cases; and the one example where it does not, kept as an
-expected failure so the day it is mended shows. The whole set is
-``python tools/fresh_vs_normal.py`` (54 cases, ~30 s)."""
+"""tools/fresh_vs_normal.py (SPEC U1): reuse is invisible, on a sample of the cases, in both
+readings: the same sources and committed layouts built with the stores empty and warm; and a
+build on its own history against a fresh one. The whole set is ``python
+tools/fresh_vs_normal.py`` and ``--no-history`` (54 cases, ~45 s each)."""
 import importlib.util
 import os
 import sys
@@ -21,9 +21,28 @@ SAMPLE = ["example:gears", "example:smelting", "example:bus4", "example:steam",
 
 
 class FreshVsNormalTest(unittest.TestCase):
-    def run_cases(self, names):
-        got = fvn.build_cases.run_cases(names, jobs=4)
+    def run_cases(self, names, mode="history"):
+        got = fvn.build_cases.run_cases(names, jobs=4, mode=mode)
         return {c: fvn.judge(got[c]) for c in names}
+
+    def test_warm_stores_lay_what_empty_stores_lay(self):
+        """SPEC U1: the same sources and the same committed layouts, built with ``out/`` empty
+        and with it filled by an earlier build, lay the same entities."""
+        for case, j in self.run_cases(SAMPLE + ["game:nauvis", "example:compact"],
+                                      "stores").items():
+            self.assertNotIn("error", j, case)
+            self.assertEqual(j["codes"], [0, 0], case)
+            self.assertGreater(j["entities"], 0, case)
+            self.assertEqual(j["cold_vs_warm"], [], case)
+
+    @unittest.expectedFailure
+    def test_shape_routes_its_gears_with_the_stores_empty(self):
+        """SPEC U1, a known gap (docs/notes-spec-steps.md): example shape's second step routes
+        net gears only when ``out/frames.json`` holds module m's hull from the build before;
+        with ``out/`` empty the net fails (UNREACHED) against the module's whole frame. The
+        hull store changes the route: the router's (fkcore.hull, the route step)."""
+        j = self.run_cases(["example:shape"], "stores")["example:shape"]
+        self.assertEqual(j["cold_vs_warm"], [])
 
     def test_a_build_on_its_history_lays_what_a_fresh_one_lays(self):
         """SPEC U1: reuse is invisible; a normal build and a fresh build do not differ."""

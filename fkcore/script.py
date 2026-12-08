@@ -243,7 +243,9 @@ class Build:
                 if rec is not None and pre not in (rec["design"][0], rec["design"][1]):
                     rec = None
         if rec is not None:
-            return self._take(ln, rec)
+            got = self._take(ln, rec)
+            self._routed(cmd)
+            return got
         ctx.last = None
         before = stepstore.stat_tree(ctx.root) if self._key is not None else None
         _checks, stops = flow._one(ctx, ctx.script, ln, list(self.lines), label, self.written,
@@ -255,7 +257,17 @@ class Build:
             raise Stopped(f"{cmd}: {stops[0]}")
         if before is not None:
             self._save(ln, before, pre)
+        self._routed(cmd)
         return dict(ctx.layouts) if cmd == "route" else ctx.last
+
+    def _routed(self, cmd):
+        """After the route step the chain is keyed by what was routed (the layouts' text): the
+        route reads its own net files, which are not in its key, so the steps after it are
+        keyed by its result."""
+        if cmd == "route" and self._key is not None:
+            from . import fkp
+            self._key = stepstore.step_key(self._key, "routed", [
+                f + "\n" + fkp.dumps(lay) for f, lay in sorted(self.ctx.layouts.items())])
 
     def _state(self):
         ctx = self.ctx

@@ -49,6 +49,17 @@ class StepsGoldenTest(unittest.TestCase):
         got = golden.snapshot(names, jobs=4, quiet=True)
         self.assertEqual(golden.differences({c: want[c] for c in names}, got), [])
 
+    def test_the_script_paths_write_what_fk_build_writes(self):
+        """SPEC B5: the ``.fkb`` read into calls on a Build (``fkcore.script.run_fkb``) writes
+        everything ``flow.run`` writes; the Python script written from it
+        (``script.to_python``) the same layouts, and the same reports but for what names a
+        step's place in its script."""
+        names = ["example:gears", "example:compact", "example:ore-patch", "bench:sealed_module",
+                 "game:nauvis"]
+        one, two = golden.paths(names, jobs=4)
+        self.assertEqual(one, [])
+        self.assertEqual(two, [])
+
     def test_the_golden_file_has_every_case(self):
         want = golden._load(golden.GOLDEN)
         self.assertEqual(sorted(want), sorted(build_cases.cases()))
