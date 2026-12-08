@@ -344,7 +344,7 @@ class O3OnlyTheOracleWritesLua(unittest.TestCase):
         """SPEC O3: a script using the oracle sends no Lua: the oracle's tools and its tests
         outside this one call no ``.lua(`` and name no RCON; all of it is in fkcore/oracle.py."""
         root = os.path.dirname(HERE)
-        for rel in ("tools/hourglass_oracle.py", "tools/hourglass_live.py",
+        for rel in ("tools/hourglass_oracle.py", "tools/hourglass_live_oracle.py",
                     "tools/measure_lanes_oracle.py", "tests/test_oracle_more.py"):
             with open(os.path.join(root, rel), encoding="utf-8") as fh:
                 text = fh.read()

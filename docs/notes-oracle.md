@@ -213,7 +213,9 @@ the settle rule (window, tolerance, limit) is part of the test and is recorded.
 
 ## The old tools on the oracle (eighth round, 12-07)
 
-- `tools/hourglass_live.py` is rewritten on the oracle: same CLI (`--step` gone), same table;
+- `tools/hourglass_live_oracle.py` is `tools/hourglass_live.py` rewritten on the oracle (the old
+  file stays as main has it until the router branch merges: it edits it): same CLI (`--step`
+  gone), same table;
   each case in its own oracle, producers metered at their rate, consumers capped at theirs (the
   old tool's set-up), counted tick-exact. Its own Lua meter and its sleeps are gone. The last
   column is now `unput` (plates the producers could not put on over the window) in place of the

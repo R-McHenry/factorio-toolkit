@@ -1120,14 +1120,16 @@ rcon.print(helpers.table_to_json(out))
 """) or "{}")
         return {t: dict(v) for t, v in sorted(got.items())} if isinstance(got, dict) else {}
 
-    def flow(self, p, keys, ticks):
+    def flow(self, p, keys, ticks, strict=True):
         """Items that entered each belt tile of ``keys`` (.fkp keys of transport belts) over the
         next ``ticks`` ticks, counted exactly: the belt reads its contents in pulse mode (the
         items entering it each tick) into an arithmetic combinator that adds its own output back
         (a counter), stood beside it with its power; the counters are read at the window's two
         ends. -> {key: {item: items/s}}. Per tile, not per lane (the game's pulse has no lane).
         The combinator's one-tick delay shifts the window one tick earlier, the same at both
-        ends. The counters stay for later calls; the game advances (``advance``) meanwhile."""
+        ends. The counters stay for later calls; the game advances (``advance``) meanwhile.
+        ``strict=False``: a tile with no room for its counter within 3 tiles reads None instead
+        of raising."""
         ticks = int(ticks)
         if ticks <= 0:
             raise OracleError("ticks must be > 0")
@@ -1141,7 +1143,10 @@ rcon.print(helpers.table_to_json(out))
             pos = self._lua(_LUA_COUNTER.replace("__NAME__", _lua_q(row["name"]))
                             .replace("__X__", str(row["x"])).replace("__Y__", str(row["y"])))
             if not pos or pos.startswith("no"):
-                raise OracleError(f"{k}: no room for its counter within 3 tiles ({pos})")
+                if strict:
+                    raise OracleError(f"{k}: no room for its counter within 3 tiles ({pos})")
+                counters[k] = None
+                continue
             cx, cy = (float(v) for v in pos.split(","))
             counters[k] = (cx, cy)
         if new:
@@ -1152,16 +1157,18 @@ rcon.print(helpers.table_to_json(out))
             if hasattr(p, "_tiles"):
                 del p._tiles
 
+        live = [k for k in keys if counters.get(k)]
+
         def read():
-            spots = ", ".join(f"{{{x}, {y}}}" for x, y in (counters[k] for k in keys))
+            spots = ", ".join(f"{{{x}, {y}}}" for x, y in (counters[k] for k in live))
             return json.loads(self._lua(_LUA_READ_COUNTERS.replace("__SPOTS__", spots)) or "[]")
 
         a = read()
         self.advance(ticks)
         b = read()
         secs = ticks / 60.0
-        out = {}
-        for k, x, y in zip(keys, a, b):
+        out = {k: None for k in keys}
+        for k, x, y in zip(live, a, b):
             x, y = _counts(x), _counts(y)
             out[k] = {it: (y.get(it, 0) - x.get(it, 0)) / secs for it in sorted(set(x) | set(y))}
         return out
