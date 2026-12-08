@@ -122,3 +122,79 @@ committed routes.
 **The suite at `1aa4a3e` + the fluid count:** 252 modules, 3,157 tests, 7 red (the quotes), 255 s
 wall at 8 processes (1,674 s summed); `test_gateway`'s rate-limit test failed once under the
 load and passes alone. `router_tests.py --full`: 889 of 889, 115 s.
+
+## 2026-12-08: main's ask table merged (A5, `4bc0453` -> `0cab9c9`): what moved
+
+`steps.asks` is main's now (SPEC part 5): an end's figure is its `rate=`, or its machine's need
+or make at full speed times `duty=`; a consumer is capped at the net's supply and a driver at
+the net's need (P1); an unrated consumer that shares its net, and an `intermittent` end, is owed
+a connection and no rate. The router sizes from it (`route._sizing` -> `steps.need_of`), so the
+figures of every design that wrote no rate on a shared or chest end changed.
+
+**Tests.** 34 router-suite tests and 11 outside its globs went red at the merge. None was a
+route fault of the merge itself; each was a design whose ends the table reads differently:
+
+- machines asked at full speed where the rate model asked them less (`test_route.PatchTest`'s
+  counts, `test_split_lanes`' sulfur hand, `test_routed`'s circuit cell, `test_avail`,
+  `test_boot_friction`: long hands or fast ones by what the figure needs; the tests take either
+  where the hand type was not their point);
+- chests with no rate sharing a net, owed nothing now, so one hand where there were more:
+  the tests and two bench jobs (`route_bench` fan_out and corridor_bound) write `rate=` on them
+  (`test_hand_options`, `test_ladder`, `test_unit_ports`);
+- `plastic-cell.fk`: its box had no rate, and the stack's top `p_in` is open, so the table read
+  every plastic net as "neither side of the net states a rate" and the plants' drops were sized
+  as nothing (1.20 of 2.00/s laid, the through belt not kept apart: 8/s on a lane of 7.5). The
+  example's box says `rate=8/s` now; with it the table gives the plants 2/s and the ports 8/s;
+- games/nauvis `boot` negotiates its three nets over eight net lines where it took three
+  (`test_background` stops at the 11th line to land in `main`);
+- `test_oracle_more`'s productivity cell is fed by five hands where one stood (5.37 plates/s
+  where 2.60); the measure warms to settle (600 ticks left 0.3/s still filling the belt);
+- `tests/golden/steps.json` retaken twice (23 cases moved, then plastic-cell);
+  `games/lab-kxm/kxm.fkp` laid again by a paper build; `test_compact`'s quote is `[95, 18]`.
+
+Three tests hold a limit of this router and are expected failures with the fact beside them:
+
+- `test_direct_share` (a split net direct where it can): at 4 plates/s and 2 gears/s from one
+  chest the pair job fails, "all_iron_plate: q/c0 breaks the lanes";
+- `test_route_orders` (the spread inside the design's bar): early-mall's four orders lay 158,
+  151, 155, 154 carriers, 4.6% apart against the 2.0 bar;
+- `test_tap_order`: the router sizes to the table (m at full speed capped by the 1.5/s
+  supplied) while the tap order (`route._over_asks`) and the judge's asks
+  (`flowcut.design_asks`) are the rate model's still; p gets 0.50 of the 0.75 the judge asks.
+
+**Found on the way, not the router's.** `rate=` and `intermittent` written on the ends of a
+`split` net are not carried to the nets elaborate derives from it (`all_iron_plate` and the
+like keep full-speed figures). The table's conduits settle by fixed point and leave float noise
+in figures (10.00000000003638).
+
+**Suite at `0cab9c9`:** 255 modules, 3,197 tests, 7 red (the quotes), about 265 s wall at 8
+processes (1,672 s summed). `router_tests.py --full`: 889 of 889, 68 s.
+
+**Corpus at `0cab9c9`** (`tools/corpus.py baseline`, 12 non-bay entries, oracle pool of 4, 184 s):
+the same as before the merge. Judge passes 11 of 12, the oracle agrees on 7; refuted: 16to16
+(c14 1.30, c15 0.00 of 1.4), 24to24 (c23 1.17 of 2), 32to32 (c31 1.18 of 2), uneven (c6, c7 1.05
+of 1.15); 32to16 short on both (c0 2.91 of 4). Seconds per round as before (r1 0.1-0.6, 32to16
+r3/r4 6.7).
+
+The ten unadmitted entries (`corpus.py route NAME --all-rounds --oracle`), oracle got/ask and
+route seconds a round; every round of an entry lays the same (none of the round settings is
+taken but m2m, which is not taken here), and the figure before the merge (`c34deb2`) beside it
+where it was run:
+
+| Entry | Oracle | of ask | s a round | at c34deb2 |
+|---|---|---|---|---|
+| chain-pmchain | pm 0.59/1.019 | 0.58 | 5-6 | 0.59 |
+| chain-purchain | pur 0.88/1.785 | 0.49 | 1.2 | 0.85 |
+| chain-rfchain | frames 0.00/0.96 (net rfchain/lube failed) | 0 | 25-34 | 0.00, same failure |
+| chain-bluchain | blu 2.42/3.199 | 0.76 | 6.5-9 | 2.46 |
+| mod-engmod | eng_a 1.12/1.574, eng_b 1.13/1.260 | 0.71, 0.90 | 1.6 | 1.13, 1.13 |
+| bay-efbay | out 0.37/0.95 | 0.39 | 10-12 | 0.37 |
+| bay-pmbay | out 1.18/2.037 | 0.58 | 7-8 | |
+| bay-purbay | out_a, out_b 0.90/1.786 | 0.50 | 2.6 | |
+| bay-rfbay | out_a, out_b 0.00/0.96 (c1/lube, c2/lube failed) | 0 | 48-69 | |
+| bay-blubay | out_a 2.39, out_b 2.44 of 3.199 | 0.75 | 10-11 | |
+
+So the table changed the figures of supply-bound designs and left the corpus where it was. The
+committed layouts of these entries (main's router) stand at 0.63-0.94 of the same asks; this
+router is under them on every one, and fails a fluid net (lube) on the two rf entries, which is
+where its seconds go (25-69 s a round against 1-12 for the rest).
