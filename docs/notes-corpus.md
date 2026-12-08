@@ -214,7 +214,7 @@ oracle part, on the corpus layouts.
 | 2 | hourglass-24to24, 32to32 (branch) | splitter `~plates/s0`, `output_priority: right`, left half to `~plates/b64` / `~plates/b80` | 1.0/s out of the non-preferred half from the start: the solver's steady state | 0.0/s for 10 to 15 game minutes, then the spill (`flow` b64 0.0 at 120 s warm; c0 met when settled) | a splitter half's share under an output priority: `throughput` (splitters, "fills its preferred output first"; the backward pass's acceptances). Right in steady state; the gap is time to steady state, which no judge figure carries |
 | 3 | hourglass-24to24 (branch) | right lane of `~plates/b68..b70` (x 10.5, y 25.5..23.5) after `~plates/s11` and `~plates/li22` | that lane at exactly 7.5/s (full yellow lane) with p9, p10 at 2.0 and p8's hand adding 0.5 | p9, p10 put on 1.55, 1.53; the tiles carry 11.3/s against the judge's 9.5 (`flow`, per tile) | a lane fed partly by an inserter reaching its full 7.5/s: lane capacity in `lanes.build` / `lanephys`; not proven per lane (needs per-lane `flow`) |
 | 4 | hourglass-32to16 (branch, every rung) | c15's hands `~plates/i30` (2.5), `~plates/i31` fed 1.25 by `~plates/b79`'s right lane | c15 3.75 of 4 | c15 4.00 (`measure`, settled) | as 1 (pick split); the judge's own short end is not short in the game |
-| 5 | hourglass-32to16 (branch, every rung) | c0's hands `~plates/i0` (2.5), `~plates/i1` (1.5 via `~plates/s3`, `s5`) | c0 4.0 | c0 2.91, p6, p7 1.46 of 2 (`measure`, settled after 6 windows) | not traced to an element yet |
+| 5 | hourglass-32to16 (branch, every rung) | c0's hands `~plates/i0` (2.5), `~plates/i1` (1.5 via `~plates/s3`, `s5`) | c0 4.0 | c0 2.91 (settled); `flow`: `~plates/b16` 3.70, `~plates/b20` 0.70 against the judge's 3.75 and 1.5, so i0 takes about 2.2 and `~plates/s3` sends b20 about half | a fast hand at hand 1 picking from a moving belt rated at its chest-to-chest 2.5/s (`lanes.inserter_rate`), and the split at `s3` (`throughput`) |
 | 6 | chain-puchain, bay-pubay | Buffer `puchain/pick` (`pick = Buffer @(136, 2)`, the chain's last stop before port `chips`) | a sink that asks INF and a source that offers INF of processing-unit at once; the solver feeds its demand from its own supply (1,000,002/s "delivered") and nothing reaches `chips`: PU reads 0.00 | the lab measured 4.8 PU/s a bay through the same buffer | `routed._ends` (a sink with `drain=None` asks INF; `m.source` adds INF supply on the same node) |
 
 On main's own layouts of the four cases the judge and the oracle agree on which ends are short
@@ -440,6 +440,14 @@ mod-engmod (3), mod-redmod (6): 150 port ends. Each bay, chain and mod README ha
 `port NAME : DIR ITEM rate=R/s @EDGE` lines for when the language takes them, e.g.
 `port out_a : out automation-science-pack rate=8.3333/s @s61`. The hourglass and smelter
 figures are all on chests and in `design.fk`.
+
+## Merge readiness (12-08)
+
+`main` (4.4.0 and the oracle, `0373725`) is merged in. The whole suite on this branch
+(`assessment-20261206\compareullsuite.py`, 6 jobs): 228 modules, 2842 tests, 14 red, the 14
+`docs/RELEASE-4.4.md` lists (test_examples_docs 3, test_hull 1, test_design 1,
+test_nauvis_terrain 2, test_flow 4, test_drill_cells 1, test_lanes_pairs 1, test_layout 1).
+`test_corpus` is green.
 
 ## What is not done
 
