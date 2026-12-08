@@ -782,6 +782,16 @@ def main(argv):
         code = local(cfg, ["material", "."] + rest)
         footer(cfg)
         return code
+    if cmd == "apply":
+        # 5.0.1: the game half of a build alone, on the layout the last build wrote: the script's
+        # diff, live stock and apply lines, with its options and its stop_on (fk build --to
+        # write_layout, look at it, then fk apply). It waits for a running build, so it never
+        # pastes a layout half written.
+        with _build_lock():
+            push(cfg)
+            code = remote(cfg, ["apply", ".", "--script", _script()] + rest)
+            pull(cfg)
+        return code
     if cmd in AREA_FIRST:
         rest = _area(rest)
     if cmd in HOST:

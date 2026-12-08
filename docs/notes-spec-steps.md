@@ -687,6 +687,8 @@ Left out of the player docs, as the player's `fk` cannot reach them yet:
   always runs `game\<surface>.build.fkb`, and `fkcore build X.py` is not a player command.
 - `fk apply`. It is a `fkcore` command but not in agent/fk.py's command sets, so the player's
   `fk apply` says "unknown command". The build's own `apply` line is how a player pastes.
+  (Closed after 5.0.0: `fk apply` is the script's game lines alone, `fkcore apply . --script`,
+  on the layout the last build wrote, under the build lock. TOOLKIT.md has its row.)
 - `patch=` rows. They come from a Python script's `b.after` patches.
 - `fkcore.climb` (19b3b5a), the ladder past rung 1 for one unit, is a library function for a
   Python script.

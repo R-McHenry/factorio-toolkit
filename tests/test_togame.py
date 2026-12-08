@@ -285,6 +285,22 @@ class AgentTest(unittest.TestCase):
             ("here", ["build", "nauvis.build.fkb", "--no-game"]), "push",
             ("host", ["apply", ".", "--script", "nauvis.build.fkb", "--yes"]), "pull"])
 
+    def test_fk_apply_is_the_scripts_game_lines_alone(self):
+        """5.0.1: ``fk apply`` (absent in 5.0.0: "unknown command") pastes the layout the last
+        build wrote through the script's game lines and stop_on, as ``fk build``'s paste does."""
+        fk = self.fk
+        log = self.calls
+        with mock.patch.object(fk, "RUN", self.root), mock.patch.object(fk, "STAMP", self.root), \
+                mock.patch.object(fk, "_config", lambda: {"host": "x"}), \
+                mock.patch.object(fk, "_script", lambda: "nauvis.build.fkb"), \
+                mock.patch.object(fk, "push", lambda cfg: log.append("push")), \
+                mock.patch.object(fk, "pull", lambda cfg, stats=False: log.append("pull")), \
+                mock.patch.object(fk, "remote", lambda cfg, a, footer=True, data=None:
+                                  log.append(("host", a)) or 0):
+            self.assertEqual(fk.main(["apply", "--yes"]), 0)
+        self.assertEqual(self.calls, ["push", ("host", [
+            "apply", ".", "--script", "nauvis.build.fkb", "--yes"]), "pull"])
+
     def test_a_build_that_stops_pastes_nothing(self):
         self.assertEqual(self.build([], local_code=3), 3)
         self.assertEqual([c for c in self.calls if c != "push"],
