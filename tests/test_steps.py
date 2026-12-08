@@ -66,8 +66,8 @@ def by_steps(d, write=True):
     got = {}
     got["elaborate"] = net = steps.elaborate(mods, CAT)
     got["size"] = sized = steps.size(net.flats, mods, CAT, surface=sf)
-    flats = sized.flats
-    got["place"] = placed = steps.place(flats, mods, CAT)
+    got["place"] = placed = steps.place(sized.flats, mods, CAT)
+    flats = placed.flats
     layouts = dict(placed.layouts)
     got["route"] = {}
     for factory, lay in placed.layouts.items():
@@ -142,7 +142,7 @@ class StepsAreFunctions(unittest.TestCase):
         script can hold several candidates."""
         got = by_steps(self.b, write=False)
         routed = {f: r.layout for f, r in got["route"].items()}
-        flats = got["size"].flats
+        flats = got["place"].flats
         text = {f: fkp.dumps(lay) for f, lay in routed.items()}
         held = dict(routed)
         a = steps.hands(routed, flats, CAT, mode="maximize", route_hand="any")
@@ -151,7 +151,9 @@ class StepsAreFunctions(unittest.TestCase):
         self.assertEqual({f: fkp.dumps(lay) for f, lay in routed.items()}, text)   # its layouts
         self.assertIsNot(a.layouts, routed)
         self.assertNotEqual(fkp.dumps(b.layouts["smelting"]), text["smelting"])
-        self.assertEqual(set(steps.STEPS) - set(got), {"asks", "write_layout"})
+        self.assertEqual(set(steps.STEPS) - set(got), {
+            "asks", "write_layout", "read_surface", "read_terrain", "report_rates",
+            "report_bom"})
 
 
 class FindingsAreData(unittest.TestCase):

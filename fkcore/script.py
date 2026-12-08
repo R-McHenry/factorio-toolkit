@@ -1,0 +1,496 @@
+"""fkcore.script: a build as a Python script (SPEC B5, B10, B13, B17).
+
+A build script is a function that takes a ``Build`` and calls its steps in order::
+
+    from fkcore import script, steps
+
+    def build(b):
+        b.read_surface("nauvis")
+        b.read_terrain("map")
+        b.elaborate()
+        b.place(keep="pinned")
+        b.route(only="stale", hand="any")
+        b.cover_power(pole="any")
+        b.floorplan()
+        b.checks()
+        b.write_layout()
+
+    code, ctx = script.run(build, "game", force=steps.Force(hand=3, bulk_hand=4))
+
+``fkcore/default_build.py`` is the build ``fk build`` runs, written this way. ``calls`` reads a
+``.fkb`` file into the same calls, ``run_fkb`` runs them, and ``to_python`` writes them out as a
+script to copy and change.
+
+**What a Build is.** The build's named values and its runner. The values are the ones the steps
+of ``fkcore.steps`` take and return: ``b.surface``, ``b.ground``, ``b.flats``, ``b.previous``,
+``b.layouts``, ``b.composed``, ``b.surface_layout``, ``b.findings``. A step method gathers its
+inputs from them, calls the step's function, keeps what it returned, writes the report
+(``out/<step>.txt``) and says the summary line; it returns the step's result (``Netlist``,
+``Placement``, ``Laid``, ...). The route step and the two that need a game (``diff``,
+``apply``) are still ``fkcore.flow``'s: ``b.route`` returns the layouts as routed.
+
+**Options** are keywords: ``b.route(only="stale", retry_failed="changed")`` is the ``.fkb``
+line ``route --only stale --retry-failed changed``; ``True`` is a bare flag, a list is joined
+with commas, and words that take no flag are positional (``b.hands("minimize")``).
+
+**The force** (SPEC part 10: an input, not a file a step reads). ``Build(force=steps.Force(...))``
+gives the hands the route, hands, tier and rates steps use. Left out, the hands are found as a
+``.fkb`` build finds them (a live read over the game link, else ``out/force.json``, else 1):
+that is the reader's way, for a script that was a ``.fkb``; ``read_force`` does the offline part
+of it for a script that wants the value.
+
+**Checks are calls the script chooses** (B10). ``b.checks(which=..., extra=...)`` runs the named
+checks of ``steps.DEFAULT_CHECKS`` (all of them by default) and the script's own; ``b.find(code,
+where, msg)`` adds a finding of the script's, which the next ``b.checks`` reports with the rest.
+
+**Candidates** (B13). A step's result is a value. A script may call ``fkcore.steps`` itself on
+``b.flats`` and ``b.layouts`` as often as it likes, compare what comes back, and put the one it
+chose in place with ``b.take(layouts=...)``.
+
+**Saved steps** (B17). With ``resume=True`` each step's result is saved as the step returns,
+keyed by the content of its inputs (``fkcore.stepstore``); a build run again takes every step
+whose inputs are as they were and runs from the first one that differs. A step taken says so on
+its summary line. The steps that talk to a game are never saved, and nothing after one is.
+
+**Stopping.** A finding of a ``stop_on`` code ends the build: ``Stopped`` is raised out of the
+step, ``run`` catches it and returns 1.
+"""
+from __future__ import annotations
+
+import dataclasses
+import os
+import pickle
+import time
+
+from . import avail as availmod
+from . import flow, snapshot, stepstore
+from . import steps as stepsmod
+from .catalog import Catalog
+from .elaborate import Check
+
+__all__ = ["Build", "Stopped", "run", "run_fkb", "calls", "to_python", "read_force", "Call"]
+
+#: the steps whose result is saved (B17): the ones that read no game
+SAVED = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "report_rates",
+         "place", "route", "hands", "tier", "cover_power", "cover_robots", "floorplan",
+         "report_checks", "write_layout", "stop_on")
+#: the build's state a saved step holds: every field of ``flow.Ctx`` but these
+_NOT_STATE = ("cat", "echo", "link", "link_lent", "link_error", "root", "script", "out",
+              "compiled", "fresh", "stop_on", "steps", "source", "check_extra")
+_TEXT = {"cover_power": "cover power", "cover_robots": "cover robots"}
+
+
+class Stopped(Exception):
+    """A finding of a ``stop_on`` code ended the build."""
+
+
+@dataclasses.dataclass(frozen=True)
+class Call:
+    """One step of a script: the ``Build`` method, its words and options, and (from a ``.fkb``)
+    the line it was: its number, its text, whether it stood after ``later:``."""
+    step: str
+    words: tuple = ()
+    options: tuple = ()          # ((name, value), ...) in the order written
+    later: bool = False
+    line: int = 0
+    text: str = ""
+
+    def args(self):
+        return _args(self.words, dict(self.options))
+
+
+def _args(words, options):
+    """The ``.fkb`` words of a call: the positional ones, then ``--name value`` for each
+    option."""
+    out = [str(w) for w in words]
+    for name, value in options.items():
+        if value is None or value is False:
+            continue
+        out.append("--" + name.replace("_", "-"))
+        if value is True:
+            continue
+        out.append(",".join(str(v) for v in value) if isinstance(value, (list, tuple))
+                   else str(value))
+    return out
+
+
+def read_force(root):
+    """The force's hands as the last ``diff`` (or ``fk sim play``) saved them in
+    ``<root>/out/force.json``, or ``Force()`` (hands of 1) with none saved: the offline part of
+    what a ``.fkb`` build does to find them."""
+    import json
+    try:
+        with open(os.path.join(root, "out", "force.json"), encoding="utf-8") as fh:
+            saved = json.load(fh)
+        hand, bulk = int(saved["hand"]), int(saved["bulk_hand"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return stepsmod.Force(note="inserter hands 1 (no out/force.json: no diff has saved the "
+                                   "force's yet)")
+    return stepsmod.Force(hand, bulk, note=f"inserter hands {hand}, bulk {bulk} (force "
+                                           f"{saved.get('force', '?')}'s research, "
+                                           "out/force.json)")
+
+
+class Build:
+    """One build of the game folder ``root`` (the module's docstring). Use it as a context
+    manager, or through ``run``.
+
+    ``name``: what the reports call the script. ``force``: a ``steps.Force``, or None for the
+    reader's way. ``stop_on``: the finding codes that end the build (``malformed`` always).
+    ``sized``: whether the script has a size step (``elaborate`` then reads the counts the last
+    build sized). ``fresh``: nothing of the builds before is read. ``resume``: save each step
+    and take the saved ones (B17). ``plan``: the script's lines when they are known ahead (a
+    ``.fkb``): the reports then count the steps and name the lines as ``fk build`` does."""
+
+    def __init__(self, root, *, name="build.py", cat=None, echo=print, force=None, stop_on=(),
+                 sized=True, fresh=False, resume=False, link=None, compiled=None, plan=None,
+                 script=None):
+        root = os.path.abspath(root)
+        self.name = name
+        self.plan = list(plan) if plan is not None else None
+        self.ctx = ctx = flow.Ctx(root, script or os.path.join(root, name), cat or Catalog.load(),
+                                  os.path.join(root, "out"))
+        ctx.compiled, ctx.fresh, ctx.echo = compiled, bool(fresh), echo
+        if link is not None:
+            ctx.link, ctx.link_lent = link, True
+        ctx.steps = [ln.cmd for ln in self.plan] if self.plan is not None else (
+            ["size"] if sized else [])
+        ctx.stop_on |= {flow._stop_code(c) for c in stop_on}
+        self.force = force
+        if force is not None:
+            ctx.hands = (force.hand, force.bulk_hand, force.note)
+        self.code = 0
+        self.lines = []              # the flow.Line of every step run so far
+        self.written = set()
+        self.taken = []              # the steps taken from the store this run
+        self._own = []               # the script's findings the next checks reports
+        self._began = time.monotonic()
+        self._timings = self._held = self._avail = None
+        from . import link as linkmod
+        live = link is not None or linkmod.mode() != "off"
+        self._store = stepstore.Store(root) if resume and not (force is None and live) else None
+        self._key = None
+
+    # -- the build's values -------------------------------------------------------------------
+    surface = property(lambda self: self.ctx.surface)
+    ground = property(lambda self: self.ctx.ground)
+    flats = property(lambda self: self.ctx.flats)
+    previous = property(lambda self: self.ctx.previous)
+    layouts = property(lambda self: self.ctx.layouts)
+    composed = property(lambda self: self.ctx.composed)
+    surface_layout = property(lambda self: self.ctx.surface_lay)
+    cat = property(lambda self: self.ctx.cat)
+    root = property(lambda self: self.ctx.root)
+    findings = property(lambda self: [c for _step, c in self.ctx.checks])
+
+    @property
+    def modules(self):
+        return stepsmod.modules_of(self.ctx.surface, self.ctx.root)
+
+    # -- open and close -----------------------------------------------------------------------
+    def __enter__(self):
+        ctx = self.ctx
+        self._avail = availmod._snapshot
+        self._held = snapshot.held()
+        self._snap = self._held.__enter__()
+        availmod.use(ctx.root)
+        os.makedirs(ctx.out, exist_ok=True)
+        ctx.source = flow._source_files(ctx.root)
+        self._timings = open(os.path.join(ctx.out, "timings.txt"), "w", encoding="utf-8",
+                             newline="\n")
+        if self._store is not None:
+            self._key = stepstore.base_key(ctx.root, fresh=ctx.fresh, force=self.force,
+                                           stop_on=ctx.stop_on, compiled=ctx.compiled)
+        return self
+
+    def __exit__(self, kind, exc, tb):
+        ctx = self.ctx
+        if self._timings is not None:
+            self._timings.close()
+        flow._close(ctx)
+        availmod._snapshot = self._avail
+        moved = snapshot.changed(self._snap)
+        self._held.__exit__(kind, exc, tb)
+        if moved:
+            names = ", ".join(os.path.relpath(p, ctx.root) for p in moved)
+            ctx.echo(f"changed while this build ran: {names}. It was laid from them as the "
+                     "build began; build again to lay the new source")
+        return kind is not None and issubclass(kind, Stopped)
+
+    # -- the runner ---------------------------------------------------------------------------
+    def step(self, cmd, *words, later=False, line=0, text=None, **options):
+        """Run one step by its ``.fkb`` name. The methods below are this, by name."""
+        if cmd not in flow.STEPS:
+            raise flow.FlowError(f"unknown step {cmd!r}")
+        args = _args(words, options)
+        k = len(self.lines) + 1
+        text = text or " ".join([_TEXT.get(cmd, cmd)] + args)
+        ln = flow.Line(line or k, cmd, args, text, later)
+        self.lines.append(ln)
+        ctx = self.ctx
+        if self.plan is not None:
+            label, where = f"{k:>2}/{len(self.plan)}", None
+        else:
+            label, where = f"{k:>2}", f"step {k} of {self.name}"
+        if self._key is not None and cmd not in SAVED:
+            self._key = None                    # a game step: nothing after it is saved
+        rec = pre = None
+        if self._key is not None:
+            self._key = stepstore.step_key(self._key, cmd, args)
+            rec = self._store.get(cmd, self._key)
+            if cmd == "route":
+                pre = None if ctx.fresh else stepstore.design_hash(ctx.root)
+                if rec is not None and pre not in (rec["design"][0], rec["design"][1]):
+                    rec = None
+        if rec is not None:
+            return self._take(ln, rec)
+        ctx.last = None
+        before = stepstore.stat_tree(ctx.root) if self._key is not None else None
+        _checks, stops = flow._one(ctx, ctx.script, ln, list(self.lines), label, self.written,
+                                   self._timings, self._began, where=where)
+        if stops:
+            rest = self.plan[k:] if self.plan is not None else []
+            flow._stopped(ctx, ctx.script, ln, stops, rest, self.written)
+            self.code = 1
+            raise Stopped(f"{cmd}: {stops[0]}")
+        if before is not None:
+            self._save(ln, before, pre)
+        return dict(ctx.layouts) if cmd == "route" else ctx.last
+
+    def _state(self):
+        ctx = self.ctx
+        return {f.name: getattr(ctx, f.name) for f in dataclasses.fields(ctx)
+                if f.name not in _NOT_STATE}
+
+    def _save(self, ln, before, pre):
+        ctx = self.ctx
+        try:
+            state = pickle.dumps(self._state(), protocol=5)
+        except (pickle.PicklingError, TypeError, AttributeError) as exc:
+            ctx.echo(f"  {ln.cmd}: not saved for a later build ({type(exc).__name__}: {exc})")
+            self._key = None
+            return
+        files = stepstore.written(ctx.root, before, stepstore.stat_tree(ctx.root))
+        post = stepstore.design_hash(ctx.root) if ln.cmd == "route" else None
+        self._store.put(ln.cmd, self._key, {
+            "summary": ctx.log[-1], "files": files, "state": state, "design": (pre, post),
+            "written": ln.cmd})
+
+    def _take(self, ln, rec):
+        """A saved step in place of the step: its files back, the build's state as it left it,
+        its summary said again."""
+        ctx = self.ctx
+        self._store.restore(rec)
+        for name, value in pickle.loads(rec["state"]).items():
+            setattr(ctx, name, value)
+        if self.force is not None:
+            ctx.hands = (self.force.hand, self.force.bulk_hand, self.force.note)
+        self.written.add(ln.cmd)
+        self.taken.append(ln.cmd)
+        said = rec["summary"].split("]", 1)[-1]
+        k = len(self.lines)
+        label = f"{k:>2}/{len(self.plan)}" if self.plan is not None else f"{k:>2}"
+        ctx.log[-1] = f"[{label}]{said}  (saved: its inputs are as they were)"
+        ctx.echo(ctx.log[-1])
+        return dict(ctx.layouts) if ln.cmd == "route" else ctx.last
+
+    # -- the steps ----------------------------------------------------------------------------
+    def read_surface(self, name, **o):
+        """``steps.read_surface``: the surface file and the committed layouts. -> SurfaceRead"""
+        return self.step("read_surface", name, **o)
+
+    def read_terrain(self, name="none", **o):
+        """``steps.read_terrain``: the ground (``none``: paper). ``reach=True``. -> Ground"""
+        return self.step("read_terrain", name, **o)
+
+    def run_models(self, **o):
+        return self.step("run_models", **o)
+
+    def elaborate(self, **o):
+        """``steps.elaborate``: the source to netlists. -> Netlist"""
+        return self.step("elaborate", **o)
+
+    def size(self, **o):
+        """``steps.size``: the ``n=auto`` rows counted. ``payback=``. -> Sized"""
+        return self.step("size", **o)
+
+    def report_rates(self, **o):
+        """``steps.report_rates``: the nominal rates, and the routed ones once laid. -> Rates"""
+        return self.step("report_rates", **o)
+
+    def place(self, **o):
+        """``steps.place``: every instance placed. ``keep=``, ``overlap=``. -> Placement"""
+        return self.step("place", **o)
+
+    def route(self, **o):
+        """The nets routed (``steps.route`` for each factory, by ``fkcore.flow``'s route step:
+        the net files, what stands, what is stale). -> {factory: Layout}"""
+        return self.step("route", **o)
+
+    def hands(self, mode="minimize", **o):
+        """``steps.hands``: the short hands chosen. -> Laid"""
+        return self.step("hands", mode, **o)
+
+    def tier(self, mode="minimize", **o):
+        """``steps.tier``: the belt tiers chosen. -> Laid"""
+        return self.step("tier", mode, **o)
+
+    def cover_robots(self, **o):
+        """``steps.cover_robots``: roboports over the logistic chests. -> Laid"""
+        return self.step("cover_robots", **o)
+
+    def cover_power(self, **o):
+        """``steps.cover_power``: poles over what needs power. -> Laid"""
+        return self.step("cover_power", **o)
+
+    def floorplan(self, **o):
+        """``steps.floorplan``: the plots composed on the surface. -> Floorplan"""
+        return self.step("floorplan", **o)
+
+    def checks(self, which=stepsmod.DEFAULT_CHECKS, extra=(), **o):
+        """``steps.checks``: the checks named in ``which`` and the script's own (``extra``, and
+        what ``find`` added), in one report. -> Checked"""
+        mine, self._own = self._own, []
+        mine = tuple(mine) + tuple(extra)
+        if mine and self._key is not None:
+            # the script's own findings are part of what the step is keyed by; a function has
+            # no content to key by, so nothing from here on is saved
+            self._key = (stepstore.step_key(self._key, "find", [str(c) for c in mine])
+                         if all(isinstance(c, Check) for c in mine) else None)
+        if tuple(which) != stepsmod.DEFAULT_CHECKS:
+            o = dict(o, checks=list(which))
+        self.ctx.check_extra = mine
+        try:
+            return self.step("report_checks", **o)
+        finally:
+            self.ctx.check_extra = ()
+
+    report_checks = checks
+
+    def report_bom(self, **o):
+        """``steps.report_bom``: the bill (``stock="live"`` reads the game). -> Bom"""
+        return self.step("report_bom", **o)
+
+    def write_layout(self, **o):
+        """``steps.write_layout``: the ``.fkp`` files written. -> Written"""
+        return self.step("write_layout", **o)
+
+    def diff(self, **o):
+        """What stands in the game against the design (``fkcore.flow``; needs a game)."""
+        return self.step("diff", **o)
+
+    def apply(self, **o):
+        """The paste (``fkcore.flow``; needs a game)."""
+        return self.step("apply", **o)
+
+    def stop_on(self, *codes, **o):
+        """Says which findings stop the build. The codes themselves are the Build's
+        ``stop_on=``: they hold from the first step."""
+        return self.step("stop_on", *codes, **o)
+
+    # -- what is not a step -------------------------------------------------------------------
+    def find(self, code, where, msg):
+        """A finding of the script's own: the next ``checks`` reports it with the rest, and a
+        ``stop_on`` code stops the build there."""
+        self._own.append(Check(code, where, msg))
+
+    def stock(self, when):
+        """The build's stock and material lines, said (``before_route`` or ``after_cover``)."""
+        if self.ctx.layouts:
+            flow._stock_say(self.ctx, when)
+
+    def take(self, *, layouts=None, flats=None):
+        """Put a candidate in place: the layouts (and netlists) the steps after this read. A
+        saved step is keyed by what was taken (the layouts' ``.fkp`` text)."""
+        from . import fkp
+        if flats:
+            self.ctx.flats.update(flats)
+        if layouts:
+            self.ctx.layouts.update(layouts)
+        if self._key is not None:
+            if flats:
+                self._key = None        # a netlist has no text to key by: nothing after is saved
+            else:
+                self._key = stepstore.step_key(self._key, "take", [
+                    f + "\n" + fkp.dumps(lay) for f, lay in sorted((layouts or {}).items())])
+
+
+def run(build, root, **options):
+    """Run a build script (a function of one ``Build``) on the game folder ``root``.
+    -> (exit code: 0 ran to its end, 1 stopped by a stop_on finding; the build's ``flow.Ctx``).
+    ``options`` are ``Build``'s."""
+    with Build(root, **options) as b:
+        build(b)
+    return b.code, b.ctx
+
+
+# -- the .fkb reader ----------------------------------------------------------------------------
+def calls(text, path="<fkb>", extra=None):
+    """A ``.fkb`` script as calls. -> ([Call], stop_on codes, the flow.Line of each)."""
+    lines = flow.with_options(flow.parse(text, path), extra)
+    out, stops = [], []
+    for ln in lines:
+        o = flow._opts(ln.args)
+        words = tuple(o.pop("_", ()))
+        if ln.cmd == "stop_on":
+            stops += list(ln.args)
+        out.append(Call(ln.cmd, words, tuple(o.items()), ln.later, ln.n, ln.text))
+    return out, stops, lines
+
+
+def _stock_calls(lines):
+    """Where a ``.fkb`` build says its stock: before the route step, after the last layout
+    step. -> {index of a line: "before_route"}, {index: "after_cover"}"""
+    pre, post = flow._stock_points(lines, 0, len(lines) - 1)
+    return ({} if pre is None else {pre: "before_route"},
+            {} if post is None else {post: "after_cover"})
+
+
+def run_fkb(script, cat=None, echo=print, link=None, extra=None, compiled=None, fresh=False,
+            resume=False, force=None):
+    """A ``.fkb`` build script read into calls and run on a ``Build``: what ``flow.run`` does
+    with it, without ``--from`` and ``--to`` (a saved step is how a build resumes here).
+    ``force``: None finds the hands as ``fk build`` does. -> (exit code, Ctx)."""
+    root = os.path.dirname(os.path.abspath(script))
+    with open(script, encoding="utf-8") as fh:
+        cs, stops, lines = calls(fh.read(), script, extra)
+    before, after = _stock_calls(lines)
+    with Build(root, name=os.path.basename(script), cat=cat, echo=echo, force=force,
+               stop_on=stops, fresh=fresh, resume=resume, link=link, compiled=compiled,
+               plan=lines, script=script) as b:
+        for i, c in enumerate(cs):
+            if i in before:
+                b.stock(before[i])
+            b.step(c.step, *c.words, later=c.later, line=c.line, text=c.text,
+                   **dict(c.options))
+            if i in after:
+                b.stock(after[i])
+    return b.code, b.ctx
+
+
+def to_python(text, path="<fkb>", name="build"):
+    """A ``.fkb`` script written out as a Python build script: the same steps with the same
+    options, to copy and change."""
+    cs, stops, lines = calls(text, path)
+    before, after = _stock_calls(lines)
+    sized = any(c.step == "size" for c in cs)
+    out = [f'"""{os.path.basename(path)} as a build script (fkcore.script.to_python)."""',
+           "from fkcore import script", "", "",
+           f"STOP_ON = {tuple(stops)!r}", f"SIZED = {sized!r}", "", "",
+           f"def {name}(b):"]
+    for i, c in enumerate(cs):
+        if i in before:
+            out.append(f'    b.stock("{before[i]}")')
+        method = "checks" if c.step == "report_checks" else c.step
+        parts = [repr(w) for w in c.words]
+        parts += [f"{k}={v!r}" for k, v in c.options]
+        if c.later:
+            parts.append("later=True")
+        out.append(f"    b.{method}({', '.join(parts)})")
+        if i in after:
+            out.append(f'    b.stock("{after[i]}")')
+    out += ["", "",
+            'if __name__ == "__main__":', "    import sys",
+            f"    code, _ctx = script.run({name}, sys.argv[1], stop_on=STOP_ON, sized=SIZED,",
+            "                            name=__file__)", "    sys.exit(code)", ""]
+    return "\n".join(out)

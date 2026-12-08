@@ -52,7 +52,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import math
+import math                              # noqa: F401 - the route step's region may
 import os
 import shlex
 import time
@@ -71,6 +71,7 @@ from . import terrain as terrainmod
 from .catalog import Catalog
 from .elaborate import LEVEL_NETS, Check
 from .steps import (_bridge_in_plots, _clashes, _classify, _invariant_checks,  # noqa: F401
+                    _dnp_lines, _plot_ground, _reach_mask,
                     _on_terrain, _overlap_checks, _overlap_report, _own, _pinned_covers,
                     _shared_text, landfill_tiles)
 
@@ -115,6 +116,8 @@ class Ctx:
     last_plan: object = None                         # 68-paste: the last diff's paste plan
     roboports: list | None = None                    # what the last diff read stands (REACH)
     hands: tuple | None = None                       # the force's (hand, bulk hand, note), read once
+    last: object = None                              # the last step's result (fkcore.steps), where it has one
+    check_extra: tuple = ()                          # a script's own findings for the next report_checks
     hand_requested: str | None = None                # route's --hand, as written (2.0.15)
     rates_runs: int = 0                              # report_rates steps run so far
     sized: object = None                             # the size step's fkcore.size.Sizing
@@ -335,45 +338,6 @@ def _read_roboports(ctx, r):
     return [tuple(float(v) for v in p[:4]) for p in rows if len(p) >= 4]
 
 
-def _reach_mask(t, cat, lines, checks):
-    """``read_terrain <name> --reach`` (3.4): the terrain with every tile of its area outside the
-    construction areas of the roboports that stood with power at the last ``read-terrain
-    --entities`` blocked, and every tile under a tree or rock whose box reaches out of them (no
-    robot may fly to it, so its deconstruction never runs). Routes, poles and placements then stay
-    where robots build. The bootstrap's S6 laid 94 rows north of Sci where no roboport reached,
-    and Test 3's S6 belts under two trees past the area's edge (FRICTION 11-11; its
-    reachmask.py). The design's own new roboports do not widen it: lay those first, read again.
-    -> (terrain, tiles added)."""
-    from . import robots
-    rows = terrainmod.roboports(t)
-    if rows is None:
-        checks.append(Check("no-terrain", "--reach", "the terrain has no roboports read: "
-                            "`fk read-terrain ... --entities` records them; nothing blocked"))
-        return t, 0
-    ports = [(p.x, p.y, p.cr) for p in robots.standing_rows(rows, cat) if p.powered]
-
-    def inside(x, y):
-        return any(abs(x - px) <= r and abs(y - py) <= r for px, py, r in ports)
-    x0, y0, x1, y1 = t.area
-    far = {(x, y) for x in range(x0, x1) for y in range(y0, y1)
-           if not inside(x + 0.5, y + 0.5)}
-    trees = set()
-    for r in t.removable.values():
-        for tx, ty in r["at"]:
-            h = 1.0 if r["type"] == "rock" else 0.5
-            if all(inside(tx + sx * h, ty + sy * h) for sx in (-1, 1) for sy in (-1, 1)):
-                continue
-            trees |= {(x, y) for x in range(math.floor(tx - h), math.floor(tx + h) + 1)
-                      for y in range(math.floor(ty - h), math.floor(ty + h) + 1)
-                      if x0 <= x < x1 and y0 <= y < y1}
-    add = (far | trees) - set(t.entities)
-    t = terrainmod.with_entities(t, set(t.entities) | add, t.entities_read)
-    lines.append(f"  --reach: {len(far)} tiles outside the construction areas of {len(ports)} "
-                 f"powered roboports, {len(trees - far)} more under trees and rocks that reach "
-                 "out of them: blocked")
-    return t, len(add)
-
-
 def _factories(ctx):
     if ctx.surface is None:
         raise FlowError("no surface read yet: the script needs read_surface first")
@@ -450,82 +414,20 @@ def s_read_surface(ctx, args):
     name = args[0] if args else None
     if not name:
         raise FlowError("read_surface <name>")
-    path = os.path.join(ctx.root, f"{name}.surface")
-    ctx.surface = surfacemod.load(path)
-    sf = ctx.surface
-    lines = [f"surface {sf.name}: {'free, ' if sf.free else ''}force {sf.force_name}, terrain "
-             f"{sf.terrain}, catalog {sf.catalog}, notify {sf.notify_mode}, watch plots "
-             f"{sf.watch['plots']} / sanctioned {sf.watch['sanctioned']}"]
-    lines += [f"  note: {n}" for n in sf.notes]
-    if sf.design:
-        lines.append(f"design {sf.design}: {len(sf.places)} plots from its top-level sealed "
-                     f"instances" + (f" (the {len(sf.lines_places)} place lines are not read "
-                                     "while a design is present)" if sf.lines_places else ""))
-    for p in sf.places.values():
-        lines.append(f"  place {p.factory} = {p.module} plot {p.x},{p.y} {p.w}x{p.h} rot {p.rot}"
-                     + (f" gap {p.gap}" if p.gap else "")
-                     + (f" patch {p.patch}" if p.patch else "")
-                     + f" ({p.lifecycle})")
-    for item, r in sf.targets.items():
-        lines.append(f"  target {item} {r * 60:g}/min")
-    checks = [Check("design", f"{sf.name} plot {note.split(':', 1)[0]}",
-                    note.split(": ", 1)[-1]) for note in sf.design_notes]
-    for p in sf.places.values():
-        prev = os.path.join(ctx.root, f"{p.module}.fkp")
-        if os.path.exists(prev) and not ctx.fresh:     # fk build --fresh: as if none were there
-            ctx.previous[p.factory] = fkp.load(prev)
-    return lines, checks
+    got = ctx.last = stepsmod.read_surface(ctx.root, name, fresh=ctx.fresh)
+    ctx.surface = got.surface
+    ctx.previous.update(got.previous)
+    return got.lines, got.checks
 
 
 def s_read_terrain(ctx, args):
     o = _opts(args)
-    name = (o.get("_") or ["none"])[0]
-    if name == "none":
-        return ["terrain none: no ore, water or cliffs constrain the layout (a paper surface)"], []
-    path = os.path.join(ctx.root, f"{name}.terrain.json")
-    if not os.path.exists(path):
-        return [f"terrain {name}: no {name}.terrain.json in the game codebase"], [
-            Check("no-terrain", name, "no terrain file; the layout is not checked against the ground")]
-    t = terrainmod.load(path)
-    lines, checks = terrainmod.summary(t, name), []
-    if o.get("reach"):
-        t, _more = _reach_mask(t, ctx.cat, lines, checks)
-    ctx.ground = t
-    ctx.terrain = set(t.blocked)
-    if ctx.surface is None:
-        return lines, checks
-    if t.surface != ctx.surface.name:
-        checks.append(Check("no-terrain", name, f"read from surface {t.surface}; this surface is "
-                                             f"{ctx.surface.name}"))
-    x0, y0, x1, y1 = t.area
-    for p in _factories(ctx):
-        outside = p.w * p.h - (max(0, min(x1, p.x + p.w) - max(x0, p.x))
-                               * max(0, min(y1, p.y + p.h) - max(y0, p.y)))
-        lines.append("  " + _plot_ground(t, p))
-        if outside:
-            checks.append(Check("no-terrain", f"{name} plot {p.factory}",
-                                f"{outside} of its {p.w * p.h} tiles are outside the terrain's "
-                                "area: unknown ground"))
-    return lines, checks
-
-
-def _plot_ground(t, p):
-    """One line: what the terrain holds inside a plot (blocked ground, ore by patch)."""
-    def inside(tile):
-        return p.x <= tile[0] < p.x + p.w and p.y <= tile[1] < p.y + p.h
-
-    parts = [f"{sum(1 for b in t.water if inside(b))} water",
-             f"{sum(1 for b in t.cliff_tiles if inside(b))} cliff",
-             f"{sum(1 for b in t.other if inside(b))} other blocked tiles"]
-    if t.entities_read is not None:
-        parts.append(f"{sum(1 for b in t.entities if inside(b))} standing-entity tiles "
-                     "(read-terrain --entities)")
-    for res, ps in sorted(t.patches.items()):
-        held = [(pt.n, sum(1 for tile in pt.tiles if inside(tile))) for pt in ps]
-        held = [(n, k) for n, k in held if k]
-        if held:
-            parts.append(f"{res} " + ", ".join(f"#{n} {k} tiles" for n, k in held))
-    return f"plot {p.factory} at {p.x},{p.y} {p.w}x{p.h}: " + "; ".join(parts)
+    got = ctx.last = stepsmod.read_terrain(ctx.root, (o.get("_") or ["none"])[0], ctx.cat,
+                                           reach=bool(o.get("reach")), surface=ctx.surface)
+    if got.terrain is not None:
+        ctx.ground = got.terrain
+        ctx.terrain = set(got.blocked)
+    return got.lines, got.checks
 
 
 def s_run_models(ctx, args):
@@ -538,7 +440,7 @@ def s_run_models(ctx, args):
 
 
 def s_elaborate(ctx, args):
-    got = stepsmod.elaborate(_modules(ctx), ctx.cat, ctx.previous, sized="size" in ctx.steps)
+    got = ctx.last = stepsmod.elaborate(_modules(ctx), ctx.cat, ctx.previous, sized="size" in ctx.steps)
     ctx.flats.update(got.flats)
     return got.lines, got.checks
 
@@ -559,7 +461,7 @@ def s_size(ctx, args):
             payback = parse_duration(o["payback"])
         except ValueError as exc:
             raise FlowError(f"size --payback {o['payback']}: {exc}") from None
-    got = stepsmod.size(ctx.flats, _modules(ctx), ctx.cat, ctx.previous, surface=ctx.surface,
+    got = ctx.last = stepsmod.size(ctx.flats, _modules(ctx), ctx.cat, ctx.previous, surface=ctx.surface,
                         ground=ctx.ground, payback=payback)
     if got.sizing is not None:
         ctx.flats.update(got.flats)
@@ -569,100 +471,22 @@ def s_size(ctx, args):
 
 def s_report_rates(ctx, args):
     """The nominal rate model per factory (V1); once a factory is laid out (after ``place`` and
-    ``route``), also its routed rates (V2, ``fkcore.routed``: the lanes and inserters as laid,
-    ``too-thin`` where a carrier binds). ``--hand N`` / ``--bulk-hand N``: the inserter hand
-    sizes (1 + the research bonus); ``auto`` (the default) reads the force's over the game link.
-    Run again later in the script (after ``route``), it reports in full but adds as checks only
-    what is new: ``too-thin``, and a ``target-not-met`` the nominal rates met and the routed ones don't
-    (the ``rate-not-met`` and ``target-not-met`` lines of the nominal model are the first run's)."""
+    ``route``), also its routed rates (``steps.report_rates``). ``--hand N`` / ``--bulk-hand N``:
+    the inserter hand sizes (1 + the research bonus); ``auto`` (the default) the force's
+    (``_hands``). Run again later in the script, it adds as checks only what is new."""
     o = _opts(args, hand="auto", bulk_hand="auto")
     for key in ("hand", "bulk_hand"):
         if o[key] != "auto":
             _count(o, key, lo=1)
     ctx.rates_runs += 1
-    again = ctx.rates_runs > 1
-    lines, checks, made, routed_made = [], [], {}, None
-    hands = None
-    for factory, flat in ctx.flats.items():
-        model = ctx.model(factory)
-        lines += rates.report(model, factory).splitlines() + [""]
-        from . import circuits
-        lim = circuits.limit_lines(flat)
-        lines += [f"limits {factory}:"] + [f"  {ln}" for ln in lim] + [""] if lim else []
-        lines += _dnp_lines(flat, factory)
-        for text, ok, value, target, op in model.asserts:
-            if not ok and not again:
-                checks.append(Check("rate-not-met", factory, f"{text}: {value * 60:.3f}/min"))
-        for net, item, can, want in ([] if again else rates.underfed(model)):
-            checks.append(Check(
-                "short-feed", f"{factory} net {net}",
-                f"{item}: its drivers make {can * 60:.1f}/min at most, its consumers would take "
-                f"{want * 60:.1f}/min, so they run at about {can / want:.0%} for it; "
-                f"`fk plan {item} {want * 60:.0f}/min` sizes the drivers"))
-        for net, feed, product, sink, takers in ([] if again else rates.carryover(model)):
-            who = takers[0] + (f" and {len(takers) - 1} more" if len(takers) > 1 else "")
-            checks.append(Check(
-                "feed-rides-on", f"{factory} net {net}",
-                f"{feed} rides the belt into {sink} with {product}: what {who} upstream don't take "
-                f"of it fills {sink}, and the belt stops for {product} too. Give {product} a belt "
-                f"of its own, or end the {feed} lane before the sink"))
-        for key, m in flat.machines.items():
-            for item, r in m.makes.items():
-                made[item] = made.get(item, 0.0) + r * model.util[key]
-        lay = ctx.layouts.get(factory)
-        if lay is not None:
-            from . import routed
-            if hands is None:
-                hands = _hands(ctx, o)
-            r_ = routed.solve(flat, lay, ctx.cat, model, hand=hands[0], bulk_hand=hands[1])
-            rlines, rchecks = routed.report(r_, factory)
-            lines += rlines + [""]
-            checks += rchecks
-            if ctx.sized is not None:
-                from . import size as sizemod
-                checks += sizemod.belts(ctx.sized, factory, r_)
-            routed_made = routed_made if routed_made is not None else {}
-            for key, m in flat.machines.items():
-                u = r_.util(key)
-                for item, rate in m.makes.items():
-                    if u is not None and rate != float("inf"):
-                        routed_made[item] = routed_made.get(item, 0.0) + rate * u
-    if ctx.surface is not None:
-        for item, want in ctx.surface.targets.items():
-            got = made.get(item, 0.0)
-            nominal_ok = ok = got >= want - 1e-9
-            text = f"{got * 60:.3f}/min nominal"
-            if routed_made is not None:
-                rgot = routed_made.get(item, 0.0)
-                ok = ok and rgot >= want - 1e-9
-                text += f", {rgot * 60:.3f}/min routed"
-            lines.append(f"target {item} {want * 60:g}/min: {'met' if ok else 'NOT met'}, {text}")
-            if not ok and not (again and not nominal_ok):
-                checks.append(Check("target-not-met", item, f"{text}, target {want * 60:g}/min"))
-    if hands is not None:
-        lines.append(hands[2])
-    return lines, checks
-
-
-def _dnp_lines(flat, factory):
-    """2.0.63: the DNP instances (do not populate: laid out and routed, never built, nothing in
-    the model), the topmost of each, and what their machines would make at full speed."""
-    tops = sorted(p for p in getattr(flat, "dnp", ()) if not any(
-        p.startswith(q + "/") for q in flat.dnp))
-    if not tops:
-        return []
-    would, n = {}, 0
-    for key, m in flat.machines.items():
-        if not m.extra.get("dnp") or m.source or m.sink:
-            continue
-        n += 1
-        for item, rate in m.makes.items():
-            would[item] = would.get(item, 0.0) + rate
-    made = ", ".join(f"{item} {rate * 60:.1f}/min" for item, rate in
-                     sorted(would.items(), key=lambda kv: -kv[1])[:6])
-    return [f"dnp {factory}: {', '.join(tops)}: laid out and routed, not built ({n} machine"
-            f"{'s' if n != 1 else ''}" + (f"; at full speed they'd make {made}" if made else "")
-            + ")", ""]
+    force = None
+    if any(ctx.layouts.get(factory) is not None for factory in ctx.flats):
+        hand, bulk, note = _hands(ctx, o)
+        force = stepsmod.Force(hand, bulk, note=note)
+    got = ctx.last = stepsmod.report_rates(
+        ctx.flats, ctx.cat, models=_models(ctx), layouts=ctx.layouts, surface=ctx.surface,
+        sizing=ctx.sized, force=force, again=ctx.rates_runs > 1)
+    return got.lines, got.checks
 
 
 def _overlap_pairs(o):
@@ -684,8 +508,15 @@ def _overlap_pairs(o):
 
 def s_place(ctx, args):
     allowed = _overlap_pairs(_opts(args))
-    got = stepsmod.place(ctx.flats, _modules(ctx), ctx.cat, ctx.previous, ground=ctx.ground,
+    got = ctx.last = stepsmod.place(ctx.flats, _modules(ctx), ctx.cat, ctx.previous, ground=ctx.ground,
                          allowed=allowed)
+    for factory, flat in got.flats.items():
+        # the netlist under its placed port tables (a copy): the model solved for the one given
+        # stands for it, the rates reading none of them
+        was = ctx.models.get(factory)
+        if was is not None and was[0] is ctx.flats.get(factory):
+            ctx.models[factory] = (flat, was[1])
+    ctx.flats.update(got.flats)
     ctx.previous.update(got.previous)
     ctx.renames.update(got.renames)
     ctx.layouts.update(got.layouts)
@@ -1944,7 +1775,7 @@ def s_hands(ctx, args):
     # a rung is only skipped when something was read: an empty snapshot is not "the network holds
     # nothing", it is "nobody looked yet" (a lab, a paper game, `fk build --to report_checks`)
     gate = availmod.buildable if availmod.snapshot().sup is not None else None
-    got = stepsmod.hands(ctx.layouts, ctx.flats, ctx.cat, mode=mode, allow=allow, hand=hand,
+    got = ctx.last = stepsmod.hands(ctx.layouts, ctx.flats, ctx.cat, mode=mode, allow=allow, hand=hand,
                          bulk_hand=bulk, downgrade=o.get("downgrade") is True,
                          previous=ctx.previous, models=_models(ctx),
                          route_hand=ctx.hand_requested, buildable=gate, note=note)
@@ -1966,7 +1797,7 @@ def s_tier(ctx, args):
     stepsmod.check_tier(mode, allow)
     budgets = {t: _count(o, t) for t in tiers.TIERS if o.get(t) is not None}
     hand, bulk, note = _hands(ctx, o)
-    got = stepsmod.tier(ctx.layouts, ctx.flats, ctx.cat, mode=mode, allow=allow,
+    got = ctx.last = stepsmod.tier(ctx.layouts, ctx.flats, ctx.cat, mode=mode, allow=allow,
                         budgets=budgets, hand=hand, bulk_hand=bulk,
                         downgrade=o.get("downgrade") is True, every=o.get("all") is True,
                         models=_models(ctx), note=note)
@@ -2010,7 +1841,7 @@ def s_cover_power(ctx, args):
     taken out; the design's poles are judged, ``NO_POWER`` naming each built machine none
     powers and ``power-split`` each network apart (``cover.check_power``)."""
     o = _opts(args, pole="medium-electric-pole")
-    got = stepsmod.cover_power(
+    got = ctx.last = stepsmod.cover_power(
         ctx.layouts, ctx.flats, ctx.cat, pole=o["pole"], robust=o.get("robust"),
         seed=o.get("seed"), area=o.get("area"), trim=o.get("trim", True),
         fresh=o.get("fresh") is True, flat=o.get("flat") is True, check=o.get("check") is True,
@@ -2041,7 +1872,7 @@ def s_cover_robots(ctx, args):
     leaves one that only DNP chests need ``dnp=1``, ``--trim off`` builds them all."""
     o = _opts(args, roboport="roboport", storage=None)
     free = ctx.surface is not None and ctx.surface.free
-    got = stepsmod.cover_robots(
+    got = ctx.last = stepsmod.cover_robots(
         ctx.layouts, ctx.flats, ctx.cat, roboport=o["roboport"], storage=o["storage"],
         trim=o.get("trim", True), fresh=o.get("fresh") is True, surface=ctx.surface,
         infra=() if free else _infra(ctx), previous=ctx.previous, blocked=_Blocked(ctx))
@@ -2054,7 +1885,7 @@ def s_floorplan(ctx, args):
     o = _opts(args)
     infra_path = os.path.join(ctx.root, f"{sf.name}.fkp")
     infra = fkp.load(infra_path) if os.path.exists(infra_path) else None
-    got = stepsmod.floorplan(sf, ctx.layouts, ctx.flats, ctx.cat,
+    got = ctx.last = stepsmod.floorplan(sf, ctx.layouts, ctx.flats, ctx.cat,
                              bridge_power=o.get("bridge_power"), infra=infra, ground=ctx.ground,
                              previous=ctx.previous, blocked=_Blocked(ctx))
     ctx.layouts.update(got.layouts)
@@ -2079,9 +1910,13 @@ def _write_domains(ctx, got):
 
 
 def s_report_checks(ctx, args):
-    """Connectivity of every net and the invariants, now; then every check line of the run."""
-    got = stepsmod.checks(ctx.layouts, ctx.flats, ctx.cat, composed=ctx.composed,
-                          surface=ctx.surface, prior=ctx.checks)
+    """Connectivity of every net and the invariants, now; then every check line of the run.
+    ``--checks a,b``: only those of ``steps.DEFAULT_CHECKS`` (SPEC B10)."""
+    o = _opts(args)
+    which = tuple(o["checks"].split(",")) if o.get("checks") else stepsmod.DEFAULT_CHECKS
+    got = ctx.last = stepsmod.checks(ctx.layouts, ctx.flats, ctx.cat, composed=ctx.composed,
+                                     surface=ctx.surface, prior=ctx.checks, which=which,
+                                     extra=ctx.check_extra)
     return got.lines, got.checks
 
 
@@ -2268,46 +2103,13 @@ def s_report_bom(ctx, args):
     o = _opts(args, stock="none")
     if o["stock"] == "live":
         return _bom_live(ctx)
-    need = {}
-    ents = (ctx.composed.entities.values() if ctx.composed is not None
-            else [e for lay in ctx.layouts.values() for e in lay.entities.values()])
-    for e in ents:
-        if not e.attrs.get("dnp"):                   # 2.0.63: never built
-            need[e.name] = need.get(e.name, 0) + 1
     stock = None
-    if o["stock"] == "live":
-        lines = ["stock live: needs the game link, which this offline build has not; needs only"]
-    elif o["stock"] != "none":
+    if o["stock"] != "none":
         with open(os.path.join(ctx.root, o["stock"]), encoding="utf-8") as fh:
             stock = json.load(fh)
-        lines = [f"stock from {o['stock']}"]
-    else:
-        lines = ["stock none: needs only"]
-    # FRICTION 11-11 (the bootstrap's S5): the stages ran on the kit's long-handed inserters until
-    # they ran out, and two hands stood as ghosts (one the refinery maker's): the bill now says
-    # which items nothing built in the design makes
-    made = set()
-    for flat in ctx.flats.values():
-        is_dnp = getattr(flat, "is_dnp", lambda _k: False)
-        for m in flat.machines.values():
-            if not is_dnp(m.inst):
-                made |= set(m.makes)
-    checks, unmade = [], []
-    for name in sorted(need, key=lambda n: (-need[n], n)):
-        have = None if stock is None else int(stock.get(name, 0))
-        maker = name in made or not ctx.cat.is_item(name)
-        if not maker:
-            unmade.append(name)
-        lines.append(f"  {name:<28} {need[name]:>5}" + ("" if have is None else f"  have {have}")
-                     + ("" if maker else "  no maker"))
-        if have is not None and have < need[name]:
-            checks.append(Check("short-stock", name, f"need {need[name]}, have {have}"
-                                + ("" if maker else ", and nothing built in the design makes it")))
-    lines.append(f"  {'total':<28} {sum(need.values()):>5}")
-    if unmade:
-        lines.append(f"  no maker: {len(unmade)} of the {len(need)} items come only from stock or "
-                     "the network (nothing built in the design makes them)")
-    return lines, checks
+    got = ctx.last = stepsmod.report_bom(ctx.layouts, ctx.flats, ctx.cat, composed=ctx.composed,
+                                         stock=stock, stock_name=o["stock"])
+    return got.lines, got.checks
 
 
 #: how many earlier copies of each .fkp out/fkp-history keeps
@@ -2328,7 +2130,7 @@ def s_write_layout(ctx, args):
         ownmod.save(ctx.root, ctx.surface.name, record)
         lines.append(f"own: {len(record)} entities of the last written .fkp files are the "
                      f"toolkit's own (out/own/{ctx.surface.name}.json)")
-    got = stepsmod.write_layout(ctx.layouts, _modules(ctx), ctx.cat, root=ctx.root,
+    got = ctx.last = stepsmod.write_layout(ctx.layouts, _modules(ctx), ctx.cat, root=ctx.root,
                                 surface=ctx.surface, surface_layout=ctx.surface_lay,
                                 history=os.path.join(ctx.out, "fkp-history"))
     # 2.0.4: the source these .fkp files were laid from, for the look (layout_source_changes)
@@ -2859,76 +2661,94 @@ def _stock_points(lines, first, last):
     return pre, (lay[-1] if pre is not None and lay else None)
 
 
-def _steps(ctx, script, lines, first, last, width, written, notes, timings):
+def _one(ctx, script, ln, upto, label, written, timings, began, notes=(), where=None):
+    """One step of a build, run: timed, its report written to ``out/<step>.txt`` (added to the
+    file when the script ran the step before), its findings kept, its checkpoint written, its
+    summary line said. ``upto``: the script's lines up to and including this one. ``label``:
+    what stands in the summary's brackets. ``where``: how the report's first line names the
+    step's place (a script line by default). -> (the step's findings, the ones that stop the
+    build). Shared by ``_steps`` and ``fkcore.script``."""
+    t0 = time.monotonic()
+    if ln.later:
+        try:
+            report, checks = STEPS[ln.cmd](ctx, ln.args)
+        except FlowError:
+            raise                         # a malformed line is still the script's error
+        except Exception as exc:      # noqa: BLE001 - off the critical path: it reports
+            report, checks = [f"failed (a later step; the build goes on): "
+                              f"{type(exc).__name__}: {exc}"], []
+    else:
+        report, checks = STEPS[ln.cmd](ctx, ln.args)
+    took = time.monotonic() - t0
+    timings.write(f"{ln.cmd:<14} line {ln.n:>3}  {took:8.1f} s  (at {t0 - began:7.1f} s)\n")
+    timings.flush()
+    report = report + availmod.drain()      # what inserter=any / --hand any / --pole any chose
+    report = report + list(notes)
+    ctx.checks += [(ln.cmd, c) for c in checks]
+    where = where or f"line {ln.n} of {os.path.basename(script)}"
+    text = [f"# {ln.text}   ({where})"] + report
+    if checks:
+        text += ["", "checks:"] + [f"  {c}" for c in checks]
+    # a step the script runs again adds its report to the same file, after the first's
+    with open(os.path.join(ctx.out, f"{ln.cmd}.txt"), "a" if ln.cmd in written else "w",
+              encoding="utf-8", newline="\n") as fh:
+        fh.write(("\n" if ln.cmd in written else "") + "\n".join(text) + "\n")
+    written.add(ln.cmd)
+    if ln.cmd in _LAYOUT or ln.cmd == "floorplan":
+        _write_checkpoint(ctx, ln.cmd, upto)
+    stops = [] if ln.later else _stopping(ctx, checks)
+    head = report[0] if report else ""
+    dead = sum(1 for c in ([c for _s, c in ctx.checks] if ln.cmd == "report_checks"
+                           else checks) if c.code == "logistic-out-of-range")
+    summary = (f"[{label}] {ln.text:<44} {head[:70]}"
+               + (f"  ({len(checks)} check lines)" if checks else "")
+               + (f"  !! LOGISTIC OUT OF RANGE: {dead} never fire" if dead else "")
+               + (f"  [{took:.0f} s]" if took >= SLOW_STEP else ""))
+    ctx.log.append(summary)
+    ctx.echo(summary)
+    return checks, stops
+
+
+def _stopped(ctx, script, ln, stops, rest, written):
+    """The build stops at ``ln``: said, with every hand edit a held paste names; the steps of
+    ``rest`` (the ones the run would have reached) say they did not run."""
     echo = ctx.echo
+    why = (f"stopped at line {ln.n} ({ln.cmd}): {len(stops)} {stops[0].code} "
+           f"line(s), first: {stops[0]}")
+    echo(why)
+    # 3.0: a held paste over hand edits names every one (the player says yes to a list)
+    hand = [c for c in stops if c.code == "by-hand"]
+    for c in hand[:30]:
+        echo(f"  by-hand: {c.msg}")
+    if hand:
+        echo(("  ... and more in out/diff.txt; " if len(hand) > 30 else "  ")
+             + "keep one: put it in the design; paste over them: fk build --yes")
+    # the steps this run would have reached say so, instead of keeping an earlier run's
+    # report (the first lead run's mall2 designer read stale report_checks and route
+    # lines after a build stopped at elaborate, 2026-10-21)
+    for later in rest:
+        if later.cmd in written:
+            continue
+        with open(os.path.join(ctx.out, f"{later.cmd}.txt"), "w", encoding="utf-8",
+                  newline="\n") as fh:
+            fh.write(f"# {later.text}   (line {later.n} of {os.path.basename(script)})\n"
+                     f"not run: the build {why}\n")
+        written.add(later.cmd)
+
+
+def _steps(ctx, script, lines, first, last, width, written, notes, timings):
     began = time.monotonic()
     pre, post = _stock_points(lines, first, last)
     for i in range(first, last + 1):
         ln = lines[i]
         if i == pre and ctx.layouts:
             _stock_say(ctx, "before_route")
-        t0 = time.monotonic()
-        if ln.later:
-            try:
-                report, checks = STEPS[ln.cmd](ctx, ln.args)
-            except FlowError:
-                raise                         # a malformed line is still the script's error
-            except Exception as exc:      # noqa: BLE001 - off the critical path: it reports
-                report, checks = [f"failed (a later step; the build goes on): "
-                                  f"{type(exc).__name__}: {exc}"], []
-        else:
-            report, checks = STEPS[ln.cmd](ctx, ln.args)
-        took = time.monotonic() - t0
-        timings.write(f"{ln.cmd:<14} line {ln.n:>3}  {took:8.1f} s  (at {t0 - began:7.1f} s)\n")
-        timings.flush()
-        report = report + availmod.drain()      # what inserter=any / --hand any / --pole any chose
-        if i == first:
-            report = report + notes
-        ctx.checks += [(ln.cmd, c) for c in checks]
-        text = [f"# {ln.text}   (line {ln.n} of {os.path.basename(script)})"] + report
-        if checks:
-            text += ["", "checks:"] + [f"  {c}" for c in checks]
-        # a step the script runs again adds its report to the same file, after the first's
-        with open(os.path.join(ctx.out, f"{ln.cmd}.txt"), "a" if ln.cmd in written else "w",
-                  encoding="utf-8", newline="\n") as fh:
-            fh.write(("\n" if ln.cmd in written else "") + "\n".join(text) + "\n")
-        written.add(ln.cmd)
-        if ln.cmd in _LAYOUT or ln.cmd == "floorplan":
-            _write_checkpoint(ctx, ln.cmd, lines[:i + 1])
-        stops = [] if ln.later else _stopping(ctx, checks)
-        head = report[0] if report else ""
-        dead = sum(1 for c in ([c for _s, c in ctx.checks] if ln.cmd == "report_checks"
-                               else checks) if c.code == "logistic-out-of-range")
-        summary = (f"[{i + 1:>2}/{width}] {ln.text:<44} {head[:70]}"
-                   + (f"  ({len(checks)} check lines)" if checks else "")
-                   + (f"  !! LOGISTIC OUT OF RANGE: {dead} never fire" if dead else "")
-                   + (f"  [{took:.0f} s]" if took >= SLOW_STEP else ""))
-        ctx.log.append(summary)
-        echo(summary)
+        _checks, stops = _one(ctx, script, ln, lines[:i + 1], f"{i + 1:>2}/{width}", written,
+                              timings, began, notes if i == first else ())
         if i == post and ctx.layouts and not stops:
             _stock_say(ctx, "after_cover")
         if stops:
-            why = (f"stopped at line {ln.n} ({ln.cmd}): {len(stops)} {stops[0].code} "
-                   f"line(s), first: {stops[0]}")
-            echo(why)
-            # 3.0: a held paste over hand edits names every one (the player says yes to a list)
-            hand = [c for c in stops if c.code == "by-hand"]
-            for c in hand[:30]:
-                echo(f"  by-hand: {c.msg}")
-            if hand:
-                echo(("  ... and more in out/diff.txt; " if len(hand) > 30 else "  ")
-                     + "keep one: put it in the design; paste over them: fk build --yes")
-            # the steps this run would have reached say so, instead of keeping an earlier run's
-            # report (the first lead run's mall2 designer read stale report_checks and route
-            # lines after a build stopped at elaborate, 2026-10-21)
-            for later in lines[i + 1:last + 1]:
-                if later.cmd in written:
-                    continue
-                with open(os.path.join(ctx.out, f"{later.cmd}.txt"), "w", encoding="utf-8",
-                          newline="\n") as fh:
-                    fh.write(f"# {later.text}   (line {later.n} of {os.path.basename(script)})\n"
-                             f"not run: the build {why}\n")
-                written.add(later.cmd)
+            _stopped(ctx, script, ln, stops, lines[i + 1:last + 1], written)
             _close(ctx)
             return 1, ctx
     _close(ctx)

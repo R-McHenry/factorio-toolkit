@@ -3,6 +3,7 @@
     python tools/steps_golden.py snapshot OUT.json [CASE ...] [--jobs N] [--dump DIR]
     python tools/steps_golden.py compare A.json B.json [--dump-a DIR --dump-b DIR]
     python tools/steps_golden.py check [CASE ...] [--golden tests/golden/steps.json]
+    python tools/steps_golden.py paths [CASE ...]      # .fkb, the script reader, the Python script
 
 The comparison ``fkcore/steps.py`` was built against (A1 of the SPEC work: the step wrappers of
 ``fkcore.flow`` became printers of what the step functions return, and ``fk build`` had to write
@@ -28,6 +29,7 @@ belt changes it, and it is taken again then (``snapshot tests/golden/steps.json`
 from __future__ import annotations
 
 import argparse
+import re
 import hashlib
 import json
 import os
@@ -47,18 +49,39 @@ def _sha(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
 
 
-def record(got):
-    """One case's ``build_cases.run_case`` result -> its record (see the module's text)."""
+_PLACE = re.compile(r"   \((?:line|step) \d+ of [^)]*\)$")
+_COUNT = re.compile(r"^\[\s*\d+(?:/\d+)?\] ")
+
+
+def loose(text):
+    """A report or the build's echo without what names a step's place in its script: the
+    ``(line N of F)`` of a report's first line, the ``[ k/n]`` of a summary line, and the
+    spacing of the step's own text. What is left is the same for a ``.fkb`` and for the Python
+    script written from it."""
+    out = []
+    for ln in text.split("\n"):
+        if ln.startswith("# ") and _PLACE.search(ln):
+            ln = " ".join(_PLACE.sub("", ln).split())
+        elif _COUNT.match(ln):
+            ln = " ".join(_COUNT.sub("", ln).split())
+        out.append(ln)
+    return "\n".join(out)
+
+
+def record(got, mask=None):
+    """One case's ``build_cases.run_case`` result -> its record (see the module's text).
+    ``mask``: a function each report and the echo go through first (``loose``)."""
     if "error" in got:
         return {"error": got["error"].strip().splitlines()[-1][:300]}
+    mask = mask or (lambda t: t)
     out = {}
     for b in BUILDS:
         g = got[b]
         out[b] = {"code": g["code"],
                   "files": {f: _sha(t) for f, t in sorted(g["files"].items())},
                   "entities": {f: len(e) for f, e in sorted(g["entities"].items())},
-                  "reports": {f: _sha(t) for f, t in sorted(g["reports"].items())},
-                  "echo": _sha("\n".join(g["echo"]))}
+                  "reports": {f: _sha(mask(t)) for f, t in sorted(g["reports"].items())},
+                  "echo": _sha(mask("\n".join(g["echo"])))}
     return out
 
 
@@ -77,12 +100,13 @@ def _dump(folder, case, got):
                 fh.write(t)
 
 
-def snapshot(names, jobs=4, dump=None, quiet=False):
-    """{case: record} of ``names``."""
+def snapshot(names, jobs=4, dump=None, quiet=False, path=None, mask=None):
+    """{case: record} of ``names``. ``path``: which way the builds are run
+    (``build_cases.build``: ``fkb``, ``script``, ``python``)."""
     out = {}
 
     def said(case, got):
-        out[case] = record(got)
+        out[case] = record(got, mask)
         if dump:
             _dump(dump, case, got)
         if not quiet:
@@ -90,8 +114,31 @@ def snapshot(names, jobs=4, dump=None, quiet=False):
             print(f"  {case}: " + (r["error"] if "error" in r else " ".join(
                 f"{b} {r[b]['code']}" for b in BUILDS)), flush=True)
 
-    build_cases.run_cases(names, jobs, echo=said)
+    was = os.environ.get("FK_BUILD_PATH")
+    if path:
+        os.environ["FK_BUILD_PATH"] = path
+    try:
+        build_cases.run_cases(names, jobs, echo=said)
+    finally:
+        if path:
+            if was is None:
+                os.environ.pop("FK_BUILD_PATH", None)
+            else:
+                os.environ["FK_BUILD_PATH"] = was
     return {c: out[c] for c in names}
+
+
+def paths(names, jobs=4):
+    """The three ways a build is run, compared on ``names``: ``flow.run`` on the ``.fkb``
+    against ``fkcore.script.run_fkb`` (the same file read into calls: everything equal), and
+    against the Python script ``fkcore.script.to_python`` writes from it (the layouts equal,
+    the reports and the echo equal but for what names a step's place: ``loose``).
+    -> (differences fkb/script, differences fkb/python)."""
+    fkb = snapshot(names, jobs, quiet=True, path="fkb")
+    scr = snapshot(names, jobs, quiet=True, path="script")
+    fkb_l = snapshot(names, jobs, quiet=True, path="fkb", mask=loose)
+    py_l = snapshot(names, jobs, quiet=True, path="python", mask=loose)
+    return differences(fkb, scr), differences(fkb_l, py_l)
 
 
 def differences(a, b):
@@ -152,8 +199,21 @@ def main(argv=None):
     k.add_argument("--golden", default=GOLDEN)
     k.add_argument("--jobs", type=int, default=4)
     k.add_argument("--dump")
+    w = sub.add_parser("paths")
+    w.add_argument("cases", nargs="*")
+    w.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args(argv)
     t0 = time.time()
+    if a.cmd == "paths":
+        names = build_cases.pick(a.cases)
+        one, two = paths(names, a.jobs)
+        print(f"{len(names)} cases, three builds each, four runs in {time.time() - t0:.0f} s")
+        print("fkb against script (everything): " + ("identical" if not one else ""))
+        print("\n".join(one), end="\n" if one else "")
+        print("fkb against python (layouts; reports but for the step's place): "
+              + ("identical" if not two else ""))
+        print("\n".join(two), end="\n" if two else "")
+        return 1 if one or two else 0
     if a.cmd == "snapshot":
         _save(a.out, snapshot(build_cases.pick(a.cases), a.jobs, a.dump), time.time() - t0)
         return 0

@@ -148,14 +148,33 @@ def prepare(case, folder):
     return script
 
 
-def build(script, fresh=False, cat=None):
-    """``flow.run`` on a prepared folder's script. -> (exit code or the exception's text, the
-    lines the build echoed)."""
+def build(script, fresh=False, cat=None, path=None, resume=False):
+    """One build of a prepared folder's script. -> (exit code or the exception's text, the
+    lines the build echoed). ``path`` (default: the environment's ``FK_BUILD_PATH``, else
+    ``fkb``): ``fkb`` is ``flow.run``; ``script`` is ``fkcore.script.run_fkb`` (the ``.fkb``
+    read into calls on a ``Build``); ``python`` is the script ``fkcore.script.to_python`` writes
+    from it, run. ``resume``: the script path saves its steps and takes the saved ones."""
     from fkcore import flow
     from fkcore.catalog import Catalog
+    path = path or os.environ.get("FK_BUILD_PATH") or "fkb"
     said = []
     try:
-        code, _ctx = flow.run(script, cat=cat or Catalog.load(), echo=said.append, fresh=fresh)
+        if path == "fkb":
+            code, _ctx = flow.run(script, cat=cat or Catalog.load(), echo=said.append,
+                                  fresh=fresh)
+        elif path == "script":
+            from fkcore import script as scriptmod
+            code, _ctx = scriptmod.run_fkb(script, cat=cat or Catalog.load(), echo=said.append,
+                                           fresh=fresh, resume=resume)
+        else:
+            from fkcore import script as scriptmod
+            space = {}
+            exec(compile(scriptmod.to_python(_read(script), script), script + ".py", "exec"),
+                 space)
+            code, _ctx = scriptmod.run(space["build"], os.path.dirname(script),
+                                       cat=cat or Catalog.load(), echo=said.append, fresh=fresh,
+                                       stop_on=space["STOP_ON"], sized=space["SIZED"],
+                                       resume=resume, name=os.path.basename(script) + ".py")
     except Exception as exc:                # noqa: BLE001 - the case's result
         code = f"{type(exc).__name__}: {exc}"
     return code, said
