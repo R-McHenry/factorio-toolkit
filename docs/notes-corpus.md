@@ -159,6 +159,53 @@ What each test showed (the lead's order):
 None of the four is admitted at any layout either toolkit lays. They stay as candidates; their
 asks are unchanged.
 
+**Later, with `warm="settle"` (oracle `85e5361`..`7dd5607`) and `inspect`/`flow`:**
+
+- 24to24 and 32to32 c0, now confirmed: `~plates/s0` (x 11, y 10.5, facing north) has
+  `output_priority: right`. Its left output `~plates/b64` (24to24; `~plates/b80` in 32to32) feeds
+  the trunk `~plates/b0..b16` to c0. `flow` over 30 s after a 120 s warm: b64 0.0, b0 1.0, b16 1.0
+  items/s (24to24); b80 0.0, b0 1.0, b16 1.0 (32to32): c0 gets p0's hand `~plates/li0` alone. The
+  judge sends 1.0/s out of s0's left half. In the game that half carries nothing until the right
+  output backs up, which takes 10 to 15 game minutes: settled with 180 s windows, 24to24 c0 reads
+  1.889 (start tick 54,600) and 32to32 c0 is met (start tick 65,400). So the judge's steady state
+  is right in the end; the slow fill is the finding. **Oracle finding:** with 60 s windows `settle`
+  stopped 32to32 after 3 windows with c0 at 1.00 (two windows agreed on the plateau before the
+  spill), so "settled" can mean "flat for two windows" on a layout that is still filling.
+- 32to16 c0 at 8x warm (960 s): 2.911; `settle` (180 s windows): 2.911 after 6 windows. It is
+  settled, not rising: c0 is really short, with p6 and p7 putting on 1.46 of 2.
+- The persistent shortfalls after settling: 16to16 c15 0.00 (p1 0.30, p2 1.00), 24to24 c23 1.17
+  (p9 1.55, p10 1.53), 32to32 c31 1.18 (p9, p10 1.54), 32to16 c0 2.91 (p6, p7 1.46). Each is a
+  pair of producers that cannot put on their rate and a consumer at the far end that misses it.
+  For 24to24: the judge loads the right lane of `~plates/b69`/`b70` (x 10.5, y 24.5, 23.5) to
+  exactly its 7.5/s (p9 and p10 through `~plates/s11`, plus 0.5 from p8's hand `~plates/li22`); the
+  game moves 11.3 items/s over those tiles (both lanes; `flow` has no lanes), the judge 9.5. Which
+  lane holds the surplus needs a per-lane reading: **wanted from the oracle: `flow` per lane**
+  (items entering lane 1 and lane 2 of a tile over a window).
+
+## Judge against oracle (C5)
+
+One row per fault: where the main judge (`fkcore.routed.solve` on `fkcore.throughput`) and the
+oracle part, on the corpus layouts.
+
+| # | Case | Element (.fkp key) | The judge assumes | The game does (call) | Judge code |
+|---|---|---|---|---|---|
+| 1 | hourglass-16to16 (branch layout) | `~plates/i0`, `i1`, `i2` (c0..c2's hands) picking from `~plates/b24..b27`, whose right lane (from p0..p2 via `~plates/b6`) dead-ends at `~plates/s2` | each hand takes 0.7/s from each lane, so the right lane drains 4.2/s and p1, p2 put on 1.4 each | the hands take mostly the full left lane; the right lane backs up: `inspect` `~plates/li1` "waiting_for_space_in_destination", `~plates/b6` lanes 4/3; `measure` p1 0.30, p2 1.00, c15 0.00 | an inserter's pick split across the two lanes of its pickup belt: `throughput._solve_item` (the even/needed split at a node's inputs), the pickup edges from `lanes.build` (`via == "pickup"`) |
+| 2 | hourglass-24to24, 32to32 (branch) | splitter `~plates/s0`, `output_priority: right`, left half to `~plates/b64` / `~plates/b80` | 1.0/s out of the non-preferred half from the start: the solver's steady state | 0.0/s for 10 to 15 game minutes, then the spill (`flow` b64 0.0 at 120 s warm; c0 met when settled) | a splitter half's share under an output priority: `throughput` (splitters, "fills its preferred output first"; the backward pass's acceptances). Right in steady state; the gap is time to steady state, which no judge figure carries |
+| 3 | hourglass-24to24 (branch) | right lane of `~plates/b68..b70` (x 10.5, y 25.5..23.5) after `~plates/s11` and `~plates/li22` | that lane at exactly 7.5/s (full yellow lane) with p9, p10 at 2.0 and p8's hand adding 0.5 | p9, p10 put on 1.55, 1.53; the tiles carry 11.3/s against the judge's 9.5 (`flow`, per tile) | a lane fed partly by an inserter reaching its full 7.5/s: lane capacity in `lanes.build` / `lanephys`; not proven per lane (needs per-lane `flow`) |
+| 4 | hourglass-32to16 (branch, every rung) | c15's hands `~plates/i30` (2.5), `~plates/i31` fed 1.25 by `~plates/b79`'s right lane | c15 3.75 of 4 | c15 4.00 (`measure`, settled) | as 1 (pick split); the judge's own short end is not short in the game |
+| 5 | hourglass-32to16 (branch, every rung) | c0's hands `~plates/i0` (2.5), `~plates/i1` (1.5 via `~plates/s3`, `s5`) | c0 4.0 | c0 2.91, p6, p7 1.46 of 2 (`measure`, settled after 6 windows) | not traced to an element yet |
+| 6 | chain-puchain, bay-pubay | Buffer `puchain/pick` (`pick = Buffer @(136, 2)`, the chain's last stop before port `chips`) | a sink that asks INF and a source that offers INF of processing-unit at once; the solver feeds its demand from its own supply (1,000,002/s "delivered") and nothing reaches `chips`: PU reads 0.00 | the lab measured 4.8 PU/s a bay through the same buffer | `routed._ends` (a sink with `drain=None` asks INF; `m.source` adds INF supply on the same node) |
+
+On main's own layouts of the four cases the judge and the oracle agree on which ends are short
+(16to16 c0 0.50 and 0.49), so faults 1 to 5 are on what the router branch lays: wide nets
+with several trunks, lanes fed by different producers, priority splitters.
+
+**PU at 0.00 offline (the lead's question 5):** the processing units pass through the Buffer
+`puchain/pick` on their way to the out port, and `routed._ends` models a Buffer as an unbounded
+sink and an unbounded source of the same item on one node, so the flow solver satisfies the
+buffer's demand from its own supply and none of the 2.2/s reaches `chips` (fault 6). Only
+`bay-pubay` and `chain-puchain` hold a Buffer.
+
 ## Bays, chains, mods: triage
 
 Lab builds 11-06..11-08 (toolkit 3.x, `lab.build.fkb`: hands maximize, tier maximize, express
