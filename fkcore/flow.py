@@ -120,6 +120,7 @@ class Ctx:
     check_extra: tuple = ()                          # a script's own findings for the next report_checks
     hand_requested: str | None = None                # route's --hand, as written (2.0.15)
     rates_runs: int = 0                              # report_rates steps run so far
+    asks: dict = field(default_factory=dict)         # factory -> steps.AskTable (the asks step)
     sized: object = None                             # the size step's fkcore.size.Sizing
     steps: list = field(default_factory=list)        # the script's step names, in order
     source: dict = field(default_factory=dict)       # {source file: sha1} as the run began
@@ -493,6 +494,22 @@ def s_report_rates(ctx, args):
         ctx.flats, ctx.cat, models=_models(ctx), layouts=ctx.layouts, surface=ctx.surface,
         sizing=ctx.sized, force=force, again=ctx.rates_runs > 1)
     return got.lines, got.checks
+
+
+def s_asks(ctx, args):
+    """The ask table of each factory (SPEC part 5, ``steps.asks``): a figure for each end of
+    each net and a total for each net, worked from the netlist alone, so before any route. Kept
+    as ``ctx.asks`` {factory: AskTable}; the report is the table."""
+    _opts(args)
+    lines, checks = [], []
+    ctx.asks = {}
+    for factory, flat in ctx.flats.items():
+        t = ctx.asks[factory] = stepsmod.asks(flat, ctx.cat)
+        lines.append(f"{factory}: {t.lines[0]}")
+        lines += t.lines[1:]
+        checks += [Check(c.code, f"{factory}: {c.where}", c.msg, c.line) for c in t.checks]
+    ctx.last = ctx.asks
+    return lines, checks
 
 
 def _overlap_pairs(o):
@@ -2470,7 +2487,8 @@ def s_stop_on(ctx, args):
 
 STEPS = {
     "read_surface": s_read_surface, "read_terrain": s_read_terrain, "run_models": s_run_models,
-    "elaborate": s_elaborate, "size": s_size, "report_rates": s_report_rates, "place": s_place,
+    "elaborate": s_elaborate, "size": s_size, "asks": s_asks, "report_rates": s_report_rates,
+    "place": s_place,
     "route": s_route, "hands": s_hands, "tier": s_tier,
     "cover_power": s_cover_power, "cover_robots": s_cover_robots, "floorplan": s_floorplan,
     "report_checks": s_report_checks, "report_bom": s_report_bom, "write_layout": s_write_layout,

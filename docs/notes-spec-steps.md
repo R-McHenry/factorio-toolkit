@@ -161,15 +161,39 @@ the run before and is green run alone four times (red once, under the suite's lo
 0 red, 69 untested. With `FK_NATIVE=0`: the golden check 54 of 54 identical; the script paths
 identical on 36 cases (the examples, `bench:sealed_module`, `games/nauvis`).
 
-**The A5 work list** (2026-12-08; `steps.asks` is unchanged, these are the rows it gives
-`basis="none"` today and what SPEC says each should be):
+**The ask table as SPEC part 5 has it (12-08).** `steps.asks` no longer copies the router's
+sizing. `docs/STEP-DATA.md` (asks) has the rules; what was on the A5 work list:
 
-- A mall's link: `intermittent`.
-- A port with no rate: its figure comes from the net (P1).
-- A machine at utilisation 0: asked at nominal speed (A2).
-- A fluid end: a figure like any other end.
-- A `rate=` chest whose figure is lost because a machine upstream is unfed: a bug against A5
-  (the stated figure stands whatever the supply is).
+- A machine at utilisation 0 is asked at nominal speed: no rate model enters the table.
+- A port with no rate takes its figure from the net; with nets on both sides it is a conduit and
+  the figure goes through it. `rate=` can be written on a port.
+- A fluid end has a figure like any other end.
+- A `rate=` chest keeps its figure whatever the supply; `rate < own` says the supply is the
+  smaller.
+- A mall's link: no rule finds malls (the 5.0 router dropped its mall rule on Rory's word of
+  12-07); the designer writes `intermittent` on the ends. An unmarked mall chest of several
+  consumers is an `unrated-end`.
+- `rate=` and `intermittent` are written on an end in the net's line; `rate=` on a port.
+
+Measured over the 35 examples: 3,173 rows, 2,393 owed a rate, 780 owed connection only;
+`unrated-end` 144, `unrated-net` 221; the whole of it in 0.6 s. Against the router's sizing on
+main (`route._tap_counts`), end by end: 442 equal, 303 differ, 1,164 have a figure only in the
+table (ports, fluids, ends the model starved) and 104 only in the router's (unrated ends that
+share a net, which the router gives an equal share).
+
+Not done, and what it needs:
+
+- The router does not read the table on main. On `claude/router50-finish` (1aa4a3e) it does:
+  `route._sizing` calls `steps.asks(flat, cat, model)` and `steps.need_of`. Both names are here
+  with the same signatures, so that router gets this table when the branches meet. The two
+  branches both rewrite the body of `steps.asks` and one test of `tests/test_steps.py`:
+  `git merge-tree` reports conflicts in those two files. The table here is the one to keep; the
+  router's own edits outside `asks` (`need_of`, `route(asks=, only=)`) do not conflict.
+- The judge does not read it (A4, A8 and J1 wait on that).
+- The template scripts have no `asks` line, so no build reports `unrated-end` or `unrated-net`
+  unless its script asks. With the line added the 35 examples would report 365 findings; none
+  writes the new words yet.
+- The words are not in the player's documents.
 
 **Input for A6, the judge** (2026-12-08, from the corpus track; nothing changed here yet). Six
 judge-against-oracle faults are written up with element, both figures and code site in
