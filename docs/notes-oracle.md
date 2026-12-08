@@ -12,7 +12,7 @@ Written 2026-12-07 while building it. Facts and measurements; nothing here is a 
   tiles, nothing autoplaced, seed 1, always day) and the force `oracle` (every recipe enabled, no
   research), and turns pollution, evolution and expansion off. Nauvis is cut to 64 x 64 tiles,
   seed 1, no enemies by the oracle's `--map-gen-settings`.
-- `tests/test_oracle.py`: 16 tests, about 40 s (boot is the cost; one oracle is shared by the
+- `tests/test_oracle.py`: 17 tests, about 40 s (boot is the cost; one oracle is shared by the
   layout tests, O1 and O4 start their own).
 - `tools/hourglass_oracle.py`: the hourglass bench on the oracle (all nine cases with `--big`,
   three routers), no Lua of its own, no sleeps. `tools/hourglass_live.py` is left as it was.
@@ -125,6 +125,32 @@ another feed set-up, free supply, or other hands), these readings are the place 
 - Machines joined to the route by pipes only (no inserter) are not holder ends: their rows come
   only through their ports. Fluid ends inside a layout without a sealed module (a pipe end with
   nothing on it) are not found.
+
+## Settling instead of a guessed warm-up (fifth round, 12-07)
+
+`measure(p, ticks, asks=None, warm="settle", settle_max=None, settle_tol=0.01)` runs windows of
+`ticks` back to back and returns the first whose every row is within `settle_tol` (relative) or
+one item over the window (absolute) of the window before it, `settled=True`; at `settle_max`
+ticks (default ten windows and at least 216,000 ticks, an hour) it returns the last window with
+`settled=False`. The Measurement records `windows`, `start` (the returned window's first tick)
+and `settled`. `warm=N` is unchanged (`windows=1`, `settled=None`).
+
+With 60 s windows, `feed` defaults:
+
+| Design | Windows | Returned window starts | Wall | Result |
+|---|---|---|---|---|
+| hourglass 8to8 (m2m) | 3 | 120 s after ready | 2 s | every end 0.800 |
+| smelter-stack (corpus worktree's layout.fkp and asks.json) | 35 | 2,040 s after ready | 24 s | ore 2.5 x 3, coal 0.533 (ask 0.54), boxes 2.500 / 2.583 / 2.417 |
+| LubeT, lout at a rate of 8 | 4 | 180 s after ready | 2 s | 8.000 in and out |
+
+The smelter stack takes 34 minutes of game time to settle, which is why it failed at the
+default warm and passed at 2,400 s. Its settled window still shows box2 above its rate (2.583):
+the capped sink's buffer (7 items) is still filling at 5 items a window, within the 1% + one item
+test between windows. Settling is window-to-window; a slow drift under the tolerance passes it.
+A 40-tile belt from empty (test) settles at its fifth 10 s window, 15/s.
+
+**For SPEC O4:** "tick count" alone does not fix a result when warm-up is chosen by settling;
+the settle rule (window, tolerance, limit) is part of the test and is recorded.
 
 ## End names (B18)
 

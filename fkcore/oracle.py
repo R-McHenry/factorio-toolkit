@@ -172,6 +172,8 @@ class Measurement(list):
                                                                       ticks, ends)
         #: the force's hands when measured: {hand, bulk_hand, belt_stack}
         self.hands = dict(hands or {})
+        #: windows run (1 unless warm="settle"), and whether the returned one settled
+        self.windows, self.settled = 1, None
 
     def table(self):
         """The rows as aligned text, one per end and item."""
@@ -1121,20 +1123,50 @@ rcon.print(helpers.table_to_json(out))
                     e.post = {it: have.get(it, 0) - removed.get(it, 0) for it in have}
 
     # -- O5: measure ------------------------------------------------------------------------------
-    def measure(self, p, ticks, asks=None, warm=0):
+    def measure(self, p, ticks, asks=None, warm=0, settle_max=None, settle_tol=0.01):
         """Run ``warm`` ticks, then ``ticks`` ticks counted. -> Measurement of Row(end, item,
-        asked, got, connected) per measured end of ``p`` and item, got in items/s over the counted
-        ticks; ``connected`` (consumer ends) is whether an item of that kind arrived in the
-        window, None for a driver. A connection-check sink gets its room for one item back at the
-        window's first tick."""
+        asked, got, connected, intermittent) per measured end of ``p`` and item, got in items/s
+        over the counted ticks; ``connected`` (consumer ends) is whether an item of that kind
+        arrived in the window, None for a driver. An intermittent sink gets its room for one item
+        back at the window's first tick.
+
+        ``warm="settle"``: no guessed warm-up. Windows of ``ticks`` run back to back, and the
+        first window whose every row is within ``settle_tol`` (relative) of the window before it,
+        or within one item over the window, is returned with ``settled=True``; at ``settle_max``
+        ticks (default ten windows, at least an hour of game time) the last window is returned
+        with ``settled=False``. All in ticks, so deterministic. The Measurement records
+        ``windows`` (how many ran), ``start`` (the returned window's first tick) and
+        ``settled``."""
         if p.dark:
             raise OracleError(f"{p.name}: {p.dark} powered entities have no power "
                               f"({p.power.get('darks')})")
         ticks = int(ticks)
         if ticks <= 0:
             raise OracleError("ticks must be > 0")
+        if warm == "settle":
+            limit = int(settle_max) if settle_max else max(10 * ticks, 216000)
+            floor = 60.0 / ticks                       # one item over the window, in items/s
+            prev, ran, t0 = None, 0, self.tick()
+            while True:
+                m = self._window(p, ticks, asks)
+                ran += 1
+                if prev is not None and _settled(prev, m, settle_tol, floor):
+                    m.settled = True
+                    break
+                if self.tick() - t0 + ticks > limit:
+                    m.settled = False
+                    break
+                prev = m
+            m.windows = ran
+            return m
         if warm:
             self.advance(warm)
+        m = self._window(p, ticks, asks)
+        m.windows, m.settled = 1, None
+        return m
+
+    def _window(self, p, ticks, asks):
+        """One counted window of ``ticks`` from the tick the game stands at."""
         start = self.tick()
         self._service(0, start, reset=True)
         self._dirty = False
@@ -1174,6 +1206,23 @@ rcon.print(helpers.table_to_json(out))
 
 
 # -- helpers --------------------------------------------------------------------------------------
+def _settled(a, b, tol, floor):
+    """Every row of window ``b`` within ``tol`` (relative) or ``floor`` (items/s) of ``a``'s."""
+    was = {(r.end, r.item): r.got for r in a}
+    now = {(r.end, r.item): r.got for r in b}
+    if set(was) != set(now):
+        return False
+    for k, g in now.items():
+        w = was[k]
+        if g is None or w is None:
+            if g != w:
+                return False
+            continue
+        if abs(g - w) > max(tol * max(abs(g), abs(w)), floor + 1e-12):
+            return False
+    return True
+
+
 def _ask(asks, e, item):
     """The ask of end ``e`` (for ``item``): asks[(end, item)], asks[end], asks[inst], else the
     entity's rate=."""

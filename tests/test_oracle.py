@@ -295,6 +295,22 @@ class Layouts(unittest.TestCase):
         self.assertEqual((lout.asked, lout.connected, lout.intermittent), (None, True, True))
         self.assertLessEqual(lout.got, 1 / 60 + 1e-9)
 
+    def test_settle(self):
+        """warm="settle": windows back to back until one is within 1% (or one item) of the one
+        before. A 40-tile belt line from empty (21 s for an item to cross at 1.875 tiles/s): the
+        first 10 s windows see nothing or part of the flow; 2.1.26 returns the fifth, settled,
+        at 15/s."""
+        o = self.o
+        p = o.place(belt_line(n=40), at=(256, 0))
+        o.feed(p, items="iron-plate")
+        o.sink(p, "~iron/b39.out", cap=math.inf)
+        m = o.measure(p, 600, warm="settle")
+        self.assertTrue(m.settled)
+        self.assertEqual(m.windows, 5)
+        self.assertEqual([r.got for r in m if r.end == "~iron/b39.out"], [15.0])
+        m = o.measure(p, 600, warm="settle", settle_max=600)
+        self.assertEqual((m.windows, m.settled), (1, False))
+
     def test_sealed_module_ports(self):
         """Port ends: with the Flat, a sealed module's open ports are named by their port key
         (``geart/pin``, ``geart/gout``) and fed at the edge (standin.feeds' tiles). GearT's
