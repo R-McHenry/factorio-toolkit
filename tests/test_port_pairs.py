@@ -155,6 +155,80 @@ net gears items iron-gear-wheel: line.rp_out -> box
                      'net f: src -> col.f_in\n')
         self.assertNotIn("f", elaborate_file(path, CAT).lane_of)
 
+    def test_a_feed_lands_on_its_lane_of_a_paired_port(self):
+        """SPEC N4, J1 (5.0.2, Rory 12-08: "put nets where they go"): a plain net that feeds a
+        paired port arrives on the lane the port declares its items on. Here its driver's
+        one-item port puts them on both lanes, so the search side-loads them onto the left one;
+        the lane trace finds nothing foreign (puchain's redc: 5.0.1 failed it, 5.0.0 laid it on
+        both lanes)."""
+        from fkcore import lanes
+        path = os.path.join(self.dir, "feed.fk")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("""
+module P size 5x4 {
+  port rp_in  : in  advanced-circuit | processing-unit @s2
+  port rp_out : out advanced-circuit | processing-unit @n2
+  stack rp_in -> rp_out
+  net r items advanced-circuit: rp_in -> rp_out
+  net p items processing-unit:  rp_in -> rp_out
+  lanes r | p
+}
+module R size 4x3 {
+  port r_out : out advanced-circuit @n1
+  c = Chest<infinity, item=advanced-circuit, rate=2/s> @(1, 2)
+  net r items advanced-circuit: c -> r_out
+}
+red = R @(2, 20)
+pu = Stack<cell=P, n=1> @(8, 6)
+box = Chest<provider> @(10, 0)
+net redc items advanced-circuit: red.r_out -> pu.rp_in
+net out items advanced-circuit: pu.rp_out -> box
+""")
+        flat = elaborate_file(path, CAT)
+        lay, _notes = expand.expand_factory(flat, CAT)
+        self.assertEqual({k: j.goal_lane for k, j in route.jobs(flat, lay, CAT).items()
+                          if j.goal_lane}, {"redc": {((10, 10), 0): "L"}})
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(r.failed, {})
+        self.assertIn("side-loads", next(ln for ln in r.lines if ln.startswith("routed    redc")))
+        self.assertEqual(lanes.foreign_ends(r.layout, CAT, flat, flat._port_edges), {})
+
+    def test_a_net_off_a_paired_port_takes_its_own_lane_alone(self):
+        """SPEC J1, N4 (5.0.2, Rory 12-08: no end receives material it doesn't ask for): done
+        starts at a paired out port (advanced circuits | processing units) and takes the units
+        only. Its belt side-loads into an underground entrance whose closed side stops the
+        circuits' lane (it backs up there, past its own net's last end); only the units reach
+        the chest (puchain's done: 5.0.1 failed it, 5.0.0 ran both lanes into it)."""
+        from fkcore import lanes, steps
+        path = os.path.join(self.dir, "off.fk")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("""
+module P size 5x4 {
+  port rp_in  : in  advanced-circuit | processing-unit @s2
+  port rp_out : out advanced-circuit | processing-unit @n2
+  stack rp_in -> rp_out
+  net r items advanced-circuit: rp_in -> rp_out
+  net p items processing-unit:  rp_in -> rp_out
+  lanes r | p
+}
+a = Chest<infinity, item=advanced-circuit, rate=1/s> @(4, 20)
+u = Chest<infinity, item=processing-unit, rate=1/s> @(14, 20)
+pu = Stack<cell=P, n=1> @(8, 8)
+box = Chest<provider> @(10, 0)
+net feed_a items advanced-circuit: a -> pu.rp_in
+net feed_u items processing-unit: u -> pu.rp_in
+net done items processing-unit: pu.rp_out -> box
+""")
+        flat = elaborate_file(path, CAT)
+        lay, _notes = expand.expand_factory(flat, CAT)
+        r = route.route_layout(flat, lay, CAT)
+        self.assertEqual(r.failed, {})
+        ugs = [e for k, e in r.layout.entities.items()
+               if k.startswith("~done/") and e.name == "underground-belt"]
+        self.assertEqual(len(ugs), 2)
+        self.assertEqual(lanes.foreign_ends(r.layout, CAT, flat, flat._port_edges), {})
+        self.assertTrue(steps.judge(flat, r.layout, CAT, steps.asks(flat, CAT)).verdict.complete)
+
 
 if __name__ == "__main__":
     unittest.main()
