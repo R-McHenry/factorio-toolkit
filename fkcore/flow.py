@@ -2239,6 +2239,52 @@ def s_tier(ctx, args):
     return got.lines, got.checks
 
 
+def s_climb(ctx, args):
+    """5.0.2 (Rory 12-08: settings first, the climb a thing the designer turns on): the belts and
+    hands a build may use are its settings (``route --hand``, ``hands --allow``, ``tier
+    --allow``, a net's ``ladder`` words); this step is the optional search on top of them. For
+    every unit of every factory with nets the judge calls short, ``fkcore.climb`` tries each of
+    ``--rungs`` (default ``tier``: the unit's belts chosen again with ``--allow`` belts, default
+    ``yellow,red,blue``; ``route``: its short nets laid again under ``--ladder`` words, default
+    ``climb.LADDER``) and keeps a try only where fewer of the unit's nets are short. Held,
+    manual and seeded nets are never laid again. Without this line nothing is climbed past the
+    router's own rung 1 (the hands)."""
+    from . import climb as climbmod
+    o = _opts(args, allow=",".join(climbmod.TIERS), rungs="tier", ladder=climbmod.LADDER,
+              hand="auto", bulk_hand="auto")
+    allow = tuple(t.strip() for t in str(o["allow"]).split(",") if t.strip())
+    stepsmod.check_tier("minimize", allow)
+    rungs_ = tuple(r.strip() for r in str(o["rungs"]).split(",") if r.strip())
+    bad = [r for r in rungs_ if r not in climbmod.RUNGS]
+    if bad:
+        raise FlowError(f"climb --rungs: no rung {', '.join(bad)} (the rungs are "
+                        f"{', '.join(climbmod.RUNGS)})")
+    hand, bulk, note = _hands(ctx, o)
+    force = stepsmod.Force(hand, bulk, note=note)
+    lines, before, after = [], 0, 0
+    for factory, flat in ctx.flats.items():
+        lay = ctx.layouts.get(factory)
+        if lay is None:
+            continue
+        table = ctx.asks.get(factory) or stepsmod.asks(flat, ctx.cat)
+        keep = {n for n, r in design.read_all(ctx.out, factory).items()
+                if r.get("status") in ("held", "manual", "seeded")}
+        units = [""] + [u for u in route.unit_order(flat, lay) if u]
+        for unit in units:
+            if not climbmod.unit_nets(flat, lay, unit):
+                continue
+            c = climbmod.climb(flat, lay, ctx.cat, unit, table=table, force=force, rungs_=rungs_,
+                               ladder=o["ladder"], tier_allow=allow, keep=keep)
+            before += len(c.before)
+            after += len(c.after)
+            lay = c.layout
+            lines += [f"{factory}: {ln}" for ln in c.lines]
+        ctx.layouts[factory] = lay
+    lines.insert(0, f"climb {','.join(rungs_)} (belts {','.join(allow)}): {before} short nets "
+                    f"-> {after}")
+    return lines, []
+
+
 def _trim(o, step):
     """``--trim on|off`` of a cover step (91-stage-cover) -> bool; on when not given."""
     return stepsmod._trim(o, step)
@@ -2900,13 +2946,13 @@ STEPS = {
     "read_surface": s_read_surface, "read_terrain": s_read_terrain, "run_models": s_run_models,
     "elaborate": s_elaborate, "size": s_size, "asks": s_asks, "report_rates": s_report_rates,
     "place": s_place, "judge": s_judge, "seed": s_seed, "unroute": s_unroute, "hold": s_hold,
-    "route": s_route, "hands": s_hands, "tier": s_tier,
+    "route": s_route, "hands": s_hands, "tier": s_tier, "climb": s_climb,
     "cover_power": s_cover_power, "cover_robots": s_cover_robots, "floorplan": s_floorplan,
     "report_checks": s_report_checks, "report_bom": s_report_bom, "write_layout": s_write_layout,
     "diff": s_diff, "apply": s_apply, "stop_on": s_stop_on,
 }
 _SOURCE = ("read_surface", "read_terrain", "run_models", "elaborate", "size", "stop_on")
-_LAYOUT = ("place", "route", "hands", "tier", "cover_power", "cover_robots")
+_LAYOUT = ("place", "route", "hands", "tier", "climb", "cover_power", "cover_robots")
 #: the steps a `later:` section may not hold: they lay out, write or paste
 _NOT_LATER = tuple(s for s in _SOURCE if s != "stop_on") + _LAYOUT + (
     "floorplan", "write_layout", "diff", "apply")

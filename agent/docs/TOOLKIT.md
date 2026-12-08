@@ -431,6 +431,22 @@ tweak it; leave `apply` out while you design.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
   `--downgrade`).
+- **Belts and inserters are settings you choose for each build.** Say what this build may use,
+  from what you have researched and in stock:
+  - `route --hand fast-inserter` (or `any`) sets the hand the router lays;
+  - `hands minimize --allow inserter,fast-inserter` sets the types the hands step may raise to;
+  - `tier minimize --allow yellow,red` sets the belts.
+
+  `minimize` still takes the cheapest of what you allow that carries each figure. One net or
+  module can be allowed more: a `ladder` line in its source (`ladder fe: tier red` lets the
+  router take that net up to red belts where it is short) or the net's own words (`width 2`). The template allows yellow belts only. Allow more when the verdict says
+  `short` and you have them.
+- `climb` (optional, after `tier`): a search past those settings for the units the judge would
+  call short. It chooses their belts again from `--allow yellow,red,blue` (the default), and
+  with `--rungs tier,route` lays their short nets again under wider router settings. It keeps a
+  try only where fewer of the unit's nets are short, and never relays a held, manual or seeded
+  net. It costs a judge per unit. Use it when you don't know what a build needs; when you do,
+  set it above instead. In a `.py` build it is `b.climb(allow="yellow,red")`.
 - `judge` grades every route against the ask table and gives the build one verdict line, in
   `out\judge.txt` after a line for each factory, before the checks it raised:
   `verdict: complete (15 nets: every net connected, nothing leaking, every ask met)`, or

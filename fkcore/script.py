@@ -684,6 +684,12 @@ class Build:
         """``steps.tier``: the belt tiers chosen. -> Laid"""
         return self.step("tier", mode, **o)
 
+    def climb(self, **o):
+        """The optional search past the build's settings (``flow.s_climb``): for each unit with
+        short nets, faster belts (``allow=``) and, with ``rungs="tier,route"``, the short nets
+        laid again; a try is kept only where fewer nets are short. -> None"""
+        return self.step("climb", **o)
+
     def cover_robots(self, **o):
         """``steps.cover_robots``: roboports over the logistic chests. -> Laid"""
         return self.step("cover_robots", **o)
