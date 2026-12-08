@@ -170,12 +170,16 @@ class Layouts(unittest.TestCase):
         cls.o.__exit__(None, None, None)
 
     def test_belt_ends_named(self):
-        """B18: a belt line's ends are its tail's ``.in`` and its head's ``.out``."""
+        """B18: a belt line's loose ends are its tail's ``.in`` and its head's ``.out``. They are
+        not ends of the contract (Rory 12-07): listed, not open, fed only when a test names
+        them; feed leaves them alone."""
         p = self.o.place(belt_line(), at=(0, 64))
         self.assertEqual(sorted(p.ends), ["~iron/b0.in", "~iron/b9.out"])
         self.assertEqual(p.ends["~iron/b0.in"].roles, {"driver"})
         self.assertEqual(p.ends["~iron/b9.out"].roles, {"consumer"})
-        self.assertTrue(all(e.open for e in p.ends.values()))
+        self.assertTrue(all(not e.open and e.feedable and e.why == oracle.CONTRACT
+                            for e in p.ends.values()))
+        self.assertEqual(self.o.feed(p, items="iron-plate"), {})
 
     def test_yellow_belt_carries_15(self):
         """SPEC O5 C3: a free supply into one yellow belt and a take-everything diagnostic sink
@@ -184,7 +188,7 @@ class Layouts(unittest.TestCase):
         version, mods and the force's hands."""
         o = self.o
         p = o.place(belt_line(), at=(0, 0))
-        o.feed(p, items="iron-plate")
+        o.supply(p, "~iron/b0.in", item="iron-plate")
         o.sink(p, "~iron/b9.out", cap=math.inf)
         rows = o.measure(p, 3600, warm=600)
         print("\n" + rows.table())
@@ -203,8 +207,8 @@ class Layouts(unittest.TestCase):
         window, draws nothing from the others, and reports connected (Rory 12-07)."""
         o = self.o
         p = o.place(belt_line(), at=(0, 192))
-        modes = o.feed(p, items="iron-plate")
-        self.assertEqual(modes["~iron/b9.out"], "intermittent")
+        o.supply(p, "~iron/b0.in", item="iron-plate")
+        self.assertEqual(o.sink(p, "~iron/b9.out", intermittent=True).mode, "intermittent")
         rows = o.measure(p, 3600, warm=600)
         head = [r for r in rows if r.end == "~iron/b9.out"][0]
         self.assertIsNone(head.asked)
@@ -216,7 +220,8 @@ class Layouts(unittest.TestCase):
         """An ask caps the sink: a belt that carries 15/s gives a 6/s ask 6/s."""
         o = self.o
         p = o.place(belt_line(), at=(0, 256))
-        o.feed(p, items="iron-plate", asks={"~iron/b9.out": 6})
+        o.supply(p, "~iron/b0.in", item="iron-plate")
+        o.sink(p, "~iron/b9.out", cap=6)
         rows = o.measure(p, 3600, warm=600)
         head = [r for r in rows if r.end == "~iron/b9.out"][0]
         self.assertEqual((head.asked, head.got, head.connected, head.intermittent),
@@ -245,7 +250,9 @@ class Layouts(unittest.TestCase):
         ticks), gets 4.000; take-all reads what the two arms can do (5.450)."""
         o = self.o
         p = o.place(two_arms(), at=(128, 0))
-        o.feed(p, items="iron-plate")
+        for tail in ("~a/b0_0.in", "~a/b4_0.in"):     # first: the cap pads with their item
+            o.supply(p, tail, item="iron-plate")
+        o.feed(p)
         rows = o.measure(p, 3600, warm=600)
         self.assertEqual([r.got for r in rows if r.end == "dst/c0"], [4.0])
         census = o.census(p)
