@@ -2,16 +2,16 @@
 import LDSChain from "ldschain.fk"
 
 module Bay_ldsbay size 132x128 {
-  port s0n : in coal @w4
-  port s0s : in coal @w68
-  port s1n : in copper-ore @w6
-  port s1s : in copper-ore @w70
-  port s2n : in copper-ore @w8
-  port s2s : in copper-ore @w72
-  port s3n : in iron-ore @w10
-  port s3s : in iron-ore @w74
-  port f_gas_in : in petroleum-gas @e96
-  port out : out low-density-structure @e40
+  port s0n : in coal @w4 rate=2.9046/s
+  port s0s : in coal @w68 rate=2.9046/s
+  port s1n : in copper-ore @w6 rate=16.4746/s
+  port s1s : in copper-ore @w70 rate=16.4746/s
+  port s2n : in copper-ore @w8 rate=8.007/s
+  port s2s : in copper-ore @w72 rate=8.007/s
+  port s3n : in iron-ore @w10 rate=10.9293/s
+  port s3s : in iron-ore @w74 rate=10.9293/s
+  port f_gas_in : in petroleum-gas @e96 rate=116.184/s
+  port out : out low-density-structure @e40 rate=3.4/s
   c1 = LDSChain @(4, 4)
   c2 = LDSChain @(4, 69)
   net s0n_ items coal: s0n -> c1.coal_in

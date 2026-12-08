@@ -482,6 +482,46 @@ bluchain/blubay 6 to 7%. C4 says asks are never lowered to make a release pass; 
 by Rory's decision because the designs cannot make the plan's figure at full speed, which is a
 different reason, and the READMEs keep the plan's figure.
 
+## The source carries every figure; the new judge against the oracle (12-08, main `9828793`)
+
+**A5 in the entries.** Every bay, chain and mod now writes `rate=` on its top module's port lines
+(the language takes it after the side: `port out_a : out automation-science-pack @s61
+rate=8.3333/s`), in the entry's copy of that module's file (`corpus/_make/bays.py`
+`write_port_rates`); the balancers write `rate=15/s` on their eight ports. `steps.asks` on each
+design now gives asks.json's figure at every end of all 32 entries, drivers included
+(`corpus.table_against_asks`; `tests/test_corpus.py` `test_the_source_carries_every_figure`,
+SPEC A3, A5). asks.json's `stated` keeps its meaning for the oracle (false: supplied freely),
+though the source now states the in-ports' figures too.
+
+**C3 and a source change that moves no tile.** No `layout.fkp` changed (the generator copies the
+lab's file byte for byte; `git diff` shows no layout), so every `admitted.json`'s
+`layout_sha256` still matches and the admissions stand: C3 re-measures on a game version change,
+and C2 admits a layout, so a source edit that leaves the layout identical leaves the record as it
+is. `asks_sha256` differs only where asks.json changed, which it did not here.
+
+**`tools/judge_corpus.py` over the 32 (19.6 s), the verdict against admission:**
+
+| | admitted | not admitted |
+|---|---|---|
+| judge: complete | 12: balancer-4x4, balancer-4x4-rory, bay-redbay, bay-yelbay, chain-redchain, chain-yelchain, hourglass 8to8, 16to4, 4to16, uneven, wall, smelter-stack | 3: hourglass 16to16, 24to24, 32to32 |
+| judge: short | 6: bay-grnbay, bay-ldsbay, bay-pubay, chain-grnchain, chain-puchain, mod-redmod | 11: bay-blubay, bay-efbay, bay-pmbay, bay-purbay, bay-rfbay, chain-bluchain, chain-pmchain, chain-purchain, chain-rfchain, mod-engmod, hourglass-32to16 |
+
+The verdict agrees with the oracle on 23 of 32.
+
+- **Complete but not admitted (3):** the judge faults already listed (C5 faults 1 to 3, the
+  branch's layouts of 16to16, 24to24, 32to32).
+- **Short but admitted (6):** the verdict grades every net at nominal speed (A2), the internal ones
+  too, while the corpus asks only at the product ends. grnchain: net `grnchain/fe` "its consumers
+  carry 19.9/s of 25.6/s together" (the iron its machines would take at full speed, more than the
+  pack rate needs); ldsbay and redmod: plastic nets `.../p/` at 2.88 of 4.66/s; pubay and puchain:
+  the Buffer (fault 6) and an `unrated-end` finding. These are not wrong figures for those nets,
+  but the verdict is not C2's question: a design whose product ends meet their asks reads short
+  because an inner net cannot carry what its machines would draw flat out. One more:
+  mod-redmod's `r_b` is "design-bound: the net's drivers supply 2.08/s and redmod/r_b asks
+  2.11/s". The judge's supply is 1.5% under the rate model's 2.1128 that I lowered the ask to;
+  the oracle measured 2.08, inside C2's 5% but under A7's 99%.
+- **Short and not admitted (11):** agree.
+
 ## The 13 bay-family designs with no stated rate
 
 What each would need written, and where the plan has a figure. None is derived here (the lead,

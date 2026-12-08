@@ -24,15 +24,15 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('adva
 | redmod/gas_in | driver | petroleum-gas | 63.3242 | the plan's 63.3242/s |
 | redmod/coal_in | driver | coal | 3.1662 | the plan's 3.1662/s |
 
-Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so `asks.json` is the record. Written the way the source will carry them:
+Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `RedMod` in this entry's copy of `redmod.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port r_a     : out advanced-circuit rate=2.52/s @e40
-port r_b     : out advanced-circuit rate=2.1128/s @e36
-port cu_in   : in  copper-ore | copper-ore rate=11.8889/s @s3
-port fe_in   : in  iron-ore | iron-ore rate=5.3804/s @s13
-port gas_in  : in  petroleum-gas rate=63.3242/s @s29
-port coal_in : in  coal rate=3.1662/s @s35
+port r_a     : out advanced-circuit        @e40 rate=2.52/s
+port r_b     : out advanced-circuit        @e36 rate=2.1128/s
+port cu_in   : in  copper-ore | copper-ore @s3 rate=11.8889/s
+port fe_in   : in  iron-ore | iron-ore     @s13 rate=5.3804/s
+port gas_in  : in  petroleum-gas           @s29 rate=63.3242/s
+port coal_in : in  coal                    @s35 rate=3.1662/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.
