@@ -1569,6 +1569,19 @@ def s_route(ctx, args):
             route._progress_at[:] = [time.monotonic()] * 2
             route._progress_net[:] = [None, 0.0]
             route.PROGRESS = lambda msg, f=factory: ctx.echo(f"      {f}: {msg}")
+        # SPEC S7: a row of the committed layout a patch marked (``patch=``, script.PATCH_ATTR)
+        # is a seed of its net, as ``fk seed``'s carriers are: a net laid again goes through it
+        # and the piece comes out of the route as the designer's patch left it
+        route_seeds = {n: list(s) for n, s in seeds.items()}
+        prev = ctx.previous.get(factory)
+        for e in (prev.entities.values() if prev is not None else ()):
+            net = e.owner[1:] if e.owner.startswith("~") else None
+            if net is None or not e.attrs.get(script_patch_attr()) or net not in flat.nets \
+                    or net in pinned or net in held or net in yours:
+                continue
+            have = route_seeds.setdefault(net, [])
+            if all(s.key != e.key for s in have):
+                have.append(fkp.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs)))
         memo = {n: {"key": r["key"], "why": r["why"]} for n, r in recs.items()
                 if r["status"] == "unrouted" and r["key"]}
         design.write_base(ctx.out, factory, lay)
@@ -1604,7 +1617,8 @@ def s_route(ctx, args):
                                    again=sorted((_asked(flat, str(o["again"]))[0]
                                                  if o["again"] else set()) | inside),
                                    on_net=on_net, on_reach=on_reach,
-                                   seeds={n: s for n, s in seeds.items() if n not in pinned},
+                                   seeds={n: s for n, s in route_seeds.items()
+                                          if n not in pinned},
                                    retry=str(o["retry_failed"]), store=store,
                                    keep={n for n in pinned if not _inside(n, changed)}
                                    if keep else (),
@@ -1932,6 +1946,12 @@ def _keep_standing(ctx, factory, lay, old, pinned, again, held, changed=(), stal
             f"net{'s' if len(kept) != 1 else ''} the build would lay again stand instead "
             "(kept, patched, or held with the net failing; fk build --reroute NET lays one anew)"
             ] + [f"  standing  {n}: was {w}" for n, w in sorted(kept.items())]
+
+
+def script_patch_attr():
+    """The attribute a script's patch marks its rows with (``script.PATCH_ATTR``)."""
+    from . import script as scriptmod
+    return scriptmod.PATCH_ATTR
 
 
 def _old_routes(ctx, factory, recs):

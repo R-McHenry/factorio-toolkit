@@ -232,6 +232,26 @@ corpus round loses a design's `set` lines this way.
 route routes and lays the same places. The held-route quote reads the net's own count (this
 router lays `gear` in 53 carriers, main's 69).
 
+**U1: the hull is computed in the build (`91e876c`).** `hull.Resolver.built`: once a route
+step runs on a Flat, a unit's achieved hull is what that route laid (`route.settle_hull` as each
+sealed unit lands, `hull.laid_hull`, the figure `hull.record` writes); `out/frames.json` is
+written as before and not read. So a first build already keeps its parent's nets out of the
+child's hull only, where before the first build kept out of the declared frame and the second
+out of the hull: example:shape's `gears` routes with `out/` empty. Two tests held the old first
+build: `test_modules3`'s parent net now is checked against the hull's tiles (the net crosses the
+free part of the child's box, none of its hull), and `test_presearch`'s reference walk judges a
+module's own contents against its claim, as `seal_checks` has since 5.0.
+
+**S7: a patch= row seeds its net (`a009298`).** flow's route step adds every committed carrier
+a script's patch marked to its net's seeds (beside `fk seed`'s) when the net is laid again (not
+pinned, held or manual); the router grows the net through it (`_route_seeded`), so the piece
+comes out of the route as the patch left it. The seed is not written into the net file: the
+mark in the layout is the record.
+
+**S5 as it stands.** A net seeded with its whole route routes as itself (`test_words`). `hold`
+itself is still its own status: its carriers go on the layout before the router and nothing is
+added to them, so a held net whose ends changed is judged short, not completed around its pieces.
+
 **Suite at `3f6aeea`** (main `9341a29` merged): 260 modules, 3,252 tests, 8 red: the 7 quotes and
 `test_background`'s build-of-its-own test, which passes alone (load). `router_tests.py --full`:
 890 of 890, 79 s.

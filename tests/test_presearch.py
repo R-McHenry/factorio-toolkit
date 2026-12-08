@@ -40,9 +40,11 @@ net plates: smelt -> box
 
 
 def _seal_checks_whole(flat, lay, cat):
-    """``seal_checks`` as it was before 54-presearch: every entity for every sealed module."""
-    from fkcore.expand import frame_shape_of
-    out, boxes, shapes = [], {}, {}
+    """``seal_checks`` as it was before 54-presearch: every entity for every sealed module (with
+    5.0's split: a module's own contents judged against its claim, a foreign net against its
+    hull)."""
+    from fkcore.expand import claim_shape_of, frame_shape_of
+    out, boxes, shapes, claims = [], {}, {}, {}
     for path in lay.insts:
         if path in flat.insts and path in flat.sealed:
             try:
@@ -50,6 +52,7 @@ def _seal_checks_whole(flat, lay, cat):
             except Exception:
                 continue
             boxes[path], shapes[path] = shape.box, shape
+            claims[path] = claim_shape_of(flat, lay, path, cat)
 
     def shared(path, net, tiles):
         scopes = [p for p in boxes if net.startswith(p + "/")]
@@ -61,15 +64,16 @@ def _seal_checks_whole(flat, lay, cat):
     for path, _rec in sorted(lay.insts.items()):
         if path not in boxes:
             continue
-        x0, y0, x1, y1 = boxes[path]
-        frame = shapes[path]
-        where = f"{x0},{y0}..{x1 - 1},{y1 - 1}" if frame.is_box else \
-            f"{x0},{y0}..{x1 - 1},{y1 - 1} ({frame.area} tiles of the box: its shape)"
+        frame, claim = shapes[path], claims[path]
+        x0, y0, x1, y1 = claim.box
+        where = f"{x0},{y0}..{x1 - 1},{y1 - 1}" if claim.is_box else \
+            f"{x0},{y0}..{x1 - 1},{y1 - 1} ({claim.area} tiles of the box: its shape)"
         for key, e in lay.entities.items():
             net = e.attrs.get("net")
             tiles = fkp.tiles_of(cat, e)
             inside = all(t in frame for t in tiles)
-            if key.startswith(path + "/") and not inside:
+            within = all(t in claim for t in tiles)
+            if key.startswith(path + "/") and not within:
                 out.append(f"FRAME     {key} ({e.name}) is part of sealed module {path} but stands "
                            f"outside its frame {where}: grow its size or move it in")
                 continue
@@ -79,7 +83,7 @@ def _seal_checks_whole(flat, lay, cat):
             if inside and not mine and not shared(path, net, tiles):
                 out.append(f"crosses-frame      {key} ({net}) stands inside sealed module {path}: "
                            "a net crosses a sealed frame only at a port's edge")
-            elif mine and not inside:
+            elif mine and not within:
                 out.append(f"crosses-frame      {key} ({net}) belongs to sealed module {path} but "
                            "stands outside its frame")
     return out
@@ -148,8 +152,12 @@ class PresearchTest(unittest.TestCase):
         self.assertEqual(route.seal_checks(flat, lay, CAT), _seal_checks_whole(flat, lay, CAT))
         # a carrier of the parent's net inside the module, the module's own net and machine
         # outside it: a crossing, a carrier out of its frame and a FRAME line
+        # (on a tile of m's hull: since SPEC U1 that is the frame a foreign net keeps out of in
+        # the build that laid it, and it holds less than m's declared box)
+        from fkcore.expand import frame_shape_of
+        hx, hy = min(frame_shape_of(flat, lay, "m", CAT).tiles())
         lay = lay.copy()
-        lay.add(fkp.Entity("~feed/zz9", "transport-belt", 20.5, 8.5, 0, {"net": "feed"}))
+        lay.add(fkp.Entity("~feed/zz9", "transport-belt", hx + 0.5, hy + 0.5, 0, {"net": "feed"}))
         lay.add(fkp.Entity("~m/g/zz9", "transport-belt", 5.5, 40.5, 0, {"net": "m/g"}))
         box = next(e for e in lay.entities.values() if e.key.startswith("m/box"))
         lay.entities[box.key] = fkp.Entity(box.key, box.name, 50.5, 50.5, box.dir, dict(box.attrs))

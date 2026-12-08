@@ -5102,7 +5102,10 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         if not world_box:
             world_box.append(unitroute.World(cat, flat, js, lambda n: _net_flow(n, ctx=ctx)))
         _fnet, bnet = net_frames(net)
-        view = unitroute.HostView(world_box[0], on, bnet, unit_nets.get(_unit(net, sealed), ()))
+        # SPEC H3: a net with sharing off is ridden by none either (its carriers are its own)
+        hosts = [n for n in unit_nets.get(_unit(net, sealed), ())
+                 if ctx.ladder_of(n).share.mode != "off"]
+        view = unitroute.HostView(world_box[0], on, bnet, hosts)
         return view if view.ok else None
 
     def host_view(net, on):
