@@ -644,6 +644,7 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
         return v
 
     done, settled, moved, most, memo = 0, not machines, 0.0, 0, {}
+    back_order = None
     until = time.monotonic() + (BUDGET if budget is None else budget)
     for done in range(1, outer + 1):
         sup = {v: dict(t) for v, t in supply.items()}
@@ -662,7 +663,10 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
             flow, edge, ate, left, n, res = req, req_edge, _a, _l, n0, _r
             most = n0
             break
-        shares = _shares(lg, order, req, req_edge, sup, dem)
+        if back_order is None:
+            back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
+                          for v in reversed(order)]
+        shares = _shares(lg, order, req, req_edge, sup, dem, back_order)
         flow, edge, ate, left, n, res = _solve_all(lg, preps, sup, dem, True, shares, rounds, tol,
                                                    memo)
         most = max(most, n0, n)
@@ -713,17 +717,24 @@ def solve(lg, supply=None, demand=None, machines=None, rounds=400, tol=1e-9, out
                   done, settled, moved, dict(grant))
 
 
-def _shares(lg, order, req, req_edge, sup, dem):
+def _shares(lg, order, req, req_edge, sup, dem, back_order=None):
     """{node: {item: share of its capacity}} where several items cross a node. Where they meet (a
     node with several inputs, or a source of its own), each gets what the node would admit of the
     required flows by rank (a source first, what flows on, then side-loads in the order they enter,
     then drops; evenly within a rank) within what the node can pass on: its capacity, or less when
     what lies after it carries less. Down a lane, a node fed by one input keeps the shares of the
     node before it. A limit of this first version: the joint solve of several items is next."""
+    # ``back_order``: [(node, capacity, its outputs' nodes)] in reverse topological order, the
+    # same every outer round (5.0: made once per solve); min written out as a comparison
+    if back_order is None:
+        back_order = [(v, lg.nodes[v].cap, tuple(e.dst for e in lg.out.get(v, ())))
+                      for v in reversed(order)]
     can = {}
-    for v in reversed(order):
-        d = sum(dem.get(v, {}).values())
-        can[v] = min(lg.nodes[v].cap, d + sum(can.get(e.dst, INF) for e in lg.out.get(v, ())))
+    get = can.get
+    for v, c, dsts in back_order:
+        dv = dem.get(v)
+        w = (sum(dv.values()) if dv else 0) + sum([get(x, INF) for x in dsts])
+        can[v] = w if w < c else c
     out = {}
     for v in order:
         items = req.get(v, {})
