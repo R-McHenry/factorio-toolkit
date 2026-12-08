@@ -1,0 +1,62 @@
+{
+ "design": "bay-pmbay",
+ "source": "lab-session/fk-run/lab/bay_pmbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md section 1's table: PM 2.2/s a bay (to the hub); inputs by fkcore.plan.plan('productivity-module', 2.2, asm3, electric furnace, prod2, raw=['petroleum-gas'])",
+ "nets": {
+  "product": {
+   "item": "productivity-module",
+   "reach": "reach",
+   "total": 2.2
+  }
+ },
+ "ends": {
+  "bay_pmbay/out": {
+   "role": "consumer",
+   "net": "product",
+   "item": "productivity-module",
+   "rate": 2.2
+  },
+  "bay_pmbay/s0n": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 3.7589
+  },
+  "bay_pmbay/s0s": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 3.7589
+  },
+  "bay_pmbay/s1n": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 18.905
+  },
+  "bay_pmbay/s1s": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 18.905
+  },
+  "bay_pmbay/s2n": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 10.3478
+  },
+  "bay_pmbay/s2s": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 10.3478
+  },
+  "bay_pmbay/f_gas_in": {
+   "role": "driver",
+   "net": "petroleum-gas",
+   "item": "petroleum-gas",
+   "rate": 150.3554
+  }
+ }
+}

@@ -1,0 +1,3 @@
+# lab_feed.fk (fkcore.lab): BluChain from bluchain.fk alone, its open ports fed by the lab
+import BluChain from "bluchain.fk"
+bluchain = BluChain @(4, 4)

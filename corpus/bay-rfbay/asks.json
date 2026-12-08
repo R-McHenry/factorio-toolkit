@@ -1,0 +1,62 @@
+{
+ "design": "bay-rfbay",
+ "source": "lab-session/fk-run/lab/bay_rfbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md section 1's table: RF 4.5/s a bay (to the hub); a belt bay since 11-07 (section 2): out_a and out_b, a chain each, 2.25/s; inputs by fkcore.plan.plan('flying-robot-frame', 4.5, asm3, electric furnace, prod2, raw=['sulfuric-acid', 'lubricant'])",
+ "nets": {
+  "product": {
+   "item": "flying-robot-frame",
+   "reach": "reach",
+   "total": 4.5
+  }
+ },
+ "ends": {
+  "bay_rfbay/out_a": {
+   "role": "consumer",
+   "net": "product",
+   "item": "flying-robot-frame",
+   "rate": 2.25
+  },
+  "bay_rfbay/out_b": {
+   "role": "consumer",
+   "net": "product",
+   "item": "flying-robot-frame",
+   "rate": 2.25
+  },
+  "bay_rfbay/s0n": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 10.0366
+  },
+  "bay_rfbay/s0s": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 10.0366
+  },
+  "bay_rfbay/s1n": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 24.5161
+  },
+  "bay_rfbay/s1s": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 24.5161
+  },
+  "bay_rfbay/f_acid_in": {
+   "role": "driver",
+   "net": "sulfuric-acid",
+   "item": "sulfuric-acid",
+   "rate": 123.018
+  },
+  "bay_rfbay/f_lube_in": {
+   "role": "driver",
+   "net": "lubricant",
+   "item": "lubricant",
+   "rate": 43.8996
+  }
+ }
+}

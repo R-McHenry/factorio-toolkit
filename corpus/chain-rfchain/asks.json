@@ -1,0 +1,44 @@
+{
+ "design": "chain-rfchain",
+ "source": "lab-session/fk-run/lab/rfchain (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: half of bay-rfbay's 4.5/s: MEGABASE-PLAN.md section 1's table: RF 4.5/s a bay (to the hub); a belt bay since 11-07 (section 2): out_a and out_b, a chain each, 2.25/s; inputs by fkcore.plan.plan('flying-robot-frame', 2.25, asm3, electric furnace, prod2, raw=['sulfuric-acid', 'lubricant'])",
+ "nets": {
+  "product": {
+   "item": "flying-robot-frame",
+   "reach": "reach",
+   "total": 2.25
+  }
+ },
+ "ends": {
+  "rfchain/frames": {
+   "role": "consumer",
+   "net": "product",
+   "item": "flying-robot-frame",
+   "rate": 2.25
+  },
+  "rfchain/cu_in": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 10.0366
+  },
+  "rfchain/fe_in": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 24.5161
+  },
+  "rfchain/lube_in": {
+   "role": "driver",
+   "net": "lubricant",
+   "item": "lubricant",
+   "rate": 21.9498
+  },
+  "rfchain/acid_in": {
+   "role": "driver",
+   "net": "sulfuric-acid",
+   "item": "sulfuric-acid",
+   "rate": 61.509
+  }
+ }
+}

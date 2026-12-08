@@ -30,7 +30,7 @@ class FormatTest(unittest.TestCase):
 
     def test_every_entry_is_well_formed(self):
         """C2/C4 record: every end in asks.json is an end of the design and stands in the layout,
-        with the design's role; every end has a figure or null (A6); every design end is listed."""
+        with the design's role; every end has a rate, or null when marked intermittent; every design end is listed."""
         for e in ENTRIES:
             with self.subTest(entry=e.name):
                 self.assertEqual(corpus.check_entry(e, CAT), [])
@@ -73,7 +73,7 @@ class FormatTest(unittest.TestCase):
             got = corpus.check_entry(corpus.Entry(d), CAT)
             self.assertTrue(any(p.startswith("c99: not an end") for p in got), got)
             self.assertTrue(any(p.startswith("c99: not in layout") for p in got), got)
-            self.assertTrue(any(p.startswith("c0: no rate key") for p in got), got)
+            self.assertTrue(any(p.startswith("c0: no rate") for p in got), got)
             asks["ends"]["c0"]["rate"] = 0.8
             del asks["ends"]["c99"]
             asks["ends"]["c1"]["rate"] = 9.0
@@ -119,7 +119,7 @@ class _FakeOracle:
                 for end, a in sorted(asks.items()):
                     if a["role"] != "consumer" or end not in fake.got:
                         continue
-                    if a.get("rate") is None:
+                    if a.get("intermittent"):
                         rows.append((end, a["item"], None, fake.got[end],
                                      fake.connected.get(end, True)))
                     else:
@@ -175,14 +175,15 @@ class AdmitTest(unittest.TestCase):
         ok, _ = self.run_admit(got)
         self.assertFalse(ok)
 
-    def test_no_ask_ends_pass_on_connection_only(self):
-        ends = {"c0": {"role": "consumer", "item": "iron-plate", "rate": None},
+    def test_intermittent_ends_pass_on_connection_only(self):
+        ends = {"c0": {"role": "consumer", "item": "iron-plate", "rate": None,
+                       "intermittent": True},
                 "c1": {"role": "consumer", "item": "iron-plate", "rate": 2.0},
                 "p0": {"role": "driver", "item": "iron-plate", "rate": 2.0}}
         table, ok = corpus.compare([("c0", "iron-plate", None, 0.01, True),
                                     ("c1", "iron-plate", 2.0, 1.95)], ends)
         self.assertTrue(ok)
-        self.assertEqual([r[-1] for r in table], ["connected", "pass"])
+        self.assertEqual([r[-1] for r in table], ["intermittent, connected", "pass"])
         _t, ok = corpus.compare([{"end": "c0", "item": "iron-plate", "asked": None, "got": 0.0,
                                   "connected": False}, ("c1", "iron-plate", 2.0, 2.0)], ends)
         self.assertFalse(ok)

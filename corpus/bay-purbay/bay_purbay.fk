@@ -1,0 +1,23 @@
+# bay_purbay.fk: written by lab-session/gridgen.py: purbay to the slot contract
+import PurChain from "purchain.fk"
+
+module Bay_purbay size 106x128 {
+  port s0n : in iron-ore @w4
+  port s0s : in iron-ore @w68
+  port s1n : in stone @w6
+  port s1s : in stone @w70
+  port h_electric_furnace : in electric-furnace @e84
+  port h_productivity_module : in productivity-module @e88
+  port out_a : out production-science-pack @s103
+  port out_b : out production-science-pack @s99
+  c1 = PurChain @(4, 1)
+  c2 = PurChain @(4, 65)
+  net s0n_ items iron-ore: s0n -> c1.fe_in
+  net s0s_ items iron-ore: s0s -> c2.fe_in
+  net s1n_ items stone: s1n -> c1.stone_in
+  net s1s_ items stone: s1s -> c2.stone_in
+  net h_electric_furnace_ items electric-furnace: h_electric_furnace -> c1.electric_furnace_in, c2.electric_furnace_in
+  net h_productivity_module_ items productivity-module: h_productivity_module -> c1.productivity_module_in, c2.productivity_module_in
+  net out_a_ items production-science-pack: c1.pur -> out_a
+  net out_b_ items production-science-pack: c2.pur -> out_b
+}

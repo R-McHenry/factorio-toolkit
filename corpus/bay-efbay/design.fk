@@ -1,0 +1,3 @@
+# lab_feed.fk (fkcore.lab): Bay_efbay from bay_efbay.fk alone, its open ports fed by the lab
+import Bay_efbay from "bay_efbay.fk"
+bay_efbay = Bay_efbay @(4, 4)

@@ -1,0 +1,30 @@
+# purchain.fk: one chain of a purple science bay (four bays, two chains each: ~2.1 packs/s a
+# chain). Rails are the bulk (30 a craft): two sealed RailLines (iron, steel, rails), each built
+# alone first (11-07), then sticks and the pack stack.
+# Bands (x): RailLines 0 and 32, iron for sticks 64, sticks 74, packs 85. Heads on row 34.
+import FurnB from "pucells.fk"
+import Asm1B, Asm3B from "scicells.fk"
+import RailLine from "railline.fk"
+
+module PurChain size 96x52 {
+  port fe_in    : in  iron-ore | iron-ore     @s3
+  port stone_in : in  stone | stone           @s40
+  port electric_furnace_in    : in electric-furnace    @s88
+  port productivity_module_in : in productivity-module @s90
+  port pur      : out production-science-pack @s95
+
+  r1    = RailLine @(0, 0)
+  r2    = RailLine @(32, 0)
+  fes   = Stack<cell=FurnB, n=2, plate=iron-plate, ore=iron-ore> @(64, 29)
+  stick = Stack<cell=Asm1B, n=1, recipe=iron-stick, a=iron-plate, out=iron-stick> @(74, 31)
+  p     = Stack<cell=Asm3B, n=4, recipe=production-science-pack, a=electric-furnace, b=productivity-module, c=rail, out=production-science-pack> @(85, 19)
+
+  net fe_: fe_in -> r1.ore_in, r2.ore_in, fes.ore_in
+  net stone: stone_in -> r1.stone_in, r2.stone_in
+  net fs: fes.pl_out -> stick.ab_in
+  net sticks: stick.o_out -> r1.stick_in, r2.stick_in
+  net rails: r1.rail_out, r2.rail_out -> p.c_in
+  net ef: electric_furnace_in -> p.ab_in
+  net pm: productivity_module_in -> p.ab_in
+  net out items production-science-pack: p.o_out -> pur
+}

@@ -1,0 +1,74 @@
+{
+ "design": "bay-blubay",
+ "source": "lab-session/fk-run/lab/bay_blubay (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 16.7/s, over 2 BLUE bay(s): 8.35/s a bay, 4.175/s on each of its two chain belts (out_a, out_b); section 3 writes the chain's target as 4.2 (4.175 rounded); inputs by fkcore.plan.plan('chemical-science-pack', 8.35, asm3, electric furnace, prod2, raw=['sulfur', 'petroleum-gas'])",
+ "nets": {
+  "product": {
+   "item": "chemical-science-pack",
+   "reach": "reach",
+   "total": 8.35
+  }
+ },
+ "ends": {
+  "bay_blubay/out_a": {
+   "role": "consumer",
+   "net": "product",
+   "item": "chemical-science-pack",
+   "rate": 4.175
+  },
+  "bay_blubay/out_b": {
+   "role": "consumer",
+   "net": "product",
+   "item": "chemical-science-pack",
+   "rate": 4.175
+  },
+  "bay_blubay/s0n": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 3.4516
+  },
+  "bay_blubay/s0s": {
+   "role": "driver",
+   "net": "coal",
+   "item": "coal",
+   "rate": 3.4516
+  },
+  "bay_blubay/s1n": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 12.9606
+  },
+  "bay_blubay/s1s": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 12.9606
+  },
+  "bay_blubay/s2n": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 25.4473
+  },
+  "bay_blubay/s2s": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 25.4473
+  },
+  "bay_blubay/f_gas_in": {
+   "role": "driver",
+   "net": "petroleum-gas",
+   "item": "petroleum-gas",
+   "rate": 138.0646
+  },
+  "bay_blubay/h_sulfur": {
+   "role": "driver",
+   "net": "sulfur",
+   "item": "sulfur",
+   "rate": 3.3669
+  }
+ }
+}

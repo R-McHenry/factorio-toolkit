@@ -16,7 +16,8 @@ An entry is ``corpus/<name>/``:
 - ``design.fk``: the source; a rate at every open end where the language can carry one.
 - ``asks.json``: ``{"design", "ends": {END: {"role": "driver"|"consumer", "net", "item",
   "rate"}}, "nets": {NET: {"item", "reach", "total"}}}``. ``rate`` is items/s; ``null`` with
-  ``rate: null`` is an end owed connection only (A6), never omitted. END is a chest's instance name (``p3``) or
+  ``"rate": null, "intermittent": true`` is an end the designer marks intermittent: connected, owed
+  no rate, tested as not drawing (Rory 12-07); every other end has a rate, written or derived (P1). END is a chest's instance name (``p3``) or
   a sealed module port's key as ``flat.ports`` holds it (``bay/out_a``). The figures are chosen
   once from the design's intent and never lowered (C4).
 - ``layout.fkp``: the admitting layout; ``layout.meta.json`` says which toolkit laid it and how.
@@ -370,7 +371,7 @@ def print_rows(entry, rows, label="judged", tol=MET, drivers=False):
         if role == "consumer" and m is False:
             ok = False
         ratio = "" if not asked or got is None else f"{got / asked:.3f}"
-        word = "no ask" if asked is None else ("yes" if m else "NO" if m is False else "")
+        word = "intermittent" if asked is None else ("yes" if m else "NO" if m is False else "")
         print(f"  {end:<16} {role:<8} {str(item):<18} {_fmt(asked):>8} {_fmt(got):>8} "
               f"{ratio:>6}  {word}")
     for net, n in (entry.asks.get("nets") or {}).items():
@@ -388,7 +389,7 @@ def print_rows(entry, rows, label="judged", tol=MET, drivers=False):
             ok = False
         print(f"  {'net ' + net:<16} {side:<8} {str(n.get('item')):<18} {_fmt(total):>8} "
               f"{_fmt(got):>8} {'' if not total else f'{got / total:.3f}':>6}  "
-              f"{'yes' if m else 'NO' if m is False else 'no ask'}")
+              f"{'yes' if m else 'NO' if m is False else '-'}")
     return ok
 
 
@@ -399,7 +400,7 @@ def _nat(s):
 
 # -- commands --------------------------------------------------------------------------------------
 def cmd_list(es):
-    print(f"{'entry':<22} {'drivers':>7} {'consumers':>9} {'no ask':>6} {'asked/s':>9} "
+    print(f"{'entry':<22} {'drivers':>7} {'consumers':>9} {'interm.':>7} {'asked/s':>9} "
           f"{'layout':<7} {'laid by':<26} admitted")
     for e in es:
         cons = e.consumers()
@@ -409,7 +410,7 @@ def cmd_list(es):
         by = meta.get("toolkit", {})
         laid = f"{by.get('version', '')} {by.get('sha', '')}".strip() if by else ""
         adm = e.admitted
-        print(f"{e.name:<22} {len(e.drivers()):>7} {len(cons):>9} {noask:>6} {total:>9.2f} "
+        print(f"{e.name:<22} {len(e.drivers()):>7} {len(cons):>9} {noask:>7} {total:>9.2f} "
               f"{'yes' if e.has('layout.fkp') else 'no':<7} {laid:<26} "
               f"{(adm or {}).get('date', 'no')}")
         for end, v in sorted(e.ends.items(), key=lambda kv: _nat(kv[0])):
@@ -573,7 +574,7 @@ def oracle_row(r):
 def compare(rows, ends, tol=ORACLE_TOL):
     """C2 on the oracle's rows against asks.json's ends. -> (table, passed): table rows (end, item,
     asked, got, ratio, verdict). A consumer with an ask passes at got >= (1 - tol) x ask (the
-    oracle's sink there is capped at the ask); a no-ask consumer (rate null, A6; Rory 12-07: an
+    oracle's sink there is capped at the ask); an intermittent consumer (rate null; Rory 12-07: an
     exemption and a connectivity check) passes when the oracle says it is connected; a consumer
     the oracle did not measure fails. Drivers are free supply and are not judged."""
     by = {d["end"]: d for d in map(oracle_row, rows)}
@@ -593,7 +594,7 @@ def compare(rows, ends, tol=ORACLE_TOL):
             con = d.get("connected")
             if con is None and got is not None:
                 con = got > 0
-            table.append((end, item, None, got, None, "connected" if con else "NOT CONNECTED"))
+            table.append((end, item, None, got, None, "intermittent, connected" if con else "intermittent, NOT CONNECTED"))
             passed &= bool(con)
             continue
         if got is None:
@@ -759,7 +760,7 @@ def make_hourglass(root=CORPUS, names=None):
 # -- the entry format ------------------------------------------------------------------------------
 def check_entry(e, cat=None, flat=None, lay=None):
     """Problems with an entry's format: files present, every asks.json end in the design and the
-    layout with the role the design gives it, every end with a rate or ``null`` (no ask), every design end
+    layout with the role the design gives it, every end with a rate (or ``null`` and ``intermittent``), every design end
     in asks.json, the nets' totals the sum of their consumers' asks."""
     out = []
     for f in ("design.fk", "asks.json", "README.md"):
@@ -772,8 +773,9 @@ def check_entry(e, cat=None, flat=None, lay=None):
         if a.get("role") not in ("driver", "consumer"):
             out.append(f"{end}: role {a.get('role')!r}")
         r = a.get("rate")
-        if "rate" not in a:
-            out.append(f"{end}: no rate key (write null for an end with no ask)")
+        if a.get("rate") is None and not a.get("intermittent"):
+            out.append(f"{end}: no rate (every end has one, written or derived; null only with "
+                       f"\"intermittent\": true)")
         if r is not None and (not isinstance(r, (int, float)) or r <= 0):
             out.append(f"{end}: rate {r!r}")
         if not a.get("item"):

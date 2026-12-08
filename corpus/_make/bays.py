@@ -1,0 +1,360 @@
+"""Write the megabase bay and chain entries of the corpus from lab-session (read-only there).
+
+    python corpus/_make/bays.py [NAME ...]
+
+Each entry copies the lab build's own sources (``lab-session/fk-run/lab/<lab>/``: ``lab_feed.fk``
+and every file it imports, transitively, and the Literal files they name) and its layout
+``lab_feed.fkp`` (the factory layout of the lab build: the design's own entities, poles
+included; the lab's stand-ins are written into the world by ``standin.feed``, never into this
+file). The asks are the plan's (``lab-session/MEGABASE-PLAN.md``), the inputs worked out with the
+toolkit's ratio calculator ``fkcore.plan.plan`` (assembling machine 3 and electric furnace,
+productivity module 2 in every crafter that takes it, as ``pucells.fk``'s kinds), never measured
+figures. Not run by the tests.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CORPUS = os.path.dirname(HERE)
+REPO = os.path.dirname(CORPUS)
+sys.path.insert(0, REPO)
+LAB = os.path.normpath(os.path.join(REPO, "..", "..", "..", "..", "lab-session", "fk-run", "lab"))
+if not os.path.isdir(LAB):
+    LAB = r"C:\Users\Admin\zybo\factorio-design\lab-session\fk-run\lab"
+
+from fkcore import plan as planmod  # noqa: E402
+from fkcore.catalog import Catalog  # noqa: E402
+
+CAT = Catalog.load()
+#: the plan's target: 1000 SPM of each colour (MEGABASE-PLAN.md, top), written there as 16.7/s
+SCI = 16.7
+PLAN_KW = dict(asm="assembling-machine-3", furnace="electric-furnace",
+               modules="productivity-module-2")
+
+#: entry -> (lab dir, product, the bay's or chain's product rate /s, why, raw items (hub or fluid
+#: inputs), chains in it, {output port: share of the product}, {input port: (item, share of the
+#: plan's raw item, or None: the plan does not split it)})
+CHAIN_IN = {"cu": "copper-ore", "fe": "iron-ore", "coal": "coal", "stone": "stone"}
+
+
+def _ores(chain_ports, chains):
+    """Ore ports: s{j}n feeds chain 1, s{j}s chain 2 (the slot contract); each is half the
+    bay's need of its ore, or None where two ports of one ore feed one chain."""
+    out = {}
+    for port, item, both in chain_ports:
+        out[port] = (item, None if both else 1.0 / chains)
+    return out
+
+
+def _split(ores):
+    """The two copper columns of a PU or LDS chain: s1 feeds the chain's cu_in, s2 its cu_in2;
+    each port's share of the chain's copper is the nominal need of the furnaces it feeds."""
+    ores = dict(ores)
+    for port, (c, cp) in {"s1n": ("c1", "cu_in"), "s1s": ("c2", "cu_in"),
+                          "s2n": ("c1", "cu_in2"), "s2s": ("c2", "cu_in2")}.items():
+        ores[port] = ("copper-ore", ("split", c, cp, ("cu_in", "cu_in2")))
+    return ores
+
+
+def bay(lab, product, rate, why, raw, outs, ores, hub):
+    ins = dict(ores)
+    for port, item in hub.items():
+        ins[port] = (item, 1.0)
+    return {"lab": lab, "product": product, "rate": rate, "why": why, "raw": raw, "outs": outs,
+            "ins": ins}
+
+
+def chain(lab, product, rate, why, raw, outs, ins):
+    return {"lab": lab, "product": product, "rate": rate, "why": why, "raw": raw, "outs": outs,
+            "ins": {p: (i, s) for p, (i, s) in ins.items()}}
+
+
+SCI_WHY = ("MEGABASE-PLAN.md: 1000 SPM of each colour, {sci}/s, over {n} {colour} bay(s): "
+           "{bay:g}/s a bay, {chain:g}/s on each of its two chain belts (out_a, out_b){extra}")
+
+
+def sci(colour, n, extra=""):
+    b = round(SCI / n, 4)
+    return b, SCI_WHY.format(sci=SCI, n=n, colour=colour, bay=b, chain=round(b / 2, 4), extra=extra)
+
+
+def two(a, b):
+    return {"out_a": 0.5, "out_b": 0.5}
+
+
+SPECS = {}
+_r, _w = sci("RED", 1, "; section 3 writes the chain's target as 8.3 (8.35 rounded)")
+SPECS["bay-redbay"] = bay("bay_redbay", "automation-science-pack", _r, _w, (), two(0, 0),
+                          _ores([("s0n", "copper-ore", 0), ("s0s", "copper-ore", 0),
+                                 ("s1n", "iron-ore", 0), ("s1s", "iron-ore", 0)], 2), {})
+_r, _w = sci("GREEN", 1, "; section 3 measured 4.4 then 5.4/s a chain before its fixes, no "
+             "target written: the table's rule")
+SPECS["bay-grnbay"] = bay("bay_grnbay", "logistic-science-pack", _r, _w, (), two(0, 0),
+                          _ores([("s0n", "copper-ore", 0), ("s0s", "copper-ore", 0),
+                                 ("s1n", "iron-ore", 0), ("s1s", "iron-ore", 0)], 2), {})
+_r, _w = sci("BLUE", 2, "; section 3 writes the chain's target as 4.2 (4.175 rounded)")
+SPECS["bay-blubay"] = bay("bay_blubay", "chemical-science-pack", _r, _w,
+                          ("sulfur", "petroleum-gas"), two(0, 0),
+                          _ores([("s0n", "coal", 0), ("s0s", "coal", 0), ("s1n", "copper-ore", 0),
+                                 ("s1s", "copper-ore", 0), ("s2n", "iron-ore", 0),
+                                 ("s2s", "iron-ore", 0)], 2),
+                          {"f_gas_in": "petroleum-gas", "h_sulfur": "sulfur"})
+_r, _w = sci("PURPLE", 4, "; section 3 has no pack target for a purple chain")
+SPECS["bay-purbay"] = bay("bay_purbay", "production-science-pack", _r, _w,
+                          ("electric-furnace", "productivity-module"), two(0, 0),
+                          _ores([("s0n", "iron-ore", 0), ("s0s", "iron-ore", 0),
+                                 ("s1n", "stone", 0), ("s1s", "stone", 0)], 2),
+                          {"h_electric_furnace": "electric-furnace",
+                           "h_productivity_module": "productivity-module"})
+_r, _w = sci("YELLOW", 1, "; section 3 writes the chain's target as 8.3 (8.35 rounded)")
+SPECS["bay-yelbay"] = bay("bay_yelbay", "utility-science-pack", _r, _w,
+                          ("low-density-structure", "processing-unit", "flying-robot-frame"),
+                          two(0, 0), {},
+                          {"h_low_density_structure": "low-density-structure",
+                           "h_processing_unit": "processing-unit",
+                           "b_rf_in": "flying-robot-frame"})
+TABLE = "MEGABASE-PLAN.md section 1's table: {label} {r}/s a bay (to the hub){extra}"
+SPECS["bay-pubay"] = bay("bay_pubay", "processing-unit", 4.5,
+                         TABLE.format(label="PU", r=4.5, extra="; measured 4.8/s (section 1)"),
+                         ("sulfuric-acid", "petroleum-gas"), {"out": 1.0},
+                         _split(_ores([("s0n", "coal", 0), ("s0s", "coal", 0),
+                                       ("s3n", "iron-ore", 0), ("s3s", "iron-ore", 0)], 2)),
+                         {"f_acid_in": "sulfuric-acid", "f_gas_in": "petroleum-gas"})
+SPECS["bay-ldsbay"] = bay("bay_ldsbay", "low-density-structure", 3.4,
+                          TABLE.format(label="LDS", r=3.4, extra=(
+                              "; the built bay measured 3.7/s against the 6.7/s the plan first "
+                              "wanted, and the plan was changed to four bays at 3.4/s (section 1)")),
+                          ("petroleum-gas",), {"out": 1.0},
+                          _split(_ores([("s0n", "coal", 0), ("s0s", "coal", 0),
+                                        ("s3n", "iron-ore", 0), ("s3s", "iron-ore", 0)], 2)),
+                          {"f_gas_in": "petroleum-gas"})
+SPECS["bay-rfbay"] = bay("bay_rfbay", "flying-robot-frame", 4.5,
+                         TABLE.format(label="RF", r=4.5, extra=(
+                             "; a belt bay since 11-07 (section 2): out_a and out_b, a chain "
+                             "each, 2.25/s")),
+                         ("sulfuric-acid", "lubricant"), two(0, 0),
+                         _ores([("s0n", "copper-ore", 0), ("s0s", "copper-ore", 0),
+                                ("s1n", "iron-ore", 0), ("s1s", "iron-ore", 0)], 2),
+                         {"f_acid_in": "sulfuric-acid", "f_lube_in": "lubricant"})
+SPECS["bay-pmbay"] = bay("bay_pmbay", "productivity-module", 2.2,
+                         TABLE.format(label="PM", r=2.2, extra=""), ("petroleum-gas",),
+                         {"out": 1.0},
+                         _ores([("s0n", "coal", 0), ("s0s", "coal", 0), ("s1n", "copper-ore", 0),
+                                ("s1s", "copper-ore", 0), ("s2n", "iron-ore", 0),
+                                ("s2s", "iron-ore", 0)], 2),
+                         {"f_gas_in": "petroleum-gas"})
+SPECS["bay-efbay"] = bay("bay_efbay", "electric-furnace", 2.2,
+                         TABLE.format(label="EF", r=2.2, extra=""), ("petroleum-gas",),
+                         {"out": 1.0},
+                         _ores([("s0n", "coal", 0), ("s0s", "coal", 0), ("s1n", "copper-ore", 0),
+                                ("s1s", "copper-ore", 0), ("s2n", "iron-ore", 0),
+                                ("s2s", "iron-ore", 0), ("s3n", "stone", 0),
+                                ("s3s", "stone", 0)], 2),
+                         {"f_gas_in": "petroleum-gas"})
+
+# chains: one half of their bay (every bay above is two chains of one kind)
+CH = "half of {bay}'s {r:g}/s: {why}"
+
+
+def _chain_from(bayname, lab, outs, ins):
+    b = SPECS[bayname]
+    r = round(b["rate"] / 2, 4)
+    return chain(lab, b["product"], r, CH.format(bay=bayname, r=b["rate"], why=b["why"]),
+                 b["raw"], outs, ins)
+
+
+SPECS["chain-redchain"] = _chain_from("bay-redbay", "redchain", {"red": 1.0},
+                                      {"fe_in": ("iron-ore", 1.0), "cu_in": ("copper-ore", 1.0)})
+SPECS["chain-grnchain"] = _chain_from("bay-grnbay", "grnchain", {"grn": 1.0},
+                                      {"fe_in": ("iron-ore", 1.0), "cu_in": ("copper-ore", 1.0)})
+SPECS["chain-bluchain"] = _chain_from("bay-blubay", "bluchain", {"blu": 1.0},
+                                      {"fe_in": ("iron-ore", 1.0), "cu_in": ("copper-ore", 1.0),
+                                       "coal_in": ("coal", 1.0), "gas_in": ("petroleum-gas", 1.0),
+                                       "sulfur_in": ("sulfur", 1.0)})
+SPECS["chain-purchain"] = _chain_from("bay-purbay", "purchain", {"pur": 1.0},
+                                      {"fe_in": ("iron-ore", 1.0), "stone_in": ("stone", 1.0),
+                                       "electric_furnace_in": ("electric-furnace", 1.0),
+                                       "productivity_module_in": ("productivity-module", 1.0)})
+SPECS["chain-yelchain"] = _chain_from("bay-yelbay", "yelchain", {"yel": 1.0},
+                                      {"low_density_structure_in": ("low-density-structure", 1.0),
+                                       "processing_unit_in": ("processing-unit", 1.0),
+                                       "rf_in": ("flying-robot-frame", 1.0)})
+SPECS["chain-puchain"] = _chain_from("bay-pubay", "puchain", {"chips": 1.0},
+                                     {"fe_in": ("iron-ore", 1.0), "cu_in": ("copper-ore", 1.0),
+                                      "coal_in": ("coal", 1.0), "gas_in": ("petroleum-gas", 1.0),
+                                      "acid_in": ("sulfuric-acid", 1.0)})
+SPECS["chain-rfchain"] = _chain_from("bay-rfbay", "rfchain", {"frames": 1.0},
+                                     {"cu_in": ("copper-ore", 1.0), "fe_in": ("iron-ore", 1.0),
+                                      "lube_in": ("lubricant", 1.0),
+                                      "acid_in": ("sulfuric-acid", 1.0)})
+SPECS["chain-pmchain"] = _chain_from("bay-pmbay", "pmchain", {"pm": 1.0},
+                                     {"cu_in": ("copper-ore", 1.0), "fe_in": ("iron-ore", 1.0),
+                                      "gas_in": ("petroleum-gas", 1.0), "coal_in": ("coal", 1.0)})
+
+
+def _nominal(flat, chain, port, item):
+    """Items/s of ``item`` the machines fed by the chain's ``port`` need at full speed (A2): the
+    machines under every consumer of the net the port drives."""
+    key = f"{chain}/{port}"
+    total = 0.0
+    for net in flat.nets.values():
+        if not any(k == key for k, _i in net.drivers):
+            continue
+        for k, _i in net.consumers:
+            if not k.startswith(chain + "/"):
+                continue
+            scope = f"{chain}/{k[len(chain) + 1:].split('/')[0]}/"      # the chain's child
+            total += sum(m.needs.get(item, 0.0) for mk, m in flat.machines.items()
+                         if mk.startswith(scope))
+    if not total:
+        raise SystemExit(f"{chain}.{port}: no {item} need found")
+    return total
+
+
+def plan_raw(product, rate, raw):
+    p = planmod.plan(CAT, product, rate, raw=raw, **PLAN_KW)
+    return {r.item: r.rate for r in p.rows if r.recipe is None}, p.notes
+
+
+def closure(folder, first):
+    """The .fk files and Literal files ``first`` needs, transitively."""
+    seen, todo = [], [first]
+    while todo:
+        f = todo.pop()
+        if f in seen or not os.path.exists(os.path.join(folder, f)):
+            continue
+        seen.append(f)
+        text = open(os.path.join(folder, f), encoding="utf-8").read()
+        todo += re.findall(r'from\s+"([^"]+)"', text)
+        todo += re.findall(r'file\s*=\s*"?([A-Za-z0-9_.\-]+\.(?:json|txt))', text)
+    return seen
+
+
+def port_lines(folder, files, ports):
+    """{port name: its declaration line} from the module that declares the top's ports."""
+    out = {}
+    for f in files:
+        for line in open(os.path.join(folder, f), encoding="utf-8"):
+            m = re.match(r"\s*port\s+(\w+)\s*:", line)
+            if m and m.group(1) in ports and m.group(1) not in out:
+                out[m.group(1)] = line.strip()
+    return out
+
+
+def with_rate(line, rate):
+    """``port out_a : out X @s61`` -> ``port out_a : out X rate=8.35/s @s61``."""
+    if rate is None:
+        return line + "        # no ask"
+    i = line.rfind(" @")
+    return f"{line[:i].rstrip()} rate={rate:g}/s {line[i + 1:]}" if i > 0 else \
+        f"{line} rate={rate:g}/s"
+
+
+def make(name, spec):
+    lab = os.path.join(LAB, spec["lab"])
+    d = os.path.join(CORPUS, name)
+    os.makedirs(d, exist_ok=True)
+    files = closure(lab, "lab_feed.fk")
+    for f in files:
+        dst = "design.fk" if f == "lab_feed.fk" else f
+        shutil.copy(os.path.join(lab, f), os.path.join(d, dst))
+    shutil.copy(os.path.join(lab, "lab_feed.fkp"), os.path.join(d, "layout.fkp"))
+    feed = open(os.path.join(lab, "lab_feed.fk"), encoding="utf-8").read()
+    inst = re.search(r"^(\w+)\s*=\s*(\w+)\s*@", feed, re.M).group(1)
+    raws, notes = plan_raw(spec["product"], spec["rate"], spec["raw"])
+    ends, rows = {}, []
+    for port, share in spec["outs"].items():
+        r = round(spec["rate"] * share, 4)
+        ends[f"{inst}/{port}"] = {"role": "consumer", "net": "product", "item": spec["product"],
+                                  "rate": r}
+        rows.append((port, "consumer", spec["product"], r,
+                     f"{spec['rate']:g} x {share:g}" if share != 1 else f"{spec['rate']:g}"))
+    flat = None
+    for port, (item, share) in spec["ins"].items():
+        split = None
+        if isinstance(share, tuple):
+            if flat is None:
+                from fkcore.elaborate import elaborate_file
+                flat = elaborate_file(os.path.join(d, "design.fk"), CAT)
+            _s, c, cp, both = share
+            need = {x: _nominal(flat, f"{inst}/{c}", x, item) for x in both}
+            split = (cp, need)
+            share = 0.5 * need[cp] / sum(need.values())       # half the bay: one chain
+        total = raws.get(item)
+        if total is None:
+            raise SystemExit(f"{name}: the plan has no raw {item} ({sorted(raws)})")
+        r = None if share is None else round(total * share, 4)
+        ends[f"{inst}/{port}"] = {"role": "driver", "net": item, "item": item, "rate": r}
+        rows.append((port, "driver", item, r,
+                     (f"the plan's {total:.4f}/s x 1/2 (one chain) x {split[1][split[0]]:.3f} / "
+                      f"{sum(split[1].values()):.3f} (the nominal copper need of the furnaces "
+                      f"{split[0]} feeds, of both copper ports': P1, a sole driver supplies its "
+                      f"net's need)") if split else
+                     (f"the plan's {total:.4f}/s" + ("" if share == 1 else f" x {share:g}"))
+                     if share is not None else
+                     f"no ask: the plan's {total:.4f}/s of {item} a {'chain' if name.startswith('chain') else 'bay'}"
+                     f" is not split between this chain's two {item} ports"))
+    total = round(spec["rate"], 4)
+    asks = {"design": name, "source": f"lab-session/fk-run/lab/{spec['lab']} (lab_feed.fk, "
+            "lab_feed.fkp, and the files they import)",
+            "rates_from": f"lab-session/MEGABASE-PLAN.md: {spec['why']}; inputs by fkcore.plan.plan"
+            f"({spec['product']!r}, {spec['rate']:g}, asm3, electric furnace, prod2, raw="
+            f"{list(spec['raw'])})",
+            "nets": {"product": {"item": spec["product"], "reach": "reach", "total": total}},
+            "ends": ends}
+    with open(os.path.join(d, "asks.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(asks, fh, indent=1)
+        fh.write("\n")
+    with open(os.path.join(d, "build.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"route": {}, "note": "the lab built it with lab.build.fkb (hands maximize, tier "
+                   "maximize, express belts, bulk inserters); corpus.py route runs only the "
+                   "route step at its defaults"}, fh, indent=1)
+        fh.write("\n")
+    decl = port_lines(lab, files, {p for p in list(spec["outs"]) + list(spec["ins"])})
+    readme = [f"# {name}", "",
+              f"A megabase {'bay' if name.startswith('bay') else 'chain'} from lab-session, "
+              f"copied as the lab built it: `lab-session/fk-run/lab/{spec['lab']}/`. "
+              f"`design.fk` is that folder's `lab_feed.fk` (`{inst}` alone at (4, 4)); the "
+              f"other `.fk` and Literal files are the ones it imports, as they were in the lab "
+              f"folder (the lab's copy, not `fk-run/game`'s, which may have moved on). "
+              f"`layout.fkp` is the lab's `lab_feed.fkp`: the design's own entities and poles; "
+              f"the lab's stand-ins (infinity chests, loaders, pipes, the energy interface) "
+              f"were written into the world by `standin.feed` and are not in it, so the "
+              f"oracle's own feed stands on free tiles.", "",
+              "## Rates", "",
+              f"Product: {spec['product']}, {spec['rate']:g}/s. {spec['why']}.", "",
+              "Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan("
+              f"{spec['product']!r}, {spec['rate']:g}/s)` with assembling machine 3, electric "
+              "furnaces and productivity module 2 in every crafter that takes it (the kinds in "
+              f"`pucells.fk`), raw: {', '.join(spec['raw']) or 'ores only'}. Raw inputs:", ""]
+    for item, r in sorted(raws.items()):
+        readme.append(f"- {item}: {r:.4f}/s")
+    if notes:
+        readme += [""] + [f"- plan note: {n}" for n in notes]
+    readme += ["", "| End | Role | Item | Ask /s | From |", "|---|---|---|---|---|"]
+    for port, role, item, r, why in rows:
+        readme.append(f"| {inst}/{port} | {role} | {item} | {'no ask' if r is None else f'{r:g}'}"
+                      f" | {why} |")
+    readme += ["", "Ports take no `rate=` in `.fk` today (SPEC A5, widened 12-07 by Rory to any end), so "
+               "`asks.json` is the record. Written the way the source will carry them:", "", "```"]
+    for port, role, item, r, _w in rows:
+        if port in decl:
+            readme.append(with_rate(decl[port], r))
+    readme += ["```", "",
+               "Driver ends are free supply in the oracle (O2); their figures are what the routes "
+               "inside must carry, and only the consumer ends are admitted on (C2).", "",
+               "## Status", "", "See `docs/notes-corpus.md` (the bay triage): elaboration on main, "
+               "the offline judge's figure on this layout, and the route step's figure.", ""]
+    with open(os.path.join(d, "README.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(readme))
+    print(f"wrote {d} ({len(files)} source files)")
+
+
+if __name__ == "__main__":
+    for name in sys.argv[1:] or SPECS:
+        make(name, SPECS[name])

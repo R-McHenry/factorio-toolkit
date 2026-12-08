@@ -1,0 +1,50 @@
+{
+ "design": "bay-grnbay",
+ "source": "lab-session/fk-run/lab/bay_grnbay (lab_feed.fk, lab_feed.fkp, and the files they import)",
+ "rates_from": "lab-session/MEGABASE-PLAN.md: MEGABASE-PLAN.md: 1000 SPM of each colour, 16.7/s, over 1 GREEN bay(s): 16.7/s a bay, 8.35/s on each of its two chain belts (out_a, out_b); section 3 measured 4.4 then 5.4/s a chain before its fixes, no target written: the table's rule; inputs by fkcore.plan.plan('logistic-science-pack', 16.7, asm3, electric furnace, prod2, raw=[])",
+ "nets": {
+  "product": {
+   "item": "logistic-science-pack",
+   "reach": "reach",
+   "total": 16.7
+  }
+ },
+ "ends": {
+  "bay_grnbay/out_a": {
+   "role": "consumer",
+   "net": "product",
+   "item": "logistic-science-pack",
+   "rate": 8.35
+  },
+  "bay_grnbay/out_b": {
+   "role": "consumer",
+   "net": "product",
+   "item": "logistic-science-pack",
+   "rate": 8.35
+  },
+  "bay_grnbay/s0n": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 5.8654
+  },
+  "bay_grnbay/s0s": {
+   "role": "driver",
+   "net": "copper-ore",
+   "item": "copper-ore",
+   "rate": 5.8654
+  },
+  "bay_grnbay/s1n": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 28.4134
+  },
+  "bay_grnbay/s1s": {
+   "role": "driver",
+   "net": "iron-ore",
+   "item": "iron-ore",
+   "rate": 28.4134
+  }
+ }
+}
