@@ -1963,7 +1963,8 @@ def s_hands(ctx, args):
     got = ctx.last = stepsmod.hands(ctx.layouts, ctx.flats, ctx.cat, mode=mode, allow=allow, hand=hand,
                          bulk_hand=bulk, downgrade=o.get("downgrade") is True,
                          previous=ctx.previous, models=_models(ctx),
-                         route_hand=ctx.hand_requested, buildable=gate, note=note)
+                         route_hand=ctx.hand_requested, buildable=gate, note=note,
+                         tables=ctx.asks)
     ctx.layouts.update(got.layouts)
     return got.lines, got.checks
 
@@ -1985,7 +1986,7 @@ def s_tier(ctx, args):
     got = ctx.last = stepsmod.tier(ctx.layouts, ctx.flats, ctx.cat, mode=mode, allow=allow,
                         budgets=budgets, hand=hand, bulk_hand=bulk,
                         downgrade=o.get("downgrade") is True, every=o.get("all") is True,
-                        models=_models(ctx), note=note)
+                        models=_models(ctx), note=note, tables=ctx.asks)
     ctx.layouts.update(got.layouts)
     return got.lines, got.checks
 

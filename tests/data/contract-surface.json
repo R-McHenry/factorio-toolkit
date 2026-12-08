@@ -460,7 +460,8 @@
    "models",
    "route_hand",
    "buildable",
-   "note"
+   "note",
+   "tables"
   ],
   "judge": [
    "args",
@@ -593,7 +594,8 @@
    "downgrade",
    "every",
    "models",
-   "note"
+   "note",
+   "tables"
   ],
   "write_layout": [
    "args",

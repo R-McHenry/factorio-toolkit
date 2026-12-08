@@ -74,7 +74,8 @@ def choose(need, onto, hands=HANDS, hand=1, bulk_hand=1, cat=None, turn=0.5):
 
 
 def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk_hand=1,
-           downgrade=False, fixed=(), buildable=None, model=None, checks=None, where=""):
+           downgrade=False, fixed=(), buildable=None, model=None, checks=None, where="",
+           required=None):
     """Every short hand of ``lay`` by what its connector carries: -> (new layout, report lines,
     {key: (old name, new name)}).
 
@@ -96,8 +97,10 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
     if not hands:
         raise ValueError("hands: --allow names at least one inserter")
     # sized for the inputs arriving: a shortage upstream in the model never shrinks a hand (3.0)
-    lg, res = routedmod.required(flat, lay, cat, routedmod.sizing_model(flat, model), hand=hand,
-                                 bulk_hand=bulk_hand)
+    # ``required``: (lane graph, Result) the caller worked the needs from: the build's ask table
+    # (``steps.table_required``), so a hand is sized by the figure the judge grades
+    lg, res = required or routedmod.required(flat, lay, cat, routedmod.sizing_model(flat, model),
+                                             hand=hand, bulk_hand=bulk_hand)
     g = lg.graph
     short = set(hands) | set(availmod.HANDS)
     onto, need = {}, {}

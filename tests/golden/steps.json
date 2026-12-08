@@ -98,13 +98,13 @@
   "bench:corridor_bound": {
    "first": {
     "code": 0,
-    "echo": "c18fca21e446df27",
+    "echo": "be6a43cb75ab6aa5",
     "entities": {
      "corridor_bound.fkp": 254,
      "nauvis.fkp": 0
     },
     "files": {
-     "corridor_bound.fkp": "90651e6ab15d7d4c",
+     "corridor_bound.fkp": "ef6260344473e196",
      "nauvis.fkp": "81e22cde0ee6873d"
     },
     "reports": {
@@ -113,29 +113,29 @@
      "cover_robots.txt": "bf0bd808d8c71e8e",
      "elaborate.txt": "cca7b25fdaaa6560",
      "floorplan.txt": "5b3f7eb21d421710",
-     "hands.txt": "e78944b61f45fe45",
+     "hands.txt": "5fa6ce09b01f1fae",
      "judge.txt": "75c904a7fdc20bf7",
      "place.txt": "09a09aa980763e93",
      "read_surface.txt": "de4d166a02c6c545",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "c03cb251794959b8",
+     "report_checks.txt": "ec6e3e8493bd76d1",
      "report_rates.txt": "c17b0c611fdeae52",
      "route.txt": "f7d98141c2326f70",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "5d50f8217e0dbb5e",
-     "tier.txt": "78391f792fab1b57",
+     "stock.txt": "7031f35931cc68e9",
+     "tier.txt": "d1c8ea80b52afe90",
      "write_layout.txt": "116a9d66875bf7a2"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "bb8377bf9b6a98ae",
+    "echo": "62e58451348214b7",
     "entities": {
      "corridor_bound.fkp": 254,
      "nauvis.fkp": 0
     },
     "files": {
-     "corridor_bound.fkp": "90651e6ab15d7d4c",
+     "corridor_bound.fkp": "ef6260344473e196",
      "nauvis.fkp": "81e22cde0ee6873d"
     },
     "reports": {
@@ -144,29 +144,29 @@
      "cover_robots.txt": "bf0bd808d8c71e8e",
      "elaborate.txt": "cca7b25fdaaa6560",
      "floorplan.txt": "5b3f7eb21d421710",
-     "hands.txt": "e78944b61f45fe45",
+     "hands.txt": "5fa6ce09b01f1fae",
      "judge.txt": "75c904a7fdc20bf7",
      "place.txt": "09a09aa980763e93",
      "read_surface.txt": "de4d166a02c6c545",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "c03cb251794959b8",
+     "report_checks.txt": "ec6e3e8493bd76d1",
      "report_rates.txt": "c17b0c611fdeae52",
      "route.txt": "9f25eb35539ee741",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "5d50f8217e0dbb5e",
-     "tier.txt": "78391f792fab1b57",
+     "stock.txt": "7031f35931cc68e9",
+     "tier.txt": "d1c8ea80b52afe90",
      "write_layout.txt": "66e61697393c092c"
     }
    },
    "second": {
     "code": 0,
-    "echo": "561d5b9118a11a25",
+    "echo": "2aa36bb196613303",
     "entities": {
      "corridor_bound.fkp": 254,
      "nauvis.fkp": 0
     },
     "files": {
-     "corridor_bound.fkp": "90651e6ab15d7d4c",
+     "corridor_bound.fkp": "ef6260344473e196",
      "nauvis.fkp": "81e22cde0ee6873d"
     },
     "reports": {
@@ -175,17 +175,17 @@
      "cover_robots.txt": "6198bf379f930a43",
      "elaborate.txt": "cca7b25fdaaa6560",
      "floorplan.txt": "5b3f7eb21d421710",
-     "hands.txt": "e78944b61f45fe45",
+     "hands.txt": "eda756dcd093a1da",
      "judge.txt": "75c904a7fdc20bf7",
      "place.txt": "94415130f25ebd20",
      "read_surface.txt": "de4d166a02c6c545",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "c03cb251794959b8",
+     "report_checks.txt": "ec6e3e8493bd76d1",
      "report_rates.txt": "c17b0c611fdeae52",
      "route.txt": "285bd4598a0a78b0",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "67dd8d573d897279",
-     "tier.txt": "78391f792fab1b57",
+     "stock.txt": "ac744b4ecf6e622b",
+     "tier.txt": "d1c8ea80b52afe90",
      "write_layout.txt": "66e61697393c092c"
     }
    }
@@ -288,13 +288,13 @@
   "bench:direct": {
    "first": {
     "code": 0,
-    "echo": "40c4fb9ac594c099",
+    "echo": "156149f106a5fcc1",
     "entities": {
      "direct.fkp": 11,
      "nauvis.fkp": 0
     },
     "files": {
-     "direct.fkp": "50eeb9b027f82682",
+     "direct.fkp": "a2922b9be3b8c263",
      "nauvis.fkp": "7610c5c6f587f9d8"
     },
     "reports": {
@@ -303,29 +303,29 @@
      "cover_robots.txt": "a939381fb4700d41",
      "elaborate.txt": "42cdc4b539f09ca9",
      "floorplan.txt": "94491a5af35cc52f",
-     "hands.txt": "7e0e9d9d4779a59e",
-     "judge.txt": "74fa82e5cb1b4770",
+     "hands.txt": "5a4a56c764d99ced",
+     "judge.txt": "8b737df95675a7a4",
      "place.txt": "a1d594368585b6a3",
      "read_surface.txt": "f3b7393ad747441f",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "8cb358d647526197",
+     "report_checks.txt": "5da1904fcfd2dabd",
      "report_rates.txt": "10e31a3bf944ef12",
      "route.txt": "ef4e60f71fea7c60",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "1873947fc83fe1a2",
+     "stock.txt": "2cac6e1b22548f61",
      "tier.txt": "251f182f35a68e71",
      "write_layout.txt": "d6062e68b07379e5"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "a8cce33376d04938",
+    "echo": "ea96c4f18d74a76f",
     "entities": {
      "direct.fkp": 11,
      "nauvis.fkp": 0
     },
     "files": {
-     "direct.fkp": "50eeb9b027f82682",
+     "direct.fkp": "a2922b9be3b8c263",
      "nauvis.fkp": "7610c5c6f587f9d8"
     },
     "reports": {
@@ -334,29 +334,29 @@
      "cover_robots.txt": "a939381fb4700d41",
      "elaborate.txt": "42cdc4b539f09ca9",
      "floorplan.txt": "94491a5af35cc52f",
-     "hands.txt": "7e0e9d9d4779a59e",
-     "judge.txt": "74fa82e5cb1b4770",
+     "hands.txt": "5a4a56c764d99ced",
+     "judge.txt": "8b737df95675a7a4",
      "place.txt": "a1d594368585b6a3",
      "read_surface.txt": "f3b7393ad747441f",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "8cb358d647526197",
+     "report_checks.txt": "5da1904fcfd2dabd",
      "report_rates.txt": "10e31a3bf944ef12",
      "route.txt": "79813f045a67e41f",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "1873947fc83fe1a2",
+     "stock.txt": "2cac6e1b22548f61",
      "tier.txt": "251f182f35a68e71",
      "write_layout.txt": "eba9ff0b8db02dd7"
     }
    },
    "second": {
     "code": 0,
-    "echo": "05e0b442a060f243",
+    "echo": "2c923f4ea83f04ac",
     "entities": {
      "direct.fkp": 11,
      "nauvis.fkp": 0
     },
     "files": {
-     "direct.fkp": "50eeb9b027f82682",
+     "direct.fkp": "a2922b9be3b8c263",
      "nauvis.fkp": "7610c5c6f587f9d8"
     },
     "reports": {
@@ -365,16 +365,16 @@
      "cover_robots.txt": "a939381fb4700d41",
      "elaborate.txt": "42cdc4b539f09ca9",
      "floorplan.txt": "94491a5af35cc52f",
-     "hands.txt": "5546704943437815",
-     "judge.txt": "74fa82e5cb1b4770",
+     "hands.txt": "63dd7ddbb8e2a907",
+     "judge.txt": "8b737df95675a7a4",
      "place.txt": "3582bd2ade1c58c4",
      "read_surface.txt": "f3b7393ad747441f",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "8cb358d647526197",
+     "report_checks.txt": "5da1904fcfd2dabd",
      "report_rates.txt": "10e31a3bf944ef12",
      "route.txt": "3fb5de76468ec83d",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "b8dd218d52ec9435",
+     "stock.txt": "f38ca83dd7e260fb",
      "tier.txt": "251f182f35a68e71",
      "write_layout.txt": "eba9ff0b8db02dd7"
     }
@@ -478,13 +478,13 @@
   "bench:fan_out": {
    "first": {
     "code": 0,
-    "echo": "8439c8f67aafbbf5",
+    "echo": "7b8e2a82f7bc123f",
     "entities": {
      "fan_out.fkp": 48,
      "nauvis.fkp": 0
     },
     "files": {
-     "fan_out.fkp": "139c83a959c9156b",
+     "fan_out.fkp": "2e16ef26eac35457",
      "nauvis.fkp": "df9ecc44a04ce485"
     },
     "reports": {
@@ -493,7 +493,7 @@
      "cover_robots.txt": "3a5ffcc134c3b5bb",
      "elaborate.txt": "d8f494c306b8e471",
      "floorplan.txt": "7702919d3dd2b488",
-     "hands.txt": "75d422fc9b113822",
+     "hands.txt": "9209ec9facda8a5f",
      "judge.txt": "59f20bdb23146887",
      "place.txt": "a35eb77bdc602d19",
      "read_surface.txt": "6ce1bedbb26c607f",
@@ -502,20 +502,20 @@
      "report_rates.txt": "dec2e85ff6511d8b",
      "route.txt": "e888c2580eed6f5a",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "90747e3473f8a379",
+     "stock.txt": "71d4a5bd2eb0d2c7",
      "tier.txt": "d0cad7ae2704249e",
      "write_layout.txt": "690e764448d084e5"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "bd3ac56fafe508da",
+    "echo": "d4684a494860f75e",
     "entities": {
      "fan_out.fkp": 48,
      "nauvis.fkp": 0
     },
     "files": {
-     "fan_out.fkp": "139c83a959c9156b",
+     "fan_out.fkp": "2e16ef26eac35457",
      "nauvis.fkp": "df9ecc44a04ce485"
     },
     "reports": {
@@ -524,7 +524,7 @@
      "cover_robots.txt": "3a5ffcc134c3b5bb",
      "elaborate.txt": "d8f494c306b8e471",
      "floorplan.txt": "7702919d3dd2b488",
-     "hands.txt": "75d422fc9b113822",
+     "hands.txt": "9209ec9facda8a5f",
      "judge.txt": "59f20bdb23146887",
      "place.txt": "a35eb77bdc602d19",
      "read_surface.txt": "6ce1bedbb26c607f",
@@ -533,20 +533,20 @@
      "report_rates.txt": "dec2e85ff6511d8b",
      "route.txt": "951e8934ea97d015",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "90747e3473f8a379",
+     "stock.txt": "71d4a5bd2eb0d2c7",
      "tier.txt": "d0cad7ae2704249e",
      "write_layout.txt": "035ae855b1811714"
     }
    },
    "second": {
     "code": 0,
-    "echo": "f5bad4a86173b6fd",
+    "echo": "57112c1bf5d53684",
     "entities": {
      "fan_out.fkp": 48,
      "nauvis.fkp": 0
     },
     "files": {
-     "fan_out.fkp": "139c83a959c9156b",
+     "fan_out.fkp": "2e16ef26eac35457",
      "nauvis.fkp": "df9ecc44a04ce485"
     },
     "reports": {
@@ -555,7 +555,7 @@
      "cover_robots.txt": "5db6a5d6bd445cdd",
      "elaborate.txt": "d8f494c306b8e471",
      "floorplan.txt": "7702919d3dd2b488",
-     "hands.txt": "75d422fc9b113822",
+     "hands.txt": "808b4872f937491e",
      "judge.txt": "59f20bdb23146887",
      "place.txt": "a6bbd28d60449dff",
      "read_surface.txt": "6ce1bedbb26c607f",
@@ -564,7 +564,7 @@
      "report_rates.txt": "dec2e85ff6511d8b",
      "route.txt": "5abe9b8e7684d6b3",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "669dfc589033e99d",
+     "stock.txt": "6bec6fccdc495333",
      "tier.txt": "d0cad7ae2704249e",
      "write_layout.txt": "035ae855b1811714"
     }
@@ -573,7 +573,7 @@
   "bench:furnace_column": {
    "first": {
     "code": 0,
-    "echo": "a557fe192a1a45f2",
+    "echo": "ad31a254af41956b",
     "entities": {
      "furnace_column.fkp": 250,
      "nauvis.fkp": 0
@@ -588,12 +588,12 @@
      "cover_robots.txt": "6e7b7ab53dffd99b",
      "elaborate.txt": "ed4f673d2a34ab53",
      "floorplan.txt": "0136ec6013d10e68",
-     "hands.txt": "291468d9afe1e1af",
+     "hands.txt": "0c1f0ca152ecd300",
      "judge.txt": "a9f6b1ecc5a9c2af",
      "place.txt": "b01ef5556047f13e",
      "read_surface.txt": "072f71ea4f042745",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "20cfa00237f81c6f",
+     "report_checks.txt": "9877337df2c84e38",
      "report_rates.txt": "2385dbf124df63d6",
      "route.txt": "53ce6b3149e4bd7a",
      "size.txt": "4129caf0f0cf3af5",
@@ -604,7 +604,7 @@
    },
    "fresh": {
     "code": 0,
-    "echo": "36f361e09c62c9cc",
+    "echo": "a8e0803670b1d70b",
     "entities": {
      "furnace_column.fkp": 250,
      "nauvis.fkp": 0
@@ -619,12 +619,12 @@
      "cover_robots.txt": "6e7b7ab53dffd99b",
      "elaborate.txt": "ed4f673d2a34ab53",
      "floorplan.txt": "0136ec6013d10e68",
-     "hands.txt": "291468d9afe1e1af",
+     "hands.txt": "0c1f0ca152ecd300",
      "judge.txt": "a9f6b1ecc5a9c2af",
      "place.txt": "b01ef5556047f13e",
      "read_surface.txt": "072f71ea4f042745",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "20cfa00237f81c6f",
+     "report_checks.txt": "9877337df2c84e38",
      "report_rates.txt": "2385dbf124df63d6",
      "route.txt": "7b3a1424e17d8a79",
      "size.txt": "4129caf0f0cf3af5",
@@ -635,7 +635,7 @@
    },
    "second": {
     "code": 0,
-    "echo": "fa1cdd95b5707c75",
+    "echo": "09dc0415b7046f32",
     "entities": {
      "furnace_column.fkp": 250,
      "nauvis.fkp": 0
@@ -650,12 +650,12 @@
      "cover_robots.txt": "2550ba06011fdf55",
      "elaborate.txt": "ed4f673d2a34ab53",
      "floorplan.txt": "0136ec6013d10e68",
-     "hands.txt": "270d925bc66e6f97",
+     "hands.txt": "399944dfa0df7e3c",
      "judge.txt": "a9f6b1ecc5a9c2af",
      "place.txt": "50d16b69c75c4383",
      "read_surface.txt": "072f71ea4f042745",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "20cfa00237f81c6f",
+     "report_checks.txt": "9877337df2c84e38",
      "report_rates.txt": "2385dbf124df63d6",
      "route.txt": "d074b38be449a25e",
      "size.txt": "4129caf0f0cf3af5",
@@ -953,13 +953,13 @@
   "bench:mall_cell": {
    "first": {
     "code": 0,
-    "echo": "378b53dfbc483433",
+    "echo": "30e2a93a89c7f703",
     "entities": {
      "mall_cell.fkp": 211,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall_cell.fkp": "c40762aa7486c375",
+     "mall_cell.fkp": "f55b934e9bfa6b2c",
      "nauvis.fkp": "3c3c6d0799eebb32"
     },
     "reports": {
@@ -968,29 +968,29 @@
      "cover_robots.txt": "e3cf64b2b82389a7",
      "elaborate.txt": "3bd339a4a1ac0432",
      "floorplan.txt": "c930038446ad0901",
-     "hands.txt": "37c21e671fded810",
-     "judge.txt": "7e9469533c9dc81f",
+     "hands.txt": "2961a5869a050c83",
+     "judge.txt": "6a755214e1d96e77",
      "place.txt": "da0c93b718d27a00",
      "read_surface.txt": "1f1fca324d24f20c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "4049f0415269deb3",
+     "report_checks.txt": "d5e589fe9b4d1fff",
      "report_rates.txt": "ae53fcd032cfce20",
      "route.txt": "6ec03ee782877056",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "2c06e60301790542",
+     "stock.txt": "952ef83f02694774",
      "tier.txt": "3594cc31aa927a21",
      "write_layout.txt": "102a97bd16ac6639"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "13735769884123fe",
+    "echo": "61135ecd3a8d4949",
     "entities": {
      "mall_cell.fkp": 211,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall_cell.fkp": "c40762aa7486c375",
+     "mall_cell.fkp": "f55b934e9bfa6b2c",
      "nauvis.fkp": "3c3c6d0799eebb32"
     },
     "reports": {
@@ -999,29 +999,29 @@
      "cover_robots.txt": "e3cf64b2b82389a7",
      "elaborate.txt": "3bd339a4a1ac0432",
      "floorplan.txt": "c930038446ad0901",
-     "hands.txt": "37c21e671fded810",
-     "judge.txt": "7e9469533c9dc81f",
+     "hands.txt": "2961a5869a050c83",
+     "judge.txt": "6a755214e1d96e77",
      "place.txt": "da0c93b718d27a00",
      "read_surface.txt": "1f1fca324d24f20c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "4049f0415269deb3",
+     "report_checks.txt": "d5e589fe9b4d1fff",
      "report_rates.txt": "ae53fcd032cfce20",
      "route.txt": "8e51cf4cb72780c0",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "2c06e60301790542",
+     "stock.txt": "952ef83f02694774",
      "tier.txt": "3594cc31aa927a21",
      "write_layout.txt": "9ab12875957562f5"
     }
    },
    "second": {
     "code": 0,
-    "echo": "9ee4adbe8204f3c3",
+    "echo": "585ba961ae2deb93",
     "entities": {
      "mall_cell.fkp": 211,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall_cell.fkp": "c40762aa7486c375",
+     "mall_cell.fkp": "f55b934e9bfa6b2c",
      "nauvis.fkp": "3c3c6d0799eebb32"
     },
     "reports": {
@@ -1030,16 +1030,16 @@
      "cover_robots.txt": "dfa9b4d48b148000",
      "elaborate.txt": "3bd339a4a1ac0432",
      "floorplan.txt": "c930038446ad0901",
-     "hands.txt": "427214c44d1cea78",
-     "judge.txt": "7e9469533c9dc81f",
+     "hands.txt": "00b892e59769520d",
+     "judge.txt": "6a755214e1d96e77",
      "place.txt": "38541eea8d1e1e38",
      "read_surface.txt": "1f1fca324d24f20c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "4049f0415269deb3",
+     "report_checks.txt": "d5e589fe9b4d1fff",
      "report_rates.txt": "ae53fcd032cfce20",
      "route.txt": "8e18ae0d7cff2d79",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "537855fdc08a4078",
+     "stock.txt": "9e7c50171ac048e8",
      "tier.txt": "3594cc31aa927a21",
      "write_layout.txt": "9ab12875957562f5"
     }
@@ -1143,13 +1143,13 @@
   "bench:module_8ports": {
    "first": {
     "code": 0,
-    "echo": "41e14322eb685882",
+    "echo": "9de0e813091c861e",
     "entities": {
      "module_8ports.fkp": 245,
      "nauvis.fkp": 0
     },
     "files": {
-     "module_8ports.fkp": "f70b634960aaeff9",
+     "module_8ports.fkp": "5dccee42a63c9ab8",
      "nauvis.fkp": "f581cf25bcfa2c67"
     },
     "reports": {
@@ -1158,29 +1158,29 @@
      "cover_robots.txt": "0dcc666d953978ae",
      "elaborate.txt": "a2dd1ae57be7eb73",
      "floorplan.txt": "43f1037212905a47",
-     "hands.txt": "2c5c8410137a5675",
-     "judge.txt": "09377d03a8f53709",
+     "hands.txt": "e4b3ac5c9eb9893f",
+     "judge.txt": "31fe04bb66803b01",
      "place.txt": "716309ad002b6834",
      "read_surface.txt": "eab8df4c01ce301d",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "1e4cde1eda7d13ac",
+     "report_checks.txt": "f4c77e3a7a9c4709",
      "report_rates.txt": "f0b7ed06ec885f21",
      "route.txt": "52c77c73003719b5",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "b001243013bbd8b2",
+     "stock.txt": "a585b0e40ef7b594",
      "tier.txt": "8868dd35f4b8ff22",
      "write_layout.txt": "9274bebd7e7b9f2d"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "2fb952eca818f1f2",
+    "echo": "a8ea8a1ac353abe8",
     "entities": {
      "module_8ports.fkp": 245,
      "nauvis.fkp": 0
     },
     "files": {
-     "module_8ports.fkp": "f70b634960aaeff9",
+     "module_8ports.fkp": "5dccee42a63c9ab8",
      "nauvis.fkp": "f581cf25bcfa2c67"
     },
     "reports": {
@@ -1189,29 +1189,29 @@
      "cover_robots.txt": "0dcc666d953978ae",
      "elaborate.txt": "a2dd1ae57be7eb73",
      "floorplan.txt": "43f1037212905a47",
-     "hands.txt": "2c5c8410137a5675",
-     "judge.txt": "09377d03a8f53709",
+     "hands.txt": "e4b3ac5c9eb9893f",
+     "judge.txt": "31fe04bb66803b01",
      "place.txt": "716309ad002b6834",
      "read_surface.txt": "eab8df4c01ce301d",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "1e4cde1eda7d13ac",
+     "report_checks.txt": "f4c77e3a7a9c4709",
      "report_rates.txt": "f0b7ed06ec885f21",
      "route.txt": "967a907fd4455278",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "b001243013bbd8b2",
+     "stock.txt": "a585b0e40ef7b594",
      "tier.txt": "8868dd35f4b8ff22",
      "write_layout.txt": "a8de48cec7493e81"
     }
    },
    "second": {
     "code": 0,
-    "echo": "0872814be23ae5f8",
+    "echo": "62850bf962289674",
     "entities": {
      "module_8ports.fkp": 245,
      "nauvis.fkp": 0
     },
     "files": {
-     "module_8ports.fkp": "f70b634960aaeff9",
+     "module_8ports.fkp": "5dccee42a63c9ab8",
      "nauvis.fkp": "f581cf25bcfa2c67"
     },
     "reports": {
@@ -1220,16 +1220,16 @@
      "cover_robots.txt": "5521fb4a635a127b",
      "elaborate.txt": "a2dd1ae57be7eb73",
      "floorplan.txt": "43f1037212905a47",
-     "hands.txt": "c10eb457d0a95cb1",
-     "judge.txt": "09377d03a8f53709",
+     "hands.txt": "bc58512fcfcec379",
+     "judge.txt": "31fe04bb66803b01",
      "place.txt": "d1ddab3161890885",
      "read_surface.txt": "eab8df4c01ce301d",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "1e4cde1eda7d13ac",
+     "report_checks.txt": "f4c77e3a7a9c4709",
      "report_rates.txt": "f0b7ed06ec885f21",
      "route.txt": "be7dafbf7f092410",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "4ff1667295aaeffa",
+     "stock.txt": "0deba4e828d492d6",
      "tier.txt": "8868dd35f4b8ff22",
      "write_layout.txt": "a8de48cec7493e81"
     }
@@ -1808,75 +1808,75 @@
   "example:beacon-cells": {
    "first": {
     "code": 0,
-    "echo": "2d25c88bfdaaaf27",
+    "echo": "a511d768a5aafb57",
     "entities": {
      "beacon-cells.fkp": 230,
      "nauvis.fkp": 0
     },
     "files": {
-     "beacon-cells.fkp": "620c692a82dd7194",
+     "beacon-cells.fkp": "4cdd2354e85406a7",
      "nauvis.fkp": "08dc4f8ec76536b5"
     },
     "reports": {
      "asks.txt": "6a8cf505ac66ac4c",
-     "cover_power.txt": "456aabffea014465",
+     "cover_power.txt": "e20059ae938e1eda",
      "cover_robots.txt": "99fe092e68d23d34",
      "elaborate.txt": "101fc71457970826",
      "floorplan.txt": "8d2bbc97b53113f2",
-     "hands.txt": "17d2d90046eeebd1",
-     "judge.txt": "f5d77aae339c5842",
+     "hands.txt": "0854f10790e68f15",
+     "judge.txt": "e5e64683be85d59a",
      "place.txt": "98ef0ed0798f44e9",
      "read_surface.txt": "35466b491f4af654",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f472aec491286c1e",
+     "report_checks.txt": "c8d6c8b1ede3f1c3",
      "report_rates.txt": "434dd9831609c3de",
      "route.txt": "e26fa0b95c1ef3ee",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "0cf7de5ed54ecea5",
-     "tier.txt": "d9e534ca3cc263df",
+     "stock.txt": "031a7b94f49247db",
+     "tier.txt": "8cf8239b3d515ccb",
      "write_layout.txt": "73fdba22aedd0a3e"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "25cd7d654998f9be",
+    "echo": "3e075bd90cee86e0",
     "entities": {
      "beacon-cells.fkp": 230,
      "nauvis.fkp": 0
     },
     "files": {
-     "beacon-cells.fkp": "620c692a82dd7194",
+     "beacon-cells.fkp": "4cdd2354e85406a7",
      "nauvis.fkp": "08dc4f8ec76536b5"
     },
     "reports": {
      "asks.txt": "6a8cf505ac66ac4c",
-     "cover_power.txt": "456aabffea014465",
+     "cover_power.txt": "e20059ae938e1eda",
      "cover_robots.txt": "99fe092e68d23d34",
      "elaborate.txt": "101fc71457970826",
      "floorplan.txt": "8d2bbc97b53113f2",
-     "hands.txt": "17d2d90046eeebd1",
-     "judge.txt": "f5d77aae339c5842",
+     "hands.txt": "0854f10790e68f15",
+     "judge.txt": "e5e64683be85d59a",
      "place.txt": "98ef0ed0798f44e9",
      "read_surface.txt": "35466b491f4af654",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f472aec491286c1e",
+     "report_checks.txt": "c8d6c8b1ede3f1c3",
      "report_rates.txt": "434dd9831609c3de",
      "route.txt": "c84b357366acbdd6",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "0cf7de5ed54ecea5",
-     "tier.txt": "d9e534ca3cc263df",
+     "stock.txt": "031a7b94f49247db",
+     "tier.txt": "8cf8239b3d515ccb",
      "write_layout.txt": "8c20797812891cbb"
     }
    },
    "second": {
     "code": 0,
-    "echo": "f1e6136ae42404b0",
+    "echo": "d31bb6e9a0b0b1fa",
     "entities": {
      "beacon-cells.fkp": 230,
      "nauvis.fkp": 0
     },
     "files": {
-     "beacon-cells.fkp": "620c692a82dd7194",
+     "beacon-cells.fkp": "4cdd2354e85406a7",
      "nauvis.fkp": "08dc4f8ec76536b5"
     },
     "reports": {
@@ -1885,17 +1885,17 @@
      "cover_robots.txt": "3b3fe22bfbe40bcf",
      "elaborate.txt": "101fc71457970826",
      "floorplan.txt": "8d2bbc97b53113f2",
-     "hands.txt": "4930fc31289c5212",
-     "judge.txt": "f5d77aae339c5842",
+     "hands.txt": "0854f10790e68f15",
+     "judge.txt": "e5e64683be85d59a",
      "place.txt": "368534ccdba10199",
      "read_surface.txt": "35466b491f4af654",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f472aec491286c1e",
+     "report_checks.txt": "c8d6c8b1ede3f1c3",
      "report_rates.txt": "434dd9831609c3de",
      "route.txt": "33f003239a10a10f",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "b7f0e3fca4b12663",
-     "tier.txt": "d9e534ca3cc263df",
+     "stock.txt": "ac718d7dbec05ca3",
+     "tier.txt": "8cf8239b3d515ccb",
      "write_layout.txt": "8c20797812891cbb"
     }
    }
@@ -1903,94 +1903,94 @@
   "example:belt-switch": {
    "first": {
     "code": 0,
-    "echo": "ba2da1ca556be931",
+    "echo": "8e3cc7206c2897d5",
     "entities": {
      "belt-switch.fkp": 568,
      "nauvis.fkp": 0
     },
     "files": {
-     "belt-switch.fkp": "bc9b7416b7d01151",
+     "belt-switch.fkp": "d4f01612460b9aff",
      "nauvis.fkp": "e70eb50657d639a9"
     },
     "reports": {
      "asks.txt": "bea1727430c3e274",
-     "cover_power.txt": "ae42b2899f49cfc6",
+     "cover_power.txt": "f736c8dbefd3587f",
      "cover_robots.txt": "a5304d14c8efdc24",
      "elaborate.txt": "7d0b658a536c8344",
      "floorplan.txt": "e140295a3fef439b",
-     "hands.txt": "7781f72f180b45e3",
-     "judge.txt": "aa10439336ce3bed",
+     "hands.txt": "f8cc0724e3ae5723",
+     "judge.txt": "bf272d8bf93fe736",
      "place.txt": "a82ba71dbd4533c0",
      "read_surface.txt": "1c16fcf9ecde3e95",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "eeb5b2995ccf205c",
+     "report_checks.txt": "a9f497bc88712a44",
      "report_rates.txt": "931e5f283d319bb7",
      "route.txt": "301fe5f4983714ea",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "95e38e1c4155ed8e",
-     "tier.txt": "516945fbe47838e5",
+     "stock.txt": "746232d9dd1c315c",
+     "tier.txt": "cb6a4bc9996e74dc",
      "write_layout.txt": "c6ce1e7e60310b68"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "5d57b452e8cea74a",
+    "echo": "4fb2105ffbcfb786",
     "entities": {
      "belt-switch.fkp": 568,
      "nauvis.fkp": 0
     },
     "files": {
-     "belt-switch.fkp": "bc9b7416b7d01151",
+     "belt-switch.fkp": "d4f01612460b9aff",
      "nauvis.fkp": "e70eb50657d639a9"
     },
     "reports": {
      "asks.txt": "bea1727430c3e274",
-     "cover_power.txt": "ae42b2899f49cfc6",
+     "cover_power.txt": "f736c8dbefd3587f",
      "cover_robots.txt": "a5304d14c8efdc24",
      "elaborate.txt": "7d0b658a536c8344",
      "floorplan.txt": "e140295a3fef439b",
-     "hands.txt": "7781f72f180b45e3",
-     "judge.txt": "aa10439336ce3bed",
+     "hands.txt": "f8cc0724e3ae5723",
+     "judge.txt": "bf272d8bf93fe736",
      "place.txt": "a82ba71dbd4533c0",
      "read_surface.txt": "1c16fcf9ecde3e95",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "eeb5b2995ccf205c",
+     "report_checks.txt": "a9f497bc88712a44",
      "report_rates.txt": "931e5f283d319bb7",
      "route.txt": "ba1966482d55c760",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "95e38e1c4155ed8e",
-     "tier.txt": "516945fbe47838e5",
+     "stock.txt": "746232d9dd1c315c",
+     "tier.txt": "cb6a4bc9996e74dc",
      "write_layout.txt": "ac1af61eeadda11b"
     }
    },
    "second": {
     "code": 0,
-    "echo": "aafb042a26fe01e4",
+    "echo": "145db51f2a63a2d4",
     "entities": {
      "belt-switch.fkp": 568,
      "nauvis.fkp": 0
     },
     "files": {
-     "belt-switch.fkp": "bc9b7416b7d01151",
+     "belt-switch.fkp": "d4f01612460b9aff",
      "nauvis.fkp": "e70eb50657d639a9"
     },
     "reports": {
      "asks.txt": "bea1727430c3e274",
-     "cover_power.txt": "0ccc8170fd117cbb",
+     "cover_power.txt": "a12eb2ac1597ec1f",
      "cover_robots.txt": "dced2cb966b82594",
      "elaborate.txt": "7d0b658a536c8344",
      "floorplan.txt": "e140295a3fef439b",
-     "hands.txt": "eb651bc7c47f5659",
-     "judge.txt": "aa10439336ce3bed",
+     "hands.txt": "d295f0d359b2ed9f",
+     "judge.txt": "bf272d8bf93fe736",
      "place.txt": "c22695f9d62c8e22",
      "read_surface.txt": "1c16fcf9ecde3e95",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "eeb5b2995ccf205c",
+     "report_checks.txt": "a9f497bc88712a44",
      "report_rates.txt": "931e5f283d319bb7",
      "route.txt": "e237bf60cf8e5adb",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "5a1351e08272f4ea",
-     "tier.txt": "2ce1f0510374297e",
+     "stock.txt": "391acb10fb9dec45",
+     "tier.txt": "cb6a4bc9996e74dc",
      "write_layout.txt": "ac1af61eeadda11b"
     }
    }
@@ -1998,13 +1998,13 @@
   "example:beltless": {
    "first": {
     "code": 0,
-    "echo": "bd4b593ddbd48d3f",
+    "echo": "1b8dbe8d1def8f62",
     "entities": {
      "beltless.fkp": 11,
      "nauvis.fkp": 0
     },
     "files": {
-     "beltless.fkp": "b926e9e4b6e3d1b8",
+     "beltless.fkp": "24a788cc2bda6cf1",
      "nauvis.fkp": "ef239cca818a4f5d"
     },
     "reports": {
@@ -2013,29 +2013,29 @@
      "cover_robots.txt": "81953a6344115a3c",
      "elaborate.txt": "0d4d882add49deca",
      "floorplan.txt": "7f50d4e5cdd09805",
-     "hands.txt": "2cbd738487d07e6b",
-     "judge.txt": "b8f5dc48736d757f",
+     "hands.txt": "b060480de2e86622",
+     "judge.txt": "a8c3bdfd240ac7e6",
      "place.txt": "bf106622e72e3ba4",
      "read_surface.txt": "7d01427f5d2ce067",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "4ae72aa4b879cdd3",
+     "report_checks.txt": "8f9288671fbb3a1f",
      "report_rates.txt": "6db0d95265ff4b3c",
      "route.txt": "01df5d25e043004a",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "2f904bd55ea35f48",
+     "stock.txt": "430ae19348463986",
      "tier.txt": "7723c125c2ac955d",
      "write_layout.txt": "fc2a5acd966cf2d1"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "9b808776df19f918",
+    "echo": "88b8679e45b5da00",
     "entities": {
      "beltless.fkp": 11,
      "nauvis.fkp": 0
     },
     "files": {
-     "beltless.fkp": "b926e9e4b6e3d1b8",
+     "beltless.fkp": "24a788cc2bda6cf1",
      "nauvis.fkp": "ef239cca818a4f5d"
     },
     "reports": {
@@ -2044,29 +2044,29 @@
      "cover_robots.txt": "81953a6344115a3c",
      "elaborate.txt": "0d4d882add49deca",
      "floorplan.txt": "7f50d4e5cdd09805",
-     "hands.txt": "2cbd738487d07e6b",
-     "judge.txt": "b8f5dc48736d757f",
+     "hands.txt": "b060480de2e86622",
+     "judge.txt": "a8c3bdfd240ac7e6",
      "place.txt": "bf106622e72e3ba4",
      "read_surface.txt": "7d01427f5d2ce067",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "4ae72aa4b879cdd3",
+     "report_checks.txt": "8f9288671fbb3a1f",
      "report_rates.txt": "6db0d95265ff4b3c",
      "route.txt": "a9c0f50bc4e42556",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "2f904bd55ea35f48",
+     "stock.txt": "430ae19348463986",
      "tier.txt": "7723c125c2ac955d",
      "write_layout.txt": "baf1f24fd8f68f4c"
     }
    },
    "second": {
     "code": 0,
-    "echo": "3e3ad6537615919d",
+    "echo": "f3fc35f3ae8a8393",
     "entities": {
      "beltless.fkp": 11,
      "nauvis.fkp": 0
     },
     "files": {
-     "beltless.fkp": "b926e9e4b6e3d1b8",
+     "beltless.fkp": "24a788cc2bda6cf1",
      "nauvis.fkp": "ef239cca818a4f5d"
     },
     "reports": {
@@ -2075,16 +2075,16 @@
      "cover_robots.txt": "81953a6344115a3c",
      "elaborate.txt": "0d4d882add49deca",
      "floorplan.txt": "7f50d4e5cdd09805",
-     "hands.txt": "a6bd103f3f66b9bd",
-     "judge.txt": "b8f5dc48736d757f",
+     "hands.txt": "0903199f0c03b500",
+     "judge.txt": "a8c3bdfd240ac7e6",
      "place.txt": "74428a56889857b2",
      "read_surface.txt": "7d01427f5d2ce067",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "4ae72aa4b879cdd3",
+     "report_checks.txt": "8f9288671fbb3a1f",
      "report_rates.txt": "6db0d95265ff4b3c",
      "route.txt": "3ffa276fb7886705",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "bc6fd48fc78545c5",
+     "stock.txt": "1c7ceb548118e51d",
      "tier.txt": "7723c125c2ac955d",
      "write_layout.txt": "baf1f24fd8f68f4c"
     }
@@ -2093,13 +2093,13 @@
   "example:blue6": {
    "first": {
     "code": 0,
-    "echo": "dc4e343fbc8d3c5b",
+    "echo": "278e61c1b57f0402",
     "entities": {
      "blue6.fkp": 206,
      "nauvis.fkp": 0
     },
     "files": {
-     "blue6.fkp": "3a50c8980753fc5c",
+     "blue6.fkp": "1b41649c5116292c",
      "nauvis.fkp": "d635fcfc765e17cb"
     },
     "reports": {
@@ -2109,11 +2109,11 @@
      "elaborate.txt": "88632d1905aaa3c3",
      "floorplan.txt": "bb262128afcb3264",
      "hands.txt": "b8656f9a6fa3816b",
-     "judge.txt": "ee7f63fee31506a5",
+     "judge.txt": "c6800a3c98b37188",
      "place.txt": "4493267f56e56983",
      "read_surface.txt": "c7906c38e37bfd97",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "6895768652cc2ae5",
+     "report_checks.txt": "519bdb8044ab7279",
      "report_rates.txt": "f177625f830f861d",
      "route.txt": "ce835652830b7256",
      "size.txt": "c694e12eab2a07f4",
@@ -2124,13 +2124,13 @@
    },
    "fresh": {
     "code": 0,
-    "echo": "4fb5d5cded674c91",
+    "echo": "de59de9c86aee739",
     "entities": {
      "blue6.fkp": 206,
      "nauvis.fkp": 0
     },
     "files": {
-     "blue6.fkp": "3a50c8980753fc5c",
+     "blue6.fkp": "1b41649c5116292c",
      "nauvis.fkp": "d635fcfc765e17cb"
     },
     "reports": {
@@ -2140,11 +2140,11 @@
      "elaborate.txt": "88632d1905aaa3c3",
      "floorplan.txt": "bb262128afcb3264",
      "hands.txt": "b8656f9a6fa3816b",
-     "judge.txt": "ee7f63fee31506a5",
+     "judge.txt": "c6800a3c98b37188",
      "place.txt": "4493267f56e56983",
      "read_surface.txt": "c7906c38e37bfd97",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "6895768652cc2ae5",
+     "report_checks.txt": "519bdb8044ab7279",
      "report_rates.txt": "f177625f830f861d",
      "route.txt": "4a94536ea3875b47",
      "size.txt": "c694e12eab2a07f4",
@@ -2155,13 +2155,13 @@
    },
    "second": {
     "code": 0,
-    "echo": "463345744cdf4cda",
+    "echo": "ba9c3323d29c2afb",
     "entities": {
      "blue6.fkp": 206,
      "nauvis.fkp": 0
     },
     "files": {
-     "blue6.fkp": "3a50c8980753fc5c",
+     "blue6.fkp": "1b41649c5116292c",
      "nauvis.fkp": "d635fcfc765e17cb"
     },
     "reports": {
@@ -2171,11 +2171,11 @@
      "elaborate.txt": "88632d1905aaa3c3",
      "floorplan.txt": "bb262128afcb3264",
      "hands.txt": "7cdbf33314ca4bf7",
-     "judge.txt": "ee7f63fee31506a5",
+     "judge.txt": "c6800a3c98b37188",
      "place.txt": "a8418c97c353428d",
      "read_surface.txt": "c7906c38e37bfd97",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "6895768652cc2ae5",
+     "report_checks.txt": "519bdb8044ab7279",
      "report_rates.txt": "f177625f830f861d",
      "route.txt": "ab2be83176fd425e",
      "size.txt": "c694e12eab2a07f4",
@@ -2188,13 +2188,13 @@
   "example:bus4": {
    "first": {
     "code": 0,
-    "echo": "fcda95173678ddd9",
+    "echo": "94c9007a63041976",
     "entities": {
      "bus4.fkp": 363,
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4.fkp": "df4c431c4ae07a08",
+     "bus4.fkp": "7293f491beebe709",
      "nauvis.fkp": "d044c45aa566b941"
     },
     "reports": {
@@ -2203,7 +2203,7 @@
      "cover_robots.txt": "c69d2a99dc930804",
      "elaborate.txt": "a70db8f588d1e76b",
      "floorplan.txt": "27cc30c09f7d6b68",
-     "hands.txt": "af2e955554d60af4",
+     "hands.txt": "5a7d86a0a704ba3f",
      "judge.txt": "e932ee64e092e9ce",
      "place.txt": "70cfe77fc3204d24",
      "read_surface.txt": "d3aefe1b1c0f37de",
@@ -2212,20 +2212,20 @@
      "report_rates.txt": "b5ecacd349ef2834",
      "route.txt": "69de7fe50fa3fb34",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "5b02f22aa2bcb9be",
+     "stock.txt": "87537bc8223e1828",
      "tier.txt": "b19df1b7d38e2fbe",
      "write_layout.txt": "03e620cc802b00f1"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "1ccfe4e59a7e0239",
+    "echo": "f92667cac5e898ec",
     "entities": {
      "bus4.fkp": 363,
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4.fkp": "df4c431c4ae07a08",
+     "bus4.fkp": "7293f491beebe709",
      "nauvis.fkp": "d044c45aa566b941"
     },
     "reports": {
@@ -2234,7 +2234,7 @@
      "cover_robots.txt": "c69d2a99dc930804",
      "elaborate.txt": "a70db8f588d1e76b",
      "floorplan.txt": "27cc30c09f7d6b68",
-     "hands.txt": "af2e955554d60af4",
+     "hands.txt": "5a7d86a0a704ba3f",
      "judge.txt": "e932ee64e092e9ce",
      "place.txt": "70cfe77fc3204d24",
      "read_surface.txt": "d3aefe1b1c0f37de",
@@ -2243,20 +2243,20 @@
      "report_rates.txt": "b5ecacd349ef2834",
      "route.txt": "0b78a0eb824c39fb",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "5b02f22aa2bcb9be",
+     "stock.txt": "87537bc8223e1828",
      "tier.txt": "b19df1b7d38e2fbe",
      "write_layout.txt": "0e48e2bd3aa9bb9e"
     }
    },
    "second": {
     "code": 0,
-    "echo": "951016e3082bf197",
+    "echo": "b5b3e89c6f924d09",
     "entities": {
      "bus4.fkp": 363,
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4.fkp": "df4c431c4ae07a08",
+     "bus4.fkp": "7293f491beebe709",
      "nauvis.fkp": "d044c45aa566b941"
     },
     "reports": {
@@ -2265,7 +2265,7 @@
      "cover_robots.txt": "f74504c5c6ae11cd",
      "elaborate.txt": "a70db8f588d1e76b",
      "floorplan.txt": "27cc30c09f7d6b68",
-     "hands.txt": "50d3e2f3b7687590",
+     "hands.txt": "4c3b79ac56983bf0",
      "judge.txt": "e932ee64e092e9ce",
      "place.txt": "45baf3c09d4798c3",
      "read_surface.txt": "d3aefe1b1c0f37de",
@@ -2274,7 +2274,7 @@
      "report_rates.txt": "b5ecacd349ef2834",
      "route.txt": "4794a7a05266d46b",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "f3bcbda1d2327867",
+     "stock.txt": "32da387ca29c7a34",
      "tier.txt": "b19df1b7d38e2fbe",
      "write_layout.txt": "0e48e2bd3aa9bb9e"
     }
@@ -2283,13 +2283,13 @@
   "example:bus4ribs": {
    "first": {
     "code": 0,
-    "echo": "40c073b3173ba93f",
+    "echo": "e029a27f884f1602",
     "entities": {
      "bus4ribs.fkp": 440,
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4ribs.fkp": "35aa4f5b2d37cf80",
+     "bus4ribs.fkp": "ee754647e302392a",
      "nauvis.fkp": "9c214277a4459c97"
     },
     "reports": {
@@ -2298,29 +2298,29 @@
      "cover_robots.txt": "47fe8cbc845ab175",
      "elaborate.txt": "669ce3f05498d4fe",
      "floorplan.txt": "e11c5795137053d9",
-     "hands.txt": "03ca582fcbbd451c",
+     "hands.txt": "a3e680f250c92414",
      "judge.txt": "a206783515ff08f4",
      "place.txt": "14091494fbec6248",
      "read_surface.txt": "3e8a281c5df11239",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "85bdeb9cc2607e25",
+     "report_checks.txt": "655d9fc5160f21ac",
      "report_rates.txt": "0e0b02c6a579f42b",
      "route.txt": "486d799cfc6d0dce",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "f7f384122634aa21",
+     "stock.txt": "fa1204b6022f5524",
      "tier.txt": "439fbbeb2f3b3b67",
      "write_layout.txt": "0298c0b0ba35546b"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "7f496d537bd0b2b2",
+    "echo": "915e73d0083ce72a",
     "entities": {
      "bus4ribs.fkp": 440,
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4ribs.fkp": "35aa4f5b2d37cf80",
+     "bus4ribs.fkp": "ee754647e302392a",
      "nauvis.fkp": "9c214277a4459c97"
     },
     "reports": {
@@ -2329,29 +2329,29 @@
      "cover_robots.txt": "47fe8cbc845ab175",
      "elaborate.txt": "669ce3f05498d4fe",
      "floorplan.txt": "e11c5795137053d9",
-     "hands.txt": "03ca582fcbbd451c",
+     "hands.txt": "a3e680f250c92414",
      "judge.txt": "a206783515ff08f4",
      "place.txt": "14091494fbec6248",
      "read_surface.txt": "3e8a281c5df11239",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "85bdeb9cc2607e25",
+     "report_checks.txt": "655d9fc5160f21ac",
      "report_rates.txt": "0e0b02c6a579f42b",
      "route.txt": "f51576b2a4021f4f",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "f7f384122634aa21",
+     "stock.txt": "fa1204b6022f5524",
      "tier.txt": "439fbbeb2f3b3b67",
      "write_layout.txt": "dea01400820ae75a"
     }
    },
    "second": {
     "code": 0,
-    "echo": "6caeba183ac9a0a8",
+    "echo": "38bcfa7d0b256406",
     "entities": {
      "bus4ribs.fkp": 440,
      "nauvis.fkp": 0
     },
     "files": {
-     "bus4ribs.fkp": "9941e2c4b41e1847",
+     "bus4ribs.fkp": "1c4eb901f64a8ede",
      "nauvis.fkp": "9c214277a4459c97"
     },
     "reports": {
@@ -2360,16 +2360,16 @@
      "cover_robots.txt": "3ce356b2ad81fa3a",
      "elaborate.txt": "669ce3f05498d4fe",
      "floorplan.txt": "e11c5795137053d9",
-     "hands.txt": "03ca582fcbbd451c",
+     "hands.txt": "313a9b237a32027d",
      "judge.txt": "a206783515ff08f4",
      "place.txt": "d0ea677444aab906",
      "read_surface.txt": "3e8a281c5df11239",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "85bdeb9cc2607e25",
+     "report_checks.txt": "655d9fc5160f21ac",
      "report_rates.txt": "0e0b02c6a579f42b",
      "route.txt": "1c194c3e420b4ebb",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "838f6ddf4857ee85",
+     "stock.txt": "bc45fa45d842452b",
      "tier.txt": "439fbbeb2f3b3b67",
      "write_layout.txt": "dea01400820ae75a"
     }
@@ -2378,13 +2378,13 @@
   "example:busbase": {
    "first": {
     "code": 0,
-    "echo": "edd2a15e93a7800a",
+    "echo": "92c5176eda275a3b",
     "entities": {
      "busbase.fkp": 1713,
      "nauvis.fkp": 0
     },
     "files": {
-     "busbase.fkp": "9c3cf3235401c11d",
+     "busbase.fkp": "9118e8879d07ec17",
      "nauvis.fkp": "5bd143cda8dc8e07"
     },
     "reports": {
@@ -2393,29 +2393,29 @@
      "cover_robots.txt": "5ed36fbd7e5ae2e7",
      "elaborate.txt": "7ee1ef58c983236d",
      "floorplan.txt": "caf778e04f1098db",
-     "hands.txt": "a524f3fee85bba7a",
-     "judge.txt": "8b61584535cb8682",
+     "hands.txt": "f3d4f8aa77d207f2",
+     "judge.txt": "02e7e2f0246bc323",
      "place.txt": "48b813fb7d852ed9",
      "read_surface.txt": "8a51629f153f84c7",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "b12b737ac12b4f01",
+     "report_checks.txt": "354507c7094cd64c",
      "report_rates.txt": "876309daf88283db",
      "route.txt": "c36302a84bfacdef",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "e2da81b7079cef89",
+     "stock.txt": "19e84c89fb1d4caa",
      "tier.txt": "2591c59b3b80ffd6",
      "write_layout.txt": "21708768f2614812"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "cc029920f8a34308",
+    "echo": "51bd5996d5c70ed8",
     "entities": {
      "busbase.fkp": 1713,
      "nauvis.fkp": 0
     },
     "files": {
-     "busbase.fkp": "9c3cf3235401c11d",
+     "busbase.fkp": "9118e8879d07ec17",
      "nauvis.fkp": "5bd143cda8dc8e07"
     },
     "reports": {
@@ -2424,29 +2424,29 @@
      "cover_robots.txt": "5ed36fbd7e5ae2e7",
      "elaborate.txt": "7ee1ef58c983236d",
      "floorplan.txt": "caf778e04f1098db",
-     "hands.txt": "a524f3fee85bba7a",
-     "judge.txt": "8b61584535cb8682",
+     "hands.txt": "f3d4f8aa77d207f2",
+     "judge.txt": "02e7e2f0246bc323",
      "place.txt": "48b813fb7d852ed9",
      "read_surface.txt": "8a51629f153f84c7",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "b12b737ac12b4f01",
+     "report_checks.txt": "354507c7094cd64c",
      "report_rates.txt": "876309daf88283db",
      "route.txt": "44d528e5cb72cf15",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "e2da81b7079cef89",
+     "stock.txt": "19e84c89fb1d4caa",
      "tier.txt": "2591c59b3b80ffd6",
      "write_layout.txt": "3ec5f08a9c473b91"
     }
    },
    "second": {
     "code": 0,
-    "echo": "83a52564bff5fe66",
+    "echo": "2662887d66127371",
     "entities": {
      "busbase.fkp": 1713,
      "nauvis.fkp": 0
     },
     "files": {
-     "busbase.fkp": "9c3cf3235401c11d",
+     "busbase.fkp": "9118e8879d07ec17",
      "nauvis.fkp": "5bd143cda8dc8e07"
     },
     "reports": {
@@ -2455,16 +2455,16 @@
      "cover_robots.txt": "ae2b96dde879733a",
      "elaborate.txt": "7ee1ef58c983236d",
      "floorplan.txt": "caf778e04f1098db",
-     "hands.txt": "3028a9394f984782",
-     "judge.txt": "8b61584535cb8682",
+     "hands.txt": "d64a7076822d2136",
+     "judge.txt": "02e7e2f0246bc323",
      "place.txt": "b6e21e6fca0c1937",
      "read_surface.txt": "8a51629f153f84c7",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "b12b737ac12b4f01",
+     "report_checks.txt": "354507c7094cd64c",
      "report_rates.txt": "876309daf88283db",
      "route.txt": "bcafb2cc25cc6d48",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "df555e766b2d2d99",
+     "stock.txt": "94015f917792d9e8",
      "tier.txt": "2591c59b3b80ffd6",
      "write_layout.txt": "3ec5f08a9c473b91"
     }
@@ -2473,13 +2473,13 @@
   "example:compact": {
    "first": {
     "code": 0,
-    "echo": "b29b540f697f8872",
+    "echo": "36d0a161386efa94",
     "entities": {
      "compact.fkp": 111,
      "nauvis.fkp": 0
     },
     "files": {
-     "compact.fkp": "bb4889f408a7a50c",
+     "compact.fkp": "f68f9782462c0d9a",
      "nauvis.fkp": "4dd1ad3175e54df0"
     },
     "reports": {
@@ -2488,29 +2488,29 @@
      "cover_robots.txt": "306bc00abf8f27eb",
      "elaborate.txt": "2211740f68e552d1",
      "floorplan.txt": "dafbf70c6ac0e974",
-     "hands.txt": "de61636c66b78136",
-     "judge.txt": "8e8d922d0e61bcee",
+     "hands.txt": "e49d0bdc261b70af",
+     "judge.txt": "d77105b9b0f6265c",
      "place.txt": "1869e91c22ec4d7c",
      "read_surface.txt": "5a90670bbfff67e3",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f166da68975dbcc3",
+     "report_checks.txt": "b795ddb1afb76018",
      "report_rates.txt": "30c398821824324f",
      "route.txt": "0b4378a96ca10ec6",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "0f2d1d7b3c9849c9",
+     "stock.txt": "6bb39dd53e74f7ff",
      "tier.txt": "ff05f911b85455af",
      "write_layout.txt": "3b5f0bf716e91626"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "eb75aeaf8a9dd03b",
+    "echo": "90388d1db59eb71b",
     "entities": {
      "compact.fkp": 111,
      "nauvis.fkp": 0
     },
     "files": {
-     "compact.fkp": "bb4889f408a7a50c",
+     "compact.fkp": "f68f9782462c0d9a",
      "nauvis.fkp": "4dd1ad3175e54df0"
     },
     "reports": {
@@ -2519,29 +2519,29 @@
      "cover_robots.txt": "306bc00abf8f27eb",
      "elaborate.txt": "2211740f68e552d1",
      "floorplan.txt": "dafbf70c6ac0e974",
-     "hands.txt": "de61636c66b78136",
-     "judge.txt": "8e8d922d0e61bcee",
+     "hands.txt": "e49d0bdc261b70af",
+     "judge.txt": "d77105b9b0f6265c",
      "place.txt": "1869e91c22ec4d7c",
      "read_surface.txt": "5a90670bbfff67e3",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f166da68975dbcc3",
+     "report_checks.txt": "b795ddb1afb76018",
      "report_rates.txt": "30c398821824324f",
      "route.txt": "ddf7b59ba7094298",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "0f2d1d7b3c9849c9",
+     "stock.txt": "6bb39dd53e74f7ff",
      "tier.txt": "ff05f911b85455af",
      "write_layout.txt": "0c8d3cd22449f7bd"
     }
    },
    "second": {
     "code": 0,
-    "echo": "31c18ff0aa6fb019",
+    "echo": "a99676838c3fcfc9",
     "entities": {
      "compact.fkp": 111,
      "nauvis.fkp": 0
     },
     "files": {
-     "compact.fkp": "bb4889f408a7a50c",
+     "compact.fkp": "f68f9782462c0d9a",
      "nauvis.fkp": "4dd1ad3175e54df0"
     },
     "reports": {
@@ -2550,16 +2550,16 @@
      "cover_robots.txt": "306bc00abf8f27eb",
      "elaborate.txt": "2211740f68e552d1",
      "floorplan.txt": "dafbf70c6ac0e974",
-     "hands.txt": "aa240682ce582956",
-     "judge.txt": "8e8d922d0e61bcee",
+     "hands.txt": "e49d0bdc261b70af",
+     "judge.txt": "d77105b9b0f6265c",
      "place.txt": "19e4fd5fa98801f6",
      "read_surface.txt": "5a90670bbfff67e3",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f166da68975dbcc3",
+     "report_checks.txt": "b795ddb1afb76018",
      "report_rates.txt": "30c398821824324f",
      "route.txt": "110a733334dda7aa",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "c4c348b52253c5b5",
+     "stock.txt": "7f1f56c73bf1c807",
      "tier.txt": "ff05f911b85455af",
      "write_layout.txt": "0c8d3cd22449f7bd"
     }
@@ -2568,13 +2568,13 @@
   "example:compact-mall": {
    "first": {
     "code": 0,
-    "echo": "03fb4be194a3d066",
+    "echo": "045a8f74074f1a97",
     "entities": {
      "compact-mall.fkp": 276,
      "nauvis.fkp": 0
     },
     "files": {
-     "compact-mall.fkp": "14f181d61ce21e1c",
+     "compact-mall.fkp": "161bde7a3fc18b2b",
      "nauvis.fkp": "d67fc3944b3ffb62"
     },
     "reports": {
@@ -2583,29 +2583,29 @@
      "cover_robots.txt": "1fedc00d632e1cc2",
      "elaborate.txt": "b36bc4942c78559f",
      "floorplan.txt": "79b7ef0f79e968e1",
-     "hands.txt": "886867cdcd0105ab",
-     "judge.txt": "ab2aa4a55495bccb",
+     "hands.txt": "0148c8ef60e0f20e",
+     "judge.txt": "f935bd8359807ee6",
      "place.txt": "49237f04a34a0097",
      "read_surface.txt": "c680c5dab4231107",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "096789c283f43e9b",
+     "report_checks.txt": "9772117d9396ceeb",
      "report_rates.txt": "ce8fa84604ce1c86",
      "route.txt": "60361a399409a2ab",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "73906ef2d0c6f066",
-     "tier.txt": "32096638354d2759",
+     "stock.txt": "ec539c589cc17073",
+     "tier.txt": "5ec61a705341cab1",
      "write_layout.txt": "d8156ac5931dd4b8"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "705bc7a8ab7ae8c9",
+    "echo": "9f657f649505a911",
     "entities": {
      "compact-mall.fkp": 276,
      "nauvis.fkp": 0
     },
     "files": {
-     "compact-mall.fkp": "14f181d61ce21e1c",
+     "compact-mall.fkp": "161bde7a3fc18b2b",
      "nauvis.fkp": "d67fc3944b3ffb62"
     },
     "reports": {
@@ -2614,29 +2614,29 @@
      "cover_robots.txt": "1fedc00d632e1cc2",
      "elaborate.txt": "b36bc4942c78559f",
      "floorplan.txt": "79b7ef0f79e968e1",
-     "hands.txt": "886867cdcd0105ab",
-     "judge.txt": "ab2aa4a55495bccb",
+     "hands.txt": "0148c8ef60e0f20e",
+     "judge.txt": "f935bd8359807ee6",
      "place.txt": "49237f04a34a0097",
      "read_surface.txt": "c680c5dab4231107",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "096789c283f43e9b",
+     "report_checks.txt": "9772117d9396ceeb",
      "report_rates.txt": "ce8fa84604ce1c86",
      "route.txt": "dc684f613404ef1c",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "73906ef2d0c6f066",
-     "tier.txt": "32096638354d2759",
+     "stock.txt": "ec539c589cc17073",
+     "tier.txt": "5ec61a705341cab1",
      "write_layout.txt": "a5cec795d56233b7"
     }
    },
    "second": {
     "code": 0,
-    "echo": "46e7b8c5701c98d2",
+    "echo": "1969076950fef5fc",
     "entities": {
      "compact-mall.fkp": 276,
      "nauvis.fkp": 0
     },
     "files": {
-     "compact-mall.fkp": "14f181d61ce21e1c",
+     "compact-mall.fkp": "161bde7a3fc18b2b",
      "nauvis.fkp": "d67fc3944b3ffb62"
     },
     "reports": {
@@ -2645,17 +2645,17 @@
      "cover_robots.txt": "1fedc00d632e1cc2",
      "elaborate.txt": "b36bc4942c78559f",
      "floorplan.txt": "79b7ef0f79e968e1",
-     "hands.txt": "03c96d4136ff98b7",
-     "judge.txt": "ab2aa4a55495bccb",
+     "hands.txt": "350dcde43511e89c",
+     "judge.txt": "f935bd8359807ee6",
      "place.txt": "3608b39f5a6c72a8",
      "read_surface.txt": "c680c5dab4231107",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "096789c283f43e9b",
+     "report_checks.txt": "9772117d9396ceeb",
      "report_rates.txt": "ce8fa84604ce1c86",
      "route.txt": "492175d92f714a9e",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "b186f38c476fd8b4",
-     "tier.txt": "32096638354d2759",
+     "stock.txt": "7f1b845c254d06ba",
+     "tier.txt": "5ec61a705341cab1",
      "write_layout.txt": "a5cec795d56233b7"
     }
    }
@@ -2663,13 +2663,13 @@
   "example:early-mall": {
    "first": {
     "code": 0,
-    "echo": "633ba091e965a73a",
+    "echo": "cb387b3d73f69b93",
     "entities": {
      "early-mall.fkp": 211,
      "nauvis.fkp": 0
     },
     "files": {
-     "early-mall.fkp": "e9bffe3a8beb254c",
+     "early-mall.fkp": "948eaa71f5235442",
      "nauvis.fkp": "1cb5e638781f1647"
     },
     "reports": {
@@ -2678,29 +2678,29 @@
      "cover_robots.txt": "0e3477ccc46c33b9",
      "elaborate.txt": "f12cbff81af9ef70",
      "floorplan.txt": "9be1f6805d4a7215",
-     "hands.txt": "8d258fc6be5ecdf8",
-     "judge.txt": "a8d96cd6e913323b",
+     "hands.txt": "871f741afa96fabf",
+     "judge.txt": "8f8ff1f9fc568f85",
      "place.txt": "c0c7b29bf311fc47",
      "read_surface.txt": "36f9c3b7c2601346",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "048b66d0541ad65e",
+     "report_checks.txt": "062acf0d817dfc02",
      "report_rates.txt": "a37c65392a34a33c",
      "route.txt": "6a12500ec1e7b7a4",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "c07d6ec6a414f62c",
+     "stock.txt": "a9ecd6376c08c869",
      "tier.txt": "2c4489271d7777d4",
      "write_layout.txt": "e6e5c37b55cfe237"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "e25d7e98faa07821",
+    "echo": "3d105674fb86766a",
     "entities": {
      "early-mall.fkp": 211,
      "nauvis.fkp": 0
     },
     "files": {
-     "early-mall.fkp": "e9bffe3a8beb254c",
+     "early-mall.fkp": "948eaa71f5235442",
      "nauvis.fkp": "1cb5e638781f1647"
     },
     "reports": {
@@ -2709,29 +2709,29 @@
      "cover_robots.txt": "0e3477ccc46c33b9",
      "elaborate.txt": "f12cbff81af9ef70",
      "floorplan.txt": "9be1f6805d4a7215",
-     "hands.txt": "8d258fc6be5ecdf8",
-     "judge.txt": "a8d96cd6e913323b",
+     "hands.txt": "871f741afa96fabf",
+     "judge.txt": "8f8ff1f9fc568f85",
      "place.txt": "c0c7b29bf311fc47",
      "read_surface.txt": "36f9c3b7c2601346",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "048b66d0541ad65e",
+     "report_checks.txt": "062acf0d817dfc02",
      "report_rates.txt": "a37c65392a34a33c",
      "route.txt": "06851e4d2cf440f6",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "c07d6ec6a414f62c",
+     "stock.txt": "a9ecd6376c08c869",
      "tier.txt": "2c4489271d7777d4",
      "write_layout.txt": "ca7fe9bc11704445"
     }
    },
    "second": {
     "code": 0,
-    "echo": "cbe7cfe0d2701770",
+    "echo": "0b033afa5d056de9",
     "entities": {
      "early-mall.fkp": 211,
      "nauvis.fkp": 0
     },
     "files": {
-     "early-mall.fkp": "e9bffe3a8beb254c",
+     "early-mall.fkp": "948eaa71f5235442",
      "nauvis.fkp": "1cb5e638781f1647"
     },
     "reports": {
@@ -2740,16 +2740,16 @@
      "cover_robots.txt": "e22748454922cfde",
      "elaborate.txt": "f12cbff81af9ef70",
      "floorplan.txt": "9be1f6805d4a7215",
-     "hands.txt": "0b638093f98276ed",
-     "judge.txt": "a8d96cd6e913323b",
+     "hands.txt": "cc91a6b063e154dd",
+     "judge.txt": "8f8ff1f9fc568f85",
      "place.txt": "df03575fbad77a16",
      "read_surface.txt": "36f9c3b7c2601346",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "048b66d0541ad65e",
+     "report_checks.txt": "062acf0d817dfc02",
      "report_rates.txt": "a37c65392a34a33c",
      "route.txt": "0c2e46eec26f243e",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "8e6567efcfafb980",
+     "stock.txt": "a911dd79a46baaac",
      "tier.txt": "2c4489271d7777d4",
      "write_layout.txt": "ca7fe9bc11704445"
     }
@@ -2853,13 +2853,13 @@
   "example:gears": {
    "first": {
     "code": 0,
-    "echo": "719da51ebe4009df",
+    "echo": "1b9f2aab6d1b41f9",
     "entities": {
      "gears.fkp": 34,
      "nauvis.fkp": 0
     },
     "files": {
-     "gears.fkp": "6877eb63466ce47d",
+     "gears.fkp": "476467cf22015974",
      "nauvis.fkp": "be8ab64e8979bf15"
     },
     "reports": {
@@ -2868,29 +2868,29 @@
      "cover_robots.txt": "a1d2bea8fe1fc017",
      "elaborate.txt": "de881cc71d8dd561",
      "floorplan.txt": "63c36a3a7ba9cb4a",
-     "hands.txt": "bc149391aa009de3",
-     "judge.txt": "bbcb0e1545a2c6cd",
+     "hands.txt": "0837bd8153ddc964",
+     "judge.txt": "16bfe799952155b9",
      "place.txt": "83ae2b8f9f4b9cd3",
      "read_surface.txt": "4d4efc2031e4020c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "2080f29e2e89b565",
+     "report_checks.txt": "c3de9e39d87ed4c4",
      "report_rates.txt": "bae56d5a3fce1816",
      "route.txt": "b8353824b874fc02",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "ecc4ff8f756a3324",
+     "stock.txt": "38ff9c851bdb98ba",
      "tier.txt": "2ab147ee4be61931",
      "write_layout.txt": "bfc3687658ba57cb"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "807a098471c0b766",
+    "echo": "1536008d13fa114c",
     "entities": {
      "gears.fkp": 34,
      "nauvis.fkp": 0
     },
     "files": {
-     "gears.fkp": "6877eb63466ce47d",
+     "gears.fkp": "476467cf22015974",
      "nauvis.fkp": "be8ab64e8979bf15"
     },
     "reports": {
@@ -2899,29 +2899,29 @@
      "cover_robots.txt": "a1d2bea8fe1fc017",
      "elaborate.txt": "de881cc71d8dd561",
      "floorplan.txt": "63c36a3a7ba9cb4a",
-     "hands.txt": "bc149391aa009de3",
-     "judge.txt": "bbcb0e1545a2c6cd",
+     "hands.txt": "0837bd8153ddc964",
+     "judge.txt": "16bfe799952155b9",
      "place.txt": "83ae2b8f9f4b9cd3",
      "read_surface.txt": "4d4efc2031e4020c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "2080f29e2e89b565",
+     "report_checks.txt": "c3de9e39d87ed4c4",
      "report_rates.txt": "bae56d5a3fce1816",
      "route.txt": "48959b85f69156ca",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "ecc4ff8f756a3324",
+     "stock.txt": "38ff9c851bdb98ba",
      "tier.txt": "2ab147ee4be61931",
      "write_layout.txt": "1a73fffe283426c3"
     }
    },
    "second": {
     "code": 0,
-    "echo": "e46406f9039db569",
+    "echo": "e0c09a40eea2e3ac",
     "entities": {
      "gears.fkp": 34,
      "nauvis.fkp": 0
     },
     "files": {
-     "gears.fkp": "6877eb63466ce47d",
+     "gears.fkp": "476467cf22015974",
      "nauvis.fkp": "be8ab64e8979bf15"
     },
     "reports": {
@@ -2930,16 +2930,16 @@
      "cover_robots.txt": "5589d3023341d299",
      "elaborate.txt": "de881cc71d8dd561",
      "floorplan.txt": "63c36a3a7ba9cb4a",
-     "hands.txt": "bc149391aa009de3",
-     "judge.txt": "bbcb0e1545a2c6cd",
+     "hands.txt": "0837bd8153ddc964",
+     "judge.txt": "16bfe799952155b9",
      "place.txt": "18ad1cb139e841ae",
      "read_surface.txt": "4d4efc2031e4020c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "2080f29e2e89b565",
+     "report_checks.txt": "c3de9e39d87ed4c4",
      "report_rates.txt": "bae56d5a3fce1816",
      "route.txt": "16ed1ae503632263",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "12063e4f29c9b0cc",
+     "stock.txt": "94aae753123498fa",
      "tier.txt": "2ab147ee4be61931",
      "write_layout.txt": "1a73fffe283426c3"
     }
@@ -2948,13 +2948,13 @@
   "example:gleba-flux": {
    "first": {
     "code": 0,
-    "echo": "a8d45b56127dc5a5",
+    "echo": "bd60791047495e1d",
     "entities": {
      "gleba-flux.fkp": 164,
      "nauvis.fkp": 0
     },
     "files": {
-     "gleba-flux.fkp": "952a0d2a01d7b358",
+     "gleba-flux.fkp": "c10465b88742a35a",
      "nauvis.fkp": "e8bf5d777a1458b6"
     },
     "reports": {
@@ -2963,29 +2963,29 @@
      "cover_robots.txt": "0b6daa8c99c01ff7",
      "elaborate.txt": "fed7ecfd4c72b91a",
      "floorplan.txt": "26d855d5ae8dbbaf",
-     "hands.txt": "fd6f96859f402c7f",
-     "judge.txt": "c0fa506d0ea5a59c",
+     "hands.txt": "01e1f94f7a4db4bb",
+     "judge.txt": "d590c9427d890874",
      "place.txt": "4bcac04ce5a36bc4",
      "read_surface.txt": "56a3fe051e446c2f",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "3e1f5239363998e8",
+     "report_checks.txt": "af01a4ea2d0f4230",
      "report_rates.txt": "b8b401f42e08c9a4",
      "route.txt": "2369112bdaf71b24",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "105e1d16745a8173",
-     "tier.txt": "4add6e994d7fcb67",
+     "stock.txt": "0908f3e18f58d2c1",
+     "tier.txt": "c6370de298be51dd",
      "write_layout.txt": "ab7b76422339f453"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "99d40398a9306289",
+    "echo": "fe872e1cc37d3a6d",
     "entities": {
      "gleba-flux.fkp": 164,
      "nauvis.fkp": 0
     },
     "files": {
-     "gleba-flux.fkp": "952a0d2a01d7b358",
+     "gleba-flux.fkp": "c10465b88742a35a",
      "nauvis.fkp": "e8bf5d777a1458b6"
     },
     "reports": {
@@ -2994,29 +2994,29 @@
      "cover_robots.txt": "0b6daa8c99c01ff7",
      "elaborate.txt": "fed7ecfd4c72b91a",
      "floorplan.txt": "26d855d5ae8dbbaf",
-     "hands.txt": "fd6f96859f402c7f",
-     "judge.txt": "c0fa506d0ea5a59c",
+     "hands.txt": "01e1f94f7a4db4bb",
+     "judge.txt": "d590c9427d890874",
      "place.txt": "4bcac04ce5a36bc4",
      "read_surface.txt": "56a3fe051e446c2f",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "3e1f5239363998e8",
+     "report_checks.txt": "af01a4ea2d0f4230",
      "report_rates.txt": "b8b401f42e08c9a4",
      "route.txt": "b5b10a1ec2cdc3d4",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "105e1d16745a8173",
-     "tier.txt": "4add6e994d7fcb67",
+     "stock.txt": "0908f3e18f58d2c1",
+     "tier.txt": "c6370de298be51dd",
      "write_layout.txt": "b68cfbec8ce471c3"
     }
    },
    "second": {
     "code": 0,
-    "echo": "d2bd8cedb83e80f9",
+    "echo": "81ac95ce89cb363f",
     "entities": {
      "gleba-flux.fkp": 164,
      "nauvis.fkp": 0
     },
     "files": {
-     "gleba-flux.fkp": "952a0d2a01d7b358",
+     "gleba-flux.fkp": "c10465b88742a35a",
      "nauvis.fkp": "e8bf5d777a1458b6"
     },
     "reports": {
@@ -3025,17 +3025,17 @@
      "cover_robots.txt": "7bf67ef482360b28",
      "elaborate.txt": "fed7ecfd4c72b91a",
      "floorplan.txt": "26d855d5ae8dbbaf",
-     "hands.txt": "009ef481b0a9fe6f",
-     "judge.txt": "c0fa506d0ea5a59c",
+     "hands.txt": "e6539ca5624846cf",
+     "judge.txt": "d590c9427d890874",
      "place.txt": "32f2cb5e2d809dae",
      "read_surface.txt": "56a3fe051e446c2f",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "3e1f5239363998e8",
+     "report_checks.txt": "af01a4ea2d0f4230",
      "report_rates.txt": "b8b401f42e08c9a4",
      "route.txt": "88c8f52257b5e2fd",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "aada8b1c73c5ed5d",
-     "tier.txt": "4add6e994d7fcb67",
+     "stock.txt": "9448fc68d3be7fd8",
+     "tier.txt": "c6370de298be51dd",
      "write_layout.txt": "b68cfbec8ce471c3"
     }
    }
@@ -3043,13 +3043,13 @@
   "example:gleba-iron": {
    "first": {
     "code": 0,
-    "echo": "4424009d6dae98af",
+    "echo": "366b29d0c2f9bc64",
     "entities": {
      "gleba-iron.fkp": 158,
      "nauvis.fkp": 0
     },
     "files": {
-     "gleba-iron.fkp": "b1c683f0edac0d09",
+     "gleba-iron.fkp": "49e543ea1888b12d",
      "nauvis.fkp": "b70679fddc7c7521"
     },
     "reports": {
@@ -3058,29 +3058,29 @@
      "cover_robots.txt": "84e7565e68f05a75",
      "elaborate.txt": "5ad685b9a42e4343",
      "floorplan.txt": "b8afd449ea3bdd1d",
-     "hands.txt": "3a54fb5baf1bfc59",
+     "hands.txt": "4705d152d0b9770c",
      "judge.txt": "0d03cda8a1d4a774",
      "place.txt": "4d11134e35f85759",
      "read_surface.txt": "b8107b186d350789",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "7de3862f1f7b1399",
+     "report_checks.txt": "49d045a1208bac81",
      "report_rates.txt": "99e2d163f001a65a",
      "route.txt": "e33cd35c78279343",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "e395c8d3cc1be418",
+     "stock.txt": "0c82e6826e14006e",
      "tier.txt": "f8cb0318a15a2493",
      "write_layout.txt": "a0d5d64ecdc5e939"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "2b38f5d86fe4fd1c",
+    "echo": "353a1a39c4914ebf",
     "entities": {
      "gleba-iron.fkp": 158,
      "nauvis.fkp": 0
     },
     "files": {
-     "gleba-iron.fkp": "b1c683f0edac0d09",
+     "gleba-iron.fkp": "49e543ea1888b12d",
      "nauvis.fkp": "b70679fddc7c7521"
     },
     "reports": {
@@ -3089,29 +3089,29 @@
      "cover_robots.txt": "84e7565e68f05a75",
      "elaborate.txt": "5ad685b9a42e4343",
      "floorplan.txt": "b8afd449ea3bdd1d",
-     "hands.txt": "3a54fb5baf1bfc59",
+     "hands.txt": "4705d152d0b9770c",
      "judge.txt": "0d03cda8a1d4a774",
      "place.txt": "4d11134e35f85759",
      "read_surface.txt": "b8107b186d350789",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "7de3862f1f7b1399",
+     "report_checks.txt": "49d045a1208bac81",
      "report_rates.txt": "99e2d163f001a65a",
      "route.txt": "eb716d38cd9a2331",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "e395c8d3cc1be418",
+     "stock.txt": "0c82e6826e14006e",
      "tier.txt": "f8cb0318a15a2493",
      "write_layout.txt": "2ab66b6b9194c389"
     }
    },
    "second": {
     "code": 0,
-    "echo": "6f07b80d4108819b",
+    "echo": "e9e7517de5d95e37",
     "entities": {
      "gleba-iron.fkp": 158,
      "nauvis.fkp": 0
     },
     "files": {
-     "gleba-iron.fkp": "b1c683f0edac0d09",
+     "gleba-iron.fkp": "49e543ea1888b12d",
      "nauvis.fkp": "b70679fddc7c7521"
     },
     "reports": {
@@ -3120,16 +3120,16 @@
      "cover_robots.txt": "2256228e003b80d5",
      "elaborate.txt": "5ad685b9a42e4343",
      "floorplan.txt": "b8afd449ea3bdd1d",
-     "hands.txt": "852931a1e503085f",
+     "hands.txt": "dde22d31ca6f96df",
      "judge.txt": "0d03cda8a1d4a774",
      "place.txt": "fdbb5ea0c1455458",
      "read_surface.txt": "b8107b186d350789",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "7de3862f1f7b1399",
+     "report_checks.txt": "49d045a1208bac81",
      "report_rates.txt": "99e2d163f001a65a",
      "route.txt": "f18c3a2af41f1e78",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "324fb029ca4ae3f6",
+     "stock.txt": "5c209c5de60e5e19",
      "tier.txt": "f8cb0318a15a2493",
      "write_layout.txt": "2ab66b6b9194c389"
     }
@@ -3138,13 +3138,13 @@
   "example:layout": {
    "first": {
     "code": 0,
-    "echo": "b0e55616ac1fb52d",
+    "echo": "ec551db869362fdd",
     "entities": {
      "layout.fkp": 85,
      "nauvis.fkp": 0
     },
     "files": {
-     "layout.fkp": "3fd785c8cf1e8297",
+     "layout.fkp": "1ff06fb47d4453ee",
      "nauvis.fkp": "b2d3bf1261e2ea70"
     },
     "reports": {
@@ -3153,29 +3153,29 @@
      "cover_robots.txt": "b27464af5807cc2d",
      "elaborate.txt": "4860489fb58a64d0",
      "floorplan.txt": "41807413822fea82",
-     "hands.txt": "2a17b496489a42ea",
-     "judge.txt": "50b1784dcd15e4ef",
+     "hands.txt": "6c0500a8aba81741",
+     "judge.txt": "a18070540c385f77",
      "place.txt": "d1468d5d878d2e5f",
      "read_surface.txt": "822b34b94d5e9c22",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "9ec71ffc3a8683b9",
+     "report_checks.txt": "ff9cbab8495f2942",
      "report_rates.txt": "4ddcc34c029cea84",
      "route.txt": "5af7c678d2a4aeb4",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "61ee7ac4db41a98c",
+     "stock.txt": "1de4deeb832a0d1b",
      "tier.txt": "df12ab358b4d17fd",
      "write_layout.txt": "8c495a1bc6d11d02"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "36b59cfaa048f7aa",
+    "echo": "c2acc1dd122929e0",
     "entities": {
      "layout.fkp": 85,
      "nauvis.fkp": 0
     },
     "files": {
-     "layout.fkp": "3fd785c8cf1e8297",
+     "layout.fkp": "1ff06fb47d4453ee",
      "nauvis.fkp": "b2d3bf1261e2ea70"
     },
     "reports": {
@@ -3184,29 +3184,29 @@
      "cover_robots.txt": "b27464af5807cc2d",
      "elaborate.txt": "4860489fb58a64d0",
      "floorplan.txt": "41807413822fea82",
-     "hands.txt": "2a17b496489a42ea",
-     "judge.txt": "50b1784dcd15e4ef",
+     "hands.txt": "6c0500a8aba81741",
+     "judge.txt": "a18070540c385f77",
      "place.txt": "d1468d5d878d2e5f",
      "read_surface.txt": "78cd390463943948",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "9ec71ffc3a8683b9",
+     "report_checks.txt": "ff9cbab8495f2942",
      "report_rates.txt": "4ddcc34c029cea84",
      "route.txt": "199d7bae4e69bb51",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "61ee7ac4db41a98c",
+     "stock.txt": "1de4deeb832a0d1b",
      "tier.txt": "df12ab358b4d17fd",
      "write_layout.txt": "3c0c31d516818987"
     }
    },
    "second": {
     "code": 0,
-    "echo": "53bb5a73e720e779",
+    "echo": "684218e560c98135",
     "entities": {
      "layout.fkp": 85,
      "nauvis.fkp": 0
     },
     "files": {
-     "layout.fkp": "3fd785c8cf1e8297",
+     "layout.fkp": "1ff06fb47d4453ee",
      "nauvis.fkp": "b2d3bf1261e2ea70"
     },
     "reports": {
@@ -3215,16 +3215,16 @@
      "cover_robots.txt": "87127719ae93a1fb",
      "elaborate.txt": "4860489fb58a64d0",
      "floorplan.txt": "41807413822fea82",
-     "hands.txt": "c9a86f8ed4ae16a2",
-     "judge.txt": "50b1784dcd15e4ef",
+     "hands.txt": "6c0500a8aba81741",
+     "judge.txt": "a18070540c385f77",
      "place.txt": "523ac09c5b3d1ea2",
      "read_surface.txt": "78cd390463943948",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "9ec71ffc3a8683b9",
+     "report_checks.txt": "ff9cbab8495f2942",
      "report_rates.txt": "4ddcc34c029cea84",
      "route.txt": "39b58a46e74fa09b",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "8387f90cdf48baa1",
+     "stock.txt": "6bc27d93766ea35d",
      "tier.txt": "df12ab358b4d17fd",
      "write_layout.txt": "3c0c31d516818987"
     }
@@ -3328,13 +3328,13 @@
   "example:mall": {
    "first": {
     "code": 0,
-    "echo": "272273270a416595",
+    "echo": "6178b99ba2ce1022",
     "entities": {
      "mall.fkp": 156,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall.fkp": "c65595e7d252a008",
+     "mall.fkp": "755abefc966ea5a1",
      "nauvis.fkp": "3f0f189bd375edbe"
     },
     "reports": {
@@ -3343,29 +3343,29 @@
      "cover_robots.txt": "a04fa531597d8421",
      "elaborate.txt": "456db213308bc77a",
      "floorplan.txt": "9dd7e999661f9d39",
-     "hands.txt": "bfb0408c9f4b7afd",
-     "judge.txt": "7b126e332d2fc5a5",
+     "hands.txt": "af067a09a545266b",
+     "judge.txt": "3a9f2ce484c1f05c",
      "place.txt": "9349bcba894786ba",
      "read_surface.txt": "08edf4e4fc449631",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f15d6aa699bf48e7",
+     "report_checks.txt": "96be12a3215d0d5b",
      "report_rates.txt": "35e4e2310464418f",
      "route.txt": "5063b91f6726e842",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "9ac4ae0fcc50eb70",
+     "stock.txt": "73bc081008861b96",
      "tier.txt": "2bcd1f2062f5f481",
      "write_layout.txt": "1a067030565238e1"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "570e86496ca6da55",
+    "echo": "1358a81bf93d5cb9",
     "entities": {
      "mall.fkp": 156,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall.fkp": "c65595e7d252a008",
+     "mall.fkp": "755abefc966ea5a1",
      "nauvis.fkp": "3f0f189bd375edbe"
     },
     "reports": {
@@ -3374,29 +3374,29 @@
      "cover_robots.txt": "a04fa531597d8421",
      "elaborate.txt": "456db213308bc77a",
      "floorplan.txt": "9dd7e999661f9d39",
-     "hands.txt": "bfb0408c9f4b7afd",
-     "judge.txt": "7b126e332d2fc5a5",
+     "hands.txt": "af067a09a545266b",
+     "judge.txt": "3a9f2ce484c1f05c",
      "place.txt": "9349bcba894786ba",
      "read_surface.txt": "08edf4e4fc449631",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f15d6aa699bf48e7",
+     "report_checks.txt": "96be12a3215d0d5b",
      "report_rates.txt": "35e4e2310464418f",
      "route.txt": "63fa82c4952b6a4e",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "9ac4ae0fcc50eb70",
+     "stock.txt": "73bc081008861b96",
      "tier.txt": "2bcd1f2062f5f481",
      "write_layout.txt": "3b59b38c4bcbaf41"
     }
    },
    "second": {
     "code": 0,
-    "echo": "80aee23c993b76eb",
+    "echo": "a67fef8103d434f4",
     "entities": {
      "mall.fkp": 156,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall.fkp": "c65595e7d252a008",
+     "mall.fkp": "755abefc966ea5a1",
      "nauvis.fkp": "3f0f189bd375edbe"
     },
     "reports": {
@@ -3405,16 +3405,16 @@
      "cover_robots.txt": "90eab12b5d53bd88",
      "elaborate.txt": "456db213308bc77a",
      "floorplan.txt": "9dd7e999661f9d39",
-     "hands.txt": "bd29a4a7d70d520e",
-     "judge.txt": "7b126e332d2fc5a5",
+     "hands.txt": "af067a09a545266b",
+     "judge.txt": "3a9f2ce484c1f05c",
      "place.txt": "5e7e0e7d05a5f0e9",
      "read_surface.txt": "08edf4e4fc449631",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "f15d6aa699bf48e7",
+     "report_checks.txt": "96be12a3215d0d5b",
      "report_rates.txt": "35e4e2310464418f",
      "route.txt": "410ce175a4c4202a",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "b413488afd92703f",
+     "stock.txt": "e166a0c10a775057",
      "tier.txt": "2bcd1f2062f5f481",
      "write_layout.txt": "3b59b38c4bcbaf41"
     }
@@ -3423,13 +3423,13 @@
   "example:mall-loop": {
    "first": {
     "code": 0,
-    "echo": "5b753bb5a91e135b",
+    "echo": "00d405388e3b57fc",
     "entities": {
      "mall-loop.fkp": 80,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall-loop.fkp": "39d6ee4c73853d49",
+     "mall-loop.fkp": "5ab2e5e776f88606",
      "nauvis.fkp": "a55593e4cb6bb02d"
     },
     "reports": {
@@ -3438,29 +3438,29 @@
      "cover_robots.txt": "e26a0eb11fca4ba2",
      "elaborate.txt": "07e3994ac705688d",
      "floorplan.txt": "a27a8dbc354d41d9",
-     "hands.txt": "17164439acc3c27b",
-     "judge.txt": "3a1e00ff3ddfb9cb",
+     "hands.txt": "3b962861674297d9",
+     "judge.txt": "ab98355ebe26f2fe",
      "place.txt": "3aab247ef214cabc",
      "read_surface.txt": "6a5071e9b897b191",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "19246abde0595d7f",
+     "report_checks.txt": "38952ce4372ee300",
      "report_rates.txt": "09782472dd43ed79",
      "route.txt": "950b83b2fc93b0dc",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "c46ed9cb63adf9f8",
+     "stock.txt": "3e2d4a5a9c479164",
      "tier.txt": "1555115669453ad3",
      "write_layout.txt": "2bb94f4c985eacb4"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "af1f05e0e21f55d9",
+    "echo": "d19bdd0b5a0b73de",
     "entities": {
      "mall-loop.fkp": 80,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall-loop.fkp": "39d6ee4c73853d49",
+     "mall-loop.fkp": "5ab2e5e776f88606",
      "nauvis.fkp": "a55593e4cb6bb02d"
     },
     "reports": {
@@ -3469,29 +3469,29 @@
      "cover_robots.txt": "e26a0eb11fca4ba2",
      "elaborate.txt": "07e3994ac705688d",
      "floorplan.txt": "a27a8dbc354d41d9",
-     "hands.txt": "17164439acc3c27b",
-     "judge.txt": "3a1e00ff3ddfb9cb",
+     "hands.txt": "3b962861674297d9",
+     "judge.txt": "ab98355ebe26f2fe",
      "place.txt": "3aab247ef214cabc",
      "read_surface.txt": "6a5071e9b897b191",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "19246abde0595d7f",
+     "report_checks.txt": "38952ce4372ee300",
      "report_rates.txt": "09782472dd43ed79",
      "route.txt": "e8820b5c71f1cc11",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "c46ed9cb63adf9f8",
+     "stock.txt": "3e2d4a5a9c479164",
      "tier.txt": "1555115669453ad3",
      "write_layout.txt": "e367561380f72314"
     }
    },
    "second": {
     "code": 0,
-    "echo": "a16dfbb3e5ca886a",
+    "echo": "513956a1c6404211",
     "entities": {
      "mall-loop.fkp": 80,
      "nauvis.fkp": 0
     },
     "files": {
-     "mall-loop.fkp": "39d6ee4c73853d49",
+     "mall-loop.fkp": "5ab2e5e776f88606",
      "nauvis.fkp": "a55593e4cb6bb02d"
     },
     "reports": {
@@ -3500,16 +3500,16 @@
      "cover_robots.txt": "2f9f91b22f67945a",
      "elaborate.txt": "07e3994ac705688d",
      "floorplan.txt": "a27a8dbc354d41d9",
-     "hands.txt": "ebab0d03afdc74b2",
-     "judge.txt": "3a1e00ff3ddfb9cb",
+     "hands.txt": "3b962861674297d9",
+     "judge.txt": "ab98355ebe26f2fe",
      "place.txt": "b4f1c205b79e3334",
      "read_surface.txt": "6a5071e9b897b191",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "19246abde0595d7f",
+     "report_checks.txt": "38952ce4372ee300",
      "report_rates.txt": "09782472dd43ed79",
      "route.txt": "4e9d376754345972",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "c71f759078fd92d1",
+     "stock.txt": "75d42a89c228f202",
      "tier.txt": "1555115669453ad3",
      "write_layout.txt": "e367561380f72314"
     }
@@ -3750,7 +3750,7 @@
      "route.txt": "f2da3ca20e89262c",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "e98a181997e36185",
-     "tier.txt": "99a0e5a6d5b30c06",
+     "tier.txt": "d04c077c19acd531",
      "write_layout.txt": "bf0b8a5faaa59199"
     }
    },
@@ -3781,7 +3781,7 @@
      "route.txt": "a1414526449dee78",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "e98a181997e36185",
-     "tier.txt": "99a0e5a6d5b30c06",
+     "tier.txt": "d04c077c19acd531",
      "write_layout.txt": "676468d3c3e1435a"
     }
    },
@@ -3812,7 +3812,7 @@
      "route.txt": "73796120aaec74d3",
      "size.txt": "c694e12eab2a07f4",
      "stock.txt": "9780b1b728a68d9d",
-     "tier.txt": "99a0e5a6d5b30c06",
+     "tier.txt": "d04c077c19acd531",
      "write_layout.txt": "676468d3c3e1435a"
     }
    }
@@ -3820,93 +3820,93 @@
   "example:power-shed": {
    "first": {
     "code": 0,
-    "echo": "49e16cf75cd98625",
+    "echo": "c10ef6641d493396",
     "entities": {
      "nauvis.fkp": 0,
      "power-shed.fkp": 138
     },
     "files": {
      "nauvis.fkp": "4a170a4de267d58b",
-     "power-shed.fkp": "dbf942cb31985351"
+     "power-shed.fkp": "19503d8f8d4ecb48"
     },
     "reports": {
      "asks.txt": "c0c104d1c7618fd4",
-     "cover_power.txt": "f39bef1dc5ca7834",
+     "cover_power.txt": "809a58d1c2690c05",
      "cover_robots.txt": "7253a3fb7d649dd6",
      "elaborate.txt": "613f62c73a8c3b51",
      "floorplan.txt": "3572206d5402e998",
-     "hands.txt": "e6774e8591a1fedf",
+     "hands.txt": "4dcb017f11326225",
      "judge.txt": "8afda1eb8aae7d75",
      "place.txt": "ec947bb0f6d02577",
      "read_surface.txt": "d54e22476e87da33",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "49b18e7cf9b9b06b",
+     "report_checks.txt": "814aa5c55ff4b4de",
      "report_rates.txt": "4b52d0db1fb25d93",
      "route.txt": "fb03eb9cb73f5b8c",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "a4a5658a425e468b",
+     "stock.txt": "7d7bdd3153623198",
      "tier.txt": "66775343368d84e7",
      "write_layout.txt": "0731c8aceb680808"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "6e76e25a0d9675d5",
+    "echo": "223e146f4fc32e1f",
     "entities": {
      "nauvis.fkp": 0,
      "power-shed.fkp": 138
     },
     "files": {
      "nauvis.fkp": "4a170a4de267d58b",
-     "power-shed.fkp": "dbf942cb31985351"
+     "power-shed.fkp": "19503d8f8d4ecb48"
     },
     "reports": {
      "asks.txt": "c0c104d1c7618fd4",
-     "cover_power.txt": "f39bef1dc5ca7834",
+     "cover_power.txt": "809a58d1c2690c05",
      "cover_robots.txt": "7253a3fb7d649dd6",
      "elaborate.txt": "613f62c73a8c3b51",
      "floorplan.txt": "3572206d5402e998",
-     "hands.txt": "e6774e8591a1fedf",
+     "hands.txt": "4dcb017f11326225",
      "judge.txt": "8afda1eb8aae7d75",
      "place.txt": "ec947bb0f6d02577",
      "read_surface.txt": "d54e22476e87da33",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "49b18e7cf9b9b06b",
+     "report_checks.txt": "814aa5c55ff4b4de",
      "report_rates.txt": "4b52d0db1fb25d93",
      "route.txt": "4fc40d0274ac4999",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "a4a5658a425e468b",
+     "stock.txt": "7d7bdd3153623198",
      "tier.txt": "66775343368d84e7",
      "write_layout.txt": "29dc52bf0fe6d4d7"
     }
    },
    "second": {
     "code": 0,
-    "echo": "92521fa383802798",
+    "echo": "c0be2b6e51fd9d61",
     "entities": {
      "nauvis.fkp": 0,
      "power-shed.fkp": 138
     },
     "files": {
      "nauvis.fkp": "4a170a4de267d58b",
-     "power-shed.fkp": "dbf942cb31985351"
+     "power-shed.fkp": "19503d8f8d4ecb48"
     },
     "reports": {
      "asks.txt": "c0c104d1c7618fd4",
-     "cover_power.txt": "39939474fdffdf83",
+     "cover_power.txt": "1e43f9d2cdb665b5",
      "cover_robots.txt": "56db4d43996b8abb",
      "elaborate.txt": "613f62c73a8c3b51",
      "floorplan.txt": "3572206d5402e998",
-     "hands.txt": "c94970d26e24f465",
+     "hands.txt": "80e00463cb4b4b01",
      "judge.txt": "8afda1eb8aae7d75",
      "place.txt": "affa06beebcbbc1a",
      "read_surface.txt": "d54e22476e87da33",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "49b18e7cf9b9b06b",
+     "report_checks.txt": "814aa5c55ff4b4de",
      "report_rates.txt": "4b52d0db1fb25d93",
      "route.txt": "98f0d51521f46a24",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "31176e117c3ef708",
+     "stock.txt": "aeacc5eadf4e9a19",
      "tier.txt": "66775343368d84e7",
      "write_layout.txt": "29dc52bf0fe6d4d7"
     }
@@ -3915,14 +3915,14 @@
   "example:red": {
    "first": {
     "code": 0,
-    "echo": "9d3feef2e07adeb1",
+    "echo": "5616b0b522de4c8a",
     "entities": {
      "nauvis.fkp": 0,
      "red.fkp": 92
     },
     "files": {
      "nauvis.fkp": "a3b78b8bc400b6ff",
-     "red.fkp": "274e3b68663ef349"
+     "red.fkp": "afd858366b21cc8f"
     },
     "reports": {
      "asks.txt": "adacc07dd7df0625",
@@ -3930,30 +3930,30 @@
      "cover_robots.txt": "bfd48f08ca08e25e",
      "elaborate.txt": "8c9ec869ffa4b31d",
      "floorplan.txt": "1a2fe699e0d4021d",
-     "hands.txt": "6a0f3f62435ed32f",
-     "judge.txt": "d63fa26f1c84b035",
+     "hands.txt": "c85d7bf68617691b",
+     "judge.txt": "fa2514f15d0f72aa",
      "place.txt": "f8fa1026f563771e",
      "read_surface.txt": "70834ab93b8c835d",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "7da67c2d3d1a1bd9",
+     "report_checks.txt": "065d928e303adde5",
      "report_rates.txt": "e6b706e0a669cc3b",
      "route.txt": "5f83c436cf58a34f",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "5499bac05b12ecd3",
+     "stock.txt": "f6d60521f196b901",
      "tier.txt": "fd99ec622fd3e652",
      "write_layout.txt": "734d7655b6dd7478"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "650ccc8e5690d8a8",
+    "echo": "1db52c9a068d76cd",
     "entities": {
      "nauvis.fkp": 0,
      "red.fkp": 92
     },
     "files": {
      "nauvis.fkp": "a3b78b8bc400b6ff",
-     "red.fkp": "274e3b68663ef349"
+     "red.fkp": "afd858366b21cc8f"
     },
     "reports": {
      "asks.txt": "adacc07dd7df0625",
@@ -3961,30 +3961,30 @@
      "cover_robots.txt": "bfd48f08ca08e25e",
      "elaborate.txt": "8c9ec869ffa4b31d",
      "floorplan.txt": "1a2fe699e0d4021d",
-     "hands.txt": "6a0f3f62435ed32f",
-     "judge.txt": "d63fa26f1c84b035",
+     "hands.txt": "c85d7bf68617691b",
+     "judge.txt": "fa2514f15d0f72aa",
      "place.txt": "f8fa1026f563771e",
      "read_surface.txt": "70834ab93b8c835d",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "7da67c2d3d1a1bd9",
+     "report_checks.txt": "065d928e303adde5",
      "report_rates.txt": "e6b706e0a669cc3b",
      "route.txt": "dc6e6f8ecf85fa60",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "5499bac05b12ecd3",
+     "stock.txt": "f6d60521f196b901",
      "tier.txt": "fd99ec622fd3e652",
      "write_layout.txt": "a5edbf4baa26367a"
     }
    },
    "second": {
     "code": 0,
-    "echo": "32b88f5ba973a421",
+    "echo": "9ad4e80f9a99da29",
     "entities": {
      "nauvis.fkp": 0,
      "red.fkp": 92
     },
     "files": {
      "nauvis.fkp": "a3b78b8bc400b6ff",
-     "red.fkp": "274e3b68663ef349"
+     "red.fkp": "afd858366b21cc8f"
     },
     "reports": {
      "asks.txt": "adacc07dd7df0625",
@@ -3992,16 +3992,16 @@
      "cover_robots.txt": "423b70f418eb68a6",
      "elaborate.txt": "8c9ec869ffa4b31d",
      "floorplan.txt": "1a2fe699e0d4021d",
-     "hands.txt": "f71b430ea48324bf",
-     "judge.txt": "d63fa26f1c84b035",
+     "hands.txt": "adfce06be0c69ec2",
+     "judge.txt": "fa2514f15d0f72aa",
      "place.txt": "1cab152c9214032f",
      "read_surface.txt": "70834ab93b8c835d",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "7da67c2d3d1a1bd9",
+     "report_checks.txt": "065d928e303adde5",
      "report_rates.txt": "e6b706e0a669cc3b",
      "route.txt": "9dac54748b153cf8",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "21dc8a3396677d2a",
+     "stock.txt": "ba1c8f8a3ae541a2",
      "tier.txt": "fd99ec622fd3e652",
      "write_layout.txt": "a5edbf4baa26367a"
     }
@@ -4010,94 +4010,94 @@
   "example:red-chain": {
    "first": {
     "code": 0,
-    "echo": "936de02df6c8e535",
+    "echo": "2a77163b8c625d18",
     "entities": {
      "nauvis.fkp": 0,
      "red-chain.fkp": 928
     },
     "files": {
      "nauvis.fkp": "d402b9a312521bc3",
-     "red-chain.fkp": "0d013d0e083de246"
+     "red-chain.fkp": "d94f3c3659837371"
     },
     "reports": {
      "asks.txt": "a2d0c6cff829650c",
-     "cover_power.txt": "985b66c90e49f32b",
+     "cover_power.txt": "1b7bfea1f86a91c7",
      "cover_robots.txt": "c5a67896c167b8da",
      "elaborate.txt": "950b7b6f8eb54b36",
      "floorplan.txt": "16c43ef60e7999c8",
-     "hands.txt": "376c0872cbb05e5b",
-     "judge.txt": "33ebc5303e93cd68",
+     "hands.txt": "ff55ebe96a1b07c2",
+     "judge.txt": "459496c3d701819b",
      "place.txt": "3b20756d70d104a7",
      "read_surface.txt": "99466de20fd1061c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "0634165a76ab57e1",
+     "report_checks.txt": "481c5956a1ea5dc4",
      "report_rates.txt": "6f537f033a938a23",
      "route.txt": "9035804f824afb71",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "722db4ced0d2f93d",
-     "tier.txt": "dd5a893bcfd5a240",
+     "stock.txt": "885a7f310a4dd697",
+     "tier.txt": "3b43632a193ae8ea",
      "write_layout.txt": "20573bbfee633082"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "fa1bca43256be651",
+    "echo": "c67382df0b162ebc",
     "entities": {
      "nauvis.fkp": 0,
      "red-chain.fkp": 928
     },
     "files": {
      "nauvis.fkp": "d402b9a312521bc3",
-     "red-chain.fkp": "0d013d0e083de246"
+     "red-chain.fkp": "d94f3c3659837371"
     },
     "reports": {
      "asks.txt": "a2d0c6cff829650c",
-     "cover_power.txt": "985b66c90e49f32b",
+     "cover_power.txt": "1b7bfea1f86a91c7",
      "cover_robots.txt": "c5a67896c167b8da",
      "elaborate.txt": "950b7b6f8eb54b36",
      "floorplan.txt": "16c43ef60e7999c8",
-     "hands.txt": "376c0872cbb05e5b",
-     "judge.txt": "33ebc5303e93cd68",
+     "hands.txt": "ff55ebe96a1b07c2",
+     "judge.txt": "459496c3d701819b",
      "place.txt": "3b20756d70d104a7",
      "read_surface.txt": "99466de20fd1061c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "0634165a76ab57e1",
+     "report_checks.txt": "481c5956a1ea5dc4",
      "report_rates.txt": "6f537f033a938a23",
      "route.txt": "23b723234b86818c",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "722db4ced0d2f93d",
-     "tier.txt": "dd5a893bcfd5a240",
+     "stock.txt": "885a7f310a4dd697",
+     "tier.txt": "3b43632a193ae8ea",
      "write_layout.txt": "f4c97576922627bd"
     }
    },
    "second": {
     "code": 0,
-    "echo": "0d9e87d6399a734f",
+    "echo": "1b179c82adaa97b1",
     "entities": {
      "nauvis.fkp": 0,
      "red-chain.fkp": 928
     },
     "files": {
      "nauvis.fkp": "d402b9a312521bc3",
-     "red-chain.fkp": "0d013d0e083de246"
+     "red-chain.fkp": "d94f3c3659837371"
     },
     "reports": {
      "asks.txt": "a2d0c6cff829650c",
-     "cover_power.txt": "32987049ca5d4094",
+     "cover_power.txt": "035e64be6f0f8bdd",
      "cover_robots.txt": "cd2725396478066a",
      "elaborate.txt": "950b7b6f8eb54b36",
      "floorplan.txt": "16c43ef60e7999c8",
-     "hands.txt": "61f2402396c9de7a",
-     "judge.txt": "33ebc5303e93cd68",
+     "hands.txt": "ff55ebe96a1b07c2",
+     "judge.txt": "459496c3d701819b",
      "place.txt": "e1d0a9ea9a907b95",
      "read_surface.txt": "99466de20fd1061c",
      "read_terrain.txt": "8ba17dc4f078225a",
-     "report_checks.txt": "0634165a76ab57e1",
+     "report_checks.txt": "481c5956a1ea5dc4",
      "report_rates.txt": "6f537f033a938a23",
-     "route.txt": "5665e0149280d4c5",
+     "route.txt": "47dc8270d45ca57f",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "44df465aaed296f7",
-     "tier.txt": "dd5a893bcfd5a240",
+     "stock.txt": "f967a6e77be165ae",
+     "tier.txt": "9c6a18816336807d",
      "write_layout.txt": "f4c97576922627bd"
     }
    }
@@ -4295,7 +4295,7 @@
   "example:shape": {
    "first": {
     "code": 0,
-    "echo": "e88a5f0b914d210c",
+    "echo": "a16d181959f64fac",
     "entities": {
      "nauvis.fkp": 0,
      "shape.fkp": 70
@@ -4310,7 +4310,7 @@
      "cover_robots.txt": "0b0e21ede32d64a3",
      "elaborate.txt": "5a693c9716307c6a",
      "floorplan.txt": "29fe4fda7b6672dc",
-     "hands.txt": "092a3a47098a6f76",
+     "hands.txt": "7db712166dca5fbc",
      "judge.txt": "03390c95b855b13b",
      "place.txt": "408b69d03053d9a6",
      "read_surface.txt": "45385528bace60a3",
@@ -4319,7 +4319,7 @@
      "report_rates.txt": "419e7a58b723a7c1",
      "route.txt": "cb42246eb7454cc3",
      "size.txt": "c694e12eab2a07f4",
-     "stock.txt": "85ada11b6dbfa71c",
+     "stock.txt": "285845294aa5690a",
      "tier.txt": "2c2352ef60d5929f",
      "write_layout.txt": "9fcef8b5dece48db"
     }
@@ -4580,14 +4580,14 @@
   "example:smelter-array": {
    "first": {
     "code": 0,
-    "echo": "8fcd95cc0816d3c3",
+    "echo": "9f05d5b6d5178bc1",
     "entities": {
      "nauvis.fkp": 0,
      "smelter-array.fkp": 345
     },
     "files": {
      "nauvis.fkp": "58c8f5bbf5409317",
-     "smelter-array.fkp": "343e63866ea6ddf0"
+     "smelter-array.fkp": "1a7253b747d08acc"
     },
     "reports": {
      "asks.txt": "2d2ed270d81cd0c1",
@@ -4595,7 +4595,7 @@
      "cover_robots.txt": "67d41a6aaf3f32d8",
      "elaborate.txt": "44707180dcc217c2",
      "floorplan.txt": "b88ea1b510411fca",
-     "hands.txt": "17614b2260001670",
+     "hands.txt": "0f0ec41043774d1e",
      "judge.txt": "0abe83d3531307ef",
      "place.txt": "09a1dc3683669580",
      "read_surface.txt": "ab1a9386246706fe",
@@ -4604,21 +4604,21 @@
      "report_rates.txt": "2f68f0eab7980d49",
      "route.txt": "57246d787ace1344",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "f7e9f7f721bf2543",
+     "stock.txt": "4205866589571161",
      "tier.txt": "813946ee45f594f8",
      "write_layout.txt": "efeba97a034e44c2"
     }
    },
    "fresh": {
     "code": 0,
-    "echo": "4e28dc0a31e7084b",
+    "echo": "3e7e098087d82dee",
     "entities": {
      "nauvis.fkp": 0,
      "smelter-array.fkp": 345
     },
     "files": {
      "nauvis.fkp": "58c8f5bbf5409317",
-     "smelter-array.fkp": "343e63866ea6ddf0"
+     "smelter-array.fkp": "1a7253b747d08acc"
     },
     "reports": {
      "asks.txt": "2d2ed270d81cd0c1",
@@ -4626,7 +4626,7 @@
      "cover_robots.txt": "67d41a6aaf3f32d8",
      "elaborate.txt": "44707180dcc217c2",
      "floorplan.txt": "b88ea1b510411fca",
-     "hands.txt": "17614b2260001670",
+     "hands.txt": "0f0ec41043774d1e",
      "judge.txt": "0abe83d3531307ef",
      "place.txt": "09a1dc3683669580",
      "read_surface.txt": "ab1a9386246706fe",
@@ -4635,21 +4635,21 @@
      "report_rates.txt": "2f68f0eab7980d49",
      "route.txt": "b19c80b89dd1bc30",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "f7e9f7f721bf2543",
+     "stock.txt": "4205866589571161",
      "tier.txt": "813946ee45f594f8",
      "write_layout.txt": "7e1ab911abf8e997"
     }
    },
    "second": {
     "code": 0,
-    "echo": "241fffa6d03353eb",
+    "echo": "277e0010599d684c",
     "entities": {
      "nauvis.fkp": 0,
      "smelter-array.fkp": 345
     },
     "files": {
      "nauvis.fkp": "58c8f5bbf5409317",
-     "smelter-array.fkp": "343e63866ea6ddf0"
+     "smelter-array.fkp": "1a7253b747d08acc"
     },
     "reports": {
      "asks.txt": "2d2ed270d81cd0c1",
@@ -4657,7 +4657,7 @@
      "cover_robots.txt": "7314a80570471fbd",
      "elaborate.txt": "44707180dcc217c2",
      "floorplan.txt": "b88ea1b510411fca",
-     "hands.txt": "17614b2260001670",
+     "hands.txt": "85a802bf2e4b55b1",
      "judge.txt": "0abe83d3531307ef",
      "place.txt": "91f8f8df40d61239",
      "read_surface.txt": "ab1a9386246706fe",
@@ -4666,7 +4666,7 @@
      "report_rates.txt": "2f68f0eab7980d49",
      "route.txt": "6b1578604d0aa417",
      "size.txt": "4129caf0f0cf3af5",
-     "stock.txt": "fe550083e51275c5",
+     "stock.txt": "84ae6b4cb3d432a5",
      "tier.txt": "813946ee45f594f8",
      "write_layout.txt": "7e1ab911abf8e997"
     }
