@@ -39,10 +39,12 @@ placement whose ``dark`` is not 0.
 - ``<key>.in`` / ``<key>.out``, a belt end: a belt or underground whose tail nothing feeds
   (``.in``, a driver end) or whose head feeds nothing (``.out``, a consumer end); a splitter's
   halves are ``<key>.in.left`` / ``<key>.in.right`` / ``<key>.out.left`` / ``<key>.out.right``
-  (left looking downstream). A belt end is **open** (``feed`` stands something at it) only when
-  no inserter drops on that tail (picks from that head), its net has no holder end of the same
-  role, and the three tiles its feed needs are clear: a belt whose producers are chests is not
-  also fed at its tail.
+  (left looking downstream). **A loose belt end is not an end of the contract** (Rory 12-07: an
+  end is where a net meets a machine, a chest or a module port): ``feed`` never feeds it; a test
+  that wants it names it (``supply(p, "<key>.in", item=...)``, ``sink(p, "<key>.out", cap=...)``).
+  It is listed with ``open=False`` and ``why`` saying so; ``feedable`` says whether a stand-in
+  could stand there (no inserter drops on that tail or picks from that head, its net has no
+  holder end of the same role, its feed tiles are clear).
 - ``<inst>/<port>``, a port end: given the Flat (``place(..., flat=)`` or ``feed(..., flat=)``),
   the belt end at an open port of a top-level sealed module is named by the port's key, the
   netlist's end key (``p.alias`` maps its belt name to it). A fluid port's end has the same
@@ -132,6 +134,9 @@ SPEED = 1000
 POWER = 100_000_000
 #: what a topped-up chest is filled back to, in stacks of its item
 TOP_STACKS = 20
+#: why a loose belt or pipe end is not fed by ``feed`` (Rory 12-07: an end is where a net meets
+#: a machine, a chest or a module port)
+CONTRACT = "not an end of the contract; name it to feed it"
 #: the tick every oracle stands at when it is ready (the boot runs a few ticks first)
 START_TICK = 600
 #: built-in mods besides base
@@ -205,6 +210,7 @@ class End:
     feed_tiles: list = field(default_factory=list)
     open: bool = False                # feed() stands something here
     why: str = ""                     # why an end is not open (not fed), when it is not
+    feedable: bool = True             # a loose belt or pipe end: a stand-in could stand here
     parent: str = ""                  # a pair port's lane: the port's key (its rows' end name)
     spec: list = field(default_factory=list)    # a pair lane's stand-in: standin.feeds' entities
     supply_items: list = field(default_factory=list)   # what a supply puts in (several: a share each)
@@ -612,7 +618,12 @@ rcon.print(helpers.table_to_json(out))
                 e.why = f"its net has a holder {role} end"
             elif any(t in at_tile for t in e.feed_tiles):
                 e.why = "the tiles its feed needs are taken"
-            e.open = not e.why
+            # Rory 12-07: a loose belt or pipe end is not an end of the contract: fed only
+            # when a test names it (supply / sink), or as a port given the Flat
+            e.feedable = not e.why
+            if not e.why:
+                e.why = CONTRACT
+            e.open = False
             ends[e.name] = e
         # open pipe ends: a pipe's connection with nothing on its far tile
         for k, c in enumerate(fluid.get("open") or []):
@@ -640,7 +651,12 @@ rcon.print(helpers.table_to_json(out))
                          "its net has no machine to say which way it runs")
             elif not fl:
                 e.why = "no fluid known for its net"
-            e.open = not e.why
+            # Rory 12-07: a loose belt or pipe end is not an end of the contract: fed only
+            # when a test names it (supply / sink), or as a port given the Flat
+            e.feedable = not e.why
+            if not e.why:
+                e.why = CONTRACT
+            e.open = False
             ends[e.name] = e
         p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
         if p.flat is not None:
@@ -700,15 +716,14 @@ rcon.print(helpers.table_to_json(out))
             ends.pop(e.name, None)
             p.alias[e.name] = key
             e.name, e.kind = key, "port"
+            e.open, e.why = True, ""
             e.items = sorted(set(p.flat.ports[key].all_items)) if key in p.flat.ports else e.items
             ends[key] = e
         # with the Flat the design's ends are its ports and its holders: a belt end inside the
         # layout that is no port (an unused splitter half, a stub) is listed, never fed
         for e in ends.values():
-            if e.kind == "belt" and e.open:
-                e.open, e.why = False, "a belt end inside the layout, at no port of the Flat"
-            if e.kind == "fluid" and e.open and e.name not in p.flat.ports:
-                e.open, e.why = False, "a pipe end inside the layout, at no port of the Flat"
+            if e.kind in ("belt", "fluid") and e.name not in p.flat.ports and e.why == CONTRACT:
+                e.why = CONTRACT + " (it is at no port of the Flat)"
         p.ends = dict(sorted(ends.items(), key=lambda kv: fkpmod.natural_key(kv[0])))
 
     def _pair_ends(self, p, key, xs, byfirst, ends):
@@ -899,6 +914,9 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         else:
             e.mode, e.figure = "cap", float(cap)
             e.item = item or (self._expected(p, e) or [None])[0]
+            if e.item is None and e.kind != "fluid":
+                raise OracleError(f"{end}: a capped sink pads its chest with its item, and none "
+                                  "is known: supply its drivers first, or pass item=")
             # room for a few chunks' worth above a pad of the item, so a consumer the route
             # over-serves fills its buffer within the warm-up, not within the window
             room = math.ceil(e.figure * self.chunk / 60.0) + 2
@@ -951,6 +969,11 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         for d in p.ends.values():
             if "driver" in d.roles and d.nets & e.nets:
                 got |= set(d.items) | ({d.item} if d.item else set())
+                if d.kind == "machine" and not d.items:
+                    recipe = self.inspect(p, d.name).get("recipe")
+                    if recipe:
+                        rec = json.loads(self._lua(_lua_recipe(recipe)))
+                        got |= {name for name, _a in rec["products"]}
                 if d.kind == "chest" and not d.items:
                     it = self._requested(d)
                     if it:
@@ -991,9 +1014,10 @@ rcon.print(l.loader_container == c and 'ok' or 'loose')
         for e in p.ends.values():
             if e.open and "consumer" in e.roles:
                 ask = _ask(asks, e, None)
-                if ask is None and e.kind != "machine" and not (e.item or self._expected(p, e)):
-                    e.open, e.why = False, ("intermittent, and no item known to prove its "
-                                            "connection with")
+                if e.kind != "machine" and not (e.item or self._expected(p, e)) and                         not (ask is not None and math.isinf(ask)):
+                    e.open, e.why = False, ("no item known for its sink (its pad or its "
+                                            "connection check): supply its drivers first, or "
+                                            "sink it by name with item=")
                     continue
                 self.sink(p, e.name, cap=ask, intermittent=ask is None)
         for e in p.ends.values():
@@ -1126,8 +1150,13 @@ rcon.print(helpers.table_to_json(out))
         items entering it each tick) into an arithmetic combinator that adds its own output back
         (a counter), stood beside it with its power; the counters are read at the window's two
         ends. -> {key: {item: items/s}}. Per tile, not per lane (the game's pulse has no lane).
+        Exact on a belt that does not stop (a free-flowing or steadily drained line: 15.000 and
+        6.000 on every tile); on a belt that backs up and resumes the pulse counts more than
+        passes (2.1.26, the 8to8 trunk: 6.93 on a tile after one reading 5.58), so there it is
+        not a flow.
         The combinator's one-tick delay shifts the window one tick earlier, the same at both
-        ends. The counters stay for later calls; the game advances (``advance``) meanwhile.
+        ends. New counters run 2 ticks before the window: wired to a belt that holds items, a
+        counter counts them once at its first tick. The counters stay for later calls; the game advances (``advance``) meanwhile.
         ``strict=False``: a tile with no room for its counter within 3 tiles reads None instead
         of raising."""
         ticks = int(ticks)
@@ -1156,6 +1185,9 @@ rcon.print(helpers.table_to_json(out))
                 raise OracleError(f"{p.name}: counters without power: {got.get('darks')}")
             if hasattr(p, "_tiles"):
                 del p._tiles
+            # a counter wired to a belt that already holds items counts them once at its first
+            # tick (2.1.26: a full yellow tile, 8 items): let that pass before the window
+            self.advance(2)
 
         live = [k for k in keys if counters.get(k)]
 

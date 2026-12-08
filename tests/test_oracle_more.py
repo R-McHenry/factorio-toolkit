@@ -11,7 +11,7 @@ import unittest
 
 from fkcore import oracle
 from tests.test_oracle import (HAVE_GAME, LUBET, MULTIT, PAIRT, PRODT, belt_line, gear_cell,
-                               inserter_line, sealed_build)
+                               inserter_line, sealed_build, two_arms)
 
 
 @unittest.skipUnless(HAVE_GAME, "no Factorio binary")
@@ -30,7 +30,7 @@ class More(unittest.TestCase):
         """The same on a fast belt: 30/s."""
         o = self.o
         p = o.place(belt_line(name="fast-transport-belt"), at=(0, 128))
-        o.feed(p, items="iron-plate")
+        o.supply(p, "~iron/b0.in", item="iron-plate")
         o.sink(p, "~iron/b9.out", cap=math.inf)
         rows = o.measure(p, 3600, warm=600)
         got = {r.end: r.got for r in rows}
@@ -84,7 +84,7 @@ class More(unittest.TestCase):
         at 15/s."""
         o = self.o
         p = o.place(belt_line(n=40), at=(256, 0))
-        o.feed(p, items="iron-plate")
+        o.supply(p, "~iron/b0.in", item="iron-plate")
         o.sink(p, "~iron/b39.out", cap=math.inf)
         m = o.measure(p, 600, warm="settle")
         self.assertTrue(m.settled)
@@ -94,17 +94,25 @@ class More(unittest.TestCase):
         self.assertEqual((m.windows, m.settled), (1, False))
 
     def test_feed_skips_ends_it_cannot_feed(self):
-        """An end with no item to know is not fed and does not stop feed: a belt line with no
-        item named leaves its tail ``open=False`` with a reason. asks rows may be dicts with a
-        ``rate`` key, and None means intermittent at a consumer."""
+        """An end with no item to know is not fed and does not stop feed: a chest an arm picks
+        from, with no item= and no request, is left ``open=False`` with a reason. asks rows may
+        be dicts with a ``rate`` key, and None means intermittent at a consumer."""
         o = self.o
-        p = o.place(belt_line(), at=(256, 64))
-        self.assertEqual(o.feed(p, asks={"~iron/b9.out": {"rate": None}}), {})
-        tail = p.ends["~iron/b0.in"]
-        self.assertEqual((tail.open, tail.why[:15]), (False, "no item known t"))
-        q = o.place(belt_line(), at=(256, 72))
-        modes = o.feed(q, items="iron-plate", asks={"~iron/b9.out": {"rate": 6}})
-        self.assertEqual(modes["~iron/b9.out"], "cap 6/s")
+        lay = inserter_line("fast-inserter")
+        del lay.entities["src/c0"].attrs["item"]
+        p = o.place(lay, at=(256, 64))
+        self.assertEqual(o.feed(p), {})
+        src = p.ends["src/c0"]
+        self.assertEqual((src.open, src.why[:15]), (False, "no item known t"))
+        q = o.place(two_arms(), at=(256, 72))
+        for tail in ("~a/b0_0.in", "~a/b4_0.in"):
+            o.supply(q, tail, item="iron-plate")
+        modes = o.feed(q, asks={"dst/c0": {"rate": None}})
+        self.assertEqual(modes["dst/c0"], "intermittent")
+        r = o.place(two_arms(), at=(256, 84))
+        for tail in ("~a/b0_0.in", "~a/b4_0.in"):
+            o.supply(r, tail, item="iron-plate")
+        self.assertEqual(o.feed(r, asks={"dst/c0": {"rate": 6}})["dst/c0"], "cap 6/s")
 
     def test_pair_port(self):
         """A pair port (an item per lane): a lane end each (``pairt/pin.left``, ``.right``), a
@@ -140,15 +148,18 @@ class More(unittest.TestCase):
     def test_pipe_ends_and_pipe_fed_machine(self):
         """Without the Flat: a pipe joined on one side only ends on the other (``<key>.<side>``),
         and a machine joined to pipes is a holder end by its fluid boxes (input: consumer,
-        output: driver). LubeT's pipe ends are found and fed, its plant measured: 8/s through at
-        a rate of 8. With the Flat the out port's pipe end is the port (``p.alias``)."""
+        output: driver). LubeT's pipe ends are found, named and fed (a loose pipe end is no end
+        of the contract: feed leaves it), its plant measured: 8/s through at a rate of 8. With
+        the Flat the out port's pipe end is the port (``p.alias``)."""
         o = self.o
         flat, lay = sealed_build("lubet", LUBET)
         p = o.place(lay, at=(384, 0))
         self.assertEqual(p.ends["lubet/c/m0"].roles, {"driver", "consumer"})
-        opened = {k: e.role for k, e in p.ends.items() if e.open}
-        self.assertEqual(opened, {"~lubet/h/p4.s": "driver", "~lubet/l/p0.e": "consumer"})
-        o.feed(p, asks={"~lubet/l/p0.e": 8})
+        loose = {k: e.role for k, e in p.ends.items() if e.kind == "fluid" and e.feedable}
+        self.assertEqual(loose, {"~lubet/h/p4.s": "driver", "~lubet/l/p0.e": "consumer"})
+        self.assertEqual(o.feed(p), {})
+        o.supply(p, "~lubet/h/p4.s")
+        o.sink(p, "~lubet/l/p0.e", cap=8)
         rows = o.measure(p, 3600, warm="settle")
         got = {(r.end, r.item): r.got for r in rows}
         self.assertAlmostEqual(got[("~lubet/l/p0.e", "lubricant")], 8.0, places=4)

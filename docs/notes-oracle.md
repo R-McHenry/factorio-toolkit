@@ -244,6 +244,66 @@ the settle rule (window, tolerance, limit) is part of the test and is recorded.
     itself is left as it is; `balancer_game.py` untouched.
 - `inspect` now also gives a machine's `holds` (its inventories but the modules').
 
+## Contract changes and the judge against the game (ninth round, 12-08)
+
+- **Loose belt and pipe ends are not ends of the contract** (Rory 12-07: an end is where a net
+  meets a machine, a chest or a module port). `feed` never feeds them, with or without the
+  Flat; they are listed with `open=False`, `why = "not an end of the contract; name it to feed
+  it"` (`oracle.CONTRACT`), and `feedable` saying whether a stand-in could stand there; a test
+  feeds one by naming it (`supply(p, "<key>.in", item=...)`, `sink(p, "<key>.out", cap=...)`).
+  Ports (belt, pair, fluid) given the Flat are ends as before.
+- **The force is outside the contract** (Rory 12-07): the player gives the toolkit its hands;
+  every Measurement still records what the oracle ran with.
+- A capped sink pads its chest with its item; with no item known it now raises (by name) or is
+  skipped by `feed` with a reason, instead of padding nothing and so holding a whole stack (a
+  two-arm chest capped at 4/s read 5.35 that way). A machine driver's products count as the
+  item its consumers expect.
+- **Tests split** (fbdcb3c): `tests/test_oracle.py` the core contract, 12 tests, about 28 s,
+  marked `SPEC O1`..`O5` and `C3`, with an O3 test that the oracle's tools send no Lua;
+  `tests/test_oracle_more.py` the rest, 10 tests, about 30 s.
+- `tools/hourglass_live.py` is main's again (the router branch edits it); the oracle rewrite is
+  `tools/hourglass_live_oracle.py`.
+- `o.flow`: new counters run 2 ticks before the window (a counter wired to a full tile counted
+  its 8 items once: a 60 s window read 15.133 for 15); `strict=False` reads None where a counter
+  has no room.
+
+### tools/judge_vs_oracle.py (SPEC C5)
+
+The offline judge (`fkcore.routed.solve`, the throughput model on the lane graph) against the
+game, both fed the same way (stated drivers metered, consumers capped), the game settled.
+
+A per-tile comparison was tried first and dropped: on a many-to-many net many flow solutions give
+the same end figures, so the judge's and the game's per-tile flows may differ while every end
+agrees (the lead's point). Worse, on the 8to8 control the game's per-tile counts are not
+consistent along a plain chain (b17 5.58, b18 6.93, b19 4.78, while all 6.4/s enters the trunk):
+the belt's pulse reading counts more than what passes once a belt backs up and resumes, so a
+pulse count on a stop-and-go belt is not a flow (on a free-flowing or steadily capped belt it is
+exact: 15.000 and 6.000 on every tile of a line). `flow` is documented as exact only where the
+belt does not stop; per-tile output stays behind `--tiles` as not determined.
+
+What the tool reports now: the ends first (judge against game, both roles); if they agree,
+`all ends agree` and nothing else. For each end that differs, only determined elements: its own
+arm(s) (the judge's moved rate, the game's status and hand), the lane each arm serves as far as
+it runs without a branch (the judge's flow into it; the game's items held on it at the window's
+end, a snapshot), whether it is a dead end, and the other arms on that lane (judge rate, game
+status, what they pick from and drop on). 60 s windows, settled:
+
+| Entry | Ends differing | What it points at |
+|---|---|---|
+| hourglass-8to8 (control) | 0 of 16 | `all ends agree` |
+| hourglass-16to16 (branch layout) | c14 1.300, c15 0.000, p1 0.300, p2 1.000 (judge 1.4 each) | p1's arm `~plates/li1` waits for space; its drop lane is the **R lane of `~plates/b6..b54`, a dead end that leaves only by arms**; the judge sends 1.4/s into it and credits every consumer arm 0.7/s from it; the game's lane holds 161 items (full, 4 a tile) while those arms wait for source items. p2's L lane, the same pattern from the other side. |
+| hourglass-16to16 (`candidates/main-m2m.fkp`) | p4 0.950, p9 0.900 (judge 1.4, 0.5) | both arms wait for space; p4's L lane of `b22..s1` (judge 7.0/s into 3 tiles, game full), p9's R lane of `b4..s2` (17 tiles, game full) |
+| hourglass-24to24 | c0 1.900, c23 1.167, p9 1.550, p10 1.533 (judge 2.0) | c0's arm takes only from the R lane of `b16..b64` (the judge credits L 0, R 2.0); p9's drop lane R of `s11..s8` full |
+| hourglass-32to16 | c0 2.900 (judge 4.0), c15 4.000 (judge 3.75), p6 1.717, p7 1.567, p9 2.000 (judge 1.75) | c0's two arms on lanes the judge fills at 3.75 and 1.5 that hold 4 and 0 items in the game |
+
+The 16to16 reading is the corpus agent's hand-found fault (p0-p2 drop on a lane whose only exits
+are consumer arms; p1 waiting for space), found mechanically. The chain the tool names runs
+past `b27` to `b54` because the lane runs on without a branch that far; the tool does not cut
+it at the consumers' columns.
+
+Not done: ends of port designs (bays, chains) are not judged here (the judge's port rows are
+`tools/corpus.py`'s `port_rows`; this tool uses `routed.solve` and finds no node for a port).
+
 ## End names (B18)
 
 | End | Name | Role |
