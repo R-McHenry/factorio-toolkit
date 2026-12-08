@@ -157,8 +157,10 @@ __all__ = ["ROUTER", "Store", "store_dir", "entry_path", "module_name", "old_mat
 #: 5.0-w16.23 (review, balancers; w16.15 on its side branch): a ``balance`` net lays no splitter
 #: (``NetJob.even``); a tail cut off a leaf never leaves it pointing into its own tree
 #: (``route._cut_feeds_own``); a refused leg is searched again from each start with its own tile
-#: shut (``_leg_clear``)
-ROUTER = "5.0-w16.23"
+#: shut (``_leg_clear``); 5.0-w16.24 (test round 1, hand options): the negotiation compares what
+#: a net leaves short by the machines short and then what they lack in items/s (``route._lack``),
+#: not the count alone
+ROUTER = "5.0-w16.24"
 
 
 def store_dir(out):

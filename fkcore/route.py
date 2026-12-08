@@ -1188,6 +1188,19 @@ def _end_options(cat, net, key, side, rect=None, *, ctx):
     return opts, rates, weighted, flow
 
 
+def _lack(job):
+    """What net ``job``'s last search left short, as the negotiation compares it
+    (``unitroute.negotiate``'s ``short_of``): the machines short first, then what they lack
+    in items/s (``job.gap``, ``lanejob.lacks``), in one number: the count plus gap / (1 + gap),
+    which stays under the next count. A route that leaves as many machines short as another
+    but with less between them is not the better one for its fewer carriers (PLAN-ROUTER step
+    5: rate is the goal; the test stage's round 1: with the landfill net's one long hand
+    priced, the stone net's 30/s machine lost a fast hand, 27.5 -> 25.0/s, to a route of
+    fewer belts that left the same two ends short)."""
+    gap = max(0.0, float(getattr(job, "gap", 0.0) or 0.0))
+    return len(job.short) + gap / (1.0 + gap)
+
+
 def _far_now(opts, rates, ask):
     """Is the machine end one a long hand alone serves (``lanesearch.Tap.far_now``): one long
     hand is an option of its, and it carries the ask."""
@@ -1601,6 +1614,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
     from . import lanesearch as ls
     from . import pairs as pairsmod
     job.short = []
+    job.gap = 0.0           # what the ends ``short`` names lack, items/s (``_lack``)
     job.notes = []
     job.ride = None
     job.apart = None        # ``lanejob.thru_of``: the through belt kept on a lane of its own
@@ -1644,6 +1658,7 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
         return None, got
     lj = v.job
     notes = []
+    job.gap = lanejob.lacks(v, res)[1]
     for me, tree in sorted(res.trees.items() if res is not None else ()):
         # the machines left short of hands (``_sink_short``)
         job.short += [lj.goals[k].name if isinstance(k, int) else k for k in tree.short]
@@ -4929,6 +4944,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                                   soft=soft, ctx=ctx)
         if job is not js[net]:
             js[net].short, js[net].notes = job.short, job.notes
+            js[net].gap = getattr(job, "gap", 0.0)
         if got is None:
             return None, why, None
         rode = [hands[p] for p in getattr(job, "rode", ()) if p in hands]
@@ -5136,7 +5152,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                 # the same net on the same ground at the same prices: the search's answer
                 # again (review, empirical[5]: the rounds, settle, tighten and the tries put
                 # back ask it again), as a new route of the same carriers
-                _parts, got, why, ride, job.short, job.notes = found[key]
+                _parts, got, why, ride, job.short, job.notes, job.gap = found[key]
                 job.short, job.notes = list(job.short), list(job.notes)
                 got = list(got) if got is not None else None
                 ride = _ride_copy(ride)
@@ -5147,11 +5163,11 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                     got = _serving_only(flat, cat, job, on, got)
                 if key is not None:
                     found[key] = (getattr(on, "parts", None), got, why, _ride_copy(ride),
-                                  list(job.short), list(job.notes))
+                                  list(job.short), list(job.notes), getattr(job, "gap", 0.0))
             if got is not None:
                 # what this search left the net short of, for the route that is kept: a
                 # later search of the net (one the negotiation does not keep) writes over it
-                said[id(got)] = (got, job.short, job.notes)
+                said[id(got)] = (got, job.short, job.notes, getattr(job, "gap", 0.0))
             return got, why, ride
 
         def can_ride(net, on):
@@ -5174,12 +5190,12 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             # (a net searched with belt legs beside its hands, ``Delta.legs``, can move)
             stuck=lambda n: stuck(n) and not (n in cxs and cxs[n].delta is not None
                                               and cxs[n].delta.legs),
-            short_of=lambda n: len(js[n].short),
+            short_of=lambda n: _lack(js[n]),
             can_ride=can_ride if not alone and any(shares(n) for n in plain) else None,
             clean=clean if not alone else None)
         for n, laid in state.routes.items():
             if id(laid) in said:
-                _got, js[n].short, js[n].notes = said[id(laid)]
+                _got, js[n].short, js[n].notes, js[n].gap = said[id(laid)]
         return state
 
     # -- the finish, W13: the ladder (``fkcore.ladder.climb``), per unit, after its nets are laid --
@@ -5259,7 +5275,7 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
 
         def snap():
             return (ents, dict(added), dict(how), dict(failed),
-                    {n: (js[n].short, js[n].notes) for n in mine},
+                    {n: (js[n].short, js[n].notes, getattr(js[n], "gap", 0.0)) for n in mine},
                     (dict(riders.rides), dict(riders.orig),
                      {k: dict(v) for k, v in riders.by.items()}))
 
@@ -5269,8 +5285,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
             for d, old in ((added, was[1]), (how, was[2]), (failed, was[3])):
                 d.clear()
                 d.update(old)
-            for n, (short_, notes_) in was[4].items():
-                js[n].short, js[n].notes = short_, notes_
+            for n, (short_, notes_, gap_) in was[4].items():
+                js[n].short, js[n].notes, js[n].gap = short_, notes_, gap_
             riders.rides, riders.orig = dict(was[5][0]), dict(was[5][1])
             riders.by = {k: dict(v) for k, v in was[5][2].items()}
 
