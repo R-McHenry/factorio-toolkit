@@ -13,7 +13,12 @@ networks the design keeps apart become one. The wire pass puts the design's wire
 - it adds the design's wires that the game lacks between two built design entities, and cuts the
   ones the game has between two design entities that the design lacks. A wire with an end outside
   the design (a ``Literal``'s neighbour, the world's own furniture, a pole left up as scaffolding)
-  is left alone, and so is a ghost: the paste wires its ghosts itself.
+  is left alone. A wire with a ghost end is never cut, but one the design has is laid on the ghost
+  (5.0.11, exp10 finding 17): a ghost keeps its wires when robots build it, so the wire comes with
+  the build. The paste's blueprint carries the wires between the rows it pastes; the pass lays
+  those to an entity that already stands, or to a ghost an earlier paste left. A wire with an end
+  that is not in the game at all (no entity, no ghost) waits (``Pass.waiting``), and the line says
+  so.
 
 A copper wire is cut only once the design's own wires carry its job (4.0.15). A paste that adds
 poles moves the design's wiring through them, and the old direct wire between two standing poles
@@ -54,7 +59,10 @@ class Pass:
     added: int = 0
     cut: int = 0
     refused: int = 0                  # the game would not make or cut it (out of reach)
-    waiting: int = 0                  # an end is not built yet (a ghost): the next pass
+    waiting: int = 0                  # an end is not in the game (no entity, no ghost): later
+    ghosts: int = 0                   # of ``added``, laid on a ghost: robots build it wired
+    want: int = 0                     # the design's wires with an end in the area
+    had: int = 0                      # of them, in the game before the pass (on ghosts too)
     held: int = 0                     # copper kept until the design's path between its ends stands
     hand: list = field(default_factory=list)   # the circuit wires cut, a line each
     error: str | None = None
@@ -63,15 +71,32 @@ class Pass:
         """The report's count line, or None when nothing changed."""
         if self.error:
             return f"wires: not matched ({self.error})"
-        if not (self.added or self.cut or self.refused or self.held):
+        if not (self.added or self.cut or self.refused or self.held or self.waiting):
             return None
-        text = f"wires: {self.added} added, {self.cut} cut"
+        text = f"wires: {self.added} added"
+        if self.ghosts:
+            text += f" ({self.ghosts} on ghosts: robots build them wired)"
+        text += f", {self.cut} cut"
+        if self.waiting:
+            text += (f", {self.waiting} wait for an end that is not in the game yet (`fk wait "
+                     f"built` or the next paste lays them)")
         if self.refused:
             text += f", {self.refused} the game refused (out of reach)"
         if self.held:
             text += (f", {self.held} copper kept until the design's poles between their ends "
                      f"are built")
         return text
+
+    def summary(self):
+        """The line a paste's report always has when the design has wires in its area (5.0.11:
+        a sim paste that laid none said nothing): how many the design has, how many stood (the
+        blueprint lays those between pasted rows), and what the pass did; None when the design
+        has none there and nothing changed."""
+        line = self.line()
+        if self.error or not self.want:
+            return line
+        head = f"wires: {self.want} in the design here, {self.had} in the game after the paste"
+        return head + ("; " + line[len("wires: "):] if line else ", none to add or cut")
 
 
 def _end(name, x, y, c):
@@ -96,11 +121,16 @@ def design_wires(rows, s, cat, poles=None):
     return out
 
 
-def world_wires(data):
-    """{wire} from ``lua_read``'s file (each wire is read from both ends, and kept once)."""
+def world_wires(data, ghosts=None):
+    """{wire} from ``lua_read``'s file (each wire is read from both ends, and kept once). A ghost
+    end is named as its ghost's entity; ``ghosts`` (a set) gets the wires with a ghost end."""
     out = set()
-    for an, ax, ay, ac, bn, bx, by, bc in data.get("w") or ():
-        out.add(_wire(_end(an, ax, ay, ac), _end(bn, bx, by, bc)))
+    for got in data.get("w") or ():
+        an, ax, ay, ac, bn, bx, by, bc = got[:8]
+        w = _wire(_end(an, ax, ay, ac), _end(bn, bx, by, bc))
+        out.add(w)
+        if ghosts is not None and len(got) > 8 and got[8]:
+            ghosts.add(w)
     return out
 
 
@@ -159,22 +189,26 @@ def hold(cut, want, built):
 
 def lua_read(surface, area, tag):
     """Lua that writes ``fk5/<tag>.json``: every wire a player could see (origin player) of the
-    built entities in ``area``, [name, x, y, connector, other's name, x, y, connector]."""
+    entities and ghosts in ``area``, [name, x, y, connector, other's name, x, y, connector, 1 when
+    an end is a ghost else 0]; a ghost is named as the entity it stands for (5.0.11)."""
     return f"""
 local s = game.get_surface({link._q(surface)})
 if not s then rcon.print('no surface') return end
 local P = defines.wire_origin.player
+local G = 'entity-ghost'
+local function nm(e) if e.type == G then return e.ghost_name end return e.name end
 local out = {{}}
 for _, e in pairs(s.find_entities_filtered{{area = {link._area(area)}}}) do
-  if e.valid and e.type ~= 'entity-ghost' then
+  if e.valid then
     local ok, cs = pcall(e.get_wire_connectors, false)
     if ok and cs then
       for id, c in pairs(cs) do
         for _, w in pairs(c.connections) do
           local t = w.target.owner
-          if w.origin == P and t.valid and t.type ~= 'entity-ghost' then
-            out[#out + 1] = {{e.name, e.position.x, e.position.y, id, t.name, t.position.x,
-              t.position.y, w.target.wire_connector_id}}
+          if w.origin == P and t.valid then
+            out[#out + 1] = {{nm(e), e.position.x, e.position.y, id, nm(t), t.position.x,
+              t.position.y, w.target.wire_connector_id,
+              (e.type == G or t.type == G) and 1 or 0}}
           end
         end
       end
@@ -188,31 +222,38 @@ rcon.print(#out)
 
 def lua_edit(surface, ops):
     """Lua that adds or cuts wires: ``ops`` [[\"add\"|\"cut\", name, x, y, connector, name, x, y,
-    connector]], each end a built entity found by name and position. Replies JSON [1 done, 0
-    refused, -1 an end not built] per op."""
+    connector]], each end a built entity found by name and position; an add takes a ghost of that
+    name when nothing is built there (5.0.11). Replies JSON [1 done, 2 added with a ghost end, 0
+    refused, -1 an end not in the game] per op."""
     data = json.dumps(ops, separators=(",", ":"))
     return f"""
 local s = game.get_surface({link._q(surface)})
 local P = defines.wire_origin.player
-local function find(n, x, y)
+local function find(n, x, y, ghost)
   for _, e in pairs(s.find_entities_filtered{{name = n, position = {{x, y}}}}) do
-    if e.valid then return e end
+    if e.valid then return e, false end
+  end
+  if ghost then
+    for _, e in pairs(s.find_entities_filtered{{ghost_name = n, position = {{x, y}}}}) do
+      if e.valid then return e, true end
+    end
   end
 end
 local out = {{}}
 for i, o in ipairs(helpers.json_to_table({link._q(data)})) do
-  local a, b = find(o[2], o[3], o[4]), find(o[6], o[7], o[8])
+  local add = o[1] == 'add'
+  local a, ga = find(o[2], o[3], o[4], add)
+  local b, gb = find(o[6], o[7], o[8], add)
   local r = -1
   if a and b then
     r = 0
-    local add = o[1] == 'add'
     local ok, done = pcall(function()
       local ca, cb = a.get_wire_connector(o[5], add), b.get_wire_connector(o[9], add)
       if not ca or not cb then return false end
       if add then return ca.is_connected_to(cb) or ca.connect_to(cb, true, P) end
       return ca.disconnect_from(cb, P)
     end)
-    if ok and done then r = 1 end
+    if ok and done then r = (ga or gb) and 2 or 1 end
   end
   out[i] = r
 end
@@ -220,11 +261,11 @@ rcon.print(helpers.table_to_json(out))
 """
 
 
-def read(r, surface, area, tag="wires"):
-    """The game's wires in ``area`` ({wire})."""
+def read(r, surface, area, tag="wires", ghosts=None):
+    """The game's wires in ``area`` ({wire}); ``ghosts`` (a set) gets those with a ghost end."""
     tag = f"{tag}-{os.getpid()}"
     return world_wires(link.read_output(r, lua_read(surface, area, tag), tag, "wires",
-                                        keep=False))
+                                        keep=False), ghosts)
 
 
 def _say(w):
@@ -249,10 +290,16 @@ def run(r, s, cat, area, poles=None, tag="wires"):
         poles = design_poles(s, cat)
     rows, edges = poles
     try:
-        have = read(r, s.name, area, tag)
+        ghostly = set()
+        have = read(r, s.name, area, tag, ghostly)
         want = design_wires(rows, s, cat, edges)
         ends = {(row["name"], round(float(row["x"]), 3), round(float(row["y"]), 3)) for row in rows}
         add, cut = plan(want, have, ends, area)
+        mine = {w for w in want if _inside(w[0], area) or _inside(w[1], area)}
+        rep.want, rep.had = len(mine), len(mine & have)
+        # a wire with a ghost end is never cut, and never stands for a path of built wires
+        cut = [w for w in cut if w not in ghostly]
+        have = have - ghostly
 
         def send(ops):
             got = []
@@ -266,7 +313,7 @@ def run(r, s, cat, area, poles=None, tag="wires"):
         # the adds first: a cut waits on the design wires that stand, these among them
         ops = [["add", *a, *b] for a, b in add]
         got = send(ops)
-        built = (have & want) | {w for w, res in zip(add, got) if res == 1}
+        built = (have & want) | {w for w, res in zip(add, got) if res == 1}      # not ghosts
         cut, held = hold(cut, want, built)
         rep.held = len(held)
         cuts = [["cut", *a, *b] for a, b in cut]
@@ -283,6 +330,7 @@ def run(r, s, cat, area, poles=None, tag="wires"):
             rep.refused += 1
         elif op[0] == "add":
             rep.added += 1
+            rep.ghosts += res == 2
         else:
             rep.cut += 1
             if w[0][3] not in codec.COPPER:

@@ -40,6 +40,11 @@ Checks it can run on its own (each starts a server, checks, stops it):
                                             hand holds the old recipe's item (forced by test
                                             setup in the ticks before the paste): the inserter
                                             is re-laid by robots and the machine runs
+    python tools/laptop_server.py ghostwires
+                                            5.0.11: a layout's circuit wires pasted the way
+                                            fk sim paste pastes a .fkp: robots build the
+                                            combinators and chests wired, one end standing
+                                            before the paste; before the fix, none wired
     python tools/laptop_server.py capital SAVE.zip
                                             2.0.69: the working capital on a played map, two
                                             reads 30 game seconds apart
@@ -1029,6 +1034,132 @@ rcon.print(helpers.table_to_json(o))"""
           and not final.settings and verdicts.get("ok") == len(v2.entities))
     print("settings, upgrades and wires with robots:", "OK" if ok else "NOT as designed")
     return 0 if ok else 1
+
+
+#: 5.0.11 (exp10 finding 17): two combinators and two chests with red and green wires, as a stage
+#: file a sim play pastes; k1 is also built by test setup before the paste (an end that stands)
+GHOST_WIRES = """\
+fkp 1 factory gw
+size 10x3
+e c/d0 decider-combinator 0.5,1
+e c/a0 arithmetic-combinator 2.5,1
+e k/k0 wooden-chest 4.5,0.5
+e k/k1 wooden-chest 6.5,0.5
+wire gw_sum red
+wire gw_net green
+w gw_sum red c/d0.out c/a0.in
+w gw_sum red c/d0.out k/k0
+w gw_net green c/d0.in k/k1
+"""
+_GW_READ = """
+local s = game.get_surface('lab')
+local o = {}
+for _, e in pairs(s.find_entities_filtered{area = AREA}) do
+  if e.type ~= 'entity-ghost' and (e.type == 'decider-combinator' or e.type == 'arithmetic-combinator'
+      or e.name == 'wooden-chest') then
+    local n = 0
+    for _, c in pairs(e.get_wire_connectors(false)) do n = n + c.connection_count end
+    o[#o + 1] = e.name .. '@' .. e.position.x .. '=' .. n
+  end
+end
+table.sort(o)
+rcon.print(table.concat(o, ' '))"""
+
+
+def check_ghost_wires():
+    """5.0.11 (exp10 finding 17) with robots: a layout of two combinators and two chests with three
+    circuit wires is pasted the way ``fk sim paste`` pastes a .fkp (``Sim._rows``, then
+    ``apply.paste_at``), robots build it, and the wire connectors are read. Before: the layout's
+    ``w`` records were not passed on (as 5.0.10 did), so the blueprint had no wires and nothing
+    laid any. After: the blueprint carries the wires between the pasted rows, and the wire pass
+    lays the one to the chest that already stood on its ghost; robots build every one wired, and
+    a wire pass after them (as ``fk wait built`` runs it) has nothing to do."""
+    import tempfile
+    from fkcore import apply as applymod, wires as wiresmod
+    from fkcore.catalog import Catalog
+    from fkcore.sim import Sim
+    cat = Catalog.load()
+    path = os.path.join(tempfile.mkdtemp(prefix="fkgw-"), "gw.fkp")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(GHOST_WIRES)
+    got, records = Sim._rows(None, path, cat)
+    stock = ("local st = game.get_surface('lab').find_entities_filtered{name = 'storage-chest'}[1] "
+             "for _, n in pairs({'decider-combinator', 'arithmetic-combinator'}) do "
+             "st.insert{name = n, count = 10} end rcon.print('ok')")
+    results = {}
+    with LaptopServer("ghostwires", scenario="fk-play") as srv:
+        with srv.rcon() as r:
+            r.lua(link.lua_generate_area("lab", "lab", (-64, -64, 64, 64)))
+            print("base:", r.lua(_ROBOT_BASE).strip(), r.lua(stock).strip())
+            # the third: a blueprint without wires, and the wire pass after the paste lays the
+            # design's wires on the ghosts by Lua (as for a wire to what another paste or plot
+            # placed, which a paste's blueprint can't carry). Every leg is inside the
+            # roboport's reach (x -67..43).
+            owns = {}
+            for label, x0, wires in (("before (5.0.10: no w records)", 10, ()),
+                                     ("after", 25, records),
+                                     ("the wire pass on ghosts", -40, "pass")):
+                rows = [dict(row, x=float(row["x"]) + x0, y=float(row["y"]) + 20,
+                             src=f"gw{x0}/{row['src']}") for row in got]
+                k1 = next(row for row in rows if row["src"].endswith("k/k1"))
+                r.lua(f"game.get_surface('lab').create_entity{{name = 'wooden-chest', "
+                      f"position = {{{k1['x']}, {k1['y']}}}, force = 'lab'}} rcon.print('ok')")
+                x, y, x1, y1 = applymod.scope_area(rows, cat, margin=0)
+                area = (x - 1, y - 1, x1 + 1, y1 + 1)
+                rep, owns[x0] = applymod.paste_at(r, "lab", f"gw{x0}", rows, cat, area,
+                                                  force="lab", tag=f"gw{x0}",
+                                                  wires=() if wires == "pass" else wires)
+                print(f"{label}: paste: {rep.pasted} ghosts; {rep.wires.summary()}")
+                laid = None
+                if wires == "pass":
+                    laid = wiresmod.run(r, rep_design(rows, records, cat), cat, area)
+                    print(f"{label}: the wire pass:", laid.line())
+                a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+                print(f"{label}: as pasted:", r.lua(_GW_READ.replace("AREA", a)).strip())
+                left, secs = _robots_wait(r, area)
+                built = r.lua(_GW_READ.replace("AREA", a)).strip()
+                print(f"{label}: robots built it ({left} left after {secs:.0f} game s): {built}")
+                after = wiresmod.run(r, rep_design(rows, records if wires else (), cat), cat, area)
+                print(f"{label}: the wire pass after the robots:", after.line())
+                results[label] = (left, built, after.line(), laid)
+            # the 1:19 case: the stage pasted again over what robots built, unwired (the
+            # "before" leg), now with the layout's wires: they go on the built entities (2.1.27:
+            # the paste's blueprint connects them itself; the wire pass lays what it doesn't)
+            rows = [dict(row, x=float(row["x"]) + 10, y=float(row["y"]) + 20,
+                         src=f"gw10/{row['src']}") for row in got]
+            x, y, x1, y1 = applymod.scope_area(rows, cat, margin=0)
+            area = (x - 1, y - 1, x1 + 1, y1 + 1)
+            rep, _own = applymod.paste_at(r, "lab", "gw10", rows, cat, area, force="lab",
+                                          own=owns[10], tag="gw10b", wires=records)
+            a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+            again = r.lua(_GW_READ.replace("AREA", a)).strip()
+            print("pasted again over the built, unwired leg with its wires: paste:",
+                  rep.pasted, "ghosts;", rep.wires.summary(), "->", again)
+            results["again"] = (rep, again)
+    before, after = results["before (5.0.10: no w records)"], results["after"]
+    rep_again, again = results["again"]
+    by_pass = results["the wire pass on ghosts"]
+    wired = ["arithmetic-combinator=1", "decider-combinator=3", "wooden-chest=1",
+             "wooden-chest=1"]
+
+    def counts(built):
+        return sorted(p.split("@")[0] + "=" + p.split("=")[1] for p in built.split())
+    ok = (before[0] == 0 and all(p.endswith("=0") for p in before[1].split())
+          and after[0] == 0 and after[2] is None and counts(after[1]) == wired
+          and by_pass[0] == 0 and by_pass[2] is None and counts(by_pass[1]) == wired
+          and by_pass[3].added == 3 and by_pass[3].ghosts == 3
+          and rep_again.pasted == 0 and rep_again.wires.want == 3
+          and rep_again.wires.had + rep_again.wires.added == 3
+          and rep_again.wires.ghosts == 0 and counts(again) == wired)
+    print("wires come with the build:", "OK" if ok else "NOT as designed")
+    return 0 if ok else 1
+
+
+def rep_design(rows, records, cat):
+    """The paste's design (as ``apply.paste_at`` builds it) for a wire pass run on its own."""
+    from fkcore import placements as placemod
+    pid = rows[0]["src"].split("/", 1)[0]
+    return placemod.paste_surface("lab", pid, rows, cat, records)
 
 
 STALE_V1 = """\
@@ -2792,6 +2923,7 @@ if __name__ == "__main__":
                       "turned": check_turned, "health": check_health,
                       "settings": check_settings, "defaults": check_defaults,
                       "robots": check_robots, "stalehands": check_stale_hands,
+                      "ghostwires": check_ghost_wires,
                       "lab": check_lab,
                       "capital": check_capital, "fixes": check_fixes,
                       "vision": check_vision, "stats": check_stats,

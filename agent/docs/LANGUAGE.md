@@ -375,7 +375,7 @@ set s                   : read=hold-all                 # a net's belt, read who
 | selector | what |
 |---|---|
 | `NAME` | the instance's buildings (a Literal's: every machine of it, the crafters, drills, labs and chests with a role, and none of its other entities) |
-| `NAME.PART` | one building inside it: a Literal's named entity (`set am.asm1: cb.circuit_set_recipe=true`), a module's instance; `NAME.PART.out` its hands |
+| `NAME.PART` | one building inside it: a Literal's named entity (`set am.asm1: cb.set_recipe=true`), a module's instance; `NAME.PART.out` its hands |
 | `NAME.out`, `NAME.in` | the hands that take its product out (and down a net it drives), the hands that feed it |
 | `... -> NAME` | narrowed to the hands whose sink is that instance; use it whenever a maker feeds more than one consumer |
 | `NET` | the net: `read=hold-all` reads its whole belt (`hold` one tile, the default; `pulse`) |

@@ -886,6 +886,7 @@ class _Layer:
         self.c = flat.circuit
         self.wires = dict(self.c.wires)                # the declared and implicit, plus fill's
         self.lines, self.checks = [], []
+        self.raw_seen = set()                          # (key, cb|bp, field) a set judged
         self.members = {}                              # wire -> [(entity key, port)]
         self.net_read = {}                             # 2.1: net -> its reader belt's read mode
         self.g = connect.graph(out, cat)
@@ -1183,9 +1184,14 @@ class _Layer:
                        + ("; a control behaviour field is cb.FIELD" if name == "control_behavior"
                           else ""))
             return
+        e = self.lay.entities[key]
+        # 5.0.11 (exp10 finding 18): a field the entity's type doesn't have went in without a word
+        unknown = codec.unknown_raw_field(e.name, which, name)
+        if unknown:
+            self.check("CIRCUIT", key, f"{unknown} ({why})")
+        self.raw_seen.add((key, which, name))
         v = value.value if isinstance(value, lang.Raw) else value
         got = self.convert(name, v, f"{why}: {attr}")
-        e = self.lay.entities[key]
         _config_to_raw(e, which, name)
         have = json.loads(e.attrs.get(which) or "{}")
         if name in have and have[name] != got:
@@ -1224,6 +1230,24 @@ class _Layer:
             self.check("no-signal", where, f"{name} is no game signal")
         elif name in NON_TRANSMITTING or (written and name in NEVER_SENT):
             self.check("no-signal", where, f"{name} never goes out on a wire")
+
+    def raw_unknown(self):
+        """5.0.11 (exp10 finding 18): the raw fields a Literal's file gives its entities (its
+        ``control_behavior`` and other game fields), judged as ``raw`` judges a ``set``'s: a field
+        the entity's type doesn't have is a check line."""
+        for key in sorted(self.lay.entities, key=fkpmod.natural_key):
+            e = self.lay.entities[key]
+            for which in codec.RAW_ATTRS:
+                try:
+                    have = json.loads(e.attrs.get(which) or "{}")
+                except ValueError:
+                    continue
+                for name in sorted(have if isinstance(have, dict) else ()):
+                    if (key, which, name) in self.raw_seen:
+                        continue
+                    unknown = codec.unknown_raw_field(e.name, which, name)
+                    if unknown:
+                        self.check("CIRCUIT", key, f"{unknown} (as its Literal's file gives it)")
 
     def raw_overlaps(self):
         """A ``cb.`` field that a typed setting of the same entity also writes: the ``cb.`` one
@@ -1638,6 +1662,7 @@ def lay(flat, layout, cat, keep_out=()):
     L.setprops()
     L.guards()
     L.raw_overlaps()
+    L.raw_unknown()
     L.explicit()
     L.wire_up()
     L.unwired()

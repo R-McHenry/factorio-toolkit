@@ -325,12 +325,15 @@ def paste_head(surface, pid):
     return f"{surface}:{PASTE_OWNER}/{pid}/"
 
 
-def paste_surface(surface, pid, rows, cat):
+def paste_surface(surface, pid, rows, cat, wires=()):
     """68-paste P3: the design an ``fk paste`` applies, a composed surface holding the pasted
     rows (:func:`paste_rows`) alone, keyed under :func:`paste_head`, so the paste runs on the
     engine a build runs on (``apply.apply``): what stands is diffed and classified, upgraded,
-    turned and written in place, foreign things hold their tiles, and the own record keeps it."""
-    from . import compose
+    turned and written in place, foreign things hold their tiles, and the own record keeps it.
+    ``wires`` (5.0.11, exp10 finding 17): ``fkp.Wire`` records whose ends are the rows' own keys
+    (a pasted layout's ``w`` lines), keyed under the head as the rows are; before it, a sim paste
+    of a .fkp dropped them, and robots built its combinators with no wire at all."""
+    from . import compose, fkp as fkpmod
     ps = compose.Surface(name=surface)
     head = paste_head(surface, pid)
     for row in rows:
@@ -341,4 +344,6 @@ def paste_surface(surface, pid, rows, cat):
                                           dict(row.get("attrs") or {}), None, tiles)
         for tile in tiles:
             ps.tiles[tile] = key
+    ps.wires = fkpmod.sort_wires(fkpmod.Wire(w.net, w.colour, head + w.a, head + w.b)
+                                 for w in wires or ())
     return ps

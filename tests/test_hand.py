@@ -515,7 +515,8 @@ class AsALiteral(unittest.TestCase):
 
     def test_the_sim_paste_reads_it(self):
         from fkcore import sim
-        rows = sim.Sim._rows(None, os.path.join(DATA, "hand-seed.txt"), CAT)
+        rows, wires = sim.Sim._rows(None, os.path.join(DATA, "hand-seed.txt"), CAT)
+        self.assertEqual(wires, [])          # a hand file's wires ride on the rows
         self.assertEqual(len(rows), 6)
         self.assertEqual(rows[2]["attrs"].get("recipe"), "assembling-machine-1")
         self.assertEqual(rows[3]["attrs"].get("logistic"), "assembling-machine-1<12")
