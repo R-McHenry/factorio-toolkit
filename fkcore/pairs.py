@@ -362,9 +362,13 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
                     key = g.at.get((int(t[0]), int(t[1])))
                 if key is None:
                     continue
+                one = (getattr(part, "start_lane", None) or {}).get((tuple(t), h))
                 if feed and mine == frozenset(part.items):
                     # a sealed unit's out-port, as traced in its frame
                     seeds += [((key, "L"), feed["L"]), ((key, "R"), feed["R"])]
+                elif one in ("L", "R"):
+                    # an in-port of one item on its own lane (``route._shared_port_lane``)
+                    seeds += [((key, one), mine)]
                 else:                       # a port no unit traced: its net's items
                     seeds += [((key, "L"), mine), ((key, "R"), mine)]
             # a part's driver machines make its items (the netlist says so: a stand-in chest has

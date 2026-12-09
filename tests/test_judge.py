@@ -360,7 +360,11 @@ class MixedLanes(unittest.TestCase):
         j = self.judged("one", ONE_SIDE)
         self.assertFalse(j.verdict.complete)
         self.assertEqual({n.status for n in j.nets.values()}, {"short"})
-        self.assertIn("puts on the right lane", j.nets["pk/0/red"].why)
+        # (pair-join: the cell's pk_in, the stack's chain end, brings nothing in, so the trace
+        # no longer puts green packs on red's lane from it; the red packs the green makers' lane
+        # carries are named at the green net's ends)
+        self.assertIn("puts on the right lane", j.nets["pk/0/grn"].why)
+        self.assertIn("carries automation-science-pack", j.nets["pk/0/grn"].why)
 
 
 if __name__ == "__main__":

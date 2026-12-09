@@ -403,17 +403,47 @@ def traced(lay, cat, flat, ports=None, lg=None):
     makes = {k: [i for i in m.makes if not cat.is_fluid(i)] for k, m in flat.machines.items()
              if m.makes and not m.extra.get("port") and k in g.nodes}
     seeds = []
+    # an in-port that no net ends at outside (a stack's last cell's chain end, nothing laid
+    # against it) brings nothing in (exp10: phase 2's furnace column, whose bottom cell's plate
+    # port was taken as plates on both lanes of the column's belt)
+    fed = {e for n in flat.nets.values() for e, _i in n.consumers}
     for key, pe in (ports or {}).items():
         port = flat.ports.get(key)
         if port is None or port.dir != "in" or pe.fluid or g.at.get(tuple(pe.outside)):
+            continue
+        if key not in fed and any(key in (e for e, _i in n.drivers) for n in flat.nets.values()):
             continue
         inside = g.at.get(tuple(pe.inside))
         if inside is None:
             continue
         left = list(port.items)
         right = list(port.right) if port.right else left
+        one = shared_port_lane(flat, key)
+        if one is not None:
+            # an in-port of one item into a lane pair's net: its item on its own lane alone
+            left, right = (left, []) if one == "L" else ([], right)
         seeds += [((inside, "L"), left), ((inside, "R"), right)]
     return lg, contents(lg, cat, makes=makes, seeds=seeds, filters=filters_of(lay.entities))
+
+
+def shared_port_lane(flat, key):
+    """The lane, "L" or "R", of an in-port of one item whose net inside is one net of a lane
+    pair (``lanes A | B``): the lane the source declares (``@s5R``) or, with none, the one the
+    build chose and the port's record keeps (``expand._choose_port_tiles``: the lane facing the
+    port's partner). Its item comes in on that lane alone (the net outside arrives on it), so
+    the pair's other net may take the other lane of the belt from the port on. None for any
+    other port. Pure."""
+    port = flat.ports.get(key)
+    pairs = getattr(flat, "pairs", None) or {}
+    if port is None or port.right is not None or port.dir != "in" or not pairs:
+        return None
+    members = {m for ab in pairs.values() for m in ab}
+    if not any(n in flat.nets and any(e == key for e, _i in flat.nets[n].drivers)
+               for n in members):
+        return None
+    choice = (getattr(flat, "port_tiles", None) or {}).get(key)
+    lane = port.lane or (choice[3] if choice else None)
+    return lane if lane in ("L", "R") else None
 
 
 def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
@@ -481,11 +511,26 @@ def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
                 else:
                     lanes_ = [(ln, set(port.items) | own) for ln in ("L", "R")
                               if not port.lane or port.lane == ln]
+                    one = shared_port_lane(flat, end) if role == "consumer" else None
+                    if one is not None:
+                        # an in-port into a lane pair's net: its item on its lane, nothing on
+                        # the other (the pair's other net takes that lane inside)
+                        lanes_ = [(ln, set(port.items) | own if ln == one else set())
+                                  for ln in ("L", "R")]
                 tile = pe.src if role == "consumer" else pe.dst
                 if len(roles.get((tuple(pe.src), tuple(pe.dst)), ())) == 2:
                     tile = pe.dst if role == "consumer" else pe.src      # the net is the crossing
                 key = at.get(tuple(tile))
                 checks = [((key, ln), allowed) for ln, allowed in lanes_ if (key, ln) in lg.nodes]
+                if role == "driver" and port.right is None and not port.lane \
+                        and len(roles.get((tuple(pe.src), tuple(pe.dst)), ())) < 2:
+                    # an out-port of one item puts it on the lanes that carry it there, as a
+                    # driver machine's hands do (below): a lane of that first belt its items
+                    # never reach is no lane it puts on (exp10, P5-NOTES item 14: the ore
+                    # side-loaded onto the free lane of the belt just past the coal's port read
+                    # as the coal port putting coal beside iron ore)
+                    checks = [(node, allowed) for node, allowed in checks
+                              if item in have.get(node, ())]
             elif (end, "") in lg.nodes:
                 # the lanes its hands use that carry its item (a machine that drives two nets,
                 # a product and its spoilage, has a hand for each, onto a lane of each)
