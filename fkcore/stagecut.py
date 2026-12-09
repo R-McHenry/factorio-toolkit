@@ -24,7 +24,7 @@ from . import connect as connectmod
 from . import fkp as fkpmod
 from .material import bill_of
 
-__all__ = ["Cut", "cut"]
+__all__ = ["Cut", "cut", "settings_of"]
 
 
 @dataclass
@@ -246,3 +246,19 @@ def _starved(flat, table, is_cut, g, src, cat, routemod):
             out.append((k, f"net {net} ({i}): {word} {', '.join(names[:4])}"
                            f"{', ...' if len(names) > 4 else ''}"))
     return out
+
+
+def settings_of(layout, keys):
+    """5.0.13: the rows of ``layout`` under ``keys`` (instances as the source writes them,
+    ``boot2.m0``, or as the layout keys them, ``boot2/m0``; a key is itself or anything inside
+    it), and the circuit wires between them, as a new Layout: the file a settings-only paste
+    (``paste FILE @X,Y as NAME settings-only``) takes to switch some makers' recipes, requests and
+    caps where they stand. Rows marked ``dnp`` are left out. Pure; the layout given is not
+    changed. Save it with ``fkp.save(got, path, cat)``."""
+    paths = {_path(k) for k in keys}
+    ents = {k: fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs))
+            for k, e in layout.entities.items()
+            if _under(k, paths) is not None and not e.attrs.get("dnp")}
+    wires = [w for w in layout.wires
+             if fkpmod.split_end(w.a)[0] in ents and fkpmod.split_end(w.b)[0] in ents]
+    return layout.copy(entities=ents, wires=wires)

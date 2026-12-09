@@ -2164,14 +2164,17 @@ def _sim(a, cat):
             word = pb.follow(say, wait=wait, to_end=to_end, proc=proc)
             return 2 if word in ("failed", "dead") else 0
         elif v in ("place", "paste"):
-            if len(rest) == 3 and rest[2] != "over":       # FILE @X,Y NAME, as before
-                rest = rest[:2] + ["as", rest[2]]
-            words = simmod._paste_words(rest[2:]) if len(rest) > 2 else (None, False, None)
-            if len(rest) < 2 or words is None:
-                raise simmod.SimError(f"fk sim {v} FILE @X,Y [as NAME] [on SURFACE] [over]")
+            if len(rest) == 3 and rest[2] not in ("over", "settings-only", "--settings-only"):
+                rest = rest[:2] + ["as", rest[2]]          # FILE @X,Y NAME, as before
+            words = simmod._paste_words(rest[2:]) if len(rest) > 2 else (None, False, None, False)
+            if len(rest) < 2 or words is None or (words[3] and v == "place"):
+                raise simmod.SimError(f"fk sim {v} FILE @X,Y [as NAME] [on SURFACE] [over]"
+                                      + (" (or settings-only in place of over)"
+                                         if v == "paste" else ""))
             print((s.place if v == "place" else s.paste)(
                 rest[0], simmod._xy(rest[1]), cat, words[0], over=words[1],
-                **({"surface": words[2]} if words[2] else {})))
+                **({"surface": words[2]} if words[2] else {}),
+                **({"settings_only": True} if words[3] else {})))
         elif v in ("remove", "decon"):
             area = simmod._area(one("X0,Y0,X1,Y1"))
             print(s.remove(area) if v == "remove" else s.decon(area))

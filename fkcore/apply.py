@@ -830,9 +830,245 @@ def area_bill(r, rep, cat, surface, force, area):
         rep.notes.append(f"stock: not read ({type(exc).__name__}: {exc})")
 
 
+@dataclass
+class SettingsReport:
+    """5.0.13: what a settings-only paste (:func:`settings_at`) did. ``written``: [(local key,
+    "recipe a -> recipe b")]; ``same``: local keys standing with the file's settings already;
+    ``skipped``: [(local key, why)], rows that do not stand as the file has them (never placed);
+    ``placed``/``marked``: what the paste put down or ordered out after all (0: a safety read; any
+    it finds are taken back and said)."""
+    pid: str
+    written: list = field(default_factory=list)
+    same: list = field(default_factory=list)
+    skipped: list = field(default_factory=list)
+    swapped: list = field(default_factory=list)   # (local key, old recipe, new recipe)
+    wires: object = None
+    placed: int = 0
+    marked: int = 0
+    tick: int | None = None
+    notes: list = field(default_factory=list)
+
+    def line(self, file=None, most=6):
+        """One line, then a line a note: ``paste FILE as base settings-only: 3 settings written
+        (...), 0 rows not standing``."""
+        def some(items):
+            return ", ".join(items[:most]) + (" ..." if len(items) > most else "")
+        head = f"paste {file} as {self.pid}" if file else f"paste {self.pid}"
+        bits = [f"{len(self.written)} settings written"
+                + (f" ({some([f'{k} {what}' for k, what in self.written])})"
+                   if self.written else "")]
+        if self.same:
+            bits.append(f"{len(self.same)} already as the file has them")
+        absent = [k for k, why in self.skipped if why == NOT_STANDING]
+        other = [(k, why) for k, why in self.skipped if why != NOT_STANDING]
+        bits.append(f"{len(absent)} rows not standing"
+                    + (f" (skipped: {some(absent)})" if absent else ""))
+        if other:
+            bits.append(f"{len(other)} left as they stand ({some([f'{k}: {w}' for k, w in other])})")
+        out = [f"{head} settings-only: " + ", ".join(bits)
+               + (f" (tick {self.tick})" if self.tick is not None else "")]
+        if self.swapped:
+            out.append("  recipe swapped in place on "
+                       + some([f"{k} ({a} -> {b})" for k, a, b in self.swapped])
+                       + ": input hands left as they stand; a hand holding the old recipe's item "
+                         "waits until the game clears it")
+        wired = self.wires.line() if self.wires is not None else None
+        if wired:
+            out.append(f"  {wired} (between rows that stand; none cut)")
+        if self.placed or self.marked:
+            out.append(f"  !! the paste placed {self.placed} ghosts and ordered {self.marked} out "
+                       "after all: taken back at once")
+        out += [f"  {n}" for n in self.notes]
+        return "\n".join(out)
+
+
+#: a settings-only row with nothing of its name on its position (or only one ordered out)
+NOT_STANDING = "not standing"
+
+
+def _settings_blueprint(rows):
+    """The blueprint a settings-only paste lays over what stands: the rows' settings, no wires (the
+    wire pass lays the missing ones, adds only) and no item requests (no module or fuel trips)."""
+    import base64
+    import zlib
+    entities = []
+    for i, row in enumerate(rows):
+        e = codec.entity_json(row, i + 1)
+        e.pop("items", None)
+        entities.append(e)
+    bp = {"item": "blueprint", "entities": entities, "version": codec.BLUEPRINT_VERSION,
+          "icons": codec.BLUEPRINT_ICONS, "label": "fk settings-only"}
+    text = json.dumps({"blueprint": bp}, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return "0" + base64.b64encode(zlib.compress(text.encode("utf-8"), 9)).decode("ascii")
+
+
+def _lua_take_back(surface, ghosts, marked):
+    """Lua that destroys the ghosts ``ghosts`` [(name, x, y)] and cancels the deconstruction marks
+    on ``marked`` [(name, x, y)]: what a settings-only paste must not leave. -> how many."""
+    data = json.dumps([ghosts, marked], separators=(",", ":"))
+    return f"""
+local s = game.get_surface({link._q(surface)})
+local d = helpers.json_to_table({link._q(data)})
+local n = 0
+for _, t in ipairs(d[1]) do
+  for _, e in pairs(s.find_entities_filtered{{position = {{t[2], t[3]}}, radius = 0.3,
+      type = 'entity-ghost'}}) do
+    if e.valid and e.ghost_name == t[1] then e.destroy() n = n + 1 end
+  end
+end
+for _, t in ipairs(d[2]) do
+  for _, e in pairs(s.find_entities_filtered{{position = {{t[2], t[3]}}, radius = 0.3,
+      name = t[1]}}) do
+    if e.valid and e.to_be_deconstructed() then e.cancel_deconstruction(e.force) n = n + 1 end
+  end
+end
+rcon.print(n)
+"""
+
+
+def _stand_index(cap):
+    """{(name, x, y): [thing]} of a snapshot, a ghost under its entity's name."""
+    out = {}
+    for t in (cap or {}).get("things") or ():
+        out.setdefault(ownmod.at(t["n"], t["x"], t["y"]), []).append(t)
+    return out
+
+
+def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=(),
+                tag="settings-only"):
+    """5.0.13 (exp10): a settings-only paste of ``rows`` (a pasted file's rows, at their places)
+    as placement ``pid``. For each row that stands as the file has it (its entity, or its ghost,
+    of the row's name on the row's position, not ordered out, facing the row's way, and pasted by
+    ``pid``: the own record says so), the settings a paste writes in place: recipe, requests,
+    the logistic and circuit conditions, filters, a chest's limit, ``cb``/``bp`` settings. The
+    file's circuit wires between rows that stand are laid where missing (the wire pass, adds only).
+
+    Nothing else: no ghost is placed, nothing is ordered out, re-laid, upgraded or turned, and no
+    row of another placement (or of ``pid`` that the file lacks) is touched. A row that does not
+    stand is skipped and named. The own record keeps every row as it was, the written rows with
+    their new settings' signature, so a later full paste of ``pid`` diffs against what stands; the
+    caller keeps the placement record as it was. -> (SettingsReport, own record after)."""
+    from . import placements as placemod
+    force = force or DEFAULT_FORCE
+    ps = placemod.paste_surface(surface, pid, rows, cat, wires)
+    head = placemod.paste_head(surface, pid)
+    rep = SettingsReport(pid)
+    own = dict(own or {})
+    cap = link.snapshot(r, surface, area, f"{tag}-before")
+    rep.tick = cap.get("tick") if isinstance(cap, dict) else None
+    stands = _stand_index(cap)
+    design = scope_rows(ps, dnp=True)
+    standing = []                                   # (codec row, the thing standing)
+    for row in design:
+        local = row["src"][len(head):]
+        if row["attrs"].get("dnp"):
+            rep.skipped.append((local, "dnp in the file"))
+            continue
+        k = ownmod.at(row["name"], row["x"], row["y"])
+        here = [t for t in stands.get(k, ()) if not t.get("dc")]
+        if not here:
+            rep.skipped.append((local, NOT_STANDING))
+            continue
+        t = sorted(here, key=lambda t: bool(t.get("g")))[0]
+        mine = own.get(k)
+        if mine is None or not (mine.key or "").startswith(head):
+            whose = ("no paste's (the kit, a hand or a build)" if mine is None else
+                     f"placement {mine.key.split('/', 2)[1]}'s" if ":paste/" in mine.key
+                     else "the build's")
+            rep.skipped.append((local, f"stands, {whose}, not {pid}'s"))
+            continue
+        kind = cat.kind(row["name"]) if cat.has_entity(row["name"]) else None
+        if kind in sense.TURN_KINDS:
+            turned = sense.turn(cat, row["name"], row.get("direction"), row["attrs"].get("ug"),
+                                t.get("d"), t.get("ug"))
+        else:
+            turned = (int(row.get("direction") or 0) != int(t.get("d") or 0)
+                      and kind not in (None, "container", "logistic-container"))
+        if turned:
+            rep.skipped.append((local, "stands facing another way"))
+            continue
+        standing.append((row, t))
+    # what stands against what the file has (a ghost reads as nothing set: written all the same)
+    want = settingsmod.design([row for row, _t in standing], ps)
+    try:
+        have = settingsmod.read(r, surface, force, area, f"{tag}-settings")
+    except (link.LinkError, OSError, ValueError, KeyError, TypeError) as exc:
+        have = {}
+        rep.notes.append(f"settings not read before ({type(exc).__name__}: {exc}): every "
+                         "standing row's written")
+    write, was = [], {}
+    for row, t in standing:
+        local = row["src"][len(head):]
+        k = settingsmod._at(row["name"], row["x"], row["y"])
+        wf = want[k][0]
+        hf = have.get(k, ({}, set()))[0]
+        keys = [f for f in list(settingsmod.KEYS) + sorted(set(wf) - set(settingsmod.KEYS))
+                if wf.get(f) != hf.get(f)]
+        if "recipe" in keys and not hf.get("recipe") and settingsmod._is_furnace(row["name"]) \
+                and not t.get("g"):
+            keys.remove("recipe")              # a furnace picks its recipe from what it's fed
+        if not keys:
+            rep.same.append(local)
+            continue
+        old = settingsmod.describe({f: hf[f] for f in keys if f in hf}) or "nothing set"
+        new = settingsmod.describe({f: wf[f] for f in keys if f in wf}) or "none"
+        if old.startswith("recipe ") and new.startswith("recipe "):
+            new = new[len("recipe "):]
+        write.append((row, t, local, f"{old} -> {new}" + (" (on its ghost)" if t.get("g")
+                                                           else "")))
+        if "recipe" in keys and hf.get("recipe") and wf.get("recipe") and not t.get("g"):
+            was[local] = (hf["recipe"], wf["recipe"])
+    by_lua = [w for w in write if codec.entity_type(w[0]["name"]) in codec.PASTE_SKIPS]
+    by_paste = [w for w in write if w not in by_lua]
+    done = set()
+    if by_paste:
+        bp_rows = [w[0] for w in by_paste]
+        placed = _int(link.paste(r, surface, force, _settings_blueprint(bp_rows),
+                                 _anchor(bp_rows, cat)))
+        after = link.snapshot(r, surface, area, f"{tag}-after")
+        rep.tick = after.get("tick") if isinstance(after, dict) else rep.tick
+        then = _stand_index(after)
+        ghosts, marked = [], []
+        for k, things in then.items():
+            before = stands.get(k, ())
+            if sum(1 for t in things if t.get("g")) > sum(1 for t in before if t.get("g")):
+                ghosts.append(list(k))
+            if any(t.get("dc") for t in things) and not any(t.get("dc") for t in before):
+                marked.append(list(k))
+        if placed or ghosts or marked:
+            rep.placed, rep.marked = max(placed, len(ghosts)), len(marked)
+            r.lua(_lua_take_back(surface, ghosts, marked))
+        done |= {w[2] for w in by_paste}
+    if by_lua:
+        things = [[w[0]["name"], float(w[0]["x"]), float(w[0]["y"]),
+                   codec.entity_json(w[0], 1).get("control_behavior") or {}] for w in by_lua]
+        got = _batched(r, lambda part: lua_settings(surface, part), things)
+        for w, said in zip(by_lua, got):
+            if said == "ok":
+                done.add(w[2])
+            else:
+                rep.notes.append(f"settings: {w[2]} not written ({said})")
+    rep.written = [(w[2], w[3]) for w in write if w[2] in done]
+    rep.swapped = [(k, a, b) for k, (a, b) in sorted(was.items()) if k in done]
+    # the file's circuit wires between rows that stand, laid where missing (never a copper wire:
+    # the file's poles alone would span another forest than the base's)
+    wired = [row for row, _t in standing]
+    if wired and (getattr(ps, "wires", None)
+                  or any((row["attrs"] or {}).get("wire") for row in wired)):
+        rep.wires = wiresmod.run(r, ps, cat, area, (wired, []), tag=f"{tag}-wires", cut=False)
+    # the own record: every row as it was, the written ones with their new settings' signature
+    sigs = ownmod.rows_of(ps)
+    for row, _t in standing:
+        k = ownmod.at(row["name"], row["x"], row["y"])
+        if row["src"][len(head):] in done and k in own and k in sigs:
+            own[k] = ownmod.Row(own[k].key, own[k].name, own[k].x, own[k].y, own[k].dir,
+                                own[k].net, sigs[k].sig)
+    return rep, own
+
+
 def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
              placements=None, over_foreign=False, label=None, tag="paste", relay_hands=False,
-             wires=()):
+             wires=(), settings_only=False):
     """68-paste P3: ``fk paste`` on the engine. The pasted ``rows`` (``placements.paste_rows``)
     are a design of their own (``placements.paste_surface``) applied inside ``area`` like a
     build's: a diff before, one verdict a row, upgrades, turns and settings in place, foreign
@@ -841,8 +1077,15 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
     rest of the record (the base's design, other pastes) is foreign to it, so it is never taken
     up by a paste. ``wires`` (5.0.11): a pasted layout's ``w`` records under the rows' own keys
     (``fk sim paste`` of a .fkp); the blueprint carries the ones between pasted rows, and the wire
-    pass lays the rest. -> (ApplyReport, the whole own record after it)."""
+    pass lays the rest. -> (ApplyReport, the whole own record after it).
+
+    ``settings_only`` (5.0.13): only the settings of the rows that stand as the file has them,
+    nothing placed, ordered out or re-laid (:func:`settings_at`). -> (SettingsReport, the whole
+    own record after it)."""
     from . import placements as placemod
+    if settings_only:
+        return settings_at(r, surface, pid, rows, cat, area, force=force, own=own, wires=wires,
+                           tag=tag)
     ps = placemod.paste_surface(surface, pid, rows, cat, wires)
     head = placemod.paste_head(surface, pid)
     own = dict(own or {})

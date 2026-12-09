@@ -777,7 +777,8 @@ class Sim:
         rows, _description = codec.read_blueprint(text)
         return rows, []
 
-    def _built(self, path, at, cat, free, name=None, over=False, surface=None):
+    def _built(self, path, at, cat, free, name=None, over=False, surface=None,
+               settings_only=False):
         """3.7.1: a sim paste runs on the toolkit's paste engine (``apply.paste_at``, as ``fk
         paste`` does): what stands is diffed, identical rows are kept, other tiers upgraded,
         settings written in place, turned things re-laid, and the rows an earlier paste of the
@@ -794,13 +795,35 @@ class Sim:
         4.0.26: ``surface`` (``on SURFACE``) is where it goes, nauvis by default; the engine's own
         and placement records are a file a surface as they always were. On a space platform's
         surface the foundation is laid first and a hub row is the platform's own hub
-        (:meth:`_platform`)."""
+        (:meth:`_platform`).
+
+        5.0.13: ``settings_only`` (``paste FILE @X,Y as NAME settings-only``) writes only the
+        settings of the file's rows that stand as the file has them, pasted by placement NAME
+        (``apply.settings_at``): no ghost, nothing ordered out, the placement record as it was."""
         from . import apply as applymod, own as ownmod, placements as placemod
         surface = surface or SURFACE
         got, wires = self._rows(path, cat)
         rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1]) for r in got]
         stem = name or re.sub(r"\.(fkp|json|bp|txt)$", "", os.path.basename(path), flags=re.I)
         pid = re.sub(r"[^A-Za-z0-9_.-]+", "-", stem).strip("-") or "paste"
+        if settings_only:
+            if not rows:
+                raise SimError(f"{path}: no entities in it")
+            x0, y0, x1, y1 = applymod.scope_area(rows, cat, margin=0)
+            area = (x0 - 1, y0 - 1, x1 + 1, y1 + 1)
+            for k, row in enumerate(rows):
+                row["src"] = f"{pid}/{row.get('src') or row['name'] + str(k)}"
+            out_dir, link.OUT_DIR = link.OUT_DIR, os.path.join(self.write, "script-output")
+            try:
+                with self.rcon() as r:
+                    own = ownmod.load(self.root, surface) or {}
+                    rep, own = applymod.paste_at(r, surface, pid, rows, cat, area, force=FORCE,
+                                                 own=own, tag="sim-settings", wires=wires,
+                                                 settings_only=True)
+                ownmod.save(self.root, surface, own)
+            finally:
+                link.OUT_DIR = out_dir
+            return "sim: " + rep.line(os.path.basename(path))
         if not rows:
             # exp10 (12-05): toolkit 4.0.22 took a placement up when an empty layout was
             # pasted under its name (v16's *-off.fkp steps); keep that, refuse otherwise
@@ -937,8 +960,8 @@ class Sim:
         self._fair("place")
         return self._built(path, at, cat, True, name, over, surface)
 
-    def paste(self, path, at, cat, name=None, over=False, surface=None):
-        got = self._built(path, at, cat, False, name, over, surface)
+    def paste(self, path, at, cat, name=None, over=False, surface=None, settings_only=False):
+        got = self._built(path, at, cat, False, name, over, surface, settings_only)
         arch = self.archive()
         if arch.on and arch.episode is not None:
             arch.record(self.tick(), "paste", [arch.keep_file(os.path.abspath(path)), at[0], at[1]])
@@ -1188,20 +1211,26 @@ def _mod_version(f):
 
 
 def _paste_words(words):
-    """The words after ``FILE @X,Y`` of a place or paste line: ``[as NAME] [on SURFACE] [over]``
-    -> (NAME or None, over, SURFACE or None), or None when they are something else."""
+    """The words after ``FILE @X,Y`` of a place or paste line: ``[as NAME] [on SURFACE] [over]
+    [settings-only]`` -> (NAME or None, over, SURFACE or None, settings-only), or None when they
+    are something else (5.0.13: settings-only with over, or on a place, is something else)."""
     words = list(words)
     if not words:
         return None
-    over = words[-1] == "over"
+    only = words[-1] in ("settings-only", "--settings-only")
+    if only:
+        words = words[:-1]
+    over = bool(words) and words[-1] == "over"
     if over:
         words = words[:-1]
+    if only and over:
+        return None
     name = surface = None
     if len(words) >= 2 and words[0] in ("as", "--as"):
         name, words = words[1], words[2:]
     if len(words) >= 2 and words[0] in ("on", "--on"):
         surface, words = words[1], words[2:]
-    return None if words else (name, over, surface)
+    return None if words else (name, over, surface, only)
 
 
 def _lua_clear_marked(area):
@@ -1289,6 +1318,9 @@ def play_lines(text):
         paste base-s3.fkp @0,0 as base   the paste engine's placement name (3.7.1): the next
                             stage of one design pasted under the same name keeps what stands,
                             upgrades and rewrites in place, and orders out what it drops
+        paste g1.fkp @0,0 as base settings-only   5.0.13: only the settings of the file's rows
+                            that stand as base pasted them (recipe, requests, conditions,
+                            filters, cb/bp), nothing placed or ordered out (apply.settings_at)
         save after-mine     a save state, as the game stands
         game research automation    any fkcore game command, on the planner (2.0.64)
         when ghosts<=30 by 46m      4.0.19: move on until the game is in a state, not until a
@@ -1336,13 +1368,16 @@ def play_lines(text):
                 raise SimError(f"line {i}: game COMMAND ARGS ... (research NAME, lua --file F)")
         elif verb in ("place", "paste") and len(args) >= 2 and _paste_words(args[2:]):
             # [FILE, @X,Y, NAME], then over where it is said, then the surface where one is
-            name, over, surface = _paste_words(args[2:])
-            args = args[:2] + ([name, over, surface] if surface else [name, True] if over
+            name, over, surface, only = _paste_words(args[2:])
+            if only and verb == "place":
+                raise SimError(f"line {i}: settings-only goes on a paste (a place builds)")
+            args = args[:2] + ([name, over, surface, True] if only else
+                               [name, over, surface] if surface else [name, True] if over
                                else [name])
         elif len(args) != verbs[verb]:
             raise SimError(f"line {i}: {verb} takes {verbs[verb]} argument"
                            f"{'s' if verbs[verb] > 1 else ''}"
-                           + (" (FILE @X,Y [as NAME] [on SURFACE] [over])"
+                           + (" (FILE @X,Y [as NAME] [on SURFACE] [over | settings-only])"
                               if verb in ("place", "paste") else "")
                            + f", got {len(args)}")
         if verb == "from" and out:
@@ -2461,7 +2496,8 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
             got = (sim.place if verb == "place" else sim.paste)(
                 path, args[1], cat, args[2] if len(args) > 2 else None,
                 **({"over": True} if len(args) > 3 and args[3] else {}),
-                **({"surface": args[4]} if len(args) > 4 and args[4] else {}))
+                **({"surface": args[4]} if len(args) > 4 and args[4] else {}),
+                **({"settings_only": True} if len(args) > 5 and args[5] else {}))
             return got + _hands_to(sim, path, tick)
         if verb == "remove":
             return sim.remove(args[0])
