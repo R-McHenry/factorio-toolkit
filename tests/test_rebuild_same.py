@@ -103,6 +103,8 @@ e power/pole1 medium-electric-pole 10.5,3.5
 e power/p2 medium-electric-pole 17.5,3.5
 e power/mine medium-electric-pole 24.5,3.5
 e robots/port0 roboport 10,20
+cover circuit-poles circuit-poles
+e circuit-poles/port-fe_start-gear_ctl medium-electric-pole 30.5,30.5
 """
 
 
@@ -112,6 +114,8 @@ class ToolRowsTest(unittest.TestCase):
         new = fkp.loads("fkp 1 factory world\nsize 40x40\n")
         self.assertEqual(steps._pinned_covers(new, prev, CAT), 1)
         self.assertEqual(sorted(new.entities), ["power/mine"])
+        # 5.0.17: the circuits step's poles (a wire port's pole) are laid again each build too
+        self.assertNotIn("circuit-poles", new.covers)
         self.assertEqual(sorted(new.covers), ["power", "robots"])
 
 

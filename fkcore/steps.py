@@ -378,14 +378,23 @@ def _pinned_covers(new, prev, cat):
     were carried over too, as if the designer had placed them, so the next build routed round
     the last build's grid and ``power.poles`` kept it: what the toolkit laid last build was an
     input of the next. They are laid again each build, from this build's layout alone; a pole
-    the designer adds under another key is still carried."""
+    the designer adds under another key is still carried.
+
+    5.0.17 (exp10, the same class): the circuits step's poles (``circuit-poles/...``: long-wire
+    hops and 5.0.13's wire-port poles) are laid again from the source every build
+    (``circuits.lay`` takes the last build's out first). Carried over, the routes stood round the
+    last build's port pole and the next pole went elsewhere: 1033.5,1084.5 one build, 1033.5,1093.5
+    the next. That cover is never carried."""
     if prev is None:
         return 0
+    from .circuits import POLE_OWNER
     taken = set()
     for e in new.entities.values():
         taken |= fkp.tiles_of(cat, e)
     kept = 0
     for name, c in prev.covers.items():
+        if name == POLE_OWNER:
+            continue
         new.covers.setdefault(name, fkp.Cover(c.name, c.kind, dict(c.params)))
         for e in prev.entities.values():
             local = e.key[len(name) + 1:]
