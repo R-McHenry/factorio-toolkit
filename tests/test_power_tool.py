@@ -167,7 +167,10 @@ class TheExample(unittest.TestCase):
             self.assertIn("verdict: complete", verdict)
             self.assertNotIn("NO_POWER", checks)
 
-    def test_it_powers_a_factory_and_keeps_its_poles_next_build(self):
+    def test_it_powers_a_factory_and_lays_the_same_poles_next_build(self):
+        """exp10 finding 20: the tools' poles are not carried over, each build lays them again
+        from its own layout: the same poles under the same keys, whatever the last build
+        wrote."""
         with tempfile.TemporaryDirectory() as d:
             game = self.game(d, GEARS)
             code, out, verdict, checks = self.build(game)
@@ -182,8 +185,22 @@ class TheExample(unittest.TestCase):
             self.assertTrue(any(n == MEDIUM for _k, n, *_r in first))
             code, out, _verdict, _checks = self.build(game)
             self.assertEqual(code, 0, out)
-            self.assertIn("poles {}", out)                       # nothing new: they stand
             lay = fkp.load(os.path.join(game, "world.fkp"))
+            self.assertEqual(sorted((k, e.name, e.x, e.y) for k, e in lay.entities.items()
+                                    if k.startswith(("power/", "robots/"))), first)
+            # a last build that wrote its poles elsewhere: they are not this build's input
+            path = os.path.join(game, "world.fkp")
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            pole = next(e for k, e in lay.entities.items() if k.startswith("power/pole"))
+            lines = [ln for ln in text.splitlines() if not ln.startswith(f"e {pole.key} ")]
+            self.assertEqual(len(lines), len(text.splitlines()) - 1)
+            lines.append(f"e {pole.key} {pole.name} {pole.x + 1},{pole.y + 3}")
+            with open(path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write("\n".join(lines) + "\n")
+            code, out, _verdict, _checks = self.build(game)
+            self.assertEqual(code, 0, out)
+            lay = fkp.load(path)
             self.assertEqual(sorted((k, e.name, e.x, e.y) for k, e in lay.entities.items()
                                     if k.startswith(("power/", "robots/"))), first)
 

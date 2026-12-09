@@ -3361,8 +3361,17 @@ def _end_runs(cat, job, members, on_ground):
     return out
 
 
+def _seed_keys(route, seed):
+    """The keys of ``route``'s carriers that are pieces of ``seed`` (the same kind, place,
+    direction and underground end): the designer's, kept whatever they serve."""
+    if not seed:
+        return set()
+    want = {(e.name, e.x, e.y, e.dir, e.attrs.get("ug")) for e in seed}
+    return {e.key for e in route if (e.name, e.x, e.y, e.dir, e.attrs.get("ug")) in want}
+
+
 def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=(), avoid=(),
-              near=None, seed=False, *, ctx):
+              near=None, seed=False, must=frozenset(), *, ctx):
     """5.0 step 3 (PLAN-ROUTER, "what stands is a host"): one net's committed route ``old`` on
     the layout ``ents``, whose ends all still stand where they stood, grown by the router
     itself. What still serves is kept, what serves no end is taken up (the judge's test), and
@@ -3385,7 +3394,9 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
 
     ``seed``: ``old`` is a seed (``fk seed``, ``_route_seeded``), a ``Standing`` with
     ``must_keep``: every carrier of it stays as the player put it, whatever it serves yet, and
-    the net is grown from it and into it; a growth that would turn or replace one is none."""
+    the net is grown from it and into it; a growth that would turn or replace one is none.
+    ``must``: the keys of ``old`` that are pieces of the net's seed (a committed route laid
+    through one): kept whatever they serve, as the seed is the designer's."""
     from . import lanejob
     from . import lanesearch as ls
     net = job.net
@@ -3423,7 +3434,7 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
     def of(m):
         return f" of {m}" if len(members) > 1 else ""
     g = graph(old)
-    serve, trunked = set(mine) if seed else set(), False
+    serve, trunked = set(mine) if seed else set(must) & mine, False
     for m in ([] if seed else members):
         ends = _ends_of(flat, table, job, g, routed=False, net=m)
         s = _serving(g, m, *ends, mine)
@@ -3893,7 +3904,8 @@ def _grow_words(flat, cat, job, tree, kept, route, laid, lane=None):
 
 
 def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net_frames=None,
-              hold=True, keep_all=frozenset(), stale=None, planted=frozenset(), *, ctx):
+              hold=True, keep_all=frozenset(), stale=None, planted=frozenset(), seeded=None,
+              *, ctx):
     """The committed routes of ``patch`` ({net: carriers}: nets none of whose ends moved) on
     ``new``, judged against the netlist as it is now (``fkcore.connect``). A route that joins
     every driver of its net to every consumer, leaks nowhere and has no carrier that serves no
@@ -3920,8 +3932,15 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
     (its own tiles were not at fault), and the planted net was counted as standing whole.
 
     A committed route with a turn, of a net the source now declares straight (D4), is laid
-    again whole (never patched: a patch keeps the turn)."""
+    again whole (never patched: a patch keeps the turn).
+
+    ``seeded`` ({net: the designer's seed pieces}, SPEC S4): a committed route laid through a
+    seed keeps every piece of its seed. A seed piece that serves no end now is the designer's,
+    never idle, and a growth keeps it (exp10 finding 20: a kept route's two seed belts behind
+    its driver were taken up as idle, the next build found the seed missing and laid the net
+    again through it, and the builds alternated between two layouts)."""
     keep_held = hold
+    seeded = seeded or {}
     table = connectmod.endpoints(flat)
     # FRICTION 11-11 (the bootstrap stages): a committed carrier on a tile the terrain now blocks
     # (r2's roboport, entered in w3g1.terrain.json after the route was laid) stood on, and the
@@ -3970,7 +3989,8 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
         # 3.1.5: a lane pin's stub (``_is_stub``) serves no end by design, and the growth
         # keeps it; counting it idle judged every standing pair faulty, and every build patched
         # them with "nothing new" (core: 16 pairs a build, circuit 10)
-        idle = [] if js[net].fluid else sorted((k for k in keys - served
+        own = _seed_keys(patch[net], seeded.get(net))
+        idle = [] if js[net].fluid else sorted((k for k in keys - served - own
                                                 if not _is_stub(by_key[k])),
                                                key=fkpmod.natural_key)
         turns = _turns(patch[net]) if js[net].straight == STRAIGHT_NET else []
@@ -4067,7 +4087,8 @@ def _standing(flat, new, cat, js, patch, frames, box, limit, terrain, avoid, net
             # 5.0 step 3: the net grows by its own lane job over what stands (the finish, W9:
             # every kind of lane job; nothing else patches a route)
             got, how, hold = _grow_net(flat, cat, table, js[net], old, ground, fnet, js, bnet,
-                                       limit, terrain, avoid, near, ctx=ctx)
+                                       limit, terrain, avoid, near,
+                                       must=_seed_keys(old, seeded.get(net)), ctx=ctx)
             if got is not None:
                 GROWN["grown"] += 1
             else:
@@ -4722,7 +4743,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                  on_reach=None, seeds=None, retry="changed", pipe=None, store=None,
                  keep=(), stale=None, regions=(), pinned_hand=None, hand_size=None,
                  costs=None, standing=None, manual=(), net_settings=None, asks=None,
-                 only=None) -> Routed:
+                 only=None, kept_seeds=None) -> Routed:
     """``_route_layout`` with direct insertion by ``hand`` (a short inserter) instead of the
     fast one; long-handed ones still go where only they reach. ``pinned_hand`` (3.9.5): the
     design pinned ``hand`` (``route --hand inserter``, which the ``hands`` step never raises), so
@@ -4794,7 +4815,7 @@ def route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=6000
                   on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}), retry=retry,
                   keep=frozenset(keep or ()), stale=dict(stale or {}),
                   regions=tuple(regions or ()), manual=tuple(manual or ()), asks=asks,
-                  only=only)
+                  only=only, kept_seeds=dict(kept_seeds or {}))
     ctx = route_ctx(cat, hand=hand, pinned_hand=pinned_hand, hand_size=hand_size, ug=ug,
                     costs=over, net_settings=net_settings, pipe=pipe, standing=standing)
     res = _route_layout(flat, lay, cat, bounds, margin, retries, limit, blocked, patch,
@@ -4948,7 +4969,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
                   blocked=(), patch=None, group_budget=None, first=(),
                   skip=(), memo=None, fresh=(), on_net=None, on_reach=None,
                   seeds=None, retry="changed", store=None, keep=frozenset(),
-                  stale=None, regions=(), manual=(), asks=None, only=None, *, ctx) -> Routed:
+                  stale=None, regions=(), manual=(), asks=None, only=None, kept_seeds=None,
+                  *, ctx) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
 
     5.0 (PLAN-ROUTER step 6, one contract): a net whose carriers are in ``lay`` already (a held
@@ -5129,7 +5151,8 @@ def _route_layout(flat, lay, cat, bounds=None, margin=4, retries=None, limit=600
         standing, patched, again, held = _standing(flat, base, cat, js, patch, frames, box, limit,
                                                    terrain, set(), net_frames, hold=retry != "always",
                                                    keep_all=keep, stale=stale,
-                                                   planted=frozenset(have), ctx=ctx)
+                                                   planted=frozenset(have),
+                                                   seeded=kept_seeds, ctx=ctx)
         todo += [n for n in again if js[n].skip is None and not js[n].fluid]
     # 5.0 step 6: a net left to the player (route --skip, or its net file says manual) whose
     # carriers are on the layout is manual still, not kept: laid as they are and judged

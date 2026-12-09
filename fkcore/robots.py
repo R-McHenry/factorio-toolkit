@@ -334,8 +334,9 @@ def ports(layout, cat, *, kinds=("roboport",), chests=None, keep=None, network=N
     ``network``: [(x, y, logistic radius)] squares of a network outside the layout (the
     surface's, in this frame: ``served``) that reach chests already. ``kinds``: the roboport
     kinds allowed, first preferred; a later kind only for the chests no free spot of the first
-    reaches. ``owner``: the new keys, ``<owner>/port<k>`` after the layout's own (a build carries
-    them over from the committed layout; the old step's ``r<k>`` it lays again). ``keep_out``:
+    reaches. ``owner``: the new keys, ``<owner>/port<k>`` after the layout's own (a build does not
+    carry them over from the committed layout, as it does not the old step's ``r<k>``: each
+    build lays them again, the same ones for the same layout). ``keep_out``:
     tiles no roboport may use. The search is :func:`cover_robots`' greedy one (the spot reaching
     the most chests left, ties nearest their centre, then north, then west) inside the layout's
     frame, on ``spots.Spots``.
