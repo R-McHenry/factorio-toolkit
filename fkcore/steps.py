@@ -365,12 +365,20 @@ def _classify(new, prev):
     return out
 
 
-_OWN_POLE = re.compile(r"[prs]\d+")   # a cover's own: poles p<k>, roboports r<k>, storage s<k>
+#: a cover's own: the steps' poles p<k>, roboports r<k>, storage s<k>; the tools' poles pole<k>
+#: (``power.poles``) and roboports port<k> (``robots.ports``)
+_OWN_POLE = re.compile(r"(?:[prs]|pole|port)\d+")
 
 
 def _pinned_covers(new, prev, cat):
     """Carry over a cover's pinned entities (a merged factory's poles, hand-placed ones: every
-    entity under a cover that is not the cover's own ``p<k>``) from the committed .fkp."""
+    entity under a cover that is not the cover's own ``p<k>``) from the committed .fkp.
+
+    exp10 finding 20: the tools' own poles and roboports (``power/pole<k>``, ``robots/port<k>``)
+    were carried over too, as if the designer had placed them, so the next build routed round
+    the last build's grid and ``power.poles`` kept it: what the toolkit laid last build was an
+    input of the next. They are laid again each build, from this build's layout alone; a pole
+    the designer adds under another key is still carried."""
     if prev is None:
         return 0
     taken = set()
@@ -2108,7 +2116,7 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
           first=(), skip=(), memo=None, again=(), on_net=None, on_reach=None, seeds=None,
           retry="changed", pipe=None, store=None, keep=(), stale=None, regions=(),
           pinned_hand=None, hand_size=None, costs=None, standing=None, manual=(),
-          net_settings=None, asks=None, only=None):
+          net_settings=None, asks=None, only=None, kept_seeds=None):
     """One factory's nets routed: ``route.route_layout`` as it is, behind the step's name.
     -> ``route.Routed`` (``layout`` with the carriers added, ``routed``, ``failed`` {net: why},
     ``kept``, ``patched``, ``again``, ``maxflow``, ``memo``, ``compiled``, ``passthrough``,
@@ -2146,7 +2154,8 @@ def route(flat, layout, cat, *, bounds=None, margin=4, retries=None, limit=60000
         first=first, skip=skip, memo=memo, again=again, on_net=on_net,
         on_reach=on_reach, seeds=seeds, retry=retry, pipe=pipe, store=store, keep=keep,
         stale=stale, regions=regions, pinned_hand=pinned_hand, hand_size=hand_size, costs=costs,
-        standing=standing, manual=manual, net_settings=net_settings, asks=asks, only=only)
+        standing=standing, manual=manual, net_settings=net_settings, asks=asks, only=only,
+        kept_seeds=kept_seeds)
 
 
 def route_unit(flat, layout, cat, unit, **settings):

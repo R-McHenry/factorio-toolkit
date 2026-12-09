@@ -565,8 +565,10 @@ b.layouts  b.take(layouts=...)  b.say(text)  b.stop(reason)
 `kinds` lists the kinds allowed, first preferred: a later one goes only where the first has no
 spot or cannot bridge a gap. `roots` are what the network must join (the plant's poles: keys,
 poles, or tiles a pole stands on). `keep` (default: every pole of the layout) stand; a pole
-outside it is laid without. Poles you took in once are rows of your layout from then on: the
-next build keeps them and the tool adds only what is missing.
+outside it is laid without. The poles and roboports the tools lay (`power/pole<k>`,
+`robots/port<k>`) are not carried into the next build: each build lays them again from its own
+layout, so the same design gives the same grid under the same keys, whatever the build before
+wrote. A pole you place yourself under another key is carried and kept.
 
 `docs\examples\build-power.py` is the default build with the two steps replaced:
 

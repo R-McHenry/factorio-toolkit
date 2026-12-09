@@ -467,9 +467,11 @@ def poles(layout, cat, *, kinds=("medium-electric-pole",), roots=(), keep=None, 
     ``keep``: the layout's poles that stand (keys or entities; None: every one): never moved,
     re-kinded or removed. A pole outside ``keep`` (and not a root) is laid without: its key is in
     ``set_aside``. ``frame``: the box (x0, y0, x1, y1) new poles stand in, in place of the
-    layout's size. ``owner``: the new poles' keys, ``<owner>/pole<k>`` after the layout's own
-    (not the old step's ``p<k>``: a build carries ``pole<k>`` rows over from the committed
-    layout as it carries a pinned pole, where it lays the step's ``p<k>`` again). ``keep_out``:
+    layout's size. ``owner``: the new poles' keys, ``<owner>/pole<k>`` after the layout's own.
+    A build does not carry ``pole<k>`` rows over from the committed layout (exp10 finding 20:
+    the last build's poles were an input of the next), as it does not carry the step's ``p<k>``:
+    each build lays them again from its own layout, the same poles for the same layout; a pole
+    the designer adds under another key is carried and kept. ``keep_out``:
     tiles (x, y) no pole may use. ``units``: the sealed modules as :func:`units` gives them:
     each powers its own frame first (``cover.cover_power_units``).
 

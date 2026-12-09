@@ -595,7 +595,11 @@ def _seed(ctx, factory, net, texts, said, flat=None):
                         f"writes its carriers: {exc}") from None
     rec = design.read_net(design.net_path(ctx.out, factory, key))
     pair = f" (laid with its lane pair {key})" if key != net else ""
-    if design.seeded_with(rec, ents, label=net):
+    # a fresh build routes only the seeds written as ``seeded`` this build (``route``): one
+    # already in the file from the build before is written again, or the fresh build dropped
+    # it when the last build had laid it and kept it when not (exp10 finding 20: two fresh
+    # builds alternated between dh_cd through its seed and dh_cd routed past it)
+    if design.seeded_with(rec, ents, label=net) and not getattr(ctx, "fresh", False):
         return f"{factory} net {net}: its seed stands ({len(ents)} pieces){pair}"
     design.seed(ctx.out, factory, key, ents, label=net)
     return (f"{factory} net {net}: seeded with {len(ents)} pieces{pair}; the route step lays "
@@ -1657,6 +1661,9 @@ def s_route(ctx, args):
                                    on_net=on_net, on_reach=on_reach,
                                    seeds={n: s for n, s in route_seeds.items()
                                           if n not in pinned},
+                                   # exp10 finding 20: a committed route keeps its seed
+                                   kept_seeds={n: s for n, s in route_seeds.items()
+                                               if n in pinned},
                                    retry=str(o["retry_failed"]), store=store,
                                    keep={n for n in pinned if not _inside(n, changed)}
                                    if keep else (),

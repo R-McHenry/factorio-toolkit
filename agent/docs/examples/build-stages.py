@@ -2,8 +2,9 @@
 (TOOLKIT.md, "Stages as a cut"). Each stage is one ``stage.cut`` of the routed layout: every row
 at its place under its key, the parts the stage does not hold yet ``dnp=1``; its roboports and
 poles are laid by ``robots.ports`` and ``power.poles``, an earlier stage's kept as they stand.
-The grid is laid anew each build, stage by stage (the last build's poles and roboports are
-taken out of the routed layout first): the same design gives the same grid under the same keys.
+The grid is laid anew each build, stage by stage (a build does not carry the last build's
+poles and roboports over; any the routed layout holds are taken out first): the same design
+gives the same grid under the same keys.
 Each stage is written as a plain ``.fkp`` file, out\\stages\\<name>.fkp (``fkp.save``); the last
 stage is the whole design, which ``write_layout`` commits as ever.
 
