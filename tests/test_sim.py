@@ -1337,7 +1337,9 @@ class TriggerTest(unittest.TestCase):
         fires = [ln for ln in got if " fires" in ln]
         self.assertEqual(len(fires), 3)                 # 1 min, 3 min, 5 min
         self.assertIn("(time 3)", fires[-1])
-        self.assertIn("never fired: no", got[-1])
+        self.assertIn("never fired: no", got[-2])
+        self.assertEqual(got[-1], "sim: on no never fired; at 8h47m it waited on: "
+                                  "stocked:zz>=10% (not pasted)")
 
     def test_a_when_line_waits_on_a_trigger(self):
         s = self.sim()
@@ -1483,6 +1485,104 @@ class FreeStockTest(unittest.TestCase):
         for ln in fires:
             self.assertIn("8h42m30s", ln)
             self.assertIn("assembling-machine-1 3", ln)
+
+
+class UnfiredTest(unittest.TestCase):
+    """exp10 (12-09): at a play's end each trigger that never fired says which of its tests
+    failed at its last look, and with what value; the runner keeps the same in play.json."""
+
+    BASE = FreeStockTest.BASE
+    AM = FreeStockTest.AM
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-unfired-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+        with open(os.path.join(self.run, "a.bp"), "w") as fh:
+            fh.write("a")
+
+    def sim(self):
+        return FreeStockTest.sim(self)
+
+    def never(self, lines):
+        return [ln for ln in lines if " never fired;" in ln and ln.startswith("sim: on ")]
+
+    def test_one_fires_one_never_does(self):
+        s = self.sim()
+        got = sim.play(s, f"from tl-x\non one when free:{self.AM}>=3 do paste a.bp @0,0 as a\n"
+                          f"on two when {self.AM}>=9 and fired:one do save y\nrun 1m\n",
+                       None, self.run)
+        self.assertIn("play: triggers at the end: 1 of 2 fired; never fired: two", got)
+        self.assertEqual(self.never(got), [
+            "sim: on two never fired; at 8h43m it waited on: assembling-machine-1>=9 (3); "
+            "held: fired:one (true)"])
+        self.assertEqual(got[-1], self.never(got)[0])
+
+    def test_an_or_and_a_not(self):
+        s = self.sim()
+        got = sim.play(s, f"from tl-x\non one when free:{self.AM}>=3 do paste a.bp @0,0 as a\n"
+                          f"on o when {self.AM}>=9 or (ghosts>=5 and fired:one) do save z\n"
+                          f"on n when not fired:one do save w\nrun 1m\n", None, self.run)
+        # n fired at its arming (one had not), so only o is named
+        self.assertEqual(self.never(got), [
+            "sim: on o never fired; at 8h43m it waited on: assembling-machine-1>=9 (3) or "
+            "ghosts>=5 (3)"])
+        s = self.sim()
+        got = sim.play(s, f"from tl-x\non one when free:{self.AM}>=3 do paste a.bp @0,0 as a\n"
+                          f"on two when fired:one do save x\n"
+                          f"on n when ghosts>=1 and not (fired:one or {self.AM}>=9) do save w\n"
+                          "run 1m\n", None, self.run)
+        self.assertEqual(self.never(got), [
+            "sim: on n never fired; at 8h43m it waited on: not fired:one (true); "
+            "held: ghosts>=1 (3)"])
+
+    def test_a_free_test(self):
+        s = self.sim()
+        got = sim.play(s, f"from tl-x\non one when free:{self.AM}>=3 do paste a.bp @0,0 as a\n"
+                          f"on f when free:{self.AM}>=4 do save w\nrun 1m\n", None, self.run)
+        self.assertEqual(self.never(got), [
+            "sim: on f never fired; at 8h43m it waited on: free:assembling-machine-1>=4 "
+            "(0: stock 3, owed 3)"])
+
+    def test_an_error_ends_the_play_with_the_lines_too(self):
+        s = self.sim()
+        said = []
+        with self.assertRaises(sim.SimError):
+            # the when line's test reads an item the game hasn't: an error 20 s in
+            sim.play(s, f"from tl-x\non f when free:{self.AM}>=4 do save w\nrun 20s\n"
+                        "when zz>=1 by +1m\n", None, self.run, say=said.append)
+        self.assertEqual(self.never(said), [
+            "sim: on f never fired; at 8h42m20s it waited on: free:assembling-machine-1>=4 "
+            "(0: stock 0, owed 0)"])
+
+    def test_the_runner_keeps_them_in_play_json(self):
+        plan = os.path.join(self.run, "plan")
+        os.makedirs(plan)
+        script = os.path.join(plan, "p.sim")
+        with open(script, "w") as fh:
+            fh.write(f"from tl-x\non one when {self.AM}>=3 do save x\n"
+                     f"on two when free:{self.AM}>=9 do save y\nrun 1m\n")
+        s = self.sim()
+        pb = sim.Playback(s)
+        pb.write({"status": "starting", "kind": "play", "script": script,
+                  "log": script[:-4] + ".log", "jsonl": script[:-4] + ".jsonl", "log_start": 0,
+                  "spawned": 1000.0, "pid": os.getpid(), "tick": None, "end": None})
+        self.assertEqual(sim.run_detached(s, script, None), 0)
+        info = pb.info()
+        self.assertEqual(info["status"], "done")
+        line = ("sim: on two never fired; at 8h43m it waited on: free:assembling-machine-1>=9 "
+                "(3: stock 3, owed 0)")
+        self.assertEqual(info["unfired"], [{"name": "two", "line": 3, "tick": self.BASE + 3600,
+                                            "failed": ["free:assembling-machine-1>=9 "
+                                                       "(3: stock 3, owed 0)"],
+                                            "held": [], "text": line}])
+        out = []
+        pb.follow(out.append, wait=0)
+        self.assertEqual(self.never(out), [line])        # from the log
+        out = []
+        pb.follow(out.append, wait=0)                    # the log read past: from play.json
+        self.assertEqual(self.never(out), [line])
+        self.assertTrue(out[-1].startswith("play: finished p.sim"), out)
 
 
 class StockForDesignTest(unittest.TestCase):

@@ -802,7 +802,12 @@ reads the ghosts the earlier one just pasted as owed, so two pieces gated on `fr
 the same stock; the line says it: `free:assembling-machine-1 1 (stock 3, owed 2)`.
 A trigger's line says what the game read: `sim: on b fires: cbots_idle>=1 and
 total:iron-plate>=1; cbots_idle 50, iron-plate 57947 made in all`, and the play ends with which
-triggers never fired.
+triggers never fired. However the play ends (its last line, `fk sim stop`, an error), each trigger
+that never fired gets a line with its last look, the tests that held it first, each with what the
+game read: `sim: on head never fired; at 1h00m it waited on: assembling-machine-1>=3 (2),
+free:fast-inserter>=4 (1: stock 5, owed 4); held: fired:burners (true)` (an `or` names each of
+its parts, `not X` names X as it read); `fk sim read` prints these lines again after the play has
+ended, from `unfired` in `sim\play.json`.
 **Settings-only pastes (5.0.14): switches as triggers.** A cumulative stage paste can't fire out of
 order: an earlier stage's file pasted after a later one orders the later rows out. A switch that
 only changes makers' recipes, requests and caps (a boot maker from red to green science once
