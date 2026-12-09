@@ -960,7 +960,7 @@ circuits belt-switch: gated net bay/tap_: 1 carrier if=iron-plate>0 on bay/sw
 ```
 
 ```
-belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 691 entities, 639 edges, 0 underground pairs
+belt-switch: 116 nets: 116 connected, 0 open, 0 unrouted; 0 SPILL; 690 entities, 638 edges, 0 underground pairs
 ```
 
 A gated net whose route has no inserter or pump is switched at its trunk belt, the first belt
@@ -1400,8 +1400,8 @@ inside that routed whole.
 tile, `p1 = Plas2 @(0, 1)` in `PlasPair`, and build again:
 
 ```
-red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (c91610fa) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
-red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 8c5ae851234befd8bf0a)
+red-chain: compiled  chain/pl: not in the store; PlasPair's last entry (3bc9ce13) differs in instances, net coal_/goals, net gas/reserved, net plastic_a_/starts, standing
+red-chain: compiled  chain/pl/p1: 3 nets laid from the store (Plas2 3b3d4f58bdc70ab60457)
 red-chain: compiled  stored chain, chain/pl (out/compiled): laid from there wherever each stands next
 red-chain: 6 routed, 79 kept, 33 pass-through (83 pinned from the committed .fkp, 3 laid from the compiled store), 0 failed, 1 pass
 ```
