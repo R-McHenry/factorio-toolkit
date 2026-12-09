@@ -785,7 +785,7 @@ new iron row is on") and `researched:TECH`; its line says which way it ended and
 After a `when` line an `at TIME` that the game is already past runs nothing: it means "not before".
 **Triggers (4.0.22):** `on NAME [repeat TIME] when COND do ACTION [; ACTION]` arms a trigger: from
 its line on, while time runs, its condition is read every 10 game seconds and the first time it
-holds its actions run (`place`, `paste`, `remove`, `decon`, `game`, `save`, `speed`); `repeat 5m`
+holds its actions run (`place`, `paste`, `remove`, `decon`, `game`, `save`, `speed`, and `stop` and `warn`, below); `repeat 5m`
 arms it again 5 game minutes after each firing. Triggers never wait on each other or on the
 script's lines; a script of triggers ends on a line that moves time, such as `when fired:launch
 by 6h`. Conditions (in `on` and `when` lines) join tests with `and`, `or`, `not` and parentheses.
@@ -793,13 +793,29 @@ Besides the tests above: `total:ITEM>=N` (made in all), `cbots_active<=N` (and `
 `cbots`, `lbots_active`, `lbots_idle`, `lbots`: robots in the logistic networks, out or docked),
 `finished@X,Y>=N` (the crafting machine there: its products finished), `time>=2h`,
 `built:NAME>=90%` (the share of placement NAME's rows built), `stocked:NAME>=100%` (the share of
-what its unbuilt rows need that the network holds) and `fired:NAME`; each takes `<`, `>`, `<=` or
+what its unbuilt rows need that the network holds) and `fired:NAME` (`fired:NAME+TIME`, below); each takes `<`, `>`, `<=` or
 `>=`. `free:ITEM>=N` is the stock `ITEM>=N` reads less what is still owed out of it: one placing
 item for each of your ghosts on the surface, and the modules and other items your ghosts and
 item-request proxies ask for, from any placement (`ITEM>=N` counts stock those ghosts are about to
 take). Triggers that hold at the same look fire in script order, and a later one's `free:` test
 reads the ghosts the earlier one just pasted as owed, so two pieces gated on `free:` never claim
 the same stock; the line says it: `free:assembling-machine-1 1 (stock 3, owed 2)`.
+The same look holds for `fired:NAME`: a trigger later in the script than NAME reads NAME as fired
+in the look NAME fired in, so both act at the same tick (`on sw_req when ...` then `on sw when
+fired:sw_req` switch together, with no game time between them). For a gap, `fired:NAME+TIME`
+holds once at least TIME of game time has passed since NAME first fired (`fired:sw_req+10s`,
+`fired:boot+1m`; times as `at` takes them). Looks are 10 game seconds apart, so `+10s` acts at the
+next look and `+15s` at the look after; its line reads `sw_req fired 10s ago`.
+**Asserts (5.0.21):** two actions only a trigger has. `stop "REASON"` ends the play in the look
+the trigger fires in: `on assert_boot when time>=10m and not fired:boot_built do stop "boot not
+built by 0:10"` prints `sim: stopped by assert_boot: boot not built by 0:10 (at 0h10m)`, and the
+game is left as `fk sim stop` leaves it (paused at that tick, the planner up); the actions after
+it and the triggers after it in the script don't run in that look. The never-fired lines still
+follow, `sim\play.json` keeps `"stop": {"by": "trigger", "trigger", "line", "reason", "tick"}`
+(`{"by": "fk sim stop"}` for yours), and `fk sim read` ends with `play: stopped p.sim at tick
+36000 (0h10m) by trigger assert_boot (line 4): boot not built by 0:10`. `warn "TEXT"` prints
+`sim: WARNING from NAME: TEXT (at 0h10m)` and plays on (with `repeat`, every time it fires).
+The text runs to the next `;`; its quotes are optional.
 A trigger's line says what the game read: `sim: on b fires: cbots_idle>=1 and
 total:iron-plate>=1; cbots_idle 50, iron-plate 57947 made in all`, and the play ends with which
 triggers never fired. However the play ends (its last line, `fk sim stop`, an error), each trigger
