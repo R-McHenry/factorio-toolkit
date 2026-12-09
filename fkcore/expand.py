@@ -43,7 +43,8 @@ from . import fkp as fkpmod
 from . import quality as _quality
 from . import placer
 from .codec import config_text
-from .compose import turn
+from . import frames
+from .compose import turn, turn_rigid, unturn
 from .frame import Frame
 from . import hull as hullmod
 from .fragments import E, N, S, W, FEnt, Fragment, FragmentError, Role, _finish, fragment
@@ -161,12 +162,26 @@ _STEP = {N: (0, -1), E: (1, 0), S: (0, 1), W: (-1, 0)}
 
 def _unturn(x, y, size, rot):
     """A point in the factory frame -> the instance's own frame (the inverse of ``compose.turn``):
-    ``turn`` of this is ``(x, y)`` again."""
-    w, h = size
-    for _ in range(rot % 4):
-        x, y = y, w - x
-        w, h = h, w
-    return x, y
+    ``turn`` of this is ``(x, y)`` again. ``size`` is the instance's unturned (w, h). Through
+    ``frames`` (``compose.unturn``): before, a frame that isn't square came back a tile off at rot
+    1 and 3 (ISOTROPY-AUDIT rule 5)."""
+    return unturn(x, y, rot, size)
+
+
+def _turn_entity(cat, name, x, y, d, rot, size):
+    """(x, y, d): an entity of a fragment (or a Literal) at centre (x, y) facing ``d`` in its
+    instance's frame of ``size``, turned ``rot`` as ``compose.turn`` turns the frame. Its
+    footprint turns whole (``frames.Footprint``), centre and size together: an entity with no
+    direction (``d`` None, the game's north) whose footprint isn't square (a combinator, 1x2)
+    takes the turned direction, so it covers 2x1 at rot 1 and 3 where its centre now is; a square
+    one keeps None (ISOTROPY-AUDIT rule 6)."""
+    r = turn_rigid(rot % 4, (size[0], size[1]))
+    if d is not None or not rot % 4 or cat is None or not cat.has_entity(name):
+        x, y = r.point(x, y)
+        return x, y, (None if d is None else r.dir(d))
+    w, h = cat.size(name)
+    fp = frames.apply(r, frames.Footprint(x, y, w, h, frames.N))
+    return fp.x, fp.y, (fp.dir if w != h else None)
 
 
 def _port_tile(port, frame, choice=None):
@@ -1084,7 +1099,7 @@ def expand_factory(flat, cat, previous=None, ground=None, log=None, checks=None)
             lay.insts[path] = fkpmod.Inst(path, "Literal", params, x0, y0, rot, sig)
             carry = _port_carriers(flat, path, ents)
             for e in ents:
-                x, y, d = turn(float(e.x), float(e.y), e.dir, rot, size)
+                x, y, d = _turn_entity(cat, e.name, float(e.x), float(e.y), e.dir, rot, size)
                 attrs = dict(armsmod.turned(e.attrs, rot))
                 if attrs.get("net") in carry:
                     attrs["net"] = carry[attrs["net"]]
@@ -1156,7 +1171,7 @@ def _put(lay, path, inst, frag, binding, at, notes, cat=None, skip=(), extra=Non
     for fe in frag.entities:
         if fe.local in skip:
             continue
-        x, y, d = turn(float(fe.x), float(fe.y), fe.dir, rot, frag.size)
+        x, y, d = _turn_entity(cat, fe.name, float(fe.x), float(fe.y), fe.dir, rot, frag.size)
         attrs = dict(armsmod.turned(fe.attrs, rot))
         if extra and fe.local in extra:
             attrs.update(extra[fe.local])

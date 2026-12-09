@@ -1,7 +1,9 @@
 """frames: one coordinate system for the whole toolkit (assessment-20261208/ISOTROPY-AUDIT.md).
 
-Nothing in the toolkit calls this module yet. It is the foundation the isotropy migration starts
-from, with its acceptance test in tests/test_frames.py.
+It is the foundation the isotropy migration starts from, with its acceptance test in
+tests/test_frames.py. Its first callers fix the audit's rules 4 to 6 (tests/test_rot_bugs.py):
+``compose.turn`` and its inverse ``compose.unturn`` (``expand._unturn``), an entity's footprint
+turned whole in ``expand._put``, and ``elaborate._beacons`` placing machines by the hint frames.
 
 **The model** is a scene graph, as in Unity's Transform or Godot's Node2D:
 

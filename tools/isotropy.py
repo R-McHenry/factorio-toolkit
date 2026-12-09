@@ -275,7 +275,10 @@ def paper_build(src_path, mode, at, rot, base, plot, cat, keep=False, label=None
         return b
     for key, e in lay.entities.items():
         x, y = u.pt(e.x, e.y)
-        d16 = u.dir(e.dir)
+        facing = e.dir
+        if facing is None and cat.has_entity(e.name) and len(set(cat.size(e.name))) == 2:
+            facing = 0   # a footprint that isn't square, with no direction, faces north
+        d16 = u.dir(facing)
         net = _route_net(key, e)
         if net is not None:
             b.routes.setdefault(net, Counter())[(e.name, x, y, d16, e.attrs.get("ug"))] += 1
