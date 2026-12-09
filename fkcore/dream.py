@@ -400,6 +400,8 @@ class Machine:
             except KeyError:
                 raise DreamError(f"line {row.line}: {row.what}: not a recipe") from None
             self.ins, self.outs, self.recipe = needs, makes, row.what
+            for free in phys.get("free", []):        # water: a pump beside the plant
+                self.ins.pop(free, None)
         if fe.get("burner") and self.kind != "generator":
             self.ins[phys["fuel"]] = self.ins.get(phys["fuel"], 0.0) \
                 + float(fe["energy_w"]) / phys["fuel_j"]
@@ -428,7 +430,7 @@ def estimate(spec, cat, profile, zones, storage):
     outside = (made | used) - inside - set(spec.belts)
     fluids = set(_facts.load()["fluids"])
     wet = outside & fluids
-    if wet:
+    if wet and not spec.local:
         raise DreamError(f"line {spec.line}: module {spec.name}: robots do not carry "
                          f"{', '.join(sorted(wet))}; pipe it in or out with "
                          f"'belt FLUID from ZONE', or make it local")
@@ -466,20 +468,35 @@ def estimate(spec, cat, profile, zones, storage):
         bill["transport-belt"] = bill.get("transport-belt", 0.0) + math.ceil(belts)
     if arms:
         bill["inserter"] = bill.get("inserter", 0.0) + math.ceil(arms)
-    if any(m.watts or m.gen_w for m in machines):
+    powered = sum(m.footprint * r.n for m, r in zip(machines, spec.rows)
+                  if m.watts or m.gen_w or (m.kind in ("assembling-machine", "furnace", "lab")
+                                            and (set(m.ins) | set(m.outs)) - fluids))
+    if powered:          # poles for what draws or makes power, and for the inserters that feed
+        #                  a machine (a stone furnace too); a burner drill needs none
         pole = craft["pole"]
         cover = (2 * cat.pole_supply(pole)) ** 2
-        bill[pole] = bill.get(pole, 0.0) + math.ceil(craft["pole_factor"] * area / cover)
+        bill[pole] = bill.get(pole, 0.0) + math.ceil(craft["pole_factor"] * craft["pack"]
+                                                     * powered / cover)
     p_route = min(0.95, craft["route_base"] + craft["route_per_net"] * nets
                   + craft["route_per_trunk"] * trunks)
-    d_build = dist(zones[storage], zones[spec.zone])
+    for m, r in zip(machines, spec.rows):
+        if m.resource and m.resource not in zones[spec.zone]["ore"]:
+            raise DreamError(f"line {r.line}: {spec.zone} has no {m.resource} "
+                             f"(zone {spec.zone} @X,Y ore {m.resource} AMOUNT)")
+    d_build = flight(zones[storage], zones[spec.zone])
     return {"machines": machines, "footprint": foot, "area": area, "nets": nets,
             "belts": math.ceil(belts), "bill": bill, "p_route": p_route, "trunks": trunks,
-            "d": d_build}
+            "d": d_build, "inside": inside - {"_packs"}}
 
 
 def dist(a, b):
+    """Belt distance: belts go square."""
     return abs(a["x"] - b["x"]) + abs(a["y"] - b["y"])
+
+
+def flight(a, b):
+    """Robot distance: robots fly straight."""
+    return math.hypot(a["x"] - b["x"], a["y"] - b["y"])
 
 
 def hazards(script, profile):
@@ -549,6 +566,7 @@ class Inst:
         self.state = "building"                    # building, waiting, active, removed
         self.pasted = t
         self.delivered = {k: 0.0 for k in est["bill"]}
+        self.subs: dict[str, float] = {}           # stand-ins delivered (fast for plain)
         self.active_at = None
         self.waiting_for = set()
         self.stopped_until = 0.0
@@ -744,6 +762,12 @@ class Dream:
             return
         for k, v in inst.delivered.items():
             self.stock[k] = self.stock.get(k, 0.0) + v
+        for k, v in inst.subs.items():                 # a stand-in comes back as itself
+            self.stock[k] = self.stock.get(k, 0.0) + v
+            for item, alts in self.p["craft"].get("substitutes", {}).items():
+                if k in alts:
+                    self.stock[item] = self.stock.get(item, 0.0) - v
+                    break
         inst.state = "removed"
 
     # -- the step --------------------------------------------------------------------------
@@ -761,6 +785,41 @@ class Dream:
         v = phys[f"{kind}_speed"] * self._speed_k
         return (2 * d + phys["trip_overhead_tiles"]) / v / phys["robot_cargo"]
 
+    @staticmethod
+    def _by_robot(inst, items):
+        """What of these items a module trades by robot: not belted, not made and used inside
+        it (what a cell makes for itself stays on its belt, and backs up there)."""
+        return {k for k in items if k != "_research" and k not in inst.spec.belts
+                and k not in inst.est["inside"]}
+
+    def _robot_need(self, flows):
+        """Robot-seconds a second the logistic fleet owes: robots carry each item from the
+        modules that make it straight to the modules that use it; what is left over goes to
+        storage, and what is short comes from it."""
+        zones, store = self.s.zones, self.s.zones[self.s.storage]
+        by_item: dict[str, tuple[list, list]] = {}
+        for name, net in flows.items():
+            z = zones[self.mods[name].spec.zone]
+            for k, v in net.items():
+                if abs(v) > 1e-12:
+                    by_item.setdefault(k, ([], []))[0 if v > 0 else 1].append((z, abs(v)))
+
+        def rps(a, b):
+            return self._rps(flight(a, b), "logistic")
+
+        need = 0.0
+        for k, (makes, uses) in by_item.items():
+            sp, sc = sum(v for _, v in makes), sum(v for _, v in uses)
+            direct = min(sp, sc)
+            for zc, c in uses:
+                from_makers = c * direct / sc if sc else 0.0
+                for zp, p in makes:
+                    need += from_makers * p / sp * rps(zp, zc)
+                need += (c - from_makers) * rps(store, zc)          # short: from storage
+            for zp, p in makes:
+                need += (sp - direct) * p / sp * rps(zp, store) if sp else 0.0   # surplus
+        return need
+
     def _build(self, dt):
         budget = self.stock.get("construction-robot", 0.0) * dt
         for inst in self.mods.values():
@@ -771,14 +830,21 @@ class Dream:
                     rem = need - inst.delivered[item]
                     if rem <= 1e-9:
                         continue
-                    have = self.stock.get(item, 0.0)
-                    k = min(rem, have, budget / rps if rps else rem)
-                    if k < rem and have < rem:
-                        inst.waiting_for.add(item)
-                    if k > 0:
-                        self.stock[item] = have - k
-                        inst.delivered[item] += k
-                        budget -= k * rps
+                    srcs = [item] + self.p["craft"].get("substitutes", {}).get(item, [])
+                    if sum(self.stock.get(x, 0.0) for x in srcs) < rem:
+                        inst.waiting_for.add(item)          # short of it, not of robots
+                    for src in srcs:
+                        have = self.stock.get(src, 0.0)
+                        k = min(rem, have, budget / rps if rps else rem)
+                        if k > 0:
+                            self.stock[src] = have - k
+                            inst.delivered[item] += k
+                            if src != item:
+                                inst.subs[src] = inst.subs.get(src, 0.0) + k
+                            budget -= k * rps
+                            rem -= k
+                        if rem <= 1e-9:
+                            break
                 if all(need - inst.delivered[i] <= 1e-6 for i, need in inst.est["bill"].items()):
                     inst.state = "waiting"
                     inst.active_at = self.t + dt + inst.route_delay
@@ -896,8 +962,8 @@ class Dream:
                     umax *= self._power_factor
                 if m.gen_w:
                     umax *= min(1.0, self._draw_w / max(self.power_w + self._gen_w(), 1.0))
-                if not inst.spec.local:
-                    umax *= self._robot_factor
+                if not inst.spec.local and self._by_robot(inst, set(ins) | set(outs)):
+                    umax *= self._robot_factor             # it waits on robots
                 rows.append((inst, m, r, ins, outs, umax))
         u = [x[5] for x in rows]
         for _ in range(12):                            # share short items by appetite
@@ -928,16 +994,9 @@ class Dream:
             draw += m.watts * r.n * ui
             if not inst.spec.local:                    # what a module trades goes by robot
                 net = flows.setdefault(inst.spec.name, {})
-                for k, v in ins.items():
-                    if k not in inst.spec.belts:
-                        net[k] = net.get(k, 0.0) - v * ui
-                for k, v in outs.items():
-                    if k != "_research" and k not in inst.spec.belts:
-                        net[k] = net.get(k, 0.0) + v * ui
-        for name, net in flows.items():
-            inst = self.mods[name]
-            rps = self._rps(inst.est["d"], "logistic")
-            robot_need += sum(abs(v) for v in net.values()) * rps
+                for k in self._by_robot(inst, set(ins) | set(outs)):
+                    net[k] = net.get(k, 0.0) + (outs.get(k, 0.0) - ins.get(k, 0.0)) * ui
+        robot_need = self._robot_need(flows)
         fleet = self.stock.get("logistic-robot", 0.0)
         want = robot_need / max(self._robot_factor, 1e-3)
         self._robot_factor = 1.0 if want <= fleet else max(0.05, fleet / want)

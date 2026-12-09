@@ -1,40 +1,52 @@
 {
-  "source": "unfitted defaults, 2026-12-09: physics from the base game, craft constants are guesses until fit_carriers and the hazard fits replace them",
-  "plays": 0,
-  "physics": {
-    "_note": "the same for every player; never fitted",
-    "construction_speed": 3.6,
-    "logistic_speed": 3.0,
-    "robot_cargo": 1,
-    "trip_overhead_tiles": 10,
-    "fuel": "coal",
-    "fuel_j": 4000000,
-    "solar_avg_w": 42000,
-    "belt_items_s": 15,
-    "pipe_units_s": 1000,
-    "research_unit_s": 15
+ "source": "unfitted defaults, 2026-12-09: physics from the base game, craft constants are guesses until fit_carriers and the hazard fits replace them",
+ "plays": 0,
+ "physics": {
+  "_note": "the same for every player; never fitted",
+  "construction_speed": 3.6,
+  "logistic_speed": 3.0,
+  "robot_cargo": 1,
+  "trip_overhead_tiles": 10,
+  "fuel": "coal",
+  "fuel_j": 4000000,
+  "solar_avg_w": 42000,
+  "belt_items_s": 15,
+  "pipe_units_s": 1000,
+  "free": [
+   "water"
+  ],
+  "research_unit_s": 15
+ },
+ "craft": {
+  "_note": "fitted per player, run or toolkit release: the skill profile",
+  "pack": 2.5,
+  "belts_per_side": 1.0,
+  "belts_per_net": 4,
+  "inserters_per_machine": 2,
+  "requesters_per_machine": 0.5,
+  "providers_per_machine": 0.5,
+  "pole": "small-electric-pole",
+  "pole_factor": 1.5,
+  "route_base": 0.02,
+  "route_per_net": 0.01,
+  "route_per_trunk": 0.05,
+  "route_fix_s": 900,
+  "hazard_delay_s": 600,
+  "hazards": {
+   "byproduct": 0.5,
+   "uncapped": 0.3,
+   "recipe_swap": 0.4
   },
-  "craft": {
-    "_note": "fitted per player, run or toolkit release: the skill profile",
-    "pack": 2.5,
-    "belts_per_side": 1.0,
-    "belts_per_net": 4,
-    "inserters_per_machine": 2,
-    "requesters_per_machine": 0.5,
-    "providers_per_machine": 0.5,
-    "pole": "small-electric-pole",
-    "pole_factor": 1.5,
-    "route_base": 0.02,
-    "route_per_net": 0.01,
-    "route_per_trunk": 0.05,
-    "route_fix_s": 900,
-    "hazard_delay_s": 600,
-    "hazards": {
-      "byproduct": 0.5,
-      "uncapped": 0.3,
-      "recipe_swap": 0.4
-    },
-    "robots_sigma": 0.25,
-    "carriers_sigma": 0.3
+  "robots_sigma": 0.25,
+  "carriers_sigma": 0.3,
+  "substitutes": {
+   "inserter": [
+    "fast-inserter",
+    "long-handed-inserter"
+   ],
+   "small-electric-pole": [
+    "medium-electric-pole"
+   ]
   }
+ }
 }

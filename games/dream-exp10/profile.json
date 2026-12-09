@@ -1,0 +1,3 @@
+{"source": "unfitted defaults; exp10: medium poles (no wood for small ones); a requester or provider per 4 machines (exp10's cells ran on the kit's 10 each); a third of the poles (the tick-0 grid of 77 already runs through the head, bus and columns; a guess)",
+ "craft": {"pole": "medium-electric-pole", "pole_factor": 0.5,
+           "requesters_per_machine": 0.25, "providers_per_machine": 0.25}}

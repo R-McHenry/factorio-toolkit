@@ -1,0 +1,304 @@
+# written by variants.py from exp10.template with BASE: edit those
+# exp10, dreamt: the kit, the map and the stages of C:\fk-exp\exp10 (game/stages.py and
+# plan/SIZING.md as of 2026-12-09 22:03), played to exp10's measure: 50 flying robot frames.
+#   python -m fkcore.dream run games/dream-exp10/exp10.dream
+# Variants: games/dream-exp10/variants.py. The numbers in brackets are this file's knobs.
+
+techs game-2.1.26
+profile profile.json
+power 360kW                         # six solar panels until the reactor is hot
+
+# the kit: 30 kinds, 2,516 items (AGENTS.md). Poles: 77 of the 93 go into the tick-0 grid
+# and the roboport backbone, which the dream does not model, so 16 are free.
+kit iron-ore 400
+kit copper-ore 400
+kit coal 200
+kit stone 200
+kit iron-plate 200
+kit copper-plate 200
+kit pipe 200
+kit transport-belt 200
+kit medium-electric-pole 16
+kit inserter 50
+kit fast-inserter 20
+kit long-handed-inserter 20
+kit underground-belt 20
+kit splitter 10
+kit burner-mining-drill 10
+kit assembling-machine-1 3
+kit construction-robot 50
+kit logistic-robot 50
+kit passive-provider-chest 10
+kit requester-chest 10
+kit storage-chest 10
+kit offshore-pump 4
+
+zone kit @0,0
+zone iron @30,110 ore iron-ore 450303     # columns A and B, x 26-38, y 100-149
+zone copper @58,94 ore copper-ore 230288
+zone coal @81,46 ore coal 209820
+zone stone @45,58 ore stone 177000
+zone bus @34,70                     # the bus mall column, x 33..35, y 62-81
+zone boot2 @52,58
+zone oil @11,-10 ore crude-oil 100        # three wells at 100% (300,000 each)
+storage kit
+
+# -- tick 0: the boot, on the kit's three assemblers and its ore -------------------------------
+module boot_f in kit
+  1 assembling-machine-1 stone-furnace
+module sm in kit                    # sm_fe and sm_cu: kit ore, 2x3 stone furnaces, chest-fed
+  6 stone-furnace iron-plate
+  6 stone-furnace copper-plate
+module boot_parts in kit
+  1 assembling-machine-1 iron-gear-wheel
+  1 assembling-machine-1 copper-cable
+  1 assembling-machine-1 electronic-circuit
+module boot_sci in kit
+  1 assembling-machine-1 automation-science-pack
+  1 assembling-machine-1 lab
+  1 assembling-machine-1 iron-gear-wheel
+module boot_asm in kit              # boot_c: assemblers (gears from stock)
+  1 assembling-machine-1 assembling-machine-1
+  1 assembling-machine-1 copper-cable
+  1 assembling-machine-1 electronic-circuit
+module boot2 in kit                 # boot2 and boot2req: belts, inserters, drills, by robot
+  1 assembling-machine-1 transport-belt
+  1 assembling-machine-1 inserter
+  1 assembling-machine-1 iron-gear-wheel
+  1 assembling-machine-1 electric-mining-drill
+  1 assembling-machine-1 automation-science-pack
+module labs0 in kit
+  local
+  2 lab research
+
+# -- 0:03:30: burners (kit burner drills), coal ----------------------------------------------
+module coal_b in coal
+  3 burner-mining-drill coal
+  # its coal goes by robot
+module fe_burn in iron              # BurnerCell n=4, at the head
+  4 burner-mining-drill iron-ore
+  4 stone-furnace iron-plate
+  belt iron-plate                   # onto the head's belt
+  # coal by robot, from storage
+module cu_burn in copper            # BurnerCell n=3
+  3 burner-mining-drill copper-ore
+  3 stone-furnace copper-plate
+  belt copper-plate
+  # coal by robot, from storage
+
+# -- the mall, on the bus --------------------------------------------------------------------
+module mall in bus
+  local                             # bus-fed: the kit's 10 requesters are all there will be
+  1 assembling-machine-1 assembling-machine-1
+  1 assembling-machine-1 electric-mining-drill
+  1 assembling-machine-1 inserter
+  1 assembling-machine-1 transport-belt
+  1 assembling-machine-1 stone-furnace
+  1 assembling-machine-1 iron-gear-wheel
+  1 assembling-machine-1 lab
+  belt iron-plate from iron
+module circ in bus                  # dh_c and dh_k [1 circuit makers, 3 cable : 2 circuit]
+  local                             # bus-fed: the kit's 10 requesters are all there will be
+  1 assembling-machine-1 electronic-circuit
+  1 assembling-machine-1 copper-cable
+  belt copper-plate from copper
+  belt iron-plate
+module poles in bus                 # a pole maker, once EED1 is in
+  local                             # bus-fed: the kit's 10 requesters are all there will be
+  1 assembling-machine-1 medium-electric-pole
+  1 assembling-machine-1 iron-stick
+module mall2 in bus                 # the oil mall: pumpjacks, refinery, chemical plants
+  local
+  1 assembling-machine-1 pumpjack
+  1 assembling-machine-1 oil-refinery
+  1 assembling-machine-1 chemical-plant
+  1 assembling-machine-1 pipe
+  2 stone-furnace stone-brick
+module stone_m in stone             # sd: stone for furnaces
+  2 electric-mining-drill stone
+
+# -- the ore columns: one chunk is 10 drills and 16 furnaces (300 iron a minute) ---------------
+module coal_e in coal
+  6 electric-mining-drill coal
+  belt coal
+module fe1 in iron
+  10 electric-mining-drill iron-ore
+  16 stone-furnace iron-plate
+  belt iron-plate
+  belt coal from coal
+module fe2 in iron
+  10 electric-mining-drill iron-ore
+  16 stone-furnace iron-plate
+  belt iron-plate
+  belt coal
+module fe3 in iron
+  10 electric-mining-drill iron-ore
+  16 stone-furnace iron-plate
+  belt iron-plate
+  belt coal
+module fe4 in iron
+  10 electric-mining-drill iron-ore
+  16 stone-furnace iron-plate
+  belt iron-plate
+  belt coal
+module cu1 in copper
+  6 electric-mining-drill copper-ore
+  10 stone-furnace copper-plate
+  belt copper-plate
+  belt coal from coal
+module cu2 in copper
+  6 electric-mining-drill copper-ore
+  10 stone-furnace copper-plate
+  belt copper-plate
+  belt coal
+module steel in iron
+  4 stone-furnace steel-plate
+  belt coal
+  belt iron-plate
+
+# -- science ---------------------------------------------------------------------------------
+module red in bus                   # rg1: red at 6 a minute an assembler
+  local                             # bus-fed: the kit's 10 requesters are all there will be
+  10 assembling-machine-1 automation-science-pack
+  2 assembling-machine-1 iron-gear-wheel
+  belt iron-plate
+  belt copper-plate
+  belt automation-science-pack
+module green in bus
+  local                             # bus-fed: the kit's 10 requesters are all there will be
+  12 assembling-machine-1 logistic-science-pack
+  2 assembling-machine-1 inserter
+  1 assembling-machine-1 transport-belt
+  2 assembling-machine-1 iron-gear-wheel
+  belt iron-plate
+  belt electronic-circuit
+  belt logistic-science-pack
+module labs in bus                  # labs, labA, labB: 20 labs on a sushi belt off the bus
+  local                             # bus-fed: the kit's 10 requesters are all there will be
+  20 lab research
+  belt automation-science-pack
+  belt logistic-science-pack
+  belt chemical-science-pack
+
+# -- oil, blue, and the frames ------------------------------------------------------------------
+module wells in oil
+  3 pumpjack crude-oil
+  belt crude-oil
+module refinery in kit              # pumps, refinery, sulfur: plastic and sulfur for blue
+  local
+  1 oil-refinery basic-oil-processing
+  1 chemical-plant plastic-bar
+  1 chemical-plant sulfur
+  belt crude-oil from oil
+module blue in bus
+  local                             # bus-fed: the kit's 10 requesters are all there will be
+  8 assembling-machine-1 chemical-science-pack
+  4 assembling-machine-1 engine-unit
+  3 assembling-machine-1 advanced-circuit
+  2 assembling-machine-1 iron-gear-wheel
+  2 assembling-machine-1 pipe
+  belt iron-plate
+  belt copper-plate
+  belt chemical-science-pack
+module advoil in kit                # lubricant and acid for the frames; light oil cracked
+  local
+  1 oil-refinery advanced-oil-processing
+  1 chemical-plant lubricant
+  1 chemical-plant light-oil-cracking
+  1 chemical-plant sulfur
+  1 chemical-plant sulfuric-acid
+  belt crude-oil from oil
+module frames in kit
+  local
+  2 chemical-plant battery
+  2 assembling-machine-1 electric-engine-unit
+  4 assembling-machine-1 flying-robot-frame
+
+# -- the play ----------------------------------------------------------------------------------
+paste boot_f
+paste sm
+cap stone-furnace 30
+research automation electric-mining-drill logistics
+at 0:03:30
+power +40MW                         # the reactor is hot
+cap coal 100                        # coal by robot only as it is owed: the chest fills, the drill stops
+paste coal_b
+paste fe_burn
+paste cu_burn
+when stock stone-furnace >= 20
+takeup boot_f
+paste boot_parts
+cap iron-gear-wheel 60
+cap electronic-circuit 40
+when stock electronic-circuit >= 20 and stock iron-gear-wheel >= 30
+takeup boot_parts
+paste boot_sci
+cap lab 2
+cap automation-science-pack 40
+when stock lab >= 2
+paste labs0
+when researched automation
+research automation electric-mining-drill logistics fast-inserter steel-processing logistic-science-pack electric-energy-distribution-1 automation-2 engine fluid-handling oil-gathering plastics advanced-circuit sulfur-processing chemical-science-pack battery advanced-oil-processing lubricant electric-engine robotics
+cap automation-science-pack 200
+takeup boot_sci
+paste boot_asm
+cap assembling-machine-1 6
+cap lab 20
+cap iron-gear-wheel 80
+cap electronic-circuit 60
+cap copper-cable 100
+when stock assembling-machine-1 >= 5
+paste boot2
+cap transport-belt 150
+cap inserter 60
+cap electric-mining-drill 12
+when built boot2 and stock assembling-machine-1 >= 2
+paste circ                          # the bus at 0:11:30: circuits, then the mall
+cap electronic-circuit 100
+cap copper-cable 200
+paste mall
+cap stone 200
+paste stone_m
+paste coal_e
+paste fe1
+paste red
+paste cu1
+when built fe1 and built mall
+takeup sm
+takeup boot2
+takeup boot_asm
+when researched logistic-science-pack
+paste green
+cap logistic-science-pack 200
+paste steel
+cap steel-plate 100
+paste fe2
+paste labs
+when researched electric-energy-distribution-1
+paste poles
+cap medium-electric-pole 40
+cap iron-stick 40
+paste cu2
+paste fe3
+when researched steel-processing
+paste mall2
+cap pumpjack 3
+cap oil-refinery 2
+cap chemical-plant 10
+cap stone-brick 50
+when researched oil-gathering
+paste wells
+paste refinery
+cap plastic-bar 100
+cap sulfur 100
+paste fe4
+when researched chemical-science-pack
+paste blue
+cap engine-unit 30
+cap advanced-circuit 40
+cap pipe 60
+when researched advanced-oil-processing
+paste advoil
+when researched robotics
+paste frames
+goal made flying-robot-frame >= 50

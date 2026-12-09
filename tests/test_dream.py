@@ -20,6 +20,7 @@ kit requester-chest 20
 kit passive-provider-chest 20
 kit construction-robot 10
 kit logistic-robot 10
+kit small-electric-pole 100
 zone home @0,0
 zone far @100,100
 """
@@ -67,7 +68,8 @@ class EstimateTest(unittest.TestCase):
         d = play("module smelt in far\n  2 stone-furnace iron-plate\npaste smelt\n"
                  "goal built smelt\n")
         bill = sum(d.mods["smelt"].est["bill"].values())
-        trip = (2 * 200 + 10) / 3.6                    # robot-seconds an item, cargo 1
+        trip = (2 * math.hypot(100, 100) + 10) / 3.6   # robot-seconds an item, cargo 1;
+        #                                                robots fly straight
         self.assertAlmostEqual(d.goal_at, bill * trip / 10, delta=2 * dream.DT)
 
     def test_a_kit_budget_binds(self):
@@ -310,3 +312,53 @@ class Game21Test(unittest.TestCase):
             'elseif mods["quality"] then data.raw.technology.a.unit.count = 3\n'
             'else data.raw.technology.a.unit.count = 4 end\n', "x")
         self.assertEqual(raw.get("technology").py()["a"]["unit"]["count"], 3)
+
+
+class RobotsTest(unittest.TestCase):
+    """Robots carry maker to user, fly straight, and only what a module trades outside."""
+
+    def test_robots_carry_from_maker_to_user_not_through_storage(self):
+        # coal mined at 'far', burnt at 'near' (beside it): the trip is the short hop
+        txt = ("zone near @100,110\nkit burner-mining-drill 4\nzone far2 @100,100 ore coal 99999\n"
+               "module mine in far2\n  4 burner-mining-drill coal\n"
+               "module smelt in near\n  2 stone-furnace iron-plate\n  belt iron-ore from home\n"
+               "  belt iron-plate\npaste mine\npaste smelt\nrun 0:20:00\n")
+        d = Dream(Script(BASE.replace("zone far @100,100\n", "") + txt))
+        d.run()
+        flows = {"mine": {"coal": 0.3}, "smelt": {"coal": -0.3}}
+        direct = d._robot_need(flows)
+        hop = d._rps(10.0, "logistic") * 0.3
+        self.assertAlmostEqual(direct, hop, places=6)
+
+    def test_what_a_cell_makes_for_itself_stays_on_its_belt(self):
+        d = play("kit burner-mining-drill 2\nzone ore @20,0 ore iron-ore 99999\n"
+                 "module cell in ore\n  2 burner-mining-drill iron-ore\n"
+                 "  2 stone-furnace iron-plate\npaste cell\nrun 0:10:00\n")
+        self.assertNotIn("iron-ore", Dream._by_robot(d.mods["cell"], {"iron-ore", "iron-plate"}))
+        self.assertIn("iron-plate", Dream._by_robot(d.mods["cell"], {"iron-ore", "iron-plate"}))
+
+    def test_a_stand_in_fills_a_bill_and_comes_back_as_itself(self):
+        text = BASE.replace("kit inserter 50\n", "kit inserter 1\nkit fast-inserter 10\n")
+        d = Dream(Script(text + "module smelt in home\n  2 stone-furnace iron-plate\n"
+                         "paste smelt\nrun 0:05:00\ntakeup smelt\nrun 0:00:10\n")).run()
+        self.assertEqual(d.stock["fast-inserter"], 10)
+        self.assertEqual(d.stock["inserter"], 1)
+
+    def test_a_drill_needs_its_ore_in_its_zone(self):
+        with self.assertRaises(DreamError):
+            play("module m in home\n  1 burner-mining-drill iron-ore\nkit burner-mining-drill 1\n"
+                 "paste m\nrun 0:01:00\n")
+
+
+class Exp10Test(unittest.TestCase):
+    def test_the_exp10_ladder_plays(self):
+        import sys
+        sys.path.insert(0, os.path.join(HERE, "..", "games", "dream-exp10"))
+        import variants
+        kw = dict(variants.ladder())["poles-40"]
+        d = Dream(Script(variants.render(**kw), base_dir=os.path.dirname(variants.__file__)))
+        d.run(3 * 3600)
+        self.assertIsNotNone(d.goal_at)
+        base = Dream(Script(variants.render(), base_dir=os.path.dirname(variants.__file__)))
+        base.run(2 * 3600)
+        self.assertIsNone(base.goal_at)                 # 16 free poles: the pole wall

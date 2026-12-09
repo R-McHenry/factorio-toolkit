@@ -13,7 +13,7 @@ python -m fkcore.dream run SCRIPT --channel route=priced --channel deadlock=off
 python -m fkcore.dream run SCRIPT --json out.json                     # everything, per minute too
 python -m fkcore.dream lua                                            # the tech dump to run on a game
 python -m fkcore.dream fit samples.json --source exp10-layout-b       # craft constants from modules
-python -m unittest tests.test_dream                                   # 29 tests, under a second
+python -m unittest tests.test_dream                                   # 34 tests, about a second
 python tools/dream_techs.py FACTORIO_DATA --version 2.0.77           # rebuild the game's tech tree
 ```
 
@@ -42,11 +42,16 @@ From Python, step by step (an agent playing turn by turn): `d = Dream(Script(tex
   - belts: per net that stays inside a module (`belts_per_side` x sqrt(area) + `belts_per_net`),
     every net for a `local` module, and lanes x distance for a `belt ... from ZONE` trunk;
   - inserters per crafting machine; requester and provider chests for what a robot-fed module
-    trades; poles from area over the pole's supply square;
+    trades; poles from the area of what draws power or is fed by inserters (a stone furnace
+    too, a burner drill not) over the pole's supply square; water is free (profile `free`);
   - building: the construction fleet carries the bill from storage, an item costing
     (2d + overhead) / speed robot-seconds;
-  - delivery: what a robot-fed module trades costs the logistic fleet the same per item, and a
-    fleet short of the total slows every robot-fed module alike;
+  - delivery: robots carry an item straight from the modules that make it to the modules
+    that use it (surplus to storage, shortfall from it), flying straight, one item a trip; a
+    fleet short of the total slows the rows that wait on robots alike. What a module makes
+    and uses itself stays on its belt, and a belted item costs no robots;
+  - stand-ins (profile `substitutes`): a fast or long-handed inserter fills a bill's
+    inserter, and comes back as itself on a take-up;
   - route risk per module from its nets and trunks; hazards found in the script (recipe swap
     after a take-up, uncapped mall output that several modules use, a by-product nobody uses).
 - **The knob:** channels `route`, `deadlock`, `carriers`, `robots`, each `off`, `priced` or
@@ -72,6 +77,15 @@ Writing it, the dream caught three faults of the plan before any play: plates ha
 robot starved every robot-fed cell (fixed by belting ore home and smelting at the kit), the labs
 needed an 11th requester chest from a kit of 10 (belt-fed labs, as v16 did), and a trunk from the
 patch's centre was 2 belts over budget (drills on the patch's near edge).
+
+## exp10, dreamt (`games/dream-exp10`)
+
+exp10's kit, patches and stages on 2.1.26's tree, played to 50 robot frames: `ADVICE.md` has
+the ladder of changes and the advice, `results.txt` the numbers, `variants.py` the knobs.
+Writing it found the engine changes above (direct robot routes, straight flight, a cell's own
+items off the robots, stand-ins, poles for inserter-fed machines), and the plan's walls: the
+93 kit poles until EED1, the kit's 10 requester chests for the whole run, robot-fed coal, and
+early iron.
 
 ## Not in the prototype yet
 
