@@ -363,12 +363,34 @@ def _port_joints(g, ports):
             fed = any(kv[0] == b for kv in g.succ.get(a, ()))
             g.succ[a] = [kv for kv in g.succ.get(a, []) if kv[0] != b]
             g.pred[b] = [kv for kv in g.pred.get(b, []) if kv[0] != a]
+            if not fed and tuple(src) == tuple(ports[keys[0]].inside) \
+                    and g.nodes[b].kind not in _CARRIES and _crosses(g.nodes[a], src, dst):
+                # 5.0.22 (exp10 cu_burn/2/c): an out port with no carrier outside (a stack's last
+                # cell's chain end against a drill) ends its net where the module's belt points
+                # across the edge, as at an outside tile that is empty: nothing outside takes
+                # from it, and nothing has to. The machine there is no end of it either
+                fed, b = True, None
         for key in keys:
             g.nodes[key] = Node(key, "port", "port", None, dst[0] + 0.5, dst[1] + 0.5, 0, ())
         chain = ([a] if fed else [None]) + keys + [b]
         for u, v in zip(chain, chain[1:]):
             if u is not None and v is not None:
                 _edge(g, u, v, "belt")
+
+
+#: what moves items or fluid (5.0.22): a port's outside tile holding none of these takes nothing
+_CARRIES = _BELTS | _FLUID | frozenset({"inserter", "loader", "loader-1x1", "linked-belt",
+                                        "pipe-to-ground"})
+
+
+def _crosses(n, src, dst):
+    """Belt node ``n`` on tile ``src`` heads onto tile ``dst`` (an underground's entrance goes
+    under instead)."""
+    step = _STEP.get(n.dir)
+    if n.kind not in _BELTS or step is None or (n.kind == "underground-belt" and n.ug == "in"):
+        return False
+    return tuple(src) in {tuple(t) for t in n.tiles} \
+        and (src[0] + step[0], src[1] + step[1]) == tuple(dst)
 
 
 #: a fluid port's two boxes (2.1): box 1 is its outside net's end, box 2 its inside net's

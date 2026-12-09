@@ -24,7 +24,7 @@ from . import connect as connectmod
 from . import fkp as fkpmod
 from .material import bill_of
 
-__all__ = ["Cut", "cut", "settings_of"]
+__all__ = ["Cut", "cut", "settings_of", "piece_nets"]
 
 
 @dataclass
@@ -254,11 +254,32 @@ def settings_of(layout, keys):
     it), and the circuit wires between them, as a new Layout: the file a settings-only paste
     (``paste FILE @X,Y as NAME settings-only``) takes to switch some makers' recipes, requests and
     caps where they stand. Rows marked ``dnp`` are left out. Pure; the layout given is not
-    changed. Save it with ``fkp.save(got, path, cat)``."""
+    changed. Save it with ``fkp.save(got, path, cat)``.
+
+    5.0.22: also a piece's file (a build script's piece of one routed world): a kept
+    ``~<net>`` row whose net only rows left out carry (a branch onto a lane pair whose trunk is in
+    another piece) gets a ``net`` line for it (:func:`piece_nets`), so the piece passes the layout
+    check against the whole it is cut from."""
     paths = {_path(k) for k in keys}
     ents = {k: fkpmod.Entity(e.key, e.name, e.x, e.y, e.dir, dict(e.attrs))
             for k, e in layout.entities.items()
             if _under(k, paths) is not None and not e.attrs.get("dnp")}
     wires = [w for w in layout.wires
              if fkpmod.split_end(w.a)[0] in ents and fkpmod.split_end(w.b)[0] in ents]
-    return layout.copy(entities=ents, wires=wires)
+    return layout.copy(entities=ents, wires=wires, nets=piece_nets(layout, ents))
+
+
+def piece_nets(whole, rows):
+    """5.0.22: the ``net`` records of a piece of ``whole`` (a Layout) holding ``rows`` (its
+    entities: a dict by key, or the keys): each net a kept ``~<net>`` owner names that no kept row
+    carries but a row of the whole does (or a ``net`` record of the whole names: a piece of a
+    piece). A net the whole does not carry either is left out, so the piece still fails the
+    layout check for it. Sorted."""
+    keys = set(rows)
+    kept = [whole.entities[k] for k in keys if k in whole.entities]
+    carried = {n for e in kept for n in fkpmod.net_names(e.net)}
+    named = {n for e in kept if str(e.owner).startswith("~")
+             for n in fkpmod.net_names(e.owner[1:])}
+    known = {n for e in whole.entities.values() for n in fkpmod.net_names(e.net)}
+    known |= set(whole.nets)
+    return sorted((named - carried) & known, key=fkpmod.natural_key)
