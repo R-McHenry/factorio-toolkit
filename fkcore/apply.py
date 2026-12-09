@@ -171,6 +171,22 @@ class ApplyReport:
     bill: dict | None = None           # 4.0.16: {item: ghosts + upgrades waiting in the area}
     stock: object = None               # 4.0.16: the networks' stock then (material.Stock)
     stock_lines: list = field(default_factory=list)  # 4.0.16: the bill against it, and its material
+    #: 5.0.15 keep-settings: (local key, what stands, what the file has) of standing rows whose
+    #: settings the paste left as they stand
+    kept: list = field(default_factory=list)
+    keep_settings: bool = False
+
+    def keep_line(self, most=8):
+        """5.0.15: ``keep-settings: 2 standing rows' settings left as they stand (boot_a/m0
+        recipe logistic-science-pack, file has automation-science-pack; ...)``; None when the
+        paste kept none that differ."""
+        if not self.kept:
+            return None
+        shown = "; ".join(f"{k} {have}, file has {want}" for k, have, want in self.kept[:most])
+        more = f"; ... and {len(self.kept) - most} more" if len(self.kept) > most else ""
+        n = len(self.kept)
+        return (f"keep-settings: {n} standing row{'s' if n != 1 else ''}' settings left as they "
+                f"stand ({shown}{more})")
 
     def lines(self):
         a = ",".join(str(int(v)) for v in self.area)
@@ -226,6 +242,9 @@ class ApplyReport:
                        "with the new ones")
         if self.plan is not None:
             out.append(f"  {self.plan.line()}")
+        kept = self.keep_line()
+        if kept:
+            out.append(f"  {kept}")
         if self.refused:
             from . import paste as pastemod
             out.append(f"  {pastemod.foreign_summary(self.refused)}")
@@ -471,6 +490,63 @@ def diff(r, s, cat, area, policy, net_items=None, tag="diff", own=None, force=No
     return rep
 
 
+def keep_standing(plan, before, own, unread=False):
+    """5.0.15 keep-settings (exp10: a cumulative stage paste after a trigger's settings-only
+    switch wrote the old recipe back). The rows that stand as the design has them (the same
+    entity on the row's position, facing its way, built or a ghost: the plan's ``same`` and
+    ``settings`` moves) and that this placement pasted (``own``, the placement's own record: the
+    row's key there) keep what stands. A ``settings`` move of one becomes ``same`` (nothing written,
+    no Lua writer, no recipe swap, no hand-edit line), and the drifts of their fields leave
+    ``before.settings`` (the wire drifts stay: wires are laid as in any paste).
+
+    -> ({design key: (local key, what stands, what the file has)} of those whose settings differ
+    from the file's, the design keys that leave the paste's blueprint): those that differ, and
+    with the settings not read (``unread``, or ``before.settings_error``: a free surface's diff
+    reads none) every standing row of the placement.
+    The own record keeps the signatures of those that differ."""
+    import dataclasses
+    drift = {}
+    for d in getattr(before, "settings", None) or ():
+        if not d.wires:
+            drift[d.key] = d
+    unread = unread or bool(getattr(before, "settings_error", None))
+    verdicts = {v.key: v for v in before.verdicts if v.key}
+    def local(key):
+        got = _local(key)                         # a paste's row: its key in the file
+        return got.split("/", 2)[2] if got.startswith("paste/") and got.count("/") >= 2 else got
+    kept, out = {}, set()
+    moves = []
+    for m in plan.moves:
+        mine = (own or {}).get(ownmod.at(m.name, m.x, m.y)) if m.key else None
+        if m.verdict not in ("same", "settings") or mine is None or mine.key != m.key:
+            moves.append(m)
+            continue
+        if unread or m.ghost:
+            # a ghost's settings are never read (the settings read blueprints built entities)
+            # and a recipe is no part of the record's signature: a ghost that stands stays as
+            # it stands, out of the blueprint, whatever the file has
+            out.add(m.key)
+        if m.verdict == "settings":
+            d = drift.get(m.key)
+            v = verdicts.get(m.key)
+            if d is not None:
+                want = d.want or "none"
+                if d.have.startswith("recipe ") and want.startswith("recipe "):
+                    want = want[len("recipe "):]
+                kept[m.key] = (local(m.key), d.have, want)
+            elif m.ghost:
+                kept[m.key] = (local(m.key), "on its ghost as this placement last set it",
+                               "other settings")
+            elif unread or (v is not None and v.verdict == "settings-changed"):
+                kept[m.key] = (local(m.key), "as they stand", m.why or "other settings")
+            m = dataclasses.replace(m, verdict="same", why="keep-settings", lua=False)
+        moves.append(m)
+    plan.moves = moves
+    if kept and getattr(before, "settings", None):
+        before.settings = [d for d in before.settings if d.wires or d.key not in kept]
+    return kept, out | set(kept)
+
+
 #: 68-paste: the watch policy of a free surface's diff before the paste (nothing is marked there:
 #: the diff only feeds the classifier)
 FREE_POLICY = {"plots": "keep", "sanctioned": "keep", "notify": "off"}
@@ -478,7 +554,8 @@ FREE_POLICY = {"plots": "keep", "sanctioned": "keep", "notify": "off"}
 
 def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None, keys=None,
           net_items=None, tag="apply", seed=True, own=None, confirm=False,
-          placements=None, over_foreign=False, hold=False, relay_hands=False) -> ApplyReport:
+          placements=None, over_foreign=False, hold=False, relay_hands=False,
+          keep_settings=False) -> ApplyReport:
     """Paste the design inside ``area`` (default: all of ``s``, and the toolkit's own entities it
     dropped) as one named blueprint. ``free``: the surface's property (ghosts revived by Lua,
     nothing built by robots). ``own``: the record of what the applies pasted. ``placements``
@@ -490,7 +567,12 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
     build --over-foreign``) takes such things as the toolkit's for this build instead. ``hold``
     (make-before-break, from fk-sim's ``replay.hold_gone``): the toolkit's dropped carriers that no
     new row needs the tiles of stay up while the design's rows in their nets are not built yet;
-    ``fk wait built`` takes them up (``rep.held_carriers``, written to ``out/held``)."""
+    ``fk wait built`` takes them up (``rep.held_carriers``, written to ``out/held``).
+
+    ``keep_settings`` (5.0.15): the rows that stand as the design has them and that ``own``
+    pasted keep their settings (:func:`keep_standing`): those whose settings differ are left
+    out of the blueprint (the wire pass lays their wires), and the own record keeps their
+    signatures as they were. Everything else goes as in any apply."""
     from . import paste as pastemod
     t0 = time.time()
     given = area
@@ -503,6 +585,8 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         rep.notes.append("nothing designed in this scope")
         return rep
     standing = []
+    kept, unpasted = {}, set()         # 5.0.15 keep-settings: rows left as they stand
+    rep.keep_settings = bool(keep_settings)
     poles = design_poles(s, cat)
     upped = {}
     after_lua = []                     # settings moves the Lua writer does after the paste
@@ -512,6 +596,8 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         before = diff(r, s, cat, area, policy, net_items, tag=f"{tag}-before", own=own,
                       force=force, confirm=confirm, placements=placements)
         plan = pastemod.classify(before, s, cat, own=own, free=False, over_foreign=over_foreign)
+        if keep_settings:
+            kept, unpasted = keep_standing(plan, before, own)
         rep.plan = plan
         # 3.1, 68-paste P4: a design row something foreign stands on is held: its row leaves the
         # paste, and one ``foreign`` line says what stands there, whose it is and the two
@@ -614,6 +700,8 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                              "pasted as before 68-paste")
         plan = pastemod.classify(before, s, cat, own=own, free=True,
                                  over_foreign=over_foreign) if before is not None else None
+        if keep_settings and plan is not None:
+            kept, unpasted = keep_standing(plan, before, own, unread=True)
         # what a design row upgrades or replaces where it stands is not dropped: it is swapped
         swapped = {ownmod.at(n, x, y) for m in (plan.of("upgrade", "replace") if plan else ())
                    for n, x, y in m.under}
@@ -661,6 +749,21 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             # exp10: as on a base, read after the paste (below)
             recipe_moves = plan.of("settings", "upgrade")
             was_recipe = swapped_recipes(before, recipe_moves)
+    if kept and rep.own is not None:
+        # 5.0.15 keep-settings: the record keeps the settings that stand (the signature this
+        # placement wrote last: by its pastes or a settings-only one), not the file's, so the
+        # next paste of a file with other settings sees them as a change
+        for k in kept:
+            e = s.entities.get(k)
+            at = ownmod.at(e.name, e.x, e.y) if e is not None else None
+            old, new = (own or {}).get(at), rep.own.get(at)
+            if old is not None and new is not None:
+                rep.own[at] = ownmod.Row(new.key, new.name, new.x, new.y, new.dir, new.net,
+                                         old.sig)
+    rep.kept = sorted(kept.values(), key=lambda t: natural_key(t[0]))
+    if keep_settings and unpasted - set(kept):
+        rep.notes.append(f"keep-settings: settings not read, so {len(unpasted)} standing rows of "
+                         "this placement were left out of the paste as they stand")
     if not rows:
         rep.notes.append("nothing designed in this scope" if not rep.refused else
                          "nothing pasted: every designed tile in this scope is held by "
@@ -679,9 +782,14 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         elif ore:
             rep.notes.append("no ore seeded: the drills stand on the terrain's ore")
     desc = f"fk apply {s.name} area {','.join(str(int(v)) for v in area)} ({len(rows)} entities)"
-    bp = paste_blueprint(rows, s, cat, desc, label or f"apply {s.name}", poles=poles)
-    at = _anchor(rows, cat)
-    rep.pasted = _int(link.paste(r, s.name, force, bp, at))
+    # 5.0.15 keep-settings: a standing row whose settings stay is left out of the blueprint (a
+    # paste over it would write the file's); the wire pass lays its wires
+    bp_rows = [row for row in rows if row["src"] not in unpasted]
+    bp = at = None
+    if bp_rows:
+        bp = paste_blueprint(bp_rows, s, cat, desc, label or f"apply {s.name}", poles=poles)
+        at = _anchor(bp_rows, cat)
+        rep.pasted = _int(link.paste(r, s.name, force, bp, at))
     want = {(row["name"], float(row["x"]), float(row["y"])) for row in rows}
     rep.rows = rows
     cap = link.snapshot(r, s.name, area, f"{tag}-ghosts")
@@ -694,7 +802,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
     rep.present = len(want & (set(seen) | up_now))
     ghosts = {k for k, gs in seen.items() if any(gs)}
     stray = ghosts - want
-    if stray and free and rep.present < len(want):
+    if stray and free and rep.present < len(want) and bp is not None:
         shift = _shift(stray, want)
         if shift:
             r.lua(link.lua_destroy(s.name, area, names=["entity-ghost"]))
@@ -1068,7 +1176,7 @@ def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=()
 
 def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
              placements=None, over_foreign=False, label=None, tag="paste", relay_hands=False,
-             wires=(), settings_only=False):
+             wires=(), settings_only=False, keep_settings=False):
     """68-paste P3: ``fk paste`` on the engine. The pasted ``rows`` (``placements.paste_rows``)
     are a design of their own (``placements.paste_surface``) applied inside ``area`` like a
     build's: a diff before, one verdict a row, upgrades, turns and settings in place, foreign
@@ -1081,8 +1189,22 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
 
     ``settings_only`` (5.0.14): only the settings of the rows that stand as the file has them,
     nothing placed, ordered out or re-laid (:func:`settings_at`). -> (SettingsReport, the whole
-    own record after it)."""
+    own record after it).
+
+    ``keep_settings`` (5.0.15): a paste as any other, but the rows that stand as the file has
+    them (the same entity on the row's position, facing its way) and that this placement pasted
+    keep the settings that stand: nothing written on them, none counted as a settings change,
+    re-laid for settings or recipe-swapped, and the own record keeps their signatures as they
+    were (:func:`keep_standing`). New rows get the file's settings; what the file lacks is
+    ordered out, other tiers upgraded, turned rows re-laid and wires laid as before. With
+    ``over_foreign``, what another placement had on the tiles is taken as in any ``over`` paste
+    and gets the file's settings: only this placement's own rows keep theirs. Refused with
+    ``settings_only`` (one writes only settings, the other none on what stands)."""
     from . import placements as placemod
+    if settings_only and keep_settings:
+        raise ValueError("keep-settings and settings-only contradict each other: settings-only "
+                         "writes only the settings of what stands, keep-settings writes none "
+                         "there")
     if settings_only:
         return settings_at(r, surface, pid, rows, cat, area, force=force, own=own, wires=wires,
                            tag=tag)
@@ -1094,7 +1216,8 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
             or (sense.taken_row(row) and any(tile in ps.tiles for tile in _row_tiles(row, cat)))}
     rep = apply(r, ps, cat, area=area, free=free, force=force, label=label,
                 policy=FREE_POLICY, own=mine, placements=placements,
-                over_foreign=over_foreign, tag=tag, relay_hands=relay_hands)
+                over_foreign=over_foreign, tag=tag, relay_hands=relay_hands,
+                keep_settings=keep_settings)
     out = {k: row for k, row in own.items() if k not in mine}
     out.update(rep.own if rep.own is not None else mine)
     return rep, out
