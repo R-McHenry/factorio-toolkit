@@ -221,19 +221,38 @@ def seed_of(rec):
     return [e for e in rec["ents"] if e.key in names]
 
 
-def seed(out, factory, net, ents=None):
+def seed(out, factory, net, ents=None, label=None):
     """``fk seed NET``: the net's file becomes a seed, ``status: seeded``: ``ents`` (each keyed
     ``~NET/pK``), or with none, the carriers the file holds now (the player cut it down to the
-    piece to keep, or wrote the piece in). -> the file's text, or None when there is neither."""
+    piece to keep, or wrote the piece in). -> the file's text, or None when there is neither.
+
+    ``label``: the net the pieces carry where it is not ``net`` (one net of the lane pair
+    ``net``, ``A|B``: its own belt). A pair's file holds one seed for the pair: the pieces of
+    another label stand with the new ones, a piece already in it keeps its key (a route step
+    writes each piece with the net the route found on it: a net's own belt the trunk runs on
+    is the pair's), and a piece of this label no longer asked for goes."""
     path = net_path(out, factory, net)
     rec = read_net(path)
+    label = label or net
     if ents is None:
         if rec is None or not rec["ents"]:
             return None
         ents = rec["ents"]
     else:
-        ents = [fkp.Entity(f"~{net}/p{k}", e.name, e.x, e.y, e.dir, dict(e.attrs, net=net))
-                for k, e in enumerate(ents)]
+        asked = {_piece(e) for e in ents}
+        old = seed_of(rec) if rec is not None and "|" in net else []
+        had = {_piece(e): e for e in old}
+        keep = [e for e in old if _piece(e) in asked or e.attrs.get("net", net) != label]
+        used = {e.key for e in keep}
+        new, k = [], 0
+        for e in ents:
+            if _piece(e) in had:
+                continue
+            while f"~{net}/p{k}" in used:
+                k += 1
+            used.add(f"~{net}/p{k}")
+            new.append(fkp.Entity(f"~{net}/p{k}", e.name, e.x, e.y, e.dir, dict(e.attrs, net=label)))
+        ents = keep + new
     text = net_text(factory, net, "seeded", ents, seed=[e.key for e in ents],
                     ladder=rec["ladder"] if rec else None)
     _write(path, text)
@@ -252,12 +271,19 @@ def _piece(e):
     return (e.name, e.x, e.y, e.dir, e.attrs.get("ug"))
 
 
-def seeded_with(rec, ents):
+def seeded_with(rec, ents, label=None):
     """Whether the net file ``rec`` already has exactly ``ents`` as its seed (by kind, place and
-    direction), so writing the same seed again changes nothing."""
+    direction), so writing the same seed again changes nothing. ``label``: one net of a lane
+    pair, whose file is the pair's (``seed``): every piece asked is in its seed, and no piece
+    of that net's own is there that is not asked."""
     if rec is None or not rec.get("seed"):
         return False
-    return sorted(map(_piece, seed_of(rec)), key=repr) == sorted(map(_piece, ents), key=repr)
+    have = seed_of(rec)
+    if label is not None and "|" in (rec.get("net") or ""):
+        asked = {_piece(e) for e in ents}
+        return asked <= {_piece(e) for e in have} and not any(
+            _piece(e) not in asked for e in have if e.attrs.get("net", rec["net"]) == label)
+    return sorted(map(_piece, have), key=repr) == sorted(map(_piece, ents), key=repr)
 
 
 #: who owns a route piece (SPEC S1)

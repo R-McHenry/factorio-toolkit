@@ -559,26 +559,47 @@ def s_judge(ctx, args):
 
 
 def _net_factories(ctx, net, factory=None):
-    """The factories whose netlist has ``net`` (all of them, or ``factory``)."""
+    """The factories whose netlist has ``net``, a net or a lane pair ``A|B`` (all of them, or
+    ``factory``)."""
     return [f for f, flat in ctx.flats.items()
-            if net in flat.nets and factory in (None, "", f)]
+            if _known(flat, net) and factory in (None, "", f)]
 
 
-def _seed(ctx, factory, net, texts, said):
+def _known(flat, net):
+    """Whether ``net`` names a net of ``flat`` or one of its lane pairs (``A|B``)."""
+    return net in flat.nets or net in (getattr(flat, "pairs", None) or {})
+
+
+def route_name(flat, net):
+    """The name the route step lays ``net`` under: a net of a lane pair is laid with the pair as
+    one job (``pairs.merge``), its carriers keyed and filed under ``A|B``; any other net is its
+    own. exp10 (P5-NOTES item 14): a seed, unroute or hold on ``fe_o2`` of ``lanes fe_o2 |
+    fe_c2`` was written to ``fe_o2``'s file, which the pair's job never reads."""
+    for key, members in (getattr(flat, "pairs", None) or {}).items():
+        if net in members:
+            return key
+    return net
+
+
+def _seed(ctx, factory, net, texts, said, flat=None):
     """The designer's ``seed`` (SPEC S4): these pieces stand and the toolkit completes the route
     around them. The net's file becomes a seed of them (``design.seed``) unless it has exactly
-    that seed already, so the same word on every build routes the net once. -> report line."""
+    that seed already, so the same word on every build routes the net once. A net of a lane
+    pair seeds the pair's file, its pieces written as that net's own belt (``net=A``); pieces
+    of the pair (``seed "A|B"``) are the trunk both ride. -> report line."""
+    key = route_name(flat, net) if flat is not None else net
     try:
-        ents = design.pieces(texts, net)
+        ents = design.pieces(texts, key)
     except ValueError as exc:
         raise FlowError(f"{said} {net}: a piece is 'NAME X,Y DIR [ug=in|out]', as a net file "
                         f"writes its carriers: {exc}") from None
-    rec = design.read_net(design.net_path(ctx.out, factory, net))
-    if design.seeded_with(rec, ents):
-        return f"{factory} net {net}: its seed stands ({len(ents)} pieces)"
-    design.seed(ctx.out, factory, net, ents)
-    return (f"{factory} net {net}: seeded with {len(ents)} pieces; the route step lays the "
-            "rest of it through them")
+    rec = design.read_net(design.net_path(ctx.out, factory, key))
+    pair = f" (laid with its lane pair {key})" if key != net else ""
+    if design.seeded_with(rec, ents, label=net):
+        return f"{factory} net {net}: its seed stands ({len(ents)} pieces){pair}"
+    design.seed(ctx.out, factory, key, ents, label=net)
+    return (f"{factory} net {net}: seeded with {len(ents)} pieces{pair}; the route step lays "
+            "the rest of it through them")
 
 
 def _unroute(ctx, factory, net, said):
@@ -625,12 +646,13 @@ def _designer_step(ctx, args, word):
         return [], [Check(word, f"net {net}", f"{word}: no factory's netlist has a net {net}")]
     lines, checks = [], []
     for f in where:
+        flat = ctx.flats[f]
         if word == "seed":
-            lines.append(_seed(ctx, f, net, rest, "seed, the build script"))
+            lines.append(_seed(ctx, f, net, rest, "seed, the build script", flat=flat))
         elif word == "unroute":
-            lines.append(_unroute(ctx, f, net, "unroute, the build script"))
+            lines.append(_unroute(ctx, f, route_name(flat, net), "unroute, the build script"))
         else:
-            line, c = _hold(ctx, f, net)
+            line, c = _hold(ctx, f, route_name(flat, net))
             lines.append(line)
             checks += [c] if c else []
     return lines, checks
@@ -660,18 +682,20 @@ def source_words(ctx):
     lines, checks = [], []
     for factory, flat in ctx.flats.items():
         for net, line in getattr(flat, "unroutes", ()):
-            if net not in flat.nets:
+            if not _known(flat, net):
                 checks.append(Check("unroute", f"{factory} net {net}",
                                     f"unroute {net}: the design has no net {net}", line))
             else:
-                lines.append("  source    " + _unroute(ctx, factory, net, "unroute, the source"))
+                lines.append("  source    " + _unroute(ctx, factory, route_name(flat, net),
+                                                       "unroute, the source"))
         for net, texts, line in getattr(flat, "seeds", ()):
-            if net not in flat.nets:
+            if not _known(flat, net):
                 checks.append(Check("seed", f"{factory} net {net}",
                                     f"seed {net}: the design has no net {net}", line))
                 continue
             try:
-                lines.append("  source    " + _seed(ctx, factory, net, texts, "seed"))
+                lines.append("  source    " + _seed(ctx, factory, net, texts, "seed",
+                                                    flat=flat))
             except FlowError as exc:
                 checks.append(Check("seed", f"{factory} net {net}", str(exc), line))
     return lines, checks
@@ -1520,7 +1544,16 @@ def s_route(ctx, args):
                          f"again, {len(stood)} outside stand as they are")
         # fk seed: carriers the player pinned; the router lays the rest of the net through them
         seeds = {n: design.seed_of(r) for n, r in recs.items()
-                 if r["seed"] and n in flat.nets and n not in held}
+                 if r["seed"] and _known(flat, n) and n not in held}
+        if ctx.fresh:
+            # a fresh build reads no earlier route, but the designer's seeds of this build (the
+            # source's and the script's ``seed`` words, written just now as ``seeded``) stand
+            # all the same (SPEC S4): they were dropped with nothing said
+            for n, r in rekey.records(design.read_all(ctx.out, factory),
+                                      ctx.renames.get(factory)).items():
+                if r["seed"] and r["status"] == "seeded" and _known(flat, n):
+                    seeds[n] = design.seed_of(r)
+                    again[n] = "seeded by you (fk seed)"
         for net, rec in sorted(recs.items()):
             if net in seeds and rec["status"] == "seeded":
                 pinned.pop(net, None)
@@ -1581,7 +1614,7 @@ def s_route(ctx, args):
         prev = ctx.previous.get(factory)
         for e in (prev.entities.values() if prev is not None else ()):
             net = e.owner[1:] if e.owner.startswith("~") else None
-            if net is None or not e.attrs.get(script_patch_attr()) or net not in flat.nets \
+            if net is None or not e.attrs.get(script_patch_attr()) or not _known(flat, net) \
                     or net in pinned or net in held or net in yours:
                 continue
             have = route_seeds.setdefault(net, [])
@@ -2075,7 +2108,10 @@ def _keep_standing(ctx, factory, lay, old, pinned, again, held, changed=(), stal
 
 def _seedable(flat, net, cat):
     """SPEC S5: a held net whose route the router completes through its pieces: a net of one
-    belt (a lane pair, a ribbon of several belts and a fluid net stand as held)."""
+    belt, or a lane pair (``A|B``: its two nets' belts and the trunk they share, laid through
+    as a seed of the pair is); a ribbon of several belts and a fluid net stand as held."""
+    if net in (getattr(flat, "pairs", None) or {}):
+        return all(_seedable(flat, m, cat) for m in flat.pairs[net])
     fn = flat.nets.get(net)
     if fn is None or getattr(fn, "width", 1) > 2:
         return False

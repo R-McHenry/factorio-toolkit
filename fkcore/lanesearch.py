@@ -621,6 +621,9 @@ class LaneJob:
     #: 5.0.2: the leg may side-load into an underground entrance (``UGSIDE``): set for a net that
     #: starts on a paired belt holding another net's items on one lane
     ug_side = False
+    #: exp10: the ids whose net is `any` (``elaborate.Net.any``): a driver of one joins the
+    #: tree wherever its items reach some consumer (``LaneTree.stem``)
+    any_ids = frozenset()
 
     def __init__(self, nets, starts=None, sources=None, goals=(), hands=None, hands_of=None,
                  rates=None, cap=None, no_stub=False, straight=False, rounds=0, arms=None,
@@ -702,6 +705,7 @@ class LaneJob:
         new.spread, new.branch, new.legs = self.spread, self.branch, self.legs
         new.thru, new.mixed = self.thru, self.mixed
         new.ug_side = self.ug_side
+        new.any_ids = self.any_ids
         return new
 
     def rungs(self, key=None):
@@ -1032,6 +1036,11 @@ class LaneTree:
     ``propagate`` (own states, by the table) or the search (rides). A belt's real heading is its
     ``out_heading``: where its move goes (a step may turn it; a Fixed end turns into its
     consumer)."""
+    any_reach = False      # the tree's net is `any` (``stem``)
+    #: {state: heading} the seed's belts (``Standing.must_keep``): a leg from one of them runs on
+    #: the way the player laid it (no turn, no tunnel down), so the seed stands as laid
+    kept = {}
+
 
     #: the review of 5.0, empirical[6]: whether ``_first_ends`` narrowed a leg of the tree
     #: (``_route_tree``; ``_route_net`` searches a tree that did not route again without)
@@ -1132,6 +1141,8 @@ class LaneTree:
         t.legs = list(self.legs)
         t.under = set(self.under)
         t.also_on = self.also_on
+        t.any_reach = self.any_reach
+        t.kept = self.kept
         return t
 
     def states(self):
@@ -1752,16 +1763,18 @@ class LaneTree:
                 return False
         return True
 
-    def stem(self, skip=()):
+    def stem(self, skip=(), rides=False):
         """The own states upstream of every goal met so far (where a driver may attach), less
         the goals in ``skip`` (5.0: a machine that drives and takes from one net needs none of
-        its own items back, so the belt past its own tap is stem for it)."""
+        its own items back, so the belt past its own tap is stem for it). ``rides``: the states
+        it rides on a host too (a hand may drop onto the host belt there, on the tree's lane)."""
         # a state where a second machine's tap is met (``also``) is an end as much as its
         # ``sink_at`` one: whichever was met first, the other still needs the items there
         ends = {s for s, i in self.sink_at.items() if i not in skip} | \
             {s for i, s in self.also.items() if i not in skip}
+        mine = list(self.states()) if rides else self.own()
         if not ends:
-            return set(self.own())
+            return set(mine)
         desc = {}
         carried = self.carried()
 
@@ -1776,7 +1789,13 @@ class LaneTree:
                 got |= below(c)
             desc[s] = got
             return got
-        return {s for s in self.own() if ends <= below(s)}
+        if self.any_reach:
+            # a net `any` (``LaneJob.any_ids``): a driver joins wherever its items reach some
+            # consumer, as the judge has it (``connect.Dealt``: each driver reaches one, each
+            # consumer is reached). exp10: IronStart's first furnace stands past the gear
+            # makers' picks on the plate trunk, and was laid a loop back below them
+            return {s for s in mine if ends & below(s)}
+        return {s for s in mine if ends <= below(s)}
 
     def trunk(self):
         """The own states every driver's items pass (5.0 step 3: where a new consumer may branch
@@ -3093,7 +3112,16 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
     preds = tree.preds()
     # a straight net's machines hand onto its one belt wherever it passes them (a stack cell's
     # through belt: 2.0.48's straight belt, which the judge takes as it stands)
-    stem = (set(tree.own()) if sp.straight else tree.stem(sp.skip)) if sp.attach_tiles else set()
+    stem = (set(tree.own()) if sp.straight else tree.stem(sp.skip, rides=True)) \
+        if sp.attach_tiles else set()
+    # exp10 (IronStart's gear makers along the plate trunk): a stretch of a host the tree rides
+    # already takes a hand's drop onto the tree's lane there, as its own belt does; the second
+    # gear maker found no such move (the ridden tiles are no host entry any more) and was laid
+    # a tunnel round to a side-load below the first
+    ridden = {}
+    if sp.attach_tiles and not sp.straight:
+        for s in tree.rides:
+            ridden.setdefault((s[0], s[1]), []).append(s)
     more = bool(_drops_of(tree, key))
     if under and not more:
         out = _under_starts(tree, sp, key, rect, inserters, prices)
@@ -3112,7 +3140,8 @@ def _driver_starts(tree, sp, driver, inserters=("inserter", "long-handed-inserte
             t = (q[0] - DX[g] * r, q[1] - DY[g] * r)
             ddir = (g + 2) % 4
             hand_q = hand + tree.soft_at(q)
-            own = [s for s in tree.tiles().get(t, ()) if isinstance(s, tuple)]
+            own = [s for s in tree.tiles().get(t, ()) if isinstance(s, tuple)] \
+                or ridden.get(t, [])
             if own:
                 s = own[0]
                 if s not in stem:
@@ -3271,6 +3300,17 @@ def _carry_starts(tree, sp):
     return out
 
 
+def _kept_leaves(tree, rows):
+    """The start states of ``rows`` that are a seed's leaf (``LaneTree.kept``): its belt runs on
+    straight, as laid (no turn, no tunnel: either would change the player's piece)."""
+    if not tree.kept:
+        return set()
+    # (a seed's curve leaf runs on the way it turns, which no start state can say: the caller
+    # refuses a result that turned it, ``route._seed_pair``)
+    return {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in tree.kept
+            and tree.kept[how[1]] == how[1][2]}
+
+
 def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fill=None):
     """Where the next forward leg may leave the tree: a leaf (own or riding) for free, or a
     splitter cut into a straight own belt (steiner's ``_starts``; a splitter keeps the lanes).
@@ -3333,6 +3373,8 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fi
             continue
         if (c[0], c[1]) in tree.lent:
             continue                  # not the net's belt to put a splitter on
+        if c in tree.kept:
+            continue                  # a seed's belt stands as laid (no splitter in its place)
         if s[2] != d:
             continue
         for side in (1, 3):
@@ -3914,6 +3956,7 @@ def _leg_on(tree, job, hosts, met, tapped, table, limit, no_stub, targets):
     hows = _hows(rows)
     stubbed = tree.stub_targets()
     sp.no_jump = {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in stubbed}
+    sp.no_jump |= _kept_leaves(tree, rows)
     sp.no_turn = sp.no_jump | sp.carry
     starts = [(st, g0) for st, g0, _how in rows]
     if not starts:
@@ -4237,6 +4280,7 @@ def _fill(tree, i, job, me, hosts, met, tapped, table, limit, log, no_stub):
                 stubbed = tree.stub_targets()
                 sp.no_jump = {st for st, _g0, how in rows
                               if how[0] == "leaf" and how[1] in stubbed}
+                sp.no_jump |= _kept_leaves(tree, rows)
                 sp.no_turn = sp.no_jump | sp.carry
                 starts = [(st, g0) for st, g0, _how in rows]
                 if not starts:
@@ -4625,6 +4669,10 @@ def _seed(tree, st, job, me):
         return "a splitter nothing feeds", set(), set()
     for t, u in exit_of.items():
         tree.succ[state[t]] = ("jump", state[u])
+    if st.must_keep:
+        # a seed's belts run on the way they were laid (``_kept_leaves``, ``_tree_starts``)
+        tree.kept = {state[t]: h for t, (h, kind) in at.items()
+                     if kind == "belt" and t in state}
     # the hands: a drop (a driver machine onto a belt), a tap (a belt into a consumer), a link
     srcs = dict(job.sources.get(me, ()))
     taps = {goals[i].name: i for i in job.goals_of(me) if isinstance(goals[i], Tap)}
@@ -5000,6 +5048,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
     above their asks first (``_first_ends``; ``LaneTree.ordered`` says whether that narrowed
     any leg). -> (tree, problems)."""
     tree = LaneTree(grid, me, costs, table)
+    tree.any_reach = me in job.any_ids
     # the job's other inserters, the tile ahead of every belt end (its consumer's own belt), the
     # other nets' belt ends and the ends of the goals this net has no part in
     tree.blocked_extra = set(blocked) | {_step(g.tile, g.edir) for g in job.goals
@@ -5007,6 +5056,10 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
     tree.blocked_extra |= {t for other, rows in job.starts.items() if other != me
                            for t, _h, _ln in rows}
     tree.blocked_extra |= {g.tile for g in job.goals if isinstance(g, Fixed) and me not in g.nets}
+    # what stands of another id of the job (a seed of a lane pair's other net, ``lanejob.
+    # PairSeed``) is that id's: no belt of this tree is laid on it (it is a host once laid)
+    tree.blocked_extra |= {t for other, st in job.standing.items() if other != me and st
+                           for t, _h, _k in st.belts}
     name = job.nets[me - 1]
     drivers = [("start", t, h, ln) for t, h, ln in job.starts.get(me, ())] + \
         [("source", key, rect) for key, rect in job.sources.get(me, ())]
@@ -5147,6 +5200,7 @@ def _route_tree(grid, job, me, hosts, met, costs, limit, log, table, blocked=(),
             hows = _hows(rows)
             stubbed = tree.stub_targets()
             sp.no_jump = {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in stubbed}
+            sp.no_jump |= _kept_leaves(tree, rows)
             sp.no_turn = {st for st, _g0, how in rows
                           if how[0] in ("drop", "mine", "carry")} | sp.no_jump
             if not starts:

@@ -195,7 +195,7 @@ def write(cat, job, v, res, ents):
         need["L"] = {"l"} if left.drivers() else set()
         need["R"] = {"r"} if right.drivers() else set()
         ok, bad = _lanes_hold(cat, stands, parts["l"], parts["r"], parts[""], left, right,
-                              need, pair.goals)
+                              need, pair.goals, port_lanes=getattr(v, "port_lanes", True))
     if not ok:
         return None, f"lanes: {bad}"
     text = _text(sub, res, v.meet, parts)
@@ -327,7 +327,8 @@ def _clip(ents, laid, cat, margin=4):
 
 
 
-def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()):
+def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=(),
+                port_lanes=True):
     """Does the lane trace put A's items, and only A's, on the left lane and B's on the right at
     every place the trunk hands to a consumer? -> (ok, reason).
 
@@ -362,9 +363,14 @@ def _lanes_hold(cat, ents, laid_a, laid_b, trunk, part_a, part_b, need, goals=()
                     key = g.at.get((int(t[0]), int(t[1])))
                 if key is None:
                     continue
+                one = (getattr(part, "start_lane", None) or {}).get((tuple(t), h)) \
+                    if port_lanes else None
                 if feed and mine == frozenset(part.items):
                     # a sealed unit's out-port, as traced in its frame
                     seeds += [((key, "L"), feed["L"]), ((key, "R"), feed["R"])]
+                elif one in ("L", "R"):
+                    # an in-port of one item on its own lane (``route._shared_port_lane``)
+                    seeds += [((key, one), mine)]
                 else:                       # a port no unit traced: its net's items
                     seeds += [((key, "L"), mine), ((key, "R"), mine)]
             # a part's driver machines make its items (the netlist says so: a stand-in chest has
