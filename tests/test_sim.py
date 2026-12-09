@@ -1585,6 +1585,158 @@ class UnfiredTest(unittest.TestCase):
         self.assertTrue(out[-1].startswith("play: finished p.sim"), out)
 
 
+class PlayAssertTest(unittest.TestCase):
+    """5.0.21 (exp10): ``fired:X+10s`` (X fired at least 10 game seconds ago; plain ``fired:X``
+    still holds in X's own look), and a trigger's ``stop "REASON"`` and ``warn "TEXT"``."""
+
+    BASE = 1879200                                 # tl-x: 8h42m
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-assert-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+
+    def fires(self, lines):
+        """{trigger: the tick it fired at} from a play's lines."""
+        import re
+        got = {}
+        for ln in lines:
+            m = re.match(r"^\[\s*\d+\]\s+\S+ tick\s+(\d+)  sim: on (\S+) fires", ln)
+            if m:
+                got.setdefault(m.group(2), int(m.group(1)))
+        return got
+
+    def test_the_words(self):
+        self.assertEqual(sim._test_word("fired:sw_req"), ("fired", "sw_req"))
+        self.assertEqual(sim._test_word("fired:sw_req+10s"), ("fired", "sw_req", 600))
+        self.assertEqual(sim._test_word("fired:a+1m"), ("fired", "a", 3600))
+        self.assertEqual(sim._leaf_text(("fired", "a", 5400)), "fired:a+1m30s")
+        self.assertEqual(sim._leaf_text(("fired", "a")), "fired:a")
+        for w in ("fired:a+", "fired:+10s", "fired:a+ten"):
+            with self.assertRaises(sim.SimError):
+                sim._test_word(w)
+        (_i, _v, a), = sim.play_lines('on ab when time>=10m and not fired:boot do '
+                                      'stop "boot not built by 0:10"')
+        self.assertEqual(a[3], [("stop", ["boot not built by 0:10"])])
+        (_i, _v, a), = sim.play_lines("on w when fired:x+10s do warn 'late'; save y")
+        self.assertEqual(a[3], [("warn", ["late"]), ("save", ["y"])])
+        with self.assertRaises(sim.SimError):
+            sim.play_lines("on w when time>=1m do warn")
+
+    def test_plain_fired_holds_in_the_same_look(self):
+        got = sim.play(FakeSim(self.run), "from tl-x\non a when time>=8h42m10s do save x\n"
+                                          "on b when fired:a do save y\nrun 1m\n", None, self.run)
+        self.assertEqual(self.fires(got), {"a": self.BASE + 600, "b": self.BASE + 600})
+
+    def test_fired_plus_waits_that_long(self):
+        got = sim.play(FakeSim(self.run), "from tl-x\non a when time>=8h42m10s do save x\n"
+                                          "on b when fired:a+10s do save y\n"
+                                          "on c when fired:a+15s do save z\nrun 1m\n",
+                       None, self.run)
+        # a fires at the 10 s look; b at the next look, 10 s on; c at the look after 15 s
+        self.assertEqual(self.fires(got), {"a": self.BASE + 600, "b": self.BASE + 1200,
+                                           "c": self.BASE + 1800})
+        self.assertTrue(any("sim: on b fires: fired:a+10s; a fired 10s ago" in ln for ln in got),
+                        got)
+        # never fired: the report names how long ago
+        got = sim.play(FakeSim(self.run), "from tl-x\non a when time>=8h42m50s do save x\n"
+                                          "on b when fired:a+1m do save y\nrun 1m\n",
+                       None, self.run)
+        self.assertIn("sim: on b never fired; at 8h43m it waited on: fired:a+1m (10s ago)", got)
+
+    def script(self, text):
+        plan = os.path.join(self.run, "plan")
+        os.makedirs(plan, exist_ok=True)
+        path = os.path.join(plan, "p.sim")
+        with open(path, "w") as fh:
+            fh.write(text)
+        return path
+
+    def runner(self, s, script):
+        pb = sim.Playback(s)
+        pb.write({"status": "starting", "kind": "play", "script": script,
+                  "log": script[:-4] + ".log", "jsonl": script[:-4] + ".jsonl", "log_start": 0,
+                  "spawned": 1000.0, "pid": os.getpid(), "tick": None, "end": None})
+        self.assertEqual(sim.run_detached(s, script, None), 0)
+        return pb
+
+    def test_stop_ends_the_play_as_fk_sim_stop_does(self):
+        script = self.script("from tl-x\non boot when time>=9h do save b\n"
+                             'on assert_boot when time>=8h43m and not fired:boot do '
+                             'stop "boot not built by 8:43"; save never\n'
+                             "on late when time>=8h43m do save late\nrun 5m\n")
+        s = FakeSim(self.run)
+        pb = self.runner(s, script)
+        info = pb.info()
+        at = self.BASE + 3600
+        self.assertEqual(info["status"], "stopped")
+        self.assertEqual(info["tick"], at)
+        self.assertEqual(info["stop"], {"by": "trigger", "trigger": "assert_boot", "line": 3,
+                                        "reason": "boot not built by 8:43", "tick": at})
+        with open(script[:-4] + ".log") as fh:
+            log = fh.read().splitlines()
+        self.assertIn(f"[  3]     8h43m tick  {at}  sim: stopped by assert_boot: boot not built "
+                      "by 8:43 (at 8h43m)", log)
+        # the play ended in that look: no more time, no later action or trigger
+        self.assertEqual([c for c in s.calls if c[0] == "save"], [])
+        self.assertEqual(s.t, at)
+        # the never-fired report still comes
+        self.assertTrue(any(ln.startswith("sim: on boot never fired;") for ln in log), log)
+        self.assertTrue(any(ln.startswith("sim: on late never fired;") for ln in log), log)
+        self.assertEqual([r["name"] for r in info["unfired"]], ["boot", "late"])
+        self.assertEqual(log[-1], f"play: stopped at tick {at} (8h43m) by trigger assert_boot: "
+                                  "boot not built by 8:43")
+        out = []
+        pb.follow(out.append, wait=0, every=True)
+        self.assertEqual(out[-1], f"play: stopped p.sim at tick {at} (8h43m) by trigger "
+                                  "assert_boot (line 3): boot not built by 8:43; the planner "
+                                  "stays up, paused there (fk sim stop again stops it)")
+
+        # fk sim stop at the same tick leaves the game the same: up, at that tick, the same
+        # calls made (no run past it, nothing unpaused)
+        class Stopped(FakeSim):
+            def run(self, ticks=None, until=None, wait_s=None):
+                got = super().run(ticks, until, wait_s)
+                if self.t >= at:
+                    with open(os.path.join(self.root, "play.stop"), "w") as fh:
+                        fh.write("now")
+                return got
+        script2 = self.script("from tl-x\non boot when time>=9h do save b\nrun 5m\n")
+        u = Stopped(self.run)
+        pb2 = self.runner(u, script2)
+        info2 = pb2.info()
+        self.assertEqual(info2["status"], "stopped")
+        self.assertEqual(info2["stop"], {"by": "fk sim stop", "tick": at})
+        self.assertEqual((u.t, u.up, u.calls), (s.t, s.up, s.calls))
+        out = []
+        pb2.follow(out.append, wait=0)
+        self.assertEqual(out[-1], f"play: stopped p.sim at tick {at} (8h43m) (fk sim stop); the "
+                                  "planner stays up, paused there (fk sim stop again stops it)")
+
+    def test_stop_from_play_raises_trigger_stop(self):
+        with self.assertRaises(sim.TriggerStop) as cm:
+            sim.play(FakeSim(self.run), "from tl-x\non s when time>=8h42m20s do stop\nrun 1m\n",
+                     None, self.run)
+        self.assertIsInstance(cm.exception, sim.PlayStopped)
+        self.assertEqual((cm.exception.tick, cm.exception.name, cm.exception.reason),
+                         (self.BASE + 1200, "s", ""))
+
+    def test_warn_says_and_plays_on(self):
+        script = self.script("from tl-x\non w repeat 20s when time>=8h42m30s do "
+                             'warn "boot is late"\nrun 1m\n')
+        s = FakeSim(self.run)
+        pb = self.runner(s, script)
+        self.assertEqual(pb.info()["status"], "done")
+        self.assertEqual(s.t, self.BASE + 3600)
+        with open(script[:-4] + ".log") as fh:
+            warns = [ln for ln in fh.read().splitlines() if "WARNING" in ln]
+        self.assertEqual(warns, [
+            f"[  2]  8h42m30s tick  {self.BASE + 1800}  sim: WARNING from w: boot is late "
+            "(at 8h42m30s)",
+            f"[  2]  8h42m50s tick  {self.BASE + 3000}  sim: WARNING from w: boot is late "
+            "(at 8h42m50s)"])
+
+
 class StockForDesignTest(unittest.TestCase):
     """5.0.1 (exp10): fk sim start reads what the planner holds into the game folder's out/, for
     its builds' --hand any and --pole any, where no read is there; a read that is there stands."""

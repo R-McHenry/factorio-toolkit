@@ -1387,6 +1387,16 @@ def play_lines(text):
                             triggers that hold at one look fire in script order, and after one
                             acts the game is read again for a later one's ``free:`` tests, so
                             the ghosts its paste placed are owed there.
+                            Same look: a later trigger's ``fired:X`` reads X as fired in the
+                            look X fired in (so both act at one tick). 5.0.21:
+                            ``fired:X+10s`` holds once 10 game seconds have passed since X
+                            first fired (any time the scripts read: ``+1m``, ``+600``).
+        on a when time>=10m and not fired:boot do stop "boot not built by 0:10"
+                            5.0.21: ``stop "REASON"`` ends the play in that look, the game
+                            left as ``fk sim stop`` leaves it (paused, the planner up), the
+                            reason said and kept in play.json; ``warn "TEXT"`` says a marked
+                            line (``sim: WARNING from a: TEXT``) and plays on. The text runs
+                            to the next ``;``.
     """
     out = []
     verbs = {"from": 1, "speed": 1, "at": 1, "run": 1, "place": 2, "paste": 2, "remove": 1,
@@ -1451,7 +1461,8 @@ _WHEN_TEST = re.compile(r"([a-z0-9][a-z0-9-]*)(<=|>=)(\d+)")
 WHEN_FORMS = ("ghosts<=N, ITEM>=N, ITEM<=N, free:ITEM>=N, made:ITEM>=N, researched:TECH, "
               "total:ITEM>=N, cbots_active<=N (cbots, cbots_idle, lbots, lbots_active, "
               "lbots_idle), "
-              "finished@X,Y>=N, time>=2h, built:NAME>=90%, stocked:NAME>=100% or fired:NAME "
+              "finished@X,Y>=N, time>=2h, built:NAME>=90%, stocked:NAME>=100%, fired:NAME or "
+              "fired:NAME+10s "
               "(<, > too), then an optional `by TIME`")
 #: 4.0.22: robot counts a test may read, over the force's logistic networks on the surface
 BOTS = ("cbots", "cbots_active", "cbots_idle", "lbots", "lbots_active", "lbots_idle")
@@ -1472,7 +1483,8 @@ def _test_word(w, i=None):
     """One test of a ``when`` or ``on`` line -> a tuple. 4.0.19's: ("ghosts", op, n), ("stock",
     item, op, n), ("made", item, op, n), ("tech", name). 4.0.22: ("total", item, op, n), ("bots",
     which, op, n), ("finished", (x, y), op, n), ("time", op, ticks), ("built", name, op, pct),
-    ("stocked", name, op, pct), ("fired", name). Free stock: ("free", item, op, n)."""
+    ("stocked", name, op, pct), ("fired", name). Free stock: ("free", item, op, n). 5.0.21:
+    ("fired", name, ticks), ``fired:NAME+10s``."""
     where = f"line {i}: " if i is not None else ""
     bad = SimError(f"{where}when {w}: a test is {WHEN_FORMS}")
     if w.startswith("researched:"):
@@ -1480,9 +1492,13 @@ def _test_word(w, i=None):
             raise bad
         return ("tech", w[11:])
     if w.startswith("fired:"):
-        if not _NAME.fullmatch(w[6:]):
+        name, plus, dur = w[6:].partition("+")
+        if not _NAME.fullmatch(name) or (plus and not dur):
             raise bad
-        return ("fired", w[6:])
+        if not plus:
+            return ("fired", name)
+        # 5.0.21 (exp10): ``fired:X+10s``, X fired at least that much game time ago
+        return ("fired", name, _ticks(dur, i, "+"))
     k = min([p for p in (w.find("<"), w.find(">")) if p > 0] or [-1])
     if k < 0:
         raise bad
@@ -1610,8 +1626,26 @@ def _leaf_read(t, state, ctx=None):
                                        "items its ghosts need)"), f"{pct:.0f}%"
     if kind == "fired":
         n = int((ctx.get("fired") or {}).get(t[1], 0))
-        return n > 0, f"{t[1]} {'fired' if n else 'not fired'}", "true" if n else "false"
+        if len(t) < 3:
+            return n > 0, f"{t[1]} {'fired' if n else 'not fired'}", "true" if n else "false"
+        # 5.0.21: ``fired:X+D`` holds once D of game time has passed since X first fired
+        at = (ctx.get("first") or {}).get(t[1])
+        if not n or at is None:
+            return False, f"{t[1]} not fired", "not fired"
+        now = int(ctx.get("tick") if ctx.get("tick") is not None else state.get("tick", 0))
+        ago = max(0, now - int(at))
+        return ago >= t[2], f"{t[1]} fired {_dur(ago)} ago", f"{_dur(ago)} ago"
     raise SimError(f"a test {t!r}")
+
+
+def _dur(ticks):
+    """A span of game time, short: ``10s``, ``1m``, ``1h5m30s``; ticks left over are named
+    (``45t``), ``0s`` for none."""
+    t = int(ticks)
+    s, left = divmod(t, 60)
+    got = "".join(f"{v}{u}" for v, u in ((s // 3600, "h"), (s // 60 % 60, "m"), (s % 60, "s"))
+                  if v)
+    return (got + (f"{left}t" if left else "")) or "0s"
 
 
 def _when_reads(tests, state, ctx=None):
@@ -1647,7 +1681,7 @@ def _leaf_text(t):
     if kind == "time":
         return f"time{t[1]}{hm(t[2])}"
     if kind == "fired":
-        return f"fired:{t[1]}"
+        return f"fired:{t[1]}" + (f"+{_dur(t[2])}" if len(t) > 2 else "")
     return f"researched:{t[1]}"
 
 
@@ -1656,8 +1690,20 @@ def _when_text(tests):
 
 
 # -- 4.0.22: `on NAME [repeat TIME] when COND do ACTION [; ACTION]`, a trigger -------------------------
-#: what a trigger may do: anything that acts on the game now, nothing that moves time
-ON_ACTS = ("place", "paste", "remove", "decon", "game", "save", "speed")
+#: what a trigger may do: anything that acts on the game now, nothing that moves time; 5.0.21:
+#: ``stop "REASON"`` ends the play there, ``warn "TEXT"`` prints a marked line and plays on
+ON_ACTS = ("place", "paste", "remove", "decon", "game", "save", "speed", "stop", "warn")
+#: 5.0.21: the trigger actions that only a trigger has (no playback line of their own)
+ON_SAYS = ("stop", "warn")
+
+
+def _say_words(part):
+    """``stop "boot not built"`` / ``warn TEXT`` -> (verb, [the text, its quotes taken off])."""
+    verb, _sp, text = part.partition(" ")
+    text = text.strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
+        text = text[1:-1].strip()
+    return verb, [text]
 
 
 def _cond(words, i=None):
@@ -1809,6 +1855,12 @@ def _on_words(words, i):
     for part in " ".join(rest[k + 1:]).split(";"):
         part = part.strip()
         if not part:
+            continue
+        if part.split()[0] in ON_SAYS:
+            verb, args = _say_words(part)
+            if verb == "warn" and not args[0]:
+                raise SimError(f'{where}on {name}: warn takes its text: warn "TEXT"')
+            acts.append((verb, args))
             continue
         try:
             (_n, verb, args), = play_lines(part)
@@ -2293,6 +2345,16 @@ class PlayStopped(SimError):
         self.tick = tick
 
 
+class TriggerStop(PlayStopped):
+    """5.0.21: a trigger's ``stop "REASON"`` ended the play: the game stands as ``fk sim stop``
+    leaves it (paused at ``tick``, the planner up)."""
+
+    def __init__(self, tick, name, reason, line=None):
+        SimError.__init__(self, f"stopped by {name}" + (f": {reason}" if reason else "")
+                          + f" at tick {tick} ({hm(tick)})")
+        self.tick, self.name, self.reason, self.line = tick, name, reason, line
+
+
 def _halt(sim):
     if getattr(sim, "halt", None) and sim.halt():
         raise PlayStopped(sim.tick())
@@ -2545,7 +2607,10 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
 
     exp10: however the play ends (its last line, ``fk sim stop``, an error), each trigger that
     never fired gets a line, in script order, with its condition's last look (``unfired_record``);
-    ``unfired(list)`` gets them as records (the runner keeps them in play.json)."""
+    ``unfired(list)`` gets them as records (the runner keeps them in play.json).
+
+    5.0.21: a trigger's ``stop "REASON"`` ends the play with ``TriggerStop`` (a ``PlayStopped``)
+    in the look it fired in, the game standing where that look read it."""
     steps = play_lines(text)
     lines, history = [], []
     if smooth is None:
@@ -2642,7 +2707,8 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
         return [a for a in armed.values() if not a["done"]]
 
     def ctx(now):
-        return {"tick": now, "fired": {n: a["fired"] for n, a in armed.items()}}
+        return {"tick": now, "fired": {n: a["fired"] for n, a in armed.items()},
+                "first": {n: a.get("first_at") for n, a in armed.items()}}
 
     def read(trigs, more=()):
         leaves = [t for a in trigs for t in a["leaves"]] + list(more)
@@ -2694,6 +2760,8 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
                 continue
             a["free_wait"] = False
             a["fired_at"] = now
+            if a.get("first_at") is None:
+                a["first_at"] = now                # 5.0.21: fired:NAME+TIME counts from here
             acted = acted or bool(a["acts"])
             a["fired"] += 1
             if a["repeat"]:
@@ -2704,8 +2772,16 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
             out(f"[{a['line']:>3}] {hm(now):>9} tick {now:>8}  sim: on {a['name']} fires{nth}: "
                 f"{_cond_text(a['cond'])}; {', '.join(said)}")
             for verb, args in a["acts"]:
+                at = f"[{a['line']:>3}] {hm(now):>9} tick {now:>8}  "
+                if verb == "warn":                 # 5.0.21: said, and the play goes on
+                    out(f"{at}sim: WARNING from {a['name']}: {args[0]} (at {hm(now)})")
+                    continue
+                if verb == "stop":                 # 5.0.21: the play ends in this look
+                    out(f"{at}sim: stopped by {a['name']}"
+                        + (f": {args[0]}" if args[0] else "") + f" (at {hm(now)})")
+                    raise TriggerStop(now, a["name"], args[0], a["line"])
                 _halt(sim)
-                out(f"[{a['line']:>3}] {hm(now):>9} tick {now:>8}  {act(verb, args, now)}")
+                out(f"{at}{act(verb, args, now)}")
 
     def advance(now, target, tests=None):
         """Time from ``now`` to ``target`` with triggers armed: the game is looked at every 10
@@ -2749,7 +2825,8 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
                 arm(ii, a)
         for name, st in (got[2].get("armed") or {}).items():
             if name in armed and isinstance(st, dict):
-                armed[name].update({k: st[k] for k in ("fired", "next", "done") if k in st})
+                armed[name].update({k: st[k] for k in ("fired", "next", "done", "first_at")
+                                    if k in st})
 
     def the_end():
         if not armed:
@@ -2859,7 +2936,8 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
                 with open(tmp, "w", encoding="utf-8") as fh:
                     json.dump({"line": i, "tick": now, "lines": history, "last": last,
                                "armed": {n: {"fired": a["fired"], "next": a["next"],
-                                             "done": a["done"]} for n, a in armed.items()}},
+                                             "done": a["done"], "first_at": a.get("first_at")}
+                                         for n, a in armed.items()}},
                               fh)
                 os.replace(tmp, _lines_path(sim, keys[i]))
     finally:
@@ -3001,7 +3079,14 @@ class Playback:
         if word == "done":
             return f"play: finished {name} at {at}" + (f" in {_wall(took)}" if took else "")
         if word == "stopped":
-            return f"play: stopped {name} at {at} (fk sim stop)" + (
+            by = info.get("stop") if isinstance(info.get("stop"), dict) else {}
+            if by.get("by") == "trigger":          # 5.0.21: a trigger's stop "REASON"
+                why = (f"by trigger {by.get('trigger')}"
+                       + (f" (line {by['line']})" if by.get("line") else "")
+                       + (f": {by['reason']}" if by.get("reason") else ""))
+            else:
+                why = "(fk sim stop)"
+            return f"play: stopped {name} at {at} {why}" + (
                 "; the planner stays up, paused there (fk sim stop again stops it)"
                 if self.sim.state() is not None else "")
         if word == "failed":
@@ -3163,7 +3248,7 @@ class Playback:
             except (OSError, ValueError, link.LinkError, SimError):
                 pass
             info = dict(self.info() or {}, status="stopped", ended=time.time(),
-                        error=f"killed after {wait:.0f} s")
+                        error=f"killed after {wait:.0f} s", stop={"by": "fk sim stop"})
             if tick is not None:
                 info["tick"] = tick
             self.write(info)
@@ -3236,8 +3321,16 @@ def run_detached(sim, script, cat, kind="play", fresh=False):
             except (OSError, ValueError, link.LinkError, SimError):
                 pass
             info["status"] = "done"
+        except TriggerStop as exc:
+            # 5.0.21: a trigger's stop: the game stands as fk sim stop leaves it, paused there
+            info["status"], info["tick"] = "stopped", exc.tick
+            info["stop"] = {"by": "trigger", "trigger": exc.name, "line": exc.line,
+                            "reason": exc.reason, "tick": exc.tick}
+            say(f"play: stopped at tick {exc.tick} ({hm(exc.tick)}) by trigger {exc.name}"
+                + (f": {exc.reason}" if exc.reason else ""))
         except PlayStopped as exc:
             info["status"], info["tick"] = "stopped", exc.tick
+            info["stop"] = {"by": "fk sim stop", "tick": exc.tick}
             say(f"play: stopped at tick {exc.tick} ({hm(exc.tick)}) by fk sim stop")
         except (SimError, OSError, ValueError, link.LinkError) as exc:
             info["status"], info["error"] = "failed", str(exc)
