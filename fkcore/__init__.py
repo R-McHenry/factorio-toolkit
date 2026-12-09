@@ -2,4 +2,4 @@
 Pure, stdlib only."""
 
 #: the release (docs/RELEASE-3.1.md); a run's run.json names the commit it plays
-__version__ = "5.0.6"
+__version__ = "5.0.7"
