@@ -282,7 +282,7 @@ def _fmt(v):
 def run(r, s, cat, area, poles=None, tag="wires", cut=True):
     """The wire pass over ``area``: -> ``Pass``. ``poles``: (the whole design's codec rows, their
     copper wires), ``apply.design_poles(s, cat)``, worked out when not given. ``cut=False``
-    (5.0.13, a settings-only paste): the adds only, nothing cut."""
+    (5.0.14, a settings-only paste): the adds only, nothing cut."""
     do_cut = cut
     rep = Pass()
     if area is None:

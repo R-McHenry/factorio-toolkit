@@ -1,4 +1,4 @@
-"""5.0.13 (exp10): a settings-only paste (``paste FILE @X,Y as base settings-only``) writes the
+"""5.0.14 (exp10): a settings-only paste (``paste FILE @X,Y as base settings-only``) writes the
 settings of the file's rows that stand as the file has them, and nothing else: no ghost, nothing
 ordered out, no row of another placement or of the base that the file lacks touched, the own
 record as it was but for the written rows' signatures. A later full paste of the base diffs

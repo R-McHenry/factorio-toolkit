@@ -832,7 +832,7 @@ def area_bill(r, rep, cat, surface, force, area):
 
 @dataclass
 class SettingsReport:
-    """5.0.13: what a settings-only paste (:func:`settings_at`) did. ``written``: [(local key,
+    """5.0.14: what a settings-only paste (:func:`settings_at`) did. ``written``: [(local key,
     "recipe a -> recipe b")]; ``same``: local keys standing with the file's settings already;
     ``skipped``: [(local key, why)], rows that do not stand as the file has them (never placed);
     ``placed``/``marked``: what the paste put down or ordered out after all (0: a safety read; any
@@ -936,7 +936,7 @@ def _stand_index(cap):
 
 def settings_at(r, surface, pid, rows, cat, area, force=None, own=None, wires=(),
                 tag="settings-only"):
-    """5.0.13 (exp10): a settings-only paste of ``rows`` (a pasted file's rows, at their places)
+    """5.0.14 (exp10): a settings-only paste of ``rows`` (a pasted file's rows, at their places)
     as placement ``pid``. For each row that stands as the file has it (its entity, or its ghost,
     of the row's name on the row's position, not ordered out, facing the row's way, and pasted by
     ``pid``: the own record says so), the settings a paste writes in place: recipe, requests,
@@ -1079,7 +1079,7 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
     (``fk sim paste`` of a .fkp); the blueprint carries the ones between pasted rows, and the wire
     pass lays the rest. -> (ApplyReport, the whole own record after it).
 
-    ``settings_only`` (5.0.13): only the settings of the rows that stand as the file has them,
+    ``settings_only`` (5.0.14): only the settings of the rows that stand as the file has them,
     nothing placed, ordered out or re-laid (:func:`settings_at`). -> (SettingsReport, the whole
     own record after it)."""
     from . import placements as placemod

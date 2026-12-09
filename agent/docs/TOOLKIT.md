@@ -795,7 +795,7 @@ what its unbuilt rows need that the network holds) and `fired:NAME`; each takes 
 `>=`. A trigger's line says what the game read: `sim: on b fires: cbots_idle>=1 and
 total:iron-plate>=1; cbots_idle 50, iron-plate 57947 made in all`, and the play ends with which
 triggers never fired.
-**Settings-only pastes (5.0.13): switches as triggers.** A cumulative stage paste can't fire out of
+**Settings-only pastes (5.0.14): switches as triggers.** A cumulative stage paste can't fire out of
 order: an earlier stage's file pasted after a later one orders the later rows out. A switch that
 only changes makers' recipes, requests and caps (a boot maker from red to green science once
 logistic science is researched) can be a trigger of its own instead, behind no stage's gates:

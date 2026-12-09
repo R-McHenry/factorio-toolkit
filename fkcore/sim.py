@@ -797,7 +797,7 @@ class Sim:
         surface the foundation is laid first and a hub row is the platform's own hub
         (:meth:`_platform`).
 
-        5.0.13: ``settings_only`` (``paste FILE @X,Y as NAME settings-only``) writes only the
+        5.0.14: ``settings_only`` (``paste FILE @X,Y as NAME settings-only``) writes only the
         settings of the file's rows that stand as the file has them, pasted by placement NAME
         (``apply.settings_at``): no ghost, nothing ordered out, the placement record as it was."""
         from . import apply as applymod, own as ownmod, placements as placemod
@@ -1213,7 +1213,7 @@ def _mod_version(f):
 def _paste_words(words):
     """The words after ``FILE @X,Y`` of a place or paste line: ``[as NAME] [on SURFACE] [over]
     [settings-only]`` -> (NAME or None, over, SURFACE or None, settings-only), or None when they
-    are something else (5.0.13: settings-only with over, or on a place, is something else)."""
+    are something else (5.0.14: settings-only with over, or on a place, is something else)."""
     words = list(words)
     if not words:
         return None
@@ -1318,7 +1318,7 @@ def play_lines(text):
         paste base-s3.fkp @0,0 as base   the paste engine's placement name (3.7.1): the next
                             stage of one design pasted under the same name keeps what stands,
                             upgrades and rewrites in place, and orders out what it drops
-        paste g1.fkp @0,0 as base settings-only   5.0.13: only the settings of the file's rows
+        paste g1.fkp @0,0 as base settings-only   5.0.14: only the settings of the file's rows
                             that stand as base pasted them (recipe, requests, conditions,
                             filters, cb/bp), nothing placed or ordered out (apply.settings_at)
         save after-mine     a save state, as the game stands

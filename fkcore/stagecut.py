@@ -249,7 +249,7 @@ def _starved(flat, table, is_cut, g, src, cat, routemod):
 
 
 def settings_of(layout, keys):
-    """5.0.13: the rows of ``layout`` under ``keys`` (instances as the source writes them,
+    """5.0.14: the rows of ``layout`` under ``keys`` (instances as the source writes them,
     ``boot2.m0``, or as the layout keys them, ``boot2/m0``; a key is itself or anything inside
     it), and the circuit wires between them, as a new Layout: the file a settings-only paste
     (``paste FILE @X,Y as NAME settings-only``) takes to switch some makers' recipes, requests and

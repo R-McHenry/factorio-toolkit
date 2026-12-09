@@ -96,7 +96,7 @@ def cut(layout, flat, cat, *, without=(), only=(), cells=None):
 
 
 def settings_of(layout, keys):
-    """5.0.13: the rows of ``layout`` under ``keys`` (``boot2.m0`` or ``boot2/m0``) and the wires
+    """5.0.14: the rows of ``layout`` under ``keys`` (``boot2.m0`` or ``boot2/m0``) and the wires
     between them, as a new Layout: a settings-only paste's file (``fkcore.stagecut.settings_of``).
     Pure; ``fkp.save(got, path, cat)`` writes it."""
     from .stagecut import settings_of as _settings_of
