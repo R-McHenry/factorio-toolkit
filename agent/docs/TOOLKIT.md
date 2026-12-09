@@ -756,7 +756,7 @@ A second game of your own map on this machine: same seed, same first tick, yours
 about 20 times real time, never the live game. `fk sim fetch [--live now]` (your map as it stood
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
-blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [on SURFACE] [over | settings-only]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it; `settings-only` writes only settings on what stands, see "Settings-only pastes" below; `on SURFACE` pastes on another surface than nauvis, `place` too, see "A space platform" below), `remove
+blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [on SURFACE] [over] [settings-only | keep-settings]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it; `settings-only` writes only settings on what stands, and `keep-settings` writes none on NAME's rows that stand, see "Settings-only pastes" below; `on SURFACE` pastes on another surface than nauvis, `place` too, see "A space platform" below), `remove
 AREA | decon AREA`, `play plan.sim` (a file of actions), `game CMD ARGS...` (any game command on the planner: `fk sim
 game tech oil-processing`, `fk sim game lab mall`, `fk sim game lab mall --measure 60`, `fk sim
 game lua --file q.lua`, and `alone`, `standin`, `measure`, `research`, `recipes`, `stock`, `look`,
@@ -812,12 +812,22 @@ file lacks alone. One line says what it did: `sim: paste g1.fkp as base settings
 written (boot2/m0 recipe automation-science-pack -> logistic-science-pack, ...), 1 rows not
 standing (skipped: boot3/m0)`; a row that does not stand is named, never placed. `base`'s records
 keep every row (the written ones with their new settings), so the next cumulative paste of `base`
-diffs against what stands; that stage's file should carry the switch too, or it writes the old
+diffs against what stands; a plain paste of a stage file without the switch writes the old
 settings back. The file is any `.fkp` holding just those rows at their places in the base's own
 keys, the full rows as the stage file has them; in a build script `stage.settings_of(layout,
 ["boot2.m0", "boot2.rq"])` cuts them (and the wires between them) out of a layout, for
 `fkp.save(got, path, b.cat)`. As with any recipe swap in place, the makers' input hands are left
-as they stand.
+as they stand. **keep-settings (5.0.15):** the base chain pastes its stages `paste st/s3.fkp @0,0
+as base keep-settings`, and switches happen only by settings-only triggers. A keep-settings paste
+is a paste as any other (new rows placed with their file's settings, what the file lacks ordered
+out, other tiers upgraded, turned rows re-laid, wires laid), but `base`'s rows that stand as the
+file has them (the same entity on the same position, facing the same way, built or a ghost) keep
+the settings that stand, whatever the file says: so a stage file pasted before the research
+doesn't switch a maker early, and one pasted after the trigger doesn't switch it back. One line
+names the rows where the file differs: `keep-settings: 1 standing row's settings left as they
+stand (boot2/m0 recipe logistic-science-pack, file has automation-science-pack)`. It goes in a play
+line, a trigger and `fk sim paste`; with `over` too, where what another placement had is taken
+and gets the file's settings; never with settings-only.
 A step pasted on the unfinished step before it competes with it for the same robots and stock, and
 robots do not build the oldest ghosts first; a `when` on the ghost count pastes it when the last
 one is down, whatever minute that turns out to be. Game time is ticks (60 a second) or carries

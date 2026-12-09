@@ -778,7 +778,7 @@ class Sim:
         return rows, []
 
     def _built(self, path, at, cat, free, name=None, over=False, surface=None,
-               settings_only=False):
+               settings_only=False, keep_settings=False):
         """3.7.1: a sim paste runs on the toolkit's paste engine (``apply.paste_at``, as ``fk
         paste`` does): what stands is diffed, identical rows are kept, other tiers upgraded,
         settings written in place, turned things re-laid, and the rows an earlier paste of the
@@ -799,7 +799,15 @@ class Sim:
 
         5.0.14: ``settings_only`` (``paste FILE @X,Y as NAME settings-only``) writes only the
         settings of the file's rows that stand as the file has them, pasted by placement NAME
-        (``apply.settings_at``): no ghost, nothing ordered out, the placement record as it was."""
+        (``apply.settings_at``): no ghost, nothing ordered out, the placement record as it was.
+
+        5.0.15: ``keep_settings`` (``paste FILE @X,Y as NAME keep-settings``) is a paste as any
+        other, but the rows of NAME that stand as the file has them keep the settings that stand
+        (``apply.keep_standing``): a cumulative stage paste after a settings-only trigger leaves
+        the trigger's switch in place."""
+        if settings_only and keep_settings:
+            raise SimError("keep-settings and settings-only contradict each other: settings-only "
+                           "writes only the settings of what stands, keep-settings none there")
         from . import apply as applymod, own as ownmod, placements as placemod
         surface = surface or SURFACE
         got, wires = self._rows(path, cat)
@@ -852,7 +860,7 @@ class Sim:
         out_dir, link.OUT_DIR = link.OUT_DIR, os.path.join(self.write, "script-output")
         try:
             return self._engine(path, at, cat, free, rows, area, stem, pid, recs, others, over,
-                                surface, wires)
+                                surface, wires, keep_settings)
         finally:
             link.OUT_DIR = out_dir
 
@@ -897,7 +905,7 @@ class Sim:
         return [row for row in rows if row["name"] != platmod.HUB], lines
 
     def _engine(self, path, at, cat, free, rows, area, stem, pid, recs, others, over=False,
-                surface=SURFACE, wires=()):
+                surface=SURFACE, wires=(), keep_settings=False):
         from . import apply as applymod, own as ownmod, placements as placemod
         SURFACE = surface                   # the paste's surface, for everything below
         with self.rcon() as r:
@@ -909,7 +917,8 @@ class Sim:
             rep, own = applymod.paste_at(r, SURFACE, pid, rows, cat, area, free=free, force=FORCE,
                                          own=own, placements=others, over_foreign=over,
                                          label=f"fk sim {'place' if free else 'paste'} {pid}",
-                                         tag="sim-paste", wires=wires)
+                                         tag="sim-paste", wires=wires,
+                                         keep_settings=keep_settings)
             ghosts = None
             if free:
                 ghosts = r.lua(f"rcon.print(game.get_surface('{SURFACE}').count_entities_filtered"
@@ -943,6 +952,10 @@ class Sim:
             bits.append(f"{ghosts} ghosts left")
         line = (f"sim: {'place' if free else 'paste'} {pid}: {n} rows, " + ", ".join(bits)
                 + (f" (tick {rep.tick})" if rep.tick is not None else ""))
+        # 5.0.15: what a keep-settings paste left as it stands, where the file differs
+        kept = rep.keep_line() if getattr(rep, "keep_line", None) else None
+        if kept:
+            line += f"\n  {kept}"
         # 3.9.3: a held row is never silent: one MISMATCH line each, what stands there and whose
         # 4.0.16: the bill against the stock, and its material: a play log reads as a stock history
         held = list(getattr(rep, "stock_lines", None) or ())
@@ -960,8 +973,10 @@ class Sim:
         self._fair("place")
         return self._built(path, at, cat, True, name, over, surface)
 
-    def paste(self, path, at, cat, name=None, over=False, surface=None, settings_only=False):
-        got = self._built(path, at, cat, False, name, over, surface, settings_only)
+    def paste(self, path, at, cat, name=None, over=False, surface=None, settings_only=False,
+              keep_settings=False):
+        got = self._built(path, at, cat, False, name, over, surface, settings_only,
+                          keep_settings)
         arch = self.archive()
         if arch.on and arch.episode is not None:
             arch.record(self.tick(), "paste", [arch.keep_file(os.path.abspath(path)), at[0], at[1]])
@@ -1210,19 +1225,29 @@ def _mod_version(f):
         return ()
 
 
-def _paste_words(words):
+#: 5.0.15: the flags that may end a place or paste line, in any order
+_PASTE_FLAGS = {"over": "over", "settings-only": "only", "--settings-only": "only",
+                "keep-settings": "keep", "--keep-settings": "keep"}
+
+
+def _paste_words(words, keep=False):
     """The words after ``FILE @X,Y`` of a place or paste line: ``[as NAME] [on SURFACE] [over]
-    [settings-only]`` -> (NAME or None, over, SURFACE or None, settings-only), or None when they
-    are something else (5.0.14: settings-only with over, or on a place, is something else)."""
+    [settings-only | keep-settings]`` -> (NAME or None, over, SURFACE or None, settings-only),
+    with ``keep`` (5.0.15) (..., keep-settings) too, or None when they are something else (5.0.14:
+    settings-only with over is something else). keep-settings with settings-only is refused: one
+    writes only the settings of what stands, the other none there."""
     words = list(words)
     if not words:
         return None
-    only = words[-1] in ("settings-only", "--settings-only")
-    if only:
-        words = words[:-1]
-    over = bool(words) and words[-1] == "over"
-    if over:
-        words = words[:-1]
+    flags = []
+    while words and words[-1] in _PASTE_FLAGS:
+        flags.append(_PASTE_FLAGS[words.pop()])
+    if len(set(flags)) != len(flags):
+        return None
+    over, only, kept = "over" in flags, "only" in flags, "keep" in flags
+    if only and kept:
+        raise SimError("keep-settings and settings-only contradict each other: settings-only "
+                       "writes only the settings of what stands, keep-settings none there")
     if only and over:
         return None
     name = surface = None
@@ -1230,7 +1255,17 @@ def _paste_words(words):
         name, words = words[1], words[2:]
     if len(words) >= 2 and words[0] in ("on", "--on"):
         surface, words = words[1], words[2:]
-    return None if words else (name, over, surface, only)
+    if words:
+        return None
+    return (name, over, surface, only, kept) if keep else (name, over, surface, only)
+
+
+def _line_words(words, i):
+    """:func:`_paste_words` with keep-settings, for play line ``i``: a refusal names the line."""
+    try:
+        return _paste_words(words, keep=True)
+    except SimError as exc:
+        raise SimError(f"line {i}: {exc}") from None
 
 
 def _lua_clear_marked(area):
@@ -1321,6 +1356,9 @@ def play_lines(text):
         paste g1.fkp @0,0 as base settings-only   5.0.14: only the settings of the file's rows
                             that stand as base pasted them (recipe, requests, conditions,
                             filters, cb/bp), nothing placed or ordered out (apply.settings_at)
+        paste s3.fkp @0,0 as base keep-settings   5.0.15: a paste as any other, but base's rows
+                            that stand as the file has them keep the settings that stand (a
+                            settings-only trigger's switch stays)
         save after-mine     a save state, as the game stands
         game research automation    any fkcore game command, on the planner (2.0.64)
         when ghosts<=30 by 46m      4.0.19: move on until the game is in a state, not until a
@@ -1366,18 +1404,23 @@ def play_lines(text):
         elif verbs[verb] is None:
             if not args:
                 raise SimError(f"line {i}: game COMMAND ARGS ... (research NAME, lua --file F)")
-        elif verb in ("place", "paste") and len(args) >= 2 and _paste_words(args[2:]):
-            # [FILE, @X,Y, NAME], then over where it is said, then the surface where one is
-            name, over, surface, only = _paste_words(args[2:])
+        elif verb in ("place", "paste") and len(args) >= 2 and _line_words(args[2:], i):
+            # [FILE, @X,Y, NAME], then over where it is said, then the surface where one is,
+            # then settings-only, then keep-settings (5.0.15)
+            name, over, surface, only, kept = _line_words(args[2:], i)
             if only and verb == "place":
                 raise SimError(f"line {i}: settings-only goes on a paste (a place builds)")
-            args = args[:2] + ([name, over, surface, True] if only else
+            if kept and verb == "place":
+                raise SimError(f"line {i}: keep-settings goes on a paste (a place builds)")
+            args = args[:2] + ([name, over, surface, False, True] if kept else
+                               [name, over, surface, True] if only else
                                [name, over, surface] if surface else [name, True] if over
                                else [name])
         elif len(args) != verbs[verb]:
             raise SimError(f"line {i}: {verb} takes {verbs[verb]} argument"
                            f"{'s' if verbs[verb] > 1 else ''}"
-                           + (" (FILE @X,Y [as NAME] [on SURFACE] [over | settings-only])"
+                           + (" (FILE @X,Y [as NAME] [on SURFACE] [over] "
+                              "[settings-only | keep-settings])"
                               if verb in ("place", "paste") else "")
                            + f", got {len(args)}")
         if verb == "from" and out:
@@ -2497,7 +2540,8 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
                 path, args[1], cat, args[2] if len(args) > 2 else None,
                 **({"over": True} if len(args) > 3 and args[3] else {}),
                 **({"surface": args[4]} if len(args) > 4 and args[4] else {}),
-                **({"settings_only": True} if len(args) > 5 and args[5] else {}))
+                **({"settings_only": True} if len(args) > 5 and args[5] else {}),
+                **({"keep_settings": True} if len(args) > 6 and args[6] else {}))
             return got + _hands_to(sim, path, tick)
         if verb == "remove":
             return sim.remove(args[0])
