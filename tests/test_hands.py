@@ -258,6 +258,69 @@ class DowngradeTest(unittest.TestCase):
         self.assertEqual(hands_in(ctx.layouts["gear"]), {"inserter"})
 
 
+class ResearchReadTest(unittest.TestCase):
+    """5.0.23 (exp10 12-09): a copy of a game folder has no ``out/`` (git keeps no reads). Its
+    build raised 5 plain hands to fast that the original's availability read had kept plain, and
+    said nothing. The hand step now says what it read, and without the read what the committed
+    layout has stands."""
+
+    def setUp(self):
+        avail._snapshot, avail._notes = avail.Snapshot(), []
+        self.addCleanup(lambda: setattr(avail, "_snapshot", avail.Snapshot()))
+
+    LOCKED = (row("inserter", 60), row("fast-inserter", 0, enabled=False))
+
+    def unread(self, code):
+        os.remove(os.path.join(code.dir, "out", "avail.json"))
+
+    def test_without_the_read_the_committed_hands_stand(self):
+        code = Codebase(self, GEARS.format(extra=""), self.LOCKED)
+        _c, ctx = code.run()
+        self.assertEqual(hands_in(ctx.layouts["gear"]), {"inserter"})     # fast is locked
+        self.assertIn("research: no hand sizes read", code.text("hands"))
+        self.assertIn("what robots can build from out/avail.json (tick 1, test)", code.text("hands"))
+        self.unread(code)
+        _c, ctx = code.run()
+        self.assertEqual(hands_in(ctx.layouts["gear"]), {"inserter"})     # not raised blind
+        txt = code.text("hands")
+        self.assertIn("no out/avail.json: what robots can build is not known", txt)
+        self.assertIn("research not known:", txt)
+        self.assertRegex(txt, r"keep the rung they have there \([1-9]\d* the flow would have "
+                              r"changed\)")
+        self.assertFalse([c for _s, c in ctx.checks if c.code == "research-unknown"])
+
+    def test_without_a_read_or_a_committed_layout_the_flow_rung_is_said(self):
+        code = Codebase(self, GEARS.format(extra=""))
+        self.unread(code)
+        _c, ctx = code.run()
+        self.assertIn("fast-inserter", hands_in(ctx.layouts["gear"]))     # the source's own ask
+        said = [c.msg for _s, c in ctx.checks if c.code == "research-unknown"]
+        self.assertEqual(len(said), 1, said)
+        self.assertIn("research not known (no out/avail.json)", said[0])
+        self.assertIn("fast-inserter", said[0])
+        self.assertIn("whether robots can build them was not judged", said[0])
+
+    def test_the_hand_sizes_file_and_its_tick_are_said(self):
+        code = Codebase(self, SMELT.format(extra=""), KIT)
+        code.write(os.path.join("out", "force.json"),
+                   '{"force": "player", "hand": 1, "bulk_hand": 1, "tick": 0, '
+                   '"from": "fk sim play"}\n')
+        code.run()
+        self.assertIn("research: hand sizes from out/force.json (tick 0, fk sim play)",
+                      code.text("hands"))
+
+    def test_a_downgrade_the_read_causes_is_counted(self):
+        code = Codebase(self, GEARS.format(extra=""), KIT)
+        _c, ctx = code.run()
+        self.assertIn("fast-inserter", hands_in(ctx.layouts["gear"]))
+        code.snapshot(*self.LOCKED)
+        code.write("small.build.fkb", SCRIPT.format(mode="minimize --downgrade"))
+        _c, ctx = code.run()
+        self.assertEqual(hands_in(ctx.layouts["gear"]), {"inserter"})
+        self.assertRegex(code.text("hands"), r"\d+ hands? lowered from the committed fast-inserter "
+                                             r"to inserter: the research read says")
+
+
 class ArgsTest(unittest.TestCase):
     def setUp(self):
         avail._snapshot, avail._notes = avail.Snapshot(), []

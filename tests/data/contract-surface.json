@@ -467,7 +467,8 @@
    "route_hand",
    "buildable",
    "note",
-   "tables"
+   "tables",
+   "research"
   ],
   "judge": [
    "args",

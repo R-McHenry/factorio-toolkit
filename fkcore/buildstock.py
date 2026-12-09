@@ -16,7 +16,9 @@ minutes and an agent decides early, so ``fk build`` prints, before its route ste
 
 After the last layout step (route, hands, tier, cover) it prints the exact lines: the whole
 bill new against the committed layout, the stock, what was routed beside the estimate, and the
-material of what this build adds and of the whole layout. Everything here is a report line, never a
+material of what this build adds and of the whole layout. 5.0.23: a stock read at tick 0 (the
+kit) is set against the whole layout too, and what a cover step laid past the stock
+(``over-stock``, ``flow._over_stock``) is said again as short. Everything here is a report line, never a
 check: nothing stops a build. The lines also go to ``out/stock.txt``.
 """
 from __future__ import annotations
@@ -227,6 +229,15 @@ def after_cover(ctx):
                      + (f"; {sum(dnp.values())} dnp, never built, apart" if dnp else "") + ")")
         if added:
             lines.append(f"  {mat.bill_text(added, st, label='new')}{_against(added, st)}")
+        if st is not None and st.tick == 0:
+            # 5.0.23: a stock read at tick 0 is the kit, and nothing of the design stands yet:
+            # the whole layout is what it has to give (exp10: a sixth roboport on a kit of five
+            # was 1 new against the committed layout, never short)
+            lines.append(f"  the whole layout against the kit (the stock read at tick 0): "
+                         f"{mat.short_text(whole, st)}")
+        for step, said in sorted((getattr(ctx, "_fk_over", None) or {}).get(factory, {}).items()):
+            for o, text in said:
+                lines.append(f"  short[{o.item}={o.over}] {text}")
         c = _carried(ctx.cat, lay)
         est = est_all.get(factory)
         lines.append(f"  routed and covered: {_carried_text(c)}"

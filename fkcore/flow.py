@@ -297,10 +297,12 @@ def layout_source_changes(game):
 
 
 def _force_hands(ctx):
+    ctx.hands_from = None
     r = _link(ctx) if ctx.surface is not None else None
     if r is not None:
         try:
             hand, bulk = _save_hands(ctx, r)
+            ctx.hands_from = "link"
             return hand, bulk, f"inserter hands {hand}, bulk {bulk} (force {_force(ctx)}'s research)"
         except Exception as exc:                    # noqa: BLE001 - a report line, not a stop
             return 1, 1, f"inserter hands 1 (could not read the force's bonuses: {exc})"
@@ -308,6 +310,7 @@ def _force_hands(ctx):
         with open(os.path.join(ctx.out, _FORCE_FILE), encoding="utf-8") as fh:
             saved = json.load(fh)
         hand, bulk = int(saved["hand"]), int(saved["bulk_hand"])
+        ctx.hands_from, ctx.hands_file = "file", saved
     except (OSError, ValueError, KeyError, TypeError):
         why = ctx.link_error or "no surface read"
         return 1, 1, (f"inserter hands 1 (no game link: {why}; no diff has saved the force's "
@@ -324,11 +327,16 @@ def _save_hands(ctx, r):
     ``out/force.json``. -> (hand, bulk hand)."""
     force = _force(ctx)
     reply = r.lua(f"local f = game.forces['{force}'] rcon.print(f.inserter_stack_size_bonus "
-                  ".. ' ' .. f.bulk_inserter_capacity_bonus)")
-    a, b = (int(float(x)) for x in reply.split())
+                  ".. ' ' .. f.bulk_inserter_capacity_bonus .. ' ' .. game.tick)")
+    got = reply.split()
+    a, b = (int(float(x)) for x in got[:2])
+    row = {"force": force, "hand": 1 + a, "bulk_hand": 1 + b}
+    if len(got) > 2:
+        # 5.0.23: the tick it was read at, which the hand step's research line says
+        row["tick"] = int(float(got[2]))
     os.makedirs(ctx.out, exist_ok=True)
     with open(os.path.join(ctx.out, _FORCE_FILE), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"force": force, "hand": 1 + a, "bulk_hand": 1 + b}, fh)
+        json.dump(row, fh)
         fh.write("\n")
     return 1 + a, 1 + b
 
@@ -2314,13 +2322,51 @@ def s_hands(ctx, args):
     # a rung is only skipped when something was read: an empty snapshot is not "the network holds
     # nothing", it is "nobody looked yet" (a lab, a paper game, `fk build --to report_checks`)
     gate = availmod.buildable if availmod.snapshot().sup is not None else None
+    said, lacks = _research(ctx, o)
     got = ctx.last = stepsmod.hands(ctx.layouts, ctx.flats, ctx.cat, mode=mode, allow=allow, hand=hand,
                          bulk_hand=bulk, downgrade=o.get("downgrade") is True,
                          previous=ctx.previous, models=_models(ctx),
                          route_hand=ctx.hand_requested, buildable=gate, note=note,
-                         tables=ctx.asks)
+                         tables=ctx.asks, research=lacks)
     ctx.layouts.update(got.layouts)
-    return got.lines, got.checks
+    if lacks:
+        said += "; a hand the committed layout has keeps its rung (a read would judge it)"
+    return got.lines + [said], got.checks
+
+
+def _research(ctx, o):
+    """(the line saying which research reads the hand and tier steps used, with their ticks;
+    None when what robots can build was read, else the sentence saying it was not). 5.0.23 (exp10 12-09): a
+    copy of a game folder lacks ``out/`` (git keeps no reads), and its build chose other hands
+    than the original's with nothing said; the reads are ``out/avail.json`` (what robots can
+    build: a rung that needs research or is short is skipped) and the hand sizes (a ``--hand``,
+    the game link, else ``out/force.json``)."""
+    snap = availmod.snapshot()
+    given = o.get("hand", "auto") != "auto" and o.get("bulk_hand", "auto") != "auto"
+    src = "given" if given else getattr(ctx, "hands_from", None)
+    if src == "file":
+        f = getattr(ctx, "hands_file", {}) or {}
+        hands = (f"hand sizes from out/{_FORCE_FILE}"
+                 + (f" (tick {f['tick']}" + (f", {f['from']}" if f.get("from") else "") + ")"
+                    if f.get("tick") is not None else " (no tick saved)"))
+    elif src == "link":
+        hands = "hand sizes read over the game link now"
+    elif src == "given":
+        hands = "hand sizes as given (--hand, --bulk-hand)"
+    else:
+        hands = f"no hand sizes read (no game link, no out/{_FORCE_FILE}): hands of 1 assumed"
+    if snap.sup is not None:
+        avail = (f"what robots can build from out/avail.json (tick {snap.tick}"
+                 + (f", {snap.when}" if snap.when else "") + ")")
+    else:
+        avail = ("no out/avail.json: what robots can build is not known, every rung taken as "
+                 "buildable")
+    line = f"research: {hands}; {avail}"
+    if snap.sup is None:
+        # hands of 1 are the toolkit's own default (a lab, a paper game); what robots can build
+        # is the read a hand is lowered by, so without it nothing that stands is judged again
+        return line, "research not known (no out/avail.json)"
+    return line, None
 
 
 def s_tier(ctx, args):
@@ -2342,7 +2388,7 @@ def s_tier(ctx, args):
                         downgrade=o.get("downgrade") is True, every=o.get("all") is True,
                         models=_models(ctx), note=note, tables=ctx.asks)
     ctx.layouts.update(got.layouts)
-    return got.lines, got.checks
+    return got.lines + [_research(ctx, o)[0]], got.checks
 
 
 def _trim(o, step):
@@ -2387,7 +2433,96 @@ def s_cover_power(ctx, args):
         fresh=o.get("fresh") is True, flat=o.get("flat") is True, check=o.get("check") is True,
         surface=ctx.surface, ground=ctx.ground, previous=ctx.previous, blocked=_Blocked(ctx))
     ctx.layouts.update(got.layouts)
-    return got.lines, got.checks
+    olines, ochecks = _over_stock(ctx, "cover power", "power", _why_poles)
+    return got.lines + olines, got.checks + ochecks
+
+
+def _build_stock(ctx):
+    """The stock a cover step counts against: the one this build's stock lines read
+    (``buildstock.stock``), else the last saved read; never a game read of its own."""
+    from . import material
+    got = getattr(ctx, "_fk_stock", False)
+    return got if got is not False else material.last_stock(ctx.root)
+
+
+def _over_stock(ctx, step, kind, why):
+    """5.0.23 (exp10 12-09: the robots step laid a sixth roboport on a kit of five, and nothing
+    said so): the cover's own entities (``kind``: its covers' owners) counted against the stock
+    (``stock.over``), a loud ``over-stock`` check and a line per item past it; never a stop. The
+    build's stock lines after the cover say them again with the bill (``buildstock``).
+    ``why(ctx, factory, layout, Over)``: what the step laid them for. -> (lines, checks)"""
+    from . import stock as stockmod
+    st = _build_stock(ctx)
+    if st is None:
+        return [], []
+    lines, checks = [], []
+    for factory, lay in ctx.layouts.items():
+        owners = {o for o, c in lay.covers.items() if c.kind == kind}
+        laid = [e for e in lay.entities.values() if e.owner in owners]
+        said = []
+        for o in stockmod.over(lay, ctx.cat, st, laid=laid,
+                               previous=(ctx.previous or {}).get(factory)):
+            text = o.text(step, why(ctx, factory, lay, o))
+            lines.append(f"{factory}: {text}")
+            checks.append(Check("over-stock", f"{factory} {o.item}", text))
+            said.append((o, text))
+        if getattr(ctx, "_fk_over", None) is None:
+            ctx._fk_over = {}
+        ctx._fk_over.setdefault(factory, {})[step] = said
+    return lines, checks
+
+
+def _map_at(ctx, factory, lay, x, y):
+    """`` (map X,Y)`` of a point in ``factory``'s frame, or '' off a surface."""
+    p = ctx.surface.places.get(factory) if ctx.surface is not None else None
+    if p is None or not lay.size:
+        return ""
+    mx, my, _d = compose.turn(float(x), float(y), None, p.rot, lay.size)
+    return f" (map {fkp.fmt(mx + p.x)},{fkp.fmt(my + p.y)})"
+
+
+def _why_poles(ctx, factory, lay, o):
+    return f"{len(o.laid)} of them the cover's own, laid to power what the design built"
+
+
+def _why_ports(ctx, factory, lay, o):
+    """What each roboport the robots step laid is for: the first chest (or ``logistic=`` gate)
+    inside its logistic area and outside every other's."""
+    from . import robots
+    cat = ctx.cat
+    r = robots._radius(cat, o.item, "logistic_radius") if cat.has_entity(o.item) else 0
+    ports = [e for e in lay.entities.values() if cat.has_entity(e.name)
+             and cat.kind(e.name) == "roboport" and not (e.attrs or {}).get("dnp")]
+    sq = [(e.key, float(e.x), float(e.y), robots._radius(cat, e.name, "logistic_radius"))
+          for e in ports]
+    near = robots.served(ctx.surface.places if ctx.surface is not None else {},
+                         _infra(ctx) if ctx.surface is not None and not ctx.surface.free else (),
+                         ctx.layouts, factory, cat)
+    sq += [(None, float(x), float(y), float(rr)) for x, y, rr in near]
+    # the gates the step covered: the circuits are laid after it, so the source says (as there)
+    gates = stepsmod._gates(ctx.flats.get(factory), lay, cat,
+                            _Blocked(ctx).get(factory, frozenset()))
+    chests = sorted((e for e in lay.entities.values() if not (e.attrs or {}).get("dnp")
+                     and (e.name in robots.LOGISTIC_CHESTS
+                          or (e.attrs.get("logistic") if gates is None else e.key in gates))
+                     and not (cat.has_entity(e.name) and cat.kind(e.name) == "roboport")),
+                    key=lambda e: fkp.natural_key(e.key))
+    out = []
+    for key in o.laid:
+        e = lay.entities[key]
+        mine = [c for c in chests
+                if robots._inside(float(c.x), float(c.y), float(e.x), float(e.y), r)
+                and not any(robots._inside(float(c.x), float(c.y), x, y, rr)
+                            for k, x, y, rr in sq if k != key)]
+        if mine:
+            c = mine[0]
+            what = "the logistic= gate" if c.name not in robots.LOGISTIC_CHESTS else c.name
+            out.append(f"{key} added for {what} {c.key} at {fkp.fmt(c.x)},{fkp.fmt(c.y)}"
+                       f"{_map_at(ctx, factory, lay, c.x, c.y)} outside every other logistic area"
+                       + (f", and {len(mine) - 1} more" if len(mine) > 1 else ""))
+        else:
+            out.append(f"{key} reaches no chest another roboport misses")
+    return "; ".join(out[:3]) + (f"; and {len(out) - 3} more" if len(out) > 3 else "")
 
 
 def _infra(ctx):
@@ -2417,7 +2552,8 @@ def s_cover_robots(ctx, args):
         trim=o.get("trim", True), fresh=o.get("fresh") is True, surface=ctx.surface,
         infra=() if free else _infra(ctx), previous=ctx.previous, blocked=_Blocked(ctx))
     ctx.layouts.update(got.layouts)
-    return got.lines, got.checks
+    olines, ochecks = _over_stock(ctx, "cover robots", "robots", _why_ports)
+    return got.lines + olines, got.checks + ochecks
 
 
 def s_floorplan(ctx, args):

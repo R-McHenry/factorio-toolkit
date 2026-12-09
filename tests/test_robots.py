@@ -325,6 +325,114 @@ class SurfaceNetworkTest(unittest.TestCase):
         self.assertNotIn("storage chests beside", text)
 
 
+class OverStockTest(unittest.TestCase):
+    """5.0.23 (exp10 12-09): a chest outside every logistic area made the robots step lay a sixth
+    roboport on a kit of five, and the build report said nothing; the bill only set what was new
+    against the committed layout (1) against the stock (5)."""
+
+    def write(self, d, name, text):
+        os.makedirs(os.path.dirname(os.path.join(d, name)), exist_ok=True)
+        with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+
+    def game(self, stock, tick):
+        d = tempfile.mkdtemp(prefix="fkover-")
+        self.addCleanup(shutil.rmtree, d, True)
+        # out of the kit roboport's reach: the step lays one roboport of its own
+        files = {"gears.fk": GEARS,
+                 "nauvis.surface": "surface nauvis\nterrain none\n"
+                                   "place gears = gears plot 200,-14 20x16\n",
+                 "nauvis.fkp": "fkp 1 surface nauvis\ncover kit robots\ne kit/r0 roboport 8,8\n",
+                 "nauvis.build.fkb": "read_surface nauvis\nread_terrain none\nelaborate\n"
+                                     "place\nroute\ncover robots\nfloorplan\nreport_checks\n"
+                                     "write_layout\n",
+                 os.path.join("out", "stock.json"): (
+                     '{"tick": %s, "networks": 1, "read_at": 0, "what": "test", "stock": %s}\n'
+                     % ("null" if tick is None else tick, stock))}
+        for name, text in files.items():
+            self.write(d, name, text)
+        return os.path.join(d, "nauvis.build.fkb")
+
+    def build(self, script):
+        said = []
+        code, ctx = flow.run(script, cat=CAT, echo=said.append)
+        self.assertEqual(code, 0, ctx.log)
+        with open(os.path.join(os.path.dirname(script), "out", "cover_robots.txt"),
+                  encoding="utf-8") as fh:
+            return fh.read(), [c for _s, c in ctx.checks if c.code == "over-stock"], said
+
+    def test_a_roboport_past_the_kit_is_a_check_and_short_in_the_bill(self):
+        text, over, said = self.build(self.game('{"roboport": 0}', 0))
+        self.assertEqual(len(over), 1, over)
+        self.assertEqual(over[0].where, "gears roboport")
+        msg = ("cover robots: 1 roboport laid, stock 0: 1 over the kit (robots/r0 added for "
+               "passive-provider-chest box/c0 at 2.5,12.5 (map 202.5,-1.5) outside every other "
+               "logistic area, and 1 more)")
+        self.assertIn(msg, over[0].msg)
+        self.assertIn(msg, text)
+        bill = "\n".join(said)
+        self.assertIn("short[roboport=1] " + msg, bill)
+        self.assertIn("the whole layout against the kit (the stock read at tick 0): short[", bill)
+
+    def test_a_kit_that_holds_it_says_nothing(self):
+        _text, over, said = self.build(self.game('{"roboport": 1}', 0))
+        self.assertEqual(over, [])
+        self.assertNotIn("short[roboport", "\n".join(said))
+
+    def test_a_later_stock_counts_what_is_new_against_the_committed_layout(self):
+        script = self.game('{"roboport": 0}', 9000)
+        _text, over, _said = self.build(script)
+        self.assertEqual(len(over), 1)                 # no committed layout: all of it is new
+        self.assertIn("1 roboport new against the committed layout, stock 0: 1 over the stock",
+                      over[0].msg)
+        _text, over, _said = self.build(script)        # it stands as committed now
+        self.assertEqual(over, [])
+
+    def test_no_stock_read_counts_nothing(self):
+        script = self.game('{}', 0)
+        os.remove(os.path.join(os.path.dirname(script), "out", "stock.json"))
+        _text, over, _said = self.build(script)
+        self.assertEqual(over, [])
+
+
+class StockOverTest(unittest.TestCase):
+    """``stock.over``, as a script says it of ``robots.ports`` and ``power.poles``."""
+
+    def test_the_tool_result_counted_against_the_kit(self):
+        from fkcore import stock
+        lay = gears_layout()
+        got = robots.ports(lay, CAT)
+        self.assertEqual(len(got.ports), 1)
+        with_ = lay.with_(got)
+        kit = stock.Stock({"roboport": 0}, tick=0)
+        over = stock.over(with_, CAT, kit, laid=got.new)
+        self.assertEqual([(o.item, o.count, o.stock, o.over) for o in over],
+                         [("roboport", 1, 0, 1)])
+        self.assertTrue(over[0].text("robots.ports").startswith(
+            "robots.ports: 1 roboport laid, stock 0: 1 over the kit"))
+        self.assertEqual(stock.over(with_, CAT, stock.Stock({"roboport": 1}, tick=0),
+                                    laid=got.new), [])
+        self.assertEqual(stock.over(with_, CAT, None, laid=got.new), [])
+        # an item a partial read did not read is not called over
+        self.assertEqual(stock.over(with_, CAT, stock.Stock({}, tick=0, partial=True),
+                                    laid=got.new), [])
+        # against a later stock, a committed roboport at the same spot is not new
+        later = stock.Stock({"roboport": 0}, tick=600)
+        self.assertEqual(stock.over(with_, CAT, later, laid=got.new, previous=with_), [])
+        self.assertEqual(len(stock.over(with_, CAT, later, laid=got.new, previous=lay)), 1)
+
+    def test_poles_too(self):
+        from fkcore import power, stock
+        lay = gears_layout()
+        got = power.poles(lay, CAT)
+        n = len(got.poles)
+        self.assertGreater(n, 1)
+        over = stock.over(lay.with_(got), CAT, {"medium-electric-pole": n - 1}, laid=got.new)
+        # a plain dict is a stock of unknown tick: every row is new without a committed layout
+        self.assertEqual([(o.item, o.over, o.basis) for o in over],
+                         [("medium-electric-pole", 1, "new")])
+
+
 def standing(x, y, powered=True):
     return robots.Standing("roboport", x, y, 25.0, 55.0, powered)
 
