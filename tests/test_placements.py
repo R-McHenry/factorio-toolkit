@@ -20,6 +20,21 @@ from tests.test_apply import FakeRcon, fake_snapshot
 from tests.test_fkp import MINI
 from tests.test_sense import AREA, NETS, SURFACE, WATCH, find, live_as_designed, surface
 
+
+def setUpModule():
+    # no game answers a read here: a game read (apply's settings and stale-hands reads) fails at
+    # once instead of waiting link.FILE_WAIT (180 s since 3.2.1)
+    from unittest import mock as _mock
+    from fkcore import link as _link
+    global _no_wait
+    _no_wait = _mock.patch.object(_link, "FILE_WAIT", 0.2)
+    _no_wait.start()
+
+
+def tearDownModule():
+    _no_wait.stop()
+
+
 CAT = Catalog.load()
 #: a captured block standing in the world: an assembler with a chest beside it
 BLOCK = [{"src": None, "name": "assembling-machine-1", "x": 11.5, "y": 11.5, "direction": None,

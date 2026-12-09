@@ -21,6 +21,21 @@ from fkcore.catalog import Catalog
 from fkcore.paste import Move
 from tests import test_paste
 
+
+def setUpModule():
+    # no game answers a read here: a game read (apply's settings and stale-hands reads) fails at
+    # once instead of waiting link.FILE_WAIT (180 s since 3.2.1)
+    from unittest import mock as _mock
+    from fkcore import link as _link
+    global _no_wait
+    _no_wait = _mock.patch.object(_link, "FILE_WAIT", 0.2)
+    _no_wait.start()
+
+
+def tearDownModule():
+    _no_wait.stop()
+
+
 #: the game's recipes, as prototypes.recipe[...].ingredients has them
 INGREDIENTS = {"copper-cable": {"copper-plate"}, "iron-gear-wheel": {"iron-plate"},
                "electronic-circuit": {"iron-plate", "copper-cable"}, "stone-furnace": {"stone"}}

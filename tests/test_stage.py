@@ -19,6 +19,21 @@ from fkcore import flow, stage
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate_file
 
+
+def setUpModule():
+    # no game answers a read here: a game read (apply's settings and stale-hands reads) fails at
+    # once instead of waiting link.FILE_WAIT (180 s since 3.2.1)
+    from unittest import mock as _mock
+    from fkcore import link as _link
+    global _no_wait
+    _no_wait = _mock.patch.object(_link, "FILE_WAIT", 0.2)
+    _no_wait.start()
+
+
+def tearDownModule():
+    _no_wait.stop()
+
+
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 MERGE = os.path.join(ROOT, "games", "merge")
 SURFACE = """surface  nauvis
