@@ -167,8 +167,24 @@ set lamp: cb.circuit_condition="signal-A>5", cb.use_colors=true
         )
         for text, code, msg in cases:
             _f, _lay, _l, cks = laid(SPEAKER + text + "\n")
+            # some cases use made-up fields: their own line (5.0.11) is tested below
+            cks = [c for c in cks if "has no such control behaviour field" not in c.msg]
             self.assertEqual([c.code for c in cks], [code], text)
             self.assertIn(msg, cks[0].msg, text)
+
+    def test_a_field_the_control_behaviour_lacks_is_named(self):
+        """5.0.11 (exp10 finding 18): a cb. field the entity's type doesn't have (the game's
+        blueprint fields, fkcore/data/blueprint_fields.json) is a check line naming the entity,
+        the field and the fields it has; the setting still goes in (the game may take more)."""
+        src = ("rp = Entity<name=roboport> @(0, 0)\n"
+               "set rp: cb.read_items_mode=1, cb.read_robot_statz=true\n")
+        _f, lay, _l, cks = laid(src)
+        self.assertEqual(len(cks), 1, [c.msg for c in cks])
+        self.assertEqual(cks[0].code, "CIRCUIT")
+        self.assertEqual(cks[0].where, "rp/m0")
+        for bit in ("cb.read_robot_statz", "roboport", "read_items_mode, read_robot_stats"):
+            self.assertIn(bit, cks[0].msg)
+        self.assertEqual(raw(lay, "rp/m0", "cb"), {"read_items_mode": 1, "read_robot_statz": True})
 
     def test_a_wildcard_reads_in_a_condition(self):
         _f, _lay, _l, cks = laid(SPEAKER + 'set spk: cb.circuit_condition="signal-anything>0"\n')

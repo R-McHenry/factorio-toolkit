@@ -95,7 +95,8 @@ __all__ = ["CodecError", "BLUEPRINT_VERSION", "rows_of", "blueprint", "read_blue
            "parse_blueprint", "fkp_to_blueprint", "blueprint_to_fkp", "pole_wires",
            "circuit_wires", "wire_attrs", "POLE_COPPER", "CIRCUIT_ATTRS", "control_behavior",
            "parse_condition", "signal_type", "connector", "links_of", "RAW_ATTRS", "BP_REFUSED",
-           "made_fields", "raw_fields", "condition_json", "signal_json"]
+           "made_fields", "raw_fields", "condition_json", "signal_json", "blueprint_fields",
+           "unknown_raw_field"]
 
 #: defines.wire_connector_id.pole_copper (read from the game, 2.0.77)
 POLE_COPPER = 5
@@ -327,6 +328,54 @@ def raw_fields(attrs, where="entity"):
                          + (" (write cb. fields for a control behaviour)"
                             if clash[0] == "control_behavior" else ""))
     return out[0], out[1]
+
+
+_BP_FIELDS = {}
+
+
+def blueprint_fields():
+    """The blueprint fields each entity type takes (5.0.11, exp10 finding 18): the game's own,
+    read by ``tools/read_blueprint_fields.py`` into ``fkcore/data/blueprint_fields.json``; {} when
+    the file is missing."""
+    if "doc" not in _BP_FIELDS:
+        import os
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data",
+                            "blueprint_fields.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                _BP_FIELDS["doc"] = json.load(fh)
+        except (OSError, ValueError):
+            _BP_FIELDS["doc"] = {}
+    return _BP_FIELDS["doc"]
+
+
+def unknown_raw_field(name, which, field):
+    """A ``cb.FIELD`` / ``bp.FIELD`` setting (``which`` "cb" or "bp") that entity ``name``'s type
+    doesn't have, as a sentence naming the field and the fields it does have; None when the type
+    has it, or when the game's data doesn't know the entity or its type. A check line, never a
+    refusal: the game may take a field it doesn't list (2.1.27: a roboport's legacy
+    ``read_logistics``)."""
+    doc = blueprint_fields()
+    t = entity_type(name) if doc else None
+    if not t:
+        return None
+    rec = (doc.get("types") or {}).get(t)
+    ver = doc.get("version") or "the game"
+    a = "an" if name[:1] in "aeiou" else "a"
+    if which == "cb":
+        have = rec.get("cb") if rec else None
+        if have is None:
+            return (f"cb.{field}: {a} {name} ({t}) has no control behaviour in a blueprint "
+                    f"({ver}): the game ignores it")
+    else:
+        have = rec.get("bp") if rec else doc.get("common") or []
+    if field in have:
+        return None
+    shown = [f for f in have if which == "cb" or f not in BP_REFUSED]
+    return (f"cb.{field}" if which == "cb" else f"bp.{field}") + (
+        f": {a} {name} ({t}) has no such {'control behaviour ' if which == 'cb' else ''}field in "
+        f"a blueprint ({ver}), so the game may ignore it; its fields: "
+        + (", ".join(shown) or "none"))
 
 
 def made_fields(attrs, where="entity"):
