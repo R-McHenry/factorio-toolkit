@@ -794,7 +794,13 @@ Besides the tests above: `total:ITEM>=N` (made in all), `cbots_active<=N` (and `
 `finished@X,Y>=N` (the crafting machine there: its products finished), `time>=2h`,
 `built:NAME>=90%` (the share of placement NAME's rows built), `stocked:NAME>=100%` (the share of
 what its unbuilt rows need that the network holds) and `fired:NAME`; each takes `<`, `>`, `<=` or
-`>=`. A trigger's line says what the game read: `sim: on b fires: cbots_idle>=1 and
+`>=`. `free:ITEM>=N` is the stock `ITEM>=N` reads less what is still owed out of it: one placing
+item for each of your ghosts on the surface, and the modules and other items your ghosts and
+item-request proxies ask for, from any placement (`ITEM>=N` counts stock those ghosts are about to
+take). Triggers that hold at the same look fire in script order, and a later one's `free:` test
+reads the ghosts the earlier one just pasted as owed, so two pieces gated on `free:` never claim
+the same stock; the line says it: `free:assembling-machine-1 1 (stock 3, owed 2)`.
+A trigger's line says what the game read: `sim: on b fires: cbots_idle>=1 and
 total:iron-plate>=1; cbots_idle 50, iron-plate 57947 made in all`, and the play ends with which
 triggers never fired.
 **Settings-only pastes (5.0.14): switches as triggers.** A cumulative stage paste can't fire out of

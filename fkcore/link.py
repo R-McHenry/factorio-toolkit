@@ -818,7 +818,7 @@ rcon.print(n .. ' ' .. k .. ' ' .. missed)
 
 
 def lua_when(surface, force, items=(), techs=(), made=(), total=(), bots=False, machines=(),
-             places=None):
+             places=None, free=()):
     """What a playback ``when`` line tests (4.0.19): the force's ghosts on the surface, the count
     of each of ``items`` over its logistic networks there (false: no such item; a network can read a
     negative count while more is promised than stored, which is given as 0), whether each of
@@ -832,7 +832,14 @@ def lua_when(surface, force, items=(), techs=(), made=(), total=(), bots=False, 
     on the surface, all / idle (in roboports) / active (the rest); ``machines``, [(x, y)]: the
     products_finished of the crafting machine standing at each (0: none stands there); ``places``,
     {placement: [[name, x, y] ...]} (its rows in the paste record): how many stand built, and the
-    items its unbuilt rows need against the network's stock, item by item up to the need."""
+    items its unbuilt rows need against the network's stock, item by item up to the need.
+
+    free stock (``free:ITEM``): ``free``, each item's stock as ``items`` reads it (the force's
+    logistic networks on the surface, normal quality, below 0 read as 0) and what is owed out of
+    it on the surface: one placing item (``items_to_place_this``, its count) for each of the
+    force's entity and tile ghosts of normal quality, and the normal-quality items on the insert
+    plans of its entity ghosts (their modules, fuel, requests) and of its item-request proxies,
+    whatever placement put them there: {item: {stock, owed}} (false: no such item)."""
     return f"""
 local s, f = game.get_surface({_q(surface)}), game.forces[{_q(force)}]
 local out = {{tick = game.tick, ghosts = s.count_entities_filtered{{type = 'entity-ghost', force = f}},
@@ -907,6 +914,49 @@ for pid, rows in pairs(helpers.json_to_table({_q(json.dumps(places or {}))})) do
     held = held + math.min(n, have(it))
   end
   out.places[pid] = {{rows = #rows, built = built, need = needed, have = held}}
+end
+out.free = {{}}
+local fr = helpers.json_to_table({_q(json.dumps(sorted(free)))})
+if #fr > 0 then
+  for _, it in pairs(fr) do
+    out.free[it] = prototypes.item[it] and {{stock = have(it), owed = 0}} or false
+  end
+  local function owe(nm, n)
+    local r = out.free[nm]
+    if r then r.owed = r.owed + n end
+  end
+  local function normal(q)
+    if q == nil then return true end
+    if type(q) ~= 'string' then q = q.name end
+    return q == nil or q == 'normal'
+  end
+  local function plans(ps)
+    for _, p in pairs(ps or {{}}) do
+      if p.id and normal(p.id.quality) then
+        local c = (p.items and p.items.grid_count) or 0
+        for _, at in pairs((p.items and p.items.in_inventory) or {{}}) do
+          c = c + (at.count or 1)
+        end
+        owe(p.id.name, c)
+      end
+    end
+  end
+  local function placing(g)
+    local okq, q = pcall(function() return g.quality end)
+    if okq and not normal(q) then return end
+    local put = g.ghost_prototype and g.ghost_prototype.items_to_place_this
+    put = put and put[1]
+    if put then owe(put.name or put[1], put.count or 1) end
+  end
+  for _, g in pairs(s.find_entities_filtered{{type = 'entity-ghost', force = f}}) do
+    placing(g)
+    local okp, ps = pcall(function() return g.insert_plan end)
+    if okp then plans(ps) end
+  end
+  for _, g in pairs(s.find_entities_filtered{{type = 'tile-ghost', force = f}}) do placing(g) end
+  for _, p in pairs(s.find_entities_filtered{{type = 'item-request-proxy', force = f}}) do
+    plans(p.insert_plan)
+  end
 end
 rcon.print(helpers.table_to_json(out))
 """

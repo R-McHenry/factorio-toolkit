@@ -509,6 +509,7 @@ class Sim:
         bots = any(t[0] == "bots" for t in tests)
         machines = sorted({t[1] for t in tests if t[0] == "finished"})
         names = sorted({t[1] for t in tests if t[0] in ("built", "stocked")})
+        free = sorted({t[1] for t in tests if t[0] == "free"})       # free stock
         places = {}
         if names:
             from . import own as ownmod
@@ -518,8 +519,8 @@ class Sim:
                 places[n] = [[r.name, r.x, r.y] for r in rec.values()
                              if str(r.key).split(":", 1)[-1].startswith((f"paste/{n}/", f"{n}/"))]
         got = json.loads(self.lua(link.lua_when(SURFACE, FORCE, items, techs, made, total, bots,
-                                                machines, places), timeout=60))
-        for k in ("stock", "tech", "made", "total", "bots", "finished", "places"):
+                                                machines, places, free), timeout=60))
+        for k in ("stock", "tech", "made", "total", "bots", "finished", "places", "free"):
             if not isinstance(got.get(k), dict):
                 got[k] = {}
         return got
@@ -1381,6 +1382,11 @@ def play_lines(text):
                             more (``WHEN_FORMS``), joined by ``and``, ``or``, ``not`` and
                             parentheses. A script of triggers ends on a line that moves time, such
                             as ``when fired:launch by 8h``.
+                            ``free:ITEM>=N``: the stock ``ITEM>=N`` reads less what the
+                            surface's ghosts and item-request proxies still owe of it. The
+                            triggers that hold at one look fire in script order, and after one
+                            acts the game is read again for a later one's ``free:`` tests, so
+                            the ghosts its paste placed are owed there.
     """
     out = []
     verbs = {"from": 1, "speed": 1, "at": 1, "run": 1, "place": 2, "paste": 2, "remove": 1,
@@ -1442,8 +1448,9 @@ def play_lines(text):
 #: line gives no ``by`` time
 WHEN_STEP, WHEN_BY = 600, ("+", 36000)
 _WHEN_TEST = re.compile(r"([a-z0-9][a-z0-9-]*)(<=|>=)(\d+)")
-WHEN_FORMS = ("ghosts<=N, ITEM>=N, ITEM<=N, made:ITEM>=N, researched:TECH, total:ITEM>=N, "
-              "cbots_active<=N (cbots, cbots_idle, lbots, lbots_active, lbots_idle), "
+WHEN_FORMS = ("ghosts<=N, ITEM>=N, ITEM<=N, free:ITEM>=N, made:ITEM>=N, researched:TECH, "
+              "total:ITEM>=N, cbots_active<=N (cbots, cbots_idle, lbots, lbots_active, "
+              "lbots_idle), "
               "finished@X,Y>=N, time>=2h, built:NAME>=90%, stocked:NAME>=100% or fired:NAME "
               "(<, > too), then an optional `by TIME`")
 #: 4.0.22: robot counts a test may read, over the force's logistic networks on the surface
@@ -1465,7 +1472,7 @@ def _test_word(w, i=None):
     """One test of a ``when`` or ``on`` line -> a tuple. 4.0.19's: ("ghosts", op, n), ("stock",
     item, op, n), ("made", item, op, n), ("tech", name). 4.0.22: ("total", item, op, n), ("bots",
     which, op, n), ("finished", (x, y), op, n), ("time", op, ticks), ("built", name, op, pct),
-    ("stocked", name, op, pct), ("fired", name)."""
+    ("stocked", name, op, pct), ("fired", name). Free stock: ("free", item, op, n)."""
     where = f"line {i}: " if i is not None else ""
     bad = SimError(f"{where}when {w}: a test is {WHEN_FORMS}")
     if w.startswith("researched:"):
@@ -1495,10 +1502,10 @@ def _test_word(w, i=None):
         except (SimError, ValueError):
             raise bad
         return ("finished", (x, y), op, _num(right, where))
-    for kind in ("made", "total", "built", "stocked"):
+    for kind in ("made", "total", "free", "built", "stocked"):
         if left.startswith(kind + ":"):
             name = left[len(kind) + 1:]
-            if not (_ITEM if kind in ("made", "total") else _NAME).fullmatch(name or "-"):
+            if not (_ITEM if kind in ("made", "total", "free") else _NAME).fullmatch(name or "-"):
                 raise bad
             return (kind, name, op, _num(right, where, kind in ("built", "stocked")))
     if _ITEM.fullmatch(left):
@@ -1557,6 +1564,14 @@ def _leaf(t, state, ctx=None):
         n = max(0, int(n))
         return _cmp(n, t[2], t[3]), f"{t[1]} {n}" + (" made a minute" if kind == "made" else
                                                       " made in all" if kind == "total" else "")
+    if kind == "free":
+        # free stock: the stock less what the surface's ghosts and item-request proxies still owe
+        got = _dict(state, "free").get(t[1], False)
+        if not isinstance(got, dict):
+            raise SimError(f"when free:{t[1]}{t[2]}{t[3]}: the game has no item {t[1]}")
+        stock, owed = max(0, int(got.get("stock", 0))), max(0, int(got.get("owed", 0)))
+        n = stock if ctx.get("free_as_stock") else stock - owed   # as the plain test reads it
+        return _cmp(n, t[2], t[3]), f"free:{t[1]} {n} (stock {stock}, owed {owed})"
     if kind == "tech":
         got = _dict(state, "tech").get(t[1])
         if got is None:
@@ -1610,7 +1625,7 @@ def _leaf_text(t):
         return f"ghosts{t[1]}{t[2]}"
     if kind == "stock":
         return f"{t[1]}{t[2]}{t[3]}"
-    if kind in ("made", "total"):
+    if kind in ("made", "total", "free"):
         return f"{kind}:{t[1]}{t[2]}{t[3]}"
     if kind in ("built", "stocked"):
         return f"{kind}:{t[1]}{t[2]}{t[3]}%"
@@ -2573,15 +2588,43 @@ def play(sim, text, cat, base_dir=".", fresh=False, say=None, probes=None, note_
         state = read(due)
         return any(_cond_eval(a["cond"], state, ctx(now))[0] for a in due)
 
+    def waits(a, now, state, said):
+        """Free stock: a trigger that would hold on the plain stock but waits on a ``free:``
+        test says so once, with the figures, and which triggers fired at this tick (they
+        claimed the stock); it says it again only after it stopped waiting on ``free:``."""
+        if not any(t[0] == "free" for t in a["leaves"]):
+            return
+        if not _cond_eval(a["cond"], state, dict(ctx(now), free_as_stock=True))[0]:
+            a["free_wait"] = False
+            return
+        if a.get("free_wait"):
+            return
+        a["free_wait"] = True
+        by = [b["name"] for b in armed.values() if b is not a and b.get("fired_at") == now]
+        out(f"[{a['line']:>3}] {hm(now):>9} tick {now:>8}  sim: on {a['name']} waits on free "
+            f"stock: {_cond_text(a['cond'])}; {', '.join(said)}"
+            + (f"; fired before it at this tick: {', '.join(by)}" if by else ""))
+
     def fire_due(now):
         due = [a for a in live() if a["next"] <= now]
         if not due:
             return
         state = read(due)
-        for a in due:
+        # free stock: the triggers that hold at one look fire in script order (``armed`` keeps
+        # their lines' order), and once one has acted the game is read again before a later
+        # one's ``free:`` test: the ghosts and requests its paste just placed are owed, so two
+        # triggers can't both claim the same stock
+        acted = False
+        for k, a in enumerate(due):
+            if acted and any(t[0] == "free" for t in a["leaves"]):
+                state, acted = read(due[k:]), False
             ok, said = _cond_eval(a["cond"], state, ctx(now))
             if not ok:
+                waits(a, now, state, said)
                 continue
+            a["free_wait"] = False
+            a["fired_at"] = now
+            acted = acted or bool(a["acts"])
             a["fired"] += 1
             if a["repeat"]:
                 a["next"] = now + a["repeat"]
