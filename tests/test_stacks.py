@@ -144,6 +144,24 @@ class CarryoverTest(unittest.TestCase):
         self.assertEqual(rates.carryover(rates.solve(elaborate(f, m, CAT, "blue6"))), [])
 
 
+class FootprintTest(unittest.TestCase):
+    def test_a_turned_stack_says_its_box_growth_and_head(self):
+        # P5-NOTES 11: rot 2 turns the Stack about its origin, so it lies west and north of it,
+        # its cells growing south from the head; the boxes are the placed cells'
+        flat = flat_of(LINE.replace("@(0, 4)", "@(0, 4, rot 2)"))
+        lay, _ = expand.expand_factory(flat, CAT)
+        g = expand.stack_geometry(flat, lay, "line", CAT)
+        self.assertEqual((g["box"], g["origin"], g["grow0"], g["grow"], g["head_box"]),
+                         ((-9, -8, 0, 4), (0, 4), "n", "s", (-9, -8, 0, -5)))
+        self.assertEqual(g["turns"][2][1:], ((-9, -8, 0, 4), "s", (-9, -8, 0, -5)))
+        self.assertIn("box -9,-8..0,4 (9x12), origin 0,4 (its SE corner); grows south (north "
+                      "unturned); head line.0 at -9,-8..0,-5", expand.stack_line(flat, lay, "line",
+                                                                                 CAT))
+        text = expand.explain(flat, lay, "line", CAT)
+        self.assertIn("rot 0  box 0,4..9,16", text)
+        self.assertIn("inst      3        Cell", text)
+
+
 class MosaicTest(unittest.TestCase):
     def test_the_hand_patched_unit_loads_as_a_literal(self):
         f, m = load(os.path.join(DATA, "blue2cell.fk"))

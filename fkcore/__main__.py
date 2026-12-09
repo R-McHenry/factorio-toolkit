@@ -3764,6 +3764,8 @@ def main(argv=None):
         previous = fkp.load(_fkp_path(a.file)) if os.path.exists(_fkp_path(a.file)) else None
         lay, notes = expand.expand_factory(flat, cat, previous)
         net = a.inst.replace(".", "/")
+        if a.inst not in flat.insts and net in flat.insts:
+            a.inst = net                            # fe_line.m as the source writes it
         if a.cmd == "explain" and a.inst not in flat.insts and net in flat.nets:
             print(expand.explain_net(flat, net))      # 2.1: a net, and what limits it
             return 0
@@ -3795,6 +3797,8 @@ def main(argv=None):
         from .elaborate import advice
         for line in advice(flat):
             print(f"  advice {line}")
+        for line in _stack_lines(a.file, flat, cat):
+            print(f"  {line}")
         return 0
     if a.cmd == "layout":
         from . import layout as layoutmod
@@ -3854,6 +3858,20 @@ def main(argv=None):
         return 0
     _routed_rates(a, flat, model, cat)
     return 0
+
+
+def _stack_lines(path, flat, cat):
+    """``fk check``'s line per Stack (P5-NOTES 11): its box, the way it grows and its head, as the
+    layout lays the file now (``expand.expand_factory``, the previous .fkp for its Literals)."""
+    if not getattr(flat, "stacks", None):
+        return []
+    previous = fkp.load(_fkp_path(path)) if os.path.exists(_fkp_path(path)) else None
+    try:
+        lay, _notes = expand.expand_factory(flat, cat, previous)
+    except Exception as exc:                 # noqa: BLE001 - check warns, never stops
+        return [f"stack (no boxes: the layout failed: {exc})"]
+    return [expand.stack_line(flat, lay, p, cat)
+            for p in sorted(flat.stacks, key=fkp.natural_key)]
 
 
 def _module_alone(a, flat, cat):

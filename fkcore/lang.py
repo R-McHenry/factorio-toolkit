@@ -924,6 +924,19 @@ class _P:
             self.next()
             n = self.next()
             net = n.text[1:-1].strip() if n.kind == "string" else n.text
+            if n.kind == "word" and self.peek().text in ("/", "."):
+                # P5-NOTES 12: `seed fe_line/plates "..."`: a path is one name only in quotes
+                path = net
+                while self.peek().text in ("/", ".") and self.peek(1).kind == "word":
+                    self.next()
+                    path += "/" + self.next().text
+                pieces = ""
+                if tok.text == "seed":
+                    pieces = " " + (self.peek().text if self.peek().kind == "string"
+                                    else '"splitter 11,30 S"') + (
+                        ", ..." if self.peek(1).text == "," else "")
+                self.err(f'{tok.text} {path}: a net path needs quotes, so it reads as one '
+                         f'name: {tok.text} "{path}"{pieces}', n)
             if mod.name != "<factory>":
                 self.err(f"{tok.text} in module {mod.name}: a route's pieces are in the "
                          "factory's tiles; write it at the file's top level, the net by its "

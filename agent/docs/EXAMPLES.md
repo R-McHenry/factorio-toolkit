@@ -685,7 +685,15 @@ fk rates library-lines.fk
 
 ```
 check library-lines: 58 machines, 46 nets, 0 check lines
+  stack cable: 3 x AsmCell1 at rot 0, box 30,8..37,17 (7x9), origin 30,8 (its NW corner); grows north; head cable.0 at 30,14..37,17
+  stack smelt: 5 x SmelterPair at rot 0, box 10,8..21,18 (11x10), origin 10,8 (its NW corner); grows north; head smelt.0 at 10,16..21,18
 ```
+
+Each `stack` line says where a Stack lies as the layout lays it: its box, its origin (the point
+`@(x, y, rot r)` turns it about), the way its cells grow and its head, the first cell. A turned
+Stack turns about its origin, so its box can lie west or north of the `@(x, y)`: `fk explain
+library-lines.fk smelt` lists the box, the growth and the head each `rot` would give, and its
+cells' boxes.
 
 ```
   smelt/3/w          Furnace        1  0.977  copper-plate 18.33                     copper-plate: cable/0/i takes 3.00/s
