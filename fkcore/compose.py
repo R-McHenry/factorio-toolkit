@@ -17,11 +17,13 @@ plot, plus each factory's own) rather than raising: the caller decides; a writer
 """
 from __future__ import annotations
 
+import functools
 import math
 from dataclasses import dataclass, field
 
 from . import arms as armsmod
 from . import fkp as fkpmod
+from . import frames
 
 __all__ = ["Placed", "Surface", "compose", "turn", "render"]
 
@@ -80,16 +82,28 @@ class Surface:
                 for e in sorted(self.entities.values(), key=lambda e: fkpmod.natural_key(e.key))]
 
 
+@functools.lru_cache(maxsize=4096)
+def turn_rigid(rot, size) -> frames.Rigid:
+    """The transform ``turn`` applies, as a ``frames.Rigid``: ``rot`` quarter turns clockwise
+    about the origin, then the move that puts the turned ``size`` (w, h) frame's top-left back at
+    (0, 0). Its ``inverse()`` is the exact way back for any w and h (ISOTROPY-AUDIT rule 5)."""
+    w, h = size
+    box = frames.apply(frames.Rigid(rot), frames.Box(0, 0, w, h))
+    return frames.Rigid(rot, -box.x0, -box.y0)
+
+
 def turn(x, y, d, rot, size):
     """A point and direction in a factory frame of ``size`` turned ``rot`` quarter turns
-    clockwise, with the turned frame's top-left at (0, 0)."""
-    w, h = size
-    for _ in range(rot % 4):
-        x, y = h - y, x            # clockwise about the origin, then shift the frame back to x >= 0
-        w, h = h, w
-        if d is not None:
-            d = (d + 4) % 16
-    return x, y, d
+    clockwise, with the turned frame's top-left at (0, 0) (``turn_rigid``)."""
+    r = turn_rigid(rot % 4, (size[0], size[1]))
+    x, y = r.point(x, y)
+    return x, y, (None if d is None else r.dir(d))
+
+
+def unturn(x, y, rot, size):
+    """The inverse of ``turn`` for a point: a point of the turned frame -> the unturned frame's.
+    ``size`` is the **unturned** frame's (w, h), as ``turn`` takes it."""
+    return turn_rigid(rot % 4, (size[0], size[1])).inverse().point(x, y)
 
 
 def compose(surface: fkpmod.Layout, factories: dict, cat) -> Surface:

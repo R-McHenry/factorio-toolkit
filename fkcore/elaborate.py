@@ -2260,6 +2260,38 @@ def _beacon_override(text):
     return int(n)
 
 
+def _hint_frames(flat):
+    """The instance tree as ``frames``, each instance placed in its parent's frame by its hint as
+    written (``hints["origin"]`` where ``expand.origin_hints`` turned it into a corner hint, else
+    ``hints["at"]``: an origin, or a corner that turns in place). An instance with no hint
+    (unplaced, ``@patch``) stands at its parent's origin, as ``expand._origin`` reads it. Needs no
+    fragment and no net, so it can be read before the nets resolve. -> the root (``world``)."""
+    from . import frames
+    hints = {}
+    for path, inst in flat.insts.items():
+        h = inst.hints or {}
+        hints[path] = h.get("origin") or h.get("at") or (0, 0, 0)
+    return frames.tree(hints)
+
+
+def _machine_box(flat, world, path, size):
+    """(x0, y0, x1, y1): the world box of the one machine of instance ``path`` (``size`` its w x h
+    facing north), through the frames of ``_hint_frames``. A single machine's hint is its top-left
+    tile at its own rot (``expand.turns_in_place``); any other instance (a row of one) turns about
+    its origin, its machine's box from there. Every turned ancestor turns it about its origin."""
+    from . import expand, frames
+    me = world.find(path)
+    parent = me.parent
+    rot = me.local.rot
+    if expand.turns_in_place(flat.insts[path]):
+        fp = frames.Footprint.at_tile(frames.Tile(me.local.x, me.local.y, parent), size[0],
+                                      size[1], rot * frames.E)
+    else:
+        fp = frames.Footprint.at_tile(frames.Tile(0, 0, me), size[0], size[1])
+    b = fp.box().in_(world)
+    return b.x0, b.y0, b.x1, b.y1
+
+
 def _beacons(flat, cat):
     """2.1.33 (lab FRICTION 2): beacons in the rate model. Every placed ``beacon`` and every
     single-machine instance whose place is known (``@(x, y)`` up to the same unplaced ancestor,
@@ -2272,11 +2304,11 @@ def _beacons(flat, cat):
     module is the design's beacons' when it is left out. -> ``flat.beacons`` {machine key:
     (count, speed bonus, how)}: how is "counted" or "set". The 2.1.31 PU line undersized every
     line about 2.5x: prod2 slows a machine on paper, and its speed2 beacons weren't counted."""
-    from . import expand
     from .templates import MODULE_EFFECTS
     flat.beacons = {}
     _eff, reach, _prof = _beacon_params()
-    beacons, crafters, frames = [], [], {}
+    beacons, crafters = [], []
+    world = _hint_frames(flat)
 
     def group_of(path):
         parts = path.split("/")
@@ -2291,15 +2323,7 @@ def _beacons(flat, cat):
         m = flat.machines.get(inst.machines[0])
         if m is None or not cat.has_entity(m.prototype):
             continue
-        try:
-            size = cat.size(m.prototype)
-            at = expand._origin(flat, path, cat, size, frames)
-        except Exception:              # a frame the layout can't know yet: not counted
-            continue
-        if at is None:
-            continue
-        w, h = size if at[2] % 2 == 0 else size[::-1]
-        box = (at[0], at[1], at[0] + w, at[1] + h)
+        box = _machine_box(flat, world, path, cat.size(m.prototype))
         if cat.kind(m.prototype) == "beacon":
             beacons.append((group_of(path), box, list(m.extra.get("modules") or ())))
         elif m.makes or m.needs:
