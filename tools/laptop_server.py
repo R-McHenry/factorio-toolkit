@@ -35,6 +35,11 @@ Checks it can run on its own (each starts a server, checks, stops it):
     python tools/laptop_server.py robots    2.1 with robots: a robot-built pole's own wires cut by
                                             the wire pass, upgrades in place, a fresh lay, new
                                             settings written, a hand wire cut
+    python tools/laptop_server.py stalehands
+                                            5.0.8: a recipe written in place while the input
+                                            hand holds the old recipe's item (forced by test
+                                            setup in the ticks before the paste): the inserter
+                                            is re-laid by robots and the machine runs
     python tools/laptop_server.py capital SAVE.zip
                                             2.0.69: the working capital on a played map, two
                                             reads 30 game seconds apart
@@ -1023,6 +1028,135 @@ rcon.print(helpers.table_to_json(o))"""
           and got["i1"] == "inserter copper-plate red=0" and got["i2"] == "long-handed-inserter"
           and not final.settings and verdicts.get("ok") == len(v2.entities))
     print("settings, upgrades and wires with robots:", "OK" if ok else "NOT as designed")
+    return 0 if ok else 1
+
+
+STALE_V1 = """\
+fkp 1 factory rb
+size 12x10
+e power/p0 small-electric-pole 1.5,4.5
+e power/p1 small-electric-pole 7.5,4.5
+e box/c0 wooden-chest 2.5,2.5
+e ~n/i0 fast-inserter 3.5,2.5 W net=n
+e m/m0 assembling-machine-1 5.5,2.5 recipe=stone-furnace
+e box/c1 wooden-chest 2.5,6.5
+e ~n/i1 fast-inserter 3.5,6.5 W net=n
+e m/m1 assembling-machine-1 5.5,6.5 recipe=iron-gear-wheel
+"""
+STALE_V2 = (STALE_V1.replace("recipe=stone-furnace", "recipe=electronic-circuit")
+            .replace("m/m1 assembling-machine-1 5.5,6.5 recipe=iron-gear-wheel",
+                     "m/m1 assembling-machine-2 5.5,6.5 recipe=copper-cable"))
+_STALE_READ = """
+local s = game.get_surface('lab')
+local o = {}
+for k, p in pairs({m0 = {5.5, 2.5}, m1 = {5.5, 6.5}}) do
+  for _, e in pairs(s.find_entities_filtered{position = p, type = 'assembling-machine'}) do
+    o[k] = e.name .. ' ' .. (e.get_recipe() and e.get_recipe().name or 'nil') .. ' made=' .. e.products_finished
+  end
+end
+for k, p in pairs({i0 = {3.5, 2.5}, i1 = {3.5, 6.5}}) do
+  for _, e in pairs(s.find_entities_filtered{position = p, type = 'inserter'}) do
+    local h = e.held_stack
+    o[k] = (h.valid_for_read and h.name or 'empty') .. (e.to_be_deconstructed() and ' out' or '')
+  end
+end
+local st = s.find_entities_filtered{name = 'storage-chest'}[1]
+o.stored = st.get_item_count('stone') .. ' stone, ' .. st.get_item_count('iron-plate') .. ' iron'
+rcon.print(helpers.table_to_json(o))"""
+
+
+def check_stale_hands():
+    """5.0.8, exp10 finding 15: the race 5.0.2 left. Robots build two assemblers fed by fast
+    inserters from empty chests (stone furnaces; gears). Then v2 is applied, writing new recipes
+    in place (circuits; an upgrade to assembling-machine-2 making cable). TEST SETUP ONLY, between
+    the apply's work before the paste and the paste itself: stone and iron go into the chests
+    and the game runs until both hands hold one and wait for space (what exp10's hand did in the
+    tick before the write). A read before the paste saw empty hands; the read after the write
+    finds both, orders them up and lays them fresh: robots carry the stone and the iron to the
+    storage chest, both hands come back empty, and the circuit maker runs on iron and cable.
+    The ticks are paused from the moment both hands hold until the paste has written (test
+    setup: the hands swing, and the race has to be hit every time)."""
+    import json
+    from fkcore import apply as applymod, compose, fkp
+    from fkcore.catalog import Catalog
+    cat, f = Catalog.load(), "lab"
+    watch = {"plots": "keep", "sanctioned": "mark 2h", "notify": "off"}
+    plots = "fkp 1 surface lab\nplot rb at 0,0 rot 0 size 12x10\n"
+
+    def composed(text):
+        return compose.compose(fkp.loads(plots), {"rb": fkp.loads(text)}, cat)
+    area = (-2, -2, 14, 12)
+    # test setup, never toolkit code: items put into the chests by script
+    feed = ("local s = game.get_surface('lab') "
+            "s.find_entity('wooden-chest', {2.5, 2.5}).insert{name = 'stone', count = 50} "
+            "s.find_entity('wooden-chest', {2.5, 6.5}).insert{name = 'iron-plate', count = 50} "
+            "rcon.print('ok')")
+    # both hands holding: the ticks stop there (test setup), so the paste writes while they do
+    holding = ("local s = game.get_surface('lab') local n = 0 "
+               "for _, p in pairs({{3.5, 2.5}, {3.5, 6.5}}) do "
+               "if s.find_entity('fast-inserter', p).held_stack.valid_for_read then n = n + 1 end "
+               "end if n == 2 then game.tick_paused = true end rcon.print(n)")
+    seen = {}
+    with LaptopServer("stalehands", scenario="fk-play") as srv:
+        with srv.rcon() as r:
+            r.lua(link.lua_generate_area("lab", f, (-64, -64, 64, 64)))
+            print("base:", r.lua(_ROBOT_BASE).strip(),
+                  r.lua("game.get_surface('lab').create_entity{name = 'substation', "
+                        "position = {-1, 4}, force = 'lab'} rcon.print('substation')").strip())
+            rep1 = applymod.apply(r, composed(STALE_V1), cat, force=f, policy=watch,
+                                  keys=["lab:rb/"])
+            left1, _secs = _robots_wait(r, area)
+            seen["built"] = json.loads(r.lua(_STALE_READ).strip())
+            print("v1 built:", left1, "left;", seen["built"])
+            real = link.paste
+
+            def paste(*a, **k):
+                r.lua(feed)
+                t0 = time.time()
+                while r.lua(holding).strip() != "2" and time.time() - t0 < 20:
+                    time.sleep(0.02)
+                seen["held"] = json.loads(r.lua(_STALE_READ).strip())
+                try:
+                    got = real(*a, **k)
+                    seen["written"] = json.loads(r.lua(_STALE_READ).strip())
+                finally:
+                    r.lua("game.tick_paused = false rcon.print('ok')")
+                return got
+            link.paste = paste
+            try:
+                rep2 = applymod.apply(r, composed(STALE_V2), cat, force=f, policy=watch,
+                                      keys=["lab:rb/"], own=rep1.own)
+            finally:
+                link.paste = real
+            print("hands at the write (test setup):", seen["held"])
+            print("right after the paste:", seen["written"])
+            print("\n".join(rep2.lines()))
+            left2, secs2 = _robots_wait(r, area)
+            seen["after"] = json.loads(r.lua(_STALE_READ).strip())
+            print(f"robots did v2: {left2} left after {secs2:.0f} game s;", seen["after"])
+            # the circuit maker runs: its new ingredients into its chest (test setup)
+            r.lua("local c = game.get_surface('lab').find_entity('wooden-chest', {2.5, 2.5}) "
+                  "c.insert{name = 'iron-plate', count = 10} "
+                  "c.insert{name = 'copper-cable', count = 30} rcon.print('ok')")
+            r.lua("game.speed = 8 rcon.print('ok')")
+            time.sleep(2)
+            r.lua("game.speed = 1 rcon.print('ok')")
+            seen["runs"] = json.loads(r.lua(_STALE_READ).strip())
+            print("with iron and cable:", seen["runs"])
+    relaid = sorted(k.split("/")[-1] for k, *_ in rep2.stale_hands)
+    made = int(seen["runs"]["m0"].split("made=")[1]) - int(seen["after"]["m0"].split("made=")[1])
+    stone, iron = (int(w) for w in seen["after"]["stored"].split()[::2])
+    ok = (left1 == 0 and left2 == 0 and seen["held"]["i0"] == "stone"
+          and seen["held"]["i1"] == "iron-plate"
+          and seen["written"]["m0"].startswith("assembling-machine-1 electronic-circuit")
+          and " copper-cable " in seen["written"]["m1"]
+          and relaid == ["i0", "i1"]
+          and any("inserters held the old recipe's item" in ln for ln in rep2.lines())
+          and seen["after"]["i0"] == "empty" and seen["after"]["i1"] == "empty"
+          and seen["after"]["m1"].startswith("assembling-machine-2 copper-cable")
+          and stone >= 1 and iron >= 1 and made >= 1)
+    print("hands holding the old recipe's item after the write re-laid:",
+          "OK" if ok else "NOT as designed")
     return 0 if ok else 1
 
 
@@ -2637,7 +2771,8 @@ if __name__ == "__main__":
     raise SystemExit({"chat": check_chat, "own": check_own, "ghosts": check_ghosts,
                       "turned": check_turned, "health": check_health,
                       "settings": check_settings, "defaults": check_defaults,
-                      "robots": check_robots, "lab": check_lab,
+                      "robots": check_robots, "stalehands": check_stale_hands,
+                      "lab": check_lab,
                       "capital": check_capital, "fixes": check_fixes,
                       "vision": check_vision, "stats": check_stats,
                       "circuits": check_circuits,

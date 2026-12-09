@@ -211,8 +211,8 @@ class ApplyReport:
             shown = ", ".join(f"{_local(k)} ({held}, {_local(c)} now makes {rec})"
                               for k, _n, _x, _y, held, c, rec in self.stale_hands[:6])
             out.append(f"  {len(self.stale_hands)} inserters held the old recipe's item, which "
-                       f"the new one never takes: ordered up with it, and the paste lays them "
-                       f"fresh ({shown}{' ...' if len(self.stale_hands) > 6 else ''})")
+                       f"the new one never takes, when the paste wrote it: ordered up with it, "
+                       f"and laid fresh ({shown}{' ...' if len(self.stale_hands) > 6 else ''})")
         if self.resettled:
             out.append(f"  {len(self.resettled)} with new settings a paste can't write (a ghost, "
                        "a drill, an offshore pump): ordered out, and the paste lays them fresh "
@@ -244,11 +244,17 @@ class ApplyReport:
                        f"or as the other underground end ({shown}"
                        f"{' ...' if len(self.turned) > 6 else ''}): ordered out, and laid fresh "
                        "as designed")
-        if self.placed_alone:
-            out.append(f"  {self.placed_alone} the paste refused, placed one by one as ghosts "
-                       "with their settings and wires (uncharted ground refuses a paste)"
+        # the turned and the stale hands ordered out after the paste are laid alone too: the
+        # paste refused none of them
+        again = min(self.placed_alone, len(self.turned or ()) + len(self.stale_hands or ()))
+        if self.placed_alone - again:
+            out.append(f"  {self.placed_alone - again} the paste refused, placed one by one as "
+                       "ghosts with their settings and wires (uncharted ground refuses a paste)"
                        + (f"; {self.landfill} landfill under them on water" if self.landfill
                           else ""))
+        if again:
+            out.append(f"  {again} ordered out after the paste laid fresh as single ghosts, "
+                       "with their settings and wires")
         if self.alone_missed:
             out.append("  SETTINGS the single ghosts would not take (set them in the game, or "
                        "build again once a radar charts the ground): "
@@ -493,6 +499,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
     poles = design_poles(s, cat)
     upped = {}
     after_lua = []                     # settings moves the Lua writer does after the paste
+    recipe_moves = []                  # settings and upgrades: their hands are read after it
     if not free and policy is not None:
         before = diff(r, s, cat, area, policy, net_items, tag=f"{tag}-before", own=own,
                       force=force, confirm=confirm, placements=placements)
@@ -563,13 +570,9 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         _decon(r, s.name, force, [(v.name, v.x, v.y) for v in rep.relaid])
         rep.fresh += [(v.key, f"held {', '.join(v.wrong_items)} under net {v.renet} before")
                       for v in rep.relaid]
-        # exp10: a recipe written in place leaves the input hand holding the old one's item:
-        # that inserter is ordered up with it before the paste, which lays it fresh
-        rep.stale_hands = stale_hands(r, s, plan.of("settings", "upgrade"), rows)
-        if rep.stale_hands:
-            _decon(r, s.name, force, [(n, x, y) for _k, n, x, y, *_ in rep.stale_hands])
-            rep.fresh += [(k, f"held {held}, which {_local(c)}'s new recipe {rec} never takes")
-                          for k, _n, _x, _y, held, c, rec in rep.stale_hands]
+        # exp10: a recipe written in place leaves the input hand holding the old one's item;
+        # the hands are read after the paste has written the recipe (below)
+        recipe_moves = plan.of("settings", "upgrade")
         # 2.1: the paste writes settings in place, on a ghost too (68-paste: measured, so a ghost
         # with old settings is no longer taken out); 68-paste P1: on a drill, a pumpjack or an
         # offshore pump, which take none from a paste, the Lua writer sets them after it
@@ -646,12 +649,8 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
                                  "destroyed where they stood")
             rep.written = [(m.key, m.why) for m in plan.of("settings") if not m.lua]
             after_lua = [m for m in plan.of("settings") if m.lua]
-            # exp10: as on a base, but destroyed where it stands; the paste's revive lays it
-            rep.stale_hands = stale_hands(r, s, plan.of("settings", "upgrade"), rows)
-            if rep.stale_hands:
-                _destroy(r, s.name, [(n, x, y) for _k, n, x, y, *_ in rep.stale_hands])
-                rep.fresh += [(k, f"held {held}, which {_local(c)}'s new recipe {rec} never "
-                                  "takes") for k, _n, _x, _y, held, c, rec in rep.stale_hands]
+            # exp10: as on a base, read after the paste (below)
+            recipe_moves = plan.of("settings", "upgrade")
     if not rows:
         rep.notes.append("nothing designed in this scope" if not rep.refused else
                          "nothing pasted: every designed tile in this scope is held by "
@@ -713,6 +712,24 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             rep.fresh += [(k, "stood turned, or as the other underground end")
                           for k in rep.turned]
             placed -= set(out)
+        # exp10 finding 15 (5.0.8): the paste has written the recipes (measured on 2.0.77: at
+        # once, on a machine ordered to upgrade too), so no hand can pick an old ingredient from
+        # here on; one that holds one now waits with it for ever. 5.0.2 read the hands before
+        # the paste, and a hand that picked in the ticks between was never seen (exp10: 3 of 4
+        # replays stalled). Such an inserter is ordered up, item and all (taken up where things
+        # are free), and laid fresh as a single ghost below: robots move the item, no script
+        # does (FAIR-PLAY)
+        if recipe_moves:
+            rep.stale_hands = stale_hands(r, s, recipe_moves, rows)
+            out = [(n, x, y) for _k, n, x, y, *_ in rep.stale_hands]
+            if out:
+                if free:
+                    _destroy(r, s.name, out)
+                else:
+                    _decon(r, s.name, force, out)
+                rep.fresh += [(k, f"held {held}, which {_local(c)}'s new recipe {rec} never "
+                                  "takes") for k, _n, _x, _y, held, c, rec in rep.stale_hands]
+                placed -= set(out)
     refused = [i for i, row in enumerate(rows)
                if (row["name"], float(row["x"]), float(row["y"])) not in placed]
     if refused and not rep.misplaced:
@@ -1273,28 +1290,31 @@ DECON_BATCH = 60
 
 
 def lua_stale_hands(surface, crafters):
-    """exp10 (5.0.1): Lua that reads, for each crafter ``[name, x, y, recipe]`` standing there
-    whose recipe is not ``recipe`` yet, the inserters that drop into it holding an item that is
-    not an ingredient of ``recipe``: the hand a paste's recipe change leaves (the inserter waits
-    with it for ever, and the machine never runs again). It only reads. Replies JSON
-    ``[[inserter name, x, y, held item, crafter index (1-based)]]``."""
+    """exp10 (5.0.1; 5.0.8 after the write): Lua that reads, for each crafter ``[name, x, y,
+    recipe, other name]`` standing there (under either name: an upgrade ordered, or fast-replaced
+    where things are free) whose recipe is ``recipe`` now, the inserters that drop into it, not
+    ordered out, holding an item that is not an ingredient of ``recipe`` (nor fuel, into a
+    machine that burns it): the hand a paste's recipe change leaves (the inserter waits with it
+    for ever, and the machine never runs again). It only reads. Replies JSON ``[[inserter name,
+    x, y, held item, crafter index (1-based)]]``."""
     data = json.dumps(crafters, separators=(",", ":"), ensure_ascii=True)
     return f"""
 local s = game.get_surface({link._q(surface)})
 local out = {{}}
 for i, t in pairs(helpers.json_to_table({link._q(data)})) do
-  local e = s.find_entity(t[1], {{t[2], t[3]}})
+  local e = s.find_entity(t[1], {{t[2], t[3]}}) or (t[5] ~= '' and s.find_entity(t[5], {{t[2], t[3]}}))
   local want = prototypes.recipe[t[4]]
   if e and e.valid and want then
     local ok_cur, cur = pcall(function() return e.get_recipe() end)
-    if ok_cur and (not cur or cur.name ~= t[4]) then
+    if ok_cur and cur and cur.name == t[4] then
       local need = {{}}
       for _, ing in pairs(want.ingredients) do need[ing.name] = true end
       local b = e.bounding_box
       for _, ins in pairs(s.find_entities_filtered{{type = 'inserter', area = {{{{b.left_top.x - 3, b.left_top.y - 3}}, {{b.right_bottom.x + 3, b.right_bottom.y + 3}}}}}}) do
-        if ins.drop_target == e then
+        if ins.drop_target == e and not ins.to_be_deconstructed() then
           local h = ins.held_stack
-          if h and h.valid_for_read and not need[h.name] then
+          local fuel = h and h.valid_for_read and e.burner and h.prototype.fuel_value > 0
+          if h and h.valid_for_read and not need[h.name] and not fuel then
             out[#out + 1] = {{ins.name, ins.position.x, ins.position.y, h.name, i}}
           end
         end
@@ -1307,12 +1327,14 @@ rcon.print(helpers.table_to_json(out))
 
 
 def stale_hands(r, s, moves, rows):
-    """exp10 (5.0.1): the design's inserters that hold an ingredient of the old recipe of a
-    crafter whose recipe this paste writes in place (``moves``: the plan's settings and upgrade
-    moves; an upgrade is found under its old name). A paste changes the recipe and leaves the
-    hand, so the inserter is ordered up with what it holds and laid fresh by the same paste:
-    robots move the item, no script does (FAIR-PLAY). An inserter holding nothing or a new
-    ingredient is left alone, and a ghost has no hand. -> [(inserter key, name, x, y, held,
+    """exp10 (5.0.1): the design's inserters that hold an item the new recipe never takes, on
+    a crafter whose recipe this paste wrote in place (``moves``: the plan's settings and upgrade
+    moves; an upgrade is found under its old name or its new one). A paste changes the recipe
+    and leaves the hand, so the inserter is ordered up with what it holds and laid fresh by the
+    same apply: robots move the item, no script does (FAIR-PLAY). 5.0.8 (exp10 finding 15): read
+    after the paste has written the recipe, since a hand can pick the old ingredient in any tick
+    before it. An inserter holding nothing, a new ingredient or the machine's fuel is left alone,
+    one already ordered out too, and a ghost has no hand. -> [(inserter key, name, x, y, held,
     crafter key, new recipe)]"""
     from . import quality as qualmod
     crafters = []
@@ -1321,12 +1343,13 @@ def stale_hands(r, s, moves, rows):
         rec = e.attrs.get("recipe") if e is not None else None
         if not rec or m.ghost:
             continue
-        crafters.append([m.old if m.verdict == "upgrade" and m.old else m.name, float(m.x),
-                         float(m.y), qualmod.split(rec)[0], m.key])
+        old = m.old if m.verdict == "upgrade" and m.old else m.name
+        crafters.append([old, float(m.x), float(m.y), qualmod.split(rec)[0],
+                         m.name if m.name != old else "", m.key])
     if not crafters:
         return []
     try:
-        got = json.loads(r.lua(lua_stale_hands(s.name, [c[:4] for c in crafters])).strip()
+        got = json.loads(r.lua(lua_stale_hands(s.name, [c[:5] for c in crafters])).strip()
                          or "[]")
     except (ValueError, link.LinkError, OSError):
         return []
@@ -1336,7 +1359,7 @@ def stale_hands(r, s, moves, rows):
         k = design.get((n, float(x), float(y)))
         c = crafters[int(i) - 1] if 0 < int(i) <= len(crafters) else None
         if k and c:
-            out.append((k, n, float(x), float(y), held, c[4], c[3]))
+            out.append((k, n, float(x), float(y), held, c[5], c[3]))
     return out
 
 
