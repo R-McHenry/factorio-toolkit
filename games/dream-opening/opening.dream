@@ -1,0 +1,75 @@
+# The opening of a robot-only start, dreamt: v16's kit (PLAN.md section 2) on exp10's map
+# (patch centres from game/map.terrain.json). Goal: drills and assemblers researched.
+#   python -m fkcore.dream run games/dream-opening/opening.dream
+
+techs techs-sample.json
+profile profile.json
+power 360kW                       # six solar panels until the kit reactor is warm
+
+kit iron-plate 200
+kit copper-plate 200
+kit iron-ore 400
+kit copper-ore 400
+kit coal 200
+kit stone 200
+kit transport-belt 200
+kit inserter 50
+kit medium-electric-pole 93
+kit assembling-machine-1 3
+kit requester-chest 10
+kit passive-provider-chest 10
+kit storage-chest 16
+kit burner-mining-drill 10
+kit construction-robot 50
+kit logistic-robot 50
+
+zone kit @0,0
+zone iron @29,95 ore iron-ore 450303    # the patch's north edge (its box: x 10..48, y 94..131)
+zone copper @58,94 ore copper-ore 230288
+zone coal @81,46 ore coal 209820
+storage kit
+
+# the kit's three assemblers, in three settings
+module cell-furnace in kit
+  1 assembling-machine-1 stone-furnace
+module cell-parts in kit
+  1 assembling-machine-1 copper-cable
+  1 assembling-machine-1 electronic-circuit
+  1 assembling-machine-1 iron-gear-wheel
+module cell-science in kit
+  1 assembling-machine-1 automation-science-pack
+  1 assembling-machine-1 lab
+  1 assembling-machine-1 iron-gear-wheel
+
+module kit-smelt in kit           # furnaces beside the kit chest, fed through chests
+  6 stone-furnace iron-plate
+  2 stone-furnace copper-plate
+module coal-mine in coal
+  4 burner-mining-drill coal
+module iron-ore in iron           # burner drills; their ore goes home on one belt
+  6 burner-mining-drill iron-ore
+  belt iron-ore from kit
+module labs in kit                # belt-fed, as v16's were: the kit has only 10 requesters
+  local
+  3 lab research
+
+paste cell-furnace
+at 0:03:00
+power +9.6MW                      # the kit reactor is warm
+cap stone-furnace 16
+when stock stone-furnace >= 16
+takeup cell-furnace
+paste kit-smelt
+paste coal-mine
+paste iron-ore
+paste cell-parts
+cap electronic-circuit 40
+cap iron-gear-wheel 60
+when stock electronic-circuit >= 30 and stock iron-gear-wheel >= 40
+takeup cell-parts
+paste cell-science
+cap lab 3
+when stock lab >= 3
+paste labs
+research electric-mining-drill automation
+goal researched electric-mining-drill and researched automation

@@ -1,0 +1,13 @@
+{
+  "source": "APPROXIMATE sample, 2026-12-09: unit counts and times from memory of the base game and v16's notes (electric mining drill = 25 red). Replace with the game's own tree: python -m fkcore.dream lua, run it on a laptop planner, use script-output/fk5/dream-techs.json",
+  "techs": {
+    "automation":            {"pre": [], "units": 10, "time": 10, "packs": {"automation-science-pack": 1}, "unlocks": ["assembling-machine-1", "long-handed-inserter"]},
+    "electric-mining-drill": {"pre": [], "units": 25, "time": 10, "packs": {"automation-science-pack": 1}, "unlocks": ["electric-mining-drill"]},
+    "electronics":           {"pre": ["automation"], "units": 30, "time": 10, "packs": {"automation-science-pack": 1}, "unlocks": []},
+    "logistics":             {"pre": [], "units": 50, "time": 10, "packs": {"automation-science-pack": 1}, "unlocks": ["underground-belt", "splitter"]},
+    "logistic-science-pack": {"pre": [], "units": 75, "time": 5, "packs": {"automation-science-pack": 1}, "unlocks": ["logistic-science-pack"]},
+    "steel-processing":      {"pre": [], "units": 50, "time": 5, "packs": {"automation-science-pack": 1}, "unlocks": ["steel-plate", "steel-chest"]},
+    "automation-2":          {"pre": ["electronics", "steel-processing", "logistic-science-pack"], "units": 40, "time": 15, "packs": {"automation-science-pack": 1, "logistic-science-pack": 1}, "unlocks": ["assembling-machine-2"]}
+  },
+  "default_recipes": []
+}
