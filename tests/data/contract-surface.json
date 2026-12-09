@@ -567,7 +567,8 @@
    "manual",
    "net_settings",
    "asks",
-   "only"
+   "only",
+   "kept_seeds"
   ],
   "route_net": [
    "args",
