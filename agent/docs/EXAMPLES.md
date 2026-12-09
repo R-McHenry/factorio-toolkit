@@ -970,6 +970,28 @@ filters. `cb.FIELD=` writes any setting of any building as the game's blueprint
 names it (the radar's channel here); `Decider<if, out>` is a decider combinator, `x.in` and
 `x.out` its two sides.
 
+**A wire into a sealed module: a wire port.** A sealed module keeps its machines to itself, so a
+wire from the parent to `fe_start.g1` is refused. The module declares a circuit connection point
+on its edge instead, and gates its machines on it; the parent wires to the port as to any end:
+
+```
+module IronStart size 18x33 {
+  port gear_ctl : wire red @n7                     # a circuit point on the north edge, column 7
+  g1 = Assembler<recipe=iron-gear-wheel> @(7, 18) when gear_ctl.iron-gear-wheel < 100
+  ...
+}
+fe_start = IronStart @(1026, 1084)
+set bus_ge: read=hold-all                          # the bus belt's gears, read whole
+wire gear_ctl red: bus_ge -> fe_start.gear_ctl
+```
+
+The outer wire and the port's wire are one network (named by the outer one), laid between the
+real ends: the bus belt's reader and g1 directly when they are within a wire's reach, else through
+a medium pole on the port's tile (`wire gear_ctl: through port fe_start.gear_ctl on a
+medium-electric-pole at 1033.5,1093.5`) and the poles the area has. A port used inside that no
+wire outside reaches, or one wired outside that nothing inside uses, is a `no-wire` line on
+`port fe_start.gear_ctl`.
+
 **What goes wrong here.** `CLOG net NAME: a, b share one belt: one that comes faster than it is
 used can fill it and stop the others ...` is the loud line of any sushi net; `limited "why"`
 quiets it once your design has a limit, `net NAME split:` gives each item a lane of its own.

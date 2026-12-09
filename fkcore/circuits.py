@@ -248,6 +248,7 @@ class WireDef:
     line: int = 0
     implicit: bool = False
     signals: set | None = None   # what its drivers put on it, when every driver's is known
+    ports: list = field(default_factory=list)   # 5.1: the wire ports it passes through
 
 
 @dataclass
@@ -294,6 +295,9 @@ class _Resolver:
         self.c = Circuit()
         self.declared = {}                 # scoped name -> lang.Signal
         self.lit_proto = {}                # a Literal's wire end -> its entity (2.1.31)
+        self.alias = {}                    # 5.1: a wire port's wire -> the wire it joined
+        self.port_wired = set()            # 5.1: wire ports a wire of the parent names
+        self.port_inner = set()            # 5.1: wire ports something inside uses
 
     def check(self, code, where, msg, line=0):
         self.flat.checks.append(self.Check(code, where, msg, line))
@@ -377,6 +381,12 @@ class _Resolver:
         lit = None if ref.star else self.literal_end(list(ref.parts), scope)
         if lit is not None:
             return [("machine", lit)]
+        if not ref.star:
+            # 5.1: a sealed module's wire port, `fe_start.gear_ctl` (or its own name inside)
+            for s in _chain(scope):
+                key = _join(s, *ref.parts)
+                if key in self.flat.wire_ports:
+                    return [("port", key)]
         if len(ref.parts) >= 2 and ref.parts[-1] in ("in", "out") and not ref.star:
             lit = self.literal_end(list(ref.parts[:-1]), scope)
             keys = [lit] if lit is not None else \
@@ -400,27 +410,101 @@ class _Resolver:
         return []
 
     def wires(self):
+        # 5.1: a wire port is a wire of its module, named as the port (its key)
+        for key, p in self.flat.wire_ports.items():
+            self.c.wires[key] = WireDef(key, p.colour, line=p.line, ports=[key])
         for w, scope in self.flat.circuit_src.get("wires", ()):
             full = _join(scope, w.name)
-            if full in self.c.wires:
+            port = self.flat.wire_ports.get(full)
+            if full in self.c.wires and (port is None or self.c.wires[full].line != port.line):
                 self.check("no-wire", f"wire {full}", "declared twice", w.line)
                 continue
-            d = WireDef(full, w.colour, line=w.line)
+            if port is not None:
+                # `wire NAME red: a -> b` inside the module: its ends join the port's wire
+                d = self.c.wires[full]
+                d.line = w.line
+                if w.colour != port.colour:
+                    self.check("no-wire", f"wire {full}", f"{w.colour}, and its port {port.name} is "
+                               f"{port.colour}: one wire is one colour", w.line)
+                if w.drivers or w.consumers:
+                    self.port_inner.add(full)
+            else:
+                d = WireDef(full, w.colour, line=w.line)
             for ref in w.drivers:
                 d.drivers += self.member(ref, scope, f"wire {full}", w.line, "driver")
             for ref in w.consumers:
                 d.consumers += self.member(ref, scope, f"wire {full}", w.line, "consumer")
             self.c.wires[full] = d
+        self.join_ports()
+
+    def join_ports(self):
+        """5.1: a wire that names a wire port (``wire W red: bus_ge -> fe_start.gear_ctl``) and the
+        port's own wire inside the module are one network: the parent's wire takes the port's
+        ends, and the port's name reads as it (``alias``). A wire port nothing outside names keeps
+        its own wire."""
+        parent = {}
+
+        def find(n):
+            while parent.get(n, n) != n:
+                n = parent[n]
+            return n
+        for name, w in list(self.c.wires.items()):
+            for side in (w.drivers, w.consumers):
+                for kind, key in [m for m in side if m[0] == "port"]:
+                    side.remove((kind, key))
+                    self.port_wired.add(key)
+                    port = self.flat.wire_ports[key]
+                    if port.colour != w.colour:
+                        self.check("no-wire", f"wire {name}", f"{key.replace('/', '.')} is a "
+                                   f"{port.colour} wire port and wire {name} is {w.colour}: one "
+                                   "wire is one colour", w.line)
+                        continue
+                    a, b = find(name), find(key)
+                    if a != b:
+                        parent[b] = a
+        groups = {}
+        for n in list(parent) + [v for v in parent.values()]:
+            groups.setdefault(find(n), set()).add(n)
+        for members in groups.values():
+            # the wire of the outermost level is the one the network keeps its name by
+            rep = min(members, key=lambda n: (n in self.flat.wire_ports, n.count("/"), n))
+            keep = self.c.wires[rep]
+            for n in sorted(members - {rep}):
+                other = self.c.wires.pop(n)
+                keep.drivers += [m for m in other.drivers if m not in keep.drivers]
+                keep.consumers += [m for m in other.consumers if m not in keep.consumers]
+                keep.ports += [k for k in other.ports if k not in keep.ports]
+                self.alias[n] = rep
 
     def wire_named(self, name, scope):
         """A wire by its name in ``scope`` or an enclosing one; 2.1: a dotted name reaches a wire
-        inside a module instance (``shedder.hold``)."""
+        inside a module instance (``shedder.hold``). 5.1: a wire port's name reads as the wire
+        it joined."""
         name = name.replace(".", "/")
         for s in _chain(scope):
             full = _join(s, name)
+            port = self.flat.wire_ports.get(full)
+            if port is not None and (scope == port.scope or scope.startswith(port.scope + "/")):
+                self.port_inner.add(full)
+            full = self.alias.get(full, full)
             if full in self.c.wires:
                 return full
         return None
+
+    def port_checks(self):
+        """5.1: a wire port used inside that no wire outside reaches, and one wired outside that
+        nothing inside uses: check lines, never a silent open (or shut) gate."""
+        for key, p in sorted(self.flat.wire_ports.items()):
+            name = key.replace("/", ".")
+            inside, outside = key in self.port_inner, key in self.port_wired
+            if inside and not outside:
+                self.check("no-wire", f"port {name}", f"no wire outside reaches it, so what it "
+                           f"gates inside never opens or always does: wire W {p.colour}: SOURCE "
+                           f"-> {name} in the parent", p.line)
+            elif outside and not inside:
+                self.check("no-wire", f"port {name}", f"a wire outside reaches it, but nothing "
+                           f"in module {p.module} uses it: when {p.name}.SIGNAL < N on a machine "
+                           f"or net there, or wire {p.name} {p.colour}: A -> B", p.line)
 
     def implicit(self, path, keys):
         name = IMPLICIT.format(path)
@@ -738,8 +822,8 @@ class _Resolver:
         for node, scope in self.flat.circuit_src.get("sets", ()):
             self.c.sets.append((node, scope))
         for name, w in sorted(self.c.wires.items()):
-            if w.implicit:
-                continue
+            if w.implicit or name in self.flat.wire_ports:
+                continue                # 5.1: a port's own wire is judged by port_checks
             if not w.drivers:
                 self.check("no-wire", f"wire {name}", "nothing drives it", w.line)
             if not w.consumers:
@@ -862,6 +946,7 @@ def resolve(flat, cat) -> Circuit:
     r.wires()
     r.instance_settings()
     r.conditions()
+    r.port_checks()
     r.driven()
     r.paper_checks()
     return r.c
@@ -1387,8 +1472,12 @@ class _Layer:
                 reach = min(self.cat.circuit_reach(self.lay.entities[a].name),
                             self.cat.circuit_reach(self.lay.entities[b].name))
                 if d > reach + 1e-9:
-                    # 2.1: a long wire hops along poles, a new one where there is a gap
-                    chain = self.hops(a, b, colour, name)
+                    # 2.1: a long wire hops along poles, a new one where there is a gap; 5.1: one
+                    # that crosses a wire port goes through a pole on the port's tile
+                    chain = self.through_port(w, a, b, colour, name) if w is not None \
+                        and w.ports else None
+                    if chain is None:
+                        chain = self.hops(a, b, colour, name)
                     if chain is None:
                         self.check("wire-too-far", f"wire {name}", f"{a} to {b} is {d:.1f} tiles; "
                                    f"a wire reaches {reach:g}, and no chain of poles or free "
@@ -1411,6 +1500,82 @@ class _Layer:
                                   f"{'s' if laid != 1 else ''}"
                                   + (f"; on poles: {'; '.join(hopped)}" if hopped else ""))
         self.lay.wires = fkpmod.sort_wires(self.lay.wires)
+
+    # wire ports (5.1)
+    def port_point(self, key):
+        """The factory-frame centre of wire port ``key``'s tile (just inside its module's edge,
+        as an item port's ``@n12`` is placed: ``expand._port_tile`` in the module's own frame,
+        turned and moved as ``expand.attach_points`` turns a fragment), or None when the
+        instance isn't placed."""
+        from . import expand
+        from .compose import turn
+        p = self.flat.wire_ports[key]
+        inst = self.flat.insts.get(p.scope)
+        rec = getattr(self.lay, "insts", {}).get(p.scope)
+        if inst is None or rec is None or inst.size is None:
+            return None
+        try:
+            tx, ty, _out = expand._port_tile(p, expand.own_frame(inst))
+        except Exception:
+            return None
+        x, y, _d = turn(tx + 0.5, ty + 0.5, None, rec.rot, tuple(inst.size))
+        return x + float(rec.x), y + float(rec.y)
+
+    def through_port(self, w, a, b, colour, net):
+        """A wire from ``a`` to ``b`` too long for one span, where one end is inside a module
+        whose wire port the wire passes and the other outside: a pole on the port's tile (the
+        connector the port declares), each leg direct or on poles (``hops``). [pole keys] or
+        None (no port between them, its tile taken, or a leg that can't be laid)."""
+        for key in w.ports:
+            p = self.flat.wire_ports[key]
+            pre = p.scope + "/"
+
+            def inside(k):              # its machines, and the carriers of its nets (``~p/net/i0``)
+                return k.startswith(pre) or k.startswith("~" + pre)
+            if inside(a) == inside(b):
+                continue
+            at = self.port_point(key)
+            if at is None:
+                continue
+            pole = self._hop_pole()
+            ground = self._ground(pole)
+            spot = (math.floor(at[0] - ground.pw / 2 + 0.5), math.floor(at[1] - ground.ph / 2 + 0.5))
+            pkey = f"{POLE_OWNER}/port-{key.replace('/', '-')}"
+            made = pkey not in self.lay.entities
+            if made:
+                if not ground.free(spot):
+                    continue
+                e = fkpmod.Entity(pkey, pole, _clean(spot[0] + ground.pw / 2),
+                                  _clean(spot[1] + ground.ph / 2))
+                self.lay.add(e)
+                ground.place(spot)
+                for t in fkpmod.tiles_of(self.cat, e):
+                    ground.taken[t] = pkey
+                if POLE_OWNER not in self.lay.covers:
+                    self.lay.covers[POLE_OWNER] = fkpmod.Cover(POLE_OWNER, "wires",
+                                                               {"pole": pole})
+            chain = []
+            for x, y in ((a, pkey), (pkey, b)):
+                ex, ey = self.lay.entities[x], self.lay.entities[y]
+                reach = min(self.cat.circuit_reach(ex.name), self.cat.circuit_reach(ey.name))
+                if _distance(ex, ey) <= reach + 1e-9:
+                    leg = []
+                else:
+                    leg = self.hops(x, y, colour, net)
+                    if leg is None:
+                        if made:
+                            for t in fkpmod.tiles_of(self.cat, self.lay.entities[pkey]):
+                                ground.taken.pop(t, None)
+                            ground.lift(spot)
+                            self.lay.entities.pop(pkey)
+                        break
+                chain += leg + ([pkey] if x == a else [])
+            else:
+                self.lines.append(f"wire {net}: through port {key.replace('/', '.')} on a "
+                                  f"{pole} at {self.lay.entities[pkey].x},"
+                                  f"{self.lay.entities[pkey].y}")
+                return chain
+        return None
 
     # wires carried on poles (2.1)
     def _pole_used(self, key, colour, net):
