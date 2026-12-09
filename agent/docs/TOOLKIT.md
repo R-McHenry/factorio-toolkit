@@ -441,7 +441,11 @@ tweak it; leave `apply` out while you design.
   you build with, or of several products, and the machines that only feed them) keeps one
   inserter a link. `hands` takes the bulk inserter only where it carries more than a fast one. A hand that still carries less
   than its link needs is a `too-thin` check from this step, long-handed ones too, each hand judged
-  at its share of the link.
+  at its share of the link. Its `research:` line says what it read: the hand sizes (`out\force.json`
+  and its tick, or hands of 1 assumed) and what robots can build (`out\avail.json` and its tick).
+  Without `out\avail.json` (a copied folder: git keeps no `out\`) a hand the committed layout has
+  keeps its rung, and new ones take the flow's rung with a `research-unknown` check; a hand the
+  read lowers (`--downgrade`) is counted.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
   `--downgrade`).
@@ -562,6 +566,7 @@ robots.reach(layout, cat, roboports)   # the entities no construction area reach
 stock.bill(layout, cat)                # {item: n} of the built rows
 stock.read(game_folder)                # the last saved stock (out\stock.json), or None
 stock.short(bill, stock)               # {item: missing}; {} when it fits
+stock.over(layout, cat, stock, laid=result.new)   # [Over] items the result takes past the stock
 layout.with_(result)                   # a new layout with the result in
 b.layouts  b.take(layouts=...)  b.say(text)  b.stop(reason)
 ```
@@ -1136,7 +1141,11 @@ row's resource when the drill has a filter, left out when it has none; no drill 
 one, measured on 2.1.24, so they are left out: chapter 3), `by-hand` (diff: who changed what, where, and what
 the paste does; `out\hand.txt` keeps every one), `foreign` (chapter 14; `mismatch` in older
 scripts means the same), `stuck` (the lab: a mark nothing carries out), `re-laid`,
-`short-stock` / `needs-research`, `malformed` (always stops), `no-terrain`.
+`short-stock` / `needs-research`, `over-stock` (`cover robots` or `cover power` laid more of an
+item than the stock holds: against a stock read at tick 0, the kit, every built row of the layout
+counts; against a later one, what is new against the committed layout; the build's stock lines say
+it again as `short[...]`), `research-unknown` (no `out\avail.json`: hands laid at the flow's rung
+nobody judged buildable), `malformed` (always stops), `no-terrain`.
 
 `fk check FILE` prints the check lines, then `advice` lines about how the source is written
 (`limited-why`, `row-cell`, `gate-auto`); only `fk check` prints advice. A refusal is not a check:

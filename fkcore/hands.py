@@ -75,7 +75,7 @@ def choose(need, onto, hands=HANDS, hand=1, bulk_hand=1, cat=None, turn=0.5):
 
 def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk_hand=1,
            downgrade=False, fixed=(), buildable=None, model=None, checks=None, where="",
-           required=None):
+           required=None, hold=False):
     """Every short hand of ``lay`` by what its connector carries: -> (new layout, report lines,
     {key: (old name, new name)}).
 
@@ -90,6 +90,13 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
     the route step was given a concrete hand): left alone. ``buildable(name, n)``: whether robots
     can build ``n`` of a prototype now (``fkcore.avail``); a rung they cannot is skipped, and the
     hands that would have taken it say so. ``model``: ``flat``'s rates.solve, if the caller has it.
+
+    ``hold`` (5.0.23, exp10 12-09): the research is not known (no availability read: nothing says
+    what robots can build): a hand the committed .fkp has keeps its committed rung exactly, neither raised nor
+    lowered, so a copied folder without ``out/avail.json`` builds what the original built (one
+    without it raised 5 plain hands the original's read had kept plain). The lines say how many
+    were held and how many the flow would have changed; a hand ``prev`` lacks takes the flow's
+    rung as before.
     """
     if mode not in ("minimize", "maximize"):
         raise ValueError(f"hands mode is minimize or maximize, got {mode!r}")
@@ -163,9 +170,30 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
             for k in keys:
                 want[k] = lower[-1]
             skipped.setdefault((name, lower[-1]), set()).update(keys)
+    # a research read that lowers a committed hand (only with downgrade): counted and said
+    lowered = {}
+    if prev is not None and downgrade and skipped:
+        for (name, lower), keys in skipped.items():
+            for k in keys:
+                old = prev.entities.get(k)
+                if old is not None and old.name in rates[k] and rates[k][old.name] is not None \
+                        and rates[k][want[k]] is not None \
+                        and rates[k][old.name] > rates[k][want[k]] + _EPS:
+                    lowered.setdefault((old.name, want[k]), []).append(k)
+    # research unknown: what the committed .fkp has stands, exactly
+    held, would = 0, 0
+    if hold and prev is not None:
+        for key in list(want):
+            old = prev.entities.get(key)
+            if old is None or old.name not in rates[key]:
+                continue
+            held += 1
+            if want[key] != old.name:
+                would += 1
+                want[key] = old.name
     # never below what stands (the committed .fkp), unless downgrade
     kept = 0
-    if prev is not None and not downgrade:
+    if prev is not None and not downgrade and not hold:
         for key in list(want):
             was = lay.entities[key].name
             old = prev.entities.get(key)
@@ -214,6 +242,15 @@ def assign(lay, flat, cat, prev=None, mode="minimize", allow=HANDS, hand=1, bulk
                                     in sorted(thin, key=lambda o: o[2] - o[1])[:_SHOW])
                         + (f" and {len(thin) - _SHOW} more" if len(thin) > _SHOW else "")
                         + " (`route --hand any` lets this step raise them)" if thin else ""))
+    if held:
+        lines.append(f"  research not known: {_many(held, 'hand')} of the committed .fkp keep "
+                     f"the rung they have there ({would} the flow would have changed)"
+                     + (f"; {_many(len(want) - held, 'new hand')} take the flow's rung"
+                        if len(want) > held else ""))
+    for (was, now), keys in sorted(lowered.items()):
+        lines.append(f"  {_many(len(keys), 'hand')} lowered from the committed {was} to {now}: "
+                     f"the research read says {was} is not buildable now (--downgrade); first "
+                     + ", ".join(sorted(keys)[:_SHOW]))
     for (name, lower), keys in sorted(skipped.items()):
         speed = rates[next(iter(keys))].get(name)
         lines.append(f"  {name} is not buildable now ({len(keys)} hands would take it): they stay "

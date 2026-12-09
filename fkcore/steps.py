@@ -2187,7 +2187,7 @@ def route_net(flat, layout, cat, net, **settings):
 
 def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand=1,
           downgrade=False, previous=None, models=None, route_hand=None, buildable=None,
-          note=None, tables=None) -> Laid:
+          note=None, tables=None, research=None) -> Laid:
     """Every short hand by what its connector carries (``hands.assign``): the lowest rung of
     ``allow`` that passes the flow, raised only where the ask table's figures need it (SPEC A5).
 
@@ -2202,8 +2202,14 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
     hand is what the table asks through it (``table_required``): ``minimize`` is the least hand
     that carries the figure the judge grades.
 
+    ``research`` (5.0.23): None when the caller knows the force's research (what robots can
+    build: an availability read), else one sentence saying what it lacks. Then a hand the
+    committed layout has keeps its rung (``hands.assign``'s ``hold``), and a factory whose
+    hands take the flow's rung unjudged gets a ``research-unknown`` finding (exp10 12-09: a copy
+    of a game folder without ``out/avail.json`` built 5 fast hands its original built plain).
+
     Findings: ``too-thin`` per net whose inserters top out below their link's need;
-    ``malformed``."""
+    ``research-unknown``; ``malformed``."""
     from . import hands as handsmod
     allow = list(handsmod.HANDS if allow is None else allow)
     check_hands(cat, mode, allow)
@@ -2216,17 +2222,42 @@ def hands(layouts, flats, cat, *, mode="minimize", allow=None, hand=1, bulk_hand
         lay, named, nlines, nchecks = _named_machine_hands(factory, flat, lay, cat)
         fixed |= set(named)
         checks += nchecks
-        new, hlines, ch = handsmod.assign(lay, flat, cat, previous.get(factory), mode,
+        prev = previous.get(factory)
+        new, hlines, ch = handsmod.assign(lay, flat, cat, prev, mode,
                                           allow, hand, bulk_hand, downgrade, fixed, buildable,
                                           model=_model(models, factory, flat),
                                           checks=checks, where=factory,
                                           required=table_required(flat, lay, cat, table, hand=hand,
-                                                                  bulk_hand=bulk_hand))
+                                                                  bulk_hand=bulk_hand),
+                                          hold=research is not None)
         out[factory] = new
         changed[factory] = {**named, **ch}
+        if research is not None:
+            free = _flow_rungs(new, prev, ch, allow)
+            if free:
+                checks.append(Check("research-unknown", factory, (
+                    f"{research}: {sum(free.values())} hands the committed layout lacks take the "
+                    "flow's rung (" + ", ".join(f"{n} {k}" for k, n in sorted(free.items()))
+                    + "); whether robots can build them was not judged")))
         lines += [f"{factory}: {hlines[0]}"] + hlines[1:] + nlines
         checks += _invariant_checks(factory, fkp.invariants(new, cat))
     return Laid(out, lines + ([note] if note is not None else []), checks, changed)
+
+
+def _flow_rungs(new, prev, changed, allow):
+    """{prototype: count} of the short hands of ``new`` (the ones of ``allow``) that ``prev`` (the
+    committed layout, whose hands are held) lacks, the router's or this step's: the ones a
+    research read would have judged."""
+    out = {}
+    for key, e in new.entities.items():
+        if e.name not in allow:
+            continue
+        if prev is not None and key in prev.entities:
+            continue
+        if not e.owner.startswith("~") and key not in changed:
+            continue
+        out[e.name] = out.get(e.name, 0) + 1
+    return out
 
 
 def _named_machine_hands(factory, flat, lay, cat):
