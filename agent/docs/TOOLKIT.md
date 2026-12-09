@@ -817,7 +817,7 @@ settings back. The file is any `.fkp` holding just those rows at their places in
 keys, the full rows as the stage file has them; in a build script `stage.settings_of(layout,
 ["boot2.m0", "boot2.rq"])` cuts them (and the wires between them) out of a layout, for
 `fkp.save(got, path, b.cat)`. As with any recipe swap in place, the makers' input hands are left
-as they stand. **keep-settings (5.0.15):** the base chain pastes its stages `paste st/s3.fkp @0,0
+as they stand. **keep-settings (5.0.16):** the base chain pastes its stages `paste st/s3.fkp @0,0
 as base keep-settings`, and switches happen only by settings-only triggers. A keep-settings paste
 is a paste as any other (new rows placed with their file's settings, what the file lacks ordered
 out, other tiers upgraded, turned rows re-laid, wires laid), but `base`'s rows that stand as the

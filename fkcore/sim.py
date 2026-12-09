@@ -801,7 +801,7 @@ class Sim:
         settings of the file's rows that stand as the file has them, pasted by placement NAME
         (``apply.settings_at``): no ghost, nothing ordered out, the placement record as it was.
 
-        5.0.15: ``keep_settings`` (``paste FILE @X,Y as NAME keep-settings``) is a paste as any
+        5.0.16: ``keep_settings`` (``paste FILE @X,Y as NAME keep-settings``) is a paste as any
         other, but the rows of NAME that stand as the file has them keep the settings that stand
         (``apply.keep_standing``): a cumulative stage paste after a settings-only trigger leaves
         the trigger's switch in place."""
@@ -952,7 +952,7 @@ class Sim:
             bits.append(f"{ghosts} ghosts left")
         line = (f"sim: {'place' if free else 'paste'} {pid}: {n} rows, " + ", ".join(bits)
                 + (f" (tick {rep.tick})" if rep.tick is not None else ""))
-        # 5.0.15: what a keep-settings paste left as it stands, where the file differs
+        # 5.0.16: what a keep-settings paste left as it stands, where the file differs
         kept = rep.keep_line() if getattr(rep, "keep_line", None) else None
         if kept:
             line += f"\n  {kept}"
@@ -1225,7 +1225,7 @@ def _mod_version(f):
         return ()
 
 
-#: 5.0.15: the flags that may end a place or paste line, in any order
+#: 5.0.16: the flags that may end a place or paste line, in any order
 _PASTE_FLAGS = {"over": "over", "settings-only": "only", "--settings-only": "only",
                 "keep-settings": "keep", "--keep-settings": "keep"}
 
@@ -1233,7 +1233,7 @@ _PASTE_FLAGS = {"over": "over", "settings-only": "only", "--settings-only": "onl
 def _paste_words(words, keep=False):
     """The words after ``FILE @X,Y`` of a place or paste line: ``[as NAME] [on SURFACE] [over]
     [settings-only | keep-settings]`` -> (NAME or None, over, SURFACE or None, settings-only),
-    with ``keep`` (5.0.15) (..., keep-settings) too, or None when they are something else (5.0.14:
+    with ``keep`` (5.0.16) (..., keep-settings) too, or None when they are something else (5.0.14:
     settings-only with over is something else). keep-settings with settings-only is refused: one
     writes only the settings of what stands, the other none there."""
     words = list(words)
@@ -1356,7 +1356,7 @@ def play_lines(text):
         paste g1.fkp @0,0 as base settings-only   5.0.14: only the settings of the file's rows
                             that stand as base pasted them (recipe, requests, conditions,
                             filters, cb/bp), nothing placed or ordered out (apply.settings_at)
-        paste s3.fkp @0,0 as base keep-settings   5.0.15: a paste as any other, but base's rows
+        paste s3.fkp @0,0 as base keep-settings   5.0.16: a paste as any other, but base's rows
                             that stand as the file has them keep the settings that stand (a
                             settings-only trigger's switch stays)
         save after-mine     a save state, as the game stands
@@ -1406,7 +1406,7 @@ def play_lines(text):
                 raise SimError(f"line {i}: game COMMAND ARGS ... (research NAME, lua --file F)")
         elif verb in ("place", "paste") and len(args) >= 2 and _line_words(args[2:], i):
             # [FILE, @X,Y, NAME], then over where it is said, then the surface where one is,
-            # then settings-only, then keep-settings (5.0.15)
+            # then settings-only, then keep-settings (5.0.16)
             name, over, surface, only, kept = _line_words(args[2:], i)
             if only and verb == "place":
                 raise SimError(f"line {i}: settings-only goes on a paste (a place builds)")

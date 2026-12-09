@@ -171,13 +171,13 @@ class ApplyReport:
     bill: dict | None = None           # 4.0.16: {item: ghosts + upgrades waiting in the area}
     stock: object = None               # 4.0.16: the networks' stock then (material.Stock)
     stock_lines: list = field(default_factory=list)  # 4.0.16: the bill against it, and its material
-    #: 5.0.15 keep-settings: (local key, what stands, what the file has) of standing rows whose
+    #: 5.0.16 keep-settings: (local key, what stands, what the file has) of standing rows whose
     #: settings the paste left as they stand
     kept: list = field(default_factory=list)
     keep_settings: bool = False
 
     def keep_line(self, most=8):
-        """5.0.15: ``keep-settings: 2 standing rows' settings left as they stand (boot_a/m0
+        """5.0.16: ``keep-settings: 2 standing rows' settings left as they stand (boot_a/m0
         recipe logistic-science-pack, file has automation-science-pack; ...)``; None when the
         paste kept none that differ."""
         if not self.kept:
@@ -491,7 +491,7 @@ def diff(r, s, cat, area, policy, net_items=None, tag="diff", own=None, force=No
 
 
 def keep_standing(plan, before, own, unread=False):
-    """5.0.15 keep-settings (exp10: a cumulative stage paste after a trigger's settings-only
+    """5.0.16 keep-settings (exp10: a cumulative stage paste after a trigger's settings-only
     switch wrote the old recipe back). The rows that stand as the design has them (the same
     entity on the row's position, facing its way, built or a ghost: the plan's ``same`` and
     ``settings`` moves) and that this placement pasted (``own``, the placement's own record: the
@@ -569,7 +569,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
     new row needs the tiles of stay up while the design's rows in their nets are not built yet;
     ``fk wait built`` takes them up (``rep.held_carriers``, written to ``out/held``).
 
-    ``keep_settings`` (5.0.15): the rows that stand as the design has them and that ``own``
+    ``keep_settings`` (5.0.16): the rows that stand as the design has them and that ``own``
     pasted keep their settings (:func:`keep_standing`): those whose settings differ are left
     out of the blueprint (the wire pass lays their wires), and the own record keeps their
     signatures as they were. Everything else goes as in any apply."""
@@ -585,7 +585,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         rep.notes.append("nothing designed in this scope")
         return rep
     standing = []
-    kept, unpasted = {}, set()         # 5.0.15 keep-settings: rows left as they stand
+    kept, unpasted = {}, set()         # 5.0.16 keep-settings: rows left as they stand
     rep.keep_settings = bool(keep_settings)
     poles = design_poles(s, cat)
     upped = {}
@@ -750,7 +750,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             recipe_moves = plan.of("settings", "upgrade")
             was_recipe = swapped_recipes(before, recipe_moves)
     if kept and rep.own is not None:
-        # 5.0.15 keep-settings: the record keeps the settings that stand (the signature this
+        # 5.0.16 keep-settings: the record keeps the settings that stand (the signature this
         # placement wrote last: by its pastes or a settings-only one), not the file's, so the
         # next paste of a file with other settings sees them as a change
         for k in kept:
@@ -782,7 +782,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         elif ore:
             rep.notes.append("no ore seeded: the drills stand on the terrain's ore")
     desc = f"fk apply {s.name} area {','.join(str(int(v)) for v in area)} ({len(rows)} entities)"
-    # 5.0.15 keep-settings: a standing row whose settings stay is left out of the blueprint (a
+    # 5.0.16 keep-settings: a standing row whose settings stay is left out of the blueprint (a
     # paste over it would write the file's); the wire pass lays its wires
     bp_rows = [row for row in rows if row["src"] not in unpasted]
     bp = at = None
@@ -1191,7 +1191,7 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
     nothing placed, ordered out or re-laid (:func:`settings_at`). -> (SettingsReport, the whole
     own record after it).
 
-    ``keep_settings`` (5.0.15): a paste as any other, but the rows that stand as the file has
+    ``keep_settings`` (5.0.16): a paste as any other, but the rows that stand as the file has
     them (the same entity on the row's position, facing its way) and that this placement pasted
     keep the settings that stand: nothing written on them, none counted as a settings change,
     re-laid for settings or recipe-swapped, and the own record keeps their signatures as they

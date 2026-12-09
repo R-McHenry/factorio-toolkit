@@ -1,4 +1,4 @@
-"""5.0.15 (exp10): a keep-settings base paste (``paste FILE @X,Y as base keep-settings``) leaves
+"""5.0.16 (exp10): a keep-settings base paste (``paste FILE @X,Y as base keep-settings``) leaves
 the settings of the base's rows that stand as the file has them as they stand, so a cumulative
 stage file pasted after a settings-only trigger doesn't switch the trigger's maker back. Every
 other row goes as in any paste: new rows with the file's settings, what the file lacks ordered
