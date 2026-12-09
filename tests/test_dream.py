@@ -178,3 +178,84 @@ class ScriptTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GameTechsTest(unittest.TestCase):
+    """The game's own tech tree (fkcore/data/dream-techs.json, from factorio-data 2.0.77)."""
+
+    def test_the_game_tree_has_the_known_numbers(self):
+        t = dream.Techs.load(dream.GAME_TECHS, 15).techs
+        self.assertEqual((t["electric-mining-drill"]["units"], t["electric-mining-drill"]["time"]),
+                         (25, 10))
+        self.assertEqual(t["steam-power"]["trigger"],
+                         {"type": "craft-item", "item": "iron-plate", "count": 50})
+        self.assertEqual(t["rocket-silo"]["units"], 1000)          # Space Age's edit kept
+        self.assertEqual(set(t["rocket-silo"]["packs"]), {"automation-science-pack",
+                                                          "logistic-science-pack",
+                                                          "chemical-science-pack"})
+        self.assertNotIn("energy-weapons-damage-1", t)             # Space Age removes it
+        self.assertEqual(t["follower-robot-count-3"]["units"], 300)   # from a Lua helper
+
+    def test_a_craft_trigger_fires_on_the_count_made(self):
+        # steam-power: craft 50 iron plate; one furnace makes 0.3125 a second -> 160 s
+        d = Dream(Script(BASE + "techs game\nmodule smelt in home\n  local\n"
+                         "  1 stone-furnace iron-plate\npaste smelt\n"
+                         "goal researched steam-power\n")).run()
+        self.assertAlmostEqual(d.goal_at - d.mods["smelt"].active_at, 160, delta=dream.DT)
+
+    def test_a_locked_recipe_waits_for_its_trigger(self):
+        # electronics (craft 10 copper plate) unlocks copper cable
+        d = Dream(Script(BASE + "techs game\nkit copper-ore 100\nkit assembling-machine-1 1\n"
+                         "kit small-electric-pole 10\npower 1MW\n"
+                         "module wire in home\n  local\n  1 assembling-machine-1 copper-cable\n"
+                         "module cu in home\n  local\n  1 stone-furnace copper-plate\n"
+                         "paste wire\nrun 0:05:00\npaste cu\ngoal made copper-cable >= 2\n")).run()
+        done = dict((v, t) for t, k, v in d.events if k == "researched")
+        self.assertIn("electronics", done)
+        self.assertGreaterEqual(d.goal_at, done["electronics"])
+        self.assertNotIn("copper-cable", {k for m in d.minute if m["t"] <= done["electronics"]
+                                          for k in m["made"]})
+
+    def test_queued_research_skips_trigger_techs_and_waits_on_them(self):
+        d = Dream(Script(BASE + "techs game\nkit automation-science-pack 100\nkit lab 2\n"
+                         "kit small-electric-pole 10\npower 1MW\n"
+                         "researched steam-power electronics\n"
+                         "module labs in home\n  local\n  2 lab research\n"
+                         "paste labs\nresearch automation\nrun 0:10:00\n")).run()
+        self.assertNotIn("automation", d.done)          # automation-science-pack: craft a lab
+        self.assertEqual(d.stock["automation-science-pack"], 100)
+        d2 = Dream(Script(BASE + "techs game\nkit automation-science-pack 100\nkit lab 2\n"
+                          "kit small-electric-pole 10\npower 1MW\n"
+                          "researched steam-power electronics automation-science-pack\n"
+                          "module labs in home\n  local\n  2 lab research\n"
+                          "paste labs\nresearch automation\ngoal researched automation\n")).run()
+        self.assertAlmostEqual(d2.goal_at - d2.mods["labs"].active_at, 50, delta=dream.DT)
+
+    def test_a_finite_count_formula_reads_its_level(self):
+        self.assertEqual(dream._count_formula("2^(L-6)*1000", "x-7"), 2000)
+        with self.assertRaises(DreamError):
+            dream._count_formula("__import__('os')", "x-1")
+
+
+class LuaReaderTest(unittest.TestCase):
+    """tools/dream_techs.py reads factorio-data's Lua as data, never running it."""
+
+    def test_extend_locals_edits_and_loops(self):
+        import sys
+        sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+        import dream_techs as dt
+        raw = dt.Table(autoviv=True)
+        rd = dt.Reader(raw)
+        rd.run('local icon = "a.png" -- a comment\n'
+               'data:extend({ { type = "technology", name = "t-1", icon = icon,\n'
+               '  icons = util.f(icon), unit = { count = 10 * 2, time = 15,\n'
+               '  ingredients = {{"automation-science-pack", 1}} },\n'
+               '  prerequisites = {"a"}, effects = {{type = "unlock-recipe", recipe = "r"}} },\n'
+               '  { type = "technology", name = "t-2", research_trigger = {type = "craft-item",\n'
+               '  item = "iron-plate", count = 50}, unit = nil } })\n', "a")
+        rd.run('data.raw.technology["t-1"].unit.count = 30\n'
+               'table.insert(data.raw.technology["t-1"].prerequisites, "b")\n'
+               'for k = 2, 2 do data.raw.technology["t-" .. k] = nil end\n', "b")
+        out = dt.convert(raw.get("technology").py(), "x", ["base"])["techs"]
+        self.assertEqual(out, {"t-1": {"pre": ["a", "b"], "unlocks": ["r"], "units": 30,
+                                       "time": 15, "packs": {"automation-science-pack": 1}}})

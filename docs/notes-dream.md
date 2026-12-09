@@ -13,7 +13,8 @@ python -m fkcore.dream run SCRIPT --channel route=priced --channel deadlock=off
 python -m fkcore.dream run SCRIPT --json out.json                     # everything, per minute too
 python -m fkcore.dream lua                                            # the tech dump to run on a game
 python -m fkcore.dream fit samples.json --source exp10-layout-b       # craft constants from modules
-python -m unittest tests.test_dream                                   # 18 tests, under a second
+python -m unittest tests.test_dream                                   # 24 tests, under a second
+python tools/dream_techs.py FACTORIO_DATA --version 2.0.77           # rebuild the game's tech tree
 ```
 
 From Python, step by step (an agent playing turn by turn): `d = Dream(Script(text))`,
@@ -24,7 +25,17 @@ From Python, step by step (an agent playing turn by turn): `d = Dream(Script(tex
 - **Exact, from the catalog and facts:** recipe rates (`Catalog.recipe_rates`), mining rates
   (mining speed over the resource's mining time), footprints, electric draw and drain, burner
   fuel (coal at 4 MJ), generator output, stocks as amounts, ore left per patch, research
-  (units x time per unit over labs, packs per unit). A short item is shared among its users
+  (units x time per unit over labs, packs per unit).
+- **The game's tech tree** (`techs game`): `fkcore/data/dream-techs.json`, 275 techs read
+  from Wube's factorio-data at 2.0.77 (base, elevated-rails, quality, Space Age, with Space
+  Age's edits to base techs) by `tools/dream_techs.py`, which parses the Lua as data and never
+  runs it. Recipes a tech unlocks are locked until it is done (a machine on one stands idle);
+  recipes no tech unlocks are open, except the nine the game disables outright. The 32 trigger
+  techs are done when their trigger fires: craft-item and craft-fluid count what is made from
+  the moment the tech is available (kit stock does not count), mine-entity fires on the first
+  ore of that resource, build-entity on the first active module with that machine. The other
+  trigger kinds (capture-spawner, create-space-platform, scripted) are declared with
+  `researched`. Queued research skips trigger techs, and a tech after one waits for it. A short item is shared among its users
   in proportion to appetite, as `rates` does for a short net.
 - **Estimated, from the profile:**
   - area = `pack` x footprint;
@@ -53,7 +64,9 @@ From Python, step by step (an agent playing turn by turn): `d = Dream(Script(tex
 ## The example (`games/dream-opening`)
 
 v16's kit on exp10's patch positions, played to electric drills and automation researched. At
-realism 0 it takes 0:22:20. At realism 1 over 30 seeds, 13 never get there: a belt estimate a
+realism 0 it takes 0:22:30 on the game's tree (0:22:20 on the old sample): steam-power and
+electronics fire at 3:30-3:40 from the kit furnaces' first plates, the lab trigger 10 s after
+the science cell stands. At realism 1 over 30 seeds, 13 never get there: a belt estimate a
 little over the median leaves the kit's 200 belts short, the same squeeze v16 met at 196 of 200.
 Writing it, the dream caught three faults of the plan before any play: plates hauled 141 tiles by
 robot starved every robot-fed cell (fixed by belting ore home and smelting at the kit), the labs
@@ -64,8 +77,9 @@ patch's centre was 2 belts over budget (drills on the patch's near edge).
 
 - **The constants are guesses.** Nothing is fitted yet: route risk, hazard rates and carrier
   constants are placeholders until phases 2 to 4 fit them on v16 and exp10.
-- **The tech tree is a sample** (`games/dream-opening/techs-sample.json`, approximate unit counts
-  and times). Run `python -m fkcore.dream lua` on a laptop planner for the real one.
+- **The tech tree is 2.0.77's.** If a run is on another version, rebuild it from that tag
+  (`tools/dream_techs.py`), or dump it from the game (`python -m fkcore.dream lua`). Not read:
+  the barrel recipes base generates in data-updates (fluid-handling unlocks them).
 - **No `.fk` modules yet.** Modules are written inline as rows. Reading `.fk` through `elaborate`
   and `size`, and a `.fkp` layout as an exact bill (the hybrid level), are next.
 - **No `strict` mode, no gates on `plan.sim`'s own grammar** (this public tree's `play_lines` has

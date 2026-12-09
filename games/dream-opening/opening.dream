@@ -2,7 +2,7 @@
 # (patch centres from game/map.terrain.json). Goal: drills and assemblers researched.
 #   python -m fkcore.dream run games/dream-opening/opening.dream
 
-techs techs-sample.json
+techs game                        # the game's tree: trigger techs gate the start
 profile profile.json
 power 360kW                       # six solar panels until the kit reactor is warm
 

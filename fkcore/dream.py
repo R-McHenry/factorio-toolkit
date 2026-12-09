@@ -18,7 +18,8 @@ What is gone: tiles, lanes, inserter hands, individual items.
     kit ITEM N                  stock at tick 0 (robots are stock too: construction-robot,
                                 logistic-robot are the fleets)
     power 10MW                  generation that stands at tick 0 (also an action, later)
-    techs FILE                  a tech tree (dream format, or fkcore.techcost's dump)
+    techs FILE|game             a tech tree (dream format, or fkcore.techcost's dump); game is the
+                                game's own (factorio-data 2.0.77, Space Age), trigger techs too
     profile FILE                the profile this dream plays as (--profile overrides it)
     researched TECH ...         researched at tick 0
     zone NAME @X,Y [ore RESOURCE AMOUNT]
@@ -65,6 +66,7 @@ Pure, stdlib only.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import math
 import os
@@ -272,10 +274,18 @@ def load_profile(path=None):
     return p
 
 
+#: the game's tech tree (factorio-data 2.0.77, Space Age), from tools/dream_techs.py
+GAME_TECHS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "dream-techs.json")
+
+
 class Techs:
     """A tech tree for research timing. Dream format: ``{"techs": {name: {"pre", "units",
-    "time", "packs": {pack: per unit}, "unlocks"}}, "default_recipes": [...]}``. The techcost
-    dump (packs as totals, no time) is read too, with the profile's unit time (approximate)."""
+    "time", "packs": {pack: per unit}, "unlocks", "trigger"}}, "disabled_recipes": [...]}``,
+    as tools/dream_techs.py writes it from factorio-data (``techs game`` loads the copy in
+    fkcore/data). A trigger tech (``"trigger": {"type": "craft-item", "item", "count"}``, or
+    mine-entity, build-entity, craft-fluid) has no units: it is done when its trigger fires.
+    The techcost dump (packs as totals, no time) is read too, with the profile's unit time
+    (approximate)."""
 
     def __init__(self, data, unit_s):
         self.source = data.get("source", "")
@@ -284,8 +294,15 @@ class Techs:
         for name, t in (data.get("techs") or {}).items():
             if t.get("infinite"):
                 continue
-            if "units" in t:
-                units, time, per = float(t["units"]), float(t["time"]), dict(t.get("packs", {}))
+            trigger = t.get("trigger")
+            if isinstance(trigger, str):              # an older dump: the type alone
+                trigger = {"type": trigger}
+            if trigger:
+                units, time, per = 0.0, 0.0, {}
+            elif "units" in t or "count_formula" in t:
+                units = (float(t["units"]) if "units" in t
+                         else _count_formula(t["count_formula"], name))
+                time, per = float(t["time"]), dict(t.get("packs", {}))
             else:                                     # techcost's dump: totals per pack
                 tot = t.get("packs", {})
                 units = float(max(tot.values())) if tot else 0.0
@@ -293,11 +310,12 @@ class Techs:
                 time, self.approx = unit_s, True
             self.techs[name] = {"pre": list(t.get("pre", [])), "units": units, "time": time,
                                 "packs": per, "unlocks": list(t.get("unlocks", [])),
-                                "trigger": t.get("trigger")}
+                                "trigger": trigger}
         self.locked = {r for t in self.techs.values() for r in t["unlocks"]}
         rec = data.get("recipes") or {}
         default = set(data.get("default_recipes") or [k for k, r in rec.items() if r.get("default")])
         self.locked -= default
+        self.locked |= set(data.get("disabled_recipes") or [])
 
     @classmethod
     def load(cls, path, unit_s):
@@ -306,6 +324,18 @@ class Techs:
 
     def unlocked(self, done):
         return {r for t in done if t in self.techs for r in self.techs[t]["unlocks"]}
+
+
+def _count_formula(formula, name):
+    """A finite count formula (``"2^(L-6)*1000"``) at the level the tech's name ends in."""
+    m = re.search(r"-(\d+)$", name)
+    level = int(m.group(1)) if m else 1
+    tree = ast.parse(formula.replace("^", "**").replace("L", str(level)), mode="eval")
+    ok = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Add, ast.Sub, ast.Mult,
+          ast.Div, ast.Pow, ast.USub, ast.UAdd)
+    if not all(isinstance(n, ok) for n in ast.walk(tree)):
+        raise DreamError(f"{name}: cannot read count formula {formula!r}")
+    return float(eval(compile(tree, "<formula>", "eval"), {"__builtins__": {}}))
 
 
 # -- module estimates -------------------------------------------------------------------------
@@ -526,6 +556,8 @@ class Dream:
         self.done = set(script.researched)
         self.queue: list[str] = []
         self.progress = 0.0
+        self._researching = None
+        self._trig_base: dict[str, float] = {}
         self.pc = 0
         self.goal = script.goal
         self.goal_at = None
@@ -539,7 +571,9 @@ class Dream:
         self.techs = None
         if script.techs_path:
             path = script.techs_path
-            if not os.path.isabs(path):
+            if path == "game":
+                path = GAME_TECHS
+            elif not os.path.isabs(path):
                 path = os.path.join(script.base_dir, path)
             self.techs = Techs.load(path, self.p["physics"]["research_unit_s"])
             if self.techs.approx:
@@ -728,25 +762,60 @@ class Dream:
                 self.events.append((inst.active_at, "built", inst.spec.name))
 
     def _research_now(self):
-        while self.queue:
-            tech = self.queue[0]
-            if tech in self.done:
-                self.queue.pop(0)
-                self.progress = 0.0
-                continue
-            if self.techs is None:
-                return None
+        """The first queued tech the labs can work on. Trigger techs are skipped: they are done
+        when their trigger fires (see _triggers), and a tech after them waits for them."""
+        if self.techs is None:
+            return None
+        self.queue = [q for q in self.queue if q not in self.done]
+        i = 0
+        while i < len(self.queue):
+            tech = self.queue[i]
             t = self.techs.techs[tech]
-            if all(p in self.done for p in t["pre"]):
+            if t["trigger"]:
+                i += 1
+                continue
+            missing = [p for p in t["pre"] if p not in self.done]
+            if not missing:
+                if self._researching != tech:
+                    self._researching, self.progress = tech, 0.0
                 return tech
-            missing = [p for p in t["pre"] if p not in self.done and p not in self.queue]
-            if missing:
-                self.notes.append(f"research {tech} waits for {', '.join(missing)} (queued)")
-                self.queue[:0] = missing
-            else:
-                self.queue.append(self.queue.pop(0))
-                return None
+            new = [p for p in missing if p not in self.queue]
+            if new:
+                self.notes.append(f"research {tech} waits for {', '.join(new)} (queued)")
+                self.queue[i:i] = new
+                continue
+            i += 1
         return None
+
+    def _triggers(self):
+        """Done: trigger techs whose prerequisites are done and whose trigger has fired. A
+        craft count counts from when the tech became available."""
+        if self.techs is None:
+            return
+        for name, t in self.techs.techs.items():
+            tr = t["trigger"]
+            if not tr or name in self.done or any(p not in self.done for p in t["pre"]):
+                continue
+            kind = tr.get("type")
+            if kind in ("craft-item", "craft-fluid"):
+                item = tr.get("item") or tr.get("fluid")
+                base = self._trig_base.setdefault(name, self.made.get(item, 0.0))
+                fired = self.made.get(item, 0.0) - base >= float(tr.get("count") or
+                                                                 tr.get("amount") or 1) - 1e-9
+            elif kind == "mine-entity":
+                res = _facts.load()["resources"].get(tr.get("entity"), {})
+                fired = any(self.made.get(r, 0.0) > 0 for r in res.get("results", []))
+            elif kind == "build-entity":
+                fired = any(inst.state == "active" and r.machine == tr.get("entity")
+                            for inst in self.mods.values() for r in inst.spec.rows)
+            else:
+                if name in self.queue:
+                    self._note_once(f"research {name}: its trigger ({kind}) is not modelled; "
+                                    f"declare it with 'researched {name}'")
+                continue
+            if fired:
+                self.done.add(name)
+                self.events.append((self.t, "researched", name))
 
     def advance(self, seconds):
         end = self.t + seconds
@@ -755,6 +824,7 @@ class Dream:
 
     def _step(self, dt):
         self._build(dt)
+        self._triggers()
         unlocked = self.techs.unlocked(self.done) if self.techs else set()
         locked = self.techs.locked - unlocked if self.techs else set()
         tech = self._research_now()
@@ -842,7 +912,7 @@ class Dream:
         if tinfo and self.progress >= tinfo["units"] - 1e-9:
             self.done.add(tech)
             self.queue.remove(tech)
-            self.progress = 0.0
+            self.progress, self._researching = 0.0, None
             self.events.append((self.t + dt, "researched", tech))
         self.t += dt
         if int(self.t) % 60 == 0:
@@ -998,7 +1068,12 @@ for name, t in pairs(prototypes.technology) do
   for _, e in pairs(t.effects or {}) do
     if e.type == 'unlock-recipe' then row.unlocks[#row.unlocks + 1] = e.recipe end
   end
-  if t.research_trigger then row.trigger = t.research_trigger.type end
+  local tr = t.research_trigger
+  if tr then
+    row.trigger = {type = tr.type, count = tr.count, amount = tr.amount,
+                   item = tr.item and (type(tr.item) == 'table' and tr.item.name or tr.item),
+                   fluid = tr.fluid, entity = tr.entity}
+  end
   techs[name] = row
 end
 for name, r in pairs(prototypes.recipe) do
