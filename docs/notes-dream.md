@@ -13,7 +13,7 @@ python -m fkcore.dream run SCRIPT --channel route=priced --channel deadlock=off
 python -m fkcore.dream run SCRIPT --json out.json                     # everything, per minute too
 python -m fkcore.dream lua                                            # the tech dump to run on a game
 python -m fkcore.dream fit samples.json --source exp10-layout-b       # craft constants from modules
-python -m unittest tests.test_dream                                   # 27 tests, under a second
+python -m unittest tests.test_dream                                   # 29 tests, under a second
 python tools/dream_techs.py FACTORIO_DATA --version 2.0.77           # rebuild the game's tech tree
 ```
 
@@ -77,8 +77,11 @@ patch's centre was 2 belts over budget (drills on the patch's near edge).
 
 - **The constants are guesses.** Nothing is fitted yet: route risk, hazard rates and carrier
   constants are placeholders until phases 2 to 4 fit them on v16 and exp10.
-- **The tech tree is 2.0.77's.** If a run is on another version, rebuild it from that tag
-  (`tools/dream_techs.py`), or dump it from the game (`python -m fkcore.dream lua`). Not read:
+- **Two game trees:** `techs game` is 2.0.77 (the catalog's version), `techs game-2.1.26` is
+  2.1.26's (277 techs; 2.1 moves recycling into a recycler mod and writes mine-entity triggers
+  as entity lists). The recipes, rates and entities are still the 2.0.77 catalog's. Another
+  version: rebuild from its tag (`tools/dream_techs.py`), or dump it from the game
+  (`python -m fkcore.dream lua`). Not read:
   the barrel recipes base generates in data-updates (fluid-handling unlocks them).
 - **No `.fk` modules yet.** Modules are written inline as rows. Reading `.fk` through `elaborate`
   and `size`, and a `.fkp` layout as an exact bill (the hybrid level), are next.

@@ -9,7 +9,7 @@ the files' string locals, and applies the few statement shapes that edit technol
 (``data.raw.technology[...].field = ...``, ``table.insert(...)``, ``= nil`` and a numeric
 ``for``). It reads them in the game's load order:
 
-    base technology.lua, elevated-rails, quality, space-age technology.lua, then the
+    base technology.lua, elevated-rails, quality, recycler (2.1), space-age technology.lua, then the
     technology statements of space-age's base-data-updates.lua; then the recipe files, for
     the recipes that start disabled and no tech unlocks
 
@@ -139,8 +139,11 @@ def _py(v):
 class Reader:
     """Parses and applies the statement shapes the technology files use."""
 
-    def __init__(self, raw, functions=None):
+    def __init__(self, raw, functions=None, mods=()):
         self.raw = raw                       # data.raw, a Table
+        self.mods = Table()                  # mods["quality"] and the like
+        for m in mods:
+            self.mods.set(m, "2")
         self.functions = functions or {}     # name -> python function for known helpers
         self.warnings = []
 
@@ -187,6 +190,26 @@ class Reader:
             kind, val = self.take()
             if kind == "eof":
                 raise LuaReadError(f"{self.where}: unclosed block")
+            if kind == "kw" and val in ("function", "do", "if", "repeat"):
+                depth += 1
+            elif kind == "kw" and val in ("for", "while"):
+                depth += 1
+                while not (self.peek()[0] == "kw" and self.peek()[1] == "do"):
+                    self.take()
+                self.take()
+            elif kind == "kw" and val in ("end", "until"):
+                depth -= 1
+
+    def skip_branch(self):
+        """Skip to the elseif, else or end that closes this branch of an if (not taken)."""
+        depth = 0
+        while True:
+            kind, val = self.peek()
+            if kind == "eof":
+                raise LuaReadError(f"{self.where}: unclosed if")
+            if kind == "kw" and depth == 0 and val in ("elseif", "else", "end"):
+                return
+            self.take()
             if kind == "kw" and val in ("function", "do", "if", "repeat"):
                 depth += 1
             elif kind == "kw" and val in ("for", "while"):
@@ -245,7 +268,29 @@ class Reader:
                 return
             self.expect("kw", "end")
             return
-        if kind == "kw" and val in ("if", "while", "repeat", "do"):
+        if kind == "kw" and val == "if":
+            self.take()
+            taken = False
+            while True:
+                cond = self.expr(env)
+                self.expect("kw", "then")
+                if not taken and cond not in (None, False) and not isinstance(cond, Opaque):
+                    taken = True
+                    self.block(env, ("elseif", "else", "end"))
+                else:
+                    if isinstance(cond, Opaque) and not taken:
+                        self.warnings.append(f"{self.where}: an 'if' on {cond!r} skipped")
+                    self.skip_branch()
+                if self.accept("kw", "elseif"):
+                    continue
+                if self.accept("kw", "else"):
+                    if taken:
+                        self.skip_branch()
+                    else:
+                        self.block(env, ("end",))
+                self.expect("kw", "end")
+                return
+        if kind == "kw" and val in ("while", "repeat", "do"):
             self.take()
             self.warnings.append(f"{self.where}: skipped an '{val}' block")
             self.skip_block()
@@ -369,6 +414,8 @@ class Reader:
                 obj = "data"
             elif name == "table":
                 obj = "table"
+            elif name == "mods":
+                obj = self.mods
             elif name in self.functions:
                 obj = self.functions[name]
             else:
@@ -553,6 +600,7 @@ FILES = [
     ("base", "base/prototypes/technology.lua", False),
     ("elevated-rails", "elevated-rails/prototypes/technology/elevated-rails.lua", False),
     ("quality", "quality/prototypes/technology.lua", False),
+    ("recycler", "recycler/data.lua", False),                 # 2.1 moved recycling here
     ("space-age", "space-age/prototypes/technology.lua", False),
     ("space-age", "space-age/base-data-updates.lua", True),
 ]
@@ -566,7 +614,7 @@ RECIPE_FILES = [
 
 def load(root, mods):
     raw = Table(autoviv=True)
-    rd = Reader(raw, {"create_follower_upgrade": _follower})
+    rd = Reader(raw, {"create_follower_upgrade": _follower}, mods)
     for mod, rel, updates in FILES:
         if mod not in mods:
             continue
@@ -589,6 +637,9 @@ def trigger_of(t):
             v = v.get("name")
         if v is not None:
             out[k] = v
+    if "entity" not in out and tr.get("entities"):       # 2.1: entities = {...}
+        ents = tr["entities"]
+        out["entity"] = ents[0] if len(ents) == 1 else ents
     return out
 
 
@@ -644,11 +695,13 @@ def main(argv=None):
     ap.add_argument("root", help="a factorio-data checkout")
     ap.add_argument("--version", default="2.0.77")
     ap.add_argument("--mods", default="space-age", choices=["space-age", "base"],
-                    help="space-age brings elevated-rails and quality")
+                    help="space-age brings elevated-rails, quality (and 2.1's recycler)")
     ap.add_argument("-o", "--out", default=os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "..", "fkcore", "data", "dream-techs.json"))
     a = ap.parse_args(argv)
-    mods = ["base"] if a.mods == "base" else ["base", "elevated-rails", "quality", "space-age"]
+    mods = ["base"] if a.mods == "base" else \
+        ["base"] + [m for m in ("elevated-rails", "quality", "recycler", "space-age")
+                    if os.path.isdir(os.path.join(a.root, m))]
     raw, recipes, warnings = load(a.root, mods)
     out = convert(raw, a.version, mods, recipes)
     for w in warnings:

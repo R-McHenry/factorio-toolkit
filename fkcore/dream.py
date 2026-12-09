@@ -18,8 +18,9 @@ What is gone: tiles, lanes, inserter hands, individual items.
     kit ITEM N                  stock at tick 0 (robots are stock too: construction-robot,
                                 logistic-robot are the fleets)
     power 10MW                  generation that stands at tick 0 (also an action, later)
-    techs FILE|game             a tech tree (dream format, or fkcore.techcost's dump); game is the
-                                game's own (factorio-data 2.0.77, Space Age), trigger techs too
+    techs FILE|game|game-2.1.26 a tech tree (dream format, or fkcore.techcost's dump); game is the
+                                game's own (factorio-data 2.0.77, Space Age), game-2.1.26 that
+                                version's, trigger techs too
     profile FILE                the profile this dream plays as (--profile overrides it)
     researched TECH ...         researched at tick 0
     zone NAME @X,Y [ore RESOURCE AMOUNT]
@@ -600,6 +601,8 @@ class Dream:
             path = script.techs_path
             if path == "game":
                 path = GAME_TECHS
+            elif path.startswith("game-"):                 # game-2.1.26
+                path = os.path.join(os.path.dirname(GAME_TECHS), f"dream-techs-{path[5:]}.json")
             elif not os.path.isabs(path):
                 path = os.path.join(script.base_dir, path)
             self.techs = Techs.load(path, self.p["physics"]["research_unit_s"])
@@ -830,8 +833,11 @@ class Dream:
                 fired = self.made.get(item, 0.0) - base >= float(tr.get("count") or
                                                                  tr.get("amount") or 1) - 1e-9
             elif kind == "mine-entity":
-                res = _facts.load()["resources"].get(tr.get("entity"), {})
-                fired = any(self.made.get(r, 0.0) > 0 for r in res.get("results", []))
+                ents = tr.get("entity")
+                ents = ents if isinstance(ents, list) else [ents]
+                rs = _facts.load()["resources"]
+                fired = any(self.made.get(r, 0.0) > 0 for e in ents
+                            for r in rs.get(e, {}).get("results", []))
             elif kind == "build-entity":
                 fired = any(inst.state == "active" and r.machine == tr.get("entity")
                             for inst in self.mods.values() for r in inst.spec.rows)

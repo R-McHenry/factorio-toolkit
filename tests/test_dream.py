@@ -288,3 +288,25 @@ class FluidTest(unittest.TestCase):
         self.assertEqual(d.mods["refine"].est["bill"]["pipe"], 50)
         self.assertNotIn("inserter", d.mods["refine"].est["bill"])   # all fluids: no hands
         self.assertGreater(d.made.get("petroleum-gas", 0), 0)
+
+
+class Game21Test(unittest.TestCase):
+    def test_2_1_26_reads_its_own_changes(self):
+        t = dream.Techs.load(os.path.join(os.path.dirname(dream.GAME_TECHS),
+                                          "dream-techs-2.1.26.json"), 15).techs
+        self.assertEqual(t["oil-processing"]["trigger"],
+                         {"type": "mine-entity", "entity": "crude-oil"})   # entities = {...}
+        self.assertIn("recycling", t)                         # from 2.1's recycler mod
+        self.assertEqual(t["electric-mining-drill"]["units"], 25)
+
+    def test_the_reader_takes_the_branch_the_mods_choose(self):
+        import sys
+        sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+        import dream_techs as dt
+        raw = dt.Table(autoviv=True)
+        dt.Reader(raw, mods=["base", "quality"]).run(
+            'data:extend{{type = "technology", name = "a", unit = {count = 1}}}\n'
+            'if mods["space-age"] then data.raw.technology.a.unit.count = 2\n'
+            'elseif mods["quality"] then data.raw.technology.a.unit.count = 3\n'
+            'else data.raw.technology.a.unit.count = 4 end\n', "x")
+        self.assertEqual(raw.get("technology").py()["a"]["unit"]["count"], 3)
