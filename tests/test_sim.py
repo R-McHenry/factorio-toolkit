@@ -1073,6 +1073,8 @@ class PlaybackStateTest(unittest.TestCase):
             f = seen["kw"]["creationflags"]
             self.assertTrue(f & sim.subprocess.DETACHED_PROCESS)
             self.assertTrue(f & sim.subprocess.CREATE_NO_WINDOW)
+        else:                                   # 5.0.11: its own session, niced (test_sim_posix)
+            self.assertTrue(seen["kw"]["start_new_session"])
         self.assertEqual(self.pb.info()["status"], "starting")
         self.assertEqual(self.pb.health()[0], "starting")
         with self.assertRaises(sim.SimError):

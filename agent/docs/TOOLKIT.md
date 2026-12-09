@@ -853,6 +853,45 @@ explore on [--budget 36000] [--minutes M]`) hands the planning to the planner in
 with a manifest of items to make; `status`, `next`, `off`, `archive`, `best --to plan.sim`,
 `reset`.
 
+### Plays on the Linux host
+
+`fk sim` also runs on the Linux game host (computah-ct, Factorio 2.1.27 headless at
+`/home/computah/factorio/2.1.27`), so a second play can run there beside the laptop's. A play needs
+no routing (the Windows-only `fkroute` is not loaded), only a copy of the run folder's parts:
+
+- `game\` and `data\`, the play scripts and the stage files they paste (`plan\`, `plan\st`), and
+  `sim\portal-mods.txt`;
+- `sim\write\saves\start.zip` (and any save state a script starts `from`), not the rest of
+  `sim\write\saves`, which is history;
+- the portal mods `portal-mods.txt` names (`robot_attrition_0.7.0.zip`): put them in a folder on
+  the same filesystem as the copy (a portal mod is hard-linked, never copied) and name it with
+  `FK_PORTAL_MODS`. Without it the sim reads `~/.factorio/mods`.
+
+Owned by `computah`, run as `computah`, with the toolkit deployed beside the others
+(`/home/computah/factorio/fk-v5-<sha>`):
+
+```
+cd /home/computah/fk-sim-test/exp10/game
+export PYTHONPATH=/home/computah/factorio/fk-v5-<sha>
+export FK_LAPTOP_FACTORIO=/home/computah/factorio/2.1.27/bin/x64/factorio
+export FK_PORTAL_MODS=/home/computah/fk-sim-test/portal-mods
+python3 -m fkcore sim . start
+python3 -m fkcore sim . play ../plan/p5.sim --fresh
+python3 -m fkcore sim . read --until 10m
+python3 -m fkcore sim . stop
+```
+
+`FK_LAPTOP_FACTORIO` names the binary (the default is the laptop's Steam `factorio.exe`). The host
+runs the live servers, so on Linux the planner's server and a play's runner start in a session of
+their own at nice 19 (`FK_SIM_NICE`, 0 for the caller's own niceness): they take the CPU the live
+servers leave, and closing the ssh session leaves them running. One play at a time there keeps it
+that way: 8 cores, about 6 of them busy with the live servers. Measured 12-09 on exp10's first
+stage: 1x ran 7200 ticks in 120 s, and speed 1000 ran 7200 early ticks in 5.4 s (the laptop: 2.4 s).
+The host's Factorio is the same build as the laptop's (2.1.27, build 88162), and that is what makes
+a play there the same game, plate for plate: the same script from the same save gave the same
+minute lines, entities, ghosts and stock on both. A save from another build loads, but it is
+not the same game.
+
 ## Planning ahead: `fk stage`
 
 `fk stage` keeps a plan of stages in git beside `game\` (`.stage\`, folders `stages\N`): `main` is
