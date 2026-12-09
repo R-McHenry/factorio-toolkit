@@ -706,9 +706,12 @@ class Sim:
 
     # -- building -----------------------------------------------------------------------------------
     def _rows(self, path, cat):
+        """The file's codec rows, and (5.0.11) a layout's ``w`` records (``[fkp.Wire]``, its own
+        keys): a blueprint's and a hand file's wires ride on the rows as ``wire`` attrs."""
         from . import fkp
         if path.endswith(".fkp"):
-            return codec.rows_of(fkp.load(path))
+            lay = fkp.load(path)
+            return codec.rows_of(lay), list(lay.wires)
         with open(path, encoding="utf-8") as fh:
             text = fh.read().strip()
         if path.endswith(".json"):
@@ -722,9 +725,9 @@ class Sim:
                     raise SimError(f"{path}: " + "; ".join(problems[:3])
                                    + (f" ... and {len(problems) - 3} more" if len(problems) > 3
                                       else "") + " (fk hand check FILE lists them)")
-                return rows
-        rows, _wires = codec.read_blueprint(text)
-        return rows
+                return rows, []
+        rows, _description = codec.read_blueprint(text)
+        return rows, []
 
     def _built(self, path, at, cat, free, name=None, over=False, surface=None):
         """3.7.1: a sim paste runs on the toolkit's paste engine (``apply.paste_at``, as ``fk
@@ -746,8 +749,8 @@ class Sim:
         (:meth:`_platform`)."""
         from . import apply as applymod, own as ownmod, placements as placemod
         surface = surface or SURFACE
-        rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1])
-                for r in self._rows(path, cat)]
+        got, wires = self._rows(path, cat)
+        rows = [dict(r, x=float(r["x"]) + at[0], y=float(r["y"]) + at[1]) for r in got]
         stem = name or re.sub(r"\.(fkp|json|bp|txt)$", "", os.path.basename(path), flags=re.I)
         pid = re.sub(r"[^A-Za-z0-9_.-]+", "-", stem).strip("-") or "paste"
         if not rows:
@@ -778,7 +781,7 @@ class Sim:
         out_dir, link.OUT_DIR = link.OUT_DIR, os.path.join(self.write, "script-output")
         try:
             return self._engine(path, at, cat, free, rows, area, stem, pid, recs, others, over,
-                                surface)
+                                surface, wires)
         finally:
             link.OUT_DIR = out_dir
 
@@ -823,7 +826,7 @@ class Sim:
         return [row for row in rows if row["name"] != platmod.HUB], lines
 
     def _engine(self, path, at, cat, free, rows, area, stem, pid, recs, others, over=False,
-                surface=SURFACE):
+                surface=SURFACE, wires=()):
         from . import apply as applymod, own as ownmod, placements as placemod
         SURFACE = surface                   # the paste's surface, for everything below
         with self.rcon() as r:
@@ -835,7 +838,7 @@ class Sim:
             rep, own = applymod.paste_at(r, SURFACE, pid, rows, cat, area, free=free, force=FORCE,
                                          own=own, placements=others, over_foreign=over,
                                          label=f"fk sim {'place' if free else 'paste'} {pid}",
-                                         tag="sim-paste")
+                                         tag="sim-paste", wires=wires)
             ghosts = None
             if free:
                 ghosts = r.lua(f"rcon.print(game.get_surface('{SURFACE}').count_entities_filtered"
@@ -876,6 +879,10 @@ class Sim:
                  f"{m.owner}; held, not pasted" for m in rep.refused[:12]]
         if len(rep.refused) > 12:
             held.append(f"  ... and {len(rep.refused) - 12} more MISMATCH rows")
+        # 5.0.11: the wire pass's line (wires laid on ghosts and standing ends, wires waiting)
+        wired = rep.wires.summary() if getattr(rep, "wires", None) is not None else None
+        if wired:
+            held.append(f"  {wired}")
         return "\n".join([line] + held)
 
     def place(self, path, at, cat, name=None, over=False, surface=None):

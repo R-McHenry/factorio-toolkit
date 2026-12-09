@@ -296,7 +296,12 @@ right is the game's job: change the requests first, and the recipe once the old 
 used. (`apply --relay-hands` makes the paste re-lay a swapped crafter's input hands; it is off by
 default and not the way to plan.) Wires follow the design: after the paste, and again when `fk wait built` finds the robots
 done, the build adds the missing red, green and copper wires and cuts the ones between your
-entities the design lacks (`wires: 3 added, 1 cut`). A copper wire the design lacks stays while
+entities the design lacks (`wires: 3 added, 1 cut`). Ghosts take their wires: the paste's blueprint
+carries the wires between the entities it pastes, the build lays the rest on the ghosts, and robots
+build them wired. A paste's report always has the line when the design has wires there (`wires: 5
+in the design here, 4 in the game after the paste; 1 added (1 on ghosts: robots build them wired),
+0 cut`), and one whose end is not in the game yet says so (`1 wait for an end that is not in the
+game yet`). `fk sim paste` of a .fkp takes its `w` lines too. A copper wire the design lacks stays while
 it is the only thing joining its two poles: when the design joins them through a pole that is
 still a ghost, the old wire carries the power until that pole is built, and the line says `2 copper
 kept until the design's poles between their ends are built`. The next pass (`fk wait built`, or

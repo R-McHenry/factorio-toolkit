@@ -268,7 +268,7 @@ class ApplyReport:
                        + ", ".join(f"{k} x{n}" for k, n in sorted(self.alone_missed.items())))
         if self.misplaced:
             out.append(f"  not-where-designed {self.misplaced} ghosts are not where the design says")
-        line = self.wires.line() if self.wires is not None else None
+        line = self.wires.summary() if self.wires is not None else None
         if line:
             out.append(f"  {line}")
         out += [f"  {n}" for n in self.notes]
@@ -831,16 +831,19 @@ def area_bill(r, rep, cat, surface, force, area):
 
 
 def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
-             placements=None, over_foreign=False, label=None, tag="paste", relay_hands=False):
+             placements=None, over_foreign=False, label=None, tag="paste", relay_hands=False,
+             wires=()):
     """68-paste P3: ``fk paste`` on the engine. The pasted ``rows`` (``placements.paste_rows``)
     are a design of their own (``placements.paste_surface``) applied inside ``area`` like a
     build's: a diff before, one verdict a row, upgrades, turns and settings in place, foreign
     things held (``over_foreign`` takes them), the wire pass, and on a free surface the revive,
     fast-replace and fulfil. The own record's rows of this placement are the paste's own; the
     rest of the record (the base's design, other pastes) is foreign to it, so it is never taken
-    up by a paste. -> (ApplyReport, the whole own record after it)."""
+    up by a paste. ``wires`` (5.0.11): a pasted layout's ``w`` records under the rows' own keys
+    (``fk sim paste`` of a .fkp); the blueprint carries the ones between pasted rows, and the wire
+    pass lays the rest. -> (ApplyReport, the whole own record after it)."""
     from . import placements as placemod
-    ps = placemod.paste_surface(surface, pid, rows, cat)
+    ps = placemod.paste_surface(surface, pid, rows, cat, wires)
     head = placemod.paste_head(surface, pid)
     own = dict(own or {})
     # its own rows, and what a player gave the toolkit (fk own, fk register) on its tiles
