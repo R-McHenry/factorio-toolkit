@@ -254,6 +254,8 @@ class Flat:
     sealed: set = field(default_factory=set)        # instance paths whose module declares ports
     stacks: dict = field(default_factory=dict)      # stack path -> (cell, n, head) (2.0.48)
     stack_alias: dict = field(default_factory=dict)  # stack path -> {port name: its child}
+    #: stack path -> the edge its cells grow toward in its own (unturned) frame: n, e, s or w
+    stack_grow: dict = field(default_factory=dict)
     #: 2.0.60, `modules=auto` / `machine=auto`: choice key -> Choice (the size step's to make)
     choices: dict = field(default_factory=dict)
     stack_ends: set = field(default_factory=set)    # port keys a stack leaves open: dead ends
@@ -1991,6 +1993,7 @@ def _stack_module(flat, inst, path, modules, src, cat=None):
             alias[near], alias[far] = "0", str(n - 1)
     flat.stack_alias[path] = alias
     flat.stacks[path] = (cname, n, hname)
+    flat.stack_grow[path] = grow
     return lang.Module(f"Stack:{path}", inst.line, insts=insts, nets=nets)
 
 

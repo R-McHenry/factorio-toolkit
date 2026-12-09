@@ -58,6 +58,14 @@ class ParseTest(unittest.TestCase):
         with self.assertRaises(lang.FkSyntaxError):
             lang.parse("c = Chest<rate=3/day>\n", "t.fk")
 
+    def test_seed_names_an_unquoted_net_path(self):
+        # P5-NOTES 12: the error says the path needs quotes and shows the quoted form
+        with self.assertRaises(lang.FkSyntaxError) as cm:
+            lang.parse('seed fe_line/plates "splitter 11,30 S"\n', "t.fk")
+        self.assertIn('needs quotes', str(cm.exception))
+        self.assertIn('seed "fe_line/plates" "splitter 11,30 S"', str(cm.exception))
+        lang.parse('seed "fe_line/plates" "splitter 11,30 S"\n', "t.fk")       # quoted: parses
+
 
 if __name__ == "__main__":
     unittest.main()

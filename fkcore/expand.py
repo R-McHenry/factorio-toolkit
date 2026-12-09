@@ -1500,6 +1500,151 @@ def _span(keys):
     return ", ".join(out)
 
 
+# -- where a placed instance lies (P5-NOTES 11: a turned Stack's footprint) -------------------------
+_SIDES = "nesw"
+_SIDE_WORD = {"n": "north", "e": "east", "s": "south", "w": "west"}
+
+
+def _box_text(b):
+    return f"{fkpmod.fmt(b[0])},{fkpmod.fmt(b[1])}..{fkpmod.fmt(b[2])},{fkpmod.fmt(b[3])}"
+
+
+def _children(flat, path):
+    scope = getattr(flat, "scopes", {}).get(path)
+    if scope:
+        return [c.path for c in scope.values()]
+    return [p for p in flat.insts if p.startswith(path + "/") and "/" not in p[len(path) + 1:]]
+
+
+def placed_box(flat, lay, path, cat):
+    """(x0, y0, x1, y1): the box instance ``path`` covers as ``lay`` lays it, in the layout's
+    coordinates: its turned frame when the layout records it (``frame_of``), else the union of its
+    children's boxes (an unsealed module, a Stack). None when nothing of it is placed."""
+    if path in lay.insts:
+        try:
+            return tuple(frame_of(flat, lay, path, cat))
+        except Exception:                    # noqa: BLE001 - a frame the layout can't know
+            pass
+    boxes = [b for c in _children(flat, path) for b in [placed_box(flat, lay, c, cat)] if b]
+    if not boxes:
+        return None
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def _corner_name(origin, box):
+    ox, oy = origin
+    ns = "N" if oy == box[1] else "S" if oy == box[3] else None
+    ew = "W" if ox == box[0] else "E" if ox == box[2] else None
+    if ns and ew:
+        return f"its {ns}{ew} corner"
+    inside = box[0] <= ox <= box[2] and box[1] <= oy <= box[3]
+    return "on its edge" if inside and (ns or ew) else "inside it" if inside else "outside it"
+
+
+def _turned_side(side, rot):
+    return None if side is None else _SIDES[(_SIDES.index(side) + rot) % 4]
+
+
+def stack_geometry(flat, lay, path, cat):
+    """A Stack as the layout lays it -> dict, or None when ``path`` is not a Stack: ``n``, ``cell``,
+    ``head`` (its first cell's path: the head, else cell 0), ``grow0`` (the edge its cells grow
+    toward unturned), ``size`` (its own frame, unturned), and when placed ``rot``, ``box``,
+    ``head_box``, ``grow`` (turned), ``origin`` (the point ``@(x, y, rot r)`` turns about) and
+    ``turns`` [(rot, box, grow, head box)], the four ways ``rot`` would lay it about that origin.
+    The boxes come from the placed cells (``placed_box``); the turns from the geometry the layout
+    places by (``corner_hint``, ``_turn_box``), so the placed rot's row is the placed box."""
+    if path not in getattr(flat, "stacks", {}):
+        return None
+    cname, n, hname = flat.stacks[path]
+    first = f"{path}/head" if hname else f"{path}/0"
+    frames = {}
+    frame = _own_frame(flat, path, cat, frames)
+    grow0 = getattr(flat, "stack_grow", {}).get(path)
+    if grow0 is None and n > 1:                 # from the cells' own places (a Flat from elsewhere)
+        a = flat.insts[f"{path}/0"].hints.get("at") or (0, 0, 0)
+        b = flat.insts[f"{path}/1"].hints.get("at") or (0, 0, 0)
+        grow0 = ("e" if b[0] > a[0] else "w") if b[0] != a[0] else ("s" if b[1] > a[1] else "n")
+    g = {"cell": cname, "n": n, "head": first, "grow0": grow0, "frame": frame,
+         "size": None if frame is None else (frame[2] - frame[0], frame[3] - frame[1])}
+    box, hbox = placed_box(flat, lay, path, cat), placed_box(flat, lay, first, cat)
+    rec = lay.insts.get(first)
+    if box is None or hbox is None or rec is None or frame is None:
+        return g
+    rot = int(rec.rot) % 4                       # a cell's own hint never turns it: the Stack's rot
+    origin = origin_hint((box[0], box[1], rot), frame)[:2]
+    hat = flat.insts[first].hints.get("at") or (0, 0, 0)
+    hown = _own_frame(flat, first, cat, frames)
+    turns = []
+    if hown is not None:
+        hb = (hat[0] + hown[0], hat[1] + hown[1], hat[0] + hown[2], hat[1] + hown[3])
+        w, h = g["size"]
+        for r in range(4):
+            cx, cy, _r = corner_hint((origin[0], origin[1], r), frame)
+            tw, th = (w, h) if r % 2 == 0 else (h, w)
+            tb = _turn_box(hb, r, frame) if r else hb
+            tb = (tb[0] - frame[0], tb[1] - frame[1], tb[2] - frame[0], tb[3] - frame[1])
+            turns.append((r, tuple(_clean(v) for v in (cx, cy, cx + tw, cy + th)),
+                          _turned_side(grow0, r),
+                          tuple(_clean(v) for v in (cx + tb[0], cy + tb[1], cx + tb[2],
+                                                    cy + tb[3]))))
+    g.update(rot=rot, box=box, head_box=hbox, grow=_turned_side(grow0, rot),
+             origin=tuple(_clean(v) for v in origin), turns=turns)
+    return g
+
+
+def stack_line(flat, lay, path, cat) -> str:
+    """One line on a Stack: where it lies, which way it grows and where its head (first cell) is,
+    as laid (``fk check``, ``fk explain``)."""
+    g = stack_geometry(flat, lay, path, cat)
+    name = path.replace("/", ".")
+    what = f"{g['n']} x {g['cell']}"
+    unturned = _SIDE_WORD.get(g["grow0"], "?")
+    if "box" not in g:
+        size = "" if g["size"] is None else f", {g['size'][0]}x{g['size'][1]} unturned"
+        return (f"stack {name}: {what}, not placed yet{size}; grows {unturned} unturned, head "
+                f"(first cell) {g['head'].replace('/', '.')}")
+    b, o = g["box"], g["origin"]
+    turned = "" if not g["rot"] else f" ({unturned} unturned)"
+    return (f"stack {name}: {what} at rot {g['rot']}, box {_box_text(b)} "
+            f"({fkpmod.fmt(b[2] - b[0])}x{fkpmod.fmt(b[3] - b[1])}), origin "
+            f"{fkpmod.fmt(o[0])},{fkpmod.fmt(o[1])} ({_corner_name(o, b)}); grows "
+            f"{_SIDE_WORD.get(g['grow'], '?')}{turned}; head {g['head'].replace('/', '.')} at "
+            f"{_box_text(g['head_box'])}")
+
+
+def stack_turn_lines(flat, lay, path, cat) -> list:
+    """``fk explain`` on a Stack: what each rot would lay about the same origin."""
+    g = stack_geometry(flat, lay, path, cat)
+    if not g or not g.get("turns"):
+        return []
+    o = g["origin"]
+    out = [f"  turns     about its origin {fkpmod.fmt(o[0])},{fkpmod.fmt(o[1])} "
+           "(@(x, y, rot r) turns it clockwise about that point):"]
+    for r, box, grow, hb in g["turns"]:
+        mark = "   <- as placed" if r == g["rot"] else ""
+        out.append(f"    rot {r}  box {_box_text(box):<22} grows {_SIDE_WORD.get(grow, '?'):<6} "
+                   f"head {_box_text(hb)}{mark}")
+    return out
+
+
+def inst_lines(flat, lay, path, cat) -> list:
+    """``fk explain`` on an unsealed module: each instance in it, its kind and its box as laid."""
+    out = []
+    for c in sorted(_children(flat, path), key=fkpmod.natural_key):
+        inst = flat.insts[c]
+        b = placed_box(flat, lay, c, cat)
+        where = "not placed" if b is None else (
+            f"box {_box_text(b)} ({fkpmod.fmt(b[2] - b[0])}x{fkpmod.fmt(b[3] - b[1])})")
+        rec = lay.insts.get(c)
+        if rec is not None and rec.rot:
+            where += f" rot {rec.rot}"
+        out.append(f"  inst      {c.rsplit('/', 1)[1]:<8} {inst.kind:<14} {where}")
+        if c in getattr(flat, "stacks", {}):
+            out.append("            " + stack_line(flat, lay, c, cat))
+    return out
+
+
 def explain(flat, lay, path, cat) -> str:
     inst = flat.insts[path]
     rec = lay.insts.get(path)
@@ -1510,6 +1655,24 @@ def explain(flat, lay, path, cat) -> str:
     if getattr(inst, "auto", None):
         head += f"   (n=auto {inst.auto[0]}..{inst.auto[1]}: the size step's count)"
     lines = [head]
+    kids = _children(flat, path) if inst.kind != "Literal" and rec is None else []
+    if kids:
+        # an unsealed module or a Stack (P5-NOTES 11): the layout records only what is in it, so
+        # its machines are everything under it, and its instances say where it lies
+        mine = sorted((k for k in lay.entities if k.startswith(path + "/")),
+                      key=fkpmod.natural_key)
+        machines = [k for k in mine if lay.entities[k].net is None]
+        protos = sorted({lay.entities[k].name for k in machines})
+        box = placed_box(flat, lay, path, cat)
+        lines.append(f"  machines  {len(machines)} under it ({', '.join(protos) or '-'})")
+        lines.append("  box       " + ("not placed" if box is None else
+                                      f"{_box_text(box)} ({fkpmod.fmt(box[2] - box[0])}x"
+                                      f"{fkpmod.fmt(box[3] - box[1])}), as laid"))
+        if path in getattr(flat, "stacks", {}):
+            lines.append("  " + stack_line(flat, lay, path, cat))
+            lines += stack_turn_lines(flat, lay, path, cat)
+        lines += inst_lines(flat, lay, path, cat)
+        return "\n".join(lines + _limited_lines(flat, inst))
     mine = sorted((k for k, e in lay.entities.items() if e.owner == path), key=fkpmod.natural_key)
     machines = [k for k in mine if lay.entities[k].net is None]
     protos = sorted({lay.entities[k].name for k in machines})
