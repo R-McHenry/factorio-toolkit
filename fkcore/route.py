@@ -2098,6 +2098,122 @@ def _seed_ends(cat, seed):
     return ins, outs
 
 
+def _end_names(job):
+    """[(name, rect or None, tile or None, "into" | "out of")] of a net's ends, for a reason
+    that names one: a machine end by its key and tile rect, a belt end by its tile."""
+    out = [(k, r, None, "into") for k, r in job.taps]
+    out += [(k, r, None, "out of") for k, r in job.sources]
+    out += [(f"the belt end at {t[0]},{t[1]}", None, tuple(t), "into") for t, _h in job.goals]
+    out += [(f"the belt end at {t[0]},{t[1]}", None, tuple(t), "out of")
+            for t, _h in job.starts]
+    return out
+
+
+def _end_at(job, tile, way):
+    """The name of the end of ``job`` whose machine holds ``tile`` (``way`` "into" a consumer,
+    "out of" a driver), or None."""
+    for name, rect, _t, w in _end_names(job):
+        if w == way and rect is not None and rect[0] <= tile[0] < rect[2]                 and rect[1] <= tile[1] < rect[3]:
+            return name
+    return None
+
+
+def _seed_blocker(cat, job, seed, route):
+    """Why a seed stops the lane search, in words that name the end it blocks (exp10's item 9:
+    a seed belt laid through the tile a chest's inserter needs failed with a reason about the
+    chain's first piece, 25 tiles away). ``route``: the search's best growth, which turns or
+    takes up a carrier of ``seed``. The end is the one that growth reaches through the changed
+    piece: a hand standing on its tile, or the nearest hand off the belts downstream of it (a
+    consumer), or onto the belts upstream of it (a driver). -> the reason, or None."""
+    by_key = {e.key: e for e in route}
+    changed = [e for e in seed if e.key not in by_key or by_key[e.key].dir != e.dir]
+    if not changed:
+        return None
+    hands, nxt, prv = [], {}, {}
+    belts = [e for e in route if _is_belt(cat, e) and _heading(e) is not None]
+    outs = [e for e in belts if e.name == "underground-belt" and e.attrs.get("ug") == "out"]
+    for e in route:
+        if cat.has_entity(e.name) and cat.kind(e.name) == "inserter":
+            (tile,) = fkpmod.tiles_of(cat, e)
+            pd = armsmod.tiles(e.name, e.dir, e.attrs, tile)
+            if pd is not None:
+                hands.append((e, tile, pd))
+    for e in belts:
+        h = _heading(e)
+        for t in fkpmod.tiles_of(cat, e):
+            if e.name == "underground-belt" and e.attrs.get("ug") == "in":
+                ahead = sorted((abs(o.x - e.x) + abs(o.y - e.y), o) for o in outs
+                               if _heading(o) == h
+                               and (o.x - e.x) * _DX[h] + (o.y - e.y) * _DY[h] > 0
+                               and (o.x - e.x) * _DY[h] == (o.y - e.y) * _DX[h])
+                if not ahead:
+                    continue
+                n = next(iter(fkpmod.tiles_of(cat, ahead[0][1])))
+            else:
+                n = (t[0] + _DX[h], t[1] + _DY[h])
+            nxt.setdefault(t, set()).add(n)
+            prv.setdefault(n, set()).add(t)
+
+    def walk(start, step):
+        """{tile: steps} along the belts from ``start``."""
+        seen, edge = {start: 0}, [start]
+        while edge:
+            t = edge.pop(0)
+            for n in step.get(t, ()):
+                if n not in seen and len(seen) < 4096:
+                    seen[n] = seen[t] + 1
+                    edge.append(n)
+        return seen
+    for e in changed:
+        (x, y) = (e.x, e.y)
+        tiles = fkpmod.tiles_of(cat, e)
+        how = "turning it" if e.key in by_key else "taking it up"
+        best = None
+        for h, tile, (pick, drop) in hands:
+            if tile in tiles:
+                for way, at in (("into", drop), ("out of", pick)):
+                    name = _end_at(job, at, way)
+                    if name is not None:
+                        return (f"the seed's piece at {x},{y} takes the tile the inserter "
+                                f"{way} {name} needs (the search would stand that hand on it, "
+                                f"{how})")
+        for t in tiles:
+            down, up = walk(t, nxt), walk(t, prv)
+            for h, tile, (pick, drop) in hands:
+                for way, at, along in (("into", drop, down.get(pick)),
+                                       ("out of", pick, up.get(drop))):
+                    name = _end_at(job, at, way) if along is not None else None
+                    if name is not None and (best is None or along < best[0]):
+                        best = (along, way, name, h)
+        if best is not None:
+            _n, way, name, h = best
+            return (f"the seed's piece at {x},{y} takes the tile the inserter {way} {name} "
+                    f"needs (the search reaches that end only by {how}, its hand at "
+                    f"{h.x},{h.y})")
+    e = changed[0]
+    return (f"the lane search reaches the net's ends only by "
+            f"{'turning' if e.key in by_key else 'taking up'} the seed's piece at {e.x},{e.y}")
+
+
+def _seed_butts(cat, job, seed):
+    """A seed belt that points straight into one of the net's machine ends, leaving no tile
+    for the hand between them (the belt's last tile is where that hand would stand): the
+    reason, naming the end and the tile, or None."""
+    for e in seed:
+        h = _heading(e)
+        if not _is_belt(cat, e) or h is None or e.attrs.get("ug") == "in":
+            continue
+        for t in fkpmod.tiles_of(cat, e):
+            front = (t[0] + _DX[h], t[1] + _DY[h])
+            name = _end_at(job, front, "into") or _end_at(job, front, "out of")
+            if name is not None:
+                way = "into" if _end_at(job, front, "into") else "out of"
+                return (f"the seed's piece at {e.x},{e.y} takes the tile the inserter {way} "
+                        f"{name} needs (it points straight into {name}, with no tile for a "
+                        f"hand between)")
+    return None
+
+
 def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
                   allow=frozenset(), flat=None, *, ctx):
     """3.0 ``fk seed NET``: one net laid through carriers the player pinned (a splitter, a belt,
@@ -2130,9 +2246,16 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
                                           seed=True, ctx=ctx)
         if grown is not None:
             return grown, why_not
+    # exp10's item 9: where the seed stands on the tile an end's hand needs, a failure says so,
+    # naming that end and the piece, whatever the piece-by-piece way below failed on (it said
+    # the drivers could not reach the seed's first piece, 25 tiles from the end it blocked)
+    blocks = why_not if (why_not or "").startswith("the seed's piece at ") else None
+
+    def failing(why):
+        return None, (blocks or _seed_butts(cat, job, seed) or why)
     if job.parts or job.wide or job.pin:
-        return None, (f"the lane search does not grow the net from the seed ({why_not}), and "
-                      "only a net on one belt is laid through a seed piece by piece")
+        return failing(f"the lane search does not grow the net from the seed ({why_not}), and "
+                       "only a net on one belt is laid through a seed piece by piece")
     hands = [e for e in seed if cat.has_entity(e.name) and cat.kind(e.name) == "inserter"
              and _heading(e) is not None]
     for e in seed:
@@ -2187,6 +2310,11 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
             got[k][0 if kind == "b" else 1].append(x)
         return got
 
+    for t, _h in ins + outs:
+        if any(_end_at(job, t, way) for way in ("into", "out of")):
+            # a way in or out on one of the net's own machines (a seed belt pointing straight
+            # into the chest it feeds): no piece is laid from a machine's tile
+            return failing(f"the seed's way at {t[0]},{t[1]} is on a machine of the net")
     into = share(ins, job.starts, sources)              # per way in: (starts, sources)
     out_of = share(outs, job.goals, taps)               # per way out: (goals, taps)
     laid, words = list(seed), [f"your seed, {len(seed)} carriers"]
@@ -2199,7 +2327,7 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
                               avoid, allow=allow, ctx=ctx)
         t = ins[k][0]
         if got is None:
-            return None, f"no way from its drivers into the seed at {t[0]},{t[1]}: {why}"
+            return failing(f"no way from its drivers into the seed at {t[0]},{t[1]}: {why}")
         laid += got
         words.append(f"{len(got)} carriers into it at {t[0]},{t[1]}")
     for k, (goals, taps) in enumerate(out_of):
@@ -2211,7 +2339,7 @@ def _route_seeded(cat, job, ents, frames, js, box, limit, terrain, avoid, seed,
                               avoid, allow=allow, ctx=ctx)
         t = outs[k][0]
         if got is None:
-            return None, f"no way out of the seed at {t[0]},{t[1]} to its consumers: {why}"
+            return failing(f"no way out of the seed at {t[0]},{t[1]} to its consumers: {why}")
         laid += got
         words.append(f"{len(got)} carriers out of it at {t[0]},{t[1]}")
     used = {e.key for e in seed}
@@ -3427,7 +3555,8 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
         seen |= ts
     route = out + laid
     if seed and (turned or {e.key for e in out} != mine):
-        return None, "the lane search would turn or replace a carrier of the seed", kept
+        return None, (_seed_blocker(cat, job, old, route)
+                      or "the lane search would turn or replace a carrier of the seed"), kept
     g2 = graph(route)
     rep = connectmod.connect(g2, cat, sub(g2))
     rkeys = {e.key for e in route}
