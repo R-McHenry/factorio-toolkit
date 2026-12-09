@@ -69,10 +69,11 @@ From Python, step by step (an agent playing turn by turn): `d = Dream(Script(tex
 ## The example (`games/dream-opening`)
 
 v16's kit on exp10's patch positions, played to electric drills and automation researched. At
-realism 0 it takes 0:22:30 on the game's tree (0:22:20 on the old sample): steam-power and
-electronics fire at 3:30-3:40 from the kit furnaces' first plates, the lab trigger 10 s after
-the science cell stands. At realism 1 over 30 seeds, 13 never get there: a belt estimate a
-little over the median leaves the kit's 200 belts short, the same squeeze v16 met at 196 of 200.
+realism 0 it takes 0:13:00 on the game's tree (0:22:30 before robots went maker to user in a
+straight line, 0:22:20 on the old sample tree): steam-power and electronics fire from the kit
+furnaces' first plates, the lab trigger 10 s after the science cell stands. At realism 1 over
+30 seeds, p50 is 0:21:40 and 10 never get there: a belt estimate a little over the median
+leaves the kit's 200 belts short, the same squeeze v16 met at 196 of 200.
 Writing it, the dream caught three faults of the plan before any play: plates hauled 141 tiles by
 robot starved every robot-fed cell (fixed by belting ore home and smelting at the kit), the labs
 needed an 11th requester chest from a kit of 10 (belt-fed labs, as v16 did), and a trunk from the
