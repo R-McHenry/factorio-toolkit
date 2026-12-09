@@ -674,6 +674,13 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
                           if (tuple(t), h) in gl else pend,
                           tap_need=pend, stubs=bool(gl), start_lane=sl)
             return out
+        soft = getattr(job, "goal_lane_soft", None) or {}
+        if soft:
+            # an in-port of one item into a lane pair's net (``route._shared_port_lane``): its
+            # lane is asked only where the pair's route took the item on it alone (the pair's
+            # other net then shares the belt from the port on); else the net on any lane
+            gl = {g: ln for g, ln in gl.items()
+                  if g not in soft or getattr(soft[g], "port_lanes", False)}
         if gl:
             # 5.0.2: an end at a paired port asks the lane the port declares its items on,
             # the other empty (a side-load, a drop or a belt laid along it puts them there)
@@ -683,13 +690,11 @@ def _build(cat, job, ctx, standing, delta, straight, grid, relax, member):
             out += _plain(cat, job, ctx, standing, delta, straight,
                           needs=lambda t, h: asks[gl[(tuple(t), h)]]
                           if (tuple(t), h) in gl else (ls.ANY, ls.ANY), stubs=True)
-            soft = getattr(job, "goal_lane_soft", None) or set()
             if out and all((tuple(t), h) in soft for (t, h) in gl):
                 # an in-port of one item into a lane pair's net only (``route.
-                # _shared_port_lane``): where its lane routes nothing, the net on any lane; the
-                # judge's trace (``lanes.foreign_ends``) refuses it if the other lane gets any
-                # (exp10: phase 2's plates come up the furnace column on one lane, which the
-                # column's own unit trace cannot know)
+                # _shared_port_lane``): where its lane routes nothing, the net on any lane, as
+                # before (exp10: phase 2's plates come up the furnace column on one lane, which
+                # the column's own unit trace cannot know; the whole layout's trace does)
                 out += _plain(cat, job, ctx, standing, delta, straight,
                               tier=1 + max(v.tier for v in out))
             return out

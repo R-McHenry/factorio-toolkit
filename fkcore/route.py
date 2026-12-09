@@ -216,10 +216,14 @@ class NetJob:
     drv: list = field(default_factory=list)        # [(start or source, instance path)]
     rates: dict = field(default_factory=dict)      # 4.0: {source key | start tile: items/s} a wide net's drivers put on
     start_lane: dict = field(default_factory=dict)  # 5.0.2: {(start tile, heading): "L" | "R"}: a plain net's start at a paired port, its items on that lane alone (the other lane another net's, which goes no further)
-    # the goals of ``goal_lane`` at an in-port of one item into a lane pair's net
-    # (``_shared_port_lane``): asked first; where nothing routes so, the net goes on any lane
-    # and the judge's trace (``lanes.foreign_ends``) says whether the other lane stays free
-    goal_lane_soft: set = field(default_factory=set)
+    # {goal: the pair's NetJob} the goals of ``goal_lane`` at an in-port of one item into a
+    # lane pair's net (``_shared_port_lane``): the lane is asked only where the pair's route
+    # took the port's item on that lane alone (``NetJob.port_lanes``, its other net sharing
+    # the belt from the port on), first, and the net on any lane where that routes nothing
+    goal_lane_soft: dict = field(default_factory=dict)
+    # a lane pair: its route took its one-item in-ports' items on the pair's lane alone
+    # (``lanejob._lanes``' first tier), so the nets feeding those ports are asked that lane
+    port_lanes: bool = False
     goal_lane: dict = field(default_factory=dict)  # 5.0.2: {(goal tile, heading): "L" | "R"}: a plain net's end at a paired port, on the lane the port declares its items on
     alone: dict = field(default_factory=dict)      # 4.0.5: a pair's {(goal tile, heading): "l" | "r"}: an end that takes one net's item alone
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
@@ -479,7 +483,7 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
                 if not lane:
                     lane = _shared_port_lane(flat, pkey)
                     if lane:
-                        job.goal_lane_soft.add(job.goals[-1])
+                        job.goal_lane_soft[job.goals[-1]] = _pair_of_port(flat, pkey)
                 if lane:
                     job.goal_lane[job.goals[-1]] = lane
             job.owners.append(f"{path}.{role}")
@@ -492,6 +496,9 @@ def jobs(flat, lay, cat, *, ctx=None) -> dict:
     if getattr(flat, "pairs", None):
         from . import pairs
         pairs.merge(flat, out)
+        for job in out.values():
+            if job.goal_lane_soft:
+                job.goal_lane_soft = {g: out.get(k) for g, k in job.goal_lane_soft.items()}
     _lane_asks(flat, cat, out)
     for net, job in out.items():
         if job.skip is not None or job.fluid or _abuts(job):
@@ -603,6 +610,15 @@ def _paired_port_lane(flat, key, net):
         return "L"
     if items <= right and not items & left:
         return "R"
+    return None
+
+
+def _pair_of_port(flat, key):
+    """The lane pair (``A|B``) one of whose nets starts at in-port ``key``, or None."""
+    for pk, (a, b) in (getattr(flat, "pairs", None) or {}).items():
+        if any(n in flat.nets and any(e == key for e, _i in flat.nets[n].drivers)
+               for n in (a, b)):
+            return pk
     return None
 
 
@@ -1783,6 +1799,8 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
         job.rode = list(v.ridden)
         job.notes = notes
         job.grown = res.trees.get(1) if res is not None else None
+        job.port_lanes = bool(getattr(v, "port_lanes", False)) and any(
+            getattr(p, "start_lane", None) for p in (job.parts or ())[:2])
         return laid, text + "".join(f"; {n}" for n in notes)
     me = 1
     tree = _no_tails(res.trees[me], net, standing.used() if standing else ())
