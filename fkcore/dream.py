@@ -23,12 +23,15 @@ What is gone: tiles, lanes, inserter hands, individual items.
     profile FILE                the profile this dream plays as (--profile overrides it)
     researched TECH ...         researched at tick 0
     zone NAME @X,Y [ore RESOURCE AMOUNT]
+                                AMOUNT of ore; for crude oil, the wells' average yield in %
     storage ZONE                where the network's stock lives (default: the first zone)
     module NAME in ZONE         a module spec; its rows are the indented lines under it:
         N MACHINE RECIPE          N machines on a recipe (a drill: on a resource; a lab: research;
                                   a generator: power)
         belt ITEM from ZONE       ITEM goes by a belt trunk between the module and ZONE
-                                  (either way), not by robots
+                                  (either way), not by robots; a fluid goes by pipe (robots do
+                                  not carry fluids, so a fluid a module trades needs this)
+        belt ITEM                 the far end of a trunk another module pays for
         local                     everything it trades goes by belt to storage (no robots)
 
 Actions, played in order:
@@ -227,7 +230,7 @@ class Script:
         goals = [a for _, v, a in self.actions if v == "goal"]
         self.goal = goals[-1] if goals else None
         for s in self.specs.values():
-            for z in [s.zone, *s.belts.values()]:
+            for z in [s.zone, *(v for v in s.belts.values() if v is not None)]:
                 if z not in self.zones:
                     raise DreamError(f"line {s.line}: module {s.name}: no zone {z}")
         for line, verb, a in self.actions:
@@ -252,11 +255,13 @@ class Script:
             spec.local = True
         elif len(w) == 4 and w[0] == "belt" and w[2] == "from":
             spec.belts[w[1]] = w[3]
+        elif len(w) == 2 and w[0] == "belt":
+            spec.belts[w[1]] = None
         elif len(w) == 3 and w[0].isdigit():
             spec.rows.append(Row(int(w[0]), w[1], w[2], i))
         else:
             raise DreamError(f"line {i}: a module line is N MACHINE RECIPE, "
-                             "belt ITEM from ZONE, or local")
+                             "belt ITEM [from ZONE], or local")
 
 
 # -- profile, tech tree -----------------------------------------------------------------------
@@ -273,6 +278,9 @@ def load_profile(path=None):
         return base
     return p
 
+
+#: a fluid resource gives 10 a cycle at 100% yield (crude oil: 10/s a pumpjack)
+FLUID_PER_CYCLE = 10.0
 
 #: the game's tech tree (factorio-data 2.0.77, Space Age), from tools/dream_techs.py
 GAME_TECHS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "dream-techs.json")
@@ -360,12 +368,16 @@ class Machine:
         self.recipe = None
         self.research = False
         self.resource = None
+        self.infinite = False
         phys = profile["physics"]
         if self.kind == "mining-drill":
             res = f["resources"].get(row.what)
             if res is None:
                 raise DreamError(f"line {row.line}: {row.what}: a drill mines a resource")
             rate = ent["mining_speed"] / res["mining_time"]
+            self.infinite = bool(res.get("infinite"))
+            if res.get("fluid_results"):
+                rate *= FLUID_PER_CYCLE              # 10 a cycle at 100% yield
             for r in res["results"]:
                 self.outs[r] = self.outs.get(r, 0.0) + rate
             self.resource = row.what
@@ -413,9 +425,17 @@ def estimate(spec, cat, profile, zones, storage):
                                                    else set())
     inside = made & used                       # nets that start and end in the module
     outside = (made | used) - inside - set(spec.belts)
-    belted = len(made | used) + (1 if any(m.research for m in machines) else 0) \
-        if spec.local else len(inside)
-    belts = belted * (craft["belts_per_side"] * side + craft["belts_per_net"])
+    fluids = set(_facts.load()["fluids"])
+    wet = outside & fluids
+    if wet:
+        raise DreamError(f"line {spec.line}: module {spec.name}: robots do not carry "
+                         f"{', '.join(sorted(wet))}; pipe it in or out with "
+                         f"'belt FLUID from ZONE', or make it local")
+    nets_in = (made | used) | ({"_packs"} if any(m.research for m in machines) else set()) \
+        if spec.local else inside
+    per_net = craft["belts_per_side"] * side + craft["belts_per_net"]
+    belts = len(nets_in - fluids) * per_net
+    pipes = len(nets_in & fluids) * per_net
     if not spec.local:                         # robots trade the rest through chests
         reqs = sum(r.n for m, r in zip(machines, spec.rows)
                    if m.research or (set(m.ins) & outside))
@@ -426,14 +446,21 @@ def estimate(spec, cat, profile, zones, storage):
             bill["passive-provider-chest"] = math.ceil(provs * craft["providers_per_machine"])
     trunks = 0
     for item, src in spec.belts.items():
+        if src is None:                        # the far end: the other module pays
+            continue
         d = dist(zones[src], zones[spec.zone])
         need = sum(r.n * (m.ins.get(item, 0.0) + m.outs.get(item, 0.0))
                    for m, r in zip(machines, spec.rows))
-        lanes = max(1, math.ceil(need / phys["belt_items_s"]))
-        belts += lanes * d
+        if item in fluids:                     # a pipe carries what a pump moves
+            pipes += math.ceil(need / phys["pipe_units_s"]) * d
+        else:
+            belts += max(1, math.ceil(need / phys["belt_items_s"])) * d
         trunks += 1
     arms = sum(r.n * craft["inserters_per_machine"] for m, r in zip(machines, spec.rows)
-               if m.kind in ("assembling-machine", "furnace", "lab"))
+               if m.kind in ("assembling-machine", "furnace", "lab")
+               and (set(m.ins) | set(m.outs)) - fluids)
+    if pipes:
+        bill["pipe"] = bill.get("pipe", 0.0) + math.ceil(pipes)
     if belts:
         bill["transport-belt"] = bill.get("transport-belt", 0.0) + math.ceil(belts)
     if arms:
@@ -850,8 +877,11 @@ class Dream:
                         ins = {k: v * per for k, v in tinfo["packs"].items()}
                         outs = {"_research": per}
                 if m.resource:
-                    if self.ore.get((inst.spec.zone, m.resource), 0.0) <= 0:
+                    left = self.ore.get((inst.spec.zone, m.resource), 0.0)
+                    if left <= 0:
                         umax = 0.0
+                    elif m.infinite:                   # a well: the zone gives its yield in %
+                        outs = {k: v * left / 100.0 for k, v in outs.items()}
                 if outs and all(self.stock.get(k, 0.0) >= self.caps.get(k, math.inf)
                                 for k in outs if k != "_research"):
                     if any(k in self.caps for k in outs):
@@ -886,7 +916,7 @@ class Dream:
                     continue
                 self.stock[k] = self.stock.get(k, 0.0) + v * ui * dt
                 self.made[k] = self.made.get(k, 0.0) + v * ui * dt
-            if m.resource:
+            if m.resource and not m.infinite:
                 key = (inst.spec.zone, m.resource)
                 self.ore[key] = max(0.0, self.ore[key] - sum(outs.values()) * ui * dt)
             draw += m.watts * r.n * ui

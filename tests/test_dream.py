@@ -259,3 +259,32 @@ class LuaReaderTest(unittest.TestCase):
         out = dt.convert(raw.get("technology").py(), "x", ["base"])["techs"]
         self.assertEqual(out, {"t-1": {"pre": ["a", "b"], "unlocks": ["r"], "units": 30,
                                        "time": 15, "packs": {"automation-science-pack": 1}}})
+
+
+class FluidTest(unittest.TestCase):
+    OIL = ("techs game\nresearched steam-power electronics automation-science-pack "
+           "oil-gathering oil-processing\npower 20MW\nkit pumpjack 2\nkit oil-refinery 1\n"
+           "kit pipe 1000\nkit small-electric-pole 50\nzone oil @50,0 ore crude-oil 250\n")
+
+    def test_a_well_gives_ten_a_second_at_its_yield(self):
+        d = Dream(Script(BASE + self.OIL + "module wells in oil\n  2 pumpjack crude-oil\n"
+                         "  belt crude-oil from home\npaste wells\nrun 0:10:00\n")).run()
+        self.assertAlmostEqual(d.rate("crude-oil"), 2 * 10 * 2.5 * 60, places=3)
+        self.assertEqual(d.mods["wells"].est["bill"]["pipe"], 50)   # 50 tiles, one pipe
+        self.assertNotIn("transport-belt", d.mods["wells"].est["bill"])
+
+    def test_robots_do_not_carry_fluids(self):
+        sc = Script(BASE + self.OIL + "module wells in oil\n  2 pumpjack crude-oil\n"
+                    "paste wells\nrun 0:01:00\n")
+        with self.assertRaises(DreamError):
+            Dream(sc).run()
+
+    def test_the_far_end_of_a_trunk_costs_nothing(self):
+        d = Dream(Script(BASE + self.OIL + "module wells in oil\n  2 pumpjack crude-oil\n"
+                         "  belt crude-oil\nmodule refine in home\n"
+                         "  1 oil-refinery basic-oil-processing\n  belt crude-oil from oil\n"
+                         "  belt petroleum-gas\npaste wells\npaste refine\nrun 0:10:00\n")).run()
+        self.assertNotIn("pipe", d.mods["wells"].est["bill"])
+        self.assertEqual(d.mods["refine"].est["bill"]["pipe"], 50)
+        self.assertNotIn("inserter", d.mods["refine"].est["bill"])   # all fluids: no hands
+        self.assertGreater(d.made.get("petroleum-gas", 0), 0)

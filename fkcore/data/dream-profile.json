@@ -11,6 +11,7 @@
     "fuel_j": 4000000,
     "solar_avg_w": 42000,
     "belt_items_s": 15,
+    "pipe_units_s": 1000,
     "research_unit_s": 15
   },
   "craft": {

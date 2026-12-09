@@ -13,7 +13,7 @@ python -m fkcore.dream run SCRIPT --channel route=priced --channel deadlock=off
 python -m fkcore.dream run SCRIPT --json out.json                     # everything, per minute too
 python -m fkcore.dream lua                                            # the tech dump to run on a game
 python -m fkcore.dream fit samples.json --source exp10-layout-b       # craft constants from modules
-python -m unittest tests.test_dream                                   # 24 tests, under a second
+python -m unittest tests.test_dream                                   # 27 tests, under a second
 python tools/dream_techs.py FACTORIO_DATA --version 2.0.77           # rebuild the game's tech tree
 ```
 
@@ -84,8 +84,12 @@ patch's centre was 2 belts over budget (drills on the patch's near edge).
   and `size`, and a `.fkp` layout as an exact bill (the hybrid level), are next.
 - **No `strict` mode, no gates on `plan.sim`'s own grammar** (this public tree's `play_lines` has
   no gates; v16's runner on the laptop does).
+- **Fluids:** a fluid net is billed as pipes (no inserters for an all-fluid machine), a fluid
+  trunk as pipe per tile per 1000/s, and a module whose fluid would go by robot is refused. A
+  pumpjack gives 10/s at 100% yield; for crude oil the zone's `ore` amount is the wells'
+  average yield in %. `belt ITEM` (no `from`) is the far end of a trunk the other module pays.
 - **Not modelled:** storage capacity, roboport coverage of far zones, robot charging, character
-  building, fluids beyond fuel, modules and beacons, pollution.
+  building, pipe throughput falling with length, pumps, modules and beacons, pollution.
 - **Not calibrated:** no replay of v16's `plan.sim` against its readings yet (phase 2's test).
 
 This tree is the public 3.4.2 line; the laptop's toolkit is ahead (5.0). The module is new files
