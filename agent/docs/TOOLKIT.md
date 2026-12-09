@@ -577,6 +577,40 @@ next build keeps them and the tool adds only what is missing.
 
 Copy it into `game\` and run `fk build build-power.py`.
 
+### Stages as a cut
+
+In a `.py` build a stage can be a call instead of a `dnp` line and a build of its own: route the
+whole design once, then cut each stage from the routed layout. A cut takes a few milliseconds
+(13 stages of a 1,000-row base in a third of a second), where laying each stage out again took
+seconds to minutes.
+
+```
+from fkcore import stage
+
+stage.cut(layout, flat, cat, *, without=(), only=(), cells={})
+  .layout    every row of layout at its place under its key; what the stage leaves out dnp=1
+  .left_out  [(key, why)]: each instance cut, and ~<net> for each net that lost carriers
+  .starved   [(key, why)]: a kept end whose every driver (or consumer) on a net is cut
+  .trees     [(~net, why)]: a fluid net kept whole though some of its ends are cut
+  .bill      {item: n} of the built rows        .counts  rows cut, rows built
+```
+
+`layout` and `flat` are a factory's (`b.layouts["world"]`, `b.flats["world"]`). `only` names the
+instances the stage holds, `without` the ones it leaves out (inside `only` too: `only=("boot2",),
+without=("boot2.kc",)`), and `cells={"fur": 2}` keeps a Stack's first two cells, as
+`Stack<built=2>` does. A belt, pipe or inserter of a net stays when it carries from a kept driver
+to a kept consumer; a belt with two nets on its lanes stays while either net has one, and a pipe
+network stays whole while it has one. A machine whose feed or sink was cut is in `.starved`
+(a chest fed by a second net of the same item is not). The cut reads no game or file, writes
+nothing and never changes the layout you give it; a row of `.layout` is its own, so a recipe you
+set on one stage is not set on another.
+
+Poles and roboports are not cut: lay them per stage with `robots.ports` and `power.poles` on
+`.layout`, an earlier stage's kept, so the grid only grows. `docs\examples\build-stages.py` routes
+the default build once, cuts three stages, lays their roboports and poles, and writes each
+stage as `out\stages\<name>.fkp` with `fkp.save` (a plain write; `write_layout` writes only the
+committed design, the last stage). Copy it into `game\` and run `fk build build-stages.py`.
+
 ## Surfaces
 
 A surface is a game surface with a surface file, `game\<surface>.surface`: what is true of the

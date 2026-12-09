@@ -63,7 +63,7 @@ import time
 from dataclasses import dataclass, field
 
 __all__ = ["Plan", "Stage", "StageError", "StageLayout", "main", "measure_flats", "horizon_text",
-           "build_folder", "staged"]
+           "build_folder", "staged", "cut", "Cut"]
 
 #: what a stage holds: the plan is source only (PLAN-AHEAD.md)
 SOURCE = (".fk", ".surface", ".fkb")
@@ -84,6 +84,22 @@ _TRAILER = re.compile(r"^Stage:\s*(\d+)\s*$", re.M)
 _GIT = ["-c", "user.name=fk stage", "-c", "user.email=fk-stage@localhost",
         "-c", "core.autocrlf=false", "-c", "core.quotepath=off"]
 _count = itertools.count()
+
+
+def cut(layout, flat, cat, *, without=(), only=(), cells=None):
+    """A stage as a cut of one routed layout (``fkcore.stagecut.cut``): the rows of the
+    instances outside ``only`` or in ``without`` (and a Stack's cells past ``cells[stack]``)
+    marked ``dnp=1`` at their places, with the carriers that serve no kept pair. Pure; ->
+    ``stagecut.Cut`` (.layout, .left_out, .starved, .trees, .bill, .counts)."""
+    from .stagecut import cut as _cut
+    return _cut(layout, flat, cat, without=without, only=only, cells=cells)
+
+
+def __getattr__(name):
+    if name == "Cut":
+        from .stagecut import Cut
+        return Cut
+    raise AttributeError(name)
 
 
 class StageError(ValueError):
