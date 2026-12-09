@@ -609,8 +609,7 @@ def _paired_port_lane(flat, key, net):
 def _shared_port_lane(flat, key):
     """exp10 (the gears along IronStart's plate trunk): the lane of an in-port of one item whose
     net inside is one net of a lane pair, "L" or "R": the lane the source declares (``@s5R``)
-    or, with none, the one the build chose and the port's record keeps (the lane facing its
-    partner, ``expand._choose_port_tiles``). The items come in on that lane alone, so the
+    or, with none, the lane the pair gives that net. The items come in on that lane alone, so the
     pair's other net may take the other lane of the belt from the port on (its makers drop onto
     it); the net outside arrives on that lane (``NetJob.goal_lane``). Taken as the item on
     both lanes, the other net could share no belt of it and was laid a loop of its own. None

@@ -128,6 +128,9 @@ class Variant:
         self.before = ""
 
 
+Variant.port_lanes = True     # ``_lanes``: the one-item in-ports on their pair lane (or both)
+
+
 class Variants(list):
     """``build``'s result: the variants, and ``why`` where there is none."""
     why = ""
@@ -385,7 +388,7 @@ def links(cat, job, grid, ctx):
     return plan, ridden, sub
 
 
-def start_lanes(part, t, h, me):
+def start_lanes(part, t, h, me, port_lanes=True):
     """The lanes (L, R) a belt start of ``part`` holds as it comes in, for its tree's id ``me``:
     what the lane trace of the sealed unit behind it puts there (``NetJob.feeds``, the trace the
     judge reads in ``pairs._lanes_hold``), its items as ``me``, an empty lane ``EMPTY``, another
@@ -398,7 +401,7 @@ def start_lanes(part, t, h, me):
 
     A start at an in-port of one item whose lane the port gives (``NetJob.start_lane``,
     ``route._shared_port_lane``) holds the net on that lane alone, the other empty."""
-    lane = (getattr(part, "start_lane", None) or {}).get((tuple(t), h))
+    lane = (getattr(part, "start_lane", None) or {}).get((tuple(t), h)) if port_lanes else None
     if lane in ("L", "R"):
         return (me, ls.EMPTY) if lane == "L" else (ls.EMPTY, me)
     back = (int(t[0]) - routemod._DX[h], int(t[1]) - routemod._DY[h])
@@ -424,7 +427,7 @@ def _paired_starts(job):
     return list(pair.starts) or [s for s in left.starts if s in right.starts]
 
 
-def _asked(cat, job, ctx, delta, flip, standing=None, straight=False):
+def _asked(cat, job, ctx, delta, flip, standing=None, straight=False, port_lanes=True):
     """A pair's, a wide net's or a pin's LaneJob: its ids' belt ends carrying themselves on
     both lanes, their machine drivers (a ``Put`` each), the consumers as goals in lanes. An
     end of a pair that takes one net's item alone (``NetJob.alone``) wants that net and
@@ -456,9 +459,9 @@ def _asked(cat, job, ctx, delta, flip, standing=None, straight=False):
         if paired:
             own = [s for s in part.starts if s not in together]
             starts[i] = ([(t, h, (A_, B_)) for t, h in together] if i == A_ else []) \
-                + [(t, h, start_lanes(part, t, h, i)) for t, h in own]
+                + [(t, h, start_lanes(part, t, h, i, port_lanes)) for t, h in own]
         else:
-            starts[i] = [(t, h, start_lanes(part, t, h, i)) for t, h in part.starts]
+            starts[i] = [(t, h, start_lanes(part, t, h, i, port_lanes)) for t, h in part.starts]
         rows = []
         for key, rect in part.sources:
             if key in mined and not mined[key][2]:
@@ -593,24 +596,33 @@ def _lanes(cat, job, ctx, grid, delta, tier0=0, links_=(), ridden=(), taken=(), 
     seeded = standing if isinstance(standing, PairSeed) else None
     if seeded is not None:
         standing = None
+    # an in-port of one item into a net of the pair (``route._shared_port_lane``): its item
+    # taken on the pair's lane for that net alone first (the other net may share the belt from
+    # the port on), then on both lanes as before, where the first routes nothing
+    ported = k == "pair" and any((getattr(p, "start_lane", None) or {}) for _i, p in members)
     out = []
-    for n, flip in enumerate((False, True) if dropped else (False,)):
-        lj, options = _asked(cat, job, ctx, delta, flip, standing, straight=straight)
-        if lj is None:
-            return [], "no belt goal or tap"
-        # a paired pair's left net holds the port: it goes first, the right one's makers drop
-        # onto its tree
-        for order in ([(A_,)] if one or len(lj.nets) == 1 else [(A_, B_)] if k == "paired"
-                      else [(A_, B_), (B_, A_)]):
-            for hub in meets:
-                goals = list(lj.goals)
-                if hub is not None:
-                    goals.append(ls.Way("meet", hub[0], (A_, B_), nets={order[0]}, edir=hub[1]))
-                v_lj = lj.with_goals(goals) if hub is not None or seeded is not None else lj
-                if seeded is not None:
-                    v_lj.standing = seeded.of(order)
-                out.append(Variant(v_lj, [order], tier0 + n, job, links_, ridden, taken, hub,
-                                   flip, options=options))
+    for m, port_lanes in enumerate((True, False) if ported else (True,)):
+        for n, flip in enumerate((False, True) if dropped else (False,)):
+            lj, options = _asked(cat, job, ctx, delta, flip, standing, straight=straight,
+                                 port_lanes=port_lanes)
+            if lj is None:
+                return [], "no belt goal or tap"
+            # a paired pair's left net holds the port: it goes first, the right one's makers drop
+            # onto its tree
+            for order in ([(A_,)] if one or len(lj.nets) == 1 else [(A_, B_)] if k == "paired"
+                          else [(A_, B_), (B_, A_)]):
+                for hub in meets:
+                    goals = list(lj.goals)
+                    if hub is not None:
+                        goals.append(ls.Way("meet", hub[0], (A_, B_), nets={order[0]},
+                                            edir=hub[1]))
+                    v_lj = lj.with_goals(goals) if hub is not None or seeded is not None else lj
+                    if seeded is not None:
+                        v_lj.standing = seeded.of(order)
+                    v = Variant(v_lj, [order], tier0 + n + 2 * m, job, links_, ridden, taken,
+                                hub, flip, options=options)
+                    v.port_lanes = port_lanes
+                    out.append(v)
     return out, ""
 
 

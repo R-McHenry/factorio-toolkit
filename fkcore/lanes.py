@@ -428,22 +428,20 @@ def traced(lay, cat, flat, ports=None, lg=None):
 
 def shared_port_lane(flat, key):
     """The lane, "L" or "R", of an in-port of one item whose net inside is one net of a lane
-    pair (``lanes A | B``): the lane the source declares (``@s5R``) or, with none, the one the
-    build chose and the port's record keeps (``expand._choose_port_tiles``: the lane facing the
-    port's partner). Its item comes in on that lane alone (the net outside arrives on it), so
-    the pair's other net may take the other lane of the belt from the port on. None for any
-    other port. Pure."""
+    pair (``lanes A | B``): the lane the source declares (``@s5R``) or, with none, the lane the
+    pair gives that net (A the left, B the right). Its item comes in on that lane alone (the
+    net outside is asked to arrive on it), so the pair's other net may take the other lane of
+    the belt from the port on. None for any other port. Pure."""
     port = flat.ports.get(key)
     pairs = getattr(flat, "pairs", None) or {}
     if port is None or port.right is not None or port.dir != "in" or not pairs:
         return None
-    members = {m for ab in pairs.values() for m in ab}
-    if not any(n in flat.nets and any(e == key for e, _i in flat.nets[n].drivers)
-               for n in members):
-        return None
-    choice = (getattr(flat, "port_tiles", None) or {}).get(key)
-    lane = port.lane or (choice[3] if choice else None)
-    return lane if lane in ("L", "R") else None
+    for a, b in pairs.values():
+        for n, side in ((a, "L"), (b, "R")):
+            if n in flat.nets and any(e == key for e, _i in flat.nets[n].drivers):
+                lane = port.lane or side
+                return lane if lane in ("L", "R") else None
+    return None
 
 
 def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
@@ -511,12 +509,6 @@ def foreign_ends(lay, cat, flat, ports=None, lg=None, nets=None, have=None):
                 else:
                     lanes_ = [(ln, set(port.items) | own) for ln in ("L", "R")
                               if not port.lane or port.lane == ln]
-                    one = shared_port_lane(flat, end) if role == "consumer" else None
-                    if one is not None:
-                        # an in-port into a lane pair's net: its item on its lane, nothing on
-                        # the other (the pair's other net takes that lane inside)
-                        lanes_ = [(ln, set(port.items) | own if ln == one else set())
-                                  for ln in ("L", "R")]
                 tile = pe.src if role == "consumer" else pe.dst
                 if len(roles.get((tuple(pe.src), tuple(pe.dst)), ())) == 2:
                     tile = pe.dst if role == "consumer" else pe.src      # the net is the crossing
