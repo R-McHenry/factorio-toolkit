@@ -1506,16 +1506,26 @@ class _Layer:
         """The factory-frame centre of wire port ``key``'s tile (just inside its module's edge,
         as an item port's ``@n12`` is placed: ``expand._port_tile`` in the module's own frame,
         turned and moved as ``expand.attach_points`` turns a fragment), or None when the
-        instance isn't placed."""
-        from . import expand
+        instance isn't placed.
+
+        exp10, 12-09: the frame is the module's claim (its declaration, else its territory),
+        never its achieved hull, as ``hull.Resolver.frame_of`` answers for a port. Read from
+        the hull, ``fe_start.gear_ctl @n7`` stood on the hull's edge (1033.5,1089.5) when this
+        build's route had laid the module whole and on the declared edge (1033.5,1084.5) when a
+        net of it failed (the hull is only settled for a unit with no failed net), so the port
+        pole, and the hop pole it then needed, came and went between builds."""
+        from . import expand, hull
         from .compose import turn
         p = self.flat.wire_ports[key]
         inst = self.flat.insts.get(p.scope)
         rec = getattr(self.lay, "insts", {}).get(p.scope)
         if inst is None or rec is None or inst.size is None:
             return None
+        res = hull.resolver(self.flat)
+        frame = (res.frame_for(p.scope, hull=False) if res is not None else None) \
+            or expand._declared_frame(inst)
         try:
-            tx, ty, _out = expand._port_tile(p, expand.own_frame(inst))
+            tx, ty, _out = expand._port_tile(p, frame)
         except Exception:
             return None
         x, y, _d = turn(tx + 0.5, ty + 0.5, None, rec.rot, tuple(inst.size))
@@ -1542,9 +1552,31 @@ class _Layer:
             spot = (math.floor(at[0] - ground.pw / 2 + 0.5), math.floor(at[1] - ground.ph / 2 + 0.5))
             pkey = f"{POLE_OWNER}/port-{key.replace('/', '-')}"
             made = pkey not in self.lay.entities
-            if made:
-                if not ground.free(spot):
+            if made and not ground.free(spot):
+                # exp10, 12-09: the port's tile is taken. A pole there (the power cover's, laid
+                # before the circuits) is the port's pole when no other net of this colour uses
+                # it; anything else is said, and the wire goes on poles across the edge
+                at_key = ground.taken.get((spot[0], spot[1]))
+                if at_key is not None and at_key in self.lay.entities \
+                        and self.kind(at_key) == "electric-pole" \
+                        and not self._pole_used(at_key, colour, net):
+                    pkey, made = at_key, False
+                else:
+                    if at_key in self.lay.entities:
+                        what = f"holds {at_key} ({self.lay.entities[at_key].name})" + (
+                            f", a pole that carries another {colour} net already"
+                            if self.kind(at_key) == "electric-pole" else "")
+                    else:
+                        what = {"frame": "is outside the frame",
+                                "keep_out": "is ground kept clear (the terrain's)"}.get(
+                            ground.why(spot), "is taken")
+                    msg = (f"port {key.replace('/', '.')}: its tile {spot[0]},{spot[1]} {what}, "
+                           "so no pole of the wire stands on it; the wire crosses the module's "
+                           "edge on poles where there is room")
+                    if all(c.msg != msg for c in self.checks):
+                        self.check("wire-port", f"wire {net}", msg)
                     continue
+            if made:
                 e = fkpmod.Entity(pkey, pole, _clean(spot[0] + ground.pw / 2),
                                   _clean(spot[1] + ground.ph / 2))
                 self.lay.add(e)
@@ -1571,9 +1603,11 @@ class _Layer:
                         break
                 chain += leg + ([pkey] if x == a else [])
             else:
+                pe = self.lay.entities[pkey]
                 self.lines.append(f"wire {net}: through port {key.replace('/', '.')} on a "
-                                  f"{pole} at {self.lay.entities[pkey].x},"
-                                  f"{self.lay.entities[pkey].y}")
+                                  f"{pe.name} at {pe.x},{pe.y}"
+                                  + ("" if pe.owner == POLE_OWNER else f" ({pkey}, standing "
+                                     "on the port's tile)"))
                 return chain
         return None
 
