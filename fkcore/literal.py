@@ -72,6 +72,9 @@ _PIPES = ("pipe", "pipe-to-ground", "pump")
 _BELTS = ("transport-belt", "underground-belt", "splitter", "loader", "loader-1x1")
 #: the attrs of a blueprint row that are the game's own settings (net and tags.fkp are not)
 _SETTINGS = ("recipe", "ug", "config", "pick", "drop")   # 3.0: an inserter's own vectors
+#: exp10 finding 16: a listed entity's keys that say where it stands, or that the list reads as sugar
+_PLACE_KEYS = frozenset({"name", "x", "y", "wx", "wy", "bx", "by", "position", "d",
+                         "direction", "request", "request_filters"})
 
 
 class LiteralError(ValueError):
@@ -85,17 +88,29 @@ _PARSED = {}
 
 def read_entities(path):
     """:func:`_read_entities`, parsed once per file text (callers get their own lists)."""
+    rows, wires, _drops = _parsed(path)
+    return [(n, x, y, d, dict(st)) for n, x, y, d, st in rows], list(wires)
+
+
+def read_drops(path):
+    """exp10 finding 16: {row index: [what of that listed entity is dropped, and why]} of a JSON entity
+    list: the keys a Literal can't carry (a field the codec writes from the row itself)."""
+    return {k: list(v) for k, v in _parsed(path)[2].items()}
+
+
+def _parsed(path):
     text = snapshot.read(path)
     key = (os.path.abspath(path), hashlib.sha1(text.encode("utf-8")).hexdigest())
     if key not in _PARSED:
         if len(_PARSED) > 256:
             _PARSED.clear()
-        _PARSED[key] = _read_entities(path)
-    rows, wires = _PARSED[key]
-    return [(n, x, y, d, dict(st)) for n, x, y, d, st in rows], list(wires)
+        drops = {}
+        rows, wires = _read_entities(path, drops)
+        _PARSED[key] = (rows, wires, drops)
+    return _PARSED[key]
 
 
-def _read_entities(path):
+def _read_entities(path, drops=None):
     """-> (rows, wires) from an entity-list JSON or a blueprint string file. rows: [(name, x, y,
     dir, settings)] in file order, ``settings`` the entity's game settings (``recipe``, ``ug``,
     ``config``); wires: the circuit wires [(i, ci, j, cj)] between rows, as row indices.
@@ -105,7 +120,12 @@ def _read_entities(path):
     ``config`` (2.0.16: before this, a two-entity fixture -- a requester and an inserter -- could
     not say what the chest asks for in an entity list at all, so every player hand-wrote a
     blueprint string; the 0928 player generated one from the toolkit's source, over ssh). The
-    blueprint, if the file also holds one, sets what the list leaves unset."""
+    blueprint, if the file also holds one, sets what the list leaves unset.
+
+    exp10 finding 16: a listed entity's ``control_behavior`` is kept as its raw ``cb``
+    settings (the fields ``set ... cb.FIELD=`` writes), and its other game fields (``filters``,
+    ``bar``, ...) as ``bp``; it was dropped without a word. ``drops`` ({row index: [text]}) gets
+    what a listed entity can't carry."""
     text = snapshot.read(path)
     data = None
     if path.lower().endswith(".json"):
@@ -148,7 +168,10 @@ def _read_entities(path):
             d = got[k]["direction"]          # 2.1.31: a capture's list leaves it to the blueprint
         if k is not None:
             row_of[k] = len(rows)
-        own = _own_settings(e)
+        lost = []
+        own = _own_settings(e, lost)
+        if lost and drops is not None:
+            drops[len(rows)] = lost
         rows.append((e["name"], float(x), float(y), None if d is None else int(d),
                      own or (_settings(got[k]["attrs"]) if k is not None else {})))
     return rows, [(row_of[i], ci, row_of[j], cj) for i, ci, j, cj in wires
@@ -179,11 +202,16 @@ def _hand_doc(path):
     return None if got is None else {"names": got[2], "ports": got[3]}
 
 
-def _own_settings(e):
+def _own_settings(e, lost=None):
     """The settings a listed entity writes itself: ``recipe``/``ug``/``config`` verbatim, or
     ``request`` / ``request_filters`` as the ``config`` text the game takes. ``{}`` when it sets
-    nothing (then the file's blueprint, if any, decides)."""
+    nothing (then the file's blueprint, if any, decides).
+
+    exp10 finding 16: its ``control_behavior`` becomes its ``cb`` attr and any other game field its ``bp``
+    attr, the raw settings ``set`` writes, so a ``set LIT.NAME: cb.FIELD=...`` adds to them.
+    ``lost`` gets a line for each key no attr can carry."""
     out = {k: e[k] for k in _SETTINGS if k in e}
+    _raw_settings(e, out, [] if lost is None else lost)
     if "config" in out:
         return out
     fields = None
@@ -200,10 +228,56 @@ def _own_settings(e):
     return out
 
 
+def _raw_settings(e, out, lost):
+    """exp10 finding 16: a listed entity's ``control_behavior`` -> ``out["cb"]`` and its other game fields
+    -> ``out["bp"]`` (JSON objects, as ``set ... cb.`` / ``bp.`` write them). A ``config`` that
+    also holds a ``control_behavior`` gives it to ``cb`` (the codec writes one control behaviour),
+    the listed one winning a field both set. A key no attr carries (a field the codec writes from
+    the row) goes to ``lost``."""
+    cb = e.get("control_behavior")
+    if cb is not None and not isinstance(cb, dict):
+        lost.append(f"control_behavior is {json.dumps(cb)}, not an object of fields")
+        cb = None
+    if cb:
+        cb = dict(cb)
+        if isinstance(out.get("config"), str):
+            try:
+                cfg = json.loads(out["config"])
+            except ValueError:
+                cfg = None
+            if isinstance(cfg, dict) and isinstance(cfg.get("control_behavior"), dict):
+                had = cfg.pop("control_behavior")
+                for k, v in had.items():
+                    if k in cb and cb[k] != v:
+                        lost.append(f"config's control_behavior.{k} ({json.dumps(v)}): the "
+                                    f"listed control_behavior sets it to {json.dumps(cb[k])}")
+                    cb.setdefault(k, v)
+                if cfg:
+                    out["config"] = codec.config_text(cfg)
+                else:
+                    del out["config"]
+        out["cb"] = codec.config_text(cb)
+    bp = {}
+    for k in sorted(e):
+        if k in _PLACE_KEYS or k in _SETTINGS or k == "control_behavior":
+            continue
+        if k in codec.BP_REFUSED or k == "quality":
+            lost.append(f"{k}: the build writes {k} from the design"
+                        + (" (an entity's quality is its name's @quality)" if k == "quality"
+                           else ""))
+            continue
+        bp[k] = e[k]
+    if bp:
+        out["bp"] = codec.config_text(bp)
+
+
 def _settings(attrs):
     """A blueprint row's game settings: ``recipe``/``ug``/``config``, and its circuit settings,
-    which the codec reads back typed (``if``, ``read``, ...; 2.1: they were dropped before)."""
-    return {k: attrs[k] for k in _SETTINGS + codec.CIRCUIT_ATTRS if k in attrs}
+    which the codec reads back typed (``if``, ``read``, ...; 2.1: they were dropped before).
+    exp10 finding 16: its raw ``cb``/``bp`` too (a blueprint the toolkit wrote carries them in tags.fkp, and
+    the codec has dropped the fields they make)."""
+    return {k: attrs[k] for k in _SETTINGS + codec.CIRCUIT_ATTRS + codec.RAW_ATTRS
+            if k in attrs}
 
 
 def _box(text):
@@ -227,13 +301,16 @@ FACING = frozenset({"train-stop", "rail-signal", "rail-chain-signal", "straight-
 
 
 
-def import_entities(path, inst, cat, box=None, notes=None, rows=None):
+def import_entities(path, inst, cat, box=None, notes=None, rows=None, dropped=None):
     """-> (entities in the Literal's own frame, frame size, frame origin in file coordinates).
     ``rows``: (rows, wires) already read (``fkcore.hand``'s check), ``path`` then only a label.
+    ``dropped`` (exp10 finding 16): gets ``(entity key, text)`` for each key of a listed entity that the
+    Literal can't carry (:func:`read_drops`).
 
     3.0 (the walker's blueprints): an entity whose centre doesn't fit its size (old blueprint
     formats put some half a tile off) is snapped to the nearest centre that fits, and ``notes``
     gets a line naming it, instead of the build stopping on a ValueError."""
+    drops = read_drops(path) if rows is None else {}
     rows, wires = read_entities(path) if rows is None else rows
     kept = list(range(len(rows)))
     if box is not None:
@@ -242,6 +319,7 @@ def import_entities(path, inst, cat, box=None, notes=None, rows=None):
                 and y0 <= math.floor(rows[k][2]) < y1]
     pos = {k: n for n, k in enumerate(kept)}
     wires = [(pos[i], ci, pos[j], cj) for i, ci, j, cj in wires if i in pos and j in pos]
+    lost = {pos[k]: texts for k, texts in drops.items() if k in pos}
     rows = [rows[k] for k in kept]
     if not rows:
         raise LiteralError(f"{path}: no entities" + (f" inside box {box}" if box else ""))
@@ -266,7 +344,9 @@ def import_entities(path, inst, cat, box=None, notes=None, rows=None):
         x1 = max(t[0] for _r, ts in tiles for t in ts) + 1
         y1 = max(t[1] for _r, ts in tiles for t in ts) + 1
     count, out = {}, []
-    for (name, x, y, d, settings), _ts in tiles:
+    for n, ((name, x, y, d, settings), _ts) in enumerate(tiles):
+        if dropped is not None:
+            dropped.extend((f"{inst}/{name}{count.get(name, 0)}", t) for t in lost.get(n, ()))
         k = count.get(name, 0)
         count[name] = k + 1
         if d is None and cat.kind(name) in FACING:

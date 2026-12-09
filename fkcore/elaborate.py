@@ -1341,11 +1341,15 @@ def _literal_entities(flat, path, params, cat, src):
         raise TemplateError(f"a Literal takes file=, box=, resource=, duty= and dnp, not "
                             f"{', '.join(extra)}")
     if "file" in params:
-        notes = []
+        notes, dropped = [], []
         try:
             ents, size, origin = literal.import_entities(literal.resolve(src, params["file"]),
-                                                         path, cat, params.get("box"), notes)
+                                                         path, cat, params.get("box"), notes,
+                                                         dropped=dropped)
             flat.checks.extend(Check("literal-snap", path, n) for n in notes)
+            # exp10 finding 16: what of a listed entity the Literal can't carry, said
+            flat.checks.extend(Check("literal-dropped", key, f"{text}: dropped")
+                               for key, text in dropped)
             if params.get("resource"):
                 # 3.0: what its drills mine (the ground's, so no blueprint says): a named drill is
                 # then a net end, as a MinerRow's is

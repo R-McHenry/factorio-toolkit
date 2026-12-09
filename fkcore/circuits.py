@@ -1063,17 +1063,26 @@ class _Layer:
                     else:
                         self.net_read[net] = p.attrs["read"]
                     continue
-            if inst is None:
-                self.check("no-match", label, f"no instance {p.target} to set at {path}")
+            machines = list(inst.machines) if inst is not None else None
+            if inst is None and "." in p.target:
+                machines = self.named_machines(p.target, scope, p.line)
+            if machines is None or (inst is None and not machines):
+                if "." in p.target:
+                    head, _dot, last = p.target.rpartition(".")
+                    self.check("no-match", label, f"{head} has no machine or named entity "
+                               f"{last} (a Literal's \"names\", a module's instance); its "
+                               f"hands are {head}.out and {head}.in")
+                else:
+                    self.check("no-match", label, f"no instance {p.target} to set at {path}")
                 continue
             keys = []
             if p.side is None:
-                keys = [k for k in inst.machines if k in self.lay.entities]
+                keys = [k for k in machines if k in self.lay.entities]
             elif p.side == "out":
-                for mk in inst.machines:
+                for mk in machines:
                     keys += [k for k, _dst in self.hops_out(mk) if k in self.lay.entities]
             else:
-                for mk in inst.machines:
+                for mk in machines:
                     keys += [k for k in self.hops_in(mk) if k in self.lay.entities]
             sink, chest = None, None
             if p.into is not None:
@@ -1088,7 +1097,7 @@ class _Layer:
                     # the product left on a belt: the hand that carries it into the named sink is
                     # further down a net this maker drives (2.0.27)
                     driven = {n for n, net in self.flat.nets.items()
-                              if any(k in inst.machines for k, _i in net.drivers)}
+                              if any(k in machines for k, _i in net.drivers)}
                     keys = [k for k, e in self.lay.entities.items()
                             if driven & set(fkpmod.net_names(e.attrs.get("net")))
                             and "inserter" in e.name
@@ -1146,6 +1155,24 @@ class _Layer:
                            + f". The hands that feed other machines wait on it too; to limit "
                            f"only the stock path write set {p.target}.out -> {stock}: {cond}")
 
+    def named_machines(self, target, scope, line):
+        """exp10 finding 16: the entity keys a dotted ``set`` target names: a Literal's
+        named entity (``am.a``, from its file's ``"names"``), or a machine or instance inside a
+        module (``shed.latch``). [] when it names none."""
+        parts = target.split(".")
+        if len(parts) == 2:
+            # a named entity that is no machine of the netlist (a combinator, a chest): its key
+            ends = getattr(self.flat, "_lit_ends", {})
+            for s in _chain(scope):
+                got = ends.get(_join(s, parts[0]), {}).get(parts[1])
+                if got is not None:
+                    return [got[0]]
+        try:
+            _node, keys = self.flat.resolve_ref(lang.Ref(parts, False, line), scope)
+        except ValueError:
+            return []
+        return list(keys)
+
     # raw settings (2.1)
     def raw(self, key, attr, value, why):
         """``cb.FIELD=VALUE`` / ``bp.FIELD=VALUE`` on entity ``key``: the field, in the game's
@@ -1159,6 +1186,7 @@ class _Layer:
         v = value.value if isinstance(value, lang.Raw) else value
         got = self.convert(name, v, f"{why}: {attr}")
         e = self.lay.entities[key]
+        _config_to_raw(e, which, name)
         have = json.loads(e.attrs.get(which) or "{}")
         if name in have and have[name] != got:
             self.check("CIRCUIT", key, f"{attr} is set twice ({why} wants "
@@ -1574,7 +1602,21 @@ def lay(flat, layout, cat, keep_out=()):
     patched = _patched_settings(out)
     out.covers.pop(POLE_OWNER, None)
     literal = {path for path, inst in flat.insts.items() if inst.kind == "Literal"}
+    # exp10 finding 16: a Literal's own settings, as its file gives them, so a `set` on it from the last
+    # build (`set am.a: cb.X=...`, `set am: cb.X=...`) is laid again from the source and not kept
+    # over: a changed one was "set twice" against the stale one, a removed one stayed
+    own, mine = {}, [a for a in ("config",) + codec.CIRCUIT_ATTRS + codec.RAW_ATTRS
+                     if a != "resource_filter"]
+    for path in literal:
+        imported = flat.insts[path].literal
+        for e in (imported[0] if imported else ()):
+            own[e.key] = {a: e.attrs[a] for a in mine if a in e.attrs}
     for e in out.entities.values():
+        if e.key in own:
+            for attr in mine:
+                e.attrs.pop(attr, None)
+            e.attrs.update(own[e.key])
+            continue
         if e.owner in literal or any(e.owner.startswith(p + "/") for p in literal):
             continue
         for attr in codec.CIRCUIT_ATTRS + codec.RAW_ATTRS:
@@ -1602,6 +1644,37 @@ def lay(flat, layout, cat, keep_out=()):
     L.leaks()
     lines = c.notes + cut_lines + L.lines + _netlist_filters(flat, out, cat)
     return out, lines + _keep_patched(out, patched), cut_checks + L.checks
+
+
+def _config_to_raw(e, which, name):
+    """exp10 finding 16: before a ``cb.``/``bp.`` setting lands on an entity whose
+    ``config`` (a Literal's own game fields) holds the same thing, move that into the raw attr: its
+    ``control_behavior`` into ``cb`` (the codec writes one control behaviour, so a Literal's own
+    and the source's ``set`` meet in it), a field ``bp.`` names into ``bp``. Fields already in the
+    raw attr stay over the config's."""
+    text = e.attrs.get("config")
+    if not isinstance(text, str):
+        return
+    try:
+        cfg = json.loads(text)
+    except ValueError:
+        return
+    if not isinstance(cfg, dict):
+        return
+    if which == "cb":
+        got = cfg.pop("control_behavior", None)
+        if not isinstance(got, dict):
+            return
+    elif name in cfg:
+        got = {name: cfg.pop(name)}
+    else:
+        return
+    have = json.loads(e.attrs.get(which) or "{}")
+    e.attrs[which] = codec.config_text(dict(got, **have))
+    if cfg:
+        e.attrs["config"] = codec.config_text(cfg)
+    else:
+        del e.attrs["config"]
 
 
 def _patched_settings(lay):

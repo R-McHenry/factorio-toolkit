@@ -988,10 +988,17 @@ class _P:
         line = self.expect("set").line
         target = self.name("an instance name").text
         side = None
-        if self.accept("."):
-            side = self.word("out or in").text
-            if side not in ("out", "in"):
-                self.err(f"set names hands NAME.out or NAME.in, got .{side}")
+        # exp10 finding 16: `set LIT.NAME: ...`, a Literal's named machine (or a module's
+        # instance, `shed.latch`); `.out` / `.in` after it still name hands
+        while self.accept("."):
+            tok = self.word("out, in or a name inside the instance")
+            if tok.text in ("out", "in"):
+                side = tok.text
+                break
+            if not _NAME.match(tok.text):
+                self.err(f"set {target}.{tok.text}: a name may not contain dashes; hands are "
+                         f"{target}.out or {target}.in", tok)
+            target += "." + tok.text
         into = None
         if self.accept("->"):
             into = self.name("the instance a hand feeds").text
