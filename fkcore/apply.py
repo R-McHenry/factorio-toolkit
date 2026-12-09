@@ -478,7 +478,7 @@ FREE_POLICY = {"plots": "keep", "sanctioned": "keep", "notify": "off"}
 
 def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None, keys=None,
           net_items=None, tag="apply", seed=True, own=None, confirm=False,
-          placements=None, over_foreign=False, hold=False) -> ApplyReport:
+          placements=None, over_foreign=False, hold=False, relay_hands=False) -> ApplyReport:
     """Paste the design inside ``area`` (default: all of ``s``, and the toolkit's own entities it
     dropped) as one named blueprint. ``free``: the surface's property (ghosts revived by Lua,
     nothing built by robots). ``own``: the record of what the applies pasted. ``placements``
@@ -731,7 +731,21 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
         # free), and laid fresh as a single ghost below: robots move the item, no script does
         # (FAIR-PLAY). Where the recipe stayed, only a hand holding an item it never takes is.
         # Output hands and a burner crafter's fuel hand stay
-        if recipe_moves:
+        # 5.0.10 (Rory 12-08): off by default. Keeping a crafter's inserters right through a
+        # recipe swap is the player's in-game job (swap the requests first, then the recipe);
+        # the paste only says which crafters it swapped. `apply --relay-hands` turns the re-lay on
+        if recipe_moves and not relay_hands:
+            swapped = sorted(k for k, old in (was_recipe or {}).items()
+                             if old and k in s.entities
+                             and s.entities[k].attrs.get("recipe") not in (None, old))
+            if swapped:
+                shown = ", ".join(f"{_local(k)} ({was_recipe[k]} -> "
+                                   f"{s.entities[k].attrs.get('recipe')})" for k in swapped[:6])
+                rep.notes.append(
+                    f"recipe swapped in place on {len(swapped)} crafters ({shown}"
+                    f"{' ...' if len(swapped) > 6 else ''}): their input hands are left as they "
+                    "stand, and a hand holding the old recipe's item waits until the game clears it")
+        if recipe_moves and relay_hands:
             rep.stale_hands = stale_hands(r, s, recipe_moves, rows, was_recipe)
             out = [(n, x, y) for _k, n, x, y, *_ in rep.stale_hands]
             if out:
@@ -817,7 +831,7 @@ def area_bill(r, rep, cat, surface, force, area):
 
 
 def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
-             placements=None, over_foreign=False, label=None, tag="paste"):
+             placements=None, over_foreign=False, label=None, tag="paste", relay_hands=False):
     """68-paste P3: ``fk paste`` on the engine. The pasted ``rows`` (``placements.paste_rows``)
     are a design of their own (``placements.paste_surface``) applied inside ``area`` like a
     build's: a diff before, one verdict a row, upgrades, turns and settings in place, foreign
@@ -834,7 +848,7 @@ def paste_at(r, surface, pid, rows, cat, area, free=False, force=None, own=None,
             or (sense.taken_row(row) and any(tile in ps.tiles for tile in _row_tiles(row, cat)))}
     rep = apply(r, ps, cat, area=area, free=free, force=force, label=label,
                 policy=FREE_POLICY, own=mine, placements=placements,
-                over_foreign=over_foreign, tag=tag)
+                over_foreign=over_foreign, tag=tag, relay_hands=relay_hands)
     out = {k: row for k, row in own.items() if k not in mine}
     out.update(rep.own if rep.own is not None else mine)
     return rep, out

@@ -1136,7 +1136,7 @@ def check_stale_hands():
             link.paste = paste
             try:
                 rep2 = applymod.apply(r, composed(STALE_V2), cat, force=f, policy=watch,
-                                      keys=["lab:rb/"], own=rep1.own)
+                                      keys=["lab:rb/"], own=rep1.own, relay_hands=True)
             finally:
                 link.paste = real
             seen["read"] = json.loads(r.lua(_STALE_READ).strip())

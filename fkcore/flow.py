@@ -2862,7 +2862,8 @@ def _placements(ctx):
 
 
 def s_apply(ctx, args):
-    o = _opts(args, scope="all", confirm=False, over_foreign=False, hold=False)
+    o = _opts(args, scope="all", confirm=False, over_foreign=False, hold=False,
+              relay_hands=False)
     if ctx.composed is None:
         return ["apply: no composed surface yet (floorplan first)"], []
     if ctx.composed.problems:
@@ -2879,7 +2880,8 @@ def s_apply(ctx, args):
                          label=f"fk build {os.path.basename(ctx.script)}",
                          seed=ctx.ground is None, own=ownmod.load(ctx.root, ctx.surface.name),
                          confirm=bool(o["confirm"]), placements=_placements(ctx),
-                         over_foreign=bool(o["over_foreign"]), hold=bool(o["hold"]))
+                         over_foreign=bool(o["over_foreign"]), hold=bool(o["hold"]),
+                         relay_hands=bool(o["relay_hands"]))
     if rep.own is not None:
         ownmod.save(ctx.root, ctx.surface.name, rep.own)
     _save_held(ctx, rep.held_carriers)

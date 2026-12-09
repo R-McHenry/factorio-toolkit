@@ -290,7 +290,11 @@ reports only. Circuits come from the source and are laid just before the floorpl
 inserters that stand. A build changes what stands in one of three ways, and `out\apply.txt` names
 each: **written in place** (settings), **upgraded** (another entity of the same fast-replace group
 on the spot: inserter tiers, assembler 1 to 3, belt tiers, chests, furnaces, poles) or **laid
-fresh**. Wires follow the design: after the paste, and again when `fk wait built` finds the robots
+fresh**. A recipe written in place leaves the crafter's inserters as they stand, and the paste
+says which crafters it swapped. An input hand can still hold the old recipe's item, so keeping it
+right is the game's job: change the requests first, and the recipe once the old ingredients are
+used. (`apply --relay-hands` makes the paste re-lay a swapped crafter's input hands; it is off by
+default and not the way to plan.) Wires follow the design: after the paste, and again when `fk wait built` finds the robots
 done, the build adds the missing red, green and copper wires and cuts the ones between your
 entities the design lacks (`wires: 3 added, 1 cut`). A copper wire the design lacks stays while
 it is the only thing joining its two poles: when the design joins them through a pole that is

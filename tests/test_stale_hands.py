@@ -227,7 +227,18 @@ class AfterTheWriteTest(unittest.TestCase):
             with self.subTest(held=held):
                 self.swap(held)
 
-    def swap(self, held):
+    def test_off_by_default_the_paste_only_says_it_swapped(self):
+        """5.0.10 (Rory 12-08): a recipe swap's hands are the player's to manage in game; the
+        re-lay is `apply --relay-hands`, off by default. The paste names the swap and lays nothing."""
+        rep, r, alone = self.run_apply("stone", relay=False)
+        self.assertEqual(rep.stale_hands, [])
+        self.assertEqual([w for w, _got in r.reads], [])          # no hand read at all
+        self.assertNotIn(("fast-inserter", 1.5, 1.5), r.ordered)
+        self.assertEqual(alone, [])
+        self.assertTrue(any("recipe swapped in place on 1 crafters (b/m/m0 (stone-furnace -> "
+                            "electronic-circuit))" in n for n in rep.notes), rep.notes)
+
+    def run_apply(self, held, relay=True):
         s0, s1 = boot("stone-furnace"), boot("electronic-circuit")
         r = RaceGame(held)
         live = test_paste.live_as_designed(s0)
@@ -248,7 +259,12 @@ class AfterTheWriteTest(unittest.TestCase):
                 mock.patch.object(link, "ghosts", ghosts), \
                 mock.patch.object(link, "FILE_WAIT", 0.2):
             rep = applymod.apply(r, s1, CAT, None, policy=test_paste.WATCH,
-                                 net_items=test_paste.NETS, own=own.rows_of(s0))
+                                 net_items=test_paste.NETS, own=own.rows_of(s0),
+                                 relay_hands=relay)
+        return rep, r, alone
+
+    def swap(self, held):
+        rep, r, alone = self.run_apply(held)
         self.assertEqual([m.key for m in rep.plan.of("settings")], ["nauvis:b/m/m0"])
         # read once, after the write
         self.assertEqual([w for w, _got in r.reads], [True])
