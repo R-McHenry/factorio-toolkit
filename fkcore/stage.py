@@ -63,7 +63,7 @@ import time
 from dataclasses import dataclass, field
 
 __all__ = ["Plan", "Stage", "StageError", "StageLayout", "main", "measure_flats", "horizon_text",
-           "build_folder", "staged", "cut", "Cut", "settings_of"]
+           "build_folder", "staged", "cut", "Cut", "settings_of", "piece_nets"]
 
 #: what a stage holds: the plan is source only (PLAN-AHEAD.md)
 SOURCE = (".fk", ".surface", ".fkb")
@@ -101,6 +101,16 @@ def settings_of(layout, keys):
     Pure; ``fkp.save(got, path, cat)`` writes it."""
     from .stagecut import settings_of as _settings_of
     return _settings_of(layout, keys)
+
+
+def piece_nets(whole, rows):
+    """5.0.22: the ``net`` records a piece of ``whole`` holding ``rows`` needs
+    (``fkcore.stagecut.piece_nets``): the nets its ``~<net>`` rows name that only rows of the
+    whole outside it carry. A script that cuts its own pieces writes them with
+    ``whole.copy(entities=..., wires=..., nets=stage.piece_nets(whole, rows))``; ``settings_of``
+    does it itself."""
+    from .stagecut import piece_nets as _piece_nets
+    return _piece_nets(whole, rows)
 
 
 def __getattr__(name):

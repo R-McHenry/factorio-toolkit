@@ -199,6 +199,10 @@ of the build script, or in `--with 'route ...'`:
   one net: a moved or new end is patched in, and when the patch can't, the route stands as it is
   and the net fails (`held (route --keep standing)` in route.txt). `--again NET` (`fk build
   --reroute NET`) lays that one anew; nets inside a module that changed are laid with it.
+  In a Python build script it is the route call's `again=`: `b.route(only="stale", ...,
+  again="cu_burn/2/c")` (`NET,NET`, an instance for every net inside it, or `all`). Every
+  build lays it anew while the argument stands, so take it out once the net is laid
+  (`out\route.txt`: `routed again: asked`).
 - `--cost belt=2,ug=8,split=5` (keys `belt`, `turn`, `ug`, `split`): the prices the router weighs
   a route by. The defaults are belt 1 a tile, turn 0.6, underground pair 6 and splitter 3. A
   dearer belt makes tunnels pay. Once a pair costs less than five belt tiles (`belt` above
@@ -621,6 +625,17 @@ Poles and roboports are not cut: lay them per stage with `robots.ports` and `pow
 the default build once, cuts three stages, lays their roboports and poles, and writes each
 stage as `out\stages\<name>.fkp` with `fkp.save` (a plain write; `write_layout` writes only the
 committed design, the last stage). Copy it into `game\` and run `fk build build-stages.py`.
+
+**Pieces (5.0.22).** A file of some rows of the layout, without the rest (a piece pasted on
+its own, a settings-only file), is cut with `stage.settings_of(layout, keys)`, where `keys` names
+instances or rows. When a branch onto a lane pair lands in the piece and the pair's trunk in
+another (`~coal|ore/rb0 net=ore`: no row of the piece carries `coal`), the cut writes a
+`net coal` line into the piece. That line says `coal` is a net of the whole the piece came from,
+so the layout check passes. A piece that is broken in itself still fails: two rows on a tile, a
+belt with three lanes, or a `~net` that the whole doesn't carry either. A script that builds its
+own piece from a layout writes the same lines with
+`layout.copy(entities=rows, wires=..., nets=stage.piece_nets(layout, rows))`; there's no need to
+carry a standing trunk row along.
 
 ## Surfaces
 

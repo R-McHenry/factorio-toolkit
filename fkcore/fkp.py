@@ -9,6 +9,7 @@
     claim <name> box <x0>,<y0> <x1>,<y1> [until <tick>] ["reason"]
     mark <actor@tick> tiles <x>,<y> ... [until <tick>]
     wire <name> red|green                               a wire net (2.0, circuits)
+    net <name>                                          a net of the whole a piece is cut from
     w <net> red|green <key>[.in|.out] <key>[.in|.out]  one circuit wire between two entities
     e <key> <prototype> <x>,<y> [<DIR>] [k=v ...]       one entity; DIR is N, NNE, NE ... NNW
 
@@ -36,6 +37,12 @@ inserter, a pipe or a pump has no lanes: ``ore+fuel`` is two nets through one in
 one target. :func:`net_names` and :func:`net_lanes` read it, :func:`pair_net` and :func:`hand_net`
 write it; a ``~<net>`` owner may name such a carrier's nets (``~ore|fuel``: the route of two nets
 that share a belt).
+
+A **piece** cut from a placed whole (5.0.22: ``stage.settings_of``, a build script's own cut) may
+hold a ``~<net>`` owner's row whose net no carrier of the piece carries: a branch onto a lane pair
+(``~coal|ore/rb0 net=ore``) whose trunk, the carrier of ``coal``, stands in another piece. A
+``net <name>`` line records such a net: the cut found a carrier of it in the whole, so the owner
+resolves against the whole, not the piece. A name no line and no carrier gives still fails.
 
 A sealed module's **port tile** is a record of its own (2.0.41, PLAN-GLOBAL phase A):
 
@@ -296,6 +303,7 @@ class Layout:
     wirenets: dict = field(default_factory=dict)  # name -> WireNet (2.0, circuits)
     wires: list = field(default_factory=list)     # [Wire], canonical
     ports: dict = field(default_factory=dict)     # "<inst>.<name>" -> PortRec (2.0.41)
+    nets: list = field(default_factory=list)      # 5.0.22: nets of the whole a piece is cut from
 
     def add(self, e: Entity):
         if e.key in self.entities:
@@ -310,7 +318,7 @@ class Layout:
                       covers=dict(self.covers), plots=dict(self.plots),
                       claims=dict(self.claims), marks=dict(self.marks),
                       entities=dict(self.entities), wirenets=dict(self.wirenets),
-                      wires=list(self.wires), ports=dict(self.ports))
+                      wires=list(self.wires), ports=dict(self.ports), nets=list(self.nets))
         fields.update(changes)
         return Layout(**fields)
 
@@ -503,6 +511,12 @@ def loads(text, path="<fkp>") -> Layout:
                 if len(t) != 3 or t[2] not in COLOURS:
                     raise FkpError(where, "wire <name> red|green")
                 _put(lay.wirenets, t[1], WireNet(t[1], t[2]), where)
+            elif head == "net":
+                if len(t) != 2:
+                    raise FkpError(where, "net <name>")
+                if t[1] in lay.nets:
+                    raise FkpError(where, f"{t[1]} given twice")
+                lay.nets.append(t[1])
             elif head == "w":
                 if len(t) != 5 or t[2] not in COLOURS:
                     raise FkpError(where, "w <net> red|green <key> <key>")
@@ -523,6 +537,7 @@ def loads(text, path="<fkp>") -> Layout:
     if lay is None:
         raise FkpError(path, "empty file: the first line must be: fkp 1 factory|surface <name>")
     lay.wires = sort_wires(lay.wires)
+    lay.nets = sorted(lay.nets, key=natural_key)
     return lay
 
 
@@ -573,6 +588,8 @@ def record_lines(lay: Layout) -> list:
         if m.until is not None:
             parts += ["until", str(m.until)]
         out.append(" ".join(parts))
+    for name in sorted(set(lay.nets), key=natural_key):
+        out.append(f"net {name}")
     for name in sorted(lay.wirenets, key=natural_key):
         out.append(f"wire {name} {lay.wirenets[name].colour}")
     for w in sort_wires(lay.wires):
@@ -619,11 +636,12 @@ def invariants(lay: Layout, cat, nets=None) -> list:
     """Every invariant the layout breaks, as text lines (empty = well-formed).
 
     ``nets`` (the factory's net names, from its source) makes ``~net`` owners strict; without it a
-    ``~net`` owner resolves when some carrier in the file carries that net.
+    ``~net`` owner resolves when some carrier in the file carries that net, or a ``net`` line
+    names it (5.0.22: a piece cut from a whole, whose carrier of that net stands outside it).
     """
     problems = []
     carried = {n for e in lay.entities.values() for n in net_names(e.net)}
-    known_nets = set(nets) if nets is not None else carried
+    known_nets = set(nets) if nets is not None else carried | set(lay.nets)
     owners = set(lay.insts) | set(lay.covers)
     taken = {}
     for key in sorted(lay.entities, key=natural_key):
