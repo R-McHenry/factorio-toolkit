@@ -152,6 +152,20 @@ net top: s -> t
                     and (int(e.x) + step[e.dir][0], int(e.y) + step[e.dir][1]) == (int(x), int(y))]
             self.assertTrue(into, (x, y, r.lines))
 
+    def test_a_seed_on_an_ends_hand_tile_names_that_end(self):
+        # exp10's item 9: a seed run straight up to the chest it feeds, its last belt on the
+        # tile the chest's inserter needs, failed naming the chain's first piece far away
+        text = """
+s = Chest<requester, item=copper-plate, rate=1> @(1, 0)
+t = Chest<provider> @(1, 9)
+net top: s -> t
+"""
+        seed = [fkp.Entity(f"~top/seed{i}", "transport-belt", 1.5, y + 0.5, 8, {})
+                for i, y in enumerate(range(3, 9))]
+        _flat, r = routed(text, seeds={"top": seed})
+        self.assertRegex(r.failed["top"], r"^through your seed: the seed's piece at 1\.5,8\.5 "
+                                          r"takes the tile the inserter into t/c0 needs")
+
     def test_a_seed_for_a_wide_net(self):
         r, line = self.seeded(WIDE, "a", lambda t: [t[len(t) // 2]])
         self.assertIn("s1.out:", line)
