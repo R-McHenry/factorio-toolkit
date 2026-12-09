@@ -5,7 +5,11 @@ lays it fresh in the same apply: robots move the item, no script does (FAIR-PLAY
 
 5.0.8 (exp10 finding 15): the hands are read after the paste has written the recipe. 5.0.2 read
 them before, and a hand that picked the old ingredient in the ticks between was never seen (3 of
-4 exp10 replays stalled). ``tools/laptop_server.py stalehands`` forces that race in a game."""
+4 exp10 replays stalled). ``tools/laptop_server.py stalehands`` forces that race in a game.
+
+5.0.9 (exp10's boot_a): a hand mid-swing toward the old ingredient picks it ticks after the write,
+so a read right after it sees an empty hand. Where the paste changes a crafter's recipe, every
+input hand is now laid fresh, whatever it holds; output hands never are."""
 import json
 import re
 import types
@@ -24,17 +28,21 @@ INGREDIENTS = {"copper-cable": {"copper-plate"}, "iron-gear-wheel": {"iron-plate
 
 def answer(crafters, body):
     """What ``lua_stale_hands`` replies, the game being {(name, x, y): (recipe now, [(inserter, x,
-    y, held)])}: crafters with the inserters that drop into them. -> (what it asked, reply)."""
+    y, held[, "out"])])}: crafters with the inserters by them, dropping into them, or picking
+    from them with "out" (an output hand: the Lua's ``drop_target == e`` passes it by).
+    -> (what it asked, reply)."""
     data = json.loads(json.loads(re.search(r'json_to_table\(("(?:[^"\\]|\\.)*")\)',
                                            body).group(1)))
     out = []
-    for i, (name, x, y, recipe, other) in enumerate(data, 1):
+    for i, (name, x, y, recipe, other, swapped) in enumerate(data, 1):
         got = crafters.get((name, x, y)) or (other and crafters.get((other, x, y)))
         if not got or got[0] != recipe:            # not written: the hand is the old recipe's
             continue
-        for ins, ix, iy, held in got[1]:
-            if held and held not in INGREDIENTS[recipe]:
-                out.append([ins, ix, iy, held, i])
+        for ins, ix, iy, held, *role in got[1]:
+            if role == ["out"]:
+                continue
+            if swapped or (held and held not in INGREDIENTS[recipe]):
+                out.append([ins, ix, iy, held or "", i])
     return data, json.dumps(out)
 
 
@@ -70,7 +78,7 @@ class StaleHandsTest(unittest.TestCase):
                       ("iron-gear-wheel", [("inserter", 2.5, 0.5, "copper-plate")])})
         got = applymod.stale_hands(g, s, [settings_move()], rows)
         self.assertEqual(got, [("f:ins", "inserter", 2.5, 0.5, "copper-plate", "f:asm",
-                                "iron-gear-wheel")])
+                                "iron-gear-wheel", False)])
         rep = applymod.ApplyReport("nauvis", "player", False, (0, 0, 5, 5), stale_hands=got)
         self.assertTrue(any("inserters held the old recipe's item" in ln for ln in rep.lines()))
 
@@ -113,7 +121,49 @@ class StaleHandsTest(unittest.TestCase):
                                                     "iron-gear-wheel", ""]])
         self.assertIn("cur and cur.name == t[4]", body)
         self.assertIn("not ins.to_be_deconstructed()", body)
-        self.assertIn("e.burner and h.prototype.fuel_value > 0", body)
+        self.assertIn("e.burner and (held == '' or h.prototype.fuel_value > 0)", body)
+        self.assertIn("ins.drop_target == e", body)          # an output hand picks, never drops
+        self.assertIn("t[6] or", body)                       # a swap names every input hand
+
+
+class SwapTest(unittest.TestCase):
+    """5.0.9: the recipe changed, so every input hand is laid fresh, whatever it holds."""
+
+    def test_a_swap_relays_the_input_hand_even_empty_and_never_the_output_hand(self):
+        s, rows = design("iron-gear-wheel")
+        rows.append({"src": "f:out", "name": "inserter", "x": 4.5, "y": 2.5})
+        for held in (None, "iron-plate", "copper-plate"):
+            g = FakeGame({("assembling-machine-1", 2.5, 2.5):
+                          ("iron-gear-wheel", [("inserter", 2.5, 0.5, held),
+                                               ("inserter", 4.5, 2.5, "iron-gear-wheel", "out")])})
+            got = applymod.stale_hands(g, s, [settings_move()], rows,
+                                       {"f:asm": "copper-cable"})
+            self.assertEqual(got, [("f:ins", "inserter", 2.5, 0.5, held or "", "f:asm",
+                                    "iron-gear-wheel", True)], held)
+        rep = applymod.ApplyReport("nauvis", "player", False, (0, 0, 5, 5), stale_hands=got)
+        lines = "\n".join(rep.lines())
+        self.assertIn("1 input inserters re-laid, the recipe changed: its input hands are laid "
+                      "fresh (ins (held copper-plate) into asm, now iron-gear-wheel)", lines)
+        self.assertNotIn("held the old recipe's item", lines)
+
+    def test_no_swap_no_relay(self):
+        # same recipe (an upgrade, or another setting): an empty or fed hand stays
+        s, rows = design("iron-gear-wheel")
+        for held in (None, "iron-plate"):
+            g = FakeGame({("assembling-machine-1", 2.5, 2.5):
+                          ("iron-gear-wheel", [("inserter", 2.5, 0.5, held)])})
+            self.assertEqual(applymod.stale_hands(g, s, [settings_move()], rows,
+                                                  {"f:asm": "iron-gear-wheel"}), [], held)
+            self.assertIs(g.asked[0][5], False)
+
+    def test_the_old_recipe_is_read_from_the_scene_before_the_paste(self):
+        up = Move("upgrade", "f:asm", "assembling-machine-2", 2.5, 2.5, "assembling-machine-1")
+        same = Move("settings", "f:b", "assembling-machine-1", 8.5, 2.5, "assembling-machine-1")
+        before = types.SimpleNamespace(live={"things": [
+            {"name": "assembling-machine-1", "x": 2.5, "y": 2.5, "recipe": "copper-cable"},
+            {"name": "assembling-machine-1", "x": 8.5, "y": 2.5}]})
+        self.assertEqual(applymod.swapped_recipes(before, [up, same]),
+                         {"f:asm": "copper-cable"})
 
 
 CAT = Catalog.load()
@@ -121,28 +171,34 @@ CAT = Catalog.load()
 
 def boot(recipe):
     """exp10's boot_a in small: a chest, its fast inserter and an assembler making ``recipe``."""
-    lay = fkp.loads("fkp 1 factory b\nsize 6x3\ne box/c0 wooden-chest 0.5,1.5\n"
+    lay = fkp.loads("fkp 1 factory b\nsize 7x3\ne box/c0 wooden-chest 0.5,1.5\n"
                     "e ~n/i0 fast-inserter 1.5,1.5 W net=n\n"
-                    f"e m/m0 assembling-machine-1 3.5,1.5 recipe={recipe}\n")
-    return compose.compose(fkp.loads("fkp 1 surface nauvis\nplot b at 0,0 rot 0 size 6x3\n"),
+                    f"e m/m0 assembling-machine-1 3.5,1.5 recipe={recipe}\n"
+                    "e ~o/o0 fast-inserter 5.5,1.5 W net=o\n"
+                    "e box/c1 wooden-chest 6.5,1.5\n")
+    return compose.compose(fkp.loads("fkp 1 surface nauvis\nplot b at 0,0 rot 0 size 7x3\n"),
                            {"b": lay}, CAT)
 
 
 class RaceGame(test_paste.FakeGame):
     """The game around one paste: before it boot_a makes stone furnaces and its hand is empty;
-    the paste writes circuits, and in the tick before the write the hand picked a stone."""
+    the paste writes circuits. ``held``: the input hand at the read right after the write (stone:
+    picked in the tick before it, 5.0.8's case; None: mid-swing, it picks the stone ticks later,
+    exp10's boot_a). The output hand holds a stone furnace throughout."""
 
-    def __init__(self):
+    def __init__(self, held):
         super().__init__()
+        self.held = held
         self.written_now = False
         self.reads = []                          # (written yet, reply) for each hands read
 
     def lua(self, body):
         if "drop_target == e" in body:
+            out_hand = ("fast-inserter", 5.5, 1.5, "stone-furnace", "out")
             crafters = {("assembling-machine-1", 3.5, 1.5):
-                        ("electronic-circuit", [("fast-inserter", 1.5, 1.5, "stone")])
+                        ("electronic-circuit", [("fast-inserter", 1.5, 1.5, self.held), out_hand])
                         if self.written_now else
-                        ("stone-furnace", [("fast-inserter", 1.5, 1.5, None)])}
+                        ("stone-furnace", [("fast-inserter", 1.5, 1.5, None), out_hand])}
             self.calls.append(body)
             got = answer(crafters, body)[1]
             self.reads.append((self.written_now, got))
@@ -151,9 +207,14 @@ class RaceGame(test_paste.FakeGame):
 
 
 class AfterTheWriteTest(unittest.TestCase):
-    def test_a_hand_empty_before_the_write_and_holding_after_is_relaid(self):
+    def test_the_swapped_crafters_input_hand_is_relaid_whatever_it_holds(self):
+        for held in ("stone", None):
+            with self.subTest(held=held):
+                self.swap(held)
+
+    def swap(self, held):
         s0, s1 = boot("stone-furnace"), boot("electronic-circuit")
-        r = RaceGame()
+        r = RaceGame(held)
         live = test_paste.live_as_designed(s0)
         snap = test_paste.snapshot_of(live)
         alone = []
@@ -174,19 +235,23 @@ class AfterTheWriteTest(unittest.TestCase):
             rep = applymod.apply(r, s1, CAT, None, policy=test_paste.WATCH,
                                  net_items=test_paste.NETS, own=own.rows_of(s0))
         self.assertEqual([m.key for m in rep.plan.of("settings")], ["nauvis:b/m/m0"])
-        # read once, after the write; the hand held stone then
+        # read once, after the write
         self.assertEqual([w for w, _got in r.reads], [True])
+        # the input hand only: the output hand carries the product
         self.assertEqual([k for k, *_ in rep.stale_hands], ["nauvis:b/~n/i0"])
-        # ordered up after the paste (robots take the stone), and laid fresh as a single ghost
+        # ordered up after the paste (robots take what it holds), and laid fresh as a single ghost
         i = r.calls.index("PASTE")
         self.assertTrue(any("order_deconstruction" in c and "fast-inserter" in c
                             for c in r.calls[i:]))
         self.assertIn(("fast-inserter", 1.5, 1.5), r.ordered)
+        self.assertNotIn(("fast-inserter", 5.5, 1.5), r.ordered)
         self.assertEqual(alone, [("fast-inserter", 1.5, 1.5)])
-        self.assertIn(("nauvis:b/~n/i0", "held stone, which b/m/m0's new recipe electronic-circuit "
-                       "never takes"), rep.fresh)
+        self.assertIn(("nauvis:b/~n/i0", "b/m/m0's recipe changed to electronic-circuit: its "
+                       "input hands are laid fresh" + (f" (held {held})" if held else "")),
+                      rep.fresh)
         lines = "\n".join(rep.lines())
-        self.assertIn("1 inserters held the old recipe's item", lines)
+        self.assertIn("1 input inserters re-laid, the recipe changed: its input hands are laid "
+                      "fresh (b/~n/i0", lines)
         self.assertIn("1 ordered out after the paste laid fresh as single ghosts", lines)
         self.assertNotIn("the paste refused", lines)
 

@@ -1066,16 +1066,17 @@ rcon.print(helpers.table_to_json(o))"""
 
 
 def check_stale_hands():
-    """5.0.8, exp10 finding 15: the race 5.0.2 left. Robots build two assemblers fed by fast
+    """5.0.9, exp10's boot_a: the hand mid-swing. Robots build two assemblers fed by fast
     inserters from empty chests (stone furnaces; gears). Then v2 is applied, writing new recipes
     in place (circuits; an upgrade to assembling-machine-2 making cable). TEST SETUP ONLY, between
-    the apply's work before the paste and the paste itself: stone and iron go into the chests
-    and the game runs until both hands hold one and wait for space (what exp10's hand did in the
-    tick before the write). A read before the paste saw empty hands; the read after the write
-    finds both, orders them up and lays them fresh: robots carry the stone and the iron to the
-    storage chest, both hands come back empty, and the circuit maker runs on iron and cable.
-    The ticks are paused from the moment both hands hold until the paste has written (test
-    setup: the hands swing, and the race has to be hit every time)."""
+    the apply's work before the paste and the paste itself: stone and iron go into the chests,
+    and the paused game is stepped a tick at a time until both hands have dropped an item into
+    their machines and swing back empty toward the chests. The paste writes there, and the game
+    stays paused until the apply is done, so every read the apply makes sees empty hands (5.0.8's
+    read after the write named none of them, and the hands picked the old item ticks later and
+    waited with it for ever). The recipe changed, so both input hands are ordered up and laid
+    fresh whatever they hold: they come back empty, and the circuit maker runs on iron and
+    cable."""
     import json
     from fkcore import apply as applymod, compose, fkp
     from fkcore.catalog import Catalog
@@ -1091,11 +1092,16 @@ def check_stale_hands():
             "s.find_entity('wooden-chest', {2.5, 2.5}).insert{name = 'stone', count = 50} "
             "s.find_entity('wooden-chest', {2.5, 6.5}).insert{name = 'iron-plate', count = 50} "
             "rcon.print('ok')")
-    # both hands holding: the ticks stop there (test setup), so the paste writes while they do
-    holding = ("local s = game.get_surface('lab') local n = 0 "
-               "for _, p in pairs({{3.5, 2.5}, {3.5, 6.5}}) do "
-               "if s.find_entity('fast-inserter', p).held_stack.valid_for_read then n = n + 1 end "
-               "end if n == 2 then game.tick_paused = true end rcon.print(n)")
+    # each hand: "held" (holding an item), "back" (empty, the hand away from the chest: it swings
+    # back for the next one), or "rest" (empty at the chest)
+    hands = ("local s = game.get_surface('lab') local o = {} "
+             "for k, p in pairs({i0 = {3.5, 2.5}, i1 = {3.5, 6.5}}) do "
+             "local i = s.find_entity('fast-inserter', p) "
+             "local a, b = i.held_stack_position, i.pickup_position "
+             "o[k] = i.held_stack.valid_for_read and 'held' or "
+             "((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 > 0.25 and 'back' or 'rest') end "
+             "rcon.print(helpers.table_to_json(o))")
+    step = "game.ticks_to_run = 1 rcon.print('ok')"
     seen = {}
     with LaptopServer("stalehands", scenario="fk-play") as srv:
         with srv.rcon() as r:
@@ -1111,26 +1117,41 @@ def check_stale_hands():
             real = link.paste
 
             def paste(*a, **k):
-                r.lua(feed)
-                t0 = time.time()
-                while r.lua(holding).strip() != "2" and time.time() - t0 < 20:
+                r.lua("game.tick_paused = true " + feed)
+                held, n = set(), 0
+                while n < 600:
+                    r.lua(step)
                     time.sleep(0.02)
+                    n += 1
+                    got = json.loads(r.lua(hands).strip())
+                    held |= {k for k, v in got.items() if v == "held"}
+                    if held == {"i0", "i1"} and set(got.values()) == {"back"}:
+                        break
+                seen["ticks"] = n
                 seen["held"] = json.loads(r.lua(_STALE_READ).strip())
-                try:
-                    got = real(*a, **k)
-                    seen["written"] = json.loads(r.lua(_STALE_READ).strip())
-                finally:
-                    r.lua("game.tick_paused = false rcon.print('ok')")
-                return got
+                seen["swing"] = got
+                out = real(*a, **k)
+                seen["written"] = json.loads(r.lua(_STALE_READ).strip())
+                return out
             link.paste = paste
             try:
                 rep2 = applymod.apply(r, composed(STALE_V2), cat, force=f, policy=watch,
                                       keys=["lab:rb/"], own=rep1.own)
             finally:
                 link.paste = real
-            print("hands at the write (test setup):", seen["held"])
+            seen["read"] = json.loads(r.lua(_STALE_READ).strip())
+            print(f"hands at the write (test setup, {seen['ticks']} ticks stepped):",
+                  seen["swing"], seen["held"])
             print("right after the paste:", seen["written"])
+            print("when the apply was done, still paused:", seen["read"])
             print("\n".join(rep2.lines()))
+            # a few ticks on: the hands reach the chests
+            for _ in range(40):
+                r.lua(step)
+                time.sleep(0.02)
+            seen["later"] = json.loads(r.lua(_STALE_READ).strip())
+            print("40 ticks after the paste:", seen["later"])
+            r.lua("game.tick_paused = false rcon.print('ok')")
             left2, secs2 = _robots_wait(r, area)
             seen["after"] = json.loads(r.lua(_STALE_READ).strip())
             print(f"robots did v2: {left2} left after {secs2:.0f} game s;", seen["after"])
@@ -1145,17 +1166,16 @@ def check_stale_hands():
             print("with iron and cable:", seen["runs"])
     relaid = sorted(k.split("/")[-1] for k, *_ in rep2.stale_hands)
     made = int(seen["runs"]["m0"].split("made=")[1]) - int(seen["after"]["m0"].split("made=")[1])
-    stone, iron = (int(w) for w in seen["after"]["stored"].split()[::2])
-    ok = (left1 == 0 and left2 == 0 and seen["held"]["i0"] == "stone"
-          and seen["held"]["i1"] == "iron-plate"
+    ok = (left1 == 0 and left2 == 0 and seen["swing"] == {"i0": "back", "i1": "back"}
+          and seen["written"]["i0"] == "empty" and seen["written"]["i1"] == "empty"
           and seen["written"]["m0"].startswith("assembling-machine-1 electronic-circuit")
           and " copper-cable " in seen["written"]["m1"]
           and relaid == ["i0", "i1"]
-          and any("inserters held the old recipe's item" in ln for ln in rep2.lines())
+          and any("input inserters re-laid, the recipe changed" in ln for ln in rep2.lines())
           and seen["after"]["i0"] == "empty" and seen["after"]["i1"] == "empty"
           and seen["after"]["m1"].startswith("assembling-machine-2 copper-cable")
-          and stone >= 1 and iron >= 1 and made >= 1)
-    print("hands holding the old recipe's item after the write re-laid:",
+          and made >= 1)
+    print("input hands of a swapped recipe, empty mid-swing at the paste, re-laid:",
           "OK" if ok else "NOT as designed")
     return 0 if ok else 1
 
