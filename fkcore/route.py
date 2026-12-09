@@ -2773,6 +2773,33 @@ def _judge(flat, lay, cat, mine, js):
         tiles = set(g.nodes[node[0]].tiles) if node[0] in g.nodes else set()
         out[blame] = ("its route would put items on another net's lane: "
                       + lanesmod.foreign_text(n, end, role, node, extra), tiles)
+    # pair-join: a lane pair whose route took a one-item in-port's item on the pair's lane
+    # alone (``NetJob.port_lanes``: its other net shares the belt from the port on) holds only
+    # where the item comes in on that lane; the trace of the layout says whether it does. The
+    # net that feeds the port is at fault where it does not (laid again, asked that lane)
+    pl = [n for n in mine if getattr(js[n], "port_lanes", False)] + \
+        [n for n in js if getattr(js[n], "port_lanes", False) and n not in mine]
+    if pl:
+        lg, have = lanesmod.traced(seen, cat, flat, _ports(flat))
+        feeders = {id(p): n for n in mine for p in (getattr(js[n], "goal_lane_soft", None)
+                                                     or {}).values() if p is not None}
+        for name in pl:
+            j = js[name]
+            for part in (j.parts or ())[:2]:
+                for (t, h), ln in sorted((getattr(part, "start_lane", None) or {}).items()):
+                    other = "R" if ln == "L" else "L"
+                    back = (int(t[0]) - _DX[h], int(t[1]) - _DY[h])
+                    k = lg.graph.at.get(back) or lg.graph.at.get((int(t[0]), int(t[1])))
+                    wrong = set(have.get((k, other), ())) & set(part.items) if k else set()
+                    if not wrong:
+                        continue
+                    blame = feeders.get(id(j), name if name in mine else None)
+                    if blame is None or blame in out:
+                        continue
+                    out[blame] = (f"its route would put items on another net's lane: the port "
+                                  f"into {part.net} at {back[0]},{back[1]} takes "
+                                  f"{', '.join(sorted(wrong))} on its {('left', 'right')[ln == 'L']} "
+                                  f"lane too, which {name} keeps for its other net", set())
     line = {name: [] for name in mine if js[name].straight == STRAIGHT_NET and name not in out}
     if line:
         for e in lay.entities.values():

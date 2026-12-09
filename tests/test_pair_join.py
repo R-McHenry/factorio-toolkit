@@ -229,6 +229,18 @@ class InPortTest(unittest.TestCase):
         belts = [e for e in pieces(r, "h/gears|h/plates") if "inserter" not in e.name]
         self.assertEqual({(e.x, e.dir) for e in belts}, {(1.5, 0)})
 
+    def test_an_open_port_gives_no_lane(self):
+        # the head alone: nothing of the build feeds its port (a stand-in or a test does), so
+        # nothing is assumed of the lanes its item comes in on (the corpus's yelchain)
+        from fkcore import lanes
+        f = lang.parse(HEAD, "t.fk")
+        flat = elaborate(f, dict(f.modules), CAT, "t")
+        self.assertEqual(lanes.shared_port_lane(flat, "h/p_in"), "R")
+        alone = HEAD.split("src =")[0] + "h = Head @(0, 0)\n"
+        f = lang.parse(alone, "t.fk")
+        flat = elaborate(f, dict(f.modules), CAT, "t")
+        self.assertIsNone(lanes.shared_port_lane(flat, "h/p_in"))
+
 
 if __name__ == "__main__":
     unittest.main()
