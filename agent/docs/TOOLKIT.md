@@ -754,7 +754,7 @@ A second game of your own map on this machine: same seed, same first tick, yours
 about 20 times real time, never the live game. `fk sim fetch [--live now]` (your map as it stood
 after the kickoff, or now), `start [NAME] | stop | status`, `kickoff`, `speed 100`, `run 3600 |
 run 90s | until 1h5m`, `save NAME | load NAME | saves`, `place FILE @X,Y` (built at once and free; a `.fkp`, a
-blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [on SURFACE] [over]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it; `on SURFACE` pastes on another surface than nauvis, `place` too, see "A space platform" below), `remove
+blueprint string or `{"bp": ...}`), `paste FILE @X,Y [as NAME] [on SURFACE] [over | settings-only]` (ghosts for the robots; `over` also pastes over what another placement has on the tiles, where a row is held without it; `settings-only` writes only settings on what stands, see "Settings-only pastes" below; `on SURFACE` pastes on another surface than nauvis, `place` too, see "A space platform" below), `remove
 AREA | decon AREA`, `play plan.sim` (a file of actions), `game CMD ARGS...` (any game command on the planner: `fk sim
 game tech oil-processing`, `fk sim game lab mall`, `fk sim game lab mall --measure 60`, `fk sim
 game lua --file q.lua`, and `alone`, `standin`, `measure`, `research`, `recipes`, `stock`, `look`,
@@ -795,6 +795,27 @@ what its unbuilt rows need that the network holds) and `fired:NAME`; each takes 
 `>=`. A trigger's line says what the game read: `sim: on b fires: cbots_idle>=1 and
 total:iron-plate>=1; cbots_idle 50, iron-plate 57947 made in all`, and the play ends with which
 triggers never fired.
+**Settings-only pastes (5.0.13): switches as triggers.** A cumulative stage paste can't fire out of
+order: an earlier stage's file pasted after a later one orders the later rows out. A switch that
+only changes makers' recipes, requests and caps (a boot maker from red to green science once
+logistic science is researched) can be a trigger of its own instead, behind no stage's gates:
+`on g1 when researched:logistic-science-pack do paste st/g1.fkp @0,0 as base settings-only`
+(`fk sim paste FILE @X,Y as base settings-only` too). For each row of the file whose entity (or
+its ghost) stands on the row's position under the row's name, facing its way, pasted by `base`,
+it writes what a paste writes in place: the recipe, requests and their limit, the logistic and
+`if` conditions, filters and `cb.`/`bp.` settings; the file's circuit wires between rows that
+stand are added where missing (none cut, no copper). It places no ghost, orders nothing out,
+re-lays, upgrades or turns nothing, and leaves rows of other placements and of `base` that the
+file lacks alone. One line says what it did: `sim: paste g1.fkp as base settings-only: 3 settings
+written (boot2/m0 recipe automation-science-pack -> logistic-science-pack, ...), 1 rows not
+standing (skipped: boot3/m0)`; a row that does not stand is named, never placed. `base`'s records
+keep every row (the written ones with their new settings), so the next cumulative paste of `base`
+diffs against what stands; that stage's file should carry the switch too, or it writes the old
+settings back. The file is any `.fkp` holding just those rows at their places in the base's own
+keys, the full rows as the stage file has them; in a build script `stage.settings_of(layout,
+["boot2.m0", "boot2.rq"])` cuts them (and the wires between them) out of a layout, for
+`fkp.save(got, path, b.cat)`. As with any recipe swap in place, the makers' input hands are left
+as they stand.
 A step pasted on the unfinished step before it competes with it for the same robots and stock, and
 robots do not build the oldest ghosts first; a `when` on the ghost count pastes it when the last
 one is down, whatever minute that turns out to be. Game time is ticks (60 a second) or carries

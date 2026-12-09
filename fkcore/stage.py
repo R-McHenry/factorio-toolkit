@@ -63,7 +63,7 @@ import time
 from dataclasses import dataclass, field
 
 __all__ = ["Plan", "Stage", "StageError", "StageLayout", "main", "measure_flats", "horizon_text",
-           "build_folder", "staged", "cut", "Cut"]
+           "build_folder", "staged", "cut", "Cut", "settings_of"]
 
 #: what a stage holds: the plan is source only (PLAN-AHEAD.md)
 SOURCE = (".fk", ".surface", ".fkb")
@@ -93,6 +93,14 @@ def cut(layout, flat, cat, *, without=(), only=(), cells=None):
     ``stagecut.Cut`` (.layout, .left_out, .starved, .trees, .bill, .counts)."""
     from .stagecut import cut as _cut
     return _cut(layout, flat, cat, without=without, only=only, cells=cells)
+
+
+def settings_of(layout, keys):
+    """5.0.13: the rows of ``layout`` under ``keys`` (``boot2.m0`` or ``boot2/m0``) and the wires
+    between them, as a new Layout: a settings-only paste's file (``fkcore.stagecut.settings_of``).
+    Pure; ``fkp.save(got, path, cat)`` writes it."""
+    from .stagecut import settings_of as _settings_of
+    return _settings_of(layout, keys)
 
 
 def __getattr__(name):

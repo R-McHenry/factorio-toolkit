@@ -279,9 +279,11 @@ def _fmt(v):
     return str(int(v)) if v.is_integer() else repr(v)
 
 
-def run(r, s, cat, area, poles=None, tag="wires"):
+def run(r, s, cat, area, poles=None, tag="wires", cut=True):
     """The wire pass over ``area``: -> ``Pass``. ``poles``: (the whole design's codec rows, their
-    copper wires), ``apply.design_poles(s, cat)``, worked out when not given."""
+    copper wires), ``apply.design_poles(s, cat)``, worked out when not given. ``cut=False``
+    (5.0.13, a settings-only paste): the adds only, nothing cut."""
+    do_cut = cut
     rep = Pass()
     if area is None:
         return rep
@@ -298,7 +300,7 @@ def run(r, s, cat, area, poles=None, tag="wires"):
         mine = {w for w in want if _inside(w[0], area) or _inside(w[1], area)}
         rep.want, rep.had = len(mine), len(mine & have)
         # a wire with a ghost end is never cut, and never stands for a path of built wires
-        cut = [w for w in cut if w not in ghostly]
+        cut = [w for w in cut if w not in ghostly] if do_cut else []
         have = have - ghostly
 
         def send(ops):
