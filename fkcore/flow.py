@@ -600,6 +600,11 @@ def _seed(ctx, factory, net, texts, said, flat=None):
     # it when the last build had laid it and kept it when not (exp10 finding 20: two fresh
     # builds alternated between dh_cd through its seed and dh_cd routed past it)
     if design.seeded_with(rec, ents, label=net) and not getattr(ctx, "fresh", False):
+        if rec.get("status") == "unrouted":
+            # exp10, 12-09: "its seed stands" read as laid while the net stood on its old route
+            return (f"{factory} net {net}: its seed ({len(ents)} pieces){pair} did not route on "
+                    "the last build, and the route step tries it again: "
+                    f"{rec.get('why') or 'no reason recorded'}")
         return f"{factory} net {net}: its seed stands ({len(ents)} pieces){pair}"
     design.seed(ctx.out, factory, key, ents, label=net)
     return (f"{factory} net {net}: seeded with {len(ents)} pieces{pair}; the route step lays "
@@ -1562,6 +1567,15 @@ def s_route(ctx, args):
             if net in seeds and rec["status"] == "seeded":
                 pinned.pop(net, None)
                 again[net] = "seeded by you (fk seed)"
+            elif net in seeds and rec["status"] == "unrouted" and net in pinned:
+                # exp10, 12-09: a seed the last route step could not lay through. What the
+                # committed .fkp has of the net is the route that stood before it (route --failed
+                # keep), never one through the seed; kept as pinned, with the seed passed as its
+                # own (kept_seeds), the next build said "its seed stands" and laid the old route
+                # with nothing else said. It is tried again, and fails again saying why
+                pinned.pop(net, None)
+                again[net] = "seeded by you (fk seed); the last build could not lay it through " \
+                    "the seed"
         if o["again"]:
             asked, unknown = _asked(flat, str(o["again"]))
             for net in sorted(asked):
@@ -1725,8 +1739,11 @@ def s_route(ctx, args):
         standing = {}
         if o["failed"] == "keep":
             r.layout, standing = _keep_failed(ctx, r, old)
-            lines += [f"  standing  {n}: unrouted; its last route ({k} carriers) stands until it "
-                      f"routes (route --failed keep)" for n, k in sorted(standing.items())]
+            lines += [f"  standing  {n}: unrouted"
+                      + (" through your seed" if seeds.get(n) else "")
+                      + f"; its last route ({k} carriers) stands until it routes (route --failed "
+                      "keep)" + ("; your seed's pieces are not in it" if seeds.get(n) else "")
+                      for n, k in sorted(standing.items())]
         rose = ask_rose(r, recs)
         # 5.0.1 (Rory 12-08: "put nets where they go"): a toolkit route kept from an earlier
         # build whose ends' lanes carry an item not of their net (the lane trace, never the
@@ -2063,8 +2080,18 @@ def _reused_line(ctx, factory, r, through, comp, from_last, held, stood, seeded,
         parts.append(f"{len(held)} held by you")
     if stood:
         parts.append(f"{len(stood)} outside route --area")
-    if seeded:
-        parts.append(f"{len(seeded)} through your seed")
+    # exp10, 12-09: a seed the route could not lay is no route through it. The line said
+    # "1 through your seed; 1 failed with the last route standing" for the one net, and the
+    # world came out as before with the seed in none of it
+    laid = {n for n in seeded if n not in r.failed}
+    if laid:
+        parts.append(f"{len(laid)} through your seed")
+    if seeded - laid:
+        missed = sorted(seeded - laid)
+        parts.append(f"{len(missed)} seed{'s' if len(missed) != 1 else ''} not laid ("
+                     f"{', '.join(missed[:4])}{' ...' if len(missed) > 4 else ''}: "
+                     + ("the last route stands without it" if set(missed) & set(standing)
+                        else "unrouted") + "; FAILED below says why)")
     if standing:
         parts.append(f"{len(standing)} failed with the last route standing (--failed keep)")
     if not parts:
