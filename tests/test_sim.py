@@ -1367,6 +1367,124 @@ class TriggerTest(unittest.TestCase):
             self.assertNotIn(word, lua)
 
 
+class FreeStockTest(unittest.TestCase):
+    """exp10 (12-09): ``free:ITEM>=N``, the network's stock less what the surface's ghosts and
+    item-request proxies owe, and claims within one look (two pieces fired at tick 0 on the
+    same 3 assemblers, which the boot's ghosts were about to take)."""
+
+    BASE = 1879200
+    AM = "assembling-machine-1"
+
+    def setUp(self):
+        import shutil
+        self.run = tempfile.mkdtemp(prefix="fksim-free-")
+        self.addCleanup(shutil.rmtree, self.run, True)
+        for n in ("a", "b"):
+            with open(os.path.join(self.run, f"{n}.bp"), "w") as fh:
+                fh.write(n)
+
+    def sim(self):
+        base, am = self.BASE, self.AM
+
+        class Game(FakeSim):
+            """No assemblers until 30 s in, then 3, and 6 from 90 s; each paste places 3
+            assembler ghosts that stay unbuilt (they owe 3)."""
+            reads = 0
+            ghosts = 0
+
+            def paste(self, path, at, cat, name=None):
+                self.ghosts += 3
+                return super().paste(path, at, cat, name)
+
+            def when_state(self, tests):
+                self.reads += 1
+                dt = self.t - base
+                stock = 0 if dt < 1800 else 3 if dt < 5400 else 6
+                return {"tick": self.t, "ghosts": self.ghosts, "stock": {am: stock}, "tech": {},
+                        "free": {am: {"stock": stock, "owed": self.ghosts}}}
+        return Game(self.run)
+
+    def test_the_words(self):
+        t = sim._test_word("free:assembling-machine-1>=3")
+        self.assertEqual(t, ("free", self.AM, ">=", 3))
+        self.assertEqual(sim._leaf_text(t), "free:assembling-machine-1>=3")
+        for w in ("free:<3", "free:X>=3", "free:inserter"):
+            with self.assertRaises(sim.SimError):
+                sim._test_word(w)
+        (_i, _v, a), = sim.play_lines(f"on h when fired:b and free:{self.AM}>3 do paste a.bp @0,0")
+        self.assertEqual(a[2], ("and", [("leaf", ("fired", "b")),
+                                        ("leaf", ("free", self.AM, ">", 3))]))
+        self.assertEqual(sim.play_lines("when free:inserter<=0 by +1m")[0][2][0],
+                         [("free", "inserter", "<=", 0)])
+
+    def test_free_is_stock_less_owed(self):
+        state = {"free": {self.AM: {"stock": 3, "owed": 2}}, "stock": {self.AM: 3}}
+        self.assertEqual(sim._leaf(("free", self.AM, ">=", 1), state),
+                         (True, "free:assembling-machine-1 1 (stock 3, owed 2)"))
+        self.assertEqual(sim._leaf(("free", self.AM, ">=", 2), state)[0], False)
+        # owed above stock: free below 0, and the plain test still reads the stock
+        state = {"free": {self.AM: {"stock": 3, "owed": 5}}, "stock": {self.AM: 3}}
+        self.assertEqual(sim._leaf(("free", self.AM, "<", 0), state),
+                         (True, "free:assembling-machine-1 -2 (stock 3, owed 5)"))
+        self.assertEqual(sim._leaf(("stock", self.AM, ">=", 3), state),
+                         (True, "assembling-machine-1 3"))
+        with self.assertRaises(sim.SimError) as cm:
+            sim._leaf(("free", "zz", ">=", 1), {"free": {"zz": False}})
+        self.assertIn("the game has no item zz", str(cm.exception))
+
+    def test_the_lua_counts_ghosts_and_proxies(self):
+        lua = link.lua_when("nauvis", "player", free=[self.AM])
+        for word in ("type = 'entity-ghost', force = f", "type = 'tile-ghost', force = f",
+                     "type = 'item-request-proxy', force = f", "items_to_place_this",
+                     "g.insert_plan", "p.insert_plan", "in_inventory", "grid_count",
+                     "assembling-machine-1"):
+            self.assertIn(word, lua)
+        for word in ("create_entity", "insert(", "destroy", ".enabled =", "set_stack",
+                     "insert_plan ="):
+            self.assertNotIn(word, lua)
+
+    def test_the_first_claims_and_the_second_waits(self):
+        s = self.sim()
+        got = sim.play(s, f"from tl-x\non one when free:{self.AM}>=3 do paste a.bp @0,0 as a\n"
+                          f"on two when free:{self.AM}>=3 do paste b.bp @0,0 as b\nrun 2m\n",
+                       None, self.run)
+        fires = [ln for ln in got if " fires" in ln]
+        self.assertEqual(len(fires), 2, got)
+        # both hold at 30 s on one read; one fires and the game is read again for two
+        self.assertIn("on one fires", fires[0])
+        self.assertIn("8h42m30s", fires[0])
+        self.assertIn("free:assembling-machine-1 3 (stock 3, owed 0)", fires[0])
+        waits = [ln for ln in got if " waits on free stock" in ln]
+        self.assertEqual(len(waits), 1, waits)       # said once, not at every look
+        self.assertIn("on two waits", waits[0])
+        self.assertIn("8h42m30s", waits[0])
+        self.assertIn("free:assembling-machine-1 0 (stock 3, owed 3); "
+                      "fired before it at this tick: one", waits[0])
+        # two waits for more: it fires at 90 s, once 6 stand against the 3 one's ghosts owe
+        self.assertIn("on two fires", fires[1])
+        self.assertIn("8h43m30s", fires[1])
+        self.assertIn("free:assembling-machine-1 3 (stock 6, owed 3)", fires[1])
+        self.assertEqual([c for c in s.calls if c[0] == "paste"], [("paste", "a"), ("paste", "b")])
+
+    def test_one_read_a_look_without_a_claim(self):
+        s = self.sim()
+        sim.play(s, f"from tl-x\non one when {self.AM}>=3 do save x\n"
+                    f"on two when free:{self.AM}>=9 do save y\nrun 20s\n", None, self.run)
+        # arming reads once each, then a look at 10 s and 20 s; nothing fired, nothing read twice
+        self.assertEqual(s.reads, 4)
+
+    def test_plain_stock_is_unchanged(self):
+        s = self.sim()
+        got = sim.play(s, f"from tl-x\non one when {self.AM}>=3 do paste a.bp @0,0 as a\n"
+                          f"on two when {self.AM}>=3 do paste b.bp @0,0 as b\nrun 1m\n",
+                       None, self.run)
+        fires = [ln for ln in got if " fires" in ln]
+        self.assertEqual(len(fires), 2)
+        for ln in fires:
+            self.assertIn("8h42m30s", ln)
+            self.assertIn("assembling-machine-1 3", ln)
+
+
 class StockForDesignTest(unittest.TestCase):
     """5.0.1 (exp10): fk sim start reads what the planner holds into the game folder's out/, for
     its builds' --hand any and --pole any, where no read is there; a read that is there stands."""
