@@ -451,6 +451,7 @@ class Module:
     bundles: list = field(default_factory=list)    # [Bundle]: nets routed as one ribbon (2.1)
     sets: list = field(default_factory=list)       # [Props]: properties on named objects (2.0.27)
     ports: list = field(default_factory=list)      # [Port]: the module's interface (2.0.28)
+    wire_ports: list = field(default_factory=list)  # [WirePort]: circuit ports on its edge (5.1)
     size: tuple | None = None                      # (W, H) of its frame as written, or None
     #: 41-hull (PLAN-ORGANIC H2): `shape (x,y) (x,y) ...`, the frame as a closed polygon in tiles
     #: about the module's origin; ``size`` is then its bounding box from the origin
@@ -496,6 +497,19 @@ class Port:
     @property
     def all_items(self):
         return list(self.items) + list(self.right or ())
+
+
+@dataclass
+class WirePort:
+    """``port NAME : wire red|green @SIDE[POS]`` (5.1 wire ports, exp10 finding 19): a circuit
+    connection point on a sealed module's edge. Inside the module it is a wire named NAME (``when
+    NAME.S < N``, ``wire NAME red: a -> b``); from the parent it is ``inst.NAME``, an end of any
+    wire of the same colour, and the two are one network."""
+    name: str
+    colour: str          # "red" | "green"
+    side: str            # "n" | "e" | "s" | "w"
+    pos: int | None
+    line: int
 
 
 @dataclass
@@ -669,8 +683,8 @@ class _P:
                 body.size = (w, h)
             else:
                 self.stmt(body)
-        if body.ports:
-            p = body.ports[0]
+        if body.ports or body.wire_ports:
+            p = (body.ports or body.wire_ports)[0]
             raise FkSyntaxError(self.path, p.line,
                                 f"port {p.name}: a port is a module's interface; declare it inside "
                                 "`module NAME { ... }`")
@@ -821,9 +835,12 @@ class _P:
         line = self.expect("port").line
         name = self.name("port name").text
         self.expect(":")
-        direction = self.word("in, out or inout").text
+        direction = self.word("in, out, inout or wire").text
+        if direction == "wire":
+            return self.wire_port(name, line)
         if direction not in ("in", "out", "inout"):
-            self.err(f"a port carries items in, out or inout, got {direction!r}")
+            self.err(f"a port carries items in, out or inout, or is a circuit wire (port {name} : "
+                     f"wire red @n4), got {direction!r}")
         left = [self.pword("item")]
         while self.accept(","):
             left.append(self.pword("item"))
@@ -855,6 +872,19 @@ class _P:
                 self.err(f"port {name} rate={rate:g}: a port's rate is above zero", at)
         return Port(name, direction, left, text[0], int(rest) if rest else None, line, lane, right,
                     rate)
+
+    def wire_port(self, name, line):
+        """The rest of ``port NAME : wire red|green @SIDE[POS]`` (5.1)."""
+        colour = self.word("red or green").text
+        if colour not in _COLOURS:
+            self.err(f"port {name}: a wire port is red or green, got {colour!r}")
+        self.expect("@")
+        tok = self.word("a side: n, e, s or w, with a tile along it like w4")
+        text, rest = tok.text, tok.text[1:]
+        if text[0] not in "nesw" or (rest and not rest.isdigit()):
+            self.err(f"{text}: a wire port's side is n, e, s or w, with its tile along that edge "
+                     "like n12 (a wire has no lanes)", tok)
+        return WirePort(name, colour, text[0], int(rest) if rest else None, line)
 
     def stack_pairs(self):
         """``stack NEAR -> FAR[, NEAR -> FAR ...]`` (2.0.48, Rory 2026-10-26): the module is a cell
@@ -907,7 +937,8 @@ class _P:
         elif tok.text == "set" and self.peek(1).kind == "word":
             mod.sets.append(self.props())
         elif tok.text == "port" and self.peek(1).kind == "word":
-            mod.ports.append(self.port())
+            p = self.port()
+            (mod.wire_ports if isinstance(p, WirePort) else mod.ports).append(p)
         elif tok.text == "stack" and self.peek(1).kind == "word" and self.peek(2).text == "->":
             mod.stacks += self.stack_pairs()
         elif tok.text == "dnp" and self.peek(1).kind == "word":

@@ -232,6 +232,20 @@ class PortInst:
 
 
 @dataclass
+class WirePortInst:
+    """5.1: a wire port of one instance: ``port NAME : wire red @n12`` in module ``module``."""
+    key: str
+    name: str
+    colour: str
+    side: str
+    pos: int | None
+    scope: str                  # the instance path
+    module: str
+    line: int
+    src: str
+
+
+@dataclass
 class Flat:
     name: str
     path: str
@@ -248,6 +262,8 @@ class Flat:
     pairs: dict = field(default_factory=dict)       # "A|B" -> (A, B): two nets on one belt
     lane_of: dict = field(default_factory=dict)     # net -> its pair's "A|B"
     ports: dict = field(default_factory=dict)       # "<instance>/<port>" -> PortInst (2.0.28)
+    #: 5.1: "<instance>/<port>" -> WirePortInst, a sealed module's circuit ports
+    wire_ports: dict = field(default_factory=dict)
     port_tiles: dict = field(default_factory=dict)  # port key -> (x, y, out, lane) in its frame
                                                     # (recorded, or chosen at layout; 2.0.41)
     port_records: dict = field(default_factory=dict)  # port key -> fkp.PortRec (the committed .fkp)
@@ -854,6 +870,17 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
                                      False, None, False, 1.0,
                                      {"port": p.dir, "items": items,
                                       "port_name": p.name, "module": mod.name, "lane": p.lane})
+    # 5.1 (exp10 finding 19): wire ports, a sealed module's circuit connection points
+    for p in getattr(mod, "wire_ports", ()):
+        if prefix == "":
+            raise ElabError(src, p.line, f"port {p.name}: a port is a module's interface; declare "
+                                        "it inside `module NAME { ... }`")
+        key = _join(prefix, p.name)
+        if key in flat.ports or key in flat.wire_ports:
+            raise ElabError(src, p.line, f"port {p.name} is defined twice")
+        ports[p.name] = key
+        flat.wire_ports[key] = WirePortInst(key, p.name, p.colour, p.side, p.pos, prefix,
+                                            mod.name, p.line, src)
     # 2.0.40 (Rory, 2026-10-26): ``size`` seals a module, ports or none, so a block (a plot) that
     # connects to nothing keeps its frame; with no ports only robots reach it
     if prefix and (ports or getattr(mod, "size", None) is not None):
@@ -1419,7 +1446,9 @@ def _port_items(p):
 
 def _ports_text(flat, node):
     ports = [p for p in flat.ports.values() if p.scope == node.path]
-    return "; ".join(f"{p.name} ({p.dir} {_port_items(p)})" for p in ports) or "none"
+    wires = [p for p in flat.wire_ports.values() if p.scope == node.path]
+    return "; ".join([f"{p.name} ({p.dir} {_port_items(p)})" for p in ports]
+                     + [f"{p.name} (wire {p.colour})" for p in wires]) or "none"
 
 
 def _sealed_msg(flat, node, ref, items, side):
@@ -1430,7 +1459,10 @@ def _sealed_msg(flat, node, ref, items, side):
     example = f"{node.path}.{ports[0].name}" if ports else f"{node.path}.port"
     return (f"{ref}: {node.path} is a sealed module ({node.kind}), and its ports are "
             f"{_ports_text(flat, node)}. Name a port (e.g. {example}), or add one to module "
-            f"{node.kind}: `port NAME : {want} {item} @SIDE`, and give it a net inside")
+            f"{node.kind}: `port NAME : {want} {item} @SIDE`, and give it a net inside; for a "
+            f"circuit wire, a wire port: `port NAME : wire red @SIDE` in module {node.kind}, "
+            f"`when NAME.SIGNAL < N` on the machines inside, and `wire W red: SOURCE -> "
+            f"{node.path.replace('/', '.')}.NAME` here")
 
 
 def _sealed_ref(flat, node, ref, used, items, side, src):
@@ -1452,6 +1484,12 @@ def _sealed_ref(flat, node, ref, used, items, side, src):
         return None, keys
     if not ref.star:
         key = _join(node.path, left[0])
+        if key in flat.wire_ports:
+            raise ElabError(src, ref.line,
+                            f"{ref}: {key.replace('/', '.')} is a wire port of module "
+                            f"{node.kind}: it carries signals, not items, so only a wire names "
+                            f"it (wire W {flat.wire_ports[key].colour}: SOURCE -> "
+                            f"{key.replace('/', '.')})")
         if key in flat.ports:
             if len(left) > 1:
                 raise ElabError(src, ref.line,

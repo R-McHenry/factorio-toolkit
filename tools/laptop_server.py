@@ -45,6 +45,10 @@ Checks it can run on its own (each starts a server, checks, stops it):
                                             fk sim paste pastes a .fkp: robots build the
                                             combinators and chests wired, one end standing
                                             before the paste; before the fix, none wired
+    python tools/laptop_server.py wireports
+                                            5.1: a sealed module's hand gated by its wire port,
+                                            a constant outside on the port's wire; robots build
+                                            it, the hand moves below N and stops above
     python tools/laptop_server.py capital SAVE.zip
                                             2.0.69: the working capital on a played map, two
                                             reads 30 game seconds apart
@@ -1152,6 +1156,114 @@ def check_ghost_wires():
           and rep_again.wires.had + rep_again.wires.added == 3
           and rep_again.wires.ghosts == 0 and counts(again) == wired)
     print("wires come with the build:", "OK" if ok else "NOT as designed")
+    return 0 if ok else 1
+
+
+#: 5.1 wire ports (exp10 finding 19): a sealed module whose chest-to-chest hand is gated by
+#: its wire port; the constant outside drives the port's wire from 12 tiles off
+WIRE_PORT = """
+module Gate size 8x5 {
+  port ctl : wire red @e2
+  src = Chest<requester, item=iron-plate, rate=1/s> @(1, 2)
+  dst = Chest<plain> @(3, 2)
+  net feed items iron-plate: src -> dst  when ctl.signal-A < 5
+}
+g = Gate @(0, 0)
+k = Constant<signals="signal-A=1"> @(17, 2)
+wire W red: k -> g.ctl
+"""
+_WP_READ = """
+local s = game.get_surface('lab')
+local function one(name) return s.find_entities_filtered{area = AREA, name = name}[1] end
+local ins, k = one('fast-inserter'), one('constant-combinator')
+local src, dst = s.find_entity('requester-chest', SRC), s.find_entity('iron-chest', DST)
+local o = {src = src and src.get_item_count('iron-plate'), dst = dst and dst.get_item_count('iron-plate')}
+if ins then
+  o.ins_red = ins.get_wire_connector(defines.wire_connector_id.circuit_red, true).connection_count
+  o.ins_sees = ins.get_signal({type = 'virtual', name = 'signal-A'}, defines.wire_connector_id.circuit_red)
+  local c = ins.get_control_behavior()
+  o.ins_cond = c and c.circuit_enable_disable and (c.circuit_condition.first_signal.name ..
+    c.circuit_condition.comparator .. c.circuit_condition.constant) or 'none'
+end
+o.poles = #s.find_entities_filtered{area = AREA, name = 'medium-electric-pole'}
+o.k = k and k.get_control_behavior().get_section(1).get_slot(1).min
+rcon.print(helpers.table_to_json(o))"""
+
+
+def check_wire_ports(ticks=300):
+    """5.1 wire ports with robots: ``WIRE_PORT`` laid by the toolkit (expand, route, circuits:
+    the gate's ``if=`` on the inner hand, the wire through a pole on the port's tile and a hop
+    pole to the constant), pasted as ``fk sim paste`` pastes a .fkp, built by robots. Then 20
+    plates go in the source chest each step (test setup) and the game runs 300 ticks with the
+    constant set (test setup, as an outside count rising and falling) to 10, 1, 10, 1: at 10 the
+    hand stands, at 1 (< 5) it moves plates."""
+    import json
+    import tempfile
+    from fkcore import apply as applymod, circuits, elaborate, expand, fkp, lang, route
+    from fkcore.catalog import Catalog
+    from fkcore.sim import Sim
+    cat = Catalog.load()
+    f = lang.parse(WIRE_PORT, "wp.fk")
+    flat = elaborate.elaborate(f, dict(f.modules), cat, "wp")
+    lay, _notes = expand.expand_factory(flat, cat)
+    out, lines, cks = circuits.lay(flat, route.route_layout(flat, lay, cat).layout, cat)
+    print("\n".join(lines))
+    print("checks:", [c.code for c in cks] or "none")
+    path = os.path.join(tempfile.mkdtemp(prefix="fkwp-"), "wp.fkp")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(fkp.dumps(out))
+    got, records = Sim._rows(None, path, cat)
+    # inside the base's substation (x -26..-8, y -13..5) and the roboport's reach
+    x0, y0 = -26, -2
+    rows = [dict(row, x=float(row["x"]) + x0, y=float(row["y"]) + y0, src=f"wp/{row['src']}")
+            for row in got]
+    x, y, x1, y1 = applymod.scope_area(rows, cat, margin=0)
+    area = (x - 1, y - 1, x1 + 1, y1 + 1)
+    a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+    src = next(row for row in rows if row["src"].endswith("g/src/c0"))
+    dst = next(row for row in rows if row["src"].endswith("g/dst/c0"))
+    read = (_WP_READ.replace("AREA", a).replace("SRC", f"{{{src['x']}, {src['y']}}}")
+            .replace("DST", f"{{{dst['x']}, {dst['y']}}}"))
+    stock = ("local st = game.get_surface('lab').find_entities_filtered{name = 'storage-chest'}[1] "
+             "for _, n in pairs({'requester-chest', 'constant-combinator', 'medium-electric-pole'}) "
+             "do st.insert{name = n, count = 10} end rcon.print('ok')")
+    setk = ("local k = game.get_surface('lab').find_entities_filtered{area = AREA, name = "
+            "'constant-combinator'}[1] k.get_control_behavior().get_section(1).set_slot(1, "
+            "{value = {type = 'virtual', name = 'signal-A', quality = 'normal'}, min = N}) "
+            "rcon.print('ok')").replace("AREA", a)
+    steps = []
+    with LaptopServer("wireports", scenario="fk-play") as srv:
+        with srv.rcon() as r:
+            r.lua(link.lua_generate_area("lab", "lab", (-64, -64, 64, 64)))
+            print("base:", r.lua(_ROBOT_BASE).strip(), r.lua(stock).strip())
+            rep, _own = applymod.paste_at(r, "lab", "wp", rows, cat, area, force="lab", tag="wp",
+                                          wires=records)
+            print(f"paste: {rep.pasted} ghosts; {rep.wires.summary()}")
+            left, secs = _robots_wait(r, area)
+            built = json.loads(r.lua(read).strip())
+            print(f"robots built it ({left} left after {secs:.0f} game s):", json.dumps(built))
+            r.lua("game.tick_paused = true rcon.print(1)")
+            for n in (10, 1, 10, 1):
+                r.lua(setk.replace("= N", f"= {n}"))
+                # a combinator's output reaches the wire a tick later: the hand sees it first
+                _run_to(r, int(r.lua("rcon.print(game.tick)").strip()) + 2)
+                r.lua(f"game.get_surface('lab').find_entity('requester-chest', {{{src['x']}, "
+                      f"{src['y']}}}).insert{{name = 'iron-plate', count = 20}} rcon.print('ok')")
+                before = json.loads(r.lua(read).strip())
+                tick = int(r.lua("rcon.print(game.tick)").strip())
+                _run_to(r, tick + ticks)
+                after = json.loads(r.lua(read).strip())
+                moved = (after.get("dst") or 0) - (before.get("dst") or 0)
+                print(f"signal-A = {n}: the hand sees {after.get('ins_sees')} "
+                      f"({after.get('ins_cond')}); {moved} plates moved in {ticks} ticks "
+                      f"(src {before.get('src')} -> {after.get('src')})")
+                steps.append((n, after.get("ins_sees"), moved))
+            r.lua("game.tick_paused = false rcon.print(1)")
+    ok = (left == 0 and built.get("ins_red", 0) >= 1 and built.get("ins_cond") == "signal-A<5"
+          and built.get("poles", 0) >= 1
+          and [(n, sees) for n, sees, _m in steps] == [(10, 10), (1, 1), (10, 10), (1, 1)]
+          and [m > 0 for _n, _s, m in steps] == [False, True, False, True])
+    print("wire ports:", "OK" if ok else "NOT as designed")
     return 0 if ok else 1
 
 
@@ -2924,6 +3036,7 @@ if __name__ == "__main__":
                       "settings": check_settings, "defaults": check_defaults,
                       "robots": check_robots, "stalehands": check_stale_hands,
                       "ghostwires": check_ghost_wires,
+                      "wireports": check_wire_ports,
                       "lab": check_lab,
                       "capital": check_capital, "fixes": check_fixes,
                       "vision": check_vision, "stats": check_stats,
