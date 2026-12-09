@@ -3305,7 +3305,10 @@ def _kept_leaves(tree, rows):
     straight, as laid (no turn, no tunnel: either would change the player's piece)."""
     if not tree.kept:
         return set()
-    return {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in tree.kept}
+    # (a seed's curve leaf runs on the way it turns, which no start state can say: the caller
+    # refuses a result that turned it, ``route._seed_pair``)
+    return {st for st, _g0, how in rows if how[0] == "leaf" and how[1] in tree.kept
+            and tree.kept[how[1]] == how[1][2]}
 
 
 def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fill=None):
@@ -3352,8 +3355,6 @@ def _tree_starts(tree, splits=True, ends=None, sp=None, job=None, targets=(), fi
         mv = tree.succ.get(s)
         ln = tree.lanes.get(s, (EMPTY, EMPTY))
         if mv is None and (s not in tree.sink_at or not tree.terminal.get(s, True)):
-            if s in tree.kept and tree.kept[s] != s[2]:
-                continue          # a seed's curve: no leg leaves it the way it was laid
             out.append(((s[0], s[1], s[2], s[3], ln[0], ln[1]), 0.0, ("leaf", s)))
         if mv is not None and mv[0] == "split" and None in mv[2:] and s not in tree.rides:
             # 5.0 step 3: a standing splitter's output nothing takes (its branch was taken up)
