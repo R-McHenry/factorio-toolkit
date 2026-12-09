@@ -2801,7 +2801,8 @@ def tag_dnp(flat, lay, cat):
     pastes. That is every entity of a DNP instance, and every route carrier that serves no live
     pair (a driver and a consumer, neither DNP), such as a branch to a DNP machine, its inserter,
     or a net whose ends are all DNP. The trunk a live pair shares with it stays. Each build tags
-    afresh, so un-DNP'ing a piece builds it where it was laid. -> how many entities are DNP."""
+    afresh, so un-DNP'ing a piece builds it where it was laid. -> how many entities are DNP.
+    The carriers' walk is :func:`dnp_carriers`, which ``stage.cut`` shares."""
     for e in lay.entities.values():
         e.attrs.pop("dnp", None)
     # 4.2.0: a Void's own chest is laid out and never built; its hand and route stay live
@@ -2812,38 +2813,69 @@ def tag_dnp(flat, lay, cat):
             voids += 1
     if not getattr(flat, "dnp", None):
         return voids
-    by_net, n = {}, voids
+    n = voids
     for e in lay.entities.values():
-        if e.owner.startswith("~"):
-            by_net.setdefault(e.owner[1:], []).append(e)
-        elif e.owner and flat.is_dnp(e.owner):
+        if not e.owner.startswith("~") and e.owner and flat.is_dnp(e.owner):
             e.attrs["dnp"] = 1
             n += 1
-    table = connectmod.endpoints(flat)
-    g = None
-    for net, ents in sorted(by_net.items()):
-        names = fkpmod.net_names(net) or [net]
-        if all(flat.is_dnp(m) for m in names):
-            dead = ents
-        else:
-            ends = {m: table.get(m, ((), ())) for m in names}
-            if not any(flat.is_dnp(k) for d, c in ends.values() for k, _i in list(d) + list(c)):
-                continue                             # no DNP end: all of it is live
-            if g is None:
-                g = connectmod.graph(list(lay.entities.values()), cat, _ports(flat))
-            keys, serve = {e.key for e in ents}, set()
-            fluid = any(cat.kind(e.name) in ("pipe", "pipe-to-ground", "pump") for e in ents)
-            for m, (drivers, consumers) in ends.items():
-                live_d = [k for k, _i in drivers if k in g.nodes and not flat.is_dnp(k)]
-                live_c = [k for k, _i in consumers if k in g.nodes and not flat.is_dnp(k)]
-                if not live_d or not live_c:
-                    continue
-                serve |= keys if fluid else _serving(g, m, live_d, live_c, keys)
-            dead = [e for e in ents if e.key not in serve and not _is_stub(e)]
-        for e in dead:
+    dead, _trees, _g = dnp_carriers(flat, lay.entities.values(), cat, flat.is_dnp)
+    for ents in dead.values():
+        for e in ents:
             e.attrs["dnp"] = 1
-        n += len(dead)
+        n += len(ents)
     return n
+
+
+def dnp_carriers(flat, ents, cat, is_dnp, table=None, graph=None):
+    """The route carriers of ``ents`` (rows keyed ``~<net>/...``) that serve no live pair, a
+    driver and a consumer neither of which ``is_dnp`` (key -> bool) calls cut: the walk
+    ``tag_dnp`` marks by and ``stage.cut`` cuts by. A lane pair's belt is live while either of
+    its member nets has a live pair (each member's carriers on a path from a live driver to a
+    live consumer); a lane pin's stub stays while the net has one. A fluid net with a live pair
+    keeps its whole tree (its pipes are not walked one way); when some of its ends are cut it is
+    in ``trees``. Changes nothing.
+
+    -> (dead, trees, graph): ``dead`` {net: [entities]}, the nets with carriers to cut; ``trees``
+    {net: [cut end keys]}, the fluid nets kept whole with ends cut; ``graph``, the carrier graph
+    of ``ents`` when the walk built one (else the one given, or None). ``table``:
+    ``connect.endpoints(flat)``; ``graph``: that graph, when the caller has it."""
+    ents = list(ents)
+    by_net = {}
+    for e in ents:
+        if e.owner.startswith("~"):
+            by_net.setdefault(e.owner[1:], []).append(e)
+    if table is None:
+        table = connectmod.endpoints(flat)
+    g = graph
+    dead, trees = {}, {}
+    for net, mine in sorted(by_net.items()):
+        names = fkpmod.net_names(net) or [net]
+        if all(is_dnp(m) for m in names):
+            dead[net] = mine
+            continue
+        ends = {m: table.get(m, ((), ())) for m in names}
+        cut = sorted({k for d, c in ends.values() for k, _i in list(d) + list(c) if is_dnp(k)},
+                     key=fkpmod.natural_key)
+        if not cut:
+            continue                             # no DNP end: all of it is live
+        if g is None:
+            g = connectmod.graph(ents, cat, _ports(flat))
+        keys, serve = {e.key for e in mine}, set()
+        fluid = any(cat.kind(e.name) in ("pipe", "pipe-to-ground", "pump") for e in mine)
+        for m, (drivers, consumers) in ends.items():
+            live_d = [k for k, _i in drivers if k in g.nodes and not is_dnp(k)]
+            live_c = [k for k, _i in consumers if k in g.nodes and not is_dnp(k)]
+            if not live_d or not live_c:
+                continue
+            serve |= keys if fluid else _serving(g, m, live_d, live_c, keys)
+        if fluid and serve:
+            trees[net] = cut
+        # a stub stays with a live net; with none (a lane pair whose every pair is cut: v19, a
+        # pair whose drivers were all DNP still built its stub) it goes with the rest
+        gone = [e for e in mine if e.key not in serve and not (serve and _is_stub(e))]
+        if gone:
+            dead[net] = gone
+    return dead, trees, g
 
 
 def _fresh_keys(laid, owner, used, prefix=""):
