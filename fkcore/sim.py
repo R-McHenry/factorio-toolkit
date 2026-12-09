@@ -114,6 +114,9 @@ def portal_mods_dir():
     env = os.environ.get("FK_PORTAL_MODS")
     if env:
         return env
+    if os.name != "nt":
+        # 5.0.11: Linux keeps a Factorio's user data in ~/.factorio (Windows: %APPDATA%\Factorio)
+        return os.path.join(os.path.expanduser("~"), ".factorio", "mods")
     return os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "Factorio", "mods")
 
 
@@ -162,6 +165,39 @@ def _free_port(kind=socket.SOCK_STREAM):
 #: from a windowless process (pythonw, a watcher), each one used to flash a window on the screen.
 _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
+#: 5.0.11: the niceness a POSIX host gives the planner's server and a play's runner
+#: (``FK_SIM_NICE``, default 19, the lowest; 0 runs them at the caller's). The Linux game host
+#: runs live servers, and a play there takes only the CPU they leave. Windows ignores it.
+NICE_DEFAULT = 19
+
+
+def sim_nice():
+    """-> the niceness for the planner's processes on a POSIX host (None on Windows or 0)."""
+    if os.name == "nt":
+        return None
+    try:
+        n = int(os.environ.get("FK_SIM_NICE", NICE_DEFAULT))
+    except ValueError:
+        n = NICE_DEFAULT
+    return max(0, min(19, n)) or None
+
+
+def _spawn_kw():
+    """Popen keywords that detach a planner process from its caller: on Windows no console and
+    its own process group; on POSIX its own session (a closed ssh session or the caller's Ctrl+C
+    never reaches it) at ``sim_nice()``."""
+    if os.name == "nt":
+        return {"creationflags": subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+                | _NO_WINDOW}
+    kw = {"start_new_session": True}
+    n = sim_nice()
+    if n:
+        def lower():
+            # never raises a priority the caller already lowered further
+            os.setpriority(os.PRIO_PROCESS, 0, max(n, os.getpriority(os.PRIO_PROCESS, 0)))
+        kw["preexec_fn"] = lower
+    return kw
+
 
 def _alive(pid):
     if not pid:
@@ -188,9 +224,20 @@ def _alive(pid):
         return str(int(pid)) in out
     try:
         os.kill(int(pid), 0)
-        return True
     except OSError:
         return False
+    # 5.0.11: a killed child of this process (a play's runner that loaded a save stopped the
+    # server it started) stays a zombie until it is reaped, and a zombie answers signal 0
+    try:
+        if os.waitpid(int(pid), os.WNOHANG)[0]:
+            return False
+    except (ChildProcessError, OSError):
+        pass
+    try:
+        with open(f"/proc/{int(pid)}/stat", encoding="ascii", errors="replace") as fh:
+            return fh.read().rsplit(")", 1)[-1].split()[0] not in ("Z", "X")
+    except (OSError, IndexError):
+        return True
 
 
 class Sim:
@@ -369,11 +416,12 @@ class Sim:
                 "--server-settings", os.path.join(self.root, "server-settings.json"),
                 "--start-server", self.save_path(name)]
         log = open(os.path.join(self.root, "server.log"), "w", encoding="utf-8")
-        flags = 0
+        kw = _spawn_kw()
         if os.name == "nt":
-            flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+            kw["creationflags"] &= ~_NO_WINDOW     # as before: the server's own console flags
         proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
-                                stdin=subprocess.DEVNULL, creationflags=flags)
+                                stdin=subprocess.DEVNULL, **kw)
+        log.close()
         st = {"pid": proc.pid, "port": port, "rcon_port": rcon_port, "save": name,
               "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "spectate": bool(spectate)}
         with open(self.state_file, "w", encoding="utf-8") as fh:
@@ -2857,13 +2905,9 @@ class Playback:
         env["PYTHONPATH"] = here + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
         args = [sys.executable, "-m", "fkcore", "sim", os.path.abspath(game), "_runner", script,
                 kind] + (["--fresh"] if fresh else [])
-        kw = {}
-        if os.name == "nt":
-            # no console window, apart from the caller's console and its Ctrl+C, as the server
-            kw["creationflags"] = (subprocess.DETACHED_PROCESS
-                                   | subprocess.CREATE_NEW_PROCESS_GROUP | _NO_WINDOW)
-        else:
-            kw["start_new_session"] = True
+        # no console window, apart from the caller's console and its Ctrl+C, as the server; on
+        # POSIX its own session at the planner's niceness (5.0.11)
+        kw = _spawn_kw()
         with open(self.runner_log, "w", encoding="utf-8") as rl:
             return subprocess.Popen(args, stdout=rl, stderr=subprocess.STDOUT,
                                     stdin=subprocess.DEVNULL, cwd=os.getcwd(), env=env, **kw)
