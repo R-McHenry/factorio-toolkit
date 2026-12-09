@@ -105,7 +105,7 @@ that list equal to the file); **`game\routing.fk`** holds pieces for steering th
 | `InfinityPipe<fluid, rate=>` | a fluid from nowhere: a stand-in where things are free (the lab); in the base the fluid comes from a net | pipes (chapter 6) |
 | `Pump<fluid=lubricant>` | one pump, 1x2, ending two nets: `net a: x -> pm` in at its back, `net b: pm -> y` out at its front (rot 0 pushes north). A pipe segment past 320x320 tiles carries nothing (`pipe-too-long`); a pump starts a new one; in a chain, routing.fk's `InlinePump` | pipes |
 | `Constant<signals="S=N, T=M">`, `Decider<if, out>`, `Arithmetic<calc, out>` | combinators (Circuits, below) | wires (chapter 9, 10) |
-| `Literal<file="x.json">` | entities exactly as given: a blueprint string (`.txt`), JSON `{"bp": "0e..."}`, or an entity list `[{"name": "roboport", "x": 2, "y": 2, "direction": 0}]`, each setting itself (`"request"`, `"recipe"`, `"config"`). Its frame is its entities' box. `fk capture` writes one from anything built (Literals, below) | none (chapter 13, 14) |
+| `Literal<file="x.json">` | entities exactly as given: a blueprint string (`.txt`), JSON `{"bp": "0e..."}`, or an entity list `[{"name": "roboport", "x": 2, "y": 2, "direction": 0}]`, each setting itself (`"request"`, `"recipe"`, `"config"`, `"control_behavior"` and the game's other fields, kept as its `cb.`/`bp.` settings; a field the build writes itself, like `"tags"`, is a `literal-dropped` line). Its frame is its entities' box. `fk capture` writes one from anything built (Literals, below) | none (chapter 13, 14) |
 | `Bus<belts=4, length, item, load=s11, tap=n26\|s33>` | Rory's bus: `belts` belts of one item running east at rot 0, loads and taps as ports (A bus, below) | one belt per port (chapter 8) |
 | `AsmRow<n, recipe>`, `SmelterRow<n, recipe>`, `LabRow<n>`, `SmelterArray<n, recipe>`, `CircuitStack<n>` | rows the toolkit lays for you, the older way. They still build and are not for new designs: each has a library cell that replaces it, and `fk check` names it (`row-cell`). A row is counterflow: its belts attach at its head, the west end at rot 0 | at the head (chapter 1, 3, 5) |
 | `TurretRow<n, ammo=firearm-magazine>` | n gun turrets taking ammo from a net (a sink) | an inserter each |
@@ -374,7 +374,8 @@ set s                   : read=hold-all                 # a net's belt, read who
 
 | selector | what |
 |---|---|
-| `NAME` | the instance's buildings |
+| `NAME` | the instance's buildings (a Literal's: every machine of it, the crafters, drills, labs and chests with a role, and none of its other entities) |
+| `NAME.PART` | one building inside it: a Literal's named entity (`set am.asm1: cb.circuit_set_recipe=true`), a module's instance; `NAME.PART.out` its hands |
 | `NAME.out`, `NAME.in` | the hands that take its product out (and down a net it drives), the hands that feed it |
 | `... -> NAME` | narrowed to the hands whose sink is that instance; use it whenever a maker feeds more than one consumer |
 | `NET` | the net: `read=hold-all` reads its whole belt (`hold` one tile, the default; `pulse`) |
