@@ -14,7 +14,7 @@ EXAMPLES = os.path.join(os.path.dirname(__file__), "..", "agent", "docs", "examp
 OIL = """
 crude  = InfinityPipe<fluid=crude-oil, rate=20/s>     @(4, 0)
 water  = InfinityPipe<fluid=water, rate=40/s>         @(12, 0)
-ref    = Refinery<recipe=advanced-oil-processing>     @(6, 4, rot 2)
+ref    = Refinery<recipe=advanced-oil-processing>     @(11, 9, rot 2)
 hcrack = ChemPlant<recipe=heavy-oil-cracking>         @(2, 16)
 lcrack = ChemPlant<recipe=light-oil-cracking>         @(10, 24)
 sulf   = ChemPlant<recipe=sulfur>                     @(26, 24)

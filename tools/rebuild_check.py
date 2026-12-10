@@ -46,7 +46,7 @@ TOOLKIT = os.path.dirname(HERE)
 SMALL = """
 import FurnaceCell from "cells.fk"
 ore   = Chest<requester, item=iron-ore, rate=2/s>  @(1060, 1002)
-fur   = Stack<cell=FurnaceCell, n=3>               @(1063, 1000)
+fur   = Stack<cell=FurnaceCell, n=3>               @(1063, 1006)
 gears = AsmRow<n=2, recipe=iron-gear-wheel>        @(1078, 1002)
 box   = Chest<provider, limit=4>                   @(1078, 1012)
 net o:    ore -> fur.ore_in

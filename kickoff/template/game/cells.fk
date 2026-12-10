@@ -97,7 +97,7 @@ module SmeltColumn<plate, ore> size 11x15 {
   port ore_out : out $ore | $ore @e12
   port pl      : out $plate      @s9
   stack ore_in -> ore_out
-  s = Stack<cell=FurnaceCell, n=3, plate=$plate, ore=$ore> @(3, 0)
+  s = Stack<cell=FurnaceCell, n=3, plate=$plate, ore=$ore> @(3, 6)
   net o: ore_in -> s.ore_in, ore_out
   net p: s.pl_out -> pl
 }

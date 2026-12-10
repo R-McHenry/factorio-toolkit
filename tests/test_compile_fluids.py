@@ -29,7 +29,7 @@ module PlasticN size 10x3 {
   port c_in    : in  coal          @n6
   port c_out   : out coal          @s6
   stack gas_out -> gas_in, p_out -> p_in, c_out -> c_in
-  plant = Plastics @(1, 0, rot 3)
+  plant = Plastics @(1, 3, rot 3)
   pole = Pole @(4, 1)
   net g: gas_in -> plant, gas_out
   net c: c_in -> plant, c_out
@@ -41,7 +41,7 @@ module PlasticN size 10x3 {
 STACK = CELL + """
 gas   = InfinityPipe<fluid=petroleum-gas, rate=80/s> @(2, 0)
 coal  = Chest<requester, item=coal, rate=4/s> @(8, 0)
-line  = Stack<cell=PlasticN, n=4> @(2, 4)
+line  = Stack<cell=PlasticN, n=4> @(2, 13)
 box   = Chest<provider, limit=8> @(7, 20)
 net fuel:    coal -> line.c_in
 net gas_:    gas -> line.gas_in
@@ -142,7 +142,7 @@ class FluidUnitsTest(unittest.TestCase):
             self.assertTrue(any(e[1] == "pipe" for e in entry["nets"]["g"]))
             # the next build, the line elsewhere: every cell from the store, pipes included
             moved = STACK.replace("@(2, 0)", "@(20, 30)").replace("@(8, 0)", "@(26, 30)") \
-                .replace("@(2, 4)", "@(20, 34)").replace("@(7, 20)", "@(25, 50)")
+                .replace("@(2, 13)", "@(20, 43)").replace("@(7, 20)", "@(25, 50)")
             flat2, lay2 = placed(moved)
             again = route.route_layout(flat2, lay2, CAT, store=store)
             self.assertEqual(again.failed, {})

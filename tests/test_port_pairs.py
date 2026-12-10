@@ -29,7 +29,7 @@ module CoalBox size 3x3 {
   c = Chest<requester, item=coal, rate=0.5/s> @(1, 0)
   net k: c -> c_out
 }
-col = Stack<cell=SmelterPair, n=6> @(10, 8)
+col = Stack<cell=SmelterPair, n=6> @(10, 18)
 box = Chest<provider> @(16, 30)
 net p: col.pw_out, col.pe_out -> box
 src = OreBox @(4, 0)
@@ -130,7 +130,7 @@ module Cell size 7x3 {
   lanes r | g
 }
 fe   = Chest<requester, item=iron-plate, rate=2/s> @(2, 14)
-line = Stack<cell=Cell, n=2> @(4, 4)
+line = Stack<cell=Cell, n=2> @(4, 7)
 box  = Chest<provider> @(4, 0)
 net plates: fe -> line.rp_in
 net gears items iron-gear-wheel: line.rp_out -> box
@@ -151,7 +151,7 @@ net gears items iron-gear-wheel: line.rp_out -> box
         with open(path, "w", encoding="utf-8") as fh:
             fh.write('import SmelterPair from "cells.fk"\n'
                      'src = Chest<requester, item="iron-ore,coal", rate=1/s> @(10, 2)\n'
-                     'col = Stack<cell=SmelterPair, n=2> @(10, 8)\n'
+                     'col = Stack<cell=SmelterPair, n=2> @(10, 10)\n'
                      'net f: src -> col.f_in\n')
         self.assertNotIn("f", elaborate_file(path, CAT).lane_of)
 

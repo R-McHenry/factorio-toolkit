@@ -179,7 +179,7 @@ class TerrainFlowTest(unittest.TestCase):
 
     def test_off_water_fires_for_a_pump_on_dry_ground(self):
         # 1.4.2: the lead world's plant pump stood where world 3 had a lake
-        for at, dry in (("@(45, 40, rot 3)", False), ("@(50, 40, rot 3)", True)):
+        for at, dry in (("@(45, 41, rot 3)", False), ("@(50, 41, rot 3)", True)):
             with open(os.path.join(self.dir, "iron.fk"), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(IRON + f"pump = OffshorePump<rate=1200/s> {at}\n")
             code, ctx = self.build()

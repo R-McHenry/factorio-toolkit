@@ -44,7 +44,7 @@ module LabCell size 5x3 {
   net r: p_in -> lab, p_out
 }
 red  = Chest<requester, item=automation-science-pack, rate=1/s> @(2, 20)
-labs = Stack<cell=LabCell, n=4> @(8, 4)
+labs = Stack<cell=LabCell, n=4> @(8, 13)
 net r: red -> labs.p_in
 """
 

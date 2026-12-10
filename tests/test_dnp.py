@@ -44,7 +44,7 @@ module Gears size 12x8 {
   net g: g1 -> box
 }
 ore = Chest<requester, item=iron-ore, rate=5/s> @(0, 2)
-fur = Stack<cell=FurnaceCell, n=4, built=2> @(3, 0)
+fur = Stack<cell=FurnaceCell, n=4, built=2> @(3, 9)
 gears = Gears @(30, 0)
 net o: ore -> fur.ore_in
 net p: fur.pl_out -> gears.fe
@@ -246,7 +246,7 @@ class BuiltAutoTest(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as fh:
             fh.write('import FurnaceCell from "cells.fk"\n'
                      "ore = Chest<requester, item=iron-ore, rate=5/s> @(10, 2)\n"
-                     "col = Stack<cell=FurnaceCell, n=12, built=auto> @(10, 8)\n"
+                     "col = Stack<cell=FurnaceCell, n=12, built=auto> @(10, 41)\n"
                      "gears = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2> "
                      "@(30, 70)\nbox = Chest<provider> @(40, 80)\n"
                      "net o: ore -> col.ore_in\nnet p: col.pl_out -> gears\nnet g: gears -> box\n")

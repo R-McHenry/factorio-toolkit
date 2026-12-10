@@ -182,6 +182,12 @@ def migrate(roots, cat, layouts=None, check=True):
         except elabmod.ElabError as exc:
             more = [f"not read ({exc}): its hints are left as they are"]
         notes += [f"{os.path.basename(me)}: {n}" for n in more]
+    for path in sorted(files):                       # every file read, libraries included
+        try:
+            more = _loose(path, cat, files, edits)
+        except elabmod.ElabError as exc:
+            more = [f"its modules that need parameters not read ({exc})"]
+        notes += [f"{os.path.basename(path)}: {n}" for n in more]
     texts, more = _apply(edits)
     notes += more
     texts = {p: t.rstrip("\n") + "\n" + MARK + "\n" for p, t in texts.items()
@@ -304,6 +310,92 @@ def _modules_only(root, cat, files, edits):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return notes, body
+
+
+_NAME = re.compile(r"\s*([A-Za-z_][\w-]*)\s*=")
+
+
+def _loose(path, cat, files, edits):
+    """The instances a module that needs parameters holds, read one by one: each turned one and
+    each Stack is placed alone on a scratch copy of its file, its own line as written less the
+    parameters it takes from the module (``x=$p``: they don't move it), and read the old way; its
+    rewrite goes on its own line. A Stack whose ``n``, ``cell`` or ``head`` is a parameter is
+    left to the design that places the module, which gets the same rewrite. -> notes."""
+    f = files[path]
+    text = snapshot.read(path).split("\n")
+    picks, notes = [], []
+    for mname, mod in sorted(f.modules.items()):
+        if all(q.default is not None for q in mod.params):
+            continue
+        for inst in mod.insts:
+            at = (inst.hints or {}).get("at")
+            if at is None:
+                continue
+            rot = int(at[2] or 0) % 4 if len(at) > 2 else 0
+            if inst.kind != "Stack" and not rot:
+                continue
+            src = (text[inst.line - 1] if 0 < inst.line <= len(text) else "").split("#", 1)[0]
+            m = _NAME.match(src)
+            line = None if m is None or m.group(1) != inst.name else _without_params(src[m.end():])
+            if line is None or "$" in line:
+                notes.append(f"{mname}.{inst.name} (line {inst.line}): its place depends on the "
+                             "module's parameters: migrated with the design that places it")
+                continue
+            picks.append((inst, mname, line))
+    if not picks:
+        return notes
+    mine = origins._files(path)
+    for inst, mname, line in picks:
+        tmp, base = _copy(mine)
+        try:
+            here = os.path.join(tmp, os.path.relpath(path, base))
+            with open(here, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(f"\n_mf ={line}\n")
+            with old_reading():
+                flat = elabmod.elaborate_file(here, cat)
+                wants, _more = _wants(flat, cat)
+        except elabmod.ElabError as exc:
+            notes.append(f"{mname}.{inst.name} (line {inst.line}): not read alone ({exc}): "
+                         "migrated with the design that places it")
+            continue
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        got = wants.get("_mf")
+        if got is None:
+            continue
+        what, new, why = got
+        key = (path, inst.line, inst.name, what)
+        if key in edits and edits[key][0] != new:
+            notes.append(f"{mname}.{inst.name}: read alone it wants {_show(what, new)}, but a "
+                         f"design wants {_show(what, edits[key][0])}: the design's is written")
+            continue
+        edits.setdefault(key, (new, f"{mname}.{inst.name}", why + "; read alone"))
+    return notes
+
+
+_PARAM = re.compile(r"\s*,?\s*([A-Za-z_][\w-]*)\s*=\s*\$[\w\[\]-]+")
+
+
+#: what a parameter taken from the module stands as when its line is read alone: none of these
+#: changes a machine's footprint, only what it makes or carries
+_STANDIN = {"fluid": "water", "recipe": "iron-gear-wheel", "item": "iron-plate",
+            "items": "iron-plate", "resource": "iron-ore", "plate": "iron-plate",
+            "ore": "iron-ore", "fuel": "coal"}
+
+
+def _without_params(rest):
+    """An instance line's text after ``name =`` with the parameters it takes from its module
+    (``key=$p``) left out, or stood in for (``_STANDIN``) where the kind needs one; None when
+    ``n``, ``cell`` or ``head`` is one (they move it)."""
+    if any(m.group(1) in ("n", "cell", "head") for m in _PARAM.finditer(rest)):
+        return None
+
+    def sub(m):
+        key = m.group(1)
+        lead = "," if m.group(0).lstrip().startswith(",") else ""
+        return f"{lead} {key}={_STANDIN[key]}" if key in _STANDIN else ""
+    out = _PARAM.sub(sub, rest)
+    return out.replace("<, ", "<").replace("<,", "<").replace("<>", "")
 
 
 def _show(what, v):
