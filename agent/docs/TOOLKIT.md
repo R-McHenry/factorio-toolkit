@@ -448,7 +448,9 @@ tweak it; leave `apply` out while you design.
   read lowers (`--downgrade`) is counted.
 - `tier minimize --allow yellow,red` lays red belts where a yellow lane is too thin (`--red N`
   caps how many; `tier maximize` the fastest allowed everywhere; never down a tier without
-  `--downgrade`).
+  `--downgrade`). `--allow` (`allow=` in a build script) has no default: `tier minimize` or
+  `tier maximize` without it stops with `tier minimize: allow= is required: the belt tiers this
+  build may use, from yellow, red, blue, turbo`. `tier yellow` names its tier and needs none.
 - **Belts and inserters are settings you choose for each build.** The router lays every net
   under exactly what is set; nothing upgrades on its own. Say what this build may use, from what
   you have researched and in stock:
@@ -457,7 +459,8 @@ tweak it; leave `apply` out while you design.
   - `tier minimize --allow yellow,red` sets the belts.
 
   `minimize` still takes the cheapest of what you allow that carries each figure. The template
-  allows yellow belts only: allow more when the verdict says `short` and you have them. A net's
+  allows yellow belts only: allow more when the verdict says `short` and you have them. The
+  `tier` line must say its list; there is no default. A net's
   width is its own line's `width N`. For one net or module, a `settings` line in its source sets
   the router's hand choices: `settings fe: far off` (no long-handed inserters), `count 2` (that
   many hands at an end), `fast-inserter only`, `ground off` (laid once, without negotiating
