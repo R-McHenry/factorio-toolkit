@@ -1,4 +1,4 @@
-# 5.2.0: cells (draft)
+# 5.2.0: cells (2026-12-10)
 
 The source is written in cells (`assessment-20261209/ORIGIN-SPEC.md`): whole numbers, x east and
 y south, cell (x, y) the game's tile (x, y). A design written for 5.1.2 lays differently on this
