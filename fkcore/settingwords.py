@@ -61,8 +61,8 @@ RETIRED = {
     "branch": "the router lays splitters as the route needs; there is no branch setting",
     "width": "a net's width is its own line's `width N`",
     "tier": "belt tiers are the build's `tier` step (`tier minimize --allow yellow,red`)",
-    "effort": "nothing climbs: a route is laid under the settings as written",
-    "would": "nothing climbs: a route is laid under the settings as written",
+    "effort": "a route is laid under the settings as written",
+    "would": "a route is laid under the settings as written",
 }
 #: the words every setting's mode may be
 _ANY = ("auto", "off")
@@ -130,7 +130,7 @@ def _weight(name, tok):
 
 
 def _retired(word):
-    return f"{word}: no such setting since the router stopped climbing (12-08): {RETIRED[word]}"
+    return f"{word}: no such setting: {RETIRED[word]}"
 
 
 def parse(text_, lenient=False):

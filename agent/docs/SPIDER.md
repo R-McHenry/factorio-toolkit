@@ -1,4 +1,4 @@
-# The spider: the robots' body (`fk spider`, toolkit 4.0.39, no mod)
+# The spider: the robots' body (`fk spider`)
 
 There is no player character. The body is a **vanilla spidertron**, driven by fk with vanilla Lua
 and no mod:

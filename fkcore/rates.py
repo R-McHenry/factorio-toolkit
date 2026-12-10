@@ -1,4 +1,5 @@
-"""fkcore.rates: the nominal rate model of a flat netlist (V1: logical nets, no capacity).
+"""fkcore.rates: the nominal rate model of a flat netlist (logical nets, no capacity; what the
+belts and inserters as laid carry is ``fkcore.routed``'s).
 
 The unit is the net, as in C:\\fk-lead\\repo\\fkc\\flow.py: every net balances, per item, what its
 drivers make against what its consumers ask. Here a net is a logical object (CORE.md), so there is
@@ -1052,7 +1053,8 @@ def _bus_row(model, path):
 
 def report(model, title=None) -> str:
     flat = model.flat
-    lines = [f"rates {title or flat.name} (nominal V1 model: logical nets, no capacity)",
+    lines = [f"rates {title or flat.name} (nominal: recipes and rate= only; "
+             f"belt and inserter limits are in the routed section)",
              f"  solved in {model.passes} passes, last change {model.residual:.1e}"
              + (f" (damping {model.damping:g}: it swung at {DAMPING:g})"
                 if model.damping != DAMPING else "")

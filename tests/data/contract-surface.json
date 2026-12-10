@@ -172,7 +172,8 @@
    "net",
    "supply",
    "demand",
-   "total"
+   "total",
+   "items"
   ],
   "AskRow": [
    "fields",

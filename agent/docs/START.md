@@ -55,7 +55,7 @@ check gears: 4 machines, 2 nets, 0 check lines
 
 - `4 machines`: the two chests and the two assemblers. `2 nets`. `0 check lines`: nothing is
   unfed, nothing goes nowhere.
-- `advice row-cell`: advice, not a fault. `AsmRow` is an older kind the toolkit lays for you; the
+- `advice row-cell`: advice, not a fault. `AsmRow` is a row the toolkit lays for you; the
   current way to write a line is a Stack of cells from your `game\cells.fk` (EXAMPLES.md, chapter
   3). The row still builds.
 
@@ -66,7 +66,7 @@ fk rates gears.fk
 ```
 
 ```
-rates gears (nominal V1 model: logical nets, no capacity)
+rates gears (nominal: recipes and rate= only; belt and inserter limits are in the routed section)
   solved in 40 passes, last change 6.3e-13
 
   instance           kind           n   util  makes /min                             binding
@@ -120,7 +120,7 @@ log, as the steps land (the right-hand part of each line is cut to the width her
 [ 1/16] read_surface    nauvis                       surface nauvis: force player, terrain none, catalog base, notify nearb
 [ 3/16] elaborate                                    gears: 3 instances, 4 machines, 2 nets (0 sushi), 0 check lines
 [ 4/16] size                                         no n=auto rows: every count is as written
-[ 5/16] report_rates                                 rates gears (nominal V1 model: logical nets, no capacity)  (1 check lines)
+[ 5/16] report_rates                                 rates gears (nominal: recipes and rate= only; belt and inserter limits are in the routed section)  (1 check lines)
 [ 6/16] asks                                         gears: 6 ends on 2 nets; 0 owed connection only
 [ 7/16] place           --keep pinned                gears: 3 instances placed by their hints, 20 entities, 12x13; 3 new
 [ 8/16] route           --only stale --retry-failed changed --failed keep --effort normal --hand any gears: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed,
