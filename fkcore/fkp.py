@@ -632,8 +632,28 @@ def tiles_of(cat, e: Entity):
     return cat.tiles(e.name, float(e.x), float(e.y), e.dir if e.dir is not None else 0)
 
 
-def invariants(lay: Layout, cat, nets=None) -> list:
+def port_tile(rec: Inst, port: PortRec, size=None):
+    """(x, y): a port record's tile (in its module's own frame) in the layout's frame, turned
+    with the module as ``compose.turn`` turns it (the record's corner placed by its unturned
+    ``size`` (w, h)); None for a turned module whose size isn't given (5.1, ISOTROPY-AUDIT rule
+    7: before, rot 2 checked the tile unturned and rot 1 and 3 nothing)."""
+    rot = int(rec.rot) % 4
+    if not rot:
+        return port.x + int(rec.x), port.y + int(rec.y)
+    if size is None:
+        return None
+    from .compose import turn_rigid
+    x, y = turn_rigid(rot, (int(size[0]), int(size[1]))).point(port.x + 0.5, port.y + 0.5)
+    return math.floor(x) + int(rec.x), math.floor(y) + int(rec.y)
+
+
+def invariants(lay: Layout, cat, nets=None, sizes=None) -> list:
     """Every invariant the layout breaks, as text lines (empty = well-formed).
+
+    ``sizes`` ({instance path: (w, h)}, a sealed module's unturned frame, as
+    ``expand.module_sizes`` gives it) lets a port record of a turned module be checked: its tile
+    is in the module's own frame and turns with it (5.1, ISOTROPY-AUDIT rule 7). Without it a
+    port of a module at rot 1, 2 or 3 is not checked; one at rot 0 needs no size.
 
     ``nets`` (the factory's net names, from its source) makes ``~net`` owners strict; without it a
     ``~net`` owner resolves when some carrier in the file carries that net, or a ``net`` line
@@ -694,10 +714,10 @@ def invariants(lay: Layout, cat, nets=None) -> list:
             problems.append(f"port {name}: no inst line {inst} in the layout")
         # 2.0.48: a port is an edge of its module's frame and lays no carrier; its record names
         # the tile just inside that edge, which must lie in the factory's frame
-        if lay.size is not None and rec is not None and rec.rot % 2 == 0 \
-                and not (0 <= r.x + int(rec.x) < lay.size[0]
-                         and 0 <= r.y + int(rec.y) < lay.size[1]):
-            problems.append(f"port {name}: tile {r.x + int(rec.x)},{r.y + int(rec.y)} is outside "
+        tile = None if rec is None else port_tile(rec, r, (sizes or {}).get(inst))
+        if lay.size is not None and tile is not None \
+                and not (0 <= tile[0] < lay.size[0] and 0 <= tile[1] < lay.size[1]):
+            problems.append(f"port {name}: tile {tile[0]},{tile[1]} is outside "
                             f"the factory's {lay.size[0]}x{lay.size[1]} frame")
     for w in lay.wires:
         for end in (w.a, w.b):

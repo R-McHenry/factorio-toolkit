@@ -275,6 +275,11 @@ class Flat:
     #: 2.0.60, `modules=auto` / `machine=auto`: choice key -> Choice (the size step's to make)
     choices: dict = field(default_factory=dict)
     stack_ends: set = field(default_factory=set)    # port keys a stack leaves open: dead ends
+    #: 5.1 (ISOTROPY-AUDIT step 2): the instance tree as ``fkcore.frames``, each instance's frame
+    #: placed in its parent's by its hint as written (``_hint_frames``); the root is ``world``,
+    #: the factory's top level. ``flat.frames.find(path)`` is an instance's frame, and
+    #: ``value.in_(frame)`` converts between any two of them in one call
+    frames: object = None
     #: 2.0.63, do not populate: the instance paths that are DNP (each with all it holds)
     dnp: set = field(default_factory=set)
     #: 2.1, the buffers: instance path -> "chest" (a Buffer, a Chest<hold>) or "module" (an
@@ -694,6 +699,7 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
             raise ElabError(src, line, f"dnp {path.replace('/', '.')}: no such instance")
     from . import expand as _expandmod
     _expandmod.origin_hints(flat, cat, final=False)    # 3.0.1: turned about the origin
+    flat.frames = _hint_frames(flat)
     _beacons(flat, cat)
     _bus_conns(flat, cat)
     _resolve_nets(flat, cat)
@@ -716,6 +722,7 @@ def elaborate(f, modules, cat, name="main", layout=None, sizes=None) -> Flat:
     _auto_gates(flat, cat)
     # 3.0.1: the turned pieces whose frames needed the nets
     flat._origin_notes = _expandmod.origin_hints(flat, cat)
+    flat.frames = _hint_frames(flat)
     for note in flat._origin_notes:
         where, _, msg = note.partition(": ")
         line = flat.insts[where].line if where in flat.insts else 0
@@ -2350,7 +2357,7 @@ def _beacons(flat, cat):
     flat.beacons = {}
     _eff, reach, _prof = _beacon_params()
     beacons, crafters = [], []
-    world = _hint_frames(flat)
+    world = flat.frames if flat.frames is not None else _hint_frames(flat)
 
     def group_of(path):
         parts = path.split("/")
