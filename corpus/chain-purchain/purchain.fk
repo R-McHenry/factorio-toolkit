@@ -15,9 +15,9 @@ module PurChain size 96x52 {
 
   r1    = RailLine @(0, 0)
   r2    = RailLine @(32, 0)
-  fes   = Stack<cell=FurnB, n=2, plate=iron-plate, ore=iron-ore> @(64, 29)
+  fes   = Stack<cell=FurnB, n=2, plate=iron-plate, ore=iron-ore> @(64, 32)
   stick = Stack<cell=Asm1B, n=1, recipe=iron-stick, a=iron-plate, out=iron-stick> @(74, 31)
-  p     = Stack<cell=Asm3B, n=4, recipe=production-science-pack, a=electric-furnace, b=productivity-module, c=rail, out=production-science-pack> @(85, 19)
+  p     = Stack<cell=Asm3B, n=4, recipe=production-science-pack, a=electric-furnace, b=productivity-module, c=rail, out=production-science-pack> @(85, 31)
 
   net fe_: fe_in -> r1.ore_in, r2.ore_in, fes.ore_in
   net stone: stone_in -> r1.stone_in, r2.stone_in
@@ -28,3 +28,4 @@ module PurChain size 96x52 {
   net pm: productivity_module_in -> p.ab_in
   net out items production-science-pack: p.o_out -> pur
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

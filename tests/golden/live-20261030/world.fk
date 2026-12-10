@@ -333,7 +333,7 @@ module HubO size 8x4 {
 }
 hubo = HubO @(996, 992)   # map -4..3, -8..-5: by the mall and the kit's storage chests
 ref  = Refinery<recipe=advanced-oil-processing>    @(1003, 975)
-osp  = OffshorePump<rate=1200/s>                @(989, 950, rot 3)
+osp  = OffshorePump<rate=1200/s>                @(989, 951, rot 3)
 sul  = ChemPlant<recipe=sulfur>                 @(995, 965)
 exp  = ChemPlant<recipe=explosives>             @(991, 965)
 lm   = Assembler<recipe=land-mine>              @(991, 969)
@@ -454,7 +454,7 @@ net mi_s: mil.mi_out -> lab3
 # P1 (~1730k): STEAM POWER. The kit's reactor runs 1 heat exchanger (10 MW) and the accumulators sat
 # empty (labs low_power). Nuclear-power is far (uranium); solar-energy queued first. 2 boilers + 4
 # engines (3.6 MW) on the lake's east shore (map -7..10, -79..-58), coal off the coal net.
-osp2 = OffshorePump<rate=1200/s>               @(993, 938, rot 3)
+osp2 = OffshorePump<rate=1200/s>               @(993, 939, rot 3)
 sb1  = Boiler<fuel=coal>                       @(995, 934)
 sb2  = Boiler<fuel=coal>                       @(1003, 934)
 se1  = SteamEngine                             @(995, 921)
@@ -470,7 +470,7 @@ net steam:  sb1, sb2 -> se1, se2, se3, se4
 # its own makers (then re-point epl). Power: ~7 MW (N1 gave 30 MW more).
 ei_a   = MinerRow<n=16, resource=iron-ore>   @(1278, 936)   # map 278,-64
 ei_b   = MinerRow<n=16, resource=iron-ore>   @(1278, 946)   # map 278,-54
-ei_col = Stack<cell=FurnacePair, n=12>       @(1258, 928)   # map 258..271, -72..-36
+ei_col = Stack<cell=FurnacePair, n=12>       @(1258, 961)   # map 258..271, -72..-36
 ebx    = Chest<provider, limit=8>            @(1045, 998)   # hub zone, map 45,-2
 net eoa: ei_a -> ei_col.oa_in
 net eob: ei_b -> ei_col.ob_in
@@ -482,15 +482,16 @@ net epl: ei_col.pl_out -> ebx
 # in the factory district (x440..500) until the blue line there takes the belts.
 fe2_a   = MinerRow<n=16, resource=iron-ore>     @(1530, 918)   # map 530,-82
 fe2_b   = MinerRow<n=16, resource=iron-ore>     @(1530, 928)   # map 530,-72
-fe2_col = Stack<cell=FurnacePair, n=12>         @(1507, 900)   # map 507..520, -100..-64
+fe2_col = Stack<cell=FurnacePair, n=12>         @(1507, 933)   # map 507..520, -100..-64
 fe2_box = Chest<plain>                          @(1480, 960)   # map 480,-40 (district)
 net fe2a: fe2_a -> fe2_col.oa_in
 net fe2b: fe2_b -> fe2_col.ob_in
 net fe2p: fe2_col.pl_out -> fe2_box
 cu2_a   = MinerRow<n=16, resource=copper-ore>   @(1528, 848)   # map 528,-152
 cu2_b   = MinerRow<n=16, resource=copper-ore>   @(1528, 858)   # map 528,-142
-cu2_col = Stack<cell=CopperPair, n=12>          @(1505, 830)   # map 505..518, -170..-134
+cu2_col = Stack<cell=CopperPair, n=12>          @(1505, 863)   # map 505..518, -170..-134
 cu2_box = Chest<plain>                          @(1480, 870)   # map 480,-130 (district)
 net cu2a: cu2_a -> cu2_col.oa_in
 net cu2b: cu2_b -> cu2_col.ob_in
 net cu2p: cu2_col.pl_out -> cu2_box
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

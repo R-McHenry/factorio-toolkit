@@ -97,7 +97,7 @@ module SmeltColumn<plate, ore> size 11x15 {
   port ore_out : out $ore | $ore @e12
   port pl      : out $plate      @s9
   stack ore_in -> ore_out
-  s = Stack<cell=FurnaceCell, n=3, plate=$plate, ore=$ore> @(3, 0)
+  s = Stack<cell=FurnaceCell, n=3, plate=$plate, ore=$ore> @(3, 6)
   net o: ore_in -> s.ore_in, ore_out
   net p: s.pl_out -> pl
 }
@@ -202,7 +202,7 @@ module LabColumn<packs=automation-science-pack|logistic-science-pack> size 9x24 
   port g_in  : in  $packs[1] @w22
   port g_out : out $packs[1] @e22
   stack r_in -> r_out, g_in -> g_out
-  labs = Stack<cell=LabCell, n=6, packs=$packs> @(3, 0)
+  labs = Stack<cell=LabCell, n=6, packs=$packs> @(3, 15)
   net r: r_in -> labs.p_in, r_out
   net g: g_in -> labs.p_in, g_out
 }
@@ -332,3 +332,4 @@ module Hysteresis<in, out, lo, hi> {
   latch = Decider<if="green.$in < $lo or (red.$out > 0 and green.$in < $hi)", out="$out=1"> @(0, 0)
   wire hold red: latch.out -> latch.in
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

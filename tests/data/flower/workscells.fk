@@ -70,7 +70,7 @@ module EeV size 9x6 {
   port o_in   : in  electric-engine-unit @n8
   stack p1_in -> p1_out, n_in -> n_out, o_out -> o_in, l_in -> l_out
   bc = Beacon1 @(3, 0)
-  a  = Asm3P<recipe=electric-engine-unit> @(3, 3, rot 1)
+  a  = Asm3P<recipe=electric-engine-unit> @(6, 3, rot 1)
   net ad items advanced-circuit: p1_in -> p1_out
   net gr items electronic-circuit: p1_in -> a, p1_out
   lanes ad | gr
@@ -117,7 +117,7 @@ module PlainB<recipe, ins, outp> size 10x3 {
 module PlainCol<recipe, ins, outp> size 16x16 {
   port i : in  $ins | $ins @s4
   port o : out $outp @s10
-  c = Stack<cell=PlainB, n=2, recipe=$recipe, ins=$ins, outp=$outp> @(1, 5)
+  c = Stack<cell=PlainB, n=2, recipe=$recipe, ins=$ins, outp=$outp> @(1, 8)
   cap0 = Beacon1 @(11, 5)
   cap1 = Beacon1 @(11, 8)
   top0 = Beacon1 @(1, 2)
@@ -200,7 +200,7 @@ module BlueCol size 20x116 {
   port p2 : in  sulfur | battery @s6
   port en : in  engine-unit | engine-unit @s13
   port o  : out chemical-science-pack @s12
-  c = Stack<cell=BlueV, n=18> @(5, 4)
+  c = Stack<cell=BlueV, n=18> @(5, 106)
   cap = Beacon1 @(8, 112)
   net ad items advanced-circuit: p1 -> c.p1_in
   net gr items electronic-circuit: p1 -> c.p1_in
@@ -218,7 +218,7 @@ module FrCol size 20x104 {
   port p2 : in  sulfur | battery @s6
   port e  : in  electric-engine-unit | steel-plate @s13
   port o  : out flying-robot-frame @s12
-  c = Stack<cell=FrV, n=16> @(5, 4)
+  c = Stack<cell=FrV, n=16> @(5, 94)
   cap = Beacon1 @(8, 100)
   net ad items advanced-circuit: p1 -> c.p1_in
   net gr items electronic-circuit: p1 -> c.p1_in
@@ -238,7 +238,7 @@ module EeCol size 20x50 {
   port en : in  engine-unit @s6
   port lu : in  lubricant @s12
   port o  : out electric-engine-unit @s13
-  c = Stack<cell=EeV, n=7> @(5, 4)
+  c = Stack<cell=EeV, n=7> @(5, 40)
   cap = Beacon1 @(8, 46)
   net ad items advanced-circuit: p1 -> c.p1_in
   net gr items electronic-circuit: p1 -> c.p1_in
@@ -255,8 +255,8 @@ module SteelSpring size 27x44 {
   port orb : in  iron-plate | iron-plate @s14
   port pa  : out steel-plate @s10
   port pb  : out steel-plate @s20
-  a  = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(1, 5)
-  b  = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(11, 5)
+  a  = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(1, 32)
+  b  = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(11, 32)
   cap0 = Beacon1 @(21, 5)
   cap1 = Beacon1 @(21, 8)
   cap2 = Beacon1 @(21, 11)
@@ -278,3 +278,4 @@ module SteelSpring size 27x44 {
   net pa_: a.pl_out -> pa
   net pb_: b.pl_out -> pb
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

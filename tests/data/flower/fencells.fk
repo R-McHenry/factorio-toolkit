@@ -33,7 +33,7 @@ module RefCell size 22x8 {
   bk1 = Beacon1 @(10, 0)
   pw = Pole @(6, 3)
   pe = Pole @(13, 4)
-  r = RefP @(7, 3, rot 1)
+  r = RefP @(12, 3, rot 1)
   net c items crude-oil: crude_in -> r, crude_out
   net w items water: water_in -> r, water_out
   net h items heavy-oil: heavy_in, r -> heavy_out
@@ -49,7 +49,7 @@ module RefCol5 size 22x46 {
   port heavy_out : out heavy-oil     @s15
   port light_out : out light-oil     @s18
   port gas_out   : out petroleum-gas @s21
-  c = Stack<cell=RefCell, n=5> @(0, 3)
+  c = Stack<cell=RefCell, n=5> @(0, 35)
   bot0 = Beacon1 @(7, 43)
   bot1 = Beacon1 @(10, 43)
   net cc items crude-oil: crude_in -> c.crude_in
@@ -72,7 +72,7 @@ module HeavyCell size 15x4 {
   port light_in  : in  light-oil @n10
   port light_out : out light-oil @s10
   stack water_out -> water_in, heavy_out -> heavy_in, light_out -> light_in
-  p = ChemP<recipe=heavy-oil-cracking> @(7, 0, rot 3)
+  p = ChemP<recipe=heavy-oil-cracking> @(7, 3, rot 3)
   pole = Pole @(11, 3)
   bk = Beacon1 @(12, 0)
   net w items water: water_in -> p, water_out
@@ -88,7 +88,7 @@ module LightCell size 15x4 {
   port gas_in    : in  petroleum-gas @n10
   port gas_out   : out petroleum-gas @s10
   stack water_out -> water_in, light_out -> light_in, gas_out -> gas_in
-  p = ChemP<recipe=light-oil-cracking> @(7, 0, rot 3)
+  p = ChemP<recipe=light-oil-cracking> @(7, 3, rot 3)
   pole = Pole @(11, 3)
   bk = Beacon1 @(12, 0)
   net w items water: water_in -> p, water_out
@@ -101,7 +101,7 @@ module HeavyCol6 size 15x31 {
   port water_out  : out water     @s0
   port heavy_in   : in  heavy-oil @n3
   port light_out  : out light-oil @s10
-  c = Stack<cell=HeavyCell, n=6> @(0, 4)
+  c = Stack<cell=HeavyCell, n=6> @(0, 24)
   bk0 = Beacon1 @(12, 0)
   bk1 = Beacon1 @(12, 28)
   net w items water: water_in -> c.water_in
@@ -116,7 +116,7 @@ module LightCol10 size 15x47 {
   port light_in   : in  light-oil     @n3
   port gas_in     : in  petroleum-gas @n10
   port gas_out    : out petroleum-gas @s10
-  c = Stack<cell=LightCell, n=10> @(0, 4)
+  c = Stack<cell=LightCell, n=10> @(0, 40)
   bk0 = Beacon1 @(12, 0)
   bk1 = Beacon1 @(12, 44)
   net w items water: water_in -> c.water_in
@@ -133,7 +133,7 @@ module LubeCell size 9x3 {
   port lube_in   : in  lubricant @n4
   port lube_out  : out lubricant @s4
   stack heavy_out -> heavy_in, lube_out -> lube_in
-  p = ChemP<recipe=lubricant> @(1, 0, rot 3)
+  p = ChemP<recipe=lubricant> @(1, 3, rot 3)
   pole = Pole @(5, 1)
   bk = Beacon1 @(6, 0)
   net h items heavy-oil: heavy_in -> p, heavy_out
@@ -143,7 +143,7 @@ module LubeCell size 9x3 {
 module LubeCol2 size 9x12 {
   port heavy_in : in  heavy-oil @n0
   port lube_out : out lubricant @s4
-  c = Stack<cell=LubeCell, n=2> @(0, 3)
+  c = Stack<cell=LubeCell, n=2> @(0, 6)
   bk0 = Beacon1 @(6, 0)
   bk1 = Beacon1 @(6, 9)
   net h items heavy-oil: heavy_in -> c.heavy_in
@@ -160,7 +160,7 @@ module SulfurCell size 15x4 {
   port s_in      : in  sulfur        @n11
   port s_out     : out sulfur        @s11
   stack water_out -> water_in, gas_out -> gas_in, s_out -> s_in
-  p = ChemP<recipe=sulfur> @(7, 0, rot 3)
+  p = ChemP<recipe=sulfur> @(7, 3, rot 3)
   pole = Pole @(10, 3)
   bk = Beacon1 @(12, 0)
   net w items water: water_in -> p, water_out
@@ -174,7 +174,7 @@ module SulfurCol2 size 15x15 {
   port water_out : out water         @s0
   port gas_in    : in  petroleum-gas @n3
   port sulfur_out : out sulfur       @s11
-  c = Stack<cell=SulfurCell, n=2> @(0, 4)
+  c = Stack<cell=SulfurCell, n=2> @(0, 8)
   bk0 = Beacon1 @(12, 0)
   bk1 = Beacon1 @(12, 12)
   net w items water: water_in -> c.water_in
@@ -194,7 +194,7 @@ module PlasticN size 10x3 {
   port c_in    : in  coal          @n6
   port c_out   : out coal          @s6
   stack gas_out -> gas_in, p_out -> p_in, c_out -> c_in
-  plant = ChemP<recipe=plastic-bar> @(1, 0, rot 3)
+  plant = ChemP<recipe=plastic-bar> @(1, 3, rot 3)
   pole = Pole @(4, 1)
   be = Beacon1 @(7, 0)
   net g: gas_in -> plant, gas_out
@@ -212,7 +212,7 @@ module BatN size 10x3 {
   port m_in   : in  iron-plate | copper-plate @n6
   port m_out  : out iron-plate | copper-plate @s6
   stack a_out -> a_in, b_out -> b_in, m_out -> m_in
-  plant = ChemP<recipe=battery> @(1, 0, rot 3)
+  plant = ChemP<recipe=battery> @(1, 3, rot 3)
   pole = Pole @(4, 1)
   be = Beacon1 @(7, 0)
   net a: a_in -> plant, a_out
@@ -243,7 +243,7 @@ module PlasticCol2 size 16x12 {
   port gas_in : in petroleum-gas @n4
   port coal_in : in coal @n10
   port plastic_out : out plastic-bar @s9
-  c = Stack<cell=PlasticN, n=2> @(4, 3)
+  c = Stack<cell=PlasticN, n=2> @(4, 6)
   bw0 = Beacon1 @(1, 0)
   bw1 = Beacon1 @(1, 3)
   bw2 = Beacon1 @(1, 6)
@@ -260,7 +260,7 @@ module PlasticCol3 size 16x15 {
   port gas_in : in petroleum-gas @n4
   port coal_in : in coal @n10
   port plastic_out : out plastic-bar @s9
-  c = Stack<cell=PlasticN, n=3> @(4, 3)
+  c = Stack<cell=PlasticN, n=3> @(4, 9)
   bw0 = Beacon1 @(1, 0)
   bw1 = Beacon1 @(1, 3)
   bw2 = Beacon1 @(1, 6)
@@ -278,7 +278,7 @@ module BatCol6 size 16x24 {
   port acid_in : in sulfuric-acid @n4
   port plates_in : in iron-plate | copper-plate @n10
   port battery_out : out battery @s9
-  c = Stack<cell=BatN, n=6> @(4, 3)
+  c = Stack<cell=BatN, n=6> @(4, 18)
   bw0 = Beacon1 @(1, 0)
   bw1 = Beacon1 @(1, 3)
   bw2 = Beacon1 @(1, 6)
@@ -376,3 +376,4 @@ module PipeTee<fluid> size 5x5 {
   port b : out $fluid @e2
   net t: i -> a, b
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

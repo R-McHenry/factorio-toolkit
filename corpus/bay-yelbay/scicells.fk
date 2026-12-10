@@ -63,7 +63,7 @@ module Asm3B<recipe, a, b, c, out> size 11x4 {
   port o_out  : out $out @s10
   stack ab_in -> ab_out, c_in -> c_out, o_out -> o_in
   b = Beacon @(0, 0)
-  u = Asm3<recipe=$recipe> @(5, 0, rot 3)
+  u = Asm3<recipe=$recipe> @(5, 3, rot 3)
   net x items $a: ab_in -> u, ab_out
   net y items $b: ab_in -> u, ab_out
   lanes x | y
@@ -127,3 +127,4 @@ module InsB size 10x7 {
   net k: g -> i
   net o: i_in, i -> i_out
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

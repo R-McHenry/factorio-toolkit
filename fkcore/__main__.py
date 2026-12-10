@@ -1098,6 +1098,44 @@ def _migrate_origins(a, cat):
     return 0
 
 
+def _migrate_frames(a, cat):
+    """``fk migrate-frames FILE|FOLDER ... [--write]`` (5.1): see ``fkcore.migrate_frames``. A
+    folder is every ``.fk`` in it, read together."""
+    from . import migrate_frames
+    roots = []
+    for f in a.files:
+        if os.path.isdir(f):
+            roots += sorted(os.path.join(f, n) for n in os.listdir(f)
+                            if n.endswith(".fk") and not n.startswith("_"))
+        else:
+            roots.append(f)
+    layouts = {}
+    for r in roots:
+        fkp_path = os.path.splitext(r)[0] + ".fkp"
+        if os.path.exists(fkp_path):
+            try:
+                layouts[r] = fkp.load(fkp_path)
+            except Exception:                # noqa: BLE001 - a .fkp of another level
+                pass
+    try:
+        texts, notes = migrate_frames.migrate(roots, cat, layouts)
+    except Exception as exc:                 # noqa: BLE001 - say why, change nothing
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    for note in notes:
+        print(f"  {note}")
+    for path, text in sorted(texts.items()):
+        if a.write:
+            with open(path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+        print(f"  {'wrote' if a.write else 'would write'} {path}")
+    if not texts:
+        print("  nothing the 5.1 readings move: nothing to write")
+    elif not a.write:
+        print("  (--write writes them)")
+    return 1 if any(n.startswith("check: MOVED") for n in notes) else 0
+
+
 def _migrate_surface(a):
     """``fk migrate-surface GAME`` (2.0.43, PLAN-GLOBAL phase B): write the world design
     ``<surface>.fk`` from the surface's ``place`` lines, and put ``design`` in the surface file.
@@ -2937,6 +2975,13 @@ def main(argv=None):
                         "origin, so it lays what it laid before (fkcore.origins)")
     mo.add_argument("file", help="the factory's .fk (its imports are rewritten too)")
     mo.add_argument("--write", action="store_true", help="write the files (default: show)")
+    mf = sub.add_parser("migrate-frames", description="5.1: rewrite what the 5.1 readings move "
+                        "(single machines turned about their origin, Stacks growing north or west "
+                        "from their origin, a Bus's port letters its own) so the design lays what "
+                        "it laid before, and check that it does (fkcore.migrate_frames)")
+    mf.add_argument("files", nargs="+", help="the factory's .fk (its imports are rewritten too), "
+                    "several, or a folder (every .fk in it, read together: run it once)")
+    mf.add_argument("--write", action="store_true", help="write the files (default: show)")
     ly = sub.add_parser("layout", description="place the instances that have no @(x, y) hint by "
                         "routability (PLAN-4.0 part P, fkcore.layout): prints one source line per "
                         "instance placed and a routability report; --write puts the hints into the "
@@ -3616,6 +3661,8 @@ def main(argv=None):
         return _migrate_surface(a)
     if a.cmd == "migrate-origins":
         return _migrate_origins(a, cat)
+    if a.cmd == "migrate-frames":
+        return _migrate_frames(a, cat)
     if a.cmd == "compact":
         from . import compact as compactmod
         return compactmod.main(a, cat)

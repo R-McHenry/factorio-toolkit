@@ -470,6 +470,9 @@ def bus_ports(params):
             ports.append((text[0], int(text[1:])))
         out.append(ports)
     loads, taps = out
+    if BUS_OWN_FRAME and any(s not in ("n", "s") for s, _x in loads + taps):
+        raise FragmentError("a bus has two sides, n and s, its left and right as it runs (its "
+                            "own frame, at any rot)")
     if len({_SIDES.index(s) % 2 for s, _x in loads + taps}) > 1:
         raise FragmentError("a bus has two sides: n and s where it runs east or west, e and w "
                             "where it runs south or north")
@@ -596,12 +599,24 @@ def _config_text(fields):
 
 _RUNS = ("east", "south", "west", "north")
 
+#: 5.1 (ISOTROPY-AUDIT rule 8, step 4): a Bus's port sides are letters of its own frame, where it
+#: runs east: ``s11`` is its right-hand side at tile 11, ``n`` its left, at any rot. False: the
+#: reading before 5.1, compass letters of the frame the bus is placed in (``fk migrate-frames``
+#: rewrites old letters).
+BUS_OWN_FRAME = True
+
 
 def bus_side(side, rot):
-    """A port's side as written (a compass letter, in the frame the bus is placed in) -> n or s
-    in the bus's own frame, for a bus turned ``rot`` quarter turns (rot 0 runs east). Raises
-    FragmentError for a side along the bus."""
+    """A port's side as written -> n or s in the bus's own frame, for a bus turned ``rot``
+    quarter turns (rot 0 runs east). Since 5.1 the letter is the bus's own (``BUS_OWN_FRAME``);
+    before, a compass side of the frame the bus is placed in. Raises FragmentError for a side
+    along the bus."""
     rot %= 4
+    if BUS_OWN_FRAME:
+        if side not in ("n", "s"):
+            raise FragmentError(f"a bus's ports stand on its own n and s sides, its left and right "
+                                f"as it runs (at any rot), not {side}")
+        return side
     local = (_SIDES.index(side) - rot) % 4
     if local % 2:
         raise FragmentError(f"the bus runs {_RUNS[rot]} (rot {rot}): its ports go on its "

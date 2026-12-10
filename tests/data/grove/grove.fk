@@ -17,10 +17,10 @@ module Grove size 46x40 {
   port cu3 : in  copper-plate @s35
   port fe3 : in  iron-plate @s37
   port g3  : out electronic-circuit @s41
-  c0 = Stack<cell=GreenB, n=3> @(2, 10)
-  c1 = Stack<cell=GreenB, n=3> @(12, 10)
-  c2 = Stack<cell=GreenB, n=3> @(22, 10)
-  c3 = Stack<cell=GreenB, n=3> @(32, 10)
+  c0 = Stack<cell=GreenB, n=3> @(2, 24)
+  c1 = Stack<cell=GreenB, n=3> @(12, 24)
+  c2 = Stack<cell=GreenB, n=3> @(22, 24)
+  c3 = Stack<cell=GreenB, n=3> @(32, 24)
   cap0 = Beacon1 @(42, 10)
   cap1 = Beacon1 @(42, 13)
   cap2 = Beacon1 @(42, 17)
@@ -46,3 +46,4 @@ module Grove size 46x40 {
 }
 
 g = Grove @(0, 0)
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

@@ -16,11 +16,11 @@ module RedMod size 74x56 {
   port r_a     : out advanced-circuit        @e40 rate=2.52/s
   port r_b     : out advanced-circuit        @e36 rate=2.1128/s
 
-  cua = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(0, 19)
-  fea = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(10, 22)
-  ga  = Stack<cell=GreenB, n=2>                                    @(20, 20)
-  cur = Stack<cell=FurnB, n=3, plate=copper-plate, ore=copper-ore> @(40, 25)
-  cu2 = Stack<cell=FurnB, n=3, plate=copper-plate, ore=copper-ore> @(30, 25)
+  cua = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(0, 31)
+  fea = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(10, 31)
+  ga  = Stack<cell=GreenB, n=2>                                    @(20, 27)
+  cur = Stack<cell=FurnB, n=3, plate=copper-plate, ore=copper-ore> @(40, 31)
+  cu2 = Stack<cell=FurnB, n=3, plate=copper-plate, ore=copper-ore> @(30, 31)
   rp  = RedPair                                                    @(50, 1)
   pl  = PlasPair                                                   @(26, 42)
 
@@ -36,3 +36,4 @@ module RedMod size 74x56 {
   net ra: rp.r_a -> r_a
   net rb: rp.r_b -> r_b
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

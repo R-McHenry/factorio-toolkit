@@ -150,9 +150,9 @@ class TemplateTest(unittest.TestCase):
         self.assertIn("consumer bus.load1 takes no copper-plate", str(flat.checks[0]))
 
     def test_turned(self):
-        # running south (rot 1) its sides are e and w; a load from the west, a tap to the east
+        # running south (rot 1) its own s (its right) is the west and its n the east (5.1)
         flat, lay, notes = laid("""
-            bus = Bus<belts=2, length=12, item=iron-plate, load=w1, tap=e9> @(8, 0, rot 1)
+            bus = Bus<belts=2, length=12, item=iron-plate, load=s1, tap=n9> @(8, 0, rot 1)
             src = Chest<requester, item=iron-plate, rate=1/s> @(0, 1)
             box = Chest<provider, limit=2> @(10, 9)
             net a: src -> bus.load1
@@ -173,16 +173,9 @@ class TemplateTest(unittest.TestCase):
         self.assertEqual(r.failed, {}, r.lines)
         rep = connect.connect(r.layout, CAT, connect.endpoints(flat))
         self.assertEqual((rep.checks, rep.leaks), ([], []))
-        # n and s are along it there: the build says so, placing nothing
-        _flat, lay, notes = laid("""
-            bus = Bus<belts=2, length=12, item=iron-plate, load=s1> @(4, 0, rot 1)
-        """)
-        self.assertEqual(lay.insts, {})
-        self.assertIn("the bus runs south (rot 1): its ports go on its e and w sides, not s",
-                      notes[0])
 
     def test_in_a_turned_module(self):
-        # sides are the frame's the bus is written in: a module turned keeps its source
+        # sides are the bus's own: a module turned keeps its source
         text = """
             module Iron {
               bus = Bus<belts=2, length=12, item=iron-plate, load=s1, tap=n9> @(0, 4)

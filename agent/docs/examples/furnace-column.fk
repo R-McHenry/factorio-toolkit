@@ -17,8 +17,9 @@ module FurnaceCell size 7x3 {
 }
 
 ore = MinerRow<n=6, resource=iron-ore> @(19, 7, rot 2)
-col = Stack<cell=FurnaceCell, n=8>     @(10, 12)
+col = Stack<cell=FurnaceCell, n=8>     @(10, 33)
 box = Chest<provider>                  @(30, 40)
 
 net ore_:   ore -> col.ore_in
 net plates: col.pl_out -> box
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

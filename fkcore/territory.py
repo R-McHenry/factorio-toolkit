@@ -1724,7 +1724,7 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
     One line per module placed, ``name = Kind @(x, y, rot r)``; the territories written to
     ``out/territories.json``; the report: estimated belts before and after, hot tiles, ports no
     partner reaches, each cell's area against its need. ``--write`` writes the hints."""
-    from .layout import _module_file, hint_line, written_hint, hint_text
+    from .layout import _module_file, hint_line, spec_hint, hint_text
     params = TParams() if sweeps is None else TParams(sweeps=int(sweeps))
     # T5: the top level on a surface: the surface file's plot is the box, its terrain the ground
     ground = surface_ground(path, flat) if not scope else None
@@ -1765,7 +1765,7 @@ def layout_world(path, flat, cat, scope, all_=False, write=False, sweeps=None, p
             continue
         line_no = inst.line
         old = lines[line_no - 1] if 0 < line_no <= len(lines) else ""
-        new = hint_line(old, written_hint(flat, cat, p, res.at[k]))
+        new = hint_line(old, spec_hint(flat, cat, p, res.at[k]))
         placed.append((p, new.rstrip("\r\n").strip()))
         changes[line_no] = (old, new)
     x0, y0, x1, y1 = spec.box

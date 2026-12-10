@@ -21,22 +21,22 @@ module RiverMesa size 200x260 {
   fs  = SpringN<plate=iron-plate, ore=iron-ore> @(160, 56, rot 2)
   sp  = Split<item=plastic-bar> @(38, 215)
   ss  = SpringN<plate=steel-plate, ore=iron-plate> @(196, 56, rot 2)
-  c0 = Stack<cell=LdsB, n=5> @(30, 150)
+  c0 = Stack<cell=LdsB, n=5> @(30, 162)
   t0 = Beacon1 @(30, 147)
   b0 = Beacon1 @(30, 165)
-  c1 = Stack<cell=LdsB, n=5> @(45, 150)
+  c1 = Stack<cell=LdsB, n=5> @(45, 162)
   t1 = Beacon1 @(45, 147)
   b1 = Beacon1 @(45, 165)
-  c2 = Stack<cell=LdsB, n=5> @(60, 150)
+  c2 = Stack<cell=LdsB, n=5> @(60, 162)
   t2 = Beacon1 @(60, 147)
   b2 = Beacon1 @(60, 165)
-  c3 = Stack<cell=LdsB, n=5> @(75, 150)
+  c3 = Stack<cell=LdsB, n=5> @(75, 162)
   t3 = Beacon1 @(75, 147)
   b3 = Beacon1 @(75, 165)
-  c4 = Stack<cell=LdsB, n=5> @(90, 150)
+  c4 = Stack<cell=LdsB, n=5> @(90, 162)
   t4 = Beacon1 @(90, 147)
   b4 = Beacon1 @(90, 165)
-  c5 = Stack<cell=LdsB, n=5> @(105, 150)
+  c5 = Stack<cell=LdsB, n=5> @(105, 162)
   t5 = Beacon1 @(105, 147)
   b5 = Beacon1 @(105, 165)
   net feo: fe_ore1 -> fs.ore
@@ -63,3 +63,4 @@ module RiverMesa size 200x260 {
   net tcu items copper-plate: c5.cu_out -> tap
   lanes l | tcu
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

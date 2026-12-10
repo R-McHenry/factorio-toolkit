@@ -14,8 +14,8 @@ module SteelMod size 30x58 {
   port fe_in  : in  iron-ore | iron-ore @s3
   port st_out : out steel-plate         @e10
   port fe_tap : out iron-plate          @e30
-  fea = Stack<cell=FurnB, n=13, plate=iron-plate, ore=iron-ore>    @(0, 7)
-  sa  = Stack<cell=FurnB, n=15, plate=steel-plate, ore=iron-plate> @(11, 1)
+  fea = Stack<cell=FurnB, n=13, plate=iron-plate, ore=iron-ore>    @(0, 43)
+  sa  = Stack<cell=FurnB, n=15, plate=steel-plate, ore=iron-plate> @(11, 43)
   net fe:    fe_in -> fea.ore_in
   net fs:    fea.pl_out -> sa.ore_in, fe_tap
   net steel: sa.pl_out -> st_out
@@ -48,3 +48,4 @@ box = Chest<provider, limit=8>                   @(60, 44)
 
 net feed: ore -> bay.ore
 net take limited "the bay's switch stops each lane while the hub has enough": bay.out -> box
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

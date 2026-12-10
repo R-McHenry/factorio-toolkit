@@ -709,14 +709,17 @@ def _child_attaches(flat, path, cat, scope):
 
 def _rigid_shapes(flat, path, cat, scope):
     """``shapes`` and meta of a module instance without a declared size (a Stack): its frame as
-    one footprint, its children's belt ends as one-tile groups. None when its frame is unknown or
-    does not start at its origin."""
+    one footprint, its children's belt ends as one-tile groups, from the frame's own top-left
+    (5.1: a Stack growing north or west reaches behind its origin; ``frame_offset`` is where
+    that top-left stands). None when its frame is unknown or empty."""
     from .expand import _own_frame
     frame = _own_frame(flat, path, cat, {})
-    if frame is None or frame[0] != 0 or frame[1] != 0 or frame[2] <= 0 or frame[3] <= 0:
+    if frame is None or frame[2] <= frame[0] or frame[3] <= frame[1]:
         return None, None
-    size = (int(frame[2]), int(frame[3]))
-    attaches = _child_attaches(flat, path, cat, scope)
+    fx, fy = int(frame[0]), int(frame[1])
+    size = (int(frame[2]) - fx, int(frame[3]) - fy)
+    attaches = [(x - fx, y - fy, d, side, net)
+                for x, y, d, side, net in _child_attaches(flat, path, cat, scope)]
     shapes, meta = [], []
     for rot in range(4):
         w, h = size if rot % 2 == 0 else size[::-1]
@@ -1021,6 +1024,9 @@ def build_spec(flat, cat, module=None, all_=False, plot=None, params=None, groun
             size = frag.size
         at = inst.hints.get("at")
         at = None if at is None else tuple(int(v) for v in at)
+        if at is not None and inst.module is not None and inst.size is None:
+            fx, fy = frame_offset(flat, cat, path)       # the spec places by the frame's top-left
+            at = (at[0] + fx, at[1] + fy, at[2])
         movable = at is None or all_
         if not any(binding.get(role) for role, _ai, _side in meta) and at is not None:
             movable = False                      # nothing pulls it: it stays where it is
@@ -1152,6 +1158,25 @@ def hint_line(line, at):
     if j < len(line) and line[j] == "#":                # a comment: the hint takes the gap
         return line[:i] + " " + text + " " + line[j:]
     return line[:i] + " " + text + line[j:]
+
+
+def frame_offset(flat, cat, path):
+    """(x0, y0): where a module instance without a declared size (a Stack) has its frame's
+    top-left in its own coordinates, (0, 0) for anything else (5.1). The layout's spec places
+    such an instance by that top-left, which is its corner hint plus this offset."""
+    from .expand import _own_frame
+    inst = flat.insts.get(path)
+    if inst is None or inst.module is None or inst.size is not None:
+        return 0, 0
+    frame = _own_frame(flat, path, cat, {})
+    return (0, 0) if frame is None else (int(frame[0]), int(frame[1]))
+
+
+def spec_hint(flat, cat, path, at):
+    """The hint to write for instance ``path`` that the layout's spec put at ``at`` (its turned
+    frame's top-left, ``frame_offset`` included): ``written_hint`` of its corner."""
+    fx, fy = frame_offset(flat, cat, path)
+    return written_hint(flat, cat, path, (at[0] - fx, at[1] - fy, at[2]))
 
 
 def written_hint(flat, cat, path, corner):
@@ -1335,7 +1360,7 @@ def layout_file(path, flat, cat, module=None, all_=False, write=False, sweeps=No
             continue
         line_no = inst.line
         old = lines[line_no - 1] if 0 < line_no <= len(lines) else ""
-        new = hint_line(old, written_hint(flat, cat, p, res.at[k]))
+        new = hint_line(old, spec_hint(flat, cat, p, res.at[k]))
         placed.append((p, new.rstrip("\r\n").strip()))
         changes[line_no] = (old, new)
     x0, y0, x1, y1 = spec.box

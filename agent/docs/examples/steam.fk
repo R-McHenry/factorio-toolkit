@@ -6,7 +6,7 @@
 # Expect: `check steam: 8 machines, 3 nets, 0 check lines`; the boilers at full speed (`steam
 # 3600.00` a minute each), the pump at 10%; no check line at all: `steam: 3 poles, on a grid with
 # generation` (out\floorplan.txt).
-pump = OffshorePump<rate=1200/s>               @(0, 17, rot 3)
+pump = OffshorePump<rate=1200/s>               @(0, 18, rot 3)
 b1   = Boiler<fuel=coal>                       @(2, 13)
 b2   = Boiler<fuel=coal>                       @(10, 13)
 e1   = SteamEngine                             @(2, 0)
@@ -18,3 +18,4 @@ coal = Chest<requester, item=coal, rate=1/s>   @(6, 22)
 net water: pump -> b1, b2
 net steam: b1, b2 -> e1, e2, e3, e4
 net fuel:  coal -> b1, b2
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

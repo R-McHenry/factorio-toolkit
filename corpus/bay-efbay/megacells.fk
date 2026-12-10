@@ -37,7 +37,7 @@ module EEB size 11x4 {
   port ee_out : out electric-engine-unit @n10
   stack a_in -> a_out, eg_in -> eg_out, ee_in -> ee_out
   b = Beacon @(0, 0)
-  u = Asm3<recipe=electric-engine-unit> @(5, 0, rot 3)
+  u = Asm3<recipe=electric-engine-unit> @(5, 3, rot 3)
   net a: a_in -> u, a_out
   net e items engine-unit: eg_in -> u, eg_out
   net g items electronic-circuit: eg_in -> u, eg_out
@@ -56,7 +56,7 @@ module BatB size 11x4 {
   port b_out  : out battery @n10
   stack a_in -> a_out, fc_in -> fc_out, b_in -> b_out
   b = Beacon @(0, 0)
-  u = Chem<recipe=battery> @(5, 0, rot 3)
+  u = Chem<recipe=battery> @(5, 3, rot 3)
   net a: a_in -> u, a_out
   net f items iron-plate: fc_in -> u, fc_out
   net c items copper-plate: fc_in -> u, fc_out
@@ -75,7 +75,7 @@ module FrB size 11x4 {
   port f_out  : out flying-robot-frame @n10
   stack eb_in -> eb_out, sg_in -> sg_out, f_in -> f_out
   b = Beacon @(0, 0)
-  u = Asm3<recipe=flying-robot-frame> @(5, 0, rot 3)
+  u = Asm3<recipe=flying-robot-frame> @(5, 3, rot 3)
   net e items electric-engine-unit: eb_in -> u, eb_out
   net t items battery:              eb_in -> u, eb_out
   lanes e | t
@@ -94,7 +94,7 @@ module ProdB size 11x4 {
   port m_out  : out productivity-module @n10
   stack gr_in -> gr_out, m_in -> m_out
   b = Beacon @(0, 0)
-  u = Asm3<recipe=productivity-module> @(5, 0, rot 3)
+  u = Asm3<recipe=productivity-module> @(5, 3, rot 3)
   net g items electronic-circuit: gr_in -> u, gr_out
   net r items advanced-circuit:   gr_in -> u, gr_out
   lanes g | r
@@ -112,10 +112,11 @@ module EFB size 11x4 {
   port f_out  : out electric-furnace @n10
   stack sb_in -> sb_out, r_in -> r_out, f_in -> f_out
   b = Beacon @(0, 0)
-  u = Asm3<recipe=electric-furnace> @(5, 0, rot 3)
+  u = Asm3<recipe=electric-furnace> @(5, 3, rot 3)
   net s items steel-plate: sb_in -> u, sb_out
   net k items stone-brick: sb_in -> u, sb_out
   lanes s | k
   net r: r_in -> u, r_out
   net o: f_in, u -> f_out
 }
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

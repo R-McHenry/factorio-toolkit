@@ -23,9 +23,10 @@ module GreenB size 10x7 {
 
 cu    = Chest<requester, item=copper-plate, rate=3.20/s> @(2, 30)
 fe    = Chest<requester, item=iron-plate, rate=2.65/s>   @(14, 30)
-green = Stack<cell=GreenB, n=2>                          @(4, 10)
+green = Stack<cell=GreenB, n=2>                          @(4, 17)
 box   = Chest<provider, limit=8>                         @(13, 32)
 
 net cup: cu -> green.in_in
 net fep: fe -> green.in_in
 net g:   green.g_out -> box
+# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

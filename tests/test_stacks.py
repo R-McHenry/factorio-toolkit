@@ -63,9 +63,9 @@ class ElaborationTest(unittest.TestCase):
         self.assertEqual(flat.stacks["line"], ("Cell", 4, None))
         self.assertEqual(sorted(p for p in flat.sealed if p.startswith("line/")),
                          ["line/0", "line/1", "line/2", "line/3"])
-        # far = north: the first cell at the bottom, the rest above it
+        # far = north: the first cell at the Stack's origin, the rest above it (5.1)
         self.assertEqual([flat.insts[f"line/{k}"].hints["at"][:2] for k in range(4)],
-                         [(0, 9), (0, 6), (0, 3), (0, 0)])
+                         [(0, 0), (0, -3), (0, -6), (0, -9)])
         self.assertEqual([(k for k, _i in flat.nets[f"line/f_out_{k}"].drivers).__next__()
                           for k in (1, 2, 3)], ["line/0/f_out", "line/1/f_out", "line/2/f_out"])
         # the product runs the other way: from each cell's g_out into the one before it
@@ -146,19 +146,19 @@ class CarryoverTest(unittest.TestCase):
 
 class FootprintTest(unittest.TestCase):
     def test_a_turned_stack_says_its_box_growth_and_head(self):
-        # P5-NOTES 11: rot 2 turns the Stack about its origin, so it lies west and north of it,
-        # its cells growing south from the head; the boxes are the placed cells'
+        # P5-NOTES 11: rot 2 turns the Stack about its origin, the head's corner (5.1), so its
+        # head lies west of it and its cells grow south from there; the boxes are the placed cells'
         flat = flat_of(LINE.replace("@(0, 4)", "@(0, 4, rot 2)"))
         lay, _ = expand.expand_factory(flat, CAT)
         g = expand.stack_geometry(flat, lay, "line", CAT)
         self.assertEqual((g["box"], g["origin"], g["grow0"], g["grow"], g["head_box"]),
-                         ((-9, -8, 0, 4), (0, 4), "n", "s", (-9, -8, 0, -5)))
-        self.assertEqual(g["turns"][2][1:], ((-9, -8, 0, 4), "s", (-9, -8, 0, -5)))
-        self.assertIn("box -9,-8..0,4 (9x12), origin 0,4 (its SE corner); grows south (north "
-                      "unturned); head line.0 at -9,-8..0,-5", expand.stack_line(flat, lay, "line",
-                                                                                 CAT))
+                         ((-9, 1, 0, 13), (0, 4), "n", "s", (-9, 1, 0, 4)))
+        self.assertEqual(g["turns"][2][1:], ((-9, 1, 0, 13), "s", (-9, 1, 0, 4)))
+        self.assertIn("box -9,1..0,13 (9x12), origin 0,4 (on its edge); grows south (north "
+                      "unturned); head line.0 at -9,1..0,4", expand.stack_line(flat, lay, "line",
+                                                                               CAT))
         text = expand.explain(flat, lay, "line", CAT)
-        self.assertIn("rot 0  box 0,4..9,16", text)
+        self.assertIn("rot 0  box 0,-5..9,7", text)
         self.assertIn("inst      3        Cell", text)
 
 

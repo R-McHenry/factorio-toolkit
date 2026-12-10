@@ -876,6 +876,13 @@ def _param_text(v):
 #: hints with it).
 ORIGIN_HINTS = True
 
+#: 5.1 (ISOTROPY-AUDIT rule 3, step 4): a single machine (a Chest, a Pump, an inserter) turns
+#: about its origin like every other instance: ``@(x, y, rot r)`` puts the top-left corner of its
+#: footprint facing north at (x, y) and turns it r quarter turns clockwise about that point, so a
+#: design turned by hand turns its single machines too. False: the reading before 5.1, its hint
+#: its turned footprint's top-left tile at every rot (``fk migrate-frames`` reads old hints so).
+SINGLE_ORIGIN = True
+
 
 def _turned_frame(frame, rot):
     """``frame`` (x0, y0, x1, y1, unturned) turned ``rot`` quarter turns about its origin: a
@@ -937,7 +944,13 @@ def literal_frame(inst):
 
 
 def turns_in_place(inst):
-    """A single machine: its hint is its top-left tile at every rot (it has no frame to grow)."""
+    """A single machine read the way before 5.1 (``SINGLE_ORIGIN`` False): its hint is its
+    top-left tile at every rot. Since 5.1 nothing turns in place."""
+    return not SINGLE_ORIGIN and is_single(inst)
+
+
+def is_single(inst):
+    """A single machine: a Chest, a Pump, an inserter: one entity, no frame to grow."""
     return inst.module is None and inst.kind != "Literal" and _core(inst) in _SINGLE
 
 
@@ -1607,7 +1620,9 @@ def stack_geometry(flat, lay, path, cat):
     if box is None or hbox is None or rec is None or frame is None:
         return g
     rot = int(rec.rot) % 4                       # a cell's own hint never turns it: the Stack's rot
-    origin = origin_hint((box[0], box[1], rot), frame)[:2]
+    # the placed box's top-left less the frame's own is the corner hint (5.1: a Stack growing
+    # north or west has a frame reaching behind its origin)
+    origin = origin_hint((box[0] - frame[0], box[1] - frame[1], rot), frame)[:2]
     hat = flat.insts[first].hints.get("at") or (0, 0, 0)
     hown = _own_frame(flat, first, cat, frames)
     turns = []
@@ -1616,6 +1631,7 @@ def stack_geometry(flat, lay, path, cat):
         w, h = g["size"]
         for r in range(4):
             cx, cy, _r = corner_hint((origin[0], origin[1], r), frame)
+            cx, cy = cx + frame[0], cy + frame[1]          # the turned frame's top-left
             tw, th = (w, h) if r % 2 == 0 else (h, w)
             tb = _turn_box(hb, r, frame) if r else hb
             tb = (tb[0] - frame[0], tb[1] - frame[1], tb[2] - frame[0], tb[3] - frame[1])
