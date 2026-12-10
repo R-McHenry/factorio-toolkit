@@ -296,10 +296,6 @@ class Layout:
     level: str                                    # "factory" | "surface"
     name: str
     size: tuple | None = None                     # (W, H), factories only
-    #: 5.1 (ISOTROPY-AUDIT step 3): the extent's top-left, (x0, y0) <= (0, 0): a factory's frame
-    #: is the box (x0, y0) .. ``size``, so an instance may stand behind the origin. (0, 0) is the
-    #: frame from the origin, written ``size WxH`` as before; anything else ``box x0,y0 x1,y1``
-    low: tuple = (0, 0)
     insts: dict = field(default_factory=dict)
     covers: dict = field(default_factory=dict)
     plots: dict = field(default_factory=dict)
@@ -310,6 +306,10 @@ class Layout:
     wires: list = field(default_factory=list)     # [Wire], canonical
     ports: dict = field(default_factory=dict)     # "<inst>.<name>" -> PortRec (2.0.41)
     nets: list = field(default_factory=list)      # 5.0.22: nets of the whole a piece is cut from
+    #: 5.1 (ISOTROPY-AUDIT step 3): the extent's top-left, (x0, y0) <= (0, 0): a factory's frame
+    #: is the box (x0, y0) .. ``size``, so an instance may stand behind the origin. (0, 0) is the
+    #: frame from the origin, written ``size WxH`` as before; anything else ``box x0,y0 x1,y1``
+    low: tuple = (0, 0)
 
     def extent(self):
         """(x0, y0, x1, y1): the factory's frame as a box, tiles x0..x1-1 and y0..y1-1 (5.1:
