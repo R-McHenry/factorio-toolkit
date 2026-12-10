@@ -179,6 +179,24 @@ class _Counted(dict):
         return _Counted(self)
 
 
+def _carried_by(goal, have):
+    """What ``have`` {hand name: count} carries at a machine end, items/s: each hand at its
+    options' rate, a hand of a type no option names (one that stood before the search: the
+    options keep only the types no other beats) at its own type's (``own_rates``), never 0.
+    5.0.26 (exp10 route.txt:153: "gets 0.00/s of 0.02/s by 1 inserter")."""
+    own = goal.own_rates
+    return sum(goal.rates.get(n, own.get(n, 0.0)) * c for n, c in have.items())
+
+
+def _met_by_rate(goal, have):
+    """Do the hands in ``have`` carry the end's flow where one of them is of a type no option
+    names (a standing hand)? A search that lays only option types never reads it."""
+    flow = goal.flow
+    if not have or not flow or not goal.own_rates or all(n in goal.rates for n in have):
+        return False
+    return _carried_by(goal, have) >= flow - 1e-9
+
+
 class Tap:
     """A machine (tile rect) fed by inserters of the nets in ``nets``, each picking off a belt
     of the job that holds its item on some lane. ``reject``: ids whose items the machine would
@@ -295,14 +313,20 @@ class Tap:
         on = tree.ride_tiles()
         return sorted((t, key) for t, (_name, key) in self.lent.items() if t in on)
 
+    #: {hand name: items/s} every hand type's own rate (``lanejob``): a standing hand of a
+    #: type no option names (a plain inserter the options dropped as beaten) is credited at it
+    own_rates = {}
+
     def carried(self, have):
-        return sum(self.rates.get(n, 0.0) * c for n, c in have.items())
+        return _carried_by(self, have)
 
     def done(self, have):
-        """Is one option whole in ``have``?"""
+        """Is one option whole in ``have``, or do its hands of a type no option names carry
+        the flow already?"""
         if self.options is None:
             return sum(have.values()) >= self.k
-        return any(all(have.get(n, 0) >= c for n, c in o.hands) for o in self.options)
+        return any(all(have.get(n, 0) >= c for n, c in o.hands) for o in self.options) \
+            or _met_by_rate(self, have)
 
     def far_types(self):
         """Has an option a long hand (a hand of the far row)?"""
@@ -435,11 +459,14 @@ class Put:
     def price(self, name):
         return float(self.prices.get(name, 1.0))
 
+    own_rates = {}                  # as ``Tap.own_rates``
+
     def carried(self, have):
-        return sum(self.rates.get(n, 0.0) * c for n, c in have.items())
+        return _carried_by(self, have)
 
     def done(self, have):
-        return any(all(have.get(n, 0) >= c for n, c in o.hands) for o in self.options)
+        return any(all(have.get(n, 0) >= c for n, c in o.hands) for o in self.options) \
+            or _met_by_rate(self, have)
 
     def far_now(self):
         """Is a set of long hands alone an option that carries all the machine puts out (one

@@ -267,7 +267,7 @@ unrouted` with `sinks 4 of 4 makers on a net reach a sink`. The row still makes 
 what the patch holds: `n=auto 4..30` on that strip gives `sized: ore n=4 (auto 4..30)`, the row
 turned N-S (`4/4 drills on iron-ore`), and nothing is left out.
 
-**Aside: smelter-array.fk.** `SmelterArray<n=24, recipe=iron-plate>` is the older stack row,
+**Aside: smelter-array.fk.** `SmelterArray<n=24, recipe=iron-plate>` is a stack row,
 furnaces on both sides of each plate belt; the library's `SmelterPair` replaces it. On paper
 (`fk rates smelter-array.fk`) 24 furnaces make `iron-plate 450.00` a minute at full speed into
 three chests, since one chest's inserter takes 2.5/s (`smelter-array: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 345 entities, 351 edges, 2 underground pairs`). At plot 33x50 the
@@ -311,7 +311,7 @@ After the build, `fk rates shared-belt.fk` adds the routed section, the belts an
 laid, served in belt order:
 
 ```
-routed shared-belt (V2: the lanes and inserters as laid): 177 connectors and machines; the machines settled in 3 rounds; on shared-belt.fkp as last laid out
+routed shared-belt (the lanes and inserters as laid): 177 connectors and machines; the machines settled in 3 rounds; on shared-belt.fkp as last laid out
   instance           nominal  routed  lowest  limited by
   ore                  1.000   1.000   1.000  as nominal
   coal                 0.144   0.144   0.000  2 of 2 blocked (output backs up)
@@ -475,14 +475,14 @@ check plastic-cell: 31 machines, 24 nets, 0 check lines
 `out\route.txt` begins:
 
 ```
-plastic-cell: compiled  stored line/0 (out/compiled): laid from there wherever each stands next
-plastic-cell: 24 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
-  routed    fuel: 1 -> 1, 1 belts, 0 underground ends, 0 merges, 1 inserters
+plastic-cell: compiled  stored line/0, line/1, line/2, line/3 (out/compiled): laid from there wherever each stands next
+plastic-cell: 15 routed, 0 kept, 9 pass-through (0 pinned from the committed .fkp), 0 failed, 1 pass
+  routed    fuel: 1 -> 1, 5 belts, 0 underground ends, 0 splitters, 2 inserters, lane search (1 drivers on one tree: 1 side-loads)
   routed    gas_: 1 -> 1, 2 pipes, 0 pipe-to-ground pairs
 ```
 
 ```
-plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 176 entities, 122 edges, 0 underground pairs; 65 fluid boxes, 58 fluid joins, 2 pipe-to-ground pairs; 76 fluid boxes, 71 fluid joins, 3 pipe-to-ground pairs
+plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 176 entities, 122 edges, 0 underground pairs; 65 fluid boxes, 58 fluid joins, 2 pipe-to-ground pairs
 ```
 
 **The idea.** When the library has no cell for a machine, write one. `Machine<entity, recipe>` is
@@ -537,8 +537,8 @@ middle furnace of three has two and the end ones one:
 ```
 
 A plain electric furnace makes 37.5 plates/min. Summary: `beacon-cells: 39 nets: 39 connected, 0 open, 0 unrouted; 0 SPILL; 291 entities, 288 edges, 2 underground pairs`. Where the layout can't
-place the beacons (a row), `beacons=8` on the instance counts them anyway (LANGUAGE.md, "Other
-kinds").
+place the beacons (a row), `beacons=8` on the instance counts them anyway (LANGUAGE.md, "Instance
+parameters").
 
 **The achieved hull: shape.fk.** `docs\examples\shape.fk`, plot 36x30. Where `size WxH` stands a
 module may say `shape (x,y) (x,y) ...`: a closed polygon with whole-number corners about its
@@ -1076,7 +1076,7 @@ fk layout layout.fk --from out --write
 
 ```
 layout layout: 11 instances, 0 placed now, 11 kept, 0 fixed; 8 nets; frame 34x44 (--plot)
-  from out/design/layout/nets: 8 of 8 nets routed by the last build; no negotiation record (a build with FK_NEGOTIATE=1 writes design/layout/pressure.json): the price field starts at zero
+  from out/design/layout/nets: 8 of 8 nets routed by the last build; no negotiation record (the route step writes design/layout/pressure.json for the units it negotiates): the price field starts at zero
   per net, real -> estimated: belts 4 -> 0, cab 0 -> 0, circs 1 -> 0, cu 0 -> 0, fe 7 -> 3, gears 1 -> 0, inss 0 -> 0, pipes 2 -> 1
   real belts 15 -> estimated 4 over 8 nets; every net reaches its consumers; 0 hot tiles; 4 sweeps
   took 0.2 s (fkroute)
@@ -1282,7 +1282,7 @@ the boilers run `steam 3600.00` a minute each at full speed and the pump at 10%.
   routed    water: 1 -> 2, 6 pipes, 1 pipe-to-ground pair
 ```
 
-`steam: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 42 entities, 15 edges, 0 underground pairs; 26 fluid boxes, 24 fluid joins, 1 pipe-to-ground pairs; 25 fluid boxes, 23 fluid joins, 2 pipe-to-ground pairs`, and it is the one example with no
+`steam: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 42 entities, 15 edges, 0 underground pairs; 26 fluid boxes, 24 fluid joins, 1 pipe-to-ground pairs`, and it is the one example with no
 check line at all: its engines are a generator, so `out\floorplan.txt` says `steam: 3 poles, on a
 grid with generation`. Place the plot so the pump stands on the shore with water west of it (`rot
 3` faces west).
@@ -1377,7 +1377,7 @@ red-chain: 85 routed, 0 kept, 33 pass-through (0 pinned from the committed .fkp)
   level     chain (RedMod): 9 nets searched, 0 failed, 2.7 s, frame 74x56
   level     the top level: 5 nets searched, 0 failed, 0.0 s, frame 87x71
   level     chain/pl/p1 (Plas2): 3 nets searched, 0 failed, 0.0 s, frame 11x8
-  routed    chain/cu2/1/o: 1 -> 2, laid as chain/cu2/0 laid it (compiled once, PLAN-3.0 §4)
+  routed    chain/cu2/1/o: 1 -> 2, laid as chain/cu2/0 laid it (compiled once)
 ```
 
 (nine `level` lines in all, one per level that searched: `RedMod` its own nine nets in 2.7 s, the
@@ -1406,7 +1406,7 @@ key is a hash of everything the inside is laid to, so a change inside routes it 
 and `fk status` lists the store:
 
 ```
-compiled: 5 modules, 5 entries (router 3.1) in .\out\compiled
+compiled: 5 modules, 5 entries (router 5.0.2) in .\out\compiled
   Circuits: 1 entry, current 35bf8f24dccd1b422051
 ```
 
@@ -1469,8 +1469,8 @@ searched, in under 3 s. `ports-touch port X: @s3 (water) and Y @s4 (petroleum-ga
 adjacent tiles ...`: two fluid ports of different fluids side by side on one edge; their pipes
 join, so leave a tile between them (two ports of one fluid may touch).
 
-**Aside: blue6.fk.** `docs\examples\blue6.fk` (plot 60x40) is an older sealed cell written before
-cells had parameters: `BlueCell6`, 18x6, two units of an engine assembler and an advanced circuit
+**Aside: blue6.fk.** `docs\examples\blue6.fk` (plot 60x40) is a sealed cell with no
+parameters: `BlueCell6`, 18x6, two units of an engine assembler and an advanced circuit
 assembler handing into a blue science assembler, with a pinned `Pole` where no other tile reaches
 the inserters, and `Stack<cell=BlueCell6, n=2>`. It still builds (`blue6: 33 nets: 33 connected, 0 open, 0 unrouted; 0 SPILL; 228 entities, 226 edges, 3 underground pairs`; the route lays
 `blue/1` as `blue/0` laid it), and its `fk check` prints 30 lines, which is why new cells are
@@ -1566,7 +1566,7 @@ pastes it and revives it. In the game the lines have this shape:
 ```
 alone plastic-cell on lab (free): slot X,Y (WxH tiles for 19x27), workspace lab\plastic-cell (from game)
   emptied first: N entities; C chunks generated under the slot
-  route ... 24 routed, 0 kept ...
+  route ... 15 routed, 0 kept, 9 pass-through ...
   report_checks ... 24 nets: 24 connected, 0 open, 0 unrouted ...
   apply lab area X0,Y0,X1,Y1 (free, force lab): N entities designed, N ghosts placed, 0 where designed
   placement plastic-cell: recorded in out/placements/lab.json (fk look plastic-cell, fk diff plastic-cell)
@@ -1657,7 +1657,7 @@ check mate: 3 machines, 2 nets, 0 check lines
 ```
 mate: 2 routed, 0 kept (0 pinned from the committed .fkp), 0 failed, 1 pass
   routed    fe: 1 -> 1, 1 inserter (direct insertion)
-  routed    out: 1 -> 1, 7 belts, 0 underground ends, 0 merges, 0 splitters, 2 inserters, hub 16,11 E
+  routed    out: 1 -> 1, 3 belts, 0 underground ends, 0 splitters, 2 inserters, lane search (1 drivers on one tree)
 ```
 
 ```
@@ -1710,12 +1710,12 @@ Two ways out, each for the whole area at once:
   taken up.
 
 `fk build --over-foreign` does the `fk own` for that build alone; `stop_on foreign` in the build
-script holds the whole paste instead of just those rows (`stop_on mismatch` in an older script
-means the same). The same holds for `fk paste FILE --at X,Y`: it runs on the build's engine, its
+script holds the whole paste instead of just those rows (`stop_on mismatch` is the same
+word). The same holds for `fk paste FILE --at X,Y`: it runs on the build's engine, its
 rows are the toolkit's under `paste/<id>`, and pasting again at the same origin places nothing
 and writes nothing when nothing changed.
 
-The other 3.1 reads: `fk adopt ID|AREA` proposes `set` lines for settings changed in the world (a
+Three more reads: `fk adopt ID|AREA` proposes `set` lines for settings changed in the world (a
 limit, a request, a filter, a circuit condition) as a diff of the module source, and `--write`
 appends them; `fk robots [AREA]` reads the standing roboports against the design's logistic
 chests (how many stand, how many have power, which chests are covered, which roboports are

@@ -93,7 +93,7 @@ class RedgreenRoutedTest(unittest.TestCase):
 
     def test_no_capacity_line(self):
         self.assertEqual(self.checks, [])
-        self.assertTrue(self.lines[0].startswith("routed main (V2: the lanes and inserters as laid)"))
+        self.assertTrue(self.lines[0].startswith("routed main (the lanes and inserters as laid)"))
 
     def test_every_row_runs_as_nominal(self):
         for path, inst in self.flat.insts.items():

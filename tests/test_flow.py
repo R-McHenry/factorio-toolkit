@@ -142,7 +142,7 @@ class FlowTest(unittest.TestCase):
         self.assertIn("# report_rates", rates_txt.split("routed main")[0])
         self.assertEqual(rates_txt.count("# report_rates"), 2)
         self.assertIn("target automation-science-pack 10/min: met", rates_txt)
-        self.assertIn("routed main (V2: the lanes and inserters as laid)", rates_txt)
+        self.assertIn("routed main (the lanes and inserters as laid)", rates_txt)
         self.assertIn("/min routed", rates_txt)
         self.assertIn("inserter hands 1 (no game link", rates_txt)
 
@@ -494,7 +494,7 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(rates_txt.count("# report_rates"), 2)
         # one plot, so the reactor and the kit are part of `world`, not factories of their own
         self.assertNotIn("rates plant (", rates_txt)
-        self.assertRegex(rates_txt, r"routed world \(V2[^\n]*the machines settled in \d+ rounds")
+        self.assertRegex(rates_txt, r"routed world \(the lanes[^\n]*the machines settled in \d+ rounds")
         self.assertRegex(rates_txt, r"\n  smelt +1\.000 +1\.000 +1\.000  as nominal\n")
         with open(os.path.join(game, "out", "route.txt"), encoding="utf-8") as fh:
             self.assertIn("world: 3 routed, 0 kept (0 pinned from the committed .fkp), 0 failed",

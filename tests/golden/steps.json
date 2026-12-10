@@ -59,8 +59,8 @@
      "nauvis.fkp": "81e22cde0ee6873d"
     },
     "verdicts": [
-     "corridor_bound: verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "corridor_bound: verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)"
     ]
    },
    "fresh": {
@@ -74,8 +74,8 @@
      "nauvis.fkp": "81e22cde0ee6873d"
     },
     "verdicts": [
-     "corridor_bound: verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "corridor_bound: verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)"
     ]
    },
    "second": {
@@ -89,8 +89,8 @@
      "nauvis.fkp": "81e22cde0ee6873d"
     },
     "verdicts": [
-     "corridor_bound: verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "corridor_bound: verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)"
     ]
    }
   },
@@ -294,8 +294,8 @@
      "nauvis.fkp": "c84412700c5bae06"
     },
     "verdicts": [
-     "furnace_column: verdict: short (56 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)",
-     "verdict: short (56 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)"
+     "furnace_column: verdict: short (56 nets: 0 not routed, 0 design-bound, 3 limited by setting, 1 unresolved)",
+     "verdict: short (56 nets: 0 not routed, 0 design-bound, 3 limited by setting, 1 unresolved)"
     ]
    },
    "fresh": {
@@ -309,8 +309,8 @@
      "nauvis.fkp": "c84412700c5bae06"
     },
     "verdicts": [
-     "furnace_column: verdict: short (56 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)",
-     "verdict: short (56 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)"
+     "furnace_column: verdict: short (56 nets: 0 not routed, 0 design-bound, 3 limited by setting, 1 unresolved)",
+     "verdict: short (56 nets: 0 not routed, 0 design-bound, 3 limited by setting, 1 unresolved)"
     ]
    },
    "second": {
@@ -324,8 +324,8 @@
      "nauvis.fkp": "c84412700c5bae06"
     },
     "verdicts": [
-     "furnace_column: verdict: short (56 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)",
-     "verdict: short (56 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)"
+     "furnace_column: verdict: short (56 nets: 0 not routed, 0 design-bound, 3 limited by setting, 1 unresolved)",
+     "verdict: short (56 nets: 0 not routed, 0 design-bound, 3 limited by setting, 1 unresolved)"
     ]
    }
   },
@@ -388,8 +388,8 @@
      "nauvis.fkp": "b9dd3b09ab90169d"
     },
     "verdicts": [
-     "hourglass: verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "hourglass: verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)"
     ]
    },
    "fresh": {
@@ -403,8 +403,8 @@
      "nauvis.fkp": "b9dd3b09ab90169d"
     },
     "verdicts": [
-     "hourglass: verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "hourglass: verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)"
     ]
    },
    "second": {
@@ -418,8 +418,8 @@
      "nauvis.fkp": "b9dd3b09ab90169d"
     },
     "verdicts": [
-     "hourglass: verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (1 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "hourglass: verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)",
+     "verdict: short (1 nets: 0 not routed, 0 design-bound, 1 limited by setting, 0 unresolved)"
     ]
    }
   },
@@ -952,8 +952,8 @@
      "nauvis.fkp": "08dc4f8ec76536b5"
     },
     "verdicts": [
-     "beacon-cells: verdict: short (39 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)",
-     "verdict: short (39 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)"
+     "beacon-cells: verdict: short (39 nets: 0 not routed, 0 design-bound, 2 limited by setting, 2 unresolved)",
+     "verdict: short (39 nets: 0 not routed, 0 design-bound, 2 limited by setting, 2 unresolved)"
     ]
    },
    "fresh": {
@@ -967,8 +967,8 @@
      "nauvis.fkp": "08dc4f8ec76536b5"
     },
     "verdicts": [
-     "beacon-cells: verdict: short (39 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)",
-     "verdict: short (39 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)"
+     "beacon-cells: verdict: short (39 nets: 0 not routed, 0 design-bound, 2 limited by setting, 2 unresolved)",
+     "verdict: short (39 nets: 0 not routed, 0 design-bound, 2 limited by setting, 2 unresolved)"
     ]
    },
    "second": {
@@ -982,8 +982,8 @@
      "nauvis.fkp": "08dc4f8ec76536b5"
     },
     "verdicts": [
-     "beacon-cells: verdict: short (39 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)",
-     "verdict: short (39 nets: 0 not routed, 0 design-bound, 0 limited by setting, 4 unresolved)"
+     "beacon-cells: verdict: short (39 nets: 0 not routed, 0 design-bound, 2 limited by setting, 2 unresolved)",
+     "verdict: short (39 nets: 0 not routed, 0 design-bound, 2 limited by setting, 2 unresolved)"
     ]
    }
   },
@@ -999,8 +999,8 @@
      "nauvis.fkp": "e70eb50657d639a9"
     },
     "verdicts": [
-     "belt-switch: verdict: short (116 nets: 0 not routed, 25 design-bound, 0 limited by setting, 20 unresolved)",
-     "verdict: short (116 nets: 0 not routed, 25 design-bound, 0 limited by setting, 20 unresolved)"
+     "belt-switch: verdict: short (116 nets: 0 not routed, 25 design-bound, 10 limited by setting, 10 unresolved)",
+     "verdict: short (116 nets: 0 not routed, 25 design-bound, 10 limited by setting, 10 unresolved)"
     ]
    },
    "fresh": {
@@ -1014,8 +1014,8 @@
      "nauvis.fkp": "e70eb50657d639a9"
     },
     "verdicts": [
-     "belt-switch: verdict: short (116 nets: 0 not routed, 25 design-bound, 0 limited by setting, 20 unresolved)",
-     "verdict: short (116 nets: 0 not routed, 25 design-bound, 0 limited by setting, 20 unresolved)"
+     "belt-switch: verdict: short (116 nets: 0 not routed, 25 design-bound, 10 limited by setting, 10 unresolved)",
+     "verdict: short (116 nets: 0 not routed, 25 design-bound, 10 limited by setting, 10 unresolved)"
     ]
    },
    "second": {
@@ -1029,8 +1029,8 @@
      "nauvis.fkp": "e70eb50657d639a9"
     },
     "verdicts": [
-     "belt-switch: verdict: short (116 nets: 0 not routed, 25 design-bound, 0 limited by setting, 20 unresolved)",
-     "verdict: short (116 nets: 0 not routed, 25 design-bound, 0 limited by setting, 20 unresolved)"
+     "belt-switch: verdict: short (116 nets: 0 not routed, 25 design-bound, 10 limited by setting, 10 unresolved)",
+     "verdict: short (116 nets: 0 not routed, 25 design-bound, 10 limited by setting, 10 unresolved)"
     ]
    }
   },
@@ -1328,8 +1328,8 @@
      "nauvis.fkp": "d67fc3944b3ffb62"
     },
     "verdicts": [
-     "compact-mall: verdict: short (20 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (20 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "compact-mall: verdict: short (20 nets: 0 not routed, 1 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (20 nets: 0 not routed, 1 design-bound, 0 limited by setting, 0 unresolved)"
     ]
    },
    "fresh": {
@@ -1343,8 +1343,8 @@
      "nauvis.fkp": "d67fc3944b3ffb62"
     },
     "verdicts": [
-     "compact-mall: verdict: short (20 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (20 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "compact-mall: verdict: short (20 nets: 0 not routed, 1 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (20 nets: 0 not routed, 1 design-bound, 0 limited by setting, 0 unresolved)"
     ]
    },
    "second": {
@@ -1358,8 +1358,8 @@
      "nauvis.fkp": "d67fc3944b3ffb62"
     },
     "verdicts": [
-     "compact-mall: verdict: short (20 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)",
-     "verdict: short (20 nets: 0 not routed, 0 design-bound, 0 limited by setting, 1 unresolved)"
+     "compact-mall: verdict: short (20 nets: 0 not routed, 1 design-bound, 0 limited by setting, 0 unresolved)",
+     "verdict: short (20 nets: 0 not routed, 1 design-bound, 0 limited by setting, 0 unresolved)"
     ]
    }
   },
@@ -2050,8 +2050,8 @@
      "red-chain.fkp": "936bd5f956ee2513"
     },
     "verdicts": [
-     "red-chain: verdict: short (127 nets: 0 not routed, 5 design-bound, 0 limited by setting, 21 unresolved)",
-     "verdict: short (127 nets: 0 not routed, 5 design-bound, 0 limited by setting, 21 unresolved)"
+     "red-chain: verdict: short (127 nets: 0 not routed, 5 design-bound, 13 limited by setting, 8 unresolved)",
+     "verdict: short (127 nets: 0 not routed, 5 design-bound, 13 limited by setting, 8 unresolved)"
     ]
    },
    "fresh": {
@@ -2065,8 +2065,8 @@
      "red-chain.fkp": "936bd5f956ee2513"
     },
     "verdicts": [
-     "red-chain: verdict: short (127 nets: 0 not routed, 5 design-bound, 0 limited by setting, 21 unresolved)",
-     "verdict: short (127 nets: 0 not routed, 5 design-bound, 0 limited by setting, 21 unresolved)"
+     "red-chain: verdict: short (127 nets: 0 not routed, 5 design-bound, 13 limited by setting, 8 unresolved)",
+     "verdict: short (127 nets: 0 not routed, 5 design-bound, 13 limited by setting, 8 unresolved)"
     ]
    },
    "second": {
@@ -2080,8 +2080,8 @@
      "red-chain.fkp": "936bd5f956ee2513"
     },
     "verdicts": [
-     "red-chain: verdict: short (127 nets: 0 not routed, 5 design-bound, 0 limited by setting, 21 unresolved)",
-     "verdict: short (127 nets: 0 not routed, 5 design-bound, 0 limited by setting, 21 unresolved)"
+     "red-chain: verdict: short (127 nets: 0 not routed, 5 design-bound, 13 limited by setting, 8 unresolved)",
+     "verdict: short (127 nets: 0 not routed, 5 design-bound, 13 limited by setting, 8 unresolved)"
     ]
    }
   },

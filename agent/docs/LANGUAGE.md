@@ -73,7 +73,7 @@ the fix.
 | a machine | `when COND` | the machine runs only while COND holds (chapter 9) |
 | a machine | `guard` | its inserters take only its recipe's ingredients, from a red wire the machine drives; every inserter filters, plain ones too (`cannot-filter` only for a hand the catalog gives no filter slots) |
 | a machine | `fill=50` | = `set NAME.out -> CHEST: if=ITEM<50` and `set NAME.in: if=ITEM<50` on the chest's red wire: the machine stops at most one craft past N, no robots |
-| a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default); `inserter=fast-inserter` means fast and nothing else. A single machine's `inserter=` does nothing: its hands are the router's (`route --hand`) |
+| a row | `inserter=inserter`, `inserter=any` | plain hands, or the lowest hand the network can build, raised by the `hands` step where the flow needs it (the default); `inserter=fast-inserter` means fast and nothing else. On a single machine, `inserter=` names the hand at each of its ends: the router's short hands there become that inserter and stay the design's; a long-handed one the route needs stays, with a `named-hand` line |
 | a sealed instance | `size WxH`, `gap N`, `retired`, `temporary until ...` | its frame (a plot's ground), tiles kept free round it, its lifecycle (chapter 12) |
 | any kind | `cb.FIELD=`, `bp.FIELD=` | any setting of any building, as the game's blueprint names it (Circuits, below) |
 
@@ -107,7 +107,7 @@ that list equal to the file); **`game\routing.fk`** holds pieces for steering th
 | `Constant<signals="S=N, T=M">`, `Decider<if, out>`, `Arithmetic<calc, out>` | combinators (Circuits, below) | wires (chapter 9, 10) |
 | `Literal<file="x.json">` | entities exactly as given: a blueprint string (`.txt`), JSON `{"bp": "0e..."}`, or an entity list `[{"name": "roboport", "x": 2, "y": 2, "direction": 0}]`, each setting itself (`"request"`, `"recipe"`, `"config"`, `"control_behavior"` and the game's other fields, kept as its `cb.`/`bp.` settings; a field the build writes itself, like `"tags"`, is a `literal-dropped` line). Its frame is its entities' box. `fk capture` writes one from anything built (Literals, below) | none (chapter 13, 14) |
 | `Bus<belts=4, length, item, load=s11, tap=n26\|s33>` | Rory's bus: `belts` belts of one item running east at rot 0, loads and taps as ports (A bus, below) | one belt per port (chapter 8) |
-| `AsmRow<n, recipe>`, `SmelterRow<n, recipe>`, `LabRow<n>`, `SmelterArray<n, recipe>`, `CircuitStack<n>` | rows the toolkit lays for you, the older way. They still build and are not for new designs: each has a library cell that replaces it, and `fk check` names it (`row-cell`). A row is counterflow: its belts attach at its head, the west end at rot 0 | at the head (chapter 1, 3, 5) |
+| `AsmRow<n, recipe>`, `SmelterRow<n, recipe>`, `LabRow<n>`, `SmelterArray<n, recipe>`, `CircuitStack<n>` | rows the toolkit lays for you. Each has a library cell that replaces it, and `fk check` names it (`row-cell`); new lines are Stacks of cells. A row is counterflow: its belts attach at its head, the west end at rot 0 | at the head (chapter 1, 3, 5) |
 | `TurretRow<n, ammo=firearm-magazine>` | n gun turrets taking ammo from a net (a sink) | an inserter each |
 
 ### The prelude
