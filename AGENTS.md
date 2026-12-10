@@ -5,14 +5,16 @@ For sessions that work on the toolkit.
 ## What is where
 
 - **The spec:** SPEC.md, the one spec.
-- **The plan:** `..\WORK-PLAN.md`.
+- **The plan:** WORK-PLAN.md. There are no users: nothing has to keep working for a player while
+  the toolkit is reworked.
+- **Where it stands:** STATE.md.
 - **`fkcore/`:** the core. `tests/` and `tools/` beside it.
 
 ## Building it
 
 - **Main is where work comes together.** This folder stays checked out on `main`. A branch left
   unmerged drifts: 3.0 sat on its branch for a week and never reached main. Release numbers are
-  assigned on main at merge time, and `..\STATE.md` says where main stands. A deploy from a commit
+  assigned on main at merge time, and STATE.md says where main stands. A deploy from a commit
   (with its sha recorded) can be traced; one from a dirty tree can't.
 - **Start of a session:** `python tools/branches.py` prints main's version, every branch with
   commits not on main, dirty worktrees, and whether STATE.md is older than the last tag.

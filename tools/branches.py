@@ -1,7 +1,7 @@
 """tools/branches.py: where the toolkit stands, for a session's first minute (3.1).
 
 Prints main's sha, version and tag; every branch with commits not on main, how many and how old;
-every worktree and whether it is dirty; and whether ``..\\STATE.md`` is older than main's last
+every worktree and whether it is dirty; and whether ``STATE.md`` is older than main's last
 tag. Read-only. Run it from anywhere::
 
     python tools/branches.py [--repo PATH]
@@ -75,7 +75,7 @@ def main(argv=None):
                 print(f"  {mark:9} {branch or 'detached':28} {wt}")
             wt, branch = None, None
 
-    state = os.path.join(os.path.dirname(repo), "STATE.md")
+    state = os.path.join(repo, "STATE.md")
     if os.path.exists(state):
         head = open(state, encoding="utf-8").readline().strip()
         tag_ts = git(repo, "log", "-1", "--format=%ct", tag) if tag else "0"
