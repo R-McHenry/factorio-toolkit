@@ -181,7 +181,7 @@ _HAND_TYPES = ("burner-inserter", "inserter", "fast-inserter", "bulk-inserter", 
 
 def _own_rates(cat, onto_belt, ctx):
     """{hand name: items/s} of every inserter type at the force's hand sizes: what a standing
-    hand of a type the options left out carries (``lanesearch.Tap.own_rates``; 5.0.25)."""
+    hand of a type the options left out carries (``lanesearch.Tap.own_rates``; 5.0.26)."""
     from . import lanes as lanesmod
     hsize, bsize = ctx.hand_size
     got = {}

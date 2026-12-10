@@ -1,4 +1,4 @@
-# 5.0.25: rate feedback that says what the build carries (2026-12-09)
+# 5.0.26: rate feedback that says what the build carries (2026-12-09)
 
 Players pick their next routing step from judge.txt, route.txt's `short:` lines and
 report_rates. An investigation of exp10's last build on 5.0.23 found some of that feedback false.
@@ -37,6 +37,12 @@ inserter; 1 fast-inserter would meet it").
 leaves a rung out (`tier --allow yellow`, `hands --allow inserter`), and the judge reads it as a
 setting on a net where a connector of that kind is full: a full lane for the tier list, a full
 hand for the hands list. Such a shortfall is `limited by setting`. A stated bound still comes first.
+- The tier step's default list is `yellow`, so a default build counts it too: a full yellow lane
+  reads `limited by setting` (`tier --allow yellow,red` is what lifts it). The golden examples:
+  belt-switch 20 unresolved -> 10 unresolved and 10 limited by setting, red-chain 21 -> 8 and 13,
+  beacon-cells 4 -> 2 and 2, furnace_column 4 -> 1 and 3, hourglass and corridor_bound 1 -> 0 and 1.
+- G1 moved one net the other way: compact-mall's `products` is design-bound (its chest states
+  0.5/s of drills; the net's drivers make 0.25/s of drills, which the two-item sum had hidden).
 
 **G10, `net NAME rate=...:`.** It said `expected ':', got 'rate'`; it now says a net has no rate
 of its own and that rate= goes on an end, a port or an assert.
@@ -53,4 +59,7 @@ as the full figure). `fk explain NET` is described as what it prints (items, end
 
 **Tests.** test_judge (a two-item driver; an --allow list counts where its kind binds),
 test_ports2 ReportTest, test_lanejob StandingHandTest, test_lang (the rate= message); contract
-surface regenerated (`AskNet.items`).
+surface regenerated (`AskNet.items`); tests/golden/steps.json taken again (verdict lines only, the
+7 cases above). router_tests --full: 866 of 866. test_flow's
+`test_the_default_script_builds_redgreen` fails on main 5.0.23 too (a `research-unknown` check
+it does not list), unchanged here.

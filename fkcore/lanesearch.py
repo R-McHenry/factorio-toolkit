@@ -183,7 +183,7 @@ def _carried_by(goal, have):
     """What ``have`` {hand name: count} carries at a machine end, items/s: each hand at its
     options' rate, a hand of a type no option names (one that stood before the search: the
     options keep only the types no other beats) at its own type's (``own_rates``), never 0.
-    5.0.25 (exp10 route.txt:153: "gets 0.00/s of 0.02/s by 1 inserter")."""
+    5.0.26 (exp10 route.txt:153: "gets 0.00/s of 0.02/s by 1 inserter")."""
     own = goal.own_rates
     return sum(goal.rates.get(n, own.get(n, 0.0)) * c for n, c in have.items())
 

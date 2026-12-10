@@ -106,7 +106,7 @@ class OneJudge(_Case):
         self.assertAlmostEqual(j.nets["fe"].got, 1.0)          # together: the total
 
     def test_a_driver_of_a_two_item_net_is_graded_on_its_own_item(self):
-        """5.0.25 (exp10's sci_r/i): a requester of two items at a stated 1/s into two red
+        """5.0.26 (exp10's sci_r/i): a requester of two items at a stated 1/s into two red
         science machines puts on what they take of each item, 0.2/s, and is met: the bar is
         its own item's demand, not the net's two items summed (0.4/s)."""
         text = ("req = Chest<requester, item=\"copper-plate,iron-gear-wheel\", rate=1/s> @(0, 0)\n"
@@ -144,7 +144,7 @@ class Classes(_Case):
         self.assertIn("route --hand inserter", j.nets["fe"].why)
 
     def test_an_allow_list_counts_where_its_kind_binds(self):
-        """5.0.25: the tier and hands steps' --allow lists are settings the designer chose; a
+        """5.0.26: the tier and hands steps' --allow lists are settings the designer chose; a
         hand list caps a net whose hands are full, a tier list only one whose lanes are."""
         _t, j = self.judged(self.THIN, self.SLOW, capped=["hands --allow inserter"])
         self.assertEqual(j.nets["fe"].cls, "limited-by-setting")

@@ -1086,7 +1086,7 @@ def report_rates(flats, cat, *, models=None, layouts=None, surface=None, sizing=
                                 "(force=steps.Force(...))")
             r_ = laid[factory] = routed.solve(flat, lay, cat, model, hand=force.hand,
                                               bulk_hand=force.bulk_hand)
-            # 5.0.25: the ask table reads a module port's row off the belt at its edge, and
+            # 5.0.26: the ask table reads a module port's row off the belt at its edge, and
             # gives a net whose consumers ask nothing as routed the design's figure
             rlines, rchecks = routed.report(r_, factory, asks(flat, cat), cat)
             lines += rlines + [""]
@@ -1889,7 +1889,7 @@ def judge(flat, layout, cat, table, *, force=None, failed=None, capped=(), only=
             need = tn.items[r.item][1] if r.item in tn.items else tn.demand
             if r.role == "driver" and need is not None:
                 # a driver shows no more than its net takes of its item: a stated 9/s into
-                # 4/s of need (5.0.25: of its own item; a two-item net's other item is not its)
+                # 4/s of need (5.0.26: of its own item; a two-item net's other item is not its)
                 bar = min(bar, need)
             met = got >= bar * tol - 1e-9
             if not met and r.role == "driver" and k not in alone and r.net in turns:
@@ -2047,7 +2047,7 @@ def search(data, cat=None, *, flat=None, net=None, role=None, kind=None, area=No
     return out
 
 
-#: the words of a step's --allow list in ``judge``'s ``capped`` (5.0.25): each counts only on a
+#: the words of a step's --allow list in ``judge``'s ``capped`` (5.0.26): each counts only on a
 #: net where a connector of its kind is full (``_caps_that_bind``)
 ALLOW_CAPS = {"tier --allow": "lane", "hands --allow": "hand"}
 
@@ -2055,7 +2055,7 @@ ALLOW_CAPS = {"tier --allow": "lane", "hands --allow": "hand"}
 def _caps_that_bind(capped, net, lay, lg, runs, carried):
     """The words of ``capped`` that cap ``net``: every word, but a ``tier --allow`` one only
     where one of the net's lanes is full in a run of the judge (a faster belt was the setting's
-    to give), a ``hands --allow`` one only where one of its hands is (5.0.25: a cap the
+    to give), a ``hands --allow`` one only where one of its hands is (5.0.26: a cap the
     designer chose that binds is limited by setting, not unresolved). ``carried``: {} the
     first time, filled here with ``routed.lane_nets``."""
     kinds = {w: k for w in capped for pre, k in ALLOW_CAPS.items() if w.startswith(pre)}

@@ -3929,7 +3929,7 @@ def _routed_rates(a, flat, model, cat):
     r_ = routed.solve(flat, lay, cat, model, hand=hand, bulk_hand=bulk)
     from . import steps as stepsmod
     try:
-        table = stepsmod.asks(flat, cat)       # 5.0.25: port rows off their edge belts
+        table = stepsmod.asks(flat, cat)       # 5.0.26: port rows off their edge belts
     except Exception:                          # a view the table can't be worked for: as before
         table = None
     lines, checks = routed.report(r_, None, table, cat)

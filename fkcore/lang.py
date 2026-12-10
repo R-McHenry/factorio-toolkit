@@ -1321,7 +1321,7 @@ class _P:
             if not why:
                 self.err("limited \"\": say what limits the net, or write a bare limited", tok)
         if self.peek().kind == "word" and self.peek().text == "rate":
-            # 5.0.25 (exp10): the bare "expected ':', got 'rate'" said nothing of where it goes
+            # 5.0.26 (exp10): the bare "expected ':', got 'rate'" said nothing of where it goes
             self.err(f"net {name} rate=: a net has no rate of its own; write rate= on an end "
                      f"(`net {name}: a -> b rate=2/s`), on a port, or as an assert "
                      "(`assert b.rate >= 2/s`)", self.peek())

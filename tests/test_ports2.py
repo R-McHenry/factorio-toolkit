@@ -281,7 +281,7 @@ class RecordTest(unittest.TestCase):
 
 class ReportTest(unittest.TestCase):
     def test_a_net_into_a_module_port_reads_its_belt_at_the_edge(self):
-        """5.0.25 (exp10 fe_c1, fe_o2): report_rates' asked/got row of a net ending at a module
+        """5.0.26 (exp10 fe_c1, fe_o2): report_rates' asked/got row of a net ending at a module
         port read 0.000 0.000, looking for lanes the port has none of; it reads the belt at
         the frame's edge, as the judge does."""
         flat, _lay, r = build(RIB)

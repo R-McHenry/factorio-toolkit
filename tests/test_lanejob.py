@@ -346,7 +346,7 @@ class NoFallbackTest(unittest.TestCase):
 
 class StandingHandTest(unittest.TestCase):
     def test_a_standing_hand_the_options_left_out_carries_its_own_rate(self):
-        """5.0.25 (exp10 route.txt:153, "gets 0.00/s of 0.02/s by 1 inserter; 1 fast-inserter
+        """5.0.26 (exp10 route.txt:153, "gets 0.00/s of 0.02/s by 1 inserter; 1 fast-inserter
         would meet it"): the options keep only the hand types no other beats, and a plain hand
         that stood was credited 0/s. It carries its own type's rate, and meets a small flow."""
         job = route.NetJob("x", starts=[((0, 0), 1)], taps=[("m", (4, 4, 5, 5))])

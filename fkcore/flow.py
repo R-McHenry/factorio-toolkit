@@ -120,7 +120,7 @@ class Ctx:
     last: object = None                              # the last step's result (fkcore.steps), where it has one
     check_extra: tuple = ()                          # a script's own findings for the next report_checks
     hand_requested: str | None = None                # route's --hand, as written (2.0.15)
-    #: 5.0.25: {"tier" | "hands": "tier --allow yellow"} the --allow lists of the tier and hands
+    #: 5.0.26: {"tier" | "hands": "tier --allow yellow"} the --allow lists of the tier and hands
     #: steps that leave a rung out, as the judge's capped words (``steps.ALLOW_CAPS``)
     allow_caps: dict = field(default_factory=dict)
     #: 12-08: {factory: {scope: NetSettings}} the route step routed under (the judge's limits)

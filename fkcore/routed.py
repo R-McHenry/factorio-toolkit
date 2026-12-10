@@ -784,7 +784,7 @@ def report(r: Routed, factory=None, asks=None, cat=None):
     """-> (report lines, too-thin checks). ``asks``: the factory's ask table (``steps.asks``)
     and ``cat``, with which a module port's row reads the belt at its edge (``_port_nodes``) and
     a net whose consumers ask nothing as routed (starved upstream) shows the table's figure,
-    marked ``*`` (5.0.25)."""
+    marked ``*`` (5.0.26)."""
     flat, res, lg = r.flat, r.res, r.lg
     where = f"{factory} " if factory else ""
     head = (f"routed {factory or flat.name} (the lanes and inserters as laid): "

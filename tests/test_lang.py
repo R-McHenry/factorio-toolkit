@@ -59,7 +59,7 @@ class ParseTest(unittest.TestCase):
             lang.parse("c = Chest<rate=3/day>\n", "t.fk")
 
     def test_a_rate_on_the_net_says_where_rate_goes(self):
-        # 5.0.25 (exp10): "expected ':', got 'rate'" said nothing of where it goes
+        # 5.0.26 (exp10): "expected ':', got 'rate'" said nothing of where it goes
         with self.assertRaises(lang.FkSyntaxError) as cm:
             lang.parse("net fe rate=2/s: a -> b\n", "t.fk")
         self.assertIn("write rate= on an end", str(cm.exception))
