@@ -34,7 +34,7 @@ inserter; 1 fast-inserter would meet it").
   the net needs them now); 21 of 23 carriers kept`. The laid net is the same entity for entity.
 
 **G6, `--allow` caps judged `unresolved`.** The tier and hands steps record an `--allow` list that
-leaves a rung out (`tier --allow yellow`, `hands --allow inserter`), and the judge reads it as a
+leaves a hand kind or belt tier out (`tier --allow yellow`, `hands --allow inserter`), and the judge reads it as a
 setting on a net where a connector of that kind is full: a full lane for the tier list, a full
 hand for the hands list. Such a shortfall is `limited by setting`. A stated bound still comes first.
 - The tier step's default list is `yellow`, so a default build counts it too: a full yellow lane
@@ -48,7 +48,7 @@ hand for the hands list. Such a shortfall is `limited by setting`. A stated boun
 of its own and that rate= goes on an end, a port or an assert.
 
 **Not changed, G9.** The hands step's `too-thin` checks are worked after held hands are put back
-on their committed rung (hands.py builds them from the final rungs). A held plain hand under its
+on their committed kind (hands.py builds them from the final kinds). A held plain hand under its
 flow gets one: measured on the test_hands gear codebase without out/avail.json (9 hands held, 6
 the flow would have changed, too-thin on both nets).
 
