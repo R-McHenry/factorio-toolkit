@@ -55,6 +55,18 @@ this release has neither it nor `fk migrate-origins`.
 - **Unit tests:** 287 modules, 282 pass. The five that fail, fail on main `c59f0f6` the same way:
   test_design's routing library, test_flow's redgreen check list, test_build_speed_2126's
   `_ladder`, and test_circuit_poles_order and test_wire_ports, which do not import.
-- **Against a game** (the laptop's headless server, `tools/laptop_server.py`): `own`, `turned` and
-  `wireports` pass, the last a sealed module with a pinned wire port that robots build.
-- **Not run:** the isotropy suite, and a game read-back of an even-sided machine at each rot.
+- **Against a game** (the laptop's headless server, `tools/laptop_server.py`):
+  - `cells` (new): a chest, a pump, a stone furnace and an assembler, alone and inside a module,
+    each at every rot, 32 machines. Each stands on the cells the spec gives, read from the game's
+    own bounding boxes, and each pump faces as its rot says.
+  - `own`, `turned` and `wireports` pass, the last a sealed module with a pinned wire port that
+    robots build.
+- **Isotropy suite** (`tools/isotropy.py --suite`): all 30 designs give the line they give on
+  main `c59f0f6`, part for part. The single machines, the Literal, bus4, red and mall-loop pass
+  at every rot; the rest differ only where they differ on main (cover, hulls and equal-cost
+  routes). The five iron designs read exp10's game folder, here a copy rewritten to cells
+  (`FK_ISO_EXP10` names the folder).
+- **A 5.0.28 game folder rewritten** (a copy of exp10's, 15 files): 5.1.2's `fk migrate-frames`
+  first (6 hints), then 106 hints, 108 pinned ports and 3 Literal boxes by the rules above. 131
+  designs lay the same 1,507 entities on main before and on this release after: each file as it
+  stands, and each of its modules alone at every rot.

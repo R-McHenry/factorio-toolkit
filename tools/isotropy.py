@@ -70,7 +70,7 @@ from fkcore import expand, flow  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 EX = os.path.join(ROOT, "agent", "docs", "examples")
-EXP10 = r"C:\fk-exp\exp10\game"
+EXP10 = os.environ.get("FK_ISO_EXP10", r"C:\fk-exp\exp10\game")
 
 #: the template's steps through report_checks (tests/test_examples_docs.py's SCRIPT)
 SCRIPT = """read_surface    nauvis
