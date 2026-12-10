@@ -6,10 +6,10 @@ import Asm3, Beacon from "pucells.fk"
 # red science: a gear assembler hands straight to the pack assemblers above and below it; iron |
 # copper up the west belt, a lane each, packs back down the east belt (~1.5/s a cell)
 module RedSciB size 10x11 {
-  port in_in  : in  iron-plate | copper-plate @s3
-  port in_out : out iron-plate | copper-plate @n3
-  port r_in   : in  automation-science-pack @n9
-  port r_out  : out automation-science-pack @s9
+  port in_in  : in  iron-plate | copper-plate @(3, 10, s)
+  port in_out : out iron-plate | copper-plate @(3, 0, n)
+  port r_in   : in  automation-science-pack @(9, 0, n)
+  port r_out  : out automation-science-pack @(9, 10, s)
   stack in_in -> in_out, r_out -> r_in
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 5)
@@ -27,10 +27,10 @@ module RedSciB size 10x11 {
 # One beaconed assembler, its inputs up the west belt (a lane each), its product back down the
 # outer east belt (the long hand), as ProdB but flowing south to the chain's heads.
 module Asm2B<recipe, a, b, out> size 11x4 {
-  port ab_in  : in  $a | $b @s3
-  port ab_out : out $a | $b @n3
-  port o_in   : in  $out @n10
-  port o_out  : out $out @s10
+  port ab_in  : in  $a | $b @(3, 3, s)
+  port ab_out : out $a | $b @(3, 0, n)
+  port o_in   : in  $out @(10, 0, n)
+  port o_out  : out $out @(10, 3, s)
   stack ab_in -> ab_out, o_out -> o_in
   b = Beacon @(1, 1)
   u = Asm3<recipe=$recipe> @(6, 1, rot 3)
@@ -42,10 +42,10 @@ module Asm2B<recipe, a, b, out> size 11x4 {
 
 # the same with one input on both lanes of the west belt (gears)
 module Asm1B<recipe, a, out> size 11x4 {
-  port ab_in  : in  $a | $a @s3
-  port ab_out : out $a | $a @n3
-  port o_in   : in  $out @n10
-  port o_out  : out $out @s10
+  port ab_in  : in  $a | $a @(3, 3, s)
+  port ab_out : out $a | $a @(3, 0, n)
+  port o_in   : in  $out @(10, 0, n)
+  port o_out  : out $out @(10, 3, s)
   stack ab_in -> ab_out, o_out -> o_in
   b = Beacon @(1, 1)
   u = Asm3<recipe=$recipe> @(6, 1, rot 3)
@@ -55,12 +55,12 @@ module Asm1B<recipe, a, out> size 11x4 {
 
 # three inputs (inserters): a | b up the west belt, c up the inner east belt (LdsB's hands)
 module Asm3B<recipe, a, b, c, out> size 11x4 {
-  port ab_in  : in  $a | $b @s3
-  port ab_out : out $a | $b @n3
-  port c_in   : in  $c | $c @s9
-  port c_out  : out $c | $c @n9
-  port o_in   : in  $out @n10
-  port o_out  : out $out @s10
+  port ab_in  : in  $a | $b @(3, 3, s)
+  port ab_out : out $a | $b @(3, 0, n)
+  port c_in   : in  $c | $c @(9, 3, s)
+  port c_out  : out $c | $c @(9, 0, n)
+  port o_in   : in  $out @(10, 0, n)
+  port o_out  : out $out @(10, 3, s)
   stack ab_in -> ab_out, c_in -> c_out, o_out -> o_in
   b = Beacon @(1, 1)
   u = Asm3<recipe=$recipe> @(6, 1, rot 3)
@@ -74,10 +74,10 @@ module Asm3B<recipe, a, b, c, out> size 11x4 {
 # transport belts: a gear assembler hands straight to the belt assembler below it; iron up both
 # lanes of the west belt, belts back down the east one (GreenB's shape)
 module TbB size 10x7 {
-  port in_in  : in  iron-plate | iron-plate @s3
-  port in_out : out iron-plate | iron-plate @n3
-  port t_in   : in  transport-belt @n9
-  port t_out  : out transport-belt @s9
+  port in_in  : in  iron-plate | iron-plate @(3, 6, s)
+  port in_out : out iron-plate | iron-plate @(3, 0, n)
+  port t_in   : in  transport-belt @(9, 0, n)
+  port t_out  : out transport-belt @(9, 6, s)
   stack in_in -> in_out, t_out -> t_in
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 4)
@@ -91,12 +91,12 @@ module TbB size 10x7 {
 # one beaconed lab: red | green up the west belt, blue | purple up the inner east belt, yellow up
 # the outer east one (PUB's three hands). Stacked north, the labs share the three belts.
 module LabB size 11x4 {
-  port rg_in  : in  automation-science-pack | logistic-science-pack  @s3
-  port rg_out : out automation-science-pack | logistic-science-pack  @n3
-  port bp_in  : in  chemical-science-pack | production-science-pack  @s9
-  port bp_out : out chemical-science-pack | production-science-pack  @n9
-  port y_in   : in  utility-science-pack | utility-science-pack      @s10
-  port y_out  : out utility-science-pack | utility-science-pack      @n10
+  port rg_in  : in  automation-science-pack | logistic-science-pack  @(3, 3, s)
+  port rg_out : out automation-science-pack | logistic-science-pack  @(3, 0, n)
+  port bp_in  : in  chemical-science-pack | production-science-pack  @(9, 3, s)
+  port bp_out : out chemical-science-pack | production-science-pack  @(9, 0, n)
+  port y_in   : in  utility-science-pack | utility-science-pack      @(10, 3, s)
+  port y_out  : out utility-science-pack | utility-science-pack      @(10, 0, n)
   stack rg_in -> rg_out, bp_in -> bp_out, y_in -> y_out
   b = Beacon @(1, 1)
   l = Lab @(6, 1)
@@ -112,10 +112,10 @@ module LabB size 11x4 {
 # inserters: a gear assembler hands straight to the inserter assembler below it; iron | green
 # circuits up the west belt, inserters back down the east one (TbB's shape)
 module InsB size 10x7 {
-  port in_in  : in  iron-plate | electronic-circuit @s3
-  port in_out : out iron-plate | electronic-circuit @n3
-  port i_in   : in  inserter @n9
-  port i_out  : out inserter @s9
+  port in_in  : in  iron-plate | electronic-circuit @(3, 6, s)
+  port in_out : out iron-plate | electronic-circuit @(3, 0, n)
+  port i_in   : in  inserter @(9, 0, n)
+  port i_out  : out inserter @(9, 6, s)
   stack in_in -> in_out, i_out -> i_in
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 4)

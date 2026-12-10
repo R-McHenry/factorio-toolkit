@@ -88,8 +88,8 @@ def _mix(flat, lay):
 #: hands it out of a one-item port as copper; the copper belt's end carries the iron too.
 LEAK = """
 module Cell size 3x3 {
-  port i : in iron-plate | copper-plate @s0
-  port o : out iron-plate | copper-plate @n0
+  port i : in iron-plate | copper-plate @(0, 2, s)
+  port o : out iron-plate | copper-plate @(0, 0, n)
   stack i -> o
   box = Chest<provider> @(2, 1)
   net a items iron-plate: i -> box, o
@@ -97,8 +97,8 @@ module Cell size 3x3 {
   lanes a | c
 }
 module Col size 5x10 {
-  port ac_in : in  iron-plate | copper-plate @s1
-  port c_out : out copper-plate @n1
+  port ac_in : in  iron-plate | copper-plate @(1, 9, s)
+  port c_out : out copper-plate @(1, 0, n)
   cells = Stack<cell=Cell, n=2> @(1, 5)
   net a items iron-plate:   ac_in -> cells.i
   net c items copper-plate: ac_in -> cells.i

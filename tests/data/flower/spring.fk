@@ -5,9 +5,9 @@
 import FurnB, Beacon1 from "flowercells.fk"
 
 module Spring<plate=iron-plate, ore=iron-ore> size 27x44 {
-  port ore : in  $ore | $ore @s6
-  port pa  : out $plate @s10
-  port pb  : out $plate @s20
+  port ore : in  $ore | $ore @(6, 43, s)
+  port pa  : out $plate @(10, 43, s)
+  port pb  : out $plate @(20, 43, s)
   a  = Stack<cell=FurnB, n=10, plate=$plate, ore=$ore> @(1, 32)
   b  = Stack<cell=FurnB, n=10, plate=$plate, ore=$ore> @(11, 32)
   cap0 = Beacon1 @(22, 6)

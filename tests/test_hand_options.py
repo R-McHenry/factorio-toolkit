@@ -32,8 +32,8 @@ net lf: a -> b
 #: the same assembler inside a module, its stone off a belt port
 MOD = """
 module Fill size 13x13 {
-  port s_in : in stone @w6
-  port l_out : out landfill @e6
+  port s_in : in stone @(0, 6, w)
+  port l_out : out landfill @(12, 6, e)
   a = Assembler<recipe=landfill> @(6, 6)
   net st: s_in -> a
   net lf: a -> l_out

@@ -8,13 +8,13 @@
 import FurnB, LdsB, Plas2, Asm3, EFurn, Chem, Beacon from "pucells.fk"
 
 module LDSChain size 122x54 {
-  port cu_in   : in  copper-ore | copper-ore @s3
-  port fe_in   : in  iron-ore | iron-ore     @s55
-  port cu_in2  : in  copper-ore | copper-ore @s34
-  port gas_in  : in  petroleum-gas           @s90
-  port coal_in : in  coal                    @s102
-  port lds_a   : out low-density-structure   @n30
-  port lds_b   : out low-density-structure   @n51
+  port cu_in   : in  copper-ore | copper-ore @(3, 53, s)
+  port fe_in   : in  iron-ore | iron-ore     @(55, 53, s)
+  port cu_in2  : in  copper-ore | copper-ore @(34, 53, s)
+  port gas_in  : in  petroleum-gas           @(90, 53, s)
+  port coal_in : in  coal                    @(102, 53, s)
+  port lds_a   : out low-density-structure   @(30, 0, n)
+  port lds_b   : out low-density-structure   @(51, 0, n)
 
   cua = Stack<cell=FurnB, n=9,  plate=copper-plate, ore=copper-ore> @(0, 43)
   cub = Stack<cell=FurnB, n=9,  plate=copper-plate, ore=copper-ore> @(10, 43)

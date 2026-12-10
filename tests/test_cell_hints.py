@@ -105,6 +105,25 @@ class Frames(unittest.TestCase):
         self.assertEqual(tri.rows_text(), ["#####", "####.", "###..", "##...", "#...."])
 
 
+class Ports(unittest.TestCase):
+    def test_a_pinned_port_is_the_edge_of_a_cell(self):
+        mod = lang.parse("module M box (-2,-2) (1,1) {\n  port a : in iron-plate @(1, 0, eL)\n"
+                         "  port b : wire red @(-2, 1, s)\n  port c : out iron-plate @w\n}",
+                         "<t>").modules["M"]
+        a, c = mod.ports
+        self.assertEqual((a.side, a.cell, a.lane, a.pos), ("e", (1, 0), "L", 2))
+        self.assertEqual((c.side, c.cell, c.pos), ("w", None, None))
+        self.assertEqual((mod.wire_ports[0].side, mod.wire_ports[0].cell), ("s", (-2, 1)))
+
+    def test_a_cell_off_that_side_and_the_old_form_are_refused(self):
+        for port, why in (("@(1, 2, w)", "the one in its row is (0, 2)"),
+                          ("@(9, 0, n)", "has no cell on its n side"),
+                          ("@w2", "names its cell and the side")):
+            with self.assertRaises(lang.FkSyntaxError) as cm:
+                lang.parse(f"module M size 4x4 {{\n  port a : in iron-plate {port}\n}}", "<t>")
+            self.assertIn(why, str(cm.exception), port)
+
+
 class WholeNumbers(unittest.TestCase):
     def test_half_a_cell_is_refused(self):
         with self.assertRaises(lang.FkSyntaxError) as cm:

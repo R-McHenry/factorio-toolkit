@@ -8,14 +8,14 @@ import Asm3P, Beacon1, FurnB from "flowercells.fk"
 # battery on the near west belt (battery only passes), engines down the near east belt, packs
 # out on the far one. Belts x0 x1, hand x2, assembler x3..5, hand x6, belts x7 x8.
 module BlueV size 9x6 {
-  port p1_in  : in  advanced-circuit | electronic-circuit @s0
-  port p1_out : out advanced-circuit | electronic-circuit @n0
-  port p2_in  : in  sulfur | battery @s1
-  port p2_out : out sulfur | battery @n1
-  port o_out  : out chemical-science-pack @s7
-  port o_in   : in  chemical-science-pack @n7
-  port e_in   : in  engine-unit | engine-unit @s8
-  port e_out  : out engine-unit | engine-unit @n8
+  port p1_in  : in  advanced-circuit | electronic-circuit @(0, 5, s)
+  port p1_out : out advanced-circuit | electronic-circuit @(0, 0, n)
+  port p2_in  : in  sulfur | battery @(1, 5, s)
+  port p2_out : out sulfur | battery @(1, 0, n)
+  port o_out  : out chemical-science-pack @(7, 5, s)
+  port o_in   : in  chemical-science-pack @(7, 0, n)
+  port e_in   : in  engine-unit | engine-unit @(8, 5, s)
+  port e_out  : out engine-unit | engine-unit @(8, 0, n)
   stack p1_in -> p1_out, p2_in -> p2_out, o_out -> o_in, e_in -> e_out
   bc = Beacon1 @(4, 1)
   a  = Asm3P<recipe=chemical-science-pack> @(4, 4)
@@ -33,14 +33,14 @@ module BlueV size 9x6 {
 # near one (the sulfur passes), steel | electric engines down the far east belt, frames out on the
 # near one.
 module FrV size 9x6 {
-  port p1_in  : in  advanced-circuit | electronic-circuit @s0
-  port p1_out : out advanced-circuit | electronic-circuit @n0
-  port p2_in  : in  sulfur | battery @s1
-  port p2_out : out sulfur | battery @n1
-  port o_out  : out flying-robot-frame @s7
-  port o_in   : in  flying-robot-frame @n7
-  port e_in   : in  electric-engine-unit | steel-plate @s8
-  port e_out  : out electric-engine-unit | steel-plate @n8
+  port p1_in  : in  advanced-circuit | electronic-circuit @(0, 5, s)
+  port p1_out : out advanced-circuit | electronic-circuit @(0, 0, n)
+  port p2_in  : in  sulfur | battery @(1, 5, s)
+  port p2_out : out sulfur | battery @(1, 0, n)
+  port o_out  : out flying-robot-frame @(7, 5, s)
+  port o_in   : in  flying-robot-frame @(7, 0, n)
+  port e_in   : in  electric-engine-unit | steel-plate @(8, 5, s)
+  port e_out  : out electric-engine-unit | steel-plate @(8, 0, n)
   stack p1_in -> p1_out, p2_in -> p2_out, o_out -> o_in, e_in -> e_out
   bc = Beacon1 @(4, 1)
   a  = Asm3P<recipe=flying-robot-frame> @(4, 4)
@@ -60,14 +60,14 @@ module FrV size 9x6 {
 # the near one, lubricant up a pipe on the east (the assembler turned so its pipe inputs face east),
 # electric engines down the far east belt. Hand x2, assembler x3..5, pipe stub x6, pipe x7, belt x8.
 module EeV size 9x6 {
-  port p1_in  : in  advanced-circuit | electronic-circuit @s0
-  port p1_out : out advanced-circuit | electronic-circuit @n0
-  port n_in   : in  engine-unit | engine-unit @s1
-  port n_out  : out engine-unit | engine-unit @n1
-  port l_in   : in  lubricant @s7
-  port l_out  : out lubricant @n7
-  port o_out  : out electric-engine-unit @s8
-  port o_in   : in  electric-engine-unit @n8
+  port p1_in  : in  advanced-circuit | electronic-circuit @(0, 5, s)
+  port p1_out : out advanced-circuit | electronic-circuit @(0, 0, n)
+  port n_in   : in  engine-unit | engine-unit @(1, 5, s)
+  port n_out  : out engine-unit | engine-unit @(1, 0, n)
+  port l_in   : in  lubricant @(7, 5, s)
+  port l_out  : out lubricant @(7, 0, n)
+  port o_out  : out electric-engine-unit @(8, 5, s)
+  port o_in   : in  electric-engine-unit @(8, 0, n)
   stack p1_in -> p1_out, n_in -> n_out, o_out -> o_in, l_in -> l_out
   bc = Beacon1 @(4, 1)
   a  = Asm3P<recipe=electric-engine-unit> @(4, 4, rot 1)
@@ -84,12 +84,12 @@ module EeV size 9x6 {
 # beacons (3 a machine) are the ones in reach. Belts x0 x1, hand x2, assembler x3..5, hand x6,
 # belt x7; the beacon column closes the east at x8.
 module EngD size 8x3 {
-  port k_in   : in  pipe | pipe @n0
-  port k_out  : out pipe | pipe @s0
-  port sg_in  : in  steel-plate | iron-gear-wheel @n1
-  port sg_out : out steel-plate | iron-gear-wheel @s1
-  port r_in   : in  engine-unit @n7
-  port r_out  : out engine-unit @s7
+  port k_in   : in  pipe | pipe @(0, 0, n)
+  port k_out  : out pipe | pipe @(0, 2, s)
+  port sg_in  : in  steel-plate | iron-gear-wheel @(1, 0, n)
+  port sg_out : out steel-plate | iron-gear-wheel @(1, 2, s)
+  port r_in   : in  engine-unit @(7, 0, n)
+  port r_out  : out engine-unit @(7, 2, s)
   stack k_in -> k_out, sg_in -> sg_out, r_in -> r_out
   a = Asm3P<recipe=engine-unit> @(4, 1)
   net k items pipe: k_in -> a, k_out
@@ -102,10 +102,10 @@ module EngD size 8x3 {
 # A plain beaconed assembler cell (FurnB's shape): plates in up the west belt, the product down the
 # east one, 6 beacons a machine. Gears and pipes.
 module PlainB<recipe, ins, outp> size 10x3 {
-  port i_in  : in  $ins | $ins @s3
-  port i_out : out $ins | $ins @n3
-  port o_in  : in  $outp @n9
-  port o_out : out $outp @s9
+  port i_in  : in  $ins | $ins @(3, 2, s)
+  port i_out : out $ins | $ins @(3, 0, n)
+  port o_in  : in  $outp @(9, 0, n)
+  port o_out : out $outp @(9, 2, s)
   stack i_in -> i_out, o_out -> o_in
   b = Beacon1 @(1, 1)
   a = Asm3P<recipe=$recipe> @(6, 1)
@@ -115,8 +115,8 @@ module PlainB<recipe, ins, outp> size 10x3 {
 
 # Two plain cells: one lane of plates in, one lane of product out (~8.7 a machine).
 module PlainCol<recipe, ins, outp> size 16x16 {
-  port i : in  $ins | $ins @s4
-  port o : out $outp @s10
+  port i : in  $ins | $ins @(4, 15, s)
+  port o : out $outp @(10, 15, s)
   c = Stack<cell=PlainB, n=2, recipe=$recipe, ins=$ins, outp=$outp> @(1, 8)
   cap0 = Beacon1 @(12, 6)
   cap1 = Beacon1 @(12, 9)
@@ -130,9 +130,9 @@ module PlainCol<recipe, ins, outp> size 16x16 {
 
 # Two single-lane belts onto the two lanes of one: a pair for a port or a column.
 module PairM<a, b> size 8x6 {
-  port a_in : in  $a @n1
-  port b_in : in  $b @n5
-  port p    : out $a | $b @s3
+  port a_in : in  $a @(1, 0, n)
+  port b_in : in  $b @(5, 0, n)
+  port p    : out $a | $b @(3, 5, s)
   net x items $a: a_in -> p
   net y items $b: b_in -> p
   lanes x | y
@@ -140,9 +140,9 @@ module PairM<a, b> size 8x6 {
 
 # The same turned over: the singles come in at the south, the pair leaves at the north.
 module PairU<a, b> size 8x6 {
-  port a_in : in  $a @s1
-  port b_in : in  $b @s5
-  port p    : out $a | $b @n3
+  port a_in : in  $a @(1, 5, s)
+  port b_in : in  $b @(5, 5, s)
+  port p    : out $a | $b @(3, 0, n)
   net x items $a: a_in -> p
   net y items $b: b_in -> p
   lanes x | y
@@ -152,10 +152,10 @@ module PairU<a, b> size 8x6 {
 # (3 beacons: the east column's), 9.4/s in all. Steel, gears and pipes in at the north, engines
 # out at the south.
 module EngCol size 16x92 {
-  port pp : in  pipe @n2
-  port st : in  steel-plate @n3
-  port gr : in  iron-gear-wheel @n5
-  port r  : out engine-unit @s9
+  port pp : in  pipe @(2, 0, n)
+  port st : in  steel-plate @(3, 0, n)
+  port gr : in  iron-gear-wheel @(5, 0, n)
+  port r  : out engine-unit @(9, 91, s)
   c = Stack<cell=EngD, n=28> @(2, 4)
   net k items pipe: pp -> c.k_in
   net s items steel-plate: st -> c.sg_in
@@ -196,10 +196,10 @@ module EngCol size 16x92 {
 
 # Blue science: a column of 18 BlueV cells (~0.242 packs/s each, 2 beacons), 4.35/s.
 module BlueCol size 20x116 {
-  port p1 : in  advanced-circuit | electronic-circuit @s5
-  port p2 : in  sulfur | battery @s6
-  port en : in  engine-unit | engine-unit @s13
-  port o  : out chemical-science-pack @s12
+  port p1 : in  advanced-circuit | electronic-circuit @(5, 115, s)
+  port p2 : in  sulfur | battery @(6, 115, s)
+  port en : in  engine-unit | engine-unit @(13, 115, s)
+  port o  : out chemical-science-pack @(12, 115, s)
   c = Stack<cell=BlueV, n=18> @(5, 106)
   cap = Beacon1 @(9, 113)
   net ad items advanced-circuit: p1 -> c.p1_in
@@ -214,10 +214,10 @@ module BlueCol size 20x116 {
 
 # Robot frames: a column of 16 FrV cells (~0.145 frames/s each), 2.3/s.
 module FrCol size 20x104 {
-  port p1 : in  advanced-circuit | electronic-circuit @s5
-  port p2 : in  sulfur | battery @s6
-  port e  : in  electric-engine-unit | steel-plate @s13
-  port o  : out flying-robot-frame @s12
+  port p1 : in  advanced-circuit | electronic-circuit @(5, 103, s)
+  port p2 : in  sulfur | battery @(6, 103, s)
+  port e  : in  electric-engine-unit | steel-plate @(13, 103, s)
+  port o  : out flying-robot-frame @(12, 103, s)
   c = Stack<cell=FrV, n=16> @(5, 94)
   cap = Beacon1 @(9, 101)
   net ad items advanced-circuit: p1 -> c.p1_in
@@ -234,10 +234,10 @@ module FrCol size 20x104 {
 
 # Electric engines: a column of 7 EeV cells (~0.29/s each), 2.0/s (lubricant caps it at 1.8).
 module EeCol size 20x50 {
-  port p1 : in  advanced-circuit | electronic-circuit @s5
-  port en : in  engine-unit @s6
-  port lu : in  lubricant @s12
-  port o  : out electric-engine-unit @s13
+  port p1 : in  advanced-circuit | electronic-circuit @(5, 49, s)
+  port en : in  engine-unit @(6, 49, s)
+  port lu : in  lubricant @(12, 49, s)
+  port o  : out electric-engine-unit @(13, 49, s)
   c = Stack<cell=EeV, n=7> @(5, 40)
   cap = Beacon1 @(9, 47)
   net ad items advanced-circuit: p1 -> c.p1_in
@@ -251,10 +251,10 @@ module EeCol size 20x50 {
 # The steel spring (spring.fk's brick, steel on iron plates, ~8.4 steel/s) with an ore belt of its
 # own for each column, so each can be fed from its own belt of plates (the lane rule).
 module SteelSpring size 27x44 {
-  port ora : in  iron-plate | iron-plate @s4
-  port orb : in  iron-plate | iron-plate @s14
-  port pa  : out steel-plate @s10
-  port pb  : out steel-plate @s20
+  port ora : in  iron-plate | iron-plate @(4, 43, s)
+  port orb : in  iron-plate | iron-plate @(14, 43, s)
+  port pa  : out steel-plate @(10, 43, s)
+  port pb  : out steel-plate @(20, 43, s)
   a  = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(1, 32)
   b  = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(11, 32)
   cap0 = Beacon1 @(22, 6)

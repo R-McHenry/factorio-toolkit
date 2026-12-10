@@ -13,7 +13,7 @@ CAT = Catalog.load()
 
 CELL = """
 module Cell size 12x6 {
-  port f_in : in iron-plate | copper-plate @wPOS
+  port f_in : in iron-plate | copper-plate @(0, POS, w)
   BLOCK
   g = Machine<entity=assembling-machine-2, recipe=iron-gear-wheel> @(9, 1)
   m = Machine<entity=assembling-machine-2, recipe=copper-cable> @(9, 4)
@@ -32,7 +32,7 @@ net cu_: cu -> TOP.f_in
 
 COL = """
 module Col size 16x6 {
-  port f_in : in iron-plate | copper-plate @w1
+  port f_in : in iron-plate | copper-plate @(0, 1, w)
   k = Cell @(AT, 0)
   net fe items iron-plate: f_in -> k.f_in
   net cu items copper-plate: f_in -> k.f_in
@@ -59,7 +59,7 @@ class PortLineTest(unittest.TestCase):
         self.assertEqual([w for w, _m in got], ["port c/f_in"])
         self.assertIn(f"a pair's belt runs straight for {lanephys.STEM} tiles inside the frame",
                       got[0][1])
-        self.assertIn("@w1 (iron-plate | copper-plate)", got[0][1])
+        self.assertIn("@(0, 1, w) (iron-plate | copper-plate)", got[0][1])
         self.assertIn("2,1 (cq) stands in that line", got[0][1])
 
     def test_a_free_stem_says_nothing(self):
@@ -70,7 +70,7 @@ class PortLineTest(unittest.TestCase):
     def test_a_one_lane_port_is_not_checked(self):
         text = CELL.replace("POS", "1").replace(
             "BLOCK", "cq = Chest<requester, item=stone, request=20> @(2, 1)")
-        text = text.replace("in iron-plate | copper-plate @w1", "in iron-plate | iron-plate @w1")
+        text = text.replace("in iron-plate | copper-plate @(0, 1, w)", "in iron-plate | iron-plate @(0, 1, w)")
         text = text.replace("net cu items copper-plate: f_in -> m", "net cu: f_in -> m")
         text = text.replace("  lanes fe | cu\n", "")
         text = text.replace("recipe=copper-cable", "recipe=iron-stick")

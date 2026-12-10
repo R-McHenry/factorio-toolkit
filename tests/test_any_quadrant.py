@@ -24,7 +24,7 @@ def flat_of(src):
 
 BOX = """
 module M box (-4,-3) (3,2) {
-  port p_in : in iron-plate @w2
+  port p_in : in iron-plate @(-4, -1, w)
   c = Chest<provider> @(-3, -2)
   d = Chest<provider> @(2, 1)
   net p: p_in -> c, d

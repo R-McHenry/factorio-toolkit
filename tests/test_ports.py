@@ -98,8 +98,8 @@ class SyntaxTest(unittest.TestCase):
 
     def test_a_pair_is_the_two_lanes_of_one_tile(self):
         m = lang.parse("module M size 8x6 {\n"
-                       "  port feed : in iron-ore | coal @s5\n"
-                       "  port out_ : out iron-plate, copper-plate @n0L\n"
+                       "  port feed : in iron-ore | coal @(5, 5, s)\n"
+                       "  port out_ : out iron-plate, copper-plate @(0, 0, nL)\n"
                        "}", "t.fk").modules["M"]
         feed, out = m.ports
         self.assertEqual((feed.items, feed.right, feed.side, feed.pos, feed.lane),
@@ -117,7 +117,7 @@ class SyntaxTest(unittest.TestCase):
         for text, msg in (("module M { port x : sideways iron-plate @w }", "in, out or inout"),
                           ("module M { port x : in iron-plate @q }", "side is n, e, s or w"),
                           ("module M { port x : in iron-plate w }", "expected '@'"),
-                          ("module M { port x : in iron-ore | coal @s5L }", "a pair is both lanes"),
+                          ("module M { port x : in iron-ore | coal @(5, 0, sL) }", "a pair is both lanes"),
                           ("module M size 24 { }", "size WxH")):
             with self.assertRaises(lang.FkSyntaxError) as cm:
                 lang.parse(text, "t.fk")
@@ -305,8 +305,8 @@ net c: burn.out_ -> box
     def test_two_ports_on_one_tile_one_lane_each(self):
         flat = flat_of("""
 module M size 8x6 {
-  port a : in iron-plate @s4L
-  port b : in copper-plate @s4R
+  port a : in iron-plate @(4, 5, sL)
+  port b : in copper-plate @(4, 5, sR)
 }
 m = M
 """)
@@ -315,18 +315,18 @@ m = M
     def test_two_ports_on_one_lane_collide(self):
         flat = flat_of("""
 module M size 8x6 {
-  port a : in iron-plate @s4L
-  port b : in copper-plate @s4L
+  port a : in iron-plate @(4, 5, sL)
+  port b : in copper-plate @(4, 5, sL)
 }
 m = M
 """)
         msgs = [c.msg for c in flat.checks if "already" in c.msg]
-        self.assertEqual(msgs, ["@s4L is already m/a's lane: one port a lane, two lanes a tile"])
+        self.assertEqual(msgs, ["@(4, 5, sL) is already m/a's lane: one port a lane, two lanes a tile"])
 
     def test_a_pair_takes_both_lanes_and_collides_with_neither_alone(self):
         flat = flat_of("""
 module M size 8x6 {
-  port pair : in iron-plate | copper-plate @s4
+  port pair : in iron-plate | copper-plate @(4, 5, s)
 }
 m = M
 """)
@@ -455,9 +455,13 @@ net feed: mine -> burn.feed
         self.assertEqual([c.msg for c in checks], ["nothing outside brings coal to it"])
 
     def test_a_tile_off_the_frame(self):
-        checks = self.ports(RIB.replace("@w\n  port gear", "@n30\n  port gear") + FEED)
+        # the frame comes from the instance's line (a declared frame refuses the cell as syntax)
+        text = RIB.replace("@w\n  port gear", "@(30, 0, n)\n  port gear") \
+                  .replace("module GearRib size 24x10 {", "module GearRib {") \
+            + FEED.replace("rib   = GearRib @(10, 10)", "rib   = GearRib @(10, 10) size 24x10")
+        checks = self.ports(text)
         msgs = " ".join(c.msg for c in checks)
-        self.assertIn("@n30 is off the module's frame", msgs)
+        self.assertIn("@(30, 0, n) is off the module's frame", msgs)
         self.assertIn("GearRib is 24x10, so its n edge runs 0..23", msgs)
 
 

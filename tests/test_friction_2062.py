@@ -16,7 +16,7 @@ from fkcore.catalog import Catalog
 CAT = Catalog.load()
 
 MALL = """module M size 30x14 {
-  port fe_in : in iron-plate @w5
+  port fe_in : in iron-plate @(0, 5, w)
   ga = Assembler<recipe=iron-gear-wheel> @(5, 2)
   gb = Assembler<recipe=iron-gear-wheel> @(11, 2)
   box = Chest<provider, limit=4> @(20, 2)

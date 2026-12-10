@@ -202,8 +202,8 @@ net g2: b1 -> b2
 
 MODULE = """
 module LoopEnd buffer size 3x3 {
-  port i : in iron-plate, copper-cable @w1
-  port o : out iron-plate, copper-cable @e1
+  port i : in iron-plate, copper-cable @(0, 1, w)
+  port o : out iron-plate, copper-cable @(2, 1, e)
   net t limited "a belt through": i -> o
 }
 s1 = Chest<requester, item=iron-plate, rate=1/s>

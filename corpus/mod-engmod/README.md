@@ -23,9 +23,9 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('engi
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `EngMod` in this entry's copy of `engmod.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port eng_a : out engine-unit         @s21 rate=1.21/s
-port eng_b : out engine-unit         @s10 rate=1.2596/s
-port fe_in : in  iron-ore | iron-ore @s57 rate=14.3631/s
+port eng_a : out engine-unit         @(21, 39, s) rate=1.21/s
+port eng_b : out engine-unit         @(10, 39, s) rate=1.2596/s
+port fe_in : in  iron-ore | iron-ore @(57, 39, s) rate=14.3631/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

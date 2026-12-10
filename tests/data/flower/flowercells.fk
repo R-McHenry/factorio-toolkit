@@ -10,10 +10,10 @@ kind Beacon1 = Entity<name=beacon, modules=speed-module-2>
 # One beaconed electric furnace: ore north up the west belt (both lanes), plates back south on the
 # east belt (one lane). Beacon at x 0..2, ore belt x 3, furnace x 5..7, plate belt x 9.
 module FurnB<plate, ore> size 10x3 {
-  port ore_in  : in  $ore | $ore @s3
-  port ore_out : out $ore | $ore @n3
-  port pl_in   : in  $plate @n9
-  port pl_out  : out $plate @s9
+  port ore_in  : in  $ore | $ore @(3, 2, s)
+  port ore_out : out $ore | $ore @(3, 0, n)
+  port pl_in   : in  $plate @(9, 0, n)
+  port pl_out  : out $plate @(9, 2, s)
   stack ore_in -> ore_out, pl_out -> pl_in
   b = Beacon1 @(1, 1)
   f = EFurnP<recipe=$plate> @(6, 1)
@@ -25,10 +25,10 @@ module FurnB<plate, ore> size 10x3 {
 # circuit assembler runs at ~83%: ~7.2 circuits/s a cell). Copper and iron up the west belt, a lane
 # each; circuits back down the east one, one lane. 3 cells fill that lane.
 module GreenB size 10x7 {
-  port in_in  : in  copper-plate | iron-plate @s3
-  port in_out : out copper-plate | iron-plate @n3
-  port g_in   : in  electronic-circuit @n9
-  port g_out  : out electronic-circuit @s9
+  port in_in  : in  copper-plate | iron-plate @(3, 6, s)
+  port in_out : out copper-plate | iron-plate @(3, 0, n)
+  port g_in   : in  electronic-circuit @(9, 0, n)
+  port g_out  : out electronic-circuit @(9, 6, s)
   stack in_in -> in_out, g_out -> g_in
   b1 = Beacon1 @(1, 1)
   b2 = Beacon1 @(1, 4)
@@ -46,12 +46,12 @@ module GreenB size 10x7 {
 # ~0.73 red circuits/s a machine (prod2, 6 beacons): 2.3 cable, 1.2 green, 1.2 plastic a second.
 # Beacon x 0..2, cable belt x 3, green|plastic x 4, assembler x 6..8, red belt x 10.
 module RedB size 11x3 {
-  port k_in   : in  copper-cable | copper-cable @s3
-  port k_out  : out copper-cable | copper-cable @n3
-  port gp_in  : in  electronic-circuit | plastic-bar @s4
-  port gp_out : out electronic-circuit | plastic-bar @n4
-  port r_in   : in  advanced-circuit @n10
-  port r_out  : out advanced-circuit @s10
+  port k_in   : in  copper-cable | copper-cable @(3, 2, s)
+  port k_out  : out copper-cable | copper-cable @(3, 0, n)
+  port gp_in  : in  electronic-circuit | plastic-bar @(4, 2, s)
+  port gp_out : out electronic-circuit | plastic-bar @(4, 0, n)
+  port r_in   : in  advanced-circuit @(10, 0, n)
+  port r_out  : out advanced-circuit @(10, 2, s)
   stack k_in -> k_out, gp_in -> gp_out, r_out -> r_in
   b = Beacon1 @(1, 1)
   a = Asm3P<recipe=advanced-circuit> @(7, 1)
@@ -67,8 +67,8 @@ module RedB size 11x3 {
 # beacon it made 9.3 cable/s, enough for 4 cells. Beacon x 0..2, copper x 3, assembler x 5..7,
 # cable x 9, beacon x 10..12; three beacons below, clear of the copper belt.
 module CableHead size 13x7 {
-  port cu : in  copper-plate | copper-plate @s3
-  port k  : out copper-cable @n9
+  port cu : in  copper-plate | copper-plate @(3, 6, s)
+  port k  : out copper-cable @(9, 0, n)
   bw = Beacon1 @(1, 2)
   a  = Asm3P<recipe=copper-cable> @(6, 2)
   be = Beacon1 @(11, 2)
@@ -88,12 +88,12 @@ module CableHead size 13x7 {
 # beacon x 7..9.
 kind ChemP = Machine<entity=chemical-plant, modules=productivity-module-2>
 module PlasticB size 10x3 {
-  port gas_in  : in  petroleum-gas @s0
-  port gas_out : out petroleum-gas @n0
-  port p_in    : in  plastic-bar   @n5
-  port p_out   : out plastic-bar   @s5
-  port c_in    : in  coal          @s6
-  port c_out   : out coal          @n6
+  port gas_in  : in  petroleum-gas @(0, 2, s)
+  port gas_out : out petroleum-gas @(0, 0, n)
+  port p_in    : in  plastic-bar   @(5, 0, n)
+  port p_out   : out plastic-bar   @(5, 2, s)
+  port c_in    : in  coal          @(6, 2, s)
+  port c_out   : out coal          @(6, 0, n)
   stack gas_in -> gas_out, p_out -> p_in, c_in -> c_out
   plant = ChemP<recipe=plastic-bar> @(2, 1, rot 3)
   pole = Pole @(4, 1)
@@ -108,12 +108,12 @@ module PlasticB size 10x3 {
 # 8.6 green, 0.9 red, 2.2 acid a second. Beacon x 0..2, belt x 3, pipe x 4, assembler x 6..8,
 # out x 10.
 module PUB size 11x3 {
-  port gr_in    : in  electronic-circuit | advanced-circuit @s3
-  port gr_out   : out electronic-circuit | advanced-circuit @n3
-  port acid_in  : in  sulfuric-acid @s4
-  port acid_out : out sulfuric-acid @n4
-  port u_in     : in  processing-unit @n10
-  port u_out    : out processing-unit @s10
+  port gr_in    : in  electronic-circuit | advanced-circuit @(3, 2, s)
+  port gr_out   : out electronic-circuit | advanced-circuit @(3, 0, n)
+  port acid_in  : in  sulfuric-acid @(4, 2, s)
+  port acid_out : out sulfuric-acid @(4, 0, n)
+  port u_in     : in  processing-unit @(10, 0, n)
+  port u_out    : out processing-unit @(10, 2, s)
   stack gr_in -> gr_out, acid_in -> acid_out, u_out -> u_in
   b = Beacon1 @(1, 1)
   a = Asm3P<recipe=processing-unit> @(7, 1)

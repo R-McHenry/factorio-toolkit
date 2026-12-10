@@ -87,7 +87,7 @@ class OverlapTest(unittest.TestCase):
     def test_a_port_inside_the_other_frame_is_named(self):
         text = """
 module PA size 20x10 {
-  port gear : out iron-gear-wheel @e5
+  port gear : out iron-gear-wheel @(19, 5, e)
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
   a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   net fe: c -> a

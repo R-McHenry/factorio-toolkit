@@ -7,9 +7,9 @@ import FurnB, GreenB from "pucells.fk"
 import Asm2B, InsB, TbB from "scicells.fk"
 
 module GrnChain size 94x44 {
-  port fe_in : in  iron-ore | iron-ore     @s3 rate=25.5652/s
-  port cu_in : in  copper-ore | copper-ore @s33 rate=5.2774/s
-  port grn   : out logistic-science-pack   @s92 rate=7.513/s
+  port fe_in : in  iron-ore | iron-ore     @(3, 43, s) rate=25.5652/s
+  port cu_in : in  copper-ore | copper-ore @(33, 43, s) rate=5.2774/s
+  port grn   : out logistic-science-pack   @(92, 43, s) rate=7.513/s
 
   fe1  = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(0, 32)
   fe2  = Stack<cell=FurnB, n=8, plate=iron-plate, ore=iron-ore>     @(10, 32)

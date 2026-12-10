@@ -4,10 +4,10 @@ import Plas2 from "pucells.fk"
 # the plastic pair: two Plas2 with their gas and coal feeds, a plastic belt out of each, up the column east of it (11-07: in the chain's
 # own band the coal, gas and plastic crossings would not route)
 module PlasPair size 24x13 {
-  port gas_in  : in  petroleum-gas @s3
-  port coal_in : in  coal          @s9
-  port plastic_a : out plastic-bar @n11
-  port plastic_b : out plastic-bar @n23
+  port gas_in  : in  petroleum-gas @(3, 12, s)
+  port coal_in : in  coal          @(9, 12, s)
+  port plastic_a : out plastic-bar @(11, 0, n)
+  port plastic_b : out plastic-bar @(23, 0, n)
   p1 = Plas2 @(0, 0)
   p2 = Plas2 @(12, 0)
   net gas: gas_in -> p1.gas_in, p2.gas_in

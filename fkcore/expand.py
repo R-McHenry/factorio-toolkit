@@ -207,7 +207,7 @@ def _port_tile(port, frame, choice=None):
     k = port.pos if port.pos is not None else along // 2
     if frame.is_box and frame.box[0] == 0 and frame.box[1] == 0:
         if not 0 <= k < along:
-            raise FragmentError(f"port {port.name}: @{side}{port.pos} is off the frame (its {side} "
+            raise FragmentError(f"port {port.name}: {port.at()} is off the frame (its {side} "
                                 f"edge runs 0..{along - 1})")
         return _edge_tile(side, k, w, h) + (_PORT_OUT[side],)
     tile = frame.boundary_near(side, k)
@@ -240,7 +240,7 @@ def record_misfit(port, rec, frame=None):
         except FragmentError:
             return None
         if (rec.x, rec.y) != (px, py):
-            return f"the pin @{port.side}{port.pos} moves it to {px},{py}"
+            return f"the pin {port.at()} moves it to {px},{py}"
         return None
     if frame.is_box and frame.box[0] == 0 and frame.box[1] == 0:
         along = h if port.side in ("e", "w") else w

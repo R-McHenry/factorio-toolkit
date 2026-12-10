@@ -20,10 +20,10 @@ with open(os.path.join(NEST, "cells.fk"), encoding="utf-8") as _fh:
 #: four columns make, a port each
 HEAD = CELLS + """
 module Boxes size 36x4 {
-  port i0 : in iron-plate @n7
-  port i1 : in iron-plate @n16
-  port i2 : in iron-plate @n25
-  port i3 : in iron-plate @n34
+  port i0 : in iron-plate @(7, 0, n)
+  port i1 : in iron-plate @(16, 0, n)
+  port i2 : in iron-plate @(25, 0, n)
+  port i3 : in iron-plate @(34, 0, n)
   c0 = Chest<provider> @(7, 3)
   c1 = Chest<provider> @(16, 3)
   c2 = Chest<provider> @(25, 3)
@@ -138,9 +138,9 @@ class EachTest(unittest.TestCase):
     def test_cell_k_with_cell_k(self):
         text = HEAD + """
         module Sink size 9x3 {
-          port i : in iron-plate @n7
-          port w : in iron-plate @w1
-          port e : out iron-plate @e1
+          port i : in iron-plate @(7, 0, n)
+          port w : in iron-plate @(0, 1, w)
+          port e : out iron-plate @(8, 1, e)
           stack w -> e
           c = Chest<provider> @(7, 2)
           net i: i -> c
@@ -153,8 +153,8 @@ class EachTest(unittest.TestCase):
                          [[(f"sinks/{k}/i", "iron-plate")] for k in range(4)])
 
     def test_count_mismatch(self):
-        text = HEAD.replace("i3 : in iron-plate @n34", "i3 : in iron-plate @n34\n"
-                            "  port i4 : in iron-plate @n35") + \
+        text = HEAD.replace("i3 : in iron-plate @(34, 0, n)", "i3 : in iron-plate @(34, 0, n)\n"
+                            "  port i4 : in iron-plate @(35, 0, n)") + \
             "box = Boxes @(4, 20)\nnet each plates: cols[*].pl -> box"
         refused(self, text, "net each plates: both sides need the same count",
                 "cols[*].pl 4 cells", "box 5 ports")
@@ -212,9 +212,9 @@ class NestTest(unittest.TestCase):
     def test_an_inner_n_auto_is_refused(self):
         text = CELLS + """
         module Col<plate, ore> size 9x14 {
-          port ore_in  : in  $ore | $ore @w11
-          port ore_out : out $ore | $ore @e11
-          port pl      : out $plate      @s7
+          port ore_in  : in  $ore | $ore @(0, 11, w)
+          port ore_out : out $ore | $ore @(8, 11, e)
+          port pl      : out $plate      @(7, 13, s)
           stack ore_in -> ore_out
           s = Stack<cell=FurnaceCell, n=auto, plate=$plate, ore=$ore> @(1, 0)
           net o: ore_in -> s.ore_in, ore_out

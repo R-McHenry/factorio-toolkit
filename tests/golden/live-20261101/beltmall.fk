@@ -4,8 +4,8 @@
 # fast underground, fast splitter. Each product goes into its own provider (limit= caps it, so
 # a full chest just idles its maker), so the module sits in the hub zone.
 module BeltMall size 40x22 {
-  port fe : in iron-plate         @w4
-  port gc : in electronic-circuit @w15
+  port fe : in iron-plate         @(0, 4, w)
+  port gc : in electronic-circuit @(0, 15, w)
   g1 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(4, 3)
   g2 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(4, 14)
   g3 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(34, 14)   # gears for fu/fs: lab ~3220k, fb took all of g1+g2
@@ -40,8 +40,8 @@ module BeltMall size 40x22 {
 # its inserters fit between machines; products into providers on the outside (above the top row,
 # below the bottom one). Iron and circuits in at the west edge, in the middle gap.
 module BeltMall2 size 27x15 {
-  port fe : in iron-plate         @w6   # top of the middle gap (epl comes from the north)
-  port gc : in electronic-circuit @w8   # bottom: 2 apart, or bci side-loads onto epl (dry run ~3415k)
+  port fe : in iron-plate         @(0, 6, w)   # top of the middle gap (epl comes from the north)
+  port gc : in electronic-circuit @(0, 8, w)   # bottom: 2 apart, or bci side-loads onto epl (dry run ~3415k)
   ga1 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(1, 4)
   yb  = Assembler<recipe=transport-belt, machine=assembling-machine-2>        @(7, 4)
   yu  = Assembler<recipe=underground-belt, machine=assembling-machine-2>      @(13, 4)

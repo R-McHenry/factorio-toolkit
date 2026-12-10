@@ -12,24 +12,24 @@ import Core from "core.fk"
 
 # corridor N: pass-throughs only
 module CorrN size 342x18 {
-  port circuit_rp_ridge_i : inout advanced-circuit | productivity-module @n101
-  port circuit_rp_ridge_o : inout advanced-circuit | productivity-module @s2
-  port circuit_g_meadow_i : inout electronic-circuit @n81
-  port circuit_g_meadow_o : inout electronic-circuit @s8
-  port circuit_rg_works_i : inout advanced-circuit | electronic-circuit @n126
-  port circuit_rg_works_o : inout advanced-circuit | electronic-circuit @s325
-  port fen_plastic_out1_i : inout plastic-bar | plastic-bar @s329
-  port fen_plastic_out1_o : inout plastic-bar | plastic-bar @n241
-  port fen_plastic_out2_i : inout plastic-bar | plastic-bar @s333
-  port fen_plastic_out2_o : inout plastic-bar | plastic-bar @n251
-  port fen_acid_out_i : inout sulfuric-acid @s338
-  port fen_acid_out_o : inout sulfuric-acid @n261
-  port circuit_pu_i : inout processing-unit @n151
-  port circuit_pu_o : inout processing-unit @s121
-  port circuit_tap1_i : inout electronic-circuit | advanced-circuit @n176
-  port circuit_tap1_o : inout electronic-circuit | advanced-circuit @s157
-  port circuit_tap2_i : inout processing-unit | copper-plate @n196
-  port circuit_tap2_o : inout processing-unit | copper-plate @s171
+  port circuit_rp_ridge_i : inout advanced-circuit | productivity-module @(101, 0, n)
+  port circuit_rp_ridge_o : inout advanced-circuit | productivity-module @(2, 17, s)
+  port circuit_g_meadow_i : inout electronic-circuit @(81, 0, n)
+  port circuit_g_meadow_o : inout electronic-circuit @(8, 17, s)
+  port circuit_rg_works_i : inout advanced-circuit | electronic-circuit @(126, 0, n)
+  port circuit_rg_works_o : inout advanced-circuit | electronic-circuit @(325, 17, s)
+  port fen_plastic_out1_i : inout plastic-bar | plastic-bar @(329, 17, s)
+  port fen_plastic_out1_o : inout plastic-bar | plastic-bar @(241, 0, n)
+  port fen_plastic_out2_i : inout plastic-bar | plastic-bar @(333, 17, s)
+  port fen_plastic_out2_o : inout plastic-bar | plastic-bar @(251, 0, n)
+  port fen_acid_out_i : inout sulfuric-acid @(338, 17, s)
+  port fen_acid_out_o : inout sulfuric-acid @(261, 0, n)
+  port circuit_pu_i : inout processing-unit @(151, 0, n)
+  port circuit_pu_o : inout processing-unit @(121, 17, s)
+  port circuit_tap1_i : inout electronic-circuit | advanced-circuit @(176, 0, n)
+  port circuit_tap1_o : inout electronic-circuit | advanced-circuit @(157, 17, s)
+  port circuit_tap2_i : inout processing-unit | copper-plate @(196, 0, n)
+  port circuit_tap2_o : inout processing-unit | copper-plate @(171, 17, s)
 
   net p_circuit_rp_ridge_a items advanced-circuit: circuit_rp_ridge_i -> circuit_rp_ridge_o
   net p_circuit_rp_ridge_b items productivity-module: circuit_rp_ridge_i -> circuit_rp_ridge_o
@@ -52,32 +52,32 @@ module CorrN size 342x18 {
 
 # corridor E: pass-throughs only
 module CorrE size 18x424 {
-  port circuit_rg_works_i : inout advanced-circuit | electronic-circuit @n1
-  port circuit_rg_works_o : inout advanced-circuit | electronic-circuit @e314
-  port fen_plastic_out1_i : inout plastic-bar | plastic-bar @e24
-  port fen_plastic_out1_o : inout plastic-bar | plastic-bar @n5
-  port fen_plastic_out2_i : inout plastic-bar | plastic-bar @e60
-  port fen_plastic_out2_o : inout plastic-bar | plastic-bar @n9
-  port fen_acid_out_i : inout sulfuric-acid @e86
-  port fen_acid_out_o : inout sulfuric-acid @n14
-  port fen_plastic_mesa_i : inout plastic-bar | plastic-bar @e114
-  port fen_plastic_mesa_o : inout plastic-bar | plastic-bar @s9
-  port fen_tap_i : inout plastic-bar | sulfur @e142
-  port fen_tap_o : inout plastic-bar | sulfur @w28
-  port fen_lube_mall_i : inout lubricant @e160
-  port fen_lube_mall_o : inout lubricant @w100
-  port fen_lube_works_i : inout lubricant @e168
-  port fen_lube_works_o : inout lubricant @e242
-  port fen_sb_works_i : inout sulfur | battery @e184
-  port fen_sb_works_o : inout sulfur | battery @e310
-  port works_blue_i : inout chemical-science-pack @e344
-  port works_blue_o : inout chemical-science-pack @w240
-  port works_rf_i : inout flying-robot-frame @e364
-  port works_rf_o : inout flying-robot-frame @w262
-  port works_tap1_i : inout steel-plate | iron-gear-wheel @e387
-  port works_tap1_o : inout steel-plate | iron-gear-wheel @w284
-  port works_tap2_i : inout engine-unit | electric-engine-unit @e409
-  port works_tap2_o : inout engine-unit | electric-engine-unit @w306
+  port circuit_rg_works_i : inout advanced-circuit | electronic-circuit @(1, 0, n)
+  port circuit_rg_works_o : inout advanced-circuit | electronic-circuit @(17, 314, e)
+  port fen_plastic_out1_i : inout plastic-bar | plastic-bar @(17, 24, e)
+  port fen_plastic_out1_o : inout plastic-bar | plastic-bar @(5, 0, n)
+  port fen_plastic_out2_i : inout plastic-bar | plastic-bar @(17, 60, e)
+  port fen_plastic_out2_o : inout plastic-bar | plastic-bar @(9, 0, n)
+  port fen_acid_out_i : inout sulfuric-acid @(17, 86, e)
+  port fen_acid_out_o : inout sulfuric-acid @(14, 0, n)
+  port fen_plastic_mesa_i : inout plastic-bar | plastic-bar @(17, 114, e)
+  port fen_plastic_mesa_o : inout plastic-bar | plastic-bar @(9, 423, s)
+  port fen_tap_i : inout plastic-bar | sulfur @(17, 142, e)
+  port fen_tap_o : inout plastic-bar | sulfur @(0, 28, w)
+  port fen_lube_mall_i : inout lubricant @(17, 160, e)
+  port fen_lube_mall_o : inout lubricant @(0, 100, w)
+  port fen_lube_works_i : inout lubricant @(17, 168, e)
+  port fen_lube_works_o : inout lubricant @(17, 242, e)
+  port fen_sb_works_i : inout sulfur | battery @(17, 184, e)
+  port fen_sb_works_o : inout sulfur | battery @(17, 310, e)
+  port works_blue_i : inout chemical-science-pack @(17, 344, e)
+  port works_blue_o : inout chemical-science-pack @(0, 240, w)
+  port works_rf_i : inout flying-robot-frame @(17, 364, e)
+  port works_rf_o : inout flying-robot-frame @(0, 262, w)
+  port works_tap1_i : inout steel-plate | iron-gear-wheel @(17, 387, e)
+  port works_tap1_o : inout steel-plate | iron-gear-wheel @(0, 284, w)
+  port works_tap2_i : inout engine-unit | electric-engine-unit @(17, 409, e)
+  port works_tap2_o : inout engine-unit | electric-engine-unit @(0, 306, w)
 
   net p_circuit_rg_works_a items advanced-circuit: circuit_rg_works_i -> circuit_rg_works_o
   net p_circuit_rg_works_b items electronic-circuit: circuit_rg_works_i -> circuit_rg_works_o
@@ -106,12 +106,12 @@ module CorrE size 18x424 {
 
 # corridor S: pass-throughs only
 module CorrS size 342x18 {
-  port fen_plastic_mesa_i : inout plastic-bar | plastic-bar @n333
-  port fen_plastic_mesa_o : inout plastic-bar | plastic-bar @s230
-  port mesa_lds_i : inout low-density-structure @s170
-  port mesa_lds_o : inout low-density-structure @n214
-  port mesa_tap_i : inout low-density-structure | copper-plate @s150
-  port mesa_tap_o : inout low-density-structure | copper-plate @n179
+  port fen_plastic_mesa_i : inout plastic-bar | plastic-bar @(333, 0, n)
+  port fen_plastic_mesa_o : inout plastic-bar | plastic-bar @(230, 17, s)
+  port mesa_lds_i : inout low-density-structure @(170, 17, s)
+  port mesa_lds_o : inout low-density-structure @(214, 0, n)
+  port mesa_tap_i : inout low-density-structure | copper-plate @(150, 17, s)
+  port mesa_tap_o : inout low-density-structure | copper-plate @(179, 0, n)
 
   net p_fen_plastic_mesa: fen_plastic_mesa_i -> fen_plastic_mesa_o
   net p_mesa_lds: mesa_lds_i -> mesa_lds_o
@@ -122,24 +122,24 @@ module CorrS size 342x18 {
 
 # corridor W: pass-throughs only
 module CorrW size 18x424 {
-  port circuit_rp_ridge_i : inout advanced-circuit | productivity-module @n2
-  port circuit_rp_ridge_o : inout advanced-circuit | productivity-module @w12
-  port circuit_g_meadow_i : inout electronic-circuit @n8
-  port circuit_g_meadow_o : inout electronic-circuit @w299
-  port meadow_red_i : inout automation-science-pack @w404
-  port meadow_red_o : inout automation-science-pack @e316
-  port meadow_green_i : inout logistic-science-pack @w364
-  port meadow_green_o : inout logistic-science-pack @e314
-  port meadow_tap_i : inout iron-plate | iron-gear-wheel @w328
-  port meadow_tap_o : inout iron-plate | iron-gear-wheel @e215
-  port ridge_purple_i : inout production-science-pack @w193
-  port ridge_purple_o : inout production-science-pack @e200
-  port ridge_tap1_i : inout steel-plate | iron-plate @w159
-  port ridge_tap1_o : inout steel-plate | iron-plate @e110
-  port ridge_tap2_i : inout stone-brick | rail @w129
-  port ridge_tap2_o : inout stone-brick | rail @e90
-  port ridge_tap3_i : inout electric-furnace | stone @w99
-  port ridge_tap3_o : inout electric-furnace | stone @e70
+  port circuit_rp_ridge_i : inout advanced-circuit | productivity-module @(2, 0, n)
+  port circuit_rp_ridge_o : inout advanced-circuit | productivity-module @(0, 12, w)
+  port circuit_g_meadow_i : inout electronic-circuit @(8, 0, n)
+  port circuit_g_meadow_o : inout electronic-circuit @(0, 299, w)
+  port meadow_red_i : inout automation-science-pack @(0, 404, w)
+  port meadow_red_o : inout automation-science-pack @(17, 316, e)
+  port meadow_green_i : inout logistic-science-pack @(0, 364, w)
+  port meadow_green_o : inout logistic-science-pack @(17, 314, e)
+  port meadow_tap_i : inout iron-plate | iron-gear-wheel @(0, 328, w)
+  port meadow_tap_o : inout iron-plate | iron-gear-wheel @(17, 215, e)
+  port ridge_purple_i : inout production-science-pack @(0, 193, w)
+  port ridge_purple_o : inout production-science-pack @(17, 200, e)
+  port ridge_tap1_i : inout steel-plate | iron-plate @(0, 159, w)
+  port ridge_tap1_o : inout steel-plate | iron-plate @(17, 110, e)
+  port ridge_tap2_i : inout stone-brick | rail @(0, 129, w)
+  port ridge_tap2_o : inout stone-brick | rail @(17, 90, e)
+  port ridge_tap3_i : inout electric-furnace | stone @(0, 99, w)
+  port ridge_tap3_o : inout electric-furnace | stone @(17, 70, e)
 
   net p_circuit_rp_ridge_a items advanced-circuit: circuit_rp_ridge_i -> circuit_rp_ridge_o
   net p_circuit_rp_ridge_b items productivity-module: circuit_rp_ridge_i -> circuit_rp_ridge_o
@@ -163,34 +163,34 @@ module CorrW size 18x424 {
 }
 
 module Flower size 900x1024 {
-  port circuit_cu_ore1 : in copper-ore | copper-ore @n356
-  port circuit_fe_ore1 : in iron-ore | iron-ore @n376
-  port circuit_cu_ore2 : in copper-ore | copper-ore @n404
-  port circuit_fe_ore2 : in iron-ore | iron-ore @n424
-  port circuit_cu_ore3 : in copper-ore | copper-ore @n452
-  port circuit_fe_ore3 : in iron-ore | iron-ore @n472
-  port circuit_cu_ore4 : in copper-ore | copper-ore @n500
-  port circuit_cu_ore5 : in copper-ore | copper-ore @n520
-  port fen_water : in water @e302
-  port fen_crude1 : in crude-oil @e305
-  port fen_crude2 : in crude-oil @e308
-  port fen_fecu : in iron-ore | copper-ore @e484
-  port fen_coal : in coal | coal @e496
-  port works_fe_ore1 : in iron-ore | iron-ore @e557
-  port works_fe_ore2 : in iron-ore | iron-ore @e587
-  port mesa_cu_ore1 : in copper-ore | copper-ore @s515
-  port mesa_cu_ore2 : in copper-ore | copper-ore @s475
-  port mesa_cu_ore3 : in copper-ore | copper-ore @s435
-  port mesa_fe_ore1 : in iron-ore | iron-ore @s395
-  port meadow_cu_ore1 : in copper-ore @w717
-  port meadow_fe_ore1 : in iron-ore | iron-ore @w685
-  port ridge_fe_ore1 : in iron-ore | iron-ore @w497
-  port ridge_fe_ore2 : in iron-ore | iron-ore @w465
-  port ridge_fe_ore3 : in iron-ore | iron-ore @w433
-  port ridge_fe_ore4 : in iron-ore | iron-ore @w401
-  port ridge_fe_ore5 : in iron-ore | iron-ore @w369
-  port ridge_stone1 : in stone | stone @w337
-  port ridge_stone2 : in stone | stone @w303
+  port circuit_cu_ore1 : in copper-ore | copper-ore @(356, 0, n)
+  port circuit_fe_ore1 : in iron-ore | iron-ore @(376, 0, n)
+  port circuit_cu_ore2 : in copper-ore | copper-ore @(404, 0, n)
+  port circuit_fe_ore2 : in iron-ore | iron-ore @(424, 0, n)
+  port circuit_cu_ore3 : in copper-ore | copper-ore @(452, 0, n)
+  port circuit_fe_ore3 : in iron-ore | iron-ore @(472, 0, n)
+  port circuit_cu_ore4 : in copper-ore | copper-ore @(500, 0, n)
+  port circuit_cu_ore5 : in copper-ore | copper-ore @(520, 0, n)
+  port fen_water : in water @(899, 302, e)
+  port fen_crude1 : in crude-oil @(899, 305, e)
+  port fen_crude2 : in crude-oil @(899, 308, e)
+  port fen_fecu : in iron-ore | copper-ore @(899, 484, e)
+  port fen_coal : in coal | coal @(899, 496, e)
+  port works_fe_ore1 : in iron-ore | iron-ore @(899, 557, e)
+  port works_fe_ore2 : in iron-ore | iron-ore @(899, 587, e)
+  port mesa_cu_ore1 : in copper-ore | copper-ore @(515, 1023, s)
+  port mesa_cu_ore2 : in copper-ore | copper-ore @(475, 1023, s)
+  port mesa_cu_ore3 : in copper-ore | copper-ore @(435, 1023, s)
+  port mesa_fe_ore1 : in iron-ore | iron-ore @(395, 1023, s)
+  port meadow_cu_ore1 : in copper-ore @(0, 717, w)
+  port meadow_fe_ore1 : in iron-ore | iron-ore @(0, 685, w)
+  port ridge_fe_ore1 : in iron-ore | iron-ore @(0, 497, w)
+  port ridge_fe_ore2 : in iron-ore | iron-ore @(0, 465, w)
+  port ridge_fe_ore3 : in iron-ore | iron-ore @(0, 433, w)
+  port ridge_fe_ore4 : in iron-ore | iron-ore @(0, 401, w)
+  port ridge_fe_ore5 : in iron-ore | iron-ore @(0, 369, w)
+  port ridge_stone1 : in stone | stone @(0, 337, w)
+  port ridge_stone2 : in stone | stone @(0, 303, w)
 
   circuit = RiverCircuit @(350, 16)
   fen = RiverFen @(823, 300, rot 1)

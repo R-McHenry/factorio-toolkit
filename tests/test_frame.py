@@ -23,7 +23,7 @@ HEX_VERTS = [(0, 0), (19, 0), (19, 17), (11, 25), (8, 25), (0, 17)]   # a 20x18 
 ELL = """
 module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {
   port fe_in : in iron-plate @w
-  port g_out : out iron-gear-wheel @n12
+  port g_out : out iron-gear-wheel @(12, 0, n)
   a = Assembler<recipe=iron-gear-wheel> @(5, 7)
   net fe: fe_in -> a
   net g: a -> g_out
@@ -38,7 +38,7 @@ net gears: ell.g_out -> c
 BOX_MOD = """
 module M size 20x10 {
   port fe_in : in iron-plate @w
-  port g_out : out iron-gear-wheel @n12
+  port g_out : out iron-gear-wheel @(12, 0, n)
   a = Assembler<recipe=iron-gear-wheel> @(9, 4)
   net fe: fe_in -> a
   net g: a -> g_out
@@ -200,23 +200,24 @@ class PortsOnTheShapeTest(unittest.TestCase):
         self.assertEqual(notes, [])
         self.assertEqual((lay.ports["ell.g_out"].x, lay.ports["ell.g_out"].y), (12, 0))
         # a pin on the arm's north: column 15 of the south side is the notch's edge, y 7
-        text = ELL.replace("@n12", "@s15")
+        text = ELL.replace("@(12, 0, n)", "@(15, 7, s)")
         flat, lay, _ = placed(text)
         self.assertEqual((lay.ports["ell.g_out"].x, lay.ports["ell.g_out"].y), (15, 7))
         self.assertEqual([c.code for c in flat.checks if c.code.startswith("port")], [])
 
-    def test_off_frame_pin_is_a_check_line_and_moves(self):
-        flat, lay, notes = placed(ELL.replace("@n12", "@n25"))
-        off = [c for c in flat.checks if c.code == "port-off-frame"]
-        self.assertEqual(len(off), 1, [str(c) for c in flat.checks])
-        self.assertIn("does not reach column 25", off[0].msg)
-        self.assertIn("19,0", off[0].msg)
-        self.assertEqual((lay.ports["ell.g_out"].x, lay.ports["ell.g_out"].y), (19, 0))
-        self.assertEqual(notes, [])
+    def test_off_frame_pin_is_refused(self):
+        # a cell the shape's side does not hold is a syntax error: no column 25, and (15, 15) is
+        # in the notch, below the south side's cell of column 15
+        for edge, words in (("@(25, 0, n)", "has no cell on its n side in that column"),
+                            ("@(15, 15, s)", "not on the s side of module Ell's frame; the one in "
+                                             "its column is (15, 7)")):
+            with self.assertRaises(lang.FkSyntaxError) as cm:
+                lang.parse(ELL.replace("@(12, 0, n)", edge), "t.fk")
+            self.assertIn(words, str(cm.exception))
 
     def test_unpinned_port_faces_its_partner_on_the_boundary(self):
         # an out port on the east side with its partner in the notch: the inner edge, x 9
-        text = ELL.replace("@n12", "@e")
+        text = ELL.replace("@(12, 0, n)", "@e")
         flat, lay, _ = placed(text)
         p = lay.ports["ell.g_out"]
         self.assertIn((p.x, p.y), Frame.from_polygon(L_VERTS).boundary("e"))
@@ -227,7 +228,7 @@ class PortsOnTheShapeTest(unittest.TestCase):
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
 
     def test_a_record_off_the_boundary_is_chosen_again(self):
-        flat = flat_of(ELL.replace("@n12", "@e"))
+        flat = flat_of(ELL.replace("@(12, 0, n)", "@e"))
         port = flat.ports["ell/g_out"]
         on = fkpmod.PortRec("ell.g_out", 9, 12, 4, "L", "iron-gear-wheel")
         self.assertIsNone(expand.record_misfit(port, on))

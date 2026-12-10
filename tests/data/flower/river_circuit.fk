@@ -6,23 +6,23 @@ import RimStrip, GroveGroup, RedGroup, PUBank, ModBank from "circuitcells.fk"
 import Split from "routing.fk"
 
 module RiverCircuit size 200x260 {
-  port cu_ore1 : in copper-ore | copper-ore @n6
-  port fe_ore1 : in iron-ore | iron-ore @n26
-  port cu_ore2 : in copper-ore | copper-ore @n54
-  port fe_ore2 : in iron-ore | iron-ore @n74
-  port cu_ore3 : in copper-ore | copper-ore @n102
-  port fe_ore3 : in iron-ore | iron-ore @n122
-  port cu_ore4 : in copper-ore | copper-ore @n150
-  port cu_ore5 : in copper-ore | copper-ore @n170
-  port g_meadow : out electronic-circuit @s10
-  port rp_ridge : out advanced-circuit | productivity-module @s30
-  port rg_works : out advanced-circuit | electronic-circuit @s55
-  port pu : out processing-unit @s80
-  port tap1 : out electronic-circuit | advanced-circuit @s105
-  port tap2 : out processing-unit | copper-plate @s125
-  port plastic_in1 : in plastic-bar | plastic-bar @s170
-  port plastic_in2 : in plastic-bar | plastic-bar @s180
-  port acid_in : in sulfuric-acid @s190
+  port cu_ore1 : in copper-ore | copper-ore @(6, 0, n)
+  port fe_ore1 : in iron-ore | iron-ore @(26, 0, n)
+  port cu_ore2 : in copper-ore | copper-ore @(54, 0, n)
+  port fe_ore2 : in iron-ore | iron-ore @(74, 0, n)
+  port cu_ore3 : in copper-ore | copper-ore @(102, 0, n)
+  port fe_ore3 : in iron-ore | iron-ore @(122, 0, n)
+  port cu_ore4 : in copper-ore | copper-ore @(150, 0, n)
+  port cu_ore5 : in copper-ore | copper-ore @(170, 0, n)
+  port g_meadow : out electronic-circuit @(10, 259, s)
+  port rp_ridge : out advanced-circuit | productivity-module @(30, 259, s)
+  port rg_works : out advanced-circuit | electronic-circuit @(55, 259, s)
+  port pu : out processing-unit @(80, 259, s)
+  port tap1 : out electronic-circuit | advanced-circuit @(105, 259, s)
+  port tap2 : out processing-unit | copper-plate @(125, 259, s)
+  port plastic_in1 : in plastic-bar | plastic-bar @(170, 259, s)
+  port plastic_in2 : in plastic-bar | plastic-bar @(180, 259, s)
+  port acid_in : in sulfuric-acid @(190, 259, s)
   rimA = RimStrip<p1=copper-plate, o1=copper-ore, p2=iron-plate, o2=iron-ore> @(2, 0)
   grvA = GroveGroup @(13, 62)
   redA = RedGroup @(2, 127)

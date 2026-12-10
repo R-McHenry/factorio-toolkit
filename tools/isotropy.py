@@ -483,10 +483,10 @@ CASES = {
     # a sealed module with a port on every side, fed and drained from outside
     "sealed-4": """
 module Four size 12x10 {
-  port n_in  : in  iron-plate      @n3
-  port w_in  : in  copper-plate    @w5
-  port e_out : out iron-gear-wheel @e2
-  port s_out : out copper-cable    @s8
+  port n_in  : in  iron-plate      @(3, 0, n)
+  port w_in  : in  copper-plate    @(0, 5, w)
+  port e_out : out iron-gear-wheel @(11, 2, e)
+  port s_out : out copper-cable    @(8, 9, s)
   g = Assembler<recipe=iron-gear-wheel> @(3, 3)
   c = Assembler<recipe=copper-cable>    @(7, 6)
   net fe: n_in -> g

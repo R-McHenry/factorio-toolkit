@@ -67,8 +67,8 @@ class FlatOnPaperTest(unittest.TestCase):
 
 class PortsTouchTest(unittest.TestCase):
     MOD = """module Chem size 12x8 {{
-  port w_in : in water @s{a}
-  port g_in : in {g} @s{b}
+  port w_in : in water @({a}, 7, s)
+  port g_in : in {g} @({b}, 7, s)
   m = Machine<entity=chemical-plant, recipe=sulfuric-acid> @(4, 2)
   net w: w_in -> m
   net g: g_in -> m
@@ -80,7 +80,7 @@ c = Chem @(0, 0)
         got = checks(self.MOD.format(a=3, b=4, g="petroleum-gas"), "ports-touch")
         self.assertEqual(len(got), 1, got)
         self.assertEqual(got[0].where, "port c/w_in")
-        self.assertIn("@s3 (water) and c/g_in @s4 (petroleum-gas)", got[0].msg)
+        self.assertIn("@(3, 7, s) (water) and c/g_in @(4, 7, s) (petroleum-gas)", got[0].msg)
         self.assertIn("their pipes touch", got[0].msg)
 
     def test_a_tile_between_them_is_fine(self):
@@ -91,8 +91,8 @@ c = Chem @(0, 0)
 
 
 WORLD = """module Gears size 16x8 {
-  port fe_in : in iron-plate @w1
-  port g_out : out iron-gear-wheel @e6
+  port fe_in : in iron-plate @(0, 1, w)
+  port g_out : out iron-gear-wheel @(15, 6, e)
   ga = Assembler<recipe=iron-gear-wheel> @(4, 4)
   gb = Assembler<recipe=iron-gear-wheel> @(10, 4)
   net fe: fe_in -> ga, gb

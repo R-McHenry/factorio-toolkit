@@ -3,16 +3,16 @@
 # and one pinned pole between them on the sulfur|packs belt, which tunnels under it: the one pole
 # powers the inserters beside both blue science assemblers, where no other tile is free.
 module BlueCell6 size 18x6 {
-  port a_in  : in  steel-plate | iron-gear-wheel @s0
-  port a_out : out steel-plate | iron-gear-wheel @n0
-  port b_in  : in  pipe @s1
-  port b_out : out pipe @n1
-  port t_in  : in  sulfur | chemical-science-pack @s11
-  port t_out : out sulfur | chemical-science-pack @n11
-  port c_in  : in  electronic-circuit | plastic-bar @s16
-  port c_out : out electronic-circuit | plastic-bar @n16
-  port d_in  : in  copper-cable @s17
-  port d_out : out copper-cable @n17
+  port a_in  : in  steel-plate | iron-gear-wheel @(0, 5, s)
+  port a_out : out steel-plate | iron-gear-wheel @(0, 0, n)
+  port b_in  : in  pipe @(1, 5, s)
+  port b_out : out pipe @(1, 0, n)
+  port t_in  : in  sulfur | chemical-science-pack @(11, 5, s)
+  port t_out : out sulfur | chemical-science-pack @(11, 0, n)
+  port c_in  : in  electronic-circuit | plastic-bar @(16, 5, s)
+  port c_out : out electronic-circuit | plastic-bar @(16, 0, n)
+  port d_in  : in  copper-cable @(17, 5, s)
+  port d_out : out copper-cable @(17, 0, n)
   stack a_in -> a_out, b_in -> b_out, t_in -> t_out, c_in -> c_out, d_in -> d_out
   engine0 = Assembler<recipe=engine-unit, machine=assembling-machine-2>            @(4, 1)
   blue0   = Assembler<recipe=chemical-science-pack, machine=assembling-machine-2> @(8, 1)

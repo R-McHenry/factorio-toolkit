@@ -8,12 +8,12 @@ kind LabP = Lab<modules=productivity-module-2>
 # lab x6..8, hand x9, yellow belt x10. Stacked east, a lab sees its own column's 3 beacons and
 # the next column's 3, like RedB.
 module LabCell5 size 11x3 {
-  port pa_in  : in  automation-science-pack | logistic-science-pack @s3
-  port pa_out : out automation-science-pack | logistic-science-pack @n3
-  port pb_in  : in  chemical-science-pack | production-science-pack @s4
-  port pb_out : out chemical-science-pack | production-science-pack @n4
-  port py_in  : in  utility-science-pack @s10
-  port py_out : out utility-science-pack @n10
+  port pa_in  : in  automation-science-pack | logistic-science-pack @(3, 2, s)
+  port pa_out : out automation-science-pack | logistic-science-pack @(3, 0, n)
+  port pb_in  : in  chemical-science-pack | production-science-pack @(4, 2, s)
+  port pb_out : out chemical-science-pack | production-science-pack @(4, 0, n)
+  port py_in  : in  utility-science-pack @(10, 2, s)
+  port py_out : out utility-science-pack @(10, 0, n)
   stack pa_in -> pa_out, pb_in -> pb_out, py_in -> py_out
   be = Beacon1 @(1, 1)
   lab = LabP @(7, 1)
@@ -29,16 +29,16 @@ module LabCell5 size 11x3 {
 # A column of ten LabCell5 with the five pack belts running west to east across its foot (the
 # way LabColumn does), each splitting into the column; stacked east the columns make the field.
 module LabCol5 size 11x44 {
-  port p_in  : in  production-science-pack @w32
-  port p_out : out production-science-pack @e32
-  port g_in  : in  logistic-science-pack @w34
-  port g_out : out logistic-science-pack @e34
-  port r_in  : in  automation-science-pack @w36
-  port r_out : out automation-science-pack @e36
-  port b_in  : in  chemical-science-pack @w38
-  port b_out : out chemical-science-pack @e38
-  port y_in  : in  utility-science-pack @w40
-  port y_out : out utility-science-pack @e40
+  port p_in  : in  production-science-pack @(0, 32, w)
+  port p_out : out production-science-pack @(10, 32, e)
+  port g_in  : in  logistic-science-pack @(0, 34, w)
+  port g_out : out logistic-science-pack @(10, 34, e)
+  port r_in  : in  automation-science-pack @(0, 36, w)
+  port r_out : out automation-science-pack @(10, 36, e)
+  port b_in  : in  chemical-science-pack @(0, 38, w)
+  port b_out : out chemical-science-pack @(10, 38, e)
+  port y_in  : in  utility-science-pack @(0, 40, w)
+  port y_out : out utility-science-pack @(10, 40, e)
   stack p_in -> p_out, g_in -> g_out, r_in -> r_out, b_in -> b_out, y_in -> y_out
   labs = Stack<cell=LabCell5, n=10> @(0, 27)
   net r: r_in -> labs.pa_in, r_out
@@ -53,8 +53,8 @@ module LabCol5 size 11x44 {
 # south edge (a paired belt needs its straight run to an end port; the end is left unconnected).
 # Place it turned so the north port faces the tap. 7x7: chests x1 and x5, hands x2 and x4, belt x3.
 module TapArm<a, b> size 7x7 {
-  port t     : in  $a | $b @n3
-  port t_out : out $a | $b @s3
+  port t     : in  $a | $b @(3, 0, n)
+  port t_out : out $a | $b @(3, 6, s)
   ca = Chest<provider, limit=4> @(1, 3)
   cb = Chest<provider, limit=4> @(5, 3)
   net na items $a: t -> ca, t_out
@@ -70,12 +70,12 @@ module MallArea size 100x120 {
 # up the near one (x4), packs back down the east belt (x10); beacon x0..2, machine x6..8.
 # 2 pu + 1 frame + 3 LDS -> 3 packs in 21 s; 14 machines make ~8.7/s with 6 beacons (13 make 8.07).
 module YellowB size 11x3 {
-  port l_in   : in  low-density-structure @s3
-  port l_out  : out low-density-structure @n3
-  port pr_in  : in  processing-unit | flying-robot-frame @s4
-  port pr_out : out processing-unit | flying-robot-frame @n4
-  port y_in   : in  utility-science-pack @n10
-  port y_out  : out utility-science-pack @s10
+  port l_in   : in  low-density-structure @(3, 2, s)
+  port l_out  : out low-density-structure @(3, 0, n)
+  port pr_in  : in  processing-unit | flying-robot-frame @(4, 2, s)
+  port pr_out : out processing-unit | flying-robot-frame @(4, 0, n)
+  port y_in   : in  utility-science-pack @(10, 0, n)
+  port y_out  : out utility-science-pack @(10, 2, s)
   stack l_in -> l_out, pr_in -> pr_out, y_out -> y_in
   b = Beacon1 @(1, 1)
   a = Asm3P<recipe=utility-science-pack, beacons=6> @(7, 1)

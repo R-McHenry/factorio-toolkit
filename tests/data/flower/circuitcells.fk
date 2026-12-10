@@ -6,10 +6,10 @@ import FurnB, GreenB, Beacon1, Asm3P, EFurnP from "flowercells.fk"
 
 # FurnB turned round: ore down the west belt (both lanes), plates down the east belt (one lane).
 module FurnS<plate, ore> size 10x3 {
-  port ore_in  : in  $ore | $ore @n3
-  port ore_out : out $ore | $ore @s3
-  port pl_in   : in  $plate @n9
-  port pl_out  : out $plate @s9
+  port ore_in  : in  $ore | $ore @(3, 0, n)
+  port ore_out : out $ore | $ore @(3, 2, s)
+  port pl_in   : in  $plate @(9, 0, n)
+  port pl_out  : out $plate @(9, 2, s)
   stack ore_in -> ore_out, pl_in -> pl_out
   b = Beacon1 @(1, 1)
   f = EFurnP<recipe=$plate> @(6, 1)
@@ -19,9 +19,9 @@ module FurnS<plate, ore> size 10x3 {
 
 # Spring turned round: ore in at the north, two plate belts out at the south.
 module SpringS<plate=iron-plate, ore=iron-ore> size 27x40 {
-  port ore : in  $ore | $ore @n4
-  port pa  : out $plate @s10
-  port pb  : out $plate @s20
+  port ore : in  $ore | $ore @(4, 0, n)
+  port pa  : out $plate @(10, 39, s)
+  port pb  : out $plate @(20, 39, s)
   a  = Stack<cell=FurnS, n=10, plate=$plate, ore=$ore> @(1, 6)
   b  = Stack<cell=FurnS, n=10, plate=$plate, ore=$ore> @(11, 6)
   cap0 = Beacon1 @(22, 7)
@@ -47,10 +47,10 @@ module SpringS<plate=iron-plate, ore=iron-ore> size 27x40 {
 
 # GreenB turned round: copper|iron down the west belt, circuits down the east belt. ~7.2/s a cell.
 module GreenS size 10x7 {
-  port in_in  : in  copper-plate | iron-plate @n3
-  port in_out : out copper-plate | iron-plate @s3
-  port g_in   : in  electronic-circuit @n9
-  port g_out  : out electronic-circuit @s9
+  port in_in  : in  copper-plate | iron-plate @(3, 0, n)
+  port in_out : out copper-plate | iron-plate @(3, 6, s)
+  port g_in   : in  electronic-circuit @(9, 0, n)
+  port g_out  : out electronic-circuit @(9, 6, s)
   stack in_in -> in_out, g_in -> g_out
   b1 = Beacon1 @(1, 1)
   b2 = Beacon1 @(1, 4)
@@ -67,12 +67,12 @@ module GreenS size 10x7 {
 # and the game count no farther): beacon x 0..2, cable belt x3, hand x4, assembler x 5..7, hand
 # x8, green|plastic x9, red x10 (a long hand over x9). One beacon column a machine: 3 beacons.
 module RedS size 11x3 {
-  port k_in   : in  copper-cable | copper-cable @n3
-  port k_out  : out copper-cable | copper-cable @s3
-  port gp_in  : in  electronic-circuit | plastic-bar @n9
-  port gp_out : out electronic-circuit | plastic-bar @s9
-  port r_in   : in  advanced-circuit @n10
-  port r_out  : out advanced-circuit @s10
+  port k_in   : in  copper-cable | copper-cable @(3, 0, n)
+  port k_out  : out copper-cable | copper-cable @(3, 2, s)
+  port gp_in  : in  electronic-circuit | plastic-bar @(9, 0, n)
+  port gp_out : out electronic-circuit | plastic-bar @(9, 2, s)
+  port r_in   : in  advanced-circuit @(10, 0, n)
+  port r_out  : out advanced-circuit @(10, 2, s)
   stack k_in -> k_out, gp_in -> gp_out, r_in -> r_out
   b = Beacon1 @(1, 1)
   a = Asm3P<recipe=advanced-circuit> @(6, 1)
@@ -85,8 +85,8 @@ module RedS size 11x3 {
 
 # CableHead turned round (beacons above, cable leaves by the south): copper in at the north.
 module CableHeadS size 13x7 {
-  port cu : in  copper-plate | copper-plate @n3
-  port k  : out copper-cable @s9
+  port cu : in  copper-plate | copper-plate @(3, 0, n)
+  port k  : out copper-cable @(9, 6, s)
   b0 = Beacon1 @(5, 1)
   b1 = Beacon1 @(8, 1)
   b2 = Beacon1 @(11, 1)
@@ -101,12 +101,12 @@ module CableHeadS size 13x7 {
 # assembler x 5..7, hand x8, acid pipe x9, units x10 (long hand). 3 beacons a machine. Four
 # tall: the free row above the assembler carries the pipe to its fluid box.
 module PUS size 11x4 {
-  port gr_in    : in  electronic-circuit | advanced-circuit @n3
-  port gr_out   : out electronic-circuit | advanced-circuit @s3
-  port acid_in  : in  sulfuric-acid @n9
-  port acid_out : out sulfuric-acid @s9
-  port u_in     : in  processing-unit @n10
-  port u_out    : out processing-unit @s10
+  port gr_in    : in  electronic-circuit | advanced-circuit @(3, 0, n)
+  port gr_out   : out electronic-circuit | advanced-circuit @(3, 3, s)
+  port acid_in  : in  sulfuric-acid @(9, 0, n)
+  port acid_out : out sulfuric-acid @(9, 3, s)
+  port u_in     : in  processing-unit @(10, 0, n)
+  port u_out    : out processing-unit @(10, 3, s)
   stack gr_in -> gr_out, acid_in -> acid_out, u_in -> u_out
   b = Beacon1 @(1, 2)
   a = Asm3P<recipe=processing-unit> @(6, 2)
@@ -120,10 +120,10 @@ module PUS size 11x4 {
 # Productivity module 1: no productivity (the recipe refuses it), speed beacons only.
 kind Asm3 = Machine<entity=assembling-machine-3>
 module ModS size 10x3 {
-  port gr_in  : in  electronic-circuit | advanced-circuit @n3
-  port gr_out : out electronic-circuit | advanced-circuit @s3
-  port m_in   : in  productivity-module @n9
-  port m_out  : out productivity-module @s9
+  port gr_in  : in  electronic-circuit | advanced-circuit @(3, 0, n)
+  port gr_out : out electronic-circuit | advanced-circuit @(3, 2, s)
+  port m_in   : in  productivity-module @(9, 0, n)
+  port m_out  : out productivity-module @(9, 2, s)
   stack gr_in -> gr_out, m_in -> m_out
   b = Beacon1 @(1, 1)
   a = Asm3<recipe=productivity-module> @(6, 1)
@@ -136,12 +136,12 @@ module ModS size 10x3 {
 # One strip of the rim: two springs side by side (four columns of ten furnaces, ore down, plates
 # down), one plate belt a column. Columns at x 1, 11, 21, 31 share beacons; cap at x 41.
 module RimStrip<p1, o1, p2, o2> size 44x40 {
-  port ore1 : in  $o1 | $o1 @n4
-  port ore2 : in  $o2 | $o2 @n24
-  port q0 : out $p1 @s10
-  port q1 : out $p1 @s20
-  port q2 : out $p2 @s30
-  port q3 : out $p2 @s40
+  port ore1 : in  $o1 | $o1 @(4, 0, n)
+  port ore2 : in  $o2 | $o2 @(24, 0, n)
+  port q0 : out $p1 @(10, 39, s)
+  port q1 : out $p1 @(20, 39, s)
+  port q2 : out $p2 @(30, 39, s)
+  port q3 : out $p2 @(40, 39, s)
   a = Stack<cell=FurnS, n=10, plate=$p1, ore=$o1> @(1, 6)
   b = Stack<cell=FurnS, n=10, plate=$p1, ore=$o1> @(11, 6)
   c = Stack<cell=FurnS, n=10, plate=$p2, ore=$o2> @(21, 6)
@@ -177,12 +177,12 @@ module RimStrip<p1, o1, p2, o2> size 44x40 {
 # Two grove columns (three GreenS each, ~21 green circuits/s a column) with a cap. Copper and iron
 # in at the north, one lane each a column; circuits out at the south, one lane a column.
 module GroveGroup size 26x35 {
-  port cu_a : in  copper-plate @n4
-  port fe_a : in  iron-plate @n6
-  port g_a  : out electronic-circuit @s10
-  port cu_b : in  copper-plate @n14
-  port fe_b : in  iron-plate @n16
-  port g_b  : out electronic-circuit @s20
+  port cu_a : in  copper-plate @(4, 0, n)
+  port fe_a : in  iron-plate @(6, 0, n)
+  port g_a  : out electronic-circuit @(10, 34, s)
+  port cu_b : in  copper-plate @(14, 0, n)
+  port fe_b : in  iron-plate @(16, 0, n)
+  port g_b  : out electronic-circuit @(20, 34, s)
   a = Stack<cell=GreenS, n=3> @(1, 8)
   b = Stack<cell=GreenS, n=3> @(11, 8)
   cap0 = Beacon1 @(22, 9)
@@ -210,12 +210,12 @@ module GroveGroup size 26x35 {
 # RedS mirrored: red x0, green|plastic x1, hand x2, assembler x 3..5, hand x6, cable belt x7,
 # beacon x 8..10 (same reach as RedS, belts on the west so a head can feed from the east).
 module RedSm size 11x3 {
-  port k_in   : in  copper-cable | copper-cable @n7
-  port k_out  : out copper-cable | copper-cable @s7
-  port gp_in  : in  electronic-circuit | plastic-bar @n1
-  port gp_out : out electronic-circuit | plastic-bar @s1
-  port r_in   : in  advanced-circuit @n0
-  port r_out  : out advanced-circuit @s0
+  port k_in   : in  copper-cable | copper-cable @(7, 0, n)
+  port k_out  : out copper-cable | copper-cable @(7, 2, s)
+  port gp_in  : in  electronic-circuit | plastic-bar @(1, 0, n)
+  port gp_out : out electronic-circuit | plastic-bar @(1, 2, s)
+  port r_in   : in  advanced-circuit @(0, 0, n)
+  port r_out  : out advanced-circuit @(0, 2, s)
   stack k_in -> k_out, gp_in -> gp_out, r_in -> r_out
   b = Beacon1 @(9, 1)
   a = Asm3P<recipe=advanced-circuit> @(4, 1)
@@ -231,14 +231,14 @@ module RedSm size 11x3 {
 # beacons on the east and a cable head above its east side: no cable belt crosses a green|plastic
 # belt. One bypass belt (x 45) carries green circuits through for the blocks below.
 module RedGroup size 48x46 {
-  port cu0 : in  copper-plate | copper-plate @n3
-  port cu1 : in  copper-plate | copper-plate @n33
-  port gp0 : in  electronic-circuit | plastic-bar @n23
-  port gp1 : in  electronic-circuit | plastic-bar @n26
-  port bp_in  : in  electronic-circuit @n45
-  port bp_out : out electronic-circuit @s45
-  port r0 : out advanced-circuit @s24
-  port r1 : out advanced-circuit @s25
+  port cu0 : in  copper-plate | copper-plate @(3, 0, n)
+  port cu1 : in  copper-plate | copper-plate @(33, 0, n)
+  port gp0 : in  electronic-circuit | plastic-bar @(23, 0, n)
+  port gp1 : in  electronic-circuit | plastic-bar @(26, 0, n)
+  port bp_in  : in  electronic-circuit @(45, 0, n)
+  port bp_out : out electronic-circuit @(45, 45, s)
+  port r0 : out advanced-circuit @(24, 45, s)
+  port r1 : out advanced-circuit @(25, 45, s)
   h0 = CableHeadS @(0, 0)
   h1 = CableHeadS @(30, 0)
   c0 = Stack<cell=RedS, n=10> @(14, 10)
@@ -261,18 +261,18 @@ module RedGroup size 48x46 {
 }
 
 module PUBank size 48x23 {
-  port gr0 : in  electronic-circuit | advanced-circuit @n4
-  port ac0 : in  sulfuric-acid @n10
-  port u0  : out processing-unit @s11
-  port gr1 : in  electronic-circuit | advanced-circuit @n15
-  port ac1 : in  sulfuric-acid @n21
-  port u1  : out processing-unit @s22
-  port gr2 : in  electronic-circuit | advanced-circuit @n26
-  port ac2 : in  sulfuric-acid @n32
-  port u2  : out processing-unit @s33
-  port gr3 : in  electronic-circuit | advanced-circuit @n37
-  port ac3 : in  sulfuric-acid @n43
-  port u3  : out processing-unit @s44
+  port gr0 : in  electronic-circuit | advanced-circuit @(4, 0, n)
+  port ac0 : in  sulfuric-acid @(10, 0, n)
+  port u0  : out processing-unit @(11, 22, s)
+  port gr1 : in  electronic-circuit | advanced-circuit @(15, 0, n)
+  port ac1 : in  sulfuric-acid @(21, 0, n)
+  port u1  : out processing-unit @(22, 22, s)
+  port gr2 : in  electronic-circuit | advanced-circuit @(26, 0, n)
+  port ac2 : in  sulfuric-acid @(32, 0, n)
+  port u2  : out processing-unit @(33, 22, s)
+  port gr3 : in  electronic-circuit | advanced-circuit @(37, 0, n)
+  port ac3 : in  sulfuric-acid @(43, 0, n)
+  port u3  : out processing-unit @(44, 22, s)
   c0 = Stack<cell=PUS, n=3> @(1, 6)
   c1 = Stack<cell=PUS, n=3> @(12, 6)
   c2 = Stack<cell=PUS, n=3> @(23, 6)
@@ -313,10 +313,10 @@ module PUBank size 48x23 {
 }
 
 module ModBank size 27x32 {
-  port gr0 : in  electronic-circuit | advanced-circuit @n4
-  port m0  : out productivity-module @s10
-  port gr1 : in  electronic-circuit | advanced-circuit @n14
-  port m1  : out productivity-module @s20
+  port gr0 : in  electronic-circuit | advanced-circuit @(4, 0, n)
+  port m0  : out productivity-module @(10, 31, s)
+  port gr1 : in  electronic-circuit | advanced-circuit @(14, 0, n)
+  port m1  : out productivity-module @(20, 31, s)
   c0 = Stack<cell=ModS, n=7> @(1, 6)
   c1 = Stack<cell=ModS, n=7> @(11, 6)
   cap0 = Beacon1 @(22, 7)

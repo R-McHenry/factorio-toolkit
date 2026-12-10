@@ -7,12 +7,12 @@ kind AsmP = Machine<entity=assembling-machine-3>
 # Purple science: electric furnace | productivity module on the far belt, rails | rails on the near
 # belt, packs back down the east belt. 0.62 packs/s a machine (prod2, 6 beacons): 5 rails/s.
 module PurpB size 11x3 {
-  port f_in  : in  electric-furnace | productivity-module @s3
-  port f_out : out electric-furnace | productivity-module @n3
-  port r_in  : in  rail | rail @s4
-  port r_out : out rail | rail @n4
-  port p_in  : in  production-science-pack @n10
-  port p_out : out production-science-pack @s10
+  port f_in  : in  electric-furnace | productivity-module @(3, 2, s)
+  port f_out : out electric-furnace | productivity-module @(3, 0, n)
+  port r_in  : in  rail | rail @(4, 2, s)
+  port r_out : out rail | rail @(4, 0, n)
+  port p_in  : in  production-science-pack @(10, 0, n)
+  port p_out : out production-science-pack @(10, 2, s)
   stack f_in -> f_out, r_in -> r_out, p_out -> p_in
   b = Beacon1 @(1, 1)
   a = Asm3P<recipe=production-science-pack> @(7, 1)
@@ -27,12 +27,12 @@ module PurpB size 11x3 {
 # modules pass on). A plain assembler 3 (the recipe refuses productivity): 0.70 furnaces/s with
 # 6 beacons.
 module EFB size 11x3 {
-  port r_in  : in  advanced-circuit | productivity-module @s3
-  port r_out : out advanced-circuit | productivity-module @n3
-  port sb_in : in  steel-plate | stone-brick @s4
-  port sb_out: out steel-plate | stone-brick @n4
-  port e_in  : in  electric-furnace @n10
-  port e_out : out electric-furnace @s10
+  port r_in  : in  advanced-circuit | productivity-module @(3, 2, s)
+  port r_out : out advanced-circuit | productivity-module @(3, 0, n)
+  port sb_in : in  steel-plate | stone-brick @(4, 2, s)
+  port sb_out: out steel-plate | stone-brick @(4, 0, n)
+  port e_in  : in  electric-furnace @(10, 0, n)
+  port e_out : out electric-furnace @(10, 2, s)
   stack r_in -> r_out, sb_in -> sb_out, e_out -> e_in
   b = Beacon1 @(1, 1)
   a = AsmP<recipe=electric-furnace> @(7, 1)
@@ -47,10 +47,10 @@ module EFB size 11x3 {
 
 # Iron sticks: iron plates up the west belt, sticks back down the east one.
 module StickB size 10x3 {
-  port i_in  : in  iron-plate @s3
-  port i_out : out iron-plate @n3
-  port s_in  : in  iron-stick @n9
-  port s_out : out iron-stick @s9
+  port i_in  : in  iron-plate @(3, 2, s)
+  port i_out : out iron-plate @(3, 0, n)
+  port s_in  : in  iron-stick @(9, 0, n)
+  port s_out : out iron-stick @(9, 2, s)
   stack i_in -> i_out, s_out -> s_in
   b = Beacon1 @(1, 1)
   a = Asm3P<recipe=iron-stick> @(6, 1)
@@ -61,9 +61,9 @@ module StickB size 10x3 {
 # Columns: a stack with its end beacons and east caps. Cells grow north from the south edge.
 # Purple column: 9 cells.
 module PurpCol size 16x33 {
-  port f_in : in  electric-furnace | productivity-module @s3
-  port r_in : in  rail | rail @s4
-  port p_out: out production-science-pack @s10
+  port f_in : in  electric-furnace | productivity-module @(3, 32, s)
+  port r_in : in  rail | rail @(4, 32, s)
+  port p_out: out production-science-pack @(10, 32, s)
   c = Stack<cell=PurpB, n=9> @(0, 27)
   bt = Beacon1 @(1, 1)
   bb = Beacon1 @(1, 31)
@@ -87,10 +87,10 @@ module PurpCol size 16x33 {
 
 # Electric furnace column: 5 cells; the modules come out at the far end.
 module EFCol size 16x21 {
-  port r_in  : in  advanced-circuit | productivity-module @s3
-  port sb_in : in  steel-plate | stone-brick @s4
-  port e_out : out electric-furnace @s10
-  port m_out : out productivity-module @n3
+  port r_in  : in  advanced-circuit | productivity-module @(3, 20, s)
+  port sb_in : in  steel-plate | stone-brick @(4, 20, s)
+  port e_out : out electric-furnace @(10, 20, s)
+  port m_out : out productivity-module @(3, 0, n)
   c = Stack<cell=EFB, n=5> @(0, 15)
   bt = Beacon1 @(1, 1)
   bb = Beacon1 @(1, 19)
@@ -115,10 +115,10 @@ module EFCol size 16x21 {
 # its hand need, so the machine sees all six (a stack cell with two belts on one side sees three).
 # Stone | steel up the west side, sticks up the east side, rails out at the south. ~17 rails/s.
 module RailF size 17x17 {
-  port ss_in : in  stone | steel-plate @s5
-  port ss_out: out stone | steel-plate @n5
-  port r_out : out rail @s8
-  port k_in  : in  iron-stick @s11
+  port ss_in : in  stone | steel-plate @(5, 16, s)
+  port ss_out: out stone | steel-plate @(5, 0, n)
+  port r_out : out rail @(8, 16, s)
+  port k_in  : in  iron-stick @(11, 16, s)
   m = Asm3P<recipe=rail> @(8, 8)
   bw0 = Beacon1 @(3, 5)
   bw1 = Beacon1 @(3, 8)
@@ -135,8 +135,8 @@ module RailF size 17x17 {
 
 # One stick machine with its six beacons.
 module StickU size 15x9 {
-  port i_in  : in  iron-plate @s3
-  port s_out : out iron-stick @s9
+  port i_in  : in  iron-plate @(3, 8, s)
+  port s_out : out iron-stick @(9, 8, s)
   c = Stack<cell=StickB, n=1> @(0, 3)
   bt = Beacon1 @(1, 1)
   bb = Beacon1 @(1, 7)
@@ -149,9 +149,9 @@ module StickU size 15x9 {
 
 # spring.fk's brick with 2 more cells a column: 24 furnaces, ~45 plates/s on two lanes of ~22.5, the most a lane carries; 45 ore/s in, one express belt.
 module Spring24<plate=iron-plate, ore=iron-ore> size 27x50 {
-  port ore : in  $ore | $ore @s6
-  port pa  : out $plate @s10
-  port pb  : out $plate @s20
+  port ore : in  $ore | $ore @(6, 49, s)
+  port pa  : out $plate @(10, 49, s)
+  port pb  : out $plate @(20, 49, s)
   a  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(1, 38)
   b  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(11, 38)
   cap0 = Beacon1 @(22, 6)
@@ -179,9 +179,9 @@ module Spring24<plate=iron-plate, ore=iron-ore> size 27x50 {
 
 # spring.fk's brick with 4 more cells a column: 28 furnaces, for a steel spring that takes a full belt of iron plates (45/s) and makes ~10 steel/s on two lanes.
 module Spring28<plate=iron-plate, ore=iron-ore> size 27x56 {
-  port ore : in  $ore | $ore @s6
-  port pa  : out $plate @s10
-  port pb  : out $plate @s20
+  port ore : in  $ore | $ore @(6, 55, s)
+  port pa  : out $plate @(10, 55, s)
+  port pb  : out $plate @(20, 55, s)
   a  = Stack<cell=FurnB, n=14, plate=$plate, ore=$ore> @(1, 44)
   b  = Stack<cell=FurnB, n=14, plate=$plate, ore=$ore> @(11, 44)
   cap0 = Beacon1 @(22, 6)

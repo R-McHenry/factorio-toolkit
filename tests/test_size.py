@@ -306,7 +306,7 @@ class FitTest(unittest.TestCase):
                       "factory's frame), x to 64", [c.msg for c in size.fit(wide, self.PLACES, CAT)])
 
     ELL = ("module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {\n"
-           "  port fe_in : in iron-plate @w\n  port g_out : out iron-gear-wheel @n12\n"
+           "  port fe_in : in iron-plate @w\n  port g_out : out iron-gear-wheel @(12, 0, n)\n"
            "  a = Assembler<recipe=iron-gear-wheel> @(5, 7)\n  net fe: fe_in -> a\n"
            "  net g: a -> g_out\n}\n"
            "ell   = Ell @(0, 0)\n"

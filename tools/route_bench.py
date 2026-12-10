@@ -135,8 +135,8 @@ net packs: red -> box
 """),
     Job("sealed_module", "a net in a sealed module with ports", 5, """
 module Gears size 12x8 {
-  port fe_in : in iron-plate @w2
-  port g_out : out iron-gear-wheel @e5
+  port fe_in : in iron-plate @(0, 2, w)
+  port g_out : out iron-gear-wheel @(11, 5, e)
   ga = Assembler<recipe=iron-gear-wheel> @(5, 3)
   net fe: fe_in -> ga
   net g: ga -> g_out
@@ -199,10 +199,10 @@ net packs: r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11 -> box
 """),
     Job("furnace_column", "a stack of 14 furnace cells fed by drills", 5, """
 module FurnaceCell size 7x3 {
-  port ore_in  : in  iron-ore   @s0
-  port ore_out : out iron-ore   @n0
-  port pl_in   : in  iron-plate @n6
-  port pl_out  : out iron-plate @s6
+  port ore_in  : in  iron-ore   @(0, 2, s)
+  port ore_out : out iron-ore   @(0, 0, n)
+  port pl_in   : in  iron-plate @(6, 0, n)
+  port pl_out  : out iron-plate @(6, 2, s)
   stack ore_in -> ore_out, pl_out -> pl_in
   f = Furnace<recipe=iron-plate, machine=electric-furnace, modules=productivity-module> @(3, 1)
   net o: ore_in -> f, ore_out
@@ -300,14 +300,14 @@ net ptgo: ptg -> ptg_c
 """),
     Job("module_8ports", "a sealed module with eight ports", 3, """
 module Parts size 24x16 {
-  port fe_a  : in iron-plate @w2
-  port fe_b  : in iron-plate @w8
-  port cu    : in copper-plate @w13
-  port g_out : out iron-gear-wheel @e1
-  port p_out : out pipe @e4
-  port s_out : out iron-stick @e7
-  port k_out : out copper-cable @e10
-  port c_out : out electronic-circuit @e13
+  port fe_a  : in iron-plate @(0, 2, w)
+  port fe_b  : in iron-plate @(0, 8, w)
+  port cu    : in copper-plate @(0, 13, w)
+  port g_out : out iron-gear-wheel @(23, 1, e)
+  port p_out : out pipe @(23, 4, e)
+  port s_out : out iron-stick @(23, 7, e)
+  port k_out : out copper-cable @(23, 10, e)
+  port c_out : out electronic-circuit @(23, 13, e)
   ga = Assembler<recipe=iron-gear-wheel> @(5, 1)
   pa = Assembler<recipe=pipe> @(11, 1)
   sa = Assembler<recipe=iron-stick> @(17, 1)

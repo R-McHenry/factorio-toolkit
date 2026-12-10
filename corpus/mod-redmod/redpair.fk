@@ -3,10 +3,10 @@
 import RedB from "pucells.fk"
 
 module RedPair size 23x39 {
-  port gp_in : in  electronic-circuit | plastic-bar @w34
-  port cu_in : in  copper-plate                     @w37
-  port r_a   : out advanced-circuit                 @s12
-  port r_b   : out advanced-circuit                 @e35
+  port gp_in : in  electronic-circuit | plastic-bar @(0, 34, w)
+  port cu_in : in  copper-plate                     @(0, 37, w)
+  port r_a   : out advanced-circuit                 @(12, 38, s)
+  port r_b   : out advanced-circuit                 @(22, 35, e)
   red  = Stack<cell=RedB, n=3> @(0, 22)
   red2 = Stack<cell=RedB, n=2> @(12, 22)
   net ra: red.r_out -> r_a

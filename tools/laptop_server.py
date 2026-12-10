@@ -1163,7 +1163,7 @@ def check_ghost_wires():
 #: its wire port; the constant outside drives the port's wire from 12 tiles off
 WIRE_PORT = """
 module Gate size 8x5 {
-  port ctl : wire red @e2
+  port ctl : wire red @(7, 2, e)
   src = Chest<requester, item=iron-plate, rate=1/s> @(1, 2)
   dst = Chest<plain> @(3, 2)
   net feed items iron-plate: src -> dst  when ctl.signal-A < 5
@@ -2116,10 +2116,10 @@ def check_circuits():
 #: from an infinity pipe outside the Stack, the ore into a chest.
 FLUIDPORTS = """
 module AcidDrill size 7x7 {
-  port acid_in  : in  sulfuric-acid @w0
-  port acid_out : out sulfuric-acid @e0
-  port ore_in   : in  uranium-ore   @w6
-  port ore_out  : out uranium-ore   @e6
+  port acid_in  : in  sulfuric-acid @(0, 0, w)
+  port acid_out : out sulfuric-acid @(6, 0, e)
+  port ore_in   : in  uranium-ore   @(0, 6, w)
+  port ore_out  : out uranium-ore   @(6, 6, e)
   stack acid_in -> acid_out, ore_in -> ore_out
   d = MinerRow<n=1, resource=uranium-ore> @(0, 1)
   net a: acid_in -> d, acid_out
@@ -2645,18 +2645,18 @@ def check_drops(seconds=20):
 #: sealed line whose open ports the lab feeds (molten iron in, gears out)
 _FOUNDRY_LINE = """
 module FoundryCell size 5x8 {
-  port g_in   : in  iron-gear-wheel @w0
-  port g_out  : out iron-gear-wheel @e0
-  port mi_in  : in  molten-iron     @w7
-  port mi_out : out molten-iron     @e7
+  port g_in   : in  iron-gear-wheel @(0, 0, w)
+  port g_out  : out iron-gear-wheel @(4, 0, e)
+  port mi_in  : in  molten-iron     @(0, 7, w)
+  port mi_out : out molten-iron     @(4, 7, e)
   stack g_in -> g_out, mi_in -> mi_out
   m = Literal<file="foundry.json"> @(0, 2)
   net mi: mi_in -> m.f, mi_out
   net g: g_in, m.f -> g_out
 }
 module FoundryLine size 17x8 {
-  port mi : in  molten-iron     @w7
-  port g  : out iron-gear-wheel @e0
+  port mi : in  molten-iron     @(0, 7, w)
+  port g  : out iron-gear-wheel @(16, 0, e)
   s = Stack<cell=FoundryCell, n=3> @(1, 0)
   net molten: mi -> s.mi_in
   net gears: s.g_out -> g

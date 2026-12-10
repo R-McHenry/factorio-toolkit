@@ -28,11 +28,11 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('flyi
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `RFChain` in this entry's copy of `rfchain.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port frames  : out flying-robot-frame      @s149 rate=0.85/s
-port cu_in   : in  copper-ore | copper-ore @s3 rate=3.7916/s
-port fe_in   : in  iron-ore | iron-ore     @s13 rate=9.2616/s
-port lube_in : in  lubricant               @s114 rate=8.2921/s
-port acid_in : in  sulfuric-acid           @s125 rate=23.2367/s
+port frames  : out flying-robot-frame      @(149, 51, s) rate=0.85/s
+port cu_in   : in  copper-ore | copper-ore @(3, 51, s) rate=3.7916/s
+port fe_in   : in  iron-ore | iron-ore     @(13, 51, s) rate=9.2616/s
+port lube_in : in  lubricant               @(114, 51, s) rate=8.2921/s
+port acid_in : in  sulfuric-acid           @(125, 51, s) rate=23.2367/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

@@ -23,7 +23,7 @@ L_VERTS = [(0, 0), (19, 0), (19, 7), (9, 7), (9, 15), (0, 15)]
 ELL = """# ell.fk: an L-shaped module built alone
 module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {
   port fe_in : in iron-plate @w
-  port g_out : out iron-gear-wheel @n12
+  port g_out : out iron-gear-wheel @(12, 0, n)
   a = Assembler<recipe=iron-gear-wheel> @(5, 7)
   net fe: fe_in -> a
   net g: a -> g_out

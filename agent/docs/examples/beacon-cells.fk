@@ -12,10 +12,10 @@ kind Beacon = Entity<name=beacon, modules=speed-module-2>
 # one furnace: ore north up the west belt (both lanes), plates back south on the east belt; the
 # beacon stands two tiles west of the furnace, so it reaches it and the next cell's furnace too
 module FurnB<plate, ore> size 10x3 {
-  port ore_in  : in  $ore | $ore @s3
-  port ore_out : out $ore | $ore @n3
-  port pl_in   : in  $plate @n9
-  port pl_out  : out $plate @s9
+  port ore_in  : in  $ore | $ore @(3, 2, s)
+  port ore_out : out $ore | $ore @(3, 0, n)
+  port pl_in   : in  $plate @(9, 0, n)
+  port pl_out  : out $plate @(9, 2, s)
   stack ore_in -> ore_out, pl_out -> pl_in
   b = Beacon @(1, 1)
   f = EFurn<recipe=$plate> @(6, 1)
@@ -26,10 +26,10 @@ module FurnB<plate, ore> size 10x3 {
 # green circuits: a cable assembler hands straight to the circuit assembler below it; copper and
 # iron up the west belt, a lane each, circuits back down the east one
 module GreenB size 10x7 {
-  port in_in  : in  copper-plate | iron-plate @s3
-  port in_out : out copper-plate | iron-plate @n3
-  port g_in   : in  electronic-circuit @n9
-  port g_out  : out electronic-circuit @s9
+  port in_in  : in  copper-plate | iron-plate @(3, 6, s)
+  port in_out : out copper-plate | iron-plate @(3, 0, n)
+  port g_in   : in  electronic-circuit @(9, 0, n)
+  port g_out  : out electronic-circuit @(9, 6, s)
   stack in_in -> in_out, g_out -> g_in
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 4)

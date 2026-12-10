@@ -37,8 +37,8 @@ def rows_of(name):
 #: four labs on one belt of red packs, 1/s for all of them: 0.25/s each
 LABS = """
 module LabCell size 5x3 {
-  port p_in  : in  automation-science-pack @s0
-  port p_out : out automation-science-pack @n0
+  port p_in  : in  automation-science-pack @(0, 2, s)
+  port p_out : out automation-science-pack @(0, 0, n)
   stack p_in -> p_out
   lab = Lab @(3, 1)
   net r: p_in -> lab, p_out

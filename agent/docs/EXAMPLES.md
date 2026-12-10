@@ -429,12 +429,12 @@ the cell takes two ingredients on one belt, a lane each, which also answers `cou
 kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>
 
 module PlasticCell<fuel=coal> size 12x5 {
-  port c_in    : in  $fuel         @s0
-  port c_out   : out $fuel         @n0
-  port gas_in  : in  petroleum-gas @s5
-  port gas_out : out petroleum-gas @n5
-  port p_in    : in  plastic-bar   @n11
-  port p_out   : out plastic-bar   @s11
+  port c_in    : in  $fuel         @(0, 4, s)
+  port c_out   : out $fuel         @(0, 0, n)
+  port gas_in  : in  petroleum-gas @(5, 4, s)
+  port gas_out : out petroleum-gas @(5, 0, n)
+  port p_in    : in  plastic-bar   @(11, 0, n)
+  port p_out   : out plastic-bar   @(11, 4, s)
   stack c_in -> c_out, gas_in -> gas_out, p_out -> p_in
   plant = Plastics @(6, 2)
   net c: c_in -> plant, c_out
@@ -488,7 +488,7 @@ plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 176 entities, 
 **The idea.** When the library has no cell for a machine, write one. `Machine<entity, recipe>` is
 any crafting building of the game, and `kind` gives it a name. A module with `size` and `port`
 lines is sealed: its nets stay inside its frame and meet the outside only at ports. `port NAME :
-in|out ITEM @s5` is a place on the frame's south edge, tile 5 along it; `stack NEAR -> FAR` pairs
+in|out ITEM @(5, 9, s)` is a place on the frame's south edge, the south side of its cell (5, 9); `stack NEAR -> FAR` pairs
 the two ends of one belt, so the next cell's `c_in` meets this one's `c_out` and the net between
 them lays nothing. A port of a fluid is one pipe across the edge: the gas runs up through all four
 cells on one pipe. `$fuel` is a module parameter, set per instance or by the Stack. The reports
@@ -546,8 +546,8 @@ origin. The file, without its step-2 lines:
 
 ```
 module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) {
-  port fe_in : in  iron-plate      @w4
-  port g_out : out iron-gear-wheel @e4
+  port fe_in : in  iron-plate      @(0, 4, w)
+  port g_out : out iron-gear-wheel @(23, 4, e)
   a = Assembler<recipe=iron-gear-wheel>
   b = Assembler<recipe=iron-gear-wheel>
   net fe: fe_in -> a, b
@@ -612,7 +612,7 @@ Step 2: the parent uses what `m` left free. Add to the file
 
 ```
 module Side size 6x6 {
-  port i : in iron-gear-wheel @n2
+  port i : in iron-gear-wheel @(2, 0, n)
   box = Chest<provider, limit=100> @(2, 2)
   net x: i -> box
 }
@@ -976,7 +976,7 @@ on its edge instead, and gates its machines on it; the parent wires to the port 
 
 ```
 module IronStart size 18x33 {
-  port gear_ctl : wire red @n7                     # a circuit point on the north edge, column 7
+  port gear_ctl : wire red @(7, 0, n)                     # a circuit point on the north edge, column 7
   g1 = Assembler<recipe=iron-gear-wheel> @(8, 19) when gear_ctl.iron-gear-wheel < 100
   ...
 }
@@ -1123,7 +1123,7 @@ One `cell` line per module gives its territory's area against its need (`under i
 tiles comes whole, so `b` is left over its need rather than under it); `shared boundary` says
 which nets between modules have their cells touching, so their ports stand on a common boundary;
 `out\territories.json` holds every cell as row runs with the module's position, need, area and
-port tiles. A port stands where its belt leaves the frame: the tile outside a pinned `@s2`, or,
+port tiles. A port stands where its belt leaves the frame: the tile outside a pinned `@(2, 9, s)`, or,
 unpinned, outside the frame's side at the tile nearest the partner; the walk between ports keeps
 out of every placed frame, as the router does, crosses the two modules' own cells for free and
 pays a tile per tile inside a third's. A declared frame is the module's claim inside its cell;
@@ -1177,8 +1177,8 @@ compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; pull 20
 ```
 
 (each `squeeze` line ends with its seconds). With `--write` it prints `wrote 7 lines into
-compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@n4`, `@s6`
-and `@e9`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
+compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@(4, 0, n)`,
+`@(6, 9, s)` and `@(7, 9, e)`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
 loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 113 entities, 105 edges, 0 underground pairs` (97 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 113 entities, 105 edges, 0 underground pairs` (12).
 
 **The idea.** The layout Lagrangian above, with one more term: a **pull** on every body toward the
@@ -1189,7 +1189,7 @@ touches moves as one rigid **body**: the beacon stands against `g`, so the two m
 body never turns, and keeps `--gap` free tiles (default 1) from every other one, the channel a
 pole or a belt needs. After the sweeps, the box round the bodies (footprints and belt ends) grown
 by `--margin` (default 2) becomes the new frame, and each port slides along its own side to face
-its partner's belt end inside (`gears` from `@s30` to `@s6`). It squeezes again in the smaller
+its partner's belt end inside (`gears` from `@(30, 29, s)` to `@(6, 9, s)`). It squeezes again in the smaller
 frame; when a squeeze takes less than 1 % (a body held at the edge by its port's belt, squeeze 3)
 the next one is **forced**: the frame loses a twenty-fifth of each side (two tiles at least) at
 each end, on both axes, else the height alone, else the width alone, and the bodies past the
@@ -1324,12 +1324,12 @@ Then four more sealed modules (`Plas2`, `RedB`, `PlasPair`, `RedPair`) and the c
 
 ```
 module RedMod size 74x56 {
-  port cu_in   : in  copper-ore | copper-ore @s3
-  port fe_in   : in  iron-ore | iron-ore     @s13
-  port gas_in  : in  petroleum-gas           @s29
-  port coal_in : in  coal                    @s35
-  port r_a     : out advanced-circuit        @e40
-  port r_b     : out advanced-circuit        @e36
+  port cu_in   : in  copper-ore | copper-ore @(3, 55, s)
+  port fe_in   : in  iron-ore | iron-ore     @(13, 55, s)
+  port gas_in  : in  petroleum-gas           @(29, 55, s)
+  port coal_in : in  coal                    @(35, 55, s)
+  port r_a     : out advanced-circuit        @(73, 40, e)
+  port r_b     : out advanced-circuit        @(73, 36, e)
 
   cua = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(0, 19)
   fea = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(10, 22)
@@ -1465,7 +1465,7 @@ same of a level that searched more than 60 nets or took more than 60 s (`level .
 nets or 60 s`, and the check `flat` in the report, which `stop_on flat` holds the paste on). The
 megabelt's flower (11-09) had ten levels of 62 to 118 nets and took 35 minutes a build while
 every report read "all connected"; this chapter's `RedMod` routes 35 nets of its own, 9 of them
-searched, in under 3 s. `ports-touch port X: @s3 (water) and Y @s4 (petroleum-gas) stand on
+searched, in under 3 s. `ports-touch port X: @(3, 9, s) (water) and Y @(4, 9, s) (petroleum-gas) stand on
 adjacent tiles ...`: two fluid ports of different fluids side by side on one edge; their pipes
 join, so leave a tile between them (two ports of one fluid may touch).
 

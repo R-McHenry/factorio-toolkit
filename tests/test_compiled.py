@@ -21,8 +21,8 @@ from fkcore.elaborate import elaborate_file
 CAT = Catalog.load()
 
 WORLD = """module Gears size 16x8 {
-  port fe_in : in iron-plate @w1
-  port g_out : out iron-gear-wheel @e6
+  port fe_in : in iron-plate @(0, 1, w)
+  port g_out : out iron-gear-wheel @(15, 6, e)
   ga = Assembler<recipe=iron-gear-wheel> @(4, 4)
   gb = Assembler<recipe=iron-gear-wheel> @(10, 4)
   net fe: fe_in -> ga, gb

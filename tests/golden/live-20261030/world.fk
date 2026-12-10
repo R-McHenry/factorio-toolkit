@@ -92,8 +92,8 @@ net st_coal: st_cl -> st_sm
 # S1 (~701k, Rory): outputs into passive providers (they only give to the network; a storage
 # chest, even filtered, takes robots' drop-offs, so the auto mall's belts would fly out here).
 module Mall size 20x14 {
-  port fe_in : in iron-plate   @w6
-  port cu_in : in copper-plate @e3
+  port fe_in : in iron-plate   @(0, 6, w)
+  port cu_in : in copper-plate @(19, 3, e)
   bx1 = Chest<provider>                         @(6, 0)
   g1  = Assembler<recipe=iron-gear-wheel>       @(2, 3)
   bl  = Assembler<recipe=transport-belt>        @(6, 3)
@@ -122,9 +122,9 @@ mall = Mall @(1013, 1058)
 # E1 (~142k): science, belt-fed beside the mall (map -16..10, 58..72): a gear maker between two
 # red makers, red into the 3 spare labs. Room on the east half for green (inserter + belt) later.
 module Sci0 size 26x14 {
-  port fe_in : in iron-plate   @e2
-  port cu_in : in copper-plate @e8
-  port rd_out : out automation-science-pack @n3   # K: red to Lab2 (the labs moved there; at w5 it opened onto fe_pl4)
+  port fe_in : in iron-plate   @(25, 2, e)
+  port cu_in : in copper-plate @(25, 8, e)
+  port rd_out : out automation-science-pack @(3, 0, n)   # K: red to Lab2 (the labs moved there; at w5 it opened onto fe_pl4)
   g1   = Assembler<recipe=iron-gear-wheel>         @(15, 3)
   red1 = Assembler<recipe=automation-science-pack, machine=assembling-machine-2> @(11, 1)
   red2 = Assembler<recipe=automation-science-pack, machine=assembling-machine-2> @(18, 7)   # K: into the freed east half; at (10,4) the copper route never reached it (half-rate red)
@@ -151,9 +151,9 @@ net fe_pl4:   fe_sm4 -> sci.fe_in, grn.fe_in, mall.fe_in, hub.fe_in, int.fe_in, 
 # G (~184k): green science, its own makers (cable -> circuits -> inserters; gears -> belts), two
 # green makers, packs south to Sci0's labs. Map -6..24, 40..54 (north of Sci0 and the mall).
 module Grn0 size 30x14 {
-  port fe_in  : in iron-plate   @s3
-  port cu_in  : in copper-plate @s9
-  port gr_out : out logistic-science-pack @s26
+  port fe_in  : in iron-plate   @(3, 13, s)
+  port cu_in  : in copper-plate @(9, 13, s)
+  port gr_out : out logistic-science-pack @(26, 13, s)
   cb  = Assembler<recipe=copper-cable>            @(2, 2)
   ci  = Assembler<recipe=electronic-circuit>      @(6, 2)
   im  = Assembler<recipe=inserter>                @(10, 2)
@@ -207,14 +207,14 @@ net stl_out: st_sm -> hub.sl_in, mil.sl_in, blue.sl_in, en3, frm   # H2a: st_bx 
 # brick furnace (stone, coal: a furnace on its own requester, or it smelts the iron); packs go by
 # belt east into Sci0's labs (their 3rd input). Map -42..-19, 58..68.
 module MilH size 22x10 {
-  port mi_out : out military-science-pack @s3   # straight down into labs.mi_in (at e5 it sat on fe_pl4)
+  port mi_out : out military-science-pack @(3, 9, s)   # straight down into labs.mi_in (at e5 it sat on fe_pl4)
   # H3a (~796k): steel + stone by belt from their furnaces/drills; iron, coal, copper stay requested
   # (the iron/copper/coal mains won't branch here: the next step moves MilH by the hub)
   rq1 = Chest<requester, item="iron-plate,coal", request=20>      @(4, 1)
   rq2 = Chest<requester, item="copper-plate", request=20>         @(11, 1)
   rq3 = Chest<requester, item="coal", request=20>                 @(18, 1)
-  port sl_in : in steel-plate  @n12
-  port st_in : in stone        @n19
+  port sl_in : in steel-plate  @(12, 0, n)
+  port st_in : in stone        @(19, 0, n)
   fm  = Assembler<recipe=firearm-magazine>        @(1, 1)
   gr  = Assembler<recipe=grenade, machine=assembling-machine-2, modules=speed-module> @(4, 4)   # ~504k: right under rq1 (direct); at (5,4) its iron+coal shared a belt that filled with coal
   pr  = Assembler<recipe=piercing-rounds-magazine, machine=assembling-machine-2> @(8, 1)
@@ -241,9 +241,9 @@ mil = MilH @(961, 1058)   # map -39..-18: rq1 inside r3's logistic square, clear
 # K: Lab2, every lab in one roomy module of its own on the free west ground (map -42..-20,
 # 71..87): red from Sci0, green from Grn0, military from MilH, each on its own belt.
 module Lab2 size 22x16 {
-  port rd_in : in automation-science-pack @e3
-  port gr_in : in logistic-science-pack   @e8
-  port bl_in : in chemical-science-pack   @n6    # B1 (~940k): blue in military's place (a LabRow takes 3 belts); military waits for a 2nd row
+  port rd_in : in automation-science-pack @(21, 3, e)
+  port gr_in : in logistic-science-pack   @(21, 8, e)
+  port bl_in : in chemical-science-pack   @(6, 0, n)    # B1 (~940k): blue in military's place (a LabRow takes 3 belts); military waits for a 2nd row
   row = LabRow<n=6>                       @(2, 6)   # ~972k: 5 -> 6 (labs were the limit: 10 packs/min used of 18 red + 15 green)
   net r: rd_in -> row
   net g: gr_in -> row
@@ -266,13 +266,13 @@ automall = Literal<file="mall-v0.json"> @(1006, 997)   # H1 (~585k, Rory: all th
 # belts in to a box of its own; the old boxes are taken up and their plates hauled here.
 # H2a: burner copper, stone, steel. H2b: the iron mains (fe_pl4, burner fe_pl) and cu_pl4.
 module Hub size 14x6 {
-  port fe_in  : in iron-plate   @s1
-  port fe2_in : in iron-plate   @s3
-  port cu_in  : in copper-plate @s5
-  port cu2_in : in copper-plate @s7
-  port st_in  : in stone        @s9
-  port sl_in  : in steel-plate  @s12
-  port cl_in  : in coal         @n11
+  port fe_in  : in iron-plate   @(1, 5, s)
+  port fe2_in : in iron-plate   @(3, 5, s)
+  port cu_in  : in copper-plate @(5, 5, s)
+  port cu2_in : in copper-plate @(7, 5, s)
+  port st_in  : in stone        @(9, 5, s)
+  port sl_in  : in steel-plate  @(12, 5, s)
+  port cl_in  : in coal         @(11, 0, n)
   fe = Chest<storage, item=iron-plate> @(2, 1)
   cu = Chest<storage, item=copper-plate> @(6, 1)
   st = Chest<storage, item=stone> @(9, 1)
@@ -292,8 +292,8 @@ hub = Hub @(1015, 997)
 # makes buildings): belt-fed gear + circuit makers N of the hub (map 18..32, -14..-5, inside the kit roboport), their
 # products into filtered storage boxes (passive providers wait on construction-robotics).
 module Int size 15x10 {
-  port fe_in : in iron-plate   @s3
-  port cu_in : in copper-plate @s10
+  port fe_in : in iron-plate   @(3, 9, s)
+  port cu_in : in copper-plate @(10, 9, s)
   gw  = Assembler<recipe=iron-gear-wheel>    @(1, 2)
   cb1 = Assembler<recipe=copper-cable>       @(6, 2)
   cb2 = Assembler<recipe=copper-cable>       @(6, 6)
@@ -303,7 +303,7 @@ module Int size 15x10 {
   net fi: fe_in -> gw, ci
   net ci2: cu_in -> cb1, cb2
   net cbl: cb1, cb2 -> ci
-  port ci_out : out electronic-circuit @n12
+  port ci_out : out electronic-circuit @(12, 0, n)
   net gwo: gw -> gb
   net cio: ci -> cx, ci_out
   set gw.out -> gb: logistic=iron-gear-wheel<300
@@ -324,8 +324,8 @@ pj3  = Pumpjack<n=1>                            @(1016, 990)
 # logistic square (map -47..3, -51..-1). O1 (~780k): coal and steel by belt from HubO, two hub
 # requesters N of the mall (Rory: the hub rule), one belt per machine (no shared belt: MilH's lesson).
 module HubO size 8x4 {
-  port c_out : out coal        @n2
-  port s_out : out steel-plate @n6
+  port c_out : out coal        @(2, 0, n)
+  port s_out : out steel-plate @(6, 0, n)
   hc = Chest<requester, item=coal, request=50>        @(2, 2)
   hs = Chest<requester, item=steel-plate, request=50> @(6, 2)
   net c: hc -> c_out
@@ -354,13 +354,13 @@ set lm.out -> mbx: logistic=land-mine<200
 # circuits belted from Int; coal, steel, iron, copper off their main lines where they end at the
 # hub (requester chests are locked until construction-robotics); the packs on one belt to Lab2.
 module Blue size 32x16 {
-  port pb_in : in plastic-bar        @w3
-  port cu_in : in copper-plate       @w11
-  port ci_in : in electronic-circuit @s7
-  port ir_in : in iron-plate         @s15
-  port sl_in : in steel-plate        @s21
-  port su_in : in sulfur             @n27
-  port bl_out : out chemical-science-pack @e8
+  port pb_in : in plastic-bar        @(0, 3, w)
+  port cu_in : in copper-plate       @(0, 11, w)
+  port ci_in : in electronic-circuit @(7, 15, s)
+  port ir_in : in iron-plate         @(15, 15, s)
+  port sl_in : in steel-plate        @(21, 15, s)
+  port su_in : in sulfur             @(27, 0, n)
+  port bl_out : out chemical-science-pack @(31, 8, e)
   cb  = Assembler<recipe=copper-cable, machine=assembling-machine-2>          @(2, 10)   # B3: asm2, it feeds ci too
   ci  = Assembler<recipe=electronic-circuit, machine=assembling-machine-2>    @(24, 12)  # B3 (~1496k): Blue's own green circuits (int's ci starved ac1/ac2)
   ac1 = Assembler<recipe=advanced-circuit, machine=assembling-machine-2>      @(8, 3)

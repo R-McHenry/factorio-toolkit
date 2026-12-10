@@ -10,12 +10,12 @@ import Beacon1, Asm3P from "flowercells.fk"
 import CuB, GearB, SciB, BeltB, InsB from "meadowcells.fk"
 
 module RiverMeadow size 200x200 {
-  port fe_ore1 : in  iron-ore | iron-ore @n38
-  port cu_ore1 : in  copper-ore @n6
-  port red     : out automation-science-pack @s19
-  port green   : out logistic-science-pack @s59
-  port tap     : out iron-plate | iron-gear-wheel @s95
-  port g_in    : in  electronic-circuit @s124
+  port fe_ore1 : in  iron-ore | iron-ore @(38, 0, n)
+  port cu_ore1 : in  copper-ore @(6, 0, n)
+  port red     : out automation-science-pack @(19, 199, s)
+  port green   : out logistic-science-pack @(59, 199, s)
+  port tap     : out iron-plate | iron-gear-wheel @(95, 199, s)
+  port g_in    : in  electronic-circuit @(124, 199, s)
   sp = Spring @(40, 4)
   cu = Stack<cell=CuB, n=4> @(10, 23)
   cuc0 = Beacon1 @(21, 15)

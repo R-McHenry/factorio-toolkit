@@ -8,19 +8,19 @@ import RefCol5, HeavyCol6, LightCol10, LubeCol2, SulfurCol2 from "fencells.fk"
 import PlasticCol3, PlasticCol2, PlasticCol1, BatCol6, AcidBlock1, FurnColX3, MixLane from "fencells.fk"
 
 module RiverFen size 200x200 {
-  port crude1 : in crude-oil @n5
-  port crude2 : in crude-oil @n8
-  port water  : in water @n2
-  port coal   : in coal | coal @n196
-  port fecu   : in iron-ore | copper-ore @n184
-  port plastic_out1 : out plastic-bar | plastic-bar @s24
-  port plastic_out2 : out plastic-bar | plastic-bar @s60
-  port acid_out     : out sulfuric-acid @s86
-  port plastic_mesa : out plastic-bar | plastic-bar @s114
-  port tap          : out plastic-bar | sulfur @s142
-  port lube_mall    : out lubricant @s160
-  port lube_works   : out lubricant @s168
-  port sb_works     : out sulfur | battery @s184
+  port crude1 : in crude-oil @(5, 0, n)
+  port crude2 : in crude-oil @(8, 0, n)
+  port water  : in water @(2, 0, n)
+  port coal   : in coal | coal @(196, 0, n)
+  port fecu   : in iron-ore | copper-ore @(184, 0, n)
+  port plastic_out1 : out plastic-bar | plastic-bar @(24, 199, s)
+  port plastic_out2 : out plastic-bar | plastic-bar @(60, 199, s)
+  port acid_out     : out sulfuric-acid @(86, 199, s)
+  port plastic_mesa : out plastic-bar | plastic-bar @(114, 199, s)
+  port tap          : out plastic-bar | sulfur @(142, 199, s)
+  port lube_mall    : out lubricant @(160, 199, s)
+  port lube_works   : out lubricant @(168, 199, s)
+  port sb_works     : out sulfur | battery @(184, 199, s)
 
   r1 = RefCol5 @(6, 12)
   r2 = RefCol5 @(32, 12)

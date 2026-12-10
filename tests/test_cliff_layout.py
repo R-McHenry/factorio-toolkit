@@ -39,8 +39,8 @@ write_layout
 """
 GEARS = """\
 module Gears size 24x16 {
-  port fe : in iron-plate @w8
-  port g  : out iron-gear-wheel @e8
+  port fe : in iron-plate @(0, 8, w)
+  port g  : out iron-gear-wheel @(23, 8, e)
   a = AsmRow<n=1, recipe=iron-gear-wheel> @(9, 4)
   net fe_: fe -> a
   net g_: a -> g
@@ -250,8 +250,8 @@ class ModuleTerritoryTest(unittest.TestCase):
 
     BASE = GEARS + """\
 module Outer size 60x30 {
-  port fe : in iron-plate @w15
-  port g  : out iron-gear-wheel @e15
+  port fe : in iron-plate @(0, 15, w)
+  port g  : out iron-gear-wheel @(59, 15, e)
   c = Gears @(12, 6)
   net a: fe -> c.fe
   net b: c.g -> g

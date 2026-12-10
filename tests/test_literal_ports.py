@@ -121,8 +121,8 @@ net gas items petroleum-gas: ref.gas -> c3
         self.write({"entities": REFINERY, "ports": REFINERY_PORTS})
         flat, _lay, r, rep = self.build("""
 module Refinery size 9x9 {
-  port heavy_out : out heavy-oil @n0
-  port gas_out   : out petroleum-gas @n8
+  port heavy_out : out heavy-oil @(0, 0, n)
+  port gas_out   : out petroleum-gas @(8, 0, n)
   ref = Literal<file="lit.json"> @(2, 3)
   net h items heavy-oil: ref.heavy -> heavy_out
   net g items petroleum-gas: ref.gas -> gas_out

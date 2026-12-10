@@ -5,9 +5,9 @@ import FurnB from "pucells.fk"
 import RedSciB from "scicells.fk"
 
 module RedChain size 54x44 {
-  port fe_in : in  iron-ore | iron-ore     @s3 rate=9.678/s
-  port cu_in : in  copper-ore | copper-ore @s23 rate=6.0004/s
-  port red   : out automation-science-pack @s52 rate=8.3333/s
+  port fe_in : in  iron-ore | iron-ore     @(3, 43, s) rate=9.678/s
+  port cu_in : in  copper-ore | copper-ore @(23, 43, s) rate=6.0004/s
+  port red   : out automation-science-pack @(52, 43, s) rate=8.3333/s
 
   fea = Stack<cell=FurnB, n=5, plate=iron-plate, ore=iron-ore>     @(0, 32)
   feb = Stack<cell=FurnB, n=5, plate=iron-plate, ore=iron-ore>     @(10, 32)

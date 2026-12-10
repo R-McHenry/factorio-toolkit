@@ -22,12 +22,12 @@ CAT = Catalog.load()
 CELL = """
 kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>
 module PlasticN size 10x3 {
-  port gas_in  : in  petroleum-gas @n0
-  port gas_out : out petroleum-gas @s0
-  port p_in    : in  plastic-bar   @n5
-  port p_out   : out plastic-bar   @s5
-  port c_in    : in  coal          @n6
-  port c_out   : out coal          @s6
+  port gas_in  : in  petroleum-gas @(0, 0, n)
+  port gas_out : out petroleum-gas @(0, 2, s)
+  port p_in    : in  plastic-bar   @(5, 0, n)
+  port p_out   : out plastic-bar   @(5, 2, s)
+  port c_in    : in  coal          @(6, 0, n)
+  port c_out   : out coal          @(6, 2, s)
   stack gas_out -> gas_in, p_out -> p_in, c_out -> c_in
   plant = Plastics @(2, 1, rot 3)
   pole = Pole @(4, 1)
@@ -51,8 +51,8 @@ net plastic: line.p_out -> box
 # a module of pipes alone: water in, through a boiler's water box, out the other side
 PIPES = """
 module WaterCell size 10x6 {
-  port w_in  : in  water @w2
-  port w_out : out water @e2
+  port w_in  : in  water @(0, 2, w)
+  port w_out : out water @(9, 2, e)
   b = Boiler @(4, 2)
   net w: w_in -> b, w_out
 }

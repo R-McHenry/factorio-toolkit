@@ -10,12 +10,12 @@ import FurnB, Beacon1, Asm3P from "flowercells.fk"
 # LDS out down the near east belt, steel | plastic up the far east belt (long hand).
 # Beacon x 0..2, copper x 3, hand x 4, assembler x 5..7, hand x 8, LDS x 9, steel|plastic x 10.
 module LdsB size 11x3 {
-  port cu_in  : in  copper-plate @n3
-  port cu_out : out copper-plate @s3
-  port l_in   : in  low-density-structure @n9
-  port l_out  : out low-density-structure @s9
-  port sp_in  : in  steel-plate | plastic-bar @s10
-  port sp_out : out steel-plate | plastic-bar @n10
+  port cu_in  : in  copper-plate @(3, 0, n)
+  port cu_out : out copper-plate @(3, 2, s)
+  port l_in   : in  low-density-structure @(9, 0, n)
+  port l_out  : out low-density-structure @(9, 2, s)
+  port sp_in  : in  steel-plate | plastic-bar @(10, 2, s)
+  port sp_out : out steel-plate | plastic-bar @(10, 0, n)
   stack cu_out -> cu_in, l_out -> l_in, sp_in -> sp_out
   b = Beacon1 @(1, 1)
   a = Asm3P<recipe=low-density-structure> @(6, 1)
@@ -29,9 +29,9 @@ module LdsB size 11x3 {
 # SpringN: spring.fk's brick with 12 furnaces a column (24 furnaces, ~50 plates/s capacity; one
 # lane a column carries 22.5/s, so ~45/s leave). Used for the iron (43 ore/s in) and the steel.
 module SpringN<plate=iron-plate, ore=iron-ore> size 27x50 {
-  port ore : in  $ore | $ore @s6
-  port pa  : out $plate @s10
-  port pb  : out $plate @s20
+  port ore : in  $ore | $ore @(6, 49, s)
+  port pa  : out $plate @(10, 49, s)
+  port pb  : out $plate @(20, 49, s)
   a  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(1, 38)
   b  = Stack<cell=FurnB, n=12, plate=$plate, ore=$ore> @(11, 38)
   cap0 = Beacon1 @(22, 6)

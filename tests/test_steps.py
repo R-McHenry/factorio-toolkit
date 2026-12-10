@@ -461,8 +461,8 @@ class RateOnAnyEnd(_Asks):
         self.assertEqual(t.end("gw", "out", "consumer").rate, 0.5)       # the sole chest: supply
 
     PORTS = ("module Cell size 12x6 {\n"
-             "  port i : in iron-plate @w2%s\n"
-             "  port o : out iron-gear-wheel @e2%s\n"
+             "  port i : in iron-plate @(0, 2, w)%s\n"
+             "  port o : out iron-gear-wheel @(11, 2, e)%s\n"
              "  a = Assembler<recipe=iron-gear-wheel> @(5, 2)\n"
              "  net p: i -> a\n  net q: a -> o\n}\n"
              "src = Chest<requester, item=iron-plate, rate=4/s> @(0, 0)\n"

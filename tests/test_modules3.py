@@ -183,7 +183,7 @@ class SealTest(unittest.TestCase):
         # the port pinned where the row's assembler stands against the west edge: 2.0.48's port
         # is an edge, so the tile its route needs is the one just inside it
         tight = DESIGN.replace("size 16x10", "size 12x8").replace("@(2, 1)", "@(0, 1)") \
-                       .replace("iron-plate @w", "iron-plate @w4")
+                       .replace("iron-plate @w", "iron-plate @(0, 4, w)")
         _flat, r = routed(tight)
         lines = " ".join(ln for ln in r.lines if ln.startswith("port"))
         self.assertIn("rib.iron", lines)

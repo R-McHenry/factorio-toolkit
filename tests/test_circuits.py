@@ -519,9 +519,9 @@ wire ctl red: k -> feed
         src = """
 signal low = signal-L
 module Pass size 12x4 {
-  port a : in iron-plate  @w1
-  port b : in iron-plate  @w2
-  port o : out iron-plate @e1
+  port a : in iron-plate  @(0, 1, w)
+  port b : in iron-plate  @(0, 2, w)
+  port o : out iron-plate @(11, 1, e)
   k = Constant<signals="low=1"> @(5, 3)
   net t: a, b -> o  when ctl.low > 0
   wire ctl red: k -> t

@@ -1,5 +1,5 @@
 """5.1 wire ports (exp10 finding 19): a sealed module declares a circuit connection point on its
-edge, ``port NAME : wire red @n2``, so a machine inside it can be gated by a signal from outside
+edge, ``port NAME : wire red @(2, 0, n)``, so a machine inside it can be gated by a signal from outside
 without breaking the seal. One small test per promise."""
 import unittest
 

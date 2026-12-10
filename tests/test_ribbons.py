@@ -17,10 +17,10 @@ NEST = os.path.join(HERE, "nest")
 
 SRC = """
 module Src size 4x4 {
-  port o0 : out iron-plate @s0
-  port o1 : out iron-plate @s1
-  port o2 : out iron-plate @s2
-  port o3 : out iron-plate @s3
+  port o0 : out iron-plate @(0, 3, s)
+  port o1 : out iron-plate @(1, 3, s)
+  port o2 : out iron-plate @(2, 3, s)
+  port o3 : out iron-plate @(3, 3, s)
   c0 = Chest<requester, item=iron-plate, rate=1/s> @(0, 0)
   c1 = Chest<requester, item=iron-plate, rate=1/s> @(1, 0)
   c2 = Chest<requester, item=iron-plate, rate=1/s> @(2, 0)
@@ -33,10 +33,10 @@ module Src size 4x4 {
 """
 DST = """
 module Dst size 4x4 {
-  port i0 : in iron-plate @n0
-  port i1 : in iron-plate @n1
-  port i2 : in iron-plate @n2
-  port i3 : in iron-plate @n3
+  port i0 : in iron-plate @(0, 0, n)
+  port i1 : in iron-plate @(1, 0, n)
+  port i2 : in iron-plate @(2, 0, n)
+  port i3 : in iron-plate @(3, 0, n)
   c0 = Chest<provider> @(0, 3)
   c1 = Chest<provider> @(1, 3)
   c2 = Chest<provider> @(2, 3)
@@ -323,10 +323,10 @@ if __name__ == "__main__":
 
 def ends8(n=8):
     """Src8 (n requesters, ports south) and Dst8 (n providers, ports north), n belts apart."""
-    src = [f"module Src8 size {n}x4 {{"] + [f"  port o{k} : out iron-plate @s{k}" for k in range(n)] \
+    src = [f"module Src8 size {n}x4 {{"] + [f"  port o{k} : out iron-plate @({k}, 3, s)" for k in range(n)] \
         + [f"  c{k} = Chest<requester, item=iron-plate, rate=1/s> @({k}, 0)" for k in range(n)] \
         + [f"  net a{k}: c{k} -> o{k}" for k in range(n)] + ["}"]
-    dst = [f"module Dst8 size {n}x4 {{"] + [f"  port i{k} : in iron-plate @n{k}" for k in range(n)] \
+    dst = [f"module Dst8 size {n}x4 {{"] + [f"  port i{k} : in iron-plate @({k}, 0, n)" for k in range(n)] \
         + [f"  c{k} = Chest<provider> @({k}, 3)" for k in range(n)] \
         + [f"  net b{k}: i{k} -> c{k}" for k in range(n)] + ["}"]
     nets = [f"net q{k}: src.o{k} -> dst.i{k}" for k in range(n)] \

@@ -13,24 +13,24 @@ import LabCol5, YellowB, TapArm, MallArea from "corecells.fk"
 import Beacon1 from "flowercells.fk"
 
 module Core size 300x424 {
-  port pu     : in processing-unit @n100
-  port c_tap1 : in electronic-circuit | advanced-circuit @n136
-  port c_tap2 : in processing-unit | copper-plate @n150
-  port f_tap  : in plastic-bar | sulfur @e28
-  port lube   : in lubricant @e100
-  port blue   : in chemical-science-pack @e240
-  port rf     : in flying-robot-frame @e262
-  port w_tap1 : in steel-plate | iron-gear-wheel @e284
-  port w_tap2 : in engine-unit | electric-engine-unit @e306
-  port s_tap  : in low-density-structure | copper-plate @s158
-  port lds    : in low-density-structure @s193
-  port r_tap3 : in electric-furnace | stone @w70
-  port r_tap2 : in stone-brick | rail @w90
-  port r_tap1 : in steel-plate | iron-plate @w110
-  port purple : in production-science-pack @w200
-  port m_tap  : in iron-plate | iron-gear-wheel @w215
-  port green  : in logistic-science-pack @w314
-  port red    : in automation-science-pack @w316
+  port pu     : in processing-unit @(100, 0, n)
+  port c_tap1 : in electronic-circuit | advanced-circuit @(136, 0, n)
+  port c_tap2 : in processing-unit | copper-plate @(150, 0, n)
+  port f_tap  : in plastic-bar | sulfur @(299, 28, e)
+  port lube   : in lubricant @(299, 100, e)
+  port blue   : in chemical-science-pack @(299, 240, e)
+  port rf     : in flying-robot-frame @(299, 262, e)
+  port w_tap1 : in steel-plate | iron-gear-wheel @(299, 284, e)
+  port w_tap2 : in engine-unit | electric-engine-unit @(299, 306, e)
+  port s_tap  : in low-density-structure | copper-plate @(158, 423, s)
+  port lds    : in low-density-structure @(193, 423, s)
+  port r_tap3 : in electric-furnace | stone @(0, 70, w)
+  port r_tap2 : in stone-brick | rail @(0, 90, w)
+  port r_tap1 : in steel-plate | iron-plate @(0, 110, w)
+  port purple : in production-science-pack @(0, 200, w)
+  port m_tap  : in iron-plate | iron-gear-wheel @(0, 215, w)
+  port green  : in logistic-science-pack @(0, 314, w)
+  port red    : in automation-science-pack @(0, 316, w)
 
   # -- the lab field, x 60..148, and its closing beacons --
   field = Stack<cell=LabCol5, n=8> @(60, 280)

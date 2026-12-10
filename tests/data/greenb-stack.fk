@@ -5,10 +5,10 @@ kind Asm3   = Machine<entity=assembling-machine-3, modules=productivity-module-2
 kind Beacon = Entity<name=beacon, modules=speed-module-2>
 
 module GreenB size 10x7 {
-  port in_in  : in  copper-plate | iron-plate @s3
-  port in_out : out copper-plate | iron-plate @n3
-  port g_in   : in  electronic-circuit @n9
-  port g_out  : out electronic-circuit @s9
+  port in_in  : in  copper-plate | iron-plate @(3, 6, s)
+  port in_out : out copper-plate | iron-plate @(3, 0, n)
+  port g_in   : in  electronic-circuit @(9, 0, n)
+  port g_out  : out electronic-circuit @(9, 6, s)
   stack in_in -> in_out, g_out -> g_in
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 4)

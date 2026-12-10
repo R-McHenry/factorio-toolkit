@@ -113,7 +113,7 @@ an instance's name where the instance owns one holder on that net in that role (
   machines: four ends at that figure). `FlatNet.stated` and `FlatNet.intermittent` hold them, keyed
   `(role, key, item)`. A rate is above zero; `rate=` and `intermittent` together, or either on a
   chain's middle piece, is a syntax error.
-- On a port, after its side: `port o : out iron-gear-wheel @e2 rate=0.2/s`: what crosses the
+- On a port, after its side: `port o : out iron-gear-wheel @(9, 2, e) rate=0.2/s`: what crosses the
   boundary, of each item the port carries. It is the figure of both of the port's rows, the one on
   the net inside the module and the one on the net outside. A figure on the end in the net's line
   is that row's alone and takes the place of the port's there. Nothing reconciles the two sides.

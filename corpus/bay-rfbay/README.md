@@ -31,14 +31,14 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('flyi
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `Bay_rfbay` in this entry's copy of `bay_rfbay.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port out_a : out flying-robot-frame @s157 rate=0.87/s
-port out_b : out flying-robot-frame @s153 rate=0.87/s
-port s0n : in copper-ore @w4 rate=3.8808/s
-port s0s : in copper-ore @w68 rate=3.8808/s
-port s1n : in iron-ore @w6 rate=9.4795/s
-port s1s : in iron-ore @w70 rate=9.4795/s
-port f_acid_in : in sulfuric-acid @e102 rate=47.567/s
-port f_lube_in : in lubricant @e96 rate=16.9745/s
+port out_a : out flying-robot-frame @(157, 127, s) rate=0.87/s
+port out_b : out flying-robot-frame @(153, 127, s) rate=0.87/s
+port s0n : in copper-ore @(0, 4, w) rate=3.8808/s
+port s0s : in copper-ore @(0, 68, w) rate=3.8808/s
+port s1n : in iron-ore @(0, 6, w) rate=9.4795/s
+port s1s : in iron-ore @(0, 70, w) rate=9.4795/s
+port f_acid_in : in sulfuric-acid @(159, 102, e) rate=47.567/s
+port f_lube_in : in lubricant @(159, 96, e) rate=16.9745/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

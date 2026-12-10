@@ -11,7 +11,8 @@
     mparam  := name ('=' value)?                          # no default: required (2.1)
     stmt    := inst | net | lanes | bundle | assert | cover | signal | wire | behave | expect | set
              | port | copper | settings
-    port    := 'port' name ':' ('in' | 'out' | 'inout') items ('|' items)? '@' side (pos)? (lane)?
+    port    := 'port' name ':' ('in' | 'out' | 'inout') items ('|' items)?
+               '@' (side lane? | '(' num ',' num ',' side lane? ')')   # the edge of a cell
     inst    := name '=' Kind ('<' param (',' param)* '>')? hint* place ('when' cond)?
     place   := 'size' WxH | 'gap' num | 'retired' | 'temporary' [until ...] | hint   # its own line
     hint    := '@' '(' num ',' num (',' 'rot' num)? ')' | '@' 'patch' '(' word | STRING ')'
@@ -515,6 +516,7 @@ class Port:
     lane: str | None = None    # "L" | "R" of a one-lane port, or None
     right: list | None = None  # the right lane's items: the port is the pair ``A | B``
     rate: float | None = None  # SPEC A5, `rate=RATE`: what crosses the boundary, of each item
+    cell: tuple | None = None  # the pinned port's cell as written, ``@(x, y, side)``
 
     @property
     def all_items(self):
@@ -532,6 +534,7 @@ class WirePort:
     side: str            # "n" | "e" | "s" | "w"
     pos: int | None
     line: int
+    cell: tuple | None = None  # the pinned port's cell as written, ``@(x, y, side)``
 
 
 @dataclass
@@ -883,8 +886,9 @@ class _P:
                 return out
             self.expect(",")
 
-    def port(self):
-        """``port NAME : in|out|inout ITEM[, ITEM][ | ITEM[, ITEM]] @SIDE[POS][L|R]`` (2.0.29,
+    def port(self, mod=None):
+        """``port NAME : in|out|inout ITEM[, ITEM][ | ITEM[, ITEM]] @SIDE[L|R]`` or
+        ``@(x, y, SIDE[L|R])`` (2.0.29,
         PLAN-MODULES): a port is **one lane** of a belt end, or the pair ``A | B`` = the two lanes
         of one belt end (left = A, right = B, as ``lanes A | B``)."""
         line = self.expect("port").line
@@ -892,7 +896,7 @@ class _P:
         self.expect(":")
         direction = self.word("in, out, inout or wire").text
         if direction == "wire":
-            return self.wire_port(name, line)
+            return self.wire_port(name, line, mod)
         if direction not in ("in", "out", "inout"):
             self.err(f"a port carries items in, out or inout, or is a circuit wire (port {name} : "
                      f"wire red @n4), got {direction!r}")
@@ -904,18 +908,9 @@ class _P:
             right = [self.pword("item")]
             while self.accept(","):
                 right.append(self.pword("item"))
-        self.expect("@")
-        tok = self.word("a side: n, e, s or w, with a tile along it like w4, and L or R")
-        text, rest = tok.text, tok.text[1:]
-        lane = rest[-1].upper() if rest and rest[-1] in "LRlr" else None
-        if lane is not None:
-            rest = rest[:-1]
-        if text[0] not in "nesw" or (rest and not rest.isdigit()):
-            self.err(f"{text}: a port's side is n, e, s or w, with its tile along that edge like "
-                     "w4, and its lane like w4L (or neither: the build chooses them)", tok)
+        tok, side, pos, lane, cell = self.port_edge(mod, name)
         if right is not None and lane is not None:
-            self.err(f"port {name}: a pair is both lanes, so drop the {lane} and place it at "
-                     f"{text[0]}{rest}", tok)
+            self.err(f"port {name}: a pair is both lanes, so drop the {lane}", tok)
         rate = None
         if (self.peek().text == "rate" and self.peek().line == tok.line
                 and self.peek(1).text == "="):
@@ -925,21 +920,80 @@ class _P:
             rate = float(self.rate())
             if rate <= 0:
                 self.err(f"port {name} rate={rate:g}: a port's rate is above zero", at)
-        return Port(name, direction, left, text[0], int(rest) if rest else None, line, lane, right,
-                    rate)
+        return Port(name, direction, left, side, pos, line, lane, right, rate, cell)
 
-    def wire_port(self, name, line):
-        """The rest of ``port NAME : wire red|green @SIDE[POS]`` (5.1)."""
+    def port_edge(self, mod, name, lanes=True):
+        """A port's place after its items: ``@SIDE[L|R]`` (the build chooses the cell) or the
+        edge ``@(x, y, SIDE[L|R])``: the cell (x, y) of the module's own frame and the side of it
+        the port opens on (assessment-20261209/ORIGIN-SPEC.md). -> (the last token, side, the
+        cell's place along that side from the frame's west or north end or None, lane or None,
+        the cell or None)."""
+        self.expect("@")
+        cell = None
+        if self.accept("("):
+            x = self.number()
+            self.expect(",")
+            y = self.number()
+            self.expect(",")
+            word = self.word("a side: n, e, s or w")
+            tok = self.expect(")")
+            if not isinstance(x, int) or not isinstance(y, int):
+                self.err(f"port {name}: ({x}, {y}) is not a cell: whole numbers only", tok)
+            cell = (x, y)
+        else:
+            tok = word = self.word("a side: n, e, s or w, or an edge like (0, 4, w)")
+        text = word.text
+        lane = text[1:].upper() if lanes and text[1:] in ("L", "R", "l", "r") else None
+        if text[0] not in "nesw" or (text[1:] and lane is None):
+            if text[1:].rstrip("LRlr").isdigit():
+                self.err(f"port {name} @{text}: a pinned port names its cell and the side of it "
+                         f"the port opens on, like @(0, 4, {text[0]}{text[1:].lstrip('0123456789')})",
+                         word)
+            self.err(f"port {name} @{text}: a port's side is n, e, s or w"
+                     + (", with its lane like wL" if lanes else " (a wire has no lanes)")
+                     + "; pinned, it is an edge like @(0, 4, w)", word)
+        side, pos = text[0], None
+        if cell is not None:
+            pos = self.edge_pos(mod, name, cell, side, tok)
+        return tok, side, pos, lane, cell
+
+    def edge_pos(self, mod, name, cell, side, tok):
+        """The place of ``cell`` along ``side`` of ``mod``'s frame, from its west or north end;
+        a cell that is not on that side of a declared frame is a syntax error."""
+        x, y = cell
+        sx, sy = mod.shift if mod is not None else (0, 0)
+        pos = (x - sx) if side in "ns" else (y - sy)
+        size = mod.size if mod is not None else None
+        if size is None:
+            return pos
+        w, h = size
+        want = None
+        if mod.shape:
+            from .frame import Frame
+            try:
+                at = Frame.from_polygon(mod.shape).boundary_at(side, pos)
+            except ValueError:               # a bad shape is the elaborator's line
+                return pos
+            if at is not None:
+                want = (at[0] + sx, at[1] + sy)
+        elif 0 <= pos < (w if side in "ns" else h):
+            want = {"n": (x, sy), "s": (x, sy + h - 1), "w": (sx, y), "e": (sx + w - 1, y)}[side]
+        if want is None:
+            self.err(f"port {name} @({x}, {y}, {side}): module {mod.name}'s frame has no cell on "
+                     f"its {side} side in that {'column' if side in 'ns' else 'row'}", tok)
+        if want != (x, y):
+            self.err(f"port {name} @({x}, {y}, {side}): that cell is not on the {side} side of "
+                     f"module {mod.name}'s frame; the one in its "
+                     f"{'column' if side in 'ns' else 'row'} is ({want[0]}, {want[1]})", tok)
+        return pos
+
+    def wire_port(self, name, line, mod=None):
+        """The rest of ``port NAME : wire red|green @SIDE`` or ``@(x, y, SIDE)`` (5.1)."""
         colour = self.word("red or green").text
         if colour not in _COLOURS:
             self.err(f"port {name}: a wire port is red or green, got {colour!r}")
-        self.expect("@")
-        tok = self.word("a side: n, e, s or w, with a tile along it like w4")
-        text, rest = tok.text, tok.text[1:]
-        if text[0] not in "nesw" or (rest and not rest.isdigit()):
-            self.err(f"{text}: a wire port's side is n, e, s or w, with its tile along that edge "
-                     "like n12 (a wire has no lanes)", tok)
-        return WirePort(name, colour, text[0], int(rest) if rest else None, line)
+        _tok, side, pos, _lane, cell = self.port_edge(mod, name, lanes=False)
+        return WirePort(name, colour, side, pos, line, cell)
 
     def stack_pairs(self):
         """``stack NEAR -> FAR[, NEAR -> FAR ...]`` (2.0.48, Rory 2026-10-26): the module is a cell
@@ -992,7 +1046,7 @@ class _P:
         elif tok.text == "set" and self.peek(1).kind == "word":
             mod.sets.append(self.props())
         elif tok.text == "port" and self.peek(1).kind == "word":
-            p = self.port()
+            p = self.port(mod)
             (mod.wire_ports if isinstance(p, WirePort) else mod.ports).append(p)
         elif tok.text == "stack" and self.peek(1).kind == "word" and self.peek(2).text == "->":
             mod.stacks += self.stack_pairs()

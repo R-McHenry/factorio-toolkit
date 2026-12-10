@@ -941,7 +941,7 @@ def crossings(w, frame):
                 name = w.net_of.get(inner) or w.net_of.get(outer)
                 net = w.nets.get(name)
                 its = sorted((net.items if net else {}) or (net.made | net.wanted if net else ()))
-                ports.append((name, way, f"@{s}{pos}", inner, its))
+                ports.append((name, way, (s, pos, f"@({t[0] - x0}, {t[1] - y0}, {s})"), inner, its))
             elif via == "ug":
                 under.append(f"  under  {w.net_of.get(a, '?')}: {a} -> {b} passes under the edge "
                              f"({way})")
@@ -960,7 +960,7 @@ def crossings(w, frame):
              + (": sealable as drawn" if not (under or hands or pipes or across) else "")]
     for i, (name, way, at, k, its) in enumerate(sorted(ports, key=lambda p: (p[2], p[1])), 1):
         two = (its + its)[:2] if its else ["?", "?"]
-        lines.append(f"  port p{i} : {way} {two[0]} | {two[1]} {at}    # net {name}, {k}"
+        lines.append(f"  port p{i} : {way} {two[0]} | {two[1]} {at[2]}    # net {name}, {k}"
                      + (f" (+{len(its) - 2} more items)" if len(its) > 2 else ""))
     return lines + under + hands + pipes + across
 

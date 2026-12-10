@@ -26,14 +26,14 @@ FLOWER = os.path.join(ROOT, "tests", "data", "flower")
 
 PAIR = """# pair.fk: two sealed modules with nothing placed; fk layout pair.fk Pair gives each a territory
 module Maker size 8x8 {
-  port o : out iron-gear-wheel @s2
+  port o : out iron-gear-wheel @(2, 7, s)
   fe   = Chest<requester, item=iron-plate, rate=2/s> @(1, 1)
   gear = Assembler<recipe=iron-gear-wheel> @(4, 2)
   net f: fe -> gear
   net g: gear -> o
 }
 module Taker size 8x8 {
-  port i : in iron-gear-wheel @n4
+  port i : in iron-gear-wheel @(4, 0, n)
   box = Chest<provider, limit=4> @(3, 3)
   net g: i -> box
 }
@@ -50,20 +50,20 @@ pair = Pair @(0, 0)
 # the smaller side)
 WEIGHTS = """
 module Source size 12x12 {
-  port o  : out iron-plate @s2
-  port o2 : out iron-plate @s8
+  port o  : out iron-plate @(2, 11, s)
+  port o2 : out iron-plate @(8, 11, s)
   fe  = Chest<requester, item=iron-plate, rate=40/s> @(1, 1)
   fe2 = Chest<requester, item=iron-plate, rate=40/s> @(1, 6)
   net g: fe -> o
   net h: fe2 -> o2
 }
 module Sink size 12x12 {
-  port i : in iron-plate @n4
+  port i : in iron-plate @(4, 0, n)
   box = Chest<provider, limit=4> @(3, 3)
   net g: i -> box
 }
 module Gear size 12x12 {
-  port i : in iron-plate @n4
+  port i : in iron-plate @(4, 0, n)
   a = Assembler<recipe=iron-gear-wheel> @(4, 4)
   box = Chest<provider, limit=4> @(8, 3)
   net g: i -> a
@@ -84,13 +84,13 @@ three = Three @(0, 0)
 # iron-ore#2 by name), a smelter free to move; water and ore are ground no other module takes
 PINS = """
 module Mine size 24x16 {
-  port o : out iron-ore @s4
+  port o : out iron-ore @(4, 15, s)
   d = Chest<requester, item=iron-ore, rate=30/s> @(1, 1)
   net g: d -> o
 }
 module Smelt size 20x20 {
-  port i  : in iron-ore @n4
-  port i2 : in iron-ore @n14
+  port i  : in iron-ore @(4, 0, n)
+  port i2 : in iron-ore @(14, 0, n)
   box  = Chest<provider, limit=4> @(3, 3)
   box2 = Chest<provider, limit=4> @(13, 3)
   net g: i -> box

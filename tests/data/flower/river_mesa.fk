@@ -8,13 +8,13 @@ import Beacon1 from "flowercells.fk"
 import Split from "routing.fk"
 
 module RiverMesa size 200x260 {
-  port cu_ore1 : in copper-ore | copper-ore @n34
-  port cu_ore2 : in copper-ore | copper-ore @n74
-  port cu_ore3 : in copper-ore | copper-ore @n114
-  port fe_ore1 : in iron-ore | iron-ore @n154
-  port plastic_in : in plastic-bar | plastic-bar @s40
-  port lds : out low-density-structure @s100
-  port tap : out low-density-structure | copper-plate @s120
+  port cu_ore1 : in copper-ore | copper-ore @(34, 0, n)
+  port cu_ore2 : in copper-ore | copper-ore @(74, 0, n)
+  port cu_ore3 : in copper-ore | copper-ore @(114, 0, n)
+  port fe_ore1 : in iron-ore | iron-ore @(154, 0, n)
+  port plastic_in : in plastic-bar | plastic-bar @(40, 259, s)
+  port lds : out low-density-structure @(100, 259, s)
+  port tap : out low-density-structure | copper-plate @(120, 259, s)
   cs0 = Spring<plate=copper-plate, ore=copper-ore> @(39, 49, rot 2)
   cs1 = Spring<plate=copper-plate, ore=copper-ore> @(79, 49, rot 2)
   cs2 = Spring<plate=copper-plate, ore=copper-ore> @(119, 49, rot 2)

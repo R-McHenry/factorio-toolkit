@@ -27,10 +27,10 @@ DATA = os.path.join(os.path.dirname(__file__), "data", "stacks")
 
 CELL = """
 module Cell size 9x3 {
-  port f_in  : in  iron-plate @s1
-  port f_out : out iron-plate @n1
-  port g_in  : in  iron-gear-wheel @n7
-  port g_out : out iron-gear-wheel @s7
+  port f_in  : in  iron-plate @(1, 2, s)
+  port f_out : out iron-plate @(1, 0, n)
+  port g_in  : in  iron-gear-wheel @(7, 0, n)
+  port g_out : out iron-gear-wheel @(7, 2, s)
   stack f_in -> f_out, g_out -> g_in
   a = Assembler<recipe=iron-gear-wheel> @(4, 1)
   net f: f_in -> a, f_out
@@ -83,10 +83,10 @@ class ElaborationTest(unittest.TestCase):
         self.assertFalse([c for c in flat.checks if c.code == "port"])
 
     def test_a_pair_must_meet_across_the_cell(self):
-        bad = LINE.replace("port f_out : out iron-plate @n1", "port f_out : out iron-plate @n2")
+        bad = LINE.replace("port f_out : out iron-plate @(1, 0, n)", "port f_out : out iron-plate @(2, 0, n)")
         with self.assertRaises(ElabError) as cm:
             flat_of(bad)
-        self.assertIn("same pinned tile", str(cm.exception))
+        self.assertIn("opposite edges in the same column or row", str(cm.exception))
 
 
 class RoutingTest(unittest.TestCase):

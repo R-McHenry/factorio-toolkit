@@ -31,14 +31,14 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('prod
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `Bay_purbay` in this entry's copy of `bay_purbay.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port out_a : out production-science-pack @s103 rate=1.7855/s
-port out_b : out production-science-pack @s99 rate=1.7855/s
-port s0n : in iron-ore @w4 rate=31.2894/s
-port s0s : in iron-ore @w68 rate=31.2894/s
-port s1n : in stone @w6 rate=7.1996/s
-port s1s : in stone @w70 rate=7.1996/s
-port h_electric_furnace : in electric-furnace @e84 rate=0.9599/s
-port h_productivity_module : in productivity-module @e88 rate=0.9599/s
+port out_a : out production-science-pack @(103, 127, s) rate=1.7855/s
+port out_b : out production-science-pack @(99, 127, s) rate=1.7855/s
+port s0n : in iron-ore @(0, 4, w) rate=31.2894/s
+port s0s : in iron-ore @(0, 68, w) rate=31.2894/s
+port s1n : in stone @(0, 6, w) rate=7.1996/s
+port s1s : in stone @(0, 70, w) rate=7.1996/s
+port h_electric_furnace : in electric-furnace @(105, 84, e) rate=0.9599/s
+port h_productivity_module : in productivity-module @(105, 88, e) rate=0.9599/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

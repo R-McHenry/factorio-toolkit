@@ -2,14 +2,14 @@
 import PMChain from "pmchain.fk"
 
 module Bay_pmbay size 94x128 {
-  port s0n : in coal @w4 rate=2.58/s
-  port s0s : in coal @w68 rate=2.58/s
-  port s1n : in copper-ore @w6 rate=12.9757/s
-  port s1s : in copper-ore @w70 rate=12.9757/s
-  port s2n : in iron-ore @w8 rate=7.1023/s
-  port s2s : in iron-ore @w72 rate=7.1023/s
-  port f_gas_in : in petroleum-gas @e96 rate=103.198/s
-  port out : out productivity-module @e40 rate=1.51/s
+  port s0n : in coal @(0, 4, w) rate=2.58/s
+  port s0s : in coal @(0, 68, w) rate=2.58/s
+  port s1n : in copper-ore @(0, 6, w) rate=12.9757/s
+  port s1s : in copper-ore @(0, 70, w) rate=12.9757/s
+  port s2n : in iron-ore @(0, 8, w) rate=7.1023/s
+  port s2s : in iron-ore @(0, 72, w) rate=7.1023/s
+  port f_gas_in : in petroleum-gas @(93, 96, e) rate=103.198/s
+  port out : out productivity-module @(93, 40, e) rate=1.51/s
   c1 = PMChain @(4, 3)
   c2 = PMChain @(4, 68)
   net s0n_ items coal: s0n -> c1.coal_in

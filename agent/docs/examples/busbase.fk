@@ -7,7 +7,7 @@
 # `fe: out iron-plate 7.5/s via febus load n16 (got 4.3)` and the rest. In the lab it stood whole
 # and by game minute 30 science ran at the model's rates.
 module IronSmelt size 34x62 {
-  port plate : out iron-plate @s16
+  port plate : out iron-plate @(16, 61, s)
   ore   = MinerRow<n=16, resource=iron-ore> @(7, 2, rot 1)
   coal  = MinerRow<n=2, resource=coal>      @(31, 30, rot 1)
   smelt = SmelterArray<n=24, recipe=iron-plate> @(11, 26)
@@ -17,7 +17,7 @@ module IronSmelt size 34x62 {
 }
 
 module CopperSmelt size 34x62 {
-  port plate : out copper-plate @s16
+  port plate : out copper-plate @(16, 61, s)
   ore   = MinerRow<n=8, resource=copper-ore> @(7, 14, rot 1)
   coal  = MinerRow<n=2, resource=coal>       @(31, 30, rot 1)
   smelt = SmelterArray<n=12, recipe=copper-plate> @(11, 26)
@@ -30,9 +30,9 @@ module CopperSmelt size 34x62 {
 # handed cable by the two cable assemblers above and below it; iron and copper ride the two
 # lanes of its feed belts
 module Circuits size 18x32 {
-  port iron   : in  iron-plate         @s4
-  port circ   : out electronic-circuit @s7
-  port copper : in  copper-plate       @s15
+  port iron   : in  iron-plate         @(4, 31, s)
+  port circ   : out electronic-circuit @(7, 31, s)
+  port copper : in  copper-plate       @(15, 31, s)
   stack = CircuitStack<n=4, inserter=fast-inserter> @(1, 0)
   net fe:  iron -> stack
   net cu:  copper -> stack
@@ -40,8 +40,8 @@ module Circuits size 18x32 {
 }
 
 module Mall size 20x44 {
-  port iron : in iron-plate         @s6
-  port circ : in electronic-circuit @s12
+  port iron : in iron-plate         @(6, 43, s)
+  port circ : in electronic-circuit @(12, 43, s)
   gear  = Assembler<recipe=iron-gear-wheel>       @(9, 27)
   belt  = Assembler<recipe=transport-belt>        @(5, 3)
   ins   = Assembler<recipe=inserter>              @(5, 11)
@@ -64,9 +64,9 @@ module Mall size 20x44 {
 }
 
 module Science size 44x50 {
-  port iron   : in iron-plate         @s4
-  port copper : in copper-plate       @s10
-  port circ   : in electronic-circuit @s16
+  port iron   : in iron-plate         @(4, 49, s)
+  port copper : in copper-plate       @(10, 49, s)
+  port circ   : in electronic-circuit @(16, 49, s)
   gears = AsmRow<n=2, recipe=iron-gear-wheel>         @(2, 33, rot 3)
   red   = AsmRow<n=5, recipe=automation-science-pack> @(12, 34, rot 3)
   insm  = Assembler<recipe=inserter>                  @(25, 37)

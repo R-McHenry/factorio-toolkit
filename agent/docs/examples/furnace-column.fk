@@ -6,10 +6,10 @@
 # `iron-ore short on col/0/o`: 3 ore/s is ore for 5.3 furnaces, served in belt order; `no-limit
 # furnace-column box` (the provider has no limit=).
 module FurnaceCell size 7x3 {
-  port ore_in  : in  iron-ore   @s0
-  port ore_out : out iron-ore   @n0
-  port pl_in   : in  iron-plate @n6
-  port pl_out  : out iron-plate @s6
+  port ore_in  : in  iron-ore   @(0, 2, s)
+  port ore_out : out iron-ore   @(0, 0, n)
+  port pl_in   : in  iron-plate @(6, 0, n)
+  port pl_out  : out iron-plate @(6, 2, s)
   stack ore_in -> ore_out, pl_out -> pl_in
   f = Furnace<recipe=iron-plate, machine=electric-furnace, modules=productivity-module> @(3, 1)
   net o: ore_in -> f, ore_out

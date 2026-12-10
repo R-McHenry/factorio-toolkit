@@ -273,7 +273,7 @@ def port_lines(folder, files, ports):
 
 
 def with_rate(line, rate):
-    """``port out_a : out X @s61`` -> ``port out_a : out X @s61 rate=8.3333/s`` (SPEC A5: the
+    """``port out_a : out X @(61, 39, s)`` -> ``port out_a : out X @(61, 39, s) rate=8.3333/s`` (SPEC A5: the
     language takes a port's rate after its side, ``fkcore.lang``)."""
     line = re.sub(r"\s+rate=\S+", "", line.rstrip())
     if rate is None:

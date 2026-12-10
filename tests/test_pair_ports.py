@@ -14,17 +14,17 @@ from tests.test_stacks import flat_of, routed, CAT
 
 PAIR = """
 module PairM<a, b> size 8x6 {
-  port a_in : in  $a @n1
-  port b_in : in  $b @n5
-  port p    : out $a | $b @s3
+  port a_in : in  $a @(1, 0, n)
+  port b_in : in  $b @(5, 0, n)
+  port p    : out $a | $b @(3, 5, s)
   net x items $a: a_in -> p
   net y items $b: b_in -> p
   lanes x | y
 }
 # a tap's end: the pair runs straight past two chests to an end port (corecells.fk's TapArm)
 module Arm<a, b> size 7x7 {
-  port t     : in  $a | $b @n3
-  port t_out : out $a | $b @s3
+  port t     : in  $a | $b @(3, 0, n)
+  port t_out : out $a | $b @(3, 6, s)
   ca = Chest<provider, limit=4> @(1, 3)
   cb = Chest<provider, limit=4> @(5, 3)
   net na items $a: t -> ca, t_out

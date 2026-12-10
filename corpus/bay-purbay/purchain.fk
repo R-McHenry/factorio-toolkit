@@ -7,11 +7,11 @@ import Asm1B, Asm3B from "scicells.fk"
 import RailLine from "railline.fk"
 
 module PurChain size 96x52 {
-  port fe_in    : in  iron-ore | iron-ore     @s3
-  port stone_in : in  stone | stone           @s40
-  port electric_furnace_in    : in electric-furnace    @s88
-  port productivity_module_in : in productivity-module @s90
-  port pur      : out production-science-pack @s95
+  port fe_in    : in  iron-ore | iron-ore     @(3, 51, s)
+  port stone_in : in  stone | stone           @(40, 51, s)
+  port electric_furnace_in    : in electric-furnace    @(88, 51, s)
+  port productivity_module_in : in productivity-module @(90, 51, s)
+  port pur      : out production-science-pack @(95, 51, s)
 
   r1    = RailLine @(0, 0)
   r2    = RailLine @(32, 0)

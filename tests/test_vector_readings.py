@@ -38,8 +38,8 @@ class SingleMachineTest(unittest.TestCase):
 
 STACK = """
 module Cell size 3x2 {
-  port a : in iron-plate @s1
-  port b : out iron-plate @n1
+  port a : in iron-plate @(1, 1, s)
+  port b : out iron-plate @(1, 0, n)
   stack a -> b
   c = Chest<provider> @(1, 0)
   net p: a -> c, b

@@ -15,9 +15,9 @@ kind Beacon = Entity<name=beacon, modules=speed-module-2>
 # plastic: two beaconed chem plants, all ports on the south edge. In the lab a lone unbeaconed
 # plant made 1.8/s; the six red assemblers of a chain eat about 6.5/s
 module Plas2 size 11x8 {
-  port gas_in : in  petroleum-gas @s3
-  port c_in   : in  coal @s9
-  port p_out  : out plastic-bar @s10
+  port gas_in : in  petroleum-gas @(3, 7, s)
+  port c_in   : in  coal @(9, 7, s)
+  port p_out  : out plastic-bar @(10, 7, s)
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 5)
   m1 = Chem<recipe=plastic-bar> @(6, 1, rot 3)
@@ -30,12 +30,12 @@ module Plas2 size 11x8 {
 # red circuits: two red assemblers either side of a cable assembler that hands to both;
 # green | plastic up the west belt, copper up the inner east belt, red back down the outer one
 module RedB size 11x11 {
-  port gp_in  : in  electronic-circuit | plastic-bar @s3
-  port gp_out : out electronic-circuit | plastic-bar @n3
-  port cu_in  : in  copper-plate @s9
-  port cu_out : out copper-plate @n9
-  port r_in   : in  advanced-circuit @n10
-  port r_out  : out advanced-circuit @s10
+  port gp_in  : in  electronic-circuit | plastic-bar @(3, 10, s)
+  port gp_out : out electronic-circuit | plastic-bar @(3, 0, n)
+  port cu_in  : in  copper-plate @(9, 10, s)
+  port cu_out : out copper-plate @(9, 0, n)
+  port r_in   : in  advanced-circuit @(10, 0, n)
+  port r_out  : out advanced-circuit @(10, 10, s)
   stack gp_in -> gp_out, cu_in -> cu_out, r_out -> r_in
   b1 = Beacon @(1, 1)
   b2 = Beacon @(1, 4)
@@ -53,10 +53,10 @@ module RedB size 11x11 {
 
 # two Plas2 with their gas and coal feeds, a plastic belt out of each
 module PlasPair size 24x13 {
-  port gas_in    : in  petroleum-gas @s3
-  port coal_in   : in  coal          @s9
-  port plastic_a : out plastic-bar   @n11
-  port plastic_b : out plastic-bar   @n23
+  port gas_in    : in  petroleum-gas @(3, 12, s)
+  port coal_in   : in  coal          @(9, 12, s)
+  port plastic_a : out plastic-bar   @(11, 0, n)
+  port plastic_b : out plastic-bar   @(23, 0, n)
   p1 = Plas2 @(0, 0)
   p2 = Plas2 @(12, 0)
   net gas:        gas_in -> p1.gas_in, p2.gas_in
@@ -68,10 +68,10 @@ module PlasPair size 24x13 {
 # two red-circuit stacks with their feeds: green and plastic and copper come in on the west edge,
 # each stack's red circuits leave by its own port (south and east)
 module RedPair size 23x39 {
-  port gp_in : in  electronic-circuit | plastic-bar @w34
-  port cu_in : in  copper-plate                     @w37
-  port r_a   : out advanced-circuit                 @s12
-  port r_b   : out advanced-circuit                 @e35
+  port gp_in : in  electronic-circuit | plastic-bar @(0, 34, w)
+  port cu_in : in  copper-plate                     @(0, 37, w)
+  port r_a   : out advanced-circuit                 @(12, 38, s)
+  port r_b   : out advanced-circuit                 @(22, 35, e)
   red  = Stack<cell=RedB, n=3> @(0, 22)
   red2 = Stack<cell=RedB, n=2> @(12, 22)
   net ra: red.r_out -> r_a
@@ -83,12 +83,12 @@ module RedPair size 23x39 {
 # the chain: copper and iron smelted, green circuits, plastic, red circuits. Six copper furnaces
 # for the cable in two stacks (one stack of six crowded RedPair's west ports in the lab)
 module RedMod size 74x56 {
-  port cu_in   : in  copper-ore | copper-ore @s3
-  port fe_in   : in  iron-ore | iron-ore     @s13
-  port gas_in  : in  petroleum-gas           @s29
-  port coal_in : in  coal                    @s35
-  port r_a     : out advanced-circuit        @e40
-  port r_b     : out advanced-circuit        @e36
+  port cu_in   : in  copper-ore | copper-ore @(3, 55, s)
+  port fe_in   : in  iron-ore | iron-ore     @(13, 55, s)
+  port gas_in  : in  petroleum-gas           @(29, 55, s)
+  port coal_in : in  coal                    @(35, 55, s)
+  port r_a     : out advanced-circuit        @(73, 40, e)
+  port r_b     : out advanced-circuit        @(73, 36, e)
 
   cua = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(0, 31)
   fea = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(10, 31)

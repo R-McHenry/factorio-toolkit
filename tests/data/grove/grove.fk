@@ -5,18 +5,18 @@
 import GreenB, Beacon1 from "flowercells.fk"
 
 module Grove size 46x40 {
-  port cu0 : in  copper-plate @s5
-  port fe0 : in  iron-plate @s7
-  port g0  : out electronic-circuit @s11
-  port cu1 : in  copper-plate @s15
-  port fe1 : in  iron-plate @s17
-  port g1  : out electronic-circuit @s21
-  port cu2 : in  copper-plate @s25
-  port fe2 : in  iron-plate @s27
-  port g2  : out electronic-circuit @s31
-  port cu3 : in  copper-plate @s35
-  port fe3 : in  iron-plate @s37
-  port g3  : out electronic-circuit @s41
+  port cu0 : in  copper-plate @(5, 39, s)
+  port fe0 : in  iron-plate @(7, 39, s)
+  port g0  : out electronic-circuit @(11, 39, s)
+  port cu1 : in  copper-plate @(15, 39, s)
+  port fe1 : in  iron-plate @(17, 39, s)
+  port g1  : out electronic-circuit @(21, 39, s)
+  port cu2 : in  copper-plate @(25, 39, s)
+  port fe2 : in  iron-plate @(27, 39, s)
+  port g2  : out electronic-circuit @(31, 39, s)
+  port cu3 : in  copper-plate @(35, 39, s)
+  port fe3 : in  iron-plate @(37, 39, s)
+  port g3  : out electronic-circuit @(41, 39, s)
   c0 = Stack<cell=GreenB, n=3> @(2, 24)
   c1 = Stack<cell=GreenB, n=3> @(12, 24)
   c2 = Stack<cell=GreenB, n=3> @(22, 24)

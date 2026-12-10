@@ -80,10 +80,10 @@ class DiamondImport(unittest.TestCase):
         d = tempfile.mkdtemp(prefix="fkdiamond-")
         self.addCleanup(shutil.rmtree, d, True)
         files = {
-            "cells.fk": "module Cell size 4x4 {\n  port o : out iron-plate @s1\n}\n",
-            "a.fk": 'import Cell from "cells.fk"\nmodule A size 8x8 {\n  port o : out iron-plate @s1\n'
+            "cells.fk": "module Cell size 4x4 {\n  port o : out iron-plate @(1, 3, s)\n}\n",
+            "a.fk": 'import Cell from "cells.fk"\nmodule A size 8x8 {\n  port o : out iron-plate @(1, 7, s)\n'
                     "  c = Cell @(0, 0)\n  net x: c.o -> o\n}\n",
-            "b.fk": 'import Cell from "cells.fk"\nmodule B size 8x8 {\n  port o : out iron-plate @s1\n'
+            "b.fk": 'import Cell from "cells.fk"\nmodule B size 8x8 {\n  port o : out iron-plate @(1, 7, s)\n'
                     "  c = Cell @(0, 0)\n  net x: c.o -> o\n}\n",
             "main.fk": 'import A from "a.fk"\nimport B from "b.fk"\na = A @(0, 0)\nb = B @(10, 0)\n'}
         for name, text in files.items():

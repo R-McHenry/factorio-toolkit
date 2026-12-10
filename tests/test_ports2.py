@@ -143,8 +143,8 @@ class BothLaneTest(unittest.TestCase):
                          [])
 
     def test_a_port_pinned_to_one_lane_is_rated_at_one_lane(self):
-        pinned = ONE_LANE.replace("out iron-ore @e", "out iron-ore @e4L") \
-                         .replace("in iron-ore @w", "in iron-ore @w4L")
+        pinned = ONE_LANE.replace("out iron-ore @e", "out iron-ore @(49, 4, eL)") \
+                         .replace("in iron-ore @w", "in iron-ore @(0, 4, wL)")
         flat, _lay, r = build(pinned)
         self.assertEqual(r.failed, {})
         rr = routed.solve(flat, r.layout, CAT)
@@ -180,7 +180,7 @@ class PortTileTest(unittest.TestCase):
 
     def test_a_pinned_port_keeps_its_tile(self):
         # 2.0.42: a pin counts from 0 along the side, as the PORT check and @n0L do
-        flat, lay, r = build(RIB.replace("iron-plate @w", "iron-plate @w2"))
+        flat, lay, r = build(RIB.replace("iron-plate @w", "iron-plate @(0, 2, w)"))
         self.assertEqual(lay.ports["rib.iron"], fkpmod.PortRec("rib.iron", 0, 2, 4, "R",
                                                                "iron-plate"))
         self.assertEqual((port_at(flat, lay, "rib/iron").x, port_at(flat, lay, "rib/iron").y),
@@ -231,22 +231,22 @@ class RecordTest(unittest.TestCase):
     def test_a_pin_and_a_record_that_disagree_is_a_port_line(self):
         _f1, lay1, _r1 = build(RIB)
         # the source now pins the port two rows above the committed tile: the pin wins
-        _f2, _lay2, r2 = build(RIB.replace("iron-plate @w", "iron-plate @w2"), lay1)
+        _f2, _lay2, r2 = build(RIB.replace("iron-plate @w", "iron-plate @(0, 2, w)"), lay1)
         lines = [ln for ln in r2.lines if ln.startswith("port")]
         self.assertEqual(len(lines), 1, r2.lines)
         self.assertIn("rib/iron", lines[0])
-        self.assertIn("the committed tile 0,4 is dropped: the pin @w2 moves it to 0,2", lines[0])
+        self.assertIn("the committed tile 0,4 is dropped: the pin @(0, 2, w) moves it to 0,2", lines[0])
 
     def test_the_pin_wins_over_a_record(self):
         # 2.0.42: 2.0.41 printed "the pin wins" and kept the carrier on the committed tile
         _f1, lay1, _r1 = build(RIB)
-        _f2, lay2, r2 = build(RIB.replace("iron-plate @w", "iron-plate @w2"), lay1)
+        _f2, lay2, r2 = build(RIB.replace("iron-plate @w", "iron-plate @(0, 2, w)"), lay1)
         self.assertEqual((port_at(_f2, lay2, "rib/iron").x, port_at(_f2, lay2, "rib/iron").y),
                          (40.5, 12.5))
         self.assertEqual((lay2.ports["rib.iron"].x, lay2.ports["rib.iron"].y), (0, 2))
         self.assertEqual(r2.failed, {})
         # the next build reads the new record: the line is gone
-        _f3, _lay3, r3 = build(RIB.replace("iron-plate @w", "iron-plate @w2"), lay2)
+        _f3, _lay3, r3 = build(RIB.replace("iron-plate @w", "iron-plate @(0, 2, w)"), lay2)
         self.assertFalse([ln for ln in r3.lines if ln.startswith("port")])
 
     def test_a_port_moved_to_another_side_is_chosen_again(self):
@@ -261,7 +261,7 @@ class RecordTest(unittest.TestCase):
         self.assertEqual(r2.failed, {})
 
     def test_a_pin_at_zero_is_the_first_tile(self):
-        _flat, lay, r = build(RIB.replace("iron-plate @w", "iron-plate @w0"))
+        _flat, lay, r = build(RIB.replace("iron-plate @w", "iron-plate @(0, 0, w)"))
         self.assertEqual((lay.ports["rib.iron"].x, lay.ports["rib.iron"].y), (0, 0))
         self.assertEqual(r.failed, {})
 

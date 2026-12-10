@@ -8,12 +8,12 @@
 kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>
 
 module PlasticCell<fuel=coal> size 12x5 {
-  port c_in    : in  $fuel         @s0
-  port c_out   : out $fuel         @n0
-  port gas_in  : in  petroleum-gas @s5
-  port gas_out : out petroleum-gas @n5
-  port p_in    : in  plastic-bar   @n11
-  port p_out   : out plastic-bar   @s11
+  port c_in    : in  $fuel         @(0, 4, s)
+  port c_out   : out $fuel         @(0, 0, n)
+  port gas_in  : in  petroleum-gas @(5, 4, s)
+  port gas_out : out petroleum-gas @(5, 0, n)
+  port p_in    : in  plastic-bar   @(11, 0, n)
+  port p_out   : out plastic-bar   @(11, 4, s)
   stack c_in -> c_out, gas_in -> gas_out, p_out -> p_in
   plant = Plastics @(6, 2)
   net c: c_in -> plant, c_out

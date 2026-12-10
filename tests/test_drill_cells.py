@@ -14,8 +14,8 @@ CAT = Catalog.load()
 
 CELL = """
 module DrillCell<resource=iron-ore> size 3x4 {
-  port ore_in  : in  $resource @w3
-  port ore_out : out $resource @e3
+  port ore_in  : in  $resource @(0, 3, w)
+  port ore_out : out $resource @(2, 3, e)
   stack ore_in -> ore_out
   d = MinerRow<n=1, resource=$resource> @(0, 0)
   net o: ore_in, d -> ore_out
@@ -23,8 +23,8 @@ module DrillCell<resource=iron-ore> size 3x4 {
 """
 TWO_ROWS = """
 module DrillTwo<resource=iron-ore> size 3x7 {
-  port ore_in  : in  $resource @w3
-  port ore_out : out $resource @e3
+  port ore_in  : in  $resource @(0, 3, w)
+  port ore_out : out $resource @(2, 3, e)
   stack ore_in -> ore_out
   n = MinerRow<n=1, resource=$resource> @(0, 0)
   s = MinerRow<n=1, resource=$resource> @(2, 6, rot 2)
@@ -109,10 +109,10 @@ class DropsTest(unittest.TestCase):
                      '"direction": 12}], "names": {"a": 1}}')
         flat, _lay, r = self.build("""
 module GearCellW size 7x3 {
-  port in_in   : in  iron-plate @s0
-  port in_out  : out iron-plate @n0
-  port out_in  : in  iron-gear-wheel @n6
-  port out_out : out iron-gear-wheel @s6
+  port in_in   : in  iron-plate @(0, 2, s)
+  port in_out  : out iron-plate @(0, 0, n)
+  port out_in  : in  iron-gear-wheel @(6, 0, n)
+  port out_out : out iron-gear-wheel @(6, 2, s)
   stack in_in -> in_out, out_out -> out_in
   w = Literal<file="asm.json"> @(1, 0)
   net i: in_in -> w.a, in_out

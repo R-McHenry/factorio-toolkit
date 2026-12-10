@@ -67,7 +67,7 @@ class Sealing(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.d, True)
 
     def test_unsealed_again_lays_its_nets_again(self):
-        write(self.d, (FIELD % " size 6x8").replace("{\n", "{\n  port c_out : out coal @s2\n", 1))
+        write(self.d, (FIELD % " size 6x8").replace("{\n", "{\n  port c_out : out coal @(2, 7, s)\n", 1))
         self.assertEqual(build(self.d)[0], 0)
         write(self.d, FIELD % "")
         code, txt = build(self.d)

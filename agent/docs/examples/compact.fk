@@ -9,9 +9,9 @@
 kind Beacon = Entity<name=beacon, modules=speed-module-2>
 
 module Spread size 40x30 {
-  port i : in iron-plate @n5
-  port gears : out iron-gear-wheel @s30
-  port pipes : out pipe @e25
+  port i : in iron-plate @(5, 0, n)
+  port gears : out iron-gear-wheel @(30, 29, s)
+  port pipes : out pipe @(39, 25, e)
   g = Assembler<recipe=iron-gear-wheel> @(5, 7)
   b = Beacon @(8, 7)
   h = Assembler<recipe=pipe> @(31, 21)

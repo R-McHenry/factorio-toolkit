@@ -27,10 +27,10 @@ FIXTURE = os.path.join(HERE, "data", "learned", "foundry.json")
 #: along the head; three stacked, fed from an infinity pipe
 LINE = """
 module FoundryCell size 5x8 {
-  port g_in   : in  iron-gear-wheel @w0
-  port g_out  : out iron-gear-wheel @e0
-  port mi_in  : in  molten-iron     @w7
-  port mi_out : out molten-iron     @e7
+  port g_in   : in  iron-gear-wheel @(0, 0, w)
+  port g_out  : out iron-gear-wheel @(4, 0, e)
+  port mi_in  : in  molten-iron     @(0, 7, w)
+  port mi_out : out molten-iron     @(4, 7, e)
   stack g_in -> g_out, mi_in -> mi_out
   m = Literal<file="foundry.json"> @(0, 2)
   net mi: mi_in -> m.f, mi_out

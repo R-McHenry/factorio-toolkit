@@ -5,8 +5,8 @@
 # Expect: `hull      m: 101 of the 408 tiles of its declared frame (24 %), 307 left free` in
 # out\route.txt; the second build routes `gears` through what m left free, with no `overlap` line.
 module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) {
-  port fe_in : in  iron-plate      @w4
-  port g_out : out iron-gear-wheel @e4
+  port fe_in : in  iron-plate      @(0, 4, w)
+  port g_out : out iron-gear-wheel @(23, 4, e)
   a = Assembler<recipe=iron-gear-wheel>
   b = Assembler<recipe=iron-gear-wheel>
   net fe: fe_in -> a, b
@@ -17,7 +17,7 @@ src = Chest<requester, item=iron-plate, rate=4/s> @(0, 6)
 net feed: src -> m.fe_in
 # -- step 2: a second module's corner in the ground the first left free, and a net through it
 module Side size 6x6 {
-  port i : in iron-gear-wheel @n2
+  port i : in iron-gear-wheel @(2, 0, n)
   box = Chest<provider, limit=100> @(2, 2)
   net x: i -> box
 }

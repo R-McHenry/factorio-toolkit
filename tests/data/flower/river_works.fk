@@ -13,15 +13,15 @@ import Spring from "spring.fk"
 import PlainCol, SteelSpring, PairM, PairU, EngCol, BlueCol, FrCol, EeCol from "workscells.fk"
 
 module RiverWorks size 200x200 {
-  port fe_ore1 : in  iron-ore | iron-ore @n33
-  port fe_ore2 : in  iron-ore | iron-ore @n63
-  port lube_in : in  lubricant @s18
-  port sb_in   : in  sulfur | battery @s86
-  port rg_in   : in  advanced-circuit | electronic-circuit @s90
-  port blue    : out chemical-science-pack @s120
-  port rf      : out flying-robot-frame @s140
-  port tap1    : out steel-plate | iron-gear-wheel @s163
-  port tap2    : out engine-unit | electric-engine-unit @s185
+  port fe_ore1 : in  iron-ore | iron-ore @(33, 0, n)
+  port fe_ore2 : in  iron-ore | iron-ore @(63, 0, n)
+  port lube_in : in  lubricant @(18, 199, s)
+  port sb_in   : in  sulfur | battery @(86, 199, s)
+  port rg_in   : in  advanced-circuit | electronic-circuit @(90, 199, s)
+  port blue    : out chemical-science-pack @(120, 199, s)
+  port rf      : out flying-robot-frame @(140, 199, s)
+  port tap1    : out steel-plate | iron-gear-wheel @(163, 199, s)
+  port tap2    : out engine-unit | electric-engine-unit @(185, 199, s)
 
   # the rim
   spA = Spring @(36, 0)
