@@ -29,7 +29,7 @@ class DirectJoinTest(unittest.TestCase):
         # 0 pipes, 1 direct join, and nothing pinned it)
         flat, lay = build("""
 gas  = InfinityPipe<fluid=petroleum-gas, rate=30/s> @(5, 2)
-plas = ChemPlant<recipe=plastic-bar> @(5, 3)
+plas = ChemPlant<recipe=plastic-bar> @(6, 4)
 cq   = Chest<requester, item=coal, request=20> @(2, 4)
 pbx  = Chest<storage> @(9, 4)
 net g: gas -> plas
@@ -114,7 +114,7 @@ class FluidRouteTest(unittest.TestCase):
     def test_the_belt_router_keeps_off_the_connection_tiles(self):
         flat, lay = build("""
             water = OffshorePump        @(20, 0)
-            chem  = ChemPlant<recipe=sulfur> @(20, 6)
+            chem  = ChemPlant<recipe=sulfur> @(21, 7)
             net w: water -> chem
         """)
         job = route.jobs(flat, lay, CAT)["w"]

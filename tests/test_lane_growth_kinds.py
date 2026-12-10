@@ -175,11 +175,11 @@ net top: s -> t
 #: the review of 5.0 (empirical[1]), designs of its inc batch (f2.json): a consumer m99 of the
 #: iron net n2 added after a first build in which another net rides n2's belt
 Z2_10 = """
-m1 = Assembler<recipe=copper-cable> @(7, 7)
-m2 = Assembler<recipe=electronic-circuit> @(13, 30)
-m3 = Assembler<recipe=iron-gear-wheel> @(0, 1)
-m4 = Assembler<recipe=iron-gear-wheel> @(7, 12)
-m5 = Assembler<recipe=transport-belt> @(18, 0)
+m1 = Assembler<recipe=copper-cable> @(8, 8)
+m2 = Assembler<recipe=electronic-circuit> @(14, 31)
+m3 = Assembler<recipe=iron-gear-wheel> @(1, 2)
+m4 = Assembler<recipe=iron-gear-wheel> @(8, 13)
+m5 = Assembler<recipe=transport-belt> @(19, 1)
 s_copper = Chest<requester, item=copper-plate, rate=4/s> @(7, 18)
 s_iron = Chest<requester, item=iron-plate, rate=2/s> @(13, 0)
 x_transp = Chest<provider> @(8, 2)
@@ -192,12 +192,12 @@ net n5: m3, m4 -> m5
 net n6: m5 -> x_transp
 """
 Z2_8 = """
-m1 = Assembler<recipe=copper-cable> @(28, 16)
-m2 = Assembler<recipe=copper-cable> @(28, 10)
-m3 = Assembler<recipe=electronic-circuit> @(28, 38)
-m4 = Assembler<recipe=inserter> @(9, 3)
-m5 = Assembler<recipe=iron-gear-wheel> @(37, 3)
-m6 = Assembler<recipe=transport-belt> @(28, 0)
+m1 = Assembler<recipe=copper-cable> @(29, 17)
+m2 = Assembler<recipe=copper-cable> @(29, 11)
+m3 = Assembler<recipe=electronic-circuit> @(29, 39)
+m4 = Assembler<recipe=inserter> @(10, 4)
+m5 = Assembler<recipe=iron-gear-wheel> @(38, 4)
+m6 = Assembler<recipe=transport-belt> @(29, 1)
 s_copper = Chest<requester, item=copper-plate, rate=2/s> @(9, 36)
 s_iron = Chest<requester, item=iron-plate, rate=5/s> @(17, 16)
 x_transp = Chest<provider> @(22, 14)
@@ -211,11 +211,11 @@ net n6: m5 -> m4, m6
 net n7: m6 -> x_transp
 """
 Z2_43 = """
-m1 = Assembler<recipe=copper-cable> @(8, 30)
-m2 = Assembler<recipe=electronic-circuit> @(12, 13)
-m3 = Assembler<recipe=electronic-circuit> @(14, 24)
-m4 = Assembler<recipe=iron-gear-wheel> @(2, 12)
-m5 = Assembler<recipe=transport-belt> @(7, 7)
+m1 = Assembler<recipe=copper-cable> @(9, 31)
+m2 = Assembler<recipe=electronic-circuit> @(13, 14)
+m3 = Assembler<recipe=electronic-circuit> @(15, 25)
+m4 = Assembler<recipe=iron-gear-wheel> @(3, 13)
+m5 = Assembler<recipe=transport-belt> @(8, 8)
 s_copper = Chest<requester, item=copper-plate, rate=1/s> @(6, 13)
 s_iron = Chest<requester, item=iron-plate, rate=1/s> @(7, 26)
 x_transp = Chest<provider> @(13, 30)

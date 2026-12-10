@@ -23,12 +23,12 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('auto
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `Bay_redbay` in this entry's copy of `bay_redbay.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port out_a : out automation-science-pack @s61 rate=8.3333/s
-port out_b : out automation-science-pack @s56 rate=8.3333/s
-port s0n : in copper-ore @w4 rate=6.0004/s
-port s0s : in copper-ore @w68 rate=6.0004/s
-port s1n : in iron-ore @w6 rate=9.6781/s
-port s1s : in iron-ore @w70 rate=9.6781/s
+port out_a : out automation-science-pack @(61, 127, s) rate=8.3333/s
+port out_b : out automation-science-pack @(56, 127, s) rate=8.3333/s
+port s0n : in copper-ore @(0, 4, w) rate=6.0004/s
+port s0s : in copper-ore @(0, 68, w) rate=6.0004/s
+port s1n : in iron-ore @(0, 6, w) rate=9.6781/s
+port s1s : in iron-ore @(0, 70, w) rate=9.6781/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

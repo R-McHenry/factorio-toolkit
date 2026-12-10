@@ -33,16 +33,16 @@ CAT = Catalog.load()
 
 MALL = """
 fein  = Chest<requester, item=iron-plate, rate=2/s>   @(0, 11)
-gear  = Assembler<recipe=iron-gear-wheel{gear}>       @(6, 2)
-belt  = Assembler<recipe=transport-belt{belt}>        @(13, 2)
-ins   = Assembler<recipe=inserter{ins}>               @(20, 10)
+gear  = Assembler<recipe=iron-gear-wheel{gear}>       @(7, 3)
+belt  = Assembler<recipe=transport-belt{belt}>        @(14, 3)
+ins   = Assembler<recipe=inserter{ins}>               @(21, 11)
 pipe  = AsmRow<n=2, recipe=pipe{pipe}>                @(6, 33)
 bbox  = Chest<provider>                               @(18, 3)
 ibox  = Chest<provider>                               @(25, 11)
 pbox  = Chest<provider>                               @(14, 34)
 cuin  = Chest<requester, item=copper-plate, rate=1/s> @(0, 26)
-cable = Assembler<recipe=copper-cable>                @(6, 25)
-circ  = Assembler<recipe=electronic-circuit>          @(13, 18)
+cable = Assembler<recipe=copper-cable>                @(7, 26)
+circ  = Assembler<recipe=electronic-circuit>          @(14, 19)
 
 net fe:    fein -> gear, circ, belt, ins, pipe
 net cu:    cuin -> cable
@@ -91,9 +91,9 @@ class LanguageTest(unittest.TestCase):
         f = lang.parse("""
 signal temp = signal-T
 signal low
-reactor = Reactor<read=temperature, signal=temp>  @(2, 5)
+reactor = Reactor<read=temperature, signal=temp>  @(4, 7)
 cells   = Chest<requester, item=uranium-fuel-cell, request=20, max=50> @(0, 6)
-lamp    = Assembler<recipe=iron-gear-wheel> @(9, 9) when ctl.signal-A != 0
+lamp    = Assembler<recipe=iron-gear-wheel> @(10, 10) when ctl.signal-A != 0
 net fuel: cells -> reactor   when fuel_ctl.temp < 550
 wire fuel_ctl red: reactor -> fuel
 wire ctl green: reactor
@@ -142,7 +142,7 @@ def chained(bbox="(18, 3)", belts="belt -> ug, bbox", limit=STOCK):
                      "net fe:    fein -> gear, circ, belt, ins, pipe, ug")
             .replace("net belts: belt -> bbox", f"net belts: {belts}")
             .replace("@(18, 3)", f"@{bbox}")
-            + "ug = Assembler<recipe=underground-belt> @(20, 2)\n"
+            + "ug = Assembler<recipe=underground-belt> @(21, 3)\n"
               "ubox = Chest<provider> @(26, 0)\nnet ugs: ug -> ubox\n" + limit)
 
 
@@ -324,8 +324,8 @@ class SetPropsTest(unittest.TestCase):
 
     def test_a_set_limit_does_not_silence_clog(self):
         src = """
-a   = Assembler<recipe=iron-gear-wheel> @(2, 2)
-b   = Assembler<recipe=iron-stick>      @(2, 8)
+a   = Assembler<recipe=iron-gear-wheel> @(3, 3)
+b   = Assembler<recipe=iron-stick>      @(3, 9)
 box = Chest<provider>                   @(10, 5)
 net out: a, b -> box
 set a.out: logistic=iron-gear-wheel<50
@@ -379,7 +379,7 @@ class WireTest(unittest.TestCase):
     SRC = """
 signal stop = signal-S
 k    = Constant<signals="stop=1, iron-plate=5">           @(0, 0)
-gate = Assembler<recipe=iron-gear-wheel>                  @(3, 0) when ctl.stop > 0
+gate = Assembler<recipe=iron-gear-wheel>                  @(4, 1) when ctl.stop > 0
 wire ctl red: k -> gate
 """
 
@@ -409,7 +409,7 @@ wire ctl red: k -> gate
 
     def test_a_wire_too_long_hops_along_poles_it_adds(self):
         """2.1: a wire longer than the reach hops along poles, new ones where there is a gap."""
-        _flat, lay, lines, cks = laid(self.SRC.replace("@(3, 0)", "@(30, 0)"))
+        _flat, lay, lines, cks = laid(self.SRC.replace("@(4, 1)", "@(31, 1)"))
         self.assertEqual(cks, [])
         poles = sorted(k for k in lay.entities if k.startswith("circuit-poles/"))
         self.assertEqual(poles, ["circuit-poles/p1", "circuit-poles/p2", "circuit-poles/p3"])
@@ -421,14 +421,14 @@ wire ctl red: k -> gate
         self.assertIn("on poles: gate/m0 to k/m0 31.0 tiles over 3 poles (3 added)", lines[-1])
         self.assertEqual(fkp.invariants(lay, CAT), [])
         # laid again from the same layout: the same poles, no more
-        flat = flat_of(self.SRC.replace("@(3, 0)", "@(30, 0)"))
+        flat = flat_of(self.SRC.replace("@(4, 1)", "@(31, 1)"))
         again, _l, _c = circuits.lay(flat, lay, CAT)
         self.assertEqual(sorted(k for k in again.entities if k.startswith("circuit-poles/")),
                          poles)
         self.assertEqual(again.wires, lay.wires)
 
     def test_a_long_wire_uses_the_poles_that_stand(self):
-        src = self.SRC.replace("@(3, 0)", "@(30, 0)") + \
+        src = self.SRC.replace("@(4, 1)", "@(31, 1)") + \
             "p1 = Pole<pole=medium-electric-pole> @(8, 2)\np2 = Pole<pole=medium-electric-pole> " \
             "@(16, 2)\np3 = Pole<pole=medium-electric-pole> @(24, 2)\n"
         _flat, lay, lines, cks = laid(src)
@@ -438,7 +438,7 @@ wire ctl red: k -> gate
         self.assertEqual(ends, {"gate/m0", "k/m0", "p1/m0", "p2/m0", "p3/m0"})
 
     def test_a_long_wire_with_no_room_for_a_pole_is_a_wire_reach_line(self):
-        flat = flat_of(self.SRC.replace("@(3, 0)", "@(30, 0)"))
+        flat = flat_of(self.SRC.replace("@(4, 1)", "@(31, 1)"))
         lay, _notes = expand.expand_factory(flat, CAT)
         r = route.route_layout(flat, lay, CAT)
         every = {(x, y) for x in range(-10, 50) for y in range(-10, 20)}
@@ -447,7 +447,7 @@ wire ctl red: k -> gate
         self.assertIn("no chain of poles or free tiles joins them", cks[0].msg)
 
     def test_a_pole_on_another_net_of_the_colour_is_not_used(self):
-        src = self.SRC.replace("@(3, 0)", "@(30, 0)") + """
+        src = self.SRC.replace("@(4, 1)", "@(31, 1)") + """
 p1 = Pole<pole=medium-electric-pole> @(8, 2)
 p2 = Pole<pole=medium-electric-pole> @(16, 2)
 p3 = Pole<pole=medium-electric-pole> @(24, 2)
@@ -470,8 +470,8 @@ wire ctl2 red: k2 -> gate
 
     BELT = """
 src  = Chest<requester, item=iron-plate, rate=1/s> @(0, 0)
-dst  = Assembler<recipe=iron-gear-wheel>           @(10, 0)
-gate = Assembler<recipe=iron-stick>                @(10, 6) when jam.iron-plate > 5
+dst  = Assembler<recipe=iron-gear-wheel>           @(11, 1)
+gate = Assembler<recipe=iron-stick>                @(11, 7) when jam.iron-plate > 5
 net feed: src -> dst
 wire jam red: feed -> gate
 """
@@ -490,7 +490,7 @@ wire jam red: feed -> gate
         self.assertIn("a belt that is on no wire", cks[0].msg)
 
     def test_a_network_condition_on_a_machine(self):
-        _flat, lay, _lines, cks = laid("g = Assembler<recipe=iron-gear-wheel> @(0, 0) "
+        _flat, lay, _lines, cks = laid("g = Assembler<recipe=iron-gear-wheel> @(1, 1) "
                                        "when network.iron-gear-wheel < 100\n")
         self.assertEqual(lay.entities["g/m0"].attrs["logistic"], "iron-gear-wheel<100")
         self.assertEqual(lay.wires, [])
@@ -500,7 +500,7 @@ class GatedNetTest(unittest.TestCase):
     SRC = """
 signal low = signal-L
 src  = Chest<requester, item=iron-plate, rate=1/s> @(0, 0)
-dst  = Assembler<recipe=iron-gear-wheel>           @(2, 0)
+dst  = Assembler<recipe=iron-gear-wheel>           @(3, 1)
 k    = Constant<signals="low=1">                   @(0, 4)
 net feed: src -> dst  when ctl.low > 0
 wire ctl red: k -> feed
@@ -519,9 +519,9 @@ wire ctl red: k -> feed
         src = """
 signal low = signal-L
 module Pass size 12x4 {
-  port a : in iron-plate  @w1
-  port b : in iron-plate  @w2
-  port o : out iron-plate @e1
+  port a : in iron-plate  @(0, 1, w)
+  port b : in iron-plate  @(0, 2, w)
+  port o : out iron-plate @(11, 1, e)
   k = Constant<signals="low=1"> @(5, 3)
   net t: a, b -> o  when ctl.low > 0
   wire ctl red: k -> t

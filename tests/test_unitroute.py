@@ -26,7 +26,7 @@ n1 = Chest<requester, item=copper-plate, rate=1/s> @(10, 0)
 s1 = Chest<provider> @(12, 22)
 d1 = Chest<requester, item=coal, rate=1/s> @(2, 2)
 d2 = Chest<provider> @(20, 20)
-x  = Assembler<recipe=iron-gear-wheel> @(10, 10)
+x  = Assembler<recipe=iron-gear-wheel> @(11, 11)
 net fe: w1 -> e1
 net cu: n1 -> s1
 net co: d1 -> d2
@@ -35,7 +35,7 @@ net co: d1 -> d2
 # one assembler with a net in and a net out: its ring is ground both nets want
 ONE_MACHINE = """
 c = Chest<requester, item=iron-plate, rate=1/s> @(2, 5)
-a = Assembler<recipe=iron-gear-wheel> @(8, 4)
+a = Assembler<recipe=iron-gear-wheel> @(9, 5)
 d = Chest<provider> @(16, 5)
 net x: c -> a
 net y: a -> d

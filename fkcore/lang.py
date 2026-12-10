@@ -6,12 +6,13 @@
     tiers   := 'tiers' Name ':' word (',' word)*        # what machine=auto may pick (2.1)
     module  := 'module' Name ('<' mparam (',' mparam)* '>')? 'buffer'? (frame)? 'buffer'?
                '{' stmt* '}'                            # buffer: before or after the frame, once
-    frame   := 'size' WxH | 'box' '(' num ',' num ')' '(' num ',' num ')'   # a box (5.1: any quadrant)
+    frame   := 'size' WxH | 'box' '(' num ',' num ')' '(' num ',' num ')'   # a closed pair of cells
              | 'shape' ('(' num ',' num ')')+          # a closed polygon (41-hull; 5.1: any quadrant)
     mparam  := name ('=' value)?                          # no default: required (2.1)
     stmt    := inst | net | lanes | bundle | assert | cover | signal | wire | behave | expect | set
              | port | copper | settings
-    port    := 'port' name ':' ('in' | 'out' | 'inout') items ('|' items)? '@' side (pos)? (lane)?
+    port    := 'port' name ':' ('in' | 'out' | 'inout') items ('|' items)?
+               '@' (side lane? | '(' num ',' num ',' side lane? ')')   # the edge of a cell
     inst    := name '=' Kind ('<' param (',' param)* '>')? hint* place ('when' cond)?
     place   := 'size' WxH | 'gap' num | 'retired' | 'temporary' [until ...] | hint   # its own line
     hint    := '@' '(' num ',' num (',' 'rot' num)? ')' | '@' 'patch' '(' word | STRING ')'
@@ -180,6 +181,21 @@ _TOKEN = re.compile(r"""
 
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _UNITS = {"s": 1.0, "min": 60.0, "h": 3600.0}
+
+def cell_hint(x, y, rot):
+    """``@(x, y, rot r)`` names the origin cell, and the turn is about that cell
+    (assessment-20261209/ORIGIN-SPEC.md). A placement about an origin cell -> the same placement as the layout code holds it, a turn
+    about a grid corner: the corner the cell's own top-left corner lands on. A quarter turn about
+    the middle of cell (x, y) is one about the corner (x + 1, y), and so on round."""
+    dx, dy = ((0, 0), (1, 0), (1, 1), (0, 1))[int(rot) % 4]
+    return x + dx, y + dy, rot
+
+
+def hint_cell(x, y, rot):
+    """The inverse of ``cell_hint``: the origin cell to write for a placement the layout code
+    holds."""
+    dx, dy = ((0, 0), (1, 0), (1, 1), (0, 1))[int(rot) % 4]
+    return x - dx, y - dy, rot
 _COVER_KINDS = ("power", "robots")
 _COLOURS = ("red", "green")
 #: a condition's comparators as written in the source (``==`` is ``=``)
@@ -500,6 +516,7 @@ class Port:
     lane: str | None = None    # "L" | "R" of a one-lane port, or None
     right: list | None = None  # the right lane's items: the port is the pair ``A | B``
     rate: float | None = None  # SPEC A5, `rate=RATE`: what crosses the boundary, of each item
+    cell: tuple | None = None  # the pinned port's cell as written, ``@(x, y, side)``
 
     @property
     def all_items(self):
@@ -517,6 +534,7 @@ class WirePort:
     side: str            # "n" | "e" | "s" | "w"
     pos: int | None
     line: int
+    cell: tuple | None = None  # the pinned port's cell as written, ``@(x, y, side)``
 
 
 @dataclass
@@ -798,28 +816,28 @@ class _P:
         y = self.number()
         tok = self.expect(")")
         if not isinstance(x, int) or not isinstance(y, int):
-            self.err(f"module {modname}: {what} ({x}, {y}) is not on a tile corner: whole "
-                     "numbers only", tok)
+            self.err(f"module {modname}: {what} ({x}, {y}) is not a cell: whole numbers only",
+                     tok)
         return x, y, tok
 
     def frame_box(self, modname):
-        """``box (x0,y0) (x1,y1)`` where ``size WxH`` stands on a module line (5.1,
-        ISOTROPY-AUDIT step 3): the frame as a box in any quadrant about the module's origin,
-        top-left (x0, y0) and bottom-right (x1, y1) corners. ``size WxH`` is ``box (0,0) (W,H)``.
-        -> ((W, H), (x0, y0))."""
-        x0, y0, _tok = self._corner(modname, "box corner")
-        x1, y1, tok = self._corner(modname, "box corner")
-        if x1 <= x0 or y1 <= y0:
-            self.err(f"module {modname}: box ({x0},{y0}) ({x1},{y1}): the second corner is the "
-                     "bottom-right one, east and south of the first, like box (-10,-4) (6,8)", tok)
+        """``box (x0,y0) (x1,y1)`` where ``size WxH`` stands on a module line: the frame as a
+        closed pair of cells in any quadrant about the module's origin cell, its top-left cell
+        (x0, y0) and its bottom-right cell (x1, y1), both in the box. ``size WxH`` is
+        ``box (0,0) (W-1,H-1)``. -> ((W, H), (x0, y0))."""
+        x0, y0, _tok = self._corner(modname, "box cell")
+        x1, y1, tok = self._corner(modname, "box cell")
+        if x1 < x0 or y1 < y0:
+            self.err(f"module {modname}: box ({x0},{y0}) ({x1},{y1}): the second cell is the "
+                     "bottom-right one, east and south of the first, like box (-10,-4) (5,7)", tok)
         if self.peek().kind == "word" and self.peek().text in ("size", "shape", "box"):
             self.err(f"module {modname}: a frame is a size, a box or a shape, not two")
-        return (x1 - x0, y1 - y0), (x0, y0)
+        return (x1 - x0 + 1, y1 - y0 + 1), (x0, y0)
 
     def shape(self, modname):
         """``shape (x,y) (x,y) (x,y) ...`` where ``size WxH`` stands on a module line (41-hull,
-        PLAN-ORGANIC H2): the frame as a closed polygon, vertices in tiles about the module's
-        origin, in any quadrant (5.1). -> (vertices from the shift, the bounding box (W, H) from
+        PLAN-ORGANIC H2): the frame as a closed polygon whose vertices are cells about the
+        module's origin cell, in any quadrant; a cell is in when its centre is on or inside it. -> (vertices from the shift, the bounding box (W, H) from
         the shift, the shift): the shift is (0, 0) for a polygon from the origin, else its
         bounding box's top-left (``Module.shift``). Three vertices at least and whole numbers are
         the grammar; whether the polygon is simple is the elaborator's ``bad-shape`` check, not a
@@ -832,19 +850,19 @@ class _P:
             y = self.number()
             tok = self.expect(")")
             if not isinstance(x, int) or not isinstance(y, int):
-                self.err(f"module {modname}: shape vertex ({x}, {y}) is not on a tile corner: "
-                         "whole numbers only", tok)
+                self.err(f"module {modname}: shape vertex ({x}, {y}) is not a cell: whole "
+                         "numbers only", tok)
             verts.append((x, y))
         if len(verts) < 3:
             self.err(f"module {modname}: a shape is three or more corners, like "
-                     "shape (0,0) (20,0) (20,10) (10,16) (0,10)")
+                     "shape (0,0) (19,0) (19,9) (10,15) (0,9)")
         if self.peek().kind == "word" and self.peek().text in ("size", "box"):
             self.err(f"module {modname}: a frame is a size, a box or a shape, not two")
         sx = min(0, min(v[0] for v in verts))
         sy = min(0, min(v[1] for v in verts))
         verts = [(x - sx, y - sy) for x, y in verts]
-        w = max(1, max(v[0] for v in verts))
-        h = max(1, max(v[1] for v in verts))
+        w = max(v[0] for v in verts) + 1
+        h = max(v[1] for v in verts) + 1
         return verts, (w, h), (sx, sy)
 
     def module_params(self, modname):
@@ -868,8 +886,9 @@ class _P:
                 return out
             self.expect(",")
 
-    def port(self):
-        """``port NAME : in|out|inout ITEM[, ITEM][ | ITEM[, ITEM]] @SIDE[POS][L|R]`` (2.0.29,
+    def port(self, mod=None):
+        """``port NAME : in|out|inout ITEM[, ITEM][ | ITEM[, ITEM]] @SIDE[L|R]`` or
+        ``@(x, y, SIDE[L|R])`` (2.0.29,
         PLAN-MODULES): a port is **one lane** of a belt end, or the pair ``A | B`` = the two lanes
         of one belt end (left = A, right = B, as ``lanes A | B``)."""
         line = self.expect("port").line
@@ -877,7 +896,7 @@ class _P:
         self.expect(":")
         direction = self.word("in, out, inout or wire").text
         if direction == "wire":
-            return self.wire_port(name, line)
+            return self.wire_port(name, line, mod)
         if direction not in ("in", "out", "inout"):
             self.err(f"a port carries items in, out or inout, or is a circuit wire (port {name} : "
                      f"wire red @n4), got {direction!r}")
@@ -889,18 +908,9 @@ class _P:
             right = [self.pword("item")]
             while self.accept(","):
                 right.append(self.pword("item"))
-        self.expect("@")
-        tok = self.word("a side: n, e, s or w, with a tile along it like w4, and L or R")
-        text, rest = tok.text, tok.text[1:]
-        lane = rest[-1].upper() if rest and rest[-1] in "LRlr" else None
-        if lane is not None:
-            rest = rest[:-1]
-        if text[0] not in "nesw" or (rest and not rest.isdigit()):
-            self.err(f"{text}: a port's side is n, e, s or w, with its tile along that edge like "
-                     "w4, and its lane like w4L (or neither: the build chooses them)", tok)
+        tok, side, pos, lane, cell = self.port_edge(mod, name)
         if right is not None and lane is not None:
-            self.err(f"port {name}: a pair is both lanes, so drop the {lane} and place it at "
-                     f"{text[0]}{rest}", tok)
+            self.err(f"port {name}: a pair is both lanes, so drop the {lane}", tok)
         rate = None
         if (self.peek().text == "rate" and self.peek().line == tok.line
                 and self.peek(1).text == "="):
@@ -910,21 +920,80 @@ class _P:
             rate = float(self.rate())
             if rate <= 0:
                 self.err(f"port {name} rate={rate:g}: a port's rate is above zero", at)
-        return Port(name, direction, left, text[0], int(rest) if rest else None, line, lane, right,
-                    rate)
+        return Port(name, direction, left, side, pos, line, lane, right, rate, cell)
 
-    def wire_port(self, name, line):
-        """The rest of ``port NAME : wire red|green @SIDE[POS]`` (5.1)."""
+    def port_edge(self, mod, name, lanes=True):
+        """A port's place after its items: ``@SIDE[L|R]`` (the build chooses the cell) or the
+        edge ``@(x, y, SIDE[L|R])``: the cell (x, y) of the module's own frame and the side of it
+        the port opens on (assessment-20261209/ORIGIN-SPEC.md). -> (the last token, side, the
+        cell's place along that side from the frame's west or north end or None, lane or None,
+        the cell or None)."""
+        self.expect("@")
+        cell = None
+        if self.accept("("):
+            x = self.number()
+            self.expect(",")
+            y = self.number()
+            self.expect(",")
+            word = self.word("a side: n, e, s or w")
+            tok = self.expect(")")
+            if not isinstance(x, int) or not isinstance(y, int):
+                self.err(f"port {name}: ({x}, {y}) is not a cell: whole numbers only", tok)
+            cell = (x, y)
+        else:
+            tok = word = self.word("a side: n, e, s or w, or an edge like (0, 4, w)")
+        text = word.text
+        lane = text[1:].upper() if lanes and text[1:] in ("L", "R", "l", "r") else None
+        if text[0] not in "nesw" or (text[1:] and lane is None):
+            if text[1:].rstrip("LRlr").isdigit():
+                self.err(f"port {name} @{text}: a pinned port names its cell and the side of it "
+                         f"the port opens on, like @(0, 4, {text[0]}{text[1:].lstrip('0123456789')})",
+                         word)
+            self.err(f"port {name} @{text}: a port's side is n, e, s or w"
+                     + (", with its lane like wL" if lanes else " (a wire has no lanes)")
+                     + "; pinned, it is an edge like @(0, 4, w)", word)
+        side, pos = text[0], None
+        if cell is not None:
+            pos = self.edge_pos(mod, name, cell, side, tok)
+        return tok, side, pos, lane, cell
+
+    def edge_pos(self, mod, name, cell, side, tok):
+        """The place of ``cell`` along ``side`` of ``mod``'s frame, from its west or north end;
+        a cell that is not on that side of a declared frame is a syntax error."""
+        x, y = cell
+        sx, sy = mod.shift if mod is not None else (0, 0)
+        pos = (x - sx) if side in "ns" else (y - sy)
+        size = mod.size if mod is not None else None
+        if size is None:
+            return pos
+        w, h = size
+        want = None
+        if mod.shape:
+            from .frame import Frame
+            try:
+                at = Frame.from_polygon(mod.shape).boundary_at(side, pos)
+            except ValueError:               # a bad shape is the elaborator's line
+                return pos
+            if at is not None:
+                want = (at[0] + sx, at[1] + sy)
+        elif 0 <= pos < (w if side in "ns" else h):
+            want = {"n": (x, sy), "s": (x, sy + h - 1), "w": (sx, y), "e": (sx + w - 1, y)}[side]
+        if want is None:
+            self.err(f"port {name} @({x}, {y}, {side}): module {mod.name}'s frame has no cell on "
+                     f"its {side} side in that {'column' if side in 'ns' else 'row'}", tok)
+        if want != (x, y):
+            self.err(f"port {name} @({x}, {y}, {side}): that cell is not on the {side} side of "
+                     f"module {mod.name}'s frame; the one in its "
+                     f"{'column' if side in 'ns' else 'row'} is ({want[0]}, {want[1]})", tok)
+        return pos
+
+    def wire_port(self, name, line, mod=None):
+        """The rest of ``port NAME : wire red|green @SIDE`` or ``@(x, y, SIDE)`` (5.1)."""
         colour = self.word("red or green").text
         if colour not in _COLOURS:
             self.err(f"port {name}: a wire port is red or green, got {colour!r}")
-        self.expect("@")
-        tok = self.word("a side: n, e, s or w, with a tile along it like w4")
-        text, rest = tok.text, tok.text[1:]
-        if text[0] not in "nesw" or (rest and not rest.isdigit()):
-            self.err(f"{text}: a wire port's side is n, e, s or w, with its tile along that edge "
-                     "like n12 (a wire has no lanes)", tok)
-        return WirePort(name, colour, text[0], int(rest) if rest else None, line)
+        _tok, side, pos, _lane, cell = self.port_edge(mod, name, lanes=False)
+        return WirePort(name, colour, side, pos, line, cell)
 
     def stack_pairs(self):
         """``stack NEAR -> FAR[, NEAR -> FAR ...]`` (2.0.48, Rory 2026-10-26): the module is a cell
@@ -977,7 +1046,7 @@ class _P:
         elif tok.text == "set" and self.peek(1).kind == "word":
             mod.sets.append(self.props())
         elif tok.text == "port" and self.peek(1).kind == "word":
-            p = self.port()
+            p = self.port(mod)
             (mod.wire_ports if isinstance(p, WirePort) else mod.ports).append(p)
         elif tok.text == "stack" and self.peek(1).kind == "word" and self.peek(2).text == "->":
             mod.stacks += self.stack_pairs()
@@ -1566,8 +1635,11 @@ class _P:
         if self.accept(","):
             self.expect("rot")
             rot = self.number()
-        self.expect(")")
-        hints["at"] = (x, y, rot)
+        tok = self.expect(")")
+        if not all(isinstance(v, int) for v in (x, y, rot)):
+            self.err(f"@({x}, {y}, rot {rot}): a placement is a cell, whole numbers only", tok)
+        hints["cell"] = (x, y, rot)
+        hints["at"] = cell_hint(x, y, rot)
 
     def placement(self, line, hints):
         """The placement extras on an instance's own source line (2.0.43, PLAN-GLOBAL phase B):

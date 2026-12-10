@@ -67,7 +67,7 @@ class Sealing(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.d, True)
 
     def test_unsealed_again_lays_its_nets_again(self):
-        write(self.d, (FIELD % " size 6x8").replace("{\n", "{\n  port c_out : out coal @s2\n", 1))
+        write(self.d, (FIELD % " size 6x8").replace("{\n", "{\n  port c_out : out coal @(2, 7, s)\n", 1))
         self.assertEqual(build(self.d)[0], 0)
         write(self.d, FIELD % "")
         code, txt = build(self.d)
@@ -86,8 +86,8 @@ class Sealing(unittest.TestCase):
         self.assertNotIn("crosses-frame", txt)
 
 
-PAIR = """ore   = MinerRow<n=4, resource=iron-ore>   @(16, 9, rot 2)
-coal  = MinerRow<n=2, resource=coal>       @(21, 9, rot 2)
+PAIR = """ore   = MinerRow<n=4, resource=iron-ore>   @(15, 8, rot 2)
+coal  = MinerRow<n=2, resource=coal>       @(20, 8, rot 2)
 smelt = SmelterRow<n=8, recipe=iron-plate> @(10, 12)
 box   = Chest<provider, limit=4>           @(4, 22)
 net ore_:   ore -> smelt

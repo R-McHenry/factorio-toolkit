@@ -21,10 +21,10 @@ from fkcore.elaborate import elaborate_file
 CAT = Catalog.load()
 
 WORLD = """module Gears size 16x8 {
-  port fe_in : in iron-plate @w1
-  port g_out : out iron-gear-wheel @e6
-  ga = Assembler<recipe=iron-gear-wheel> @(3, 3)
-  gb = Assembler<recipe=iron-gear-wheel> @(9, 3)
+  port fe_in : in iron-plate @(0, 1, w)
+  port g_out : out iron-gear-wheel @(15, 6, e)
+  ga = Assembler<recipe=iron-gear-wheel> @(4, 4)
+  gb = Assembler<recipe=iron-gear-wheel> @(10, 4)
   net fe: fe_in -> ga, gb
   net g: ga, gb -> g_out
 }
@@ -118,8 +118,8 @@ class CompiledTest(unittest.TestCase):
         self.assertEqual(units["b"]["from"], "twin a")
         # a machine inside moves a tile and a's nets are asked again: a misses the store, and the
         # line names the parts that changed, not the ones that did not
-        self.write("t.fk", WORLD.replace("gb = Assembler<recipe=iron-gear-wheel> @(9, 3)",
-                                         "gb = Assembler<recipe=iron-gear-wheel> @(10, 3)"))
+        self.write("t.fk", WORLD.replace("gb = Assembler<recipe=iron-gear-wheel> @(10, 4)",
+                                         "gb = Assembler<recipe=iron-gear-wheel> @(11, 4)"))
         second, _ = self.build(["route --only stale --again a/fe,a/g"])
         line = next(ln for ln in second.splitlines() if "differs in" in ln)
         self.assertIn(f"compiled  a: not in the store; Gears's last entry ({key[:8]}) differs in",
@@ -145,8 +145,8 @@ class CompiledTest(unittest.TestCase):
         self.assertEqual(r.compiled["b"]["from"], "twin a")
         self.assertEqual((r.compiled["a"]["module"], r.compiled["a"]["nets"]),
                          ("Gears", ["a/fe", "a/g"]))
-        self.write("t.fk", WORLD.replace("gb = Assembler<recipe=iron-gear-wheel> @(9, 3)",
-                                         "gb = Assembler<recipe=iron-gear-wheel> @(10, 3)"))
+        self.write("t.fk", WORLD.replace("gb = Assembler<recipe=iron-gear-wheel> @(10, 4)",
+                                         "gb = Assembler<recipe=iron-gear-wheel> @(11, 4)"))
         flat = elaborate_file(path, CAT)
         lay, _notes = expand.expand_factory(flat, CAT)
         self.assertNotEqual(route.route_layout(flat, lay, CAT).compiled["a"]["key"], ka)

@@ -355,7 +355,7 @@ class TestSharedThings(GatewayCase):
         commons.claim("main", None)
         self.assertEqual(sorted(commons.claims()), ["bob"])
         self.assertEqual(commons.claim_lines(commons.claims()),
-                         ["claim bob/main: 100,0,200,100 (100x100)"])
+                         ["claim bob/main: 100,0,199,99 (100x100)"])
 
 
 class TestKeeper(GatewayCase):

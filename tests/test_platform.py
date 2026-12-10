@@ -110,10 +110,10 @@ class FoundationTest(unittest.TestCase):
         self.assertEqual(len(platform.foundation(rows, CAT).new), 6)
 
 
-SRC = """hub = Chest<plain, hold, chest=space-platform-hub> @(10, 10)
-furn = Machine<entity=electric-furnace, recipe=iron-plate> @(13, 6)
-near = Entity<name=solar-panel> @(6, 12)
-far = Entity<name=solar-panel> @(22, 10)
+SRC = """hub = Chest<plain, hold, chest=space-platform-hub> @(14, 14)
+furn = Machine<entity=electric-furnace, recipe=iron-plate> @(14, 7)
+near = Entity<name=solar-panel> @(7, 13)
+far = Entity<name=solar-panel> @(23, 11)
 net io items iron-ore: hub -> furn
 net pl items iron-plate: furn -> hub
 """

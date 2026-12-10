@@ -190,7 +190,7 @@ class EntitiesTest(unittest.TestCase):
         back = terrain.from_dict(json.loads(json.dumps(d)))
         self.assertEqual(back.to_dict(), d)
         self.assertEqual(back.entities, {(2, 2), (3, 2)})
-        self.assertIn("  entities as obstacles (read-terrain --entities at tick 99, area 0,0,16,16): "
+        self.assertIn("  entities as obstacles (read-terrain --entities at tick 99, area 0,0,15,15): "
                       "1 standing entities the design does not own, 2 tiles (1 stone-furnace)",
                       terrain.summary(back, "map"))
         # a file without the key (every file before 3.1) has none
@@ -230,12 +230,12 @@ class EntitiesTest(unittest.TestCase):
                     contextlib.redirect_stdout(io.StringIO()), \
                     contextlib.redirect_stderr(io.StringIO()):
                 code = cli.main(["read-terrain", folder, "--surface", "nauvis", "--area",
-                                 "0,0,16,16"])
+                                 "0,0,15,15"])
                 self.assertEqual(code, 0)
                 self.assertIsNone(terrain.load(os.path.join(folder, "map.terrain.json"))
                                   .entities_read)
                 code = cli.main(["read-terrain", folder, "--surface", "nauvis", "--area",
-                                 "0,0,16,16", "--entities"])
+                                 "0,0,15,15", "--entities"])
             self.assertEqual(code, 0)
             got = terrain.load(os.path.join(folder, "map.terrain.json"))
             # no design in the folder: every built entity there blocks (ghost, tree, cliff and
@@ -299,14 +299,14 @@ class ReadTest(unittest.TestCase):
             shutil.rmtree(folder, ignore_errors=True)
 
     def test_the_command_needs_fk_link_on_and_takes_negative_corners(self):
-        self.assertEqual(cli._glue(["read-terrain", "g", "--area", "-320,-288,256,288"]),
-                         ["read-terrain", "g", "--area=-320,-288,256,288"])
+        self.assertEqual(cli._glue(["read-terrain", "g", "--area", "-320,-288,255,287"]),
+                         ["read-terrain", "g", "--area=-320,-288,255,287"])
         folder = tempfile.mkdtemp(prefix="fkterrain-cli-")
         try:
             with mock.patch.dict(os.environ, {"FK_LINK": "off"}), \
                     contextlib.redirect_stderr(io.StringIO()) as err:
                 code = cli.main(["read-terrain", folder, "--surface", "nauvis", "--area",
-                                 "-1,-1,1,1"])
+                                 "-1,-1,0,0"])
             self.assertEqual(code, 2)
             self.assertIn("FK_LINK is not on", err.getvalue())
             self.assertEqual(os.listdir(folder), [])

@@ -3,14 +3,13 @@
 # engines is joined directly, end to end; the boilers stand apart, so the router lays the steam
 # from each boiler to its pair and joins the two halves, and lays the water to both boilers.
 # The boilers' coal has no net: in the lab it is put in by hand (UNFED says so).
-pump = OffshorePump<rate=1200/s>  @(0, 18, rot 3)
-b1   = Boiler<fuel=coal>          @(2, 13)
-b2   = Boiler<fuel=coal>          @(10, 13)
-e1   = SteamEngine                @(2, 0)
-e2   = SteamEngine                @(2, 5)
-e3   = SteamEngine                @(10, 0)
-e4   = SteamEngine                @(10, 5)
+pump = OffshorePump<rate=1200/s>  @(0, 17, rot 3)
+b1   = Boiler<fuel=coal>          @(3, 14)
+b2   = Boiler<fuel=coal>          @(11, 14)
+e1   = SteamEngine                @(3, 2)
+e2   = SteamEngine                @(3, 7)
+e3   = SteamEngine                @(11, 2)
+e4   = SteamEngine                @(11, 7)
 
 net water: pump -> b1, b2
 net steam: b1, b2 -> e1, e2, e3, e4
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

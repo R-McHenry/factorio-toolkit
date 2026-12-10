@@ -67,7 +67,7 @@ class NoMakerBomTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, True)
         files = {
             "t.fk": "src = Chest<requester, item=iron-plate, rate=1/s> @(0, 2)\n"
-                    "gear = Assembler<recipe=iron-gear-wheel> @(12, 2)\n"
+                    "gear = Assembler<recipe=iron-gear-wheel> @(13, 3)\n"
                     "dst = Chest<provider> @(24, 2)\n"
                     "net fe: src -> gear\nnet g: gear -> dst\n",
             "nauvis.surface": "surface nauvis\nterrain none\nplace t = t plot 0,0 34x10\n",

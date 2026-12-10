@@ -70,7 +70,7 @@ from fkcore import expand, flow  # noqa: E402
 from fkcore.catalog import Catalog  # noqa: E402
 
 EX = os.path.join(ROOT, "agent", "docs", "examples")
-EXP10 = r"C:\fk-exp\exp10\game"
+EXP10 = os.environ.get("FK_ISO_EXP10", r"C:\fk-exp\exp10\game")
 
 #: the template's steps through report_checks (tests/test_examples_docs.py's SCRIPT)
 SCRIPT = """read_surface    nauvis
@@ -115,15 +115,16 @@ def _clean(v):
 
 
 class Undo:
-    """Undoes one build's placement: a turn of ``rot`` about ``at`` -> the rot-0 frame at the
-    baseline's ``base``. Points are entity centres or box corners; tiles are whole tiles."""
+    """Undoes one build's placement: a turn of ``rot`` about the origin cell ``at`` (its middle)
+    -> the rot-0 frame at the baseline's cell ``base``. Points are entity centres or box corners
+    in the game's coordinates; tiles are whole tiles."""
 
     def __init__(self, at, rot, base):
         self.at, self.rot, self.base = at, rot % 4, base
 
     def pt(self, x, y):
-        x, y = turn_pt(float(x) - self.at[0], float(y) - self.at[1], -self.rot)
-        return _clean(x + self.base[0]), _clean(y + self.base[1])
+        x, y = turn_pt(float(x) - self.at[0] - 0.5, float(y) - self.at[1] - 0.5, -self.rot)
+        return _clean(x + self.base[0] + 0.5), _clean(y + self.base[1] + 0.5)
 
     def tile(self, t):
         x, y = self.pt(t[0] + 0.5, t[1] + 0.5)
@@ -482,12 +483,12 @@ CASES = {
     # a sealed module with a port on every side, fed and drained from outside
     "sealed-4": """
 module Four size 12x10 {
-  port n_in  : in  iron-plate      @n3
-  port w_in  : in  copper-plate    @w5
-  port e_out : out iron-gear-wheel @e2
-  port s_out : out copper-cable    @s8
-  g = Assembler<recipe=iron-gear-wheel> @(2, 2)
-  c = Assembler<recipe=copper-cable>    @(6, 5)
+  port n_in  : in  iron-plate      @(3, 0, n)
+  port w_in  : in  copper-plate    @(0, 5, w)
+  port e_out : out iron-gear-wheel @(11, 2, e)
+  port s_out : out copper-cable    @(8, 9, s)
+  g = Assembler<recipe=iron-gear-wheel> @(3, 3)
+  c = Assembler<recipe=copper-cable>    @(7, 6)
   net fe: n_in -> g
   net cu: w_in -> c
   net gw: g -> e_out
@@ -521,13 +522,13 @@ c = Chest<provider, limit=4> @(3, 2)
 """,
     "single-pump": """
 src = InfinityPipe<fluid=water, rate=100/s> @(0, 0)
-pm  = Pump<fluid=water> @(4, 0)
-dst = Machine<entity=chemical-plant, recipe=sulfuric-acid> @(8, 0)
+pm  = Pump<fluid=water> @(4, 1)
+dst = Machine<entity=chemical-plant, recipe=sulfuric-acid> @(9, 1)
 net a: src -> pm
 net b: pm -> dst
 """,
     "single-pump-alone": """
-pm  = Pump<fluid=water> @(2, 3)
+pm  = Pump<fluid=water> @(2, 4)
 """,
     "single-offshore": """
 op  = OffshorePump<rate=1200/s> @(2, 3)
@@ -552,8 +553,8 @@ net ore width 4 balance: src0, src1 -> bal -> d0, d1, d2, d3
 IRON_UNSEALED = """
 import DrillPair, SmelterPair from "cells.fk"
 module IronLine<mines=5, smelts=8> {
-  m = Stack<cell=DrillPair, n=$mines, resource=iron-ore>              @(0, 0, rot 3)
-  s = Stack<cell=SmelterPair, n=$smelts, plate=iron-plate, ore=iron-ore> @(-1, 1, rot 2)
+  m = Stack<cell=DrillPair, n=$mines, resource=iron-ore>              @(0, -1, rot 3)
+  s = Stack<cell=SmelterPair, n=$smelts, plate=iron-plate, ore=iron-ore> @(-2, 0, rot 2)
   coalq = Chest<requester, item=coal, rate=0.5/s, request=20>          @(-6, -20)
   box   = Chest<provider>                                              @(-12, -20)
   net ore items iron-ore: m.ore_out -> s.f_in
@@ -567,7 +568,7 @@ IRON_SEALED = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
                                     "module IronLine<mines=5, smelts=8> size 40x40 {")
 #: 5.1 (ISOTROPY-AUDIT step 3): the same sealed by a box around its turned Stacks, behind the origin
 IRON_BOX = IRON_UNSEALED.replace("module IronLine<mines=5, smelts=8> {",
-                                 "module IronLine<mines=5, smelts=8> box (-16,-24) (12,12) {")
+                                 "module IronLine<mines=5, smelts=8> box (-16,-24) (11,11) {")
 #: exp10's iron line as it stands now (a Stack at a negative position, no turn)
 IRON_LIVE = """
 import FurnaceCellS, IronLine from "lines.fk"

@@ -4,12 +4,12 @@
 # One electric furnace beside two belts: the ore runs up through every cell on the west belt, the
 # plates come back down the east one.
 module FurnaceCell<plate, ore> size 7x3 {
-  port ore_in  : in  $ore   @s0
-  port ore_out : out $ore   @n0
-  port pl_in   : in  $plate @n6
-  port pl_out  : out $plate @s6
+  port ore_in  : in  $ore   @(0, 2, s)
+  port ore_out : out $ore   @(0, 0, n)
+  port pl_in   : in  $plate @(6, 0, n)
+  port pl_out  : out $plate @(6, 2, s)
   stack ore_in -> ore_out, pl_out -> pl_in
-  f = Furnace<recipe=$plate, machine=electric-furnace> @(2, 0)
+  f = Furnace<recipe=$plate, machine=electric-furnace> @(3, 1)
   net o: ore_in -> f, ore_out
   net p: pl_in, f -> pl_out
 }
@@ -18,9 +18,9 @@ module FurnaceCell<plate, ore> size 7x3 {
 # the columns stand side by side and the ore runs along all their feet. Each column's plates leave
 # by its own port at the bottom.
 module SmeltColumn<plate, ore> size 11x15 {
-  port ore_in  : in  $ore | $ore @w12
-  port ore_out : out $ore | $ore @e12
-  port pl      : out $plate      @s9
+  port ore_in  : in  $ore | $ore @(0, 12, w)
+  port ore_out : out $ore | $ore @(10, 12, e)
+  port pl      : out $plate      @(9, 14, s)
   stack ore_in -> ore_out
   s = Stack<cell=FurnaceCell, n=3, plate=$plate, ore=$ore> @(3, 6)
   net o: ore_in -> s.ore_in, ore_out
@@ -29,10 +29,10 @@ module SmeltColumn<plate, ore> size 11x15 {
 
 # One lab: red and green packs on the two lanes of one belt, which runs on to the next lab.
 module LabCell size 5x3 {
-  port p_in  : in  automation-science-pack | logistic-science-pack @s0
-  port p_out : out automation-science-pack | logistic-science-pack @n0
+  port p_in  : in  automation-science-pack | logistic-science-pack @(0, 2, s)
+  port p_out : out automation-science-pack | logistic-science-pack @(0, 0, n)
   stack p_in -> p_out
-  lab = Lab<rate=7/min> @(2, 0)    # logistics-2 on the lab: 30 s units at speed 3.5
+  lab = Lab<rate=7/min> @(3, 1)    # logistics-2 on the lab: 30 s units at speed 3.5
   net r items automation-science-pack: p_in -> lab, p_out
   net g items logistic-science-pack:   p_in -> lab, p_out
   lanes r | g
@@ -42,13 +42,12 @@ module LabCell size 5x3 {
 # belt, each splitting off into the column, where they meet on the column's belt a lane each.
 # Stacked east, the columns make a field and the packs run along all their headers.
 module LabColumn size 9x24 {
-  port r_in  : in  automation-science-pack @w20
-  port r_out : out automation-science-pack @e20
-  port g_in  : in  logistic-science-pack   @w22
-  port g_out : out logistic-science-pack   @e22
+  port r_in  : in  automation-science-pack @(0, 20, w)
+  port r_out : out automation-science-pack @(8, 20, e)
+  port g_in  : in  logistic-science-pack   @(0, 22, w)
+  port g_out : out logistic-science-pack   @(8, 22, e)
   stack r_in -> r_out, g_in -> g_out
   labs = Stack<cell=LabCell, n=6> @(3, 15)
   net r: r_in -> labs.p_in, r_out
   net g: g_in -> labs.p_in, g_out
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

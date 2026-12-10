@@ -3,9 +3,9 @@
 # the four joins are its ports: hdr (crude header), wrow (water row), gasrow (gas row), hv1 (refinery 1's heavy pipe).
 # Plot o7b stands at map 19,-34 (nauvis.fk): (0,0) here is map 19,-34.
 std = Literal<file="oil7a/std.json"> @(0, 19)
-R = Machine<entity=oil-refinery, recipe=advanced-oil-processing> @(8, 13)
-H = ChemPlant<recipe=heavy-oil-cracking> @(4, 6)
-L = ChemPlant<recipe=light-oil-cracking> @(15, 6)
+R = Machine<entity=oil-refinery, recipe=advanced-oil-processing> @(10, 15)
+H = ChemPlant<recipe=heavy-oil-cracking> @(5, 7)
+L = ChemPlant<recipe=light-oil-cracking> @(16, 7)
 net crude items crude-oil: std.hdr -> R
 net water items water: std.wrow -> R, H, L
 net heavy items heavy-oil: R, std.hv1 -> H

@@ -193,8 +193,8 @@ class SplitRequesterTest(unittest.TestCase):
         m = model_of("""
 module KitSmelter size 18x8 {
   req = Chest<requester, item="iron-ore,coal", rate=1/s, request=15> @(0, 3)
-  f1  = Furnace<recipe=iron-plate> @(5, 0)
-  f2  = Furnace<recipe=iron-plate> @(8, 0)
+  f1  = Furnace<recipe=iron-plate> @(6, 1)
+  f2  = Furnace<recipe=iron-plate> @(9, 1)
   box = Chest<provider> @(16, 4)
   net f items iron-ore, coal split: req -> f1, f2
   net p: f1, f2 -> box

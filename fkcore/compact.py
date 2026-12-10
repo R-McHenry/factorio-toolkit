@@ -23,7 +23,7 @@ its place relative to the others, and each of the module's ports moves along its
 the belt end of its partner inside, so the frame's edge follows what it holds. It repeats while
 the frame shrinks by at least one per cent, every body fits and every net reaches its consumers,
 up to ``rounds`` times. The result writes back (``write``): the module's ``size WxH``, each
-port's ``@side pos``, each member's ``@(x, y)`` hint, nothing else.
+port's ``@(x, y, side)``, each member's ``@(x, y)`` hint, nothing else.
 
 **The world** above (``fk compact FILE --world``) is the territory placer's (``fkcore.territory``,
 ``fk layout FILE --all --write``): it re-tessellates the smaller frames round what is pinned.
@@ -461,7 +461,7 @@ def squeeze(c, cp=None):
 
 # -- writing it back ------------------------------------------------------------------------------
 _SIZE = re.compile(r"\bsize\s+\d+\s*x\s*\d+")
-_PORTPOS = re.compile(r"@([nesw])(\d+)")
+_PORTPOS = re.compile(r"@\(\s*-?\d+\s*,\s*-?\d+\s*,\s*([nesw][LR]?)\s*\)")
 
 
 def write(c, flat, cat, path):
@@ -489,7 +489,8 @@ def write(c, flat, cat, path):
         for j in range(mline + 1, end):
             if re.match(rf"\s*port\s+{re.escape(name)}\s*:", lines[j]):
                 code, hash_, comment = lines[j].partition("#")
-                code2 = _PORTPOS.sub(lambda mm: f"@{mm.group(1)}{k}", code, count=1)
+                cx, cy = {"n": (k, 0), "s": (k, h - 1), "w": (0, k), "e": (w - 1, k)}[side]
+                code2 = _PORTPOS.sub(lambda mm: f"@({cx}, {cy}, {mm.group(1)})", code, count=1)
                 if code2 != code:
                     lines[j] = code2 + hash_ + comment
                     changed += 1

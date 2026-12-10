@@ -9,26 +9,26 @@ kind Asm3N = Machine<entity=assembling-machine-3>
 # A copper furnace fed by a one-lane ore belt (the river's copper ore comes in on one lane).
 kind EFurnP2 = Machine<entity=electric-furnace, modules=productivity-module-2>
 module CuB size 10x3 {
-  port ore_in  : in  copper-ore @s3
-  port ore_out : out copper-ore @n3
-  port pl_in   : in  copper-plate @n9
-  port pl_out  : out copper-plate @s9
+  port ore_in  : in  copper-ore @(3, 2, s)
+  port ore_out : out copper-ore @(3, 0, n)
+  port pl_in   : in  copper-plate @(9, 0, n)
+  port pl_out  : out copper-plate @(9, 2, s)
   stack ore_in -> ore_out, pl_out -> pl_in
-  b = Beacon1 @(0, 0)
-  f = EFurnP2<recipe=copper-plate> @(5, 0)
+  b = Beacon1 @(1, 1)
+  f = EFurnP2<recipe=copper-plate> @(6, 1)
   net o: ore_in -> f, ore_out
   net p: pl_in, f -> pl_out
 }
 
 # Gears: iron plates up the west belt, gears back down the east one (one lane). ~8.7 gears/s.
 module GearB size 10x3 {
-  port fe_in  : in  iron-plate @s3
-  port fe_out : out iron-plate @n3
-  port g_in   : in  iron-gear-wheel @n9
-  port g_out  : out iron-gear-wheel @s9
+  port fe_in  : in  iron-plate @(3, 2, s)
+  port fe_out : out iron-plate @(3, 0, n)
+  port g_in   : in  iron-gear-wheel @(9, 0, n)
+  port g_out  : out iron-gear-wheel @(9, 2, s)
   stack fe_in -> fe_out, g_out -> g_in
-  b = Beacon1 @(0, 0)
-  m = Asm3P<recipe=iron-gear-wheel> @(5, 0)
+  b = Beacon1 @(1, 1)
+  m = Asm3P<recipe=iron-gear-wheel> @(6, 1)
   net f: fe_in -> m, fe_out
   net g: g_in, m -> g_out
 }
@@ -36,13 +36,13 @@ module GearB size 10x3 {
 # A science pack assembler: two ingredients on the two lanes of the west belt, the pack back down
 # the east belt. ~0.87 red packs/s, ~0.73 green packs/s a machine (prod2, 6 beacons).
 module SciB<recipe, a, b, pack> size 10x3 {
-  port in_in  : in  $a | $b @s3
-  port in_out : out $a | $b @n3
-  port p_in   : in  $pack @n9
-  port p_out  : out $pack @s9
+  port in_in  : in  $a | $b @(3, 2, s)
+  port in_out : out $a | $b @(3, 0, n)
+  port p_in   : in  $pack @(9, 0, n)
+  port p_out  : out $pack @(9, 2, s)
   stack in_in -> in_out, p_out -> p_in
-  bc = Beacon1 @(0, 0)
-  m = Asm3P<recipe=$recipe> @(5, 0)
+  bc = Beacon1 @(1, 1)
+  m = Asm3P<recipe=$recipe> @(6, 1)
   net na items $a: in_in -> m, in_out
   net nb items $b: in_in -> m, in_out
   lanes na | nb
@@ -52,13 +52,13 @@ module SciB<recipe, a, b, pack> size 10x3 {
 # Transport belts: iron | gear on the west belt, belts back down the east one. The recipe takes
 # no productivity: a plain assembler 3 (~14 belts/s a machine).
 module BeltB size 10x3 {
-  port in_in  : in  iron-plate | iron-gear-wheel @s3
-  port in_out : out iron-plate | iron-gear-wheel @n3
-  port p_in   : in  transport-belt @n9
-  port p_out  : out transport-belt @s9
+  port in_in  : in  iron-plate | iron-gear-wheel @(3, 2, s)
+  port in_out : out iron-plate | iron-gear-wheel @(3, 0, n)
+  port p_in   : in  transport-belt @(9, 0, n)
+  port p_out  : out transport-belt @(9, 2, s)
   stack in_in -> in_out, p_out -> p_in
-  bc = Beacon1 @(0, 0)
-  m = Asm3N<recipe=transport-belt> @(5, 0)
+  bc = Beacon1 @(1, 1)
+  m = Asm3N<recipe=transport-belt> @(6, 1)
   net fe items iron-plate: in_in -> m, in_out
   net gw items iron-gear-wheel: in_in -> m, in_out
   lanes fe | gw
@@ -69,15 +69,15 @@ module BeltB size 10x3 {
 # (a long hand over it, as RedB does), inserters back down the east belt. ~7 inserters/s.
 # Beacon x 0..2, iron belt x 3, circuit|gear belt x 4, assembler x 6..8, out belt x 10.
 module InsB size 11x3 {
-  port fe_in  : in  iron-plate @s3
-  port fe_out : out iron-plate @n3
-  port cg_in  : in  electronic-circuit | iron-gear-wheel @s4
-  port cg_out : out electronic-circuit | iron-gear-wheel @n4
-  port p_in   : in  inserter @n10
-  port p_out  : out inserter @s10
+  port fe_in  : in  iron-plate @(3, 2, s)
+  port fe_out : out iron-plate @(3, 0, n)
+  port cg_in  : in  electronic-circuit | iron-gear-wheel @(4, 2, s)
+  port cg_out : out electronic-circuit | iron-gear-wheel @(4, 0, n)
+  port p_in   : in  inserter @(10, 0, n)
+  port p_out  : out inserter @(10, 2, s)
   stack fe_in -> fe_out, cg_in -> cg_out, p_out -> p_in
-  bc = Beacon1 @(0, 0)
-  m = Asm3N<recipe=inserter> @(6, 0)
+  bc = Beacon1 @(1, 1)
+  m = Asm3N<recipe=inserter> @(7, 1)
   net fe: fe_in -> m, fe_out
   net c items electronic-circuit: cg_in -> m, cg_out
   net g items iron-gear-wheel:    cg_in -> m, cg_out

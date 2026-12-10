@@ -5,8 +5,8 @@
 # Expect: `iron-plate 450.00` a minute at full speed; at this plot the power cover has no spot for
 # five drills (`NO_POWER smelter-array ore/m10: all 81 spots a medium-electric-pole could power it
 # from are taken ...`): a wider plot, or fewer drills.
-ore   = MinerRow<n=16, resource=iron-ore>     @(26, 7, rot 2)
-coal  = MinerRow<n=2, resource=coal>          @(33, 7, rot 2)
+ore   = MinerRow<n=16, resource=iron-ore>     @(25, 6, rot 2)
+coal  = MinerRow<n=2, resource=coal>          @(32, 6, rot 2)
 smelt = SmelterArray<n=24, recipe=iron-plate> @(6, 12)
 box1  = Chest<provider, limit=8>              @(4, 48)
 box2  = Chest<provider, limit=8>              @(8, 48)

@@ -1,7 +1,7 @@
 {
  "applied": [
-  "look lab --source world, area 305,415,353,449, tick 200000: ok 120/120 designed entities (notify all; watch plots keep, sanctioned mark 2h)",
-  "sense area 305,415,353,449 tick 200000: ok 120",
+  "look lab --source world, area 305,415,352,448, tick 200000: ok 120/120 designed entities (notify all; watch plots keep, sanctioned mark 2h)",
+  "sense area 305,415,352,448 tick 200000: ok 120",
   "render: design | live, x 305..352, y 415..448 (. a free tile): 0 tiles differ",
   "  415 ................................................ | ................................................",
   "  416 ................................................ | ................................................",
@@ -40,8 +40,8 @@
   "notify all: pushed 0 line(s) to game chat and out/inbox.txt"
  ],
  "foreign": [
-  "look lab --source world, area 305,415,353,449, tick 200000: ok 120/120 designed entities (notify all; watch plots keep, sanctioned mark 2h)",
-  "sense area 305,415,353,449 tick 200000: marked 2, ok 120",
+  "look lab --source world, area 305,415,352,448, tick 200000: ok 120/120 designed entities (notify all; watch plots keep, sanctioned mark 2h)",
+  "sense area 305,415,352,448 tick 200000: marked 2, ok 120",
   "  marked   transport-belt 307.5,430.5 lab:mark/Rory_618@200000: TEMP Rory_618, marked for 2h by Rory_618",
   "  marked   transport-belt 337.5,427.5 lab:mark/unknown@200000: kept in the plot until its owner decides by unknown",
   "changes here:",
@@ -87,8 +87,8 @@
   "notify all: pushed 0 line(s) to game chat and out/inbox.txt"
  ],
  "undergrounds": [
-  "look lab --source world, area 305,415,353,449, tick 200000: ok 120/120 designed entities (notify all; watch plots keep, sanctioned mark 2h)",
-  "sense area 305,415,353,449 tick 200000: marked 5, ok 120",
+  "look lab --source world, area 305,415,352,448, tick 200000: ok 120/120 designed entities (notify all; watch plots keep, sanctioned mark 2h)",
+  "sense area 305,415,352,448 tick 200000: marked 5, ok 120",
   "  marked   underground-belt 306.5,447.5 lab:mark/unknown@200000: TEMP unknown, marked for 2h by unknown",
   "  marked   underground-belt 310.5,447.5 lab:mark/unknown@200000: TEMP unknown, marked for 2h by unknown",
   "  marked   underground-belt 316.5,446.5 lab:mark/unknown@200000: TEMP unknown, marked for 2h by unknown",
@@ -141,8 +141,8 @@
   "notify all: pushed 0 line(s) to game chat and out/inbox.txt"
  ],
  "ghost-and-turned": [
-  "look lab --source world, area 305,415,353,449, tick 200000: ok 120/120 designed entities (notify all; watch plots keep, sanctioned mark 2h)",
-  "sense area 305,415,353,449 tick 200000: marked 2, ok 120",
+  "look lab --source world, area 305,415,352,448, tick 200000: ok 120/120 designed entities (notify all; watch plots keep, sanctioned mark 2h)",
+  "sense area 305,415,352,448 tick 200000: marked 2, ok 120",
   "  marked   transport-belt 307.5,430.5 lab:mark/unknown@200000: TEMP unknown, marked for 2h by unknown",
   "  marked   transport-belt 308.5,430.5 lab:mark/unknown@200000: TEMP unknown, marked for 2h by unknown",
   "changes here:",

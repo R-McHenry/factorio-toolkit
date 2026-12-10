@@ -4,8 +4,8 @@ r"""fkcore.footprint: the footprint, one tile mask a player can see, make and ro
 A **footprint** is a set of surface tiles: where something is, or where something may go. In
 memory it is a :class:`fkcore.frame.Frame` (run-length rows, immutable, with ``|``, ``&``, ``-``,
 ``grow``, ``shrink``, ``complement``). Its coordinates are surface tiles, the ones ``fk look`` and
-``--area`` use: a tile is (floor x, floor y), y grows south, a box is ``X0,Y0,X1,Y1`` with X1 and
-Y1 exclusive. A consumer that works in a factory frame (the route step) maps the tiles with
+``--area`` use: a tile is (floor x, floor y), y grows south, a box is ``X0,Y0,X1,Y1``, its first
+and last cells. A consumer that works in a factory frame (the route step) maps the tiles with
 ``terrain.to_frame``, as it does the terrain.
 
 **The file** (``NAME.fp.json``, saved under the game folder's ``footprints\``)::
@@ -17,7 +17,7 @@ Y1 exclusive. A consumer that works in a factory frame (the route step) maps the
 
 ``runs`` is the truth; ``art`` is written beside it when the box is at most :data:`ART_MAX`
 tiles each way, so a plain read shows the shape. The reader takes any one of ``runs``, ``tiles``
-(``[[x, y]]``), ``boxes`` (``[[x0, y0, x1, y1]]``, unioned), ``shape`` (a polygon, the ``.fk``
+(``[[x, y]]``), ``boxes`` (``[[x0, y0, x1, y1]]``, first and last cells, unioned), ``shape`` (a polygon, the ``.fk``
 ``shape`` rule) or ``art`` with ``at: [x, y]``, so a hand-written footprint can be a few boxes or
 a drawing. ``made`` is the expression that made it (``fk fp NAME --remake`` evaluates it again).
 
@@ -36,6 +36,7 @@ import json
 import os
 import re
 
+from . import cells
 from .frame import Frame, ShapeError
 
 __all__ = ["FootprintError", "ATOMS", "ART_MAX", "Sources", "evaluate", "parse", "load",
@@ -96,7 +97,7 @@ def from_dict(d):
         if d.get("boxes") is not None:
             out = Frame({})
             for b in d["boxes"]:
-                out = out | Frame.from_box(*[int(v) for v in b])
+                out = out | Frame.from_box(*cells.area(",".join(str(v) for v in b)))
             return out
         if d.get("shape") is not None:
             return Frame.from_polygon([tuple(v) for v in d["shape"]])
@@ -431,10 +432,9 @@ def _atom(src, text):
         return f
     if kind == "box":
         try:
-            v = [int(float(p)) for p in arg.split(",")]
-            x0, y0, x1, y1 = v
+            x0, y0, x1, y1 = cells.area(arg)
         except ValueError:
-            raise FootprintError(f"box:{arg}: box:X0,Y0,X1,Y1") from None
+            raise FootprintError(f"box:{arg}: box:X0,Y0,X1,Y1, its first and last cells") from None
         return Frame.from_box(x0, y0, x1, y1)
     if kind == "tiles":
         try:
@@ -575,7 +575,7 @@ def summary(label, f):
     if not f:
         return f"fp {label}: empty"
     b = f.box
-    return (f"fp {label}: {f.area} tiles, box {b[0]},{b[1]},{b[2]},{b[3]} "
+    return (f"fp {label}: {f.area} tiles, box {cells.area_text(b)} "
             f"({b[2] - b[0]}x{b[3] - b[1]}), {pieces(f)} piece(s)")
 
 

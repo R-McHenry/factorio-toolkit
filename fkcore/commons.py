@@ -25,6 +25,7 @@ import re
 import sys
 import time
 
+from . import cells
 from . import link
 
 __all__ = ["CommonsError", "register", "status", "board", "unread", "say", "claims", "claim",
@@ -144,7 +145,7 @@ def claim_lines(got):
     for name in sorted(got):
         for plot, p in sorted(got[name].items()):
             a = p["area"]
-            out.append(f"claim {name}/{plot}: {a[0]},{a[1]},{a[2]},{a[3]} "
+            out.append(f"claim {name}/{plot}: {cells.area_text(a)} "
                        f"({a[2] - a[0]}x{a[3] - a[1]})" + (f"  {p['note']}" if p.get("note") else ""))
     return out or ["claims: none yet"]
 
@@ -190,9 +191,9 @@ def main(game, verb, rest):
             area = None
             if verb == "claim":
                 try:
-                    area = [int(float(v)) for v in rest[1].split(",")]
-                except ValueError:
-                    raise CommonsError(f"an area is X0,Y0,X1,Y1, got {rest[1]}") from None
+                    area = list(cells.area(rest[1]))
+                except ValueError as exc:
+                    raise CommonsError(str(exc)) from None
             claim(rest[0], area, " ".join(rest[2:]))
             print(f"{verb}: {rest[0]}" + (f" {rest[1]}" if area else ""))
             if area and rest[0] == "main":

@@ -1,13 +1,12 @@
-"""3.0.1, origins not edges (Rory, 2026-11-08): ``@(x, y, rot r)`` puts an instance's own origin
-at (x, y) and turns about it, and a Literal's origin is its file's (0, 0). A turned module or a
-blueprint that grows keeps every piece where it was. ``fk migrate-origins`` rewrites a design
-written for the corner reading so it lays what it laid before."""
+"""``@(x, y, rot r)`` puts an instance's origin cell on (x, y) and turns about it, and a Literal's
+origin is its file's (0, 0). A turned module or a blueprint that grows keeps every piece where it
+was."""
 import json
 import os
 import tempfile
 import unittest
 
-from fkcore import expand, lang, origins
+from fkcore import expand, lang
 from fkcore.catalog import Catalog
 from fkcore.elaborate import elaborate, elaborate_file
 
@@ -16,7 +15,7 @@ CAT = Catalog.load()
 GEARS = """
 module Gears size %dx10 {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
-  a = Assembler<recipe=iron-gear-wheel> @(8, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
 }
 """
@@ -41,8 +40,8 @@ class OriginsTest(unittest.TestCase):
         for rot in range(4):
             got = laid(GEARS % 20 + f"ga = Gears @(40, 40, rot {rot})\n")
             for key, (x, y) in local.items():
-                tx, ty = turned(x, y, rot)
-                self.assertEqual(got[key], (40 + tx, 40 + ty), (rot, key))
+                tx, ty = turned(x - 0.5, y - 0.5, rot)          # about the middle of its cell
+                self.assertEqual(got[key], (40.5 + tx, 40.5 + ty), (rot, key))
 
     def test_a_turned_module_that_grows_keeps_its_pieces(self):
         for rot in range(4):
@@ -53,20 +52,14 @@ class OriginsTest(unittest.TestCase):
     def test_nested_turns_compose_about_each_origin(self):
         text = GEARS % 20 + """
 module Pair size 40x30 {
-  g = Gears @(5, 0, rot 1)
+  g = Gears @(4, 0, rot 1)
 }
-p = Pair @(100, 100, rot 2)
+p = Pair @(99, 99, rot 2)
 """
         got = laid(text)
         x, y = turned(1.5, 1.5, 1)
         x, y = turned(x + 5, y, 2)
         self.assertEqual(got["p/g/c/c0"], (100 + x, 100 + y))
-
-    def test_corner_and_origin_hints_are_inverse(self):
-        for frame in ((0, 0, 20, 10), (-3, -2, 7, 5)):
-            for rot in range(4):
-                h = (11, -4, rot)
-                self.assertEqual(expand.origin_hint(expand.corner_hint(h, frame), frame), h)
 
     def test_a_literal_is_placed_by_its_files_origin(self):
         with tempfile.TemporaryDirectory() as d:
@@ -90,28 +83,6 @@ p = Pair @(100, 100, rot 2)
             lay = expand.expand_factory(flat, CAT)[0]
             got = sorted((e.x, e.y) for e in lay.entities.values())
             self.assertEqual(got, [(101.5, 103.5), (105.5, 103.5), (108.5, 103.5)])
-
-    def test_migrate_keeps_what_a_corner_design_laid(self):
-        text = GEARS % 20 + """
-module Pair size 40x30 {
-  g = Gears @(5, 0, rot 1)
-  h = Gears @(5, 12)
-}
-p = Pair @(100, 100, rot 2)
-q = Gears @(0, 50, rot 3)
-"""
-        with tempfile.TemporaryDirectory() as d:
-            path = os.path.join(d, "main.fk")
-            with open(path, "w", newline="\n") as fh:
-                fh.write(text)
-            expand.ORIGIN_HINTS = False
-            try:
-                before = laid(text)
-            finally:
-                expand.ORIGIN_HINTS = True
-            texts, _notes = origins.migrate(path, CAT)
-            self.assertEqual(list(texts), [os.path.abspath(path)])
-            self.assertEqual(laid(texts[os.path.abspath(path)]), before)
 
 
 if __name__ == "__main__":

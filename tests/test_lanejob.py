@@ -136,9 +136,9 @@ class BuildTest(unittest.TestCase):
         self.assertIsNotNone(route._options_part(CAT, "x|y", "m", "in", cu, ctx=ctx))
 
     def test_a_machine_driving_one_net_of_a_pair_is_a_put(self):
-        _flat, _lay, ctx, js = jobs_of(SMELT.replace("MinerRow<n=2, resource=iron-ore>   @(17, 7, rot 2)",
+        _flat, _lay, ctx, js = jobs_of(SMELT.replace("MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)",
                                                      "Chest<requester, item=iron-ore, rate=2/s> @(18, 0)")
-                                       .replace("MinerRow<n=1, resource=coal>       @(27, 4, rot 2)",
+                                       .replace("MinerRow<n=1, resource=coal>       @(26, 3, rot 2)",
                                                 "Chest<requester, item=coal, rate=0.5/s> @(18, 2)"))
         ctx.need = {("ore_", "ore/c0", "out"): 2.0, ("fuel", "coal/c0", "out"): 0.5}
         lj = lanejob.build(CAT, js["ore_|fuel"], ctx)[0].job
@@ -267,9 +267,9 @@ class RouteTest(unittest.TestCase):
     """Each kind through ``route_layout``: laid by the lane job, written as before."""
 
     def test_a_pair(self):
-        _flat, r = routed(SMELT.replace("MinerRow<n=2, resource=iron-ore>   @(17, 7, rot 2)",
+        _flat, r = routed(SMELT.replace("MinerRow<n=2, resource=iron-ore>   @(16, 6, rot 2)",
                                         "Chest<requester, item=iron-ore, rate=2/s> @(17, 7)")
-                          .replace("MinerRow<n=1, resource=coal>       @(27, 4, rot 2)",
+                          .replace("MinerRow<n=1, resource=coal>       @(26, 3, rot 2)",
                                    "Chest<requester, item=coal, rate=0.5/s> @(27, 4)"))
         self.assertEqual(r.failed, {})
         text = line(r, "ore_|fuel")

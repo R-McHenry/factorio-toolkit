@@ -7,12 +7,12 @@ import FurnB, GreenB, RedB, Plas2, Asm3, EFurn, Chem, Beacon from "pucells.fk"
 import EFB from "megacells.fk"
 
 module EFChain size 102x52 {
-  port fe_in    : in  iron-ore | iron-ore     @s3
-  port stone_in : in  stone | stone           @s33
-  port cu_in    : in  copper-ore | copper-ore @s43
-  port gas_in   : in  petroleum-gas           @s83
-  port coal_in  : in  coal                    @s89
-  port ef       : out electric-furnace        @n101
+  port fe_in    : in  iron-ore | iron-ore     @(3, 51, s)
+  port stone_in : in  stone | stone           @(33, 51, s)
+  port cu_in    : in  copper-ore | copper-ore @(43, 51, s)
+  port gas_in   : in  petroleum-gas           @(83, 51, s)
+  port coal_in  : in  coal                    @(89, 51, s)
+  port ef       : out electric-furnace        @(101, 0, n)
 
   fes = Stack<cell=FurnB, n=9, plate=iron-plate, ore=iron-ore>     @(0, 31)
   sa  = Stack<cell=FurnB, n=6, plate=steel-plate, ore=iron-plate>  @(10, 31)
@@ -42,4 +42,3 @@ module EFChain size 102x52 {
   net brick: br.pl_out -> efb.sb_in
   net out items electric-furnace: efb.f_out -> ef
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

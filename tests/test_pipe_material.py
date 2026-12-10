@@ -11,7 +11,7 @@ from fkcore import pack as packmod
 from fkcore.catalog import Catalog
 
 LIQ = """module Liq size 30x12 {
-  p  = OffshorePump @(0, 6, rot 3)
+  p  = OffshorePump @(0, 5, rot 3)
   l  = Machine<entity=angels-liquifier, recipe=angels-water-mineralized> @(22, 5, rot 1)
   net w: p -> l
 }

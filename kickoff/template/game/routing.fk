@@ -43,25 +43,25 @@
 
 # One belt, three tiles long: the net passes here.
 module Waypoint<item> size 1x3 {
-  port i : inout $item @n0
-  port o : inout $item @s0
+  port i : inout $item @(0, 0, n)
+  port o : inout $item @(0, 2, s)
   net p: i -> o
 }
 
 # Two belts into one, by a splitter. A splitter keeps lanes: each item leaves on the lane it came
 # in on, so this does not put a and b on lanes of their own (`lanes`, in LANGUAGE.md, does).
 module Merge<a, b> size 2x3 {
-  port a : in  $a @n0
-  port b : in  $b @n1
-  port o : out $a | $b @s0
+  port a : in  $a @(0, 0, n)
+  port b : in  $b @(1, 0, n)
+  port o : out $a | $b @(0, 2, s)
   net p: a, b -> o
 }
 
 # One belt into two, by a splitter.
 module Split<item> size 2x3 {
-  port i : inout $item @n0
-  port a : inout $item @s0
-  port b : inout $item @s1
+  port i : inout $item @(0, 0, n)
+  port a : inout $item @(0, 2, s)
+  port b : inout $item @(1, 2, s)
   net p: i -> a, b
 }
 
@@ -69,10 +69,9 @@ module Split<item> size 2x3 {
 # A long pipe loses throughput; a pump starts a new run, so the route step's pipe-length check
 # names where one helps. (Pump<fluid=...> is the one pump on its own, for nets written by hand.)
 module InlinePump<fluid> size 1x2 {
-  port i : inout $fluid @n0
-  port o : inout $fluid @s0
-  pm = Pump<fluid=$fluid> @(1, 2, rot 2)
+  port i : inout $fluid @(0, 0, n)
+  port o : inout $fluid @(0, 1, s)
+  pm = Pump<fluid=$fluid> @(0, 0, rot 2)
   net a: i -> pm
   net b: pm -> o
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

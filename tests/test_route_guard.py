@@ -277,9 +277,9 @@ class FeedGuardTest(GuardCase):
         # three cells into a row just below them: the old tree split at its turning root and
         # laid the merge beside the turn, fed from its side (unrouted)
         flat, r, rep = self.route("""
-            g1  = Assembler<recipe=iron-gear-wheel> @(2, 2)
-            g2  = Assembler<recipe=iron-gear-wheel> @(10, 2)
-            g3  = Assembler<recipe=iron-gear-wheel> @(18, 2)
+            g1  = Assembler<recipe=iron-gear-wheel> @(3, 3)
+            g2  = Assembler<recipe=iron-gear-wheel> @(11, 3)
+            g3  = Assembler<recipe=iron-gear-wheel> @(19, 3)
             red = AsmRow<n=1, recipe=automation-science-pack> @(10, 8)
             wall = Literal @(0, 0)
             net gear: g1, g2, g3 -> red

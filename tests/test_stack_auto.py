@@ -18,7 +18,7 @@ ore = Chest<requester, item=iron-ore, rate=5/s> @(10, 2)
 col = Stack<cell=FurnaceCell, n=auto {bounds}> @(10, 8)
 {tail}
 """
-INTO_GEARS = """gears = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2> @(30, 70)
+INTO_GEARS = """gears = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2> @(31, 71)
 box = Chest<provider> @(40, 80)
 net o: ore -> col.ore_in
 net p: col.pl_out -> gears

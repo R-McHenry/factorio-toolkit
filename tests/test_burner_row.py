@@ -50,9 +50,9 @@ class BurnerRowTest(unittest.TestCase):
 
 LABS = """
 sci = Chest<requester, item="automation-science-pack,logistic-science-pack", rate=0.5/s> @(5, 5)
-l1  = Lab @(1, 4)
-l2  = Lab @(7, 4)
-l3  = Lab @(4, 7)
+l1  = Lab @(2, 5)
+l2  = Lab @(8, 5)
+l3  = Lab @(5, 8)
 net sci: sci -> l1, l2, l3
 """
 
@@ -81,8 +81,8 @@ class LabsFromAChestTest(unittest.TestCase):
     def test_the_route_step_clears_clog_for_one_inserter_and_keeps_it_for_a_belt(self):
         d = tempfile.mkdtemp(prefix="fkhand-")
         self.addCleanup(shutil.rmtree, d, True)
-        far = LABS.replace("@(1, 4)", "@(1, 20)").replace("@(7, 4)", "@(7, 20)").replace(
-            "@(4, 7)", "@(13, 20)")
+        far = LABS.replace("@(2, 5)", "@(2, 21)").replace("@(8, 5)", "@(8, 21)").replace(
+            "@(5, 8)", "@(14, 21)")
         script = os.path.join(d, "nauvis.build.fkb")
         files = {"nauvis.surface": "surface nauvis\nterrain none\n"
                                    "place t = t plot 0,0 30x30\n",
@@ -107,8 +107,8 @@ class LabsFromAChestTest(unittest.TestCase):
 
     def test_a_products_belt_into_one_chest_can_clog(self):
         src = """
-            a   = Assembler<recipe=pipe>             @(0, 0)
-            b   = Assembler<recipe=iron-gear-wheel>  @(4, 0)
+            a   = Assembler<recipe=pipe>             @(1, 1)
+            b   = Assembler<recipe=iron-gear-wheel>  @(5, 1)
             fe  = Chest<requester, item=iron-plate, rate=2/s> @(3, 5)
             box = Chest<provider, limit=16>          @(12, 2)
             net fe: fe -> a, b
@@ -122,8 +122,8 @@ class LabsFromAChestTest(unittest.TestCase):
 
     def test_a_mixed_belt_into_labs_still_can_clog(self):
         flat, _lay = self.build("""
-            red   = Assembler<recipe=automation-science-pack> @(0, 0)
-            green = Assembler<recipe=logistic-science-pack>   @(0, 6)
+            red   = Assembler<recipe=automation-science-pack> @(1, 1)
+            green = Assembler<recipe=logistic-science-pack>   @(1, 7)
             labs  = LabRow<n=2>                               @(10, 0)
             net sci: red, green -> labs
         """)

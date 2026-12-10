@@ -40,8 +40,8 @@ class BeaconsTurnedTest(unittest.TestCase):
 kind Asm3   = Machine<entity=assembling-machine-3, modules=productivity-module-2>
 kind Beacon = Entity<name=beacon, modules=speed-module-2>
 module Cell {
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=processing-unit> @(5, 0)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=processing-unit> @(6, 1)
 }
 c = Cell @(20, 20, rot ROT)
 """
@@ -57,7 +57,7 @@ class CombinatorTurnedTest(unittest.TestCase):
     SRC = """
 module Latch {
   k = Constant<signals="signal-A=1"> @(0, 0)
-  d = Decider<if="A < 20", out="S=1"> @(2, 0)
+  d = Decider<if="A < 20", out="S=1"> @(2, 1)
 }
 m = Latch @(10, 10, rot ROT)
 """

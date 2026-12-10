@@ -35,16 +35,16 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('chem
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `Bay_blubay` in this entry's copy of `bay_blubay.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port out_a : out chemical-science-pack @s177 rate=3.1985/s
-port out_b : out chemical-science-pack @s82 rate=3.1985/s
-port s0n : in coal @w4 rate=2.6443/s
-port s0s : in coal @w68 rate=2.6443/s
-port s1n : in copper-ore @w6 rate=9.9292/s
-port s1s : in copper-ore @w70 rate=9.9292/s
-port s2n : in iron-ore @w8 rate=19.4954/s
-port s2s : in iron-ore @w72 rate=19.4954/s
-port f_gas_in : in petroleum-gas @e96 rate=105.772/s
-port h_sulfur : in sulfur @e84 rate=2.5794/s
+port out_a : out chemical-science-pack @(177, 127, s) rate=3.1985/s
+port out_b : out chemical-science-pack @(82, 127, s) rate=3.1985/s
+port s0n : in coal @(0, 4, w) rate=2.6443/s
+port s0s : in coal @(0, 68, w) rate=2.6443/s
+port s1n : in copper-ore @(0, 6, w) rate=9.9292/s
+port s1s : in copper-ore @(0, 70, w) rate=9.9292/s
+port s2n : in iron-ore @(0, 8, w) rate=19.4954/s
+port s2s : in iron-ore @(0, 72, w) rate=19.4954/s
+port f_gas_in : in petroleum-gas @(179, 96, e) rate=105.772/s
+port h_sulfur : in sulfur @(179, 84, e) rate=2.5794/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

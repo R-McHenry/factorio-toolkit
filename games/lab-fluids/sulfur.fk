@@ -4,7 +4,7 @@
 # is an infinity pipe (the lab's free materials). The sulfur has no net yet (UNCONSUMED).
 pump = OffshorePump<rate=1200/s>      @(14, 0)
 gas  = InfinityPipe<fluid=petroleum-gas, rate=30/s> @(2, 4)
-chem = ChemPlant<recipe=sulfur>       @(8, 8)
+chem = ChemPlant<recipe=sulfur>       @(9, 9)
 
 net water: pump -> chem
 net gas:   gas -> chem

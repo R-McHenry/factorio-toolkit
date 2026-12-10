@@ -77,7 +77,7 @@ class LiteralPortsTest(unittest.TestCase):
         self.write({"entities": BELTS, "ports": {"in": {"carrier": 0, "side": "w"}}})
         flat, lay, r, rep = self.build(
             'src = Chest<requester, item=iron-plate, rate=1/s> @(0, 0)\n'
-            'lit = Literal<file="lit.json"> @(6, 4, rot 1)\n'
+            'lit = Literal<file="lit.json"> @(5, 4, rot 1)\n'
             "net i: src -> lit.in\n")
         (goal, h), = route.jobs(flat, lay, CAT)["i"].goals
         self.assertEqual(h, 2)                     # west turned once is north: the net flows south
@@ -102,9 +102,9 @@ class LiteralPortsTest(unittest.TestCase):
         self.write({"entities": REFINERY, "ports": REFINERY_PORTS})
         flat, _lay, r, rep = self.build("""
 ref = Literal<file="lit.json"> @(20, 20)
-c1 = Machine<entity=chemical-plant, recipe=heavy-oil-cracking> @(8, 4)
-c2 = Machine<entity=chemical-plant, recipe=light-oil-cracking> @(20, 4)
-c3 = Machine<entity=chemical-plant, recipe=plastic-bar> @(32, 4)
+c1 = Machine<entity=chemical-plant, recipe=heavy-oil-cracking> @(9, 5)
+c2 = Machine<entity=chemical-plant, recipe=light-oil-cracking> @(21, 5)
+c3 = Machine<entity=chemical-plant, recipe=plastic-bar> @(33, 5)
 net heavy items heavy-oil: ref.heavy -> c1
 net light items light-oil: ref.light -> c2
 net gas items petroleum-gas: ref.gas -> c3
@@ -121,15 +121,15 @@ net gas items petroleum-gas: ref.gas -> c3
         self.write({"entities": REFINERY, "ports": REFINERY_PORTS})
         flat, _lay, r, rep = self.build("""
 module Refinery size 9x9 {
-  port heavy_out : out heavy-oil @n0
-  port gas_out   : out petroleum-gas @n8
+  port heavy_out : out heavy-oil @(0, 0, n)
+  port gas_out   : out petroleum-gas @(8, 0, n)
   ref = Literal<file="lit.json"> @(2, 3)
   net h items heavy-oil: ref.heavy -> heavy_out
   net g items petroleum-gas: ref.gas -> gas_out
 }
 plant = Refinery @(20, 20)
-c1 = Machine<entity=chemical-plant, recipe=heavy-oil-cracking> @(8, 4)
-c3 = Machine<entity=chemical-plant, recipe=plastic-bar> @(32, 4)
+c1 = Machine<entity=chemical-plant, recipe=heavy-oil-cracking> @(9, 5)
+c3 = Machine<entity=chemical-plant, recipe=plastic-bar> @(33, 5)
 net heavy: plant.heavy_out -> c1
 net gas: plant.gas_out -> c3
 """)
@@ -165,7 +165,7 @@ net gas: plant.gas_out -> c3
                                             for e in REFINERY], CAT)})
         _flat, _lay, r, rep = self.build(
             'ref = Literal<file="lit.json"> @(20, 20)\n'
-            "c3 = Machine<entity=chemical-plant, recipe=plastic-bar> @(32, 4)\n"
+            "c3 = Machine<entity=chemical-plant, recipe=plastic-bar> @(33, 5)\n"
             "net gas items petroleum-gas: ref.n3 -> c3\n")
         self.assertEqual((r.failed, rep.nets["gas"].status, rep.leaks), ({}, "connected", []))
 
@@ -210,7 +210,7 @@ net gas: plant.gas_out -> c3
         self.write({"entities": REFINERY, "ports": REFINERY_PORTS})
         path = os.path.join(self.dir, "main.fk")
         f = lang.parse('ref = Literal<file="lit.json"> @(20, 20)\n'
-                       "c1 = Machine<entity=chemical-plant, recipe=heavy-oil-cracking> @(8, 4)\n"
+                       "c1 = Machine<entity=chemical-plant, recipe=heavy-oil-cracking> @(9, 5)\n"
                        "net heavy items heavy-oil: ref.gas -> c1\n", path)
         flat = elaborate(f, dict(f.modules), CAT)
         self.assertIn(("cannot-carry", "driver ref.gas makes no heavy-oil"),

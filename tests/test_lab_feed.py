@@ -13,19 +13,19 @@ from fkcore import alone, flow, standin
 
 MODS = """
 module PairT size 8x6 {
-  port pin  : in iron-plate | copper-cable @w2
-  port cout : out electronic-circuit @e2
-  a = Assembler<recipe=electronic-circuit> @(3, 1)
+  port pin  : in iron-plate | copper-cable @(0, 2, w)
+  port cout : out electronic-circuit @(7, 2, e)
+  a = Assembler<recipe=electronic-circuit> @(4, 2)
   net p: pin -> a
   net c: a -> cout
 }
 """
 FLUID = """
 module PlasT size 12x10 {
-  port gas_in : in petroleum-gas @w4
-  port c_in   : in coal @n2
-  port p_out  : out plastic-bar @e4
-  plas = ChemPlant<recipe=plastic-bar> @(5, 3)
+  port gas_in : in petroleum-gas @(0, 4, w)
+  port c_in   : in coal @(2, 0, n)
+  port p_out  : out plastic-bar @(11, 4, e)
+  plas = ChemPlant<recipe=plastic-bar> @(6, 4)
   net g: gas_in -> plas
   net c: c_in -> plas
   net p: plas -> p_out

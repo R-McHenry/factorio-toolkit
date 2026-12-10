@@ -196,6 +196,7 @@ import re
 import sys
 import time
 
+from . import cells as cellsmod
 from . import compose, expand, fkp, flow, plan, rates
 from . import size as sizemod
 from . import surface as surfacemod
@@ -230,10 +231,10 @@ def _flat(path, layout=None):
 def _area(text):
     if not text:
         return None
-    parts = [int(v) for v in text.split(",")]
-    if len(parts) != 4 or parts[2] <= parts[0] or parts[3] <= parts[1]:
-        raise SystemExit(f"error: an area is X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, got {text}")
-    return tuple(parts)
+    try:
+        return cellsmod.area(text)
+    except ValueError as exc:
+        raise SystemExit(f"error: {exc}") from None
 
 
 def _game_link(what):
@@ -895,7 +896,7 @@ def _fp(a, cat):
             stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", name or a.save or exprs[0])[:60].strip("_")
             path = a.image or os.path.join(a.game, "out", f"fp-{stem or 'footprint'}.png")
             got, px = fpmod.render_png(path, layers, box, design=design, terrain=terrain,
-                                       title=f"fk fp {box[0]},{box[1]},{box[2]},{box[3]}")
+                                       title=f"fk fp {cellsmod.area_text(box)}")
             out.append(f"image: {got} ({px} px a tile)")
         if a.save:
             if len(layers) > 1:
@@ -1028,7 +1029,7 @@ def _sense(a, cat):
     sf, surface_lay, lay_path, s = _composed(a.game, cat)
     with open(a.capture, encoding="utf-8") as fh:
         live = scene.from_capture(json.load(fh))
-    area = [int(v) for v in a.area.split(",")]
+    area = list(_area(a.area))
     rep = sense.sense(s, live, cat, area, sf, own=own.load(a.game, sf.name))
     print("\n".join(rep.lines()))
     if a.write_marks and rep.marks:
@@ -1072,68 +1073,6 @@ def _talk(a):
         print("\n".join(lines) if lines else ("chat: nothing unanswered" if a.cmd == "chat" else ""),
               end="\n" if lines or a.cmd == "chat" else "")
     return 0
-
-
-def _migrate_origins(a, cat):
-    """``fk migrate-origins FILE [--write]`` (3.0.1): see ``fkcore.origins``."""
-    from . import origins
-    fkp_path = os.path.splitext(a.file)[0] + ".fkp"
-    layout = fkp.load(fkp_path) if os.path.exists(fkp_path) else None
-    try:
-        texts, notes = origins.migrate(a.file, cat, layout)
-    except Exception as exc:                 # noqa: BLE001 - say why, change nothing
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    for note in notes:
-        print(f"  {note}")
-    for path, text in sorted(texts.items()):
-        if a.write:
-            with open(path, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(text)
-        print(f"  {'wrote' if a.write else 'would write'} {path}")
-    if not texts:
-        print("  no turned hint changes: nothing to write")
-    elif not a.write:
-        print("  (--write writes them)")
-    return 0
-
-
-def _migrate_frames(a, cat):
-    """``fk migrate-frames FILE|FOLDER ... [--write]`` (5.1): see ``fkcore.migrate_frames``. A
-    folder is every ``.fk`` in it, read together."""
-    from . import migrate_frames
-    roots = []
-    for f in a.files:
-        if os.path.isdir(f):
-            roots += sorted(os.path.join(f, n) for n in os.listdir(f)
-                            if n.endswith(".fk") and not n.startswith("_"))
-        else:
-            roots.append(f)
-    layouts = {}
-    for r in roots:
-        fkp_path = os.path.splitext(r)[0] + ".fkp"
-        if os.path.exists(fkp_path):
-            try:
-                layouts[r] = fkp.load(fkp_path)
-            except Exception:                # noqa: BLE001 - a .fkp of another level
-                pass
-    try:
-        texts, notes = migrate_frames.migrate(roots, cat, layouts)
-    except Exception as exc:                 # noqa: BLE001 - say why, change nothing
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    for note in notes:
-        print(f"  {note}")
-    for path, text in sorted(texts.items()):
-        if a.write:
-            with open(path, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(text)
-        print(f"  {'wrote' if a.write else 'would write'} {path}")
-    if not texts:
-        print("  nothing the 5.1 readings move: nothing to write")
-    elif not a.write:
-        print("  (--write writes them)")
-    return 1 if any(n.startswith("check: MOVED") for n in notes) else 0
 
 
 def _migrate_surface(a):
@@ -1342,11 +1281,10 @@ def _inspect(a, cat):
             raise SystemExit(f"error: inspect: {text} is no X0,Y0,X1,Y1 or X,Y")
         if len(v) == 2:
             area = (v[0] - 0.49, v[1] - 0.49, v[0] + 0.49, v[1] + 0.49)
-        elif len(v) == 4 and v[2] > v[0] and v[3] > v[1]:
-            area = tuple(v)
+        elif len(v) == 4:
+            area = tuple(float(c) for c in _area(text))
         else:
-            raise SystemExit(f"error: inspect: an area is X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, "
-                             f"or X,Y; got {text}")
+            raise SystemExit(f"error: inspect: an area is {cellsmod.AREA}, or X,Y; got {text}")
     # exp10: the surface's own force (the lab's is lab); --surface lab read 0 of its 261 entities
     force, surface = _surface_force(a.game, a.surface)
     names = [n for n in a.name.split(",") if n]
@@ -1491,7 +1429,7 @@ def _capture_from(a, cat):
             text, n, left = handmod.dump_text(
                 got["bp"], got.get("at"), cat, anchor, ports=True,
                 head=(f"placement {rec.id}" if rec is not None else
-                      f"area {','.join(str(v) for v in area)}") + f" on {surface} (fk capture)")
+                      f"area {cellsmod.area_text(area)}") + f" on {surface} (fk capture)")
             os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
             code = _hand_out(text, n, left, dest)
             print(f"  in a module whose frame is the world's: {stem} = Literal<file=\"{rel}\"> "
@@ -1502,7 +1440,7 @@ def _capture_from(a, cat):
         print(f"error: capture: {exc}", file=sys.stderr)
         return 2
     data["from"] = (f"placement {rec.id} on {surface}" if rec is not None
-                    else f"area {','.join(str(v) for v in area)} on {surface}")
+                    else f"area {cellsmod.area_text(area)} on {surface}")
     data["surface"] = surface
     capture.write(dest, data)
     names = got.get("names") or {}
@@ -1670,7 +1608,7 @@ def _hand_dump(a, cat, game, area, to=None):
         return 2
     text, n, left = handmod.dump_text(
         got["bp"], got.get("at"), cat, origin, centre=not getattr(a, "corner", False),
-        ports=True, head=f"{surface} {','.join(str(v) for v in area)} as it stands (fk hand dump)")
+        ports=True, head=f"{surface} {cellsmod.area_text(area)} as it stands (fk hand dump)")
     return _hand_out(text, n, left, to)
 
 
@@ -1927,7 +1865,7 @@ def _measure(a, cat):
         return 2
     sf, _surface_lay, _lay_path, s = _composed(a.game, cat)
     flats, models = _flats_and_models(a.game, sf, cat)
-    area = tuple(int(v) for v in a.area.split(","))
+    area = _area(a.area)
     with r:
         got = measure.measure(r, s, cat, area, flats, models, a.seconds)
     print("\n".join(got.lines()))
@@ -1974,11 +1912,9 @@ def _clear(a):
     from . import alone
     surface = a.surface or alone.LAB
     try:
-        area = tuple(int(float(v)) for v in a.area.split(","))
-        if len(area) != 4 or area[0] >= area[2] or area[1] >= area[3]:
-            raise ValueError(area)
+        area = cellsmod.area(a.area)
     except ValueError:
-        print(f"clear AREA: X0,Y0,X1,Y1 in map tiles (x0 < x1, y0 < y1), got {a.area!r}")
+        print(f"clear AREA: {cellsmod.AREA}, in map tiles; got {a.area!r}")
         return 2
     free = surface == alone.LAB
     path = os.path.join(os.path.abspath(a.game), f"{surface}.surface")
@@ -1994,7 +1930,7 @@ def _clear(a):
         return 2
     with r:
         got = r.lua(alone.lua_clear(surface, area)).strip()
-    print(f"clear {surface} area {','.join(str(v) for v in area)}: {got} entities destroyed "
+    print(f"clear {surface} area {cellsmod.area_text(area)}: {got} entities destroyed "
           "(characters and resources kept)")
     return 0
 
@@ -2523,7 +2459,7 @@ def _adopt_edits(a, cat):
                              "the net")
             else:
                 lines.append(f"    {v.name} at {where} ({who}): needs a Literal patch: fk capture "
-                             f"--from {','.join(str(int(c)) for c in area)} --into captured/patch.json, "
+                             f"--from {cellsmod.area_text(area)} --into captured/patch.json, "
                              "then Literal<file=\"captured/patch.json\"> @(x, y) in the module")
         if a.write:
             done = adopt.write_proposals(a.game, props)
@@ -2596,9 +2532,10 @@ def _read_terrain(a):
         print("read-terrain: skipped, FK_LINK is not on (FK_LINK=on uses the game link)",
               file=sys.stderr)
         return 2
-    area = tuple(int(v) for v in a.area.split(","))
-    if len(area) != 4 or area[2] <= area[0] or area[3] <= area[1]:
-        print(f"error: --area X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, got {a.area}", file=sys.stderr)
+    try:
+        area = cellsmod.area(a.area)
+    except ValueError as exc:
+        print(f"error: --area: {exc}", file=sys.stderr)
         return 2
     owned, force, grid_at = None, "player", None
     if a.entities:
@@ -2643,7 +2580,7 @@ def _read_terrain(a):
             had, note = None, f"the old file is of surface {had.surface}: replaced"
         if had is not None:
             got = terrain.combine(had, got)
-            note = f"merged into the old {','.join(str(v) for v in had.area)}"
+            note = f"merged into the old {cellsmod.area_text(had.area)}"
     terrain.save(got, path)
     print("\n".join(terrain.summary(got, a.name)))
     if note:
@@ -2969,18 +2906,6 @@ def main(argv=None):
     ms.add_argument("game")
     ms.add_argument("--mode-only", dest="mode_only", action="store_true",
                     help="only write an old `mode` line as the surface's properties")
-    mo = sub.add_parser("migrate-origins", description="rewrite a design's turned "
-                        "@(x, y, rot r) hints from the turned frame's corner to the instance's "
-                        "origin, so it lays what it laid before (fkcore.origins)")
-    mo.add_argument("file", help="the factory's .fk (its imports are rewritten too)")
-    mo.add_argument("--write", action="store_true", help="write the files (default: show)")
-    mf = sub.add_parser("migrate-frames", description="5.1: rewrite what the 5.1 readings move "
-                        "(single machines turned about their origin, Stacks growing north or west "
-                        "from their origin, a Bus's port letters its own) so the design lays what "
-                        "it laid before, and check that it does (fkcore.migrate_frames)")
-    mf.add_argument("files", nargs="+", help="the factory's .fk (its imports are rewritten too), "
-                    "several, or a folder (every .fk in it, read together: run it once)")
-    mf.add_argument("--write", action="store_true", help="write the files (default: show)")
     ly = sub.add_parser("layout", description="place the instances that have no @(x, y) hint by "
                         "routability (fkcore.layout): prints one source line per "
                         "instance placed and a routability report; --write puts the hints into the "
@@ -3658,10 +3583,6 @@ def main(argv=None):
         return _robots(a, cat)
     if a.cmd == "migrate-surface":
         return _migrate_surface(a)
-    if a.cmd == "migrate-origins":
-        return _migrate_origins(a, cat)
-    if a.cmd == "migrate-frames":
-        return _migrate_frames(a, cat)
     if a.cmd == "compact":
         from . import compact as compactmod
         return compactmod.main(a, cat)

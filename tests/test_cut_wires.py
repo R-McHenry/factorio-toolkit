@@ -34,8 +34,8 @@ class CutWireTest(unittest.TestCase):
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def lay(self, b_at):
-        src = ('a = Literal<file="cap.txt", box="0,0,3,3"> @(10, 10)\n'
-               f'b = Literal<file="cap.txt", box="3,0,8,3"> @{b_at}\n')
+        src = ('a = Literal<file="cap.txt", box="0,0,2,2"> @(10, 10)\n'
+               f'b = Literal<file="cap.txt", box="3,0,7,2"> @{b_at}\n')
         f = lang.parse(src, os.path.join(self.dir, "t.fk"))
         flat = elaborate(f, dict(f.modules), CAT)
         lay, _notes = expand.expand_factory(flat, CAT)

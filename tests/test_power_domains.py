@@ -21,10 +21,10 @@ SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nreport_rates\nplac
 PAIR = """
 power a: cover all
 power b: cover b1, b2
-a1 = Assembler<recipe=iron-gear-wheel> @(0, 1)
-a2 = Assembler<recipe=iron-gear-wheel> @(0, 6)
-b1 = Assembler<recipe=iron-gear-wheel> @(10, 1)
-b2 = Assembler<recipe=iron-gear-wheel> @(10, 6)
+a1 = Assembler<recipe=iron-gear-wheel> @(1, 2)
+a2 = Assembler<recipe=iron-gear-wheel> @(1, 7)
+b1 = Assembler<recipe=iron-gear-wheel> @(11, 2)
+b2 = Assembler<recipe=iron-gear-wheel> @(11, 7)
 """
 
 SHED = """
@@ -32,16 +32,16 @@ signal A = signal-A
 signal S = signal-S
 power main: cover all
 power shed: cover r1, r2
-acc   = Accumulator<read=A> @(2, 2)
-acc2  = Accumulator @(2, 5)
-latch = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 2)
+acc   = Accumulator<read=A> @(3, 3)
+acc2  = Accumulator @(3, 6)
+latch = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 3)
 wire level green: acc -> latch.in
 wire hold  red:   latch.out -> latch.in
-sw = PowerSwitch @(10, 2) when hold.S = 0
+sw = PowerSwitch @(11, 3) when hold.S = 0
 copper feed: main -> sw.left
 copper load: sw.right -> shed
-r1 = Entity<name=radar> @(20, 1)
-r2 = Entity<name=radar> @(20, 5)
+r1 = Entity<name=radar> @(21, 2)
+r2 = Entity<name=radar> @(21, 6)
 """
 
 
@@ -96,14 +96,14 @@ class LanguageTest(unittest.TestCase):
             flat_of("module M {\n  copper j: a -> b\n}\nm = M @(0, 0)\n")
 
     def test_the_prelude_has_powerswitch_and_accumulator(self):
-        flat = flat_of("sw = PowerSwitch @(0, 0)\nacc = Accumulator<read=signal-A> @(3, 0)\n")
+        flat = flat_of("sw = PowerSwitch @(1, 1)\nacc = Accumulator<read=signal-A> @(4, 1)\n")
         self.assertEqual(flat.machines["sw/m0"].prototype, "power-switch")
         self.assertEqual(flat.machines["acc/m0"].prototype, "accumulator")
         self.assertEqual(flat.circuit.emits["acc/m0"], {"signal-A"})
 
     def test_read_on_another_entity_is_refused(self):
         with self.assertRaisesRegex(ElabError, "accumulator"):
-            flat_of("r = Entity<name=radar, read=signal-A> @(0, 0)\n")
+            flat_of("r = Entity<name=radar, read=signal-A> @(1, 1)\n")
 
     def test_the_two_preludes_are_one(self):
         with open(os.path.join(ROOT, "fkcore", "prelude.fk"), encoding="utf-8") as a, \
@@ -163,7 +163,7 @@ class CombinatorTest(unittest.TestCase):
         self.assertEqual(flat.circuit.emits["x/m0"], {"signal-B"})
 
     def test_a_bad_condition_is_a_circuit_line(self):
-        flat = flat_of('x = Decider<if="(A < 1 or B < 2) and C < 3", out="S=1"> @(0, 0)\n')
+        flat = flat_of('x = Decider<if="(A < 1 or B < 2) and C < 3", out="S=1"> @(0, 1)\n')
         self.assertTrue(any(c.code == "CIRCUIT" and "or between groups" in c.msg
                             for c in flat.checks))
 
@@ -200,7 +200,7 @@ class CombinatorTest(unittest.TestCase):
         self.assertEqual(b.lay.entities["sw/m0"].attrs["if"], "signal-S=0")
 
     def test_a_side_on_the_wrong_role_is_a_no_wire_line(self):
-        flat = flat_of('x = Decider<if="signal-A > 0", out="signal-B=1"> @(0, 0)\n'
+        flat = flat_of('x = Decider<if="signal-A > 0", out="signal-B=1"> @(0, 1)\n'
                        'c = Constant<signals="signal-A=1"> @(3, 0)\n'
                        'wire w red: x.in -> c\n')
         self.assertTrue(any(c.code == "no-wire" and "x.out" in c.msg for c in flat.checks))
@@ -216,8 +216,8 @@ class CombinatorTest(unittest.TestCase):
 
 class DomainTest(unittest.TestCase):
     def test_one_power_line_is_as_before(self):
-        b = build(self, "power grid: cover all\na1 = Assembler<recipe=iron-gear-wheel> @(0, 1)\n"
-                        "b1 = Assembler<recipe=iron-gear-wheel> @(10, 1)\n")
+        b = build(self, "power grid: cover all\na1 = Assembler<recipe=iron-gear-wheel> @(1, 2)\n"
+                        "b1 = Assembler<recipe=iron-gear-wheel> @(11, 2)\n")
         self.assertIsNone(domains.active(b.ctx.flats["t"]))
         self.assertTrue(all(k.startswith("power/") and "domain" not in e.attrs
                             for k, e in b.poles().items()))
@@ -260,14 +260,14 @@ class DomainTest(unittest.TestCase):
 
     def test_domain_overlap_where_every_spot_reaches_the_other(self):
         b = build(self, "power a: cover all\npower b: cover b1\n"
-                        "a1 = Assembler<recipe=iron-gear-wheel> @(0, 0)\n"
-                        "b1 = Assembler<recipe=iron-gear-wheel> @(4, 0)\n", size="8x8")
+                        "a1 = Assembler<recipe=iron-gear-wheel> @(1, 1)\n"
+                        "b1 = Assembler<recipe=iron-gear-wheel> @(5, 1)\n", size="8x8")
         got = b.codes("domain-overlap")
         self.assertTrue(got and "another power domain" in got[0][2], b.checks)
         self.assertFalse(b.poles())
 
     def test_a_copper_line_to_a_switch_far_off_gets_a_bridge_pole(self):
-        b = build(self, SHED.replace("sw = PowerSwitch @(10, 2)", "sw = PowerSwitch @(13, 9)"),
+        b = build(self, SHED.replace("sw = PowerSwitch @(11, 3)", "sw = PowerSwitch @(14, 10)"),
                   size="40x16")
         self.assertRegex(b.cover, r"copper (feed|load): .* bridge pole")
         ws = [w for w in b.lay.wires if w.colour == "copper"]
@@ -298,17 +298,17 @@ class DomainTest(unittest.TestCase):
         src = """
 power gen: cover all
 power load: cover l
-e  = SteamEngine @(0, 0)
-r1 = Entity<name=radar> @(6, 0)
-r2 = Entity<name=radar> @(6, 4)
-sw = PowerSwitch @(12, 2)
+e  = SteamEngine @(1, 2)
+r1 = Entity<name=radar> @(7, 1)
+r2 = Entity<name=radar> @(7, 5)
+sw = PowerSwitch @(13, 3)
 copper f: gen -> sw.left
 copper g: sw.right -> load
-l = Entity<name=radar> @(18, 0)
+l = Entity<name=radar> @(19, 1)
 """
         b = build(self, src, size="30x12")
         self.assertFalse(b.codes("power-short"), b.checks)      # 600 kW of 900
-        b2 = build(self, src + "r3 = Entity<name=radar> @(6, 8)\nr4 = Entity<name=radar> "
+        b2 = build(self, src + "r3 = Entity<name=radar> @(7, 9)\nr4 = Entity<name=radar> "
                                 "@(10, 8)\n", size="30x14")
         got = b2.codes("power-short")
         self.assertEqual(len(got), 1, b2.checks)
@@ -317,12 +317,12 @@ l = Entity<name=radar> @(18, 0)
 
     def test_switch_never(self):
         const = ('c = Constant<signals="signal-S=1"> @(0, 0)\nwire w red: c -> sw\n'
-                 'sw = PowerSwitch @(3, 0) when w.signal-S = 0\n')
+                 'sw = PowerSwitch @(4, 1) when w.signal-S = 0\n')
         flat = flat_of(const)
         self.assertEqual([c.where for c in flat.checks if c.code == "switch-never"], ["sw"])
         # a latch that reads only itself never moves either
-        alone = ('x = Decider<if="red.signal-S > 0", out="signal-S=1"> @(0, 0)\n'
-                 'wire w red: x.out -> x.in\nsw = PowerSwitch @(3, 0) when w.signal-S = 0\n')
+        alone = ('x = Decider<if="red.signal-S > 0", out="signal-S=1"> @(0, 1)\n'
+                 'wire w red: x.out -> x.in\nsw = PowerSwitch @(4, 1) when w.signal-S = 0\n')
         self.assertTrue(any(c.code == "switch-never" for c in flat_of(alone).checks))
         # one that reads the accumulator moves
         self.assertFalse(any(c.code == "switch-never" for c in flat_of(SHED).checks))
@@ -341,13 +341,13 @@ module Hysteresis<in, out, lo, hi> {
   latch = Decider<if="green.$in < $lo or (red.$out > 0 and green.$in < $hi)", out="$out=1"> @(0, 0)
   wire hold red: latch.out -> latch.in
 }
-acc = Accumulator<read=A> @(2, 2)
+acc = Accumulator<read=A> @(3, 3)
 shedder = Hysteresis<in=A, out=S, lo=20, hi=80> @(6, 2)
 wire level green: acc -> shedder.latch.in
-sw = PowerSwitch @(10, 2) when shedder.hold.S = 0
+sw = PowerSwitch @(11, 3) when shedder.hold.S = 0
 copper feed: main -> sw.left
 copper load: sw.right -> labs
-l1 = Lab @(20, 2)
+l1 = Lab @(21, 3)
 """
         b = build(self, src)
         ws = {(w.net, w.a, w.b) for w in b.lay.wires}

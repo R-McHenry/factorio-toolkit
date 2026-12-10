@@ -20,12 +20,12 @@ CELLS = os.path.join(ROOT, "kickoff", "template", "game", "cells.fk")
 BOXES = """
 import SmelterPair from "cells.fk"
 module OreBox size 3x3 {
-  port o_out : out iron-ore @s1
+  port o_out : out iron-ore @(1, 2, s)
   c = Chest<requester, item=iron-ore, rate=2/s> @(1, 0)
   net o: c -> o_out
 }
 module CoalBox size 3x3 {
-  port c_out : out coal @s1
+  port c_out : out coal @(1, 2, s)
   c = Chest<requester, item=coal, rate=0.5/s> @(1, 0)
   net k: c -> c_out
 }
@@ -121,10 +121,10 @@ class PortPairTest(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("""
 module Cell size 7x3 {
-  port rp_in  : in  iron-plate | iron-gear-wheel @s0
-  port rp_out : out iron-plate | iron-gear-wheel @n0
+  port rp_in  : in  iron-plate | iron-gear-wheel @(0, 2, s)
+  port rp_out : out iron-plate | iron-gear-wheel @(0, 0, n)
   stack rp_in -> rp_out
-  a = Assembler<recipe=iron-gear-wheel> @(2, 0)
+  a = Assembler<recipe=iron-gear-wheel> @(3, 1)
   net r items iron-plate: rp_in -> a, rp_out
   net g items iron-gear-wheel: rp_in, a -> rp_out
   lanes r | g
@@ -166,15 +166,15 @@ net gears items iron-gear-wheel: line.rp_out -> box
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("""
 module P size 5x4 {
-  port rp_in  : in  advanced-circuit | processing-unit @s2
-  port rp_out : out advanced-circuit | processing-unit @n2
+  port rp_in  : in  advanced-circuit | processing-unit @(2, 3, s)
+  port rp_out : out advanced-circuit | processing-unit @(2, 0, n)
   stack rp_in -> rp_out
   net r items advanced-circuit: rp_in -> rp_out
   net p items processing-unit:  rp_in -> rp_out
   lanes r | p
 }
 module R size 4x3 {
-  port r_out : out advanced-circuit @n1
+  port r_out : out advanced-circuit @(1, 0, n)
   c = Chest<infinity, item=advanced-circuit, rate=2/s> @(1, 2)
   net r items advanced-circuit: c -> r_out
 }
@@ -204,8 +204,8 @@ net out items advanced-circuit: pu.rp_out -> box
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("""
 module P size 5x4 {
-  port rp_in  : in  advanced-circuit | processing-unit @s2
-  port rp_out : out advanced-circuit | processing-unit @n2
+  port rp_in  : in  advanced-circuit | processing-unit @(2, 3, s)
+  port rp_out : out advanced-circuit | processing-unit @(2, 0, n)
   stack rp_in -> rp_out
   net r items advanced-circuit: rp_in -> rp_out
   net p items processing-unit:  rp_in -> rp_out

@@ -5,18 +5,18 @@ import Spring24, Spring28, PurpCol, EFCol, RailF, StickU from "ridgecells.fk"
 import Split from "routing.fk"
 
 module RiverRidge size 200x200 {
-  port fe_ore1 : in iron-ore | iron-ore @n2
-  port fe_ore2 : in iron-ore | iron-ore @n34
-  port fe_ore3 : in iron-ore | iron-ore @n66
-  port fe_ore4 : in iron-ore | iron-ore @n98
-  port fe_ore5 : in iron-ore | iron-ore @n130
-  port stone1  : in stone | stone @n162
-  port stone2  : in stone | stone @n196
-  port purple  : out production-science-pack @s6
-  port tap1    : out steel-plate | iron-plate @s40
-  port tap2    : out stone-brick | rail @s70
-  port tap3    : out electric-furnace | stone @s100
-  port rp_in   : in  advanced-circuit | productivity-module @s187
+  port fe_ore1 : in iron-ore | iron-ore @(2, 0, n)
+  port fe_ore2 : in iron-ore | iron-ore @(34, 0, n)
+  port fe_ore3 : in iron-ore | iron-ore @(66, 0, n)
+  port fe_ore4 : in iron-ore | iron-ore @(98, 0, n)
+  port fe_ore5 : in iron-ore | iron-ore @(130, 0, n)
+  port stone1  : in stone | stone @(162, 0, n)
+  port stone2  : in stone | stone @(196, 0, n)
+  port purple  : out production-science-pack @(6, 199, s)
+  port tap1    : out steel-plate | iron-plate @(40, 199, s)
+  port tap2    : out stone-brick | rail @(70, 199, s)
+  port tap3    : out electric-furnace | stone @(100, 199, s)
+  port rp_in   : in  advanced-circuit | productivity-module @(187, 199, s)
 
   i0 = Spring24 @(5, 0)
   i1 = Spring24 @(37, 0)

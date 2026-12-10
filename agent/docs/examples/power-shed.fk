@@ -12,19 +12,19 @@ power main: cover all                 # everything the labs domain doesn't name
 power labs: cover field               # the lab field, its own network
 
 # -- main: solar panels and accumulators ----------------------------------------------------------
-s1 = Entity<name=solar-panel> @(0, 0)
-s2 = Entity<name=solar-panel> @(4, 0)
-s3 = Entity<name=solar-panel> @(8, 0)
-s4 = Entity<name=solar-panel> @(12, 0)
-acc  = Accumulator<read=A> @(0, 5)    # its charge, 0 to 100, as signal A
-acc2 = Accumulator         @(3, 5)    # the game charges a network's accumulators together
+s1 = Entity<name=solar-panel> @(1, 1)
+s2 = Entity<name=solar-panel> @(5, 1)
+s3 = Entity<name=solar-panel> @(9, 1)
+s4 = Entity<name=solar-panel> @(13, 1)
+acc  = Accumulator<read=A> @(1, 6)    # its charge, 0 to 100, as signal A
+acc2 = Accumulator         @(4, 6)    # the game charges a network's accumulators together
 
 # -- the latch and the switch ---------------------------------------------------------------------
 signal A = signal-A
 signal S = signal-S
 shed = Hysteresis<in=A, out=S, lo=20, hi=80> @(8, 6)
 wire level green: acc -> shed.latch.in        # the charge, into the latch
-sw = PowerSwitch @(12, 5) when shed.hold.S = 0  # closed while nothing is shed
+sw = PowerSwitch @(13, 6) when shed.hold.S = 0  # closed while nothing is shed
 
 copper feed: main -> sw.left
 copper load: sw.right -> labs

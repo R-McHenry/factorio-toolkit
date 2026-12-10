@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 import time
 
+from . import cells
 from . import link
 
 __all__ = ["DEFAULT_MAX", "DEFAULT_POLL", "MAX_TEXT", "POLL_TEXT", "parse_duration",
@@ -55,7 +56,7 @@ def ghost_counts(capture, names=None):
 
 
 def _area_text(area):
-    return ",".join(str(int(v)) for v in area)
+    return cells.area_text(area)
 
 
 def clear_line(area, names=None):

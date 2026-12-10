@@ -29,8 +29,8 @@ def pu_rate(flat, key):
 
 CELL = """
 module Cell size 10x3 {
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=processing-unit> @(5, 0)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=processing-unit> @(6, 1)
 }
 """
 
@@ -61,8 +61,8 @@ line = Line
     def test_a_beacon_out_of_reach_counts_nothing(self):
         flat = flat_of("""
 module Far size 20x3 {
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=processing-unit> @(6, 0)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=processing-unit> @(7, 1)
 }
 far = Far
 """)
@@ -70,8 +70,8 @@ far = Far
         self.assertAlmostEqual(pu_rate(flat, "far/u/m0"), 1.25 * 0.6 / 10 * 1.24, places=6)
         near = flat_of("""
 module Near size 20x3 {
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=processing-unit> @(5, 0)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=processing-unit> @(6, 1)
 }
 near = Near
 """)
@@ -79,13 +79,13 @@ near = Near
         self.assertEqual(near.beacons["near/u/m0"][0], 1)
 
     def test_a_turned_module_counts_the_same(self):
-        flat = flat_of(CELL + "c = Cell @(10, 10, rot 2)\n")
+        flat = flat_of(CELL + "c = Cell @(9, 9, rot 2)\n")
         self.assertEqual(flat.beacons["c/u/m0"][0], 1)
 
     def test_beacons_in_another_unplaced_module_are_not_counted(self):
-        flat = flat_of(CELL.replace("  b = Beacon @(0, 0)\n", "") + """
+        flat = flat_of(CELL.replace("  b = Beacon @(1, 1)\n", "") + """
 module Bs size 3x3 {
-  b = Beacon @(0, 0)
+  b = Beacon @(1, 1)
 }
 c = Cell
 bs = Bs
@@ -94,7 +94,7 @@ bs = Bs
 
     def test_beacons_set_on_an_instance(self):
         flat = flat_of("""
-b = Beacon @(40, 40)
+b = Beacon @(41, 41)
 u = Asm3<recipe=processing-unit, beacons=8>
 v = Asm3<recipe=processing-unit, beacons=8, beacon=speed-module-3>
 """)

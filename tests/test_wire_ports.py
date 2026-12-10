@@ -1,5 +1,5 @@
 """5.1 wire ports (exp10 finding 19): a sealed module declares a circuit connection point on its
-edge, ``port NAME : wire red @n2``, so a machine inside it can be gated by a signal from outside
+edge, ``port NAME : wire red @(2, 0, n)``, so a machine inside it can be gated by a signal from outside
 without breaking the seal. One small test per promise."""
 import unittest
 
@@ -12,7 +12,7 @@ SRC = """
 module Gears size 10x6 {
   port ctl : wire red @{side}
   src  = Chest<requester, item=iron-plate, rate=1/s> @(1, 2)
-  dst  = Assembler<recipe=iron-gear-wheel>           @(4, 1)
+  dst  = Assembler<recipe=iron-gear-wheel>           @(5, 2)
   net feed: src -> dst  when ctl.iron-gear-wheel < 50
 }
 g = Gears @({gx}, 0{rot})

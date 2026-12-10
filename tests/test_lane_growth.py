@@ -24,8 +24,8 @@ CAT = Catalog.load()
 SCRIPT = ("read_surface nauvis\nread_terrain none\nelaborate\nplace --keep pinned\n"
           "route --only stale\nfloorplan\nreport_checks\nwrite_layout\n")
 A = ("a = Chest<requester, item=iron-plate, rate=2/s> @(2, 10)\n"
-     "b = Assembler<recipe=iron-gear-wheel> @(34, 10)\n")
-C = "c = Assembler<recipe=iron-gear-wheel> @(22, 2)\n"
+     "b = Assembler<recipe=iron-gear-wheel> @(35, 11)\n")
+C = "c = Assembler<recipe=iron-gear-wheel> @(23, 3)\n"
 X = "x = Chest<requester, item=iron-plate, rate=2/s> @(16, 20)\n"
 STAGES = (A + "net fe: a -> b\n", A + C + "net fe: a -> b, c\n", A + C + X + "net fe: a, x -> b, c\n")
 FINAL = STAGES[-1]

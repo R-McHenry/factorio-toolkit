@@ -122,12 +122,12 @@ class RegistryTest(unittest.TestCase):
 
     def test_resolve_an_area_or_an_id(self):
         placements.put_all(self.game, "nauvis", [rec()])
-        self.assertEqual(placements.resolve(self.game, "1,2,3,4"), (None, (1, 2, 3, 4)))
+        self.assertEqual(placements.resolve(self.game, "1,2,2,3"), (None, (1, 2, 3, 4)))
         r, area = placements.resolve(self.game, "std")
         self.assertEqual((r.id, area), ("std", (100, 100, 110, 110)))
         with self.assertRaisesRegex(KeyError, "no placement 'x' \\(placements: std\\)"):
             placements.resolve(self.game, "x")
-        self.assertIn("placement std: std at 100,100, area 100,100,110,110, 2 entities (paste)",
+        self.assertIn("placement std: std at 100,100, area 100,100,109,109, 2 entities (paste)",
                       placements.head(r))
 
 
@@ -247,7 +247,7 @@ class PasteTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("paste captured/std.json: 2 entities on nauvis (force player), "
                       "origin 100,50, 2 placed by the game; robots build them", out)
-        self.assertIn("placement std: std at 100,50, area 100,50,114,63, 2 entities, rows:", out)
+        self.assertIn("placement std: std at 100,50, area 100,50,113,62, 2 entities, rows:", out)
         got = placements.load(self.game, "nauvis")["std"]
         self.assertEqual((got.source, got.file, got.tick, got.count, got.origin),
                          ("paste", "captured/std.json", 99, 2, [100, 50]))
@@ -387,8 +387,8 @@ class MismatchTest(unittest.TestCase):
         # 68-paste P4: the MISMATCH line is a foreign line with the two area commands
         self.assertIn("foreign: 1 design rows have something standing on them", text)
         self.assertIn("iron-chest stands there, placement std; held, not pasted. fk adopt "
-                      "10,0,11,1 --write", text)
-        self.assertIn("fk own 10,0,11,1 makes it the toolkit's", text)
+                      "10,0,10,0 --write", text)
+        self.assertIn("fk own 10,0,10,0 makes it the toolkit's", text)
         self.assertIn("the whole placement: fk capture --from std", text)
         bp = next(c for c in r.calls if "build_blueprint" in c)
         self.assertNotIn("~iron/b0", bp)          # tags.src of the refused row is not in the paste
@@ -436,9 +436,9 @@ class RegisterTest(GameBase):
         live = copy.deepcopy(live_as_designed(self.s))
         live["things"].append(scene.thing(name="wooden-chest", type="container", x=12.5, y=4.5))
         with mock.patch.object(link, "snapshot", self.snap(live)):
-            code, out = run_cli(["register", self.game, "8,-2,20,10", "mini"])
+            code, out = run_cli(["register", self.game, "8,-2,19,9", "mini"])
         self.assertEqual(code, 0, out)
-        self.assertIn("register 8,-2,20,10 as mini: 20 entities stand there, recorded as mini (a "
+        self.assertIn("register 8,-2,19,9 as mini: 20 entities stand there, recorded as mini (a "
                       "factory of this surface)", out)
         self.assertIn("own: 20 standing entities are the toolkit's own under mini now (1 of them "
                       "not where the design has them", out)
@@ -458,13 +458,13 @@ class RegisterTest(GameBase):
         live = copy.deepcopy(live_as_designed(self.s))
         live["things"].append(scene.thing(name="wooden-chest", type="container", x=45.5, y=2.5))
         with mock.patch.object(link, "snapshot", self.snap(live)):
-            code, out = run_cli(["register", self.game, "44,0,48,6", "--as", "box"])
+            code, out = run_cli(["register", self.game, "44,0,47,5", "--as", "box"])
         self.assertEqual(code, 0, out)
         self.assertIn("recorded as box (no factory of this surface places it: a placement only)", out)
         self.assertIsNone(own.load(self.game, "nauvis"))
         got = placements.load(self.game, "nauvis")["box"]
         self.assertEqual((got.module, got.instance, got.area), ("box", None, [44, 0, 48, 6]))
-        code, out = run_cli(["register", self.game, "44,0,48,6"])
+        code, out = run_cli(["register", self.game, "44,0,47,5"])
         self.assertEqual(code, 2)
 
 
@@ -481,8 +481,8 @@ class LookDiffByIdTest(GameBase):
         with mock.patch.object(link, "snapshot", self.snap(live)):
             code, out = run_cli(["diff", self.game, "std"])
         self.assertEqual(code, 0, out)
-        self.assertTrue(out.startswith("placement std: std at 44,0, area 44,0,48,6, 2 entities (paste)\n"
-                                       "sense area 44,0,48,6 tick 4200000: placed 1\n"), out)
+        self.assertTrue(out.startswith("placement std: std at 44,0, area 44,0,47,5, 2 entities (paste)\n"
+                                       "sense area 44,0,47,5 tick 4200000: placed 1\n"), out)
         self.assertIn("placed   wooden-chest 45.5,2.5 nauvis:placement/std: inside placement std", out)
         with self.assertRaisesRegex(SystemExit, "no placement 'nope' \\(placements: std\\)"):
             run_cli(["diff", self.game, "nope"])
@@ -509,7 +509,7 @@ class CaptureFromTest(GameBase):
                                                                   "iron-chest": 1},
                "at": [[11.5, 11.5, "assembling-machine-1"], [13.5, 10.5, "iron-chest"]]}
         with mock.patch.object(capture, "from_game", return_value=got) as fg:
-            code, out = run_cli(["capture", self.game, "--from", "10,10,16,14", "--into",
+            code, out = run_cli(["capture", self.game, "--from", "10,10,15,13", "--into",
                                  "captured/std.json"])
         self.assertEqual(code, 0, out)
         self.assertEqual(fg.call_args.args[1:], ("nauvis", "player", (10, 10, 16, 14)))
@@ -583,7 +583,7 @@ class MateRoundTripTest(unittest.TestCase):
                "names": {"assembling-machine-1": 1, "iron-chest": 1},
                "at": [[11.5, 11.5, "assembling-machine-1"], [13.5, 10.5, "iron-chest"]]}
         with mock.patch.object(capture, "from_game", return_value=got):
-            code, out = run_cli(["capture", self.game, "--from", "10,10,16,14", "--into",
+            code, out = run_cli(["capture", self.game, "--from", "10,10,15,13", "--into",
                                  "captured/std.json"])
         self.assertEqual(code, 0, out)
         # a new module written against it: the Literal at its anchor, a new chest fed from asm1
@@ -672,7 +672,7 @@ class AdoptProposalTest(GameBase):
         self.assertIn("--write appends these set lines", out)
         self.assertNotIn("set gears", self.read("mini.fk"))
         with mock.patch.object(applymod, "diff", return_value=rep):
-            code, out = run_cli(["adopt", self.game, "8,-2,20,10", "--write"])
+            code, out = run_cli(["adopt", self.game, "8,-2,19,9", "--write"])
         self.assertIn("wrote mini.fk: set gears: bp.bar=4", out)
         self.assertIn("set gears: bp.bar=4    # fk adopt", self.read("mini.fk"))
 
@@ -684,13 +684,13 @@ class AdoptProposalTest(GameBase):
                            scene.thing(name="wooden-chest", type="container", x=15.5, y=4.5)]
         rep = sense.sense(self.s, live, CAT, [8, -2, 20, 10], WATCH)
         with mock.patch.object(applymod, "diff", return_value=rep):
-            code, out = run_cli(["adopt", self.game, "8,-2,20,10"])
+            code, out = run_cli(["adopt", self.game, "8,-2,19,9"])
         self.assertEqual(code, 0, out)
         self.assertIn("2 things stand here that the design does not have", out)
         self.assertIn("transport-belt at 10.5,1.5 (hand edit by Rory_618): a carrier next to net "
                       "mini/iron: fk adopt 10.5,1.5 --into mini/iron", out)
         self.assertIn("wooden-chest at 15.5,4.5 (unknown): needs a Literal patch: fk capture "
-                      "--from 8,-2,20,10 --into captured/patch.json", out)
+                      "--from 8,-2,19,9 --into captured/patch.json", out)
 
 
 if __name__ == "__main__":

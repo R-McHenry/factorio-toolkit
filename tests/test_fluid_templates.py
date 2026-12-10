@@ -20,9 +20,9 @@ def build(text):
 class FluidTemplateTest(unittest.TestCase):
     def test_the_steam_chain(self):
         flat, lay = build("""
-            pump = OffshorePump @(0, 3, rot 3)
-            b    = Boiler<fuel=coal> @(4, 0, rot 1)
-            e    = SteamEngine @(6, 0)
+            pump = OffshorePump @(0, 2, rot 3)
+            b    = Boiler<fuel=coal> @(2, 1, rot 1)
+            e    = SteamEngine @(7, 2)
             gas  = InfinityPipe<fluid=petroleum-gas, rate=30/s> @(10, 0)
             net water: pump -> b
             net steam: b -> e
@@ -42,8 +42,8 @@ class FluidTemplateTest(unittest.TestCase):
 
     def test_unfold_keeps_the_netlist(self):
         flat, lay = build("""
-            b   = Boiler<fuel=coal> @(2, 0)
-            e   = SteamEngine @(6, 0)
+            b   = Boiler<fuel=coal> @(3, 1)
+            e   = SteamEngine @(7, 2)
             gas = InfinityPipe<fluid=water, rate=60/s> @(0, 0)
             net steam: b -> e
             net water: gas -> b

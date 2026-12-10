@@ -7,17 +7,17 @@ import Asm3, EFurn, Chem, Beacon from "pucells.fk"
 # engine units: a gear and a pipe assembler hand straight to the engine assembler between them;
 # iron | steel up the west belt, engines back down the outer east belt (~0.37/s a cell)
 module EngB size 11x11 {
-  port in_in  : in  iron-plate | steel-plate @s3
-  port in_out : out iron-plate | steel-plate @n3
-  port e_in   : in  engine-unit @n10
-  port e_out  : out engine-unit @s10
+  port in_in  : in  iron-plate | steel-plate @(3, 10, s)
+  port in_out : out iron-plate | steel-plate @(3, 0, n)
+  port e_in   : in  engine-unit @(10, 0, n)
+  port e_out  : out engine-unit @(10, 10, s)
   stack in_in -> in_out, e_out -> e_in
-  b1 = Beacon @(0, 0)
-  b2 = Beacon @(0, 3)
-  b3 = Beacon @(0, 6)
-  gear = Asm3<recipe=iron-gear-wheel> @(5, 0)
-  eng  = Asm3<recipe=engine-unit>     @(5, 4)
-  pipe = Asm3<recipe=pipe>            @(5, 8)
+  b1 = Beacon @(1, 1)
+  b2 = Beacon @(1, 4)
+  b3 = Beacon @(1, 7)
+  gear = Asm3<recipe=iron-gear-wheel> @(6, 1)
+  eng  = Asm3<recipe=engine-unit>     @(6, 5)
+  pipe = Asm3<recipe=pipe>            @(6, 9)
   net fe items iron-plate:  in_in -> gear, pipe, in_out
   net st items steel-plate: in_in -> eng, in_out
   lanes fe | st
@@ -29,15 +29,15 @@ module EngB size 11x11 {
 # electric engines: lubricant up a pipe on the west, engines | green circuits up the inner east
 # belt, the electric engines out north on the outer one (PUB's three hands; ~0.37/s a cell)
 module EEB size 11x4 {
-  port a_in   : in  lubricant @s3
-  port a_out  : out lubricant @n3
-  port eg_in  : in  engine-unit | electronic-circuit @s9
-  port eg_out : out engine-unit | electronic-circuit @n9
-  port ee_in  : in  electric-engine-unit @s10
-  port ee_out : out electric-engine-unit @n10
+  port a_in   : in  lubricant @(3, 3, s)
+  port a_out  : out lubricant @(3, 0, n)
+  port eg_in  : in  engine-unit | electronic-circuit @(9, 3, s)
+  port eg_out : out engine-unit | electronic-circuit @(9, 0, n)
+  port ee_in  : in  electric-engine-unit @(10, 3, s)
+  port ee_out : out electric-engine-unit @(10, 0, n)
   stack a_in -> a_out, eg_in -> eg_out, ee_in -> ee_out
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=electric-engine-unit> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=electric-engine-unit> @(6, 1, rot 3)
   net a: a_in -> u, a_out
   net e items engine-unit: eg_in -> u, eg_out
   net g items electronic-circuit: eg_in -> u, eg_out
@@ -48,15 +48,15 @@ module EEB size 11x4 {
 # batteries: acid up a pipe on the west, iron | copper up the inner east belt, the batteries out
 # north on the outer one (~0.5/s a chem plant)
 module BatB size 11x4 {
-  port a_in   : in  sulfuric-acid @s3
-  port a_out  : out sulfuric-acid @n3
-  port fc_in  : in  iron-plate | copper-plate @s9
-  port fc_out : out iron-plate | copper-plate @n9
-  port b_in   : in  battery @s10
-  port b_out  : out battery @n10
+  port a_in   : in  sulfuric-acid @(3, 3, s)
+  port a_out  : out sulfuric-acid @(3, 0, n)
+  port fc_in  : in  iron-plate | copper-plate @(9, 3, s)
+  port fc_out : out iron-plate | copper-plate @(9, 0, n)
+  port b_in   : in  battery @(10, 3, s)
+  port b_out  : out battery @(10, 0, n)
   stack a_in -> a_out, fc_in -> fc_out, b_in -> b_out
-  b = Beacon @(0, 0)
-  u = Chem<recipe=battery> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Chem<recipe=battery> @(6, 1, rot 3)
   net a: a_in -> u, a_out
   net f items iron-plate: fc_in -> u, fc_out
   net c items copper-plate: fc_in -> u, fc_out
@@ -67,15 +67,15 @@ module BatB size 11x4 {
 # robot frames: electric engines | batteries up the west belt, steel | green up the inner east
 # belt, the frames out north on the outer one (~0.19/s a cell)
 module FrB size 11x4 {
-  port eb_in  : in  electric-engine-unit | battery @s3
-  port eb_out : out electric-engine-unit | battery @n3
-  port sg_in  : in  steel-plate | electronic-circuit @s9
-  port sg_out : out steel-plate | electronic-circuit @n9
-  port f_in   : in  flying-robot-frame @s10
-  port f_out  : out flying-robot-frame @n10
+  port eb_in  : in  electric-engine-unit | battery @(3, 3, s)
+  port eb_out : out electric-engine-unit | battery @(3, 0, n)
+  port sg_in  : in  steel-plate | electronic-circuit @(9, 3, s)
+  port sg_out : out steel-plate | electronic-circuit @(9, 0, n)
+  port f_in   : in  flying-robot-frame @(10, 3, s)
+  port f_out  : out flying-robot-frame @(10, 0, n)
   stack eb_in -> eb_out, sg_in -> sg_out, f_in -> f_out
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=flying-robot-frame> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=flying-robot-frame> @(6, 1, rot 3)
   net e items electric-engine-unit: eb_in -> u, eb_out
   net t items battery:              eb_in -> u, eb_out
   lanes e | t
@@ -88,13 +88,13 @@ module FrB size 11x4 {
 # productivity modules: green | red up the west belt, the modules out north on the outer east
 # belt (~0.25/s a cell)
 module ProdB size 11x4 {
-  port gr_in  : in  electronic-circuit | advanced-circuit @s3
-  port gr_out : out electronic-circuit | advanced-circuit @n3
-  port m_in   : in  productivity-module @s10
-  port m_out  : out productivity-module @n10
+  port gr_in  : in  electronic-circuit | advanced-circuit @(3, 3, s)
+  port gr_out : out electronic-circuit | advanced-circuit @(3, 0, n)
+  port m_in   : in  productivity-module @(10, 3, s)
+  port m_out  : out productivity-module @(10, 0, n)
   stack gr_in -> gr_out, m_in -> m_out
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=productivity-module> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=productivity-module> @(6, 1, rot 3)
   net g items electronic-circuit: gr_in -> u, gr_out
   net r items advanced-circuit:   gr_in -> u, gr_out
   lanes g | r
@@ -104,19 +104,18 @@ module ProdB size 11x4 {
 # electric furnaces: steel | stone brick up the west belt, red circuits up the inner east belt,
 # the furnaces out north on the outer one (~0.74/s a cell)
 module EFB size 11x4 {
-  port sb_in  : in  steel-plate | stone-brick @s3
-  port sb_out : out steel-plate | stone-brick @n3
-  port r_in   : in  advanced-circuit @s9
-  port r_out  : out advanced-circuit @n9
-  port f_in   : in  electric-furnace @s10
-  port f_out  : out electric-furnace @n10
+  port sb_in  : in  steel-plate | stone-brick @(3, 3, s)
+  port sb_out : out steel-plate | stone-brick @(3, 0, n)
+  port r_in   : in  advanced-circuit @(9, 3, s)
+  port r_out  : out advanced-circuit @(9, 0, n)
+  port f_in   : in  electric-furnace @(10, 3, s)
+  port f_out  : out electric-furnace @(10, 0, n)
   stack sb_in -> sb_out, r_in -> r_out, f_in -> f_out
-  b = Beacon @(0, 0)
-  u = Asm3<recipe=electric-furnace> @(5, 3, rot 3)
+  b = Beacon @(1, 1)
+  u = Asm3<recipe=electric-furnace> @(6, 1, rot 3)
   net s items steel-plate: sb_in -> u, sb_out
   net k items stone-brick: sb_in -> u, sb_out
   lanes s | k
   net r: r_in -> u, r_out
   net o: f_in, u -> f_out
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

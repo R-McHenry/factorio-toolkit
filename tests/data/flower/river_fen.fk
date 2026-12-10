@@ -8,19 +8,19 @@ import RefCol5, HeavyCol6, LightCol10, LubeCol2, SulfurCol2 from "fencells.fk"
 import PlasticCol3, PlasticCol2, PlasticCol1, BatCol6, AcidBlock1, FurnColX3, MixLane from "fencells.fk"
 
 module RiverFen size 200x200 {
-  port crude1 : in crude-oil @n5
-  port crude2 : in crude-oil @n8
-  port water  : in water @n2
-  port coal   : in coal | coal @n196
-  port fecu   : in iron-ore | copper-ore @n184
-  port plastic_out1 : out plastic-bar | plastic-bar @s24
-  port plastic_out2 : out plastic-bar | plastic-bar @s60
-  port acid_out     : out sulfuric-acid @s86
-  port plastic_mesa : out plastic-bar | plastic-bar @s114
-  port tap          : out plastic-bar | sulfur @s142
-  port lube_mall    : out lubricant @s160
-  port lube_works   : out lubricant @s168
-  port sb_works     : out sulfur | battery @s184
+  port crude1 : in crude-oil @(5, 0, n)
+  port crude2 : in crude-oil @(8, 0, n)
+  port water  : in water @(2, 0, n)
+  port coal   : in coal | coal @(196, 0, n)
+  port fecu   : in iron-ore | copper-ore @(184, 0, n)
+  port plastic_out1 : out plastic-bar | plastic-bar @(24, 199, s)
+  port plastic_out2 : out plastic-bar | plastic-bar @(60, 199, s)
+  port acid_out     : out sulfuric-acid @(86, 199, s)
+  port plastic_mesa : out plastic-bar | plastic-bar @(114, 199, s)
+  port tap          : out plastic-bar | sulfur @(142, 199, s)
+  port lube_mall    : out lubricant @(160, 199, s)
+  port lube_works   : out lubricant @(168, 199, s)
+  port sb_works     : out sulfur | battery @(184, 199, s)
 
   r1 = RefCol5 @(6, 12)
   r2 = RefCol5 @(32, 12)
@@ -45,7 +45,7 @@ module RiverFen size 200x200 {
   sm = MixLane<a=sulfur, b=battery> @(182, 185)
   net f5_gas1 items petroleum-gas: r1.gas_out, r2.gas_out, r3.gas_out -> l1.gas_in, sc1.gas_in, sc2.gas_in
   net f5_gas2 items petroleum-gas: l1.gas_out -> l2.gas_in
-  gp = Pump<fluid=petroleum-gas> @(77, 129, rot 2)     # Rory placed it in the lab (11-09): a new start for the long line
+  gp = Pump<fluid=petroleum-gas> @(76, 127, rot 2)     # Rory placed it in the lab (11-09): a new start for the long line
   net f5_gas3 items petroleum-gas: l2.gas_out -> gp
   net f5_gas4 items petroleum-gas: gp -> pc0.gas_in, pc1.gas_in, pc2.gas_in, pc3.gas_in, pc4.gas_in, pc5.gas_in, pc6.gas_in
   net f4_light items light-oil: r1.light_out, r2.light_out, r3.light_out, hc.light_out -> l1.light_in, l2.light_in
@@ -81,4 +81,3 @@ module RiverFen size 200x200 {
   net z_cu_bat items copper-plate: fx.cu_out -> bc0.plates_in
   lanes z_fe | z_cu_bat
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

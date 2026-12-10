@@ -21,9 +21,9 @@ CAT = Catalog.load()
 FAN = """
 module L size 34x24 {
   q  = Chest<requester, item=iron-plate, rate=3> @(1, 10)
-  a  = Assembler<recipe=iron-gear-wheel> @(14, 2)
-  b  = Assembler<recipe=iron-gear-wheel> @(26, 10)
-  c  = Assembler<recipe=iron-gear-wheel> @(14, 19)
+  a  = Assembler<recipe=iron-gear-wheel> @(15, 3)
+  b  = Assembler<recipe=iron-gear-wheel> @(27, 11)
+  c  = Assembler<recipe=iron-gear-wheel> @(15, 20)
   o  = Chest<provider> @(31, 2)
   net fe: q -> a, b, c
   net g: a, b, c -> o

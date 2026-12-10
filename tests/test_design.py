@@ -207,9 +207,9 @@ class DesignFlowTest(unittest.TestCase):
         before = {n: sorted((e.x, e.y) for e in r["ents"])
                   for n, r in design.read_all(self.out, "main").items()}
         self.assertEqual(main(["step", self.script, "route", "--with",
-                               "route --area 14,20,28,34"]), 0)
+                               "route --area 14,20,27,33"]), 0)
         text = self.read("out/route.txt")
-        m = re.search(r"route --area 14,20,28,34: (\d+) nets there routed again, (\d+) outside "
+        m = re.search(r"route --area 14,20,27,33: (\d+) nets there routed again, (\d+) outside "
                       r"stand as they are", text)
         self.assertIsNotNone(m, text)
         inside, outside = int(m.group(1)), int(m.group(2))

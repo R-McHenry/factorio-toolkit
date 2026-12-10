@@ -29,10 +29,10 @@
 
 # A source onto the loop's right lane (chest west of the loop).
 module GateR<item, items, amount=auto> size 9x3 {
-  port s_in   : in  $items  @s2
-  port s_out  : out $items  @n2
-  port sp_in  : in  spoilage @s8
-  port sp_out : out spoilage @n8
+  port s_in   : in  $items  @(2, 2, s)
+  port s_out  : out $items  @(2, 0, n)
+  port sp_in  : in  spoilage @(8, 2, s)
+  port sp_out : out spoilage @(8, 0, n)
   stack s_in -> s_out, sp_in -> sp_out
   src = Chest<requester, item=$item> @(0, 1)
   wire lw red: s
@@ -44,10 +44,10 @@ module GateR<item, items, amount=auto> size 9x3 {
 
 # A source onto the loop's left lane (chest east of the loop).
 module GateL<item, items, amount=auto> size 7x3 {
-  port s_in   : in  $items  @s0
-  port s_out  : out $items  @n0
-  port sp_in  : in  spoilage @s6
-  port sp_out : out spoilage @n6
+  port s_in   : in  $items  @(0, 2, s)
+  port s_out  : out $items  @(0, 0, n)
+  port sp_in  : in  spoilage @(6, 2, s)
+  port sp_out : out spoilage @(6, 0, n)
   stack s_in -> s_out, sp_in -> sp_out
   src = Chest<requester, item=$item> @(2, 1)
   wire lw red: s
@@ -60,14 +60,14 @@ module GateL<item, items, amount=auto> size 7x3 {
 # A biochamber on the loop: ingredients and nutrients from the loop, products back onto it, its
 # spoilage onto the spoilage belt; it runs only while the loop holds less than `amount` of `out`.
 module BioLoop<recipe, items, out, amount> size 7x3 {
-  port s_in   : in  $items  @s0
-  port s_out  : out $items  @n0
-  port sp_in  : in  spoilage @s6
-  port sp_out : out spoilage @n6
+  port s_in   : in  $items  @(0, 2, s)
+  port s_out  : out $items  @(0, 0, n)
+  port sp_in  : in  spoilage @(6, 2, s)
+  port sp_out : out spoilage @(6, 0, n)
   stack s_in -> s_out, sp_in -> sp_out
   wire lw red: s
   set s: read=hold-all
-  a = Machine<entity=biochamber, recipe=$recipe> @(2, 0) when lw.$out < $amount
+  a = Machine<entity=biochamber, recipe=$recipe> @(3, 1) when lw.$out < $amount
   net s items $items limited "the loop's gates and makers hold what goes round": s_in, a -> a, s_out
   net sp items spoilage limited "the heating tower at the end takes it all": sp_in, a -> sp_out
 }
@@ -75,24 +75,24 @@ module BioLoop<recipe, items, out, amount> size 7x3 {
 # Spoilage back into nutrients: spoilage from the spoilage belt, nutrients fuel from the loop, the
 # nutrients onto the loop while it holds less than `amount`.
 module SpoilNutrients<items, amount> size 7x3 {
-  port s_in   : in  $items  @s0
-  port s_out  : out $items  @n0
-  port sp_in  : in  spoilage @s6
-  port sp_out : out spoilage @n6
+  port s_in   : in  $items  @(0, 2, s)
+  port s_out  : out $items  @(0, 0, n)
+  port sp_in  : in  spoilage @(6, 2, s)
+  port sp_out : out spoilage @(6, 0, n)
   stack s_in -> s_out, sp_in -> sp_out
   wire lw red: s
   set s: read=hold-all
-  a = Machine<entity=biochamber, recipe=nutrients-from-spoilage> @(2, 0) when lw.nutrients < $amount
+  a = Machine<entity=biochamber, recipe=nutrients-from-spoilage> @(3, 1) when lw.nutrients < $amount
   net s items $items limited "the loop's gates and makers hold what goes round": s_in, a -> a, s_out
   net sp items spoilage limited "the heating tower at the end takes it all": sp_in -> a, sp_out
 }
 
 # A take-off: one item off the loop into a chest.
 module TakeOff<item, items> size 7x3 {
-  port s_in   : in  $items  @s0
-  port s_out  : out $items  @n0
-  port sp_in  : in  spoilage @s6
-  port sp_out : out spoilage @n6
+  port s_in   : in  $items  @(0, 2, s)
+  port s_out  : out $items  @(0, 0, n)
+  port sp_in  : in  spoilage @(6, 2, s)
+  port sp_out : out spoilage @(6, 0, n)
   stack s_in -> s_out, sp_in -> sp_out
   box = Chest<plain> @(2, 1)
   net s items $items limited "the loop's gates and makers hold what goes round": s_in -> box, s_out
@@ -103,9 +103,9 @@ module TakeOff<item, items> size 7x3 {
 # The sink at the loop's head: spoilage off the loop into a buffer chest that starts the spoilage
 # belt; seeds into a chest of their own.
 module Sink<items, seeds> size 7x3 {
-  port s_in   : in  $items  @s0
-  port s_out  : out $items  @n0
-  port sp_out : out spoilage @n6
+  port s_in   : in  $items  @(0, 2, s)
+  port s_out  : out $items  @(0, 0, n)
+  port sp_out : out spoilage @(6, 0, n)
   stack s_in -> s_out
   buf  = Buffer<chest=iron-chest> @(2, 1)
   seed = Chest<plain> @(2, 0)
@@ -117,16 +117,16 @@ module Sink<items, seeds> size 7x3 {
 
 # The spoilage belt's end: a buffer chest takes what it can, a heating tower burns the rest.
 module SpoilEnd size 7x5 {
-  port sp_in : in spoilage @s0
+  port sp_in : in spoilage @(0, 4, s)
   box = Chest<plain> @(2, 0)
-  tw  = Reactor<machine=heating-tower, fuel=spoilage> @(2, 2)
+  tw  = Reactor<machine=heating-tower, fuel=spoilage> @(3, 3)
   net sp items spoilage: sp_in -> box, tw
 }
 
 # The loop's end back to its head: a belt through, so the whole loop is one belt the cells read.
 module LoopEnd<items> buffer size 1x3 {
-  port i : in  $items @s0
-  port o : out $items @n0
+  port i : in  $items @(0, 2, s)
+  port o : out $items @(0, 0, n)
   net t items $items limited "a belt through: the loop's gates hold it": i -> o
 }
 

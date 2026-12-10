@@ -82,7 +82,7 @@ def main(argv):
                                           "FK_RCON_PW_FILE": srv.pw_file,
                                           "FK_SCRIPT_OUTPUT": os.path.join(srv.write,
                                                                            "script-output")})
-            fk(host_run, "read-terrain", "--surface", "nauvis", "--area=-128,-128,128,128")
+            fk(host_run, "read-terrain", "--surface", "nauvis", "--area=-128,-128,127,127")
             code, text, s = fk(host_run, "build", "--wait")
             plant = (-36, -41, 8, 10)
             t0, left = time.time(), ghosts(r, plant)
@@ -127,7 +127,7 @@ def rehearse(r, gw, url, ann, bob, replica):
     area = ",".join(str(v) for v in ANN)
     code, text, s = fk(ann, "commons", "claim", "main", area, "gears")
     note("ann claims", exit=code, lines=text.strip().splitlines()[:2])
-    code, text, s = fk(bob, "commons", "claim", "main", "60,0,90,30")
+    code, text, s = fk(bob, "commons", "claim", "main", "60,0,89,29")
     note("bob over ann", exit=code, says=text.strip().splitlines()[-1][:160])
     code, text, s = fk(bob, "commons", "claim", "main", ",".join(str(v) for v in BOB))
     note("bob beside", exit=code)

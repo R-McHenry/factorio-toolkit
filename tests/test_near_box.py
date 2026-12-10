@@ -50,7 +50,7 @@ class NearBoxTest(unittest.TestCase):
         # a wall ten tiles thick (no yellow tunnel spans it) between the chest and the assembler,
         # open only far south, outside the net's own box: the frame-wide search finds the gap
         text = ("q = Chest<requester, item=iron-plate, rate=1> @(4, 40)\n"
-                "a = Assembler<recipe=iron-gear-wheel> @(30, 40)\n"
+                "a = Assembler<recipe=iron-gear-wheel> @(31, 41)\n"
                 "far = Chest<provider> @(0, 110)\n"
                 "net fe: q -> a\n")
         wall = [(x, y) for x in range(12, 22) for y in range(0, 100)]

@@ -25,7 +25,7 @@ FIXTURE = os.path.join(HERE, "data", "learned", "foundry.json")
 CHAMBER = """
 src = Chest<requester, item=yumako, rate=2/s> @(0, 0)
 fu  = Chest<requester, item=nutrients, rate=1/s> @(0, 4)
-a   = Machine<entity=biochamber, recipe=yumako-processing> @(4, 0)
+a   = Machine<entity=biochamber, recipe=yumako-processing> @(5, 1)
 box = Chest<plain> @(10, 0)
 bin = Chest<plain> @(4, 6)
 net y: src -> a
@@ -99,7 +99,7 @@ class NetlistFiltersKeptTest(unittest.TestCase):
 
     SRC = """
 bq   = Chest<requester, item="engine-unit,sulfur,plastic-bar"> @(3, 3)
-bsc  = Assembler<recipe=chemical-science-pack> @(14, 0)
+bsc  = Assembler<recipe=chemical-science-pack> @(15, 1)
 net eng items engine-unit: bq -> bsc
 """
 

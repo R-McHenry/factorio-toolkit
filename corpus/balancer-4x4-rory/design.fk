@@ -5,14 +5,14 @@
 # Asks (asks.json; a port takes no rate= in .fk today, SPEC A5): every input one full yellow
 # belt, 15/s; every output 15/s (a balanced 4-to-4 with all four inputs full puts 60/4 on each).
 module Rory4 size 4x17 {
-  port i0 : in iron-plate | iron-plate @s0 rate=15/s
-  port i1 : in iron-plate | iron-plate @s1 rate=15/s
-  port i2 : in iron-plate | iron-plate @s2 rate=15/s
-  port i3 : in iron-plate | iron-plate @s3 rate=15/s
-  port o0 : out iron-plate | iron-plate @n0 rate=15/s
-  port o1 : out iron-plate | iron-plate @n1 rate=15/s
-  port o2 : out iron-plate | iron-plate @n2 rate=15/s
-  port o3 : out iron-plate | iron-plate @n3 rate=15/s
+  port i0 : in iron-plate | iron-plate @(0, 16, s) rate=15/s
+  port i1 : in iron-plate | iron-plate @(1, 16, s) rate=15/s
+  port i2 : in iron-plate | iron-plate @(2, 16, s) rate=15/s
+  port i3 : in iron-plate | iron-plate @(3, 16, s) rate=15/s
+  port o0 : out iron-plate | iron-plate @(0, 0, n) rate=15/s
+  port o1 : out iron-plate | iron-plate @(1, 0, n) rate=15/s
+  port o2 : out iron-plate | iron-plate @(2, 0, n) rate=15/s
+  port o3 : out iron-plate | iron-plate @(3, 0, n) rate=15/s
   bal = Literal<file="rory-4x4.txt"> @(0, 1)
   net a0 width 2: i0 -> bal.i0
   net a1 width 2: i1 -> bal.i1

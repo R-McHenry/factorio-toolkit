@@ -15,9 +15,9 @@ module Two size 12x12 {
   port a_in : in iron-plate @w
   port b_in : in copper-plate @w
   port c_in : in iron-plate @w
-  g = Assembler<recipe=iron-gear-wheel> @(5, 1)
-  k = Assembler<recipe=copper-cable> @(5, 5)
-  h = Assembler<recipe=iron-gear-wheel> @(5, 9)
+  g = Assembler<recipe=iron-gear-wheel> @(6, 2)
+  k = Assembler<recipe=copper-cable> @(6, 6)
+  h = Assembler<recipe=iron-gear-wheel> @(6, 10)
   net a: a_in -> g
   net b: b_in -> k
   net c: c_in -> h

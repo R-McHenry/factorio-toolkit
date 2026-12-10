@@ -7,4 +7,3 @@ box  = Chest<provider> @(16, 24)
 net a: orea -> col.oa_in
 net b: oreb -> col.ob_in
 net p: col.pl_out -> box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

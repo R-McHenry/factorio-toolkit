@@ -312,7 +312,7 @@ inst int/ci Assembler recipe=electronic-circuit at 1027,989 rot 0 sig 3089bb2673
 inst int/cx Chest item=electronic-circuit storage=true at 1032,990 rot 0 sig 4574f0284f
 inst int/gb Chest item=iron-gear-wheel storage=true at 1019,992 rot 0 sig 4574f0284f
 inst int/gw Assembler recipe=iron-gear-wheel at 1018,987 rot 0 sig 3f9747f521
-inst kit/kit Literal box=0,0,30,30 file=kit.json at 1000,1000 rot 0 sig 664dc88771
+inst kit/kit Literal box=0,0,29,29 file=kit.json at 1000,1000 rot 0 sig 664dc88771
 inst lab3 LabRow n=6 at 958,1090 rot 0 sig aef0934a9e
 inst labs Lab2 at 958,1071 rot 0 sig dbc38b8489
 inst labs/row LabRow n=6 at 960,1077 rot 0 sig aef0934a9e
@@ -348,8 +348,8 @@ inst pj1 Pumpjack n=1 at 1005,989 rot 0 sig 84d2b75a2d
 inst pj2 Pumpjack n=1 at 1010,989 rot 0 sig 84d2b75a2d
 inst pj3 Pumpjack n=1 at 1015,989 rot 0 sig 84d2b75a2d
 inst pl ChemPlant recipe=plastic-bar at 1008,968 rot 0 sig 6c4c31d8b3
-inst plant/bridge Literal box=-22,-22,8,10 file=plant-w3.json at 978,978 rot 0 sig 2ccc653e3f
-inst plant/reactor Literal box=-34,-39,-17,-23 file=plant-w3.json at 966,961 rot 0 sig 4ee679e1e0
+inst plant/bridge Literal box=-22,-22,7,9 file=plant-w3.json at 978,978 rot 0 sig 2ccc653e3f
+inst plant/reactor Literal box=-34,-39,-18,-24 file=plant-w3.json at 966,961 rot 0 sig 4ee679e1e0
 inst pp3 Assembler recipe=pipe at 1034,951 rot 0 sig 3f9747f521
 inst r1 Roboport at 988,1026 rot 0 sig 8ee035292d
 inst r2 Roboport at 1050,1026 rot 0 sig 8ee035292d

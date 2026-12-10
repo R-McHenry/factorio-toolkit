@@ -15,7 +15,7 @@ CAT = Catalog.load()
 CELL = """
 module Gears size 20x10 {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 1)
-  a = Assembler<recipe=iron-gear-wheel> @(8, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
   net fe: c -> a
   net g: a -> b
@@ -32,7 +32,7 @@ gc = Gears @(24, 0)
 ODD = CELL + """
 module Gears2 size 20x10 {
   c = Chest<requester, item=iron-plate, rate=1> @(1, 6)
-  a = Assembler<recipe=iron-gear-wheel> @(8, 1)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 2)
   b = Chest<provider> @(18, 5)
   net fe: c -> a
   net g: a -> b
@@ -57,7 +57,7 @@ pb = Pair @(0, 20)
 # 2.1.32: gb is ga turned 180 degrees (a `>` bay's chain): one key, its routes ga's turned
 TURNED = CELL + """
 ga = Gears @(0, 0)
-gb = Gears @(20, 22, rot 2)
+gb = Gears @(19, 21, rot 2)
 """
 
 

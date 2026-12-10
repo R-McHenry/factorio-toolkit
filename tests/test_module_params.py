@@ -59,7 +59,7 @@ class ParseTest(unittest.TestCase):
         for body, word in (("$p = Assembler<recipe=pipe>", "the parameter $p"),
                            ("a = $p", "the parameter $p"),
                            ("net $p: a -> b", "the parameter $p"),
-                           ("port $p : in iron-plate @s0", "the parameter $p"),
+                           ("port $p : in iron-plate @(0, 2, s)", "the parameter $p"),
                            ("port x : in iron-plate @$p", "the parameter $p"),
                            ("a = Assembler<recipe=pipe> @($p, 0)", "the parameter $p"),
                            ("a = Assembler<recipe=pipe> size $p", "size $p"),
@@ -81,7 +81,7 @@ class ParseTest(unittest.TestCase):
 
     def test_an_unknown_parameter_in_the_body(self):
         with self.assertRaises(FkSyntaxError) as cm:
-            lang.parse("module M<plate> size 7x3 {\n  port x : in $ore @s0\n}")
+            lang.parse("module M<plate> size 7x3 {\n  port x : in $ore @(0, 2, s)\n}")
         self.assertIn("$ore: module M has no parameter ore (its parameters: plate)",
                       str(cm.exception))
 
@@ -94,7 +94,7 @@ class ParseTest(unittest.TestCase):
 
     def test_an_index_is_a_whole_number(self):
         with self.assertRaises(FkSyntaxError):
-            lang.parse("module M<p> size 1x1 {\n  port x : in $p[a] @s0\n}")
+            lang.parse("module M<p> size 1x1 {\n  port x : in $p[a] @(0, 0, s)\n}")
 
 
 class InstanceTest(unittest.TestCase):
@@ -114,7 +114,7 @@ class InstanceTest(unittest.TestCase):
 
     def test_defaults_and_their_override(self):
         src = ("module M<recipe=iron-gear-wheel> size 5x5 {\n"
-               "  a = Assembler<recipe=$recipe> @(1, 1)\n}\n")
+               "  a = Assembler<recipe=$recipe> @(2, 2)\n}\n")
         self.assertEqual(flat_of(src + "x = M").machines["x/a/m0"].recipe, "iron-gear-wheel")
         self.assertEqual(flat_of(src + "x = M<recipe=pipe>").machines["x/a/m0"].recipe, "pipe")
         self.assertEqual(flat_of(src + "x = M").insts["x"].params, {"recipe": "iron-gear-wheel"})
@@ -130,7 +130,7 @@ class InstanceTest(unittest.TestCase):
         self.assertEqual(flat.machines["c/a/m0"].recipe, "electronic-circuit")
 
     def test_a_list_spreads_into_one_lane(self):
-        flat = flat_of("module M<ins> size 3x3 {\n  port m : in $ins @s0\n  c = Chest<provider>"
+        flat = flat_of("module M<ins> size 3x3 {\n  port m : in $ins @(0, 2, s)\n  c = Chest<provider>"
                        " @(1, 1)\n  net n items $ins: m -> c\n}\nx = M<ins=iron-ore|coal>")
         self.assertEqual(flat.ports["x/m"].items, ["iron-ore", "coal"])
         self.assertEqual(flat.nets["x/n"].items, ["iron-ore", "coal"])
@@ -171,7 +171,7 @@ x = M<item=iron-plate, sig=signal-A, k=3>""")
         self.assertEqual(flat.machines["d/f/m0"].recipe, "iron-plate")
 
     def test_a_module_without_parameters_is_unchanged(self):
-        src = "module M size 5x5 {\n  a = Assembler<recipe=pipe> @(1, 1)\n}\nx = M<duty=0.5>"
+        src = "module M size 5x5 {\n  a = Assembler<recipe=pipe> @(2, 2)\n}\nx = M<duty=0.5>"
         flat = flat_of(src)
         self.assertEqual(flat.insts["x"].params, {"duty": 0.5})
         self.assertEqual(flat.machines["x/a/m0"].duty, 0.5)
@@ -207,11 +207,11 @@ class RefusalTest(unittest.TestCase):
 
     def test_stack_still_checks_the_ports_after_substitution(self):
         # a cell whose two ends carry different items once substituted
-        refused(self, "module M<a, b> size 3x3 {\n  port i : in $a @s1\n  port o : out $b @n1\n"
+        refused(self, "module M<a, b> size 3x3 {\n  port i : in $a @(1, 2, s)\n  port o : out $b @(1, 0, n)\n"
                       "  stack i -> o\n  c = Chest<provider> @(1, 1)\n  net n: i -> c\n}\n"
                       "s = Stack<cell=M, n=2, a=iron-ore, b=copper-ore>",
                 "one port in and one out, carrying the same items")
-        flat_of("module M<a, b> size 3x3 {\n  port i : in $a @s1\n  port o : out $b @n1\n"
+        flat_of("module M<a, b> size 3x3 {\n  port i : in $a @(1, 2, s)\n  port o : out $b @(1, 0, n)\n"
                 "  stack i -> o\n  c = Chest<provider> @(1, 1)\n  net n: i -> c, o\n}\n"
                 "s = Stack<cell=M, n=2, a=iron-ore, b=iron-ore>")
 
@@ -239,8 +239,8 @@ class StackTest(unittest.TestCase):
     def test_the_head_takes_what_it_declares(self):
         src = CELLS + """
 module Head<plate, extra=1> size 7x3 {
-  port ore_out : out iron-ore @n0
-  port pl_in   : in  $plate @n6
+  port ore_out : out iron-ore @(0, 0, n)
+  port pl_in   : in  $plate @(6, 0, n)
   feed = Chest<requester, item=iron-ore, rate=$extra> @(0, 1)
   box  = Chest<provider> @(6, 1)
   net a: feed -> ore_out

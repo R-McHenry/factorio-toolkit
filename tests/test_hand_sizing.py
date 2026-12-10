@@ -17,8 +17,8 @@ CAT = Catalog.load()
 CAB = """
 module Cab size 20x14 {
   q  = Chest<requester, item=copper-plate, rate=2> @(1, 6)
-  a1 = Assembler<recipe=copper-cable> @(7, 2)
-  a2 = Assembler<recipe=copper-cable> @(7, 9)
+  a1 = Assembler<recipe=copper-cable> @(8, 3)
+  a2 = Assembler<recipe=copper-cable> @(8, 10)
   b  = Chest<provider, rate=4> @(18, 6)
   net cu: q -> a1, a2
   net k: a1, a2 -> b
@@ -110,7 +110,7 @@ class SizingTest(_Fresh):
         # hand alone serves, priced against the short one and the belts in one search (the
         # finish's target 3), and the key names that and nothing more: ``(key, side, "far")``
         flat, lay = placed(CAB.replace("rate=2", "rate=0.5").replace(", rate=4", "").replace(
-            "a2 = Assembler<recipe=copper-cable> @(7, 9)\n", "").replace("a1, a2", "a1"))
+            "a2 = Assembler<recipe=copper-cable> @(8, 10)\n", "").replace("a1, a2", "a1"))
         seen = []
         real = route.unit_parts
 

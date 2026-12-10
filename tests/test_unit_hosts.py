@@ -30,7 +30,7 @@ _BELTS = ("transport-belt", "underground-belt", "splitter")
 # hands; a belt of its own is eight between two long hands (twelve between short ones)
 RIDE = """
 fe   = Chest<requester, item=iron-plate, rate=2/s> @(0, 5)
-g    = Assembler<recipe=iron-gear-wheel> @(26, 4)
+g    = Assembler<recipe=iron-gear-wheel> @(27, 5)
 cu   = Chest<requester, item=copper-plate, rate=1/s> @(4, 3)
 k    = {consumer}
 net fe_: fe -> g
@@ -43,9 +43,9 @@ CHEST = "Chest<provider> @(19, 3)"
 # plates too, and is no consumer of the iron net): iron on that belt would end in the circuits
 POISON = """
 cab  = Chest<requester, item=copper-cable, rate=2/s> @(0, 5)
-c    = Assembler<recipe=electronic-circuit> @(26, 4)
+c    = Assembler<recipe=electronic-circuit> @(27, 5)
 fe   = Chest<requester, item=iron-plate, rate=1/s> @(4, 3)
-k    = Assembler<recipe=iron-gear-wheel> @(18, 1)
+k    = Assembler<recipe=iron-gear-wheel> @(19, 2)
 net cab_: cab -> c
 net fe_: fe -> k
 """
@@ -53,7 +53,7 @@ net fe_: fe -> k
 # one chest and one assembler a tile apart: two nets, one gap
 ONE_HAND = """
 q   = Chest<requester, item="iron-plate,iron-gear-wheel"> @(5, 5)
-e   = Assembler<recipe=transport-belt> @(7, 4)
+e   = Assembler<recipe=transport-belt> @(8, 5)
 net fe items iron-plate: q -> e
 net gw items iron-gear-wheel: q -> e
 """
@@ -299,7 +299,7 @@ class RideTest(Judged):
 # into steel and any fuel, whatever its modelled recipe)
 FURNACE = """
 fe   = Chest<requester, item=iron-ore, rate=2/s> @(0, 5)
-g    = Furnace<recipe=iron-plate> @(26, 4)
+g    = Furnace<recipe=iron-plate> @(27, 5)
 cu   = Chest<requester, item={rider}, rate=1/s> @(4, 3)
 k    = {consumer}
 net fe_: fe -> g
@@ -352,13 +352,13 @@ class FurnaceTest(Judged):
 # what the negotiation knew after another net had taken that lane, gears and wood on one lane)
 RIDERS = """
 h = Chest<requester, item=electronic-circuit, rate=1/s> @(0, 7)
-hc = Assembler<recipe=constant-combinator> @(36, 6)
+hc = Assembler<recipe=constant-combinator> @(37, 7)
 c0 = Chest<requester, item=iron-gear-wheel, rate=0.5/s> @(21, 9)
-m0 = Assembler<recipe=burner-inserter> @(30, 9)
+m0 = Assembler<recipe=burner-inserter> @(31, 10)
 c1 = Chest<requester, item=wood, rate=0.5/s> @(15, 5)
-m1 = Assembler<recipe=wooden-chest> @(30, 3)
+m1 = Assembler<recipe=wooden-chest> @(31, 4)
 c2 = Chest<requester, item=coal, rate=0.5/s> @(3, 5)
-m2 = Assembler<recipe=grenade> @(21, 3)
+m2 = Assembler<recipe=grenade> @(22, 4)
 net host: h -> hc
 net r0: c0 -> m0
 net r1: c1 -> m1

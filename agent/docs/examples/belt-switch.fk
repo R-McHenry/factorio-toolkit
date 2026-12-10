@@ -11,9 +11,9 @@ import FurnB from "beacon-cells.fk"
 # steel plate from iron ore, sealed: 13 iron furnaces feed 15 steel furnaces. One ore belt in on
 # the south edge, steel out on the east edge, and iron plates tapped off the plate belt beside it
 module SteelMod size 30x58 {
-  port fe_in  : in  iron-ore | iron-ore @s3
-  port st_out : out steel-plate         @e10
-  port fe_tap : out iron-plate          @e30
+  port fe_in  : in  iron-ore | iron-ore @(3, 57, s)
+  port st_out : out steel-plate         @(29, 10, e)
+  port fe_tap : out iron-plate          @(29, 30, e)
   fea = Stack<cell=FurnB, n=13, plate=iron-plate, ore=iron-ore>    @(0, 43)
   sa  = Stack<cell=FurnB, n=15, plate=steel-plate, ore=iron-plate> @(11, 43)
   net fe:    fe_in -> fea.ore_in
@@ -25,13 +25,13 @@ module SteelMod size 30x58 {
 # radar on the same channel sends what the hub holds (green) and what it wants (red). Each
 # decider says "want" while held < wanted; the two output nets run only while their item is wanted
 module SteelBay size 40x66 {
-  port ore : in  iron-ore | iron-ore       @w4
-  port out : out steel-plate | iron-plate  @e40
+  port ore : in  iron-ore | iron-ore       @(0, 4, w)
+  port out : out steel-plate | iron-plate  @(39, 40, e)
   c1 = SteelMod @(4, 2)
   net ore_ items iron-ore: ore -> c1.fe_in
-  sd     = Entity<name=radar, cb.mode=2, cb.universe_channel={type: virtual, name: signal-1}> @(14, 61)
-  want_p = Decider<if="green.steel-plate < red.steel-plate", out="steel-plate=1"> @(17, 61)
-  want_t = Decider<if="green.iron-plate < red.iron-plate", out="iron-plate=1">    @(18, 61)
+  sd     = Entity<name=radar, cb.mode=2, cb.universe_channel={type: virtual, name: signal-1}> @(15, 62)
+  want_p = Decider<if="green.steel-plate < red.steel-plate", out="steel-plate=1"> @(17, 62)
+  want_t = Decider<if="green.iron-plate < red.iron-plate", out="iron-plate=1">    @(18, 62)
   wire sdr red:   sd -> want_p.in, want_t.in
   wire sdg green: sd -> want_p.in, want_t.in
   wire sw red:    want_p.out, want_t.out
@@ -48,4 +48,3 @@ box = Chest<provider, limit=8>                   @(60, 44)
 
 net feed: ore -> bay.ore
 net take limited "the bay's switch stops each lane while the hub has enough": bay.out -> box
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

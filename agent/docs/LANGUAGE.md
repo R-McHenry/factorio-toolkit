@@ -7,7 +7,7 @@ chapter of `EXAMPLES.md` that uses it. Learn from the chapters; look things up h
 
 ```
 import FurnaceCell from "cells.fk"
-ore = MinerRow<n=4, resource=iron-ore> @(16, 9, rot 2)                          # 4 drills, turned 180
+ore = MinerRow<n=4, resource=iron-ore> @(15, 8, rot 2)                          # 4 drills, turned 180
 col = Stack<cell=FurnaceCell, n=8, plate=iron-plate, ore=iron-ore> @(10, 12)   # 8 furnaces in a line
 box = Chest<provider, limit=4> @(30, 40)
 net ore_:   ore -> col.ore_in             # the drills' ore goes up the line
@@ -18,7 +18,7 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 
 | statement | snippet | chapter |
 |---|---|---|
-| instance | `name = Kind<param=value, ...> @(x, y)` or `@(x, y, rot r)`: the instance's origin (its (0, 0)) goes at (x, y), inside the factory's plot; `rot` turns it r quarter turns clockwise about that point, so a row or module that grows never moves what stood. A single machine (a chest, a pump, an inserter) turns the same way: its origin is the top-left corner of its footprint facing north, so `p = Pump @(4, 0, rot 1)` covers tiles 2,0 and 3,0 (5.1; before, (x, y) was its top-left tile at every rot, and `fk migrate-frames` rewrites a design written that way). A Literal's origin is its file's (0, 0). An instance without `@` is unplaced (nothing lays it, its nets stay unrouted) until `fk layout` places it and `--write` puts the hint on its line (chapter 9); sealed modules without `@` are placed as territories, each a cell sized to its need | 1, 9 |
+| instance | `name = Kind<param=value, ...> @(x, y)` or `@(x, y, rot r)`: x and y are whole numbers naming a cell (a tile of the factory's plot), and the instance's origin cell (its (0, 0)) goes on that cell; `rot` turns it r quarter turns clockwise about that cell, which stays put, so a row or module that grows never moves what stood. A single machine (a chest, a pump, an assembler) is placed by the cell its centre rounds down to when it faces north: a 3x3 assembler by its middle tile, a 2x2 furnace by the bottom-right of its four, a 1x2 pump by its lower tile. It turns about that cell like everything else, so a machine with an even side moves over by a tile when turned: `f = Machine<machine=stone-furnace, ...> @(5, 5)` covers tiles 4..5 across and 4..5 down, and at `rot 1` it covers 5..6 across and 4..5 down; `p = Pump @(4, 1, rot 1)` covers tiles 4,1 and 5,1. A Literal's origin is its file's (0, 0). An instance without `@` is unplaced (nothing lays it, its nets stay unrouted) until `fk layout` places it and `--write` puts the hint on its line (chapter 9); sealed modules without `@` are placed as territories, each a cell sized to its need | 1, 9 |
 | `@patch(iron-ore)` | `ore = MinerRow<n=4, resource=iron-ore> @patch(iron-ore)`: a miner row on that ore instead of a position (`@patch("iron-ore#2")` for a numbered patch). Every drill's body stands on the ore and no drill's mining area (5x5) reaches another resource; on a mixed patch with no such spot the row goes where the fewest drills do, and those are left out (a drill the game's facts give resource filter slots would be filtered to the row's resource instead; none of the game's drills has any, 2.1.24): the `mixed-patch` check line names them. With `n=auto` the count is what the patch holds. The ore comes from the terrain file the surface names (`terrain patch`, `patch.terrain.json`), never from the world | 3 |
 | `net` | `net NAME: drivers -> consumers`: one belt (or pipe; one lane of a shared belt, `lanes`). A ref names an instance (`gears`), a port (`line.c_in`), a cell's port (`cols[2].pl`, `cols[*].pl`) or a Literal's named machine (`std.asm1`). Options below | 1 |
 | `net ... items a, b:` | `net s items iron-plate, coal: ...`: the items declared; else what the drivers make | 7 |
@@ -50,10 +50,10 @@ net plates: col.pl_out -> box             # the plates into a provider chest
 | `behave` | `behave fuel_saver on fuel_ctl { ... }`: what a control loop is meant to do (Circuits, below) | 9 |
 | `import` | `import SmelterPair, AsmCell1 from "cells.fk"`: modules and kinds from another file, with the modules and kinds they are built of. `import Gears from "gears.fk"` in the world design makes a file with no module a plot | 7, 12 |
 | `module` | `module NAME<p, q=default> [buffer] [size WxH \| box (x0,y0) (x1,y1) \| shape (x,y) (x,y) ...] { ... }`: a reusable part written like a factory; its frame a box or a polygon (Modules, below) | 6 |
-| `box` | `module IronLine box (-16,-24) (12,12) { ... }`: the frame as a box anywhere about the module's origin, top-left and bottom-right corners, so a module whose turned parts lie behind its origin seals round them (5.1.1). `size WxH` is `box (0,0) (W,H)`. Inside, hints are the module's own coordinates as anywhere; a port counts along its side from the box's west or north end (`@n0` is the box's north-west corner tile) | 6 |
-| `port` | `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[pos][L\|R]` inside a module (Modules, below) | 6 |
+| `box` | `module IronLine box (-16,-24) (11,11) { ... }`: the frame as a box of cells anywhere about the module's origin cell, its top-left and bottom-right cells (both in the box, so this one is 28 wide and 36 tall; `size WxH` is `box (0,0) (W-1,H-1)`), so a module whose turned parts lie behind its origin seals round them. Inside, hints are the module's own coordinates as anywhere; a pinned port names its cell there too (`@(-16, -24, n)` is the north side of the box's north-west corner cell) | 6 |
+| `port` | `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[L\|R]` or `@(x, y, side[L\|R])` inside a module (Modules, below) | 6 |
 | `stack` | `stack c_in -> c_out, p_out -> p_in` inside a cell: pairs each NEAR port with its FAR port (Stacks, below) | 6 |
-| `keep-out` | `keep-out "water^2 + box:400,-200,460,-180"` at the top of a factory's file: nothing the build lays stands on that footprint (map tiles). Not inside a module: a module's inside keeps to its `shape` | 15 |
+| `keep-out` | `keep-out "water^2 + box:400,-200,459,-181"` at the top of a factory's file: nothing the build lays stands on that footprint (map tiles). Not inside a module: a module's inside keeps to its `shape` | 15 |
 | `kind` | `kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>`: a name with defaults; `kind CopperCell = FurnaceCell<plate=copper-plate, ore=copper-ore>` a kind of a module. The instance's own parameters win. At the top of a file; not of `Literal` or `Bus`, not inside a module, no loops | 6, 7 |
 | `tiers` | `tiers Assembler: assembling-machine-1, assembling-machine-2, assembling-machine-3`: what `machine=auto` may pick for that kind, the first the default; every entity on a line has the same size, energy and fluid boxes | 5 |
 
@@ -180,7 +180,7 @@ Lines grow from their head, so leave them room. Counts sized to a rate balance a
 
 ## Laid out, not built: `dnp`
 
-`gears = Assembler<recipe=iron-gear-wheel, dnp> @(24, 12)`, `dnp mall1, sci3.packs`, or
+`gears = Assembler<recipe=iron-gear-wheel, dnp> @(25, 13)`, `dnp mall1, sci3.packs`, or
 `Stack<..., built=8>`. A DNP piece keeps its place and its routes, so nothing moves round it; it
 is not built and makes, takes and asks for nothing. `out\route.txt`: `dnp N entities laid but not
 built`. It is how a staged build takes something down too: a built thing on a DNP piece is
@@ -193,7 +193,7 @@ takes it off).
 module GearRib size 16x10 {
   port iron : in iron-plate @w        # plates in at the west edge
   port gear : out iron-gear-wheel @e  # gears out at the east edge
-  g = Assembler<recipe=iron-gear-wheel> @(4, 3)
+  g = Assembler<recipe=iron-gear-wheel> @(5, 4)
   net fe: iron -> g
   net g: g -> gear
 }
@@ -202,15 +202,15 @@ module GearRib size 16x10 {
 | | |
 |---|---|
 | sealed | a module with `port` lines or a `size` is sealed: its nets are its own, and the only way in or out is a port; a crossing elsewhere is `crosses-frame`; a machine or belt past the frame is a `FRAME` line. Its inside routes once and is stored (chapter 11). A level (the top of a file, or one sealed module) that routes more than 60 nets is `flat`: seal a sub-unit |
-| `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[pos][L\|R]` | a lane of one belt end on the frame's edge (it takes no tile): `item \| item2` the two lanes, the same item twice one item on both lanes; `@s5` tile 5 along the south side (from 0), else the side facing what it connects to; the belt crosses from the tile outside to the tile inside. `inout` is a pass-through for a chain piece. A net names a port only in the module that declares it; from outside it is `inst.port` |
-| fluid port | `port gas_in : in petroleum-gas @s5`: one pipe across the edge, one fluid, `in` or `out`, no lanes (chapter 6) |
-| wire port | `port gear_ctl : wire red\|green @n7`: a circuit connection point on the frame's edge, placed and turned as an item port is. Inside, it is a wire named `gear_ctl`: `when gear_ctl.S < N` on a machine or a net, `wire gear_ctl red: a -> b` to join more ends to it. From the parent, `inst.gear_ctl` is an end of any wire of its colour, and the two wires are one network (Circuits, below; chapter 9) |
+| `port NAME : in\|out\|inout ITEM [\| ITEM2] @side[L\|R]` or `@(x, y, side[L\|R])` | a lane of one belt end on the frame's edge (it takes no tile): `item \| item2` the two lanes, the same item twice one item on both lanes; pinned, it is the edge of a cell: `@(5, 9, s)` is the south side of cell (5, 9), a cell of the module's own frame that lies on its south side (any other cell is a syntax error); with the side alone (`@s`) the build picks the cell facing what it connects to; the belt crosses from the tile outside to the tile inside. `inout` is a pass-through for a chain piece. A net names a port only in the module that declares it; from outside it is `inst.port` |
+| fluid port | `port gas_in : in petroleum-gas @(5, 9, s)`: one pipe across the edge, one fluid, `in` or `out`, no lanes (chapter 6) |
+| wire port | `port gear_ctl : wire red\|green @(7, 0, n)`: a circuit connection point on the frame's edge, placed and turned as an item port is. Inside, it is a wire named `gear_ctl`: `when gear_ctl.S < N` on a machine or a net, `wire gear_ctl red: a -> b` to join more ends to it. From the parent, `inst.gear_ctl` is an end of any wire of its colour, and the two wires are one network (Circuits, below; chapter 9) |
 | width | a port is as wide as the belt inside carries its item: both lanes there make it a both-lane port (15/s on yellow) |
 | parameters | `module FurnaceCell<plate, ore=iron-ore> size 7x3`: a parameter without a default is required. `$p` stands for its value wherever a word may stand (a port's item, a net's `items`, a parameter value, a signal, a `set` value, inside a quoted string: `if="green.$in < $lo"`), never for an instance, net or port name, a position or the size. Values are words, numbers or lists; `ins=a\|b` is a list, `$ins[0]` one item of it; there is no arithmetic (chapter 6, 7) |
 | `duty=`, `dnp` | every module takes them; any other parameter it doesn't declare is refused |
 | `buffer` | `module LoopEnd buffer size 1x3 { ... }`: its ports are a buffer's ends (Buffers, below) |
 | overlap | two sealed frames may overlap: an `overlap` warning (declared frames that share tiles warn too, while the hulls don't meet), and the shared tiles are both modules' to route on; `place --overlap a+b` in the build script says a pair is meant (compaction): a line in place of the warning, and `overlap-clash` per tile both lay an entity on |
-| `shape` | `module Mod shape (0,0) (24,0) (24,12) (16,20) (8,20) (0,12) { ... }`: the frame as a closed polygon where `size WxH` stands, whole-number corners in tiles about the module's origin (behind it too, 5.1.1), its edges on tile boundaries; the tiles whose centres it holds are the frame, the rest of its box is the parent's ground. `@n12` is the shape's outermost tile in column 12; a column the shape does not reach is `port-off-frame` and the port moves to the nearest boundary tile of that side; a self-crossing or flat polygon is `bad-shape` and the module is read as its box. `@(x, y, rot r)` turns the polygon about its origin as it turns a box (chapter 6) |
+| `shape` | `module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) { ... }`: the frame as a closed polygon where `size WxH` stands, its corners cells about the module's origin cell (behind it too); a cell is in the frame when its centre is on or inside the polygon through the corner cells' centres, so every corner and every cell an edge passes through the middle of is in, and the rest of its box is the parent's ground. a pinned port names a cell on the shape's boundary: `@(12, 0, n)` is its outermost cell in column 12 on the north side, and a cell that is not that one is a syntax error; a self-crossing or flat polygon is `bad-shape` and the module is read as its box. `@(x, y, rot r)` turns the polygon about its origin as it turns a box (chapter 6) |
 | the frame read | a sealed module's frame is read in three steps, each refining the last: the **hull** it achieved when it was last built (`out\frames.json`, written by the build: its machines and belts, one tile around, clipped to the frame it was built in; dropped when the module's inside changes), else the **territory** `fk layout` assigned the instance (`out\territories.json`), else the declaration. The parent's layout and build read the hull, so what a module leaves free is its parent's ground; `fk layout FILE MODULE` lays the inside out in the declared or assigned frame; `fk explain FILE INST` prints frame, territory and hull as rows of `#` and `.` (chapter 6) |
 | `fk explain FILE INST` | an instance as its entities and nets, with its size; a module's internals are its own and a parent change never re-routes them |
 
@@ -218,12 +218,12 @@ module GearRib size 16x10 {
 
 ```
 module Cell size 9x3 {
-  port f_in  : in  iron-plate      @s1       # the feed: in at the south edge,
-  port f_out : out iron-plate      @n1       # on to the next cell at the north edge
-  port g_in  : in  iron-gear-wheel @n7       # the product: from the cell beyond,
-  port g_out : out iron-gear-wheel @s7       # back toward the head
+  port f_in  : in  iron-plate      @(1, 2, s)       # the feed: in at the south edge,
+  port f_out : out iron-plate      @(1, 0, n)       # on to the next cell at the north edge
+  port g_in  : in  iron-gear-wheel @(7, 0, n)       # the product: from the cell beyond,
+  port g_out : out iron-gear-wheel @(7, 2, s)       # back toward the head
   stack f_in -> f_out, g_out -> g_in
-  a = Assembler<recipe=iron-gear-wheel> @(3, 0)
+  a = Assembler<recipe=iron-gear-wheel> @(4, 1)
   net f: f_in -> a, f_out
   net g: g_in, a -> g_out
 }
@@ -433,11 +433,11 @@ twice, a condition that isn't one. The rate model takes a raw condition as alway
 
 ```
 signal temp = signal-T                            # a signal, pinned to a game signal
-reactor = Reactor<read=temperature, signal=temp>  @(2, 5)
+reactor = Reactor<read=temperature, signal=temp>  @(4, 7)
 k       = Constant<signals="stop=1, iron-plate=50"> @(0, 0)
 wire fuel_ctl red: reactor -> fuel                # drivers -> consumers; red or green
 net fuel: cells -> reactor  when fuel_ctl.temp < 550       # a gated net
-gears = Assembler<recipe=iron-gear-wheel> @(9, 0) when network.iron-gear-wheel < 400
+gears = Assembler<recipe=iron-gear-wheel> @(10, 1) when network.iron-gear-wheel < 400
 ```
 
 | | |
@@ -456,8 +456,8 @@ the ones between your entities that the source lacks (`out\apply.txt`: `wires: 3
 ```
 signal A = signal-A
 signal S = signal-S
-latch  = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 2)
-double = Arithmetic<calc="green.A * 2", out="S"> @(9, 2)
+latch  = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 3)
+double = Arithmetic<calc="green.A * 2", out="S"> @(9, 3)
 wire level green: acc -> latch.in
 wire hold  red:   latch.out -> latch.in       # its own output back in: a latch
 ```
@@ -468,7 +468,7 @@ wire hold  red:   latch.out -> latch.in       # its own output back in: a latch
 | `Arithmetic<calc="A OP B", out="S">` | `A` a signal (or `each`), `B` a signal or a whole number, `OP` one of `+ - * / % ^ << >> AND OR XOR`, with spaces |
 | `x.in`, `x.out` | a combinator's two sides: a wire's consumer end is `x.in`, its driver end `x.out`; a bare `x` takes the side its end needs; `out` back to `in` is a latch's memory |
 | from outside | a wire inside an unsealed module is named by its path: `shed.hold.S` in a `when`, `shed.latch.in` as a wire's end; a sealed module keeps its inside to itself (the library's `Hysteresis`, chapter 10), and a wire reaches in only through a wire port: `wire W red: bus -> mod.ctl` |
-| wire port | `port ctl : wire red @n7` in a sealed module (Modules, above). The parent's wire and the port's are one network, laid between the real ends: directly within a wire's reach, else through a medium pole on the port's tile and the area's poles. `no-wire` on `port mod.ctl`: used inside with no wire outside (what it gates never opens or always does), or wired outside and used by nothing inside |
+| wire port | `port ctl : wire red @(7, 0, n)` in a sealed module (Modules, above). The parent's wire and the port's are one network, laid between the real ends: directly within a wire's reach, else through a medium pole on the port's tile and the area's poles. `no-wire` on `port mod.ctl`: used inside with no wire outside (what it gates never opens or always does), or wired outside and used by nothing inside |
 
 ### What a loop is meant to do: `behave`
 
@@ -520,10 +520,10 @@ the surface file's `power grid X,Y` names the world's grid, whose poles the cove
 ```
 power main: cover all                 # everything no other domain names
 power labs: cover field               # the lab field alone
-acc  = Accumulator<read=A> @(30, 4)
+acc  = Accumulator<read=A> @(31, 5)
 shed = Hysteresis<in=A, out=S, lo=20, hi=80> @(32, 4)
 wire level green: acc -> shed.latch.in
-sw = PowerSwitch @(36, 4) when shed.hold.S = 0
+sw = PowerSwitch @(37, 5) when shed.hold.S = 0
 copper feed: main -> sw.left
 copper load: sw.right -> labs
 ```

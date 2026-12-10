@@ -3,15 +3,15 @@
 # inserter, x14 fast, x15 long-handed), and passes them west: over the x7 belt by a long-handed
 # inserter, then by a fast one. Stack<cell=LabRowB, n=K> stacks rows edge to edge (3 tall each).
 module LabRowB size 16x3 {
-  port r_in  : in  automation-science-pack @s7
-  port r_out : out automation-science-pack @n7
-  port g_in  : in  logistic-science-pack   @s14
-  port g_out : out logistic-science-pack   @n14
-  port b_in  : in  chemical-science-pack   @s15
-  port b_out : out chemical-science-pack   @n15
+  port r_in  : in  automation-science-pack @(7, 2, s)
+  port r_out : out automation-science-pack @(7, 0, n)
+  port g_in  : in  logistic-science-pack   @(14, 2, s)
+  port g_out : out logistic-science-pack   @(14, 0, n)
+  port b_in  : in  chemical-science-pack   @(15, 2, s)
+  port b_out : out chemical-science-pack   @(15, 0, n)
   stack r_in -> r_out, g_in -> g_out, b_in -> b_out
   west = Literal<file="labrowb.json"> @(0, 0)
-  east = Lab @(10, 0)
+  east = Lab @(11, 1)
   net r: r_in -> east, r_out
   net g: g_in -> east, g_out
   net b: b_in -> east, b_out

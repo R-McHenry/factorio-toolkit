@@ -17,14 +17,14 @@ from fkcore.frame import Frame, ShapeError, shape_problem
 
 CAT = Catalog.load()
 
-L_VERTS = [(0, 0), (20, 0), (20, 8), (10, 8), (10, 16), (0, 16)]      # a 20x16 box less its SE 10x8
-HEX_VERTS = [(0, 0), (20, 0), (20, 18), (12, 26), (8, 26), (0, 18)]   # a 20x18 box with a 1:1 foot
+L_VERTS = [(0, 0), (19, 0), (19, 7), (9, 7), (9, 15), (0, 15)]      # a 20x16 box less its SE 10x8
+HEX_VERTS = [(0, 0), (19, 0), (19, 17), (11, 25), (8, 25), (0, 17)]   # a 20x18 box with a 1:1 foot
 
 ELL = """
-module Ell shape (0,0) (20,0) (20,8) (10,8) (10,16) (0,16) {
+module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {
   port fe_in : in iron-plate @w
-  port g_out : out iron-gear-wheel @n12
-  a = Assembler<recipe=iron-gear-wheel> @(4, 6)
+  port g_out : out iron-gear-wheel @(12, 0, n)
+  a = Assembler<recipe=iron-gear-wheel> @(5, 7)
   net fe: fe_in -> a
   net g: a -> g_out
 }
@@ -38,8 +38,8 @@ net gears: ell.g_out -> c
 BOX_MOD = """
 module M size 20x10 {
   port fe_in : in iron-plate @w
-  port g_out : out iron-gear-wheel @n12
-  a = Assembler<recipe=iron-gear-wheel> @(8, 3)
+  port g_out : out iron-gear-wheel @(12, 0, n)
+  a = Assembler<recipe=iron-gear-wheel> @(9, 4)
   net fe: fe_in -> a
   net g: a -> g_out
 }
@@ -82,16 +82,16 @@ class FrameTest(unittest.TestCase):
         self.assertEqual(b.turn(2), b)
         self.assertEqual(Frame.from_box(2, 1, 6, 4).box, (2, 1, 6, 4))
 
-    def test_polygon_rasterises_on_tile_boundaries(self):
+    def test_polygon_holds_the_cells_on_and_inside_it(self):
         f = Frame.from_polygon(L_VERTS)
         self.assertEqual((f.box, f.area, f.is_box), ((0, 0, 20, 16), 240, False))
         rows = f.rows_text()
         self.assertEqual(rows[0], "#" * 20)
         self.assertEqual(rows[8], "#" * 10 + "." * 10)
         self.assertTrue(f.contains(9, 15) and not f.contains(10, 8) and (19, 7) in f)
-        # a box with a tapering foot: both slopes 1:1, so row y below 18 holds the tile centres
-        # strictly between x = y - 18 and x = 38 - y: 18, 16, ... 4 tiles (a centre on the edge
-        # is outside: the frame is the tiles whose centres the polygon holds)
+        # a box with a tapering foot: both slopes 1:1 through cells' middles, so row y below 17
+        # holds the cells from x = y - 17 to x = 36 - y: 18, 16, ... 4 cells (a cell an edge
+        # passes through the middle of is in)
         hexish = Frame.from_polygon(HEX_VERTS)
         self.assertEqual(hexish.area, 20 * 18 + sum(range(4, 19, 2)))
         self.assertEqual(hexish.rows_text()[18], "." + "#" * 18 + ".")
@@ -168,8 +168,8 @@ class ShapeLineTest(unittest.TestCase):
             lang.parse("module M shape (0,0) (4.5,0) (4,4) { }", "t.fk")
 
     def test_self_crossing_is_bad_shape_and_the_module_is_its_box(self):
-        text = ELL.replace("shape (0,0) (20,0) (20,8) (10,8) (10,16) (0,16)",
-                           "shape (0,0) (20,16) (20,0) (0,16)")
+        text = ELL.replace("shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15)",
+                           "shape (0,0) (19,15) (19,0) (0,15)")
         flat, lay, notes = placed(text)
         bad = [c for c in flat.checks if c.code == "bad-shape"]
         self.assertEqual(len(bad), 1, [str(c) for c in flat.checks])
@@ -180,7 +180,7 @@ class ShapeLineTest(unittest.TestCase):
         self.assertEqual(notes, [])
 
     def test_a_rectangle_shape_builds_as_its_size(self):
-        as_shape = BOX_MOD.replace("size 20x10", "shape (0,0) (20,0) (20,10) (0,10)")
+        as_shape = BOX_MOD.replace("size 20x10", "shape (0,0) (19,0) (19,9) (0,9)")
         fa, la, _ = placed(BOX_MOD)
         fb, lb, _ = placed(as_shape)
         self.assertTrue(expand.own_frame(fb.insts["m"]).is_box)
@@ -200,23 +200,24 @@ class PortsOnTheShapeTest(unittest.TestCase):
         self.assertEqual(notes, [])
         self.assertEqual((lay.ports["ell.g_out"].x, lay.ports["ell.g_out"].y), (12, 0))
         # a pin on the arm's north: column 15 of the south side is the notch's edge, y 7
-        text = ELL.replace("@n12", "@s15")
+        text = ELL.replace("@(12, 0, n)", "@(15, 7, s)")
         flat, lay, _ = placed(text)
         self.assertEqual((lay.ports["ell.g_out"].x, lay.ports["ell.g_out"].y), (15, 7))
         self.assertEqual([c.code for c in flat.checks if c.code.startswith("port")], [])
 
-    def test_off_frame_pin_is_a_check_line_and_moves(self):
-        flat, lay, notes = placed(ELL.replace("@n12", "@n25"))
-        off = [c for c in flat.checks if c.code == "port-off-frame"]
-        self.assertEqual(len(off), 1, [str(c) for c in flat.checks])
-        self.assertIn("does not reach column 25", off[0].msg)
-        self.assertIn("19,0", off[0].msg)
-        self.assertEqual((lay.ports["ell.g_out"].x, lay.ports["ell.g_out"].y), (19, 0))
-        self.assertEqual(notes, [])
+    def test_off_frame_pin_is_refused(self):
+        # a cell the shape's side does not hold is a syntax error: no column 25, and (15, 15) is
+        # in the notch, below the south side's cell of column 15
+        for edge, words in (("@(25, 0, n)", "has no cell on its n side in that column"),
+                            ("@(15, 15, s)", "not on the s side of module Ell's frame; the one in "
+                                             "its column is (15, 7)")):
+            with self.assertRaises(lang.FkSyntaxError) as cm:
+                lang.parse(ELL.replace("@(12, 0, n)", edge), "t.fk")
+            self.assertIn(words, str(cm.exception))
 
     def test_unpinned_port_faces_its_partner_on_the_boundary(self):
         # an out port on the east side with its partner in the notch: the inner edge, x 9
-        text = ELL.replace("@n12", "@e")
+        text = ELL.replace("@(12, 0, n)", "@e")
         flat, lay, _ = placed(text)
         p = lay.ports["ell.g_out"]
         self.assertIn((p.x, p.y), Frame.from_polygon(L_VERTS).boundary("e"))
@@ -227,7 +228,7 @@ class PortsOnTheShapeTest(unittest.TestCase):
         self.assertEqual(route.seal_checks(flat, r.layout, CAT), [])
 
     def test_a_record_off_the_boundary_is_chosen_again(self):
-        flat = flat_of(ELL.replace("@n12", "@e"))
+        flat = flat_of(ELL.replace("@(12, 0, n)", "@e"))
         port = flat.ports["ell/g_out"]
         on = fkpmod.PortRec("ell.g_out", 9, 12, 4, "L", "iron-gear-wheel")
         self.assertIsNone(expand.record_misfit(port, on))
@@ -239,7 +240,7 @@ class PortsOnTheShapeTest(unittest.TestCase):
 
 class ReadersTest(unittest.TestCase):
     def test_frame_shape_of_turns_about_the_origin(self):
-        flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(2, 2, rot 1)"))
+        flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(1, 2, rot 1)"))
         got = expand.frame_shape_of(flat, lay, "ell", CAT)
         rec = lay.insts["ell"]
         self.assertEqual(got, Frame.from_polygon(L_VERTS).turn(1).moved(rec.x, rec.y))
@@ -308,7 +309,7 @@ module Box size 8x6 {
         self.assertEqual(len(boxed[0][0]), 320)
 
     def test_layout_inside_the_shape_keeps_the_machine_in_the_polygon(self):
-        text = ELL.replace("a = Assembler<recipe=iron-gear-wheel> @(4, 6)", "a = Assembler<recipe=iron-gear-wheel>")
+        text = ELL.replace("a = Assembler<recipe=iron-gear-wheel> @(5, 7)", "a = Assembler<recipe=iron-gear-wheel>")
         flat = flat_of(text)
         built = layout.build_spec(flat, CAT, module="Ell")
         self.assertEqual(built.spec.box, (0, 0, 20, 16))
@@ -328,7 +329,7 @@ module Box size 8x6 {
         frame = (0, 0, 20, 16)
         self.assertEqual(expand.corner_hint((2, 2, 1), frame), (2 - 16, 2, 1))
         self.assertEqual(expand.origin_hint(expand.corner_hint((2, 2, 1), frame), frame), (2, 2, 1))
-        flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(20, 2, rot 1)"))
+        flat, lay, _ = placed(ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(19, 2, rot 1)"))
         self.assertEqual(expand.frame_of(flat, lay, "ell", CAT), (4, 2, 20, 22))
 
 

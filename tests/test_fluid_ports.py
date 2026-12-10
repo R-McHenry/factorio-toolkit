@@ -1,6 +1,6 @@
 """2.1 (PLAN-2.1 F): fluid ports.
 
-A port may carry a fluid (``port acid_in : in sulfuric-acid @w1``): one pipe connection on the
+A port may carry a fluid (``port acid_in : in sulfuric-acid @(0, 1, w)``): one pipe connection on the
 module's edge, no lanes. The fluid router treats it as a carrier and an attach point, a sealed
 module routes its fluids in its own frame, and ``stack A -> B`` threads one pipe through every
 cell (two cells' ports meet on one edge, so the stack's own nets lay nothing). Uranium ore takes
@@ -21,8 +21,8 @@ CAT = Catalog.load()
 #: A chemical cell: its petroleum gas comes in through a fluid port from a pipe outside.
 CHEM = """
 module PlasCell size 12x10 {
-  port gas_in : in petroleum-gas @w4
-  plas = ChemPlant<recipe=plastic-bar> @(5, 3)
+  port gas_in : in petroleum-gas @(0, 4, w)
+  plas = ChemPlant<recipe=plastic-bar> @(6, 4)
   cq   = Chest<requester, item=coal, request=20> @(2, 1)
   pbx  = Chest<storage> @(9, 1)
   net g: gas_in -> plas
@@ -38,10 +38,10 @@ net gas: gas -> cell.gas_in
 #: leaves through an out port for a battery plant outside.
 ACID = """
 module AcidCell size 12x10 {
-  port water_in : in water @w2
-  port acid_out : out sulfuric-acid @e6
-  port sulfur_in : in sulfur @w7
-  plant = ChemPlant<recipe=sulfuric-acid> @(5, 3)
+  port water_in : in water @(0, 2, w)
+  port acid_out : out sulfuric-acid @(11, 6, e)
+  port sulfur_in : in sulfur @(0, 7, w)
+  plant = ChemPlant<recipe=sulfuric-acid> @(6, 4)
   ib    = Chest<requester, item=iron-plate, request=20> @(2, 1)
   net w: water_in -> plant
   net s: sulfur_in -> plant
@@ -51,7 +51,7 @@ module AcidCell size 12x10 {
 water  = InfinityPipe<fluid=water, rate=30/s> @(0, 2)
 sulfur = Chest<requester, item=sulfur, request=50> @(0, 7)
 cell   = AcidCell @(6, 0)
-bat    = ChemPlant<recipe=battery> @(26, 5)
+bat    = ChemPlant<recipe=battery> @(27, 6)
 bq     = Chest<requester, item=iron-plate, request=20> @(30, 2)
 cq     = Chest<requester, item=copper-plate, request=20> @(30, 8)
 net water: water -> cell.water_in
@@ -65,10 +65,10 @@ net cu: cq -> bat
 #: electric drill on uranium, its ore onto the cell's through belt.
 DRILLS = """
 module AcidDrill size 7x7 {
-  port acid_in  : in  sulfuric-acid @w0
-  port acid_out : out sulfuric-acid @e0
-  port ore_in   : in  uranium-ore   @w6
-  port ore_out  : out uranium-ore   @e6
+  port acid_in  : in  sulfuric-acid @(0, 0, w)
+  port acid_out : out sulfuric-acid @(6, 0, e)
+  port ore_in   : in  uranium-ore   @(0, 6, w)
+  port ore_out  : out uranium-ore   @(6, 6, e)
   stack acid_in -> acid_out, ore_in -> ore_out
   d = MinerRow<n=1, resource=uranium-ore> @(0, 1)
   net a: acid_in -> d, acid_out
@@ -112,7 +112,7 @@ def build(test, text, size="60x60"):
 PORT = """
 module C size 12x10 {
   port g : PORT
-  plas = ChemPlant<recipe=plastic-bar> @(5, 3)
+  plas = ChemPlant<recipe=plastic-bar> @(6, 4)
   net g: g -> plas
 }
 c = C @(6, 0)
@@ -128,30 +128,30 @@ class RefusalTest(unittest.TestCase):
     def test_inout(self):
         # 3.0: a fluid inout port (a chain piece's, routing.fk's InlinePump) takes the way its net
         # outside runs; used both ways outside, it is refused
-        flat = elab(PORT.replace("PORT", "inout petroleum-gas @w4")
+        flat = elab(PORT.replace("PORT", "inout petroleum-gas @(0, 4, w)")
                     + "gas = InfinityPipe<fluid=petroleum-gas> @(0, 0)\nnet f: gas -> c.g\n")
         self.assertEqual((flat.ports["c/g"].dir, flat.ports["c/g"].inout), ("in", True))
         with self.assertRaises(ElabError) as e:
-            elab(PORT.replace("PORT", "inout petroleum-gas @w4")
+            elab(PORT.replace("PORT", "inout petroleum-gas @(0, 4, w)")
                  + "gas = InfinityPipe<fluid=petroleum-gas> @(0, 0)\n"
                    "net f: gas -> c.g\nnet f2: c.g -> gas2\n"
-                   "gas2 = Machine<entity=chemical-plant, recipe=plastic-bar> @(0, 6)\n")
+                   "gas2 = Machine<entity=chemical-plant, recipe=plastic-bar> @(1, 7)\n")
         self.assertIn("nets outside both feed it and take from it", str(e.exception))
 
     def test_a_lane_pin(self):
-        self.refused("in petroleum-gas @w4L", "a pipe has no lanes")
+        self.refused("in petroleum-gas @(0, 4, wL)", "a pipe has no lanes")
 
     def test_a_pair(self):
-        self.refused("in petroleum-gas | petroleum-gas @w4", "pipes have no lanes")
+        self.refused("in petroleum-gas | petroleum-gas @(0, 4, w)", "pipes have no lanes")
 
     def test_two_fluids(self):
-        self.refused("in petroleum-gas, water @w4", "a pipe holds one fluid")
+        self.refused("in petroleum-gas, water @(0, 4, w)", "a pipe holds one fluid")
 
     def test_a_fluid_and_an_item(self):
-        self.refused("in petroleum-gas, coal @w4", "petroleum-gas, coal need a port each")
+        self.refused("in petroleum-gas, coal @(0, 4, w)", "petroleum-gas, coal need a port each")
 
     def test_a_fluid_port_elaborates_as_a_pipe(self):
-        flat = elab(PORT.replace("PORT", "in petroleum-gas @w4"))
+        flat = elab(PORT.replace("PORT", "in petroleum-gas @(0, 4, w)"))
         edges = expand.port_edges(flat, expand.expand_factory(flat, CAT)[0], CAT)
         self.assertEqual([(k, p.fluid) for k, p in edges.items()], [("c/g", "petroleum-gas")])
         self.assertEqual(edges["c/g"].src, edges["c/g"].outside)      # an in port: from outside

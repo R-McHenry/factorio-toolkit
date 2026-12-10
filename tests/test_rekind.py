@@ -25,7 +25,7 @@ GEAR = [{"name": "transport-belt", "x": 0.5, "y": 1.5, "direction": 4},
 
 BEFORE = """\
 src  = Chest<requester, item=iron-plate, rate=1/s> @(0, 2)
-gear = Assembler<recipe=iron-gear-wheel> @(12, 2)
+gear = Assembler<recipe=iron-gear-wheel> @(13, 3)
 dst  = Chest<provider> @(28, 2)
 net fe: src -> gear
 net g: gear -> dst

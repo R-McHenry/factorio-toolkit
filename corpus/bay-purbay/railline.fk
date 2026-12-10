@@ -4,10 +4,10 @@ import FurnB from "pucells.fk"
 import Asm3B2 from "scicells.fk"
 
 module RailLine size 32x40 {
-  port ore_in   : in  iron-ore | iron-ore @s3
-  port stone_in : in  stone               @s22
-  port stick_in : in  iron-stick          @s28
-  port rail_out : out rail                @s31
+  port ore_in   : in  iron-ore | iron-ore @(3, 39, s)
+  port stone_in : in  stone               @(22, 39, s)
+  port stick_in : in  iron-stick          @(28, 39, s)
+  port rail_out : out rail                @(31, 39, s)
 
   fe   = Stack<cell=FurnB, n=8, plate=iron-plate, ore=iron-ore>    @(0, 32)
   st   = Stack<cell=FurnB, n=10, plate=steel-plate, ore=iron-plate> @(10, 32)
@@ -20,4 +20,3 @@ module RailLine size 32x40 {
   net sticks: stick_in -> rail.c_in
   net out: rail.o_out -> rail_out
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

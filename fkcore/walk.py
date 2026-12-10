@@ -910,7 +910,7 @@ _BELT_VIA = frozenset({"belt", "curve", "sideload", "ug_sideload"})
 
 
 def crossings(w, frame):
-    """Where a module frame drawn on the base (X0,Y0,X1,Y1, tiles, X1/Y1 exclusive) is crossed:
+    """Where a module frame drawn on the base (a tile box; written X0,Y0,X1,Y1, its first and last cells) is crossed:
     -> lines. A belt over the edge is a port (``port`` line written out); an underground under
     it, an inserter or drill reaching over it, a pipe through it and an entity standing across it
     are what a sealed module of that frame can't have as drawn: move the frame or the piece."""
@@ -941,7 +941,7 @@ def crossings(w, frame):
                 name = w.net_of.get(inner) or w.net_of.get(outer)
                 net = w.nets.get(name)
                 its = sorted((net.items if net else {}) or (net.made | net.wanted if net else ()))
-                ports.append((name, way, f"@{s}{pos}", inner, its))
+                ports.append((name, way, (s, pos, f"@({t[0] - x0}, {t[1] - y0}, {s})"), inner, its))
             elif via == "ug":
                 under.append(f"  under  {w.net_of.get(a, '?')}: {a} -> {b} passes under the edge "
                              f"({way})")
@@ -954,13 +954,13 @@ def crossings(w, frame):
         ins = {tin(t) for t in n.tiles}
         if len(ins) == 2:
             across.append(f"  across {k} stands on the edge")
-    lines = [f"frame {x0},{y0},{x1},{y1} ({x1 - x0}x{y1 - y0}): {len(ports)} belt ports, "
+    lines = [f"frame {x0},{y0},{x1 - 1},{y1 - 1} ({x1 - x0}x{y1 - y0}): {len(ports)} belt ports, "
              f"{len(under)} undergrounds under the edge, {len(hands)} hands over it, "
              f"{len(pipes)} pipes through it, {len(across)} entities across it"
              + (": sealable as drawn" if not (under or hands or pipes or across) else "")]
     for i, (name, way, at, k, its) in enumerate(sorted(ports, key=lambda p: (p[2], p[1])), 1):
         two = (its + its)[:2] if its else ["?", "?"]
-        lines.append(f"  port p{i} : {way} {two[0]} | {two[1]} {at}    # net {name}, {k}"
+        lines.append(f"  port p{i} : {way} {two[0]} | {two[1]} {at[2]}    # net {name}, {k}"
                      + (f" (+{len(its) - 2} more items)" if len(its) > 2 else ""))
     return lines + under + hands + pipes + across
 

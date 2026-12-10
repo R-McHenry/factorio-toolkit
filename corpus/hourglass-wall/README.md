@@ -21,7 +21,7 @@ items reach every consumer).
 
 ## The wall
 
-The bench's `blocked` tiles, written as a keep-out: three tiles thick (x 17..19) across the whole routing box, one free tile at y 19. `box:17,0,20,19 + box:17,20,20,40`. It is ground the router may not use; nothing stands there in a game, so the oracle measures the layout without it.
+The bench's `blocked` tiles, written as a keep-out: three tiles thick (x 17..19) across the whole routing box, one free tile at y 19. `box:17,0,19,18 + box:17,20,19,39`. It is ground the router may not use; nothing stands there in a game, so the oracle measures the layout without it.
 
 ## Route settings (`build.json`)
 

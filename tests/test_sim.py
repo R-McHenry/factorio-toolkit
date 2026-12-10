@@ -18,8 +18,8 @@ place game/mine.fkp @0,0
 at +1800
 at 36000
 paste game/smelt.fkp @40.5,-2
-remove 0,0,10,10
-decon -5,-5,5,5
+remove 0,0,9,9
+decon -5,-5,4,4
 run 3600
 save after-smelt   # a comment
 """)

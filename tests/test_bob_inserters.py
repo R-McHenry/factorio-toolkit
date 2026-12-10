@@ -222,8 +222,8 @@ class RouterTest(Paper):
         # 3.0's k-inserter work keeps working with the extra spots (test_route_taps' cable)
         cable = """module Cab size 20x14 {
   q  = Chest<requester, item=copper-plate, rate=2> @(1, 6)
-  a1 = Assembler<recipe=copper-cable> @(7, 2)
-  a2 = Assembler<recipe=copper-cable> @(7, 9)
+  a1 = Assembler<recipe=copper-cable> @(8, 3)
+  a2 = Assembler<recipe=copper-cable> @(8, 10)
   b  = Chest<provider> @(18, 6)
   net cu: q -> a1, a2
   net k: a1, a2 -> b

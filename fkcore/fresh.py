@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 
+from . import cells
 from . import link, look
 from . import surface as surfacemod
 
@@ -52,7 +53,7 @@ def run(r, game, cat, area):
     except ValueError:
         left = []
     left = left if isinstance(left, list) else []
-    a = ",".join(str(int(v)) for v in area)
+    a = cells.area_text(area)
     if not stale and not hands and not left:
         return [f"fresh {sf.name} area {a}: no belt, inserter, crafter or chest here holds an item "
                 "it shouldn't"]

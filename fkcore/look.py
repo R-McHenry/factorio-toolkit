@@ -35,6 +35,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 
+from . import cells
 from . import compose, fkp, link, scene, sense, vision
 from . import notify as notifymod
 from . import own as ownmod
@@ -79,7 +80,7 @@ class Look:
 
     def lines(self):
         p = self.policy
-        a = ",".join(str(int(v)) for v in self.area)
+        a = cells.area_text(self.area)
         out = [f"look {self.surface} --source world, area {a}, tick {self.rep.tick}: ok "
                f"{self.ok}/{self.designed} designed entities (notify {p['notify']}; watch plots "
                f"{p['plots']}, sanctioned {p['sanctioned']})"]
@@ -90,7 +91,7 @@ class Look:
         relay = sum(1 for v in self.rep.verdicts if v.wrong_items and v.renet)
         if stale > relay:
             out.append(f"{stale - relay} belts or pipes here carry items their net doesn't "
-                       f"(other-item): fk fresh {a} takes them up, and the next fk build lays "
+                       f"(other-item): fk fresh --area {a} takes them up, and the next fk build lays "
                        "them fresh")
         if relay:
             out.append(f"{relay} belts or pipes here hold what the net they were laid under before "
@@ -267,7 +268,7 @@ class MapLook:
     notes: list = field(default_factory=list)
 
     def lines(self):
-        a = ",".join(str(int(v)) for v in self.area)
+        a = cells.area_text(self.area)
         out = [f"look {self.surface} --source world, area {a}, tick {self.tick}: map view at "
                f"zoom {self.zoom}, counts per cell (verdicts come from a look at zoom 1 to 4 "
                f"of {vision.MAP_TILES} tiles or fewer)"]
@@ -281,7 +282,7 @@ class MapLook:
 
 def image_path(game, area, zoom):
     """Where ``--image`` writes when no path is given: ``<game>/out/look-X0_Y0_X1_Y1-zN.png``."""
-    a = "_".join(str(int(v)) for v in area)
+    a = cells.area_text(area, "_")
     return os.path.join(game, "out", f"look-{a}-z{zoom}.png")
 
 

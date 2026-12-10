@@ -27,12 +27,12 @@ DATA = os.path.join(os.path.dirname(__file__), "data", "stacks")
 
 CELL = """
 module Cell size 9x3 {
-  port f_in  : in  iron-plate @s1
-  port f_out : out iron-plate @n1
-  port g_in  : in  iron-gear-wheel @n7
-  port g_out : out iron-gear-wheel @s7
+  port f_in  : in  iron-plate @(1, 2, s)
+  port f_out : out iron-plate @(1, 0, n)
+  port g_in  : in  iron-gear-wheel @(7, 0, n)
+  port g_out : out iron-gear-wheel @(7, 2, s)
   stack f_in -> f_out, g_out -> g_in
-  a = Assembler<recipe=iron-gear-wheel> @(3, 0)
+  a = Assembler<recipe=iron-gear-wheel> @(4, 1)
   net f: f_in -> a, f_out
   net g: g_in, a -> g_out
 }
@@ -83,10 +83,10 @@ class ElaborationTest(unittest.TestCase):
         self.assertFalse([c for c in flat.checks if c.code == "port"])
 
     def test_a_pair_must_meet_across_the_cell(self):
-        bad = LINE.replace("port f_out : out iron-plate @n1", "port f_out : out iron-plate @n2")
+        bad = LINE.replace("port f_out : out iron-plate @(1, 0, n)", "port f_out : out iron-plate @(2, 0, n)")
         with self.assertRaises(ElabError) as cm:
             flat_of(bad)
-        self.assertIn("same pinned tile", str(cm.exception))
+        self.assertIn("opposite edges in the same column or row", str(cm.exception))
 
 
 class RoutingTest(unittest.TestCase):
@@ -148,17 +148,17 @@ class FootprintTest(unittest.TestCase):
     def test_a_turned_stack_says_its_box_growth_and_head(self):
         # P5-NOTES 11: rot 2 turns the Stack about its origin, the head's corner (5.1), so its
         # head lies west of it and its cells grow south from there; the boxes are the placed cells'
-        flat = flat_of(LINE.replace("@(0, 4)", "@(0, 4, rot 2)"))
+        flat = flat_of(LINE.replace("@(0, 4)", "@(-1, 3, rot 2)"))
         lay, _ = expand.expand_factory(flat, CAT)
         g = expand.stack_geometry(flat, lay, "line", CAT)
         self.assertEqual((g["box"], g["origin"], g["grow0"], g["grow"], g["head_box"]),
                          ((-9, 1, 0, 13), (0, 4), "n", "s", (-9, 1, 0, 4)))
         self.assertEqual(g["turns"][2][1:], ((-9, 1, 0, 13), "s", (-9, 1, 0, 4)))
-        self.assertIn("box -9,1..0,13 (9x12), origin 0,4 (on its edge); grows south (north "
-                      "unturned); head line.0 at -9,1..0,4", expand.stack_line(flat, lay, "line",
+        self.assertIn("box -9,1..-1,12 (9x12), origin 0,4 (on its edge); grows south (north "
+                      "unturned); head line.0 at -9,1..-1,3", expand.stack_line(flat, lay, "line",
                                                                                CAT))
         text = expand.explain(flat, lay, "line", CAT)
-        self.assertIn("rot 0  box 0,-5..9,7", text)
+        self.assertIn("rot 0  box 0,-5..8,6", text)
         self.assertIn("inst      3        Cell", text)
 
 

@@ -80,8 +80,8 @@ class _Game(unittest.TestCase):
 #: outside (crude_d: op2 -> ann.crude)
 ANNEX = """
 module Annex size 12x12 {{
-  port crude : in petroleum-gas @w{at}
-  pl  = ChemPlant<recipe=plastic-bar> @(5, 4){more}
+  port crude : in petroleum-gas @(0, {at}, w)
+  pl  = ChemPlant<recipe=plastic-bar> @(6, 5){more}
   cq  = Chest<requester, item=coal, request=20> @(2, 1)
   pbx = Chest<storage> @(9, 1)
   net g: crude -> pl
@@ -128,8 +128,8 @@ class MovedPortTest(_Game):
 #: the same with a belt: plates in through a port on the west edge
 GEARS = """
 module Gears size 12x10 {{
-  port fe : in iron-plate @w{at}
-  g   = Assembler<recipe=iron-gear-wheel> @(5, 3){more}
+  port fe : in iron-plate @(0, {at}, w)
+  g   = Assembler<recipe=iron-gear-wheel> @(6, 4){more}
   out = Chest<storage> @(10, 1)
   net a: fe -> g
   net b: g -> out
@@ -145,18 +145,18 @@ GMORE = "\n  box = Chest<storage> @(1, 2)"
 #: two sealed gear modules fed from one belt, and their gears out to one chest
 TWO = """
 module Gears size 12x10 {
-  port fe : in iron-plate @w4
-  port g  : out iron-gear-wheel @e4
-  m = Assembler<recipe=iron-gear-wheel> @(5, 3)
+  port fe : in iron-plate @(0, 4, w)
+  port g  : out iron-gear-wheel @(11, 4, e)
+  m = Assembler<recipe=iron-gear-wheel> @(6, 4)
   box = Chest<storage> @(9, 1)
   net a: fe -> m
   net b: m -> g
   net c: m -> box
 }
 module Gears2 size 12x10 {
-  port fe : in iron-plate @w4
-  port g  : out iron-gear-wheel @e4
-  m = Assembler<recipe=iron-gear-wheel> @(5, 3)
+  port fe : in iron-plate @(0, 4, w)
+  port g  : out iron-gear-wheel @(11, 4, e)
+  m = Assembler<recipe=iron-gear-wheel> @(6, 4)
   box = Chest<storage> @(9, 1)
   box2 = Chest<storage> @(1, 8)
   net a: fe -> m
@@ -199,7 +199,7 @@ class RenameTest(_Game):
 
     def test_a_renamed_plain_instance_keeps_its_nets(self):
         src = ("src = Chest<requester, item=iron-plate, rate=1/s> @(0, 2)\n"
-               "NAME = Assembler<recipe=iron-gear-wheel> @(12, 2)\n"
+               "NAME = Assembler<recipe=iron-gear-wheel> @(13, 3)\n"
                "dst = Chest<provider> @(28, 2)\nnet fe: src -> NAME\nnet g: NAME -> dst\n")
         self.build(src.replace("NAME", "gear"))
         before = self.nets()
@@ -232,10 +232,10 @@ def nets_of(lay):
 
 # -- R4: route --keep standing ------------------------------------------------------------------------
 #: Gears with its ports on other tiles (a swap that moves them: not R1's same-port case)
-MOVED = TWO.replace("module Gears2 size 12x10 {\n  port fe : in iron-plate @w4\n"
-                    "  port g  : out iron-gear-wheel @e4",
-                    "module Gears2 size 12x10 {\n  port fe : in iron-plate @w7\n"
-                    "  port g  : out iron-gear-wheel @e7")
+MOVED = TWO.replace("module Gears2 size 12x10 {\n  port fe : in iron-plate @(0, 4, w)\n"
+                    "  port g  : out iron-gear-wheel @(11, 4, e)",
+                    "module Gears2 size 12x10 {\n  port fe : in iron-plate @(0, 7, w)\n"
+                    "  port g  : out iron-gear-wheel @(11, 7, e)")
 
 
 class KeepStandingTest(_Game):

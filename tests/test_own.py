@@ -288,7 +288,7 @@ class ApplyTest(unittest.TestCase):
         text = "\n".join(rep.lines())
         self.assertIn("foreign: 1 design rows have something standing on them", text)
         self.assertIn("foreign mini/~iron/b0 (transport-belt at 10.5,0.5): long-handed-inserter "
-                      "stands there, unknown; held, not pasted. fk adopt 10,0,11,1 --write",
+                      "stands there, unknown; held, not pasted. fk adopt 10,0,10,0 --write",
                       text)
         named = copy.deepcopy(live)
         find(named, "long-handed-inserter", 10.5, 0.5)["last_user"] = "Rory_618"

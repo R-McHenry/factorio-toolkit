@@ -4,18 +4,18 @@
 # fast underground, fast splitter. Each product goes into its own provider (limit= caps it, so
 # a full chest just idles its maker), so the module sits in the hub zone.
 module BeltMall size 40x22 {
-  port fe : in iron-plate         @w4
-  port gc : in electronic-circuit @w15
-  g1 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(3, 2)
-  g2 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(3, 13)
-  g3 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(33, 13)   # gears for fu/fs: lab ~3220k, fb took all of g1+g2
-  g4 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(33, 7)
-  yb = Assembler<recipe=transport-belt, machine=assembling-machine-2>        @(11, 2)
-  yu = Assembler<recipe=underground-belt, machine=assembling-machine-2>      @(18, 2)
-  ys = Assembler<recipe=splitter, machine=assembling-machine-2>              @(25, 2)
-  fb = Assembler<recipe=fast-transport-belt, machine=assembling-machine-2>   @(11, 13)
-  fu = Assembler<recipe=fast-underground-belt, machine=assembling-machine-2> @(18, 13)
-  fs = Assembler<recipe=fast-splitter, machine=assembling-machine-2>         @(25, 13)
+  port fe : in iron-plate         @(0, 4, w)
+  port gc : in electronic-circuit @(0, 15, w)
+  g1 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(4, 3)
+  g2 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(4, 14)
+  g3 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(34, 14)   # gears for fu/fs: lab ~3220k, fb took all of g1+g2
+  g4 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(34, 8)
+  yb = Assembler<recipe=transport-belt, machine=assembling-machine-2>        @(12, 3)
+  yu = Assembler<recipe=underground-belt, machine=assembling-machine-2>      @(19, 3)
+  ys = Assembler<recipe=splitter, machine=assembling-machine-2>              @(26, 3)
+  fb = Assembler<recipe=fast-transport-belt, machine=assembling-machine-2>   @(12, 14)
+  fu = Assembler<recipe=fast-underground-belt, machine=assembling-machine-2> @(19, 14)
+  fs = Assembler<recipe=fast-splitter, machine=assembling-machine-2>         @(26, 14)
   byb = Chest<provider, limit=4> @(12, 8)
   byu = Chest<provider, limit=2> @(19, 8)
   bys = Chest<provider, limit=1> @(26, 8)
@@ -40,18 +40,18 @@ module BeltMall size 40x22 {
 # its inserters fit between machines; products into providers on the outside (above the top row,
 # below the bottom one). Iron and circuits in at the west edge, in the middle gap.
 module BeltMall2 size 27x15 {
-  port fe : in iron-plate         @w6   # top of the middle gap (epl comes from the north)
-  port gc : in electronic-circuit @w8   # bottom: 2 apart, or bci side-loads onto epl (dry run ~3415k)
-  ga1 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(0, 3)
-  yb  = Assembler<recipe=transport-belt, machine=assembling-machine-2>        @(6, 3)
-  yu  = Assembler<recipe=underground-belt, machine=assembling-machine-2>      @(12, 3)
-  ys  = Assembler<recipe=splitter, machine=assembling-machine-2>              @(18, 3)
-  gb1 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(24, 3)
-  ga2 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(0, 9)
-  fb  = Assembler<recipe=fast-transport-belt, machine=assembling-machine-2>   @(6, 9)
-  fu  = Assembler<recipe=fast-underground-belt, machine=assembling-machine-2> @(12, 9)
-  fs  = Assembler<recipe=fast-splitter, machine=assembling-machine-2>         @(18, 9)
-  gb2 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(24, 9)
+  port fe : in iron-plate         @(0, 6, w)   # top of the middle gap (epl comes from the north)
+  port gc : in electronic-circuit @(0, 8, w)   # bottom: 2 apart, or bci side-loads onto epl (dry run ~3415k)
+  ga1 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(1, 4)
+  yb  = Assembler<recipe=transport-belt, machine=assembling-machine-2>        @(7, 4)
+  yu  = Assembler<recipe=underground-belt, machine=assembling-machine-2>      @(13, 4)
+  ys  = Assembler<recipe=splitter, machine=assembling-machine-2>              @(19, 4)
+  gb1 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(25, 4)
+  ga2 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(1, 10)
+  fb  = Assembler<recipe=fast-transport-belt, machine=assembling-machine-2>   @(7, 10)
+  fu  = Assembler<recipe=fast-underground-belt, machine=assembling-machine-2> @(13, 10)
+  fs  = Assembler<recipe=fast-splitter, machine=assembling-machine-2>         @(19, 10)
+  gb2 = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-2>       @(25, 10)
   byb = Chest<provider, limit=4> @(7, 1)
   byu = Chest<provider, limit=2> @(13, 1)
   bys = Chest<provider, limit=1> @(19, 1)

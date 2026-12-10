@@ -84,6 +84,7 @@ Checks it can run on its own (each starts a server, checks, stops it):
 """
 from __future__ import annotations
 
+import math
 import os
 import secrets
 import shutil
@@ -435,6 +436,98 @@ rcon.print(c)""").strip()
     ok = (charted == "0" and rep.pasted == 0 and rep.placed_alone == len(rows) and not bad
           and named == 1 and "ghost:inserter" in again)
     print("single ghosts on uncharted ground:", "OK" if ok else "NOT as designed")
+    return 0 if ok else 1
+
+
+def check_cells():
+    """5.2 cells against the game: single machines of 1x1, 1x2, 2x2 and 3x3 at each rot, and a
+    module holding the four at each rot, laid by the toolkit from ``@(x, y, rot r)`` and pasted;
+    the ghosts are revived (test setup) and each entity's tiles are read from the game's own
+    bounding box. They are compared with the cells the spec gives, worked out here by plain
+    arithmetic (north footprint columns ``-(w//2)..(w-1)//2`` about the origin cell, turned about
+    it), and a pump's direction with its rot."""
+    import json
+    import tempfile
+    from fkcore import apply as applymod, expand, fkp, lang
+    from fkcore.catalog import Catalog
+    from fkcore.elaborate import elaborate
+    from fkcore.sim import Sim
+    cat = Catalog.load()
+    kinds = {"f": ("Machine<machine=stone-furnace, recipe=iron-plate>", 2, 2),
+             "p": ("Pump<fluid=water>", 1, 2),
+             "a": ("Machine<machine=assembling-machine-2, recipe=iron-gear-wheel>", 3, 3),
+             "c": ("Chest<provider>", 1, 1)}
+    inside = {"f": (5, 5, 0), "c": (5, 7, 0), "p": (9, 5, 1), "a": (-4, 2, 3)}
+
+    def turn(x, y, r):
+        for _ in range(r % 4):
+            x, y = -y, x
+        return x, y
+
+    def cells(k, ox, oy, r):
+        _kind, w, h = kinds[k]
+        return {(ox + turn(dx, dy, r)[0], oy + turn(dx, dy, r)[1])
+                for dx in range(-(w // 2), (w - 1) // 2 + 1)
+                for dy in range(-(h // 2), (h - 1) // 2 + 1)}
+
+    src = ["module M {"] + [f"  {k} = {kinds[k][0]} @({x}, {y}, rot {r})"
+                            for k, (x, y, r) in inside.items()] + ["}"]
+    want = {}                                       # owner -> (cells, rot of the thing)
+    for r in range(4):
+        for i, k in enumerate(kinds):
+            ox, oy = 10 + 12 * i, 10 + 12 * r
+            src.append(f"{k}{r} = {kinds[k][0]} @({ox}, {oy}, rot {r})")
+            want[f"{k}{r}"] = (cells(k, ox, oy, r), r)
+        mx, my = 80, 10 + 30 * r
+        src.append(f"m{r} = M @({mx}, {my}, rot {r})")
+        for k, (x, y, kr) in inside.items():
+            want[f"m{r}/{k}"] = ({(mx + turn(cx, cy, r)[0], my + turn(cx, cy, r)[1])
+                                  for cx, cy in cells(k, x, y, kr)}, (r + kr) % 4)
+    f = lang.parse("\n".join(src) + "\n", "cells.fk")
+    lay, _notes = expand.expand_factory(elaborate(f, dict(f.modules), cat, "cells"), cat)
+    path = os.path.join(tempfile.mkdtemp(prefix="fkcells-"), "cells.fkp")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(fkp.dumps(lay))
+    got, _records = Sim._rows(None, path, cat)
+    x0, y0 = -40, -60                               # where the design's cell (0, 0) goes
+    rows = [dict(row, x=float(row["x"]) + x0, y=float(row["y"]) + y0, src=f"ce/{row['src']}")
+            for row in got]
+    x, y, x1, y1 = applymod.scope_area(rows, cat, margin=0)
+    area = (x - 2, y - 2, x1 + 2, y1 + 2)
+    a = f"{{{{{area[0]}, {area[1]}}}, {{{area[2]}, {area[3]}}}}}"
+    read = ("local s = game.get_surface('lab') local n = 0 "
+            f"for _, g in pairs(s.find_entities_filtered{{area = {a}, type = 'entity-ghost'}}) do "
+            "local _, e = g.revive() if e then n = n + 1 end end local o = {} "
+            f"for _, e in pairs(s.find_entities_filtered{{area = {a}, force = 'lab'}}) do "
+            "local b = e.bounding_box o[#o + 1] = {n = e.name, t = e.type, x = e.position.x, "
+            "y = e.position.y, d = e.direction, x0 = b.left_top.x, y0 = b.left_top.y, "
+            "x1 = b.right_bottom.x, y1 = b.right_bottom.y} end "
+            "rcon.print(helpers.table_to_json({revived = n, e = o}))")
+    with LaptopServer("cells", scenario="fk-play") as srv:
+        with srv.rcon() as r:
+            r.lua(link.lua_generate_area("lab", "lab", (-96, -96, 96, 96)))
+            rep, _own = applymod.paste_at(r, "lab", "ce", rows, cat, area, force="lab", tag="ce")
+            reply = json.loads(r.lua(read).strip())
+    stand = [e for e in reply["e"] if e["t"] != "entity-ghost"]
+    print(f"paste: {rep.pasted} ghosts of {len(rows)} rows; {reply['revived']} revived; "
+          f"{len(stand)} stand")
+    bad = 0
+    for owner, (tiles, rot) in sorted(want.items()):
+        mine = [row for row in rows if row["src"].startswith(f"ce/{owner}/")]
+        there = [e for row in mine for e in stand
+                 if (e["n"], e["x"], e["y"]) == (row["name"], row["x"], row["y"])]
+        seen = {(tx - x0, ty - y0) for e in there
+                for tx in range(math.floor(e["x0"] + 0.01), math.ceil(e["x1"] - 0.01))
+                for ty in range(math.floor(e["y0"] + 0.01), math.ceil(e["y1"] - 0.01))}
+        pump = [e["d"] for e in there if e["n"] == "pump"]
+        ok = len(mine) == len(there) == 1 and seen == tiles and all(d == rot * 4 for d in pump)
+        bad += not ok
+        lo = (min(t[0] for t in seen), min(t[1] for t in seen)) if seen else None
+        print(f"  {owner:<6} {there[0]['n'] if there else '(nothing)':<24} game cells from {lo}, "
+              f"{len(seen)} cells" + (f", direction {pump[0]}" if pump else "")
+              + f"  {'OK' if ok else 'NOT: the spec gives ' + str(sorted(tiles))}")
+    ok = not bad and len(stand) == len(rows) == len(want)
+    print("cells against the game:", "OK" if ok else "NOT as the spec says")
     return 0 if ok else 1
 
 
@@ -1163,7 +1256,7 @@ def check_ghost_wires():
 #: its wire port; the constant outside drives the port's wire from 12 tiles off
 WIRE_PORT = """
 module Gate size 8x5 {
-  port ctl : wire red @e2
+  port ctl : wire red @(7, 2, e)
   src = Chest<requester, item=iron-plate, rate=1/s> @(1, 2)
   dst = Chest<plain> @(3, 2)
   net feed items iron-plate: src -> dst  when ctl.signal-A < 5
@@ -2116,10 +2209,10 @@ def check_circuits():
 #: from an infinity pipe outside the Stack, the ore into a chest.
 FLUIDPORTS = """
 module AcidDrill size 7x7 {
-  port acid_in  : in  sulfuric-acid @w0
-  port acid_out : out sulfuric-acid @e0
-  port ore_in   : in  uranium-ore   @w6
-  port ore_out  : out uranium-ore   @e6
+  port acid_in  : in  sulfuric-acid @(0, 0, w)
+  port acid_out : out sulfuric-acid @(6, 0, e)
+  port ore_in   : in  uranium-ore   @(0, 6, w)
+  port ore_out  : out uranium-ore   @(6, 6, e)
   stack acid_in -> acid_out, ore_in -> ore_out
   d = MinerRow<n=1, resource=uranium-ore> @(0, 1)
   net a: acid_in -> d, acid_out
@@ -2278,10 +2371,10 @@ def check_fluidports(seconds=60):
 PAIR_FK = """
 power a: cover all
 power b: cover b1, b2
-a1 = Assembler<recipe=iron-gear-wheel> @(0, 1)
-a2 = Assembler<recipe=iron-gear-wheel> @(0, 6)
-b1 = Assembler<recipe=iron-gear-wheel> @(10, 1)
-b2 = Assembler<recipe=iron-gear-wheel> @(10, 6)
+a1 = Assembler<recipe=iron-gear-wheel> @(1, 2)
+a2 = Assembler<recipe=iron-gear-wheel> @(1, 7)
+b1 = Assembler<recipe=iron-gear-wheel> @(11, 2)
+b2 = Assembler<recipe=iron-gear-wheel> @(11, 7)
 """
 _DOMAIN_BASE = """
 local s, f = game.get_surface('lab'), game.forces['lab']
@@ -2416,16 +2509,16 @@ signal A = signal-A
 signal S = signal-S
 power main: cover all
 power shed: cover r1, r2
-acc   = Accumulator<read=A> @(2, 2)
-acc2  = Accumulator @(2, 5)
-latch = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 2)
+acc   = Accumulator<read=A> @(3, 3)
+acc2  = Accumulator @(3, 6)
+latch = Decider<if="green.A < 20 or (red.S > 0 and green.A < 80)", out="S=1"> @(6, 3)
 wire level green: acc -> latch.in
 wire hold  red:   latch.out -> latch.in
-sw = PowerSwitch @(10, 2) when hold.S = 0
+sw = PowerSwitch @(11, 3) when hold.S = 0
 copper feed: main -> sw.left
 copper load: sw.right -> shed
-r1 = Entity<name=radar> @(20, 1)
-r2 = Entity<name=radar> @(20, 5)
+r1 = Entity<name=radar> @(21, 2)
+r2 = Entity<name=radar> @(21, 6)
 """
 
 
@@ -2645,18 +2738,18 @@ def check_drops(seconds=20):
 #: sealed line whose open ports the lab feeds (molten iron in, gears out)
 _FOUNDRY_LINE = """
 module FoundryCell size 5x8 {
-  port g_in   : in  iron-gear-wheel @w0
-  port g_out  : out iron-gear-wheel @e0
-  port mi_in  : in  molten-iron     @w7
-  port mi_out : out molten-iron     @e7
+  port g_in   : in  iron-gear-wheel @(0, 0, w)
+  port g_out  : out iron-gear-wheel @(4, 0, e)
+  port mi_in  : in  molten-iron     @(0, 7, w)
+  port mi_out : out molten-iron     @(4, 7, e)
   stack g_in -> g_out, mi_in -> mi_out
   m = Literal<file="foundry.json"> @(0, 2)
   net mi: mi_in -> m.f, mi_out
   net g: g_in, m.f -> g_out
 }
 module FoundryLine size 17x8 {
-  port mi : in  molten-iron     @w7
-  port g  : out iron-gear-wheel @e0
+  port mi : in  molten-iron     @(0, 7, w)
+  port g  : out iron-gear-wheel @(16, 0, e)
   s = Stack<cell=FoundryCell, n=3> @(1, 0)
   net molten: mi -> s.mi_in
   net gears: s.g_out -> g
@@ -3032,7 +3125,7 @@ def check_bobinserters():
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "chat"
     raise SystemExit({"chat": check_chat, "own": check_own, "ghosts": check_ghosts,
-                      "turned": check_turned, "health": check_health,
+                      "turned": check_turned, "cells": check_cells, "health": check_health,
                       "settings": check_settings, "defaults": check_defaults,
                       "robots": check_robots, "stalehands": check_stale_hands,
                       "ghostwires": check_ghost_wires,

@@ -57,6 +57,7 @@ import math
 import os
 import re
 
+from . import cells
 from . import codec
 from . import fkp as fkpmod
 from . import snapshot
@@ -282,10 +283,10 @@ def _settings(attrs):
 
 def _box(text):
     try:
-        x0, y0, x1, y1 = (int(v) for v in str(text).split(","))
+        return cells.area(text)
     except ValueError:
-        raise LiteralError(f"box must be \"x0,y0,x1,y1\", got {text!r}") from None
-    return x0, y0, x1, y1
+        raise LiteralError(f"box must be \"x0,y0,x1,y1\", its first and last cells, got "
+                           f"{text!r}") from None
 
 
 #: 2.1.32: the kinds whose facing matters: a turned Literal turns them (a blueprint leaves a north

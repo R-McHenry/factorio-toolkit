@@ -1288,7 +1288,7 @@ def fit(sz, places, cat):
             """3.0.1: the instance's ``@(x, y)`` as written (its origin), else its frame's corner."""
             inst = flat.insts.get(path)
             h = (inst.hints or {}) if inst is not None else {}
-            h = h.get("origin") or h.get("at")
+            h = h.get("cell") or h.get("origin") or h.get("at")
             if h is None:
                 return f"@({_n(box[0])}, {_n(box[1])})"
             return f"@({_n(h[0])}, {_n(h[1])}" + (f", rot {int(h[2])}" if int(h[2]) % 4 else "") + ")"

@@ -144,15 +144,15 @@ class OpenOutPort(unittest.TestCase):
 
 
 STACK = """module Cell size 4x3 {
-  port c_in  : in  coal @n0
-  port c_out : out coal @s0
+  port c_in  : in  coal @(0, 0, n)
+  port c_out : out coal @(0, 2, s)
   stack c_in -> c_out
   box = Chest<storage> @(2, 1)
   net c: c_in -> box, c_out
 }
 q = Chest<requester, item=coal, rate=1/s> @(0, 0)
 s = Stack<cell=Cell, n=2> @(0, 2)
-m = Assembler<recipe=iron-gear-wheel> @(0, 8)
+m = Assembler<recipe=iron-gear-wheel> @(1, 9)
 net f: q -> s.c_in
 """
 

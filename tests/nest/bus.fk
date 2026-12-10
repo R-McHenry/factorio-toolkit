@@ -11,14 +11,14 @@ net each plates: cols[*].pl -> box
 
 # Eight provider chests, one under each column, each with its belt in at the top.
 module Boxes size 88x4 {
-  port i0 : in iron-plate @n9
-  port i1 : in iron-plate @n20
-  port i2 : in iron-plate @n31
-  port i3 : in iron-plate @n42
-  port i4 : in iron-plate @n53
-  port i5 : in iron-plate @n64
-  port i6 : in iron-plate @n75
-  port i7 : in iron-plate @n86
+  port i0 : in iron-plate @(9, 0, n)
+  port i1 : in iron-plate @(20, 0, n)
+  port i2 : in iron-plate @(31, 0, n)
+  port i3 : in iron-plate @(42, 0, n)
+  port i4 : in iron-plate @(53, 0, n)
+  port i5 : in iron-plate @(64, 0, n)
+  port i6 : in iron-plate @(75, 0, n)
+  port i7 : in iron-plate @(86, 0, n)
   c0 = Chest<provider> @(9, 3)
   c1 = Chest<provider> @(20, 3)
   c2 = Chest<provider> @(31, 3)

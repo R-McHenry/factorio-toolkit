@@ -19,12 +19,12 @@ from fkcore.frame import Frame
 from tests.test_examples_docs import DOCS, EX, SCRIPT
 
 CAT = Catalog.load()
-L_VERTS = [(0, 0), (20, 0), (20, 8), (10, 8), (10, 16), (0, 16)]
+L_VERTS = [(0, 0), (19, 0), (19, 7), (9, 7), (9, 15), (0, 15)]
 ELL = """# ell.fk: an L-shaped module built alone
-module Ell shape (0,0) (20,0) (20,8) (10,8) (10,16) (0,16) {
+module Ell shape (0,0) (19,0) (19,7) (9,7) (9,15) (0,15) {
   port fe_in : in iron-plate @w
-  port g_out : out iron-gear-wheel @n12
-  a = Assembler<recipe=iron-gear-wheel> @(4, 6)
+  port g_out : out iron-gear-wheel @(12, 0, n)
+  a = Assembler<recipe=iron-gear-wheel> @(5, 7)
   net fe: fe_in -> a
   net g: a -> g_out
 }
@@ -165,7 +165,7 @@ class HullRecordTest(unittest.TestCase):
     def test_a_turned_instance_records_its_hull_in_its_own_frame(self):
         d = tempfile.mkdtemp(prefix="fkhullr-")
         self.addCleanup(shutil.rmtree, d, True)
-        text = ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(20, 2, rot 1)") \
+        text = ELL.replace("ell = Ell @(2, 2)", "ell = Ell @(19, 2, rot 1)") \
             .replace("c = Chest<provider, limit=100> @(16, 14)", "c = Chest<provider, limit=100> @(26, 10)")
         game(d, "ell", "34x30", text)
         code, route, summary, _c = build(d, "ell")
@@ -221,7 +221,7 @@ class HullRefinesTest(unittest.TestCase):
         with open(os.path.join(d, "ell.fk"), encoding="utf-8") as fh:
             text = fh.read()
         with open(os.path.join(d, "ell.fk"), "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text.replace("@(4, 6)", "@(4, 4)"))
+            fh.write(text.replace("@(5, 7)", "@(5, 5)"))
         flat = elaborate_file(os.path.join(d, "ell.fk"), CAT)
         self.assertEqual(hull.source(flat, "ell"), "declared")
         self.assertNotEqual(hull.inside_sha(flat, "ell"), first["inside"])
@@ -310,7 +310,7 @@ class ShapeExampleTest(unittest.TestCase):
         for line in hull_lines(route):
             self.assertIn(line, docs, f"EXAMPLES.md does not quote: {line}")
         entry = frames(d)["m"]
-        poly = Frame.from_polygon([(0, 0), (24, 0), (24, 12), (16, 20), (8, 20), (0, 12)])
+        poly = Frame.from_polygon([(0, 0), (23, 0), (23, 11), (15, 19), (8, 19), (0, 11)])
         own = Frame.from_runs(tuple(r) for r in entry["runs"])
         self.assertEqual((poly.area, entry["frame"]["area"]), (408, 408))
         self.assertTrue(own.tiles() <= poly.tiles())

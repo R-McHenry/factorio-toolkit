@@ -19,8 +19,8 @@ from tests.test_stacks import flat_of, routed, CAT
 # makers of each item on each side, two rows of room each side: half of them on the wrong side
 BOTH_SIDES = """
 module Through size 24x13 {
-  port p_in  : in  iron-gear-wheel | copper-cable @w6
-  port p_out : out iron-gear-wheel | copper-cable @e6
+  port p_in  : in  iron-gear-wheel | copper-cable @(0, 6, w)
+  port p_out : out iron-gear-wheel | copper-cable @(23, 6, e)
   stack p_in -> p_out
   g_up = Chest<infinity, item=iron-gear-wheel, rate=1/s> @(4, 3)
   c_up = Chest<infinity, item=copper-cable, rate=1/s>    @(8, 3)
@@ -43,8 +43,8 @@ lanes bg | bc
 # the exp10 cell's shape: every maker of both packs in one row on one side of the pack belt
 ONE_SIDE = """
 module Packs size 30x12 {
-  port pk_in  : in  automation-science-pack | logistic-science-pack @e0
-  port pk_out : out automation-science-pack | logistic-science-pack @w0
+  port pk_in  : in  automation-science-pack | logistic-science-pack @(29, 0, e)
+  port pk_out : out automation-science-pack | logistic-science-pack @(0, 0, w)
   stack pk_out -> pk_in
   r1 = Chest<infinity, item=automation-science-pack, rate=0.5/s> @(16, 2)
   r2 = Chest<infinity, item=automation-science-pack, rate=0.5/s> @(20, 2)
@@ -104,12 +104,12 @@ class StandInTest(unittest.TestCase):
         from fkcore import expand, standin
         flat = flat_of("""
 module PCell size 12x8 {
-  port b_in  : in  iron-plate @w6
-  port b_out : out iron-plate @e6
-  port pk_in : in  automation-science-pack @e1
-  port pk_out: out automation-science-pack @w1
+  port b_in  : in  iron-plate @(0, 6, w)
+  port b_out : out iron-plate @(11, 6, e)
+  port pk_in : in  automation-science-pack @(11, 1, e)
+  port pk_out: out automation-science-pack @(0, 1, w)
   stack b_in -> b_out, pk_out -> pk_in
-  a = Assembler<recipe=iron-gear-wheel> @(4, 3)
+  a = Assembler<recipe=iron-gear-wheel> @(5, 4)
   r = Chest<infinity, item=automation-science-pack, rate=1/s> @(8, 3)
   net fe: b_in -> a, b_out
   net red: pk_in, r -> pk_out

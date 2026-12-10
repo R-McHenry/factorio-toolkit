@@ -22,9 +22,9 @@ CAT = Catalog.load()
 #: source: tapped first, it took 1/s and the gears got 0.5 of 1/s
 AHEAD = """
 s_iron = Chest<requester, item=iron-plate, rate=1.5/s> @(0, 0)
-p = Assembler<recipe=pipe> @(6, 3)
+p = Assembler<recipe=pipe> @(7, 4)
 x_pipe = Chest<provider> @(6, 8)
-m = Assembler<recipe=iron-gear-wheel> @(14, 0)
+m = Assembler<recipe=iron-gear-wheel> @(15, 1)
 x_gear = Chest<provider, rate=0.5/s> @(20, 1)
 net fe: s_iron -> p, m
 net g: m -> x_gear

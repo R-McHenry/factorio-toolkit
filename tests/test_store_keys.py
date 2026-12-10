@@ -13,8 +13,8 @@ CAT = Catalog.load()
 
 MALL = """
 module Mall size 16x10 {
-  port fe_in : in iron-plate @w2
-  pa = Assembler<recipe=iron-chest> @(6, 2)
+  port fe_in : in iron-plate @(0, 2, w)
+  pa = Assembler<recipe=iron-chest> @(7, 3)
   box = Chest<provider> @(12, 3)
   net fe: fe_in -> pa
   net po: pa -> box

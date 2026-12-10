@@ -216,7 +216,7 @@ if [ $INST = sb ]; then   # fkcore.link reads it: fk on the host reaches this se
   run "printf '{\"port\": 27016, \"pw_file\": \"%s\", \"script_output\": \"%s\"}\n' $SB/rcon.pw $SB/script-output > $G/link.json"
 fi
 run chown -R computah:computah $F/v1-runs/$RUN
-run su computah -c "'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 60 python3 -m fkcore read-terrain . --surface nauvis --area=-192,-192,192,192 --name map'"
+run su computah -c "'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 60 python3 -m fkcore read-terrain . --surface nauvis --area=-192,-192,191,191 --name map'"
 if [ -n "$PACK" ]; then   # 3.0: every modded building read from this game into game/learned.json
   run su computah -c "'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 120 python3 -m fkcore catalog . learn --all-mods'"
 fi

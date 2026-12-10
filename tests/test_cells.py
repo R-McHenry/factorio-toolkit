@@ -141,10 +141,10 @@ class StarterCellsTest(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("""
 module Mix size 7x3 {
-  port m_in  : in  iron-ore, coal @s0
-  port m_out : out iron-ore, coal @n0
+  port m_in  : in  iron-ore, coal @(0, 2, s)
+  port m_out : out iron-ore, coal @(0, 0, n)
   stack m_in -> m_out
-  f = Furnace<recipe=iron-plate> @(2, 0)
+  f = Furnace<recipe=iron-plate> @(3, 1)
   net m: m_in -> f, m_out
 }
 src = Chest<requester, item="iron-ore,coal", rate=1/s> @(10, 2)

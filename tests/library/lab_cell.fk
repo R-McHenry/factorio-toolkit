@@ -6,4 +6,3 @@ labs  = Stack<cell=LabCell, n=6, packs=automation-science-pack|logistic-science-
 net r: red -> labs.p_in
 net g: green -> labs.p_in
 lanes r | g
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

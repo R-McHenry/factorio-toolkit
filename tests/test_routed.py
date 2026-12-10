@@ -184,7 +184,7 @@ net cab: cable -> cbox
         r = _routed("""
 gas   = InfinityPipe<fluid=petroleum-gas, rate=5/s> @(0, 0)
 coal  = Chest<requester, item=coal> @(2, 8)
-plast = Assembler<recipe=plastic-bar, machine=chemical-plant> @(6, 2)
+plast = Assembler<recipe=plastic-bar, machine=chemical-plant> @(7, 3)
 box   = Chest<provider> @(14, 8)
 net gasn: gas -> plast
 net coaln: coal -> plast

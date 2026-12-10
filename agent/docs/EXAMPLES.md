@@ -72,9 +72,9 @@ not a fault; chapter 3.
 
 ```
 fe   = Chest<requester, item=iron-plate, request=400>   @(0, 0)
-gear = Assembler<recipe=iron-gear-wheel>                 @(2, 0)
-red  = Assembler<recipe=automation-science-pack>         @(6, 0)
-lab1 = Lab                                               @(10, 0)
+gear = Assembler<recipe=iron-gear-wheel>                 @(3, 1)
+red  = Assembler<recipe=automation-science-pack>         @(7, 1)
+lab1 = Lab                                               @(11, 1)
 cu   = Chest<requester, item=copper-plate, request=200>  @(6, 4)
 
 net fe:    fe -> gear
@@ -123,7 +123,7 @@ area already. In the base they are, in the hub.
 takes up the roboport that held them. `docs\examples\robot-feed.fk` puts them back:
 
 ```
-port  = Roboport @(0, 0)
+port  = Roboport @(2, 2)
 botin = Chest<requester, item="logistic-robot", request=50, rate=1/s> @(5, 1)
 net load: botin -> port
 ```
@@ -137,8 +137,8 @@ inserter; `robot-feed: 1 nets: 1 connected, 0 open, 0 unrouted; 0 SPILL; 4 entit
 `docs\examples\smelting.fk`, plot 26x26 on an iron patch:
 
 ```
-ore   = MinerRow<n=4, resource=iron-ore>   @(16, 9, rot 2)
-coal  = MinerRow<n=2, resource=coal>       @(21, 9, rot 2)
+ore   = MinerRow<n=4, resource=iron-ore>   @(15, 8, rot 2)
+coal  = MinerRow<n=2, resource=coal>       @(20, 8, rot 2)
 smelt = SmelterRow<n=8, recipe=iron-plate> @(10, 12)
 box   = Chest<provider, limit=4>           @(4, 22)
 
@@ -429,14 +429,14 @@ the cell takes two ingredients on one belt, a lane each, which also answers `cou
 kind Plastics = Machine<entity=chemical-plant, recipe=plastic-bar>
 
 module PlasticCell<fuel=coal> size 12x5 {
-  port c_in    : in  $fuel         @s0
-  port c_out   : out $fuel         @n0
-  port gas_in  : in  petroleum-gas @s5
-  port gas_out : out petroleum-gas @n5
-  port p_in    : in  plastic-bar   @n11
-  port p_out   : out plastic-bar   @s11
+  port c_in    : in  $fuel         @(0, 4, s)
+  port c_out   : out $fuel         @(0, 0, n)
+  port gas_in  : in  petroleum-gas @(5, 4, s)
+  port gas_out : out petroleum-gas @(5, 0, n)
+  port p_in    : in  plastic-bar   @(11, 0, n)
+  port p_out   : out plastic-bar   @(11, 4, s)
   stack c_in -> c_out, gas_in -> gas_out, p_out -> p_in
-  plant = Plastics @(5, 1)
+  plant = Plastics @(6, 2)
   net c: c_in -> plant, c_out
   net g: gas_in -> plant, gas_out
   net p: p_in, plant -> p_out
@@ -488,7 +488,7 @@ plastic-cell: 24 nets: 24 connected, 0 open, 0 unrouted; 0 SPILL; 176 entities, 
 **The idea.** When the library has no cell for a machine, write one. `Machine<entity, recipe>` is
 any crafting building of the game, and `kind` gives it a name. A module with `size` and `port`
 lines is sealed: its nets stay inside its frame and meet the outside only at ports. `port NAME :
-in|out ITEM @s5` is a place on the frame's south edge, tile 5 along it; `stack NEAR -> FAR` pairs
+in|out ITEM @(5, 9, s)` is a place on the frame's south edge, the south side of its cell (5, 9); `stack NEAR -> FAR` pairs
 the two ends of one belt, so the next cell's `c_in` meets this one's `c_out` and the net between
 them lays nothing. A port of a fluid is one pipe across the edge: the gas runs up through all four
 cells on one pipe. `$fuel` is a module parameter, set per instance or by the Stack. The reports
@@ -541,13 +541,13 @@ place the beacons (a row), `beacons=8` on the instance counts them anyway (LANGU
 parameters").
 
 **The achieved hull: shape.fk.** `docs\examples\shape.fk`, plot 36x30. Where `size WxH` stands a
-module may say `shape (x,y) (x,y) ...`: a closed polygon with whole-number corners about its
+module may say `shape (x,y) (x,y) ...`: a closed polygon whose corners are cells about its
 origin. The file, without its step-2 lines:
 
 ```
-module Mod shape (0,0) (24,0) (24,12) (16,20) (8,20) (0,12) {
-  port fe_in : in  iron-plate      @w4
-  port g_out : out iron-gear-wheel @e4
+module Mod shape (0,0) (23,0) (23,11) (15,19) (8,19) (0,11) {
+  port fe_in : in  iron-plate      @(0, 4, w)
+  port g_out : out iron-gear-wheel @(23, 4, e)
   a = Assembler<recipe=iron-gear-wheel>
   b = Assembler<recipe=iron-gear-wheel>
   net fe: fe_in -> a, b
@@ -563,8 +563,8 @@ The machines have no `@(x, y)`: `fk layout shape.fk Mod --write` places them ins
 
 ```
 layout shape Mod: 2 instances, 2 placed now, 0 kept, 0 fixed; 2 nets; frame 24x20 (the shape of Mod (408 tiles in its 24x20 box))
-  a = Assembler<recipe=iron-gear-wheel> @(2, 2)
-  b = Assembler<recipe=iron-gear-wheel> @(5, 4)
+  a = Assembler<recipe=iron-gear-wheel> @(3, 3)
+  b = Assembler<recipe=iron-gear-wheel> @(6, 5)
   estimated belts 21 -> 18 over 2 nets; every net reaches its consumers; 1 hot tiles: 0,4 x2; 3 sweeps
 ```
 
@@ -612,7 +612,7 @@ Step 2: the parent uses what `m` left free. Add to the file
 
 ```
 module Side size 6x6 {
-  port i : in iron-gear-wheel @n2
+  port i : in iron-gear-wheel @(2, 0, n)
   box = Chest<provider, limit=100> @(2, 2)
   net x: i -> box
 }
@@ -929,9 +929,9 @@ holds 50), LANGUAGE.md "Properties on objects".
 hub's flags on a universe channel, green for what the hub holds and red for what it wants:
 
 ```
-  sd     = Entity<name=radar, cb.mode=2, cb.universe_channel={type: virtual, name: signal-1}> @(14, 61)
-  want_p = Decider<if="green.steel-plate < red.steel-plate", out="steel-plate=1"> @(17, 61)
-  want_t = Decider<if="green.iron-plate < red.iron-plate", out="iron-plate=1">    @(18, 61)
+  sd     = Entity<name=radar, cb.mode=2, cb.universe_channel={type: virtual, name: signal-1}> @(15, 62)
+  want_p = Decider<if="green.steel-plate < red.steel-plate", out="steel-plate=1"> @(17, 62)
+  want_t = Decider<if="green.iron-plate < red.iron-plate", out="iron-plate=1">    @(18, 62)
   wire sdr red:   sd -> want_p.in, want_t.in
   wire sdg green: sd -> want_p.in, want_t.in
   wire sw red:    want_p.out, want_t.out
@@ -976,8 +976,8 @@ on its edge instead, and gates its machines on it; the parent wires to the port 
 
 ```
 module IronStart size 18x33 {
-  port gear_ctl : wire red @n7                     # a circuit point on the north edge, column 7
-  g1 = Assembler<recipe=iron-gear-wheel> @(7, 18) when gear_ctl.iron-gear-wheel < 100
+  port gear_ctl : wire red @(7, 0, n)                     # a circuit point on the north edge, column 7
+  g1 = Assembler<recipe=iron-gear-wheel> @(8, 19) when gear_ctl.iron-gear-wheel < 100
   ...
 }
 fe_start = IronStart @(1026, 1084)
@@ -1024,12 +1024,12 @@ fk layout layout.fk --plot 34x44
 layout layout: 11 instances, 11 placed now, 0 kept, 0 fixed; 8 nets; frame 34x44 (--plot)
   fein  = Chest<requester, item=iron-plate, rate=2/s> @(11, 12)
   cuin  = Chest<requester, item=copper-plate, rate=1/s> @(17, 21)
-  gear  = Assembler<recipe=iron-gear-wheel> @(12, 13)
-  belt  = Assembler<recipe=transport-belt> @(8, 9)
-  ins   = Assembler<recipe=inserter> @(11, 7)
-  cable = Assembler<recipe=copper-cable> @(17, 15)
-  circ  = Assembler<recipe=electronic-circuit> @(15, 11)
-  pipe  = AsmRow<n=2, recipe=pipe> @(10, 8, rot 2)
+  gear  = Assembler<recipe=iron-gear-wheel> @(13, 14)
+  belt  = Assembler<recipe=transport-belt> @(9, 10)
+  ins   = Assembler<recipe=inserter> @(12, 8)
+  cable = Assembler<recipe=copper-cable> @(18, 16)
+  circ  = Assembler<recipe=electronic-circuit> @(16, 12)
+  pipe  = AsmRow<n=2, recipe=pipe> @(9, 7, rot 2)
   bbox  = Chest<provider, limit=4, rate=0.1/s> @(10, 5)
   ibox  = Chest<provider, limit=4, rate=0.1/s> @(13, 3)
   pbox  = Chest<provider, limit=4, rate=0.1/s> @(8, 0)
@@ -1109,7 +1109,7 @@ fk layout territory.fk --plot 40x40
 ```
 layout territory: 2 modules, 2 placed now, 0 kept, 0 fixed; 1 nets; plot 40x40 (--plot); territories (fkroute)
   a = Maker @(28, 0)
-  b = Taker @(32, 16, rot 3)
+  b = Taker @(32, 15, rot 3)
   cell a: 95 tiles of 96 needed (98 %)
   cell b: 126 tiles of 96 needed (131 %)  (over its need)
   estimated belts 32 -> 4 over 1 nets; every net reaches its consumers; 0 hot tiles; 9 sweeps
@@ -1123,7 +1123,7 @@ One `cell` line per module gives its territory's area against its need (`under i
 tiles comes whole, so `b` is left over its need rather than under it); `shared boundary` says
 which nets between modules have their cells touching, so their ports stand on a common boundary;
 `out\territories.json` holds every cell as row runs with the module's position, need, area and
-port tiles. A port stands where its belt leaves the frame: the tile outside a pinned `@s2`, or,
+port tiles. A port stands where its belt leaves the frame: the tile outside a pinned `@(2, 9, s)`, or,
 unpinned, outside the frame's side at the tile nearest the partner; the walk between ports keeps
 out of every placed frame, as the router does, crosses the two modules' own cells for free and
 pays a tile per tile inside a third's. A declared frame is the module's claim inside its cell;
@@ -1148,7 +1148,7 @@ and a lake across the middle (`tests/test_territory.py`, `PINS`):
 layout world: 3 modules, 3 placed now, 0 kept, 0 fixed; 2 nets; plot 120x120 (--plot); territories (fkroute)
   mine = Mine @(68, 19) @patch(iron-ore)
   mine2 = Mine @(2, 96) @patch("iron-ore#2")
-  smelt = Smelt @(72, 38, rot 1)
+  smelt = Smelt @(71, 38, rot 1)
   ground t: 600 blocked tiles (water, cliffs), 464 ore tiles in 3 patches; ore is blocked ground for every module but a pinned one
   cell mine: 576 tiles of 576 needed (100 %)  pinned on iron-ore#1
   cell mine2: 576 tiles of 576 needed (100 %)  pinned on iron-ore#2
@@ -1177,8 +1177,8 @@ compact Spread: 2 bodies from 3 instances, 3 ports, 3 nets; frame 40x30; pull 20
 ```
 
 (each `squeeze` line ends with its seconds). With `--write` it prints `wrote 7 lines into
-compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@n4`, `@s6`
-and `@e9`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
+compact.fk: size 8x10` and the file holds `module Spread size 8x10`, the ports at `@(4, 0, n)`,
+`@(6, 9, s)` and `@(7, 9, e)`, `g` at `@(2, 2)`, `b` at `@(5, 2)` and `h` at `@(3, 7)`. Built on a 60x60 plot the
 loose file gives `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 113 entities, 105 edges, 0 underground pairs` (97 belt pieces); the squeezed one `compact: 3 nets: 3 connected, 0 open, 0 unrouted; 0 SPILL; 113 entities, 105 edges, 0 underground pairs` (12).
 
 **The idea.** The layout Lagrangian above, with one more term: a **pull** on every body toward the
@@ -1189,7 +1189,7 @@ touches moves as one rigid **body**: the beacon stands against `g`, so the two m
 body never turns, and keeps `--gap` free tiles (default 1) from every other one, the channel a
 pole or a belt needs. After the sweeps, the box round the bodies (footprints and belt ends) grown
 by `--margin` (default 2) becomes the new frame, and each port slides along its own side to face
-its partner's belt end inside (`gears` from `@s30` to `@s6`). It squeezes again in the smaller
+its partner's belt end inside (`gears` from `@(30, 29, s)` to `@(6, 9, s)`). It squeezes again in the smaller
 frame; when a squeeze takes less than 1 % (a body held at the edge by its port's belt, squeeze 3)
 the next one is **forced**: the frame loses a twenty-fifth of each side (two tiles at least) at
 each end, on both axes, else the height alone, else the width alone, and the bodies past the
@@ -1222,15 +1222,15 @@ import LabColumn, Hysteresis from "cells.fk"
 power main: cover all                 # everything the labs domain doesn't name
 power labs: cover field               # the lab field, its own network
 
-s1 = Entity<name=solar-panel> @(0, 0)          # and s2, s3, s4
-acc  = Accumulator<read=A> @(0, 5)
-acc2 = Accumulator         @(3, 5)
+s1 = Entity<name=solar-panel> @(1, 1)          # and s2, s3, s4
+acc  = Accumulator<read=A> @(1, 6)
+acc2 = Accumulator         @(4, 6)
 
 signal A = signal-A
 signal S = signal-S
 shed = Hysteresis<in=A, out=S, lo=20, hi=80> @(8, 6)
 wire level green: acc -> shed.latch.in
-sw = PowerSwitch @(12, 5) when shed.hold.S = 0
+sw = PowerSwitch @(13, 6) when shed.hold.S = 0
 
 copper feed: main -> sw.left
 copper load: sw.right -> labs
@@ -1324,12 +1324,12 @@ Then four more sealed modules (`Plas2`, `RedB`, `PlasPair`, `RedPair`) and the c
 
 ```
 module RedMod size 74x56 {
-  port cu_in   : in  copper-ore | copper-ore @s3
-  port fe_in   : in  iron-ore | iron-ore     @s13
-  port gas_in  : in  petroleum-gas           @s29
-  port coal_in : in  coal                    @s35
-  port r_a     : out advanced-circuit        @e40
-  port r_b     : out advanced-circuit        @e36
+  port cu_in   : in  copper-ore | copper-ore @(3, 55, s)
+  port fe_in   : in  iron-ore | iron-ore     @(13, 55, s)
+  port gas_in  : in  petroleum-gas           @(29, 55, s)
+  port coal_in : in  coal                    @(35, 55, s)
+  port r_a     : out advanced-circuit        @(73, 40, e)
+  port r_b     : out advanced-circuit        @(73, 36, e)
 
   cua = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(0, 19)
   fea = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(10, 22)
@@ -1465,7 +1465,7 @@ same of a level that searched more than 60 nets or took more than 60 s (`level .
 nets or 60 s`, and the check `flat` in the report, which `stop_on flat` holds the paste on). The
 megabelt's flower (11-09) had ten levels of 62 to 118 nets and took 35 minutes a build while
 every report read "all connected"; this chapter's `RedMod` routes 35 nets of its own, 9 of them
-searched, in under 3 s. `ports-touch port X: @s3 (water) and Y @s4 (petroleum-gas) stand on
+searched, in under 3 s. `ports-touch port X: @(3, 9, s) (water) and Y @(4, 9, s) (petroleum-gas) stand on
 adjacent tiles ...`: two fluid ports of different fluids side by side on one edge; their pipes
 join, so leave a tile between them (two ports of one fluid may touch).
 
@@ -1578,7 +1578,7 @@ alone plastic-cell on lab (free): slot X,Y (WxH tiles for 19x27), workspace lab\
 - `fk standin NAME supply`: power (an energy interface), the requesters' items, burners' coal,
   module requests; run again, it tops them up. `fk standin NAME feed`: an infinity chest and
   loader outside each open belt port, an infinity pipe outside each fluid port; out ports empty
-  into a sink. `fk standin NAME ore --copy-ore 272,-72,312,-40 --to 4,2` copies a real patch's
+  into a sink. `fk standin NAME ore --copy-ore 272,-72,311,-41 --to 4,2` copies a real patch's
   shape under a drill row. Stand-ins work only where things are free.
 - A sealed module needs no lab file of its own: when `NAME.fk` only defines it, it is built alone
   with 4 tiles round it, and `feed` gives every port a source or a sink. So `red-chain.fk`'s
@@ -1631,7 +1631,7 @@ net fe:  fe -> std.asm1
 net out: std.asm1 -> box
 ```
 
-The JSON is what `fk capture --from 10,10,16,14 --into captured/mate-block.json` writes for a
+The JSON is what `fk capture --from 10,10,15,13 --into captured/mate-block.json` writes for a
 gear assembler and an iron chest standing in the world (the shape of its lines in the game):
 
 ```
@@ -1692,18 +1692,18 @@ The build holds that row and says, in its diff and its apply:
 
 ```
   paste: 39 same, 1 held (foreign)
-  foreign: 1 design rows have something standing on them the toolkit did not paste; held (not pasted), the rest went. All at once: fk adopt 1,1,4,4 | fk own 1,1,4,4, or fk build --over-foreign
-    foreign g/gears/m0 (assembling-machine-2 at 2.5,2.5): assembling-machine-1 stands there, hand edit by Rory_618; held, not pasted. fk adopt 1,1,4,4 --write writes it into the source as it stands; fk own 1,1,4,4 makes it the toolkit's, so the next build pastes over it (upgrade, replace or take up)
+  foreign: 1 design rows have something standing on them the toolkit did not paste; held (not pasted), the rest went. All at once: fk adopt 1,1,3,3 | fk own 1,1,3,3, or fk build --over-foreign
+    foreign g/gears/m0 (assembling-machine-2 at 2.5,2.5): assembling-machine-1 stands there, hand edit by Rory_618; held, not pasted. fk adopt 1,1,3,3 --write writes it into the source as it stands; fk own 1,1,3,3 makes it the toolkit's, so the next build pastes over it (upgrade, replace or take up)
 ```
 
 Two ways out, each for the whole area at once:
 
-- `fk adopt 1,1,4,4 --write`: what stands becomes source. The instance's line gets the building
+- `fk adopt 1,1,3,3 --write`: what stands becomes source. The instance's line gets the building
   that stands (`wrote g.fk: gears = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-1>
   @(1, 1) (was: ...); the next build mates what stands`), the next build mates it (`paste: 40 same`) and lays nothing there. Without `--write`
   it prints the change as a diff. An instance with more than one machine is not rewritten (the
   change would reach copies that don't stand there): its line says to use `fk own`.
-- `fk own 1,1,4,4`: what stands becomes the toolkit's (`own 1,1,4,4 on nauvis: 1 standing entities
+- `fk own 1,1,3,3`: what stands becomes the toolkit's (`own 1,1,3,3 on nauvis: 1 standing entities
   are the toolkit's now (1 assembling-machine-1)`), nothing is written into the source, and the
   next build decides it as it does its own: here an upgrade order (`paste: 39 same, 1 upgrade`),
   robots swap it with its contents and recipe kept. Something the design doesn't have at all is
@@ -1722,11 +1722,11 @@ chests (how many stand, how many have power, which chests are covered, which rob
 redundant, how few would do); `fk read-terrain --surface nauvis --area X0,Y0,X1,Y1 --entities`
 puts every built entity there that the design does not own into the terrain file as blocked
 tiles, so the next build routes round them. A value that starts with a minus sign goes with `=`:
-`--from=-300,-300,-100,-100`.
+`--from=-300,-300,-101,-101`.
 
 **What goes wrong here.** `foreign mate/box/c0 (logistic-chest-passive-provider at 22.5,11.5):
-wooden-chest stands there, hand edit by rory_618; held, not pasted. fk adopt 22,11,23,12 --write
-writes it into the source as it stands; fk own 22,11,23,12 makes it the toolkit's, so the next
+wooden-chest stands there, hand edit by rory_618; held, not pasted. fk adopt 22,11,22,11 --write
+writes it into the source as it stands; fk own 22,11,22,11 makes it the toolkit's, so the next
 build pastes over it (upgrade, replace or take up)` is the shape of a foreign line in
 `out\diff.txt` and `fk diff`. The owner is `placement ID`, `hand edit by PLAYER` or `unknown`.
 A wooden chest under a provider chest is another group, so `fk adopt` has no building to write:
@@ -1745,7 +1745,7 @@ fk fp net:gear
 ```
 
 ```
-fp net:gear: 20 tiles, box 7,7,16,15 (9x8), 4 piece(s)
+fp net:gear: 20 tiles, box 7,7,15,14 (9x8), 4 piece(s)
 zoom 1: # full cell, + part, . none
    5         15
  7 ....#........
@@ -1762,7 +1762,7 @@ here). Say that strip is wanted for something else. One line at the top of
 `red.fk` keeps the build off it:
 
 ```
-keep-out "box:5,8,10,12"
+keep-out "box:5,8,9,11"
 ```
 
 ```
@@ -1770,7 +1770,7 @@ fk build --to report_checks
 ```
 
 ```
-red: keep-out box:5,8,10,12 (red.fk:20): 20 tiles, 20 in red's frame
+red: keep-out box:5,8,9,11 (red.fk:20): 20 tiles, 20 in red's frame
 red: keep-out: instances you placed stand on it (gears); they stay (fk layout --avoid moves them), the routes, poles and roboports keep off
 red: 1 routed, 3 kept (3 pinned from the committed .fkp), 0 failed, 1 pass
   stale     gear: routed again: its route stands on 3 kept-out tiles (keep-out, claim)
@@ -1784,11 +1784,11 @@ red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 88 entities, 84 edges, 0 
 `fk look --fp` shows it over the design (`~` the footprint on free ground, `@` over something):
 
 ```
-fk look 0,0,18,16 --design --fp box:5,8,10,12
+fk look 0,0,18,16 --design --fp box:5,8,9,11
 ```
 
 ```
-fp box:5,8,10,12: design, x 0..17, y 0..15
+fp box:5,8,9,11: design, x 0..17, y 0..15
     7 RRRR.....i........
     8 v<U..~~@@@<.......
     9 v....~~~~~........
@@ -1806,14 +1806,14 @@ the net's first tile (a net's own ends are never kept off). The next build keeps
 A route already laid across one is routed again; it is never patched by hand on the map. The
 same expression works everywhere a footprint is taken:
 
-- `net gear: gears -> red within "lane"` (or `avoid "box:5,8,10,12"`): that net only;
+- `net gear: gears -> red within "lane"` (or `avoid "box:5,8,9,11"`): that net only;
 - `keep-out "FP"` at a factory file's top: nothing the build lays stands there in that factory;
 - `keep-out FP` in the surface file: every factory, and a surface `claim` box is kept clear too;
 - `route --avoid FP` / `--within FP` on the build script's route line, or `fk route gear
   --avoid lane` for one build: belts, pipes and the nets inside sealed modules;
 - `fk layout red.fk --avoid FP` / `--within FP`: where instances and frames may go.
 
-`fk fp box:5,8,10,12 --save lane` writes `footprints\lane.fp.json` (its `runs`, `art` and the
+`fk fp box:5,8,9,11 --save lane` writes `footprints\lane.fp.json` (its `runs`, `art` and the
 expression it was `made` from); from then on `lane` names it. `fk look AREA --layers terrain` and
 `--layers frames` draw water, cliffs, ore and every module's frame and hull the same way.
 
@@ -1845,7 +1845,7 @@ module GateR<item, items, amount=auto> size 9x3 {
 }
 module BioLoop<recipe, items, out, amount> size 7x3 {
   ...
-  a = Machine<entity=biochamber, recipe=$recipe> @(2, 0) when lw.$out < $amount
+  a = Machine<entity=biochamber, recipe=$recipe> @(3, 1) when lw.$out < $amount
   net s items $items limited "...": s_in, a -> a, s_out
   net sp items spoilage limited "...": sp_in, a -> sp_out
 }

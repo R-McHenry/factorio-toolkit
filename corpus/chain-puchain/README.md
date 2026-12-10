@@ -28,12 +28,12 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('proc
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `PUChain` in this entry's copy of `puchain.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port chips   : out processing-unit         @n136 rate=2.25/s
-port fe_in   : in  iron-ore | iron-ore     @s6 rate=30.3453/s
-port cu_in   : in  copper-ore | copper-ore @s2 rate=40.9227/s
-port coal_in : in  coal                    @s109 rate=2.4802/s
-port gas_in  : in  petroleum-gas           @s103 rate=49.604/s
-port acid_in : in  sulfuric-acid           @s125 rate=9.0726/s
+port chips   : out processing-unit         @(136, 0, n) rate=2.25/s
+port fe_in   : in  iron-ore | iron-ore     @(6, 51, s) rate=30.3453/s
+port cu_in   : in  copper-ore | copper-ore @(2, 51, s) rate=40.9227/s
+port coal_in : in  coal                    @(109, 51, s) rate=2.4802/s
+port gas_in  : in  petroleum-gas           @(103, 51, s) rate=49.604/s
+port acid_in : in  sulfuric-acid           @(125, 51, s) rate=9.0726/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.

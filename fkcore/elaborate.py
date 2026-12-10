@@ -184,6 +184,15 @@ def params_of(inst):
     return inst.params if kp is None else kp
 
 
+def edge_text(side, pos, cell=None, lane=None):
+    """A port's place as the source writes it: the edge ``@(x, y, side)`` of its pinned cell (a
+    port with no cell of its own, a Stack's: its place along the side), or ``@side``."""
+    tail = f"{side}{lane or ''}"
+    if cell is not None:
+        return f"@({cell[0]}, {cell[1]}, {tail})"
+    return f"@{tail}" if pos is None else f"@{tail} cell {pos} along it"
+
+
 @dataclass
 class PortInst:
     """A port of a sealed module instance (2.0.29, PLAN-MODULES): a **lane** of the module's belt
@@ -191,13 +200,13 @@ class PortInst:
     conduit: it makes and takes the port's items at no rate of its own, and the two nets that name it
     are one pool in the rates model, so a crossing net is one net whose two segments meet at the
     port. ``items`` is the left lane's items and ``right`` the right lane's when the port is the
-    pair ``A | B``; ``lane`` is a one-lane port's pinned lane (``@s4L``), else None."""
+    pair ``A | B``; ``lane`` is a one-lane port's pinned lane (``@(4, 9, sL)``), else None."""
     key: str
     name: str
     dir: str             # "in" | "out" | "inout"
     items: list          # the left lane's items
     side: str            # "n" | "e" | "s" | "w"
-    pos: int | None      # the tile along the side as written (`@w4`), or None: chosen at layout
+    pos: int | None      # the pinned cell's place along the side, or None: chosen at layout
     scope: str           # the sealed instance's path
     module: str          # the module type's name
     size: tuple | None   # the module's declared frame, or None (computed at layout)
@@ -208,6 +217,11 @@ class PortInst:
     inout: bool = False  # 3.0: declared inout, ``dir`` the way its nets run (_settle_inout)
     shape: list | None = None  # 41-hull: the module's frame as a polygon, None for a box
     rate: float | None = None  # SPEC A5: `rate=` on the port, what crosses the boundary
+    cell: tuple | None = None  # the pinned cell as written, in the module's own frame
+
+    def at(self, lane=None):
+        """The port's place as the source writes it: ``@(x, y, side)``, or ``@side``."""
+        return edge_text(self.side, self.pos, self.cell, lane)
 
     @property
     def all_items(self):
@@ -233,7 +247,7 @@ class PortInst:
 
 @dataclass
 class WirePortInst:
-    """5.1: a wire port of one instance: ``port NAME : wire red @n12`` in module ``module``."""
+    """5.1: a wire port of one instance: ``port NAME : wire red @(12, 0, n)`` in module ``module``."""
     key: str
     name: str
     colour: str
@@ -460,6 +474,24 @@ def _placement_hints(inst):
     if getattr(inst, "lifecycle", None):
         hints["lifecycle"] = inst.lifecycle
     return hints
+
+
+def _machine_hint(hints, size):
+    """A single machine's hints, its origin cell by the convention: facing north, one of width w
+    covers columns ``-(w // 2) .. (w - 1) // 2`` from its origin, and its rows the same way
+    (``cells.north_box``). The layout code holds the top-left corner of that footprint, turned
+    with the machine about its origin cell."""
+    at = hints.get("at")
+    if at is None or "cell" not in hints or hints.get("machine"):
+        return hints
+    from . import cells
+    rot = int(at[2] or 0) if len(at) > 2 else 0
+    dx, dy = cells.turn(-(size[0] // 2), -(size[1] // 2), rot)
+    out = dict(hints, at=(at[0] + dx, at[1] + dy, rot), machine=True)
+    if "written" in hints:
+        w = hints["written"]
+        out["written"] = (w[0] + dx, w[1] + dy) + tuple(w[2:])
+    return out
 
 
 def _shifted(body, shift):
@@ -899,7 +931,7 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
                                    size=mod.size, line=p.line, src=src, lane=p.lane,
                                    right=None if p.right is None else list(p.right),
                                    shape=_module_shape(flat, mod, src),
-                                   rate=getattr(p, "rate", None))
+                                   rate=getattr(p, "rate", None), cell=getattr(p, "cell", None))
         # a conduit: makes and takes every item on either lane at no rate of its own (rates._pools
         # joins the two nets that name it into one pool), so a crossing net meets itself here
         flat.machines[key] = Machine(key, prefix, "Port", "pipe" if fluid else "transport-belt",
@@ -1054,6 +1086,8 @@ def _expand(flat, mod, prefix, modules, cat, duty, src, stack, dnp=False):
                 _literal_names(flat, path, imported, keys, inst, src, d, cat)
             node = Inst(path, inst.kind, inst.params, _placement_hints(inst), keys, None, None,
                         inst.line, imported, conns=inst.conns)
+            if core in SINGLE and len(keys) == 1:
+                node.hints = _machine_hint(node.hints, cat.size(flat.machines[keys[0]].prototype))
             if auto is not None:
                 node.params = dict(inst.params, n=auto[2])
                 node.auto = auto[:2]
@@ -1955,40 +1989,23 @@ def _fluid_port(p, cat, src):
     return fluids[0]
 
 
-#: 5.1 (ISOTROPY-AUDIT rule 10, step 4): a Stack grows along a vector, the normal of its cells'
-#: FAR edge, from its origin: cell k stands k steps along it (the head, when there is one, at the
-#: origin and the cells past it), whichever way that is, so raising n never moves cell 0 or the
-#: head. False: the reading before 5.1, where a Stack growing north or west kept to the +x,+y
-#: quadrant and put cell 0 farthest out (``fk migrate-frames`` reads old Stacks so).
-STACK_VECTOR = True
+#: A Stack grows along a vector, the normal of its cells' FAR edge, from its origin: cell k stands
+#: k steps along it (the head, when there is one, at the origin and the cells past it), whichever
+#: way that is, so raising n never moves cell 0 or the head.
 
 
 def stack_places(grow, n, cell, head=None):
     """(k -> the origin of cell k, the head's origin or None) of a Stack of ``n`` cells of
     ``cell`` (w, h) growing toward edge ``grow`` (n, e, s, w) of its own frame, with a head of
-    ``head`` (w, h) or None (``STACK_VECTOR``)."""
+    ``head`` (w, h) or None."""
     w, h = cell
     hw, hh = head if head is not None else (0, 0)
-    if not STACK_VECTOR:
-        at = {"n": lambda k: (0, (n - 1 - k) * h), "s": lambda k: (0, hh + k * h),
-              "e": lambda k: (hw + k * w, 0), "w": lambda k: ((n - 1 - k) * w, 0)}[grow]
-        hat = {"n": (0, n * h), "s": (0, 0), "e": (0, 0), "w": (n * w, 0)}[grow]
-        return at, (hat if head is not None else None)
     # each frame's origin is its own top-left: a cell past the head going north or west starts a
     # whole cell (and the head) back
     lead = 1 if head is not None else 0
     at = {"n": lambda k: (0, -(k + lead) * h), "s": lambda k: (0, hh + k * h),
           "e": lambda k: (hw + k * w, 0), "w": lambda k: (-(k + lead) * w, 0)}[grow]
     return at, ((0, 0) if head is not None else None)
-
-
-def stack_shift(grow, n, cell, head=False):
-    """The move (dx, dy), in the Stack's own frame, that takes a Stack's origin read before
-    5.1 to the one that lays the same cells now (``fk migrate-frames``): (0, 0) for a Stack
-    growing south or east."""
-    w, h = cell
-    k = n if head else n - 1
-    return {"n": (0, k * h), "w": (k * w, 0)}.get(grow, (0, 0))
 
 
 def _stack_module(flat, inst, path, modules, src, cat=None):
@@ -2052,7 +2069,7 @@ def _stack_module(flat, inst, path, modules, src, cat=None):
                                        f"{near if a is None else far}")
         if opposite[a.side] != b.side or a.pos is None or a.pos != b.pos:
             raise ElabError(src, line, f"stack {near} -> {far}: the two ports stand on opposite "
-                                       "edges at the same pinned tile (like @s3 and @n3), so one "
+                                       "edges in the same column or row (like @(3, 7, s) and @(3, 0, n)), so one "
                                        "cell's meets the next one's")
         wet = [i for i in a.all_items + b.all_items if cat is not None and cat.is_fluid(i)]
         if wet and a.all_items != b.all_items:
@@ -2074,7 +2091,7 @@ def _stack_module(flat, inst, path, modules, src, cat=None):
             q = hports.get(far)
             if q is None or q.side != grow or q.pos != ports[far].pos or q.dir != ports[far].dir:
                 raise ElabError(src, line, f"{path}: head {hname} needs port {far} like {cname}'s "
-                                           f"({ports[far].dir} @{grow}{ports[far].pos}): the head "
+                                           f"({ports[far].dir} {edge_text(grow, ports[far].pos, ports[far].cell)}): the head "
                                            "meets the first cell as a cell before it would")
         if head.size is None:
             raise ElabError(src, inst.line, f"{path}: head {hname} needs a size")
@@ -2285,11 +2302,8 @@ def _conn_want(flat, bus, keys):
     """Where along ``bus`` (its own x, from its head) a connection's endpoint stands, or None:
     5.1 (ISOTROPY-AUDIT rule 9) in the bus's own frame (``flat.frames``), at any rot: a sibling
     in its scope that stands wholly on its staircases' side (its own north, y < 0) is placed by
-    its west end in that frame, or by its port's tile; anything else keeps the packed order.
-    Before 5.1 (``fragments.BUS_OWN_FRAME`` False): ``_conn_want_compass``."""
+    its west end in that frame, or by its port's tile; anything else keeps the packed order."""
     from . import fragments as fragmod, frames
-    if not fragmod.BUS_OWN_FRAME:
-        return _conn_want_compass(flat, bus, keys)
     world = flat.frames
     if world is None or not bus.hints or bus.hints.get("at") is None:
         return None
@@ -2328,56 +2342,6 @@ def _conn_want(flat, bus, keys):
                       "e": (w - 1, h // 2 if k is None else k)}[port.side]
             lo = frames.Tile(sx + tx, sy + ty, fr).in_(me).x
         got.append(int(lo))
-    return min(got) if got else None
-
-
-def _conn_want_compass(flat, bus, keys):
-    """Where along ``bus`` (its own x, from its head) a connection's endpoint stands, from the
-    placement hints, or None (2.0.46). A port of a sealed sibling module: its tile's coordinate along
-    the bus (a port on the side facing up the bus is that side's coordinate, one along it the
-    module's middle); a template sibling: its head. Only a bus running east or south (rot 0 or 1),
-    and siblings in its own scope that stand beside it on its staircases' side (north of a bus
-    running east, east of one running south), are placed this way; anything else keeps the packed
-    order, so a bus never grows into something standing in line with it.
-
-    Rory, 2026-10-26: a bus base, with its spine factories spread along the bus. The list packed
-    every staircase at the head, so each spine's plates ran back along the bus to it."""
-    at = bus.hints.get("at") if bus.hints else None
-    if at is None or int(at[2]) % 4 not in (0, 1):
-        return None
-    axis = int(at[2]) % 4                       # 0: the bus runs east (x), 1: south (y)
-    head = at[0] if axis == 0 else at[1]
-    scope = bus.path.rsplit("/", 1)[0] if "/" in bus.path else ""
-    got = []
-    for key in keys:
-        if key in flat.ports:
-            port = flat.ports[key]
-            inst = flat.insts.get(port.scope)
-            side = port.side
-        else:
-            path = key.rsplit("/", 1)[0]
-            while path and path not in flat.insts:
-                path = path.rsplit("/", 1)[0] if "/" in path else ""
-            inst, side = flat.insts.get(path), None
-        if inst is None or (inst.path.rsplit("/", 1)[0] if "/" in inst.path else "") != scope:
-            continue
-        hint = inst.hints.get("at") if inst.hints else None
-        if hint is None:
-            continue
-        x, y, rot = int(hint[0]), int(hint[1]), int(hint[2]) % 4
-        w, h = inst.size if inst.size is not None and rot % 2 == 0 else \
-            inst.size[::-1] if inst.size is not None else (1, 1)
-        if axis == 0 and y + h > int(at[1]) or axis == 1 and x < int(at[0]) + 1:
-            continue                            # not beside the bus on its staircases' side
-        lo = x if axis == 0 else y
-        if inst.size is not None and side is not None and rot == 0:
-            w, h = inst.size
-            n = w if axis == 0 else h
-            first, last = ("w", "e") if axis == 0 else ("n", "s")
-            pinned = flat.ports[key].pos if key in flat.ports else None
-            lo += 0 if side == first else n - 1 if side == last else \
-                pinned if pinned is not None else n // 2
-        got.append(lo - int(head))
     return min(got) if got else None
 
 
@@ -2449,18 +2413,11 @@ def _hint_frames(flat):
 
 def _machine_box(flat, world, path, size):
     """(x0, y0, x1, y1): the world box of the one machine of instance ``path`` (``size`` its w x h
-    facing north), through the frames of ``_hint_frames``. A single machine's hint is its top-left
-    tile at its own rot (``expand.turns_in_place``); any other instance (a row of one) turns about
-    its origin, its machine's box from there. Every turned ancestor turns it about its origin."""
+    facing north), through the frames of ``_hint_frames``. It turns about its origin, and every
+    turned ancestor turns it about its own."""
     from . import expand, frames
     me = world.find(path)
-    parent = me.parent
-    rot = me.local.rot
-    if expand.turns_in_place(flat.insts[path]):
-        fp = frames.Footprint.at_tile(frames.Tile(me.local.x, me.local.y, parent), size[0],
-                                      size[1], rot * frames.E)
-    else:
-        fp = frames.Footprint.at_tile(frames.Tile(0, 0, me), size[0], size[1])
+    fp = frames.Footprint.at_tile(frames.Tile(0, 0, me), size[0], size[1])
     b = fp.box().in_(world)
     return b.x0, b.y0, b.x1, b.y1
 
@@ -3590,7 +3547,7 @@ def _fluid_port_checks(flat, cat):
             if p2 - p1 == 1 and set(a.all_items) != set(b.all_items):
                 flat.checks.append(Check(
                     "ports-touch", f"port {k1}",
-                    f"@{side}{p1} ({_port_items(a)}) and {k2} @{side}{p2} ({_port_items(b)}) stand on "
+                    f"{a.at()} ({_port_items(a)}) and {k2} {b.at()} ({_port_items(b)}) stand on "
                     f"adjacent tiles of {a.module}'s {side} side: their pipes touch and the fluids "
                     "mix. Leave a tile between fluid ports of different fluids", a.line))
 
@@ -3623,7 +3580,7 @@ def _port_checks(flat, cat=None):
             if other is not None:
                 flat.checks.append(Check(
                     "port", f"port {key}",
-                    f"@{port.side}{port.pos}{lane} is already {other}'s lane: one port a lane, "
+                    f"{port.at(lane)} is already {other}'s lane: one port a lane, "
                     "two lanes a tile", port.line))
             else:
                 lanes_taken[at] = key
@@ -3693,7 +3650,7 @@ def _port_checks(flat, cat=None):
                 what = "column" if port.side in "ns" else "row"
                 flat.checks.append(Check(
                     "port-off-frame", f"port {key}",
-                    f"@{port.side}{port.pos}: the shape of {port.module} does not reach {what} "
+                    f"{port.at()}: the shape of {port.module} does not reach {what} "
                     f"{port.pos} on its {port.side} side; the port stands at its nearest boundary "
                     f"tile, {near[0]},{near[1]}", port.line))
         elif port.pos is not None and port.size is not None:
@@ -3702,7 +3659,7 @@ def _port_checks(flat, cat=None):
             if not 0 <= port.pos < along:
                 flat.checks.append(Check(
                     "port", f"port {key}",
-                    f"@{port.side}{port.pos} is off the module's frame: {port.module} is "
+                    f"{port.at()} is off the module's frame: {port.module} is "
                     f"{w}x{h}, so its {port.side} edge runs 0..{along - 1}", port.line))
     # 2.0.41 (PLAN-GLOBAL phase A): a committed port tile whose port is gone
     for key in sorted(getattr(flat, "port_records", ())):
@@ -3723,7 +3680,7 @@ def _port_checks(flat, cat=None):
                 shown = ", ".join(f"{x},{y} ({what})" for x, y, what in stand)
                 flat.checks.append(Check(
                     "port-not-in-line", f"port {key}",
-                    f"@{port.side}{port.pos} ({' | '.join(_port_items(port).split(', ', 1))}): "
+                    f"{port.at()} ({' | '.join(_port_items(port).split(', ', 1))}): "
                     f"a pair's belt runs straight for {lanephys.STEM} tiles inside the frame "
                     f"from its port, and {shown} stand{'s' if len(stand) == 1 else ''} in that "
                     "line; put the port in line with the column it feeds", port.line))

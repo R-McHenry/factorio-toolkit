@@ -157,7 +157,7 @@ class LogisticGateTest(unittest.TestCase):
     def test_the_flow_covers_the_capped_hands_of_the_source_and_a_free_surface_gets_the_line(self):
         d = tempfile.mkdtemp(prefix="fkgates-")
         self.addCleanup(shutil.rmtree, d, True)
-        src = ("gears = Assembler<recipe=iron-gear-wheel> @(60, 4)\n"
+        src = ("gears = Assembler<recipe=iron-gear-wheel> @(61, 5)\n"
                "fein  = Chest<plain> @(56, 5)\nbox = Chest<plain> @(66, 5)\n"
                "far   = Chest<provider> @(2, 5)\n"
                "net fe: fein -> gears\nnet gear: gears -> box\n"
@@ -487,7 +487,7 @@ class StandingReportTest(unittest.TestCase):
         self.assertEqual([c[0] for c in rep.chests], ["nauvis:a/in/c0", "nauvis:a/out/c1"])
         self.assertEqual({p.at for p in rep.standing}, {"20,10", "30,10", "50,10", "80,10"})
         self.assertEqual(rep.uncovered, [])
-        self.assertIn("area 0,0,60,20", rep.lines("nauvis")[0])
+        self.assertIn("area 0,0,59,19", rep.lines("nauvis")[0])
         empty = robots.report(self.PORTS, self.CHESTS, CAT, area=(500, 0, 600, 20))
         self.assertIn("no logistic chest to cover here", empty.lines("nauvis")[1])
         self.assertEqual(empty.minimal, [])

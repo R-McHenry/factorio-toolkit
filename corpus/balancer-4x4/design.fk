@@ -7,14 +7,14 @@
 #   o0..o3: consumers, 15/s each: with all four inputs full, a balanced 4-to-4 puts a quarter of
 #           every input on every output, 4 x 15 / 4 = 15/s on each
 module Bal4 size 31x14 {
-  port i0 : in iron-plate | iron-plate @w5 rate=15/s
-  port i1 : in iron-plate | iron-plate @w6 rate=15/s
-  port i2 : in iron-plate | iron-plate @w9 rate=15/s
-  port i3 : in iron-plate | iron-plate @w10 rate=15/s
-  port o0 : out iron-plate | iron-plate @e5 rate=15/s
-  port o1 : out iron-plate | iron-plate @e6 rate=15/s
-  port o2 : out iron-plate | iron-plate @e9 rate=15/s
-  port o3 : out iron-plate | iron-plate @e10 rate=15/s
+  port i0 : in iron-plate | iron-plate @(0, 5, w) rate=15/s
+  port i1 : in iron-plate | iron-plate @(0, 6, w) rate=15/s
+  port i2 : in iron-plate | iron-plate @(0, 9, w) rate=15/s
+  port i3 : in iron-plate | iron-plate @(0, 10, w) rate=15/s
+  port o0 : out iron-plate | iron-plate @(30, 5, e) rate=15/s
+  port o1 : out iron-plate | iron-plate @(30, 6, e) rate=15/s
+  port o2 : out iron-plate | iron-plate @(30, 9, e) rate=15/s
+  port o3 : out iron-plate | iron-plate @(30, 10, e) rate=15/s
   bal = Balancer<belts=4> @(7, 3)
   net a0 width 2: i0 -> bal.i0
   net a1 width 2: i1 -> bal.i1

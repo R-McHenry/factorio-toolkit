@@ -31,9 +31,9 @@ class PumpTest(unittest.TestCase):
         for rot in (1, 2):
             with self.subTest(rot=rot):
                 flat, r, rep = routed(f"""
-op = OffshorePump<rate=1200/s> @(0, 18, rot 3)
+op = OffshorePump<rate=1200/s> @(0, 17, rot 3)
 pm = Pump<fluid=water>         @(20, 17, rot {rot})
-b1 = Boiler<fuel=coal>         @(40, 13)
+b1 = Boiler<fuel=coal>         @(41, 14)
 net w1: op -> pm
 net w2: pm -> b1
 """)
@@ -46,9 +46,9 @@ net w2: pm -> b1
         with open(ROUTING, encoding="utf-8") as fh:
             lib = fh.read()
         flat, r, rep = routed(lib + """
-op = OffshorePump<rate=1200/s> @(0, 18, rot 3)
-pp = InlinePump<fluid=water>   @(20, 15, rot 3)
-b1 = Boiler<fuel=coal>         @(40, 13)
+op = OffshorePump<rate=1200/s> @(0, 17, rot 3)
+pp = InlinePump<fluid=water>   @(20, 14, rot 3)
+b1 = Boiler<fuel=coal>         @(41, 14)
 net water: op -> pp -> b1
 """)
         self.assertEqual(r.failed, {})

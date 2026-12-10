@@ -9,12 +9,12 @@ import PlasPair from "plaspair.fk"
 import RedPair from "redpair.fk"
 
 module RedMod size 74x56 {
-  port cu_in   : in  copper-ore | copper-ore @s3 rate=11.8889/s
-  port fe_in   : in  iron-ore | iron-ore     @s13 rate=5.3804/s
-  port gas_in  : in  petroleum-gas           @s29 rate=63.3242/s
-  port coal_in : in  coal                    @s35 rate=3.1662/s
-  port r_a     : out advanced-circuit        @e40 rate=2.52/s
-  port r_b     : out advanced-circuit        @e36 rate=2.1128/s
+  port cu_in   : in  copper-ore | copper-ore @(3, 55, s) rate=11.8889/s
+  port fe_in   : in  iron-ore | iron-ore     @(13, 55, s) rate=5.3804/s
+  port gas_in  : in  petroleum-gas           @(29, 55, s) rate=63.3242/s
+  port coal_in : in  coal                    @(35, 55, s) rate=3.1662/s
+  port r_a     : out advanced-circuit        @(73, 40, e) rate=2.52/s
+  port r_b     : out advanced-circuit        @(73, 36, e) rate=2.1128/s
 
   cua = Stack<cell=FurnB, n=5, plate=copper-plate, ore=copper-ore> @(0, 31)
   fea = Stack<cell=FurnB, n=4, plate=iron-plate, ore=iron-ore>     @(10, 31)
@@ -36,4 +36,3 @@ module RedMod size 74x56 {
   net ra: rp.r_a -> r_a
   net rb: rp.r_b -> r_b
 }
-# fk 5.1 frames: hints as 5.1 reads them (fk migrate-frames)

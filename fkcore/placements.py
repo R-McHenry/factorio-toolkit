@@ -42,6 +42,7 @@ import os
 import re
 from dataclasses import asdict, dataclass, field
 
+from . import cells
 from . import fkp as fkpmod
 
 __all__ = ["Record", "path", "load", "save", "put", "put_all", "unique_id", "rows_key",
@@ -244,10 +245,7 @@ def resolve(game, text, surface=None):
     """``X0,Y0,X1,Y1`` -> (None, area); a placement id -> (its Record, its area). KeyError when
     the id is unknown (its text names the ids there are)."""
     if is_area(text):
-        area = tuple(int(v) for v in text.split(","))
-        if area[2] <= area[0] or area[3] <= area[1]:
-            raise ValueError(f"an area is X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0, got {text}")
-        return None, area
+        return None, cells.area(text)
     got = find(game, text, surface)
     if got is None:
         have = []
@@ -268,7 +266,7 @@ def head(rec):
         else f"{rec.module} as {rec.instance}"
     out = (f"placement {rec.id}: {what} at {fkpmod.fmt(rec.origin[0])},{fkpmod.fmt(rec.origin[1])}"
            + (f" rot {rec.rot}" if rec.rot else "")
-           + f", area {','.join(str(int(v)) for v in rec.area)}, {rec.count} entities")
+           + f", area {cells.area_text(rec.area)}, {rec.count} entities")
     if rec.artifact:
         out += f", {rec.artifact}"
     out += f" ({rec.source}" + (f" of {rec.file}" if rec.file else "") \

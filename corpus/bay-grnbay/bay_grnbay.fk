@@ -2,12 +2,12 @@
 import GrnChain from "grnchain.fk"
 
 module Bay_grnbay size 104x128 {
-  port s0n : in copper-ore @w4 rate=5.2771/s
-  port s0s : in copper-ore @w68 rate=5.2771/s
-  port s1n : in iron-ore @w6 rate=25.5635/s
-  port s1s : in iron-ore @w70 rate=25.5635/s
-  port out_a : out logistic-science-pack @s101 rate=7.5125/s
-  port out_b : out logistic-science-pack @s96 rate=7.5125/s
+  port s0n : in copper-ore @(0, 4, w) rate=5.2771/s
+  port s0s : in copper-ore @(0, 68, w) rate=5.2771/s
+  port s1n : in iron-ore @(0, 6, w) rate=25.5635/s
+  port s1s : in iron-ore @(0, 70, w) rate=25.5635/s
+  port out_a : out logistic-science-pack @(101, 127, s) rate=7.5125/s
+  port out_b : out logistic-science-pack @(96, 127, s) rate=7.5125/s
   c1 = GrnChain @(4, 1)
   c2 = GrnChain @(4, 65)
   net s0n_ items copper-ore: s0n -> c1.cu_in

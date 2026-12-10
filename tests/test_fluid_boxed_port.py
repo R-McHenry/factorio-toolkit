@@ -13,7 +13,7 @@ CAT = Catalog.load()
 
 TEXT = """
 gas  = InfinityPipe<fluid=petroleum-gas, rate=30/s> @(5, 20)
-plas = ChemPlant<recipe=plastic-bar> @(5, 7)
+plas = ChemPlant<recipe=plastic-bar> @(6, 8)
 cq   = Chest<requester, item=coal, request=20> @(2, 8)
 pbx  = Chest<storage> @(9, 8)
 net g: gas -> plas

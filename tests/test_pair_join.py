@@ -49,24 +49,24 @@ def stands(r, seed):
 #: furnace cell's paired port (ore | coal), the ore from a unit on the east or the west
 JOIN = """
 module Cell size 6x2 {
-  port f_in : in iron-ore | coal @n0
-  f = Furnace<recipe=iron-plate, fuel=coal> @(2, 0)
+  port f_in : in iron-ore | coal @(0, 0, n)
+  f = Furnace<recipe=iron-plate, fuel=coal> @(3, 1)
   net o items iron-ore: f_in -> f
   net c items coal: f_in -> f
   lanes o | c
 }
 module Src<item=coal> size 1x3 {
-  port out : out $item @s0
+  port out : out $item @(0, 2, s)
   c = Chest<requester, item=$item, rate=0.5/s> @(0, 0)
   net o: c -> out
 }
 module SrcW<item=iron-ore> size 3x1 {
-  port out : out $item @w0
+  port out : out $item @(0, 0, w)
   c = Chest<requester, item=$item, rate=0.5/s> @(2, 0)
   net o: c -> out
 }
 module SrcE<item=iron-ore> size 3x1 {
-  port out : out $item @e0
+  port out : out $item @(2, 0, e)
   c = Chest<requester, item=$item, rate=0.5/s> @(0, 0)
   net o: c -> out
 }
@@ -151,8 +151,8 @@ class MemberSeedTest(unittest.TestCase):
 ALONG = """
 src = Chest<infinity, item=iron-plate, rate=2/s> @(3, 12)
 f2  = Chest<infinity, item=iron-plate, rate=2/s> @(3, 7)
-g1  = Assembler<recipe=iron-gear-wheel> @(7, 6)
-bm  = Assembler<recipe=transport-belt>  @(7, 1)
+g1  = Assembler<recipe=iron-gear-wheel> @(8, 7)
+bm  = Assembler<recipe=transport-belt>  @(8, 2)
 box = Chest<provider> @(12, 2)
 net plates%s: src, f2 -> g1, bm
 net gears items iron-gear-wheel: g1 -> bm
@@ -201,9 +201,9 @@ class AlongTest(unittest.TestCase):
 #: hands gears onto the other lane of the same belt
 HEAD = """
 module Head size 6x14 {
-  port p_in : in iron-plate @s1
-  g1  = Assembler<recipe=iron-gear-wheel> @(3, 6)
-  bm  = Assembler<recipe=transport-belt>  @(3, 1)
+  port p_in : in iron-plate @(1, 13, s)
+  g1  = Assembler<recipe=iron-gear-wheel> @(4, 7)
+  bm  = Assembler<recipe=transport-belt>  @(4, 2)
   box = Chest<provider> @(5, 0)
   net plates: p_in -> g1, bm
   net gears items iron-gear-wheel: g1 -> bm

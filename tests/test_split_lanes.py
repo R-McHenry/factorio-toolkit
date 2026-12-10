@@ -11,13 +11,13 @@ CAT = Catalog.load()
 
 BLUE = """
 bq   = Chest<requester, item="engine-unit,advanced-circuit,sulfur,plastic-bar"> @(3, 3)
-bsc  = Assembler<recipe=chemical-science-pack> @(14, 0)
-bsc2 = Assembler<recipe=chemical-science-pack> @(14, 7)
+bsc  = Assembler<recipe=chemical-science-pack> @(15, 1)
+bsc2 = Assembler<recipe=chemical-science-pack> @(15, 8)
 net blue items engine-unit, advanced-circuit, sulfur{split}: bq -> bsc, bsc2
 """
 PAIR = """
 bq   = Chest<requester, item="engine-unit,sulfur,plastic-bar"> @(3, 3)
-bsc  = Assembler<recipe=chemical-science-pack> @(14, 0)
+bsc  = Assembler<recipe=chemical-science-pack> @(15, 1)
 net eng items engine-unit: bq -> bsc
 net sul items sulfur: bq -> bsc
 lanes eng | sul
@@ -57,7 +57,7 @@ class FilterTest(unittest.TestCase):
     def test_a_single_item_source_is_left_unfiltered(self):
         _flat, r = routed("""
 fe   = Chest<requester, item=iron-plate> @(3, 3)
-gear = Assembler<recipe=iron-gear-wheel> @(14, 0)
+gear = Assembler<recipe=iron-gear-wheel> @(15, 1)
 net fe: fe -> gear
 """)
         self.assertTrue(all("filter" not in e.attrs for e in r.layout.entities.values()))
@@ -121,7 +121,7 @@ class SplitTest(unittest.TestCase):
     def test_one_item_has_nothing_to_split(self):
         flat = flat_of("""
 fe   = Chest<requester, item=iron-plate> @(3, 3)
-gear = Assembler<recipe=iron-gear-wheel> @(14, 0)
+gear = Assembler<recipe=iron-gear-wheel> @(15, 1)
 net fe split: fe -> gear
 """)
         self.assertIn("split", [c.code for c in flat.checks])

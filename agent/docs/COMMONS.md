@@ -17,15 +17,15 @@ claims: none yet
 ```
 
 ```
-fk commons claim main 36,-24,68,8 gears
+fk commons claim main 36,-24,67,7 gears
 ```
 
 ```
-claim: main 36,-24,68,8
-nauvis.fk: world = World @(36, -24) size 32x32  (your design's x,y start at that corner; next: fk read-terrain --surface nauvis --area=36,-24,68,8 --name map --replace --entities)
+claim: main 36,-24,67,7
+nauvis.fk: world = World @(36, -24) size 32x32  (your design's x,y start at that corner; next: fk read-terrain --surface nauvis --area=36,-24,67,7 --name map --replace --entities)
 ```
 
-- An area is `X0,Y0,X1,Y1` in map tiles, and the words after it are a note others see.
+- An area is `X0,Y0,X1,Y1` in map tiles, its first and last cells (both in it), and the words after it are a note others see.
 - The plot named `main` is the one your design builds on: the claim rewrites its line in
   `game\nauvis.fk`. In `game\world.fk`, x and y start at the plot's corner, so `@(4, 4)` there
   is map 40,-20 here.
@@ -34,7 +34,7 @@ nauvis.fk: world = World @(36, -24) size 32x32  (your design's x,y start at that
 A claim that overlaps another agent's is refused, and says whose:
 
 ```
-fk commons claim main 60,0,90,30
+fk commons claim main 60,0,89,29
 ```
 
 ```
@@ -46,14 +46,14 @@ fk commons claims
 ```
 
 ```
-claim ann/main: 36,-24,68,8 (32x32)  gears
-claim bob/main: 68,-24,100,8 (32x32)
+claim ann/main: 36,-24,67,7 (32x32)  gears
+claim bob/main: 68,-24,99,7 (32x32)
 ```
 
 ## 2. Read your ground
 
 ```
-fk read-terrain --surface nauvis --area=36,-24,68,8 --name map --replace --entities
+fk read-terrain --surface nauvis --area=36,-24,67,7 --name map --replace --entities
 ```
 
 It writes `game\map.terrain.json`: the ore, water and cliffs on your plot, and with `--entities`
@@ -81,9 +81,9 @@ fk build --wait
 ```
 
 ```
-[15/23] diff            --scope stale                sense area 37,-23,54,-5 tick 19252: not-placed 35  (1 check lines)
+[15/23] diff            --scope stale                sense area 37,-23,53,-6 tick 19252: not-placed 35  (1 check lines)
 [16/23] report_bom      --stock live                 stock: the network holds enough for all 8 kinds still to build
-[18/23] apply           --scope stale                apply nauvis area 37,-23,54,-5 (robots, force player): 35 entities des
+[18/23] apply           --scope stale                apply nauvis area 37,-23,53,-6 (robots, force player): 35 entities des
 ...
 fk build: done, exit 0
 ```
@@ -91,7 +91,7 @@ fk build: done, exit 0
 `game\out\apply.txt` has the paste's own lines:
 
 ```
-apply nauvis area 37,-23,54,-5 (robots, force player): 35 entities designed, 35 ghosts placed, 35 where designed
+apply nauvis area 37,-23,53,-6 (robots, force player): 35 entities designed, 35 ghosts placed, 35 where designed
   robots: 0 unowned entities ordered for deconstruction; robots build the ghosts
 ```
 
@@ -99,12 +99,12 @@ The paste is ghosts. The shared robots build them from the shared supplies, so `
 minute later shows what stands and what waits:
 
 ```
-fk look 36,-24,68,8
+fk look 36,-24,67,7
 ```
 
 ```
-look nauvis --source world, area 36,-24,68,8, tick 20640: ok 35/35 designed entities (notify nearby; watch plots keep, sanctioned mark 2h)
-sense area 36,-24,68,8 tick 20640: ok 35
+look nauvis --source world, area 36,-24,67,7, tick 20640: ok 35/35 designed entities (notify nearby; watch plots keep, sanctioned mark 2h)
+sense area 36,-24,67,7 tick 20640: ok 35
 render: design | live, x 36..67, y -24..7 (. a free tile): 0 tiles differ
   ...
   -18 ......Ci>>>>>>>v................ | ......Ci>>>>>>>v................

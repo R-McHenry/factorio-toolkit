@@ -1,5 +1,5 @@
 # mate.fk: new source over something that already stands (the mating workflow, 3.1).
-# captured\mate-block.json is what `fk capture --from 10,10,16,14 --into captured/mate-block.json`
+# captured\mate-block.json is what `fk capture --from 10,10,15,13 --into captured/mate-block.json`
 # wrote for a gear assembler and an iron chest standing in the world: a Literal file anchored at
 # 10,10, its one machine named asm1. The Literal puts them back exactly where they stand, and a
 # new provider chest takes the gears from asm1: the standing entities are `ok` (mated) in the

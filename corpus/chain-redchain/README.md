@@ -20,9 +20,9 @@ Inputs from the toolkit's ratio calculator, not by hand: `fkcore.plan.plan('auto
 Every figure is written in the source (SPEC A5, since main `9828793`): `rate=` on the port lines of `RedChain` in this entry's copy of `redchain.fk`, so `steps.asks` gives asks.json's figures (`tests/test_corpus.py` checks it):
 
 ```
-port red   : out automation-science-pack @s52 rate=8.3333/s
-port fe_in : in  iron-ore | iron-ore     @s3 rate=9.678/s
-port cu_in : in  copper-ore | copper-ore @s23 rate=6.0004/s
+port red   : out automation-science-pack @(52, 43, s) rate=8.3333/s
+port fe_in : in  iron-ore | iron-ore     @(3, 43, s) rate=9.678/s
+port cu_in : in  copper-ore | copper-ore @(23, 43, s) rate=6.0004/s
 ```
 
 The lab's force had hand size 4 and bulk hand size 12 (`out/force.json`, inserter capacity research); `build.json` records it, the offline judge uses it, and the oracle's force needs it too.
