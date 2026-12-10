@@ -1,8 +1,8 @@
 fkp 1 factory world
 size 1022x1021
-inst kit/kit Literal box=0,0,30,30 file=kit.json at 1000,1000 rot 0 sig abd6ba6ce9
-inst plant/bridge Literal box=-22,-22,8,10 file=plant-w3.json at 978,978 rot 0 sig 2ccc653e3f
-inst plant/reactor Literal box=-34,-39,-17,-23 file=plant-w3.json at 966,961 rot 0 sig 4ee679e1e0
+inst kit/kit Literal box=0,0,29,29 file=kit.json at 1000,1000 rot 0 sig abd6ba6ce9
+inst plant/bridge Literal box=-22,-22,7,9 file=plant-w3.json at 978,978 rot 0 sig 2ccc653e3f
+inst plant/reactor Literal box=-34,-39,-18,-24 file=plant-w3.json at 966,961 rot 0 sig 4ee679e1e0
 cover power power pole=medium-electric-pole
 e kit/kit/accumulator0 accumulator 1021,1015 N
 e kit/kit/accumulator1 accumulator 1021,1019 N

@@ -201,5 +201,15 @@ class Transforms(unittest.TestCase):
         self.assertEqual(apply(Transform(1, 1, 1), Transform(2, 0, 1)), Transform(1, 3, 2))
 
 
+class Areas(unittest.TestCase):
+    def test_an_area_is_written_as_its_first_and_last_cells(self):
+        self.assertEqual(C.area("0,0,9,9"), (0, 0, 10, 10))
+        self.assertEqual(C.area("5,5,5,5"), (5, 5, 6, 6))
+        self.assertEqual(C.area_text((-3, 4, 7, 6)), "-3,4,6,5")
+        for bad in ("5,5,4,9", "1,2,3", "a,b,c,d"):
+            with self.assertRaises(ValueError):
+                C.area(bad)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -487,12 +487,12 @@ net out: lit.asm2 -> gb
     def test_a_box_keeps_the_index_of_the_file(self):
         self.write({"entities": self.ENTS, "names": {"asm2": 2}})
         path = os.path.join(self.dir, "lit.json")
-        ents, _size, _corner = literal.import_entities(path, "lit", CAT, "1,0,9,5")
-        self.assertEqual(literal.names_of(path, ents, "1,0,9,5"),
+        ents, _size, _corner = literal.import_entities(path, "lit", CAT, "1,0,8,4")
+        self.assertEqual(literal.names_of(path, ents, "1,0,8,4"),
                          {"asm2": "lit/assembling-machine-11"})
         # 2.1.31: a name outside the box is left out, so one capture cuts into several Literals
         self.write({"entities": self.ENTS, "names": {"belt": 0, "asm2": 2}})
-        self.assertEqual(literal.names_of(path, ents, "1,0,9,5"),
+        self.assertEqual(literal.names_of(path, ents, "1,0,8,4"),
                          {"asm2": "lit/assembling-machine-11"})
 
     def test_capture_names_the_machines(self):

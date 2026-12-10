@@ -154,11 +154,11 @@ class FootprintTest(unittest.TestCase):
         self.assertEqual((g["box"], g["origin"], g["grow0"], g["grow"], g["head_box"]),
                          ((-9, 1, 0, 13), (0, 4), "n", "s", (-9, 1, 0, 4)))
         self.assertEqual(g["turns"][2][1:], ((-9, 1, 0, 13), "s", (-9, 1, 0, 4)))
-        self.assertIn("box -9,1..0,13 (9x12), origin 0,4 (on its edge); grows south (north "
-                      "unturned); head line.0 at -9,1..0,4", expand.stack_line(flat, lay, "line",
+        self.assertIn("box -9,1..-1,12 (9x12), origin 0,4 (on its edge); grows south (north "
+                      "unturned); head line.0 at -9,1..-1,3", expand.stack_line(flat, lay, "line",
                                                                                CAT))
         text = expand.explain(flat, lay, "line", CAT)
-        self.assertIn("rot 0  box 0,-5..9,7", text)
+        self.assertIn("rot 0  box 0,-5..8,6", text)
         self.assertIn("inst      3        Cell", text)
 
 

@@ -487,7 +487,7 @@ class StandingReportTest(unittest.TestCase):
         self.assertEqual([c[0] for c in rep.chests], ["nauvis:a/in/c0", "nauvis:a/out/c1"])
         self.assertEqual({p.at for p in rep.standing}, {"20,10", "30,10", "50,10", "80,10"})
         self.assertEqual(rep.uncovered, [])
-        self.assertIn("area 0,0,60,20", rep.lines("nauvis")[0])
+        self.assertIn("area 0,0,59,19", rep.lines("nauvis")[0])
         empty = robots.report(self.PORTS, self.CHESTS, CAT, area=(500, 0, 600, 20))
         self.assertIn("no logistic chest to cover here", empty.lines("nauvis")[1])
         self.assertEqual(empty.minimal, [])

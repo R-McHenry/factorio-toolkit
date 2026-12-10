@@ -72,7 +72,7 @@ class TerrainMergeTest(unittest.TestCase):
                         mock.patch("fkcore.terrain.read", return_value=north), \
                         contextlib.redirect_stdout(io.StringIO()) as out:
                     code = cli.main(["read-terrain", folder, "--surface", "nauvis",
-                                     "--area=-10,-40,10,-20", *extra])
+                                     "--area=-10,-40,9,-21", *extra])
                 self.assertEqual(code, 0)
                 with open(os.path.join(folder, "map.terrain.json"), encoding="utf-8") as fh:
                     return json.load(fh), out.getvalue()
@@ -80,7 +80,7 @@ class TerrainMergeTest(unittest.TestCase):
             d, text = run()
             self.assertEqual(d["area"], [-10, -40, 10, 10])
             self.assertEqual(d["water"], [[0, -30], [-5, -5], [5, 5]])
-            self.assertIn("merged into the old -10,-10,10,10", text)
+            self.assertIn("merged into the old -10,-10,9,9", text)
             d, _text = run("--replace")
             self.assertEqual(d["area"], [-10, -40, 10, -20])
             self.assertEqual(d["water"], [[0, -30]])

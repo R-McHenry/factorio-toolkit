@@ -98,6 +98,7 @@ import os
 import time
 from dataclasses import dataclass, field
 
+from . import cells
 from . import codec, link, scene, sense
 from . import own as ownmod
 from . import settings as settingsmod
@@ -189,7 +190,7 @@ class ApplyReport:
                 f"stand ({shown}{more})")
 
     def lines(self):
-        a = ",".join(str(int(v)) for v in self.area)
+        a = cells.area_text(self.area)
         head = (f"apply {self.surface} area {a} ({'free' if self.free else 'robots'}, force "
                 f"{self.force}): {self.design} entities designed, {self.pasted} ghosts placed, "
                 f"{self.present} where designed")
@@ -781,7 +782,7 @@ def apply(r, s, cat, area=None, free=False, force=None, label=None, policy=None,
             rep.seeded = int(r.lua(link.lua_seed(s.name, ore)).strip() or 0)
         elif ore:
             rep.notes.append("no ore seeded: the drills stand on the terrain's ore")
-    desc = f"fk apply {s.name} area {','.join(str(int(v)) for v in area)} ({len(rows)} entities)"
+    desc = f"fk apply {s.name} area {cells.area_text(area)} ({len(rows)} entities)"
     # 5.0.16 keep-settings: a standing row whose settings stay is left out of the blueprint (a
     # paste over it would write the file's); the wire pass lays its wires
     bp_rows = [row for row in rows if row["src"] not in unpasted]

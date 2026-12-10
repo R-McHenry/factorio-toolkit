@@ -910,7 +910,7 @@ _BELT_VIA = frozenset({"belt", "curve", "sideload", "ug_sideload"})
 
 
 def crossings(w, frame):
-    """Where a module frame drawn on the base (X0,Y0,X1,Y1, tiles, X1/Y1 exclusive) is crossed:
+    """Where a module frame drawn on the base (a tile box; written X0,Y0,X1,Y1, its first and last cells) is crossed:
     -> lines. A belt over the edge is a port (``port`` line written out); an underground under
     it, an inserter or drill reaching over it, a pipe through it and an entity standing across it
     are what a sealed module of that frame can't have as drawn: move the frame or the piece."""
@@ -954,7 +954,7 @@ def crossings(w, frame):
         ins = {tin(t) for t in n.tiles}
         if len(ins) == 2:
             across.append(f"  across {k} stands on the edge")
-    lines = [f"frame {x0},{y0},{x1},{y1} ({x1 - x0}x{y1 - y0}): {len(ports)} belt ports, "
+    lines = [f"frame {x0},{y0},{x1 - 1},{y1 - 1} ({x1 - x0}x{y1 - y0}): {len(ports)} belt ports, "
              f"{len(under)} undergrounds under the edge, {len(hands)} hands over it, "
              f"{len(pipes)} pipes through it, {len(across)} entities across it"
              + (": sealable as drawn" if not (under or hands or pipes or across) else "")]

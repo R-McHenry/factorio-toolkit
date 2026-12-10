@@ -2086,14 +2086,13 @@ def _compiled_dirs(ctx, lab):
 
 
 def _area(spec):
-    """``route --area X0,Y0,X1,Y1`` -> (x0, y0, x1, y1), the tiles x0 <= x < x1, y0 <= y < y1."""
+    """``route --area X0,Y0,X1,Y1``, its first and last cells -> the tile box (x0, y0, x1 + 1,
+    y1 + 1)."""
+    from . import cells
     try:
-        a = tuple(int(v) for v in str(spec).split(","))
-        if len(a) != 4 or a[0] >= a[2] or a[1] >= a[3]:
-            raise ValueError
-    except ValueError:
-        raise FlowError(f"route --area X0,Y0,X1,Y1 (x0 < x1, y0 < y1), got {spec!r}") from None
-    return a
+        return cells.area(spec)
+    except ValueError as exc:
+        raise FlowError(f"route --area: {exc}") from None
 
 
 def _inside(net, paths):
@@ -2899,7 +2898,7 @@ def _link(ctx):
 
 def _scope(ctx, o):
     """(area, key prefixes) from --area X0,Y0,X1,Y1 and --plot NAME[,NAME]; None, None = all."""
-    area = tuple(int(v) for v in o["area"].split(",")) if isinstance(o.get("area"), str) else None
+    area = _area(o["area"]) if isinstance(o.get("area"), str) else None
     keys = None
     if isinstance(o.get("plot"), str):
         keys = [f"{ctx.surface.name}:{p}/" for p in o["plot"].split(",")]

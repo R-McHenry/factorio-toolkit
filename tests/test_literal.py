@@ -11,7 +11,7 @@ from fkcore.catalog import Catalog
 CAT = Catalog.load()
 GAME = os.path.join(os.path.dirname(__file__), "..", "games", "nauvis")
 PLANT = os.path.join(GAME, "plant-w3.json")
-BOX = "-34,-39,-17,-23"
+BOX = "-34,-39,-18,-24"
 SIGNAL_T = {"name": "signal-T", "type": "virtual"}
 
 
@@ -109,7 +109,7 @@ class LiteralImportTest(unittest.TestCase):
 
     def test_signature_follows_the_file(self):
         a = literal.import_entities(PLANT, "reactor", CAT, BOX)
-        b = literal.import_entities(PLANT, "reactor", CAT, "-34,-39,-17,-24")   # one row less
+        b = literal.import_entities(PLANT, "reactor", CAT, "-34,-39,-18,-25")   # one row less
         self.assertEqual(literal.signature(a[0], a[1]),
                          literal.signature(*literal.import_entities(PLANT, "reactor", CAT, BOX)[:2]))
         self.assertNotEqual(literal.signature(a[0], a[1]), literal.signature(b[0], b[1]))
@@ -149,8 +149,8 @@ class LiteralImportTest(unittest.TestCase):
             path = os.path.join(d, "demo.json")
             with open(path, "w") as fh:
                 json.dump({"bp": bp, "entities": listed}, fh)
-            belt, size, corner = literal.import_entities(path, "w", CAT, box="1398,-382,1402,-378")
-            asm, _s, corner2 = literal.import_entities(path, "e", CAT, box="1402,-382,1406,-378")
+            belt, size, corner = literal.import_entities(path, "w", CAT, box="1398,-382,1401,-379")
+            asm, _s, corner2 = literal.import_entities(path, "e", CAT, box="1402,-382,1405,-379")
         self.assertEqual(corner, (1398, -382))
         self.assertEqual([(e.name, e.x, e.y, e.dir) for e in belt], [("transport-belt", 2.5, 1.5, 4)])
         self.assertEqual([(e.name, e.attrs.get("recipe")) for e in asm],
@@ -166,21 +166,21 @@ class LiteralImportTest(unittest.TestCase):
             path = os.path.join(d, "x.txt")
             with open(path, "w") as fh:
                 fh.write(codec.blueprint(rows))
-            # the machine at 4.5 spans tiles 3..5: kept by its position in 0..5, left out of 0..4
-            self.assertEqual(literal.box_cuts(path, "0,0,5,3", CAT),
+            # the machine at 4.5 spans tiles 3..5: kept by its position in cells 0..4, left out of 0..3
+            self.assertEqual(literal.box_cuts(path, "0,0,4,2", CAT),
                              [("assembling-machine-2", 4.5, 1.5, True)])
-            self.assertEqual(literal.box_cuts(path, "0,0,7,3", CAT), [])
-            self.assertEqual([c[3] for c in literal.box_cuts(path, "0,0,4,3", CAT)], [False])
-            src = f'lit = Literal<file="{path.replace(chr(92), "/")}", box="0,0,4,3">\n'
+            self.assertEqual(literal.box_cuts(path, "0,0,6,2", CAT), [])
+            self.assertEqual([c[3] for c in literal.box_cuts(path, "0,0,3,2", CAT)], [False])
+            src = f'lit = Literal<file="{path.replace(chr(92), "/")}", box="0,0,3,2">\n'
             f = lang.parse(src, os.path.join(d, "t.fk"))
             from fkcore.elaborate import elaborate
             flat = elaborate(f, dict(f.modules), CAT)
             # a second Literal of the file whose box holds the machine's position: no hole
-            f2 = lang.parse(src + src.replace("lit =", "lit2 =").replace("0,0,4,3", "4,0,8,3"),
+            f2 = lang.parse(src + src.replace("lit =", "lit2 =").replace("0,0,3,2", "4,0,7,2"),
                             os.path.join(d, "t.fk"))
             flat2 = elaborate(f2, dict(f2.modules), CAT)
         self.assertEqual([c.msg for c in flat.checks if c.code == "literal-box"],
-                         ["box 0,0,4,3 cuts assembling-machine-2 at 4.5,1.5 and leaves it out (a "
+                         ["box 0,0,3,2 cuts assembling-machine-2 at 4.5,1.5 and leaves it out (a "
                           "Literal keeps an entity by its position), and no other Literal of the "
                           "file keeps it"])
         self.assertNotIn("literal-box", [c.code for c in flat2.checks])
@@ -199,7 +199,7 @@ class LiteralImportTest(unittest.TestCase):
             path = os.path.join(d, "x.txt")
             with open(path, "w") as fh:
                 fh.write(bp)
-            ents, _size, _corner = literal.import_entities(path, "cell", CAT, "0,0,4,1")
+            ents, _size, _corner = literal.import_entities(path, "cell", CAT, "0,0,3,0")
         self.assertEqual([(e.key, e.attrs) for e in ents], [
             ("cell/inserter0", {"config": '{"control_behavior":{"circuit_enabled":true}}',
                                 "wire": "2,requester-chest0,2", "net": "cell/hand0"}),
@@ -242,7 +242,7 @@ class LiteralImportTest(unittest.TestCase):
 
     def test_errors(self):
         with self.assertRaises(literal.LiteralError):
-            literal.import_entities(PLANT, "r", CAT, "0,0,1,1")          # nothing inside
+            literal.import_entities(PLANT, "r", CAT, "0,0,0,0")          # nothing inside
         with self.assertRaises(literal.LiteralError):
             literal.import_entities(PLANT, "r", CAT, "1,2,3")
 

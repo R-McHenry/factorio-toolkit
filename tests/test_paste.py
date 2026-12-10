@@ -137,8 +137,8 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(min(m.tiles), [10, 2])
         line = paste.foreign_line(m)
         self.assertIn("assembling-machine-1 stands there, hand edit by Rory_618; held", line)
-        self.assertIn("fk adopt 10,2,13,5 --write", line)
-        self.assertIn("fk own 10,2,13,5", line)
+        self.assertIn("fk adopt 10,2,12,4 --write", line)
+        self.assertIn("fk own 10,2,12,4", line)
         # --over-foreign: the paste goes over it, an upgrade as for its own
         m = move(paste.classify(diff(s, live, rec), s, CAT, own=rec, over_foreign=True), "gears/m0")
         self.assertEqual(m.verdict, "upgrade")
@@ -454,7 +454,7 @@ class PasteCommandTest(unittest.TestCase):
         rep, rec = self.paste(world, own_rec=base)
         (m,) = rep.refused
         self.assertEqual(m.key, "nauvis:paste/std/iron-chest0")
-        self.assertIn("fk own 13,10,14,11", paste.foreign_line(m))
+        self.assertIn("fk own 13,10,13,10", paste.foreign_line(m))
         self.assertEqual(rep.decon, 0)
         self.assertEqual(rec[own.at("wooden-chest", 13.5, 10.5)].key, "nauvis:mini/x/c0")
         self.assertEqual(rep.pasted, 1)

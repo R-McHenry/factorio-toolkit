@@ -37,6 +37,8 @@ from __future__ import annotations
 import json
 import math
 import os
+
+from . import cells
 from dataclasses import dataclass, field
 
 __all__ = ["Move", "Plan", "classify", "swap", "rotation", "VERDICTS", "foreign_area",
@@ -363,7 +365,7 @@ def foreign_line(m):
     of the stuff"): what stands on the row's tiles, whose it is, and the two commands that
     resolve it for its area."""
     a = foreign_area([m])
-    area = ",".join(str(v) for v in a)
+    area = cells.area_text(a)
     text = (f"foreign {m.local()} ({m.name} at {_fmt(m.x)},{_fmt(m.y)}): {m.old} stands there, "
             f"{m.owner}; held, not pasted. fk adopt {area} --write writes it into the source as "
             f"it stands; fk own {area} makes it the toolkit's, so the next build pastes over it "
@@ -379,7 +381,7 @@ def foreign_summary(moves):
     a = foreign_area(moves)
     if a is None:
         return None
-    area = ",".join(str(v) for v in a)
+    area = cells.area_text(a)
     return (f"foreign: {len(moves)} design rows have something standing on them the toolkit did "
             f"not paste; held (not pasted), the rest went. All at once: fk adopt {area} | fk own "
             f"{area}, or fk build --over-foreign")

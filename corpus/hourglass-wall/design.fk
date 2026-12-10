@@ -1,4 +1,4 @@
-keep-out "box:17,0,20,19 + box:17,20,20,40"
+keep-out "box:17,0,19,18 + box:17,20,19,39"
 p0 = Chest<requester, item=iron-plate, rate=1/s> @(8, 8)
 p1 = Chest<requester, item=iron-plate, rate=1/s> @(8, 10)
 p2 = Chest<requester, item=iron-plate, rate=1/s> @(8, 12)

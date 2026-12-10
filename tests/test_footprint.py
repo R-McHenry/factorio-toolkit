@@ -39,17 +39,17 @@ class FileTest(unittest.TestCase):
         f = Frame.from_polygon([(0, 0), (6, 0), (6, 4), (3, 6), (0, 4)])
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "x.fp.json")
-            fpmod.save(f, p, name="x", surface="nauvis", made="box:0,0,1,1")
+            fpmod.save(f, p, name="x", surface="nauvis", made="box:0,0,0,0")
             g, data = fpmod.load(p)
             self.assertEqual(g, f)
             self.assertEqual(data["art"], f.rows_text())
-            self.assertEqual(data["made"], "box:0,0,1,1")
+            self.assertEqual(data["made"], "box:0,0,0,0")
             del data["runs"]                          # the art alone reads back the same
             self.assertEqual(fpmod.from_dict(data), f)
 
     def test_every_hand_written_form(self):
         self.assertEqual(fpmod.from_dict({"tiles": [[1, 2], [2, 2]]}).tiles(), {(1, 2), (2, 2)})
-        self.assertEqual(fpmod.from_dict({"boxes": [[0, 0, 2, 1], [5, 0, 6, 1]]}).area, 3)
+        self.assertEqual(fpmod.from_dict({"boxes": [[0, 0, 1, 0], [5, 0, 5, 0]]}).area, 3)
         self.assertEqual(fpmod.from_dict({"shape": [[0, 0], [3, 0], [3, 3], [0, 3]]}).area, 16)
         art = fpmod.from_dict({"at": [10, -3], "art": ["#.#", ".#."]})
         self.assertEqual(art.tiles(), {(10, -3), (12, -3), (11, -2)})
@@ -99,13 +99,13 @@ class ExpressionTest(unittest.TestCase):
     def test_operators_left_to_right_and_grow(self):
         src = _sources()
         self.assertEqual(fpmod.evaluate("net:ore + net:coal", src).area, 3)
-        self.assertEqual(fpmod.evaluate("box:0,0,4,4 - inst:smelt", src).area, 8)
-        self.assertEqual(fpmod.evaluate("box:0,0,4,4 & net:*", src).tiles(), {(0, 3), (1, 3)})
+        self.assertEqual(fpmod.evaluate("box:0,0,3,3 - inst:smelt", src).area, 8)
+        self.assertEqual(fpmod.evaluate("box:0,0,3,3 & net:*", src).tiles(), {(0, 3), (1, 3)})
         self.assertEqual(fpmod.evaluate("net:coal^1", src).area, 9)
         self.assertEqual(fpmod.evaluate("(net:coal + net:ore)^1 - net:*", src).area,
                          fpmod.evaluate("(net:coal + net:ore)^1", src).area - 3)
         self.assertEqual(fpmod.evaluate("net:smelt/*", src).tiles(), {(5, 0)})
-        self.assertEqual(fpmod.evaluate("box:0,0,5,5^-1", src), Frame.from_box(1, 1, 4, 4))
+        self.assertEqual(fpmod.evaluate("box:0,0,4,4^-1", src), Frame.from_box(1, 1, 4, 4))
         # a minus inside a name is a name, the operator stands alone
         self.assertEqual(fpmod.parse("ore:iron-ore - water"),
                          ("-", ("atom", "ore:iron-ore"), ("atom", "water")))
@@ -331,7 +331,7 @@ class LayoutRegionTest(unittest.TestCase):
     def test_avoid_and_within_keep_the_instances_off(self):
         from fkcore import layout as layoutmod
         from fkcore.elaborate import elaborate_file
-        for kw in ({"avoid": "box:0,0,34,14"}, {"within": "box:0,14,34,44"}):
+        for kw in ({"avoid": "box:0,0,33,13"}, {"within": "box:0,14,33,43"}):
             path = self._mall()
             lines, code = layoutmod.layout_file(path, elaborate_file(path, CAT), CAT, write=True,
                                                 plot=(34, 44), sweeps=6, **kw)
@@ -347,9 +347,9 @@ class LayoutRegionTest(unittest.TestCase):
         from fkcore.elaborate import elaborate_file
         path = self._mall()
         with self.assertRaises(ValueError):
-            layoutmod.footprint_ground(path, elaborate_file(path, CAT), CAT, within="box:0,0,9,9")
+            layoutmod.footprint_ground(path, elaborate_file(path, CAT), CAT, within="box:0,0,8,8")
         tiles, lines = layoutmod.footprint_ground(path, elaborate_file(path, CAT), CAT,
-                                                  avoid="box:0,0,3,2")
+                                                  avoid="box:0,0,2,1")
         self.assertEqual(tiles, Frame.from_box(0, 0, 3, 2).tiles())
         self.assertIn("6 tiles", lines[-1])
 
@@ -399,10 +399,10 @@ class SourceRegionTest(unittest.TestCase):
         self.assertTrue(self._off(tiles))
 
     def test_surface_keep_out_line(self):
-        tiles, text = self._gear(self._game("keep-out box:24,29,32,34"))
+        tiles, text = self._gear(self._game("keep-out box:24,29,31,33"))
         self.assertTrue(tiles)
         self.assertFalse(self._off(tiles), text)
-        self.assertIn("keep-out box:24,29,32,34 (surface file:", text)
+        self.assertIn("keep-out box:24,29,31,33 (surface file:", text)
         self.assertIn("stale     gear: routed again: its route stands on", text)
 
     def test_surface_claim_box(self):
@@ -411,7 +411,7 @@ class SourceRegionTest(unittest.TestCase):
         self.assertIn("claim road (24,29 32,34): kept clear (a road)", text)
 
     def test_fk_top_level_keep_out(self):
-        d = self._game(fk_edit=lambda s: s + '\nkeep-out "box:24,29,32,34"\n')
+        d = self._game(fk_edit=lambda s: s + '\nkeep-out "box:24,29,31,33"\n')
         tiles, text = self._gear(d)
         self.assertFalse(self._off(tiles), text)
         self.assertIn("(main.fk:", text)
@@ -424,9 +424,9 @@ class SourceRegionTest(unittest.TestCase):
     def test_net_line_avoid(self):
         import re
         tiles, text = self._gear(self._game(fk_edit=lambda s: re.sub(
-            r"(net gear:[^\n]*)", r'\1 avoid "box:24,29,32,34"', s)))
+            r"(net gear:[^\n]*)", r'\1 avoid "box:24,29,31,33"', s)))
         self.assertFalse(self._off(tiles), text)
-        self.assertIn("net gear avoid box:24,29,32,34", text)
+        self.assertIn("net gear avoid box:24,29,31,33", text)
 
     def test_keep_out_in_a_module_and_live_are_refused(self):
         with self.assertRaises(lang.FkSyntaxError):
@@ -452,15 +452,15 @@ class LookFootprintTest(unittest.TestCase):
         return p.returncode, p.stdout, p.stderr
 
     def test_fp_layer_text(self):
-        code, out, err = self._look("--area", "10,26,46,36", "--fp", "box:20,29,40,33")
+        code, out, err = self._look("--area", "10,26,45,35", "--fp", "box:20,29,39,32")
         self.assertEqual(code, 0, err)
-        rows = out.split("fp box:20,29,40,33: design, x 10..45, y 26..35\n", 1)[1].splitlines()
+        rows = out.split("fp box:20,29,39,32: design, x 10..45, y 26..35\n", 1)[1].splitlines()
         self.assertEqual(rows[3], "   29 ...v.v....@~~~~~~@@@@@@~~~~~~~..v<<<")   # y 29: x 20..39
-        self.assertIn("fp box:20,29,40,33: 80 tiles, 80 of this look's cells; ~ on free ground, "
+        self.assertIn("fp box:20,29,39,32: 80 tiles, 80 of this look's cells; ~ on free ground, "
                       "@ over what stands", out)
 
     def test_frames_layer_and_refusals(self):
-        code, out, err = self._look("--area", "0,0,80,60", "--zoom", "4", "--layers", "frames")
+        code, out, err = self._look("--area", "0,0,79,59", "--zoom", "4", "--layers", "frames")
         self.assertEqual(code, 0, err)
         self.assertIn("fp frame:*:", out)
         code, _out, err = self._look("--fp", "live")

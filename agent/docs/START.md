@@ -211,20 +211,20 @@ item): a ghost that stays is a blocked build, not a slow one.
 ## 7. Look at it
 
 ```
-fk look 6,6,22,22
+fk look 6,6,21,21
 ```
 
 The area in map coordinates (your plot's corner plus the factory's `@(6, 6)` and its `size`).
 In the game the head line has this shape, then one verdict per designed entity:
 
 ```
-look nauvis --source world, area 6,6,22,22, tick T: ok N/34 designed entities (notify nearby; watch plots keep, sanctioned mark 2h)
+look nauvis --source world, area 6,6,21,21, tick T: ok N/34 designed entities (notify nearby; watch plots keep, sanctioned mark 2h)
   ok       assembling-machine-1 8.5,3.5 nauvis:gears/gears/m0
   ghost    transport-belt 10.5,2.5 nauvis:gears/~plates_in/b0
 ```
 
 `ok` is there as designed; `ghost` is on its way; `ghost SHORT` means the network holds none of
-the item; `not-placed` means nothing is there yet. `fk look --design 0,0,16,16` draws the design
+the item; `not-placed` means nothing is there yet. `fk look --design 0,0,15,15` draws the design
 alone, no game needed:
 
 ```

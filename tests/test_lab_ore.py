@@ -56,7 +56,7 @@ class LabOreTest(unittest.TestCase):
     def test_a_copy_lands_at_the_slot_offset_and_clears_there_first(self):
         world = [["iron-ore", 272, -72, 500], ["iron-ore", 273, -71, 700]]
         r, said = self.fake(world)
-        lines = standin.ore(r, self.game, "mine", copy="272,-72,280,-64", to=(4, 2))
+        lines = standin.ore(r, self.game, "mine", copy="272,-72,279,-65", to=(4, 2))
         put = [s for s in said if "create_entity" in s]
         self.assertEqual(len(put), 1)
         self.assertIn('["iron-ore",2004,802,500]', put[0])      # slot 2000,800 + to 4,2
@@ -67,13 +67,13 @@ class LabOreTest(unittest.TestCase):
 
     def test_a_big_area_goes_in_batches(self):
         r, said = self.fake()
-        standin.ore(r, self.game, "mine", copy="0,0,100,40")
+        standin.ore(r, self.game, "mine", copy="0,0,99,39")
         reads = [s for s in said if "out[#out + 1]" in s]
         self.assertEqual(len(reads), 4 * 2)                     # 100 x 40 in 32-tile batches
 
     def test_ore_over_an_area(self):
         r, said = self.fake()
-        standin.ore(r, self.game, "mine", resource="copper-ore", area="0,0,3,2", amount=5000)
+        standin.ore(r, self.game, "mine", resource="copper-ore", area="0,0,2,1", amount=5000)
         put = next(s for s in said if "create_entity" in s)
         self.assertIn('["copper-ore",2000,800,5000]', put)
         self.assertIn('["copper-ore",2002,801,5000]', put)
@@ -81,11 +81,11 @@ class LabOreTest(unittest.TestCase):
     def test_refused(self):
         r, _said = self.fake()
         with self.assertRaises(standin.StandinError):
-            standin.ore(r, self.game, "other", resource="iron-ore", area="0,0,1,1")   # no slot
+            standin.ore(r, self.game, "other", resource="iron-ore", area="0,0,0,0")   # no slot
         with self.assertRaises(standin.StandinError):
-            standin.ore(r, self.game, "mine", copy="0,0,500,10")                     # past the slot
+            standin.ore(r, self.game, "mine", copy="0,0,499,9")                      # past the slot
         with self.assertRaises(standin.StandinError):
-            standin.ore(r, self.game, "mine", resource="iron-ore", area="5,5,5,9")   # empty
+            standin.ore(r, self.game, "mine", resource="iron-ore", area="5,5,4,9")   # X1 < X0
 
     def test_seeding_keeps_the_ore_there(self):
         text = link.lua_seed("lab", {"iron-ore": [(1, 2)]})

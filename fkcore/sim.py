@@ -1333,10 +1333,11 @@ def _xy(word):
 
 
 def _area(word):
-    v = [float(p) for p in word.split(",")]
-    if len(v) != 4 or v[2] <= v[0] or v[3] <= v[1]:
-        raise SimError(f"an area is X0,Y0,X1,Y1, got {word!r}")
-    return tuple(v)
+    from . import cells
+    try:
+        return tuple(float(v) for v in cells.area(word))
+    except ValueError as exc:
+        raise SimError(str(exc)) from None
 
 
 def play_lines(text):

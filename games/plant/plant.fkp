@@ -2,7 +2,7 @@ fkp 1 factory plant
 size 39x46
 inst cells Chest item=uranium-fuel-cell max=50 rate=0.005 request=20 requester=true trash=true at 0,6 rot 0 sig 61565a40ca
 inst hx HeatExchanger at 7,6 rot 1 sig 322e62a668
-inst link Literal box=-22,-22,7,9 file=plant-w3.json at 11,16 rot 0 sig 72f83111cb
+inst link Literal box=-22,-22,6,8 file=plant-w3.json at 11,16 rot 0 sig 72f83111cb
 inst pump OffshorePump at 7,0 rot 0 sig a632356411
 inst reactor Reactor read=temperature signal=temp at 2,5 rot 0 sig 1ac4f3b95a
 inst spent Chest chest=iron-chest plain=true at 0,5 rot 0 sig c583941b9f

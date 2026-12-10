@@ -105,7 +105,7 @@ class SenseTest(unittest.TestCase):
                                          "(plots): MISMATCH") for c in rep.changes), rep.changes)
         (c,) = sense.conflicts(rep)
         self.assertEqual((c.key, c.stands, c.owner), ("nauvis:mini/~iron/b3", "iron-chest", "unknown"))
-        self.assertIn("fk register 15,0,16,1 MODULE", c.resolve)
+        self.assertIn("fk register 15,0,15,0 MODULE", c.resolve)
 
     def test_a_belt_rory_places_in_sanctioned_space_is_marked_temp(self):
         live = copy.deepcopy(self.live)

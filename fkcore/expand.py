@@ -1543,7 +1543,8 @@ _SIDE_WORD = {"n": "north", "e": "east", "s": "south", "w": "west"}
 
 
 def _box_text(b):
-    return f"{fkpmod.fmt(b[0])},{fkpmod.fmt(b[1])}..{fkpmod.fmt(b[2])},{fkpmod.fmt(b[3])}"
+    """A tile box as its first and last cells, ``x0,y0..x1,y1``."""
+    return f"{fkpmod.fmt(b[0])},{fkpmod.fmt(b[1])}..{fkpmod.fmt(b[2] - 1)},{fkpmod.fmt(b[3] - 1)}"
 
 
 def _children(flat, path):

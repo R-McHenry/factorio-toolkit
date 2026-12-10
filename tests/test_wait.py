@@ -79,14 +79,14 @@ class WaitTest(unittest.TestCase):
         self.assertEqual(wait.ghost_counts(dump, ["assembling-machine-1"]), {})
 
     def test_the_clear_line_and_the_left_line(self):
-        self.assertEqual(wait.clear_line(AREA), "built: no ghosts left in 305,415,353,449")
+        self.assertEqual(wait.clear_line(AREA), "built: no ghosts left in 305,415,352,448")
         self.assertEqual(wait.clear_line(AREA, ["iron-chest"]),
-                         "built: no ghosts of iron-chest left in 305,415,353,449")
+                         "built: no ghosts of iron-chest left in 305,415,352,448")
         self.assertEqual(wait.left_line(AREA, {"iron-chest": 1, "transport-belt": 2}),
-                         "wait built: 3 ghosts left in 305,415,353,449 "
+                         "wait built: 3 ghosts left in 305,415,352,448 "
                          "(iron-chest 1, transport-belt 2)")
         self.assertEqual(wait.left_line(AREA, {"iron-chest": 1}, ["iron-chest"]),
-                         "wait built: 1 ghost of iron-chest left in 305,415,353,449 "
+                         "wait built: 1 ghost of iron-chest left in 305,415,352,448 "
                          "(iron-chest 1)")
 
     def test_clear_at_once_prints_the_clear_line_and_does_not_sleep(self):
@@ -99,7 +99,7 @@ class WaitTest(unittest.TestCase):
         with mock.patch.object(link, "snapshot", snap):
             code, lines = wait.run(object(), "lab", AREA, clock=clock.now, sleep=clock.sleep)
         self.assertEqual(code, 0)
-        self.assertEqual(lines, ["built: no ghosts left in 305,415,353,449"])
+        self.assertEqual(lines, ["built: no ghosts left in 305,415,352,448"])
         self.assertEqual(calls, [("lab", AREA, "wait", False)])
         self.assertEqual(clock.slept, [])
 
@@ -115,7 +115,7 @@ class WaitTest(unittest.TestCase):
             code, lines = wait.run(object(), "lab", AREA, clock=clock.now, sleep=clock.sleep,
                                    poll_s=10)
         self.assertEqual(code, 0)
-        self.assertEqual(lines, ["built: no ghosts left in 305,415,353,449"])
+        self.assertEqual(lines, ["built: no ghosts left in 305,415,352,448"])
         self.assertEqual(clock.slept, [10, 10])
         self.assertEqual(clock.t, 20)
 
@@ -129,7 +129,7 @@ class WaitTest(unittest.TestCase):
             code, lines = wait.run(object(), "lab", AREA, max_s=12, poll_s=5,
                                    clock=clock.now, sleep=clock.sleep)
         self.assertEqual(code, 1)
-        self.assertEqual(lines, ["wait built: 3 ghosts left in 305,415,353,449 "
+        self.assertEqual(lines, ["wait built: 3 ghosts left in 305,415,352,448 "
                                  "(iron-chest 1, transport-belt 2)"])
         self.assertEqual(clock.slept, [5, 5, 2])     # the last sleep stops at the bound
 
@@ -142,7 +142,7 @@ class WaitTest(unittest.TestCase):
             code, lines = wait.run(object(), "lab", AREA, ["iron-chest"],
                                    clock=clock.now, sleep=clock.sleep)
         self.assertEqual(code, 0)
-        self.assertEqual(lines, ["built: no ghosts of iron-chest left in 305,415,353,449"])
+        self.assertEqual(lines, ["built: no ghosts of iron-chest left in 305,415,352,448"])
         self.assertEqual(clock.slept, [])
 
     def test_a_named_ghost_keeps_the_wait_going(self):
@@ -157,7 +157,7 @@ class WaitTest(unittest.TestCase):
             code, lines = wait.run(object(), "lab", AREA, ["iron-chest"], poll_s=5,
                                    clock=clock.now, sleep=clock.sleep)
         self.assertEqual(code, 0)
-        self.assertEqual(lines, ["built: no ghosts of iron-chest left in 305,415,353,449"])
+        self.assertEqual(lines, ["built: no ghosts of iron-chest left in 305,415,352,448"])
         self.assertEqual(clock.slept, [5, 5])
 
     def test_a_zero_bound_checks_once_and_then_says_what_is_left(self):
@@ -169,7 +169,7 @@ class WaitTest(unittest.TestCase):
             code, lines = wait.run(object(), "lab", AREA, max_s=0,
                                    clock=clock.now, sleep=clock.sleep)
         self.assertEqual(code, 1)
-        self.assertEqual(lines, ["wait built: 1 ghost left in 305,415,353,449 (iron-chest 1)"])
+        self.assertEqual(lines, ["wait built: 1 ghost left in 305,415,352,448 (iron-chest 1)"])
         self.assertEqual(clock.slept, [])
 
     def test_a_link_error_stops_the_wait(self):
@@ -190,7 +190,7 @@ class WaitCliTest(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
 
-    def run_main(self, args, result=(0, ["built: no ghosts left in 305,415,353,449"])):
+    def run_main(self, args, result=(0, ["built: no ghosts left in 305,415,352,448"])):
         seen = {}
 
         def fake(r, surface, area, names, max_s, poll_s):
@@ -221,13 +221,13 @@ class WaitCliTest(unittest.TestCase):
 
     def test_then_the_wire_pass_runs_over_the_same_area(self):
         # 2.1: robots built the poles, and a pole joins itself to its neighbours
-        code, seen = self.run_main(["--area", "305,415,353,449"])
+        code, seen = self.run_main(["--area", "305,415,352,448"])
         self.assertEqual((code, seen["wires"]), (0, AREA))
         self.assertIn("wires: 2 added, 1 cut", seen["out"])
         self.assertIn("by-hand: a red wire between a and b", seen["out"])
 
     def test_area_names_and_bounds_are_passed(self):
-        code, seen = self.run_main(["--area", "305,415,353,449", "--name",
+        code, seen = self.run_main(["--area", "305,415,352,448", "--name",
                                     "transport-belt,iron-chest", "--max", "90s",
                                     "--poll", "2s"])
         self.assertEqual(code, 0)
@@ -236,8 +236,8 @@ class WaitCliTest(unittest.TestCase):
         self.assertEqual((seen["max_s"], seen["poll_s"]), (90.0, 2.0))
 
     def test_the_exit_code_of_the_wait_is_the_commands(self):
-        code, _seen = self.run_main(["--area", "305,415,353,449"],
-                                    result=(1, ["wait built: 2 ghosts left in 305,415,353,449 "
+        code, _seen = self.run_main(["--area", "305,415,352,448"],
+                                    result=(1, ["wait built: 2 ghosts left in 305,415,352,448 "
                                                 "(iron-chest 2)"]))
         self.assertEqual(code, 1)
 
@@ -252,21 +252,21 @@ class WaitCliTest(unittest.TestCase):
 
     def test_a_bad_area_is_two_before_any_game_call(self):
         with contextlib.redirect_stderr(io.StringIO()) as err:
-            code = mainmod.main(["wait", GAME, "built", "--area", "305,415,305,449"])
+            code = mainmod.main(["wait", GAME, "built", "--area", "305,415,304,449"])
         self.assertEqual(code, 2)
-        self.assertIn("X1 > X0", err.getvalue())
+        self.assertIn("X1 >= X0", err.getvalue())
 
     def test_a_link_error_is_two(self):
         with mock.patch.object(wait, "run", side_effect=link.LinkError("socket closed")):
             with contextlib.redirect_stderr(io.StringIO()) as err:
-                code = mainmod.main(["wait", GAME, "built", "--area", "305,415,353,449"])
+                code = mainmod.main(["wait", GAME, "built", "--area", "305,415,352,448"])
         self.assertEqual(code, 2)
         self.assertIn("LinkError: socket closed", err.getvalue())
 
     def test_ctrl_c_closes_the_link_and_exits_130(self):
         with mock.patch.object(wait, "run", side_effect=KeyboardInterrupt):
             with contextlib.redirect_stderr(io.StringIO()) as err:
-                code = mainmod.main(["wait", GAME, "built", "--area", "305,415,353,449"])
+                code = mainmod.main(["wait", GAME, "built", "--area", "305,415,352,448"])
         self.assertEqual(code, 130)
         self.assertTrue(self.r.closed)
         self.assertIn("interrupted", err.getvalue())
@@ -275,15 +275,15 @@ class WaitCliTest(unittest.TestCase):
         with mock.patch.object(link, "open_from_env",
                                return_value=(None, "FK_LINK is not on (test)")):
             with contextlib.redirect_stdout(io.StringIO()) as out:
-                code = mainmod.main(["wait", GAME, "built", "--area", "305,415,353,449"])
+                code = mainmod.main(["wait", GAME, "built", "--area", "305,415,352,448"])
         self.assertEqual(code, 2)
         self.assertIn("skipped, no game link", out.getvalue())
 
 
 class AgentWaitCommandTest(unittest.TestCase):
     def test_the_wrapper_takes_the_area_after_built(self):
-        self.assertEqual(fk_agent._wait_args(["built", "305,415,353,449", "--max", "5m"]),
-                         ["built", "--area", "305,415,353,449", "--max", "5m"])
+        self.assertEqual(fk_agent._wait_args(["built", "305,415,352,448", "--max", "5m"]),
+                         ["built", "--area", "305,415,352,448", "--max", "5m"])
         self.assertEqual(fk_agent._wait_args(["built", "-320,-288,256,288"]),
                          ["built", "--area", "-320,-288,256,288"])
         self.assertEqual(fk_agent._wait_args(["built", "--max", "5m"]),

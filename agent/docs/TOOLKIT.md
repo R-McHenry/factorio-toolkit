@@ -9,6 +9,10 @@ first hour; each command below names the chapter of `EXAMPLES.md` that shows it.
 
 ## The commands
 
+Positions are cells: whole numbers, x east and y south, cell (x, y) the game's tile (x, y). An
+area is `X0,Y0,X1,Y1`, its first and last cells, both in it: `0,0,9,9` is ten cells each way and
+`5,5,5,5` is one cell.
+
 Design, on paper (no game):
 
 | command | example | chapter |
@@ -44,9 +48,9 @@ Looking at the world:
 
 | command | example | chapter |
 |---|---|---|
-| `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--fp FP] [--image]`, `fk look ID` | `fk look 6,6,22,22`: that area against the design, one verdict per designed entity; `--design` the design alone, no game; `--fp FP` a footprint over it (Footprints) | 1, 8 |
+| `fk look X0,Y0,X1,Y1 [--design] [--zoom N] [--layers all] [--fp FP] [--image]`, `fk look ID` | `fk look 6,6,21,21`: that area against the design, one verdict per designed entity; `--design` the design alone, no game; `--fp FP` a footprint over it (Footprints) | 1, 8 |
 | `fk fp EXPR [--and EXPR] [--area A] [--zoom N] [--image] [--save NAME]` | `fk fp "net:coal + entity:beacon" --image`: a footprint (the tiles something stands on, or may stand on) drawn, and saved for `route --avoid` / `--within` ("Footprints", below) | |
-| `fk inspect [AREA \| X,Y] [--name A,B] [--type T] [--count] [--ghosts]` | `fk inspect 120,145,140,160`: every entity there with its recipe, state, contents, fuel, lanes, hands, requests; a ghost with what it asks for ("Reading the base") | |
+| `fk inspect [AREA \| X,Y] [--name A,B] [--type T] [--count] [--ghosts]` | `fk inspect 120,145,139,159`: every entity there with its recipe, state, contents, fuel, lanes, hands, requests; a ghost with what it asks for ("Reading the base") | |
 | `fk walk X,Y [--up 3] [--down 2]`, `fk walk X,Y --frame AREA` | `fk walk 112,40`: what the machine there waits on, up and down its belts; `--frame` a module frame drawn on the base, ready `port` lines | |
 | `fk measure X0,Y0,X1,Y1 [--seconds 30]` | what the machines there really make, against the model | 13 |
 | `fk robots [X0,Y0,X1,Y1] [--surface S]` | the roboports that stand against the design's chests: covered, redundant, how few would do | 14 |
@@ -54,11 +58,11 @@ Looking at the world:
 | `fk paste FILE --at X,Y [--rot R] [--as NAME] [--surface S] [--over-foreign]` | `fk paste captured/std.json --at 2500,-300 --surface lab`: a captured file or blueprint string pasted as a build pastes, recorded; twice at one origin places nothing | 14 |
 | `fk own X0,Y0,X1,Y1 [--surface S]` | what stands there becomes the toolkit's: the next build mates, upgrades, replaces or takes it up | 14 |
 | `fk register X0,Y0,X1,Y1 MODULE[/INSTANCE] \| --as NAME` | what stands there is that artifact | 14 |
-| `fk hand check FILE.txt [--at X,Y] [--all]`, `fk hand dump --area X0,Y0,X1,Y1 [--to FILE.txt]`, `fk hand dump --design INST --to FILE.txt`, `fk look --area A --hand` | entity lines, one a line: `NAME X Y [DIR] [key=value]` (`positions centre`: centres and facings, the `.fkp`'s words `recipe= filter=a|b logistic=item<40 if= ug= net=`, `as=NAME`, `port=NAME:SIDE`, `w red A B`; `at X,Y` says where the file stands). `fk hand check hand/yard1.txt` checks a file against what stands around it: unknown names, overlapping footprints, what already stands on its tiles, electric entities in no pole's reach, inserters picking from or dropping onto nothing, inserters dropping onto lava or off a platform's edge (`VOID`: every item they drop is destroyed, 2.4/s for a burner inserter up to 40/s for a stack inserter; a `void X Y` line says the drop is meant, the language's `Void`, and `VOID-GROUND` says when that tile keeps items), a named net in pieces, two undergrounds of one tier whose tunnels face each other within reach (`UG-FACING`, `UG-ORDER`: the game links them and turns one round). `fk hand dump --area 430,95,455,110 --to yard.txt` writes what stands as such a file, `--design INST` a built instance (to own it by hand). `fk paste yard.txt` pastes it, and `Literal<file="yard.txt">` puts it in a design | 14 |
-| `fk capture --from ID\|AREA --into FILE [--names]` | `fk capture --from 10,10,16,14 --into captured/std.json`: what stands, as a Literal file anchored where it stands | 14 |
+| `fk hand check FILE.txt [--at X,Y] [--all]`, `fk hand dump --area X0,Y0,X1,Y1 [--to FILE.txt]`, `fk hand dump --design INST --to FILE.txt`, `fk look --area A --hand` | entity lines, one a line: `NAME X Y [DIR] [key=value]` (`positions centre`: centres and facings, the `.fkp`'s words `recipe= filter=a|b logistic=item<40 if= ug= net=`, `as=NAME`, `port=NAME:SIDE`, `w red A B`; `at X,Y` says where the file stands). `fk hand check hand/yard1.txt` checks a file against what stands around it: unknown names, overlapping footprints, what already stands on its tiles, electric entities in no pole's reach, inserters picking from or dropping onto nothing, inserters dropping onto lava or off a platform's edge (`VOID`: every item they drop is destroyed, 2.4/s for a burner inserter up to 40/s for a stack inserter; a `void X Y` line says the drop is meant, the language's `Void`, and `VOID-GROUND` says when that tile keeps items), a named net in pieces, two undergrounds of one tier whose tunnels face each other within reach (`UG-FACING`, `UG-ORDER`: the game links them and turns one round). `fk hand dump --area 430,95,454,109 --to yard.txt` writes what stands as such a file, `--design INST` a built instance (to own it by hand). `fk paste yard.txt` pastes it, and `Literal<file="yard.txt">` puts it in a design | 14 |
+| `fk capture --from ID\|AREA --into FILE [--names]` | `fk capture --from 10,10,15,13 --into captured/std.json`: what stands, as a Literal file anchored where it stands | 14 |
 | `fk diff ID\|X0,Y0,X1,Y1` | the diff of a placement or an area | 14 |
 | `fk adopt ID\|AREA [--write]`, `fk adopt X,Y --into FACTORY/NET` | `set` lines proposed for settings changed in the world, and a foreign machine under a design row written in as the instance's building; a belt placed by hand into a net's route | 14 |
-| `fk read-terrain --surface S --area A [--entities] [--replace]` | `fk read-terrain --surface nauvis --area 0,0,200,200 --entities`: bare ground, and what stands, as constraints | 14 |
+| `fk read-terrain --surface S --area A [--entities] [--replace]` | `fk read-terrain --surface nauvis --area 0,0,199,199 --entities`: bare ground, and what stands, as constraints | 14 |
 | `fk stats [--items A,B] [--pollution\|--kills\|--built\|--power] [--surface S] [--history] [--page]`, `fk stock`, `fk capital`, `fk chart`, `fk alerts` | production, the game's other graphs and the run's history (free reads); what the base holds; working capital; the map explored; the alert panel | |
 | `fk material [FILE.fkp ...] [--against OLD.fkp] [--bill ITEM=N,...] [--stock [--live]] [--made]` | `fk material s2.fkp --against s1.fkp`: a layout, a stage's difference, a bill or the network's stock in plates and where they go, beside the stock; `--made`: where the plates made went ("Stock and material") | |
 | `fk research [TECH...] [--first]`, `fk tech NAME`, `fk recipes [--enabled]` | what can be researched and what runs; a technology, or what opens an item | |
@@ -793,7 +797,7 @@ Chapter 14. A placement is one paste: which module (or file) stands where, in
 register`); a rebuild of the same id replaces its record. A placement id brings its surface: `fk
 look ID`, `fk diff ID`, `fk adopt ID` and `fk capture --from ID` read the surface the placement
 stands on; for an area on another surface give `--surface S`. A value that starts with a minus
-sign goes with `=`: `--from=-300,-300,-100,-100`, `--at=-300,-300`.
+sign goes with `=`: `--from=-300,-300,-101,-101`, `--at=-300,-300`.
 
 **Foreign things hold their tiles.** A build pastes only onto tiles it can explain. A world
 entity on a design entity's tiles that the toolkit did not paste there (built by hand, by another
@@ -1100,7 +1104,7 @@ water, ore and cliffs under them, `both`, `none`). An atom that matches nothing 
 `--save NAME` writes `footprints\NAME.fp.json`: `runs` (`[y, x0, x1]`, x1 not included) and,
 when it is at most 120 tiles each way, `art` (rows of `#`, from the box's top-left) so the file
 shows its shape, and `made`, the expression (`fk fp --remake NAME` evaluates it again after the
-design moved). A file you write by hand can instead hold `boxes` (`[[x0, y0, x1, y1], ...]`),
+design moved). A file you write by hand can instead hold `boxes` (`[[x0, y0, x1, y1], ...]`, each its first and last cells),
 `tiles`, `shape` (a polygon, as a module's) or `art` with `at: [x, y]`.
 
 **Routing with one.** On the build script's `route` line, or `fk route NET --avoid FP`:
@@ -1140,7 +1144,7 @@ iron, `c` copper, `k` coal, `s` stone, `u` uranium, `O` crude oil, `o` any other
 something stands on it, with a count of cells for each.
 
 ```
-fk fp "box:400,-200,460,-180 - water" --save north-lane --image
+fk fp "box:400,-200,459,-181 - water" --save north-lane --image
 fk route coal,iron --within north-lane
 fk fp "net:coal + net:iron" --and north-lane         # check: 1 and 2 meet as *, nothing else
 ```

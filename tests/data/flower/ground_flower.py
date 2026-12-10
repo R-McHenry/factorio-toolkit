@@ -9,7 +9,7 @@ stands and a ``lanes`` line). Crude feeds are ``Well`` stands (a pumpjack, pinne
     python tests/data/flower/ground_flower.py
 
 Then, in a game folder with the flower files and the lab's terrain read east of x 2100
-(``fk read-terrain map --area 2100,-600,3100,600``), a surface file
+(``fk read-terrain map --area 2100,-600,3099,599``), a surface file
 ``surface lab`` / ``free`` / ``force lab`` / ``terrain map`` /
 ``place flower_ground = flower_ground plot 2100,-512 900x1024``, and
 ``fk layout flower_ground.fk --write``: the pinned stands on their patches, the rivers and the

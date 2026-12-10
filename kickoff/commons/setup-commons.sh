@@ -73,7 +73,7 @@ G=$C/host-run/game
 run mkdir -p $C/host-run
 run cp -r $TK/kickoff/template/game $G
 run chown -R computah:computah $C/host-run
-run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 60 python3 -m fkcore read-terrain . --surface nauvis --area=-192,-192,192,192 --name map'"
+run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 60 python3 -m fkcore read-terrain . --surface nauvis --area=-192,-192,191,191 --name map'"
 run "su computah -c 'cd $G && FK_LINK=on PYTHONPATH=$TK $AS timeout 120 python3 -m fkcore build nauvis.build.fkb'"
 run "su computah -c 'cd $G && PYTHONPATH=$TK $AS timeout 320 python3 $TK/kickoff/wait_built.py nauvis -36,-41,24,24 300'" \
   || say "   the plant is not finished yet: the robots keep building it"

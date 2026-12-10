@@ -329,14 +329,12 @@ def feed(r, ctx, name, surface, force, x, y):
 
 # -- ore (2.0.56) ---------------------------------------------------------------------------------
 def _rect(text, what):
-    """``X0,Y0,X1,Y1`` -> four ints, X0 < X1 and Y0 < Y1."""
+    """``X0,Y0,X1,Y1``, its first and last cells -> the tile box (x0, y0, x1 + 1, y1 + 1)."""
+    from . import cells
     try:
-        x0, y0, x1, y1 = (int(float(v)) for v in str(text).split(","))
-    except ValueError:
-        raise StandinError(f"{what}: X0,Y0,X1,Y1 (four numbers), got {text!r}") from None
-    if x1 <= x0 or y1 <= y0:
-        raise StandinError(f"{what}: {text} is empty (X0 < X1 and Y0 < Y1)")
-    return x0, y0, x1, y1
+        return cells.area(text)
+    except ValueError as exc:
+        raise StandinError(f"{what}: {exc}") from None
 
 
 def _batches(x0, y0, x1, y1):

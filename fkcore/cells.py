@@ -88,6 +88,27 @@ def box(ax, ay, bx, by):
     return min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)
 
 
+AREA = "X0,Y0,X1,Y1, its first and last cells (X1 >= X0 and Y1 >= Y0)"
+
+
+def area(text):
+    """``X0,Y0,X1,Y1`` as a command, a build script or a file writes an area: a closed pair of
+    cells -> the tile box the code holds, (x0, y0, x1 + 1, y1 + 1). ValueError says the form."""
+    try:
+        v = [math.floor(float(p)) for p in str(text).split(",")]
+    except ValueError:
+        v = ()
+    if len(v) != 4 or v[2] < v[0] or v[3] < v[1]:
+        raise ValueError(f"an area is {AREA}, got {text}")
+    return v[0], v[1], v[2] + 1, v[3] + 1
+
+
+def area_text(b, sep=","):
+    """The tile box (x0, y0, x1, y1) the code holds as an area is written: ``x0,y0,x1-1,y1-1``."""
+    return sep.join(str(v) for v in (math.floor(b[0]), math.floor(b[1]),
+                                     math.ceil(b[2]) - 1, math.ceil(b[3]) - 1))
+
+
 def turn_box(b, rot=1):
     """A box turned about (0, 0)."""
     return box(*turn(b[0], b[1], rot), *turn(b[2], b[3], rot))

@@ -1409,9 +1409,8 @@ def _render(p, st, ctx, area):
         return None
     if area and area != "auto":
         try:
-            box = tuple(int(v) for v in area.split(","))
-            if len(box) != 4:
-                raise ValueError(area)
+            from . import cells
+            box = cells.area(area)
         except ValueError:
             return "--render takes X0,Y0,X1,Y1", ""
         return f"area {area}", compose.render(s, p.cat(), box)

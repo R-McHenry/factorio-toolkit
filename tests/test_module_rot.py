@@ -124,7 +124,7 @@ class ModuleRotTest(unittest.TestCase):
         self.assertEqual(lay.insts["o/blk/ore"].rot, 0)        # 2 + 1 + 1
 
     def test_an_imported_literal_turns_with_its_module(self):
-        lit = ('module Plant {\n    r = Literal<file="plant-w3.json", box="-34,-39,-17,-23"> '
+        lit = ('module Plant {\n    r = Literal<file="plant-w3.json", box="-34,-39,-18,-24"> '
                '@(36, 40)\n}\n')   # 3.0.1: the file's origin (its box's corner at 2, 1)
         src = os.path.join(NAUVIS, "t.fk")
         _flat, lay0, _notes = build(lit + f"p = Plant @({X0}, {Y0})\n", src)

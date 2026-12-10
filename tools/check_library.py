@@ -296,7 +296,7 @@ def check_acid(minutes=5):
         with srv.rcon() as r:
             _build(r, game, names, out)
             for n in names:                             # the ore, then built again on it
-                out += lab.ore(r, game, n, resource="uranium-ore", area="0,0,30,10",
+                out += lab.ore(r, game, n, resource="uranium-ore", area="0,0,29,9",
                                amount=200000)
             ok = _build(r, game, names, out)
             for n in names:

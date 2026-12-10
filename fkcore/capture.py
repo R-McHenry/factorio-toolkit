@@ -25,6 +25,7 @@ from __future__ import annotations
 import json
 import os
 
+from . import cells
 from . import fkp as fkpmod
 
 #: what the lab adds for itself, never part of a design
@@ -131,7 +132,7 @@ def from_game(r, surface, force, area, tag="capture"):
     tag = f"{tag}-{os.getpid()}"
     got = link.read_output(r, lua_capture(surface, force, area, tag), tag, "capture", keep=False)
     if not got.get("n"):
-        raise CaptureError(f"nothing stands in {','.join(str(v) for v in area)} on {surface}")
+        raise CaptureError(f"nothing stands in {cells.area_text(area)} on {surface}")
     return got
 
 

@@ -59,6 +59,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
+from . import cells
 from . import fkp as fkpmod
 
 __all__ = ["Verdict", "SenseReport", "sense", "duration_ticks", "hand_edits", "turn",
@@ -186,7 +187,7 @@ def _fmt(v):
 
 
 def _area_text(area):
-    return "area " + ",".join(str(int(a)) for a in area) if area else "everywhere"
+    return "area " + cells.area_text(area) if area else "everywhere"
 
 
 def _in_area(tiles, area):
@@ -477,7 +478,7 @@ def resolution(owner, t):
     name, x, y, tiles): put it in the source, take it as that artifact, or take it out."""
     x, y = _fmt(t["x"]), _fmt(t["y"])
     xs, ys = [p[0] for p in t["tiles"]], [p[1] for p in t["tiles"]]
-    area = f"{min(xs)},{min(ys)},{max(xs) + 1},{max(ys) + 1}"
+    area = f"{min(xs)},{min(ys)},{max(xs)},{max(ys)}"
     if owner.startswith("placement "):
         pid = owner.split(" ", 1)[1]
         return (f"fk capture --from {pid} --into captured/{pid}.json puts it in the source as a "

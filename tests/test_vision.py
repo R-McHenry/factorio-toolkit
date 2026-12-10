@@ -449,7 +449,7 @@ class MapLookTest(_OnLabSense):
             lk = look.run(object(), self.dir, CAT, (304, 416, 352, 448), notify="off",
                           view=vision.View(16))
         lines = lk.lines()
-        self.assertTrue(lines[0].startswith("look lab --source world, area 304,416,352,448, tick "
+        self.assertTrue(lines[0].startswith("look lab --source world, area 304,416,351,447, tick "
                                             "7: map view at zoom 16"))
         rows = panel(lines, "render:")
         self.assertEqual(rows[416], "FA.")
@@ -458,7 +458,7 @@ class MapLookTest(_OnLabSense):
 
     def test_image_path_by_default(self):
         self.assertEqual(look.image_path("g", (1, 2, 3, 4), 8),
-                         os.path.join("g", "out", "look-1_2_3_4-z8.png"))
+                         os.path.join("g", "out", "look-1_2_2_3-z8.png"))
 
 
 if __name__ == "__main__":

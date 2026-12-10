@@ -57,7 +57,7 @@ def main():
         with open(os.path.join(game, "out", "report_bom.txt"), encoding="utf-8") as fh:
             OUT.append("== out/report_bom.txt\n" + fh.read())
         time.sleep(20)                         # the robots take what the network holds
-        fk("look", "28,-42,92,-8")
+        fk("look", "28,-42,91,-9")
         fk("alerts")
         fk("research")
         fk("tech", "electric-mining-drill", "automation-science-pack", "assembling-machine-1")

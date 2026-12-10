@@ -1578,7 +1578,7 @@ alone plastic-cell on lab (free): slot X,Y (WxH tiles for 19x27), workspace lab\
 - `fk standin NAME supply`: power (an energy interface), the requesters' items, burners' coal,
   module requests; run again, it tops them up. `fk standin NAME feed`: an infinity chest and
   loader outside each open belt port, an infinity pipe outside each fluid port; out ports empty
-  into a sink. `fk standin NAME ore --copy-ore 272,-72,312,-40 --to 4,2` copies a real patch's
+  into a sink. `fk standin NAME ore --copy-ore 272,-72,311,-41 --to 4,2` copies a real patch's
   shape under a drill row. Stand-ins work only where things are free.
 - A sealed module needs no lab file of its own: when `NAME.fk` only defines it, it is built alone
   with 4 tiles round it, and `feed` gives every port a source or a sink. So `red-chain.fk`'s
@@ -1631,7 +1631,7 @@ net fe:  fe -> std.asm1
 net out: std.asm1 -> box
 ```
 
-The JSON is what `fk capture --from 10,10,16,14 --into captured/mate-block.json` writes for a
+The JSON is what `fk capture --from 10,10,15,13 --into captured/mate-block.json` writes for a
 gear assembler and an iron chest standing in the world (the shape of its lines in the game):
 
 ```
@@ -1692,18 +1692,18 @@ The build holds that row and says, in its diff and its apply:
 
 ```
   paste: 39 same, 1 held (foreign)
-  foreign: 1 design rows have something standing on them the toolkit did not paste; held (not pasted), the rest went. All at once: fk adopt 1,1,4,4 | fk own 1,1,4,4, or fk build --over-foreign
-    foreign g/gears/m0 (assembling-machine-2 at 2.5,2.5): assembling-machine-1 stands there, hand edit by Rory_618; held, not pasted. fk adopt 1,1,4,4 --write writes it into the source as it stands; fk own 1,1,4,4 makes it the toolkit's, so the next build pastes over it (upgrade, replace or take up)
+  foreign: 1 design rows have something standing on them the toolkit did not paste; held (not pasted), the rest went. All at once: fk adopt 1,1,3,3 | fk own 1,1,3,3, or fk build --over-foreign
+    foreign g/gears/m0 (assembling-machine-2 at 2.5,2.5): assembling-machine-1 stands there, hand edit by Rory_618; held, not pasted. fk adopt 1,1,3,3 --write writes it into the source as it stands; fk own 1,1,3,3 makes it the toolkit's, so the next build pastes over it (upgrade, replace or take up)
 ```
 
 Two ways out, each for the whole area at once:
 
-- `fk adopt 1,1,4,4 --write`: what stands becomes source. The instance's line gets the building
+- `fk adopt 1,1,3,3 --write`: what stands becomes source. The instance's line gets the building
   that stands (`wrote g.fk: gears = Assembler<recipe=iron-gear-wheel, machine=assembling-machine-1>
   @(1, 1) (was: ...); the next build mates what stands`), the next build mates it (`paste: 40 same`) and lays nothing there. Without `--write`
   it prints the change as a diff. An instance with more than one machine is not rewritten (the
   change would reach copies that don't stand there): its line says to use `fk own`.
-- `fk own 1,1,4,4`: what stands becomes the toolkit's (`own 1,1,4,4 on nauvis: 1 standing entities
+- `fk own 1,1,3,3`: what stands becomes the toolkit's (`own 1,1,3,3 on nauvis: 1 standing entities
   are the toolkit's now (1 assembling-machine-1)`), nothing is written into the source, and the
   next build decides it as it does its own: here an upgrade order (`paste: 39 same, 1 upgrade`),
   robots swap it with its contents and recipe kept. Something the design doesn't have at all is
@@ -1722,11 +1722,11 @@ chests (how many stand, how many have power, which chests are covered, which rob
 redundant, how few would do); `fk read-terrain --surface nauvis --area X0,Y0,X1,Y1 --entities`
 puts every built entity there that the design does not own into the terrain file as blocked
 tiles, so the next build routes round them. A value that starts with a minus sign goes with `=`:
-`--from=-300,-300,-100,-100`.
+`--from=-300,-300,-101,-101`.
 
 **What goes wrong here.** `foreign mate/box/c0 (logistic-chest-passive-provider at 22.5,11.5):
-wooden-chest stands there, hand edit by rory_618; held, not pasted. fk adopt 22,11,23,12 --write
-writes it into the source as it stands; fk own 22,11,23,12 makes it the toolkit's, so the next
+wooden-chest stands there, hand edit by rory_618; held, not pasted. fk adopt 22,11,22,11 --write
+writes it into the source as it stands; fk own 22,11,22,11 makes it the toolkit's, so the next
 build pastes over it (upgrade, replace or take up)` is the shape of a foreign line in
 `out\diff.txt` and `fk diff`. The owner is `placement ID`, `hand edit by PLAYER` or `unknown`.
 A wooden chest under a provider chest is another group, so `fk adopt` has no building to write:
@@ -1745,7 +1745,7 @@ fk fp net:gear
 ```
 
 ```
-fp net:gear: 20 tiles, box 7,7,16,15 (9x8), 4 piece(s)
+fp net:gear: 20 tiles, box 7,7,15,14 (9x8), 4 piece(s)
 zoom 1: # full cell, + part, . none
    5         15
  7 ....#........
@@ -1762,7 +1762,7 @@ here). Say that strip is wanted for something else. One line at the top of
 `red.fk` keeps the build off it:
 
 ```
-keep-out "box:5,8,10,12"
+keep-out "box:5,8,9,11"
 ```
 
 ```
@@ -1770,7 +1770,7 @@ fk build --to report_checks
 ```
 
 ```
-red: keep-out box:5,8,10,12 (red.fk:20): 20 tiles, 20 in red's frame
+red: keep-out box:5,8,9,11 (red.fk:20): 20 tiles, 20 in red's frame
 red: keep-out: instances you placed stand on it (gears); they stay (fk layout --avoid moves them), the routes, poles and roboports keep off
 red: 1 routed, 3 kept (3 pinned from the committed .fkp), 0 failed, 1 pass
   stale     gear: routed again: its route stands on 3 kept-out tiles (keep-out, claim)
@@ -1784,11 +1784,11 @@ red: 4 nets: 4 connected, 0 open, 0 unrouted; 0 SPILL; 88 entities, 84 edges, 0 
 `fk look --fp` shows it over the design (`~` the footprint on free ground, `@` over something):
 
 ```
-fk look 0,0,18,16 --design --fp box:5,8,10,12
+fk look 0,0,18,16 --design --fp box:5,8,9,11
 ```
 
 ```
-fp box:5,8,10,12: design, x 0..17, y 0..15
+fp box:5,8,9,11: design, x 0..17, y 0..15
     7 RRRR.....i........
     8 v<U..~~@@@<.......
     9 v....~~~~~........
@@ -1806,14 +1806,14 @@ the net's first tile (a net's own ends are never kept off). The next build keeps
 A route already laid across one is routed again; it is never patched by hand on the map. The
 same expression works everywhere a footprint is taken:
 
-- `net gear: gears -> red within "lane"` (or `avoid "box:5,8,10,12"`): that net only;
+- `net gear: gears -> red within "lane"` (or `avoid "box:5,8,9,11"`): that net only;
 - `keep-out "FP"` at a factory file's top: nothing the build lays stands there in that factory;
 - `keep-out FP` in the surface file: every factory, and a surface `claim` box is kept clear too;
 - `route --avoid FP` / `--within FP` on the build script's route line, or `fk route gear
   --avoid lane` for one build: belts, pipes and the nets inside sealed modules;
 - `fk layout red.fk --avoid FP` / `--within FP`: where instances and frames may go.
 
-`fk fp box:5,8,10,12 --save lane` writes `footprints\lane.fp.json` (its `runs`, `art` and the
+`fk fp box:5,8,9,11 --save lane` writes `footprints\lane.fp.json` (its `runs`, `art` and the
 expression it was `made` from); from then on `lane` names it. `fk look AREA --layers terrain` and
 `--layers frames` draw water, cliffs, ore and every module's frame and hull the same way.
 
