@@ -77,7 +77,7 @@ def by_steps(d, write=True):
         layouts[factory] = r.layout
     got["hands"] = laid = steps.hands(layouts, flats, CAT, hand=1, bulk_hand=1,
                                       route_hand="inserter")
-    got["tier"] = laid = steps.tier(laid.layouts, flats, CAT)
+    got["tier"] = laid = steps.tier(laid.layouts, flats, CAT, allow=["yellow"])
     got["cover_robots"] = laid = steps.cover_robots(laid.layouts, flats, CAT, surface=sf)
     got["cover_power"] = laid = steps.cover_power(laid.layouts, flats, CAT, surface=sf)
     got["floorplan"] = plan = steps.floorplan(sf, laid.layouts, flats, CAT)

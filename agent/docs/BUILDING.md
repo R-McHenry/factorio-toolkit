@@ -60,6 +60,8 @@ with the starter base still running beside it until the new one carries the load
   roboports at 0.4/min): build the makers of roboports, poles and robots next to their inputs, and
   keep every robot trip short.
 - **Pair two inputs on one belt** (`lanes A | B`), and fill both lanes of an output belt.
+- **Belt tiers are yours to name.** The build script's `tier` line lists the tiers it may lay
+  (`tier minimize --allow yellow,red`), from what you make and have in stock; it has no default.
 
 ## Hierarchy
 

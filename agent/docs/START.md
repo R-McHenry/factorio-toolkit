@@ -160,6 +160,9 @@ verdict: complete (2 nets: every net connected, nothing leaking, every ask met)
 A short net gets a line with its reason, and the verdict counts it as `design-bound` (the design
 itself caps it: a supply too small for what is asked), `limited by setting` (a setting of the
 build script capped it) or `unresolved` (anything else: a hand, a belt or a route to raise).
+The belts are the build script's `tier` line: `tier minimize --allow yellow` in the template,
+`--allow yellow,red` once you make red belts. The list has no default; a `tier` line without it
+stops the build and names the tiers.
 
 `out\report_checks.txt`, the connections and the checks:
 
