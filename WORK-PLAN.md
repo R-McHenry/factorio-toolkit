@@ -1,8 +1,6 @@
 # Work plan
 
-The goal is a settled release of the toolkit, finished to `SPEC.md`. There are no users: nothing
-plays on the toolkit, and no design, run or player document has to keep working while it is
-reworked. This plan is coarse: it marks what
+The goal is a settled release of the toolkit, finished to `SPEC.md`. This plan is coarse: it marks what
 is taken from the code as it stands and gives a loose order. The marks come from each module's
 description, size and imports; a module's body is read before its mark is acted on.
 
@@ -20,9 +18,9 @@ The spec covers recent work only. The rework has three zones.
 3. **Outside the rework.**
    - The router is kept as it is, behind a conversion layer.
    - Anything that holds no positions is left as it is.
-   - The user side (planner, kickoff, player prompts and docs, paper games) is a throw for the
-     release. Nothing is deleted: it stays where it is, to be mined later for game facts and
-     process wisdom. It is not kept working, and it sets no requirement on any step.
+   - The planner, kickoff, prompts, docs and paper games are outside the release. Nothing is
+     deleted: they stay where they are, to be mined later for game facts and process wisdom.
+     They are not kept working, and they set no requirement on any step.
 
 ## Keep or throw
 
@@ -64,7 +62,7 @@ rewritten); **reference** (read, not built on); **throw**.
 | What | Mark |
 |---|---|
 | The router: `route.py`, `lanesearch.py`, `steiner.py`, `unitroute.py`, `fluid_route.py`, `ribbons.py`, `lanejob.py`, `lanenative.py`, `native\fkroute`, the route stores | keep as is, behind one conversion layer |
-| The user side: `fkcore\sim.py`, `simview.py`, `explore.py`, `stage.py`, `stagecut.py`, `runstats.py`, `commons.py`, `gateway.py`, `kickoff_setup.py`; `agent\prompts`, `agent\docs\*.md`, `kickoff\`, `games\`, `scenario\fk-play` | throw for the release; left in place for later mining |
+| `fkcore\sim.py`, `simview.py`, `explore.py`, `stage.py`, `stagecut.py`, `runstats.py`, `commons.py`, `gateway.py`, `kickoff_setup.py`; `agent\prompts`, `agent\docs\*.md`, `kickoff\`, `games\`, `scenario\fk-play` | outside the release; left in place for later mining |
 | `agent\docs\examples` | keep: builds and tests read these designs |
 | `docs\RELEASE-*.md`, `docs\notes-*.md` | untouched; history |
 | `shelf\` and `..\shelf\`: earlier specs, readmes and design notes | reference |
@@ -100,6 +98,6 @@ Steps 2 to 6 are the geometry change. Steps 7 to 10 do not depend on each other.
   `claude/iso-s5`. Each is folded into the step it belongs to, or dropped.
 - `tests\test_contract.py` reads a gap table the spec no longer has.
 - The spec does not yet cover power, robots, circuits, templates, placement or terrain.
-- The `.fk` language's grammar is written down only in `shelf\CORE.md` and the player docs.
+- The `.fk` language's grammar is written down only in `shelf\CORE.md` and `agent\docs\LANGUAGE.md`.
 - `tools\spec_status.py` stops reading promises at part 13, so the L, I, W and F promises are
   not counted.
