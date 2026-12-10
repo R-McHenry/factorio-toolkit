@@ -1,4 +1,4 @@
-"""``@(x, y, rot r)`` names an origin cell (assessment-20261209/ORIGIN-SPEC.md): one small test per
+"""``@(x, y, rot r)`` names an origin cell (SPEC.md part 2): one small test per
 promise.
 
 - A single machine's origin cell is the one its centre floors to, facing north.

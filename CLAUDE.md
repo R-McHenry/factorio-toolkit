@@ -4,24 +4,9 @@ For sessions that work on the toolkit.
 
 ## What is where
 
-- **The spec:** SPEC.md, the one spec. CORE.md and CORE-V2.md are history.
+- **The spec:** SPEC.md, the one spec.
 - **The plan:** `..\WORK-PLAN.md`.
-- **`fkcore/`:** the core.
-- **`agent/`:** what players get. `prompts/` holds the briefs (lead, worker, single player) and
-  `docs/` the player docs.
-- **`kickoff/`:** new runs (new_run.py, kickoff-v1), the player loop (claude_loop.py,
-  claude_hook.py) and live upgrades (upgrade_run.py).
-- **The rest:** `scenario/fk-play` (the lab), `tools/laptop_server.py` (a test server), and
-  `games/` (paper games).
-
-## What players get
-
-- **FAIR-PLAY.md:** the game's rules, the only rules a player is given.
-- **STRATEGY.md:** advice with reasons.
-- **TOOLKIT.md, LANGUAGE.md and EXAMPLES.md:** how the toolkit works.
-- **The briefs** point to these docs and give facts and tips, never rules or blockers.
-
-A change to the game's rules goes in FAIR-PLAY.md and nowhere else.
+- **`fkcore/`:** the core. `tests/` and `tools/` beside it.
 
 ## Building it
 

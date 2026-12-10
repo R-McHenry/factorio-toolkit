@@ -1,6 +1,6 @@
 """cells: the toolkit's integer cells, and the one place they meet the game.
 
-The spec is ``assessment-20261209/ORIGIN-SPEC.md``.
+The spec is ``SPEC.md`` part 2.
 
 - **A cell** is ``(x, y)``, two integers, on the game's axes: +x east, +y south. Cell (x, y) is
   the game's tile (x, y).

@@ -1,6 +1,6 @@
 """transform: where a thing stands in its parent, in integer cells.
 
-The spec is ``assessment-20261209/ORIGIN-SPEC.md``; the cells themselves are ``fkcore.cells``.
+The spec is ``SPEC.md`` part 2; the cells themselves are ``fkcore.cells``.
 
 - **A ``Transform``** is ``@(x, y, rot r)``: the thing's origin cell on the parent's cell (x, y),
   the thing turned r quarter turns clockwise about that cell. A cell (cx, cy) of the thing lands

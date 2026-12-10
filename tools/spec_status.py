@@ -8,8 +8,7 @@ test is counted as untested."
 
 **The promises** are read from SPEC.md: every ``- **<ID>.** text`` item (and ``- **<ID>. Title.**
 text``, as part 11 writes them) above the ``## 13.`` status part. An id is a capital letter and a
-number (T1, R1, N1, A1, J1, S1, H1, U1, B1, O1, P1, C1, D1 ...). SPEC.md is a draft kept untracked
-in the main checkout, so ``--spec`` defaults to this tree's ``SPEC.md`` when it has one, else the
+number (T1, R1, N1, A1, J1, S1, H1, U1, B1, O1, P1, C1, D1 ...). ``--spec`` defaults to this tree's ``SPEC.md`` when it has one, else the
 main checkout's (the first worktree ``git worktree list`` names).
 
 **The convention for tests.** A test names a promise by writing the word ``SPEC`` and then the

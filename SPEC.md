@@ -7,8 +7,7 @@ can check it.
 It covers geometry, the layout, nets, asks, the judge, the build script, the oracle and the
 corpus. It does not yet cover power, robots, circuits, templates, placement or terrain.
 
-- **D1.** This file is the only normative description of the toolkit's behaviour. Release notes
-  are history. Player documents agree with it.
+- **D1.** This file is the only normative description of the toolkit's behaviour.
 - **D2.** Every promise has an id. A test that checks a promise names its id.
 - **D3.** A change in behaviour edits this file in the same commit.
 

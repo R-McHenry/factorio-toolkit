@@ -184,7 +184,7 @@ _UNITS = {"s": 1.0, "min": 60.0, "h": 3600.0}
 
 def cell_hint(x, y, rot):
     """``@(x, y, rot r)`` names the origin cell, and the turn is about that cell
-    (assessment-20261209/ORIGIN-SPEC.md). A placement about an origin cell -> the same placement as the layout code holds it, a turn
+    (SPEC.md part 2). A placement about an origin cell -> the same placement as the layout code holds it, a turn
     about a grid corner: the corner the cell's own top-left corner lands on. A quarter turn about
     the middle of cell (x, y) is one about the corner (x + 1, y), and so on round."""
     dx, dy = ((0, 0), (1, 0), (1, 1), (0, 1))[int(rot) % 4]
@@ -925,7 +925,7 @@ class _P:
     def port_edge(self, mod, name, lanes=True):
         """A port's place after its items: ``@SIDE[L|R]`` (the build chooses the cell) or the
         edge ``@(x, y, SIDE[L|R])``: the cell (x, y) of the module's own frame and the side of it
-        the port opens on (assessment-20261209/ORIGIN-SPEC.md). -> (the last token, side, the
+        the port opens on (SPEC.md part 2). -> (the last token, side, the
         cell's place along that side from the frame's west or north end or None, lane or None,
         the cell or None)."""
         self.expect("@")

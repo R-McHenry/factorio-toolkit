@@ -1,4 +1,4 @@
-"""fkcore.cells and fkcore.transform against assessment-20261209/ORIGIN-SPEC.md.
+"""fkcore.cells and fkcore.transform against SPEC.md part 2.
 
 Only quarter turns exist, so the turns are tested exhaustively: every size 1..9 each way at every
 direction and rot, and every rotation combination of a hierarchy to depth 5."""
